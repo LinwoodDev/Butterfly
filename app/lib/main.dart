@@ -350,6 +350,7 @@ class ButterflyApp extends StatelessWidget {
     return BlocBuilder<SettingsCubit, ButterflySettings>(
       buildWhen: (previous, current) =>
           previous.theme != current.theme ||
+          previous.appFont != current.appFont ||
           previous.localeTag != current.localeTag ||
           previous.design != current.design ||
           previous.density != current.density ||
@@ -403,6 +404,7 @@ class ButterflyApp extends StatelessWidget {
           state.density.toFlutter(),
           lightDynamic,
           state.highContrast,
+          state.appFont,
         ),
         darkTheme: getThemeData(
           state.design,
@@ -410,6 +412,7 @@ class ButterflyApp extends StatelessWidget {
           state.density.toFlutter(),
           darkDynamic,
           state.highContrast,
+          state.appFont,
         ),
       ),
     );

@@ -199,6 +199,13 @@ _ButterflySettings _$ButterflySettingsFromJson(Map json) => _ButterflySettings(
   theme:
       $enumDecodeNullable(_$ThemeModeEnumMap, json['theme']) ??
       ThemeMode.system,
+  appFont:
+      $enumDecodeNullable(
+        _$AppFontEnumMap,
+        json['appFont'],
+        unknownValue: AppFont.comfortaa,
+      ) ??
+      AppFont.comfortaa,
   density:
       $enumDecodeNullable(_$ThemeDensityEnumMap, json['density']) ??
       ThemeDensity.system,
@@ -213,6 +220,9 @@ _ButterflySettings _$ButterflySettingsFromJson(Map json) => _ButterflySettings(
       (json['zoomGestureSensitivity'] as num?)?.toDouble() ?? 1,
   rotationGestureSensitivity:
       (json['rotationGestureSensitivity'] as num?)?.toDouble() ?? 1,
+  touchRotationDeadzone:
+      (json['touchRotationDeadzone'] as num?)?.toDouble() ??
+      kDefaultTouchRotationDeadzone,
   touchSensitivity: (json['touchSensitivity'] as num?)?.toDouble() ?? 1,
   selectSensitivity: (json['selectSensitivity'] as num?)?.toDouble() ?? 1,
   scrollPanSensitivity: (json['scrollPanSensitivity'] as num?)?.toDouble() ?? 1,
@@ -394,6 +404,7 @@ Map<String, dynamic> _$ButterflySettingsToJson(
   _ButterflySettings instance,
 ) => <String, dynamic>{
   'theme': _$ThemeModeEnumMap[instance.theme]!,
+  'appFont': _$AppFontEnumMap[instance.appFont]!,
   'density': _$ThemeDensityEnumMap[instance.density]!,
   'limitViewportMultiplier': instance.limitViewportMultiplier,
   'limitViewportPositive': instance.limitViewportPositive,
@@ -402,6 +413,7 @@ Map<String, dynamic> _$ButterflySettingsToJson(
   'panGestureSensitivity': instance.panGestureSensitivity,
   'zoomGestureSensitivity': instance.zoomGestureSensitivity,
   'rotationGestureSensitivity': instance.rotationGestureSensitivity,
+  'touchRotationDeadzone': instance.touchRotationDeadzone,
   'touchSensitivity': instance.touchSensitivity,
   'selectSensitivity': instance.selectSensitivity,
   'scrollPanSensitivity': instance.scrollPanSensitivity,
@@ -483,6 +495,11 @@ const _$ThemeModeEnumMap = {
   ThemeMode.system: 'system',
   ThemeMode.light: 'light',
   ThemeMode.dark: 'dark',
+};
+
+const _$AppFontEnumMap = {
+  AppFont.comfortaa: 'comfortaa',
+  AppFont.roboto: 'roboto',
 };
 
 const _$ThemeDensityEnumMap = {

@@ -147,6 +147,7 @@ void main() {
     InputMapping touch = const InputMapping(InputMapping.handToolValue),
     InputMapping invertedPen = InputMappingDefault.invertedPen,
     bool reserveBottomSystemGestures = false,
+    double touchRotationDeadzone = kDefaultTouchRotationDeadzone,
   }) async {
     when(() => settings.state).thenReturn(
       ButterflySettings(
@@ -154,6 +155,7 @@ void main() {
         penOnlyInput: penOnlyInput,
         limitViewportMultiplier: limitViewportMultiplier,
         limitViewportPositive: limitViewportPositive,
+        touchRotationDeadzone: touchRotationDeadzone,
         flags: ['smoothNavigation'],
         inputConfiguration: InputConfiguration(
           touch: touch,
@@ -615,6 +617,48 @@ void main() {
     expect(input.state.pointers, isEmpty);
     await tester.pumpWidget(const SizedBox.shrink());
   });
+
+  for (final deadzone in [kDefaultTouchRotationDeadzone, 0.0]) {
+    testWidgets('pinch rotation respects a ${deadzone.toInt()}° deadzone', (
+      tester,
+    ) async {
+      await pumpViewport(tester, touchRotationDeadzone: deadzone);
+      const origin = Offset(300, 300);
+      final first = await tester.startGesture(origin);
+      final second = await tester.startGesture(origin + const Offset(100, 0));
+      await second.moveTo(origin + const Offset(150, 0));
+      await tester.pump();
+      final initialZoom = transform.state.size;
+
+      Future<void> pinch(double distance, double degrees) async {
+        final angle = degrees * pi / 180;
+        await second.moveTo(origin + Offset(cos(angle), sin(angle)) * distance);
+        await tester.pump();
+      }
+
+      await pinch(200, 6);
+      expect(transform.state.size, greaterThan(initialZoom));
+      expect(
+        transform.state.rotation,
+        closeTo(deadzone == 0 ? pi / 30 : 0, 1e-8),
+      );
+
+      await pinch(200, 14);
+      expect(
+        transform.state.rotation,
+        closeTo((14 - deadzone) * pi / 180, 1e-8),
+      );
+      await pinch(200, 9);
+      expect(
+        transform.state.rotation,
+        closeTo((9 - deadzone) * pi / 180, 1e-8),
+      );
+
+      await second.up();
+      await first.up();
+      await tester.pumpWidget(const SizedBox.shrink());
+    });
+  }
 
   for (final positive in [false, true]) {
     testWidgets('touch panning reaches rotated content (positive: $positive)', (

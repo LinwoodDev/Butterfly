@@ -27,6 +27,8 @@ const kRecentHistorySize = 5;
 const kDefaultFileName = '{date}';
 const kFallbackSecondaryStylusButton = 0x20;
 const kDefaultRotationStep = 5.0;
+const kDefaultTouchRotationDeadzone = 10.0;
+const kMaxTouchRotationDeadzone = 45.0;
 const kDefaultZoomStep = 0.1;
 const kDefaultBackupIntervalMinutes = 24 * 60;
 
@@ -616,6 +618,15 @@ enum OptionsPanelPosition {
   };
 }
 
+enum AppFont {
+  comfortaa('Comfortaa'),
+  roboto('Roboto');
+
+  const AppFont(this.family);
+
+  final String family;
+}
+
 enum ThemeDensity {
   system,
   maximize,
@@ -693,6 +704,9 @@ sealed class ButterflySettings with _$ButterflySettings, LeapSettings {
   const ButterflySettings._();
   const factory ButterflySettings({
     @Default(ThemeMode.system) ThemeMode theme,
+    @JsonKey(unknownEnumValue: AppFont.comfortaa)
+    @Default(AppFont.comfortaa)
+    AppFont appFont,
     @Default(ThemeDensity.system) ThemeDensity density,
     double? limitViewportMultiplier,
     @Default(false) bool limitViewportPositive,
@@ -701,6 +715,7 @@ sealed class ButterflySettings with _$ButterflySettings, LeapSettings {
     @Default(1) double panGestureSensitivity,
     @Default(1) double zoomGestureSensitivity,
     @Default(1) double rotationGestureSensitivity,
+    @Default(kDefaultTouchRotationDeadzone) double touchRotationDeadzone,
     @Default(1) double touchSensitivity,
     @Default(1) double selectSensitivity,
     @Default(1) double scrollPanSensitivity,
@@ -841,6 +856,11 @@ sealed class ButterflySettings with _$ButterflySettings, LeapSettings {
               ThemeMode.system,
             )
           : .system,
+      appFont: _enumByNameOr(
+        AppFont.values,
+        prefs.getString('app_font'),
+        AppFont.comfortaa,
+      ),
       density: prefs.containsKey('theme_density')
           ? _enumByNameOr(
               ThemeDensity.values,
@@ -853,6 +873,9 @@ sealed class ButterflySettings with _$ButterflySettings, LeapSettings {
       zoomGestureSensitivity: prefs.getDouble('zoom_gesture_sensitivity') ?? 1,
       rotationGestureSensitivity:
           prefs.getDouble('rotation_gesture_sensitivity') ?? 1,
+      touchRotationDeadzone:
+          prefs.getDouble('touch_rotation_deadzone') ??
+          kDefaultTouchRotationDeadzone,
       scrollPanSensitivity: prefs.getDouble('scroll_pan_sensitivity') ?? 1,
       selectSensitivity: prefs.getDouble('select_sensitivity') ?? 1,
       rotationStep: prefs.getDouble('rotation_step') ?? kDefaultRotationStep,
@@ -1133,6 +1156,7 @@ sealed class ButterflySettings with _$ButterflySettings, LeapSettings {
     }
     await prefs.setBool('limit_viewport_positive', limitViewportPositive);
     await prefs.setString('theme_mode', theme.name);
+    await prefs.setString('app_font', appFont.name);
     await prefs.setString('theme_density', density.name);
     await prefs.setString('locale', localeTag);
     if (penOnlyInput != null) {
@@ -1148,6 +1172,7 @@ sealed class ButterflySettings with _$ButterflySettings, LeapSettings {
       'rotation_gesture_sensitivity',
       rotationGestureSensitivity,
     );
+    await prefs.setDouble('touch_rotation_deadzone', touchRotationDeadzone);
     await prefs.setDouble('scroll_pan_sensitivity', scrollPanSensitivity);
     await prefs.setDouble('select_sensitivity', selectSensitivity);
     await prefs.setDouble('rotation_step', rotationStep);
@@ -1346,6 +1371,11 @@ class SettingsCubit(SharedPreferences prefs)
     return save();
   }
 
+  Future<void> changeAppFont(AppFont font) {
+    emit(state.copyWith(appFont: font));
+    return save();
+  }
+
   Future<void> changeDesign(String design) async {
     emit(state.copyWith(design: design));
     return save();
@@ -1465,6 +1495,11 @@ class SettingsCubit(SharedPreferences prefs)
 
   Future<void> changeRotationGestureSensitivity(double sensitivity) {
     emit(state.copyWith(rotationGestureSensitivity: sensitivity));
+    return save();
+  }
+
+  Future<void> changeTouchRotationDeadzone(double degrees) {
+    emit(state.copyWith(touchRotationDeadzone: degrees));
     return save();
   }
 

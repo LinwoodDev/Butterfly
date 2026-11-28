@@ -8,6 +8,7 @@ final _personalizationSettingsPage = SettingsLeapPage<ButterflySettings>(
     context,
     (current, defaults) => current.copyWith(
       theme: defaults.theme,
+      appFont: defaults.appFont,
       density: defaults.density,
       design: defaults.design,
       localeTag: defaults.localeTag,
@@ -64,6 +65,15 @@ final _personalizationSettingsPage = SettingsLeapPage<ButterflySettings>(
           read: (state) => state.design,
           write: (context, value) =>
               context.read<SettingsCubit>().changeDesign(value),
+        ),
+        SettingsLeapEnumSetting(
+          id: 'appFont',
+          displayName: (context) => AppLocalizations.of(context).appFont,
+          values: AppFont.values,
+          read: (state) => state.appFont,
+          write: (context, value) =>
+              context.read<SettingsCubit>().changeAppFont(value),
+          valueLabel: (context, value) => value.family,
         ),
         SettingsLeapListSetting<ButterflySettings, String>(
           id: 'locale',

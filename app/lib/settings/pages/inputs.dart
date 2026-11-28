@@ -331,6 +331,7 @@ final _touchSettingsPage = SettingsLeapPage<ButterflySettings>(
       inputGestures: defaults.inputGestures,
       moveOnGesture: defaults.moveOnGesture,
       rotateOnGesture: defaults.rotateOnGesture,
+      touchRotationDeadzone: defaults.touchRotationDeadzone,
       inputConfiguration: current.inputConfiguration.copyWith(
         touch: defaults.inputConfiguration.touch,
         doubleTouchShortcut: defaults.inputConfiguration.doubleTouchShortcut,
@@ -372,6 +373,23 @@ final _touchSettingsPage = SettingsLeapPage<ButterflySettings>(
           read: (state) => state.rotateOnGesture,
           write: (context, value) =>
               context.read<SettingsCubit>().changeRotateOnGesture(value),
+        ),
+        SettingsLeapSliderSetting(
+          id: 'touchRotationDeadzone',
+          displayName: (context) =>
+              AppLocalizations.of(context).touchRotationDeadzone,
+          hintBuilder: (context) =>
+              AppLocalizations.of(context).touchRotationDeadzoneDescription,
+          icon: PhosphorIconsLight.arrowClockwise,
+          enabled: (context, state) => state.rotateOnGesture,
+          min: 0,
+          max: kMaxTouchRotationDeadzone,
+          defaultValue: kDefaultTouchRotationDeadzone,
+          fractionDigits: 0,
+          divisions: true,
+          read: (state) => state.touchRotationDeadzone,
+          write: (context, value) =>
+              context.read<SettingsCubit>().changeTouchRotationDeadzone(value),
         ),
       ],
     ),

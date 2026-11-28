@@ -1,6 +1,7 @@
 import 'package:flex_color_scheme/flex_color_scheme.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'cubits/settings.dart';
 import 'main.dart';
 
 const kClassicFirstColor = Color(0xFFc4840d);
@@ -32,9 +33,15 @@ ThemeData getThemeData(
   VisualDensity? density,
   ColorScheme? overridden,
   bool highContrast = false,
+  AppFont appFont = AppFont.comfortaa,
 ]) {
   final color = getFlexThemeColor(name, dark);
   final override = overridden != null && name.isEmpty;
+  final fontFamily = appFont.family;
+  final fontFamilyFallback = [
+    'Noto Sans Arabic',
+    if (appFont != AppFont.roboto) AppFont.roboto.family,
+  ];
   ThemeData theme;
   if (dark) {
     theme = FlexThemeData.dark(
@@ -42,10 +49,10 @@ ThemeData getThemeData(
       colorScheme: override ? overridden : null,
       useMaterial3: true,
       appBarElevation: 2,
-      fontFamily: 'Comfortaa',
+      fontFamily: fontFamily,
       visualDensity: density,
       darkIsTrueBlack: highContrast,
-      fontFamilyFallback: ['Noto Sans Arabic', 'Roboto'],
+      fontFamilyFallback: fontFamilyFallback,
     );
   } else {
     theme = FlexThemeData.light(
@@ -53,10 +60,10 @@ ThemeData getThemeData(
       colorScheme: override ? overridden : null,
       useMaterial3: true,
       appBarElevation: 0.5,
-      fontFamily: 'Comfortaa',
+      fontFamily: fontFamily,
       visualDensity: density,
       lightIsWhite: highContrast,
-      fontFamilyFallback: ['Noto Sans Arabic', 'Roboto'],
+      fontFamilyFallback: fontFamilyFallback,
     );
   }
   return theme.copyWith(

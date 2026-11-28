@@ -20,6 +20,8 @@ class _ViewportInputCoordinator {
 
   double _gestureScale = 1;
   double _gestureRotation = 0;
+  double? _pendingTouchRotation = 0;
+  bool _isTouchScaleGesture = false;
   int _gesturePointerCount = 0;
   bool? _handlerHandlesScaleGesture;
   Handler? _gestureHandler;
@@ -430,6 +432,7 @@ class _ViewportInputCoordinator {
     _gesturePointerCount = details.pointerCount;
     _gestureScale = details.scale;
     _gestureRotation = details.rotation;
+    _pendingTouchRotation = 0;
   }
 
   void _delayBakeUnlessSmooth(
@@ -489,7 +492,24 @@ class _ViewportInputCoordinator {
 
     _gestureScale = 1;
     _gestureRotation = 0;
+    _pendingTouchRotation = 0;
+    _isTouchScaleGesture = details.kind == .touch;
     _gesturePointerCount = details.pointerCount;
+  }
+
+  double _applyTouchRotationDeadzone(double delta, double degrees) {
+    // Flutter's angle can wrap when the line between the fingers crosses pi.
+    delta = (delta + pi) % (2 * pi) - pi;
+    final pending = _pendingTouchRotation;
+    if (pending == null || degrees == 0) return delta;
+    final threshold = degrees.clamp(0, kMaxTouchRotationDeadzone) * pi / 180;
+    final total = pending + delta;
+    if (total.abs() <= threshold) {
+      _pendingTouchRotation = total;
+      return 0;
+    }
+    _pendingTouchRotation = null;
+    return total - total.sign * threshold;
   }
 
   Future<void> handleScaleUpdate(
@@ -536,8 +556,14 @@ class _ViewportInputCoordinator {
       currentArea: input.state.currentArea,
     );
     if (settings.rotateOnGesture) {
+      final delta = _isTouchScaleGesture
+          ? _applyTouchRotationDeadzone(
+              rotationDelta,
+              settings.touchRotationDeadzone,
+            )
+          : rotationDelta;
       cubit.transformCubit.rotateConstrained(
-        rotationDelta * settings.rotationGestureSensitivity,
+        delta * settings.rotationGestureSensitivity,
         cursor: details.localFocalPoint,
         runtime: cubit,
       );
