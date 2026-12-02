@@ -51,7 +51,6 @@ class _LoadedViewport extends StatelessWidget {
     required this.bloc,
     required this.state,
     required this.viewportSize,
-    required this.touchBottom,
     required this.input,
     required this.canvasKey,
     required this.bake,
@@ -61,7 +60,6 @@ class _LoadedViewport extends StatelessWidget {
   final DocumentBloc bloc;
   final DocumentLoaded state;
   final Size viewportSize;
-  final double touchBottom;
   final _ViewportInputCoordinator input;
   final GlobalKey<_ViewportCanvasState> canvasKey;
   final VoidCallback bake;
@@ -86,7 +84,7 @@ class _LoadedViewport extends StatelessWidget {
     );
 
     bool handlePointer(PointerEvent event) =>
-        input.handlePointer(event, pointerInput, touchBottom: touchBottom);
+        input.handlePointer(event, pointerInput);
 
     final gestureSettings = MediaQuery.maybeGestureSettingsOf(context);
     final recognizers = <GestureRecognizer>[];

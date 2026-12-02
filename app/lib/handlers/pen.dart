@@ -51,6 +51,21 @@ class PenHandler extends Handler<PenTool> with ColoredHandler {
     lastPosit = null;
   }
 
+  @override
+  void onPointerCancel(PointerCancelEvent event, EventContext context) {
+    if (elements.remove(event.pointer) == null) return;
+    _elementPoints.remove(event.pointer);
+    lastPosition.remove(event.pointer);
+    if (elements.isEmpty) {
+      isDrawing = false;
+      _positionCheckTimer?.cancel();
+      _positionCheckTimer = null;
+      points.clear();
+      lastPosit = null;
+    }
+    context.refreshForegrounds();
+  }
+
   // Handle the pointer release event.
   @override
   void onPointerUp(PointerUpEvent event, EventContext context) {

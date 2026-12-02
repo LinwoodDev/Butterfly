@@ -252,6 +252,8 @@ abstract class Handler<T> {
 
   FutureOr<void> onPointerDown(PointerDownEvent event, EventContext context) {}
 
+  void onPointerCancel(PointerCancelEvent event, EventContext context) {}
+
   FutureOr<void> onPointerMove(PointerMoveEvent event, EventContext context) {}
 
   FutureOr<void> onPointerUp(PointerUpEvent event, EventContext context) {}

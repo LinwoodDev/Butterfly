@@ -124,20 +124,23 @@ class _ViewportInputCoordinator {
     callback();
   });
 
-  bool handlePointer(
-    PointerEvent event,
-    _PointerInputContext input, {
-    required double touchBottom,
-  }) {
+  void cancelActiveTouches() {
+    for (final entry in _activePointers.entries) {
+      if (entry.value == .touch) {
+        GestureBinding.instance.cancelPointer(entry.key);
+      }
+    }
+  }
+
+  bool handlePointer(PointerEvent event, _PointerInputContext input) {
     final pointer = event.pointer;
     final releasesPointer =
         event is PointerUpEvent || event is PointerCancelEvent;
     if (event is PointerDownEvent) {
       if (event.kind == .touch &&
-          (event.position.dy >= touchBottom ||
-              _activePointers.values.any(
-                (kind) => kind == .stylus || kind == .invertedStylus,
-              ))) {
+          _activePointers.values.any(
+            (kind) => kind == .stylus || kind == .invertedStylus,
+          )) {
         return false;
       }
       _activePointers[pointer] = event.kind;
@@ -158,7 +161,7 @@ class _ViewportInputCoordinator {
         PointerDownEvent() => _handlePointerDown(event, input),
         PointerMoveEvent() => _handlePointerMove(event, input),
         PointerUpEvent() => _handlePointerUp(event, input),
-        PointerCancelEvent() => _handlePointerCancel(event, input.cubit),
+        PointerCancelEvent() => _handlePointerCancel(event, input),
         _ => null,
       },
     );
@@ -398,7 +401,11 @@ class _ViewportInputCoordinator {
     }
   }
 
-  void _handlePointerCancel(PointerCancelEvent event, EditorController cubit) {
+  void _handlePointerCancel(
+    PointerCancelEvent event,
+    _PointerInputContext input,
+  ) {
+    final cubit = input.cubit;
     if (_cameraRotationGesture) {
       if (_rotationDrag?.pointer == event.pointer) _rotationDrag = null;
       cubit.inputCubit.removePointer(event.pointer);
@@ -410,6 +417,7 @@ class _ViewportInputCoordinator {
       return;
     }
     _resetRulerInteraction();
+    input.getHandler().onPointerCancel(event, input.getEventContext());
     cubit.inputCubit.removePointer(event.pointer);
     _pointerKinds.remove(event.pointer);
     cubit.inputCubit.removeButtons();

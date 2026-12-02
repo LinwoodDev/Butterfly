@@ -1,3 +1,4 @@
+import 'dart:ui' show FlutterView, ViewPadding;
 import 'dart:async';
 import 'dart:math';
 
@@ -27,9 +28,12 @@ part 'view/content.dart';
 part 'view/input.dart';
 
 class MainViewViewport extends StatefulWidget {
-  const MainViewViewport({super.key, this.reserveBottomSystemGestures = false});
+  const MainViewViewport({
+    super.key,
+    this.cancelTouchesOnSystemBarReveal = false,
+  });
 
-  final bool reserveBottomSystemGestures;
+  final bool cancelTouchesOnSystemBarReveal;
 
   @override
   MainViewViewportState createState() => MainViewViewportState();
@@ -52,6 +56,40 @@ class MainViewViewportState extends State<MainViewViewport>
   final GlobalKey<_ViewportCanvasState> _canvasKey = GlobalKey();
   late final _ViewportInputCoordinator _input;
   bool _initialBakePending = false;
+  FlutterView? _view;
+  ViewPadding? _systemPadding;
+  Size? _physicalSize;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _view = View.of(context);
+    _rememberViewMetrics();
+  }
+
+  void _rememberViewMetrics() {
+    _systemPadding = _view?.viewPadding;
+    _physicalSize = _view?.physicalSize;
+  }
+
+  @override
+  void didChangeMetrics() {
+    final previous = _systemPadding;
+    final sameSize = _physicalSize == _view?.physicalSize;
+    _rememberViewMetrics();
+    final current = _systemPadding;
+    if (!widget.cancelTouchesOnSystemBarReveal ||
+        !sameSize ||
+        previous == null ||
+        current == null) {
+      return;
+    }
+    if (current.bottom > previous.bottom ||
+        current.left > previous.left ||
+        current.right > previous.right) {
+      _input.cancelActiveTouches();
+    }
+  }
 
   void openContextMenu() {
     final bloc = context.read<DocumentBloc>();
@@ -130,12 +168,6 @@ class MainViewViewportState extends State<MainViewViewport>
 
   @override
   Widget build(BuildContext context) {
-    final bottomInset = widget.reserveBottomSystemGestures
-        ? MediaQuery.systemGestureInsetsOf(context).bottom
-        : 0.0;
-    final touchBottom = bottomInset > 0
-        ? MediaQuery.sizeOf(context).height - bottomInset
-        : double.infinity;
     return SizedBox.expand(
       child: RepaintBoundary(
         child: LayoutBuilder(
@@ -152,7 +184,6 @@ class MainViewViewportState extends State<MainViewViewport>
                   bloc: bloc,
                   state: state,
                   viewportSize: viewportSize,
-                  touchBottom: touchBottom,
                   input: _input,
                   canvasKey: _canvasKey,
                   bake: () => _scheduleInitialBake(viewportSize),

@@ -1189,7 +1189,10 @@ class _MainBody extends StatelessWidget {
       children: [
         MainViewViewport(
           key: viewportKey,
-          reserveBottomSystemGestures: windowState.fullScreen,
+          cancelTouchesOnSystemBarReveal:
+              !kIsWeb &&
+              defaultTargetPlatform == TargetPlatform.android &&
+              windowState.fullScreen,
         ),
         _buildSelectionListener(context, toolState),
         SafeArea(

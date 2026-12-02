@@ -146,7 +146,7 @@ void main() {
     bool limitViewportPositive = false,
     InputMapping touch = const InputMapping(InputMapping.handToolValue),
     InputMapping invertedPen = InputMappingDefault.invertedPen,
-    bool reserveBottomSystemGestures = false,
+    bool cancelTouchesOnSystemBarReveal = false,
     double touchRotationDeadzone = kDefaultTouchRotationDeadzone,
   }) async {
     when(() => settings.state).thenReturn(
@@ -183,7 +183,7 @@ void main() {
           ],
           child: MaterialApp(
             home: MainViewViewport(
-              reserveBottomSystemGestures: reserveBottomSystemGestures,
+              cancelTouchesOnSystemBarReveal: cancelTouchesOnSystemBarReveal,
             ),
           ),
         ),
@@ -586,37 +586,58 @@ void main() {
     );
   }
 
-  testWidgets('the bottom system gesture region can be reserved for touch', (
-    tester,
-  ) async {
-    tester.view.systemGestureInsets = FakeViewPadding(
-      bottom: 24 * tester.view.devicePixelRatio,
+  for (final (edge, swipe, padding) in [
+    (
+      const Offset(250, 595),
+      const Offset(0, -145),
+      const FakeViewPadding(bottom: 24),
+    ),
+    (
+      const Offset(5, 250),
+      const Offset(145, 0),
+      const FakeViewPadding(left: 24),
+    ),
+    (
+      const Offset(795, 250),
+      const Offset(-145, 0),
+      const FakeViewPadding(right: 24),
+    ),
+  ]) {
+    testWidgets(
+      'a fullscreen edge stroke at $edge is canceled when bars appear',
+      (tester) async {
+        tester.view.systemGestureInsets = padding;
+        addTearDown(tester.view.resetSystemGestureInsets);
+        addTearDown(tester.view.resetViewPadding);
+        usePen();
+        await pumpViewport(
+          tester,
+          cancelTouchesOnSystemBarReveal: true,
+          touch: InputMappingDefault.touch,
+        );
+
+        await tester.dragFrom(edge, swipe);
+        await tester.pump();
+        verify(() => bloc.add(any())).called(1);
+
+        final gesture = await tester.startGesture(edge);
+        await gesture.moveBy(swipe);
+        await tester.pump();
+        expect(input.state.pointers, isNotEmpty);
+
+        tester.view.viewPadding = padding;
+        await tester.pump();
+        expect(input.state.pointers, isEmpty);
+        await gesture.up();
+        await tester.pump();
+        verifyNever(() => bloc.add(any()));
+
+        final pen = tools.state.handler as PenHandler;
+        expect(pen.elements, isEmpty);
+        await tester.pumpWidget(const SizedBox.shrink());
+      },
     );
-    addTearDown(tester.view.resetSystemGestureInsets);
-    usePen();
-    await pumpViewport(
-      tester,
-      reserveBottomSystemGestures: true,
-      touch: InputMappingDefault.touch,
-    );
-
-    const edge = Offset(250, 595);
-    const swipe = Offset(0, -145);
-    await tester.dragFrom(edge, swipe);
-    await tester.pump();
-    verifyNever(() => bloc.add(any()));
-
-    const intoEdge = Offset(0, 30);
-    await tester.dragFrom(edge - intoEdge, intoEdge);
-    await tester.pump();
-    verify(() => bloc.add(any())).called(1);
-
-    await tester.dragFrom(edge, swipe, kind: .stylus);
-    await tester.pump();
-    verify(() => bloc.add(any())).called(1);
-    expect(input.state.pointers, isEmpty);
-    await tester.pumpWidget(const SizedBox.shrink());
-  });
+  }
 
   for (final deadzone in [kDefaultTouchRotationDeadzone, 0.0]) {
     testWidgets('pinch rotation respects a ${deadzone.toInt()}° deadzone', (

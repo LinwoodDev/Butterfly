@@ -16,5 +16,6 @@
 * Align imported and pasted content with the rotated canvas view
 * Prevent small twists from rotating the canvas during pinch-to-zoom with an adjustable touch rotation deadzone
 * Choose between Comfortaa and Roboto for the app interface in Personalization settings
+* Allow drawing from any edge in Android fullscreen and cancel unfinished pen strokes when the navigation bar appears ([#1353](https://github.com/LinwoodDev/Butterfly/issues/1353))
 
 Read more here: https://linwood.dev/butterfly/2.6.4-rc.1
