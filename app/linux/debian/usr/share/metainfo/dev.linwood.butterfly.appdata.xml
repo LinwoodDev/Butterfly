@@ -63,6 +63,23 @@
 	</screenshots>
 	<launchable type="desktop-id">dev.linwood.butterfly.desktop</launchable>
 	<releases>
+		<release version="2.6.4-rc.1" type="development" date="2026-12-03">
+			<description>
+				<ul>
+					<li>Show filenames sooner in large local folders on Android and load thumbnails as you scroll</li>
+					<li>Autosave and sync text and Markdown labels as you type, with undo and redo available during editing</li>
+					<li>Keep stylus strokes responsive while saving and wait until drawing stops before starting delayed autosave</li>
+					<li>Speed up label editing and frequent canvas updates</li>
+					<li>Add Swamp collaboration authentication with guest-first joining and secure token storage</li>
+					<li>Show a dashed guide along the active direction when dragging a selection with constrained movement (#1373)</li>
+					<li>Fix click selection to pick the frontmost overlapping element (#1369)</li>
+					<li>Fix paragraph formatting and first-click Bold, apply fonts to selected text, and list Windows system fonts by family (#1368)</li>
+					<li>Fix caret placement and drag selection in labels, and double-tap to select a word</li>
+					<li>Fix elements flashing after moving them (#1374)</li>
+				</ul>
+			</description>
+			<url type="details">https://linwood.dev/butterfly/2.6.4-rc.1</url>
+		</release>
 		<release version="2.6.4-rc.0" type="development" date="2026-11-23">
 			<description>
 				<ul>
@@ -102,16 +119,7 @@
 			</description>
 			<url type="details">https://linwood.dev/butterfly/2.6.1</url>
 		</release>
-		<release version="2.6.0" type="stable" date="2026-09-28">
-			<description>
-				<ul>
-					<li>Fix fractional-pixel mismatch in the viewport cache (#1279)</li>
-					<li>Fix editor state loading and saving across WebDAV connections (#1281)</li>
-					<li>Automatically sync pinned files while the app is open and after reconnecting (#1281)</li>
-				</ul>
-			</description>
-			<url type="details">https://linwood.dev/butterfly/2.6.0</url>
-		</release>
+		<release version="2.6.0" type="stable" date="2026-09-28" />
 		<release version="2.5.5" date="2026-08-10" />
 		<release version="2.5.4" type="stable" date="2026-07-20" />
 		<release version="2.5.3" date="2026-06-08" />
