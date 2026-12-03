@@ -256,19 +256,6 @@ abstract class GenericTextRenderer<T extends LabelElement> extends Renderer<T> {
     return placeholders;
   }
 
-  String _convertTextToHtml(String inputText) {
-    // Escape HTML tags
-    inputText = inputText.replaceAll('&', '&amp;');
-    inputText = inputText.replaceAll('<', '&lt;');
-    inputText = inputText.replaceAll('>', '&gt;');
-    inputText = inputText.replaceAll('"', '&quot;');
-    inputText = inputText.replaceAll("'", '&#x27;');
-    // Replace newline characters with <br> tags
-    inputText = inputText.replaceAll('\n', '<br>');
-
-    return inputText;
-  }
-
   @override
   void buildSvg(
     XmlDocument xml,
@@ -277,37 +264,67 @@ abstract class GenericTextRenderer<T extends LabelElement> extends Renderer<T> {
     Rect viewportRect,
   ) {
     final svg = xml.getElement('svg');
-    if (!rect.overlaps(viewportRect) || svg == null) return;
+    final painter = _tp;
+    if (!rect.overlaps(viewportRect) || svg == null || painter?.text == null) {
+      return;
+    }
     final paragraph = getParagraph(document);
-
-    _tp?.layout(maxWidth: rect.width);
-    final styles = element.styleSheet?.item;
-    final textElement = svg.createElement(
-      'text',
-      attributes: {
-        'x': '${rect.left}px',
-        'y': '${rect.top}px',
-        'width': '${rect.width}px',
-        'height': '${rect.height}px',
-      },
-    );
+    painter!.layout(maxWidth: rect.width);
+    final origin = element.getOffset(rect.height);
+    final styles = _getStyle();
     final paragraphStyle = styles.resolveParagraphProperty(paragraph.property);
-    textElement.setAttribute('text-anchor', paragraphStyle?.alignment.name);
-    // Add spans as html elements
-    for (final span in paragraph.textSpans) {
-      final style =
-          styles.resolveSpanProperty(span.property) ??
-          const text.DefinedSpanProperty();
-      textElement.createElement('tspan')
-        ..setAttribute(
-          'style',
-          style.toCss(
+    var spanIndex = 0;
+    var spanStart = 0;
+    for (final line in painter.computeLineMetrics()) {
+      // Reuse the editor's wrapping, horizontal alignment and baselines.
+      final position = painter.getPositionForOffset(
+        Offset(line.left + line.width / 2, line.baseline - line.ascent / 2),
+      );
+      final range = painter.getLineBoundary(position);
+      if (range.isCollapsed) continue;
+      final textElement = svg.createElement(
+        'text',
+        attributes: {
+          'x': '${origin.x + line.left}',
+          'y': '${origin.y + line.baseline}',
+          'xml:space': 'preserve',
+        },
+      );
+      while (spanIndex < paragraph.textSpans.length && spanStart < range.end) {
+        final span = paragraph.textSpans[spanIndex];
+        // TextPainter counts an inline math placeholder as one character.
+        final mathPlaceholder = span is text.MathTextSpan && context == null;
+        final spanEnd = spanStart + (mathPlaceholder ? 1 : span.length);
+        final start = max(spanStart, range.start);
+        final end = min(spanEnd, range.end);
+        if (start < end) {
+          final style =
+              styles.resolveSpanProperty(span.property) ??
+              const text.DefinedSpanProperty();
+          final color = style.getColor(paragraphStyle, element.foreground);
+          final content = mathPlaceholder
+              ? span.text
+              : span.text.substring(start - spanStart, end - spanStart);
+          final css = style.toCss(
             paragraphStyle,
             styles?.fontFamily ?? kDefaultFontFamily,
             styles?.fontFamilyFallback ?? const [],
-          ),
-        )
-        ..innerText = _convertTextToHtml(span.text);
+            scale.abs(),
+          );
+          textElement.createElement(
+            'tspan',
+            attributes: {
+              'fill': color.toHexString(alpha: false),
+              'fill-opacity': '${color.a / 255}',
+              'style': css,
+            },
+            children: [XmlText(content)],
+          );
+        }
+        if (spanEnd > range.end) break;
+        spanStart = spanEnd;
+        spanIndex++;
+      }
     }
   }
 

@@ -1,0 +1,3 @@
+* Preserve label color, size, and positioning when exporting SVG ([#1385](https://github.com/LinwoodDev/Butterfly/issues/1385))
+
+Read more here: https://linwood.dev/butterfly/2.6.4-rc.2

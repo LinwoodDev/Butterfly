@@ -7,8 +7,10 @@ import '../services/font.dart';
 
 String _fontFamilyToCss(String family) => "'${family.replaceAll("'", "\\'")}'";
 
-String _fontFamiliesToCss(String family, List<String> fallback) =>
-    [family, ...fallback].map(_fontFamilyToCss).join(', ');
+String _fontFamiliesToCss(String family, List<String> fallback) => [
+  ...[family, ...fallback].map(_fontFamilyToCss),
+  'sans-serif',
+].join(', ');
 
 extension HorizontalTextAlignmentFlutterConverter on text.HorizontalAlignment {
   TextAlign toFlutter() => switch (this) {
@@ -73,20 +75,27 @@ extension DefinedSpanPropertyFlutterConverter on text.DefinedSpanProperty {
     text.DefinedParagraphProperty? parent,
     String fontFamily = kDefaultFontFamily,
     List<String> fontFamilyFallback = const [],
-  ]) =>
-      """
+    double scale = 1,
+  ]) {
+    final decorations = [
+      if (getUnderline(parent)) 'underline',
+      if (getLineThrough(parent)) 'line-through',
+      if (getOverline(parent)) 'overline',
+    ];
+    return """
       font-family: ${_fontFamiliesToCss(getFontFamily(parent, fontFamily), getFontFamilyFallback(parent, fontFamilyFallback))};
-      font-weight: ${getFontWeight(parent)};
+      font-weight: ${(getFontWeight(parent) + 1) * 100};
       font-style: ${getItalic(parent) ? 'italic' : 'normal'};
-      font-size: ${getSize(parent)}px;
+      font-size: ${getSize(parent) * scale}px;
       color: ${getColor(parent).toHexString()};
       letter-spacing: ${getLetterSpacing(parent)}px;
       text-decoration-color: ${getDecorationColor(parent).toHexString()};
       text-decoration-style: ${getDecorationStyle(parent).toCss()};
       text-decoration-thickness: ${getDecorationThickness(parent)}px;
-      text-decoration-line: ${getUnderline(parent) ? 'underline' : 'none'} ${getLineThrough(parent) ? 'line-through' : 'none'} ${getOverline(parent) ? 'overline' : 'none'};
+      text-decoration-line: ${decorations.isEmpty ? 'none' : decorations.join(' ')};
       background-color: ${getBackgroundColor(parent).toHexString()};
 """;
+  }
 }
 
 extension DefinedParagraphPropertyVisualizer on text.DefinedParagraphProperty {

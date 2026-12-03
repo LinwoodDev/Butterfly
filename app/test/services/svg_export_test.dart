@@ -6,6 +6,7 @@ import 'package:butterfly/cubits/transform.dart';
 import 'package:butterfly/models/viewport.dart';
 import 'package:butterfly/services/asset.dart';
 import 'package:butterfly_api/butterfly_api.dart';
+import 'package:butterfly_api/butterfly_text.dart' as text;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_leap/material_leap.dart';
 import 'package:xml/xml.dart';
@@ -35,11 +36,14 @@ const _radial = ElementPaint.gradient(
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  Future<XmlElement> export(PadElement element) async {
+  Future<XmlElement> export(
+    PadElement element, {
+    List<PadElement> others = const [],
+  }) async {
     final document = NoteData(Archive());
     final page = DocumentPage(
       layers: [
-        DocumentLayer(id: 'layer', content: [element]),
+        DocumentLayer(id: 'layer', content: [element, ...others]),
       ],
     );
     final assets = AssetService();
@@ -68,6 +72,143 @@ void main() {
         )
         .rootElement;
   }
+
+  test(
+    'SVG preserves the size and fill of white labels around a triangle',
+    () async {
+      final svg = await export(
+        ShapeElement(
+          firstPosition: const Point(15, 15),
+          secondPosition: const Point(80, 60),
+          property: const ShapeProperty(
+            shape: TriangleShape(),
+            paint: ElementPaint.solid(color: SRGBColor.white),
+          ),
+        ),
+        others: [
+          for (final (label, position) in const [
+            ('a', Point(5.0, 60.0)),
+            ('b', Point(75.0, 60.0)),
+            ('c', Point(40.0, 5.0)),
+          ])
+            TextElement(
+              position: position,
+              scale: 2,
+              area: text.TextArea(
+                paragraph: text.TextParagraph(
+                  textSpans: [
+                    text.TextSpan(
+                      text: label,
+                      property: const text.DefinedSpanProperty(
+                        color: SRGBColor.white,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+        ],
+      );
+
+      expect(
+        svg.findAllElements('path').single.getAttribute('stroke'),
+        '#ffffff',
+      );
+      final spans = svg.findAllElements('tspan');
+      expect(spans.map((span) => span.innerText), ['a', 'b', 'c']);
+      for (final span in spans) {
+        expect(
+          [span.getAttribute('fill'), span.getAttribute('style')],
+          [
+            '#ffffff',
+            allOf(
+              contains('font-size: 24.0px;'),
+              contains("font-family: 'Roboto', sans-serif;"),
+            ),
+          ],
+        );
+      }
+    },
+  );
+
+  test(
+    'SVG lays out rich label text and preserves spaces and XML characters',
+    () async {
+      final svg = await export(
+        TextElement(
+          position: const Point(10, 10),
+          constraint: const ElementConstraint(size: 80),
+          foreground: const SRGBColor(0x80010203),
+          scale: -2,
+          area: const text.TextArea(
+            paragraph: text.TextParagraph(
+              property: text.DefinedParagraphProperty(
+                alignment: text.HorizontalAlignment.right,
+                span: text.DefinedSpanProperty(size: 10),
+              ),
+              textSpans: [
+                text.TextSpan(text: '<&\n\n'),
+                text.TextSpan(
+                  text: 'a  b',
+                  property: text.DefinedSpanProperty(
+                    size: 8,
+                    color: SRGBColor.white,
+                    fontWeight: text.kFontWeightBold,
+                    italic: true,
+                    underline: true,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+
+      final parsed = XmlDocument.parse(svg.toXmlString());
+      final [first, last] = parsed.findAllElements('tspan').toList();
+      expect(first.innerText, '<&');
+      expect(first.getAttribute('fill'), '#010203');
+      expect(double.parse(first.getAttribute('fill-opacity')!), 128 / 255);
+      expect(first.getAttribute('style'), contains('font-size: 20.0px;'));
+      expect(last.innerText, 'a  b');
+      expect(last.getAttribute('fill'), '#ffffff');
+      expect(last.getAttribute('style'), contains('font-size: 16.0px;'));
+      expect(last.getAttribute('style'), contains('font-weight: 700;'));
+      expect(last.getAttribute('style'), contains('font-style: italic;'));
+      expect(
+        last.getAttribute('style'),
+        contains('text-decoration-line: underline;'),
+      );
+      final firstLine = first.parentElement!;
+      final lastLine = last.parentElement!;
+      expect(firstLine.getAttribute('xml:space'), 'preserve');
+      expect(double.parse(firstLine.getAttribute('x')!), greaterThan(10));
+      final firstBaseline = double.parse(firstLine.getAttribute('y')!);
+      final lastBaseline = double.parse(lastLine.getAttribute('y')!);
+      expect(firstBaseline, greaterThan(10));
+      expect(lastBaseline - firstBaseline, greaterThan(20));
+    },
+  );
+
+  test('SVG keeps the editor line breaks for a constrained label', () async {
+    final svg = await export(
+      TextElement(
+        position: const Point(10, 10),
+        constraint: const ElementConstraint(size: 16),
+        area: const text.TextArea(
+          paragraph: text.TextParagraph(
+            textSpans: [text.TextSpan(text: 'abc')],
+          ),
+        ),
+      ),
+    );
+
+    expect(svg.findAllElements('text').map((line) => line.innerText), [
+      'a',
+      'b',
+      'c',
+    ]);
+  });
 
   XmlElement expectGradient(
     XmlElement svg,
