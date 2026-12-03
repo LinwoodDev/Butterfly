@@ -766,6 +766,76 @@ void main() {
     },
   );
 
+  test(
+    'resizing a label keeps the canvas renderer alive until replacement',
+    () async {
+      final controller = editorController;
+      final handler = SelectHandler(SelectTool());
+      await controller.toolCubit.changeTool(
+        controller,
+        bloc,
+        handler: handler,
+        allowBake: false,
+      );
+      bloc.add(
+        ElementsCreated([
+          TextElement(
+            id: 'label',
+            position: const Point(20, 20),
+            area: const text.TextArea(
+              paragraph: text.TextParagraph(
+                textSpans: [text.TextSpan(text: 'Label')],
+              ),
+            ),
+          ),
+        ]),
+      );
+      await _settleBlocEvents();
+      final original =
+          controller.rendererCubit.renderers.single as TextRenderer;
+      final camera = controller.transformCubit.state;
+      final start = original.rect.bottomRight;
+      final context = _ToolEventContext();
+      when(() => context.getDocumentBloc()).thenReturn(bloc);
+      when(() => context.getCameraTransform()).thenReturn(camera);
+      when(() => context.getToolState())
+          .thenAnswer((_) => controller.toolCubit.state);
+      when(() => context.getViewState()).thenReturn(const EditorViewState());
+      when(() => context.isShiftPressed).thenReturn(false);
+      when(() => context.isAltPressed).thenReturn(false);
+      when(() => context.viewportSize).thenReturn(const Size(200, 200));
+      when(() => context.refreshForegrounds())
+          .thenAnswer((_) => bloc.refreshForegrounds());
+
+      handler.transform(
+        bloc,
+        SelectionTransformCorner.bottomRight,
+        next: [original],
+        position: start,
+      );
+      await bloc.refresh();
+      final size = original.rect.size;
+      handler.onScaleUpdate(
+        ScaleUpdateDetails(
+          localFocalPoint: camera.globalToLocal(
+            start + Offset(size.width, size.height),
+          ),
+          pointerCount: 1,
+        ),
+        context,
+      );
+      await bloc.refreshForegrounds();
+      expect(original.span?.toPlainText(), 'Label');
+      await handler.onScaleEnd(ScaleEndDetails(), context);
+      await _settleBlocEvents();
+
+      final resized = controller.rendererCubit.renderers.single as TextRenderer;
+      expect(original.span, isNull);
+      expect(resized.element.scale, closeTo(2, 1e-6));
+      expect(resized.span?.toPlainText(), 'Label');
+    },
+  );
+
   test('zooming out exposes the full stroke before rebaking', () async {
     when(() => settingsCubit.state).thenReturn(
       const ButterflySettings(

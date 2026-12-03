@@ -372,6 +372,7 @@ abstract class GenericTextRenderer<T extends LabelElement> extends Renderer<T> {
   @override
   void dispose() {
     if (context == null) _tp?.dispose();
+    _tp = null;
     for (final (image, _) in _renderedLatex.values) {
       image.dispose();
     }
@@ -406,14 +407,6 @@ class TextRenderer extends GenericTextRenderer<TextElement> {
     layer,
     context,
   );
-
-  @override
-  void dispose() {
-    if (context == null) _tp?.dispose();
-  }
-
-  @override
-  InlineSpan? get span => _tp?.text;
 
   @override
   text.TextParagraph getParagraph(NoteData document) => element.area.paragraph;

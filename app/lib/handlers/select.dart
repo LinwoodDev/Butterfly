@@ -175,7 +175,9 @@ class SelectHandler extends Handler<SelectTool> {
       _selectionManager.isValid &&
       _selectionManager.shouldTransform(position, transform.size, sensitivity);
 
-  List<Renderer<PadElement> Function()>? _getTransformPreviews() {
+  List<Renderer<PadElement> Function()>? _getTransformPreviews({
+    bool forForeground = false,
+  }) {
     final selectionRect = _selectionManager.selection;
     final pivot = _selectionManager.pivot;
     final transform = _selectionManager.getTransform();
@@ -201,7 +203,7 @@ class SelectHandler extends Handler<SelectTool> {
             rotation: transform.rotation,
             scaleStrokeWidth: data.proportionalResizing,
           ) ??
-          renderer;
+          (forForeground ? BorrowedElementRenderer(renderer) : renderer);
     }).toList();
   }
 
@@ -220,11 +222,11 @@ class SelectHandler extends Handler<SelectTool> {
       for (final entry in _submittedTransforms.entries)
         if (movingIds?.contains(entry.key) != true) entry.value.last(),
     ];
-    // At the start of a drag, draw the originals in the foreground until
-    // the pointer moves. The main layer already hides them.
+    // At the start of a drag, borrow the canvas renderers until the pointer
+    // moves. Foreground refreshes can discard these without disposing them.
     foregrounds.addAll(
-      _getTransformPreviews()?.map((build) => build()) ??
-          (isMoving ? _selected : []),
+      _getTransformPreviews(forForeground: true)?.map((build) => build()) ??
+          (isMoving ? _selected.map(BorrowedElementRenderer.new) : []),
     );
     final selectionRect = getSelectionRect();
     final settings = editorController.settingsCubit.state;

@@ -471,6 +471,37 @@ typedef RendererOperationCallback = void Function(
   BuildContext context,
 );
 
+/// Lets a foreground paint a canvas element without owning its resources.
+class BorrowedElementRenderer extends Renderer<PadElement> {
+  final Renderer<PadElement> source;
+
+  BorrowedElementRenderer(this.source) : super(source.element, source.layer);
+
+  @override
+  Rect? get rect => source.rect;
+
+  @override
+  void build(
+    Canvas canvas,
+    Size size,
+    NoteData document,
+    DocumentPage page,
+    DocumentInfo info,
+    CameraTransform transform, [
+    ColorScheme? colorScheme,
+    bool foreground = false,
+  ]) => source.build(
+    canvas,
+    size,
+    document,
+    page,
+    info,
+    transform,
+    colorScheme,
+    foreground,
+  );
+}
+
 abstract class Renderer<T> {
   final T element;
   final String? layer;

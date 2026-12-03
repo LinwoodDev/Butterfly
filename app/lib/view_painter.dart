@@ -182,7 +182,10 @@ class ForegroundPainter extends CustomPainter {
       info,
       transform,
       colorScheme,
-      renderers,
+      renderers.map(
+        (renderer) =>
+            renderer is BorrowedElementRenderer ? renderer.source : renderer,
+      ),
       foreground: true,
     );
     if (sel is ElementSelection) {
