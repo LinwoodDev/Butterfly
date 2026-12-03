@@ -26,11 +26,21 @@ void main() {
       expect(track.interpolateCameraRotation(0), closeTo(pi * 0.75, 0.0001));
     });
 
-    test('interpolates between surrounding keys', () {
-      expect(track.interpolateCameraPosition(15), const Point<double>(20, 30));
-      expect(track.interpolateCameraZoom(15), 3);
-      expect(track.interpolateCameraRotation(15)?.abs(), closeTo(pi, 0.0001));
-    });
+    test(
+      'interpolates by frame and crosses the angle seam by the short arc',
+      () {
+        expect(
+          track.interpolateCameraPosition(12),
+          const Point<double>(14, 24),
+        );
+        expect(track.interpolateCameraZoom(12), closeTo(2.4, 0.0001));
+        expect(track.interpolateCameraRotation(12), closeTo(0.85 * pi, 0.0001));
+        expect(
+          track.interpolateCameraRotation(18),
+          closeTo(-0.85 * pi, 0.0001),
+        );
+      },
+    );
 
     test('uses the last key after the final key', () {
       expect(track.interpolateCameraPosition(30), const Point<double>(30, 40));
@@ -38,9 +48,18 @@ void main() {
       expect(track.interpolateCameraRotation(30), closeTo(-pi * 0.75, 0.0001));
     });
 
-    test('rotation interpolation takes the shortest path', () {
-      final halfway = track.interpolateCameraRotation(15)!;
-      expect(halfway.abs(), closeTo(pi, 0.0001));
+    test('a zoom-only key does not interrupt position or define rotation', () {
+      const sparse = AnimationTrack(
+        keys: {
+          20: AnimationKey(cameraPosition: Point(30, 40)),
+          12: AnimationKey(cameraZoom: 3),
+          10: AnimationKey(cameraPosition: Point(10, 20)),
+        },
+      );
+
+      expect(sparse.interpolateCameraPosition(12), const Point<double>(14, 24));
+      expect(sparse.interpolateCameraZoom(18), 3);
+      expect(sparse.interpolateCameraRotation(12), isNull);
     });
   });
 }

@@ -163,10 +163,10 @@ void main() {
         service.getImage(path, empty.setAsset(path, bytes)),
         throwsA(anything),
       );
-      final png = img.encodePng(img.Image(width: 1, height: 1));
-      final image = await service.getImage(path, empty.setAsset(path, png));
-      expect(image, isNotNull);
-      image?.dispose();
+      final png = img.encodePng(img.Image(width: 3, height: 2));
+      final image = (await service.getImage(path, empty.setAsset(path, png)))!;
+      addTearDown(image.dispose);
+      expect((image.width, image.height), (3, 2));
     },
   );
 

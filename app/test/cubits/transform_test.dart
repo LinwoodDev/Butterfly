@@ -6,16 +6,21 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('CameraTransform rotation', () {
-    test('converts between screen and document coordinates', () {
-      const transform = CameraTransform(1, Offset(10, 20), 2, pi / 3);
-      const documentPoint = Offset(35, -12);
+    test(
+      'maps a document point to its screen position after a quarter turn',
+      () {
+        const transform = CameraTransform(1, Offset(10, 20), 2, pi / 2);
+        const documentPoint = Offset(35, 32);
+        const screenPoint = Offset(-24, 50);
 
-      final screenPoint = transform.globalToLocal(documentPoint);
-      final restored = transform.localToGlobal(screenPoint);
-
-      expect(restored.dx, closeTo(documentPoint.dx, 1e-9));
-      expect(restored.dy, closeTo(documentPoint.dy, 1e-9));
-    });
+        final projected = transform.globalToLocal(documentPoint);
+        expect(projected.dx, closeTo(screenPoint.dx, 1e-9));
+        expect(projected.dy, closeTo(screenPoint.dy, 1e-9));
+        final restored = transform.localToGlobal(screenPoint);
+        expect(restored.dx, closeTo(documentPoint.dx, 1e-9));
+        expect(restored.dy, closeTo(documentPoint.dy, 1e-9));
+      },
+    );
 
     test('keeps the gesture focal point fixed while rotating', () {
       const transform = CameraTransform(1, Offset(10, 20), 2, pi / 6);
@@ -24,6 +29,7 @@ void main() {
 
       final rotated = transform.withRotation(pi / 2, focalPoint);
 
+      expect(rotated.rotation, closeTo(pi / 2, 1e-9));
       final restored = rotated.localToGlobal(focalPoint);
       expect(restored.dx, closeTo(documentPoint.dx, 1e-9));
       expect(restored.dy, closeTo(documentPoint.dy, 1e-9));
@@ -36,6 +42,7 @@ void main() {
 
       final zoomed = transform.withSize(4, focalPoint);
 
+      expect(zoomed.size, 4);
       final restored = zoomed.localToGlobal(focalPoint);
       expect(restored.dx, closeTo(documentPoint.dx, 1e-9));
       expect(restored.dy, closeTo(documentPoint.dy, 1e-9));
@@ -45,20 +52,10 @@ void main() {
       const transform = CameraTransform(1, Offset.zero, 1, pi / 4);
       const viewport = Rect.fromLTWH(0, 0, 100, 50);
       final bounds = transform.localToGlobalRect(viewport);
-      final corners = [
-        viewport.topLeft,
-        viewport.topRight,
-        viewport.bottomLeft,
-        viewport.bottomRight,
-      ].map(transform.localToGlobal);
-
-      expect(bounds.left, closeTo(corners.map((e) => e.dx).reduce(min), 1e-9));
-      expect(bounds.top, closeTo(corners.map((e) => e.dy).reduce(min), 1e-9));
-      expect(bounds.right, closeTo(corners.map((e) => e.dx).reduce(max), 1e-9));
-      expect(
-        bounds.bottom,
-        closeTo(corners.map((e) => e.dy).reduce(max), 1e-9),
-      );
+      expect(bounds.left, closeTo(0, 1e-9));
+      expect(bounds.top, closeTo(-70.710678119, 1e-9));
+      expect(bounds.right, closeTo(106.066017178, 1e-9));
+      expect(bounds.bottom, closeTo(35.355339059, 1e-9));
     });
   });
 

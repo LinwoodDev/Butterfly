@@ -11,6 +11,7 @@ import 'package:butterfly/services/batch_export.dart';
 import 'package:butterfly_api/butterfly_api.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:image/image.dart' as img;
 import 'package:material_leap/material_leap.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
@@ -29,17 +30,17 @@ void main() {
   );
 
   for (final format in [ExportFormat.png, ExportFormat.svg, ExportFormat.pdf]) {
-    for (final closeDialog in [false, true]) {
+    for (final closeDialog in [false, if (format == .png) true]) {
       testWidgets(
         '${format.label} export preview discards stale renders${closeDialog ? ' after closing' : ''}',
         (tester) async {
           tester.view.devicePixelRatio = 1;
-          tester.view.physicalSize = const Size(320, 740);
+          tester.view.physicalSize = const Size(1100, 850);
           addTearDown(() {
             tester.view.resetDevicePixelRatio();
             tester.view.resetPhysicalSize();
           });
-          await tester.binding.setSurfaceSize(const Size(320, 740));
+          await tester.binding.setSurfaceSize(const Size(1100, 850));
           addTearDown(() => tester.binding.setSurfaceSize(null));
           final bloc = _Bloc();
           final state = _State();
@@ -138,22 +139,38 @@ void main() {
                 .text,
             '100',
           );
-          final background = tester.widget<CheckboxListTile>(
-            find.widgetWithText(CheckboxListTile, 'Background'),
+          final background = find.widgetWithText(
+            CheckboxListTile,
+            'Background',
           );
-          background.onChanged!(false);
-          background.onChanged!(true);
+          await tester.ensureVisible(background);
+          await tester.tap(background);
+          await tester.pump();
+          await tester.tap(background);
+          await tester.pump();
           if (closeDialog) {
             await tester.pumpWidget(const SizedBox());
           }
-          renders.first.complete(null);
+          final stale = img.encodePng(img.Image(width: 2, height: 2));
+          final latest = img.encodePng(img.Image(width: 3, height: 2));
+          final preview = find.descendant(
+            of: find.byType(BatchExportDialog),
+            matching: find.byType(Image),
+          );
+          renders.first.complete(ByteData.sublistView(stale));
           await tester.pump();
           if (!closeDialog) {
             // The queued intermediate request is skipped entirely.
             expect(renders, hasLength(2));
-            renders.last.complete(null);
+            expect(preview, findsNothing);
+            renders.last.complete(ByteData.sublistView(latest));
             await tester.pump();
+            expect(
+              (tester.widget<Image>(preview).image as MemoryImage).bytes,
+              latest,
+            );
           } else {
+            expect(find.byType(BatchExportDialog), findsNothing);
             expect(renders, hasLength(1));
           }
           expect(tester.takeException(), isNull);

@@ -103,32 +103,59 @@ void main() {
     },
   );
 
-  test('local backups are written inside the connection folder', () async {
-    final temp = await Directory.systemTemp.createTemp('butterfly_backup_');
-    addTearDown(() => temp.delete(recursive: true));
-    final storage = LocalStorage(paths: {'': '${temp.path}/synced'});
-    SharedPreferences.setMockInitialValues({
-      'document_path': '${temp.path}/data',
-      'connections': [storage.toJson()],
-      'backup_remote': storage.identifier,
-    });
-    final settings = SettingsCubit(await SharedPreferences.getInstance());
-    addTearDown(settings.close);
-    final service = ButterflyFileSystem(_Context(), settings);
-    addTearDown(service.dispose);
-    final backupService = BackupService(service);
-    addTearDown(backupService.dispose);
-    final note = DocumentDefaults.createDocument(name: 'Test').toFile();
-    await service.buildDocumentSystem().createFile('Test.bfly', note);
+  test(
+    'local backup stores every data category inside the connection folder',
+    () async {
+      final temp = await Directory.systemTemp.createTemp('butterfly_backup_');
+      addTearDown(() => temp.delete(recursive: true));
+      final storage = LocalStorage(paths: {'': '${temp.path}/synced'});
+      SharedPreferences.setMockInitialValues({
+        'document_path': '${temp.path}/data',
+        'connections': [storage.toJson()],
+        'backup_remote': storage.identifier,
+      });
+      final settings = SettingsCubit(await SharedPreferences.getInstance());
+      addTearDown(settings.close);
+      final service = ButterflyFileSystem(_Context(), settings);
+      addTearDown(service.dispose);
+      final now = DateTime(2026, 8, 12, 14, 5, 9);
+      final backupService = BackupService(service, now: () => now);
+      addTearDown(backupService.dispose);
+      final note = DocumentDefaults.createDocument(name: 'Test').toFile();
+      await service.buildDocumentSystem().createFile('Test.bfly', note);
+      final packSystem = service.buildPackSystem();
+      final templateSystem = service.buildTemplateSystem();
+      await packSystem.createFile('Pens.bfly', DocumentDefaults.createPack());
+      await templateSystem.createFile(
+        'Daily.bfly',
+        DocumentDefaults.createDocument(name: 'Daily').createTemplate(),
+      );
+      final packBytes = await packSystem.fileSystem.getFile('Pens.bfly');
+      final templateBytes = await templateSystem.fileSystem.getFile(
+        'Daily.bfly',
+      );
 
-    final fileName = await backupService.backupNow();
+      final fileName = await backupService.backupNow();
 
-    final bytes = await File('${storage.getBasePath()}/Backups/$fileName')
-        .readAsBytes();
-    final archive = ZipDecoder().decodeBytes(bytes);
-    expect(archive.findFile('Documents/Test.bfly')?.content, note.data);
-    expect(settings.state.lastBackup, isNotNull);
-  });
+      expect(fileName, 'Butterfly-2026-08-12_14-05-09.zip');
+      final bytes = await File('${storage.getBasePath()}/Backups/$fileName')
+          .readAsBytes();
+      final archive = ZipDecoder().decodeBytes(bytes);
+      expect(
+        {
+          for (final entry in archive.files)
+            if (entry.isFile)
+              entry.name.replaceAll(RegExp('/+'), '/'): entry.content,
+        },
+        {
+          'Documents/Test.bfly': note.data,
+          'Packs/Pens.bfly': packBytes,
+          'Templates/Daily.bfly': templateBytes,
+        },
+      );
+      expect(settings.state.lastBackup, now.toUtc());
+    },
+  );
 
   test('empty storage paths disable only their directory types', () async {
     final temp = await Directory.systemTemp.createTemp('butterfly_disabled_');

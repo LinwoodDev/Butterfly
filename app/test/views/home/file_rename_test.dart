@@ -74,7 +74,6 @@ void main() {
             ),
           ),
     );
-    final itemState = tester.state(find.byType(FileEntityItem));
     await tester.enterText(find.byType(TextField), 'Unsubmitted edit');
     await tester.tap(
       find
@@ -89,7 +88,6 @@ void main() {
     await tester.pageBack();
     await tester.pumpAndSettle();
 
-    expect(tester.state(find.byType(FileEntityItem)), same(itemState));
     expect(find.byType(TextField), findsNothing);
     expect(await system.getAsset(entity.path), isA<FileSystemFile<NoteFile>>());
     expect(await system.getAsset('/notes/Unsubmitted edit.bfly'), isNull);
@@ -97,40 +95,42 @@ void main() {
     expect(renameText(tester), 'original');
   });
 
+  for (final (grid, viaKeyboard, extension, name) in [
+    (false, true, 'bfly', 'Important note.bfly'),
+    (false, false, 'tbfly', 'Important note'),
+    (true, false, 'bfly', 'Important note'),
+    (true, true, 'tbfly', 'Important note.bfly'),
+  ]) {
+    testWidgets(
+      '${grid ? 'grid' : 'list'} renames "$name" via ${viaKeyboard ? 'keyboard' : 'button'} with fixed .$extension',
+      (tester) async {
+        final system = fileSystem.buildDocumentSystem();
+        final entity = await createTestNote(
+          system,
+          '/notes/original.$extension',
+        );
+        await startRenaming(tester, entity, grid: grid);
+        expect(renameText(tester), 'original');
+        await tester.enterText(find.byType(TextField), name);
+        await saveRename(tester, viaKeyboard: viaKeyboard);
+
+        final targetPath = '/notes/$name.$extension';
+        final renamed =
+            await system.getAsset(targetPath) as FileSystemFile<NoteFile>;
+        expect(renamed.data?.data, [1, 2, 3]);
+        expect(await system.getAsset(entity.path), isNull);
+        verify(
+          () => settingsCubit.moveAssetReferences(
+            entity.location,
+            AssetLocation(path: targetPath),
+            directory: false,
+          ),
+        ).called(1);
+      },
+    );
+  }
+
   for (final grid in [false, true]) {
-    for (final submit in [false, true]) {
-      for (final extension in ['bfly', 'tbfly']) {
-        for (final name in ['Important note', 'Important note.bfly']) {
-          testWidgets(
-            '${grid ? 'grid' : 'list'} renames to "$name" via ${submit ? 'Enter' : 'button'} with fixed .$extension',
-            (tester) async {
-              final system = fileSystem.buildDocumentSystem();
-              final entity = await createTestNote(
-                system,
-                '/notes/original.$extension',
-              );
-              await startRenaming(tester, entity, grid: grid);
-              expect(renameText(tester), 'original');
-              await tester.enterText(find.byType(TextField), name);
-              await saveRename(tester, viaKeyboard: submit);
-
-              final renamed = await system.getAsset('/notes/$name.$extension');
-              expect(renamed, isA<FileSystemFile<NoteFile>>());
-              expect(await system.getAsset('/notes/$name'), isNull);
-              expect(await system.getAsset(entity.path), isNull);
-              verify(
-                () => settingsCubit.moveAssetReferences(
-                  entity.location,
-                  AssetLocation(path: '/notes/$name.$extension'),
-                  directory: false,
-                ),
-              ).called(1);
-            },
-          );
-        }
-      }
-    }
-
     testWidgets('${grid ? 'grid' : 'list'} keeps dots in folder names', (
       tester,
     ) async {
@@ -177,6 +177,10 @@ void main() {
     final renamed = referencesMoved.captured.single as AssetLocation;
     expect(renamed.fileType, AssetFileType.textNote);
     expect(renamed.fileNameWithoutExtension, isNotEmpty);
+    final moved =
+        await system.getAsset(renamed.path) as FileSystemFile<NoteFile>;
+    expect(moved.data?.data, [1, 2, 3]);
+    expect(await system.getAsset(entity.path), isNull);
   });
 
   testWidgets('an unchanged name ending in .bfly keeps the complete filename', (

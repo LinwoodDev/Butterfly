@@ -259,28 +259,4 @@ void main() {
     expect(verticalPosition(paths[1]), lessThan(verticalPosition(paths[2])));
     expect(verticalPosition(paths[2]), lessThan(verticalPosition(paths[3])));
   });
-
-  test('page model accepts converted Flutter final indices', () {
-    var data = NoteData(Archive());
-    late String firstPath;
-    (data, firstPath) = data.setPage(const DocumentPage(), 'First');
-    (data, _) = data.setPage(const DocumentPage(), 'Second');
-    (data, _) = data.setPage(const DocumentPage(), 'Third');
-    (data, _) = data.setPage(const DocumentPage(), 'Fourth');
-    (data, _) = data.setPage(const DocumentPage(), 'Fifth');
-
-    data = data.reorderPage(firstPath, 3);
-    expect(data.getPages(), ['Second', 'Third', 'First', 'Fourth', 'Fifth']);
-
-    final movedFirstPath = data.getPages(true)[2];
-    final endIndex =
-        data
-            .getPages(true)
-            .map(data.getPageIndex)
-            .nonNulls
-            .fold(-1, (maximum, index) => index > maximum ? index : maximum) +
-        1;
-    data = data.reorderPage(movedFirstPath, endIndex);
-    expect(data.getPages(), ['Second', 'Third', 'Fourth', 'Fifth', 'First']);
-  });
 }

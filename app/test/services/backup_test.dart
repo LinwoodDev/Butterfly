@@ -1,6 +1,4 @@
-import 'package:archive/archive.dart';
 import 'package:butterfly/cubits/settings.dart';
-import 'package:butterfly/models/defaults.dart';
 import 'package:butterfly/services/backup.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lw_file_system/lw_file_system.dart';
@@ -35,49 +33,6 @@ void main() {
       );
     });
   });
-
-  for (final storage in <ExternalStorage>[
-    const DavRemoteStorage(
-      name: 'Backup target',
-      username: 'user',
-      url: 'https://example.com/dav',
-    ),
-    const LocalStorage(name: 'Local backup target', paths: {'': '/backups'}),
-  ]) {
-    test('manual backup writes a ZIP to ${storage.label}', () async {
-      SharedPreferences.setMockInitialValues({
-        'connections': [storage.toJson()],
-        'backup_remote': storage.identifier,
-      });
-      final prefs = await SharedPreferences.getInstance();
-      final settingsCubit = SettingsCubit(prefs);
-      final fileSystem = MockButterflyFileSystem(settingsCubit: settingsCubit);
-      final createdAt = DateTime(2026, 8, 12, 14, 5, 9);
-      final service = BackupService(fileSystem, now: () => createdAt);
-      addTearDown(service.dispose);
-      addTearDown(settingsCubit.close);
-
-      await fileSystem.buildDocumentSystem().createFile(
-        'Test.bfly',
-        DocumentDefaults.createDocument(name: 'Test').toFile(),
-      );
-      await fileSystem.buildPackSystem().createFile(
-        'Test pack.bfly',
-        DocumentDefaults.createPack(),
-      );
-      final fileName = await service.backupNow();
-
-      expect(fileName, 'Butterfly-2026-08-12_14-05-09.zip');
-      final backup = await fileSystem
-          .buildBackupSystem(storage)
-          .getAsset(fileName, listLevel: noListLevel);
-      expect(backup, isA<RawFileSystemFile>());
-      final bytes = (backup as RawFileSystemFile).data;
-      expect(bytes, isNotNull);
-      expect(ZipDecoder().decodeBytes(bytes!), isNotEmpty);
-      expect(settingsCubit.state.lastBackup, createdAt.toUtc());
-    });
-  }
 
   test('automatic backup runs for a local connection', () async {
     const storage = LocalStorage(

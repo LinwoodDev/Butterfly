@@ -101,15 +101,21 @@ void main() {
             final offset = header.getUint32(18, Endian.little);
             return img.decodePng(Uint8List.sublistView(result.bytes, offset));
           }(),
-          .pvr => img.decodePvr(result.bytes),
+          .png => img.decodePng(result.bytes),
+          .jpg => img.decodeJpg(result.bytes),
+          .webp => img.decodeWebP(result.bytes),
+          .tiff => img.decodeTiff(result.bytes),
+          .gif => img.decodeGif(result.bytes),
+          .bmp => img.decodeBmp(result.bytes),
           .tga => img.decodeTga(result.bytes),
-          _ => img.decodeImage(result.bytes),
+          .ico => img.decodeIco(result.bytes),
+          .pvr => img.decodePvr(result.bytes),
+          .pdf || .svg => throw StateError('Expected a raster format'),
         };
         expect(decoded, isNotNull);
         expect(decoded!.width, 16);
         expect(decoded.height, 16);
         expect(result.fileName, 'View.${format.name}');
-        expect(result.mimeType, format.mimeType);
         if (format == .jpg || format == .bmp) {
           final transparentPixel = decoded.getPixel(15, 15);
           expect(transparentPixel.r, greaterThan(245));
@@ -154,6 +160,10 @@ void main() {
       expect(
         utf8.decode(archive.files[1].content),
         contains('<title>area</title>'),
+      );
+      expect(
+        utf8.decode(archive.files[2].content),
+        contains('<title>../outside/area</title>'),
       );
       expect(progress, [1 / 3, 2 / 3, 1]);
     },

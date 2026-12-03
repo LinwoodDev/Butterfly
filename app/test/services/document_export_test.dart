@@ -11,12 +11,11 @@ import 'package:butterfly/services/batch_export.dart';
 import 'package:butterfly_api/butterfly_api.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
+import 'package:lw_file_system/lw_file_system.dart';
 import 'package:material_leap/material_leap.dart';
-import 'package:mocktail/mocktail.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../helpers/mocks.dart';
-
-class _Bloc extends Mock implements DocumentBloc {}
 
 DocumentPage _page(int color, {double width = 20}) => DocumentPage(
   layers: [
@@ -45,11 +44,9 @@ DocumentPage _page(int color, {double width = 20}) => DocumentPage(
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   test('batch scopes use unsaved active content and render other pages without navigation', () async {
-    final fileSystem = MockButterflyFileSystem();
-    final settings = fileSystem.settingsCubit as MockSettingsCubit;
-    when(() => settings.state)
-        .thenReturn(const ButterflySettings(autosave: false));
-    when(() => settings.stream).thenAnswer((_) => const Stream.empty());
+    SharedPreferences.setMockInitialValues({'autosave': false});
+    final settings = SettingsCubit(await SharedPreferences.getInstance());
+    final fileSystem = MockButterflyFileSystem(settingsCubit: settings);
     final window = WindowCubit(fullScreen: false),
         transform = TransformCubit(1);
     final assets = AssetService();
@@ -64,23 +61,23 @@ void main() {
       active,
     );
     final controller = EditorController(settings, transform, viewport);
-    final bloc = _Bloc();
-    final state = DocumentLoadSuccess(
+    final bloc = DocumentBloc(
+      fileSystem,
+      controller,
+      window,
       document,
-      fileSystem: fileSystem,
-      windowCubit: window,
-      page: active,
-      pageName: currentId,
-      assetService: assets,
-      metadata: const FileMetadata(type: NoteFileType.document, name: 'Notes'),
+      const AssetLocation(path: 'Notes.bfly'),
+      assets,
+      active,
+      currentId,
     );
-    when(() => bloc.editorController).thenReturn(controller);
-    when(() => bloc.state).thenReturn(state);
     addTearDown(() async {
+      await bloc.close();
       await controller.close();
       await window.close();
-      await assets.dispose();
+      await settings.close();
     });
+    final state = bloc.state as DocumentLoaded;
     final source = DocumentExportSource(
       bloc,
       state,
@@ -95,17 +92,24 @@ void main() {
     ]);
     expect((await source.items(.pageAreas)).single.page, currentId);
 
-    final activePng = img.decodePng((await source.renderPng(allPages.first))!)!;
+    final exported = await buildExport(source, allPages, .png);
+    final archive = ZipDecoder().decodeBytes(exported.bytes);
+    expect(archive.files.map((file) => file.name), [
+      'Studies.png',
+      'Cover.png',
+    ]);
+    final activePng = img.decodePng(archive.files.first.content)!;
     expect(activePng.getPixel(10, 10).g, 255);
     expect(activePng.getPixel(10, 10).r, 0);
-    final otherPng = img.decodePng((await source.renderPng(allPages.last))!)!;
+    final otherPng = img.decodePng(archive.files.last.content)!;
     expect(otherPng.getPixel(10, 10).b, 255);
     expect(otherPng.getPixel(10, 10).g, 0);
     final svg = await source.renderSvg(allPages.last);
     expect(svg, contains('#0000ff'));
     expect(svg, isNot(contains('#00ff00')));
     expect(controller.rendererCubit.state.cameraViewport, same(viewport));
-    expect(bloc.state, same(state));
+    expect((bloc.state as DocumentLoaded).pageName, currentId);
+    expect((bloc.state as DocumentLoaded).page, active);
     expect(controller.transformCubit.state.position, Offset.zero);
   });
 }

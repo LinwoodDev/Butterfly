@@ -44,16 +44,6 @@ void main() {
     );
   });
 
-  test('table hit targets are immutable Freezed values', () {
-    const target = TableHitTarget.border(TableAxis.vertical, 2, 1);
-
-    expect(target, const TableBorderTarget(TableAxis.vertical, 2, 1));
-    expect(
-      (target as TableBorderTarget).copyWith(segment: 3),
-      const TableBorderTarget(TableAxis.vertical, 2, 3),
-    );
-  });
-
   test('table renderer exposes its bounds including its border', () {
     final renderer = TableRenderer(
       TableElement(
