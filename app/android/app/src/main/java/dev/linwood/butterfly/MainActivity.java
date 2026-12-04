@@ -4,6 +4,8 @@ import android.content.ContentResolver;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Build;
+import android.view.KeyEvent;
+import android.view.View;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -20,6 +22,18 @@ import io.flutter.plugin.common.MethodChannel;
 public class MainActivity extends FlutterActivity {
     private static final String CHANNEL = "linwood.dev/butterfly";
     private Map<String, Object> importIntent;
+
+    @Override
+    public boolean dispatchKeyEvent(@NonNull KeyEvent event) {
+        // Function keys can arrive in touch mode with no focused Android view.
+        if (getCurrentFocus() == null) {
+            View flutterView = findViewById(FLUTTER_VIEW_ID);
+            if (flutterView != null) {
+                flutterView.requestFocus();
+            }
+        }
+        return super.dispatchKeyEvent(event);
+    }
 
     @Override
     @Nullable
