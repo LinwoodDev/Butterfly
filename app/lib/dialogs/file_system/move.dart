@@ -29,15 +29,31 @@ class FileSystemAssetMoveDialog extends StatefulWidget {
 
 class _FileSystemAssetMoveDialogState extends State<FileSystemAssetMoveDialog> {
   final TextEditingController _nameController = .new();
+  Future<FileSystemEntity<NoteFile>?>? _singleAsset;
   late String selectedPath;
   late String selectedRemote;
+
+  String get _sourceParent => universalPathContext.dirname(
+    widget.fileSystem.normalizePath(widget.assets.first.path),
+  );
 
   @override
   void initState() {
     super.initState();
-    _nameController.text = widget.assets.first.fileNameWithoutExtension;
-    selectedPath = widget.assets.first.parent;
+    selectedPath = _sourceParent;
     selectedRemote = widget.assets.first.remote;
+    if (widget.assets.length == 1) {
+      _singleAsset = _readAsset(widget.fileSystem, widget.assets.single).then((
+        asset,
+      ) {
+        if (mounted && asset != null) {
+          _nameController.text = asset is FileSystemFile<NoteFile>
+              ? asset.fileNameWithoutExtension
+              : asset.fileName;
+        }
+        return asset;
+      });
+    }
   }
 
   @override
@@ -46,13 +62,20 @@ class _FileSystemAssetMoveDialogState extends State<FileSystemAssetMoveDialog> {
     super.dispose();
   }
 
-  bool isSingleFile() => widget.assets.length == 1;
-
   DocumentFileSystem _buildDocumentSystem(String remote) {
     final fileSystem = context.read<ButterflyFileSystem>();
     final storage = context.read<SettingsCubit>().getRemote(remote);
     return fileSystem.buildDocumentSystem(storage);
   }
+
+  Future<FileSystemEntity<NoteFile>?> _readAsset(
+    DocumentFileSystem fileSystem,
+    AssetLocation location,
+  ) => fileSystem.getAsset(
+    location.path,
+    listLevel: noListLevel,
+    readData: false,
+  );
 
   Future<String> _copyAsset(
     DocumentFileSystem sourceFileSystem,
@@ -99,64 +122,68 @@ class _FileSystemAssetMoveDialogState extends State<FileSystemAssetMoveDialog> {
     final navigator = Navigator.of(context);
     final newLocations = <AssetLocation>[];
     final settingsCubit = context.read<SettingsCubit>();
-    final destinationFileSystem = _buildDocumentSystem(selectedRemote);
+    final remote = selectedRemote;
+    final directory = selectedPath;
+    final destinationFileSystem = _buildDocumentSystem(remote);
+    final name = _singleAsset == null ? null : _nameController.text;
+    if (name != null && (name.trim().isEmpty || name == '.' || name == '..')) {
+      return;
+    }
     for (final asset in widget.assets) {
-      var newPath = selectedPath;
-      if (selectedPath != '/') {
-        newPath += '/';
-      }
-      newPath += isSingleFile()
-          ? _nameController.text
-          : asset.fileNameWithoutExtension;
-      newPath += '.${asset.fileExtension}';
-      final sourceFileSystem = asset.remote == selectedRemote
+      final sameStorage = asset.remote == remote;
+      final sourceFileSystem = asset.remote == widget.assets.first.remote
           ? widget.fileSystem
           : _buildDocumentSystem(asset.remote);
-      if (duplicate) {
-        if (asset.remote == selectedRemote) {
-          await sourceFileSystem.duplicateAsset(asset.path, newPath);
-        } else {
-          final source = await sourceFileSystem.getAsset(
-            asset.path,
-            listLevel: noListLevel,
-            readData: false,
-          );
-          if (source != null) {
-            await _copyAsset(
-              sourceFileSystem,
-              destinationFileSystem,
-              source,
-              newPath,
-            );
-          }
+      final source =
+          await (_singleAsset ?? _readAsset(sourceFileSystem, asset));
+      if (!mounted) return;
+      if (source == null) continue;
+
+      final isDirectory = source is FileSystemDirectory<NoteFile>;
+      final extension = isDirectory ? '' : source.location.fileExtensionWithDot;
+      final fileName = name == null ? source.fileName : '$name$extension';
+      var newPath = directory == '/' ? '/$fileName' : '$directory/$fileName';
+      if (sameStorage &&
+          isDirectory &&
+          universalPathContext.isWithin(
+            sourceFileSystem.normalizePath(source.path),
+            sourceFileSystem.normalizePath(newPath),
+          )) {
+        continue;
+      }
+
+      if (sameStorage) {
+        if (duplicate && isDirectory) {
+          newPath = await sourceFileSystem.findAvailableName(newPath);
         }
+        final transferred = duplicate
+            ? await sourceFileSystem.duplicateAsset(asset.path, newPath)
+            : await sourceFileSystem.moveAsset(asset.path, newPath);
+        if (transferred == null) continue;
+        newPath = transferred.path;
       } else {
-        final source = await sourceFileSystem.getAsset(
-          asset.path,
-          listLevel: noListLevel,
-          readData: false,
+        await _copyAsset(
+          sourceFileSystem,
+          destinationFileSystem,
+          source,
+          newPath,
         );
-        if (source == null) continue;
-        if (asset.remote == selectedRemote) {
-          await sourceFileSystem.moveAsset(asset.path, newPath);
-        } else {
-          await _copyAsset(
-            sourceFileSystem,
-            destinationFileSystem,
-            source,
-            newPath,
-          );
-          await sourceFileSystem.deleteAsset(asset.path);
-        }
+        if (!duplicate) await sourceFileSystem.deleteAsset(asset.path);
+      }
+
+      final location = AssetLocation(path: newPath, remote: remote);
+      if (!duplicate) {
         await settingsCubit.moveAssetReferences(
           asset,
-          AssetLocation(path: newPath, remote: selectedRemote),
-          directory: source is FileSystemDirectory,
+          location,
+          directory: isDirectory,
         );
       }
-      newLocations.add(AssetLocation(path: newPath, remote: selectedRemote));
+      newLocations.add(location);
     }
-    navigator.pop(newLocations);
+    if (mounted) {
+      navigator.pop(newLocations.isEmpty ? null : newLocations);
+    }
   }
 
   @override
@@ -209,29 +236,43 @@ class _FileSystemAssetMoveDialogState extends State<FileSystemAssetMoveDialog> {
                 ),
               ],
               initialSelection: selectedRemote,
-              onSelected: (value) => setState(() {
-                selectedRemote = value ?? '';
-              }),
+              onSelected: (value) {
+                final remote = value ?? '';
+                if (remote == selectedRemote) return;
+                setState(() {
+                  selectedRemote = remote;
+                  selectedPath = remote == widget.assets.first.remote
+                      ? _sourceParent
+                      : '/';
+                });
+              },
             ),
           const SizedBox(height: 16),
           FileSystemDirectoryTreeView(
             key: ValueKey(selectedRemote),
             fileSystem: destinationFileSystem,
             path: '/',
-            onPathSelected: (path) => selectedPath = path,
+            selectedPath: selectedPath,
+            onPathSelected: (path) => setState(() => selectedPath = path),
             initialExpanded: true,
           ),
-          if (isSingleFile()) ...[
-            const SizedBox(height: 16),
-            TextField(
-              decoration: InputDecoration(
-                filled: true,
-                hintText: LeapLocalizations.of(context).name,
-              ),
-              autofocus: true,
-              controller: _nameController,
+          if (_singleAsset != null)
+            FutureBuilder(
+              future: _singleAsset,
+              builder: (context, snapshot) => snapshot.hasData
+                  ? Padding(
+                      padding: const EdgeInsets.only(top: 16),
+                      child: TextField(
+                        decoration: InputDecoration(
+                          filled: true,
+                          hintText: LeapLocalizations.of(context).name,
+                        ),
+                        autofocus: true,
+                        controller: _nameController,
+                      ),
+                    )
+                  : const SizedBox.shrink(),
             ),
-          ],
         ],
       ),
     );

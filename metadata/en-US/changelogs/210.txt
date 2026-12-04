@@ -1,4 +1,6 @@
 * Preserve label color, size, and positioning when exporting SVG ([#1385](https://github.com/LinwoodDev/Butterfly/issues/1385))
 * Fix a crash when resizing labels with the Select tool
+* Fix moving folders to an ancestor without adding a trailing dot ([#1387](https://github.com/LinwoodDev/Butterfly/issues/1387))
+* Show full folder names when file extensions are hidden
 
 Read more here: https://linwood.dev/butterfly/2.6.4-rc.2

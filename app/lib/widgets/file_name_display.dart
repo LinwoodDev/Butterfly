@@ -11,6 +11,15 @@ class FileNameDisplay extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (entity is FileSystemDirectory) {
+      return Text(
+        entity.fileName,
+        maxLines: 1,
+        overflow: .ellipsis,
+        style: style,
+      );
+    }
+
     return BlocBuilder<SettingsCubit, ButterflySettings>(
       buildWhen: (previous, current) =>
           previous.hideExtension != current.hideExtension,

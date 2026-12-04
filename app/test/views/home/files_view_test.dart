@@ -108,9 +108,18 @@ void main() {
     }
   });
 
-  Future<void> pumpFiles(WidgetTester tester, {bool grid = false}) async {
-    when(() => settings.state)
-        .thenReturn(ButterflySettings(showThumbnails: false, gridView: grid));
+  Future<void> pumpFiles(
+    WidgetTester tester, {
+    bool grid = false,
+    bool hideExtension = false,
+  }) async {
+    when(() => settings.state).thenReturn(
+      ButterflySettings(
+        showThumbnails: false,
+        gridView: grid,
+        hideExtension: hideExtension,
+      ),
+    );
     await tester.pumpWidget(
       buildFileSystemTestApp(
         fileSystem: fileSystem,
@@ -180,6 +189,22 @@ void main() {
   }
 
   for (final grid in [false, true]) {
+    testWidgets(
+      '${grid ? 'grid' : 'list'} shows the full names of folders with dots',
+      (tester) async {
+        await createTestNote(
+          fileSystem.documents,
+          '/notes/Folder.with.dot/Child.bfly',
+        );
+        await pumpFiles(tester, grid: grid, hideExtension: true);
+
+        expect(find.text('Folder.with.dot'), findsOneWidget);
+        expect(find.text('Folder.with'), findsNothing);
+        expect(find.text('Alpha'), findsOneWidget);
+        expect(find.text('.bfly'), findsNothing);
+      },
+    );
+
     testWidgets(
       '${grid ? 'grid' : 'list'} page shows filenames while file contents load',
       (tester) async {

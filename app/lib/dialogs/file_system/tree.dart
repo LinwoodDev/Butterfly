@@ -31,13 +31,13 @@ class FileSystemDirectoryTreeViewState
     extends State<FileSystemDirectoryTreeView> {
   bool _expanded = false;
   late Future<FileSystemDirectory> _directoryFuture;
-  String _selected = '/';
 
   @override
   void initState() {
     super.initState();
-    _expanded = widget.initialExpanded;
-    _selected = widget.selectedPath;
+    _expanded =
+        widget.initialExpanded ||
+        universalPathContext.isWithin(widget.path, widget.selectedPath);
     _directoryFuture = load();
   }
 
@@ -52,9 +52,6 @@ class FileSystemDirectoryTreeViewState
     super.didUpdateWidget(oldWidget);
     if (oldWidget.path != widget.path) {
       setState(() => _directoryFuture = load());
-    }
-    if (oldWidget.selectedPath != widget.selectedPath) {
-      setState(() => _selected = widget.selectedPath);
     }
   }
 
@@ -99,19 +96,16 @@ class FileSystemDirectoryTreeViewState
                   tooltip: AppLocalizations.of(context).newFolder,
                 ),
                 onTap: () {
-                  if (_selected == widget.path) {
+                  if (widget.selectedPath == widget.path) {
                     setState(() {
                       _expanded = !_expanded;
                     });
                   } else {
-                    setState(() {
-                      _expanded = true;
-                      _selected = widget.path;
-                    });
-                    widget.onPathSelected(directory.path);
+                    setState(() => _expanded = true);
+                    widget.onPathSelected(widget.path);
                   }
                 },
-                selected: _selected == widget.path,
+                selected: widget.selectedPath == widget.path,
               ),
               if (_expanded)
                 Padding(
@@ -120,17 +114,15 @@ class FileSystemDirectoryTreeViewState
                     mainAxisSize: .min,
                     children: List.generate(children.length, (index) {
                       var current = children.elementAt(index);
+                      final path = widget.fileSystem.normalizePath(
+                        current.path,
+                      );
                       return FileSystemDirectoryTreeView(
+                        key: ValueKey(path),
                         fileSystem: widget.fileSystem,
-                        path: current.path,
-                        selectedPath: _selected,
-                        onPathSelected: (value) {
-                          setState(() {
-                            _selected = value;
-                            _expanded = true;
-                          });
-                          widget.onPathSelected(value);
-                        },
+                        path: path,
+                        selectedPath: widget.selectedPath,
+                        onPathSelected: widget.onPathSelected,
                       );
                     }),
                   ),
