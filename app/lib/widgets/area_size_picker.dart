@@ -2,6 +2,7 @@ import 'package:butterfly/src/generated/i18n/app_localizations.dart';
 import 'package:butterfly/helpers/number.dart';
 import 'package:butterfly_api/butterfly_api.dart';
 import 'package:flutter/foundation.dart' show precisionErrorTolerance;
+import 'package:material_leap/helpers.dart' show formatNumber;
 import 'package:material_ui/material_ui.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
@@ -32,8 +33,10 @@ class _AreaSizePickerState extends State<AreaSizePicker> {
   @override
   void initState() {
     super.initState();
-    _widthController = TextEditingController(text: widget.width.toString());
-    _heightController = TextEditingController(text: widget.height.toString());
+    _widthController = TextEditingController(text: formatNumber(widget.width));
+    _heightController = TextEditingController(
+      text: formatNumber(widget.height),
+    );
     _updateSelectedPreset(widget.width, widget.height);
 
     _widthController.addListener(_notifyChanged);
@@ -45,11 +48,13 @@ class _AreaSizePickerState extends State<AreaSizePicker> {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.width != widget.width || oldWidget.height != widget.height) {
       _isNotifying = true;
-      if (parseDoubleInput(_widthController.text) != widget.width) {
-        _widthController.text = widget.width.toString();
+      if (oldWidget.width != widget.width &&
+          parseDoubleInput(_widthController.text) != widget.width) {
+        _widthController.text = formatNumber(widget.width);
       }
-      if (parseDoubleInput(_heightController.text) != widget.height) {
-        _heightController.text = widget.height.toString();
+      if (oldWidget.height != widget.height &&
+          parseDoubleInput(_heightController.text) != widget.height) {
+        _heightController.text = formatNumber(widget.height);
       }
       _updateSelectedPreset(widget.width, widget.height);
       _isNotifying = false;
@@ -97,8 +102,8 @@ class _AreaSizePickerState extends State<AreaSizePicker> {
   void _applyPreset(AreaSizePreset preset) {
     _isNotifying = true;
     _selectedPreset = preset;
-    _widthController.text = preset.width.toString();
-    _heightController.text = preset.height.toString();
+    _widthController.text = formatNumber(preset.width);
+    _heightController.text = formatNumber(preset.height);
     widget.onChanged(Size(preset.width, preset.height));
     _isNotifying = false;
   }

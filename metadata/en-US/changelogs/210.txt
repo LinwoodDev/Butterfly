@@ -3,5 +3,6 @@
 * Fix moving folders to an ancestor without adding a trailing dot ([#1387](https://github.com/LinwoodDev/Butterfly/issues/1387))
 * Show full folder names when file extensions are hidden
 * Fix function-key shortcuts such as F12 after touching the canvas on Android ([#1384](https://github.com/LinwoodDev/Butterfly/issues/1384))
+* Remove unnecessary trailing zeros from area dimensions, coordinates, and other numeric fields, including sliders ([#1367](https://github.com/LinwoodDev/Butterfly/issues/1367))
 
 Read more here: https://linwood.dev/butterfly/2.6.4-rc.2
