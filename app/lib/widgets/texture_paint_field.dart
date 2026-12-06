@@ -17,7 +17,7 @@ enum _GradientKind { linear, radial }
 class TexturePaintField extends StatelessWidget {
   final ElementPaint value;
   final Widget title;
-  final ValueChanged<ElementPaint> onChanged;
+  final ValueChanged<ElementPaint Function(ElementPaint)> onChanged;
 
   const TexturePaintField({
     super.key,
@@ -40,11 +40,13 @@ class TexturePaintField extends StatelessWidget {
     bloc.add(AssetUpdated(path, data));
 
     onChanged(
-      ElementPaint.image(
-        source: path,
-        tint: value.previewColor,
-        blur: value.blur,
-      ),
+      (current) => current is ImageElementPaint
+          ? current.copyWith(source: path)
+          : ElementPaint.image(
+              source: path,
+              tint: current.previewColor,
+              blur: current.blur,
+            ),
     );
   }
 
@@ -60,11 +62,13 @@ class TexturePaintField extends StatelessWidget {
     bloc.add(AssetUpdated(path, data));
 
     onChanged(
-      ElementPaint.svg(
-        source: path,
-        tint: value.previewColor,
-        blur: value.blur,
-      ),
+      (current) => current is SvgElementPaint
+          ? current.copyWith(source: path)
+          : ElementPaint.svg(
+              source: path,
+              tint: current.previewColor,
+              blur: current.blur,
+            ),
     );
   }
 
@@ -77,8 +81,6 @@ class TexturePaintField extends StatelessWidget {
       GradientElementPaint() => _PaintKind.gradient,
       _ => _PaintKind.solid,
     };
-
-    final color = value.realColor;
 
     Widget paintKindPicker({required bool expanded}) {
       return SegmentedButton<_PaintKind>(
@@ -116,36 +118,37 @@ class TexturePaintField extends StatelessWidget {
           final background =
               state.page?.backgrounds.firstOrNull?.defaultColor ??
               SRGBColor.white;
-          final nextColor = color ?? getDefaultColor(background);
-
-          onChanged(switch (selected) {
-            _PaintKind.solid => ElementPaint.solid(
-              color: nextColor,
-              blur: value.blur,
-            ),
-            _PaintKind.gradient => switch (value) {
-              GradientElementPaint() => value,
-              _ => ElementPaint.gradient(
-                blur: value.blur,
-                gradient: ElementGradient.linear(
-                  stops: [
-                    ElementGradientStop(offset: 0, color: nextColor),
-                    ElementGradientStop(
-                      offset: 1,
-                      color: .white.withValues(a: nextColor.a),
-                    ),
-                  ],
-                ),
+          onChanged((current) {
+            final color = current.realColor ?? getDefaultColor(background);
+            return switch (selected) {
+              _PaintKind.solid => ElementPaint.solid(
+                color: color,
+                blur: current.blur,
               ),
-            },
-            _PaintKind.image => switch (value) {
-              ImageElementPaint() => value,
-              _ => ElementPaint.image(source: '', blur: value.blur),
-            },
-            _PaintKind.svg => switch (value) {
-              SvgElementPaint() => value,
-              _ => ElementPaint.svg(source: '', blur: value.blur),
-            },
+              _PaintKind.gradient => switch (current) {
+                GradientElementPaint() => current,
+                _ => ElementPaint.gradient(
+                  blur: current.blur,
+                  gradient: ElementGradient.linear(
+                    stops: [
+                      ElementGradientStop(offset: 0, color: color),
+                      ElementGradientStop(
+                        offset: 1,
+                        color: .white.withValues(a: color.a),
+                      ),
+                    ],
+                  ),
+                ),
+              },
+              _PaintKind.image => switch (current) {
+                ImageElementPaint() => current,
+                _ => ElementPaint.image(source: '', blur: current.blur),
+              },
+              _PaintKind.svg => switch (current) {
+                SvgElementPaint() => current,
+                _ => ElementPaint.svg(source: '', blur: current.blur),
+              },
+            };
           });
         },
       );
@@ -182,11 +185,11 @@ class TexturePaintField extends StatelessWidget {
         if (value case GradientElementPaint(:final gradient))
           _GradientPaintEditor(
             value: gradient,
-            onChanged: (gradient) {
-              onChanged(
-                ElementPaint.gradient(gradient: gradient, blur: value.blur),
-              );
-            },
+            onChanged: (change) => onChanged(
+              (current) => current is GradientElementPaint
+                  ? current.copyWith(gradient: change(current.gradient))
+                  : current,
+            ),
           )
         else
           ColorField(
@@ -196,36 +199,20 @@ class TexturePaintField extends StatelessWidget {
                   : loc.tint,
             ),
             value: value.previewColor.withValues(a: 255),
-            onChanged: (next) => onChanged(switch (value) {
-              ImageElementPaint(
-                :final source,
-                :final scale,
-                :final tint,
-                :final blur,
-              ) =>
-                ElementPaint.image(
-                  source: source,
-                  tint: next.withValues(a: tint.a),
-                  scale: scale,
-                  blur: blur,
+            onChanged: (next) => onChanged(
+              (current) => switch (current) {
+                ImageElementPaint() => current.copyWith(
+                  tint: next.withValues(a: current.tint.a),
                 ),
-              SvgElementPaint(
-                :final source,
-                :final scale,
-                :final tint,
-                :final blur,
-              ) =>
-                ElementPaint.svg(
-                  source: source,
-                  tint: next.withValues(a: tint.a),
-                  scale: scale,
-                  blur: blur,
+                SvgElementPaint() => current.copyWith(
+                  tint: next.withValues(a: current.tint.a),
                 ),
-              _ => ElementPaint.solid(
-                color: next.withValues(a: value.previewColor.a),
-                blur: value.blur,
-              ),
-            }),
+                SolidElementPaint() => current.copyWith(
+                  color: next.withValues(a: current.color.a),
+                ),
+                GradientElementPaint() => current,
+              },
+            ),
           ),
 
         ExactSlider(
@@ -236,7 +223,8 @@ class TexturePaintField extends StatelessWidget {
           sliderStep: 1,
           min: 0,
           defaultValue: 255,
-          onChangeEnd: (alpha) => onChanged(value.withAlpha(alpha.toInt())),
+          onChangeEnd: (alpha) =>
+              onChanged((current) => current.withAlpha(alpha.toInt())),
         ),
         ExactSlider(
           value: value.blur,
@@ -245,7 +233,8 @@ class TexturePaintField extends StatelessWidget {
           max: 50,
           sliderStep: 1,
           defaultValue: 0,
-          onChangeEnd: (blur) => onChanged(value.copyWith(blur: blur)),
+          onChangeEnd: (blur) =>
+              onChanged((current) => current.copyWith(blur: blur)),
         ),
 
         if (value case ImageElementPaint(:final source, :final scale)) ...[
@@ -266,8 +255,11 @@ class TexturePaintField extends StatelessWidget {
             max: 8,
             sliderStep: 0.1,
             defaultValue: 1,
-            onChangeEnd: (next) =>
-                onChanged((value as ImageElementPaint).copyWith(scale: next)),
+            onChangeEnd: (next) => onChanged(
+              (current) => current is ImageElementPaint
+                  ? current.copyWith(scale: next)
+                  : current,
+            ),
           ),
         ] else if (value case SvgElementPaint(:final source, :final scale)) ...[
           ListTile(
@@ -290,8 +282,11 @@ class TexturePaintField extends StatelessWidget {
             max: 8,
             sliderStep: 0.1,
             defaultValue: 1,
-            onChangeEnd: (next) =>
-                onChanged((value as SvgElementPaint).copyWith(scale: next)),
+            onChangeEnd: (next) => onChanged(
+              (current) => current is SvgElementPaint
+                  ? current.copyWith(scale: next)
+                  : current,
+            ),
           ),
         ],
       ],
@@ -301,7 +296,7 @@ class TexturePaintField extends StatelessWidget {
 
 class _GradientPaintEditor extends StatelessWidget {
   final ElementGradient value;
-  final ValueChanged<ElementGradient> onChanged;
+  final ValueChanged<ElementGradient Function(ElementGradient)> onChanged;
 
   const _GradientPaintEditor({required this.value, required this.onChanged});
 
@@ -309,29 +304,6 @@ class _GradientPaintEditor extends StatelessWidget {
     LinearElementGradient() => _GradientKind.linear,
     RadialElementGradient() => _GradientKind.radial,
   };
-
-  List<ElementGradientStop> get stops => switch (value) {
-    LinearElementGradient(:final stops) => stops,
-    RadialElementGradient(:final stops) => stops,
-  };
-
-  ElementGradient _withStops(List<ElementGradientStop> stops) {
-    return switch (value) {
-      LinearElementGradient() => (value as LinearElementGradient).copyWith(
-        stops: stops,
-      ),
-      RadialElementGradient() => (value as RadialElementGradient).copyWith(
-        stops: stops,
-      ),
-    };
-  }
-
-  ElementGradient _convertTo(_GradientKind nextKind) {
-    return switch (nextKind) {
-      _GradientKind.linear => ElementGradient.linear(),
-      _GradientKind.radial => ElementGradient.radial(),
-    };
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -359,7 +331,18 @@ class _GradientPaintEditor extends StatelessWidget {
             onSelectionChanged: (selection) {
               final selected = selection.first;
               if (selected == kind) return;
-              onChanged(_convertTo(selected));
+              onChanged(
+                (current) => switch (selected) {
+                  _GradientKind.linear =>
+                    current is LinearElementGradient
+                        ? current
+                        : ElementGradient.linear(stops: current.stops),
+                  _GradientKind.radial =>
+                    current is RadialElementGradient
+                        ? current
+                        : ElementGradient.radial(stops: current.stops),
+                },
+              );
             },
           ),
         ),
@@ -376,8 +359,10 @@ class _GradientPaintEditor extends StatelessWidget {
         },
 
         _GradientStopsEditor(
-          stops: stops,
-          onChanged: (next) => onChanged(_withStops(next)),
+          stops: value.stops,
+          onChanged: (change) => onChanged(
+            (current) => current.copyWith(stops: change(current.stops)),
+          ),
         ),
       ],
     );
@@ -386,7 +371,7 @@ class _GradientPaintEditor extends StatelessWidget {
 
 class _LinearGradientEditor extends StatelessWidget {
   final LinearElementGradient value;
-  final ValueChanged<ElementGradient> onChanged;
+  final ValueChanged<ElementGradient Function(ElementGradient)> onChanged;
 
   const _LinearGradientEditor({required this.value, required this.onChanged});
 
@@ -398,12 +383,20 @@ class _LinearGradientEditor extends StatelessWidget {
         OffsetListTile(
           title: Text(loc.start),
           value: value.start.toOffset(),
-          onChanged: (next) => onChanged(value.copyWith(start: next.toPoint())),
+          onChanged: (next) => onChanged(
+            (current) => current is LinearElementGradient
+                ? current.copyWith(start: next.toPoint())
+                : current,
+          ),
         ),
         OffsetListTile(
           title: Text(loc.end),
           value: value.end.toOffset(),
-          onChanged: (next) => onChanged(value.copyWith(end: next.toPoint())),
+          onChanged: (next) => onChanged(
+            (current) => current is LinearElementGradient
+                ? current.copyWith(end: next.toPoint())
+                : current,
+          ),
         ),
       ],
     );
@@ -412,7 +405,7 @@ class _LinearGradientEditor extends StatelessWidget {
 
 class _RadialGradientEditor extends StatelessWidget {
   final RadialElementGradient value;
-  final ValueChanged<ElementGradient> onChanged;
+  final ValueChanged<ElementGradient Function(ElementGradient)> onChanged;
 
   const _RadialGradientEditor({required this.value, required this.onChanged});
 
@@ -426,8 +419,11 @@ class _RadialGradientEditor extends StatelessWidget {
         OffsetListTile(
           title: Text(loc.center),
           value: value.center.toOffset(),
-          onChanged: (next) =>
-              onChanged(value.copyWith(center: next.toPoint())),
+          onChanged: (next) => onChanged(
+            (current) => current is RadialElementGradient
+                ? current.copyWith(center: next.toPoint())
+                : current,
+          ),
         ),
         ExactSlider(
           value: value.radius,
@@ -436,7 +432,11 @@ class _RadialGradientEditor extends StatelessWidget {
           max: 2,
           sliderStep: 0.1,
           defaultValue: 0.5,
-          onChangeEnd: (next) => onChanged(value.copyWith(radius: next)),
+          onChangeEnd: (next) => onChanged(
+            (current) => current is RadialElementGradient
+                ? current.copyWith(radius: next)
+                : current,
+          ),
         ),
         SwitchListTile(
           secondary: const PhosphorIcon(PhosphorIconsLight.crosshair),
@@ -445,10 +445,12 @@ class _RadialGradientEditor extends StatelessWidget {
           value: focal != null,
           onChanged: (enabled) {
             onChanged(
-              value.copyWith(
-                focal: enabled ? value.center : null,
-                focalRadius: enabled ? value.focalRadius : 0,
-              ),
+              (current) => current is RadialElementGradient
+                  ? current.copyWith(
+                      focal: enabled ? current.focal ?? current.center : null,
+                      focalRadius: enabled ? current.focalRadius : 0,
+                    )
+                  : current,
             );
           },
         ),
@@ -456,8 +458,11 @@ class _RadialGradientEditor extends StatelessWidget {
           OffsetListTile(
             title: Text(loc.focal),
             value: focal.toOffset(),
-            onChanged: (next) =>
-                onChanged(value.copyWith(focal: next.toPoint())),
+            onChanged: (next) => onChanged(
+              (current) => current is RadialElementGradient
+                  ? current.copyWith(focal: next.toPoint())
+                  : current,
+            ),
           ),
           ExactSlider(
             value: value.focalRadius ?? 0,
@@ -466,7 +471,11 @@ class _RadialGradientEditor extends StatelessWidget {
             max: 2,
             sliderStep: 0.1,
             defaultValue: 0,
-            onChangeEnd: (next) => onChanged(value.copyWith(focalRadius: next)),
+            onChangeEnd: (next) => onChanged(
+              (current) => current is RadialElementGradient
+                  ? current.copyWith(focalRadius: next)
+                  : current,
+            ),
           ),
         ],
       ],
@@ -503,19 +512,20 @@ double _findNewStopOffset(List<ElementGradientStop> stops) {
 
 class _GradientStopsEditor extends StatelessWidget {
   final List<ElementGradientStop> stops;
-  final ValueChanged<List<ElementGradientStop>> onChanged;
+  final ValueChanged<
+    List<ElementGradientStop> Function(List<ElementGradientStop>)
+  >
+  onChanged;
 
   const _GradientStopsEditor({required this.stops, required this.onChanged});
 
-  List<ElementGradientStop> get effectiveStops {
-    if (stops.isEmpty) return defaultGradientStops;
-    return stops;
-  }
+  List<ElementGradientStop> _effectiveStops(List<ElementGradientStop> stops) =>
+      stops.isEmpty ? defaultGradientStops : stops;
 
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context);
-    final items = effectiveStops;
+    final items = _effectiveStops(stops);
 
     return ExpansionTile(
       leading: const PhosphorIcon(PhosphorIconsLight.listBullets),
@@ -527,15 +537,19 @@ class _GradientStopsEditor extends StatelessWidget {
             index: indexed.$1,
             value: indexed.$2,
             canRemove: items.length > 2,
-            onChanged: (next) {
-              final copy = [...items];
-              copy[indexed.$1] = next;
-              onChanged(_sortStops(copy));
-            },
-            onRemove: () {
-              final copy = [...items]..removeAt(indexed.$1);
-              onChanged(_sortStops(copy));
-            },
+            onChanged: (change) => onChanged((current) {
+              final copy = [..._effectiveStops(current)];
+              if (indexed.$1 >= copy.length) return current;
+              copy[indexed.$1] = change(copy[indexed.$1]);
+              return _sortStops(copy);
+            }),
+            onRemove: () => onChanged((current) {
+              if (current.length <= 2 || indexed.$1 >= current.length) {
+                return current;
+              }
+              final copy = [...current]..removeAt(indexed.$1);
+              return _sortStops(copy);
+            }),
           ),
         Padding(
           padding: const EdgeInsets.all(8),
@@ -544,19 +558,18 @@ class _GradientStopsEditor extends StatelessWidget {
             child: OutlinedButton.icon(
               icon: const PhosphorIcon(PhosphorIconsLight.plus),
               label: Text(loc.addStop),
-              onPressed: () {
+              onPressed: () => onChanged((current) {
+                final items = _effectiveStops(current);
                 final nextOffset = _findNewStopOffset(items);
                 final nextColor = items.isEmpty
                     ? SRGBColor.black
                     : items.last.color;
 
-                onChanged(
-                  _sortStops([
-                    ...items,
-                    ElementGradientStop(offset: nextOffset, color: nextColor),
-                  ]),
-                );
-              },
+                return _sortStops([
+                  ...items,
+                  ElementGradientStop(offset: nextOffset, color: nextColor),
+                ]);
+              }),
             ),
           ),
         ),
@@ -569,7 +582,8 @@ class _GradientStopField extends StatelessWidget {
   final int index;
   final ElementGradientStop value;
   final bool canRemove;
-  final ValueChanged<ElementGradientStop> onChanged;
+  final ValueChanged<ElementGradientStop Function(ElementGradientStop)>
+  onChanged;
   final VoidCallback onRemove;
 
   const _GradientStopField({
@@ -598,7 +612,10 @@ class _GradientStopField extends StatelessWidget {
           title: Text(LeapLocalizations.of(context).color),
           value: value.color.withValues(a: 255),
           onChanged: (next) {
-            onChanged(value.copyWith(color: next.withValues(a: value.color.a)));
+            onChanged(
+              (current) =>
+                  current.copyWith(color: next.withValues(a: current.color.a)),
+            );
           },
         ),
         ExactSlider(
@@ -609,7 +626,7 @@ class _GradientStopField extends StatelessWidget {
           sliderStep: 0.1,
           defaultValue: index == 0 ? 0 : 1,
           onChangeEnd: (next) {
-            onChanged(value.copyWith(offset: next));
+            onChanged((current) => current.copyWith(offset: next));
           },
         ),
         ExactSlider(
@@ -622,7 +639,9 @@ class _GradientStopField extends StatelessWidget {
           defaultValue: 255,
           onChangeEnd: (next) {
             onChanged(
-              value.copyWith(color: value.color.withValues(a: next.toInt())),
+              (current) => current.copyWith(
+                color: current.color.withValues(a: next.toInt()),
+              ),
             );
           },
         ),

@@ -30,13 +30,15 @@ class LabelElementSelection extends ElementSelection<PadElement> {
       ),
       ConstraintView(
         initialConstraint: element.constraint,
-        onChanged: (constraint) => updateElements(
+        onChanged: (change) => updateElements(
           context,
           elements
               .map(
                 (e) => switch (e) {
-                  TextElement e => e.copyWith(constraint: constraint),
-                  MarkdownElement e => e.copyWith(constraint: constraint),
+                  TextElement e => e.copyWith(constraint: change(e.constraint)),
+                  MarkdownElement e => e.copyWith(
+                    constraint: change(e.constraint),
+                  ),
                   _ => e,
                 },
               )

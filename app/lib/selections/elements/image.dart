@@ -11,9 +11,11 @@ class ImageElementSelection extends ElementSelection<ImageElement> {
       ConstraintsView(
         enableScaled: true,
         initialConstraints: element.constraints,
-        onChanged: (constraints) => updateElements(
+        onChanged: (change) => updateElements(
           context,
-          elements.map((e) => e.copyWith(constraints: constraints)).toList(),
+          elements
+              .map((e) => e.copyWith(constraints: change(e.constraints)))
+              .toList(),
         ),
       ),
     ];

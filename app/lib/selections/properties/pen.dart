@@ -7,7 +7,7 @@ class PenPropertySelection extends PropertySelection<PenProperty> {
   List<Widget> build(
     BuildContext context,
     PenProperty property,
-    ValueChanged<PenProperty> onChanged,
+    ValueChanged<PenProperty Function(PenProperty)> onChanged,
   ) => [
     ExactSlider(
       header: Text(AppLocalizations.of(context).strokeWidth),
@@ -17,7 +17,7 @@ class PenPropertySelection extends PropertySelection<PenProperty> {
       sliderStep: 1,
       defaultValue: 5,
       onChangeEnd: (value) =>
-          onChanged((property as dynamic).copyWith(strokeWidth: value)),
+          onChanged((current) => current.copyWith(strokeWidth: value)),
     ),
     ExactSlider(
       header: Text(AppLocalizations.of(context).thinning),
@@ -27,7 +27,7 @@ class PenPropertySelection extends PropertySelection<PenProperty> {
       sliderStep: 0.1,
       defaultValue: .4,
       onChangeEnd: (value) =>
-          onChanged((property as dynamic).copyWith(thinning: value)),
+          onChanged((current) => current.copyWith(thinning: value)),
     ),
     ExactSlider(
       header: Text(AppLocalizations.of(context).smoothing),
@@ -37,7 +37,7 @@ class PenPropertySelection extends PropertySelection<PenProperty> {
       sliderStep: 0.1,
       defaultValue: .5,
       onChangeEnd: (value) =>
-          onChanged((property as dynamic).copyWith(smoothing: value)),
+          onChanged((current) => current.copyWith(smoothing: value)),
     ),
     ExactSlider(
       header: Text(AppLocalizations.of(context).streamline),
@@ -47,17 +47,21 @@ class PenPropertySelection extends PropertySelection<PenProperty> {
       sliderStep: 0.1,
       defaultValue: 0.3,
       onChangeEnd: (value) =>
-          onChanged((property as dynamic).copyWith(streamline: value)),
+          onChanged((current) => current.copyWith(streamline: value)),
     ),
     TexturePaintField(
       value: property.paint,
       title: Text(AppLocalizations.of(context).stroke),
-      onChanged: (paint) => onChanged(property.copyWith(paint: paint)),
+      onChanged: (change) => onChanged(
+        (current) => current.copyWith(paint: change(current.paint)),
+      ),
     ),
     TexturePaintField(
       value: property.fillPaint,
       title: Text(AppLocalizations.of(context).fill),
-      onChanged: (paint) => onChanged(property.copyWith(fillPaint: paint)),
+      onChanged: (change) => onChanged(
+        (current) => current.copyWith(fillPaint: change(current.fillPaint)),
+      ),
     ),
   ];
 }

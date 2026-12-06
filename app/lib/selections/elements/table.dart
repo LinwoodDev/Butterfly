@@ -34,17 +34,19 @@ class TableElementSelection extends ElementSelection<TableElement> {
       _TableBorderControls(
         value: element.border,
         title: AppLocalizations.of(context).border,
-        onChanged: (value) => updateElements(
+        onChanged: (change) => updateElements(
           context,
-          elements.map((e) => e.copyWith(border: value)).toList(),
+          elements.map((e) => e.copyWith(border: change(e.border))).toList(),
         ),
       ),
       _TableColorControls(
         value: element.fillColor,
         title: AppLocalizations.of(context).fill,
-        onChanged: (value) => updateElements(
+        onChanged: (change) => updateElements(
           context,
-          elements.map((e) => e.copyWith(fillColor: value)).toList(),
+          elements
+              .map((e) => e.copyWith(fillColor: change(e.fillColor)))
+              .toList(),
         ),
       ),
     ];
@@ -67,18 +69,39 @@ class TableElementSelection extends ElementSelection<TableElement> {
         title: axis == .horizontal
             ? AppLocalizations.of(context).horizontalBorder
             : AppLocalizations.of(context).verticalBorder,
-        onChanged: (border) => updateElements(context, [
-          elements.first.setBorderLine(axis, line, border),
-        ]),
+        onChanged: (change) {
+          var updated = elements.first;
+          for (
+            var segment = 0;
+            segment < updated.borderSegmentCount(axis);
+            segment++
+          ) {
+            updated = updated.setBorder(
+              axis,
+              line,
+              segment,
+              change(updated.borderAt(axis, line, segment)),
+            );
+          }
+          updateElements(context, [updated]);
+        },
       ),
     ],
     TableBorderTarget(:final axis, :final line, :final segment) => [
       _TableBorderControls(
         value: element.borderAt(axis, line, segment),
         title: AppLocalizations.of(context).cellBorder,
-        onChanged: (border) => updateElements(context, [
-          elements.first.setBorder(axis, line, segment, border),
-        ]),
+        onChanged: (change) {
+          final current = elements.first;
+          updateElements(context, [
+            current.setBorder(
+              axis,
+              line,
+              segment,
+              change(current.borderAt(axis, line, segment)),
+            ),
+          ]);
+        },
       ),
     ],
   };
@@ -139,12 +162,18 @@ class TableElementSelection extends ElementSelection<TableElement> {
       _TableColorControls(
         value: element.cellAt(row, column).fillColor,
         title: AppLocalizations.of(context).cellColor,
-        onChanged: (color) => updateElements(context, [
+        onChanged: (change) => updateElements(context, [
           updateCells(
             (element, cell) => element.setCell(
               cell.row,
               cell.column,
-              element.cellAt(cell.row, cell.column).copyWith(fillColor: color),
+              element
+                  .cellAt(cell.row, cell.column)
+                  .copyWith(
+                    fillColor: change(
+                      element.cellAt(cell.row, cell.column).fillColor,
+                    ),
+                  ),
             ),
           ),
         ]),
@@ -152,10 +181,10 @@ class TableElementSelection extends ElementSelection<TableElement> {
       _TableBorderControls(
         value: element.borderAt(TableAxis.horizontal, row, column),
         title: AppLocalizations.of(context).cellBorders,
-        onChanged: (border) => updateElements(context, [
+        onChanged: (change) => updateElements(context, [
           updateCells(
             (element, cell) =>
-                element.setCellBorders(cell.row, cell.column, border),
+                element.updateCellBorders(cell.row, cell.column, change),
           ),
         ]),
       ),

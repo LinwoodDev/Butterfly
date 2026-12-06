@@ -23,9 +23,8 @@ class PdfElementSelection extends ElementSelection<PdfElement> {
           context,
           elements
               .map(
-                (e) => e.copyWith(
-                  background: color.withValues(a: element.background.a),
-                ),
+                (e) =>
+                    e.copyWith(background: color.withValues(a: e.background.a)),
               )
               .toList(),
         ),

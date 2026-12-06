@@ -10,7 +10,8 @@ import 'package:phosphor_flutter/phosphor_flutter.dart';
 class ConstraintsView extends StatefulWidget {
   final ElementConstraints? initialConstraints;
   final bool enableScaled;
-  final ValueChanged<ElementConstraints?> onChanged;
+  final ValueChanged<ElementConstraints? Function(ElementConstraints?)>
+  onChanged;
   const ConstraintsView({
     super.key,
     this.enableScaled = true,
@@ -32,11 +33,11 @@ class _ConstraintsViewState extends State<ConstraintsView> {
     constraints = widget.initialConstraints;
   }
 
-  void _onChanged(ElementConstraints? constraints) {
+  void _onChanged(ElementConstraints? Function(ElementConstraints?) change) {
     setState(() {
-      this.constraints = constraints;
+      constraints = change(constraints);
     });
-    widget.onChanged(constraints);
+    widget.onChanged(change);
   }
 
   @override
@@ -84,7 +85,7 @@ class _ConstraintsViewState extends State<ConstraintsView> {
                   onSelected: (value) {
                     final constraint = all[value];
                     if (constraint != null) {
-                      _onChanged(constraint);
+                      _onChanged((_) => constraint);
                     }
                   },
                 ),
@@ -100,7 +101,8 @@ class _ConstraintsViewState extends State<ConstraintsView> {
 
 class _FixedConstraintsContent extends StatelessWidget {
   final FixedElementConstraints constraints;
-  final ValueChanged<ElementConstraints?> onChanged;
+  final ValueChanged<ElementConstraints? Function(ElementConstraints?)>
+  onChanged;
   const _FixedConstraintsContent({
     required this.constraints,
     required this.onChanged,
@@ -120,7 +122,11 @@ class _FixedConstraintsContent extends StatelessWidget {
           onFieldSubmitted: (value) {
             final parsed = parseDoubleInput(value);
             if (parsed == null) return;
-            onChanged(constraints.copyWith(width: parsed));
+            onChanged(
+              (current) => current is FixedElementConstraints
+                  ? current.copyWith(width: parsed)
+                  : current,
+            );
           },
           initialValue: constraints.width.toStringAsFixed(2),
         ),
@@ -134,7 +140,11 @@ class _FixedConstraintsContent extends StatelessWidget {
           onFieldSubmitted: (value) {
             final parsed = parseDoubleInput(value);
             if (parsed == null) return;
-            onChanged(constraints.copyWith(height: parsed));
+            onChanged(
+              (current) => current is FixedElementConstraints
+                  ? current.copyWith(height: parsed)
+                  : current,
+            );
           },
           initialValue: constraints.height.toStringAsFixed(2),
         ),
@@ -145,7 +155,8 @@ class _FixedConstraintsContent extends StatelessWidget {
 
 class _ScaledConstraintsContent extends StatelessWidget {
   final ScaledElementConstraints constraints;
-  final ValueChanged<ElementConstraints?> onChanged;
+  final ValueChanged<ElementConstraints? Function(ElementConstraints?)>
+  onChanged;
   const _ScaledConstraintsContent({
     required this.constraints,
     required this.onChanged,
@@ -163,8 +174,11 @@ class _ScaledConstraintsContent extends StatelessWidget {
           sliderStep: 0.1,
           defaultValue: 1,
           value: constraints.scaleX,
-          onChangeEnd: (value) =>
-              onChanged(constraints.copyWith(scaleX: value)),
+          onChangeEnd: (value) => onChanged(
+            (current) => current is ScaledElementConstraints
+                ? current.copyWith(scaleX: value)
+                : current,
+          ),
         ),
         ExactSlider(
           header: const Text('Y'),
@@ -173,8 +187,11 @@ class _ScaledConstraintsContent extends StatelessWidget {
           sliderStep: 0.1,
           defaultValue: 1,
           value: constraints.scaleY,
-          onChangeEnd: (value) =>
-              onChanged(constraints.copyWith(scaleY: value)),
+          onChangeEnd: (value) => onChanged(
+            (current) => current is ScaledElementConstraints
+                ? current.copyWith(scaleY: value)
+                : current,
+          ),
         ),
       ],
     );
@@ -183,7 +200,8 @@ class _ScaledConstraintsContent extends StatelessWidget {
 
 class _DynamicConstraintsContent extends StatelessWidget {
   final DynamicElementConstraints constraints;
-  final ValueChanged<ElementConstraints?> onChanged;
+  final ValueChanged<ElementConstraints? Function(ElementConstraints?)>
+  onChanged;
   const _DynamicConstraintsContent({
     required this.constraints,
     required this.onChanged,
@@ -203,7 +221,11 @@ class _DynamicConstraintsContent extends StatelessWidget {
           onFieldSubmitted: (value) {
             final parsed = parseDoubleInput(value);
             if (parsed == null) return;
-            onChanged(constraints.copyWith(width: parsed));
+            onChanged(
+              (current) => current is DynamicElementConstraints
+                  ? current.copyWith(width: parsed)
+                  : current,
+            );
           },
           initialValue: constraints.width.toStringAsFixed(2),
         ),
@@ -217,7 +239,11 @@ class _DynamicConstraintsContent extends StatelessWidget {
           onFieldSubmitted: (value) {
             final parsed = parseDoubleInput(value);
             if (parsed == null) return;
-            onChanged(constraints.copyWith(height: parsed));
+            onChanged(
+              (current) => current is DynamicElementConstraints
+                  ? current.copyWith(height: parsed)
+                  : current,
+            );
           },
           initialValue: constraints.height.toStringAsFixed(2),
         ),
@@ -231,7 +257,11 @@ class _DynamicConstraintsContent extends StatelessWidget {
           onFieldSubmitted: (value) {
             final parsed = parseDoubleInput(value);
             if (parsed == null) return;
-            onChanged(constraints.copyWith(aspectRatio: parsed));
+            onChanged(
+              (current) => current is DynamicElementConstraints
+                  ? current.copyWith(aspectRatio: parsed)
+                  : current,
+            );
           },
           initialValue: constraints.aspectRatio.toStringAsFixed(2),
         ),
@@ -240,9 +270,9 @@ class _DynamicConstraintsContent extends StatelessWidget {
           value: constraints.includeArea,
           onChanged: (value) {
             onChanged(
-              constraints.copyWith(
-                includeArea: value ?? constraints.includeArea,
-              ),
+              (current) => current is DynamicElementConstraints && value != null
+                  ? current.copyWith(includeArea: value)
+                  : current,
             );
           },
           title: Text(AppLocalizations.of(context).includeArea),
@@ -254,7 +284,7 @@ class _DynamicConstraintsContent extends StatelessWidget {
 
 class ConstraintView extends StatefulWidget {
   final ElementConstraint initialConstraint;
-  final ValueChanged<ElementConstraint> onChanged;
+  final ValueChanged<ElementConstraint Function(ElementConstraint)> onChanged;
   const ConstraintView({
     super.key,
     required this.initialConstraint,
@@ -274,11 +304,11 @@ class _ConstraintViewState extends State<ConstraintView> {
     constraint = widget.initialConstraint;
   }
 
-  void _onChanged(ElementConstraint constraint) {
+  void _onChanged(ElementConstraint Function(ElementConstraint) change) {
     setState(() {
-      this.constraint = constraint;
+      constraint = change(constraint);
     });
-    widget.onChanged(constraint);
+    widget.onChanged(change);
   }
 
   @override
@@ -305,7 +335,7 @@ class _ConstraintViewState extends State<ConstraintView> {
                 onFieldSubmitted: (value) {
                   final parsed = parseDoubleInput(value);
                   if (parsed == null) return;
-                  _onChanged(constraint.copyWith(size: parsed));
+                  _onChanged((current) => current.copyWith(size: parsed));
                 },
                 initialValue: constraint.size.toStringAsFixed(2),
               ),
@@ -319,7 +349,7 @@ class _ConstraintViewState extends State<ConstraintView> {
                 onFieldSubmitted: (value) {
                   final parsed = parseDoubleInput(value);
                   if (parsed == null) return;
-                  _onChanged(constraint.copyWith(length: parsed));
+                  _onChanged((current) => current.copyWith(length: parsed));
                 },
                 initialValue: constraint.length.toStringAsFixed(2),
               ),
@@ -328,9 +358,9 @@ class _ConstraintViewState extends State<ConstraintView> {
                 value: constraint.includeArea,
                 onChanged: (value) {
                   _onChanged(
-                    constraint.copyWith(
-                      includeArea: value ?? constraint.includeArea,
-                    ),
+                    (current) => value == null
+                        ? current
+                        : current.copyWith(includeArea: value),
                   );
                 },
                 title: Text(AppLocalizations.of(context).includeArea),

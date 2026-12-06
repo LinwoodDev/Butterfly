@@ -14,9 +14,12 @@ class __ShapeDetectionViewState extends State<_ShapeDetectionView> {
   bool _isPanelOpen = false;
 
   void _updateShapeDetectionTime(double value) {
-    widget.update(context, [
-      widget.selected.first.copyWith(shapeDetectionTime: value),
-    ]);
+    widget.update(
+      context,
+      widget.selected
+          .map((tool) => tool.copyWith(shapeDetectionTime: value))
+          .toList(),
+    );
   }
 
   void _updateShapeDetectionEnabled(bool? value) {
@@ -87,9 +90,9 @@ class PenToolSelection extends ToolSelection<PenTool> {
   @override
   List<Widget> buildProperties(BuildContext context) {
     final property = selected.first.property;
-    void updateProperty(PenProperty property) => update(
+    void updateProperty(PenProperty Function(PenProperty) change) => update(
       context,
-      selected.map((e) => e.copyWith(property: property)).toList(),
+      selected.map((e) => e.copyWith(property: change(e.property))).toList(),
     );
     return [
       ...super.buildProperties(context),

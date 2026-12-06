@@ -7,5 +7,7 @@
 * Remove unnecessary trailing zeros from area dimensions, coordinates, and other numeric fields, including sliders ([#1367](https://github.com/LinwoodDev/Butterfly/issues/1367))
 * Improve selection bounds for pen strokes, polygons, and lines so the outline and rotation pivot better match the drawing
 * Align SVG export backgrounds and grids with the PNG preview ([#1389](https://github.com/LinwoodDev/Butterfly/issues/1389))
+* Fix property edits on multiple selected objects or tools overwriting unrelated settings ([#1390](https://github.com/LinwoodDev/Butterfly/issues/1390))
+* Upgrade to flutter 3.50.2
 
 Read more here: https://linwood.dev/butterfly/2.6.4-rc.2

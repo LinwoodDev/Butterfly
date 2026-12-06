@@ -8,10 +8,13 @@ class PolygonToolSelection extends ToolSelection<PolygonTool> {
   @override
   List<Widget> buildProperties(BuildContext context) {
     final property = selected.first.property;
-    void updateProperty(PolygonProperty property) => update(
-      context,
-      selected.map((e) => e.copyWith(property: property)).toList(),
-    );
+    void updateProperty(PolygonProperty Function(PolygonProperty) change) =>
+        update(
+          context,
+          selected
+              .map((e) => e.copyWith(property: change(e.property)))
+              .toList(),
+        );
     return [
       ...super.buildProperties(context),
       ..._propertySelection.build(context, property, updateProperty),

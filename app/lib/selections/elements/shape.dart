@@ -5,55 +5,42 @@ class ShapeElementSelection extends ElementSelection<ShapeElement> {
 
   @override
   List<Widget> buildProperties(BuildContext context) {
-    final element = selected.first.element;
+    final property = selected.first.element.property;
+    void updateProperty(ShapeProperty Function(ShapeProperty) change) =>
+        updateElements(
+          context,
+          elements
+              .map((e) => e.copyWith(property: change(e.property)))
+              .toList(),
+        );
     return [
       ...super.buildProperties(context),
       TexturePaintField(
         title: Text(LeapLocalizations.of(context).color),
-        value: element.property.paint,
-        onChanged: (paint) => updateElements(
-          context,
-          elements
-              .map(
-                (e) => e.copyWith(property: e.property.copyWith(paint: paint)),
-              )
-              .toList(),
+        value: property.paint,
+        onChanged: (change) => updateProperty(
+          (current) => current.copyWith(paint: change(current.paint)),
         ),
       ),
       ExactSlider(
         header: Text(AppLocalizations.of(context).strokeWidth),
-        value: element.property.strokeWidth,
+        value: property.strokeWidth,
         min: 0,
         max: 70,
         sliderStep: 1,
         defaultValue: 5,
-        onChangeEnd: (value) => updateElements(
-          context,
-          elements
-              .map(
-                (e) => e.copyWith(
-                  property: e.property.copyWith(strokeWidth: value),
-                ),
-              )
-              .toList(),
-        ),
+        onChangeEnd: (value) =>
+            updateProperty((current) => current.copyWith(strokeWidth: value)),
       ),
-      _ShapeElementStrokeStyleSection(
-        property: element.property,
-        onPropertyChanged: (property) => updateElements(
-          context,
-          elements.map((e) => e.copyWith(property: property)).toList(),
-        ),
+      _StrokeStyleSection(
+        property: property,
+        onPropertyChanged: updateProperty,
+        showDisabledLengths: true,
       ),
       ShapeView(
-        shape: element.property.shape,
-        onChanged: (value) => updateElements(
-          context,
-          elements
-              .map(
-                (e) => e.copyWith(property: e.property.copyWith(shape: value)),
-              )
-              .toList(),
+        shape: property.shape,
+        onChanged: (change) => updateProperty(
+          (current) => current.copyWith(shape: change(current.shape)),
         ),
       ),
     ];
@@ -74,91 +61,4 @@ class ShapeElementSelection extends ElementSelection<ShapeElement> {
   @override
   String getLocalizedName(BuildContext context) =>
       AppLocalizations.of(context).shape;
-}
-
-class _ShapeElementStrokeStyleSection extends StatefulWidget {
-  final ShapeProperty property;
-  final ValueChanged<ShapeProperty> onPropertyChanged;
-
-  const _ShapeElementStrokeStyleSection({
-    required this.property,
-    required this.onPropertyChanged,
-  });
-
-  @override
-  State<_ShapeElementStrokeStyleSection> createState() =>
-      _ShapeElementStrokeStyleSectionState();
-}
-
-class _ShapeElementStrokeStyleSectionState
-    extends State<_ShapeElementStrokeStyleSection> {
-  bool _advancedExpanded = false;
-
-  @override
-  Widget build(BuildContext context) {
-    final property = widget.property;
-    final isStyled = property.strokeStyle != .solid;
-
-    return ExpansionPanelList(
-      expansionCallback: (index, isExpanded) {
-        setState(() {
-          _advancedExpanded = isExpanded;
-        });
-      },
-      children: [
-        ExpansionPanel(
-          canTapOnHeader: true,
-          isExpanded: _advancedExpanded,
-          headerBuilder: (context, isExpanded) => ListTile(
-            title: Text(AppLocalizations.of(context).strokeStyle),
-            trailing: DropdownMenu<StrokeStyle>(
-              initialSelection: property.strokeStyle,
-              dropdownMenuEntries: StrokeStyle.values
-                  .map(
-                    (e) => DropdownMenuEntry(
-                      label: e.getLocalizedName(context),
-                      value: e,
-                      leadingIcon: Icon(e.icon()),
-                    ),
-                  )
-                  .toList(),
-              onSelected: (value) => widget.onPropertyChanged(
-                property.copyWith(strokeStyle: value ?? StrokeStyle.solid),
-              ),
-            ),
-          ),
-          body: Column(
-            children: [
-              ExactSlider(
-                header: Text(AppLocalizations.of(context).dashLength),
-                value: property.dashMultiplier,
-                min: 0.1,
-                max: 5,
-                sliderStep: 0.1,
-                defaultValue: 1,
-                onChangeEnd: isStyled
-                    ? (value) => widget.onPropertyChanged(
-                        property.copyWith(dashMultiplier: value),
-                      )
-                    : null,
-              ),
-              ExactSlider(
-                header: Text(AppLocalizations.of(context).gapLength),
-                value: property.gapMultiplier,
-                min: 0.1,
-                max: 5,
-                sliderStep: 0.1,
-                defaultValue: 1,
-                onChangeEnd: isStyled
-                    ? (value) => widget.onPropertyChanged(
-                        property.copyWith(gapMultiplier: value),
-                      )
-                    : null,
-              ),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
 }

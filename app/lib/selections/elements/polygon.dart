@@ -8,10 +8,13 @@ class PolygonElementSelection extends ElementSelection<PolygonElement> {
   @override
   List<Widget> buildProperties(BuildContext context) {
     final element = selected.first.element;
-    void updateProperty(PolygonProperty property) => updateElements(
-      context,
-      elements.map((e) => e.copyWith(property: property)).toList(),
-    );
+    void updateProperty(PolygonProperty Function(PolygonProperty) change) =>
+        updateElements(
+          context,
+          elements
+              .map((e) => e.copyWith(property: change(e.property)))
+              .toList(),
+        );
     return [
       ...super.buildProperties(context),
       ..._propertySelection.build(context, element.property, updateProperty),

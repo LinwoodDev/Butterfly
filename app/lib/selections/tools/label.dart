@@ -16,9 +16,8 @@ class LabelToolSelection extends ToolSelection<LabelTool> {
           context,
           selected
               .map(
-                (e) => e.copyWith(
-                  foreground: value.withValues(a: selected.first.foreground.a),
-                ),
+                (e) =>
+                    e.copyWith(foreground: value.withValues(a: e.foreground.a)),
               )
               .toList(),
         ),

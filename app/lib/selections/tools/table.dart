@@ -51,17 +51,19 @@ class TableToolSelection extends ToolSelection<TableTool> {
       _TableBorderControls(
         value: tool.border,
         title: AppLocalizations.of(context).border,
-        onChanged: (value) => update(
+        onChanged: (change) => update(
           context,
-          selected.map((e) => e.copyWith(border: value)).toList(),
+          selected.map((e) => e.copyWith(border: change(e.border))).toList(),
         ),
       ),
       _TableColorControls(
         value: tool.fillColor,
         title: AppLocalizations.of(context).fill,
-        onChanged: (value) => update(
+        onChanged: (change) => update(
           context,
-          selected.map((e) => e.copyWith(fillColor: value)).toList(),
+          selected
+              .map((e) => e.copyWith(fillColor: change(e.fillColor)))
+              .toList(),
         ),
       ),
       CheckboxListTile(
@@ -95,7 +97,8 @@ class TableToolSelection extends ToolSelection<TableTool> {
 class _TableBorderControls extends StatefulWidget {
   final TableBorderProperty value;
   final String title;
-  final ValueChanged<TableBorderProperty> onChanged;
+  final ValueChanged<TableBorderProperty Function(TableBorderProperty)>
+  onChanged;
 
   const _TableBorderControls({
     required this.value,
@@ -116,9 +119,9 @@ class _TableBorderControlsState extends State<_TableBorderControls> {
     if (oldWidget.value != widget.value) _value = widget.value;
   }
 
-  void _change(TableBorderProperty value) {
-    setState(() => _value = value);
-    widget.onChanged(value);
+  void _change(TableBorderProperty Function(TableBorderProperty) change) {
+    setState(() => _value = change(_value));
+    widget.onChanged(change);
   }
 
   @override
@@ -129,7 +132,9 @@ class _TableBorderControlsState extends State<_TableBorderControls> {
         _TableColorControls(
           value: value.color,
           title: widget.title,
-          onChanged: (color) => _change(value.copyWith(color: color)),
+          onChanged: (change) => _change(
+            (current) => current.copyWith(color: change(current.color)),
+          ),
         ),
         ExactSlider(
           header: Text(AppLocalizations.of(context).strokeWidth),
@@ -138,7 +143,8 @@ class _TableBorderControlsState extends State<_TableBorderControls> {
           max: 20,
           sliderStep: 1,
           defaultValue: 1,
-          onChangeEnd: (width) => _change(value.copyWith(width: width)),
+          onChangeEnd: (width) =>
+              _change((current) => current.copyWith(width: width)),
         ),
         ListTile(
           title: Text(AppLocalizations.of(context).strokeStyle),
@@ -154,7 +160,7 @@ class _TableBorderControlsState extends State<_TableBorderControls> {
                 .toList(),
             onChanged: (style) {
               if (style != null) {
-                _change(value.copyWith(strokeStyle: style));
+                _change((current) => current.copyWith(strokeStyle: style));
               }
             },
           ),
@@ -167,8 +173,9 @@ class _TableBorderControlsState extends State<_TableBorderControls> {
             max: 5,
             sliderStep: 0.1,
             defaultValue: 1,
-            onChangeEnd: (dashMultiplier) =>
-                _change(value.copyWith(dashMultiplier: dashMultiplier)),
+            onChangeEnd: (dashMultiplier) => _change(
+              (current) => current.copyWith(dashMultiplier: dashMultiplier),
+            ),
           ),
           ExactSlider(
             header: Text(AppLocalizations.of(context).gapLength),
@@ -177,8 +184,9 @@ class _TableBorderControlsState extends State<_TableBorderControls> {
             max: 5,
             sliderStep: 0.1,
             defaultValue: 1,
-            onChangeEnd: (gapMultiplier) =>
-                _change(value.copyWith(gapMultiplier: gapMultiplier)),
+            onChangeEnd: (gapMultiplier) => _change(
+              (current) => current.copyWith(gapMultiplier: gapMultiplier),
+            ),
           ),
         ],
       ],
@@ -189,7 +197,7 @@ class _TableBorderControlsState extends State<_TableBorderControls> {
 class _TableColorControls extends StatefulWidget {
   final SRGBColor value;
   final String title;
-  final ValueChanged<SRGBColor> onChanged;
+  final ValueChanged<SRGBColor Function(SRGBColor)> onChanged;
 
   const _TableColorControls({
     required this.value,
@@ -210,9 +218,9 @@ class _TableColorControlsState extends State<_TableColorControls> {
     if (oldWidget.value != widget.value) _value = widget.value;
   }
 
-  void _change(SRGBColor value) {
-    setState(() => _value = value);
-    widget.onChanged(value);
+  void _change(SRGBColor Function(SRGBColor) change) {
+    setState(() => _value = change(_value));
+    widget.onChanged(change);
   }
 
   @override
@@ -223,7 +231,8 @@ class _TableColorControlsState extends State<_TableColorControls> {
         ColorField(
           value: value.withValues(a: 255),
           title: Text(widget.title),
-          onChanged: (color) => _change(color.withValues(a: value.a)),
+          onChanged: (color) =>
+              _change((current) => color.withValues(a: current.a)),
         ),
         ExactSlider(
           value: value.a.toDouble(),
@@ -233,7 +242,8 @@ class _TableColorControlsState extends State<_TableColorControls> {
           max: 255,
           sliderStep: 1,
           defaultValue: 255,
-          onChangeEnd: (alpha) => _change(value.withValues(a: alpha.toInt())),
+          onChangeEnd: (alpha) =>
+              _change((current) => current.withValues(a: alpha.toInt())),
         ),
       ],
     );

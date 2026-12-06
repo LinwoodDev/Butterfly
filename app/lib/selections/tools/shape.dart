@@ -7,9 +7,9 @@ class ShapeToolSelection extends ToolSelection<ShapeTool> {
   List<Widget> buildProperties(BuildContext context) {
     final tool = selected.first;
     final property = tool.property;
-    void updateProperty(ShapeProperty property) => update(
+    void updateProperty(ShapeProperty Function(ShapeProperty) change) => update(
       context,
-      selected.map((e) => e.copyWith(property: property)).toList(),
+      selected.map((e) => e.copyWith(property: change(e.property))).toList(),
     );
     return [
       ...super.buildProperties(context),
@@ -111,16 +111,8 @@ class ShapeToolSelection extends ToolSelection<ShapeTool> {
         max: 70,
         sliderStep: 1,
         defaultValue: 5,
-        onChangeEnd: (value) => update(
-          context,
-          selected
-              .map(
-                (e) => e.copyWith(
-                  property: e.property.copyWith(strokeWidth: value),
-                ),
-              )
-              .toList(),
-        ),
+        onChangeEnd: (value) =>
+            updateProperty((current) => current.copyWith(strokeWidth: value)),
       ),
       _StrokeStyleSection(
         property: property,
@@ -128,19 +120,16 @@ class ShapeToolSelection extends ToolSelection<ShapeTool> {
       ),
       TexturePaintField(
         value: property.paint,
-        onChanged: (paint) => update(
-          context,
-          selected
-              .map(
-                (e) => e.copyWith(property: e.property.copyWith(paint: paint)),
-              )
-              .toList(),
+        onChanged: (change) => updateProperty(
+          (current) => current.copyWith(paint: change(current.paint)),
         ),
         title: Text(LeapLocalizations.of(context).color),
       ),
       ShapeView(
         shape: property.shape,
-        onChanged: (shape) => updateProperty(property.copyWith(shape: shape)),
+        onChanged: (change) => updateProperty(
+          (current) => current.copyWith(shape: change(current.shape)),
+        ),
       ),
       const SizedBox(height: 16),
       CheckboxListTile(
@@ -173,7 +162,7 @@ class ShapeToolSelection extends ToolSelection<ShapeTool> {
 
 class ShapeView extends StatefulWidget {
   final PathShape shape;
-  final ValueChanged<PathShape> onChanged;
+  final ValueChanged<PathShape Function(PathShape)> onChanged;
   const ShapeView({super.key, required this.shape, required this.onChanged});
 
   @override
@@ -198,20 +187,18 @@ class _ShapeViewState extends State<ShapeView> {
     }
   }
 
-  void _onShapeChanged(PathShape shape) {
+  void _onShapeChanged(PathShape Function(PathShape) change) {
     setState(() {
-      _currentShape = shape;
+      _currentShape = change(_currentShape);
     });
-    widget.onChanged(shape);
+    widget.onChanged(change);
   }
 
   Widget _buildShapeView() {
     final current = _currentShape;
-    if (current is CircleShape) {
-      return _CircleShapeView(shape: current, onChanged: _onShapeChanged);
-    }
-    if (current is TriangleShape) {
-      return _TriangleShapeView(shape: current, onChanged: _onShapeChanged);
+    if (current
+        case CircleShape(:final fillPaint) || TriangleShape(:final fillPaint)) {
+      return _ShapeFillField(paint: fillPaint, onChanged: _onShapeChanged);
     }
     if (current is RectangleShape) {
       return _RectangleShapeView(shape: current, onChanged: _onShapeChanged);
@@ -260,7 +247,7 @@ class _ShapeViewState extends State<ShapeView> {
               onSelected: (value) {
                 final shape = shapes[value];
                 if (shape != null) {
-                  _onShapeChanged(shape);
+                  _onShapeChanged((_) => shape);
                 }
               },
             ),
@@ -272,47 +259,36 @@ class _ShapeViewState extends State<ShapeView> {
   }
 }
 
-class _CircleShapeView extends StatelessWidget {
-  final CircleShape shape;
-  final ValueChanged<CircleShape> onChanged;
-  const _CircleShapeView({required this.shape, required this.onChanged});
+class _ShapeFillField extends StatelessWidget {
+  final ElementPaint paint;
+  final ValueChanged<PathShape Function(PathShape)> onChanged;
+
+  const _ShapeFillField({required this.paint, required this.onChanged});
 
   @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        TexturePaintField(
-          value: shape.fillPaint,
-          title: Text(AppLocalizations.of(context).fill),
-          onChanged: (paint) => onChanged(shape.copyWith(fillPaint: paint)),
+  Widget build(BuildContext context) => TexturePaintField(
+    value: paint,
+    title: Text(AppLocalizations.of(context).fill),
+    onChanged: (change) => onChanged(
+      (current) => switch (current) {
+        CircleShape current => current.copyWith(
+          fillPaint: change(current.fillPaint),
         ),
-      ],
-    );
-  }
-}
-
-class _TriangleShapeView extends StatelessWidget {
-  final TriangleShape shape;
-  final ValueChanged<TriangleShape> onChanged;
-  const _TriangleShapeView({required this.shape, required this.onChanged});
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        TexturePaintField(
-          value: shape.fillPaint,
-          title: Text(AppLocalizations.of(context).fill),
-          onChanged: (paint) => onChanged(shape.copyWith(fillPaint: paint)),
+        TriangleShape current => current.copyWith(
+          fillPaint: change(current.fillPaint),
         ),
-      ],
-    );
-  }
+        RectangleShape current => current.copyWith(
+          fillPaint: change(current.fillPaint),
+        ),
+        LineShape() => current,
+      },
+    ),
+  );
 }
 
 class _RectangleShapeView extends StatefulWidget {
   final RectangleShape shape;
-  final ValueChanged<RectangleShape> onChanged;
+  final ValueChanged<PathShape Function(PathShape)> onChanged;
   const _RectangleShapeView({required this.shape, required this.onChanged});
 
   @override
@@ -326,11 +302,9 @@ class _RectangleShapeViewState extends State<_RectangleShapeView> {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        TexturePaintField(
-          title: Text(AppLocalizations.of(context).fill),
-          value: widget.shape.fillPaint,
-          onChanged: (paint) =>
-              widget.onChanged(widget.shape.copyWith(fillPaint: paint)),
+        _ShapeFillField(
+          paint: widget.shape.fillPaint,
+          onChanged: widget.onChanged,
         ),
         ExpansionPanelList(
           expansionCallback: (index, isExpanded) {
@@ -355,7 +329,9 @@ class _RectangleShapeViewState extends State<_RectangleShapeView> {
                     value: widget.shape.topLeftCornerRadius,
                     header: Text(AppLocalizations.of(context).topLeft),
                     onChangeEnd: (value) => widget.onChanged(
-                      widget.shape.copyWith(topLeftCornerRadius: value),
+                      (current) => current is RectangleShape
+                          ? current.copyWith(topLeftCornerRadius: value)
+                          : current,
                     ),
                   ),
                   ExactSlider(
@@ -366,7 +342,9 @@ class _RectangleShapeViewState extends State<_RectangleShapeView> {
                     value: widget.shape.topRightCornerRadius,
                     header: Text(AppLocalizations.of(context).topRight),
                     onChangeEnd: (value) => widget.onChanged(
-                      widget.shape.copyWith(topRightCornerRadius: value),
+                      (current) => current is RectangleShape
+                          ? current.copyWith(topRightCornerRadius: value)
+                          : current,
                     ),
                   ),
                   ExactSlider(
@@ -377,7 +355,9 @@ class _RectangleShapeViewState extends State<_RectangleShapeView> {
                     value: widget.shape.bottomLeftCornerRadius,
                     header: Text(AppLocalizations.of(context).bottomLeft),
                     onChangeEnd: (value) => widget.onChanged(
-                      widget.shape.copyWith(bottomLeftCornerRadius: value),
+                      (current) => current is RectangleShape
+                          ? current.copyWith(bottomLeftCornerRadius: value)
+                          : current,
                     ),
                   ),
                   ExactSlider(
@@ -388,7 +368,9 @@ class _RectangleShapeViewState extends State<_RectangleShapeView> {
                     value: widget.shape.bottomRightCornerRadius,
                     header: Text(AppLocalizations.of(context).bottomRight),
                     onChangeEnd: (value) => widget.onChanged(
-                      widget.shape.copyWith(bottomRightCornerRadius: value),
+                      (current) => current is RectangleShape
+                          ? current.copyWith(bottomRightCornerRadius: value)
+                          : current,
                     ),
                   ),
                 ],
@@ -403,11 +385,13 @@ class _RectangleShapeViewState extends State<_RectangleShapeView> {
 
 class _StrokeStyleSection extends StatefulWidget {
   final ShapeProperty property;
-  final ValueChanged<ShapeProperty> onPropertyChanged;
+  final ValueChanged<ShapeProperty Function(ShapeProperty)> onPropertyChanged;
+  final bool showDisabledLengths;
 
   const _StrokeStyleSection({
     required this.property,
     required this.onPropertyChanged,
+    this.showDisabledLengths = false,
   });
 
   @override
@@ -446,12 +430,13 @@ class _StrokeStyleSectionState extends State<_StrokeStyleSection> {
                   )
                   .toList(),
               onSelected: (value) => widget.onPropertyChanged(
-                property.copyWith(strokeStyle: value ?? StrokeStyle.solid),
+                (current) =>
+                    current.copyWith(strokeStyle: value ?? StrokeStyle.solid),
               ),
             ),
           ),
           body: Column(
-            children: isStyled
+            children: isStyled || widget.showDisabledLengths
                 ? [
                     ExactSlider(
                       header: Text(AppLocalizations.of(context).dashLength),
@@ -460,9 +445,12 @@ class _StrokeStyleSectionState extends State<_StrokeStyleSection> {
                       max: 5,
                       sliderStep: 0.1,
                       defaultValue: 1,
-                      onChangeEnd: (value) => widget.onPropertyChanged(
-                        property.copyWith(dashMultiplier: value),
-                      ),
+                      onChangeEnd: isStyled
+                          ? (value) => widget.onPropertyChanged(
+                              (current) =>
+                                  current.copyWith(dashMultiplier: value),
+                            )
+                          : null,
                     ),
                     ExactSlider(
                       header: Text(AppLocalizations.of(context).gapLength),
@@ -471,9 +459,12 @@ class _StrokeStyleSectionState extends State<_StrokeStyleSection> {
                       max: 5,
                       sliderStep: 0.1,
                       defaultValue: 1,
-                      onChangeEnd: (value) => widget.onPropertyChanged(
-                        property.copyWith(gapMultiplier: value),
-                      ),
+                      onChangeEnd: isStyled
+                          ? (value) => widget.onPropertyChanged(
+                              (current) =>
+                                  current.copyWith(gapMultiplier: value),
+                            )
+                          : null,
                     ),
                   ]
                 : [],

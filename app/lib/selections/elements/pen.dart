@@ -8,10 +8,13 @@ class PenElementSelection extends ElementSelection<PenElement> {
   @override
   List<Widget> buildProperties(BuildContext context) {
     final element = selected.first.element;
-    void updateProperty(PenProperty property) => updateElements(
-      context,
-      elements.map((e) => e.copyWith(property: property)).toList(),
-    );
+    void updateProperty(PenProperty Function(PenProperty) change) =>
+        updateElements(
+          context,
+          elements
+              .map((e) => e.copyWith(property: change(e.property)))
+              .toList(),
+        );
     return [
       ...super.buildProperties(context),
       ..._propertySelection.build(context, element.property, updateProperty),
