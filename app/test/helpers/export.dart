@@ -98,6 +98,9 @@ class ExportTestSource extends ExportSource {
       null;
 
   @override
+  Future<ExportRaster?> renderRaster(ExportItem item) async => null;
+
+  @override
   Future<String> renderSvg(ExportItem item) async =>
       '<svg xmlns="http://www.w3.org/2000/svg" width="${item.options.width}" height="${item.options.height}"><text x="20" y="40">Field notes</text></svg>';
 }

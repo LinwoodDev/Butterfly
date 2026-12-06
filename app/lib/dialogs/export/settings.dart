@@ -3,21 +3,25 @@ part of 'batch.dart';
 class _ExportConfigurationPane extends StatelessWidget {
   final ExportItem? item;
   final ExportFormat format;
+  final ImageEncodingOptions encoding;
   final String? error;
   final bool compact;
   final _PaddingMode? paddingMode;
   final ValueChanged<_PaddingMode?> onPaddingModeChanged;
   final ValueChanged<ExportFormat> onFormatChanged;
+  final ValueChanged<ImageEncodingOptions> onEncodingChanged;
   final ValueChanged<ExportOptions> onChanged;
   final VoidCallback? onApplyToAll;
   const _ExportConfigurationPane({
     required this.item,
     required this.format,
+    required this.encoding,
     this.error,
     required this.compact,
     this.paddingMode,
     required this.onPaddingModeChanged,
     required this.onFormatChanged,
+    required this.onEncodingChanged,
     required this.onChanged,
     this.onApplyToAll,
   });
@@ -123,9 +127,9 @@ class _ExportConfigurationPane extends StatelessWidget {
             if (format != .svg)
               ExactSlider(
                 inline: !compact,
-                key: ValueKey('export-slider-${l.quality}'),
-                header: Text(l.quality),
-                headerWidth: 72,
+                key: const ValueKey('export-render-resolution'),
+                header: Text(l.renderResolution),
+                headerWidth: 112,
                 inputWidth: 64,
                 clampValue: true,
                 contentPadding: const EdgeInsets.symmetric(vertical: 4),
@@ -147,6 +151,15 @@ class _ExportConfigurationPane extends StatelessWidget {
                     onChanged(o.copyWith(renderBackground: v ?? true)),
               ),
               const SizedBox(height: 8),
+              if (format == .png || format == .jpg || format == .webp) ...[
+                const Divider(height: 1),
+                _ExportEncodingFields(
+                  key: ValueKey(format),
+                  format: format,
+                  value: encoding,
+                  onChanged: onEncodingChanged,
+                ),
+              ],
               const Divider(height: 1),
               ExpansionTile(
                 leading: const PhosphorIcon(
@@ -220,6 +233,117 @@ class _ExportConfigurationPane extends StatelessWidget {
       ),
     );
   }
+}
+
+class _ExportEncodingFields extends StatelessWidget {
+  final ExportFormat format;
+  final ImageEncodingOptions value;
+  final ValueChanged<ImageEncodingOptions> onChanged;
+
+  const _ExportEncodingFields({
+    super.key,
+    required this.format,
+    required this.value,
+    required this.onChanged,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    const defaults = ImageEncodingOptions();
+    return ExpansionTile(
+      leading: PhosphorIcon(format.icon()),
+      title: Text(l.exportEncodingOptions),
+      childrenPadding: const EdgeInsets.only(bottom: 8),
+      children: [
+        if (format == .png)
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            child: DropdownMenu<PngExportCompression>(
+              label: Text(l.pngCompression),
+              initialSelection: value.pngCompression,
+              selectOnly: true,
+              expandedInsets: EdgeInsets.zero,
+              dropdownMenuEntries: [
+                for (final (option, label) in [
+                  (PngExportCompression.automatic, l.automatic),
+                  (PngExportCompression.uncompressed, l.none),
+                  (PngExportCompression.fastest, l.pngFastCompression),
+                  (PngExportCompression.maximum, l.pngMaximumCompression),
+                ])
+                  DropdownMenuEntry(value: option, label: label),
+              ],
+              onSelected: (option) {
+                if (option != null) {
+                  onChanged(value.copyWith(pngCompression: option));
+                }
+              },
+            ),
+          ),
+        if (format == .jpg)
+          _slider(
+            l.quality,
+            value.jpegQuality,
+            defaults.jpegQuality,
+            (quality) => onChanged(value.copyWith(jpegQuality: quality)),
+            min: 1,
+          ),
+        if (format == .webp) ...[
+          SwitchListTile(
+            title: Text(l.webpLossless),
+            value: value.webpLossless,
+            onChanged: (lossless) =>
+                onChanged(value.copyWith(webpLossless: lossless)),
+          ),
+          if (!value.webpLossless) ...[
+            _slider(
+              l.quality,
+              value.webpQuality,
+              defaults.webpQuality,
+              (quality) => onChanged(value.copyWith(webpQuality: quality)),
+            ),
+            _slider(
+              l.webpEncodingEffort,
+              value.webpEffort,
+              defaults.webpEffort,
+              (effort) => onChanged(value.copyWith(webpEffort: effort)),
+              max: 6,
+              description: l.webpEncodingEffortDescription,
+            ),
+            _slider(
+              l.webpTransparencyQuality,
+              value.webpAlphaQuality,
+              defaults.webpAlphaQuality,
+              (quality) => onChanged(value.copyWith(webpAlphaQuality: quality)),
+            ),
+          ],
+        ],
+      ],
+    );
+  }
+
+  Widget _slider(
+    String label,
+    int value,
+    int defaultValue,
+    ValueChanged<int> onChanged, {
+    double min = 0,
+    double max = 100,
+    String? description,
+  }) => ExactSlider(
+    key: ValueKey(label),
+    header: Text(label),
+    subtitle: description == null ? null : Text(description),
+    fractionDigits: 0,
+    inputWidth: 64,
+    clampValue: true,
+    min: min,
+    max: max,
+    value: value.toDouble(),
+    defaultValue: defaultValue.toDouble(),
+    sliderStep: 1,
+    onChanged: (value) => onChanged(value.round()),
+  );
 }
 
 enum _PaddingMode { all, symmetric, perSide }

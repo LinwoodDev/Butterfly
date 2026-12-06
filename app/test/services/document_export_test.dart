@@ -136,7 +136,7 @@ void main() {
     final assets = AssetService();
     final (first, currentId) = NoteData(Archive())
         .setPage(_page(0xffff0000), 'Studies');
-    final (document, otherId) = first.setPage(_page(0xff0000ff), 'Cover');
+    final (document, otherId) = first.setPage(_page(0x800000ff), 'Cover');
     final active = _page(0xff00ff00, width: 40);
     final viewport = await CameraViewport.build(
       transform,
@@ -175,6 +175,11 @@ void main() {
       20,
     ]);
     expect((await source.items(.pageAreas)).single.page, currentId);
+    final cover = allPages.last;
+    cover.options = cover.options.copyWith(
+      renderBackground: false,
+      padding: const ExportPadding(left: 2),
+    );
 
     final exported = await buildExport(source, allPages, .png);
     final archive = ZipDecoder().decodeBytes(exported.bytes);
@@ -188,6 +193,18 @@ void main() {
     final otherPng = img.decodePng(archive.files.last.content)!;
     expect(otherPng.getPixel(10, 10).b, 255);
     expect(otherPng.getPixel(10, 10).g, 0);
+    expect(otherPng.getPixel(10, 10).a, 128);
+    expect(otherPng.getPixel(0, 0).a, 0);
+    final webp = await buildExport(source, allPages, .webp);
+    final webpFiles = ZipDecoder().decodeBytes(webp.bytes).files;
+    for (final (index, png) in [activePng, otherPng].indexed) {
+      final decoded = img.decodeWebP(webpFiles[index].content)!;
+      expect((decoded.width, decoded.height), (png.width, png.height));
+      expect(
+        decoded.getBytes(order: img.ChannelOrder.rgba),
+        png.getBytes(order: img.ChannelOrder.rgba),
+      );
+    }
     final svg = await source.renderSvg(allPages.last);
     expect(svg, contains('#0000ff'));
     expect(svg, isNot(contains('#00ff00')));

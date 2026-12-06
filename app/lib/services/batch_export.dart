@@ -5,6 +5,7 @@ import 'dart:ui';
 import 'package:archive/archive.dart';
 import 'package:butterfly/api/save.dart';
 import 'package:butterfly/bloc/document_bloc.dart';
+import 'package:butterfly/cubits/editor_runtime.dart';
 import 'package:butterfly/helpers/pdf.dart';
 import 'package:butterfly/models/viewport.dart';
 import 'package:butterfly_api/butterfly_api.dart';
@@ -32,9 +33,54 @@ enum ExportFormat {
   String get label => this == webp ? 'WebP' : name.toUpperCase();
 }
 
+enum PngExportCompression {
+  automatic(null),
+  uncompressed(0),
+  fastest(1),
+  maximum(9);
+
+  const PngExportCompression(this.level);
+  final int? level;
+}
+
+/// Encoding settings apply to all images in one export.
+class ImageEncodingOptions {
+  const ImageEncodingOptions({
+    this.pngCompression = .automatic,
+    this.jpegQuality = 90,
+    this.webpLossless = true,
+    this.webpQuality = 75,
+    this.webpEffort = 4,
+    this.webpAlphaQuality = 100,
+  });
+
+  final PngExportCompression pngCompression;
+  final int jpegQuality, webpQuality, webpEffort, webpAlphaQuality;
+  final bool webpLossless;
+
+  ImageEncodingOptions copyWith({
+    PngExportCompression? pngCompression,
+    int? jpegQuality,
+    bool? webpLossless,
+    int? webpQuality,
+    int? webpEffort,
+    int? webpAlphaQuality,
+  }) => ImageEncodingOptions(
+    pngCompression: pngCompression ?? this.pngCompression,
+    jpegQuality: jpegQuality ?? this.jpegQuality,
+    webpLossless: webpLossless ?? this.webpLossless,
+    webpQuality: webpQuality ?? this.webpQuality,
+    webpEffort: webpEffort ?? this.webpEffort,
+    webpAlphaQuality: webpAlphaQuality ?? this.webpAlphaQuality,
+  );
+}
+
 enum ExportRegion { view, page, area, custom }
 
 enum ExportScope { view, page, area, allPages, pageAreas, allAreas }
+
+/// Tightly packed, 8-bit RGBA pixels with straight alpha.
+typedef ExportRaster = ({ByteData bytes, int width, int height});
 
 /// An ordered export entry. Bounds belong to the entry, rendering settings can
 /// be copied to other entries without replacing their regions.
@@ -63,6 +109,7 @@ abstract class ExportSource {
   Future<ExportItem> page(String page);
   List<ExportItem> areas(String page);
   Future<Uint8List?> renderPng(ExportItem item, {bool preview = false});
+  Future<ExportRaster?> renderRaster(ExportItem item);
   Future<String> renderSvg(ExportItem item);
   void savePreset(ExportPreset preset);
   void removePreset(String name);
@@ -239,52 +286,65 @@ class DocumentExportSource extends ExportSource {
 
   @override
   Future<Uint8List?> renderPng(ExportItem item, {bool preview = false}) =>
-      _lock.synchronized(() async {
-        final page = _page(item.page);
-        CameraViewport? viewport;
-        try {
-          var options = item.options.toImageOptions();
-          validateExportOptions(options);
-          if (preview) {
-            final side = math.max(
-              options.width + options.padding.left + options.padding.right,
-              options.height + options.padding.top + options.padding.bottom,
-            );
-            options = options.copyWith(
-              quality: math.min(options.quality, 1000 / side),
-            );
-          }
-          if (item.page != currentPage) viewport = await _viewport(page);
-          final renderer = bloc.editorController.rendererCubit;
-          // Keep the active-page path on its live viewport, including runtime assets.
-          final bytes = viewport == null
-              ? await renderer.render(
-                  bloc.editorController,
-                  state.data,
-                  page,
-                  state.info,
-                  options,
-                  invisibleLayers: state.invisibleLayers,
-                  docState: _renderState(item.page, page),
-                )
-              : await renderer.render(
-                  bloc.editorController,
-                  state.data,
-                  page,
-                  state.info,
-                  options,
-                  cameraViewport: viewport,
-                  invisibleLayers: state.invisibleLayers,
-                  docState: _renderState(item.page, page),
-                );
-          return bytes?.buffer.asUint8List(
-            bytes.offsetInBytes,
-            bytes.lengthInBytes,
-          );
-        } finally {
-          _disposeViewport(viewport);
-        }
+      _renderRaster(item, preview: preview, (image) async {
+        final png = await RendererCubit.encodePng(image);
+        return png == null ? null : Uint8List.sublistView(png);
       });
+
+  @override
+  Future<ExportRaster?> renderRaster(ExportItem item) =>
+      _renderRaster(item, (image) async {
+        final width = image.width, height = image.height;
+        // The export codecs consume straight 8-bit channels. Wide-gamut color
+        // components outside that range are clipped during readback.
+        final bytes = await image.toByteData(
+          format: ImageByteFormat.rawStraightRgba,
+        );
+        if (bytes == null || bytes.lengthInBytes != width * height * 4) {
+          return null;
+        }
+        return (bytes: bytes, width: width, height: height);
+      });
+
+  Future<T?> _renderRaster<T>(
+    ExportItem item,
+    Future<T?> Function(Image image) readImage, {
+    bool preview = false,
+  }) => _lock.synchronized(() async {
+    final page = _page(item.page);
+    CameraViewport? viewport;
+    Image? image;
+    try {
+      var options = item.options.toImageOptions();
+      validateExportOptions(options);
+      if (preview) {
+        final side = math.max(
+          options.width + options.padding.left + options.padding.right,
+          options.height + options.padding.top + options.padding.bottom,
+        );
+        options = options.copyWith(
+          quality: math.min(options.quality, 1000 / side),
+        );
+      }
+      if (item.page != currentPage) viewport = await _viewport(page);
+      final renderer = bloc.editorController.rendererCubit;
+      // Keep the active-page path on its live viewport, including runtime assets.
+      image = await renderer.renderImage(
+        bloc.editorController,
+        state.data,
+        page,
+        state.info,
+        options,
+        cameraViewport: viewport,
+        invisibleLayers: state.invisibleLayers,
+        docState: _renderState(item.page, page),
+      );
+      return image == null ? null : await readImage(image);
+    } finally {
+      image?.dispose();
+      _disposeViewport(viewport);
+    }
+  });
 
   @override
   Future<String> renderSvg(ExportItem item) => _lock.synchronized(() async {
@@ -359,15 +419,18 @@ void validateExportOptions(ExportOptions options) {
   }
 }
 
-/// Raster resolution is controlled by ExportOptions. Codec compression uses
-/// sensible defaults and is deliberately separate from that resolution slider.
-Uint8List encodeExportImage((Uint8List, ExportFormat) request) {
-  final (png, format) = request;
-  if (format == .png) return png;
-  var image = img.decodePng(png);
-  if (image == null) {
-    throw const FormatException('Could not decode rendered image');
-  }
+Uint8List _encodeExportImage(
+  (ExportRaster, ExportFormat, ImageEncodingOptions) request,
+) {
+  final (raster, format, encoding) = request;
+  final pngLevel = encoding.pngCompression.level;
+  var image = img.Image.fromBytes(
+    width: raster.width,
+    height: raster.height,
+    bytes: raster.bytes.buffer,
+    bytesOffset: raster.bytes.offsetInBytes,
+    order: img.ChannelOrder.rgba,
+  );
   if (format == .jpg || format == .bmp) {
     final opaque = img.Image(
       width: image.width,
@@ -379,8 +442,15 @@ Uint8List encodeExportImage((Uint8List, ExportFormat) request) {
     image = opaque;
   }
   return switch (format) {
-    .jpg => img.encodeJpg(image, quality: 90),
-    .webp => img.encodeWebP(image),
+    .png => img.encodePng(image, level: pngLevel!),
+    .jpg => img.encodeJpg(image, quality: encoding.jpegQuality),
+    .webp => img.encodeWebP(
+      image,
+      lossless: encoding.webpLossless,
+      quality: encoding.webpQuality,
+      method: encoding.webpEffort,
+      alphaQuality: encoding.webpAlphaQuality,
+    ),
     .tiff => img.encodeTiff(image),
     .gif => img.encodeGif(image),
     .bmp => img.encodeBmp(image),
@@ -394,6 +464,24 @@ Uint8List encodeExportImage((Uint8List, ExportFormat) request) {
       'Not a raster image format',
     ),
   };
+}
+
+Future<Uint8List> _renderEncodedImage(
+  ExportSource source,
+  ExportItem item,
+  ExportFormat format,
+  ImageEncodingOptions encoding,
+) async {
+  if (format == .png && encoding.pngCompression == .automatic) {
+    final png = await source.renderPng(item);
+    if (png != null) return png;
+  } else {
+    final raster = await source.renderRaster(item);
+    if (raster != null) {
+      return compute(_encodeExportImage, (raster, format, encoding));
+    }
+  }
+  throw StateError('Could not render ${item.name}');
 }
 
 class ExportOutput {
@@ -421,6 +509,7 @@ Future<ExportOutput> buildExport(
   ExportSource source,
   List<ExportItem> selection,
   ExportFormat format, {
+  ImageEncodingOptions encoding = const ImageEncodingOptions(),
   void Function(double progress)? onProgress,
 }) async {
   if (selection.isEmpty) {
@@ -437,11 +526,7 @@ Future<ExportOutput> buildExport(
     final item = items[i];
     final bytes = format == .svg
         ? Uint8List.fromList(utf8.encode(await source.renderSvg(item)))
-        : await () async {
-            final png = await source.renderPng(item);
-            if (png == null) throw StateError('Could not render ${item.name}');
-            return compute(encodeExportImage, (png, format));
-          }();
+        : await _renderEncodedImage(source, item, format, encoding);
     final base = sanitizeExportFileName(
       item.name.isEmpty ? source.documentName : item.name,
     );
@@ -491,9 +576,12 @@ Future<ExportOutput> _buildPdf(
     final pages = <PdfPage>[];
     for (var i = 0; i < items.length; i++) {
       final item = items[i];
-      final png = await source.renderPng(item);
-      if (png == null) throw StateError('Could not render ${item.name}');
-      final jpeg = await compute(encodeExportImage, (png, ExportFormat.jpg));
+      final jpeg = await _renderEncodedImage(
+        source,
+        item,
+        ExportFormat.jpg,
+        const ImageEncodingOptions(),
+      );
       final o = item.options, p = o.padding;
       final doc = await PdfDocument.createFromJpegData(
         jpeg,

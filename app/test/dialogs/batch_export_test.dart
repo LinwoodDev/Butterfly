@@ -264,10 +264,51 @@ void main() {
     await tester.tap(find.text('JPG').last);
     await tester.pumpAndSettle();
     expect(find.text('Field notes.jpg'), findsOneWidget);
+    final encodingTile = find.text('Encoding options');
+    await tester.ensureVisible(encodingTile);
+    await tester.tap(encodingTile);
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<ExactSlider>(find.byKey(const ValueKey('Quality'))).value,
+      90,
+    );
+
     await selectFormat(tester, 'WebP');
     expect(find.text('Field notes.webp'), findsOneWidget);
+    await tester.ensureVisible(encodingTile);
+    await tester.tap(encodingTile);
+    await tester.pumpAndSettle();
+    final lossless = find.widgetWithText(
+      SwitchListTile,
+      'Lossless compression',
+    );
+    expect(tester.widget<SwitchListTile>(lossless).value, isTrue);
+    expect(find.text('Encoding effort'), findsNothing);
+    await tester.ensureVisible(lossless);
+    await tester.tap(lossless);
+    await tester.pumpAndSettle();
+    expect(find.text('Encoding effort'), findsOneWidget);
+    expect(find.text('Transparency quality'), findsOneWidget);
+    expect(
+      tester.widget<ExactSlider>(find.byKey(const ValueKey('Quality'))).value,
+      75,
+    );
+
     await selectFormat(tester, 'TIFF');
     expect(find.text('Field notes.tiff'), findsOneWidget);
+    expect(encodingTile, findsNothing);
+
+    await selectFormat(tester, 'PNG');
+    await tester.ensureVisible(encodingTile);
+    await tester.tap(encodingTile);
+    await tester.pumpAndSettle();
+    final compression = find.byType(DropdownMenu<PngExportCompression>);
+    await tester.ensureVisible(compression);
+    await tester.tap(compression);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Maximum').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Maximum'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -351,8 +392,11 @@ void main() {
       await setWindowSize(tester, Size(width, 850));
       await tester.pumpWidget(const ExportTestApp());
       await tester.pumpAndSettle();
-      final row = find.byKey(const ValueKey('export-slider-Quality'));
-      final label = find.descendant(of: row, matching: find.text('Quality'));
+      final row = find.byKey(const ValueKey('export-render-resolution'));
+      final label = find.descendant(
+        of: row,
+        matching: find.text('Render resolution'),
+      );
       final slider = find.descendant(of: row, matching: find.byType(Slider));
       final value = find.descendant(of: row, matching: find.byType(TextField));
       final reset = find.descendant(of: row, matching: find.byType(IconButton));
@@ -373,7 +417,7 @@ void main() {
       await tester.pumpWidget(const ExportTestApp());
       await tester.pumpAndSettle();
       expect(find.textContaining('960 × 540 px'), findsOneWidget);
-      expect(find.text('Quality'), findsOneWidget);
+      expect(find.text('Render resolution'), findsOneWidget);
       await tester.ensureVisible(find.byType(CheckboxListTile));
       await tester.tap(find.byType(CheckboxListTile));
       await tester.pumpAndSettle();

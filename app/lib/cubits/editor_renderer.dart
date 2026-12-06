@@ -1054,13 +1054,21 @@ class RendererCubit(
     );
     if (image == null) return null;
     try {
-      final png =
-          await (imageToByteData?.call(image) ??
-              image.toByteData(format: ui.ImageByteFormat.png));
-      return png == null ? null : _cropOversizedPng(png, image);
+      return await encodePng(image, imageToByteData: imageToByteData);
     } finally {
       image.dispose();
     }
+  }
+
+  static Future<ByteData?> encodePng(
+    ui.Image image, {
+    @visibleForTesting
+    Future<ByteData?> Function(ui.Image image)? imageToByteData,
+  }) async {
+    final png =
+        await (imageToByteData?.call(image) ??
+            image.toByteData(format: ui.ImageByteFormat.png));
+    return png == null ? null : _cropOversizedPng(png, image);
   }
 
   XmlDocument renderSVG(

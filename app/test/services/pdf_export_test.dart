@@ -4,7 +4,6 @@ import 'package:butterfly/helpers/pdf.dart';
 import 'package:butterfly/services/batch_export.dart';
 import 'package:butterfly_api/butterfly_api.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:image/image.dart' as img;
 import 'package:mocktail/mocktail.dart';
 import 'package:pdfrx/pdfrx.dart';
 
@@ -66,9 +65,9 @@ void main() {
         () async {
           final source = _Source();
           when(() => source.documentName).thenReturn('Test');
-          when(() => source.renderPng(any())).thenAnswer(
-            (_) async => img.encodePng(img.Image(width: 1, height: 1)),
-          );
+          when(
+            () => source.renderRaster(any()),
+          ).thenAnswer((_) async => (bytes: ByteData(4), width: 1, height: 1));
           final originalEngine = PdfrxEntryFunctions.instance;
           final engine = _Engine(), pdf = _Document(), imagePdf = _Document();
           PdfrxEntryFunctions.instance = engine;
@@ -113,7 +112,7 @@ void main() {
           expect(created[0], closeTo(pdfWidth, 1e-9));
           expect(created[1], closeTo(pdfHeight, 1e-9));
           final rendered =
-              verify(() => source.renderPng(captureAny())).captured.single
+              verify(() => source.renderRaster(captureAny())).captured.single
                   as ExportItem;
           expect(rendered.options.toImageOptions().quality, quality);
         },
