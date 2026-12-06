@@ -1,4 +1,6 @@
+import 'dart:convert';
 import 'dart:math';
+import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
 import 'package:butterfly/cubits/editor_runtime.dart';
@@ -8,6 +10,7 @@ import 'package:butterfly/services/asset.dart';
 import 'package:butterfly_api/butterfly_api.dart';
 import 'package:butterfly_api/butterfly_text.dart' as text;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:image/image.dart' as img;
 import 'package:material_leap/material_leap.dart';
 import 'package:xml/xml.dart';
 
@@ -39,8 +42,9 @@ void main() {
   Future<XmlElement> export(
     PadElement element, {
     List<PadElement> others = const [],
+    NoteData? data,
   }) async {
-    final document = NoteData(Archive());
+    final document = data ?? NoteData(Archive());
     final page = DocumentPage(
       layers: [
         DocumentLayer(id: 'layer', content: [element, ...others]),
@@ -345,6 +349,78 @@ void main() {
     final [fill, outline] = svg.findAllElements('path').toList();
     expectGradient(svg, fill, 'fill', 'linearGradient');
     expectGradient(svg, outline, 'fill', 'radialGradient');
+    expect(outline.getAttribute('d'), contains(' Q '));
+  });
+
+  test('SVG embeds repeating image and SVG paint on a pen', () async {
+    final png = img.encodePng(img.Image(width: 8, height: 6));
+    final vector = Uint8List.fromList(
+      utf8.encode('''
+<svg xmlns="http://www.w3.org/2000/svg" width="12" height="10">
+  <rect width="12" height="10" fill="red"/>
+</svg>'''),
+    );
+    final (rasterNote, rasterPath) = NoteData(Archive())
+        .importTexture(png, 'png');
+    final (note, svgPath) = rasterNote.importTexture(vector, 'svg');
+    final strokePaint = ElementPaint.image(
+      source: rasterPath,
+      scale: 2,
+      tint: const SRGBColor(0x80ff8000),
+    );
+    final svg = await export(
+      PenElement(
+        points: const [PathPoint(10, 10), PathPoint(50, 10), PathPoint(50, 50)],
+        property: PenProperty(
+          fillPaint: ElementPaint.svg(source: svgPath, scale: 0.5),
+          paint: strokePaint,
+        ),
+      ),
+      data: note,
+      others: [
+        PenElement(
+          points: const [PathPoint(20, 70), PathPoint(30, 70)],
+          property: PenProperty(paint: strokePaint.withAlpha(255)),
+        ),
+      ],
+    );
+
+    final [fill, outline, secondOutline] = svg.findAllElements('path').toList();
+    final [vectorPattern, rasterPattern] = svg
+        .findAllElements('pattern')
+        .toList();
+    for (final (path, pattern, width, height, mime) in [
+      (fill, vectorPattern, 6, 5, 'image/svg+xml'),
+      (outline, rasterPattern, 16, 12, 'image/png'),
+    ]) {
+      expect(path.getAttribute('fill'), 'url(#${pattern.getAttribute('id')})');
+      expect(pattern.getAttribute('patternUnits'), 'userSpaceOnUse');
+      expect(double.parse(pattern.getAttribute('width')!), width);
+      expect(double.parse(pattern.getAttribute('height')!), height);
+      final href = pattern.getElement('image')!.getAttribute('xlink:href')!;
+      expect(Uri.parse(href).data!.mimeType, mime);
+    }
+    final filter = svg.findAllElements('filter').single;
+    expect(
+      rasterPattern.getElement('image')!.getAttribute('filter'),
+      'url(#${filter.getAttribute('id')})',
+    );
+    expect(double.parse(outline.getAttribute('fill-opacity')!), 128 / 255);
+    expect(secondOutline.getAttribute('fill'), outline.getAttribute('fill'));
+    expect(double.parse(secondOutline.getAttribute('fill-opacity')!), 1);
+  });
+
+  test('SVG uses the canvas inset for a shape with a wide stroke', () async {
+    final svg = await export(
+      ShapeElement(
+        firstPosition: const Point(10, 20),
+        secondPosition: const Point(50, 50),
+        property: const ShapeProperty(shape: CircleShape(), strokeWidth: 10),
+      ),
+    );
+    final ellipse = svg.findAllElements('ellipse').single;
+    expect(ellipse.getAttribute('rx'), '15.0');
+    expect(ellipse.getAttribute('ry'), '10.0');
   });
 
   test('SVG export preserves gradients in embedded SVG images', () async {

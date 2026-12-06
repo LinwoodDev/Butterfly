@@ -183,8 +183,20 @@ class PolygonRenderer extends Renderer<PolygonElement> {
       'path',
       attributes: {
         'd': path.toString(),
-        ..._svgPaintAttributes(svg, 'fill', property.fillPaint, rect),
-        ..._svgPaintAttributes(svg, 'stroke', property.paint, rect),
+        ..._fillPaint._svgAttributes(
+          svg,
+          'fill',
+          property.fillPaint,
+          rect,
+          document,
+        ),
+        ..._strokePaint._svgAttributes(
+          svg,
+          'stroke',
+          property.paint,
+          rect,
+          document,
+        ),
         'stroke-width': '${property.strokeWidth}',
         'stroke-linecap': 'round',
         'stroke-linejoin': 'round',

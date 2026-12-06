@@ -77,14 +77,12 @@ class PenRenderer extends Renderer<PenElement> {
           );
         } else {
           strokePath.moveTo(outlinePoints[0].dx, outlinePoints[0].dy);
-          for (int i = 1; i < outlinePoints.length - 1; ++i) {
-            final p0 = outlinePoints[i];
-            final p1 = outlinePoints[i + 1];
+          for (final (control, end) in _outlineCurves(outlinePoints)) {
             strokePath.quadraticBezierTo(
-              p0.dx,
-              p0.dy,
-              (p0.dx + p1.dx) / 2,
-              (p0.dy + p1.dy) / 2,
+              control.dx,
+              control.dy,
+              end.dx,
+              end.dy,
             );
           }
         }
@@ -242,6 +240,12 @@ class PenRenderer extends Renderer<PenElement> {
     return [for (final point in outlinePoints) point / currentZoom];
   }
 
+  Iterable<(Offset, Offset)> _outlineCurves(List<Offset> points) sync* {
+    for (var i = 1; i < points.length - 1; i++) {
+      yield (points[i], Offset.lerp(points[i], points[i + 1], 0.5)!);
+    }
+  }
+
   @override
   void buildSvg(
     XmlDocument xml,
@@ -266,7 +270,13 @@ class PenRenderer extends Renderer<PenElement> {
         'path',
         attributes: {
           'd': path.toString(),
-          ..._svgPaintAttributes(svg, 'fill', property.fillPaint, rect),
+          ..._fillPaint._svgAttributes(
+            svg,
+            'fill',
+            property.fillPaint,
+            rect,
+            document,
+          ),
           'stroke': 'none',
           'stroke-linecap': 'round',
           'stroke-linejoin': 'round',
@@ -274,23 +284,35 @@ class PenRenderer extends Renderer<PenElement> {
       );
     }
     if (property.paint.previewColor.a > 0) {
-      // 1. Get the outline points from the input points
       final center = _pointRect.center;
-      final outlinePoints = _getOutlinePoints()
-          .map((point) => point + center)
-          .toList();
-
-      // 2. Render the points as a path
-      if (outlinePoints.isEmpty) {
-        // If the list is empty, don't do anything.
+      final outlinePoints = _getOutlinePoints();
+      if (outlinePoints.isEmpty) return;
+      final attributes = _strokePaint._svgAttributes(
+        svg,
+        'fill',
+        property.paint,
+        rect,
+        document,
+      );
+      final first = outlinePoints.first + center;
+      if (outlinePoints.length == 1) {
+        svg.createElement(
+          'circle',
+          attributes: {
+            'cx': '${first.dx}',
+            'cy': '${first.dy}',
+            'r': '1',
+            ...attributes,
+          },
+        );
         return;
       }
 
-      final first = outlinePoints.first;
-      final path = StringBuffer('M ${first.roundedX()} ${first.roundedY()}');
-      for (var i = 1; i < outlinePoints.length; i++) {
-        final point = outlinePoints[i];
-        path.write(' L ${point.roundedX()} ${point.roundedY()}');
+      final path = StringBuffer('M ${first.dx} ${first.dy}');
+      for (final (control, end) in _outlineCurves(outlinePoints)) {
+        final c = control + center;
+        final p = end + center;
+        path.write(' Q ${c.dx} ${c.dy} ${p.dx} ${p.dy}');
       }
       path.write(' Z');
 
@@ -298,7 +320,7 @@ class PenRenderer extends Renderer<PenElement> {
         'path',
         attributes: {
           'd': path.toString(),
-          ..._svgPaintAttributes(svg, 'fill', property.paint, rect),
+          ...attributes,
           'stroke': 'none',
           'stroke-linecap': 'round',
           'stroke-linejoin': 'round',

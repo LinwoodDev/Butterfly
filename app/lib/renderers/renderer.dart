@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:math';
 import 'dart:ui' as ui;
 
@@ -64,23 +65,16 @@ Offset _gradientPoint(Rect bounds, Point<double> point) => Offset(
 double _radialGradientScale(Rect bounds) =>
     Offset(bounds.width, bounds.height).distance / 2;
 
-Map<String, String> _svgPaintAttributes(
+final _svgTexturePatterns = Expando<Map<(String, double, SRGBColor), String>>();
+
+Map<String, String> _svgGradientAttributes(
   XmlElement svg,
   String attribute,
-  ElementPaint paint,
+  ElementGradient gradient,
   Rect bounds,
 ) {
-  if (paint is! GradientElementPaint) {
-    final color = paint.previewColor;
-    return {
-      attribute: color.toHexString(alpha: false),
-      '$attribute-opacity': '${color.a / 255}',
-    };
-  }
-
   final id = 'gradient-${createUniqueId()}';
   final attributes = {'id': id, 'gradientUnits': 'userSpaceOnUse'};
-  final gradient = paint.gradient;
   final String tag;
   switch (gradient) {
     case LinearElementGradient(:final start, :final end):
@@ -153,9 +147,119 @@ class ElementPaintRenderer {
     if (_source == source && _image != null) return;
     _imageResource.clear();
     _source = source;
-    if (source != null) {
-      await _imageResource.load((_) => assets.getImage(source, document));
+    if (source != null && source.isNotEmpty) {
+      await _imageResource.load(
+        (_) => assets.getImage(source, document),
+        onError: (error, stackTrace) =>
+            talker.warning('Failed to load texture paint', error, stackTrace),
+      );
     }
+  }
+
+  Map<String, String> _svgAttributes(
+    XmlElement svg,
+    String attribute,
+    ElementPaint paint,
+    Rect bounds,
+    NoteData document,
+  ) {
+    if (paint is! GradientElementPaint) {
+      final pattern = _buildSvgPattern(svg, paint, document);
+      final color = paint.previewColor;
+      return {
+        attribute: pattern ?? color.toHexString(alpha: false),
+        '$attribute-opacity': '${color.a / 255}',
+      };
+    }
+
+    return _svgGradientAttributes(svg, attribute, paint.gradient, bounds);
+  }
+
+  String? _buildSvgPattern(
+    XmlElement svg,
+    ElementPaint paint,
+    NoteData document,
+  ) {
+    final tile = _image;
+    if (tile == null) return null;
+    final (source, scale) = switch (paint) {
+      ImageElementPaint(:final source, :final scale) => (source, scale),
+      SvgElementPaint(:final source, :final scale) => (source, scale),
+      _ => ('', 0.0),
+    };
+    if (scale <= 0 || !scale.isFinite) return null;
+    final tint = paint.previewColor.withValues(a: 255);
+    final patterns = _svgTexturePatterns[svg] ??=
+        <(String, double, SRGBColor), String>{};
+    final key = (source, scale, tint);
+    final existing = patterns[key];
+    if (existing != null) return existing;
+    final data = getDataFromSource(document, source);
+    if (data == null) return null;
+    final UriData imageData;
+    if (paint is SvgElementPaint) {
+      imageData = UriData.fromString(
+        normalizeSvgBytes(data),
+        mimeType: 'image/svg+xml',
+        encoding: utf8,
+        base64: true,
+      );
+    } else {
+      final mimeType = switch (img.findDecoderForData(data)?.format) {
+        img.ImageFormat.jpg => 'image/jpeg',
+        img.ImageFormat.gif => 'image/gif',
+        img.ImageFormat.webp => 'image/webp',
+        img.ImageFormat.bmp => 'image/bmp',
+        img.ImageFormat.ico => 'image/x-icon',
+        _ => 'image/png',
+      };
+      imageData = UriData.fromBytes(data, mimeType: mimeType);
+    }
+
+    final width = '${tile.width * scale}';
+    final height = '${tile.height * scale}';
+    final id = 'pattern-${createUniqueId()}';
+    final defs = svg.getOrCreateElement('defs');
+    final pattern = defs.createElement(
+      'pattern',
+      id: id,
+      attributes: {
+        'patternUnits': 'userSpaceOnUse',
+        'width': width,
+        'height': height,
+      },
+    );
+    final image = pattern.createElement(
+      'image',
+      attributes: {
+        'width': width,
+        'height': height,
+        'preserveAspectRatio': 'none',
+        'xlink:href': imageData.toString(),
+      },
+    );
+    if (tint != SRGBColor.white) {
+      final filterId = 'tint-${createUniqueId()}';
+      defs
+          .createElement(
+            'filter',
+            id: filterId,
+            attributes: {'color-interpolation-filters': 'sRGB'},
+          )
+          .createElement(
+            'feColorMatrix',
+            attributes: {
+              'type': 'matrix',
+              'values':
+                  '${tint.r / 255} 0 0 0 0 '
+                  '0 ${tint.g / 255} 0 0 0 '
+                  '0 0 ${tint.b / 255} 0 0 '
+                  '0 0 0 1 0',
+            },
+          );
+      image.setAttribute('filter', 'url(#$filterId)');
+    }
+    return patterns[key] = 'url(#$id)';
   }
 
   bool uses(String path) => _source == path;
@@ -219,6 +323,7 @@ class ElementPaintRenderer {
     if (image == null) return false;
     final matrix = Matrix4.diagonal3Values(scale, scale, 1);
     paint
+      ..color = Colors.white
       ..shader = ui.ImageShader(
         image,
         TileMode.repeated,
