@@ -1122,7 +1122,7 @@ void main() {
     expect(queries, 0);
     expect(
       tester.widget<TextField>(cameraField('Zoom')).controller!.text,
-      '100.0',
+      '100',
     );
     await editor.settingsCubit.addFlag('calibratedZoom');
     await tester.pumpAndSettle();
@@ -1130,14 +1130,14 @@ void main() {
     expect(queries, greaterThan(0));
     expect(
       tester.widget<TextField>(cameraField('Zoom')).controller!.text,
-      '50.0',
+      '50',
     );
     await editor.settingsCubit.removeFlag('calibratedZoom');
     await tester.pumpAndSettle();
     expect(toggle, findsNothing);
     expect(
       tester.widget<TextField>(cameraField('Zoom')).controller!.text,
-      '100.0',
+      '100',
     );
     expect(editor.transformCubit.state.size, 1);
     final previousQueries = queries;
@@ -1284,7 +1284,7 @@ void main() {
       );
       expect(
         tester.widget<TextField>(cameraField('Zoom')).controller!.text,
-        '100.0',
+        '100',
       );
       await openCamera(tester, editor);
       await tester.ensureVisible(toggle);
@@ -1336,7 +1336,7 @@ void main() {
     tester.binding.handleMetricsChanged();
     await tester.pumpAndSettle();
     expect(editor.transformCubit.state.size, 1);
-    expect(tester.widget<TextField>(field).controller!.text, '50.0');
+    expect(tester.widget<TextField>(field).controller!.text, '50');
     dpi = 288;
     tester.binding.handleMetricsChanged();
     await tester.pumpAndSettle();
@@ -1397,7 +1397,7 @@ void main() {
     panelSlider.onChangeEnd!(100);
     await tester.pumpAndSettle();
     expect(editor.transformCubit.state.size, 3);
-    expect(tester.widget<TextField>(field).controller!.text, '100.0');
+    expect(tester.widget<TextField>(field).controller!.text, '100');
     panelSlider.onChangeEnd!(panelSlider.max);
     await tester.pumpAndSettle();
     expect(editor.transformCubit.state.size, 10);
@@ -1525,7 +1525,7 @@ void main() {
       await tester.testTextInput.receiveAction(TextInputAction.done);
       await tester.pumpAndSettle();
       expect(editor.transformCubit.state.size, 10);
-      expect(controller.text, '1000.0');
+      expect(controller.text, '1000');
       expect(tester.takeException(), isNull);
     },
   );
@@ -1539,7 +1539,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(
         tester.widget<TextField>(cameraField('Rotation')).controller!.text,
-        '16.0',
+        '16',
       );
       final center = tester
           .getSize(find.byType(MainViewViewport))

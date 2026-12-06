@@ -5,5 +5,6 @@
 * Add an icon to the app font setting
 * Fix function-key shortcuts such as F12 after touching the canvas on Android ([#1384](https://github.com/LinwoodDev/Butterfly/issues/1384))
 * Remove unnecessary trailing zeros from area dimensions, coordinates, and other numeric fields, including sliders ([#1367](https://github.com/LinwoodDev/Butterfly/issues/1367))
+* Improve selection bounds for pen strokes, polygons, and lines so the outline and rotation pivot better match the drawing
 
 Read more here: https://linwood.dev/butterfly/2.6.4-rc.2

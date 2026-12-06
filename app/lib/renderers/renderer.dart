@@ -621,29 +621,6 @@ abstract class Renderer<T> {
     );
   }
 
-  static Rect _inverseAabbFor(
-    Rect r,
-    Offset center,
-    double radians,
-    double shear,
-  ) {
-    Offset inverse(Offset point) {
-      final rotated = (point - center).rotate(Offset.zero, -radians);
-      return center + Offset(rotated.dx - rotated.dy * shear, rotated.dy);
-    }
-
-    final topLeft = inverse(r.topLeft);
-    final topRight = inverse(r.topRight);
-    final bottomRight = inverse(r.bottomRight);
-    final bottomLeft = inverse(r.bottomLeft);
-    return Rect.fromLTRB(
-      min(min(topLeft.dx, topRight.dx), min(bottomLeft.dx, bottomRight.dx)),
-      min(min(topLeft.dy, topRight.dy), min(bottomLeft.dy, bottomRight.dy)),
-      max(max(topLeft.dx, topRight.dx), max(bottomLeft.dx, bottomRight.dx)),
-      max(max(topLeft.dy, topRight.dy), max(bottomLeft.dy, bottomRight.dy)),
-    );
-  }
-
   bool transformCanvas(Canvas canvas) {
     final radians = rotation * pi / 180;
     if (radians == 0 && shear == 0) {

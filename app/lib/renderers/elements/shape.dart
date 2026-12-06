@@ -15,10 +15,17 @@ class ShapeRenderer extends Renderer<ShapeElement> {
   final _fillPaint = ElementPaintRenderer();
 
   @override
-  Rect get rect => Rect.fromPoints(
-    element.firstPosition.toOffset(),
-    element.secondPosition.toOffset(),
-  );
+  Rect get rect {
+    final bounds = Rect.fromPoints(
+      element.firstPosition.toOffset(),
+      element.secondPosition.toOffset(),
+    );
+    final property = element.property;
+    if (property.shape is LineShape) {
+      return bounds.inflate(max(0, property.strokeWidth / 2));
+    }
+    return bounds;
+  }
 
   ShapeRenderer(super.element, [super.layer]);
 

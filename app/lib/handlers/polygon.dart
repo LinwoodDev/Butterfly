@@ -82,23 +82,18 @@ class PolygonHandler extends Handler<PolygonTool> with ColoredHandler {
     DocumentPage page,
     DocumentInfo info, [
     Area? currentArea,
-  ]) => [
-    if (_element != null) ...[
-      PolygonRenderer(_element!),
+  ]) {
+    final element = _element;
+    if (element == null) return [];
+    final renderer = PolygonRenderer(element);
+    return [
+      renderer,
       if (_selectedPointIndex != null)
-        PolygonSelectionRenderer(
-          _element!,
-          getSelectionRect(),
-          _selectedPointIndex,
-        ),
-    ],
-  ];
-
-  Rect getSelectionRect() {
-    return _element?.points.isEmpty ?? true
-        ? Rect.zero
-        : calculatePolygonRect(_element!.points);
+        PolygonSelectionRenderer(element, renderer.rect, _selectedPointIndex),
+    ];
   }
+
+  Rect getSelectionRect() => calculatePolygonRect(_element?.points ?? const []);
 
   @override
   SRGBColor getColor() => data.property.paint.previewColor;

@@ -10,8 +10,6 @@ import 'package:dart_leap/dart_leap.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const _size = ui.Size(100, 100);
-const _strokeRect = ui.Rect.fromLTRB(20, 50, 80, 50);
-const _expandedStrokeRect = ui.Rect.fromLTRB(10, 40, 90, 60);
 const _property = PenProperty(
   strokeWidth: 20,
   thinning: 0,
@@ -30,9 +28,6 @@ PenRenderer _renderer(String id, {String? combineId}) => PenRenderer(
       PathPoint(80, 50),
     ],
   ),
-  null,
-  _strokeRect,
-  _expandedStrokeRect,
 );
 
 Future<Uint8List> _render(
@@ -76,7 +71,10 @@ List<int> _pixelAt(Uint8List pixels, int x, int y) {
 
 void main() {
   test('combined highlights do not darken their overlap', () async {
-    final single = await _render([_renderer('single')]);
+    final stroke = _renderer('single');
+    expect(stroke.rect.top, lessThan(50));
+    expect(stroke.rect.bottom, greaterThan(50));
+    final single = await _render([stroke]);
     final combined = await _render([
       _renderer('first', combineId: 'highlighter'),
       _renderer('second', combineId: 'highlighter'),
@@ -107,9 +105,6 @@ void main() {
         property: property,
         points: const [PathPoint(20, 80), PathPoint(20, 20), PathPoint(80, 20)],
       ),
-      null,
-      null,
-      const ui.Rect.fromLTRB(10, 10, 90, 90),
     );
 
     test('a combined pen with blurred $label preserves the canvas', () async {

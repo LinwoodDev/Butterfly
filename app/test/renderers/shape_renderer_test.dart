@@ -281,31 +281,30 @@ void main() {
     test('negative pen scale keeps valid cached bounds', () {
       final renderer = PenRenderer(
         PenElement(points: const [PathPoint(0, 0), PathPoint(100, 50)]),
-        null,
-        const Rect.fromLTWH(0, 0, 100, 50),
-        const Rect.fromLTWH(0, 0, 100, 50),
       );
 
       final mirrored = renderer.transform(scaleX: -1)!;
 
-      expect(mirrored.rect, const Rect.fromLTWH(-100, 0, 100, 50));
+      expect(
+        mirrored.element.points.last.x - mirrored.element.points.first.x,
+        -100,
+      );
       expect(mirrored.rect!.isEmpty, isFalse);
     });
 
     test('rotated pen stroke is hit outside its original bounds', () {
-      final hitCalculator = PenRenderer(
+      final renderer = PenRenderer(
         PenElement(
           rotation: 90,
           points: const [PathPoint(10, 0), PathPoint(10, 100)],
         ),
-        null,
-        const Rect.fromLTRB(10, 0, 10, 100),
-        const Rect.fromLTRB(-40, 49, 60, 51),
-      ).getHitCalculator();
+      );
+      final point = renderer.transformPoint(const Offset(10, 0));
 
+      expect(point.dx, greaterThan(renderer.rect.right));
       expect(
-        hitCalculator.hitPolygon(
-          (const Rect.fromLTWH(58, 49, 4, 2)).toPolygon(),
+        renderer.getHitCalculator().hitPolygon(
+          Rect.fromCircle(center: point, radius: 2).toPolygon(),
         ),
         isTrue,
       );

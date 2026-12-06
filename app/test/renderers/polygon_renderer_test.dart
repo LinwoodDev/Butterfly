@@ -11,7 +11,12 @@ import 'package:xml/xml.dart';
 void main() {
   test('SVG export preserves polygon curves and paint', () {
     final points = [
-      PolygonPoint(0, 0, handleOut: const SimplePoint(25, -50)),
+      PolygonPoint(
+        0,
+        0,
+        handleOut: const SimplePoint(25, -50),
+        handleIn: const SimplePoint(-1000, -1000),
+      ),
       PolygonPoint(100, 0, handleIn: const SimplePoint(75, -50)),
       PolygonPoint(0, 0),
     ];
@@ -24,9 +29,8 @@ void main() {
           strokeWidth: 2,
         ),
       ),
-      null,
-      calculatePolygonRect(points),
     );
+    expect(renderer.rect.left, -1);
     final xml = XmlDocument([XmlElement(XmlName.parts('svg'))]);
 
     renderer.buildSvg(
@@ -56,15 +60,12 @@ void main() {
       PolygonPoint(100, 0),
       PolygonPoint(100, 50),
     ];
-    final renderer = PolygonRenderer(
-      PolygonElement(points: points),
-      null,
-      calculatePolygonRect(points),
-    );
+    final renderer = PolygonRenderer(PolygonElement(points: points));
 
     final mirrored = renderer.transform(scaleX: -1)!;
 
-    expect(mirrored.rect, const Rect.fromLTWH(-100, 0, 100, 50));
+    expect(renderer.rect, const Rect.fromLTRB(-2.5, -2.5, 102.5, 52.5));
+    expect(mirrored.rect, renderer.rect.shift(Offset(-renderer.rect.width, 0)));
     expect(mirrored.rect!.isEmpty, isFalse);
   });
 

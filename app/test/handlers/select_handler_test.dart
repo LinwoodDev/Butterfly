@@ -46,8 +46,6 @@ void main() {
     final stroke = PenRenderer(
       PenElement(points: const [PathPoint(100, 100), PathPoint(200, 200)]),
       '',
-      const Rect.fromLTWH(100, 100, 100, 100),
-      const Rect.fromLTWH(98, 98, 104, 104),
     );
     when(() => bloc.state).thenReturn(state);
     when(() => bloc.isClosed).thenReturn(false);
@@ -306,6 +304,15 @@ void main() {
                 .whereType<RectSelectionForegroundRenderer>()
                 .single;
             expect(foreground.rect.isEmpty, isFalse);
+            if (rotation == 0 && viewRotation == 0) {
+              expect(
+                foreground.rect,
+                Rect.fromPoints(
+                  const Offset(100, 100),
+                  Offset(end.x, end.y),
+                ).inflate(line.element.property.strokeWidth / 2),
+              );
+            }
             expect(line.element.firstPosition, const Point(100, 100));
             expect(line.element.secondPosition, end);
           },

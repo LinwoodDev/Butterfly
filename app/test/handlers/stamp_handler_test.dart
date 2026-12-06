@@ -79,23 +79,17 @@ void main() {
       when(() => context.refreshForegrounds()).thenAnswer((_) async {});
 
       await handler.preparePaste(context);
-      handler.onScaleStart(
-        ScaleStartDetails(localFocalPoint: const Offset(160, 140)),
-        context,
-      );
-      handler.onScaleUpdate(
-        ScaleUpdateDetails(localFocalPoint: const Offset(368, 204)),
-        context,
-      );
+      final sourceBounds = handler.rect;
+      const start = Offset(160, 140), end = Offset(368, 204);
+      handler.onScaleStart(ScaleStartDetails(localFocalPoint: start), context);
+      handler.onScaleUpdate(ScaleUpdateDetails(localFocalPoint: end), context);
       final placed = handler.getTransformed(controller);
-      // The source bounds include stroke padding: (-2, -2) to (50, 30).
-      // This drag stretches the drawing by 4 horizontally and 2 vertically.
-      const expected = [
-        [Offset(168, 144), Offset(208, 164)],
-        [Offset(248, 154), Offset(288, 174)],
-        [Offset(328, 184), Offset(368, 204)],
+      const sourcePoints = [
+        [Offset(0, 0), Offset(10, 10)],
+        [Offset(20, 5), Offset(30, 15)],
+        [Offset(40, 20), Offset(50, 30)],
       ];
-      expect(placed, hasLength(expected.length));
+      expect(placed, hasLength(sourcePoints.length));
       for (var i = 0; i < placed.length; i++) {
         final renderer = Renderer.fromInstance(placed[i]);
         addTearDown(renderer.dispose);
@@ -105,12 +99,19 @@ void main() {
           PolygonElement(:final points) => points,
           _ => throw StateError('Unexpected stamp element'),
         };
-        expect(points, hasLength(expected[i].length));
+        expect(points, hasLength(sourcePoints[i].length));
         for (var j = 0; j < points.length; j++) {
           final actual = transform.state.globalToLocal(
             renderer.transformPoint(Offset(points[j].x, points[j].y)),
           );
-          expect(actual, offsetMoreOrLessEquals(expected[i][j]));
+          final source = sourcePoints[i][j] - sourceBounds.topLeft;
+          final expected =
+              start +
+              Offset(
+                source.dx / sourceBounds.width * (end.dx - start.dx),
+                source.dy / sourceBounds.height * (end.dy - start.dy),
+              );
+          expect(actual, offsetMoreOrLessEquals(expected));
         }
       }
     },

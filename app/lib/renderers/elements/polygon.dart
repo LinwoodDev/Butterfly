@@ -26,53 +26,44 @@ Rect calculatePolygonRect(List<PolygonPoint> points) {
 }
 
 class PolygonRenderer extends Renderer<PolygonElement> {
-  @override
-  Rect rect;
-
-  ui.Path? _cachedPath;
+  late final _geometry = _computePath();
   PolygonHitCalculator? _cachedHitCalculator;
   final _strokePaint = ElementPaintRenderer();
   final _fillPaint = ElementPaintRenderer();
 
-  PolygonRenderer(super.element, [super.layer, Rect? rect])
-    : rect = rect ?? calculatePolygonRect(element.points);
+  PolygonRenderer(super.element, [super.layer]);
+
+  double get _strokeRadius => element.property.paint.previewColor.a > 0
+      ? max(0, element.property.strokeWidth / 2)
+      : 0;
 
   @override
-  Rect get expandedRect => Renderer._expandedAabbFor(
-    rect.inflate(
-      element.property.paint.previewColor.a > 0 &&
-              element.property.strokeWidth > 0
-          ? element.property.strokeWidth / 2
-          : 0,
-    ),
-    rotation * pi / 180,
-    shear,
-  );
+  Rect get rect => _geometry.$2;
 
-  void _computePath() {
+  @override
+  Rect get expandedRect =>
+      Renderer._expandedAabbFor(rect, rotation * pi / 180, shear);
+
+  (Path, Rect) _computePath() {
     final points = element.points;
-    if (points.isEmpty) {
-      _cachedPath = null;
-      return;
-    }
-    _cachedPath = ui.Path();
+    if (points.isEmpty) return (Path(), Rect.zero);
     final first = points.first;
-    _cachedPath!.moveTo(first.x, first.y);
+    final path = Path()..moveTo(0, 0);
     for (var i = 1; i < points.length; i++) {
       final point = points[i];
       final prev = points[i - 1];
 
       if (prev.handleOut != null || point.handleIn != null) {
-        _cachedPath!.cubicTo(
-          prev.handleOut?.x ?? prev.x,
-          prev.handleOut?.y ?? prev.y,
-          point.handleIn?.x ?? point.x,
-          point.handleIn?.y ?? point.y,
-          point.x,
-          point.y,
+        path.cubicTo(
+          (prev.handleOut?.x ?? prev.x) - first.x,
+          (prev.handleOut?.y ?? prev.y) - first.y,
+          (point.handleIn?.x ?? point.x) - first.x,
+          (point.handleIn?.y ?? point.y) - first.y,
+          point.x - first.x,
+          point.y - first.y,
         );
       } else {
-        _cachedPath!.lineTo(point.x, point.y);
+        path.lineTo(point.x - first.x, point.y - first.y);
       }
     }
 
@@ -80,9 +71,14 @@ class PolygonRenderer extends Renderer<PolygonElement> {
       final last = points.last;
       if ((first.toPoint().toOffset() - last.toPoint().toOffset()).distance <
           1.0) {
-        _cachedPath!.close();
+        path.close();
       }
     }
+    final origin = first.toPoint().toOffset();
+    return (
+      path.shift(origin),
+      path.getBounds().inflate(_strokeRadius).shift(origin),
+    );
   }
 
   @override
@@ -92,10 +88,6 @@ class PolygonRenderer extends Renderer<PolygonElement> {
     AssetService assetService,
     DocumentPage page,
   ) async {
-    rect = calculatePolygonRect(element.points);
-    _computePath();
-    _cachedHitCalculator = null;
-
     await Future.wait([
       _strokePaint.setup(element.property.paint, document, assetService),
       _fillPaint.setup(element.property.fillPaint, document, assetService),
@@ -131,29 +123,22 @@ class PolygonRenderer extends Renderer<PolygonElement> {
   ]) {
     if (element.points.isEmpty) return;
 
-    // Compute path if not cached (e.g., for foreground renderers)
-    if (_cachedPath == null) {
-      _computePath();
-    }
-    final path = _cachedPath;
-    if (path == null) return;
-
+    final (path, bounds) = _geometry;
     final property = element.property;
 
     if (property.fillPaint.previewColor.a > 0) {
       final fillPaint = _fillPaint.build(
         property.fillPaint,
-        rect,
+        bounds,
         style: .fill,
       );
       canvas.drawPath(path, fillPaint);
     }
     if (property.paint.previewColor.a > 0) {
-      final paint =
-          _strokePaint.build(property.paint, expandedRect, style: .stroke)
-            ..strokeWidth = property.strokeWidth
-            ..strokeCap = StrokeCap.round
-            ..strokeJoin = StrokeJoin.round;
+      final paint = _strokePaint.build(property.paint, bounds, style: .stroke)
+        ..strokeWidth = property.strokeWidth
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round;
       canvas.drawPath(path, paint);
     }
   }
@@ -199,7 +184,7 @@ class PolygonRenderer extends Renderer<PolygonElement> {
       attributes: {
         'd': path.toString(),
         ..._svgPaintAttributes(svg, 'fill', property.fillPaint, rect),
-        ..._svgPaintAttributes(svg, 'stroke', property.paint, expandedRect),
+        ..._svgPaintAttributes(svg, 'stroke', property.paint, rect),
         'stroke-width': '${property.strokeWidth}',
         'stroke-linecap': 'round',
         'stroke-linejoin': 'round',
@@ -268,13 +253,6 @@ class PolygonRenderer extends Renderer<PolygonElement> {
     return points;
   }
 
-  Rect moveRect(Offset position, double scaleX, double scaleY) {
-    return Rect.fromPoints(
-      position,
-      position + Offset(rect.width * scaleX, rect.height * scaleY),
-    );
-  }
-
   @override
   PolygonHitCalculator createHitCalculator() {
     _cachedHitCalculator ??= PolygonHitCalculator(
@@ -304,7 +282,6 @@ class PolygonRenderer extends Renderer<PolygonElement> {
       ),
     ),
     layer,
-    moveRect(position, scaleX, scaleY),
   );
 }
 
