@@ -69,6 +69,7 @@ final _personalizationSettingsPage = SettingsLeapPage<ButterflySettings>(
         SettingsLeapEnumSetting(
           id: 'appFont',
           displayName: (context) => AppLocalizations.of(context).appFont,
+          icon: PhosphorIconsLight.textAa,
           values: AppFont.values,
           read: (state) => state.appFont,
           write: (context, value) =>
