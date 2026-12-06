@@ -40,7 +40,7 @@ class TextureBackgroundRenderer extends Renderer<TextureBackground> {
   ) => drawSurfaceTextureOnSvg(
     texture,
     xml,
-    Offset.zero,
+    viewportRect.topLeft,
     viewportRect.size,
     viewportRect.topLeft,
     true,
