@@ -63,6 +63,23 @@
 	</screenshots>
 	<launchable type="desktop-id">dev.linwood.butterfly.desktop</launchable>
 	<releases>
+		<release version="2.6.4-rc.2" type="development" date="2026-12-07">
+			<description>
+				<ul>
+					<li>Add PNG compression, JPEG quality, and WebP encoding options, and encode rendered pixels directly in the selected format (#1391)</li>
+					<li>Preserve label color, size, and positioning when exporting SVG (#1385)</li>
+					<li>Show full folder names when file extensions are hidden</li>
+					<li>Add an icon to the app font setting</li>
+					<li>Remove unnecessary trailing zeros from area dimensions, coordinates, and other numeric fields, including sliders (#1367)</li>
+					<li>Improve selection bounds for pen strokes, polygons, and lines so the outline and rotation pivot better match the drawing</li>
+					<li>Fix a crash when resizing labels with the Select tool</li>
+					<li>Fix moving folders to an ancestor without adding a trailing dot (#1387)</li>
+					<li>Fix function-key shortcuts such as F12 after touching the canvas on Android (#1384)</li>
+					<li>Align SVG export backgrounds and grids with the PNG preview (#1389)</li>
+				</ul>
+			</description>
+			<url type="details">https://linwood.dev/butterfly/2.6.4-rc.2</url>
+		</release>
 		<release version="2.6.4-rc.1" type="development" date="2026-12-03">
 			<description>
 				<ul>
@@ -109,16 +126,7 @@
 			</description>
 			<url type="details">https://linwood.dev/butterfly/2.6.2</url>
 		</release>
-		<release version="2.6.1" type="stable" date="2026-10-15">
-			<description>
-				<ul>
-					<li>Add camera control visibility settings with fading after five seconds of inactivity and temporary visibility by default on mobile</li>
-					<li>Migrate popover menus to Material UI</li>
-					<li>Fix missing default Markdown formatting when importing notes (#1300)</li>
-				</ul>
-			</description>
-			<url type="details">https://linwood.dev/butterfly/2.6.1</url>
-		</release>
+		<release version="2.6.1" type="stable" date="2026-10-15" />
 		<release version="2.6.0" type="stable" date="2026-09-28" />
 		<release version="2.5.5" date="2026-08-10" />
 		<release version="2.5.4" type="stable" date="2026-07-20" />

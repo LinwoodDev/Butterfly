@@ -2,6 +2,24 @@
 
 <!--ENTER CHANGELOG HERE-->
 
+## 2.6.4-rc.2 (2026-12-07)
+
+* Add PNG compression, JPEG quality, and WebP encoding options, and encode rendered pixels directly in the selected format ([#1391](https://github.com/LinwoodDev/Butterfly/issues/1391))
+* Preserve label color, size, and positioning when exporting SVG ([#1385](https://github.com/LinwoodDev/Butterfly/issues/1385))
+* Show full folder names when file extensions are hidden
+* Add an icon to the app font setting
+* Remove unnecessary trailing zeros from area dimensions, coordinates, and other numeric fields, including sliders ([#1367](https://github.com/LinwoodDev/Butterfly/issues/1367))
+* Improve selection bounds for pen strokes, polygons, and lines so the outline and rotation pivot better match the drawing
+* Fix a crash when resizing labels with the Select tool
+* Fix moving folders to an ancestor without adding a trailing dot ([#1387](https://github.com/LinwoodDev/Butterfly/issues/1387))
+* Fix function-key shortcuts such as F12 after touching the canvas on Android ([#1384](https://github.com/LinwoodDev/Butterfly/issues/1384))
+* Align SVG export backgrounds and grids with the PNG preview ([#1389](https://github.com/LinwoodDev/Butterfly/issues/1389))
+* Fix property edits on multiple selected objects or tools overwriting unrelated settings ([#1390](https://github.com/LinwoodDev/Butterfly/issues/1390))
+* Fix texture element paints not rendering correctly
+* Upgrade to flutter 3.50.2 and onenote parser 2.1.1
+
+Read more here: https://linwood.dev/butterfly/2.6.4-rc.2
+
 ## 2.6.4-rc.1 (2026-12-03)
 
 * Show filenames sooner in large local folders on Android and load thumbnails as you scroll
