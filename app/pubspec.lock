@@ -676,10 +676,10 @@ packages:
     dependency: "direct main"
     description:
       name: idb_shim
-      sha256: "507d8f3154fa4e41165941c5aa8509c6bf155bb30f76ba25a00d1e7ba1dd64c9"
+      sha256: "44f89bcbb253ac60c91d1827987c3f5967a3bccb89a0187c837f926e83ca1baa"
       url: "https://pub.dev"
     source: hosted
-    version: "2.11.3"
+    version: "2.11.4"
   image:
     dependency: "direct main"
     description:
@@ -1114,18 +1114,18 @@ packages:
     dependency: "direct main"
     description:
       name: pdfrx
-      sha256: "407bbae56b0af7095753d4de920890e6baeec65dbfd2b77fbc10a19cf70a8a5a"
+      sha256: "230ec5eb34f35b6cff6921c310d375ce352ffe78a9eabe4647838f52d4e9fbd1"
       url: "https://pub.dev"
     source: hosted
-    version: "3.2.0"
+    version: "3.4.2"
   pdfrx_engine:
     dependency: transitive
     description:
       name: pdfrx_engine
-      sha256: "0eeda7911ebf30c4d1ca5635d42cc91b5614fb988c3d9e5c989451a212051c06"
+      sha256: debe5f9ac3ba8a7cad6f42335099eb83718f905f9cba4d122ede7afa213b17cc
       url: "https://pub.dev"
     source: hosted
-    version: "0.10.0"
+    version: "0.10.4"
   perfect_freehand:
     dependency: "direct main"
     description:

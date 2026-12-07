@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:typed_data';
+import 'dart:ui' as ui;
 
 import 'package:archive/archive.dart';
 import 'package:butterfly/bloc/document_bloc.dart';
@@ -23,6 +24,8 @@ class _State extends Mock implements DocumentLoaded {}
 class _Controller extends Mock implements EditorController {}
 
 class _Renderer extends Mock implements RendererCubit {}
+
+class _Image extends Mock implements ui.Image {}
 
 void main() {
   setUpAll(
@@ -56,7 +59,7 @@ void main() {
           final document = NoteData(Archive());
           const page = DocumentPage();
           const info = DocumentInfo();
-          final renders = <Completer<ByteData?>>[];
+          final renders = <Completer<ui.Image?>>[];
           when(() => bloc.state).thenReturn(state);
           when(() => bloc.stream).thenAnswer((_) => const Stream.empty());
           when(() => bloc.editorController).thenReturn(controller);
@@ -66,17 +69,18 @@ void main() {
           when(() => state.info).thenReturn(info);
           when(() => state.invisibleLayers).thenReturn({});
           when(
-            () => renderer.render(
+            () => renderer.renderImage(
               controller,
               document,
               page,
               info,
               any(),
+              cameraViewport: any(named: 'cameraViewport'),
               invisibleLayers: any(named: 'invisibleLayers'),
               docState: state,
             ),
           ).thenAnswer((_) {
-            final render = Completer<ByteData?>();
+            final render = Completer<ui.Image?>();
             renders.add(render);
             return render.future;
           });
@@ -151,23 +155,40 @@ void main() {
           if (closeDialog) {
             await tester.pumpWidget(const SizedBox());
           }
-          final stale = img.encodePng(img.Image(width: 2, height: 2));
-          final latest = img.encodePng(img.Image(width: 3, height: 2));
+          ui.Image image(int width) {
+            final image = _Image();
+            final png = img.encodePng(img.Image(width: width, height: 2));
+            when(() => image.width).thenReturn(width);
+            when(() => image.height).thenReturn(2);
+            when(() => image.toByteData(format: ui.ImageByteFormat.png))
+                .thenAnswer((_) async => ByteData.sublistView(png));
+            when(() => image.dispose()).thenReturn(null);
+            return image;
+          }
+
+          final stale = image(2);
+          final latest = closeDialog ? null : image(3);
           final preview = find.descendant(
             of: find.byType(BatchExportDialog),
             matching: find.byType(Image),
           );
-          renders.first.complete(ByteData.sublistView(stale));
+          renders.first.complete(stale);
           await tester.pump();
+          verify(() => stale.dispose()).called(1);
           if (!closeDialog) {
             // The queued intermediate request is skipped entirely.
             expect(renders, hasLength(2));
             expect(preview, findsNothing);
-            renders.last.complete(ByteData.sublistView(latest));
+            renders.last.complete(latest);
             await tester.pump();
+            verify(() => latest!.dispose()).called(1);
             expect(
-              (tester.widget<Image>(preview).image as MemoryImage).bytes,
-              latest,
+              img
+                  .decodePng(
+                    (tester.widget<Image>(preview).image as MemoryImage).bytes,
+                  )
+                  ?.width,
+              3,
             );
           } else {
             expect(find.byType(BatchExportDialog), findsNothing);
