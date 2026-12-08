@@ -78,18 +78,18 @@ packages:
     dependency: transitive
     description:
       name: bloc
-      sha256: c3e0f19010c7a337d789b17993863563e6847f17871bcd0b96232cded59d675c
+      sha256: "067436778f1cda2ce859b4fbc640dddf008d3101c35daa7bbdee88725c9e8637"
       url: "https://pub.dev"
     source: hosted
-    version: "9.2.2"
+    version: "9.2.3"
   bloc_concurrency:
     dependency: "direct main"
     description:
       name: bloc_concurrency
-      sha256: "31bec79fb7fb1231dd78bb2aa7b482a7567968c1d10015d7b11537c4e63160f2"
+      sha256: "70ac974c1a609866c3647fb7910d0546e4a76fb9f3cedea4caf66290387a09de"
       url: "https://pub.dev"
     source: hosted
-    version: "0.3.1"
+    version: "0.3.2"
   boolean_selector:
     dependency: transitive
     description:
@@ -333,10 +333,10 @@ packages:
     dependency: transitive
     description:
       name: cupertino_ui
-      sha256: c3eaf7f5bdfee36deb0b14a4cbf7602f1b6b8d8b8576b81f38fc08c25881c94c
+      sha256: "97e193a476a8aae209594f9378dfffe4912ab9a4fe9616a8caacdcb788a8133f"
       url: "https://pub.dev"
     source: hosted
-    version: "1.1.7"
+    version: "1.1.8"
   dart_leap:
     dependency: transitive
     description:
@@ -443,10 +443,10 @@ packages:
     dependency: "direct main"
     description:
       name: flutter_bloc
-      sha256: "340acf8bb63ac20b452b7f90c228d6136d112d1d0ede934055d24b90fc2a8511"
+      sha256: "09b8b12a3b9efb68d8c2b76059e0560d87f1660b0cbea9fa542f652de25c457e"
       url: "https://pub.dev"
     source: hosted
-    version: "9.1.2"
+    version: "9.1.3"
   flutter_driver:
     dependency: "direct dev"
     description: flutter
@@ -612,10 +612,10 @@ packages:
     dependency: "direct main"
     description:
       name: go_router
-      sha256: "63582ac4bb8a81800633d3db895d1435adc3dfae5972da9830fb6cd21cd0b35a"
+      sha256: b86ef3b76bdc2d22b8080d8e09218d22f636150b55eacf45dd203a94113b190a
       url: "https://pub.dev"
     source: hosted
-    version: "18.1.5"
+    version: "18.2.0"
   graphs:
     dependency: transitive
     description:
@@ -753,8 +753,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/keybinder"
-      ref: "401cae032d1d5fb24bde61fae5bdd63d55bb5102"
-      resolved-ref: "401cae032d1d5fb24bde61fae5bdd63d55bb5102"
+      ref: "20bc6a31fb0578e31fb9c80689c47175e8d7834c"
+      resolved-ref: "20bc6a31fb0578e31fb9c80689c47175e8d7834c"
       url: "https://github.com/LinwoodDev/dart_pkgs.git"
     source: git
     version: "0.0.1"
@@ -861,8 +861,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/material_leap"
-      ref: "4ffc9558bf643eb4c8cf2665e642bb8729b68091"
-      resolved-ref: "4ffc9558bf643eb4c8cf2665e642bb8729b68091"
+      ref: "20bc6a31fb0578e31fb9c80689c47175e8d7834c"
+      resolved-ref: "20bc6a31fb0578e31fb9c80689c47175e8d7834c"
       url: "https://github.com/LinwoodDev/dart_pkgs.git"
     source: git
     version: "0.0.1"
@@ -870,10 +870,10 @@ packages:
     dependency: "direct main"
     description:
       name: material_ui
-      sha256: "222670e8b0340f8dd873b21e7a5fcc7fd1872402faa3b21848cd6d96366a3c88"
+      sha256: a18af9f26adffed477925df0217e9a34e0ec932c5a67cc5588a7fa1e21e1cad7
       url: "https://pub.dev"
     source: hosted
-    version: "1.12.0"
+    version: "1.13.0"
   meta:
     dependency: transitive
     description:
@@ -1114,18 +1114,18 @@ packages:
     dependency: "direct main"
     description:
       name: pdfrx
-      sha256: "230ec5eb34f35b6cff6921c310d375ce352ffe78a9eabe4647838f52d4e9fbd1"
+      sha256: "41ecd6d8a8d165bc2ca08ce0ea25191d11db91178f384b28d70ed0dbbb7a8dec"
       url: "https://pub.dev"
     source: hosted
-    version: "3.4.2"
+    version: "3.5.0"
   pdfrx_engine:
     dependency: transitive
     description:
       name: pdfrx_engine
-      sha256: debe5f9ac3ba8a7cad6f42335099eb83718f905f9cba4d122ede7afa213b17cc
+      sha256: "990a40ad1df89a565d06a9d5f1dd6e5559edcccb1145283182ff8e76fe9f8c2f"
       url: "https://pub.dev"
     source: hosted
-    version: "0.10.4"
+    version: "0.10.5"
   perfect_freehand:
     dependency: "direct main"
     description:
@@ -1252,10 +1252,10 @@ packages:
     dependency: "direct main"
     description:
       name: replay_bloc
-      sha256: e8f4d648f11304d72652535730e41f94a32dd2b2a867d84dccf746a93cfe57c4
+      sha256: cca198a9a5b0a480ea0b389ee3c519da9d66bd768e6da09e76aa50ff1e98430b
       url: "https://pub.dev"
     source: hosted
-    version: "0.3.1"
+    version: "0.3.2"
   rxdart:
     dependency: "direct main"
     description:
@@ -1316,8 +1316,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/settings_leap"
-      ref: "270bb9d6d8108ec7122462bd7ab0514b0a49eb1a"
-      resolved-ref: "270bb9d6d8108ec7122462bd7ab0514b0a49eb1a"
+      ref: "7110ecf5cce5337b21a5f23c67ecae1c22876659"
+      resolved-ref: "7110ecf5cce5337b21a5f23c67ecae1c22876659"
       url: "https://github.com/LinwoodDev/dart_pkgs.git"
     source: git
     version: "0.1.0"
