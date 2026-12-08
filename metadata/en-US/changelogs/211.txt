@@ -1,0 +1,2 @@
+* Protect locally saved notes from corruption if the computer crashes during a save ([#1396](https://github.com/LinwoodDev/Butterfly/issues/1396))
+* Fix blank panels and excessive scrolling in Files when using Thai, Hindi, or Odia ([#1395](https://github.com/LinwoodDev/Butterfly/issues/1395))
