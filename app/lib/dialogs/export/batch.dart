@@ -5,7 +5,6 @@ import 'dart:typed_data';
 import 'package:butterfly/api/open.dart';
 import 'package:butterfly/bloc/document_bloc.dart';
 import 'package:butterfly/dialogs/delete.dart';
-import 'package:butterfly/helpers/async.dart';
 import 'package:butterfly/services/batch_export.dart';
 import 'package:butterfly/src/generated/i18n/app_localizations.dart';
 import 'package:butterfly_api/butterfly_api.dart';

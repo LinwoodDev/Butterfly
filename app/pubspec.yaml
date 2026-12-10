@@ -20,7 +20,6 @@ environment:
   flutter: 3.50.2
 
 dependencies:
-  async: ^2.13.1
   flutter:
     sdk: flutter
   flutter_localizations:
@@ -70,12 +69,12 @@ dependencies:
   settings_leap:
     git:
       url: https://github.com/LinwoodDev/dart_pkgs.git
-      ref: 7110ecf5cce5337b21a5f23c67ecae1c22876659
+      ref: c4520f2948e8524e2e5545107804711311ef7df3
       path: packages/settings_leap
   material_leap:
     git:
       url: https://github.com/LinwoodDev/dart_pkgs.git
-      ref: 20bc6a31fb0578e31fb9c80689c47175e8d7834c
+      ref: 2e9c8aa4daa710563ecec37dcedf4ec4d7a76ecc
       path: packages/material_leap
   lw_sysapi:
     git:
