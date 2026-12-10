@@ -14,7 +14,7 @@
     "@astrojs/markdown-satteri": "^0.4.10",
     "@astrojs/react": "^7.1.9",
     "@astrojs/starlight": "^0.43.2",
-    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource-variable/inter": "^5.3.1",
     "@linwooddev/starlight-style": "github:LinwoodDev/style#de5749c966ee2761072116cc587ed26f570fb003&path:/packages/starlight",
     "@linwooddev/style": "github:LinwoodDev/style#de5749c966ee2761072116cc587ed26f570fb003&path:/packages/web",
     "@phosphor-icons/react": "^2.1.10",

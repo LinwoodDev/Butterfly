@@ -12,6 +12,8 @@ class LatestAsyncRunner {
   CancelableCompleter<void>? _current;
   bool _disposed = false;
 
+  bool get isDisposed => _disposed;
+
   Future<void> run<T>(
     Future<T> Function(CancelableOperation<void> operation) task, {
     required void Function(T value) onCompleted,

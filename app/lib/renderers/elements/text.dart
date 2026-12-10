@@ -5,7 +5,9 @@ abstract class GenericTextRenderer<T extends LabelElement> extends Renderer<T> {
   Rect rect;
   TextPainter? _tp;
   LabelContext? get context;
+  final _latexRunner = LatestAsyncRunner();
   final Map<int, (ui.Image, double)> _renderedLatex = {};
+  bool _latexLayoutPending = false;
 
   GenericTextRenderer(super.element, [super.layer])
     : rect = Rect.fromCenter(
@@ -103,6 +105,7 @@ abstract class GenericTextRenderer<T extends LabelElement> extends Renderer<T> {
   ) async {
     final paragraph = getParagraph(document);
     await super.setup(transformCubit, document, assetService, page);
+    if (_latexRunner.isDisposed) return;
     _createTool(paragraph);
     _updateRect();
     _specialPlaceholders = _getSpecialPlaceholders(paragraph);
@@ -159,25 +162,41 @@ abstract class GenericTextRenderer<T extends LabelElement> extends Renderer<T> {
   Future<void> _renderLatex(
     text.TextParagraph paragraph,
     CameraTransform transform,
-  ) async {
+  ) {
     final styleSheet = _getStyle();
     final paragraphStyle =
         styleSheet.resolveParagraphProperty(paragraph.property) ??
         const text.DefinedParagraphProperty();
-    for (int i = 0; i < paragraph.textSpans.length; i++) {
-      final span = paragraph.textSpans[i];
-      if (span is text.MathTextSpan && !_renderedLatex.containsKey(i)) {
-        final widget = _buildLatexElement(styleSheet, paragraphStyle, span);
-        final pixelRatio = transform.pixelRatio * transform.size;
-        try {
-          final image = await renderWidget(
-            widget,
-            pixelRatio: scale * pixelRatio,
-          );
-          _renderedLatex[i] = (image, pixelRatio);
-        } catch (_) {}
-      }
-    }
+    final pixelRatio = transform.pixelRatio * transform.size;
+    return _latexRunner.run(
+      (operation) async {
+        final images = <int, (ui.Image, double)>{};
+        for (final (index, span) in paragraph.textSpans.indexed) {
+          if (operation.isCanceled) break;
+          if (span is! text.MathTextSpan || _renderedLatex.containsKey(index)) {
+            continue;
+          }
+          try {
+            final widget = _buildLatexElement(styleSheet, paragraphStyle, span);
+            final image = await renderWidget(
+              widget,
+              pixelRatio: scale * pixelRatio,
+            );
+            images[index] = (image, pixelRatio);
+          } catch (_) {}
+        }
+        return images;
+      },
+      onCompleted: (images) {
+        _renderedLatex.addAll(images);
+        // The latest pass also finishes layout if it superseded onVisible.
+        if (!_latexLayoutPending) return;
+        _latexLayoutPending = false;
+        _createTool(paragraph);
+        _updateRect();
+      },
+      onDiscarded: _disposeLatexImages,
+    );
   }
 
   @override
@@ -335,10 +354,9 @@ abstract class GenericTextRenderer<T extends LabelElement> extends Renderer<T> {
     CameraTransform renderTransform,
     ui.Size size,
   ) async {
-    final paragraph = getParagraph(blocState.data);
-    await _renderLatex(paragraph, renderTransform);
-    _createTool(paragraph);
-    _updateRect();
+    if (_latexRunner.isDisposed) return;
+    _latexLayoutPending = true;
+    await _renderLatex(getParagraph(blocState.data), renderTransform);
   }
 
   @override
@@ -348,12 +366,9 @@ abstract class GenericTextRenderer<T extends LabelElement> extends Renderer<T> {
     CameraTransform renderTransform,
     ui.Size size,
   ) async {
-    for (final (image, _) in _renderedLatex.values) {
-      image.dispose();
-    }
-    _renderedLatex.clear();
-    final paragraph = getParagraph(blocState.data);
-    await _renderLatex(paragraph, renderTransform);
+    if (_latexRunner.isDisposed) return;
+    _clearLatex();
+    await _renderLatex(getParagraph(blocState.data), renderTransform);
   }
 
   @override
@@ -363,20 +378,28 @@ abstract class GenericTextRenderer<T extends LabelElement> extends Renderer<T> {
     CameraTransform renderTransform,
     ui.Size size,
   ) {
-    for (final (image, _) in _renderedLatex.values) {
-      image.dispose();
-    }
-    _renderedLatex.clear();
+    _latexLayoutPending = false;
+    _clearLatex();
   }
 
   @override
   void dispose() {
+    _latexRunner.dispose();
     if (context == null) _tp?.dispose();
     _tp = null;
-    for (final (image, _) in _renderedLatex.values) {
+    _disposeLatexImages(_renderedLatex);
+  }
+
+  void _clearLatex() {
+    _latexRunner.cancel();
+    _disposeLatexImages(_renderedLatex);
+  }
+
+  static void _disposeLatexImages(Map<int, (ui.Image, double)> images) {
+    for (final (image, _) in images.values) {
       image.dispose();
     }
-    _renderedLatex.clear();
+    images.clear();
   }
 
   InlineSpan? get span => _tp?.text;

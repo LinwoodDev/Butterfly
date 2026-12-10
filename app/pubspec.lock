@@ -1114,18 +1114,18 @@ packages:
     dependency: "direct main"
     description:
       name: pdfrx
-      sha256: "41ecd6d8a8d165bc2ca08ce0ea25191d11db91178f384b28d70ed0dbbb7a8dec"
+      sha256: "0a564659c83e293401ed7af145f96c9cf66dc79294a0c3d6edf36a0884814cfa"
       url: "https://pub.dev"
     source: hosted
-    version: "3.5.0"
+    version: "3.6.0"
   pdfrx_engine:
     dependency: transitive
     description:
       name: pdfrx_engine
-      sha256: "990a40ad1df89a565d06a9d5f1dd6e5559edcccb1145283182ff8e76fe9f8c2f"
+      sha256: "6ae12fe1a35c901ec310b31732cfc100f203433fd92c0cd0a833d9937a651a75"
       url: "https://pub.dev"
     source: hosted
-    version: "0.10.5"
+    version: "0.10.6"
   perfect_freehand:
     dependency: "direct main"
     description:
@@ -1500,10 +1500,10 @@ packages:
     dependency: "direct main"
     description:
       name: synchronized
-      sha256: a77637ebe1460f3b48cac89a790d2eb634f0a8593cab0d3f340c6db174ba9b94
+      sha256: "3f8b360310b57da8e8e01834f2a8d79568d55f0b14c2b150553830750692e03f"
       url: "https://pub.dev"
     source: hosted
-    version: "3.6.1+1"
+    version: "3.6.1+2"
   talker:
     dependency: "direct main"
     description:
@@ -1652,10 +1652,10 @@ packages:
     dependency: transitive
     description:
       name: uuid
-      sha256: "9b129329f58692f6e6578329498a8fe9fbe98f090beb764ffbb8ee2eadd01dcd"
+      sha256: "83dbef912bd344d484f1fabbde8e38e83c81b1a78d77f15d22017325e12ba013"
       url: "https://pub.dev"
     source: hosted
-    version: "4.6.0"
+    version: "4.7.0"
   vector_graphics:
     dependency: transitive
     description:

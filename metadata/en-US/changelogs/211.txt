@@ -1,2 +1,5 @@
 * Protect locally saved notes from corruption if the computer crashes during a save ([#1396](https://github.com/LinwoodDev/Butterfly/issues/1396))
 * Fix blank panels and excessive scrolling in Files when using Thai, Hindi, or Odia ([#1395](https://github.com/LinwoodDev/Butterfly/issues/1395))
+* Fix memory leaks when image import or conversion fails or when LaTeX rendering is interrupted
+
+Read more here: https://linwood.dev/butterfly/2.6.4

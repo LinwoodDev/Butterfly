@@ -813,20 +813,29 @@ class ImportService(
       final screen = MediaQuery.sizeOf(context);
       final firstPos = position ?? Offset.zero;
       final codec = await ui.instantiateImageCodec(bytes);
-      final frame = await codec.getNextFrame();
-      final image = frame.image;
-      codec.dispose();
+      final ui.Image image;
+      try {
+        image = (await codec.getNextFrame()).image;
+      } finally {
+        codec.dispose();
+      }
 
-      final newBytes = await image.toByteData(format: ui.ImageByteFormat.png);
-      final state = _getState();
+      final double height, width;
+      final ByteData? newBytes;
+      try {
+        height = image.height.toDouble();
+        width = image.width.toDouble();
+        newBytes = await image.toByteData(format: ui.ImageByteFormat.png);
+      } finally {
+        image.dispose();
+      }
       if (newBytes == null) return null;
+      final state = _getState();
       final newData = newBytes.buffer.asUint8List();
       final dataPath = Uri.dataFromBytes(
         newData,
         mimeType: 'image/png',
       ).toString();
-      final height = image.height.toDouble(), width = image.width.toDouble();
-      image.dispose();
       final settingsScale = getSettingsCubit().state.imageScale;
       ElementConstraints? constraints;
       if (position == null && editorController != null && settingsScale > 0) {

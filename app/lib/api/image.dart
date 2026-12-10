@@ -35,28 +35,28 @@ Future<ui.Image> convertImageToFlutterUi(img.Image image) async {
     }
   }
 
-  ui.ImmutableBuffer buffer = await ui.ImmutableBuffer.fromUint8List(
-    image.toUint8List(),
-  );
-
-  ui.ImageDescriptor id = ui.ImageDescriptor.raw(
-    buffer,
-    height: image.height,
-    width: image.width,
-    pixelFormat: ui.PixelFormat.rgba8888,
-  );
-
-  ui.Codec codec = await id.instantiateCodec(
-    targetHeight: image.height,
-    targetWidth: image.width,
-  );
-
-  ui.FrameInfo fi = await codec.getNextFrame();
-  ui.Image uiImage = fi.image;
-
-  codec.dispose();
-  id.dispose();
-  buffer.dispose();
-
-  return uiImage;
+  final buffer = await ui.ImmutableBuffer.fromUint8List(image.toUint8List());
+  try {
+    final descriptor = ui.ImageDescriptor.raw(
+      buffer,
+      height: image.height,
+      width: image.width,
+      pixelFormat: ui.PixelFormat.rgba8888,
+    );
+    try {
+      final codec = await descriptor.instantiateCodec(
+        targetHeight: image.height,
+        targetWidth: image.width,
+      );
+      try {
+        return (await codec.getNextFrame()).image;
+      } finally {
+        codec.dispose();
+      }
+    } finally {
+      descriptor.dispose();
+    }
+  } finally {
+    buffer.dispose();
+  }
 }
