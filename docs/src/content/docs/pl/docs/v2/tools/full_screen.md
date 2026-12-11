@@ -2,7 +2,7 @@
 title: Full screen tool
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 Narzędzie przełączalne]
 
 This is a special tool.
 It can't be selected and will run the action immediately when you click on it.
