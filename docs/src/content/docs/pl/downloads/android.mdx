@@ -79,17 +79,17 @@ Dowiedz się więcej o wersji nightly [tutaj](/community/nightly).
 
 :::tip[What apk should I use?]
 
-**Universal** should work on all devices. Jeśli chcesz mieć mniejszy apk, użyj takiego, który pasuje do architektury Twojego urządzenia.
-**Legacy** apks are using the `useLegacyPackaging` flag on the build which compresses the native libraries to reduce the apk size. However, this can affect loading performance. Read more [in the android documentation](https://developer.android.com/reference/tools/gradle-api/7.1/com/android/build/api/dsl/JniLibsPackagingOptions#uselegacypackaging).
+**Uniwersal** powinnien działać na wszystkich urządzeniach. Jeśli chcesz mieć mniejszy apk, użyj takiego, który pasuje do architektury Twojego urządzenia.
+Aplikacje **Legacy** używają flagi `useLegacyPackaging` podczas budowania, która kompresuje natywne biblioteki, aby zmniejszyć rozmiar aplikacji. Może to jednak mieć wpływ na wydajność. Przeczytaj więcej [w dokumentacji Android](https://developer.android.com/reference/tools/gradle-api/7.1/com/android/build/api/dsl/JniLibsPackagingOptions#uselegacypackaging).
 
 :::
 
-## Verify APK authenticity
+## Weryfikacja pliku APK
 
-The GitHub APKs linked above use the same SHA-256 signing certificate fingerprint for stable and nightly releases, all architectures, and legacy packaging.
-The certificate fingerprint identifies the signer; an APK file checksum identifies a specific download.
+Dołączone powyżej aplikacje GitHub używają tego samego klucza podpisującego SHA-256 dla wydań stabilnych i nightly, wszystkich architektur i starszych pakietów.
+Odcisk certyfikatu identyfikuje podpisującego; suma kontrolna pliku APK identyfikuje konkretny pobrany plik.
 
-To verify Butterfly with [AppVerifier](https://github.com/soupslurpr/AppVerifier), copy or share the block for your installed version to AppVerifier and compare it with the installed app's verification info.
+Aby zweryfikować Butterfly z [AppVerifier](https://github.com/soupslurpr/AppVerifier), skopiuj lub udostępnij blok swojej zainstalowanej wersji do AppVerifier i porównaj go z informacjami weryfikacyjnymi zainstalowanej aplikacji.
 
 ### Stabilność
 
@@ -105,16 +105,16 @@ dev.linwood.butterfly.nightly
 A8:64:86:37:CA:C7:66:A9:2A:3E:3C:6E:DF:42:89:E5:D0:B1:67:1A:33:9C:78:BB:29:D3:64:B3:72:9F:D1:DC
 ```
 
-You can also verify a downloaded APK with [apksigner](https://developer.android.com/tools/apksigner), included in the Android SDK Build Tools:
+Możesz również zweryfikować pobrany APK z [apksigner](https://developer.android.com/tools/apksigner), który znajduje się w narzędziach budowy SDK Androida:
 
 ```sh
 apksigner verify --print-certs linwood-butterfly-android.apk
 ```
 
-Check that verification succeeds and that the `Signer #1 certificate SHA-256 digest` matches the fingerprint above, ignoring letter case and colons.
+Sprawdź, czy weryfikacja powiodła się i czy `Signer #1 certificate SHA-256 digest` pasuje do odcisku weryfikującego powyżej, zignorując wielkość liter i dwukropki.
 
 :::note[Store signing certificates]
 
-These fingerprints apply to the GitHub APKs. [F-Droid builds](https://f-droid.org/en/packages/dev.linwood.butterfly/) are signed by F-Droid with different certificates. Google Play builds may also use a different signing certificate.
+Te odciski dotyczą APK z GitHub. [kompilacje F-Droid](https://f-droid.org/en/packages/dev.linwood.butterfly/) są podpisywane przez F-Droid różnymi certyfikatami. Kompilacje z Google Play mogą również używać innego certyfikatu.
 
 :::
