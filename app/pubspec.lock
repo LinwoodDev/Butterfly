@@ -644,18 +644,18 @@ packages:
     dependency: "direct main"
     description:
       name: html
-      sha256: "43b67b8f43321ab066817dfac5619596c98bb1b61624e77203bb4351785f9699"
+      sha256: "14b94413ed6af755e3df5780fb148bb3280e2062fbe68864a9b7ca5f88bc89c8"
       url: "https://pub.dev"
     source: hosted
-    version: "0.15.7"
+    version: "0.15.8"
   http:
     dependency: "direct main"
     description:
       name: http
-      sha256: "87721a4a50b19c7f1d49001e51409bddc46303966ce89a65af4f4e6004896412"
+      sha256: "79f17b885a65319586e991fd2a5adaf1cb5d42e2a5c284ed9eb214fb7fa0346c"
       url: "https://pub.dev"
     source: hosted
-    version: "1.6.0"
+    version: "1.7.0"
   http_multi_server:
     dependency: transitive
     description:
@@ -668,18 +668,18 @@ packages:
     dependency: transitive
     description:
       name: http_parser
-      sha256: "178d74305e7866013777bab2c3d8726205dc5a4dd935297175b19a23a2e66571"
+      sha256: "4cd9cbf928bc9317e66a752acb5a2bc04b35a69d3297526d6e754eca29b672be"
       url: "https://pub.dev"
     source: hosted
-    version: "4.1.2"
+    version: "4.1.3"
   idb_shim:
     dependency: "direct main"
     description:
       name: idb_shim
-      sha256: "44f89bcbb253ac60c91d1827987c3f5967a3bccb89a0187c837f926e83ca1baa"
+      sha256: "34b1edf881c8a4564da6648ff307f11e2b3e643b2fa52898f9374520a8d943f4"
       url: "https://pub.dev"
     source: hosted
-    version: "2.11.4"
+    version: "2.11.4+1"
   image:
     dependency: "direct main"
     description:
@@ -837,10 +837,10 @@ packages:
     dependency: "direct main"
     description:
       name: markdown
-      sha256: ee85086ad7698b42522c6ad42fe195f1b9898e4d974a1af4576c1a3a176cada9
+      sha256: da4d5fb01371422ff394014df98687f37f6c1378ee7bbee858050bd3edb222f5
       url: "https://pub.dev"
     source: hosted
-    version: "7.3.1"
+    version: "7.4.0"
   matcher:
     dependency: transitive
     description:
@@ -1114,18 +1114,18 @@ packages:
     dependency: "direct main"
     description:
       name: pdfrx
-      sha256: "0a564659c83e293401ed7af145f96c9cf66dc79294a0c3d6edf36a0884814cfa"
+      sha256: "820387d60b80dc831d3b557dc4a382f659bf72a6beb2bc726926ec563dba6234"
       url: "https://pub.dev"
     source: hosted
-    version: "3.6.0"
+    version: "3.7.0"
   pdfrx_engine:
     dependency: transitive
     description:
       name: pdfrx_engine
-      sha256: "6ae12fe1a35c901ec310b31732cfc100f203433fd92c0cd0a833d9937a651a75"
+      sha256: "1a03fb2d61263ede11a4335027e72afa7ed30127e6f1e684ad69d043b11f471d"
       url: "https://pub.dev"
     source: hosted
-    version: "0.10.6"
+    version: "0.10.7"
   perfect_freehand:
     dependency: "direct main"
     description:
@@ -1204,10 +1204,10 @@ packages:
     dependency: transitive
     description:
       name: provider
-      sha256: "4e82183fa20e5ca25703ead7e05de9e4cceed1fbd1eadc1ac3cb6f565a09f272"
+      sha256: "5dbf77c164cf7730079b62deafe5b9c7f34a800fa2f6c50e60f4a3e5c0feee92"
       url: "https://pub.dev"
     source: hosted
-    version: "6.1.5+1"
+    version: "6.1.6"
   pub_semver:
     dependency: transitive
     description:
@@ -1316,8 +1316,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/settings_leap"
-      ref: "c4520f2948e8524e2e5545107804711311ef7df3"
-      resolved-ref: "c4520f2948e8524e2e5545107804711311ef7df3"
+      ref: c4520f2948e8524e2e5545107804711311ef7df3
+      resolved-ref: c4520f2948e8524e2e5545107804711311ef7df3
       url: "https://github.com/LinwoodDev/dart_pkgs.git"
     source: git
     version: "0.1.0"
@@ -1426,10 +1426,10 @@ packages:
     dependency: transitive
     description:
       name: source_helper
-      sha256: b33e8392b895ac9897b203ec343a8a1baadc75b592a73fcaeac7f6ff18cbf933
+      sha256: d445d96ae8b5e4818bfbc6327a9bb20900382ccfb324a5a3d077b1e068098eb0
       url: "https://pub.dev"
     source: hosted
-    version: "1.5.0"
+    version: "1.6.0"
   source_span:
     dependency: transitive
     description:
@@ -1778,4 +1778,4 @@ packages:
     version: "3.1.4"
 sdks:
   dart: ">=3.14.0 <4.0.0"
-  flutter: "3.50.2"
+  flutter: "3.50.3"
