@@ -2,7 +2,7 @@
 title: Ruler tool
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 Narzędzie przełączalne]
 
 This is a special tool.
 You can't select it and it gets toggled if you click on it.
