@@ -2,35 +2,35 @@
 title: "Zbuduj swój własny"
 ---
 
-1. Install git and the Flutter version specified in `app/pubspec.yaml`
+1. Zainstaluj git i wersję Flutter określoną w `app/pubspec.yaml`
 2. Sklonuj repozytorium
 3. Przejdź do katalogu aplikacji
 4. Użyj narzędzia do kompilacji aplikacji
    - `flutter build apk`
    - `flutter build appbundle`
    - `flutter build web --wasm --no-deprecated-js-interop --release --no-web-resources-cdn`, then
-     `dart pub get -C ../tools` and `dart run ../tools/build_web_service_worker.dart` to enable offline loading
+     `dart pub get -C ../tools` and `dart run ../tools/build_web_service_worker.dart` by włączyć ładowanie offline
    - `flutter build linux`
    - `flutter build windows`
    - `flutter build ios --release --no-codesign`\
-     after that, create a folder named "Payload", copy Runner.app into it and zip the payload folder. Then rename ".zip" to ".ipa".
+   później utwórz folder o nazwie "Payload", skopiuj do niego Runner.app i zarchiwizuj do zip folder payload. Następnie nazwę rozszerzenia z ".zip" na ".ipa".
 5. Skompilowane pliki są w katalogu kompilacji
 
-## Offline builds
+## Kompilacje offline
 
 The packaging helper separates preparing dependencies online from building with
 local dependencies. It supports Android, Linux, Windows, macOS, iOS, and web from
 one Dart command. Install the Flutter version specified in `app/pubspec.yaml` and
 [rustup](https://rustup.rs), plus the tools for your target:
 
-| `--platform` | Build host               | Additional prerequisites                                                          | Output under `app/build/`                                             |
-| ------------ | ------------------------ | --------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| `android`    | Linux, Windows, or macOS | Java and Android SDK with accepted licenses                                       | `app/outputs/flutter-apk/app-<flavor>-release.apk`                    |
-| `linux`      | Linux                    | Flutter's Linux development libraries, CMake, Ninja, Clang, and libsecret headers | `linux/<arch>/<flavor>/release/bundle/`                               |
-| `windows`    | Okna                     | Visual Studio's Flutter desktop build tools                                       | `windows/<arch>/<flavor>/runner/Release/`                             |
-| `macos`      | macOS                    | Xcode and the project's Apple dependency tooling                                  | `macos/Build/Products/Release/butterfly.app`                          |
-| `ios`        | macOS                    | Xcode and the project's Apple dependency tooling                                  | `ios/iphoneos/Runner.app` (unsigned)               |
-| `web`        | Linux, Windows, or macOS | `wasm-pack` on PATH                                                               | `web/`, including the OneNote Wasm library and offline service worker |
+| `--platform` | Zbuduj host              | Dodatkowe wymagania                                                         | Wyjście w pliku `app/build/`                                          |
+| ------------ | ------------------------ | --------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| `android`    | Linux, Windows lub macOS | SDK Java i Android z zaakceptowanymi licencjami                             | `app/outputs/flutter-apk/app-<flavor>-release.apk`                    |
+| `linux`      | Linux                    | Biblioteki programistyczne Flutter's Linux, CMake, Ninja, Clang i libsecret | `linux/<arch>/<flavor>/release/bundle/`                               |
+| `windows`    | Okna                     | Narzędzia do kompilacji Flutter Visual Studio                               | `windows/<arch>/<flavor>/runner/Release/`                             |
+| `macos`      | macOS                    | Xcode i narzędzia zależności projektu Apple                                 | `macos/Build/Products/Release/butterfly.app`                          |
+| `ios`        | macOS                    | Xcode i narzędzia zależności projektu Apple                                 | `ios/iphoneos/Runner.app` (niepodpisany)           |
+| `web`        | Linux, Windows lub macOS | `wasm-pack` w PATH                                                          | `web/`, łącznie z biblioteką OneNote Wasm oraz offline service worker |
 
 Run these commands from the repository root, choosing the same platform for both
 steps. If omitted, `--platform` defaults to the host OS:
