@@ -1,13 +1,13 @@
 ---
-title: Redo tool
+title: Narzędzie redo
 ---
 
-:::note[⚡ Action tool]
+:::note[⚡ Narzędzie działania]
 
-This is a special action tool.
+Jest to specjalne narzędzie.
 It can't be selected and will run the action immediately when you click on it.
 
 :::
 
-When clicking on this tool you can redo your last action.
-See the [undo tool](../undo) for undoing your last action.
+Po kliknięciu to narzędzie przywróci ostatnio wykonaną i cofniętą czynność.
+Zobacz [narzędzie cofania](../undo), aby cofnąć ostatnią czynność.
