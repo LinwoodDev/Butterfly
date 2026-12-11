@@ -63,56 +63,15 @@
 	</screenshots>
 	<launchable type="desktop-id">dev.linwood.butterfly.desktop</launchable>
 	<releases>
-		<release version="2.6.4-rc.2" type="development" date="2026-12-07">
+		<release version="2.6.4" type="stable" date="2026-12-11">
 			<description>
 				<ul>
-					<li>Add PNG compression, JPEG quality, and WebP encoding options, and encode rendered pixels directly in the selected format (#1391)</li>
-					<li>Preserve label color, size, and positioning when exporting SVG (#1385)</li>
-					<li>Show full folder names when file extensions are hidden</li>
-					<li>Add an icon to the app font setting</li>
-					<li>Remove unnecessary trailing zeros from area dimensions, coordinates, and other numeric fields, including sliders (#1367)</li>
-					<li>Improve selection bounds for pen strokes, polygons, and lines so the outline and rotation pivot better match the drawing</li>
-					<li>Fix a crash when resizing labels with the Select tool</li>
-					<li>Fix moving folders to an ancestor without adding a trailing dot (#1387)</li>
-					<li>Fix function-key shortcuts such as F12 after touching the canvas on Android (#1384)</li>
-					<li>Align SVG export backgrounds and grids with the PNG preview (#1389)</li>
+					<li>Protect locally saved notes from corruption if the computer crashes during a save (#1396)</li>
+					<li>Fix blank panels and excessive scrolling in Files when using Thai, Hindi, or Odia (#1395)</li>
+					<li>Fix memory leaks when image import or conversion fails or when LaTeX rendering is interrupted</li>
 				</ul>
 			</description>
-			<url type="details">https://linwood.dev/butterfly/2.6.4-rc.2</url>
-		</release>
-		<release version="2.6.4-rc.1" type="development" date="2026-12-03">
-			<description>
-				<ul>
-					<li>Show filenames sooner in large local folders on Android and load thumbnails as you scroll</li>
-					<li>Autosave and sync text and Markdown labels as you type, with undo and redo available during editing</li>
-					<li>Keep stylus strokes responsive while saving and wait until drawing stops before starting delayed autosave</li>
-					<li>Speed up label editing and frequent canvas updates</li>
-					<li>Add Swamp collaboration authentication with guest-first joining and secure token storage</li>
-					<li>Show a dashed guide along the active direction when dragging a selection with constrained movement (#1373)</li>
-					<li>Fix click selection to pick the frontmost overlapping element (#1369)</li>
-					<li>Fix paragraph formatting and first-click Bold, apply fonts to selected text, and list Windows system fonts by family (#1368)</li>
-					<li>Fix caret placement and drag selection in labels, and double-tap to select a word</li>
-					<li>Fix elements flashing after moving them (#1374)</li>
-				</ul>
-			</description>
-			<url type="details">https://linwood.dev/butterfly/2.6.4-rc.1</url>
-		</release>
-		<release version="2.6.4-rc.0" type="development" date="2026-11-23">
-			<description>
-				<ul>
-					<li>Allow input shortcuts to use tool presets and default the inverted stylus to the core eraser (#1307)</li>
-					<li>Redesign the PDF import dialog and add a scale slider from 10% to 1000% (#1359)</li>
-					<li>Accept note titles with invalid file name characters and preview the converted file name when creating notes (#1349)</li>
-					<li>Preserve paste positions while the context menu is open and clear invisible selection targets after copying (#1363)</li>
-					<li>Fix the first canvas click failing to place a PDF imported from the Add dialog</li>
-					<li>Fix crashes when importing, saving, and reopening large PDFs on Android</li>
-					<li>Fix browser navigation closing documents with unsaved changes without confirmation</li>
-					<li>Fix negative label sizing causing freezes (#1365)</li>
-					<li>Fix touch contacts interrupting an active stylus stroke (#1354)</li>
-					<li>Prevent Android navigation-bar swipes from drawing in fullscreen (#1353)</li>
-				</ul>
-			</description>
-			<url type="details">https://linwood.dev/butterfly/2.6.4-rc.0</url>
+			<url type="details">https://linwood.dev/butterfly/2.6.4</url>
 		</release>
 		<release version="2.6.3" type="stable" date="2026-11-16">
 

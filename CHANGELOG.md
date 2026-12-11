@@ -2,6 +2,16 @@
 
 <!--ENTER CHANGELOG HERE-->
 
+## 2.6.4 (2026-12-11)
+
+Changes since 2.6.4-rc.2:
+* Protect locally saved notes from corruption if the computer crashes during a save ([#1396](https://github.com/LinwoodDev/Butterfly/issues/1396))
+* Fix blank panels and excessive scrolling in Files when using Thai, Hindi, or Odia ([#1395](https://github.com/LinwoodDev/Butterfly/issues/1395))
+* Fix memory leaks when image import or conversion fails or when LaTeX rendering is interrupted
+
+This is a stable release, it includes all the changes from the 2.6.4 nightly releases.
+Read more here: https://linwood.dev/butterfly/2.6.4
+
 ## 2.6.4-rc.2 (2026-12-07)
 
 * Add PNG compression, JPEG quality, and WebP encoding options, and encode rendered pixels directly in the selected format ([#1391](https://github.com/LinwoodDev/Butterfly/issues/1391))
