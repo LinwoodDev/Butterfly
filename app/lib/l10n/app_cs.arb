@@ -279,6 +279,7 @@
   },
   "behaviors": "Chování",
   "dataDirectory": "Datový adresář",
+  "dataDirectoryMoveFailed": "Could not move the data directory. The current path is unchanged.",
   "warning": "Varování",
   "platformExperimentalWarning": "Upozornění: Toto nastavení je experimentální a může mít problémy na této platformě.",
   "changeDataDirectoryWarningContent": "Jste si jisti, že chcete změnit datovou složku? Před pokračováním byste měli vytvořit zálohu svých dat.",
