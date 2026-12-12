@@ -279,6 +279,7 @@
   },
   "behaviors": "Поведінка",
   "dataDirectory": "Каталог даних",
+  "dataDirectoryMoveFailed": "Could not move the data directory. The current path is unchanged.",
   "warning": "Застереження",
   "platformExperimentalWarning": "Увага: це експериментальне налаштування може мати проблеми на цій платформі.",
   "changeDataDirectoryWarningContent": "Ви впевнені, що хочете змінити теку з даними? Створіть резервну копію даних перед продовженням.",
