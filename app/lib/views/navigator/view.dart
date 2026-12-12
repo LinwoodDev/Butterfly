@@ -11,6 +11,7 @@ import 'package:butterfly/src/generated/i18n/app_localizations.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import 'constants.dart';
+import '../floating_style.dart';
 import 'layers.dart';
 import 'pages.dart';
 
@@ -159,7 +160,8 @@ class _NavigatorViewState extends State<NavigatorView>
                   if (widget.floating)
                     Card(
                       elevation: 6,
-                      margin: const EdgeInsets.all(8),
+                      margin: const EdgeInsets.all(kFloatingEditorInset),
+                      shape: kFloatingEditorShape,
                       child: Padding(
                         padding: const EdgeInsets.all(4),
                         child: SingleChildScrollView(

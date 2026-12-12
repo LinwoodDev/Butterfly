@@ -3,6 +3,8 @@ import 'package:butterfly/cubits/settings.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../floating_style.dart';
+
 const kToolbarSmall = Size.fromHeight(48.0);
 const kToolbarLarge = Size.fromHeight(75.0);
 
@@ -42,8 +44,9 @@ class _ToolbarViewState extends State<ToolbarView> {
                 margin: widget.edgeAttached
                     ? toolbar == null
                           ? EdgeInsets.zero
-                          : const EdgeInsets.all(8)
+                          : const EdgeInsets.all(kFloatingEditorInset)
                     : null,
+                shape: widget.edgeAttached ? kFloatingEditorShape : null,
                 child: AnimatedContainer(
                   height: height,
                   key: _animatedKey,

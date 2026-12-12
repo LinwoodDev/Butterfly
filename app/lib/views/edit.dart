@@ -15,12 +15,14 @@ import 'package:reorderable_grid/reorderable_grid.dart';
 
 import '../cubits/settings.dart';
 import 'app_bar.dart';
+import 'floating_style.dart';
 
 class EditToolbar extends StatefulWidget {
   final bool isMobile;
   final bool? centered;
   final Axis direction;
   final bool edgeAttached;
+  final double? floatingRowExtent;
 
   const EditToolbar({
     super.key,
@@ -28,6 +30,7 @@ class EditToolbar extends StatefulWidget {
     this.centered,
     this.direction = .horizontal,
     this.edgeAttached = false,
+    this.floatingRowExtent,
   });
 
   @override
@@ -100,6 +103,12 @@ class _EditToolbarState extends State<EditToolbar> {
                         return Card(
                           margin: widget.edgeAttached ? EdgeInsets.zero : null,
                           elevation: widget.edgeAttached ? 6 : 10,
+                          shape: widget.edgeAttached
+                              ? kFloatingEditorShape
+                              : null,
+                          clipBehavior: widget.edgeAttached
+                              ? Clip.antiAlias
+                              : null,
                           child: _buildBody(
                             state,
                             toolState,
@@ -134,7 +143,9 @@ class _EditToolbarState extends State<EditToolbar> {
     Set<InputMapping> shortcuts,
     double size,
   ) {
-    final fullSize = (size + 4) * settings.toolbarRows;
+    final rowExtent = size + 4;
+    final fullSize =
+        (widget.floatingRowExtent ?? rowExtent) * settings.toolbarRows;
     final bloc = context.read<DocumentBloc>();
     final cubit = context.read<EditorController>();
     final isMobile = widget.isMobile;
@@ -172,6 +183,7 @@ class _EditToolbarState extends State<EditToolbar> {
                         child: OptionButton(
                           tooltip: tooltip,
                           selected: true,
+                          filled: widget.edgeAttached,
                           highlighted:
                               currentIndex.selection?.selected.contains(
                                 tempData,
@@ -199,6 +211,9 @@ class _EditToolbarState extends State<EditToolbar> {
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: settings.toolbarRows,
                   childAspectRatio: 1,
+                  mainAxisExtent: widget.floatingRowExtent == null
+                      ? null
+                      : rowExtent,
                 ),
                 //itemDragEnable: (index) => index != tools.length,
                 itemCount: tools.length + 1,
@@ -209,7 +224,9 @@ class _EditToolbarState extends State<EditToolbar> {
                   if (tools.length <= i) {
                     final add = Padding(
                       key: ObjectKey('add-button'),
-                      padding: direction == .horizontal
+                      padding: widget.edgeAttached
+                          ? const EdgeInsets.all(8)
+                          : direction == .horizontal
                           ? const EdgeInsets.only(
                               right: 4,
                               left: 8,
@@ -323,11 +340,13 @@ class _EditToolbarState extends State<EditToolbar> {
                             };
                             var handlerIcon = handler.getIcon(bloc);
                             return Padding(
-                              padding: const EdgeInsets.symmetric(
+                              padding: EdgeInsets.symmetric(
                                 horizontal: 4.0,
+                                vertical: widget.edgeAttached ? 4.0 : 0.0,
                               ),
                               child: OptionButton(
                                 tooltip: tooltip,
+                                filled: widget.edgeAttached,
                                 onLongPressed: selected || highlighted
                                     ? null
                                     : () => context
@@ -472,7 +491,7 @@ class _EditToolbarState extends State<EditToolbar> {
 
                           return MenuAnchor(
                             alignmentOffset: widget.edgeAttached
-                                ? const Offset(0, 8)
+                                ? const Offset(0, kFloatingEditorInset)
                                 : Offset.zero,
                             menuChildren: [
                               buildButton(

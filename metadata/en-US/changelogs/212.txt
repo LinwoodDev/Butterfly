@@ -1,1 +1,5 @@
 * Fix loading and opening direct links in the self-hosted Docker web app ([#1399](https://github.com/LinwoodDev/Butterfly/issues/1399))
+* Polish the floating editor and keep toolbars in place when the navigator opens
+* Move Change document path from the title bar to the Butterfly menu
+
+Read more here: https://linwood.dev/butterfly/2.6.5-rc.0

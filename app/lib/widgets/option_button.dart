@@ -6,6 +6,7 @@ class OptionButton extends StatefulWidget {
   final Widget? selectedIcon, bottomIcon, leadingIcon;
   final VoidCallback? onPressed, onSecondaryPressed, onLongPressed, onDoubleTap;
   final bool selected, highlighted, focussed, showBottom;
+  final bool filled;
   final String tooltip;
 
   const OptionButton({
@@ -23,6 +24,7 @@ class OptionButton extends StatefulWidget {
     this.highlighted = false,
     this.focussed = false,
     this.showBottom = false,
+    this.filled = false,
   });
 
   @override
@@ -70,11 +72,15 @@ class _OptionButtonState extends State<OptionButton>
 
   @override
   Widget build(BuildContext context) {
+    const shape = BorderRadius.all(Radius.circular(12));
+    final colors = ColorScheme.of(context);
+    final fillSelected = widget.filled && widget.selected;
+    final selectedColor = fillSelected
+        ? colors.onPrimaryContainer
+        : colors.primary;
     final selectedBottom = IconTheme(
-      data: Theme.of(context).iconTheme.copyWith(
-        size: 14,
-        color: widget.selected ? ColorScheme.of(context).primary : null,
-      ),
+      data: Theme.of(context).iconTheme
+          .copyWith(size: 14, color: widget.selected ? selectedColor : null),
       child: Align(
         child:
             widget.bottomIcon ??
@@ -89,7 +95,7 @@ class _OptionButtonState extends State<OptionButton>
         aspectRatio: 1,
         child: InkWell(
           radius: 12,
-          borderRadius: const BorderRadius.all(Radius.circular(12)),
+          borderRadius: shape,
           onTap: widget.onPressed,
           onDoubleTap: widget.onDoubleTap,
           onSecondaryTap: widget.onSecondaryPressed,
@@ -102,34 +108,31 @@ class _OptionButtonState extends State<OptionButton>
           child: AnimatedBuilder(
             animation: _animation,
             builder: (context, child) {
-              return Container(
-                decoration: widget.highlighted
-                    ? BoxDecoration(
-                        // Border
-                        border: Border.all(
-                          color: ColorScheme.of(context).primary,
-                          width: 2 * _animation.value,
-                        ),
-                        borderRadius: const BorderRadius.all(
-                          Radius.circular(12),
-                        ),
-                      )
-                    : (widget.focussed
-                          ? BoxDecoration(
-                              // Border
-                              border: Border.all(
-                                color: ColorScheme.of(context).outlineVariant,
-                                width: 2 * _animation.value,
-                              ),
-                              borderRadius: const BorderRadius.all(
-                                Radius.circular(12),
-                              ),
-                            )
-                          : null),
-                margin: (widget.highlighted || widget.focussed)
-                    ? null
-                    : const EdgeInsets.all(2),
-                child: child,
+              final outline = widget.highlighted
+                  ? colors.primary
+                  : widget.focussed && !fillSelected
+                  ? colors.outlineVariant
+                  : null;
+              final decoration = fillSelected || outline != null
+                  ? BoxDecoration(
+                      color: fillSelected ? colors.primaryContainer : null,
+                      border: outline == null
+                          ? null
+                          : Border.all(
+                              color: outline,
+                              width: 2 * _animation.value,
+                            ),
+                      borderRadius: shape,
+                    )
+                  : null;
+              final inset = outline == null
+                  ? const EdgeInsets.all(2)
+                  : EdgeInsets.zero;
+              return Padding(
+                padding: inset,
+                child: fillSelected
+                    ? Ink(decoration: decoration, child: child)
+                    : Container(decoration: decoration, child: child),
               );
             },
             child: Padding(
@@ -137,9 +140,7 @@ class _OptionButtonState extends State<OptionButton>
               child: IconTheme(
                 data: Theme.of(context).iconTheme.copyWith(
                   size: 28,
-                  color: widget.selected
-                      ? ColorScheme.of(context).primary
-                      : null,
+                  color: widget.selected ? selectedColor : null,
                 ),
                 child: Column(
                   mainAxisAlignment: .center,

@@ -37,12 +37,13 @@ import '../bloc/document_bloc.dart';
 import '../cubits/settings.dart';
 import '../embed/action.dart';
 import '../embed/embedding.dart';
+import 'floating_style.dart';
 import 'navigator/view.dart';
 
 import 'package:lw_file_system/lw_file_system.dart';
 
-const _floatingTitleShape = RoundedRectangleBorder(
-  borderRadius: BorderRadius.all(Radius.circular(20)),
+const _floatingNameBorder = UnderlineInputBorder(
+  borderRadius: BorderRadius.all(Radius.circular(10)),
 );
 const kFloatingEditorMenuTheme = MenuThemeData(
   style: MenuStyle(
@@ -62,7 +63,7 @@ class PadAppBar extends StatelessWidget implements PreferredSizeWidget {
   final EdgeInsets? padding;
   final bool inView;
   final TextDirection direction;
-  final bool floating;
+  final double? floatingExtent;
 
   PadAppBar({
     super.key,
@@ -73,10 +74,11 @@ class PadAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.showTools = true,
     this.inView = false,
     this.padding,
-    this.floating = false,
+    this.floatingExtent,
   });
 
   late final windowTitleBar = _buildWindowTitleBar();
+  bool get floating => floatingExtent != null;
 
   @override
   Widget build(BuildContext context) {
@@ -111,35 +113,34 @@ class PadAppBar extends StatelessWidget implements PreferredSizeWidget {
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SizedBox(
-                  width: 64,
-                  child: Padding(
-                    padding: const EdgeInsets.only(top: 8),
-                    child: _buildLeading(),
-                  ),
+                Padding(
+                  padding: const EdgeInsets.only(top: kFloatingEditorInset),
+                  child: _buildLeading(),
                 ),
-                const SizedBox(width: 8),
+                const SizedBox(width: kFloatingEditorInset),
                 Expanded(
                   child: Padding(
-                    padding: const EdgeInsets.only(top: 8),
+                    padding: const EdgeInsets.only(top: kFloatingEditorInset),
                     child: MediaQuery.withClampedTextScaling(
                       // Keep the standard app-bar title scaling limit.
-                      maxScaleFactor: 1.34,
+                      maxScaleFactor: kFloatingEditorMaxTitleScale,
                       child: _buildTitle(),
                     ),
                   ),
                 ),
-                if (isWindow && !inView && !nativeTitleBar) ...[
-                  const SizedBox(width: 8),
+                const SizedBox(width: kFloatingEditorInset),
+                if (isWindow && !inView && !nativeTitleBar)
                   Align(
                     alignment: Alignment.topRight,
-                    child: DecoratedBox(
-                      decoration: ShapeDecoration(
-                        color: ColorScheme.of(context).surfaceContainer,
-                        shape: RoundedRectangleBorder(
-                          side: BorderSide(
-                            color: ColorScheme.of(context).outlineVariant,
-                          ),
+                    child: Material(
+                      color: ColorScheme.of(context).surfaceContainer,
+                      clipBehavior: Clip.antiAlias,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: const BorderRadius.only(
+                          bottomLeft: kFloatingEditorRadius,
+                        ),
+                        side: BorderSide(
+                          color: ColorScheme.of(context).outlineVariant,
                         ),
                       ),
                       child:
@@ -148,7 +149,6 @@ class PadAppBar extends StatelessWidget implements PreferredSizeWidget {
                           ),
                     ),
                   ),
-                ],
               ],
             ),
           ],
@@ -170,7 +170,7 @@ class PadAppBar extends StatelessWidget implements PreferredSizeWidget {
   Widget _buildLeading() => Directionality(
     textDirection: direction,
     child: Padding(
-      padding: const EdgeInsets.only(left: 8.0),
+      padding: EdgeInsets.only(left: floating ? kFloatingEditorInset : 8),
       child: LayoutBuilder(
         builder: (context, constraints) {
           final isLarge =
@@ -183,10 +183,10 @@ class PadAppBar extends StatelessWidget implements PreferredSizeWidget {
           );
           return floating
               ? SizedBox.square(
-                  dimension: 56,
+                  dimension: floatingExtent,
                   child: Card(
                     margin: EdgeInsets.zero,
-                    shape: _floatingTitleShape,
+                    shape: kFloatingEditorShape,
                     elevation: 6,
                     child: Center(child: menu),
                   ),
@@ -206,7 +206,7 @@ class PadAppBar extends StatelessWidget implements PreferredSizeWidget {
         return _AppBarTitle(
           isMobile: isMobile,
           searchController: searchController,
-          floating: floating,
+          floatingExtent: floatingExtent,
           showTools: showTools,
         );
       },
@@ -215,19 +215,20 @@ class PadAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Size get preferredSize => floating
-      ? Size.fromHeight(max(72, showTools ? size.size + 20 : 0))
+      ? Size.fromHeight(floatingExtent! + kFloatingEditorInset)
       : windowTitleBar.preferredSize;
 }
 
 class _AppBarTitle extends StatefulWidget {
   final SearchController searchController;
-  final bool floating;
+  final double? floatingExtent;
   final bool showTools;
+  bool get floating => floatingExtent != null;
 
   const _AppBarTitle({
     required this.isMobile,
     required this.searchController,
-    this.floating = false,
+    this.floatingExtent,
     this.showTools = true,
   });
 
@@ -394,26 +395,30 @@ class _AppBarTitleState extends State<_AppBarTitle> {
                         child: widget.floating
                             ? SearchButton(
                                 controller: widget.searchController,
-                                viewShape: _floatingTitleShape,
+                                viewShape: kFloatingEditorShape,
                                 isFullScreen: false,
                                 anchorBuilder: (context, searchButton) => Card(
                                   margin: EdgeInsets.zero,
-                                  shape: _floatingTitleShape,
+                                  shape: kFloatingEditorShape,
                                   elevation: 6,
-                                  child: Padding(
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 12,
-                                      vertical: 2,
-                                    ),
-                                    child: _buildAppBar(
-                                      state,
-                                      area,
-                                      areaName,
-                                      bloc,
-                                      currentIndex,
-                                      context,
-                                      settings,
-                                      searchButton: searchButton,
+                                  child: SizedBox(
+                                    height: widget.floatingExtent,
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 12,
+                                        vertical:
+                                            kFloatingEditorTitleVerticalInset,
+                                      ),
+                                      child: _buildAppBar(
+                                        state,
+                                        area,
+                                        areaName,
+                                        bloc,
+                                        currentIndex,
+                                        context,
+                                        settings,
+                                        searchButton: searchButton,
+                                      ),
                                     ),
                                   ),
                                 ),
@@ -428,7 +433,9 @@ class _AppBarTitleState extends State<_AppBarTitle> {
                                 settings,
                               ),
                       ),
-                      const SizedBox(width: 8),
+                      SizedBox(
+                        width: widget.floating ? kFloatingEditorInset : 8,
+                      ),
                       if (!widget.isMobile)
                         Flexible(
                           child: BlocBuilder<SettingsCubit, ButterflySettings>(
@@ -451,6 +458,8 @@ class _AppBarTitleState extends State<_AppBarTitle> {
                                         child: EditToolbar(
                                           isMobile: false,
                                           edgeAttached: widget.floating,
+                                          floatingRowExtent:
+                                              widget.floatingExtent,
                                         ),
                                       )
                                     : const SizedBox.shrink(),
@@ -489,6 +498,13 @@ class _AppBarTitleState extends State<_AppBarTitle> {
                 builder: (context, setState) {
                   Future<void> submit(String? value) =>
                       _submitTitle(bloc, value, area: area, areaName: areaName);
+                  final readOnly = currentIndex.embedding?.editable == false;
+                  Widget titleDetail(Widget child) => Padding(
+                    padding: widget.floating
+                        ? const EdgeInsets.symmetric(horizontal: 12)
+                        : EdgeInsets.zero,
+                    child: child,
+                  );
 
                   Widget title = Column(
                     mainAxisAlignment: .start,
@@ -508,28 +524,31 @@ class _AppBarTitleState extends State<_AppBarTitle> {
                               : _areaFocusNode,
                           onFieldSubmitted: submit,
                           onSaved: submit,
-                          readOnly: currentIndex.embedding?.editable == false,
+                          readOnly: readOnly,
                           decoration: InputDecoration(
-                            filled: !widget.floating,
-                            isDense: widget.floating,
-                            contentPadding: widget.floating
-                                ? const EdgeInsets.symmetric(vertical: 2)
+                            filled: !widget.floating || !readOnly,
+                            border: widget.floating
+                                ? _floatingNameBorder
                                 : null,
-                            border: widget.floating ? InputBorder.none : null,
                             enabledBorder: widget.floating
-                                ? InputBorder.none
-                                : null,
-                            focusedBorder: widget.floating
-                                ? InputBorder.none
+                                ? _floatingNameBorder.copyWith(
+                                    borderSide: BorderSide.none,
+                                  )
                                 : null,
                             hintText: AppLocalizations.of(context).untitled,
                           ),
                         ),
                       ),
                       if (snapshot.data?.connection is NetworkerClient) ...[
-                        Text(
-                          AppLocalizations.of(context).collaboration,
-                          style: TextTheme.of(context).bodySmall,
+                        titleDetail(
+                          Text(
+                            AppLocalizations.of(context).collaboration,
+                            style: TextTheme.of(context).bodySmall,
+                            maxLines: widget.floating ? 1 : null,
+                            overflow: widget.floating
+                                ? TextOverflow.ellipsis
+                                : null,
+                          ),
                         ),
                       ] else
                         ListenableBuilder(
@@ -556,30 +575,35 @@ class _AppBarTitleState extends State<_AppBarTitle> {
                             }
                             return Tooltip(
                               message: currentIndex.location.identifier,
-                              child: Text(
-                                showCurrentNameFilePath
-                                    ? currentNameFilePath
-                                    : ((currentIndex.absolute &&
-                                                  currentIndex
+                              child: titleDetail(
+                                Text(
+                                  showCurrentNameFilePath
+                                      ? currentNameFilePath
+                                      : ((currentIndex.absolute &&
+                                                    currentIndex
+                                                        .location
+                                                        .path
+                                                        .isEmpty)
+                                                ? currentIndex.location.fileType
+                                                      ?.getLocalizedName(
+                                                        context,
+                                                      )
+                                                : currentIndex
                                                       .location
-                                                      .path
-                                                      .isEmpty)
-                                              ? currentIndex.location.fileType
-                                                    ?.getLocalizedName(context)
-                                              : currentIndex
-                                                    .location
-                                                    .pathWithoutLeadingSlash) ??
-                                          AppLocalizations.of(context).document,
-                                style: TextTheme.of(context).bodySmall
-                                    ?.copyWith(
-                                      fontStyle: showCurrentNameFilePath
-                                          ? FontStyle.italic
-                                          : FontStyle.normal,
-                                    ),
-                                maxLines: widget.floating ? 1 : null,
-                                overflow: widget.floating
-                                    ? TextOverflow.ellipsis
-                                    : null,
+                                                      .pathWithoutLeadingSlash) ??
+                                            AppLocalizations.of(context)
+                                                .document,
+                                  style: TextTheme.of(context).bodySmall
+                                      ?.copyWith(
+                                        fontStyle: showCurrentNameFilePath
+                                            ? FontStyle.italic
+                                            : FontStyle.normal,
+                                      ),
+                                  maxLines: widget.floating ? 1 : null,
+                                  overflow: widget.floating
+                                      ? TextOverflow.ellipsis
+                                      : null,
+                                ),
                               ),
                             );
                           },
@@ -592,7 +616,7 @@ class _AppBarTitleState extends State<_AppBarTitle> {
             },
           ),
         ),
-        const SizedBox(width: 8),
+        SizedBox(width: widget.floating ? kFloatingEditorInset : 8),
         if (state is DocumentLoadSuccess) ...[
           if ((!cubit.saveCubit.hasAutosave(cubit.networkingService) ||
                   settings.showSaveButton) &&
@@ -652,22 +676,6 @@ class _AppBarTitleState extends State<_AppBarTitle> {
               onPressed: () => context.read<ImportService>().export(),
             ),
           searchButton ?? SearchButton(controller: widget.searchController),
-          if (currentIndex.location.path != '' &&
-              currentIndex.embedding == null) ...[
-            IconButton(
-              icon: const PhosphorIcon(
-                PhosphorIconsLight.folder,
-                textDirection: .ltr,
-              ),
-              onPressed: () {
-                Actions.maybeInvoke<ChangePathIntent>(
-                  context,
-                  ChangePathIntent(),
-                );
-              },
-              tooltip: AppLocalizations.of(context).changeDocumentPath,
-            ),
-          ],
         ],
       ],
     );
@@ -692,6 +700,9 @@ class MainPopupMenu extends StatelessWidget {
   Widget build(BuildContext context) {
     final cubit = context.read<EditorController>();
     final windowCubit = context.read<WindowCubit>();
+    final loaded = context.select<DocumentBloc, bool>(
+      (bloc) => bloc.state is DocumentLoadSuccess,
+    );
     return BlocSelector<
       SettingsCubit,
       ButterflySettings,
@@ -709,11 +720,17 @@ class MainPopupMenu extends StatelessWidget {
             return BlocSelector<
               DocumentSaveCubit,
               DocumentSaveState,
-              ({Embedding? embedding, bool fullScreen, SaveState saved})
+              ({
+                Embedding? embedding,
+                bool fullScreen,
+                bool hasPath,
+                SaveState saved,
+              })
             >(
               selector: (state) => (
                 embedding: state.embedding,
                 fullScreen: state.fullScreen,
+                hasPath: state.location.path.isNotEmpty,
                 saved: state.saved,
               ),
               builder: (context, saveState) {
@@ -741,7 +758,7 @@ class MainPopupMenu extends StatelessWidget {
                         hideUi != .visible;
                     return MenuAnchor(
                       alignmentOffset: floating
-                          ? const Offset(0, 8)
+                          ? const Offset(0, kFloatingEditorInset)
                           : Offset.zero,
                       menuChildren: [
                         ...[
@@ -761,6 +778,23 @@ class MainPopupMenu extends StatelessWidget {
                                   router.go('/');
                                 }
                               },
+                            ),
+                          if (loaded &&
+                              saveState.hasPath &&
+                              saveState.embedding == null)
+                            MenuItemButton(
+                              leadingIcon: const PhosphorIcon(
+                                PhosphorIconsLight.folder,
+                                textDirection: .ltr,
+                              ),
+                              onPressed: () =>
+                                  Actions.maybeInvoke<ChangePathIntent>(
+                                    context,
+                                    const ChangePathIntent(),
+                                  ),
+                              child: Text(
+                                AppLocalizations.of(context).changeDocumentPath,
+                              ),
                             ),
                           MenuItemButton(
                             leadingIcon: const PhosphorIcon(
@@ -1176,6 +1210,7 @@ class MainPopupMenu extends StatelessWidget {
                           child: IconButton(
                             icon: Image.asset(logoAsset),
                             style: IconButton.styleFrom(
+                              shape: floating ? kFloatingEditorShape : null,
                               backgroundColor: controller.isOpen
                                   ? ColorScheme.of(context)
                                         .surfaceContainerHighest

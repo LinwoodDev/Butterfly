@@ -9,6 +9,7 @@ import 'package:butterfly/bloc/document_bloc.dart';
 import 'package:butterfly/cubits/editor_controller.dart';
 import 'package:butterfly/cubits/settings.dart';
 import 'package:butterfly/dialogs/display_calibration.dart';
+import 'package:butterfly/dialogs/file_system/move.dart';
 import 'package:butterfly/dialogs/import/add.dart';
 import 'package:butterfly/dialogs/import/pages.dart';
 import 'package:butterfly/settings/home.dart';
@@ -26,6 +27,7 @@ import 'package:butterfly/views/edit.dart';
 import 'package:butterfly/views/main.dart';
 import 'package:butterfly/views/navigator/view.dart';
 import 'package:butterfly/views/toolbar/color.dart';
+import 'package:butterfly/views/toolbar/view.dart';
 import 'package:butterfly/views/view.dart';
 import 'package:butterfly/views/zoom.dart';
 import 'package:butterfly/widgets/document_page_preview.dart';
@@ -389,6 +391,276 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('floating logo ripple matches the rounded card', (tester) async {
+    tester.view.physicalSize = const Size(1200, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    when(() => settingsCubit.state).thenReturn(
+      const ButterflySettings(
+        defaultTemplate: 'default',
+        flags: ['floatingEditor'],
+      ),
+    );
+    await openEditor(tester);
+
+    final menu = find.descendant(
+      of: find.byType(PadAppBar),
+      matching: find.byType(MainPopupMenu),
+    );
+    final card = find.ancestor(of: menu, matching: find.byType(Card));
+    final ink = find.descendant(of: menu, matching: find.byType(InkWell));
+    expect(tester.widget<Card>(card).shape, isA<RoundedRectangleBorder>());
+    expect(
+      tester.widget<InkWell>(ink).customBorder,
+      tester.widget<Card>(card).shape,
+    );
+    expect(tester.getRect(ink), tester.getRect(card));
+  });
+
+  testWidgets('floating Butterfly menu opens the change-folder dialog', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1200, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    when(() => settingsCubit.state).thenReturn(
+      const ButterflySettings(
+        defaultTemplate: 'default',
+        flags: ['floatingEditor'],
+      ),
+    );
+    final document = DocumentDefaults.createDocument(name: 'Move test');
+    await fileSystem.buildDocumentSystem().updateFile(
+      'lifecycle.bfly',
+      document.toFile(),
+    );
+    await openEditor(tester, document: document);
+
+    const label = 'Change document path';
+    expect(find.byTooltip(label), findsNothing);
+    await tester.tap(find.byTooltip('Actions'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(MenuItemButton, label));
+    final dialog = find.byType(FileSystemAssetMoveDialog);
+    await pumpUntil(tester, () => dialog.evaluate().isNotEmpty, 'move dialog');
+    expect(
+      tester.widget<FileSystemAssetMoveDialog>(dialog).assets.single.fileName,
+      'lifecycle.bfly',
+    );
+  });
+
+  for (final (side, edge) in [
+    (NavigatorPosition.left, OptionsPanelPosition.top),
+    (NavigatorPosition.right, OptionsPanelPosition.bottom),
+  ]) {
+    testWidgets('floating navigator leaves ${edge.name} toolbars in place', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(1262, 711);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final top = edge == OptionsPanelPosition.top;
+      when(() => settingsCubit.state).thenReturn(
+        ButterflySettings(
+          defaultTemplate: 'default',
+          flags: const ['floatingEditor'],
+          navigatorPosition: side,
+          optionsPanelPosition: edge,
+          toolbarPosition: top ? ToolbarPosition.top : ToolbarPosition.bottom,
+        ),
+      );
+      await openEditor(tester);
+      await tester.tap(find.byTooltip('Pen').hitTestable());
+      final paletteContents = find.descendant(
+        of: find.byType(ColorToolbarView),
+        matching: find.byType(ListView),
+      );
+      await pumpUntil(
+        tester,
+        () => paletteContents.evaluate().isNotEmpty,
+        'palette contents',
+      );
+      await tester.pumpAndSettle();
+
+      final palette = find.byType(ColorToolbarView);
+      final toolbar = find.descendant(
+        of: find.byType(EditToolbar),
+        matching: find.byType(Card),
+      );
+      final viewport = find.byType(MainViewViewport);
+      final paletteRect = tester.getRect(palette);
+      final toolbarRect = tester.getRect(toolbar);
+      final canvasRect = tester.getRect(viewport);
+      await tester.tap(
+        find.descendant(
+          of: find.byType(NavigatorView),
+          matching: find.byTooltip('Pages'),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final navigatorRect = tester.getRect(find.byType(DocumentNavigator));
+      expect(tester.getRect(palette), paletteRect);
+      expect(tester.getRect(toolbar), toolbarRect);
+      expect(tester.getRect(viewport), canvasRect);
+      if (top) {
+        expect(
+          navigatorRect.top,
+          greaterThanOrEqualTo(max(paletteRect.bottom, toolbarRect.bottom)),
+        );
+      } else {
+        expect(
+          navigatorRect.bottom,
+          lessThanOrEqualTo(min(paletteRect.top, toolbarRect.top)),
+        );
+      }
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets('floating header aligns without stretching the options toolbar', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1262, 711);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    when(() => settingsCubit.state).thenReturn(
+      const ButterflySettings(
+        defaultTemplate: 'default',
+        flags: ['floatingEditor'],
+        nativeTitleBar: true,
+      ),
+    );
+    await openEditor(tester);
+    await tester.tap(find.byTooltip('Pen').hitTestable());
+    await tester.pumpAndSettle();
+
+    final header = find.byType(PadAppBar);
+    final actions = find.ancestor(
+      of: find.descendant(of: header, matching: find.byType(MainPopupMenu)),
+      matching: find.byType(Card),
+    );
+    final title = find.ancestor(
+      of: find.descendant(of: header, matching: find.byType(TextFormField)),
+      matching: find.byType(Card),
+    );
+    final tools = find.descendant(
+      of: find.byType(EditToolbar),
+      matching: find.byType(Card),
+    );
+    final options = find.descendant(
+      of: find.byType(ToolbarView),
+      matching: find.byType(Card),
+    );
+    final navigator = find.descendant(
+      of: find.byType(NavigatorView),
+      matching: find.byType(Card),
+    );
+
+    final actionsRect = tester.getRect(actions);
+    final headerRect = tester.getRect(header);
+    final shape = tester.widget<Card>(title).shape;
+    expect(actionsRect.height, lessThan(72));
+    for (final card in [title, tools]) {
+      final rect = tester.getRect(card);
+      expect(rect.top, actionsRect.top);
+      expect(rect.height, actionsRect.height);
+    }
+    for (final card in [title, tools, options, navigator]) {
+      expect(tester.widget<Card>(card).shape, shape);
+    }
+    final optionsSurface = find
+        .descendant(of: options, matching: find.byType(Material))
+        .first;
+    final palette = tester.widget<ColorToolbarView>(
+      find.byType(ColorToolbarView),
+    );
+    final paletteRect = tester.getRect(optionsSurface);
+    expect(paletteRect.height, palette.preferredSize.height);
+    expect(paletteRect.height, lessThan(actionsRect.height));
+    expect(paletteRect.top - actionsRect.bottom, lessThan(8));
+    final edgeInset = actionsRect.left - headerRect.left;
+    expect(edgeInset, greaterThan(0));
+    expect(edgeInset, lessThan(8));
+    expect(headerRect.right - tester.getRect(tools).right, edgeInset);
+    Finder toolbarButton(String text) =>
+        find.descendant(of: tools, matching: find.byTooltip(text));
+    final pen = toolbarButton('Pen');
+    final toolRect = tester.getRect(pen);
+    final toolsRect = tester.getRect(tools);
+    expect(toolRect.height, lessThan(toolsRect.height));
+    expect(toolRect.center.dy, toolsRect.center.dy);
+    final selectedFill = find.descendant(of: pen, matching: find.byType(Ink));
+    expect(
+      tester.widget<Ink>(selectedFill).decoration,
+      isA<BoxDecoration>().having(
+        (decoration) => decoration.color,
+        'fill color',
+        ColorScheme.of(tester.element(pen)).primaryContainer,
+      ),
+    );
+    await tester.tap(toolbarButton('Add'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 220));
+    expect(find.byType(AddDialog), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('floating title keeps its theme fill without an idle underline', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1200, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    when(() => settingsCubit.state).thenReturn(
+      const ButterflySettings(
+        defaultTemplate: 'default',
+        flags: ['floatingEditor'],
+        autosave: false,
+      ),
+    );
+    await openEditor(tester);
+
+    final title = find.descendant(
+      of: find.byType(PadAppBar),
+      matching: find.byType(TextField),
+    );
+    final decoration = tester.widget<TextField>(title).decoration!;
+    expect(decoration.filled, isTrue);
+    expect(decoration.isDense, isNot(true));
+    expect(
+      decoration.enabledBorder,
+      isA<UnderlineInputBorder>().having(
+        (border) => border.borderSide,
+        'stroke',
+        BorderSide.none,
+      ),
+    );
+    expect(decoration.fillColor, isNull);
+    expect(decoration.focusedBorder, isNull);
+    expect(tester.getSize(title).height, greaterThanOrEqualTo(48));
+    expect(
+      find.descendant(of: title, matching: find.byTooltip('Rename')),
+      findsNothing,
+    );
+    await tester.enterText(title, 'Renamed note');
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await pumpUntil(
+      tester,
+      () =>
+          (observer.lastDocumentBloc!.state as DocumentLoadSuccess)
+              .metadata
+              .name ==
+          'Renamed note',
+      'floating title rename',
+    );
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('floating editor closes from the top-right screen corner', (
     tester,
   ) async {
@@ -403,6 +675,21 @@ void main() {
       ),
     );
     await openEditor(tester);
+    final controls = find.byType(
+      WindowButtons<SettingsCubit, ButterflySettings>,
+    );
+    final surface = find.ancestor(
+      of: controls,
+      matching: find.byWidgetPredicate(
+        (widget) =>
+            widget is Material && widget.shape is RoundedRectangleBorder,
+      ),
+    );
+    final shape =
+        tester.widget<Material>(surface).shape! as RoundedRectangleBorder;
+    final radius = shape.borderRadius.resolve(TextDirection.ltr);
+    expect(radius.bottomLeft, isNot(Radius.zero));
+    expect(radius.topRight, Radius.zero);
     await tester.tapAt(const Offset(1261.5, 0.5));
     await tester.pump();
     expect(
@@ -482,6 +769,7 @@ void main() {
           flags: ['floatingEditor'],
           nativeTitleBar: true,
           cameraControlsVisibility: CameraControlsVisibility.hidden,
+          toolbarSize: ToolbarSize.tiny,
         ),
       );
       await openEditor(tester);
