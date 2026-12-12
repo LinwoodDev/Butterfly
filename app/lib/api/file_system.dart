@@ -48,10 +48,7 @@ Future<String> getButterflyDirectory({bool usePrefs = true}) async {
     return path;
   }
   if (Platform.isAndroid) {
-    if (path != null) {
-      path = Uri.tryParse(path)?.toFilePath();
-    }
-    path ??= (await getExternalStorageDirectory())?.path;
+    path = (await getExternalStorageDirectory())?.path;
   }
   path ??= (await getApplicationDocumentsDirectory()).path;
   path = path.replaceAll('\\', '/');

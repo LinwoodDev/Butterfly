@@ -2,5 +2,6 @@
 * Polish the floating editor and keep toolbars in place when the navigator opens
 * Move Change document path from the title bar to the Butterfly menu
 * Fix incorrect error messages when importing packs and archives
+* Fix changing the data directory when the destination already contains files or the old folder cannot be removed
 
 Read more here: https://linwood.dev/butterfly/2.6.5-rc.0
