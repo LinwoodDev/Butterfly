@@ -1,0 +1,16 @@
+{
+	"compilerOptions": {
+		"outDir": "./dist/",
+		"module": "commonjs",
+		"target": "es2015",
+		"jsx": "react",
+		"allowJs": true,
+		"skipLibCheck": true,
+		"baseUrl": "."
+	},
+	"exclude": [
+		"node_modules",
+		"test",
+		".test-dist"
+	]
+}
