@@ -279,6 +279,7 @@
   },
   "behaviors": "Gedrag",
   "dataDirectory": "Data map",
+  "dataDirectoryMoveFailed": "Could not move the data directory. The current path is unchanged.",
   "warning": "Waarschuwing",
   "platformExperimentalWarning": "Waarschuwing: Deze instelling is experimenteel en kan problemen hebben op dit platform.",
   "changeDataDirectoryWarningContent": "Weet u zeker dat u de gegevensmap wilt wijzigen? U moet een back-up maken van uw gegevens voordat u verder gaat.",
