@@ -287,19 +287,6 @@ class _ProjectPageState extends State<ProjectPage> with WidgetsBindingObserver {
       if (mounted) context.go('/');
     }
 
-    bool isEncryptedNote(Object? data) {
-      try {
-        return switch (data) {
-          NoteFile file => file.isEncrypted(),
-          Uint8List bytes => NoteFile(bytes).isEncrypted(),
-          FileSystemFile<NoteFile> file => file.data?.isEncrypted() ?? false,
-          _ => false,
-        };
-      } catch (_) {
-        return false;
-      }
-    }
-
     final pixelRatio = MediaQuery.devicePixelRatioOf(context);
     try {
       if (!absolute && (location?.isRemote ?? false) && remote == null) {
@@ -307,8 +294,10 @@ class _ProjectPageState extends State<ProjectPage> with WidgetsBindingObserver {
           'Storage connection "${location!.remote}" is unavailable',
         );
       }
+      var importHandled = false;
       final globalImportService = ImportService(
         context,
+        onImportHandled: () => importHandled = true,
         storage: remote,
         useDefaultStorage: false,
       );
@@ -383,80 +372,32 @@ class _ProjectPageState extends State<ProjectPage> with WidgetsBindingObserver {
         remote,
         defaultDocument,
       );
-      bool failedToLoad = false;
-      if (data != null) {
-        final encrypted = isEncryptedNote(data);
-        if (data is Uint8List) {
-          loadedDocumentBytes = data;
-        } else if (data is NoteFile) {
-          loadedDocumentBytes = data.data;
-        }
-        document ??= await globalImportService
-            .load(type: type, data: data, document: defaultDocument)
-            .then((e) => e?.export());
-        if (document == null) {
-          if (encrypted) {
-            await cancelLoad();
-            return;
-          }
-          failedToLoad = true;
-        }
-      }
-      if (location != null &&
-          location.path.isNotEmpty &&
-          document == null &&
-          !failedToLoad) {
-        if (!absolute) {
+      if (data == null && location != null && location.path.isNotEmpty) {
+        if (absolute) {
+          data = await documentSystem.loadAbsolute(location.path);
+        } else {
           final asset = await documentSystem.getAsset(location.path);
           if (!isCurrentLoad()) {
             await disposePendingRuntime();
             return;
           }
-          if (asset is FileSystemFile<NoteFile>) {
-            final encrypted = isEncryptedNote(asset);
-            loadedDocumentBytes = asset.data?.data;
-            final NoteData? noteData = await globalImportService
-                .load(
-                  document: defaultDocument,
-                  type: widget.type.isEmpty
-                      ? (fileType ?? widget.type)
-                      : widget.type,
-                  data: asset.data,
-                )
-                .then((e) => e?.export());
-            if (noteData != null) {
-              document = noteData;
-            } else {
-              if (encrypted) {
-                await cancelLoad();
-                return;
-              }
-              failedToLoad = true;
-            }
-          }
-        } else {
-          final data = await documentSystem.loadAbsolute(location.path);
-          if (data != null) {
-            final encrypted = isEncryptedNote(data);
-            loadedDocumentBytes = data;
-            document = await globalImportService
-                .load(
-                  document: defaultDocument,
-                  type: widget.type.isEmpty
-                      ? (fileType ?? widget.type)
-                      : widget.type,
-                  data: data,
-                )
-                .then((e) => e?.export());
-            if (document == null) {
-              if (encrypted) {
-                await cancelLoad();
-                return;
-              }
-              failedToLoad = true;
-            }
-          }
+          if (asset is FileSystemFile<NoteFile>) data = asset;
         }
+      }
+      if (data != null) {
+        if (data is Uint8List) {
+          loadedDocumentBytes = data;
+        } else if (data is NoteFile) {
+          loadedDocumentBytes = data.data;
+        } else if (data is FileSystemFile<NoteFile>) {
+          loadedDocumentBytes = data.data?.data;
+        }
+        final result = await globalImportService.load(
+          type: type,
+          data: data,
+          document: defaultDocument,
+        );
+        document = await result?.export();
       }
       if (document != null) {
         document = await checkFileChanges(context, document);
@@ -473,7 +414,11 @@ class _ProjectPageState extends State<ProjectPage> with WidgetsBindingObserver {
         await disposePendingRuntime();
         return;
       }
-      if (failedToLoad) {
+      if (data != null && document == null) {
+        if (importHandled) {
+          await cancelLoad();
+          return;
+        }
         final transformCubit = TransformCubit(pixelRatio);
         final editorController = EditorController(
           settingsCubit,

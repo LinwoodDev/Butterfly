@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:math';
 
+import 'package:archive/archive.dart' show Archive, ArchiveFile, ZipEncoder;
 import 'package:butterfly/actions/shortcuts.dart';
 import 'package:butterfly/api/file_system.dart';
 import 'package:butterfly/api/open.dart';
@@ -3697,6 +3698,57 @@ void main() {
       'imported document close',
     );
   });
+
+  testWidgets('opening an archive saves its notes and returns home', (
+    tester,
+  ) async {
+    final note = DocumentDefaults.createDocument(name: 'Sketch');
+    final archive = Archive()
+      ..addFile(ArchiveFile.bytes('sketch.bfly', note.exportAsBytes()));
+    await tester.pumpWidget(
+      buildApp(importData: ZipEncoder().encodeBytes(archive)),
+    );
+    router.go('/import');
+    await tester.pump();
+    await pumpUntil(
+      tester,
+      () => find.byType(ProjectPage, skipOffstage: false).evaluate().isEmpty,
+      'return home after importing archive',
+    );
+    expect(observer.documentBlocCreates, 0);
+    final file = await fileSystem.buildDocumentSystem().getAsset('sketch.bfly');
+    expect((file as FileSystemFile<NoteFile>).data?.load()?.name, 'Sketch');
+  });
+
+  for (final confirm in [true, false]) {
+    testWidgets('opening a pack returns home (confirm: $confirm)', (
+      tester,
+    ) async {
+      final pack = DocumentDefaults.createPack().setName('Watercolors');
+      await tester.pumpWidget(buildApp(importData: pack.toFile()));
+      router.go('/import');
+      await pumpUntil(
+        tester,
+        () => find.text('Watercolors').evaluate().isNotEmpty,
+        'pack confirmation',
+      );
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.tap(find.text(confirm ? 'Import' : 'Cancel'));
+      await pumpUntil(
+        tester,
+        () => find.byType(ProjectPage).evaluate().isEmpty,
+        'return home after pack confirmation',
+      );
+      expect(observer.documentBlocCreates, 0);
+      final files = await tester.runAsync(
+        () => fileSystem.buildPackSystem().getFiles(),
+      );
+      expect(
+        files!.map((file) => file.data?.name),
+        confirm ? ['Watercolors'] : isEmpty,
+      );
+    });
+  }
 
   testWidgets('cancelling a newer document warning returns home', (
     tester,

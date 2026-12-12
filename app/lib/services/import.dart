@@ -330,7 +330,14 @@ class ImportService(
   final ExternalStorage? storage,
   final String? path,
   final bool useDefaultStorage = true,
+  // The import finished without a document and needs no further error UI.
+  final VoidCallback? onImportHandled,
 }) {
+  ImportResult? _handled() {
+    onImportHandled?.call();
+    return null;
+  }
+
   static final clipboardTypes = List<String>.unmodifiable(
     AssetFileType.values.expand((type) => type.getMimeTypes()).toSet(),
   );
@@ -375,12 +382,15 @@ class ImportService(
     } else if (data is FileSystemFile<NoteData>) {
       bytes = Uint8List.fromList(data.data?.exportAsBytes() ?? []);
     } else if (data is FileSystemFile<NoteFile>) {
-      bytes = Uint8List.fromList(data.data?.data ?? []);
+      bytes = data.data?.data;
     } else if (location != null) {
       bytes = await fs.loadAbsolute(location.path);
     } else if (data is List) {
       bytes = Uint8List.fromList(List<int>.from(data));
     } else if (data is NoteData) {
+      if (data.getMetadata()?.type == NoteFileType.pack) {
+        return _importPack(data);
+      }
       return _importDocument(data, document: document, advanced: false);
     } else if (data is NoteFile) {
       bytes = data.data;
@@ -403,6 +413,14 @@ class ImportService(
       return null;
     }
     if (bytes == null) return null;
+    // Standalone packs belong in the library, even when a template is supplied.
+    if (fileType == AssetFileType.note || fileType == AssetFileType.textNote) {
+      return importBfly(
+        bytes,
+        advanced: false,
+        preserveEncrypted: preserveEncrypted,
+      );
+    }
     return import(
       fileType,
       bytes,
@@ -472,7 +490,7 @@ class ImportService(
       .archive => importArchive(
         bytes,
         fileSystem: fileSystem,
-      ).then((value) => null),
+      ).then((success) => success ? _handled() : null),
       .rawText => importText(
         bytes,
         realDocument,
@@ -569,7 +587,7 @@ class ImportService(
               obscureText: true,
             ),
           );
-          if (password == null) return null;
+          if (password == null) return _handled();
           data = null;
         }
       }
@@ -577,15 +595,15 @@ class ImportService(
       if (data == null || !data.isValid) {
         if (!encrypted && data != null) {
           final archive = ZipDecoder().decodeBytes(bytes);
-          await _importArchive(archive);
-          return null;
+          return await _importArchive(archive) ? _handled() : null;
         }
-        return await showDialog(
+        await showDialog(
           context: context,
           builder: (context) => UnknownImportConfirmationDialog(
             message: AppLocalizations.of(context).unknownImportType,
           ),
-        ).then((value) => null);
+        );
+        return _handled();
       }
       final type = data.getMetadata()?.type;
       return await switch (type) {
@@ -595,12 +613,7 @@ class ImportService(
           advanced: advanced,
         ),
         .template => _importTemplate(data, templateSystem),
-        .pack => _importPack(
-          data,
-          document,
-          packSystem,
-          name,
-        ).then((value) => null),
+        .pack => _importPack(data, document, packSystem, name),
         _ => showDialog(
           context: context,
           builder: (context) => UnknownImportConfirmationDialog(
@@ -716,35 +729,42 @@ class ImportService(
     return ImportResult(service: this, document: template.createDocument());
   }
 
-  Future<bool> _importPack(
+  Future<ImportResult?> _importPack(
     NoteData pack, [
     NoteData? document,
     PackFileSystem? packSystem,
     String? name,
   ]) async {
-    packSystem ??= getPackFileSystem();
     final metadata = pack.getMetadata();
-    if (metadata == null) return false;
+    if (metadata == null) return null;
     final result = await showDialog<bool>(
       context: context,
       builder: (context) => PackImportConfirmationDialog(pack: metadata),
     );
-    if (result != true) return false;
-    if (context.mounted) {
+    if (!context.mounted) return null;
+    if (result == true) {
       if (document != null) {
-        document = document.setBundledPack(pack);
+        return ImportResult(service: this, document: document, packs: [pack]);
+      }
+      final fallback = metadata.name.trim().isEmpty ? 'pack' : metadata.name;
+      final fileName = sanitizeExportFileName(
+        name?.trim().isNotEmpty == true ? name : fallback,
+      );
+      if (packSystem == null) {
+        await getFileSystem().createPack(
+          pack,
+          name: fileName,
+          storage: effectiveStorage,
+        );
       } else {
-        final fallback = pack.name?.trim().isNotEmpty == true
-            ? pack.name!
-            : 'pack';
-        var fileName = name?.trim().isNotEmpty == true ? name! : fallback;
-        if (!fileName.endsWith('.bfly')) {
-          fileName = '$fileName.bfly';
-        }
-        packSystem.createFile(fileName, pack);
+        await packSystem.initialize();
+        await packSystem.createFile(
+          fileName.endsWith('.bfly') ? fileName : '$fileName.bfly',
+          pack,
+        );
       }
     }
-    return true;
+    return _handled();
   }
 
   @useResult
@@ -1525,6 +1545,7 @@ class ImportService(
             (file) => file.isFile && file.name.toLowerCase().endsWith('.bfly'),
           )
           .toList();
+      if (files.isEmpty) return false;
       // Validate the complete batch before importing any documents. ZIP paths
       // must remain relative on every platform, including Windows.
       for (final file in files) {
