@@ -279,6 +279,7 @@
   },
   "behaviors": "Opførsel",
   "dataDirectory": "Data mappe",
+  "dataDirectoryMoveFailed": "Could not move the data directory. The current path is unchanged.",
   "warning": "Advarsel",
   "platformExperimentalWarning": "Advarsel: Denne indstilling er eksperimentel og kan have problemer på denne platform.",
   "changeDataDirectoryWarningContent": "Er du sikker på, at du vil ændre datamappen? Du bør lave en sikkerhedskopi af dine data, før du fortsætter.",
