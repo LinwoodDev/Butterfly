@@ -1,0 +1,15 @@
+{
+	"compilerOptions": {
+		"outDir": "./.test-dist/",
+		"module": "commonjs",
+		"target": "es2019",
+		"lib": ["es2019", "dom"],
+		"strict": true,
+		"esModuleInterop": true,
+		"skipLibCheck": true
+	},
+	"include": [
+		"src/butterfly.ts",
+		"test/**/*.ts"
+	]
+}

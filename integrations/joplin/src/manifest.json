@@ -1,0 +1,25 @@
+{
+	"manifest_version": 1,
+	"id": "dev.linwood.butterfly.joplin",
+	"app_min_version": "3.3",
+	"version": "0.1.0",
+	"name": "Butterfly",
+	"description": "Draw on an endless canvas inside Joplin. Drawings are stored in the note as a .bfly file with a PNG preview, and can be re-opened and edited at any time.",
+	"author": "Linwood",
+	"homepage_url": "https://butterfly.linwood.dev",
+	"repository_url": "https://github.com/LinwoodDev/Butterfly/tree/develop/integrations/joplin",
+	"keywords": [
+		"butterfly",
+		"drawing",
+		"whiteboard",
+		"canvas",
+		"handwriting"
+	],
+	"categories": [
+		"integrations",
+		"productivity"
+	],
+	"screenshots": [],
+	"icons": {},
+	"promo_tile": {}
+}
