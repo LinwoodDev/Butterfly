@@ -1,13 +1,12 @@
 ---
-title: Full screen tool
+title: Tryb pełnoekranowy
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 Narzędzie przełączalne]
 
-This is a special tool.
+Jest to specjalne narzędzie.
 It can't be selected and will run the action immediately when you click on it.
 
 :::
 
-Clicking this tool toggles full-screen mode. In full-screen mode, the sidebar and app bar are hidden
-to make more room for the canvas. A second click restores the previous state.
+Kliknięcie tego narzędzia przełącza tryb pełnoekranowy. W trybie pełnoekranowym pasek boczny i pasek aplikacji są ukryte, aby stworzyć więcej miejsca na płótno. Drugie kliknięcie przywraca poprzedni stan.

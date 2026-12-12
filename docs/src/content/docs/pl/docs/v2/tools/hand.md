@@ -1,5 +1,5 @@
 ---
-title: Hand tool
+title: Narzędzie ręki
 ---
 
-With this tool you can move on the page.
+Za pomocą tego narzędzia możesz poruszać się po kanvie.
