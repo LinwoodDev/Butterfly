@@ -279,6 +279,7 @@
   },
   "behaviors": "Davranışlar",
   "dataDirectory": "Veri dizini",
+  "dataDirectoryMoveFailed": "Could not move the data directory. The current path is unchanged.",
   "warning": "Uyarı",
   "platformExperimentalWarning": "Uyarı: Bu ayar deneyseldir ve bu platformda sorunlara yol açabilir.",
   "changeDataDirectoryWarningContent": "Veri klasörünün yerini değiştirmek istediğinden emin misin? Devam etmeden verilerinin yedeğini yapmalısın.",
