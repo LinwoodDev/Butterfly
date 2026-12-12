@@ -111,6 +111,7 @@ const CACHE_PREFIX = `/* APP_NAME */-offline:${SCOPE}:`;
 const CACHE_NAME = CACHE_PREFIX + BUILD_VERSION;
 const RESOURCES = new Set(BUILD_RESOURCES.map((path) => new URL(path, SCOPE).href));
 const INDEX_URL = new URL('index.html', SCOPE).href;
+const JAVASCRIPT_MIME_TYPE = /^(?:(?:application|text)\/(?:x-)?(?:ecma|java)script|text\/(?:javascript1\.[0-5]|jscript|livescript))$/i;
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
@@ -119,9 +120,21 @@ self.addEventListener('install', (event) => {
       // Cache the entire build, including lazy assets and both Wasm/JS engines.
       // A failed download leaves the previous worker and cache in place.
       for (let i = 0; i < BUILD_RESOURCES.length; i += 20) {
-        await cache.addAll(BUILD_RESOURCES.slice(i, i + 20).map((path) =>
+        const batch = BUILD_RESOURCES.slice(i, i + 20);
+        await cache.addAll(batch.map((path) =>
           new Request(new URL(path, SCOPE), { cache: 'reload' })
         ));
+        // A successful HTTP response can still be unusable for module loading.
+        for (const path of batch) {
+          const extension = path.split('.').pop().toLowerCase();
+          if (extension !== 'js' && extension !== 'mjs' && extension !== 'wasm') continue;
+          const response = await cache.match(new URL(path, SCOPE));
+          const mime = response?.headers.get('Content-Type')?.split(';')[0].trim() ?? '';
+          const valid = extension === 'wasm'
+            ? mime.toLowerCase() === 'application/wasm'
+            : JAVASCRIPT_MIME_TYPE.test(mime);
+          if (!valid) throw new Error(`Unexpected Content-Type for ${path}: ${mime}`);
+        }
       }
     } catch (error) {
       await caches.delete(CACHE_NAME);

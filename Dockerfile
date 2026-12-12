@@ -36,5 +36,5 @@ FROM nginx:1-alpine
 
 EXPOSE 80
 
-# Copy build/web in container to /app/
+COPY tools/docker/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=builder /flutter_app/app/build/web /usr/share/nginx/html

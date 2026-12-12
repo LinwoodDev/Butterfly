@@ -1,0 +1,1 @@
+* Fix loading and opening direct links in the self-hosted Docker web app ([#1399](https://github.com/LinwoodDev/Butterfly/issues/1399))
