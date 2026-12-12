@@ -279,6 +279,7 @@
   },
   "behaviors": "Perilaku",
   "dataDirectory": "Direktori data",
+  "dataDirectoryMoveFailed": "Could not move the data directory. The current path is unchanged.",
   "warning": "Peringatan",
   "platformExperimentalWarning": "Peringatan: Pengaturan ini bersifat eksperimental dan dapat bermasalah di platform ini.",
   "changeDataDirectoryWarningContent": "Apakah Anda yakin ingin mengubah folder data? Sebaiknya buat cadangan data Anda sebelum melanjutkan.",
