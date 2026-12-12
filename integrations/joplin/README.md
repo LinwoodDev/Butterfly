@@ -1,5 +1,13 @@
 # Butterfly for Joplin
 
+> **Status:** Integrations have moved to the dedicated
+> [ButterflyIntegrations](https://github.com/LinwoodDev/ButterflyIntegrations)
+> repository, where the canonical Joplin implementation is being developed in
+> [LinwoodDev/ButterflyIntegrations#4](https://github.com/LinwoodDev/ButterflyIntegrations/pull/4).
+> This copy is kept for reference — in particular its view-state persistence
+> and unit tests — pending porting there, per maintainer feedback on
+> [Butterfly#1401](https://github.com/LinwoodDev/Butterfly/pull/1401).
+
 Draw on an endless canvas inside [Joplin](https://joplinapp.org/) using the
 [Butterfly embed](https://docs.butterfly.linwood.dev/embed). Drawings belong
 to notes: open a note, open the Butterfly editor, draw, and save. The drawing
