@@ -649,8 +649,9 @@ class SelectHandler extends Handler<SelectTool> {
   ]) async {
     final state = bloc.state;
     if (state is! DocumentLoadSuccess) return;
-    final point = getSelectionRect()?.topLeft;
-    if (point == null) return;
+    final selectionRect = getSelectionRect();
+    if (selectionRect == null) return;
+    final point = selectionRect.topLeft;
     final camera = bloc.editorController.transformCubit.state;
     if (camera.rotation != 0) _updateSelectionRect(-camera.rotation);
     final placement = camera.rotation == 0
@@ -661,6 +662,7 @@ class SelectHandler extends Handler<SelectTool> {
             1,
             -camera.rotation,
           );
+
     final selection = _selected.toList();
     final page = DocumentPage(
       layers: [
@@ -672,11 +674,39 @@ class SelectHandler extends Handler<SelectTool> {
         ),
       ],
     );
-    final copied = await writeClipboardData(
-      clipboardManager,
-      AssetFileType.page,
-      utf8.encode(json.encode(page.toDataJson(state.data))),
+    final area = Area(
+      position: selectionRect.topLeft.toPoint(),
+      width: selectionRect.width,
+      height: selectionRect.height,
     );
+
+    final source = DocumentExportSource(
+      bloc,
+      state,
+      ImageExportOptions(
+        width: selectionRect.width,
+        height: selectionRect.height,
+        x: selectionRect.left,
+        y: selectionRect.top,
+        renderBackground: true,
+      ),
+    );
+
+    final items = source.fromPreset(
+      ExportPreset(
+        areas: [AreaPreset(area: area, name: area.name)],
+      ),
+    );
+    final pageData = utf8.encode(json.encode(page.toDataJson(state.data)));
+    final pngData = await source.renderPng(items.first, preview: true);
+    final svgData = utf8.encode(await source.renderSvg(items.first));
+
+    final clipBoardFormats = [
+      (data: pageData, type: AssetFileType.page),
+      if (!Platform.isAndroid) (data: svgData, type: AssetFileType.svg),
+      if (pngData != null) (data: pngData, type: AssetFileType.image),
+    ];
+    final copied = await writeClipboardData(clipboardManager, clipBoardFormats);
     if (!copied || bloc.isClosed) return;
     if (cut) {
       bloc.add(

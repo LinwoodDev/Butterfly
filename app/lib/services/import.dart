@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:collection';
 import 'dart:convert';
 import 'dart:math';
 import 'dart:ui' as ui;
@@ -331,8 +332,8 @@ class ImportService(
   final String? path,
   final bool useDefaultStorage = true,
 }) {
-  static final clipboardTypes = List<String>.unmodifiable(
-    AssetFileType.values.expand((type) => type.getMimeTypes()).toSet(),
+  static final clipboardTypes = LinkedHashSet<String>.of(
+    AssetFileType.values.expand((type) => type.getMimeTypes()).toList(),
   );
 
   DocumentLoadSuccess? _getState() => bloc?.state is DocumentLoadSuccess
