@@ -279,6 +279,7 @@
   },
   "behaviors": "Zachowania",
   "dataDirectory": "Katalog danych",
+  "dataDirectoryMoveFailed": "Could not move the data directory. The current path is unchanged.",
   "warning": "Ostrzeżenie",
   "platformExperimentalWarning": "Ostrzeżenie: To ustawienie jest eksperymentalne i może mieć problemy na tej platformie.",
   "changeDataDirectoryWarningContent": "Czy na pewno chcesz zmienić folder danych? Przed kontynuowaniem powinieneś wykonać kopię zapasową danych.",
