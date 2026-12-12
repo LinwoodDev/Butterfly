@@ -279,6 +279,7 @@
   },
   "behaviors": "Συμπεριφορές",
   "dataDirectory": "Κατάλογος δεδομένων",
+  "dataDirectoryMoveFailed": "Could not move the data directory. The current path is unchanged.",
   "warning": "Προειδοποίηση",
   "platformExperimentalWarning": "Προειδοποίηση: Αυτή η ρύθμιση είναι πειραματική και μπορεί να έχει προβλήματα σε αυτήν την πλατφόρμα.",
   "changeDataDirectoryWarningContent": "Είστε βέβαιοι ότι θέλετε να αλλάξετε το φάκελο δεδομένων? Θα πρέπει να κάνετε ένα αντίγραφο ασφαλείας των δεδομένων σας πριν προχωρήσετε.",
