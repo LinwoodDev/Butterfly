@@ -279,6 +279,7 @@
   },
   "behaviors": "Comportamentos",
   "dataDirectory": "Diretório de dados",
+  "dataDirectoryMoveFailed": "Could not move the data directory. The current path is unchanged.",
   "warning": "ATENÇÃO",
   "platformExperimentalWarning": "Aviso: Esta configuração é experimental e pode ter problemas nesta plataforma.",
   "changeDataDirectoryWarningContent": "Tem certeza de que deseja alterar a pasta de dados? Você deve fazer um backup de seus dados antes de prosseguir.",
