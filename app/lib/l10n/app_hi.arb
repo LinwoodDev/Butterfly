@@ -279,6 +279,7 @@
   },
   "behaviors": "व्यवहार",
   "dataDirectory": "डेटा डायरेक्टरी",
+  "dataDirectoryMoveFailed": "Could not move the data directory. The current path is unchanged.",
   "warning": "Warning",
   "platformExperimentalWarning": "Warning: This setting is experimental and can have problems on this platform.",
   "changeDataDirectoryWarningContent": "Are you sure you want to change the data folder? You should make a backup of your data before proceeding.",
