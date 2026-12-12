@@ -279,6 +279,7 @@
   },
   "behaviors": "Поведение",
   "dataDirectory": "Каталог данных",
+  "dataDirectoryMoveFailed": "Could not move the data directory. The current path is unchanged.",
   "warning": "Предупреждение",
   "platformExperimentalWarning": "Предупреждение: Эта настройка экспериментальна и может иметь проблемы на этой платформе.",
   "changeDataDirectoryWarningContent": "Вы уверены, что хотите изменить папку данных? Прежде чем продолжить, вы должны сделать резервную копию ваших данных.",
