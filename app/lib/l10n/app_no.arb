@@ -279,6 +279,7 @@
   },
   "behaviors": "Oppførsler",
   "dataDirectory": "Datamaskin katalog",
+  "dataDirectoryMoveFailed": "Could not move the data directory. The current path is unchanged.",
   "warning": "Advarsel",
   "platformExperimentalWarning": "Advarsel: Denne innstillingen er eksperimentell og kan ha problemer på denne plattformen.",
   "changeDataDirectoryWarningContent": "Er du sikker på at du vil endre datamappen? Du bør ta en sikkerhetskopi av dataene før du fortsetter.",
