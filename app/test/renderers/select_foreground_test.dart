@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'dart:ui' show PictureRecorder;
 
 import 'package:archive/archive.dart';
 import 'package:butterfly/cubits/transform.dart';
@@ -259,6 +260,46 @@ void main() {
     expect(manager.getTransform()!.position, Offset.zero);
   });
 
+  for (final (direction, drag, x, y) in [
+    ('horizontal', const Offset(30, 2), 42, 0),
+    ('vertical', const Offset(2, -30), 0, 42),
+    ('diagonal', const Offset(30, 28), 30, 30),
+    ('opposite diagonal', const Offset(-30, 28), 30, -30),
+  ]) {
+    test(
+      'locked $direction guide paints on both sides of the selection',
+      () async {
+        const start = Offset(80, 60);
+        final manager = RectSelectionForegroundManager()
+          ..select(const Rect.fromLTWH(70, 50, 20, 20))
+          ..startTransformWithCorner(null, start)
+          ..updateModifiers(proportional: true, centered: false)
+          ..updateCurrentPosition(start + drag);
+        final recorder = PictureRecorder();
+        manager
+            .createRenderer(showMovementGuide: true)
+            .build(
+              Canvas(recorder),
+              const Size(160, 120),
+              NoteData(Archive()),
+              DocumentPage(),
+              DocumentInfo(),
+              const CameraTransform(),
+            );
+        final picture = recorder.endRecording();
+        addTearDown(picture.dispose);
+        final image = await picture.toImage(160, 120);
+        addTearDown(image.dispose);
+        final pixels = (await image.toByteData())!;
+        int alpha(int dx, int dy) =>
+            pixels.getUint8(((60 + dy) * 160 + 80 + dx) * 4 + 3);
+        expect(alpha(x, y), greaterThan(0));
+        expect(alpha(-x, -y), greaterThan(0));
+        expect(alpha(-y, x), 0);
+      },
+    );
+  }
+
   test(
     'movement guide paints dashes along the selection axis at rotated zoom',
     () {
@@ -279,21 +320,18 @@ void main() {
         camera,
       );
 
-      final path =
-          canvas.invocations
-                  .map((entry) => entry.invocation)
-                  .singleWhere((call) => call.memberName == #drawPath)
-                  .positionalArguments
-                  .first
-              as Path;
-      final dashes = path.computeMetrics().toList();
+      final dashes = canvas.invocations
+          .map((entry) => entry.invocation)
+          .where((call) => call.memberName == #drawLine)
+          .toList();
       expect(dashes.length, greaterThan(1));
-      final dash = dashes[dashes.length ~/ 2];
-      expect(dash.length * camera.size, closeTo(6, 1e-4));
+      final dash = dashes[dashes.length ~/ 2].positionalArguments;
+      final start = dash[0] as Offset;
+      final end = dash[1] as Offset;
+      expect((end - start).distance * camera.size, closeTo(6, 1e-4));
 
-      final tangent = dash.getTangentForOffset(dash.length / 2)!;
       final position = camera.globalToLocal(
-        renderer.transformPoint(tangent.position),
+        renderer.transformPoint((start + end) / 2),
       );
       final center = camera.globalToLocal(renderer.rect.center);
       expect(position.dx - center.dx, closeTo(position.dy - center.dy, 1e-4));

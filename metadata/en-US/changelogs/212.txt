@@ -4,5 +4,6 @@
 * Fix incorrect error messages when importing packs and archives
 * Fix changing the data directory when the destination already contains files or the old folder cannot be removed
 * Fix freezes when editing shear or opening documents with invalid shear values ([#1400](https://github.com/LinwoodDev/Butterfly/issues/1400))
+* Fix missing guides when locking movement with the select tool on the web
 
 Read more here: https://linwood.dev/butterfly/2.6.5-rc.0

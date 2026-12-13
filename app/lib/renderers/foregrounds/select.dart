@@ -428,15 +428,6 @@ class RectSelectionForegroundRenderer extends Renderer<Rect> {
       ..strokeWidth = 3 / transform.size
       ..strokeCap = StrokeCap.round;
 
-    final path = Path();
-    for (var index = -dashCount; index <= dashCount; index++) {
-      final distance = index * step;
-      final start = midpoint + axis * (distance - dash / 2);
-      final end = midpoint + axis * (distance + dash / 2);
-      path
-        ..moveTo(start.dx, start.dy)
-        ..lineTo(end.dx, end.dy);
-    }
     canvas.save();
     canvas.clipPath(
       Path()..addPolygon([
@@ -446,7 +437,13 @@ class RectSelectionForegroundRenderer extends Renderer<Rect> {
         toLocal(viewport.bottomLeft),
       ], true),
     );
-    canvas.drawPath(path, paint);
+    // Avoid a zero-height or zero-width path for axis-aligned guides.
+    for (var index = -dashCount; index <= dashCount; index++) {
+      final distance = index * step;
+      final start = midpoint + axis * (distance - dash / 2);
+      final end = midpoint + axis * (distance + dash / 2);
+      canvas.drawLine(start, end, paint);
+    }
     canvas.restore();
   }
 
