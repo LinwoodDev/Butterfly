@@ -133,7 +133,7 @@ sealed class LabelContext with _$LabelContext {
   }
 
   double get rotation => (labelElement as PadElement?)?.rotation ?? 0;
-  double get shear => (labelElement as PadElement?)?.shear ?? 0;
+  double get shear => (labelElement as PadElement?)?.safeShear ?? 0;
 
   Offset toGlobalPosition(Offset position) {
     final bounds = getRect();

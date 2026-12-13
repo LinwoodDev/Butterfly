@@ -13,6 +13,49 @@ DocumentPage _pageWithLayer(String layerId) =>
     DocumentPage(layers: [DocumentLayer(id: layerId)]);
 
 void main() {
+  test('saved elements expose a safe shear without changing their data', () {
+    final legacyAngles = [
+      -450.0,
+      -270.0,
+      -90.0,
+      -89.999,
+      89.999,
+      90.0,
+      270.0,
+      450.0,
+    ];
+    final legacyElements = [
+      for (final angle in legacyAngles)
+        ShapeElement(
+          id: 'legacy-$angle',
+          firstPosition: const Point(10, 20),
+          secondPosition: const Point(100, 200),
+          rotation: 45,
+          shear: tan(angle * pi / 180),
+        ),
+    ];
+    final validElement = ShapeElement(
+      id: 'valid-shear',
+      shear: tan(45.25 * pi / 180),
+    );
+    final (note, pageName) = NoteData(Archive()).setPage(
+      DocumentPage(
+        layers: [
+          DocumentLayer(content: [...legacyElements, validElement]),
+        ],
+      ),
+      'Sheared elements',
+    );
+    final reopened = NoteData(ZipDecoder().decodeBytes(note.exportAsBytes()));
+    final elements = reopened.getPage(pageName)!.content;
+    expect(elements, [...legacyElements, validElement]);
+    expect(elements.map((element) => element.safeShear), [
+      for (final legacy in legacyElements)
+        legacy.shear.sign * tan(89 * pi / 180),
+      validElement.shear,
+    ]);
+  });
+
   test('document search includes Markdown from the unsaved current page', () {
     final (data, pageName) = NoteData(Archive())
         .setPage(const DocumentPage(), 'Notes');

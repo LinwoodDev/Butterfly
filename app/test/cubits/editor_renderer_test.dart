@@ -85,6 +85,22 @@ void main() {
     await settings.close();
   });
 
+  test('renderer uses safe bounds for a stored singular shear', () {
+    final legacy = ShapeElement(
+      firstPosition: const Point(10, 20),
+      secondPosition: const Point(100, 200),
+      rotation: 45,
+      shear: tan(pi / 2),
+    );
+    final renderer = Renderer.fromInstance(legacy);
+    final safeRenderer = Renderer.fromInstance(
+      legacy.copyWith(shear: tan(89 * pi / 180)),
+    );
+
+    expect(renderer.expandedRect, safeRenderer.expandedRect);
+    expect(renderer.element, legacy);
+  });
+
   test('visibility uses measured viewport size after a rotated bake', () async {
     SharedPreferences.setMockInitialValues({});
     final settings = SettingsCubit(await SharedPreferences.getInstance());

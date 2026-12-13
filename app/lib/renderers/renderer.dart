@@ -645,7 +645,8 @@ abstract class Renderer<T> {
   double get rotation =>
       element is PadElement ? (element as PadElement).rotation : 0.0;
 
-  double get shear => element is PadElement ? (element as PadElement).shear : 0;
+  double get shear =>
+      element is PadElement ? (element as PadElement).safeShear : 0;
 
   String get id =>
       (element is PadElement ? (element as PadElement).id : null) ??

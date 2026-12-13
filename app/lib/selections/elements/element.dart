@@ -108,11 +108,12 @@ class ElementSelection<T extends PadElement> extends Selection<Renderer<T>> {
         },
       ),
       ExactSlider(
-        value: atan(elements.first.shear) * 180 / pi,
+        value: atan(elements.first.safeShear) * 180 / pi,
         defaultValue: 0,
-        min: -90,
-        max: 90,
+        min: -PadElement.maxShearAngle,
+        max: PadElement.maxShearAngle,
         sliderStep: 1,
+        clampValue: true,
         header: Text(AppLocalizations.of(context).shear),
         onChangeEnd: (value) => updateElements(
           context,
