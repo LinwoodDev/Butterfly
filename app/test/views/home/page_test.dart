@@ -11,12 +11,14 @@ import 'package:butterfly/views/home/page.dart';
 import 'package:butterfly_api/butterfly_api.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lw_file_system/lw_file_system.dart';
 import 'package:material_leap/l10n/leap_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../helpers/file_system.dart';
 import '../../helpers/mocks.dart';
 
 void main() {
@@ -49,19 +51,16 @@ void main() {
     await populateStorage?.call(fileSystem);
 
     await tester.pumpWidget(
-      RepositoryProvider<ButterflyFileSystem>.value(
-        value: fileSystem,
-        child: BlocProvider<SettingsCubit>.value(
-          value: settings,
-          child: const MaterialApp(
-            locale: Locale('en'),
-            localizationsDelegates: [
-              ...AppLocalizations.localizationsDelegates,
-              LeapLocalizations.delegate,
-            ],
-            supportedLocales: AppLocalizations.supportedLocales,
-            home: HomePage(),
-          ),
+      provideFileSystemTestServices(
+        fileSystem: fileSystem,
+        child: const MaterialApp(
+          home: HomePage(),
+          locale: Locale('en'),
+          localizationsDelegates: [
+            ...AppLocalizations.localizationsDelegates,
+            LeapLocalizations.delegate,
+          ],
+          supportedLocales: AppLocalizations.supportedLocales,
         ),
       ),
     );
@@ -92,6 +91,32 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(RecentFilesView), findsOneWidget);
   });
+
+  testWidgets(
+    'Home reloads the current folder after the editor finishes saving',
+    (tester) async {
+      await openHome(tester, const Size(1152, 1080));
+      final context = tester.element(find.byType(HomePage));
+      final fileSystem = context.read<ButterflyFileSystem>();
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Location'),
+        'notes',
+      );
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+
+      const path = '/notes/Saved.bfly';
+      final saved = find.byKey(const ValueKey(AssetLocation(path: path)));
+      expect(saved, findsNothing);
+      final note = NoteData(Archive()).setMetadata(
+        const FileMetadata(name: 'Saved', type: NoteFileType.document),
+      );
+      await fileSystem.buildDocumentSystem().updateFile(path, note.toFile());
+      fileSystem.notifyDocumentClosed();
+      await tester.pumpAndSettle();
+      expect(saved, findsOneWidget);
+    },
+  );
 
   testWidgets('quickstart shows favorite templates from storage', (
     tester,

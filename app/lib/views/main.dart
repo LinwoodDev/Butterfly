@@ -116,6 +116,10 @@ class _ProjectDocumentRuntime {
       debugPrint('Could not update automatic thumbnail: $error');
       debugPrintStack(stackTrace: stackTrace);
     }
+    // Route changes can finish before the automatic thumbnail is saved.
+    if (embedding == null && bloc.state is DocumentLoadSuccess) {
+      bloc.state.fileSystem.notifyDocumentClosed();
+    }
     embedding?.handler?.unregister();
     if (!bloc.isClosed) {
       await bloc.close();

@@ -184,16 +184,13 @@ class _QuickstartHomeViewState extends State<_QuickstartHomeView> {
                   return AssetCard(
                     metadata: metadata,
                     thumbnail: thumbnail,
-                    onTap: () async {
-                      await openNewDocument(
-                        context,
-                        false,
-                        template: data,
-                        remote: e.remote,
-                        autoSave: false,
-                      );
-                      widget.onReload();
-                    },
+                    onTap: () => openNewDocument(
+                      context,
+                      false,
+                      template: data,
+                      remote: e.remote,
+                      autoSave: false,
+                    ),
                   );
                 }).toList();
                 if (widget.isMobile) {

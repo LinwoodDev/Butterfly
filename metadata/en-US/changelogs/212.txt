@@ -1,4 +1,5 @@
 * Show sync progress in the Files toolbar
+* Add separate options to keep the aspect ratio and scale stroke widths when resizing with the Select tool ([#1404](https://github.com/LinwoodDev/Butterfly/pull/1404))
 * Polish the floating editor and keep toolbars in place when the navigator opens
 * Move Change document path from the title bar to the Butterfly menu
 * Fix changing the data directory when the destination already contains files or the old folder cannot be removed
@@ -6,5 +7,8 @@
 * Fix incorrect error messages when importing packs and archives
 * Fix loading and opening direct links in the self-hosted Docker web app ([#1399](https://github.com/LinwoodDev/Butterfly/issues/1399))
 * Fix missing guides when locking movement with the select tool on the web
+* Fix missing notes and outdated thumbnails when returning to the home screen after saving
+* Fix reversed sorting by creation and modification date
+* Fix folders staying in alphabetical order when sorting names in descending order
 
 Read more here: https://linwood.dev/butterfly/2.6.5-rc.0

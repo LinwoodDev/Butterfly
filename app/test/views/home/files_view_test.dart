@@ -244,36 +244,69 @@ void main() {
     );
   }
 
-  testWidgets('date sorting uses note metadata after showing filenames', (
+  Future<void> reverseAscending(WidgetTester tester) async {
+    when(() => settings.changeSortOrder(SortOrder.descending))
+        .thenAnswer((_) async {});
+    await tester.tap(find.byTooltip('Ascending'));
+    await tester.pumpAndSettle();
+    expect(find.byTooltip('Descending'), findsOneWidget);
+  }
+
+  testWidgets('name direction applies within folders and files', (
     tester,
   ) async {
-    final documents = fileSystem.documents;
-    for (final (name, day) in [('Alpha', 1), ('Beta', 2)]) {
-      final note = NoteData(Archive()).setMetadata(
-        FileMetadata(
-          name: name,
-          type: NoteFileType.document,
-          fileVersion: kFileVersion,
-          updatedAt: DateTime.utc(2026, 1, day),
-        ),
-      );
-      await documents.updateFile('/notes/$name.bfly', note.toFile());
+    for (final folder in ['Zulu', 'Gamma']) {
+      await createTestNote(fileSystem.documents, '/notes/$folder/Child.bfly');
     }
-    final contents = Completer<void>();
-    documents.beforeFileContents = contents;
-    await pumpFilesPage(tester, sortBy: SortBy.modified);
-    expect(
-      tester.getTopLeft(item('Alpha')).dy,
-      lessThan(tester.getTopLeft(item('Beta')).dy),
-    );
-
-    contents.complete();
-    await tester.pumpAndSettle();
-    expect(
-      tester.getTopLeft(item('Beta')).dy,
-      lessThan(tester.getTopLeft(item('Alpha')).dy),
-    );
+    await pumpFilesPage(tester, sortBy: SortBy.name);
+    List<String> paths() => tester
+        .widgetList<FileEntityItem>(find.byType(FileEntityItem))
+        .map((row) => row.entity.fileName)
+        .toList();
+    expect(paths(), ['Gamma', 'Zulu', 'Alpha.bfly', 'Beta.bfly']);
+    await reverseAscending(tester);
+    expect(paths(), ['Zulu', 'Gamma', 'Beta.bfly', 'Alpha.bfly']);
   });
+
+  for (final sortBy in [SortBy.created, SortBy.modified]) {
+    testWidgets(
+      '$sortBy orders dates in both directions after metadata loads',
+      (tester) async {
+        final documents = fileSystem.documents;
+        for (final (name, day) in [('Alpha', 2), ('Beta', 1)]) {
+          final note = NoteData(Archive()).setMetadata(
+            FileMetadata(
+              name: name,
+              type: NoteFileType.document,
+              fileVersion: kFileVersion,
+              createdAt: DateTime.utc(
+                2026,
+                1,
+                sortBy == SortBy.created ? day : 3 - day,
+              ),
+              updatedAt: DateTime.utc(
+                2026,
+                2,
+                sortBy == SortBy.modified ? day : 3 - day,
+              ),
+            ),
+          );
+          await documents.updateFile('/notes/$name.bfly', note.toFile());
+        }
+        final contents = Completer<void>();
+        documents.beforeFileContents = contents;
+        await pumpFilesPage(tester, sortBy: sortBy);
+        double top(String name) => tester.getTopLeft(item(name)).dy;
+        expect(top('Alpha'), lessThan(top('Beta')));
+
+        contents.complete();
+        await tester.pumpAndSettle();
+        expect(top('Beta'), lessThan(top('Alpha')));
+        await reverseAscending(tester);
+        expect(top('Alpha'), lessThan(top('Beta')));
+      },
+    );
+  }
 
   for (final grid in [false, true]) {
     testWidgets(

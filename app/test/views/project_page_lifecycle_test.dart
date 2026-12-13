@@ -2216,6 +2216,11 @@ void main() {
   }
 
   testWidgets('replacing document route closes document bloc', (tester) async {
+    var fileRefreshes = 0;
+    final subscription = fileSystem.onDocumentClosed.listen(
+      (_) => fileRefreshes++,
+    );
+    addTearDown(subscription.cancel);
     await tester.pumpWidget(buildApp());
 
     for (var i = 1; i <= 3; i++) {
@@ -2242,6 +2247,7 @@ void main() {
 
     expect(observer.documentBlocCreates, 3);
     expect(observer.documentBlocCloses, 3);
+    expect(fileRefreshes, 3);
   });
 
   testWidgets('browser history navigation guards and saves unsaved edits', (

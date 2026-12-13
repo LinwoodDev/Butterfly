@@ -557,10 +557,10 @@ packages:
     dependency: "direct main"
     description:
       name: flutter_svg
-      sha256: "5b0dd02de78d110e4acaca042e3be80c9b2ec04c1f41a83ca39a717497c7e2d2"
+      sha256: "3122d9b4bca546250b635096913d35a5e7ffd646a71fc31f83460a74d6132ac8"
       url: "https://pub.dev"
     source: hosted
-    version: "2.5.1"
+    version: "2.6.0"
   flutter_test:
     dependency: "direct dev"
     description: flutter
@@ -676,10 +676,10 @@ packages:
     dependency: "direct main"
     description:
       name: idb_shim
-      sha256: "34b1edf881c8a4564da6648ff307f11e2b3e643b2fa52898f9374520a8d943f4"
+      sha256: "8dc5d730e6130dbb345e63c4f69031052e2ab5a071be107daacc87a04da75a84"
       url: "https://pub.dev"
     source: hosted
-    version: "2.11.4+1"
+    version: "2.11.5"
   image:
     dependency: "direct main"
     description:
@@ -1308,10 +1308,10 @@ packages:
     dependency: transitive
     description:
       name: sembast
-      sha256: "4f71f8c95105918fa207065429c913f38d0fb05fec9f3a745bbf4c113f5d482b"
+      sha256: "6e2b492cf320e4115ed39a96097ed39bf137dc24b7653b2e99269c8a643fd50f"
       url: "https://pub.dev"
     source: hosted
-    version: "3.10.1"
+    version: "3.10.2"
   settings_leap:
     dependency: "direct main"
     description:
@@ -1500,10 +1500,10 @@ packages:
     dependency: "direct main"
     description:
       name: synchronized
-      sha256: "3f8b360310b57da8e8e01834f2a8d79568d55f0b14c2b150553830750692e03f"
+      sha256: "3a36b5dba31187941b52b68e13311f0d8c1b638b2864af50eaf2f91d249d072a"
       url: "https://pub.dev"
     source: hosted
-    version: "3.6.1+2"
+    version: "3.6.1+3"
   talker:
     dependency: "direct main"
     description:
