@@ -1776,6 +1776,8 @@
   "hidden": "Hidden",
   "rotateCanvasByDragging": "Rotiți pânza prin tragere",
   "proportionalResizing": "Redimensionare proporțională",
+  "keepAspectRatio": "Keep aspect ratio",
+  "scaleStrokeWidths": "Scale stroke widths",
   "currentView": "Vizualizare curentă",
   "images": "Images",
   "exportAs": "Exportă ca",
