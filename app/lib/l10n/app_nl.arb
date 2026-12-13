@@ -1776,6 +1776,8 @@
   "hidden": "Hidden",
   "rotateCanvasByDragging": "Canvas draaien door te slepen",
   "proportionalResizing": "Proportioneel formaat",
+  "keepAspectRatio": "Keep aspect ratio",
+  "scaleStrokeWidths": "Scale stroke widths",
   "currentView": "Huidige weergave",
   "images": "Images",
   "exportAs": "Exporteren als",
