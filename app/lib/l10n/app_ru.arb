@@ -1776,6 +1776,8 @@
   "hidden": "Hidden",
   "rotateCanvasByDragging": "Повернуть холст перетаскиванием",
   "proportionalResizing": "Пропорциональное изменение размеров",
+  "keepAspectRatio": "Keep aspect ratio",
+  "scaleStrokeWidths": "Scale stroke widths",
   "currentView": "Текущий вид",
   "images": "Images",
   "exportAs": "Экспортировать как",
