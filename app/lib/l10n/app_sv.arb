@@ -1776,6 +1776,8 @@
   "hidden": "Hidden",
   "rotateCanvasByDragging": "Rotera duk genom att dra",
   "proportionalResizing": "Proportionell storleksändring",
+  "keepAspectRatio": "Keep aspect ratio",
+  "scaleStrokeWidths": "Scale stroke widths",
   "currentView": "Nuvarande vy",
   "images": "Images",
   "exportAs": "Exportera som",
