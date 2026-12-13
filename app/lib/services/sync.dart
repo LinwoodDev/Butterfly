@@ -135,7 +135,33 @@ class const SyncOverview({
   required final SyncStatus status,
   required final int pendingFiles,
   required final int cachedFiles,
-}) {}
+  final double? progress,
+}) {
+  factory SyncOverview.fromStates(Iterable<RemoteSyncState> states) {
+    var status = SyncStatus.synced;
+    var cachedFiles = 0, pendingFiles = 0;
+    var processed = 0, total = 0;
+    for (final state in states) {
+      if (state.status == .error || status == .synced) status = state.status;
+      for (final files in state.visibleFiles.values) {
+        cachedFiles += files.length;
+        pendingFiles += files.where((file) => file.needsSync).length;
+      }
+      if (!state.isSyncing) continue;
+      for (final batch in state.progress.values) {
+        if (!batch.isRunning || batch.totalFiles <= 0) continue;
+        processed += batch.processedFiles;
+        total += batch.totalFiles;
+      }
+    }
+    return SyncOverview(
+      status: status,
+      pendingFiles: pendingFiles,
+      cachedFiles: cachedFiles,
+      progress: total == 0 ? null : (processed / total).clamp(0.0, 1.0),
+    );
+  }
+}
 
 /// Manages synchronization for a single remote storage.
 ///
@@ -638,35 +664,9 @@ class SyncService(
   void _refreshStatus() {
     if (kIsWeb) return;
 
-    final statuses = _syncs.values.map((s) => s.status);
-
-    final syncStatus = statuses.contains(SyncStatus.error)
-        ? SyncStatus.error
-        : statuses.contains(SyncStatus.syncing)
-        ? SyncStatus.syncing
-        : SyncStatus.synced;
-
-    _statusSubject.add(syncStatus);
-    _overviewSubject.add(
-      SyncOverview(
-        status: syncStatus,
-        pendingFiles: _syncs.values.fold(
-          0,
-          (sum, sync) =>
-              sum +
-              sync.state.visibleFiles.values
-                  .expand((files) => files)
-                  .where((file) => file.needsSync)
-                  .length,
-        ),
-        cachedFiles: _syncs.values.fold(
-          0,
-          (sum, sync) =>
-              sum +
-              sync.state.visibleFiles.values.expand((files) => files).length,
-        ),
-      ),
-    );
+    final overview = SyncOverview.fromStates(_syncs.values.map((s) => s.state));
+    _statusSubject.add(overview.status);
+    _overviewSubject.add(overview);
   }
 
   /// Gets all active sync managers.

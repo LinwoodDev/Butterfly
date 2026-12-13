@@ -22,11 +22,18 @@ class SyncButton extends StatelessWidget {
         final status = overview?.status;
         final pendingFiles = overview?.pendingFiles ?? 0;
         final cachedFiles = overview?.cachedFiles ?? 0;
+        final progress = status == .syncing ? overview?.progress : null;
+        final percentage = progress == null
+            ? ''
+            : ' ${(progress * 100).floor()}%';
         final button = IconButton(
           icon: status == .syncing
               ? SizedBox.square(
                   dimension: 20,
                   child: CircularProgressIndicator(
+                    value: progress,
+                    backgroundColor: ColorScheme.of(context)
+                        .surfaceContainerHighest,
                     strokeWidth: 2,
                     color: status?.getColor(ColorScheme.of(context)),
                   ),
@@ -37,7 +44,7 @@ class SyncButton extends StatelessWidget {
                   color: status?.getColor(ColorScheme.of(context)),
                 ),
           tooltip:
-              '${status.getLocalizedName(context)} · '
+              '${status.getLocalizedName(context)}$percentage · '
               '$cachedFiles ${AppLocalizations.of(context).caches}',
           onPressed: () => showDialog<void>(
             context: context,
