@@ -1776,6 +1776,8 @@
   "hidden": "Hidden",
   "rotateCanvasByDragging": "تدوير القماش عن طريق السحب",
   "proportionalResizing": "تغيير الحجم التناسبي",
+  "keepAspectRatio": "Keep aspect ratio",
+  "scaleStrokeWidths": "Scale stroke widths",
   "currentView": "العرض الحالي",
   "images": "Images",
   "exportAs": "تصدير كـ",
