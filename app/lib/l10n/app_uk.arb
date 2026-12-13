@@ -1776,6 +1776,8 @@
   "hidden": "Hidden",
   "rotateCanvasByDragging": "Повернути полотно, перетягнувши",
   "proportionalResizing": "Пропорційний розмір",
+  "keepAspectRatio": "Keep aspect ratio",
+  "scaleStrokeWidths": "Scale stroke widths",
   "currentView": "Поточний вигляд",
   "images": "Images",
   "exportAs": "Експортувати як",
