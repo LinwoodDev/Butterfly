@@ -1776,6 +1776,8 @@
   "hidden": "Hidden",
   "rotateCanvasByDragging": "Leinwand durch Ziehen drehen",
   "proportionalResizing": "Proportionale Größenänderung",
+  "keepAspectRatio": "Keep aspect ratio",
+  "scaleStrokeWidths": "Scale stroke widths",
   "currentView": "Aktuelle Ansicht",
   "images": "Images",
   "exportAs": "Exportieren als",
