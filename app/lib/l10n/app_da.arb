@@ -1776,6 +1776,8 @@
   "hidden": "Hidden",
   "rotateCanvasByDragging": "Roter lærred ved at trække",
   "proportionalResizing": "Proportionel skalering",
+  "keepAspectRatio": "Keep aspect ratio",
+  "scaleStrokeWidths": "Scale stroke widths",
   "currentView": "Nuværende visning",
   "images": "Images",
   "exportAs": "Eksporter som",
