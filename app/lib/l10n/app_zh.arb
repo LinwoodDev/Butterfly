@@ -1776,6 +1776,8 @@
   "hidden": "Hidden",
   "rotateCanvasByDragging": "拖动画面旋转画布",
   "proportionalResizing": "比例调整大小",
+  "keepAspectRatio": "Keep aspect ratio",
+  "scaleStrokeWidths": "Scale stroke widths",
   "currentView": "当前视图",
   "images": "Images",
   "exportAs": "导出为",
