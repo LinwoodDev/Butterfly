@@ -16,7 +16,8 @@ SelectTool _$SelectToolFromJson(Map json) => SelectTool(
   hitElementMode:
       $enumDecodeNullable(_$HitElementModeEnumMap, json['hitElementMode']) ??
       HitElementMode.touchAnywhere,
-  proportionalResizing: json['proportionalResizing'] as bool? ?? false,
+  keepAspectRatio: json['keepAspectRatio'] as bool? ?? false,
+  scaleStrokeWidths: json['proportionalResizing'] as bool? ?? false,
   $type: json['type'] as String?,
 );
 
@@ -27,7 +28,8 @@ Map<String, dynamic> _$SelectToolToJson(SelectTool instance) =>
       'id': const IdJsonConverter().toJson(instance.id),
       'mode': _$SelectModeEnumMap[instance.mode]!,
       'hitElementMode': _$HitElementModeEnumMap[instance.hitElementMode]!,
-      'proportionalResizing': instance.proportionalResizing,
+      'keepAspectRatio': instance.keepAspectRatio,
+      'proportionalResizing': instance.scaleStrokeWidths,
       'type': instance.$type,
     };
 

@@ -33,17 +33,38 @@ class SelectToolSelection extends ToolSelection<SelectTool> {
           },
         ),
       ),
-      SwitchListTile(
+      ExpansionTile(
+        leading: const PhosphorIcon(PhosphorIconsLight.arrowsOut),
         title: Text(loc.proportionalResizing),
-        value: tool.proportionalResizing,
-        onChanged: (value) {
-          update(
-            context,
-            selected
-                .map((e) => e.copyWith(proportionalResizing: value))
-                .toList(),
-          );
-        },
+        shape: const Border(),
+        children: [
+          SwitchListTile(
+            title: Text(loc.keepAspectRatio),
+            value: tool.keepAspectRatio,
+            contentPadding: const EdgeInsets.only(left: 56.0, right: 16.0),
+            onChanged: (value) {
+              update(
+                context,
+                selected
+                    .map((e) => e.copyWith(keepAspectRatio: value))
+                    .toList(),
+              );
+            },
+          ),
+          SwitchListTile(
+            title: Text(loc.scaleStrokeWidths),
+            value: tool.scaleStrokeWidths,
+            contentPadding: const EdgeInsets.only(left: 56.0, right: 16.0),
+            onChanged: (value) {
+              update(
+                context,
+                selected
+                    .map((e) => e.copyWith(scaleStrokeWidths: value))
+                    .toList(),
+              );
+            },
+          ),
+        ],
       ),
       ExpansionTile(
         leading: const PhosphorIcon(PhosphorIconsLight.selectionAll),
