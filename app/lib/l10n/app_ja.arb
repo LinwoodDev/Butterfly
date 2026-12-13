@@ -1776,6 +1776,8 @@
   "hidden": "Hidden",
   "rotateCanvasByDragging": "ドラッグしてキャンバスを回転させる",
   "proportionalResizing": "比例サイズの変更",
+  "keepAspectRatio": "Keep aspect ratio",
+  "scaleStrokeWidths": "Scale stroke widths",
   "currentView": "現在のビュー",
   "images": "Images",
   "exportAs": "としてエクスポート",
