@@ -1776,6 +1776,8 @@
   "hidden": "Hidden",
   "rotateCanvasByDragging": "Roter lerret ved å dra",
   "proportionalResizing": "Proporsjonal endring",
+  "keepAspectRatio": "Keep aspect ratio",
+  "scaleStrokeWidths": "Scale stroke widths",
   "currentView": "Gjeldende visning",
   "images": "Images",
   "exportAs": "Eksporter som",
