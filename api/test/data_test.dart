@@ -99,20 +99,14 @@ void main() {
       expect(legacyTool.scaleStrokeWidths, isTrue);
     });
 
-    test(
-      'Aspect ratio and stroke-width scaling are saved independently',
-      () {
-        final tool = SelectTool(
-          keepAspectRatio: true,
-          scaleStrokeWidths: true,
-        );
-        final restored = Tool.fromJson(tool.toJson()) as SelectTool;
+    test('Aspect ratio and stroke-width scaling are saved independently', () {
+      final tool = SelectTool(keepAspectRatio: true, scaleStrokeWidths: true);
+      final restored = Tool.fromJson(tool.toJson()) as SelectTool;
 
-        expect(restored.keepAspectRatio, isTrue);
-        expect(restored.scaleStrokeWidths, isTrue);
-        expect(restored.toJson()['proportionalResizing'], isTrue);
-      },
-    );
+      expect(restored.keepAspectRatio, isTrue);
+      expect(restored.scaleStrokeWidths, isTrue);
+      expect(restored.toJson()['proportionalResizing'], isTrue);
+    });
   });
 
   group('AssetFileType helpers', () {

@@ -175,10 +175,7 @@ void main() {
           ..select(const Rect.fromLTWH(0, 0, 100, 100))
           ..startTransformWithCorner(null, const Offset(50, 50))
           ..updateCurrentPosition(target);
-        expect(
-          manager.getTransform()!.position,
-          target - const Offset(50, 50),
-        );
+        expect(manager.getTransform()!.position, target - const Offset(50, 50));
         manager.updateModifiers(proportional: true, centered: false);
         expect(manager.getTransform()!.position, offsetCloseTo(expected));
         expect(
@@ -186,10 +183,7 @@ void main() {
           offsetCloseTo(expected),
         );
         manager.toggleMovementMode();
-        expect(
-          manager.getTransform()!.position,
-          target - const Offset(50, 50),
-        );
+        expect(manager.getTransform()!.position, target - const Offset(50, 50));
         expect(
           manager.createRenderer(showMovementGuide: true).movementGuide,
           isNull,
