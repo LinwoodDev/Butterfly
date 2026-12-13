@@ -85,6 +85,36 @@ void main() {
     });
   });
 
+  group('Select tool aspect ratio preference', () {
+    test('older Select tool JSON defaults Keep aspect ratio to off', () {
+      final tool = Tool.fromJson({'type': 'select'}) as SelectTool;
+
+      expect(tool.keepAspectRatio, isFalse);
+      expect(tool.scaleStrokeWidths, isFalse);
+
+      final legacyTool = Tool.fromJson({
+        'type': 'select',
+        'proportionalResizing': true,
+      }) as SelectTool;
+      expect(legacyTool.scaleStrokeWidths, isTrue);
+    });
+
+    test(
+      'Aspect ratio and stroke-width scaling are saved independently',
+      () {
+        final tool = SelectTool(
+          keepAspectRatio: true,
+          scaleStrokeWidths: true,
+        );
+        final restored = Tool.fromJson(tool.toJson()) as SelectTool;
+
+        expect(restored.keepAspectRatio, isTrue);
+        expect(restored.scaleStrokeWidths, isTrue);
+        expect(restored.toJson()['proportionalResizing'], isTrue);
+      },
+    );
+  });
+
   group('AssetFileType helpers', () {
     test('fromFileExtension recognizes WebP images', () {
       expect(

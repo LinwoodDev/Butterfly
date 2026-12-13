@@ -192,7 +192,7 @@ as String?,
 @JsonSerializable()
 
 class SelectTool extends Tool {
-   SelectTool({this.name = '', this.displayIcon = '', @IdJsonConverter() this.id, this.mode = SelectMode.rectangle, this.hitElementMode = HitElementMode.touchAnywhere, this.proportionalResizing = false,  String? $type}): $type = $type ?? 'select',super._();
+   SelectTool({this.name = '', this.displayIcon = '', @IdJsonConverter() this.id, this.mode = SelectMode.rectangle, this.hitElementMode = HitElementMode.touchAnywhere, this.keepAspectRatio = false, @JsonKey(name: 'proportionalResizing') this.scaleStrokeWidths = false,  String? $type}): $type = $type ?? 'select',super._();
   factory SelectTool.fromJson(Map<String, dynamic> json) => _$SelectToolFromJson(json);
 
 @override@JsonKey() final  String name;
@@ -200,7 +200,8 @@ class SelectTool extends Tool {
 @override@IdJsonConverter() final  String? id;
 @JsonKey() final  SelectMode mode;
 @JsonKey() final  HitElementMode hitElementMode;
-@JsonKey() final  bool proportionalResizing;
+@JsonKey() final  bool keepAspectRatio;
+@JsonKey(name: 'proportionalResizing') final  bool scaleStrokeWidths;
 
 @JsonKey(name: 'type')
 final String $type;
@@ -221,7 +222,7 @@ Map<String, dynamic> toJson() {
 
 @override
 String toString() {
-    return 'Tool.select(name: $name, displayIcon: $displayIcon, id: $id, mode: $mode, hitElementMode: $hitElementMode, proportionalResizing: $proportionalResizing)';
+    return 'Tool.select(name: $name, displayIcon: $displayIcon, id: $id, mode: $mode, hitElementMode: $hitElementMode, keepAspectRatio: $keepAspectRatio, scaleStrokeWidths: $scaleStrokeWidths)';
 }
 
 
@@ -232,7 +233,7 @@ abstract mixin class $SelectToolCopyWith<$Res> implements $ToolCopyWith<$Res> {
   factory $SelectToolCopyWith(SelectTool value, $Res Function(SelectTool) _then) = _$SelectToolCopyWithImpl;
 @override @useResult
 $Res call({
- String name, String displayIcon,@IdJsonConverter() String? id, SelectMode mode, HitElementMode hitElementMode, bool proportionalResizing
+ String name, String displayIcon,@IdJsonConverter() String? id, SelectMode mode, HitElementMode hitElementMode, bool keepAspectRatio,@JsonKey(name: 'proportionalResizing') bool scaleStrokeWidths
 });
 
 
@@ -249,14 +250,15 @@ class _$SelectToolCopyWithImpl<$Res>
 
 /// Create a copy of Tool
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? name = null,Object? displayIcon = null,Object? id = freezed,Object? mode = null,Object? hitElementMode = null,Object? proportionalResizing = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? name = null,Object? displayIcon = null,Object? id = freezed,Object? mode = null,Object? hitElementMode = null,Object? keepAspectRatio = null,Object? scaleStrokeWidths = null,}) {
   return _then(SelectTool(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,displayIcon: null == displayIcon ? _self.displayIcon : displayIcon // ignore: cast_nullable_to_non_nullable
 as String,id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String?,mode: null == mode ? _self.mode : mode // ignore: cast_nullable_to_non_nullable
 as SelectMode,hitElementMode: null == hitElementMode ? _self.hitElementMode : hitElementMode // ignore: cast_nullable_to_non_nullable
-as HitElementMode,proportionalResizing: null == proportionalResizing ? _self.proportionalResizing : proportionalResizing // ignore: cast_nullable_to_non_nullable
+as HitElementMode,keepAspectRatio: null == keepAspectRatio ? _self.keepAspectRatio : keepAspectRatio // ignore: cast_nullable_to_non_nullable
+as bool,scaleStrokeWidths: null == scaleStrokeWidths ? _self.scaleStrokeWidths : scaleStrokeWidths // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }

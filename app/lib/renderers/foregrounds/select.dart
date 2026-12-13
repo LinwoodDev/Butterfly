@@ -69,9 +69,10 @@ extension TransformResultGeometry on TransformResult {
 class RectSelectionForegroundManager {
   final bool enableRotation;
   Rect _selection = .zero;
-  SelectionScaleMode _scaleMode = .scale;
-  bool _proportionalModifier = false;
+  SelectionMovementMode _movementMode = .unconstrained;
+  bool _shiftModifier = false;
   bool _centeredModifier = false;
+  bool _keepAspectRatio = false;
   double _viewportRotation = 0;
   double rotation = 0;
 
@@ -124,11 +125,11 @@ class RectSelectionForegroundManager {
 
   void reset() {
     resetTransform();
-    _scaleMode = SelectionScaleMode.scale;
+    _movementMode = SelectionMovementMode.unconstrained;
   }
 
   void resetTransform() {
-    _proportionalModifier = false;
+    _shiftModifier = false;
     _centeredModifier = false;
     _corner = null;
     _startPosition = null;
@@ -180,20 +181,32 @@ class RectSelectionForegroundManager {
     );
   }
 
-  void toggleTransformMode() =>
-      _scaleMode = (SelectionScaleMode.scale == _scaleMode
-      ? SelectionScaleMode.scaleProp
-      : SelectionScaleMode.scale);
-
-  void updateModifiers({required bool proportional, required bool centered}) {
-    _proportionalModifier = proportional;
-    _centeredModifier = centered;
+  void toggleMovementMode() {
+    _movementMode = _movementMode == SelectionMovementMode.unconstrained
+        ? SelectionMovementMode.constrained
+        : SelectionMovementMode.unconstrained;
   }
 
-  SelectionScaleMode get _effectiveScaleMode =>
-      ((_scaleMode == .scaleProp) != _proportionalModifier)
-      ? SelectionScaleMode.scaleProp
-      : SelectionScaleMode.scale;
+  void setKeepAspectRatio(bool value) => _keepAspectRatio = value;
+
+  void updateModifiers({
+    required bool proportional,
+    required bool centered,
+    bool? keepAspectRatio,
+  }) {
+    // The proportional modifier is the Shift key; it remains a temporary
+    // aspect-ratio constraint when Keep aspect ratio is disabled.
+    _shiftModifier = proportional;
+    _centeredModifier = centered;
+    if (keepAspectRatio != null) _keepAspectRatio = keepAspectRatio;
+  }
+
+  SelectionMovementMode get _effectiveMovementMode =>
+      ((_movementMode == .constrained) != _shiftModifier)
+      ? SelectionMovementMode.constrained
+      : SelectionMovementMode.unconstrained;
+
+  bool get _shouldKeepAspectRatio => _keepAspectRatio || _shiftModifier;
 
   bool shouldTransform(Offset position, double scale, double sensitivity) {
     if (!isValid) return false;
@@ -301,7 +314,7 @@ class RectSelectionForegroundManager {
     }
     final isResizing = _corner != null && _corner != .center;
 
-    if (_effectiveScaleMode == .scaleProp && isResizing) {
+    if (_shouldKeepAspectRatio && isResizing) {
       final scale = (scaleX - 1).abs() > (scaleY - 1).abs() ? scaleX : scaleY;
 
       scaleX = scale;
@@ -318,7 +331,8 @@ class RectSelectionForegroundManager {
       };
     }
 
-    if (_corner == null && _effectiveScaleMode == .scaleProp) {
+    if (_corner == null &&
+        _effectiveMovementMode == SelectionMovementMode.constrained) {
       final direction = (moved.direction / (pi / 4)).round() * pi / 4;
       final axis = Offset(cos(direction), sin(direction));
       moved = axis * (moved.dx * axis.dx + moved.dy * axis.dy);
@@ -339,11 +353,6 @@ class RectSelectionForegroundManager {
     );
   }
 
-  void transform(SelectionScaleMode mode, SelectionTransformCorner corner) {
-    _scaleMode = mode;
-    _corner = corner;
-  }
-
   Rect getTransformedSelection() {
     final transform = getTransform();
     if (transform == null) return _selection;
@@ -358,14 +367,14 @@ class RectSelectionForegroundManager {
     return RectSelectionForegroundRenderer(
       rect.shift(rect.center.rotate(Offset.zero, rotation) - rect.center),
       rotation: rotation * 180 / pi,
-      transformMode: _effectiveScaleMode,
+      movementMode: _effectiveMovementMode,
       transformCorner: _corner,
       enableRotation: enableRotation,
       isTransforming: isTransforming,
       movementGuide:
           showMovementGuide &&
               isMoving &&
-              _effectiveScaleMode == .scaleProp &&
+              _effectiveMovementMode == SelectionMovementMode.constrained &&
               movement != Offset.zero
           ? movement
           : null,
@@ -374,7 +383,7 @@ class RectSelectionForegroundManager {
 }
 
 class RectSelectionForegroundRenderer extends Renderer<Rect> {
-  final SelectionScaleMode? transformMode;
+  final SelectionMovementMode? movementMode;
   final SelectionTransformCorner? transformCorner;
   final bool enableRotation, isTransforming;
   final Offset? movementGuide;
@@ -394,7 +403,7 @@ class RectSelectionForegroundRenderer extends Renderer<Rect> {
 
   RectSelectionForegroundRenderer(
     super.element, {
-    this.transformMode,
+    this.movementMode,
     this.transformCorner,
     this.enableRotation = true,
     this.isTransforming = false,
@@ -478,7 +487,7 @@ class RectSelectionForegroundRenderer extends Renderer<Rect> {
       ..strokeJoin = StrokeJoin.round
       ..isAntiAlias = true;
     canvas.drawRect(rect, paint);
-    if (transformMode == null) return;
+    if (movementMode == null) return;
     final realSize = visibleSize / transform.size;
     if (enableRotation) {
       canvas.drawLine(
@@ -490,7 +499,7 @@ class RectSelectionForegroundRenderer extends Renderer<Rect> {
         paint,
       );
     }
-    final color = transformMode == .scaleProp ? Colors.red : Colors.blue;
+    final color = movementMode == .constrained ? Colors.red : Colors.blue;
     final transformPaint = Paint()
       ..color = color
       ..style = PaintingStyle.stroke
@@ -529,7 +538,7 @@ class RectSelectionForegroundRenderer extends Renderer<Rect> {
           }
         });
 
-    final icon = transformMode == .scaleProp
+    final icon = movementMode == .constrained
         ? PhosphorIconsFill.lock
         : PhosphorIconsLight.lockOpen;
     final textPainter = TextPainter(
@@ -552,7 +561,7 @@ class RectSelectionForegroundRenderer extends Renderer<Rect> {
   }
 }
 
-enum SelectionScaleMode { scale, scaleProp }
+enum SelectionMovementMode { unconstrained, constrained }
 
 enum SelectionTransformCorner {
   // For rotating
