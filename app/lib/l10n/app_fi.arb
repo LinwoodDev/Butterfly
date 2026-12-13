@@ -1776,6 +1776,8 @@
   "hidden": "Hidden",
   "rotateCanvasByDragging": "Kierrä kangas vetämällä",
   "proportionalResizing": "Suhteellinen koon muuttaminen",
+  "keepAspectRatio": "Keep aspect ratio",
+  "scaleStrokeWidths": "Scale stroke widths",
   "currentView": "Nykyinen näkymä",
   "images": "Images",
   "exportAs": "Vie nimellä",
