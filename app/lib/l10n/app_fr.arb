@@ -1776,6 +1776,8 @@
   "hidden": "Hidden",
   "rotateCanvasByDragging": "Faire pivoter la toile en faisant glisser",
   "proportionalResizing": "Redimensionnement proportionnel",
+  "keepAspectRatio": "Keep aspect ratio",
+  "scaleStrokeWidths": "Scale stroke widths",
   "currentView": "Vue actuelle",
   "images": "Images",
   "exportAs": "Exporter en tant que",
