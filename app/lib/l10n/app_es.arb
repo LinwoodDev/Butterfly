@@ -1776,6 +1776,8 @@
   "hidden": "Hidden",
   "rotateCanvasByDragging": "Rota el lienzo arrastrando",
   "proportionalResizing": "Redimensionamiento proporcional",
+  "keepAspectRatio": "Keep aspect ratio",
+  "scaleStrokeWidths": "Scale stroke widths",
   "currentView": "Vista actual",
   "images": "Images",
   "exportAs": "Exportar como",
