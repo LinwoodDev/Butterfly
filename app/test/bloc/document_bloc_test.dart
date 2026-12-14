@@ -462,7 +462,7 @@ void main() {
     expect(await selectAtOverlap(), renderers.last.expandedRect);
   });
 
-  test('issue #1374: a moved element stays visible while the viewport cache rebuilds', () async {
+  test('issue #1374 and #1405: moving an element keeps both layers visible', () async {
     const size = Size(200, 200);
     final element = ShapeElement(
       id: 'moved',
@@ -485,6 +485,17 @@ void main() {
       handler: handler,
       allowBake: false,
     );
+    final stationary = element.copyWith(
+      id: 'stationary',
+      firstPosition: const Point(20, 100),
+      secondPosition: const Point(60, 140),
+    );
+    bloc.add(ElementsCreated([stationary]));
+    await _settleBlocEvents();
+    bloc
+      ..add(const LayerCreated(id: 'top'))
+      ..add(const CurrentLayerChanged('top'));
+    await _settleBlocEvents();
     bloc.add(ElementsCreated([element]));
     await _settleBlocEvents();
     await cubit.bake(
@@ -507,23 +518,6 @@ void main() {
 
     const start = Offset(40, 40);
     const destination = Offset(120, 40);
-    handler.transform(bloc, null, next: cubit.renderers, position: start);
-    await bloc.refresh();
-    await cubit.bakeLock.synchronized(() async {});
-    expect(cubit.state.cameraViewport.baked, isTrue);
-    expect(
-      cubit.state.cameraViewport.rendererStates[element.id],
-      RendererState.hidden,
-    );
-    handler.onScaleUpdate(
-      ScaleUpdateDetails(
-        localFocalPoint: transform.globalToLocal(destination),
-        pointerCount: 1,
-      ),
-      context,
-    );
-    await bloc.refreshForegrounds();
-
     Future<List<int>> pixelAt(Offset position) async {
       final state = bloc.state as DocumentLoadSuccess;
       final bytes = await _renderViewportPixels(
@@ -542,21 +536,43 @@ void main() {
 
     const red = [244, 67, 54, 255];
     const white = [255, 255, 255, 255];
+    const stationaryCenter = Offset(40, 120);
+    expect(await pixelAt(stationaryCenter), red);
+
+    Renderer<PadElement> moved() =>
+        cubit.renderers.singleWhere((e) => e.id == element.id);
+    handler.transform(bloc, null, next: [moved()], position: start);
+    await bloc.refresh();
+    await cubit.bakeLock.synchronized(() async {});
+    expect(cubit.state.cameraViewport.baked, isTrue);
+    expect(
+      cubit.state.cameraViewport.rendererStates[element.id],
+      RendererState.hidden,
+    );
+    handler.onScaleUpdate(
+      ScaleUpdateDetails(
+        localFocalPoint: transform.globalToLocal(destination),
+        pointerCount: 1,
+      ),
+      context,
+    );
+    await bloc.refreshForegrounds();
+
     expect(await pixelAt(destination), red);
+    expect(await pixelAt(stationaryCenter), red);
     await cubit.bakeLock.synchronized(() async {
       await handler.onScaleEnd(ScaleEndDetails(), context);
       await _settleBlocEvents();
-      expect(
-        (cubit.renderers.single.element as ShapeElement).firstPosition.x,
-        100,
-      );
+      expect((moved().element as ShapeElement).firstPosition.x, 100);
       expect(await pixelAt(destination), red);
+      expect(await pixelAt(stationaryCenter), red);
       expect(await pixelAt(start), white);
     });
     await cubit.bakeLock.synchronized(() async {});
     expect(cubit.state.cameraViewport.baked, isTrue);
     expect(toolCubit.state.foregrounds.whereType<ShapeRenderer>(), isEmpty);
     expect(await pixelAt(destination), red);
+    expect(await pixelAt(stationaryCenter), red);
   });
 
   test(

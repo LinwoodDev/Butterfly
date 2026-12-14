@@ -580,7 +580,8 @@ class RendererCubit(
             rendererStatesChanged ||
             !setEquals(cameraViewport.invisibleLayers, invisibleLayers));
     reset = reset || viewChanged;
-    resetAllLayers = resetAllLayers || viewChanged;
+    // Unbaking drops both surrounding layer images even when the view is unchanged.
+    resetAllLayers = resetAllLayers || viewChanged || !cameraViewport.baked;
     final cachedImage = cameraViewport.image;
     final cachedRect = cameraViewport.toRect();
     final cacheMatchesBakeTarget =
