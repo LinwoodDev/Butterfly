@@ -11,5 +11,6 @@
 * Fix missing notes and outdated thumbnails when returning to the home screen after saving
 * Fix reversed sorting by creation and modification date
 * Fix folders staying in alphabetical order when sorting names in descending order
+* Prevent names like `0.A` from overwriting another page when adding, renaming, or moving pages
 
 Read more here: https://linwood.dev/butterfly/2.6.5-rc.0

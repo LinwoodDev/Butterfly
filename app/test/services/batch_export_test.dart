@@ -17,7 +17,7 @@ class _Source extends ExportSource {
   @override
   String get currentPage => '0.Studies';
   @override
-  List<(String, String)> get pages => [
+  late final List<(String, String)> pages = [
     ('Studies', currentPage),
     ('Cover', '1.Cover'),
   ];
@@ -277,6 +277,22 @@ void main() {
       expect(img.decodePng(archive.files[1].content)!.width, 16);
     },
   );
+
+  test('preset page IDs take priority over matching display names', () {
+    final source = _Source();
+    source.pages.first = ('1.Cover', '0.1.Cover');
+    const preset = ExportPreset(
+      areas: [
+        AreaPreset(page: '1.Cover', name: 'Area'),
+        AreaPreset(page: '0.1.Cover', name: 'Area'),
+      ],
+    );
+
+    expect(source.fromPreset(preset).map((item) => item.page), [
+      '1.Cover',
+      '0.1.Cover',
+    ]);
+  });
 
   test(
     'old and new presets retain area selection, quality and rendering settings',

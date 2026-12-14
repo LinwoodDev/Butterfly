@@ -11,7 +11,9 @@ import 'package:butterfly/models/viewport.dart';
 import 'package:butterfly/src/generated/i18n/app_localizations.dart';
 import 'package:butterfly/views/navigator/pages.dart';
 import 'package:butterfly/widgets/document_page_preview.dart';
+import 'package:butterfly/widgets/editable_list_tile.dart';
 import 'package:butterfly_api/butterfly_api.dart';
+import 'package:flutter/gestures.dart' show kDoubleTapTimeout;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -157,9 +159,7 @@ void main() {
     });
   });
 
-  testWidgets('dragging pages updates document and visible order', (
-    tester,
-  ) async {
+  Future<DocumentBloc> pumpPages(WidgetTester tester) async {
     final fileSystem = MockButterflyFileSystem();
     final settingsCubit = fileSystem.settingsCubit as MockSettingsCubit;
     when(() => settingsCubit.state)
@@ -173,29 +173,13 @@ void main() {
     final windowCubit = WindowCubit(fullScreen: false);
 
     var data = NoteData(Archive());
-    late String firstPath;
-    late String thirdPath;
-    (data, firstPath) = data.setPage(
-      const DocumentPage(layers: [DocumentLayer(id: 'first-layer')]),
-      'First',
-    );
-    (data, _) = data.setPage(
-      const DocumentPage(layers: [DocumentLayer(id: 'second-layer')]),
-      'Second',
-    );
-    (data, _) = data.setPage(
-      const DocumentPage(layers: [DocumentLayer(id: 'third-layer')]),
-      'Third',
-    );
-    (data, _) = data.setPage(
-      const DocumentPage(layers: [DocumentLayer(id: 'fourth-layer')]),
-      'Fourth',
-    );
-    (data, thirdPath) = data.setPage(
-      const DocumentPage(layers: [DocumentLayer(id: 'fifth-layer')]),
-      'Fifth',
-    );
-    final page = data.getPage(thirdPath)!;
+    for (final name in ['First', 'Second', 'Third', 'Fourth', 'Fifth']) {
+      (data, _) = data.setPage(
+        DocumentPage(layers: [DocumentLayer(id: name)]),
+        name,
+      );
+    }
+    final activeId = data.getPages(true).last;
     final bloc = DocumentBloc(
       fileSystem,
       editorController,
@@ -203,8 +187,8 @@ void main() {
       data,
       const AssetLocation(path: 'pages-test.bfly'),
       null,
-      page,
-      thirdPath,
+      data.getPage(activeId),
+      activeId,
     );
     addTearDown(() async {
       await bloc.close();
@@ -230,6 +214,39 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    return bloc;
+  }
+
+  testWidgets('a folder matching the active page ID stays independent', (
+    tester,
+  ) async {
+    final bloc = await pumpPages(tester);
+    final state = bloc.state as DocumentLoadSuccess;
+    final folder = state.pageName;
+    bloc.add(PageRenamed(state.data.getPages(true).first, '$folder/Child'));
+    await tester.pumpAndSettle();
+
+    final tiles = tester.widgetList<EditableListTile>(
+      find.byType(EditableListTile),
+    );
+    expect(
+      tiles.singleWhere((tile) => tile.initialValue == folder).selected,
+      isFalse,
+    );
+    await tester.tap(find.text(folder));
+    await tester.pump(kDoubleTapTimeout);
+    await tester.pumpAndSettle();
+    expect(find.text('Child'), findsOneWidget);
+    expect(bloc.state.pageName, state.pageName);
+  });
+
+  testWidgets('dragging pages updates document and visible order', (
+    tester,
+  ) async {
+    final bloc = await pumpPages(tester);
+    final initial = bloc.state as DocumentLoadSuccess;
+    final firstPath = initial.data.getPages(true).first;
+    final activePath = initial.pageName;
 
     double verticalPosition(String path) =>
         tester.getTopLeft(find.byKey(ValueKey(path)).first).dy;
@@ -239,7 +256,7 @@ void main() {
     );
     final gesture = await tester.startGesture(tester.getCenter(firstHandle));
     await gesture.moveTo(
-      tester.getRect(find.byKey(ValueKey(thirdPath)).first).bottomCenter -
+      tester.getRect(find.byKey(ValueKey(activePath)).first).bottomCenter -
           const Offset(0, 1),
       timeStamp: const Duration(seconds: 1),
     );

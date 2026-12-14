@@ -361,7 +361,9 @@ class _PagesViewState extends State<PagesView> {
                                 onSelectionChanged: () {
                                   setState(() => _rangeError = null);
                                 },
-                                key: ValueKey(entity.path),
+                                key: entity.isFile
+                                    ? ValueKey(entity.path)
+                                    : ValueKey((folder: entity.path)),
                               );
                             },
                           ),
@@ -625,13 +627,15 @@ class _PageEntityListTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final editable = entity.isFile;
     final isSelectionMode = controller.selectionMode;
-    final isSelected = isSelectionMode
-        ? controller.selectedIds.contains(entity.path)
-        : selected;
+    final isSelected =
+        editable &&
+        (isSelectionMode
+            ? controller.selectedIds.contains(entity.path)
+            : selected);
     return ReorderableListItem(
       index: index,
       enabled: editable && !isSelectionMode,
-      key: ValueKey(entity.path),
+      key: key,
       child: EditableListTile(
         initialValue: entity.name,
         selected: isSelected,
