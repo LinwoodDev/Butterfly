@@ -293,12 +293,13 @@ jobs:
           flutter build windows --release --flavor ${{ env.BUILD_FLAVOR }}
           New-Item -ItemType Directory -Force build/windows/x64/runner | Out-Null
           Copy-Item -Recurse -Force build/windows/x64/${{ env.BUILD_FLAVOR }}/runner/Release build/windows/x64/runner/
-          dart run msix:create --build-windows=false
+          dart run msix:create --build-windows=false --store --publisher=CN=65D7F4F8-0161-49EC-99AF-FB7512A29831
       - name: Archive
         uses: actions/upload-artifact@v7
         with:
           name: msix-build
           path: app/build/windows/x64/runner/Release/butterfly.msix
+          if-no-files-found: error
   build-linux:
     strategy:
       fail-fast: false
@@ -835,6 +836,52 @@ jobs:
             checksums.txt
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  deploy-to-microsoft-store:
+    needs: [build-msix, deploy]
+    if: >-
+      github.event_name == 'push' &&
+      github.repository == 'LinwoodDev/Butterfly' &&
+      (github.ref == 'refs/tags/stable' || github.ref == 'refs/tags/nightly')
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: msix-build
+          path: store
+      - uses: microsoft/microsoft-store-apppublisher@v1.4
+      - name: Upload MSIX and submit for certification
+        shell: bash
+        env:
+          MSSTORE_TENANT_ID: ${{ secrets.MSSTORE_TENANT_ID }}
+          MSSTORE_SELLER_ID: ${{ secrets.MSSTORE_SELLER_ID }}
+          MSSTORE_CLIENT_ID: ${{ secrets.MSSTORE_CLIENT_ID }}
+          MSSTORE_CLIENT_SECRET: ${{ secrets.MSSTORE_CLIENT_SECRET }}
+          MSSTORE_PRODUCT_ID: ${{ secrets.MSSTORE_PRODUCT_ID }}
+          MSSTORE_NIGHTLY_PRODUCT_ID: ${{ secrets.MSSTORE_NIGHTLY_PRODUCT_ID }}
+        run: |
+          set -euo pipefail
+          case "$GITHUB_REF" in
+            refs/tags/stable)
+              product="$MSSTORE_PRODUCT_ID"
+              expected=9NB8293GBSNN
+              ;;
+            refs/tags/nightly)
+              product="$MSSTORE_NIGHTLY_PRODUCT_ID"
+              expected=9P9B321ZKS8H
+              ;;
+            *) exit 1 ;;
+          esac
+          if [[ "${product^^}" != "$expected" ]]; then
+            echo "::error::Missing or incorrect Microsoft Store product ID for $GITHUB_REF"
+            exit 1
+          fi
+          test -s store/butterfly.msix
+          msstore reconfigure --tenantId "${MSSTORE_TENANT_ID:?}" --sellerId "${MSSTORE_SELLER_ID:?}" \
+            --clientId "${MSSTORE_CLIENT_ID:?}" --clientSecret "${MSSTORE_CLIENT_SECRET:?}"
+          msstore publish ./app --appId "$product" --inputFile "$GITHUB_WORKSPACE/store/butterfly.msix"
   deploy-to-play-store:
     runs-on: ubuntu-26.04
     if: ${{ startsWith(github.ref, 'refs/tags/') }}
