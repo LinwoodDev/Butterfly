@@ -48,7 +48,7 @@ jobs:
           CARGO_HOME: ${{ github.workspace }}/.offline-build/android/cargo
         with:
           rust-src-dir: app
-      - uses: subosito/flutter-action@v2.23.0
+      - uses: subosito/flutter-action@v2.24.0
         with:
           flutter-version-file: app/pubspec.yaml
           cache: true
@@ -213,7 +213,7 @@ jobs:
           CARGO_HOME: ${{ github.workspace }}/.offline-build/windows/cargo
         with:
           rust-src-dir: app
-      - uses: subosito/flutter-action@v2.23.0
+      - uses: subosito/flutter-action@v2.24.0
         with:
           flutter-version-file: app/pubspec.yaml
           channel: "master"
@@ -278,7 +278,7 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@v2
         with:
           rust-src-dir: app
-      - uses: subosito/flutter-action@v2.23.0
+      - uses: subosito/flutter-action@v2.24.0
         with:
           flutter-version-file: app/pubspec.yaml
           cache: true
@@ -352,7 +352,7 @@ jobs:
           CARGO_HOME: ${{ github.workspace }}/.offline-build/linux/cargo
         with:
           rust-src-dir: app
-      - uses: subosito/flutter-action@v2.23.0
+      - uses: subosito/flutter-action@v2.24.0
         with:
           flutter-version-file: app/pubspec.yaml
           channel: "master"
@@ -482,7 +482,7 @@ jobs:
           CARGO_HOME: ${{ github.workspace }}/.offline-build/macos/cargo
         with:
           rust-src-dir: app
-      - uses: subosito/flutter-action@v2.23.0
+      - uses: subosito/flutter-action@v2.24.0
         with:
           flutter-version-file: app/pubspec.yaml
           cache: true
@@ -541,7 +541,7 @@ jobs:
           CARGO_HOME: ${{ github.workspace }}/.offline-build/ios/cargo
         with:
           rust-src-dir: app
-      - uses: subosito/flutter-action@v2.23.0
+      - uses: subosito/flutter-action@v2.24.0
         with:
           flutter-version-file: app/pubspec.yaml
           cache: true
@@ -915,7 +915,7 @@ jobs:
         with:
           java-version: "21"
           distribution: "temurin"
-      - uses: subosito/flutter-action@v2.23.0
+      - uses: subosito/flutter-action@v2.24.0
         with:
           flutter-version-file: app/pubspec.yaml
           cache: true
