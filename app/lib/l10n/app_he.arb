@@ -1512,6 +1512,9 @@
   "normalDescription": "מאזן בין איכות וביצועים. אופה תמונה המכסה פי 1.5 מהאזור הנראה, ומספק מעברים חלקים יותר בזמן גלילה.",
   "high": "גבוה",
   "highDescription": "Maximizes quality at the cost of performance. Bakes an image covering 2 times the visible area, ensuring seamless rendering even during rapid scrolling or zooming.",
+  "extendedSliderRange": "Extended range",
+  "imageCacheSize": "Image cache size",
+  "imageCacheSizeDescription": "Limits the memory used to cache images per document. A larger cache can make scrolling smoother. Automatic uses the device’s RAM to choose a limit.",
   "renderResolution": "רזולוציית רינדור",
   "translate": "תרגם",
   "@translate": {
