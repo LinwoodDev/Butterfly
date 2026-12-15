@@ -1512,6 +1512,9 @@
   "normalDescription": "Balanser kvalitet og ytelse. Baker et bilde over 1,5 ganger synlig område, gir jevnere overgang når man scroller.",
   "high": "Høy",
   "highDescription": "Maksimerer kvaliteten på ytelsen. Baker et bilde som dekker to ganger det synlige området, og sørger for sømløs gjengivelse selv under rask rulling eller zooming.",
+  "extendedSliderRange": "Extended range",
+  "imageCacheSize": "Image cache size",
+  "imageCacheSizeDescription": "Limits the memory used to cache images per document. A larger cache can make scrolling smoother. Automatic uses the device’s RAM to choose a limit.",
   "renderResolution": "Gjengi oppløsning",
   "translate": "Oversett",
   "@translate": {
