@@ -1512,6 +1512,9 @@
   "normalDescription": "Menyeimbangkan kualitas dan performa. Memanggang gambar yang mencakup 1,5 kali area yang terlihat, sehingga transisi saat menggulir menjadi lebih halus.",
   "high": "Tinggi",
   "highDescription": "Memaksimalkan kualitas dengan mengorbankan performa. Memanggang gambar yang mencakup 2 kali area yang terlihat, memastikan rendering mulus bahkan saat menggulir atau memperbesar dengan cepat.",
+  "extendedSliderRange": "Extended range",
+  "imageCacheSize": "Image cache size",
+  "imageCacheSizeDescription": "Limits the memory used to cache images per document. A larger cache can make scrolling smoother. Automatic uses the device’s RAM to choose a limit.",
   "renderResolution": "Resolusi render",
   "translate": "Terjemahkan",
   "@translate": {

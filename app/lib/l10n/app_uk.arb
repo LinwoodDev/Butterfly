@@ -1512,6 +1512,9 @@
   "normalDescription": "Активує якість та продуктивність. Створює зображення що охоплює відстань в 1,5 рази від видимої області, забезпечуючи більш плавні переходи при прокручуванні.",
   "high": "Високий",
   "highDescription": "Підвищує якість відповідно до продуктивності. Випускає область зображення, що розкриває 2 рази видимості, забезпечує безшовний рендеринг навіть під час швидкого прокручування чи масштабування.",
+  "extendedSliderRange": "Extended range",
+  "imageCacheSize": "Image cache size",
+  "imageCacheSizeDescription": "Limits the memory used to cache images per document. A larger cache can make scrolling smoother. Automatic uses the device’s RAM to choose a limit.",
   "renderResolution": "Роздільна здатність візуалізації",
   "translate": "Переклад",
   "@translate": {

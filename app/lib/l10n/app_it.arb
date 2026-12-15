@@ -1512,6 +1512,9 @@
   "normalDescription": "Bilancia qualità e prestazioni. Cuoce un'immagine che copre 1,5 volte l'area visibile, fornendo transizioni più fluide durante lo scorrimento.",
   "high": "Alto",
   "highDescription": "Massimizza la qualità al costo delle prestazioni. Cuoce un'immagine che copre 2 volte l'area visibile, garantendo un rendering senza interruzioni anche durante lo scorrimento rapido o lo zoom.",
+  "extendedSliderRange": "Extended range",
+  "imageCacheSize": "Image cache size",
+  "imageCacheSizeDescription": "Limits the memory used to cache images per document. A larger cache can make scrolling smoother. Automatic uses the device’s RAM to choose a limit.",
   "renderResolution": "Risoluzione del rendering",
   "translate": "Trasla",
   "@translate": {

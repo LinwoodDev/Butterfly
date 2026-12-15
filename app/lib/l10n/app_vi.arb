@@ -1512,6 +1512,9 @@
   "normalDescription": "Cân bằng chất lượng và hiệu năng. Nướng hình ảnh phủ 1.5 lần vùng hiển thị, mượt hơn khi cuộn.",
   "high": "Cao",
   "highDescription": "Tối đa hóa chất lượng với chi phí hiệu suất. Nướng một hình ảnh bao phủ gấp 2 lần vùng hiển thị, đảm bảo hiển thị liền mạch ngay cả khi cuộn hoặc thu phóng nhanh.",
+  "extendedSliderRange": "Extended range",
+  "imageCacheSize": "Image cache size",
+  "imageCacheSizeDescription": "Limits the memory used to cache images per document. A larger cache can make scrolling smoother. Automatic uses the device’s RAM to choose a limit.",
   "renderResolution": "Độ phân giải render",
   "translate": "Dịch",
   "@translate": {
