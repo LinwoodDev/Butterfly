@@ -8,10 +8,20 @@ After selecting an element, open its properties to edit values such as position 
 
 ## Konfigurace
 
-|  Majetek |     Výchozí    | L 343, 22.12.2009, s. 1). |
-| -------: | :------------: | :---------------------------------------------------------------------------------------- |
-|     Mode |    Obdélník    | Mode of selection. Valid are Rectangle and Lasso                          |
-| Hit mode | Touch anywhere | [Hit shapes mode](#hit-mode)                                                              |
+| Majetek                   |     Výchozí    | L 343, 22.12.2009, s. 1).                   |
+| ------------------------- | :------------: | ----------------------------------------------------------------------------------------------------------- |
+| Mode                      |    Obdélník    | Mode of selection. Valid are Rectangle and Lasso                                            |
+| Hit mode                  | Touch anywhere | [Hit shapes mode](#hit-mode)                                                                                |
+| Přiměřená změna velikosti |        —       | Expand this section to choose which parts of selected elements should scale proportionally. |
+
+The **Proportional resizing** section contains two independent options:
+
+| Možnost             | Výchozí | Popis                                                                                                                        |
+| ------------------- | :-----: | ---------------------------------------------------------------------------------------------------------------------------- |
+| Keep aspect ratio   | Vypnuto | Preserve the selected elements' proportions when resizing. Hold Shift to constrain when off. |
+| Scale stroke widths | Vypnuto | Scale the width of element strokes proportionally when resizing.                                             |
+
+The lock control in the selection outline constrains movement only. It does not affect aspect-ratio preservation.
 
 ### Hit mode {#hit-mode}
 

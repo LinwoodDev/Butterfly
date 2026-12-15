@@ -1,14 +1,14 @@
 ---
-title: Eye dropper tool
+title: Narzędzie Pipety
 ---
 
-:::note[⚡ Action tool]
+:::note[⚡ Narzędzie działania]
 
-This is a special action tool.
-It can't be selected permanently and will run the action immediately when you click on it.
+Jest to specjalne narzędzie.
+Nie można go wybrać na stałe i uruchomi się natychmiast, gdy na niego klikniesz.
 
 :::
 
-When clicking on this tool you can find the color of the part you clicked on. The color will be copied to the clipboard. You can also choose colors directly with the [color picker](../../colors/).
+Po zaznaczeniu tego narzędzia możesz wybrać kolor znajdujący się na płótnie. Kolor zostanie skopiowany do schowka. Możesz również wybrać kolory bezpośrednio za pomocą [selektora koloru](../../colors/).
 
-If used as a [temporary tool](../#temporary-tools), the color will be applied to the primary selected tool.
+Jeśli używany jest jako [narzędzie tymczasowe](../#temporary-tools), kolor zostanie zastosowany do pierwotnego narzędzia.

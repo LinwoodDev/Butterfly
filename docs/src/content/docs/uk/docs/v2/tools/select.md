@@ -8,10 +8,20 @@ After selecting an element, open its properties to edit values such as position 
 
 ## Конфігурація
 
-| Властивість |     Типово     | Опис                                                             |
-| ----------: | :------------: | :--------------------------------------------------------------- |
-|        Mode |   Прямокутник  | Mode of selection. Valid are Rectangle and Lasso |
-|    Hit mode | Touch anywhere | [Hit shapes mode](#hit-mode)                                     |
+| Властивість         |     Типово     | Опис                                                                                                        |
+| ------------------- | :------------: | ----------------------------------------------------------------------------------------------------------- |
+| Mode                |   Прямокутник  | Mode of selection. Valid are Rectangle and Lasso                                            |
+| Hit mode            | Touch anywhere | [Hit shapes mode](#hit-mode)                                                                                |
+| Пропорційний розмір |        —       | Expand this section to choose which parts of selected elements should scale proportionally. |
+
+The **Proportional resizing** section contains two independent options:
+
+| Опція               |  Типово  | Опис                                                                                                                         |
+| ------------------- | :------: | ---------------------------------------------------------------------------------------------------------------------------- |
+| Keep aspect ratio   | Вимкнено | Preserve the selected elements' proportions when resizing. Hold Shift to constrain when off. |
+| Scale stroke widths | Вимкнено | Scale the width of element strokes proportionally when resizing.                                             |
+
+The lock control in the selection outline constrains movement only. It does not affect aspect-ratio preservation.
 
 ### Hit mode {#hit-mode}
 
