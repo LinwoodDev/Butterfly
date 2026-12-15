@@ -937,6 +937,16 @@ abstract class Renderer<T> {
     ui.Size size,
   ) {}
 
+  FutureOr<void> prepareForExport(
+    EditorController editorController,
+    DocumentLoaded blocState,
+    CameraTransform renderTransform,
+    ui.Size size, {
+    required bool initialized,
+  }) => initialized
+      ? updateView(editorController, blocState, renderTransform, size)
+      : onVisible(editorController, blocState, renderTransform, size);
+
   FutureOr<void> updateView(
     EditorController editorController,
     DocumentLoaded blocState,

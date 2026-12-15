@@ -2,6 +2,8 @@
 * Add separate options to keep the aspect ratio and scale stroke widths when resizing with the Select tool ([#1404](https://github.com/LinwoodDev/Butterfly/pull/1404))
 * Polish the floating editor and keep toolbars in place when the navigator opens
 * Move Change document path from the title bar to the Butterfly menu
+* Adjust the image cache size automatically based on device RAM or choose a limit in Settings > Behaviors
+* Release cached images when Butterfly moves to the background
 * Fix other layers disappearing when moving a selection ([#1405](https://github.com/LinwoodDev/Butterfly/issues/1405))
 * Fix changing the data directory when the destination already contains files or the old folder cannot be removed
 * Fix freezes when editing shear or opening documents with invalid shear values ([#1400](https://github.com/LinwoodDev/Butterfly/issues/1400))

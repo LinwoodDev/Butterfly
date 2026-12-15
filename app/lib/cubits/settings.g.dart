@@ -380,6 +380,7 @@ _ButterflySettings _$ButterflySettingsFromJson(Map json) => _ButterflySettings(
         json['renderResolution'],
       ) ??
       RenderResolution.normal,
+  imageCacheSizeMiB: (json['imageCacheSizeMiB'] as num?)?.toInt(),
   moveOnGesture: json['moveOnGesture'] as bool? ?? true,
   rotateOnGesture: json['rotateOnGesture'] as bool? ?? true,
   swamps:
@@ -480,6 +481,7 @@ Map<String, dynamic> _$ButterflySettingsToJson(
   'optionsPanelPosition':
       _$OptionsPanelPositionEnumMap[instance.optionsPanelPosition]!,
   'renderResolution': _$RenderResolutionEnumMap[instance.renderResolution]!,
+  'imageCacheSizeMiB': instance.imageCacheSizeMiB,
   'moveOnGesture': instance.moveOnGesture,
   'rotateOnGesture': instance.rotateOnGesture,
   'swamps': instance.swamps,

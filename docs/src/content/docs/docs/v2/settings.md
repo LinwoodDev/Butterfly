@@ -20,6 +20,24 @@ The **Document states** page under Behaviors controls which editor state Butterf
 
 Other Behavior settings control canvas navigation, rendering, and how imported material is placed. For example, **Spread to pages** affects page based imports, while **Image scale** changes the size used for imported images.
 
+### Image cache size
+
+**Settings → Behaviors → Image cache size** limits how much memory Butterfly uses to cache images **per open document**. A larger cache can make scrolling through image-heavy notes smoother.
+
+By default, **Automatic** chooses a limit based on the RAM your device reports. This can be slightly less than the advertised capacity.
+
+| Typical device RAM | Reported RAM | Automatic limit per document |
+| --- | --- | ---: |
+| 4 GB or less | Below 5 GiB | 128 MiB |
+| 6 GB | 5 to under 7 GiB | 192 MiB |
+| 8 GB | 7 to under 10 GiB | 256 MiB |
+| 12 GB | 10 to under 14 GiB | 384 MiB |
+| 16 GB or more | 14 GiB or more | 512 MiB |
+
+If Butterfly can't detect the device's RAM, it uses 128 MiB.
+
+To set your own limit, drag the slider or enter an exact value in MiB. **Extended range** lets you drag to higher values without changing the current selection. Choose **Automatic** to restore the recommended limit, then select **Save**.
+
 ## Inputs and View {#inputs-and-view}
 
 **Inputs** has separate Mouse, Touch, Keyboard, and Stylus pages. Assign tool activators and document actions, adjust input sensitivity, and use the pointer test to inspect input events. See [Shortcuts](../shortcuts/) and [Stylus support](../stylus-support/) for detailed controls.

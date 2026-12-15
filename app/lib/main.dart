@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:args/args.dart';
+import 'package:butterfly/api/device_memory.dart';
 import 'package:butterfly/api/close.dart';
 import 'package:butterfly/api/file_system.dart';
 import 'package:butterfly/api/intent.dart';
@@ -40,7 +41,7 @@ import 'services/font.dart';
 Future<void> main([List<String> args = const []]) async {
   WidgetsFlutterBinding.ensureInitialized();
   initLogger();
-  await rotatePersistedLogs();
+  await Future.wait([rotatePersistedLogs(), DeviceMemory.initialize()]);
   talker.info('App started');
   usePathUrlStrategy();
 

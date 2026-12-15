@@ -40,6 +40,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:image/image.dart' as img;
 import 'package:lw_file_system/lw_file_system.dart';
 import 'package:lw_sysapi/lw_sysapi.dart';
 import 'package:material_leap/material_leap.dart';
@@ -2581,6 +2582,52 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets('cache budget changes apply to the open document', (
+    tester,
+  ) async {
+    var settings = const ButterflySettings(
+      defaultTemplate: 'default',
+      imageCacheSizeMiB: 768,
+    );
+    final changes = StreamController<ButterflySettings>.broadcast();
+    addTearDown(changes.close);
+    when(() => settingsCubit.state).thenAnswer((_) => settings);
+    when(() => settingsCubit.stream).thenAnswer((_) => changes.stream);
+    final editor = await openEditor(tester);
+    final assets = editor.activeDocumentState!.assetService;
+    expect(assets.maxImageCacheBytes, 768 << 20);
+    settings = settings.copyWith(imageCacheSizeMiB: 128);
+    changes.add(settings);
+    await tester.pumpAndSettle();
+    expect(assets.maxImageCacheBytes, 128 << 20);
+  });
+
+  testWidgets('Flutter pressure and hiding the editor trim document images', (
+    tester,
+  ) async {
+    final editor = await openEditor(tester);
+    final assets = editor.activeDocumentState!.assetService;
+    Future<void> cacheImage() async {
+      await tester.runAsync(() async {
+        final png = img.encodePng(img.Image(width: 4, height: 4));
+        final data = NoteData(Archive()).setAsset('photo.png', png);
+        (await assets.getImage('photo.png', data))!.dispose();
+      });
+      expect(assets.cachedImageBytes, 64);
+    }
+
+    await cacheImage();
+    tester.binding.handleMemoryPressure();
+    expect(assets.cachedImageBytes, 0);
+    await cacheImage();
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    expect(assets.cachedImageBytes, 0);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pumpAndSettle();
+  });
 
   testWidgets('backgrounding flushes a delayed autosave', (tester) async {
     when(() => settingsCubit.state).thenReturn(

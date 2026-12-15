@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import 'package:butterfly/api/device_memory.dart';
 import 'package:butterfly/api/file_system.dart';
 import 'package:butterfly/cubits/settings.dart';
 import 'package:butterfly/helpers/actual_size.dart';
@@ -12,6 +13,27 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  test(
+    'automatic image cache accounts for reserved RAM and caps at 512 MiB',
+    () {
+      for (final (ram, expected) in <(int?, int)>[
+        (null, 128),
+        (4096, 128),
+        (5600, 192),
+        (7600, 256),
+        (11600, 384),
+        (15100, 512),
+        (65536, 512),
+      ]) {
+        expect(
+          DeviceMemory.imageCacheMiBForRam(ram),
+          expected,
+          reason: 'RAM in MiB: $ram',
+        );
+      }
+    },
+  );
 
   group('input preset mappings', () {
     test(

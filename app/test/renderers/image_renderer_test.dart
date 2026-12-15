@@ -15,6 +15,7 @@ import 'package:butterfly_api/butterfly_api.dart';
 import 'package:flutter/painting.dart' show Axis;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:image/image.dart' as img;
 
 class MockEditorController extends Mock implements EditorController {}
 
@@ -90,6 +91,45 @@ ui.Color _pixel(Uint8List pixels, int x) {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  test(
+    'image previews follow zoom and restore full export resolution',
+    () async {
+      final assets = AssetService();
+      addTearDown(assets.dispose);
+      final state = MockDocumentLoaded();
+      final controller = MockEditorController();
+      final data = NoteData(
+        Archive(),
+      ).setAsset('photo.png', img.encodePng(img.Image(width: 128, height: 64)));
+      when(() => state.assetService).thenReturn(assets);
+      when(() => state.data).thenReturn(data);
+      final renderer = ImageRenderer(
+        ImageElement(source: 'photo.png', width: 128, height: 64),
+      );
+      addTearDown(renderer.dispose);
+      const small = CameraTransform(2, ui.Offset.zero, 0.1);
+      await renderer.onVisible(controller, state, small, ui.Size.zero);
+      expect(renderer.image!.width, 32);
+      await renderer.updateView(
+        controller,
+        state,
+        const CameraTransform(2, ui.Offset.zero, 0.25),
+        ui.Size.zero,
+      );
+      expect(renderer.image!.width, 64);
+      await renderer.prepareForExport(
+        controller,
+        state,
+        small,
+        ui.Size.zero,
+        initialized: true,
+      );
+      expect(renderer.image!.width, 128);
+      await renderer.updateView(controller, state, small, ui.Size.zero);
+      expect(renderer.image!.width, 32);
+    },
+  );
 
   test('background image finishing after disposal is released', () async {
     final image = await _createImage();

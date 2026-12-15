@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:ui';
 
+import 'package:butterfly/api/device_memory.dart';
 import 'package:butterfly/actions/shortcuts.dart';
 import 'package:butterfly/api/close.dart';
 import 'package:butterfly/api/file_system.dart';
@@ -542,7 +543,11 @@ class _ProjectPageState extends State<ProjectPage> with WidgetsBindingObserver {
             ),
           )
           .toList();
-      final assetService = AssetService();
+      final assetService = AssetService(
+        maxImageCacheBytes: DeviceMemory.imageCacheBytes(
+          settingsCubit.state.imageCacheSizeMiB,
+        ),
+      );
       final transformCubit = TransformCubit(pixelRatio);
       transformCubit.teleport(
         Offset(
@@ -727,6 +732,12 @@ class _ProjectPageState extends State<ProjectPage> with WidgetsBindingObserver {
     return MultiBlocProvider(
       providers: [
         BlocProvider.value(value: runtime.bloc),
+        BlocListener<SettingsCubit, ButterflySettings>(
+          listenWhen: (previous, current) =>
+              previous.imageCacheSizeMiB != current.imageCacheSizeMiB,
+          listener: (context, settings) => runtime.bloc.state.assetService
+              ?.setImageCacheSizeMiB(settings.imageCacheSizeMiB),
+        ),
         BlocProvider.value(value: runtime.transformCubit),
         if (runtime.editorSessionCubit != null)
           BlocProvider.value(value: runtime.editorSessionCubit!),

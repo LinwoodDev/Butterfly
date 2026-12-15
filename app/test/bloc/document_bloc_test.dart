@@ -855,6 +855,34 @@ void main() {
     },
   );
 
+  test(
+    'memory pressure drops the baked image and preserves live strokes',
+    () async {
+      final state = bloc.state as DocumentLoadSuccess;
+      final cubit = editorController.rendererCubit;
+      final stroke = _SolidRectRenderer(
+        ShapeElement(
+          firstPosition: const Point(20, 40),
+          secondPosition: const Point(80, 60),
+        ),
+        const Color(0xff00b8cc),
+        state.currentLayer,
+      );
+      cubit.setViewport(CameraViewport.unbaked(unbakedElements: [stroke]));
+      await cubit.bake(
+        editorController,
+        state,
+        viewportSize: const Size(100, 100),
+      );
+      final cache = cubit.state.cameraViewport.image!;
+      await cubit.trimMemory();
+      expect(cache.debugDisposed, isTrue);
+      expect(cubit.state.cameraViewport.visibleUnbakedElements, [stroke]);
+      await cubit.bake(editorController, state, reset: true);
+      expect(cubit.state.cameraViewport.image, isNotNull);
+    },
+  );
+
   test('zooming out exposes the full stroke before rebaking', () async {
     when(() => settingsCubit.state).thenReturn(
       const ButterflySettings(
@@ -3126,6 +3154,41 @@ void main() {
       expect(renderer.lastVisibleTransform?.position, const Offset(10, 20));
       expect(renderer.lastVisibleTransform?.size, 1);
       expect(renderer.lastVisibleTransform?.pixelRatio, 10);
+    },
+  );
+
+  test(
+    'renderImage restores renderers when export preparation fails',
+    () async {
+      final state = bloc.state as DocumentLoadSuccess;
+      final cubit = editorController.rendererCubit;
+      final element = ShapeElement(
+        firstPosition: const Point(10, 10),
+        secondPosition: const Point(20, 20),
+      );
+      final active = _VisibleTrackingRenderer(element);
+      final temporary = _VisibleTrackingRenderer(element);
+      final failing = _ThrowingVisibleRenderer(element);
+      cubit.initializedElements.add(active);
+
+      await expectLater(
+        cubit.renderImage(
+          editorController,
+          state.data,
+          state.page,
+          state.info,
+          const ImageExportOptions(width: 100, height: 100, quality: 2),
+          cameraViewport: CameraViewport.unbaked(
+            unbakedElements: [active, temporary, failing],
+          ),
+          docState: state,
+        ),
+        throwsStateError,
+      );
+
+      expect(failing.onVisibleCalls, 1);
+      expect(temporary.onHiddenCalls, 1);
+      expect(active.updateViewTransforms.map((t) => t.pixelRatio), [2, 1]);
     },
   );
 

@@ -790,6 +790,7 @@ sealed class ButterflySettings with _$ButterflySettings, LeapSettings {
     @Default(OptionsPanelPosition.top)
     OptionsPanelPosition optionsPanelPosition,
     @Default(RenderResolution.normal) RenderResolution renderResolution,
+    int? imageCacheSizeMiB,
     @Default(true) bool moveOnGesture,
     @Default(true) bool rotateOnGesture,
     @Default([]) List<String> swamps,
@@ -1077,6 +1078,7 @@ sealed class ButterflySettings with _$ButterflySettings, LeapSettings {
               OptionsPanelPosition.top,
             )
           : OptionsPanelPosition.top,
+      imageCacheSizeMiB: prefs.getInt('image_cache_size_mib'),
       renderResolution: prefs.containsKey('render_resolution')
           ? _enumByNameOr(
               RenderResolution.values,
@@ -1266,6 +1268,11 @@ sealed class ButterflySettings with _$ButterflySettings, LeapSettings {
     );
     await prefs.setBool('show_save_button', showSaveButton);
     await prefs.setString('options_panel_position', optionsPanelPosition.name);
+    if (imageCacheSizeMiB case final size?) {
+      await prefs.setInt('image_cache_size_mib', size);
+    } else {
+      await prefs.remove('image_cache_size_mib');
+    }
     await prefs.setString('render_resolution', renderResolution.name);
     await prefs.setBool('move_on_gesture', moveOnGesture);
     await prefs.setBool('rotate_on_gesture', rotateOnGesture);
@@ -2125,6 +2132,11 @@ class SettingsCubit(SharedPreferences prefs)
     SimpleToolbarVisibility visibility,
   ) {
     emit(state.copyWith(simpleToolbarVisibility: visibility));
+    return save();
+  }
+
+  Future<void> changeImageCacheSizeMiB(int? value) {
+    emit(state.copyWith(imageCacheSizeMiB: value));
     return save();
   }
 

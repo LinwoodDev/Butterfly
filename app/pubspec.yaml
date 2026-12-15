@@ -143,6 +143,7 @@ dependencies:
   html: ^0.15.7
   #flutter_native_splash: ^2.4.7
   material_ui: ^1.8.0
+  device_info_plus: ^13.3.0
 dev_dependencies:
   integration_test:
     sdk: flutter
