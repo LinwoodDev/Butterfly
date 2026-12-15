@@ -1512,6 +1512,9 @@
   "normalDescription": "Równowaga jakości i wydajności. Tworzy obraz pokrywający 1,5 razy większy od widocznego obszaru, zapewniając płynniejsze przejścia podczas przewijania.",
   "high": "Wysoka",
   "highDescription": "Maksymalizuje jakość kosztem wydajności. Powiększa obraz pokrywający 2-krotnie widoczny obszar, zapewniając płynne renderowanie nawet podczas szybkiego przewijania lub powiększania.",
+  "extendedSliderRange": "Extended range",
+  "imageCacheSize": "Image cache size",
+  "imageCacheSizeDescription": "Limits the memory used to cache images per document. A larger cache can make scrolling smoother. Automatic uses the device’s RAM to choose a limit.",
   "renderResolution": "Rozdzielczość renderowania",
   "translate": "Przetłumacz",
   "@translate": {
