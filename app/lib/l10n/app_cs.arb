@@ -1512,6 +1512,9 @@
   "normalDescription": "Vyvažuje kvalitu a výkon. Peče obraz pokrývající 1,5 násobek viditelného prostoru, poskytuje tak hladší přechody při posouvání.",
   "high": "Vysoká",
   "highDescription": "Maximalizuje kvalitu za cenu výkonu. Bakes obrázek pokrývající dvojnásobek viditelného prostoru, který zajišťuje plynulé vykreslování i při rychlém posouvání nebo přiblížení.",
+  "extendedSliderRange": "Extended range",
+  "imageCacheSize": "Image cache size",
+  "imageCacheSizeDescription": "Limits the memory used to cache images per document. A larger cache can make scrolling smoother. Automatic uses the device’s RAM to choose a limit.",
   "renderResolution": "Vykreslovat rozlišení",
   "translate": "Přeložit",
   "@translate": {
