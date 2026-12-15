@@ -1512,6 +1512,9 @@
   "normalDescription": "平衡品質和效能。烘焙相當於 1.5 倍可見區域的影像，提供更順暢的捲動過渡。",
   "high": "高",
   "highDescription": "Maximizes quality at the cost of performance. Bakes an image covering 2 times the visible area, ensuring seamless rendering even during rapid scrolling or zooming.",
+  "extendedSliderRange": "Extended range",
+  "imageCacheSize": "Image cache size",
+  "imageCacheSizeDescription": "Limits the memory used to cache images per document. A larger cache can make scrolling smoother. Automatic uses the device’s RAM to choose a limit.",
   "renderResolution": "渲染解析度",
   "translate": "翻譯",
   "@translate": {
