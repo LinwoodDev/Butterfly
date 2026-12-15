@@ -1,9 +1,10 @@
+import 'package:butterfly/widgets/error_trace.dart';
+import 'package:butterfly/dialogs/bug_report.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:butterfly/src/generated/i18n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 class ErrorPage extends StatelessWidget {
   final String message;
@@ -34,7 +35,7 @@ class ErrorPage extends StatelessWidget {
                         mainAxisAlignment: .center,
                         children: [
                           Flexible(
-                            child: Text(
+                            child: SelectableText(
                               message,
                               style: TextTheme.of(context).titleLarge,
                               textAlign: .center,
@@ -50,33 +51,13 @@ class ErrorPage extends StatelessWidget {
                         ],
                       ),
                     ),
-                    if (stackTrace != null)
-                      Padding(
-                        padding: const EdgeInsets.all(16.0),
-                        child: Row(
-                          mainAxisAlignment: .center,
-                          children: [
-                            Flexible(child: Text(stackTrace.toString())),
-                            IconButton(
-                              icon: const PhosphorIcon(PhosphorIconsLight.copy),
-                              tooltip: AppLocalizations.of(context).copy,
-                              onPressed: () {
-                                Clipboard.setData(
-                                  ClipboardData(text: stackTrace.toString()),
-                                );
-                              },
-                            ),
-                          ],
-                        ),
-                      ),
+                    if (stackTrace != null) ErrorTrace(stackTrace!),
                     Row(
                       mainAxisAlignment: .center,
                       children: [
-                        OutlinedButton(
-                          onPressed: () => launchUrl(
-                            Uri.https('go.linwood.dev', '/butterfly/report'),
-                          ),
-                          child: Text(AppLocalizations.of(context).report),
+                        ReportBugButton(
+                          message: message,
+                          stackTrace: stackTrace,
                         ),
                         const SizedBox(width: 8),
                         ElevatedButton(

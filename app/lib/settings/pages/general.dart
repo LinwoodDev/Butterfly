@@ -20,6 +20,24 @@ final _generalSettingsPage = SettingsLeapPage<ButterflySettings>(
         ),
       ],
     ),
+    'support': SettingsLeapSection(
+      settings: [
+        SettingsLeapActionSetting(
+          displayName: (context) => AppLocalizations.of(context).copySystemInfo,
+          icon: PhosphorIconsLight.copy,
+          onTap: (context) async {
+            final info = await SystemInformation.read();
+            if (!context.mounted) return;
+            saveToClipboard(context, info.text, width: null);
+          },
+        ),
+        SettingsLeapActionSetting(
+          displayName: (context) => AppLocalizations.of(context).reportBug,
+          icon: PhosphorIconsLight.bug,
+          onTap: showBugReportDialog,
+        ),
+      ],
+    ),
     'community': SettingsLeapSection(
       settings: [
         SettingsLeapActionSetting(
@@ -164,6 +182,10 @@ class _UpdateCheckSettingState extends State<_UpdateCheckSetting> {
               return ListTile(
                 title: Text(AppLocalizations.of(context).error),
                 subtitle: Text('${snapshot.error}'),
+                trailing: ReportBugButton(
+                  message: snapshot.error.toString(),
+                  stackTrace: snapshot.stackTrace,
+                ),
               );
             }
             if (snapshot.connectionState == .waiting) {
@@ -215,7 +237,10 @@ class _UpdateCheckSettingState extends State<_UpdateCheckSetting> {
                     ),
                   )
                 else if (isError)
-                  ListTile(title: Text(AppLocalizations.of(context).error))
+                  ListTile(
+                    title: Text(AppLocalizations.of(context).error),
+                    trailing: const ReportBugButton(),
+                  )
                 else if (isUpdateAvailable)
                   ListTile(
                     title: Text(AppLocalizations.of(context).updateAvailable),

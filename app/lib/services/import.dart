@@ -332,7 +332,20 @@ class ImportService(
   final bool useDefaultStorage = true,
   // The import finished without a document and needs no further error UI.
   final VoidCallback? onImportHandled,
+  final bool rethrowImportErrors = false,
 }) {
+  Future<void> _showImportError(Object error, StackTrace stackTrace) {
+    if (rethrowImportErrors) Error.throwWithStackTrace(error, stackTrace);
+    if (!context.mounted) return Future.value();
+    return showDialog<void>(
+      context: context,
+      builder: (context) => UnknownImportConfirmationDialog(
+        message: error.toString(),
+        stackTrace: stackTrace,
+      ),
+    );
+  }
+
   ImportResult? _handled() {
     onImportHandled?.call();
     return null;
@@ -621,12 +634,8 @@ class ImportService(
           ),
         ).then((value) => null),
       };
-    } catch (e) {
-      await showDialog(
-        context: context,
-        builder: (context) =>
-            UnknownImportConfirmationDialog(message: e.toString()),
-      );
+    } catch (e, stackTrace) {
+      await _showImportError(e, stackTrace);
     }
     return null;
   }
@@ -661,12 +670,8 @@ class ImportService(
         json.decode(utf8.decode(bytes)),
       );
       return await _importPage(page, document, position);
-    } catch (e) {
-      await showDialog(
-        context: context,
-        builder: (context) =>
-            UnknownImportConfirmationDialog(message: e.toString()),
-      );
+    } catch (e, stackTrace) {
+      await _showImportError(e, stackTrace);
     }
     return null;
   }
@@ -885,12 +890,8 @@ class ImportService(
         ],
         choosePosition: position == null,
       );
-    } catch (e) {
-      showDialog(
-        context: context,
-        builder: (context) =>
-            UnknownImportConfirmationDialog(message: e.toString()),
-      );
+    } catch (e, stackTrace) {
+      unawaited(_showImportError(e, stackTrace));
     }
     return null;
   }
@@ -904,12 +905,8 @@ class ImportService(
     try {
       final data = xoppMigrator(bytes);
       return await _importDocument(data, document: document);
-    } catch (e) {
-      showDialog(
-        context: context,
-        builder: (context) =>
-            UnknownImportConfirmationDialog(message: e.toString()),
-      );
+    } catch (e, stackTrace) {
+      unawaited(_showImportError(e, stackTrace));
     }
     return null;
   }
@@ -1125,15 +1122,9 @@ class ImportService(
         document: document,
         advanced: advanced,
       );
-    } catch (e) {
+    } catch (e, stackTrace) {
       hideLoading();
-      if (context.mounted) {
-        await showDialog<void>(
-          context: context,
-          builder: (context) =>
-              UnknownImportConfirmationDialog(message: e.toString()),
-        );
-      }
+      await _showImportError(e, stackTrace);
     } finally {
       hideLoading();
     }
@@ -1150,75 +1141,58 @@ class ImportService(
       final screen = MediaQuery.sizeOf(context);
       final firstPos = position ?? Offset.zero;
       final contentString = normalizeSvgBytes(bytes);
+      var info = await vg.loadPicture(SvgStringLoader(contentString), null);
       try {
-        var info = await vg.loadPicture(SvgStringLoader(contentString), null);
-        try {
-          final size = info.size;
-          var height = size.height, width = size.width;
-          if (!height.isFinite) height = 0;
-          if (!width.isFinite) width = 0;
-          final state = _getState();
-          String dataPath;
-          if (state != null) {
-            dataPath = Uri.dataFromBytes(
-              bytes,
-              mimeType: 'image/svg+xml',
-            ).toString();
-          } else {
-            dataPath = UriData.fromBytes(
-              bytes,
-              mimeType: 'image/svg+xml',
-            ).toString();
-          }
-          final settingsScale = getSettingsCubit().state.imageScale;
-          ElementConstraints? constraints;
-          if (position == null &&
-              editorController != null &&
-              settingsScale > 0) {
-            final scale = calculateImportAssetScale(
-              assetWidth: width,
-              assetHeight: height,
-              viewportWidth: screen.width,
-              viewportHeight: screen.height,
-              viewportScale:
-                  editorController!.rendererCubit.state.cameraViewport.scale,
-              maxViewportFraction: settingsScale,
-            );
-            constraints = ElementConstraints.scaled(
-              scaleX: scale,
-              scaleY: scale,
-            );
-          }
-          return ImportResult(
-            service: this,
-            document: document,
-            elements: [
-              SvgElement(
-                width: width,
-                height: height,
-                source: dataPath,
-                constraints: constraints,
-                position: firstPos.toPoint(),
-              ),
-            ],
-            choosePosition: position == null,
-          );
-        } finally {
-          info.picture.dispose();
+        final size = info.size;
+        var height = size.height, width = size.width;
+        if (!height.isFinite) height = 0;
+        if (!width.isFinite) width = 0;
+        final state = _getState();
+        String dataPath;
+        if (state != null) {
+          dataPath = Uri.dataFromBytes(
+            bytes,
+            mimeType: 'image/svg+xml',
+          ).toString();
+        } else {
+          dataPath = UriData.fromBytes(
+            bytes,
+            mimeType: 'image/svg+xml',
+          ).toString();
         }
-      } catch (e) {
-        showDialog<void>(
-          context: context,
-          builder: (context) =>
-              UnknownImportConfirmationDialog(message: e.toString()),
+        final settingsScale = getSettingsCubit().state.imageScale;
+        ElementConstraints? constraints;
+        if (position == null && editorController != null && settingsScale > 0) {
+          final scale = calculateImportAssetScale(
+            assetWidth: width,
+            assetHeight: height,
+            viewportWidth: screen.width,
+            viewportHeight: screen.height,
+            viewportScale:
+                editorController!.rendererCubit.state.cameraViewport.scale,
+            maxViewportFraction: settingsScale,
+          );
+          constraints = ElementConstraints.scaled(scaleX: scale, scaleY: scale);
+        }
+        return ImportResult(
+          service: this,
+          document: document,
+          elements: [
+            SvgElement(
+              width: width,
+              height: height,
+              source: dataPath,
+              constraints: constraints,
+              position: firstPos.toPoint(),
+            ),
+          ],
+          choosePosition: position == null,
         );
+      } finally {
+        info.picture.dispose();
       }
-    } catch (e) {
-      showDialog(
-        context: context,
-        builder: (context) =>
-            UnknownImportConfirmationDialog(message: e.toString()),
-      );
+    } catch (e, stackTrace) {
+      unawaited(_showImportError(e, stackTrace));
     }
     return null;
   }
@@ -1269,12 +1243,8 @@ class ImportService(
         ],
         choosePosition: position == null,
       );
-    } catch (e) {
-      showDialog(
-        context: context,
-        builder: (context) =>
-            UnknownImportConfirmationDialog(message: e.toString()),
-      );
+    } catch (e, stackTrace) {
+      unawaited(_showImportError(e, stackTrace));
     }
     return null;
   }
@@ -1417,11 +1387,13 @@ class ImportService(
             );
             y += height;
           }
-        } catch (e) {
+        } catch (e, stackTrace) {
           showDialog(
             context: context,
-            builder: (context) =>
-                UnknownImportConfirmationDialog(message: e.toString()),
+            builder: (context) => UnknownImportConfirmationDialog(
+              message: e.toString(),
+              stackTrace: stackTrace,
+            ),
           );
         }
       }
@@ -1442,15 +1414,11 @@ class ImportService(
             ),
         ],
       );
-    } catch (e) {
+    } catch (e, stackTrace) {
       dialog?.close();
       dialog = null;
       if (!context.mounted) return null;
-      await showDialog(
-        context: context,
-        builder: (context) =>
-            UnknownImportConfirmationDialog(message: e.toString()),
-      );
+      await _showImportError(e, stackTrace);
     } finally {
       dialog?.close();
       for (final image in images) {
@@ -1574,12 +1542,8 @@ class ImportService(
         }
       }
       return true;
-    } catch (e) {
-      showDialog(
-        context: context,
-        builder: (context) =>
-            UnknownImportConfirmationDialog(message: e.toString()),
-      );
+    } catch (e, stackTrace) {
+      unawaited(_showImportError(e, stackTrace));
       return false;
     }
   }

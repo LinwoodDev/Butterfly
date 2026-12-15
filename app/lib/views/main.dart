@@ -306,6 +306,7 @@ class _ProjectPageState extends State<ProjectPage> with WidgetsBindingObserver {
       final globalImportService = ImportService(
         context,
         onImportHandled: () => importHandled = true,
+        rethrowImportErrors: true,
         storage: remote,
         useDefaultStorage: false,
       );

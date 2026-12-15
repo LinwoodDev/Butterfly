@@ -1,3 +1,4 @@
+import 'package:butterfly/dialogs/bug_report.dart';
 import 'package:butterfly/api/open.dart';
 import 'package:butterfly/visualizer/connection.dart';
 import 'package:material_ui/material_ui.dart';
@@ -182,7 +183,13 @@ class _RemoteSyncViewState extends State<_RemoteSyncView> {
       stream: widget.sync.stateStream,
       builder: (context, snapshot) {
         if (snapshot.hasError) {
-          return Text(snapshot.error.toString());
+          return ListTile(
+            title: Text(snapshot.error.toString()),
+            trailing: ReportBugButton(
+              message: snapshot.error.toString(),
+              stackTrace: snapshot.stackTrace,
+            ),
+          );
         }
         if (snapshot.connectionState == .waiting) {
           return const Align(
@@ -416,6 +423,7 @@ class _RemoteSummaryCard extends StatelessWidget {
                 style: TextTheme.of(context).bodySmall
                     ?.copyWith(color: colorScheme.error),
               ),
+              ReportBugButton(message: state.lastError),
             ],
             const SizedBox(height: 8),
             Wrap(
