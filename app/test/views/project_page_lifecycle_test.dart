@@ -2679,6 +2679,53 @@ void main() {
     );
   });
 
+  testWidgets('closing a full screen note restores home and the next note', (
+    tester,
+  ) async {
+    await openEditor(tester);
+    final viewport = tester.element(find.byType(MainViewViewport));
+    FullScreenHandler(FullScreenTool()).onSelected(viewport);
+    await tester.pumpAndSettle();
+    expect(windowCubit.state.fullScreen, isTrue);
+    expect(find.byType(PadAppBar), findsNothing);
+
+    windowManagerCalls.clear();
+    router.pop();
+    await tester.pumpAndSettle();
+    expect(windowCubit.state.fullScreen, isFalse);
+    expect(
+      windowManagerCalls
+          .where((call) => call.method == 'setFullScreen')
+          .single
+          .arguments,
+      {'isFullScreen': false},
+    );
+
+    await tester.tap(find.byKey(const ValueKey('open-document')));
+    await pumpUntil(
+      tester,
+      () => find.byType(PadAppBar).evaluate().isNotEmpty,
+      'reopened note app bar',
+    );
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('closing a note preserves an already full screen window', (
+    tester,
+  ) async {
+    await windowCubit.changeFullScreen(true);
+    await openEditor(tester);
+    windowManagerCalls.clear();
+
+    router.pop();
+    await tester.pumpAndSettle();
+    expect(windowCubit.state.fullScreen, isTrue);
+    expect(
+      windowManagerCalls.where((call) => call.method == 'setFullScreen'),
+      isEmpty,
+    );
+  });
+
   testWidgets('normal embed can toggle native full screen', (tester) async {
     await tester.pumpWidget(buildApp());
 

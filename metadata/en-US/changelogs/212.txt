@@ -13,5 +13,6 @@
 * Fix folders staying in alphabetical order when sorting names in descending order
 * Keep local files until the upload succeeds when moving them to cloud storage
 * Prevent names like `0.A` from overwriting another page when adding, renaming, or moving pages
+* Fix full screen staying active on the home screen after closing a note
 
 Read more here: https://linwood.dev/butterfly/2.6.5-rc.0

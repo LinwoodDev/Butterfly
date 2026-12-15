@@ -136,6 +136,8 @@ class _ProjectPageState extends State<ProjectPage> with WidgetsBindingObserver {
   Future<bool>? _exitConfirmation;
   final SearchController _searchController = .new();
   late final CloseSubscription _closeSubscription;
+  late final WindowCubit _windowCubit;
+  late final bool _openedInFullScreen;
   final GlobalKey<MainViewViewportState> _viewportKey = GlobalKey();
   int _loadGeneration = 0;
   int _calibrationGeneration = 0;
@@ -143,6 +145,8 @@ class _ProjectPageState extends State<ProjectPage> with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
+    _windowCubit = context.read<WindowCubit>();
+    _openedInFullScreen = _windowCubit.state.fullScreen;
     WidgetsBinding.instance.addObserver(this);
     WidgetsBinding.instance.addPostFrameCallback((_) => _load());
     _closeSubscription = onPreventClose(context, _preventClose);
@@ -228,7 +232,6 @@ class _ProjectPageState extends State<ProjectPage> with WidgetsBindingObserver {
     final loadGeneration = ++_loadGeneration;
     bool isCurrentLoad() => mounted && loadGeneration == _loadGeneration;
     final settingsCubit = context.read<SettingsCubit>();
-    final windowCubit = context.read<WindowCubit>();
     final fileSystem = context.read<ButterflyFileSystem>();
     final absolute = widget.absolute || (widget.location?.absolute ?? false);
     var location = widget.location?.copyWith(absolute: absolute);
@@ -433,7 +436,7 @@ class _ProjectPageState extends State<ProjectPage> with WidgetsBindingObserver {
         final bloc = DocumentBloc.error(
           fileSystem,
           editorController,
-          windowCubit,
+          _windowCubit,
           AppLocalizations.of(context).errorWhileImportingContent,
         );
         setState(() {
@@ -602,7 +605,7 @@ class _ProjectPageState extends State<ProjectPage> with WidgetsBindingObserver {
       final bloc = DocumentBloc(
         fileSystem,
         editorController,
-        windowCubit,
+        _windowCubit,
         document,
         location,
         assetService,
@@ -657,7 +660,7 @@ class _ProjectPageState extends State<ProjectPage> with WidgetsBindingObserver {
       final bloc = DocumentBloc.error(
         fileSystem,
         editorController,
-        windowCubit,
+        _windowCubit,
         e.toString(),
         stackTrace,
       );
@@ -701,6 +704,11 @@ class _ProjectPageState extends State<ProjectPage> with WidgetsBindingObserver {
       ProjectPage._exitChecks.remove(exitKey);
     }
     _closeSubscription.dispose();
+    if (!_openedInFullScreen &&
+        !_windowCubit.isClosed &&
+        _windowCubit.state.fullScreen) {
+      unawaited(_windowCubit.changeFullScreen(false));
+    }
     unawaited(_disposeDocumentState());
     _searchController.dispose();
     super.dispose();
