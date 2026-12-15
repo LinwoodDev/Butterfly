@@ -1512,6 +1512,9 @@
   "normalDescription": "Tasapainojen laatu ja suorituskyky. Bakes kuvan, joka kattaa 1,5 kertaa näkyvän alueen, tarjoaa sujuvampia siirtymiä vierittäessä.",
   "high": "Korkea",
   "highDescription": "Maksimoi laatua suorituskyvyn kustannuksella. Bakes kuvan, joka kattaa 2 kertaa näkyvän alueen, varmistaen saumattoman renderöinnin myös nopean vierityksen tai zoomauksen.",
+  "extendedSliderRange": "Extended range",
+  "imageCacheSize": "Image cache size",
+  "imageCacheSizeDescription": "Limits the memory used to cache images per document. A larger cache can make scrolling smoother. Automatic uses the device’s RAM to choose a limit.",
   "renderResolution": "Renderöi resoluutio",
   "translate": "Käännä",
   "@translate": {
