@@ -1512,6 +1512,9 @@
   "normalDescription": "สร้างสมดุลระหว่างคุณภาพและประสิทธิภาพ โดยแปลงเป็นภาพครอบคลุมพื้นที่ที่มองเห็นได้ 1.5 เท่า ช่วยให้การเลื่อนมีความเรียบเนียนมากขึ้น",
   "high": "สูง",
   "highDescription": "Maximizes quality at the cost of performance. Bakes an image covering 2 times the visible area, ensuring seamless rendering even during rapid scrolling or zooming.",
+  "extendedSliderRange": "Extended range",
+  "imageCacheSize": "Image cache size",
+  "imageCacheSizeDescription": "Limits the memory used to cache images per document. A larger cache can make scrolling smoother. Automatic uses the device’s RAM to choose a limit.",
   "renderResolution": "ความละเอียดการเรนเดอร์",
   "translate": "แปล",
   "@translate": {
