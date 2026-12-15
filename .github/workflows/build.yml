@@ -852,9 +852,17 @@ jobs:
           name: msix-build
           path: store
       - uses: microsoft/microsoft-store-apppublisher@v1.4
-      - name: Upload MSIX and submit for certification
+      - uses: subosito/flutter-action@v2.24.0
+        with:
+          flutter-version-file: app/pubspec.yaml
+          cache: true
+      - name: Install release tooling
+        run: dart pub get -C tools
+      - name: Upload MSIX, update release notes and submit for certification
         shell: bash
         env:
+          VERSION: ${{ needs.deploy.outputs.version }}
+          BUILD_NUMBER: ${{ needs.deploy.outputs.build_number }}
           MSSTORE_TENANT_ID: ${{ secrets.MSSTORE_TENANT_ID }}
           MSSTORE_SELLER_ID: ${{ secrets.MSSTORE_SELLER_ID }}
           MSSTORE_CLIENT_ID: ${{ secrets.MSSTORE_CLIENT_ID }}
@@ -881,7 +889,7 @@ jobs:
           test -s store/butterfly.msix
           msstore reconfigure --tenantId "${MSSTORE_TENANT_ID:?}" --sellerId "${MSSTORE_SELLER_ID:?}" \
             --clientId "${MSSTORE_CLIENT_ID:?}" --clientSecret "${MSSTORE_CLIENT_SECRET:?}"
-          msstore publish ./app --appId "$product" --inputFile "$GITHUB_WORKSPACE/store/butterfly.msix"
+          dart run tools/publish_msstore.dart "$product" "$GITHUB_REF_NAME" "$VERSION" "$BUILD_NUMBER"
   deploy-to-play-store:
     runs-on: ubuntu-26.04
     if: ${{ startsWith(github.ref, 'refs/tags/') }}
