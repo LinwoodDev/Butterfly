@@ -1512,6 +1512,9 @@
   "normalDescription": "Balanciert Qualität und Performance. Bietet ein Bild, das das 1,5 Mal so viel wie der sichtbare Bereich abdeckt, und sorgt beim Scrollen für glattere Übergänge.",
   "high": "Hoch",
   "highDescription": "Maximiert die Qualität auf Kosten der Leistung. Fügt ein Bild ein, das das 2fache des sichtbaren Bereichs abdeckt, wodurch auch beim schnellen Scrollen oder Zoomen eine nahtlose Darstellung gewährleistet wird.",
+  "extendedSliderRange": "Extended range",
+  "imageCacheSize": "Image cache size",
+  "imageCacheSizeDescription": "Limits the memory used to cache images per document. A larger cache can make scrolling smoother. Automatic uses the device’s RAM to choose a limit.",
   "renderResolution": "Render-Auflösung",
   "translate": "Übersetzen",
   "@translate": {
