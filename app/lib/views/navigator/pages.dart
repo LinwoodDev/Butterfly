@@ -75,7 +75,9 @@ String resolvePageRename(String location, String name) {
 }
 
 class PagesView extends StatefulWidget {
-  const PagesView({super.key});
+  final VoidCallback? onNavigate;
+
+  const PagesView({super.key, this.onNavigate});
 
   @override
   State<PagesView> createState() => _PagesViewState();
@@ -361,6 +363,7 @@ class _PagesViewState extends State<PagesView> {
                                 onSelectionChanged: () {
                                   setState(() => _rangeError = null);
                                 },
+                                onNavigate: widget.onNavigate,
                                 key: entity.isFile
                                     ? ValueKey(entity.path)
                                     : ValueKey((folder: entity.path)),
@@ -610,6 +613,7 @@ class _PageEntityListTile extends StatelessWidget {
     required this.data,
     required this.index,
     required this.onSelectionChanged,
+    this.onNavigate,
     super.key,
   });
 
@@ -622,6 +626,7 @@ class _PageEntityListTile extends StatelessWidget {
   final TextEditingController locationController;
   final MultiSelectController<String> controller;
   final VoidCallback onSelectionChanged;
+  final VoidCallback? onNavigate;
 
   @override
   Widget build(BuildContext context) {
@@ -682,6 +687,7 @@ class _PageEntityListTile extends StatelessWidget {
           }
           if (editable) {
             context.read<DocumentBloc>().add(PageChanged(entity.path));
+            onNavigate?.call();
           } else {
             locationController.text = entity.path;
           }
