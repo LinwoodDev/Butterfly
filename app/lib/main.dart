@@ -135,41 +135,6 @@ class ButterflyApp extends StatelessWidget {
     this.debugShowCheckedModeBanner = true,
   });
 
-  List<RouteBase> _buildSettingsRoutes(
-    SettingsLeapTree<ButterflySettings> tree,
-  ) {
-    Iterable<RouteBase> buildEntries(
-      Map<String, SettingsLeapPage<ButterflySettings>> entries, [
-      String? parentPath,
-      String? parentId,
-    ]) sync* {
-      for (final entry in entries.entries) {
-        final id = entry.key;
-        final path = parentPath == null ? id : '$parentPath/$id';
-        final fullId = parentId == null ? id : '$parentId.$id';
-        final page = entry.value;
-        yield GoRoute(
-          path: 'settings/$path',
-          builder: (context, state) => SettingsDetailsPage(
-            id: fullId,
-            focusedId: state.extra is String ? state.extra as String : null,
-          ),
-        );
-        yield* buildEntries(page.children, path, fullId);
-        if (id == 'connections') {
-          yield GoRoute(
-            path: 'settings/$path/:id',
-            name: 'connection',
-            builder: (context, state) =>
-                ConnectionSettingsPage(remote: state.pathParameters['id']!),
-          );
-        }
-      }
-    }
-
-    return buildEntries(tree.pages).toList();
-  }
-
   late final GoRouter _router = .new(
     initialLocation: initialLocation,
     initialExtra: initialExtra,
@@ -189,7 +154,20 @@ class ButterflyApp extends StatelessWidget {
             path: 'settings',
             builder: (context, state) => const SettingsPage(),
           ),
-          ..._buildSettingsRoutes(settingsTree),
+          for (final id in settingsTree.pageIds)
+            GoRoute(
+              path: 'settings/${settingsLeapPagePath(id)}',
+              builder: (context, state) => SettingsDetailsPage(
+                id: id,
+                focusedId: state.extra is String ? state.extra as String : null,
+              ),
+            ),
+          GoRoute(
+            path: 'settings/connections/:id',
+            name: 'connection',
+            builder: (context, state) =>
+                ConnectionSettingsPage(remote: state.pathParameters['id']!),
+          ),
           GoRoute(
             name: 'new',
             path: 'new',

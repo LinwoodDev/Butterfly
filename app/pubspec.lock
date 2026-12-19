@@ -1316,8 +1316,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/settings_leap"
-      ref: c0489a6663a083ac2a7fe27b2973705ea2cc930b
-      resolved-ref: c0489a6663a083ac2a7fe27b2973705ea2cc930b
+      ref: e1fb7dfc273b989e545b8690eca8faa71fc93f86
+      resolved-ref: e1fb7dfc273b989e545b8690eca8faa71fc93f86
       url: "https://github.com/LinwoodDev/dart_pkgs.git"
     source: git
     version: "0.1.0"

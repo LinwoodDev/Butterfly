@@ -3,7 +3,6 @@ part of '../home.dart';
 final _generalSettingsPage = SettingsLeapPage<ButterflySettings>(
   displayName: (context) => AppLocalizations.of(context).general,
   icon: PhosphorIconsLight.gear,
-  appBarBuilder: _butterflyAppBar,
   sections: {
     'update': SettingsLeapSection(
       displayName: (context) => AppLocalizations.of(context).update,
