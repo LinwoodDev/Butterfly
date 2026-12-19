@@ -16,7 +16,9 @@ int _documentLayerIndexFromViewIndex(int index, int layerCount) =>
     layerCount - index - 1;
 
 class LayersView extends StatefulWidget {
-  const LayersView({super.key});
+  final VoidCallback? onNavigate;
+
+  const LayersView({super.key, this.onNavigate});
 
   @override
   State<LayersView> createState() => _LayersViewState();
@@ -171,6 +173,7 @@ class _LayersViewState extends State<LayersView> {
                           context.read<DocumentBloc>().add(
                             CurrentLayerChanged(id),
                           );
+                          widget.onNavigate?.call();
                         }
                       },
                       onLongPress: () {
