@@ -353,7 +353,7 @@ class ButterflyApp extends StatelessWidget {
           ...GlobalMaterialLocalizations.delegates,
         ],
         builder: (context, child) {
-          if (!state.nativeTitleBar) {
+          if (!kIsWeb && isWindow && !state.nativeTitleBar) {
             child = virtualWindowFrameBuilder(context, child);
           }
           return RepositoryProvider(
