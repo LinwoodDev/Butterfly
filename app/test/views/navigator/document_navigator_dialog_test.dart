@@ -183,23 +183,26 @@ void main() {
             LeapLocalizations.delegate,
           ],
           supportedLocales: AppLocalizations.supportedLocales,
+          initialRoute: asDialog ? '/' : '/panel',
+          routes: {
+            '/panel': (_) => const Scaffold(
+              body: SizedBox(
+                width: 500,
+                child: DocumentNavigator(asDialog: false),
+              ),
+            ),
+          },
           home: Scaffold(
-            body: asDialog
-                ? Builder(
-                    builder: (context) => ElevatedButton(
-                      onPressed: () => showDialog<void>(
-                        context: context,
-                        builder: (_) => wrapProviders(
-                          const DocumentNavigator(asDialog: true),
-                        ),
-                      ),
-                      child: const Text('Open navigator'),
-                    ),
-                  )
-                : const SizedBox(
-                    width: 500,
-                    child: DocumentNavigator(asDialog: false),
-                  ),
+            body: Builder(
+              builder: (context) => ElevatedButton(
+                onPressed: () => showDialog<void>(
+                  context: context,
+                  builder: (_) =>
+                      wrapProviders(const DocumentNavigator(asDialog: true)),
+                ),
+                child: const Text('Open navigator'),
+              ),
+            ),
           ),
         ),
       ),
