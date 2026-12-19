@@ -48,10 +48,8 @@ Future<String> _runStore(List<String> args) async {
   final result = await Process.run('msstore', args, stdoutEncoding: utf8);
   if (result.exitCode != 0) {
     stderr.write(result.stderr);
-    // Never log the full command, which may contain the entire submission.
-    throw StateError(
-      'Microsoft Store command failed (exit ${result.exitCode})',
-    );
+    final command = args.take(args.first == 'publish' ? 1 : 2).join(' ');
+    throw StateError('msstore $command failed (exit ${result.exitCode})');
   }
   return result.stdout as String;
 }
@@ -90,21 +88,56 @@ Future<void> publish({
     root.uri.resolve('metadata/en-US/changelogs/$build.txt'),
   );
   final notes = releaseNotes(version, nightly, await source.readAsString());
-  // The initial upload creates a fresh draft from the last published listing.
+  // The CLI deletes a pending submission when publishing a new package.
+  final app =
+      jsonDecode(await runStore(['apps', 'get', product]))
+          as Map<String, dynamic>;
+  if ((app['PackageIdentityName'] ?? app['packageIdentityName']) != name) {
+    throw StateError('Store product does not match $name');
+  }
+  if ((app['PendingApplicationSubmission'] ??
+          app['pendingApplicationSubmission']) !=
+      null) {
+    throw StateError(
+      'Review the pending submission in Partner Center before retrying',
+    );
+  }
+
   await runStore([
     'publish',
-    './app',
+    package.absolute.path,
     '--appId',
     product,
-    '--inputFile',
-    package.absolute.path,
     '--noCommit',
   ]);
   final draft =
       jsonDecode(await runStore(['submission', 'get', product]))
           as Map<String, dynamic>;
+  // 'submission get' falls back to the published version if no draft is visible.
+  final published =
+      app['LastPublishedApplicationSubmission'] ??
+      app['lastPublishedApplicationSubmission'];
+  final draftId = draft['Id'] ?? draft['id'];
+  if (draftId == null || draftId == (published?['Id'] ?? published?['id'])) {
+    throw StateError('The Store did not return a new submission draft');
+  }
   updateListings(draft, notes);
-  await runStore(['submission', 'update', product, jsonEncode(draft)]);
+
+  // Localized listings can exceed the Windows command line length limit.
+  final temp = await Directory.systemTemp.createTemp('butterfly-store-');
+  try {
+    final payload = File.fromUri(temp.uri.resolve('submission.json'));
+    await payload.writeAsString(jsonEncode(draft));
+    await runStore([
+      'submission',
+      'update',
+      product,
+      '--payload',
+      payload.path,
+    ]);
+  } finally {
+    await temp.delete(recursive: true);
+  }
   await runStore(['submission', 'publish', product]);
 }
 

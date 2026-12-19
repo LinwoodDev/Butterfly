@@ -804,7 +804,6 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Release
         uses: softprops/action-gh-release@v3
-        continue-on-error: true
         if: startsWith(github.ref, 'refs/tags/v')
         with:
           files: |
@@ -852,6 +851,8 @@ jobs:
           name: msix-build
           path: store
       - uses: microsoft/microsoft-store-apppublisher@v1.4
+        with:
+          version: v0.4.5
       - uses: subosito/flutter-action@v2.24.0
         with:
           flutter-version-file: app/pubspec.yaml
@@ -950,26 +951,19 @@ jobs:
         run: bundle exec fastlane beta
         working-directory: app/android
   publish-winget:
+    # The versioned installers are uploaded by the release run, not the tag push.
     needs: [deploy]
-    if: ${{ github.ref == 'refs/tags/stable' || github.ref == 'refs/tags/nightly' }}
+    if: >-
+      github.event_name == 'release' &&
+      github.repository == 'LinwoodDev/Butterfly' &&
+      github.ref == format('refs/tags/v{0}', needs.deploy.outputs.version)
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: vedantmgoyal2009/winget-releaser@v2
         with:
-          token: ${{ secrets.CI_PAT }}
-      - if: ${{ github.ref == 'refs/tags/stable' }}
-        uses: vedantmgoyal2009/winget-releaser@v2
-        with:
-          identifier: LinwoodCloud.Butterfly
+          identifier: ${{ env.BUILD_FLAVOR == 'production' && 'LinwoodCloud.Butterfly' || 'LinwoodCloud.Butterfly.Nightly' }}
           version: ${{ needs.deploy.outputs.version }}
-          release-tag: v${{ needs.deploy.outputs.version }}
-          token: ${{ secrets.CI_PAT }}
-      - if: ${{ github.ref == 'refs/tags/nightly' }}
-        uses: vedantmgoyal2009/winget-releaser@v2
-        with:
-          identifier: LinwoodCloud.Butterfly.Nightly
-          version: ${{ needs.deploy.outputs.version }}
-          release-tag: v${{ needs.deploy.outputs.version }}
+          release-tag: ${{ github.ref_name }}
           token: ${{ secrets.CI_PAT }}
   update-flathub-beta:
     name: Update Flathub beta
