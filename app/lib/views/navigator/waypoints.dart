@@ -12,7 +12,9 @@ import '../../widgets/editable_list_tile.dart';
 import '../../widgets/reorderable_list_item.dart';
 
 class WaypointsView extends StatefulWidget {
-  const WaypointsView({super.key});
+  final VoidCallback? onNavigate;
+
+  const WaypointsView({super.key, this.onNavigate});
 
   @override
   State<WaypointsView> createState() => _WaypointsViewState();
@@ -87,6 +89,7 @@ class _WaypointsViewState extends State<WaypointsView> {
                                           .read<TransformCubit>()
                                           .teleportToWaypoint(origin);
                                       context.read<DocumentBloc>().bake();
+                                      widget.onNavigate?.call();
                                     },
                                     trailing: button,
                                   );
@@ -228,6 +231,7 @@ class _WaypointsViewState extends State<WaypointsView> {
                                             .read<TransformCubit>()
                                             .teleportToWaypoint(waypoint);
                                         context.read<DocumentBloc>().bake();
+                                        widget.onNavigate?.call();
                                       },
                                       onSaved: (value) =>
                                           context.read<DocumentBloc>().add(
