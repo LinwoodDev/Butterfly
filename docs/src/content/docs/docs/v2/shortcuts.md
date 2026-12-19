@@ -132,9 +132,14 @@ The canvas rotation and zoom step can be changed in `Settings` → `Behaviours`.
 
 ## Keyboard {#keyboard}
 
-Keyboard actions are divided into the categories hold shortcuts
-for **tool activators**, general and project
-for **document actions**.
+Under **Settings → Inputs → Keyboard**, use **Hold shortcuts** for tool activators,
+**General** and **Project** for document actions, and **Label** for
+[label formatting](#editing-a-label).
+
+Select an action and press the new key combination. If another action already
+uses it, change that binding first. Use the reset button to restore a default.
+If a new default conflicts with a saved custom shortcut after an update, the
+custom shortcut keeps working. Keyboard settings show both conflicting actions.
 
 ### Hold shortcuts
 
@@ -145,7 +150,7 @@ to **tool activators**.*
 
 * `Ctrl` + `N`: New file
 * `Ctrl` + `Shift` + `N`: New file from template
-* `Ctrl` + `E`: Export file
+* `Ctrl` + `Shift` + `S`: Export file
 * `Ctrl` + `Shift` + `E`: Export file (text based)
 * `Ctrl` + `Alt` + `Shift` + `E`: Export file as image
 * `Ctrl` + `Shift` + `P`: Export file as PDF
@@ -159,7 +164,7 @@ to **tool activators**.*
 * `Ctrl` + `K`: Open search
 * `Ctrl` + `Z`: Undo
 * `Ctrl` + `Y`: Redo
-* `Ctrl` + `B`: Open background dialog
+* `Ctrl` + `Shift` + `B`: Open background dialog
 * `Ctrl` + `S`: Save
 * `Alt` + `S`: Change path
 * `Ctrl` + `+`: Zoom in
@@ -177,6 +182,26 @@ to **tool activators**.*
 * `Ctrl` + `A`: Select all
 * `Ctrl` + `V`: Pastes the clipboard
 * `Ctrl` + (`1` - `0`): Switch to tool
+
+### Editing a label
+
+These shortcuts work while editing a label. On macOS and iOS, you can also
+use `Command` in place of `Ctrl` for the default label shortcuts.
+
+| Shortcut | Rich text | Markdown |
+| --- | --- | --- |
+| `Ctrl` + `B` | Bold | Bold |
+| `Ctrl` + `I` | Italic | Italic |
+| `Ctrl` + `U` | Underline | — |
+| `Ctrl` + `Shift` + `X` | Strikethrough | Strikethrough |
+| `Ctrl` + Backtick | — | Inline code |
+| `Ctrl` + `L` | Align left | — |
+| `Ctrl` + `E` | Center | — |
+| `Ctrl` + `R` | Align right | — |
+| `Ctrl` + `J` | Justify | — |
+
+Select text to format it, or use a shortcut before typing. In Markdown, the
+shortcut wraps the selection in markers or places the cursor between them.
 
 ## Stylus
 

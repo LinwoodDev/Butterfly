@@ -1,5 +1,26 @@
 part of 'handler.dart';
 
+class _LabelAction extends Action<LabelIntent> {
+  final LabelHandler handler;
+
+  _LabelAction(this.handler);
+
+  @override
+  bool isEnabled(LabelIntent intent) =>
+      handler.isEditingText &&
+      switch (handler._context) {
+        TextContext() => intent.command != LabelCommand.code,
+        MarkdownContext() => switch (intent.command) {
+          .bold || .italic || .strikethrough || .code => true,
+          _ => false,
+        },
+        null => false,
+      };
+
+  @override
+  void invoke(LabelIntent intent) => handler._format(intent.command);
+}
+
 class LabelHandler extends Handler<LabelTool>
     with HandlerWithCursor, TextInputClient {
   LabelContext? _context;
@@ -874,11 +895,42 @@ class LabelHandler extends Handler<LabelTool>
     return RegExp(r'\w').hasMatch(char);
   }
 
+  void _format(LabelCommand command) {
+    final context = _context;
+    final bloc = _bloc;
+    final state = bloc?.state;
+    if (bloc == null || state is! DocumentLoaded) return;
+    final document = state.data;
+    final next = switch (context) {
+      TextContext e => switch (command) {
+        .bold => e.toggleFormat(document, .bold),
+        .italic => e.toggleFormat(document, .italic),
+        .underline => e.toggleFormat(document, .underline),
+        .strikethrough => e.toggleFormat(document, .strikethrough),
+        .left => e.alignParagraph(document, .left),
+        .center => e.alignParagraph(document, .center),
+        .right => e.alignParagraph(document, .right),
+        .justify => e.alignParagraph(document, .justify),
+        .code => null,
+      },
+      MarkdownContext e => switch (command) {
+        .bold => e.wrapSelection('**'),
+        .italic => e.wrapSelection('*'),
+        .strikethrough => e.wrapSelection('~~'),
+        .code => e.wrapSelection('`'),
+        _ => null,
+      },
+      _ => null,
+    };
+    if (next != null) _change(bloc, next);
+  }
+
   @override
   Map<Type, Action<Intent>> getActions(BuildContext context) {
     final bloc = context.read<DocumentBloc>();
     return {
       ...super.getActions(context),
+      LabelIntent: _LabelAction(this),
       DeleteCharacterIntent: CallbackAction<DeleteCharacterIntent>(
         onInvoke: (intent) {
           final element = _context?.element;

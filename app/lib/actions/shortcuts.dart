@@ -1,3 +1,4 @@
+import 'package:butterfly/actions/label.dart';
 import 'package:butterfly/actions/next_page.dart';
 import 'package:butterfly/actions/previous_page.dart';
 import 'package:keybinder/keybinder.dart';
@@ -37,6 +38,7 @@ export 'package:butterfly/actions/export.dart';
 export 'package:butterfly/actions/full_screen.dart';
 export 'package:butterfly/actions/hide_ui.dart';
 export 'package:butterfly/actions/image_export.dart';
+export 'package:butterfly/actions/label.dart';
 export 'package:butterfly/actions/new.dart';
 export 'package:butterfly/actions/next.dart';
 export 'package:butterfly/actions/next_page.dart';
@@ -56,6 +58,7 @@ export 'package:butterfly/actions/undo.dart';
 export 'package:butterfly/actions/zoom.dart';
 export 'package:butterfly/widgets/search.dart';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:butterfly/src/generated/i18n/app_localizations.dart';
 
@@ -69,6 +72,19 @@ extension ShortcutDefinitionLocalization on ShortcutDefinition {
     }
     final loc = AppLocalizations.of(context);
 
+    if (intent case LabelIntent(:final command)) {
+      return switch (command) {
+        .bold => loc.bold,
+        .italic => loc.italic,
+        .underline => loc.underline,
+        .strikethrough => loc.strikethrough,
+        .code => loc.code,
+        .left => loc.left,
+        .center => loc.center,
+        .right => loc.right,
+        .justify => loc.justify,
+      };
+    }
     return switch (this) {
       newShortcut => loc.newNote,
       newFromTemplateShortcut => loc.newFromTemplateShortcut,
@@ -107,8 +123,13 @@ extension ShortcutDefinitionLocalization on ShortcutDefinition {
   }
 }
 
-final keybinder = Keybinder(
-  store: SharedPreferencesKeybinderStore(),
+final Keybinder keybinder = Keybinder(
+  store: SharedPreferencesKeybinderStore(
+    isDefault: (id) => sameShortcut(
+      keybinder.getActivator(id),
+      keybinder.getDefinition(id)!.defaultActivator,
+    ),
+  ),
   definitions: [
     undoShortcut,
     redoShortcut,
@@ -143,5 +164,68 @@ final keybinder = Keybinder(
     pasteShortcut,
     contextMenuShortcut,
     ...changeToolShortcuts,
+    ...labelShortcuts,
   ],
 );
+
+bool isTextEditingShortcut(Intent intent) =>
+    intent is UndoIntent || intent is RedoIntent || intent is LabelIntent;
+
+Map<ShortcutActivator, Intent> getEditorShortcuts() {
+  final shortcuts = keybinder.getShortcuts([
+    for (final definition in keybinder.definitions)
+      if (!hasShortcutOverride(definition)) definition.id,
+  ]);
+  if (defaultTargetPlatform == TargetPlatform.macOS ||
+      defaultTargetPlatform == TargetPlatform.iOS) {
+    for (final shortcut in labelShortcuts) {
+      final binding = keybinder.getActivator(shortcut.id);
+      if (binding is! SingleActivator ||
+          !sameShortcut(binding, shortcut.defaultActivator)) {
+        continue;
+      }
+      final alias = SingleActivator(
+        binding.trigger,
+        meta: true,
+        shift: binding.shift,
+        includeRepeats: false,
+      );
+      if (shortcutConflict(shortcut, alias) == null) {
+        shortcuts[alias] = shortcut.intent;
+      }
+    }
+  }
+  return shortcuts;
+}
+
+// SingleActivator uses identity equality, including after loading preferences.
+bool sameShortcut(ShortcutActivator a, ShortcutActivator b) =>
+    a == b ||
+    (a is SingleActivator &&
+        b is SingleActivator &&
+        a.trigger == b.trigger &&
+        a.control == b.control &&
+        a.meta == b.meta &&
+        a.shift == b.shift &&
+        a.alt == b.alt);
+
+ShortcutDefinition? shortcutConflict(
+  ShortcutDefinition shortcut,
+  ShortcutActivator binding,
+) {
+  for (final other in keybinder.definitions) {
+    if (other.id != shortcut.id &&
+        sameShortcut(keybinder.getActivator(other.id), binding)) {
+      return other;
+    }
+  }
+  return null;
+}
+
+// A saved custom binding can predate a new default. Keep the custom action
+// active until the user resolves the conflict in keyboard settings.
+bool hasShortcutOverride(ShortcutDefinition shortcut) {
+  final binding = keybinder.getActivator(shortcut.id);
+  return sameShortcut(binding, shortcut.defaultActivator) &&
+      shortcutConflict(shortcut, binding) != null;
+}

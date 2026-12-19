@@ -524,6 +524,14 @@ final _keyboardSettingsPage = SettingsLeapPage<ButterflySettings>(
             ...changeToolShortcuts,
           ]),
     ),
+    'label': SettingsLeapSection(
+      wrapBuilder: false,
+      builder: (context, state, child) => _buildKeyboardShortcutSection(
+        context,
+        AppLocalizations.of(context).label,
+        labelShortcuts,
+      ),
+    ),
   },
 );
 
@@ -1025,6 +1033,20 @@ Widget _buildKeyboardShortcutSection(
   String title,
   List<ShortcutDefinition> shortcuts,
 ) {
+  Text conflictMessage(ShortcutDefinition conflict) => Text(
+    '${AppLocalizations.of(context).conflict} — ${conflict.getLocalizedName(context)}',
+  );
+
+  void assign(ShortcutDefinition shortcut, ShortcutActivator binding) {
+    final conflict = shortcutConflict(shortcut, binding);
+    if (conflict != null) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: conflictMessage(conflict)));
+      return;
+    }
+    keybinder.updateBinding(shortcut.id, binding);
+  }
+
   return ListenableBuilder(
     listenable: keybinder,
     builder: (context, _) => Card(
@@ -1046,26 +1068,25 @@ Widget _buildKeyboardShortcutSection(
                 final itemWidth = width / columns;
 
                 return Wrap(
-                  children: shortcuts
-                      .map(
-                        (shortcut) => SizedBox(
-                          width: itemWidth,
-                          child: KeyRecorderListTile(
-                            title: Text(shortcut.getLocalizedName(context)),
-                            currentActivator: keybinder.getActivator(
-                              shortcut.id,
-                            ),
-                            onNewKey: (newKey) =>
-                                keybinder.updateBinding(shortcut.id, newKey),
-                            onReset:
-                                keybinder.getActivator(shortcut.id) !=
-                                    shortcut.defaultActivator
-                                ? () => keybinder.resetBinding(shortcut.id)
-                                : null,
-                          ),
-                        ),
-                      )
-                      .toList(),
+                  children: shortcuts.map((shortcut) {
+                    final binding = keybinder.getActivator(shortcut.id);
+                    final conflict = shortcutConflict(shortcut, binding);
+                    return SizedBox(
+                      width: itemWidth,
+                      child: KeyRecorderListTile(
+                        title: Text(shortcut.getLocalizedName(context)),
+                        subtitle: conflict == null
+                            ? null
+                            : conflictMessage(conflict),
+                        currentActivator: binding,
+                        onNewKey: (newKey) => assign(shortcut, newKey),
+                        onReset:
+                            sameShortcut(binding, shortcut.defaultActivator)
+                            ? null
+                            : () => assign(shortcut, shortcut.defaultActivator),
+                      ),
+                    );
+                  }).toList(),
                 );
               },
             ),

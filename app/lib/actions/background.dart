@@ -12,7 +12,11 @@ class BackgroundIntent extends Intent {
 const backgroundShortcut = ShortcutDefinition(
   id: 'background',
   intent: BackgroundIntent(),
-  defaultActivator: SingleActivator(LogicalKeyboardKey.keyB, control: true),
+  defaultActivator: SingleActivator(
+    LogicalKeyboardKey.keyB,
+    control: true,
+    shift: true,
+  ),
 );
 
 class BackgroundAction extends Action<BackgroundIntent> {

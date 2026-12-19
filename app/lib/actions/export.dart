@@ -14,7 +14,11 @@ class ExportIntent extends Intent {
 const exportShortcut = ShortcutDefinition(
   id: 'export',
   intent: ExportIntent(),
-  defaultActivator: SingleActivator(LogicalKeyboardKey.keyE, control: true),
+  defaultActivator: SingleActivator(
+    LogicalKeyboardKey.keyS,
+    control: true,
+    shift: true,
+  ),
 );
 
 const exportTextShortcut = ShortcutDefinition(

@@ -214,7 +214,102 @@ sealed class LabelContext with _$LabelContext {
   }
 }
 
+enum LabelFormat { bold, italic, underline, strikethrough }
+
+extension MarkdownFormatting on MarkdownContext {
+  MarkdownContext wrapSelection(String marker) {
+    final current = element;
+    if (current == null) return this;
+    final selected = selection.textInside(current.text);
+    return copyWith(
+      element: current.copyWith(
+        text: current.text.replaceRange(
+          selection.start,
+          selection.end,
+          '$marker$selected$marker',
+        ),
+      ),
+      selection: selection.isCollapsed
+          ? TextSelection.collapsed(offset: selection.start + marker.length)
+          : selection.copyWith(
+              baseOffset: selection.start,
+              extentOffset: selection.end + marker.length * 2,
+            ),
+    );
+  }
+}
+
 extension TextContextHelper on TextContext {
+  TextContext alignParagraph(
+    NoteData document,
+    txt.HorizontalAlignment alignment,
+  ) {
+    final updated = getDefinedProperty(document).copyWith(alignment: alignment);
+    return copyWith(
+      forcedProperty: updated,
+      element: element?.copyWith.area.paragraph(property: updated),
+    );
+  }
+
+  TextContext toggleFormat(NoteData document, LabelFormat format) {
+    final paragraph = getDefinedProperty(document);
+    final property = isParagraph()
+        ? paragraph.span
+        : getDefinedForcedSpanProperty(document);
+    return updateSpan(
+      document,
+      (span) => switch (format) {
+        .bold => span.copyWith(
+          fontWeight: property.getFontWeight(paragraph) == kFontWeightNormal
+              ? kFontWeightBold
+              : kFontWeightNormal,
+        ),
+        .italic => span.copyWith(italic: !property.getItalic(paragraph)),
+        .underline => span.copyWith(
+          underline: !property.getUnderline(paragraph),
+        ),
+        .strikethrough => span.copyWith(
+          lineThrough: !property.getLineThrough(paragraph),
+        ),
+      },
+    );
+  }
+
+  TextContext updateSpan(
+    NoteData document,
+    DefinedSpanProperty Function(DefinedSpanProperty) update, {
+    bool? paragraphMode,
+  }) {
+    final current = element;
+    if (paragraphMode ?? isParagraph()) {
+      final paragraph = getDefinedProperty(document);
+      final updated = paragraph.copyWith(span: update(paragraph.span));
+      return copyWith(
+        forcedProperty: current == null ? updated : forcedProperty,
+        element: current?.copyWith.area.paragraph(property: updated),
+        forcedSpanProperty: null,
+      );
+    }
+    final styleSheet = getStyleSheet(document);
+    return copyWith(
+      element: selection.isCollapsed
+          ? current
+          : current?.copyWith.area(
+              paragraph: current.area.paragraph.mapSpans(
+                (span) => span.copyWith(
+                  property: update(
+                    styleSheet.resolveSpanProperty(span.property) ??
+                        const DefinedSpanProperty(),
+                  ),
+                ),
+                selection.start,
+                selection.end - selection.start,
+              ),
+            ),
+      forcedSpanProperty: update(getDefinedForcedSpanProperty(document)),
+    );
+  }
+
   TextArea? get area => element?.area;
   TextParagraph? get paragraph => area?.paragraph;
 
