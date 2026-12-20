@@ -45,7 +45,9 @@ void main() {
     // arrange
     final context = _Context();
     final controller = _Controller();
-    final butterflySettings = ButterflySettings().copyWith(flags: ['multiFormatClipboard']);
+    final butterflySettings = ButterflySettings().copyWith(
+      flags: ['multiFormatClipboard'],
+    );
     final renderer = _RendererCubit();
     final bloc = _Bloc();
     final state = _State();

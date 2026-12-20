@@ -353,7 +353,7 @@ class ImportService(
   }
 
   static final clipboardTypes = List<String>.unmodifiable(
-    AssetFileType.values.expand((type) => type.getMimeTypes()).toSet()
+    AssetFileType.values.expand((type) => type.getMimeTypes()).toSet(),
   );
 
   DocumentLoadSuccess? _getState() => bloc?.state is DocumentLoadSuccess

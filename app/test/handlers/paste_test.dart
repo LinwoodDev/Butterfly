@@ -55,7 +55,9 @@ void main() {
     final stateData = DocumentDefaults.createDocument();
     final statePage = DocumentDefaults.createPage();
     final stateInfo = DocumentDefaults.createInfo();
-    final butterflySettings = ButterflySettings().copyWith(flags: ['multiFormatClipboard']);
+    final butterflySettings = ButterflySettings().copyWith(
+      flags: ['multiFormatClipboard'],
+    );
 
     when(() => controller.transformCubit).thenReturn(camera);
     when(() => bloc.editorController).thenReturn(controller);
