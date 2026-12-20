@@ -80,7 +80,7 @@ dependencies:
   lw_sysapi:
     git:
       url: https://github.com/LinwoodDev/dart_pkgs.git
-      ref: 2d7125970fbb336802f47feac32fc6b16cfdb8bd
+      ref: af90359eee2684612bea4332b8f908964de46d56
       path: packages/lw_sysapi
   networker:
     git:

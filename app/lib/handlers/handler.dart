@@ -56,6 +56,7 @@ import '../selections/selection.dart';
 import '../services/asset.dart';
 import '../services/batch_export.dart';
 import '../services/import.dart';
+import '../services/logger.dart';
 import '../theme.dart';
 import '../views/toolbar/color.dart';
 import '../views/toolbar/components.dart';

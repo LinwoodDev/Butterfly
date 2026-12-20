@@ -725,31 +725,36 @@ class SelectHandler extends Handler<SelectTool> {
     Rect selectionRect,
     DocumentBloc bloc,
     DocumentLoadSuccess state,
-  ) {
-    final area = Area(
-      position: selectionRect.topLeft.toPoint(),
-      width: selectionRect.width,
-      height: selectionRect.height,
-    );
-
-    final source = DocumentExportSource(
-      bloc,
-      state,
-      ImageExportOptions(
+  ) async {
+    try {
+      final area = Area(
+        position: selectionRect.topLeft.toPoint(),
         width: selectionRect.width,
         height: selectionRect.height,
-        x: selectionRect.left,
-        y: selectionRect.top,
-        renderBackground: true,
-      ),
-    );
+      );
 
-    final items = source.fromPreset(
-      ExportPreset(
-        areas: [AreaPreset(area: area, name: area.name)],
-      ),
-    );
-    return source.renderPng(items.first, preview: true);
+      final source = DocumentExportSource(
+        bloc,
+        state,
+        ImageExportOptions(
+          width: selectionRect.width,
+          height: selectionRect.height,
+          x: selectionRect.left,
+          y: selectionRect.top,
+          renderBackground: true,
+        ),
+      );
+
+      final items = source.fromPreset(
+        ExportPreset(
+          areas: [AreaPreset(area: area, name: area.name)],
+        ),
+      );
+      return await source.renderPng(items.first, preview: true);
+    } catch (error, stack) {
+      talker.error('Failed to render clipboard image', error, stack);
+      return null;
+    }
   }
 
   void selectAll(
