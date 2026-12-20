@@ -676,6 +676,56 @@ class SelectHandler extends Handler<SelectTool> {
         ),
       ],
     );
+
+    final pageData = utf8.encode(json.encode(page.toDataJson(state.data)));
+    final clipboardFormats = [(data: pageData, type: AssetFileType.page)];
+    final multiFormatExperiment = state.settingsCubit.state.hasFlag(
+      'multiFormatClipboard',
+    );
+    if (multiFormatExperiment &&
+        (kIsWeb || !(Platform.isIOS || Platform.isMacOS))) {
+      if (selection.length == 1 && selection.first.element is LabelElement) {
+        final textData = getTextClipData(selection);
+        clipboardFormats.add((data: textData, type: AssetFileType.rawText));
+      } else {
+        final pngData = await getPngClipData(selectionRect, bloc, state);
+        if (pngData != null) {
+          // needs to be at position 0 so legacy android methods get the correct data
+          clipboardFormats.insert(0, (
+            data: pngData,
+            type: AssetFileType.image,
+          ));
+        }
+      }
+    }
+    final writtenTypes = await writeClipboardData(
+      clipboardManager,
+      clipboardFormats,
+    );
+    final requiredTypes = [AssetFileType.page.getMimeTypes().first];
+    if (!writtenTypes.containsAll(requiredTypes) || bloc.isClosed) return;
+    if (cut) {
+      bloc.add(
+        ElementsRemoved(
+          selection.map((renderer) => renderer.element.id).nonNulls.toList(),
+          pageName: state.pageName,
+        ),
+      );
+    }
+    _selected.removeWhere(selection.contains);
+    _updateSelectionRect();
+    bloc.refresh();
+  }
+
+  Uint8List getTextClipData(List<Renderer<PadElement>> selection) {
+    return utf8.encode((selection.first.element as LabelElement).text);
+  }
+
+  Future<Uint8List?> getPngClipData(
+    Rect selectionRect,
+    DocumentBloc bloc,
+    DocumentLoadSuccess state,
+  ) {
     final area = Area(
       position: selectionRect.topLeft.toPoint(),
       width: selectionRect.width,
@@ -699,28 +749,7 @@ class SelectHandler extends Handler<SelectTool> {
         areas: [AreaPreset(area: area, name: area.name)],
       ),
     );
-    final pageData = utf8.encode(json.encode(page.toDataJson(state.data)));
-    final pngData = await source.renderPng(items.first, preview: true);
-    final svgData = utf8.encode(await source.renderSvg(items.first));
-
-    final clipBoardFormats = [
-      (data: pageData, type: AssetFileType.page),
-      if (!Platform.isAndroid) (data: svgData, type: AssetFileType.svg),
-      if (pngData != null) (data: pngData, type: AssetFileType.image),
-    ];
-    final copied = await writeClipboardData(clipboardManager, clipBoardFormats);
-    if (!copied || bloc.isClosed) return;
-    if (cut) {
-      bloc.add(
-        ElementsRemoved(
-          selection.map((renderer) => renderer.element.id).nonNulls.toList(),
-          pageName: state.pageName,
-        ),
-      );
-    }
-    _selected.removeWhere(selection.contains);
-    _updateSelectionRect();
-    bloc.refresh();
+    return source.renderPng(items.first, preview: true);
   }
 
   void selectAll(

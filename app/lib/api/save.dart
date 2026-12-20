@@ -103,12 +103,13 @@ Future<void> exportData(
   label: AppLocalizations.of(context).export,
 );
 
-Future<bool> writeClipboardData(
+Future<Set<String>> writeClipboardData(
   ClipboardManager clipboardManager,
   Iterable<({Uint8List data, AssetFileType type})> clipboardFormats,
 ) async {
   final content = clipboardFormats.map(
     (e) => (data: e.data, type: e.type.getMimeTypes().first),
   );
-  return await clipboardManager.setContent(content);
+  final result = await clipboardManager.setContent(content);
+  return result.writtenTypes;
 }

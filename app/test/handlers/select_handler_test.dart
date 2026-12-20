@@ -8,6 +8,7 @@ import 'package:butterfly/cubits/settings.dart';
 import 'package:butterfly/cubits/transform.dart';
 import 'package:butterfly/handlers/handler.dart';
 import 'package:butterfly/helpers/rect.dart';
+import 'package:butterfly/models/defaults.dart';
 import 'package:butterfly/renderers/foregrounds/select.dart';
 import 'package:butterfly/renderers/renderer.dart';
 import 'package:butterfly_api/butterfly_api.dart';
@@ -17,10 +18,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:material_leap/material_leap.dart';
 import 'package:lw_sysapi/lw_sysapi.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class _Context extends Mock implements EventContext {}
 
 class _Controller extends Mock implements EditorController {}
+
+class _RendererCubit extends Mock implements RendererCubit {}
 
 class _Settings extends Mock implements SettingsCubit {}
 
@@ -33,13 +37,19 @@ void main() {
   setUpAll(() {
     registerFallbackValue(Rect.zero);
     registerFallbackValue(Offset.zero);
+    registerFallbackValue(ImageExportOptions(width: 0, height: 0));
+    SharedPreferences.setMockInitialValues({});
   });
 
   test('copying clears invisible selection hit targets', () async {
+    // arrange
     final context = _Context();
     final controller = _Controller();
+    final butterflySettings = ButterflySettings().copyWith(flags: ['multiFormatClipboard']);
+    final renderer = _RendererCubit();
     final bloc = _Bloc();
     final state = _State();
+    final settings = _Settings();
     final transform = TransformCubit(1);
     addTearDown(transform.close);
     final handler = SelectHandler(SelectTool());
@@ -47,11 +57,21 @@ void main() {
       PenElement(points: const [PathPoint(100, 100), PathPoint(200, 200)]),
       '',
     );
+    final stateData = NoteData(Archive());
+    final statePage = DocumentDefaults.createPage();
+    final stateInfo = DocumentDefaults.createInfo();
     when(() => bloc.state).thenReturn(state);
     when(() => bloc.isClosed).thenReturn(false);
-    when(() => state.data).thenReturn(NoteData(Archive()));
+    when(() => state.data).thenReturn(stateData);
+    when(() => state.info).thenReturn(stateInfo);
+    when(() => state.pageName).thenReturn('pageName');
+    when(() => state.page).thenReturn(statePage);
+    when(() => state.invisibleLayers).thenReturn({});
+    when(() => state.settingsCubit).thenReturn(settings);
+    when(() => settings.state).thenReturn(butterflySettings);
     when(() => bloc.editorController).thenReturn(controller);
     when(() => controller.transformCubit).thenReturn(transform);
+    when(() => controller.rendererCubit).thenReturn(renderer);
     when(() => bloc.refresh()).thenAnswer((_) async {});
     when(() => context.getDocumentBloc()).thenReturn(bloc);
     when(() => context.getCameraTransform()).thenReturn(transform.state);
@@ -62,6 +82,17 @@ void main() {
     when(
       () => bloc.rayCast(any(), any(), useCollection: false, useLayer: false),
     ).thenAnswer((_) async => {stroke});
+    when(
+      () => renderer.renderImage(
+        controller,
+        stateData,
+        statePage,
+        stateInfo,
+        any(),
+        invisibleLayers: {},
+        docState: state,
+      ),
+    ).thenAnswer((_) async => null);
     handler.onTapUp(
       TapUpDetails(localPosition: const Offset(150, 150), kind: .touch),
       context,
@@ -71,8 +102,10 @@ void main() {
     expect(handler.getSelectionRect(), isNotNull);
     expect(handler.canChange(down, context), isFalse);
 
+    // act
     await handler.copySelection(bloc, InternalClipboardManager());
 
+    // assert
     expect(handler.getSelectionRect(), isNull);
     expect(handler.canChange(down, context), isTrue);
   });
