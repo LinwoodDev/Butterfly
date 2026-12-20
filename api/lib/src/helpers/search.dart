@@ -114,9 +114,12 @@ extension GlobalSearchHelper on NoteData {
     String? currentPageName,
     DocumentPage? currentPage,
   ]) sync* {
+    final currentId = currentPageName == null
+        ? null
+        : resolvePageId(currentPageName);
     for (final (name, pageName) in getPagesWithNames()) {
-      final page = currentPageName == pageName || currentPageName == name
-          ? currentPage ?? getPage(pageName)
+      final page = currentId == pageName && currentPage != null
+          ? currentPage
           : getPage(pageName);
       if (page == null) continue;
       if (name.contains(query)) yield PageResult(pageName);

@@ -191,7 +191,15 @@ class MockButterflyFileSystem implements ButterflyFileSystem {
   SettingsCubit get settingsCubit => _settingsCubit;
 
   @override
-  void dispose() {}
+  void dispose() => _documentClosed.close();
+
+  final _documentClosed = StreamController<void>.broadcast();
+
+  @override
+  Stream<void> get onDocumentClosed => _documentClosed.stream;
+
+  @override
+  void notifyDocumentClosed() => _documentClosed.add(null);
 
   @override
   Future<void> updatePack(PackAssetLocation location, NoteData newPack) async {

@@ -26,7 +26,18 @@ void main(List<String> arguments) {
   final appRoot = Directory.fromUri(repositoryRoot.uri.resolve('app/'));
   switch (platform) {
     case 'windows':
-      _replaceAll(_file(appRoot, 'pubspec.yaml'), {
+      final pubspec = _file(appRoot, 'pubspec.yaml');
+      final content = pubspec.readAsStringSync();
+      final version = _nightlyMsixVersion(content);
+      final previous = RegExp(
+        r'^  msix_version: [\d.]+',
+        multiLine: true,
+      ).firstMatch(content);
+      _replaceAll(pubspec, {
+        if (previous == null)
+          'msix_config:': 'msix_config:\n  msix_version: $version'
+        else
+          previous.group(0)!: '  msix_version: $version',
         'display_name: Linwood Butterfly':
             'display_name: Linwood Butterfly Nightly',
         'identity_name: LinwoodDevelopment.linwood-butterfly':
@@ -103,6 +114,26 @@ void main(List<String> arguments) {
       return;
   }
   stdout.writeln('Applied Butterfly Nightly branding for $platform.');
+}
+
+// MSIX drops prerelease labels and reserves the fourth component for the
+// Store. Use the increasing Flutter build number to distinguish successive RCs.
+String _nightlyMsixVersion(String pubspec) {
+  final match = RegExp(
+    r'^version: +(\d+)\.(\d+)\.\d+(?:-[\w.-]+)?\+(\d+)\s*$',
+    multiLine: true,
+  ).firstMatch(pubspec);
+  if (match == null) {
+    throw FormatException('Nightly MSIX requires a numeric +build number.');
+  }
+  final parts = match
+      .groups([1, 2, 3])
+      .map((part) => int.parse(part!))
+      .toList();
+  if (parts.first == 0 || parts.any((part) => part > 65535)) {
+    throw FormatException('Invalid MSIX major, minor or build number: $parts');
+  }
+  return '${parts.join('.')}.0';
 }
 
 File _file(Directory root, String relativePath) =>

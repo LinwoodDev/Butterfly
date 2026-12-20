@@ -8,10 +8,20 @@ After selecting an element, open its properties to edit values such as position 
 
 ## Configuration
 
-| Propriété |   Par défaut   | Libellé                                                                                                |
-| --------: | :------------: | :----------------------------------------------------------------------------------------------------- |
-|      Mode |    Rectangle   | Mode de sélection. Les éléments valides sont le rectangle et le lasso. |
-|  Hit mode | Touch anywhere | [Hit shapes mode](#hit-mode)                                                                           |
+| Propriété                       |   Par défaut   | Libellé                                                                                                     |
+| ------------------------------- | :------------: | ----------------------------------------------------------------------------------------------------------- |
+| Mode                            |    Rectangle   | Mode de sélection. Les éléments valides sont le rectangle et le lasso.      |
+| Hit mode                        | Touch anywhere | [Hit shapes mode](#hit-mode)                                                                                |
+| Redimensionnement proportionnel |        —       | Expand this section to choose which parts of selected elements should scale proportionally. |
+
+The **Proportional resizing** section contains two independent options:
+
+| Option              | Par défaut | Libellé                                                                                                                      |
+| ------------------- | :--------: | ---------------------------------------------------------------------------------------------------------------------------- |
+| Keep aspect ratio   |  Désactivé | Preserve the selected elements' proportions when resizing. Hold Shift to constrain when off. |
+| Scale stroke widths |  Désactivé | Scale the width of element strokes proportionally when resizing.                                             |
+
+The lock control in the selection outline constrains movement only. It does not affect aspect-ratio preservation.
 
 ### Hit mode {#hit-mode}
 

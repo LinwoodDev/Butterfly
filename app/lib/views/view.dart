@@ -155,13 +155,24 @@ class MainViewViewportState extends State<MainViewViewport>
   }
 
   @override
+  void didHaveMemoryPressure() {
+    context.read<DocumentBloc>().state.assetService?.trimMemory();
+    unawaited(context.read<EditorController>().rendererCubit.trimMemory());
+  }
+
+  @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     final bloc = context.read<DocumentBloc>();
-    if (bloc.state is! DocumentLoadSuccess || state == .resumed) {
+    final controller = context.read<EditorController>();
+    if (state == .hidden || state == .paused) didHaveMemoryPressure();
+    if (state == .resumed) {
+      if (!controller.rendererCubit.state.cameraViewport.baked) {
+        unawaited(bloc.bake(reset: true));
+      }
       return;
     }
+    if (bloc.state is! DocumentLoadSuccess) return;
     _input.reset();
-    final controller = context.read<EditorController>();
     controller.toolCubit.resetInput(bloc, controller.inputCubit);
     unawaited(bloc.save());
   }

@@ -63,6 +63,23 @@
 	</screenshots>
 	<launchable type="desktop-id">dev.linwood.butterfly.desktop</launchable>
 	<releases>
+		<release version="2.6.5-rc.0" type="development" date="2026-12-19">
+			<description>
+				<ul>
+					<li>Show sync progress in the Files toolbar</li>
+					<li>Add separate options to keep the aspect ratio and scale stroke widths when resizing with the Select tool (#1404)</li>
+					<li>Polish the floating editor and keep toolbars in place when the navigator opens</li>
+					<li>Move Change document path from the title bar to the Butterfly menu</li>
+					<li>Copy system information from Settings &gt; General and optionally include it in bug reports</li>
+					<li>Report bugs directly from error screens and review or edit the error message, stack trace, and recent logs before sharing</li>
+					<li>Adjust the image cache size automatically based on device RAM or choose a limit in Settings &gt; Behaviors</li>
+					<li>Release cached images when Butterfly moves to the background</li>
+					<li>Fix other layers disappearing when moving a selection (#1405)</li>
+					<li>Fix changing the data directory when the destination already contains files or the old folder cannot be removed</li>
+				</ul>
+			</description>
+			<url type="details">https://linwood.dev/butterfly/2.6.5-rc.0</url>
+		</release>
 		<release version="2.6.4" type="stable" date="2026-12-11">
 			<description>
 				<ul>

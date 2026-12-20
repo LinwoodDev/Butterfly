@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import 'package:butterfly/dialogs/bug_report.dart';
 import 'package:butterfly/api/connection_icon.dart';
 import 'package:butterfly/api/open.dart';
 import 'package:butterfly/src/generated/i18n/app_localizations.dart';
@@ -40,6 +41,7 @@ class ConnectionIconField extends StatelessWidget {
         title: Text(loc.error),
         content: Text(loc.invalidConnectionIcon),
         actions: [
+          ReportBugButton(message: loc.invalidConnectionIcon),
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
             child: Text(MaterialLocalizations.of(context).okButtonLabel),

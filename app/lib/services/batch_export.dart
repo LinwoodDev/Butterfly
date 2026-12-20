@@ -124,16 +124,18 @@ abstract class ExportSource {
     .allAreas => [for (final (_, id) in pages) ...areas(id)],
   };
 
+  String _resolvePresetPage(String page) {
+    if (page.isEmpty) return currentPage;
+    final entries = pages;
+    // Older presets stored display names. An exact ID always takes priority.
+    if (entries.any((entry) => entry.$2 == page)) return page;
+    return entries.where((entry) => entry.$1 == page).firstOrNull?.$2 ?? page;
+  }
+
   List<ExportItem> fromPreset(ExportPreset preset) => [
     for (final entry in preset.areas)
       () {
-        final id = entry.page.isEmpty
-            ? currentPage
-            : pages
-                      .where((e) => e.$1 == entry.page || e.$2 == entry.page)
-                      .firstOrNull
-                      ?.$2 ??
-                  entry.page;
+        final id = _resolvePresetPage(entry.page);
         final area = entry.area;
         final ExportItem item;
         if (area != null) {

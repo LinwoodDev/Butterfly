@@ -3,7 +3,6 @@ part of '../home.dart';
 final _logsSettingsPage = SettingsLeapPage<ButterflySettings>(
   displayName: (context) => AppLocalizations.of(context).logs,
   icon: PhosphorIconsLight.bug,
-  appBarBuilder: _butterflyAppBar,
   onReset: (context, state) => _resetSettingsPage(
     context,
     (current, defaults) =>

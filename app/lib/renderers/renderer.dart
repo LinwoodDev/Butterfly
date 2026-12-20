@@ -645,7 +645,8 @@ abstract class Renderer<T> {
   double get rotation =>
       element is PadElement ? (element as PadElement).rotation : 0.0;
 
-  double get shear => element is PadElement ? (element as PadElement).shear : 0;
+  double get shear =>
+      element is PadElement ? (element as PadElement).safeShear : 0;
 
   String get id =>
       (element is PadElement ? (element as PadElement).id : null) ??
@@ -935,6 +936,16 @@ abstract class Renderer<T> {
     CameraTransform renderTransform,
     ui.Size size,
   ) {}
+
+  FutureOr<void> prepareForExport(
+    EditorController editorController,
+    DocumentLoaded blocState,
+    CameraTransform renderTransform,
+    ui.Size size, {
+    required bool initialized,
+  }) => initialized
+      ? updateView(editorController, blocState, renderTransform, size)
+      : onVisible(editorController, blocState, renderTransform, size);
 
   FutureOr<void> updateView(
     EditorController editorController,

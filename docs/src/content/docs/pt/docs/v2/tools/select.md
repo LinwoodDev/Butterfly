@@ -8,10 +8,20 @@ After selecting an element, open its properties to edit values such as position 
 
 ## Configuração
 
-| Propriedade |     Padrão     | Descrição                                                        |
-| ----------: | :------------: | :--------------------------------------------------------------- |
-|        Mode |    Retângulo   | Mode of selection. Valid are Rectangle and Lasso |
-|    Hit mode | Touch anywhere | [Hit shapes mode](#hit-mode)                                     |
+| Propriedade                    |     Padrão     | Descrição                                                                                                   |
+| ------------------------------ | :------------: | ----------------------------------------------------------------------------------------------------------- |
+| Mode                           |    Retângulo   | Mode of selection. Valid are Rectangle and Lasso                                            |
+| Hit mode                       | Touch anywhere | [Hit shapes mode](#hit-mode)                                                                                |
+| Redimensionamento proporcional |        —       | Expand this section to choose which parts of selected elements should scale proportionally. |
+
+The **Proportional resizing** section contains two independent options:
+
+| Alternativa         |   Padrão  | Descrição                                                                                                                    |
+| ------------------- | :-------: | ---------------------------------------------------------------------------------------------------------------------------- |
+| Keep aspect ratio   | Desligado | Preserve the selected elements' proportions when resizing. Hold Shift to constrain when off. |
+| Scale stroke widths | Desligado | Scale the width of element strokes proportionally when resizing.                                             |
+
+The lock control in the selection outline constrains movement only. It does not affect aspect-ratio preservation.
 
 ### Hit mode {#hit-mode}
 

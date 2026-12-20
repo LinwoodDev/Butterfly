@@ -8,10 +8,20 @@ After selecting an element, open its properties to edit values such as position 
 
 ## Konfiguration
 
-| Egenskap |    Standard    | Beskrivning                                                      |
-| -------: | :------------: | :--------------------------------------------------------------- |
-|     Mode |    Rektangel   | Mode of selection. Valid are Rectangle and Lasso |
-| Hit mode | Touch anywhere | [Hit shapes mode](#hit-mode)                                     |
+| Egenskap                      |    Standard    | Beskrivning                                                                                                 |
+| ----------------------------- | :------------: | ----------------------------------------------------------------------------------------------------------- |
+| Mode                          |    Rektangel   | Mode of selection. Valid are Rectangle and Lasso                                            |
+| Hit mode                      | Touch anywhere | [Hit shapes mode](#hit-mode)                                                                                |
+| Proportionell storleksändring |        —       | Expand this section to choose which parts of selected elements should scale proportionally. |
+
+The **Proportional resizing** section contains two independent options:
+
+| Alternativ          | Standard | Beskrivning                                                                                                                  |
+| ------------------- | :------: | ---------------------------------------------------------------------------------------------------------------------------- |
+| Keep aspect ratio   |    Av    | Preserve the selected elements' proportions when resizing. Hold Shift to constrain when off. |
+| Scale stroke widths |    Av    | Scale the width of element strokes proportionally when resizing.                                             |
+
+The lock control in the selection outline constrains movement only. It does not affect aspect-ratio preservation.
 
 ### Hit mode {#hit-mode}
 

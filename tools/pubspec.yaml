@@ -14,3 +14,4 @@ dependencies:
   lints: ^6.1.0
   yaml: ^3.1.4
   http: ^1.6.0
+  xml: ^7.0.1

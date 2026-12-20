@@ -32,6 +32,8 @@ class _FileSystemAssetMoveDialogState extends State<FileSystemAssetMoveDialog> {
   Future<FileSystemEntity<NoteFile>?>? _singleAsset;
   late String selectedPath;
   late String selectedRemote;
+  bool _moving = false;
+  String? _error;
 
   String get _sourceParent => universalPathContext.dirname(
     widget.fileSystem.normalizePath(widget.assets.first.path),
@@ -95,17 +97,30 @@ class _FileSystemAssetMoveDialogState extends State<FileSystemAssetMoveDialog> {
           data = source.data;
         }
       }
-      if (data != null) {
-        await destinationFileSystem.updateFile(newPath, data);
-      }
+      if (data == null) throw StateError('Cannot read ${asset.path}');
+      // A queued upload can still fail after the local source is deleted.
+      final file = await destinationFileSystem.createFile(
+        newPath,
+        data,
+        forceSync: true,
+      );
+      return file.path;
     } else if (asset is FileSystemDirectory<NoteFile>) {
-      await destinationFileSystem.createDirectory(newPath);
+      newPath = await destinationFileSystem.findAvailableName(newPath);
+      final remote = destinationFileSystem.remoteSystem;
+      if (remote == null) {
+        await destinationFileSystem.createDirectory(newPath);
+      } else {
+        await remote.createDirectory(newPath, forceSync: true);
+      }
       final source = await sourceFileSystem.getAsset(
         asset.path,
         listLevel: noListLevel,
         readData: false,
       );
-      if (source is! FileSystemDirectory<NoteFile>) return newPath;
+      if (source is! FileSystemDirectory<NoteFile>) {
+        throw StateError('Cannot read ${asset.path}');
+      }
       for (final child in source.assets) {
         await _copyAsset(
           sourceFileSystem,
@@ -119,11 +134,29 @@ class _FileSystemAssetMoveDialogState extends State<FileSystemAssetMoveDialog> {
   }
 
   Future<void> _move(bool duplicate) async {
+    if (_moving) return;
+    setState(() {
+      _moving = true;
+      _error = null;
+    });
+    try {
+      await _transfer(duplicate);
+    } catch (error) {
+      if (mounted) setState(() => _error = error.toString());
+    } finally {
+      if (mounted) setState(() => _moving = false);
+    }
+  }
+
+  Future<void> _transfer(bool duplicate) async {
     final navigator = Navigator.of(context);
     final newLocations = <AssetLocation>[];
     final settingsCubit = context.read<SettingsCubit>();
     final remote = selectedRemote;
     final directory = selectedPath;
+    if (remote.isNotEmpty && settingsCubit.getRemote(remote) == null) {
+      throw StateError('Storage connection "$remote" is unavailable');
+    }
     final destinationFileSystem = _buildDocumentSystem(remote);
     final name = _singleAsset == null ? null : _nameController.text;
     if (name != null && (name.trim().isEmpty || name == '.' || name == '..')) {
@@ -162,7 +195,7 @@ class _FileSystemAssetMoveDialogState extends State<FileSystemAssetMoveDialog> {
         if (transferred == null) continue;
         newPath = transferred.path;
       } else {
-        await _copyAsset(
+        newPath = await _copyAsset(
           sourceFileSystem,
           destinationFileSystem,
           source,
@@ -195,7 +228,7 @@ class _FileSystemAssetMoveDialogState extends State<FileSystemAssetMoveDialog> {
     };
     final settings = context.watch<SettingsCubit>().state;
     final destinationFileSystem = _buildDocumentSystem(selectedRemote);
-    return AlertDialog(
+    final dialog = AlertDialog(
       actions: [
         TextButton(
           child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
@@ -222,6 +255,12 @@ class _FileSystemAssetMoveDialogState extends State<FileSystemAssetMoveDialog> {
       content: Column(
         mainAxisSize: .min,
         children: [
+          if (_moving) const LinearProgressIndicator(),
+          if (_error != null)
+            Text(
+              _error!,
+              style: TextStyle(color: Theme.of(context).colorScheme.error),
+            ),
           if (settings.connections.isNotEmpty)
             DropdownMenu<String>(
               label: Text(AppLocalizations.of(context).source),
@@ -275,6 +314,10 @@ class _FileSystemAssetMoveDialogState extends State<FileSystemAssetMoveDialog> {
             ),
         ],
       ),
+    );
+    return PopScope(
+      canPop: !_moving,
+      child: AbsorbPointer(absorbing: _moving, child: dialog),
     );
   }
 }

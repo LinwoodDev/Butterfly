@@ -48,10 +48,7 @@ Future<String> getButterflyDirectory({bool usePrefs = true}) async {
     return path;
   }
   if (Platform.isAndroid) {
-    if (path != null) {
-      path = Uri.tryParse(path)?.toFilePath();
-    }
-    path ??= (await getExternalStorageDirectory())?.path;
+    path = (await getExternalStorageDirectory())?.path;
   }
   path ??= (await getApplicationDocumentsDirectory()).path;
   path = path.replaceAll('\\', '/');
@@ -170,6 +167,13 @@ class ButterflyFileSystem {
   final _documentStateCache = <String, DocumentStateFileSystem>{};
   final _backupCache = <String, DirectoryFileSystem>{};
   StreamSubscription<ButterflySettings>? _settingsSubscription;
+  final _documentClosed = StreamController<void>.broadcast();
+
+  Stream<void> get onDocumentClosed => _documentClosed.stream;
+
+  void notifyDocumentClosed() {
+    if (!_documentClosed.isClosed) _documentClosed.add(null);
+  }
 
   ButterflyFileSystem(this._context, this.settingsCubit)
     : _documentConfig = FileSystemConfig(
@@ -257,6 +261,7 @@ class ButterflyFileSystem {
   }
 
   void dispose() {
+    _documentClosed.close();
     _settingsSubscription?.cancel();
     _settingsSubscription = null;
     _documentCache.clear();

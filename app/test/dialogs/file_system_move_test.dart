@@ -1,3 +1,6 @@
+import 'dart:async';
+import 'dart:typed_data';
+
 import 'package:butterfly/api/file_system.dart';
 import 'package:butterfly/dialogs/file_system/move.dart';
 import 'package:butterfly_api/butterfly_api.dart';
@@ -10,9 +13,9 @@ import '../helpers/file_system.dart';
 import '../helpers/mocks.dart';
 
 class _MoveTestDocuments extends DocumentFileSystem {
-  _MoveTestDocuments()
+  _MoveTestDocuments([DirectoryFileSystem? backend])
     : super.raw(
-        MockFileSystem(),
+        backend ?? MockFileSystem(),
         config: const MockFileSystemConfig(),
         onEncode: encodeNoteFile,
         onDecode: decodeNoteFile,
@@ -36,14 +39,31 @@ class _MoveTestDocuments extends DocumentFileSystem {
   }
 }
 
+class _CloudStorage extends MockFileSystem {
+  late final upload = Completer<void>();
+
+  @override
+  Future<void> updateFile(
+    String path,
+    Uint8List data, {
+    bool forceSync = false,
+  }) async {
+    if (forceSync) await upload.future;
+    await super.updateFile(path, data);
+  }
+}
+
 class _MoveTestFileSystem extends MockButterflyFileSystem {
   final documents = _MoveTestDocuments();
+  final cloud = _CloudStorage();
+  late final remoteDocuments = _MoveTestDocuments(cloud)
+    ..rootChild = '/cloudFolder';
 
   @override
   DocumentFileSystem buildDocumentSystem([
     ExternalStorage? storage,
     bool forceRecreate = false,
-  ]) => documents;
+  ]) => storage == null ? documents : remoteDocuments;
 }
 
 void main() {
@@ -84,6 +104,69 @@ void main() {
     await tester.tap(find.text('Open move dialog'));
     await tester.pumpAndSettle();
   }
+
+  Future<void> moveToCloud(WidgetTester tester) async {
+    const remote = DavRemoteStorage(
+      name: 'Cloud',
+      username: 'test',
+      url: 'https://example.org',
+    );
+    final settings = configureFileSystemSettings(fileSystem);
+    final state = settings.state.copyWith(connections: [remote]);
+    when(() => settings.state).thenReturn(state);
+    when(() => settings.getRemote(remote.identifier)).thenReturn(remote);
+    fileSystem.cloud.addFile('/cloudFolder/other.bfly', Uint8List(0));
+    final system = fileSystem.documents..rootChild = '/parent';
+    final note = await createTestNote(system, '/parent/note.bfly');
+    await openMoveDialog(tester, [note.location]);
+    await tester.tap(find.byType(DropdownMenu<String>));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Cloud').last);
+    await tester.pumpAndSettle();
+    expect(find.text('cloudFolder'), findsOneWidget);
+    await tester.tap(find.text('Move'));
+    await tester.pump();
+  }
+
+  testWidgets('a rejected upload keeps the original and reports the error', (
+    tester,
+  ) async {
+    await moveToCloud(tester);
+    fileSystem.cloud.upload.completeError(
+      const NetworkException('Upload rejected'),
+    );
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Upload rejected'), findsOneWidget);
+    expect(await fileSystem.documents.hasAsset('/parent/note.bfly'), isTrue);
+    expect(result, isNull);
+  });
+
+  testWidgets(
+    'moving to cloud waits for the upload before deleting the local file',
+    (tester) async {
+      await moveToCloud(tester);
+      expect(await fileSystem.documents.hasAsset('/parent/note.bfly'), isTrue);
+      expect(result, isNull);
+      fileSystem.cloud.upload.complete();
+      await tester.pumpAndSettle();
+      expect(await fileSystem.documents.hasAsset('/parent/note.bfly'), isFalse);
+      expect(result?.single.remote, 'Cloud');
+      expect(result?.single.path, '/note.bfly');
+      expect(await fileSystem.cloud.loadAbsolute('/note.bfly'), [1, 2, 3]);
+    },
+  );
+
+  testWidgets('moving to cloud preserves an existing destination file', (
+    tester,
+  ) async {
+    fileSystem.cloud.addFile('/note.bfly', Uint8List.fromList([4]));
+    await moveToCloud(tester);
+    fileSystem.cloud.upload.complete();
+    await tester.pumpAndSettle();
+    expect(result?.single.path, '/note (1).bfly');
+    expect(await fileSystem.cloud.loadAbsolute('/note.bfly'), [4]);
+    expect(await fileSystem.cloud.loadAbsolute('/note (1).bfly'), [1, 2, 3]);
+  });
 
   testWidgets('one tap selects the root for a folder move', (tester) async {
     final system = fileSystem.documents..rootChild = '/parent';

@@ -10,7 +10,6 @@ final _experimentsSettingsPage = SettingsLeapPage<ButterflySettings>(
     AppLocalizations.of(context).floatingEditor,
     AppLocalizations.of(context).calibratedZoom,
   ],
-  appBarBuilder: _butterflyAppBar,
   onReset: (context, state) => context.read<SettingsCubit>().resetFlags(),
   sections: {
     'flags': SettingsLeapSection(

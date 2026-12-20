@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'dart:ui' show PictureRecorder;
 
 import 'package:archive/archive.dart';
 import 'package:butterfly/cubits/transform.dart';
@@ -91,12 +92,13 @@ void main() {
     );
   });
 
-  test('proportional negative scale keeps the opposite corner anchored', () {
+  test('keep aspect ratio preserves proportions when mirroring', () {
     final manager = RectSelectionForegroundManager()
       ..select(const Rect.fromLTWH(0, 0, 100, 50))
-      ..transform(
-        SelectionScaleMode.scaleProp,
-        SelectionTransformCorner.topLeft,
+      ..updateModifiers(
+        proportional: false,
+        centered: false,
+        keepAspectRatio: true,
       )
       ..startTransformWithCorner(SelectionTransformCorner.topLeft, Offset.zero)
       ..updateCurrentPosition(const Offset(150, 0));
@@ -110,7 +112,7 @@ void main() {
     );
   });
 
-  test('proportional modifier preserves the aspect ratio', () {
+  test('Shift preserves the aspect ratio when the preference is off', () {
     final manager = RectSelectionForegroundManager()
       ..select(const Rect.fromLTWH(0, 0, 100, 100))
       ..startTransformWithCorner(
@@ -162,54 +164,110 @@ void main() {
     expect(transform.scaleY, 1);
   });
 
-  test('Shift and proportional modifier constrain movement independently of resizing', () {
-    for (final (target, expected) in [
-      (const Offset(90, 57), const Offset(40, 0)),
-      (const Offset(47, 10), const Offset(0, -40)),
-      (const Offset(80, 76), const Offset(28, 28)),
-    ]) {
+  test(
+    'Shift and movement lock constrain movement independently of resizing',
+    () {
+      for (final (target, expected) in [
+        (const Offset(90, 57), const Offset(40, 0)),
+        (const Offset(47, 10), const Offset(0, -40)),
+        (const Offset(80, 76), const Offset(28, 28)),
+      ]) {
+        final manager = RectSelectionForegroundManager()
+          ..select(const Rect.fromLTWH(0, 0, 100, 100))
+          ..startTransformWithCorner(null, const Offset(50, 50))
+          ..updateCurrentPosition(target);
+        expect(manager.getTransform()!.position, target - const Offset(50, 50));
+        manager.updateModifiers(proportional: true, centered: false);
+        expect(manager.getTransform()!.position, offsetCloseTo(expected));
+        expect(
+          manager.createRenderer(showMovementGuide: true).movementGuide,
+          offsetCloseTo(expected),
+        );
+        manager.toggleMovementMode();
+        expect(manager.getTransform()!.position, target - const Offset(50, 50));
+        expect(
+          manager.createRenderer(showMovementGuide: true).movementGuide,
+          isNull,
+        );
+        manager.updateModifiers(proportional: false, centered: false);
+        expect(manager.getTransform()!.position, offsetCloseTo(expected));
+      }
+    },
+  );
+
+  test('movement lock does not constrain resizing', () {
+    for (final movementLocked in [false, true]) {
       final manager = RectSelectionForegroundManager()
-        ..select(const Rect.fromLTWH(0, 0, 100, 100))
-        ..startTransformWithCorner(null, const Offset(50, 50))
-        ..updateCurrentPosition(target);
-      expect(manager.getTransform()!.position, target - const Offset(50, 50));
-      manager.updateModifiers(proportional: true, centered: false);
-      expect(manager.getTransform()!.position, offsetCloseTo(expected));
-      expect(
-        manager.createRenderer(showMovementGuide: true).movementGuide,
-        offsetCloseTo(expected),
-      );
-      manager.toggleTransformMode();
-      expect(manager.getTransform()!.position, target - const Offset(50, 50));
-      expect(
-        manager.createRenderer(showMovementGuide: true).movementGuide,
-        isNull,
-      );
-      manager.updateModifiers(proportional: false, centered: false);
-      expect(manager.getTransform()!.position, offsetCloseTo(expected));
+        ..select(const Rect.fromLTWH(0, 0, 100, 50));
+      if (movementLocked) manager.toggleMovementMode();
+      manager
+        ..updateModifiers(proportional: false, centered: false)
+        ..startTransformWithCorner(
+          SelectionTransformCorner.bottomRight,
+          const Offset(100, 50),
+        )
+        ..updateCurrentPosition(const Offset(140, 60));
+
+      final transform = manager.getTransform()!;
+      expect(transform.scaleX, closeTo(1.4, 1e-9));
+      expect(transform.scaleY, closeTo(1.2, 1e-9));
+      expect(transform.position, Offset.zero);
     }
   });
 
-  test('test mode and modifier changes affecting scaleX, scaleY', () {
+  test('Keep aspect ratio is persistent and independent of Shift', () {
+    for (final shift in [false, true]) {
+      final manager = RectSelectionForegroundManager()
+        ..select(const Rect.fromLTWH(0, 0, 100, 50))
+        ..updateModifiers(
+          proportional: shift,
+          centered: false,
+          keepAspectRatio: true,
+        )
+        ..startTransformWithCorner(
+          SelectionTransformCorner.bottomRight,
+          const Offset(100, 50),
+        )
+        ..updateCurrentPosition(const Offset(140, 60));
+
+      final transform = manager.getTransform()!;
+      expect(transform.scaleX, closeTo(1.4, 1e-9));
+      expect(transform.scaleY, closeTo(1.4, 1e-9));
+    }
+  });
+
+  test('Keep aspect ratio remains enabled when the selection changes', () {
     final manager = RectSelectionForegroundManager()
       ..select(const Rect.fromLTWH(0, 0, 100, 50))
+      ..updateModifiers(
+        proportional: false,
+        centered: false,
+        keepAspectRatio: true,
+      )
+      ..select(const Rect.fromLTWH(200, 200, 100, 50))
       ..startTransformWithCorner(
         SelectionTransformCorner.bottomRight,
-        const Offset(100, 50),
+        const Offset(300, 250),
       )
-      ..updateCurrentPosition(const Offset(140, 60));
-    for (final shift in [true, false]) {
-      manager.updateModifiers(proportional: shift, centered: false);
-      for (var mode = 0; mode < 2; mode++) {
-        final transform = manager.getTransform()!;
-        var expectedScaleX = 1.4;
-        var expectedScaleY = shift ^ (mode == 0) ? 1.2 : 1.4;
-        expect(transform.scaleX, closeTo(expectedScaleX, 1e-9));
-        expect(transform.scaleY, closeTo(expectedScaleY, 1e-9));
-        expect(transform.position, Offset.zero);
-        manager.toggleTransformMode();
-      }
-    }
+      ..updateCurrentPosition(const Offset(340, 260));
+
+    final transform = manager.getTransform()!;
+    expect(transform.scaleX, closeTo(1.4, 1e-9));
+    expect(transform.scaleY, closeTo(1.4, 1e-9));
+  });
+
+  test('Keep aspect ratio does not constrain movement', () {
+    final manager = RectSelectionForegroundManager()
+      ..select(const Rect.fromLTWH(0, 0, 100, 100))
+      ..updateModifiers(
+        proportional: false,
+        centered: false,
+        keepAspectRatio: true,
+      )
+      ..startTransformWithCorner(null, const Offset(50, 50))
+      ..updateCurrentPosition(const Offset(60, 70));
+
+    expect(manager.getTransform()!.position, const Offset(10, 20));
   });
 
   test(
@@ -218,7 +276,7 @@ void main() {
       const start = Offset(50, 50);
       final manager = RectSelectionForegroundManager()
         ..select(const Rect.fromLTWH(0, 0, 100, 100))
-        ..toggleTransformMode()
+        ..toggleMovementMode()
         ..startTransformWithCorner(null, start);
 
       RectSelectionForegroundRenderer renderer() =>
@@ -259,13 +317,53 @@ void main() {
     expect(manager.getTransform()!.position, Offset.zero);
   });
 
+  for (final (direction, drag, x, y) in [
+    ('horizontal', const Offset(30, 2), 42, 0),
+    ('vertical', const Offset(2, -30), 0, 42),
+    ('diagonal', const Offset(30, 28), 30, 30),
+    ('opposite diagonal', const Offset(-30, 28), 30, -30),
+  ]) {
+    test(
+      'locked $direction guide paints on both sides of the selection',
+      () async {
+        const start = Offset(80, 60);
+        final manager = RectSelectionForegroundManager()
+          ..select(const Rect.fromLTWH(70, 50, 20, 20))
+          ..startTransformWithCorner(null, start)
+          ..updateModifiers(proportional: true, centered: false)
+          ..updateCurrentPosition(start + drag);
+        final recorder = PictureRecorder();
+        manager
+            .createRenderer(showMovementGuide: true)
+            .build(
+              Canvas(recorder),
+              const Size(160, 120),
+              NoteData(Archive()),
+              DocumentPage(),
+              DocumentInfo(),
+              const CameraTransform(),
+            );
+        final picture = recorder.endRecording();
+        addTearDown(picture.dispose);
+        final image = await picture.toImage(160, 120);
+        addTearDown(image.dispose);
+        final pixels = (await image.toByteData())!;
+        int alpha(int dx, int dy) =>
+            pixels.getUint8(((60 + dy) * 160 + 80 + dx) * 4 + 3);
+        expect(alpha(x, y), greaterThan(0));
+        expect(alpha(-x, -y), greaterThan(0));
+        expect(alpha(-y, x), 0);
+      },
+    );
+  }
+
   test(
     'movement guide paints dashes along the selection axis at rotated zoom',
     () {
       const camera = CameraTransform(1, Offset.zero, 2, pi / 2);
       final manager = RectSelectionForegroundManager()
         ..select(const Rect.fromLTWH(20, 40, 100, 100), rotation: -pi / 2)
-        ..toggleTransformMode()
+        ..toggleMovementMode()
         ..startTransformWithCorner(null, const Offset(90, -70))
         ..updateCurrentPosition(const Offset(128, -110));
       final renderer = manager.createRenderer(showMovementGuide: true);
@@ -279,21 +377,18 @@ void main() {
         camera,
       );
 
-      final path =
-          canvas.invocations
-                  .map((entry) => entry.invocation)
-                  .singleWhere((call) => call.memberName == #drawPath)
-                  .positionalArguments
-                  .first
-              as Path;
-      final dashes = path.computeMetrics().toList();
+      final dashes = canvas.invocations
+          .map((entry) => entry.invocation)
+          .where((call) => call.memberName == #drawLine)
+          .toList();
       expect(dashes.length, greaterThan(1));
-      final dash = dashes[dashes.length ~/ 2];
-      expect(dash.length * camera.size, closeTo(6, 1e-4));
+      final dash = dashes[dashes.length ~/ 2].positionalArguments;
+      final start = dash[0] as Offset;
+      final end = dash[1] as Offset;
+      expect((end - start).distance * camera.size, closeTo(6, 1e-4));
 
-      final tangent = dash.getTangentForOffset(dash.length / 2)!;
       final position = camera.globalToLocal(
-        renderer.transformPoint(tangent.position),
+        renderer.transformPoint((start + end) / 2),
       );
       final center = camera.globalToLocal(renderer.rect.center);
       expect(position.dx - center.dx, closeTo(position.dy - center.dy, 1e-4));

@@ -3,7 +3,6 @@ part of '../../home.dart';
 final _behaviorsSettingsPage = SettingsLeapPage<ButterflySettings>(
   displayName: (context) => AppLocalizations.of(context).behaviors,
   icon: PhosphorIconsLight.faders,
-  appBarBuilder: _butterflyAppBar,
   onReset: (context, state) => _resetSettingsPage(
     context,
     (current, defaults) => current.copyWith(
@@ -16,6 +15,7 @@ final _behaviorsSettingsPage = SettingsLeapPage<ButterflySettings>(
       limitViewportMultiplier: defaults.limitViewportMultiplier,
       limitViewportPositive: defaults.limitViewportPositive,
       renderResolution: defaults.renderResolution,
+      imageCacheSizeMiB: defaults.imageCacheSizeMiB,
       bringMovedElementsToFront: defaults.bringMovedElementsToFront,
       spreadPages: defaults.spreadPages,
       imageScale: defaults.imageScale,
@@ -191,6 +191,11 @@ final _behaviorsSettingsPage = SettingsLeapPage<ButterflySettings>(
             .high => AppLocalizations.of(context).highDescription,
           },
         ),
+        SettingsLeapCustomSetting(
+          id: 'imageCacheSize',
+          displayName: (context) => AppLocalizations.of(context).imageCacheSize,
+          builder: _imageCacheSizeSetting,
+        ),
         SettingsLeapBoolSetting(
           displayName: (context) =>
               AppLocalizations.of(context).bringMovedElementsToFront,
@@ -250,6 +255,136 @@ String _renderResolutionName(BuildContext context, RenderResolution value) =>
       .normal => AppLocalizations.of(context).normal,
       .high => AppLocalizations.of(context).high,
     };
+
+Widget _imageCacheSizeSetting(BuildContext context, ButterflySettings state) {
+  final strings = AppLocalizations.of(context);
+  final size = DeviceMemory.imageCacheMiB(state.imageCacheSizeMiB);
+  return ListTile(
+    leading: const PhosphorIcon(PhosphorIconsLight.image),
+    title: Text(strings.imageCacheSize),
+    subtitle: Text(
+      DeviceMemory.isValidImageCacheMiB(state.imageCacheSizeMiB)
+          ? '$size MiB'
+          : '${strings.automatic} ($size MiB)',
+    ),
+    onTap: () async {
+      final recommended = DeviceMemory.automaticImageCacheMiB.toDouble();
+      var automatic = !DeviceMemory.isValidImageCacheMiB(
+        state.imageCacheSizeMiB,
+      );
+      var value = size.toDouble();
+      const step = 32.0;
+      final standardMax = math.max(2048.0, recommended * 8);
+      final extendedMax = math.max(
+        standardMax * 4,
+        (size / step).ceil() * step,
+      );
+      var extended = size > standardMax;
+      final result = await showDialog<int>(
+        context: context,
+        builder: (context) => Dialog(
+          constraints: const BoxConstraints(maxWidth: 400),
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(24),
+            child: StatefulBuilder(
+              builder: (context, setState) {
+                final valid =
+                    value.isFinite &&
+                    DeviceMemory.isValidImageCacheMiB(value.round());
+                final maximum = extended ? extendedMax : standardMax;
+                return Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(
+                      strings.imageCacheSize,
+                      style: Theme.of(context).textTheme.headlineSmall,
+                    ),
+                    const SizedBox(height: 16),
+                    Text(strings.imageCacheSizeDescription),
+                    const SizedBox(height: 16),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 4,
+                      children: [
+                        FilterChip(
+                          label: Text(strings.automatic),
+                          selected: automatic,
+                          onSelected: (selected) => setState(() {
+                            automatic = selected;
+                            if (selected) value = recommended;
+                          }),
+                        ),
+                        FilterChip(
+                          label: Text(strings.extendedSliderRange),
+                          selected: extended,
+                          onSelected: extended && value > standardMax
+                              ? null
+                              : (selected) =>
+                                    setState(() => extended = selected),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    ExactSlider(
+                      header: Text('32–${maximum.toInt()} MiB'),
+                      label: 'MiB',
+                      inline: false,
+                      min: 32,
+                      max: maximum,
+                      sliderStep: step,
+                      fractionDigits: 0,
+                      value: value,
+                      onChanged: (next) => setState(() {
+                        if (next != value) automatic = false;
+                        value = next;
+                      }),
+                      subtitle: valid
+                          ? null
+                          : Text(
+                              strings.shouldANumber,
+                              style: TextStyle(
+                                color: Theme.of(context).colorScheme.error,
+                              ),
+                            ),
+                    ),
+                    const SizedBox(height: 16),
+                    OverflowBar(
+                      alignment: MainAxisAlignment.end,
+                      overflowAlignment: OverflowBarAlignment.end,
+                      spacing: 8,
+                      children: [
+                        TextButton(
+                          onPressed: () => Navigator.pop(context),
+                          child: Text(
+                            MaterialLocalizations.of(context).cancelButtonLabel,
+                          ),
+                        ),
+                        FilledButton(
+                          onPressed: valid
+                              ? () => Navigator.pop(
+                                  context,
+                                  automatic ? 0 : value.round(),
+                                )
+                              : null,
+                          child: Text(strings.save),
+                        ),
+                      ],
+                    ),
+                  ],
+                );
+              },
+            ),
+          ),
+        ),
+      );
+      if (!context.mounted || result == null) return;
+      await context.read<SettingsCubit>().changeImageCacheSizeMiB(
+        result == 0 ? null : result,
+      );
+    },
+  );
+}
 
 Widget _autosaveDelaySetting(BuildContext context, ButterflySettings state) {
   return ExactSlider(

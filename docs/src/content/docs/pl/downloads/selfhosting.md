@@ -17,7 +17,10 @@ flutter pub get
 flutter build web
 ```
 
-Wszystkie pliki znajdują się w katalogu app/build/web.
+Serve files from `app/build/web` and fall back to `index.html` when no file
+matches the URL. This lets users open and reload direct links such as `/embed`
+and `/local/...`. For Wasm builds, serve `.mjs` as `application/javascript` and
+`.wasm` as `application/wasm`.
 
 ## Docker
 
@@ -41,5 +44,5 @@ Uruchom serwer używając `docker run -p 8080:80 -d linwooddev/butterfly`.
 
 ### Selfbuilding
 
-Sklonuj repozytorium i zbuduj `Dockerfile` za pomocą: `docker build -t linwood-butterfly`.
+Clone the repository and run `docker build -t linwood-butterfly .` from its root.
 Uruchom serwer za pomocą: `docker run -p 8080:80 -d linwood-butterfly`.

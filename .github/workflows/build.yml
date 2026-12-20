@@ -48,7 +48,7 @@ jobs:
           CARGO_HOME: ${{ github.workspace }}/.offline-build/android/cargo
         with:
           rust-src-dir: app
-      - uses: subosito/flutter-action@v2.23.0
+      - uses: subosito/flutter-action@v2.24.0
         with:
           flutter-version-file: app/pubspec.yaml
           cache: true
@@ -213,7 +213,7 @@ jobs:
           CARGO_HOME: ${{ github.workspace }}/.offline-build/windows/cargo
         with:
           rust-src-dir: app
-      - uses: subosito/flutter-action@v2.23.0
+      - uses: subosito/flutter-action@v2.24.0
         with:
           flutter-version-file: app/pubspec.yaml
           channel: "master"
@@ -278,7 +278,7 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@v2
         with:
           rust-src-dir: app
-      - uses: subosito/flutter-action@v2.23.0
+      - uses: subosito/flutter-action@v2.24.0
         with:
           flutter-version-file: app/pubspec.yaml
           cache: true
@@ -293,12 +293,13 @@ jobs:
           flutter build windows --release --flavor ${{ env.BUILD_FLAVOR }}
           New-Item -ItemType Directory -Force build/windows/x64/runner | Out-Null
           Copy-Item -Recurse -Force build/windows/x64/${{ env.BUILD_FLAVOR }}/runner/Release build/windows/x64/runner/
-          dart run msix:create --build-windows=false
+          dart run msix:create --build-windows=false --store --publisher=CN=65D7F4F8-0161-49EC-99AF-FB7512A29831
       - name: Archive
         uses: actions/upload-artifact@v7
         with:
           name: msix-build
           path: app/build/windows/x64/runner/Release/butterfly.msix
+          if-no-files-found: error
   build-linux:
     strategy:
       fail-fast: false
@@ -333,6 +334,7 @@ jobs:
             fuse \
             libgtk-3-dev \
             libx11-dev \
+            libxi-dev \
             pkg-config \
             cmake \
             ninja-build \
@@ -351,7 +353,7 @@ jobs:
           CARGO_HOME: ${{ github.workspace }}/.offline-build/linux/cargo
         with:
           rust-src-dir: app
-      - uses: subosito/flutter-action@v2.23.0
+      - uses: subosito/flutter-action@v2.24.0
         with:
           flutter-version-file: app/pubspec.yaml
           channel: "master"
@@ -481,7 +483,7 @@ jobs:
           CARGO_HOME: ${{ github.workspace }}/.offline-build/macos/cargo
         with:
           rust-src-dir: app
-      - uses: subosito/flutter-action@v2.23.0
+      - uses: subosito/flutter-action@v2.24.0
         with:
           flutter-version-file: app/pubspec.yaml
           cache: true
@@ -540,7 +542,7 @@ jobs:
           CARGO_HOME: ${{ github.workspace }}/.offline-build/ios/cargo
         with:
           rust-src-dir: app
-      - uses: subosito/flutter-action@v2.23.0
+      - uses: subosito/flutter-action@v2.24.0
         with:
           flutter-version-file: app/pubspec.yaml
           cache: true
@@ -803,7 +805,6 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Release
         uses: softprops/action-gh-release@v3
-        continue-on-error: true
         if: startsWith(github.ref, 'refs/tags/v')
         with:
           files: |
@@ -835,6 +836,62 @@ jobs:
             checksums.txt
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  deploy-to-microsoft-store:
+    needs: [build-msix, deploy]
+    if: >-
+      github.event_name == 'push' &&
+      github.repository == 'LinwoodDev/Butterfly' &&
+      (github.ref == 'refs/tags/stable' || github.ref == 'refs/tags/nightly')
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: msix-build
+          path: store
+      - uses: microsoft/microsoft-store-apppublisher@v1.4
+        with:
+          version: v0.4.5
+      - uses: subosito/flutter-action@v2.24.0
+        with:
+          flutter-version-file: app/pubspec.yaml
+          cache: true
+      - name: Install release tooling
+        run: dart pub get -C tools
+      - name: Upload MSIX, update release notes and submit for certification
+        shell: bash
+        env:
+          VERSION: ${{ needs.deploy.outputs.version }}
+          BUILD_NUMBER: ${{ needs.deploy.outputs.build_number }}
+          MSSTORE_TENANT_ID: ${{ secrets.MSSTORE_TENANT_ID }}
+          MSSTORE_SELLER_ID: ${{ secrets.MSSTORE_SELLER_ID }}
+          MSSTORE_CLIENT_ID: ${{ secrets.MSSTORE_CLIENT_ID }}
+          MSSTORE_CLIENT_SECRET: ${{ secrets.MSSTORE_CLIENT_SECRET }}
+          MSSTORE_PRODUCT_ID: ${{ secrets.MSSTORE_PRODUCT_ID }}
+          MSSTORE_NIGHTLY_PRODUCT_ID: ${{ secrets.MSSTORE_NIGHTLY_PRODUCT_ID }}
+        run: |
+          set -euo pipefail
+          case "$GITHUB_REF" in
+            refs/tags/stable)
+              product="$MSSTORE_PRODUCT_ID"
+              expected=9NB8293GBSNN
+              ;;
+            refs/tags/nightly)
+              product="$MSSTORE_NIGHTLY_PRODUCT_ID"
+              expected=9P9B321ZKS8H
+              ;;
+            *) exit 1 ;;
+          esac
+          if [[ "${product^^}" != "$expected" ]]; then
+            echo "::error::Missing or incorrect Microsoft Store product ID for $GITHUB_REF"
+            exit 1
+          fi
+          test -s store/butterfly.msix
+          msstore reconfigure --tenantId "${MSSTORE_TENANT_ID:?}" --sellerId "${MSSTORE_SELLER_ID:?}" \
+            --clientId "${MSSTORE_CLIENT_ID:?}" --clientSecret "${MSSTORE_CLIENT_SECRET:?}"
+          dart run tools/publish_msstore.dart "$product" "$GITHUB_REF_NAME" "$VERSION" "$BUILD_NUMBER"
   deploy-to-play-store:
     runs-on: ubuntu-26.04
     if: ${{ startsWith(github.ref, 'refs/tags/') }}
@@ -868,7 +925,7 @@ jobs:
         with:
           java-version: "21"
           distribution: "temurin"
-      - uses: subosito/flutter-action@v2.23.0
+      - uses: subosito/flutter-action@v2.24.0
         with:
           flutter-version-file: app/pubspec.yaml
           cache: true
@@ -895,26 +952,19 @@ jobs:
         run: bundle exec fastlane beta
         working-directory: app/android
   publish-winget:
+    # The versioned installers are uploaded by the release run, not the tag push.
     needs: [deploy]
-    if: ${{ github.ref == 'refs/tags/stable' || github.ref == 'refs/tags/nightly' }}
+    if: >-
+      github.event_name == 'release' &&
+      github.repository == 'LinwoodDev/Butterfly' &&
+      github.ref == format('refs/tags/v{0}', needs.deploy.outputs.version)
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: vedantmgoyal2009/winget-releaser@v2
         with:
-          token: ${{ secrets.CI_PAT }}
-      - if: ${{ github.ref == 'refs/tags/stable' }}
-        uses: vedantmgoyal2009/winget-releaser@v2
-        with:
-          identifier: LinwoodCloud.Butterfly
+          identifier: ${{ env.BUILD_FLAVOR == 'production' && 'LinwoodCloud.Butterfly' || 'LinwoodCloud.Butterfly.Nightly' }}
           version: ${{ needs.deploy.outputs.version }}
-          release-tag: v${{ needs.deploy.outputs.version }}
-          token: ${{ secrets.CI_PAT }}
-      - if: ${{ github.ref == 'refs/tags/nightly' }}
-        uses: vedantmgoyal2009/winget-releaser@v2
-        with:
-          identifier: LinwoodCloud.Butterfly.Nightly
-          version: ${{ needs.deploy.outputs.version }}
-          release-tag: v${{ needs.deploy.outputs.version }}
+          release-tag: ${{ github.ref_name }}
           token: ${{ secrets.CI_PAT }}
   update-flathub-beta:
     name: Update Flathub beta

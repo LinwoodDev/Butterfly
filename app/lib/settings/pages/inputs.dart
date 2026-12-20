@@ -9,7 +9,6 @@ typedef _InputConfigurationWrite<V> = InputConfiguration Function(
 final _inputsSettingsPage = SettingsLeapPage<ButterflySettings>(
   displayName: (context) => AppLocalizations.of(context).inputs,
   icon: PhosphorIconsLight.keyboard,
-  appBarBuilder: _butterflyAppBar,
   onReset: (context, state) => _resetSettingsPage(
     context,
     (current, defaults) => current.copyWith(
@@ -130,7 +129,6 @@ final _inputsSettingsPage = SettingsLeapPage<ButterflySettings>(
 final _mouseSettingsPage = SettingsLeapPage<ButterflySettings>(
   displayName: (context) => AppLocalizations.of(context).mouse,
   icon: PhosphorIconsLight.mouse,
-  appBarBuilder: _butterflyAppBar,
   onReset: (context, state) => _resetSettingsPage(
     context,
     (current, defaults) => current.copyWith(
@@ -324,7 +322,6 @@ final _mouseSettingsPage = SettingsLeapPage<ButterflySettings>(
 final _touchSettingsPage = SettingsLeapPage<ButterflySettings>(
   displayName: (context) => AppLocalizations.of(context).touch,
   icon: PhosphorIconsLight.hand,
-  appBarBuilder: _butterflyAppBar,
   onReset: (context, state) => _resetSettingsPage(
     context,
     (current, defaults) => current.copyWith(
@@ -451,7 +448,6 @@ final _touchSettingsPage = SettingsLeapPage<ButterflySettings>(
 final _keyboardSettingsPage = SettingsLeapPage<ButterflySettings>(
   displayName: (context) => AppLocalizations.of(context).keyboard,
   icon: PhosphorIconsLight.keyboard,
-  appBarBuilder: _butterflyAppBar,
   onReset: (context, state) async {
     await Future.wait([
       context.read<SettingsCubit>().resetSettings(
@@ -534,7 +530,6 @@ final _keyboardSettingsPage = SettingsLeapPage<ButterflySettings>(
 final _stylusSettingsPage = SettingsLeapPage<ButterflySettings>(
   displayName: (context) => AppLocalizations.of(context).stylus,
   icon: PhosphorIconsLight.pen,
-  appBarBuilder: _butterflyAppBar,
   onReset: (context, state) => _resetSettingsPage(
     context,
     (current, defaults) => current.copyWith(

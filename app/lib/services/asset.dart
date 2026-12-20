@@ -1,6 +1,7 @@
 import 'dart:math';
 import 'dart:ui' as ui;
 
+import 'package:butterfly/api/device_memory.dart';
 import 'package:butterfly/services/logger.dart';
 import 'package:butterfly/helpers/svg.dart';
 import 'package:butterfly_api/butterfly_api.dart';
@@ -12,8 +13,42 @@ import 'package:pdfrx/pdfrx.dart';
 Uint8List? _getDataFromSource((NoteData, String) message) =>
     element_helper.getDataFromSource(message.$1, message.$2);
 
-class AssetService() {
-  final Map<String, Future<ui.Image?>> _images = {};
+typedef _ImageKey = (String, int?);
+
+// Keep the decoded handle alive until every concurrent requester has cloned it.
+class _ImageLoad(final Future<ui.Image?> result) {
+  int readers = 0;
+  bool cacheable = true;
+
+  Future<void> waitForRelease() async {
+    try {
+      await result;
+    } catch (_) {
+      // The requester receives the decode error.
+    }
+  }
+}
+
+class AssetService {
+  AssetService({int? maxImageCacheBytes})
+    : _maxImageCacheBytes =
+          maxImageCacheBytes ?? DeviceMemory.imageCacheBytes();
+
+  int _maxImageCacheBytes;
+  int get maxImageCacheBytes => _maxImageCacheBytes;
+
+  void setImageCacheSizeMiB(int? size) {
+    _maxImageCacheBytes = DeviceMemory.imageCacheBytes(size);
+    _evictUntilFits(0);
+  }
+
+  final Map<_ImageKey, ui.Image> _images = {};
+  final Map<_ImageKey, _ImageLoad> _loading = {};
+  int _imageBytes = 0;
+
+  @visibleForTesting
+  int get cachedImageBytes => _imageBytes;
+
   final Map<String, Future<Uint8List?>> _dataCache = {};
   final Map<String, Future<PdfDocument?>> _pdfs = {};
   bool _disposed = false;
@@ -21,40 +56,92 @@ class AssetService() {
   Future<void> removeUnusedSources(DocumentPage page) async {
     final sources = page.sources;
     final unused = {
-      ..._images.keys,
+      ..._images.keys.map((key) => key.$1),
+      ..._loading.keys.map((key) => key.$1),
       ..._dataCache.keys,
       ..._pdfs.keys,
     }.difference(sources);
     await Future.wait(unused.map(invalidate));
   }
 
-  Future<ui.Image?> getImage(String path, NoteData document) async {
+  Future<ui.Image?> getImage(
+    String path,
+    NoteData document, {
+    int? maxDimension,
+  }) async {
     if (_disposed) return null;
-    var future = _images[path];
-    if (future == null) {
-      late final Future<ui.Image?> loading;
-      loading = _importImage(path, document).then(
-        (image) {
-          if (image == null && identical(_images[path], loading)) {
-            _images.remove(path);
-          }
-          return image;
-        },
-        onError: (Object error, StackTrace stackTrace) {
-          if (identical(_images[path], loading)) _images.remove(path);
-          Error.throwWithStackTrace(error, stackTrace);
-        },
-      );
-      _images[path] = future = loading;
+    final key = (path, maxDimension);
+    final cached = _images.remove(key);
+    if (cached != null) {
+      _images[key] = cached;
+      return cached.clone();
     }
-    final image = await future;
-    // Invalidation/disposal owns the cached image, including pending loads.
-    if (_disposed || !identical(_images[path], future)) return null;
-    return image?.clone();
+
+    final load = _loading[key] ??= _ImageLoad(
+      _importImage(path, document, maxDimension),
+    );
+    load.readers++;
+    ui.Image? image;
+    try {
+      image = await load.result;
+      if (!identical(_loading[key], load)) return null;
+      return image?.clone();
+    } finally {
+      if (--load.readers == 0) {
+        final valid = identical(_loading[key], load);
+        if (valid) _loading.remove(key);
+        if (image != null) {
+          if (valid && load.cacheable) {
+            _cacheImage(key, image);
+          } else {
+            image.dispose();
+          }
+        }
+      }
+    }
   }
 
-  Future<ui.Image?> _importImage(String path, NoteData document) async {
-    var data = await compute(_getDataFromSource, (document, path));
+  void _cacheImage(_ImageKey key, ui.Image image) {
+    if (image.sizeBytes > maxImageCacheBytes) {
+      image.dispose();
+      return;
+    }
+    _evictUntilFits(image.sizeBytes);
+    _images[key] = image;
+    _imageBytes += image.sizeBytes;
+  }
+
+  void _evictUntilFits(int incomingBytes) {
+    while (_imageBytes + incomingBytes > maxImageCacheBytes) {
+      _evict(_images.keys.first);
+    }
+  }
+
+  void _evict(_ImageKey key) {
+    final image = _images.remove(key)!;
+    _imageBytes -= image.sizeBytes;
+    image.dispose();
+  }
+
+  // Keep active renderers and in-flight reads usable during memory pressure.
+  void trimMemory() {
+    for (final image in _images.values) {
+      image.dispose();
+    }
+    _images.clear();
+    _imageBytes = 0;
+    for (final load in _loading.values) {
+      load.cacheable = false;
+    }
+    _dataCache.clear();
+  }
+
+  Future<ui.Image?> _importImage(
+    String path,
+    NoteData document,
+    int? maxDimension,
+  ) async {
+    final data = await compute(_getDataFromSource, (document, path));
     if (data == null) return null;
     final isSvg = path.startsWith('data:')
         ? Uri.tryParse(path)?.data?.isMimeType('image/svg+xml') ?? false
@@ -62,11 +149,19 @@ class AssetService() {
     if (isSvg) {
       return _importSvgImage(data);
     }
-    final codec = await ui.instantiateImageCodec(data);
+    final codec = await ui.instantiateImageCodecWithSize(
+      await ui.ImmutableBuffer.fromUint8List(data),
+      getTargetSize: (width, height) {
+        if (maxDimension == null || max(width, height) <= maxDimension) {
+          return const ui.TargetImageSize();
+        }
+        return width >= height
+            ? ui.TargetImageSize(width: maxDimension)
+            : ui.TargetImageSize(height: maxDimension);
+      },
+    );
     try {
-      final frameInfo = await codec.getNextFrame();
-      final image = frameInfo.image;
-      return image;
+      return (await codec.getNextFrame()).image;
     } finally {
       codec.dispose();
     }
@@ -88,13 +183,13 @@ class AssetService() {
   }
 
   Future<void> invalidateImage(String path) async {
-    try {
-      final imageFuture = _images.remove(path);
-      if (imageFuture != null) {
-        final image = await imageFuture;
-        image?.dispose();
-      }
-    } catch (_) {}
+    for (final key in _images.keys.where((key) => key.$1 == path).toList()) {
+      _evict(key);
+    }
+    final pending = _loading.keys.where((key) => key.$1 == path).toList();
+    await Future.wait(
+      pending.map((key) => _loading.remove(key)!.waitForRelease()),
+    );
   }
 
   Future<Uint8List?> computeDataFromSource(String source, NoteData document) {
@@ -173,20 +268,16 @@ class AssetService() {
 
   Future<void> dispose() async {
     _disposed = true;
-    final imageFutures = _images.values.toList();
-    _images.clear();
-    _dataCache.clear();
-    final pdfSources = _pdfs.keys.toList();
+    trimMemory();
+    final pending = _loading.values.toList();
+    _loading.clear();
     await Future.wait([
-      ...imageFutures.map((future) async {
-        try {
-          final image = await future;
-          image?.dispose();
-        } catch (_) {
-          // Failed loads have no native image to release.
-        }
-      }),
-      ...pdfSources.map(invalidatePdfDocument),
+      ...pending.map((load) => load.waitForRelease()),
+      ..._pdfs.keys.toList().map(invalidatePdfDocument),
     ]);
   }
+}
+
+extension on ui.Image {
+  int get sizeBytes => width * height * 4;
 }

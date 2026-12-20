@@ -331,9 +331,29 @@ class ImportService(
   final ExternalStorage? storage,
   final String? path,
   final bool useDefaultStorage = true,
+  // The import finished without a document and needs no further error UI.
+  final VoidCallback? onImportHandled,
+  final bool rethrowImportErrors = false,
 }) {
-  static final clipboardTypes = LinkedHashSet<String>.of(
-    AssetFileType.values.expand((type) => type.getMimeTypes()).toList(),
+  Future<void> _showImportError(Object error, StackTrace stackTrace) {
+    if (rethrowImportErrors) Error.throwWithStackTrace(error, stackTrace);
+    if (!context.mounted) return Future.value();
+    return showDialog<void>(
+      context: context,
+      builder: (context) => UnknownImportConfirmationDialog(
+        message: error.toString(),
+        stackTrace: stackTrace,
+      ),
+    );
+  }
+
+  ImportResult? _handled() {
+    onImportHandled?.call();
+    return null;
+  }
+
+  static final clipboardTypes = List<String>.unmodifiable(
+    AssetFileType.values.expand((type) => type.getMimeTypes()).toSet()
   );
 
   DocumentLoadSuccess? _getState() => bloc?.state is DocumentLoadSuccess
@@ -376,12 +396,15 @@ class ImportService(
     } else if (data is FileSystemFile<NoteData>) {
       bytes = Uint8List.fromList(data.data?.exportAsBytes() ?? []);
     } else if (data is FileSystemFile<NoteFile>) {
-      bytes = Uint8List.fromList(data.data?.data ?? []);
+      bytes = data.data?.data;
     } else if (location != null) {
       bytes = await fs.loadAbsolute(location.path);
     } else if (data is List) {
       bytes = Uint8List.fromList(List<int>.from(data));
     } else if (data is NoteData) {
+      if (data.getMetadata()?.type == NoteFileType.pack) {
+        return _importPack(data);
+      }
       return _importDocument(data, document: document, advanced: false);
     } else if (data is NoteFile) {
       bytes = data.data;
@@ -404,6 +427,14 @@ class ImportService(
       return null;
     }
     if (bytes == null) return null;
+    // Standalone packs belong in the library, even when a template is supplied.
+    if (fileType == AssetFileType.note || fileType == AssetFileType.textNote) {
+      return importBfly(
+        bytes,
+        advanced: false,
+        preserveEncrypted: preserveEncrypted,
+      );
+    }
     return import(
       fileType,
       bytes,
@@ -473,7 +504,7 @@ class ImportService(
       .archive => importArchive(
         bytes,
         fileSystem: fileSystem,
-      ).then((value) => null),
+      ).then((success) => success ? _handled() : null),
       .rawText => importText(
         bytes,
         realDocument,
@@ -570,7 +601,7 @@ class ImportService(
               obscureText: true,
             ),
           );
-          if (password == null) return null;
+          if (password == null) return _handled();
           data = null;
         }
       }
@@ -578,15 +609,15 @@ class ImportService(
       if (data == null || !data.isValid) {
         if (!encrypted && data != null) {
           final archive = ZipDecoder().decodeBytes(bytes);
-          await _importArchive(archive);
-          return null;
+          return await _importArchive(archive) ? _handled() : null;
         }
-        return await showDialog(
+        await showDialog(
           context: context,
           builder: (context) => UnknownImportConfirmationDialog(
             message: AppLocalizations.of(context).unknownImportType,
           ),
-        ).then((value) => null);
+        );
+        return _handled();
       }
       final type = data.getMetadata()?.type;
       return await switch (type) {
@@ -596,12 +627,7 @@ class ImportService(
           advanced: advanced,
         ),
         .template => _importTemplate(data, templateSystem),
-        .pack => _importPack(
-          data,
-          document,
-          packSystem,
-          name,
-        ).then((value) => null),
+        .pack => _importPack(data, document, packSystem, name),
         _ => showDialog(
           context: context,
           builder: (context) => UnknownImportConfirmationDialog(
@@ -609,12 +635,8 @@ class ImportService(
           ),
         ).then((value) => null),
       };
-    } catch (e) {
-      await showDialog(
-        context: context,
-        builder: (context) =>
-            UnknownImportConfirmationDialog(message: e.toString()),
-      );
+    } catch (e, stackTrace) {
+      await _showImportError(e, stackTrace);
     }
     return null;
   }
@@ -649,12 +671,8 @@ class ImportService(
         json.decode(utf8.decode(bytes)),
       );
       return await _importPage(page, document, position);
-    } catch (e) {
-      await showDialog(
-        context: context,
-        builder: (context) =>
-            UnknownImportConfirmationDialog(message: e.toString()),
-      );
+    } catch (e, stackTrace) {
+      await _showImportError(e, stackTrace);
     }
     return null;
   }
@@ -717,35 +735,42 @@ class ImportService(
     return ImportResult(service: this, document: template.createDocument());
   }
 
-  Future<bool> _importPack(
+  Future<ImportResult?> _importPack(
     NoteData pack, [
     NoteData? document,
     PackFileSystem? packSystem,
     String? name,
   ]) async {
-    packSystem ??= getPackFileSystem();
     final metadata = pack.getMetadata();
-    if (metadata == null) return false;
+    if (metadata == null) return null;
     final result = await showDialog<bool>(
       context: context,
       builder: (context) => PackImportConfirmationDialog(pack: metadata),
     );
-    if (result != true) return false;
-    if (context.mounted) {
+    if (!context.mounted) return null;
+    if (result == true) {
       if (document != null) {
-        document = document.setBundledPack(pack);
+        return ImportResult(service: this, document: document, packs: [pack]);
+      }
+      final fallback = metadata.name.trim().isEmpty ? 'pack' : metadata.name;
+      final fileName = sanitizeExportFileName(
+        name?.trim().isNotEmpty == true ? name : fallback,
+      );
+      if (packSystem == null) {
+        await getFileSystem().createPack(
+          pack,
+          name: fileName,
+          storage: effectiveStorage,
+        );
       } else {
-        final fallback = pack.name?.trim().isNotEmpty == true
-            ? pack.name!
-            : 'pack';
-        var fileName = name?.trim().isNotEmpty == true ? name! : fallback;
-        if (!fileName.endsWith('.bfly')) {
-          fileName = '$fileName.bfly';
-        }
-        packSystem.createFile(fileName, pack);
+        await packSystem.initialize();
+        await packSystem.createFile(
+          fileName.endsWith('.bfly') ? fileName : '$fileName.bfly',
+          pack,
+        );
       }
     }
-    return true;
+    return _handled();
   }
 
   @useResult
@@ -866,12 +891,8 @@ class ImportService(
         ],
         choosePosition: position == null,
       );
-    } catch (e) {
-      showDialog(
-        context: context,
-        builder: (context) =>
-            UnknownImportConfirmationDialog(message: e.toString()),
-      );
+    } catch (e, stackTrace) {
+      unawaited(_showImportError(e, stackTrace));
     }
     return null;
   }
@@ -885,12 +906,8 @@ class ImportService(
     try {
       final data = xoppMigrator(bytes);
       return await _importDocument(data, document: document);
-    } catch (e) {
-      showDialog(
-        context: context,
-        builder: (context) =>
-            UnknownImportConfirmationDialog(message: e.toString()),
-      );
+    } catch (e, stackTrace) {
+      unawaited(_showImportError(e, stackTrace));
     }
     return null;
   }
@@ -1106,15 +1123,9 @@ class ImportService(
         document: document,
         advanced: advanced,
       );
-    } catch (e) {
+    } catch (e, stackTrace) {
       hideLoading();
-      if (context.mounted) {
-        await showDialog<void>(
-          context: context,
-          builder: (context) =>
-              UnknownImportConfirmationDialog(message: e.toString()),
-        );
-      }
+      await _showImportError(e, stackTrace);
     } finally {
       hideLoading();
     }
@@ -1131,75 +1142,58 @@ class ImportService(
       final screen = MediaQuery.sizeOf(context);
       final firstPos = position ?? Offset.zero;
       final contentString = normalizeSvgBytes(bytes);
+      var info = await vg.loadPicture(SvgStringLoader(contentString), null);
       try {
-        var info = await vg.loadPicture(SvgStringLoader(contentString), null);
-        try {
-          final size = info.size;
-          var height = size.height, width = size.width;
-          if (!height.isFinite) height = 0;
-          if (!width.isFinite) width = 0;
-          final state = _getState();
-          String dataPath;
-          if (state != null) {
-            dataPath = Uri.dataFromBytes(
-              bytes,
-              mimeType: 'image/svg+xml',
-            ).toString();
-          } else {
-            dataPath = UriData.fromBytes(
-              bytes,
-              mimeType: 'image/svg+xml',
-            ).toString();
-          }
-          final settingsScale = getSettingsCubit().state.imageScale;
-          ElementConstraints? constraints;
-          if (position == null &&
-              editorController != null &&
-              settingsScale > 0) {
-            final scale = calculateImportAssetScale(
-              assetWidth: width,
-              assetHeight: height,
-              viewportWidth: screen.width,
-              viewportHeight: screen.height,
-              viewportScale:
-                  editorController!.rendererCubit.state.cameraViewport.scale,
-              maxViewportFraction: settingsScale,
-            );
-            constraints = ElementConstraints.scaled(
-              scaleX: scale,
-              scaleY: scale,
-            );
-          }
-          return ImportResult(
-            service: this,
-            document: document,
-            elements: [
-              SvgElement(
-                width: width,
-                height: height,
-                source: dataPath,
-                constraints: constraints,
-                position: firstPos.toPoint(),
-              ),
-            ],
-            choosePosition: position == null,
-          );
-        } finally {
-          info.picture.dispose();
+        final size = info.size;
+        var height = size.height, width = size.width;
+        if (!height.isFinite) height = 0;
+        if (!width.isFinite) width = 0;
+        final state = _getState();
+        String dataPath;
+        if (state != null) {
+          dataPath = Uri.dataFromBytes(
+            bytes,
+            mimeType: 'image/svg+xml',
+          ).toString();
+        } else {
+          dataPath = UriData.fromBytes(
+            bytes,
+            mimeType: 'image/svg+xml',
+          ).toString();
         }
-      } catch (e) {
-        showDialog<void>(
-          context: context,
-          builder: (context) =>
-              UnknownImportConfirmationDialog(message: e.toString()),
+        final settingsScale = getSettingsCubit().state.imageScale;
+        ElementConstraints? constraints;
+        if (position == null && editorController != null && settingsScale > 0) {
+          final scale = calculateImportAssetScale(
+            assetWidth: width,
+            assetHeight: height,
+            viewportWidth: screen.width,
+            viewportHeight: screen.height,
+            viewportScale:
+                editorController!.rendererCubit.state.cameraViewport.scale,
+            maxViewportFraction: settingsScale,
+          );
+          constraints = ElementConstraints.scaled(scaleX: scale, scaleY: scale);
+        }
+        return ImportResult(
+          service: this,
+          document: document,
+          elements: [
+            SvgElement(
+              width: width,
+              height: height,
+              source: dataPath,
+              constraints: constraints,
+              position: firstPos.toPoint(),
+            ),
+          ],
+          choosePosition: position == null,
         );
+      } finally {
+        info.picture.dispose();
       }
-    } catch (e) {
-      showDialog(
-        context: context,
-        builder: (context) =>
-            UnknownImportConfirmationDialog(message: e.toString()),
-      );
+    } catch (e, stackTrace) {
+      unawaited(_showImportError(e, stackTrace));
     }
     return null;
   }
@@ -1250,12 +1244,8 @@ class ImportService(
         ],
         choosePosition: position == null,
       );
-    } catch (e) {
-      showDialog(
-        context: context,
-        builder: (context) =>
-            UnknownImportConfirmationDialog(message: e.toString()),
-      );
+    } catch (e, stackTrace) {
+      unawaited(_showImportError(e, stackTrace));
     }
     return null;
   }
@@ -1398,11 +1388,13 @@ class ImportService(
             );
             y += height;
           }
-        } catch (e) {
+        } catch (e, stackTrace) {
           showDialog(
             context: context,
-            builder: (context) =>
-                UnknownImportConfirmationDialog(message: e.toString()),
+            builder: (context) => UnknownImportConfirmationDialog(
+              message: e.toString(),
+              stackTrace: stackTrace,
+            ),
           );
         }
       }
@@ -1423,15 +1415,11 @@ class ImportService(
             ),
         ],
       );
-    } catch (e) {
+    } catch (e, stackTrace) {
       dialog?.close();
       dialog = null;
       if (!context.mounted) return null;
-      await showDialog(
-        context: context,
-        builder: (context) =>
-            UnknownImportConfirmationDialog(message: e.toString()),
-      );
+      await _showImportError(e, stackTrace);
     } finally {
       dialog?.close();
       for (final image in images) {
@@ -1526,6 +1514,7 @@ class ImportService(
             (file) => file.isFile && file.name.toLowerCase().endsWith('.bfly'),
           )
           .toList();
+      if (files.isEmpty) return false;
       // Validate the complete batch before importing any documents. ZIP paths
       // must remain relative on every platform, including Windows.
       for (final file in files) {
@@ -1554,12 +1543,8 @@ class ImportService(
         }
       }
       return true;
-    } catch (e) {
-      showDialog(
-        context: context,
-        builder: (context) =>
-            UnknownImportConfirmationDialog(message: e.toString()),
-      );
+    } catch (e, stackTrace) {
+      unawaited(_showImportError(e, stackTrace));
       return false;
     }
   }

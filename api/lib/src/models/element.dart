@@ -360,6 +360,12 @@ sealed class PadElement with _$PadElement {
   factory PadElement.fromJson(Map<String, dynamic> json) =>
       _$PadElementFromJson(json);
 
+  static const double maxShearAngle = 89;
+  static final double _maxShear = tan(maxShearAngle * pi / 180);
+
+  /// The shear coefficient to use for geometry and display.
+  double get safeShear => shear.isNaN ? 0 : shear.clamp(-_maxShear, _maxShear);
+
   bool isStroke() => switch (this) {
     PenElement _ => true,
     ShapeElement _ => true,

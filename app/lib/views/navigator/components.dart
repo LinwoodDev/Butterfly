@@ -10,7 +10,9 @@ import 'package:material_leap/material_leap.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 class ComponentsView extends StatefulWidget {
-  const ComponentsView({super.key});
+  final VoidCallback? onNavigate;
+
+  const ComponentsView({super.key, this.onNavigate});
 
   @override
   State<ComponentsView> createState() => _ComponentsViewState();
@@ -117,16 +119,20 @@ class _ComponentsViewState extends State<ComponentsView> {
                               handler is StampHandler &&
                               handler.data.component == named,
                           key: ValueKey((e.namespace, e.key)),
-                          onTap: () => context
-                              .read<EditorController>()
-                              .toolCubit
-                              .changeTemporaryHandler(
-                                context,
-                                context.read<EditorController>(),
-                                StampTool(component: named),
-                                temporaryState:
-                                    TemporaryState.removeAfterRelease,
-                              ),
+                          onTap: () async {
+                            final controller = context.read<EditorController>();
+                            final selectedHandler = await controller.toolCubit
+                                .changeTemporaryHandler(
+                                  context,
+                                  controller,
+                                  StampTool(component: named),
+                                  temporaryState:
+                                      TemporaryState.removeAfterRelease,
+                                );
+                            if (selectedHandler != null && mounted) {
+                              widget.onNavigate?.call();
+                            }
+                          },
                         );
                       }).toList(),
                     ),

@@ -224,6 +224,14 @@ class DocumentNavigator extends StatefulWidget {
 
 class _DocumentNavigatorState extends State<DocumentNavigator>
     with SingleTickerProviderStateMixin {
+  void _handleNavigate() {
+    if (!mounted) return;
+    final navigator = Navigator.of(context);
+    if ((ModalRoute.of(context)?.isCurrent ?? false) && navigator.canPop()) {
+      navigator.pop();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final embedded = context.select<DocumentSaveCubit, bool>(
@@ -236,13 +244,16 @@ class _DocumentNavigatorState extends State<DocumentNavigator>
         final page = embedded && viewState.navigatorPage == .files
             ? NavigatorPage.waypoints
             : viewState.navigatorPage;
+        final VoidCallback? onNavigate = widget.asDialog
+            ? _handleNavigate
+            : null;
         final body = switch (page) {
-          .waypoints => const WaypointsView(),
-          .areas => const AreasView(),
-          .layers => const LayersView(),
-          .pages => const PagesView(),
+          .waypoints => WaypointsView(onNavigate: onNavigate),
+          .areas => AreasView(onNavigate: onNavigate),
+          .layers => LayersView(onNavigate: onNavigate),
+          .pages => PagesView(onNavigate: onNavigate),
           .files => const FilesNavigatorPage(),
-          .components => const ComponentsView(),
+          .components => ComponentsView(onNavigate: onNavigate),
         };
         final content = Scaffold(
           key: ValueKey(('navigator', page)),

@@ -349,24 +349,17 @@ final class NoteData extends NoteDisplay<NoteData> {
     return realName;
   }
 
+  /// Resolves an existing page reference, preferring an ID over a display name.
   @useResult
-  String? _getPageFileName(String name) {
-    final pages = getPages(true);
-    if (pages.contains(name)) {
-      return name;
-    }
-    for (final page in pages) {
-      if (getPageNameFromRealName(page) == name) {
-        return page;
-      }
-    }
-    return null;
+  String? resolvePageId(String name) {
+    final pages = getPagesWithNames();
+    if (pages.any((entry) => entry.$2 == name)) return name;
+    return pages.firstWhereOrNull((entry) => entry.$1 == name)?.$2;
   }
 
   @useResult
-  Uint8List? getRawPage([String name = '']) => getAsset(
-    '$kPagesArchiveDirectory/${_getPageFileName(name) ?? name}.json',
-  );
+  Uint8List? getRawPage([String name = '']) =>
+      getAsset('$kPagesArchiveDirectory/${resolvePageId(name) ?? name}.json');
 
   @useResult
   DocumentPage? getPage([String name = '']) {
@@ -411,16 +404,27 @@ final class NoteData extends NoteDisplay<NoteData> {
     int? index,
     void Function(String oldName, String newName)? onPageRenamed,
   ]) {
-    final pages = getPages();
-    final newIndex = index ?? pages.length;
-    var noteData = this;
-    if (index != null) {
-      noteData = _realignPages(index, onPageRenamed: onPageRenamed);
-    }
-    final pageName = _getPageFileName(name) ?? '$newIndex.$name';
-    return (
-      noteData.setAsset('$kPagesArchiveDirectory/$pageName.json', content),
-      pageName,
+    final id = resolvePageId(name);
+    if (id != null) return _writePage(id, content);
+    return _insertPage(content, name, index, onPageRenamed);
+  }
+
+  (NoteData, String) _writePage(String id, Uint8List content) =>
+      (setAsset('$kPagesArchiveDirectory/$id.json', content), id);
+
+  // A new display name is literal, even if it matches another page's ID.
+  (NoteData, String) _insertPage(
+    Uint8List content,
+    String displayName,
+    int? index, [
+    void Function(String oldName, String newName)? onPageRenamed,
+  ]) {
+    final data = index == null
+        ? this
+        : _realignPages(index, onPageRenamed: onPageRenamed);
+    return data._writePage(
+      '${index ?? getPages().length}.$displayName',
+      content,
     );
   }
 
@@ -461,22 +465,16 @@ final class NoteData extends NoteDisplay<NoteData> {
     void Function(String oldName, String newName)? onPageRenamed,
   ]) {
     newIndex ??= getPages().length;
-    final pageName = _getPageFileName(page);
-    final index = getPageIndex(page);
-    final data = getPage(page);
-    if (pageName == null ||
-        index == null ||
-        data == null ||
-        index == newIndex) {
-      return this;
-    }
+    final pageName = resolvePageId(page);
+    if (pageName == null || getPageIndex(pageName) == newIndex) return this;
+    final data = getAsset('$kPagesArchiveDirectory/$pageName.json');
+    if (data == null) return this;
     final displayName = getPageNameFromRealName(pageName);
-    var noteData = removeAsset('$kPagesArchiveDirectory/$pageName.json');
-    noteData = noteData._realignPages(newIndex, onPageRenamed: onPageRenamed);
-    final result = noteData.setPage(data, displayName, newIndex, onPageRenamed);
-    noteData = result.$1;
-    if (onPageRenamed != null && pageName != result.$2) {
-      onPageRenamed(pageName, result.$2);
+    final (noteData, newId) = removeAsset(
+      '$kPagesArchiveDirectory/$pageName.json',
+    )._insertPage(data, displayName, newIndex, onPageRenamed);
+    if (onPageRenamed != null && pageName != newId) {
+      onPageRenamed(pageName, newId);
     }
     return noteData;
   }
@@ -517,32 +515,36 @@ final class NoteData extends NoteDisplay<NoteData> {
         .toList(),
   );
 
-  String _findUniquePageName(String name, {String? excludeName}) {
-    final existingNames = getPages().where((e) => e != excludeName).toSet();
-    if (!existingNames.contains(name)) return name;
-    var i = 2;
-    var current = '$name $i';
-    while (existingNames.contains(current)) {
-      i++;
-      current = '$name $i';
+  String _findUniquePageName(
+    String name, {
+    String? excludeId,
+    int firstSuffix = 2,
+  }) {
+    final existingNames = <String>{
+      for (final (displayName, id) in getPagesWithNames())
+        if (id != excludeId) displayName,
+    };
+    var candidate = name;
+    while (existingNames.contains(candidate)) {
+      candidate = '$name ${firstSuffix++}';
     }
-    return current;
+    return candidate;
   }
 
   @useResult
   (NoteData, String) renamePage(String oldName, String newName) {
-    final oldPageName = _getPageFileName(oldName);
+    final oldPageName = resolvePageId(oldName);
     if (oldPageName == null) return (this, oldName);
-    final page = getPage(oldPageName);
+    final page = getAsset('$kPagesArchiveDirectory/$oldPageName.json');
     final index = getPageIndex(oldPageName);
-    if (page == null) return (this, oldPageName);
-    final oldDisplayName = getPageNameFromRealName(oldPageName);
-    final uniqueName = _findUniquePageName(
-      newName,
-      excludeName: oldDisplayName,
-    );
-    final noteData = removePage(oldPageName);
-    return noteData.setPage(page, uniqueName, index);
+    if (page == null || index == null) return (this, oldPageName);
+
+    // Move only this page, keeping the indices of all other pages intact.
+    final name = _findUniquePageName(newName, excludeId: oldPageName);
+    final newPageName = '$index.$name';
+    if (newPageName == oldPageName) return (this, oldPageName);
+    return removeAsset('$kPagesArchiveDirectory/$oldPageName.json')
+        ._writePage(newPageName, page);
   }
 
   @useResult
@@ -876,31 +878,19 @@ final class NoteData extends NoteDisplay<NoteData> {
     int? index,
     bool addNumber = true,
   }) {
-    final existingNames = getPages().toSet();
-    late String current;
-
+    final String current;
     if (name.isEmpty) {
+      final existingNames = getPages().toSet();
       var i = 1;
-      current = i.toString();
-      while (existingNames.contains(current)) {
+      while (existingNames.contains(i.toString())) {
         i++;
-        current = i.toString();
       }
-      return setPage(page, current, index);
+      current = i.toString();
+    } else {
+      current = _findUniquePageName(name, firstSuffix: addNumber ? 1 : 2);
     }
 
-    if (!existingNames.contains(name)) {
-      return setPage(page, name, index);
-    }
-
-    var i = addNumber ? 1 : 2;
-    current = '$name $i';
-    while (existingNames.contains(current)) {
-      i++;
-      current = '$name $i';
-    }
-
-    return setPage(page, current, index);
+    return _insertPage(utf8.encode(jsonEncode(page.toJson())), current, index);
   }
 
   NoteData undoDelete(String path) {

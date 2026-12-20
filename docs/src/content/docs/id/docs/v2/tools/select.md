@@ -8,10 +8,20 @@ After selecting an element, open its properties to edit values such as position 
 
 ## Configuration
 
-| Property |     Default     | Deskripsi                                                        |
-| -------: | :-------------: | :--------------------------------------------------------------- |
-|     Mode | Persegi panjang | Mode of selection. Valid are Rectangle and Lasso |
-| Hit mode |  Touch anywhere | [Hit shapes mode](#hit-mode)                                     |
+| Property              |     Default     | Deskripsi                                                                                                   |
+| --------------------- | :-------------: | ----------------------------------------------------------------------------------------------------------- |
+| Mode                  | Persegi panjang | Mode of selection. Valid are Rectangle and Lasso                                            |
+| Hit mode              |  Touch anywhere | [Hit shapes mode](#hit-mode)                                                                                |
+| Proportional resizing |        —        | Expand this section to choose which parts of selected elements should scale proportionally. |
+
+The **Proportional resizing** section contains two independent options:
+
+| Option              | Default | Deskripsi                                                                                                                    |
+| ------------------- | :-----: | ---------------------------------------------------------------------------------------------------------------------------- |
+| Keep aspect ratio   |   Mati  | Preserve the selected elements' proportions when resizing. Hold Shift to constrain when off. |
+| Scale stroke widths |   Mati  | Scale the width of element strokes proportionally when resizing.                                             |
+
+The lock control in the selection outline constrains movement only. It does not affect aspect-ratio preservation.
 
 ### Hit mode {#hit-mode}
 

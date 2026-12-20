@@ -27,6 +27,47 @@ const _blue = SRGBColor(0xff0000ff);
 const _green = SRGBColor(0xff00ff00);
 
 void main() {
+  testWidgets('the shear editor accepts angles from -89 to 89 degrees', (
+    tester,
+  ) async {
+    final bloc = await _pumpSelection(tester, [
+      ShapeElement(id: 'first', secondPosition: const Point(100, 100)),
+      ShapeElement(id: 'second', secondPosition: const Point(50, 200)),
+    ]);
+    final shear = find.widgetWithText(ExactSlider, 'Shear');
+    final slider = find.descendant(of: shear, matching: find.byType(Slider));
+    final input = find.descendant(of: shear, matching: find.byType(TextField));
+    final maxShear = tan(89 * pi / 180);
+
+    void expectSelectedShear(double value) => expect(
+      _elements<ShapeElement>(bloc).map((element) => element.shear),
+      everyElement(closeTo(value, 1e-10)),
+    );
+
+    final control = tester.widget<Slider>(slider);
+    expect(control.min, -89);
+    expect(control.max, 89);
+    for (final endpoint in [control.min, control.max]) {
+      control.onChangeEnd!(endpoint);
+      await tester.pumpAndSettle();
+      expectSelectedShear(endpoint.sign * maxShear);
+    }
+
+    final validShear = tan(45.25 * pi / 180);
+    await tester.enterText(input, '45.25');
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.pumpAndSettle();
+    expectSelectedShear(validShear);
+
+    for (final angle in ['-450', '270', '-89.999', '89.999']) {
+      await tester.enterText(input, angle);
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+      expect(tester.widget<TextField>(input).decoration?.errorText, isNotNull);
+      expectSelectedShear(validShear);
+    }
+  });
+
   testWidgets(
     'recoloring selected pen strokes preserves their other settings',
     (tester) async {

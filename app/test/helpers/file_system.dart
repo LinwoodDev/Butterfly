@@ -36,7 +36,7 @@ MockSettingsCubit configureFileSystemSettings(
   return settings;
 }
 
-Widget buildFileSystemTestApp({
+Widget provideFileSystemTestServices({
   required MockButterflyFileSystem fileSystem,
   required Widget child,
 }) => MultiRepositoryProvider(
@@ -46,14 +46,22 @@ Widget buildFileSystemTestApp({
   ],
   child: BlocProvider<SettingsCubit>.value(
     value: fileSystem.settingsCubit,
-    child: MaterialApp(
-      localizationsDelegates: const [
-        ...AppLocalizations.localizationsDelegates,
-        LeapLocalizations.delegate,
-      ],
-      supportedLocales: AppLocalizations.supportedLocales,
-      home: Scaffold(body: child),
-    ),
+    child: child,
+  ),
+);
+
+Widget buildFileSystemTestApp({
+  required MockButterflyFileSystem fileSystem,
+  required Widget child,
+}) => provideFileSystemTestServices(
+  fileSystem: fileSystem,
+  child: MaterialApp(
+    localizationsDelegates: const [
+      ...AppLocalizations.localizationsDelegates,
+      LeapLocalizations.delegate,
+    ],
+    supportedLocales: AppLocalizations.supportedLocales,
+    home: Scaffold(body: child),
   ),
 );
 

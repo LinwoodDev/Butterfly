@@ -9,14 +9,17 @@ import 'package:butterfly/dialogs/load.dart';
 import 'package:butterfly/helpers/pdf.dart';
 import 'package:butterfly/models/defaults.dart';
 import 'package:butterfly/services/import.dart';
+import 'package:butterfly/services/logger.dart';
 import 'package:butterfly/src/generated/i18n/app_localizations.dart';
 import 'package:butterfly/widgets/area_size_picker.dart';
 import 'package:butterfly_api/butterfly_api.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter/services.dart' show MethodChannel, PlatformException;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_leap/material_leap.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:pdfrx/pdfrx.dart';
 
 import '../helpers/mocks.dart';
@@ -99,11 +102,90 @@ void main() {
     );
     await tester.pump();
     expect(find.byType(LoadingDialog), findsOneWidget);
-    opening.completeError(StateError('PDF open failed'));
+    opening.completeError(
+      StateError('PDF open failed'),
+      StackTrace.fromString('pdf.openData'),
+    );
     await tester.pumpAndSettle();
     expect(find.textContaining('PDF open failed'), findsOneWidget);
+    PackageInfo.setMockInitialValues(
+      appName: 'Butterfly',
+      packageName: 'butterfly',
+      version: '2.6.0',
+      buildNumber: '212',
+      buildSignature: '',
+    );
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      const MethodChannel('dev.fluttercommunity.plus/device_info'),
+      (call) async => throw PlatformException(code: 'unavailable'),
+    );
+    Uri? launched;
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      const MethodChannel('plugins.flutter.io/url_launcher'),
+      (call) async {
+        launched = Uri.parse(call.arguments['url'] as String);
+        return true;
+      },
+    );
+    talker.warning('Test warning before report');
+    await tester.tap(find.text('Report'));
+    await tester.pumpAndSettle();
+    final preview = tester
+        .widgetList<SelectableText>(find.byType(SelectableText))
+        .singleWhere((text) => text.data!.contains('2.6.0'))
+        .data!;
+    final logs = tester
+        .widget<TextFormField>(find.byType(TextFormField))
+        .initialValue!;
+    expect(logs, contains('PDF open failed'));
+    expect(logs, contains('pdf.openData'));
+    expect(logs, contains('Test warning before report'));
+    final edited = logs.replaceAll(
+      'Test warning before report',
+      'Edited warning',
+    );
+    await tester.enterText(find.byType(TextFormField), edited);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Include details'));
+    await tester.pumpAndSettle();
+    expect(launched!.host, 'go.linwood.dev');
+    expect(launched!.path, '/butterfly/report');
+    expect(launched!.queryParameters, {
+      'version': '2.6.0',
+      'platform': 'Android',
+      'logs': [
+        'System information',
+        ...preview.split('\n').skip(1),
+        '',
+        edited.trim(),
+      ].join('\n'),
+    });
+    await tester.tap(find.text('Stack trace'));
+    await tester.pumpAndSettle();
+    expect(find.text('pdf.openData'), findsOneWidget);
     await closeError(tester);
     expect(await importing, isNull);
+  });
+
+  testWidgets('document open preserves the PDF error and original trace', (
+    tester,
+  ) async {
+    await mount(tester);
+    final loader = ImportService(service.context, rethrowImportErrors: true);
+    final error = StateError('PDF open failed');
+    final trace = StackTrace.fromString('pdf.openData');
+    when(() => engine.openData(bytes))
+        .thenAnswer((_) => Future.error(error, trace));
+    final result = loader.importPdf(bytes, DocumentDefaults.createDocument());
+    try {
+      await result;
+      fail('Expected the PDF error to reach the document loader');
+    } catch (caught, stack) {
+      expect(caught, same(error));
+      expect(stack.toString(), startsWith('pdf.openData'));
+    }
+    await tester.pumpAndSettle();
+    expect(find.byType(UnknownImportConfirmationDialog), findsNothing);
   });
 
   testWidgets('PDF batch keeps each file asset and its areas', (tester) async {

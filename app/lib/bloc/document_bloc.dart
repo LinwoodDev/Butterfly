@@ -1445,15 +1445,14 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
       final current = state;
       if (current is! DocumentLoadSuccess) return;
       if (!(embedding?.editable ?? true)) return;
-      final selectedPages = event.pages.toSet();
       var data = current.data.setPage(current.page, current.pageName).$1;
+      final selectedPages = event.pages
+          .map(data.resolvePageId)
+          .nonNulls
+          .toSet();
       var currentPage = current.page;
       var currentPageChanged = false;
-      for (final (pageName, realPageName) in data.getPagesWithNames()) {
-        if (!selectedPages.contains(pageName) &&
-            !selectedPages.contains(realPageName)) {
-          continue;
-        }
+      for (final realPageName in selectedPages) {
         final page = data.getPage(realPageName);
         if (page == null) continue;
         final duplicatedArea = _createDuplicatedArea(event.area, page.areas);

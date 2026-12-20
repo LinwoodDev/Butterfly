@@ -53,6 +53,21 @@ void main() {
     expect(document.getAssets('xopp/', true), isEmpty);
   });
 
+  test('exports both pages when a display name matches a page ID', () {
+    final (data, id) = NoteData(
+      Archive(),
+    ).addPage(const DocumentPage(layers: [DocumentLayer(name: 'First')]), 'A');
+    final (document, _) = data.addPage(
+      const DocumentPage(layers: [DocumentLayer(name: 'Second')]),
+      id,
+    );
+    final layers = _exportedXml(document).findAllElements('layer');
+    expect(layers.map((layer) => layer.getAttribute('name')), [
+      'First',
+      'Second',
+    ]);
+  });
+
   test('exports current Butterfly edits', () {
     var document = xoppMigrator(_gzip(source)).setName('Edited');
     final pageName = document.getPages().single;

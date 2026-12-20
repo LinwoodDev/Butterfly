@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:math';
 
+import 'package:archive/archive.dart' show Archive, ArchiveFile, ZipEncoder;
 import 'package:butterfly/actions/shortcuts.dart';
 import 'package:butterfly/api/file_system.dart';
 import 'package:butterfly/api/open.dart';
@@ -39,6 +40,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:image/image.dart' as img;
 import 'package:lw_file_system/lw_file_system.dart';
 import 'package:lw_sysapi/lw_sysapi.dart';
 import 'package:material_leap/material_leap.dart';
@@ -75,29 +77,12 @@ class _TextInputHandler extends Handler<HandTool> {
 }
 
 void main() {
-  late List<MethodCall> windowManagerCalls;
-
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
     registerFallbackValue(AssetLocation.empty);
     SharedPreferences.setMockInitialValues({});
     await keybinder.ready;
     FlutterSecureStorage.setMockInitialValues({});
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-        .setMockMethodCallHandler(const MethodChannel('window_manager'), (
-          call,
-        ) async {
-          windowManagerCalls.add(call);
-          return switch (call.method) {
-            'isMaximized' ||
-            'isMinimized' ||
-            'isFullScreen' ||
-            'isPreventClose' ||
-            'isAlwaysOnTop' ||
-            'isSkipTaskbar' => false,
-            _ => null,
-          };
-        });
   });
 
   late MockSettingsCubit settingsCubit;
@@ -108,7 +93,6 @@ void main() {
   late BlocObserver previousObserver;
 
   setUp(() {
-    windowManagerCalls = [];
     settingsCubit = MockSettingsCubit();
     fileSystem = MockButterflyFileSystem(settingsCubit: settingsCubit);
     windowCubit = WindowCubit(fullScreen: false);
@@ -661,42 +645,50 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('floating editor closes from the top-right screen corner', (
-    tester,
-  ) async {
-    tester.view.physicalSize = const Size(1262, 711);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-    when(() => settingsCubit.state).thenReturn(
-      const ButterflySettings(
-        defaultTemplate: 'default',
-        flags: ['floatingEditor'],
-      ),
-    );
-    await openEditor(tester);
-    final controls = find.byType(
-      WindowButtons<SettingsCubit, ButterflySettings>,
-    );
-    final surface = find.ancestor(
-      of: controls,
-      matching: find.byWidgetPredicate(
-        (widget) =>
-            widget is Material && widget.shape is RoundedRectangleBorder,
-      ),
-    );
-    final shape =
-        tester.widget<Material>(surface).shape! as RoundedRectangleBorder;
-    final radius = shape.borderRadius.resolve(TextDirection.ltr);
-    expect(radius.bottomLeft, isNot(Radius.zero));
-    expect(radius.topRight, Radius.zero);
-    await tester.tapAt(const Offset(1261.5, 0.5));
-    await tester.pump();
-    expect(
-      windowManagerCalls.where((call) => call.method == 'close'),
-      hasLength(1),
-    );
-  });
+  testWidgets(
+    'floating editor close button covers the top-right screen corner',
+    (tester) async {
+      tester.view.physicalSize = const Size(1262, 711);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      when(() => settingsCubit.state).thenReturn(
+        const ButterflySettings(
+          defaultTemplate: 'default',
+          flags: ['floatingEditor'],
+        ),
+      );
+      await openEditor(tester);
+      final controls = find.byType(
+        WindowButtons<SettingsCubit, ButterflySettings>,
+      );
+      final surface = find.ancestor(
+        of: controls,
+        matching: find.byWidgetPredicate(
+          (widget) =>
+              widget is Material && widget.shape is RoundedRectangleBorder,
+        ),
+      );
+      final shape =
+          tester.widget<Material>(surface).shape! as RoundedRectangleBorder;
+      final radius = shape.borderRadius.resolve(TextDirection.ltr);
+      expect(radius.bottomLeft, isNot(Radius.zero));
+      expect(radius.topRight, Radius.zero);
+      final closeButton = find
+          .byWidgetPredicate(
+            (widget) => widget is IconButton && widget.tooltip == 'Close',
+          )
+          .hitTestable();
+      expect(closeButton, findsOneWidget);
+      expect(
+        tester
+            .hitTestOnBinding(const Offset(1261.5, 0.5))
+            .path
+            .map((entry) => entry.target),
+        contains(tester.renderObject(closeButton)),
+      );
+    },
+  );
 
   testWidgets(
     'floating search handles literal queries and opens matches on their page',
@@ -2215,6 +2207,11 @@ void main() {
   }
 
   testWidgets('replacing document route closes document bloc', (tester) async {
+    var fileRefreshes = 0;
+    final subscription = fileSystem.onDocumentClosed.listen(
+      (_) => fileRefreshes++,
+    );
+    addTearDown(subscription.cancel);
     await tester.pumpWidget(buildApp());
 
     for (var i = 1; i <= 3; i++) {
@@ -2241,6 +2238,7 @@ void main() {
 
     expect(observer.documentBlocCreates, 3);
     expect(observer.documentBlocCloses, 3);
+    expect(fileRefreshes, 3);
   });
 
   testWidgets('browser history navigation guards and saves unsaved edits', (
@@ -2575,6 +2573,52 @@ void main() {
     },
   );
 
+  testWidgets('cache budget changes apply to the open document', (
+    tester,
+  ) async {
+    var settings = const ButterflySettings(
+      defaultTemplate: 'default',
+      imageCacheSizeMiB: 768,
+    );
+    final changes = StreamController<ButterflySettings>.broadcast();
+    addTearDown(changes.close);
+    when(() => settingsCubit.state).thenAnswer((_) => settings);
+    when(() => settingsCubit.stream).thenAnswer((_) => changes.stream);
+    final editor = await openEditor(tester);
+    final assets = editor.activeDocumentState!.assetService;
+    expect(assets.maxImageCacheBytes, 768 << 20);
+    settings = settings.copyWith(imageCacheSizeMiB: 128);
+    changes.add(settings);
+    await tester.pumpAndSettle();
+    expect(assets.maxImageCacheBytes, 128 << 20);
+  });
+
+  testWidgets('Flutter pressure and hiding the editor trim document images', (
+    tester,
+  ) async {
+    final editor = await openEditor(tester);
+    final assets = editor.activeDocumentState!.assetService;
+    Future<void> cacheImage() async {
+      await tester.runAsync(() async {
+        final png = img.encodePng(img.Image(width: 4, height: 4));
+        final data = NoteData(Archive()).setAsset('photo.png', png);
+        (await assets.getImage('photo.png', data))!.dispose();
+      });
+      expect(assets.cachedImageBytes, 64);
+    }
+
+    await cacheImage();
+    tester.binding.handleMemoryPressure();
+    expect(assets.cachedImageBytes, 0);
+    await cacheImage();
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    expect(assets.cachedImageBytes, 0);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pumpAndSettle();
+  });
+
   testWidgets('backgrounding flushes a delayed autosave', (tester) async {
     when(() => settingsCubit.state).thenReturn(
       const ButterflySettings(
@@ -2644,12 +2688,7 @@ void main() {
     );
     expect(windowCubit.state.fullScreen, isFalse);
     expect(find.byType(PadAppBar), findsNothing);
-    expect(
-      windowManagerCalls.where((call) => call.method == 'setFullScreen'),
-      isEmpty,
-    );
 
-    windowManagerCalls.clear();
     final viewportContext = find.byType(MainViewViewport).evaluate().single;
     FullScreenHandler(FullScreenTool()).onSelected(viewportContext);
     await tester.pump();
@@ -2659,10 +2698,7 @@ void main() {
       isFalse,
     );
     expect(find.byType(PadAppBar), findsOneWidget);
-    expect(
-      windowManagerCalls.where((call) => call.method == 'setFullScreen'),
-      isEmpty,
-    );
+    expect(windowCubit.state.fullScreen, isFalse);
 
     router.go('/');
     await pumpUntil(
@@ -2670,6 +2706,40 @@ void main() {
       () => observer.documentBlocCloses == 1,
       'full screen embed close',
     );
+  });
+
+  testWidgets('closing a full screen note restores home and the next note', (
+    tester,
+  ) async {
+    await openEditor(tester);
+    final viewport = tester.element(find.byType(MainViewViewport));
+    FullScreenHandler(FullScreenTool()).onSelected(viewport);
+    await tester.pumpAndSettle();
+    expect(windowCubit.state.fullScreen, isTrue);
+    expect(find.byType(PadAppBar), findsNothing);
+
+    router.pop();
+    await tester.pumpAndSettle();
+    expect(windowCubit.state.fullScreen, isFalse);
+
+    await tester.tap(find.byKey(const ValueKey('open-document')));
+    await pumpUntil(
+      tester,
+      () => find.byType(PadAppBar).evaluate().isNotEmpty,
+      'reopened note app bar',
+    );
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('closing a note preserves an already full screen window', (
+    tester,
+  ) async {
+    await windowCubit.changeFullScreen(true);
+    await openEditor(tester);
+
+    router.pop();
+    await tester.pumpAndSettle();
+    expect(windowCubit.state.fullScreen, isTrue);
   });
 
   testWidgets('normal embed can toggle native full screen', (tester) async {
@@ -2686,15 +2756,11 @@ void main() {
       isFalse,
     );
 
-    windowManagerCalls.clear();
     final viewportContext = find.byType(MainViewViewport).evaluate().single;
     FullScreenHandler(FullScreenTool()).onSelected(viewportContext);
     await tester.pump();
 
-    expect(
-      windowManagerCalls.where((call) => call.method == 'setFullScreen'),
-      isNotEmpty,
-    );
+    expect(windowCubit.state.fullScreen, isTrue);
     expect(find.byType(PadAppBar), findsNothing);
 
     router.go('/');
@@ -2722,7 +2788,6 @@ void main() {
     final fullScreenItem = find.widgetWithText(MenuItemButton, 'Full Screen');
     expect(fullScreenItem, findsOneWidget);
 
-    windowManagerCalls.clear();
     await tester.tap(fullScreenItem);
     await tester.pumpAndSettle();
 
@@ -2731,10 +2796,7 @@ void main() {
       observer.lastDocumentBloc!.editorController.saveCubit.state.fullScreen,
       isTrue,
     );
-    expect(
-      windowManagerCalls.where((call) => call.method == 'setFullScreen'),
-      isNotEmpty,
-    );
+    expect(windowCubit.state.fullScreen, isTrue);
 
     router.go('/');
     await pumpUntil(
@@ -2789,12 +2851,7 @@ void main() {
     );
     expect(windowCubit.state.fullScreen, isFalse);
     expect(find.byType(PadAppBar), findsNothing);
-    expect(
-      windowManagerCalls.where((call) => call.method == 'setFullScreen'),
-      isEmpty,
-    );
 
-    windowManagerCalls.clear();
     final viewportContext = find.byType(MainViewViewport).evaluate().single;
     FullScreenHandler(FullScreenTool()).onSelected(viewportContext);
     await tester.pump();
@@ -2804,10 +2861,7 @@ void main() {
       isTrue,
     );
     expect(find.byType(PadAppBar), findsNothing);
-    expect(
-      windowManagerCalls.where((call) => call.method == 'setFullScreen'),
-      isEmpty,
-    );
+    expect(windowCubit.state.fullScreen, isFalse);
 
     router.go('/');
     await pumpUntil(
@@ -3697,6 +3751,57 @@ void main() {
       'imported document close',
     );
   });
+
+  testWidgets('opening an archive saves its notes and returns home', (
+    tester,
+  ) async {
+    final note = DocumentDefaults.createDocument(name: 'Sketch');
+    final archive = Archive()
+      ..addFile(ArchiveFile.bytes('sketch.bfly', note.exportAsBytes()));
+    await tester.pumpWidget(
+      buildApp(importData: ZipEncoder().encodeBytes(archive)),
+    );
+    router.go('/import');
+    await tester.pump();
+    await pumpUntil(
+      tester,
+      () => find.byType(ProjectPage, skipOffstage: false).evaluate().isEmpty,
+      'return home after importing archive',
+    );
+    expect(observer.documentBlocCreates, 0);
+    final file = await fileSystem.buildDocumentSystem().getAsset('sketch.bfly');
+    expect((file as FileSystemFile<NoteFile>).data?.load()?.name, 'Sketch');
+  });
+
+  for (final confirm in [true, false]) {
+    testWidgets('opening a pack returns home (confirm: $confirm)', (
+      tester,
+    ) async {
+      final pack = DocumentDefaults.createPack().setName('Watercolors');
+      await tester.pumpWidget(buildApp(importData: pack.toFile()));
+      router.go('/import');
+      await pumpUntil(
+        tester,
+        () => find.text('Watercolors').evaluate().isNotEmpty,
+        'pack confirmation',
+      );
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.tap(find.text(confirm ? 'Import' : 'Cancel'));
+      await pumpUntil(
+        tester,
+        () => find.byType(ProjectPage).evaluate().isEmpty,
+        'return home after pack confirmation',
+      );
+      expect(observer.documentBlocCreates, 0);
+      final files = await tester.runAsync(
+        () => fileSystem.buildPackSystem().getFiles(),
+      );
+      expect(
+        files!.map((file) => file.data?.name),
+        confirm ? ['Watercolors'] : isEmpty,
+      );
+    });
+  }
 
   testWidgets('cancelling a newer document warning returns home', (
     tester,

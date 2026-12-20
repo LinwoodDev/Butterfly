@@ -134,15 +134,13 @@ Zobacz [przykład zawartości osadzonej] (/community/embed-example/), aby zobacz
 </script>
 ```
 
-To load document bytes into the embed, send an array of byte values:
+Aby załadować bajty dokumentu do zawartości osadzonej, wyślij tablicę bajtów:
 
 ```javascript
 sendToButterfly('setData', documentBytes);
 ```
 
-The view is separate from the document bytes. To save and restore the same
-camera view, request `getViewState` and store its response with the bytes. Pass
-both to `setData` when loading the document:
+Widok jest niezależny od bajtów dokumentu. Aby zapisać i przywrócić ten sam widok, poproś o `getViewState` i zapisz jego odpowiedź w bajtach. Przekaż do `setData` podczas ładowania dokumentu:
 
 ```javascript
 // Use the message from the getViewState response, or a stored viewChange event.
@@ -187,7 +185,7 @@ Parametry:
 
 ### change
 
-> The `change` event is emitted when the user changes the document.
+> Zdarzenie `change` jest emitowane, gdy użytkownik zmieni dokument.
 
 Parametry:
 
@@ -195,7 +193,7 @@ Parametry:
 
 ### viewChange
 
-> The `viewChange` event is emitted after the camera position, zoom, or rotation changes. Events are debounced while the view is moving.
+> Zdarzenie `viewChange` jest emitowane po zmianie pozycji kamery, powiększeniu lub obracaniu. Wydarzenia są debetowane, gdy widok się zmienia.
 
 Parametry:
 

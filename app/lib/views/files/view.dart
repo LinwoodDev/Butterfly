@@ -1202,9 +1202,6 @@ class FilesViewState extends State<FilesView> {
       return;
     }
     await openFile(context, widget.collapsed, location);
-    if (!widget.collapsed) {
-      reloadFileSystem();
-    }
   }
 
   int _sortAssets(
@@ -1223,16 +1220,15 @@ class FilesViewState extends State<FilesView> {
       if (bStarred && !aStarred) {
         return 1;
       }
-      if (a is FileSystemDirectory<NoteFile>) {
-        return b is FileSystemDirectory<NoteFile>
-            ? a.fileName.compareTo(b.fileName)
-            : -1;
-      }
-      if (b is FileSystemDirectory<NoteFile>) {
-        return 1;
-      }
-      final aFile = a as FileSystemFile<NoteFile>;
-      final bFile = b as FileSystemFile<NoteFile>;
+      final aFolder = a is FileSystemDirectory<NoteFile>;
+      final bFolder = b is FileSystemDirectory<NoteFile>;
+      if (aFolder != bFolder) return aFolder ? -1 : 1;
+
+      int ordered(int comparison) =>
+          _sortOrder == .ascending ? comparison : -comparison;
+      if (_sortBy == .name) return ordered(a.fileName.compareTo(b.fileName));
+      if (aFolder) return a.fileName.compareTo(b.fileName);
+
       FileMetadata? metadata(FileSystemFile<NoteFile> file) {
         final data = file.data;
         if (data == null) {
@@ -1244,39 +1240,18 @@ class FilesViewState extends State<FilesView> {
         );
       }
 
-      switch (_sortBy) {
-        case .name:
-          final compared = aFile.fileName.compareTo(bFile.fileName);
-          return _sortOrder == .ascending ? compared : -compared;
-        case .created:
-          final aCreatedAt = metadata(aFile)?.createdAt ?? aFile.creationTime;
-          final bCreatedAt = metadata(bFile)?.createdAt ?? bFile.creationTime;
-          if (aCreatedAt == null && bCreatedAt == null) {
-            return aFile.fileName.compareTo(bFile.fileName);
-          }
-          if (aCreatedAt == null) {
-            return 1;
-          }
-          if (bCreatedAt == null) {
-            return -1;
-          }
-          final compared = bCreatedAt.compareTo(aCreatedAt);
-          return _sortOrder == .ascending ? compared : -compared;
-        case .modified:
-          final aModifiedAt = metadata(aFile)?.updatedAt ?? aFile.lastModified;
-          final bModifiedAt = metadata(bFile)?.updatedAt ?? bFile.lastModified;
-          if (aModifiedAt == null && bModifiedAt == null) {
-            return aFile.fileName.compareTo(bFile.fileName);
-          }
-          if (aModifiedAt == null) {
-            return 1;
-          }
-          if (bModifiedAt == null) {
-            return -1;
-          }
-          final compared = bModifiedAt.compareTo(aModifiedAt);
-          return _sortOrder == .ascending ? compared : -compared;
+      DateTime? date(FileSystemFile<NoteFile> file) => _sortBy == .created
+          ? metadata(file)?.createdAt ?? file.creationTime
+          : metadata(file)?.updatedAt ?? file.lastModified;
+
+      final aDate = date(a as FileSystemFile<NoteFile>);
+      final bDate = date(b as FileSystemFile<NoteFile>);
+      if (aDate == null && bDate == null) {
+        return a.fileName.compareTo(b.fileName);
       }
+      if (aDate == null) return 1;
+      if (bDate == null) return -1;
+      return ordered(aDate.compareTo(bDate));
     } catch (e) {
       return 0;
     }

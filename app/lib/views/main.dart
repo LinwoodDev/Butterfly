@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:ui';
 
+import 'package:butterfly/api/device_memory.dart';
 import 'package:butterfly/actions/shortcuts.dart';
 import 'package:butterfly/api/close.dart';
 import 'package:butterfly/api/file_system.dart';
@@ -116,6 +117,10 @@ class _ProjectDocumentRuntime {
       debugPrint('Could not update automatic thumbnail: $error');
       debugPrintStack(stackTrace: stackTrace);
     }
+    // Route changes can finish before the automatic thumbnail is saved.
+    if (embedding == null && bloc.state is DocumentLoadSuccess) {
+      bloc.state.fileSystem.notifyDocumentClosed();
+    }
     embedding?.handler?.unregister();
     if (!bloc.isClosed) {
       await bloc.close();
@@ -132,6 +137,8 @@ class _ProjectPageState extends State<ProjectPage> with WidgetsBindingObserver {
   Future<bool>? _exitConfirmation;
   final SearchController _searchController = .new();
   late final CloseSubscription _closeSubscription;
+  late final WindowCubit _windowCubit;
+  late final bool _openedInFullScreen;
   final GlobalKey<MainViewViewportState> _viewportKey = GlobalKey();
   int _loadGeneration = 0;
   int _calibrationGeneration = 0;
@@ -139,6 +146,8 @@ class _ProjectPageState extends State<ProjectPage> with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
+    _windowCubit = context.read<WindowCubit>();
+    _openedInFullScreen = _windowCubit.state.fullScreen;
     WidgetsBinding.instance.addObserver(this);
     WidgetsBinding.instance.addPostFrameCallback((_) => _load());
     _closeSubscription = onPreventClose(context, _preventClose);
@@ -224,7 +233,6 @@ class _ProjectPageState extends State<ProjectPage> with WidgetsBindingObserver {
     final loadGeneration = ++_loadGeneration;
     bool isCurrentLoad() => mounted && loadGeneration == _loadGeneration;
     final settingsCubit = context.read<SettingsCubit>();
-    final windowCubit = context.read<WindowCubit>();
     final fileSystem = context.read<ButterflyFileSystem>();
     final absolute = widget.absolute || (widget.location?.absolute ?? false);
     var location = widget.location?.copyWith(absolute: absolute);
@@ -287,19 +295,6 @@ class _ProjectPageState extends State<ProjectPage> with WidgetsBindingObserver {
       if (mounted) context.go('/');
     }
 
-    bool isEncryptedNote(Object? data) {
-      try {
-        return switch (data) {
-          NoteFile file => file.isEncrypted(),
-          Uint8List bytes => NoteFile(bytes).isEncrypted(),
-          FileSystemFile<NoteFile> file => file.data?.isEncrypted() ?? false,
-          _ => false,
-        };
-      } catch (_) {
-        return false;
-      }
-    }
-
     final pixelRatio = MediaQuery.devicePixelRatioOf(context);
     try {
       if (!absolute && (location?.isRemote ?? false) && remote == null) {
@@ -307,8 +302,11 @@ class _ProjectPageState extends State<ProjectPage> with WidgetsBindingObserver {
           'Storage connection "${location!.remote}" is unavailable',
         );
       }
+      var importHandled = false;
       final globalImportService = ImportService(
         context,
+        onImportHandled: () => importHandled = true,
+        rethrowImportErrors: true,
         storage: remote,
         useDefaultStorage: false,
       );
@@ -383,80 +381,32 @@ class _ProjectPageState extends State<ProjectPage> with WidgetsBindingObserver {
         remote,
         defaultDocument,
       );
-      bool failedToLoad = false;
-      if (data != null) {
-        final encrypted = isEncryptedNote(data);
-        if (data is Uint8List) {
-          loadedDocumentBytes = data;
-        } else if (data is NoteFile) {
-          loadedDocumentBytes = data.data;
-        }
-        document ??= await globalImportService
-            .load(type: type, data: data, document: defaultDocument)
-            .then((e) => e?.export());
-        if (document == null) {
-          if (encrypted) {
-            await cancelLoad();
-            return;
-          }
-          failedToLoad = true;
-        }
-      }
-      if (location != null &&
-          location.path.isNotEmpty &&
-          document == null &&
-          !failedToLoad) {
-        if (!absolute) {
+      if (data == null && location != null && location.path.isNotEmpty) {
+        if (absolute) {
+          data = await documentSystem.loadAbsolute(location.path);
+        } else {
           final asset = await documentSystem.getAsset(location.path);
           if (!isCurrentLoad()) {
             await disposePendingRuntime();
             return;
           }
-          if (asset is FileSystemFile<NoteFile>) {
-            final encrypted = isEncryptedNote(asset);
-            loadedDocumentBytes = asset.data?.data;
-            final NoteData? noteData = await globalImportService
-                .load(
-                  document: defaultDocument,
-                  type: widget.type.isEmpty
-                      ? (fileType ?? widget.type)
-                      : widget.type,
-                  data: asset.data,
-                )
-                .then((e) => e?.export());
-            if (noteData != null) {
-              document = noteData;
-            } else {
-              if (encrypted) {
-                await cancelLoad();
-                return;
-              }
-              failedToLoad = true;
-            }
-          }
-        } else {
-          final data = await documentSystem.loadAbsolute(location.path);
-          if (data != null) {
-            final encrypted = isEncryptedNote(data);
-            loadedDocumentBytes = data;
-            document = await globalImportService
-                .load(
-                  document: defaultDocument,
-                  type: widget.type.isEmpty
-                      ? (fileType ?? widget.type)
-                      : widget.type,
-                  data: data,
-                )
-                .then((e) => e?.export());
-            if (document == null) {
-              if (encrypted) {
-                await cancelLoad();
-                return;
-              }
-              failedToLoad = true;
-            }
-          }
+          if (asset is FileSystemFile<NoteFile>) data = asset;
         }
+      }
+      if (data != null) {
+        if (data is Uint8List) {
+          loadedDocumentBytes = data;
+        } else if (data is NoteFile) {
+          loadedDocumentBytes = data.data;
+        } else if (data is FileSystemFile<NoteFile>) {
+          loadedDocumentBytes = data.data?.data;
+        }
+        final result = await globalImportService.load(
+          type: type,
+          data: data,
+          document: defaultDocument,
+        );
+        document = await result?.export();
       }
       if (document != null) {
         document = await checkFileChanges(context, document);
@@ -473,7 +423,11 @@ class _ProjectPageState extends State<ProjectPage> with WidgetsBindingObserver {
         await disposePendingRuntime();
         return;
       }
-      if (failedToLoad) {
+      if (data != null && document == null) {
+        if (importHandled) {
+          await cancelLoad();
+          return;
+        }
         final transformCubit = TransformCubit(pixelRatio);
         final editorController = EditorController(
           settingsCubit,
@@ -484,7 +438,7 @@ class _ProjectPageState extends State<ProjectPage> with WidgetsBindingObserver {
         final bloc = DocumentBloc.error(
           fileSystem,
           editorController,
-          windowCubit,
+          _windowCubit,
           AppLocalizations.of(context).errorWhileImportingContent,
         );
         setState(() {
@@ -590,7 +544,11 @@ class _ProjectPageState extends State<ProjectPage> with WidgetsBindingObserver {
             ),
           )
           .toList();
-      final assetService = AssetService();
+      final assetService = AssetService(
+        maxImageCacheBytes: DeviceMemory.imageCacheBytes(
+          settingsCubit.state.imageCacheSizeMiB,
+        ),
+      );
       final transformCubit = TransformCubit(pixelRatio);
       transformCubit.teleport(
         Offset(
@@ -653,7 +611,7 @@ class _ProjectPageState extends State<ProjectPage> with WidgetsBindingObserver {
       final bloc = DocumentBloc(
         fileSystem,
         editorController,
-        windowCubit,
+        _windowCubit,
         document,
         location,
         assetService,
@@ -708,7 +666,7 @@ class _ProjectPageState extends State<ProjectPage> with WidgetsBindingObserver {
       final bloc = DocumentBloc.error(
         fileSystem,
         editorController,
-        windowCubit,
+        _windowCubit,
         e.toString(),
         stackTrace,
       );
@@ -752,6 +710,11 @@ class _ProjectPageState extends State<ProjectPage> with WidgetsBindingObserver {
       ProjectPage._exitChecks.remove(exitKey);
     }
     _closeSubscription.dispose();
+    if (!_openedInFullScreen &&
+        !_windowCubit.isClosed &&
+        _windowCubit.state.fullScreen) {
+      unawaited(_windowCubit.changeFullScreen(false));
+    }
     unawaited(_disposeDocumentState());
     _searchController.dispose();
     super.dispose();
@@ -770,6 +733,12 @@ class _ProjectPageState extends State<ProjectPage> with WidgetsBindingObserver {
     return MultiBlocProvider(
       providers: [
         BlocProvider.value(value: runtime.bloc),
+        BlocListener<SettingsCubit, ButterflySettings>(
+          listenWhen: (previous, current) =>
+              previous.imageCacheSizeMiB != current.imageCacheSizeMiB,
+          listener: (context, settings) => runtime.bloc.state.assetService
+              ?.setImageCacheSizeMiB(settings.imageCacheSizeMiB),
+        ),
         BlocProvider.value(value: runtime.transformCubit),
         if (runtime.editorSessionCubit != null)
           BlocProvider.value(value: runtime.editorSessionCubit!),

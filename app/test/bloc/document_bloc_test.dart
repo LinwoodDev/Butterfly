@@ -462,102 +462,121 @@ void main() {
     expect(await selectAtOverlap(), renderers.last.expandedRect);
   });
 
-  test('issue #1374: a moved element stays visible while the viewport cache rebuilds', () async {
-    const size = Size(200, 200);
-    final element = ShapeElement(
-      id: 'moved',
-      firstPosition: const Point(20, 20),
-      secondPosition: const Point(60, 60),
-      property: const ShapeProperty(
-        strokeWidth: 0,
-        shape: RectangleShape(
-          fillPaint: ElementPaint.solid(color: SRGBColor(0xFFF44336)),
+  test(
+    'issue #1374 and #1405: moving an element keeps both layers visible',
+    () async {
+      const size = Size(200, 200);
+      final element = ShapeElement(
+        id: 'moved',
+        firstPosition: const Point(20, 20),
+        secondPosition: const Point(60, 60),
+        property: const ShapeProperty(
+          strokeWidth: 0,
+          shape: RectangleShape(
+            fillPaint: ElementPaint.solid(color: SRGBColor(0xFFF44336)),
+          ),
         ),
-      ),
-    );
-    final controller = editorController;
-    final cubit = controller.rendererCubit;
-    final toolCubit = controller.toolCubit;
-    final handler = SelectHandler(SelectTool());
-    await toolCubit.changeTool(
-      controller,
-      bloc,
-      handler: handler,
-      allowBake: false,
-    );
-    bloc.add(ElementsCreated([element]));
-    await _settleBlocEvents();
-    await cubit.bake(
-      controller,
-      bloc.state as DocumentLoadSuccess,
-      viewportSize: size,
-      reset: true,
-    );
-    final context = _ToolEventContext();
-    final transform = controller.transformCubit.state;
-    when(() => context.getDocumentBloc()).thenReturn(bloc);
-    when(() => context.getCameraTransform()).thenReturn(transform);
-    when(() => context.getToolState()).thenAnswer((_) => toolCubit.state);
-    when(() => context.getViewState()).thenReturn(const EditorViewState());
-    when(() => context.isShiftPressed).thenReturn(false);
-    when(() => context.isAltPressed).thenReturn(false);
-    when(() => context.viewportSize).thenReturn(size);
-    when(() => context.refreshForegrounds())
-        .thenAnswer((_) => bloc.refreshForegrounds());
-
-    const start = Offset(40, 40);
-    const destination = Offset(120, 40);
-    handler.transform(bloc, null, next: cubit.renderers, position: start);
-    await bloc.refresh();
-    await cubit.bakeLock.synchronized(() async {});
-    expect(cubit.state.cameraViewport.baked, isTrue);
-    expect(
-      cubit.state.cameraViewport.rendererStates[element.id],
-      RendererState.hidden,
-    );
-    handler.onScaleUpdate(
-      ScaleUpdateDetails(
-        localFocalPoint: transform.globalToLocal(destination),
-        pointerCount: 1,
-      ),
-      context,
-    );
-    await bloc.refreshForegrounds();
-
-    Future<List<int>> pixelAt(Offset position) async {
-      final state = bloc.state as DocumentLoadSuccess;
-      final bytes = await _renderViewportPixels(
-        state,
+      );
+      final controller = editorController;
+      final cubit = controller.rendererCubit;
+      final toolCubit = controller.toolCubit;
+      final handler = SelectHandler(SelectTool());
+      await toolCubit.changeTool(
         controller,
-        size,
-        foregrounds: toolCubit.state.foregrounds
-            .whereType<ShapeRenderer>()
-            .toList(),
+        bloc,
+        handler: handler,
+        allowBake: false,
       );
-      final point = transform.globalToLocal(position);
-      final index =
-          (point.dy.toInt() * size.width.toInt() + point.dx.toInt()) * 4;
-      return bytes.sublist(index, index + 4);
-    }
-
-    const red = [244, 67, 54, 255];
-    const white = [255, 255, 255, 255];
-    expect(await pixelAt(destination), red);
-    await cubit.bakeLock.synchronized(() async {
-      await handler.onScaleEnd(ScaleEndDetails(), context);
+      final stationary = element.copyWith(
+        id: 'stationary',
+        firstPosition: const Point(20, 100),
+        secondPosition: const Point(60, 140),
+      );
+      bloc.add(ElementsCreated([stationary]));
       await _settleBlocEvents();
-      expect(
-        (cubit.renderers.single.element as ShapeElement).firstPosition.x,
-        100,
+      bloc
+        ..add(const LayerCreated(id: 'top'))
+        ..add(const CurrentLayerChanged('top'));
+      await _settleBlocEvents();
+      bloc.add(ElementsCreated([element]));
+      await _settleBlocEvents();
+      await cubit.bake(
+        controller,
+        bloc.state as DocumentLoadSuccess,
+        viewportSize: size,
+        reset: true,
       );
+      final context = _ToolEventContext();
+      final transform = controller.transformCubit.state;
+      when(() => context.getDocumentBloc()).thenReturn(bloc);
+      when(() => context.getCameraTransform()).thenReturn(transform);
+      when(() => context.getToolState()).thenAnswer((_) => toolCubit.state);
+      when(() => context.getViewState()).thenReturn(const EditorViewState());
+      when(() => context.isShiftPressed).thenReturn(false);
+      when(() => context.isAltPressed).thenReturn(false);
+      when(() => context.viewportSize).thenReturn(size);
+      when(() => context.refreshForegrounds())
+          .thenAnswer((_) => bloc.refreshForegrounds());
+
+      const start = Offset(40, 40);
+      const destination = Offset(120, 40);
+      Future<List<int>> pixelAt(Offset position) async {
+        final state = bloc.state as DocumentLoadSuccess;
+        final bytes = await _renderViewportPixels(
+          state,
+          controller,
+          size,
+          foregrounds: toolCubit.state.foregrounds
+              .whereType<ShapeRenderer>()
+              .toList(),
+        );
+        final point = transform.globalToLocal(position);
+        final index =
+            (point.dy.toInt() * size.width.toInt() + point.dx.toInt()) * 4;
+        return bytes.sublist(index, index + 4);
+      }
+
+      const red = [244, 67, 54, 255];
+      const white = [255, 255, 255, 255];
+      const stationaryCenter = Offset(40, 120);
+      expect(await pixelAt(stationaryCenter), red);
+
+      Renderer<PadElement> moved() =>
+          cubit.renderers.singleWhere((e) => e.id == element.id);
+      handler.transform(bloc, null, next: [moved()], position: start);
+      await bloc.refresh();
+      await cubit.bakeLock.synchronized(() async {});
+      expect(cubit.state.cameraViewport.baked, isTrue);
+      expect(
+        cubit.state.cameraViewport.rendererStates[element.id],
+        RendererState.hidden,
+      );
+      handler.onScaleUpdate(
+        ScaleUpdateDetails(
+          localFocalPoint: transform.globalToLocal(destination),
+          pointerCount: 1,
+        ),
+        context,
+      );
+      await bloc.refreshForegrounds();
+
       expect(await pixelAt(destination), red);
-      expect(await pixelAt(start), white);
-    });
-    await cubit.bakeLock.synchronized(() async {});
-    expect(cubit.state.cameraViewport.baked, isTrue);
-    expect(toolCubit.state.foregrounds.whereType<ShapeRenderer>(), isEmpty);
-    expect(await pixelAt(destination), red);
-  });
+      expect(await pixelAt(stationaryCenter), red);
+      await cubit.bakeLock.synchronized(() async {
+        await handler.onScaleEnd(ScaleEndDetails(), context);
+        await _settleBlocEvents();
+        expect((moved().element as ShapeElement).firstPosition.x, 100);
+        expect(await pixelAt(destination), red);
+        expect(await pixelAt(stationaryCenter), red);
+        expect(await pixelAt(start), white);
+      });
+      await cubit.bakeLock.synchronized(() async {});
+      expect(cubit.state.cameraViewport.baked, isTrue);
+      expect(toolCubit.state.foregrounds.whereType<ShapeRenderer>(), isEmpty);
+      expect(await pixelAt(destination), red);
+      expect(await pixelAt(stationaryCenter), red);
+    },
+  );
 
   test(
     'spacer moves the viewport-facing side along its rotated axis',
@@ -833,6 +852,34 @@ void main() {
       expect(original.span, isNull);
       expect(resized.element.scale, closeTo(2, 1e-6));
       expect(resized.span?.toPlainText(), 'Label');
+    },
+  );
+
+  test(
+    'memory pressure drops the baked image and preserves live strokes',
+    () async {
+      final state = bloc.state as DocumentLoadSuccess;
+      final cubit = editorController.rendererCubit;
+      final stroke = _SolidRectRenderer(
+        ShapeElement(
+          firstPosition: const Point(20, 40),
+          secondPosition: const Point(80, 60),
+        ),
+        const Color(0xff00b8cc),
+        state.currentLayer,
+      );
+      cubit.setViewport(CameraViewport.unbaked(unbakedElements: [stroke]));
+      await cubit.bake(
+        editorController,
+        state,
+        viewportSize: const Size(100, 100),
+      );
+      final cache = cubit.state.cameraViewport.image!;
+      await cubit.trimMemory();
+      expect(cache.debugDisposed, isTrue);
+      expect(cubit.state.cameraViewport.visibleUnbakedElements, [stroke]);
+      await cubit.bake(editorController, state, reset: true);
+      expect(cubit.state.cameraViewport.image, isNotNull);
     },
   );
 
@@ -1601,22 +1648,29 @@ void main() {
     expect(renderer.renderedScale, isNull);
   });
 
-  test('renaming active page updates current page name', () async {
-    final initialState = bloc.state as DocumentLoadSuccess;
-    final secondPageName = initialState.data
-        .getPages(true)
-        .firstWhere((name) => name.endsWith('.Page 2'));
-
-    bloc.add(PageRenamed(secondPageName, 'Renamed Active Page'));
+  test('a page named after another page ID stays independent', () async {
+    final initial = bloc.state as DocumentLoadSuccess;
+    final firstId = initial.data.getPages(true).first;
+    bloc.add(PageRenamed(initial.pageName, firstId));
     await _settleBlocEvents();
 
-    final renamedState = bloc.state as DocumentLoadSuccess;
-    expect(renamedState.pageName, endsWith('.Renamed Active Page'));
-    expect(renamedState.page.layers.first.id, 'second-page-layer');
-    expect(
-      renamedState.data.getPage('Renamed Active Page')?.layers.first.id,
-      'second-page-layer',
+    final renamed = bloc.state as DocumentLoadSuccess;
+    expect(renamed.data.getPages(), ['Page 1', firstId]);
+    expect(renamed.pageName, '1.$firstId');
+    expect(renamed.page.layers.first.id, 'second-page-layer');
+
+    const area = Area(
+      name: 'Only on first',
+      width: 10,
+      height: 10,
+      position: Point(0, 0),
     );
+    bloc.add(AreasDuplicated(area, [firstId]));
+    await _settleBlocEvents();
+
+    final state = bloc.state as DocumentLoadSuccess;
+    expect(state.data.getPage(firstId)?.areas, [area]);
+    expect(state.page.areas, isEmpty);
   });
 
   test('duplicating layers creates new layers with new element ids', () async {
@@ -3100,6 +3154,41 @@ void main() {
       expect(renderer.lastVisibleTransform?.position, const Offset(10, 20));
       expect(renderer.lastVisibleTransform?.size, 1);
       expect(renderer.lastVisibleTransform?.pixelRatio, 10);
+    },
+  );
+
+  test(
+    'renderImage restores renderers when export preparation fails',
+    () async {
+      final state = bloc.state as DocumentLoadSuccess;
+      final cubit = editorController.rendererCubit;
+      final element = ShapeElement(
+        firstPosition: const Point(10, 10),
+        secondPosition: const Point(20, 20),
+      );
+      final active = _VisibleTrackingRenderer(element);
+      final temporary = _VisibleTrackingRenderer(element);
+      final failing = _ThrowingVisibleRenderer(element);
+      cubit.initializedElements.add(active);
+
+      await expectLater(
+        cubit.renderImage(
+          editorController,
+          state.data,
+          state.page,
+          state.info,
+          const ImageExportOptions(width: 100, height: 100, quality: 2),
+          cameraViewport: CameraViewport.unbaked(
+            unbakedElements: [active, temporary, failing],
+          ),
+          docState: state,
+        ),
+        throwsStateError,
+      );
+
+      expect(failing.onVisibleCalls, 1);
+      expect(temporary.onHiddenCalls, 1);
+      expect(active.updateViewTransforms.map((t) => t.pixelRatio), [2, 1]);
     },
   );
 

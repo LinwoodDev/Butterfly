@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:butterfly/actions/new.dart';
 import 'package:butterfly/actions/settings.dart';
 import 'package:butterfly/api/file_system.dart';
@@ -36,6 +38,8 @@ enum _MobileTab { home, files, settings }
 
 class _HomePageState extends State<HomePage> {
   final GlobalKey<FilesViewState> _filesViewKey = GlobalKey();
+  final GlobalKey<RecentFilesViewState> _recentFilesKey = GlobalKey();
+  late final StreamSubscription<void> _documentClosed;
   ExternalStorage? _remote;
   _MobileTab _tab = _MobileTab.home;
 
@@ -43,6 +47,21 @@ class _HomePageState extends State<HomePage> {
   void initState() {
     super.initState();
     _remote = context.read<SettingsCubit>().state.getDefaultRemote();
+    _documentClosed = context
+        .read<ButterflyFileSystem>()
+        .onDocumentClosed
+        .listen((_) => _reloadFiles());
+  }
+
+  @override
+  void dispose() {
+    _documentClosed.cancel();
+    super.dispose();
+  }
+
+  void _reloadFiles() {
+    _filesViewKey.currentState?.reloadFileSystem();
+    _recentFilesKey.currentState?.reload();
   }
 
   void updateRemote(ExternalStorage? remote) {
@@ -204,12 +223,10 @@ class _HomePageState extends State<HomePage> {
                                     _QuickstartHomeView(
                                       remote: _remote,
                                       isMobile: true,
-                                      onReload: () => setState(
-                                        () => _filesViewKey.currentState
-                                            ?.reloadFileSystem(),
-                                      ),
+                                      onReload: _reloadFiles,
                                     ),
                                     RecentFilesView(
+                                      key: _recentFilesKey,
                                       replace: false,
                                       asGrid: true,
                                     ),
@@ -265,10 +282,7 @@ class _HomePageState extends State<HomePage> {
                                       child: _QuickstartHomeView(
                                         remote: _remote,
                                         isMobile: false,
-                                        onReload: () => setState(
-                                          () => _filesViewKey.currentState
-                                              ?.reloadFileSystem(),
-                                        ),
+                                        onReload: _reloadFiles,
                                       ),
                                     ),
                                   ],
@@ -279,10 +293,7 @@ class _HomePageState extends State<HomePage> {
                                     _QuickstartHomeView(
                                       remote: _remote,
                                       isMobile: true,
-                                      onReload: () => setState(
-                                        () => _filesViewKey.currentState
-                                            ?.reloadFileSystem(),
-                                      ),
+                                      onReload: _reloadFiles,
                                     ),
                                     const SizedBox(height: 32),
                                     FilesView(

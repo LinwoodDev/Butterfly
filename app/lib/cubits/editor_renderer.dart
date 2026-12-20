@@ -214,25 +214,39 @@ class RendererCubit(
           (states[id] == .hidden);
     });
     if (cacheInvalidated) {
-      // Draw the live renderers while the cache rebuilds.
-      var elements = renderers;
-      final page = _controller?.activeDocumentState?.page;
-      if (page != null) {
-        final ordered = orderRenderersByPage(page, elements);
-        if (ordered.length == elements.length) elements = ordered;
-      }
-      final visible = viewport.visibleElements.toSet();
-      _retainSpatialIndex(elements, elements);
-      viewport = viewport.unbake(
-        unbakedElements: elements,
-        visibleElements: elements.where(visible.contains).toList(),
-        rendererStates: states,
-      );
+      viewport = _withoutCachedLayers(viewport, states);
     } else {
       viewport = viewport.copyWith(rendererStates: states);
     }
     emit(next.copyWith(cameraViewport: viewport));
   }
+
+  CameraViewport _withoutCachedLayers(
+    CameraViewport viewport,
+    Map<String, RendererState> states,
+  ) {
+    // Draw the live renderers while the cache rebuilds.
+    var elements = renderers;
+    final page = _controller?.activeDocumentState?.page;
+    if (page != null) {
+      final ordered = orderRenderersByPage(page, elements);
+      if (ordered.length == elements.length) elements = ordered;
+    }
+    final visible = viewport.visibleElements.toSet();
+    _retainSpatialIndex(elements, elements);
+    return viewport.unbake(
+      unbakedElements: elements,
+      visibleElements: elements.where(visible.contains).toList(),
+      rendererStates: states,
+    );
+  }
+
+  Future<void> trimMemory() => bakeLock.synchronized(() {
+    if (isClosed) return;
+    final viewport = state.cameraViewport;
+    if (!viewport.baked) return;
+    setViewport(_withoutCachedLayers(viewport, viewport.rendererStates));
+  });
 
   List<Renderer<PadElement>> get renderers =>
       List<Renderer<PadElement>>.from(state.cameraViewport.bakedElements)
@@ -580,7 +594,8 @@ class RendererCubit(
             rendererStatesChanged ||
             !setEquals(cameraViewport.invisibleLayers, invisibleLayers));
     reset = reset || viewChanged;
-    resetAllLayers = resetAllLayers || viewChanged;
+    // Unbaking drops both surrounding layer images even when the view is unchanged.
+    resetAllLayers = resetAllLayers || viewChanged || !cameraViewport.baked;
     final cachedImage = cameraViewport.image;
     final cachedRect = cameraViewport.toRect();
     final cacheMatchesBakeTarget =
@@ -901,37 +916,6 @@ class RendererCubit(
             unbakedElements: rendererCubit.renderers,
             rendererStates: const {},
           );
-    final hiddenRenderers = <Renderer<PadElement>>[];
-    final updatedRenderers = <Renderer<PadElement>>[];
-    final visibleRenderers = <Renderer<PadElement>>[];
-    if (docState != null) {
-      final exportRect = transform.localToGlobalRect(Offset.zero & exportSize);
-      for (final renderer in viewport.unbakedElements) {
-        if (renderer.isVisible(exportRect)) {
-          visibleRenderers.add(renderer);
-          final wasInitialized = rendererCubit.initializedElements.contains(
-            renderer,
-          );
-          if (!wasInitialized) {
-            await renderer.onVisible(
-              controller,
-              docState,
-              transform,
-              exportSize,
-            );
-            hiddenRenderers.add(renderer);
-          } else {
-            await renderer.updateView(
-              controller,
-              docState,
-              transform,
-              exportSize,
-            );
-            updatedRenderers.add(renderer);
-          }
-        }
-      }
-    }
 
     Future<ui.Image> rasterize() async {
       final recorder = ui.PictureRecorder();
@@ -961,8 +945,31 @@ class RendererCubit(
       }
     }
 
+    final hiddenRenderers = <Renderer<PadElement>>[];
+    final updatedRenderers = <Renderer<PadElement>>[];
+    final visibleRenderers = <Renderer<PadElement>>[];
     ui.Image? image;
     try {
+      if (docState != null) {
+        final exportRect = transform.localToGlobalRect(
+          Offset.zero & exportSize,
+        );
+        for (final renderer in viewport.unbakedElements) {
+          if (!renderer.isVisible(exportRect)) continue;
+          visibleRenderers.add(renderer);
+          final wasInitialized = rendererCubit.initializedElements.contains(
+            renderer,
+          );
+          (wasInitialized ? updatedRenderers : hiddenRenderers).add(renderer);
+          await renderer.prepareForExport(
+            controller,
+            docState,
+            transform,
+            exportSize,
+            initialized: wasInitialized,
+          );
+        }
+      }
       image = await rasterize();
       if (image.width != rasterWidth || image.height != rasterHeight) {
         // Impeller scales oversized snapshots down to the GPU's maximum
@@ -984,11 +991,12 @@ class RendererCubit(
             await Future.wait(
               visibleRenderers.map(
                 (renderer) => Future.sync(
-                  () => renderer.updateView(
+                  () => renderer.prepareForExport(
                     controller,
                     docState,
                     transform,
                     exportSize,
+                    initialized: true,
                   ),
                 ),
               ),

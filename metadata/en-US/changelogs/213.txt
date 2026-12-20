@@ -1,0 +1,5 @@
+* Close full-screen navigator dialog after selecting a page, waypoint, area, or component ([#1412](https://github.com/LinwoodDev/Butterfly/issues/1412))
+* Fix overlapping content when switching between settings pages on mobile
+* Update window_manager to 0.7.2
+
+Read more here: https://linwood.dev/butterfly/2.6.5-rc.1

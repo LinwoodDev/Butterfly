@@ -3,10 +3,13 @@ import 'dart:io';
 import 'dart:math' as math;
 import 'dart:ui';
 
+import 'package:butterfly/api/device_memory.dart';
 import 'package:butterfly/actions/shortcuts.dart';
 import 'package:butterfly/api/connection_icon.dart';
 import 'package:butterfly/api/file_system.dart';
 import 'package:butterfly/api/open.dart';
+import 'package:butterfly/api/system_information.dart';
+import 'package:butterfly/dialogs/bug_report.dart';
 import 'package:butterfly/cubits/settings.dart';
 import 'package:butterfly/dialogs/input.dart';
 import 'package:butterfly/dialogs/collaboration/options.dart';
@@ -61,7 +64,7 @@ final settingsTree = SettingsLeapTree<ButterflySettings>({
   'connections': _connectionsSettingsPage,
   'experiments': _experimentsSettingsPage,
   'logs': _logsSettingsPage,
-});
+}, appBarBuilder: settingsLeapWindowAppBar<SettingsCubit, ButterflySettings>);
 
 void _resetSettingsPage(
   BuildContext context,
@@ -79,7 +82,7 @@ void openSettingsPage(BuildContext context, String id) {
     context,
     SettingsDetailsPage(id: id, inView: true),
   )) {
-    context.push('/settings/${id.replaceAll('.', '/')}');
+    context.push('/settings/${settingsLeapPagePath(id)}');
   }
 }
 
@@ -105,27 +108,14 @@ class SettingsPage extends StatelessWidget {
         title: (context) => AppLocalizations.of(context).settings,
         searchHint: (context) => AppLocalizations.of(context).search,
         isDialog: inView,
-        compactWidth: inView ? 800 : LeapBreakpoints.compact,
         onOpenPage: inView
             ? null
             : (context, id, page, focusedId) {
                 context.go(
-                  '/settings/${id.replaceAll('.', '/')}',
+                  '/settings/${settingsLeapPagePath(id)}',
                   extra: focusedId,
                 );
               },
-        closeButton: IconButton.outlined(
-          icon: const PhosphorIcon(PhosphorIconsLight.x),
-          onPressed: () {
-            final navigator = Navigator.of(context, rootNavigator: inView);
-            if (inView) {
-              navigator.pop();
-            } else {
-              navigator.maybePop();
-            }
-          },
-          tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-        ),
       ),
     );
 
@@ -155,20 +145,12 @@ class SettingsDetailsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Search whole tree for page with id
-    SettingsLeapPage<ButterflySettings>? findPage(
-      Map<String, SettingsLeapPage<ButterflySettings>> tree,
-      String id,
-    ) {
-      for (final entry in tree.entries) {
-        if (entry.key == id) return entry.value;
-        final page = findPage(entry.value.children, id);
-        if (page != null) return page;
-      }
-      return null;
-    }
-
-    final page = settingsTree.pageById(id) ?? findPage(settingsTree.pages, id);
+    final page =
+        settingsTree.pageById(id) ??
+        settingsTree.pageIds
+            .where((key) => key.endsWith('.$id'))
+            .map(settingsTree.pageById)
+            .firstOrNull;
     if (page == null) {
       return Scaffold(
         appBar: inView
@@ -183,6 +165,7 @@ class SettingsDetailsPage extends StatelessWidget {
       builder: (context, state) => SettingsLeapGeneratedPage<ButterflySettings>(
         page: page,
         pageId: id,
+        appBarBuilder: settingsTree.appBarBuilder,
         focusedId: focusedId,
         state: state,
         inView: inView,
@@ -193,20 +176,3 @@ class SettingsDetailsPage extends StatelessWidget {
     );
   }
 }
-
-PreferredSizeWidget _butterflyAppBar(
-  BuildContext context,
-  ButterflySettings state,
-  bool inView,
-  Widget title,
-  List<Widget>? actions,
-) => inView
-    ? AppBar(
-        title: title,
-        backgroundColor: Colors.transparent,
-        actions: actions ?? const [],
-      )
-    : WindowTitleBar<SettingsCubit, ButterflySettings>(
-        title: title,
-        actions: actions ?? const [],
-      );

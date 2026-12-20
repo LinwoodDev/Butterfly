@@ -40,6 +40,60 @@ void main() {
   });
 
   test(
+    'image budget evicts least recently used handles, preserving clones',
+    () async {
+      final cache = AssetService(maxImageCacheBytes: 32);
+      addTearDown(cache.dispose);
+      final png = img.encodePng(img.Image(width: 2, height: 2));
+      final data = empty
+          .setAsset('a', png)
+          .setAsset('b', png)
+          .setAsset('c', png);
+      final first = (await cache.getImage('a', data))!;
+      addTearDown(first.dispose);
+      (await cache.getImage('b', data))!.dispose();
+      (await cache.getImage('a', empty))!.dispose();
+      (await cache.getImage('c', data))!.dispose();
+      expect(cache.cachedImageBytes, 32);
+      expect(await cache.getImage('b', empty), isNull);
+      (await cache.getImage('a', empty))!.dispose();
+      cache.trimMemory();
+      expect(cache.cachedImageBytes, 0);
+      expect(await cache.getImage('a', empty), isNull);
+      expect(await first.toByteData(), isNotNull);
+    },
+  );
+
+  test('concurrent oversized reads survive eviction and pressure', () async {
+    final png = img.encodePng(img.Image(width: 4, height: 2));
+    final data = empty.setAsset('photo.png', png);
+    for (final pressure in [false, true]) {
+      final cache = AssetService(maxImageCacheBytes: pressure ? 64 : 16);
+      addTearDown(cache.dispose);
+      final a = cache.getImage('photo.png', data);
+      final b = cache.getImage('photo.png', data);
+      if (pressure) cache.trimMemory();
+      (await a)!.dispose();
+      final other = (await b)!;
+      expect(await other.toByteData(), isNotNull);
+      other.dispose();
+      expect(cache.cachedImageBytes, 0);
+    }
+  });
+
+  test('invalidation removes original and scaled variants together', () async {
+    final png = img.encodePng(img.Image(width: 8, height: 16));
+    final data = empty.setAsset('photo.png', png);
+    final small = (await service.getImage('photo.png', data, maxDimension: 4))!;
+    expect((small.width, small.height), (2, 4));
+    small.dispose();
+    (await service.getImage('photo.png', data))!.dispose();
+    expect(service.cachedImageBytes, (128 + 8) * 4);
+    await service.invalidateImage('photo.png');
+    expect(service.cachedImageBytes, 0);
+  });
+
+  test(
     'missing PDF and byte cache entries can recover when bytes arrive',
     () async {
       expect(await service.getPdfDocument(source, empty), isNull);

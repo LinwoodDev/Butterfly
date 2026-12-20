@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:butterfly/dialogs/bug_report.dart';
 import 'package:butterfly/api/file_system.dart';
 import 'package:butterfly/api/save.dart';
 import 'package:butterfly/bloc/document_bloc.dart';
@@ -63,8 +64,7 @@ Widget buildDataDirectorySetting(
               textDirection: .ltr,
             ),
             tooltip: AppLocalizations.of(context).defaultPath,
-            onPressed: () =>
-                changePath(context, context.read<SettingsCubit>(), ''),
+            onPressed: () => changeDataDirectory(context, path: ''),
           )
         : null,
   );
@@ -112,27 +112,39 @@ Future<void> _changeDefaultFileName(
   }
 }
 
-Future<void> changeDataDirectory(BuildContext context) async {
+Future<void> changeDataDirectory(BuildContext context, {String? path}) async {
   try {
     final settingsCubit = context.read<SettingsCubit>();
-    final selectedDir = Platform.isAndroid
+    path ??= Platform.isAndroid
         ? await AndroidSafDirectoryFileSystem.pickDirectory()
         : await SystemFileDialogs.getDirectoryPath();
-    if (selectedDir != null) {
-      if (!context.mounted) return;
-      await changePath(context, settingsCubit, selectedDir);
+    if (path == null || !context.mounted) return;
+    await changePath(context, settingsCubit, path);
+  } catch (e, stackTrace) {
+    if (context.mounted) {
+      await _showDirectoryError(context, e.toString(), stackTrace);
     }
-  } catch (e) {
-    if (!context.mounted) return;
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(AppLocalizations.of(context).error),
-        content: Text(e.toString()),
-      ),
-    );
   }
 }
+
+Future<void> _showDirectoryError(
+  BuildContext context,
+  String message, [
+  StackTrace? stackTrace,
+]) => showDialog<void>(
+  context: context,
+  builder: (context) => AlertDialog(
+    title: Text(AppLocalizations.of(context).error),
+    content: Text(message),
+    actions: [
+      ReportBugButton(message: message, stackTrace: stackTrace),
+      TextButton(
+        onPressed: () => Navigator.pop(context),
+        child: Text(MaterialLocalizations.of(context).closeButtonLabel),
+      ),
+    ],
+  ),
+);
 
 Future<void> changePath(
   BuildContext context,
@@ -141,6 +153,7 @@ Future<void> changePath(
 ) async {
   var oldPath = settingsCubit.state.documentPath;
   final defaultPath = await getButterflyDirectory(usePrefs: false);
+  if (!context.mounted) return;
   if (oldPath.isEmpty) {
     oldPath = defaultPath;
   }
@@ -197,16 +210,20 @@ Future<void> changePath(
     ),
   );
 
-  if (confirm != true) return;
+  if (confirm != true || !context.mounted) return;
 
   final documentSystem = context
       .read<ButterflyFileSystem>()
       .buildDocumentSystem();
-  if (!(await documentSystem.moveAbsolute(oldPath, movedPath)) &&
-      newPath.isNotEmpty) {
-    return;
+  if (oldPath != movedPath &&
+      !await documentSystem.moveAbsolute(oldPath, movedPath)) {
+    if (!context.mounted) return;
+    return _showDirectoryError(
+      context,
+      AppLocalizations.of(context).dataDirectoryMoveFailed,
+    );
   }
-  settingsCubit.changeDocumentPath(newPath);
+  await settingsCubit.changeDocumentPath(newPath);
 }
 
 Future<void> openSyncModeModal(BuildContext context) => showLeapBottomSheet(

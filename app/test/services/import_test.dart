@@ -21,6 +21,36 @@ import '../helpers/mocks.dart';
 class _Clipboard extends Mock implements ClipboardManager {}
 
 void main() {
+  testWidgets('importing a pack into a note bundles it on export', (
+    tester,
+  ) async {
+    late BuildContext context;
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Builder(
+          builder: (value) {
+            context = value;
+            return const SizedBox();
+          },
+        ),
+      ),
+    );
+    final pack = DocumentDefaults.createPack().setName('Watercolors');
+    final document = DocumentDefaults.createDocument();
+    final importing = ImportService(
+      context,
+      useDefaultStorage: false,
+    ).importBfly(pack.exportAsBytes(), document: document);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Import'));
+    await tester.pumpAndSettle();
+    final result = await importing;
+    final exported = await tester.runAsync(() => result!.export());
+    expect(exported!.getBundledPack('Watercolors')?.name, 'Watercolors');
+  });
+
   testWidgets('pasting a copied image imports it into a different note', (
     tester,
   ) async {
@@ -104,6 +134,25 @@ void main() {
       expect(await fileSystem.getAsset('imported/.._outside'), isNotNull);
     },
   );
+
+  testWidgets('archives without notes remain unhandled', (tester) async {
+    await tester.pumpWidget(const SizedBox());
+    var handled = false;
+    final service = ImportService(
+      tester.element(find.byType(SizedBox)),
+      onImportHandled: () => handled = true,
+      useDefaultStorage: false,
+    );
+    final archive = Archive()
+      ..addFile(ArchiveFile.bytes('readme.txt', utf8.encode('Hello')));
+    final result = await service.import(
+      AssetFileType.archive,
+      ZipEncoder().encodeBytes(archive),
+      fileSystem: buildMockDocumentFileSystem(),
+    );
+    expect(result, isNull);
+    expect(handled, isFalse);
+  });
 
   for (final entry in [
     '../outside.bfly',

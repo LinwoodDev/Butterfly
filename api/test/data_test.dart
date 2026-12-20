@@ -13,9 +13,53 @@ DocumentPage _pageWithLayer(String layerId) =>
     DocumentPage(layers: [DocumentLayer(id: layerId)]);
 
 void main() {
+  test('saved elements expose a safe shear without changing their data', () {
+    final legacyAngles = [
+      -450.0,
+      -270.0,
+      -90.0,
+      -89.999,
+      89.999,
+      90.0,
+      270.0,
+      450.0,
+    ];
+    final legacyElements = [
+      for (final angle in legacyAngles)
+        ShapeElement(
+          id: 'legacy-$angle',
+          firstPosition: const Point(10, 20),
+          secondPosition: const Point(100, 200),
+          rotation: 45,
+          shear: tan(angle * pi / 180),
+        ),
+    ];
+    final validElement = ShapeElement(
+      id: 'valid-shear',
+      shear: tan(45.25 * pi / 180),
+    );
+    final (note, pageName) = NoteData(Archive()).setPage(
+      DocumentPage(
+        layers: [
+          DocumentLayer(content: [...legacyElements, validElement]),
+        ],
+      ),
+      'Sheared elements',
+    );
+    final reopened = NoteData(ZipDecoder().decodeBytes(note.exportAsBytes()));
+    final elements = reopened.getPage(pageName)!.content;
+    expect(elements, [...legacyElements, validElement]);
+    expect(elements.map((element) => element.safeShear), [
+      for (final legacy in legacyElements)
+        legacy.shear.sign * tan(89 * pi / 180),
+      validElement.shear,
+    ]);
+  });
+
   test('document search includes Markdown from the unsaved current page', () {
-    final (data, pageName) = NoteData(Archive())
+    final (note, pageName) = NoteData(Archive())
         .setPage(const DocumentPage(), 'Notes');
+    final (data, _) = note.addPage(const DocumentPage(), pageName);
     final markdown = MarkdownElement(
       text: '# Meeting notes',
       position: const Point(12, 34),
@@ -82,6 +126,30 @@ void main() {
 
       expect(tool.combinePaths, isFalse);
       expect(element.combineId, isNull);
+    });
+  });
+
+  group('Select tool aspect ratio preference', () {
+    test('older Select tool JSON defaults Keep aspect ratio to off', () {
+      final tool = Tool.fromJson({'type': 'select'}) as SelectTool;
+
+      expect(tool.keepAspectRatio, isFalse);
+      expect(tool.scaleStrokeWidths, isFalse);
+
+      final legacyTool = Tool.fromJson({
+        'type': 'select',
+        'proportionalResizing': true,
+      }) as SelectTool;
+      expect(legacyTool.scaleStrokeWidths, isTrue);
+    });
+
+    test('Aspect ratio and stroke-width scaling are saved independently', () {
+      final tool = SelectTool(keepAspectRatio: true, scaleStrokeWidths: true);
+      final restored = Tool.fromJson(tool.toJson()) as SelectTool;
+
+      expect(restored.keepAspectRatio, isTrue);
+      expect(restored.scaleStrokeWidths, isTrue);
+      expect(restored.toJson()['proportionalResizing'], isTrue);
     });
   });
 
@@ -182,61 +250,44 @@ void main() {
     });
 
     test('addPage keeps existing page when name collides', () {
-      var data = NoteData(Archive());
-      const firstPage = DocumentPage(
-        layers: [DocumentLayer(id: 'first-layer')],
-      );
-      const secondPage = DocumentPage(
-        layers: [DocumentLayer(id: 'second-layer')],
-      );
-
-      final (withFirstPage, firstPageName) = data.addPage(
-        firstPage,
+      final (note, first) = NoteData(Archive())
+          .addPage(_pageWithLayer('A'), 'Page');
+      final (data, second) = note.addPage(
+        _pageWithLayer('B'),
         'Page',
         addNumber: false,
       );
-      data = withFirstPage;
 
-      final (withSecondPage, secondPageName) = data.addPage(
-        secondPage,
-        'Page',
-        addNumber: false,
-      );
-      data = withSecondPage;
-
-      expect(firstPageName, isNot(equals(secondPageName)));
-      expect(data.getPages().length, 2);
-      expect(data.getPage(firstPageName)?.layers.first.id, 'first-layer');
-      expect(data.getPage(secondPageName)?.layers.first.id, 'second-layer');
-      expect(data.getRawPage(firstPageName), isNotEmpty);
-      expect(data.getPages(), contains('Page 2'));
+      expect(data.getPages(), ['Page', 'Page 2']);
+      expect(data.getPage(first)?.layers.first.id, 'A');
+      expect(data.getPage(second)?.layers.first.id, 'B');
     });
 
-    test('renamePage does not overwrite existing target name', () {
+    test('renamePage only adds a suffix for a duplicate display name', () {
       var data = NoteData(Archive());
-      const firstPage = DocumentPage(
-        layers: [DocumentLayer(id: 'first-layer')],
-      );
-      const secondPage = DocumentPage(
-        layers: [DocumentLayer(id: 'second-layer')],
-      );
+      (data, _) = data.setPage(_pageWithLayer('A'), 'A');
+      (data, _) = data.setPage(_pageWithLayer('B'), 'B');
 
-      final (withFirstPage, firstPageName) = data.setPage(firstPage, 'A');
-      data = withFirstPage;
-      final (withSecondPage, secondPageName) = data.setPage(secondPage, 'B');
-      data = withSecondPage;
+      final (duplicate, second) = data.renamePage('1.B', 'A');
+      expect(duplicate.getPages(), ['A', 'A 2']);
 
-      final (renamedData, renamedPageName) = data.renamePage(
-        secondPageName,
-        'A',
-      );
-      data = renamedData;
+      final (renamed, id) = duplicate.renamePage(second, '0.A');
+      final reopened = NoteData.fromData(renamed.exportAsBytes());
+      expect(reopened.getPagesWithNames(), [('A', '0.A'), ('0.A', id)]);
+      expect(reopened.getPage('0.A')?.layers.first.id, 'A');
+      expect(reopened.getPage(id)?.layers.first.id, 'B');
+    });
 
-      expect(data.getPages().length, 2);
-      expect(renamedPageName, isNot(equals(firstPageName)));
-      expect(data.getPage('A')?.layers.first.id, 'first-layer');
-      expect(data.getPage(renamedPageName)?.layers.first.id, 'second-layer');
-      expect(data.getPages(), contains('A 2'));
+    test('renaming to a later page ID leaves gaps and content intact', () {
+      var data = NoteData(Archive());
+      for (final name in ['A', 'B', 'C']) {
+        (data, _) = data.setPage(_pageWithLayer(name), name);
+      }
+      final (renamed, _) = data.removePage('1.B').renamePage('0.A', '2.C');
+
+      expect(renamed.getPages(true), ['0.2.C', '2.C']);
+      expect(renamed.getPage('0.2.C')?.layers.first.id, 'A');
+      expect(renamed.getPage('2.C')?.layers.first.id, 'C');
     });
 
     test('setPage updates existing page when using display name', () {
@@ -254,24 +305,16 @@ void main() {
       expect(data.getPage('Main')?.layers.first.id, 'updated-layer');
     });
 
-    test('reorderPage keeps display names and updates indices', () {
-      var data = NoteData(Archive());
-      final firstPage = _pageWithLayer('first-layer');
-      final secondPage = _pageWithLayer('second-layer');
+    test('reorderPage preserves names that match other page IDs', () {
+      final (note, first) = NoteData(Archive())
+          .addPage(_pageWithLayer('A'), '1.B');
+      final (data, second) = note.addPage(_pageWithLayer('B'), 'B');
 
-      final (withFirstPage, firstPageName) = data.setPage(firstPage, 'A');
-      data = withFirstPage;
-      final (withSecondPage, secondPageName) = data.setPage(secondPage, 'B');
-      data = withSecondPage;
+      final moved = data.reorderPage(first, data.getPages().length);
 
-      final moveToEndIndex = data.getPages().length;
-      data = data.reorderPage(firstPageName, moveToEndIndex);
-
-      final pagesWithNames = data.getPagesWithNames();
-      expect(pagesWithNames.map((e) => e.$1).toList(), ['B', 'A']);
-      expect(data.getPage('A')?.layers.first.id, 'first-layer');
-      expect(data.getPage('B')?.layers.first.id, 'second-layer');
-      expect(data.getPageIndex(secondPageName), 1);
+      expect(moved.getPagesWithNames(), [('B', second), ('1.B', '2.1.B')]);
+      expect(moved.getPage('2.1.B')?.layers.first.id, 'A');
+      expect(moved.getPage(second)?.layers.first.id, 'B');
     });
 
     test('renamePage returns unchanged data if source page is missing', () {

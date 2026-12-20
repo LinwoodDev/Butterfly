@@ -529,8 +529,8 @@ String _buildXoppXml(NoteData document) {
     attributes: {'creator': 'Butterfly', 'fileversion': '5'},
     nest: () {
       builder.element('title', nest: document.getMetadata()?.name ?? '');
-      for (final pageName in document.getPages()) {
-        final page = document.getPage(pageName);
+      for (final pageId in document.getPages(true)) {
+        final page = document.getPage(pageId);
         if (page == null) continue;
         final exportAreas = page.areas.isEmpty ? <Area?>[null] : page.areas;
         for (final pageArea in exportAreas) {

@@ -28,6 +28,7 @@ class SelectHandler extends Handler<SelectTool> {
     _selected = next ?? _selected;
     _submitTransform(bloc);
     _updateSelectionRect(-bloc.editorController.transformCubit.state.rotation);
+    _selectionManager.setKeepAspectRatio(data.keepAspectRatio);
     _selectionManager.startTransformWithCorner(corner, position);
     _duplicate = duplicate;
     bloc.refresh();
@@ -201,7 +202,7 @@ class SelectHandler extends Handler<SelectTool> {
             scaleY: transform.scaleY,
             scaleRotation: angle,
             rotation: transform.rotation,
-            scaleStrokeWidth: data.proportionalResizing,
+            scaleStrokeWidth: data.scaleStrokeWidths,
           ) ??
           (forForeground ? BorrowedElementRenderer(renderer) : renderer);
     }).toList();
@@ -337,7 +338,7 @@ class SelectHandler extends Handler<SelectTool> {
     _syncSelectionRotation(transform);
     final globalPos = transform.localToGlobal(localPosition);
     if (_selectionManager.contains(globalPos)) {
-      _selectionManager.toggleTransformMode();
+      _selectionManager.toggleMovementMode();
       context.refresh();
       return;
     }
@@ -518,6 +519,7 @@ class SelectHandler extends Handler<SelectTool> {
     _selectionManager.updateModifiers(
       proportional: context.isShiftPressed,
       centered: context.isAltPressed,
+      keepAspectRatio: data.keepAspectRatio,
     );
     _selectionManager.updateCurrentPosition(
       position,
