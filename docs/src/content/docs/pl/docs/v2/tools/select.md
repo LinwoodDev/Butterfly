@@ -16,10 +16,10 @@ After selecting an element, open its properties to edit values such as position 
 
 The **Proportional resizing** section contains two independent options:
 
-| Opcja               |  Domyślny | Opis                                                                                                                         |
-| ------------------- | :-------: | ---------------------------------------------------------------------------------------------------------------------------- |
-| Keep aspect ratio   | Wyłączony | Preserve the selected elements' proportions when resizing. Hold Shift to constrain when off. |
-| Scale stroke widths | Wyłączony | Scale the width of element strokes proportionally when resizing.                                             |
+| Opcja              |  Domyślny | Opis                                                                                                                         |
+| ------------------ | :-------: | ---------------------------------------------------------------------------------------------------------------------------- |
+| Zachowaj proporcje | Wyłączony | Preserve the selected elements' proportions when resizing. Hold Shift to constrain when off. |
+| Szerokość uderzeń  | Wyłączony | Scale the width of element strokes proportionally when resizing.                                             |
 
 The lock control in the selection outline constrains movement only. It does not affect aspect-ratio preservation.
 
