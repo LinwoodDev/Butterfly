@@ -16,10 +16,10 @@ After selecting an element, open its properties to edit values such as position 
 
 The **Proportional resizing** section contains two independent options:
 
-| Вариант             | По умолчанию | Описание                                                                                                                     |
-| ------------------- | :----------: | ---------------------------------------------------------------------------------------------------------------------------- |
-| Keep aspect ratio   |     Выкл     | Preserve the selected elements' proportions when resizing. Hold Shift to constrain when off. |
-| Scale stroke widths |     Выкл     | Scale the width of element strokes proportionally when resizing.                                             |
+| Вариант                        | По умолчанию | Описание                                                                                                                     |
+| ------------------------------ | :----------: | ---------------------------------------------------------------------------------------------------------------------------- |
+| Сохранять пропорции            |     Выкл     | Preserve the selected elements' proportions when resizing. Hold Shift to constrain when off. |
+| Масштабирование ширины штрихов |     Выкл     | Scale the width of element strokes proportionally when resizing.                                             |
 
 The lock control in the selection outline constrains movement only. It does not affect aspect-ratio preservation.
 
