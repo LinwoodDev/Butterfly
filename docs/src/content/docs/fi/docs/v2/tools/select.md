@@ -16,10 +16,10 @@ After selecting an element, open its properties to edit values such as position 
 
 The **Proportional resizing** section contains two independent options:
 
-| Valinta             | Oletus | Kuvaus                                                                                                                       |
-| ------------------- | :----: | ---------------------------------------------------------------------------------------------------------------------------- |
-| Keep aspect ratio   |  Pois  | Preserve the selected elements' proportions when resizing. Hold Shift to constrain when off. |
-| Scale stroke widths |  Pois  | Scale the width of element strokes proportionally when resizing.                                             |
+| Valinta                     | Oletus | Kuvaus                                                                                                                       |
+| --------------------------- | :----: | ---------------------------------------------------------------------------------------------------------------------------- |
+| Säilytä kuvasuhde           |  Pois  | Preserve the selected elements' proportions when resizing. Hold Shift to constrain when off. |
+| Skaalaa halvauksen leveydet |  Pois  | Scale the width of element strokes proportionally when resizing.                                             |
 
 The lock control in the selection outline constrains movement only. It does not affect aspect-ratio preservation.
 
