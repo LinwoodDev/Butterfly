@@ -16,10 +16,10 @@ After selecting an element, open its properties to edit values such as position 
 
 The **Proportional resizing** section contains two independent options:
 
-| Valgmulighed        | Standard | Varebeskrivelse                                                                                                              |
-| ------------------- | :------: | ---------------------------------------------------------------------------------------------------------------------------- |
-| Keep aspect ratio   |    Fra   | Preserve the selected elements' proportions when resizing. Hold Shift to constrain when off. |
-| Scale stroke widths |    Fra   | Scale the width of element strokes proportionally when resizing.                                             |
+| Valgmulighed         | Standard | Varebeskrivelse                                                                                                              |
+| -------------------- | :------: | ---------------------------------------------------------------------------------------------------------------------------- |
+| Behold aspektforhold |    Fra   | Preserve the selected elements' proportions when resizing. Hold Shift to constrain when off. |
+| Skalér slagbredde    |    Fra   | Scale the width of element strokes proportionally when resizing.                                             |
 
 The lock control in the selection outline constrains movement only. It does not affect aspect-ratio preservation.
 
