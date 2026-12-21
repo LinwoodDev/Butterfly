@@ -22,7 +22,7 @@ The **Document states** page under Behaviors controls which editor state Butterf
 
 Other Behavior settings control canvas navigation, rendering, and how imported material is placed. For example, **Spread to pages** affects page based imports, while **Image scale** changes the size used for imported images.
 
-### Image cache size
+### Tamaño caché de imagen
 
 **Settings → Behaviors → Image cache size** limits how much memory Butterfly uses to cache images **per open document**. A larger cache can make scrolling through image-heavy notes smoother.
 
