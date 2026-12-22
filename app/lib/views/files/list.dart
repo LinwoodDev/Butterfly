@@ -144,6 +144,7 @@ extension on FileSyncStatus {
 class FileEntityListTile extends StatelessWidget {
   final String? modifiedText, createdText;
   final bool active, editable, collapsed;
+  final bool reserveDateSpace;
   final bool? selected;
   final PhosphorIconData icon;
   final VoidCallback onTap, onDelete, onReload;
@@ -162,6 +163,7 @@ class FileEntityListTile extends StatelessWidget {
     this.active = false,
     this.editable = false,
     this.collapsed = false,
+    this.reserveDateSpace = false,
     required this.icon,
     required this.onTap,
     required this.onDelete,
@@ -216,46 +218,46 @@ class FileEntityListTile extends StatelessWidget {
                     ),
                     child: Builder(
                       builder: (context) {
+                        final dateStyle = TextTheme.of(context).bodySmall
+                            ?.copyWith(color: colorScheme.outline);
+                        Widget date(
+                          String value,
+                          String label,
+                          PhosphorIconData icon,
+                        ) => Tooltip(
+                          message: label,
+                          child: Row(
+                            mainAxisSize: .min,
+                            children: [
+                              PhosphorIcon(
+                                icon,
+                                size: 12,
+                                color: colorScheme.outline,
+                              ),
+                              const SizedBox(width: 2),
+                              Flexible(
+                                child: Text(
+                                  value,
+                                  maxLines: 1,
+                                  overflow: .ellipsis,
+                                  style: dateStyle,
+                                ),
+                              ),
+                            ],
+                          ),
+                        );
                         final info = [
                           if (modifiedText != null)
-                            Tooltip(
-                              message: AppLocalizations.of(context).modified,
-                              child: Row(
-                                mainAxisSize: .min,
-                                children: [
-                                  PhosphorIcon(
-                                    PhosphorIconsLight.clockCounterClockwise,
-                                    size: 12,
-                                    color: colorScheme.outline,
-                                  ),
-                                  const SizedBox(width: 2),
-                                  Text(
-                                    modifiedText!,
-                                    style: TextTheme.of(context).bodySmall
-                                        ?.copyWith(color: colorScheme.outline),
-                                  ),
-                                ],
-                              ),
+                            date(
+                              modifiedText!,
+                              AppLocalizations.of(context).modified,
+                              PhosphorIconsLight.clockCounterClockwise,
                             ),
                           if (createdText != null)
-                            Tooltip(
-                              message: AppLocalizations.of(context).created,
-                              child: Row(
-                                mainAxisSize: .min,
-                                children: [
-                                  PhosphorIcon(
-                                    PhosphorIconsLight.plus,
-                                    size: 12,
-                                    color: colorScheme.outline,
-                                  ),
-                                  const SizedBox(width: 2),
-                                  Text(
-                                    createdText!,
-                                    style: TextTheme.of(context).bodySmall
-                                        ?.copyWith(color: colorScheme.outline),
-                                  ),
-                                ],
-                              ),
+                            date(
+                              createdText!,
+                              AppLocalizations.of(context).created,
+                              PhosphorIconsLight.plus,
                             ),
                         ];
                         final leading = PhosphorIcon(
@@ -334,7 +336,15 @@ class FileEntityListTile extends StatelessWidget {
                                           ),
                                           if (!isDesktop && !collapsed) ...[
                                             const SizedBox(height: 6),
-                                            Wrap(spacing: 4, children: info),
+                                            // Reserve both lines even when dates are missing.
+                                            if (reserveDateSpace) ...[
+                                              ...info,
+                                              if (modifiedText == null)
+                                                Text('', style: dateStyle),
+                                              if (createdText == null)
+                                                Text('', style: dateStyle),
+                                            ] else
+                                              Wrap(spacing: 4, children: info),
                                           ],
                                         ],
                                       ),

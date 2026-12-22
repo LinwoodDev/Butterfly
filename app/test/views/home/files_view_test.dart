@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:archive/archive.dart';
 import 'package:butterfly/api/file_system.dart';
@@ -243,6 +244,43 @@ void main() {
       },
     );
   }
+
+  testWidgets('list keeps tap targets in place while note details load', (
+    tester,
+  ) async {
+    final documents = fileSystem.documents;
+    final note = NoteData(Archive())
+        .setMetadata(DocumentDefaults.createMetadata(name: 'Alpha'))
+        .setThumbnail(
+          base64Decode(
+            'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=',
+          ),
+        );
+    await documents.updateFile('/notes/Alpha.bfly', note.toFile());
+    final contents = Completer<void>();
+    documents.beforeFileContents = contents;
+    await pumpFilesPage(tester, sortBy: SortBy.name);
+
+    final preview = find.descendant(
+      of: item('Alpha'),
+      matching: find.byType(Image),
+    );
+    expect(preview, findsNothing);
+    final first = tester.getRect(item('Alpha'));
+    final second = tester.getRect(item('Beta'));
+    contents.complete();
+    await tester.pumpAndSettle();
+
+    expect(preview, findsOneWidget);
+    for (final label in ['Modified', 'Created']) {
+      expect(
+        find.descendant(of: item('Alpha'), matching: find.byTooltip(label)),
+        findsOneWidget,
+      );
+    }
+    expect(tester.getRect(item('Alpha')), first);
+    expect(tester.getRect(item('Beta')), second);
+  });
 
   Future<void> reverseAscending(WidgetTester tester) async {
     when(() => settings.changeSortOrder(SortOrder.descending))

@@ -303,6 +303,7 @@ class _FileEntityItemState extends State<FileEntityItem>
                 actionButton: button,
               )
             : FileEntityListTile(
+                reserveDateSpace: widget.loadDetails != null,
                 modifiedText: modifiedText,
                 createdText: createdText,
                 icon: icon,
