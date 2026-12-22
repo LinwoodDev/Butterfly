@@ -3,7 +3,6 @@ part of '../home.dart';
 final _dataSettingsPage = SettingsLeapPage<ButterflySettings>(
   displayName: (context) => AppLocalizations.of(context).data,
   icon: PhosphorIconsLight.database,
-  appBarBuilder: _butterflyAppBar,
   onReset: (context, state) => _resetSettingsPage(
     context,
     (current, defaults) => current.copyWith(

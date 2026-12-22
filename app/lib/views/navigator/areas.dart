@@ -30,7 +30,9 @@ typedef _AreaEntry = ({
 });
 
 class AreasView extends StatefulWidget {
-  const AreasView({super.key});
+  final VoidCallback? onNavigate;
+
+  const AreasView({super.key, this.onNavigate});
 
   @override
   State<AreasView> createState() => _AreasViewState();
@@ -131,6 +133,7 @@ class _AreasViewState extends State<AreasView> {
         viewport.resolution,
       );
       bloc.add(CurrentAreaChanged(area.name, pageName: entry.pageName));
+      widget.onNavigate?.call();
     }
 
     return EditableListTile(

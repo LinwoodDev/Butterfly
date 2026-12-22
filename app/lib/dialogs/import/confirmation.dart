@@ -1,3 +1,5 @@
+import 'package:butterfly/dialogs/bug_report.dart';
+import 'package:butterfly/widgets/error_trace.dart';
 import 'package:butterfly_api/butterfly_api.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:butterfly/src/generated/i18n/app_localizations.dart';
@@ -67,15 +69,28 @@ class TemplateImportConfirmationDialog extends StatelessWidget {
 
 class UnknownImportConfirmationDialog extends StatelessWidget {
   final String message;
+  final StackTrace? stackTrace;
 
-  const UnknownImportConfirmationDialog({super.key, required this.message});
+  const UnknownImportConfirmationDialog({
+    super.key,
+    required this.message,
+    this.stackTrace,
+  });
 
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
       title: Text(AppLocalizations.of(context).errorWhileImporting),
-      content: Text(message),
+      scrollable: true,
+      content: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SelectableText(message),
+          if (stackTrace != null) ErrorTrace(stackTrace!),
+        ],
+      ),
       actions: [
+        ReportBugButton(message: message, stackTrace: stackTrace),
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
           child: Text(MaterialLocalizations.of(context).closeButtonLabel),

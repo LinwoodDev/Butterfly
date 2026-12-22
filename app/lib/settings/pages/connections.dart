@@ -4,7 +4,6 @@ final _connectionsSettingsPage = SettingsLeapPage<ButterflySettings>(
   displayName: (context) => AppLocalizations.of(context).connections,
   icon: PhosphorIconsLight.cloud,
   enabled: (context, state) => !kIsWeb,
-  appBarBuilder: _butterflyAppBar,
   actionsBuilder: buildConnectionsSettingsActions,
   floatingActionButtonBuilder: buildConnectionsSettingsFloatingActionButton,
   sections: {

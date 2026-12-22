@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:butterfly/dialogs/bug_report.dart';
 import 'package:butterfly/api/file_system.dart';
 import 'package:butterfly/api/save.dart';
 import 'package:butterfly/bloc/document_bloc.dart';
@@ -119,19 +120,31 @@ Future<void> changeDataDirectory(BuildContext context, {String? path}) async {
         : await SystemFileDialogs.getDirectoryPath();
     if (path == null || !context.mounted) return;
     await changePath(context, settingsCubit, path);
-  } catch (e) {
-    if (context.mounted) await _showDirectoryError(context, e.toString());
+  } catch (e, stackTrace) {
+    if (context.mounted) {
+      await _showDirectoryError(context, e.toString(), stackTrace);
+    }
   }
 }
 
-Future<void> _showDirectoryError(BuildContext context, String message) =>
-    showDialog<void>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(AppLocalizations.of(context).error),
-        content: Text(message),
+Future<void> _showDirectoryError(
+  BuildContext context,
+  String message, [
+  StackTrace? stackTrace,
+]) => showDialog<void>(
+  context: context,
+  builder: (context) => AlertDialog(
+    title: Text(AppLocalizations.of(context).error),
+    content: Text(message),
+    actions: [
+      ReportBugButton(message: message, stackTrace: stackTrace),
+      TextButton(
+        onPressed: () => Navigator.pop(context),
+        child: Text(MaterialLocalizations.of(context).closeButtonLabel),
       ),
-    );
+    ],
+  ),
+);
 
 Future<void> changePath(
   BuildContext context,

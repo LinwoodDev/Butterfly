@@ -44,6 +44,7 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(find.text('Error'), findsOneWidget);
+        expect(find.text('Report'), findsOneWidget);
         expect(
           find.textContaining('Could not move the data directory'),
           findsOneWidget,
