@@ -10,8 +10,14 @@ The label tool can be used in different modes:
 
 |     Mode | Description                     |
 |---------:|:--------------------------------|
-|     Text | Adds plain text labels.         |
+|     Text | Adds rich text labels.          |
 | Markdown | Adds formatted Markdown labels. |
+
+## Keyboard shortcuts
+
+Use `Ctrl+B` for bold, `Ctrl+I` for italic, and `Ctrl+Shift+X` for strikethrough.
+In Text mode, use `Ctrl+U` for underline. See the [label shortcuts](../../shortcuts/#editing-a-label)
+for alignment, Markdown, and how to change the bindings.
 
 ## Mathematics
 

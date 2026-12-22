@@ -983,10 +983,11 @@ void main() {
     testWidgets('label $mode uses live document history and autosave', (
       tester,
     ) async {
+      // A custom Redo binding takes precedence over right alignment.
       final redoKey = mode == LabelMode.text
-          ? LogicalKeyboardKey.keyY
-          : LogicalKeyboardKey.keyR;
-      if (mode == LabelMode.markdown) {
+          ? LogicalKeyboardKey.keyR
+          : LogicalKeyboardKey.keyY;
+      if (mode == LabelMode.text) {
         await tester.runAsync(
           () => keybinder.updateBinding(
             redoShortcut.id,

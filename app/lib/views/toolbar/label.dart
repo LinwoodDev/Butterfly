@@ -180,42 +180,8 @@ class _LabelToolbarViewState extends State<LabelToolbarView> {
     }) {
       final value = widget.value;
       if (value is! TextContext) return;
-      final selection = value.selection;
-      final element = value.element;
-      if (paragraphMode ?? value.isParagraph()) {
-        final currentParagraph = value.getDefinedProperty(document);
-        final updated = currentParagraph.copyWith(
-          span: update(currentParagraph.span),
-        );
-        widget.onChanged(
-          value.copyWith(
-            forcedProperty: element == null ? updated : value.forcedProperty,
-            element: element?.copyWith.area.paragraph(property: updated),
-            forcedSpanProperty: null,
-          ),
-        );
-        return;
-      }
       widget.onChanged(
-        value.copyWith(
-          element: selection.isCollapsed
-              ? element
-              : element?.copyWith.area(
-                  paragraph: element.area.paragraph.mapSpans(
-                    (span) => span.copyWith(
-                      property: update(
-                        styleSheet.resolveSpanProperty(span.property) ??
-                            const text.DefinedSpanProperty(),
-                      ),
-                    ),
-                    selection.start,
-                    selection.end - selection.start,
-                  ),
-                ),
-          forcedSpanProperty: update(
-            value.getDefinedForcedSpanProperty(document),
-          ),
-        ),
+        value.updateSpan(document, update, paragraphMode: paragraphMode),
       );
     }
 
@@ -626,19 +592,12 @@ class _LabelToolbarViewState extends State<LabelToolbarView> {
                               PhosphorIconsLight.textAlignRight,
                               PhosphorIconsLight.textAlignJustify,
                             ].map((e) => PhosphorIcon(e)).toList(),
-                            onPressed: (current) {
-                              final newParagraph = paragraph.copyWith(
-                                alignment:
-                                    text.HorizontalAlignment.values[current],
-                              );
-                              widget.onChanged(
-                                value.copyWith(
-                                  forcedProperty: newParagraph,
-                                  element: value.element?.copyWith.area
-                                      .paragraph(property: newParagraph),
-                                ),
-                              );
-                            },
+                            onPressed: (index) => widget.onChanged(
+                              value.alignParagraph(
+                                document,
+                                text.HorizontalAlignment.values[index],
+                              ),
+                            ),
                           ),
                         ),
                         const SizedBox(width: 16),
@@ -724,6 +683,7 @@ class _LabelToolbarViewState extends State<LabelToolbarView> {
                                   text.kFontWeightNormal,
                               property.getItalic(paragraph),
                               property.getUnderline(paragraph),
+                              property.getLineThrough(paragraph),
                             ],
                             children: [
                               GestureDetector(
@@ -796,29 +756,17 @@ class _LabelToolbarViewState extends State<LabelToolbarView> {
                                 PhosphorIconsLight.textUnderline,
                                 textDirection: .ltr,
                               ),
+                              const PhosphorIcon(
+                                PhosphorIconsLight.textStrikethrough,
+                                textDirection: .ltr,
+                              ),
                             ],
-                            onPressed: (current) => switch (current) {
-                              0 => updateSpan(
-                                (value) => value.copyWith(
-                                  fontWeight:
-                                      property.getFontWeight(paragraph) ==
-                                          text.kFontWeightNormal
-                                      ? text.kFontWeightBold
-                                      : text.kFontWeightNormal,
-                                ),
+                            onPressed: (index) => widget.onChanged(
+                              value.toggleFormat(
+                                document,
+                                LabelFormat.values[index],
                               ),
-                              1 => updateSpan(
-                                (value) => value.copyWith(
-                                  italic: !property.getItalic(paragraph),
-                                ),
-                              ),
-                              2 => updateSpan(
-                                (value) => value.copyWith(
-                                  underline: !property.getUnderline(paragraph),
-                                ),
-                              ),
-                              _ => null,
-                            },
+                            ),
                           ),
                         ),
                       ],
@@ -878,44 +826,11 @@ class _LabelToolbarViewState extends State<LabelToolbarView> {
                               .toList(),
                           onPressed: value.element == null
                               ? null
-                              : (index) {
-                                  final current = markdownSpanTools[index];
-                                  final prefix = current.$3;
-                                  final selection = value.selection;
-                                  final text = value.text;
-                                  if (text == null) return;
-                                  final newText =
-                                      text.substring(0, selection.start) +
-                                      prefix +
-                                      text.substring(
-                                        selection.start,
-                                        value.selection.end,
-                                      ) +
-                                      prefix +
-                                      text.substring(selection.end);
-                                  widget.onChanged(
-                                    value.copyWith(
-                                      element: value.element?.copyWith(
-                                        text: newText,
-                                      ),
-                                      selection: selection.isCollapsed
-                                          ? TextSelection.collapsed(
-                                              offset:
-                                                  selection.start +
-                                                  prefix.length,
-                                            )
-                                          : TextSelection(
-                                              baseOffset: selection.start,
-                                              extentOffset:
-                                                  selection.end +
-                                                  prefix.length * 2,
-                                              affinity: selection.affinity,
-                                              isDirectional:
-                                                  selection.isDirectional,
-                                            ),
-                                    ),
-                                  );
-                                },
+                              : (index) => widget.onChanged(
+                                  value.wrapSelection(
+                                    markdownSpanTools[index].$3,
+                                  ),
+                                ),
                           children: markdownSpanTools
                               .map(
                                 (e) =>

@@ -992,7 +992,7 @@ class _ProjectPageState extends State<ProjectPage> with WidgetsBindingObserver {
   }
 
   Map<ShortcutActivator, Intent> _buildShortcuts(EditorController controller) {
-    var shortcuts = keybinder.getShortcuts();
+    var shortcuts = getEditorShortcuts();
     if (widget.embedding != null) {
       shortcuts = Map.from(shortcuts)
         ..removeWhere((key, intent) {
@@ -1015,7 +1015,7 @@ class _ProjectPageState extends State<ProjectPage> with WidgetsBindingObserver {
         if (entry.value is! PasteIntent || !isBrowserPasteShortcut(entry.key))
           _EditorShortcutActivator(
             entry.key,
-            entry.value is UndoIntent || entry.value is RedoIntent
+            isTextEditingShortcut(entry.value)
                 ? () => controller.hasFocusedTextField
                 : () => controller.isEditingText,
           ): entry.value,

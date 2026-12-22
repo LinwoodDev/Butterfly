@@ -2,6 +2,8 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:archive/archive.dart';
+import 'package:butterfly/actions/shortcuts.dart'
+    show keybinder, getEditorShortcuts;
 import 'package:butterfly/api/file_system.dart';
 import 'package:butterfly/bloc/document_bloc.dart';
 import 'package:butterfly/cubits/editor_controller.dart';
@@ -14,6 +16,7 @@ import 'package:butterfly/renderers/cursors/label.dart';
 import 'package:butterfly/renderers/renderer.dart';
 import 'package:butterfly/services/network.dart';
 import 'package:butterfly/views/view.dart';
+import 'package:butterfly/widgets/global_shortcuts.dart';
 import 'package:butterfly_api/butterfly_api.dart';
 import 'package:butterfly_api/butterfly_text.dart' as text;
 import 'package:flutter/gestures.dart';
@@ -23,6 +26,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lw_sysapi/lw_sysapi.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../helpers/mocks.dart';
 
@@ -67,7 +71,9 @@ void main() {
   late ChangeNotifier repaint;
   late ButterflyFileSystem fileSystem;
 
-  setUpAll(() {
+  setUpAll(() async {
+    SharedPreferences.setMockInitialValues({});
+    await keybinder.ready;
     registerFallbackValue(Offset.zero);
     registerFallbackValue(ElementsCreated([]));
   });
@@ -182,8 +188,15 @@ void main() {
             BlocProvider<RendererCubit>.value(value: renderer),
           ],
           child: MaterialApp(
-            home: MainViewViewport(
-              cancelTouchesOnSystemBarReveal: cancelTouchesOnSystemBarReveal,
+            home: ListenableBuilder(
+              listenable: keybinder,
+              builder: (context, child) => GlobalShortcuts(
+                shortcuts: getEditorShortcuts(),
+                child: child!,
+              ),
+              child: MainViewViewport(
+                cancelTouchesOnSystemBarReveal: cancelTouchesOnSystemBarReveal,
+              ),
             ),
           ),
         ),
@@ -263,11 +276,13 @@ void main() {
     );
   }
 
-  testWidgets('label editing refreshes the foreground and keeps spans merged', (
-    tester,
-  ) async {
+  Future<LabelHandler> startLabel(
+    WidgetTester tester, {
+    LabelMode mode = .text,
+  }) async {
     final handler = LabelHandler(
       LabelTool(
+        mode: mode,
         styleSheet: const NamedItem(name: 'test', item: text.TextStyleSheet()),
       ),
     );
@@ -284,6 +299,124 @@ void main() {
     await tester.tapAt(const Offset(200, 200), kind: PointerDeviceKind.mouse);
     await tester.pumpAndSettle();
     expect(handler.isEditingText, isTrue);
+    return handler;
+  }
+
+  Future<void> shortcut(
+    WidgetTester tester,
+    LogicalKeyboardKey key, {
+    bool shift = false,
+  }) async {
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+    if (shift) await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
+    await tester.sendKeyEvent(key);
+    if (shift) await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+    await tester.pump();
+  }
+
+  testWidgets(
+    'label shortcuts style new text and toggle a reversed selection',
+    (tester) async {
+      final handler = await startLabel(tester);
+      tester.testTextInput.enterText('a');
+      await shortcut(tester, LogicalKeyboardKey.keyB);
+      tester.testTextInput.enterText('ab');
+      await tester.pump();
+      text.DefinedSpanProperty lastStyle() {
+        final last =
+            verify(() => bloc.add(captureAny())).captured.last
+                as ElementsChanged;
+        final element = last.elements.values.single.single as TextElement;
+        final spans = element.area.paragraph.textSpans;
+        expect(spans.first.text, 'a');
+        expect(spans.last.text, 'b');
+        return spans.last.property as text.DefinedSpanProperty;
+      }
+
+      expect(lastStyle().fontWeight, text.kFontWeightBold);
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
+      await shortcut(tester, LogicalKeyboardKey.keyI);
+      await shortcut(tester, LogicalKeyboardKey.keyU);
+      await shortcut(tester, LogicalKeyboardKey.keyX, shift: true);
+      final style = lastStyle();
+      expect(style.fontWeight, text.kFontWeightBold);
+      expect(style.italic, isTrue);
+      expect(style.underline, isTrue);
+      expect(style.lineThrough, isTrue);
+      expect(
+        handler.currentTextEditingValue.selection,
+        const TextSelection(baseOffset: 2, extentOffset: 1),
+      );
+      await shortcut(tester, LogicalKeyboardKey.keyU);
+      expect(lastStyle().underline, isFalse);
+    },
+  );
+
+  testWidgets('alignment shortcuts apply to the rich text paragraph', (
+    tester,
+  ) async {
+    await startLabel(tester);
+    tester.testTextInput.enterText('text');
+    for (final (key, alignment) in [
+      (LogicalKeyboardKey.keyE, text.HorizontalAlignment.center),
+      (LogicalKeyboardKey.keyR, text.HorizontalAlignment.right),
+      (LogicalKeyboardKey.keyJ, text.HorizontalAlignment.justify),
+      (LogicalKeyboardKey.keyL, text.HorizontalAlignment.left),
+    ]) {
+      await shortcut(tester, key);
+      final last =
+          verify(() => bloc.add(captureAny())).captured.last as ElementsChanged;
+      final element = last.elements.values.single.single as TextElement;
+      final paragraph =
+          element.area.paragraph.property as text.DefinedParagraphProperty;
+      expect(paragraph.alignment, alignment);
+    }
+  });
+
+  testWidgets('an open label follows changes to its keyboard binding', (
+    tester,
+  ) async {
+    final handler = await startLabel(tester, mode: .markdown);
+    await tester.runAsync(() async {
+      await keybinder.updateBinding(
+        'label_bold',
+        const SingleActivator(LogicalKeyboardKey.keyD, control: true),
+      );
+    });
+    addTearDown(() => keybinder.resetBinding('label_bold'));
+    await tester.pump();
+    tester.testTextInput.enterText('a');
+    await shortcut(tester, LogicalKeyboardKey.keyB);
+    expect(handler.currentTextEditingValue.text, 'a');
+    await shortcut(tester, LogicalKeyboardKey.keyD);
+    expect(handler.currentTextEditingValue.text, 'a****');
+  });
+
+  testWidgets(
+    'Markdown label shortcuts wrap a selection or place the caret between markers',
+    (tester) async {
+      final handler = await startLabel(tester, mode: .markdown);
+      tester.testTextInput.enterText('a');
+      await shortcut(tester, LogicalKeyboardKey.keyA);
+      await shortcut(tester, LogicalKeyboardKey.keyB);
+      expect(handler.currentTextEditingValue.text, '**a**');
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+      await shortcut(tester, LogicalKeyboardKey.backquote);
+      expect(handler.currentTextEditingValue.text, '**a**``');
+      expect(
+        handler.currentTextEditingValue.selection,
+        const TextSelection.collapsed(offset: 6),
+      );
+    },
+  );
+
+  testWidgets('label editing refreshes the foreground and keeps spans merged', (
+    tester,
+  ) async {
+    final handler = await startLabel(tester);
     tester.testTextInput.enterText('a');
     tester.testTextInput.enterText('ab');
     await tester.pump();

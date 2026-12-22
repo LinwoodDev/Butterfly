@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:butterfly/actions/full_screen.dart';
+import 'package:butterfly/actions/shortcuts.dart' show keybinder;
 import 'package:butterfly/actions/background.dart';
 import 'package:butterfly/actions/change_path.dart';
 import 'package:butterfly/actions/settings.dart';
@@ -800,10 +801,9 @@ class MainPopupMenu extends StatelessWidget {
                             leadingIcon: const PhosphorIcon(
                               PhosphorIconsLight.image,
                             ),
-                            shortcut: const SingleActivator(
-                              LogicalKeyboardKey.keyB,
-                              control: true,
-                            ),
+                            shortcut: keybinder.getActivator(
+                              backgroundShortcut.id,
+                            ) as SingleActivator,
                             onPressed: () {
                               Actions.maybeInvoke<BackgroundIntent>(
                                 context,
@@ -820,10 +820,9 @@ class MainPopupMenu extends StatelessWidget {
                                 leadingIcon: const PhosphorIcon(
                                   PhosphorIconsLight.archive,
                                 ),
-                                shortcut: const SingleActivator(
-                                  LogicalKeyboardKey.keyE,
-                                  control: true,
-                                ),
+                                shortcut: keybinder.getActivator(
+                                  exportShortcut.id,
+                                ) as SingleActivator,
                                 onPressed: () async {
                                   Actions.maybeInvoke<ExportIntent>(
                                     context,
