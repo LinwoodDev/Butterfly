@@ -160,7 +160,7 @@ packages:
       path: "../api"
       relative: true
     source: path
-    version: "2.6.5"
+    version: "2.6.6-rc.0"
   camera:
     dependency: "direct main"
     description:
