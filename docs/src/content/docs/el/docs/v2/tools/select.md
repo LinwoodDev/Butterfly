@@ -16,10 +16,10 @@ After selecting an element, open its properties to edit values such as position 
 
 The **Proportional resizing** section contains two independent options:
 
-| Επιλογή             | Προεπιλογή | Περιγραφή                                                                                                                    |
-| ------------------- | :--------: | ---------------------------------------------------------------------------------------------------------------------------- |
-| Keep aspect ratio   |  Ανενεργό  | Preserve the selected elements' proportions when resizing. Hold Shift to constrain when off. |
-| Scale stroke widths |  Ανενεργό  | Scale the width of element strokes proportionally when resizing.                                             |
+| Επιλογή                                  | Προεπιλογή | Περιγραφή                                                                                                                    |
+| ---------------------------------------- | :--------: | ---------------------------------------------------------------------------------------------------------------------------- |
+| Διατήρηση αναλογίας διαστάσεων           |  Ανενεργό  | Preserve the selected elements' proportions when resizing. Hold Shift to constrain when off. |
+| Κλιμάκωση πλάτους εγκεφαλικού επεισοδίου |  Ανενεργό  | Scale the width of element strokes proportionally when resizing.                                             |
 
 The lock control in the selection outline constrains movement only. It does not affect aspect-ratio preservation.
 

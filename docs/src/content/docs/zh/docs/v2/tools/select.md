@@ -16,10 +16,10 @@ After selecting an element, open its properties to edit values such as position 
 
 The **Proportional resizing** section contains two independent options:
 
-| 选项                  | 默认设置 | 描述                                                                                                                           |
-| ------------------- | :--: | ---------------------------------------------------------------------------------------------------------------------------- |
-| Keep aspect ratio   |  关闭  | Preserve the selected elements' proportions when resizing. Hold Shift to constrain when off. |
-| Scale stroke widths |  关闭  | Scale the width of element strokes proportionally when resizing.                                             |
+| 选项     | 默认设置 | 描述                                                                                                                           |
+| ------ | :--: | ---------------------------------------------------------------------------------------------------------------------------- |
+| 保持宽高比  |  关闭  | Preserve the selected elements' proportions when resizing. Hold Shift to constrain when off. |
+| 缩放笔画宽度 |  关闭  | Scale the width of element strokes proportionally when resizing.                                             |
 
 The lock control in the selection outline constrains movement only. It does not affect aspect-ratio preservation.
 

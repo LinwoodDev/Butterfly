@@ -16,10 +16,10 @@ After selecting an element, open its properties to edit values such as position 
 
 The **Proportional resizing** section contains two independent options:
 
-| Možnost             | Výchozí | Popis                                                                                                                        |
-| ------------------- | :-----: | ---------------------------------------------------------------------------------------------------------------------------- |
-| Keep aspect ratio   | Vypnuto | Preserve the selected elements' proportions when resizing. Hold Shift to constrain when off. |
-| Scale stroke widths | Vypnuto | Scale the width of element strokes proportionally when resizing.                                             |
+| Možnost              | Výchozí | Popis                                                                                                                        |
+| -------------------- | :-----: | ---------------------------------------------------------------------------------------------------------------------------- |
+| Zachovat poměr stran | Vypnuto | Preserve the selected elements' proportions when resizing. Hold Shift to constrain when off. |
+| Škálování čáry       | Vypnuto | Scale the width of element strokes proportionally when resizing.                                             |
 
 The lock control in the selection outline constrains movement only. It does not affect aspect-ratio preservation.
 
