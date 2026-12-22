@@ -8,7 +8,24 @@ import 'action.dart';
 @JS('pushMessage')
 external set _pushMessage(JSFunction f);
 
-String? _parentOrigin = _httpOrigin(html.document.referrer);
+final _parentOrigin = EmbedParentOrigin(html.document.referrer);
+
+/// Only used after verifying that the sender is the direct parent window.
+class EmbedParentOrigin {
+  String? _origin;
+
+  EmbedParentOrigin(String referrer) : _origin = _httpOrigin(referrer);
+
+  bool accept(String origin) {
+    final candidate = origin == 'null' ? origin : _httpOrigin(origin);
+    if (candidate == null) return false;
+    _origin ??= candidate;
+    return _origin == candidate;
+  }
+
+  // Opaque origins cannot be addressed by name with postMessage.
+  String? get targetOrigin => _origin == 'null' ? '*' : _origin;
+}
 
 String? _httpOrigin(String value) {
   final uri = Uri.tryParse(value);
@@ -38,8 +55,10 @@ void pushMessage(JSString type, [JSObject? message]) {
 void sendEmbedMessage(String type, [Object? message]) {
   final data = {'type': type, 'message': message}.jsify();
   final parent = html.window.parent;
-  final origin = _parentOrigin;
-  if (parent != null && parent != html.window && origin != null) {
+  final origin = _parentOrigin.targetOrigin;
+  if (parent != null &&
+      parent.strictNotEquals(html.window).toDart &&
+      origin != null) {
     parent.postMessage(data, origin.toJS);
   }
 
@@ -55,18 +74,12 @@ EventListener onEmbedMessage(String type, EmbedMessageHandler callback) {
       final messageEvent = event as html.MessageEvent;
       if (event.type == 'message') {
         final parent = html.window.parent;
+        // Dart equality can read dispatch metadata from a cross-origin WindowProxy.
         if (parent == null ||
-            parent == html.window ||
-            messageEvent.source != parent) {
+            parent.strictEquals(html.window).toDart ||
+            parent.strictNotEquals(messageEvent.source).toDart) {
           return;
         }
-        final origin = _httpOrigin(messageEvent.origin);
-        if (origin == null ||
-            (_parentOrigin != null && origin != _parentOrigin)) {
-          return;
-        }
-        // With no referrer, the first parent message establishes its origin.
-        _parentOrigin ??= origin;
       }
       final data = messageEvent.data;
       if (data.isA<JSObject>()) {
@@ -75,6 +88,11 @@ EventListener onEmbedMessage(String type, EmbedMessageHandler callback) {
         if (typeProp.isA<JSString>()) {
           final messageType = (typeProp as JSString).toDart;
           if (type == messageType) {
+            // Only a recognized command can establish a missing parent origin.
+            if (event.type == 'message' &&
+                !_parentOrigin.accept(messageEvent.origin)) {
+              return;
+            }
             final messageProp = objectData.getProperty('message'.toJS);
             callback(messageProp?.dartify());
           }

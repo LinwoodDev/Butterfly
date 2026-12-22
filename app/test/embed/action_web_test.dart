@@ -28,6 +28,33 @@ void main() {
     );
   }
 
+  test('a trimmed HTTP referrer still pins the exact reply origin', () {
+    final parent = EmbedParentOrigin('https://host.example:8080/');
+    expect(parent.accept('null'), isFalse);
+    expect(parent.accept('https://host.example'), isFalse);
+    expect(parent.accept('https://host.example:8080'), isTrue);
+    expect(parent.targetOrigin, 'https://host.example:8080');
+  });
+
+  test('without a referrer the first HTTP origin remains pinned', () {
+    final parent = EmbedParentOrigin('');
+    expect(parent.targetOrigin, isNull);
+    expect(parent.accept('https://host.example'), isTrue);
+    expect(parent.accept('null'), isFalse);
+    expect(parent.accept('https://other.example'), isFalse);
+    expect(parent.targetOrigin, 'https://host.example');
+  });
+
+  test('an opaque parent must initiate messaging before receiving replies', () {
+    final parent = EmbedParentOrigin('data:text/html,panel');
+    expect(parent.accept(''), isFalse);
+    expect(parent.accept('file://'), isFalse);
+    expect(parent.targetOrigin, isNull);
+    expect(parent.accept('null'), isTrue);
+    expect(parent.accept('https://host.example'), isFalse);
+    expect(parent.targetOrigin, '*');
+  });
+
   test('only the parent at its original origin can issue commands', () {
     expect(parent, isNot(html.window));
     final messages = <Object?>[];
@@ -41,6 +68,27 @@ void main() {
     dispatch(source: parent);
     expect(messages, ['request']);
   });
+
+  test(
+    'a cross-origin source is rejected without reading its properties',
+    () async {
+      final frame = html.HTMLIFrameElement()
+        ..setAttribute('sandbox', '')
+        ..srcdoc = '<p>Isolated frame</p>'.toJS;
+      final loaded = frame.onLoad.first;
+      html.document.body!.appendChild(frame);
+      addTearDown(() => frame.remove());
+      await loaded;
+
+      final messages = <Object?>[];
+      final listener = onEmbedMessage(type, messages.add);
+      addTearDown(() => removeEmbedMessageListener(listener));
+      dispatch(source: frame.contentWindow!);
+      expect(messages, isEmpty);
+      dispatch(source: parent);
+      expect(messages, ['request']);
+    },
+  );
 
   test('outgoing document data uses the pinned parent origin', () {
     final postMessage = parent.getProperty<JSFunction>('postMessage'.toJS);

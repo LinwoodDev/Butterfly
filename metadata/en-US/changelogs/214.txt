@@ -1,0 +1,4 @@
+* Fix embeds ignoring messages from cross-origin parents in Firefox
+* Restore embed messaging for sandboxed panels such as Joplin
+
+Read more here: https://linwood.dev/butterfly/2.6.6-rc.0

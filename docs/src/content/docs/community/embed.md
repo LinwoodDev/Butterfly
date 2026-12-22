@@ -39,10 +39,17 @@ Add the following code to your website:
 
 The embed uses browser `postMessage` events. Only the direct parent window can
 send commands. Butterfly pins the parent's HTTP(S) origin from the referrer or,
-when the referrer is unavailable, the first parent message. With no referrer,
-send a command such as `getViewState` before expecting automatic notifications.
-Messages from other windows, changed parent origins, and opaque origins are
-ignored. Send messages to the iframe with
+when no HTTP(S) referrer is available, the first recognized parent command.
+Messages from other windows or changed origins are ignored.
+
+If the browser omits the referrer, send a command such as `getViewState`
+once the editor loads to enable notifications. A file-based Joplin panel
+may also have an opaque origin, reported as `"null"`. Butterfly accepts
+that origin only if no HTTP(S) origin is pinned. In this case replies,
+including document data, go to the direct parent with target origin `*`
+because the browser cannot target an opaque origin by name.
+
+Send messages to the iframe with
 `iframe.contentWindow.postMessage({ type, message }, origin)`. Butterfly sends
 messages back to the parent window with the same shape:
 `{ type: string, message?: unknown }`.
