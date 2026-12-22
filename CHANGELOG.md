@@ -2,6 +2,17 @@
 
 <!--ENTER CHANGELOG HERE-->
 
+## 2.6.5 (2026-12-22)
+
+Changes since 2.6.5-rc.0:
+* Close full-screen navigator dialog after selecting a page, waypoint, area, or component ([#1412](https://github.com/LinwoodDev/Butterfly/issues/1412))
+* Fix overlapping content when switching between settings pages on mobile
+* Fix notes shifting in list view as thumbnails and dates load ([#1419](https://github.com/LinwoodDev/Butterfly/issues/1419))
+* Update window_manager to 0.7.2
+
+This is a stable release, it includes all the changes from the 2.6.4 nightly releases.
+Read more here: https://linwood.dev/butterfly/2.6.5-rc.1
+
 ## 2.6.5-rc.0 (2026-12-19)
 
 * Show sync progress in the Files toolbar
