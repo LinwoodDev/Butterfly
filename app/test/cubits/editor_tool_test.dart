@@ -12,6 +12,10 @@ import 'package:butterfly_api/butterfly_api.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
+class _Bloc extends Mock implements DocumentBloc {}
+
+class _Success extends Mock implements DocumentLoadSuccess {}
+
 class _Controller extends Mock implements EditorController {}
 
 class _Loaded extends Mock implements DocumentLoaded {}
@@ -21,6 +25,34 @@ class _RendererCubit extends Mock implements RendererCubit {}
 class _Assets extends Mock implements AssetService {}
 
 void main() {
+  test('changing the stamp component replaces the cached handler', () async {
+    final controller = _Controller();
+    final bloc = _Bloc();
+    final loaded = _Success();
+    when(() => bloc.state).thenReturn(loaded);
+    when(() => controller.rendererCubit).thenReturn(_RendererCubit());
+    when(() => loaded.data).thenReturn(NoteData(Archive()));
+    when(() => loaded.page).thenReturn(DocumentPage());
+    when(() => loaded.info).thenReturn(DocumentInfo());
+
+    final stamp = StampTool(
+      component: NamedItem(name: 'First', item: const ButterflyComponent()),
+    );
+    final handler = StampHandler(stamp);
+    final tools = ToolCubit(ToolRuntimeState(handler: handler));
+    addTearDown(tools.close);
+
+    await tools.updateTool(controller, bloc, stamp.copyWith(name: 'Renamed'));
+    expect(tools.state.handler, same(handler));
+
+    final next = stamp.copyWith(
+      component: NamedItem(name: 'Second', item: const ButterflyComponent()),
+    );
+    await tools.updateTool(controller, bloc, next);
+    expect(tools.state.handler, isNot(same(handler)));
+    expect(tools.state.handler.data, next);
+  });
+
   for (final delayed in [false, true]) {
     testWidgets(
       '${delayed ? 'frame-delayed' : 'immediate'} pen preview advances while a canvas bake is pending',

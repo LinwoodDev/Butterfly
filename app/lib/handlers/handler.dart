@@ -216,6 +216,9 @@ abstract class Handler<T> {
 
   Handler(this.data);
 
+  /// Whether this handler can keep its state for new data of the same type.
+  bool canReuse(T next) => true;
+
   FutureOr<SelectState> onSelected(
     BuildContext context, [
     bool wasAdded = true,

@@ -1,4 +1,5 @@
 * Fix embeds ignoring messages from cross-origin parents in Firefox
 * Restore embed messaging for sandboxed panels such as Joplin
+* Fix the stamp tool placing the previous stamp after selecting a new one
 
 Read more here: https://linwood.dev/butterfly/2.6.6-rc.0

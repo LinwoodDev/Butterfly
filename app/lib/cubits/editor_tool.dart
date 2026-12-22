@@ -313,7 +313,8 @@ class ToolCubit([ToolRuntimeState? initial]) extends Cubit<ToolRuntimeState> {
   }
 
   Handler<Tool> _updateHandler(DocumentBloc bloc, Handler handler, Tool tool) {
-    if (handler.data.runtimeType == tool.runtimeType) {
+    if (handler.data.runtimeType == tool.runtimeType &&
+        handler.canReuse(tool)) {
       handler.data = tool;
       return handler as Handler<Tool>;
     }

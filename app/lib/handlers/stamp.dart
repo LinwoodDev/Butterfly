@@ -6,6 +6,9 @@ class StampHandler extends PastingHandler<StampTool> {
   StampHandler(super.data);
 
   @override
+  bool canReuse(StampTool next) => data.component == next.component;
+
+  @override
   Future<void> preparePaste(EventContext context) async {
     final state = context.getState();
     if (state == null) return;
