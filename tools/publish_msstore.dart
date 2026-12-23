@@ -74,11 +74,17 @@ Future<void> publish({
   final name =
       'LinwoodDevelopment.linwood-butterfly${nightly ? '-nightly' : ''}';
   final package = File.fromUri(root.uri.resolve('store/butterfly.msix'));
-  final archive = ZipDecoder().decodeBytes(await package.readAsBytes());
-  final manifest = archive.find('AppxManifest.xml')!;
-  final identity = XmlDocument.parse(
-    utf8.decode(manifest.content),
-  ).rootElement.getElement('Identity');
+  final input = await InputFileStream.openAsync(package.path);
+  final XmlElement? identity;
+  try {
+    final archive = ZipDecoder().decodeStream(input);
+    final manifest = archive.find('AppxManifest.xml')!;
+    identity = XmlDocument.parse(
+      utf8.decode(manifest.content),
+    ).rootElement.getElement('Identity');
+  } finally {
+    await input.close();
+  }
   if (identity?.getAttribute('Name') != name ||
       identity?.getAttribute('Version') != expected) {
     throw StateError('Expected $name $expected, refusing upload');

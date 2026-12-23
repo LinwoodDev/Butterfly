@@ -212,6 +212,23 @@ void main() {
     expect(restored.findFile(path)?.content, pdf);
   });
 
+  test('saving a decoded archive retains its supplied password', () {
+    final (note, path) = NoteData(Archive())
+        .importPdf(Uint8List.fromList([1, 2, 3]));
+    final bytes = note.changePassword('test').exportAsBytes();
+    final archive = ZipDecoder().decodeBytes(bytes, password: 'test');
+    final saved = NoteData.fromArchive(
+      archive,
+      password: 'test',
+    ).exportAsBytes();
+    expect(NoteFile(saved).isEncrypted(), isTrue);
+    expect(NoteData.fromData(saved, password: 'test').getAsset(path), [
+      1,
+      2,
+      3,
+    ]);
+  });
+
   test('binary note streams preserve password protection', () async {
     final pdf = Uint8List.fromList([1, 2, 3]);
     final (note, path) = NoteData(Archive()).importPdf(pdf);

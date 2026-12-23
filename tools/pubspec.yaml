@@ -8,7 +8,7 @@ dependencies:
       ref: d7e3392018e20fbc19927af0e0cd015bc04a08b2
       path: packages/generate_leap
   crypto: ^3.0.7
-  archive: ^4.3.0
+  archive: ^4.8.0
   args: ^2.7.0
   intl: ^0.20.3
   lints: ^6.1.0

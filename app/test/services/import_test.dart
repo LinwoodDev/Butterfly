@@ -163,8 +163,9 @@ void main() {
     'C:outside.bfly',
     r'\\server\share\outside.bfly',
     'safe.bfly:outside.bfly',
+    'unsupported.bfly',
   ]) {
-    testWidgets('archive rejects unsafe entry $entry before writing files', (
+    testWidgets('archive rejects invalid entry $entry before writing files', (
       tester,
     ) async {
       late BuildContext context;
@@ -184,6 +185,12 @@ void main() {
       final archive = Archive()
         ..addFile(ArchiveFile.bytes('safe.bfly', source.data))
         ..addFile(ArchiveFile.bytes(entry, source.data));
+      var bytes = ZipEncoder().encodeBytes(archive);
+      if (entry == 'unsupported.bfly') {
+        final decoded = ZipDecoder().decodeBytes(bytes);
+        (decoded.last.rawContent as ZipFile).unsupportedMethod = 98; // PPMd
+        bytes = ZipEncoder().encodeBytes(decoded);
+      }
       final fileSystem = buildMockDocumentFileSystem();
       final service = ImportService(
         context,
@@ -191,10 +198,7 @@ void main() {
         useDefaultStorage: false,
       );
       expect(
-        await service.importArchive(
-          ZipEncoder().encodeBytes(archive),
-          fileSystem: fileSystem,
-        ),
+        await service.importArchive(bytes, fileSystem: fileSystem),
         isFalse,
       );
       expect(await fileSystem.getAsset('imported/safe.bfly'), isNull);
@@ -202,6 +206,131 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(Dialog), findsOneWidget);
     });
+  }
+
+  testWidgets('invalid .bfly metadata does not trigger a password retry', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: const Scaffold(),
+      ),
+    );
+    final archive = Archive()
+      ..addFile(ArchiveFile.string(kMetaArchiveFile, '{'));
+    final service = ImportService(
+      tester.element(find.byType(Scaffold)),
+      useDefaultStorage: false,
+    );
+    final importing = service.importBfly(
+      ZipEncoder(password: 'secret').encodeBytes(archive),
+      advanced: false,
+    );
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(EditableText), 'secret');
+    await tester.tap(find.text('Open'));
+    await tester.pumpAndSettle();
+    expect(find.text('Unknown import type'), findsOneWidget);
+    expect(find.byType(TextFormField), findsNothing);
+    await tester.tap(find.byType(TextButton));
+    await tester.pumpAndSettle();
+    expect(await importing, isNull);
+  });
+
+  testWidgets('encrypted .bfly opens after retrying a wrong password', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: const Scaffold(),
+      ),
+    );
+    final note = DocumentDefaults.createDocument(name: 'Private')
+        .changePassword('secret');
+    final service = ImportService(
+      tester.element(find.byType(Scaffold)),
+      useDefaultStorage: false,
+    );
+    final importing = service.importBfly(note.exportAsBytes(), advanced: false);
+    await tester.pumpAndSettle();
+    expect(find.text('Encrypted'), findsOneWidget);
+    await tester.enterText(find.byType(EditableText), 'wrong');
+    await tester.tap(find.text('Open'));
+    await tester.pumpAndSettle();
+    expect(find.text('Incorrect password. Try again.'), findsOneWidget);
+    await tester.enterText(find.byType(EditableText), 'secret');
+    await tester.tap(find.text('Open'));
+    await tester.pumpAndSettle();
+    final result = await importing;
+    expect(result?.document?.name, 'Private');
+    expect(result?.document?.isEncrypted, isTrue);
+  });
+
+  for (final cancel in [true, false]) {
+    testWidgets(
+      'encrypted ZIP supports ${cancel ? 'cancel' : 'retry'} before writing',
+      (tester) async {
+        await tester.pumpWidget(
+          MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: const Scaffold(),
+          ),
+        );
+        final note = DocumentDefaults.createDocument(name: 'Test');
+        final protected = note.changePassword('inner').toFile();
+        final archive = Archive()
+          ..addFile(ArchiveFile.bytes('plain.bfly', note.exportAsBytes()))
+          ..addFile(ArchiveFile.bytes('protected.bfly', protected.data));
+        final fileSystem = buildMockDocumentFileSystem();
+        var handled = false;
+        final service = ImportService(
+          tester.element(find.byType(Scaffold)),
+          useDefaultStorage: false,
+          onImportHandled: () => handled = true,
+        );
+        final importing = service.importArchive(
+          ZipEncoder(password: 'outer').encodeBytes(archive),
+          fileSystem: fileSystem,
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('Encrypted ZIP archive'), findsOneWidget);
+        expect(
+          tester.widget<EditableText>(find.byType(EditableText)).obscureText,
+          isTrue,
+        );
+        await tester.enterText(find.byType(EditableText), 'wrong');
+        await tester.tap(find.text('Open'));
+        await tester.pumpAndSettle();
+        expect(find.text('Incorrect ZIP password. Try again.'), findsOneWidget);
+        expect(await fileSystem.getAsset('plain.bfly'), isNull);
+        if (cancel) {
+          await tester.tap(find.byType(TextButton));
+          await tester.pumpAndSettle();
+          expect(await importing, isFalse);
+          expect(handled, isTrue);
+          expect(await fileSystem.getAsset('plain.bfly'), isNull);
+          expect(await fileSystem.getAsset('protected.bfly'), isNull);
+          return;
+        }
+        await tester.enterText(find.byType(EditableText), 'outer');
+        await tester.tap(find.text('Open'));
+        await tester.pumpAndSettle();
+        expect(await importing, isTrue);
+        final plain =
+            await fileSystem.getAsset('plain.bfly') as FileSystemFile<NoteFile>;
+        expect(plain.data?.isEncrypted(), isFalse);
+        final imported = await fileSystem.getAsset(
+          'protected.bfly',
+        ) as FileSystemFile<NoteFile>;
+        expect(imported.data?.data, orderedEquals(protected.data));
+        expect(imported.data?.load(password: 'inner')?.isValid, isTrue);
+      },
+    );
   }
 
   testWidgets(

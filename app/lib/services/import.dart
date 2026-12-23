@@ -586,29 +586,36 @@ class ImportService(
       if (encrypted && preserveEncrypted) {
         return ImportResult.file(service: this, file: file);
       }
-      var password = readConnectionEncryptionPassword(effectiveStorage);
       NoteData? data;
       if (encrypted) {
-        data = file.load(password: password);
-        if (!(data?.isValid ?? false)) {
-          password = await showDialog<String>(
-            context: context,
-            builder: (context) => NameDialog(
-              title: AppLocalizations.of(context).encrypted,
-              hint: AppLocalizations.of(context).password,
-              button: AppLocalizations.of(context).open,
-              obscureText: true,
-            ),
+        final savedPassword = readConnectionEncryptionPassword(
+          effectiveStorage,
+        );
+        if (savedPassword != null) data = file.load(password: savedPassword);
+        if (data == null || !data.isValid) {
+          final strings = AppLocalizations.of(context);
+          data = await _promptForPassword(
+            title: strings.encrypted,
+            retryTitle: strings.incorrectPassword,
+            unlock: (password) {
+              final archive = ZipDecoder().decodeBytes(
+                bytes,
+                password: password,
+              );
+              // Read before getMetadata() turns password errors into null.
+              archive.findFile(kMetaArchiveFile)?.getContent();
+              return NoteData.fromArchive(archive, password: password);
+            },
           );
-          if (password == null) return _handled();
-          data = null;
+          if (data == null) return _handled();
         }
+      } else {
+        data = file.load();
       }
-      data ??= file.load(password: encrypted ? password : null);
       if (data == null || !data.isValid) {
         if (!encrypted && data != null) {
           final archive = ZipDecoder().decodeBytes(bytes);
-          return await _importArchive(archive) ? _handled() : null;
+          return await _importArchive(archive, bytes) ? _handled() : null;
         }
         await showDialog(
           context: context,
@@ -1482,7 +1489,13 @@ class ImportService(
     Uint8List bytes, {
     DocumentFileSystem? fileSystem,
   }) async {
-    final archive = ZipDecoder().decodeBytes(bytes);
+    final Archive archive;
+    try {
+      archive = ZipDecoder().decodeBytes(bytes);
+    } on ArchiveException catch (error, stackTrace) {
+      unawaited(_showImportError(error, stackTrace));
+      return false;
+    }
     final data = NoteData.fromArchive(archive);
     if (data.isValid) {
       fileSystem ??= getDocumentSystem();
@@ -1499,11 +1512,41 @@ class ImportService(
       }
       return document != null;
     }
-    return _importArchive(archive, fileSystem: fileSystem);
+    return _importArchive(archive, bytes, fileSystem: fileSystem);
+  }
+
+  Future<T?> _promptForPassword<T extends Object>({
+    required String title,
+    required String retryTitle,
+    required T Function(String password) unlock,
+  }) async {
+    var retry = false;
+    while (context.mounted) {
+      final password = await showDialog<String>(
+        context: context,
+        builder: (context) {
+          final strings = AppLocalizations.of(context);
+          return NameDialog(
+            title: retry ? retryTitle : title,
+            hint: strings.password,
+            button: strings.open,
+            obscureText: true,
+          );
+        },
+      );
+      if (password == null || !context.mounted) return null;
+      try {
+        return unlock(password);
+      } on ArchivePasswordException {
+        retry = true;
+      }
+    }
+    return null;
   }
 
   Future<bool> _importArchive(
-    Archive archive, {
+    Archive archive,
+    Uint8List archiveBytes, {
     DocumentFileSystem? fileSystem,
   }) async {
     try {
@@ -1525,9 +1568,43 @@ class ImportService(
             name.split('/').contains('..')) {
           throw FormatException('Unsafe archive entry', file.name);
         }
+        // Unsupported methods otherwise fail lazily, after earlier writes.
+        if (file.rawContent case ZipFile(unsupportedMethod: final method?)) {
+          throw ArchiveUnsupportedException(
+            'Unsupported ZIP compression method $method for ${file.name}',
+          );
+        }
+      }
+      final encrypted = files.where((file) {
+        final zip = file.rawContent;
+        return zip is ZipFile && (zip.flags & 1) != 0;
+      }).toList();
+      if (encrypted.isNotEmpty) {
+        final strings = AppLocalizations.of(context);
+        final unlocked = await _promptForPassword(
+          title: strings.encryptedArchive,
+          retryTitle: strings.incorrectArchivePassword,
+          unlock: (password) {
+            final archive = ZipDecoder().decodeBytes(
+              archiveBytes,
+              password: password,
+            );
+            // ZIP decryption is lazy. Check all protected notes before any writes,
+            // including when the archive starts with an unencrypted note.
+            for (final file in encrypted) {
+              archive.findFile(file.name)!.readBytes();
+            }
+            return archive;
+          },
+        );
+        if (unlocked == null) {
+          _handled();
+          return false;
+        }
+        archive = unlocked;
       }
       for (final file in files) {
-        final bytes = file.readBytes();
+        final bytes = archive.findFile(file.name)!.readBytes();
         if (bytes == null) continue;
         final noteFile = await (await importBfly(
           bytes,

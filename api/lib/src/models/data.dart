@@ -159,7 +159,7 @@ final class NoteData extends NoteDisplay<NoteData> {
   }
 
   factory NoteData.fromArchive(Archive archive, {String? password}) {
-    return archiveNoteDataMigrator(archive);
+    return archiveNoteDataMigrator(archive, password: password);
   }
 
   factory NoteData.fromJson(dynamic json, {String? password}) =>
