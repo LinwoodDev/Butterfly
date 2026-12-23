@@ -77,6 +77,11 @@ sealed class DocumentEvent extends ReplayEvent with _$DocumentEvent {
   const factory DocumentEvent.pageReordered(String page, [int? newIndex]) =
       PageReordered;
 
+  const factory DocumentEvent.pageFoldersReordered(
+    String location,
+    List<String> names,
+  ) = PageFoldersReordered;
+
   const factory DocumentEvent.pageRenamed(String oldName, String newName) =
       PageRenamed;
 

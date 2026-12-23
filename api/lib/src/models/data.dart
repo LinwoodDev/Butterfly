@@ -341,12 +341,108 @@ final class NoteData extends NoteDisplay<NoteData> {
     return document;
   }
 
-  static String getPageNameFromRealName(String realName) {
-    if (realName.contains('.')) {
-      final split = realName.split('.');
-      return split.sublist(1).join('.');
+  static int? _pageSegmentIndex(String segment) {
+    final dot = segment.indexOf('.');
+    return dot < 0 ? null : int.tryParse(segment.substring(0, dot));
+  }
+
+  static String _segmentName(String segment) =>
+      _pageSegmentIndex(segment) == null
+      ? segment
+      : segment.substring(segment.indexOf('.') + 1);
+
+  // Older paths put the global page number before the whole display path.
+  // Interpret that number at the leaf without renaming the stored asset.
+  static List<String> _pageSegments(String id) {
+    final parts = id.split('/');
+    if (parts.length > 1 && _pageSegmentIndex(parts.last) == null) {
+      final index = _pageSegmentIndex(parts.first);
+      if (index != null) {
+        parts.first = _segmentName(parts.first);
+        parts.last = '$index.${parts.last}';
+        for (var i = 0; i < parts.length - 1; i++) {
+          if (_pageSegmentIndex(parts[i]) != null) parts[i] = '-1.${parts[i]}';
+        }
+      }
     }
-    return realName;
+    return parts;
+  }
+
+  static int getFolderIndex(String id, int depth) =>
+      _pageSegmentIndex(_pageSegments(id)[depth]) ?? -1;
+
+  static String getPageNameFromRealName(String realName) =>
+      _pageSegments(realName).map(_segmentName).join('/');
+
+  static String _withPageIndex(String id, int index) {
+    final parts = _pageSegments(id);
+    parts.last = '$index.${_segmentName(parts.last)}';
+    return parts.join('/');
+  }
+
+  // Folder numbers are local to their parent. The leaf number stays global
+  // so moving folders never changes next/previous page navigation.
+  String _pageId(String name, int index) {
+    if (!name.contains('/')) return '$index.$name';
+    final folders = _PageFolderIndices();
+    for (final id in _pageIds) {
+      folders.register(id);
+    }
+    return folders.pageId(name, index);
+  }
+
+  @useResult
+  NoteData reorderPageFolders(
+    String location,
+    List<String> names,
+    void Function(String, String) onPageRenamed,
+  ) {
+    final prefix = location.isEmpty ? '' : '$location/';
+    final depth = location.isEmpty ? 0 : location.split('/').length;
+    final ranks = {for (final (i, name) in names.indexed) name: i};
+    final changes = <String, String>{};
+    final destinations = <String>{};
+    for (final (name, id) in getPagesWithNames()) {
+      if (!name.startsWith(prefix)) continue;
+      final parts = _pageSegments(id);
+      if (parts.length <= depth + 1) continue;
+      final folder = _segmentName(parts[depth]);
+      final rank = ranks[folder];
+      if (rank == null) continue;
+      parts[depth] = '$rank.$folder';
+      final updated = parts.join('/');
+      // An older numeric title can look like an indexed leaf. Never merge
+      // two distinct assets when assigning their common folder prefix.
+      if (!destinations.add(updated)) return this;
+      if (updated != id) changes[id] = updated;
+    }
+    final result = _movePageAssets(changes);
+    changes.forEach(onPageRenamed);
+    return result;
+  }
+
+  Iterable<String> get _pageIds =>
+      getAssets('$kPagesArchiveDirectory/')
+          .where((path) => path.endsWith('.json'))
+          .map((path) => path.substring(0, path.length - 5));
+
+  @useResult
+  NoteData _movePageAssets(Map<String, String> changes) {
+    if (changes.isEmpty) return this;
+    String path(String id) => '$kPagesArchiveDirectory/$id.json';
+    final removed = changes.keys.map(path).toSet();
+    final added = {
+      for (final entry in changes.entries)
+        path(entry.value): getAsset(path(entry.key))!,
+    };
+    return updateState(
+      state.copyWith(
+        added: {...state.added}
+          ..removeWhere((key, _) => removed.contains(key))
+          ..addAll(added),
+        removed: {...state.removed, ...removed}..removeAll(added.keys),
+      ),
+    );
   }
 
   /// Resolves an existing page reference, preferring an ID over a display name.
@@ -422,7 +518,10 @@ final class NoteData extends NoteDisplay<NoteData> {
     final data = index == null
         ? this
         : _realignPages(index, onPageRenamed: onPageRenamed);
-    return data._writePage('${index ?? nextPageIndex}.$displayName', content);
+    return data._writePage(
+      _pageId(displayName, index ?? nextPageIndex),
+      content,
+    );
   }
 
   @useResult
@@ -430,29 +529,16 @@ final class NoteData extends NoteDisplay<NoteData> {
     int index, {
     void Function(String oldName, String newName)? onPageRenamed,
   }) {
-    final pagesOrder = _getPagesOrder();
-    final nextPages = pagesOrder
-        .where((element) => element.$1 >= index)
-        .toList();
-    if (nextPages.isEmpty) return this;
-    final nextPagesData = nextPages.map((e) => (e, getPage(e.$3))).toList();
-    var noteData = this;
-    noteData = noteData.removeAssets(
-      nextPages.map((e) => '$kPagesArchiveDirectory/${e.$3}.json').toList(),
-    );
+    final changes = <String, String>{};
     var nextIndex = index + 1;
-    for (final ((_, lastName, oldFullName), data) in nextPagesData) {
-      final newName = '$nextIndex.$lastName';
-      noteData = noteData.setAsset(
-        '$kPagesArchiveDirectory/$newName.json',
-        utf8.encode(jsonEncode(data?.toJson())),
-      );
-      if (onPageRenamed != null && oldFullName != newName) {
-        onPageRenamed(oldFullName, newName);
-      }
-      nextIndex++;
+    for (final (oldIndex, _, id) in _getPagesOrder()) {
+      if (oldIndex < index) continue;
+      final newId = _withPageIndex(id, nextIndex++);
+      if (id != newId) changes[id] = newId;
     }
-    return noteData;
+    final result = _movePageAssets(changes);
+    if (onPageRenamed != null) changes.forEach(onPageRenamed);
+    return result;
   }
 
   @useResult
@@ -466,10 +552,11 @@ final class NoteData extends NoteDisplay<NoteData> {
     if (pageName == null || getPageIndex(pageName) == newIndex) return this;
     final data = getAsset('$kPagesArchiveDirectory/$pageName.json');
     if (data == null) return this;
-    final displayName = getPageNameFromRealName(pageName);
-    final (noteData, newId) = removeAsset(
-      '$kPagesArchiveDirectory/$pageName.json',
-    )._insertPage(data, displayName, newIndex, onPageRenamed);
+    final newId = _withPageIndex(pageName, newIndex);
+    final noteData = removeAsset('$kPagesArchiveDirectory/$pageName.json')
+        ._realignPages(newIndex, onPageRenamed: onPageRenamed)
+        ._writePage(newId, data)
+        .$1;
     if (onPageRenamed != null && pageName != newId) {
       onPageRenamed(pageName, newId);
     }
@@ -477,20 +564,16 @@ final class NoteData extends NoteDisplay<NoteData> {
   }
 
   @useResult
-  List<(int, String, String)> _getPagesOrder() =>
-      getAssets('$kPagesArchiveDirectory/', true)
-          .map((e) {
-            if (e.contains('.')) {
-              final split = e.split('.');
-              return (
-                int.tryParse(split.first) ?? -1,
-                split.sublist(1).join('.'),
-                e,
-              );
-            }
-            return (-1, e, e);
-          })
-          .sorted((a, b) => a.$1.compareTo(b.$1));
+  List<(int, String, String)> _getPagesOrder() => _pageIds
+      .map((id) {
+        final parts = _pageSegments(id);
+        return (
+          _pageSegmentIndex(parts.last) ?? -1,
+          parts.map(_segmentName).join('/'),
+          id,
+        );
+      })
+      .sorted((a, b) => a.$1.compareTo(b.$1));
 
   // Removing or moving a page can leave gaps in the stored indices.
   int get nextPageIndex => (_getPagesOrder().lastOrNull?.$1 ?? -1) + 1;
@@ -541,7 +624,7 @@ final class NoteData extends NoteDisplay<NoteData> {
 
     // Move only this page, keeping the indices of all other pages intact.
     final name = _findUniquePageName(newName, excludeId: oldPageName);
-    final newPageName = '$index.$name';
+    final newPageName = _pageId(name, index);
     if (newPageName == oldPageName) return (this, oldPageName);
     return removeAsset('$kPagesArchiveDirectory/$oldPageName.json')
         ._writePage(newPageName, page);
@@ -904,4 +987,38 @@ final class NoteData extends NoteDisplay<NoteData> {
   Map<String, dynamic> exportAsText() => convertDocumentToText(this);
   Uint8List exportAsTextBytes() =>
       utf8.encode(JsonEncoder.withIndent('\t').convert(exportAsText()));
+}
+
+/// Builds indexed page paths, reusing existing sibling folder numbers.
+class _PageFolderIndices {
+  final _indices = <String, Map<String, int>>{};
+
+  void register(String id) {
+    final parts = NoteData._pageSegments(id)..removeLast();
+    var parent = '';
+    for (final part in parts) {
+      final name = NoteData._segmentName(part);
+      (_indices[parent] ??= {})[name] = NoteData._pageSegmentIndex(part) ?? -1;
+      parent += '$name/';
+    }
+  }
+
+  String pageId(String name, int index) {
+    final parts = name.split('/');
+    var parent = '';
+    for (var i = 0; i < parts.length - 1; i++) {
+      final folder = parts[i];
+      final siblings = _indices[parent] ??= {};
+      final rank = siblings.putIfAbsent(
+        folder,
+        () => (siblings.values.maxOrNull ?? -1) + 1,
+      );
+      parts[i] = rank < 0 && NoteData._pageSegmentIndex(folder) == null
+          ? folder
+          : '$rank.$folder';
+      parent += '$folder/';
+    }
+    parts.last = '$index.${parts.last}';
+    return parts.join('/');
+  }
 }

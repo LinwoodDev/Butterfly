@@ -72,6 +72,21 @@ Map<String, dynamic> _$PageReorderedToJson(PageReordered instance) =>
       'type': instance.$type,
     };
 
+PageFoldersReordered _$PageFoldersReorderedFromJson(Map json) =>
+    PageFoldersReordered(
+      json['location'] as String,
+      (json['names'] as List<dynamic>).map((e) => e as String).toList(),
+      $type: json['type'] as String?,
+    );
+
+Map<String, dynamic> _$PageFoldersReorderedToJson(
+  PageFoldersReordered instance,
+) => <String, dynamic>{
+  'location': instance.location,
+  'names': instance.names,
+  'type': instance.$type,
+};
+
 PageRenamed _$PageRenamedFromJson(Map json) => PageRenamed(
   json['oldName'] as String,
   json['newName'] as String,

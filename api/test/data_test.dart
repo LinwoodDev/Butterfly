@@ -266,6 +266,75 @@ void main() {
       );
     });
 
+    test('unranked folders keep their existing paths until reordered', () {
+      var data = NoteData(Archive()).setMetadata(
+        const FileMetadata(type: NoteFileType.document, fileVersion: 13),
+      );
+      for (final id in ['4.B/Sub/Note', '7.A/Note', 'Plain/9.Note']) {
+        data = data.setAsset(
+          '$kPagesArchiveDirectory/$id.json',
+          utf8.encode(jsonEncode(_pageWithLayer(id).toJson())),
+        );
+      }
+      final reopened = NoteData.fromData(data.exportAsBytes());
+      expect(reopened.getPages(true), [
+        '4.B/Sub/Note',
+        '7.A/Note',
+        'Plain/9.Note',
+      ]);
+      expect(reopened.getPages(), ['B/Sub/Note', 'A/Note', 'Plain/Note']);
+      expect(NoteData.getFolderIndex('4.B/Sub/Note', 0), -1);
+      expect(NoteData.getFolderIndex('Plain/9.Note', 0), -1);
+      final moved = reopened.reorderPageFolders('', [
+        'B',
+        'Plain',
+        'A',
+      ], (_, _) {});
+      expect(moved.getPages(true), [
+        '0.B/Sub/4.Note',
+        '2.A/7.Note',
+        '1.Plain/9.Note',
+      ]);
+      expect(moved.getPage('B/Sub/Note')!.layers.first.id, '4.B/Sub/Note');
+    });
+
+    test(
+      'nested folder prefixes survive page insertion, reordering and rename',
+      () {
+        var data = NoteData(Archive());
+        for (final name in ['Root/A/One', 'Root/B/Two', 'Root/A/3.Three']) {
+          (data, _) = data.addPage(_pageWithLayer(name), name);
+        }
+        data = data.reorderPageFolders('Root', ['B', 'A'], (_, _) {});
+        (data, _) = data.addPage(_pageWithLayer('New'), 'Root/B/New', index: 1);
+        expect(data.getPages(true), [
+          '0.Root/1.A/0.One',
+          '0.Root/0.B/1.New',
+          '0.Root/0.B/2.Two',
+          '0.Root/1.A/3.3.Three',
+        ]);
+        data = data.reorderPage('Root/B/New', 0);
+        (data, _) = data.renamePage('Root/A/One', 'Root/B/One');
+        expect(data.getPages(true).first, '0.Root/0.B/0.New');
+        expect(data.getPages(true)[1], '0.Root/0.B/1.One');
+        expect(data.getPages().last, 'Root/A/3.Three');
+      },
+    );
+
+    test('folder reordering cannot overwrite ambiguous legacy names', () {
+      var data = NoteData(Archive());
+      for (final id in ['0.A/2.X', '2.A/X']) {
+        data = data.setAsset(
+          '$kPagesArchiveDirectory/$id.json',
+          utf8.encode(jsonEncode(_pageWithLayer(id).toJson())),
+        );
+      }
+      final moved = data.reorderPageFolders('', [
+        'A',
+      ], (_, _) => fail('Unexpected rename'));
+      expect(moved, same(data));
+    });
+
     test('appending after deletions uses the next free index at the end', () {
       var data = NoteData(Archive());
       for (final name in ['A', 'B', 'C', 'D', 'E']) {

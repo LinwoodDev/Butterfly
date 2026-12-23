@@ -59,16 +59,27 @@ List<PageEntity> buildPageEntitiesForLocation(
       compareNatural(a.name.toLowerCase(), b.name.toLowerCase());
 
   final files = queried.where((element) => !element.name.contains('/'));
-  final folders = queried
-      .where((element) => element.name.contains('/'))
-      .map((e) => e.name.split('/').first)
-      .map((e) {
-        final path = normalizedLocation.isEmpty ? e : '$normalizedLocation/$e';
-        return (path: path, name: e, isFile: false);
-      })
-      .toSet();
+  final depth = normalizedLocation.isEmpty
+      ? 0
+      : normalizedLocation.split('/').length;
+  final folders = <String, int>{};
+  for (final entity in queried) {
+    final slash = entity.name.indexOf('/');
+    if (slash < 0) continue;
+    final name = entity.name.substring(0, slash);
+    folders.putIfAbsent(
+      name,
+      () => NoteData.getFolderIndex(entity.path, depth),
+    );
+  }
+  final names = folders.keys.sorted((a, b) {
+    final order = sortByName ? 0 : folders[a]!.compareTo(folders[b]!);
+    return order == 0
+        ? compareNatural(a.toLowerCase(), b.toLowerCase())
+        : order;
+  });
   return [
-    ...folders.sorted(compareNames),
+    for (final name in names) (path: '$query$name', name: name, isFile: false),
     ...(sortByName ? files.sorted(compareNames) : files),
   ];
 }
@@ -297,9 +308,10 @@ class _PagesViewState extends State<PagesView> {
               child: ValueListenableBuilder<TextEditingValue>(
                 valueListenable: _locationController,
                 builder: (context, value, child) {
+                  final location = _normalizePagePath(value.text);
                   final all = buildPageEntitiesForLocation(
                     pages,
-                    value.text,
+                    location,
                     sortByName: _sortByName,
                   );
                   return Material(
@@ -316,7 +328,23 @@ class _PagesViewState extends State<PagesView> {
                                   oldIndex >= all.length ||
                                   newIndex < 0 ||
                                   newIndex >= all.length ||
-                                  !all[oldIndex].isFile) {
+                                  oldIndex == newIndex ||
+                                  all[oldIndex].isFile !=
+                                      all[newIndex].isFile) {
+                                return;
+                              }
+                              if (!all[oldIndex].isFile) {
+                                final names = all
+                                    .takeWhile((e) => !e.isFile)
+                                    .map((e) => e.name)
+                                    .toList();
+                                names.insert(
+                                  newIndex,
+                                  names.removeAt(oldIndex),
+                                );
+                                context.read<DocumentBloc>().add(
+                                  PageFoldersReordered(location, names),
+                                );
                                 return;
                               }
                               final anchorIndex = newIndex > oldIndex
@@ -655,7 +683,7 @@ class _PageEntityListTile extends StatelessWidget {
             : selected);
     return ReorderableListItem(
       index: index,
-      enabled: canReorder && editable && !isSelectionMode,
+      enabled: canReorder && !isSelectionMode,
       key: key,
       child: EditableListTile(
         initialValue: entity.name,

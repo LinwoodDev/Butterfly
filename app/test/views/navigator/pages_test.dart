@@ -183,7 +183,10 @@ void main() {
     });
   });
 
-  Future<DocumentBloc> pumpPages(WidgetTester tester) async {
+  Future<DocumentBloc> pumpPages(
+    WidgetTester tester, {
+    List<String> names = const ['First', 'Second', 'Third', 'Fourth', 'Fifth'],
+  }) async {
     final fileSystem = MockButterflyFileSystem();
     final settingsCubit = fileSystem.settingsCubit as MockSettingsCubit;
     when(() => settingsCubit.state)
@@ -197,7 +200,7 @@ void main() {
     final windowCubit = WindowCubit(fullScreen: false);
 
     var data = NoteData(Archive());
-    for (final name in ['First', 'Second', 'Third', 'Fourth', 'Fifth']) {
+    for (final name in names) {
       (data, _) = data.setPage(
         DocumentPage(layers: [DocumentLayer(id: name)]),
         name,
@@ -262,6 +265,49 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Child'), findsOneWidget);
     expect(bloc.state.pageName, state.pageName);
+  });
+
+  testWidgets('dragging folders saves their order without moving pages', (
+    tester,
+  ) async {
+    final bloc = await pumpPages(
+      tester,
+      names: ['A/Sub/Child', 'B/Child', 'C/Child', 'Root', 'A/Active'],
+    );
+    final original = bloc.state.data!.getPages();
+    Finder folder(String name) => find.byKey(ValueKey((folder: name))).first;
+    double top(String name) => tester.getTopLeft(folder(name)).dy;
+    final handle = find.descendant(
+      of: folder('A'),
+      matching: find.byType(ReorderableDragStartListener),
+    );
+    final gesture = await tester.startGesture(tester.getCenter(handle));
+    await gesture.moveTo(
+      tester.getRect(folder('C')).bottomCenter - const Offset(0, 1),
+      timeStamp: const Duration(seconds: 1),
+    );
+    await gesture.up();
+    await tester.pumpAndSettle();
+    expect(top('B'), lessThan(top('A')));
+    expect(top('A'), lessThan(top('C')));
+    final saved = await tester.runAsync(() => bloc.state.saveBytes());
+    final reopened = NoteData.fromData(saved!);
+    expect(reopened.getPages(), original);
+    expect(reopened.getPages(true), [
+      '1.A/0.Sub/0.Child',
+      '0.B/1.Child',
+      '2.C/2.Child',
+      '3.Root',
+      '1.A/4.Active',
+    ]);
+    expect(bloc.state.pageName, '1.A/4.Active');
+
+    await tester.tap(find.byTooltip('Sort by name'));
+    await tester.pumpAndSettle();
+    expect(top('A'), lessThan(top('B')));
+    await tester.tap(find.byTooltip('Sort by name'));
+    await tester.pumpAndSettle();
+    expect(top('B'), lessThan(top('A')));
   });
 
   testWidgets('sorting by name leaves manual page order intact', (

@@ -192,6 +192,10 @@ DocumentEvent _$DocumentEventFromJson(
           return PageReordered.fromJson(
             json
           );
+                case 'pageFoldersReordered':
+          return PageFoldersReordered.fromJson(
+            json
+          );
                 case 'pageRenamed':
           return PageRenamed.fromJson(
             json
@@ -676,6 +680,89 @@ class _$PageReorderedCopyWithImpl<$Res>
 null == page ? _self.page : page // ignore: cast_nullable_to_non_nullable
 as String,freezed == newIndex ? _self.newIndex : newIndex // ignore: cast_nullable_to_non_nullable
 as int?,
+  ));
+}
+
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class PageFoldersReordered extends DocumentEvent {
+  const PageFoldersReordered(this.location,  List<String> names, { String? $type}): _names = names,$type = $type ?? 'pageFoldersReordered',super._();
+  factory PageFoldersReordered.fromJson(Map<String, dynamic> json) => _$PageFoldersReorderedFromJson(json);
+
+ final  String location;
+ final  List<String> _names;
+ List<String> get names {
+  if (_names is EqualUnmodifiableListView) return _names;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_names);
+}
+
+
+@JsonKey(name: 'type')
+final String $type;
+
+
+/// Create a copy of DocumentEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$PageFoldersReorderedCopyWith<PageFoldersReordered> get copyWith => _$PageFoldersReorderedCopyWithImpl<PageFoldersReordered>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$PageFoldersReorderedToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is PageFoldersReordered&&(identical(other.location, location) || other.location == location)&&const DeepCollectionEquality().equals(other.names, _names));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,location,const DeepCollectionEquality().hash(_names));
+}
+
+@override
+String toString() {
+    return 'DocumentEvent.pageFoldersReordered(location: $location, names: $names)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $PageFoldersReorderedCopyWith<$Res> implements $DocumentEventCopyWith<$Res> {
+  factory $PageFoldersReorderedCopyWith(PageFoldersReordered value, $Res Function(PageFoldersReordered) _then) = _$PageFoldersReorderedCopyWithImpl;
+@useResult
+$Res call({
+ String location, List<String> names
+});
+
+
+
+
+}
+/// @nodoc
+class _$PageFoldersReorderedCopyWithImpl<$Res>
+    implements $PageFoldersReorderedCopyWith<$Res> {
+  _$PageFoldersReorderedCopyWithImpl(this._self, this._then);
+
+  final PageFoldersReordered _self;
+  final $Res Function(PageFoldersReordered) _then;
+
+/// Create a copy of DocumentEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? location = null,Object? names = null,}) {
+  return _then(PageFoldersReordered(
+null == location ? _self.location : location // ignore: cast_nullable_to_non_nullable
+as String,null == names ? _self._names : names // ignore: cast_nullable_to_non_nullable
+as List<String>,
   ));
 }
 

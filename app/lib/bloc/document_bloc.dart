@@ -392,6 +392,25 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
         }
       }
     }, transformer: restartable());
+    on<PageFoldersReordered>((event, emit) async {
+      final current = state;
+      if (current is! DocumentLoadSuccess) return;
+      final renamed = <String, String>{};
+      final data = current.data.reorderPageFolders(
+        event.location,
+        event.names,
+        (oldId, newId) => renamed[oldId] = newId,
+      );
+      if (renamed.isEmpty) return;
+      editorController.editorSessionCubit?.renamePages(renamed);
+      await _saveState(
+        emit,
+        state: current.copyWith(
+          data: data,
+          pageName: renamed[current.pageName] ?? current.pageName,
+        ),
+      );
+    });
     on<PageReordered>((event, emit) {
       final current = state;
       if (current is! DocumentLoadSuccess) return;
