@@ -37,6 +37,25 @@ class _WidgetPackFileSystem extends TypedKeyFileSystem<NoteData> {
   }
 }
 
+class _FakeContext extends Fake implements BuildContext {}
+
+class _CachingWidgetFileSystem extends ButterflyFileSystem {
+  _CachingWidgetFileSystem(SettingsCubit settings)
+    : super(_FakeContext(), settings);
+
+  final local = _WidgetPackFileSystem();
+  final secondary = _WidgetPackFileSystem();
+
+  @override
+  PackFileSystem buildDefaultPackSystem({bool forceRecreate = false}) => local;
+
+  @override
+  PackFileSystem buildPackSystem([
+    ExternalStorage? storage,
+    bool forceRecreate = false,
+  ]) => storage == null ? local : secondary;
+}
+
 class _WidgetFileSystem extends MockButterflyFileSystem {
   final local = _WidgetPackFileSystem();
   final secondary = _WidgetPackFileSystem();
@@ -63,7 +82,7 @@ Future<void> _openDialog(
   WidgetTester tester,
   Widget dialog, {
   Size size = const Size(1280, 900),
-  MockButterflyFileSystem? fileSystem,
+  ButterflyFileSystem? fileSystem,
   ButterflySettings settings = const ButterflySettings(autosave: false),
   ValueChanged<NoteData?>? onResult,
 }) async {
@@ -285,4 +304,63 @@ void main() {
     expect(secondary.single.data?.name, 'New archive');
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets(
+    'opening PacksDialog invalidates only the active storage to pick up external edits',
+    (tester) async {
+      const storage = LocalStorage(name: 'Archive');
+      const settings = ButterflySettings(
+        autosave: false,
+        connections: [storage],
+      );
+      final settingsCubit = MockSettingsCubit();
+      when(() => settingsCubit.state).thenReturn(settings);
+      when(() => settingsCubit.stream).thenAnswer((_) => const Stream.empty());
+      when(() => settingsCubit.getRemote(any())).thenAnswer(
+        (invocation) =>
+            settings.getRemote(invocation.positionalArguments.first),
+      );
+      final fileSystem = _CachingWidgetFileSystem(settingsCubit);
+      addTearDown(fileSystem.dispose);
+
+      late List<FileSystemFile<NoteData>> secondaryCached;
+      await tester.runAsync(() async {
+        await fileSystem.local.createFile('initial.bfly', _pack('Initial'));
+        await fileSystem.secondary.createFile('sec.bfly', _pack('Archived'));
+
+        // Warm both local and secondary caches.
+        expect((await fileSystem.getUserPacks()).map((f) => f.data?.name), [
+          'Initial',
+        ]);
+        secondaryCached = await fileSystem.getUserPacks(storage);
+
+        // Simulate an external write directly on storage (bypassing cache).
+        await fileSystem.local.fileSystem.updateFile(
+          'external.bfly',
+          encodeNoteData(_pack('External Edit')),
+        );
+        // Confirm cache is still stale before opening PacksDialog.
+        expect((await fileSystem.getUserPacks()).map((f) => f.data?.name), [
+          'Initial',
+        ]);
+      });
+
+      await _openDialog(
+        tester,
+        const PacksDialog(globalOnly: true),
+        fileSystem: fileSystem,
+        settings: settings,
+      );
+
+      expect(find.text('Initial'), findsOneWidget);
+      expect(find.text('External Edit'), findsOneWidget);
+
+      // Opening local PacksDialog must NOT have invalidated the secondary cache.
+      final secondaryAfter = (await tester.runAsync(
+        () => fileSystem.getUserPacks(storage),
+      ))!;
+      expect(secondaryAfter, same(secondaryCached));
+      expect(tester.takeException(), isNull);
+    },
+  );
 }

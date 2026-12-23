@@ -345,6 +345,7 @@ Future<void> _reauthenticateConnection(
 ) async {
   final localizations = AppLocalizations.of(context);
   final messenger = ScaffoldMessenger.of(context);
+  final fileSystem = context.read<ButterflyFileSystem?>();
   final password = await showPasswordDialog(
     context,
     title: localizations.reauthenticate,
@@ -367,6 +368,7 @@ Future<void> _reauthenticateConnection(
   }
 
   passwordStorage.write(storage, password);
+  fileSystem?.invalidatePackStorage(storage);
   messenger.showSnackBar(SnackBar(content: Text(localizations.saved)));
 }
 
@@ -378,6 +380,7 @@ Future<void> _setDocumentEncryptionPassword(
   final localizations = AppLocalizations.of(context);
   final messenger = ScaffoldMessenger.of(context);
   final settingsCubit = context.read<SettingsCubit>();
+  final fileSystem = context.read<ButterflyFileSystem?>();
   final password = await showPasswordDialog(
     context,
     title: enableEncryption
@@ -389,6 +392,7 @@ Future<void> _setDocumentEncryptionPassword(
   if (password == null) return;
 
   await connectionEncryptionPasswordStorage.write(storage, password);
+  fileSystem?.invalidatePackStorage(storage);
   if (enableEncryption) {
     await settingsCubit.enableConnectionEncryption(storage.identifier);
   }

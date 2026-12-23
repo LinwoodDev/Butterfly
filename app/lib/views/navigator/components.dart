@@ -21,13 +21,13 @@ class ComponentsView extends StatefulWidget {
 class _ComponentsViewState extends State<ComponentsView> {
   final TextEditingController _searchController = .new();
   final List<String> selectedPacks = [];
-  late final PackFileSystem _packSystem;
+  late final ButterflyFileSystem _fileSystem;
   Future<List<PackItem<ButterflyComponent>>>? _componentsFuture;
 
   @override
   void initState() {
     super.initState();
-    _packSystem = context.read<ButterflyFileSystem>().buildDefaultPackSystem();
+    _fileSystem = context.read<ButterflyFileSystem>();
     _componentsFuture = _getComponents();
     _searchController.addListener(() {
       setState(() {});
@@ -35,7 +35,7 @@ class _ComponentsViewState extends State<ComponentsView> {
   }
 
   Future<List<PackItem<ButterflyComponent>>> _getComponents() async {
-    final files = await _packSystem.getFiles();
+    final files = await _fileSystem.getDefaultUserPacks();
     final packComponents = <PackItem<ButterflyComponent>>[];
     for (final file in files) {
       final pack = file.data!;

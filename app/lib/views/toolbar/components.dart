@@ -27,7 +27,7 @@ class ComponentsToolbarView extends StatefulWidget
 }
 
 class _ComponentsToolbarViewState extends State<ComponentsToolbarView> {
-  late final PackFileSystem _packSystem;
+  late final ButterflyFileSystem _fileSystem;
   final ScrollController _scrollController = .new();
   String? currentPack;
   Future<List<PackItem<ButterflyComponent>>>? _componentsFuture;
@@ -35,12 +35,12 @@ class _ComponentsToolbarViewState extends State<ComponentsToolbarView> {
   @override
   void initState() {
     super.initState();
-    _packSystem = context.read<ButterflyFileSystem>().buildPackSystem();
+    _fileSystem = context.read<ButterflyFileSystem>();
     _componentsFuture = _getComponents();
   }
 
   Future<List<PackItem<ButterflyComponent>>> _getComponents() async {
-    final files = await _packSystem.getFiles();
+    final files = await _fileSystem.getUserPacks();
     final packComponents = <PackItem<ButterflyComponent>>[];
     for (final file in files) {
       final pack = file.data!;
