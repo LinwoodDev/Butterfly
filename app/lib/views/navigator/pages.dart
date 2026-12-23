@@ -6,6 +6,7 @@ import '../../widgets/multi_select.dart';
 import '../../widgets/reorderable_list_item.dart';
 
 import 'package:butterfly_api/butterfly_api.dart';
+import 'package:collection/collection.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:butterfly/src/generated/i18n/app_localizations.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -39,8 +40,9 @@ String _normalizeRelativePagePath(String location, String name) {
 @visibleForTesting
 List<PageEntity> buildPageEntitiesForLocation(
   List<(String, String)> pages,
-  String location,
-) {
+  String location, {
+  bool sortByName = false,
+}) {
   final normalizedLocation = _normalizePagePath(location);
   final query = normalizedLocation.isEmpty ? '' : '$normalizedLocation/';
   final queried = pages
@@ -53,6 +55,9 @@ List<PageEntity> buildPageEntitiesForLocation(
         ),
       )
       .toList();
+  int compareNames(PageEntity a, PageEntity b) =>
+      compareNatural(a.name.toLowerCase(), b.name.toLowerCase());
+
   final files = queried.where((element) => !element.name.contains('/'));
   final folders = queried
       .where((element) => element.name.contains('/'))
@@ -62,7 +67,10 @@ List<PageEntity> buildPageEntitiesForLocation(
         return (path: path, name: e, isFile: false);
       })
       .toSet();
-  return [...folders, ...files];
+  return [
+    ...folders.sorted(compareNames),
+    ...(sortByName ? files.sorted(compareNames) : files),
+  ];
 }
 
 @visibleForTesting
@@ -92,6 +100,7 @@ class _PagesViewState extends State<PagesView> {
   String? _rangeError;
   bool _updatingRangeText = false;
   bool _showInternalPageNumbers = false;
+  bool _sortByName = false;
 
   @override
   void dispose() {
@@ -251,6 +260,14 @@ class _PagesViewState extends State<PagesView> {
                   mainAxisSize: .min,
                   children: [
                     IconButton(
+                      icon: const Icon(PhosphorIconsLight.sortAscending),
+                      selectedIcon: const Icon(PhosphorIconsFill.sortAscending),
+                      isSelected: _sortByName,
+                      tooltip: AppLocalizations.of(context).sortByName,
+                      onPressed: () =>
+                          setState(() => _sortByName = !_sortByName),
+                    ),
+                    IconButton(
                       icon: const Icon(PhosphorIconsLight.listNumbers),
                       selectedIcon: const Icon(PhosphorIconsFill.listNumbers),
                       isSelected: _showInternalPageNumbers,
@@ -280,7 +297,11 @@ class _PagesViewState extends State<PagesView> {
               child: ValueListenableBuilder<TextEditingValue>(
                 valueListenable: _locationController,
                 builder: (context, value, child) {
-                  final all = buildPageEntitiesForLocation(pages, value.text);
+                  final all = buildPageEntitiesForLocation(
+                    pages,
+                    value.text,
+                    sortByName: _sortByName,
+                  );
                   return Material(
                     type: .transparency,
                     child: MultiSelectRegion<String>(
@@ -290,7 +311,8 @@ class _PagesViewState extends State<PagesView> {
                             buildDefaultDragHandles: false,
                             itemCount: all.length,
                             onReorderItem: (oldIndex, newIndex) {
-                              if (oldIndex < 0 ||
+                              if (_sortByName ||
+                                  oldIndex < 0 ||
                                   oldIndex >= all.length ||
                                   newIndex < 0 ||
                                   newIndex >= all.length ||
@@ -308,17 +330,7 @@ class _PagesViewState extends State<PagesView> {
                                   anchor.path,
                                 );
                               } else {
-                                pageIndex =
-                                    state.data
-                                        .getPages(true)
-                                        .map(state.data.getPageIndex)
-                                        .nonNulls
-                                        .fold(
-                                          -1,
-                                          (maximum, index) =>
-                                              index > maximum ? index : maximum,
-                                        ) +
-                                    1;
+                                pageIndex = state.data.nextPageIndex;
                               }
                               if (pageIndex == null) return;
                               context.read<DocumentBloc>().add(
@@ -353,6 +365,7 @@ class _PagesViewState extends State<PagesView> {
                               return _PageEntityListTile(
                                 entity: entity,
                                 state: state,
+                                canReorder: !_sortByName,
                                 selected: entity.path == currentName,
                                 showInternalPageNumber:
                                     _showInternalPageNumbers,
@@ -378,6 +391,7 @@ class _PagesViewState extends State<PagesView> {
             ValueListenableBuilder<TextEditingValue>(
               valueListenable: _locationController,
               builder: (context, value, child) {
+                // Numeric ranges follow document order even when sorted by name.
                 final selectablePages = buildPageEntitiesForLocation(
                   pages,
                   value.text,
@@ -607,6 +621,7 @@ class _PageEntityListTile extends StatelessWidget {
     required this.entity,
     required this.state,
     required this.selected,
+    required this.canReorder,
     required this.showInternalPageNumber,
     required this.locationController,
     required this.controller,
@@ -620,6 +635,7 @@ class _PageEntityListTile extends StatelessWidget {
   final PageEntity entity;
   final DocumentLoadSuccess state;
   final bool selected;
+  final bool canReorder;
   final bool showInternalPageNumber;
   final NoteData data;
   final int index;
@@ -639,7 +655,7 @@ class _PageEntityListTile extends StatelessWidget {
             : selected);
     return ReorderableListItem(
       index: index,
-      enabled: editable && !isSelectionMode,
+      enabled: canReorder && editable && !isSelectionMode,
       key: key,
       child: EditableListTile(
         initialValue: entity.name,

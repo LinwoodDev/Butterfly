@@ -266,6 +266,19 @@ void main() {
       );
     });
 
+    test('appending after deletions uses the next free index at the end', () {
+      var data = NoteData(Archive());
+      for (final name in ['A', 'B', 'C', 'D', 'E']) {
+        (data, _) = data.addPage(_pageWithLayer(name), name);
+      }
+      data = data.removePage('0.A').removePage('1.B');
+      (data, _) = data.addPage(_pageWithLayer('F'), 'F');
+      expect(data.getPages(true), ['2.C', '3.D', '4.E', '5.F']);
+
+      data = data.reorderPage('2.C');
+      expect(data.getPages(true), ['3.D', '4.E', '5.F', '6.C']);
+    });
+
     test('addPage keeps existing page when name collides', () {
       final (note, first) = NoteData(Archive())
           .addPage(_pageWithLayer('A'), 'Page');

@@ -27,6 +27,30 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   group('page navigator path helpers', () {
+    test('sorts folders first and optionally sorts pages by natural name', () {
+      final pages = [
+        ('dir/Zebra/B', '0.dir/Zebra/B'),
+        ('dir/Page 10', '1.dir/Page 10'),
+        ('dir/apple/A', '2.dir/apple/A'),
+        ('dir/page 2', '3.dir/page 2'),
+        ('dir/Zebra/C', '4.dir/Zebra/C'),
+      ];
+      expect(buildPageEntitiesForLocation(pages, 'dir').map((e) => e.name), [
+        'apple',
+        'Zebra',
+        'Page 10',
+        'page 2',
+      ]);
+      expect(
+        buildPageEntitiesForLocation(
+          pages,
+          'dir',
+          sortByName: true,
+        ).map((e) => e.name),
+        ['apple', 'Zebra', 'page 2', 'Page 10'],
+      );
+    });
+
     test('shows root untitled page', () {
       final pages = [('', '0.')];
 
@@ -238,6 +262,26 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Child'), findsOneWidget);
     expect(bloc.state.pageName, state.pageName);
+  });
+
+  testWidgets('sorting by name leaves manual page order intact', (
+    tester,
+  ) async {
+    final bloc = await pumpPages(tester);
+    final original = bloc.state.data!.getPages();
+    final toggle = find.byTooltip('Sort by name');
+    double top(String name) => tester.getTopLeft(find.text(name)).dy;
+
+    await tester.tap(toggle);
+    await tester.pumpAndSettle();
+    expect(top('Fifth'), lessThan(top('First')));
+    expect(find.byType(ReorderableDragStartListener), findsNothing);
+    expect(bloc.state.data!.getPages(), original);
+
+    await tester.tap(toggle);
+    await tester.pumpAndSettle();
+    expect(top('First'), lessThan(top('Fifth')));
+    expect(find.byType(ReorderableDragStartListener), findsWidgets);
   });
 
   testWidgets('dragging pages updates document and visible order', (

@@ -1,6 +1,8 @@
 * Add configurable keyboard shortcuts for label formatting and alignment ([#1410](https://github.com/LinwoodDev/Butterfly/pull/1410))
 * Add support for importing notes from password-protected ZIP archives
 * Add support for editing textures after drawing them ([#1423](https://github.com/LinwoodDev/Butterfly/issues/1423))
+* Add alphabetical sorting to Pages ([#1421](https://github.com/LinwoodDev/Butterfly/issues/1421))
+* Fix new pages appearing in the middle after deleting or moving pages ([#1421](https://github.com/LinwoodDev/Butterfly/issues/1421))
 * Fix embeds ignoring messages from cross-origin parents in Firefox
 * Restore embed messaging for sandboxed panels such as Joplin
 * Fix the stamp tool placing the previous stamp after selecting a new one

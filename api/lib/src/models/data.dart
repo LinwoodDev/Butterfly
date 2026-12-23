@@ -422,10 +422,7 @@ final class NoteData extends NoteDisplay<NoteData> {
     final data = index == null
         ? this
         : _realignPages(index, onPageRenamed: onPageRenamed);
-    return data._writePage(
-      '${index ?? getPages().length}.$displayName',
-      content,
-    );
+    return data._writePage('${index ?? nextPageIndex}.$displayName', content);
   }
 
   @useResult
@@ -464,7 +461,7 @@ final class NoteData extends NoteDisplay<NoteData> {
     int? newIndex,
     void Function(String oldName, String newName)? onPageRenamed,
   ]) {
-    newIndex ??= getPages().length;
+    newIndex ??= nextPageIndex;
     final pageName = resolvePageId(page);
     if (pageName == null || getPageIndex(pageName) == newIndex) return this;
     final data = getAsset('$kPagesArchiveDirectory/$pageName.json');
@@ -494,6 +491,9 @@ final class NoteData extends NoteDisplay<NoteData> {
             return (-1, e, e);
           })
           .sorted((a, b) => a.$1.compareTo(b.$1));
+
+  // Removing or moving a page can leave gaps in the stored indices.
+  int get nextPageIndex => (_getPagesOrder().lastOrNull?.$1 ?? -1) + 1;
 
   @useResult
   List<String> getPages([bool realName = false]) =>

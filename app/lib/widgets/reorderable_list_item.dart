@@ -18,23 +18,23 @@ class ReorderableListItem extends StatelessWidget {
     return Stack(
       children: [
         child,
-        Positioned.directional(
-          textDirection: Directionality.of(context),
-          top: 0,
-          bottom: 0,
-          end: 2,
-          child: Align(
-            alignment: AlignmentDirectional.centerEnd,
-            child: ReorderableDragStartListener(
-              index: index,
-              enabled: enabled,
-              child: const Padding(
-                padding: .symmetric(horizontal: 8.0),
-                child: PhosphorIcon(PhosphorIconsLight.dotsSix),
+        if (enabled)
+          Positioned.directional(
+            textDirection: Directionality.of(context),
+            top: 0,
+            bottom: 0,
+            end: 2,
+            child: Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: ReorderableDragStartListener(
+                index: index,
+                child: const Padding(
+                  padding: .symmetric(horizontal: 8.0),
+                  child: PhosphorIcon(PhosphorIconsLight.dotsSix),
+                ),
               ),
             ),
           ),
-        ),
       ],
     );
   }

@@ -3840,7 +3840,9 @@ void main() {
     expect(find.byKey(const ValueKey('open-document')), findsOneWidget);
   });
 
-  testWidgets('wrong encrypted document password returns home', (tester) async {
+  testWidgets('canceling a document password retry returns home', (
+    tester,
+  ) async {
     final document = DocumentDefaults.createDocument(
       name: 'Encrypted document',
       page: const DocumentPage(backgrounds: []),
@@ -3857,16 +3859,22 @@ void main() {
 
     await tester.enterText(find.byType(TextFormField), 'wrong password');
     await tester.tap(find.widgetWithText(ElevatedButton, 'Open'));
+    final retryDialog = find.widgetWithText(
+      AlertDialog,
+      'Incorrect password. Try again.',
+    );
     await pumpUntil(
       tester,
-      () => find.text('Unknown import type').evaluate().isNotEmpty,
-      'wrong password error',
+      () => retryDialog.evaluate().isNotEmpty,
+      'password retry prompt',
     );
-    await tester.tap(find.text('Close'));
+    await tester.tap(
+      find.descendant(of: retryDialog, matching: find.byType(TextButton)),
+    );
     await pumpUntil(
       tester,
       () => find.byType(ProjectPage).evaluate().isEmpty,
-      'return home after wrong password',
+      'return home after canceling the retry',
     );
 
     expect(observer.documentBlocCreates, 0);
