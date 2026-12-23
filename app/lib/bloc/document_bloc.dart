@@ -630,7 +630,10 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
       );
     }
 
-    on<ElementsArranged>((event, emit) async {
+    Future<void> arrangeElements(
+      ElementsArranged event,
+      Emitter<DocumentState> emit,
+    ) async {
       final current = _getPageState(event.pageName);
       if (current is! DocumentLoadSuccess) return;
       final isOffscreen = current.pageName != state.pageName;
@@ -744,7 +747,8 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
           renderer.dispose();
         }
       }
-    }, transformer: sequential());
+    }
+
     Future<void> removeElements(
       ElementsRemoved event,
       Emitter<DocumentState> emit,
@@ -800,6 +804,12 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
     on<ElementsCreated>(
       (event, emit) =>
           _elementEdits.synchronized(() => createElements(event, emit)),
+    );
+    // A move can immediately follow an arrangement. Finish reordering the
+    // renderers before replacing any of them.
+    on<ElementsArranged>(
+      (event, emit) =>
+          _elementEdits.synchronized(() => arrangeElements(event, emit)),
     );
     on<ElementsChanged>(
       (event, emit) =>

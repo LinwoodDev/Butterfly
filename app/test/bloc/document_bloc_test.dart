@@ -463,6 +463,43 @@ void main() {
   });
 
   test(
+    'issue #1424: bringing a moved element to front keeps its new position',
+    () async {
+      final back = ShapeElement(
+        id: 'back',
+        firstPosition: const Point(20, 20),
+        secondPosition: const Point(60, 60),
+      );
+      final front = back.copyWith(id: 'front');
+      final moved = back.copyWith(
+        firstPosition: const Point(100, 20),
+        secondPosition: const Point(140, 60),
+      );
+      bloc.add(ElementsCreated([back, front]));
+      await _settleBlocEvents();
+
+      // SelectHandler submits these together when bringMovedElementsToFront is on.
+      bloc
+        ..add(const ElementsArranged(Arrangement.front, ['back']))
+        ..add(
+          ElementsChanged({
+            'back': [moved],
+          }),
+        );
+      await _settleBlocEvents();
+
+      expect((bloc.state as DocumentLoadSuccess).page.layers.single.content, [
+        front,
+        moved,
+      ]);
+      expect(editorController.rendererCubit.renderers.map((r) => r.element), [
+        front,
+        moved,
+      ]);
+    },
+  );
+
+  test(
     'issue #1374 and #1405: moving an element keeps both layers visible',
     () async {
       const size = Size(200, 200);
