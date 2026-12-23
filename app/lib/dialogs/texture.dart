@@ -7,7 +7,7 @@ import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 class TextureView extends StatefulWidget {
   final SurfaceTexture value;
-  final ValueChanged<SurfaceTexture> onChanged;
+  final ValueChanged<SurfaceTexture Function(SurfaceTexture)> onChanged;
   final bool scrollable;
 
   const TextureView({
@@ -44,8 +44,8 @@ class _TextureViewState extends State<TextureView> {
               ColorField(
                 value: widget.value.boxColor.withValues(a: 255),
                 onChanged: (value) => widget.onChanged(
-                  widget.value.copyWith(
-                    boxColor: value.withValues(a: widget.value.boxColor.a),
+                  (current) => current.copyWith(
+                    boxColor: value.withValues(a: current.boxColor.a),
                   ),
                 ),
                 title: Text(LeapLocalizations.of(context).color),
@@ -59,10 +59,8 @@ class _TextureViewState extends State<TextureView> {
                 min: 0,
                 defaultValue: 255,
                 onChanged: (value) => widget.onChanged(
-                  widget.value.copyWith(
-                    boxColor: widget.value.boxColor.withValues(
-                      a: value.toInt(),
-                    ),
+                  (current) => current.copyWith(
+                    boxColor: current.boxColor.withValues(a: value.toInt()),
                   ),
                 ),
               ),
@@ -71,8 +69,8 @@ class _TextureViewState extends State<TextureView> {
               ColorField(
                 value: widget.value.boxXColor.withValues(a: 255),
                 onChanged: (value) => widget.onChanged(
-                  widget.value.copyWith(
-                    boxXColor: value.withValues(a: widget.value.boxXColor.a),
+                  (current) => current.copyWith(
+                    boxXColor: value.withValues(a: current.boxXColor.a),
                   ),
                 ),
                 title: Text(LeapLocalizations.of(context).color),
@@ -86,16 +84,15 @@ class _TextureViewState extends State<TextureView> {
                 min: 0,
                 defaultValue: 255,
                 onChanged: (value) => widget.onChanged(
-                  widget.value.copyWith(
-                    boxXColor: widget.value.boxXColor.withValues(
-                      a: value.toInt(),
-                    ),
+                  (current) => current.copyWith(
+                    boxXColor: current.boxXColor.withValues(a: value.toInt()),
                   ),
                 ),
               ),
               ExactSlider(
-                onChanged: (value) =>
-                    widget.onChanged(widget.value.copyWith(boxWidth: value)),
+                onChanged: (value) => widget.onChanged(
+                  (current) => current.copyWith(boxWidth: value),
+                ),
                 header: Text(AppLocalizations.of(context).width),
                 value: widget.value.boxWidth,
                 defaultValue: 0,
@@ -105,7 +102,7 @@ class _TextureViewState extends State<TextureView> {
               ),
               ExactSlider(
                 onChanged: (value) => widget.onChanged(
-                  widget.value.copyWith(boxXCount: value.round()),
+                  (current) => current.copyWith(boxXCount: value.round()),
                 ),
                 header: Text(AppLocalizations.of(context).count),
                 value: widget.value.boxXCount.toDouble(),
@@ -116,8 +113,9 @@ class _TextureViewState extends State<TextureView> {
                 sliderStep: 1,
               ),
               ExactSlider(
-                onChanged: (value) =>
-                    widget.onChanged(widget.value.copyWith(boxXSpace: value)),
+                onChanged: (value) => widget.onChanged(
+                  (current) => current.copyWith(boxXSpace: value),
+                ),
                 header: Text(AppLocalizations.of(context).space),
                 value: widget.value.boxXSpace,
                 defaultValue: 0,
@@ -126,8 +124,9 @@ class _TextureViewState extends State<TextureView> {
                 sliderStep: 1,
               ),
               ExactSlider(
-                onChanged: (value) =>
-                    widget.onChanged(widget.value.copyWith(boxXStroke: value)),
+                onChanged: (value) => widget.onChanged(
+                  (current) => current.copyWith(boxXStroke: value),
+                ),
                 header: Text(AppLocalizations.of(context).strokeWidth),
                 value: widget.value.boxXStroke,
                 defaultValue: 0.5,
@@ -140,8 +139,8 @@ class _TextureViewState extends State<TextureView> {
               ColorField(
                 value: widget.value.boxYColor.withValues(a: 255),
                 onChanged: (value) => widget.onChanged(
-                  widget.value.copyWith(
-                    boxYColor: value.withValues(a: widget.value.boxYColor.a),
+                  (current) => current.copyWith(
+                    boxYColor: value.withValues(a: current.boxYColor.a),
                   ),
                 ),
                 title: Text(LeapLocalizations.of(context).color),
@@ -155,16 +154,15 @@ class _TextureViewState extends State<TextureView> {
                 min: 0,
                 defaultValue: 255,
                 onChanged: (value) => widget.onChanged(
-                  widget.value.copyWith(
-                    boxYColor: widget.value.boxYColor.withValues(
-                      a: value.toInt(),
-                    ),
+                  (current) => current.copyWith(
+                    boxYColor: current.boxYColor.withValues(a: value.toInt()),
                   ),
                 ),
               ),
               ExactSlider(
-                onChanged: (value) =>
-                    widget.onChanged(widget.value.copyWith(boxHeight: value)),
+                onChanged: (value) => widget.onChanged(
+                  (current) => current.copyWith(boxHeight: value),
+                ),
                 header: Text(AppLocalizations.of(context).height),
                 value: widget.value.boxHeight,
                 defaultValue: 0,
@@ -174,7 +172,7 @@ class _TextureViewState extends State<TextureView> {
               ),
               ExactSlider(
                 onChanged: (value) => widget.onChanged(
-                  widget.value.copyWith(boxYCount: value.round()),
+                  (current) => current.copyWith(boxYCount: value.round()),
                 ),
                 header: Text(AppLocalizations.of(context).count),
                 value: widget.value.boxYCount.toDouble(),
@@ -185,8 +183,9 @@ class _TextureViewState extends State<TextureView> {
                 sliderStep: 1,
               ),
               ExactSlider(
-                onChanged: (value) =>
-                    widget.onChanged(widget.value.copyWith(boxYSpace: value)),
+                onChanged: (value) => widget.onChanged(
+                  (current) => current.copyWith(boxYSpace: value),
+                ),
                 header: Text(AppLocalizations.of(context).space),
                 value: widget.value.boxYSpace,
                 defaultValue: 0,
@@ -195,8 +194,9 @@ class _TextureViewState extends State<TextureView> {
                 sliderStep: 1,
               ),
               ExactSlider(
-                onChanged: (value) =>
-                    widget.onChanged(widget.value.copyWith(boxYStroke: value)),
+                onChanged: (value) => widget.onChanged(
+                  (current) => current.copyWith(boxYStroke: value),
+                ),
                 header: Text(AppLocalizations.of(context).strokeWidth),
                 value: widget.value.boxYStroke,
                 defaultValue: 0.5,

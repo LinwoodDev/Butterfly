@@ -14,6 +14,7 @@ import 'package:butterfly/settings/display_calibration.dart';
 import 'package:butterfly/services/display_calibration.dart';
 import 'package:butterfly_api/butterfly_api.dart';
 import 'package:butterfly/renderers/renderer.dart';
+import 'package:butterfly/visualizer/element.dart';
 import 'package:butterfly/visualizer/tool.dart';
 import 'package:butterfly/visualizer/preset.dart';
 import 'package:butterfly/visualizer/property.dart';
@@ -39,6 +40,7 @@ part 'elements/polygon.dart';
 part 'elements/shape.dart';
 part 'elements/table.dart';
 part 'elements/svg.dart';
+part 'elements/texture.dart';
 
 part 'tools/barcode.dart';
 part 'tools/asset.dart';
@@ -62,6 +64,7 @@ part 'tools/spacer.dart';
 part 'properties/property.dart';
 part 'properties/pen.dart';
 part 'properties/polygon.dart';
+part 'properties/texture.dart';
 
 part 'area.dart';
 part 'document.dart';

@@ -173,10 +173,10 @@ packages:
     dependency: transitive
     description:
       name: camera_android_camerax
-      sha256: "5fc27a4825281bbd42120041900542bcb6c1c33a2668c22620c372c6a45713cb"
+      sha256: "1d45d09227a5e7eb07a488f13bee5870ccad2503773558427f4d1f70124cf638"
       url: "https://pub.dev"
     source: hosted
-    version: "0.7.6+4"
+    version: "0.7.6+5"
   camera_avfoundation:
     dependency: transitive
     description:
@@ -648,14 +648,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.3.2"
-  group_button:
-    dependency: transitive
-    description:
-      name: group_button
-      sha256: "0610fcf28ed122bfb4b410fce161a390f7f2531d55d1d65c5375982001415940"
-      url: "https://pub.dev"
-    source: hosted
-    version: "5.3.4"
   hooks:
     dependency: transitive
     description:
@@ -700,18 +692,18 @@ packages:
     dependency: "direct main"
     description:
       name: idb_shim
-      sha256: "335febce53f319854b7810284a88c269cc5aa53d0049614bf23eb1dd8b935c51"
+      sha256: "9b6f2caa1509d540ae35ab1736a323349eb09fc6c782e15065c6718ed844ef29"
       url: "https://pub.dev"
     source: hosted
-    version: "2.11.6"
+    version: "2.11.7"
   image:
     dependency: "direct main"
     description:
       name: image
-      sha256: bc13f61f0f5cb77936e78ae5dae3800f442718dac5d2bc4654f03c239230ed0c
+      sha256: c67d4eaad33702d3f0a9fb4becd90bc770ef2b9ffd10410a73335d8ce00b0b05
       url: "https://pub.dev"
     source: hosted
-    version: "4.13.1"
+    version: "4.14.0"
   integration_test:
     dependency: "direct dev"
     description: flutter
@@ -942,10 +934,10 @@ packages:
     dependency: transitive
     description:
       name: native_toolchain_rust
-      sha256: "4ebc247bc86c687e7f1a3eaff359cba9d9f9e6fcb9305da04c0c51dd2c751064"
+      sha256: "4276c24640457dfa5bffbac235067f79e5cfe48744bd589e012ef8877da77e49"
       url: "https://pub.dev"
     source: hosted
-    version: "1.1.2"
+    version: "1.2.0"
   nativeapi:
     dependency: "direct main"
     description:
@@ -1154,10 +1146,10 @@ packages:
     dependency: "direct main"
     description:
       name: pdfrx
-      sha256: "3ae133435a49ca7477e1dd70f8c16ac937e78ed4f47aab0bb25614c2338333ae"
+      sha256: "6c17cbd294b44ccf64642a8e6e4f98515c05cbceadf23c8aa41591d4e063ddbb"
       url: "https://pub.dev"
     source: hosted
-    version: "3.8.1"
+    version: "3.8.2"
   pdfrx_engine:
     dependency: transitive
     description:
@@ -1508,34 +1500,34 @@ packages:
     dependency: "direct main"
     description:
       name: talker
-      sha256: "749e3fe1a2605e7a62f00a014fdfa994a65dff74972f19d9424c01b5823108f3"
+      sha256: "0ada33acc2e8e6ef4c54c355232e63096a84c2e4b972c5bdbfdc18a0cd50c476"
       url: "https://pub.dev"
     source: hosted
-    version: "5.3.0"
+    version: "5.4.1"
   talker_bloc_logger:
     dependency: "direct main"
     description:
       name: talker_bloc_logger
-      sha256: "9c45cc5ff06c2d1e7353dadd5aba59ad8e4b4006ea4123d4fa13b87ada140b82"
+      sha256: "5cf001502852f0c3ceeb27674ab0f802a956fc19edb1a62f405578b2b5d6e092"
       url: "https://pub.dev"
     source: hosted
-    version: "5.3.0"
+    version: "5.4.1"
   talker_flutter:
     dependency: "direct main"
     description:
       name: talker_flutter
-      sha256: e573365691cc3249d682e2a2e0de535aabb4f164500d002612f3cf2e63b4c9cb
+      sha256: "588be9a7412be3095aefd808ff4937bff137ddf5d6be4d52d535861622b9e90d"
       url: "https://pub.dev"
     source: hosted
-    version: "5.3.0"
+    version: "5.4.1"
   talker_logger:
     dependency: transitive
     description:
       name: talker_logger
-      sha256: "1317a1358b41d20ccb0b87e26be3cf1bbb4d4d215d4cc22e2068599d9292fe67"
+      sha256: c81a5abb3cd58a3795bfb3ec0f9b365b4ed2320499af8ac2d2d2020cecd546ec
       url: "https://pub.dev"
     source: hosted
-    version: "5.3.0"
+    version: "5.4.1"
   term_glyph:
     dependency: transitive
     description:

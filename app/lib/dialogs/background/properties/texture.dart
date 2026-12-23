@@ -13,7 +13,8 @@ class _TextureBackgroundPropertiesView extends StatelessWidget {
   Widget build(BuildContext context) {
     return TextureView(
       value: value.texture,
-      onChanged: (texture) => onChanged(value.copyWith(texture: texture)),
+      onChanged: (change) =>
+          onChanged(value.copyWith(texture: change(value.texture))),
     );
   }
 }

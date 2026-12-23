@@ -27,6 +27,34 @@ const _blue = SRGBColor(0xff0000ff);
 const _green = SRGBColor(0xff00ff00);
 
 void main() {
+  testWidgets(
+    'editing drawn textures preserves individual patterns and bounds',
+    (tester) async {
+      final textures = [
+        TextureElement(
+          id: 'first',
+          texture: PatternTemplate.ruled.create(),
+          secondPosition: const Point(100, 100),
+        ),
+        TextureElement(
+          id: 'second',
+          texture: PatternTemplate.quadDark.create(),
+          secondPosition: const Point(50, 200),
+        ),
+      ];
+      final bloc = await _pumpSelection(tester, textures);
+      tester.widget<ColorField>(find.byType(ColorField)).onChanged!(_green);
+      await tester.pumpAndSettle();
+
+      expect(
+        _elements<TextureElement>(bloc),
+        textures.map(
+          (e) => e.copyWith(texture: e.texture.copyWith(boxColor: _green)),
+        ),
+      );
+    },
+  );
+
   testWidgets('the shear editor accepts angles from -89 to 89 degrees', (
     tester,
   ) async {
