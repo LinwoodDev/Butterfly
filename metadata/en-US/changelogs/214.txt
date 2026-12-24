@@ -11,5 +11,6 @@
 * Fix OneNote imports in the web app, including while offline
 * Fix black page thumbnails and export previews for imported PDFs on the web
 * Prevent a gray flash when switching to an imported PDF page
+* Return an error for invalid PNG and SVG render sizes in embeds
 
 Read more here: https://linwood.dev/butterfly/2.6.6-rc.0

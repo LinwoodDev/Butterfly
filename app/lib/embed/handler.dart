@@ -6,6 +6,8 @@ import 'package:butterfly/bloc/document_bloc.dart';
 import 'package:butterfly/cubits/editor_controller.dart';
 import 'package:butterfly/cubits/transform.dart';
 import 'package:butterfly/models/defaults.dart';
+import 'package:butterfly/services/batch_export.dart'
+    show validateExportOptions;
 import 'package:butterfly_api/butterfly_api.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
@@ -44,22 +46,52 @@ class EmbedHandler {
     return null;
   }
 
-  double _mapDouble(Map<String, dynamic> map, String key, double fallback) =>
-      (map[key] as num?)?.toDouble() ?? fallback;
+  SvgExportOptions _renderOptions(
+    Object? message,
+    CameraTransform transform,
+    Size viewport,
+  ) {
+    final map = message == null
+        ? const <String, dynamic>{}
+        : _messageToMap(message);
+    if (map == null) {
+      throw const FormatException('Expected an object with render options.');
+    }
+    final padding = map['padding'] ?? const <String, dynamic>{};
+    if (padding is! Map) {
+      throw const FormatException('Expected an object for padding.');
+    }
+    final background = map['renderBackground'] ?? true;
+    if (background is! bool) {
+      throw const FormatException('Expected a boolean for renderBackground.');
+    }
 
-  bool _mapBool(Map<String, dynamic> map, String key, bool fallback) =>
-      map[key] is bool ? map[key] as bool : fallback;
+    double number(Map<Object?, Object?> values, String key, double fallback) {
+      if (!values.containsKey(key)) return fallback;
+      final value = values[key];
+      if (value is! num) {
+        throw FormatException('Expected a number for $key.');
+      }
+      return value.toDouble();
+    }
 
-  ExportPadding _mapPadding(Map<String, dynamic> map) {
-    final value = map['padding'];
-    if (value is! Map) return const ExportPadding();
-    final padding = value.cast<String, dynamic>();
-    return ExportPadding(
-      top: _mapDouble(padding, 'top', 0),
-      right: _mapDouble(padding, 'right', 0),
-      bottom: _mapDouble(padding, 'bottom', 0),
-      left: _mapDouble(padding, 'left', 0),
+    final options = SvgExportOptions(
+      width: number(map, 'width', viewport.width),
+      height: number(map, 'height', viewport.height),
+      x: number(map, 'x', transform.position.dx),
+      y: number(map, 'y', transform.position.dy),
+      scale: number(map, 'scale', transform.size),
+      rotation: number(map, 'rotation', transform.rotation),
+      padding: ExportPadding(
+        top: number(padding, 'top', 0),
+        right: number(padding, 'right', 0),
+        bottom: number(padding, 'bottom', 0),
+        left: number(padding, 'left', 0),
+      ),
+      renderBackground: background,
     );
+    validateExportOptions(options);
+    return options;
   }
 
   Size _renderViewportSize(BuildContext context, EditorController controller) {
@@ -262,111 +294,60 @@ class EmbedHandler {
     resetListener ??= onEmbedMessage('reset', (message) {
       _resetDocument(context, bloc);
     });
-    renderListener ??= onEmbedMessage('render', (message) async {
+
+    EventListener onRender(String method) => onEmbedMessage(method, (
+      message,
+    ) async {
+      void fail(String reason) {
+        sendEmbedMessage('error', {'method': method, 'message': reason});
+      }
+
       final state = bloc.state;
-      if (state is DocumentLoadSuccess) {
+      if (state is! DocumentLoadSuccess) {
+        fail('The document is not ready.');
+        return;
+      }
+      try {
         final controller = bloc.editorController;
-        final transform = controller.transformCubit.state;
-        final viewportSize = _renderViewportSize(context, controller);
-        double x = transform.position.dx, y = transform.position.dy;
-        double scale = transform.size, rotation = transform.rotation;
-        ExportPadding padding = const .new();
-        double width = viewportSize.width, height = viewportSize.height;
-        bool renderBackground = true;
-        final map = _messageToMap(message);
-        if (map != null) {
-          x = _mapDouble(map, 'x', x);
-          y = _mapDouble(map, 'y', y);
-          width = _mapDouble(map, 'width', width);
-          height = _mapDouble(map, 'height', height);
-          scale = _mapDouble(map, 'scale', scale);
-          rotation = _mapDouble(map, 'rotation', rotation);
-          padding = _mapPadding(map);
-          renderBackground = _mapBool(map, 'renderBackground', true);
-        }
-        try {
-          final data = await controller.rendererCubit.render(
-            controller,
+        final options = _renderOptions(
+          message,
+          controller.transformCubit.state,
+          _renderViewportSize(context, controller),
+        );
+        if (method == 'renderSVG') {
+          final svg = controller.rendererCubit.renderSVG(
             state.data,
             state.page,
-            state.info,
-            ImageExportOptions(
-              width: width,
-              height: height,
-              x: x,
-              y: y,
-              scale: scale,
-              rotation: rotation,
-              padding: padding,
-              renderBackground: renderBackground,
-            ),
+            options,
             invisibleLayers: state.invisibleLayers,
-            docState: state,
           );
-          if (data == null) {
-            sendEmbedMessage('error', {
-              'method': 'render',
-              'message': 'Could not render the PNG image.',
-            });
-            return;
-          }
-          final bytes = data.buffer.asUint8List(
-            data.offsetInBytes,
-            data.lengthInBytes,
-          );
-          sendEmbedMessage('render', base64.encode(bytes));
-        } catch (error) {
-          sendEmbedMessage('error', {
-            'method': 'render',
-            'message': error.toString(),
-          });
+          sendEmbedMessage(method, svg.toXmlString());
+          return;
         }
-      }
-    });
-    renderSVGListener ??= onEmbedMessage('renderSVG', (message) async {
-      final state = bloc.state;
-      if (state is DocumentLoadSuccess) {
-        final controller = bloc.editorController;
-        final transform = controller.transformCubit.state;
-        final viewportSize = _renderViewportSize(context, controller);
-        double x = transform.position.dx, y = transform.position.dy;
-        double scale = transform.size, rotation = transform.rotation;
-        ExportPadding padding = const .new();
-        double width = viewportSize.width, height = viewportSize.height;
-        bool renderBackground = true;
-        final map = _messageToMap(message);
-        if (map != null) {
-          x = _mapDouble(map, 'x', x);
-          y = _mapDouble(map, 'y', y);
-          width = _mapDouble(map, 'width', width);
-          height = _mapDouble(map, 'height', height);
-          scale = _mapDouble(map, 'scale', scale);
-          rotation = _mapDouble(map, 'rotation', rotation);
-          padding = _mapPadding(map);
-          renderBackground = _mapBool(map, 'renderBackground', true);
-        }
-        sendEmbedMessage(
-          'renderSVG',
-          controller.rendererCubit
-              .renderSVG(
-                state.data,
-                state.page,
-                SvgExportOptions(
-                  width: width,
-                  height: height,
-                  x: x,
-                  y: y,
-                  scale: scale,
-                  rotation: rotation,
-                  padding: padding,
-                  renderBackground: renderBackground,
-                ),
-                invisibleLayers: state.invisibleLayers,
-              )
-              .toXmlString(),
+
+        final data = await controller.rendererCubit.render(
+          controller,
+          state.data,
+          state.page,
+          state.info,
+          options.toImageOptions(),
+          invisibleLayers: state.invisibleLayers,
+          docState: state,
         );
+        if (data == null) {
+          fail('Could not render the PNG image.');
+          return;
+        }
+        sendEmbedMessage(method, base64.encode(Uint8List.sublistView(data)));
+      } on FormatException catch (error) {
+        fail(error.message);
+      } catch (error) {
+        fail(error.toString());
       }
     });
+
+    renderListener ??= onRender('render');
+    renderSVGListener ??= onRender('renderSVG');
   }
 
   void unregister() {

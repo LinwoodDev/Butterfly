@@ -276,6 +276,11 @@ output size.
 Padding expands the output dimensions: the final width is `width + left + right`
 and the final height is `height + top + bottom`.
 
+For both `render` and `renderSVG`, pass finite numbers for camera settings,
+dimensions and padding. Width, height and scale must be greater than zero.
+Invalid options or a failed render return an `error` event. Its `message.method`
+identifies the command and `message.message` describes the problem.
+
 Parameters:
 
 | Parameter | Type | Default | Description |
