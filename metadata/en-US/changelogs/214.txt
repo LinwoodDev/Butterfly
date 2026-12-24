@@ -9,5 +9,7 @@
 * Fix moved elements staying in place or disappearing when “Bring moved elements to front” is enabled ([#1424](https://github.com/LinwoodDev/Butterfly/issues/1424))
 * Prevent saving to an unintended folder when opening a link to a missing note
 * Fix OneNote imports in the web app, including while offline
+* Fix black page thumbnails and export previews for imported PDFs on the web
+* Prevent a gray flash when switching to an imported PDF page
 
 Read more here: https://linwood.dev/butterfly/2.6.6-rc.0

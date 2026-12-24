@@ -2,6 +2,7 @@ part of '../renderer.dart';
 
 class PdfRenderer extends Renderer<PdfElement> {
   final AsyncResource<({ui.Image image, double? scale})> _image;
+  bool _loadFailed = false;
   ui.Image? get image => _image.value?.image;
   double? get renderedScale => _image.value?.scale;
   bool get ownsImage => _image.ownsValue;
@@ -84,13 +85,14 @@ class PdfRenderer extends Renderer<PdfElement> {
     final image = this.image;
 
     if (image == null) {
-      // Render placeholder
-      final paint = Paint()
-        ..color = element.background.a > 0
-            ? element.background.toColor()
-            : Colors.grey
-        ..style = PaintingStyle.fill;
-      canvas.drawRect(rect, paint);
+      // Match PDFium's paper while the first raster is loading. A gray
+      // placeholder would flash across the canvas on every page switch.
+      final paper = element.invert ? Colors.black : Colors.white;
+      final placeholder = _loadFailed ? Colors.grey : paper;
+      final color = element.background.a > 0
+          ? element.background.toColor()
+          : placeholder;
+      canvas.drawRect(rect, Paint()..color = color);
     } else {
       final paint = Paint()
         ..filterQuality = FilterQuality.high
@@ -179,11 +181,16 @@ class PdfRenderer extends Renderer<PdfElement> {
 
     await _image.load(
       (task) async {
+        _loadFailed = false;
         final data = await assetService.getPdfDocument(
           element.source,
           document,
         );
-        if (data == null || task.isCanceled) return null;
+        if (task.isCanceled) return null;
+        if (data == null) {
+          _loadFailed = true;
+          return null;
+        }
 
         var renderScale = scale;
         const double maxDimension = 2048.0;
@@ -209,13 +216,23 @@ class PdfRenderer extends Renderer<PdfElement> {
               fullWidth: width.toDouble(),
               fullHeight: height.toDouble(),
             );
-        if (raster == null) return null;
+        if (raster == null) {
+          if (!task.isCanceled) _loadFailed = true;
+          return null;
+        }
         late ui.Image uiImage;
         img.Image? imageToInvert;
         try {
           if (task.isCanceled) return null;
           if (element.invert) {
             imageToInvert = raster.createImageNF();
+          } else if (kIsWeb) {
+            uiImage = await decodeRasterPixels(
+              raster.pixels,
+              raster.width,
+              raster.height,
+              ui.PixelFormat.bgra8888,
+            );
           } else {
             uiImage = await raster.createImage();
           }
@@ -233,6 +250,7 @@ class PdfRenderer extends Renderer<PdfElement> {
         return (image: uiImage, scale: scale);
       },
       onError: (error, stackTrace) {
+        _loadFailed = true;
         talker.error(
           'Failed to render PDF element ${element.source}',
           error,

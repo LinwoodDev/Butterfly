@@ -1,6 +1,9 @@
-import 'package:image/image.dart' as img;
-
+import 'dart:async';
+import 'dart:typed_data';
 import 'dart:ui' as ui;
+
+import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:image/image.dart' as img;
 
 img.Image Function(img.Image) updateImageBackground([
   img.ColorRgba8? background,
@@ -24,6 +27,20 @@ Future<img.Image> convertFlutterUiToImage(ui.Image uiImage) async {
   return image;
 }
 
+// ImageDescriptor.raw on web can decode through a browser ImageBitmap.
+// Skwasm may still need the pixels after the PDF renderer releases its
+// image, when a recorded preview is finally read back.
+Future<ui.Image> decodeRasterPixels(
+  Uint8List pixels,
+  int width,
+  int height,
+  ui.PixelFormat format,
+) {
+  final result = Completer<ui.Image>();
+  ui.decodeImageFromPixels(pixels, width, height, format, result.complete);
+  return result.future;
+}
+
 Future<ui.Image> convertImageToFlutterUi(img.Image image) async {
   if (image.format != img.Format.uint8 || image.numChannels != 4) {
     final cmd = img.Command()
@@ -35,6 +52,14 @@ Future<ui.Image> convertImageToFlutterUi(img.Image image) async {
     }
   }
 
+  if (kIsWeb) {
+    return decodeRasterPixels(
+      image.toUint8List(),
+      image.width,
+      image.height,
+      ui.PixelFormat.rgba8888,
+    );
+  }
   final buffer = await ui.ImmutableBuffer.fromUint8List(image.toUint8List());
   try {
     final descriptor = ui.ImageDescriptor.raw(

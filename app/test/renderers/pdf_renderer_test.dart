@@ -9,7 +9,9 @@ import 'package:butterfly/cubits/transform.dart';
 import 'package:butterfly/renderers/renderer.dart';
 import 'package:butterfly/services/asset.dart';
 import 'package:butterfly_api/butterfly_api.dart';
+import 'package:dart_leap/dart_leap.dart' show SRGBColor;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:image/image.dart' as img;
 import 'package:mocktail/mocktail.dart';
 import 'package:pdfrx/pdfrx.dart';
 
@@ -26,6 +28,32 @@ class _Pdf extends Mock implements PdfDocument {}
 class _Page extends Mock implements PdfPage {}
 
 class _Raster extends Mock implements PdfImage {}
+
+Future<Image> _paintPdf(PdfRenderer renderer, NoteData document) async {
+  final recorder = PictureRecorder();
+  renderer.build(
+    Canvas(recorder),
+    const Size(10, 10),
+    document,
+    const DocumentPage(),
+    const DocumentInfo(),
+    const CameraTransform(),
+  );
+  final picture = recorder.endRecording();
+  try {
+    final preview = await picture.toImage(10, 10);
+    addTearDown(preview.dispose);
+    return preview;
+  } finally {
+    picture.dispose();
+  }
+}
+
+Future<List<num>> _centerPixel(Image preview) async {
+  final png = await RendererCubit.encodePng(preview);
+  final pixel = img.decodePng(Uint8List.sublistView(png!))!.getPixel(5, 5);
+  return [pixel.r, pixel.g, pixel.b, pixel.a];
+}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -96,55 +124,141 @@ void main() {
     renderer.dispose();
   });
 
-  for (final invert in [false, true]) {
-    test('PDF image ownership is released once (invert: $invert)', () async {
+  test(
+    'loading PDF pages use their paper color until the raster arrives',
+    () async {
       final document = NoteData(Archive());
+      final element = PdfElement(source: 'test.pdf', width: 10, height: 10);
+      final normal = PdfRenderer(element);
+      final inverted = PdfRenderer(element.copyWith(invert: true));
+      final custom = PdfRenderer(
+        element.copyWith(background: const SRGBColor(0xff123456)),
+      );
+      addTearDown(normal.dispose);
+      addTearDown(inverted.dispose);
+      addTearDown(custom.dispose);
+
       final assets = _Assets();
       final state = _State();
-      final controller = _Controller();
-      final pdf = _Pdf();
-      final page = _Page();
-      final raster = _Raster();
-      when(() => state.assetService).thenReturn(assets);
+      final loading = Completer<PdfDocument?>();
       when(() => state.data).thenReturn(document);
+      when(() => state.assetService).thenReturn(assets);
       when(() => assets.getPdfDocument('test.pdf', document))
-          .thenAnswer((_) async => pdf);
-      when(() => pdf.pages).thenReturn([page]);
-      when(
-        () => page.render(
-          x: 0,
-          y: 0,
-          width: 10,
-          height: 10,
-          fullWidth: 10,
-          fullHeight: 10,
-        ),
-      ).thenAnswer((_) async => raster);
-      when(() => raster.width).thenReturn(10);
-      when(() => raster.height).thenReturn(10);
-      when(() => raster.pixels).thenReturn(Uint8List(400));
-      final renderer = PdfRenderer(
-        PdfElement(source: 'test.pdf', width: 10, height: 10, invert: invert),
-      );
-      addTearDown(renderer.dispose);
-      await renderer.onVisible(
-        controller,
+          .thenAnswer((_) => loading.future);
+      final visible = normal.onVisible(
+        _Controller(),
         state,
         const CameraTransform(),
         Size.zero,
       );
-      final image = renderer.image;
-      expect(image, isNotNull);
-      expect(renderer.renderedScale, 1);
-      verify(() => raster.dispose()).called(1);
-      final preview = renderer.transform(position: Offset.zero)! as PdfRenderer;
-      expect(preview.image, same(image));
-      preview.dispose();
-      preview.dispose();
-      expect(image!.debugDisposed, isFalse);
-      renderer.dispose();
-      renderer.dispose();
-      expect(image.debugDisposed, isTrue);
+      expect(await _centerPixel(await _paintPdf(normal, document)), [
+        255,
+        255,
+        255,
+        255,
+      ]);
+      expect(await _centerPixel(await _paintPdf(inverted, document)), [
+        0,
+        0,
+        0,
+        255,
+      ]);
+      expect(await _centerPixel(await _paintPdf(custom, document)), [
+        0x12,
+        0x34,
+        0x56,
+        255,
+      ]);
+      loading.complete(null);
+      await visible;
+      expect(await _centerPixel(await _paintPdf(normal, document)), [
+        158,
+        158,
+        158,
+        255,
+      ]);
+    },
+  );
+
+  for (final invert in [false, true]) {
+    group('PDF raster (invert: $invert)', () {
+      final document = NoteData(Archive());
+      late _State state;
+      late _Controller controller;
+      late PdfRenderer renderer;
+      setUp(() async {
+        final assets = _Assets();
+        state = _State();
+        controller = _Controller();
+        final pdf = _Pdf();
+        final page = _Page();
+        final raster = _Raster();
+        when(() => state.assetService).thenReturn(assets);
+        when(() => state.data).thenReturn(document);
+        when(() => assets.getPdfDocument('test.pdf', document))
+            .thenAnswer((_) async => pdf);
+        when(() => pdf.pages).thenReturn([page]);
+        when(
+          () => page.render(
+            x: 0,
+            y: 0,
+            width: 10,
+            height: 10,
+            fullWidth: 10,
+            fullHeight: 10,
+          ),
+        ).thenAnswer((_) async => raster);
+        when(() => raster.width).thenReturn(10);
+        when(() => raster.height).thenReturn(10);
+        // Opaque red in PDFium's BGRA byte order.
+        when(() => raster.pixels).thenReturn(
+          Uint8List.fromList([
+            for (var i = 0; i < 100; i++) ...[0, 0, 255, 255],
+          ]),
+        );
+        renderer = PdfRenderer(
+          PdfElement(source: 'test.pdf', width: 10, height: 10, invert: invert),
+        );
+        addTearDown(renderer.dispose);
+        await renderer.onVisible(
+          controller,
+          state,
+          const CameraTransform(),
+          Size.zero,
+        );
+        verify(() => raster.dispose()).called(1);
+      });
+
+      test('PDF image ownership is released once', () {
+        final image = renderer.image;
+        expect(image, isNotNull);
+        expect(renderer.renderedScale, 1);
+        final preview =
+            renderer.transform(position: Offset.zero)! as PdfRenderer;
+        expect(preview.image, same(image));
+        preview.dispose();
+        preview.dispose();
+        expect(image!.debugDisposed, isFalse);
+        renderer.dispose();
+        renderer.dispose();
+        expect(image.debugDisposed, isTrue);
+      });
+
+      test('preview retains PDF pixels after hiding the renderer', () async {
+        final preview = await _paintPdf(renderer, document);
+        // Offscreen previews release temporary renderers before PNG readback.
+        renderer.onHidden(
+          controller,
+          state,
+          const CameraTransform(),
+          const Size(10, 10),
+        );
+        expect(renderer.image, isNull);
+        expect(
+          await _centerPixel(preview),
+          invert ? [0, 255, 255, 255] : [255, 0, 0, 255],
+        );
+      });
     });
   }
 
