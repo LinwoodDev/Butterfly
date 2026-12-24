@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:generate_leap/flutter_build.dart';
 import 'package:archive/archive.dart';
 
+import 'build_onenote_web.dart' show buildOneNoteWeb;
 import 'build_web_service_worker.dart';
 
 const _targets = {
@@ -87,7 +88,6 @@ class _ButterflyBuild extends FlutterBuild {
         appDirectory: 'app',
       );
 
-  static const webNightly = 'nightly-2026-10-20';
   @override
   String get defaultFlavor => 'production';
   @override
@@ -100,6 +100,7 @@ class _ButterflyBuild extends FlutterBuild {
     'tools/pubspec.yaml',
     'tools/pubspec.lock',
     'tools/build_offline.dart',
+    'tools/build_onenote_web.dart',
     if (file('tools/pubspec_overrides.yaml').existsSync())
       'tools/pubspec_overrides.yaml',
     'api/pubspec.yaml',
@@ -239,23 +240,6 @@ class _ButterflyBuild extends FlutterBuild {
   }
 
   @override
-  Future<void> prepareTools(Map<String, String> env) async {
-    if (platform != 'web') return;
-    await command('rustup', [
-      'toolchain',
-      'install',
-      webNightly,
-      '--profile',
-      'minimal',
-      '--component',
-      'rust-src',
-      '--target',
-      'wasm32-unknown-unknown',
-      '--no-self-update',
-    ], env);
-  }
-
-  @override
   Future<void> checkTools(Map<String, String> env) async {
     if (platform != 'web') return;
     final version = await command(
@@ -276,49 +260,12 @@ class _ButterflyBuild extends FlutterBuild {
     Map<String, String> environment,
     List<String> targets,
   ) async {
-    final config = file('app/.dart_tool/package_config.json');
-    if (platform == 'web') {
-      // Cargo's encoded flags take precedence over the bridge's RUSTFLAGS.
-      // Preserve its required threaded-WASM flags alongside the path maps.
-      environment['CARGO_ENCODED_RUSTFLAGS'] = [
-        environment['CARGO_ENCODED_RUSTFLAGS']!,
-        '-C',
-        'target-feature=+atomics,+bulk-memory,+mutable-globals',
-        for (final argument in [
-          '--shared-memory',
-          '--max-memory=1073741824',
-          '--import-memory',
-          '--export=__heap_base',
-          '--export=__wasm_init_tls',
-          '--export=__tls_size',
-          '--export=__tls_align',
-          '--export=__tls_base',
-        ]) ...['-C', 'link-args=$argument'],
-      ].join('\u001f');
-      final bridge = packages()['flutter_rust_bridge']!;
-      await command(Platform.resolvedExecutable, [
-        '--packages=${config.path}',
-        '${bridge.path}/bin/flutter_rust_bridge.dart',
-        'build-web',
-        '--dart-root',
-        packages()['onenote_parser']!.path,
-        '--rust-root',
-        '${packages()['onenote_parser']!.path}/rust',
-        '--output',
-        '${root.path}/app/web',
-        '--release',
-        '--cargo-build-args=--locked',
-        '--wasm-pack-rustup-toolchain=$webNightly',
-      ], environment);
-      for (final name in [
-        'rust_lib_onenote_parser.js',
-        'rust_lib_onenote_parser_bg.wasm',
-      ]) {
-        if (!file('app/web/pkg/$name').existsSync()) {
-          throw StateError('The OneNote web build did not produce $name.');
-        }
-      }
-    }
+    if (platform != 'web') return;
+    await buildOneNoteWeb(
+      app: Directory.fromUri(root.uri.resolve('app/')),
+      parser: packages()['onenote_parser']!,
+      environment: environment,
+    );
   }
 
   @override

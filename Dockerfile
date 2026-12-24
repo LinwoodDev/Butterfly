@@ -1,11 +1,20 @@
+FROM rust:1.100.1 AS onenote-tools
+
+RUN rustup target add wasm32-unknown-unknown \
+    && cargo install wasm-pack --version 0.15.0 --locked
+
 # Install Operating system and dependencies
 FROM ubuntu:26.04 AS builder
 
 ARG BUILD_FLAVOR=production
 
 RUN apt-get update 
-RUN apt-get install -y curl git wget unzip gdb libstdc++6 libglu1-mesa fonts-droid-fallback python3 yq
+RUN apt-get install -y curl git wget unzip gdb libstdc++6 libglu1-mesa fonts-droid-fallback python3 yq build-essential
 RUN apt-get clean
+
+COPY --from=onenote-tools /usr/local/cargo/bin /usr/local/cargo/bin
+COPY --from=onenote-tools /usr/local/rustup /usr/local/rustup
+ENV RUSTUP_HOME=/usr/local/rustup PATH="/usr/local/cargo/bin:${PATH}"
 
 RUN mkdir /flutter_app/
 COPY . /flutter_app
@@ -28,8 +37,10 @@ RUN if [ "$BUILD_FLAVOR" = "nightly" ] || [ "$BUILD_FLAVOR" = "development" ] ||
 # Resolve helper and app Git dependencies in the same layer so Git's local
 # clones do not hardlink cached objects from a lower OverlayFS layer.
 RUN dart pub get -C ../tools --enforce-lockfile \
-    && flutter build web --wasm --no-deprecated-js-interop --release --no-web-resources-cdn --dart-define=flavor="$BUILD_FLAVOR" \
-    && dart run ../tools/build_web_service_worker.dart
+    && flutter pub get \
+    && dart ../tools/build_onenote_web.dart \
+    && flutter build web --no-pub --wasm --no-deprecated-js-interop --release --no-web-resources-cdn --dart-define=flavor="$BUILD_FLAVOR" \
+    && dart ../tools/build_web_service_worker.dart
 
 # Nginx Container
 FROM nginx:1-alpine

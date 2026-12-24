@@ -9,12 +9,19 @@ It is very easy to host your own butterfly web server.
 
 ## Simple server
 
-Install flutter and build the app using:
+Install Flutter and [Rust with rustup](https://rustup.rs). Prepare the web
+tools once, then build from the repository root. Flutter copies the generated
+OneNote parser from `app/web/pkg` into the release.
 
 ```bash
+rustup target add wasm32-unknown-unknown
+cargo install wasm-pack --version 0.15.0 --locked
+dart pub get -C tools
 cd app
 flutter pub get
-flutter build web
+dart ../tools/build_onenote_web.dart
+flutter build web --no-pub --wasm --no-deprecated-js-interop --release --no-web-resources-cdn
+dart ../tools/build_web_service_worker.dart
 ```
 
 Serve files from `app/build/web` and fall back to `index.html` when no file

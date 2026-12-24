@@ -76,16 +76,26 @@ APKs still need compatible ELF segments; 32-bit ABIs are exempt from this check.
 CI runs this check on universal and split APKs in both packaging modes and on
 the Play App Bundle.
 
-## Offline web builds
+## Web builds with OneNote and offline support
 
-Build and generate the offline cache from the repository root:
+Install [Rust with rustup](https://rustup.rs) and prepare the web tools once.
+
+```bash
+rustup target add wasm32-unknown-unknown
+cargo install wasm-pack --version 0.15.0 --locked
+```
+
+From the repository root, build the OneNote parser before Flutter copies the
+web files. The generated JavaScript and Wasm in `app/web/pkg` stay out of Git.
+Run the same parser step before `flutter run -d chrome` when testing imports.
 
 ```bash
 dart pub get -C tools
 cd app
-flutter build web --wasm --release --no-web-resources-cdn
-cd ..
-dart run tools/build_web_service_worker.dart
+flutter pub get
+dart ../tools/build_onenote_web.dart
+flutter build web --no-pub --wasm --no-deprecated-js-interop --release --no-web-resources-cdn
+dart ../tools/build_web_service_worker.dart
 ```
 
 Run the generator after all build files have been written, then deploy all of

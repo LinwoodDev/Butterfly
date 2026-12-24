@@ -118,8 +118,12 @@ Future<NoteData> parseOneNoteData(
 }
 
 Future<void> _initializeOneNoteParser() async {
-  await ensureOneNoteLibraryAvailable();
-  await one.RustLib.init();
+  try {
+    await initializeOneNoteParser();
+  } catch (_) {
+    _oneNoteInitialization = null;
+    rethrow;
+  }
 }
 
 NoteData convertOneNoteSection(

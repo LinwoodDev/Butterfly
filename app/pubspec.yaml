@@ -122,10 +122,11 @@ dependencies:
   markdown: ^7.3.1
   image: ^4.10.1
   one_dollar_unistroke_recognizer: ^1.3.5
+  flutter_rust_bridge: ^2.13.0
   onenote_parser:
     git:
       url: https://github.com/LinwoodDev/dart_pkgs.git
-      ref: bdf8256e63255cef63dde3f2b9bcb8a552670225
+      ref: 53c94d52166ccf7793d284c908494374027959b1
       path: packages/onenote_parser
   web: ^1.1.1
   cryptography_plus: ^3.0.0

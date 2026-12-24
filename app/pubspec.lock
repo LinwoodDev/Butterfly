@@ -514,7 +514,7 @@ packages:
     source: hosted
     version: "2.0.35"
   flutter_rust_bridge:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: flutter_rust_bridge
       sha256: ec69331e2335ab4d456c0a9fc700892c2c85b72b9c0cb39df3ecfe8833d5d5c8
@@ -1033,8 +1033,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/onenote_parser"
-      ref: bdf8256e63255cef63dde3f2b9bcb8a552670225
-      resolved-ref: bdf8256e63255cef63dde3f2b9bcb8a552670225
+      ref: 53c94d52166ccf7793d284c908494374027959b1
+      resolved-ref: 53c94d52166ccf7793d284c908494374027959b1
       url: "https://github.com/LinwoodDev/dart_pkgs.git"
     source: git
     version: "0.0.1"
