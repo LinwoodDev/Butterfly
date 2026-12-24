@@ -587,6 +587,15 @@
   "invertSelection": "Invert selection",
   "errorWhileImporting": "Error while importing",
   "errorWhileImportingContent": "An error occurred while importing the file",
+  "noteNotFound": "Could not find the note “{path}”.",
+  "@noteNotFound": {
+    "placeholders": {
+      "path": {
+        "type": "String",
+        "example": "Notes/Meeting.bfly"
+      }
+    }
+  },
   "showDetails": "Show details",
   "hideDetails": "Hide details",
   "error": "Error",

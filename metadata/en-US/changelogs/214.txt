@@ -7,5 +7,6 @@
 * Restore embed messaging for sandboxed panels such as Joplin
 * Fix the stamp tool placing the previous stamp after selecting a new one
 * Fix moved elements staying in place or disappearing when “Bring moved elements to front” is enabled ([#1424](https://github.com/LinwoodDev/Butterfly/issues/1424))
+* Prevent saving to an unintended folder when opening a link to a missing note
 
 Read more here: https://linwood.dev/butterfly/2.6.6-rc.0

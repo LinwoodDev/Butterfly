@@ -2293,6 +2293,53 @@ void main() {
     expect(note.getPage(note.getPages(true).single)?.content, hasLength(1));
   });
 
+  for (final path in ['missing.bfly', 'notes/Missing note.tbfly']) {
+    testWidgets('missing note link $path does not open a new document', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        buildApp(readLocalFile: true, guardDocumentExit: true),
+      );
+      router.go('/local/$path');
+      await pumpUntil(
+        tester,
+        () => observer.lastDocumentBloc != null,
+        'missing note lookup',
+      );
+      await tester.pumpAndSettle();
+
+      expect(observer.lastDocumentBloc!.state, isA<DocumentLoadFailure>());
+      expect(find.text('Could not find the note “$path”.'), findsOneWidget);
+      expect(find.byType(PadAppBar), findsNothing);
+      await tester.tap(find.widgetWithText(ElevatedButton, 'Back'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('open-document')), findsOneWidget);
+      expect(await fileSystem.buildDocumentSystem().getAsset(path), isNull);
+      verifyNever(() => settingsCubit.addRecentHistory(any()));
+    });
+  }
+
+  testWidgets('a local link to an existing .bfly folder still targets it', (
+    tester,
+  ) async {
+    await fileSystem.buildDocumentSystem().updateFile(
+      '/notebook.bfly/Existing.bfly',
+      DocumentDefaults.createDocument(name: 'Existing').toFile(),
+    );
+    await tester.pumpWidget(buildApp(readLocalFile: true));
+    router.go('/local/notebook.bfly');
+    await pumpUntil(
+      tester,
+      () => observer.lastDocumentBloc?.state is DocumentLoadSuccess,
+      'existing folder open',
+    );
+    await tester.pumpAndSettle();
+    final save = observer.lastDocumentBloc!.editorController.saveCubit;
+    expect(save.state.isCreating, isTrue);
+    expect(save.state.location.isEmpty, isTrue);
+    expect(save.initialDirectory, 'notebook.bfly');
+  });
+
   testWidgets('extensionless notes autosave as bfly in their parent', (
     tester,
   ) async {

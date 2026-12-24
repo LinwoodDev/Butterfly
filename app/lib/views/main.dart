@@ -310,9 +310,7 @@ class _ProjectPageState extends State<ProjectPage> with WidgetsBindingObserver {
         storage: remote,
         useDefaultStorage: false,
       );
-      final fileType = AssetFileTypeHelper.fromFileExtension(
-        location?.fileExtension,
-      )?.name;
+      final fileType = location?.fileType;
       NoteData? document;
       final embedData =
           widget.embedding == null || widget.data is! EmbedDocumentData
@@ -321,7 +319,7 @@ class _ProjectPageState extends State<ProjectPage> with WidgetsBindingObserver {
       var data = embedData?.data ?? widget.data;
       Uint8List? loadedDocumentBytes;
       final uri = Uri.tryParse(widget.uri ?? '');
-      var type = widget.type.isEmpty ? (fileType ?? widget.type) : widget.type;
+      var type = widget.type.isEmpty ? (fileType?.name ?? '') : widget.type;
       if (widget.uri != null && uri != null) {
         final connectionTechnology = ConnectionTechnology.values.byNameOrNull(
           type,
@@ -381,6 +379,7 @@ class _ProjectPageState extends State<ProjectPage> with WidgetsBindingObserver {
         remote,
         defaultDocument,
       );
+      String? loadError;
       if (data == null && location != null && location.path.isNotEmpty) {
         if (absolute) {
           data = await documentSystem.loadAbsolute(location.path);
@@ -390,7 +389,12 @@ class _ProjectPageState extends State<ProjectPage> with WidgetsBindingObserver {
             await disposePendingRuntime();
             return;
           }
-          if (asset is FileSystemFile<NoteFile>) data = asset;
+          if (asset is FileSystemFile<NoteFile>) {
+            data = asset;
+          } else if (asset == null && (fileType?.isNote() ?? false)) {
+            loadError = AppLocalizations.of(context)
+                .noteNotFound(location.path);
+          }
         }
       }
       if (data != null) {
@@ -428,6 +432,9 @@ class _ProjectPageState extends State<ProjectPage> with WidgetsBindingObserver {
           await cancelLoad();
           return;
         }
+        loadError = AppLocalizations.of(context).errorWhileImportingContent;
+      }
+      if (loadError != null) {
         final transformCubit = TransformCubit(pixelRatio);
         final editorController = EditorController(
           settingsCubit,
@@ -439,7 +446,7 @@ class _ProjectPageState extends State<ProjectPage> with WidgetsBindingObserver {
           fileSystem,
           editorController,
           _windowCubit,
-          AppLocalizations.of(context).errorWhileImportingContent,
+          loadError,
         );
         setState(() {
           _runtime = _ProjectDocumentRuntime(
