@@ -77,7 +77,7 @@ Gecelik sürüm de uygulama mağazalarında bulunur. Lütfen bu sürümde hatala
 
 Butterfly’ın gecelik sürümü hakkında [daha fazla bilgi edinin](/community/nightly).
 
-:::tip[Hangi APK dosyasını kullanmalıyım?]
+:::tip[What Hangi APK dosyasını kullanmalıyım?]
 
 **Evrensel** sürüm tüm cihazlarda çalışmalıdır. Daha küçük bir APK istiyorsanız cihazınızın mimarisine uygun sürümü seçin.
 **Eski paketleme** yöntemiyle oluşturulan APK’larda `useLegacyPackaging` bayrağı kullanılır. Bu bayrak yerel kitaplıkları sıkıştırarak APK boyutunu küçültür. Ancak bu, yükleme hızını etkileyebilir. Ayrıntılar için [Android belgelerine](https://developer.android.com/reference/tools/gradle-api/7.1/com/android/build/api/dsl/JniLibsPackagingOptions#uselegacypackaging) bakın.
@@ -113,7 +113,7 @@ apksigner verify --print-certs linwood-butterfly-android.apk
 
 Doğrulamanın başarılı olduğunu ve `Signer #1 certificate SHA-256 digest` değerinin yukarıdaki parmak iziyle eşleştiğini kontrol edin. Büyük ve küçük harf farklarını ve iki noktaları dikkate almayın.
 
-:::note[Uygulama mağazalarının imzalama sertifikaları]
+:::note[Store imzalama sertifikaları]
 
 Bu parmak izleri GitHub’daki APK’lar için geçerlidir. [F-Droid derlemelerini](https://f-droid.org/en/packages/dev.linwood.butterfly/) F-Droid farklı sertifikalarla imzalar. Google Play derlemelerinde de farklı bir imza sertifikası kullanılabilir.
 
