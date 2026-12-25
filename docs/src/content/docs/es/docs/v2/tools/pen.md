@@ -33,9 +33,9 @@ Ya has terminado de modificar el aspecto de la herramienta. Ahora ajusta sus pro
 
 1. Aumenta el grosor del trazo, por ejemplo, a 50.
    Los resaltadores dibujan trazos gruesos.
-2. Ajusta el adelgazamiento a 0.
+2. Ajusta el adelgazamiento a 0.  
    El grosor del trazo de un resaltador es constante.
-3. Ajusta también el suavizado a 0.
+3. Ajusta también el suavizado a 0.  
    Los resaltadores no suavizan los trazos.
 4. Ajusta la estabilización al máximo (1) para conseguir trazos más rectos.
 5. Ajusta el [valor alfa de la pintura](../../paints/#solid-color) a 50 o un valor similar.
@@ -45,7 +45,7 @@ Ya has terminado de modificar el aspecto de la herramienta. Ahora ajusta sus pro
 
 <video controls width="600">
   <source src="/vid/How2Highlighter.mp4" type="video/mp4" />
-
+  
   Tu navegador no admite la etiqueta de vídeo.
 </video>
 
