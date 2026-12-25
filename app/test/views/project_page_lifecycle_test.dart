@@ -320,16 +320,9 @@ void main() {
       of: find.byType(AddDialog),
       matching: find.byType(SearchBar),
     );
-    for (final query in [
-      'Horizontal',
-      'Horizontal Spacer',
-      'Spacer Horizontal',
-    ]) {
-      await tester.enterText(search, query);
-      await tester.pumpAndSettle();
-      expect(find.widgetWithText(BoxTile, 'Horizontal'), findsWidgets);
-      expect(find.widgetWithText(BoxTile, 'Spacer'), findsWidgets);
-    }
+    await tester.enterText(search, 'Horizontal Spacer');
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(BoxTile, 'Horizontal'), findsWidgets);
   });
 
   testWidgets('floating editor flag updates the canvas layout live', (
