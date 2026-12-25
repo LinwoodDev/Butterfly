@@ -21,13 +21,15 @@ class ToolbarsView extends StatefulWidget {
 class _ToolbarsViewState extends State<ToolbarsView> {
   final TextEditingController _searchController = .new();
   final List<String> selectedPacks = [];
+  late final ButterflyFileSystem _fileSystem;
   late final PackFileSystem _packSystem;
   Future<List<PackItem<Toolbar>>>? _toolbarsFuture;
 
   @override
   void initState() {
     super.initState();
-    _packSystem = context.read<ButterflyFileSystem>().buildDefaultPackSystem();
+    _fileSystem = context.read<ButterflyFileSystem>();
+    _packSystem = _fileSystem.buildDefaultPackSystem();
     _toolbarsFuture = _getToolbars();
     _searchController.addListener(() {
       setState(() {});
@@ -40,7 +42,7 @@ class _ToolbarsViewState extends State<ToolbarsView> {
   }
 
   Future<List<PackItem<Toolbar>>> _getToolbars() async {
-    final files = await _packSystem.getFiles();
+    final files = await _fileSystem.getDefaultUserPacks();
     final packToolbars = <PackItem<Toolbar>>[];
     for (final file in files) {
       final pack = file.data!;

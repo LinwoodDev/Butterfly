@@ -49,8 +49,8 @@ class _PacksDialogState extends State<PacksDialog> {
   }
 
   Future<List<FileSystemFile<NoteData>>> _getPacks() {
-    final system = _packSystem;
-    return system.initialize().then((_) => system.getFiles());
+    _fileSystem.invalidatePackStorage(_storage);
+    return _fileSystem.getUserPacks(_storage);
   }
 
   void _refresh() {
@@ -323,7 +323,6 @@ class _PacksDialogState extends State<PacksDialog> {
           onPressed: () async {
             final system = _packSystem;
             await system.deleteFile(file.path);
-            _fileSystem.invalidateToolPresets();
             _refresh();
           },
           child: Text(loc.delete),
@@ -404,7 +403,6 @@ class _PacksDialogState extends State<PacksDialog> {
     );
     if (pack == null) return;
     await system.updateFile(file.path, pack);
-    _fileSystem.invalidateToolPresets();
     _refresh();
   }
 
@@ -446,7 +444,7 @@ class _PacksDialogState extends State<PacksDialog> {
 
   Future<void> _exportPacks({bool isTextBased = false}) async {
     final archive = Archive();
-    final files = await _packSystem.getFiles();
+    final files = await _fileSystem.getUserPacks(_storage);
     for (final file in files) {
       final data = file.data!.toFile(isTextBased: isTextBased).data;
       archive.addFile(

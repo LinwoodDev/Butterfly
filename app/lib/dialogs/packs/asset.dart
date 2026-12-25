@@ -42,7 +42,7 @@ class _AssetDialogState extends State<AssetDialog> {
   }
 
   Future<List<FileSystemFile<NoteData>>> _getPacks() =>
-      _packSystem.initialize().then((_) => _packSystem.getFiles());
+      _fileSystem.getDefaultUserPacks();
 
   Future<void> _createPack() async {
     final pack = await showDialog<NoteData>(
@@ -54,7 +54,7 @@ class _AssetDialogState extends State<AssetDialog> {
       pack,
       storage: _packSystem.storage,
     );
-    final packs = await _packSystem.getFiles();
+    final packs = await _fileSystem.getDefaultUserPacks();
     if (!mounted) return;
     setState(() {
       _pack = createdPath;

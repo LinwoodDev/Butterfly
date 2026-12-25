@@ -114,6 +114,31 @@ class MockButterflyFileSystem implements ButterflyFileSystem {
   void invalidateToolPresets() {}
 
   @override
+  int get debugPackCacheEntryCount => 0;
+
+  @override
+  void invalidatePacks() {}
+
+  @override
+  void invalidatePackStorage(ExternalStorage? storage) {}
+
+  @override
+  Future<List<FileSystemFile<NoteData>>> getUserPacks([
+    ExternalStorage? storage,
+  ]) async {
+    final system = buildPackSystem(storage);
+    await system.initialize();
+    return system.getFiles();
+  }
+
+  @override
+  Future<List<FileSystemFile<NoteData>>> getDefaultUserPacks() async {
+    final system = buildDefaultPackSystem();
+    await system.initialize();
+    return system.getFiles();
+  }
+
+  @override
   String getToolPresetPackName(PackAssetLocation location) =>
       getPackDisplayName(null, location.namespace);
 
