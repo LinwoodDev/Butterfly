@@ -33,9 +33,9 @@ Nu is het uiterlijk van het gereedschap aangepast. Tijd om de eigenschappen aan 
 
 1. Kies een grote lijndikte, bijvoorbeeld 50.
    Een markeerstift trekt immers brede lijnen.
-2. Stel de verdunning in op 0.
+2. Stel de verdunning in op 0.  
    Een markeerstift heeft een vaste lijndikte.
-3. Stel ook de vloeiendheid in op 0.
+3. Stel ook de vloeiendheid in op 0.  
    Een markeerstift maakt de lijnranden nooit glad.
 4. Zet de lijnstabilisatie op het maximum (1) om rechtere markeerlijnen te trekken :]
 5. Stel de [alfawaarde van de verf](../../paints/#solid-color) in op ongeveer 50.
@@ -45,7 +45,7 @@ Nu is het uiterlijk van het gereedschap aangepast. Tijd om de eigenschappen aan 
 
 <video controls width="600">
   <source src="/vid/How2Highlighter.mp4" type="video/mp4" />
-
+ 
  Je browser ondersteunt de videotag niet.
 </video>
 
