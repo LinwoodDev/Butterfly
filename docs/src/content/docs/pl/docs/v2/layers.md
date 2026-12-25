@@ -6,7 +6,7 @@ Warstwy pozwalają rozdzielić elementy i określić, które warstwy są wyświe
 
 Warstwy są rysowane od dołu do góry, więc najwyższa warstwa przykrywa pozostałe.
 
-:::note
+:::note\[Note]
 
 Pamiętaj, że [kolekcje](../tools/collection) i warstwy to różne rzeczy. Kolekcje ułatwiają grupowanie elementów bez zmiany kolejności wyświetlania.
 

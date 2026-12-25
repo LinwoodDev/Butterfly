@@ -77,7 +77,7 @@ import Fdroid from '@assets/img/store/fdroid.svg';
 
 מידע נוסף על הגרסה הלילית של Butterfly תמצאו [כאן](/community/nightly).
 
-:::tip[באיזה קובץ APK להשתמש?]
+:::tip[What באיזה קובץ APK להשתמש?]
 
 גרסת **Universal** אמורה לעבוד בכל המכשירים. אם אתם מעדיפים קובץ APK קטן יותר, בחרו את הקובץ שמתאים לארכיטקטורה של המכשיר שלכם.
 קובצי APK מסוג **Legacy** נבנים עם הדגל `useLegacyPackaging`, שדוחס את הספריות המקוריות של המערכת כדי להקטין את קובץ ה־APK. עם זאת, הדבר עלול לפגוע בביצועי הטעינה. קראו עוד [בתיעוד של Android](https://developer.android.com/reference/tools/gradle-api/7.1/com/android/build/api/dsl/JniLibsPackagingOptions#uselegacypackaging).
@@ -113,7 +113,7 @@ apksigner verify --print-certs linwood-butterfly-android.apk
 
 ודאו שהאימות הצליח ושהערך `Signer #1 certificate SHA-256 digest` תואם לטביעת האצבע שלמעלה, תוך התעלמות מהבדלים בין אותיות גדולות לקטנות ומסימני נקודתיים.
 
-:::note[אישורי חתימה של חנויות היישומים]
+:::note[Store אישורי חתימה]
 
 טביעות אצבע אלה תקפות לקובצי ה־APK מ־GitHub. [הגרסאות של F-Droid](https://f-droid.org/en/packages/dev.linwood.butterfly/) נחתמות על ידי F-Droid באישורים אחרים. גם הגרסאות מ־Google Play עשויות להשתמש באישור חתימה אחר.
 

@@ -33,9 +33,9 @@ Wygląd narzędzia jest już gotowy. Czas zmienić właściwości!
 
 1. Ustaw dużą grubość kreski, np. 50.
    Zakreślacze przecież rysują grube linie.
-2. Ustaw zwężanie na 0.
+2. Ustaw zwężanie na 0.  
    Zakreślacz ma stałą grubość kreski.
-3. Ustaw też wygładzanie na 0.
+3. Ustaw też wygładzanie na 0.  
    Zakreślacze nie wygładzają kresek.
 4. Ustaw maksymalną stabilizację (1), aby kreski zakreślacza były prostsze :]
 5. Ustaw [wartość alfa farby](../../paints/#solid-color) na około 50.
@@ -45,7 +45,7 @@ Wygląd narzędzia jest już gotowy. Czas zmienić właściwości!
 
 <video controls width="600">
   <source src="/vid/How2Highlighter.mp4" type="video/mp4" />
-
+ 
  Twoja przeglądarka nie obsługuje znacznika wideo.
 </video>
 

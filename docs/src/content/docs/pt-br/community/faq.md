@@ -41,7 +41,7 @@ Se estes passos não ajudarem, comunique o problema no Matrix (recomendado), Dis
 
 ### O Butterfly reinicia em segundo plano
 
-Desative a otimização de bateria para o Butterfly
+Desative a otimização de bateria para o Butterfly  
 Otimizações de bateria impedem que apps sejam executados normalmente em segundo plano para economizar energia.
 
 Samsung, entre outras marcas, geralmente colocam grandes restrições de bateria em apps que travam com frequência ou superaquecem o dispositivo.

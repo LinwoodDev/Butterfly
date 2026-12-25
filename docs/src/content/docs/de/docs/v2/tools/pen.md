@@ -33,11 +33,11 @@ Das Aussehen des Werkzeugs ist jetzt festgelegt. Passen Sie als Nächstes die Ei
 
 1. Stellen Sie eine große Strichbreite ein, zum Beispiel 50.
    Ein Textmarker zeichnet schließlich breite Striche.
-2. Stellen Sie die Ausdünnung auf 0.
+2. Stellen Sie die Ausdünnung auf 0.  
    Die Strichbreite eines Textmarkers bleibt konstant.
-3. Stellen Sie auch die Glättung auf 0.
+3. Stellen Sie auch die Glättung auf 0.  
    Bei einem Textmarker ist keine Glättung nötig.
-4. Stellen Sie die Strichstabilisierung auf den Höchstwert (1),
+4. Stellen Sie die Strichstabilisierung auf den Höchstwert (1),  
    damit die Striche des Textmarkers möglichst gerade verlaufen.
 5. Setzen Sie den [Alphawert der Farbe](../../paints/#solid-color) beispielsweise auf 50.
    So bleiben die Striche unter der Markierung sichtbar.
@@ -46,7 +46,7 @@ Das Aussehen des Werkzeugs ist jetzt festgelegt. Passen Sie als Nächstes die Ei
 
 <video controls width="600">
   <source src="/vid/How2Highlighter.mp4" type="video/mp4" />
-
+  
   Ihr Browser unterstützt das Video-Tag nicht.
 </video>
 

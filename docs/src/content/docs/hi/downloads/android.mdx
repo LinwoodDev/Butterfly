@@ -77,7 +77,7 @@ Android पर Butterfly इंस्टॉल करने के लिए ह
 
 Butterfly के नाइटली संस्करण के बारे में और जानकारी [यहाँ](/community/nightly) पढ़ें।
 
-:::tip[किस APK का इस्तेमाल करें?]
+:::tip[What किस APK का इस्तेमाल करें?]
 
 **Universal** सभी डिवाइस पर काम करना चाहिए। अगर आपको छोटी APK चाहिए, तो अपने डिवाइस के आर्किटेक्चर के हिसाब से APK चुनें।
 **Legacy** APK बनाते समय `useLegacyPackaging` फ़्लैग इस्तेमाल होता है। यह नेटिव लाइब्रेरी को कंप्रेस करके APK का आकार घटाता है। हालाँकि, इससे लोड होने की गति पर असर पड़ सकता है। और जानकारी [Android के प्रलेखन में](https://developer.android.com/reference/tools/gradle-api/7.1/com/android/build/api/dsl/JniLibsPackagingOptions#uselegacypackaging) पढ़ें।
@@ -113,7 +113,7 @@ apksigner verify --print-certs linwood-butterfly-android.apk
 
 जाँचें कि सत्यापन सफल रहा और `Signer #1 certificate SHA-256 digest` ऊपर दिए गए फ़िंगरप्रिंट से मेल खाता है। बड़े-छोटे अक्षरों और कोलन का फ़र्क अनदेखा करें।
 
-:::note[ऐप स्टोर के हस्ताक्षर प्रमाणपत्र]
+:::note[Store हस्ताक्षर प्रमाणपत्र]
 
 ये फ़िंगरप्रिंट GitHub की APK पर लागू होते हैं। [F-Droid बिल्ड](https://f-droid.org/en/packages/dev.linwood.butterfly/) पर F-Droid अलग प्रमाणपत्रों से हस्ताक्षर करता है। Google Play बिल्ड में भी अलग हस्ताक्षर प्रमाणपत्र इस्तेमाल हो सकता है।
 

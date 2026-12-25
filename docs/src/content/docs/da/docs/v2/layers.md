@@ -6,7 +6,7 @@ Med lag kan du adskille elementer og vælge, hvilke lag der skal ligge øverst.
 
 Lagene tegnes nedefra og op, så det øverste lag ligger over alle de andre.
 
-:::note
+:::note\[Note]
 
 Bemærk forskellen på [samlinger](../tools/collection) og lag. Samlinger er en enkel måde at gruppere elementer på uden at ændre visningsrækkefølgen.
 

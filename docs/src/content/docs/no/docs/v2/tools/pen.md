@@ -35,11 +35,11 @@ Nå har du endret utseendet på verktøyet. Da er det på tide å endre egenskap
 
 1. Sett strekbredden til et høyt tall, for eksempel 50.
    Merkepenner har tross alt brede streker
-2. Sett fortynning til 0.
+2. Sett fortynning til 0.  
    Merkepenner har fast strekbredde.
-3. Sett også utjevning til 0.
+3. Sett også utjevning til 0.  
    Merkepenner jevner aldri ut strekene.
-4. Sett stabilisering til maks (1)
+4. Sett stabilisering til maks (1)  
    for å få merkepennens streker til å ligne mer på rette linjer :]
 5. Sett [alfaverdien](../../paints/#solid-color) til rundt 50.
    Da blir strekene under markeringen synlige.
@@ -48,7 +48,7 @@ Nå har du endret utseendet på verktøyet. Da er det på tide å endre egenskap
 
 <video controls width="600">
   <source src="/vid/How2Highlighter.mp4" type="video/mp4" />
-
+  
   Nettleseren din støtter ikke videoelementet.
 </video>
 

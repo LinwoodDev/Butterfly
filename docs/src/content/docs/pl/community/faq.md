@@ -41,7 +41,7 @@ Jeśli te kroki nie pomogły, nie wahaj się złożyć skargi na Matrix (zalecan
 
 ### Butterfly uruchamia się ponownie w tle
 
-Wyłącz optymalizację baterii dla Linwood Butterfly.
+Wyłącz optymalizację baterii dla Linwood Butterfly.  
 By zaoszczędzić energię, optymalizacja baterii uniemożliwia normalne działanie aplikacji w tle.
 
 Samsung, tak jak inne marki, zazwyczaj nakłada poważne ograniczenia baterii na aplikacje, które często się zawieszają lub przegrzewają urządzenie.

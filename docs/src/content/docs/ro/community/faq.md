@@ -41,7 +41,7 @@ Dacă acești pași nu te ajută, semnalează problema pe Matrix (recomandat), D
 
 ### Butterfly repornește în fundal
 
-Dezactivează optimizarea bateriei pentru Butterfly.
+Dezactivează optimizarea bateriei pentru Butterfly.  
 Pentru a economisi energie, optimizarea bateriei împiedică funcționarea normală a aplicațiilor în fundal.
 
 Samsung și alți producători impun adesea restricții stricte de consum aplicațiilor care se închid frecvent în mod neașteptat sau supraîncălzesc dispozitivul.

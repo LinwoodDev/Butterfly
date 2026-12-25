@@ -1438,14 +1438,13 @@
   "@smoothNavigation": {
     "description": "Reduce the amount of rendering work while navigating"
   },
-  "infiniteZoom": "Unendlicher Zoom",
-  "@infiniteZoom": {
-    "description": "Allow zooming beyond the standard maximum"
-  },
-  "infiniteZoomDescription": "Zoomen Sie bis ins kleinste Detail und zeichnen Sie dort weiter. Stifte, Formen und Radierer bleiben auf dem Bildschirm gleich groß. Rasterbilder können unscharf werden.",
   "edgePanAreaSwitching": "Bereich am Rand der Leinwand wechseln",
   "@edgePanAreaSwitching": {
     "description": "Switch areas when you pan near the edge of the canvas"
+  },
+  "infiniteZoom": "Unendlicher Zoom",
+  "@infiniteZoom": {
+    "description": "Allow zooming beyond the standard maximum"
   },
   "useAndroidSaf": "Android SAF verwenden",
   "exact": "Exakt",
@@ -1750,6 +1749,7 @@
   "floatingEditorDescription": "Zeigt die Bedienelemente des Editors auf breiten Bildschirmen schwebend über der Leinwand an.",
   "smoothNavigationDescription": "Ermöglicht flüssiges Scrollen und Zoomen mit dem Mausrad und lässt die Leinwand nach einer Geste sanft auslaufen.",
   "edgePanAreaSwitchingDescription": "Wechselt zum benachbarten Bereich, wenn Sie die Ansicht am Rand der Leinwand verschieben.",
+  "infiniteZoomDescription": "Zoomen Sie bis ins kleinste Detail und zeichnen Sie dort weiter. Stifte, Formen und Radierer bleiben auf dem Bildschirm gleich groß. Rasterbilder können unscharf werden.",
   "collaborationDescription": "Mehrere Personen können dieselbe Notiz gemeinsam in Echtzeit bearbeiten.",
   "verbose": "Ausführlich",
   "showVerboseLogsDescription": "Zeigt in der Protokollansicht und der Konsole ausführliche Diagnosemeldungen an, die bei der Fehlersuche helfen können.",

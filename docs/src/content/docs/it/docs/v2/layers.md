@@ -6,7 +6,7 @@ I livelli consentono di separare gli elementi e scegliere quali livelli appaiono
 
 I livelli vengono disegnati dal basso verso l’alto. Il livello superiore appare sopra tutti gli altri.
 
-:::note
+:::note\[Note]
 
 Le [raccolte](../tools/collection) e i livelli hanno funzioni diverse. Le raccolte raggruppano gli elementi senza modificarne l’ordine di visualizzazione.
 

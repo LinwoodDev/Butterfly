@@ -33,9 +33,9 @@ Nu har du tilpasset værktøjets udseende. Nu skal du ændre egenskaberne!
 
 1. Vælg en stor stregbredde, f.eks. 50.
    En overstregningstusch tegner jo brede streger.
-2. Sæt udtynding til 0.
+2. Sæt udtynding til 0.  
    En overstregningstusch har fast stregbredde.
-3. Sæt også udglatning til 0.
+3. Sæt også udglatning til 0.  
    Overstregningstuscher udglatter ikke stregerne.
 4. Sæt stabilisering til maksimum (1), så overstregningstuschen tegner mere lige streger :]
 5. Sæt [malingens alfaværdi](../../paints/#solid-color) til cirka 50.
@@ -45,7 +45,7 @@ Nu har du tilpasset værktøjets udseende. Nu skal du ændre egenskaberne!
 
 <video controls width="600">
   <source src="/vid/How2Highlighter.mp4" type="video/mp4" />
-
+  
   Din browser understøtter ikke videoelementet.
 </video>
 

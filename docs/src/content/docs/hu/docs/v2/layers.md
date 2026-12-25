@@ -7,7 +7,7 @@ többi fölé.
 
 A rétegek alulról felfelé rajzolódnak ki, így a legfelső réteg az összes többi fölött jelenik meg.
 
-:::note
+:::note\[Note]
 
 Fontos, hogy a [gyűjtemények](../tools/collection) eltérnek a rétegektől. A gyűjteményekkel
 egyszerűen csoportosíthatja az elemeket anélkül, hogy változna a kirajzolásuk sorrendje.

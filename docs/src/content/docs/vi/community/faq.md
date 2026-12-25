@@ -41,7 +41,7 @@ Nếu các bước trên không giúp ích, hãy phản ánh qua Matrix (khuyên
 
 ### Butterfly khởi động lại trong nền
 
-Tắt tính năng tối ưu hóa pin cho Butterfly.
+Tắt tính năng tối ưu hóa pin cho Butterfly.  
 Để tiết kiệm điện, tính năng tối ưu hóa pin hạn chế hoạt động bình thường của ứng dụng chạy nền.
 
 Samsung và một số hãng khác thường hạn chế mạnh mức dùng pin của các ứng dụng hay gặp sự cố hoặc làm thiết bị quá nóng.

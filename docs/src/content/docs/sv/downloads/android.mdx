@@ -77,7 +77,7 @@ Den nattliga versionen finns också i appbutikerna. Observera att denna version 
 
 Läs mer om [Butterflys nattliga version](/community/nightly).
 
-:::tip[Vilken APK ska jag använda?]
+:::tip[What Vilken APK ska jag använda?]
 
 **Universalversionen** bör fungera på alla enheter. Om du vill ha en mindre APK väljer du den som passar enhetens arkitektur.
 APK-filer med **äldre paketering** byggs med flaggan `useLegacyPackaging`, som komprimerar de plattformsspecifika biblioteken för att minska filstorleken. Det kan dock göra inläsningen långsammare. Läs mer i [Androids dokumentation](https://developer.android.com/reference/tools/gradle-api/7.1/com/android/build/api/dsl/JniLibsPackagingOptions#uselegacypackaging).
@@ -113,7 +113,7 @@ apksigner verify --print-certs linwood-butterfly-android.apk
 
 Kontrollera att verifieringen lyckas och att `Signer #1 certificate SHA-256 digest` stämmer med fingeravtrycket ovan. Bortse från skillnader i stora och små bokstäver samt kolon.
 
-:::note[Appbutikernas signeringscertifikat]
+:::note[Store signeringscertifikat]
 
 Fingeravtrycken gäller APK-filerna på GitHub. F-Droid signerar [sina versioner](https://f-droid.org/en/packages/dev.linwood.butterfly/) med andra certifikat. Även versioner från Google Play kan använda ett annat signeringscertifikat.
 

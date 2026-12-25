@@ -77,7 +77,7 @@ import Fdroid from '@assets/img/store/fdroid.svg';
 
 Διαβάστε περισσότερα για τη νυχτερινή έκδοση του Butterfly [εδώ](/community/nightly).
 
-:::tip[Ποιο APK να χρησιμοποιήσω;]
+:::tip[What Ποιο APK να χρησιμοποιήσω;]
 
 Η έκδοση **Universal** θα πρέπει να λειτουργεί σε όλες τις συσκευές. Αν θέλετε μικρότερο APK, χρησιμοποιήστε αυτό που αντιστοιχεί στην αρχιτεκτονική της συσκευής σας.
 Τα APK τύπου **Legacy** δημιουργούνται με την επιλογή `useLegacyPackaging` που συμπιέζει τις εγγενείς βιβλιοθήκες για να μειώσει το μέγεθος του APK. Αυτό όμως μπορεί να επηρεάσει την ταχύτητα φόρτωσης. Διαβάστε περισσότερα [στην τεκμηρίωση του Android](https://developer.android.com/reference/tools/gradle-api/7.1/com/android/build/api/dsl/JniLibsPackagingOptions#uselegacypackaging).
@@ -113,7 +113,7 @@ apksigner verify --print-certs linwood-butterfly-android.apk
 
 Βεβαιωθείτε ότι η επαλήθευση ολοκληρώνεται επιτυχώς και ότι το πεδίο `Signer #1 certificate SHA-256 digest` συμφωνεί με το παραπάνω αποτύπωμα, αγνοώντας τα πεζά και κεφαλαία και τις άνω και κάτω τελείες.
 
-:::note[Πιστοποιητικά υπογραφής των καταστημάτων εφαρμογών]
+:::note[Store πιστοποιητικά υπογραφής]
 
 Αυτά τα αποτυπώματα ισχύουν για τα APK του GitHub. Το F-Droid υπογράφει τις [δικές του εκδόσεις](https://f-droid.org/en/packages/dev.linwood.butterfly/) με άλλα πιστοποιητικά. Οι εκδόσεις του Google Play μπορεί επίσης να χρησιμοποιούν διαφορετικό πιστοποιητικό υπογραφής.
 

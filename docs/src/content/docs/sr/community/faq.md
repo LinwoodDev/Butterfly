@@ -41,7 +41,7 @@ Ako ovi koraci ne pomognu, slobodno prijavite problem preko platformi Matrix (pr
 
 ### Butterfly se ponovo pokreće u pozadini
 
-Isključite optimizaciju baterije za Butterfly.
+Isključite optimizaciju baterije za Butterfly.  
 Radi uštede energije, optimizacija baterije sprečava normalan rad aplikacija u pozadini.
 
 Samsung i drugi proizvođači često strogo ograničavaju potrošnju baterije za aplikacije koje se često ruše ili pregrevaju uređaj.

@@ -35,11 +35,11 @@ Noudat jy die voorkoms van die gereedskap aangepas het, is dit tyd om die eiensk
 
 1. Stel die lynwydte op ’n groot waarde, byvoorbeeld 50.
    ’n Merkpen maak immers dik lyne
-2. Stel die verdunning op 0.
+2. Stel die verdunning op 0.  
    ’n Merkpen se lynwydte bly dieselfde.
-3. Stel ook die gladmaking op 0.
+3. Stel ook die gladmaking op 0.  
    ’n Merkpen maak nooit die lyne glad nie.
-4. Stel Stroomlyn op die maksimum (1)
+4. Stel Stroomlyn op die maksimum (1)  
    sodat die merkpen se strepe meer soos reguit lyne lyk :]
 5. Stel die [verf se alfawaarde](../../paints/#solid-color) op ongeveer 50.
    So bly die lyne onder die merkpenstrepe sigbaar.
@@ -48,7 +48,7 @@ Noudat jy die voorkoms van die gereedskap aangepas het, is dit tyd om die eiensk
 
 <video controls width="600">
   <source src="/vid/How2Highlighter.mp4" type="video/mp4" />
-
+  
   Jou blaaier ondersteun nie die video-etiket nie.
 </video>
 

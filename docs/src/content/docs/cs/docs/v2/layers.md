@@ -6,7 +6,7 @@ Vrstvy oddělují prvky a umožňují určit, které vrstvy se vykreslí nad ost
 
 Vrstvy se vykreslují zdola nahoru, takže nejvyšší vrstva překrývá ostatní.
 
-:::note
+:::note\[Note]
 
 Pozor na rozdíl mezi [kolekcemi](../tools/collection) a vrstvami. Kolekce usnadňují seskupení prvků bez vlivu na pořadí vykreslování.
 

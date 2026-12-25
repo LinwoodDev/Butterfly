@@ -33,9 +33,9 @@ Hai finito di modificare l’aspetto dello strumento. Ora modifica le proprietà
 
 1. Imposta uno spessore elevato per il tratto, ad esempio 50.
    Gli evidenziatori lasciano tratti spessi.
-2. Imposta l’assottigliamento su 0.
+2. Imposta l’assottigliamento su 0.  
    Il tratto di un evidenziatore ha uno spessore costante.
-3. Imposta anche la levigatura su 0.
+3. Imposta anche la levigatura su 0.  
    Gli evidenziatori non smussano i tratti.
 4. Imposta la stabilizzazione al massimo (1) per ottenere tratti più rettilinei.
 5. Imposta il [valore alfa della pittura](../../paints/#solid-color) a circa 50.
@@ -45,7 +45,7 @@ Hai finito di modificare l’aspetto dello strumento. Ora modifica le proprietà
 
 <video controls width="600">
   <source src="/vid/How2Highlighter.mp4" type="video/mp4" />
-
+  
   Il browser non supporta il tag video.
 </video>
 
