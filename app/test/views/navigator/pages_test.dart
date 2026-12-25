@@ -241,6 +241,51 @@ void main() {
     return bloc;
   }
 
+  testWidgets(
+    'ranges use visible document numbers and block invalid deletion',
+    (tester) async {
+      final bloc = await pumpPages(tester);
+      bloc.add(PageRenamed('0.First', 'Books/One'));
+      await tester.pumpAndSettle();
+      bloc.add(PageRemoved('2.Third'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Pages'));
+      await tester.tap(find.byTooltip('Sort by name'));
+      await tester.pumpAndSettle();
+      final tile = tester.widget<EditableListTile>(
+        find.widgetWithText(EditableListTile, 'Second'),
+      );
+      final select = tile.actions!.whereType<MenuItemButton>().first;
+      select.onPressed!();
+      await tester.pumpAndSettle();
+      final range = find.byWidgetPredicate(
+        (w) => w is TextField && w.decoration?.labelText == 'Pages',
+      );
+      expect(tester.widget<TextField>(range).controller!.text, '2');
+      bool canDelete() =>
+          tester
+              .widget<IconButton>(
+                find.byWidgetPredicate(
+                  (w) => w is IconButton && w.tooltip == 'Delete',
+                ),
+              )
+              .onPressed !=
+          null;
+      for (final invalid in ['29', '1', '2-4', '']) {
+        await tester.enterText(range, invalid);
+        await tester.pumpAndSettle();
+        expect(canDelete(), isFalse);
+        await tester.enterText(range, '4');
+        await tester.pumpAndSettle();
+        expect(canDelete(), isTrue);
+        final selected = tester
+            .widgetList<EditableListTile>(find.byType(EditableListTile))
+            .where((tile) => tile.selected);
+        expect(selected.single.initialValue, 'Fourth');
+      }
+    },
+  );
+
   testWidgets('a folder matching the active page ID stays independent', (
     tester,
   ) async {

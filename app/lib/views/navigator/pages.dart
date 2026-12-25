@@ -139,16 +139,6 @@ class _PagesViewState extends State<PagesView> {
     });
   }
 
-  void _selectPageIndexes(
-    Iterable<int> indexes,
-    List<PageEntity> selectablePages,
-  ) {
-    _selectionController.clear();
-    _selectionController.selectAll(
-      indexes.map((index) => selectablePages[index].path),
-    );
-  }
-
   void _toggleAllPages(List<PageEntity> selectablePages) {
     final everythingSelected =
         _selectionController.selectedIds.length == selectablePages.length;
@@ -163,36 +153,36 @@ class _PagesViewState extends State<PagesView> {
     });
   }
 
-  void _syncRangeTextFromSelection(
-    MultiSelectController<String> controller,
-    List<PageEntity> selectablePages,
-  ) {
+  void _syncRangeTextFromSelection(Map<int, String> pageIds) {
     if (_rangeError != null || _rangeFocusNode.hasFocus) return;
-    final selectedIndexes = selectablePages
-        .asMap()
-        .entries
-        .where((entry) => controller.selectedIds.contains(entry.value.path))
-        .map((entry) => entry.key);
-    _setRangeText(pages_dialog.formatPageSelection(selectedIndexes));
+    final selected = _selectionController.selectedIds;
+    _setRangeText(
+      pages_dialog.formatPageSelection(
+        pageIds.keys.where((index) => selected.contains(pageIds[index])),
+      ),
+    );
   }
 
   void _applyRangeSelection(
     String value,
-    List<PageEntity> selectablePages, {
+    Map<int, String> pageIds, {
     bool normalizeText = false,
   }) {
     if (_updatingRangeText) return;
     final selectedIndexes = pages_dialog.parsePageSelection(
       value,
-      selectablePages.length,
+      (pageIds.keys.maxOrNull ?? -1) + 1,
+      availableIndexes: pageIds.keys.toSet(),
     );
     setState(() {
+      _selectionController.clear();
+      _selectionController.enableSelectionMode();
       if (selectedIndexes == null) {
         _rangeError = AppLocalizations.of(context).error;
         return;
       }
       _rangeError = null;
-      _selectPageIndexes(selectedIndexes, selectablePages);
+      _selectionController.selectAll(selectedIndexes.map((i) => pageIds[i]!));
       if (normalizeText) {
         _setRangeText(pages_dialog.formatPageSelection(selectedIndexes));
       }
@@ -200,7 +190,7 @@ class _PagesViewState extends State<PagesView> {
   }
 
   Future<void> _deleteSelectedPages(BuildContext context) async {
-    if (_selectionController.selectedIds.isEmpty) return;
+    if (_rangeError != null || _selectionController.selectedIds.isEmpty) return;
     final result = await showDialog<bool>(
       context: context,
       builder: (context) => const DeleteDialog(),
@@ -254,6 +244,7 @@ class _PagesViewState extends State<PagesView> {
             const SizedBox(height: 8),
             TextFormField(
               controller: _locationController,
+              onChanged: (_) => _clearSelection(),
               decoration: InputDecoration(
                 labelText: AppLocalizations.of(context).location,
                 suffixIcon: Row(
@@ -278,6 +269,7 @@ class _PagesViewState extends State<PagesView> {
                       icon: const Icon(PhosphorIconsLight.arrowUp),
                       tooltip: AppLocalizations.of(context).goUp,
                       onPressed: () {
+                        _clearSelection();
                         final paths = _locationController.text.split('/');
                         if (paths.length <= 1) {
                           _locationController.text = '';
@@ -396,15 +388,17 @@ class _PagesViewState extends State<PagesView> {
                   pages,
                   value.text,
                 ).where((entity) => entity.isFile).toList();
+                final indices = state.data.getPageIndices();
+                final pageIds = {
+                  for (final page in selectablePages)
+                    indices[page.path]!: page.path,
+                };
                 return ListenableBuilder(
                   listenable: _selectionController,
                   builder: (context, child) {
                     if (_selectionController.selectionMode) {
                       if (_showInternalPageNumbers) {
-                        _syncRangeTextFromSelection(
-                          _selectionController,
-                          selectablePages,
-                        );
+                        _syncRangeTextFromSelection(pageIds);
                       }
                       return _PagesSelectionBar(
                         controller: _selectionController,
@@ -414,16 +408,18 @@ class _PagesViewState extends State<PagesView> {
                         rangeError: _rangeError,
                         selectablePages: selectablePages,
                         onRangeChanged: (value) =>
-                            _applyRangeSelection(value, selectablePages),
+                            _applyRangeSelection(value, pageIds),
                         onRangeSubmitted: (value) => _applyRangeSelection(
                           value,
-                          selectablePages,
+                          pageIds,
                           normalizeText: true,
                         ),
                         onClear: _clearSelection,
                         onSelectAllChanged: () =>
                             _toggleAllPages(selectablePages),
-                        onDelete: _selectionController.selectedIds.isEmpty
+                        onDelete:
+                            _rangeError != null ||
+                                _selectionController.selectedIds.isEmpty
                             ? null
                             : () => _deleteSelectedPages(context),
                       );
@@ -705,6 +701,7 @@ class _PageEntityListTile extends StatelessWidget {
             context.read<DocumentBloc>().add(PageChanged(entity.path));
             onNavigate?.call();
           } else {
+            controller.clear();
             locationController.text = entity.path;
           }
         },

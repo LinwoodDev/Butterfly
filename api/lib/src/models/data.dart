@@ -504,6 +504,11 @@ final class NoteData extends NoteDisplay<NoteData> {
       _getPagesOrder().map((e) => (e.$2, e.$3)).toList();
 
   @useResult
+  Map<String, int> getPageIndices() => {
+    for (final (index, _, id) in _getPagesOrder()) id: index,
+  };
+
+  @useResult
   int? getPageIndex(String page) =>
       _getPagesOrder().firstWhereOrNull((element) => element.$3 == page)?.$1;
 

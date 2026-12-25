@@ -231,7 +231,11 @@ String _formatPageRange(int start, int end) {
   return first == last ? '$first' : '$first-$last';
 }
 
-List<int>? parsePageSelection(String value, int pageCount) {
+List<int>? parsePageSelection(
+  String value,
+  int pageCount, {
+  Set<int>? availableIndexes,
+}) {
   final normalized = value
       .trim()
       .replaceAll('[', '')
@@ -254,11 +258,11 @@ List<int>? parsePageSelection(String value, int pageCount) {
     final lower = start < end ? start : end;
     final upper = start < end ? end : start;
     for (var index = lower - 1; index < upper; index++) {
+      if (availableIndexes != null && !availableIndexes.contains(index)) {
+        return null;
+      }
       selected.add(index);
     }
   }
-  return List.generate(
-    pageCount,
-    (index) => index,
-  ).where(selected.contains).toList();
+  return selected.toList()..sort();
 }
