@@ -7,7 +7,7 @@ andre.
 
 Lag tegnes nedenfra og opp, slik at det øverste laget vises over alle andre lag.
 
-:::note
+:::note\[Note]
 
 Merk at [samlinger](../tools/collection) og lag er ulike ting. Samlinger er en
 enkel måte å gruppere elementer på uten å påvirke rekkefølgen de tegnes i.
