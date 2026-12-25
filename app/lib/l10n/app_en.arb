@@ -1424,6 +1424,10 @@
   "@edgePanAreaSwitching": {
     "description": "Switch areas when you pan near the edge of the canvas"
   },
+  "multiFormatClipboard": "Multi-format clipboard",
+  "@multiFormatClipboard": {
+    "description": "Copy content in multiple formats at once"
+  },
   "useAndroidSaf": "Use Android SAF",
   "exact": "Exact",
   "@exact": {
@@ -1727,6 +1731,7 @@
   "floatingEditorDescription": "Floats the editor controls over the canvas on wide screens.",
   "smoothNavigationDescription": "Makes panning and zooming feel smoother by simplifying the canvas while it is moving.",
   "edgePanAreaSwitchingDescription": "Switches to a neighboring area when you pan near the edge of the canvas.",
+  "multiFormatClipboardDescription": "Copy content in multiple formats at once.",
   "collaborationDescription": "Allows multiple people to edit the same note together in real time.",
   "verbose": "Verbose",
   "showVerboseLogsDescription": "Includes detailed diagnostic messages in the log view and console. These messages can help when troubleshooting a problem.",

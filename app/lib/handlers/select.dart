@@ -651,8 +651,9 @@ class SelectHandler extends Handler<SelectTool> {
   ]) async {
     final state = bloc.state;
     if (state is! DocumentLoadSuccess) return;
-    final point = getSelectionRect()?.topLeft;
-    if (point == null) return;
+    final selectionRect = getSelectionRect();
+    if (selectionRect == null) return;
+    final point = selectionRect.topLeft;
     final camera = bloc.editorController.transformCubit.state;
     if (camera.rotation != 0) _updateSelectionRect(-camera.rotation);
     final placement = camera.rotation == 0
@@ -663,6 +664,7 @@ class SelectHandler extends Handler<SelectTool> {
             1,
             -camera.rotation,
           );
+
     final selection = _selected.toList();
     final page = DocumentPage(
       layers: [
@@ -674,12 +676,34 @@ class SelectHandler extends Handler<SelectTool> {
         ),
       ],
     );
-    final copied = await writeClipboardData(
-      clipboardManager,
-      AssetFileType.page,
-      utf8.encode(json.encode(page.toDataJson(state.data))),
+
+    final pageData = utf8.encode(json.encode(page.toDataJson(state.data)));
+    final clipboardFormats = [(data: pageData, type: AssetFileType.page)];
+    final multiFormatExperiment = state.settingsCubit.state.hasFlag(
+      'multiFormatClipboard',
     );
-    if (!copied || bloc.isClosed) return;
+    if (multiFormatExperiment &&
+        (kIsWeb || !(Platform.isIOS || Platform.isMacOS))) {
+      if (selection.length == 1 && selection.first.element is LabelElement) {
+        final textData = getTextClipData(selection);
+        clipboardFormats.add((data: textData, type: AssetFileType.rawText));
+      } else {
+        final pngData = await getPngClipData(selectionRect, bloc, state);
+        if (pngData != null) {
+          // needs to be at position 0 so legacy android methods get the correct data
+          clipboardFormats.insert(0, (
+            data: pngData,
+            type: AssetFileType.image,
+          ));
+        }
+      }
+    }
+    final writtenTypes = await writeClipboardData(
+      clipboardManager,
+      clipboardFormats,
+    );
+    final requiredTypes = [AssetFileType.page.getMimeTypes().first];
+    if (!writtenTypes.containsAll(requiredTypes) || bloc.isClosed) return;
     if (cut) {
       bloc.add(
         ElementsRemoved(
@@ -691,6 +715,46 @@ class SelectHandler extends Handler<SelectTool> {
     _selected.removeWhere(selection.contains);
     _updateSelectionRect();
     bloc.refresh();
+  }
+
+  Uint8List getTextClipData(List<Renderer<PadElement>> selection) {
+    return utf8.encode((selection.first.element as LabelElement).text);
+  }
+
+  Future<Uint8List?> getPngClipData(
+    Rect selectionRect,
+    DocumentBloc bloc,
+    DocumentLoadSuccess state,
+  ) async {
+    try {
+      final area = Area(
+        position: selectionRect.topLeft.toPoint(),
+        width: selectionRect.width,
+        height: selectionRect.height,
+      );
+
+      final source = DocumentExportSource(
+        bloc,
+        state,
+        ImageExportOptions(
+          width: selectionRect.width,
+          height: selectionRect.height,
+          x: selectionRect.left,
+          y: selectionRect.top,
+          renderBackground: true,
+        ),
+      );
+
+      final items = source.fromPreset(
+        ExportPreset(
+          areas: [AreaPreset(area: area, name: area.name)],
+        ),
+      );
+      return await source.renderPng(items.first, preview: true);
+    } catch (error, stack) {
+      talker.error('Failed to render clipboard image', error, stack);
+      return null;
+    }
   }
 
   void selectAll(

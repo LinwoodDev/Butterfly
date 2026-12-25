@@ -62,6 +62,16 @@ final _experimentsSettingsPage = SettingsLeapPage<ButterflySettings>(
           write: (context, value) =>
               _changeFlag(context, 'edgePanAreaSwitching', value),
         ),
+        SettingsLeapBoolSetting(
+          displayName: (context) =>
+              AppLocalizations.of(context).multiFormatClipboard,
+          hintBuilder: (context) =>
+              AppLocalizations.of(context).multiFormatClipboardDescription,
+          icon: PhosphorIconsLight.clipboardText,
+          read: (state) => state.hasFlag('multiFormatClipboard'),
+          write: (context, value) =>
+              _changeFlag(context, 'multiFormatClipboard', value),
+        ),
       ],
     ),
   },
