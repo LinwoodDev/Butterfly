@@ -41,7 +41,7 @@ Si aquests passos no et serveixen, comunica’ns el problema a Matrix (recomanat
 
 ### Butterfly es reinicia en segon pla
 
-Desactiva l’optimització de la bateria per a Butterfly.
+Desactiva l’optimització de la bateria per a Butterfly.  
 Per estalviar energia, l’optimització de la bateria impedeix que les aplicacions funcionin amb normalitat en segon pla.
 
 Samsung, entre altres marques, sol restringir molt el consum de bateria de les aplicacions que fallen sovint o sobreescalfen el dispositiu.
