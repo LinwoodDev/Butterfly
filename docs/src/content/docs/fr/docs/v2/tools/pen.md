@@ -33,9 +33,9 @@ Vous avez terminé de modifier l’apparence de l’outil. Passons aux propriét
 
 1. Choisissez une épaisseur de trait élevée, par exemple 50.
    Les surligneurs tracent des traits larges.
-2. Réglez l’amincissement sur 0.
+2. Réglez l’amincissement sur 0.  
    L’épaisseur du trait d’un surligneur reste constante.
-3. Réglez également le lissage sur 0.
+3. Réglez également le lissage sur 0.  
    Les surligneurs ne lissent pas les traits.
 4. Réglez la stabilisation au maximum (1) pour obtenir des traits de surligneur plus droits.
 5. Réglez la [valeur alpha de la peinture](../../paints/#solid-color) sur 50 environ.
@@ -45,7 +45,7 @@ Vous avez terminé de modifier l’apparence de l’outil. Passons aux propriét
 
 <video controls width="600">
   <source src="/vid/How2Highlighter.mp4" type="video/mp4" />
-
+  
   Votre navigateur ne prend pas en charge la balise vidéo.
 </video>
 
