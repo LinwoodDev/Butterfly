@@ -1146,18 +1146,18 @@ packages:
     dependency: "direct main"
     description:
       name: pdfrx
-      sha256: "6c17cbd294b44ccf64642a8e6e4f98515c05cbceadf23c8aa41591d4e063ddbb"
+      sha256: add56301b0520348c0327c8c5dc7670b4a45d75bcce079c7dfaf79947113ad23
       url: "https://pub.dev"
     source: hosted
-    version: "3.8.2"
+    version: "3.9.0"
   pdfrx_engine:
     dependency: transitive
     description:
       name: pdfrx_engine
-      sha256: f3947b108d430870efccf98198d609b698269d49c1e7b2b97c0d00e6cda9b7c7
+      sha256: "1be419d9c68df03fc085314fb8d88fa7567f8eadb3cc3bad78b442a8bbe3efda"
       url: "https://pub.dev"
     source: hosted
-    version: "0.10.9"
+    version: "0.11.0"
   perfect_freehand:
     dependency: "direct main"
     description:

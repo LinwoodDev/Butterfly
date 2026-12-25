@@ -19,6 +19,7 @@ class _ViewportInputCoordinator {
   int _inputGeneration = 0;
 
   double _gestureScale = 1;
+  bool _gestureScaled = false;
   double _gestureRotation = 0;
   double? _pendingTouchRotation = 0;
   bool _isTouchScaleGesture = false;
@@ -439,6 +440,7 @@ class _ViewportInputCoordinator {
   void _rebaseScaleGesture(ScaleUpdateDetails details) {
     _gesturePointerCount = details.pointerCount;
     _gestureScale = details.scale;
+    _gestureScaled = false;
     _gestureRotation = details.rotation;
     _pendingTouchRotation = 0;
   }
@@ -499,6 +501,7 @@ class _ViewportInputCoordinator {
     }
 
     _gestureScale = 1;
+    _gestureScaled = false;
     _gestureRotation = 0;
     _pendingTouchRotation = 0;
     _isTouchScaleGesture = details.kind == .touch;
@@ -578,6 +581,7 @@ class _ViewportInputCoordinator {
     }
 
     final scaleDelta = details.scale / _gestureScale;
+    if (scaleDelta != 1) _gestureScaled = true;
     cubit.transformCubit.zoomConstrained(
       (scaleDelta - 1) * settings.zoomGestureSensitivity + 1,
       cursor: details.localFocalPoint,
@@ -617,7 +621,10 @@ class _ViewportInputCoordinator {
               details.velocity.pixelsPerSecond,
             ) *
             sensitivity,
-        details.scaleVelocity * settings.zoomGestureSensitivity,
+        // Flutter can report a tiny scale velocity even for a pure pan.
+        _gestureScaled
+            ? details.scaleVelocity * settings.zoomGestureSensitivity
+            : 0,
         runtime: cubit,
         currentArea: input.state.currentArea,
       );

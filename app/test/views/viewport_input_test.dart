@@ -893,6 +893,30 @@ void main() {
     );
   }
 
+  testWidgets('a smooth hand fling preserves zoom and rotation', (
+    tester,
+  ) async {
+    tools.replace(ToolRuntimeState(handler: HandHandler()));
+    await pumpViewport(tester, touch: InputMappingDefault.touch);
+    final initial = transform.state;
+    final gesture = await tester.startGesture(const Offset(200, 200));
+    for (var i = 1; i <= 8; i++) {
+      await gesture.moveBy(
+        const Offset(12, 0),
+        timeStamp: Duration(milliseconds: i * 16),
+      );
+      await tester.pump(const Duration(milliseconds: 16));
+    }
+    final beforeRelease = transform.state;
+    await gesture.up(timeStamp: const Duration(milliseconds: 130));
+    await tester.pump();
+
+    expect(transform.state.position.dx, lessThan(beforeRelease.position.dx));
+    expect(transform.state.size, initial.size);
+    expect(transform.state.rotation, initial.rotation);
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
   testWidgets('selected hand tool pans when input gestures are disabled', (
     tester,
   ) async {
