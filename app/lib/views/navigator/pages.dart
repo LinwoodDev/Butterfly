@@ -734,14 +734,22 @@ class _PageEntityListTile extends StatelessWidget {
                 MenuItemButton(
                   leadingIcon: const PhosphorIcon(PhosphorIconsLight.copy),
                   onPressed: () {
-                    final page = data.getPage(entity.path);
+                    final bloc = context.read<DocumentBloc>();
+                    final current = bloc.state;
+                    if (current is! DocumentLoadSuccess) return;
+                    final page = entity.path == current.pageName
+                        ? current.page
+                        : current.data.getPage(entity.path);
                     if (page == null) return;
-                    context.read<DocumentBloc>().add(
+                    bloc.add(
                       PagesAdded([
                         PageAddedDetails(
                           page: page,
-                          name: entity.name,
-                          index: (data.getPageIndex(entity.path) ?? index) + 1,
+                          name: NoteData.getPageNameFromRealName(entity.path),
+                          index:
+                              (current.data.getPageIndex(entity.path) ??
+                                  index) +
+                              1,
                         ),
                       ]),
                     );

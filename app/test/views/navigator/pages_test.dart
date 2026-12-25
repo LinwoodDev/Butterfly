@@ -183,7 +183,11 @@ void main() {
     });
   });
 
-  Future<DocumentBloc> pumpPages(WidgetTester tester) async {
+  Future<DocumentBloc> pumpPages(
+    WidgetTester tester, {
+    String lastName = 'Fifth',
+    DocumentPage? livePage,
+  }) async {
     final fileSystem = MockButterflyFileSystem();
     final settingsCubit = fileSystem.settingsCubit as MockSettingsCubit;
     when(() => settingsCubit.state)
@@ -197,7 +201,7 @@ void main() {
     final windowCubit = WindowCubit(fullScreen: false);
 
     var data = NoteData(Archive());
-    for (final name in ['First', 'Second', 'Third', 'Fourth', 'Fifth']) {
+    for (final name in ['First', 'Second', 'Third', 'Fourth', lastName]) {
       (data, _) = data.setPage(
         DocumentPage(layers: [DocumentLayer(id: name)]),
         name,
@@ -211,7 +215,7 @@ void main() {
       data,
       const AssetLocation(path: 'pages-test.bfly'),
       null,
-      data.getPage(activeId),
+      livePage ?? data.getPage(activeId),
       activeId,
     );
     addTearDown(() async {
@@ -283,6 +287,32 @@ void main() {
             .where((tile) => tile.selected);
         expect(selected.single.initialValue, 'Fourth');
       }
+    },
+  );
+
+  testWidgets(
+    'duplicating an active nested page keeps its live layers and folder',
+    (tester) async {
+      final bloc = await pumpPages(
+        tester,
+        lastName: 'Books/One',
+        livePage: DocumentPage(layers: [DocumentLayer(id: 'edited')]),
+      );
+      await tester.tap(find.text('Books'));
+      await tester.pump(kDoubleTapTimeout);
+      await tester.pumpAndSettle();
+      final tile = tester.widget<EditableListTile>(
+        find.widgetWithText(EditableListTile, 'One'),
+      );
+      final duplicate = tile.actions!.whereType<MenuItemButton>().singleWhere(
+        (action) => (action.child as Text).data == 'Duplicate',
+      );
+      duplicate.onPressed!();
+      await tester.pumpAndSettle();
+      final state = bloc.state as DocumentLoadSuccess;
+      expect(state.data.getPages(), containsAll(['Books/One', 'Books/One 1']));
+      expect(state.page.layers.single.id, 'edited');
+      expect(state.data.getPage('Books/One 1')!.layers.single.id, 'edited');
     },
   );
 
