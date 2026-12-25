@@ -203,11 +203,11 @@ importers:
         specifier: ^5.3.1
         version: 5.3.1
       '@linwooddev/starlight-style':
-        specifier: github:LinwoodDev/style#de5749c966ee2761072116cc587ed26f570fb003&path:/packages/starlight
-        version: https://codeload.github.com/LinwoodDev/style/tar.gz/de5749c966ee2761072116cc587ed26f570fb003#path:/packages/starlight(@astrojs/starlight@0.43.2(astro@7.4.14(@types/node@26.6.11)(sass@1.109.0)(yaml@2.9.1))(typescript@6.0.3))(@fontsource-variable/inter@5.3.1)(@linwooddev/style@https://codeload.github.com/LinwoodDev/style/tar.gz/de5749c966ee2761072116cc587ed26f570fb003#path:/packages/web)(astro@7.4.14(@types/node@26.6.11)(sass@1.109.0)(yaml@2.9.1))
+        specifier: github:LinwoodDev/style#5e460676fc57884a71ef1c8f85b9be1cd28af43e&path:/packages/starlight
+        version: https://codeload.github.com/LinwoodDev/style/tar.gz/5e460676fc57884a71ef1c8f85b9be1cd28af43e#path:/packages/starlight(@astrojs/starlight@0.43.2(astro@7.4.14(@types/node@26.6.11)(sass@1.109.0)(yaml@2.9.1))(typescript@6.0.3))(@fontsource-variable/inter@5.3.1)(@linwooddev/style@https://codeload.github.com/LinwoodDev/style/tar.gz/5e460676fc57884a71ef1c8f85b9be1cd28af43e#path:/packages/web)(astro@7.4.14(@types/node@26.6.11)(sass@1.109.0)(yaml@2.9.1))
       '@linwooddev/style':
-        specifier: github:LinwoodDev/style#de5749c966ee2761072116cc587ed26f570fb003&path:/packages/web
-        version: https://codeload.github.com/LinwoodDev/style/tar.gz/de5749c966ee2761072116cc587ed26f570fb003#path:/packages/web
+        specifier: github:LinwoodDev/style#5e460676fc57884a71ef1c8f85b9be1cd28af43e&path:/packages/web
+        version: https://codeload.github.com/LinwoodDev/style/tar.gz/5e460676fc57884a71ef1c8f85b9be1cd28af43e#path:/packages/web
       '@phosphor-icons/react':
         specifier: ^2.1.10
         version: 2.1.10(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -798,18 +798,18 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@linwooddev/starlight-style@https://codeload.github.com/LinwoodDev/style/tar.gz/de5749c966ee2761072116cc587ed26f570fb003#path:/packages/starlight':
-    resolution: {gitHosted: true, integrity: sha512-XskxTS276CsYejI0epDHKon1BwY/DXoL6xy+UZq7I5KBZGyIHA5+0WiL7bMGdIgv3r9a29ExhUnoo82/NRAAGQ==, path: /packages/starlight, tarball: https://codeload.github.com/LinwoodDev/style/tar.gz/de5749c966ee2761072116cc587ed26f570fb003}
+  '@linwooddev/starlight-style@https://codeload.github.com/LinwoodDev/style/tar.gz/5e460676fc57884a71ef1c8f85b9be1cd28af43e#path:/packages/starlight':
+    resolution: {gitHosted: true, integrity: sha512-S5QBWifUHx1MxApskb51r94uBIPlRTB+prmLar1FX1DQ9xpUgsbR7/MEWuH5f4XvbnWHCqWUQHul3yD4ZMoGZA==, path: /packages/starlight, tarball: https://codeload.github.com/LinwoodDev/style/tar.gz/5e460676fc57884a71ef1c8f85b9be1cd28af43e}
     version: 0.0.1
     peerDependencies:
-      '@astrojs/starlight': ^0.41.10 || ^0.42.0
+      '@astrojs/starlight': ^0.41.10 || ^0.42.0 || ^0.43.0
       '@fontsource-variable/inter': ^5.3.0
-      '@linwooddev/style': ^0.4.3
+      '@linwooddev/style': ^0.5.0
       astro: ^7.2.9
 
-  '@linwooddev/style@https://codeload.github.com/LinwoodDev/style/tar.gz/de5749c966ee2761072116cc587ed26f570fb003#path:/packages/web':
-    resolution: {gitHosted: true, integrity: sha512-XskxTS276CsYejI0epDHKon1BwY/DXoL6xy+UZq7I5KBZGyIHA5+0WiL7bMGdIgv3r9a29ExhUnoo82/NRAAGQ==, path: /packages/web, tarball: https://codeload.github.com/LinwoodDev/style/tar.gz/de5749c966ee2761072116cc587ed26f570fb003}
-    version: 0.4.3
+  '@linwooddev/style@https://codeload.github.com/LinwoodDev/style/tar.gz/5e460676fc57884a71ef1c8f85b9be1cd28af43e#path:/packages/web':
+    resolution: {gitHosted: true, integrity: sha512-S5QBWifUHx1MxApskb51r94uBIPlRTB+prmLar1FX1DQ9xpUgsbR7/MEWuH5f4XvbnWHCqWUQHul3yD4ZMoGZA==, path: /packages/web, tarball: https://codeload.github.com/LinwoodDev/style/tar.gz/5e460676fc57884a71ef1c8f85b9be1cd28af43e}
+    version: 0.5.0
 
   '@napi-rs/wasm-runtime@1.2.7':
     resolution: {integrity: sha512-zJccwplOAbgfZju95IUHazLnx9RAPtPN2YGJXI6UbrgeaR9QfPjGrQL6ERkSAtnVCA4Q+83ApGyaX5zdpCaKkQ==}
@@ -3207,17 +3207,17 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@linwooddev/starlight-style@https://codeload.github.com/LinwoodDev/style/tar.gz/de5749c966ee2761072116cc587ed26f570fb003#path:/packages/starlight(@astrojs/starlight@0.43.2(astro@7.4.14(@types/node@26.6.11)(sass@1.109.0)(yaml@2.9.1))(typescript@6.0.3))(@fontsource-variable/inter@5.3.1)(@linwooddev/style@https://codeload.github.com/LinwoodDev/style/tar.gz/de5749c966ee2761072116cc587ed26f570fb003#path:/packages/web)(astro@7.4.14(@types/node@26.6.11)(sass@1.109.0)(yaml@2.9.1))':
+  '@linwooddev/starlight-style@https://codeload.github.com/LinwoodDev/style/tar.gz/5e460676fc57884a71ef1c8f85b9be1cd28af43e#path:/packages/starlight(@astrojs/starlight@0.43.2(astro@7.4.14(@types/node@26.6.11)(sass@1.109.0)(yaml@2.9.1))(typescript@6.0.3))(@fontsource-variable/inter@5.3.1)(@linwooddev/style@https://codeload.github.com/LinwoodDev/style/tar.gz/5e460676fc57884a71ef1c8f85b9be1cd28af43e#path:/packages/web)(astro@7.4.14(@types/node@26.6.11)(sass@1.109.0)(yaml@2.9.1))':
     dependencies:
       '@astrojs/markdown-satteri': 0.4.10
       '@astrojs/starlight': 0.43.2(astro@7.4.14(@types/node@26.6.11)(sass@1.109.0)(yaml@2.9.1))(typescript@6.0.3)
       '@fontsource-variable/inter': 5.3.1
-      '@linwooddev/style': https://codeload.github.com/LinwoodDev/style/tar.gz/de5749c966ee2761072116cc587ed26f570fb003#path:/packages/web
+      '@linwooddev/style': https://codeload.github.com/LinwoodDev/style/tar.gz/5e460676fc57884a71ef1c8f85b9be1cd28af43e#path:/packages/web
       astro: 7.4.14(@types/node@26.6.11)(sass@1.109.0)(yaml@2.9.1)
       katex: 0.19.1
       ultrahtml: 1.7.0
 
-  '@linwooddev/style@https://codeload.github.com/LinwoodDev/style/tar.gz/de5749c966ee2761072116cc587ed26f570fb003#path:/packages/web': {}
+  '@linwooddev/style@https://codeload.github.com/LinwoodDev/style/tar.gz/5e460676fc57884a71ef1c8f85b9be1cd28af43e#path:/packages/web': {}
 
   '@napi-rs/wasm-runtime@1.2.7(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)':
     dependencies:
