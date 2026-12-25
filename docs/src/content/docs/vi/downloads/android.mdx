@@ -77,7 +77,7 @@ Bản dựng hằng đêm cũng có trên các cửa hàng ứng dụng. Lưu ý
 
 Đọc thêm về bản dựng hằng đêm của Butterfly [tại đây](/community/nightly).
 
-:::tip[Nên dùng APK nào?]
+:::tip[What Nên dùng APK nào?]
 
 Bản **dùng chung (Universal)** thường hoạt động trên mọi thiết bị. Nếu muốn APK nhỏ hơn, hãy chọn bản phù hợp với kiến trúc thiết bị của bạn.
 Các APK **đóng gói kiểu cũ (Legacy)** dùng cờ `useLegacyPackaging` khi biên dịch để nén thư viện gốc, giúp giảm kích thước APK. Tuy nhiên, cách này có thể ảnh hưởng đến tốc độ tải. Đọc thêm trong [tài liệu Android](https://developer.android.com/reference/tools/gradle-api/7.1/com/android/build/api/dsl/JniLibsPackagingOptions#uselegacypackaging).
@@ -113,7 +113,7 @@ apksigner verify --print-certs linwood-butterfly-android.apk
 
 Kiểm tra xem quá trình xác minh có thành công và `Signer #1 certificate SHA-256 digest` có khớp với dấu vân tay ở trên hay không, bỏ qua chữ hoa, chữ thường và dấu hai chấm.
 
-:::note[Chứng chỉ ký của các cửa hàng ứng dụng]
+:::note[Store chứng chỉ ký]
 
 Các dấu vân tay này áp dụng cho APK trên GitHub. F-Droid ký [các bản dựng F-Droid](https://f-droid.org/en/packages/dev.linwood.butterfly/) bằng chứng chỉ khác. Các bản dựng trên Google Play cũng có thể dùng chứng chỉ ký khác.
 
