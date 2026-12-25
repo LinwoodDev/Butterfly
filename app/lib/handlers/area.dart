@@ -4,7 +4,7 @@ class AreaHandler extends Handler<AreaTool> {
   final _selectionManager = RectSelectionForegroundManager(
     enableRotation: false,
   );
-  Offset? _start, _end;
+  Offset? _pointerDown, _start, _end;
   bool _centered = false;
   Area? _currentArea;
 
@@ -58,11 +58,11 @@ class AreaHandler extends Handler<AreaTool> {
     final area = _currentArea;
     final transform = _selectionManager.getTransform();
     final rect = _selectionManager.selection;
-    if (area == null || transform == null) return;
+    if (area == null || !_selectionManager.isTransforming) return;
     _currentArea = area.copyWith(
-      position: (rect.topLeft + transform.position).toPoint(),
-      width: rect.width * transform.scaleX,
-      height: rect.height * transform.scaleY,
+      position: (rect.topLeft + (transform?.position ?? Offset.zero)).toPoint(),
+      width: rect.width * (transform?.scaleX ?? 1),
+      height: rect.height * (transform?.scaleY ?? 1),
     );
   }
 
@@ -102,8 +102,17 @@ class AreaHandler extends Handler<AreaTool> {
 
   @override
   void resetInput(DocumentBloc bloc) {
+    _pointerDown = null;
+    _drawingOnLongPress = false;
     currentRect = null;
     _setCurrentArea(null);
+  }
+
+  @override
+  void onPointerDown(PointerDownEvent event, EventContext context) {
+    // The scale recognizer may already be outside the area or its handle
+    // by the time the drag is recognized.
+    _pointerDown = event.localPosition;
   }
 
   @override
@@ -122,12 +131,15 @@ class AreaHandler extends Handler<AreaTool> {
 
   @override
   void onScaleStartAbort(ScaleStartDetails details, EventContext context) {
+    _pointerDown = null;
     currentRect = null;
     context.refreshForegrounds();
   }
 
   @override
   bool onScaleStart(ScaleStartDetails details, EventContext context) {
+    final down = _pointerDown ?? details.localFocalPoint;
+    _pointerDown = null;
     final toolState = context.getToolState();
     final inputState = context.getInputState();
     if (inputState.buttons == kSecondaryMouseButton &&
@@ -135,44 +147,47 @@ class AreaHandler extends Handler<AreaTool> {
       return true;
     }
     final transform = context.getCameraTransform();
-    var localPos = details.localFocalPoint;
-    localPos = PointerManipulationHandler.calculatePointerPosition(
-      toolState,
-      localPos,
-      context.viewportSize,
-      transform,
-    );
-    final globalPos = transform.localToGlobal(localPos);
-    if (_selectionManager.isValid) {
-      final startedTransform = _selectionManager.startTransform(
-        globalPos,
-        transform.size,
-        context.getSettings().touchSensitivity,
-      );
-      if (!startedTransform) {
-        _setCurrentArea(null);
+    final hitPosition = transform.localToGlobal(down);
+    final globalPos = _snappedPosition(down, context);
+    final startedTransform =
+        !context.isCtrlPressed &&
+        _selectionManager.startTransform(
+          hitPosition,
+          transform.size,
+          context.getSettings().touchSensitivity,
+          snappedPosition: globalPos,
+        );
+    if (!startedTransform) {
+      final area = context.isCtrlPressed
+          ? null
+          : context.getPage()?.getArea(hitPosition);
+      _setCurrentArea(area);
+      if (area != null) {
+        // Only handles that were visible before the drag can resize an area.
+        _selectionManager.startTransformWithCorner(null, globalPos);
+      } else {
         _startArea(globalPos, context.isAltPressed);
       }
-      context.refreshForegrounds();
-      return true;
     }
-
-    _startArea(globalPos, context.isAltPressed);
+    context.refreshForegrounds();
     return true;
+  }
+
+  Offset _snappedPosition(Offset localPosition, EventContext context) {
+    final transform = context.getCameraTransform();
+    return transform.localToGlobal(
+      PointerManipulationHandler.calculatePointerPosition(
+        context.getToolState(),
+        localPosition,
+        context.viewportSize,
+        transform,
+      ),
+    );
   }
 
   @override
   void onScaleUpdate(ScaleUpdateDetails details, EventContext context) {
-    final transform = context.getCameraTransform();
-    final currentIndex = context.getToolState();
-    var localPos = details.localFocalPoint;
-    localPos = PointerManipulationHandler.calculatePointerPosition(
-      currentIndex,
-      localPos,
-      context.viewportSize,
-      transform,
-    );
-    var globalPos = transform.localToGlobal(localPos);
+    final globalPos = _snappedPosition(details.localFocalPoint, context);
     if (_selectionManager.isTransforming) {
       _selectionManager.updateModifiers(
         proportional: context.isShiftPressed,
@@ -183,6 +198,10 @@ class AreaHandler extends Handler<AreaTool> {
       context.refreshForegrounds();
       return;
     }
+    _updateCreation(globalPos, context);
+  }
+
+  void _updateCreation(Offset globalPos, EventContext context) {
     final start = _start;
     if (start == null) return;
     final hasConstrainedWidth = data.constrainedWidth != 0;
@@ -240,7 +259,6 @@ class AreaHandler extends Handler<AreaTool> {
 
   @override
   Future<void> onScaleEnd(ScaleEndDetails details, EventContext context) async {
-    final rect = currentRect;
     if (_selectionManager.isValid) {
       final transform = _selectionManager.getTransform();
       final moved =
@@ -249,7 +267,7 @@ class AreaHandler extends Handler<AreaTool> {
           transform.position != .zero;
       _updateArea();
       final area = _currentArea;
-      if (area != null) {
+      if (area != null && transform != null) {
         context.getDocumentBloc().add(
           AreaChanged(area.name, area, moved, context.getState()?.pageName),
         );
@@ -259,6 +277,11 @@ class AreaHandler extends Handler<AreaTool> {
       context.refresh();
       return;
     }
+    await _finishCreation(context);
+  }
+
+  Future<void> _finishCreation(EventContext context) async {
+    final rect = currentRect;
     final state = context.getState();
     if (state == null || rect == null) return;
     context.refresh();
@@ -267,8 +290,11 @@ class AreaHandler extends Handler<AreaTool> {
       state.page,
       data.askForName,
     );
-    if (name == null || name.isEmpty) return;
     currentRect = null;
+    if (name == null || name.isEmpty) {
+      context.refreshForegrounds();
+      return;
+    }
     context.getDocumentBloc().add(
       AreasCreated([
         AreaPreset(
@@ -286,17 +312,49 @@ class AreaHandler extends Handler<AreaTool> {
     context.refresh();
   }
 
-  bool _startLongPress = false;
+  bool _allowLongPress = false;
+  bool _drawingOnLongPress = false;
 
   @override
   void onLongPressDown(LongPressDownDetails details, EventContext context) {
-    _startLongPress = details.kind != .mouse;
+    _allowLongPress = details.kind != .mouse;
+  }
+
+  @override
+  void onLongPressMoveUpdate(
+    LongPressMoveUpdateDetails details,
+    EventContext context,
+  ) {
+    if (!_allowLongPress) return;
+    if (!_drawingOnLongPress) {
+      // Allow a little finger movement when opening the context menu.
+      if (details.localOffsetFromOrigin.distance <= kTouchSlop) return;
+      _drawingOnLongPress = true;
+      _setCurrentArea(null);
+      final origin = details.localPosition - details.localOffsetFromOrigin;
+      _startArea(_snappedPosition(origin, context), context.isAltPressed);
+    }
+    _updateCreation(_snappedPosition(details.localPosition, context), context);
+  }
+
+  @override
+  void onPointerCancel(PointerCancelEvent event, EventContext context) {
+    _pointerDown = null;
+    if (!_drawingOnLongPress) return;
+    _drawingOnLongPress = false;
+    currentRect = null;
+    context.refreshForegrounds();
   }
 
   @override
   void onLongPressEnd(LongPressEndDetails details, EventContext context) {
-    if (!_startLongPress) return;
-    _inspectArea(details.localPosition, context);
+    if (!_allowLongPress) return;
+    if (_drawingOnLongPress) {
+      _drawingOnLongPress = false;
+      unawaited(_finishCreation(context));
+    } else {
+      _inspectArea(details.localPosition, context);
+    }
   }
 
   @override

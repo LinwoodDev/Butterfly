@@ -15,7 +15,9 @@ import 'package:butterfly/models/viewport.dart';
 import 'package:butterfly/renderers/cursors/label.dart';
 import 'package:butterfly/renderers/renderer.dart';
 import 'package:butterfly/services/network.dart';
+import 'package:butterfly/src/generated/i18n/app_localizations.dart';
 import 'package:butterfly/views/view.dart';
+import 'package:butterfly/widgets/context_menu.dart';
 import 'package:butterfly/widgets/global_shortcuts.dart';
 import 'package:butterfly_api/butterfly_api.dart';
 import 'package:butterfly_api/butterfly_text.dart' as text;
@@ -188,6 +190,7 @@ void main() {
             BlocProvider<RendererCubit>.value(value: renderer),
           ],
           child: MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
             home: ListenableBuilder(
               listenable: keybinder,
               builder: (context, child) => GlobalShortcuts(
@@ -203,6 +206,153 @@ void main() {
       ),
     );
   }
+
+  group('Area tool', () {
+    const area = Area(
+      name: 'Page 1',
+      position: Point(100, 100),
+      width: 200,
+      height: 200,
+    );
+    const center = Offset(200, 200);
+
+    setUp(() {
+      tools.replace(ToolRuntimeState(handler: AreaHandler(AreaTool())));
+      when(() => loaded.page).thenReturn(const DocumentPage(areas: [area]));
+      when(() => loaded.pageName).thenReturn('page');
+    });
+
+    Future<DocumentEvent> drag(
+      WidgetTester tester,
+      Offset start, {
+      PointerDeviceKind kind = .mouse,
+    }) async {
+      final gesture = await tester.startGesture(start, kind: kind);
+      await gesture.moveBy(const Offset(40, 30));
+      await gesture.moveBy(const Offset(40, 30));
+      await gesture.up();
+      await tester.pump();
+      return verify(() => bloc.add(captureAny())).captured.single
+          as DocumentEvent;
+    }
+
+    for (final kind in [PointerDeviceKind.mouse, PointerDeviceKind.touch]) {
+      testWidgets(
+        'dragging an unselected area moves it with its contents ($kind)',
+        (tester) async {
+          await pumpViewport(tester);
+          expect(
+            await drag(tester, center, kind: kind),
+            AreaChanged(
+              area.name,
+              area.copyWith(position: const Point(180, 160)),
+              true,
+              'page',
+            ),
+          );
+        },
+      );
+    }
+
+    testWidgets('dragging back to the start leaves the area unchanged', (
+      tester,
+    ) async {
+      await pumpViewport(tester);
+      final gesture = await tester.startGesture(center, kind: .mouse);
+      await gesture.moveBy(const Offset(80, 60));
+      await gesture.moveTo(center);
+      await gesture.up();
+      await tester.pump();
+      verifyNever(() => bloc.add(any()));
+      final handler = tools.state.handler as AreaHandler;
+      expect(
+        handler.getSelectionRect(),
+        const Rect.fromLTWH(100, 100, 200, 200),
+      );
+    });
+
+    testWidgets('dragging a selected corner still resizes the area', (
+      tester,
+    ) async {
+      await pumpViewport(tester);
+      await tester.tapAt(center);
+      await tester.pump();
+      expect(
+        await drag(tester, const Offset(300, 300)),
+        AreaChanged(
+          area.name,
+          area.copyWith(width: 280, height: 260),
+          false,
+          'page',
+        ),
+      );
+    });
+
+    testWidgets('dragging from empty space creates an area', (tester) async {
+      await pumpViewport(tester);
+      expect(await drag(tester, const Offset(400, 400)), isA<AreasCreated>());
+    });
+
+    testWidgets('long-press and drag draws inside a selected area', (
+      tester,
+    ) async {
+      await pumpViewport(tester);
+      await tester.tapAt(center);
+      await tester.pump();
+      final gesture = await tester.startGesture(center);
+      await tester.pump(kLongPressTimeout);
+      await gesture.moveBy(const Offset(80, 60));
+      await tester.pump();
+      final handler = tools.state.handler as AreaHandler;
+      expect(handler.currentRect, const Rect.fromLTWH(200, 200, 80, 60));
+      await gesture.up();
+      await tester.pump();
+      final created =
+          verify(() => bloc.add(captureAny())).captured.single as AreasCreated;
+      final nested = created.areas.single.area!;
+      expect(nested.position, const Point<double>(200, 200));
+      expect(nested.width, 80);
+      expect(nested.height, 60);
+      expect(handler.currentRect, isNull);
+    });
+
+    testWidgets('cancelling a long-press drag clears the preview', (
+      tester,
+    ) async {
+      await pumpViewport(tester);
+      final gesture = await tester.startGesture(center);
+      await tester.pump(kLongPressTimeout);
+      await gesture.moveBy(const Offset(80, 60));
+      await gesture.cancel();
+      await tester.pump();
+      expect((tools.state.handler as AreaHandler).currentRect, isNull);
+      verifyNever(() => bloc.add(any()));
+    });
+
+    testWidgets('a long press with slight movement opens the area menu', (
+      tester,
+    ) async {
+      when(() => bloc.editorController).thenReturn(controller);
+      when(() => renderer.renderers).thenReturn([]);
+      when(() => loaded.currentAreaName).thenReturn('');
+      await pumpViewport(tester);
+      final gesture = await tester.startGesture(center);
+      await tester.pump(kLongPressTimeout);
+      await gesture.moveBy(const Offset(3, 2));
+      await gesture.up();
+      await tester.pumpAndSettle();
+      expect(find.byType(ContextMenu), findsOneWidget);
+      verifyNever(() => bloc.add(any()));
+    });
+
+    testWidgets('Ctrl-drag creates a nested area', (tester) async {
+      await pumpViewport(tester);
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+      final event = await drag(tester, center);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+      expect(event, isA<AreasCreated>());
+    });
+  });
 
   void usePen() {
     tools.replace(ToolRuntimeState(handler: PenHandler(PenTool())));

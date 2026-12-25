@@ -6,6 +6,7 @@
 * Fix embeds ignoring messages from cross-origin parents in Firefox
 * Restore embed messaging for sandboxed panels such as Joplin
 * Fix the stamp tool placing the previous stamp after selecting a new one
+* Drag inside an area to move it and its contents. To draw a nested area, hold Ctrl while dragging or long-press and drag on a touchscreen.
 * Fix moved elements staying in place or disappearing when “Bring moved elements to front” is enabled ([#1424](https://github.com/LinwoodDev/Butterfly/issues/1424))
 * Fix the zoom panel appearing when panning with the hand tool and smooth navigation enabled ([#1426](https://github.com/LinwoodDev/Butterfly/issues/1426))
 * Prevent saving to an unintended folder when opening a link to a missing note

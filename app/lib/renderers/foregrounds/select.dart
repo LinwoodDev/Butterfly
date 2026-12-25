@@ -214,16 +214,19 @@ class RectSelectionForegroundManager {
         getCornerHit(position, scale, sensitivity) != null;
   }
 
-  bool startTransform(Offset position, double scale, double sensitivity) {
+  bool startTransform(
+    Offset position,
+    double scale,
+    double sensitivity, {
+    Offset? snappedPosition,
+  }) {
     if (!isValid) return false;
     final hit = getCornerHit(position, scale, sensitivity);
     if (!getHitRect(scale, sensitivity).contains(_toLocal(position)) &&
         hit == null) {
       return false;
     }
-    _startPosition = _toLocal(position);
-    _currentPosition = _startPosition;
-    _corner = hit;
+    startTransformWithCorner(hit, snappedPosition ?? position);
     return true;
   }
 

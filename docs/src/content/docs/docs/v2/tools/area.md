@@ -8,11 +8,15 @@ For an overview of how areas work, see [Areas](../../areas).
 
 ## Actions
 
-|        Mouse        |    Touch     |      Action       |
-|:-------------------:|:------------:|:-----------------:|
-| Left click and drag | Tap and drag | Create a new area |
-|    Middle click     | Two fingers  |    Move canvas    |
-|     Right click     |   Long tap   |     Edit area     |
+| Mouse | Touch | Action |
+|:------|:------|:-------|
+| Drag from empty space | Drag from empty space | Create a new area |
+| Drag inside an area | Drag inside an area | Move the area and its contents |
+| Click an area | Tap an area | Show resize handles |
+| Drag a handle | Drag a handle | Resize the area |
+| Middle click and drag | Two fingers | Move the canvas |
+| **Ctrl** + drag | Long-press and drag | Create an area inside another area |
+| Right click | Long-press and release | Edit the area |
 
 ## Configuration {#configuration}
 

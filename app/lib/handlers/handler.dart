@@ -280,6 +280,11 @@ abstract class Handler<T> {
 
   void onSecondaryTapDown(TapDownDetails details, EventContext context) {}
 
+  void onLongPressMoveUpdate(
+    LongPressMoveUpdateDetails details,
+    EventContext context,
+  ) {}
+
   void onLongPressEnd(LongPressEndDetails details, EventContext context) {}
 
   bool onScaleStart(ScaleStartDetails details, EventContext context) => true;

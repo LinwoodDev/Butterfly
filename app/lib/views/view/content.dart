@@ -122,6 +122,10 @@ class _LoadedViewport extends StatelessWidget {
           recognizer.onLongPressStart = (details) => input.handleGesture(() {
             getHandler().onLongPressStart(details, getEventContext());
           });
+          recognizer.onLongPressMoveUpdate = (details) =>
+              input.handleGesture(() {
+                getHandler().onLongPressMoveUpdate(details, getEventContext());
+              });
           recognizer.onLongPressEnd = (details) => input.handleGesture(() {
             getHandler().onLongPressEnd(details, getEventContext());
           });
