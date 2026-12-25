@@ -7,7 +7,7 @@ lapisan lainnya.
 
 Lapisan digambar dari bawah ke atas, sehingga lapisan teratas tampil di atas semua lapisan lain.
 
-:::note
+:::note\[Note]
 
 Perlu diingat bahwa [koleksi](../tools/collection) berbeda dari lapisan. Koleksi adalah cara
 sederhana untuk mengelompokkan elemen tanpa memengaruhi urutan tampilannya.
