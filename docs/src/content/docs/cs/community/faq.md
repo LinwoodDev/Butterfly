@@ -41,7 +41,7 @@ Pokud to nepomůže, nahlaste problém na Matrixu (doporučeno), Discordu nebo G
 
 ### Butterfly se na pozadí restartuje
 
-Vypněte optimalizaci baterie pro Butterfly.
+Vypněte optimalizaci baterie pro Butterfly.  
 Optimalizace baterie omezuje běh aplikací na pozadí, aby šetřila energii.
 
 Samsung a další výrobci často výrazně omezují spotřebu aplikací, které padají nebo přehřívají zařízení.
