@@ -1,5 +1,67 @@
 part of 'texture.dart';
 
+// Start at the group containing the viewport edge. Use local distances so
+// small increments still advance when the document position is very large.
+Iterable<double> _lines(
+  double offset,
+  double length,
+  double scale,
+  double step,
+  int count,
+  double gap,
+) sync* {
+  if (step * scale < 1 || count <= 0) return;
+  final period = step * count + gap;
+  if (period <= 0) return;
+  for (var start = -(offset % period); start < length; start += period) {
+    for (var i = 0; i < count; i++) {
+      final position = start + i * step;
+      if (position >= length) return;
+      if (position >= 0) yield position;
+    }
+  }
+}
+
+void _drawLines(
+  PatternTexture texture,
+  double scale,
+  Offset offset,
+  Size size,
+  Offset translation,
+  void Function(Offset, Offset, double, SRGBColor) draw,
+) {
+  for (final x in _lines(
+    offset.dx,
+    size.width,
+    scale,
+    texture.boxWidth,
+    texture.boxXCount,
+    texture.boxXSpace,
+  )) {
+    draw(
+      translation.translate(x, 0),
+      translation.translate(x, size.height),
+      texture.boxXStroke,
+      texture.boxXColor,
+    );
+  }
+  for (final y in _lines(
+    offset.dy,
+    size.height,
+    scale,
+    texture.boxHeight,
+    texture.boxYCount,
+    texture.boxYSpace,
+  )) {
+    draw(
+      translation.translate(0, y),
+      translation.translate(size.width, y),
+      texture.boxYStroke,
+      texture.boxYColor,
+    );
+  }
+}
+
 void drawPatternTextureOnCanvas(
   PatternTexture texture,
   Canvas canvas,
@@ -7,146 +69,54 @@ void drawPatternTextureOnCanvas(
   Offset offset,
   Size size, [
   Offset translation = .zero,
-  bool extraLines = false,
 ]) {
-  canvas.drawRect(
-    Rect.fromLTWH(translation.dx, translation.dy, size.width, size.height),
-    Paint()
-      ..color = texture.boxColor.toColor()
-      ..style = PaintingStyle.fill,
-  );
-  // The canvas is already scaled. Skip lines less than a screen pixel apart.
-  if (texture.boxWidth * scale >= 1 && texture.boxXCount > 0) {
-    final part = texture.boxWidth * texture.boxXCount + texture.boxXSpace;
-    int xCount = (offset.dx / part).floor();
-    if (extraLines) xCount--;
-    double x = xCount * part - offset.dx;
-    final xLimit = size.width + (extraLines ? part : 0);
-
-    int count = 0;
-    while (x < xLimit) {
-      canvas.drawLine(
-        Offset(x + translation.dx, 0 + translation.dy),
-        Offset(x + translation.dx, size.height + translation.dy),
-        Paint()
-          ..strokeWidth = texture.boxXStroke
-          ..color = texture.boxXColor.toColor(),
-      );
-      count++;
-      if (count >= texture.boxXCount) {
-        count = 0;
-        x += texture.boxXSpace;
-      }
-      x += texture.boxWidth;
-    }
-  }
-  if (texture.boxHeight * scale >= 1 && texture.boxYCount > 0) {
-    final part = texture.boxHeight * texture.boxYCount + texture.boxYSpace;
-    int yCount = (offset.dy / part).floor();
-    if (extraLines) yCount--;
-    double y = yCount * part + -offset.dy;
-    final yLimit = size.height + (extraLines ? part : 0);
-    int count = 0;
-    while (y < yLimit) {
-      canvas.drawLine(
-        Offset(0 + translation.dx, y + translation.dy),
-        Offset(size.width + translation.dx, y + translation.dy),
-        Paint()
-          ..strokeWidth = texture.boxYStroke
-          ..color = texture.boxYColor.toColor(),
-      );
-      count++;
-      if (count >= texture.boxYCount) {
-        count = 0;
-        y += texture.boxYSpace;
-      }
-      y += texture.boxHeight;
-    }
-  }
+  final paint = Paint()..color = texture.boxColor.toColor();
+  canvas.drawRect(translation & size, paint);
+  _drawLines(texture, scale, offset, size, translation, (a, b, stroke, color) {
+    canvas.drawLine(
+      a,
+      b,
+      paint
+        ..strokeWidth = stroke
+        ..color = color.toColor(),
+    );
+  });
 }
 
 void drawPatternTextureOnSvg(
   PatternTexture texture,
   XmlDocument xml,
+  double scale,
   Offset offset,
   Size size, [
   Offset translation = .zero,
-  bool extraLines = false,
 ]) {
-  final id = createUniqueId();
-  var g = xml
+  final group = xml
       .getOrCreateElement('svg')
-      .createElement('g', id: 'pattern-texture-$id');
-
-  g.createElement(
+      .createElement('g', id: 'pattern-texture-${createUniqueId()}');
+  group.createElement(
     'rect',
     attributes: {
-      'x': '${translation.dx}px',
-      'y': '${translation.dy}px',
-      'width': '${size.width}px',
-      'height': '${size.height}px',
+      'x': '${translation.dx}',
+      'y': '${translation.dy}',
+      'width': '${size.width}',
+      'height': '${size.height}',
       'fill': texture.boxColor.toHexString(alpha: false),
       'fill-opacity': '${texture.boxColor.a / 255}',
     },
   );
-  if (texture.boxWidth > 0 && texture.boxXCount > 0) {
-    final part = texture.boxWidth * texture.boxXCount + texture.boxXSpace;
-    final xLimit = size.width + (extraLines ? part : 0);
-    int xCount = (offset.dx / part).floor();
-    if (extraLines) xCount--;
-    double x = xCount * part - offset.dx;
-
-    int count = 0;
-    while (x < xLimit) {
-      final currentX = translation.dx + x;
-      g.createElement(
-        'line',
-        attributes: {
-          'x1': '${currentX}px',
-          'y1': '${translation.dy}px',
-          'x2': '${currentX}px',
-          'y2': '${translation.dy + size.height}px',
-          'stroke': texture.boxXColor.toHexString(alpha: false),
-          'stroke-opacity': '${texture.boxXColor.a / 255}',
-          'stroke-width': '${texture.boxXStroke}',
-        },
-      );
-      count++;
-      if (count >= texture.boxXCount) {
-        count = 0;
-        x += texture.boxXSpace;
-      }
-      x += texture.boxWidth;
-    }
-  }
-  if (texture.boxHeight > 0 && texture.boxYCount > 0) {
-    final part = texture.boxHeight * texture.boxYCount + texture.boxYSpace;
-    final yLimit = size.height + (extraLines ? part : 0);
-    int yCount = (offset.dy / part).floor();
-    if (extraLines) yCount--;
-    double y = yCount * part - offset.dy;
-
-    int count = 0;
-    while (y < yLimit) {
-      final currentY = translation.dy + y;
-      g.createElement(
-        'line',
-        attributes: {
-          'x1': '${translation.dx}px',
-          'y1': '${currentY}px',
-          'x2': '${translation.dx + size.width}px',
-          'y2': '${currentY}px',
-          'stroke': texture.boxYColor.toHexString(alpha: false),
-          'stroke-opacity': '${texture.boxYColor.a / 255}',
-          'stroke-width': '${texture.boxYStroke}',
-        },
-      );
-      count++;
-      if (count >= texture.boxYCount) {
-        count = 0;
-        y += texture.boxYSpace;
-      }
-      y += texture.boxHeight;
-    }
-  }
+  _drawLines(texture, scale, offset, size, translation, (a, b, stroke, color) {
+    group.createElement(
+      'line',
+      attributes: {
+        'x1': '${a.dx}',
+        'y1': '${a.dy}',
+        'x2': '${b.dx}',
+        'y2': '${b.dy}',
+        'stroke': color.toHexString(alpha: false),
+        'stroke-opacity': '${color.a / 255}',
+        'stroke-width': '$stroke',
+      },
+    );
+  });
 }

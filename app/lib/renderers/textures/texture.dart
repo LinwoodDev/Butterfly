@@ -14,7 +14,6 @@ void drawSurfaceTextureOnCanvas(
   Offset offset,
   Size size, [
   Offset translation = .zero,
-  bool extraLines = false,
 ]) => switch (texture) {
   PatternTexture e => drawPatternTextureOnCanvas(
     e,
@@ -23,24 +22,23 @@ void drawSurfaceTextureOnCanvas(
     offset,
     size,
     translation,
-    extraLines,
   ),
 };
 
 void drawSurfaceTextureOnSvg(
   SurfaceTexture texture,
   XmlDocument xml,
+  double scale,
   Offset offset,
   Size size, [
   Offset translation = .zero,
-  bool extraLines = false,
 ]) => switch (texture) {
   PatternTexture e => drawPatternTextureOnSvg(
     e,
     xml,
+    scale,
     offset,
     size,
     translation,
-    extraLines,
   ),
 };

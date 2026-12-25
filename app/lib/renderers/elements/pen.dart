@@ -279,8 +279,9 @@ class PenRenderer extends CombinableRenderer<PenElement> {
     XmlDocument xml,
     NoteData document,
     DocumentPage page,
-    Rect viewportRect,
-  ) {
+    Rect viewportRect, {
+    double zoom = 1,
+  }) {
     final points = element.points;
     final property = element.property;
     if (points.isEmpty) return;

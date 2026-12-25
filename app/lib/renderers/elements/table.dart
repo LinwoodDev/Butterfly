@@ -284,8 +284,9 @@ class TableRenderer extends Renderer<TableElement> {
     XmlDocument xml,
     NoteData document,
     DocumentPage page,
-    Rect viewportRect,
-  ) {
+    Rect viewportRect, {
+    double zoom = 1,
+  }) {
     if (!rect.overlaps(viewportRect)) return;
     final svg = xml.getElement('svg');
     if (svg == null) return;

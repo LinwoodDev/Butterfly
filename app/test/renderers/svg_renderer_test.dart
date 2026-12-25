@@ -14,6 +14,94 @@ import 'package:xml/xml.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  NoteData documentWithSvg() => NoteData(Archive()).setAsset(
+    'test.svg',
+    utf8.encode(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1">'
+      '<rect width="1" height="1" fill="red"/></svg>',
+    ),
+  );
+
+  test('SVG grids keep their phase and skip subpixel lines', () {
+    final paper = TextureBackgroundRenderer(
+      TextureBackground(
+        texture: const SurfaceTexture.pattern(
+          boxWidth: 40,
+          boxHeight: 40,
+          boxYCount: 5,
+          boxYSpace: 80,
+        ),
+      ),
+    );
+    final svg = XmlDocument.parse('<svg/>');
+    paper.buildSvg(
+      svg,
+      NoteData(Archive()),
+      const DocumentPage(),
+      const ui.Rect.fromLTWH(-30, 60, 80, 240),
+    );
+    final lines = svg.findAllElements('line');
+    expect(lines.map((line) => line.getAttribute('y1')), [
+      '60.0',
+      '60.0',
+      '80.0',
+      '120.0',
+      '160.0',
+      '280.0',
+    ]);
+    final distant = XmlDocument.parse('<svg/>');
+    paper.buildSvg(
+      distant,
+      NoteData(Archive()),
+      const DocumentPage(),
+      const ui.Rect.fromLTWH(0, 0, 800, 600),
+      zoom: kMinInfiniteZoom,
+    );
+    expect(distant.findAllElements('line'), isEmpty);
+    expect(distant.findAllElements('rect'), hasLength(1));
+  });
+
+  test('a repeated background stays visible at minimum zoom', () async {
+    final document = documentWithSvg();
+    final camera = TransformCubit(1);
+    final assets = AssetService();
+    addTearDown(camera.close);
+    addTearDown(assets.dispose);
+    const transform = CameraTransform(1, ui.Offset.zero, kMinInfiniteZoom);
+    for (final renderer in <Renderer>[
+      ImageBackgroundRenderer(
+        ImageBackground(source: 'test.svg', width: 1, height: 1),
+      ),
+      SvgBackgroundRenderer(
+        SvgBackground(source: 'test.svg', width: 1, height: 1),
+      ),
+    ]) {
+      addTearDown(renderer.dispose);
+      await renderer.setup(camera, document, assets, const DocumentPage());
+      final recorder = ui.PictureRecorder();
+      final canvas = ui.Canvas(recorder);
+      transform.applyRotationAndScale(canvas);
+      renderer.build(
+        canvas,
+        const ui.Size(4, 4),
+        document,
+        const DocumentPage(),
+        const DocumentInfo(),
+        transform,
+      );
+      final picture = recorder.endRecording();
+      addTearDown(picture.dispose);
+      final image = await picture.toImage(4, 4);
+      addTearDown(image.dispose);
+      final pixels = await image.toByteData();
+      expect(
+        pixels!.getUint32(0),
+        0xff0000ff,
+        reason: renderer.runtimeType.toString(),
+      );
+    }
+  });
+
   for (final background in [false, true]) {
     test(
       'SVG ${background ? 'background' : 'element'} releases late pictures',
@@ -27,13 +115,7 @@ void main() {
                 SvgBackground(source: 'test.svg', width: 1, height: 1),
               )
             : SvgRenderer(SvgElement(source: 'test.svg', width: 1, height: 1));
-        final document = NoteData(Archive()).setAsset(
-          'test.svg',
-          utf8.encode(
-            '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1">'
-            '<rect width="1" height="1"/></svg>',
-          ),
-        );
+        final document = documentWithSvg();
         final transform = TransformCubit(1);
         final assets = AssetService();
         addTearDown(transform.close);

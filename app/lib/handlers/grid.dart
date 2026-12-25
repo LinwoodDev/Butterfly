@@ -40,6 +40,9 @@ class GridRenderer extends Renderer<GridTool> {
   GridRenderer(super.element);
 
   @override
+  Offset paintOrigin(CameraTransform transform) => transform.position;
+
+  @override
   void build(
     Canvas canvas,
     Size size,
@@ -51,22 +54,25 @@ class GridRenderer extends Renderer<GridTool> {
     bool foreground = false,
   ]) {
     final grid = _gridGeometry(element, transform);
-    final bounds = transform.localToGlobalRect(Offset.zero & size);
+    // At high zoom a grid step can be smaller than the precision of the
+    // document position. Accumulate distances relative to the camera.
+    final bounds = transform
+        .withPosition(Offset.zero)
+        .localToGlobalRect(Offset.zero & size);
+    final origin = grid.origin - transform.position;
     final paint = Paint()
       ..strokeWidth = element.stroke / transform.size
       ..color = element.color.toColor();
     final dx = grid.spacing.dx;
     if (dx * transform.size >= 1) {
-      final first =
-          ((bounds.left - grid.origin.dx) / dx).floor() * dx + grid.origin.dx;
+      final first = bounds.left - (bounds.left - origin.dx) % dx;
       for (var x = first; x <= bounds.right; x += dx) {
         canvas.drawLine(Offset(x, bounds.top), Offset(x, bounds.bottom), paint);
       }
     }
     final dy = grid.spacing.dy;
     if (dy * transform.size >= 1) {
-      final first =
-          ((bounds.top - grid.origin.dy) / dy).floor() * dy + grid.origin.dy;
+      final first = bounds.top - (bounds.top - origin.dy) % dy;
       for (var y = first; y <= bounds.bottom; y += dy) {
         canvas.drawLine(Offset(bounds.left, y), Offset(bounds.right, y), paint);
       }

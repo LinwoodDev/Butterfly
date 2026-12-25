@@ -30,7 +30,6 @@ class TextureBackgroundRenderer extends Renderer<TextureBackground> {
       viewport.topLeft,
       viewport.size,
       viewport.topLeft - transform.position,
-      true,
     );
   }
 
@@ -39,13 +38,14 @@ class TextureBackgroundRenderer extends Renderer<TextureBackground> {
     XmlDocument xml,
     NoteData document,
     DocumentPage page,
-    Rect viewportRect,
-  ) => drawSurfaceTextureOnSvg(
+    Rect viewportRect, {
+    double zoom = 1,
+  }) => drawSurfaceTextureOnSvg(
     texture,
     xml,
+    zoom,
     viewportRect.topLeft,
     viewportRect.size,
     viewportRect.topLeft,
-    true,
   );
 }

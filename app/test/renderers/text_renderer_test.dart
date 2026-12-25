@@ -51,6 +51,15 @@ void main() {
     addTearDown(() => ui.Image.onCreate = previous);
   }
 
+  test('zooming out preserves the document size of a formula', () async {
+    const far = CameraTransform(1, ui.Offset.zero, kMinInfiniteZoom);
+    await renderer.onVisible(controller, state, far, size);
+    final bounds = renderer.rect;
+    renderer.onHidden(controller, state, far, size);
+    await renderer.onVisible(controller, state, transform, size);
+    expect(bounds, renderer.rect);
+  });
+
   for (final dispose in [false, true]) {
     test(
       'late LaTeX raster is released on ${dispose ? 'dispose' : 'hide'}',

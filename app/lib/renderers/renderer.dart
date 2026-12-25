@@ -44,6 +44,7 @@ import 'textures/texture.dart';
 part 'renderer.freezed.dart';
 
 part 'backgrounds/texture.dart';
+part 'backgrounds/tiles.dart';
 part 'backgrounds/svg.dart';
 part 'backgrounds/image.dart';
 part 'elements/image.dart';
@@ -710,6 +711,18 @@ abstract class Renderer<T> {
 
   bool isVisible(Rect rect) => expandedRect?.overlaps(rect) ?? true;
 
+  // Map the viewport back into the element's unrotated drawing coordinates.
+  Rect localViewport(Rect viewport) {
+    if (rotation == 0 && shear == 0) return viewport;
+    final center = rect?.center ?? Offset.zero;
+    final matrix = Matrix4.rotationZ(rotation * pi / 180)
+      ..multiply(Matrix4.identity()..setEntry(0, 1, shear));
+    return MatrixUtils.inverseTransformRect(
+      matrix,
+      viewport.shift(-center),
+    ).shift(center);
+  }
+
   Rect? get expandedRect {
     final current = rect;
     if (current == null) return null;
@@ -800,8 +813,9 @@ abstract class Renderer<T> {
     XmlDocument xml,
     NoteData document,
     DocumentPage page,
-    Rect viewportRect,
-  ) {}
+    Rect viewportRect, {
+    double zoom = 1,
+  }) {}
 
   Renderer<T>? transform({
     Offset? position,

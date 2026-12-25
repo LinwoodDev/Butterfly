@@ -148,9 +148,10 @@ class PolygonRenderer extends Renderer<PolygonElement> {
     XmlDocument xml,
     NoteData document,
     DocumentPage page,
-    Rect viewportRect,
-  ) {
-    if (element.points.isEmpty || !expandedRect.overlaps(viewportRect)) return;
+    Rect viewportRect, {
+    double zoom = 1,
+  }) {
+    if (element.points.isEmpty || !rect.overlaps(viewportRect)) return;
     final svg = xml.getElement('svg');
     if (svg == null) return;
 
