@@ -297,6 +297,41 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  testWidgets('Add tool finds the combined spacer caption and type', (
+    tester,
+  ) async {
+    await openEditor(tester);
+    await tester.scrollUntilVisible(
+      find.byKey(const ObjectKey('add-button')),
+      200,
+      scrollable: find.descendant(
+        of: find.byType(EditToolbar),
+        matching: find.byType(Scrollable),
+      ),
+    );
+    await tester.tap(find.byTooltip('Add'));
+    await pumpUntil(
+      tester,
+      () => find.widgetWithText(BoxTile, 'Import').evaluate().isNotEmpty,
+      'Add dialog presets',
+    );
+    await tester.pumpAndSettle();
+    final search = find.descendant(
+      of: find.byType(AddDialog),
+      matching: find.byType(SearchBar),
+    );
+    for (final query in [
+      'Horizontal',
+      'Horizontal Spacer',
+      'Spacer Horizontal',
+    ]) {
+      await tester.enterText(search, query);
+      await tester.pumpAndSettle();
+      expect(find.widgetWithText(BoxTile, 'Horizontal'), findsWidgets);
+      expect(find.widgetWithText(BoxTile, 'Spacer'), findsWidgets);
+    }
+  });
+
   testWidgets('floating editor flag updates the canvas layout live', (
     tester,
   ) async {
