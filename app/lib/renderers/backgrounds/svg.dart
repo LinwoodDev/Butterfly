@@ -5,6 +5,7 @@ class SvgBackgroundRenderer extends Renderer<SvgBackground> {
     disposeValue: (info) => info.picture.dispose(),
   );
   PictureInfo? get _pictureInfo => _picture.value;
+  ui.Image? _tile;
 
   SvgBackgroundRenderer(super.element);
 
@@ -21,11 +22,33 @@ class SvgBackgroundRenderer extends Renderer<SvgBackground> {
     await _picture.load(
       (_) => vg.loadPicture(SvgStringLoader(normalizeSvgBytes(bytes)), null),
     );
+    _tile?.dispose();
+    _tile = null;
   }
 
   @override
   void dispose() {
+    _tile?.dispose();
+    _tile = null;
     _picture.dispose();
+  }
+
+  // Cache one tile per resolution instead of rasterizing every zoom frame.
+  ui.Image _rasterTile(ui.Picture picture, Size pixels) {
+    int resolution(double length) => 1 << (length.ceil() - 1).bitLength;
+    final width = resolution(pixels.width);
+    final height = resolution(pixels.height);
+    if (_tile?.width != width || _tile?.height != height) {
+      final recorder = ui.PictureRecorder();
+      Canvas(recorder)
+        ..scale(width / element.width, height / element.height)
+        ..drawPicture(picture);
+      final scaled = recorder.endRecording();
+      _tile?.dispose();
+      _tile = scaled.toImageSync(width, height);
+      scaled.dispose();
+    }
+    return _tile!;
   }
 
   @override
@@ -39,22 +62,29 @@ class SvgBackgroundRenderer extends Renderer<SvgBackground> {
     ColorScheme? colorScheme,
     bool foreground = false,
   ]) {
-    if (_pictureInfo == null) return;
-    final sizeX = element.width * element.scaleX;
-    final sizeY = element.height * element.scaleY;
-    if (sizeX <= 0 || sizeY <= 0) return;
+    final picture = _pictureInfo?.picture;
+    if (picture == null) return;
+    final tile = Size(
+      element.width * element.scaleX,
+      element.height * element.scaleY,
+    );
+    if (tile.isEmpty) return;
     final viewport = transform.localToGlobalRect(Offset.zero & size);
-    if (transform.size < kMinZoom && _tooManyTiles(viewport, sizeX, sizeY)) {
+    final pixels = tile * (transform.size * transform.pixelRatio);
+    if (pixels.width < size.width && pixels.height < size.height) {
+      _drawTiles(canvas, _rasterTile(picture, pixels), tile, viewport);
       return;
     }
-    final offsetX = (viewport.left / sizeX).floor() * sizeX;
-    final offsetY = (viewport.top / sizeY).floor() * sizeY;
-    for (var x = offsetX; x < viewport.right; x += sizeX) {
-      for (var y = offsetY; y < viewport.bottom; y += sizeY) {
+    // Keep large tiles vector-sharp. Skip subpixel strips.
+    if (pixels.shortestSide < 1) return;
+    final offsetX = -(viewport.left % tile.width);
+    final offsetY = -(viewport.top % tile.height);
+    for (var x = offsetX; x < viewport.width; x += tile.width) {
+      for (var y = offsetY; y < viewport.height; y += tile.height) {
         canvas.save();
-        canvas.translate(x, y);
+        canvas.translate(viewport.left + x, viewport.top + y);
         canvas.scale(element.scaleX, element.scaleY);
-        canvas.drawPicture(_pictureInfo!.picture);
+        canvas.drawPicture(picture);
         canvas.restore();
       }
     }
@@ -65,8 +95,9 @@ class SvgBackgroundRenderer extends Renderer<SvgBackground> {
     XmlDocument xml,
     NoteData document,
     DocumentPage page,
-    ui.Rect viewportRect,
-  ) {
+    ui.Rect viewportRect, {
+    double zoom = 1,
+  }) {
     final height = element.height;
     final width = element.width;
     final patternHeight = height * element.scaleY;

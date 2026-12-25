@@ -10,6 +10,9 @@ class TextureRenderer extends Renderer<TextureElement> {
   TextureRenderer(super.element, [super.layer]);
 
   @override
+  Offset paintOrigin(CameraTransform transform) => transform.position;
+
+  @override
   void build(
     Canvas canvas,
     Size size,
@@ -19,28 +22,43 @@ class TextureRenderer extends Renderer<TextureElement> {
     CameraTransform transform, [
     ColorScheme? colorScheme,
     bool foreground = false,
-  ]) => drawSurfaceTextureOnCanvas(
-    element.texture,
-    canvas,
-    transform.size,
-    Offset.zero,
-    rect.size,
-    rect.topLeft,
-  );
+  ]) {
+    final bounds = rect;
+    final viewport = localViewport(
+      transform.localToGlobalRect(Offset.zero & size),
+    );
+    final visible = bounds.intersect(viewport);
+    if (visible.isEmpty) return;
+    drawSurfaceTextureOnCanvas(
+      element.texture,
+      canvas,
+      transform.size,
+      visible.topLeft - bounds.topLeft,
+      visible.size,
+      visible.topLeft - transform.position,
+    );
+  }
 
   @override
   void buildSvg(
     XmlDocument xml,
     NoteData document,
     DocumentPage page,
-    Rect viewportRect,
-  ) => drawSurfaceTextureOnSvg(
-    element.texture,
-    xml,
-    Offset.zero,
-    rect.size,
-    rect.topLeft,
-  );
+    Rect viewportRect, {
+    double zoom = 1,
+  }) {
+    final bounds = rect;
+    final visible = bounds.intersect(viewportRect);
+    if (visible.isEmpty) return;
+    drawSurfaceTextureOnSvg(
+      element.texture,
+      xml,
+      zoom,
+      visible.topLeft - bounds.topLeft,
+      visible.size,
+      visible.topLeft,
+    );
+  }
 
   @override
   TextureRenderer _transform({

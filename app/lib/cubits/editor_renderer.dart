@@ -1123,7 +1123,7 @@ class RendererCubit(
       for (final e
           in (cameraViewport ?? rendererCubit.state.cameraViewport)
               .backgrounds) {
-        e.buildSvg(xml, document, page, rect);
+        e.buildSvg(xml, document, page, rect, zoom: transform.size);
       }
     }
     for (var e in cameraViewport?.unbakedElements ?? rendererCubit.renderers) {
@@ -1131,10 +1131,13 @@ class RendererCubit(
         continue;
       }
       final firstChild = svg.children.length;
-      // Visibility is handled against the transformed viewport above. Passing
-      // the largest rect prevents individual renderers from rejecting rotated
-      // elements whose untransformed bounds sit just outside the viewport.
-      e.buildSvg(xml, document, page, Rect.largest);
+      e.buildSvg(
+        xml,
+        document,
+        page,
+        e.localViewport(rect),
+        zoom: transform.size,
+      );
       final center = e.rect?.center;
       if (center != null && (e.rotation != 0 || e.shear != 0)) {
         final elementTransform = StringBuffer(

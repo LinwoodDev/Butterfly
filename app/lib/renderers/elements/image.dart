@@ -113,8 +113,9 @@ class ImageRenderer extends Renderer<ImageElement> {
     XmlDocument xml,
     NoteData document,
     DocumentPage page,
-    Rect viewportRect,
-  ) {
+    Rect viewportRect, {
+    double zoom = 1,
+  }) {
     final bounds = rect;
     if (!bounds.overlaps(viewportRect)) return;
     final signedSize = _signedSize;

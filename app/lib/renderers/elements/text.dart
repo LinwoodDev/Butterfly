@@ -167,10 +167,11 @@ abstract class GenericTextRenderer<T extends LabelElement> extends Renderer<T> {
     final paragraphStyle =
         styleSheet.resolveParagraphProperty(paragraph.property) ??
         const text.DefinedParagraphProperty();
-    final pixelRatio = min(
-      transform.pixelRatio * transform.size,
-      16 / scale.abs(),
-    );
+    // A subpixel raster rounds up to one pixel, inflating the placeholder
+    // when converted back to document units. Keep at least native resolution.
+    final rasterScale = (scale.abs() * transform.pixelRatio * transform.size)
+        .clamp(1.0, 16.0);
+    final pixelRatio = rasterScale / scale.abs();
     return _latexRunner.run(
       (operation) async {
         final images = <int, (ui.Image, double)>{};
@@ -181,10 +182,7 @@ abstract class GenericTextRenderer<T extends LabelElement> extends Renderer<T> {
           }
           try {
             final widget = _buildLatexElement(styleSheet, paragraphStyle, span);
-            final image = await renderWidget(
-              widget,
-              pixelRatio: scale * pixelRatio,
-            );
+            final image = await renderWidget(widget, pixelRatio: rasterScale);
             images[index] = (image, pixelRatio);
           } catch (_) {}
         }
@@ -283,8 +281,9 @@ abstract class GenericTextRenderer<T extends LabelElement> extends Renderer<T> {
     XmlDocument xml,
     NoteData document,
     DocumentPage page,
-    Rect viewportRect,
-  ) {
+    Rect viewportRect, {
+    double zoom = 1,
+  }) {
     final svg = xml.getElement('svg');
     final painter = _tp;
     if (!rect.overlaps(viewportRect) || svg == null || painter?.text == null) {

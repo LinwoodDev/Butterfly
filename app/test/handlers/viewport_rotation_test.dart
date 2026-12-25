@@ -20,6 +20,15 @@ class _Bloc extends Mock implements DocumentBloc {}
 
 class _State extends Mock implements DocumentLoadSuccess {}
 
+class _GridCanvas extends TestRecordingCanvas {
+  int lines = 0;
+
+  @override
+  void drawLine(Offset p1, Offset p2, Paint paint) {
+    if (++lines > 1000) fail('Grid lines exceeded the visible viewport');
+  }
+}
+
 // Exercise the shared creation gesture without unrelated toolbar state.
 class _ShapeHandler extends PastingHandler<ShapeTool> {
   _ShapeHandler() : super(ShapeTool());
@@ -179,6 +188,40 @@ void main() {
       );
     });
   }
+
+  test(
+    'grid and texture work stays bounded by the viewport at extreme zoom',
+    () {
+      int lines(Renderer renderer, CameraTransform camera) {
+        final canvas = _GridCanvas();
+        renderer.build(
+          canvas,
+          const Size(800, 600),
+          NoteData(Archive()),
+          const DocumentPage(),
+          const DocumentInfo(),
+          camera,
+        );
+        return canvas.lines;
+      }
+
+      final grid = GridRenderer(GridTool());
+      expect(
+        lines(
+          grid,
+          const CameraTransform(1, Offset(1e6, 1e6), kMaxInfiniteZoom),
+        ),
+        inInclusiveRange(70, 72),
+      );
+      final texture = TextureRenderer(
+        TextureElement(
+          texture: const SurfaceTexture.pattern(boxWidth: 40, boxHeight: 40),
+          secondPosition: const Point(8e10, 6e10),
+        ),
+      );
+      expect(lines(texture, const CameraTransform(1, Offset.zero, .05)), 700);
+    },
+  );
 
   test('zooming out hides only grid lines spaced less than a pixel apart', () {
     final paper = TextureBackgroundRenderer(
