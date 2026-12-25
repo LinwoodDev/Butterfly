@@ -41,7 +41,7 @@ Se il problema persiste, segnalalo su Matrix (consigliato), Discord o GitHub.
 
 ### Butterfly si riavvia in background
 
-Disattiva l’ottimizzazione della batteria per Butterfly.
+Disattiva l’ottimizzazione della batteria per Butterfly.  
 Per risparmiare energia, queste ottimizzazioni limitano il funzionamento delle app in background.
 
 Samsung e altri produttori limitano molto il consumo delle app che si bloccano spesso o surriscaldano il dispositivo.
