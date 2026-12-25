@@ -1714,6 +1714,7 @@
       }
     }
   },
+  "webManualSaveDescription": "Save local notes manually in the web app. Autosave is off because saving can briefly interrupt editing.",
   "autosaveEnabledDescription": "Saves changes automatically as you work.",
   "autosaveDelayedDescription": "Saves changes automatically after the selected delay.",
   "autosaveShowButtonDescription": "Saves automatically and also keeps the save button visible.",

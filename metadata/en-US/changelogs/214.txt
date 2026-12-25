@@ -15,5 +15,6 @@
 * Match page ranges to displayed page numbers and prevent deletion with an invalid range
 * Keep recent edits and the original folder when duplicating pages
 * Keep background labels inside their cards on narrow screens
+* Explain in web settings that local notes must be saved manually
 
 Read more here: https://linwood.dev/butterfly/2.6.6-rc.0

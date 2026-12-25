@@ -28,57 +28,75 @@ final _behaviorsSettingsPage = SettingsLeapPage<ButterflySettings>(
   sections: {
     'behavior': SettingsLeapSection(
       settings: [
-        SettingsLeapListSetting<ButterflySettings, _AutosaveMode>(
-          id: 'autosave',
-          displayName: (context) => AppLocalizations.of(context).autosave,
-          icon: PhosphorIconsLight.floppyDisk,
-          keywordsBuilder: (context) => [AppLocalizations.of(context).save],
-          options: [
-            SettingsLeapOption(
-              id: 'enabled',
-              value: _AutosaveMode.enabled,
-              displayName: (context) => AppLocalizations.of(context).yes,
-              descriptionBuilder: (context) =>
-                  AppLocalizations.of(context).autosaveEnabledDescription,
+        if (kIsWeb)
+          SettingsLeapCustomSetting(
+            id: 'autosave',
+            displayName: (context) => AppLocalizations.of(context).autosave,
+            keywordsBuilder: (context) => [AppLocalizations.of(context).save],
+            builder: (context, state) => ListTile(
+              leading: const PhosphorIcon(PhosphorIconsLight.floppyDisk),
+              title: Text(AppLocalizations.of(context).autosave),
+              subtitle: Text(
+                AppLocalizations.of(context).webManualSaveDescription,
+              ),
             ),
-            SettingsLeapOption(
-              id: 'delayed',
-              value: _AutosaveMode.delayed,
-              displayName: (context) => AppLocalizations.of(context).delay,
-              descriptionBuilder: (context) =>
-                  AppLocalizations.of(context).autosaveDelayedDescription,
-            ),
-            SettingsLeapOption(
-              id: 'showSaveButton',
-              value: _AutosaveMode.showSaveButton,
-              displayName: (context) =>
-                  AppLocalizations.of(context).yesButShowButtons,
-              descriptionBuilder: (context) =>
-                  AppLocalizations.of(context).autosaveShowButtonDescription,
-            ),
-            SettingsLeapOption(
-              id: 'disabled',
-              value: _AutosaveMode.disabled,
-              displayName: (context) => AppLocalizations.of(context).no,
-              descriptionBuilder: (context) =>
-                  AppLocalizations.of(context).autosaveDisabledDescription,
-            ),
-          ],
-          read: _readAutosaveMode,
-          write: (context, value) => switch (value) {
-            _AutosaveMode.enabled =>
-              context.read<SettingsCubit>().changeAutosave(true),
-            _AutosaveMode.delayed =>
-              context.read<SettingsCubit>().changeAutosave(null, delayed: true),
-            _AutosaveMode.showSaveButton =>
-              context.read<SettingsCubit>().changeAutosave(null),
-            _AutosaveMode.disabled =>
-              context.read<SettingsCubit>().changeAutosave(false),
-          },
-        ),
+          )
+        else
+          SettingsLeapListSetting<ButterflySettings, _AutosaveMode>(
+            id: 'autosave',
+            displayName: (context) => AppLocalizations.of(context).autosave,
+            icon: PhosphorIconsLight.floppyDisk,
+            keywordsBuilder: (context) => [AppLocalizations.of(context).save],
+            options: [
+              SettingsLeapOption(
+                id: 'enabled',
+                value: _AutosaveMode.enabled,
+                displayName: (context) => AppLocalizations.of(context).yes,
+                descriptionBuilder: (context) =>
+                    AppLocalizations.of(context).autosaveEnabledDescription,
+              ),
+              SettingsLeapOption(
+                id: 'delayed',
+                value: _AutosaveMode.delayed,
+                displayName: (context) => AppLocalizations.of(context).delay,
+                descriptionBuilder: (context) =>
+                    AppLocalizations.of(context).autosaveDelayedDescription,
+              ),
+              SettingsLeapOption(
+                id: 'showSaveButton',
+                value: _AutosaveMode.showSaveButton,
+                displayName: (context) =>
+                    AppLocalizations.of(context).yesButShowButtons,
+                descriptionBuilder: (context) =>
+                    AppLocalizations.of(context).autosaveShowButtonDescription,
+              ),
+              SettingsLeapOption(
+                id: 'disabled',
+                value: _AutosaveMode.disabled,
+                displayName: (context) => AppLocalizations.of(context).no,
+                descriptionBuilder: (context) =>
+                    AppLocalizations.of(context).autosaveDisabledDescription,
+              ),
+            ],
+            read: _readAutosaveMode,
+            write: (context, value) => switch (value) {
+              _AutosaveMode.enabled =>
+                context.read<SettingsCubit>().changeAutosave(true),
+              _AutosaveMode.delayed =>
+                context.read<SettingsCubit>().changeAutosave(
+                  null,
+                  delayed: true,
+                ),
+              _AutosaveMode.showSaveButton =>
+                context.read<SettingsCubit>().changeAutosave(null),
+              _AutosaveMode.disabled =>
+                context.read<SettingsCubit>().changeAutosave(false),
+            },
+          ),
         SettingsLeapCustomSetting(
           displayName: (context) => AppLocalizations.of(context).autosaveDelay,
-          enabled: (context, state) => state.autosave && state.delayedAutosave,
+          enabled: (context, state) =>
+              !kIsWeb && state.autosave && state.delayedAutosave,
           builder: _autosaveDelaySetting,
         ),
         SettingsLeapEnumSetting(
