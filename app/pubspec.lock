@@ -877,8 +877,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/material_leap"
-      ref: fa99dec12b1ee483c45caf11820df097d4536411
-      resolved-ref: fa99dec12b1ee483c45caf11820df097d4536411
+      ref: db9206ef646d4477ee899942ed8f23ed8c95053d
+      resolved-ref: db9206ef646d4477ee899942ed8f23ed8c95053d
       url: "https://github.com/LinwoodDev/dart_pkgs.git"
     source: git
     version: "0.0.1"
@@ -1308,8 +1308,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/settings_leap"
-      ref: e1fb7dfc273b989e545b8690eca8faa71fc93f86
-      resolved-ref: e1fb7dfc273b989e545b8690eca8faa71fc93f86
+      ref: ceaeb18ad4a3dfc081f220b97d1521bc41108a56
+      resolved-ref: ceaeb18ad4a3dfc081f220b97d1521bc41108a56
       url: "https://github.com/LinwoodDev/dart_pkgs.git"
     source: git
     version: "0.1.0"

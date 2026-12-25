@@ -302,21 +302,19 @@ class _UtilitiesViewState extends State<_UtilitiesView>
                   Builder(
                     builder: (context) {
                       final reference = displayZoom(context, listen: true);
+                      final camera = context.read<TransformCubit>();
                       return ExactSlider(
                         header: Text(AppLocalizations.of(context).zoom),
                         value: transformState.size / reference * 100,
                         defaultValue: 100,
-                        min:
-                            context.read<TransformCubit>().zoomLimits.min /
-                            reference *
-                            100,
-                        // Keep the linear slider useful at ordinary scales.
-                        // ExactSlider also accepts typed values beyond this range.
-                        max:
-                            max(kMaxZoom, transformState.size) /
-                            reference *
-                            100,
-                        sliderStep: reference == 1 ? 1 : null,
+                        min: camera.zoomLimits.min / reference * 100,
+                        max: camera.zoomLimits.max / reference * 100,
+                        scale: camera.zoomScale,
+                        sliderStep: camera.infiniteZoom
+                            ? context.read<SettingsCubit>().state.zoomStep
+                            : reference == 1
+                            ? 1
+                            : null,
                         onChangeEnd: (value) {
                           final size = context
                               .read<EditorController>()

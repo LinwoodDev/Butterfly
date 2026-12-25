@@ -141,15 +141,18 @@ class const CameraTransform([
     final finalX = simX.finalX;
     final simY = _getSimulation(velocityPosition.dy);
     final finalY = simY.finalX;
-    final durationPosition = _getFinalTime(velocityPosition.distance, kDrag);
+    final durationPosition = _getFinalTime(
+      velocityPosition.distance * size,
+      kDrag,
+    );
     final finalPos = Offset(finalX, finalY);
-    final simScale = _getSimulation(velocitySize);
-    final finalSize = simScale.finalX;
+    // Pinch velocity is relative to the current zoom.
+    final scaleFactor = exp(_getSimulation(velocitySize).finalX);
     final durationSize = _getFinalTime(velocitySize, kDrag);
     final finalPosition = positionBounds == null
         ? position - finalPos
         : _clampPosition(position - finalPos, positionBounds);
-    final finalScale = _clampZoom(size + finalSize, limits);
+    final finalScale = _clampZoom(size * scaleFactor, limits);
     var duration = max(durationPosition, durationSize);
     if (!duration.isFinite) {
       duration = 0;
@@ -200,6 +203,8 @@ class TransformCubit(
 
   bool get infiniteZoom => settings?.state.hasFlag(kInfiniteZoomFlag) ?? false;
   ZoomLimits get zoomLimits => infiniteZoom ? _infiniteZoom : _standardZoom;
+  SliderScale get zoomScale =>
+      infiniteZoom ? SliderScale.logarithmic : SliderScale.linear;
 
   double toolScale({bool zoomDependent = false}) =>
       zoomDependent || infiniteZoom ? state.size : 1;

@@ -26,11 +26,12 @@ void main() {
   testWidgets('camera sliders follow transform changes', (tester) async {
     final fileSystem = MockButterflyFileSystem();
     final settingsCubit = fileSystem.settingsCubit as MockSettingsCubit;
-    when(() => settingsCubit.state)
-        .thenReturn(const ButterflySettings(autosave: false));
+    when(() => settingsCubit.state).thenReturn(
+      const ButterflySettings(autosave: false, flags: [kInfiniteZoomFlag]),
+    );
     when(() => settingsCubit.stream).thenAnswer((_) => const Stream.empty());
 
-    final transformCubit = TransformCubit(1);
+    final transformCubit = TransformCubit(1, settings: settingsCubit);
     final editorController = EditorController(
       settingsCubit,
       transformCubit,
@@ -97,6 +98,10 @@ void main() {
         .toList();
 
     expect(sliderValues(), [100, 0]);
+    final zoom = tester.widgetList<ExactSlider>(find.byType(ExactSlider)).first;
+    expect(zoom.scale, SliderScale.logarithmic);
+    expect(zoom.min, kMinInfiniteZoom * 100);
+    expect(zoom.max, kMaxInfiniteZoom * 100);
 
     transformCubit
       ..zoom(2)

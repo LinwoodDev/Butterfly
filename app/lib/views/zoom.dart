@@ -1,6 +1,5 @@
 import 'dart:math';
 
-import 'package:butterfly/actions/zoom.dart';
 import 'package:butterfly/bloc/document_bloc.dart';
 import 'package:butterfly/cubits/editor_controller.dart';
 import 'package:butterfly/cubits/settings.dart';
@@ -82,7 +81,7 @@ class _ZoomViewState extends State<ZoomView> {
     required ValueChanged<double> onChanged,
     required ValueChanged<double> onChangeEnd,
     ValueChanged<bool>? onFocusChanged,
-    bool logarithmic = false,
+    SliderScale scale = SliderScale.linear,
   }) => LayoutBuilder(
     key: key,
     builder: (context, constraints) {
@@ -99,17 +98,12 @@ class _ZoomViewState extends State<ZoomView> {
         icon: resetIcon,
       );
       // Only the slider thumb uses log space. Inputs and labels stay in percent.
-      int digits(double value) =>
-          logarithmic && value < 1 ? (2 - log(value) / ln10).ceil() : 1;
+      int digits(double value) => scale == SliderScale.logarithmic && value < 1
+          ? (2 - log(value) / ln10).ceil()
+          : 1;
       String display(double value) =>
           '${value.toStringAsFixed(digits(value))}$unit';
-      double toSlider(double value) => logarithmic ? log(value) : value;
-      double fromSlider(double value) {
-        if (!logarithmic) return value;
-        if (value <= log(min)) return min;
-        if (value >= log(max)) return max;
-        return exp(value);
-      }
+      double fromSlider(double value) => scale.fromSlider(value, min, max);
 
       final slider = Semantics(
         label: label,
@@ -123,9 +117,9 @@ class _ZoomViewState extends State<ZoomView> {
               padding: const EdgeInsets.symmetric(horizontal: 8),
             ),
             child: Slider(
-              value: toSlider(value.clamp(min, max)),
-              min: toSlider(min),
-              max: toSlider(max),
+              value: scale.toSlider(value.clamp(min, max)),
+              min: scale.toSlider(min),
+              max: scale.toSlider(max),
               activeColor: color,
               label: display(value),
               semanticFormatterCallback: (value) => display(fromSlider(value)),
@@ -137,7 +131,7 @@ class _ZoomViewState extends State<ZoomView> {
       );
       if (!controls.showInput) {
         Widget stepButton(int direction, Widget icon) {
-          final next = (value + direction * step).clamp(min, max).toDouble();
+          final next = scale.stepBy(value, step, direction).clamp(min, max);
           return IconButton(
             onPressed: next == value
                 ? null
@@ -173,6 +167,7 @@ class _ZoomViewState extends State<ZoomView> {
           min: min,
           max: max,
           step: step,
+          scale: scale,
           fractionDigits: digits(value),
           roundValues: true,
           showButtons: controls.showButtons,
@@ -249,7 +244,6 @@ class _ZoomViewState extends State<ZoomView> {
     }
     final reference = displayZoom(context, listen: true);
     final camera = context.read<TransformCubit>();
-    final step = ZoomAction.step(camera, settings.zoomStep, reference);
     final l10n = AppLocalizations.of(context);
     final colorScheme = Theme.of(context).colorScheme;
     return FadingView(
@@ -323,9 +317,11 @@ class _ZoomViewState extends State<ZoomView> {
                   value: transform.size / reference * 100,
                   min: camera.zoomLimits.min / reference * 100,
                   max: camera.zoomLimits.max / reference * 100,
-                  logarithmic: settings.infiniteZoom,
+                  scale: camera.zoomScale,
                   defaultValue: 100,
-                  step: step / reference * 100,
+                  step: settings.infiniteZoom
+                      ? settings.zoomStep
+                      : settings.zoomStep * 100,
                   controls: settings.controls,
                   resetTooltip: l10n.resetZoom,
                   resetIcon: const PhosphorIcon(
