@@ -180,24 +180,19 @@ class _BackgroundCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: .stretch,
           children: [
-            AspectRatio(
-              aspectRatio: kThumbnailRatio,
+            Expanded(
               child: image != null
                   ? Image(image: image!, fit: .cover)
                   : Center(child: icon),
             ),
-            Expanded(
-              child: Column(
-                mainAxisAlignment: .center,
-                children: [
-                  Text(
-                    title,
-                    style: Theme.of(context).textTheme.titleMedium,
-                    maxLines: 2,
-                    overflow: .ellipsis,
-                    textAlign: .center,
-                  ),
-                ],
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              child: Text(
+                title,
+                style: Theme.of(context).textTheme.titleMedium,
+                maxLines: 2,
+                overflow: .ellipsis,
+                textAlign: .center,
               ),
             ),
           ],

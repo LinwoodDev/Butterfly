@@ -14,5 +14,6 @@
 * Return an error for invalid PNG and SVG render sizes in embeds
 * Match page ranges to displayed page numbers and prevent deletion with an invalid range
 * Keep recent edits and the original folder when duplicating pages
+* Keep background labels inside their cards on narrow screens
 
 Read more here: https://linwood.dev/butterfly/2.6.6-rc.0
