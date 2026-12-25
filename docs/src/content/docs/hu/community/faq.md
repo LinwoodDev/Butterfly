@@ -41,7 +41,7 @@ Ha ezek a lépések nem segítenek, jelezze a problémát a Matrixon (ajánlott)
 
 ### A Butterfly újraindul a háttérben
 
-Kapcsolja ki a Butterfly akkumulátorhasználatának optimalizálását.
+Kapcsolja ki a Butterfly akkumulátorhasználatának optimalizálását.  
 Az akkumulátor kímélése érdekében az optimalizálás korlátozza az alkalmazások háttérbeli működését.
 
 Több gyártó, köztük a Samsung, általában szigorúan korlátozza a gyakran összeomló vagy az eszközt túlmelegítő alkalmazások energiafogyasztását.
