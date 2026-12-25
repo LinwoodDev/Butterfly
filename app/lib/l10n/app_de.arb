@@ -1745,7 +1745,7 @@
   "onStartupNewNoteDescription": "Erstellt beim Start von Butterfly eine neue Notiz.",
   "floatingEditor": "Schwebender Editor",
   "floatingEditorDescription": "Zeigt die Bedienelemente des Editors auf breiten Bildschirmen schwebend über der Leinwand an.",
-  "smoothNavigationDescription": "Vereinfacht die Darstellung der Leinwand beim Verschieben und Zoomen, damit die Bewegung flüssiger wirkt.",
+  "smoothNavigationDescription": "Ermöglicht flüssiges Scrollen und Zoomen mit dem Mausrad und lässt die Leinwand nach einer Geste sanft auslaufen.",
   "edgePanAreaSwitchingDescription": "Wechselt zum benachbarten Bereich, wenn Sie die Ansicht am Rand der Leinwand verschieben.",
   "collaborationDescription": "Mehrere Personen können dieselbe Notiz gemeinsam in Echtzeit bearbeiten.",
   "verbose": "Ausführlich",

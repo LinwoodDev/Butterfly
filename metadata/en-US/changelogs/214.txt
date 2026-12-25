@@ -4,6 +4,7 @@
 * Add alphabetical sorting to Pages ([#1421](https://github.com/LinwoodDev/Butterfly/issues/1421))
 * Add an Infinite Zoom experiment for drawing at very small and large scales ([#1429](https://github.com/LinwoodDev/Butterfly/pull/1429))
 * Keep strokes sharp and drawing tools at a consistent size on screen with Infinite Zoom
+* Animate mouse wheel scrolling, Shift+wheel horizontal scrolling and Ctrl+wheel zooming with Smooth Navigation ([#1429](https://github.com/LinwoodDev/Butterfly/pull/1429))
 * Fix new pages appearing in the middle after deleting or moving pages ([#1421](https://github.com/LinwoodDev/Butterfly/issues/1421))
 * Fix embeds ignoring messages from cross-origin parents in Firefox
 * Restore embed messaging for sandboxed panels such as Joplin

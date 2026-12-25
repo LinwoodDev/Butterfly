@@ -1359,6 +1359,98 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  Future<void> wheel(WidgetTester tester, double distance) =>
+      tester.sendEventToBinding(
+        PointerScrollEvent(
+          kind: PointerDeviceKind.mouse,
+          position:
+              tester.getCenter(find.byType(MainViewViewport)) +
+              const Offset(60, 35),
+          scrollDelta: Offset(0, distance),
+        ),
+      );
+
+  testWidgets('smooth wheel zoom overlaps steps and anchors the cursor', (
+    tester,
+  ) async {
+    when(() => settingsCubit.state).thenReturn(
+      const ButterflySettings(
+        defaultTemplate: 'default',
+        flags: ['smoothNavigation', 'infiniteZoom'],
+      ),
+    );
+    final camera = (await openEditor(tester)).transformCubit;
+    final cursor =
+        tester.getSize(find.byType(MainViewViewport)).center(Offset.zero) +
+        const Offset(60, 35);
+    camera.teleport(const Offset(20, 40), 1e6, pi / 6);
+    final anchor = camera.state.localToGlobal(cursor);
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+    await wheel(tester, -100);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 16));
+    expect(camera.state.size, inExclusiveRange(1.05e6, 1e6 * exp(.5)));
+    await wheel(tester, -100);
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+    await tester.pumpAndSettle();
+    expect(camera.state.size, closeTo(1e6 * e, .001));
+    expect(
+      (camera.state.globalToLocal(anchor) - cursor).distance,
+      lessThan(.001),
+    );
+    await tester.pump(const Duration(seconds: 1));
+  });
+
+  testWidgets('smooth wheel pans and stops as soon as drawing starts', (
+    tester,
+  ) async {
+    when(() => settingsCubit.state).thenReturn(
+      const ButterflySettings(
+        defaultTemplate: 'default',
+        flags: ['smoothNavigation'],
+      ),
+    );
+    final camera = (await openEditor(tester)).transformCubit;
+    final start = camera.state.position;
+    await wheel(tester, 100);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 16));
+    expect(camera.state.position.dy - start.dy, inExclusiveRange(10, 30));
+    await tester.pumpAndSettle();
+    expect(camera.state.position.dy - start.dy, closeTo(100, 1e-6));
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
+    await wheel(tester, 80);
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 80));
+    final stopped = camera.state;
+    expect(stopped.position.dx - start.dx, inExclusiveRange(0, 80));
+    final pointer = await tester.startGesture(
+      tester.getCenter(find.byType(MainViewViewport)),
+      kind: PointerDeviceKind.mouse,
+    );
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(camera.state, stopped);
+    await pointer.up();
+    await tester.pumpAndSettle();
+    await tester.pump(const Duration(seconds: 1));
+  });
+
+  testWidgets('wheel stays immediate without smooth navigation', (
+    tester,
+  ) async {
+    final camera = (await openEditor(tester)).transformCubit;
+    final start = camera.state;
+    await wheel(tester, 80);
+    expect(camera.state.position, start.position + const Offset(0, 80));
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+    await wheel(tester, -100);
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+    expect(camera.state.size, 1.5);
+    await tester.pumpAndSettle();
+    await tester.pump(const Duration(seconds: 1));
+  });
+
   testWidgets('infinite zoom keeps new pen strokes the same width on screen', (
     tester,
   ) async {

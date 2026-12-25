@@ -1729,7 +1729,7 @@
   "onStartupNewNoteDescription": "Creates a new note when Butterfly starts.",
   "floatingEditor": "Floating editor",
   "floatingEditorDescription": "Floats the editor controls over the canvas on wide screens.",
-  "smoothNavigationDescription": "Makes panning and zooming feel smoother by simplifying the canvas while it is moving.",
+  "smoothNavigationDescription": "Smooths scrolling and zooming with the mouse wheel and lets the canvas glide after a gesture.",
   "edgePanAreaSwitchingDescription": "Switches to a neighboring area when you pan near the edge of the canvas.",
   "infiniteZoomDescription": "Zoom into tiny details and keep drawing. Pens, shapes and erasers keep their size on screen. Raster images may look blurry.",
   "collaborationDescription": "Allows multiple people to edit the same note together in real time.",
