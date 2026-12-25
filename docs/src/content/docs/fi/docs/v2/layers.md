@@ -7,7 +7,7 @@ muiden päälle.
 
 Tasot piirretään alhaalta ylöspäin, joten ylin taso näkyy kaikkien muiden tasojen päällä.
 
-:::note
+:::note\[Note]
 
 Huomaa, että [kokoelmat](../tools/collection) eroavat tasoista. Kokoelmat ovat kevyt tapa ryhmitellä elementtejä,
 eivätkä ne vaikuta piirtojärjestykseen.
