@@ -77,7 +77,7 @@ import Fdroid from '@assets/img/store/fdroid.svg';
 
 進一步瞭解 [Butterfly 每夜版](/community/nightly)。
 
-:::tip[該使用哪個 APK？]
+:::tip[What 該使用哪個 APK？]
 
 **通用版**應可在所有裝置上運作。如需較小的 APK，請選擇符合裝置架構的版本。建置採用**舊版封裝方式**的 APK 時，會啟用 `useLegacyPackaging` 旗標來壓縮原生程式庫，縮小 APK 的檔案大小。不過，這可能會影響載入速度。詳情請參閱 [Android 說明文件](https://developer.android.com/reference/tools/gradle-api/7.1/com/android/build/api/dsl/JniLibsPackagingOptions#uselegacypackaging)。
 
@@ -111,7 +111,7 @@ apksigner verify --print-certs linwood-butterfly-android.apk
 
 請確認驗證成功，且 `Signer #1 certificate SHA-256 digest` 與上方的指紋相符。比對時請忽略大小寫及冒號。
 
-:::note[應用程式商店簽章憑證]
+:::note[Store 簽章憑證]
 
 這些指紋適用於 GitHub 上的 APK。 [F-Droid 版本](https://f-droid.org/en/packages/dev.linwood.butterfly/)由 F-Droid 使用其他憑證簽署。 Google Play 版本也可能使用不同的簽署憑證。
 
