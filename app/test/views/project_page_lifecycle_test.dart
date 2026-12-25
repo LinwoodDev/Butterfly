@@ -2881,6 +2881,46 @@ void main() {
     await tester.pumpAndSettle();
   });
 
+  testWidgets('backgrounding respects disabled autosave', (tester) async {
+    when(() => settingsCubit.state).thenReturn(
+      const ButterflySettings(defaultTemplate: 'default', autosave: false),
+    );
+    await tester.pumpWidget(buildApp());
+    await tester.tap(find.byKey(const ValueKey('open-document')));
+    await pumpUntil(
+      tester,
+      () => observer.lastDocumentBloc?.state is DocumentLoadSuccess,
+      'document open',
+    );
+
+    final bloc = observer.lastDocumentBloc!;
+    final saves = bloc.editorController.saveCubit;
+    bloc.add(const DocumentDescriptionChanged(name: 'Unsaved in background'));
+    await pumpUntil(
+      tester,
+      () => saves.state.saved == SaveState.unsaved,
+      'unsaved edit',
+    );
+
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+    // Wait behind any writes queued by the lifecycle callbacks.
+    await saves.savingLock.synchronized(() async {});
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await saves.savingLock.synchronized(() async {});
+
+    final system = fileSystem.buildDocumentSystem();
+    expect(await system.getAsset('lifecycle.bfly'), isNull);
+    expect(saves.state.saved, SaveState.unsaved);
+
+    await bloc.save();
+    final saved = await system.getAsset('lifecycle.bfly');
+    expect(saved, isA<FileSystemFile<NoteFile>>());
+  });
+
   testWidgets('backgrounding flushes a delayed autosave', (tester) async {
     when(() => settingsCubit.state).thenReturn(
       const ButterflySettings(
