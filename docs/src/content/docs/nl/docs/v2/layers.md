@@ -6,7 +6,7 @@ Met lagen houd je elementen gescheiden en bepaal je welke lagen boven andere ver
 
 Lagen worden van onder naar boven getekend. De bovenste laag ligt dus boven alle andere.
 
-:::note
+:::note\[Note]
 
 Let op het verschil tussen [verzamelingen](../tools/collection) en lagen. Met verzamelingen groepeer je elementen eenvoudig zonder de weergavevolgorde te veranderen.
 
