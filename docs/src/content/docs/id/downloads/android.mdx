@@ -77,7 +77,7 @@ Versi nightly juga tersedia di toko aplikasi. Perlu diketahui bahwa versi ini mu
 
 Baca selengkapnya tentang Butterfly versi nightly [di sini](/community/nightly).
 
-:::tip[APK mana yang harus saya gunakan?]
+:::tip[What APK mana yang harus saya gunakan?]
 
 Versi **Universal** seharusnya berfungsi di semua perangkat. Jika menginginkan APK yang lebih kecil, gunakan versi yang sesuai dengan arsitektur perangkat Anda.
 APK **Legacy** dibangun dengan opsi `useLegacyPackaging` yang memampatkan pustaka asli untuk memperkecil ukuran APK. Namun, hal ini dapat memengaruhi kinerja pemuatan. Baca selengkapnya di [dokumentasi Android](https://developer.android.com/reference/tools/gradle-api/7.1/com/android/build/api/dsl/JniLibsPackagingOptions#uselegacypackaging).
@@ -113,7 +113,7 @@ apksigner verify --print-certs linwood-butterfly-android.apk
 
 Pastikan verifikasi berhasil dan `Signer #1 certificate SHA-256 digest` cocok dengan sidik jari di atas. Abaikan perbedaan huruf besar dan kecil serta tanda titik dua.
 
-:::note[Sertifikat penandatanganan toko aplikasi]
+:::note[Store sertifikat penandatanganan]
 
 Sidik jari ini berlaku untuk APK GitHub. [Versi dari F-Droid](https://f-droid.org/en/packages/dev.linwood.butterfly/) ditandatangani oleh F-Droid dengan sertifikat berbeda. Versi Google Play juga mungkin memakai sertifikat penandatanganan berbeda.
 
