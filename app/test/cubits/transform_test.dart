@@ -95,6 +95,24 @@ void main() {
   });
 
   group('CameraTransform friction', () {
+    test('a flick has the same screen speed and zoom factor at any scale', () {
+      CameraTransform flick(double scale) =>
+          CameraTransform(1, Offset.zero, scale).withFriction(
+            Offset(100 / scale, 0),
+            .1,
+            limits: (min: kMinInfiniteZoom, max: kMaxInfiniteZoom),
+          );
+      final normal = flick(1);
+      for (final scale in [1e-6, 1e6]) {
+        final result = flick(scale);
+        expect(result.size / scale, closeTo(normal.size, 1e-9));
+        expect(
+          result.friction!.duration,
+          closeTo(normal.friction!.duration, 1e-9),
+        );
+      }
+    });
+
     test('starts the animation at the current position and size', () {
       const transform = CameraTransform(1, Offset(10, 20), 2);
 

@@ -13,7 +13,8 @@ class _ViewportInputCoordinator {
   final void Function(TransformCubit transformCubit) _settleSlide;
   final BuildContext _context;
   late final Ticker _wheelTicker;
-  final _wheelSteps = <({Duration start, Offset delta})>[];
+  Offset _wheelRemaining = Offset.zero;
+  Duration _wheelEnd = Duration.zero;
   Duration _wheelTime = Duration.zero;
   _PointerInputContext? _wheelInput;
   Offset? _wheelCursor;
@@ -637,8 +638,10 @@ class _ViewportInputCoordinator {
             ) *
             sensitivity,
         // Flutter can report a tiny scale velocity even for a pure pan.
-        _gestureScaled
-            ? details.scaleVelocity * settings.zoomGestureSensitivity
+        _gestureScaled && _gestureScale > 0
+            ? details.scaleVelocity /
+                  _gestureScale *
+                  settings.zoomGestureSensitivity
             : 0,
         runtime: cubit,
         currentArea: input.state.currentArea,
@@ -681,13 +684,14 @@ class _ViewportInputCoordinator {
     _wheelInput = input;
     _wheelCursor = cursor;
     _wheelCamera = camera.state;
-    _wheelSteps.add((start: _wheelTime, delta: delta));
+    _wheelRemaining += delta;
+    _wheelEnd = _wheelTime + const Duration(milliseconds: 160);
     if (!_wheelTicker.isActive) _wheelTicker.start();
   }
 
   void _stopWheel() {
     _wheelTicker.stop();
-    _wheelSteps.clear();
+    _wheelRemaining = Offset.zero;
     _wheelTime = Duration.zero;
     _wheelInput = null;
     _wheelCamera = null;
@@ -703,22 +707,17 @@ class _ViewportInputCoordinator {
       _stopWheel();
       return;
     }
-    // Overlap wheel steps so a new notch doesn't restart the easing curve.
-    const duration = Duration(milliseconds: 160);
-    double progress(Duration age) => Curves.easeOut.transform(
-      (age.inMicroseconds / duration.inMicroseconds).clamp(0, 1),
-    );
-    var delta = Offset.zero;
-    for (final step in _wheelSteps) {
-      final fraction =
-          progress(elapsed - step.start) - progress(_wheelTime - step.start);
-      delta += step.delta * fraction;
-    }
+    // Ease the remaining distance without restarting the ticker on each notch.
+    final fraction =
+        (elapsed - _wheelTime).inMicroseconds /
+        (_wheelEnd - _wheelTime).inMicroseconds;
+    final delta =
+        _wheelRemaining * Curves.decelerate.transform(min(1, fraction));
+    _wheelRemaining -= delta;
     _wheelTime = elapsed;
-    _wheelSteps.removeWhere((step) => elapsed - step.start >= duration);
     if (delta != Offset.zero) _applyWheel(input, delta, _wheelCursor);
     _wheelCamera = camera.state;
-    if (_wheelSteps.isEmpty) _stopWheel();
+    if (elapsed >= _wheelEnd) _stopWheel();
   }
 
   void _applyWheel(_PointerInputContext input, Offset delta, Offset? cursor) {

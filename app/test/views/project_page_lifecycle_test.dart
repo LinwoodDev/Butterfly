@@ -1538,7 +1538,10 @@ void main() {
       const ZoomIntent(reverse: true),
     );
     await tester.pumpAndSettle();
-    expect(camera.state.size, closeTo(900, 1e-9));
+    expect(camera.state.size, closeTo(1000 / 1.1, 1e-9));
+    await tester.tap(cameraButton('Zoom in'));
+    await tester.pumpAndSettle();
+    expect(camera.state.size, closeTo(1000, 1e-9));
   });
 
   testWidgets('calibrated 100% preserves A4 sizing and the camera at DPR 2', (
