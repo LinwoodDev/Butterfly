@@ -2,6 +2,7 @@ import 'dart:math';
 import 'dart:ui';
 
 import 'package:butterfly/cubits/editor_controller.dart';
+import 'package:butterfly/cubits/transform.dart';
 import 'package:butterfly/handlers/handler.dart';
 import 'package:butterfly_api/butterfly_api.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -10,6 +11,15 @@ import 'package:mocktail/mocktail.dart';
 class MockEditorController extends Mock implements EditorController {}
 
 void main() {
+  late MockEditorController cubit;
+
+  setUp(() {
+    cubit = MockEditorController();
+    final camera = TransformCubit(1);
+    when(() => cubit.transformCubit).thenReturn(camera);
+    addTearDown(camera.close);
+  });
+
   test('snaps line endpoints to 45 degree increments', () {
     const start = Offset(10, 20);
     const cases = [
@@ -30,7 +40,6 @@ void main() {
 
   test('does not create shapes with zero size', () {
     final handler = ShapeHandler(ShapeTool());
-    final cubit = MockEditorController();
 
     expect(
       handler.transformElements(
@@ -46,7 +55,6 @@ void main() {
     final handler = ShapeHandler(
       ShapeTool(property: const ShapeProperty(shape: LineShape())),
     );
-    final cubit = MockEditorController();
 
     expect(
       handler.transformElements(const Rect.fromLTRB(10, 10, 10, 20), '', cubit),
@@ -62,7 +70,6 @@ void main() {
     final handler = ShapeHandler(
       ShapeTool(property: const ShapeProperty(shape: TriangleShape())),
     );
-    final cubit = MockEditorController();
 
     final element =
         handler

@@ -39,6 +39,20 @@ class _CountingPoints extends ListBase<Offset> {
 }
 
 void main() {
+  test('a small eraser misses a nearby diagonal at deep zoom', () {
+    final pen = PenRenderer(
+      PenElement(points: const [PathPoint(0, 0), PathPoint(1e-10, 1e-10)]),
+    ).getHitCalculator();
+    final eraser = const Rect.fromLTWH(2e-11, 7e-11, 1e-11, 1e-11).toPolygon();
+    expect(pen.hitPolygon(eraser), isFalse);
+    expect(
+      pen.hitPolygon(
+        const Rect.fromLTWH(2e-11, 2e-11, 1e-11, 1e-11).toPolygon(),
+      ),
+      isTrue,
+    );
+  });
+
   test('polygon hits include crossing edges and point clicks', () {
     final rectangle = DefaultHitCalculator(
       const Rect.fromLTWH(-10, -1, 20, 2),

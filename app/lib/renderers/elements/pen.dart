@@ -1,9 +1,12 @@
 part of '../renderer.dart';
 
-class PenRenderer extends Renderer<PenElement> {
+class PenRenderer extends CombinableRenderer<PenElement> {
   PenRenderer(super.element, [super.layer]);
 
   late final Rect _pointRect = _calculateRect(element.points);
+
+  @override
+  Offset paintOrigin(CameraTransform transform) => _pointRect.center;
 
   @override
   Rect get rect => _paintBounds ?? _computePaths();
@@ -12,9 +15,25 @@ class PenRenderer extends Renderer<PenElement> {
   Rect get expandedRect =>
       Renderer._expandedAabbFor(rect, rotation * pi / 180, shear);
 
-  bool get hasStrokeAndFill =>
+  @override
+  String? get combineId => element.combineId;
+
+  @override
+  bool get needsOwnLayer =>
       element.property.paint.previewColor.a > 0 &&
       element.property.fillPaint.previewColor.a > 0;
+
+  bool get _hasBlur =>
+      element.property.paint.blur > 0 || element.property.fillPaint.blur > 0;
+
+  @override
+  Rect? get layerBounds => _hasBlur ? null : expandedRect;
+
+  // Nested drawings can contain thousands of paths within a single pixel.
+  @override
+  bool shouldPaint(CameraTransform transform) =>
+      rect.longestSide * transform.size * transform.pixelRatio >= 0.1 ||
+      _hasBlur;
 
   Path? _cachedFillPath;
   Path? _cachedStrokePath;
@@ -95,8 +114,8 @@ class PenRenderer extends Renderer<PenElement> {
     final bounds = fill == null
         ? stroke
         : stroke?.expandToInclude(fill) ?? fill;
-    _cachedFillPath = fillPath?.shift(origin);
-    _cachedStrokePath = strokePath?.shift(origin);
+    _cachedFillPath = fillPath;
+    _cachedStrokePath = strokePath;
     return _paintBounds = bounds?.shift(origin) ?? _pointRect;
   }
 
@@ -167,6 +186,7 @@ class PenRenderer extends Renderer<PenElement> {
     _build(canvas);
   }
 
+  @override
   void buildCombined(Canvas canvas) {
     _build(canvas, combined: true);
   }
@@ -179,13 +199,21 @@ class PenRenderer extends Renderer<PenElement> {
     _ensurePaths();
 
     if (property.fillPaint.previewColor.a > 0 && _cachedFillPath != null) {
-      final paint = _fillPaint.build(property.fillPaint, rect, style: .fill)
-        ..strokeCap = StrokeCap.round;
+      final paint = _fillPaint.build(
+        property.fillPaint,
+        rect,
+        origin: _pointRect.center,
+        style: .fill,
+      )..strokeCap = StrokeCap.round;
       _drawPath(canvas, _cachedFillPath!, paint, combined: combined);
     }
     if (property.paint.previewColor.a > 0 && _cachedStrokePath != null) {
-      final paint = _strokePaint.build(property.paint, rect, style: .fill)
-        ..strokeCap = StrokeCap.round;
+      final paint = _strokePaint.build(
+        property.paint,
+        rect,
+        origin: _pointRect.center,
+        style: .fill,
+      )..strokeCap = StrokeCap.round;
       _drawPath(canvas, _cachedStrokePath!, paint, combined: combined);
     }
   }

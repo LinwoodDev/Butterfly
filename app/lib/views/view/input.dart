@@ -649,11 +649,12 @@ class _ViewportInputCoordinator {
     final keyboard = HardwareKeyboard.instance;
 
     if (!keyboard.isShiftPressed && keyboard.isControlPressed) {
+      final delta =
+          -(event.scrollDelta.dx + event.scrollDelta.dy / 2) *
+          settings.zoomGestureSensitivity /
+          100;
       cubit.transformCubit.zoomConstrained(
-        -(event.scrollDelta.dx + event.scrollDelta.dy / 2) *
-                settings.zoomGestureSensitivity /
-                100 +
-            1,
+        cubit.transformCubit.infiniteZoom ? exp(delta) : 1 + delta,
         cursor: event.localPosition,
         runtime: cubit,
       );

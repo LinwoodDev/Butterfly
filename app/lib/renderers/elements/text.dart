@@ -167,7 +167,10 @@ abstract class GenericTextRenderer<T extends LabelElement> extends Renderer<T> {
     final paragraphStyle =
         styleSheet.resolveParagraphProperty(paragraph.property) ??
         const text.DefinedParagraphProperty();
-    final pixelRatio = transform.pixelRatio * transform.size;
+    final pixelRatio = min(
+      transform.pixelRatio * transform.size,
+      16 / scale.abs(),
+    );
     return _latexRunner.run(
       (operation) async {
         final images = <int, (ui.Image, double)>{};

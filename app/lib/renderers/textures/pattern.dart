@@ -15,17 +15,13 @@ void drawPatternTextureOnCanvas(
       ..color = texture.boxColor.toColor()
       ..style = PaintingStyle.fill,
   );
-  if (scale <= 0) return;
-  if (texture.boxWidth > 0 && texture.boxXCount > 0) {
-    var relativeWidth = texture.boxWidth * scale;
-    var relativeSpace = texture.boxXSpace * scale;
+  // The canvas is already scaled. Skip lines less than a screen pixel apart.
+  if (texture.boxWidth * scale >= 1 && texture.boxXCount > 0) {
     final part = texture.boxWidth * texture.boxXCount + texture.boxXSpace;
-    final relativePart = relativeWidth * texture.boxXCount + relativeSpace;
     int xCount = (offset.dx / part).floor();
     if (extraLines) xCount--;
     double x = xCount * part - offset.dx;
-    x *= scale;
-    final xLimit = size.width + (extraLines ? relativePart : 0);
+    final xLimit = size.width + (extraLines ? part : 0);
 
     int count = 0;
     while (x < xLimit) {
@@ -33,42 +29,38 @@ void drawPatternTextureOnCanvas(
         Offset(x + translation.dx, 0 + translation.dy),
         Offset(x + translation.dx, size.height + translation.dy),
         Paint()
-          ..strokeWidth = texture.boxXStroke * scale
+          ..strokeWidth = texture.boxXStroke
           ..color = texture.boxXColor.toColor(),
       );
       count++;
       if (count >= texture.boxXCount) {
         count = 0;
-        x += relativeSpace;
+        x += texture.boxXSpace;
       }
-      x += relativeWidth;
+      x += texture.boxWidth;
     }
   }
-  if (texture.boxHeight > 0 && texture.boxYCount > 0) {
-    var relativeHeight = texture.boxHeight * scale;
-    var relativeSpace = texture.boxYSpace * scale;
+  if (texture.boxHeight * scale >= 1 && texture.boxYCount > 0) {
     final part = texture.boxHeight * texture.boxYCount + texture.boxYSpace;
-    final relativePart = relativeHeight * texture.boxYCount + relativeSpace;
     int yCount = (offset.dy / part).floor();
     if (extraLines) yCount--;
     double y = yCount * part + -offset.dy;
-    y *= scale;
-    final yLimit = size.height + (extraLines ? relativePart : 0);
+    final yLimit = size.height + (extraLines ? part : 0);
     int count = 0;
     while (y < yLimit) {
       canvas.drawLine(
         Offset(0 + translation.dx, y + translation.dy),
         Offset(size.width + translation.dx, y + translation.dy),
         Paint()
-          ..strokeWidth = texture.boxYStroke * scale
+          ..strokeWidth = texture.boxYStroke
           ..color = texture.boxYColor.toColor(),
       );
       count++;
       if (count >= texture.boxYCount) {
         count = 0;
-        y += relativeSpace;
+        y += texture.boxYSpace;
       }
-      y += relativeHeight;
+      y += texture.boxHeight;
     }
   }
 }

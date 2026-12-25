@@ -82,6 +82,7 @@ class _ZoomViewState extends State<ZoomView> {
     required ValueChanged<double> onChanged,
     required ValueChanged<double> onChangeEnd,
     ValueChanged<bool>? onFocusChanged,
+    bool logarithmic = false,
   }) => LayoutBuilder(
     key: key,
     builder: (context, constraints) {
@@ -97,10 +98,23 @@ class _ZoomViewState extends State<ZoomView> {
               },
         icon: resetIcon,
       );
+      // Only the slider thumb uses log space. Inputs and labels stay in percent.
+      int digits(double value) =>
+          logarithmic && value < 1 ? (2 - log(value) / ln10).ceil() : 1;
+      String display(double value) =>
+          '${value.toStringAsFixed(digits(value))}$unit';
+      double toSlider(double value) => logarithmic ? log(value) : value;
+      double fromSlider(double value) {
+        if (!logarithmic) return value;
+        if (value <= log(min)) return min;
+        if (value >= log(max)) return max;
+        return exp(value);
+      }
+
       final slider = Semantics(
         label: label,
         child: Tooltip(
-          message: '$label: ${value.toStringAsFixed(1)}$unit',
+          message: '$label: ${display(value)}',
           excludeFromSemantics: true,
           child: SliderTheme(
             data: SliderTheme.of(context).copyWith(
@@ -109,15 +123,14 @@ class _ZoomViewState extends State<ZoomView> {
               padding: const EdgeInsets.symmetric(horizontal: 8),
             ),
             child: Slider(
-              value: value.clamp(min, max),
-              min: min,
-              max: max,
+              value: toSlider(value.clamp(min, max)),
+              min: toSlider(min),
+              max: toSlider(max),
               activeColor: color,
-              label: '${value.toStringAsFixed(1)}$unit',
-              semanticFormatterCallback: (value) =>
-                  '${value.toStringAsFixed(1)}$unit',
-              onChanged: onChanged,
-              onChangeEnd: onChangeEnd,
+              label: display(value),
+              semanticFormatterCallback: (value) => display(fromSlider(value)),
+              onChanged: (value) => onChanged(fromSlider(value)),
+              onChangeEnd: (value) => onChangeEnd(fromSlider(value)),
             ),
           ),
         ),
@@ -160,7 +173,7 @@ class _ZoomViewState extends State<ZoomView> {
           min: min,
           max: max,
           step: step,
-          fractionDigits: 1,
+          fractionDigits: digits(value),
           roundValues: true,
           showButtons: controls.showButtons,
           decrementIcon: decrementIcon,
@@ -200,6 +213,7 @@ class _ZoomViewState extends State<ZoomView> {
             CameraControlsVisibility visibility,
             RotationDisplay rotation,
             ZoomPanelControls controls,
+            bool infiniteZoom,
             double zoomStep,
             double rotationStep,
           })
@@ -208,7 +222,8 @@ class _ZoomViewState extends State<ZoomView> {
             visibility: cubit.state.cameraControlsVisibility,
             rotation: cubit.state.rotationDisplay,
             controls: cubit.state.zoomPanelControls,
-            zoomStep: ZoomAction.step(cubit.state),
+            infiniteZoom: cubit.state.hasFlag(kInfiniteZoomFlag),
+            zoomStep: cubit.state.zoomStep,
             rotationStep: cubit.state.rotationStep,
           ),
         );
@@ -233,6 +248,8 @@ class _ZoomViewState extends State<ZoomView> {
       return const SizedBox.shrink();
     }
     final reference = displayZoom(context, listen: true);
+    final camera = context.read<TransformCubit>();
+    final step = ZoomAction.step(camera, settings.zoomStep, reference);
     final l10n = AppLocalizations.of(context);
     final colorScheme = Theme.of(context).colorScheme;
     return FadingView(
@@ -304,10 +321,11 @@ class _ZoomViewState extends State<ZoomView> {
                   unit: '%',
                   color: colorScheme.primary,
                   value: transform.size / reference * 100,
-                  min: kMinZoom / reference * 100,
-                  max: kMaxZoom / reference * 100,
+                  min: camera.zoomLimits.min / reference * 100,
+                  max: camera.zoomLimits.max / reference * 100,
+                  logarithmic: settings.infiniteZoom,
                   defaultValue: 100,
-                  step: settings.zoomStep * 100,
+                  step: step / reference * 100,
                   controls: settings.controls,
                   resetTooltip: l10n.resetZoom,
                   resetIcon: const PhosphorIcon(

@@ -21,37 +21,27 @@ void _paintRenderer(
   ColorScheme? colorScheme,
   Renderer renderer, {
   bool foreground = false,
-  bool combined = false,
 }) {
-  final transformed = renderer.transformCanvas(canvas);
-  if (combined && renderer is PenRenderer) {
-    renderer.buildCombined(canvas);
-  } else {
-    renderer.build(
-      canvas,
-      size,
-      document,
-      page,
-      info,
-      transform,
-      colorScheme,
-      foreground,
-    );
-  }
-  if (transformed) canvas.restore();
+  canvas.save();
+  renderer.transformCanvas(canvas, transform);
+  renderer.build(
+    canvas,
+    size,
+    document,
+    page,
+    info,
+    transform,
+    colorScheme,
+    foreground,
+  );
+  canvas.restore();
 }
 
-Rect? _groupBounds(Iterable<PenRenderer> renderers) {
+Rect? _groupBounds(Iterable<CombinableRenderer> renderers) {
   Rect? bounds;
   for (final renderer in renderers) {
-    final rect = renderer.expandedRect;
-    final property = renderer.element.property;
-    // Let the canvas determine the layer bounds when blur extends past them.
-    if (rect.isEmpty ||
-        property.paint.blur > 0 ||
-        property.fillPaint.blur > 0) {
-      return null;
-    }
+    final rect = renderer.layerBounds;
+    if (rect == null || rect.isEmpty) return null;
     bounds = bounds?.expandToInclude(rect) ?? rect;
   }
   return bounds;
@@ -68,38 +58,23 @@ void _paintRenderers(
   Iterable<Renderer> renderers, {
   bool foreground = false,
 }) {
-  final rendererList = renderers is List<Renderer>
-      ? renderers
-      : renderers.toList();
-  Map<String, List<PenRenderer>>? groups;
-  for (final renderer in rendererList.whereType<PenRenderer>()) {
-    final combineId = renderer.element.combineId;
-    if (combineId != null) {
-      (groups ??= {}).putIfAbsent(combineId, () => []).add(renderer);
+  final rendererList = <Renderer>[];
+  final groups = <String, List<CombinableRenderer>>{};
+  for (final item in renderers) {
+    final renderer = item.paintSource;
+    if (!renderer.shouldPaint(transform)) continue;
+    if (renderer is CombinableRenderer && renderer.combineId != null) {
+      final group = groups.putIfAbsent(renderer.combineId!, () => []);
+      group.add(renderer);
+      if (group.length > 1) continue;
     }
+    rendererList.add(renderer);
   }
-  if (groups == null) {
-    for (final renderer in rendererList) {
-      _paintRenderer(
-        canvas,
-        size,
-        document,
-        page,
-        info,
-        transform,
-        colorScheme,
-        renderer,
-        foreground: foreground,
-      );
-    }
-    return;
-  }
-  final paintedGroups = <String>{};
   for (final renderer in rendererList) {
-    final combineId = renderer is PenRenderer
-        ? renderer.element.combineId
+    final group = renderer is CombinableRenderer
+        ? groups[renderer.combineId]
         : null;
-    if (combineId == null) {
+    if (group == null || (group.length == 1 && !group.single.needsOwnLayer)) {
       _paintRenderer(
         canvas,
         size,
@@ -113,36 +88,12 @@ void _paintRenderers(
       );
       continue;
     }
-    if (!paintedGroups.add(combineId)) continue;
-    final group = groups[combineId]!;
-    if (group.length == 1 && !group.single.hasStrokeAndFill) {
-      _paintRenderer(
-        canvas,
-        size,
-        document,
-        page,
-        info,
-        transform,
-        colorScheme,
-        group.first,
-        foreground: foreground,
-      );
-      continue;
-    }
-    canvas.saveLayer(_groupBounds(group), Paint());
+    canvas.saveLayer(_groupBounds(group)?.shift(-transform.position), Paint());
     for (final groupedRenderer in group) {
-      _paintRenderer(
-        canvas,
-        size,
-        document,
-        page,
-        info,
-        transform,
-        colorScheme,
-        groupedRenderer,
-        foreground: foreground,
-        combined: true,
-      );
+      canvas.save();
+      groupedRenderer.transformCanvas(canvas, transform);
+      groupedRenderer.buildCombined(canvas);
+      canvas.restore();
     }
     canvas.restore();
   }
@@ -173,7 +124,8 @@ class ForegroundPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final sel = selection;
     if (renderers.isEmpty && sel == null) return;
-    transform.applyToCanvas(canvas);
+    canvas.save();
+    transform.applyRotationAndScale(canvas);
     _paintRenderers(
       canvas,
       size,
@@ -182,15 +134,13 @@ class ForegroundPainter extends CustomPainter {
       info,
       transform,
       colorScheme,
-      renderers.map(
-        (renderer) =>
-            renderer is BorrowedElementRenderer ? renderer.source : renderer,
-      ),
+      renderers,
       foreground: true,
     );
     if (sel is ElementSelection) {
       _drawSelection(canvas, size, sel);
     }
+    canvas.restore();
   }
 
   void _drawSelection(Canvas canvas, Size size, ElementSelection selection) {
@@ -203,7 +153,7 @@ class ForegroundPainter extends CustomPainter {
       viewport = viewport.translate(kNavigationRailWidth, 0);
     }
     final bounds = transform.localToGlobalRect(viewport);
-    final intersection = rect.intersect(bounds);
+    final intersection = rect.intersect(bounds).shift(-transform.position);
     if (intersection.isEmpty) return;
     canvas.drawRRect(
       RRect.fromRectAndRadius(intersection, const Radius.circular(2)),
@@ -254,14 +204,23 @@ class ViewPainter extends CustomPainter {
       canvas.drawColor(Colors.white, BlendMode.src);
     }
     canvas.save();
-    transform.applyToCanvas(canvas);
+    transform.applyRotationAndScale(canvas);
     if (renderBackground) {
       for (final e in cameraViewport.backgrounds) {
-        e.build(canvas, size, document, page, info, transform, colorScheme);
+        _paintRenderer(
+          canvas,
+          size,
+          document,
+          page,
+          info,
+          transform,
+          colorScheme,
+          e,
+        );
       }
     }
     final belowLayerImage = cameraViewport.belowLayerImage;
-    final bakedRect = cameraViewport.toRect();
+    final bakedRect = cameraViewport.toRect().shift(-transform.position);
     // Cached rasters need interpolation when rotated or rescaled on screen.
     final imagePaint = Paint()..filterQuality = FilterQuality.medium;
     if (renderBakedLayers && belowLayerImage != null) {
@@ -286,7 +245,8 @@ class ViewPainter extends CustomPainter {
         ..style = PaintingStyle.stroke
         ..color = currentAreaColor ?? colorScheme?.primary ?? Colors.green
         ..strokeWidth = areaSelectionWidth;
-      canvas.drawRect(areaRect.inflate(areaSelectionWidth / 2), paint);
+      final localArea = areaRect.shift(-transform.position);
+      canvas.drawRect(localArea.inflate(areaSelectionWidth / 2), paint);
       for (final area in page.areas) {
         if (area == currentArea || !area.rect.overlaps(visibleRect)) continue;
         if (areaRect.overlaps(area.rect)) continue;
@@ -295,9 +255,12 @@ class ViewPainter extends CustomPainter {
           ..color =
               area.color?.toColor() ?? colorScheme?.secondary ?? Colors.grey
           ..strokeWidth = areaSelectionWidth;
-        canvas.drawRect(area.rect.inflate(areaSelectionWidth / 2), areaPaint);
+        canvas.drawRect(
+          area.rect.shift(-transform.position).inflate(areaSelectionWidth / 2),
+          areaPaint,
+        );
       }
-      canvas.clipRect(areaRect);
+      canvas.clipRect(localArea);
     }
     final image = cameraViewport.image;
     if (image != null &&

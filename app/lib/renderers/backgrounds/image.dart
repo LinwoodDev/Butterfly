@@ -1,5 +1,9 @@
 part of '../renderer.dart';
 
+// A zoomed-out viewport can cover billions of repeated image or SVG tiles.
+bool _tooManyTiles(Rect viewport, double width, double height) =>
+    (viewport.width / width + 1) * (viewport.height / height + 1) > 10000;
+
 class ImageBackgroundRenderer extends Renderer<ImageBackground> {
   final AsyncResource<ui.Image> _image;
   ui.Image? get image => _image.value;
@@ -26,6 +30,9 @@ class ImageBackgroundRenderer extends Renderer<ImageBackground> {
     final sizeY = element.height * element.scaleY;
     if (sizeX <= 0 || sizeY <= 0) return;
     final viewport = transform.localToGlobalRect(Offset.zero & size);
+    if (transform.size < kMinZoom && _tooManyTiles(viewport, sizeX, sizeY)) {
+      return;
+    }
     final offsetX = (viewport.left / sizeX).floor() * sizeX;
     final offsetY = (viewport.top / sizeY).floor() * sizeY;
 

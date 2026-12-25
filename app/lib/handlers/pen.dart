@@ -193,7 +193,6 @@ class PenHandler extends Handler<PenTool> with ColoredHandler {
     if (settings.ignorePressure == .always) {
       pressure = 1;
     }
-    double zoom = data.zoomDependent ? transform.size : 1;
     final createNew = !elements.containsKey(pointer);
     if (createNew && !shouldCreate) return;
     final element = elements[pointer];
@@ -209,6 +208,9 @@ class PenHandler extends Handler<PenTool> with ColoredHandler {
     } else {
       final points = [point];
       _elementPoints[pointer] = points;
+      final zoom = editorController.transformCubit.toolScale(
+        zoomDependent: data.zoomDependent,
+      );
       elements[pointer] = PenElement(
         id: createUniqueId(),
         zoom: transform.size,
@@ -342,7 +344,7 @@ class PenHandler extends Handler<PenTool> with ColoredHandler {
           property: ShapeProperty(
             shape: const LineShape(),
             paint: data.property.paint,
-            strokeWidth: data.property.strokeWidth,
+            strokeWidth: element.property.strokeWidth,
           ),
           collection: currentCollection,
         );
@@ -387,7 +389,7 @@ class PenHandler extends Handler<PenTool> with ColoredHandler {
           property: ShapeProperty(
             shape: const CircleShape(),
             paint: data.property.paint,
-            strokeWidth: data.property.strokeWidth,
+            strokeWidth: element.property.strokeWidth,
           ),
           collection: currentCollection,
         );
@@ -419,7 +421,7 @@ class PenHandler extends Handler<PenTool> with ColoredHandler {
           property: ShapeProperty(
             shape: const RectangleShape(),
             paint: data.property.paint,
-            strokeWidth: data.property.strokeWidth,
+            strokeWidth: element.property.strokeWidth,
           ),
           collection: currentCollection,
         );
@@ -448,7 +450,7 @@ class PenHandler extends Handler<PenTool> with ColoredHandler {
           property: ShapeProperty(
             shape: const TriangleShape(),
             paint: data.property.paint,
-            strokeWidth: data.property.strokeWidth,
+            strokeWidth: element.property.strokeWidth,
           ),
           collection: currentCollection,
         );

@@ -1438,6 +1438,8 @@
   "@smoothNavigation": {
     "description": "Reduce the amount of rendering work while navigating"
   },
+  "infiniteZoom": "Unendlicher Zoom",
+  "infiniteZoomDescription": "Zoomen Sie in kleinste Details und zeichnen Sie dort weiter. Strichstärken und Radierer bleiben auf dem Bildschirm gleich groß. Rasterbilder können unscharf werden.",
   "edgePanAreaSwitching": "Bereich am Rand der Leinwand wechseln",
   "@edgePanAreaSwitching": {
     "description": "Switch areas when you pan near the edge of the canvas"

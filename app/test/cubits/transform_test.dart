@@ -1,8 +1,12 @@
 import 'dart:math';
 
+import 'package:butterfly/cubits/settings.dart';
 import 'package:butterfly/cubits/transform.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
+
+import '../helpers/mocks.dart';
 
 void main() {
   group('CameraTransform rotation', () {
@@ -57,6 +61,37 @@ void main() {
       expect(bounds.right, closeTo(106.066017178, 1e-9));
       expect(bounds.bottom, closeTo(35.355339059, 1e-9));
     });
+  });
+
+  test('navigation respects both zoom limits when Infinite Zoom changes', () {
+    final settings = MockSettingsCubit();
+    final cubit = TransformCubit(1, settings: settings);
+    addTearDown(cubit.close);
+
+    for (final (requested, extended, standard) in [
+      (0.0, kMinInfiniteZoom, kMinZoom),
+      (1e15, kMaxInfiniteZoom, kMaxZoom),
+    ]) {
+      when(() => settings.state)
+          .thenReturn(const ButterflySettings(flags: [kInfiniteZoomFlag]));
+      cubit.size(requested);
+      expect(cubit.state.size, extended);
+      cubit.slide(const Offset(100, 0), 0);
+      expect(cubit.state.size, extended);
+      cubit.teleport(const Offset(20, 30));
+      expect(cubit.state.size, extended);
+
+      when(() => settings.state).thenReturn(const ButterflySettings());
+      cubit.size(extended);
+      expect(cubit.state.size, standard);
+      expect(cubit.toolScale(), 1);
+      expect(cubit.toolScale(zoomDependent: true), standard);
+    }
+  });
+
+  test('ignores non-finite zoom levels', () {
+    const transform = CameraTransform(1, Offset.zero, 25);
+    expect(transform.withSize(double.infinity).size, 25);
   });
 
   group('CameraTransform friction', () {

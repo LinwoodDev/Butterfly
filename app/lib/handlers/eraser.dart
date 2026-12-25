@@ -128,12 +128,17 @@ class EraserHandler extends Handler<EraserTool> {
     Area? currentArea,
   ]) => [
     if (_currentPos != null)
-      EraserCursor(ToolCursorData(EraserInfo.fromEraser(data), _currentPos!)),
+      EraserCursor(
+        ToolCursorData(EraserInfo(_radius(editorController)), _currentPos!),
+      ),
     if (data.mode == .stroke)
       ..._pendingChanges.values.expand(
         (elements) => elements.map((e) => Renderer.fromInstance(e)),
       ),
   ];
+
+  double _radius(EditorController controller) =>
+      data.strokeWidth / controller.transformCubit.toolScale();
 
   @override
   Map<String, RendererState> get rendererStates => switch (data.mode) {
@@ -213,7 +218,7 @@ class EraserHandler extends Handler<EraserTool> {
     final transform = cubit.transformCubit.state;
     final locks = cubit.viewCubit.state.locks;
     final globalPos = transform.localToGlobal(position);
-    final size = data.strokeWidth;
+    final size = _radius(cubit);
     final sizeSquared = size * size;
     final shouldErase =
         gesture.lastErased == null ||

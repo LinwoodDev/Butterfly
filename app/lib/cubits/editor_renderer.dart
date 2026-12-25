@@ -364,7 +364,8 @@ class RendererCubit(
   }
 
   bool rectContains(Rect outer, Rect inner) {
-    const tolerance = precisionErrorTolerance;
+    final tolerance =
+        precisionErrorTolerance / max(1, state.cameraViewport.scale);
     return outer.left <= inner.left + tolerance &&
         outer.top <= inner.top + tolerance &&
         outer.right >= inner.right - tolerance &&
@@ -404,7 +405,13 @@ class RendererCubit(
         Offset.zero & size,
       );
       final cache = viewport.toRect();
-      if (!rectContains(cache, screen) &&
+      // A tiny detail can be entirely inside the cache but smaller than a
+      // single raster pixel. Repaint the vectors as the user zooms into it.
+      final zoomChanged =
+          controller.transformCubit.infiniteZoom &&
+          viewport.scale != controller.transformCubit.state.size;
+      final exposesContent =
+          !rectContains(cache, screen) &&
           visible.any((renderer) {
             if (_indexedUnbaked!.contains(renderer) ||
                 viewport.invisibleLayers.contains(renderer.layer) ||
@@ -413,7 +420,8 @@ class RendererCubit(
             }
             final exposed = (renderer.expandedRect ?? screen).intersect(screen);
             return !exposed.isEmpty && !rectContains(cache, exposed);
-          })) {
+          });
+      if (zoomChanged || exposesContent) {
         await unbake(controller, docState, unbakedElements: _indexedRenderers);
         if (!controller.isClosed && !bloc.isClosed) bloc.delayedBake();
         return;
