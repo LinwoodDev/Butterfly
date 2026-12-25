@@ -77,7 +77,7 @@ Versiunea nightly este disponibilă și în magazinele de aplicații. Vă rugăm
 
 Află mai multe despre versiunea nightly a Butterfly [aici](/community/nightly).
 
-:::tip[Ce fișier APK ar trebui să folosesc?]
+:::tip[What Ce fișier APK ar trebui să folosesc?]
 
 Varianta **Universal** ar trebui să funcționeze pe toate dispozitivele. Dacă vrei un APK mai mic, folosește varianta corespunzătoare arhitecturii dispozitivului tău.
 Fișierele APK **Legacy** folosesc la compilare opțiunea `useLegacyPackaging`, care comprimă bibliotecile native pentru a reduce dimensiunea APK-ului. Acest lucru poate afecta însă viteza de încărcare. Află mai multe [în documentația Android](https://developer.android.com/reference/tools/gradle-api/7.1/com/android/build/api/dsl/JniLibsPackagingOptions#uselegacypackaging).
@@ -113,7 +113,7 @@ apksigner verify --print-certs linwood-butterfly-android.apk
 
 Asigură-te că verificarea reușește și că `Signer #1 certificate SHA-256 digest` corespunde amprentei de mai sus, ignorând diferențele dintre literele mari și mici și semnele două puncte.
 
-:::note[Certificatele de semnare ale magazinelor de aplicații]
+:::note[Store certificate de semnare]
 
 Aceste amprente sunt valabile pentru APK-urile de pe GitHub. [Versiunile F-Droid](https://f-droid.org/en/packages/dev.linwood.butterfly/) sunt semnate de F-Droid cu alte certificate. Și versiunile Google Play pot folosi alt certificat de semnare.
 
