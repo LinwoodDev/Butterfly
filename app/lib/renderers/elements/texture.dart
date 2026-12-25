@@ -22,7 +22,7 @@ class TextureRenderer extends Renderer<TextureElement> {
   ]) => drawSurfaceTextureOnCanvas(
     element.texture,
     canvas,
-    1,
+    transform.size,
     Offset.zero,
     rect.size,
     rect.topLeft,

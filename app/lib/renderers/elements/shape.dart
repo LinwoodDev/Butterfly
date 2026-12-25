@@ -29,6 +29,9 @@ class ShapeRenderer extends Renderer<ShapeElement> {
 
   ShapeRenderer(super.element, [super.layer]);
 
+  @override
+  Offset paintOrigin(CameraTransform transform) => rect.center;
+
   ElementPaint get _shapeFillPaint => switch (element.property.shape) {
     CircleShape(:final fillPaint) => fillPaint,
     RectangleShape(:final fillPaint) => fillPaint,
@@ -127,7 +130,8 @@ class ShapeRenderer extends Renderer<ShapeElement> {
     final shape = element.property.shape;
     final strokeWidth = element.property.strokeWidth;
     final paint = _buildPaint();
-    final drawRect = rect.inflate(-strokeWidth / 2);
+    final origin = rect.center;
+    final drawRect = rect.shift(-origin).inflate(-strokeWidth / 2);
     if (shape is RectangleShape) {
       // Percentage-based radius
       final topLeftCornerRadius = Radius.circular(
@@ -174,8 +178,14 @@ class ShapeRenderer extends Renderer<ShapeElement> {
       }
     } else if (shape is LineShape) {
       final path = Path()
-        ..moveTo(element.firstPosition.x, element.firstPosition.y)
-        ..lineTo(element.secondPosition.x, element.secondPosition.y);
+        ..moveTo(
+          element.firstPosition.x - origin.dx,
+          element.firstPosition.y - origin.dy,
+        )
+        ..lineTo(
+          element.secondPosition.x - origin.dx,
+          element.secondPosition.y - origin.dy,
+        );
       _drawStyledPath(canvas, path, paint);
     } else if (shape is TriangleShape) {
       final points = _trianglePoints(drawRect, element);
@@ -198,6 +208,7 @@ class ShapeRenderer extends Renderer<ShapeElement> {
     final result = renderer.build(
       paint ?? element.property.paint,
       bounds,
+      origin: rect.center,
       style: effectiveStyle,
     );
     return result

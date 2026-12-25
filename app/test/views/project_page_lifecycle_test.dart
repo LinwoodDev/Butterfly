@@ -9,6 +9,7 @@ import 'package:butterfly/api/open.dart';
 import 'package:butterfly/bloc/document_bloc.dart';
 import 'package:butterfly/cubits/editor_controller.dart';
 import 'package:butterfly/cubits/settings.dart';
+import 'package:butterfly/cubits/transform.dart';
 import 'package:butterfly/dialogs/display_calibration.dart';
 import 'package:butterfly/dialogs/file_system/move.dart';
 import 'package:butterfly/dialogs/import/add.dart';
@@ -1356,6 +1357,96 @@ void main() {
       isNull,
     );
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('infinite zoom keeps new pen strokes the same width on screen', (
+    tester,
+  ) async {
+    when(() => settingsCubit.state).thenReturn(
+      const ButterflySettings(
+        defaultTemplate: 'default',
+        flags: ['infiniteZoom'],
+      ),
+    );
+    final editor = await openEditor(tester);
+    final bloc = observer.lastDocumentBloc!;
+    await editor.toolCubit.changeTool(editor, bloc, index: 1, allowBake: false);
+    await tester.pumpAndSettle();
+    final viewport = find.byType(MainViewViewport);
+    final center = tester.getCenter(viewport);
+    final cursor = tester.getSize(viewport).center(Offset.zero);
+    const zooms = [1.0, kMaxInfiniteZoom, kMinInfiniteZoom];
+    for (final zoom in zooms) {
+      editor.transformCubit.size(zoom, cursor);
+      await tester.pumpAndSettle();
+      final stroke = await tester.startGesture(
+        center,
+        kind: PointerDeviceKind.mouse,
+      );
+      await stroke.moveBy(const Offset(50, 30));
+      await stroke.up();
+      await tester.pumpAndSettle();
+    }
+    final strokes = (bloc.state as DocumentLoadSuccess).page.content
+        .whereType<PenElement>();
+    expect(strokes.map((e) => e.zoom), zooms);
+    for (final stroke in strokes) {
+      expect(
+        stroke.property.strokeWidth * stroke.zoom!,
+        closeTo(strokes.first.property.strokeWidth, 1e-6),
+      );
+      expect(
+        (stroke.points.last.x - stroke.points.first.x) * stroke.zoom!,
+        closeTo(50, stroke.zoom == kMaxInfiniteZoom ? .1 : .001),
+      );
+    }
+    await tester.pump(const Duration(seconds: 4));
+  });
+
+  testWidgets('infinite zoom keeps the slider, input and shortcuts in sync', (
+    tester,
+  ) async {
+    when(() => settingsCubit.state).thenReturn(
+      const ButterflySettings(
+        defaultTemplate: 'default',
+        flags: ['infiniteZoom'],
+        zoomStep: .1,
+      ),
+    );
+    final camera = (await openEditor(tester)).transformCubit;
+    final slider = tester.widget<Slider>(
+      find.descendant(
+        of: find.byKey(const ValueKey('camera-zoom')),
+        matching: find.byType(Slider),
+      ),
+    );
+    slider.onChanged!((slider.min + slider.max) / 2);
+    await tester.pumpAndSettle();
+    expect(
+      camera.state.size,
+      closeTo(sqrt(kMinInfiniteZoom * kMaxInfiniteZoom), 1e-6),
+    );
+    slider.onChanged!(slider.min);
+    await tester.pumpAndSettle();
+    expect(camera.state.size, kMinInfiniteZoom);
+    expect(
+      tester.widget<TextField>(cameraField('Zoom')).controller!.text,
+      '0.000001',
+    );
+    await tester.tap(cameraButton('Zoom in'));
+    await tester.pumpAndSettle();
+    expect(camera.state.size, closeTo(kMinInfiniteZoom * 1.1, 1e-15));
+
+    await tester.enterText(cameraField('Zoom'), '100000');
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.pumpAndSettle();
+    expect(camera.state.size, 1000);
+    Actions.invoke(
+      tester.element(find.byType(ZoomView)),
+      const ZoomIntent(reverse: true),
+    );
+    await tester.pumpAndSettle();
+    expect(camera.state.size, closeTo(900, 1e-9));
   });
 
   testWidgets('calibrated 100% preserves A4 sizing and the camera at DPR 2', (

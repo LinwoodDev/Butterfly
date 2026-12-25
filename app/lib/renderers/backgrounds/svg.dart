@@ -44,6 +44,9 @@ class SvgBackgroundRenderer extends Renderer<SvgBackground> {
     final sizeY = element.height * element.scaleY;
     if (sizeX <= 0 || sizeY <= 0) return;
     final viewport = transform.localToGlobalRect(Offset.zero & size);
+    if (transform.size < kMinZoom && _tooManyTiles(viewport, sizeX, sizeY)) {
+      return;
+    }
     final offsetX = (viewport.left / sizeX).floor() * sizeX;
     final offsetY = (viewport.top / sizeY).floor() * sizeY;
     for (var x = offsetX; x < viewport.right; x += sizeX) {

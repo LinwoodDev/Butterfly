@@ -180,6 +180,33 @@ void main() {
     });
   }
 
+  test('zooming out hides only grid lines spaced less than a pixel apart', () {
+    final paper = TextureBackgroundRenderer(
+      TextureBackground(
+        texture: const SurfaceTexture.pattern(boxWidth: 40, boxHeight: 40),
+      ),
+    );
+    final grid = GridRenderer(
+      GridTool(xSize: 40, ySize: 40, zoomDependent: true),
+    );
+    for (final renderer in <Renderer>[paper, grid]) {
+      for (final zoom in [.01, .05]) {
+        final canvas = TestRecordingCanvas();
+        renderer.build(
+          canvas,
+          const Size(100, 100),
+          NoteData(Archive()),
+          const DocumentPage(),
+          const DocumentInfo(),
+          CameraTransform(1, Offset.zero, zoom),
+        );
+        final calls = canvas.invocations.map((e) => e.invocation.memberName);
+        expect(calls.contains(#drawLine), zoom == .05);
+        if (renderer == paper) expect(calls, contains(#drawRect));
+      }
+    }
+  });
+
   for (final zoomDependent in [true, false]) {
     for (final positionDependent in [true, false]) {
       test(

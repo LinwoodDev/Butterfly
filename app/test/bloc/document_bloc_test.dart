@@ -312,7 +312,7 @@ void main() {
 
     editorController = EditorController(
       settingsCubit,
-      TransformCubit(1),
+      TransformCubit(1, settings: settingsCubit),
       CameraViewport.unbaked(),
     );
     windowCubit = WindowCubit(fullScreen: false);
@@ -2460,6 +2460,62 @@ void main() {
 
     expect(existingRenderer.buildCalls, existingBuildsAfterReset);
     expect(addedRenderer.buildCalls, greaterThan(0));
+  });
+
+  test('zooming into a cached stroke reveals the drawing inside it', () async {
+    when(() => settingsCubit.state).thenReturn(
+      const ButterflySettings(autosave: false, flags: [kInfiniteZoomFlag]),
+    );
+    const size = Size(100, 100);
+    const center = Offset(50, 50);
+    const zoom = 1e8;
+    final camera = editorController.transformCubit;
+    final renderer = editorController.rendererCubit;
+    camera.teleport(const Offset(1000, 1000));
+    PenElement line(String id, double scale, SRGBColor color) => PenElement(
+      id: id,
+      zoom: scale,
+      property: PenProperty(
+        strokeWidth: 10 / scale,
+        thinning: 0,
+        paint: ElementPaint.solid(color: color),
+      ),
+      points: [
+        for (final dx in [-30, -10, 10, 30]) PathPoint(1050 + dx / scale, 1050),
+      ],
+    );
+    bloc.add(
+      ElementsCreated([
+        line('outer', 1, const SRGBColor(0xFFFF0000)),
+        line('inner', zoom, const SRGBColor(0xFF0000FF)),
+      ]),
+    );
+    await _settleBlocEvents();
+    final state = bloc.state as DocumentLoadSuccess;
+    await renderer.bake(editorController, state, viewportSize: size);
+    expect(renderer.state.cameraViewport.baked, isTrue);
+    camera.zoom(zoom, center);
+    await renderer.updateVisibleElements(editorController, bloc);
+
+    Future<void> checkDetail() async {
+      final pixels = await _renderViewportPixels(state, editorController, size);
+      Color sample(int y) {
+        final index = (100 * y + 50) * 4;
+        return Color.fromARGB(
+          255,
+          pixels[index],
+          pixels[index + 1],
+          pixels[index + 2],
+        );
+      }
+
+      expect(sample(50), const Color(0xFF0000FF));
+      expect(sample(60), const Color(0xFFFF0000));
+    }
+
+    await checkDetail();
+    await renderer.bake(editorController, state, viewportSize: size);
+    await checkDetail();
   });
 
   test(

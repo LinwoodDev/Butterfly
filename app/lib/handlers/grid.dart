@@ -56,7 +56,7 @@ class GridRenderer extends Renderer<GridTool> {
       ..strokeWidth = element.stroke / transform.size
       ..color = element.color.toColor();
     final dx = grid.spacing.dx;
-    if (dx > 0) {
+    if (dx * transform.size >= 1) {
       final first =
           ((bounds.left - grid.origin.dx) / dx).floor() * dx + grid.origin.dx;
       for (var x = first; x <= bounds.right; x += dx) {
@@ -64,7 +64,7 @@ class GridRenderer extends Renderer<GridTool> {
       }
     }
     final dy = grid.spacing.dy;
-    if (dy > 0) {
+    if (dy * transform.size >= 1) {
       final first =
           ((bounds.top - grid.origin.dy) / dy).floor() * dy + grid.origin.dy;
       for (var y = first; y <= bounds.bottom; y += dy) {

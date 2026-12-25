@@ -1,5 +1,5 @@
 import 'package:butterfly/cubits/editor_controller.dart';
-import 'package:butterfly/cubits/settings.dart';
+import 'package:butterfly/cubits/transform.dart';
 import 'package:butterfly/services/display_calibration.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
@@ -40,7 +40,8 @@ class ZoomAction extends Action<ZoomIntent> {
 
   ZoomAction(this.context);
 
-  static double step(ButterflySettings settings) => settings.zoomStep;
+  static double step(TransformCubit camera, double step, double reference) =>
+      step * (camera.infiniteZoom ? camera.state.size : reference);
 
   @override
   void invoke(ZoomIntent intent) {
@@ -51,7 +52,11 @@ class ZoomAction extends Action<ZoomIntent> {
     );
     final transformCubit = cubit.transformCubit;
     final reference = displayZoom(context);
-    final step = ZoomAction.step(cubit.settingsCubit.state) * reference;
+    final step = ZoomAction.step(
+      transformCubit,
+      cubit.settingsCubit.state.zoomStep,
+      reference,
+    );
     cubit.transformCubit.sizeConstrained(
       intent.reset
           ? reference

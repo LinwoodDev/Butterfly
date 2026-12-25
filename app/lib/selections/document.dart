@@ -306,8 +306,16 @@ class _UtilitiesViewState extends State<_UtilitiesView>
                         header: Text(AppLocalizations.of(context).zoom),
                         value: transformState.size / reference * 100,
                         defaultValue: 100,
-                        min: kMinZoom / reference * 100,
-                        max: kMaxZoom / reference * 100,
+                        min:
+                            context.read<TransformCubit>().zoomLimits.min /
+                            reference *
+                            100,
+                        // Keep the linear slider useful at ordinary scales.
+                        // ExactSlider also accepts typed values beyond this range.
+                        max:
+                            max(kMaxZoom, transformState.size) /
+                            reference *
+                            100,
                         sliderStep: reference == 1 ? 1 : null,
                         onChangeEnd: (value) {
                           final size = context

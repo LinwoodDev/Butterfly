@@ -11,6 +11,7 @@ import 'package:butterfly/api/open.dart';
 import 'package:butterfly/api/system_information.dart';
 import 'package:butterfly/dialogs/bug_report.dart';
 import 'package:butterfly/cubits/settings.dart';
+import 'package:butterfly/cubits/transform.dart';
 import 'package:butterfly/dialogs/input.dart';
 import 'package:butterfly/dialogs/collaboration/options.dart';
 import 'package:butterfly/main.dart';

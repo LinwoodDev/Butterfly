@@ -698,7 +698,7 @@ class ImportService(
         .map((e) => e.copyWith(id: createUniqueId()))
         .map((e) => Renderer.fromInstance(e))
         .toList();
-    final transformCubit = TransformCubit(1, position);
+    final transformCubit = TransformCubit(1, position: firstPos);
     final assetService = AssetService();
     await Future.wait(
       renderers.map(

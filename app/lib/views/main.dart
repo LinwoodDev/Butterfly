@@ -556,7 +556,10 @@ class _ProjectPageState extends State<ProjectPage> with WidgetsBindingObserver {
           settingsCubit.state.imageCacheSizeMiB,
         ),
       );
-      final transformCubit = TransformCubit(pixelRatio);
+      final transformCubit = TransformCubit(
+        pixelRatio,
+        settings: settingsCubit,
+      );
       transformCubit.teleport(
         Offset(
           initialSession.camera.positionX,

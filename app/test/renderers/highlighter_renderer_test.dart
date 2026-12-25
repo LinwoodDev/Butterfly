@@ -2,6 +2,7 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:archive/archive.dart';
+import 'package:butterfly/cubits/transform.dart';
 import 'package:butterfly/models/viewport.dart';
 import 'package:butterfly/renderers/renderer.dart';
 import 'package:butterfly/view_painter.dart';
@@ -32,6 +33,7 @@ PenRenderer _renderer(String id, {String? combineId}) => PenRenderer(
 
 Future<Uint8List> _render(
   List<PenRenderer> renderers, {
+  CameraTransform transform = const CameraTransform(),
   ui.Color background = const ui.Color(0xFFFFFFFF),
 }) async {
   final recorder = ui.PictureRecorder();
@@ -41,6 +43,7 @@ Future<Uint8List> _render(
     const DocumentPage(),
     const DocumentInfo(),
     renderBackground: false,
+    transform: transform,
     cameraViewport: CameraViewport.unbaked(
       unbakedElements: renderers,
       visibleElements: renderers,
@@ -70,6 +73,36 @@ List<int> _pixelAt(Uint8List pixels, int x, int y) {
 }
 
 void main() {
+  test(
+    'tiny strokes keep their width and position far from the origin',
+    () async {
+      const zoom = kMaxInfiniteZoom;
+      const camera = CameraTransform(1, ui.Offset(1234.56, 789.12), zoom);
+      PenRenderer detail(String id) => PenRenderer(
+        PenElement(
+          id: id,
+          combineId: 'detail',
+          zoom: zoom,
+          property: _property.copyWith(strokeWidth: 20 / zoom),
+          points: [
+            for (final x in [20, 40, 60, 80])
+              PathPoint(
+                camera.position.dx + x / zoom,
+                camera.position.dy + 50 / zoom,
+              ),
+          ],
+        ),
+      );
+      final pixels = await _render([
+        detail('a'),
+        detail('b'),
+      ], transform: camera);
+      expect(_greenAtCenter(pixels), closeTo(127, 1));
+      expect(_pixelAt(pixels, 50, 42)[1], closeTo(127, 1));
+      expect(_pixelAt(pixels, 50, 38)[1], 255);
+    },
+  );
+
   test('combined highlights do not darken their overlap', () async {
     final stroke = _renderer('single');
     expect(stroke.rect.top, lessThan(50));
