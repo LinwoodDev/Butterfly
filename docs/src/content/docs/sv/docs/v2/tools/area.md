@@ -8,11 +8,15 @@ En översikt över hur områden fungerar finns under [Områden](../../areas).
 
 ## Åtgärder
 
-|           Mus          |    Pekskärm   |         Åtgärd        |
-| :--------------------: | :-----------: | :-------------------: |
-|  Vänsterklicka och dra | Tryck och dra | Skapa ett nytt område |
-| Klicka med mittknappen |  Två fingrar  |     Flytta ritytan    |
-|       Högerklicka      |   Långtryck   |    Redigera område    |
+| Mus                                     | Pekskärm                   | Åtgärd                                  |
+| :-------------------------------------- | :------------------------- | :-------------------------------------- |
+| Dra från en tom plats                   | Dra från en tom plats      | Skapa ett nytt område                   |
+| Dra inuti ett område                    | Dra inuti ett område       | Flytta området och dess innehåll        |
+| Klicka på ett område                    | Tryck på ett område        | Visa storlekshandtag                    |
+| Dra i ett handtag                       | Dra i ett handtag          | Ändra områdets storlek                  |
+| Håll ned mittenknappen på musen och dra | Två fingrar                | Flytta ritytan                          |
+| **Ctrl** + dra                          | Tryck, håll kvar och dra   | Skapa ett område inuti ett annat område |
+| Högerklicka                             | Tryck, håll kvar och släpp | Redigera området                        |
 
 ## Inställningar {#configuration}
 

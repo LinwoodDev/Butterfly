@@ -1442,6 +1442,10 @@
   "@edgePanAreaSwitching": {
     "description": "Switch areas when you pan near the edge of the canvas"
   },
+  "infiniteZoom": "Obegränsad zoom",
+  "@infiniteZoom": {
+    "description": "Allow zooming beyond the standard maximum"
+  },
   "useAndroidSaf": "Använd Androids SAF",
   "exact": "Exakt",
   "@exact": {
@@ -1743,8 +1747,9 @@
   "onStartupNewNoteDescription": "Skapar en ny anteckning när Butterfly startar.",
   "floatingEditor": "Flytande redigerare",
   "floatingEditorDescription": "Visar redigerarens kontroller ovanpå ritytan på breda skärmar.",
-  "smoothNavigationDescription": "Gör att panorering och zoomning känns smidigare genom att förenkla duken medan den rör sig.",
+  "smoothNavigationDescription": "Ger mjukare rullning och zoomning med mushjulet och låter ritytan glida vidare efter en gest.",
   "edgePanAreaSwitchingDescription": "Byter till ett angränsande område när du panorerar nära kanten av duken.",
+  "infiniteZoomDescription": "Zooma in på de minsta detaljerna och fortsätt rita. Pennor, former och suddgummin behåller sin storlek på skärmen. Rasterbilder kan bli suddiga.",
   "collaborationDescription": "Tillåter flera personer att redigera samma anteckning tillsammans i realtid.",
   "verbose": "Utförlig",
   "showVerboseLogsDescription": "Inkluderar detaljerade diagnostiska meddelanden i loggvyn och konsolen. Dessa meddelanden kan hjälpa vid felsökning av ett problem.",

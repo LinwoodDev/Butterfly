@@ -1442,6 +1442,10 @@
   "@edgePanAreaSwitching": {
     "description": "Switch areas when you pan near the edge of the canvas"
   },
+  "infiniteZoom": "असीमित ज़ूम",
+  "@infiniteZoom": {
+    "description": "Allow zooming beyond the standard maximum"
+  },
   "useAndroidSaf": "Android SAF इस्तेमाल करें",
   "exact": "सटीक",
   "@exact": {
@@ -1743,8 +1747,9 @@
   "onStartupNewNoteDescription": "Butterfly शुरू होने पर नया नोट बनता है।",
   "floatingEditor": "फ़्लोटिंग एडिटर",
   "floatingEditorDescription": "चौड़ी स्क्रीन पर एडिटर के नियंत्रण कैनवस के ऊपर तैरते हैं।",
-  "smoothNavigationDescription": "खिसकाने और ज़ूम को सहज बनाने के लिए गति के दौरान कैनवस का दृश्य सरल हो जाता है।",
+  "smoothNavigationDescription": "माउस व्हील से स्क्रॉल और ज़ूम करना ज़्यादा सहज हो जाता है। जेस्चर के बाद कैनवस थोड़ा और खिसककर धीरे से रुकता है।",
   "edgePanAreaSwitchingDescription": "कैनवस के किनारे के पास खिसकाने पर बगल का क्षेत्र खुलता है।",
+  "infiniteZoomDescription": "बारीक से बारीक हिस्से पर ज़ूम इन करके चित्र बनाते रहें। स्क्रीन पर पेन, आकृतियों और इरेज़र का आकार वही रहता है। रास्टर चित्र धुँधले दिख सकते हैं।",
   "collaborationDescription": "एक ही नोट को कई लोग एक साथ रीयल टाइम में बदल सकते हैं।",
   "verbose": "विस्तृत",
   "showVerboseLogsDescription": "लॉग और कंसोल में निदान के विस्तृत संदेश दिखते हैं। इनसे समस्याएँ सुलझाने में मदद मिल सकती है।",

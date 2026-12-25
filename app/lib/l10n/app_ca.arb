@@ -1442,6 +1442,10 @@
   "@edgePanAreaSwitching": {
     "description": "Switch areas when you pan near the edge of the canvas"
   },
+  "infiniteZoom": "Zoom infinit",
+  "@infiniteZoom": {
+    "description": "Allow zooming beyond the standard maximum"
+  },
   "useAndroidSaf": "Utilitza el SAF d’Android",
   "exact": "Exacte",
   "@exact": {
@@ -1743,8 +1747,9 @@
   "onStartupNewNoteDescription": "Crea una nota nova en iniciar Butterfly.",
   "floatingEditor": "Editor flotant",
   "floatingEditorDescription": "Mostra els controls de l’editor damunt del llenç en pantalles amples.",
-  "smoothNavigationDescription": "Simplifica el llenç mentre es mou per fer més fluids el desplaçament i el zoom.",
+  "smoothNavigationDescription": "Fa més fluids el desplaçament i el zoom amb la roda del ratolí i permet que el llenç continuï lliscant per inèrcia en acabar un gest.",
   "edgePanAreaSwitchingDescription": "Passa a una àrea veïna quan et desplaces prop de la vora del llenç.",
+  "infiniteZoomDescription": "Amplia els detalls més petits i continua dibuixant. Els bolígrafs, les formes i els esborradors mantenen la mida a la pantalla. Les imatges de mapa de bits poden quedar borroses.",
   "collaborationDescription": "Permet que diverses persones editin la mateixa nota alhora i en temps real.",
   "verbose": "Detallat",
   "showVerboseLogsDescription": "Inclou missatges de diagnòstic detallats al registre i a la consola per ajudar a resoldre problemes.",

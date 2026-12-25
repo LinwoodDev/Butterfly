@@ -1442,6 +1442,10 @@
   "@edgePanAreaSwitching": {
     "description": "Switch areas when you pan near the edge of the canvas"
   },
+  "infiniteZoom": "Neomezené přiblížení",
+  "@infiniteZoom": {
+    "description": "Allow zooming beyond the standard maximum"
+  },
   "useAndroidSaf": "Použít Android SAF",
   "exact": "Přesné",
   "@exact": {
@@ -1743,8 +1747,9 @@
   "onStartupNewNoteDescription": "Po spuštění Butterfly vytvoří novou poznámku.",
   "floatingEditor": "Plovoucí editor",
   "floatingEditorDescription": "Plovoucí editor ovládá plátno na širokých obrazovkách.",
-  "smoothNavigationDescription": "Zjednodušením plátna během pohybu panování a přiblížění se cítí plynulé.",
+  "smoothNavigationDescription": "Zajistí plynulé posouvání a přibližování kolečkem myši. Po dokončení gesta se plátno ještě chvíli pohybuje setrvačností.",
   "edgePanAreaSwitchingDescription": "Přepne do sousední oblasti, když se poblíž okraje plátna.",
+  "infiniteZoomDescription": "Přibližte si i ty nejmenší detaily a pokračujte v kreslení. Tužky, tvary a gumy si na obrazovce zachovají svou velikost. Rastrové obrázky mohou být rozmazané.",
   "collaborationDescription": "Umožňuje více lidí upravovat stejnou poznámku společně v reálném čase.",
   "verbose": "Podrobné",
   "showVerboseLogsDescription": "Obsahuje podrobné diagnostické zprávy v zobrazení logu a konzoli. Tyto zprávy mohou pomoci při řešení problému.",

@@ -8,11 +8,15 @@ Alanların nasıl çalıştığını öğrenmek için [Alanlar](../../areas) bö
 
 ## Eylemler
 
-|          Fare         |      Dokunma     |          Eylem          |
-| :-------------------: | :--------------: | :---------------------: |
-| Sola tıkla ve sürükle | Dokun ve sürükle | Yeni bir alan oluşturma |
-|      Ortaya tıkla     |    İki parmak    |       Tuvali taşı       |
-|       Sağa tıkla      |   Uzun dokunma   |      Alanı düzenle      |
+| Fare                                      | Dokunma                              | Eylem                                  |
+| :---------------------------------------- | :----------------------------------- | :------------------------------------- |
+| Boş bir yerden başlayarak sürükleyin      | Boş bir yerden başlayarak sürükleyin | Yeni bir alan oluşturma                |
+| Alanın içinde sürükleyin                  | Alanın içinde sürükleyin             | Alanı içeriğiyle birlikte taşıma       |
+| Alana tıklayın                            | Alana dokunun                        | Boyutlandırma tutamaçlarını gösterme   |
+| Bir tutamacı sürükleyin                   | Bir tutamacı sürükleyin              | Alanı yeniden boyutlandırma            |
+| Orta tuşu basılı tutarak sürükleyin       | İki parmak                           | Tuvali kaydırma                        |
+| **Ctrl** tuşunu basılı tutarak sürükleyin | Uzun basıp sürükleyin                | Başka bir alanın içinde alan oluşturma |
+| Sağa tıkla                                | Uzun basıp parmağınızı kaldırın      | Alanı düzenleme                        |
 
 ## Ayarlar {#configuration}
 

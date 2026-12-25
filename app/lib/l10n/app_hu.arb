@@ -1442,6 +1442,10 @@
   "@edgePanAreaSwitching": {
     "description": "Switch areas when you pan near the edge of the canvas"
   },
+  "infiniteZoom": "Korlátlan nagyítás",
+  "@infiniteZoom": {
+    "description": "Allow zooming beyond the standard maximum"
+  },
   "useAndroidSaf": "Android SAF használata",
   "exact": "Pontos",
   "@exact": {
@@ -1743,8 +1747,9 @@
   "onStartupNewNoteDescription": "A Butterfly indításakor új jegyzetet hoz létre.",
   "floatingEditor": "Lebegő szerkesztő",
   "floatingEditorDescription": "Széles képernyőn a szerkesztő vezérlői a vászon felett lebegnek.",
-  "smoothNavigationDescription": "Mozgás közben egyszerűsíti a vászon megjelenítését, így gördülékenyebb a pásztázás és a nagyítás.",
+  "smoothNavigationDescription": "Egyenletesebbé teszi az egérgörgővel végzett görgetést és nagyítást. A kézmozdulat végén a vászon még egy kicsit továbbcsúszik.",
   "edgePanAreaSwitchingDescription": "A vászon széléhez közelítve átvált a szomszédos területre.",
+  "infiniteZoomDescription": "Nagyítsa fel a legapróbb részleteket is, és folytassa a rajzolást. A tollak, alakzatok és radírok mérete a képernyőn változatlan marad. A raszterképek elmosódottá válhatnak.",
   "collaborationDescription": "Többen is szerkeszthetik ugyanazt a jegyzetet valós időben.",
   "verbose": "Részletes",
   "showVerboseLogsDescription": "Részletes diagnosztikai üzeneteket jelenít meg a naplóban és a konzolon a hibaelhárítás megkönnyítésére.",

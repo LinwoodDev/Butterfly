@@ -1442,6 +1442,10 @@
   "@edgePanAreaSwitching": {
     "description": "Switch areas when you pan near the edge of the canvas"
   },
+  "infiniteZoom": "זום ללא הגבלה",
+  "@infiniteZoom": {
+    "description": "Allow zooming beyond the standard maximum"
+  },
   "useAndroidSaf": "שימוש ב־SAF של Android",
   "exact": "מדויק",
   "@exact": {
@@ -1743,8 +1747,9 @@
   "onStartupNewNoteDescription": "יצירת פתק חדש בהפעלת Butterfly.",
   "floatingEditor": "עורך צף",
   "floatingEditorDescription": "הצפת פקדי העריכה מעל משטח הציור במסכים רחבים.",
-  "smoothNavigationDescription": "פישוט תצוגת משטח הציור בזמן תנועה להזזה ולזום חלקים יותר.",
+  "smoothNavigationDescription": "מאפשר גלילה ושינוי זום בצורה חלקה יותר באמצעות גלגלת העכבר. משטח הציור ממשיך לנוע מעט גם לאחר סיום המחווה.",
   "edgePanAreaSwitchingDescription": "מעבר לאזור סמוך בהזזה ליד קצה משטח הציור.",
+  "infiniteZoomDescription": "אפשר להגדיל גם את הפרטים הקטנים ביותר ולהמשיך לצייר. העטים, הצורות והמחקים שומרים על גודלם על המסך. תמונות מבוססות פיקסלים עלולות להיראות מטושטשות.",
   "collaborationDescription": "אפשרות לערוך יחד את אותו פתק בזמן אמת.",
   "verbose": "מפורט",
   "showVerboseLogsDescription": "הצגת הודעות אבחון מפורטות ביומן ובמסוף כדי לסייע בפתרון תקלות.",

@@ -1442,6 +1442,10 @@
   "@edgePanAreaSwitching": {
     "description": "Switch areas when you pan near the edge of the canvas"
   },
+  "infiniteZoom": "Zoom nelimitat",
+  "@infiniteZoom": {
+    "description": "Allow zooming beyond the standard maximum"
+  },
   "useAndroidSaf": "Folosește Android SAF",
   "exact": "Exact",
   "@exact": {
@@ -1743,8 +1747,9 @@
   "onStartupNewNoteDescription": "Creează o notă nouă la pornirea aplicației Butterfly.",
   "floatingEditor": "Editor plutitor",
   "floatingEditorDescription": "Afișează comenzile editorului deasupra pânzei pe ecranele mari.",
-  "smoothNavigationDescription": "Simplifică afișarea pânzei în timpul deplasării pentru o navigare mai fluidă.",
+  "smoothNavigationDescription": "Face mai fluide derularea și schimbarea nivelului de zoom cu rotița mouse-ului. După încheierea unui gest, pânza continuă să alunece puțin.",
   "edgePanAreaSwitchingDescription": "Trece la o zonă vecină când te deplasezi spre marginea pânzei.",
+  "infiniteZoomDescription": "Mărește cele mai mici detalii și continuă să desenezi. Stilourile, formele și radierele își păstrează dimensiunea pe ecran. Imaginile raster pot apărea neclare.",
   "collaborationDescription": "Permite mai multor persoane să editeze aceeași notă împreună în timp real.",
   "verbose": "Detaliat",
   "showVerboseLogsDescription": "Include mesaje detaliate de diagnosticare în jurnal și în consolă. Aceste mesaje pot ajuta la depanarea unei probleme.",

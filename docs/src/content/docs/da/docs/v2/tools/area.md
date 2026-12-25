@@ -8,11 +8,15 @@ Læs om områder under [Områder](../../areas).
 
 ## Handlinger
 
-|               Mus               |   Berøring   |       Handling      |
-| :-----------------------------: | :----------: | :-----------------: |
-|       Venstreklik og træk       | Tryk og træk | Opret et nyt område |
-| Klik med den midterste museknap |   To fingre  |     Flyt lærred     |
-|            Højreklik            |  Langt tryk  |    Rediger område   |
+| Mus                                       | Berøring                 | Handling                          |
+| :---------------------------------------- | :----------------------- | :-------------------------------- |
+| Træk fra et tomt sted                     | Træk fra et tomt sted    | Opret et nyt område               |
+| Træk inde i et område                     | Træk inde i et område    | Flyt området og dets indhold      |
+| Klik på et område                         | Tryk på et område        | Vis størrelseshåndtag             |
+| Træk i et håndtag                         | Træk i et håndtag        | Tilpas områdets størrelse         |
+| Hold den midterste museknap nede, og træk | To fingre                | Flyt lærredet                     |
+| **Ctrl** + træk                           | Tryk, hold nede, og træk | Opret et område i et andet område |
+| Højreklik                                 | Tryk, hold nede, og slip | Rediger området                   |
 
 ## Indstillinger {#configuration}
 

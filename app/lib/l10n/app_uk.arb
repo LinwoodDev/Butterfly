@@ -1442,6 +1442,10 @@
   "@edgePanAreaSwitching": {
     "description": "Switch areas when you pan near the edge of the canvas"
   },
+  "infiniteZoom": "Необмежене збільшення",
+  "@infiniteZoom": {
+    "description": "Allow zooming beyond the standard maximum"
+  },
   "useAndroidSaf": "Використовувати Android SAF",
   "exact": "Точно",
   "@exact": {
@@ -1743,8 +1747,9 @@
   "onStartupNewNoteDescription": "Створює нову нотатку під час запуску Butterfly.",
   "floatingEditor": "Плавучий редактор",
   "floatingEditorDescription": "На широких екранах розміщує елементи керування редактором поверх полотна.",
-  "smoothNavigationDescription": "Робить панорамування й масштабування плавнішими, спрощуючи відображення полотна під час руху.",
+  "smoothNavigationDescription": "Робить прокручування й масштабування коліщатком миші плавнішими. Після завершення жесту полотно продовжує рухатися за інерцією.",
   "edgePanAreaSwitchingDescription": "Перемикає на сусідню область під час панорамування біля краю полотна.",
+  "infiniteZoomDescription": "Збільшуйте найдрібніші деталі й продовжуйте малювати. Розмір ручок, фігур і гумок на екрані не змінюється. Растрові зображення можуть виглядати розмитими.",
   "collaborationDescription": "Дає змогу кільком людям разом редагувати ту саму нотатку в реальному часі.",
   "verbose": "Докладно",
   "showVerboseLogsDescription": "Додає докладні діагностичні повідомлення до журналу й консолі. Вони можуть допомогти знайти причину проблеми.",

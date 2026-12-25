@@ -8,11 +8,15 @@ Přehled práce s oblastmi najdete v části [Oblasti](../../areas).
 
 ## Akce
 
-|                     Myš                     |      Dotkněte se      |          Akce         |
-| :-----------------------------------------: | :-------------------: | :-------------------: |
-| Kliknutím levým tlačítkem myši a přetažením | Klepněte a přetáhněte | Vytvořit novou oblast |
-|              Kliknutí na střed              |       Dva prsty       |    Přesunout plátno   |
-|          Kliknutí pravým tlačítkem          |   Dlouhým poklepáním  |     Upravit oblast    |
+| Myš                          | Dotkněte se               | Akce                                |
+| :--------------------------- | :------------------------ | :---------------------------------- |
+| Tažení z prázdného místa     | Tažení z prázdného místa  | Vytvořit novou oblast               |
+| Tažení uvnitř oblasti        | Tažení uvnitř oblasti     | Přesunout oblast i s obsahem        |
+| Kliknutí na oblast           | Klepnutí na oblast        | Zobrazit úchyty pro změnu velikosti |
+| Tažení za úchyt              | Tažení za úchyt           | Změnit velikost oblasti             |
+| Tažení prostředním tlačítkem | Dva prsty                 | Posunout plátno                     |
+| **Ctrl** + tažení            | Podržení prstu a tažení   | Vytvořit oblast uvnitř jiné oblasti |
+| Kliknutí pravým tlačítkem    | Podržení a zvednutí prstu | Upravit oblast                      |
 
 ## Nastavení {#configuration}
 

@@ -8,11 +8,15 @@ Para entender cómo funcionan las áreas, consulta [Áreas](../../areas).
 
 ## Acciones
 
-|           Ratón           |      Pulsar     |        Acción        |
-| :-----------------------: | :-------------: | :------------------: |
-| Clic izquierdo y arrastre | Toca y arrastra | Crear una nueva área |
-|        Clic central       |    Dos dedos    |     Mover lienzo     |
-|        Clic derecho       | Pulsación larga |      Editar área     |
+| Ratón                                  | Pulsar                           | Acción                                       |
+| :------------------------------------- | :------------------------------- | :------------------------------------------- |
+| Arrastrar desde un espacio vacío       | Arrastrar desde un espacio vacío | Crear una nueva área                         |
+| Arrastrar dentro de un área            | Arrastrar dentro de un área      | Mover el área y su contenido                 |
+| Hacer clic en un área                  | Tocar un área                    | Mostrar los tiradores para cambiar el tamaño |
+| Arrastrar un tirador                   | Arrastrar un tirador             | Cambiar el tamaño del área                   |
+| Arrastrar con el botón central pulsado | Dos dedos                        | Desplazar el lienzo                          |
+| **Ctrl** + arrastrar                   | Mantener pulsado y arrastrar     | Crear un área dentro de otra                 |
+| Clic derecho                           | Mantener pulsado y soltar        | Editar el área                               |
 
 ## Ajustes {#configuration}
 

@@ -8,11 +8,15 @@ Pour comprendre le fonctionnement des zones, consultez [Zones](../../areas).
 
 ## Actions
 
-|         Souris         |          Toucher          |          Action         |
-| :--------------------: | :-----------------------: | :---------------------: |
-| Clic gauche et glissez | Tapotez et faites glisser | Créer une nouvelle zone |
-|      Clic central      |        Deux doigts        |    Déplacer la toile    |
-|       Clic droit       |         Appui long        |     Modifier la zone    |
+| Souris                                 | Toucher                                | Action                                     |
+| :------------------------------------- | :------------------------------------- | :----------------------------------------- |
+| Faire glisser depuis un espace vide    | Faire glisser depuis un espace vide    | Créer une nouvelle zone                    |
+| Faire glisser à l’intérieur d’une zone | Faire glisser à l’intérieur d’une zone | Déplacer la zone et son contenu            |
+| Cliquer sur une zone                   | Toucher une zone                       | Afficher les poignées de redimensionnement |
+| Faire glisser une poignée              | Faire glisser une poignée              | Redimensionner la zone                     |
+| Faire glisser avec le bouton du milieu | Deux doigts                            | Déplacer le canevas                        |
+| **Ctrl** + glisser                     | Appuyer longuement puis faire glisser  | Créer une zone à l’intérieur d’une autre   |
+| Clic droit                             | Appuyer longuement puis relâcher       | Modifier la zone                           |
 
 ## Réglages {#configuration}
 

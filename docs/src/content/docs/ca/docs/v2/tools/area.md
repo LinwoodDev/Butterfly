@@ -8,11 +8,15 @@ Per saber com funcionen les àrees, consulta [Àrees](../../areas).
 
 ## Accions
 
-|             Ratolí            |       Tacte      |     Acció     |
-| :---------------------------: | :--------------: | :-----------: |
-| Clic esquerre i arrossegament | Toca i arrossega | Crea una àrea |
-|          Clic central         |     Dos dits     |  Mou el llenç |
-|           Clic dret           |     Toc llarg    |  Edita l’àrea |
+| Ratolí                               | Tacte                         | Acció                                 |
+| :----------------------------------- | :---------------------------- | :------------------------------------ |
+| Arrossega des d’un espai buit        | Arrossega des d’un espai buit | Crea una àrea                         |
+| Arrossega dins d’una àrea            | Arrossega dins d’una àrea     | Mou l’àrea i el seu contingut         |
+| Fes clic en una àrea                 | Toca una àrea                 | Mostra les nanses per canviar la mida |
+| Arrossega una nansa                  | Arrossega una nansa           | Canvia la mida de l’àrea              |
+| Arrossega amb el botó central premut | Dos dits                      | Desplaça el llenç                     |
+| **Ctrl** + arrossega                 | Mantén premut i arrossega     | Crea una àrea dins d’una altra        |
+| Clic dret                            | Mantén premut i deixa anar    | Edita l’àrea                          |
 
 ## Configuració {#configuration}
 

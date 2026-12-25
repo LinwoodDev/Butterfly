@@ -8,11 +8,15 @@ Alueiden toiminta esitellään sivulla [Alueet](../../areas).
 
 ## Toiminnot
 
-|                  Hiiri                  |     Kosketus    |       Toiminto       |
-| :-------------------------------------: | :-------------: | :------------------: |
-| Paina hiiren vasenta painiketta ja vedä | Napauta ja vedä |     Luo uusi alue    |
-|     Napsauta hiiren keskipainiketta     |   Kaksi sormea  | Siirrä piirtoaluetta |
-|    Napsauta hiiren oikeaa painiketta    |  Pitkä napautus |    Muokkaa aluetta   |
+| Hiiri                                          | Kosketus                     | Toiminto                       |
+| :--------------------------------------------- | :--------------------------- | :----------------------------- |
+| Vedä tyhjästä kohdasta                         | Vedä tyhjästä kohdasta       | Luo uusi alue                  |
+| Vedä alueen sisällä                            | Vedä alueen sisällä          | Siirrä aluetta ja sen sisältöä |
+| Napsauta aluetta                               | Napauta aluetta              | Näytä koonmuuttokahvat         |
+| Vedä kahvasta                                  | Vedä kahvasta                | Muuta alueen kokoa             |
+| Pidä hiiren keskipainiketta painettuna ja vedä | Kaksi sormea                 | Siirrä piirtoaluetta           |
+| **Ctrl** + veto                                | Paina pitkään ja vedä        | Luo alue toisen alueen sisälle |
+| Napsauta hiiren oikeaa painiketta              | Paina pitkään ja nosta sormi | Muokkaa aluetta                |
 
 ## Asetukset {#configuration}
 

@@ -1442,6 +1442,10 @@
   "@edgePanAreaSwitching": {
     "description": "Switch areas when you pan near the edge of the canvas"
   },
+  "infiniteZoom": "無限ズーム",
+  "@infiniteZoom": {
+    "description": "Allow zooming beyond the standard maximum"
+  },
   "useAndroidSaf": "Android SAFを使用する",
   "exact": "正確な",
   "@exact": {
@@ -1743,8 +1747,9 @@
   "onStartupNewNoteDescription": "Butterfly の起動時に新しいノートを作成します。",
   "floatingEditor": "フローティングエディター",
   "floatingEditorDescription": "幅広い画面のキャンバス上でエディタのコントロールを浮動させます。",
-  "smoothNavigationDescription": "移動中のキャンバスを簡素化することで、パンニングとズームがスムーズになります。",
+  "smoothNavigationDescription": "マウスホイールでのスクロールやズームが滑らかになり、ジェスチャーを終えた後もキャンバスが慣性で動きます。",
   "edgePanAreaSwitchingDescription": "キャンバスの端に近い位置にパンすると、隣のエリアに切り替わります。",
+  "infiniteZoomDescription": "細部を拡大して描き続けられます。ペン、図形、消しゴムの画面上の大きさは変わりません。ラスター画像はぼやけて見えることがあります。",
   "collaborationDescription": "複数の人が同じノートをリアルタイムで編集できます。",
   "verbose": "詳細",
   "showVerboseLogsDescription": "詳細な診断メッセージがログビューとコンソールに含まれています。これらのメッセージは問題のトラブルシューティングに役立ちます。",

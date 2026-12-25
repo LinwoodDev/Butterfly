@@ -1442,6 +1442,10 @@
   "@edgePanAreaSwitching": {
     "description": "Switch areas when you pan near the edge of the canvas"
   },
+  "infiniteZoom": "Ubegrænset zoom",
+  "@infiniteZoom": {
+    "description": "Allow zooming beyond the standard maximum"
+  },
   "useAndroidSaf": "Brug Android SAF",
   "exact": "Præcis",
   "@exact": {
@@ -1743,8 +1747,9 @@
   "onStartupNewNoteDescription": "Opretter en ny note, når Butterfly starter.",
   "floatingEditor": "Flydende editor",
   "floatingEditorDescription": "Flyder redaktøren styrer over lærredet på brede skærme.",
-  "smoothNavigationDescription": "Gør panorering og zoom føle sig glattere ved at forenkle lærredet, mens det bevæger sig.",
+  "smoothNavigationDescription": "Gør rulning og zoom med musehjulet mere flydende og lader lærredet glide videre efter en bevægelse.",
   "edgePanAreaSwitchingDescription": "Skifter til et naboområde, når du panorerer nær kanten af lærredet.",
+  "infiniteZoomDescription": "Zoom ind på selv de mindste detaljer, og tegn videre. Penne, former og viskelædere beholder deres størrelse på skærmen. Rasterbilleder kan blive slørede.",
   "collaborationDescription": "Tillader flere personer at redigere den samme note sammen i realtid.",
   "verbose": "Detaljeret",
   "showVerboseLogsDescription": "Inkluderer detaljerede diagnostiske beskeder i logvisningen og konsollen. Disse meddelelser kan hjælpe ved fejlfinding af et problem.",

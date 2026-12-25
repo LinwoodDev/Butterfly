@@ -1442,6 +1442,10 @@
   "@edgePanAreaSwitching": {
     "description": "Switch areas when you pan near the edge of the canvas"
   },
+  "infiniteZoom": "Nieograniczone powiększenie",
+  "@infiniteZoom": {
+    "description": "Allow zooming beyond the standard maximum"
+  },
   "useAndroidSaf": "Użyj Android SAF",
   "exact": "Dokładny",
   "@exact": {
@@ -1743,8 +1747,9 @@
   "onStartupNewNoteDescription": "Tworzy nową notatkę przy uruchamianiu Butterfly.",
   "floatingEditor": "Edytor pływający",
   "floatingEditorDescription": "Przesuwa kontrolę edytora na płótnie na szerokich ekranach.",
-  "smoothNavigationDescription": "Sprawia, że panowanie i powiększanie czują się łagodniejsze poprzez upraszczanie płótna podczas jego ruszania.",
+  "smoothNavigationDescription": "Zapewnia płynne przewijanie i zmianę powiększenia kółkiem myszy. Po zakończeniu gestu płótno przesuwa się jeszcze przez chwilę, stopniowo zwalniając.",
   "edgePanAreaSwitchingDescription": "Przełącza się na sąsiednie miejsce, gdy mieścisz się w pobliżu krawędzi płótna.",
+  "infiniteZoomDescription": "Powiększ najdrobniejsze szczegóły i rysuj dalej. Długopisy, kształty i gumki zachowują swój rozmiar na ekranie. Obrazy rastrowe mogą wyglądać na rozmyte.",
   "collaborationDescription": "Pozwala wielu osobom edytować tę samą notatkę razem w czasie rzeczywistym.",
   "verbose": "Szczegółowe",
   "showVerboseLogsDescription": "Zawiera szczegółowe komunikaty diagnostyczne w widoku dziennika i konsoli. Te wiadomości mogą pomóc w rozwiązaniu problemu.",

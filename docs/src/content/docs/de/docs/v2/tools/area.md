@@ -8,11 +8,15 @@ Eine Übersicht über die Funktionsweise von Bereichen finden Sie unter [Bereich
 
 ## Aktionen
 
-|                  Maus                  |    Touchscreen    |             Aktion            |
-| :------------------------------------: | :---------------: | :---------------------------: |
-| Mit gedrückter linker Maustaste ziehen | Tippen und ziehen | Einen neuen Bereich erstellen |
-|               Mittelklick              |    Zwei Finger    |      Leinwand verschieben     |
-|               Rechtsklick              |  Gedrückt halten  |       Bereich bearbeiten      |
+| Maus                                      | Touchscreen                        | Aktion                                             |
+| :---------------------------------------- | :--------------------------------- | :------------------------------------------------- |
+| Von einer freien Stelle aus ziehen        | Von einer freien Stelle aus ziehen | Einen neuen Bereich erstellen                      |
+| Im Bereich ziehen                         | Im Bereich ziehen                  | Bereich samt Inhalt verschieben                    |
+| Bereich anklicken                         | Bereich antippen                   | Griffe zum Ändern der Größe anzeigen               |
+| An einem Griff ziehen                     | An einem Griff ziehen              | Größe des Bereichs ändern                          |
+| Mit gedrückter mittlerer Maustaste ziehen | Zwei Finger                        | Leinwand verschieben                               |
+| **Strg** gedrückt halten und ziehen       | Lange drücken und ziehen           | Bereich innerhalb eines anderen Bereichs erstellen |
+| Rechtsklick                               | Lange drücken und loslassen        | Bereich bearbeiten                                 |
 
 ## Einstellungen {#configuration}
 

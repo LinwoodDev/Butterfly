@@ -8,11 +8,15 @@ Xem [Khu vực](../../areas) để biết tổng quan về cách sử dụng.
 
 ## Hành động
 
-|          Chuột         |     Chạm     |      Thao tác     |
-| :--------------------: | :----------: | :---------------: |
-| Nhấp chuột trái và kéo |  Chạm và kéo |  Tạo khu vực mới  |
-|     Nhấp chuột giữa    | Hai ngón tay | Di chuyển vùng vẽ |
-|     Nhấp chuột phải    |  Chạm và giữ | Chỉnh sửa khu vực |
+| Chuột                     | Chạm                  | Thao tác                                  |
+| :------------------------ | :-------------------- | :---------------------------------------- |
+| Kéo từ chỗ trống          | Kéo từ chỗ trống      | Tạo khu vực mới                           |
+| Kéo bên trong khu vực     | Kéo bên trong khu vực | Di chuyển khu vực cùng nội dung bên trong |
+| Nhấp vào khu vực          | Chạm vào khu vực      | Hiện các tay nắm để đổi kích thước        |
+| Kéo một tay nắm           | Kéo một tay nắm       | Thay đổi kích thước khu vực               |
+| Giữ nút chuột giữa và kéo | Hai ngón tay          | Di chuyển vùng vẽ                         |
+| Giữ **Ctrl** và kéo       | Nhấn giữ rồi kéo      | Tạo khu vực bên trong một khu vực khác    |
+| Nhấp chuột phải           | Nhấn giữ rồi thả      | Chỉnh sửa khu vực                         |
 
 ## Cài đặt {#configuration}
 

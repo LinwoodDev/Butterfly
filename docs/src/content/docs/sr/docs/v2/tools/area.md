@@ -8,11 +8,15 @@ Za pregled načina rada sa oblastima pogledajte [Oblasti](../../areas).
 
 ## Akcije
 
-|           Miš           |        Dodir        |        Akcija       |
-| :---------------------: | :-----------------: | :-----------------: |
-| Levi klik i prevlačenje | Dodir i prevlačenje | Napravi novu oblast |
-|       Srednji klik      |      Dva prsta      |    Pomeri platno    |
-|        Desni klik       |      Dugi dodir     |     Uredi oblast    |
+| Miš                                   | Dodir                                | Akcija                              |
+| :------------------------------------ | :----------------------------------- | :---------------------------------- |
+| Povucite od praznog mesta             | Povucite od praznog mesta            | Napravi novu oblast                 |
+| Započnite prevlačenje unutar oblasti  | Započnite prevlačenje unutar oblasti | Pomeri oblast zajedno sa sadržajem  |
+| Kliknite na oblast                    | Dodirnite oblast                     | Prikaži ručice za promenu veličine  |
+| Povucite ručicu                       | Povucite ručicu                      | Promeni veličinu oblasti            |
+| Držite srednji taster miša i povucite | Dva prsta                            | Pomeri platno                       |
+| Držite **Ctrl** i povucite            | Zadržite prst pa ga povucite         | Napravi oblast unutar druge oblasti |
+| Desni klik                            | Zadržite prst pa ga podignite        | Uredi oblast                        |
 
 ## Podešavanja {#configuration}
 

@@ -8,11 +8,15 @@ Per una panoramica del funzionamento delle aree, consulta [Aree](../../areas).
 
 ## Azioni
 
-|             Mouse             |       Tocco      |        Azione       |
-| :---------------------------: | :--------------: | :-----------------: |
-| Clic sinistro e trascinamento | Tocca e trascina | Crea una nuova area |
-|         Clic centrale         |     Due dita     |  Sposta superficie  |
-|          Clic destro          |    Tocco lungo   |    Modifica area    |
+| Mouse                                     | Tocco                           | Azione                                  |
+| :---------------------------------------- | :------------------------------ | :-------------------------------------- |
+| Trascina da uno spazio vuoto              | Trascina da uno spazio vuoto    | Crea una nuova area                     |
+| Trascina all’interno di un’area           | Trascina all’interno di un’area | Sposta l’area e il suo contenuto        |
+| Fai clic su un’area                       | Tocca un’area                   | Mostra le maniglie di ridimensionamento |
+| Trascina una maniglia                     | Trascina una maniglia           | Ridimensiona l’area                     |
+| Trascina con il pulsante centrale premuto | Due dita                        | Sposta la tela                          |
+| **Ctrl** + trascinamento                  | Tieni premuto e trascina        | Crea un’area all’interno di un’altra    |
+| Clic destro                               | Tieni premuto e rilascia        | Modifica l’area                         |
 
 ## Impostazioni {#configuration}
 

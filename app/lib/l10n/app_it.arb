@@ -1442,6 +1442,10 @@
   "@edgePanAreaSwitching": {
     "description": "Switch areas when you pan near the edge of the canvas"
   },
+  "infiniteZoom": "Zoom infinito",
+  "@infiniteZoom": {
+    "description": "Allow zooming beyond the standard maximum"
+  },
   "useAndroidSaf": "Usa Android SAF",
   "exact": "Esatto",
   "@exact": {
@@ -1743,8 +1747,9 @@
   "onStartupNewNoteDescription": "Crea una nuova nota all’avvio di Butterfly.",
   "floatingEditor": "Editor fluttuante",
   "floatingEditorDescription": "Sugli schermi ampi, mostra i comandi dell’editor sopra l’area di disegno.",
-  "smoothNavigationDescription": "Rende il panning e lo zoom si sentono più fluidi semplificando la tela mentre è in movimento.",
+  "smoothNavigationDescription": "Rende più fluidi lo scorrimento e lo zoom con la rotellina del mouse e lascia scorrere la tela per inerzia al termine di un gesto.",
   "edgePanAreaSwitchingDescription": "Passa a un'area vicina quando si pan vicino al bordo della tela.",
+  "infiniteZoomDescription": "Ingrandisci anche i dettagli più piccoli e continua a disegnare. Penne, forme e gomme mantengono le stesse dimensioni sullo schermo. Le immagini raster possono apparire sfocate.",
   "collaborationDescription": "Consente a più persone di modificare la stessa nota insieme in tempo reale.",
   "verbose": "Dettagliato",
   "showVerboseLogsDescription": "Include messaggi diagnostici dettagliati nella vista log e nella console. Questi messaggi possono aiutare quando si risolve un problema.",

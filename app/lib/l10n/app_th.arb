@@ -1442,6 +1442,10 @@
   "@edgePanAreaSwitching": {
     "description": "Switch areas when you pan near the edge of the canvas"
   },
+  "infiniteZoom": "ซูมได้ไม่จำกัด",
+  "@infiniteZoom": {
+    "description": "Allow zooming beyond the standard maximum"
+  },
   "useAndroidSaf": "ใช้ Android SAF",
   "exact": "แม่นยำ",
   "@exact": {
@@ -1743,8 +1747,9 @@
   "onStartupNewNoteDescription": "สร้างบันทึกใหม่เมื่อเริ่ม Butterfly",
   "floatingEditor": "ตัวแก้ไขแบบลอย",
   "floatingEditorDescription": "แสดงตัวควบคุมการแก้ไขลอยเหนือผืนผ้าใบบนหน้าจอกว้าง",
-  "smoothNavigationDescription": "ลดรายละเอียดการแสดงผืนผ้าใบขณะเลื่อนและซูมเพื่อให้เคลื่อนไหวลื่นไหลขึ้น",
+  "smoothNavigationDescription": "ช่วยให้เลื่อนและซูมด้วยล้อเมาส์ได้ลื่นไหลขึ้น เมื่อยกนิ้ว ผืนผ้าใบจะเลื่อนต่ออีกเล็กน้อยแล้วค่อย ๆ หยุด",
   "edgePanAreaSwitchingDescription": "เปลี่ยนไปยังพื้นที่ข้างเคียงเมื่อเลื่อนใกล้ขอบผืนผ้าใบ",
+  "infiniteZoomDescription": "ซูมเข้าไปดูรายละเอียดเล็ก ๆ แล้ววาดต่อได้เลย ปากกา รูปร่าง และยางลบจะมีขนาดเท่าเดิมบนหน้าจอ ภาพแรสเตอร์อาจดูเบลอ",
   "collaborationDescription": "ให้หลายคนแก้ไขบันทึกเดียวกันร่วมกันแบบเรียลไทม์",
   "verbose": "แบบละเอียด",
   "showVerboseLogsDescription": "แสดงข้อความวินิจฉัยโดยละเอียดในบันทึกเหตุการณ์และคอนโซลเพื่อช่วยแก้ปัญหา",

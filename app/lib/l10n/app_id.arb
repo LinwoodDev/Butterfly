@@ -1442,6 +1442,10 @@
   "@edgePanAreaSwitching": {
     "description": "Switch areas when you pan near the edge of the canvas"
   },
+  "infiniteZoom": "Zum tanpa batas",
+  "@infiniteZoom": {
+    "description": "Allow zooming beyond the standard maximum"
+  },
   "useAndroidSaf": "Gunakan Android SAF",
   "exact": "Tepat",
   "@exact": {
@@ -1743,8 +1747,9 @@
   "onStartupNewNoteDescription": "Buat catatan baru saat Butterfly dimulai.",
   "floatingEditor": "Penyunting mengambang",
   "floatingEditorDescription": "Tampilkan kontrol penyunting mengambang di atas kanvas pada layar lebar.",
-  "smoothNavigationDescription": "Sederhanakan tampilan kanvas saat bergerak agar penggeseran dan zum lebih mulus.",
+  "smoothNavigationDescription": "Memperhalus gerakan saat Anda menggulir dan mengatur zum dengan roda tetikus. Kanvas terus meluncur sesaat setelah gestur berakhir.",
   "edgePanAreaSwitchingDescription": "Beralih ke area sebelah saat Anda menggeser tampilan mendekati tepi kanvas.",
+  "infiniteZoomDescription": "Perbesar detail kecil dan lanjutkan menggambar. Ukuran pena, bentuk, dan penghapus di layar tetap sama. Gambar raster mungkin tampak buram.",
   "collaborationDescription": "Beberapa orang dapat menyunting catatan yang sama secara bersamaan dan langsung melihat perubahannya.",
   "verbose": "Terperinci",
   "showVerboseLogsDescription": "Tampilkan pesan diagnostik terperinci di log dan konsol untuk membantu memecahkan masalah.",

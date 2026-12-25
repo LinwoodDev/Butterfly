@@ -8,11 +8,15 @@ A területek működéséről a [Területek](../../areas) részben olvashat.
 
 ## Műveletek
 
-|          Egér         |      Érintés     |         Művelet        |
-| :-------------------: | :--------------: | :--------------------: |
-| Húzás bal egérgombbal | Érintés és húzás | Új terület létrehozása |
-|   Középső kattintás   |      Két ujj     |    Vászon mozgatása    |
-|     Jobb kattintás    |  Hosszú érintés  |  Terület szerkesztése  |
+| Egér                        | Érintés                         | Művelet                                       |
+| :-------------------------- | :------------------------------ | :-------------------------------------------- |
+| Húzás üres helyről          | Húzás üres helyről              | Új terület létrehozása                        |
+| Húzás a területen belül     | Húzás a területen belül         | A terület mozgatása a tartalmával együtt      |
+| Kattintás a területre       | Koppintás a területre           | Átméretező fogantyúk megjelenítése            |
+| Fogantyú húzása             | Fogantyú húzása                 | A terület átméretezése                        |
+| Húzás a középső egérgombbal | Két ujj                         | A vászon mozgatása                            |
+| **Ctrl** + húzás            | Hosszú érintés, majd húzás      | Terület létrehozása egy másik területen belül |
+| Jobb kattintás              | Hosszú érintés, majd felengedés | A terület szerkesztése                        |
 
 ## Beállítások {#configuration}
 

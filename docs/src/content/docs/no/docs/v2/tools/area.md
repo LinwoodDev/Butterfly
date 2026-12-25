@@ -8,11 +8,15 @@ Se [Områder](../../areas) for å lære hvordan områder fungerer.
 
 ## Handlinger
 
-|             Mus            |   Berøring   |        Handling        |
-| :------------------------: | :----------: | :--------------------: |
-|     Venstreklikk og dra    | Trykk og dra | Opprett et nytt område |
-| Klikk med midtre museknapp |   To fingre  |     Flytt lerretet     |
-|         Høyreklikk         |  Langt trykk |     Rediger område     |
+| Mus                                        | Berøring             | Handling                                 |
+| :----------------------------------------- | :------------------- | :--------------------------------------- |
+| Dra fra et tomt sted                       | Dra fra et tomt sted | Opprett et nytt område                   |
+| Dra inne i et område                       | Dra inne i et område | Flytt området og innholdet               |
+| Klikk på et område                         | Trykk på et område   | Vis størrelseshåndtak                    |
+| Dra i et håndtak                           | Dra i et håndtak     | Endre størrelsen på området              |
+| Hold den midterste museknappen nede og dra | To fingre            | Flytt lerretet                           |
+| **Ctrl** + dra                             | Trykk, hold og dra   | Opprett et område inne i et annet område |
+| Høyreklikk                                 | Trykk, hold og slipp | Rediger området                          |
 
 ## Innstillinger {#configuration}
 

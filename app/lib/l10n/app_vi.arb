@@ -1442,6 +1442,10 @@
   "@edgePanAreaSwitching": {
     "description": "Switch areas when you pan near the edge of the canvas"
   },
+  "infiniteZoom": "Thu phóng không giới hạn",
+  "@infiniteZoom": {
+    "description": "Allow zooming beyond the standard maximum"
+  },
   "useAndroidSaf": "Dùng Android SAF",
   "exact": "Chính xác",
   "@exact": {
@@ -1743,8 +1747,9 @@
   "onStartupNewNoteDescription": "Tạo ghi chú mới khi khởi động Butterfly.",
   "floatingEditor": "Trình chỉnh sửa nổi",
   "floatingEditorDescription": "Hiển thị các nút chỉnh sửa nổi trên vùng vẽ khi dùng màn hình rộng.",
-  "smoothNavigationDescription": "Đơn giản hóa hiển thị vùng vẽ khi di chuyển và thu phóng để thao tác mượt hơn.",
+  "smoothNavigationDescription": "Giúp cuộn và thu phóng mượt hơn khi dùng con lăn chuột. Vùng vẽ tiếp tục trượt theo quán tính sau khi bạn kết thúc cử chỉ.",
   "edgePanAreaSwitchingDescription": "Chuyển sang khu vực liền kề khi di chuyển gần mép vùng vẽ.",
+  "infiniteZoomDescription": "Phóng to các chi tiết nhỏ để tiếp tục vẽ. Bút vẽ, hình dạng và tẩy vẫn giữ nguyên kích thước trên màn hình. Ảnh raster có thể bị mờ.",
   "collaborationDescription": "Cho phép nhiều người cùng chỉnh sửa một ghi chú theo thời gian thực.",
   "verbose": "Chi tiết",
   "showVerboseLogsDescription": "Hiện thông báo chẩn đoán chi tiết trong nhật ký và bảng điều khiển để hỗ trợ khắc phục sự cố.",

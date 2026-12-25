@@ -1442,6 +1442,10 @@
   "@edgePanAreaSwitching": {
     "description": "Switch areas when you pan near the edge of the canvas"
   },
+  "infiniteZoom": "Απεριόριστη μεγέθυνση",
+  "@infiniteZoom": {
+    "description": "Allow zooming beyond the standard maximum"
+  },
   "useAndroidSaf": "Χρήση Android SAF",
   "exact": "Ακριβής",
   "@exact": {
@@ -1743,8 +1747,9 @@
   "onStartupNewNoteDescription": "Δημιουργεί μια νέα σημείωση κατά την εκκίνηση του Butterfly.",
   "floatingEditor": "Αιωρούμενος επεξεργαστής",
   "floatingEditorDescription": "Επιπλέει στον επεξεργαστή ελέγχου πάνω από τον καμβά σε μεγάλες οθόνες.",
-  "smoothNavigationDescription": "Κάνει το panning και το zooming αισθάνονται ομαλότερο απλοποιώντας τον καμβά ενώ κινείται.",
+  "smoothNavigationDescription": "Κάνει πιο ομαλή την κύλιση και την αλλαγή του επιπέδου ζουμ με τη ροδέλα του ποντικιού. Ο καμβάς συνεχίζει να κινείται για λίγο μετά το τέλος μιας χειρονομίας.",
   "edgePanAreaSwitchingDescription": "Μετάβαση σε μια γειτονική περιοχή, όταν τηγανίζετε κοντά στην άκρη του καμβά.",
+  "infiniteZoomDescription": "Μεγεθύνετε ακόμη και τις πιο μικρές λεπτομέρειες και συνεχίστε να σχεδιάζετε. Οι πένες, τα σχήματα και οι γόμες διατηρούν το μέγεθός τους στην οθόνη. Οι εικόνες ράστερ ενδέχεται να φαίνονται θολές.",
   "collaborationDescription": "Επιτρέπει σε πολλά άτομα να επεξεργάζονται την ίδια σημείωση μαζί σε πραγματικό χρόνο.",
   "verbose": "Αναλυτικά",
   "showVerboseLogsDescription": "Περιλαμβάνει λεπτομερή διαγνωστικά μηνύματα στην προβολή αρχείου καταγραφής και στην κονσόλα. Αυτά τα μηνύματα μπορούν να βοηθήσουν στην αντιμετώπιση προβλημάτων.",

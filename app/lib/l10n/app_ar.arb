@@ -1442,6 +1442,10 @@
   "@edgePanAreaSwitching": {
     "description": "Switch areas when you pan near the edge of the canvas"
   },
+  "infiniteZoom": "تكبير بلا حدود",
+  "@infiniteZoom": {
+    "description": "Allow zooming beyond the standard maximum"
+  },
   "useAndroidSaf": "استخدام أندرويد SAF",
   "exact": "بالضبط",
   "@exact": {
@@ -1743,8 +1747,9 @@
   "onStartupNewNoteDescription": "ينشئ ملاحظة جديدة عند بدء Butterfly.",
   "floatingEditor": "محرر عائم",
   "floatingEditorDescription": "يعبئ ضوابط المحرر على القماش على الشاشات العريضة.",
-  "smoothNavigationDescription": "يجعل الإنحناء والتصوير يشعران بالسلاسة من خلال تبسيط الكانفا أثناء تحركه.",
+  "smoothNavigationDescription": "يجعل التمرير والتكبير والتصغير بعجلة الفأرة أكثر سلاسة، ويتيح للوحة مواصلة الانزلاق بعد انتهاء الإيماءة.",
   "edgePanAreaSwitchingDescription": "التبديل إلى منطقة مجاورة عندما تقرب من حافة الكانفاس.",
+  "infiniteZoomDescription": "كبّر أدق التفاصيل وواصل الرسم. تظل الأقلام والأشكال والمماحي بالحجم نفسه على الشاشة. قد تبدو الصور النقطية ضبابية.",
   "collaborationDescription": "يسمح لأشخاص متعددين بتحرير نفس الملاحظة معا في الوقت الحقيقي.",
   "verbose": "مُفصّل",
   "showVerboseLogsDescription": "يتضمن رسائل تشخيصية مفصلة في طريقة عرض السجل و وحدة التحكم. يمكن أن تساعد هذه الرسائل عند اكتشاف مشكلة ما.",

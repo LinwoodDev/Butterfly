@@ -1442,6 +1442,10 @@
   "@edgePanAreaSwitching": {
     "description": "Switch areas when you pan near the edge of the canvas"
   },
+  "infiniteZoom": "無限縮放",
+  "@infiniteZoom": {
+    "description": "Allow zooming beyond the standard maximum"
+  },
   "useAndroidSaf": "使用 Android SAF",
   "exact": "精確",
   "@exact": {
@@ -1743,8 +1747,9 @@
   "onStartupNewNoteDescription": "啟動 Butterfly 時建立新筆記。",
   "floatingEditor": "浮動編輯器",
   "floatingEditorDescription": "在寬螢幕上讓編輯器控制項浮於畫布上方。",
-  "smoothNavigationDescription": "移動時簡化畫布顯示，讓平移和縮放更順暢。",
+  "smoothNavigationDescription": "使用滑鼠滾輪捲動或縮放時，畫面會更流暢。手勢結束後，畫布會因慣性繼續滑動。",
   "edgePanAreaSwitchingDescription": "平移到畫布邊緣附近時切換到相鄰分區。",
+  "infiniteZoomDescription": "放大細微之處，繼續繪製。畫筆、形狀和橡皮擦在螢幕上的大小維持不變。點陣圖可能會變得模糊。",
   "collaborationDescription": "允許多人即時共同編輯同一份筆記。",
   "verbose": "詳細",
   "showVerboseLogsDescription": "在記錄和主控台顯示詳細的診斷訊息，協助排除問題。",

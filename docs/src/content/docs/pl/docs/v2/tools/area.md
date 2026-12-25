@@ -8,11 +8,15 @@ Opis działania obszarów znajdziesz w sekcji [Obszary](../../areas).
 
 ## Akcje
 
-|                      Mysz                     |        Dotknij        |        Akcja       |
-| :-------------------------------------------: | :-------------------: | :----------------: |
-| Kliknij lewym przyciskiem myszy i przeciągnij | Dotknij i przeciągnij | Utwórz nowy obszar |
-|                Kliknij środkowo               |       Dwa palce       |   Przesuń płótno   |
-|              Prawy przycisk myszy             |   Długie dotknięcie   |    Edytuj obszar   |
+| Mysz                                                 | Dotknij                             | Akcja                                 |
+| :--------------------------------------------------- | :---------------------------------- | :------------------------------------ |
+| Przeciągnij od pustego miejsca                       | Przeciągnij od pustego miejsca      | Utwórz nowy obszar                    |
+| Zacznij przeciągać wewnątrz obszaru                  | Zacznij przeciągać wewnątrz obszaru | Przesuń obszar wraz z zawartością     |
+| Kliknij obszar                                       | Dotknij obszaru                     | Pokaż uchwyty zmiany rozmiaru         |
+| Przeciągnij uchwyt                                   | Przeciągnij uchwyt                  | Zmień rozmiar obszaru                 |
+| Przeciągnij z wciśniętym środkowym przyciskiem myszy | Dwa palce                           | Przesuń płótno                        |
+| Przytrzymaj **Ctrl** i przeciągnij                   | Przytrzymaj palec i przeciągnij     | Utwórz obszar wewnątrz innego obszaru |
+| Prawy przycisk myszy                                 | Przytrzymaj palec i unieś go        | Edytuj obszar                         |
 
 ## Ustawienia {#configuration}
 

@@ -8,11 +8,15 @@ Pentru o prezentare generală, consultați [Zone](../../areas).
 
 ## Acțiuni
 
-|            Șoricel            |       Atingere      |       Acțiune       |
-| :---------------------------: | :-----------------: | :-----------------: |
-| Faceți clic stânga și trageți | Atingeți și trageți | Creează o nouă zonă |
-|         Clic mijlociu         |     Două degete     |      Mută pânză     |
-|          Clic dreapta         |    Atingere lungă   |     Editare zonă    |
+| Șoricel                            | Atingere                        | Acțiune                             |
+| :--------------------------------- | :------------------------------ | :---------------------------------- |
+| Trage dintr-un spațiu liber        | Trage dintr-un spațiu liber     | Creează o nouă zonă                 |
+| Trage în interiorul zonei          | Trage în interiorul zonei       | Mută zona împreună cu conținutul ei |
+| Clic pe zonă                       | Atinge zona                     | Afișează mânerele de redimensionare |
+| Trage de un mâner                  | Trage de un mâner               | Redimensionează zona                |
+| Trage cu butonul din mijloc apăsat | Două degete                     | Deplasează pânza                    |
+| **Ctrl** + tragere                 | Apasă lung, apoi trage          | Creează o zonă în interiorul alteia |
+| Clic dreapta                       | Apasă lung, apoi ridică degetul | Editează zona                       |
 
 ## Setări {#configuration}
 

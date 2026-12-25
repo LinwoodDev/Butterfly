@@ -8,11 +8,15 @@ Para entender como funcionam as áreas, consulte [Áreas](../../areas).
 
 ## Ações.
 
-|                 Mouse                 |      Toque      |         Acão        |
-| :-----------------------------------: | :-------------: | :-----------------: |
-| Clique com o botão esquerdo e arraste | Toque e arraste | Criar uma nova área |
-|             Clique do meio            |    Dois dedos   |      Mover tela     |
-|             Clique direito            |   Toque longo   |     Editar área     |
+| Mouse                                    | Toque                                | Acão                                  |
+| :--------------------------------------- | :----------------------------------- | :------------------------------------ |
+| Arrastar a partir de um espaço vazio     | Arrastar a partir de um espaço vazio | Criar uma nova área                   |
+| Arrastar dentro de uma área              | Arrastar dentro de uma área          | Mover a área e seu conteúdo           |
+| Clicar em uma área                       | Tocar em uma área                    | Mostrar as alças de redimensionamento |
+| Arrastar uma alça                        | Arrastar uma alça                    | Redimensionar a área                  |
+| Arrastar com o botão do meio pressionado | Dois dedos                           | Mover a tela                          |
+| **Ctrl** + arrastar                      | Tocar, segurar e arrastar            | Criar uma área dentro de outra        |
+| Clique direito                           | Tocar, segurar e soltar              | Editar a área                         |
 
 ## Configurações {#configuration}
 

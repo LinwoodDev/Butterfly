@@ -1442,6 +1442,10 @@
   "@edgePanAreaSwitching": {
     "description": "Switch areas when you pan near the edge of the canvas"
   },
+  "infiniteZoom": "Neograničeno uvećanje",
+  "@infiniteZoom": {
+    "description": "Allow zooming beyond the standard maximum"
+  },
   "useAndroidSaf": "Koristi Android SAF",
   "exact": "Tačno",
   "@exact": {
@@ -1743,8 +1747,9 @@
   "onStartupNewNoteDescription": "Pravi novu belešku pri pokretanju aplikacije Butterfly.",
   "floatingEditor": "Plutajući uređivač",
   "floatingEditorDescription": "Na širokim ekranima prikazuje kontrole uređivača iznad platna.",
-  "smoothNavigationDescription": "Pojednostavljuje prikaz platna tokom pomeranja i zumiranja radi tečnijeg kretanja.",
+  "smoothNavigationDescription": "Omogućava glatko skrolovanje i zumiranje točkićem miša. Platno nastavlja da klizi i po završetku gesta.",
   "edgePanAreaSwitchingDescription": "Prelazi u susednu oblast kada pomerate prikaz blizu ivice platna.",
+  "infiniteZoomDescription": "Uvećajte i najsitnije detalje i nastavite da crtate. Olovke, oblici i gumice zadržavaju istu veličinu na ekranu. Rasterske slike mogu izgledati zamućeno.",
   "collaborationDescription": "Omogućava da više osoba zajedno uređuje istu belešku u realnom vremenu.",
   "verbose": "Detaljno",
   "showVerboseLogsDescription": "Prikazuje detaljne dijagnostičke poruke u evidenciji i konzoli radi lakšeg otkrivanja problema.",

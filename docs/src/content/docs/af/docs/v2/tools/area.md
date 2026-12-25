@@ -8,11 +8,15 @@ Sien [Gebiede](../../areas) vir ’n oorsig van hoe gebiede werk.
 
 ## Aksies
 
-|        Muis        |     Raak     |        Aksie        |
-| :----------------: | :----------: | :-----------------: |
-| Linksklik en sleep | Tik en sleep | Skep ’n nuwe gebied |
-|     Middelklik     | Twee vingers |    Skuif die doek   |
-|      Regsklik      |  Tik en hou  |   Wysig die gebied  |
+| Muis                                         | Raak                    | Aksie                                          |
+| :------------------------------------------- | :---------------------- | :--------------------------------------------- |
+| Sleep vanaf ’n leë plek                      | Sleep vanaf ’n leë plek | Skep ’n nuwe gebied                            |
+| Sleep binne ’n gebied                        | Sleep binne ’n gebied   | Skuif die gebied en sy inhoud                  |
+| Klik op ’n gebied                            | Tik op ’n gebied        | Wys die handvatsels om die grootte te verander |
+| Sleep ’n handvatsel                          | Sleep ’n handvatsel     | Verander die grootte van die gebied            |
+| Sleep met die middelste muisknoppie ingedruk | Twee vingers            | Skuif die doek                                 |
+| **Ctrl** + sleep                             | Druk lank en sleep      | Skep ’n gebied binne ’n ander gebied           |
+| Regsklik                                     | Druk lank en laat los   | Redigeer die gebied                            |
 
 ## Instellings {#configuration}
 

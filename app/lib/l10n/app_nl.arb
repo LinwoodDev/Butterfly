@@ -1442,6 +1442,10 @@
   "@edgePanAreaSwitching": {
     "description": "Switch areas when you pan near the edge of the canvas"
   },
+  "infiniteZoom": "Onbeperkt zoomen",
+  "@infiniteZoom": {
+    "description": "Allow zooming beyond the standard maximum"
+  },
   "useAndroidSaf": "Gebruik Android SAF",
   "exact": "Exacte",
   "@exact": {
@@ -1743,8 +1747,9 @@
   "onStartupNewNoteDescription": "Maakt een nieuwe notitie wanneer Butterfly start.",
   "floatingEditor": "Zwevende editor",
   "floatingEditorDescription": "Op brede schermen zweven de bedieningselementen van de editor boven het canvas.",
-  "smoothNavigationDescription": "Maakt verschuiven en zoomen vloeiender door het canvas tijdens beweging eenvoudiger weer te geven.",
+  "smoothNavigationDescription": "Maakt scrollen en zoomen met het muiswiel vloeiender en laat het canvas na een gebaar nog even doorglijden.",
   "edgePanAreaSwitchingDescription": "Schakelt over naar een aangrenzend gebied wanneer je het canvas bij de rand verschuift.",
+  "infiniteZoomDescription": "Zoom in op de kleinste details en teken verder. Pennen, vormen en gummen blijven op het scherm even groot. Rasterafbeeldingen kunnen onscherp worden.",
   "collaborationDescription": "Laat meerdere mensen toe om dezelfde notitie in real time te bewerken.",
   "verbose": "Uitgebreid",
   "showVerboseLogsDescription": "Bevat gedetailleerde diagnostische berichten in de logweergave en console. Deze berichten kunnen helpen bij het oplossen van een probleem.",

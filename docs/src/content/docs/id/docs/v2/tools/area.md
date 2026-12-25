@@ -8,11 +8,15 @@ Untuk memahami cara kerja area, lihat [Area](../../areas).
 
 ## Tindakan
 
-|       Tetikus       |      Sentuh     |    Tindakan    |
-| :-----------------: | :-------------: | :------------: |
-| Klik kiri dan seret | Ketuk dan seret | Buat area baru |
-|     Klik tengah     |     Dua jari    |  Geser kanvas  |
-|      Klik kanan     | Ketuk dan tahan |  Sunting area  |
+| Tetikus                                | Sentuh                   | Tindakan                         |
+| :------------------------------------- | :----------------------- | :------------------------------- |
+| Seret dari bagian kosong               | Seret dari bagian kosong | Buat area baru                   |
+| Seret di dalam area                    | Seret di dalam area      | Pindahkan area beserta isinya    |
+| Klik area                              | Ketuk area               | Tampilkan gagang pengubah ukuran |
+| Seret gagang                           | Seret gagang             | Ubah ukuran area                 |
+| Tahan tombol tengah tetikus lalu seret | Dua jari                 | Geser kanvas                     |
+| Tahan **Ctrl** sambil menyeret         | Tekan lama lalu seret    | Buat area di dalam area lain     |
+| Klik kanan                             | Tekan lama lalu lepaskan | Sunting area                     |
 
 ## Pengaturan {#configuration}
 

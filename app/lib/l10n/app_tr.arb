@@ -1442,6 +1442,10 @@
   "@edgePanAreaSwitching": {
     "description": "Switch areas when you pan near the edge of the canvas"
   },
+  "infiniteZoom": "Sınırsız yakınlaştırma",
+  "@infiniteZoom": {
+    "description": "Allow zooming beyond the standard maximum"
+  },
   "useAndroidSaf": "Android Depolama Erişim Çerçevesi’ni kullan",
   "exact": "Tam",
   "@exact": {
@@ -1743,8 +1747,9 @@
   "onStartupNewNoteDescription": "Butterfly başlatıldığında yeni bir not oluşturur.",
   "floatingEditor": "Yüzen düzenleyici",
   "floatingEditorDescription": "Geniş ekranlarda düzenleyici denetimlerini tuvalin üzerinde gösterir.",
-  "smoothNavigationDescription": "Tuval hareket ederken görüntüyü sadeleştirerek kaydırma ve yakınlaştırmayı daha akıcı hâle getirir.",
+  "smoothNavigationDescription": "Fare tekerleğiyle kaydırma ve yakınlaştırmayı daha akıcı hâle getirir. Hareketi bitirdiğinizde tuval bir süre daha kaymaya devam eder.",
   "edgePanAreaSwitchingDescription": "Tuvalin kenarına doğru kaydırdığınızda komşu alana geçer.",
+  "infiniteZoomDescription": "En küçük ayrıntılara kadar yakınlaştırıp çizmeye devam edin. Kalemlerin, şekillerin ve silgilerin ekrandaki boyutu değişmez. Piksel tabanlı görüntüler bulanık görünebilir.",
   "collaborationDescription": "Birden fazla kişinin aynı notu gerçek zamanlı olarak birlikte düzenlemesini sağlar.",
   "verbose": "Ayrıntılı",
   "showVerboseLogsDescription": "Günlük görünümünde ve konsolda ayrıntılı tanılama mesajları gösterir. Bu mesajlar sorun gidermeye yardımcı olabilir.",

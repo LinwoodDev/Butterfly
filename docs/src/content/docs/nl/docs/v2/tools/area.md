@@ -8,11 +8,15 @@ Lees [Gebieden](../../areas) om te zien hoe gebieden werken.
 
 ## acties
 
-|                 Muis                |    Aanraking   |         actie         |
-| :---------------------------------: | :------------: | :-------------------: |
-| Klik met de linkermuisknop en sleep |  Tik en sleep  | Maak een nieuw gebied |
-|            Middelste klik           |  Twee vingers  |   Canvas verplaatsen  |
-|       Klik met rechtermuisknop      | Lang indrukken |    Gebied bewerken    |
+| Muis                                       | Aanraking                  | actie                                          |
+| :----------------------------------------- | :------------------------- | :--------------------------------------------- |
+| Vanaf een lege plek slepen                 | Vanaf een lege plek slepen | Maak een nieuw gebied                          |
+| Binnen een gebied slepen                   | Binnen een gebied slepen   | Het gebied met de inhoud verplaatsen           |
+| Op een gebied klikken                      | Op een gebied tikken       | Grepen voor het aanpassen van de grootte tonen |
+| Een greep slepen                           | Een greep slepen           | De grootte van het gebied aanpassen            |
+| Met de middelste muisknop ingedrukt slepen | Twee vingers               | Het canvas verplaatsen                         |
+| **Ctrl** ingedrukt houden en slepen        | Lang indrukken en slepen   | Een gebied binnen een ander gebied maken       |
+| Klik met rechtermuisknop                   | Lang indrukken en loslaten | Het gebied bewerken                            |
 
 ## Instellingen {#configuration}
 

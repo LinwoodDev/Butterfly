@@ -1442,6 +1442,10 @@
   "@edgePanAreaSwitching": {
     "description": "Switch areas when you pan near the edge of the canvas"
   },
+  "infiniteZoom": "Rajaton zoomaus",
+  "@infiniteZoom": {
+    "description": "Allow zooming beyond the standard maximum"
+  },
   "useAndroidSaf": "Käytä Androidin SAF-kehystä",
   "exact": "Tarkka",
   "@exact": {
@@ -1743,8 +1747,9 @@
   "onStartupNewNoteDescription": "Luo uuden muistiinpanon, kun Butterfly käynnistyy.",
   "floatingEditor": "Kelluva muokkain",
   "floatingEditorDescription": "Näyttää muokkaimen ohjaimet piirtoalueen päällä leveillä näytöillä.",
-  "smoothNavigationDescription": "Sujuvoittaa siirtämistä ja zoomausta yksinkertaistamalla piirtoalueen esitystä liikkeen aikana.",
+  "smoothNavigationDescription": "Pehmentää hiiren rullalla tehtävää vieritystä ja zoomausta ja antaa piirtoalueen liukua vielä hetken eleen jälkeen.",
   "edgePanAreaSwitchingDescription": "Vaihtaa viereiselle alueelle, kun siirryt lähelle piirtoalueen reunaa.",
+  "infiniteZoomDescription": "Zoomaa pienimpiinkin yksityiskohtiin ja jatka piirtämistä. Kynien, muotojen ja pyyhekumien koko näytöllä pysyy samana. Rasterikuvat saattavat näkyä epätarkkoina.",
   "collaborationDescription": "Useat käyttäjät voivat muokata samaa muistiinpanoa reaaliajassa.",
   "verbose": "Yksityiskohtainen",
   "showVerboseLogsDescription": "Sisältää yksityiskohtaiset diagnostiset viestit lokinäkymään ja konsoliin. Nämä viestit voivat auttaa vianetsinnässä.",

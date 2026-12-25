@@ -1442,6 +1442,10 @@
   "@edgePanAreaSwitching": {
     "description": "Switch areas when you pan near the edge of the canvas"
   },
+  "infiniteZoom": "ଅସୀମିତ ଜୁମ୍",
+  "@infiniteZoom": {
+    "description": "Allow zooming beyond the standard maximum"
+  },
   "useAndroidSaf": "Android SAF ବ୍ୟବହାର କରନ୍ତୁ",
   "exact": "ସଠିକ୍",
   "@exact": {
@@ -1743,8 +1747,9 @@
   "onStartupNewNoteDescription": "Butterfly ଆରମ୍ଭ ହେଲେ ନୂଆ ଟିପ୍ପଣୀ ତିଆରି କରେ।",
   "floatingEditor": "ଭାସମାନ ସମ୍ପାଦକ",
   "floatingEditorDescription": "ଚଉଡ଼ା ସ୍କ୍ରିନ୍‌ରେ ସମ୍ପାଦନା ନିୟନ୍ତ୍ରଣ କ୍ୟାନଭାସ୍ ଉପରେ ଭାସେ।",
-  "smoothNavigationDescription": "ସରାଇବା ଓ ଜୁମ୍ ସହଜ କରିବାକୁ ଗତି ସମୟରେ କ୍ୟାନଭାସ୍‌ର ଦୃଶ୍ୟ ସରଳ କରେ।",
+  "smoothNavigationDescription": "ମାଉସ୍ ଚକରେ ସ୍କ୍ରୋଲ୍ ଓ ଜୁମ୍ କଲେ ଦୃଶ୍ୟ ବିନା ଝଟକାରେ ବଦଳେ। ଆଙ୍ଗୁଠି ଉଠାଇଲେ କ୍ୟାନଭାସ୍ ଆଉ ଟିକେ ସରି ଧୀରେ ଧୀରେ ଅଟକିଯାଏ।",
   "edgePanAreaSwitchingDescription": "କ୍ୟାନଭାସ୍ ଧାର ପାଖକୁ ସରାଇଲେ ପାଖ ଅଞ୍ଚଳକୁ ଯାଏ।",
+  "infiniteZoomDescription": "ଅତି ଛୋଟ ଅଂଶକୁ ଜୁମ୍ କରି ଚିତ୍ର ଆଙ୍କିବା ଜାରି ରଖନ୍ତୁ। ସ୍କ୍ରିନ୍‌ରେ କଳମ, ଆକୃତି ଓ ଇରେଜର୍‌ର ଆକାର ସମାନ ରହେ। ରାଷ୍ଟର ଛବି ଝାପ୍‌ସା ଦେଖାଯାଇପାରେ।",
   "collaborationDescription": "ଏକା ସମୟରେ ଅନେକ ଲୋକ ମିଶି ଏକା ଟିପ୍ପଣୀ ସମ୍ପାଦନ କରିପାରିବେ।",
   "verbose": "ବିସ୍ତୃତ",
   "showVerboseLogsDescription": "ସମସ୍ୟା ସମାଧାନରେ ସାହାଯ୍ୟ ପାଇଁ ଲଗ୍ ଓ କନସୋଲ୍‌ରେ ବିସ୍ତୃତ ନିଦାନ ସୂଚନା ଦେଖାଏ।",
