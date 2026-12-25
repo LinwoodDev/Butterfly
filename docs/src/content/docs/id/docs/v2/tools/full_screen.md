@@ -1,13 +1,12 @@
 ---
-title: Full screen tool
+title: Alat «Layar penuh»
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 Alat yang bisa diaktifkan dan dinonaktifkan]
 
-This is a special tool.
-It can't be selected and will run the action immediately when you click on it.
+Ini adalah alat khusus.
+Alat ini tidak dapat dipilih dan langsung menjalankan tindakan saat diklik.
 
 :::
 
-Clicking this tool toggles full-screen mode. In full-screen mode, the sidebar and app bar are hidden
-to make more room for the canvas. A second click restores the previous state.
+Klik alat ini untuk mengaktifkan atau menonaktifkan mode layar penuh. Dalam mode layar penuh, bilah sisi dan bilah aplikasi disembunyikan agar kanvas lebih luas. Klik lagi untuk mengembalikan tampilan sebelumnya.

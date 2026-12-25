@@ -2,31 +2,31 @@
 title: 模板
 ---
 
-In Butterfly, templates are a helpful way to make a document a starting point for quick use.
+在 Butterfly 中，您可以將文件當作範本，快速建立新文件。
 
-For example, if you like having a [highlighter](../tools/pen/) and a dotted [background](../background/) when taking notes, you can use templates to quickly apply the tools you need and the specific background you like.
+例如，如果您習慣用[螢光筆](../tools/pen/)在點陣[背景](../background/)上做筆記，就可以透過範本快速套用常用的工具和喜歡的背景。
 
-## What do templates store?
+## 模板會儲存哪些內容？
 
-Templates are basically documents that you use as a starting point.
+範本就是用來當作起點的文件。
 
-They store everything a normal document does, including:
+範本會儲存一般文件中的所有內容，包含以下項目。
 
-- [Tools](../tools/)
-- Document Content like pictures, drawings, strokes, etc.
-- The settings for each tool
-- [Layers](../layers/)
-- [Areas](../areas/)
-- [Pages](../pages/)
+- [工具](../tools/)
+- 圖片、繪圖、筆跡等文件內容
+- 每個工具的設定
+- [圖層](../layers/)
+- [分區](../areas/)
+- [頁面](../pages/)
 
-## How to make a template?
+## 如何建立模板？
 
-Make a note with the content, tools, pages, and background you want to reuse. Open the Butterfly menu, choose **Templates**, then select **Create** in the template dialog. Enter a name. The file name and directory fields are optional; use them if you want to control how the template is stored.
+建立一則筆記，加入要重複使用的內容、工具、頁面和背景。開啟 Butterfly 選單，選擇**範本**，再於範本對話框中選擇**建立**。輸入名稱。檔名和目錄為選填欄位。若要指定範本的名稱和儲存位置，請填寫這兩個欄位。
 
-When creating another note, select a template from the Home view's Quickstart section or choose **Templates** from the Butterfly menu in an open document. Creating a note from a template makes a separate document, so later edits to that note do not change the template.
+建立另一則筆記時，請在首頁的「快速開始」區選取範本，或在已開啟文件的 Butterfly 選單中選擇**範本**。以範本建立的筆記是獨立的文件，之後編輯筆記不會更動範本。
 
-The template dialog can switch storage connections and export templates as packaged or raw Butterfly files. You can also select multiple user templates to export or delete them.
+在範本對話框中，您可以切換儲存空間連線，並將範本匯出為已封裝或未封裝的 Butterfly 檔案。您也可以一次選取多個自訂範本，將它們匯出或刪除。
 
-## Where can I find more templates?
+## 在哪裡可以找到更多模板？
 
-Export a template from the template dialog to share it as a Butterfly file. You can also share templates with the community through [Matrix or Discord](/community/).
+在範本對話框中匯出範本，即可將它當作 Butterfly 檔案分享。您也可以透過 [Matrix 或 Discord](/community/) 與社群分享範本。

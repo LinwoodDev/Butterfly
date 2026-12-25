@@ -1,26 +1,26 @@
 ---
-title: Laser tool
+title: Laser
 ---
 
-With this tool you can draw on this paper temporarily. Efter ett tag bleknar teckningen bort.
-Add a new drawing to the paper to cancel the previous laser stroke.
+Med det här verktyget kan du rita tillfälligt på papperet. Efter ett tag bleknar teckningen bort.
+Rita något nytt på papperet för att ta bort det föregående laserstrecket.
 
-For marks that should remain in the document, use the [Pen tool](../pen/) instead.
+Använd [pennverktyget](../pen/) för markeringar som ska finnas kvar i dokumentet.
 
 ## Konfiguration
 
-|         Egenskap |       Standard      | Beskrivning                                                                                                           |
-| ---------------: | :-----------------: | :-------------------------------------------------------------------------------------------------------------------- |
-|             Färg |         Röd         | The color that will be drawn.                                                                         |
-|     Stroke bredd |          5          | The width of the stroke.                                                                              |
-|         Gallring | 0.4 | The effect of pressure on the stroke size. Set it to `0` for a constant stroke width. |
-|      Varaktighet |          5          | The duration in seconds that the drawing will stay visible.                                           |
-| Dölj varaktighet | 0.5 | How long the laser stroke takes to disappear.                                                         |
-|        Animering |         Fade        | The animation used when the laser stroke disappears.                                                  |
+|         Egenskap |       Standard      | Beskrivning                                                                                               |
+| ---------------: | :-----------------: | :-------------------------------------------------------------------------------------------------------- |
+|             Färg |         Röd         | Färgen du ritar med.                                                                      |
+|      Streckbredd |          5          | Streckets bredd.                                                                          |
+|       Avsmalning | 0.4 | Hur trycket påverkar streckbredden. Ange `0` för en konstant streckbredd. |
+|      Varaktighet |          5          | Hur länge teckningen är synlig, i sekunder.                                               |
+| Dölj varaktighet | 0.5 | Hur lång tid det tar för laserstrecket att försvinna.                                     |
+|        Animering |       Tona ut       | Animeringen som används när laserstrecket försvinner.                                     |
 
-## Animation modes
+## Animeringslägen
 
-|   Mode | Beskrivning                                                         |
-| -----: | :------------------------------------------------------------------ |
-|   Fade | The stroke fades out after the duration has passed. |
-| Sökväg | The stroke disappears along the drawn path.         |
+|    Läge | Beskrivning                                                       |
+| ------: | :---------------------------------------------------------------- |
+| Tona ut | Strecket tonas ut när den angivna tiden har gått. |
+|  Sökväg | Strecket försvinner längs den ritade banan.       |

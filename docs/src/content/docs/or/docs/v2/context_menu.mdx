@@ -1,5 +1,5 @@
 ---
-title: Context Menu
+title: ପ୍ରସଙ୍ଗ ମେନୁ
 ---
 
 import {Scissors,
@@ -19,25 +19,25 @@ import {Scissors,
 
 } from "@phosphor-icons/react";
 
-To access the Context menu, right-click a selection or use a [long press](../shortcuts#document-actions).
+ପ୍ରସଙ୍ଗ ମେନୁ ଖୋଲିବାକୁ ବାଛିଥିବା ଅଂଶରେ ଡାହାଣ କ୍ଲିକ୍ କରନ୍ତୁ କିମ୍ବା [କିଛି ସମୟ ଚାପି ଧରନ୍ତୁ](../shortcuts#document-actions)।
 
 ## କାର୍ଯ୍ୟ
 
-The Context menu contains actions that can be executed on the selected elements. Selections with only one element may have special actions specific to that element.
+ପ୍ରସଙ୍ଗ ମେନୁରେ ବାଛିଥିବା ଉପାଦାନଗୁଡ଼ିକ ଉପରେ କରିହେଉଥିବା କାମଗୁଡ଼ିକ ରହିଛି। କେବଳ ଗୋଟିଏ ଉପାଦାନ ବାଛିଲେ ତାହା ପାଇଁ ନିର୍ଦ୍ଦିଷ୍ଟ କିଛି ବିଶେଷ ବିକଳ୍ପ ଦେଖାଯାଇପାରେ।
 
-* <Scissors className="inline-icon" /> `Cut` - Deletes the selection and adds it to the clipboard.
-* <Copy className="inline-icon" /> `Copy` - Adds the selection to the clipboard.
-* <CopySimple className="inline-icon" /> `Duplicate` - Creates a duplicate version of the selection to place on the canvas.
-* <Trash className="inline-icon" /> `Delete` - Deletes the selection.
-* <Layout className="inline-icon" /> `Arrange` - [Arrange](../layers#arrange) the order in which the selection is rendered relative to the other elements in its [Layer](../layers).
-* <Wrench className="inline-icon" /> `Operations` - Flips the selection vertically or horizontally and provides renderer-specific operations when available.
-* <Faders className="inline-icon" /> `Properties` - Opens the properties view of the selection. Default properties are position, rotation and shear
-* <Folder className="inline-icon" /> `Change collection` - Changes the [Collection](../tools/collection) this selection belongs to. Here you need to enter the name of the (maybe nonexistent) collection.
-* <Stack className="inline-icon" /> `Move to layer` - Changes the [Layer](../layers) this selection belongs to.
-* <Export className="inline-icon" /> `Export` - Exports the selection as an Image, SVG or PDF.
-* <PlusCircle className="inline-icon" /> `Add to pack` - Adds the selection as an asset to a [Pack](../pack/#adding-a-component-into-a-pack)
+* <Scissors className="inline-icon" /> କଟ୍ (`Cut`) – ବାଛିଥିବା ଅଂଶକୁ ହଟାଇ କ୍ଲିପବୋର୍ଡରେ ରଖେ।
+* <Copy className="inline-icon" /> କପି କରନ୍ତୁ (`Copy`) – ବାଛିଥିବା ଅଂଶକୁ କ୍ଲିପବୋର୍ଡରେ ରଖେ।
+* <CopySimple className="inline-icon" /> ନକଲ ତିଆରି କରନ୍ତୁ (`Duplicate`) – କ୍ୟାନଭାସ୍‌ରେ ରଖିବା ପାଇଁ ବାଛିଥିବା ଅଂଶର ଏକ ନକଲ ତିଆରି କରେ।
+* <Trash className="inline-icon" /> ହଟାନ୍ତୁ (`Delete`) – ବାଛିଥିବା ଅଂଶକୁ ହଟାଏ।
+* <Layout className="inline-icon" /> [ସଜାନ୍ତୁ](../layers#arrange) (`Arrange`) – ସେହି [ସ୍ତର](../layers)ର ଅନ୍ୟ ଉପାଦାନ ତୁଳନାରେ ବାଛିଥିବା ଅଂଶ କେଉଁ କ୍ରମରେ ଦେଖାଯିବ ସ୍ଥିର କରେ।
+* <Wrench className="inline-icon" /> କାର୍ଯ୍ୟାନୁଷ୍ଠାନ (`Operations`) – ବାଛିଥିବା ଅଂଶକୁ ଉପର ତଳ କିମ୍ବା ବାମ ଡାହାଣ ଓଲଟାଏ। ଉପଲବ୍ଧ ଥିଲେ ରେଣ୍ଡରର୍ ଅନୁସାରେ ବିଶେଷ ବିକଳ୍ପ ମଧ୍ୟ ଦିଏ।
+* <Faders className="inline-icon" /> ଗୁଣ (`Properties`) – ବାଛିଥିବା ଅଂଶର ଗୁଣ ପ୍ୟାନେଲ୍ ଖୋଲେ। ଡିଫଲ୍ଟ ଗୁଣଗୁଡ଼ିକ ହେଲା ସ୍ଥିତି, ଘୂର୍ଣ୍ଣନ ଓ ଢଳାଣ।
+* <Folder className="inline-icon" /> ସଂଗ୍ରହ ପରିବର୍ତ୍ତନ (`Change collection`) – ବାଛିଥିବା ଅଂଶ ଯେଉଁ [ସଂଗ୍ରହ](../tools/collection)ରେ ଅଛି ତାହା ବଦଳାଏ। ଏଠାରେ ପୂର୍ବରୁ ଥିବା କିମ୍ବା ନୂଆ କରି ତିଆରି କରିବାକୁ ଥିବା ସଂଗ୍ରହର ନାମ ଲେଖନ୍ତୁ।
+* <Stack className="inline-icon" /> ସ୍ତରକୁ ସରାନ୍ତୁ (`Move to layer`) – ବାଛିଥିବା ଅଂଶ ଯେଉଁ [ସ୍ତର](../layers)ରେ ଅଛି ତାହା ବଦଳାଏ।
+* <Export className="inline-icon" /> ରପ୍ତାନି (`Export`) – ବାଛିଥିବା ଅଂଶକୁ ଛବି, SVG କିମ୍ବା PDF ଭାବେ ରପ୍ତାନି କରେ।
+* <PlusCircle className="inline-icon" /> ପ୍ୟାକ୍‌ରେ ଯୋଡ଼ନ୍ତୁ (`Add to pack`) – ବାଛିଥିବା ଅଂଶକୁ ଏକ ଏସେଟ୍ ଭାବେ [ପ୍ୟାକ୍](../pack/#adding-a-component-into-a-pack)ରେ ଯୋଡ଼େ।
 
-Special actions:
+ବିଶେଷ କାର୍ଯ୍ୟଗୁଡ଼ିକ
 
-* <Clipboard className="inline-icon" /> `Paste` - Using long press with the [Select tool](../tools/select) on an empty canvas position pastes the clipboard at that point.
-* <Polygon className="inline-icon" /> `Edit` - Enters edit mode for this specific [Polygon](../tools/polygon)
+* <Clipboard className="inline-icon" /> ପେଷ୍ଟ୍ (`Paste`) – [ଚୟନ ଉପକରଣ](../tools/select) ବ୍ୟବହାର କରି କ୍ୟାନଭାସ୍‌ର ଖାଲି ସ୍ଥାନରେ କିଛି ସମୟ ଚାପି ଧରିଲେ କ୍ଲିପବୋର୍ଡରେ ଥିବା ବିଷୟ ସେଠାରେ ପେଷ୍ଟ୍ ହୁଏ।
+* <Polygon className="inline-icon" /> ସମ୍ପାଦନା (`Edit`) – ଏହି [ବହୁଭୁଜ](../tools/polygon)ର ସମ୍ପାଦନା ମୋଡ୍ ଖୋଲେ।

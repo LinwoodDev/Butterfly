@@ -2,43 +2,34 @@
 title: Katmanlar
 ---
 
-Layers allow you to separate elements from each other and choose which layers are rendered on top of
-others.
+Katmanlarla öğeleri birbirinden ayırabilir ve hangi katmanların diğerlerinin üzerinde görüneceğini seçebilirsiniz.
 
-Layers are drawn from bottom to top, so the top layer will be shown above all other layers.
+Katmanlar aşağıdan yukarıya doğru çizildiği için en üstteki katman diğer tüm katmanların üzerinde görünür.
 
-:::note\[Note]
+:::note
 
-Be aware that [Collections](../tools/collection) are not the same as layers. Collections are a
-lightweight way to group elements, but do not affect the order in which they are rendered.
+[Koleksiyonların](../tools/collection) katmanlardan farklı olduğunu unutmayın. Koleksiyonlar öğeleri kolayca gruplandırmanızı sağlar ve çizim sırasını etkilemez.
 
 :::
 
-## The Layers dialog
+## Katmanlar iletişim kutusu
 
-Open the layer dialog by clicking on the Butterfly button and selecting Layers, or by selecting the
-Layers icon in the Navigation Rail if it is enabled.
+Katmanlar iletişim kutusunu açmak için Butterfly düğmesine tıklayıp Katmanlar’ı seçin veya yan gezinme çubuğu etkinse buradaki Katmanlar simgesini seçin.
 
-Burada projedeki tüm katmanları görebilirsiniz. To create a new layer, use the Create button. To
-show or hide a layer, use the eye button. To reorder the layers, click and drag the handle on the
-right. You can also delete, rename, or duplicate a layer by right-clicking the layer or selecting
-the three dots.
+Burada projedeki tüm katmanları görebilirsiniz. Yeni bir katman oluşturmak için Oluştur düğmesine tıklayın. Bir katmanı göstermek veya gizlemek için göz simgesine tıklayın. Katmanların sırasını değiştirmek için sağdaki tutamacı sürükleyin. Katmana sağ tıklayarak veya üç noktayı seçerek katmanı silebilir, yeniden adlandırabilir ya da çoğaltabilirsiniz.
 
-## Arrange {#arrange}
+## Yerleştir {#arrange}
 
-Within a layer you can set the rendering order by arranging the elements using
-the [context menu](../context_menu).
+Bir katmandaki öğelerin çizim sırasını [bağlam menüsünden](../context_menu) değiştirebilirsiniz.
 
-|                Seçenek | Tanım                                                                             |
-| ---------------------: | --------------------------------------------------------------------------------- |
-|     Bir adım öne getir | Renders the selection on top of the first element in front of it. |
-| Bir adım geriye gönder | Renders the selection under the first element behind it.          |
-|              Öne getir | Renders the selection in front of everything else.                |
-|          Arkaya gönder | Renders the selection behind everything else.                     |
+|                Seçenek | Tanım                                                        |
+| ---------------------: | ------------------------------------------------------------ |
+|     Bir adım öne getir | Seçimi, önündeki ilk öğenin üzerine taşır.   |
+| Bir adım geriye gönder | Seçimi, arkasındaki ilk öğenin altına taşır. |
+|              Öne getir | Seçimi diğer tüm öğelerin önüne getirir.     |
+|          Arkaya gönder | Seçimi diğer tüm öğelerin arkasına gönderir. |
 
-By default, elements within the same layer that were placed later are put in front of elements that
-were placed before them.
-This order stays consistent except when changed via the context menu.
+Varsayılan olarak aynı katmana sonradan eklenen öğeler, daha önce eklenenlerin önüne yerleştirilir.
+Bağlam menüsünden değiştirmediğiniz sürece bu sıra korunur.
 
-For moved elements to be placed on top, enable `Bring moved elements to front` in the behaviors
-settings.
+Taşınan öğelerin en üste gelmesi için davranış ayarlarında `Taşınan öğeleri öne getir` seçeneğini etkinleştirin.

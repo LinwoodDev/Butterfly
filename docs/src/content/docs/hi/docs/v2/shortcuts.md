@@ -2,210 +2,235 @@
 title: शॉर्टकट
 ---
 
-Shortcuts are a way to map specific inputs to an action that influences the editor.
+शॉर्टकट की मदद से आप किसी खास इनपुट को एडिटर की कार्रवाई से जोड़ सकते हैं।
 
-## Configure shortcuts {#configure}
+## शॉर्टकट सेट करें {#configure}
 
-To begin, go to `Settings` → `Inputs` and then select the input method you want to configure, such
-as `Mouse`, `Touch`, `Keyboard` or `Stylus`. You will be presented with a list of configurable inputs
-and the actions they are currently mapped to.
+शुरू करने के लिए `Settings` → `Inputs` पर जाएँ और वह इनपुट विधि चुनें जिसकी सेटिंग बदलनी है,
+जैसे `Mouse`, `Touch`, `Keyboard` या `Stylus`। आपको उन इनपुट की सूची दिखेगी जिन्हें आप बदल सकते हैं।
+साथ ही उनसे अभी जुड़ी कार्रवाइयाँ भी दिखेंगी।
 
-These actions are divided into [tool activators](#tool-activators)
-and [document actions](#document-actions).
+इन कार्रवाइयों की दो श्रेणियाँ हैं: [टूल सक्रिय करने वाले इनपुट](#tool-activators)
+और [दस्तावेज़ की कार्रवाइयाँ](#document-actions)।
 
-**Note:** Assigning a double- or triple-tap shortcut buffers normal pointer input
-for the corresponding mouse button, touch input, or stylus input. A short single
-tap is released after a 500 ms wait following release. Moving more than 18 logical
-pixels from the initial position releases the buffered input immediately, so
-drawing does not have to wait for the tap timeout. Set both shortcuts for that
-input to `None` to remove this buffering. Keyboard hold shortcuts and two- or
-three-finger tap shortcuts do not enable it.
+**ध्यान दें:** दो या तीन बार टैप करने का शॉर्टकट सेट करने पर संबंधित माउस बटन, टच या स्टाइलस के
+सामान्य पॉइंटर इनपुट को कुछ देर के लिए बफ़र में रखा जाता है। एक बार थोड़ा सा टैप करके छोड़ने के बाद
+500 मिलीसेकंड के इंतज़ार पर इनपुट आगे भेजा जाता है। शुरुआती जगह से 18 लॉजिकल पिक्सेल से ज़्यादा खिसकते ही
+बफ़र का इनपुट तुरंत आगे भेज दिया जाता है, ताकि चित्र बनाते समय
+टैप की समय सीमा पूरी होने का इंतज़ार न करना पड़े। बफ़रिंग हटाने के लिए उस इनपुट के दोनों
+शॉर्टकट `None` पर सेट करें। कीबोर्ड पर कुंजी दबाए रखने और दो या तीन उँगलियों से
+टैप करने वाले शॉर्टकट से यह चालू नहीं होती।
 
-## Tool activators {#tool-activators}
+## टूल सक्रिय करने के तरीके {#tool-activators}
 
-You can customize your controls by changing which tools your inputs map to.
+आप हर इनपुट के लिए टूल बदलकर नियंत्रण अपनी ज़रूरत के मुताबिक ढाल सकते हैं।
 
-**Note:** Tool activators will be ignored while certain tools are selected, such as the Select tool,
-the Label tool, and the Area tool.
+**ध्यान दें:** चयन टूल, लेबल टूल और क्षेत्र टूल जैसे कुछ टूल चुने होने पर
+टूल सक्रिय करने वाले इनपुट अनदेखे किए जाएँगे।
 
-- `None`: Nothing will happen when using this input.
-- `Active Tool`: The input will act as the currently selected tool on the toolbar.
-- `Hand Tool`: The input will use the hand tool as a [temporary tool](../tools#temporary-tools),
-  allowing you to move around the canvas.
-- `Presets`: Choose a tool preset from a core or user pack to use as a
-  [temporary tool](../tools#temporary-tools), independently of the toolbar. Shortcut labels show the tool name followed by the pack name. Settings
-  store only the pack and preset path, so updates to the preset also apply to the input.
-- `Specific Tool on Toolbar`: The input will use the specified tool on the toolbar as
-  a [temporary tool](../tools#temporary-tools), based on the position you specify. Positions are
-  counted
-  starting from the left, so if you specify position `1`, the first tool on the left will be
-  selected. See the screenshot below for an example of how position numbers are counted. For
-  information about how to reorder your tools,
-  see [Customizing the Toolbar](../intro/#customizing-the-toolbar).
+- `None`: इस इनपुट का इस्तेमाल करने पर कुछ नहीं होगा।
+- `Active Tool`: इस इनपुट से वही टूल काम करेगा जो अभी टूलबार में चुना गया है।
+- `Hand Tool`: यह इनपुट हैंड टूल को [अस्थायी टूल](../tools#temporary-tools) के रूप में इस्तेमाल करेगा,
+  जिससे आप कैनवस पर इधर-उधर जा सकेंगे।
+- `Presets`: टूलबार से स्वतंत्र रूप से [अस्थायी टूल](../tools#temporary-tools) के तौर पर इस्तेमाल करने के लिए
+  कोर या उपयोगकर्ता पैक से टूल प्रीसेट चुनें। शॉर्टकट लेबल में टूल के नाम के बाद पैक का नाम दिखता है। सेटिंग्स में
+  सिर्फ़ पैक और प्रीसेट का पथ सहेजा जाता है, इसलिए प्रीसेट के अपडेट इनपुट पर भी लागू होते हैं।
+- `Specific Tool on Toolbar`: यह इनपुट टूलबार में आपकी बताई गई स्थिति वाले टूल को
+  [अस्थायी टूल](../tools#temporary-tools) के रूप में इस्तेमाल करेगा। स्थिति की
+  गिनती
+  बाईं ओर से होती है, इसलिए `1` लिखने पर बाईं ओर का पहला टूल
+  चुना जाएगा। टूल का क्रमांक कैसे गिना जाता है, इसका उदाहरण नीचे दिए स्क्रीनशॉट में देखें। टूल का क्रम बदलने का
+  तरीका जानने के लिए
+  [टूलबार में बदलाव करना](../intro/#customizing-the-toolbar) देखें।
 
-![toolbar numbered](toolbar_numbered.png)
+![क्रमांकित टूलबार](toolbar_numbered.png)
 
-## Document actions {#document-actions}
+## दस्तावेज़ की कार्रवाइयाँ {#document-actions}
 
-- `None`: Nothing happens
-- `Long press`: Opens the [Context menu](../context_menu)
-- `Search`: Searches the document for pages and tools
-- `Undo`: Triggers the [Undo tool](../tools/undo)
-- `Redo`: Triggers the [Redo tool](../tools/redo)
-- `Background`: Opens the [Background dialog](../background)
-- `Save`: Saves the document state
-- `Change path`: Changes where the document is stored relative to the `Documents` folder
-  in [Data directory](../storage/#data-directory).
-- `Zoom in`: Zooms into the canvas at the current position. See [Camera](../utilities/#camera).
-- `Zoom out`: Zooms out of the canvas at the current position. See [Camera](../utilities/#camera).
-- `Rotate left`: Rotates the canvas counter-clockwise. See [Camera](../utilities/#camera).
-- `Rotate right`: Rotates the canvas clockwise. See [Camera](../utilities/#camera).
-- `Full screen`: Toggles [Full screen](../tools/full_screen)
-- `Hide UI`: Hides everything except the canvas. To leave this view, click the `Exit` button on the
-  bottom right.
-- `Next page`: Navigates to the next [page](../pages)
-- `Previous page`: Navigates to the previous [page](../pages)
-- `Select all`: Selects all elements on the canvas
-- `Paste`: Pastes the clipboard
-- `Tool 1-10`: Switches the active tool to the specified toolbar position
+- `None`: कुछ नहीं होता
+- `Long press`: [संदर्भ मेन्यू](../context_menu) खोलता है
+- `Search`: दस्तावेज़ में पेज और टूल खोजता है
+- `Undo`: [पूर्ववत् करें टूल](../tools/undo) चलाता है
+- `Redo`: [फिर से करें टूल](../tools/redo) चलाता है
+- `Background`: [पृष्ठभूमि डायलॉग](../background) खोलता है
+- `Save`: दस्तावेज़ की मौजूदा स्थिति सहेजता है
+- `Change path`: [डेटा डायरेक्टरी](../storage/#data-directory) में `Documents` फ़ोल्डर के सापेक्ष
+  दस्तावेज़ सहेजने का स्थान बदलता है
+- `Zoom in`: कैनवस पर मौजूदा जगह ज़ूम इन करता है। [कैमरा](../utilities/#camera) देखें।
+- `Zoom out`: कैनवस पर मौजूदा जगह ज़ूम आउट करता है। [कैमरा](../utilities/#camera) देखें।
+- `Rotate left`: कैनवस को घड़ी की सुइयों की उलटी दिशा में घुमाता है। [कैमरा](../utilities/#camera) देखें।
+- `Rotate right`: कैनवस को घड़ी की सुइयों की दिशा में घुमाता है। [कैमरा](../utilities/#camera) देखें।
+- `Full screen`: [फ़ुल स्क्रीन](../tools/full_screen) चालू या बंद करता है
+- `Hide UI`: कैनवस के अलावा सब कुछ छिपाता है। इस दृश्य से बाहर निकलने के लिए नीचे दाईं ओर
+  `Exit` बटन पर क्लिक करें।
+- `Next page`: अगले [पेज](../pages) पर जाता है
+- `Previous page`: पिछले [पेज](../pages) पर जाता है
+- `Select all`: कैनवस के सभी एलिमेंट चुनता है
+- `Paste`: क्लिपबोर्ड की सामग्री चिपकाता है
+- `Tool 1-10`: टूलबार की बताई गई स्थिति वाले टूल को सक्रिय करता है
 
-The canvas rotation and zoom step can be changed in `Settings` → `Behaviours`.
+कैनवस एक बार में कितना घूमेगा और कितना ज़ूम होगा, यह `Settings` → `Behaviours` में बदल सकते हैं।
 
 ---
 
 ## माउस
 
-### Mouse configurations
+### माउस सेटिंग्स
 
-|                      Property | Default | विवरण                                                                                     |
-| ----------------------------: | :-----: | :---------------------------------------------------------------------------------------- |
-| ड्राइंग करते समय कर्सर छिपाएं |   true  | Hides the mouse pointer while you draw, so it does not cover your stroke. |
+|                           गुण | डिफ़ॉल्ट | विवरण                                                            |
+| ----------------------------: | :------: | :--------------------------------------------------------------- |
+| ड्राइंग करते समय कर्सर छिपाएं |   true   | ड्रॉइंग के दौरान माउस पॉइंटर छिप जाता है ताकि स्ट्रोक दिखता रहे। |
 
-### Mouse shortcuts
+### माउस शॉर्टकट
 
-**Tool activators**:
+**टूल सक्रिय करने के तरीके**:
 
-- `Left`: When holding the left mouse button. Defaults to `Active Tool`
-- `Middle`: When holding the mouse wheel. Defaults to `Hand Tool`
-- `Right`: When holding the right mouse button. Defaults to `Toolbar Position 2`
-- `Back`: When clicking 4th mouse button at the side of some mice.
-- `Forward`: When clicking 5th mouse button at the side of some mice.
+- `Left`: माउस का बायाँ बटन दबाए रखने पर। डिफ़ॉल्ट मान `Active Tool` है
+- `Middle`: माउस का पहिया दबाए रखने पर। डिफ़ॉल्ट मान `Hand Tool` है
+- `Right`: माउस का दायाँ बटन दबाए रखने पर। डिफ़ॉल्ट मान `Toolbar Position 2` है
+- `Back`: कुछ माउस में किनारे पर मौजूद चौथे बटन को क्लिक करने पर।
+- `Forward`: कुछ माउस में किनारे पर मौजूद पाँचवें बटन को क्लिक करने पर।
 
-**Document actions**:
+**दस्तावेज़ की कार्रवाइयाँ**:
 
-_By default, the mouse document actions are all set to `None`._
+_डिफ़ॉल्ट रूप से माउस की सभी दस्तावेज़ कार्रवाइयाँ `None` पर सेट हैं।_
 
-- `Double Left`: A double click on the left mouse button
-- `Triple Left`: A triple click on the left mouse button
-- `Double Middle`: A double click on the mouse wheel
-- `Triple Middle`: A triple click on the mouse wheel
-- `Double Right`: A double click on the right mouse button
-- `Triple Right`: A triple click on the right mouse button
-- `Double Back`: A double click on the 4th mouse button at the side of some mice
-- `Triple Back`: A triple click on the 4th mouse button at the side of some mice
-- `Double Forward`: A double click on the 5th mouse button at the side of some mice
-- `Triple Forward`: A triple click on the 5th mouse button at the side of some mice
+- `2× बाएँ`: माउस के बाएँ बटन पर दो बार क्लिक करें
+- `3× बाएँ`: माउस के बाएँ बटन पर तीन बार क्लिक करें
+- `2× मध्य`: माउस के पहिये पर दो बार क्लिक करें
+- `3× मध्य`: माउस के पहिये पर तीन बार क्लिक करें
+- `2× दाएँ`: माउस के दाएँ बटन पर दो बार क्लिक करें
+- `3× दाएँ`: माउस के दाएँ बटन पर तीन बार क्लिक करें
+- `2× वापस`: माउस के किनारे मौजूद चौथे बटन पर दो बार क्लिक करें
+- `3× वापस`: माउस के किनारे मौजूद चौथे बटन पर तीन बार क्लिक करें
+- `2× आगे`: माउस के किनारे मौजूद पाँचवें बटन पर दो बार क्लिक करें
+- `3× आगे`: माउस के किनारे मौजूद पाँचवें बटन पर तीन बार क्लिक करें
 
 ## टच
 
-### Touch configurations
+### स्पर्श सेटिंग्स
 
-|          Property | Default | विवरण                                                                                                       |
-| ----------------: | :-----: | :---------------------------------------------------------------------------------------------------------- |
-|      इनपुट जेस्चर |   true  | Lets you move and zoom the canvas with touch gestures, even while drawing tool is selected. |
-| जेस्चर पर ले जाएं |   true  | Lets multi-touch gestures move the canvas instead of interacting with note content.         |
+|                     गुण | डिफ़ॉल्ट | विवरण                                                                           |
+| ----------------------: | :------: | :------------------------------------------------------------------------------ |
+|            इनपुट जेस्चर |   true   | ड्रॉइंग टूल चुना होने पर भी टच जेस्चर से कैनवस को खिसकाने और ज़ूम करने देता है। |
+| जेस्चर से कैनवस खिसकाएँ |   true   | कई उँगलियों वाले जेस्चर से नोट की सामग्री पर काम करने के बजाय कैनवस खिसकता है।  |
 
-### Touch shortcuts
+### स्पर्श शॉर्टकट
 
-**Tool activators**:
+**टूल सक्रिय करने के तरीके**:
 
-- `Touch`: When touching the screen. Defaults to `Active Tool`
+- `Touch`: स्क्रीन छूने पर। डिफ़ॉल्ट मान `Active Tool` है
 
-**Document actions**:
+**दस्तावेज़ की कार्रवाइयाँ**:
 
-_By default, the touch document actions are all set to `None`._
+_डिफ़ॉल्ट रूप से टच की सभी दस्तावेज़ कार्रवाइयाँ `None` पर सेट हैं।_
 
-- `Double press action`: A double-tap
-- `Triple press action`: A triple-tap
-- `Two finger tap`: A simultaneous two-finger tap
-- `Three finger tap`: A simultaneous three-finger tap
+- `दो बार दबाने पर कार्रवाई`: दो बार टैप करें
+- `तीन बार दबाने पर कार्रवाई`: तीन बार टैप करें
+- `दो उँगलियों से टैप`: दो उँगलियों से एक साथ टैप करें
+- `तीन उँगलियों से टैप`: तीन उँगलियों से एक साथ टैप करें
 
-## Keyboard {#keyboard}
+## कीबोर्ड {#keyboard}
 
-Keyboard actions are divided into the categories hold shortcuts
-for **tool activators**, general and project
-for **document actions**.
+**सेटिंग्स → इनपुट → कीबोर्ड** में टूल सक्रिय करने के लिए **दबाकर रखने के शॉर्टकट**,
+दस्तावेज़ की कार्रवाइयों के लिए **सामान्य** और **प्रोजेक्ट** और
+[लेबल की फ़ॉर्मैटिंग](#editing-a-label) के लिए **लेबल** इस्तेमाल करें।
 
-### Hold shortcuts
+कोई कार्रवाई चुनें और नई कुंजियों का संयोजन दबाएँ। अगर कोई दूसरी कार्रवाई पहले से उस संयोजन का
+उपयोग कर रही है, तो पहले उसका शॉर्टकट बदलें। डिफ़ॉल्ट मान बहाल करने के लिए रीसेट बटन इस्तेमाल करें।
+अपडेट के बाद नया डिफ़ॉल्ट शॉर्टकट किसी सहेजे गए कस्टम शॉर्टकट से टकराता है, तो
+कस्टम शॉर्टकट काम करता रहेगा। कीबोर्ड की सेटिंग्स में टकराव वाली दोनों कार्रवाइयाँ दिखती हैं।
 
-_There is no default configuration. You may add any key mappings
-to **tool activators**._
+### कुंजी दबाए रखने के शॉर्टकट
+
+_कोई डिफ़ॉल्ट सेटिंग नहीं है। आप अपनी पसंद की कुंजियाँ
+**टूल सक्रिय करने वाले इनपुट** से जोड़ सकते हैं।_
 
 ### सामान्य
 
-- `Ctrl` + `N`: New file
-- `Ctrl` + `Shift` + `N`: New file from template
-- `Ctrl` + `E`: Export file
-- `Ctrl` + `Shift` + `E`: Export file (text based)
-- `Ctrl` + `Alt` + `Shift` + `E`: Export file as image
-- `Ctrl` + `Shift` + `P`: Export file as PDF
-- `Ctrl` + `Alt` + `E`: Export file as SVG
-- `Ctrl` + `Alt` + `P`: Open packs
-- `Ctrl` + `Alt` + `S`: Open settings
-- `Escape`: Escape
+- `Ctrl` + `N`: नई फ़ाइल
+- `Ctrl` + `Shift` + `N`: टेम्पलेट से नया बनाएँ
+- `Ctrl` + `Shift` + `S`: निर्यात करें
+- `Ctrl` + `Shift` + `E`: टेक्स्ट के रूप में निर्यात करें
+- `Ctrl` + `Alt` + `Shift` + `E`: इमेज के रूप में निर्यात करें
+- `Ctrl` + `Shift` + `P`: PDF के रूप में निर्यात करें
+- `Ctrl` + `Alt` + `E`: SVG के रूप में निर्यात करें
+- `Ctrl` + `Alt` + `P`: पैक खोलें
+- `Ctrl` + `Alt` + `S`: सेटिंग खोलें
+- `Escape`: एस्केप
 
-### Project
+### प्रोजेक्ट
 
-- `Ctrl` + `K`: Open search
-- `Ctrl` + `Z`: Undo
-- `Ctrl` + `Y`: Redo
-- `Ctrl` + `B`: Open background dialog
-- `Ctrl` + `S`: Save
-- `Alt` + `S`: Change path
-- `Ctrl` + `+`: Zoom in
-- `Ctrl` + `-`: Zoom out
-- `Ctrl` + `Shift` + `Left`: Rotate canvas left
-- `Ctrl` + `Shift` + `Right`: Rotate canvas right
-- Hold `Shift` + `Space` and drag with a mouse or stylus: Rotate around the center of the canvas (configurable under Settings → Inputs → Keyboard → Project)
-- `F11`: Full screen
-- `F12`: Hide UI
-- `Arrow Right`: Next slide in presentation
-- `Arrow Left`: Previous slide in presentation
-- `Page Down`: Next page
-- `Page Up`: Previous page
-- `Ctrl` + `Space`: Pause presentation
-- `Ctrl` + `A`: Select all
-- `Ctrl` + `V`: Pastes the clipboard
-- `Ctrl` + (`1` - `0`): Switch to tool
+- `Ctrl` + `K`: खोज खोलें
+- `Ctrl` + `Z`: पूर्ववत् करें
+- `Ctrl` + `Y`: फिर से करें
+- `Ctrl` + `Shift` + `B`: बैकग्राउंड का डायलॉग खोलें
+- `Ctrl` + `S`: सहेजें
+- `Alt` + `S`: पथ बदलें
+- `Ctrl` + `+`: ज़ूम इन करें
+- `Ctrl` + `-`: ज़ूम आउट करें
+- `Ctrl` + `Shift` + `Left`: बाएँ घुमाएँ
+- `Ctrl` + `Shift` + `Right`: दाएँ घुमाएँ
+- `Shift` + `Space` दबाकर माउस या स्टाइलस से खींचें: कैनवस के केंद्र के चारों ओर घुमाएँ (सेटिंग्स → इनपुट → कीबोर्ड → प्रोजेक्ट में बदल सकते हैं)
+- `F11`: फ़ुल स्क्रीन
+- `F12`: इंटरफ़ेस छिपाएँ
+- `Arrow Right`: अगली स्लाइड
+- `Arrow Left`: पिछली स्लाइड
+- `Page Down`: अगला पेज
+- `Page Up`: पिछला पेज
+- `Ctrl` + `Space`: प्रस्तुति रोकें
+- `Ctrl` + `A`: सभी चुनें
+- `Ctrl` + `V`: चिपकाएं
+- `Ctrl` + (`1` - `0`): टूल बदलें
 
-## Stylus
+### लेबल संपादित करना
 
-### Stylus configurations
+ये शॉर्टकट लेबल संपादित करते समय काम करते हैं। macOS और iOS पर डिफ़ॉल्ट लेबल शॉर्टकट में
+आप `Ctrl` की जगह `Command` भी इस्तेमाल कर सकते हैं।
 
-|                Property |              Values              | विवरण                                                                                                                                   |
-| ----------------------: | :------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
-|       Stylus only input | Automatic, Always on, Always off | Prevents accidental marks from your hand or mouse when only stylus input can draw.                                      |
-| Show stylus only toggle |            true, false           | Shows a quick stylus-only switch in the editor after Butterfly detects a stylus.                                        |
-|         Ignore pressure |       Never, First, Always       | Controls whether a stylus pressure changes the stroke and works around inaccurate pressure readings from some styluses. |
+| शॉर्टकट                | रिच टेक्स्ट       | मार्कडाउन    |
+| ---------------------- | ----------------- | ------------ |
+| `Ctrl` + `B`           | बोल्ड             | बोल्ड        |
+| `Ctrl` + `I`           | इटैलिक            | इटैलिक       |
+| `Ctrl` + `U`           | अंडरलाइन          | —            |
+| `Ctrl` + `Shift` + `X` | स्ट्राइकथ्रू      | स्ट्राइकथ्रू |
+| `Ctrl` + बैकटिक        | —                 | इनलाइन कोड   |
+| `Ctrl` + `L`           | बाएँ संरेखित करें | —            |
+| `Ctrl` + `E`           | केंद्र            | —            |
+| `Ctrl` + `R`           | दाएँ संरेखित करें | —            |
+| `Ctrl` + `J`           | जस्टिफाई          | —            |
 
-### Stylus shortcuts
+फ़ॉर्मैट करने के लिए टेक्स्ट चुनें या टाइप करने से पहले शॉर्टकट इस्तेमाल करें। Markdown में शॉर्टकट
+चुने हुए टेक्स्ट के दोनों तरफ़ चिह्न लगाता है या कर्सर को उनके बीच रखता है।
 
-By default, the stylus is configured to function with the
-following **tool activators**:
+## स्टाइलस
 
-- `Stylus`: Using the stylus normally. Defaults to `Active Tool`
-- `Inverted Stylus`: Using the stylus in inverted mode. Defaults to the core path eraser preset (existing saved mappings are preserved)
-- `First`: While holding its primary button, if supported. Defaults to  `Toolbar Position 3` (often
-  path-eraser)
-- `Second`: While holding its secondary button, if supported. Defaults to `Toolbar Position 2`
+### स्टाइलस सेटिंग्स
 
-_By default, the stylus **document actions** are all set to `None`._
+|                                गुण |               मान              | विवरण                                                                                                                          |
+| ---------------------------------: | :----------------------------: | :----------------------------------------------------------------------------------------------------------------------------- |
+|            सिर्फ़ स्टाइलस से इनपुट | अपने आप, हमेशा चालू, हमेशा बंद | सिर्फ़ स्टाइलस से चित्र बनाने की सुविधा चालू होने पर हाथ या माउस से अनचाहे निशान लगने से रोकता है।                             |
+| सिर्फ़ स्टाइलस मोड का स्विच दिखाएँ |           true, false          | स्टाइलस मिलते ही Butterfly एडिटर में सिर्फ़ स्टाइलस मोड का स्विच दिखाता है।                                                    |
+|                   दबाव अनदेखा करें |      कभी नहीं, पहला, हमेशा     | तय करता है कि स्टाइलस के दबाव से स्ट्रोक बदलेगा या नहीं। इससे कुछ स्टाइलस के दबाव के गलत मानों की समस्या से भी बचा जा सकता है। |
 
-- `Double Stylus`: Double-tapping using a stylus
-- `Triple Stylus`: Triple-tapping using a stylus
-- `Double Inverted Stylus`: Double-tapping using a stylus in inverted mode
-- `Triple Inverted Stylus`: Triple-tapping using a stylus in inverted mode
-- `Double First`: Double-tapping using a stylus while holding its primary button
-- `Triple First`: Triple-tapping using a stylus while holding its primary button
-- `Double Second`: Double-tapping using a stylus while holding its secondary button
-- `Triple Second`: Triple-tapping using a stylus while holding its secondary button
+### स्टाइलस शॉर्टकट
+
+डिफ़ॉल्ट रूप से स्टाइलस के लिए
+ये **टूल सक्रिय करने वाले इनपुट** सेट हैं:
+
+- `Stylus`: स्टाइलस का सामान्य उपयोग करने पर। डिफ़ॉल्ट मान `Active Tool` है
+- `Inverted Stylus`: स्टाइलस को उलटकर इस्तेमाल करने पर। डिफ़ॉल्ट रूप से कोर पैक का पथ मिटाने वाला प्रीसेट चुना जाता है (पहले से सहेजी मैपिंग बनी रहती है)
+- `First`: इसका मुख्य बटन दबाए रखने पर, अगर यह सुविधा उपलब्ध हो। डिफ़ॉल्ट मान `Toolbar Position 3` है (अक्सर
+  पथ मिटाने वाला टूल)
+- `Second`: इसका दूसरा बटन दबाए रखने पर, अगर यह सुविधा उपलब्ध हो। डिफ़ॉल्ट मान `Toolbar Position 2` है
+
+_डिफ़ॉल्ट रूप से स्टाइलस की सभी **दस्तावेज़ कार्रवाइयाँ** `None` पर सेट हैं।_
+
+- `2× स्टाइलस`: स्टाइलस से दो बार टैप करें
+- `3× स्टाइलस`: स्टाइलस से तीन बार टैप करें
+- `2× उलटा स्टाइलस`: उलटे स्टाइलस से दो बार टैप करें
+- `3× उलटा स्टाइलस`: उलटे स्टाइलस से तीन बार टैप करें
+- `2× पहला`: स्टाइलस का पहला बटन दबाए रखकर दो बार टैप करें
+- `3× पहला`: स्टाइलस का पहला बटन दबाए रखकर तीन बार टैप करें
+- `2× दूसरा`: स्टाइलस का दूसरा बटन दबाए रखकर दो बार टैप करें
+- `3× दूसरा`: स्टाइलस का दूसरा बटन दबाए रखकर तीन बार टैप करें

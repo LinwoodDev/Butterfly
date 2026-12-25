@@ -1,69 +1,69 @@
 ---
-title: Frequently Asked Questions
+title: Česta pitanja
 ---
 
-Here are some frequently asked questions.
+Evo nekoliko često postavljanih pitanja.
 
 ## Web
 
-### How do I install the web version?
+### Kako da instaliram veb-verziju?
 
-You can install the web version by clicking on the install button in the title bar.
-After that you can use this app offline.
+Veb-verziju možete instalirati klikom na dugme za instalaciju na naslovnoj traci.
+Nakon toga možete koristiti aplikaciju bez interneta.
 
-### Butterfly does not load on Brave
+### Butterfly se ne učitava u pregledaču Brave
 
-Brave Users who have set the 'Block Fingerprinting' Shield setting to Aggressive, need to change it to 'Standard' or just plain 'Block Fingerprinting'.
-Click on the shield icon in the address bar to change the setting.
-Try updating your browser to the latest version.
+Korisnici pregledača Brave koji su u zaštiti Shields opciju „Block Fingerprinting” podesili na „Aggressive” treba da je promene na „Standard” ili samo „Block Fingerprinting”.
+Kliknite na ikonu štita u adresnoj traci da biste promenili podešavanje.
+Pokušajte da ažurirate pregledač na najnoviju verziju.
 
-## Mobilni
+## Mobilni uređaj
 
-### S-Pen won't be recognized
+### S Pen nije prepoznat
 
 > [#270](https://github.com/LinwoodDev/Butterfly/issues/270)
 
-See [Stylus support](/docs/v2/stylus-support/) for current behavior and workarounds.
+Pogledajte [podršku za digitalnu olovku](/docs/v2/stylus-support/) za trenutno ponašanje i privremena rešenja.
 
-I'm using the input provided by the flutter framework.
-This is the issue to track it: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846).
+Koristim sistem za unos koji pruža radni okvir Flutter.
+Prijavu problema možete pratiti ovde: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846).
 
-### Butterfly is slow
+### Butterfly je spor
 
-Butterfly is optimized every update, but sometimes the problem could be from your device.
+Butterfly se optimizuje pri svakom ažuriranju, ali ponekad je uzrok problema sam uređaj.
 
-1. First, turn off your device's power saver mode.
-2. Then, set your screen refresh rate to its highest available (if supported by your device)
+1. Prvo isključite režim uštede energije na uređaju.
+2. Zatim podesite učestalost osvežavanja ekrana na najveću dostupnu vrednost (ako uređaj to podržava)
 
-This allows Butterfly to refresh faster and feel more responsive.
+Tako Butterfly može brže da osvežava prikaz i bolje reaguje na unos.
 
-If these steps dont help, please dont hesitate to complain in Matrix (recommended), Discord, or in Github.
+Ako ovi koraci ne pomognu, slobodno prijavite problem preko platformi Matrix (preporučeno), Discord ili GitHub.
 
-### Butterfly restarts in the background
+### Butterfly se ponovo pokreće u pozadini
 
-Disable battery optimization for Butterfly.  
-Battery optimizations prevent apps from running normally in the background to save power.
+Isključite optimizaciju baterije za Butterfly.
+Radi uštede energije, optimizacija baterije sprečava normalan rad aplikacija u pozadini.
 
-Samsung, among other brands, usually put heavy battery restrictions on apps that crash frequently or overheat the device.
+Samsung i drugi proizvođači često strogo ograničavaju potrošnju baterije za aplikacije koje se često ruše ili pregrevaju uređaj.
 
-If you dont know how to disable battery optimization for Butterfly, this website may help: [Dont kill my app!](https://dontkillmyapp.com/)
+Ako ne znate kako da isključite optimizaciju baterije za Butterfly, ovaj sajt može pomoći: [Dont kill my app!](https://dontkillmyapp.com/)
 
-### iOS support
+### Podrška za iOS
 
 > [#244](https://github.com/LinwoodDev/Butterfly/issues/244)
 
-Butterfly is available on iOS as preview. Click [here](https://butterfly.linwood.dev/downloads/ios) to download it. See [here](https://github.com/LinwoodDev/Butterfly/issues/244#issuecomment-1935460878) why it's not available on the App Store.
+Butterfly je dostupan za iOS u probnoj verziji. Kliknite [ovde](https://butterfly.linwood.dev/downloads/ios) da biste je preuzeli. [Pogledajte](https://github.com/LinwoodDev/Butterfly/issues/244#issuecomment-1935460878) zašto nije dostupna u prodavnici App Store.
 
-## Desktop
+## Računar
 
-### Stylus input are not recognized
+### Unos olovkom se ne prepoznaje
 
 > [#238](https://github.com/LinwoodDev/Butterfly/issues/238)
 
-See [Stylus support](/docs/v2/stylus-support/) for current behavior, settings, and issue links.
+Pogledajte [podršku za digitalnu olovku](/docs/v2/stylus-support/) za trenutno ponašanje, podešavanja i veze do prijava problema.
 
-I'm using the input provided by the flutter framework.
-There are already issues to track it:
+Koristim sistem za unos koji pruža radni okvir Flutter.
+Problem se već prati u sledećim prijavama:
 Linux: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
 
-These issues are a bit older. The web version should work fine for now.
+Ovi problemi su poznati već neko vreme. Veb-verzija bi zasad trebalo da radi kako treba.

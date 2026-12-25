@@ -1,37 +1,37 @@
 ---
-title: Select tool
+title: أداة التحديد
 ---
 
-Use the Select tool to choose one or more canvas elements, then move, resize, or open their [Context menu](../../context_menu). Choose **Rectangle** mode to drag a rectangular selection region or **Lasso** mode to draw around irregular content.
+استخدم أداة التحديد لاختيار عنصر أو أكثر على اللوحة، ثم حرّك العناصر أو غيّر حجمها أو افتح [قائمة السياق](../../context_menu) الخاصة بها. اختر وضع **المستطيل** لسحب منطقة تحديد مستطيلة أو وضع **الحبل** للرسم حول محتوى غير منتظم.
 
-After selecting an element, open its properties to edit values such as position and rotation. The context menu offers clipboard, arranging, layer, collection, and export actions. If you long press an empty part of the canvas, you can paste clipboard content at that position.
+بعد تحديد عنصر، افتح خصائصه لتعديل قيم مثل الموضع والدوران. توفّر قائمة السياق إجراءات للحافظة والترتيب والطبقات والمجموعات والتصدير. إذا ضغطت مطوّلًا على جزء فارغ من اللوحة، يمكنك لصق محتويات الحافظة في ذلك الموضع.
 
 ## الإعدادات
 
-| الممتلكات            |    الافتراضي   | الوصف                                                                                                       |
-| -------------------- | :------------: | ----------------------------------------------------------------------------------------------------------- |
-| Mode                 |     مستطيل     | Mode of selection. Valid are Rectangle and Lasso                                            |
-| Hit mode             | Touch anywhere | [Hit shapes mode](#hit-mode)                                                                                |
-| تغيير الحجم التناسبي |        —       | Expand this section to choose which parts of selected elements should scale proportionally. |
+| الخاصية              |     الافتراضي    | الوصف                                                                                           |
+| -------------------- | :--------------: | ----------------------------------------------------------------------------------------------- |
+| الوضع                |      مستطيل      | وضع التحديد. الخياران المتاحان هما المستطيل والحبل                              |
+| وضع اكتشاف اللمس     | اللمس في أي موضع | [وضع لمس الأشكال](#hit-mode)                                                                    |
+| تغيير الحجم التناسبي |         —        | وسّع هذا القسم لاختيار أجزاء العناصر المحددة التي تريد تغيير حجمها بشكل متناسب. |
 
-The **Proportional resizing** section contains two independent options:
+يحتوي قسم **تغيير الحجم بالتناسب** على خيارين مستقلين:
 
-| خيار                  | الافتراضي | الوصف                                                                                                                        |
-| --------------------- | :-------: | ---------------------------------------------------------------------------------------------------------------------------- |
-| الحفاظ على نسبة العرض |    معطل   | Preserve the selected elements' proportions when resizing. Hold Shift to constrain when off. |
-| عرض جرة القلم         |    معطل   | Scale the width of element strokes proportionally when resizing.                                             |
+| خيار                  | الافتراضي | الوصف                                                                                                                                                 |
+| --------------------- | :-------: | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| الحفاظ على نسبة العرض |    معطل   | الحفاظ على تناسب أبعاد العناصر المحددة عند تغيير حجمها. عند تعطيل الخيار، اضغط باستمرار على Shift للحفاظ على التناسب. |
+| تحجيم عرض الخطوط      |    معطل   | تغيير عرض جرّات العناصر بالتناسب مع تغيير حجمها.                                                                                      |
 
-The lock control in the selection outline constrains movement only. It does not affect aspect-ratio preservation.
+يقيّد زر القفل في إطار التحديد الحركة فقط. ولا يؤثّر في الحفاظ على نسبة العرض إلى الارتفاع.
 
-### Hit mode {#hit-mode}
+### وضع اكتشاف اللمس {#hit-mode}
 
-Defines which part of an element needs to be touched for it to be selected.
+يحدّد الجزء الذي يجب لمسه من العنصر لتحديده.
 
-Note that Touch edges and Touch anywhere are only relevant for [shapes](../shape)
-and [polygons](../polygon).
+لاحظ أن خياري لمس الحواف واللمس في أي موضع ينطبقان فقط على [الأشكال](../shape)
+و[المضلّعات](../polygon).
 
-|                     Mode | الوصف                                                                                       |
-| -----------------------: | :------------------------------------------------------------------------------------------ |
-|           Full Selection | The selected area needs to fully enclose the element.                       |
-|       حدد عند لمس الحواف | The shape will be selected when the selected area intersects any edge.      |
-| حدد عند اللمس في أي مكان | The shape will be selected when any part of it is inside the selected area. |
+|                    الوضع | الوصف                                                                 |
+| -----------------------: | :-------------------------------------------------------------------- |
+|           التحديد الكامل | يجب أن تحيط منطقة التحديد بالعنصر بأكمله.             |
+|       حدد عند لمس الحواف | يُحدَّد الشكل عند تقاطع منطقة التحديد مع أي حافة منه. |
+| حدد عند اللمس في أي مكان | يُحدَّد الشكل عند وقوع أي جزء منه داخل منطقة التحديد. |

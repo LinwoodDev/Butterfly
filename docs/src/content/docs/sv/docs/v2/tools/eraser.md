@@ -1,25 +1,25 @@
 ---
-title: Eraser tool
+title: Suddgummi
 ---
 
-With this tool you can erase the elements on the paper.
+Med det här verktyget kan du sudda bort element på papperet.
 
 ## Konfiguration
 
-|            Egenskap |    Standard    | Beskrivning                                                                                                                                                                 |
-| ------------------: | :------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|                Mode |     Stroke     | `Stroke` cuts touched portions out of strokes and keeps the remaining fragments. `Path` removes the complete touched path or element.       |
-|        Stroke bredd |        5       | Bredden på slaget                                                                                                                                                           |
-|       Radera former | Touch anywhere | [Erase shapes mode](#erase-shapes-mode)                                                                                                                                     |
-| Radera alla element |     falskt     | Enables erasure for all elements (e.g. images and barcodes), except for those discussed in Erase shapes. |
+|            Egenskap |       Standard       | Beskrivning                                                                                                                                             |
+| ------------------: | :------------------: | :------------------------------------------------------------------------------------------------------------------------------------------------------ |
+|                Läge |        Streck        | `Streck` tar bort berörda delar av strecken och behåller resten. `Bana` tar bort hela banan eller elementet du rör vid. |
+|         Streckbredd |           5          | Streckets bredd                                                                                                                                         |
+|       Radera former | Vidrör var som helst | [Läge för att radera former](#erase-shapes-mode)                                                                                                        |
+| Radera alla element |         false        | Låter dig radera alla element (till exempel bilder och streckkoder) utom dem som beskrivs under Radera former.       |
 
-### Erase shapes mode {#erase-shapes-mode}
+### Läge för att radera former {#erase-shapes-mode}
 
-Defines which part of a [shape](../shape) or [polygon](../polygon) needs to be touched for it to be
-erased.
+Anger vilken del av en [form](../shape) eller [polygon](../polygon) du måste röra vid för att
+radera den.
 
-|                               Mode | Beskrivning                                                                                 |
-| ---------------------------------: | :------------------------------------------------------------------------------------------ |
-|                 Radera inte former | The eraser will not interact with shapes.                                   |
-|         Radera när kanterna vidrör | The shape will be erased when the eraser touches any edge.                  |
-| Radera när du vidrör var som helst | The shape will be erased when the eraser is used anywhere inside the shape. |
+|                              Läge | Beskrivning                                                                    |
+| --------------------------------: | :----------------------------------------------------------------------------- |
+|                Radera inte former | Suddgummit påverkar inte former.                               |
+|     Radera vid beröring av kanten | Formen raderas när suddgummit vidrör någon av kanterna.        |
+| Radera vid beröring var som helst | Formen raderas när suddgummit används någonstans inuti formen. |

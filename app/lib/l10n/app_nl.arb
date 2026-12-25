@@ -1,9 +1,9 @@
 {
-  "open": "Open",
+  "open": "Openen",
   "@open": {
     "description": "Open a file or dialog"
   },
-  "revealInFileExplorer": "Onthullen in bestandsverkenner",
+  "revealInFileExplorer": "Tonen in bestandsbeheer",
   "@revealInFileExplorer": {
     "description": "Reveal a file or folder in the operating system's file explorer"
   },
@@ -13,16 +13,16 @@
   "darkTheme": "Donker thema",
   "lightTheme": "Licht thema",
   "systemTheme": "Gebruik standaard systeemthema",
-  "view": "Bekijken",
+  "view": "Weergave",
   "contentViewport": "Weergave inhoud",
   "@contentViewport": {
     "description": "Limit how far the viewport can move beyond the content"
   },
-  "limitViewportToPositiveCoordinates": "Beperk Viewport tot positieve coördinaten",
+  "limitViewportToPositiveCoordinates": "Weergave beperken tot positieve coördinaten",
   "@limitViewportToPositiveCoordinates": {
     "description": "Prevent the viewport from moving into negative coordinates"
   },
-  "off": "UIT",
+  "off": "Uit",
   "canvas": "Canvas",
   "interface": "Interface",
   "@view": {
@@ -37,46 +37,46 @@
   "@save": {
     "description": "Save action"
   },
-  "zoom": "Inzoomen",
+  "zoom": "Zoom",
   "@zoom": {
     "description": "Zoom action or level"
   },
-  "zoomIn": "Zoom in",
-  "zoomOut": "Zoom uit",
-  "resetZoom": "Reset zoom",
-  "calibratedZoom": "Gecalibreerde zoom",
-  "calibratedZoomDescription": "Gebruik je weergavekalibratie, dus 100% zoom komt overeen met de gedrukte grootte van het document.",
+  "zoomIn": "Inzoomen",
+  "zoomOut": "Uitzoomen",
+  "resetZoom": "Zoom herstellen",
+  "calibratedZoom": "Gekalibreerde zoom",
+  "calibratedZoomDescription": "Gebruik de schermkalibratie zodat het document bij 100% zoom even groot is als op papier.",
   "calibrateDisplay": "Scherm kalibreren",
-  "displayCalibrationDescription": "Meet de lijn tussen de twee eindmarkeringen met een liniaal en voer de lengte in millimeter in om dit scherm te kalibreren. Kalibreer opnieuw na het wijzigen van het scherm of de scaling.",
+  "displayCalibrationDescription": "Meet de lijn tussen de twee eindmarkeringen met een liniaal en voer de lengte in millimeters in om dit scherm te kalibreren. Kalibreer opnieuw als je van scherm wisselt of de schaal wijzigt.",
   "measuredLength": "Gemeten lengte",
   "displayCalibrationInvalid": "Voer een positieve lengte in binnen het ondersteunde zoombereik.",
   "displayCalibrationQuestion": "Hoe wil je je scherm kalibreren?",
   "matchKnownLength": "Overeenkomen met een bekende lengte",
   "measureReference": "Meet de lijn",
   "enterDisplayData": "Voer weergavegegevens in",
-  "displayCalibrationAdjustDescription": "Stel een bekende lengte in en pas daarna de lijn aan tot de afstand tussen de eindmarkeringen overeenkomt met uw linie of referentiemateriaal. Gebruik een kortere lengte als deze niet past op het scherm.",
+  "displayCalibrationAdjustDescription": "Stel een bekende lengte in en pas de lijn aan totdat de afstand tussen de eindmarkeringen overeenkomt met de liniaal of het referentievoorwerp. Kies een kortere lengte als de lijn niet op het scherm past.",
   "knownLength": "Bekende lengte",
-  "displayCalibrationDataDescription": "Voer de fysieke pixeldichtheid van je scherm in. De huidige beeldverhouding van apparaat pixel wordt automatisch gedetecteerd.",
-  "physicalPixelDensity": "Fysieke pixel-dichtheid",
+  "displayCalibrationDataDescription": "Voer de fysieke pixeldichtheid van je scherm in. De pixelverhouding van het apparaat voor de huidige weergave wordt automatisch gedetecteerd.",
+  "physicalPixelDensity": "Fysieke pixeldichtheid",
   "devicePixelRatio": "Pixelverhouding van apparaat",
-  "displayCalibrationSettingsDescription": "Overeenkomen met een bekende lengte, meet een referentie of voer PPI in. Opgeslagen voor deze weergave en schaaling. Kalibreer na het wijzigen van schermen.",
-  "strokeWidth": "Stroke breedte",
-  "strokeStyle": "Stroke stijl",
-  "dashLength": "Dash lengte",
-  "gapLength": "Lengte afstand",
+  "displayCalibrationSettingsDescription": "Gebruik een bekende lengte, meet een referentielijn of voer de PPI-waarde in. De kalibratie wordt opgeslagen voor dit scherm en deze schaal. Kalibreer opnieuw als je van scherm wisselt.",
+  "strokeWidth": "Lijndikte",
+  "strokeStyle": "Lijnstijl",
+  "dashLength": "Streepjeslengte",
+  "gapLength": "Lengte van de tussenruimte",
   "includeEraser": "Inclusief gum",
-  "thinning": "Duiken",
-  "pen": "pennen",
+  "thinning": "Verdunning",
+  "pen": "Pen",
   "@pen": {
     "description": "Pen tool"
   },
-  "invertedPen": "Omgekeerde Stylus",
-  "eraser": "Eraser",
+  "invertedPen": "Omgekeerde stylus",
+  "eraser": "Gum",
   "@eraser": {
     "description": "Eraser tool"
   },
-  "stroke": "Stijl",
-  "label": "Omschrijving",
+  "stroke": "Lijn",
+  "label": "Label",
   "@label": {
     "description": "Label tool"
   },
@@ -86,13 +86,13 @@
   },
   "areYouSure": "Weet je het zeker?",
   "reallyDelete": "Weet u zeker dat u dit artikel wilt verwijderen?",
-  "no": "Neen",
-  "yes": "ja",
-  "undo": "Herstel",
+  "no": "Nee",
+  "yes": "Ja",
+  "undo": "Ongedaan maken",
   "@undo": {
     "description": "Undo action"
   },
-  "redo": "Opnieuw",
+  "redo": "Opnieuw uitvoeren",
   "@redo": {
     "description": "Redo action"
   },
@@ -107,19 +107,19 @@
   "@size": {
     "description": "Size property"
   },
-  "width": "Width",
+  "width": "Breedte",
   "@width": {
     "description": "Width property"
   },
-  "height": "Højde",
+  "height": "Hoogte",
   "@height": {
     "description": "Height property"
   },
-  "count": "Tel",
+  "count": "Aantal",
   "@count": {
     "description": "Count property"
   },
-  "space": "Spatiebalk",
+  "space": "Tussenruimte",
   "@space": {
     "description": "Spacing property"
   },
@@ -132,19 +132,19 @@
   "@box": {
     "description": "Box shape"
   },
-  "locale": "Lokalisatie",
-  "systemLocale": "Systeem lokalisatie",
+  "locale": "Taal",
+  "systemLocale": "Systeemtaal",
   "information": "Informatie",
   "license": "Licentie",
   "imprint": "Impressum",
-  "privacypolicy": "Privacy Beleid",
-  "sourceCode": "Bron code",
+  "privacypolicy": "Privacybeleid",
+  "sourceCode": "Broncode",
   "documentation": "Documentatie",
   "changelog": "Wijzigingslogboek",
   "source": "Bron",
   "existOverride": "Dit element bestaat al. Overschrijven?",
   "description": "Beschrijving",
-  "fill": "Invullen",
+  "fill": "Vulling",
   "@fill": {
     "description": "Fill property"
   },
@@ -160,7 +160,7 @@
     "description": "Remove action"
   },
   "removeConfirm": "Weet je zeker dat je dit wilt verwijderen?",
-  "resetPalette": "Reset palette",
+  "resetPalette": "Palet herstellen",
   "custom": "Aangepaste",
   "@custom": {
     "description": "Custom value"
@@ -170,27 +170,27 @@
   "overline": "Overlijn",
   "strikethrough": "Doorhalen",
   "thickness": "Dikte",
-  "style": "CSS",
+  "style": "Stijl",
   "@style": {
     "description": "Style property"
   },
-  "solid": "Solid",
+  "solid": "Effen",
   "solidColor": "Effen kleur",
   "gradient": "Kleurovergang",
   "gradientType": "Kleurovergang type",
-  "linear": "Lineaire",
-  "radial": "Radial",
+  "linear": "Lineair",
+  "radial": "Radiaal",
   "tint": "Tint",
-  "blur": "Blur",
+  "blur": "Vervaging",
   "double": "Dubbel",
   "dotted": "Gestippeld",
-  "dottedDark": "Gestippelde donker",
+  "dottedDark": "Gestippeld donker",
   "dashed": "Onderbroken",
-  "wavy": "Golf",
-  "fontWeight": "Lettertype gewicht",
+  "wavy": "Golvend",
+  "fontWeight": "Letterdikte",
   "normal": "normaal",
-  "bold": "Bold",
-  "italic": "Italic",
+  "bold": "Vet",
+  "italic": "Cursief",
   "clipboard": "Klembord",
   "file": "Bestand",
   "@file": {
@@ -205,7 +205,7 @@
     "description": "Share action"
   },
   "spacing": "Afstand",
-  "padding": "Padding",
+  "padding": "Binnenmarge",
   "@padding": {
     "description": "Padding around an exported image"
   },
@@ -234,7 +234,7 @@
   },
   "backupConnection": "Back-up verbinding",
   "automaticBackups": "Automatische back-ups",
-  "automaticBackupsDescription": "Maakt backups terwijl Vlinder wordt uitgevoerd.",
+  "automaticBackupsDescription": "Maakt reservekopieën zolang Butterfly actief is.",
   "backupInterval": "Back-up interval",
   "backupNow": "Nu een back-up maken",
   "lastBackup": "Laatste back-up",
@@ -270,15 +270,15 @@
   "newContent": "Nieuw",
   "selectElement": "Element selecteren",
   "ctrlKey": "Ctrl",
-  "shiftKey": "Verschuiving",
+  "shiftKey": "Shift",
   "altKey": "Alt",
   "copyVersion": "Versie kopiëren",
-  "input": "Input",
+  "input": "Invoer",
   "@input": {
     "description": "Input settings"
   },
   "behaviors": "Gedrag",
-  "dataDirectory": "Data map",
+  "dataDirectory": "Gegevensmap",
   "dataDirectoryMoveFailed": "De gegevensmap kon niet verplaatst worden. Het huidige pad is ongewijzigd.",
   "warning": "Waarschuwing",
   "platformExperimentalWarning": "Waarschuwing: Deze instelling is experimenteel en kan problemen hebben op dit platform.",
@@ -306,7 +306,7 @@
     }
   },
   "rename": "Hernoem",
-  "duplicate": "Duplicate",
+  "duplicate": "Dupliceren",
   "hand": "Hand",
   "@hand": {
     "description": "Hand tool"
@@ -320,20 +320,20 @@
     "description": "Move action"
   },
   "copy": "Kopiëren",
-  "openContextMenu": "Context menu openen",
+  "openContextMenu": "Contextmenu openen",
   "@copy": {
     "description": "Copy action"
   },
-  "back": "Achterzijde",
+  "back": "Terug",
   "@back": {
     "description": "Back action"
   },
-  "forward": "Doorsturen",
+  "forward": "Vooruit",
   "@forward": {
     "description": "Forward action"
   },
-  "zoomDependent": "Afhankelijk zoomen",
-  "shapeDetection": "Vorm Detectie",
+  "zoomDependent": "Afhankelijk van zoomniveau",
+  "shapeDetection": "Vormherkenning",
   "delay": "Vertraging",
   "@delay": {
     "description": "Delay property"
@@ -367,19 +367,19 @@
   "sensitivity": "Gevoeligheid",
   "selectionTolerance": "Selectie tolerantie",
   "selectionToleranceDescription": "Hoe dicht een aanwijzer moet zijn naar een element of gebied om het te selecteren. Hogere waarden maken de selectie makkelijker.",
-  "selectionHandleSensitivity": "Selectie handvat hit gebied",
-  "selectionHandleSensitivityDescription": "Grootte van het hit gebied rond de selectie en gebied handelt voor alle aanwijzertypen.",
-  "panGestureSensitivity": "Pan gebaar gevoeligheid",
-  "panGestureSensitivityDescription": "Canvas beweging van aanraking of trackpad gebaren. Hogere waarden verplaatsen het canvas verder.",
+  "selectionHandleSensitivity": "Klikgebied van selectiegrepen",
+  "selectionHandleSensitivityDescription": "Grootte van het actieve gebied rond de grepen van selecties en gebieden voor alle soorten aanwijzers.",
+  "panGestureSensitivity": "Gevoeligheid voor verschuiven",
+  "panGestureSensitivityDescription": "Verplaatsing van het canvas met aanraak- of trackpadgebaren. Bij hogere waarden verschuift het canvas verder.",
   "zoomGestureSensitivity": "Doorlopende zoomgevoeligheid",
-  "zoomGestureSensitivityDescription": "Zoom door pinnen, trackpad gebaren en Ctrl+scroll. Hogere waarden zoomen verder te zoeken.",
-  "rotationGestureSensitivity": "Rotatie gebaar gevoeligheid",
-  "rotationGestureSensitivityDescription": "Canvas rotatie van gebaren. Hogere waarden draaien verder op.",
-  "touchRotationDeadzone": "Raak rotatie deadzone aan",
+  "zoomGestureSensitivityDescription": "Zoom met twee vingers, trackpadgebaren en Ctrl+scrollen. Bij hogere waarden zoom je verder in of uit.",
+  "rotationGestureSensitivity": "Gevoeligheid voor draaien",
+  "rotationGestureSensitivityDescription": "Draaiing van het canvas met gebaren. Bij hogere waarden draait het canvas verder.",
+  "touchRotationDeadzone": "Drempel voor draaien met de vingers",
   "touchRotationDeadzoneDescription": "Hoe ver je je vingers moet draaien, in graden, voordat het canvas begint te draaien. Zet op 0 voor onmiddellijke rotatie.",
   "appFont": "App lettertype",
-  "scrollPanSensitivity": "Scroll pan gevoeligheid",
-  "scrollPanSensitivityDescription": "Canvas bewegen van muiswiel en trackpad scrollen. Hogere waarden pan verderop.",
+  "scrollPanSensitivity": "Gevoeligheid voor verschuiven door scrollen",
+  "scrollPanSensitivityDescription": "Verplaatsing van het canvas met het muiswiel of door te scrollen op het trackpad. Bij hogere waarden verschuift het canvas verder.",
   "horizontal": "Horizontaal",
   "vertical": "Verticaal",
   "plain": "Eenvoudig",
@@ -387,28 +387,28 @@
     "description": "Background pattern"
   },
   "light": "Licht",
-  "ruled": "Gerecht",
+  "ruled": "Gelinieerd",
   "@ruled": {
     "description": "Background pattern"
   },
-  "quad": "Quad",
+  "quad": "Ruitjes",
   "@quad": {
     "description": "Background pattern"
   },
-  "music": "Muziek",
+  "music": "Muziekpapier",
   "@music": {
     "description": "Background pattern"
   },
   "dark": "Donker",
   "plainDark": "Eenvoudig donker",
-  "ruledDark": "Geruïneerd donker",
-  "quadDark": "Quad donker",
-  "musicDark": "Muziek donker",
+  "ruledDark": "Gelinieerd donker",
+  "quadDark": "Ruitjes donker",
+  "musicDark": "Muziekpapier donker",
   "templates": "Sjablonen",
   "untitled": "Naamloos",
   "createTemplate": "Sjabloon aanmaken",
   "createTemplateContent": "Wilt u echt een template van dit document aanmaken? Het oorspronkelijke document zal worden verwijderd.",
-  "fileName": "Bestandsnaam is vereist",
+  "fileName": "Bestandsnaam",
   "noteTitle": "Notitie titel",
   "fileNameHint": "Karakters die niet kunnen worden gebruikt in bestandsnamen worden vervangen door onderstrepingstekens.",
   "defaultFileName": "Standaard bestandsnaam",
@@ -432,7 +432,7 @@
   },
   "reallyReplace": "Wilt u echt de template vervangen? Deze actie kan niet ongedaan worden gemaakt!",
   "defaultTemplate": "Standaard sjabloon",
-  "insert": "Insert",
+  "insert": "Invoegen",
   "@insert": {
     "description": "Insert action"
   },
@@ -445,20 +445,20 @@
   "printout": "Afdrukken",
   "selectCamera": "Selecteer een camera",
   "changeDocumentPath": "Documentpad wijzigen",
-  "deleteWholeStroke": "Verwijder hele streek",
-  "alpha": "Transparantie",
+  "deleteWholeStroke": "Hele lijn wissen",
+  "alpha": "Alfa",
   "@alpha": {
     "description": "Alpha channel"
   },
-  "area": "Oppervlak",
+  "area": "Gebied",
   "@area": {
     "description": "Area object"
   },
   "selectArea": "Selecteer een gebied",
-  "aspectRatio": "Aspect verhouding",
+  "aspectRatio": "Beeldverhouding",
   "presets": "Voorkeursinstellingen",
-  "pagePortrait": "Pagina portret",
-  "pageLandscape": "Pagina liggend",
+  "pagePortrait": "Staande pagina",
+  "pageLandscape": "Liggende pagina",
   "square": "Vierkant",
   "@square": {
     "description": "Square shape"
@@ -474,11 +474,11 @@
   "@design": {
     "description": "Design mode"
   },
-  "text": "Tekstveld",
+  "text": "Tekst",
   "@text": {
     "description": "Text tool"
   },
-  "welcome": "Hé, dit is Linwood Vlinder {codeName}",
+  "welcome": "Welkom bij Linwood Butterfly {codeName}!",
   "@welcome": {
     "placeholders": {
       "codeName": {
@@ -501,7 +501,7 @@
   "releaseNotes": "Release notities",
   "constraints": "beperkingen",
   "scaled": "Geschaald",
-  "fixed": "Opgelost",
+  "fixed": "Vast",
   "dynamicContent": "Dynamisch",
   "none": "geen",
   "@none": {
@@ -535,7 +535,7 @@
     "description": "Alignment"
   },
   "constraint": "Beperking",
-  "length": "longueur",
+  "length": "Lengte",
   "@length": {
     "description": "Length property"
   },
@@ -565,7 +565,7 @@
     "description": "Start action"
   },
   "noRecentFiles": "Geen recente bestanden",
-  "countPages": "{count,plural, =0{No pages} =1{1 page} other{{count} pages}}",
+  "countPages": "{count, plural, =0{Geen pagina’s} =1{1 pagina} other{{count} pagina’s}}",
   "@countPages": {
     "placeholders": {
       "count": {
@@ -591,6 +591,15 @@
   "invertSelection": "Selectie omkeren",
   "errorWhileImporting": "Fout tijdens importeren",
   "errorWhileImportingContent": "Er is een fout opgetreden tijdens het importeren van het bestand",
+  "noteNotFound": "Kan de notitie ‘{path}’ niet vinden.",
+  "@noteNotFound": {
+    "placeholders": {
+      "path": {
+        "type": "String",
+        "example": "Notes/Meeting.bfly"
+      }
+    }
+  },
   "showDetails": "Details weergeven",
   "hideDetails": "Details verbergen",
   "error": "Foutmelding",
@@ -606,7 +615,7 @@
   "@local": {
     "description": "Local storage"
   },
-  "addConnection": "Contact toevoegen",
+  "addConnection": "Verbinding toevoegen",
   "connections": "Verbindingen",
   "noConnections": "Geen verbindingen",
   "url": "URL",
@@ -617,8 +626,8 @@
   "connectionUsernameDescription": "Voer de inlognaam in voor uw WebDAV account. Gebruik voor een Nextcloud URL eindigend op /files/USERNAME/, de waarde getoond op plaats van USERNAME.",
   "connectionPasswordDescription": "Gebruik uw WebDAV wachtwoord of een app wachtwoord van uw provider. Voor Nextcloud open je persoonlijke instellingen → Beveiliging, maak een app-wachtwoord met de naam Butterfly, en plak het hier.",
   "connectionSyncRootDescription": "De volledige documentenmap offline houden, inclusief de bijbehorende submappen. Schakel dit bijvoorbeeld in om al je notities te openen zonder internetverbinding.",
-  "deleteConnection": "Contact verwijderen",
-  "deleteConnectionDescription": "Verwijder de verbinding \"{name}\" van Butterfly? Bestanden die in deze verbinding zijn opgeslagen worden niet verwijderd.",
+  "deleteConnection": "Verbinding verwijderen",
+  "deleteConnectionDescription": "Verbinding ‘{name}’ uit Butterfly verwijderen? Bestanden die via deze verbinding zijn opgeslagen, blijven behouden.",
   "@deleteConnectionDescription": {
     "placeholders": {
       "name": {
@@ -628,27 +637,30 @@
   },
   "connect": "Verbinden",
   "username": "Gebruikersnaam",
+  "encryptedArchive": "Versleuteld ZIP-bestand",
+  "incorrectPassword": "Onjuist wachtwoord. Probeer het opnieuw.",
+  "incorrectArchivePassword": "Onjuist wachtwoord voor het ZIP-bestand. Probeer het opnieuw.",
   "password": "Wachtwoord",
   "authenticationPassword": "Authenticatie wachtwoord",
   "documentEncryptionPassword": "Wachtwoord voor versleuteling van document",
   "documentEncryptionPasswordDescription": "Kies een apart wachtwoord om documenten te versleutelen. Gebruik hetzelfde wachtwoord op andere apparaten om ze te openen. Laat leeg om nieuwe documenten niet versleuteld te houden.\n\nVoorbeeld: gebruik een wachtwoordzin die u kunt behouden in uw wachtwoordbeheerder.",
   "documentEncryptionEnabled": "Documentversleuteling ingeschakeld",
-  "reauthenticate": "Reauthenticate",
+  "reauthenticate": "Opnieuw aanmelden",
   "addDocumentEncryptionPassword": "Wachtwoord voor versleuteling van documenten toevoegen",
   "changeDocumentEncryptionPassword": "Wachtwoord voor versleuteling van documenten wijzigen",
   "webNotSupported": "Web niet ondersteund",
   "advanced": "Geavanceerd",
   "symmetric": "Symmetrisch",
   "perSide": "Per zijde",
-  "directory": "Catalogus",
+  "directory": "Map",
   "connectionNameDescription": "Kies een naam om deze verbinding te herkennen in Butterfly. Het hernoemt geen mappen op uw apparaat of server.\n\nVoorbeeld: Nextcloud.",
-  "connectionDirectoryDescription": "Kies een basismap in je WebDAV-opslag, bijvoorbeeld Butterfly. Notities worden standaard opgeslagen in de Documenten submap. Verander de namen van de submap onder Advanced.",
-  "localConnectionDirectoryDescription": "Kies een basismap op dit apparaat met de mappenknop, of voer het volledige pad in, bijvoorbeeld /path/to/map of C:\\path\\to\\map. Notities worden standaard opgeslagen in de Documenten submap. Verander de namen van de submap onder Advanced.",
+  "connectionDirectoryDescription": "Kies een basismap in je WebDAV-opslag, bijvoorbeeld Butterfly. Notities worden standaard opgeslagen in de submap Documents. Je kunt de namen van de submappen wijzigen onder Geavanceerd.",
+  "localConnectionDirectoryDescription": "Kies met de mapknop een basismap op dit apparaat of voer het volledige pad in, bijvoorbeeld /path/to/folder of C:\\path\\to\\folder. Notities worden standaard opgeslagen in de submap Documents. Je kunt de namen van de submappen wijzigen onder Geavanceerd.",
   "connectionPathDescription": "Kies waar dit type inhoud opgeslagen moet worden. Documenten gebruiken bijvoorbeeld een submap van de basismap, . gebruikt de basismap zelf en een lege waarde schakelt dit type uit. U kunt ook een volledig pad invoeren. Voor een lokale verbinding zonder basismap is voor elk ingeschakeld type een volledig pad vereist.",
   "connectionPathRequired": "Kies een absolute basismap, of gebruik absolute paden voor ingeschakelde maptypes.",
   "connectionAlreadyExists": "Er bestaat al een verbinding met deze naam. Kies een andere naam",
-  "documentsDirectory": "Documenten map",
-  "templatesDirectory": "Templates map",
+  "documentsDirectory": "Documentenmap",
+  "templatesDirectory": "Sjablonenmap",
   "errorWhileCreatingConnection": "Fout tijdens het maken van de verbinding",
   "cannotConnect": "Kan niet verbinden",
   "urlNotValid": "URL niet geldig",
@@ -668,7 +680,7 @@
   "@stable": {
     "description": "Release channel"
   },
-  "nightly": "Nachtelijk",
+  "nightly": "Nachtelijke versie",
   "@nightly": {
     "description": "Release channel"
   },
@@ -701,14 +713,14 @@
   "insertColumnAfter": "Kolom invoegen na",
   "deleteRow": "Rij verwijderen",
   "deleteColumn": "Kolom verwijderen",
-  "cellColor": "Gel kleur",
-  "cellBorders": "Cel randen",
-  "cellBorder": "Cel rand",
+  "cellColor": "Celkleur",
+  "cellBorders": "Celranden",
+  "cellBorder": "Celrand",
   "horizontalBorder": "Horizontale rand",
   "verticalBorder": "Verticale rand",
-  "rowHeight": "Rij hoogte",
-  "columnWidth": "Kolom breedte",
-  "border": "Border",
+  "rowHeight": "Rijhoogte",
+  "columnWidth": "Kolombreedte",
+  "border": "Rand",
   "circle": "Cirkel",
   "@circle": {
     "description": "Shape type"
@@ -725,12 +737,12 @@
   "@line": {
     "description": "Shape type"
   },
-  "cornerRadius": "Corner radius",
+  "cornerRadius": "Hoekstraal",
   "topLeft": "Boven links",
   "topRight": "Boven rechts",
   "bottomLeft": "Links onder",
   "bottomRight": "Onder rechts",
-  "zoomPosition": "Camera besturingspositie",
+  "zoomPosition": "Positie van de camerabediening",
   "@zoomPosition": {
     "description": "Choose where the zoom controls appear"
   },
@@ -770,8 +782,8 @@
   "@offline": {
     "description": "Offline status"
   },
-  "localLatest": "Lokale nieuwste",
-  "connectionLatest": "Laatste verbinding",
+  "localLatest": "Lokale versie is nieuwer",
+  "connectionLatest": "Externe versie is nieuwer",
   "path": "Pad",
   "@path": {
     "description": "Path property"
@@ -779,34 +791,34 @@
   "folderSynced": "Map gesynchroniseerd",
   "syncRootDirectory": "Synchroniseer hoofdmap",
   "stylus": "Stylus",
-  "penOnlyInput": "Stylus only input",
+  "penOnlyInput": "Alleen peninvoer",
   "@penOnlyInput": {
     "description": "Setting to enable stylus only input mode"
   },
-  "penOnlyInputAutoDescription": "Stelt stylus-only modus automatisch in wanneer een stylus wordt gedetecteerd. Deze instelling werkt alleen voor de huidige sessie.",
-  "penOnlyInputOnDescription": "Aanraken en muisaanvoer altijd weigeren, alleen stylus invoeren.",
-  "penOnlyInputOffDescription": "Accepteer alle invoertypes zoals aanraken, muis en stijlus.",
+  "penOnlyInputAutoDescription": "Schakelt ‘Alleen peninvoer’ automatisch in zodra een stylus wordt gedetecteerd. Dit geldt alleen voor de huidige sessie.",
+  "penOnlyInputOnDescription": "Negeert altijd aanrakingen en muisinvoer en accepteert alleen invoer met een stylus.",
+  "penOnlyInputOffDescription": "Accepteert alle invoermethoden, waaronder aanrakingen, muis en stylus.",
   "automatic": "Automatisch",
   "alwaysOn": "Altijd aan",
   "alwaysOff": "Altijd uitgeschakeld",
-  "showPenOnlyToggle": "Laat stylus alleen schakelen",
+  "showPenOnlyToggle": "Schakelaar ‘Alleen peninvoer’ tonen",
   "@showPenOnlyToggle": {
     "description": "Setting to show stylus only toggle button when stylus is detected"
   },
-  "inputGestures": "Input gestures",
-  "inputGesturesDescription": "Laat je het canvas verplaatsen en zoomen met aanraakgebaren, zelfs wanneer een tekst-tool is geselecteerd.",
+  "inputGestures": "Invoergebaren",
+  "inputGesturesDescription": "Hiermee kun je het canvas met aanraakgebaren verplaatsen en zoomen, ook als je een tekengereedschap hebt geselecteerd.",
   "nativeTitleBar": "Oorspronkelijke titelbalk",
-  "mode": "Mode",
+  "mode": "Modus",
   "syncMode": "Synchronisatie modus",
-  "connection": "Verbindingsinstellingen",
+  "connection": "Verbinding",
   "always": "altijd",
   "@always": {
     "description": "Frequency"
   },
-  "noMobile": "Geen mobiel",
+  "noMobile": "Zonder mobiele data",
   "syncModeAlwaysDescription": "Synchroniseert externe bestanden automatisch wanneer ze veranderen.",
-  "syncModeNoMobileDescription": "Synchroniseert automatisch behalve op mobiele apparaten, wat het mobiele gegevensgebruik kan verminderen.",
-  "manual": "Handleiding",
+  "syncModeNoMobileDescription": "Synchroniseert automatisch, behalve als je mobiele data gebruikt.",
+  "manual": "Handmatig",
   "@manual": {
     "description": "Manual mode"
   },
@@ -829,7 +841,7 @@
   "@pin": {
     "description": "Pin action"
   },
-  "unpin": "Unpin",
+  "unpin": "Losmaken",
   "@unpin": {
     "description": "Pin action"
   },
@@ -837,7 +849,7 @@
   "@element": {
     "description": "Element object"
   },
-  "painter": "Schilder",
+  "painter": "Tekengereedschap",
   "@painter": {
     "description": "Painter object"
   },
@@ -874,7 +886,7 @@
     }
   },
   "startInFullScreen": "Start op volledig scherm",
-  "inputs": "Inputs",
+  "inputs": "Invoerapparaten",
   "@inputs": {
     "description": "Input settings"
   },
@@ -886,13 +898,13 @@
   "@touch": {
     "description": "Input device"
   },
-  "keyboard": "Keyboard",
+  "keyboard": "Toetsenbord",
   "@keyboard": {
     "description": "Input device"
   },
   "shortcuts": "Snelkoppelingen",
   "repeatedTapShortcuts": "Dubbele en drievoudige tikken",
-  "repeatedTapShortcutsDescription": "Het toewijzen van een snelkoppeling in deze sectie kan de normale tikken vertragen en het begin van het tekenen van de overeenkomende invoer vertragen terwijl Butterfly controles voor meer tikken. Verplaatsen ver genoeg hervatten normale invoer zonder te wachten op de kraantime-out. Stel zowel dubbel- als drieledige sneltoetsen in voor die invoer op Geen om deze vertraging te verwijderen.",
+  "repeatedTapShortcutsDescription": "Als je hier een snelkoppeling instelt, wacht Butterfly op extra tikken. Daardoor kan een enkele tik of het begin van een lijn bij die invoermethode vertraagd zijn. Zodra je ver genoeg beweegt, stopt het wachten. Schakel voor die invoermethode de snelkoppelingen voor zowel dubbel als driemaal tikken uit om de vertraging weg te nemen.",
   "middle": "Midden",
   "@middle": {
     "description": "Mouse button"
@@ -905,9 +917,9 @@
   "@second": {
     "description": "Mouse button"
   },
-  "activeTool": "Actieve functie",
+  "activeTool": "Actief gereedschap",
   "activeToolDescription": "Gebruik de huidige geselecteerde tool op de werkbalk",
-  "handTool": "Handleiding Gereedschap",
+  "handTool": "Handgereedschap",
   "handToolDescription": "Sleep om rond het canvas te bewegen",
   "toolOnToolbar": "Specifieke tool op werkbalk",
   "toolOnToolbarDescription": "Gebruik de tool op de opgegeven positie in de werkbalk, vanaf links",
@@ -925,7 +937,7 @@
     "description": "Tools list"
   },
   "showGrid": "Raster weergeven",
-  "grid": "Rooster",
+  "grid": "Raster",
   "@grid": {
     "description": "Helper tool"
   },
@@ -945,7 +957,7 @@
   "createPack": "Pakket aanmaken",
   "editPack": "Pakket bewerken",
   "packsDirectory": "Pakketten map",
-  "stamp": "Zegel",
+  "stamp": "Stempel",
   "@stamp": {
     "description": "Stamp tool"
   },
@@ -971,9 +983,9 @@
   "components": "Onderdelen",
   "waypoint": "Routepunt",
   "actions": "acties",
-  "painters": "Schilders",
-  "breakingChangesTitle": "Wijzigingen breken",
-  "breakingChangesMessage": "Er zijn onvolledige wijzigingen in deze versie. Lees alstublieft de changelog voordat u het update. De huidige bestandsversie is {version}, de nieuwe versie is {newVersion}.",
+  "painters": "Tekengereedschappen",
+  "breakingChangesTitle": "Niet-compatibele wijzigingen",
+  "breakingChangesMessage": "Deze versie bevat wijzigingen die niet compatibel zijn met oudere versies. Lees het wijzigingslogboek voordat je bijwerkt. De huidige bestandsversie is {version}, de nieuwe versie is {newVersion}.",
   "@breakingChangesMessage": {
     "placeholders": {
       "version": {
@@ -986,22 +998,22 @@
       }
     }
   },
-  "styles": "Styles",
+  "styles": "Stijlen",
   "@styles": {
     "description": "Styles list"
   },
   "paragraph": "Paragraaf",
   "fontFamily": "Lettertype familie",
   "smoothing": "Vloeiend",
-  "streamline": "Stroomlijn",
+  "streamline": "Lijnstabilisatie",
   "presentation": "Presentatie",
   "simple": "Eenvoudig",
-  "createPresentation": "Create presentation",
+  "createPresentation": "Presentatie maken",
   "addSlide": "Voeg nieuwe slide toe",
   "updateSlide": "Dia bijwerken",
   "deleteSlide": "Dia verwijderen",
   "transitionDuration": "Tijdsduur overgang",
-  "transitionDurationDescription": "Hoe lang het duurt voordat de camera naar de volgende slide gaat. Bij de laatste slide wordt dit gebruikt wanneer u een nieuwe plaatje toevoegt.",
+  "transitionDurationDescription": "Hoe lang de camera erover doet om naar de volgende dia te gaan. Op de laatste dia geldt deze instelling voor de overgang naar een nieuwe dia die je toevoegt.",
   "transitionDurationValue": "{seconds}s transitie",
   "@transitionDurationValue": {
     "placeholders": {
@@ -1010,7 +1022,7 @@
       }
     }
   },
-  "configureKeyframe": "Configure keyframe",
+  "configureKeyframe": "Sleutelframe instellen",
   "addKeyframe": "Sleutelframe hier toevoegen",
   "updateKeyframe": "Update van huidige camera",
   "deleteKeyframe": "Sleutelframe verwijderen",
@@ -1024,7 +1036,7 @@
       }
     }
   },
-  "keyframeAtFrame": "Keyframe · Frame {frame}",
+  "keyframeAtFrame": "Sleutelframe · Frame {frame}",
   "@keyframeAtFrame": {
     "placeholders": {
       "frame": {
@@ -1032,7 +1044,7 @@
       }
     }
   },
-  "slideAtFrame": "Slide {slide} · Frame {frame}",
+  "slideAtFrame": "Dia {slide} · Frame {frame}",
   "@slideAtFrame": {
     "placeholders": {
       "slide": {
@@ -1080,14 +1092,14 @@
   "nextSlideDescription": "Swipe naar rechts of druk op de rechter pijltjestoets om naar de volgende slide te gaan",
   "previousSlide": "Vorige slide",
   "previousSlideDescription": "Swipe naar links of druk op de linker pijltjestoets om naar de vorige slide te gaan",
-  "exitPresentation": "Aanbieding afsluiten",
-  "exitPresentationDescription": "Druk op de ontsnappingsknop of veeg naar beneden om de presentatie te verlaten",
+  "exitPresentation": "Presentatie afsluiten",
+  "exitPresentationDescription": "Druk op Esc of veeg omlaag om de presentatie te verlaten",
   "pausePresentation": "Presentatie pauzeren",
   "pausePresentationDescription": "Tik op het scherm of druk op de spatiebalk om de presentatie te pauzeren of te hervatten",
-  "keyframe": "Keyframe",
+  "keyframe": "Sleutelframe",
   "endOfPresentation": "Je bent aan het einde van de presentatie gekomen",
   "startOfPresentation": "U bent aan het begin van de presentatie gekomen",
-  "palettes": "Palettes",
+  "palettes": "Paletten",
   "headline": "Kop {index}",
   "@headline": {
     "placeholders": {
@@ -1101,7 +1113,7 @@
   "@code": {
     "description": "Code block"
   },
-  "quote": "Offerte",
+  "quote": "Citaat",
   "@quote": {
     "description": "Quote block"
   },
@@ -1112,8 +1124,8 @@
   "checkbox": "Selectievakje",
   "deleted": "Verwijderd",
   "emphasis": "Nadruk",
-  "listBullet": "Lijst opsommingsteken",
-  "strong": "Sterk",
+  "listBullet": "Opsommingsteken",
+  "strong": "Vet",
   "@strong": {
     "description": "Strong emphasis"
   },
@@ -1127,10 +1139,11 @@
     "description": "Files list"
   },
   "sortBy": "Sorteren op",
+  "sortByName": "Sorteren op naam",
   "location": "Locatie",
   "whatsNew": "Wat is nieuw?",
-  "unstar": "Ontster",
-  "star": "Ster",
+  "unstar": "Uit favorieten verwijderen",
+  "star": "Aan favorieten toevoegen",
   "goUp": "Ga omhoog",
   "created": "Aangemaakt",
   "@created": {
@@ -1150,7 +1163,7 @@
   },
   "onlyOnUpdates": "Alleen op updates",
   "visibility": "Zichtbaarheid",
-  "captureThumbnail": "Thumbnail opnemen",
+  "captureThumbnail": "Miniatuur vastleggen",
   "autoThumbnail": "Miniatuurweergave bijwerken bij sluiten",
   "autoThumbnailDescription": "Sla de laatste actieve pagina op wanneer u dit document sluit. Handmatig opnemen van een miniatuur schakelt dit uit.",
   "automaticThumbnailFraming": "Automatische miniatuurafbeelding",
@@ -1179,8 +1192,8 @@
   "sendBackward": "Stuur achteruit",
   "rotation": "Rotatie",
   "rotationStep": "Rotatie stap",
-  "zoomStep": "Zoom stap",
-  "zoomStepDescription": "Hoeveelheid gebruikt door inzoomen en uitzoomen sneltoetsen. Doorlopende zoomgebaren gebruiken hun eigen gevoeligheidsinstelling.",
+  "zoomStep": "Zoomstap",
+  "zoomStepDescription": "De stapgrootte voor de sneltoetsen voor in- en uitzoomen. Doorlopende zoomgebaren hebben een eigen gevoeligheidsinstelling.",
   "direction": "Richting",
   "onlyAvailableLargerScreen": "Alleen beschikbaar op grotere schermen",
   "toolbarPosition": "Werkbalk positie",
@@ -1197,7 +1210,7 @@
   "@spacer": {
     "description": "Spacer element"
   },
-  "navigationRail": "Navigatie spoor",
+  "navigationRail": "Navigatiebalk",
   "@navigationRail": {
     "description": "Show a navigation rail on wider screens"
   },
@@ -1205,10 +1218,10 @@
   "@cut": {
     "description": "Clipboard action"
   },
-  "insertBefore": "Voordat invoegen",
+  "insertBefore": "Ervoor invoegen",
   "insertAfter": "Voeg toe na",
   "insertFirst": "Eerst invoegen",
-  "insertLast": "Insert last",
+  "insertLast": "Laatste invoegen",
   "paste": "Plakken",
   "@paste": {
     "description": "Clipboard action"
@@ -1236,7 +1249,7 @@
   "@platformTheme": {
     "description": "Choose whether the app follows the system, desktop, or mobile layout"
   },
-  "desktop": "Startscherm",
+  "desktop": "Desktop",
   "@desktop": {
     "description": "Platform"
   },
@@ -1273,12 +1286,12 @@
   "syncCurrentPageDescription": "Schakel pagina's samen, zodat iedereen op dezelfde pagina blijft.",
   "syncCurrentArea": "Synchroniseer huidige gebied",
   "syncCurrentAreaDescription": "Schakel gebieden samen zodat iedereen in hetzelfde gebied blijft. Vereist het synchroniseren van de huidige pagina.",
-  "showCursor": "Toon collaborateur cursors",
+  "showCursor": "Cursors van andere deelnemers tonen",
   "showCursorDescription": "Zie waar andere medewerkers op het doek wijzen.",
   "showTemporary": "Toon live voorbeelden",
-  "showTemporaryDescription": "Zie de beroertes en bewerkingen van andere medewerkers voordat ze klaar zijn. Kan de prestaties beïnvloeden op langzamere apparaten of verbindingen.",
-  "webRtc": "Web RTC",
-  "webSocket": "Web Socket",
+  "showTemporaryDescription": "Zie de lijnen en bewerkingen van anderen terwijl ze eraan werken. Dit kan de prestaties beïnvloeden op tragere apparaten of verbindingen.",
+  "webRtc": "WebRTC",
+  "webSocket": "WebSocket",
   "iceServer": "ICE server",
   "port": "Poort",
   "@port": {
@@ -1292,7 +1305,7 @@
   "@side": {
     "description": "Side property"
   },
-  "client": "Klant",
+  "client": "Client",
   "@client": {
     "description": "Role"
   },
@@ -1354,7 +1367,7 @@
   "@dav": {
     "description": "WebDAV"
   },
-  "eyeDropper": "Oog dropper",
+  "eyeDropper": "Pipet",
   "users": "Gebruikers",
   "@users": {
     "description": "Users list"
@@ -1379,11 +1392,11 @@
     }
   },
   "continueAnyway": "Toch doorgaan",
-  "zoomControl": "Camera besturing",
+  "zoomControl": "Camerabediening",
   "@zoomControl": {
     "description": "Show zoom controls in the canvas view"
   },
-  "showThumbnails": "Show thumbnails",
+  "showThumbnails": "Miniaturen tonen",
   "@showThumbnails": {
     "description": "Show thumbnails for notes in the file list"
   },
@@ -1391,18 +1404,18 @@
   "@showNavigatorPreviews": {
     "description": "Show cached preview thumbnails in the areas and pages navigators"
   },
-  "showNavigatorPreviewsDescription": "Toon miniaturen in cache en pagina navigators",
+  "showNavigatorPreviewsDescription": "Toont miniaturen uit de cache in de navigatievensters voor gebieden en pagina’s.",
   "highContrast": "Hoog contrast",
   "@highContrast": {
     "description": "Use stronger contrast in the app theme"
   },
   "shouldANumber": "Deze waarde moet een geldig nummer zijn",
   "createAreas": "Maak gebieden",
-  "autosave": "Autosave",
+  "autosave": "Automatisch opslaan",
   "@autosave": {
     "description": "Choose how changes are saved"
   },
-  "invert": "Invert",
+  "invert": "Omkeren",
   "@invert": {
     "description": "Invert action"
   },
@@ -1425,7 +1438,7 @@
   "@smoothNavigation": {
     "description": "Reduce the amount of rendering work while navigating"
   },
-  "edgePanAreaSwitching": "Edge pan gebied wisselen",
+  "edgePanAreaSwitching": "Van gebied wisselen aan de rand",
   "@edgePanAreaSwitching": {
     "description": "Switch areas when you pan near the edge of the canvas"
   },
@@ -1443,12 +1456,12 @@
     "description": "Set how many rows the toolbar can use"
   },
   "pointerTest": "Testen van aanwijzer",
-  "pressure": "Drukdruk",
+  "pressure": "Druk",
   "small": "Klein",
   "@small": {
     "description": "Size value"
   },
-  "tiny": "Klein",
+  "tiny": "Zeer klein",
   "@tiny": {
     "description": "Size value"
   },
@@ -1458,7 +1471,7 @@
   "@hideCursorWhileDrawing": {
     "description": "Hide the mouse cursor while drawing"
   },
-  "installed": "Geinstalleerd",
+  "installed": "Geïnstalleerd",
   "install": "Installeren",
   "@install": {
     "description": "Install action"
@@ -1478,7 +1491,7 @@
     "description": "Choose what opens when the app starts"
   },
   "homeScreen": "Startscherm",
-  "lastNote": "Laatste opmerking",
+  "lastNote": "Laatste notitie",
   "newNote": "Nieuwe notitie",
   "moveToLayer": "Verplaats naar laag",
   "createLayer": "Laag aanmaken",
@@ -1507,35 +1520,35 @@
       }
     }
   },
-  "colorToolbar": "Kleur werkbalk",
+  "colorToolbar": "Kleurenbalk",
   "yesButShowButtons": "Ja, maar toon knoppen",
   "optionsPanelPosition": "Opties paneel positie",
   "hideDuration": "Duur verbergen",
   "animation": "Animatie",
   "performance": "Prestaties",
-  "performanceDescription": "Geoptimaliseerd voor snelheid en geheugengebruik. Alleen het zichtbare deel van de notitie wordt in de afbeelding gebakken.",
+  "performanceDescription": "Geoptimaliseerd voor snelheid en geheugengebruik. Alleen het zichtbare deel van de notitie wordt vooraf gerenderd.",
   "normalDescription": "Geeft een balans van kwaliteit en prestaties. Maakt een afbeelding die 1,5 keer het zichtbare gebied beslaat en biedt betere overgangen bij het scrollen.",
   "high": "hoog",
   "highDescription": "Vergroot kwaliteit ten koste van prestaties. Maakt een afbeelding die 2 keer het zichtbare gebied beslaat en zorgt voor naadloze weergave zelfs tijdens snel scrollen of zoomen",
   "extendedSliderRange": "Uitgebreid bereik",
-  "imageCacheSize": "Afbeelding cache grootte",
+  "imageCacheSize": "Grootte van de afbeeldingscache",
   "imageCacheSizeDescription": "Beperkt het geheugen dat gebruikt wordt om afbeeldingen te cachen per document. Een grotere cache kan scrollen soepeler maken. Automatisch gebruikt de RAM van het apparaat om een limiet te kiezen.",
-  "renderResolution": "Resolutie weergeven",
+  "renderResolution": "Renderresolutie",
   "translate": "Vertalen",
   "@translate": {
     "description": "Translate action"
   },
   "unencrypted": "Onversleuteld",
   "encrypted": "Versleuteld",
-  "encryptDocumentMessage": "Klik om het document te coderen",
+  "encryptDocumentMessage": "Klik om het document te versleutelen",
   "unencryptDocumentMessage": "Klik om het document te ontsleutelen",
-  "unencrypt": "Onversleutelen",
+  "unencrypt": "Ontsleutelen",
   "encrypt": "Versleutelen",
   "encryptWarning": "Dit zal het document versleutelen. U moet het wachtwoord onthouden om het te ontsleutelen.",
-  "unencryptWarning": "Dit zal het document decoderen. Het wachtwoord zal worden verwijderd en iedereen met toegang zal het kunnen openen.",
+  "unencryptWarning": "Het document wordt ontsleuteld. Het wachtwoord wordt verwijderd en iedereen met toegang kan het document openen.",
   "confirmPassword": "Bevestig wachtwoord",
   "passwordMismatch": "De wachtwoorden komen niet overeen",
-  "action": "actie",
+  "action": "Actie",
   "@action": {
     "description": "Action property"
   },
@@ -1546,27 +1559,27 @@
   },
   "end": "Beëindigen",
   "radius": "Radius",
-  "focalPoint": "Focal point",
+  "focalPoint": "Brandpunt",
   "useOffCenterStartPoint": "Gebruik een off-center startpunt",
-  "focal": "Focal",
-  "focalRadius": "Focal radius",
+  "focal": "Brandpunt",
+  "focalRadius": "Brandpuntstraal",
   "colorStops": "Kleur stops",
-  "addStop": "Stoppen toevoegen",
-  "positionDependent": "Afhankelijke positie",
+  "addStop": "Kleurstop toevoegen",
+  "positionDependent": "Afhankelijk van positie",
   "flipHorizontal": "Horizontaal spiegelen",
   "flipVertical": "Spiegel verticaal",
-  "grayscale": "Grayscale",
+  "grayscale": "Grijstinten",
   "moveOnGesture": "Verplaats naar gebaar",
   "exportAllFiles": "Alle bestanden exporteren",
   "restoreSettingsFromFile": "Instellingen herstellen vanuit bestand",
   "resetAllSettings": "Reset alle instellingen",
   "exportSettingsToFile": "Instellingen exporteren naar bestand",
-  "barcode": "Barcode",
+  "barcode": "Streepjescode",
   "@barcode": {
     "description": "Barcode object"
   },
   "barcodeType": "Streepjescode type",
-  "qrCode": "QR Code",
+  "qrCode": "QR-code",
   "dataMatrix": "Data Matrix",
   "code128": "Code 128",
   "defaultUserName": "Gebruiker {index}",
@@ -1588,22 +1601,22 @@
   "selectComponent": "Selecteer component",
   "bundlePackInDocument": "Bundelpakket in document",
   "bundledPacksDescription": "Gebundelde pakketten zijn opgenomen in het document en worden alleen gebruikt om met het document te delen. Assets kunnen alleen in het document worden gebruikt als het pakket is geïnstalleerd. Pakketten kunnen worden geïnstalleerd door erop te klikken.",
-  "fillAlpha": "Vul alpha",
+  "fillAlpha": "Dekking van de vulling",
   "packagedFile": "Verpakt bestand",
-  "rawFile": "Raw bestand",
-  "webSocketDescription": "Uw apparaat organiseert de server, zodat collaborateurs zich alleen via hetzelfde netwerk of vanaf waar dan ook kunnen aanmelden als u de poort op uw router doorstuurt.",
-  "swampDescription": "Je berichten worden doorgestuurd via een beveiligde relaisserver met end-to-end versleuteling. Een wamp serveradres is vereist om een sessie te maken.",
-  "swampAccessToken": "Moeras toegangstoken",
+  "rawFile": "Tekstbestand",
+  "webSocketDescription": "Je apparaat host de server. Anderen kunnen via hetzelfde netwerk deelnemen, of vanaf elke locatie als je de poort op je router doorstuurt.",
+  "swampDescription": "Je berichten worden met end-to-endversleuteling via een beveiligde doorstuurserver verzonden. Om een sessie aan te maken heb je het adres van een Swamp-server nodig.",
+  "swampAccessToken": "Toegangstoken voor Swamp",
   "swampTokenRequired": "Swamp toegangstoken vereist",
   "swampRememberToken": "Token voor deze server onthouden",
   "swampTokenStorageFailed": "Kon de opgeslagen Swamp toegangstoken niet bijwerken.",
-  "createRawNote": "Ruw notitie maken",
+  "createRawNote": "Onbewerkte notitie maken",
   "polygon": "Veelhoek",
   "@polygon": {
     "description": "Polygon shape"
   },
-  "finishShape": "Vorm voltooien",
-  "submit": "Bevestigen",
+  "finishShape": "Vorm sluiten",
+  "submit": "Bevestigen zonder te sluiten",
   "@submit": {
     "description": "Submit action"
   },
@@ -1615,8 +1628,8 @@
   "@ignorePressure": {
     "description": "Choose how stylus pressure is handled"
   },
-  "ignoreFirstPressureDescription": "Negeert de eerste druklezing, die onjuist kan zijn op sommige stijlen.",
-  "ignorePressureNeverDescription": "Maakt gebruik van elke drukmeting van de stijl.",
+  "ignoreFirstPressureDescription": "Negeert de eerste drukmeting, die bij sommige stylussen onnauwkeurig kan zijn.",
+  "ignorePressureNeverDescription": "Gebruikt elke drukmeting van de stylus.",
   "ignorePressureAlwaysDescription": "Negeert druk en behandelt de stylus als volledig ingedrukt.",
   "temporary": "Tijdelijk",
   "simpleToolbarVisibility": "Eenvoudige werkbalk zichtbaarheid",
@@ -1642,7 +1655,7 @@
     "description": "Save status"
   },
   "pdfEmptyDescription": "Er zijn momenteel geen gebieden om te exporteren. Selecteer ten minste één gebied met behulp van de plusknop in de rechterbovenhoek of voeg alle gebieden toe uit de huidige pagina of uit het hele document hieronder.",
-  "densityMaximize": "Maximize",
+  "densityMaximize": "Maximaliseren",
   "@densityMaximize": {
     "description": "Density value"
   },
@@ -1650,14 +1663,14 @@
   "clickToSave": "Klik om op te slaan",
   "toolbars": "Werkbalken",
   "logs": "Logboeken",
-  "ruledSimple": "Gerecht simpel",
-  "ruledSimpleDark": "Geroegeld simpel donker",
-  "quadSimple": "Quad eenvoudig",
-  "quadSimpleDark": "Quad simpel donker",
-  "redLinedRuled": "Rood lijn geregeerd",
-  "redLinedRuledDark": "Rood lijnd geregeerd donker",
-  "redLinedQuad": "Rode krijt quad",
-  "redLinedQuadDark": "Rode gelederen quad donker",
+  "ruledSimple": "Eenvoudig gelinieerd",
+  "ruledSimpleDark": "Eenvoudig gelinieerd donker",
+  "quadSimple": "Eenvoudige ruitjes",
+  "quadSimpleDark": "Eenvoudige ruitjes donker",
+  "redLinedRuled": "Gelinieerd met rode kantlijn",
+  "redLinedRuledDark": "Donker gelinieerd met rode kantlijn",
+  "redLinedQuad": "Ruitjes met rode kantlijn",
+  "redLinedQuadDark": "Donkere ruitjes met rode kantlijn",
   "noItemSelected": "Geen item geselecteerd",
   "areaAsInitial": "Open gebied als eerste weergave",
   "swap": "Wisselen",
@@ -1665,7 +1678,7 @@
     "description": "Two elements swap their positions"
   },
   "hideFileExtension": "Bestandsextensie verbergen",
-  "aspectRatioHint": "eg. 16:9 or 1.5",
+  "aspectRatioHint": "Bijv. 16:9 of 1,5",
   "@aspectRatioHint": {
     "description": "Hint text for aspect ratio input"
   },
@@ -1676,10 +1689,10 @@
   "exportAsSvgShortcut": "Exporteren als SVG",
   "changePathShortcut": "Pad wijzigen",
   "fullScreenShortcut": "Volledig scherm",
-  "doublePressAction": "Dubbel-klik actie",
-  "triplePressAction": "Drievoudig indrukken actie",
-  "twoFingerTap": "Tikken met twee vinger",
-  "threeFingerTap": "Drie-vinger kraan",
+  "doublePressAction": "Actie bij tweemaal drukken",
+  "triplePressAction": "Actie bij driemaal drukken",
+  "twoFingerTap": "Tikken met twee vingers",
+  "threeFingerTap": "Tikken met drie vingers",
   "longPress": "Lang indrukken",
   "toolNumber": "Gereedschap {number}",
   "@toolNumber": {
@@ -1689,11 +1702,11 @@
       }
     }
   },
-  "holdShortcuts": "Snelkoppelingen vasthouden",
-  "holdShortcutsDescription": "Houd een sleutel ingedrukt om tijdelijk naar een andere tool over te schakelen. Laat de toetsschakelaars terug naar de vorige tool.",
-  "key": "Sleutel",
+  "holdShortcuts": "Sneltoetsen bij ingedrukt houden",
+  "holdShortcutsDescription": "Houd een toets ingedrukt om tijdelijk naar een ander gereedschap te schakelen. Laat de toets los om terug te keren naar het vorige gereedschap.",
+  "key": "Toets",
   "bringMovedElementsToFront": "Breng verplaatste elementen naar voren",
-  "addTool": "Functie toevoegen",
+  "addTool": "Gereedschap toevoegen",
   "nextPage": "Volgende pagina",
   "previousPage": "Vorige pagina",
   "persistenceDocumentStates": "Persisterende documentstatussen",
@@ -1702,13 +1715,13 @@
   "persistentStateViewport": "Weergave positie en zoom",
   "persistentStateSelectedTool": "Geselecteerde tool",
   "persistentStateMaxRecords": "Maximum opgeslagen records",
-  "persistentStateDeleteOlderThanDays": "Verwijder records ouder dan dagen",
-  "persistentStateCleanup": "Opgeslagen staten opschonen",
+  "persistentStateDeleteOlderThanDays": "Vermeldingen verwijderen ouder dan (dagen)",
+  "persistentStateCleanup": "Opgeslagen statussen opschonen",
   "persistentStateCleanupDescription": "Verwijder records ouder dan de limieten hierboven",
   "persistentStateCleanupInProgress": "Aan het opschonen...",
   "persistentStateDefaultLocks": "Standaard vergrendelingen",
   "persistentStateDefaultLocksDescription": "Pas deze vergrendelingen toe wanneer een document geen opgeslagen status heeft",
-  "persistentStateCleanupFeedback": "{locations, plural, =1{1 opslaglocatie werd opgeschoond} other{Opgeschoond {locations} opslaglocaties}}; {records, plural, =1{verwijderde 1 record} other{verwijderd {records} records}}",
+  "persistentStateCleanupFeedback": "{locations, plural, =1{1 opslaglocatie opgeschoond} other{{locations} opslaglocaties opgeschoond}}. {records, plural, =1{1 vermelding verwijderd} other{{records} vermeldingen verwijderd}}.",
   "@persistentStateCleanupFeedback": {
     "placeholders": {
       "locations": {
@@ -1719,23 +1732,24 @@
       }
     }
   },
+  "webManualSaveDescription": "Sla lokale notities in de webapp handmatig op. Automatisch opslaan is uitgeschakeld omdat het opslaan het bewerken kort kan onderbreken.",
   "autosaveEnabledDescription": "Slaat wijzigingen automatisch op als u werkt.",
   "autosaveDelayedDescription": "Slaat wijzigingen automatisch op na de geselecteerde vertraging.",
-  "autosaveShowButtonDescription": "Opslaat automatisch en houdt ook de opslagknop zichtbaar.",
-  "autosaveDisabledDescription": "Bespaart alleen wanneer je de opslagopdracht gebruikt.",
-  "hideCursorWhileDrawingDescription": "Verbergt de muisaanwijzer terwijl je tekent, dus dekt deze niet je beroerte.",
-  "onStartupHomeScreenDescription": "Opent het startscherm wanneer Vlinder start.",
-  "onStartupLastNoteDescription": "Herstart je laatst gebruikte notitie wanneer Vlinder start.",
-  "onStartupNewNoteDescription": "Maakt een nieuwe notitie wanneer Vlinder start.",
+  "autosaveShowButtonDescription": "Slaat automatisch op en houdt de knop Opslaan zichtbaar.",
+  "autosaveDisabledDescription": "Slaat alleen op wanneer je de opdracht Opslaan gebruikt.",
+  "hideCursorWhileDrawingDescription": "Verbergt de muisaanwijzer tijdens het tekenen, zodat je de lijn goed kunt zien.",
+  "onStartupHomeScreenDescription": "Toont het startscherm wanneer Butterfly start.",
+  "onStartupLastNoteDescription": "Opent de laatst gebruikte notitie wanneer Butterfly start.",
+  "onStartupNewNoteDescription": "Maakt een nieuwe notitie wanneer Butterfly start.",
   "floatingEditor": "Zwevende editor",
-  "floatingEditorDescription": "Zweeft de bewerker bediening over het canvas op brede schermen.",
-  "smoothNavigationDescription": "Maakt het gieten en zoomen soepeler door het doek te vereenvoudigen terwijl het beweegt.",
-  "edgePanAreaSwitchingDescription": "Schakelt over naar een buurgebied als je vlakbij de rand van het doek.",
+  "floatingEditorDescription": "Op brede schermen zweven de bedieningselementen van de editor boven het canvas.",
+  "smoothNavigationDescription": "Maakt verschuiven en zoomen vloeiender door het canvas tijdens beweging eenvoudiger weer te geven.",
+  "edgePanAreaSwitchingDescription": "Schakelt over naar een aangrenzend gebied wanneer je het canvas bij de rand verschuift.",
   "collaborationDescription": "Laat meerdere mensen toe om dezelfde notitie in real time te bewerken.",
-  "verbose": "Verbose",
+  "verbose": "Uitgebreid",
   "showVerboseLogsDescription": "Bevat gedetailleerde diagnostische berichten in de logweergave en console. Deze berichten kunnen helpen bij het oplossen van een probleem.",
   "bringMovedElementsToFrontDescription": "Plaatst een element boven overlappende elementen nadat je het verplaatst.",
-  "persistenceDocumentStatesDescription": "Bepaalt welke delen van de werkruimte zich voor elk bericht heronthouden, zoals de huidige pagina, zoom en de geselecteerde tool.",
+  "persistenceDocumentStatesDescription": "Kies wat Butterfly per notitie onthoudt, zoals de huidige pagina, het zoomniveau en het geselecteerde gereedschap.",
   "persistentStatesEnabledDescription": "Documentgegevens tussen app-sessies opslaan",
   "persistentStateCurrentPageDescription": "Huidige pagina onthouden bij heropenen van een bestand",
   "persistentStateViewportDescription": "De positie van de viewport en zoom en rotatie voor elke pagina onthouden",
@@ -1748,63 +1762,63 @@
   "persistentStateAutoThumbnailDescription": "Toon de per-document schakelaar en laat miniaturen bijwerken wanneer documenten sluiten",
   "persistentStateMaxRecordsDescription": "Houd hooguit zoveel opgeslagen staten per bestand",
   "persistentStateDeleteOlderThanDaysDescription": "Verwijder opgeslagen staten ouder dan dit aantal dagen",
-  "contentViewportDescription": "Beperkt hoe ver je de inhoud van je notitie kunt verwijderen.",
+  "contentViewportDescription": "Beperkt hoe ver je de weergave van de inhoud van je notitie kunt wegschuiven.",
   "limitViewportPositiveDescription": "Houdt het canvas binnen het gebied naar rechts en onder het beginpunt.",
   "startInFullScreenDescription": "Opent Butterfly in full-screen modus wanneer ondersteund.",
-  "designDescription": "Verandert de algehele visuele stijl van Vlinder zonder aan te geven of de app lichte of donkere kleuren gebruikt.",
+  "designDescription": "Wijzigt het uiterlijk van Butterfly zonder de lichte of donkere modus te veranderen.",
   "platformThemeDescription": "Laat je de desktop of mobiele lay-out gebruiken in plaats van de lay-out Butterfly die normaal wordt gekozen voor je apparaat.",
   "densityDescription": "Verandert de afstand en grootte van de interface elementen. Het verandert niet de grootte van uw notitie inhoud.",
   "highContrastDescription": "Gebruikt sterkere kleurverschillen om controle en tekst gemakkelijker te onderscheiden.",
   "nativeTitleBarDescription": "Gebruikt uw besturingssysteem de standaard venstertitelbalk in plaats van de aangepaste titelbalk van Butterfly.",
   "propertiesDescription": "Kiest waar het paneel voor het bewerken van de geselecteerde tool of element verschijnt.",
   "navigationRailDescription": "Toont een permanente navigatiebalk op brede schermen voor snellere toegang tot app secties.",
-  "optionsPanelPositionDescription": "Kiest of hulpopties boven of onder het canvas verschijnen.",
+  "optionsPanelPositionDescription": "Bepaalt of de opties van het gereedschap boven of onder het canvas verschijnen.",
   "simpleToolbarVisibilityDescription": "Bepaalt wanneer de kleinere, vereenvoudigde werkbalk verschijnt tijdens het bewerken van een notitie.",
-  "penOnlyInputDescription": "Voorkomt onbedoelde markeringen van je hand of muis door te kiezen wanneer alleen een stylus invoer kan tekenen.",
-  "showPenOnlyToggleDescription": "Toont een snelle stylus-only schakelaar in de editor nadat Butterfly een stijl detecteert.",
-  "ignorePressureDescription": "Bepaalt of de stylus druk de beroerte verandert en werkt rond onnauwkeurige drukmetingen van sommige stijlen.",
+  "penOnlyInputDescription": "Voorkom onbedoelde lijnen met je hand of muis door te kiezen wanneer je alleen met een stylus kunt tekenen.",
+  "showPenOnlyToggleDescription": "Toont de schakelaar ‘Alleen peninvoer’ in de editor zodra Butterfly een stylus detecteert.",
+  "ignorePressureDescription": "Bepaalt of de pendruk de lijn beïnvloedt en helpt onnauwkeurige drukmetingen van sommige stylussen te omzeilen.",
   "moveOnGestureDescription": "Laat multi-touch gebaren het canvas verplaatsen in plaats van interactie met notitie-inhoud.",
-  "spreadPagesDescription": "Splitst meervoudige pagina's door aparte notitiepagina's in plaats van alles op één pagina te plaatsen.",
+  "spreadPagesDescription": "Verdeelt geïmporteerde documenten met meerdere pagina’s over afzonderlijke notitiepagina’s in plaats van alles op één pagina te plaatsen.",
   "shear": "Afschuiving",
   "resetRotation": "Reset rotatie",
   "temporaryOnMobile": "Tijdelijk op mobiel",
   "cameraControlsVisibilityDescription": "Toon zoom en rotatie besturen tijdelijk op mobiele apparaten, ze verbergen en tijdelijk op alle apparaten, of ze altijd laten zien. Tijdelijke controles vervagen na 5 seconden zonder te zoomen, te draaien of te interageren met controles.",
-  "zoomPanelControls": "Camera besturing lay-out",
+  "zoomPanelControls": "Indeling van de camerabediening",
   "zoomPanelControlsDescription": "Toon schuifregelaars, tekstvelden en knoppen onafhankelijk voor zoom en rotatie. Deselecteer alle opties om alleen de reset knoppen te behouden.",
   "zoomPanelFull": "Volledig (schuif, tekstveld en knoppen)",
   "zoomPanelSliderInput": "Schuifregelaar en tekstveld",
   "zoomPanelSlider": "Schuifbalk",
   "zoomPanelInputButtons": "Tekstveld en knoppen",
-  "zoomPanelInput": "Tekst veld",
+  "zoomPanelInput": "Tekstveld",
   "zoomPanelButtons": "Knoppen",
   "zoomPanelResetOnly": "Alleen resetten",
   "rotationDisplay": "Weergave rotatie",
   "rotationDisplayDescription": "Kies wanneer de rotatie rij boven de zoom verschijnt. Dit verandert geen rotatie gebaren of snelkoppelingen.",
   "whenRotated": "Wanneer gedraaid",
-  "hidden": "Hidden",
+  "hidden": "Verborgen",
   "rotateCanvasByDragging": "Canvas draaien door te slepen",
   "proportionalResizing": "Proportioneel formaat",
   "keepAspectRatio": "Hoogte-breedteverhouding behouden",
-  "scaleStrokeWidths": "Schaal lijndikte",
+  "scaleStrokeWidths": "Lijndiktes meeschalen",
   "currentView": "Huidige weergave",
-  "images": "Images",
+  "images": "Afbeeldingen",
   "exportAs": "Exporteren als",
   "moreOptions": "Meer opties",
-  "saveExportSelection": "Save current selection…",
-  "managePresets": "Manage presets…",
+  "saveExportSelection": "Huidige selectie opslaan…",
+  "managePresets": "Voorinstellingen beheren…",
   "addExport": "Export toevoegen",
   "noExportItems": "Voeg pagina's of gebieden toe om te exporteren.",
   "collapsePreview": "Voorbeeld samenvouwen",
   "expandPreview": "Voorbeeld uitvouwen",
   "exportRegion": "Regio",
-  "exportItems": "Artikelen exporteren",
-  "vectorAndPdf": "Vector & PDF",
+  "exportItems": "Te exporteren onderdelen",
+  "vectorAndPdf": "Vector en PDF",
   "otherImages": "Andere afbeeldingen",
   "exportEncodingOptions": "Codering opties",
   "pngCompression": "Compressie",
   "pngFastCompression": "Snelste",
   "pngMaximumCompression": "Maximum",
-  "webpLossless": "Lossless compressie",
+  "webpLossless": "Compressie zonder kwaliteitsverlies",
   "webpEncodingEffort": "Codering inspanning",
   "webpEncodingEffortDescription": "Hogere inspanningen duren langer en kunnen kleinere bestanden produceren.",
   "webpTransparencyQuality": "Transparantie kwaliteit",
@@ -1813,7 +1827,7 @@
   "allAreasOnPage": "Alle gebieden op de huidige pagina",
   "allAreasInNote": "Alle gebieden in notitie",
   "iconExportSize": "De ICO en de CUR vereisen een pixelbreedte en hoogte van maximaal 256. Verminder de grootte of render resolutie.",
-  "pvrExportSize": "PVR vereist een vierkante afbeelding met power-of-2 pixel afmetingen, minstens 8 x 8.",
+  "pvrExportSize": "Voor PVR moet de afbeelding vierkant zijn en minstens 8 × 8 pixels groot. De zijde moet een macht van twee zijn in pixels.",
   "pdfExportSummary": "{count, plural, =1{1 pagina · Eén PDF} other{{count} pagina's · Eén PDF}}",
   "@pdfExportSummary": {
     "placeholders": {
@@ -1822,7 +1836,7 @@
       }
     }
   },
-  "imageExportSummary": "{count, plural, =1{1 {format} image} other{{count} {format} images}}",
+  "imageExportSummary": "{count, plural, =1{1 {format}-afbeelding} other{{count} {format}-afbeeldingen}}",
   "@imageExportSummary": {
     "placeholders": {
       "count": {

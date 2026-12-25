@@ -3,74 +3,48 @@ title: 存储
 sidebar_position: 2
 ---
 
-There are multiple ways of storing notes in Butterfly.
-Either by using your device storage, or by using the cloud storage (WebDAV).
+Butterfly 提供多种保存笔记的方式。您可以使用设备存储空间或云存储（WebDAV）。
 
-## Data directory {#data-directory}
+## 数据目录 {#data-directory}
 
-The data directory is the directory where documents, templates, and packs are stored.
-On desktop you can find it in `~/Documents/Linwood/Butterfly`.
-移动时，它在 `getExternalFilesDir(null)/Linwood/Butterfly` 中。
-You can also change it under [Settings → Data](../settings/#data-and-connections).
+数据目录用于存放文档、模板和资源包。桌面版的数据目录位于 `
+/Documents/Linwood/Butterfly`。移动时，它在 `getExternalFilesDir(null)/Linwood/Butterfly` 中。也可以在[设置 → 数据](../settings/#data-and-connections)中更改。
 
 在这个目录中，你会找到一个文件夹 `Documents`, `Templates` 和 `Packs` 。
 
-Changing **Settings → Data → Data directory** moves the existing application data
-to the new directory. To browse additional folders while keeping this directory,
-add local connections instead.
+更改**设置 → 数据 → 数据目录**会将现有应用数据移至新目录。如需保留此目录并浏览其他文件夹，请添加本地连接。
 
-## Local connections {#local}
+## 本地连接 {#local}
 
-On native platforms, open **Settings → Connections → Add connection → Local**.
-Choose a name and a base directory, then select **Create**. Add a connection for
-each storage location you want to browse. Use **Sources** in the file view to
-switch between the default storage and your connections. You can also choose a
-default connection in Settings.
+在原生应用中，打开**设置 → 连接 → 添加连接 → 本地**。选择名称和基础目录，然后选择**创建**。为每个需要浏览的存储位置添加一个连接。在文件视图中使用**来源**切换默认存储位置和各个连接。也可以在设置中选择默认连接。
 
-By default, a connection with base directory `/mnt/data/notes` stores notes in
-`/mnt/data/notes/Documents`, templates in `/mnt/data/notes/Templates`, and packs
-in `/mnt/data/notes/Packs`. Open **Advanced** to change these directories:
+对于基础目录为 `/mnt/data/notes` 的连接，默认将笔记保存到 `/mnt/data/notes/Documents`、模板保存到 `/mnt/data/notes/Templates`、资源包保存到 `/mnt/data/notes/Packs`。打开**高级**可更改以下目录：
 
-| 文档目录                                                  | Where notes are stored                 |
-| ----------------------------------------------------- | -------------------------------------- |
-| Empty                                                 | Documents disabled for this connection |
-| `Documents` (default)              | `/mnt/data/notes/Documents`            |
-| `myfolder`                                            | `/mnt/data/notes/myfolder`             |
-| `.`                                                   | `/mnt/data/notes` directly             |
-| `/mnt/other/notes` (absolute path) | `/mnt/other/notes`                     |
+| 文档目录                                 | 笔记存储位置                      |
+| ------------------------------------ | --------------------------- |
+| 空                                    | 此连接已禁用文档目录                  |
+| `Documents` (默认值) | `/mnt/data/notes/Documents` |
+| `myfolder`                           | `/mnt/data/notes/myfolder`  |
+| `.`                                  | 直接保存在 `/mnt/data/notes` 中   |
+| `/mnt/other/notes`（绝对路径）             | `/mnt/other/notes`          |
 
-The same rules apply to the Templates and Packs directory fields. An empty field
-disables that directory type for this connection, without creating a replacement
-folder. Use `.` to store files directly in the base folder.
-If you leave the base directory empty, every enabled directory must be an absolute path.
-Choosing a directory adds access to that folder; it does not import or move its
-existing files. Existing connections keep their configured directory layout.
+模板和资源包的目录字段也遵循相同规则。将字段留空可为此连接禁用该类目录，不会创建替代文件夹。使用 `.` 可将文件直接保存到基础文件夹。如果基础目录留空，所有启用的目录都必须使用绝对路径。选择目录只会授予该文件夹的访问权限，不会导入或移动其中已有的文件。现有连接会保留已配置的目录结构。
 
-Paths **inside the file view** are relative to the selected source's Documents
-directory. For example, `/myfolder/note.bfly` inside a connection whose Documents
-directory is `/mnt/data/notes` means `/mnt/data/notes/myfolder/note.bfly` on disk.
-Do not enter the full device path in the file view or a template's note directory.
-Enter device paths in the connection's directory settings instead.
+**文件视图中的路径**相对于所选来源的 Documents 目录。例如，连接中的 `/myfolder/note.bfly` 在 Documents 目录为 `/mnt/data/notes` 时，对应磁盘上的 `/mnt/data/notes/myfolder/note.bfly`。请勿在文件视图或模板的笔记目录中输入完整的设备路径。请在连接的目录设置中输入设备路径。
 
-### Opening and removing connections
+### 打开和移除连接
 
-A note opened from a connection displays `@connection_name` after its path to
-identify the source. A `.bfly` or `.tbfly` note opened from your device's file
-manager uses its device path and saves back to that file. It does not need a
-connection name. Importing other formats creates a new Butterfly note when saved.
+从连接打开笔记时，路径后会显示 `@connection_name` 以标明来源。从设备文件管理器打开的 `.bfly` 或 `.tbfly` 笔记使用设备上的路径，保存时会写回原文件。此时无需连接名称。导入其他格式后，保存时会创建新的 Butterfly 笔记。
 
-Removing a connection only removes its configuration from Butterfly. It does not
-delete or move notes, templates, or packs in the connected directories. Add the
-connection again to browse them. An open document whose connection was removed
-cannot save to that connection; reconnect it or export the note to another folder.
+移除连接只会删除 Butterfly 中的连接配置。已连接目录中的笔记、模板和资源包不会被删除或移动。重新添加连接即可浏览这些内容。如果已打开文档的连接被移除，就无法再通过该连接保存文档。请重新连接，或将笔记导出到其他文件夹。
 
-## Web {#web}
+## 网页版 {#web}
 
 应用程序数据存储在您的浏览器。它存储在本地存储中。在您的浏览器中打开开发者工具，您将看到数据。
 
 ## 原生平台
 
-By default, the application saves the data in your documents folder in a subfolder called "Linwood/Butterfly". This folder is created when you save data for the first time. 此文件夹可以在设置中更改。
+应用默认将数据保存到文档文件夹下的“Linwood/Butterfly”子文件夹。首次保存数据时会创建此文件夹。此文件夹可以在设置中更改。
 
 ## 远程存储 {#remote}
 
@@ -80,66 +54,64 @@ By default, the application saves the data in your documents folder in a subfold
 
 :::
 
-The application data can be stored on a remote server. 如果您想要与其他人分享数据，或者如果您有多台计算机，这是有用的。目前只支持 `WebDAV` 协议。
+应用数据也可以存储在远程服务器上。如果您想要与其他人分享数据，或者如果您有多台计算机，这是有用的。目前只支持 `WebDAV` 协议。
 
-To add a remote server, open [Settings → Connections](../settings/#data-and-connections) and add a connection.
-添加远程服务器的 URL 以及用户名和密码。之后您可以指定存储数据的文件夹。
+要添加远程服务器，请打开[设置 → 连接](../settings/#data-and-connections)并添加连接。添加远程服务器的 URL 以及用户名和密码。之后您可以指定存储数据的文件夹。
 
-To get the WebDAV URL, please visit the documentation:
+请查阅以下文档以获取 WebDAV 网址：
 
-[Nextcloud](https://docs.nextcloud.com/server/latest/user_manual/en/files/access_webdav.html) (it should look like this: `https://nextcloud.example.com/remote.php/dav/files/username/`, replace `username` and `nextcloud.example.com` with the correct values)
+[Nextcloud](https://docs.nextcloud.com/server/latest/user_manual/en/files/access_webdav.html)（格式为 `https://nextcloud.example.com/remote.php/dav/files/username/`，请将 `username` 和 `nextcloud.example.com` 替换为实际值）
 
-### Instructions for NextCloud
+### Nextcloud 使用说明
 
-#### How to get the URL
+#### 如何获取 URL
 
-1. Go to `Files`
-   ![](@assets/img/webDAV/URLstep1.png)
-2. Press the button on the bottom of the sidebar `Files settings`
-   ![](@assets/img/webDAV/URLstep2.png)
-3. Scroll down to the `WebDAV` section, then copy the full URL shown inside
-   ![](@assets/img/webDAV/URLstep3and4.png)
-4. Switch to Butterfly, and paste the URL in the URL input box in Butterfly
-   ![](@assets/img/webDAV/URLstep5.png)
+1. 打开`文件`
+  ![](@assets/img/webDAV/URLstep1.png)
+2. 点击侧边栏底部的`文件设置`
+  ![](@assets/img/webDAV/URLstep2.png)
+3. 向下滚动到 `WebDAV` 部分，复制其中显示的完整网址
+  ![](@assets/img/webDAV/URLstep3and4.png)
+4. 切换到 Butterfly，将网址粘贴到网址输入框
+  ![](@assets/img/webDAV/URLstep5.png)
 
-#### How to get the password and username
+#### 如何获取密码和用户名
 
-1. Go to your Nextcloud account info by pressing the profile picture on the corner
-2. Then, press `Settings`
-   ![](@assets/img/webDAV/Name1.png)
-3. In the Security tab, scroll down to `Devices & sessions`
-4. Enter any name for the app name input box
-   - "Butterfly Connection" is a good name to use, as it is identifiable and clear.
-5. Press the button called `Create new app password`
-   ![](@assets/img/webDAV/Name2.png)
-6. After authenticating, copy the app password username shown on the page, and paste it in the username input box in Butterfly
-   ![](@assets/img/webDAV/Name3.png)
-7. Finally, copy the password and paste it in the password input box in Butterfly
-   ![](@assets/img/webDAV/Name4.png)
+1. 点击角落的头像，打开 Nextcloud 账户信息。
+2. 然后点击`设置`
+  ![](@assets/img/webDAV/Name1.png)
+3. 在“安全”选项卡中向下滚动到`设备与会话`。
+4. 在应用名称输入框中填写任意名称。
+   - 例如，“Butterfly 连接”清晰又好辨认。
+5. 点击`创建新的应用密码`按钮
+  ![](@assets/img/webDAV/Name2.png)
+6. 验证身份后，复制页面显示的应用密码用户名，粘贴到 Butterfly 的用户名输入框
+  ![](@assets/img/webDAV/Name3.png)
+7. 最后，复制密码并粘贴到 Butterfly 的密码输入框
+  ![](@assets/img/webDAV/Name4.png)
 
-#### Finalizing the connection setup
+#### 完成连接设置
 
-After doing the above, press the `Connect` button.
+完成上述步骤后，点击`连接`。
 
-If you have done everything correctly, there will be some new stuff down the popup.
-![2 new input boxes appear down the list in the popup](@assets/img/webDAV/Directory1.jpg)
+如果设置正确，弹窗下方会出现新的输入框。
+![弹窗列表下方出现两个新输入框](@assets/img/webDAV/Directory1.jpg)
 
-Type the name of this connection in the `Name` inputbox, you can name it anything.
+在`名称`输入框中为此连接指定任意名称。
 
-Then, for the `Directory` inputbox, you need to type where should Butterfly store stuff inside this cloud storage.
+然后，在`目录`输入框中指定 Butterfly 在云端存放数据的位置。
 
-For example:
-if you type `ButterflyDocs` for `Directory`, Butterfly will store all your files inside the `ButterflyDocs` folder in your cloud storage.
+例如，在`目录`中输入 `ButterflyDocs`，Butterfly 就会把所有文件保存到云端的 `ButterflyDocs` 文件夹中。
 
 :::note
 
-- Avoid symbols in folder names (to be safe)
-- Butterfly will create the folder if it doesnt exist
-  :::
+- 为稳妥起见，请避免在文件夹名称中使用特殊符号。
+- 如果文件夹不存在，Butterfly 会自动创建。
+:::
 
-Lastly, after typing the name of the folder you want Butterfly to store your notes in, press `Create`.
+最后，输入用于存放 Butterfly 笔记的文件夹名称，点击`创建`。
 
-That's it. Syncing to the cloud should work now. 🎉
+设置完成。现在应该可以正常同步到云端了。 🎉
 
 ### 离线同步 {#offline}
 
@@ -153,32 +125,28 @@ That's it. Syncing to the cloud should work now. 🎉
 ## 其他存储方法
 
 如果您在本地设备上，您也可以将应用程序目录与您最喜欢的平台同步。
-Google Drive has [an official app](https://www.google.com/drive/download/) on Windows and there are unofficial ones on the Play Store.
-On Linux you can also use the native remote storage system and change your data directory to this or add a new external storage if you click on the add connection button.
+Google 云端硬盘提供 Windows [官方应用](https://www.google.com/drive/download/)，Play 商店中也有非官方应用。在 Linux 上，也可使用系统自带的远程存储功能，将数据目录改为该位置，或点击“添加连接”添加外部存储。
 
-## Supported file types {#supported-file-types}
+## 支持的文件类型 {#supported-file-types}
 
-Butterfly supports importing SVG, Butterfly Note (.bfly), Butterfly Raw Note (.tbfly).
+Butterfly 支持导入 SVG、Butterfly 笔记（.bfly）和 Butterfly 原始笔记（.tbfly）。
 
-For the steps to bring files into a document or create output files, see [Importing](../importing/) and [Exporting](../exporting/).
+有关将文件导入文档或生成输出文件的步骤，请参阅[导入](../importing/)和[导出](../exporting/)。
 
-### Butterfly Note (.bfly)
+### Butterfly 笔记 (.bfly)
 
-This file type is the recommended format for saving notes.
+推荐使用此格式保存笔记。
 
-It is a zip archive containing the information (mostly in JSON files) about the note.
-These included JSON files aren't optimized to be readable by a human in its raw form.
+这是一个包含笔记信息的 ZIP 压缩包，其中大部分信息保存在 JSON 文件中。这些 JSON 文件的原始格式未经排版，不便于直接阅读。
 
-### Butterfly Raw Note (.tbfly)
+### Butterfly 原始笔记 (.tbfly)
 
-This file is recommended for use with version control software like git.
+建议搭配 Git 等版本控制软件使用此格式。
 
-This file is **not** a zip archive; instead it is a _JSON_ file.
-It contains all the information about the note in a single JSON file that is optimized for being readable and nicely formatted. It is slower to load than the normal Butterfly Note.
+此文件是 _JSON_ 文件，**不是** ZIP 压缩包。所有笔记信息都保存在同一个 JSON 文件中，经过排版，便于阅读。加载速度比普通 Butterfly 笔记慢。
 
 ### SVG
 
-This file type doesn't save information about the note!
-When this file is imported into Butterfly, it is treated as a single image.
+此文件类型不会保存笔记信息！导入时，Butterfly 会将此文件视为一张图片。
 
-Use this _ONLY_ when the note shouldn't be modified by Butterfly.
+_仅在_不希望使用 Butterfly 修改笔记时使用此格式。

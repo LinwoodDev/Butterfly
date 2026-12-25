@@ -2,16 +2,16 @@
 title: Trasové body
 ---
 
-With waypoints, you can save important locations in your notes and quickly navigate between them.
+Pomocí orientačních bodů uložíte důležitá místa v poznámkách a rychle mezi nimi přejdete.
 
-Open the Waypoints dialog by clicking on the Butterfly button and selecting Waypoints, or by selecting the Waypoints icon in the Navigation Rail if it is enabled.
+Klikněte na Butterfly a vyberte Orientační body nebo použijte jejich ikonu na navigační liště, pokud je zapnutá.
 
-For a precise camera position or zoom before saving a waypoint, use [Utilities → Camera](../utilities/#camera).
+Před uložením orientačního bodu nastavte přesnou polohu kamery nebo přiblížení v [Pomůcky → Kamera](../utilities/#camera).
 
-To create a waypoint, move to the position on the canvas where you would like to place the waypoint, open the Waypoints dialog, and select Create. If Scale is checked, the canvas's current zoom amount will be saved in the waypoint, and the canvas will return to that same zoom amount whenever you navigate to the waypoint.
+Přejděte na požadované místo na plátně, otevřete okno Orientační body a vyberte Vytvořit. Zaškrtnete-li Měřítko, uloží se i aktuální přiblížení plátna a při každém návratu k bodu se obnoví.
 
-To replace/overwrite an existing waypoint, move to a new position on the canvas, open the Waypoints dialog, and select Replace.
+Chcete-li nahradit existující bod, přejděte na nové místo, otevřete Orientační body a vyberte Nahradit.
 
-## The Origin waypoint
+## Bod počátku
 
-The Origin waypoint is a special waypoint that defines the default position and scale when a document is opened. To change the default position or zoom, simply select Replace on the Origin waypoint.
+Zvláštní bod Počátek určuje výchozí polohu a měřítko při otevření dokumentu. Výchozí polohu nebo přiblížení změníte volbou Nahradit u bodu Počátek.

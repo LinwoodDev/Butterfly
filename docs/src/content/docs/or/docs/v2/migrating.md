@@ -1,14 +1,14 @@
 ---
-title: Migrating
+title: ସ୍ଥାନାନ୍ତର
 ---
 
-This page lists breaking changes that may affect you when updating to newer versions.
+ନୂଆ ସଂସ୍କରଣକୁ ଅପଡେଟ୍ କଲେ ପୂର୍ବ କାମରେ ଅସୁବିଧା କରିପାରୁଥିବା ବଦଳଗୁଡ଼ିକ ଏହି ପୃଷ୍ଠାରେ ଦିଆଯାଇଛି।
 
-## Version 2.0 (File Version 7) {#7}
+## ସଂସ୍କରଣ 2.0 (ଫାଇଲ୍ ସଂସ୍କରଣ 7) {#7}
 
-The eraser layer has been removed. Upon updating to version 2.0, the eraser layer will be removed automatically.
+ଇରେଜର୍ ସ୍ତର ହଟାଯାଇଛି। ସଂସ୍କରଣ 2.0 କୁ ଅପଡେଟ୍ କଲେ ଇରେଜର୍ ସ୍ତର ଆପେ ହଟିବ।
 
-## Older versions
+## ପୁରୁଣା ସଂସ୍କରଣ
 
-All migrations for earlier versions will be done automatically.
-The migration code can be found [here](https://github.com/LinwoodDev/Butterfly/blob/95825da4ebbf9ded392c863da577666dbcdda45c/app/lib/models/converter.dart#L17).
+ପୁରୁଣା ସଂସ୍କରଣରୁ ସବୁ ସ୍ଥାନାନ୍ତର ଆପେ ହେବ।
+ସ୍ଥାନାନ୍ତର କୋଡ୍ [ଏଠାରେ](https://github.com/LinwoodDev/Butterfly/blob/95825da4ebbf9ded392c863da577666dbcdda45c/app/lib/models/converter.dart#L17) ମିଳିବ।

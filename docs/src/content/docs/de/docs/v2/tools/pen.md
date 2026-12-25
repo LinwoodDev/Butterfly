@@ -4,51 +4,49 @@ title: Stiftwerkzeug
 
 Mit diesem Werkzeug können Sie Striche auf der unendlichen Leinwand zeichnen!
 
-Striche sind die Linien, die Sie mit dem Stift zeichnest.
+Ein Strich ist eine Linie, die Sie mit dem Stift zeichnen.
 
-Choose a solid color, gradient, image, or SVG for the stroke and fill in the tool properties. See [Paints](../../paints/) for the settings of each type.
+Wählen Sie in den Werkzeugeigenschaften für Strich und Füllung jeweils eine Vollfarbe, einen Farbverlauf, ein Bild oder eine SVG-Grafik. Die einzelnen Einstellungen finden Sie unter [Linien und Füllungen](../../paints/).
 
-Dieses Werkzeug hat viele Eigenschaften, sodass Sie mit dem Stiftwerkzeug auch einen Textmarker erstellen können!
+Über die Eigenschaften des Stifts können Sie ihn beispielsweise als Textmarker einrichten.
 
-## So wird aus dem ~~Stift~~ ein Textmarker
+## Vom ~~Stift~~ zum Textmarker
 
-Das Stiftwerkzeug kann auf Wunsch als Textmarker verwendet werden!
+So richten Sie einen Stift als Textmarker ein.
 
-### Folge diesen Schritten oder dem Video unten
+### Folgen Sie dieser Anleitung oder sehen Sie sich das Video unten an.
 
-Fügen Sie zuerst ein neues Stiftwerkzeug zur Symbolleiste hinzu
+Fügen Sie zuerst einen neuen Stift zur Werkzeugleiste hinzu.
 
-1. Drücke die +-Schaltfläche in der Symbolleiste!
-2. Stift hinzufügen
-3. Halte das neue Stiftsymbol gedrückt, um es zu verschieben
-   - Note: when moving any tool, make sure to modify the settings in the behaviors tab to make sure
-     the correct tool is activated for each input
+1. Tippen Sie in der Werkzeugleiste auf das Pluszeichen.
+2. Fügen Sie einen Stift hinzu.
+3. Halten Sie das neue Stiftsymbol gedrückt, um es zu verschieben.
+   - Prüfen Sie nach dem Verschieben eines Werkzeugs die Einstellungen unter „Verhalten“. Passen Sie die Zuordnung an, damit jede Eingabe weiterhin das gewünschte Werkzeug aktiviert.
 
-Ändern Sie anschließend den neuen Stift
+Bearbeiten Sie anschließend den neuen Stift.
 
-1. Öffnen Sie das Eigenschaftenfeld des neuen Stifts, indem Sie erneut darauf drücken
+1. Tippen Sie erneut auf den Stift, um seine Eigenschaften zu öffnen.
 2. Benennen Sie den Stift um, indem Sie doppelt auf den Werkzeugnamen tippen.
-3. After renaming the pen to highlighter, change the icon to match the highlighter look by pressing
-   the icon
+3. Nachdem Sie den Stift in „Textmarker“ umbenannt haben, klicken Sie auf das Symbol und wählen Sie ein passendes Textmarkersymbol aus.
 
-Schließlich, nachdem Sie das Aussehen des Werkzeugs angepasst haben. Jetzt ist es Zeit, die Eigenschaften anzupassen!
+Das Aussehen des Werkzeugs ist jetzt festgelegt. Passen Sie als Nächstes die Eigenschaften an.
 
-1. Ändern Sie die Strichbreite auf eine große Zahl, zum Beispiel 50.
-   Textmarker haben schließlich breite Striche
-2. Setze die Ausdünnung auf 0.  
-   Textmarker haben keine variable Strichbreite.
-3. Setze auch die Glättung auf 0.  
-   Glättung ist nichts, was Textmarker verwenden.
-4. Setze die Glättung auf MAX (1),  
-   damit die Striche des Textmarkers eher wie Linien aussehen :]
-5. Change the [paint alpha](../../paints/#solid-color) to 50 or similar.
-   this makes sure the strokes under the highlighting are visible.
+1. Stellen Sie eine große Strichbreite ein, zum Beispiel 50.
+   Ein Textmarker zeichnet schließlich breite Striche.
+2. Stellen Sie die Ausdünnung auf 0.
+   Die Strichbreite eines Textmarkers bleibt konstant.
+3. Stellen Sie auch die Glättung auf 0.
+   Bei einem Textmarker ist keine Glättung nötig.
+4. Stellen Sie die Strichstabilisierung auf den Höchstwert (1),
+   damit die Striche des Textmarkers möglichst gerade verlaufen.
+5. Setzen Sie den [Alphawert der Farbe](../../paints/#solid-color) beispielsweise auf 50.
+   So bleiben die Striche unter der Markierung sichtbar.
 
-### Dieses Video zeigt, wie Sie die obige Anleitung anwendest
+### Dieses Video zeigt die Schritte aus der Anleitung
 
 <video controls width="600">
   <source src="/vid/How2Highlighter.mp4" type="video/mp4" />
-  
+
   Ihr Browser unterstützt das Video-Tag nicht.
 </video>
 
@@ -56,14 +54,14 @@ Schließlich, nachdem Sie das Aussehen des Werkzeugs angepasst haben. Jetzt ist 
 
 ## Konfiguration
 
-|            Objekt |                            Standard                           | Beschreibung                                                                                                                                                   |
-| ----------------: | :-----------------------------------------------------------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|      Zoomabhängig |                             falsch                            | Dies ändert die Pinselbreite basierend auf der Zoomstufe.                                                                                      |
-| Pfade kombinieren |                             falsch                            | This will merge all strokes it touches into one path                                                                                                           |
-|     Formerkennung | false (Verzögerung: 0,5 s) | Dadurch wird versucht, Formen während des Zeichnens zu erkennen. Wenn eine Form erkannt wird, wird sie durch die Form ersetzt. |
-|      Strichbreite |                               5                               | Die Breite des Strichs                                                                                                                                         |
-|        Ausdünnung |                      0.4                      | Dies ist der Einfluss des Drucks auf die Strichgröße                                                                                                           |
-|          Glättung |                      0.5                      | Dadurch werden die Kanten des Strichs geglättet.                                                                                               |
-|           Glätten |                      0.3                      | Wie stark der Stift der Mausbewegung folgt.                                                                                                    |
-|            Strich |             Solid Color (Black)            | [Paint](../../paints/) used along the pen path.                                                                                                |
-|            Füllen |          Solid Color (Transparent)         | [Paint](../../paints/) used inside an enclosed path.                                                                                           |
+|               Objekt |                            Standard                           | Beschreibung                                                                                                                                                |
+| -------------------: | :-----------------------------------------------------------: | :---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|         Zoomabhängig |                             false                             | Die Strichbreite passt sich der Zoomstufe an.                                                                                               |
+|    Pfade kombinieren |                             false                             | Dadurch werden alle berührten Striche zu einem Pfad zusammengeführt.                                                                        |
+|        Formerkennung | false (Verzögerung: 0,5 s) | Versucht, beim Zeichnen Formen zu erkennen. Erkennt Butterfly eine Form, ersetzt es die gezeichnete Linie durch diese Form. |
+|         Strichbreite |                               5                               | Die Breite des Strichs                                                                                                                                      |
+|           Ausdünnung |                      0.4                      | Bestimmt, wie stark sich der Stiftdruck auf die Strichbreite auswirkt.                                                                      |
+|             Glättung |                      0.5                      | Dadurch werden die Kanten des Strichs geglättet.                                                                                            |
+| Strichstabilisierung |                      0.3                      | Wie stark der Stift der Mausbewegung folgt.                                                                                                 |
+|               Strich |             Einfarbig (Schwarz)            | [Linienstil](../../paints/) entlang des Stiftpfads.                                                                                         |
+|              Füllung |           Einfarbig (Transparent)          | [Füllung](../../paints/) innerhalb eines geschlossenen Pfads.                                                                               |

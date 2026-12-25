@@ -2,26 +2,26 @@
 title: Outil grille
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 Outil activable et désactivable]
 
 C'est un outil spécial.
-It can't be selected and will run the action immediately when you click on it.
+Un clic déclenche aussitôt l’action sans sélectionner l’outil.
 
 :::
 
-With this tool you can show a grid over the canvas.
+Cet outil permet d’afficher une grille sur la toile.
 Les entrées sont alignées sur la grille.
 
-The grid is a canvas aid. To draw straight lines at a chosen angle, use the [Ruler tool](../ruler/). To make a grid part of the page itself, configure a [pattern background](../../background/#pattern-layers).
+La grille facilite le dessin sur la toile. Utilisez la [règle](../ruler/) pour tracer des droites selon un angle donné. Pour intégrer la grille à la page, configurez un [arrière-plan à motif](../../background/#pattern-layers).
 
 ## Configuration
 
-|                Propriété |          Par défaut         | Libellé                                                                                                |
-| -----------------------: | :-------------------------: | :----------------------------------------------------------------------------------------------------- |
-|                   Taille | (20, 20) | The size of the grid cells on the x and y axis.                                        |
-|                 Décalage |  (0, 0)  | The offset of the grid on the x and y axis.                                            |
-|                  Couleur |             Noir            | The color of the grid.                                                                 |
-|          Alphabétisation |             255             | The opacity of the grid lines.                                                         |
-|         Largeur du trait |              1              | The width of the grid lines.                                                           |
-|        Dépendant du zoom |          Désactivé          | Changes the grid cell spacing and snapping behavior relative to the zoom level.        |
-| Dépendant de la position |          Désactivé          | Makes the grid depend on the canvas position instead of staying fixed on the viewport. |
+|                Propriété |          Par défaut         | Description                                                                                     |
+| -----------------------: | :-------------------------: | :---------------------------------------------------------------------------------------------- |
+|                   Taille | (20, 20) | La taille des cellules de la grille sur les axes X et Y.                        |
+|                 Décalage |  (0, 0)  | Le décalage de la grille sur les axes X et Y.                                   |
+|                  Couleur |             Noir            | La couleur de la grille.                                                        |
+|                    Alpha |             255             | L’opacité des lignes de la grille.                                              |
+|         Largeur du trait |              1              | L’épaisseur des lignes de la grille.                                            |
+|        Dépendant du zoom |            false            | Adapte l’espacement des cellules et l’accrochage à la grille au niveau de zoom. |
+| Dépendant de la position |            false            | La grille suit les déplacements de la toile au lieu de rester fixe à l’écran.   |

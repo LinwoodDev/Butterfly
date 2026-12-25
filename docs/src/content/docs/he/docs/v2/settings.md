@@ -2,58 +2,58 @@
 title: הגדרות
 ---
 
-Open **Settings** with the gear button on the Home view or from the Butterfly menu in a document. Use the search field to find a setting by name. Many settings pages also have a reset action for returning that section to its defaults.
+פתחו את **הגדרות** באמצעות כפתור גלגל השיניים בתצוגת הבית או דרך תפריט Butterfly במסמך. השתמשו בשדה החיפוש כדי למצוא הגדרה לפי שם. דפי הגדרות רבים מציעים גם פעולת איפוס שמשחזרת את ברירות המחדל באותו מדור.
 
-## General and Personalization
+## כללי והתאמה אישית
 
-**General** shows the current version and links to release notes, support, source code, and project information. **Personalization** controls the app's theme, design, language, interface density, high contrast mode, and the native title bar where available.
+**כללי** מציג את הגרסה הנוכחית וקישורים להערות הגרסה, לתמיכה, לקוד המקור ולמידע על המיזם. **התאמה אישית** מאפשרת לשלוט בערכת הנושא, בעיצוב, בשפה, בצפיפות הממשק, במצב ניגודיות גבוהה ובשורת הכותרת של המערכת כשהיא זמינה.
 
-Use **Copy system information** to copy the Butterfly version, available device and operating system details, and reported RAM. **Report a bug** lets you review these details and choose whether to include them in the GitHub form. The **Relevant log output** field includes system details, the current error and stack trace when available, and up to three warnings or errors from the last five minutes. Long entries are shortened. Remove private details from the preview before opening GitHub. The link sends the included details to Linwood and GitHub.
+השתמשו ב**העתקת פרטי המערכת** כדי להעתיק את גרסת Butterfly, פרטי המכשיר ומערכת ההפעלה הזמינים ונפח ה־RAM המדווח. **דיווח על תקלה** מאפשר לבדוק את הפרטים האלה ולבחור אם לכלול אותם בטופס ב־GitHub. השדה **פלט יומן רלוונטי** כולל פרטי מערכת, את השגיאה הנוכחית ואת מחסנית הקריאות אם הן זמינות, ועד שלוש אזהרות או שגיאות מחמש הדקות האחרונות. רשומות ארוכות מקוצרות. הסירו פרטים אישיים מהתצוגה המקדימה לפני פתיחת GitHub. הקישור שולח את הפרטים שנכללו ל־Linwood ול־GitHub.
 
 ## התנהגויות
 
-Choose whether Butterfly saves automatically, saves after a delay, keeps a visible Save button, or requires manual saving. If you choose delayed autosave, set the delay here too. You can also choose what opens at startup and whether the app starts in full screen.
+בחרו אם Butterfly ישמור אוטומטית, ישמור לאחר השהיה, יציג את כפתור השמירה או ידרוש שמירה ידנית. אם בחרתם בשמירה אוטומטית מושהית, הגדירו כאן גם את משך ההשהיה. אפשר גם לבחור מה ייפתח בהפעלה ואם היישום יופעל במסך מלא.
 
-The **Document states** page under Behaviors controls which editor state Butterfly remembers between sessions. It can remember the current page, camera position, locks, selected tool, navigator, layers, and areas. These are view and editing preferences; they are separate from the document content itself.
+הדף **מצבי מסמך** תחת התנהגות קובע אילו פרטים במצב העורך Butterfly יזכור בין הפעלות. הוא יכול לזכור את העמוד הנוכחי, מיקום המצלמה, נעילות, הכלי הנבחר, חלונית הניווט, שכבות ואזורים. אלה העדפות תצוגה ועריכה שנשמרות בנפרד מתוכן המסמך עצמו.
 
-**Automatic thumbnail framing** chooses how **Update thumbnail on close** captures the last active page. **Whole page content** is the default and fits all visible content into the thumbnail. Choose **Last viewport** to capture the view you left on screen. Automatic updates start enabled for newly created documents; manually capturing a thumbnail disables them for that document.
+**מסגור אוטומטי של תמונה ממוזערת** קובע כיצד **עדכון התמונה הממוזערת בסגירה** לוכד את העמוד הפעיל האחרון. ברירת המחדל היא **כל תוכן העמוד**, שמתאימה את כל התוכן הגלוי לתמונה הממוזערת. בחרו **חלון התצוגה האחרון** כדי ללכוד את התצוגה שהשארתם על המסך. עדכונים אוטומטיים מופעלים במסמכים חדשים. לכידה ידנית של תמונה ממוזערת משביתה אותם באותו מסמך.
 
-**Collaboration options** sets the default toolbar, page, area, cursor, and live preview behavior for new [collaboration sessions](../collaboration/#collaboration-options).
+**אפשרויות העבודה המשותפת** קובעות את ברירות המחדל לסרגל הכלים, לעמוד, לאזור, לסמן ולתצוגה המקדימה בזמן אמת ב[מפגשי עבודה משותפת](../collaboration/#collaboration-options) חדשים.
 
-Other Behavior settings control canvas navigation, rendering, and how imported material is placed. For example, **Spread to pages** affects page based imports, while **Image scale** changes the size used for imported images.
+הגדרות התנהגות אחרות שולטות בניווט במשטח הציור, ברינדור ובאופן המיקום של תוכן מיובא. למשל, **פיזור לעמודים** משפיע על ייבוא המבוסס על עמודים, ו**קנה מידה לתמונות** משנה את הגודל של תמונות מיובאות.
 
-### Image cache size
+### גודל מטמון התמונות
 
-**Settings → Behaviors → Image cache size** limits how much memory Butterfly uses to cache images **per open document**. A larger cache can make scrolling through image-heavy notes smoother.
+**הגדרות ← התנהגות ← גודל מטמון התמונות** מגביל את כמות הזיכרון ש־Butterfly מקצה למטמון תמונות **לכל מסמך פתוח**. מטמון גדול יותר עשוי לאפשר גלילה חלקה יותר בהערות מרובות תמונות.
 
-By default, **Automatic** chooses a limit based on the RAM your device reports. This can be slightly less than the advertised capacity.
+כברירת מחדל, האפשרות **אוטומטי** קובעת מגבלה בהתאם לנפח זיכרון ה־RAM שעליו מדווח המכשיר. נפח זה עשוי להיות קטן מעט מהנפח המוצהר.
 
-| Typical device RAM | Reported RAM       | Automatic limit per document |
-| ------------------ | ------------------ | ---------------------------: |
-| 4 GB or less       | Below 5 GiB        |                      128 MiB |
-| 6 GB               | 5 to under 7 GiB   |                      192 MiB |
-| 8 GB               | 7 to under 10 GiB  |                      256 MiB |
-| 12 GB              | 10 to under 14 GiB |                      384 MiB |
-| 16 GB or more      | 14 GiB or more     |                      512 MiB |
+| זיכרון RAM אופייני למכשיר | זיכרון RAM מדווח      | מגבלה אוטומטית לכל מסמך |
+| ------------------------- | --------------------- | ----------------------: |
+| 4 GB או פחות              | פחות מ־5 GiB          |                 128 MiB |
+| 6 GB                      | מ־5 עד פחות מ־7 GiB   |                 192 MiB |
+| 8 GB                      | מ־7 עד פחות מ־10 GiB  |                 256 MiB |
+| 12 GB                     | מ־10 עד פחות מ־14 GiB |                 384 MiB |
+| 16 GB או יותר             | 14 GiB או יותר        |                 512 MiB |
 
-If Butterfly can't detect the device's RAM, it uses 128 MiB.
+אם Butterfly אינו מצליח לזהות את נפח זיכרון ה־RAM במכשיר, הוא משתמש ב־128 MiB.
 
-To set your own limit, drag the slider or enter an exact value in MiB. **Extended range** lets you drag to higher values without changing the current selection. Choose **Automatic** to restore the recommended limit, then select **Save**.
+כדי לקבוע מגבלה משלכם גררו את המחוון או הזינו ערך מדויק ביחידות MiB. **טווח מורחב** מאפשר לגרור לערכים גבוהים יותר בלי לשנות את הבחירה הנוכחית. בחרו **אוטומטי** כדי לשחזר את המגבלה המומלצת ואז בחרו **שמירה**.
 
-## Inputs and View {#inputs-and-view}
+## קלט ותצוגה {#inputs-and-view}
 
-**Inputs** has separate Mouse, Touch, Keyboard, and Stylus pages. Assign tool activators and document actions, adjust input sensitivity, and use the pointer test to inspect input events. See [Shortcuts](../shortcuts/) and [Stylus support](../stylus-support/) for detailed controls.
+ב**קלט** יש דפים נפרדים לעכבר, למגע, למקלדת ולעט דיגיטלי. שייכו מפעילי כלים ופעולות במסמך, התאימו את רגישות הקלט והשתמשו בבדיקת המצביע לבחינת אירועי קלט. לפירוט אמצעי השליטה ראו [קיצורי דרך](../shortcuts/) ו[תמיכה בעט דיגיטלי](../stylus-support/).
 
-**View** changes the layout of the editor: zoom controls, properties panel, toolbar position and size, navigation rail, and navigator previews. Its Home section controls file thumbnails and whether file extensions are shown. These settings affect the interface across documents; the [Utilities camera tab](../utilities/#camera) changes the view of the current document.
+**תצוגה** משנה את פריסת העורך, כולל פקדי הזום, חלונית המאפיינים, מיקום סרגל הכלים וגודלו, סרגל הניווט והתצוגות המקדימות בחלונית הניווט. במדור הבית שלה אפשר לקבוע איך יוצגו תמונות ממוזערות של קבצים ואם יוצגו סיומות קבצים. הגדרות אלה משפיעות על הממשק בכל המסמכים. [לשונית המצלמה בכלי העזר](../utilities/#camera) משנה את תצוגת המסמך הנוכחי.
 
-**Camera controls** can be **Temporary on mobile** (the default), **Hidden**, **Temporary**, or **Always**. Temporary controls appear when you zoom or rotate and fade out after five seconds of inactivity. They stay visible while you interact with the controls or edit a value. Temporary on mobile keeps the controls always visible on larger screens. Choose their position, layout, and rotation display separately in View.
+ל**פקדי המצלמה** יש ארבע אפשרויות תצוגה: **זמניים בנייד** (ברירת המחדל), **מוסתרים**, **זמניים** או **תמיד**. פקדים זמניים מופיעים בשינוי זום או בסיבוב ונעלמים בהדרגה לאחר חמש שניות ללא פעילות. הם נשארים גלויים כל עוד אתם משתמשים בהם או עורכים ערך. האפשרות ״זמניים בנייד״ משאירה את הפקדים גלויים תמיד במסכים גדולים יותר. בחרו בנפרד את המיקום, הפריסה ותצוגת הסיבוב שלהם בהגדרות התצוגה.
 
-## Data and Connections {#data-and-connections}
+## נתונים וחיבורים {#data-and-connections}
 
-**Data** contains backup and data directory options, template and pack management, file export, and settings import, export, or reset. Before changing the data directory, see [Storage](../storage/#data-directory) for where Butterfly keeps documents and reusable assets.
+**נתונים** כולל אפשרויות לגיבוי ולתיקיית הנתונים, ניהול תבניות וחבילות, ייצוא קבצים וייבוא, ייצוא או איפוס של הגדרות. לפני שינוי תיקיית הנתונים עיינו ב[אחסון](../storage/#data-directory) כדי לברר היכן Butterfly שומר מסמכים ומשאבים לשימוש חוזר.
 
-**Connections** manages external storage on supported native platforms. Add a connection, choose the default connection, or open one to manage it. See [Remote storage](../storage/#remote) for the WebDAV setup steps and offline sync behavior. Connections are unavailable in the web app.
+**חיבורים** מאפשר לנהל אחסון חיצוני ביישום המותקן בפלטפורמות נתמכות. הוסיפו חיבור, בחרו חיבור ברירת מחדל או פתחו חיבור כדי לנהל אותו. לשלבי ההגדרה של WebDAV ולאופן פעולת הסנכרון ללא רשת ראו [אחסון מרוחק](../storage/#remote). חיבורים אינם זמינים ביישום האינטרנט.
 
-## Experiments and Logs
+## ניסויים ויומנים
 
-**Experiments** contains optional features that may change, including [Collaboration](../collaboration/). **Logs** provides diagnostic information when you need to investigate a problem or report a bug.
+**ניסויים** כולל תכונות לבחירה שעשויות להשתנות, ובהן [עבודה משותפת](../collaboration/). **יומנים** מספק מידע לאבחון כשצריך לבדוק בעיה או לדווח על תקלה.

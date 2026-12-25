@@ -2,22 +2,22 @@
 title: Προσθήκη
 ---
 
-The **Add** button in the document toolbar opens a searchable catalog of tools and imports. Search by name, use the category sections, or filter by pack to find an item. You can mark tools as favorites so they appear together at the top of the catalog.
+Το κουμπί **Προσθήκη** στη γραμμή εργαλείων του εγγράφου ανοίγει έναν κατάλογο εργαλείων και επιλογών εισαγωγής με δυνατότητα αναζήτησης. Για να βρείτε ένα στοιχείο, αναζητήστε το με το όνομά του, περιηγηθείτε στις κατηγορίες ή φιλτράρετε κατά πακέτο. Μπορείτε να επισημάνετε εργαλεία ως αγαπημένα για να εμφανίζονται μαζί στην κορυφή του καταλόγου.
 
-## Add a tool
+## Προσθήκη εργαλείου
 
-Choose a tool to place it on the toolbar. Most tools become active immediately. Select the active tool again to open its properties. Drag tools on the toolbar to reorder them. See the [tool overview](../tools/) for how tools work and the individual tool guides for their settings.
+Επιλέξτε ένα εργαλείο για να το προσθέσετε στη γραμμή εργαλείων. Τα περισσότερα εργαλεία ενεργοποιούνται αμέσως. Επιλέξτε ξανά το ενεργό εργαλείο για να ανοίξετε τις ιδιότητές του. Σύρετε τα εργαλεία στη γραμμή εργαλείων για να αλλάξετε τη σειρά τους. Δείτε την [επισκόπηση εργαλείων](../tools/) για τον τρόπο λειτουργίας τους και τους επιμέρους οδηγούς για τις ρυθμίσεις τους.
 
-The catalog groups tools by what they do:
+Ο κατάλογος ομαδοποιεί τα εργαλεία ανά λειτουργία:
 
-- **Normal tools** draw or edit content on the canvas.
-- **Surface tools** create shapes, textures, [tables](../tools/table/), and other rectangular content.
-- **View tools** change how you interact with the canvas.
-- **Import tools** bring content into the document. See [Importing](../importing/).
-- **Action tools** run when selected, such as Undo or Redo. Use the play button on a catalog item to run it once without adding it to the toolbar.
+- Τα **κανονικά εργαλεία** σχεδιάζουν ή επεξεργάζονται περιεχόμενο στον καμβά.
+- Τα **εργαλεία επιφάνειας** δημιουργούν σχήματα, υφές, [πίνακες](../tools/table/) και άλλο ορθογώνιο περιεχόμενο.
+- Τα **εργαλεία προβολής** αλλάζουν τον τρόπο αλληλεπίδρασης με τον καμβά.
+- Τα **εργαλεία εισαγωγής** προσθέτουν περιεχόμενο στο έγγραφο. Δείτε την [Εισαγωγή](../importing/).
+- Τα **εργαλεία ενεργειών**, όπως η αναίρεση και η επανάληψη, εκτελούνται μόλις τα επιλέξετε. Χρησιμοποιήστε το κουμπί αναπαραγωγής ενός στοιχείου του καταλόγου για να το εκτελέσετε μία φορά χωρίς να το προσθέσετε στη γραμμή εργαλείων.
 
-Tools can also come from [packs](../pack/), so the available presets can differ between documents and installations.
+Τα εργαλεία μπορεί επίσης να προέρχονται από [πακέτα](../pack/), οπότε οι διαθέσιμες προρυθμίσεις ενδέχεται να διαφέρουν μεταξύ εγγράφων και εγκαταστάσεων.
 
-## Import content
+## Εισαγωγή περιεχομένου
 
-The Import section offers file, OneNote, and camera entries when available on your device. Select an entry to import once, or use its pin button to add a reusable import tool to the toolbar. Available file formats and what happens after import are covered in [Importing](../importing/).
+Η ενότητα «Εισαγωγή» προσφέρει επιλογές για αρχεία, OneNote και κάμερα, ανάλογα με τις δυνατότητες της συσκευής σας. Επιλέξτε μια καταχώριση για μία εισαγωγή ή καρφιτσώστε τη για να προσθέσετε ένα επαναχρησιμοποιήσιμο εργαλείο εισαγωγής στη γραμμή εργαλείων. Δείτε την [Εισαγωγή](../importing/) για τις διαθέσιμες μορφές αρχείων και το τι συμβαίνει μετά την εισαγωγή.

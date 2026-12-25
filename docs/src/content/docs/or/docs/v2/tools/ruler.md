@@ -1,23 +1,23 @@
 ---
-title: Ruler tool
+title: ରୁଲର୍
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 ଚାଲୁ ଓ ବନ୍ଦ କରିହେଉଥିବା ଉପକରଣ]
 
-This is a special tool.
-You can't select it and it gets toggled if you click on it.
+ଏହା ଏକ ବିଶେଷ ଉପକରଣ।
+ଏହାକୁ ବାଛି ହୁଏନାହିଁ। କ୍ଲିକ୍ କରି ଚାଲୁ ବା ବନ୍ଦ କରନ୍ତୁ।
 
 :::
 
-Click the Ruler tool to show a ruler over the canvas; click it again to hide it. When the pointer is over the ruler, drawing input snaps to the nearer ruler edge. This makes it easier to draw a straight line with another drawing tool.
+ରୁଲର୍ ଉପରେ କ୍ଲିକ୍ କଲେ କାନଭାସ୍‌ରେ ଦେଖାଯିବ। ଲୁଚାଇବାକୁ ପୁଣି କ୍ଲିକ୍ କରନ୍ତୁ। ସୂଚକ ରୁଲର୍ ଉପରେ ଥିଲେ ରେଖା ନିକଟତମ ଧାରକୁ ଲାଗିଯାଏ। ଫଳରେ ଅନ୍ୟ ଉପକରଣରେ ସିଧା ରେଖା ଆଙ୍କିବା ସହଜ ହୁଏ।
 
-Drag the ruler to move it. Rotate it with a touch gesture or with the secondary mouse button while dragging. The angle control in the ruler's properties lets you enter an exact rotation. Rotation snaps near quarter turns to help align the ruler horizontally or vertically.
+ରୁଲର୍‌କୁ ଘୁଞ୍ଚାଇବା ପାଇଁ ଟାଣନ୍ତୁ। ଆଙ୍ଗୁଠିରେ ଘୂରାନ୍ତୁ କିମ୍ବା ମାଉସ୍‌ର ଦ୍ୱିତୀୟ ବଟନ୍ ଧରି ଟାଣନ୍ତୁ। ରୁଲର୍ ଗୁଣଧର୍ମରେ ଘୂର୍ଣ୍ଣନର ଠିକ୍ କୋଣ ଦେଇପାରିବେ। ପ୍ରତି ୯୦ ଡିଗ୍ରୀ ପାଖରେ ରୁଲର୍ ସ୍ୱୟଂଚାଳିତ ଭାବେ ଭୂସମାନ୍ତର ବା ଭୂଲମ୍ବ ହୁଏ।
 
-## Configuration
+## ବିନ୍ୟାସ
 
-| Property  | Default    | ଵର୍ଣ୍ଣନା                                                                  |
-| --------- | ---------- | ------------------------------------------------------------------------- |
-| ଆକାର      | 100        | The ruler's height.                                       |
-| ପୃଷ୍ଠଭୂମି | ସଜିତ ନୁହେଁ | Fill color of the ruler; uses the theme when unset.       |
-| ସାମ୍ନା    | ସଜିତ ନୁହେଁ | Color of the ruler marks; chosen for contrast when unset. |
-| କୋଣ       | 0°         | Runtime angle control shown while the ruler is active.    |
+| ଗୁଣଧର୍ମ   | ପୂର୍ବନିର୍ଦ୍ଧାରିତ ମୂଲ୍ୟ | ଵର୍ଣ୍ଣନା                                                     |
+| --------- | ---------------------- | ------------------------------------------------------------ |
+| ଆକାର      | 100                    | ରୁଲର୍‌ର ଉଚ୍ଚତା।                                              |
+| ପୃଷ୍ଠଭୂମି | ସଜିତ ନୁହେଁ             | ରୁଲର୍‌ର ଭରଣ ରଙ୍ଗ। ନ ବାଛିଲେ ଥିମ୍‌ର ରଙ୍ଗ ବ୍ୟବହାର ହୁଏ।          |
+| ସାମ୍ନା    | ସଜିତ ନୁହେଁ             | ରୁଲର୍ ଚିହ୍ନର ରଙ୍ଗ। ନ ବାଛିଲେ ସ୍ପଷ୍ଟ ଦେଖାଯାଉଥିବା ରଙ୍ଗ ଚୟନ ହୁଏ। |
+| କୋଣ       | 0°                     | ରୁଲର୍ ସକ୍ରିୟ ଥିଲେ କୋଣ ନିୟନ୍ତ୍ରଣ ଦେଖାଯାଏ।                     |

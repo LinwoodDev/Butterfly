@@ -1,5 +1,5 @@
 ---
-title: Hand tool
+title: El
 ---
 
-With this tool you can move on the page.
+Bu araçla sayfada gezinebilirsiniz.

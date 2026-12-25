@@ -11,53 +11,53 @@ import {Wrench,
 	Trash,
 	ArrowLeft,
 	ArrowRight
-	
+
 } from "@phosphor-icons/react";
 import logo from '/public/img/logo.svg';
 
-To edit the background of a page, click on the <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly button and then select <Image className="inline-icon"/> Background. On a computer, you can also use the shortcut `Ctrl+B`.
+पेज की पृष्ठभूमि बदलने के लिए <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly बटन पर क्लिक करें और फिर <Image className="inline-icon"/> पृष्ठभूमि चुनें। कंप्यूटर पर आप `Ctrl+Shift+B` शॉर्टकट भी इस्तेमाल कर सकते हैं।
 
-Backgrounds can be composed of multiple background layers, which are drawn on top of each other.
+पृष्ठभूमि में एक के ऊपर एक कई लेयर हो सकती हैं।
 
-For a pattern limited to a rectangular part of the canvas, use the [Texture tool](../tools/texture/). For patterns inside pen or shape strokes and fills, see [Paints](../paints/).
+पैटर्न को कैनवस के किसी आयताकार हिस्से तक सीमित रखने के लिए [बनावट टूल](../tools/texture/) इस्तेमाल करें। पेन या आकृति के स्ट्रोक और भराव में पैटर्न के लिए [पेंट](../paints/) देखें।
 
-## Configuring Background Layers
+## पृष्ठभूमि की परतों की सेटिंग
 
-On the Background screen, the first set of tabs shows the layers of the background.
+पृष्ठभूमि स्क्रीन पर टैब के पहले समूह में पृष्ठभूमि की लेयर दिखती हैं।
 
-To add a new layer, use the <Plus className="inline-icon"/> button.
+नई लेयर जोड़ने के लिए <Plus className="inline-icon"/> बटन इस्तेमाल करें।
 
-To delete the selected layer, use the <Trash className="inline-icon"/> button.
+चुनी हुई लेयर हटाने के लिए <Trash className="inline-icon"/> बटन इस्तेमाल करें।
 
-To reorder the layers, use the <ArrowLeft className="inline-icon"/> and <ArrowRight className="inline-icon"/> buttons. Layers are drawn from left to right, so layers on the right will appear on top of layers on the left.
+लेयर का क्रम बदलने के लिए <ArrowLeft className="inline-icon"/> और <ArrowRight className="inline-icon"/> बटन इस्तेमाल करें। लेयर बाएँ से दाएँ क्रम में बनती हैं, इसलिए दाईं ओर की लेयर बाईं ओर की लेयर के ऊपर दिखेंगी।
 
-## Background Layer Types
+## पृष्ठभूमि की परतों के प्रकार
 
-There are two types of background layers: Patterns and Images/SVGs.
+पृष्ठभूमि की लेयर दो प्रकार की होती हैं: पैटर्न और इमेज/SVG।
 
-### Pattern Layers \{#pattern-layers\}
+### पैटर्न परतें \{#pattern-layers\}
 
-There are many different pattern templates available that you can choose from. After selecting a pattern template, you can configure the following:
+आप कई तरह के पैटर्न टेम्पलेट में से चुन सकते हैं। पैटर्न टेम्पलेट चुनने के बाद आप ये सेटिंग बदल सकते हैं:
 
 #### पृष्ठभूमि
 
-- Color - The color of the background of the pattern.
-- Alpha - The alpha/opacity of the background of the pattern.
+- रंग - पैटर्न की पृष्ठभूमि का रंग।
+- अल्फ़ा - पैटर्न की पृष्ठभूमि का अल्फ़ा यानी अपारदर्शिता।
 
-#### Horizontal / Vertical
+#### क्षैतिज / लंबवत
 
-These sections allow you to configure the appearance of grid lines.
+इन अनुभागों में आप ग्रिड की रेखाओं का रूप बदल सकते हैं।
 
-- Color - The color of the grid lines.
-- Alpha - The alpha/opacity of the grid lines.
-- Width - The distance between grid lines.
-- Count - The number of grid lines in a group. To prevent grouping, use `1`.
-- Space - The distance between each group of grid lines.
-- Stroke Width - The thickness/weight of the grid lines.
+- रंग - ग्रिड की रेखाओं का रंग।
+- अल्फ़ा - ग्रिड की रेखाओं का अल्फ़ा यानी अपारदर्शिता।
+- चौड़ाई - ग्रिड की दो रेखाओं के बीच की दूरी।
+- गिनती - एक समूह में ग्रिड की रेखाओं की संख्या। समूह बनाने से बचने के लिए `1` इस्तेमाल करें।
+- अंतराल - ग्रिड की रेखाओं के समूहों के बीच की दूरी।
+- स्ट्रोक की चौड़ाई - ग्रिड की रेखाओं की मोटाई।
 
-For example, to create sheet music staffs, you can use the following configuration:
+उदाहरण के लिए, संगीत के स्वर लिखने की पाँच रेखाएँ बनाने के लिए इन सेटिंग्स का उपयोग करें:
 `Width: 40`, `Count: 5`, `Space: 80`
 
-### Image & SVG Layers
+### छवि और SVG परतें
 
-These background layer types allow you to upload an image and use it as background for the page. Images will be tiled on the canvas, and you can configure the scale of the image to make the tiles larger or smaller. To place an image as a movable canvas element instead, see [Importing](../importing/).
+पृष्ठभूमि की इन लेयर में आप इमेज अपलोड करके उसे पेज की पृष्ठभूमि बना सकते हैं। कैनवस पर इमेज टाइल की तरह दोहराई जाती है। टाइल छोटी या बड़ी करने के लिए इमेज का स्केल बदलें। इमेज को कैनवस पर खिसकाए जा सकने वाले एलिमेंट की तरह रखने के लिए [आयात करना](../importing/) देखें।

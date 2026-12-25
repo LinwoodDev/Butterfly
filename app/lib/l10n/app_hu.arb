@@ -1,9 +1,9 @@
 {
-  "open": "Megnyit",
+  "open": "Megnyitás",
   "@open": {
     "description": "Open a file or dialog"
   },
-  "revealInFileExplorer": "Reveal in file explorer",
+  "revealInFileExplorer": "Megjelenítés a fájlkezelőben",
   "@revealInFileExplorer": {
     "description": "Reveal a file or folder in the operating system's file explorer"
   },
@@ -12,19 +12,19 @@
   "theme": "Kinézet",
   "darkTheme": "Sötét téma",
   "lightTheme": "Világos téma",
-  "systemTheme": "Rendszer téma",
+  "systemTheme": "Rendszertéma használata",
   "view": "Megtekintés",
-  "contentViewport": "Content Viewport",
+  "contentViewport": "Tartalom látható területe",
   "@contentViewport": {
     "description": "Limit how far the viewport can move beyond the content"
   },
-  "limitViewportToPositiveCoordinates": "Limit Viewport to positive coordinates",
+  "limitViewportToPositiveCoordinates": "Nézet korlátozása pozitív koordinátákra",
   "@limitViewportToPositiveCoordinates": {
     "description": "Prevent the viewport from moving into negative coordinates"
   },
-  "off": "Off",
-  "canvas": "Canvas",
-  "interface": "Interface",
+  "off": "Ki",
+  "canvas": "Vászon",
+  "interface": "Kezelőfelület",
   "@view": {
     "description": "View mode or menu"
   },
@@ -44,38 +44,38 @@
   "zoomIn": "Nagyítás",
   "zoomOut": "Kicsinyítés",
   "resetZoom": "Eredeti nagyítás visszaállítása",
-  "calibratedZoom": "Calibrated zoom",
-  "calibratedZoomDescription": "Use your display calibration so 100% zoom matches the document’s printed size.",
-  "calibrateDisplay": "Calibrate display",
-  "displayCalibrationDescription": "Measure the line between the two end marks with a ruler and enter its length in millimeters to calibrate this display. Calibrate again after changing the display or its scaling.",
-  "measuredLength": "Measured length",
-  "displayCalibrationInvalid": "Enter a positive length within the supported zoom range.",
-  "displayCalibrationQuestion": "How would you like to calibrate your display?",
-  "matchKnownLength": "Match a known length",
-  "measureReference": "Measure the line",
-  "enterDisplayData": "Enter display data",
-  "displayCalibrationAdjustDescription": "Set a known length, then adjust the line until the distance between its end marks matches your ruler or reference object. Use a shorter length if it does not fit on screen.",
-  "knownLength": "Known length",
-  "displayCalibrationDataDescription": "Enter your display’s physical pixel density. The current view’s device pixel ratio is detected automatically.",
-  "physicalPixelDensity": "Physical pixel density",
-  "devicePixelRatio": "Device pixel ratio",
-  "displayCalibrationSettingsDescription": "Match a known length, measure a reference or enter PPI. Saved for this display and scaling. Recalibrate after changing displays.",
+  "calibratedZoom": "Kalibrált nagyítás",
+  "calibratedZoomDescription": "A kijelző kalibrálásával a dokumentum 100%-os nagyításnál a nyomtatott méretében jelenik meg.",
+  "calibrateDisplay": "Kijelző kalibrálása",
+  "displayCalibrationDescription": "Mérje meg vonalzóval a két végjel közötti távolságot, és adja meg milliméterben. Ha kijelzőt vált, vagy módosítja a méretezést, ismételje meg a kalibrálást.",
+  "measuredLength": "Mért hossz",
+  "displayCalibrationInvalid": "Adjon meg pozitív hosszt a támogatott nagyítási tartományban.",
+  "displayCalibrationQuestion": "Hogyan szeretné kalibrálni a kijelzőt?",
+  "matchKnownLength": "Igazítás ismert hosszhoz",
+  "measureReference": "Vonal megmérése",
+  "enterDisplayData": "Kijelzőadatok megadása",
+  "displayCalibrationAdjustDescription": "Adjon meg egy ismert hosszt, majd igazítsa a végjelek távolságát a vonalzóhoz vagy a mintatárgyhoz. Ha nem fér el a képernyőn, válasszon rövidebb hosszt.",
+  "knownLength": "Ismert hossz",
+  "displayCalibrationDataDescription": "Adja meg a kijelző fizikai képpontsűrűségét. A jelenlegi nézet képpontarányát a rendszer automatikusan felismeri.",
+  "physicalPixelDensity": "Fizikai képpontsűrűség",
+  "devicePixelRatio": "Eszköz képpontaránya",
+  "displayCalibrationSettingsDescription": "Igazítson ismert hosszhoz, mérje meg a vonalat, vagy adja meg a PPI értékét. A beállítás erre a kijelzőre és méretezésre érvényes. Kijelzőváltáskor kalibráljon újra.",
   "strokeWidth": "Vastagság",
-  "strokeStyle": "Stroke style",
-  "dashLength": "Dash length",
-  "gapLength": "Gap length",
-  "includeEraser": "Radír?",
+  "strokeStyle": "Vonalstílus",
+  "dashLength": "Vonalhossz",
+  "gapLength": "Köz hossza",
+  "includeEraser": "Radír hozzáadása",
   "thinning": "Vékonyítás",
   "pen": "Toll",
   "@pen": {
     "description": "Pen tool"
   },
-  "invertedPen": "Inverted Stylus",
+  "invertedPen": "Megfordított érintőtoll",
   "eraser": "Radír",
   "@eraser": {
     "description": "Eraser tool"
   },
-  "stroke": "Stroke",
+  "stroke": "Tollvonás",
   "label": "Címke",
   "@label": {
     "description": "Label tool"
@@ -84,11 +84,11 @@
   "@delete": {
     "description": "Delete action"
   },
-  "areYouSure": "Biztos vagy benne?",
-  "reallyDelete": "Valóban törölni akarod ezt a tételt?",
+  "areYouSure": "Biztos benne?",
+  "reallyDelete": "Biztosan törölni szeretné ezt az elemet?",
   "no": "Nem",
   "yes": "Igen",
-  "undo": "Mégse",
+  "undo": "Visszavonás",
   "@undo": {
     "description": "Undo action"
   },
@@ -119,23 +119,23 @@
   "@count": {
     "description": "Count property"
   },
-  "space": "Szóköz",
+  "space": "Térköz",
   "@space": {
     "description": "Spacing property"
   },
   "background": "Háttér",
-  "applyBackground": "Apply background",
-  "applyAreas": "Apply areas",
-  "currentPage": "Current page",
-  "allPages": "All pages",
+  "applyBackground": "Háttér alkalmazása",
+  "applyAreas": "Területek alkalmazása",
+  "currentPage": "Jelenlegi oldal",
+  "allPages": "Összes oldal",
   "box": "Doboz",
   "@box": {
     "description": "Box shape"
   },
-  "locale": "A készüléken",
-  "systemLocale": "Helyi rendszer",
+  "locale": "Nyelv",
+  "systemLocale": "Rendszer nyelve",
   "information": "Információ",
-  "license": "Licensz",
+  "license": "Licenc",
   "imprint": "Impresszum",
   "privacypolicy": "Adatvédelmi nyilatkozat",
   "sourceCode": "Forráskód",
@@ -149,8 +149,8 @@
     "description": "Fill property"
   },
   "defaultPalette": "Alapértelmezett paletta",
-  "highlighter": "Kiemelés",
-  "combinePaths": "Combine paths",
+  "highlighter": "Szövegkiemelő",
+  "combinePaths": "Görbék egyesítése",
   "add": "Hozzáadás",
   "@add": {
     "description": "Add action"
@@ -174,17 +174,17 @@
   "@style": {
     "description": "Style property"
   },
-  "solid": "Szilárd",
-  "solidColor": "Solid color",
-  "gradient": "Gradient",
-  "gradientType": "Gradient type",
-  "linear": "Linear",
-  "radial": "Radial",
-  "tint": "Tint",
-  "blur": "Blur",
+  "solid": "Folytonos",
+  "solidColor": "Egyszínű",
+  "gradient": "Színátmenet",
+  "gradientType": "Színátmenet típusa",
+  "linear": "Lineáris",
+  "radial": "Sugárirányú",
+  "tint": "Színezés",
+  "blur": "Elmosás",
   "double": "Dupla",
   "dotted": "Pontozott",
-  "dottedDark": "Dotted dark",
+  "dottedDark": "Pontozott, sötét",
   "dashed": "Szaggatott",
   "wavy": "Hullámos",
   "fontWeight": "Betűvastagság",
@@ -205,7 +205,7 @@
     "description": "Share action"
   },
   "spacing": "Tagolás",
-  "padding": "Padding",
+  "padding": "Belső margó",
   "@padding": {
     "description": "Padding around an exported image"
   },
@@ -213,7 +213,7 @@
   "@image": {
     "description": "Image object or tool"
   },
-  "enterUrl": "Adja meg a webcíмет",
+  "enterUrl": "Adja meg az URL-címet",
   "scale": "Skálázás",
   "@scale": {
     "description": "Scale property"
@@ -223,7 +223,7 @@
     "description": "Help action"
   },
   "reallyReset": "Biztosan vissza szeretné állítani?",
-  "whatToDo": "Mit akar tenni?",
+  "whatToDo": "Mit szeretne tenni?",
   "ignore": "Figyelmen kívül hagyás",
   "@ignore": {
     "description": "Ignore action"
@@ -232,20 +232,20 @@
   "@backup": {
     "description": "Backup action"
   },
-  "backupConnection": "Backup connection",
-  "automaticBackups": "Automatic backups",
-  "automaticBackupsDescription": "Creates backups while Butterfly is running.",
-  "backupInterval": "Backup interval",
-  "backupNow": "Back up now",
-  "lastBackup": "Last backup",
-  "backupCreated": "Backup created",
-  "hour": "hour",
-  "hours": "hours",
-  "day": "day",
-  "days": "days",
-  "week": "week",
-  "weeks": "weeks",
-  "createdInNewerVersion": "A fájl {fileName} egy újabb verzióban készült ({fileVersion}). Mit akar csinálni a fájlal?",
+  "backupConnection": "Kapcsolat a biztonsági mentéshez",
+  "automaticBackups": "Automatikus biztonsági mentések",
+  "automaticBackupsDescription": "A Butterfly futása közben biztonsági mentéseket készít.",
+  "backupInterval": "Biztonsági mentések gyakorisága",
+  "backupNow": "Biztonsági mentés most",
+  "lastBackup": "Utolsó biztonsági mentés",
+  "backupCreated": "Elkészült a biztonsági mentés",
+  "hour": "óra",
+  "hours": "óra",
+  "day": "nap",
+  "days": "nap",
+  "week": "hét",
+  "weeks": "hét",
+  "createdInNewerVersion": "A(z) {fileName} fájl újabb verzióban készült ({fileVersion}). Mit szeretne tenni a fájllal?",
   "@createdInNewerVersion": {
     "placeholders": {
       "fileName": {
@@ -259,7 +259,7 @@
     }
   },
   "waypoints": "Útvonalpontok",
-  "origin": "Származás",
+  "origin": "Origó",
   "@origin": {
     "description": "Origin point"
   },
@@ -279,13 +279,13 @@
   },
   "behaviors": "Viselkedés",
   "dataDirectory": "Adatmappa",
-  "dataDirectoryMoveFailed": "Could not move the data directory. The current path is unchanged.",
-  "warning": "Warning",
-  "platformExperimentalWarning": "Warning: This setting is experimental and can have problems on this platform.",
-  "changeDataDirectoryWarningContent": "Are you sure you want to change the data folder? You should make a backup of your data before proceeding.",
+  "dataDirectoryMoveFailed": "Az adatmappa áthelyezése sikertelen. Az elérési út nem változott.",
+  "warning": "Figyelmeztetés",
+  "platformExperimentalWarning": "Figyelem! Ez a beállítás kísérleti jellegű, és ezen a platformon hibákat okozhat.",
+  "changeDataDirectoryWarningContent": "Biztosan módosítja az adatmappát? A folytatás előtt készítsen biztonsági mentést az adatairól.",
   "defaultPath": "Alapértelmezett útvonal",
-  "dateFormat": "Időformátum",
-  "updatedAt": "Frissítve:{dateTime}",
+  "dateFormat": "Dátumformátum",
+  "updatedAt": "Frissítve: {dateTime}",
   "@updatedAt": {
     "placeholders": {
       "dateTime": {
@@ -295,7 +295,7 @@
       }
     }
   },
-  "createdAt": "Létrehozva:{dateTime}",
+  "createdAt": "Létrehozva: {dateTime}",
   "@createdAt": {
     "placeholders": {
       "dateTime": {
@@ -306,7 +306,7 @@
     }
   },
   "rename": "Átnevezés",
-  "duplicate": "Másolat",
+  "duplicate": "Másolat készítése",
   "hand": "Kéz",
   "@hand": {
     "description": "Hand tool"
@@ -320,7 +320,7 @@
     "description": "Move action"
   },
   "copy": "Másolás",
-  "openContextMenu": "Open context menu",
+  "openContextMenu": "Helyi menü megnyitása",
   "@copy": {
     "description": "Copy action"
   },
@@ -328,12 +328,12 @@
   "@back": {
     "description": "Back action"
   },
-  "forward": "Forward",
+  "forward": "Előre",
   "@forward": {
     "description": "Forward action"
   },
-  "zoomDependent": "Függőleges nagyítás",
-  "shapeDetection": "Forma felismerés",
+  "zoomDependent": "Nagyításfüggő",
+  "shapeDetection": "Alakzatfelismerés",
   "delay": "Késleltetés",
   "@delay": {
     "description": "Delay property"
@@ -348,38 +348,38 @@
     "description": "Layers list"
   },
   "notSet": "Nincs beállítva",
-  "enterLayer": "Írd be az új réteg nevét",
-  "eraseShapes": "Erase shapes",
-  "eraseShapeModeNone": "Don't erase shapes",
-  "eraseShapeModeTouchEdges": "Erase when touching edges",
-  "eraseShapeModeTouchAnywhere": "Erase when touching anywhere",
-  "selectElementModeTouchEdges": "Select when touching edges",
-  "selectElementModeTouchAnywhere": "Select when touching anywhere",
+  "enterLayer": "Adja meg a réteg nevét",
+  "eraseShapes": "Alakzatok törlése",
+  "eraseShapeModeNone": "Alakzatok megtartása",
+  "eraseShapeModeTouchEdges": "Törlés a szélek érintésekor",
+  "eraseShapeModeTouchAnywhere": "Törlés bármely pont érintésekor",
+  "selectElementModeTouchEdges": "Kijelölés a szélek érintésekor",
+  "selectElementModeTouchAnywhere": "Kijelölés bármely pont érintésekor",
   "selectElements": "Elemek kiválasztása",
   "deleteElements": "Elemek törlése",
-  "eraseAllElements": "Erase all elements",
+  "eraseAllElements": "Minden elem törlése",
   "deleteElementsConfirm": "Valóban törölni kívánja a kiválasztott elemeket?",
-  "selectCustomCollection": "Egyedi kollekció kiválasztása",
+  "selectCustomCollection": "Egyéni gyűjtemény kiválasztása",
   "svg": "SVG",
   "@svg": {
     "description": "SVG format"
   },
   "sensitivity": "Érzékenység",
-  "selectionTolerance": "Selection tolerance",
-  "selectionToleranceDescription": "How close a pointer must be to an element or area to select it. Higher values make selection easier.",
-  "selectionHandleSensitivity": "Selection handle hit area",
-  "selectionHandleSensitivityDescription": "Size of the hit area around selection and area handles for all pointer types.",
-  "panGestureSensitivity": "Pan gesture sensitivity",
-  "panGestureSensitivityDescription": "Canvas movement from touch or trackpad gestures. Higher values move the canvas farther.",
-  "zoomGestureSensitivity": "Continuous zoom sensitivity",
-  "zoomGestureSensitivityDescription": "Zoom from pinching, trackpad gestures, and Ctrl+scroll. Higher values zoom farther.",
-  "rotationGestureSensitivity": "Rotation gesture sensitivity",
-  "rotationGestureSensitivityDescription": "Canvas rotation from gestures. Higher values rotate farther.",
-  "touchRotationDeadzone": "Touch rotation deadzone",
-  "touchRotationDeadzoneDescription": "How far to twist your fingers, in degrees, before the canvas starts rotating. Set to 0 for immediate rotation.",
-  "appFont": "App font",
-  "scrollPanSensitivity": "Scroll pan sensitivity",
-  "scrollPanSensitivityDescription": "Canvas movement from mouse wheel and trackpad scrolling. Higher values pan farther.",
+  "selectionTolerance": "Kijelölési tűrés",
+  "selectionToleranceDescription": "A mutató legnagyobb távolsága a kijelölendő elemtől vagy területtől. Nagyobb értékkel könnyebb kijelölni.",
+  "selectionHandleSensitivity": "Kijelölőfogantyúk érzékelési területe",
+  "selectionHandleSensitivityDescription": "A kijelölések és területek fogantyúi körüli érzékelési terület mérete minden mutatótípushoz.",
+  "panGestureSensitivity": "Pásztázási érzékenység",
+  "panGestureSensitivityDescription": "A vászon elmozdulása érintőképernyős vagy érintőpados gesztusokra. Nagyobb értéknél messzebbre mozdul.",
+  "zoomGestureSensitivity": "Folyamatos nagyítás érzékenysége",
+  "zoomGestureSensitivityDescription": "A kétujjas nagyítás, az érintőpad és a Ctrl+görgetés hatása. Nagyobb értéknél többet változik a nagyítás.",
+  "rotationGestureSensitivity": "Forgatás érzékenysége",
+  "rotationGestureSensitivityDescription": "A vászon elfordulása gesztus hatására. Nagyobb értéknél nagyobb szögben fordul el.",
+  "touchRotationDeadzone": "Érintéses forgatás küszöbszöge",
+  "touchRotationDeadzoneDescription": "Ennyi fokkal kell elfordítania az ujjait, mielőtt a vászon forogni kezd. A 0 azonnali forgatást jelent.",
+  "appFont": "Alkalmazás betűtípusa",
+  "scrollPanSensitivity": "Görgetéses pásztázás érzékenysége",
+  "scrollPanSensitivityDescription": "A vászon elmozdulása egérgörgővel vagy érintőpaddal görgetve. Nagyobb értéknél messzebbre mozdul.",
   "horizontal": "Vízszintes",
   "vertical": "Függőleges",
   "plain": "Sima",
@@ -387,32 +387,32 @@
     "description": "Background pattern"
   },
   "light": "Világos",
-  "ruled": "Szabályzott",
+  "ruled": "Vonalas",
   "@ruled": {
     "description": "Background pattern"
   },
-  "quad": "Négyzetrácsos",
+  "quad": "Négyzethálós",
   "@quad": {
     "description": "Background pattern"
   },
-  "music": "Zene",
+  "music": "Kottapapír",
   "@music": {
     "description": "Background pattern"
   },
   "dark": "Sötét",
-  "plainDark": "Plain dark",
-  "ruledDark": "Szabályzott sötét",
-  "quadDark": "Négyzetrácsos sötét",
-  "musicDark": "Zene sötét",
+  "plainDark": "Üres, sötét",
+  "ruledDark": "Vonalas, sötét",
+  "quadDark": "Négyzethálós, sötét",
+  "musicDark": "Kottapapír, sötét",
   "templates": "Sablonok",
   "untitled": "Névtelen",
   "createTemplate": "Sablon létrehozása",
-  "createTemplateContent": "Tényleg szeretne sablont létrehozni ebből a dokumentumból? Az eredeti dokumentum törölve lesz.",
-  "fileName": "File name",
-  "noteTitle": "Note title",
-  "fileNameHint": "Characters that cannot be used in file names are replaced with underscores.",
-  "defaultFileName": "Default file name",
-  "templateFileNameDescription": "Documents opened from the template picker are saved automatically with this name. Templates without a name use the default configured in Data settings. Combine your own text with {dateExample} and {timeExample}. Characters that are not allowed in file names will be rejected.",
+  "createTemplateContent": "Biztosan sablont szeretne létrehozni ebből a dokumentumból? Az eredeti dokumentum törlődik.",
+  "fileName": "Fájlnév",
+  "noteTitle": "Jegyzet címe",
+  "fileNameHint": "A fájlnévben nem használható karakterek helyére aláhúzásjel kerül.",
+  "defaultFileName": "Alapértelmezett fájlnév",
+  "templateFileNameDescription": "A sablonválasztóból megnyitott dokumentumok ezen a néven mentődnek. Ha a sablonnak nincs neve, az Adatok beállításainál megadott alapértelmezett név érvényes. Saját szöveget is használhat a {dateExample} és a {timeExample} mellett. A fájlnévben tiltott karakterek nem használhatók.",
   "@templateFileNameDescription": {
     "placeholders": {
       "dateExample": {
@@ -425,28 +425,28 @@
       }
     }
   },
-  "preview": "Preview",
+  "preview": "Előnézet",
   "replace": "Kicserélés",
   "@replace": {
     "description": "Replace action"
   },
-  "reallyReplace": "Tényleg ki akarja cserélni a sablont? ez a művelet visszavonhatatlan!",
+  "reallyReplace": "Biztosan lecseréli a sablont? Ez a művelet nem vonható vissza!",
   "defaultTemplate": "Alapértelmezett sablon",
   "insert": "Beillesztés",
   "@insert": {
     "description": "Insert action"
   },
   "document": "Dokumentum",
-  "documentStates": "Document states",
+  "documentStates": "Dokumentumállapotok",
   "camera": "Kamera",
   "@camera": {
     "description": "Camera tool"
   },
   "printout": "Nyomtatott dokumentum",
   "selectCamera": "Kamera kiválasztása",
-  "changeDocumentPath": "Dokumentum útvonal megváltoztatása",
+  "changeDocumentPath": "A dokumentum elérési útjának módosítása",
   "deleteWholeStroke": "Teljes vonás törlése",
-  "alpha": "Áttetszőség",
+  "alpha": "Alfa",
   "@alpha": {
     "description": "Alpha channel"
   },
@@ -456,7 +456,7 @@
   },
   "selectArea": "Terület kiválasztása",
   "aspectRatio": "Oldalarány",
-  "presets": "Előbeállítások",
+  "presets": "Beállításkészletek",
   "pagePortrait": "Álló oldal",
   "pageLandscape": "Fekvő oldal",
   "square": "Négyzet",
@@ -467,10 +467,10 @@
   "@areas": {
     "description": "Areas list"
   },
-  "enterArea": "Írd be a terület nevét",
+  "enterArea": "Belépés a területre",
   "exitArea": "Kilépés a területből",
   "currentArea": "Aktuális terület",
-  "design": "Tervezés",
+  "design": "Megjelenés",
   "@design": {
     "description": "Design mode"
   },
@@ -478,7 +478,7 @@
   "@text": {
     "description": "Text tool"
   },
-  "welcome": "Szia, Linwood Butterfly {codeName} vagyok",
+  "welcome": "Üdvözöljük a Linwood Butterfly {codeName} verziójában!",
   "@welcome": {
     "placeholders": {
       "codeName": {
@@ -544,8 +544,8 @@
   "@pdf": {
     "description": "PDF format"
   },
-  "importPdf": "Import PDF",
-  "pdfImportSelectionCount": "{total, plural, =1{{selected} of 1 page selected} other{{selected} of {total} pages selected}}",
+  "importPdf": "PDF importálása",
+  "pdfImportSelectionCount": "{total, plural, =1{1 oldalból {selected} kijelölve} other{{total} oldalból {selected} kijelölve}}",
   "@pdfImportSelectionCount": {
     "description": "Number of selected pages out of the total in the PDF import dialog",
     "placeholders": {
@@ -557,7 +557,7 @@
       }
     }
   },
-  "pdfImportCreateExportPreset": "Create export preset",
+  "pdfImportCreateExportPreset": "Exportálási beállításkészlet létrehozása",
   "selectPages": "Válasszon ki oldalakat",
   "recentFiles": "Legutóbbi fájlok",
   "start": "Indítás",
@@ -590,7 +590,16 @@
   "noElements": "Nincsenek elemek",
   "invertSelection": "Kijelölés megfordítása",
   "errorWhileImporting": "Hiba az importálás során",
-  "errorWhileImportingContent": "Hiba történt a fájl megnyitása közben",
+  "errorWhileImportingContent": "Hiba történt a fájl importálása közben",
+  "noteNotFound": "A(z) „{path}” jegyzet nem található.",
+  "@noteNotFound": {
+    "placeholders": {
+      "path": {
+        "type": "String",
+        "example": "Notes/Meeting.bfly"
+      }
+    }
+  },
   "showDetails": "Részletek megjelenítése",
   "hideDetails": "Részletek elrejtése",
   "error": "Hiba",
@@ -613,12 +622,12 @@
   "@url": {
     "description": "URL field"
   },
-  "webDavUrlDescription": "Copy the full WebDAV address from your storage provider. For Nextcloud, open Files settings and copy the WebDAV URL.\n\nExample: https://cloud.example.com/remote.php/dav/files/USERNAME/",
-  "connectionUsernameDescription": "Enter the login name for your WebDAV account. For a Nextcloud URL ending in /files/USERNAME/, use the value shown in place of USERNAME.",
-  "connectionPasswordDescription": "Use your WebDAV password or an app password from your provider. For Nextcloud, open Personal settings → Security, create an app password named Butterfly, and paste it here.",
-  "connectionSyncRootDescription": "Keep the entire documents directory available offline, including its subfolders. For example, enable this to access all your notes without an internet connection.",
-  "deleteConnection": "Delete connection",
-  "deleteConnectionDescription": "Remove the connection \"{name}\" from Butterfly? Files stored in this connection will not be deleted.",
+  "webDavUrlDescription": "Másolja ki a tárhelyszolgáltató teljes WebDAV-címét. A Nextcloudban a Fájlok beállításainál találja a WebDAV URL-címét.\n\nPélda: https://cloud.example.com/remote.php/dav/files/USERNAME/",
+  "connectionUsernameDescription": "Adja meg WebDAV-fiókja felhasználónevét. Ha a Nextcloud URL-címének vége /files/USERNAME/, a USERNAME helyén látható értéket használja.",
+  "connectionPasswordDescription": "Használja WebDAV-jelszavát vagy a szolgáltató alkalmazásjelszavát. A Nextcloudban a Személyes beállítások → Biztonság alatt hozzon létre egy Butterfly nevű alkalmazásjelszót, majd illessze be ide.",
+  "connectionSyncRootDescription": "A teljes dokumentummappa az almappákkal együtt elérhető marad internetkapcsolat nélkül, így minden jegyzetét megnyithatja.",
+  "deleteConnection": "Kapcsolat törlése",
+  "deleteConnectionDescription": "Eltávolítja a(z) „{name}” kapcsolatot a Butterflyból? A tárolt fájlok megmaradnak.",
   "@deleteConnectionDescription": {
     "placeholders": {
       "name": {
@@ -628,25 +637,28 @@
   },
   "connect": "Csatlakozás",
   "username": "Felhasználónév",
+  "encryptedArchive": "Titkosított ZIP-archívum",
+  "incorrectPassword": "Hibás jelszó. Próbálja újra.",
+  "incorrectArchivePassword": "Hibás ZIP-jelszó. Próbálja újra.",
   "password": "Jelszó",
-  "authenticationPassword": "Authentication password",
-  "documentEncryptionPassword": "Document encryption password",
-  "documentEncryptionPasswordDescription": "Choose a separate password to encrypt documents created in this connection. Use the same password on your other devices to open them. Leave empty to keep new documents unencrypted.\n\nExample: use a passphrase you can keep in your password manager.",
-  "documentEncryptionEnabled": "Document encryption enabled",
-  "reauthenticate": "Reauthenticate",
-  "addDocumentEncryptionPassword": "Add document encryption password",
-  "changeDocumentEncryptionPassword": "Change document encryption password",
+  "authenticationPassword": "Bejelentkezési jelszó",
+  "documentEncryptionPassword": "Dokumentumtitkosítási jelszó",
+  "documentEncryptionPasswordDescription": "Válasszon külön jelszót az itt létrehozott dokumentumok titkosításához. Más eszközökön is ezzel a jelszóval nyithatja meg őket. Ha üresen hagyja a mezőt, az új dokumentumok titkosítás nélkül készülnek.\n\nHasználhat például jelszókezelőben tárolt jelmondatot.",
+  "documentEncryptionEnabled": "Dokumentumtitkosítás bekapcsolva",
+  "reauthenticate": "Újbóli bejelentkezés",
+  "addDocumentEncryptionPassword": "Dokumentumtitkosítási jelszó hozzáadása",
+  "changeDocumentEncryptionPassword": "Dokumentumtitkosítási jelszó módosítása",
   "webNotSupported": "A web nem támogatott",
   "advanced": "Speciális",
-  "symmetric": "Symmetric",
-  "perSide": "Per side",
+  "symmetric": "Szimmetrikus",
+  "perSide": "Oldalanként",
   "directory": "Könyvtár",
-  "connectionNameDescription": "Choose a name to recognize this connection in Butterfly. It does not rename any folders on your device or server.\n\nExample: Nextcloud.",
-  "connectionDirectoryDescription": "Choose a base folder inside your WebDAV storage, for example Butterfly. Notes are stored in its Documents subfolder by default. Change the subfolder names under Advanced.",
-  "localConnectionDirectoryDescription": "Choose a base folder on this device with the folder button, or enter its full path, for example /path/to/folder or C:\\path\\to\\folder. Notes are stored in its Documents subfolder by default. Change the subfolder names under Advanced.",
-  "connectionPathDescription": "Choose where to store this type of content. For example, Documents uses a subfolder of the base folder, . uses the base folder itself, and an empty value disables this type. You can also enter a full path. For a local connection without a base folder, each enabled type needs a full path.",
-  "connectionPathRequired": "Choose an absolute base folder, or use absolute paths for the enabled directory types",
-  "connectionAlreadyExists": "A connection with this name already exists. Choose another name",
+  "connectionNameDescription": "Adjon a kapcsolatnak könnyen felismerhető nevet a Butterflyban. Az eszközön és a kiszolgálón lévő mappák neve nem változik.\n\nPéldául: Nextcloud.",
+  "connectionDirectoryDescription": "Válasszon alapmappát a WebDAV-tárhelyén, például Butterfly néven. A jegyzetek alapértelmezés szerint a Documents almappába kerülnek. Az almappák nevét a speciális beállításokban módosíthatja.",
+  "localConnectionDirectoryDescription": "A mappa gombbal válasszon alapmappát az eszközön, vagy írja be a teljes elérési útját, például /path/to/folder vagy C:\\path\\to\\folder. A jegyzetek alapértelmezés szerint a Documents almappába kerülnek. Az almappák nevét a speciális beállításokban módosíthatja.",
+  "connectionPathDescription": "Adja meg a tartalom tárolási helyét. A Documents az alapmappa ilyen nevű almappáját, a pont (.) magát az alapmappát jelöli. Az üres mező letiltja ezt a tartalomtípust. Teljes elérési út is megadható. Alapmappa nélküli helyi kapcsolatnál ez minden engedélyezett típushoz kötelező.",
+  "connectionPathRequired": "Adjon meg abszolút elérési utat az alapmappához vagy minden engedélyezett mappához.",
+  "connectionAlreadyExists": "Már létezik ilyen nevű kapcsolat. Válasszon másik nevet.",
   "documentsDirectory": "Dokumentumok könyvtára",
   "templatesDirectory": "Sablonok könyvtára",
   "errorWhileCreatingConnection": "Hiba a kapcsolat létrehozása során",
@@ -656,9 +668,9 @@
   "@icon": {
     "description": "Icon property"
   },
-  "connectionIconDescription": "Optional URL of an image to use as the connection icon",
-  "chooseConnectionIcon": "Choose image",
-  "invalidConnectionIcon": "Choose a valid image file",
+  "connectionIconDescription": "A kapcsolat ikonjaként használt kép URL-címe (nem kötelező)",
+  "chooseConnectionIcon": "Kép kiválasztása",
+  "invalidConnectionIcon": "Válasszon érvényes képfájlt.",
   "update": "Frissítés",
   "@update": {
     "description": "Update action"
@@ -668,47 +680,47 @@
   "@stable": {
     "description": "Release channel"
   },
-  "nightly": "Éjszakai",
+  "nightly": "Éjszakai kiadás",
   "@nightly": {
     "description": "Release channel"
   },
   "checkForUpdates": "Frissítések keresése",
-  "checkForUpdatesWarning": "A frissítések keresése csatlakozik a Butterfly weboldalhoz az információk lekéréséhez.",
+  "checkForUpdatesWarning": "A frissítések keresésekor az alkalmazás a Butterfly webhelyéről kéri le az adatokat.",
   "usingLatestStable": "A legújabb stabil verziót használja",
   "usingLatestNightly": "A legújabb éjszakai verziót használja",
-  "copySystemInfo": "Copy system information",
-  "reportBug": "Report a bug",
-  "bugReportPreview": "Review these details and remove private information from the logs. Included details will be sent in the URL to Linwood and GitHub.",
-  "withoutSystemInfo": "Open without details",
-  "includeSystemInfo": "Include details",
+  "copySystemInfo": "Rendszerinformációk másolása",
+  "reportBug": "Hiba jelentése",
+  "bugReportPreview": "Ellenőrizze az adatokat, és törölje a személyes információkat a naplóból. A csatolt adatok az URL részeként jutnak el a Linwoodhoz és a GitHubhoz.",
+  "withoutSystemInfo": "Megnyitás adatok nélkül",
+  "includeSystemInfo": "Adatok csatolása",
   "currentVersion": "Jelenlegi verzió",
   "updateNow": "Frissítés most",
-  "shape": "Forma",
+  "shape": "Alakzat",
   "@shape": {
     "description": "Shape tool"
   },
-  "table": "Table",
+  "table": "Táblázat",
   "@table": {
     "description": "Table tool and element"
   },
-  "rows": "Rows",
-  "columns": "Columns",
-  "row": "Row",
-  "column": "Column",
-  "insertRowBefore": "Insert row before",
-  "insertRowAfter": "Insert row after",
-  "insertColumnBefore": "Insert column before",
-  "insertColumnAfter": "Insert column after",
-  "deleteRow": "Delete row",
-  "deleteColumn": "Delete column",
-  "cellColor": "Cell color",
-  "cellBorders": "Cell borders",
-  "cellBorder": "Cell border",
-  "horizontalBorder": "Horizontal border",
-  "verticalBorder": "Vertical border",
-  "rowHeight": "Row height",
-  "columnWidth": "Column width",
-  "border": "Border",
+  "rows": "Sorok",
+  "columns": "Oszlopok",
+  "row": "Sor",
+  "column": "Oszlop",
+  "insertRowBefore": "Sor beszúrása fölé",
+  "insertRowAfter": "Sor beszúrása alá",
+  "insertColumnBefore": "Oszlop beszúrása balra",
+  "insertColumnAfter": "Oszlop beszúrása jobbra",
+  "deleteRow": "Sor törlése",
+  "deleteColumn": "Oszlop törlése",
+  "cellColor": "Cella színe",
+  "cellBorders": "Cellaszegélyek",
+  "cellBorder": "Cellaszegély",
+  "horizontalBorder": "Vízszintes szegély",
+  "verticalBorder": "Függőleges szegély",
+  "rowHeight": "Sormagasság",
+  "columnWidth": "Oszlopszélesség",
+  "border": "Szegély",
   "circle": "Kör",
   "@circle": {
     "description": "Shape type"
@@ -730,7 +742,7 @@
   "topRight": "Jobb felső",
   "bottomLeft": "Bal alsó",
   "bottomRight": "Jobb alsó",
-  "zoomPosition": "Camera controls position",
+  "zoomPosition": "Kameravezérlők helye",
   "@zoomPosition": {
     "description": "Choose where the zoom controls appear"
   },
@@ -741,7 +753,7 @@
   },
   "clearCaches": "Gyorsítótárak törlése",
   "createCache": "Gyorsítótár létrehozása",
-  "thirdPartyLicenses": "Harmadik fél licenszei",
+  "thirdPartyLicenses": "Harmadik felek licencei",
   "syncing": "Szinkronizálás...",
   "synced": "Szinkronizálva",
   "notSynced": "Nincs szinkronizálva",
@@ -750,10 +762,10 @@
     "description": "Conflict status"
   },
   "keepLocal": "Helyi megtartása",
-  "keepConnection": "Kapcsolat megtartása",
+  "keepConnection": "Szerververzió megtartása",
   "keepBoth": "Mindkettő megtartása",
   "forAll": "Mindegyikre",
-  "fileConflict": "{file} és {connection} között konfliktus van",
+  "fileConflict": "Ütközés a(z) {file} fájlnál a(z) {connection} kapcsolaton",
   "@fileConflict": {
     "placeholders": {
       "file": {
@@ -770,54 +782,54 @@
   "@offline": {
     "description": "Offline status"
   },
-  "localLatest": "Legfrissebb helyi verzió",
-  "connectionLatest": "Legfrissebb kapcsolati verzió",
+  "localLatest": "A helyi verzió újabb",
+  "connectionLatest": "A szerververzió újabb",
   "path": "Útvonal",
   "@path": {
     "description": "Path property"
   },
   "folderSynced": "Könyvtár szinkronizálva",
-  "syncRootDirectory": "Szinkron gyökérkönyvtár",
-  "stylus": "Stylus",
-  "penOnlyInput": "Stylus only input",
+  "syncRootDirectory": "Gyökérmappa szinkronizálása",
+  "stylus": "Érintőtoll",
+  "penOnlyInput": "Csak érintőtoll",
   "@penOnlyInput": {
     "description": "Setting to enable stylus only input mode"
   },
-  "penOnlyInputAutoDescription": "Automatically enables stylus-only mode when a stylus is detected. This setting only lasts for the current session.",
-  "penOnlyInputOnDescription": "Always reject touch and mouse input, only accept stylus input.",
-  "penOnlyInputOffDescription": "Accept all input types including touch, mouse, and stylus.",
-  "automatic": "Automatic",
-  "alwaysOn": "Always on",
-  "alwaysOff": "Always off",
-  "showPenOnlyToggle": "Show stylus only toggle",
+  "penOnlyInputAutoDescription": "Érintőtoll észlelésekor a munkamenet végéig automatikusan bekapcsol a csak érintőtollat engedélyező mód.",
+  "penOnlyInputOnDescription": "Csak az érintőtollat fogadja el, az érintést és az egeret figyelmen kívül hagyja.",
+  "penOnlyInputOffDescription": "Minden bevitelt elfogad, így az érintést, az egeret és az érintőtollat is.",
+  "automatic": "Automatikus",
+  "alwaysOn": "Mindig be",
+  "alwaysOff": "Mindig ki",
+  "showPenOnlyToggle": "A „Csak érintőtoll” kapcsoló megjelenítése",
   "@showPenOnlyToggle": {
     "description": "Setting to show stylus only toggle button when stylus is detected"
   },
   "inputGestures": "Beviteli gesztusok",
-  "inputGesturesDescription": "Lets you move and zoom the canvas with touch gestures, even while a drawing tool is selected.",
+  "inputGesturesDescription": "A vászon érintéssel mozgatható és nagyítható akkor is, ha rajzeszköz van kijelölve.",
   "nativeTitleBar": "Natív címsor",
-  "mode": "Mode",
+  "mode": "Mód",
   "syncMode": "Szinkronizációs mód",
   "connection": "Kapcsolat",
   "always": "Mindig",
   "@always": {
     "description": "Frequency"
   },
-  "noMobile": "Mobilhálózat letiltva",
-  "syncModeAlwaysDescription": "Syncs remote files automatically whenever they change.",
-  "syncModeNoMobileDescription": "Syncs automatically except on mobile devices, which can reduce mobile data usage.",
+  "noMobile": "Mobiladat nélkül",
+  "syncModeAlwaysDescription": "A távoli fájlok módosításakor automatikusan szinkronizál.",
+  "syncModeNoMobileDescription": "Automatikusan szinkronizál, kivéve mobiladat-kapcsolat használatakor.",
   "manual": "Kézi",
   "@manual": {
     "description": "Manual mode"
   },
-  "syncModeManualDescription": "Only syncs when you start it yourself.",
+  "syncModeManualDescription": "Csak kézi indításkor szinkronizál.",
   "search": "Keresés",
-  "searchDocument": "Search this document",
-  "searchDocumentHelp": "Find pages, text, areas, waypoints, and tools.",
-  "searchNoResults": "No results found",
-  "searchNoResultsHelp": "Try a different word or phrase.",
-  "searchFailed": "Search couldn't be completed",
-  "searchFailedHelp": "Try searching again.",
+  "searchDocument": "Keresés a dokumentumban",
+  "searchDocumentHelp": "Oldalak, szövegek, területek, útvonalpontok és eszközök keresése.",
+  "searchNoResults": "Nincs találat",
+  "searchNoResultsHelp": "Próbáljon másik keresőkifejezést.",
+  "searchFailed": "A keresés sikertelen",
+  "searchFailedHelp": "Próbáljon újra keresni.",
   "@search": {
     "description": "Search action"
   },
@@ -837,7 +849,7 @@
   "@element": {
     "description": "Element object"
   },
-  "painter": "Festő",
+  "painter": "Rajzeszköz",
   "@painter": {
     "description": "Painter object"
   },
@@ -845,13 +857,13 @@
   "@position": {
     "description": "Position property"
   },
-  "note": "Megjegyzés",
+  "note": "Jegyzet",
   "@note": {
     "description": "Note object"
   },
   "packs": "Csomagok",
-  "textures": "Textures",
-  "fonts": "Fonts",
+  "textures": "Textúrák",
+  "fonts": "Betűtípusok",
   "@packs": {
     "description": "Asset pack"
   },
@@ -891,8 +903,8 @@
     "description": "Input device"
   },
   "shortcuts": "Billentyűparancsok",
-  "repeatedTapShortcuts": "Double and triple taps",
-  "repeatedTapShortcutsDescription": "Assigning any shortcut in this section can delay normal taps and the start of drawing for its matching input while Butterfly checks for more taps. Moving far enough resumes normal input without waiting for the tap timeout. Set both double- and triple-tap shortcuts for that input to None to remove this delay.",
+  "repeatedTapShortcuts": "Dupla és tripla koppintás",
+  "repeatedTapShortcutsDescription": "Ha itt gyorsparancsot rendel egy bevitelhez, a Butterfly további koppintásokra vár, így az egyszeri koppintás és a rajzolás kezdete késhet. Elég nagy elmozduláskor a várakozás azonnal véget ér. A késés megszüntetéséhez állítsa az adott bevitel dupla és tripla koppintását is „Nincs” értékre.",
   "middle": "Középső",
   "@middle": {
     "description": "Mouse button"
@@ -971,7 +983,7 @@
   "components": "Komponensek",
   "waypoint": "Útvonalpont",
   "actions": "Műveletek",
-  "painters": "Festők",
+  "painters": "Rajzeszközök",
   "breakingChangesTitle": "Visszafelé nem kompatibilis változások",
   "breakingChangesMessage": "Ebben a verzióban vannak visszafelé nem kompatibilis változások. Kérjük, olvassa el a változáslistát a frissítés előtt. A jelenlegi fájlverzió: {version}, az új verzió: {newVersion}.",
   "@breakingChangesMessage": {
@@ -993,16 +1005,16 @@
   "paragraph": "Bekezdés",
   "fontFamily": "Betűcsalád",
   "smoothing": "Simítás",
-  "streamline": "Letisztítás",
+  "streamline": "Vonalstabilizálás",
   "presentation": "Prezentáció",
-  "simple": "Simple",
-  "createPresentation": "Create presentation",
-  "addSlide": "Add new slide",
-  "updateSlide": "Update slide",
-  "deleteSlide": "Delete slide",
-  "transitionDuration": "Transition duration",
-  "transitionDurationDescription": "How long the camera takes to move to the next slide. On the last slide, this is used when you add a new one.",
-  "transitionDurationValue": "{seconds}s transition",
+  "simple": "Egyszerű",
+  "createPresentation": "Prezentáció létrehozása",
+  "addSlide": "Új dia hozzáadása",
+  "updateSlide": "Dia frissítése",
+  "deleteSlide": "Dia törlése",
+  "transitionDuration": "Áttűnés időtartama",
+  "transitionDurationDescription": "A következő diára váltás időtartama. Az utolsó dián ez az újonnan hozzáadott diára váltásra vonatkozik.",
+  "transitionDurationValue": "Áttűnés {seconds} mp alatt",
   "@transitionDurationValue": {
     "placeholders": {
       "seconds": {
@@ -1010,13 +1022,13 @@
       }
     }
   },
-  "configureKeyframe": "Configure keyframe",
-  "addKeyframe": "Add keyframe here",
-  "updateKeyframe": "Update from current camera",
-  "deleteKeyframe": "Delete keyframe",
-  "markAsSlide": "Mark as slide",
-  "removeSlideMarker": "Remove slide marker",
-  "frameValue": "Frame {frame}",
+  "configureKeyframe": "Kulcsképkocka beállítása",
+  "addKeyframe": "Kulcsképkocka hozzáadása ide",
+  "updateKeyframe": "Frissítés a jelenlegi kameranézet alapján",
+  "deleteKeyframe": "Kulcsképkocka törlése",
+  "markAsSlide": "Megjelölés diaként",
+  "removeSlideMarker": "Diajelölés eltávolítása",
+  "frameValue": "{frame}. képkocka",
   "@frameValue": {
     "placeholders": {
       "frame": {
@@ -1024,7 +1036,7 @@
       }
     }
   },
-  "keyframeAtFrame": "Keyframe · Frame {frame}",
+  "keyframeAtFrame": "Kulcsképkocka · {frame}. képkocka",
   "@keyframeAtFrame": {
     "placeholders": {
       "frame": {
@@ -1032,7 +1044,7 @@
       }
     }
   },
-  "slideAtFrame": "Slide {slide} · Frame {frame}",
+  "slideAtFrame": "{slide}. dia · {frame}. képkocka",
   "@slideAtFrame": {
     "placeholders": {
       "slide": {
@@ -1043,7 +1055,7 @@
       }
     }
   },
-  "slideOf": "Slide {current} of {total}",
+  "slideOf": "{current}. dia, összesen {total}",
   "@slideOf": {
     "placeholders": {
       "current": {
@@ -1056,9 +1068,9 @@
   },
   "selectAsset": "Erőforrás kiválasztása",
   "clearStyle": "Stílus törlése",
-  "unknownImportType": "Ismeretlen import típus",
+  "unknownImportType": "Ismeretlen importálási típus",
   "sureImportTemplate": "Biztosan importálni szeretné a sablont?",
-  "frame": "Keret",
+  "frame": "Képkocka",
   "@frame": {
     "description": "Frame object"
   },
@@ -1084,7 +1096,7 @@
   "exitPresentationDescription": "Nyomja meg az Esc billentyűt vagy lapozzon lefelé a prezentációból való kilépéshez",
   "pausePresentation": "Prezentáció szüneteltetése",
   "pausePresentationDescription": "Érintse meg a képernyőt vagy nyomja meg a szóköz billentyűt a prezentáció szüneteltetéséhez vagy folytatásához",
-  "keyframe": "Kulcskocka",
+  "keyframe": "Kulcsképkocka",
   "endOfPresentation": "Elérte a prezentáció végét",
   "startOfPresentation": "Elérte a prezentáció elejét",
   "palettes": "Paletták",
@@ -1127,8 +1139,9 @@
     "description": "Files list"
   },
   "sortBy": "Rendezés",
+  "sortByName": "Rendezés név szerint",
   "location": "Hely",
-  "whatsNew": "Mi újdonság?",
+  "whatsNew": "Újdonságok",
   "unstar": "Csillag eltávolítása",
   "star": "Csillag hozzáadása",
   "goUp": "Fel",
@@ -1151,11 +1164,11 @@
   "onlyOnUpdates": "Csak frissítéseknél",
   "visibility": "Láthatóság",
   "captureThumbnail": "Bélyegkép készítése",
-  "autoThumbnail": "Update thumbnail on close",
-  "autoThumbnailDescription": "Capture the last active page when you close this document. Manually capturing a thumbnail turns this off.",
-  "automaticThumbnailFraming": "Automatic thumbnail framing",
-  "wholePageContent": "Whole page content",
-  "lastViewport": "Last viewport",
+  "autoThumbnail": "Bélyegkép frissítése bezáráskor",
+  "autoThumbnailDescription": "Bezáráskor az utoljára megnyitott oldalról készül bélyegkép. A kézi rögzítés kikapcsolja ezt a funkciót.",
+  "automaticThumbnailFraming": "Automatikus bélyegképkivágás",
+  "wholePageContent": "A teljes oldal tartalma",
+  "lastViewport": "Legutóbbi nézet",
   "capturedThumbnail": "Bélyegkép sikeresen rögzítve",
   "chooseLabelMode": "Címkemód választása",
   "foreground": "Előtér",
@@ -1178,10 +1191,10 @@
   "bringForward": "Előrébb hozás",
   "sendBackward": "Hátrébb hozás",
   "rotation": "Elforgatás",
-  "rotationStep": "Rotation step",
-  "zoomStep": "Zoom step",
-  "zoomStepDescription": "Amount used by the zoom in and zoom out keyboard shortcuts. Continuous zoom gestures use their own sensitivity setting.",
-  "direction": "Direction",
+  "rotationStep": "Forgatás lépésköze",
+  "zoomStep": "Nagyítás lépésköze",
+  "zoomStepDescription": "A nagyítás és kicsinyítés billentyűparancsainak lépésköze. A folyamatos nagyítás érzékenysége külön állítható.",
+  "direction": "Irány",
   "onlyAvailableLargerScreen": "Csak nagyobb képernyőkön érhető el",
   "toolbarPosition": "Eszköztár pozíció",
   "@toolbarPosition": {
@@ -1191,8 +1204,8 @@
   "@rotate": {
     "description": "Rotate action"
   },
-  "rotateLeft": "Rotate left",
-  "rotateRight": "Rotate right",
+  "rotateLeft": "Forgatás balra",
+  "rotateRight": "Forgatás jobbra",
   "spacer": "Helykitöltő",
   "@spacer": {
     "description": "Spacer element"
@@ -1216,10 +1229,10 @@
   "ascending": "Növekvő",
   "descending": "Csökkenő",
   "imageScale": "Kép méretezése",
-  "pdfScale": "PDF scale",
-  "svgScale": "SVG scale",
-  "noImageSelected": "No image selected",
-  "noSvgSelected": "No SVG selected",
+  "pdfScale": "PDF méretaránya",
+  "svgScale": "SVG méretaránya",
+  "noImageSelected": "Nincs kiválasztott kép",
+  "noSvgSelected": "Nincs kiválasztott SVG",
   "select": "Kiválasztás",
   "@select": {
     "description": "Select action"
@@ -1232,7 +1245,7 @@
   "@texture": {
     "description": "Texture property"
   },
-  "platformTheme": "Platform téma",
+  "platformTheme": "Platformtémák",
   "@platformTheme": {
     "description": "Choose whether the app follows the system, desktop, or mobile layout"
   },
@@ -1263,20 +1276,20 @@
   "@collaboration": {
     "description": "Allow multiple people to edit the same note together"
   },
-  "collaborationOptions": "Collaboration options",
-  "collaborationOptionsDescription": "Choose the default options for new collaboration sessions.",
-  "saveForCurrentSession": "Save for this session",
-  "saveAsDefault": "Save as default",
-  "syncToolbar": "Sync toolbar",
-  "syncToolbarDescription": "Keep the toolbar in sync with other collaborators.",
-  "syncCurrentPage": "Sync current page",
-  "syncCurrentPageDescription": "Switch pages together so everyone stays on the same page.",
-  "syncCurrentArea": "Sync current area",
-  "syncCurrentAreaDescription": "Switch areas together so everyone stays in the same area. Requires syncing the current page.",
-  "showCursor": "Show collaborator cursors",
-  "showCursorDescription": "See where other collaborators are pointing on the canvas.",
-  "showTemporary": "Show live previews",
-  "showTemporaryDescription": "See other collaborators' strokes and edits as they work, before they finish. Can impact performance on slower devices or connections.",
+  "collaborationOptions": "Együttműködési beállítások",
+  "collaborationOptionsDescription": "Adja meg az új együttműködési munkamenetek alapbeállításait.",
+  "saveForCurrentSession": "Mentés erre a munkamenetre",
+  "saveAsDefault": "Mentés alapértelmezettként",
+  "syncToolbar": "Eszköztár szinkronizálása",
+  "syncToolbarDescription": "Az eszköztár szinkronizálása a többi résztvevőével.",
+  "syncCurrentPage": "Jelenlegi oldal szinkronizálása",
+  "syncCurrentPageDescription": "Lapozáskor mindenki ugyanarra az oldalra vált.",
+  "syncCurrentArea": "Jelenlegi terület szinkronizálása",
+  "syncCurrentAreaDescription": "Területváltáskor mindenki ugyanarra a területre lép. Ehhez a jelenlegi oldalt is szinkronizálni kell.",
+  "showCursor": "Résztvevők kurzorainak megjelenítése",
+  "showCursorDescription": "Láthatja, hová mutatnak mások a vásznon.",
+  "showTemporary": "Élő előnézet megjelenítése",
+  "showTemporaryDescription": "Mások tollvonásai és módosításai már munka közben láthatók. Lassú eszközön vagy hálózaton ez ronthatja a teljesítményt.",
   "webRtc": "WebRTC",
   "webSocket": "WebSocket",
   "iceServer": "ICE szerver",
@@ -1379,19 +1392,19 @@
     }
   },
   "continueAnyway": "Mindenképpen folytat",
-  "zoomControl": "Camera controls",
+  "zoomControl": "Kameravezérlők",
   "@zoomControl": {
     "description": "Show zoom controls in the canvas view"
   },
-  "showThumbnails": "Show thumbnails",
+  "showThumbnails": "Bélyegképek megjelenítése",
   "@showThumbnails": {
     "description": "Show thumbnails for notes in the file list"
   },
-  "showNavigatorPreviews": "Show navigator previews",
+  "showNavigatorPreviews": "Előnézetek a navigátorban",
   "@showNavigatorPreviews": {
     "description": "Show cached preview thumbnails in the areas and pages navigators"
   },
-  "showNavigatorPreviewsDescription": "Show cached preview thumbnails in the areas and pages navigators",
+  "showNavigatorPreviewsDescription": "A gyorsítótárazott bélyegképek megjelenítése a területek és oldalak navigátorában.",
   "highContrast": "Magas kontraszt",
   "@highContrast": {
     "description": "Use stronger contrast in the app theme"
@@ -1425,11 +1438,11 @@
   "@smoothNavigation": {
     "description": "Reduce the amount of rendering work while navigating"
   },
-  "edgePanAreaSwitching": "Edge pan area switching",
+  "edgePanAreaSwitching": "Területváltás a szélek közelében",
   "@edgePanAreaSwitching": {
     "description": "Switch areas when you pan near the edge of the canvas"
   },
-  "useAndroidSaf": "Use Android SAF",
+  "useAndroidSaf": "Android SAF használata",
   "exact": "Pontos",
   "@exact": {
     "description": "Exact match"
@@ -1480,8 +1493,8 @@
   "homeScreen": "Kezdőképernyő",
   "lastNote": "Utolsó jegyzet",
   "newNote": "Új jegyzet",
-  "moveToLayer": "Move to layer",
-  "createLayer": "Create layer",
+  "moveToLayer": "Áthelyezés rétegre",
+  "createLayer": "Réteg létrehozása",
   "merge": "Egyesítés",
   "@merge": {
     "description": "Merge action"
@@ -1507,19 +1520,19 @@
       }
     }
   },
-  "colorToolbar": "Színes eszköztár",
+  "colorToolbar": "Színeszköztár",
   "yesButShowButtons": "Igen, de gombok megjelenítése",
   "optionsPanelPosition": "Opciópanel pozíciója",
   "hideDuration": "Elrejtés időtartama",
   "animation": "Animáció",
   "performance": "Teljesítmény",
-  "performanceDescription": "Sebességre és memóriahasználatra optimalizált. A képbe csak a látható rész kerül beégetésre.",
+  "performanceDescription": "Sebességre és memóriahasználatra optimalizált. Csak a jegyzet látható részét rajzolja ki előre.",
   "normalDescription": "Minőség és teljesítmény kiegyensúlyozása: a kép a látható terület másfélszeresét tartalmazza, gördítés során simább átmenetet biztosítva.",
   "high": "Magas",
-  "highDescription": "Maximizes quality at the cost of performance. Bakes an image covering 2 times the visible area, ensuring seamless rendering even during rapid scrolling or zooming.",
-  "extendedSliderRange": "Extended range",
-  "imageCacheSize": "Image cache size",
-  "imageCacheSizeDescription": "Limits the memory used to cache images per document. A larger cache can make scrolling smoother. Automatic uses the device’s RAM to choose a limit.",
+  "highDescription": "A legjobb képminőséget nyújtja a teljesítmény rovására. A látható terület kétszeresét előre kirajzolja, így gyors görgetéskor és nagyításkor is folyamatos a megjelenítés.",
+  "extendedSliderRange": "Kibővített tartomány",
+  "imageCacheSize": "Képgyorsítótár mérete",
+  "imageCacheSizeDescription": "Korlátozza a képek gyorsítótárazásához használt memóriát dokumentumonként. A nagyobb gyorsítótár simább görgetést eredményezhet. Automatikus módban a korlát az eszköz RAM-jától függ.",
   "renderResolution": "Renderelési felbontás",
   "translate": "Fordítás",
   "@translate": {
@@ -1544,14 +1557,14 @@
   "@offset": {
     "description": "Offset property"
   },
-  "end": "End",
-  "radius": "Radius",
-  "focalPoint": "Focal point",
-  "useOffCenterStartPoint": "Use an off-center start point",
-  "focal": "Focal",
-  "focalRadius": "Focal radius",
-  "colorStops": "Color stops",
-  "addStop": "Add stop",
+  "end": "Vége",
+  "radius": "Sugár",
+  "focalPoint": "Fókuszpont",
+  "useOffCenterStartPoint": "Kezdőpont a középponton kívül",
+  "focal": "Fókusz",
+  "focalRadius": "Fókuszsugár",
+  "colorStops": "Színátmenet csomópontjai",
+  "addStop": "Csomópont hozzáadása",
   "positionDependent": "Pozíciófüggő",
   "flipHorizontal": "Vízszintes tükrözés",
   "flipVertical": "Függőleges tükrözés",
@@ -1559,7 +1572,7 @@
   "moveOnGesture": "Mozgatás gesztussal",
   "exportAllFiles": "Minden fájl exportálása",
   "restoreSettingsFromFile": "Beállítások visszaállítása fájlból",
-  "resetAllSettings": "Reset all settings",
+  "resetAllSettings": "Minden beállítás visszaállítása",
   "exportSettingsToFile": "Beállítások exportálása fájlba",
   "barcode": "Vonalkód",
   "@barcode": {
@@ -1567,7 +1580,7 @@
   },
   "barcodeType": "Vonalkód típusa",
   "qrCode": "QR-kód",
-  "dataMatrix": "Adatmátrix",
+  "dataMatrix": "Data Matrix",
   "code128": "Code 128",
   "defaultUserName": "Felhasználó {index}",
   "@defaultUserName": {
@@ -1580,108 +1593,108 @@
   },
   "moveLeft": "Mozgatás balra",
   "moveRight": "Mozgatás jobbra",
-  "bundledPacks": "Beépített csomagok",
-  "component": "Component",
+  "bundledPacks": "Beágyazott csomagok",
+  "component": "Összetevő",
   "@component": {
     "description": "Component object"
   },
   "selectComponent": "Komponens kiválasztása",
   "bundlePackInDocument": "Csomag beágyazása dokumentumba",
-  "bundledPacksDescription": "A beépített csomagok a dokumentumba vannak ágyazva, és csak a dokumentummal együtt oszthatók meg. Az erőforrások csak akkor használhatók a dokumentumban, ha a csomag telepítve van. A csomagok telepítéséhez kattintson rájuk.",
-  "fillAlpha": "Kitöltés átlátszósága",
+  "bundledPacksDescription": "A beágyazott csomagokat csak a megosztás érdekében tartalmazza a dokumentum. Az erőforrások használatához telepíteni kell a csomagot. A telepítéshez kattintson a csomagra.",
+  "fillAlpha": "Kitöltés fedettsége",
   "packagedFile": "Csomagolt fájl",
   "rawFile": "Nyers fájl",
-  "webSocketDescription": "Az eszköz tárhelyszolgáltatóként működik, így a kollaborátorok csak ugyanazon a hálózaton csatlakozhatnak, vagy bárhonnan, ha a hálózati útválasztón engedélyezi a port továbbítását.",
-  "swampDescription": "Az üzeneteket egy biztonságos relé szerver továbbítja, mely végpontok közötti titkosítást biztosít. A munkamenet létrehozásához Swamp szerver címre van szükség.",
-  "swampAccessToken": "Swamp access token",
-  "swampTokenRequired": "Swamp access token required",
-  "swampRememberToken": "Remember token for this server",
-  "swampTokenStorageFailed": "Could not update the saved Swamp access token.",
+  "webSocketDescription": "Az Ön eszközén fut a szerver. A résztvevők azonos hálózatról csatlakozhatnak, vagy bárhonnan, ha az útválasztón beállítja a porttovábbítást.",
+  "swampDescription": "Az üzeneteket biztonságos közvetítőszerver továbbítja végpontok közötti titkosítással. Munkamenet létrehozásához egy Swamp-szerver címére van szükség.",
+  "swampAccessToken": "Swamp hozzáférési token",
+  "swampTokenRequired": "Swamp hozzáférési token szükséges",
+  "swampRememberToken": "Token megjegyzése ehhez a kiszolgálóhoz",
+  "swampTokenStorageFailed": "A mentett Swamp hozzáférési token frissítése sikertelen.",
   "createRawNote": "Nyers jegyzet létrehozása",
   "polygon": "Sokszög",
   "@polygon": {
     "description": "Polygon shape"
   },
-  "finishShape": "Alakzat befejezése",
-  "submit": "Küldés",
+  "finishShape": "Alakzat bezárása",
+  "submit": "Jóváhagyás bezárás nélkül",
   "@submit": {
     "description": "Submit action"
   },
-  "math": "Math",
+  "math": "Matematika",
   "@math": {
     "description": "Math tool"
   },
-  "ignorePressure": "Ignore pressure",
+  "ignorePressure": "Nyomás figyelmen kívül hagyása",
   "@ignorePressure": {
     "description": "Choose how stylus pressure is handled"
   },
-  "ignoreFirstPressureDescription": "Ignores the first pressure reading, which can be inaccurate on some styluses.",
-  "ignorePressureNeverDescription": "Uses every pressure reading from the stylus.",
-  "ignorePressureAlwaysDescription": "Ignores pressure and treats the stylus as fully pressed.",
-  "temporary": "Temporary",
-  "simpleToolbarVisibility": "Simple toolbar visibility",
+  "ignoreFirstPressureDescription": "Kihagyja az első nyomásértéket, mert egyes tollaknál pontatlan lehet.",
+  "ignorePressureNeverDescription": "A toll minden nyomásértékét felhasználja.",
+  "ignorePressureAlwaysDescription": "A mért értéktől függetlenül mindig maximális tollnyomást használ.",
+  "temporary": "Ideiglenes",
+  "simpleToolbarVisibility": "Egyszerű eszköztár láthatósága",
   "@simpleToolbarVisibility": {
     "description": "Choose when the simplified toolbar is shown"
   },
-  "autosaveDelay": "Autosave delay",
+  "autosaveDelay": "Automatikus mentés késleltetése",
   "@autosaveDelay": {
     "description": "Wait time before delayed autosave runs"
   },
-  "saved": "Saved",
+  "saved": "Mentve",
   "@saved": {
     "description": "Save status"
   },
-  "saving": "Saving...",
+  "saving": "Mentés…",
   "@saving": {
     "description": "Save status"
   },
-  "readOnly": "Read only",
-  "saveDelayed": "Save delayed",
-  "unsaved": "Unsaved",
+  "readOnly": "Írásvédett",
+  "saveDelayed": "Mentés késleltetve",
+  "unsaved": "Nincs mentve",
   "@unsaved": {
     "description": "Save status"
   },
-  "pdfEmptyDescription": "There are currently no areas to export. Please select at least one area using the plus button in the top right corner or add all areas from the current page or from the whole document below.",
+  "pdfEmptyDescription": "Nincs exportálandó terület. A jobb felső sarokban lévő pluszjellel válasszon ki legalább egy területet, vagy alább adja hozzá a jelenlegi oldal vagy a teljes dokumentum összes területét.",
   "densityMaximize": "Teljes méret",
   "@densityMaximize": {
     "description": "Density value"
   },
-  "customizeShortcuts": "Customize shortcuts",
-  "clickToSave": "Click to save",
-  "toolbars": "Toolbars",
-  "logs": "Logs",
-  "ruledSimple": "Ruled simple",
-  "ruledSimpleDark": "Ruled simple dark",
-  "quadSimple": "Quad simple",
-  "quadSimpleDark": "Quad simple dark",
-  "redLinedRuled": "Red lined ruled",
-  "redLinedRuledDark": "Red lined ruled dark",
-  "redLinedQuad": "Red lined quad",
-  "redLinedQuadDark": "Red lined quad dark",
-  "noItemSelected": "No item selected",
-  "areaAsInitial": "Open area as initial view",
-  "swap": "Swap",
+  "customizeShortcuts": "Billentyűparancsok testreszabása",
+  "clickToSave": "Kattintson a mentéshez",
+  "toolbars": "Eszköztárak",
+  "logs": "Naplók",
+  "ruledSimple": "Egyszerű vonalas",
+  "ruledSimpleDark": "Egyszerű vonalas, sötét",
+  "quadSimple": "Egyszerű négyzethálós",
+  "quadSimpleDark": "Egyszerű négyzethálós, sötét",
+  "redLinedRuled": "Vonalas piros margóval",
+  "redLinedRuledDark": "Vonalas piros margóval, sötét",
+  "redLinedQuad": "Négyzethálós piros margóval",
+  "redLinedQuadDark": "Négyzethálós piros margóval, sötét",
+  "noItemSelected": "Nincs kijelölt elem",
+  "areaAsInitial": "Terület megnyitása kezdőnézetként",
+  "swap": "Felcserélés",
   "@swap": {
     "description": "Two elements swap their positions"
   },
-  "hideFileExtension": "Hide file extension",
-  "aspectRatioHint": "eg. 16:9 or 1.5",
+  "hideFileExtension": "Fájlkiterjesztés elrejtése",
+  "aspectRatioHint": "pl. 16:9 vagy 1,5",
   "@aspectRatioHint": {
     "description": "Hint text for aspect ratio input"
   },
-  "newFromTemplateShortcut": "New from template",
-  "exportAsTextShortcut": "Export as text",
-  "exportAsImageShortcut": "Export as image",
-  "exportAsPdfShortcut": "Export as PDF",
-  "exportAsSvgShortcut": "Export as SVG",
-  "changePathShortcut": "Change path",
-  "fullScreenShortcut": "Full screen",
-  "doublePressAction": "Double press action",
-  "triplePressAction": "Triple press action",
-  "twoFingerTap": "Two-finger tap",
-  "threeFingerTap": "Three-finger tap",
-  "longPress": "Long press",
-  "toolNumber": "Tool {number}",
+  "newFromTemplateShortcut": "Új sablonból",
+  "exportAsTextShortcut": "Exportálás szövegként",
+  "exportAsImageShortcut": "Exportálás képként",
+  "exportAsPdfShortcut": "Exportálás PDF-ként",
+  "exportAsSvgShortcut": "Exportálás SVG-ként",
+  "changePathShortcut": "Elérési út módosítása",
+  "fullScreenShortcut": "Teljes képernyő",
+  "doublePressAction": "Művelet kétszeri megnyomáskor",
+  "triplePressAction": "Művelet háromszori megnyomáskor",
+  "twoFingerTap": "Kétujjas koppintás",
+  "threeFingerTap": "Háromujjas koppintás",
+  "longPress": "Hosszú megnyomás",
+  "toolNumber": "{number}. eszköz",
   "@toolNumber": {
     "placeholders": {
       "number": {
@@ -1689,26 +1702,26 @@
       }
     }
   },
-  "holdShortcuts": "Hold Shortcuts",
-  "holdShortcutsDescription": "Hold a key to temporarily switch to another tool. Releasing the key switches back to the previous tool.",
-  "key": "Key",
-  "bringMovedElementsToFront": "Bring moved elements to front",
-  "addTool": "Add tool",
-  "nextPage": "Next page",
-  "previousPage": "Previous page",
-  "persistenceDocumentStates": "Persistent document states",
-  "persistentStatesEnabled": "Enable persistent document states",
-  "persistentStateCurrentPage": "Current page",
-  "persistentStateViewport": "Viewport position and zoom",
-  "persistentStateSelectedTool": "Selected tool",
-  "persistentStateMaxRecords": "Maximum stored records",
-  "persistentStateDeleteOlderThanDays": "Delete records older than days",
-  "persistentStateCleanup": "Clean up stored states",
-  "persistentStateCleanupDescription": "Delete records older than the limits above",
-  "persistentStateCleanupInProgress": "Cleaning up...",
-  "persistentStateDefaultLocks": "Default locks",
-  "persistentStateDefaultLocksDescription": "Apply these locks when a document has no saved state",
-  "persistentStateCleanupFeedback": "{locations, plural, =1{Cleaned up 1 storage location} other{Cleaned up {locations} storage locations}}; {records, plural, =1{removed 1 record} other{removed {records} records}}.",
+  "holdShortcuts": "Nyomva tartásos gyorsbillentyűk",
+  "holdShortcutsDescription": "Tartson lenyomva egy billentyűt az ideiglenes eszközváltáshoz. Felengedéskor ismét az előző eszköz lesz aktív.",
+  "key": "Billentyű",
+  "bringMovedElementsToFront": "Áthelyezett elemek előrehozása",
+  "addTool": "Eszköz hozzáadása",
+  "nextPage": "Következő oldal",
+  "previousPage": "Előző oldal",
+  "persistenceDocumentStates": "Dokumentumállapotok megőrzése",
+  "persistentStatesEnabled": "Dokumentumállapotok megőrzésének engedélyezése",
+  "persistentStateCurrentPage": "Jelenlegi oldal",
+  "persistentStateViewport": "Nézet helyzete és nagyítása",
+  "persistentStateSelectedTool": "Kijelölt eszköz",
+  "persistentStateMaxRecords": "Tárolt bejegyzések maximális száma",
+  "persistentStateDeleteOlderThanDays": "Ennyi napnál régebbi bejegyzések törlése",
+  "persistentStateCleanup": "Tárolt állapotok tisztítása",
+  "persistentStateCleanupDescription": "A fenti korlátokat meghaladó bejegyzések törlése",
+  "persistentStateCleanupInProgress": "Tisztítás…",
+  "persistentStateDefaultLocks": "Alapértelmezett zárolások",
+  "persistentStateDefaultLocksDescription": "Ezek a zárolások érvényesek, ha a dokumentumnak nincs mentett állapota.",
+  "persistentStateCleanupFeedback": "{locations, plural, =1{1 tárolási hely megtisztítva} other{{locations} tárolási hely megtisztítva}} · {records, plural, =1{1 bejegyzés törölve} other{{records} bejegyzés törölve}}",
   "@persistentStateCleanupFeedback": {
     "placeholders": {
       "locations": {
@@ -1719,102 +1732,103 @@
       }
     }
   },
-  "autosaveEnabledDescription": "Saves changes automatically as you work.",
-  "autosaveDelayedDescription": "Saves changes automatically after the selected delay.",
-  "autosaveShowButtonDescription": "Saves automatically and also keeps the save button visible.",
-  "autosaveDisabledDescription": "Only saves when you use the save command.",
-  "hideCursorWhileDrawingDescription": "Hides the mouse pointer while you draw, so it does not cover your stroke.",
-  "onStartupHomeScreenDescription": "Opens the home screen when Butterfly starts.",
-  "onStartupLastNoteDescription": "Reopens your most recently used note when Butterfly starts.",
-  "onStartupNewNoteDescription": "Creates a new note when Butterfly starts.",
-  "floatingEditor": "Floating editor",
-  "floatingEditorDescription": "Floats the editor controls over the canvas on wide screens.",
-  "smoothNavigationDescription": "Makes panning and zooming feel smoother by simplifying the canvas while it is moving.",
-  "edgePanAreaSwitchingDescription": "Switches to a neighboring area when you pan near the edge of the canvas.",
-  "collaborationDescription": "Allows multiple people to edit the same note together in real time.",
-  "verbose": "Verbose",
-  "showVerboseLogsDescription": "Includes detailed diagnostic messages in the log view and console. These messages can help when troubleshooting a problem.",
-  "bringMovedElementsToFrontDescription": "Places an element above overlapping elements after you move it.",
-  "persistenceDocumentStatesDescription": "Controls which parts of your workspace Butterfly remembers for each note, such as the current page, zoom, and selected tool.",
-  "persistentStatesEnabledDescription": "Store document state information between app sessions",
-  "persistentStateCurrentPageDescription": "Remember the current page when reopening a file",
-  "persistentStateViewportDescription": "Remember the viewport position, zoom and rotation for each page",
-  "persistentStateSelectedToolDescription": "Remember the selected tool when reopening a file",
-  "persistentStateLocksDescription": "Remember lock settings when reopening a file",
-  "persistentStateNavigatorDescription": "Remember the navigator state when reopening a file",
-  "persistentStateLayersDescription": "Remember the layer panel state when reopening a file",
-  "persistentStateAreasDescription": "Remember the area panel state when reopening a file",
-  "persistentStateAutoThumbnail": "Automatic thumbnails",
-  "persistentStateAutoThumbnailDescription": "Show the per-document switch and allow thumbnails to update when documents close",
-  "persistentStateMaxRecordsDescription": "Keep at most this many stored states per file",
-  "persistentStateDeleteOlderThanDaysDescription": "Delete stored states older than this many days",
-  "contentViewportDescription": "Limits how far you can pan away from the content of your note.",
-  "limitViewportPositiveDescription": "Keeps the canvas within the area to the right and below its starting point.",
-  "startInFullScreenDescription": "Opens Butterfly in full-screen mode when supported.",
-  "designDescription": "Changes the overall visual style of Butterfly without changing whether the app uses light or dark colors.",
-  "platformThemeDescription": "Lets you use the desktop or mobile layout instead of the layout Butterfly normally chooses for your device.",
-  "densityDescription": "Changes the spacing and size of interface elements. It does not change the size of your note content.",
-  "highContrastDescription": "Uses stronger color differences to make controls and text easier to distinguish.",
-  "nativeTitleBarDescription": "Uses your operating system's standard window title bar instead of Butterfly's custom title bar.",
-  "propertiesDescription": "Chooses where the panel for editing the selected tool or element appears.",
-  "navigationRailDescription": "Shows a permanent navigation bar on wide screens for quicker access to app sections.",
-  "optionsPanelPositionDescription": "Chooses whether tool options appear above or below the canvas.",
-  "simpleToolbarVisibilityDescription": "Controls when the smaller, simplified toolbar appears while editing a note.",
-  "penOnlyInputDescription": "Prevents accidental marks from your hand or mouse by choosing when only stylus input can draw.",
-  "showPenOnlyToggleDescription": "Shows a quick stylus-only switch in the editor after Butterfly detects a stylus.",
-  "ignorePressureDescription": "Controls whether stylus pressure changes the stroke and works around inaccurate pressure readings from some styluses.",
-  "moveOnGestureDescription": "Lets multi-touch gestures move the canvas instead of interacting with note content.",
-  "spreadPagesDescription": "Splits multi-page imports across separate note pages instead of placing everything on one page.",
-  "shear": "Shear",
-  "resetRotation": "Reset rotation",
-  "temporaryOnMobile": "Temporary on mobile",
-  "cameraControlsVisibilityDescription": "Show zoom and rotation controls temporarily on mobile, hide them, show them temporarily on all devices, or always show them. Temporary controls fade out after 5 seconds without zooming, rotating or interacting with the controls.",
-  "zoomPanelControls": "Camera controls layout",
-  "zoomPanelControlsDescription": "Show sliders, text fields and buttons independently for zoom and rotation. Deselect all options to keep only the reset buttons.",
-  "zoomPanelFull": "Full (slider, text field and buttons)",
-  "zoomPanelSliderInput": "Slider and text field",
-  "zoomPanelSlider": "Slider",
-  "zoomPanelInputButtons": "Text field and buttons",
-  "zoomPanelInput": "Text field",
-  "zoomPanelButtons": "Buttons",
-  "zoomPanelResetOnly": "Reset only",
-  "rotationDisplay": "Rotation display",
-  "rotationDisplayDescription": "Choose when the rotation row appears above zoom. This does not change rotation gestures or shortcuts.",
-  "whenRotated": "When rotated",
-  "hidden": "Hidden",
-  "rotateCanvasByDragging": "Rotate canvas by dragging",
-  "proportionalResizing": "Proportional resizing",
-  "keepAspectRatio": "Keep aspect ratio",
-  "scaleStrokeWidths": "Scale stroke widths",
-  "currentView": "Current view",
-  "images": "Images",
-  "exportAs": "Export as",
-  "moreOptions": "More options",
-  "saveExportSelection": "Save current selection…",
-  "managePresets": "Manage presets…",
-  "addExport": "Add export",
-  "noExportItems": "Add pages or areas to export.",
-  "collapsePreview": "Collapse preview",
-  "expandPreview": "Expand preview",
-  "exportRegion": "Region",
-  "exportItems": "Export items",
-  "vectorAndPdf": "Vector & PDF",
-  "otherImages": "Other images",
-  "exportEncodingOptions": "Encoding options",
-  "pngCompression": "Compression",
-  "pngFastCompression": "Fastest",
-  "pngMaximumCompression": "Maximum",
-  "webpLossless": "Lossless compression",
-  "webpEncodingEffort": "Encoding effort",
-  "webpEncodingEffortDescription": "Higher effort takes longer and can produce smaller files.",
-  "webpTransparencyQuality": "Transparency quality",
-  "applySettingsToAll": "Apply settings to all",
-  "allPagesInNote": "All pages in note",
-  "allAreasOnPage": "All areas on current page",
-  "allAreasInNote": "All areas in note",
-  "iconExportSize": "ICO and CUR require a pixel width and height of at most 256. Reduce the size or render resolution.",
-  "pvrExportSize": "PVR requires a square image with power-of-two pixel dimensions, at least 8 × 8.",
-  "pdfExportSummary": "{count, plural, =1{1 page · One PDF} other{{count} pages · One PDF}}",
+  "webManualSaveDescription": "A webalkalmazásban kézzel mentse a helyi jegyzeteket. Az automatikus mentés ki van kapcsolva, mert a mentés rövid időre megszakíthatja a szerkesztést.",
+  "autosaveEnabledDescription": "Munka közben automatikusan menti a módosításokat.",
+  "autosaveDelayedDescription": "A megadott idő elteltével automatikusan menti a módosításokat.",
+  "autosaveShowButtonDescription": "Automatikusan ment, és a mentés gomb is látható marad.",
+  "autosaveDisabledDescription": "Csak a mentés parancs kiadásakor ment.",
+  "hideCursorWhileDrawingDescription": "Rajzolás közben elrejti az egérmutatót, hogy ne takarja el a vonalat.",
+  "onStartupHomeScreenDescription": "A Butterfly indításakor a kezdőképernyőt nyitja meg.",
+  "onStartupLastNoteDescription": "A Butterfly indításakor újra megnyitja a legutóbbi jegyzetet.",
+  "onStartupNewNoteDescription": "A Butterfly indításakor új jegyzetet hoz létre.",
+  "floatingEditor": "Lebegő szerkesztő",
+  "floatingEditorDescription": "Széles képernyőn a szerkesztő vezérlői a vászon felett lebegnek.",
+  "smoothNavigationDescription": "Mozgás közben egyszerűsíti a vászon megjelenítését, így gördülékenyebb a pásztázás és a nagyítás.",
+  "edgePanAreaSwitchingDescription": "A vászon széléhez közelítve átvált a szomszédos területre.",
+  "collaborationDescription": "Többen is szerkeszthetik ugyanazt a jegyzetet valós időben.",
+  "verbose": "Részletes",
+  "showVerboseLogsDescription": "Részletes diagnosztikai üzeneteket jelenít meg a naplóban és a konzolon a hibaelhárítás megkönnyítésére.",
+  "bringMovedElementsToFrontDescription": "Áthelyezés után az elemet az átfedő elemek fölé helyezi.",
+  "persistenceDocumentStatesDescription": "Megadhatja, mit jegyezzen meg a Butterfly jegyzetenként, például a jelenlegi oldalt, a nagyítást és a kijelölt eszközt.",
+  "persistentStatesEnabledDescription": "A dokumentum állapotának megőrzése az alkalmazás újraindítása után is",
+  "persistentStateCurrentPageDescription": "Jelenlegi oldal megjegyzése a fájl újranyitásához",
+  "persistentStateViewportDescription": "A nézet helyzetének, nagyításának és forgatásának megjegyzése oldalanként",
+  "persistentStateSelectedToolDescription": "Kijelölt eszköz megjegyzése a fájl újranyitásához",
+  "persistentStateLocksDescription": "Zárolási beállítások megjegyzése a fájl újranyitásához",
+  "persistentStateNavigatorDescription": "A navigátor állapotának megjegyzése a fájl újranyitásához",
+  "persistentStateLayersDescription": "A rétegpanel állapotának megjegyzése a fájl újranyitásához",
+  "persistentStateAreasDescription": "A területpanel állapotának megjegyzése a fájl újranyitásához",
+  "persistentStateAutoThumbnail": "Automatikus bélyegképek",
+  "persistentStateAutoThumbnailDescription": "A kapcsoló megjelenítése dokumentumonként és a bélyegkép frissítésének engedélyezése bezáráskor",
+  "persistentStateMaxRecordsDescription": "Fájlonként legfeljebb ennyi állapot megőrzése",
+  "persistentStateDeleteOlderThanDaysDescription": "Ennyi napnál régebbi mentett állapotok törlése",
+  "contentViewportDescription": "Korlátozza, milyen messzire pásztázhat a jegyzet tartalmától.",
+  "limitViewportPositiveDescription": "A vásznat a kiindulóponttól jobbra és lefelé eső területen tartja.",
+  "startInFullScreenDescription": "Ha támogatott, a Butterfly teljes képernyőn indul.",
+  "designDescription": "A Butterfly megjelenését módosítja a világos vagy sötét mód megváltoztatása nélkül.",
+  "platformThemeDescription": "A Butterfly által automatikusan kiválasztott elrendezés helyett asztali vagy mobilnézetet használhat.",
+  "densityDescription": "A kezelőfelület elemeinek méretét és térközét módosítja. A jegyzet tartalmának mérete nem változik.",
+  "highContrastDescription": "Erősebb kontraszttal teszi könnyebben megkülönböztethetővé a vezérlőket és a szöveget.",
+  "nativeTitleBarDescription": "A Butterfly saját címsora helyett az operációs rendszer szokásos címsorát használja.",
+  "propertiesDescription": "Megadhatja, hol jelenjen meg a kijelölt eszköz vagy elem szerkesztőpanelje.",
+  "navigationRailDescription": "Széles képernyőn állandó navigációs sávot jelenít meg az alkalmazás részeinek gyors eléréséhez.",
+  "optionsPanelPositionDescription": "Megadhatja, hogy az eszközbeállítások a vászon felett vagy alatt jelenjenek meg.",
+  "simpleToolbarVisibilityDescription": "Megadhatja, mikor jelenjen meg a kisebb, egyszerűsített eszköztár a jegyzet szerkesztésekor.",
+  "penOnlyInputDescription": "A véletlen kéz- vagy egérmozdulatok okozta vonások elkerülésére megadhatja, mikor lehessen csak érintőtollal rajzolni.",
+  "showPenOnlyToggleDescription": "Érintőtoll észlelése után megjeleníti a „Csak érintőtoll” kapcsolót a szerkesztőben.",
+  "ignorePressureDescription": "Beállíthatja, hogyan hasson a tollnyomás a vonalra, és kiszűrheti egyes tollak pontatlan nyomásértékeit.",
+  "moveOnGestureDescription": "A többujjas gesztusok a jegyzet tartalma helyett a vásznat mozgatják.",
+  "spreadPagesDescription": "Többoldalas importáláskor minden oldal a jegyzet külön oldalára kerül.",
+  "shear": "Nyírás",
+  "resetRotation": "Forgatás alaphelyzetbe",
+  "temporaryOnMobile": "Mobilon ideiglenes",
+  "cameraControlsVisibilityDescription": "A nagyítás és forgatás vezérlői megjelenhetnek ideiglenesen csak mobilon vagy minden eszközön, illetve mindig láthatók vagy rejtettek lehetnek. Ideiglenes módban 5 másodperc után eltűnnek, ha nem nagyít, nem forgat, és nem használja őket.",
+  "zoomPanelControls": "Kameravezérlők elrendezése",
+  "zoomPanelControlsDescription": "A nagyításhoz és a forgatáshoz külön választhat csúszkát, szövegmezőt és gombokat. Ha semmit nem jelöl be, csak a visszaállító gombok maradnak.",
+  "zoomPanelFull": "Teljes (csúszka, szövegmező és gombok)",
+  "zoomPanelSliderInput": "Csúszka és szövegmező",
+  "zoomPanelSlider": "Csúszka",
+  "zoomPanelInputButtons": "Szövegmező és gombok",
+  "zoomPanelInput": "Szövegmező",
+  "zoomPanelButtons": "Gombok",
+  "zoomPanelResetOnly": "Csak visszaállítás",
+  "rotationDisplay": "Forgatás megjelenítése",
+  "rotationDisplayDescription": "Mikor jelenjen meg a forgatás sora a nagyítás fölött? A forgatási gesztusok és billentyűparancsok nem változnak.",
+  "whenRotated": "Elforgatott nézetben",
+  "hidden": "Rejtett",
+  "rotateCanvasByDragging": "Vászon forgatása húzással",
+  "proportionalResizing": "Arányos átméretezés",
+  "keepAspectRatio": "Oldalarány megtartása",
+  "scaleStrokeWidths": "Vonalvastagság arányos módosítása",
+  "currentView": "Jelenlegi nézet",
+  "images": "Képek",
+  "exportAs": "Exportálás másként",
+  "moreOptions": "További lehetőségek",
+  "saveExportSelection": "Jelenlegi kijelölés mentése…",
+  "managePresets": "Beállításkészletek kezelése…",
+  "addExport": "Exportálás hozzáadása",
+  "noExportItems": "Adjon hozzá oldalakat vagy területeket az exportáláshoz.",
+  "collapsePreview": "Előnézet összecsukása",
+  "expandPreview": "Előnézet kibontása",
+  "exportRegion": "Terület",
+  "exportItems": "Exportálandó elemek",
+  "vectorAndPdf": "Vektoros képek és PDF",
+  "otherImages": "Egyéb képek",
+  "exportEncodingOptions": "Kódolási beállítások",
+  "pngCompression": "Tömörítés",
+  "pngFastCompression": "Leggyorsabb",
+  "pngMaximumCompression": "Maximális",
+  "webpLossless": "Veszteségmentes tömörítés",
+  "webpEncodingEffort": "Kódolási ráfordítás",
+  "webpEncodingEffortDescription": "Nagyobb ráfordítással a kódolás tovább tart, de kisebb fájlokat eredményezhet.",
+  "webpTransparencyQuality": "Átlátszóság minősége",
+  "applySettingsToAll": "Beállítások alkalmazása az összes elemre",
+  "allPagesInNote": "A jegyzet összes oldala",
+  "allAreasOnPage": "A jelenlegi oldal összes területe",
+  "allAreasInNote": "A jegyzet összes területe",
+  "iconExportSize": "Az ICO és CUR szélessége és magassága legfeljebb 256 képpont lehet. Csökkentse a méretet vagy a renderelés felbontását.",
+  "pvrExportSize": "A PVR-hez legalább 8 × 8 képpontos négyzet alakú kép szükséges, amelynek oldalhossza kettőhatvány.",
+  "pdfExportSummary": "{count, plural, =1{1 oldal · Egy PDF} other{{count} oldal · Egy PDF}}",
   "@pdfExportSummary": {
     "placeholders": {
       "count": {
@@ -1822,7 +1836,7 @@
       }
     }
   },
-  "imageExportSummary": "{count, plural, =1{1 {format} image} other{{count} {format} images}}",
+  "imageExportSummary": "{count, plural, =1{1 {format} kép} other{{count} {format} kép}}",
   "@imageExportSummary": {
     "placeholders": {
       "count": {

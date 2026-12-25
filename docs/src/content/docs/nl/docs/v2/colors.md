@@ -1,49 +1,39 @@
 ---
-title: Kleur kiezer
+title: Kleurkiezer
 ---
 
-Colors can be selected by using two methods: The color toolbar and the color picker overlay.
+U kunt een kleur kiezen op de kleurenbalk of in het venster van de kleurkiezer.
 
-To update the color palette, read the [pack documentation](/docs/v2/pack).
+Lees in de [documentatie over pakketten](/docs/v2/pack) hoe u het kleurenpalet bijwerkt.
 
-The Pen, Shape, and Polygon tools also offer solid, gradient, image, and SVG paint for strokes and fills. See [Paints](../paints/) for when to use each type and how its controls work.
+Bij de gereedschappen Pen, Vorm en Veelhoek kunt u lijnen en vullingen ook opmaken met een effen kleur, een kleurverloop, een afbeelding of een SVG. Zie [Lijnen en vullingen](../paints/) voor de toepassingen en instellingen van elk type.
 
-## Kleur werkbalk
+## Kleurenbalk
 
-![Color toolbar](color_toolbar.png)
+![Kleurenbalk](color_toolbar.png)
 
-If this is enabled in the settings, a color toolbar will be shown when a colorable tool is selected.
-This toolbar allows you to quickly select a color from a predefined set of colors. Click on the plus
-icon to select a custom color.
+Als u de kleurenbalk inschakelt in de instellingen, verschijnt deze zodra u een gereedschap met instelbare kleur selecteert.
+Op deze balk kiest u snel een van de vooraf ingestelde kleuren. Klik op het plusteken om een eigen kleur te kiezen.
 
-## Color picker overlay
+## Venster van de kleurkiezer
 
-![Color picker overlay](color_picker_overlay.png)
+![Venster van de kleurkiezer](color_picker_overlay.png)
 
-This overlay can be opened by clicking on a property tile that is colorable, for example inside the
-properties panel of the pen tool. Click on a color to select it. Click on the custom button to open
-the custom color picker.
+Klik op een eigenschap waarvan u de kleur kunt wijzigen, bijvoorbeeld in het eigenschappenpaneel van de pen, om dit venster te openen. Klik op een kleur om die te selecteren. Klik op ‘Aangepast’ om een eigen kleur samen te stellen.
 
-If you want to delete a color from the palette, right click on it (or long press on touch devices)
-and select delete.
+Om een kleur uit het palet te verwijderen klikt u er met de rechtermuisknop op of houdt u de kleur op een aanraakscherm ingedrukt en kiest u ‘Verwijderen’.
 
-### Custom color picker
+### Eigen kleur kiezen
 
-![Custom color picker](color_picker.png)
+![Eigen kleur kiezen](color_picker.png)
 
-Here you can select any color you want. On the left you can see a color wheel. Under it you can
-select the brightness of the color.
-Note: if you choose a darker color on the bottom, the wheel selection gets less precise.
+Hier kunt u elke gewenste kleur kiezen. Links ziet u een kleurenwiel. Daaronder stelt u de helderheid in.
+Hoe donkerder u de kleur onderaan instelt, hoe minder nauwkeurig u op het wiel kunt kiezen.
 
-Under the brightness slider you can see a preview of the selected color. You can also enter a hex
-code to select a color. It is specified as `#RRGGBB`, where `RR` is the red value, `GG` is the green
-value, and `BB` is the blue value in hexadecimal notation.
+Onder de helderheidsregelaar ziet u een voorbeeld van de gekozen kleur. U kunt ook een hexadecimale kleurcode invoeren. In de notatie `#RRGGBB` staat `RR` voor de hoeveelheid rood, `GG` voor groen en `BB` voor blauw, telkens als hexadecimaal getal.
 
-On the right you can see the red, green and blue values that make up the color. These values can be
-changed by dragging the sliders or by entering a value between 0 and 255. Pin the color to add it to
-the color palette.
+Rechts ziet u de rood-, groen- en blauwwaarden van de kleur. Versleep de schuifregelaars of voer waarden tussen 0 en 255 in. Zet de kleur vast om deze aan het kleurenpalet toe te voegen.
 
-You can use the buttons above to toggle between RGB, HSV, and HSL views.
+Met de knoppen bovenaan wisselt u tussen RGB, HSV en HSL.
 
-Clicking the Eye dropper button adds the [Eye dropper tool](../tools/eye_dropper) as
-a [temporary tool](../tools#temporary-tools).
+Met de pipetknop voegt u het [pipet](../tools/eye_dropper) toe als [tijdelijk gereedschap](../tools#temporary-tools).

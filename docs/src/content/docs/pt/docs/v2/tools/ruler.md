@@ -1,23 +1,23 @@
 ---
-title: Ruler tool
+title: Régua
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 Ferramenta que pode ser ativada e desativada]
 
-This is a special tool.
-You can't select it and it gets toggled if you click on it.
+Esta é uma ferramenta especial.
+Não é possível selecioná-la. Clique para a ativar ou desativar.
 
 :::
 
-Click the Ruler tool to show a ruler over the canvas; click it again to hide it. When the pointer is over the ruler, drawing input snaps to the nearer ruler edge. This makes it easier to draw a straight line with another drawing tool.
+Clique na régua para a mostrar sobre a tela. Clique novamente para a ocultar. Quando o ponteiro se encontra sobre a régua, o traço ajusta-se à margem mais próxima. Assim é mais fácil traçar uma reta com outra ferramenta de desenho.
 
-Drag the ruler to move it. Rotate it with a touch gesture or with the secondary mouse button while dragging. The angle control in the ruler's properties lets you enter an exact rotation. Rotation snaps near quarter turns to help align the ruler horizontally or vertically.
+Arraste a régua para a mover. Rode a régua com um gesto tátil ou arraste-a com o botão secundário do rato. Nas propriedades da régua pode introduzir um ângulo de rotação exato. A cada quarto de volta, a régua ajusta-se à horizontal ou à vertical.
 
 ## Configuração
 
-| Propriedade    | Padrão       | Descrição                                                                 |
-| -------------- | ------------ | ------------------------------------------------------------------------- |
-| Tamanho        | 100          | The ruler's height.                                       |
-| Fundo          | Não definido | Fill color of the ruler; uses the theme when unset.       |
-| Primeiro plano | Não definido | Color of the ruler marks; chosen for contrast when unset. |
-| Ângulo         | 0°           | Runtime angle control shown while the ruler is active.    |
+| Propriedade    | Padrão       | Descrição                                                                                                    |
+| -------------- | ------------ | ------------------------------------------------------------------------------------------------------------ |
+| Tamanho        | 100          | A altura da régua.                                                                           |
+| Fundo          | Não definido | Cor de preenchimento da régua. Por predefinição, segue o tema.               |
+| Primeiro plano | Não definido | Cor das marcas da régua. Por predefinição, é escolhida uma cor contrastante. |
+| Ângulo         | 0°           | O controlo do ângulo aparece enquanto a régua está ativa.                                    |

@@ -8,51 +8,51 @@ Zde jsou některé často kladené otázky.
 
 ### Jak nainstaluji webovou verzi?
 
-You can install the web version by clicking on the install button in the title bar.
-After that you can use this app offline.
+Webovou verzi nainstalujete kliknutím na tlačítko instalace v záhlaví okna.
+Poté můžete aplikaci používat i bez připojení k internetu.
 
 ### Butterfly se nenačte na Hrobe
 
-Brave Users who have set the 'Block Fingerprinting' Shield setting to Aggressive, need to change it to 'Standard' or just plain 'Block Fingerprinting'.
-Click on the shield icon in the address bar to change the setting.
-Try updating your browser to the latest version.
+Pokud máte v prohlížeči Brave v nastavení štítů zapnuté agresivní blokování digitálních otisků, přepněte na standardní režim nebo na běžné blokování digitálních otisků.
+Nastavení změníte kliknutím na ikonu štítu v adresním řádku.
+Zkuste aktualizovat prohlížeč na nejnovější verzi.
 
 ## Mobil
 
-### S-Pen won't be recognized
+### S Pen nebyl rozpoznán
 
 > [#270](https://github.com/LinwoodDev/Butterfly/issues/270)
 
-See [Stylus support](/docs/v2/stylus-support/) for current behavior and workarounds.
+Aktuální chování a náhradní řešení popisuje [Podpora stylusu](/docs/v2/stylus-support/).
 
-I'm using the input provided by the flutter framework.
-This is the issue to track it: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846).
+Používám zpracování vstupu, které nabízí framework Flutter.
+Průběh řešení můžete sledovat v hlášení [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846).
 
-### Butterfly is slow
+### Butterfly je pomalý
 
-Butterfly is optimized every update, but sometimes the problem could be from your device.
+Butterfly optimalizujeme s každou aktualizací, někdy je ale problém v zařízení.
 
-1. First, turn off your device's power saver mode.
-2. Then, set your screen refresh rate to its highest available (if supported by your device)
+1. Nejprve v zařízení vypněte úsporný režim.
+2. Pak nastavte nejvyšší dostupnou obnovovací frekvenci obrazovky, pokud to zařízení podporuje.
 
-This allows Butterfly to refresh faster and feel more responsive.
+Butterfly tak může rychleji překreslovat obraz a pohotověji reagovat.
 
-If these steps dont help, please dont hesitate to complain in Matrix (recommended), Discord, or in Github.
+Pokud to nepomůže, nahlaste problém na Matrixu (doporučeno), Discordu nebo GitHubu.
 
-### Butterfly restarts in the background
+### Butterfly se na pozadí restartuje
 
-Disable battery optimization for Butterfly.  
-Battery optimizations prevent apps from running normally in the background to save power.
+Vypněte optimalizaci baterie pro Butterfly.
+Optimalizace baterie omezuje běh aplikací na pozadí, aby šetřila energii.
 
-Samsung, among other brands, usually put heavy battery restrictions on apps that crash frequently or overheat the device.
+Samsung a další výrobci často výrazně omezují spotřebu aplikací, které padají nebo přehřívají zařízení.
 
-If you dont know how to disable battery optimization for Butterfly, this website may help: [Dont kill my app!](https://dontkillmyapp.com/)
+Pokud nevíte, jak vypnout optimalizaci baterie pro Butterfly, zkuste [Don’t kill my app!](https://dontkillmyapp.com/).
 
-### iOS support
+### Podpora iOS
 
 > [#244](https://github.com/LinwoodDev/Butterfly/issues/244)
 
-Butterfly is available on iOS as preview. Click [here](https://butterfly.linwood.dev/downloads/ios) to download it. See [here](https://github.com/LinwoodDev/Butterfly/issues/244#issuecomment-1935460878) why it's not available on the App Store.
+Butterfly je pro iOS k dispozici ve zkušební verzi. Stáhněte si ji [zde](https://butterfly.linwood.dev/downloads/ios). [Zde](https://github.com/LinwoodDev/Butterfly/issues/244#issuecomment-1935460878) najdete vysvětlení, proč není v App Storu.
 
 ## Stolní počítače
 
@@ -60,10 +60,10 @@ Butterfly is available on iOS as preview. Click [here](https://butterfly.linwood
 
 > [#238](https://github.com/LinwoodDev/Butterfly/issues/238)
 
-See [Stylus support](/docs/v2/stylus-support/) for current behavior, settings, and issue links.
+Aktuální chování, nastavení a odkazy na hlášení najdete v části [Podpora stylusu](/docs/v2/stylus-support/).
 
-I'm using the input provided by the flutter framework.
-There are already issues to track it:
+Používám zpracování vstupu, které nabízí framework Flutter.
+Problém můžete sledovat v existujících hlášeních:
 Linux: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
 
-These issues are a bit older. The web version should work fine for now.
+Tato hlášení jsou už trochu starší. Webová verze by teď měla fungovat bez problémů.

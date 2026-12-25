@@ -2,58 +2,58 @@
 title: Ayarlar
 ---
 
-Open **Settings** with the gear button on the Home view or from the Butterfly menu in a document. Use the search field to find a setting by name. Many settings pages also have a reset action for returning that section to its defaults.
+Ana ekrandaki dişli düğmesinden veya bir belgedeki Butterfly menüsünden **Ayarlar** bölümünü açın. Bir ayarı adına göre bulmak için arama alanını kullanın. Birçok ayar sayfasında ilgili bölümü varsayılan değerlerine döndüren bir sıfırlama seçeneği de bulunur.
 
-## General and Personalization
+## Genel ve Kişiselleştirme
 
-**General** shows the current version and links to release notes, support, source code, and project information. **Personalization** controls the app's theme, design, language, interface density, high contrast mode, and the native title bar where available.
+**Genel** bölümünde mevcut sürüm ile sürüm notları, destek, kaynak kodu ve proje bilgilerine yönlendiren bağlantılar gösterilir. **Kişiselleştirme** bölümünde uygulamanın temasını, tasarımını, dilini, arayüz yoğunluğunu, yüksek karşıtlık modunu ve desteklenen platformlarda sistem başlık çubuğunu ayarlayabilirsiniz.
 
-Use **Copy system information** to copy the Butterfly version, available device and operating system details, and reported RAM. **Report a bug** lets you review these details and choose whether to include them in the GitHub form. The **Relevant log output** field includes system details, the current error and stack trace when available, and up to three warnings or errors from the last five minutes. Long entries are shortened. Remove private details from the preview before opening GitHub. The link sends the included details to Linwood and GitHub.
+Butterfly sürümünü, erişilebilen cihaz ve işletim sistemi bilgilerini ve bildirilen RAM miktarını kopyalamak için **Sistem bilgilerini kopyala** seçeneğini kullanın. **Hata bildir** ile bu bilgileri inceleyebilir ve GitHub formuna ekleyip eklemeyeceğinize karar verebilirsiniz. **İlgili günlük çıktısı** alanında sistem bilgileri, varsa geçerli hata ve yığın izi, ayrıca son beş dakikadaki en fazla üç uyarı veya hata yer alır. Uzun girdiler kısaltılır. GitHub’ı açmadan önce önizlemeden özel bilgilerinizi kaldırın. Bağlantı, eklenen bilgileri Linwood’a ve GitHub’a gönderir.
 
 ## Davranışlar
 
-Choose whether Butterfly saves automatically, saves after a delay, keeps a visible Save button, or requires manual saving. If you choose delayed autosave, set the delay here too. You can also choose what opens at startup and whether the app starts in full screen.
+Butterfly’ın otomatik olarak veya bir gecikmeyle kaydetmesini, Kaydet düğmesini sürekli göstermesini ya da yalnızca elle kaydetmeye izin vermesini seçebilirsiniz. Gecikmeli otomatik kaydetmeyi seçerseniz gecikme süresini de buradan ayarlayın. Başlangıçta neyin açılacağını ve uygulamanın tam ekran başlayıp başlamayacağını da seçebilirsiniz.
 
-The **Document states** page under Behaviors controls which editor state Butterfly remembers between sessions. It can remember the current page, camera position, locks, selected tool, navigator, layers, and areas. These are view and editing preferences; they are separate from the document content itself.
+Davranışlar altındaki **Belge durumları** sayfası, Butterfly’ın oturumlar arasında hangi düzenleyici ayarlarını hatırlayacağını belirler. Geçerli sayfayı, kamera konumunu, kilitleri, seçili aracı, gezgini, katmanları ve alanları hatırlayabilir. Bu görüntüleme ve düzenleme tercihleri belge içeriğinden ayrı tutulur.
 
-**Automatic thumbnail framing** chooses how **Update thumbnail on close** captures the last active page. **Whole page content** is the default and fits all visible content into the thumbnail. Choose **Last viewport** to capture the view you left on screen. Automatic updates start enabled for newly created documents; manually capturing a thumbnail disables them for that document.
+**Otomatik küçük resim çerçeveleme**, **Kapatırken küçük resmi güncelle** özelliğinin son etkin sayfanın hangi kısmını yakalayacağını belirler. Varsayılan **Tüm sayfa içeriği** seçeneği görünür içeriğin tamamını küçük resme sığdırır. Ekranda bıraktığınız görünümü yakalamak için **Son görüntü alanı** seçeneğini belirleyin. Yeni belgelerde otomatik güncelleme başlangıçta etkindir. Küçük resmi elle oluşturduğunuzda o belge için otomatik güncelleme devre dışı kalır.
 
-**Collaboration options** sets the default toolbar, page, area, cursor, and live preview behavior for new [collaboration sessions](../collaboration/#collaboration-options).
+**İş birliği seçenekleri**, yeni [iş birliği oturumlarında](../collaboration/#collaboration-options) araç çubuğunun, sayfanın, alanın, imlecin ve canlı önizlemenin varsayılan davranışını belirler.
 
-Other Behavior settings control canvas navigation, rendering, and how imported material is placed. For example, **Spread to pages** affects page based imports, while **Image scale** changes the size used for imported images.
+Diğer Davranışlar ayarları tuvalde gezinmeyi, görüntü oluşturmayı ve içe aktarılan içeriğin yerleşimini denetler. Örneğin **Sayfalara dağıt** sayfa tabanlı içe aktarmaları etkilerken **Görsel ölçeği** içe aktarılan görsellerin boyutunu değiştirir.
 
-### Image cache size
+### Görsel önbelleği boyutu
 
-**Settings → Behaviors → Image cache size** limits how much memory Butterfly uses to cache images **per open document**. A larger cache can make scrolling through image-heavy notes smoother.
+**Ayarlar → Davranışlar → Görsel önbelleği boyutu**, Butterfly’ın görselleri önbelleğe almak için **açık belge başına** kullandığı bellek miktarını sınırlar. Daha büyük bir önbellek, çok sayıda görsel içeren notlarda kaydırmayı daha akıcı hâle getirebilir.
 
-By default, **Automatic** chooses a limit based on the RAM your device reports. This can be slightly less than the advertised capacity.
+Varsayılan **Otomatik** seçeneği, sınırı cihazınızın bildirdiği RAM miktarına göre belirler. Bildirilen miktar, belirtilen kapasiteden biraz daha düşük olabilir.
 
-| Typical device RAM | Reported RAM       | Automatic limit per document |
-| ------------------ | ------------------ | ---------------------------: |
-| 4 GB or less       | Below 5 GiB        |                      128 MiB |
-| 6 GB               | 5 to under 7 GiB   |                      192 MiB |
-| 8 GB               | 7 to under 10 GiB  |                      256 MiB |
-| 12 GB              | 10 to under 14 GiB |                      384 MiB |
-| 16 GB or more      | 14 GiB or more     |                      512 MiB |
+| Tipik cihaz belleği   | Bildirilen RAM                  | Belge başına otomatik sınır |
+| --------------------- | ------------------------------- | --------------------------: |
+| 4 GB veya daha az     | 5 GiB altında                   |                     128 MiB |
+| 6 GB                  | 5 GiB ve üzeri, 7 GiB altında   |                     192 MiB |
+| 8 GB                  | 7 GiB ve üzeri, 10 GiB altında  |                     256 MiB |
+| 12 GB                 | 10 GiB ve üzeri, 14 GiB altında |                     384 MiB |
+| 16 GB veya daha fazla | 14 GiB veya daha fazla          |                     512 MiB |
 
-If Butterfly can't detect the device's RAM, it uses 128 MiB.
+Butterfly cihazın RAM miktarını algılayamazsa 128 MiB kullanır.
 
-To set your own limit, drag the slider or enter an exact value in MiB. **Extended range** lets you drag to higher values without changing the current selection. Choose **Automatic** to restore the recommended limit, then select **Save**.
+Kendi sınırınızı belirlemek için kaydırıcıyı sürükleyin veya MiB cinsinden kesin bir değer girin. **Genişletilmiş aralık** seçeneği, mevcut seçiminizi değiştirmeden kaydırıcıyla ulaşabileceğiniz üst değeri artırır. Önerilen sınıra dönmek için **Otomatik** seçeneğini, ardından **Kaydet** düğmesini seçin.
 
-## Inputs and View {#inputs-and-view}
+## Giriş ve Görünüm {#inputs-and-view}
 
-**Inputs** has separate Mouse, Touch, Keyboard, and Stylus pages. Assign tool activators and document actions, adjust input sensitivity, and use the pointer test to inspect input events. See [Shortcuts](../shortcuts/) and [Stylus support](../stylus-support/) for detailed controls.
+**Giriş** bölümünde Fare, Dokunma, Klavye ve Kalem için ayrı sayfalar bulunur. Araçları etkinleştirmek ve belge işlemlerini gerçekleştirmek için kısayollar atayın, giriş hassasiyetini ayarlayın ve işaretçi testiyle giriş olaylarını inceleyin. Ayrıntılı denetimler için [Kısayollar](../shortcuts/) ve [Kalem desteği](../stylus-support/) bölümlerine bakın.
 
-**View** changes the layout of the editor: zoom controls, properties panel, toolbar position and size, navigation rail, and navigator previews. Its Home section controls file thumbnails and whether file extensions are shown. These settings affect the interface across documents; the [Utilities camera tab](../utilities/#camera) changes the view of the current document.
+**Görünüm** bölümünden düzenleyicinin yerleşimini değiştirebilirsiniz. Yakınlaştırma denetimlerini, özellikler panelini, araç çubuğunun konumunu ve boyutunu, gezinme çubuğunu ve gezgin önizlemelerini ayarlayabilirsiniz. Ana ekran bölümünde dosya küçük resimlerini ve dosya uzantılarının gösterilip gösterilmeyeceğini ayarlayabilirsiniz. Bu ayarlar tüm belgelerin arayüzünü etkiler. [Yardımcı araçlardaki Kamera sekmesi](../utilities/#camera) ise geçerli belgenin görünümünü değiştirir.
 
-**Camera controls** can be **Temporary on mobile** (the default), **Hidden**, **Temporary**, or **Always**. Temporary controls appear when you zoom or rotate and fade out after five seconds of inactivity. They stay visible while you interact with the controls or edit a value. Temporary on mobile keeps the controls always visible on larger screens. Choose their position, layout, and rotation display separately in View.
+**Kamera denetimleri** için **Mobilde geçici** (varsayılan), **Gizli**, **Geçici** veya **Her zaman** seçeneklerinden birini belirleyebilirsiniz. Geçici denetimler yakınlaştırma veya döndürme sırasında görünür ve beş saniye işlem yapılmadığında kaybolur. Denetimleri kullanırken veya bir değeri düzenlerken görünür kalırlar. Mobilde geçici seçeneği, büyük ekranlarda denetimleri her zaman görünür tutar. Görünüm bölümünde konumlarını, yerleşimlerini ve döndürme açısının nasıl gösterileceğini ayrı ayrı seçin.
 
-## Data and Connections {#data-and-connections}
+## Veriler ve Bağlantılar {#data-and-connections}
 
-**Data** contains backup and data directory options, template and pack management, file export, and settings import, export, or reset. Before changing the data directory, see [Storage](../storage/#data-directory) for where Butterfly keeps documents and reusable assets.
+**Veriler** bölümünde yedekleme ve veri dizini seçenekleri, şablon ve paket yönetimi, dosya dışa aktarma ve ayarları içe aktarma, dışa aktarma veya sıfırlama seçenekleri bulunur. Veri dizinini değiştirmeden önce Butterfly’ın belgeleri ve yeniden kullanılabilir kaynakları nerede sakladığını öğrenmek için [Depolama](../storage/#data-directory) bölümüne bakın.
 
-**Connections** manages external storage on supported native platforms. Add a connection, choose the default connection, or open one to manage it. See [Remote storage](../storage/#remote) for the WebDAV setup steps and offline sync behavior. Connections are unavailable in the web app.
+**Bağlantılar** bölümünde, desteklenen platformların yerel uygulamalarında harici depolamayı yönetebilirsiniz. Bağlantı ekleyebilir, varsayılan bağlantıyı seçebilir veya mevcut bir bağlantıyı açıp yönetebilirsiniz. WebDAV kurulum adımları ve çevrimdışı eşitlemenin işleyişi için [Uzak depolama](../storage/#remote) bölümüne bakın. Web uygulamasında bağlantılar kullanılamaz.
 
-## Experiments and Logs
+## Deneyler ve Günlükler
 
-**Experiments** contains optional features that may change, including [Collaboration](../collaboration/). **Logs** provides diagnostic information when you need to investigate a problem or report a bug.
+**Deneyler** bölümünde [İş birliği](../collaboration/) dâhil olmak üzere değişebilecek isteğe bağlı özellikler bulunur. **Günlükler**, bir sorunu araştırırken veya hata bildirirken ihtiyaç duyabileceğiniz tanılama bilgilerini sağlar.

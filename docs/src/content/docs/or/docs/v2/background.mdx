@@ -11,53 +11,53 @@ import {Wrench,
 	Trash,
 	ArrowLeft,
 	ArrowRight
-	
+
 } from "@phosphor-icons/react";
 import logo from '/public/img/logo.svg';
 
-To edit the background of a page, click on the <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly button and then select <Image className="inline-icon"/> Background. On a computer, you can also use the shortcut `Ctrl+B`.
+ପୃଷ୍ଠାର ପୃଷ୍ଠଭୂମି ସମ୍ପାଦନା କରିବାକୁ <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly ବଟନ୍ କ୍ଲିକ୍ କରି <Image className="inline-icon"/> ପୃଷ୍ଠଭୂମି ବାଛନ୍ତୁ। କମ୍ପ୍ୟୁଟରରେ `Ctrl+Shift+B` ସର୍ଟକଟ୍ ମଧ୍ୟ ବ୍ୟବହାର କରିପାରିବେ।
 
-Backgrounds can be composed of multiple background layers, which are drawn on top of each other.
+ପୃଷ୍ଠଭୂମିରେ ଗୋଟିଏ ଉପରେ ଆଉ ଗୋଟିଏ କରି ଅନେକ ସ୍ତର ଅଙ୍କାଯାଇପାରେ।
 
-For a pattern limited to a rectangular part of the canvas, use the [Texture tool](../tools/texture/). For patterns inside pen or shape strokes and fills, see [Paints](../paints/).
+କ୍ୟାନଭାସ୍ର ଆୟତାକାର ଅଂଶରେ ଢାଞ୍ଚା ସୀମିତ ରଖିବାକୁ [ଟେକ୍ସଚର୍ ଉପକରଣ](../tools/texture/) ବ୍ୟବହାର କରନ୍ତୁ। କଳମ ବା ଆକୃତିର ଗାର ଓ ଭରଣ ଭିତରେ ଢାଞ୍ଚା ପାଇଁ [ରଙ୍ଗ](../paints/) ଦେଖନ୍ତୁ।
 
-## Configuring Background Layers
+## ପୃଷ୍ଠଭୂମି ସ୍ତର ସେଟିଂ
 
-On the Background screen, the first set of tabs shows the layers of the background.
+ପୃଷ୍ଠଭୂମି ସ୍କ୍ରିନ୍‌ରେ ପ୍ରଥମ ଧାଡ଼ିର ଟ୍ୟାବ୍‌ରେ ପୃଷ୍ଠଭୂମିର ସ୍ତରଗୁଡ଼ିକ ଦିଶେ।
 
-To add a new layer, use the <Plus className="inline-icon"/> button.
+ନୂଆ ସ୍ତର ଯୋଗ କରିବାକୁ <Plus className="inline-icon"/> ବଟନ୍ ବ୍ୟବହାର କରନ୍ତୁ।
 
-To delete the selected layer, use the <Trash className="inline-icon"/> button.
+ବାଛିଥିବା ସ୍ତର ହଟାଇବାକୁ <Trash className="inline-icon"/> ବଟନ୍ ବ୍ୟବହାର କରନ୍ତୁ।
 
-To reorder the layers, use the <ArrowLeft className="inline-icon"/> and <ArrowRight className="inline-icon"/> buttons. Layers are drawn from left to right, so layers on the right will appear on top of layers on the left.
+ସ୍ତରର କ୍ରମ ବଦଳାଇବାକୁ <ArrowLeft className="inline-icon"/> ଓ <ArrowRight className="inline-icon"/> ବଟନ୍ ବ୍ୟବହାର କରନ୍ତୁ। ସ୍ତରଗୁଡ଼ିକ ବାମରୁ ଡାହାଣକୁ ଅଙ୍କାଯାଏ, ତେଣୁ ଡାହାଣର ସ୍ତର ବାମର ସ୍ତର ଉପରେ ଦିଶେ।
 
-## Background Layer Types
+## ପୃଷ୍ଠଭୂମି ସ୍ତରର ପ୍ରକାର
 
-There are two types of background layers: Patterns and Images/SVGs.
+ପୃଷ୍ଠଭୂମିର ସ୍ତର ଦୁଇ ପ୍ରକାର, ଢାଞ୍ଚା ଓ ଛବି/SVG।
 
-### Pattern Layers \{#pattern-layers\}
+### ନମୁନା ସ୍ତର \{#pattern-layers\}
 
-There are many different pattern templates available that you can choose from. After selecting a pattern template, you can configure the following:
+ଅନେକ ପ୍ରକାର ଢାଞ୍ଚାର ଟେମ୍ପଲେଟ୍‌ରୁ ଆପଣ ବାଛିପାରିବେ। ଢାଞ୍ଚାର ଟେମ୍ପଲେଟ୍ ବାଛିଲା ପରେ ଏହି ସେଟିଂସ୍ ବଦଳାଇପାରିବେ:
 
 #### ପୃଷ୍ଠଭୂମି
 
-- Color - The color of the background of the pattern.
-- Alpha - The alpha/opacity of the background of the pattern.
+- ରଙ୍ଗ - ଢାଞ୍ଚାର ପୃଷ୍ଠଭୂମି ରଙ୍ଗ।
+- ଆଲ୍‌ଫା - ଢାଞ୍ଚାର ପୃଷ୍ଠଭୂମିର ଆଲ୍‌ଫା/ଅସ୍ୱଚ୍ଛତା।
 
-#### Horizontal / Vertical
+#### ଭୂସମାନ୍ତର / ଲମ୍ବ
 
-These sections allow you to configure the appearance of grid lines.
+ଏହି ବିଭାଗରେ ଗ୍ରିଡ୍ ରେଖା କିପରି ଦିଶିବ ସେଟ୍ କରିପାରିବେ।
 
-- Color - The color of the grid lines.
-- Alpha - The alpha/opacity of the grid lines.
-- Width - The distance between grid lines.
-- Count - The number of grid lines in a group. To prevent grouping, use `1`.
-- Space - The distance between each group of grid lines.
-- Stroke Width - The thickness/weight of the grid lines.
+- ରଙ୍ଗ - ଗ୍ରିଡ୍ ରେଖାର ରଙ୍ଗ।
+- ଆଲ୍‌ଫା - ଗ୍ରିଡ୍ ରେଖାର ଆଲ୍‌ଫା/ଅସ୍ୱଚ୍ଛତା।
+- ପ୍ରସ୍ଥ - ଗ୍ରିଡ୍ ରେଖା ମଧ୍ୟରେ ଦୂରତା।
+- ସଂଖ୍ୟା - ଏକ ଗୋଷ୍ଠୀରେ ଗ୍ରିଡ୍ ରେଖା ସଂଖ୍ୟା। ଗୋଷ୍ଠୀ ନ କରିବାକୁ `1` ବ୍ୟବହାର କରନ୍ତୁ।
+- ଫାଙ୍କ - ଗ୍ରିଡ୍ ରେଖା ଗୋଷ୍ଠୀଗୁଡ଼ିକ ମଧ୍ୟରେ ଦୂରତା।
+- ଲାଇନ୍ ପ୍ରସ୍ଥ - ଗ୍ରିଡ୍ ରେଖାର ମୋଟେଇ।
 
-For example, to create sheet music staffs, you can use the following configuration:
+ଉଦାହରଣ ସ୍ୱରୂପ ସ୍ୱରଲିପିର ରେଖା ଆଙ୍କିବାକୁ ଏହି ବିନ୍ୟାସ ବ୍ୟବହାର କରିପାରିବେ:
 `Width: 40`, `Count: 5`, `Space: 80`
 
-### Image & SVG Layers
+### ଛବି ଓ SVG ସ୍ତର
 
-These background layer types allow you to upload an image and use it as background for the page. Images will be tiled on the canvas, and you can configure the scale of the image to make the tiles larger or smaller. To place an image as a movable canvas element instead, see [Importing](../importing/).
+ଏହି ପ୍ରକାର ସ୍ତରରେ ଛବି ଅପଲୋଡ୍ କରି ପୃଷ୍ଠାର ପୃଷ୍ଠଭୂମି ଭାବେ ବ୍ୟବହାର କରିପାରିବେ। କ୍ୟାନଭାସ୍ରେ ଛବିଟି ଟାଇଲ୍ ପରି ବାରମ୍ବାର ଦିଶିବ। ଟାଇଲ୍ ଛୋଟ ବଡ଼ କରିବାକୁ ଛବିର ସ୍କେଲ୍ ବଦଳାଇପାରିବେ। ଛବିକୁ କ୍ୟାନଭାସ୍ରେ ଘୁଞ୍ଚାଇ ହେଉଥିବା ଉପାଦାନ ଭାବେ ରଖିବାକୁ [ଆମଦାନି](../importing/) ଦେଖନ୍ତୁ।

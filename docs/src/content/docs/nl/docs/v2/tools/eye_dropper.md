@@ -1,14 +1,14 @@
 ---
-title: Eye dropper tool
+title: Pipet
 ---
 
-:::note[⚡ Action tool]
+:::note[⚡ Actiegereedschap]
 
-This is a special action tool.
-It can't be selected permanently and will run the action immediately when you click on it.
+Dit is een speciaal hulpmiddel dat een actie uitvoert.
+Je kunt het niet permanent selecteren. Zodra je erop klikt, wordt de actie uitgevoerd.
 
 :::
 
-When clicking on this tool you can find the color of the part you clicked on. The color will be copied to the clipboard. You can also choose colors directly with the [color picker](../../colors/).
+Klik met dit hulpmiddel op een plek om de kleur te bepalen. De kleur wordt naar het klembord gekopieerd. Je kunt ook rechtstreeks kleuren kiezen met de [kleurkiezer](../../colors/).
 
-If used as a [temporary tool](../#temporary-tools), the color will be applied to the primary selected tool.
+Als [tijdelijk hulpmiddel](../#temporary-tools) past de pipet de kleur toe op het geselecteerde hoofdhulpmiddel.

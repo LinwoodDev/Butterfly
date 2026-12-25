@@ -1,42 +1,42 @@
 ---
-title: Wsparcie Stylus
+title: Obsługa rysika
 ---
 
-This page collects the current stylus-input behavior in Butterfly.
+Na tej stronie opisano, jak obecnie działa obsługa rysika w Butterfly.
 
-## Supported platforms
+## Obsługiwane platformy
 
-- **Android / mobile:** Stylus input works best and is the main supported path today.
-- **Desktop (Linux):** Stylus input is currently limited by Flutter input support.
-- **Web:** Often a good fallback when desktop stylus behavior is inconsistent.
+- **Android i urządzenia mobilne** – Na tych platformach rysik działa najlepiej i ma obecnie najpełniejsze wsparcie.
+- **Komputery (Linux)** – Obsługę rysika ogranicza obecnie sposób przetwarzania danych wejściowych przez Flutter.
+- **Wersja internetowa** – Często sprawdza się, gdy rysik działa niestabilnie w aplikacji na komputer.
 
-## Stylus-related settings
+## Ustawienia rysika
 
-You can find stylus-related options in **Settings → Input → Stylus**:
+Opcje rysika znajdziesz w sekcji **Ustawienia → Urządzenia wejściowe → Rysik**.
 
-See [Settings](../settings/#inputs-and-view) for the other input and view controls.
+Pozostałe opcje wprowadzania danych i widoku opisano w rozdziale [Ustawienia](../settings/#inputs-and-view).
 
-- **Stylus-only input** (changed in 2.5): helps avoid accidental finger/touch drawing when using a stylus.
-- **Stylus-only toggle on stylus detection:** when a stylus is detected, a quick Stylus-only toggle is activated; you can still disable it in **Settings → Input → Stylus**.
-- **Ignore pressure:** useful when pressure data is unreliable. This is set to help with cases where Firefox reports incorrect pressure on first input.
-- **Input test:** lets you verify what pointer/stylus events your device is currently reporting.
+- Opcja **Tylko rysik** (zmieniona w wersji 2.5) pomaga uniknąć przypadkowych śladów po dotknięciu ekranu palcami podczas rysowania rysikiem.
+- **Pokaż przełącznik trybu Tylko rysik** – Po wykryciu rysika pojawi się przełącznik szybkiego włączania tego trybu. Możesz go wyłączyć w sekcji **Ustawienia → Urządzenia wejściowe → Rysik**.
+- Opcja **Ignoruj nacisk** przydaje się przy niewiarygodnych odczytach nacisku. Pomaga na przykład wtedy, gdy Firefox błędnie odczytuje nacisk przy pierwszym dotknięciu.
+- **Test wskaźnika** pokazuje, jakie zdarzenia wskaźnika i rysika zgłasza urządzenie.
 
-## Stylus shortcuts and pointer test
+## Skróty rysika i test wskaźnika
 
-Butterfly supports stylus shortcuts (button mappings can vary by device/OS). If shortcuts do not behave as expected, open **Input test** first and check button values:
+Butterfly obsługuje skróty rysika. Przypisanie przycisków może się różnić zależnie od urządzenia i systemu. Jeśli skróty nie działają zgodnie z oczekiwaniami, otwórz najpierw **test wskaźnika** i sprawdź wartości przycisków.
 
-You can assign the buttons to [tool activators and document actions](../shortcuts/#tool-activators).
+Do przycisków możesz przypisać [aktywowanie narzędzi i działania na dokumencie](../shortcuts/#tool-activators).
 
-- **Primary button** commonly appears as `10` (`2`)
-- **Secondary button** commonly appears as `100` (`4`) or `100000` (`32`)
+- **Przycisk główny** ma zwykle wartość `10` (`2`).
+- **Przycisk dodatkowy** ma zwykle wartość `100` (`4`) lub `100000` (`32`).
 
-These values are bit mappings from pointer button flags.
+Wartości te odpowiadają bitom przypisanym przyciskom urządzenia wskazującego.
 
-## Known framework limitations
+## Znane ograniczenia frameworka Flutter
 
-Some stylus issues come from Flutter input handling rather than Butterfly directly.
+Niektóre problemy z rysikiem wynikają ze sposobu obsługi wejścia przez Flutter.
 
-- Android S-Pen tracking issue: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846)
-- Linux stylus issue: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
+- Problem ze śledzeniem rysika S Pen na Androidzie – [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846)
+- Problem z rysikiem w systemie Linux – [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
 
-If your setup is affected, please still report it in Butterfly issues with your platform, device model, and app version.
+Jeśli problem dotyczy Twojego urządzenia, zgłoś go też w systemie śledzenia błędów Butterfly, podając platformę, model urządzenia i wersję aplikacji.

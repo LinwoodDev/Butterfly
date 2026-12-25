@@ -19,36 +19,32 @@ Aşağıdaki kodu web sitenize ekleyin:
 
 | Seçenek    | Tür                                                                                           | Varsayılan | Tanım                                                                                                                                                             |
 | ---------- | --------------------------------------------------------------------------------------------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| kaydet     | Boolean (true, false)                                                      | true       | Kaydetmeyi etkinleştirin. Eğer devre dışı bırakılırsa, yalnızca bir çıkış düğmesi gösterilir                                                      |
+| save       | Boolean (true, false)                                                      | true       | Kaydetmeyi etkinleştirin. Eğer devre dışı bırakılırsa, yalnızca bir çıkış düğmesi gösterilir                                                      |
 | editable   | Boolean (true, false)                                                      | true       | Düzenlemeyi etkinleştir. Eğer devre dışı bırakılırsa, belge salt okunur olur                                                                      |
-| fullScreen | String (enabled, layoutOnly, startInLayout, forced, disabled)              | enabled    | Configure full-screen behavior. Embeds never enter browser or system full screen automatically                                                    |
-| dil        | String (..., system, user) | user       | Belge dili. Eğer sistem ise, dil tarayıcıdan algılanacaktır. Eğer kullanıcı ise, dil kullanıcıların tercihine göre ayarlanacaktır |
-| fileName   | String                                                                                        |            | Display this file name in the embed title. It is visual only and does not change the document metadata                                            |
+| fullScreen | String (enabled, layoutOnly, startInLayout, forced, disabled)              | enabled    | Tam ekran davranışını ayarlayın. Gömülü uygulama tarayıcının veya sistemin tam ekran moduna kendiliğinden geçmez.                 |
+| language   | String (..., system, user) | user       | Belge dili. Eğer sistem ise, dil tarayıcıdan algılanacaktır. Eğer kullanıcı ise, dil kullanıcıların tercihine göre ayarlanacaktır |
+| fileName   | String                                                                                        |            | Bu dosya adını gömülü uygulamanın başlığında gösterir. Yalnızca görünümü etkiler, belgenin üst verilerini değiştirmez.            |
 
-### Full-screen modes
+### Tam ekran modları
 
-| Değer         | Initial layout | Toggle | Browser/system full screen |
-| ------------- | -------------- | ------ | -------------------------- |
-| enabled       | Normal         | Evet   | When enabled by the user   |
-| layoutOnly    | Normal         | Evet   | Asla                       |
-| startInLayout | Tam ekran      | Evet   | Asla                       |
-| forced        | Tam ekran      | Hayır  | Asla                       |
-| disabled      | Normal         | Hayır  | Asla                       |
+| Değer         | Başlangıç düzeni | Aç/kapat | Tarayıcı veya sistem tam ekranı |
+| ------------- | ---------------- | -------- | ------------------------------- |
+| enabled       | Normal           | Evet     | Kullanıcı etkinleştirdiğinde    |
+| layoutOnly    | Normal           | Evet     | Asla                            |
+| startInLayout | Tam ekran        | Evet     | Asla                            |
+| forced        | Tam ekran        | Hayır    | Asla                            |
+| disabled      | Normal           | Hayır    | Asla                            |
 
-## Messaging
+## Mesajlaşma
 
-The embed uses browser `postMessage` events. Only the direct parent window can
-send commands. Butterfly pins the parent's HTTP(S) origin from the referrer or,
-when the referrer is unavailable, the first parent message. With no referrer,
-send a command such as `getViewState` before expecting automatic notifications.
-Messages from other windows, changed parent origins, and opaque origins are
-ignored. Send messages to the iframe with
-`iframe.contentWindow.postMessage({ type, message }, origin)`. Butterfly sends
-messages back to the parent window with the same shape:
-`{ type: string, message?: unknown }`.
+Gömülü uygulama tarayıcının `postMessage` olaylarını kullanır. Yalnızca doğrudan üst pencere komut gönderebilir. Butterfly üst pencerenin HTTP(S) kaynağını yönlendiren sayfa bilgisinden belirleyip sabitler. Bu bilgi yoksa üst pencereden gelen ilk tanınan komutun kaynağını kullanır.
+Başka pencerelerden veya değişen kaynaklardan gelen iletiler yok sayılır.
 
-See the [embedding example](/community/embed-example/) for a live page that sends
-messages to the iframe and listens for messages from it.
+Tarayıcı yönlendiren sayfa bilgisini iletmiyorsa bildirimleri etkinleştirmek için düzenleyici yüklendiğinde `getViewState` gibi bir komut gönderin. Dosya tabanlı bir Joplin panelinin kaynağı da opak olabilir. Bu durumda kaynak `"null"` olarak bildirilir. Butterfly bu kaynağı yalnızca daha önce bir HTTP(S) kaynağı sabitlenmemişse kabul eder. Tarayıcı opak bir kaynağı adıyla hedefleyemediği için bu durumda belge verileri dahil tüm yanıtlar `*` hedef kaynağıyla doğrudan üst pencereye gönderilir.
+
+iframe’e ileti göndermek için `iframe.contentWindow.postMessage({ type, message }, origin)` kullanın. Butterfly, üst pencereye aynı yapıda iletiler gönderir: `{ type: string, message?: unknown }`.
+
+iframe’e ileti gönderen ve ondan gelen iletileri dinleyen canlı bir sayfa için [gömme örneğine](/community/embed-example/) bakın.
 
 ```html
 <iframe
@@ -135,15 +131,13 @@ messages to the iframe and listens for messages from it.
 </script>
 ```
 
-To load document bytes into the embed, send an array of byte values:
+Belgeyi gömülü uygulamaya yüklemek için bayt değerlerini bir dizi olarak gönderin.
 
 ```javascript
 sendToButterfly('setData', documentBytes);
 ```
 
-The view is separate from the document bytes. To save and restore the same
-camera view, request `getViewState` and store its response with the bytes. Pass
-both to `setData` when loading the document:
+Görünüm, belgenin baytlarından ayrı tutulur. Aynı kamera görünümünü kaydedip geri yüklemek için `getViewState` yöntemini çağırın ve yanıtı belge baytlarıyla birlikte saklayın. Belgeyi yüklerken ikisini de `setData` yöntemine iletin.
 
 ```javascript
 // Use the message from the getViewState response, or a stored viewChange event.
@@ -153,12 +147,9 @@ sendToButterfly('setData', {
 });
 ```
 
-Sending both in one `setData` message applies the view after the replacement
-document loads. To move the current embed without replacing its document, use
-`setViewState` instead.
+İkisini tek bir `setData` iletisiyle gönderirseniz görünüm yeni belge yüklendikten sonra uygulanır. Belgeyi değiştirmeden gömülü uygulamanın görünümünü taşımak için `setViewState` kullanın.
 
-To replace the current document with a new blank document without reloading the
-iframe, send either of these messages:
+iframe’i yeniden yüklemeden geçerli belgenin yerine yeni ve boş bir belge açmak için aşağıdaki iletilerden birini gönderin.
 
 ```javascript
 sendToButterfly('reset');
@@ -168,141 +159,133 @@ sendToButterfly('setData', null);
 
 ## Etkinlikler
 
-Listen for events with `window.addEventListener('message', ...)`.
+Olayları `window.addEventListener('message', ...)` ile dinleyin.
 
-### kaydet
+### save
 
-> The `save` event is emitted when the user clicks the save button.
-
-Parametreler:
-
-- `message` (Type `List<int>`): The data of the document.
-
-### çıkış
-
-> The `exit` event is emitted when the user clicks the exit button.
+> Kullanıcı kaydet düğmesine tıkladığında `save` olayı gönderilir.
 
 Parametreler:
 
-- `message` (Type `List<int>`): The data of the document.
+- `message` (tür: `List<int>`): Belge verileri.
+
+### exit
+
+> Kullanıcı çıkış düğmesine tıkladığında `exit` olayı gönderilir.
+
+Parametreler:
+
+- `message` (tür: `List<int>`): Belge verileri.
 
 ### change
 
-> The `change` event is emitted when the user changes the document.
+> Kullanıcı belgeyi değiştirdiğinde `change` olayı gönderilir.
 
 Parametreler:
 
-- `message` (Type `List<int>`): The data of the document.
+- `message` (tür: `List<int>`): Belge verileri.
 
 ### viewChange
 
-> The `viewChange` event is emitted after the camera position, zoom, or rotation changes. Events are debounced while the view is moving.
+> Kameranın konumu, yakınlaştırma düzeyi veya açısı değiştiğinde `viewChange` olayı gönderilir. Görünüm hareket ederken art arda gelen olaylar birleştirilir.
 
 Parametreler:
 
-- `message` (Type `Object`): `{ x, y, zoom, rotation }` for the current view.
+- `message` (tür: `Object`): Geçerli görünüm için `{ x, y, zoom, rotation }`.
 
 ## Yöntemler
 
-Call methods with `iframe.contentWindow.postMessage(...)`. Methods that return
-data send another message back with the same `type`.
+Yöntemleri `iframe.contentWindow.postMessage(...)` ile çağırın. Veri döndüren yöntemler, yanıt olarak aynı `type` değerini taşıyan bir ileti gönderir.
 
 ### getData
 
-> The `getData` method returns the data of the document.
+> `getData` yöntemi belgenin verilerini döndürür.
 
 Tür
-Returns: `List<int>`
+Dönüş değeri: `List<int>`
 
 ### getViewState
 
-> The `getViewState` method returns the current camera view.
+> `getViewState` yöntemi geçerli kamera görünümünü döndürür.
 
 Tür
-Returns: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
-`x` and `y` are document coordinates of the view origin, `zoom` is a scale
-between `0.1` and `10`, and `rotation` is in radians.
+Dönüş değeri: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
+`x` ve `y`, görünümün başlangıç noktasının belgedeki koordinatlarıdır. `zoom` değeri `0.1` ile `10` arasında bir ölçektir. `rotation` radyan cinsindendir.
 
 ### setViewState
 
-> The `setViewState` method moves the current camera without changing the document.
+> `setViewState` yöntemi belgeyi değiştirmeden kamerayı taşır.
 
 Parametreler:
 
-- `viewState` (Type `Object`): `{ x, y, zoom, rotation }`. All fields are required and must be finite numbers. Zoom must be between `0.1` and `10`.
+- `viewState` (tür: `Object`): `{ x, y, zoom, rotation }`. Tüm alanlar zorunludur ve sonlu sayılar içermelidir. Yakınlaştırma düzeyi `0.1` ile `10` arasında olmalıdır.
 
 ### getThumbnail
 
-> The `getThumbnail` method returns the document's captured thumbnail without rendering the canvas.
+> `getThumbnail` yöntemi tuvali yeniden işlemeden belgenin kayıtlı küçük resmini döndürür.
 
-Pass `"png"` or `{ format: "png" }` to receive a Base64 encoded PNG. Pass
-`"svg"` or `{ format: "svg" }` to receive an SVG containing the captured PNG.
-The SVG is a raster image wrapper, not a vector rendering. If the document has
-no captured thumbnail, the response is `null`. Use `render` or `renderSVG` to
-export the current canvas view instead.
+Base64 ile kodlanmış bir PNG almak için `"png"` veya `{ format: "png" }` gönderin. Kayıtlı PNG’yi içeren bir SVG almak için `"svg"` veya `{ format: "svg" }` gönderin.
+Bu SVG, piksel tabanlı bir görüntüyü kapsar. Görüntüyü vektörlere dönüştürmez. Belgenin kayıtlı küçük resmi yoksa yanıt `null` olur. Tuvalin geçerli görünümünü dışa aktarmak için `render` veya `renderSVG` kullanın.
 
-Returns: `String | null`
+Dönüş değeri: `String | null`
 
 ### setData
 
-> The `setData` method replaces the document, or creates a new blank document when passed `null`.
+> `setData` yöntemi belgeyi değiştirir. `null` ile çağrıldığında yeni ve boş bir belge oluşturur.
 
 Parametreler:
 
-- `data` (Type `List<int> | { data: List<int>, viewState?: Object } | null`): The document bytes, an object containing the bytes and an optional camera view, or `null` to reset it. Invalid view states return an `error` message and leave the current document in place.
+- `data` (tür: `List<int> | { data: List<int>, viewState?: Object } | null`): Belge baytları, baytlarla birlikte isteğe bağlı bir kamera görünümü içeren nesne veya sıfırlamak için `null`. Geçersiz bir görünüm durumu `error` iletisi döndürür ve geçerli belgeyi değiştirmez.
 
 ### reset
 
-> The `reset` method replaces the current document with a new blank document.
+> `reset` yöntemi geçerli belgenin yerine yeni ve boş bir belge açar.
 
 Tür
 
 ### render
 
-> The `render` method renders the document to a png image.
+> `render` yöntemi belgeyi PNG görüntüsüne dönüştürür.
 
-All parameters are optional. With no camera or size parameters, Butterfly
-exports the current visible canvas view. To export from the document origin,
-set `x: 0`, `y: 0`, `scale: 1`, and `rotation: 0` together with the desired
-output size.
+Tüm parametreler isteğe bağlıdır. Kamera veya boyut parametreleri verilmezse Butterfly tuvalin o anda görünen kısmını dışa aktarır. Belgenin başlangıç noktasından dışa aktarmak için istediğiniz çıktı boyutuyla birlikte `x: 0`, `y: 0`, `scale: 1` ve `rotation: 0` değerlerini kullanın.
 
-Padding expands the output dimensions: the final width is `width + left + right`
-and the final height is `height + top + bottom`.
+Kenar boşlukları çıktıyı büyütür. Son genişlik `width + left + right`, son yükseklik ise `height + top + bottom` olur.
+
+Hem `render` hem de `renderSVG` için kamera ayarları, boyutlar ve kenar boşluklarında sonlu sayılar kullanın. Genişlik, yükseklik ve ölçek sıfırdan büyük olmalıdır.
+Geçersiz seçenekler veya görüntünün oluşturulamaması `error` olayıyla bildirilir. `message.method` komutu belirtir, `message.message` ise sorunu açıklar.
 
 Parametreler:
 
-| Parameter          | Tür       | Varsayılan              | Tanım                                                                                       |
-| ------------------ | --------- | ----------------------- | ------------------------------------------------------------------------------------------- |
-| `x`                | `Number`  | Current view x          | Document x position of the exported view.                                   |
-| `y`                | `Number`  | Current view y          | Document y position of the exported view.                                   |
-| `width`            | `Number`  | Current viewport width  | Output width in pixels.                                                     |
-| `height`           | `Number`  | Current viewport height | Output height in pixels.                                                    |
-| `scale`            | `Number`  | Current zoom            | Camera zoom used for the export.                                            |
-| `rotation`         | `Number`  | Current rotation        | Camera rotation in radians.                                                 |
-| `padding`          | `Object`  | All sides `0`           | Extra output pixels added with `top`, `right`, `bottom`, and `left` fields. |
-| `renderBackground` | `Boolean` | `true`                  | Whether to include the document background.                                 |
+| Parametre          | Tür       | Varsayılan                          | Tanım                                                                                     |
+| ------------------ | --------- | ----------------------------------- | ----------------------------------------------------------------------------------------- |
+| `x`                | `Number`  | Geçerli görünümün x koordinatı      | Dışa aktarılan görünümün belgedeki x konumu.                              |
+| `y`                | `Number`  | Geçerli görünümün y koordinatı      | Dışa aktarılan görünümün belgedeki y konumu.                              |
+| `width`            | `Number`  | Geçerli görünüm alanının genişliği  | Piksel cinsinden çıktı genişliği.                                         |
+| `height`           | `Number`  | Geçerli görünüm alanının yüksekliği | Piksel cinsinden çıktı yüksekliği.                                        |
+| `scale`            | `Number`  | Geçerli yakınlaştırma düzeyi        | Dışa aktarımda kullanılan kamera yakınlaştırma düzeyi.                    |
+| `rotation`         | `Number`  | Geçerli döndürme açısı              | Kameranın radyan cinsinden dönme açısı.                                   |
+| `padding`          | `Object`  | Tüm kenarlar `0`                    | `top`, `right`, `bottom` ve `left` alanlarıyla çıktıya eklenen pikseller. |
+| `renderBackground` | `Boolean` | `true`                              | Belge arka planının eklenip eklenmeyeceği.                                |
 
-Returns: `String` (Base64 encoded image)
+Dönüş değeri: `String` (Base64 ile kodlanmış görüntü)
 
 ### renderSVG
 
-> The `renderSVG` method renders the document to a svg image.
+> `renderSVG` yöntemi belgeyi SVG görüntüsüne dönüştürür.
 
-It accepts the same optional view parameters as `render`. Omitting them exports
-the current visible canvas view; explicitly setting an identity camera exports
-from the document origin.
+`render` ile aynı isteğe bağlı görünüm parametrelerini kabul eder. Parametreleri belirtmezseniz tuvalin görünen kısmı dışa aktarılır. Kamerayı dönüşüm uygulanmayacak şekilde ayarlarsanız dışa aktarım belgenin başlangıç noktasından başlar.
 
 Parametreler:
 
-| Parameter          | Tür       | Varsayılan              | Tanım                                                                                       |
-| ------------------ | --------- | ----------------------- | ------------------------------------------------------------------------------------------- |
-| `x`                | `Number`  | Current view x          | Document x position of the exported view.                                   |
-| `y`                | `Number`  | Current view y          | Document y position of the exported view.                                   |
-| `width`            | `Number`  | Current viewport width  | Output width in pixels.                                                     |
-| `height`           | `Number`  | Current viewport height | Output height in pixels.                                                    |
-| `scale`            | `Number`  | Current zoom            | Camera zoom used for the export.                                            |
-| `rotation`         | `Number`  | Current rotation        | Camera rotation in radians.                                                 |
-| `padding`          | `Object`  | All sides `0`           | Extra output pixels added with `top`, `right`, `bottom`, and `left` fields. |
-| `renderBackground` | `Boolean` | `true`                  | Whether to include the document background.                                 |
+| Parametre          | Tür       | Varsayılan                          | Tanım                                                                                     |
+| ------------------ | --------- | ----------------------------------- | ----------------------------------------------------------------------------------------- |
+| `x`                | `Number`  | Geçerli görünümün x koordinatı      | Dışa aktarılan görünümün belgedeki x konumu.                              |
+| `y`                | `Number`  | Geçerli görünümün y koordinatı      | Dışa aktarılan görünümün belgedeki y konumu.                              |
+| `width`            | `Number`  | Geçerli görünüm alanının genişliği  | Piksel cinsinden çıktı genişliği.                                         |
+| `height`           | `Number`  | Geçerli görünüm alanının yüksekliği | Piksel cinsinden çıktı yüksekliği.                                        |
+| `scale`            | `Number`  | Geçerli yakınlaştırma düzeyi        | Dışa aktarımda kullanılan kamera yakınlaştırma düzeyi.                    |
+| `rotation`         | `Number`  | Geçerli döndürme açısı              | Kameranın radyan cinsinden dönme açısı.                                   |
+| `padding`          | `Object`  | Tüm kenarlar `0`                    | `top`, `right`, `bottom` ve `left` alanlarıyla çıktıya eklenen pikseller. |
+| `renderBackground` | `Boolean` | `true`                              | Belge arka planının eklenip eklenmeyeceği.                                |
 
-Returns: `String` (SVG)
+Dönüş değeri: `String` (SVG)

@@ -1,33 +1,33 @@
 ---
-title: Exporting
+title: Ekspor
 ---
 
-Use **Export** in the Butterfly menu while a document is open. Pick a Butterfly note format when you want to preserve the note for later editing, or choose an output format to share its appearance with another app.
+Saat dokumen terbuka, gunakan **Ekspor** di menu Butterfly. Pilih format catatan Butterfly agar catatan dapat disunting kembali, atau pilih format keluaran untuk membagikan tampilannya ke aplikasi lain.
 
-| Format                                     | Use it for                                                                                   |
-| ------------------------------------------ | -------------------------------------------------------------------------------------------- |
-| Packaged file (`.bfly`) | A compact, editable Butterfly note.                                          |
-| Raw file (`.tbfly`)     | An editable, text based Butterfly note that works well with version control. |
-| Gambar                                     | A raster picture of the selected view or page.                               |
-| SVG                                        | A vector export of the selected view or page.                                |
-| PDF                                        | One or more pages or areas for printing or sharing.                          |
-| Xournal++                                  | Moving a copy of the note to Xournal++.                                      |
+| Format                                       | Kegunaan                                                                                            |
+| -------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| Berkas terpaket (`.bfly`) | Catatan Butterfly ringkas yang dapat disunting.                                     |
+| Berkas mentah (`.tbfly`)  | Catatan Butterfly berbasis teks yang dapat disunting dan cocok untuk kontrol versi. |
+| Gambar                                       | Gambar raster dari tampilan atau halaman yang dipilih.                              |
+| SVG                                          | Ekspor vektor dari tampilan atau halaman yang dipilih.                              |
+| PDF                                          | Satu atau beberapa halaman atau area untuk dicetak atau dibagikan.                  |
+| Xournal++                                    | Memindahkan salinan catatan ke Xournal++.                                           |
 
-See [Storage](../storage/#supported-file-types) for more about Butterfly note files. Image, SVG, PDF, and Xournal++ exports should be treated as output copies rather than substitutes for your editable Butterfly note.
+Lihat [Penyimpanan](../storage/#supported-file-types) untuk informasi lebih lanjut tentang berkas catatan Butterfly. Anggap hasil ekspor gambar, SVG, PDF, dan Xournal++ sebagai salinan keluaran. Tetap simpan catatan Butterfly yang dapat disunting.
 
-## Export an image or SVG {#export-an-image-or-svg}
+## Mengekspor gambar atau SVG {#export-an-image-or-svg}
 
-1. Open the Butterfly menu and choose **Export → Image** or **Export → SVG**.
-2. In the preview dialog, select **View** to use the current viewport or **Page** to fit the page content.
-3. Adjust the position, size, scale, rotation, or padding if needed. Image exports also have image specific options.
-4. Choose **Export** to save the file. **Share** is offered on supported platforms.
+1. Buka menu Butterfly dan pilih **Ekspor → Gambar** atau **Ekspor → SVG**.
+2. Di dialog pratinjau, pilih **Tampilan** untuk menggunakan area tampilan saat ini atau **Halaman** untuk menyesuaikan dengan konten halaman.
+3. Sesuaikan posisi, ukuran, skala, rotasi, atau jarak dalam jika perlu. Ekspor gambar juga menyediakan opsi khusus gambar.
+4. Pilih **Ekspor** untuk menyimpan berkas. Opsi **Bagikan** tersedia pada platform yang mendukungnya.
 
-The pin button in this dialog adds an Export action to the document toolbar using the current settings. Selecting that action opens the export dialog again, so you can review it before saving.
+Tombol sematkan di dialog ini menambahkan tindakan Ekspor dengan pengaturan saat ini ke bilah alat dokumen. Memilih tindakan tersebut akan membuka kembali dialog ekspor agar Anda dapat memeriksanya sebelum menyimpan.
 
-You can also use an [area](../areas/) to define a particular region of the canvas for export.
+Anda juga dapat menggunakan [area](../areas/) untuk menentukan wilayah kanvas yang akan diekspor.
 
-## Export a PDF {#export-a-pdf}
+## Ekspor sebagai PDF {#export-a-pdf}
 
-Choose **Export → PDF**. The PDF dialog contains a list of areas to export. Add areas from the document, adjust their order and settings, and export the result. You can save the area list as a preset and reuse an existing preset later.
+Pilih **Ekspor → PDF**. Dialog PDF berisi daftar area yang akan diekspor. Tambahkan area dari dokumen, sesuaikan urutan dan pengaturannya, lalu ekspor hasilnya. Anda dapat menyimpan daftar area sebagai prasetel dan menggunakan kembali prasetel yang ada nanti.
 
-PDF export is useful when you need fixed pages from Butterfly's infinite canvas. Set up [areas](../areas/) around the content you want on each output page before exporting.
+Ekspor PDF berguna jika Anda membutuhkan halaman berukuran tetap dari kanvas tanpa batas Butterfly. Sebelum mengekspor, buat [area](../areas/) yang mengelilingi konten yang diinginkan pada setiap halaman keluaran.

@@ -1,26 +1,26 @@
 ---
-title: Importing
+title: आयात
 ---
 
-Butterfly can bring documents and media into an open note. Open **Add** in the document toolbar and choose an item in the **Import** section. The available entries depend on your device; the file picker can offer more formats than the quick entries shown in the catalog.
+Butterfly में आप खुले हुए नोट में दस्तावेज़ और मीडिया जोड़ सकते हैं। दस्तावेज़ के टूलबार में **जोड़ें** खोलें और **आयात करें** अनुभाग में कोई आइटम चुनें। उपलब्ध विकल्प आपके डिवाइस पर निर्भर हैं। फ़ाइल चुनते समय कैटलॉग में दिखने वाले त्वरित विकल्पों से ज़्यादा प्रारूप मिल सकते हैं।
 
-## Choose a source
+## स्रोत चुनें
 
-- **File** opens the file picker for supported documents and media. You can select multiple images and import them together.
-- **OneNote** selects a `.one` section or `.onepkg` notebook package. See the [OneNote guide](../onenote/) for export steps and conversion limits.
-- **Camera** captures an image on devices that provide a camera.
+- **फ़ाइल** से समर्थित दस्तावेज़ और मीडिया चुनने का डायलॉग खुलता है। आप कई इमेज चुनकर एक साथ आयात कर सकते हैं।
+- **OneNote** से `.one` अनुभाग या `.onepkg` नोटबुक पैकेज चुना जाता है। निर्यात के चरणों और प्रारूप बदलने की सीमाओं के लिए [OneNote गाइड](../onenote/) देखें।
+- **कैमरा** कैमरे वाले डिवाइस पर तस्वीर लेता है।
 
-The import workflow also supports Butterfly notes (`.bfly` and `.tbfly`), Xournal++ (`.xopp`), Markdown, images, SVG, and PDF. The [storage guide](../storage/#supported-file-types) explains the two Butterfly note formats.
+आप Butterfly नोट (`.bfly` और `.tbfly`), Xournal++ (`.xopp`), Markdown, इमेज, SVG और PDF भी आयात कर सकते हैं। [स्टोरेज गाइड](../storage/#supported-file-types) में Butterfly नोट के दोनों प्रारूपों की जानकारी है।
 
-## Place content on the canvas
+## कैनवस पर सामग्री रखें
 
-1. Open the note where you want the content.
-2. Choose **Add → Import**, then select a source and file.
-3. Follow the import dialog. Some formats have additional options before you confirm.
-4. Place or adjust the imported content on the canvas as needed.
+1. वह नोट खोलें जिसमें आप सामग्री जोड़ना चाहते हैं।
+2. **जोड़ें → आयात करें** चुनें, फिर स्रोत और फ़ाइल चुनें।
+3. आयात डायलॉग के निर्देशों का पालन करें। कुछ प्रारूपों में पुष्टि करने से पहले अतिरिक्त विकल्प मिलते हैं।
+4. ज़रूरत के अनुसार आयात की गई सामग्री को कैनवस पर रखें या उसमें बदलाव करें।
 
-For repeated imports of the same type, use the pin button beside an import entry in **Add**. The resulting toolbar tool starts that import when used on the canvas, at the position you choose. You can change its import type from the tool properties.
+एक ही प्रकार की सामग्री बार-बार आयात करने के लिए **जोड़ें** में आयात विकल्प के पास पिन बटन दबाएँ। इससे टूलबार में जुड़ा टूल कैनवस पर आपकी चुनी हुई जगह पर आयात शुरू करता है। टूल के गुणों में आप आयात का प्रकार बदल सकते हैं।
 
-When selecting multiple images through **File** or an image import tool, Butterfly arranges them vertically in selection order. Place the group on the canvas in one step; each image remains separately editable afterward.
+**फ़ाइल** या इमेज आयात टूल से कई इमेज चुनने पर Butterfly उन्हें चयन के क्रम में ऊपर से नीचे रखता है। पूरे समूह को एक साथ कैनवस पर रखें। बाद में हर इमेज को अलग से संपादित किया जा सकता है।
 
-An imported SVG is placed as an image rather than being converted into separate editable Butterfly shapes. If you need to keep editing the original Butterfly note, import or open a `.bfly` or `.tbfly` file instead. To produce files for another app, see [Exporting](../exporting/).
+आयात की गई SVG एक इमेज के रूप में रखी जाती है। वह Butterfly की अलग-अलग संपादन योग्य आकृतियों में नहीं बदलती। अगर आपको मूल Butterfly नोट में और बदलाव करने हैं, तो `.bfly` या `.tbfly` फ़ाइल आयात करें या खोलें। दूसरे ऐप के लिए फ़ाइलें बनाने का तरीका जानने के लिए [निर्यात करना](../exporting/) देखें।

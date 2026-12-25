@@ -1,26 +1,26 @@
 ---
-title: Laser tool
+title: Ferramenta «Laser»
 ---
 
-With this tool you can draw on this paper temporarily. Depois de um tempo, o sorteio desaparece.
-Add a new drawing to the paper to cancel the previous laser stroke.
+Esta ferramenta permite desenhar temporariamente no papel. Depois de um tempo, o sorteio desaparece.
+Desenhe novamente no papel para apagar o traço de laser anterior.
 
-For marks that should remain in the document, use the [Pen tool](../pen/) instead.
+Para deixar marcas permanentes no documento, use a [ferramenta Caneta](../pen/).
 
 ## Configuração
 
-|            Propriedade |        Padrão       | Descrição                                                                                                             |
-| ---------------------: | :-----------------: | :-------------------------------------------------------------------------------------------------------------------- |
-|                    Cor |       Vermelho      | The color that will be drawn.                                                                         |
-|     Espessura do traço |          5          | The width of the stroke.                                                                              |
-|               Diluição | 0.4 | The effect of pressure on the stroke size. Set it to `0` for a constant stroke width. |
-|                Duração |          5          | The duration in seconds that the drawing will stay visible.                                           |
-| Duração do ocultamento | 0.5 | How long the laser stroke takes to disappear.                                                         |
-|               Animação |         Fade        | The animation used when the laser stroke disappears.                                                  |
+|            Propriedade |        Padrão       | Descrição                                                                                                           |
+| ---------------------: | :-----------------: | :------------------------------------------------------------------------------------------------------------------ |
+|                    Cor |       Vermelho      | Cor usada para desenhar.                                                                            |
+|     Espessura do traço |          5          | Espessura do traço.                                                                                 |
+|               Diluição | 0.4 | Efeito da pressão na espessura do traço. Use `0` para manter a espessura constante. |
+|                Duração |          5          | Tempo em segundos durante o qual o desenho fica visível.                                            |
+| Duração do ocultamento | 0.5 | Tempo que o traço de laser demora a desaparecer.                                                    |
+|               Animação |      Desvanecer     | Animação usada quando o traço de laser desaparece.                                                  |
 
-## Animation modes
+## Modos de animação
 
-|    Mode | Descrição                                                           |
-| ------: | :------------------------------------------------------------------ |
-|    Fade | The stroke fades out after the duration has passed. |
-| Caminho | The stroke disappears along the drawn path.         |
+|       Modo | Descrição                                                              |
+| ---------: | :--------------------------------------------------------------------- |
+| Desvanecer | O traço desaparece gradualmente após o tempo definido. |
+|    Caminho | O traço desaparece ao longo do caminho desenhado.      |

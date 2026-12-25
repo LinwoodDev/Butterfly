@@ -1,26 +1,28 @@
 ---
-title: Selfhosting
+title: Selbst hosten
 ---
 
 ![Stabile Release-Version](https://img.shields.io/badge/dynamic/yaml?color=c4840d&label=Stable&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fstable%2Fapp%2Fpubspec.yaml&style=for-the-badge)
 ![Nightly-Release-Version](https://img.shields.io/badge/dynamic/yaml?color=f7d28c&label=Nightly&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fnightly%2Fapp%2Fpubspec.yaml&style=for-the-badge)
 
-Es ist sehr einfach, Ihren eigenen Schmetterlings-Webserver zu beherbergen.
+Sie können ganz einfach einen eigenen Webserver für Butterfly betreiben.
 
 ## Einfacher Server
 
-Installieren Sie Flutter und bauen Sie die App aus:
+Installieren Sie Flutter und [Rust mit rustup](https://rustup.rs). Bereiten Sie die Web-Werkzeuge einmalig vor und starten Sie den Build dann im Stammverzeichnis des Repositorys. Flutter kopiert den generierten OneNote-Parser aus `app/web/pkg` in die Release-Version.
 
 ```bash
+rustup target add wasm32-unknown-unknown
+cargo install wasm-pack --version 0.15.0 --locked
+dart pub get -C tools
 cd app
 flutter pub get
-flutter build web
+dart ../tools/build_onenote_web.dart
+flutter build web --no-pub --wasm --no-deprecated-js-interop --release --no-web-resources-cdn
+dart ../tools/build_web_service_worker.dart
 ```
 
-Serve files from `app/build/web` and fall back to `index.html` when no file
-matches the URL. This lets users open and reload direct links such as `/embed`
-and `/local/...`. For Wasm builds, serve `.mjs` as `application/javascript` and
-`.wasm` as `application/wasm`.
+Stellen Sie die Dateien aus `app/build/web` bereit. Wenn keine Datei zur URL passt, liefern Sie `index.html` aus. So lassen sich Direktlinks wie `/embed` und `/local/...` öffnen und neu laden. Stellen Sie bei Wasm-Builds `.mjs` als `application/javascript` und `.wasm` als `application/wasm` bereit.
 
 ## Docker
 
@@ -44,5 +46,5 @@ Starte den Server mit: `docker run -p 8080:80 -d linwooddev/butterfly`.
 
 ### Selbst bauen
 
-Clone the repository and run `docker build -t linwood-butterfly .` from its root.
+Klonen Sie das Repository und führen Sie im Stammverzeichnis `docker build -t linwood-butterfly .` aus.
 Starte den Server mit: `docker run -p 8080:80 -d linwood-butterfly`.

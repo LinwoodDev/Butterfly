@@ -1,35 +1,35 @@
 ---
-title: Table tool
+title: Strumento Tabella
 ---
 
-Use the Table tool to add a grid of cells to the canvas. Add it from **Add → Surfaces**, select it, then tap or click an empty spot to create a table. The default table has three rows and three columns. Its initial size follows the row and column count unless you set a fixed width or height in the tool properties.
+Usa lo strumento Tabella per aggiungere alla tela una griglia di celle. Aggiungilo da **Aggiungi → Superficie**, selezionalo e tocca o fai clic in un punto vuoto per creare una tabella. La tabella predefinita ha tre righe e tre colonne. Le dimensioni iniziali dipendono dal numero di righe e colonne, a meno che tu non imposti una larghezza o un’altezza fissa nelle proprietà dello strumento.
 
-## Configure the tool
+## Configurare lo strumento
 
-Select the Table tool again to open its properties. You can set the number of rows and columns, width and height, border color, stroke width and style, fill color, and whether its appearance depends on zoom. Use the [color picker](../../colors/) for border and fill colors. These settings apply to tables you create with that tool.
+Seleziona di nuovo lo strumento Tabella per aprirne le proprietà. Puoi impostare numero di righe e colonne, larghezza e altezza, colore del bordo, spessore e stile del tratto, colore di riempimento e dipendenza dell’aspetto dallo zoom. Usa il [selettore dei colori](../../colors/) per i bordi e il riempimento. Queste impostazioni si applicano alle tabelle create con lo strumento.
 
-## Edit an existing table
+## Modificare una tabella esistente
 
-- Select a cell with the Table tool. Drag across cells to select a range.
-- Open a cell's context menu to insert a row above or below it, insert a column before or after it, or delete its row or column. A table must retain at least one row and one column.
-- Open **Properties** from the context menu to change the selected cell's fill, borders, row height, or column width. Changes to row height and column width affect the corresponding row or column.
-- Select a border line to edit the full line. Select the same line again to target one border segment. Open **Properties** to change its color, width, or stroke style.
-- Drag an internal border to resize adjacent rows or columns.
+- Seleziona una cella con lo strumento Tabella. Trascina su più celle per selezionare un intervallo.
+- Dal menu contestuale di una cella puoi inserire una riga sopra o sotto, una colonna prima o dopo oppure eliminare la riga o la colonna della cella. La tabella deve conservare almeno una riga e una colonna.
+- Apri **Proprietà** dal menu contestuale per modificare il riempimento, i bordi, l’altezza della riga o la larghezza della colonna della cella selezionata. Le modifiche all’altezza o alla larghezza interessano l’intera riga o colonna corrispondente.
+- Seleziona una linea di bordo per modificarla per intero. Seleziona di nuovo la stessa linea per intervenire su un solo segmento. Apri **Proprietà** per cambiarne colore, spessore o stile del tratto.
+- Trascina un bordo interno per ridimensionare le righe o le colonne adiacenti.
 
-To change the whole table, select the table element and use its properties to change the row and column counts, border, and fill. Use the [Select tool](../select/) for moving or arranging the table with other canvas elements.
+Per modificare tutta la tabella, selezionala e usa le proprietà per cambiare il numero di righe e colonne, il bordo e il riempimento. Usa lo [strumento di selezione](../select/) per spostare la tabella o disporla rispetto agli altri elementi della tela.
 
-The Table tool creates a visual grid. It does not provide spreadsheet formulas or text editing inside cells; add [labels](../label/) separately if you need text over a table.
+Lo strumento Tabella crea una griglia visiva. Non offre formule da foglio di calcolo o modifica del testo nelle celle. Aggiungi [etichette](../label/) separate per posizionare testo sopra la tabella.
 
 ## Configurazione
 
-These settings apply to new tables. Select an existing table to edit that element's properties.
+Queste impostazioni si applicano alle nuove tabelle. Seleziona una tabella esistente per modificarne le proprietà.
 
-| Proprietà             | Predefinito           | Descrizione                                                                                                                         |
-| --------------------- | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Riga                  | 3                     | Initial number of rows.                                                                                             |
-| Colonne               | 3                     | Initial number of columns.                                                                                          |
-| Larghezza             | 0                     | Fixed table width; `0` uses the default width based on the columns.                                                 |
-| Altezza               | 0                     | Fixed table height; `0` uses the default height based on the rows.                                                  |
-| Border                | Black, solid, width 1 | Color, width, and stroke style of table borders. Non-solid styles also expose dash and gap lengths. |
-| Riempi                | Trasparente           | Table background color and alpha.                                                                                   |
-| Dipendente dallo zoom | Off                   | Changes table creation size based on the zoom level.                                                                |
+| Proprietà             | Predefinito                       | Descrizione                                                                                                                                                                        |
+| --------------------- | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Riga                  | 3                                 | Numero iniziale di righe.                                                                                                                                          |
+| Colonne               | 3                                 | Numero iniziale di colonne.                                                                                                                                        |
+| Larghezza             | 0                                 | Larghezza fissa della tabella. Con `0` si usa la larghezza predefinita basata sulle colonne.                                                       |
+| Altezza               | 0                                 | Altezza fissa della tabella. Con `0` si usa l’altezza predefinita basata sulle righe.                                                              |
+| Bordo                 | Nero, tratto continuo, spessore 1 | Colore, spessore e stile del tratto dei bordi della tabella. Per i tratti discontinui puoi regolare anche la lunghezza dei trattini e degli spazi. |
+| Riempi                | Trasparente                       | Colore di sfondo e valore alfa della tabella.                                                                                                                      |
+| Dipendente dallo zoom | Disattivato                       | Adatta le dimensioni iniziali della tabella al livello di zoom.                                                                                                    |

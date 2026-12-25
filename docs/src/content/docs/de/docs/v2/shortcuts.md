@@ -1,211 +1,206 @@
 ---
-title: Verknüpfungen
+title: Tastenkürzel
 ---
 
-Shortcuts are a way to map specific inputs to an action that influences the editor.
+Mit Kurzbefehlen können Sie Eingaben bestimmten Aktionen im Editor zuordnen.
 
-## Configure shortcuts {#configure}
+## Kurzbefehle einrichten {#configure}
 
-To begin, go to `Settings` → `Inputs` and then select the input method you want to configure, such
-as `Mouse`, `Touch`, `Keyboard` or `Stylus`. You will be presented with a list of configurable inputs
-and the actions they are currently mapped to.
+Öffnen Sie `Einstellungen` → `Eingaben` und wählen Sie die gewünschte Eingabemethode aus, etwa `Maus`, `Touchscreen`, `Tastatur` oder `Eingabestift`. In der Liste sehen Sie alle konfigurierbaren Eingaben und die jeweils zugewiesene Aktion.
 
-These actions are divided into [tool activators](#tool-activators)
-and [document actions](#document-actions).
+Die Aktionen sind in [Werkzeugaktivierungen](#tool-activators) und [Dokumentaktionen](#document-actions) unterteilt.
 
-**Note:** Assigning a double- or triple-tap shortcut buffers normal pointer input
-for the corresponding mouse button, touch input, or stylus input. A short single
-tap is released after a 500 ms wait following release. Moving more than 18 logical
-pixels from the initial position releases the buffered input immediately, so
-drawing does not have to wait for the tap timeout. Set both shortcuts for that
-input to `None` to remove this buffering. Keyboard hold shortcuts and two- or
-three-finger tap shortcuts do not enable it.
+**Hinweis:** Wenn Sie einen Kurzbefehl für doppeltes oder dreifaches Tippen zuweisen, puffert Butterfly normale Eingaben der entsprechenden Maustaste, des Touchscreens oder des Eingabestifts. Bei einmaligem kurzem Tippen wird die Eingabe 500 ms nach dem Loslassen weitergegeben. Sobald sich der Zeiger mehr als 18 logische Pixel vom Ausgangspunkt entfernt, wird die Eingabe sofort weitergegeben. Sie können also vor Ablauf der Wartezeit mit dem Zeichnen beginnen. Wählen Sie für beide Kurzbefehle dieser Eingabe `Keine`, um die Pufferung abzuschalten. Kurzbefehle durch Gedrückthalten einer Taste und Tippen mit zwei oder drei Fingern aktivieren die Pufferung nicht.
 
-## Tool activators {#tool-activators}
+## Werkzeugaktivierungen {#tool-activators}
 
 Sie können Ihre Steuerelemente anpassen, indem Sie ändern, welchen Werkzeugen Ihre Eingaben zugeordnet sind.
 
-**Note:** Tool activators will be ignored while certain tools are selected, such as the Select tool,
-the Label tool, and the Area tool.
+**Hinweis:** Solange bestimmte Werkzeuge aktiv sind, ignoriert Butterfly Eingaben zur Werkzeugaktivierung. Das betrifft zum Beispiel die Auswahl, die Beschriftung und das Bereichswerkzeug.
 
-- `None`: Nothing will happen when using this input.
+- `Keine` löst bei dieser Eingabe keine Aktion aus.
 - `Aktives Werkzeug`: Die Eingabe verhält sich wie das aktuell ausgewählte Werkzeug in der Symbolleiste.
-- `Hand Tool`: The input will use the hand tool as a [temporary tool](../tools#temporary-tools),
-  allowing you to move around the canvas.
-- `Presets`: Choose a tool preset from a core or user pack to use as a
-  [temporary tool](../tools#temporary-tools), independently of the toolbar. Shortcut labels show the tool name followed by the pack name. Settings
-  store only the pack and preset path, so updates to the preset also apply to the input.
-- `Specific Tool on Toolbar`: The input will use the specified tool on the toolbar as
-  a [temporary tool](../tools#temporary-tools), based on the position you specify. Positions are
-  counted
-  starting from the left, so if you specify position `1`, the first tool on the left will be
-  selected. Im Screenshot unten sehen Sie ein Beispiel dafür, wie Positionsnummern gezählt werden. For
-  information about how to reorder your tools,
-  see [Customizing the Toolbar](../intro/#customizing-the-toolbar).
+- `Handwerkzeug` aktiviert die Hand als [temporäres Werkzeug](../tools#temporary-tools), mit dem Sie die Leinwand verschieben können.
+- `Voreinstellungen` ermöglicht die Auswahl einer Werkzeugvoreinstellung aus dem Basispaket oder einem eigenen Paket als [temporäres Werkzeug](../tools#temporary-tools), unabhängig von der Werkzeugleiste. Bei Kurzbefehlen steht der Werkzeugname vor dem Paketnamen. Die Einstellungen speichern nur den Pfad zum Paket und zur Voreinstellung. Änderungen an der Voreinstellung gelten dadurch auch für die Eingabe.
+- `Werkzeug nach Position auswählen` aktiviert das Werkzeug an der angegebenen Position der Werkzeugleiste als [temporäres Werkzeug](../tools#temporary-tools). Die Positionen werden von links gezählt. Mit `1` wählen Sie das erste Werkzeug ganz links aus. Im Screenshot unten sehen Sie ein Beispiel dafür, wie Positionsnummern gezählt werden. Wie Sie die Reihenfolge der Werkzeuge ändern, erfahren Sie unter [Werkzeugleiste anpassen](../intro/#customizing-the-toolbar).
 
-![Toolbar nummeriert](toolbar_numbered.png)
+![Nummerierte Werkzeugleiste](toolbar_numbered.png)
 
-## Document actions {#document-actions}
+## Dokumentaktionen {#document-actions}
 
-- `None`: Nothing happens
-- `Long press`: Opens the [Context menu](../context_menu)
-- `Search`: Searches the document for pages and tools
-- `Undo`: Triggers the [Undo tool](../tools/undo)
-- `Redo`: Triggers the [Redo tool](../tools/redo)
-- `Background`: Opens the [Background dialog](../background)
-- `Save`: Saves the document state
-- `Change path`: Changes where the document is stored relative to the `Documents` folder
-  in [Data directory](../storage/#data-directory).
-- `Zoom in`: Zooms into the canvas at the current position. See [Camera](../utilities/#camera).
-- `Zoom out`: Zooms out of the canvas at the current position. See [Camera](../utilities/#camera).
-- `Rotate left`: Rotates the canvas counter-clockwise. See [Camera](../utilities/#camera).
-- `Rotate right`: Rotates the canvas clockwise. See [Camera](../utilities/#camera).
-- `Full screen`: Toggles [Full screen](../tools/full_screen)
-- `Hide UI`: Hides everything except the canvas. To leave this view, click the `Exit` button on the
-  bottom right.
-- `Next page`: Navigates to the next [page](../pages)
-- `Previous page`: Navigates to the previous [page](../pages)
-- `Select all`: Selects all elements on the canvas
-- `Paste`: Pastes the clipboard
-- `Tool 1-10`: Switches the active tool to the specified toolbar position
+- `Keine` löst keine Aktion aus.
+- `Lange drücken` öffnet das [Kontextmenü](../context_menu).
+- `Suchen` durchsucht das Dokument nach Seiten und Werkzeugen.
+- `Rückgängig` aktiviert das [Werkzeug „Rückgängig“](../tools/undo).
+- `Wiederherstellen` aktiviert das [Werkzeug „Wiederherstellen“](../tools/redo).
+- `Hintergrund` öffnet den [Hintergrunddialog](../background).
+- `Speichern` sichert den aktuellen Zustand des Dokuments.
+- `Pfad ändern` ändert den Speicherort des Dokuments relativ zum Ordner `Documents` im [Datenverzeichnis](../storage/#data-directory).
+- `Vergrößern` zoomt an der aktuellen Position in die Leinwand hinein. Siehe [Kamera](../utilities/#camera).
+- `Verkleinern` zoomt an der aktuellen Position aus der Leinwand heraus. Siehe [Kamera](../utilities/#camera).
+- `Nach links drehen` dreht die Leinwand gegen den Uhrzeigersinn. Siehe [Kamera](../utilities/#camera).
+- `Nach rechts drehen` dreht die Leinwand im Uhrzeigersinn. Siehe [Kamera](../utilities/#camera).
+- `Vollbild` schaltet den [Vollbildmodus](../tools/full_screen) ein oder aus.
+- `Bedienoberfläche ausblenden` lässt nur die Leinwand sichtbar. Klicken Sie unten rechts auf `Beenden`, um diese Ansicht zu verlassen.
+- `Nächste Seite` wechselt zur nächsten [Seite](../pages).
+- `Vorherige Seite` wechselt zur vorherigen [Seite](../pages).
+- `Alles auswählen` markiert alle Elemente auf der Leinwand.
+- `Einfügen` fügt den Inhalt der Zwischenablage ein.
+- `Werkzeug 1–10` wechselt zum Werkzeug an der angegebenen Position der Werkzeugleiste.
 
-The canvas rotation and zoom step can be changed in `Settings` → `Behaviours`.
+Die Schrittweite für Drehung und Zoom der Leinwand können Sie unter `Einstellungen` → `Verhalten` ändern.
 
 ---
 
 ## Maus
 
-### Mouse configurations
+### Mauseinstellungen
 
-|                              Objekt | Standard | Beschreibung                                                                                           |
-| ----------------------------------: | :------: | :----------------------------------------------------------------------------------------------------- |
-| Cursor während Zeichnung ausblenden |   true   | Versteckt den Mauszeiger während des Zeichnens, so dass er den Strich nicht überdeckt. |
+|                              Objekt | Standard | Beschreibung                                                                                  |
+| ----------------------------------: | :------: | :-------------------------------------------------------------------------------------------- |
+| Mauszeiger beim Zeichnen ausblenden |   true   | Blendet den Mauszeiger beim Zeichnen aus, damit er den Strich nicht verdeckt. |
 
-### Mouse shortcuts
+### Mauskurzbefehle
 
-**Tool activators**:
+**Werkzeugaktivierungen**:
 
-- `Left`: When holding the left mouse button. Defaults to `Active Tool`
-- `Middle`: When holding the mouse wheel. Defaults to `Hand Tool`
-- `Right`: When holding the right mouse button. Defaults to `Toolbar Position 2`
-- `Back`: When clicking 4th mouse button at the side of some mice.
-- `Forward`: When clicking 5th mouse button at the side of some mice.
+- `Links` gilt, solange Sie die linke Maustaste gedrückt halten. Standardmäßig ist `Aktives Werkzeug` ausgewählt.
+- `Mitte` gilt, solange Sie das Mausrad gedrückt halten. Standardmäßig ist das `Handwerkzeug` ausgewählt.
+- `Rechts` gilt, solange Sie die rechte Maustaste gedrückt halten. Standardmäßig ist `Position 2 in der Werkzeugleiste` ausgewählt.
+- `Zurück` entspricht der vierten Maustaste, die bei manchen Mäusen an der Seite sitzt.
+- `Vorwärts` entspricht der fünften Maustaste, die bei manchen Mäusen an der Seite sitzt.
 
-**Document actions**:
+**Dokumentaktionen**:
 
-_By default, the mouse document actions are all set to `None`._
+_Standardmäßig ist für alle Dokumentaktionen der Maus `Keine` eingestellt._
 
-- `Double Left`: A double click on the left mouse button
-- `Triple Left`: A triple click on the left mouse button
-- `Double Middle`: A double click on the mouse wheel
-- `Triple Middle`: A triple click on the mouse wheel
-- `Double Right`: A double click on the right mouse button
-- `Triple Right`: A triple click on the right mouse button
-- `Double Back`: A double click on the 4th mouse button at the side of some mice
-- `Triple Back`: A triple click on the 4th mouse button at the side of some mice
-- `Double Forward`: A double click on the 5th mouse button at the side of some mice
-- `Triple Forward`: A triple click on the 5th mouse button at the side of some mice
+- `Doppelt links` entspricht einem Doppelklick mit der linken Maustaste.
+- `Dreifach links` entspricht einem Dreifachklick mit der linken Maustaste.
+- `Doppelt Mitte` entspricht einem Doppelklick mit dem Mausrad.
+- `Dreifach Mitte` entspricht einem Dreifachklick mit dem Mausrad.
+- `Doppelt rechts` entspricht einem Doppelklick mit der rechten Maustaste.
+- `Dreifach rechts` entspricht einem Dreifachklick mit der rechten Maustaste.
+- `Doppelt zurück` entspricht einem Doppelklick mit der vierten Maustaste an der Seite der Maus.
+- `Dreifach zurück` entspricht einem Dreifachklick mit der vierten Maustaste an der Seite der Maus.
+- `Doppelt vorwärts` entspricht einem Doppelklick mit der fünften Maustaste an der Seite der Maus.
+- `Dreifach vorwärts` entspricht einem Dreifachklick mit der fünften Maustaste an der Seite der Maus.
 
-## Berühren
+## Touchscreen
 
-### Touch configurations
+### Touch-Einstellungen
 
-|                Objekt | Standard | Beschreibung                                                                                                     |
-| --------------------: | :------: | :--------------------------------------------------------------------------------------------------------------- |
-|         Eingabegesten |   true   | Lets you move and zoom the canvas with touch gestures, even while drawing tool is selected.      |
-| Verschieben bei Geste |   true   | Lassen Sie uns Multi-Touch-Gesten die Leinwand bewegen, anstatt mit Notizinhalt zu interagieren. |
+|                 Objekt | Standard | Beschreibung                                                                                                                                   |
+| ---------------------: | :------: | :--------------------------------------------------------------------------------------------------------------------------------------------- |
+|          Eingabegesten |   true   | Mit Touchgesten können Sie die Leinwand verschieben, vergrößern und verkleinern, auch wenn ein Zeichenwerkzeug ausgewählt ist. |
+| Mit Gesten verschieben |   true   | Mit mehreren Fingern verschieben Sie die Leinwand, ohne den Inhalt der Notiz zu bearbeiten.                                    |
 
-### Touch shortcuts
+### Kurzbefehle für den Touchscreen
 
-**Tool activators**:
+**Werkzeugaktivierungen**:
 
-- `Touch`: When touching the screen. Defaults to `Active Tool`
+- `Touchscreen` gilt bei Berührung des Bildschirms. Standardmäßig ist `Aktives Werkzeug` ausgewählt.
 
-**Document actions**:
+**Dokumentaktionen**:
 
-_By default, the touch document actions are all set to `None`._
+_Standardmäßig ist für alle Dokumentaktionen per Berührung `Keine` eingestellt._
 
-- `Double press action`: A double-tap
-- `Triple press action`: A triple-tap
-- `Two finger tap`: A simultaneous two-finger tap
-- `Three finger tap`: A simultaneous three-finger tap
+- `Doppeltes Drücken` entspricht zweimaligem Tippen.
+- `Dreifaches Drücken` entspricht dreimaligem Tippen.
+- `Zweifingertipp` bedeutet, mit zwei Fingern gleichzeitig zu tippen.
+- `Dreifingertipp` bedeutet, mit drei Fingern gleichzeitig zu tippen.
 
-## Keyboard {#keyboard}
+## Tastatur {#keyboard}
 
-Keyboard actions are divided into the categories hold shortcuts
-for **tool activators**, general and project
-for **document actions**.
+Unter **Einstellungen → Eingaben → Tastatur** finden Sie die Werkzeugaktivierungen unter **Kurzbefehle durch Gedrückthalten**, die Dokumentaktionen unter **Allgemein** und **Projekt** sowie die [Formatierung von Beschriftungen](#editing-a-label) unter **Beschriftung**.
 
-### Hold shortcuts
+Wählen Sie eine Aktion aus und drücken Sie die neue Tastenkombination. Ist die Kombination bereits einer anderen Aktion zugewiesen, ändern Sie zuerst diese Belegung. Mit der Schaltfläche zum Zurücksetzen stellen Sie die Standardbelegung wieder her.
+Wenn nach einem Update ein neues Standardkürzel mit Ihrem selbst festgelegten Kürzel kollidiert, bleibt Ihre eigene Belegung aktiv. In den Tastatureinstellungen sehen Sie beide betroffenen Aktionen.
 
-_There is no default configuration. You may add any key mappings
-to **tool activators**._
+### Kurzbefehle durch Gedrückthalten
+
+_Es gibt keine Standardbelegung. Sie können den **Werkzeugaktivierungen** beliebige Tasten zuweisen._
 
 ### Allgemein
 
 - `Strg` + `N`: Neue Datei
-- `Ctrl` + `Shift` + `N`: Neue Datei aus Vorlage
-- `Strg` + `E`: Datei exportieren
-- `Ctrl` + `Shift` + `E`: Exportieren Datei (text based)
-- `Ctrl` + `Alt` + `Shift` + `E`: Exportieren Datei as image
-- `Ctrl` + `Shift` + `P`: Export file as PDF
-- `Ctrl` + `Alt` + `E`: Export file as SVG
+- `Strg` + `Umschalt` + `N`: Neue Datei aus Vorlage
+- `Strg` + `Umschalt` + `S`: Exportieren
+- `Strg` + `Umschalt` + `E`: Datei als Text exportieren
+- `Strg` + `Alt` + `Umschalt` + `E`: Datei als Bild exportieren
+- `Strg` + `Umschalt` + `P`: Als PDF exportieren
+- `Strg` + `Alt` + `E`: Als SVG exportieren
+- `Strg` + `Alt` + `P`: Pakete öffnen
 - `Strg` + `Alt` + `S`: Einstellungen öffnen
-- `Strg` + `Alt` + `P`: Open Packs
-- `Escape`: Escape
+- `Escape`: Abbrechen
 
 ### Projekt
 
 - `Strg` + `K`: Suche öffnen
 - `Strg` + `Z`: Rückgängig
-- `Strg` + `Y`: Redo
-- `Strg` + `B`: Hintergrunddialog öffnen
+- `Strg` + `Y`: Wiederholen
+- `Strg` + `Umschalt` + `B`: Hintergrunddialog öffnen
 - `Strg` + `S`: Speichern
 - `Alt` + `S`: Pfad ändern
-- `Strg` + `+`: Zoom in
+- `Strg` + `+`: Vergrößern
 - `Strg` + `-`: Verkleinern
-- `Ctrl` + `Shift` + `Left`: Rotate canvas left
-- `Ctrl` + `Shift` + `Right`: Rotate canvas right
-- Hold `Shift` + `Space` and drag with a mouse or stylus: Rotate around the center of the canvas (configurable under Settings → Inputs → Keyboard → Project)
-- `F11`: Full screen
-- `F12`: Hide UI
-- `Arrow Right`: Next slide in presentation
-- `Arrow Left`: Previous slide in presentation
-- `Page Down`: Next page
-- `Page Up`: Previous page
-- `Ctrl` + `Space`: Pause presentation
-- `Ctrl` + `A`: Select all
-- `Ctrl` + `V`: Pastes the clipboard
-- `Ctrl` + (`1` - `0`): Wechsele zum Werkzeug
+- `Strg` + `Umschalt` + `Pfeil links`: Nach links drehen
+- `Strg` + `Umschalt` + `Pfeil rechts`: Nach rechts drehen
+- Halten Sie `Shift` + `Space` gedrückt und ziehen Sie mit der Maus oder dem Eingabestift, um die Leinwand um ihren Mittelpunkt zu drehen. Die Kombination können Sie unter „Einstellungen → Eingaben → Tastatur → Projekt“ ändern.
+- `F11`: Vollbild
+- `F12`: Bedienoberfläche ausblenden
+- `Arrow Right`: Nächste Folie
+- `Arrow Left`: Vorherige Folie
+- `Page Down`: Nächste Seite
+- `Page Up`: Vorherige Seite
+- `Strg` + `Leertaste`: Präsentation pausieren
+- `Strg` + `A`: Alles auswählen
+- `Strg` + `V`: Einfügen
+- `Strg` + (`1` – `0`): Zum jeweiligen Werkzeug wechseln
 
-## Stylus
+### Beschriftung bearbeiten
 
-### Stylus configurations
+Diese Tastenkürzel gelten beim Bearbeiten einer Beschriftung. Unter macOS und iOS können Sie für die Standardkürzel bei Beschriftungen auch `Command` anstelle von `Strg` verwenden.
 
-|                Objekt |              Values              | Beschreibung                                                                                                                            |
-| --------------------: | :------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
-|     Stylus only input | Automatic, Always on, Always off | Prevents accidental marks from your hand or mouse when only stylus input can draw.                                      |
-| Nur Stylus umschalten |            true, false           | Zeigt einen schnellen Stil-Nur-Schalter im Editor, nachdem Butterfly einen Stylus erkennt.                              |
-|       Ignoriere Druck |       Never, First, Always       | Controls whether a stylus pressure changes the stroke and works around inaccurate pressure readings from some styluses. |
+| Tastenkürzel              | Formatierter Text | Markdown          |
+| ------------------------- | ----------------- | ----------------- |
+| `Strg` + `B`              | Fett              | Fett              |
+| `Strg` + `I`              | Kursiv            | Kursiv            |
+| `Strg` + `U`              | Unterstrichen     | —                 |
+| `Strg` + `Umschalt` + `X` | Durchgestrichen   | Durchgestrichen   |
+| `Strg` + Gravis           | —                 | Code im Fließtext |
+| `Strg` + `L`              | Linksbündig       | —                 |
+| `Strg` + `E`              | Zentriert         | —                 |
+| `Strg` + `R`              | Rechtsbündig      | —                 |
+| `Strg` + `J`              | Blocksatz         | —                 |
 
-### Stylus shortcuts
+Markieren Sie Text, um ihn zu formatieren, oder verwenden Sie vor der Eingabe ein Tastenkürzel. In Markdown setzt das Tastenkürzel die Formatierungszeichen um die Auswahl oder platziert den Cursor zwischen den Zeichen.
 
-By default, the stylus is configured to function with the
-following **tool activators**:
+## Eingabestift
 
-- `Stylus`: Using the stylus normally. Defaults to `Active Tool`
-- `Inverted Stylus`: Using the stylus in inverted mode. Defaults to the core path eraser preset (existing saved mappings are preserved)
-- `First`: While holding its primary button, if supported. Defaults to  `Toolbar Position 3` (often
-  path-eraser)
-- `Second`: While holding its secondary button, if supported. Defaults to `Toolbar Position 2`
+### Einstellungen für den Eingabestift
 
-_By default, the stylus **document actions** are all set to `None`._
+|                                   Objekt |                 Werte                | Beschreibung                                                                                                                      |
+| ---------------------------------------: | :----------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------- |
+|                         Nur Stifteingabe |   Automatisch, Immer an, Immer aus   | Wenn Sie nur mit dem Eingabestift zeichnen können, hinterlassen Hand oder Maus keine unbeabsichtigten Striche.    |
+| Schalter für „Nur Stifteingabe“ anzeigen |              true, false             | Zeigt im Editor einen Schalter für „Nur Stifteingabe“ an, sobald Butterfly einen Eingabestift erkennt.            |
+|                    Stiftdruck ignorieren | Nie, nur beim ersten Messwert, immer | Legt fest, ob der Stiftdruck den Strich verändert, und gleicht ungenaue Druckmessungen mancher Eingabestifte aus. |
 
-- `Double Stylus`: Double-tapping using a stylus
-- `Triple Stylus`: Triple-tapping using a stylus
-- `Double Inverted Stylus`: Double-tapping using a stylus in inverted mode
-- `Triple Inverted Stylus`: Triple-tapping using a stylus in inverted mode
-- `Double First`: Double-tapping using a stylus while holding its primary button
-- `Triple First`: Triple-tapping using a stylus while holding its primary button
-- `Double Second`: Double-tapping using a stylus while holding its secondary button
-- `Triple Second`: Triple-tapping using a stylus while holding its secondary button
+### Kurzbefehle für den Eingabestift
+
+Für den Eingabestift sind standardmäßig die folgenden **Werkzeugaktivierungen** vorgesehen.
+
+- `Eingabestift` gilt beim normalen Gebrauch des Stifts. Standardmäßig ist `Aktives Werkzeug` ausgewählt.
+- `Umgedrehter Eingabestift` gilt beim Zeichnen mit der Rückseite des Stifts. Standardmäßig ist der Pfadradierer aus dem Basispaket zugewiesen. Bereits gespeicherte Zuordnungen bleiben erhalten.
+- `Erste` gilt, solange Sie die erste Stifttaste gedrückt halten, sofern der Stift diese unterstützt. Standardmäßig ist `Position 3 in der Werkzeugleiste` ausgewählt, häufig der Pfadradierer.
+- `Zweite` gilt, solange Sie die zweite Stifttaste gedrückt halten, sofern der Stift diese unterstützt. Standardmäßig ist `Position 2 in der Werkzeugleiste` ausgewählt.
+
+_Standardmäßig ist für alle **Dokumentaktionen** des Eingabestifts `Keine` eingestellt._
+
+- `Doppelt Eingabestift` entspricht zweimaligem Tippen mit dem Stift.
+- `Dreifach Eingabestift` entspricht dreimaligem Tippen mit dem Stift.
+- `Doppelt umgedrehter Eingabestift` entspricht zweimaligem Tippen mit der Stiftrückseite.
+- `Dreifach umgedrehter Eingabestift` entspricht dreimaligem Tippen mit der Stiftrückseite.
+- `Doppelt erste` entspricht zweimaligem Tippen mit dem Stift bei gedrückter erster Stifttaste.
+- `Dreifach erste` entspricht dreimaligem Tippen mit dem Stift bei gedrückter erster Stifttaste.
+- `Doppelt zweite` entspricht zweimaligem Tippen mit dem Stift bei gedrückter zweiter Stifttaste.
+- `Dreifach zweite` entspricht dreimaligem Tippen mit dem Stift bei gedrückter zweiter Stifttaste.

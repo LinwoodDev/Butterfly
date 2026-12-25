@@ -11,53 +11,53 @@ import {Wrench,
 	Trash,
 	ArrowLeft,
 	ArrowRight
-	
+
 } from "@phosphor-icons/react";
 import logo from '/public/img/logo.svg';
 
-To edit the background of a page, click on the <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly button and then select <Image className="inline-icon"/> Background. On a computer, you can also use the shortcut `Ctrl+B`.
+Muokkaa sivun taustaa napsauttamalla <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly-painiketta ja valitsemalla <Image className="inline-icon"/> Tausta. Tietokoneella voit käyttää myös pikanäppäintä `Ctrl+Shift+B`.
 
-Backgrounds can be composed of multiple background layers, which are drawn on top of each other.
+Tausta voi koostua useasta päällekkäin piirretystä taustatasosta.
 
-For a pattern limited to a rectangular part of the canvas, use the [Texture tool](../tools/texture/). For patterns inside pen or shape strokes and fills, see [Paints](../paints/).
+Jos haluat rajata kuvion suorakulmaiseen osaan piirtoaluetta, käytä [Tekstuuri-työkalua](../tools/texture/). Kynän ja muotojen viivojen ja täyttöjen kuvioista kerrotaan sivulla [Maalaustyylit](../paints/).
 
-## Configuring Background Layers
+## Taustatasojen asetukset
 
-On the Background screen, the first set of tabs shows the layers of the background.
+Tausta-näkymän ensimmäinen välilehtirivi näyttää taustatasot.
 
-To add a new layer, use the <Plus className="inline-icon"/> button.
+Lisää uusi taso <Plus className="inline-icon"/>-painikkeella.
 
-To delete the selected layer, use the <Trash className="inline-icon"/> button.
+Poista valittu taso <Trash className="inline-icon"/>-painikkeella.
 
-To reorder the layers, use the <ArrowLeft className="inline-icon"/> and <ArrowRight className="inline-icon"/> buttons. Layers are drawn from left to right, so layers on the right will appear on top of layers on the left.
+Muuta tasojen järjestystä painikkeilla <ArrowLeft className="inline-icon"/> ja <ArrowRight className="inline-icon"/>. Tasot piirretään vasemmalta oikealle, joten oikeanpuoleiset tasot näkyvät vasemmanpuoleisten päällä.
 
-## Background Layer Types
+## Taustatasojen tyypit
 
-There are two types of background layers: Patterns and Images/SVGs.
+Taustatasoja on kahdenlaisia: kuvioita ja kuvia (myös SVG).
 
-### Pattern Layers \{#pattern-layers\}
+### Kuviotasot \{#pattern-layers\}
 
-There are many different pattern templates available that you can choose from. After selecting a pattern template, you can configure the following:
+Voit valita useista erilaisista kuviomalleista. Kun olet valinnut kuviomallin, voit määrittää seuraavat asetukset:
 
 #### Tausta
 
-- Color - The color of the background of the pattern.
-- Alpha - The alpha/opacity of the background of the pattern.
+- Väri – Kuvion taustaväri.
+- Alfa – Kuvion taustan peittävyys eli alfa-arvo.
 
-#### Horizontal / Vertical
+#### Vaaka / Pysty
 
-These sections allow you to configure the appearance of grid lines.
+Näissä osioissa voit muokata ruudukon viivojen ulkoasua.
 
-- Color - The color of the grid lines.
-- Alpha - The alpha/opacity of the grid lines.
-- Width - The distance between grid lines.
-- Count - The number of grid lines in a group. To prevent grouping, use `1`.
-- Space - The distance between each group of grid lines.
-- Stroke Width - The thickness/weight of the grid lines.
+- Väri – Ruudukon viivojen väri.
+- Alfa – Ruudukon viivojen peittävyys eli alfa-arvo.
+- Leveys – Ruudukon viivojen välinen etäisyys.
+- Lukumäärä – Ruudukon viivojen määrä ryhmässä. Poista ryhmittely käytöstä arvolla `1`.
+- Väli – Viivaryhmien välinen etäisyys.
+- Viivan leveys – Ruudukon viivojen paksuus.
 
-For example, to create sheet music staffs, you can use the following configuration:
-`Width: 40`, `Count: 5`, `Space: 80`
+Voit esimerkiksi luoda nuottiviivaston seuraavilla asetuksilla:
+`Leveys: 40`, `Lukumäärä: 5`, `Väli: 80`
 
-### Image & SVG Layers
+### Kuva- ja SVG-tasot
 
-These background layer types allow you to upload an image and use it as background for the page. Images will be tiled on the canvas, and you can configure the scale of the image to make the tiles larger or smaller. To place an image as a movable canvas element instead, see [Importing](../importing/).
+Näillä taustatasotyypeillä voit ladata kuvan sivun taustaksi. Kuva toistuu piirtoalueella ruutuina. Voit suurentaa tai pienentää ruutuja säätämällä kuvan mittakaavaa. Jos haluat lisätä kuvan siirrettävänä elementtinä, katso [Tuonti](../importing/).

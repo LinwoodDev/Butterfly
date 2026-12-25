@@ -1,26 +1,26 @@
 ---
-title: Importing
+title: การนำเข้า
 ---
 
-Butterfly can bring documents and media into an open note. Open **Add** in the document toolbar and choose an item in the **Import** section. The available entries depend on your device; the file picker can offer more formats than the quick entries shown in the catalog.
+Butterfly นำเอกสารและสื่อเข้ามาในบันทึกที่เปิดอยู่ได้ เปิด **เพิ่ม** บนแถบเครื่องมือเอกสารแล้วเลือกรายการในส่วน **นำเข้า** รายการที่มีขึ้นอยู่กับอุปกรณ์ ตัวเลือกไฟล์อาจรองรับรูปแบบมากกว่ารายการลัดในแค็ตตาล็อก
 
-## Choose a source
+## เลือกแหล่งที่มา
 
-- **File** opens the file picker for supported documents and media. You can select multiple images and import them together.
-- **OneNote** selects a `.one` section or `.onepkg` notebook package. See the [OneNote guide](../onenote/) for export steps and conversion limits.
-- **Camera** captures an image on devices that provide a camera.
+- **ไฟล์** เปิดตัวเลือกไฟล์สำหรับเอกสารและสื่อที่รองรับ คุณเลือกรูปภาพหลายภาพแล้วนำเข้าพร้อมกันได้
+- **OneNote** ใช้เลือกส่วน `.one` หรือแพ็กเกจสมุดบันทึก `.onepkg` ดูขั้นตอนส่งออกและข้อจำกัดในการแปลงได้ที่[คู่มือ OneNote](../onenote/)
+- **กล้อง** ใช้ถ่ายภาพบนอุปกรณ์ที่มีกล้อง
 
-The import workflow also supports Butterfly notes (`.bfly` and `.tbfly`), Xournal++ (`.xopp`), Markdown, images, SVG, and PDF. The [storage guide](../storage/#supported-file-types) explains the two Butterfly note formats.
+การนำเข้ายังรองรับบันทึก Butterfly (`.bfly` และ `.tbfly`), Xournal++ (`.xopp`), Markdown, รูปภาพ, SVG และ PDF [คู่มือการจัดเก็บ](../storage/#supported-file-types)อธิบายรูปแบบบันทึก Butterfly ทั้งสองชนิด
 
-## Place content on the canvas
+## วางเนื้อหาบนผืนผ้าใบ
 
-1. Open the note where you want the content.
-2. Choose **Add → Import**, then select a source and file.
-3. Follow the import dialog. Some formats have additional options before you confirm.
-4. Place or adjust the imported content on the canvas as needed.
+1. เปิดบันทึกที่ต้องการเพิ่มเนื้อหา
+2. เลือก **เพิ่ม → นำเข้า** แล้วเลือกแหล่งที่มาและไฟล์
+3. ทำตามขั้นตอนในกล่องโต้ตอบนำเข้า บางรูปแบบมีตัวเลือกเพิ่มเติมก่อนยืนยัน
+4. วางหรือปรับเนื้อหาที่นำเข้าบนผืนผ้าใบตามต้องการ
 
-For repeated imports of the same type, use the pin button beside an import entry in **Add**. The resulting toolbar tool starts that import when used on the canvas, at the position you choose. You can change its import type from the tool properties.
+หากนำเข้าไฟล์ประเภทเดิมบ่อย ๆ ให้กดปุ่มปักหมุดข้างรายการนำเข้าใน **เพิ่ม** เมื่อใช้เครื่องมือที่เพิ่มลงในแถบบนผืนผ้าใบ การนำเข้าจะเริ่มที่ตำแหน่งที่คุณเลือก เปลี่ยนประเภทการนำเข้าได้ในคุณสมบัติเครื่องมือ
 
-When selecting multiple images through **File** or an image import tool, Butterfly arranges them vertically in selection order. Place the group on the canvas in one step; each image remains separately editable afterward.
+เมื่อเลือกหลายภาพผ่าน **ไฟล์** หรือเครื่องมือนำเข้ารูปภาพ Butterfly จะเรียงภาพในแนวตั้งตามลำดับที่เลือก วางภาพทั้งกลุ่มบนผืนผ้าใบในขั้นตอนเดียว แล้วแก้ไขแต่ละภาพแยกกันได้ภายหลัง
 
-An imported SVG is placed as an image rather than being converted into separate editable Butterfly shapes. If you need to keep editing the original Butterfly note, import or open a `.bfly` or `.tbfly` file instead. To produce files for another app, see [Exporting](../exporting/).
+SVG ที่นำเข้าจะวางเป็นรูปภาพโดยไม่แปลงเป็นรูปร่าง Butterfly ที่แก้ไขแยกกันได้ หากต้องการแก้ไขบันทึก Butterfly ต้นฉบับต่อ ให้นำเข้าหรือเปิดไฟล์ `.bfly` หรือ `.tbfly` แทน ดูวิธีสร้างไฟล์สำหรับแอปอื่นที่[การส่งออก](../exporting/)

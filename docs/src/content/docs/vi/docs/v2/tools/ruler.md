@@ -1,23 +1,23 @@
 ---
-title: Ruler tool
+title: Công cụ thước kẻ
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 Công cụ có thể bật tắt]
 
-This is a special tool.
-You can't select it and it gets toggled if you click on it.
+Đây là một công cụ đặc biệt.
+Bạn không thể chọn công cụ này. Hãy nhấp để bật hoặc tắt.
 
 :::
 
-Click the Ruler tool to show a ruler over the canvas; click it again to hide it. When the pointer is over the ruler, drawing input snaps to the nearer ruler edge. This makes it easier to draw a straight line with another drawing tool.
+Nhấp vào công cụ Thước kẻ để hiện thước trên vùng vẽ. Nhấp lại để ẩn thước. Khi con trỏ nằm trên thước, nét vẽ sẽ bám vào cạnh thước gần nhất. Nhờ đó, bạn có thể vẽ đường thẳng dễ hơn bằng công cụ vẽ khác.
 
-Drag the ruler to move it. Rotate it with a touch gesture or with the secondary mouse button while dragging. The angle control in the ruler's properties lets you enter an exact rotation. Rotation snaps near quarter turns to help align the ruler horizontally or vertically.
+Kéo thước để di chuyển. Xoay thước bằng cử chỉ cảm ứng hoặc giữ nút chuột phụ rồi kéo. Bạn có thể nhập góc xoay chính xác vào ô góc trong phần thuộc tính của thước. Khi góc xoay gần một bội số của 90°, thước sẽ tự căn theo chiều ngang hoặc chiều dọc.
 
-## Configuration
+## Cấu hình
 
-| Property   | Default  | Mô tả                                                                     |
-| ---------- | -------- | ------------------------------------------------------------------------- |
-| Kích thước | 100      | The ruler's height.                                       |
-| Nền        | Chưa đặt | Fill color of the ruler; uses the theme when unset.       |
-| Tiền cảnh  | Chưa đặt | Color of the ruler marks; chosen for contrast when unset. |
-| Góc        | 0°       | Runtime angle control shown while the ruler is active.    |
+| Thuộc tính | Mặc định | Mô tả                                                                                                              |
+| ---------- | -------- | ------------------------------------------------------------------------------------------------------------------ |
+| Kích thước | 100      | Chiều cao của thước.                                                                               |
+| Nền        | Chưa đặt | Màu nền của thước. Nếu chưa đặt, thước sẽ dùng màu của chủ đề.                     |
+| Tiền cảnh  | Chưa đặt | Màu vạch chia trên thước. Nếu chưa đặt, hệ thống sẽ chọn màu có độ tương phản cao. |
+| Góc        | 0°       | Bộ điều chỉnh góc hiển thị khi thước đang hoạt động.                                               |

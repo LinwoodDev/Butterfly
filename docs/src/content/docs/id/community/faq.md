@@ -1,69 +1,69 @@
 ---
-title: Frequently Asked Questions
+title: Pertanyaan umum
 ---
 
-Here are some frequently asked questions.
+Berikut beberapa pertanyaan yang sering diajukan.
 
 ## Web
 
-### How do I install the web version?
+### Bagaimana cara memasang versi web?
 
-You can install the web version by clicking on the install button in the title bar.
-After that you can use this app offline.
+Anda dapat memasang versi web dengan mengeklik tombol pasang di bilah judul.
+Setelah itu, aplikasi dapat digunakan secara luring.
 
-### Butterfly does not load on Brave
+### Butterfly tidak dimuat di Brave
 
-Brave Users who have set the 'Block Fingerprinting' Shield setting to Aggressive, need to change it to 'Standard' or just plain 'Block Fingerprinting'.
-Click on the shield icon in the address bar to change the setting.
-Try updating your browser to the latest version.
+Pengguna Brave yang mengatur “Blokir sidik jari” di Shields ke “Agresif” perlu mengubahnya ke “Standar” atau cukup “Blokir sidik jari”.
+Klik ikon perisai di bilah alamat untuk mengubah pengaturan ini.
+Coba perbarui peramban Anda ke versi terbaru.
 
 ## Seluler
 
-### S-Pen won't be recognized
+### S Pen tidak terdeteksi
 
 > [#270](https://github.com/LinwoodDev/Butterfly/issues/270)
 
-See [Stylus support](/docs/v2/stylus-support/) for current behavior and workarounds.
+Lihat [Dukungan pena digital](/docs/v2/stylus-support/) untuk mengetahui perilaku saat ini dan cara mengatasi kendala.
 
-I'm using the input provided by the flutter framework.
-This is the issue to track it: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846).
+Saya menggunakan sistem masukan yang disediakan oleh kerangka kerja Flutter.
+Perkembangannya dapat diikuti di [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846).
 
-### Butterfly is slow
+### Butterfly berjalan lambat
 
-Butterfly is optimized every update, but sometimes the problem could be from your device.
+Butterfly dioptimalkan dalam setiap pembaruan, tetapi terkadang masalahnya berasal dari perangkat Anda.
 
-1. First, turn off your device's power saver mode.
-2. Then, set your screen refresh rate to its highest available (if supported by your device)
+1. Pertama, matikan mode hemat daya perangkat.
+2. Kemudian, atur laju penyegaran layar ke nilai tertinggi yang tersedia jika perangkat Anda mendukungnya.
 
-This allows Butterfly to refresh faster and feel more responsive.
+Dengan begitu, Butterfly dapat memperbarui tampilan lebih cepat dan terasa lebih responsif.
 
-If these steps dont help, please dont hesitate to complain in Matrix (recommended), Discord, or in Github.
+Jika langkah ini belum membantu, silakan laporkan masalahnya di Matrix (disarankan), Discord, atau GitHub.
 
-### Butterfly restarts in the background
+### Butterfly dimulai ulang di latar belakang
 
-Disable battery optimization for Butterfly.  
-Battery optimizations prevent apps from running normally in the background to save power.
+Nonaktifkan pengoptimalan baterai untuk Butterfly.
+Untuk menghemat daya, pengoptimalan baterai membatasi operasi normal aplikasi di latar belakang.
 
-Samsung, among other brands, usually put heavy battery restrictions on apps that crash frequently or overheat the device.
+Samsung dan beberapa merek lain biasanya sangat membatasi penggunaan baterai oleh aplikasi yang sering berhenti sendiri atau membuat perangkat terlalu panas.
 
-If you dont know how to disable battery optimization for Butterfly, this website may help: [Dont kill my app!](https://dontkillmyapp.com/)
+Jika Anda belum tahu cara menonaktifkan pengoptimalan baterai untuk Butterfly, lihat [Dont kill my app!](https://dontkillmyapp.com/).
 
-### iOS support
+### Dukungan iOS
 
 > [#244](https://github.com/LinwoodDev/Butterfly/issues/244)
 
-Butterfly is available on iOS as preview. Click [here](https://butterfly.linwood.dev/downloads/ios) to download it. See [here](https://github.com/LinwoodDev/Butterfly/issues/244#issuecomment-1935460878) why it's not available on the App Store.
+Butterfly tersedia di iOS dalam versi pratinjau. Klik [di sini](https://butterfly.linwood.dev/downloads/ios) untuk mengunduhnya. Lihat alasan aplikasi ini belum tersedia di App Store [di sini](https://github.com/LinwoodDev/Butterfly/issues/244#issuecomment-1935460878).
 
-## Desktop
+## Komputer desktop
 
-### Stylus input are not recognized
+### Masukan pena digital tidak terdeteksi
 
 > [#238](https://github.com/LinwoodDev/Butterfly/issues/238)
 
-See [Stylus support](/docs/v2/stylus-support/) for current behavior, settings, and issue links.
+Lihat [Dukungan pena digital](/docs/v2/stylus-support/) untuk mengetahui perilaku saat ini, pengaturan, dan tautan ke laporan masalah.
 
-I'm using the input provided by the flutter framework.
-There are already issues to track it:
+Saya menggunakan sistem masukan yang disediakan oleh kerangka kerja Flutter.
+Masalah ini sudah dilaporkan untuk dipantau.
 Linux: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
 
-These issues are a bit older. The web version should work fine for now.
+Masalah ini sudah cukup lama dilaporkan. Untuk saat ini, versi web seharusnya berfungsi dengan baik.

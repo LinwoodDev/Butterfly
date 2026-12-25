@@ -2,26 +2,26 @@
 title: 질감
 ---
 
-The texture tool allows you to add a background texture to a small area of the canvas.
-Use it when only a part of the canvas should have a background pattern. To change the background of
-the whole page, use the [background settings](../../background) instead.
+질감 도구로 캔버스의 작은 영역에 배경 질감을 추가할 수 있습니다.
+캔버스 일부에만 배경 패턴이 필요할 때 사용하세요. 페이지 전체의 배경을 바꾸려면
+[배경 설정](../../background)을 사용하세요.
 
-## Usage
+## 사용 방법
 
-1. Select the texture tool.
-2. Choose the texture in the tool configuration.
-3. Drag on the canvas to create the textured area.
+1. 질감 도구를 선택하세요.
+2. 도구 설정에서 질감을 선택하세요.
+3. 캔버스에서 드래그하여 질감을 적용할 영역을 만드세요.
 
-The created texture behaves like a surface element. You can move, resize, arrange, or delete it like
-other elements.
+만들어진 질감은 표면 요소처럼 동작합니다. 다른 요소와 마찬가지로 이동하거나 크기를 조절하고
+정렬하거나 삭제할 수 있습니다.
 
-## Configuration
+## 설정
 
-| Property                   | Default           | 설명                                                                                |
-| -------------------------- | ----------------- | --------------------------------------------------------------------------------- |
-| Texture preset             | Blank pattern     | Choose a built-in light or dark pattern, then customize it.       |
-| Background color and alpha | White, 255        | Color and opacity behind the pattern lines.                       |
-| Vertical lines             | Width 0, count 1  | Adjust line color, alpha, spacing, group count, and stroke width. |
-| Horizontal lines           | Height 0, count 1 | Adjust line color, alpha, spacing, group count, and stroke width. |
+| 속성        | 기본값        | 설명                                                          |
+| --------- | ---------- | ----------------------------------------------------------- |
+| 질감 프리셋    | 빈 패턴       | 기본 제공되는 밝은 패턴이나 어두운 패턴을 선택한 후 원하는 대로 수정하세요. |
+| 배경색 및 알파값 | 흰색, 255    | 패턴 선 뒤에 표시할 색상과 불투명도입니다.                    |
+| 세로선       | 너비 0, 개수 1 | 선 색상, 알파값, 간격, 그룹당 선 개수 및 선 굵기를 조절하세요.      |
+| 가로선       | 높이 0, 개수 1 | 선 색상, 알파값, 간격, 그룹당 선 개수 및 선 굵기를 조절하세요.      |
 
-These are the same pattern controls used for a [page background](../../background/#pattern-layers). The Texture tool creates a separate canvas element; [paint](../../paints/) controls strokes and fills on drawing tools.
+[페이지 배경](../../background/#pattern-layers)에서 사용하는 패턴 설정과 같습니다. 질감 도구는 별도의 캔버스 요소를 만들고 [페인트](../../paints/)는 그리기 도구의 획과 채우기를 제어합니다.

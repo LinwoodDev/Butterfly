@@ -3,66 +3,49 @@ title: Archiviazione
 sidebar_position: 2
 ---
 
-There are multiple ways of storing notes in Butterfly.
-Either by using your device storage, or by using the cloud storage (WebDAV).
+Butterfly offre diversi modi per salvare le note.
+Puoi salvarle sul dispositivo o nel cloud (WebDAV).
 
-## Data directory {#data-directory}
+## Cartella dati {#data-directory}
 
-The data directory is the directory where documents, templates, and packs are stored.
-On desktop you can find it in `~/Documents/Linwood/Butterfly`.
+La cartella dei dati contiene documenti, modelli e pacchetti.
+Sul computer si trova in `
+/Documents/Linwood/Butterfly`.
 Sul cellulare è in `getExternalFilesDir(null)/Linwood/Butterfly`.
-You can also change it under [Settings → Data](../settings/#data-and-connections).
+Puoi cambiarlo anche in [Impostazioni → Dati](../settings/#data-and-connections).
 
 In questa directory troverai una cartella `Documenti`, `Templates` e `Packs`.
 
-Changing **Settings → Data → Data directory** moves the existing application data
-to the new directory. To browse additional folders while keeping this directory,
-add local connections instead.
+Se modifichi **Impostazioni → Dati → Cartella dei dati**, i dati esistenti dell’app vengono spostati nella nuova cartella. Per esplorare altre cartelle mantenendo questa, aggiungi connessioni locali.
 
-## Local connections {#local}
+## Connessioni locali {#local}
 
-On native platforms, open **Settings → Connections → Add connection → Local**.
-Choose a name and a base directory, then select **Create**. Add a connection for
-each storage location you want to browse. Use **Sources** in the file view to
-switch between the default storage and your connections. You can also choose a
-default connection in Settings.
+Nell’app nativa, apri **Impostazioni → Connessioni → Aggiungi connessione → Locale**.
+Scegli un nome e una cartella di base, poi seleziona **Crea**. Aggiungi una connessione per ogni posizione di archiviazione che vuoi esplorare. Usa **Origini** nella vista dei file per passare dall’archivio predefinito alle tue connessioni e viceversa. Puoi anche scegliere una connessione predefinita nelle impostazioni.
 
-By default, a connection with base directory `/mnt/data/notes` stores notes in
-`/mnt/data/notes/Documents`, templates in `/mnt/data/notes/Templates`, and packs
-in `/mnt/data/notes/Packs`. Open **Advanced** to change these directories:
+Per impostazione predefinita, una connessione con cartella di base `/mnt/data/notes` salva le note in `/mnt/data/notes/Documents`, i modelli in `/mnt/data/notes/Templates` e i pacchetti in `/mnt/data/notes/Packs`. Apri **Avanzate** per modificare queste cartelle:
 
-| Percorso documenti                                    | Where notes are stored                 |
-| ----------------------------------------------------- | -------------------------------------- |
-| Empty                                                 | Documents disabled for this connection |
-| `Documents` (default)              | `/mnt/data/notes/Documents`            |
-| `myfolder`                                            | `/mnt/data/notes/myfolder`             |
-| `.`                                                   | `/mnt/data/notes` directly             |
-| `/mnt/other/notes` (absolute path) | `/mnt/other/notes`                     |
+| Percorso documenti                                        | Dove vengono salvate le note                          |
+| --------------------------------------------------------- | ----------------------------------------------------- |
+| Vuoto                                                     | Cartella Documenti disattivata per questa connessione |
+| `Documents` (Predefinito)              | `/mnt/data/notes/Documents`                           |
+| `myfolder`                                                | `/mnt/data/notes/myfolder`                            |
+| `.`                                                       | Direttamente in `/mnt/data/notes`                     |
+| `/mnt/other/notes` (percorso assoluto) | `/mnt/other/notes`                                    |
 
-The same rules apply to the Templates and Packs directory fields. An empty field
-disables that directory type for this connection, without creating a replacement
-folder. Use `.` to store files directly in the base folder.
-If you leave the base directory empty, every enabled directory must be an absolute path.
-Choosing a directory adds access to that folder; it does not import or move its
-existing files. Existing connections keep their configured directory layout.
+Le stesse regole si applicano ai campi delle cartelle dei modelli e dei pacchetti. Un campo vuoto disattiva quel tipo di cartella per la connessione senza creare una cartella sostitutiva. Usa `.` per salvare i file direttamente nella cartella di base.
+Se lasci vuota la cartella di base, specifica un percorso assoluto per ogni cartella attiva.
+La scelta di una cartella ne consente l’accesso senza importare né spostare i file che contiene. Le connessioni esistenti mantengono la struttura delle cartelle configurata.
 
-Paths **inside the file view** are relative to the selected source's Documents
-directory. For example, `/myfolder/note.bfly` inside a connection whose Documents
-directory is `/mnt/data/notes` means `/mnt/data/notes/myfolder/note.bfly` on disk.
-Do not enter the full device path in the file view or a template's note directory.
-Enter device paths in the connection's directory settings instead.
+I percorsi **nella vista dei file** sono relativi alla cartella Documenti dell’origine selezionata. Ad esempio, `/myfolder/note.bfly` in una connessione la cui cartella Documenti è `/mnt/data/notes` corrisponde a `/mnt/data/notes/myfolder/note.bfly` sul disco.
+Non inserire il percorso completo del dispositivo nella vista dei file o nel campo della cartella delle note di un modello.
+Inserisci i percorsi del dispositivo nelle impostazioni delle cartelle della connessione.
 
-### Opening and removing connections
+### Aprire e rimuovere connessioni
 
-A note opened from a connection displays `@connection_name` after its path to
-identify the source. A `.bfly` or `.tbfly` note opened from your device's file
-manager uses its device path and saves back to that file. It does not need a
-connection name. Importing other formats creates a new Butterfly note when saved.
+Per le note aperte da una connessione, dopo il percorso compare `@connection_name` per indicare l’origine. Una nota `.bfly` o `.tbfly` aperta dal gestore dei file del dispositivo usa il proprio percorso sul dispositivo e viene salvata nello stesso file. Non serve un nome di connessione. Se importi altri formati, al salvataggio viene creata una nuova nota di Butterfly.
 
-Removing a connection only removes its configuration from Butterfly. It does not
-delete or move notes, templates, or packs in the connected directories. Add the
-connection again to browse them. An open document whose connection was removed
-cannot save to that connection; reconnect it or export the note to another folder.
+Quando rimuovi una connessione, viene eliminata solo la relativa configurazione da Butterfly. Le note, i modelli e i pacchetti nelle cartelle collegate non vengono eliminati né spostati. Aggiungi di nuovo la connessione per accedervi. Se rimuovi la connessione di un documento aperto, non potrai più salvarlo tramite quella connessione. Ripristina la connessione o esporta la nota in un’altra cartella.
 
 ## Web {#web}
 
@@ -71,7 +54,7 @@ Apri gli strumenti di sviluppo nel tuo browser e vedrai i dati.
 
 ## Piattaforme native
 
-By default, the application saves the data in your documents folder in a subfolder called "Linwood/Butterfly". This folder is created when you save data for the first time. Questa cartella può essere cambiata nelle impostazioni.
+Per impostazione predefinita l’app salva i dati nella sottocartella «Linwood/Butterfly» di Documenti. La cartella viene creata al primo salvataggio. Questa cartella può essere cambiata nelle impostazioni.
 
 ## Archivio remoto {#remote}
 
@@ -81,66 +64,65 @@ Questa funzione non è disponibile sul web.
 
 :::
 
-The application data can be stored on a remote server. Questo è utile se si desidera condividere i dati con altre persone o se si dispone di più computer. Attualmente è supportato solo il protocollo `WebDAV`.
+Puoi salvare i dati dell’app su un server remoto. Questo è utile se si desidera condividere i dati con altre persone o se si dispone di più computer. Attualmente è supportato solo il protocollo `WebDAV`.
 
-To add a remote server, open [Settings → Connections](../settings/#data-and-connections) and add a connection.
+Per aggiungere un server remoto, apri [Impostazioni → Connessioni](../settings/#data-and-connections) e aggiungi una connessione.
 Aggiunge l'URL del server remoto e il nome utente e la password. Dopo di che è possibile specificare la cartella in cui vengono memorizzati i dati.
 
-To get the WebDAV URL, please visit the documentation:
+Per trovare l’URL WebDAV consulta la documentazione.
 
-[Nextcloud](https://docs.nextcloud.com/server/latest/user_manual/en/files/access_webdav.html) (it should look like this: `https://nextcloud.example.com/remote.php/dav/files/username/`, replace `username` and `nextcloud.example.com` with the correct values)
+[Nextcloud](https://docs.nextcloud.com/server/latest/user_manual/en/files/access_webdav.html) (esempio: `https://nextcloud.example.com/remote.php/dav/files/username/`, sostituendo `username` e `nextcloud.example.com` con i valori corretti)
 
-### Instructions for NextCloud
+### Istruzioni per Nextcloud
 
-#### How to get the URL
+#### Come ottenere l’URL
 
-1. Go to `Files`
-   ![](@assets/img/webDAV/URLstep1.png)
-2. Press the button on the bottom of the sidebar `Files settings`
-   ![](@assets/img/webDAV/URLstep2.png)
-3. Scroll down to the `WebDAV` section, then copy the full URL shown inside
-   ![](@assets/img/webDAV/URLstep3and4.png)
-4. Switch to Butterfly, and paste the URL in the URL input box in Butterfly
-   ![](@assets/img/webDAV/URLstep5.png)
+1. Apri `File`.
+  ![](@assets/img/webDAV/URLstep1.png)
+2. Premi `Impostazioni dei file` in fondo alla barra laterale.
+  ![](@assets/img/webDAV/URLstep2.png)
+3. Scorri fino alla sezione `WebDAV` e copia l’URL completo.
+  ![](@assets/img/webDAV/URLstep3and4.png)
+4. Torna in Butterfly e incolla l’indirizzo nel campo URL.
+  ![](@assets/img/webDAV/URLstep5.png)
 
-#### How to get the password and username
+#### Come ottenere password e nome utente
 
-1. Go to your Nextcloud account info by pressing the profile picture on the corner
-2. Then, press `Settings`
-   ![](@assets/img/webDAV/Name1.png)
-3. In the Security tab, scroll down to `Devices & sessions`
-4. Enter any name for the app name input box
-   - "Butterfly Connection" is a good name to use, as it is identifiable and clear.
-5. Press the button called `Create new app password`
-   ![](@assets/img/webDAV/Name2.png)
-6. After authenticating, copy the app password username shown on the page, and paste it in the username input box in Butterfly
-   ![](@assets/img/webDAV/Name3.png)
-7. Finally, copy the password and paste it in the password input box in Butterfly
-   ![](@assets/img/webDAV/Name4.png)
+1. Premi la foto del profilo nell’angolo dello schermo per accedere al tuo account Nextcloud.
+2. Premi `Impostazioni`.
+  ![](@assets/img/webDAV/Name1.png)
+3. Nella scheda Sicurezza scorri fino a `Dispositivi e sessioni`.
+4. Inserisci il nome che preferisci nel campo del nome dell’app.
+   - Un nome come «Connessione Butterfly» consente di riconoscerla facilmente.
+5. Premi `Crea nuova password per app`.
+  ![](@assets/img/webDAV/Name2.png)
+6. Dopo l’autenticazione, copia il nome utente associato alla password dell’app e incollalo nel campo Nome utente di Butterfly.
+  ![](@assets/img/webDAV/Name3.png)
+7. Infine copia la password e incollala nel campo Password di Butterfly.
+  ![](@assets/img/webDAV/Name4.png)
 
-#### Finalizing the connection setup
+#### Completare la configurazione della connessione
 
-After doing the above, press the `Connect` button.
+Ora premi `Connetti`.
 
-If you have done everything correctly, there will be some new stuff down the popup.
-![2 new input boxes appear down the list in the popup](@assets/img/webDAV/Directory1.jpg)
+Se la connessione riesce, in fondo alla finestra compaiono nuovi campi.
+![Due nuovi campi in fondo alla finestra](@assets/img/webDAV/Directory1.jpg)
 
-Type the name of this connection in the `Name` inputbox, you can name it anything.
+Nel campo `Nome` inserisci il nome che preferisci per questa connessione.
 
-Then, for the `Directory` inputbox, you need to type where should Butterfly store stuff inside this cloud storage.
+Nel campo `Cartella` indica dove Butterfly deve salvare i file nel cloud.
 
-For example:
-if you type `ButterflyDocs` for `Directory`, Butterfly will store all your files inside the `ButterflyDocs` folder in your cloud storage.
+Se inserisci `ButterflyDocs` nel campo `Cartella`, Butterfly salverà tutti i file nella cartella `ButterflyDocs` del cloud.
 
 :::note
 
-- Avoid symbols in folder names (to be safe)
-- Butterfly will create the folder if it doesnt exist
-  :::
+- Per precauzione evita i simboli nei nomi delle cartelle.
+- Se la cartella non esiste, Butterfly la crea.
+:::
 
-Lastly, after typing the name of the folder you want Butterfly to store your notes in, press `Create`.
+Dopo aver indicato la cartella in cui Butterfly deve salvare le note, premi `Crea`.
 
-That's it. Syncing to the cloud should work now. 🎉
+La configurazione è completa. Ora la sincronizzazione con il cloud dovrebbe funzionare. 🎉
 
 ### Sincronizzazione offline {#offline}
 
@@ -155,32 +137,32 @@ Ci sono alcune limitazioni:
 ## Altri metodi di stoccaggio
 
 Se sei su un dispositivo nativo puoi anche sincronizzare la directory dell'applicazione con la tua piattaforma preferita.
-Google Drive has [an official app](https://www.google.com/drive/download/) on Windows and there are unofficial ones on the Play Store.
-On Linux you can also use the native remote storage system and change your data directory to this or add a new external storage if you click on the add connection button.
+Google Drive offre un’[app ufficiale](https://www.google.com/drive/download/) per Windows. Sul Play Store si trovano anche app non ufficiali.
+Su Linux puoi anche usare l’archiviazione remota del sistema e spostarvi la cartella dei dati, oppure aggiungere una memoria esterna con il pulsante Aggiungi connessione.
 
-## Supported file types {#supported-file-types}
+## Tipi di file supportati {#supported-file-types}
 
-Butterfly supports importing SVG, Butterfly Note (.bfly), Butterfly Raw Note (.tbfly).
+Butterfly può importare file SVG, note Butterfly (.bfly) e note Butterfly non compresse (.tbfly).
 
-For the steps to bring files into a document or create output files, see [Importing](../importing/) and [Exporting](../exporting/).
+Per inserire file in un documento o generare file di uscita, consulta [Importazione](../importing/) ed [Esportazione](../exporting/).
 
-### Butterfly Note (.bfly)
+### Nota Butterfly (.bfly)
 
-This file type is the recommended format for saving notes.
+È il formato consigliato per salvare le note.
 
-It is a zip archive containing the information (mostly in JSON files) about the note.
-These included JSON files aren't optimized to be readable by a human in its raw form.
+È un archivio ZIP che contiene i dati della nota, soprattutto in file JSON.
+Questi file JSON grezzi non sono ottimizzati per la lettura da parte di persone.
 
-### Butterfly Raw Note (.tbfly)
+### Nota Butterfly non compressa (.tbfly)
 
-This file is recommended for use with version control software like git.
+Questo formato è consigliato per i sistemi di controllo delle versioni come Git.
 
-This file is **not** a zip archive; instead it is a _JSON_ file.
-It contains all the information about the note in a single JSON file that is optimized for being readable and nicely formatted. It is slower to load than the normal Butterfly Note.
+Il file è in formato _JSON_, **non** è un archivio ZIP.
+Contiene tutte le informazioni sulla nota in un unico file JSON formattato per facilitarne la lettura. Il caricamento richiede più tempo rispetto a una normale nota di Butterfly.
 
 ### SVG
 
-This file type doesn't save information about the note!
-When this file is imported into Butterfly, it is treated as a single image.
+Questo tipo di file non salva le informazioni sulla nota!
+Durante l’importazione, Butterfly tratta il file come un’unica immagine.
 
-Use this _ONLY_ when the note shouldn't be modified by Butterfly.
+Usa questo formato _SOLO_ se la nota non deve essere modificata in Butterfly.

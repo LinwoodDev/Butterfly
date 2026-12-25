@@ -1,69 +1,69 @@
 ---
-title: Pen tool
+title: כלי «עט»
 ---
 
-With this tool you can draw strokes on the infinite canvas!
+כלי זה מאפשר לצייר קווים במשטח הציור האינסופי!
 
-Strokes are the lines that you draw using the pen.
+קווים הם המשיכות שאתם מציירים באמצעות העט.
 
-Choose a solid color, gradient, image, or SVG for the stroke and fill in the tool properties. See [Paints](../../paints/) for the settings of each type.
+במאפייני הכלי תוכלו לבחור צבע אחיד, מעבר צבעים, תמונה או SVG לקו ולמילוי. להגדרות של כל סוג ראו [צבעים](../../paints/).
 
-This tool has many properties, as you can make a highlighter using the pen tool!
+לכלי הזה יש מאפיינים רבים, ואפשר אפילו להפוך אותו למדגש!
 
-## How to ~~Pen~~ Highlighter
+## איך להשתמש ב~~עט~~ מדגש
 
-The pen tool can be used as a highlighter if you want!
+אם תרצו, תוכלו להשתמש בכלי העט כמדגש!
 
-### Follow these steps or the video below
+### עקבו אחר השלבים או צפו בסרטון שלמטה
 
-First, add a new pen tool into the toolbar
+ראשית הוסיפו כלי עט חדש לסרגל הכלים
 
-1. Press the + button in the toolbar!
-2. Add a pen
-3. Hold the new pen icon to move it
-   - Note: when moving any tool, make sure to modify the settings in the behaviors tab to make sure
-     the correct tool is activated for each input
+1. לחצו על כפתור הפלוס בסרגל הכלים!
+2. הוסיפו עט
+3. לחצו לחיצה ממושכת על סמל העט החדש כדי להזיז אותו
+   - שימו לב: כשאתם מזיזים כלי כלשהו, עדכנו את ההגדרות בלשונית ההתנהגות כדי לוודא
+     שכל סוג קלט מפעיל את הכלי הנכון
 
-Then, modify the new pen
+לאחר מכן שנו את הגדרות העט החדש
 
-1. Open the properties panel of the new pen by pressing it again
-2. Rename the pen by double tapping the tool's name.
-3. After renaming the pen to highlighter, change the icon to match the highlighter look by pressing
-   the icon
+1. לחצו שוב על העט החדש כדי לפתוח את חלונית המאפיינים שלו
+2. שנו את שם העט בהקשה כפולה על שם הכלי.
+3. אחרי ששיניתם את שם העט למדגש, התאימו את הסמל למראה של מדגש בלחיצה
+   על הסמל
 
-Finally, after modifying the tool's appearance. It's time to modify the properties!
+לסיום, אחרי ששיניתם את מראה הכלי, הגיע הזמן לשנות את המאפיינים!
 
-1. Change the stroke width to a big number, for example, 50.
-   Highlighters have big strokes after all
-2. Set thinning to 0.  
-   Highlighters don't have variable stroke width.
-3. Also set the smoothing to 0.  
-   Smoothing is something that highlighters never make.
-4. Set the streamline to MAX (1)  
-   to make the highlighter's strokes look more like lines :]
-5. Change the [paint alpha](../../paints/#solid-color) to 50 or similar.
-   this makes sure the strokes under the highlighting are visible.
+1. הגדירו לרוחב הקו ערך גבוה, למשל 50.
+   הרי למדגשים יש קווים עבים
+2. הגדירו את הדילול ל־0.
+   עובי הקו של מדגיש אינו משתנה.
+3. הגדירו גם את ההחלקה ל־0.
+   מדגשים לעולם אינם מחליקים את הקווים.
+4. הגדירו את ייצוב הקו לערך המרבי (1)
+   כדי שהמשיכות של המדגש ייראו יותר כמו קווים ישרים :]
+5. שנו את [ערך האלפא של הצבע](../../paints/#solid-color) ל־50 או לערך דומה.
+   כך הקווים שמתחת להדגשה יישארו גלויים.
 
-### This video demonstrates how to apply the guide above
+### הסרטון מדגים את השלבים שלעיל
 
 <video controls width="600">
   <source src="/vid/How2Highlighter.mp4" type="video/mp4" />
-  
-  Your browser does not support the video tag.
+
+  הדפדפן שלכם אינו תומך בתג הווידאו.
 </video>
 
-**Congratulations, you now have a highlighter!**
+**כל הכבוד, עכשיו יש לכם מדגש!**
 
-## Configuration
+## הגדרות
 
-|      Property |                                 Default                                | תיאור                                                                                                                                   |
-| ------------: | :--------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
-|      תלוי זום |                                  false                                 | This will change the stroke width based on the zoom level.                                                              |
-| Combine paths |                                  false                                 | This will merge all strokes it touches into one path                                                                                    |
-|   זיהוי צורות | false (Delay: 0.5s) | This will try to detect shapes while drawing. If a shape is detected, it will be replaced by the shape. |
-|       עובי קו |                                    5                                   | The width of the stroke                                                                                                                 |
-|       הידקקות |                           0.4                          | This effect of pressure on the stroke size                                                                                              |
-|         החלקה |                           0.5                          | This will smooth the edges of the stroke.                                                                               |
-|         ייעול |                           0.3                          | How much the pen will follow the movement of the mouse.                                                                 |
-|        Stroke |                 Solid Color (Black)                 | [Paint](../../paints/) used along the pen path.                                                                         |
-|         מילוי |              Solid Color (Transparent)              | [Paint](../../paints/) used inside an enclosed path.                                                                    |
+|       מאפיין |                          ברירת מחדל                          | תיאור                                                                                                             |
+| -----------: | :----------------------------------------------------------: | :---------------------------------------------------------------------------------------------------------------- |
+|     תלוי זום |                             false                            | כך ישתנה עובי הקו בהתאם לרמת הזום.                                                                |
+| שילוב נתיבים |                             false                            | אפשרות זו תמזג את כל הקווים שהעט נוגע בהם לנתיב אחד                                                               |
+|  זיהוי צורות | כבוי (השהיה של 0.5 שניות) | אפשרות זו מנסה לזהות צורות תוך כדי ציור. אם תזוהה צורה, הציור יוחלף בצורה שזוהתה. |
+|      עובי קו |                               5                              | עובי קו                                                                                                           |
+|      הידקקות |                      0.4                     | השפעת הלחץ על עובי הקו                                                                                            |
+|        החלקה |                      0.5                     | החלקת קצוות הקו.                                                                                  |
+|    ייצוב הקו |                      0.3                     | מידת ההיצמדות של העט לתנועת העכבר.                                                                |
+|           קו |              צבע אחיד (שחור)              | ה[צבע](../../paints/) לאורך נתיב העט.                                                             |
+|        מילוי |              צבע אחיד (שקוף)              | ה[צבע](../../paints/) בתוך נתיב סגור.                                                             |

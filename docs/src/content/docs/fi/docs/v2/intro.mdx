@@ -22,167 +22,167 @@ import {
 import { Tabs, TabItem } from "@astrojs/starlight/components";
 import logo from "/public/img/logo.svg";
 
-![Banner](/img/banner.png)
+![Butterfly-banneri](/img/banner.png)
 
 ---
 
-> Welcome to Butterfly, the open-source note app.
+> Tervetuloa käyttämään avoimen lähdekoodin muistiinpanosovellusta Butterflyta.
 
-Butterfly is a note-taking app that aims for a unified experience across all platforms. It provides a simple UI with powerful customization.
+Butterflyn tavoitteena on tarjota yhtenäinen tapa tehdä muistiinpanoja kaikilla alustoilla. Sovelluksen selkeää käyttöliittymää voi muokata monipuolisesti.
 
 ## Aloittaminen
 
-> You can use the sidebar to navigate quickly through this wiki.
+> Sivupalkin avulla voit siirtyä nopeasti tämän wikin sivulta toiselle.
 
-To start working on the app, you have two options:
+Voit aloittaa sovelluksen käytön kahdella tavalla.
 
-1. [Download](/downloads) the app version that is appropriate for your platform. Butterfly can run on most mobile, desktop, and web platforms.
-2. Use the [web version](https://web.butterfly.linwood.dev) if you cannot find your platform or if you don't want to install the app. See [here](../storage#web) for information about file storage on the web version.
+1. [Lataa](/downloads) alustallesi sopiva sovellusversio. Butterfly toimii useimmissa mobiililaitteissa, tietokoneissa ja selaimissa.
+2. Jos et löydä alustaasi tai et halua asentaa sovellusta, käytä [verkkoversiota](https://web.butterfly.linwood.dev). Lue [täältä](../storage#web), miten tiedostot tallennetaan verkkoversiossa.
 
-> Once you open the app, continue reading.
+> Kun olet avannut sovelluksen, jatka lukemista.
 
-## The Home View
+## Aloitusnäkymä
 
-<Tabs syncKey="platform">
+<Tabs syncKey="Alusta">
   <TabItem label="Työpöytä">
 
-    ![Welcome screen](@assets/img/main.png)
-    The top of the screen holds the update banner, a link to this documentation, and the <Gear className="inline-icon" /> Settings button. Finally, to the right of the <Gear className="inline-icon" /> Settings button, you have a drop-down menu for controlling when the update banner will appear (always/never/on updates).
+    ![Aloitusnäyttö](@assets/img/main.png)
+    Näytön yläreunassa on päivitysilmoitus, linkki tähän dokumentaatioon ja <Gear className="inline-icon" /> Asetukset -painike. <Gear className="inline-icon" /> Asetukset -painikkeen oikealla puolella olevasta valikosta voit valita, milloin päivitysilmoitus näkyy (aina, ei koskaan tai vain päivitysten yhteydessä).
 
-    The Files section is the main area to the left. Here, you can do the following operations:
-    * Select the display type (<GridFour className="inline-icon" /> Grid or <List className="inline-icon" /> List)
-    * Select the [source storage](../storage) of the files
-    * Sort the display order of the files
-    * Add a folder, file, template, or import files by clicking the <Plus className="inline-icon" /> plus sign
-    * Switch to a different directory by typing in the <Folder className="inline-icon" /> Location field
-    * Search for files
+    Tiedostot-osio vie suurimman osan vasemmasta reunasta. Täällä voit tehdä seuraavaa.
+    * Valita näkymän (<GridFour className="inline-icon" /> Ruudukko tai <List className="inline-icon" /> Luettelo)
+    * Valita tiedostojen [tallennuspaikan](../storage)
+    * Järjestä tiedostot
+    * Lisätä kansion, tiedoston tai mallin tai tuoda tiedostoja napsauttamalla plusmerkkiä <Plus className="inline-icon" />
+    * Siirtyä toiseen hakemistoon kirjoittamalla polun <Folder className="inline-icon" /> Sijainti -kenttään
+    * Etsi tiedostoja
 
-    Finally, to the right, you have Quickstart. It shows your favorite templates, or the built-in Light and Dark templates when you have not chosen favorites. Use its wrench button to browse and manage templates.
+    Oikealla on Pika-aloitus. Siinä näkyvät suosikkimallisi. Jos et ole valinnut suosikkeja, näet valmiit vaalean ja tumman mallin. Voit selata ja hallita malleja jakoavainpainikkeella.
 
   </TabItem>
   <TabItem label="Mobiili">
 
-    When opening Butterfly on a mobile device, you will be presented with a screen like this:
-    ![Welcome screen first part](welcome_screen_mobile_1.png)
-    At the top of the screen you will see the release name and a link to the release notes and documentation.
+    Kun avaat Butterflyn mobiililaitteella, näet tämän kaltaisen näkymän.
+    ![Aloitusnäytön ensimmäinen osa](welcome_screen_mobile_1.png)
+    Näytön yläreunassa on version nimi sekä linkki julkaisutietoihin ja dokumentaatioon.
 
-    Below those, you can find Quickstart with your favorite templates, or the built-in Light and Dark templates when you have not chosen favorites. Below the templates, you will see your recent files.
+    Niiden alla on Pika-aloitus ja suosikkimallisi. Jos et ole valinnut suosikkeja, näet valmiit vaalean ja tumman mallin. Mallien alapuolella näkyvät viimeksi käyttämäsi tiedostot.
 
-    Clicking on the files tab at the bottom will bring you to the file list:
+    Avaa tiedostoluettelo napauttamalla alareunan Tiedostot-välilehteä.
     \
-    ![Welcome screen second part](welcome_screen_mobile_2.png)
-    Here, you can do the following operations:
-    * Select the display type (<GridFour className="inline-icon" /> Grid or <List className="inline-icon" /> List)
-    * Reload the file list
-    * Select the [source storage](../storage) of the files
-    * Sort the display order of the files
-    * Add a folder, file, template, or import files by clicking the <Plus className="inline-icon" /> plus sign
-    * Switch to a different directory by typing in the <Folder className="inline-icon" /> Location field
-    * Search for files
+    ![Aloitusnäytön toinen osa](welcome_screen_mobile_2.png)
+    Täällä voit tehdä seuraavaa.
+    * Valita näkymän (<GridFour className="inline-icon" /> Ruudukko tai <List className="inline-icon" /> Luettelo)
+    * Lataa tiedostoluettelo uudelleen
+    * Valita tiedostojen [tallennuspaikan](../storage)
+    * Järjestä tiedostot
+    * Lisätä kansion, tiedoston tai mallin tai tuoda tiedostoja napsauttamalla plusmerkkiä <Plus className="inline-icon" />
+    * Siirtyä toiseen hakemistoon kirjoittamalla polun <Folder className="inline-icon" /> Sijainti -kenttään
+    * Etsi tiedostoja
 
   </TabItem>
 </Tabs>
 
-Once you open a document by selecting a template or an existing file, you will get to the **Document View**.
+Kun avaat asiakirjan valitsemalla mallin tai olemassa olevan tiedoston, pääset **asiakirjanäkymään**.
 
-## The Document View
+## Asiakirjanäkymä
 
-![Document View](@assets/img/main.png)
+![Asiakirjanäkymä](@assets/img/main.png)
 
-You can return from the document view to the document list with the back action of your device. As with the home view, the document display changes based on your device.
+Voit palata asiakirjanäkymästä asiakirjaluetteloon laitteen paluutoiminnolla. Aloitusnäkymän tapaan myös asiakirjanäkymä vaihtelee laitteen mukaan.
 
-<Tabs syncKey="platform">
+<Tabs syncKey="Alusta">
   <TabItem label="Työpöytä">
 
-    In the top-left of the screen, you have the file bar:\
-    ![file_bar](document_view_file_bar.png)
+    Tiedostopalkki on näytön vasemmassa yläkulmassa.\
+    ![Tiedostopalkki](document_view_file_bar.png)
 
-    This holds, from left to right:
+    Palkissa on vasemmalta oikealle seuraavat kohteet.
 
-    * The <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly button, which opens the menu.
-    * The Name field, which displays the name of the note. You can rename the note by typing a new name into the field and saving the note.
-    * The <FloppyDisk className="inline-icon" /> Save button. You can enable auto-saving and optionally disable this button by going to Settings → Behaviors → Autosave.
-    * The <MagnifyingGlass className="inline-icon" /> Search button, which allows you to search for elements within the note.
+    * <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly-painike avaa valikon.
+    * Nimi-kentässä näkyy muistiinpanon nimi. Voit nimetä muistiinpanon uudelleen kirjoittamalla kenttään uuden nimen ja tallentamalla muistiinpanon.
+    * <FloppyDisk className="inline-icon" /> Tallenna -painike. Kohdassa Asetukset → Toiminta → Automaattinen tallennus voit ottaa automaattisen tallennuksen käyttöön ja halutessasi poistaa tämän painikkeen käytöstä.
+    * <MagnifyingGlass className="inline-icon" /> Hae -painikkeella voit etsiä muistiinpanon elementtejä.
 
   </TabItem>
   <TabItem label="Mobiili">
 
-    At the top of the screen, you have the file bar:\
-    ![file_bar](document_view_file_bar.png)
+    Tiedostopalkki on näytön yläreunassa.\
+    ![Tiedostopalkki](document_view_file_bar.png)
 
-    This holds, from left to right:
+    Palkissa on vasemmalta oikealle seuraavat kohteet.
 
-    * The <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly button, which opens the menu.
-    * The Name field, which displays the name of the note. You can rename the note by typing a new name into the field and saving the note.
-    * The <FloppyDisk className="inline-icon" /> Save button. You can enable auto-saving and optionally disable this button by going to Settings → Behaviors → Autosave.
-    * The <MagnifyingGlass className="inline-icon" /> Search button, which allows you to search for elements within the note.
+    * <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly-painike avaa valikon.
+    * Nimi-kentässä näkyy muistiinpanon nimi. Voit nimetä muistiinpanon uudelleen kirjoittamalla kenttään uuden nimen ja tallentamalla muistiinpanon.
+    * <FloppyDisk className="inline-icon" /> Tallenna -painike. Kohdassa Asetukset → Toiminta → Automaattinen tallennus voit ottaa automaattisen tallennuksen käyttöön ja halutessasi poistaa tämän painikkeen käytöstä.
+    * <MagnifyingGlass className="inline-icon" /> Hae -painikkeella voit etsiä muistiinpanon elementtejä.
 
   </TabItem>
 </Tabs>
 
-### The Toolbar
+### Työkalurivi
 
-<Tabs syncKey="platform">
+<Tabs syncKey="Alusta">
   <TabItem label="Työpöytä">
 
-    In the top-right of the screen, you have the toolbar:\
-    ![toolbar](document_view_toolbar.png)
+    Työkalurivi on näytön oikeassa yläkulmassa.\
+    ![Työkalurivi](document_view_toolbar.png)
 
-    By default, this bar has:
+    Oletuksena siinä ovat seuraavat kohteet.
 
-    * The [<ScribbleLoop className="inline-icon" /> Lasso Select tool](../tools/select)
-    * The [<Pen className="inline-icon" /> Pen tool](../tools/pen)
-    * The [<Path className="inline-icon" /> Path Erase tool](../tools/eraser)
-    * The [<ArrowCounterClockwise className="inline-icon" /> Undo](../tools/undo) and [<ArrowClockwise className="inline-icon" /> Redo](../tools/redo) buttons
-    * The [<Hand className="inline-icon" /> Hand tool](../tools/hand).
+    * [<ScribbleLoop className="inline-icon" /> Lassovalintatyökalu](../tools/select)
+    * [<Pen className="inline-icon" /> Kynätyökalu](../tools/pen)
+    * [<Path className="inline-icon" /> Polun pyyhekumi](../tools/eraser)
+    * [<ArrowCounterClockwise className="inline-icon" /> Kumoa](../tools/undo)- ja [<ArrowClockwise className="inline-icon" /> Tee uudelleen](../tools/redo) -painikkeet
+    * [<Hand className="inline-icon" /> Käsityökalu](../tools/hand).
 
-    Then you have the <Plus className="inline-icon" /> button to add elements to the tool bar, the <Wrench className="inline-icon" /> button to configure the document, and finally the <Lock className="inline-icon" /> tool to lock the zoom and/or the position of the screen. If some of the elements on the toolbar are not visible to you, click and drag (or swipe) left or right to reveal further tools.
+    Seuraavina ovat <Plus className="inline-icon" /> työkalurivin kohteiden lisäämiseen, <Wrench className="inline-icon" /> asiakirjan asetusten muuttamiseen sekä <Lock className="inline-icon" /> zoomaustason, näkymän sijainnin tai molempien lukitsemiseen. Jos kaikki työkalut eivät näy, vedä tai pyyhkäise työkaluriviä vasemmalle tai oikealle.
 
   </TabItem>
   <TabItem label="Mobiili">
 
-    At the bottom of the screen, you have the toolbar:\
-    ![toolbar](document_view_toolbar.png)
+    Työkalurivi on näytön alareunassa.\
+    ![Työkalurivi](document_view_toolbar.png)
 
-    By default, this bar has:
+    Oletuksena siinä ovat seuraavat kohteet.
 
-    * The [<ScribbleLoop className="inline-icon" /> Lasso Select tool](../tools/select)
-    * The [<Pen className="inline-icon" /> Pen tool](../tools/pen)
-    * The [<Path className="inline-icon" /> Path Erase tool](../tools/eraser)
-    * The [<ArrowCounterClockwise className="inline-icon" /> Undo](../tools/undo) and [<ArrowClockwise className="inline-icon" /> Redo](../tools/redo) buttons
-    * The [<Hand className="inline-icon" /> Hand tool](../tools/hand).
+    * [<ScribbleLoop className="inline-icon" /> Lassovalintatyökalu](../tools/select)
+    * [<Pen className="inline-icon" /> Kynätyökalu](../tools/pen)
+    * [<Path className="inline-icon" /> Polun pyyhekumi](../tools/eraser)
+    * [<ArrowCounterClockwise className="inline-icon" /> Kumoa](../tools/undo)- ja [<ArrowClockwise className="inline-icon" /> Tee uudelleen](../tools/redo) -painikkeet
+    * [<Hand className="inline-icon" /> Käsityökalu](../tools/hand).
 
-    Then you have the <Plus className="inline-icon" /> button to add elements to the tool bar, the <Wrench className="inline-icon" /> button to configure the document, and finally the <Lock className="inline-icon" /> tool to lock the zoom and/or the position of the screen. If some of the elements on the toolbar are not visible to you, swipe left or right to reveal further tools.
+    Seuraavina ovat <Plus className="inline-icon" /> työkalurivin kohteiden lisäämiseen, <Wrench className="inline-icon" /> asiakirjan asetusten muuttamiseen sekä <Lock className="inline-icon" /> zoomaustason, näkymän sijainnin tai molempien lukitsemiseen. Jos kaikki työkalut eivät näy, pyyhkäise työkaluriviä vasemmalle tai oikealle.
 
   </TabItem>
 </Tabs>
 
-#### Customizing the Toolbar \{#customizing-the-toolbar}
+#### Työkalurivin mukauttaminen \{#customizing-the-toolbar\}
 
-<Tabs syncKey="platform">
+<Tabs syncKey="Alusta">
   <TabItem label="Työpöytä">
 
-    To add more tools to the toolbar, click the <Plus className="inline-icon" /> Add button. In the Add menu, you can use the search bar or filters to find the tool you are looking for. For more information, see [Add](../add).
+    Lisää työkaluja työkaluriville napsauttamalla <Plus className="inline-icon" /> Lisää -painiketta. Lisää-valikossa voit etsiä haluamasi työkalun hakupalkin tai suodattimien avulla. Lue lisää kohdasta [Lisää](../add).
 
-    To reorder the tools on your toolbar, first select a tool and then click-and-drag it to a new position. Some input methods have shortcuts to quickly switch to tools based on their position on the toolbar, which can be [configured](../shortcuts#tool-activators).
+    Voit järjestää työkalurivin uudelleen valitsemalla työkalun ja vetämällä sen hiirellä uuteen paikkaan. Joillekin syöttötavoille voi [määrittää pikanäppäimiä](../shortcuts#tool-activators), joilla työkalu valitaan nopeasti sen työkalurivin sijainnin perusteella.
 
-    Many tools have a configuration menu, which allows you to change settings about how the tool behaves. To open this menu, first select a tool in the toolbar and then click it again.
+    Monilla työkaluilla on asetusvalikko, jossa voit muuttaa niiden toimintaa. Avaa valikko valitsemalla työkalu työkaluriviltä ja napsauttamalla sitä uudelleen.
 
   </TabItem>
   <TabItem label="Mobiili">
 
-    To add more tools to the toolbar, tap the <Plus className="inline-icon" /> Add button. In the Add menu, you can use the search bar or filters to find the tool you are looking for. For more information, see [Add](../add).
+    Lisää työkaluja työkaluriville napauttamalla <Plus className="inline-icon" /> Lisää -painiketta. Lisää-valikossa voit etsiä haluamasi työkalun hakupalkin tai suodattimien avulla. Lue lisää kohdasta [Lisää](../add).
 
-    To reorder the tools on your toolbar, first select a tool and then long-tap and drag it to a new position. Some input methods have shortcuts to quickly switch to tools based on their position on the toolbar, which can be [configured](../shortcuts#tool-activators).
+    Voit järjestää työkalurivin uudelleen valitsemalla työkalun, painamalla sitä pitkään ja vetämällä sen uuteen paikkaan. Joillekin syöttötavoille voi [määrittää pikanäppäimiä](../shortcuts#tool-activators), joilla työkalu valitaan nopeasti sen työkalurivin sijainnin perusteella.
 
-    Many tools have a configuration menu, which allows you to change settings about how the tool behaves. To open this menu, first select a tool in the toolbar and then tap it again.
+    Monilla työkaluilla on asetusvalikko, jossa voit muuttaa niiden toimintaa. Avaa valikko valitsemalla työkalu työkaluriviltä ja napauttamalla sitä uudelleen.
 
   </TabItem>
 </Tabs>
 
-## What to do next
+## Seuraavat vaiheet
 
-* [Add tools and imports](../add/) to customize the toolbar.
-* [Import a document or image](../importing/) into your note.
-* [Organize pages](../pages/) or create [areas](../areas/) within a page.
-* [Export your work](../exporting/) as a Butterfly file, image, SVG, PDF, or Xournal++ file.
+* Mukauta työkaluriviä [lisäämällä työkaluja ja tuontitoimintoja](../add/).
+* [Tuo asiakirja tai kuva](../importing/) muistiinpanoon.
+* [Järjestä sivuja](../pages/) tai luo [alueita](../areas/) sivun sisälle.
+* [Vie työsi](../exporting/) Butterfly-tiedostona, kuvana, SVG-, PDF- tai Xournal++-tiedostona.

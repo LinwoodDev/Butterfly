@@ -1,30 +1,30 @@
 ---
-title: Barcode tool
+title: Barkod
 ---
 
-The barcode tool allows you to add machine-readable codes to the canvas.
-You can use it to create QR codes, Data Matrix codes, and Code 128 barcodes.
+Barkod aracıyla tuvale makinelerin okuyabileceği kodlar ekleyebilirsiniz.
+Bu araçla QR kodları, Data Matrix kodları ve Code 128 barkodları oluşturabilirsiniz.
 
-## Usage
+## Kullanım
 
-1. Select the barcode tool.
-2. Choose the barcode type in the tool configuration.
-3. Enter or paste the content that should be encoded.
-4. Click or drag on the canvas to place the barcode.
+1. Barkod aracını seçin.
+2. Araç ayarlarından barkod türünü seçin.
+3. Kodlanacak içeriği yazın veya yapıştırın.
+4. Barkodu yerleştirmek için tuvale tıklayın veya tuval üzerinde sürükleyin.
 
-The generated barcode is added as an element on the canvas. Use the [Select tool](../select/) to move or resize it, and the [context menu](../../context_menu/) to arrange or delete it.
+Oluşturulan barkod tuvale bir öğe olarak eklenir. Taşımak veya yeniden boyutlandırmak için [Seçim aracını](../select/), sıralamak veya silmek için [bağlam menüsünü](../../context_menu/) kullanın.
 
-## Barcode types
+## Barkod türleri
 
-|         Tür | Tanım                                                                                                  |
-| ----------: | :----------------------------------------------------------------------------------------------------- |
-|     QR Kodu | A square 2D code that is commonly used for links, short text, and contact information. |
-| Data Matrix | A compact 2D code that is useful when the barcode should stay small.                   |
-|    Code 128 | A 1D barcode for alphanumeric data.                                                    |
+|         Tür | Tanım                                                                                                                            |
+| ----------: | :------------------------------------------------------------------------------------------------------------------------------- |
+|     QR Kodu | Genellikle bağlantılar, kısa metinler ve iletişim bilgileri için kullanılan, kare biçiminde iki boyutlu bir kod. |
+| Data Matrix | Barkodun küçük olması gereken durumlara uygun, az yer kaplayan iki boyutlu bir kod.                              |
+|    Code 128 | Harf ve rakamlardan oluşan veriler için tek boyutlu bir barkod.                                                  |
 
 ## Yapılandırma
 
-|     Özellik | Varsayılan | Tanım                                                     |
-| ----------: | :--------: | :-------------------------------------------------------- |
-| Barkod türü |   QR Kodu  | The type of barcode that will be created. |
-|        Renk |    Siyah   | The color of the generated barcode.       |
+|     Özellik | Varsayılan | Tanım                                        |
+| ----------: | :--------: | :------------------------------------------- |
+| Barkod türü |   QR Kodu  | Oluşturulacak barkodun türü. |
+|        Renk |    Siyah   | Oluşturulan barkodun rengi.  |

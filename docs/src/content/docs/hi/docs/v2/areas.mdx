@@ -6,51 +6,51 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 import {Monitor, Plus, TextT, Faders, Folder, Stack, SignOut, SignIn, Trash, Export, PlusCircle, Door, DotsThreeVertical} from "@phosphor-icons/react";
 import logo from '/public/img/logo.svg';
 
-## Introduction
+## परिचय
 
-![Area](area.png)
+![क्षेत्र](area.png)
 
-Areas are a way to create sections of the canvas. Areas have many useful features, such as the ability to export only the contents of an area, as if it was a separate page. You can also "enter" an area, which restricts editing tools to the area, allowing you to safely work in the area without affecting anything outside of it.
+क्षेत्रों की मदद से आप कैनवस को अलग-अलग हिस्सों में बाँट सकते हैं। क्षेत्रों की कई उपयोगी सुविधाएँ हैं। जैसे, आप सिर्फ़ एक क्षेत्र की सामग्री अलग पेज की तरह निर्यात कर सकते हैं। आप किसी क्षेत्र में “प्रवेश” भी कर सकते हैं। इससे संपादन टूल उसी क्षेत्र तक सीमित रहते हैं और बाहर की सामग्री में अनचाहा बदलाव नहीं होता।
 
-## Creating Areas
+## क्षेत्र बनाना
 
-With the [<Monitor className="inline-icon"/> Area tool](../tools/area) selected, draw a rectangle anywhere on the canvas to define a new area. If you do not have the Area tool on your toolbar, see [Customizing the Toolbar](../intro#customizing-the-toolbar).
+[<Monitor className="inline-icon"/> क्षेत्र टूल](../tools/area) चुनें और नया क्षेत्र तय करने के लिए कैनवस पर कहीं भी आयत बनाएँ। अगर आपके टूलबार में क्षेत्र टूल नहीं है, तो [टूलबार में बदलाव करना](../intro#customizing-the-toolbar) देखें।
 
-After creating an area, you can activate its features using the [Context Menu](#the-context-menu).
+क्षेत्र बनाने के बाद आप [संदर्भ मेन्यू](#the-context-menu) से उसकी सुविधाएँ चालू कर सकते हैं।
 
-## The Context Menu \{#the-context-menu\}
+## संदर्भ मेन्यू \{#the-context-menu\}
 
 <Tabs syncKey="platform">
     <TabItem label="Desktop">
-    You can open the context menu by either right-clicking an area or using the <Monitor className="inline-icon"/> Area section of the Navigator on the left side of the screen.
+    संदर्भ मेन्यू खोलने के लिए किसी क्षेत्र पर दायाँ क्लिक करें या स्क्रीन के बाईं ओर नेविगेटर के <Monitor className="inline-icon"/> क्षेत्र अनुभाग का उपयोग करें।
     </TabItem>
     <TabItem label="Tablet">
-    You can open the context menu by either long-tapping an area or using the <Monitor className="inline-icon"/> Area section of the Navigator on the left side of the screen.
+    संदर्भ मेन्यू खोलने के लिए किसी क्षेत्र को दबाकर रखें या स्क्रीन के बाईं ओर नेविगेटर के <Monitor className="inline-icon"/> क्षेत्र अनुभाग का उपयोग करें।
     </TabItem>
     <TabItem label="Mobile">
-    You can open the context menu by either long-tapping an area or using the <Monitor className="inline-icon"/> Area section in the <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly menu.
+    संदर्भ मेन्यू खोलने के लिए किसी क्षेत्र को दबाकर रखें या <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly मेन्यू के <Monitor className="inline-icon"/> क्षेत्र अनुभाग का उपयोग करें।
     </TabItem>
 </Tabs>
 
-The context menu has the following options:
+संदर्भ मेन्यू में ये विकल्प हैं:
 
-- <TextT className="inline-icon"/> `Rename` - Change the name of the area.
-- <SignIn className="inline-icon"/> `Enter the area` - Activate the area, restricting edits to only the contents contained in the area. After entering an area, select this option again to exit it.
-- <Trash className="inline-icon"/> `Delete` - Delete the area. This does **not** delete the content within the area.
-- <Faders className="inline-icon"/> `Properties` - Change the dimensions of the area.
-- <Folder className="inline-icon"/> `Change collection` - Change which [collection](../tools/collection) the area belongs to.
-- <Stack className="inline-icon"/> `Convert to layer` - Move the contents of the area to a new [layer](../layers).
-- <Export className="inline-icon"/> `Export` - Export the content of the selected area. See [Exporting](../exporting/) for other output formats.
-- <PlusCircle className="inline-icon"/> `Add to pack` - Add the area to a [pack](../pack).
+- <TextT className="inline-icon"/> `Rename` - क्षेत्र का नाम बदलें।
+- <SignIn className="inline-icon"/> `Enter the area` - क्षेत्र को सक्रिय करें ताकि सिर्फ़ उसके अंदर की सामग्री संपादित की जा सके। क्षेत्र में प्रवेश करने के बाद उससे बाहर निकलने के लिए यह विकल्प फिर से चुनें।
+- <Trash className="inline-icon"/> `Delete` - क्षेत्र हटाएँ। इससे क्षेत्र के अंदर की सामग्री **नहीं** हटती।
+- <Faders className="inline-icon"/> `Properties` - क्षेत्र के आयाम बदलें।
+- <Folder className="inline-icon"/> `Change collection` - क्षेत्र को किसी दूसरे [संग्रह](../tools/collection) में ले जाएँ।
+- <Stack className="inline-icon"/> `Convert to layer` - क्षेत्र की सामग्री को नई [लेयर](../layers) में ले जाएँ।
+- <Export className="inline-icon"/> `Export` - चुने हुए क्षेत्र की सामग्री निर्यात करें। दूसरे आउटपुट प्रारूपों के लिए [निर्यात करना](../exporting/) देखें।
+- <PlusCircle className="inline-icon"/> `Add to pack` - क्षेत्र को किसी [पैक](../pack) में जोड़ें।
 
-## Exiting an Area
+## क्षेत्र से बाहर निकलना
 
-After entering an area, you can leave it by doing any of the following:
+क्षेत्र में प्रवेश करने के बाद उससे बाहर निकलने के लिए इनमें से कोई एक तरीका अपनाएँ:
 
-- Tap the <SignOut className="inline-icon"/> button in the app bar.
-- Tap the <SignOut className="inline-icon"/> button in the <Monitor className="inline-icon"/> Area section of the Navigator.
-- Select the <Monitor className="inline-icon"/> Area tool, open the context menu, and then tap <SignOut className="inline-icon"/> Exit the Area.
+- ऐप बार में <SignOut className="inline-icon"/> बटन पर टैप करें।
+- नेविगेटर के <Monitor className="inline-icon"/> क्षेत्र अनुभाग में <SignOut className="inline-icon"/> बटन पर टैप करें।
+- <Monitor className="inline-icon"/> क्षेत्र टूल चुनें, संदर्भ मेन्यू खोलें और फिर <SignOut className="inline-icon"/> क्षेत्र से बाहर निकलें पर टैप करें।
 
-## Configuring the Area Tool
+## क्षेत्र टूल की सेटिंग
 
-You can configure the Area tool by selecting the <Monitor className="inline-icon"/> Area tool in the toolbar and then clicking it again. See [Area Tool: Configuration](../tools/area#configuration) for more information.
+क्षेत्र टूल की सेटिंग बदलने के लिए टूलबार में <Monitor className="inline-icon"/> क्षेत्र टूल चुनें और उस पर फिर से क्लिक करें। ज़्यादा जानकारी के लिए [क्षेत्र टूल की सेटिंग](../tools/area#configuration) देखें।

@@ -1,5 +1,5 @@
 ---
-title: Context Menu
+title: 상황에 맞는 메뉴
 ---
 
 import {Scissors,
@@ -19,25 +19,25 @@ import {Scissors,
 
 } from "@phosphor-icons/react";
 
-To access the Context menu, right-click a selection or use a [long press](../shortcuts#document-actions).
+상황에 맞는 메뉴를 열려면 선택 항목을 마우스 오른쪽 버튼으로 클릭하거나 [길게 누르세요](../shortcuts#document-actions).
 
 ## 작업
 
-The Context menu contains actions that can be executed on the selected elements. Selections with only one element may have special actions specific to that element.
+상황에 맞는 메뉴에는 선택한 요소에 적용할 수 있는 동작이 표시됩니다. 요소 하나만 선택하면 해당 요소에만 적용되는 특별한 동작이 표시될 수 있습니다.
 
-* <Scissors className="inline-icon" /> `Cut` - Deletes the selection and adds it to the clipboard.
-* <Copy className="inline-icon" /> `Copy` - Adds the selection to the clipboard.
-* <CopySimple className="inline-icon" /> `Duplicate` - Creates a duplicate version of the selection to place on the canvas.
-* <Trash className="inline-icon" /> `Delete` - Deletes the selection.
-* <Layout className="inline-icon" /> `Arrange` - [Arrange](../layers#arrange) the order in which the selection is rendered relative to the other elements in its [Layer](../layers).
-* <Wrench className="inline-icon" /> `Operations` - Flips the selection vertically or horizontally and provides renderer-specific operations when available.
-* <Faders className="inline-icon" /> `Properties` - Opens the properties view of the selection. Default properties are position, rotation and shear
-* <Folder className="inline-icon" /> `Change collection` - Changes the [Collection](../tools/collection) this selection belongs to. Here you need to enter the name of the (maybe nonexistent) collection.
-* <Stack className="inline-icon" /> `Move to layer` - Changes the [Layer](../layers) this selection belongs to.
-* <Export className="inline-icon" /> `Export` - Exports the selection as an Image, SVG or PDF.
-* <PlusCircle className="inline-icon" /> `Add to pack` - Adds the selection as an asset to a [Pack](../pack/#adding-a-component-into-a-pack)
+* <Scissors className="inline-icon" /> 잘라내기(`Cut`) - 선택 항목을 삭제하고 클립보드에 추가합니다.
+* <Copy className="inline-icon" /> 복사(`Copy`) - 선택 항목을 클립보드에 추가합니다.
+* <CopySimple className="inline-icon" /> 복제(`Duplicate`) - 캔버스에 배치할 수 있도록 선택 항목의 사본을 만듭니다.
+* <Trash className="inline-icon" /> 삭제(`Delete`) - 선택 항목을 삭제합니다.
+* <Layout className="inline-icon" /> [정렬](../layers#arrange)(`Arrange`) - 같은 [레이어](../layers)에 있는 다른 요소를 기준으로 선택 항목의 표시 순서를 조정합니다.
+* <Wrench className="inline-icon" /> 작업(`Operations`) - 선택 항목을 위아래나 좌우로 뒤집습니다. 지원되는 경우 렌더러별 작업도 제공합니다.
+* <Faders className="inline-icon" /> 속성(`Properties`) - 선택 항목의 속성 보기를 엽니다. 기본 속성은 위치, 회전, 기울이기입니다.
+* <Folder className="inline-icon" /> 컬렉션 변경(`Change collection`) - 선택 항목이 속한 [컬렉션](../tools/collection)을 변경합니다. 여기에는 기존 컬렉션이나 새로 만들 컬렉션의 이름을 입력하세요.
+* <Stack className="inline-icon" /> 레이어로 이동(`Move to layer`) - 선택 항목이 속한 [레이어](../layers)를 변경합니다.
+* <Export className="inline-icon" /> 내보내기(`Export`) - 선택 항목을 이미지, SVG 또는 PDF로 내보냅니다.
+* <PlusCircle className="inline-icon" /> 팩에 추가(`Add to pack`) - 선택 항목을 [팩](../pack/#adding-a-component-into-a-pack)에 에셋으로 추가합니다.
 
-Special actions:
+특별한 동작은 다음과 같습니다.
 
-* <Clipboard className="inline-icon" /> `Paste` - Using long press with the [Select tool](../tools/select) on an empty canvas position pastes the clipboard at that point.
-* <Polygon className="inline-icon" /> `Edit` - Enters edit mode for this specific [Polygon](../tools/polygon)
+* <Clipboard className="inline-icon" /> 붙여넣기(`Paste`) - [선택 도구](../tools/select)로 캔버스의 빈 곳을 길게 누르면 해당 위치에 클립보드 내용을 붙여넣습니다.
+* <Polygon className="inline-icon" /> 편집(`Edit`) - 해당 [다각형](../tools/polygon)의 편집 모드로 들어갑니다.

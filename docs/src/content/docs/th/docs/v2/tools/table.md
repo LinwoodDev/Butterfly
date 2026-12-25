@@ -1,35 +1,35 @@
 ---
-title: Table tool
+title: ตาราง
 ---
 
-Use the Table tool to add a grid of cells to the canvas. Add it from **Add → Surfaces**, select it, then tap or click an empty spot to create a table. The default table has three rows and three columns. Its initial size follows the row and column count unless you set a fixed width or height in the tool properties.
+ใช้เครื่องมือตารางเพื่อเพิ่มตารางเซลล์ลงบนผืนผ้าใบ เพิ่มจาก **เพิ่ม → พื้นผิว** เลือกเครื่องมือ แล้วแตะหรือคลิกที่ว่างเพื่อสร้างตาราง ตารางเริ่มต้นมีสามแถวและสามคอลัมน์ ขนาดเริ่มต้นขึ้นอยู่กับจำนวนแถวและคอลัมน์ เว้นแต่จะกำหนดความกว้างหรือความสูงคงที่ในคุณสมบัติเครื่องมือ
 
-## Configure the tool
+## ตั้งค่าเครื่องมือ
 
-Select the Table tool again to open its properties. You can set the number of rows and columns, width and height, border color, stroke width and style, fill color, and whether its appearance depends on zoom. Use the [color picker](../../colors/) for border and fill colors. These settings apply to tables you create with that tool.
+เลือกเครื่องมือตารางอีกครั้งเพื่อเปิดคุณสมบัติ คุณกำหนดจำนวนแถวและคอลัมน์ ความกว้างและความสูง สีเส้นขอบ ความกว้างและสไตล์เส้น สีเติม รวมทั้งกำหนดว่าจะปรับรูปลักษณ์ตามระดับการซูมหรือไม่ ใช้[ตัวเลือกสี](../../colors/)สำหรับสีเส้นขอบและสีเติม การตั้งค่าเหล่านี้ใช้กับตารางที่สร้างด้วยเครื่องมือนั้น
 
-## Edit an existing table
+## แก้ไขตารางที่มีอยู่
 
-- Select a cell with the Table tool. Drag across cells to select a range.
-- Open a cell's context menu to insert a row above or below it, insert a column before or after it, or delete its row or column. A table must retain at least one row and one column.
-- Open **Properties** from the context menu to change the selected cell's fill, borders, row height, or column width. Changes to row height and column width affect the corresponding row or column.
-- Select a border line to edit the full line. Select the same line again to target one border segment. Open **Properties** to change its color, width, or stroke style.
-- Drag an internal border to resize adjacent rows or columns.
+- เลือกเซลล์ด้วยเครื่องมือตาราง ลากผ่านหลายเซลล์เพื่อเลือกช่วง
+- เปิดเมนูบริบทของเซลล์เพื่อแทรกแถวด้านบนหรือด้านล่าง แทรกคอลัมน์ก่อนหรือหลัง หรือลบแถวหรือคอลัมน์ของเซลล์นั้น ตารางต้องเหลืออย่างน้อยหนึ่งแถวและหนึ่งคอลัมน์
+- เปิด **คุณสมบัติ** จากเมนูบริบทเพื่อเปลี่ยนสีเติม เส้นขอบ ความสูงแถว หรือความกว้างคอลัมน์ของเซลล์ที่เลือก การเปลี่ยนความสูงแถวหรือความกว้างคอลัมน์มีผลกับทั้งแถวหรือคอลัมน์นั้น
+- เลือกเส้นขอบเพื่อแก้ไขทั้งเส้น เลือกเส้นเดิมอีกครั้งเพื่อแก้ไขเพียงส่วนเดียวของเส้นขอบ เปิด **คุณสมบัติ** เพื่อเปลี่ยนสี ความกว้าง หรือสไตล์เส้น
+- ลากเส้นขอบภายในเพื่อปรับขนาดแถวหรือคอลัมน์ที่ติดกัน
 
-To change the whole table, select the table element and use its properties to change the row and column counts, border, and fill. Use the [Select tool](../select/) for moving or arranging the table with other canvas elements.
+หากต้องการเปลี่ยนทั้งตาราง ให้เลือกองค์ประกอบตารางแล้วใช้คุณสมบัติเพื่อเปลี่ยนจำนวนแถวและคอลัมน์ เส้นขอบ และสีเติม ใช้[เครื่องมือเลือก](../select/)เพื่อย้ายหรือจัดเรียงตารางร่วมกับองค์ประกอบอื่นบนผืนผ้าใบ
 
-The Table tool creates a visual grid. It does not provide spreadsheet formulas or text editing inside cells; add [labels](../label/) separately if you need text over a table.
+เครื่องมือตารางสร้างช่องตารางสำหรับแสดงผล ไม่รองรับสูตรสเปรดชีตหรือการแก้ไขข้อความในเซลล์ หากต้องการข้อความบนตาราง ให้เพิ่ม[ป้าย](../label/)แยกต่างหาก
 
-## Configuration
+## การตั้งค่า
 
-These settings apply to new tables. Select an existing table to edit that element's properties.
+การตั้งค่าเหล่านี้ใช้กับตารางใหม่ เลือกตารางที่มีอยู่เพื่อแก้ไขคุณสมบัติของตารางนั้น
 
-| Property          | Default               | คำอธิบาย                                                                                                                            |
-| ----------------- | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Rows              | 3                     | Initial number of rows.                                                                                             |
-| Columns           | 3                     | Initial number of columns.                                                                                          |
-| ความกว้าง         | 0                     | Fixed table width; `0` uses the default width based on the columns.                                                 |
-| ความสูง           | 0                     | Fixed table height; `0` uses the default height based on the rows.                                                  |
-| Border            | Black, solid, width 1 | Color, width, and stroke style of table borders. Non-solid styles also expose dash and gap lengths. |
-| เติม              | Transparent           | Table background color and alpha.                                                                                   |
-| ขึ้นอยู่กับการซูม | Off                   | Changes table creation size based on the zoom level.                                                                |
+| คุณสมบัติ         | ค่าเริ่มต้น              | คำอธิบาย                                                                                              |
+| ----------------- | ------------------------ | ----------------------------------------------------------------------------------------------------- |
+| แถว               | 3                        | จำนวนแถวเริ่มต้น                                                                                      |
+| คอลัมน์           | 3                        | จำนวนคอลัมน์เริ่มต้น                                                                                  |
+| ความกว้าง         | 0                        | ความกว้างตารางคงที่ ค่า `0` ใช้ความกว้างเริ่มต้นตามจำนวนคอลัมน์                                       |
+| ความสูง           | 0                        | ความสูงตารางคงที่ ค่า `0` ใช้ความสูงเริ่มต้นตามจำนวนแถว                                               |
+| เส้นขอบ           | สีดำ เส้นทึบ ความกว้าง 1 | สี ความกว้าง และสไตล์ของเส้นขอบตาราง หากเลือกสไตล์ที่ไม่ใช่เส้นทึบ จะตั้งความยาวขีดและช่องว่างได้ด้วย |
+| เติม              | โปร่งใส                  | สีพื้นหลังและค่าอัลฟาของตาราง                                                                         |
+| ขึ้นอยู่กับการซูม | ปิด                      | ปรับขนาดตารางเมื่อสร้างตามระดับการซูม                                                                 |

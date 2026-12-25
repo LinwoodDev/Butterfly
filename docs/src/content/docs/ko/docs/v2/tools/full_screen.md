@@ -1,13 +1,12 @@
 ---
-title: Full screen tool
+title: 전체 화면 도구
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 켜고 끌 수 있는 도구]
 
-This is a special tool.
-It can't be selected and will run the action immediately when you click on it.
+특수 도구입니다.
+이 도구는 선택할 수 없으며 클릭하면 즉시 동작을 실행합니다.
 
 :::
 
-Clicking this tool toggles full-screen mode. In full-screen mode, the sidebar and app bar are hidden
-to make more room for the canvas. A second click restores the previous state.
+이 도구를 클릭하면 전체 화면 모드가 켜지거나 꺼집니다. 전체 화면 모드에서는 사이드바와 앱 바가 숨겨져 캔버스를 더 넓게 쓸 수 있습니다. 다시 클릭하면 이전 화면으로 돌아갑니다.

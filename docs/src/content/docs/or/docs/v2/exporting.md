@@ -1,33 +1,33 @@
 ---
-title: Exporting
+title: ରପ୍ତାନି
 ---
 
-Use **Export** in the Butterfly menu while a document is open. Pick a Butterfly note format when you want to preserve the note for later editing, or choose an output format to share its appearance with another app.
+ଡକ୍ୟୁମେଣ୍ଟ ଖୋଲା ଥିବାବେଳେ Butterfly ମେନୁରେ **ରପ୍ତାନି** ବାଛନ୍ତୁ। ପରେ ନୋଟ୍ ସମ୍ପାଦନା କରିବାକୁ ହେଲେ Butterfly ନୋଟ୍ ଫର୍ମାଟ୍ ବାଛନ୍ତୁ। ଅନ୍ୟ ଆପ୍‌ରେ ନୋଟ୍‌ଟି କିପରି ଦେଖାଯାଏ ତାହା ଶେୟାର୍ କରିବାକୁ ଏକ ଆଉଟପୁଟ୍ ଫର୍ମାଟ୍ ବାଛନ୍ତୁ।
 
-| Format                                     | Use it for                                                                                   |
-| ------------------------------------------ | -------------------------------------------------------------------------------------------- |
-| Packaged file (`.bfly`) | A compact, editable Butterfly note.                                          |
-| Raw file (`.tbfly`)     | An editable, text based Butterfly note that works well with version control. |
-| ଛବି                                        | A raster picture of the selected view or page.                               |
-| SVG                                        | A vector export of the selected view or page.                                |
-| PDF                                        | One or more pages or areas for printing or sharing.                          |
-| Xournal++                                  | Moving a copy of the note to Xournal++.                                      |
+| ଫର୍ମାଟ୍                                     | କେଉଁ କାମ ପାଇଁ ବ୍ୟବହାର କରିବେ                                                     |
+| ------------------------------------------- | ------------------------------------------------------------------------------- |
+| ପ୍ୟାକେଜ୍ ଫାଇଲ୍ (`.bfly`) | କମ୍ ଜାଗା ନେଉଥିବା ସମ୍ପାଦନାଯୋଗ୍ୟ Butterfly ନୋଟ୍।                                  |
+| କଚ୍ଚା ଫାଇଲ୍ (`.tbfly`)   | ସଂସ୍କରଣ ନିୟନ୍ତ୍ରଣ ସହ ଭଲ କାମ କରୁଥିବା ପାଠ୍ୟଭିତ୍ତିକ, ସମ୍ପାଦନାଯୋଗ୍ୟ Butterfly ନୋଟ୍। |
+| ଛବି                                         | ଚୟନିତ ଦୃଶ୍ୟ ବା ପୃଷ୍ଠାର ରାଷ୍ଟର୍ ଛବି।                                             |
+| SVG                                         | ଚୟନିତ ଦୃଶ୍ୟ ବା ପୃଷ୍ଠାର ଭେକ୍ଟର୍ ରପ୍ତାନି।                                         |
+| PDF                                         | ପ୍ରିଣ୍ଟ ବା ଶେୟାର୍ କରିବାକୁ ଗୋଟିଏ କିମ୍ବା ଅଧିକ ପୃଷ୍ଠା ବା ଅଞ୍ଚଳ।                    |
+| Xournal++                                   | ନୋଟ୍‌ର ଏକ ନକଲ Xournal++କୁ ନେବା ପାଇଁ।                                            |
 
-See [Storage](../storage/#supported-file-types) for more about Butterfly note files. Image, SVG, PDF, and Xournal++ exports should be treated as output copies rather than substitutes for your editable Butterfly note.
+Butterfly ନୋଟ୍ ଫାଇଲ୍ ବିଷୟରେ ଅଧିକ ଜାଣିବାକୁ [ସଂରକ୍ଷଣ](../storage/#supported-file-types) ଦେଖନ୍ତୁ। ଛବି, SVG, PDF ଓ Xournal++ ରପ୍ତାନିକୁ ଆଉଟପୁଟ୍ ନକଲ ଭାବେ ରଖନ୍ତୁ। ସମ୍ପାଦନା ପାଇଁ ମୂଳ Butterfly ନୋଟ୍‌ଟି ସାଇତି ରଖନ୍ତୁ।
 
-## Export an image or SVG {#export-an-image-or-svg}
+## ଛବି ବା SVG ରପ୍ତାନି କରନ୍ତୁ {#export-an-image-or-svg}
 
-1. Open the Butterfly menu and choose **Export → Image** or **Export → SVG**.
-2. In the preview dialog, select **View** to use the current viewport or **Page** to fit the page content.
-3. Adjust the position, size, scale, rotation, or padding if needed. Image exports also have image specific options.
-4. Choose **Export** to save the file. **Share** is offered on supported platforms.
+1. Butterfly ମେନୁ ଖୋଲି **ରପ୍ତାନି → ଛବି** କିମ୍ବା **ରପ୍ତାନି → SVG** ବାଛନ୍ତୁ।
+2. ପୂର୍ବାବଲୋକନ ସଂଳାପରେ ବର୍ତ୍ତମାନ ଦେଖାଯାଉଥିବା ଅଂଶ ପାଇଁ **ଦେଖନ୍ତୁ** କିମ୍ବା ପୃଷ୍ଠାର ସମସ୍ତ ବିଷୟବସ୍ତୁ ରଖିବାକୁ **ପୃଷ୍ଠା** ବାଛନ୍ତୁ।
+3. ଆବଶ୍ୟକ ହେଲେ ସ୍ଥିତି, ଆକାର, ସ୍କେଲ୍, ଘୂର୍ଣ୍ଣନ ବା ପ୍ୟାଡିଂ ବଦଳାନ୍ତୁ। ଛବି ରପ୍ତାନି ପାଇଁ ଅତିରିକ୍ତ ଛବି ସମ୍ବନ୍ଧୀୟ ବିକଳ୍ପ ମଧ୍ୟ ଅଛି।
+4. ଫାଇଲ୍ ସଞ୍ଚୟ କରିବାକୁ **ରପ୍ତାନି** ବାଛନ୍ତୁ। ସମର୍ଥିତ ପ୍ଲାଟଫର୍ମରେ **ଶେୟାର୍** ବିକଳ୍ପ ମିଳେ।
 
-The pin button in this dialog adds an Export action to the document toolbar using the current settings. Selecting that action opens the export dialog again, so you can review it before saving.
+ଏହି ସଂଳାପର ପିନ୍ ବଟନ୍ ବର୍ତ୍ତମାନର ସେଟିଂସ୍ ସହ ଡକ୍ୟୁମେଣ୍ଟ ଟୁଲ୍‌ବାର୍‌ରେ ଏକ ରପ୍ତାନି କ୍ରିୟା ଯୋଗ କରେ। ସେହି କ୍ରିୟା ବାଛିଲେ ରପ୍ତାନି ସଂଳାପ ପୁଣି ଖୋଲେ, ଯାହାଫଳରେ ସଞ୍ଚୟ ପୂର୍ବରୁ ଆପଣ ତାହା ଯାଞ୍ଚ କରିପାରିବେ।
 
-You can also use an [area](../areas/) to define a particular region of the canvas for export.
+ରପ୍ତାନି ପାଇଁ କ୍ୟାନଭାସ୍‌ର ଏକ ନିର୍ଦ୍ଦିଷ୍ଟ ଭାଗ ଚିହ୍ନଟ କରିବାକୁ ଏକ [ଅଞ୍ଚଳ](../areas/) ମଧ୍ୟ ବ୍ୟବହାର କରିପାରିବେ।
 
-## Export a PDF {#export-a-pdf}
+## PDF ଭାବେ ରପ୍ତାନି କରନ୍ତୁ {#export-a-pdf}
 
-Choose **Export → PDF**. The PDF dialog contains a list of areas to export. Add areas from the document, adjust their order and settings, and export the result. You can save the area list as a preset and reuse an existing preset later.
+**ରପ୍ତାନି → PDF** ବାଛନ୍ତୁ। PDF ସଂଳାପରେ ରପ୍ତାନି ହେବାକୁ ଥିବା ଅଞ୍ଚଳଗୁଡ଼ିକର ତାଲିକା ଅଛି। ଡକ୍ୟୁମେଣ୍ଟରୁ ଅଞ୍ଚଳ ଯୋଗ କରନ୍ତୁ, ସେଗୁଡ଼ିକର କ୍ରମ ଓ ସେଟିଂସ୍ ବଦଳାନ୍ତୁ ଏବଂ ଫଳାଫଳ ରପ୍ତାନି କରନ୍ତୁ। ଆପଣ ଅଞ୍ଚଳ ତାଲିକାକୁ ପ୍ରିସେଟ୍ ଭାବେ ସଞ୍ଚୟ କରିପାରିବେ ଏବଂ ପରେ ପୂର୍ବରୁ ଥିବା ପ୍ରିସେଟ୍ ପୁଣି ବ୍ୟବହାର କରିପାରିବେ।
 
-PDF export is useful when you need fixed pages from Butterfly's infinite canvas. Set up [areas](../areas/) around the content you want on each output page before exporting.
+Butterflyର ଅସୀମ କ୍ୟାନଭାସ୍‌ରୁ ନିର୍ଦ୍ଦିଷ୍ଟ ଆକାରର ପୃଷ୍ଠା ଦରକାର ହେଲେ PDF ରପ୍ତାନି ଉପଯୋଗୀ। ରପ୍ତାନି ପୂର୍ବରୁ ପ୍ରତି ଆଉଟପୁଟ୍ ପୃଷ୍ଠାରେ ଚାହୁଁଥିବା ବିଷୟବସ୍ତୁ ଚାରିପାଖେ [ଅଞ୍ଚଳ](../areas/) ନିର୍ଦ୍ଧାରଣ କରନ୍ତୁ।

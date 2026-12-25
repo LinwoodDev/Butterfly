@@ -16,38 +16,33 @@ title: 嵌入
 
 ## 备选方案
 
-| 选项         | 类型                                                                                   | 默认设置    | 描述                                                                                                                     |
-| ---------- | ------------------------------------------------------------------------------------ | ------- | ---------------------------------------------------------------------------------------------------------------------- |
-| 保存         | 布尔值(true，false)                                                   | true    | 启用保存。如果禁用，只显示退出按钮                                                                                                      |
-| 可编辑        | 布尔值(true，false)                                                   | true    | 启用编辑。如果禁用，文档将只读                                                                                                        |
-| fullScreen | String (enabled, layoutOnly, startInLayout, forced, disabled)     | enabled | Configure full-screen behavior. Embeds never enter browser or system full screen automatically         |
-| 语言         | 字符串 (..., 系统, 用户) | user    | 文件所用语文。如果系统从浏览器中检测到该语言。如果用户，语言将设置为用户首选项                                                                                |
-| fileName   | String                                                                               |         | Display this file name in the embed title. It is visual only and does not change the document metadata |
+| 选项         | 类型                                                                                            | 默认设置    | 描述                                      |
+| ---------- | --------------------------------------------------------------------------------------------- | ------- | --------------------------------------- |
+| save       | 布尔值(true，false)                                                            | true    | 启用保存。如果禁用，只显示退出按钮                       |
+| editable   | 布尔值(true，false)                                                            | true    | 启用编辑。如果禁用，文档将只读                         |
+| fullScreen | 字符串（enabled、layoutOnly、startInLayout、forced、disabled）                                         | enabled | 配置全屏模式的行为。嵌入式编辑器不会自动进入浏览器或系统的全屏模式。      |
+| language   | String (..., system, user) | user    | 文件所用语文。如果系统从浏览器中检测到该语言。如果用户，语言将设置为用户首选项 |
+| fileName   | 字符串                                                                                           |         | 在嵌入式编辑器标题中显示此文件名。仅影响显示，不会更改文档元数据。       |
 
-### Full-screen modes
+### 全屏模式
 
-| 值             | Initial layout | Toggle | Browser/system full screen |
-| ------------- | -------------- | ------ | -------------------------- |
-| enabled       | 普通的            | 是      | When enabled by the user   |
-| layoutOnly    | 普通的            | 是      | 从不                         |
-| startInLayout | 全屏             | 是      | 从不                         |
-| forced        | 全屏             | 否      | 从不                         |
-| disabled      | 普通的            | 否      | 从不                         |
+| 值             | 初始布局 | 切换 | 浏览器或系统全屏模式 |
+| ------------- | ---- | -- | ---------- |
+| enabled       | 普通的  | 是  | 用户启用时      |
+| layoutOnly    | 普通的  | 是  | 从不         |
+| startInLayout | 全屏   | 是  | 从不         |
+| forced        | 全屏   | 否  | 从不         |
+| disabled      | 普通的  | 否  | 从不         |
 
-## Messaging
+## 消息传递
 
-The embed uses browser `postMessage` events. Only the direct parent window can
-send commands. Butterfly pins the parent's HTTP(S) origin from the referrer or,
-when the referrer is unavailable, the first parent message. With no referrer,
-send a command such as `getViewState` before expecting automatic notifications.
-Messages from other windows, changed parent origins, and opaque origins are
-ignored. Send messages to the iframe with
-`iframe.contentWindow.postMessage({ type, message }, origin)`. Butterfly sends
-messages back to the parent window with the same shape:
-`{ type: string, message?: unknown }`.
+嵌入式编辑器使用浏览器的 `postMessage` 事件。只有直接父窗口才能发送命令。 Butterfly 根据来源网址固定父窗口的 HTTP(S) 源。若无 HTTP(S) 来源网址，则使用识别到的第一条父窗口命令的源。来自其他窗口或源已更改的消息会被忽略。
 
-See the [embedding example](/community/embed-example/) for a live page that sends
-messages to the iframe and listens for messages from it.
+如果浏览器省略来源网址，请在编辑器加载后发送 `getViewState` 等命令以启用通知。从文件加载的 Joplin 面板也可能使用不透明源，显示为 `"null"`。只有尚未固定 HTTP(S) 源时，Butterfly 才接受这种源。在这种情况下，包含文档数据在内的回复会以 `*` 为目标源发送到直接父窗口，因为浏览器无法按名称指定不透明源。
+
+使用 `iframe.contentWindow.postMessage({ type, message }, origin)` 向 iframe 发送消息。 Butterfly 以相同格式向父窗口发回消息：`{ type: string, message?: unknown }`。
+
+请查看[嵌入示例](/community/embed-example/)，了解网页如何向 iframe 发送消息并监听其回复。
 
 ```html
 <iframe
@@ -134,15 +129,13 @@ messages to the iframe and listens for messages from it.
 </script>
 ```
 
-To load document bytes into the embed, send an array of byte values:
+要将文档字节载入嵌入式编辑器，请发送字节值数组：
 
 ```javascript
 sendToButterfly('setData', documentBytes);
 ```
 
-The view is separate from the document bytes. To save and restore the same
-camera view, request `getViewState` and store its response with the bytes. Pass
-both to `setData` when loading the document:
+视图与文档字节数据彼此独立。要保存和恢复同一相机视图，请调用 `getViewState` 并将返回值与文档字节一起保存。加载文档时，将两者一并传给 `setData`：
 
 ```javascript
 // Use the message from the getViewState response, or a stored viewChange event.
@@ -152,12 +145,9 @@ sendToButterfly('setData', {
 });
 ```
 
-Sending both in one `setData` message applies the view after the replacement
-document loads. To move the current embed without replacing its document, use
-`setViewState` instead.
+在同一条 `setData` 消息中发送两者，系统便会在新文档加载后应用该视图。要移动当前嵌入视图并保留原文档，请使用 `setViewState`。
 
-To replace the current document with a new blank document without reloading the
-iframe, send either of these messages:
+要在不重新加载 iframe 的情况下将当前文档替换为空白文档，请发送以下任一消息：
 
 ```javascript
 sendToButterfly('reset');
@@ -167,141 +157,129 @@ sendToButterfly('setData', null);
 
 ## 事件
 
-Listen for events with `window.addEventListener('message', ...)`.
+使用 `window.addEventListener('message', ...)` 监听事件。
 
-### 保存
+### save
 
-> The `save` event is emitted when the user clicks the save button.
-
-参数：
-
-- `message` (Type `List<int>`): The data of the document.
-
-### 退出
-
-> The `exit` event is emitted when the user clicks the exit button.
+> 用户点击保存按钮时会触发 `save` 事件。
 
 参数：
 
-- `message` (Type `List<int>`): The data of the document.
+- `message`（类型 `List<int>`）：文档数据。
+
+### exit
+
+> 用户点击退出按钮时会触发 `exit` 事件。
+
+参数：
+
+- `message`（类型 `List<int>`）：文档数据。
 
 ### change
 
-> The `change` event is emitted when the user changes the document.
+> 用户修改文档时会触发 `change` 事件。
 
 参数：
 
-- `message` (Type `List<int>`): The data of the document.
+- `message`（类型 `List<int>`）：文档数据。
 
 ### viewChange
 
-> The `viewChange` event is emitted after the camera position, zoom, or rotation changes. Events are debounced while the view is moving.
+> 相机位置、缩放比例或旋转角度发生变化后会触发 `viewChange` 事件。视图移动期间会对事件进行防抖处理。
 
 参数：
 
-- `message` (Type `Object`): `{ x, y, zoom, rotation }` for the current view.
+- `message`（类型 `Object`）：当前视图的 `{ x, y, zoom, rotation }`。
 
 ## 方法
 
-Call methods with `iframe.contentWindow.postMessage(...)`. Methods that return
-data send another message back with the same `type`.
+使用 `iframe.contentWindow.postMessage(...)` 调用方法。返回数据的方法会发回另一条 `type` 相同的消息。
 
 ### getData
 
-> The `getData` method returns the data of the document.
+> `getData` 方法返回文档数据。
 
-没有参数。
-Returns: `List<int>`
+没有参数。返回值: `List<int>`
 
 ### getViewState
 
-> The `getViewState` method returns the current camera view.
+> `getViewState` 方法返回当前相机视图。
 
-没有参数。
-Returns: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
-`x` and `y` are document coordinates of the view origin, `zoom` is a scale
-between `0.1` and `10`, and `rotation` is in radians.
+没有参数。返回值: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
+`x` 和 `y` 是视图原点在文档中的坐标，`zoom` 是介于 `0.1` 和 `10` 之间的缩放比例，`rotation` 以弧度表示。
 
 ### setViewState
 
-> The `setViewState` method moves the current camera without changing the document.
+> `setViewState` 方法移动当前相机，不会更改文档。
 
 参数：
 
-- `viewState` (Type `Object`): `{ x, y, zoom, rotation }`. All fields are required and must be finite numbers. Zoom must be between `0.1` and `10`.
+- `viewState`（类型 `Object`）：`{ x, y, zoom, rotation }`。所有字段均为必填项，且必须为有限数值。缩放比例必须介于 `0.1` 和 `10` 之间。
 
 ### getThumbnail
 
-> The `getThumbnail` method returns the document's captured thumbnail without rendering the canvas.
+> `getThumbnail` 方法返回已截取的文档缩略图，无需渲染画布。
 
-Pass `"png"` or `{ format: "png" }` to receive a Base64 encoded PNG. Pass
-`"svg"` or `{ format: "svg" }` to receive an SVG containing the captured PNG.
-The SVG is a raster image wrapper, not a vector rendering. If the document has
-no captured thumbnail, the response is `null`. Use `render` or `renderSVG` to
-export the current canvas view instead.
+传入 `"png"` 或 `{ format: "png" }` 可获取 Base64 编码的 PNG。传入 `"svg"` 或 `{ format: "svg" }` 可获取包含所截取 PNG 的 SVG。此 SVG 只是封装了位图，并未将其转换为矢量图。如果文档没有已截取的缩略图，则返回 `null`。要导出画布当前视图，请使用 `render` 或 `renderSVG`。
 
-Returns: `String | null`
+返回值: `String | null`
 
 ### setData
 
-> The `setData` method replaces the document, or creates a new blank document when passed `null`.
+> `setData` 方法会替换文档。传入 `null` 时会创建新的空白文档。
 
 参数：
 
-- `data` (Type `List<int> | { data: List<int>, viewState?: Object } | null`): The document bytes, an object containing the bytes and an optional camera view, or `null` to reset it. Invalid view states return an `error` message and leave the current document in place.
+- `data`（类型 `List<int> | { data: List<int>, viewState?: Object } | null`）：文档字节、包含字节和可选相机视图的对象，或用于重置文档的 `null`。视图状态无效时，会返回 `error` 消息并保留当前文档。
 
 ### reset
 
-> The `reset` method replaces the current document with a new blank document.
+> `reset` 方法会将当前文档替换为新的空白文档。
 
 没有参数。
 
 ### render
 
-> The `render` method renders the document to a png image.
+> `render` 方法将文档渲染为 PNG 图像。
 
-All parameters are optional. With no camera or size parameters, Butterfly
-exports the current visible canvas view. To export from the document origin,
-set `x: 0`, `y: 0`, `scale: 1`, and `rotation: 0` together with the desired
-output size.
+所有参数均为可选。如果不指定相机或尺寸参数，Butterfly 会导出画布当前可见的部分。要从文档原点开始导出，请设置 `x: 0`、`y: 0`、`scale: 1` 和 `rotation: 0`，并指定输出尺寸。
 
-Padding expands the output dimensions: the final width is `width + left + right`
-and the final height is `height + top + bottom`.
+内边距会增加输出尺寸。最终宽度为 `width + left + right`，高度为 `height + top + bottom`。
+
+调用 `render` 或 `renderSVG` 时，相机设置、尺寸和内边距都必须传入有限数值。宽度、高度和缩放比例必须大于零。选项无效或渲染失败时会返回 `error` 事件。其中 `message.method` 指明命令，`message.message` 描述问题。
 
 参数：
 
-| Parameter          | 类型        | 默认设置                    | 描述                                                                                          |
-| ------------------ | --------- | ----------------------- | ------------------------------------------------------------------------------------------- |
-| `x`                | `Number`  | Current view x          | Document x position of the exported view.                                   |
-| `y`                | `Number`  | Current view y          | Document y position of the exported view.                                   |
-| `width`            | `Number`  | Current viewport width  | Output width in pixels.                                                     |
-| `height`           | `Number`  | Current viewport height | Output height in pixels.                                                    |
-| `scale`            | `Number`  | Current zoom            | Camera zoom used for the export.                                            |
-| `rotation`         | `Number`  | Current rotation        | Camera rotation in radians.                                                 |
-| `padding`          | `Object`  | All sides `0`           | Extra output pixels added with `top`, `right`, `bottom`, and `left` fields. |
-| `renderBackground` | `Boolean` | `true`                  | Whether to include the document background.                                 |
+| 参数                 | 类型        | 默认设置       | 描述                                                  |
+| ------------------ | --------- | ---------- | --------------------------------------------------- |
+| `x`                | `Number`  | 当前视图的 x 坐标 | 导出视图在文档中的 x 坐标。                                     |
+| `y`                | `Number`  | 当前视图的 y 坐标 | 导出视图在文档中的 y 坐标。                                     |
+| `width`            | `Number`  | 当前视口宽度     | 输出宽度，单位为像素。                                         |
+| `height`           | `Number`  | 当前视口高度     | 输出高度，单位为像素。                                         |
+| `scale`            | `Number`  | 当前缩放比例     | 导出时使用的相机缩放比例。                                       |
+| `rotation`         | `Number`  | 当前旋转角度     | 相机旋转角度，单位为弧度。                                       |
+| `padding`          | `Object`  | 四边均为 `0`   | 通过 `top`、`right`、`bottom` 和 `left` 字段指定输出时额外增加的像素数。 |
+| `renderBackground` | `Boolean` | `true`     | 是否包含文档背景。                                           |
 
-Returns: `String` (Base64 encoded image)
+返回值：`String`（Base64 编码的图像）
 
 ### renderSVG
 
-> The `renderSVG` method renders the document to a svg image.
+> `renderSVG` 方法将文档渲染为 SVG 图像。
 
-It accepts the same optional view parameters as `render`. Omitting them exports
-the current visible canvas view; explicitly setting an identity camera exports
-from the document origin.
+支持与 `render` 相同的可选视图参数。省略这些参数时会导出画布当前的可见部分。将相机显式设为单位变换时，则从文档原点开始导出。
 
 参数：
 
-| Parameter          | 类型        | 默认设置                    | 描述                                                                                          |
-| ------------------ | --------- | ----------------------- | ------------------------------------------------------------------------------------------- |
-| `x`                | `Number`  | Current view x          | Document x position of the exported view.                                   |
-| `y`                | `Number`  | Current view y          | Document y position of the exported view.                                   |
-| `width`            | `Number`  | Current viewport width  | Output width in pixels.                                                     |
-| `height`           | `Number`  | Current viewport height | Output height in pixels.                                                    |
-| `scale`            | `Number`  | Current zoom            | Camera zoom used for the export.                                            |
-| `rotation`         | `Number`  | Current rotation        | Camera rotation in radians.                                                 |
-| `padding`          | `Object`  | All sides `0`           | Extra output pixels added with `top`, `right`, `bottom`, and `left` fields. |
-| `renderBackground` | `Boolean` | `true`                  | Whether to include the document background.                                 |
+| 参数                 | 类型        | 默认设置       | 描述                                                  |
+| ------------------ | --------- | ---------- | --------------------------------------------------- |
+| `x`                | `Number`  | 当前视图的 x 坐标 | 导出视图在文档中的 x 坐标。                                     |
+| `y`                | `Number`  | 当前视图的 y 坐标 | 导出视图在文档中的 y 坐标。                                     |
+| `width`            | `Number`  | 当前视口宽度     | 输出宽度，单位为像素。                                         |
+| `height`           | `Number`  | 当前视口高度     | 输出高度，单位为像素。                                         |
+| `scale`            | `Number`  | 当前缩放比例     | 导出时使用的相机缩放比例。                                       |
+| `rotation`         | `Number`  | 当前旋转角度     | 相机旋转角度，单位为弧度。                                       |
+| `padding`          | `Object`  | 四边均为 `0`   | 通过 `top`、`right`、`bottom` 和 `left` 字段指定输出时额外增加的像素数。 |
+| `renderBackground` | `Boolean` | `true`     | 是否包含文档背景。                                           |
 
-Returns: `String` (SVG)
+返回值: `String` (SVG)

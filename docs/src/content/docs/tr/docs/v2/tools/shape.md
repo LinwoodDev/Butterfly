@@ -1,27 +1,27 @@
 ---
-title: Shape tool
+title: Şekil
 ---
 
-Use this tool to draw shapes on the paper.
-You can draw rectangles, triangles, circles, lines, and other shapes.
+Sayfaya şekil çizmek için bu aracı kullanın.
+Dikdörtgen, üçgen, daire, çizgi ve başka şekiller çizebilirsiniz.
 
-Use `ctrl` to have the same height and width and `shift` to draw from the center.
+Yüksekliği ve genişliği eşit tutmak için `Ctrl`, merkezden çizmek için `Shift` tuşunu basılı tutun.
 
 ## Yapılandırma
 
-|                Özellik |                  Varsayılan                  | Tanım                                                                                                                                                                                                  |
-| ---------------------: | :------------------------------------------: | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|                   Orta |                     false                    | Draws the shape from the center instead of from the corner.                                                                                                                            |
-|              Kısıtlama |                     false                    | Applies the shape's size or aspect ratio constraint while drawing.                                                                                                                     |
-|               Genişlik |                       0                      | Kontur genişliği Eğer 0 olarak ayarlanırsa genişlik otomatik olarak hesaplanacaktır.                                                                                                   |
-|              Yükseklik |                       0                      | Alan yüksekliğini sabitleme. Eğer 0 olarak ayarlanırsa yükseklik otomatik olarak hesaplanacaktır.                                                                      |
-|           En boy oranı |                       0                      | Alanın en boy oranını sabitleme. Eğer 0 olarak ayarlanırsa en boy oranı otomatik olarak hesaplanacaktır. An aspect ratio is defined as width / height. |
-|       Kontur genişliği |                       5                      | Dolgu                                                                                                                                                                                                  |
-|            Çizgi stili |                     Katı                     | The style of the stroke. Other styles can use dash and gap lengths.                                                                                                    |
-| Kesikli çizgi uzunluğu |                       1                      | The length of the dash when using a non-solid stroke style                                                                                                                                             |
-|        Aralık uzunluğu |                       1                      | The length of the gap when using a non-solid stroke style                                                                                                                                              |
-|                   Renk |    Solid Color (Black)    | [Paint](../../paints/) used for the shape outline.                                                                                                                                     |
-|                  Şekil |                  Dikdörtgen                  | The shape that will be drawn. Available shapes are Rectangle, Triangle, Circle and Line                                                                                                |
-|      Köşe yuvarlaklığı |                  0, 0, 0, 0                  | The radius of the corners when shape is Rectangle                                                                                                                                                      |
-|                  Dolgu | Solid Color (Transparent) | [Paint](../../paints/) used inside the shape. Not available for Line shapes.                                                                                           |
-|  Bağımlı yakınlaştırma |                     false                    | Bu, yakınlaştırma düzeyine bağlı olarak kontur genişliğini değiştirecektir.                                                                                                            |
+|                Özellik |              Varsayılan              | Tanım                                                                                                                                                                                                                 |
+| ---------------------: | :----------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|                   Orta |                 false                | Şekli köşeden değil merkezden başlayarak çizer.                                                                                                                                                       |
+|              Kısıtlama |                 false                | Çizim sırasında şeklin boyut veya en boy oranı kısıtlamasını uygular.                                                                                                                                 |
+|               Genişlik |                   0                  | Kontur genişliği Eğer 0 olarak ayarlanırsa genişlik otomatik olarak hesaplanacaktır.                                                                                                                  |
+|              Yükseklik |                   0                  | Alan yüksekliğini sabitleme. Eğer 0 olarak ayarlanırsa yükseklik otomatik olarak hesaplanacaktır.                                                                                     |
+|           En boy oranı |                   0                  | Alanın en boy oranını sabitleme. Eğer 0 olarak ayarlanırsa en boy oranı otomatik olarak hesaplanacaktır. En boy oranı, genişliğin yüksekliğe bölünmesiyle hesaplanır. |
+|       Kontur genişliği |                   5                  | Kontur genişliği                                                                                                                                                                                                      |
+|            Çizgi stili |                 Katı                 | Çizginin stili. Diğer stillerde çizgi ve boşluk uzunluklarını ayarlayabilirsiniz.                                                                                                     |
+| Kesikli çizgi uzunluğu |                   1                  | Kesikli çizgilerde her bir çizgi parçasının uzunluğu                                                                                                                                                                  |
+|        Aralık uzunluğu |                   1                  | Kesikli çizgilerde parçalar arasındaki boşluğun uzunluğu                                                                                                                                                              |
+|                   Renk |  Düz renk (siyah) | Şeklin ana hatlarında kullanılan [boya](../../paints/).                                                                                                                                               |
+|                  Şekil |              Dikdörtgen              | Çizilecek şekil. Dikdörtgen, Üçgen, Daire ve Çizgi seçenekleri bulunur.                                                                                                               |
+|      Köşe yuvarlaklığı |              0, 0, 0, 0              | Dikdörtgenin köşe yarıçapı                                                                                                                                                                                            |
+|                  Dolgu | Düz renk (şeffaf) | Şeklin içinde kullanılan [boya](../../paints/). Çizgi şeklinde kullanılamaz.                                                                                                          |
+|  Bağımlı yakınlaştırma |                 false                | Kontur genişliği yakınlaştırma düzeyine göre değişir.                                                                                                                                                 |

@@ -2,43 +2,43 @@
 title: लेयर्स
 ---
 
-Layers allow you to separate elements from each other and choose which layers are rendered on top of
-others.
+लेयर की मदद से आप एलिमेंट अलग रख सकते हैं और तय कर सकते हैं कि कौन-सी लेयर
+दूसरी लेयर के ऊपर दिखेगी।
 
-Layers are drawn from bottom to top, so the top layer will be shown above all other layers.
+लेयर नीचे से ऊपर के क्रम में बनती हैं, इसलिए सबसे ऊपर की लेयर बाकी सभी लेयर के ऊपर दिखेगी।
 
-:::note\[Note]
+:::note
 
-Be aware that [Collections](../tools/collection) are not the same as layers. Collections are a
-lightweight way to group elements, but do not affect the order in which they are rendered.
+ध्यान दें कि [संग्रह](../tools/collection) और लेयर अलग-अलग हैं। संग्रह एलिमेंट के समूह बनाने का एक सरल तरीका है,
+लेकिन इनसे एलिमेंट के दिखने का क्रम नहीं बदलता।
 
 :::
 
-## The Layers dialog
+## परतों का संवाद
 
-Open the layer dialog by clicking on the Butterfly button and selecting Layers, or by selecting the
-Layers icon in the Navigation Rail if it is enabled.
+लेयर डायलॉग खोलने के लिए Butterfly बटन पर क्लिक करके लेयर्स चुनें। नेविगेशन बार चालू हो तो
+आप उसमें लेयर्स आइकन भी चुन सकते हैं।
 
-Here you can see all the layers in the project. To create a new layer, use the Create button. To
-show or hide a layer, use the eye button. To reorder the layers, click and drag the handle on the
-right. You can also delete, rename, or duplicate a layer by right-clicking the layer or selecting
-the three dots.
+यहाँ आप प्रोजेक्ट की सभी लेयर देख सकते हैं। नई लेयर बनाने के लिए बनाएँ बटन इस्तेमाल करें। लेयर दिखाने या छिपाने के लिए
+आँख वाले बटन का उपयोग करें। लेयर का क्रम बदलने के लिए दाईं ओर के हैंडल पर क्लिक करके
+उसे खींचें। लेयर पर दायाँ क्लिक करके या तीन बिंदु चुनकर आप उसे हटा सकते हैं, नाम बदल सकते हैं
+या उसकी कॉपी बना सकते हैं।
 
-## Arrange {#arrange}
+## व्यवस्थित करें {#arrange}
 
-Within a layer you can set the rendering order by arranging the elements using
-the [context menu](../context_menu).
+एक ही लेयर में एलिमेंट किस क्रम में दिखेंगे, यह आप
+[संदर्भ मेन्यू](../context_menu) से उन्हें व्यवस्थित करके तय कर सकते हैं।
 
-|     Option | विवरण                                                                             |
-| ---------: | --------------------------------------------------------------------------------- |
-|   आगे लाएं | Renders the selection on top of the first element in front of it. |
-| पीछे भेजें | Renders the selection under the first element behind it.          |
-| सामने लाएं | Renders the selection in front of everything else.                |
-| पीछे भेजें | Renders the selection behind everything else.                     |
+|             विकल्प | विवरण                                                       |
+| -----------------: | ----------------------------------------------------------- |
+|   एक स्तर आगे लाएँ | चुनी गई सामग्री को ठीक आगे वाले एलिमेंट के ऊपर दिखाता है।   |
+| एक स्तर पीछे भेजें | चुनी गई सामग्री को ठीक पीछे वाले एलिमेंट के नीचे दिखाता है। |
+|      सबसे आगे लाएँ | चुनी गई सामग्री को बाकी सभी एलिमेंट के आगे दिखाता है।       |
+|    सबसे पीछे भेजें | चुनी गई सामग्री को बाकी सभी एलिमेंट के पीछे दिखाता है।      |
 
-By default, elements within the same layer that were placed later are put in front of elements that
-were placed before them.
-This order stays consistent except when changed via the context menu.
+डिफ़ॉल्ट रूप से एक ही लेयर में बाद में रखे गए एलिमेंट पहले रखे गए
+एलिमेंट के आगे दिखते हैं।
+यह क्रम तभी बदलता है जब आप इसे संदर्भ मेन्यू से बदलें।
 
-For moved elements to be placed on top, enable `Bring moved elements to front` in the behaviors
-settings.
+दूसरी जगह ले जाए गए एलिमेंट सबसे ऊपर रखने के लिए व्यवहार की
+सेटिंग्स में `Bring moved elements to front` चालू करें।

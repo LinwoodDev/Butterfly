@@ -1,22 +1,23 @@
 ---
-title: Nightly Builds
+title: 나이틀리 빌드
 ---
 
 :::warning
 
-Do not use the nightly version of Butterfly for production.
+실제 작업에는 Butterfly 나이틀리 버전을 사용하지 마세요.
 
 :::
 
-Nightly builds are designed to give you the option to test the latest version and get the newest features and give feedback.
+나이틀리 빌드로 최신 버전과 새로운 기능을 미리 사용해 보고
+의견을 보내실 수 있습니다.
 
-## Get the builds
+## 빌드 다운로드
 
-Go to the download pages of your platform.
-All nightly builds get also published as pre-release on github.
+사용하는 플랫폼의 다운로드 페이지로 이동하세요.
+모든 나이틀리 빌드는 GitHub에도 사전 릴리스로 게시됩니다.
 
 ## 실험 기능
 
-Experiments are features that are not ready for production yet.
-Default they are disabled. You can enable them in the settings under `Experiments`.
-This tab is only visible in the nightly version.
+실험 기능은 아직 실제 작업에 사용할 준비가 되지 않은 기능입니다.
+기본적으로 꺼져 있습니다. 설정의 `실험 기능`에서 켤 수 있습니다.
+이 탭은 나이틀리 버전에서만 보입니다.

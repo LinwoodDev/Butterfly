@@ -1,69 +1,69 @@
 ---
-title: Frequently Asked Questions
+title: Gereelde vrae
 ---
 
-Here are some frequently asked questions.
+Hier is ’n paar vrae wat gereeld gevra word.
 
 ## Web
 
-### How do I install the web version?
+### Hoe installeer ek die webweergawe?
 
-You can install the web version by clicking on the install button in the title bar.
-After that you can use this app offline.
+Klik op die installeerknoppie in die titelbalk om die webweergawe te installeer.
+Daarna kan jy die toepassing vanlyn gebruik.
 
-### Butterfly does not load on Brave
+### Butterfly laai nie in Brave nie
 
-Brave Users who have set the 'Block Fingerprinting' Shield setting to Aggressive, need to change it to 'Standard' or just plain 'Block Fingerprinting'.
-Click on the shield icon in the address bar to change the setting.
-Try updating your browser to the latest version.
+As jy in Brave die Shields-instelling ‘Block Fingerprinting’ op ‘Aggressive’ gestel het, verander dit na ‘Standard’ of bloot ‘Block Fingerprinting’.
+Klik op die skildikoon in die adresbalk om die instelling te verander.
+Probeer jou blaaier na die jongste weergawe bywerk.
 
 ## Mobiel
 
-### S-Pen won't be recognized
+### Die S Pen word nie herken nie
 
 > [#270](https://github.com/LinwoodDev/Butterfly/issues/270)
 
-See [Stylus support](/docs/v2/stylus-support/) for current behavior and workarounds.
+Sien [Skryfpenondersteuning](/docs/v2/stylus-support/) vir die huidige werking en moontlike tydelike oplossings.
 
-I'm using the input provided by the flutter framework.
-This is the issue to track it: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846).
+Ek gebruik die invoerfunksies van die Flutter-raamwerk.
+Volg die vordering hier: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846).
 
-### Butterfly is slow
+### Butterfly is stadig
 
-Butterfly is optimized every update, but sometimes the problem could be from your device.
+Butterfly word met elke opdatering verbeter, maar soms lê die probleem by jou toestel.
 
-1. First, turn off your device's power saver mode.
-2. Then, set your screen refresh rate to its highest available (if supported by your device)
+1. Skakel eers jou toestel se kragbesparingsmodus af.
+2. Stel dan jou skerm se verfristempo so hoog moontlik as jou toestel dit ondersteun
 
-This allows Butterfly to refresh faster and feel more responsive.
+So kan Butterfly vinniger verfris en op jou invoer reageer.
 
-If these steps dont help, please dont hesitate to complain in Matrix (recommended), Discord, or in Github.
+As hierdie stappe nie help nie, meld die probleem gerus op Matrix (aanbeveel), Discord of GitHub aan.
 
-### Butterfly restarts in the background
+### Butterfly herbegin op die agtergrond
 
-Disable battery optimization for Butterfly.  
-Battery optimizations prevent apps from running normally in the background to save power.
+Skakel batteryoptimalisering vir Butterfly af.
+Om krag te bespaar, keer batteryoptimalisering dat toepassings normaal op die agtergrond loop.
 
-Samsung, among other brands, usually put heavy battery restrictions on apps that crash frequently or overheat the device.
+Samsung en ander vervaardigers beperk gewoonlik die batterygebruik van toepassings wat gereeld omval of die toestel laat oorverhit.
 
-If you dont know how to disable battery optimization for Butterfly, this website may help: [Dont kill my app!](https://dontkillmyapp.com/)
+As jy nie weet hoe om batteryoptimalisering vir Butterfly af te skakel nie, kan dié webwerf help: [Moenie my toepassing stop nie!](https://dontkillmyapp.com/)
 
-### iOS support
+### iOS-ondersteuning
 
 > [#244](https://github.com/LinwoodDev/Butterfly/issues/244)
 
-Butterfly is available on iOS as preview. Click [here](https://butterfly.linwood.dev/downloads/ios) to download it. See [here](https://github.com/LinwoodDev/Butterfly/issues/244#issuecomment-1935460878) why it's not available on the App Store.
+’n Voorskouweergawe van Butterfly is vir iOS beskikbaar. Klik [hier](https://butterfly.linwood.dev/downloads/ios) om dit af te laai. Kyk [hier](https://github.com/LinwoodDev/Butterfly/issues/244#issuecomment-1935460878) waarom dit nie in die App Store beskikbaar is nie.
 
 ## Werkskerm
 
-### Stylus input are not recognized
+### Die stylus word nie herken nie
 
 > [#238](https://github.com/LinwoodDev/Butterfly/issues/238)
 
-See [Stylus support](/docs/v2/stylus-support/) for current behavior, settings, and issue links.
+Sien [Skryfpenondersteuning](/docs/v2/stylus-support/) vir die huidige werking, instellings en skakels na foutverslae.
 
-I'm using the input provided by the flutter framework.
-There are already issues to track it:
+Ek gebruik die invoerfunksies van die Flutter-raamwerk.
+Daar is reeds foutverslae waarmee jy die vordering kan volg:
 Linux: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
 
-These issues are a bit older. The web version should work fine for now.
+Hierdie probleme is al ’n bietjie ouer. Die webweergawe behoort vir eers goed te werk.

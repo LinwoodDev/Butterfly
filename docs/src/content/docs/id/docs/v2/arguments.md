@@ -1,15 +1,15 @@
 ---
-title: Arguments
+title: Argumen
 ---
 
-You can start the app with arguments.
+Anda dapat menjalankan aplikasi dengan argumen baris perintah.
 
 `butterfly.exe <Path>`
 
-Path is the path to the file you want to open.
+`Path` adalah jalur berkas yang ingin Anda buka.
 
-## Options
+## Opsi
 
-|         Option | Deskripsi                                                                        |
-| -------------: | :------------------------------------------------------------------------------- |
-| `--path`, `-p` | Choose the data directory where all data of Butterfly is stored. |
+|           Opsi | Deskripsi                                                             |
+| -------------: | :-------------------------------------------------------------------- |
+| `--path`, `-p` | Pilih direktori untuk menyimpan semua data Butterfly. |

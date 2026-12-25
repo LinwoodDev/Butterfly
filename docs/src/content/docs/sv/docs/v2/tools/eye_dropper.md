@@ -1,14 +1,14 @@
 ---
-title: Eye dropper tool
+title: Färgpipett
 ---
 
-:::note[⚡ Action tool]
+:::note[⚡ Åtgärdsverktyg]
 
-This is a special action tool.
-It can't be selected permanently and will run the action immediately when you click on it.
+Det här är ett särskilt åtgärdsverktyg.
+Det kan inte vara valt permanent. Åtgärden utförs så fort du klickar på det.
 
 :::
 
-When clicking on this tool you can find the color of the part you clicked on. The color will be copied to the clipboard. You can also choose colors directly with the [color picker](../../colors/).
+Klicka med verktyget på en punkt för att se vilken färg den har. Färgen kopieras till urklipp. Du kan också välja färger direkt med [färgväljaren](../../colors/).
 
-If used as a [temporary tool](../#temporary-tools), the color will be applied to the primary selected tool.
+Om du använder det som ett [tillfälligt verktyg](../#temporary-tools) tillämpas färgen på det valda huvudverktyget.

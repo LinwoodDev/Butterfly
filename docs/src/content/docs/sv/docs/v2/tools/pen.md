@@ -1,69 +1,69 @@
 ---
-title: Pen tool
+title: Penna
 ---
 
-With this tool you can draw strokes on the infinite canvas!
+Med det här verktyget kan du rita streck på den oändliga ritytan!
 
-Strokes are the lines that you draw using the pen.
+Streck är de linjer du ritar med pennan.
 
-Choose a solid color, gradient, image, or SVG for the stroke and fill in the tool properties. See [Paints](../../paints/) for the settings of each type.
+Välj en enfärgad yta, en övertoning, en bild eller en SVG för streck och fyllning i verktygets egenskaper. Se [Färgläggning](../../paints/) för inställningarna för varje typ.
 
-This tool has many properties, as you can make a highlighter using the pen tool!
+Pennverktyget har många egenskaper och du kan till och med göra en överstrykningspenna av det!
 
-## How to ~~Pen~~ Highlighter
+## Så använder du ~~pennan~~ överstrykningspennan
 
-The pen tool can be used as a highlighter if you want!
+Du kan använda pennverktyget som överstrykningspenna om du vill!
 
-### Follow these steps or the video below
+### Följ dessa steg eller se videon nedan
 
-First, add a new pen tool into the toolbar
+Lägg först till ett nytt pennverktyg i verktygsfältet
 
-1. Press the + button in the toolbar!
-2. Add a pen
-3. Hold the new pen icon to move it
-   - Note: when moving any tool, make sure to modify the settings in the behaviors tab to make sure
-     the correct tool is activated for each input
+1. Tryck på knappen + i verktygsfältet!
+2. Lägg till en penna
+3. Håll ned den nya pennikonen för att flytta den
+   - Obs! När du flyttar ett verktyg bör du anpassa inställningarna på fliken Beteenden så att
+     rätt verktyg aktiveras för varje inmatning
 
-Then, modify the new pen
+Anpassa sedan den nya pennan
 
-1. Open the properties panel of the new pen by pressing it again
-2. Rename the pen by double tapping the tool's name.
-3. After renaming the pen to highlighter, change the icon to match the highlighter look by pressing
-   the icon
+1. Öppna egenskapspanelen för den nya pennan genom att trycka på den igen
+2. Byt namn på pennan genom att dubbeltrycka på verktygets namn.
+3. När du har döpt om pennan till överstrykningspenna trycker du på ikonen
+   för att byta till en som ser ut som en överstrykningspenna
 
-Finally, after modifying the tool's appearance. It's time to modify the properties!
+När du har ändrat verktygets utseende återstår ett sista steg. Nu är det dags att ändra egenskaperna!
 
-1. Change the stroke width to a big number, for example, 50.
-   Highlighters have big strokes after all
-2. Set thinning to 0.  
-   Highlighters don't have variable stroke width.
-3. Also set the smoothing to 0.  
-   Smoothing is something that highlighters never make.
-4. Set the streamline to MAX (1)  
-   to make the highlighter's strokes look more like lines :]
-5. Change the [paint alpha](../../paints/#solid-color) to 50 or similar.
-   this makes sure the strokes under the highlighting are visible.
+1. Ange ett högt värde för streckbredden, till exempel 50.
+   En överstrykningspenna gör ju breda streck
+2. Ställ in avsmalningen på 0.
+   En överstrykningspenna har jämn streckbredd.
+3. Ställ även in utjämningen på 0.
+   En överstrykningspenna jämnar aldrig ut strecken.
+4. Ställ in streckutjämningen på maxvärdet (1)
+   för att göra överstrykningspennans streck rakare :]
+5. Ändra [färgens alfavärde](../../paints/#solid-color) till ungefär 50.
+   Då syns strecken under överstrykningen fortfarande.
 
-### This video demonstrates how to apply the guide above
+### Videon visar stegen ovan
 
 <video controls width="600">
   <source src="/vid/How2Highlighter.mp4" type="video/mp4" />
-  
-  Your browser does not support the video tag.
+
+  Din webbläsare stöder inte videoelementet.
 </video>
 
-**Congratulations, you now have a highlighter!**
+**Grattis, nu har du en överstrykningspenna!**
 
 ## Konfiguration
 
-|           Egenskap |                                Standard                                | Beskrivning                                                                                                                             |
-| -----------------: | :--------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
-|     Zooma beroende |                                 falskt                                 | Detta kommer att ändra slagbredden baserat på zoomnivån.                                                                |
-| Kombinera sökvägar |                                 falskt                                 | This will merge all strokes it touches into one path                                                                                    |
-|     Form detektion | false (Delay: 0.5s) | This will try to detect shapes while drawing. If a shape is detected, it will be replaced by the shape. |
-|       Stroke bredd |                                    5                                   | Bredden på slaget                                                                                                                       |
-|           Gallring |                           0.4                          | This effect of pressure on the stroke size                                                                                              |
-|          Utjämning |                           0.5                          | This will smooth the edges of the stroke.                                                                               |
-|      Effektivisera |                           0.3                          | How much the pen will follow the movement of the mouse.                                                                 |
-|             Stroke |                 Solid Color (Black)                 | [Paint](../../paints/) used along the pen path.                                                                         |
-|               Fyll |              Solid Color (Transparent)              | [Paint](../../paints/) used inside an enclosed path.                                                                    |
+|        Egenskap |                  Standard                  | Beskrivning                                                                                                                         |
+| --------------: | :----------------------------------------: | :---------------------------------------------------------------------------------------------------------------------------------- |
+|    Zoomberoende |                    false                   | Ändrar streckbredden efter zoomnivån.                                                                               |
+| Kombinera banor |                    false                   | Slår ihop alla streck som vidrörs till en enda bana                                                                                 |
+| Formigenkänning |  av (fördröjning 0,5 s) | Försöker känna igen former medan du ritar. Om en form känns igen ersätts teckningen med den formen. |
+|     Streckbredd |                      5                     | Streckets bredd                                                                                                                     |
+|      Avsmalning |             0.4            | Hur trycket påverkar streckbredden                                                                                                  |
+|       Utjämning |             0.5            | Jämnar ut streckets kanter.                                                                                         |
+| Streckutjämning |             0.3            | Hur nära pennan följer musens rörelser.                                                                             |
+|          Streck |     Enfärgad (svart)    | [Färgläggning](../../paints/) längs pennans bana.                                                                   |
+|            Fyll | Enfärgad (genomskinlig) | [Färgläggning](../../paints/) inuti en sluten bana.                                                                 |

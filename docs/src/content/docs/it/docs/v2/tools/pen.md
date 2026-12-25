@@ -1,69 +1,66 @@
 ---
-title: Pen tool
+title: Strumento «Penna»
 ---
 
-With this tool you can draw strokes on the infinite canvas!
+Con questo strumento puoi disegnare tratti sulla tela infinita.
 
-Strokes are the lines that you draw using the pen.
+I tratti sono le linee che disegni con la penna.
 
-Choose a solid color, gradient, image, or SVG for the stroke and fill in the tool properties. See [Paints](../../paints/) for the settings of each type.
+Nelle proprietà dello strumento scegli un colore uniforme, una sfumatura, un’immagine o un SVG per il contorno e il riempimento. Consulta [Pitture](../../paints/) per le impostazioni di ciascun tipo.
 
-This tool has many properties, as you can make a highlighter using the pen tool!
+Le numerose impostazioni della penna permettono persino di trasformarla in un evidenziatore.
 
-## How to ~~Pen~~ Highlighter
+## Come usare la ~~penna~~ come evidenziatore
 
-The pen tool can be used as a highlighter if you want!
+Puoi usare la penna come evidenziatore.
 
-### Follow these steps or the video below
+### Segui questi passaggi o guarda il video qui sotto
 
-First, add a new pen tool into the toolbar
+Per prima cosa aggiungi una penna alla barra degli strumenti.
 
-1. Press the + button in the toolbar!
-2. Add a pen
-3. Hold the new pen icon to move it
-   - Note: when moving any tool, make sure to modify the settings in the behaviors tab to make sure
-     the correct tool is activated for each input
+1. Premi il pulsante + nella barra degli strumenti.
+2. Aggiungi una penna.
+3. Tieni premuta l’icona della nuova penna per spostarla.
+   - Dopo aver spostato uno strumento, controlla le impostazioni di comportamento affinché ogni input attivi lo strumento giusto.
 
-Then, modify the new pen
+Poi modifica la nuova penna.
 
-1. Open the properties panel of the new pen by pressing it again
-2. Rename the pen by double tapping the tool's name.
-3. After renaming the pen to highlighter, change the icon to match the highlighter look by pressing
-   the icon
+1. Premi di nuovo la penna per aprire il pannello delle proprietà.
+2. Tocca due volte il nome dello strumento per rinominare la penna.
+3. Dopo aver rinominato la penna «Evidenziatore», premi l’icona e scegli quella di un evidenziatore.
 
-Finally, after modifying the tool's appearance. It's time to modify the properties!
+Hai finito di modificare l’aspetto dello strumento. Ora modifica le proprietà.
 
-1. Change the stroke width to a big number, for example, 50.
-   Highlighters have big strokes after all
-2. Set thinning to 0.  
-   Highlighters don't have variable stroke width.
-3. Also set the smoothing to 0.  
-   Smoothing is something that highlighters never make.
-4. Set the streamline to MAX (1)  
-   to make the highlighter's strokes look more like lines :]
-5. Change the [paint alpha](../../paints/#solid-color) to 50 or similar.
-   this makes sure the strokes under the highlighting are visible.
+1. Imposta uno spessore elevato per il tratto, ad esempio 50.
+   Gli evidenziatori lasciano tratti spessi.
+2. Imposta l’assottigliamento su 0.
+   Il tratto di un evidenziatore ha uno spessore costante.
+3. Imposta anche la levigatura su 0.
+   Gli evidenziatori non smussano i tratti.
+4. Imposta la stabilizzazione al massimo (1) per ottenere tratti più rettilinei.
+5. Imposta il [valore alfa della pittura](../../paints/#solid-color) a circa 50.
+   In questo modo i tratti sotto l’evidenziazione restano visibili.
 
-### This video demonstrates how to apply the guide above
+### Il video mostra i passaggi descritti sopra
 
 <video controls width="600">
   <source src="/vid/How2Highlighter.mp4" type="video/mp4" />
-  
-  Your browser does not support the video tag.
+
+  Il browser non supporta il tag video.
 </video>
 
-**Congratulations, you now have a highlighter!**
+**Complimenti, il tuo evidenziatore è pronto!**
 
 ## Configurazione
 
-|             Proprietà |                               Predefinito                              | Descrizione                                                                                                                             |
-| --------------------: | :--------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
-| Dipendente dallo zoom |                                  falso                                 | Questo cambierà la larghezza del tratto in base al livello di zoom.                                                     |
-|      Combina percorsi |                                  falso                                 | This will merge all strokes it touches into one path                                                                                    |
-|     Rilevamento Forme | false (Delay: 0.5s) | This will try to detect shapes while drawing. If a shape is detected, it will be replaced by the shape. |
-|       Spessore tratto |                                    5                                   | La larghezza del tratto                                                                                                                 |
-|          Sottigliezza |                           0.4                          | This effect of pressure on the stroke size                                                                                              |
-|            Smussatura |                           0.5                          | This will smooth the edges of the stroke.                                                                               |
-|  Flusso d' inchiostro |                           0.3                          | How much the pen will follow the movement of the mouse.                                                                 |
-|               Delinea |                 Solid Color (Black)                 | [Paint](../../paints/) used along the pen path.                                                                         |
-|                Riempi |              Solid Color (Transparent)              | [Paint](../../paints/) used inside an enclosed path.                                                                    |
+|                  Proprietà |                        Predefinito                        | Descrizione                                                                                                                                                 |
+| -------------------------: | :-------------------------------------------------------: | :---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|      Dipendente dallo zoom |                           false                           | Regola lo spessore del tratto in base al livello di zoom.                                                                                   |
+|           Combina percorsi |                           false                           | Unisce tutti i tratti toccati in un unico tracciato.                                                                                        |
+|          Rilevamento Forme | false (ritardo: 0,5 s) | Tenta di riconoscere le forme mentre disegni. Se viene riconosciuta una forma, il tratto viene sostituito con quella forma. |
+|            Spessore tratto |                             5                             | Lo spessore del tratto                                                                                                                                      |
+|               Sottigliezza |                    0.4                    | Effetto della pressione sullo spessore del tratto                                                                                                           |
+|                 Smussatura |                    0.5                    | Smussa i bordi del tratto.                                                                                                                  |
+| Stabilizzazione del tratto |                    0.3                    | Quanto fedelmente la penna segue il movimento del mouse.                                                                                    |
+|                     Tratto |         Colore uniforme (nero)         | [Pittura](../../paints/) applicata al tracciato della penna.                                                                                |
+|                     Riempi |      Colore uniforme (trasparente)     | [Pittura](../../paints/) applicata all’interno di un tracciato chiuso.                                                                      |

@@ -1,25 +1,24 @@
 ---
-title: Eraser tool
+title: Viskelær
 ---
 
-With this tool you can erase the elements on the paper.
+Bruk verktøyet til å viske ut elementer på arket.
 
 ## Konfigurasjon
 
-|             Egenskap |    Standard    | Beskrivelse                                                                                                                                                                 |
-| -------------------: | :------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|                 Mode |      Slag      | `Stroke` cuts touched portions out of strokes and keeps the remaining fragments. `Path` removes the complete touched path or element.       |
-| Bredde på slagbredde |        5       | Bredden på slaglengden                                                                                                                                                      |
-|        Slett figurer | Touch anywhere | [Erase shapes mode](#erase-shapes-mode)                                                                                                                                     |
-| Slett alle elementer |      usann     | Enables erasure for all elements (e.g. images and barcodes), except for those discussed in Erase shapes. |
+|             Egenskap |       Standard       | Beskrivelse                                                                                                                                                    |
+| -------------------: | :------------------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|                Modus |         Strek        | `Strek` visker bare ut delene av strekene du berører og beholder resten. `Bane` fjerner hele banen eller elementet du berører. |
+|          Strekbredde |           5          | Bredden på streken                                                                                                                                             |
+|        Slett figurer | Berør hvor som helst | [Modus for å viske ut figurer](#erase-shapes-mode)                                                                                                             |
+| Slett alle elementer |         false        | Lar deg viske ut alle elementer, for eksempel bilder og strekkoder, unntatt dem som dekkes av Viske ut figurer.                                |
 
-### Erase shapes mode {#erase-shapes-mode}
+### Modus for å slette figurer {#erase-shapes-mode}
 
-Defines which part of a [shape](../shape) or [polygon](../polygon) needs to be touched for it to be
-erased.
+Bestemmer hvilken del av en [figur](../shape) eller en [mangekant](../polygon) du må berøre for å viske den ut.
 
-|                                Mode | Beskrivelse                                                                                 |
-| ----------------------------------: | :------------------------------------------------------------------------------------------ |
-|                  Ikke slett figurer | The eraser will not interact with shapes.                                   |
-|           Slett når kantene berører | The shape will be erased when the eraser touches any edge.                  |
-| Slett under berøring hvor som helst | The shape will be erased when the eraser is used anywhere inside the shape. |
+|                             Modus | Beskrivelse                                                                           |
+| --------------------------------: | :------------------------------------------------------------------------------------ |
+|                Ikke slett figurer | Viskelæret påvirker ikke figurer.                                     |
+|      Slett ved berøring av kanter | Figuren viskes ut når viskelæret berører en av kantene.               |
+| Slett ved berøring hvor som helst | Figuren viskes ut når du bruker viskelæret hvor som helst inne i den. |

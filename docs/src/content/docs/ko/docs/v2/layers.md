@@ -2,43 +2,43 @@
 title: 레이어
 ---
 
-Layers allow you to separate elements from each other and choose which layers are rendered on top of
-others.
+레이어로 요소를 분리하고 어떤 레이어를 다른 레이어 위에
+표시할지 지정할 수 있습니다.
 
-Layers are drawn from bottom to top, so the top layer will be shown above all other layers.
+레이어는 아래에서 위로 그려지므로 맨 위 레이어가 다른 모든 레이어 위에 표시됩니다.
 
-:::note\[Note]
+:::note
 
-Be aware that [Collections](../tools/collection) are not the same as layers. Collections are a
-lightweight way to group elements, but do not affect the order in which they are rendered.
+[컬렉션](../tools/collection)과 레이어는 서로 다릅니다. 컬렉션은 요소를 간편하게
+묶는 수단으로, 표시 순서에는 영향을 주지 않습니다.
 
 :::
 
-## The Layers dialog
+## 레이어 대화상자
 
-Open the layer dialog by clicking on the Butterfly button and selecting Layers, or by selecting the
-Layers icon in the Navigation Rail if it is enabled.
+Butterfly 버튼을 클릭하고 레이어를 선택하거나 탐색 레일이 활성화되어 있다면
+레이어 아이콘을 선택하여 레이어 대화 상자를 여세요.
 
-Here you can see all the layers in the project. To create a new layer, use the Create button. To
-show or hide a layer, use the eye button. To reorder the layers, click and drag the handle on the
-right. You can also delete, rename, or duplicate a layer by right-clicking the layer or selecting
-the three dots.
+여기에서 프로젝트의 모든 레이어를 볼 수 있습니다. 새 레이어를 만들려면 만들기 버튼을 누르세요. 레이어를 표시하거나
+숨기려면 눈 모양 버튼을 사용하세요. 레이어 순서를 변경하려면 오른쪽의
+핸들을 클릭하여 드래그하세요. 레이어를 마우스 오른쪽 버튼으로 클릭하거나 점 세 개를 선택하면
+레이어를 삭제하거나 이름을 바꾸거나 복제할 수도 있습니다.
 
-## Arrange {#arrange}
+## 정렬 {#arrange}
 
-Within a layer you can set the rendering order by arranging the elements using
-the [context menu](../context_menu).
+레이어 안에서는 [상황에 맞는 메뉴](../context_menu)에서 요소를 정렬하여
+표시 순서를 지정할 수 있습니다.
 
-|     Option | 설명                                                                                |
-| ---------: | --------------------------------------------------------------------------------- |
-|   앞으로 가져오기 | Renders the selection on top of the first element in front of it. |
-|     뒤로 보내기 | Renders the selection under the first element behind it.          |
-| 맨 앞으로 가져오기 | Renders the selection in front of everything else.                |
-|   맨 뒤로 보내기 | Renders the selection behind everything else.                     |
+|         옵션 | 설명                                        |
+| ---------: | ----------------------------------------- |
+|   앞으로 가져오기 | 선택 항목을 바로 앞 요소 위에 표시합니다.  |
+|     뒤로 보내기 | 선택 항목을 바로 뒤 요소 아래에 표시합니다. |
+| 맨 앞으로 가져오기 | 선택 항목을 맨 앞으로 가져옵니다.       |
+|   맨 뒤로 보내기 | 선택 항목을 맨 뒤로 보냅니다.         |
 
-By default, elements within the same layer that were placed later are put in front of elements that
-were placed before them.
-This order stays consistent except when changed via the context menu.
+기본적으로 같은 레이어에서는 나중에 배치한 요소가
+먼저 배치한 요소 앞에 표시됩니다.
+상황에 맞는 메뉴에서 변경하지 않는 한 이 순서는 유지됩니다.
 
-For moved elements to be placed on top, enable `Bring moved elements to front` in the behaviors
-settings.
+이동한 요소를 맨 위에 표시하려면 동작 설정에서
+이동한 요소를 맨 앞으로 가져오기(`Bring moved elements to front`)를 켜세요.

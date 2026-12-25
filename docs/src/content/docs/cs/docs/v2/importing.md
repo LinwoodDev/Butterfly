@@ -1,26 +1,26 @@
 ---
-title: Importing
+title: Import
 ---
 
-Butterfly can bring documents and media into an open note. Open **Add** in the document toolbar and choose an item in the **Import** section. The available entries depend on your device; the file picker can offer more formats than the quick entries shown in the catalog.
+Do otevřené poznámky v Butterfly můžete vkládat dokumenty a média. Na panelu nástrojů dokumentu otevřete **Přidat** a vyberte položku v části **Import**. Dostupné položky závisí na zařízení. Dialog výběru souboru může nabízet více formátů než rychlé volby v katalogu.
 
-## Choose a source
+## Výběr zdroje
 
-- **File** opens the file picker for supported documents and media. You can select multiple images and import them together.
-- **OneNote** selects a `.one` section or `.onepkg` notebook package. See the [OneNote guide](../onenote/) for export steps and conversion limits.
-- **Camera** captures an image on devices that provide a camera.
+- Volba **Soubor** otevře dialog pro výběr podporovaných dokumentů a médií. Můžete vybrat více obrázků a importovat je najednou.
+- Možnost **OneNote** umožňuje vybrat oddíl `.one` nebo balíček poznámkového bloku `.onepkg`. Postup exportu a omezení převodu najdete v [průvodci OneNotem](../onenote/).
+- Možnost **Fotoaparát** umožňuje pořídit snímek na zařízeních s fotoaparátem.
 
-The import workflow also supports Butterfly notes (`.bfly` and `.tbfly`), Xournal++ (`.xopp`), Markdown, images, SVG, and PDF. The [storage guide](../storage/#supported-file-types) explains the two Butterfly note formats.
+Můžete importovat také poznámky Butterfly (`.bfly` a `.tbfly`), soubory Xournal++ (`.xopp`), Markdown, obrázky, SVG a PDF. Oba formáty poznámek Butterfly popisuje [průvodce úložištěm](../storage/#supported-file-types).
 
-## Place content on the canvas
+## Umístění obsahu na plátno
 
-1. Open the note where you want the content.
-2. Choose **Add → Import**, then select a source and file.
-3. Follow the import dialog. Some formats have additional options before you confirm.
-4. Place or adjust the imported content on the canvas as needed.
+1. Otevřete poznámku, do které chcete obsah přidat.
+2. Zvolte **Přidat → Import** a vyberte zdroj a soubor.
+3. Postupujte podle pokynů v dialogu importu. U některých formátů můžete před potvrzením nastavit další možnosti.
+4. Umístěte importovaný obsah na plátno a podle potřeby ho upravte.
 
-For repeated imports of the same type, use the pin button beside an import entry in **Add**. The resulting toolbar tool starts that import when used on the canvas, at the position you choose. You can change its import type from the tool properties.
+Pokud opakovaně importujete stejný typ obsahu, použijte tlačítko připnutí vedle příslušné položky v nabídce **Přidat**. Na panel se přidá nástroj, který spustí import na vybraném místě plátna. Typ importu můžete změnit ve vlastnostech nástroje.
 
-When selecting multiple images through **File** or an image import tool, Butterfly arranges them vertically in selection order. Place the group on the canvas in one step; each image remains separately editable afterward.
+Když pomocí možnosti **Soubor** nebo nástroje pro import obrázků vyberete více obrázků, Butterfly je seřadí pod sebe v pořadí výběru. Celou skupinu umístíte na plátno najednou. Každý obrázek můžete poté upravovat samostatně.
 
-An imported SVG is placed as an image rather than being converted into separate editable Butterfly shapes. If you need to keep editing the original Butterfly note, import or open a `.bfly` or `.tbfly` file instead. To produce files for another app, see [Exporting](../exporting/).
+Importované SVG se vloží jako jeden obrázek. Nerozdělí se na samostatně upravitelné tvary Butterfly. Chcete-li dále upravovat původní poznámku Butterfly, importujte nebo otevřete soubor `.bfly` nebo `.tbfly`. Pokyny k vytvoření souborů pro jinou aplikaci najdete v části [Export](../exporting/).

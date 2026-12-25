@@ -1,29 +1,29 @@
 ---
-title: Utilities
+title: เครื่องมือเสริม
 ---
 
-Open the document settings with the wrench button beside the toolbar. The Utilities panel contains **File**, **Toolbars**, and **Camera** tabs.
+เปิดการตั้งค่าเอกสารด้วยปุ่มประแจข้างแถบเครื่องมือ แผงยูทิลิตีมีแท็บ **ไฟล์** **แถบเครื่องมือ** และ **กล้อง**
 
 :::note
 
-Canvas controls are documented separately:
+มีคู่มือตัวควบคุมผืนผ้าใบแยกไว้ดังนี้
 
-- [Background](/docs/v2/background)
-- [Grid](/docs/v2/tools/grid)
-- [Ruler](/docs/v2/tools/ruler)
+- [พื้นหลัง](/docs/v2/background)
+- [ตาราง](/docs/v2/tools/grid)
+- [ไม้บรรทัด](/docs/v2/tools/ruler)
 
 :::
 
 ## ไฟล์
 
-Use **Description** to add a short summary of the document. The **Capture thumbnail** row takes a preview from the current viewport for the file browser. Its crop button opens a dialog for choosing the thumbnail region more precisely.
+ใช้ **คำอธิบาย** เพื่อเพิ่มสรุปสั้น ๆ ของเอกสาร แถว **จับภาพขนาดย่อ** ใช้ส่วนที่เห็นในกรอบมุมมองปัจจุบันเป็นภาพตัวอย่างในตัวเรียกดูไฟล์ ปุ่มครอบตัดจะเปิดกล่องโต้ตอบให้เลือกบริเวณที่จะใช้เป็นภาพขนาดย่อได้แม่นยำขึ้น
 
-The encryption row shows whether the document is encrypted. Select **Encrypt** to set a password, or **Unencrypt** to remove encryption after confirming the action. Keep the password available when you need to open the encrypted file again.
+แถวการเข้ารหัสแสดงว่าเอกสารเข้ารหัสอยู่หรือไม่ เลือก **เข้ารหัส** เพื่อตั้งรหัสผ่าน หรือ **ยกเลิกการเข้ารหัส** เพื่อนำการเข้ารหัสออกหลังยืนยัน เก็บรหัสผ่านไว้ใช้เมื่อเปิดไฟล์ที่เข้ารหัสอีกครั้ง
 
-## Toolbars {#toolbars}
+## แถบเครื่องมือ {#toolbars}
 
-This tab lists toolbar layouts stored in your packs. Search or filter by pack, then select a layout to replace the document's current tools. If the current toolbar differs from every saved layout, it appears as **Custom**. Select **Custom** to save that arrangement into a pack for reuse. You can also [add and reorder individual tools](../intro/#customizing-the-toolbar) without saving a layout.
+แท็บนี้แสดงเค้าโครงแถบเครื่องมือที่เก็บไว้ในแพ็กของคุณ ค้นหาหรือกรองตามแพ็ก แล้วเลือกเค้าโครงที่จะแทนที่เครื่องมือปัจจุบันของเอกสาร หากแถบเครื่องมือปัจจุบันต่างจากทุกเค้าโครงที่บันทึกไว้ จะแสดงเป็น **กำหนดเอง** เลือก **กำหนดเอง** เพื่อบันทึกการจัดเรียงนี้ลงในแพ็กไว้ใช้ซ้ำ คุณยัง[เพิ่มและจัดเรียงเครื่องมือแต่ละอย่าง](../intro/#customizing-the-toolbar)ได้โดยไม่ต้องบันทึกเค้าโครง
 
-## Camera {#camera}
+## กล้อง {#camera}
 
-Use **Position** to jump to canvas coordinates, **Zoom** to set the view scale, and **Rotation** to turn the view by a precise angle. These change the camera view, not the position or rotation of the elements on the canvas. Save a view you want to revisit as a [waypoint](../waypoints/).
+ใช้ **ตำแหน่ง** เพื่อข้ามไปยังพิกัดบนผืนผ้าใบ **ซูม** เพื่อกำหนดอัตราขยาย และ **การหมุน** เพื่อหมุนมุมมองตามมุมที่ระบุอย่างแม่นยำ ค่าเหล่านี้เปลี่ยนมุมกล้องเท่านั้น ไม่กระทบตำแหน่งหรือมุมหมุนขององค์ประกอบบนผืนผ้าใบ บันทึกมุมมองที่ต้องการกลับมาดูเป็น[จุดทางผ่าน](../waypoints/)

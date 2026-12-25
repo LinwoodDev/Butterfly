@@ -11,53 +11,53 @@ import {Wrench,
 	Trash,
 	ArrowLeft,
 	ArrowRight
-	
+
 } from "@phosphor-icons/react";
 import logo from '/public/img/logo.svg';
 
-To edit the background of a page, click on the <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly button and then select <Image className="inline-icon"/> Background. On a computer, you can also use the shortcut `Ctrl+B`.
+Klik op de knop <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly en kies <Image className="inline-icon"/> Achtergrond om de pagina-achtergrond te wijzigen. Op de computer kun je ook `Ctrl+Shift+B` gebruiken.
 
-Backgrounds can be composed of multiple background layers, which are drawn on top of each other.
+Een achtergrond kan uit meerdere lagen bestaan die over elkaar worden getekend.
 
-For a pattern limited to a rectangular part of the canvas, use the [Texture tool](../tools/texture/). For patterns inside pen or shape strokes and fills, see [Paints](../paints/).
+Gebruik [Textuur](../tools/texture/) voor een patroon binnen een rechthoekig deel van het canvas. Zie [Verf](../paints/) voor patronen in penstreken, omtrekken en vullingen.
 
-## Configuring Background Layers
+## Achtergrondlagen instellen
 
-On the Background screen, the first set of tabs shows the layers of the background.
+De eerste rij tabbladen op het scherm Achtergrond toont de achtergrondlagen.
 
-To add a new layer, use the <Plus className="inline-icon"/> button.
+Klik op <Plus className="inline-icon"/> om een laag toe te voegen.
 
-To delete the selected layer, use the <Trash className="inline-icon"/> button.
+Klik op <Trash className="inline-icon"/> om de geselecteerde laag te verwijderen.
 
-To reorder the layers, use the <ArrowLeft className="inline-icon"/> and <ArrowRight className="inline-icon"/> buttons. Layers are drawn from left to right, so layers on the right will appear on top of layers on the left.
+Wijzig de volgorde van de lagen met <ArrowLeft className="inline-icon"/> en <ArrowRight className="inline-icon"/>. De lagen worden van links naar rechts getekend. Lagen rechts komen dus boven die links te liggen.
 
-## Background Layer Types
+## Typen achtergrondlagen
 
-There are two types of background layers: Patterns and Images/SVGs.
+Er zijn twee soorten achtergrondlagen: patronen en afbeeldingen/SVG’s.
 
-### Pattern Layers \{#pattern-layers\}
+### Patroonlagen \{#pattern-layers\}
 
-There are many different pattern templates available that you can choose from. After selecting a pattern template, you can configure the following:
+Je kunt kiezen uit allerlei patroonsjablonen. Na het kiezen van een patroonsjabloon kun je het volgende instellen:
 
 #### Achtergrond
 
-- Color - The color of the background of the pattern.
-- Alpha - The alpha/opacity of the background of the pattern.
+- Kleur – de achtergrondkleur van het patroon.
+- Alfa – de dekking van de patroonachtergrond.
 
-#### Horizontal / Vertical
+#### Horizontaal / Verticaal
 
-These sections allow you to configure the appearance of grid lines.
+Hier stel je het uiterlijk van de rasterlijnen in.
 
-- Color - The color of the grid lines.
-- Alpha - The alpha/opacity of the grid lines.
-- Width - The distance between grid lines.
-- Count - The number of grid lines in a group. To prevent grouping, use `1`.
-- Space - The distance between each group of grid lines.
-- Stroke Width - The thickness/weight of the grid lines.
+- Kleur – de kleur van de rasterlijnen.
+- Alfa – de dekking van de rasterlijnen.
+- Breedte – de afstand tussen rasterlijnen.
+- Aantal – het aantal rasterlijnen per groep. Gebruik `1` om groepering uit te schakelen.
+- Tussenruimte – de afstand tussen groepen rasterlijnen.
+- Lijndikte – de dikte van de rasterlijnen.
 
-For example, to create sheet music staffs, you can use the following configuration:
-`Width: 40`, `Count: 5`, `Space: 80`
+Voor notenbalken kun je bijvoorbeeld deze instellingen gebruiken:
+`Breedte: 40`, `Aantal: 5`, `Tussenruimte: 80`
 
-### Image & SVG Layers
+### Afbeeldings- en SVG-lagen
 
-These background layer types allow you to upload an image and use it as background for the page. Images will be tiled on the canvas, and you can configure the scale of the image to make the tiles larger or smaller. To place an image as a movable canvas element instead, see [Importing](../importing/).
+Met deze lagen kun je een afbeelding uploaden en als pagina-achtergrond gebruiken. De afbeelding wordt als tegels herhaald op het canvas. Wijzig de schaal om de tegels groter of kleiner te maken. Zie [Importeren](../importing/) om een afbeelding als verplaatsbaar element op het canvas te zetten.

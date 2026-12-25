@@ -2,58 +2,58 @@
 title: الإعدادات
 ---
 
-Open **Settings** with the gear button on the Home view or from the Butterfly menu in a document. Use the search field to find a setting by name. Many settings pages also have a reset action for returning that section to its defaults.
+افتح **الإعدادات** بزر الترس في الشاشة الرئيسية أو من قائمة Butterfly داخل مستند. استخدم حقل البحث للعثور على إعداد باسمه. تتضمن صفحات إعدادات عديدة أيضًا إجراءً لإعادة القسم إلى إعداداته الافتراضية.
 
-## General and Personalization
+## الإعدادات العامة والتخصيص
 
-**General** shows the current version and links to release notes, support, source code, and project information. **Personalization** controls the app's theme, design, language, interface density, high contrast mode, and the native title bar where available.
+يعرض قسم **عام** الإصدار الحالي وروابط لملاحظات الإصدار والدعم والشيفرة المصدرية ومعلومات المشروع. يتحكّم قسم **التخصيص** في سمة التطبيق وتصميمه ولغته وكثافة الواجهة ووضع التباين العالي وشريط العنوان الأصلي حيثما يتوفّر.
 
-Use **Copy system information** to copy the Butterfly version, available device and operating system details, and reported RAM. **Report a bug** lets you review these details and choose whether to include them in the GitHub form. The **Relevant log output** field includes system details, the current error and stack trace when available, and up to three warnings or errors from the last five minutes. Long entries are shortened. Remove private details from the preview before opening GitHub. The link sends the included details to Linwood and GitHub.
+استخدم **نسخ معلومات النظام** لنسخ إصدار Butterfly وتفاصيل الجهاز ونظام التشغيل المتاحة وسعة ذاكرة الوصول العشوائي المُبلَّغ عنها. يتيح لك خيار **الإبلاغ عن خلل** مراجعة هذه التفاصيل واختيار تضمينها في نموذج GitHub من عدمه. يتضمن حقل **مخرجات السجل ذات الصلة** تفاصيل النظام والخطأ الحالي وتتبّع المكدّس عند توفّرهما وما يصل إلى ثلاثة تحذيرات أو أخطاء من آخر خمس دقائق. تُختصر الإدخالات الطويلة. أزل التفاصيل الخاصة من المعاينة قبل فتح GitHub. يرسل الرابط التفاصيل المضمّنة إلى Linwood وGitHub.
 
 ## السلوكيات
 
-Choose whether Butterfly saves automatically, saves after a delay, keeps a visible Save button, or requires manual saving. If you choose delayed autosave, set the delay here too. You can also choose what opens at startup and whether the app starts in full screen.
+اختر ما إذا كان Butterfly يحفظ تلقائيًا أو بعد تأخير أو يُبقي زر الحفظ ظاهرًا أو يتطلّب الحفظ اليدوي. إذا اخترت الحفظ التلقائي المؤجّل، فاضبط مدة التأخير هنا أيضًا. يمكنك أيضًا اختيار ما يُفتح عند بدء التشغيل وما إذا كان التطبيق يبدأ في وضع ملء الشاشة.
 
-The **Document states** page under Behaviors controls which editor state Butterfly remembers between sessions. It can remember the current page, camera position, locks, selected tool, navigator, layers, and areas. These are view and editing preferences; they are separate from the document content itself.
+تحدّد صفحة **حالات المستند** ضمن السلوكيات ما يتذكّره Butterfly من حالة المحرر بين الجلسات. يمكنه تذكّر الصفحة الحالية وموضع الكاميرا والأقفال والأداة المحدّدة والمستكشف والطبقات والمناطق. هذه تفضيلات عرض وتحرير منفصلة عن محتوى المستند نفسه.
 
-**Automatic thumbnail framing** chooses how **Update thumbnail on close** captures the last active page. **Whole page content** is the default and fits all visible content into the thumbnail. Choose **Last viewport** to capture the view you left on screen. Automatic updates start enabled for newly created documents; manually capturing a thumbnail disables them for that document.
+يحدّد **التأطير التلقائي للصورة المصغّرة** كيف يلتقط خيار **تحديث الصورة المصغّرة عند الإغلاق** آخر صفحة نشطة. الخيار الافتراضي هو **محتوى الصفحة بالكامل**، ويحتوي كل المحتوى المرئي داخل الصورة المصغّرة. اختر **آخر نافذة عرض** لالتقاط العرض الذي تركته على الشاشة. تُفعَّل التحديثات التلقائية للمستندات الجديدة، ويؤدي التقاط صورة مصغّرة يدويًا إلى تعطيلها لذلك المستند.
 
-**Collaboration options** sets the default toolbar, page, area, cursor, and live preview behavior for new [collaboration sessions](../collaboration/#collaboration-options).
+تحدّد **خيارات التعاون** السلوك الافتراضي لشريط الأدوات والصفحة والمنطقة والمؤشر والمعاينة المباشرة في [جلسات التعاون](../collaboration/#collaboration-options) الجديدة.
 
-Other Behavior settings control canvas navigation, rendering, and how imported material is placed. For example, **Spread to pages** affects page based imports, while **Image scale** changes the size used for imported images.
+تتحكّم إعدادات السلوكيات الأخرى في التنقل على اللوحة والتصيير وطريقة وضع المواد المستوردة. مثلًا، يؤثّر خيار **النشر إلى صفحات** في استيراد الملفات المقسّمة إلى صفحات، بينما يغيّر **حجم الصورة** الحجم المستخدم للصور المستوردة.
 
 ### حجم ذاكرة التخزين المؤقت للصورة
 
-**Settings → Behaviors → Image cache size** limits how much memory Butterfly uses to cache images **per open document**. A larger cache can make scrolling through image-heavy notes smoother.
+يحدّد خيار **الإعدادات ← السلوكيات ← حجم ذاكرة التخزين المؤقت للصورة** مقدار الذاكرة التي يستخدمها Butterfly لتخزين الصور مؤقتًا **لكل مستند مفتوح**. قد تتيح الذاكرة المؤقتة الأكبر تمريرًا أكثر سلاسة في الملاحظات الغنية بالصور.
 
-By default, **Automatic** chooses a limit based on the RAM your device reports. This can be slightly less than the advertised capacity.
+افتراضيًا، يختار وضع **تلقائي** حدًا بناءً على سعة ذاكرة الوصول العشوائي التي يبلغ عنها جهازك. قد تقلّ هذه القيمة قليلًا عن السعة المعلنة.
 
-| Typical device RAM | Reported RAM       | Automatic limit per document |
-| ------------------ | ------------------ | ---------------------------: |
-| 4 GB or less       | Below 5 GiB        |                      128 MiB |
-| 6 GB               | 5 to under 7 GiB   |                      192 MiB |
-| 8 GB               | 7 to under 10 GiB  |                      256 MiB |
-| 12 GB              | 10 to under 14 GiB |                      384 MiB |
-| 16 GB or more      | 14 GiB or more     |                      512 MiB |
+| ذاكرة الجهاز المعتادة | ذاكرة الوصول العشوائي المكتشفة | الحد التلقائي لكل مستند |
+| --------------------- | ------------------------------ | ----------------------: |
+| 4 GB أو أقل           | أقل من 5 GiB                   |                 128 MiB |
+| 6 GB                  | من 5 إلى أقل من 7 GiB          |                 192 MiB |
+| 8 GB                  | من 7 إلى أقل من 10 GiB         |                 256 MiB |
+| 12 GB                 | من 10 إلى أقل من 14 GiB        |                 384 MiB |
+| 16 GB أو أكثر         | 14 GiB أو أكثر                 |                 512 MiB |
 
-If Butterfly can't detect the device's RAM, it uses 128 MiB.
+إذا تعذّر على Butterfly تحديد سعة ذاكرة الجهاز، فسيستخدم 128 ميبيبايت.
 
-To set your own limit, drag the slider or enter an exact value in MiB. **Extended range** lets you drag to higher values without changing the current selection. Choose **Automatic** to restore the recommended limit, then select **Save**.
+لتعيين حدّك الخاص، اسحب شريط التمرير أو أدخل قيمة دقيقة بالميبيبايت. يتيح لك **النطاق الموسّع** السحب إلى قيم أعلى دون تغيير التحديد الحالي. اختر **تلقائي** لاستعادة الحد الموصى به، ثم حدّد **حفظ**.
 
-## Inputs and View {#inputs-and-view}
+## الإدخال والعرض {#inputs-and-view}
 
-**Inputs** has separate Mouse, Touch, Keyboard, and Stylus pages. Assign tool activators and document actions, adjust input sensitivity, and use the pointer test to inspect input events. See [Shortcuts](../shortcuts/) and [Stylus support](../stylus-support/) for detailed controls.
+يضم قسم **الإدخال** صفحات منفصلة للفأرة واللمس ولوحة المفاتيح والقلم الرقمي. عيّن مشغّلات الأدوات وإجراءات المستند، واضبط حساسية الإدخال، واستخدم اختبار المؤشر لفحص أحداث الإدخال. راجع [الاختصارات](../shortcuts/) و[دعم القلم الرقمي](../stylus-support/) لتفاصيل عناصر التحكم.
 
-**View** changes the layout of the editor: zoom controls, properties panel, toolbar position and size, navigation rail, and navigator previews. Its Home section controls file thumbnails and whether file extensions are shown. These settings affect the interface across documents; the [Utilities camera tab](../utilities/#camera) changes the view of the current document.
+يغيّر قسم **العرض** تخطيط المحرر، بما فيه عناصر التحكم في التكبير ولوحة الخصائص وموضع شريط الأدوات وحجمه وشريط التنقل الجانبي ومعاينات المستكشف. يتحكّم قسم الشاشة الرئيسية فيه في الصور المصغّرة للملفات وإظهار امتداداتها. تؤثّر هذه الإعدادات في واجهة جميع المستندات، بينما تغيّر [علامة تبويب الكاميرا في الأدوات المساعدة](../utilities/#camera) عرض المستند الحالي.
 
-**Camera controls** can be **Temporary on mobile** (the default), **Hidden**, **Temporary**, or **Always**. Temporary controls appear when you zoom or rotate and fade out after five seconds of inactivity. They stay visible while you interact with the controls or edit a value. Temporary on mobile keeps the controls always visible on larger screens. Choose their position, layout, and rotation display separately in View.
+يمكن ضبط **عناصر التحكم في الكاميرا** على **مؤقت على الهاتف المحمول** (الافتراضي) أو **مخفي** أو **مؤقت** أو **دائمًا**. تظهر عناصر التحكم المؤقتة عند تغيير التكبير أو التدوير وتتلاشى بعد خمس ثوانٍ من عدم النشاط. وتظل ظاهرة أثناء التفاعل معها أو تعديل قيمة. يُبقي خيار «مؤقت على الهاتف المحمول» عناصر التحكم ظاهرة دائمًا على الشاشات الأكبر. اختر موضعها وتخطيطها وطريقة عرض الدوران كلًّا على حدة في قسم العرض.
 
-## Data and Connections {#data-and-connections}
+## البيانات والاتصالات {#data-and-connections}
 
-**Data** contains backup and data directory options, template and pack management, file export, and settings import, export, or reset. Before changing the data directory, see [Storage](../storage/#data-directory) for where Butterfly keeps documents and reusable assets.
+يضم قسم **البيانات** خيارات النسخ الاحتياطي ودليل البيانات وإدارة القوالب والحزم وتصدير الملفات واستيراد الإعدادات وتصديرها وإعادة ضبطها. قبل تغيير دليل البيانات، راجع [التخزين](../storage/#data-directory) لمعرفة مكان حفظ Butterfly للمستندات والموارد القابلة لإعادة الاستخدام.
 
-**Connections** manages external storage on supported native platforms. Add a connection, choose the default connection, or open one to manage it. See [Remote storage](../storage/#remote) for the WebDAV setup steps and offline sync behavior. Connections are unavailable in the web app.
+يتيح قسم **الاتصالات** إدارة التخزين الخارجي على المنصات الأصلية المدعومة. أضف اتصالًا أو اختر الاتصال الافتراضي أو افتح اتصالًا لإدارته. راجع [التخزين البعيد](../storage/#remote) لمعرفة خطوات إعداد WebDAV وسلوك المزامنة عند انقطاع الاتصال. الاتصالات غير متاحة في تطبيق الويب.
 
-## Experiments and Logs
+## التجارب والسجلات
 
-**Experiments** contains optional features that may change, including [Collaboration](../collaboration/). **Logs** provides diagnostic information when you need to investigate a problem or report a bug.
+يضم قسم **التجارب** ميزات اختيارية عرضة للتغيير، منها [التعاون](../collaboration/). يوفّر قسم **السجلات** معلومات تشخيصية عند الحاجة إلى تقصّي مشكلة أو الإبلاغ عن خلل.

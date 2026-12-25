@@ -2,31 +2,31 @@
 title: Plantilles
 ---
 
-In Butterfly, templates are a helpful way to make a document a starting point for quick use.
+A Butterfly, les plantilles et permeten fer servir un document com a punt de partida per començar de seguida.
 
-For example, if you like having a [highlighter](../tools/pen/) and a dotted [background](../background/) when taking notes, you can use templates to quickly apply the tools you need and the specific background you like.
+Per exemple, si t’agrada prendre notes amb un [retolador fluorescent](../tools/pen/) i un [fons](../background/) de punts, amb les plantilles pots aplicar de seguida les eines i el fons que prefereixis.
 
-## What do templates store?
+## Què desen les plantilles?
 
-Templates are basically documents that you use as a starting point.
+En essència, les plantilles són documents que fas servir com a punt de partida.
 
-They store everything a normal document does, including:
+Desen tot el que conté un document normal, inclosos:
 
-- [Tools](../tools/)
-- Document Content like pictures, drawings, strokes, etc.
-- The settings for each tool
-- [Layers](../layers/)
-- [Areas](../areas/)
-- [Pages](../pages/)
+- [Eines](../tools/)
+- El contingut del document, com ara imatges, dibuixos, traços, etc.
+- La configuració de cada eina
+- [Capes](../layers/)
+- [Àrees](../areas/)
+- [Pàgines](../pages/)
 
-## How to make a template?
+## Com es crea una plantilla?
 
-Make a note with the content, tools, pages, and background you want to reuse. Open the Butterfly menu, choose **Templates**, then select **Create** in the template dialog. Enter a name. The file name and directory fields are optional; use them if you want to control how the template is stored.
+Crea una nota amb el contingut, les eines, les pàgines i el fons que vulguis reutilitzar. Obre el menú Butterfly, tria **Plantilles** i selecciona **Crea** al diàleg de plantilles. Introduïu un nom. Els camps del nom de fitxer i del directori són opcionals. Fes-los servir si vols controlar com es desa la plantilla.
 
-When creating another note, select a template from the Home view's Quickstart section or choose **Templates** from the Butterfly menu in an open document. Creating a note from a template makes a separate document, so later edits to that note do not change the template.
+Quan creïs una altra nota, selecciona una plantilla a l’apartat d’inici ràpid de la pantalla d’inici o tria **Plantilles** al menú Butterfly d’un document obert. Quan crees una nota a partir d’una plantilla, es crea un document independent i els canvis posteriors a la nota no modifiquen la plantilla.
 
-The template dialog can switch storage connections and export templates as packaged or raw Butterfly files. You can also select multiple user templates to export or delete them.
+Al diàleg de plantilles pots canviar de connexió d’emmagatzematge i exportar plantilles com a fitxers de Butterfly empaquetats o en brut. També pots seleccionar diverses plantilles d’usuari per exportar-les o suprimir-les.
 
-## Where can I find more templates?
+## On puc trobar més plantilles?
 
-Export a template from the template dialog to share it as a Butterfly file. You can also share templates with the community through [Matrix or Discord](/community/).
+Exporta una plantilla des del diàleg de plantilles per compartir-la com a fitxer de Butterfly. També pots compartir plantilles amb la comunitat a través de [Matrix o Discord](/community/).

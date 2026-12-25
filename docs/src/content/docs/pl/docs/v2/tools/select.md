@@ -1,37 +1,36 @@
 ---
-title: Select tool
+title: Narzędzie «Wybierz»
 ---
 
-Use the Select tool to choose one or more canvas elements, then move, resize, or open their [Context menu](../../context_menu). Choose **Rectangle** mode to drag a rectangular selection region or **Lasso** mode to draw around irregular content.
+Narzędziem Zaznaczanie wybierz elementy płótna, aby je przesunąć, zmienić ich rozmiar lub otworzyć [menu kontekstowe](../../context_menu). W trybie **Prostokąt** przeciągnij, aby zaznaczyć prostokątny obszar. W trybie **Lasso** obrysuj nieregularne kształty.
 
-After selecting an element, open its properties to edit values such as position and rotation. The context menu offers clipboard, arranging, layer, collection, and export actions. If you long press an empty part of the canvas, you can paste clipboard content at that position.
+Otwórz właściwości zaznaczonego elementu, aby zmienić np. pozycję lub obrót. Menu kontekstowe zawiera działania związane ze schowkiem, kolejnością, warstwami, kolekcjami i eksportem. Przytrzymaj puste miejsce na płótnie, aby wkleić tam zawartość schowka.
 
 ## Konfiguracja
 
-| Własność               |    Domyślny    | Opis                                                                                                        |
-| ---------------------- | :------------: | ----------------------------------------------------------------------------------------------------------- |
-| Mode                   |    Prostokąt   | Mode of selection. Valid are Rectangle and Lasso                                            |
-| Hit mode               | Touch anywhere | [Hit shapes mode](#hit-mode)                                                                                |
-| Proporcjonalny rozmiar |        —       | Expand this section to choose which parts of selected elements should scale proportionally. |
+| Własność                |          Domyślny         | Opis                                                                                                        |
+| ----------------------- | :-----------------------: | ----------------------------------------------------------------------------------------------------------- |
+| Tryb                    |         Prostokąt         | Tryb zaznaczania. Dostępne opcje to Prostokąt i Lasso                                       |
+| Tryb wykrywania trafień | Dotknij dowolnego miejsca | [Tryb zaznaczania kształtów](#hit-mode)                                                                     |
+| Proporcjonalny rozmiar  |             —             | Rozwiń tę sekcję, aby wybrać, które części zaznaczonych elementów skalować proporcjonalnie. |
 
-The **Proportional resizing** section contains two independent options:
+Sekcja **Proporcjonalna zmiana rozmiaru** zawiera dwie niezależne opcje:
 
-| Opcja              |  Domyślny | Opis                                                                                                                         |
-| ------------------ | :-------: | ---------------------------------------------------------------------------------------------------------------------------- |
-| Zachowaj proporcje | Wyłączony | Preserve the selected elements' proportions when resizing. Hold Shift to constrain when off. |
-| Szerokość uderzeń  | Wyłączony | Scale the width of element strokes proportionally when resizing.                                             |
+| Opcja                 |  Domyślny | Opis                                                                                                                                                                     |
+| --------------------- | :-------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Zachowaj proporcje    | Wyłączony | Zachowuje proporcje zaznaczonych elementów podczas zmiany rozmiaru. Gdy opcja jest wyłączona, przytrzymaj Shift, aby zachować proporcje. |
+| Skaluj grubość kresek | Wyłączony | Skaluje grubość kresek proporcjonalnie do rozmiaru elementów.                                                                                            |
 
-The lock control in the selection outline constrains movement only. It does not affect aspect-ratio preservation.
+Kłódka na obramowaniu zaznaczenia ogranicza tylko ruch. Nie wpływa na zachowanie proporcji.
 
-### Hit mode {#hit-mode}
+### Tryb wykrywania trafień {#hit-mode}
 
-Defines which part of an element needs to be touched for it to be selected.
+Określa, której części elementu trzeba dotknąć, aby go zaznaczyć.
 
-Note that Touch edges and Touch anywhere are only relevant for [shapes](../shape)
-and [polygons](../polygon).
+Opcje dotykania krawędzi i dowolnego miejsca dotyczą tylko [kształtów](../shape) i [wielokątów](../polygon).
 
-|                                   Mode | Opis                                                                                        |
-| -------------------------------------: | :------------------------------------------------------------------------------------------ |
-|                         Full Selection | The selected area needs to fully enclose the element.                       |
-|     Wybierz podczas dotykania krawędzi | The shape will be selected when the selected area intersects any edge.      |
-| Zaznacz podczas dotykania gdziekolwiek | The shape will be selected when any part of it is inside the selected area. |
+|                                   Tryb | Opis                                                                                            |
+| -------------------------------------: | :---------------------------------------------------------------------------------------------- |
+|                            Pełny wybór | Zaznaczenie musi w całości obejmować element.                                   |
+|     Wybierz podczas dotykania krawędzi | Kształt zostanie zaznaczony, gdy zaznaczenie przetnie dowolną krawędź.          |
+| Zaznacz podczas dotykania gdziekolwiek | Kształt zostanie zaznaczony, gdy dowolna jego część znajdzie się w zaznaczeniu. |

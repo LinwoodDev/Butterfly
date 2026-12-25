@@ -1,13 +1,12 @@
 ---
-title: Full screen tool
+title: ପୂର୍ଣ୍ଣ ସ୍କ୍ରିନ୍ ଉପକରଣ
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 ଚାଲୁ ଓ ବନ୍ଦ କରିହେଉଥିବା ଉପକରଣ]
 
-This is a special tool.
-It can't be selected and will run the action immediately when you click on it.
+ଏହା ଏକ ବିଶେଷ ଉପକରଣ।
+ଏହାକୁ ଚୟନ କରିହେବ ନାହିଁ। କ୍ଲିକ୍ କଲେ ସଙ୍ଗେ ସଙ୍ଗେ କାମଟି ହୁଏ।
 
 :::
 
-Clicking this tool toggles full-screen mode. In full-screen mode, the sidebar and app bar are hidden
-to make more room for the canvas. A second click restores the previous state.
+ପୂର୍ଣ୍ଣ ସ୍କ୍ରିନ୍ ମୋଡ୍ ଚାଲୁ ବା ବନ୍ଦ କରିବାକୁ ଏହି ଉପକରଣରେ କ୍ଲିକ୍ କରନ୍ତୁ। ପୂର୍ଣ୍ଣ ସ୍କ୍ରିନ୍ ମୋଡ୍‌ରେ କାନଭାସ୍ ପାଇଁ ଅଧିକ ସ୍ଥାନ ଦେବାକୁ ସାଇଡ୍‌ବାର୍ ଏବଂ ଆପ୍ ବାର୍ ଲୁଚିଯାଏ। ପୂର୍ବ ଦୃଶ୍ୟକୁ ଫେରିବାକୁ ପୁଣି କ୍ଲିକ୍ କରନ୍ତୁ।

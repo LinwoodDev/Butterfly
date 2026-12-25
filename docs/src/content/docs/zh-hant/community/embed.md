@@ -1,9 +1,8 @@
 ---
-title: Embed
+title: 嵌入
 ---
 
-Embedding is a simple way to include the app in your website.
-Add the following code to your website:
+透過嵌入功能，您可以輕鬆地將應用程式加入網站。請在網站加入以下程式碼：
 
 ```html
 <iframe
@@ -15,40 +14,35 @@ Add the following code to your website:
 ></iframe>
 ```
 
-## Options
+## 選項
 
-| Option     | 類型                                                                                            | Default | 說明                                                                                                                                                                          |
-| ---------- | --------------------------------------------------------------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 儲存         | Boolean (true, false)                                                      | true    | Enable save. If disabled, only an exit button will be shown                                                                                                 |
-| editable   | Boolean (true, false)                                                      | true    | Enable editing. If disabled, the document will be read-only                                                                                                 |
-| fullScreen | String (enabled, layoutOnly, startInLayout, forced, disabled)              | enabled | Configure full-screen behavior. Embeds never enter browser or system full screen automatically                                                              |
-| language   | String (..., system, user) | user    | Language of the document. If system, the language will be detected from the browser. If user, the language will set to the users preference |
-| fileName   | String                                                                                        |         | Display this file name in the embed title. It is visual only and does not change the document metadata                                                      |
+| 選項         | 類型                                                   | 預設值     | 說明                                                 |
+| ---------- | ---------------------------------------------------- | ------- | -------------------------------------------------- |
+| save       | 布林值（true、false）                                      | true    | 啟用儲存功能。停用時只會顯示離開按鈕。                                |
+| editable   | 布林值（true、false）                                      | true    | 啟用編輯功能。停用時只能閱讀文件。                                  |
+| fullScreen | 字串（enabled、layoutOnly、startInLayout、forced、disabled） | enabled | 設定全螢幕模式的行為。嵌入式編輯器不會自動進入瀏覽器或系統的全螢幕模式。               |
+| language   | 字串（…、system、user）                                    | user    | 文件語言。設為 system 時，會自動偵測瀏覽器語言。設為 user 時，會採用使用者偏好的語言。 |
+| fileName   | 字串                                                   |         | 在嵌入式編輯器標題中顯示此檔名。僅影響顯示，不會變更文件的中繼資料。                 |
 
-### Full-screen modes
+### 全螢幕模式
 
-| Value         | Initial layout | Toggle | Browser/system full screen |
-| ------------- | -------------- | ------ | -------------------------- |
-| enabled       | 標準             | 是      | When enabled by the user   |
-| layoutOnly    | 標準             | 是      | 永不                         |
-| startInLayout | 全螢幕            | 是      | 永不                         |
-| forced        | 全螢幕            | 否      | 永不                         |
-| disabled      | 標準             | 否      | 永不                         |
+| 值             | 初始版面配置 | 切換 | 瀏覽器或系統全螢幕模式 |
+| ------------- | ------ | -- | ----------- |
+| enabled       | 標準     | 是  | 使用者啟用時      |
+| layoutOnly    | 標準     | 是  | 永不          |
+| startInLayout | 全螢幕    | 是  | 永不          |
+| forced        | 全螢幕    | 否  | 永不          |
+| disabled      | 標準     | 否  | 永不          |
 
-## Messaging
+## 訊息傳遞
 
-The embed uses browser `postMessage` events. Only the direct parent window can
-send commands. Butterfly pins the parent's HTTP(S) origin from the referrer or,
-when the referrer is unavailable, the first parent message. With no referrer,
-send a command such as `getViewState` before expecting automatic notifications.
-Messages from other windows, changed parent origins, and opaque origins are
-ignored. Send messages to the iframe with
-`iframe.contentWindow.postMessage({ type, message }, origin)`. Butterfly sends
-messages back to the parent window with the same shape:
-`{ type: string, message?: unknown }`.
+嵌入式編輯器使用瀏覽器的 `postMessage` 事件。只有直接父視窗才能傳送指令。 Butterfly 會依參照網址固定父視窗的 HTTP(S) 來源。若沒有 HTTP(S) 參照網址，則使用辨識到的第一個父視窗指令的來源。系統會忽略來自其他視窗或來源已變更的訊息。
 
-See the [embedding example](/community/embed-example/) for a live page that sends
-messages to the iframe and listens for messages from it.
+若瀏覽器省略參照網址，請在編輯器載入後傳送 `getViewState` 等指令以啟用通知。從檔案載入的 Joplin 面板也可能使用不透明來源，顯示為 `"null"`。只有尚未固定 HTTP(S) 來源時，Butterfly 才會接受這種來源。在這種情況下，包含文件資料在內的回覆會以 `*` 為目標來源傳送至直接父視窗，因為瀏覽器無法依名稱指定不透明來源。
+
+使用 `iframe.contentWindow.postMessage({ type, message }, origin)` 將訊息傳送至 iframe。 Butterfly 以相同格式將訊息傳回父視窗：`{ type: string, message?: unknown }`。
+
+請查看[嵌入範例](/community/embed-example/)，瞭解網頁如何向 iframe 傳送訊息並監聽回覆。
 
 ```html
 <iframe
@@ -135,15 +129,13 @@ messages to the iframe and listens for messages from it.
 </script>
 ```
 
-To load document bytes into the embed, send an array of byte values:
+若要將文件位元組載入嵌入式編輯器，請傳送位元組值陣列：
 
 ```javascript
 sendToButterfly('setData', documentBytes);
 ```
 
-The view is separate from the document bytes. To save and restore the same
-camera view, request `getViewState` and store its response with the bytes. Pass
-both to `setData` when loading the document:
+檢視狀態和文件位元組資料彼此獨立。若要儲存並還原相同的相機畫面，請呼叫 `getViewState`，將傳回值和文件位元組一併儲存。載入文件時，將兩者一併傳給 `setData`：
 
 ```javascript
 // Use the message from the getViewState response, or a stored viewChange event.
@@ -153,12 +145,9 @@ sendToButterfly('setData', {
 });
 ```
 
-Sending both in one `setData` message applies the view after the replacement
-document loads. To move the current embed without replacing its document, use
-`setViewState` instead.
+在同一則 `setData` 訊息中傳送兩者，系統便會在新文件載入後套用該檢視狀態。若要移動目前的嵌入畫面並保留原始文件，請使用 `setViewState`。
 
-To replace the current document with a new blank document without reloading the
-iframe, send either of these messages:
+若要在不重新載入 iframe 的情況下將目前文件換成空白文件，請傳送下列任一訊息：
 
 ```javascript
 sendToButterfly('reset');
@@ -166,143 +155,131 @@ sendToButterfly('reset');
 sendToButterfly('setData', null);
 ```
 
-## Events
+## 事件
 
-Listen for events with `window.addEventListener('message', ...)`.
+使用 `window.addEventListener('message', ...)` 監聽事件。
 
-### 儲存
+### save
 
-> The `save` event is emitted when the user clicks the save button.
+> 使用者按下儲存按鈕時會觸發 `save` 事件。
 
-Parameters:
+參數:
 
-- `message` (Type `List<int>`): The data of the document.
+- `message`（型別 `List<int>`）：文件資料。
 
-### 退出
+### exit
 
-> The `exit` event is emitted when the user clicks the exit button.
+> 使用者按下離開按鈕時會觸發 `exit` 事件。
 
-Parameters:
+參數:
 
-- `message` (Type `List<int>`): The data of the document.
+- `message`（型別 `List<int>`）：文件資料。
 
 ### change
 
-> The `change` event is emitted when the user changes the document.
+> 使用者修改文件時會觸發 `change` 事件。
 
-Parameters:
+參數:
 
-- `message` (Type `List<int>`): The data of the document.
+- `message`（型別 `List<int>`）：文件資料。
 
 ### viewChange
 
-> The `viewChange` event is emitted after the camera position, zoom, or rotation changes. Events are debounced while the view is moving.
+> 相機位置、縮放比例或旋轉角度變更後會觸發 `viewChange` 事件。畫面移動時會合併連續事件，待移動暫停後再送出。
 
-Parameters:
+參數:
 
-- `message` (Type `Object`): `{ x, y, zoom, rotation }` for the current view.
+- `message`（型別 `Object`）：目前檢視狀態的 `{ x, y, zoom, rotation }`。
 
-## Methods
+## 方法
 
-Call methods with `iframe.contentWindow.postMessage(...)`. Methods that return
-data send another message back with the same `type`.
+使用 `iframe.contentWindow.postMessage(...)` 呼叫方法。會傳回資料的方法會回傳另一則 `type` 相同的訊息。
 
 ### getData
 
-> The `getData` method returns the data of the document.
+> `getData` 方法會傳回文件資料。
 
-No parameters.
-Returns: `List<int>`
+無參數。傳回值: `List<int>`
 
 ### getViewState
 
-> The `getViewState` method returns the current camera view.
+> `getViewState` 方法會傳回目前的相機檢視狀態。
 
-No parameters.
-Returns: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
-`x` and `y` are document coordinates of the view origin, `zoom` is a scale
-between `0.1` and `10`, and `rotation` is in radians.
+無參數。傳回值: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
+`x` 和 `y` 是檢視範圍原點在文件中的座標，`zoom` 是介於 `0.1` 和 `10` 之間的縮放比例，`rotation` 以弧度表示。
 
 ### setViewState
 
-> The `setViewState` method moves the current camera without changing the document.
+> `setViewState` 方法會移動目前的相機，不會變更文件。
 
-Parameters:
+參數:
 
-- `viewState` (Type `Object`): `{ x, y, zoom, rotation }`. All fields are required and must be finite numbers. Zoom must be between `0.1` and `10`.
+- `viewState`（型別 `Object`）：`{ x, y, zoom, rotation }`。所有欄位皆為必填，且必須是有限數值。縮放比例必須介於 `0.1` 和 `10` 之間。
 
 ### getThumbnail
 
-> The `getThumbnail` method returns the document's captured thumbnail without rendering the canvas.
+> `getThumbnail` 方法會傳回已擷取的文件縮圖，無須算繪畫布。
 
-Pass `"png"` or `{ format: "png" }` to receive a Base64 encoded PNG. Pass
-`"svg"` or `{ format: "svg" }` to receive an SVG containing the captured PNG.
-The SVG is a raster image wrapper, not a vector rendering. If the document has
-no captured thumbnail, the response is `null`. Use `render` or `renderSVG` to
-export the current canvas view instead.
+傳入 `"png"` 或 `{ format: "png" }` 可取得以 Base64 編碼的 PNG。傳入 `"svg"` 或 `{ format: "svg" }` 可取得包含所擷取 PNG 的 SVG。此 SVG 僅封裝點陣圖，並未將它轉換為向量圖。若文件未擷取縮圖，則傳回 `null`。若要匯出畫布目前的畫面，請使用 `render` 或 `renderSVG`。
 
-Returns: `String | null`
+傳回值: `String | null`
 
 ### setData
 
-> The `setData` method replaces the document, or creates a new blank document when passed `null`.
+> `setData` 方法會取代文件。傳入 `null` 時會建立新的空白文件。
 
-Parameters:
+參數:
 
-- `data` (Type `List<int> | { data: List<int>, viewState?: Object } | null`): The document bytes, an object containing the bytes and an optional camera view, or `null` to reset it. Invalid view states return an `error` message and leave the current document in place.
+- `data`（型別 `List<int> | { data: List<int>, viewState?: Object } | null`）：文件位元組、包含位元組和選用相機檢視狀態的物件，或用來重設文件的 `null`。檢視狀態無效時，會傳回 `error` 訊息並保留目前的文件。
 
 ### reset
 
-> The `reset` method replaces the current document with a new blank document.
+> `reset` 方法會將目前文件換成新的空白文件。
 
-No parameters.
+無參數。
 
 ### render
 
-> The `render` method renders the document to a png image.
+> `render` 方法會將文件算繪成 PNG 影像。
 
-All parameters are optional. With no camera or size parameters, Butterfly
-exports the current visible canvas view. To export from the document origin,
-set `x: 0`, `y: 0`, `scale: 1`, and `rotation: 0` together with the desired
-output size.
+所有參數皆為選填。若未指定相機或尺寸參數，Butterfly 會匯出畫布目前可見的部分。若要從文件原點開始匯出，請設定 `x: 0`、`y: 0`、`scale: 1` 和 `rotation: 0`，並指定輸出尺寸。
 
-Padding expands the output dimensions: the final width is `width + left + right`
-and the final height is `height + top + bottom`.
+內距會增加輸出尺寸。最終寬度為 `width + left + right`，高度為 `height + top + bottom`。
 
-Parameters:
+呼叫 `render` 或 `renderSVG` 時，相機設定、尺寸和內距都必須傳入有限數值。寬度、高度和縮放比例必須大於零。選項無效或算繪失敗時會傳回 `error` 事件。其中 `message.method` 指明指令，`message.message` 說明問題。
 
-| Parameter          | 類型        | Default                 | 說明                                                                                          |
-| ------------------ | --------- | ----------------------- | ------------------------------------------------------------------------------------------- |
-| `x`                | `Number`  | Current view x          | Document x position of the exported view.                                   |
-| `y`                | `Number`  | Current view y          | Document y position of the exported view.                                   |
-| `width`            | `Number`  | Current viewport width  | Output width in pixels.                                                     |
-| `height`           | `Number`  | Current viewport height | Output height in pixels.                                                    |
-| `scale`            | `Number`  | Current zoom            | Camera zoom used for the export.                                            |
-| `rotation`         | `Number`  | Current rotation        | Camera rotation in radians.                                                 |
-| `padding`          | `Object`  | All sides `0`           | Extra output pixels added with `top`, `right`, `bottom`, and `left` fields. |
-| `renderBackground` | `Boolean` | `true`                  | Whether to include the document background.                                 |
+參數:
 
-Returns: `String` (Base64 encoded image)
+| 參數                 | 類型        | 預設值          | 說明                                                  |
+| ------------------ | --------- | ------------ | --------------------------------------------------- |
+| `x`                | `Number`  | 目前檢視範圍的 x 座標 | 匯出範圍在文件中的 x 座標。                                     |
+| `y`                | `Number`  | 目前檢視範圍的 y 座標 | 匯出範圍在文件中的 y 座標。                                     |
+| `width`            | `Number`  | 目前可視區域的寬度    | 輸出寬度，以像素為單位。                                        |
+| `height`           | `Number`  | 目前可視區域的高度    | 輸出高度，以像素為單位。                                        |
+| `scale`            | `Number`  | 目前縮放比例       | 匯出時使用的相機縮放比例。                                       |
+| `rotation`         | `Number`  | 目前旋轉角度       | 相機旋轉角度，以弧度為單位。                                      |
+| `padding`          | `Object`  | 四邊皆為 `0`     | 透過 `top`、`right`、`bottom` 和 `left` 欄位指定輸出時額外增加的像素數。 |
+| `renderBackground` | `Boolean` | `true`       | 是否包含文件背景。                                           |
+
+傳回值：`String`（以 Base64 編碼的影像）
 
 ### renderSVG
 
-> The `renderSVG` method renders the document to a svg image.
+> `renderSVG` 方法會將文件算繪成 SVG 影像。
 
-It accepts the same optional view parameters as `render`. Omitting them exports
-the current visible canvas view; explicitly setting an identity camera exports
-from the document origin.
+支援與 `render` 相同的選用檢視參數。省略這些參數時會匯出畫布目前可見的部分。將相機明確設為恆等變換時，則從文件原點開始匯出。
 
-Parameters:
+參數:
 
-| Parameter          | 類型        | Default                 | 說明                                                                                          |
-| ------------------ | --------- | ----------------------- | ------------------------------------------------------------------------------------------- |
-| `x`                | `Number`  | Current view x          | Document x position of the exported view.                                   |
-| `y`                | `Number`  | Current view y          | Document y position of the exported view.                                   |
-| `width`            | `Number`  | Current viewport width  | Output width in pixels.                                                     |
-| `height`           | `Number`  | Current viewport height | Output height in pixels.                                                    |
-| `scale`            | `Number`  | Current zoom            | Camera zoom used for the export.                                            |
-| `rotation`         | `Number`  | Current rotation        | Camera rotation in radians.                                                 |
-| `padding`          | `Object`  | All sides `0`           | Extra output pixels added with `top`, `right`, `bottom`, and `left` fields. |
-| `renderBackground` | `Boolean` | `true`                  | Whether to include the document background.                                 |
+| 參數                 | 類型        | 預設值          | 說明                                                  |
+| ------------------ | --------- | ------------ | --------------------------------------------------- |
+| `x`                | `Number`  | 目前檢視範圍的 x 座標 | 匯出範圍在文件中的 x 座標。                                     |
+| `y`                | `Number`  | 目前檢視範圍的 y 座標 | 匯出範圍在文件中的 y 座標。                                     |
+| `width`            | `Number`  | 目前可視區域的寬度    | 輸出寬度，以像素為單位。                                        |
+| `height`           | `Number`  | 目前可視區域的高度    | 輸出高度，以像素為單位。                                        |
+| `scale`            | `Number`  | 目前縮放比例       | 匯出時使用的相機縮放比例。                                       |
+| `rotation`         | `Number`  | 目前旋轉角度       | 相機旋轉角度，以弧度為單位。                                      |
+| `padding`          | `Object`  | 四邊皆為 `0`     | 透過 `top`、`right`、`bottom` 和 `left` 欄位指定輸出時額外增加的像素數。 |
+| `renderBackground` | `Boolean` | `true`       | 是否包含文件背景。                                           |
 
-Returns: `String` (SVG)
+傳回值: `String` (SVG)

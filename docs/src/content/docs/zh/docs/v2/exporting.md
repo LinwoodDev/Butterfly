@@ -1,33 +1,33 @@
 ---
-title: Exporting
+title: 导出
 ---
 
-Use **Export** in the Butterfly menu while a document is open. Pick a Butterfly note format when you want to preserve the note for later editing, or choose an output format to share its appearance with another app.
+打开文档后，在 Butterfly 菜单中选择**导出**。如需保留笔记以便日后编辑，请选择 Butterfly 笔记格式。如需在其他应用中展示笔记的外观，请选择相应的输出格式。
 
-| Format                                     | Use it for                                                                                   |
-| ------------------------------------------ | -------------------------------------------------------------------------------------------- |
-| Packaged file (`.bfly`) | A compact, editable Butterfly note.                                          |
-| Raw file (`.tbfly`)     | An editable, text based Butterfly note that works well with version control. |
-| 图片                                         | A raster picture of the selected view or page.                               |
-| SVG                                        | A vector export of the selected view or page.                                |
-| PDF                                        | One or more pages or areas for printing or sharing.                          |
-| Xournal++                                  | Moving a copy of the note to Xournal++.                                      |
+| 格式                                   | 用途                                   |
+| ------------------------------------ | ------------------------------------ |
+| 封装文件 (`.bfly`)    | 体积小且可编辑的 Butterfly 笔记。               |
+| 文本格式文件 (`.tbfly`) | 可编辑的纯文本格式 Butterfly 笔记，适合使用版本控制系统管理。 |
+| 图片                                   | 将所选视图或页面导出为位图。                       |
+| SVG                                  | 将所选视图或页面导出为矢量图。                      |
+| PDF                                  | 导出一个或多个页面或区域，以便打印或分享。                |
+| Xournal++                            | 将笔记副本转移到 Xournal++。                  |
 
-See [Storage](../storage/#supported-file-types) for more about Butterfly note files. Image, SVG, PDF, and Xournal++ exports should be treated as output copies rather than substitutes for your editable Butterfly note.
+有关 Butterfly 笔记文件的更多信息，请参阅[存储](../storage/#supported-file-types)。导出的图片、SVG、PDF 和 Xournal++ 文件仅供输出使用，请保留可编辑的 Butterfly 笔记原件。
 
-## Export an image or SVG {#export-an-image-or-svg}
+## 导出图片或 SVG {#export-an-image-or-svg}
 
-1. Open the Butterfly menu and choose **Export → Image** or **Export → SVG**.
-2. In the preview dialog, select **View** to use the current viewport or **Page** to fit the page content.
-3. Adjust the position, size, scale, rotation, or padding if needed. Image exports also have image specific options.
-4. Choose **Export** to save the file. **Share** is offered on supported platforms.
+1. 打开 Butterfly 菜单，选择**导出 → 图片**或**导出 → SVG**。
+2. 在预览对话框中，选择**视图**可使用当前可视范围，选择**页面**可自动适配页面内容。
+3. 根据需要调整位置、尺寸、缩放比例、旋转角度或内边距。导出图片时还可设置图片专用选项。
+4. 选择**导出**以保存文件。支持分享的平台还会显示**分享**选项。
 
-The pin button in this dialog adds an Export action to the document toolbar using the current settings. Selecting that action opens the export dialog again, so you can review it before saving.
+点击此对话框中的固定按钮，可将采用当前设置的“导出”操作添加到文档工具栏。选择该操作会再次打开导出对话框，方便你在保存前检查设置。
 
-You can also use an [area](../areas/) to define a particular region of the canvas for export.
+也可以使用[区域](../areas/)指定要导出的画布范围。
 
-## Export a PDF {#export-a-pdf}
+## 导出为 PDF {#export-a-pdf}
 
-Choose **Export → PDF**. The PDF dialog contains a list of areas to export. Add areas from the document, adjust their order and settings, and export the result. You can save the area list as a preset and reuse an existing preset later.
+选择**导出 → PDF**。 PDF 对话框中列出了要导出的区域。从文档中添加区域，调整顺序和设置，然后导出结果。可以将区域列表保存为预设，以便日后重复使用。
 
-PDF export is useful when you need fixed pages from Butterfly's infinite canvas. Set up [areas](../areas/) around the content you want on each output page before exporting.
+如果需要将 Butterfly 的无限画布划分为固定大小的页面，可以导出为 PDF。导出前，请为每个输出页面设置[区域](../areas/)，框住所需内容。

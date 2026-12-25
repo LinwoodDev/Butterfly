@@ -2,8 +2,8 @@
 title: Indlejr
 ---
 
-Embedding is a simple way to include the app in your website.
-Add the following code to your website:
+Med indlejring kan du nemt føje appen til dit websted.
+Indsæt følgende kode på dit websted:
 
 ```html
 <iframe
@@ -17,38 +17,34 @@ Add the following code to your website:
 
 ## Indstillinger
 
-| Valgmulighed | Type                                                                                            | Standard | Varebeskrivelse                                                                                                                                                             |
-| ------------ | ----------------------------------------------------------------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| gem          | Boolean (true, false)                                                        | true     | Enable save. If disabled, only an exit button will be shown                                                                                                 |
-| editable     | Boolean (true, false)                                                        | true     | Enable editing. If disabled, the document will be read-only                                                                                                 |
-| fullScreen   | String (enabled, layoutOnly, startInLayout, forced, disabled)                | enabled  | Configure full-screen behavior. Embeds never enter browser or system full screen automatically                                                              |
-| sprog        | Streng (..., system, bruger) | user     | Language of the document. If system, the language will be detected from the browser. If user, the language will set to the users preference |
-| fileName     | String                                                                                          |          | Display this file name in the embed title. It is visual only and does not change the document metadata                                                      |
+| Valgmulighed | Type                                                                                          | Standard | Beskrivelse                                                                                                                                                         |
+| ------------ | --------------------------------------------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| save         | Boolean (true, false)                                                      | true     | Tillad lagring. Hvis det er slået fra, vises kun knappen til at afslutte.                                                           |
+| editable     | Boolean (true, false)                                                      | true     | Tillad redigering. Når det er slået fra, kan dokumentet kun læses.                                                                  |
+| fullScreen   | String (enabled, layoutOnly, startInLayout, forced, disabled)              | enabled  | Indstil, hvordan fuld skærm fungerer. Den indlejrede editor skifter aldrig automatisk til fuld skærm i browseren eller systemet.    |
+| language     | String (..., system, user) | user     | Dokumentets sprog. Værdien system bruger browserens sprog. Værdien user bruger det sprog, som brugeren foretrækker. |
+| fileName     | String                                                                                        |          | Vis filnavnet i den indlejrede editors titel. Det ændrer kun visningen og påvirker ikke dokumentets metadata.                       |
 
-### Full-screen modes
+### Fuldskærmstilstande
 
-| Værdi         | Initial layout | Toggle | Browser/system full screen |
-| ------------- | -------------- | ------ | -------------------------- |
-| enabled       | Normal         | Ja     | When enabled by the user   |
-| layoutOnly    | Normal         | Ja     | Aldrig                     |
-| startInLayout | Fuld skærm     | Ja     | Aldrig                     |
-| forced        | Fuld skærm     | Nej    | Aldrig                     |
-| disabled      | Normal         | Nej    | Aldrig                     |
+| Værdi         | Startlayout | Skift | Fuld skærm i browser eller system |
+| ------------- | ----------- | ----- | --------------------------------- |
+| enabled       | Normal      | Ja    | Når brugeren slår det til         |
+| layoutOnly    | Normal      | Ja    | Aldrig                            |
+| startInLayout | Fuld skærm  | Ja    | Aldrig                            |
+| forced        | Fuld skærm  | Nej   | Aldrig                            |
+| disabled      | Normal      | Nej   | Aldrig                            |
 
-## Messaging
+## Beskeder
 
-The embed uses browser `postMessage` events. Only the direct parent window can
-send commands. Butterfly pins the parent's HTTP(S) origin from the referrer or,
-when the referrer is unavailable, the first parent message. With no referrer,
-send a command such as `getViewState` before expecting automatic notifications.
-Messages from other windows, changed parent origins, and opaque origins are
-ignored. Send messages to the iframe with
-`iframe.contentWindow.postMessage({ type, message }, origin)`. Butterfly sends
-messages back to the parent window with the same shape:
-`{ type: string, message?: unknown }`.
+Den indlejrede editor bruger browserens `postMessage`-hændelser. Kun det direkte overordnede vindue kan sende kommandoer. Butterfly fastlåser det overordnede vindues HTTP(S)-oprindelse ud fra henvisningsadressen eller, hvis HTTP(S)-adressen mangler, den første genkendte kommando fra vinduet.
+Beskeder fra andre vinduer eller ændrede oprindelser ignoreres.
 
-See the [embedding example](/community/embed-example/) for a live page that sends
-messages to the iframe and listens for messages from it.
+Udelader browseren henvisningsadressen, så send en kommando som `getViewState` efter indlæsning af editoren for at aktivere meddelelser. Et filbaseret Joplin-panel kan også have en uigennemsigtig oprindelse angivet som `"null"`. Butterfly accepterer kun denne oprindelse, hvis ingen HTTP(S)-oprindelse er fastlåst. Svar, herunder dokumentdata, sendes da til det direkte overordnede vindue med `*` som mål, fordi browseren ikke kan angive en uigennemsigtig oprindelse ved navn.
+
+Send beskeder til iframe med `iframe.contentWindow.postMessage({ type, message }, origin)`. Butterfly sender beskeder tilbage til det overordnede vindue i samme format: `{ type: string, message?: unknown }`.
+
+Se en fungerende side, der sender og modtager beskeder fra iframe, i [eksemplet på indlejring](/community/embed-example/).
 
 ```html
 <iframe
@@ -135,15 +131,13 @@ messages to the iframe and listens for messages from it.
 </script>
 ```
 
-To load document bytes into the embed, send an array of byte values:
+Send et array af byteværdier for at indlæse dokumentet i den indlejrede editor:
 
 ```javascript
 sendToButterfly('setData', documentBytes);
 ```
 
-The view is separate from the document bytes. To save and restore the same
-camera view, request `getViewState` and store its response with the bytes. Pass
-both to `setData` when loading the document:
+Visningen er adskilt fra dokumentets bytes. Kald `getViewState`, og gem svaret sammen med dokumentets bytes for at kunne gendanne samme kameravisning. Send begge dele til `setData`, når dokumentet indlæses:
 
 ```javascript
 // Use the message from the getViewState response, or a stored viewChange event.
@@ -153,12 +147,9 @@ sendToButterfly('setData', {
 });
 ```
 
-Sending both in one `setData` message applies the view after the replacement
-document loads. To move the current embed without replacing its document, use
-`setViewState` instead.
+Send begge dele i én `setData`-besked for at anvende visningen, når det nye dokument er indlæst. Brug `setViewState` til at flytte visningen uden at erstatte det indlejrede dokument.
 
-To replace the current document with a new blank document without reloading the
-iframe, send either of these messages:
+Send en af disse beskeder for at erstatte dokumentet med et tomt dokument uden at genindlæse iframe:
 
 ```javascript
 sendToButterfly('reset');
@@ -166,143 +157,135 @@ sendToButterfly('reset');
 sendToButterfly('setData', null);
 ```
 
-## Begivenheder
+## Hændelser
 
-Listen for events with `window.addEventListener('message', ...)`.
+Lyt efter hændelser med `window.addEventListener('message', ...)`.
 
-### gem
+### save
 
-> The `save` event is emitted when the user clicks the save button.
-
-Parametre:
-
-- `message` (Type `List<int>`): The data of the document.
-
-### afslut
-
-> The `exit` event is emitted when the user clicks the exit button.
+> Hændelsen `save` udløses, når brugeren klikker på knappen Gem.
 
 Parametre:
 
-- `message` (Type `List<int>`): The data of the document.
+- `message` (type `List<int>`): dokumentets data.
+
+### exit
+
+> Hændelsen `exit` udløses, når brugeren klikker på knappen Afslut.
+
+Parametre:
+
+- `message` (type `List<int>`): dokumentets data.
 
 ### change
 
-> The `change` event is emitted when the user changes the document.
+> Hændelsen `change` udløses, når brugeren ændrer dokumentet.
 
 Parametre:
 
-- `message` (Type `List<int>`): The data of the document.
+- `message` (type `List<int>`): dokumentets data.
 
 ### viewChange
 
-> The `viewChange` event is emitted after the camera position, zoom, or rotation changes. Events are debounced while the view is moving.
+> Hændelsen `viewChange` udløses efter ændringer af kameraposition, zoom eller rotation. Under bevægelse samles hændelser og sendes efter en kort pause.
 
 Parametre:
 
-- `message` (Type `Object`): `{ x, y, zoom, rotation }` for the current view.
+- `message` (type `Object`): `{ x, y, zoom, rotation }` for den aktuelle visning.
 
 ## Metoder
 
-Call methods with `iframe.contentWindow.postMessage(...)`. Methods that return
-data send another message back with the same `type`.
+Kald metoder med `iframe.contentWindow.postMessage(...)`. Metoder, der returnerer data, sender en ny besked tilbage med samme `type`.
 
 ### getData
 
-> The `getData` method returns the data of the document.
+> Metoden `getData` returnerer dokumentets data.
 
-No parameters.
-Returns: `List<int>`
+Ingen parametre.
+Returnerer: `List<int>`
 
 ### getViewState
 
-> The `getViewState` method returns the current camera view.
+> Metoden `getViewState` returnerer den aktuelle kameravisning.
 
-No parameters.
-Returns: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
-`x` and `y` are document coordinates of the view origin, `zoom` is a scale
-between `0.1` and `10`, and `rotation` is in radians.
+Ingen parametre.
+Returnerer: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
+`x` og `y` er visningens startkoordinater i dokumentet. `zoom` er en skala fra `0.1` til `10`, og `rotation` angives i radianer.
 
 ### setViewState
 
-> The `setViewState` method moves the current camera without changing the document.
+> Metoden `setViewState` flytter kameraet uden at ændre dokumentet.
 
 Parametre:
 
-- `viewState` (Type `Object`): `{ x, y, zoom, rotation }`. All fields are required and must be finite numbers. Zoom must be between `0.1` and `10`.
+- `viewState` (type `Object`): `{ x, y, zoom, rotation }`. Alle felter kræves og skal indeholde endelige tal. Zoom skal være mellem `0.1` og `10`.
 
 ### getThumbnail
 
-> The `getThumbnail` method returns the document's captured thumbnail without rendering the canvas.
+> Metoden `getThumbnail` returnerer dokumentets gemte miniaturebillede uden at gengive lærredet.
 
-Pass `"png"` or `{ format: "png" }` to receive a Base64 encoded PNG. Pass
-`"svg"` or `{ format: "svg" }` to receive an SVG containing the captured PNG.
-The SVG is a raster image wrapper, not a vector rendering. If the document has
-no captured thumbnail, the response is `null`. Use `render` or `renderSVG` to
-export the current canvas view instead.
+Angiv `"png"` eller `{ format: "png" }` for at få en Base64-kodet PNG. Angiv `"svg"` eller `{ format: "svg" }` for at få en SVG med det gemte PNG-billede.
+SVG-filen omslutter et rasterbillede uden at konvertere det til vektorgrafik. Hvis dokumentet ikke har et gemt miniaturebillede, er svaret `null`. Brug `render` eller `renderSVG` til at eksportere den aktuelle visning af lærredet.
 
-Returns: `String | null`
+Returnerer: `String | null`
 
 ### setData
 
-> The `setData` method replaces the document, or creates a new blank document when passed `null`.
+> Metoden `setData` erstatter dokumentet eller opretter et nyt, tomt dokument, hvis den modtager `null`.
 
 Parametre:
 
-- `data` (Type `List<int> | { data: List<int>, viewState?: Object } | null`): The document bytes, an object containing the bytes and an optional camera view, or `null` to reset it. Invalid view states return an `error` message and leave the current document in place.
+- `data` (type `List<int> | { data: List<int>, viewState?: Object } | null`): dokumentets bytes, et objekt med bytes og en valgfri kameravisning eller `null` for at nulstille dokumentet. En ugyldig visning giver en `error`-besked og bevarer det aktuelle dokument.
 
 ### reset
 
-> The `reset` method replaces the current document with a new blank document.
+> Metoden `reset` erstatter det aktuelle dokument med et nyt, tomt dokument.
 
-No parameters.
+Ingen parametre.
 
 ### render
 
-> The `render` method renders the document to a png image.
+> Metoden `render` gengiver dokumentet som et PNG-billede.
 
-All parameters are optional. With no camera or size parameters, Butterfly
-exports the current visible canvas view. To export from the document origin,
-set `x: 0`, `y: 0`, `scale: 1`, and `rotation: 0` together with the desired
-output size.
+Alle parametre er valgfrie. Uden kamera- eller størrelsesparametre eksporterer Butterfly den synlige del af lærredet. Angiv `x: 0`, `y: 0`, `scale: 1` og `rotation: 0` sammen med den ønskede størrelse for at eksportere fra dokumentets udgangspunkt.
 
-Padding expands the output dimensions: the final width is `width + left + right`
-and the final height is `height + top + bottom`.
+Indvendig margen øger størrelsen. Den endelige bredde er `width + left + right`, og højden er `height + top + bottom`.
+
+Brug endelige tal til kameraindstillinger, mål og margener i både `render` og `renderSVG`. Bredde, højde og skala skal være større end nul.
+Ugyldige valg eller mislykket gengivelse giver en `error`-hændelse. `message.method` identificerer kommandoen, og `message.message` beskriver problemet.
 
 Parametre:
 
-| Parameter          | Type      | Standard                | Varebeskrivelse                                                                             |
-| ------------------ | --------- | ----------------------- | ------------------------------------------------------------------------------------------- |
-| `x`                | `Number`  | Current view x          | Document x position of the exported view.                                   |
-| `y`                | `Number`  | Current view y          | Document y position of the exported view.                                   |
-| `width`            | `Number`  | Current viewport width  | Output width in pixels.                                                     |
-| `height`           | `Number`  | Current viewport height | Output height in pixels.                                                    |
-| `scale`            | `Number`  | Current zoom            | Camera zoom used for the export.                                            |
-| `rotation`         | `Number`  | Current rotation        | Camera rotation in radians.                                                 |
-| `padding`          | `Object`  | All sides `0`           | Extra output pixels added with `top`, `right`, `bottom`, and `left` fields. |
-| `renderBackground` | `Boolean` | `true`                  | Whether to include the document background.                                 |
+| Parameter          | Type      | Standard                           | Varebeskrivelse                                                                             |
+| ------------------ | --------- | ---------------------------------- | ------------------------------------------------------------------------------------------- |
+| `x`                | `Number`  | Visningens aktuelle x-koordinat    | Den eksporterede visnings x-position i dokumentet.                          |
+| `y`                | `Number`  | Visningens aktuelle y-koordinat    | Den eksporterede visnings y-position i dokumentet.                          |
+| `width`            | `Number`  | Den synlige flades aktuelle bredde | Bredden på resultatet i pixels.                                             |
+| `height`           | `Number`  | Den synlige flades aktuelle højde  | Højden på resultatet i pixels.                                              |
+| `scale`            | `Number`  | Aktuelt zoomniveau                 | Kameraets zoom ved eksport.                                                 |
+| `rotation`         | `Number`  | Aktuel rotation                    | Kameraets rotation i radianer.                                              |
+| `padding`          | `Object`  | `0` på alle sider                  | Ekstra pixels i resultatet fra felterne `top`, `right`, `bottom` og `left`. |
+| `renderBackground` | `Boolean` | `true`                             | Om dokumentets baggrund skal medtages.                                      |
 
-Returns: `String` (Base64 encoded image)
+Returnerer: `String` (Base64-kodet billede)
 
 ### renderSVG
 
-> The `renderSVG` method renders the document to a svg image.
+> Metoden `renderSVG` gengiver dokumentet som et SVG-billede.
 
-It accepts the same optional view parameters as `render`. Omitting them exports
-the current visible canvas view; explicitly setting an identity camera exports
-from the document origin.
+Accepterer de samme valgfrie visningsparametre som `render`. Udelader du dem, eksporteres den synlige del af lærredet. Angiv en identitetstransformation for kameraet for at eksportere fra dokumentets udgangspunkt.
 
 Parametre:
 
-| Parameter          | Type      | Standard                | Varebeskrivelse                                                                             |
-| ------------------ | --------- | ----------------------- | ------------------------------------------------------------------------------------------- |
-| `x`                | `Number`  | Current view x          | Document x position of the exported view.                                   |
-| `y`                | `Number`  | Current view y          | Document y position of the exported view.                                   |
-| `width`            | `Number`  | Current viewport width  | Output width in pixels.                                                     |
-| `height`           | `Number`  | Current viewport height | Output height in pixels.                                                    |
-| `scale`            | `Number`  | Current zoom            | Camera zoom used for the export.                                            |
-| `rotation`         | `Number`  | Current rotation        | Camera rotation in radians.                                                 |
-| `padding`          | `Object`  | All sides `0`           | Extra output pixels added with `top`, `right`, `bottom`, and `left` fields. |
-| `renderBackground` | `Boolean` | `true`                  | Whether to include the document background.                                 |
+| Parameter          | Type      | Standard                           | Varebeskrivelse                                                                             |
+| ------------------ | --------- | ---------------------------------- | ------------------------------------------------------------------------------------------- |
+| `x`                | `Number`  | Visningens aktuelle x-koordinat    | Den eksporterede visnings x-position i dokumentet.                          |
+| `y`                | `Number`  | Visningens aktuelle y-koordinat    | Den eksporterede visnings y-position i dokumentet.                          |
+| `width`            | `Number`  | Den synlige flades aktuelle bredde | Bredden på resultatet i pixels.                                             |
+| `height`           | `Number`  | Den synlige flades aktuelle højde  | Højden på resultatet i pixels.                                              |
+| `scale`            | `Number`  | Aktuelt zoomniveau                 | Kameraets zoom ved eksport.                                                 |
+| `rotation`         | `Number`  | Aktuel rotation                    | Kameraets rotation i radianer.                                              |
+| `padding`          | `Object`  | `0` på alle sider                  | Ekstra pixels i resultatet fra felterne `top`, `right`, `bottom` og `left`. |
+| `renderBackground` | `Boolean` | `true`                             | Om dokumentets baggrund skal medtages.                                      |
 
-Returns: `String` (SVG)
+Returnerer: `String` (SVG)

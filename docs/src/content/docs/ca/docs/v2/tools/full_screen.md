@@ -1,13 +1,12 @@
 ---
-title: Full screen tool
+title: Eina «Pantalla completa»
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 Eina activable]
 
-This is a special tool.
-It can't be selected and will run the action immediately when you click on it.
+Aquesta eina és especial.
+No es pot seleccionar. L’acció s’executa tan bon punt hi fas clic.
 
 :::
 
-Clicking this tool toggles full-screen mode. In full-screen mode, the sidebar and app bar are hidden
-to make more room for the canvas. A second click restores the previous state.
+Feu clic en aquesta eina per activar o desactivar la pantalla completa. En pantalla completa, la barra lateral i la de l’aplicació s’amaguen per deixar més espai al llenç. Torneu-hi a fer clic per recuperar la vista anterior.

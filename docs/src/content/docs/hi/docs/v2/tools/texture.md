@@ -2,26 +2,26 @@
 title: बनावट
 ---
 
-The texture tool allows you to add a background texture to a small area of the canvas.
-Use it when only a part of the canvas should have a background pattern. To change the background of
-the whole page, use the [background settings](../../background) instead.
+बनावट टूल से आप कैनवस के किसी छोटे हिस्से की पृष्ठभूमि में बनावट जोड़ सकते हैं।
+इसका इस्तेमाल तब करें जब सिर्फ़ कैनवस के एक हिस्से की पृष्ठभूमि में पैटर्न चाहिए। पूरे पेज की पृष्ठभूमि बदलने के लिए
+[पृष्ठभूमि की सेटिंग्स](../../background) इस्तेमाल करें।
 
-## Usage
+## उपयोग
 
-1. Select the texture tool.
-2. Choose the texture in the tool configuration.
-3. Drag on the canvas to create the textured area.
+1. बनावट टूल चुनें।
+2. टूल की सेटिंग्स में बनावट चुनें।
+3. बनावट वाला क्षेत्र बनाने के लिए कैनवस पर खींचें।
 
-The created texture behaves like a surface element. You can move, resize, arrange, or delete it like
-other elements.
+बनाई गई बनावट एक सतह एलिमेंट की तरह काम करती है। आप इसे अन्य एलिमेंट की तरह खिसका सकते हैं, आकार बदल सकते हैं, व्यवस्थित कर सकते हैं
+या हटा सकते हैं।
 
-## Configuration
+## सेटिंग्स
 
-| Property                   | Default           | विवरण                                                                             |
-| -------------------------- | ----------------- | --------------------------------------------------------------------------------- |
-| Texture preset             | Blank pattern     | Choose a built-in light or dark pattern, then customize it.       |
-| Background color and alpha | White, 255        | Color and opacity behind the pattern lines.                       |
-| Vertical lines             | Width 0, count 1  | Adjust line color, alpha, spacing, group count, and stroke width. |
-| Horizontal lines           | Height 0, count 1 | Adjust line color, alpha, spacing, group count, and stroke width. |
+| गुण                        | डिफ़ॉल्ट          | विवरण                                                                                |
+| -------------------------- | ----------------- | ------------------------------------------------------------------------------------ |
+| बनावट का प्रीसेट           | खाली पैटर्न       | ऐप का कोई हल्का या डार्क पैटर्न चुनें, फिर उसे अपनी पसंद के अनुसार बदलें।            |
+| पृष्ठभूमि का रंग और अल्फ़ा | सफ़ेद, 255        | पैटर्न की रेखाओं के पीछे का रंग और अपारदर्शिता।                                      |
+| लंबवत रेखाएँ               | चौड़ाई 0, गिनती 1 | रेखाओं का रंग, अल्फ़ा, अंतराल, समूह में रेखाओं की संख्या और स्ट्रोक की चौड़ाई बदलें। |
+| क्षैतिज रेखाएँ             | ऊँचाई 0, गिनती 1  | रेखाओं का रंग, अल्फ़ा, अंतराल, समूह में रेखाओं की संख्या और स्ट्रोक की चौड़ाई बदलें। |
 
-These are the same pattern controls used for a [page background](../../background/#pattern-layers). The Texture tool creates a separate canvas element; [paint](../../paints/) controls strokes and fills on drawing tools.
+यही पैटर्न नियंत्रण [पेज की पृष्ठभूमि](../../background/#pattern-layers) के लिए भी इस्तेमाल होते हैं। बनावट टूल कैनवस पर अलग एलिमेंट बनाता है। ड्रॉइंग टूल में स्ट्रोक और भराव [पेंट](../../paints/) से तय होते हैं।

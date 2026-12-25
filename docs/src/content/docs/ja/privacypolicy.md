@@ -3,16 +3,15 @@ title: プライバシーポリシー
 tableOfContents: false
 ---
 
-これはアプリのプライバシーポリシーです。よく読んでください。
-Click [here](https://go.linwood.dev/privacypolicy) to read the privacy policy of the website.
+これはアプリのプライバシーポリシーです。よく読んでください。ウェブサイトのプライバシーポリシーは[こちら](https://go.linwood.dev/privacypolicy)をご覧ください。
 
-CodeDoctorは、オープンソースアプリとしてバタフライアプリを構築しました。本サービスはCodeDoctorが無償で提供し、そのまま使用することを意図しています。
+CodeDoctor は Butterfly をオープンソースアプリとして開発しました。本サービスはCodeDoctorが無償で提供し、そのまま使用することを意図しています。
 
 このページは、私のコレクションに関するポリシーを訪問者に知らせるために使用されます。 個人情報の利用および開示について 当社が本サービスを利用することを決定した場合。
 
 お客様が本サービスを利用することを選択した場合、お客様は本ポリシーに関連する情報の収集および使用に同意するものとします。私が収集した個人情報は、 サービスの提供と改善のために使用されます。本プライバシーポリシーに記載されている場合を除き、お客様の情報を使用または共有することはありません。
 
-本プライバシーポリシーで使用される用語は、当社の利用規約と同じ意味を持ちます。
+本プライバシーポリシーで別途定義しない限り、ここで使用する用語は Butterfly で確認できる利用規約と同じ意味を持ちます。
 
 **情報収集と使用**
 
@@ -24,7 +23,7 @@ CodeDoctorは、オープンソースアプリとしてバタフライアプリ�
 
 - [Google Play Services](https://www.google.com/policies/privacy/)
 
-**Cookies**
+**クッキー**
 
 クッキーは、匿名の固有識別子として一般的に使用される少量のデータを持つファイルです。これらは、あなたが訪問したウェブサイトからブラウザに送信され、デバイスの 内部メモリに保存されます。
 
@@ -35,13 +34,13 @@ CodeDoctorは、オープンソースアプリとしてバタフライアプリ�
 私は以下の理由により、サードパーティの会社や個人を雇うことがあります:
 
 - 私たちのサービスを促進するために;
-- To provide the Service on our behalf;
+- 当方に代わって本サービスを提供するため
 - サービス関連サービスを実行するには; または
 - 当社のサービスがどのように使用されているかを分析するのに役立ちます。
 
 私はこれらの第三者がお客様の個人情報にアクセスできることをユーザーに通知したいと思います。理由は、私たちに代わって割り当てられたタスクを実行することです。しかし、それらは他の目的のために情報を開示または使用しない 義務付けられています。
 
-**Security**
+**セキュリティ**
 
 私はあなたの個人情報を私たちに提供することに対するあなたの信頼を尊重します, 従って私たちは、それを保護する商業的に受け入れられる手段を使用するように努めています. しかし、インターネット上の伝送のない方法を覚えておいてください。 または電子ストレージの方法は100%安全で信頼性があり、絶対的なセキュリティを保証することはできません。
 
@@ -55,9 +54,8 @@ CodeDoctorは、オープンソースアプリとしてバタフライアプリ�
 
 この方針は2021-02-07年の時点で有効です。
 
-**Contact Us**
+**お問い合わせ**
 
 プライバシーポリシーに関するご質問やご提案がございましたら、contact@linwood.devまでお気軽にお問い合わせください。
 
-This privacy policy page was created at [privacypolicytemplate.net](https://privacypolicytemplate.net) and modified/generated
-by [App Privacy Policy Generator](https://app-privacy-policy-generator.nisrulz.com/)
+このプライバシーポリシーは [privacypolicytemplate.net](https://privacypolicytemplate.net) で作成し、[App Privacy Policy Generator](https://app-privacy-policy-generator.nisrulz.com/) で修正・生成しました。

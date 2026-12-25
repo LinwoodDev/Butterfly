@@ -1,186 +1,186 @@
 ---
-title: Storage
+title: Berging
 sidebar_position: 2
 ---
 
-There are multiple ways of storing notes in Butterfly.
-Either by using your device storage, or by using the cloud storage (WebDAV).
+Daar is verskeie maniere om notas in Butterfly te stoor.
+Jy kan jou toestel se berging of wolkberging (WebDAV) gebruik.
 
-## Data directory {#data-directory}
+## Datagids {#data-directory}
 
-The data directory is the directory where documents, templates, and packs are stored.
-On desktop you can find it in `~/Documents/Linwood/Butterfly`.
-On mobile it's in `getExternalFilesDir(null)/Linwood/Butterfly`.
-You can also change it under [Settings → Data](../settings/#data-and-connections).
+Die datagids is waar dokumente, sjablone en pakke gestoor word.
+Op die werkskerm kry jy dit in `~/Documents/Linwood/Butterfly`.
+Op mobiele toestelle is dit in `getExternalFilesDir(null)/Linwood/Butterfly`.
+Jy kan dit ook onder [Instellings → Data](../settings/#data-and-connections) verander.
 
-In this directory you will find a folder `Documents`, `Templates` and `Packs`.
+In dié gids sal jy die gidse `Documents`, `Templates` en `Packs` kry.
 
-Changing **Settings → Data → Data directory** moves the existing application data
-to the new directory. To browse additional folders while keeping this directory,
-add local connections instead.
+Wanneer jy **Instellings → Data → Datagids** verander, skuif die bestaande toepassingdata
+na die nuwe gids. Om deur ander gidse te blaai en dié gids te behou,
+voeg eerder plaaslike verbindings by.
 
-## Local connections {#local}
+## Plaaslike verbindings {#local}
 
-On native platforms, open **Settings → Connections → Add connection → Local**.
-Choose a name and a base directory, then select **Create**. Add a connection for
-each storage location you want to browse. Use **Sources** in the file view to
-switch between the default storage and your connections. You can also choose a
-default connection in Settings.
+In die geïnstalleerde toepassing, maak **Instellings → Verbindings → Voeg verbinding by → Plaaslik** oop.
+Kies ’n naam en ’n basisgids en kies dan **Skep**. Voeg ’n verbinding by vir
+elke bergingsplek waardeur jy wil blaai. Gebruik **Bronne** in die lêeraansig om
+tussen die verstekberging en jou verbindings te wissel. Jy kan ook ’n
+verstekverbinding in Instellings kies.
 
-By default, a connection with base directory `/mnt/data/notes` stores notes in
-`/mnt/data/notes/Documents`, templates in `/mnt/data/notes/Templates`, and packs
-in `/mnt/data/notes/Packs`. Open **Advanced** to change these directories:
+’n Verbinding met die basisgids `/mnt/data/notes` stoor by verstek notas in
+`/mnt/data/notes/Documents`, sjablone in `/mnt/data/notes/Templates` en pakke
+in `/mnt/data/notes/Packs`. Maak **Gevorderd** oop om dié gidse te verander:
 
-| Dokumente-gids                                        | Where notes are stored                 |
-| ----------------------------------------------------- | -------------------------------------- |
-| Empty                                                 | Documents disabled for this connection |
-| `Documents` (default)              | `/mnt/data/notes/Documents`            |
-| `myfolder`                                            | `/mnt/data/notes/myfolder`             |
-| `.`                                                   | `/mnt/data/notes` directly             |
-| `/mnt/other/notes` (absolute path) | `/mnt/other/notes`                     |
+| Dokumentgids                                         | Waar notas gestoor word                       |
+| ---------------------------------------------------- | --------------------------------------------- |
+| Leeg                                                 | Dokumente vir hierdie verbinding gedeaktiveer |
+| `Documents` (Verstek)             | `/mnt/data/notes/Documents`                   |
+| `myfolder`                                           | `/mnt/data/notes/myfolder`                    |
+| `.`                                                  | Regstreeks in `/mnt/data/notes`               |
+| `/mnt/other/notes` (absolute pad) | `/mnt/other/notes`                            |
 
-The same rules apply to the Templates and Packs directory fields. An empty field
-disables that directory type for this connection, without creating a replacement
-folder. Use `.` to store files directly in the base folder.
-If you leave the base directory empty, every enabled directory must be an absolute path.
-Choosing a directory adds access to that folder; it does not import or move its
-existing files. Existing connections keep their configured directory layout.
+Dieselfde reëls geld vir die velde vir die sjabloon- en pakgidse. ’n Leë veld
+deaktiveer die betrokke soort gids vir hierdie verbinding sonder om ’n vervangende
+gids te skep. Gebruik `.` om lêers direk in die basisgids te stoor.
+As jy die basisgids leeg laat, moet elke geaktiveerde gids ’n absolute pad hê.
+Wanneer jy ’n gids kies, kry jy toegang daartoe. Die bestaande lêers daarin word
+nie ingevoer of geskuif nie. Bestaande verbindings behou hul opgestelde gidsstruktuur.
 
-Paths **inside the file view** are relative to the selected source's Documents
-directory. For example, `/myfolder/note.bfly` inside a connection whose Documents
-directory is `/mnt/data/notes` means `/mnt/data/notes/myfolder/note.bfly` on disk.
-Do not enter the full device path in the file view or a template's note directory.
-Enter device paths in the connection's directory settings instead.
+Paaie **binne die lêeraansig** is relatief tot die gekose bron se
+dokumentgids. Byvoorbeeld, `/myfolder/note.bfly` binne ’n verbinding waarvan die dokumentgids
+`/mnt/data/notes` is, beteken `/mnt/data/notes/myfolder/note.bfly` op die skyf.
+Moenie die volledige toestelpad in die lêeraansig of in ’n sjabloon se notagids invoer nie.
+Voer toestelpaaie eerder in die verbinding se gidsinstellings in.
 
-### Opening and removing connections
+### Maak verbindings oop en verwyder hulle
 
-A note opened from a connection displays `@connection_name` after its path to
-identify the source. A `.bfly` or `.tbfly` note opened from your device's file
-manager uses its device path and saves back to that file. It does not need a
-connection name. Importing other formats creates a new Butterfly note when saved.
+’n Nota wat via ’n verbinding oopgemaak is, wys `@connection_name` ná sy pad om
+die bron aan te dui. ’n `.bfly`- of `.tbfly`-nota wat jy via jou toestel se lêerbestuurder
+oopmaak, gebruik sy toestelpad en stoor weer na dieselfde lêer. Dit het nie ’n
+verbindingsnaam nodig nie. Wanneer jy ander formate invoer, word ’n nuwe Butterfly-nota geskep sodra jy stoor.
 
-Removing a connection only removes its configuration from Butterfly. It does not
-delete or move notes, templates, or packs in the connected directories. Add the
-connection again to browse them. An open document whose connection was removed
-cannot save to that connection; reconnect it or export the note to another folder.
+Wanneer jy ’n verbinding verwyder, verwyder jy net sy opstelling uit Butterfly. Geen notas, sjablone of pakke in die gekoppelde gidse
+word geskrap of geskuif nie. Voeg die
+verbinding weer by om daardeur te blaai. ’n Oop dokument waarvan die verbinding verwyder is,
+kan nie meer daar gestoor word nie. Koppel weer of voer die nota na ’n ander gids uit.
 
 ## Web {#web}
 
-The application data is stored in your browser. It is stored in a local storage.
-Open the developer tools in your browser and you will see the data.
+Die toepassing se data word in jou blaaier gestoor. Dit word plaaslik gestoor.
+Maak jou blaaier se ontwikkelaarnutsgoed oop om die data te sien.
 
-## Native platforms
+## Inheemse platforms
 
-By default, the application saves the data in your documents folder in a subfolder called "Linwood/Butterfly". This folder is created when you save data for the first time. This folder can be changed in the settings.
+Die toepassing stoor die data by verstek in die subgids "Linwood/Butterfly" in jou dokumentgids. Dié gids word geskep wanneer jy die eerste keer data stoor. Jy kan dié gids in die instellings verander.
 
-## Remote storage {#remote}
+## Afstandberging {#remote}
 
 :::note
 
-This feature is not available on the web.
+Hierdie funksie is nie op die web beskikbaar nie.
 
 :::
 
-The application data can be stored on a remote server. This is useful if you want to share the data with other people or if you have multiple computers. Currently only the `WebDAV` protocol is supported.
+Jy kan die toepassing se data op ’n afgeleë bediener stoor. Dit is nuttig as jy data met ander wil deel of meer as een rekenaar het. Tans word slegs die `WebDAV`-protokol ondersteun.
 
-To add a remote server, open [Settings → Connections](../settings/#data-and-connections) and add a connection.
-Add the URL of the remote server and the username and password. After that you can specify the folder where the data is stored.
+Om ’n afgeleë bediener by te voeg, maak [Instellings → Verbindings](../settings/#data-and-connections) oop en voeg ’n verbinding by.
+Voer die afgeleë bediener se URL en die gebruikersnaam en wagwoord in. Daarna kan jy die gids kies waarin die data gestoor word.
 
-To get the WebDAV URL, please visit the documentation:
+Raadpleeg die dokumentasie om die WebDAV-URL te kry:
 
-[Nextcloud](https://docs.nextcloud.com/server/latest/user_manual/en/files/access_webdav.html) (it should look like this: `https://nextcloud.example.com/remote.php/dav/files/username/`, replace `username` and `nextcloud.example.com` with the correct values)
+[Nextcloud](https://docs.nextcloud.com/server/latest/user_manual/en/files/access_webdav.html) (dit behoort só te lyk: `https://nextcloud.example.com/remote.php/dav/files/username/`. Vervang `username` en `nextcloud.example.com` met die regte waardes)
 
-### Instructions for NextCloud
+### Instruksies vir Nextcloud
 
-#### How to get the URL
+#### Hoe om die URL te kry
 
-1. Go to `Files`
-   ![](@assets/img/webDAV/URLstep1.png)
-2. Press the button on the bottom of the sidebar `Files settings`
-   ![](@assets/img/webDAV/URLstep2.png)
-3. Scroll down to the `WebDAV` section, then copy the full URL shown inside
-   ![](@assets/img/webDAV/URLstep3and4.png)
-4. Switch to Butterfly, and paste the URL in the URL input box in Butterfly
-   ![](@assets/img/webDAV/URLstep5.png)
+1. Gaan na `Files`
+  ![](@assets/img/webDAV/URLstep1.png)
+2. Druk die `Files settings`-knoppie onderaan die sybalk
+  ![](@assets/img/webDAV/URLstep2.png)
+3. Rollees af na die `WebDAV`-afdeling en kopieer die volledige URL wat daar verskyn
+  ![](@assets/img/webDAV/URLstep3and4.png)
+4. Gaan na Butterfly en plak die URL in die URL-veld
+  ![](@assets/img/webDAV/URLstep5.png)
 
-#### How to get the password and username
+#### Hoe om die wagwoord en gebruikersnaam te kry
 
-1. Go to your Nextcloud account info by pressing the profile picture on the corner
-2. Then, press `Settings`
-   ![](@assets/img/webDAV/Name1.png)
-3. In the Security tab, scroll down to `Devices & sessions`
-4. Enter any name for the app name input box
-   - "Butterfly Connection" is a good name to use, as it is identifiable and clear.
-5. Press the button called `Create new app password`
-   ![](@assets/img/webDAV/Name2.png)
-6. After authenticating, copy the app password username shown on the page, and paste it in the username input box in Butterfly
-   ![](@assets/img/webDAV/Name3.png)
-7. Finally, copy the password and paste it in the password input box in Butterfly
-   ![](@assets/img/webDAV/Name4.png)
+1. Druk die profielfoto in die hoek om jou Nextcloud-rekeningbesonderhede oop te maak
+2. Druk dan `Settings`
+  ![](@assets/img/webDAV/Name1.png)
+3. Rollees op die Sekuriteit-oortjie af na `Devices & sessions`
+4. Voer enige naam in die veld vir die toepassing se naam in
+   - "Butterfly Connection" is ’n goeie naam omdat dit duidelik en maklik herkenbaar is.
+5. Druk die knoppie met die naam `Create new app password`
+  ![](@assets/img/webDAV/Name2.png)
+6. Kopieer ná stawing die gebruikersnaam wat by die toepassingwagwoord op die blad verskyn en plak dit in die gebruikersnaamveld in Butterfly
+  ![](@assets/img/webDAV/Name3.png)
+7. Kopieer laastens die wagwoord en plak dit in die wagwoordveld in Butterfly
+  ![](@assets/img/webDAV/Name4.png)
 
-#### Finalizing the connection setup
+#### Voltooi die verbindingsopstelling
 
-After doing the above, press the `Connect` button.
+Nadat jy dit gedoen het, druk die `Connect`-knoppie.
 
-If you have done everything correctly, there will be some new stuff down the popup.
-![2 new input boxes appear down the list in the popup](@assets/img/webDAV/Directory1.jpg)
+As jy alles reg gedoen het, sal daar nuwe opsies onderaan die opwipvenster verskyn.
+![Twee nuwe invoervelde verskyn onderaan die lys in die opwipvenster](@assets/img/webDAV/Directory1.jpg)
 
-Type the name of this connection in the `Name` inputbox, you can name it anything.
+Tik die naam van die verbinding in die `Name`-veld. Jy kan enige naam kies.
 
-Then, for the `Directory` inputbox, you need to type where should Butterfly store stuff inside this cloud storage.
+Dui dan in die `Directory`-veld aan waar in dié wolkberging Butterfly jou data moet stoor.
 
-For example:
-if you type `ButterflyDocs` for `Directory`, Butterfly will store all your files inside the `ButterflyDocs` folder in your cloud storage.
+Byvoorbeeld:
+As jy `ButterflyDocs` by `Directory` invul, stoor Butterfly al jou lêers in die `ButterflyDocs`-gids in jou wolkberging.
 
 :::note
 
-- Avoid symbols in folder names (to be safe)
-- Butterfly will create the folder if it doesnt exist
-  :::
+- Vermy liewer simbole in gidsname
+- Butterfly skep die gids as dit nog nie bestaan nie
+:::
 
-Lastly, after typing the name of the folder you want Butterfly to store your notes in, press `Create`.
+Nadat jy die naam van die gids ingetik het waarin Butterfly jou notas moet stoor, druk `Create`.
 
-That's it. Syncing to the cloud should work now. 🎉
+Dis al. Wolksinchronisasie behoort nou te werk. 🎉
 
-### Offline sync {#offline}
+### Vanlyn sinkronisering {#offline}
 
-This feature allows you to edit your files on remote servers while you are offline.
-Open the popup menu on a file or folder and click on `Sync`. This will download the file or folder and save it locally. To sync the whole root directory, click on the checkmark in the create dialog or click on the remote in the setting and click on the checkmark in the manage section.
+Met dié funksie kan jy die lêers op afgeleë bedieners redigeer terwyl jy vanlyn is.
+Maak die opwipkieslys van ’n lêer of gids oop en klik op `Sync`. Dit laai die lêer of gids af en stoor dit plaaslik. Om die hele wortelgids te sinkroniseer, klik op die regmerkie wanneer jy die verbinding skep. Jy kan ook in die instellings op die afgeleë verbinding klik en dan op die regmerkie in die bestuursafdeling klik.
 
-There are a few limitations:
+Daar is ’n paar beperkings:
 
-- You cannot delete a file or folder while you are offline.
-- You cannot add, edit or delete templates while you are offline.
+- Jy kan nie ’n lêer of gids skrap terwyl jy vanlyn is nie.
+- Jy kan nie vanlyn sjablone byvoeg, redigeer of skrap nie.
 
-## Other storage methods
+## Ander bergingsmetodes
 
-If you are on a native device you can also sync the application directory with your favorite platform.
-Google Drive has [an official app](https://www.google.com/drive/download/) on Windows and there are unofficial ones on the Play Store.
-On Linux you can also use the native remote storage system and change your data directory to this or add a new external storage if you click on the add connection button.
+As jy die toepassing op jou toestel geïnstalleer het, kan jy ook die toepassing se gids met jou gunstelingplatform sinkroniseer.
+Google Drive het [’n amptelike toepassing](https://www.google.com/drive/download/) vir Windows en daar is nie-amptelike toepassings in die Play Store.
+Op Linux kan jy ook die stelsel se eie afgeleë berging gebruik en jou datagids daarna laat wys, of op Voeg verbinding by klik en nuwe eksterne berging byvoeg.
 
-## Supported file types {#supported-file-types}
+## Ondersteunde lêertipes {#supported-file-types}
 
-Butterfly supports importing SVG, Butterfly Note (.bfly), Butterfly Raw Note (.tbfly).
+Butterfly kan SVG, Butterfly-notas (.bfly) en rou Butterfly-notas (.tbfly) invoer.
 
-For the steps to bring files into a document or create output files, see [Importing](../importing/) and [Exporting](../exporting/).
+Sien [Invoer](../importing/) en [Uitvoer](../exporting/) vir die stappe om lêers in ’n dokument in te bring of uitvoerlêers te skep.
 
-### Butterfly Note (.bfly)
+### Butterfly-nota (.bfly)
 
-This file type is the recommended format for saving notes.
+Dit is die aanbevole lêerformaat vir die stoor van notas.
 
-It is a zip archive containing the information (mostly in JSON files) about the note.
-These included JSON files aren't optimized to be readable by a human in its raw form.
+Dit is ’n ZIP-argief met inligting oor die nota, meestal in JSON-lêers.
+Hierdie JSON-lêers is in hul rou vorm nie vir maklike lees deur mense geformateer nie.
 
-### Butterfly Raw Note (.tbfly)
+### Onverpakte Butterfly-nota (.tbfly)
 
-This file is recommended for use with version control software like git.
+Hierdie lêer word aanbeveel vir weergawebeheersagteware soos Git.
 
-This file is **not** a zip archive; instead it is a _JSON_ file.
-It contains all the information about the note in a single JSON file that is optimized for being readable and nicely formatted. It is slower to load than the normal Butterfly Note.
+Die lêer is **nie** ’n ZIP-argief nie, maar ’n _JSON_-lêer.
+Dit bevat al die inligting oor die nota in ’n enkele, netjies geformateerde JSON-lêer wat maklik lees. Dit laai stadiger as ’n gewone Butterfly-nota.
 
 ### SVG
 
-This file type doesn't save information about the note!
-When this file is imported into Butterfly, it is treated as a single image.
+Hierdie lêertipe stoor geen inligting oor die nota nie!
+Wanneer jy dié lêer in Butterfly invoer, word dit as ’n enkele prent hanteer.
 
-Use this _ONLY_ when the note shouldn't be modified by Butterfly.
+Gebruik dit _SLEGS_ wanneer Butterfly die nota nie moet wysig nie.

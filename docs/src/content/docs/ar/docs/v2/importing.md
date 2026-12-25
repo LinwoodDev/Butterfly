@@ -1,26 +1,26 @@
 ---
-title: Importing
+title: الاستيراد
 ---
 
-Butterfly can bring documents and media into an open note. Open **Add** in the document toolbar and choose an item in the **Import** section. The available entries depend on your device; the file picker can offer more formats than the quick entries shown in the catalog.
+يتيح Butterfly إدراج المستندات والوسائط في ملاحظة مفتوحة. افتح **إضافة** في شريط أدوات المستند واختر عنصرًا من قسم **استيراد**. تعتمد الخيارات المتاحة على جهازك، وقد يوفّر منتقي الملفات صيغًا أكثر من الخيارات السريعة المعروضة في الفهرس.
 
-## Choose a source
+## اختيار مصدر
 
-- **File** opens the file picker for supported documents and media. You can select multiple images and import them together.
-- **OneNote** selects a `.one` section or `.onepkg` notebook package. See the [OneNote guide](../onenote/) for export steps and conversion limits.
-- **Camera** captures an image on devices that provide a camera.
+- يفتح خيار **ملف** منتقي الملفات للمستندات والوسائط المدعومة. يمكنك تحديد عدة صور واستيرادها معًا.
+- يتيح **OneNote** تحديد قسم بصيغة `.one` أو حزمة دفتر ملاحظات بصيغة `.onepkg`. راجع [دليل OneNote](../onenote/) لمعرفة خطوات التصدير وقيود التحويل.
+- يتيح خيار **الكاميرا** التقاط صورة على الأجهزة المزوّدة بكاميرا.
 
-The import workflow also supports Butterfly notes (`.bfly` and `.tbfly`), Xournal++ (`.xopp`), Markdown, images, SVG, and PDF. The [storage guide](../storage/#supported-file-types) explains the two Butterfly note formats.
+يدعم الاستيراد أيضًا ملاحظات Butterfly ‏(`.bfly` و`.tbfly`) وملفات Xournal++ ‏(`.xopp`) وMarkdown والصور وSVG وPDF. يشرح [دليل التخزين](../storage/#supported-file-types) صيغتَي ملاحظات Butterfly.
 
-## Place content on the canvas
+## وضع المحتوى على اللوحة
 
-1. Open the note where you want the content.
-2. Choose **Add → Import**, then select a source and file.
-3. Follow the import dialog. Some formats have additional options before you confirm.
-4. Place or adjust the imported content on the canvas as needed.
+1. افتح الملاحظة التي تريد إدراج المحتوى فيها.
+2. اختر **إضافة ← استيراد**، ثم حدّد مصدرًا وملفًا.
+3. اتّبع التعليمات في مربع حوار الاستيراد. تتوفّر لبعض الصيغ خيارات إضافية قبل التأكيد.
+4. ضع المحتوى المستورد على اللوحة أو عدّله حسب الحاجة.
 
-For repeated imports of the same type, use the pin button beside an import entry in **Add**. The resulting toolbar tool starts that import when used on the canvas, at the position you choose. You can change its import type from the tool properties.
+لتكرار استيراد النوع نفسه، استخدم زر التثبيت بجانب أحد خيارات الاستيراد في **إضافة**. تبدأ الأداة المضافة إلى شريط الأدوات هذا الاستيراد عند استخدامها على اللوحة في الموضع الذي تختاره. يمكنك تغيير نوع الاستيراد من خصائص الأداة.
 
-When selecting multiple images through **File** or an image import tool, Butterfly arranges them vertically in selection order. Place the group on the canvas in one step; each image remains separately editable afterward.
+عند تحديد عدة صور عبر **ملف** أو أداة استيراد صور، يرتّبها Butterfly عموديًا حسب ترتيب التحديد. ضع المجموعة على اللوحة بخطوة واحدة. تبقى كل صورة قابلة للتحرير على حدة بعد ذلك.
 
-An imported SVG is placed as an image rather than being converted into separate editable Butterfly shapes. If you need to keep editing the original Butterfly note, import or open a `.bfly` or `.tbfly` file instead. To produce files for another app, see [Exporting](../exporting/).
+يُدرج ملف SVG المستورد كصورة ولا يتحوّل إلى أشكال Butterfly منفصلة قابلة للتحرير. إذا أردت مواصلة تحرير ملاحظة Butterfly الأصلية، فاستورد أو افتح ملف `.bfly` أو `.tbfly` بدلًا من ذلك. لإنشاء ملفات لتطبيق آخر، راجع [التصدير](../exporting/).

@@ -1,30 +1,30 @@
 ---
-title: Barcode tool
+title: Strekkode
 ---
 
-The barcode tool allows you to add machine-readable codes to the canvas.
-You can use it to create QR codes, Data Matrix codes, and Code 128 barcodes.
+Med strekkodeverktøyet kan du legge til maskinlesbare koder på lerretet.
+Du kan bruke det til å lage QR-koder, Data Matrix-koder og Code 128-strekkoder.
 
-## Usage
+## Bruk
 
-1. Select the barcode tool.
-2. Choose the barcode type in the tool configuration.
-3. Enter or paste the content that should be encoded.
-4. Click or drag on the canvas to place the barcode.
+1. Velg strekkodeverktøyet.
+2. Velg strekkodetype i verktøyinnstillingene.
+3. Skriv inn eller lim inn innholdet som skal kodes.
+4. Klikk eller dra på lerretet for å plassere strekkoden.
 
-The generated barcode is added as an element on the canvas. Use the [Select tool](../select/) to move or resize it, and the [context menu](../../context_menu/) to arrange or delete it.
+Den genererte strekkoden legges til som et element på lerretet. Bruk [utvalgsverktøyet](../select/) for å flytte eller skalere den og [hurtigmenyen](../../context_menu/) for å endre rekkefølgen eller slette den.
 
-## Barcode types
+## Strekkodetyper
 
-| Type: | Beskrivelse                                                                                            |
-| --------------------: | :----------------------------------------------------------------------------------------------------- |
-|               QR Code | A square 2D code that is commonly used for links, short text, and contact information. |
-|          Data matrise | A compact 2D code that is useful when the barcode should stay small.                   |
-|              Kode 128 | A 1D barcode for alphanumeric data.                                                    |
+|        Type | Beskrivelse                                                                                            |
+| ----------: | :----------------------------------------------------------------------------------------------------- |
+|     QR-kode | En kvadratisk 2D-kode som ofte brukes til lenker, korte tekster og kontaktinformasjon. |
+| Data Matrix | En kompakt 2D-kode som passer når strekkoden skal ta liten plass.                      |
+|    Code 128 | En endimensjonal strekkode for alfanumeriske data.                                     |
 
 ## Konfigurasjon
 
-|       Egenskap | Standard | Beskrivelse                                               |
-| -------------: | :------: | :-------------------------------------------------------- |
-| Strekkode type |  QR Code | The type of barcode that will be created. |
-|          Farge |   Svart  | The color of the generated barcode.       |
+|      Egenskap | Standard | Beskrivelse                                         |
+| ------------: | :------: | :-------------------------------------------------- |
+| Strekkodetype |  QR-kode | Typen strekkode som skal opprettes. |
+|         Farge |   Svart  | Fargen på den genererte strekkoden. |

@@ -2,22 +2,22 @@
 title: Добавить
 ---
 
-The **Add** button in the document toolbar opens a searchable catalog of tools and imports. Search by name, use the category sections, or filter by pack to find an item. You can mark tools as favorites so they appear together at the top of the catalog.
+Кнопка **Добавить** на панели инструментов документа открывает каталог инструментов и вариантов импорта с возможностью поиска. Чтобы найти нужный пункт, введите его название, просмотрите категории или отфильтруйте список по пакету. Добавьте инструменты в избранное, чтобы они отображались вместе в начале каталога.
 
-## Add a tool
+## Добавить инструмент
 
-Choose a tool to place it on the toolbar. Most tools become active immediately. Select the active tool again to open its properties. Drag tools on the toolbar to reorder them. See the [tool overview](../tools/) for how tools work and the individual tool guides for their settings.
+Выберите инструмент, чтобы добавить его на панель. Большинство инструментов активируется сразу. Повторно выберите активный инструмент, чтобы открыть его свойства. Перетаскивайте инструменты на панели, чтобы изменить их порядок. Принципы работы описаны в [обзоре инструментов](../tools/), а настройки — в руководствах по отдельным инструментам.
 
-The catalog groups tools by what they do:
+Инструменты в каталоге сгруппированы по назначению:
 
-- **Normal tools** draw or edit content on the canvas.
-- **Surface tools** create shapes, textures, [tables](../tools/table/), and other rectangular content.
-- **View tools** change how you interact with the canvas.
-- **Import tools** bring content into the document. See [Importing](../importing/).
-- **Action tools** run when selected, such as Undo or Redo. Use the play button on a catalog item to run it once without adding it to the toolbar.
+- **Обычные инструменты** позволяют рисовать и редактировать содержимое холста.
+- **Инструменты поверхностей** создают фигуры, текстуры, [таблицы](../tools/table/) и другие прямоугольные элементы.
+- **Инструменты просмотра** меняют способ взаимодействия с холстом.
+- **Инструменты импорта** добавляют содержимое в документ. См. раздел [Импорт](../importing/).
+- **Инструменты действий** срабатывают при выборе. Примеры — отмена и повтор действия. Нажмите кнопку запуска у пункта каталога, чтобы выполнить действие один раз без добавления на панель инструментов.
 
-Tools can also come from [packs](../pack/), so the available presets can differ between documents and installations.
+Инструменты также могут входить в [пакеты](../pack/), поэтому доступные наборы настроек различаются в разных документах и установках приложения.
 
-## Import content
+## Импорт содержимого
 
-The Import section offers file, OneNote, and camera entries when available on your device. Select an entry to import once, or use its pin button to add a reusable import tool to the toolbar. Available file formats and what happens after import are covered in [Importing](../importing/).
+В разделе «Импорт» можно выбрать файл, OneNote или камеру, если эти варианты доступны на вашем устройстве. Выберите пункт для однократного импорта или нажмите кнопку закрепления, чтобы добавить на панель инструмент для повторного импорта. Поддерживаемые форматы и действия после импорта описаны в разделе [Импорт](../importing/).

@@ -1,5 +1,5 @@
 ---
-title: Introduction
+title: บทนำ
 ---
 
 import {
@@ -22,167 +22,167 @@ import {
 import { Tabs, TabItem } from "@astrojs/starlight/components";
 import logo from "/public/img/logo.svg";
 
-![Banner](/img/banner.png)
+![แบนเนอร์](/img/banner.png)
 
 ---
 
-> Welcome to Butterfly, the open-source note app.
+> ยินดีต้อนรับสู่ Butterfly แอปจดบันทึกโอเพนซอร์ส
 
-Butterfly is a note-taking app that aims for a unified experience across all platforms. It provides a simple UI with powerful customization.
+Butterfly เป็นแอปจดบันทึกที่มุ่งให้คุณใช้งานได้เหมือนกันบนทุกแพลตฟอร์ม ส่วนติดต่อผู้ใช้เรียบง่ายและปรับแต่งได้หลากหลาย
 
-## Getting started
+## เริ่มต้นใช้งาน
 
-> You can use the sidebar to navigate quickly through this wiki.
+> ใช้แถบด้านข้างเพื่อไปยังส่วนต่าง ๆ ของวิกินี้ได้อย่างรวดเร็ว
 
-To start working on the app, you have two options:
+คุณเริ่มใช้แอปได้สองวิธี
 
-1. [Download](/downloads) the app version that is appropriate for your platform. Butterfly can run on most mobile, desktop, and web platforms.
-2. Use the [web version](https://web.butterfly.linwood.dev) if you cannot find your platform or if you don't want to install the app. See [here](../storage#web) for information about file storage on the web version.
+1. [ดาวน์โหลด](/downloads)แอปรุ่นที่เหมาะกับแพลตฟอร์มของคุณ Butterfly ใช้ได้บนแพลตฟอร์มมือถือ เดสก์ท็อป และเว็บส่วนใหญ่
+2. ใช้[รุ่นเว็บ](https://web.butterfly.linwood.dev)หากไม่พบแพลตฟอร์มของคุณหรือไม่ต้องการติดตั้งแอป ดูข้อมูลเกี่ยวกับการจัดเก็บไฟล์ในรุ่นเว็บได้[ที่นี่](../storage#web)
 
-> Once you open the app, continue reading.
+> เมื่อเปิดแอปแล้ว ให้อ่านต่อ
 
-## The Home View
+## หน้าหลัก
 
-<Tabs syncKey="platform">
+<Tabs syncKey="แพลตฟอร์ม">
   <TabItem label="เดสก์ท็อป">
 
-    ![Welcome screen](@assets/img/main.png)
-    The top of the screen holds the update banner, a link to this documentation, and the <Gear className="inline-icon" /> Settings button. Finally, to the right of the <Gear className="inline-icon" /> Settings button, you have a drop-down menu for controlling when the update banner will appear (always/never/on updates).
+    ![หน้าจอต้อนรับ](@assets/img/main.png)
+    ด้านบนของหน้าจอมีแบนเนอร์อัปเดต ลิงก์ไปยังเอกสารนี้ และปุ่ม <Gear className="inline-icon" /> การตั้งค่า สุดท้าย ทางขวาของปุ่ม <Gear className="inline-icon" /> การตั้งค่า มีเมนูแบบเลื่อนลงให้กำหนดว่าจะแสดงแบนเนอร์อัปเดตเมื่อใด (เสมอ/ไม่แสดง/เมื่อมีอัปเดต)
 
-    The Files section is the main area to the left. Here, you can do the following operations:
-    * Select the display type (<GridFour className="inline-icon" /> Grid or <List className="inline-icon" /> List)
-    * Select the [source storage](../storage) of the files
-    * Sort the display order of the files
-    * Add a folder, file, template, or import files by clicking the <Plus className="inline-icon" /> plus sign
-    * Switch to a different directory by typing in the <Folder className="inline-icon" /> Location field
-    * Search for files
+    ส่วนไฟล์เป็นพื้นที่หลักทางซ้าย ที่นี่คุณทำสิ่งต่อไปนี้ได้
+    * เลือกรูปแบบการแสดงผล (<GridFour className="inline-icon" /> ตาราง หรือ <List className="inline-icon" /> รายการ)
+    * เลือก[แหล่งจัดเก็บ](../storage)ไฟล์
+    * จัดเรียงไฟล์
+    * เพิ่มโฟลเดอร์ ไฟล์ แม่แบบ หรือนำเข้าไฟล์โดยคลิกเครื่องหมายบวก <Plus className="inline-icon" />
+    * เปลี่ยนไดเรกทอรีโดยพิมพ์ในช่อง <Folder className="inline-icon" /> ตำแหน่ง
+    * ค้นหาไฟล์
 
-    Finally, to the right, you have Quickstart. It shows your favorite templates, or the built-in Light and Dark templates when you have not chosen favorites. Use its wrench button to browse and manage templates.
+    สุดท้าย ทางขวามีส่วนเริ่มต้นอย่างรวดเร็ว ส่วนนี้แสดงแม่แบบโปรด หรือแม่แบบสีอ่อนและสีเข้มที่มาพร้อมแอปหากยังไม่ได้เลือกรายการโปรด ใช้ปุ่มประแจเพื่อดูและจัดการแม่แบบ
 
   </TabItem>
-  <TabItem label="มือถือ">
+  <TabItem label="อุปกรณ์เคลื่อนที่">
 
-    When opening Butterfly on a mobile device, you will be presented with a screen like this:
-    ![Welcome screen first part](welcome_screen_mobile_1.png)
-    At the top of the screen you will see the release name and a link to the release notes and documentation.
+    เมื่อเปิด Butterfly บนอุปกรณ์มือถือ คุณจะเห็นหน้าจอลักษณะนี้
+    ![หน้าจอต้อนรับส่วนแรก](welcome_screen_mobile_1.png)
+    ด้านบนของหน้าจอแสดงชื่อรุ่นและลิงก์ไปยังบันทึกประจำรุ่นและเอกสาร
 
-    Below those, you can find Quickstart with your favorite templates, or the built-in Light and Dark templates when you have not chosen favorites. Below the templates, you will see your recent files.
+    ด้านล่างมีส่วนเริ่มต้นอย่างรวดเร็วพร้อมแม่แบบโปรด หรือแม่แบบสีอ่อนและสีเข้มที่มาพร้อมแอปหากยังไม่ได้เลือกรายการโปรด ใต้แม่แบบจะเห็นไฟล์ล่าสุดของคุณ
 
-    Clicking on the files tab at the bottom will bring you to the file list:
+    คลิกแท็บไฟล์ด้านล่างเพื่อไปยังรายการไฟล์
     \
-    ![Welcome screen second part](welcome_screen_mobile_2.png)
-    Here, you can do the following operations:
-    * Select the display type (<GridFour className="inline-icon" /> Grid or <List className="inline-icon" /> List)
-    * Reload the file list
-    * Select the [source storage](../storage) of the files
-    * Sort the display order of the files
-    * Add a folder, file, template, or import files by clicking the <Plus className="inline-icon" /> plus sign
-    * Switch to a different directory by typing in the <Folder className="inline-icon" /> Location field
-    * Search for files
+    ![หน้าจอต้อนรับส่วนที่สอง](welcome_screen_mobile_2.png)
+    ที่นี่คุณทำสิ่งต่อไปนี้ได้
+    * เลือกรูปแบบการแสดงผล (<GridFour className="inline-icon" /> ตาราง หรือ <List className="inline-icon" /> รายการ)
+    * โหลดรายการไฟล์ใหม่
+    * เลือก[แหล่งจัดเก็บ](../storage)ไฟล์
+    * จัดเรียงไฟล์
+    * เพิ่มโฟลเดอร์ ไฟล์ แม่แบบ หรือนำเข้าไฟล์โดยคลิกเครื่องหมายบวก <Plus className="inline-icon" />
+    * เปลี่ยนไดเรกทอรีโดยพิมพ์ในช่อง <Folder className="inline-icon" /> ตำแหน่ง
+    * ค้นหาไฟล์
 
   </TabItem>
 </Tabs>
 
-Once you open a document by selecting a template or an existing file, you will get to the **Document View**.
+เมื่อเปิดเอกสารโดยเลือกแม่แบบหรือไฟล์ที่มีอยู่แล้ว คุณจะเข้าสู่ **มุมมองเอกสาร**
 
-## The Document View
+## มุมมองเอกสาร
 
-![Document View](@assets/img/main.png)
+![มุมมองเอกสาร](@assets/img/main.png)
 
-You can return from the document view to the document list with the back action of your device. As with the home view, the document display changes based on your device.
+ใช้คำสั่งย้อนกลับของอุปกรณ์เพื่อกลับจากมุมมองเอกสารไปยังรายการเอกสารได้ เช่นเดียวกับหน้าหลัก การแสดงเอกสารจะเปลี่ยนไปตามอุปกรณ์
 
-<Tabs syncKey="platform">
+<Tabs syncKey="แพลตฟอร์ม">
   <TabItem label="เดสก์ท็อป">
 
-    In the top-left of the screen, you have the file bar:\
-    ![file_bar](document_view_file_bar.png)
+    มุมซ้ายบนของหน้าจอมีแถบไฟล์ดังนี้\
+    ![แถบไฟล์](document_view_file_bar.png)
 
-    This holds, from left to right:
+    แถบนี้มีรายการต่อไปนี้เรียงจากซ้ายไปขวา
 
-    * The <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly button, which opens the menu.
-    * The Name field, which displays the name of the note. You can rename the note by typing a new name into the field and saving the note.
-    * The <FloppyDisk className="inline-icon" /> Save button. You can enable auto-saving and optionally disable this button by going to Settings → Behaviors → Autosave.
-    * The <MagnifyingGlass className="inline-icon" /> Search button, which allows you to search for elements within the note.
+    * ปุ่ม <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly สำหรับเปิดเมนู
+    * ช่องชื่อที่แสดงชื่อบันทึก เปลี่ยนชื่อบันทึกโดยพิมพ์ชื่อใหม่ในช่องแล้วบันทึกไฟล์
+    * ปุ่ม <FloppyDisk className="inline-icon" /> บันทึก คุณเปิดการบันทึกอัตโนมัติและเลือกปิดปุ่มนี้ได้ที่ การตั้งค่า → พฤติกรรม → บันทึกอัตโนมัติ
+    * ปุ่ม <MagnifyingGlass className="inline-icon" /> ค้นหา สำหรับค้นหาองค์ประกอบภายในบันทึก
 
   </TabItem>
-  <TabItem label="มือถือ">
+  <TabItem label="อุปกรณ์เคลื่อนที่">
 
-    At the top of the screen, you have the file bar:\
-    ![file_bar](document_view_file_bar.png)
+    ด้านบนของหน้าจอมีแถบไฟล์ดังนี้\
+    ![แถบไฟล์](document_view_file_bar.png)
 
-    This holds, from left to right:
+    แถบนี้มีรายการต่อไปนี้เรียงจากซ้ายไปขวา
 
-    * The <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly button, which opens the menu.
-    * The Name field, which displays the name of the note. You can rename the note by typing a new name into the field and saving the note.
-    * The <FloppyDisk className="inline-icon" /> Save button. You can enable auto-saving and optionally disable this button by going to Settings → Behaviors → Autosave.
-    * The <MagnifyingGlass className="inline-icon" /> Search button, which allows you to search for elements within the note.
+    * ปุ่ม <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly สำหรับเปิดเมนู
+    * ช่องชื่อที่แสดงชื่อบันทึก เปลี่ยนชื่อบันทึกโดยพิมพ์ชื่อใหม่ในช่องแล้วบันทึกไฟล์
+    * ปุ่ม <FloppyDisk className="inline-icon" /> บันทึก คุณเปิดการบันทึกอัตโนมัติและเลือกปิดปุ่มนี้ได้ที่ การตั้งค่า → พฤติกรรม → บันทึกอัตโนมัติ
+    * ปุ่ม <MagnifyingGlass className="inline-icon" /> ค้นหา สำหรับค้นหาองค์ประกอบภายในบันทึก
 
   </TabItem>
 </Tabs>
 
-### The Toolbar
+### แถบเครื่องมือ
 
-<Tabs syncKey="platform">
+<Tabs syncKey="แพลตฟอร์ม">
   <TabItem label="เดสก์ท็อป">
 
-    In the top-right of the screen, you have the toolbar:\
-    ![toolbar](document_view_toolbar.png)
+    มุมขวาบนของหน้าจอมีแถบเครื่องมือดังนี้\
+    ![แถบเครื่องมือ](document_view_toolbar.png)
 
-    By default, this bar has:
+    โดยค่าเริ่มต้น แถบนี้ประกอบด้วย
 
-    * The [<ScribbleLoop className="inline-icon" /> Lasso Select tool](../tools/select)
-    * The [<Pen className="inline-icon" /> Pen tool](../tools/pen)
-    * The [<Path className="inline-icon" /> Path Erase tool](../tools/eraser)
-    * The [<ArrowCounterClockwise className="inline-icon" /> Undo](../tools/undo) and [<ArrowClockwise className="inline-icon" /> Redo](../tools/redo) buttons
-    * The [<Hand className="inline-icon" /> Hand tool](../tools/hand).
+    * [<ScribbleLoop className="inline-icon" /> เครื่องมือเลือกแบบลาสโซ](../tools/select)
+    * [<Pen className="inline-icon" /> เครื่องมือปากกา](../tools/pen)
+    * [<Path className="inline-icon" /> เครื่องมือยางลบเส้นทาง](../tools/eraser)
+    * ปุ่ม [<ArrowCounterClockwise className="inline-icon" /> เลิกทำ](../tools/undo) และ [<ArrowClockwise className="inline-icon" /> ทำซ้ำ](../tools/redo)
+    * [<Hand className="inline-icon" /> เครื่องมือมือ](../tools/hand)
 
-    Then you have the <Plus className="inline-icon" /> button to add elements to the tool bar, the <Wrench className="inline-icon" /> button to configure the document, and finally the <Lock className="inline-icon" /> tool to lock the zoom and/or the position of the screen. If some of the elements on the toolbar are not visible to you, click and drag (or swipe) left or right to reveal further tools.
+    ถัดไปมีปุ่ม <Plus className="inline-icon" /> สำหรับเพิ่มรายการลงในแถบเครื่องมือ ปุ่ม <Wrench className="inline-icon" /> สำหรับตั้งค่าเอกสาร และสุดท้ายเครื่องมือ <Lock className="inline-icon" /> สำหรับล็อกระดับการซูมหรือตำแหน่งหน้าจอ หรือทั้งสองอย่าง หากเห็นรายการบนแถบเครื่องมือไม่ครบ ให้คลิกแล้วลาก (หรือปัด) ไปทางซ้ายหรือขวาเพื่อดูเครื่องมือเพิ่มเติม
 
   </TabItem>
-  <TabItem label="มือถือ">
+  <TabItem label="อุปกรณ์เคลื่อนที่">
 
-    At the bottom of the screen, you have the toolbar:\
-    ![toolbar](document_view_toolbar.png)
+    ด้านล่างของหน้าจอมีแถบเครื่องมือดังนี้\
+    ![แถบเครื่องมือ](document_view_toolbar.png)
 
-    By default, this bar has:
+    โดยค่าเริ่มต้น แถบนี้ประกอบด้วย
 
-    * The [<ScribbleLoop className="inline-icon" /> Lasso Select tool](../tools/select)
-    * The [<Pen className="inline-icon" /> Pen tool](../tools/pen)
-    * The [<Path className="inline-icon" /> Path Erase tool](../tools/eraser)
-    * The [<ArrowCounterClockwise className="inline-icon" /> Undo](../tools/undo) and [<ArrowClockwise className="inline-icon" /> Redo](../tools/redo) buttons
-    * The [<Hand className="inline-icon" /> Hand tool](../tools/hand).
+    * [<ScribbleLoop className="inline-icon" /> เครื่องมือเลือกแบบลาสโซ](../tools/select)
+    * [<Pen className="inline-icon" /> เครื่องมือปากกา](../tools/pen)
+    * [<Path className="inline-icon" /> เครื่องมือยางลบเส้นทาง](../tools/eraser)
+    * ปุ่ม [<ArrowCounterClockwise className="inline-icon" /> เลิกทำ](../tools/undo) และ [<ArrowClockwise className="inline-icon" /> ทำซ้ำ](../tools/redo)
+    * [<Hand className="inline-icon" /> เครื่องมือมือ](../tools/hand)
 
-    Then you have the <Plus className="inline-icon" /> button to add elements to the tool bar, the <Wrench className="inline-icon" /> button to configure the document, and finally the <Lock className="inline-icon" /> tool to lock the zoom and/or the position of the screen. If some of the elements on the toolbar are not visible to you, swipe left or right to reveal further tools.
+    ถัดไปมีปุ่ม <Plus className="inline-icon" /> สำหรับเพิ่มรายการลงในแถบเครื่องมือ ปุ่ม <Wrench className="inline-icon" /> สำหรับตั้งค่าเอกสาร และสุดท้ายเครื่องมือ <Lock className="inline-icon" /> สำหรับล็อกระดับการซูมหรือตำแหน่งหน้าจอ หรือทั้งสองอย่าง หากเห็นรายการบนแถบเครื่องมือไม่ครบ ให้ปัดไปทางซ้ายหรือขวาเพื่อดูเครื่องมือเพิ่มเติม
 
   </TabItem>
 </Tabs>
 
-#### Customizing the Toolbar \{#customizing-the-toolbar}
+#### การปรับแต่งแถบเครื่องมือ \{#customizing-the-toolbar\}
 
-<Tabs syncKey="platform">
+<Tabs syncKey="แพลตฟอร์ม">
   <TabItem label="เดสก์ท็อป">
 
-    To add more tools to the toolbar, click the <Plus className="inline-icon" /> Add button. In the Add menu, you can use the search bar or filters to find the tool you are looking for. For more information, see [Add](../add).
+    หากต้องการเพิ่มเครื่องมือลงในแถบ ให้คลิกปุ่ม <Plus className="inline-icon" /> เพิ่ม ในเมนูเพิ่ม ใช้แถบค้นหาหรือตัวกรองเพื่อหาเครื่องมือที่ต้องการ ดูรายละเอียดที่[เพิ่ม](../add)
 
-    To reorder the tools on your toolbar, first select a tool and then click-and-drag it to a new position. Some input methods have shortcuts to quickly switch to tools based on their position on the toolbar, which can be [configured](../shortcuts#tool-activators).
+    หากต้องการจัดเรียงเครื่องมือบนแถบใหม่ ให้เลือกเครื่องมือแล้วคลิกลากไปยังตำแหน่งใหม่ วิธีป้อนข้อมูลบางแบบมีทางลัดสำหรับสลับเครื่องมือตามตำแหน่งบนแถบเครื่องมืออย่างรวดเร็ว ซึ่งคุณ[ตั้งค่าได้](../shortcuts#tool-activators)
 
-    Many tools have a configuration menu, which allows you to change settings about how the tool behaves. To open this menu, first select a tool in the toolbar and then click it again.
+    เครื่องมือหลายอย่างมีเมนูตั้งค่าเพื่อปรับการทำงานของเครื่องมือ เปิดเมนูนี้โดยเลือกเครื่องมือบนแถบแล้วคลิกอีกครั้ง
 
   </TabItem>
-  <TabItem label="มือถือ">
+  <TabItem label="อุปกรณ์เคลื่อนที่">
 
-    To add more tools to the toolbar, tap the <Plus className="inline-icon" /> Add button. In the Add menu, you can use the search bar or filters to find the tool you are looking for. For more information, see [Add](../add).
+    หากต้องการเพิ่มเครื่องมือลงในแถบ ให้แตะปุ่ม <Plus className="inline-icon" /> เพิ่ม ในเมนูเพิ่ม ใช้แถบค้นหาหรือตัวกรองเพื่อหาเครื่องมือที่ต้องการ ดูรายละเอียดที่[เพิ่ม](../add)
 
-    To reorder the tools on your toolbar, first select a tool and then long-tap and drag it to a new position. Some input methods have shortcuts to quickly switch to tools based on their position on the toolbar, which can be [configured](../shortcuts#tool-activators).
+    หากต้องการจัดเรียงเครื่องมือบนแถบใหม่ ให้เลือกเครื่องมือแล้วแตะค้างและลากไปยังตำแหน่งใหม่ วิธีป้อนข้อมูลบางแบบมีทางลัดสำหรับสลับเครื่องมือตามตำแหน่งบนแถบเครื่องมืออย่างรวดเร็ว ซึ่งคุณ[ตั้งค่าได้](../shortcuts#tool-activators)
 
-    Many tools have a configuration menu, which allows you to change settings about how the tool behaves. To open this menu, first select a tool in the toolbar and then tap it again.
+    เครื่องมือหลายอย่างมีเมนูตั้งค่าเพื่อปรับการทำงานของเครื่องมือ เปิดเมนูนี้โดยเลือกเครื่องมือบนแถบแล้วแตะอีกครั้ง
 
   </TabItem>
 </Tabs>
 
-## What to do next
+## ขั้นตอนถัดไป
 
-* [Add tools and imports](../add/) to customize the toolbar.
-* [Import a document or image](../importing/) into your note.
-* [Organize pages](../pages/) or create [areas](../areas/) within a page.
-* [Export your work](../exporting/) as a Butterfly file, image, SVG, PDF, or Xournal++ file.
+* [เพิ่มเครื่องมือและตัวเลือกการนำเข้า](../add/)เพื่อปรับแต่งแถบเครื่องมือ
+* [นำเข้าเอกสารหรือรูปภาพ](../importing/)ลงในบันทึก
+* [จัดระเบียบหน้า](../pages/)หรือสร้าง[พื้นที่](../areas/)ภายในหน้า
+* [ส่งออกผลงาน](../exporting/)เป็นไฟล์ Butterfly รูปภาพ SVG PDF หรือไฟล์ Xournal++

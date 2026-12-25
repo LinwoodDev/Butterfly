@@ -1,29 +1,29 @@
 ---
-title: Utilities
+title: Hjelpeverktøy
 ---
 
-Open the document settings with the wrench button beside the toolbar. The Utilities panel contains **File**, **Toolbars**, and **Camera** tabs.
+Åpne dokumentinnstillingene med skiftenøkkelknappen ved siden av verktøylinjen. Panelet Hjelpeverktøy har fanene **Fil**, **Verktøylinjer** og **Kamera**.
 
 :::note
 
-Canvas controls are documented separately:
+Kontrollene for lerretet er beskrevet separat:
 
-- [Background](/docs/v2/background)
-- [Grid](/docs/v2/tools/grid)
-- [Ruler](/docs/v2/tools/ruler)
+- [Bakgrunn](/docs/v2/background)
+- [Rutenett](/docs/v2/tools/grid)
+- [Linjal](/docs/v2/tools/ruler)
 
 :::
 
 ## Fil
 
-Use **Description** to add a short summary of the document. The **Capture thumbnail** row takes a preview from the current viewport for the file browser. Its crop button opens a dialog for choosing the thumbnail region more precisely.
+Bruk **Beskrivelse** for å legge til et kort sammendrag av dokumentet. På raden **Ta miniatyrbilde** kan du ta et bilde av gjeldende utsnitt til forhåndsvisning i filutforskeren. Beskjæringsknappen åpner en dialogboks der du kan velge utsnittet for miniatyrbildet mer nøyaktig.
 
-The encryption row shows whether the document is encrypted. Select **Encrypt** to set a password, or **Unencrypt** to remove encryption after confirming the action. Keep the password available when you need to open the encrypted file again.
+Krypteringsraden viser om dokumentet er kryptert. Velg **Krypter** for å angi et passord. Velg **Fjern kryptering** og bekreft for å fjerne krypteringen. Ta vare på passordet slik at du kan åpne den krypterte filen igjen.
 
-## Toolbars {#toolbars}
+## Verktøylinjer {#toolbars}
 
-This tab lists toolbar layouts stored in your packs. Search or filter by pack, then select a layout to replace the document's current tools. If the current toolbar differs from every saved layout, it appears as **Custom**. Select **Custom** to save that arrangement into a pack for reuse. You can also [add and reorder individual tools](../intro/#customizing-the-toolbar) without saving a layout.
+Denne fanen viser verktøylinjeoppsettene som er lagret i pakkene dine. Søk eller filtrer etter pakke, og velg et oppsett for å erstatte dokumentets gjeldende verktøy. Hvis verktøylinjen ikke samsvarer med noen lagrede oppsett, vises den som **Egendefinert**. Velg **Egendefinert** for å lagre oppsettet i en pakke til senere bruk. Du kan også [legge til og flytte enkeltverktøy](../intro/#customizing-the-toolbar) uten å lagre et oppsett.
 
-## Camera {#camera}
+## Kamera {#camera}
 
-Use **Position** to jump to canvas coordinates, **Zoom** to set the view scale, and **Rotation** to turn the view by a precise angle. These change the camera view, not the position or rotation of the elements on the canvas. Save a view you want to revisit as a [waypoint](../waypoints/).
+Bruk **Posisjon** for å gå til koordinater på lerretet, **Zoom** for å angi målestokken og **Rotasjon** for å dreie visningen en nøyaktig vinkel. Disse valgene endrer kameravisningen uten å påvirke posisjonen eller rotasjonen til elementene på lerretet. Lagre en visning du vil tilbake til, som et [veipunkt](../waypoints/).

@@ -3,66 +3,39 @@ title: ストレージ
 sidebar_position: 2
 ---
 
-There are multiple ways of storing notes in Butterfly.
-Either by using your device storage, or by using the cloud storage (WebDAV).
+Butterfly では、いくつかの方法でノートを保存できます。デバイスのストレージまたはクラウドストレージ（WebDAV）を使えます。
 
-## Data directory {#data-directory}
+## データディレクトリ {#data-directory}
 
-The data directory is the directory where documents, templates, and packs are stored.
-On desktop you can find it in `~/Documents/Linwood/Butterfly`.
-モバイルでは、 `getExternalFilesDir(null)/Linwood/Butterfly` にあります。
-You can also change it under [Settings → Data](../settings/#data-and-connections).
+データディレクトリは、ドキュメント、テンプレート、パックの保存先です。デスクトップ版では `~/Documents/Linwood/Butterfly` にあります。モバイルでは、 `getExternalFilesDir(null)/Linwood/Butterfly` にあります。[設定 → データ](../settings/#data-and-connections)からも変更できます。
 
 このディレクトリには、`Documents`、`Templates`、`Packs`フォルダがあります。
 
-Changing **Settings → Data → Data directory** moves the existing application data
-to the new directory. To browse additional folders while keeping this directory,
-add local connections instead.
+**設定 → データ → データディレクトリ**を変更すると、既存のアプリデータが新しいディレクトリに移動します。現在のディレクトリを維持したまま他のフォルダも参照したい場合は、ローカル接続を追加してください。
 
-## Local connections {#local}
+## ローカル接続 {#local}
 
-On native platforms, open **Settings → Connections → Add connection → Local**.
-Choose a name and a base directory, then select **Create**. Add a connection for
-each storage location you want to browse. Use **Sources** in the file view to
-switch between the default storage and your connections. You can also choose a
-default connection in Settings.
+ネイティブアプリで**設定 → 接続 → 接続を追加 → ローカル**を開きます。名前と基準ディレクトリを指定し、**作成**を選びます。参照したい保存先ごとに接続を追加します。ファイル画面の**ソース**で、既定のストレージと追加した接続を切り替えます。設定で既定の接続を選ぶこともできます。
 
-By default, a connection with base directory `/mnt/data/notes` stores notes in
-`/mnt/data/notes/Documents`, templates in `/mnt/data/notes/Templates`, and packs
-in `/mnt/data/notes/Packs`. Open **Advanced** to change these directories:
+たとえば基準ディレクトリが `/mnt/data/notes` の場合、既定ではノートは `/mnt/data/notes/Documents`、テンプレートは `/mnt/data/notes/Templates`、パックは `/mnt/data/notes/Packs` に保存されます。これらのディレクトリを変更するには**詳細設定**を開きます。
 
-| ドキュメントディレクトリ                                          | Where notes are stored                 |
-| ----------------------------------------------------- | -------------------------------------- |
-| Empty                                                 | Documents disabled for this connection |
-| `Documents` (default)              | `/mnt/data/notes/Documents`            |
-| `myfolder`                                            | `/mnt/data/notes/myfolder`             |
-| `.`                                                   | `/mnt/data/notes` directly             |
-| `/mnt/other/notes` (absolute path) | `/mnt/other/notes`                     |
+| ドキュメントディレクトリ                         | ノートの保存先                     |
+| ------------------------------------ | --------------------------- |
+| 空                                    | この接続ではドキュメントが無効             |
+| `Documents` (既定値) | `/mnt/data/notes/Documents` |
+| `myfolder`                           | `/mnt/data/notes/myfolder`  |
+| `.`                                  | `/mnt/data/notes` に直接保存     |
+| `/mnt/other/notes`（絶対パス）             | `/mnt/other/notes`          |
 
-The same rules apply to the Templates and Packs directory fields. An empty field
-disables that directory type for this connection, without creating a replacement
-folder. Use `.` to store files directly in the base folder.
-If you leave the base directory empty, every enabled directory must be an absolute path.
-Choosing a directory adds access to that folder; it does not import or move its
-existing files. Existing connections keep their configured directory layout.
+テンプレートとパックのディレクトリ欄にも同じ規則が適用されます。欄を空にすると、この接続では該当する種類のディレクトリが無効になります。代わりのフォルダは作成されません。基準フォルダに直接ファイルを保存するには `.` を指定します。基準ディレクトリを空にする場合は、有効にするすべてのディレクトリを絶対パスで指定してください。ディレクトリを選ぶとそのフォルダにアクセスできるようになります。既存のファイルのインポートや移動は行われません。既存の接続では、設定済みのディレクトリ構成が維持されます。
 
-Paths **inside the file view** are relative to the selected source's Documents
-directory. For example, `/myfolder/note.bfly` inside a connection whose Documents
-directory is `/mnt/data/notes` means `/mnt/data/notes/myfolder/note.bfly` on disk.
-Do not enter the full device path in the file view or a template's note directory.
-Enter device paths in the connection's directory settings instead.
+**ファイル画面内**のパスは、選択したソースのドキュメントディレクトリを基準とする相対パスです。たとえば `/myfolder/note.bfly` は、ドキュメントディレクトリが `/mnt/data/notes` の接続では、ディスク上の `/mnt/data/notes/myfolder/note.bfly` を指します。ファイル画面やテンプレートのノートディレクトリ欄には、デバイス上のフルパスを入力しないでください。デバイス上のパスは接続のディレクトリ設定で入力します。
 
-### Opening and removing connections
+### 接続を開く・削除する
 
-A note opened from a connection displays `@connection_name` after its path to
-identify the source. A `.bfly` or `.tbfly` note opened from your device's file
-manager uses its device path and saves back to that file. It does not need a
-connection name. Importing other formats creates a new Butterfly note when saved.
+接続から開いたノートでは、保存元を識別できるようにパスの後ろに `@connection_name` が表示されます。デバイスのファイルマネージャーから開いた `.bfly` または `.tbfly` のノートは、デバイス上のパスを使用し、元のファイルに上書き保存されます。接続名は必要ありません。他の形式をインポートした場合は、保存時に新しい Butterfly ノートが作成されます。
 
-Removing a connection only removes its configuration from Butterfly. It does not
-delete or move notes, templates, or packs in the connected directories. Add the
-connection again to browse them. An open document whose connection was removed
-cannot save to that connection; reconnect it or export the note to another folder.
+接続を削除すると、Butterfly からその接続設定だけが削除されます。接続先のディレクトリにあるノート、テンプレート、パックが削除されたり移動したりすることはありません。再び参照するには、接続を追加し直します。開いているドキュメントの接続を削除すると、その接続には保存できなくなります。再接続するか、ノートを別のフォルダにエクスポートしてください。
 
 ## Web {#web}
 
@@ -70,7 +43,7 @@ cannot save to that connection; reconnect it or export the note to another folde
 
 ## ネイティブプラットフォーム
 
-By default, the application saves the data in your documents folder in a subfolder called "Linwood/Butterfly". This folder is created when you save data for the first time. このフォルダは設定で変更できます。
+既定では「ドキュメント」フォルダ内の「Linwood/Butterfly」サブフォルダにデータが保存されます。このフォルダは、初めてデータを保存するときに作成されます。このフォルダは設定で変更できます。
 
 ## リモートストレージ {#remote}
 
@@ -80,66 +53,64 @@ By default, the application saves the data in your documents folder in a subfold
 
 :::
 
-The application data can be stored on a remote server. これは、データを他の人と共有したい場合や、複数のコンピュータをお持ちの場合に便利です。現在 `WebDAV` プロトコルのみがサポートされています。
+アプリのデータはリモートサーバーにも保存できます。これは、データを他の人と共有したい場合や、複数のコンピュータをお持ちの場合に便利です。現在 `WebDAV` プロトコルのみがサポートされています。
 
-To add a remote server, open [Settings → Connections](../settings/#data-and-connections) and add a connection.
-リモートサーバーの URL とユーザー名とパスワードを追加します。その後、データが格納されているフォルダを指定できます。
+リモートサーバーを追加するには、[設定 → 接続](../settings/#data-and-connections)を開き、接続を追加します。リモートサーバーの URL とユーザー名とパスワードを追加します。その後、データが格納されているフォルダを指定できます。
 
-To get the WebDAV URL, please visit the documentation:
+WebDAV の URL を調べるには、次のドキュメントをご覧ください。
 
-[Nextcloud](https://docs.nextcloud.com/server/latest/user_manual/en/files/access_webdav.html) (it should look like this: `https://nextcloud.example.com/remote.php/dav/files/username/`, replace `username` and `nextcloud.example.com` with the correct values)
+[Nextcloud](https://docs.nextcloud.com/server/latest/user_manual/en/files/access_webdav.html)（`https://nextcloud.example.com/remote.php/dav/files/username/` のような形式です。`username` と `nextcloud.example.com` をお使いの環境に合わせて置き換えてください）
 
-### Instructions for NextCloud
+### Nextcloud の手順
 
-#### How to get the URL
+#### URL の取得方法
 
-1. Go to `Files`
-   ![](@assets/img/webDAV/URLstep1.png)
-2. Press the button on the bottom of the sidebar `Files settings`
-   ![](@assets/img/webDAV/URLstep2.png)
-3. Scroll down to the `WebDAV` section, then copy the full URL shown inside
-   ![](@assets/img/webDAV/URLstep3and4.png)
-4. Switch to Butterfly, and paste the URL in the URL input box in Butterfly
-   ![](@assets/img/webDAV/URLstep5.png)
+1. `Files` を開きます。
+  ![](@assets/img/webDAV/URLstep1.png)
+2. サイドバーの下部にある `Files settings` ボタンを押します。
+  ![](@assets/img/webDAV/URLstep2.png)
+3. `WebDAV` セクションまでスクロールし、表示されている URL 全体をコピーします。
+  ![](@assets/img/webDAV/URLstep3and4.png)
+4. Butterfly に切り替え、URL 入力欄に貼り付けます。
+  ![](@assets/img/webDAV/URLstep5.png)
 
-#### How to get the password and username
+#### パスワードとユーザー名の取得方法
 
-1. Go to your Nextcloud account info by pressing the profile picture on the corner
-2. Then, press `Settings`
-   ![](@assets/img/webDAV/Name1.png)
-3. In the Security tab, scroll down to `Devices & sessions`
-4. Enter any name for the app name input box
-   - "Butterfly Connection" is a good name to use, as it is identifiable and clear.
-5. Press the button called `Create new app password`
-   ![](@assets/img/webDAV/Name2.png)
-6. After authenticating, copy the app password username shown on the page, and paste it in the username input box in Butterfly
-   ![](@assets/img/webDAV/Name3.png)
-7. Finally, copy the password and paste it in the password input box in Butterfly
-   ![](@assets/img/webDAV/Name4.png)
+1. 画面の隅にあるプロフィール画像を押して、Nextcloud のアカウント情報を開きます。
+2. 次に `Settings` を押します。
+  ![](@assets/img/webDAV/Name1.png)
+3. セキュリティタブで `Devices & sessions` までスクロールします。
+4. アプリ名の欄に任意の名前を入力します。
+   - 「Butterfly Connection」のように、用途がすぐにわかる名前がおすすめです。
+5. `Create new app password` ボタンを押します。
+  ![](@assets/img/webDAV/Name2.png)
+6. 認証後、ページに表示されたアプリパスワード用のユーザー名をコピーし、Butterfly のユーザー名欄に貼り付けます。
+  ![](@assets/img/webDAV/Name3.png)
+7. 最後にパスワードをコピーし、Butterfly のパスワード欄に貼り付けます。
+  ![](@assets/img/webDAV/Name4.png)
 
-#### Finalizing the connection setup
+#### 接続設定の完了
 
-After doing the above, press the `Connect` button.
+ここまでの手順を終えたら、`Connect` ボタンを押します。
 
-If you have done everything correctly, there will be some new stuff down the popup.
-![2 new input boxes appear down the list in the popup](@assets/img/webDAV/Directory1.jpg)
+正しく設定できていれば、ポップアップの下部に新しい項目が表示されます。
+![ポップアップの一覧の下部に新しい入力欄が 2 つ表示された状態](@assets/img/webDAV/Directory1.jpg)
 
-Type the name of this connection in the `Name` inputbox, you can name it anything.
+`Name` 欄にこの接続の名前を入力します。好きな名前を付けられます。
 
-Then, for the `Directory` inputbox, you need to type where should Butterfly store stuff inside this cloud storage.
+`Directory` 欄には、クラウドストレージ内で Butterfly がデータを保存する場所を入力します。
 
-For example:
-if you type `ButterflyDocs` for `Directory`, Butterfly will store all your files inside the `ButterflyDocs` folder in your cloud storage.
+たとえば `ButterflyDocs` を `Directory` 欄に入力すると、クラウドストレージの `ButterflyDocs` フォルダにすべてのファイルが保存されます。
 
 :::note
 
-- Avoid symbols in folder names (to be safe)
-- Butterfly will create the folder if it doesnt exist
-  :::
+- 念のため、フォルダ名に記号を使うのは避けてください。
+- 指定したフォルダがない場合は Butterfly が作成します。
+:::
 
-Lastly, after typing the name of the folder you want Butterfly to store your notes in, press `Create`.
+ノートの保存先フォルダ名を入力したら、最後に `Create` を押します。
 
-That's it. Syncing to the cloud should work now. 🎉
+これで設定は完了です。クラウドとの同期が使えるようになります。 🎉
 
 ### オフライン同期 {#offline}
 
@@ -153,32 +124,30 @@ That's it. Syncing to the cloud should work now. 🎉
 ## その他のストレージ方法
 
 ネイティブデバイスを使用している場合は、お気に入りのプラットフォームとアプリケーションディレクトリを同期することもできます。
-Google Drive has [an official app](https://www.google.com/drive/download/) on Windows and there are unofficial ones on the Play Store.
-On Linux you can also use the native remote storage system and change your data directory to this or add a new external storage if you click on the add connection button.
+Google ドライブには Windows 用の[公式アプリ](https://www.google.com/drive/download/)があり、Play ストアでは非公式アプリも入手できます。
+Linux では OS 標準のリモートストレージ機能も使えます。データディレクトリをリモートストレージに変更するか、接続の追加ボタンから外部ストレージとして登録してください。
 
-## Supported file types {#supported-file-types}
+## 対応ファイル形式 {#supported-file-types}
 
-Butterfly supports importing SVG, Butterfly Note (.bfly), Butterfly Raw Note (.tbfly).
+Butterfly には SVG、Butterfly ノート（.bfly）、Butterfly 非圧縮ノート（.tbfly）をインポートできます。
 
-For the steps to bring files into a document or create output files, see [Importing](../importing/) and [Exporting](../exporting/).
+ファイルをドキュメントに取り込む手順や、出力ファイルを作成する手順は[インポート](../importing/)と[エクスポート](../exporting/)をご覧ください。
 
-### Butterfly Note (.bfly)
+### Butterfly ノート (.bfly)
 
-This file type is the recommended format for saving notes.
+ノートの保存にはこの形式をおすすめします。
 
-It is a zip archive containing the information (mostly in JSON files) about the note.
-These included JSON files aren't optimized to be readable by a human in its raw form.
+ノートの情報を主に JSON ファイルで格納した ZIP アーカイブです。含まれる JSON ファイルは、そのまま人が読みやすい形式には整えられていません。
 
-### Butterfly Raw Note (.tbfly)
+### Butterfly 未加工ノート (.tbfly)
 
-This file is recommended for use with version control software like git.
+Git などのバージョン管理ソフトを使う場合におすすめの形式です。
 
-This file is **not** a zip archive; instead it is a _JSON_ file.
-It contains all the information about the note in a single JSON file that is optimized for being readable and nicely formatted. It is slower to load than the normal Butterfly Note.
+このファイルは ZIP アーカイブ**ではなく**、_JSON_ ファイルです。ノートのすべての情報が、読みやすく整形された 1 つの JSON ファイルに格納されます。通常の Butterfly ノートより読み込みに時間がかかります。
 
 ### SVG
 
-This file type doesn't save information about the note!
-When this file is imported into Butterfly, it is treated as a single image.
+この形式にはノートの情報が保存されません。
+Butterfly にインポートすると、1 枚の画像として扱われます。
 
-Use this _ONLY_ when the note shouldn't be modified by Butterfly.
+Butterfly でノートを編集する必要がない場合に_のみ_使用してください。

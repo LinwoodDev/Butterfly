@@ -1,25 +1,25 @@
 ---
-title: Eraser tool
+title: Uitveër
 ---
 
-With this tool you can erase the elements on the paper.
+Met hierdie gereedskap kan jy elemente op die papier uitvee.
 
-## Configuration
+## Instellings
 
-|           Property |     Default    | Beskrywing                                                                                                                                                                  |
-| -----------------: | :------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|               Mode |     Stroke     | `Stroke` cuts touched portions out of strokes and keeps the remaining fragments. `Path` removes the complete touched path or element.       |
-|           Lynwydte |        5       | The width of the stroke                                                                                                                                                     |
-|       Erase shapes | Touch anywhere | [Erase shapes mode](#erase-shapes-mode)                                                                                                                                     |
-| Erase all elements |      false     | Enables erasure for all elements (e.g. images and barcodes), except for those discussed in Erase shapes. |
+|              Eienskap |     Verstek     | Beskrywing                                                                                                                                                                      |
+| --------------------: | :-------------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+|                 Modus |       Lyn       | `Stroke` verwyder net die dele van lyne waaraan jy raak en behou die oorblywende dele. `Path` verwyder die hele pad of element waaraan jy raak. |
+|              Lynwydte |        5        | Lynwydte                                                                                                                                                                        |
+|         Vee vorms uit | Raak enige plek | [Modus vir die uitvee van vorms](#erase-shapes-mode)                                                                                                                            |
+| Vee alle elemente uit |      false      | Laat jou alle elemente (soos prente en strepieskodes) uitvee, behalwe dié wat onder Vee vorms uit bespreek word.                             |
 
-### Erase shapes mode {#erase-shapes-mode}
+### Modus om vorms uit te vee {#erase-shapes-mode}
 
-Defines which part of a [shape](../shape) or [polygon](../polygon) needs to be touched for it to be
-erased.
+Bepaal watter deel van ’n [vorm](../shape) of [poligoon](../polygon) jy moet aanraak om dit te
+kan uitvee.
 
-|                         Mode | Beskrywing                                                                                  |
-| ---------------------------: | :------------------------------------------------------------------------------------------ |
-|           Don't erase shapes | The eraser will not interact with shapes.                                   |
-|    Erase when touching edges | The shape will be erased when the eraser touches any edge.                  |
-| Erase when touching anywhere | The shape will be erased when the eraser is used anywhere inside the shape. |
+|                             Modus | Beskrywing                                                                                     |
+| --------------------------------: | :--------------------------------------------------------------------------------------------- |
+|           Moenie vorms uitvee nie | Die uitveër het geen uitwerking op vorms nie.                                  |
+| Vee uit by aanraking van die rand | Die vorm word uitgevee sodra die uitveër aan enige rand raak.                  |
+|        Vee uit by enige aanraking | Die vorm word uitgevee sodra jy die uitveër enige plek binne die vorm gebruik. |

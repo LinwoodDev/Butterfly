@@ -2,9 +2,9 @@
 title: Pakket
 ---
 
-A pack holds reusable content for documents. Open the Butterfly menu and select **Packs** to create, import, or manage one. Packs can contain components for the Stamp tool, color palettes, text styles, textures, tool presets, and toolbar layouts.
+Een pakket bevat herbruikbare inhoud voor documenten. Open het Butterfly-menu en kies **Pakketten** om pakketten te maken, importeren of beheren. Pakketten kunnen stempelcomponenten, kleurenpaletten, tekststijlen, texturen, gereedschapsvoorinstellingen en werkbalkindelingen bevatten.
 
-Packs are saved globally, so you can use them in any document. If you want to share the pack in a document, you can bundle it with the document. The Packs dialog also lets you switch storage connections and export a pack as a packaged or raw Butterfly file.
+Pakketten worden centraal opgeslagen, zodat je ze in elk document kunt gebruiken. Je kunt een pakket in een document opnemen om het mee te delen. In Pakketten kun je ook van opslagverbinding wisselen en een pakket als ingepakt of onbewerkt Butterfly-bestand exporteren.
 
 ## Eigenschappen
 
@@ -12,35 +12,35 @@ Packs are saved globally, so you can use them in any document. If you want to sh
 | -----------: | :------------------------------ |
 |         naam | De naam van het pakket          |
 |       Auteur | De auteur van het pakket        |
-|       Versie | The version of the pack         |
+|       Versie | De versie van het pakket        |
 | Beschrijving | Een beschrijving van het pakket |
 
-## Components {#components}
+## Onderdelen {#components}
 
-Components are a way to save elements that you use often. You can create your own components or import an existing one using packs.
+Met componenten bewaar je veelgebruikte elementen. Maak je eigen componenten of importeer bestaande componenten uit pakketten.
 
-Use the components navigator page to paste components into your notes.
+Plak componenten in je notities via de pagina Componenten in de navigator.
 
-### Adding a component into a pack {#adding-a-component-into-a-pack}
+### Een onderdeel aan een pakket toevoegen {#adding-a-component-into-a-pack}
 
-To add a component:
+Een component toevoegen:
 
-1. Select the elements on the infinite canvas
-2. Double tap or right click to summon the context menu
-3. Press the plus icon (Add to pack)
-4. Choose the pack
-5. Give a name to the new component, it can be anything.
+1. Selecteer de elementen op het oneindige canvas.
+2. Dubbeltik of klik met de rechtermuisknop om het contextmenu te openen.
+3. Tik op het plusteken (Toevoegen aan pakket).
+4. Kies het pakket.
+5. Geef de nieuwe component een naam naar keuze.
 
-You can use these components with the [stamp tool](../tools/stamp).
+Gebruik deze componenten met de [stempel](../tools/stamp).
 
-## Styles
+## Stijlen
 
-Styles are used to customize the appearance of the text. The paragraph styles can be used to format a whole paragraph (like a heading), while the text styles can be used to format only a part of the text (like a bold word).
+Met stijlen pas je het uiterlijk van tekst aan. Alineastijlen gelden voor een hele alinea, zoals een kop. Met tekststijlen maak je een deel van de tekst op, bijvoorbeeld één vetgedrukt woord.
 
-## Palettes
+## Paletten
 
-The color palettes can be used to quickly select colors for the colorable tools. You will see a color picker overlay (as mentioned in the [color picker documentation](../colors)) when you edit a color.
+Met kleurenpaletten kies je snel kleuren voor gereedschappen die kleur ondersteunen. Bij het bewerken van een kleur verschijnt de [kleurkiezer](../colors) in een zwevend venster.
 
-## Tools and toolbars
+## Gereedschap en werkbalken
 
-Tool presets from packs appear in the [Add catalog](../add/). Save a configured tool as a preset from its properties view to use those settings again. In [Utilities → Toolbars](../utilities/#toolbars), you can save the current toolbar arrangement into a pack and select a saved layout for the document.
+Voorinstellingen uit pakketten staan in de [catalogus Toevoegen](../add/). Bewaar een ingesteld gereedschap via de eigenschappen als voorinstelling om de instellingen opnieuw te gebruiken. Onder [Hulpmiddelen → Werkbalken](../utilities/#toolbars) kun je de huidige indeling in een pakket opslaan en een opgeslagen indeling voor het document kiezen.

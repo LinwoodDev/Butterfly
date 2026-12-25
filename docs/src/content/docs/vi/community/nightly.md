@@ -1,22 +1,22 @@
 ---
-title: Nightly Builds
+title: Bản dựng hằng đêm
 ---
 
 :::warning
 
-Do not use the nightly version of Butterfly for production.
+Không dùng bản dựng hằng đêm của Butterfly cho công việc chính thức.
 
 :::
 
-Bản nightly được thiết kế để cho bạn lựa chọn được thử phiên bản mới nhất, trải nghiệm những tính năng mới nhất và để lại phản hồi.
+Bản dựng hằng đêm cho phép bạn dùng thử phiên bản mới nhất, trải nghiệm các tính năng mới và gửi phản hồi.
 
-## Get the builds
+## Tải bản dựng
 
-Go to the download pages of your platform.
-All nightly builds get also published as pre-release on github.
+Mở trang tải xuống dành cho nền tảng của bạn.
+Tất cả bản dựng hằng đêm cũng được đăng lên GitHub dưới dạng bản phát hành thử.
 
 ## Thử nghiệm
 
-Experiments are features that are not ready for production yet.
-Default they are disabled. You can enable them in the settings under `Experiments`.
-This tab is only visible in the nightly version.
+Các tính năng thử nghiệm chưa sẵn sàng để sử dụng chính thức.
+Theo mặc định, các tính năng này bị tắt. Bạn có thể bật chúng trong mục `Thử nghiệm` của phần cài đặt.
+Thẻ này chỉ xuất hiện trong bản dựng hằng đêm.

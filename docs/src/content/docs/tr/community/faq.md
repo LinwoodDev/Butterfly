@@ -11,48 +11,48 @@ Daha sık sorulan soruları görüntüleyin…
 Başlık çubuğundaki yükle düğmesine tıklayarak web sürümünü yükleyebilirsiniz.
 Ardından bu uygulamayı çevrimdışı kullanabilirsiniz.
 
-### Butterfly does not load on Brave
+### Butterfly, Brave tarayıcısında yüklenmiyor
 
-Brave Users who have set the 'Block Fingerprinting' Shield setting to Aggressive, need to change it to 'Standard' or just plain 'Block Fingerprinting'.
-Click on the shield icon in the address bar to change the setting.
-Try updating your browser to the latest version.
+Brave’in Kalkanlar bölümünde parmak izi almayı engelleme ayarı “Agresif” ise “Standart” veya “Parmak izi almayı engelle” seçeneğini kullanın.
+Ayarı değiştirmek için adres çubuğundaki kalkan simgesine tıklayın.
+Tarayıcınızı en son sürüme güncellemeyi deneyin.
 
 ## Mobil
 
-### S-Pen won't be recognized
+### S Pen algılanmıyor
 
 > [#270](https://github.com/LinwoodDev/Butterfly/issues/270)
 
-See [Stylus support](/docs/v2/stylus-support/) for current behavior and workarounds.
+Güncel davranış ve geçici çözümler için [Kalem desteği](/docs/v2/stylus-support/) bölümüne bakın.
 
 Flutter çerçevesi tarafından sağlanan girdiyi kullanıyorum.
-This is the issue to track it: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846).
+Sorunu [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846) üzerinden takip edebilirsiniz.
 
-### Butterfly is slow
+### Butterfly yavaş çalışıyor
 
-Butterfly is optimized every update, but sometimes the problem could be from your device.
+Butterfly her güncellemede iyileştirilir ancak bazen sorun cihazınızdan kaynaklanabilir.
 
-1. First, turn off your device's power saver mode.
-2. Then, set your screen refresh rate to its highest available (if supported by your device)
+1. Önce cihazınızın güç tasarrufu modunu kapatın.
+2. Ardından cihazınız destekliyorsa ekran yenileme hızını en yüksek değere ayarlayın.
 
-This allows Butterfly to refresh faster and feel more responsive.
+Böylece Butterfly daha hızlı yenilenir ve dokunuşlarınıza daha çabuk yanıt verir.
 
-If these steps dont help, please dont hesitate to complain in Matrix (recommended), Discord, or in Github.
+Bu adımlar işe yaramazsa sorunu Matrix (önerilir), Discord veya GitHub üzerinden bize bildirebilirsiniz.
 
-### Butterfly restarts in the background
+### Butterfly arka planda yeniden başlıyor
 
-Disable battery optimization for Butterfly.  
-Battery optimizations prevent apps from running normally in the background to save power.
+Butterfly için pil optimizasyonunu kapatın.
+Pil optimizasyonu, güç tasarrufu için uygulamaların arka planda normal şekilde çalışmasını engeller.
 
-Samsung, among other brands, usually put heavy battery restrictions on apps that crash frequently or overheat the device.
+Samsung ve bazı diğer markalar, sık sık çöken veya cihazın aşırı ısınmasına neden olan uygulamaların pil kullanımını genellikle ciddi ölçüde kısıtlar.
 
-If you dont know how to disable battery optimization for Butterfly, this website may help: [Dont kill my app!](https://dontkillmyapp.com/)
+Butterfly için pil optimizasyonunu nasıl kapatacağınızı bilmiyorsanız [Dont kill my app!](https://dontkillmyapp.com/) sitesinden yardım alabilirsiniz.
 
-### iOS support
+### iOS desteği
 
 > [#244](https://github.com/LinwoodDev/Butterfly/issues/244)
 
-Butterfly is available on iOS as preview. Click [here](https://butterfly.linwood.dev/downloads/ios) to download it. See [here](https://github.com/LinwoodDev/Butterfly/issues/244#issuecomment-1935460878) why it's not available on the App Store.
+Butterfly’ın iOS için bir önizleme sürümü vardır. [Buradan](https://butterfly.linwood.dev/downloads/ios) indirebilirsiniz. App Store’da neden bulunmadığını [buradan](https://github.com/LinwoodDev/Butterfly/issues/244#issuecomment-1935460878) öğrenebilirsiniz.
 
 ## Masaüstü
 
@@ -60,10 +60,9 @@ Butterfly is available on iOS as preview. Click [here](https://butterfly.linwood
 
 > [#238](https://github.com/LinwoodDev/Butterfly/issues/238)
 
-See [Stylus support](/docs/v2/stylus-support/) for current behavior, settings, and issue links.
+Güncel davranış, ayarlar ve sorun bağlantıları için [Kalem desteği](/docs/v2/stylus-support/) bölümüne bakın.
 
 Flutter çerçevesi tarafından sağlanan girdiyi kullanıyorum.
-There are already issues to track it:
-Linux: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
+Linux’ta bu sorunu [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209) üzerinden takip edebilirsiniz.
 
 Bu konular biraz eski. Web sürümü şuan iyi çalışmalıdır.

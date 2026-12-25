@@ -1,11 +1,11 @@
-Butterfly is an open-source app for people who think better with space around their ideas. Instead of writing everything from top to bottom on a fixed page, you get an endless workspace where you can place notes, sketches, diagrams, images, and documents wherever they make sense.
+Butterfly 是一款開放原始碼應用程式，讓你有充足的空間發揮創意。在無限延伸的工作區裡，你可以依照內容之間的關聯自由擺放筆記、草圖、圖表、圖片與文件，不受固定頁面大小或書寫順序限制。
 
-Use it for class notes, meeting notes, research, math, worksheets, planning, whiteboarding, storyboards, product sketches, or any project that starts messy and needs room to grow. Write by hand with a stylus, touch, or mouse, type text and Markdown, add shapes and lines, place images and photos, import PDFs, SVGs, and image files, then export your work as PDF, SVG, images, or portable Butterfly files.
+無論是課堂筆記、會議紀錄、研究、數學演算、學習單、專案規劃、白板討論、分鏡腳本或產品草圖，零散的想法都能在這裡逐漸成形。你可以用觸控筆、手指或滑鼠書寫，輸入文字和 Markdown，加入圖形、線條與相片，匯入 PDF、SVG 和圖片，再將作品匯出為 PDF、SVG、圖片或方便攜帶的 Butterfly 檔案。
 
-Butterfly tries to stay out of your way while you work. Recent files, quick-start templates, search, folders, imports, page navigation, and tool settings are close when you need them, but the document stays at the center. You can begin with a plain page, ruled paper, a grid, dotted paper, music paper, or your own template.
+Butterfly 讓你專心創作。最近使用的檔案、快速入門範本、搜尋、資料夾、匯入、頁面導覽和工具設定都隨手可得，文件始終是焦點。可以從空白頁、橫線紙、方格紙、點陣紙、五線譜紙或自訂範本開始。
 
-As your document grows, Butterfly gives you ways to keep it understandable. Split work into pages and page folders, use layers, mark important places with areas and waypoints, save reusable parts in packs, and keep palettes and text styles ready for the next document. Almost everything you add remains editable, so you can move, resize, recolor, reorder, and refine your work later instead of starting over.
+即使文件內容越來越多，Butterfly 也能幫你維持條理。將頁面分組放入資料夾，使用圖層，透過區域與定位點標記重要位置，將可重複使用的內容存入資源包，並為下一份文件保留調色盤和文字樣式。加入的內容幾乎都能隨時移動、縮放、更改顏色、調整順序和修飾細節，無須從頭開始。
 
-Your files stay under your control. 您的文件由您掌控。離線工作、在裝置上儲存文件、選擇不同的資料目錄，或者如果您想要自己的同步設置，請連接 WebDAV 和 Nextcloud。不需要帳戶，不需要訂閱，也不需要專有雲端。 There is no required account, no required subscription, and no required proprietary cloud.
+檔案始終由你掌管。你可以離線工作，將文件儲存在裝置上，選擇其他資料目錄，或透過 WebDAV 和 Nextcloud 自行設定同步。無須註冊帳號、付費訂閱或使用指定的雲端服務。
 
-Butterfly 是免費的，經過社區翻譯，可在手機、平板電腦、桌上型電腦和網路上使用，並根據 AGPL-3.0 許可證公開開發。
+Butterfly 免費提供手機、平板電腦、電腦和網頁版，由社群翻譯，採用 AGPL-3.0 授權條款公開開發。

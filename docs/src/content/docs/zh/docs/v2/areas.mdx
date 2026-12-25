@@ -1,5 +1,5 @@
 ---
-title: 地区
+title: 区域
 ---
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
@@ -8,49 +8,49 @@ import logo from '/public/img/logo.svg';
 
 ## 简介
 
-![Area](area.png)
+![区域](area.png)
 
-Areas are a way to create sections of the canvas. Areas have many useful features, such as the ability to export only the contents of an area, as if it was a separate page. You can also "enter" an area, which restricts editing tools to the area, allowing you to safely work in the area without affecting anything outside of it.
+使用区域可以将画布划分成多个部分。区域有许多用途。例如，您可以像导出独立页面一样，只导出某个区域的内容。您还可以“进入”区域，让编辑工具只在区域内生效，避免影响区域外的内容。
 
-## Creating Areas
+## 创建区域
 
-With the [<Monitor className="inline-icon"/> Area tool](../tools/area) selected, draw a rectangle anywhere on the canvas to define a new area. If you do not have the Area tool on your toolbar, see [Customizing the Toolbar](../intro#customizing-the-toolbar).
+选择 [<Monitor className="inline-icon"/> 区域工具](../tools/area)，在画布任意位置绘制矩形以创建区域。如果工具栏中没有区域工具，请参阅[自定义工具栏](../intro#customizing-the-toolbar)。
 
-After creating an area, you can activate its features using the [Context Menu](#the-context-menu).
+创建区域后，可通过[上下文菜单](#the-context-menu)使用相关功能。
 
-## The Context Menu \{#the-context-menu\}
+## 上下文菜单 \{#the-context-menu\}
 
 <Tabs syncKey="platform">
     <TabItem label="Desktop">
-    You can open the context menu by either right-clicking an area or using the <Monitor className="inline-icon"/> Area section of the Navigator on the left side of the screen.
+    右键点击区域，或使用屏幕左侧导航器中的 <Monitor className="inline-icon"/> 区域部分，即可打开上下文菜单。
     </TabItem>
     <TabItem label="Tablet">
-    You can open the context menu by either long-tapping an area or using the <Monitor className="inline-icon"/> Area section of the Navigator on the left side of the screen.
+    长按区域，或使用屏幕左侧导航器中的 <Monitor className="inline-icon"/> 区域部分，即可打开上下文菜单。
     </TabItem>
     <TabItem label="Mobile">
-    You can open the context menu by either long-tapping an area or using the <Monitor className="inline-icon"/> Area section in the <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly menu.
+    长按区域，或使用 <Monitor className="inline-icon"/> 区域部分（位于 <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly 菜单中），即可打开上下文菜单。
     </TabItem>
 </Tabs>
 
-The context menu has the following options:
+上下文菜单包含以下选项：
 
-- <TextT className="inline-icon"/> `Rename` - Change the name of the area.
-- <SignIn className="inline-icon"/> `Enter the area` - Activate the area, restricting edits to only the contents contained in the area. After entering an area, select this option again to exit it.
-- <Trash className="inline-icon"/> `Delete` - Delete the area. This does **not** delete the content within the area.
-- <Faders className="inline-icon"/> `Properties` - Change the dimensions of the area.
-- <Folder className="inline-icon"/> `Change collection` - Change which [collection](../tools/collection) the area belongs to.
-- <Stack className="inline-icon"/> `Convert to layer` - Move the contents of the area to a new [layer](../layers).
-- <Export className="inline-icon"/> `Export` - Export the content of the selected area. See [Exporting](../exporting/) for other output formats.
-- <PlusCircle className="inline-icon"/> `Add to pack` - Add the area to a [pack](../pack).
+- <TextT className="inline-icon"/> `重命名`：更改区域名称。
+- <SignIn className="inline-icon"/> `进入区域`：激活区域，只允许编辑区域内的内容。进入区域后，再次选择此项即可退出。
+- <Trash className="inline-icon"/> `删除`：删除区域。此操作**不会**删除区域内的内容。
+- <Faders className="inline-icon"/> `属性`：更改区域尺寸。
+- <Folder className="inline-icon"/> `更改集合`：更改区域所属的[集合](../tools/collection)。
+- <Stack className="inline-icon"/> `转换为图层`：将区域内容移到新[图层](../layers)。
+- <Export className="inline-icon"/> `导出`：导出所选区域的内容。其他输出格式请参阅[导出](../exporting/)。
+- <PlusCircle className="inline-icon"/> `添加到资源包`：将区域添加到[资源包](../pack)。
 
-## Exiting an Area
+## 退出区域
 
-After entering an area, you can leave it by doing any of the following:
+进入区域后，可以通过以下任一方式退出：
 
-- Tap the <SignOut className="inline-icon"/> button in the app bar.
-- Tap the <SignOut className="inline-icon"/> button in the <Monitor className="inline-icon"/> Area section of the Navigator.
-- Select the <Monitor className="inline-icon"/> Area tool, open the context menu, and then tap <SignOut className="inline-icon"/> Exit the Area.
+- 点击应用栏中的 <SignOut className="inline-icon"/> 按钮。
+- 点击 <SignOut className="inline-icon"/> 按钮（位于导航器的 <Monitor className="inline-icon"/> 区域部分）。
+- 选择 <Monitor className="inline-icon"/> 区域工具，打开上下文菜单，然后点击 <SignOut className="inline-icon"/> 退出区域。
 
-## Configuring the Area Tool
+## 配置区域工具
 
-You can configure the Area tool by selecting the <Monitor className="inline-icon"/> Area tool in the toolbar and then clicking it again. See [Area Tool: Configuration](../tools/area#configuration) for more information.
+选中工具栏中的 <Monitor className="inline-icon"/> 区域工具，再次点击即可配置。详情请参阅[区域工具配置](../tools/area#configuration)。

@@ -1,32 +1,32 @@
 ---
-title: Area tool
+title: Area
 ---
 
-The area tool allows you to create, edit and remove areas.
+Met die gebiedsgereedskap kan jy gebiede skep, redigeer en verwyder.
 
-For an overview of how areas work, see [Areas](../../areas).
+Sien [Gebiede](../../areas) vir ’n oorsig van hoe gebiede werk.
 
 ## Aksies
 
-|         Muis        |     Raak     |       Action      |
-| :-----------------: | :----------: | :---------------: |
-| Left click and drag | Tap and drag | Create a new area |
-|     Middle click    |  Two fingers |    Move canvas    |
-|     Right click     |   Long tap   |     Edit area     |
+|        Muis        |     Raak     |        Aksie        |
+| :----------------: | :----------: | :-----------------: |
+| Linksklik en sleep | Tik en sleep | Skep ’n nuwe gebied |
+|     Middelklik     | Twee vingers |    Skuif die doek   |
+|      Regsklik      |  Tik en hou  |   Wysig die gebied  |
 
-## Configuration {#configuration}
+## Instellings {#configuration}
 
-|          Property |     Default    | Beskrywing                                                                                                                                                                                                                                                                                                                                                                                                       |
-| ----------------: | :------------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|      Vra vir naam |      false     | Whether a name prompt will appear before creation.                                                                                                                                                                                                                                                                                                                                               |
-|             Color | Nie gestel nie | Optional color used to display the area.                                                                                                                                                                                                                                                                                                                                                         |
-| Voorafinstellings |      none      | Size and aspect ratio presets in the area size controls.                                                                                                                                                                                                                                                                                                                                         |
-|             Wydte |       `0`      | The fixed width for new areas. If set to `0`, this setting will be ignored.                                                                                                                                                                                                                                                                                                      |
-|            Hoogte |       `0`      | The fixed height for new areas. If set to `0`, this setting will be ignored.                                                                                                                                                                                                                                                                                                     |
-|   Aspekverhouding |       `0`      | The fixed aspect ratio for new areas. Select a preset from the segmented control or enter a custom value in the input field. An aspect ratio is defined as width / height, so values less than `1` will be taller than they are wide, and values greater than `1` will be wider than they are tall. If set to `0`, this setting will be ignored. |
+|          Eienskap |     Verstek    | Beskrywing                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| ----------------: | :------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|      Vra vir naam |      false     | Of jy voor die skepping om ’n naam gevra word.                                                                                                                                                                                                                                                                                                                                                                                                                    |
+|             Kleur | Nie gestel nie | Opsionele kleur waarin die gebied vertoon word.                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| Voorafinstellings |      geen      | Voorafinstellings vir grootte en aspekverhouding by die kontroles vir gebiedsgrootte.                                                                                                                                                                                                                                                                                                                                                                             |
+|             Wydte |       `0`      | Die vaste wydte van nuwe gebiede. As die waarde `0` is, word hierdie instelling geïgnoreer.                                                                                                                                                                                                                                                                                                                                                       |
+|            Hoogte |       `0`      | Die vaste hoogte van nuwe gebiede. As die waarde `0` is, word hierdie instelling geïgnoreer.                                                                                                                                                                                                                                                                                                                                                      |
+|   Aspekverhouding |       `0`      | Die vaste aspekverhouding van nuwe gebiede. Kies ’n voorafinstelling uit die groep knoppies of voer ’n pasgemaakte waarde in die invoerveld in. Die aspekverhouding is die wydte gedeel deur die hoogte. By waardes kleiner as `1` is die gebied hoër as wat dit breed is, en by waardes groter as `1` is dit breër as wat dit hoog is. As die waarde `0` is, word hierdie instelling geïgnoreer. |
 
-There are three aspect ratio presets:
+Daar is drie vooraf ingestelde aspekverhoudings:
 
-- Square (1:1)
-- Page portrait (1/sqrt(2)) - This is the default aspect ratio of an A4 page in portrait mode.
-- Page landscape (sqrt(2)) - This is the default aspect ratio of an A4 page in landscape mode.
+- Vierkant (1:1)
+- Portretformaat (1/sqrt(2)) - Die verstekaspekverhouding van ’n A4-bladsy in portretformaat.
+- Landskapformaat (sqrt(2)) - Die verstekaspekverhouding van ’n A4-bladsy in landskapformaat.

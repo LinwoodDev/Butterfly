@@ -2,8 +2,8 @@
 title: Upota
 ---
 
-Embedding is a simple way to include the app in your website.
-Add the following code to your website:
+Upottamalla voit helposti lisätä sovelluksen verkkosivustollesi.
+Lisää sivustollesi seuraava koodi:
 
 ```html
 <iframe
@@ -17,38 +17,45 @@ Add the following code to your website:
 
 ## Valinnat
 
-| Valinta    | Tyyppi                                                                                                     | Oletus  | Kuvaus                                                                                                                                                                      |
-| ---------- | ---------------------------------------------------------------------------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| tallenna   | Boolean (true, false)                                                                   | true    | Enable save. If disabled, only an exit button will be shown                                                                                                 |
-| editable   | Boolean (true, false)                                                                   | true    | Enable editing. If disabled, the document will be read-only                                                                                                 |
-| fullScreen | String (enabled, layoutOnly, startInLayout, forced, disabled)                           | enabled | Configure full-screen behavior. Embeds never enter browser or system full screen automatically                                                              |
-| kieli      | Merkkijono (..., järjestelmä, käyttäjä) | user    | Language of the document. If system, the language will be detected from the browser. If user, the language will set to the users preference |
-| fileName   | String                                                                                                     |         | Display this file name in the embed title. It is visual only and does not change the document metadata                                                      |
+| Valinta    | Tyyppi                                                                                        | Oletus  | Kuvaus                                                                                                                                                       |
+| ---------- | --------------------------------------------------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| save       | Boolean (true, false)                                                      | true    | Salli tallentaminen. Jos asetus on pois käytöstä, vain poistumispainike näkyy                                                                |
+| editable   | Boolean (true, false)                                                      | true    | Salli muokkaaminen. Jos asetus on pois käytöstä, asiakirjaa voi vain lukea                                                                   |
+| fullScreen | String (enabled, layoutOnly, startInLayout, forced, disabled)              | enabled | Määritä koko näytön tilan toiminta. Upotus ei koskaan siirry automaattisesti selaimen tai järjestelmän koko näytön tilaan                    |
+| language   | String (..., system, user) | user    | Asiakirjan kieli. Arvolla system kieli tunnistetaan selaimen perusteella. Arvolla user käytetään käyttäjän valitsemaa kieltä |
+| fileName   | String                                                                                        |         | Näytä tämä tiedostonimi upotuksen otsikossa. Nimi vaikuttaa vain näkymään eikä muuta asiakirjan metatietoja                                  |
 
-### Full-screen modes
+### Koko näytön tilat
 
-| Arvo          | Initial layout | Toggle | Browser/system full screen |
-| ------------- | -------------- | ------ | -------------------------- |
-| enabled       | Normaali       | Kyllä  | When enabled by the user   |
-| layoutOnly    | Normaali       | Kyllä  | Ei Koskaan                 |
-| startInLayout | Koko näyttö    | Kyllä  | Ei Koskaan                 |
-| forced        | Koko näyttö    | Ei     | Ei Koskaan                 |
-| disabled      | Normaali       | Ei     | Ei Koskaan                 |
+| Arvo          | Alkuasettelu | Kytkin | Selaimen tai järjestelmän koko näytön tila |
+| ------------- | ------------ | ------ | ------------------------------------------ |
+| enabled       | Normaali     | Kyllä  | Kun käyttäjä ottaa sen käyttöön            |
+| layoutOnly    | Normaali     | Kyllä  | Ei koskaan                                 |
+| startInLayout | Koko näyttö  | Kyllä  | Ei koskaan                                 |
+| forced        | Koko näyttö  | Ei     | Ei koskaan                                 |
+| disabled      | Normaali     | Ei     | Ei koskaan                                 |
 
-## Messaging
+## Viestinvälitys
 
-The embed uses browser `postMessage` events. Only the direct parent window can
-send commands. Butterfly pins the parent's HTTP(S) origin from the referrer or,
-when the referrer is unavailable, the first parent message. With no referrer,
-send a command such as `getViewState` before expecting automatic notifications.
-Messages from other windows, changed parent origins, and opaque origins are
-ignored. Send messages to the iframe with
-`iframe.contentWindow.postMessage({ type, message }, origin)`. Butterfly sends
-messages back to the parent window with the same shape:
+Upotus käyttää selaimen `postMessage`-tapahtumia. Vain välitön pääikkuna voi
+lähettää komentoja. Butterfly lukitsee pääikkunan HTTP(S)-alkuperän viittaustiedon perusteella tai,
+jos HTTP(S)-viittaustietoa ei ole, pääikkunan ensimmäisen tunnistetun komennon perusteella.
+Muista ikkunoista tai muuttuneista alkuperistä tulevat viestit ohitetaan.
+
+Jos selain jättää viittaustiedon pois, ota ilmoitukset käyttöön lähettämällä esimerkiksi
+komento `getViewState` heti muokkaimen latauduttua. Myös tiedostopohjaisen Joplin-paneelin alkuperä voi olla läpinäkymätön,
+jolloin sen arvoksi ilmoitetaan `"null"`. Butterfly hyväksyy tällaisen alkuperän vain,
+jos HTTP(S)-alkuperää ei ole lukittu. Tällöin vastaukset, myös asiakirjan tiedot, lähetetään välittömään pääikkunaan
+käyttäen kohdealkuperää `*`, koska selain ei voi kohdistaa viestejä
+läpinäkymättömään alkuperään nimellä.
+
+Lähetä viestejä iframe-kehykseen kutsulla
+`iframe.contentWindow.postMessage({ type, message }, origin)`. Butterfly lähettää viestit takaisin pääikkunaan
+samassa muodossa:
 `{ type: string, message?: unknown }`.
 
-See the [embedding example](/community/embed-example/) for a live page that sends
-messages to the iframe and listens for messages from it.
+[Upotusesimerkissä](/community/embed-example/) voit kokeilla sivua, joka lähettää viestejä
+iframe-kehykseen ja kuuntelee sieltä tulevia viestejä.
 
 ```html
 <iframe
@@ -135,15 +142,15 @@ messages to the iframe and listens for messages from it.
 </script>
 ```
 
-To load document bytes into the embed, send an array of byte values:
+Lataa asiakirjan tavut upotukseen lähettämällä tavuarvot taulukkona:
 
 ```javascript
 sendToButterfly('setData', documentBytes);
 ```
 
-The view is separate from the document bytes. To save and restore the same
-camera view, request `getViewState` and store its response with the bytes. Pass
-both to `setData` when loading the document:
+Näkymä pidetään erillään asiakirjan tavuista. Jos haluat tallentaa ja palauttaa saman kameranäkymän,
+kutsu metodia `getViewState` ja tallenna vastaus tavujen kanssa. Anna molemmat metodille `setData`,
+kun lataat asiakirjan:
 
 ```javascript
 // Use the message from the getViewState response, or a stored viewChange event.
@@ -153,12 +160,12 @@ sendToButterfly('setData', {
 });
 ```
 
-Sending both in one `setData` message applies the view after the replacement
-document loads. To move the current embed without replacing its document, use
-`setViewState` instead.
+Kun lähetät molemmat samassa `setData`-viestissä, näkymä otetaan käyttöön
+korvaavan asiakirjan latauduttua. Voit siirtää upotuksen nykyistä näkymää korvaamatta asiakirjaa
+käyttämällä metodia `setViewState`.
 
-To replace the current document with a new blank document without reloading the
-iframe, send either of these messages:
+Jos haluat korvata nykyisen asiakirjan uudella tyhjällä asiakirjalla lataamatta
+iframe-kehystä uudelleen, lähetä jompikumpi seuraavista viesteistä:
 
 ```javascript
 sendToButterfly('reset');
@@ -168,141 +175,144 @@ sendToButterfly('setData', null);
 
 ## Tapahtumat
 
-Listen for events with `window.addEventListener('message', ...)`.
+Kuuntele tapahtumia kutsulla `window.addEventListener('message', ...)`.
 
-### tallenna
+### save
 
-> The `save` event is emitted when the user clicks the save button.
-
-Parametrit:
-
-- `message` (Type `List<int>`): The data of the document.
-
-### poistu
-
-> The `exit` event is emitted when the user clicks the exit button.
+> Tapahtuma `save` lähetetään, kun käyttäjä napsauttaa tallennuspainiketta.
 
 Parametrit:
 
-- `message` (Type `List<int>`): The data of the document.
+- `message` (tyyppi `List<int>`): asiakirjan tiedot.
+
+### exit
+
+> Tapahtuma `exit` lähetetään, kun käyttäjä napsauttaa poistumispainiketta.
+
+Parametrit:
+
+- `message` (tyyppi `List<int>`): asiakirjan tiedot.
 
 ### change
 
-> The `change` event is emitted when the user changes the document.
+> Tapahtuma `change` lähetetään, kun käyttäjä muuttaa asiakirjaa.
 
 Parametrit:
 
-- `message` (Type `List<int>`): The data of the document.
+- `message` (tyyppi `List<int>`): asiakirjan tiedot.
 
 ### viewChange
 
-> The `viewChange` event is emitted after the camera position, zoom, or rotation changes. Events are debounced while the view is moving.
+> Tapahtuma `viewChange` lähetetään, kun kameran sijainti, zoomaus tai kierto muuttuu. Näkymän liikkuessa peräkkäiset tapahtumat yhdistetään.
 
 Parametrit:
 
-- `message` (Type `Object`): `{ x, y, zoom, rotation }` for the current view.
+- `message` (tyyppi `Object`): nykyisen näkymän arvot `{ x, y, zoom, rotation }`.
 
-## Menetelmät
+## Metodit
 
-Call methods with `iframe.contentWindow.postMessage(...)`. Methods that return
-data send another message back with the same `type`.
+Kutsu metodeja komennolla `iframe.contentWindow.postMessage(...)`. Tietoja palauttavat metodit lähettävät vastausviestin,
+jossa on sama `type`.
 
 ### getData
 
-> The `getData` method returns the data of the document.
+> Metodi `getData` palauttaa asiakirjan tiedot.
 
-No parameters.
-Returns: `List<int>`
+Ei parametreja.
+Palauttaa: `List<int>`
 
 ### getViewState
 
-> The `getViewState` method returns the current camera view.
+> Metodi `getViewState` palauttaa nykyisen kameranäkymän.
 
-No parameters.
-Returns: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
-`x` and `y` are document coordinates of the view origin, `zoom` is a scale
-between `0.1` and `10`, and `rotation` is in radians.
+Ei parametreja.
+Palauttaa: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
+`x` ja `y` ovat näkymän origon koordinaatit asiakirjassa.
+`zoom` on mittakaava väliltä `0.1`–`10` ja `rotation` on kiertokulma radiaaneina.
 
 ### setViewState
 
-> The `setViewState` method moves the current camera without changing the document.
+> Metodi `setViewState` siirtää nykyistä kameraa muuttamatta asiakirjaa.
 
 Parametrit:
 
-- `viewState` (Type `Object`): `{ x, y, zoom, rotation }`. All fields are required and must be finite numbers. Zoom must be between `0.1` and `10`.
+- `viewState` (tyyppi `Object`): `{ x, y, zoom, rotation }`. Kaikki kentät ovat pakollisia, ja niiden arvon on oltava äärellinen luku. Zoomauksen on oltava välillä `0.1`–`10`.
 
 ### getThumbnail
 
-> The `getThumbnail` method returns the document's captured thumbnail without rendering the canvas.
+> Metodi `getThumbnail` palauttaa asiakirjasta tallennetun pikkukuvan renderöimättä piirtoaluetta.
 
-Pass `"png"` or `{ format: "png" }` to receive a Base64 encoded PNG. Pass
-`"svg"` or `{ format: "svg" }` to receive an SVG containing the captured PNG.
-The SVG is a raster image wrapper, not a vector rendering. If the document has
-no captured thumbnail, the response is `null`. Use `render` or `renderSVG` to
-export the current canvas view instead.
+Anna arvoksi `"png"` tai `{ format: "png" }` saadaksesi Base64-koodatun PNG-kuvan. Anna arvoksi
+`"svg"` tai `{ format: "svg" }` saadaksesi tallennetun PNG-kuvan sisältävän SVG-kuvan.
+SVG sisältää rasterikuvan, joten kyseessä ei ole vektorigrafiikka. Jos asiakirjasta ei ole tallennettu pikkukuvaa,
+vastaus on `null`. Jos haluat viedä piirtoalueen nykyisen näkymän,
+käytä metodia `render` tai `renderSVG`.
 
-Returns: `String | null`
+Palauttaa: `String | null`
 
 ### setData
 
-> The `setData` method replaces the document, or creates a new blank document when passed `null`.
+> Metodi `setData` korvaa asiakirjan tai luo uuden tyhjän asiakirjan, jos annat arvoksi `null`.
 
 Parametrit:
 
-- `data` (Type `List<int> | { data: List<int>, viewState?: Object } | null`): The document bytes, an object containing the bytes and an optional camera view, or `null` to reset it. Invalid view states return an `error` message and leave the current document in place.
+- `data` (tyyppi `List<int> | { data: List<int>, viewState?: Object } | null`): asiakirjan tavut, tavut ja valinnaisen kameranäkymän sisältävä objekti tai `null` asiakirjan nollaamiseksi. Virheellinen näkymän tila palauttaa `error`-viestin ja jättää nykyisen asiakirjan ennalleen.
 
 ### reset
 
-> The `reset` method replaces the current document with a new blank document.
+> Metodi `reset` korvaa nykyisen asiakirjan uudella tyhjällä asiakirjalla.
 
-No parameters.
+Ei parametreja.
 
 ### render
 
-> The `render` method renders the document to a png image.
+> Metodi `render` renderöi asiakirjan PNG-kuvaksi.
 
-All parameters are optional. With no camera or size parameters, Butterfly
-exports the current visible canvas view. To export from the document origin,
-set `x: 0`, `y: 0`, `scale: 1`, and `rotation: 0` together with the desired
-output size.
+Kaikki parametrit ovat valinnaisia. Jos kamera- ja kokoparametreja ei anneta, Butterfly vie
+piirtoalueen nykyisen näkyvän osan. Jos haluat aloittaa viennin asiakirjan origosta,
+määritä haluamasi kuvan koon lisäksi `x: 0`, `y: 0`, `scale: 1` ja `rotation: 0`.
 
-Padding expands the output dimensions: the final width is `width + left + right`
-and the final height is `height + top + bottom`.
+Reunukset kasvattavat kuvan mittoja. Lopullinen leveys on `width + left + right`
+ja lopullinen korkeus `height + top + bottom`.
+
+Anna sekä metodille `render` että metodille `renderSVG` kamera-asetukset,
+mitat ja reunukset äärellisinä lukuina. Leveyden, korkeuden ja mittakaavan on oltava suurempia kuin nolla.
+Virheelliset asetukset tai epäonnistunut renderöinti palauttavat `error`-tapahtuman. Sen kenttä `message.method` yksilöi komennon,
+ja `message.message` kuvaa ongelman.
 
 Parametrit:
 
-| Parameter          | Tyyppi    | Oletus                  | Kuvaus                                                                                      |
-| ------------------ | --------- | ----------------------- | ------------------------------------------------------------------------------------------- |
-| `x`                | `Number`  | Current view x          | Document x position of the exported view.                                   |
-| `y`                | `Number`  | Current view y          | Document y position of the exported view.                                   |
-| `width`            | `Number`  | Current viewport width  | Output width in pixels.                                                     |
-| `height`           | `Number`  | Current viewport height | Output height in pixels.                                                    |
-| `scale`            | `Number`  | Current zoom            | Camera zoom used for the export.                                            |
-| `rotation`         | `Number`  | Current rotation        | Camera rotation in radians.                                                 |
-| `padding`          | `Object`  | All sides `0`           | Extra output pixels added with `top`, `right`, `bottom`, and `left` fields. |
-| `renderBackground` | `Boolean` | `true`                  | Whether to include the document background.                                 |
+| Parametri          | Tyyppi    | Oletus                   | Kuvaus                                                                           |
+| ------------------ | --------- | ------------------------ | -------------------------------------------------------------------------------- |
+| `x`                | `Number`  | Nykyisen näkymän x       | Vietävän näkymän x-koordinaatti asiakirjassa.                    |
+| `y`                | `Number`  | Nykyisen näkymän y       | Vietävän näkymän y-koordinaatti asiakirjassa.                    |
+| `width`            | `Number`  | Nykyisen näkymän leveys  | Tuloksen leveys pikseleinä.                                      |
+| `height`           | `Number`  | Nykyisen näkymän korkeus | Tuloksen korkeus pikseleinä.                                     |
+| `scale`            | `Number`  | Nykyinen zoomaus         | Viennissä käytettävä kameran zoomaus.                            |
+| `rotation`         | `Number`  | Nykyinen kierto          | Kameran kiertokulma radiaaneina.                                 |
+| `padding`          | `Object`  | Kaikki reunat `0`        | Kentillä `top`, `right`, `bottom` ja `left` lisättävät pikselit. |
+| `renderBackground` | `Boolean` | `true`                   | Sisällytetäänkö asiakirjan tausta.                               |
 
-Returns: `String` (Base64 encoded image)
+Paluuarvo: `String` (Base64-koodattu kuva)
 
 ### renderSVG
 
-> The `renderSVG` method renders the document to a svg image.
+> Metodi `renderSVG` renderöi asiakirjan SVG-kuvaksi.
 
-It accepts the same optional view parameters as `render`. Omitting them exports
-the current visible canvas view; explicitly setting an identity camera exports
-from the document origin.
+Se hyväksyy samat valinnaiset näkymäparametrit kuin `render`. Jos jätät ne pois, viennissä käytetään piirtoalueen nykyistä näkyvää osaa.
+Jos asetat kameran erikseen identiteettimuunnokseen, vienti alkaa asiakirjan origosta.
 
 Parametrit:
 
-| Parameter          | Tyyppi    | Oletus                  | Kuvaus                                                                                      |
-| ------------------ | --------- | ----------------------- | ------------------------------------------------------------------------------------------- |
-| `x`                | `Number`  | Current view x          | Document x position of the exported view.                                   |
-| `y`                | `Number`  | Current view y          | Document y position of the exported view.                                   |
-| `width`            | `Number`  | Current viewport width  | Output width in pixels.                                                     |
-| `height`           | `Number`  | Current viewport height | Output height in pixels.                                                    |
-| `scale`            | `Number`  | Current zoom            | Camera zoom used for the export.                                            |
-| `rotation`         | `Number`  | Current rotation        | Camera rotation in radians.                                                 |
-| `padding`          | `Object`  | All sides `0`           | Extra output pixels added with `top`, `right`, `bottom`, and `left` fields. |
-| `renderBackground` | `Boolean` | `true`                  | Whether to include the document background.                                 |
+| Parametri          | Tyyppi    | Oletus                   | Kuvaus                                                                           |
+| ------------------ | --------- | ------------------------ | -------------------------------------------------------------------------------- |
+| `x`                | `Number`  | Nykyisen näkymän x       | Vietävän näkymän x-koordinaatti asiakirjassa.                    |
+| `y`                | `Number`  | Nykyisen näkymän y       | Vietävän näkymän y-koordinaatti asiakirjassa.                    |
+| `width`            | `Number`  | Nykyisen näkymän leveys  | Tuloksen leveys pikseleinä.                                      |
+| `height`           | `Number`  | Nykyisen näkymän korkeus | Tuloksen korkeus pikseleinä.                                     |
+| `scale`            | `Number`  | Nykyinen zoomaus         | Viennissä käytettävä kameran zoomaus.                            |
+| `rotation`         | `Number`  | Nykyinen kierto          | Kameran kiertokulma radiaaneina.                                 |
+| `padding`          | `Object`  | Kaikki reunat `0`        | Kentillä `top`, `right`, `bottom` ja `left` lisättävät pikselit. |
+| `renderBackground` | `Boolean` | `true`                   | Sisällytetäänkö asiakirjan tausta.                               |
 
-Returns: `String` (SVG)
+Palauttaa: `String` (SVG)

@@ -1,13 +1,12 @@
 ---
-title: Full screen tool
+title: Ecran complet
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 Instrument care poate fi activat și dezactivat]
 
-This is a special tool.
-It can't be selected and will run the action immediately when you click on it.
+Acesta este un instrument special.
+Nu poate fi selectată. Acțiunea se execută imediat ce apeși pe ea.
 
 :::
 
-Clicking this tool toggles full-screen mode. In full-screen mode, the sidebar and app bar are hidden
-to make more room for the canvas. A second click restores the previous state.
+Faceți clic pe acest instrument pentru a intra sau a ieși din modul ecran complet. În modul ecran complet, bara laterală și bara aplicației sunt ascunse pentru a oferi mai mult spațiu planșei. Faceți din nou clic pentru a reveni la vizualizarea anterioară.

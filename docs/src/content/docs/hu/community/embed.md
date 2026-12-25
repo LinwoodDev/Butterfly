@@ -1,9 +1,9 @@
 ---
-title: Embed
+title: Beágyazás
 ---
 
-Embedding is a simple way to include the app in your website.
-Add the following code to your website:
+Beágyazással egyszerűen beillesztheti az alkalmazást a webhelyébe.
+Adja hozzá a következő kódot a webhelyéhez:
 
 ```html
 <iframe
@@ -15,40 +15,47 @@ Add the following code to your website:
 ></iframe>
 ```
 
-## Options
+## Beállítások
 
-| Option     | Típus                                                                                         | Default | Leírás                                                                                                                                                                      |
-| ---------- | --------------------------------------------------------------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| mentés     | Boolean (true, false)                                                      | true    | Enable save. If disabled, only an exit button will be shown                                                                                                 |
-| editable   | Boolean (true, false)                                                      | true    | Enable editing. If disabled, the document will be read-only                                                                                                 |
-| fullScreen | String (enabled, layoutOnly, startInLayout, forced, disabled)              | enabled | Configure full-screen behavior. Embeds never enter browser or system full screen automatically                                                              |
-| language   | String (..., system, user) | user    | Language of the document. If system, the language will be detected from the browser. If user, the language will set to the users preference |
-| fileName   | String                                                                                        |         | Display this file name in the embed title. It is visual only and does not change the document metadata                                                      |
+| Beállítás  | Típus                                                                                         | Alapértelmezett | Leírás                                                                                                                                                                     |
+| ---------- | --------------------------------------------------------------------------------------------- | --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| save       | Boolean (true, false)                                                      | true            | A mentés engedélyezése. Ha letiltja, csak a kilépés gomb jelenik meg                                                                                       |
+| editable   | Boolean (true, false)                                                      | true            | A szerkesztés engedélyezése. Ha letiltja, a dokumentum csak olvasható lesz                                                                                 |
+| fullScreen | String (enabled, layoutOnly, startInLayout, forced, disabled)              | enabled         | A teljes képernyős mód működésének beállítása. A beágyazott alkalmazás soha nem vált automatikusan a böngésző vagy a rendszer teljes képernyős módjára     |
+| language   | String (..., system, user) | user            | A dokumentum nyelve. A system értéknél a böngésző nyelve lesz érvényes. A user értéknél a felhasználó által választott nyelv lesz érvényes |
+| fileName   | String                                                                                        |                 | Ez a fájlnév jelenjen meg a beágyazott alkalmazás címsorában. Csak a megjelenítésre hat, a dokumentum metaadatait nem módosítja                            |
 
-### Full-screen modes
+### Teljes képernyős módok
 
-| Value         | Initial layout | Toggle | Browser/system full screen |
-| ------------- | -------------- | ------ | -------------------------- |
-| enabled       | Normál         | Igen   | When enabled by the user   |
-| layoutOnly    | Normál         | Igen   | Soha                       |
-| startInLayout | Full screen    | Igen   | Soha                       |
-| forced        | Full screen    | Nem    | Soha                       |
-| disabled      | Normál         | Nem    | Soha                       |
+| Érték         | Kezdeti elrendezés | Kapcsoló | A böngésző vagy a rendszer teljes képernyős módja |
+| ------------- | ------------------ | -------- | ------------------------------------------------- |
+| enabled       | Normál             | Igen     | Ha a felhasználó bekapcsolja                      |
+| layoutOnly    | Normál             | Igen     | Soha                                              |
+| startInLayout | Teljes képernyő    | Igen     | Soha                                              |
+| forced        | Teljes képernyő    | Nem      | Soha                                              |
+| disabled      | Normál             | Nem      | Soha                                              |
 
-## Messaging
+## Üzenetküldés
 
-The embed uses browser `postMessage` events. Only the direct parent window can
-send commands. Butterfly pins the parent's HTTP(S) origin from the referrer or,
-when the referrer is unavailable, the first parent message. With no referrer,
-send a command such as `getViewState` before expecting automatic notifications.
-Messages from other windows, changed parent origins, and opaque origins are
-ignored. Send messages to the iframe with
-`iframe.contentWindow.postMessage({ type, message }, origin)`. Butterfly sends
-messages back to the parent window with the same shape:
+A beágyazott alkalmazás a böngésző `postMessage` eseményeit használja. Csak a közvetlen szülőablak
+küldhet parancsokat. A Butterfly a hivatkozó cím alapján rögzíti a szülőablak HTTP(S)-eredetét.
+Ha nincs HTTP(S) hivatkozó cím, az első felismert szülőablak-parancs eredetét használja.
+A más ablakokból vagy megváltozott eredetből érkező üzeneteket figyelmen kívül hagyja.
+
+Ha a böngésző kihagyja a hivatkozó címet, a szerkesztő betöltése után küldjön egy parancsot, például `getViewState` parancsot
+az értesítések engedélyezéséhez. Egy fájlalapú Joplin-panel
+eredete átlátszatlan is lehet, amit a böngésző `"null"` értékkel jelez. A Butterfly csak akkor fogadja el
+ezt az eredetet, ha nincs rögzített HTTP(S)-eredet. Ilyenkor a válaszok,
+a dokumentumadatokat is beleértve, `*` céleredettel jutnak el a közvetlen szülőablakhoz,
+mert a böngésző nem tud név szerint megcímezni egy átlátszatlan eredetet.
+
+Az iframe-nek így küldhet üzenetet:
+`iframe.contentWindow.postMessage({ type, message }, origin)`. A Butterfly ugyanilyen formátumú üzeneteket küld
+vissza a szülőablaknak:
 `{ type: string, message?: unknown }`.
 
-See the [embedding example](/community/embed-example/) for a live page that sends
-messages to the iframe and listens for messages from it.
+A [beágyazási példában](/community/embed-example/) egy működő oldal küld
+üzeneteket az iframe-nek, és figyeli a tőle érkező üzeneteket.
 
 ```html
 <iframe
@@ -135,15 +142,15 @@ messages to the iframe and listens for messages from it.
 </script>
 ```
 
-To load document bytes into the embed, send an array of byte values:
+A dokumentum bájtjainak betöltéséhez küldje el a bájtértékek tömbjét a beágyazott alkalmazásnak:
 
 ```javascript
 sendToButterfly('setData', documentBytes);
 ```
 
-The view is separate from the document bytes. To save and restore the same
-camera view, request `getViewState` and store its response with the bytes. Pass
-both to `setData` when loading the document:
+A nézet elkülönül a dokumentum bájtjaitól. Ha ugyanazt a kameranézetet szeretné menteni és visszaállítani,
+hívja meg a `getViewState` metódust, és tárolja a választ a bájtokkal együtt. A dokumentum betöltésekor
+mindkettőt adja át a `setData` metódusnak:
 
 ```javascript
 // Use the message from the getViewState response, or a stored viewChange event.
@@ -153,12 +160,12 @@ sendToButterfly('setData', {
 });
 ```
 
-Sending both in one `setData` message applies the view after the replacement
-document loads. To move the current embed without replacing its document, use
-`setViewState` instead.
+Ha mindkettőt egyetlen `setData` üzenetben küldi el, a nézet az új
+dokumentum betöltése után lép érvénybe. Ha a beágyazott nézetet a dokumentum cseréje nélkül szeretné mozgatni, használja
+a `setViewState` metódust.
 
-To replace the current document with a new blank document without reloading the
-iframe, send either of these messages:
+Ha az iframe újratöltése nélkül szeretné új, üres dokumentumra cserélni az aktuálisat,
+küldje el az alábbi üzenetek egyikét:
 
 ```javascript
 sendToButterfly('reset');
@@ -166,143 +173,148 @@ sendToButterfly('reset');
 sendToButterfly('setData', null);
 ```
 
-## Events
+## Események
 
-Listen for events with `window.addEventListener('message', ...)`.
+Az eseményeket a `window.addEventListener('message', ...)` hívással figyelheti.
 
-### mentés
+### save
 
-> The `save` event is emitted when the user clicks the save button.
+> A `save` esemény akkor következik be, amikor a felhasználó a mentés gombra kattint.
 
-Parameters:
+Paraméterek:
 
-- `message` (Type `List<int>`): The data of the document.
+- `message` (típus: `List<int>`): a dokumentum adatai.
 
-### kilépés
+### exit
 
-> The `exit` event is emitted when the user clicks the exit button.
+> Az `exit` esemény akkor következik be, amikor a felhasználó a kilépés gombra kattint.
 
-Parameters:
+Paraméterek:
 
-- `message` (Type `List<int>`): The data of the document.
+- `message` (típus: `List<int>`): a dokumentum adatai.
 
 ### change
 
-> The `change` event is emitted when the user changes the document.
+> A `change` esemény akkor következik be, amikor a felhasználó módosítja a dokumentumot.
 
-Parameters:
+Paraméterek:
 
-- `message` (Type `List<int>`): The data of the document.
+- `message` (típus: `List<int>`): a dokumentum adatai.
 
 ### viewChange
 
-> The `viewChange` event is emitted after the camera position, zoom, or rotation changes. Events are debounced while the view is moving.
+> A `viewChange` esemény a kamera helyzetének, nagyításának vagy elforgatásának módosulása után következik be. A nézet mozgatása közben a rendszer összevonja a gyorsan egymást követő eseményeket.
 
-Parameters:
+Paraméterek:
 
-- `message` (Type `Object`): `{ x, y, zoom, rotation }` for the current view.
+- `message` (típus: `Object`): az aktuális nézet `{ x, y, zoom, rotation }` értékei.
 
-## Methods
+## Metódusok
 
-Call methods with `iframe.contentWindow.postMessage(...)`. Methods that return
-data send another message back with the same `type`.
+A metódusokat a `iframe.contentWindow.postMessage(...)` hívással érheti el. Az adatokat visszaadó
+metódusok egy új üzenetben válaszolnak, azonos `type` értékkel.
 
 ### getData
 
-> The `getData` method returns the data of the document.
+> A `getData` metódus a dokumentum adatait adja vissza.
 
-No parameters.
-Returns: `List<int>`
+Nincsenek paraméterek.
+Visszatérési érték: `List<int>`
 
 ### getViewState
 
-> The `getViewState` method returns the current camera view.
+> A `getViewState` metódus az aktuális kameranézetet adja vissza.
 
-No parameters.
-Returns: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
-`x` and `y` are document coordinates of the view origin, `zoom` is a scale
-between `0.1` and `10`, and `rotation` is in radians.
+Nincsenek paraméterek.
+Visszatérési érték: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
+Az `x` és az `y` a nézet origójának dokumentumbeli koordinátái, a `zoom` egy
+`0.1` és `10` közötti méretarány, a `rotation` pedig radiánban értendő.
 
 ### setViewState
 
-> The `setViewState` method moves the current camera without changing the document.
+> A `setViewState` metódus a dokumentum módosítása nélkül mozgatja az aktuális kamerát.
 
-Parameters:
+Paraméterek:
 
-- `viewState` (Type `Object`): `{ x, y, zoom, rotation }`. All fields are required and must be finite numbers. Zoom must be between `0.1` and `10`.
+- `viewState` (típus: `Object`): `{ x, y, zoom, rotation }`. Minden mező kötelező, és csak véges számot tartalmazhat. A nagyításnak `0.1` és `10` közé kell esnie.
 
 ### getThumbnail
 
-> The `getThumbnail` method returns the document's captured thumbnail without rendering the canvas.
+> A `getThumbnail` metódus a vászon kirajzolása nélkül adja vissza a dokumentum rögzített bélyegképét.
 
-Pass `"png"` or `{ format: "png" }` to receive a Base64 encoded PNG. Pass
-`"svg"` or `{ format: "svg" }` to receive an SVG containing the captured PNG.
-The SVG is a raster image wrapper, not a vector rendering. If the document has
-no captured thumbnail, the response is `null`. Use `render` or `renderSVG` to
-export the current canvas view instead.
+Base64-kódolású PNG lekéréséhez adja át a `"png"` vagy a `{ format: "png" }` értéket. A rögzített PNG-t tartalmazó SVG lekéréséhez adja át
+az `"svg"` vagy a `{ format: "svg" }` értéket.
+Az SVG raszterképet tartalmaz, a kép nem alakul át vektorgrafikává. Ha a dokumentumhoz
+nincs rögzített bélyegkép, a válasz `null`. A vászon aktuális nézetének
+exportálásához használja a `render` vagy a `renderSVG` metódust.
 
-Returns: `String | null`
+Visszatérési érték: `String | null`
 
 ### setData
 
-> The `setData` method replaces the document, or creates a new blank document when passed `null`.
+> A `setData` metódus lecseréli a dokumentumot, `null` érték átadásakor pedig új, üres dokumentumot hoz létre.
 
-Parameters:
+Paraméterek:
 
-- `data` (Type `List<int> | { data: List<int>, viewState?: Object } | null`): The document bytes, an object containing the bytes and an optional camera view, or `null` to reset it. Invalid view states return an `error` message and leave the current document in place.
+- `data` (típus: `List<int> | { data: List<int>, viewState?: Object } | null`): a dokumentum bájtjai, a bájtokat és opcionálisan egy kameranézetet tartalmazó objektum, vagy alaphelyzetbe állításhoz `null`. Érvénytelen nézetállapot esetén a válasz `error` üzenet, az aktuális dokumentum pedig változatlan marad.
 
 ### reset
 
-> The `reset` method replaces the current document with a new blank document.
+> A `reset` metódus új, üres dokumentumra cseréli az aktuálisat.
 
-No parameters.
+Nincsenek paraméterek.
 
 ### render
 
-> The `render` method renders the document to a png image.
+> A `render` metódus PNG-képként rajzolja ki a dokumentumot.
 
-All parameters are optional. With no camera or size parameters, Butterfly
-exports the current visible canvas view. To export from the document origin,
-set `x: 0`, `y: 0`, `scale: 1`, and `rotation: 0` together with the desired
-output size.
+Minden paraméter megadása választható. Ha nem ad meg kamera- vagy méretparamétereket, a Butterfly
+a vászon éppen látható részét exportálja. A dokumentum origójából induló exportáláshoz
+adja meg az `x: 0`, `y: 0`, `scale: 1` és `rotation: 0` értékeket, valamint a kívánt
+kimeneti méretet.
 
-Padding expands the output dimensions: the final width is `width + left + right`
-and the final height is `height + top + bottom`.
+A belső margók növelik a kimeneti méretet. A végleges szélesség `width + left + right`,
+a végleges magasság `height + top + bottom`.
 
-Parameters:
+A `render` és a `renderSVG` esetén is véges számokat adjon meg a kamerabeállításokhoz,
+méretekhez és belső margókhoz. A szélességnek, a magasságnak és a méretaránynak nullánál nagyobbnak kell lennie.
+Érvénytelen beállítás vagy sikertelen kirajzolás esetén `error` esemény érkezik. Az esemény `message.method` mezője
+azonosítja a parancsot, a `message.message` pedig leírja a problémát.
 
-| Parameter          | Típus     | Default                 | Leírás                                                                                      |
-| ------------------ | --------- | ----------------------- | ------------------------------------------------------------------------------------------- |
-| `x`                | `Number`  | Current view x          | Document x position of the exported view.                                   |
-| `y`                | `Number`  | Current view y          | Document y position of the exported view.                                   |
-| `width`            | `Number`  | Current viewport width  | Output width in pixels.                                                     |
-| `height`           | `Number`  | Current viewport height | Output height in pixels.                                                    |
-| `scale`            | `Number`  | Current zoom            | Camera zoom used for the export.                                            |
-| `rotation`         | `Number`  | Current rotation        | Camera rotation in radians.                                                 |
-| `padding`          | `Object`  | All sides `0`           | Extra output pixels added with `top`, `right`, `bottom`, and `left` fields. |
-| `renderBackground` | `Boolean` | `true`                  | Whether to include the document background.                                 |
+Paraméterek:
 
-Returns: `String` (Base64 encoded image)
+| Paraméter          | Típus     | Alapértelmezett                        | Leírás                                                                                           |
+| ------------------ | --------- | -------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `x`                | `Number`  | Az aktuális nézet x koordinátája       | Az exportált nézet x koordinátája a dokumentumban.                               |
+| `y`                | `Number`  | Az aktuális nézet y koordinátája       | Az exportált nézet y koordinátája a dokumentumban.                               |
+| `width`            | `Number`  | A látható terület jelenlegi szélessége | A kimenet szélessége képpontban.                                                 |
+| `height`           | `Number`  | A látható terület jelenlegi magassága  | A kimenet magassága képpontban.                                                  |
+| `scale`            | `Number`  | Jelenlegi nagyítás                     | Az exportáláskor használt kameranagyítás.                                        |
+| `rotation`         | `Number`  | Jelenlegi elforgatás                   | A kamera elforgatása radiánban.                                                  |
+| `padding`          | `Object`  | Minden oldalon `0`                     | A kimenethez a `top`, `right`, `bottom` és `left` mezőkkel hozzáadott képpontok. |
+| `renderBackground` | `Boolean` | `true`                                 | Tartalmazza-e a kimenet a dokumentum hátterét.                                   |
+
+Visszatérési érték: `String` (Base64-kódolású kép)
 
 ### renderSVG
 
-> The `renderSVG` method renders the document to a svg image.
+> A `renderSVG` metódus SVG-képként rajzolja ki a dokumentumot.
 
-It accepts the same optional view parameters as `render`. Omitting them exports
-the current visible canvas view; explicitly setting an identity camera exports
-from the document origin.
+Ugyanazokat a választható nézetparamétereket fogadja el, mint a `render`. Ha elhagyja őket, a vászon
+éppen látható része kerül a kimenetbe. Ha a kamerához egységtranszformációt állít be, az exportálás
+a dokumentum origójából indul.
 
-Parameters:
+Paraméterek:
 
-| Parameter          | Típus     | Default                 | Leírás                                                                                      |
-| ------------------ | --------- | ----------------------- | ------------------------------------------------------------------------------------------- |
-| `x`                | `Number`  | Current view x          | Document x position of the exported view.                                   |
-| `y`                | `Number`  | Current view y          | Document y position of the exported view.                                   |
-| `width`            | `Number`  | Current viewport width  | Output width in pixels.                                                     |
-| `height`           | `Number`  | Current viewport height | Output height in pixels.                                                    |
-| `scale`            | `Number`  | Current zoom            | Camera zoom used for the export.                                            |
-| `rotation`         | `Number`  | Current rotation        | Camera rotation in radians.                                                 |
-| `padding`          | `Object`  | All sides `0`           | Extra output pixels added with `top`, `right`, `bottom`, and `left` fields. |
-| `renderBackground` | `Boolean` | `true`                  | Whether to include the document background.                                 |
+| Paraméter          | Típus     | Alapértelmezett                        | Leírás                                                                                           |
+| ------------------ | --------- | -------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `x`                | `Number`  | Az aktuális nézet x koordinátája       | Az exportált nézet x koordinátája a dokumentumban.                               |
+| `y`                | `Number`  | Az aktuális nézet y koordinátája       | Az exportált nézet y koordinátája a dokumentumban.                               |
+| `width`            | `Number`  | A látható terület jelenlegi szélessége | A kimenet szélessége képpontban.                                                 |
+| `height`           | `Number`  | A látható terület jelenlegi magassága  | A kimenet magassága képpontban.                                                  |
+| `scale`            | `Number`  | Jelenlegi nagyítás                     | Az exportáláskor használt kameranagyítás.                                        |
+| `rotation`         | `Number`  | Jelenlegi elforgatás                   | A kamera elforgatása radiánban.                                                  |
+| `padding`          | `Object`  | Minden oldalon `0`                     | A kimenethez a `top`, `right`, `bottom` és `left` mezőkkel hozzáadott képpontok. |
+| `renderBackground` | `Boolean` | `true`                                 | Tartalmazza-e a kimenet a dokumentum hátterét.                                   |
 
-Returns: `String` (SVG)
+Visszatérési érték: `String` (SVG)

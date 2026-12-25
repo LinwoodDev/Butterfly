@@ -1,11 +1,11 @@
 ---
-title: Spacer tool
+title: Välike
 ---
 
-With this tool you can add space between elements by dragging where you want to add space. Note that [Areas](../../areas) are not affected by this tool. Only their content is.
+Tällä työkalulla voit lisätä tilaa elementtien väliin vetämällä kohdasta, johon haluat lisää tilaa. Huomaa, että työkalu ei vaikuta [alueisiin](../../areas). Se vaikuttaa vain niiden sisältöön.
 
 ## Asetukset
 
-| Ominaisuus | Oletus     | Kuvaus                                                                         |
-| ---------- | ---------- | ------------------------------------------------------------------------------ |
-| Suunta     | Vaakasuora | Choose whether the tool adds space horizontally or vertically. |
+| Ominaisuus | Oletus     | Kuvaus                                                                    |
+| ---------- | ---------- | ------------------------------------------------------------------------- |
+| Suunta     | Vaakasuora | Valitse, lisääkö työkalu tilaa vaaka- vai pystysuunnassa. |

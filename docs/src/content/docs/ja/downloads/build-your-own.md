@@ -2,38 +2,33 @@
 title: "自分で作ってください"
 ---
 
-1. Install git and the Flutter version specified in `app/pubspec.yaml`
+1. Git と `app/pubspec.yaml` で指定されたバージョンの Flutter をインストールします
 2. リポジトリを複製
 3. アプリのディレクトリに移動します
-4. フラッターツールを使用してアプリケーションをコンパイルする
+4. Flutter ツールでアプリをコンパイルします
    - `flutter build apk`
    - `flutter build appbundle`
-   - `flutter build web --wasm --no-deprecated-js-interop --release --no-web-resources-cdn`, then
-     `dart pub get -C ../tools` and `dart run ../tools/build_web_service_worker.dart` to enable offline loading
+   - [OneNote とオフライン利用に対応したウェブ版のビルド](/downloads/selfhosting#simple-server)
    - `flutter build linux`
    - `flutter build windows`
    - `flutter build ios --release --no-codesign`\
-     after that, create a folder named "Payload", copy Runner.app into it and zip the payload folder. Then rename ".zip" to ".ipa".
+   次に「Payload」というフォルダを作成し、Runner.app をその中にコピーしてから Payload フォルダを ZIP 形式で圧縮します。続いて拡張子を「.zip」から「.ipa」に変更します。
 5. コンパイルされたファイルはビルドディレクトリにあります
 
-## Offline builds
+## オフラインビルド
 
-The packaging helper separates preparing dependencies online from building with
-local dependencies. It supports Android, Linux, Windows, macOS, iOS, and web from
-one Dart command. Install the Flutter version specified in `app/pubspec.yaml` and
-[rustup](https://rustup.rs), plus the tools for your target:
+パッケージ作成ツールは、オンラインで依存関係を準備する工程と、ローカルの依存関係を使ってビルドする工程を分けています。 1 つの Dart コマンドで Android、Linux、Windows、macOS、iOS、ウェブに対応できます。 `app/pubspec.yaml` で指定されたバージョンの Flutter と [rustup](https://rustup.rs) に加え、対象プラットフォームに必要なツールをインストールしてください。
 
-| `--platform` | Build host               | Additional prerequisites                                                          | Output under `app/build/`                                             |
-| ------------ | ------------------------ | --------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| `android`    | Linux, Windows, or macOS | Java and Android SDK with accepted licenses                                       | `app/outputs/flutter-apk/app-<flavor>-release.apk`                    |
-| `linux`      | Linux                    | Flutter's Linux development libraries, CMake, Ninja, Clang, and libsecret headers | `linux/<arch>/<flavor>/release/bundle/`                               |
-| `windows`    | Windows                  | Visual Studio's Flutter desktop build tools                                       | `windows/<arch>/<flavor>/runner/Release/`                             |
-| `macos`      | macOS                    | Xcode and the project's Apple dependency tooling                                  | `macos/Build/Products/Release/butterfly.app`                          |
-| `ios`        | macOS                    | Xcode and the project's Apple dependency tooling                                  | `ios/iphoneos/Runner.app` (unsigned)               |
-| `web`        | Linux, Windows, or macOS | `wasm-pack` on PATH                                                               | `web/`, including the OneNote Wasm library and offline service worker |
+| `--platform` | ビルド環境                     | 追加の要件                                                          | `app/build/` 内の出力先                                 |
+| ------------ | ------------------------- | -------------------------------------------------------------- | -------------------------------------------------- |
+| `android`    | Linux、Windows、macOS のいずれか | Java とライセンスに同意済みの Android SDK                                  | `app/outputs/flutter-apk/app-<flavor>-release.apk` |
+| `linux`      | Linux                     | Flutter の Linux 開発用ライブラリ、CMake、Ninja、Clang、libsecret のヘッダーファイル | `linux/<arch>/<flavor>/release/bundle/`            |
+| `windows`    | Windows                   | Visual Studio の Flutter デスクトップアプリ用ビルドツール                       | `windows/<arch>/<flavor>/runner/Release/`          |
+| `macos`      | macOS                     | Xcode とプロジェクトで使用する Apple 向けの依存関係管理ツール                          | `macos/Build/Products/Release/butterfly.app`       |
+| `ios`        | macOS                     | Xcode とプロジェクトで使用する Apple 向けの依存関係管理ツール                          | `ios/iphoneos/Runner.app`（未署名）                     |
+| `web`        | Linux、Windows、macOS のいずれか | PATH に登録した `wasm-pack` 0.15.0  | `web/`（OneNote の Wasm ライブラリとオフライン用サービスワーカーを含む）     |
 
-Run these commands from the repository root, choosing the same platform for both
-steps. If omitted, `--platform` defaults to the host OS:
+リポジトリのルートで次のコマンドを実行し、両方の手順で同じプラットフォームを指定します。 `--platform` を省略すると、ホストの OS が使用されます。
 
 ```sh
 # Network access is needed for this step, including an initial release build.
@@ -44,56 +39,23 @@ dart tools/build_offline.dart prepare --platform android --flavor production
 dart tools/build_offline.dart build --platform android
 ```
 
-For example, use `--platform linux` for a Linux desktop bundle or `--platform web`
-for the web app. Use `--flavor nightly` for the nightly app; production is the
-default. The build command remembers the prepared flavor and architectures;
-changing them requires preparing again.
+たとえば、Linux デスクトップ向けのパッケージには `--platform linux`、ウェブアプリには `--platform web` を使います。ナイトリー版には `--flavor nightly` を指定します。既定は本番用です。ビルドコマンドは準備時のフレーバーとアーキテクチャを記憶します。変更する場合は準備をやり直してください。
 
-Additional `--dart-define=KEY=VALUE` options are remembered too. The build command
-also accepts `--analyze-size` and `--code-size-directory` for size reports.
+追加の `--dart-define=KEY=VALUE` オプションも記憶されます。ビルドコマンドでは、サイズレポート用の `--analyze-size` と `--code-size-directory` も指定できます。
 
-Android includes ARMv7, ARM64, and x86_64 by default. Pass
-`--target-platform android-arm64` to prepare a smaller APK. Linux and Windows
-default to the host architecture. Linux also accepts an explicit matching target,
-such as `--target-platform linux-arm64` on an ARM64 host. Windows uses the host
-architecture selected by Flutter. macOS prepares both Intel and Apple Silicon
-libraries, and iOS builds for ARM64 devices without code signing. The web build
-also prepares Rust nightly with `rust-src` for the OneNote Wasm compilation.
+Android では既定で ARMv7、ARM64、x86_64 が含まれます。 APK のサイズを抑えるには `--target-platform android-arm64` を指定して準備します。 Linux と Windows では既定でホストのアーキテクチャを使用します。 Linux ではホストと一致するターゲットを明示することもできます。たとえば ARM64 ホストでは `--target-platform linux-arm64` を指定します。 Windows では Flutter が選択したホストのアーキテクチャを使います。 macOS では Intel と Apple シリコンの両方のライブラリを準備します。iOS では ARM64 デバイス向けにコード署名なしでビルドします。ウェブ版のビルドではパーサーで固定した Rust ツールチェーンと `wasm32-unknown-unknown` ターゲットを使います。
 
-Dependencies are stored in `.offline-build/<platform>`, including a private Pub
-cache, Cargo cache, PDFium archives where used, and Android's Gradle cache.
-Use `--cache-dir /path/to/cache` on both commands to choose another location.
-Flutter and native SDK components, installed Rust toolchains, and native build
-tool caches remain in their installed locations. Keep these, the prepared cache,
-checkout, and platform build directories on the same machine between the two
-steps. Apple builds also need their prepared CocoaPods/Swift package dependencies;
-web builds need the prepared `wasm-pack` tools and their cache.
-Keep `tools/.dart_tool` and the helper's installed Pub dependencies available too.
-Invoke the script directly as shown above so Dart does not resolve dependencies
-automatically during the offline step.
+依存関係は `.offline-build/<platform>` に保存されます。専用の Pub キャッシュ、Cargo キャッシュ、必要な場合の PDFium アーカイブ、Android の Gradle キャッシュが含まれます。別の場所を使う場合は両方のコマンドで `--cache-dir /path/to/cache` を指定します。
+Flutter とネイティブ SDK のコンポーネント、インストール済みの Rust ツールチェーン、ネイティブビルドツールのキャッシュは元の場所に残ります。 2 つの工程の間は、これらに加えて準備したキャッシュ、チェックアウトしたソース、各プラットフォームのビルドディレクトリを同じマシンに残してください。 Apple 向けのビルドには準備済みの CocoaPods と Swift パッケージの依存関係も必要です。ウェブ向けには準備済みの `wasm-pack` ツールとそのキャッシュが必要です。
+`tools/.dart_tool` とツール用にインストールした Pub の依存関係も残してください。オフライン工程で Dart が依存関係を自動解決しないように、上記のとおりスクリプトを直接実行してください。
 
-The helper replaces the PDFium download hook only in its private Pub cache. It
-supports the Android, Linux, Windows, and macOS archive layouts; iOS retains its
-existing Core Graphics implementation, and web uses its packaged Wasm assets.
-During the offline build, Pub uses `--offline --enforce-lockfile`, Android's Gradle
-uses offline dependency resolution, and Cargo uses offline mode and a locked
-dependency graph.
-Changed lockfiles, build configuration, or PDFium archives require preparing again.
-Missing dependencies cause the build to fail. To verify that SDKs and other build
-tools also make no unexpected network requests, run the build with networking
-disabled while allowing loopback for local build tool processes.
+ツールが PDFium のダウンロードフックを置き換えるのは専用の Pub キャッシュ内だけです。 Android、Linux、Windows、macOS のアーカイブ構成に対応しています。iOS は既存の Core Graphics 実装を、ウェブは同梱の Wasm アセットを使用します。オフラインビルドでは、Pub は `--offline --enforce-lockfile` を使用し、Android の Gradle はオフラインで依存関係を解決します。Cargo はオフラインモードで固定済みの依存関係グラフを使用します。ロックファイル、ビルド設定、PDFium アーカイブを変更した場合は準備をやり直してください。依存関係が不足しているとビルドは失敗します。 SDK や他のビルドツールが予期しないネットワークリクエストを送らないことも確認するには、ローカルのビルドプロセスにループバック通信だけを許可し、ネットワークを無効にしてビルドします。
 
-The existing Android, Linux, Windows, macOS, iOS, and web CI jobs run the helper's
-prepare and build steps. Android reuses its legacy-packaging build for the offline
-check, and the x86_64 desktop jobs reuse their size-analysis builds. Other targets
-perform an incremental offline rebuild in the same job. Android, Linux, and web
-checks run with only loopback networking; Windows and Apple builds use the helper's
-offline dependency resolution with their prepared native tool caches.
+Android、Linux、Windows、macOS、iOS、ウェブの既存の CI ジョブでは、ツールの準備とビルドの両方を実行します。 Android のオフライン確認には従来方式のパッケージビルドを、x86_64 デスクトップのジョブにはサイズ分析用のビルドを再利用します。他のターゲットでは同じジョブ内でオフラインの増分リビルドを行います。 Android、Linux、ウェブの確認ではループバック通信のみを許可します。Windows と Apple 向けのビルドでは、準備済みのネイティブツールのキャッシュを使い、ツールがオフラインで依存関係を解決します。
 
-### Locally built PDFium
+### ローカルでビルドした PDFium
 
-Packagers can supply their own PDFium archives instead of downloading upstream
-binaries:
+パッケージ作成者は、配布元のバイナリをダウンロードせずに独自の PDFium アーカイブを指定できます。
 
 ```sh
 dart tools/build_offline.dart prepare --platform android \
@@ -101,26 +63,17 @@ dart tools/build_offline.dart prepare --platform android \
 dart tools/build_offline.dart build --platform android
 ```
 
-`PDFIUM_ARCHIVE_DIR` is an alternative to `--pdfium-dir`. The directory must contain
-the selected target's gzip-compressed tar archives:
+`PDFIUM_ARCHIVE_DIR` は `--pdfium-dir` の代わりに使用できます。このディレクトリには選択したターゲット用の gzip 圧縮 tar アーカイブが必要です。
 
-| Platform | Archive names                        | Library inside each archive |
-| -------- | ------------------------------------ | --------------------------- |
-| Android  | `pdfium-android-{arm,arm64,x64}.tgz` | `lib/libpdfium.so`          |
-| Linux    | `pdfium-linux-{arm64,x64}.tgz`       | `lib/libpdfium.so`          |
-| Windows  | `pdfium-win-{arm64,x64}.tgz`         | `bin/pdfium.dll`            |
-| macOS    | `pdfium-mac-{arm64,x64}.tgz`         | `lib/libpdfium.dylib`       |
+| プラットフォーム | アーカイブ名                               | 各アーカイブ内のライブラリ         |
+| -------- | ------------------------------------ | --------------------- |
+| Android  | `pdfium-android-{arm,arm64,x64}.tgz` | `lib/libpdfium.so`    |
+| Linux    | `pdfium-linux-{arm64,x64}.tgz`       | `lib/libpdfium.so`    |
+| Windows  | `pdfium-win-{arm64,x64}.tgz`         | `bin/pdfium.dll`      |
+| macOS    | `pdfium-mac-{arm64,x64}.tgz`         | `lib/libpdfium.dylib` |
 
-Only selected architectures are required. Each library must be a regular file
-for the corresponding ABI. iOS and web do not need these native archives. Build
-PDFium from the Chromium branch specified by `_pdfiumRelease` in the locked
-`pdfium_dart` package's `hook/build.dart`; currently this is `chromium/7811`.
+選択したアーキテクチャの分だけ用意してください。各ライブラリは対応する ABI 用の通常ファイルである必要があります。 iOS とウェブにはこれらのネイティブアーカイブは不要です。 `_pdfiumRelease` で指定された Chromium ブランチから PDFium をビルドします。この値はバージョンを固定した `pdfium_dart` パッケージの `hook/build.dart` にあり、現在は `chromium/7811` です。
 
-The helper checks archive contents and records SHA-256 hashes during preparation.
-These hashes detect changes between the two steps; they do not establish the
-provenance of supplied binaries. F-Droid's separate steps for building PDFium from
-source still apply. The helper expects those archives to exist during preparation.
+ツールは準備中にアーカイブの内容を確認し、SHA-256 ハッシュを記録します。このハッシュは 2 つの工程の間に生じた変更の検出に使います。提供されたバイナリの出所を証明するものではありません。 F-Droid では引き続き、ソースから PDFium をビルドする個別の手順が必要です。ツールの準備工程を実行する時点で、これらのアーカイブが必要です。
 
-After using the helper, running `flutter pub get` in `app` restores the normal
-dependency configuration for development. Run the helper's build command again to
-select its private cache.
+ツールを使用した後、`flutter pub get` を `app` で実行すると、開発用の通常の依存関係設定に戻ります。専用キャッシュに切り替えるには、ツールのビルドコマンドをもう一度実行します。

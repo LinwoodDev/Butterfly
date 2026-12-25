@@ -1,69 +1,69 @@
 ---
-title: Frequently Asked Questions
+title: Câu hỏi thường gặp
 ---
 
-Here are some frequently asked questions.
+Dưới đây là một số câu hỏi thường gặp.
 
 ## Web
 
-### How do I install the web version?
+### Làm sao để cài đặt phiên bản web?
 
-You can install the web version by clicking on the install button in the title bar.
-After that you can use this app offline.
+Bạn có thể cài bản web bằng cách nhấp nút cài đặt trên thanh tiêu đề.
+Sau đó, bạn có thể dùng ứng dụng ngoại tuyến.
 
-### Butterfly does not load on Brave
+### Butterfly không tải được trong Brave
 
-Brave Users who have set the 'Block Fingerprinting' Shield setting to Aggressive, need to change it to 'Standard' or just plain 'Block Fingerprinting'.
-Click on the shield icon in the address bar to change the setting.
-Try updating your browser to the latest version.
+Nếu dùng Brave và đã đặt tùy chọn “Block Fingerprinting” trong Shields thành “Aggressive”, bạn cần đổi sang “Standard” hoặc chỉ chọn “Block Fingerprinting”.
+Nhấp biểu tượng khiên trên thanh địa chỉ để thay đổi cài đặt.
+Hãy thử cập nhật trình duyệt lên phiên bản mới nhất.
 
 ## Di động
 
-### S-Pen won't be recognized
+### Không nhận diện được S Pen
 
 > [#270](https://github.com/LinwoodDev/Butterfly/issues/270)
 
-See [Stylus support](/docs/v2/stylus-support/) for current behavior and workarounds.
+Xem [Hỗ trợ bút cảm ứng](/docs/v2/stylus-support/) để biết cách hoạt động hiện tại và giải pháp tạm thời.
 
-I'm using the input provided by the flutter framework.
-This is the issue to track it: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846).
+Tôi dùng cơ chế nhập liệu do Flutter cung cấp.
+Theo dõi sự cố này tại [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846).
 
-### Butterfly is slow
+### Butterfly chạy chậm
 
-Butterfly is optimized every update, but sometimes the problem could be from your device.
+Butterfly được tối ưu hóa sau mỗi lần cập nhật, nhưng đôi khi sự cố có thể bắt nguồn từ thiết bị của bạn.
 
-1. First, turn off your device's power saver mode.
-2. Then, set your screen refresh rate to its highest available (if supported by your device)
+1. Trước hết, hãy tắt chế độ tiết kiệm pin của thiết bị.
+2. Sau đó, đặt tần số quét màn hình ở mức cao nhất có thể (nếu thiết bị hỗ trợ).
 
-This allows Butterfly to refresh faster and feel more responsive.
+Nhờ đó Butterfly có thể làm mới nhanh hơn và phản hồi tốt hơn.
 
-If these steps dont help, please dont hesitate to complain in Matrix (recommended), Discord, or in Github.
+Nếu các bước trên không giúp ích, hãy phản ánh qua Matrix (khuyên dùng), Discord hoặc GitHub.
 
-### Butterfly restarts in the background
+### Butterfly khởi động lại trong nền
 
-Disable battery optimization for Butterfly.  
-Battery optimizations prevent apps from running normally in the background to save power.
+Tắt tính năng tối ưu hóa pin cho Butterfly.
+Để tiết kiệm điện, tính năng tối ưu hóa pin hạn chế hoạt động bình thường của ứng dụng chạy nền.
 
-Samsung, among other brands, usually put heavy battery restrictions on apps that crash frequently or overheat the device.
+Samsung và một số hãng khác thường hạn chế mạnh mức dùng pin của các ứng dụng hay gặp sự cố hoặc làm thiết bị quá nóng.
 
-If you dont know how to disable battery optimization for Butterfly, this website may help: [Dont kill my app!](https://dontkillmyapp.com/)
+Nếu chưa biết cách tắt tính năng tối ưu hóa pin cho Butterfly, bạn có thể tham khảo [Dont kill my app!](https://dontkillmyapp.com/)
 
-### iOS support
+### Hỗ trợ iOS
 
 > [#244](https://github.com/LinwoodDev/Butterfly/issues/244)
 
-Butterfly is available on iOS as preview. Click [here](https://butterfly.linwood.dev/downloads/ios) to download it. See [here](https://github.com/LinwoodDev/Butterfly/issues/244#issuecomment-1935460878) why it's not available on the App Store.
+Butterfly có bản xem trước trên iOS. Nhấp [vào đây](https://butterfly.linwood.dev/downloads/ios) để tải xuống. Xem lý do ứng dụng chưa có trên App Store [tại đây](https://github.com/LinwoodDev/Butterfly/issues/244#issuecomment-1935460878).
 
 ## Máy tính
 
-### Stylus input are not recognized
+### Không nhận diện được thao tác bút cảm ứng
 
 > [#238](https://github.com/LinwoodDev/Butterfly/issues/238)
 
-See [Stylus support](/docs/v2/stylus-support/) for current behavior, settings, and issue links.
+Xem [Hỗ trợ bút cảm ứng](/docs/v2/stylus-support/) để biết cách hoạt động hiện tại, cài đặt và liên kết tới báo cáo sự cố.
 
-I'm using the input provided by the flutter framework.
-There are already issues to track it:
+Tôi dùng cơ chế nhập liệu do Flutter cung cấp.
+Đã có báo cáo để theo dõi sự cố này.
 Linux: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
 
-These issues are a bit older. The web version should work fine for now.
+Những sự cố này đã có từ khá lâu. Hiện tại, bản web có thể hoạt động bình thường.

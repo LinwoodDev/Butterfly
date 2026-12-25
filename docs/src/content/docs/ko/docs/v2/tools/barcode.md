@@ -1,30 +1,30 @@
 ---
-title: Barcode tool
+title: 바코드
 ---
 
-The barcode tool allows you to add machine-readable codes to the canvas.
-You can use it to create QR codes, Data Matrix codes, and Code 128 barcodes.
+바코드 도구로 캔버스에 기계가 읽을 수 있는 코드를 추가할 수 있습니다.
+QR 코드, Data Matrix 코드 및 Code 128 바코드를 만들 수 있습니다.
 
-## Usage
+## 사용 방법
 
-1. Select the barcode tool.
-2. Choose the barcode type in the tool configuration.
-3. Enter or paste the content that should be encoded.
-4. Click or drag on the canvas to place the barcode.
+1. 바코드 도구를 선택하세요.
+2. 도구 설정에서 바코드 유형을 선택하세요.
+3. 인코딩할 내용을 입력하거나 붙여넣으세요.
+4. 캔버스에서 클릭하거나 드래그하여 바코드를 배치하세요.
 
-The generated barcode is added as an element on the canvas. Use the [Select tool](../select/) to move or resize it, and the [context menu](../../context_menu/) to arrange or delete it.
+생성된 바코드는 캔버스에 하나의 요소로 추가됩니다. [선택 도구](../select/)로 이동하거나 크기를 조절하고 [상황에 맞는 메뉴](../../context_menu/)에서 정렬하거나 삭제하세요.
 
-## Barcode types
+## 바코드 유형
 
-|       유형 | 설명                                                                                                     |
-| -------: | :----------------------------------------------------------------------------------------------------- |
-|    QR 코드 | A square 2D code that is commonly used for links, short text, and contact information. |
-| 데이터 매트릭스 | A compact 2D code that is useful when the barcode should stay small.                   |
-|   코드 128 | A 1D barcode for alphanumeric data.                                                    |
+|          유형 | 설명                                                         |
+| ----------: | :--------------------------------------------------------- |
+|       QR 코드 | 링크, 짧은 텍스트, 연락처 정보에 흔히 쓰이는 정사각형 2차원 코드입니다. |
+| Data Matrix | 바코드가 작아야 할 때 유용한 소형 2차원 코드입니다.             |
+|      코드 128 | 영숫자 데이터용 1차원 바코드입니다.                       |
 
-## Configuration
+## 설정
 
-| Property | Default | 설명                                                        |
-| -------: | :-----: | :-------------------------------------------------------- |
-|   바코드 유형 |  QR 코드  | The type of barcode that will be created. |
-|    Color |  Black  | The color of the generated barcode.       |
+|     속성 |  기본값  | 설명                              |
+| -----: | :---: | :------------------------------ |
+| 바코드 유형 | QR 코드 | 생성할 바코드 유형입니다.  |
+|     색상 |   검정  | 생성된 바코드의 색상입니다. |

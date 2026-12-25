@@ -1,48 +1,50 @@
 ---
-title: Selfhosting
+title: Hospedagem própria
 ---
 
-![Stable release version](https://img.shields.io/badge/dynamic/yaml?color=c4840d&label=Stable&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fstable%2Fapp%2Fpubspec.yaml&style=for-the-badge)
-![Nightly release version](https://img.shields.io/badge/dynamic/yaml?color=f7d28c&label=Nightly&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fnightly%2Fapp%2Fpubspec.yaml&style=for-the-badge)
+![Versão estável](https://img.shields.io/badge/dynamic/yaml?color=c4840d&label=Stable&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fstable%2Fapp%2Fpubspec.yaml&style=for-the-badge)
+![Versão noturna](https://img.shields.io/badge/dynamic/yaml?color=f7d28c&label=Nightly&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fnightly%2Fapp%2Fpubspec.yaml&style=for-the-badge)
 
-É muito fácil hospedar seu próprio servidor web de borboleta.
+É fácil hospedar seu próprio servidor web do Butterfly.
 
 ## Servidor simples
 
-Instale o flutter e construa o aplicativo usando:
+Instale o Flutter e o [Rust com o rustup](https://rustup.rs). Prepare uma vez as ferramentas web e depois compile a partir da raiz do repositório. O Flutter copia o analisador do OneNote gerado em `app/web/pkg` para a versão distribuída.
 
 ```bash
+rustup target add wasm32-unknown-unknown
+cargo install wasm-pack --version 0.15.0 --locked
+dart pub get -C tools
 cd app
 flutter pub get
-flutter build web
+dart ../tools/build_onenote_web.dart
+flutter build web --no-pub --wasm --no-deprecated-js-interop --release --no-web-resources-cdn
+dart ../tools/build_web_service_worker.dart
 ```
 
-Serve files from `app/build/web` and fall back to `index.html` when no file
-matches the URL. This lets users open and reload direct links such as `/embed`
-and `/local/...`. For Wasm builds, serve `.mjs` as `application/javascript` and
-`.wasm` as `application/wasm`.
+Disponibilize os arquivos de `app/build/web` e devolva `index.html` se nenhum corresponder ao URL. Assim é possível abrir e recarregar links diretos como `/embed` e `/local/...`. Nas compilações Wasm, sirva `.mjs` como `application/javascript` e `.wasm` como `application/wasm`.
 
 ## Docker
 
-### Dockerhub
+### Docker Hub
 
-You can pull the latest version of the image from Dockerhub using:
+Use o comando seguinte para obter a versão mais recente da imagem no Docker Hub.
 
 ```bash
 docker pull linwooddev/butterfly
 ```
 
-The tags are:
+Tags disponíveis
 
-- `:latest` is the current main branch
-- `:dev` is the current develop branch
-- `:stable` is the latest stable release (like the git tag)
-- `:nightly` is the latest nightly release (like the git tag)
-- Tags starting with `:v` are releases
+- `:latest` corresponde ao ramo principal atual
+- `:dev` corresponde ao ramo de desenvolvimento atual
+- `:stable` indica a versão estável mais recente, tal como a tag do Git
+- `:nightly` indica a versão noturna mais recente, tal como a tag do Git
+- As tags que começam por `:v` indicam versões publicadas
 
-Start the server using: `docker run -p 8080:80 -d linwooddev/butterfly`.
+Inicie o servidor com `docker run -p 8080:80 -d linwooddev/butterfly`.
 
-### Selfbuilding
+### Compilação própria
 
-Clone the repository and run `docker build -t linwood-butterfly .` from its root.
-Start the server using: `docker run -p 8080:80 -d linwood-butterfly`.
+Clone o repositório e execute `docker build -t linwood-butterfly .` na raiz.
+Inicie o servidor com `docker run -p 8080:80 -d linwood-butterfly`.

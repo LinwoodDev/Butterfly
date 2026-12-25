@@ -2,26 +2,26 @@
 title: نسيج
 ---
 
-The texture tool allows you to add a background texture to a small area of the canvas.
-Use it when only a part of the canvas should have a background pattern. To change the background of
-the whole page, use the [background settings](../../background) instead.
+تتيح لك أداة النسيج إضافة نسيج خلفية إلى مساحة صغيرة من اللوحة.
+استخدمها عندما تريد إضافة نمط خلفية إلى جزء من اللوحة فقط. لتغيير خلفية
+الصفحة بأكملها، استخدم [إعدادات الخلفية](../../background) بدلًا من ذلك.
 
-## Usage
+## الاستخدام
 
-1. Select the texture tool.
-2. Choose the texture in the tool configuration.
-3. Drag on the canvas to create the textured area.
+1. حدّد أداة النسيج.
+2. اختر النسيج في إعدادات الأداة.
+3. اسحب على اللوحة لإنشاء المنطقة ذات النسيج.
 
-The created texture behaves like a surface element. You can move, resize, arrange, or delete it like
-other elements.
+يتصرّف النسيج المُنشأ كعنصر سطحي. يمكنك تحريكه أو تغيير حجمه أو ترتيبه أو حذفه مثل
+العناصر الأخرى.
 
 ## الإعدادات
 
-| الممتلكات                  | الافتراضي         | الوصف                                                                             |
-| -------------------------- | ----------------- | --------------------------------------------------------------------------------- |
-| Texture preset             | Blank pattern     | Choose a built-in light or dark pattern, then customize it.       |
-| Background color and alpha | White, 255        | Color and opacity behind the pattern lines.                       |
-| Vertical lines             | Width 0, count 1  | Adjust line color, alpha, spacing, group count, and stroke width. |
-| Horizontal lines           | Height 0, count 1 | Adjust line color, alpha, spacing, group count, and stroke width. |
+| الخاصية                | الافتراضي           | الوصف                                                                                    |
+| ---------------------- | ------------------- | ---------------------------------------------------------------------------------------- |
+| إعداد النسيج المسبق    | نمط فارغ            | اختر نمطًا فاتحًا أو داكنًا من الأنماط المدمجة، ثم خصّصه.                |
+| لون الخلفية وقيمة ألفا | أبيض، 255           | اللون والعتامة خلف خطوط النمط.                                           |
+| خطوط عمودية            | العرض 0، العدد 1    | اضبط لون الخطوط وقيمة ألفا والتباعد وعدد الخطوط في المجموعة وعرض الجرّة. |
+| خطوط أفقية             | الارتفاع 0، العدد 1 | اضبط لون الخطوط وقيمة ألفا والتباعد وعدد الخطوط في المجموعة وعرض الجرّة. |
 
-These are the same pattern controls used for a [page background](../../background/#pattern-layers). The Texture tool creates a separate canvas element; [paint](../../paints/) controls strokes and fills on drawing tools.
+هذه هي عناصر التحكم في الأنماط المستخدمة أيضًا في [خلفية الصفحة](../../background/#pattern-layers). تنشئ أداة النسيج عنصرًا منفصلًا على اللوحة، بينما يتحكّم [الطلاء](../../paints/) في جرّات أدوات الرسم وتعبئتها.

@@ -2,31 +2,31 @@
 title: Skabeloner
 ---
 
-In Butterfly, templates are a helpful way to make a document a starting point for quick use.
+Med skabeloner i Butterfly kan du hurtigt bruge et eksisterende dokument som udgangspunkt for nye dokumenter.
 
-For example, if you like having a [highlighter](../tools/pen/) and a dotted [background](../background/) when taking notes, you can use templates to quickly apply the tools you need and the specific background you like.
+Hvis du f.eks. foretrækker en [overstregningspen](../tools/pen/) og en prikket [baggrund](../background/) til dine noter, kan du bruge en skabelon til at vælge begge dele med det samme.
 
-## What do templates store?
+## Hvad gemmer skabeloner?
 
-Templates are basically documents that you use as a starting point.
+En skabelon er et dokument, du bruger som udgangspunkt.
 
-They store everything a normal document does, including:
+Den gemmer alt det, et almindeligt dokument indeholder, herunder følgende.
 
-- [Tools](../tools/)
-- Document Content like pictures, drawings, strokes, etc.
-- The settings for each tool
-- [Layers](../layers/)
-- [Areas](../areas/)
-- [Pages](../pages/)
+- [Værktøjer](../tools/)
+- Dokumentets indhold, f.eks. billeder, tegninger og pennestrøg
+- Indstillinger for hvert værktøj
+- [Lag](../layers/)
+- [Områder](../areas/)
+- [Sider](../pages/)
 
-## How to make a template?
+## Hvordan opretter jeg en skabelon?
 
-Make a note with the content, tools, pages, and background you want to reuse. Open the Butterfly menu, choose **Templates**, then select **Create** in the template dialog. Enter a name. The file name and directory fields are optional; use them if you want to control how the template is stored.
+Opret en note med det indhold, de værktøjer, de sider og den baggrund, du vil genbruge. Åbn Butterfly-menuen, vælg **Skabeloner**, og vælg derefter **Opret** i dialogboksen. Indtast et navn. Filnavn og mappe er valgfri. Udfyld felterne, hvis du vil bestemme, hvor og under hvilket navn skabelonen gemmes.
 
-When creating another note, select a template from the Home view's Quickstart section or choose **Templates** from the Butterfly menu in an open document. Creating a note from a template makes a separate document, so later edits to that note do not change the template.
+Når du opretter en ny note, kan du vælge en skabelon under Hurtig start på startskærmen eller vælge **Skabeloner** i Butterfly-menuen i et åbent dokument. En note oprettet fra en skabelon er et selvstændigt dokument. Senere ændringer i noten påvirker ikke skabelonen.
 
-The template dialog can switch storage connections and export templates as packaged or raw Butterfly files. You can also select multiple user templates to export or delete them.
+I dialogboksen Skabeloner kan du skifte lagerforbindelse og eksportere skabeloner som pakkede eller upakkede Butterfly-filer. Du kan også vælge flere af dine egne skabeloner og eksportere eller slette dem på én gang.
 
-## Where can I find more templates?
+## Hvor finder jeg flere skabeloner?
 
-Export a template from the template dialog to share it as a Butterfly file. You can also share templates with the community through [Matrix or Discord](/community/).
+Eksportér en skabelon fra dialogboksen Skabeloner for at dele den som en Butterfly-fil. Du kan også dele skabeloner med fællesskabet via [Matrix eller Discord](/community/).

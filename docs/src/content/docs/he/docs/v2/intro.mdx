@@ -1,5 +1,5 @@
 ---
-title: Introduction
+title: מבוא
 ---
 
 import {
@@ -22,167 +22,167 @@ import {
 import { Tabs, TabItem } from "@astrojs/starlight/components";
 import logo from "/public/img/logo.svg";
 
-![Banner](/img/banner.png)
+![כרזה](/img/banner.png)
 
 ---
 
-> Welcome to Butterfly, the open-source note app.
+> ברוכים הבאים ל־Butterfly, יישום לרישום הערות בקוד פתוח.
 
-Butterfly is a note-taking app that aims for a unified experience across all platforms. It provides a simple UI with powerful customization.
+Butterfly הוא יישום לרישום הערות שמטרתו להעניק חוויית שימוש אחידה בכל הפלטפורמות. הוא מציע ממשק פשוט עם אפשרויות נרחבות להתאמה אישית.
 
-## Getting started
+## צעדים ראשונים
 
-> You can use the sidebar to navigate quickly through this wiki.
+> השתמשו בסרגל הצד לניווט מהיר בוויקי הזה.
 
-To start working on the app, you have two options:
+כדי להתחיל לעבוד ביישום עומדות לרשותכם שתי אפשרויות:
 
-1. [Download](/downloads) the app version that is appropriate for your platform. Butterfly can run on most mobile, desktop, and web platforms.
-2. Use the [web version](https://web.butterfly.linwood.dev) if you cannot find your platform or if you don't want to install the app. See [here](../storage#web) for information about file storage on the web version.
+1. [הורידו](/downloads) את גרסת היישום המתאימה לפלטפורמה שלכם. Butterfly פועל ברוב הפלטפורמות לנייד, למחשב שולחני ולאינטרנט.
+2. השתמשו ב[גרסת האינטרנט](https://web.butterfly.linwood.dev) אם לא מצאתם את הפלטפורמה שלכם או אם אינכם רוצים להתקין את היישום. למידע על אחסון קבצים בגרסת האינטרנט ראו [כאן](../storage#web).
 
-> Once you open the app, continue reading.
+> לאחר פתיחת היישום המשיכו לקרוא.
 
-## The Home View
+## מסך הבית
 
-<Tabs syncKey="platform">
+<Tabs syncKey="פלטפורמה">
   <TabItem label="שולחן עבודה">
 
-    ![Welcome screen](@assets/img/main.png)
-    The top of the screen holds the update banner, a link to this documentation, and the <Gear className="inline-icon" /> Settings button. Finally, to the right of the <Gear className="inline-icon" /> Settings button, you have a drop-down menu for controlling when the update banner will appear (always/never/on updates).
+    ![מסך הפתיחה](@assets/img/main.png)
+    בראש המסך נמצאים הודעת העדכון, קישור לתיעוד זה וכפתור <Gear className="inline-icon" /> ההגדרות. לבסוף, מימין לכפתור <Gear className="inline-icon" /> ההגדרות תמצאו תפריט נפתח לבחירת מועד הצגת הודעת העדכון (תמיד, אף פעם או כשיש עדכונים).
 
-    The Files section is the main area to the left. Here, you can do the following operations:
-    * Select the display type (<GridFour className="inline-icon" /> Grid or <List className="inline-icon" /> List)
-    * Select the [source storage](../storage) of the files
-    * Sort the display order of the files
-    * Add a folder, file, template, or import files by clicking the <Plus className="inline-icon" /> plus sign
-    * Switch to a different directory by typing in the <Folder className="inline-icon" /> Location field
-    * Search for files
+    מדור הקבצים הוא האזור הראשי בצד שמאל. כאן תוכלו לבצע את הפעולות הבאות:
+    * בחירת סוג התצוגה (<GridFour className="inline-icon" /> רשת או <List className="inline-icon" /> רשימה)
+    * בחירת [מקור האחסון](../storage) של הקבצים
+    * מיון הקבצים
+    * הוספת תיקייה, קובץ או תבנית או ייבוא קבצים בלחיצה על סימן הפלוס <Plus className="inline-icon" />
+    * מעבר לתיקייה אחרת בהקלדה בשדה <Folder className="inline-icon" /> המיקום
+    * חיפוש קבצים
 
-    Finally, to the right, you have Quickstart. It shows your favorite templates, or the built-in Light and Dark templates when you have not chosen favorites. Use its wrench button to browse and manage templates.
+    לבסוף, מימין נמצא מדור ההתחלה המהירה. הוא מציג את התבניות המועדפות עליכם או את התבניות הבהירה והכהה המובנות אם לא בחרתם מועדפים. לחצו על כפתור מפתח הברגים כדי לעיין בתבניות ולנהל אותן.
 
   </TabItem>
   <TabItem label="נייד">
 
-    When opening Butterfly on a mobile device, you will be presented with a screen like this:
-    ![Welcome screen first part](welcome_screen_mobile_1.png)
-    At the top of the screen you will see the release name and a link to the release notes and documentation.
+    כשתפתחו את Butterfly במכשיר נייד יופיע מסך כזה:
+    ![חלקו הראשון של מסך הפתיחה](welcome_screen_mobile_1.png)
+    בראש המסך תראו את שם הגרסה וקישור להערות הגרסה ולתיעוד.
 
-    Below those, you can find Quickstart with your favorite templates, or the built-in Light and Dark templates when you have not chosen favorites. Below the templates, you will see your recent files.
+    מתחת להם נמצא מדור ההתחלה המהירה עם התבניות המועדפות עליכם או התבניות הבהירה והכהה המובנות אם לא בחרתם מועדפים. מתחת לתבניות תראו את הקבצים האחרונים שלכם.
 
-    Clicking on the files tab at the bottom will bring you to the file list:
+    לחיצה על לשונית הקבצים בתחתית המסך תעביר אתכם לרשימת הקבצים:
     \
-    ![Welcome screen second part](welcome_screen_mobile_2.png)
-    Here, you can do the following operations:
-    * Select the display type (<GridFour className="inline-icon" /> Grid or <List className="inline-icon" /> List)
-    * Reload the file list
-    * Select the [source storage](../storage) of the files
-    * Sort the display order of the files
-    * Add a folder, file, template, or import files by clicking the <Plus className="inline-icon" /> plus sign
-    * Switch to a different directory by typing in the <Folder className="inline-icon" /> Location field
-    * Search for files
+    ![חלקו השני של מסך הפתיחה](welcome_screen_mobile_2.png)
+    כאן תוכלו לבצע את הפעולות הבאות:
+    * בחירת סוג התצוגה (<GridFour className="inline-icon" /> רשת או <List className="inline-icon" /> רשימה)
+    * טעינה מחדש של רשימת הקבצים
+    * בחירת [מקור האחסון](../storage) של הקבצים
+    * מיון הקבצים
+    * הוספת תיקייה, קובץ או תבנית או ייבוא קבצים בלחיצה על סימן הפלוס <Plus className="inline-icon" />
+    * מעבר לתיקייה אחרת בהקלדה בשדה <Folder className="inline-icon" /> המיקום
+    * חיפוש קבצים
 
   </TabItem>
 </Tabs>
 
-Once you open a document by selecting a template or an existing file, you will get to the **Document View**.
+לאחר פתיחת מסמך באמצעות בחירת תבנית או קובץ קיים תגיעו ל**תצוגת המסמך**.
 
-## The Document View
+## תצוגת המסמך
 
-![Document View](@assets/img/main.png)
+![תצוגת המסמך](@assets/img/main.png)
 
-You can return from the document view to the document list with the back action of your device. As with the home view, the document display changes based on your device.
+אפשר לחזור מתצוגת המסמך לרשימת המסמכים בעזרת פעולת החזרה של המכשיר. כמו תצוגת הבית, גם תצוגת המסמך משתנה לפי המכשיר שלכם.
 
-<Tabs syncKey="platform">
+<Tabs syncKey="פלטפורמה">
   <TabItem label="שולחן עבודה">
 
-    In the top-left of the screen, you have the file bar:\
-    ![file_bar](document_view_file_bar.png)
+    בפינה השמאלית העליונה של המסך נמצא סרגל הקובץ:\
+    ![סרגל הקובץ](document_view_file_bar.png)
 
-    This holds, from left to right:
+    הוא כולל, משמאל לימין:
 
-    * The <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly button, which opens the menu.
-    * The Name field, which displays the name of the note. You can rename the note by typing a new name into the field and saving the note.
-    * The <FloppyDisk className="inline-icon" /> Save button. You can enable auto-saving and optionally disable this button by going to Settings → Behaviors → Autosave.
-    * The <MagnifyingGlass className="inline-icon" /> Search button, which allows you to search for elements within the note.
+    * כפתור <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly שפותח את התפריט.
+    * שדה השם שמציג את שם ההערה. אפשר לשנות את שם ההערה בהקלדת שם חדש בשדה ובשמירת ההערה.
+    * כפתור <FloppyDisk className="inline-icon" /> השמירה. אפשר להפעיל שמירה אוטומטית ולבחור אם להשבית את הכפתור דרך הגדרות ← התנהגות ← שמירה אוטומטית.
+    * כפתור <MagnifyingGlass className="inline-icon" /> החיפוש, שמאפשר לחפש רכיבים בתוך ההערה.
 
   </TabItem>
   <TabItem label="נייד">
 
-    At the top of the screen, you have the file bar:\
-    ![file_bar](document_view_file_bar.png)
+    בראש המסך נמצא סרגל הקובץ:\
+    ![סרגל הקובץ](document_view_file_bar.png)
 
-    This holds, from left to right:
+    הוא כולל, משמאל לימין:
 
-    * The <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly button, which opens the menu.
-    * The Name field, which displays the name of the note. You can rename the note by typing a new name into the field and saving the note.
-    * The <FloppyDisk className="inline-icon" /> Save button. You can enable auto-saving and optionally disable this button by going to Settings → Behaviors → Autosave.
-    * The <MagnifyingGlass className="inline-icon" /> Search button, which allows you to search for elements within the note.
+    * כפתור <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly שפותח את התפריט.
+    * שדה השם שמציג את שם ההערה. אפשר לשנות את שם ההערה בהקלדת שם חדש בשדה ובשמירת ההערה.
+    * כפתור <FloppyDisk className="inline-icon" /> השמירה. אפשר להפעיל שמירה אוטומטית ולבחור אם להשבית את הכפתור דרך הגדרות ← התנהגות ← שמירה אוטומטית.
+    * כפתור <MagnifyingGlass className="inline-icon" /> החיפוש, שמאפשר לחפש רכיבים בתוך ההערה.
 
   </TabItem>
 </Tabs>
 
-### The Toolbar
+### סרגל הכלים
 
-<Tabs syncKey="platform">
+<Tabs syncKey="פלטפורמה">
   <TabItem label="שולחן עבודה">
 
-    In the top-right of the screen, you have the toolbar:\
-    ![toolbar](document_view_toolbar.png)
+    בפינה הימנית העליונה של המסך נמצא סרגל הכלים:\
+    ![סרגל הכלים](document_view_toolbar.png)
 
-    By default, this bar has:
+    כברירת מחדל, הסרגל כולל:
 
-    * The [<ScribbleLoop className="inline-icon" /> Lasso Select tool](../tools/select)
-    * The [<Pen className="inline-icon" /> Pen tool](../tools/pen)
-    * The [<Path className="inline-icon" /> Path Erase tool](../tools/eraser)
-    * The [<ArrowCounterClockwise className="inline-icon" /> Undo](../tools/undo) and [<ArrowClockwise className="inline-icon" /> Redo](../tools/redo) buttons
-    * The [<Hand className="inline-icon" /> Hand tool](../tools/hand).
+    * [<ScribbleLoop className="inline-icon" /> כלי הבחירה בלאסו](../tools/select)
+    * [<Pen className="inline-icon" /> כלי העט](../tools/pen)
+    * [<Path className="inline-icon" /> כלי מחיקת הנתיבים](../tools/eraser)
+    * כפתורי [<ArrowCounterClockwise className="inline-icon" /> ביטול פעולה](../tools/undo) ו[<ArrowClockwise className="inline-icon" /> ביצוע חוזר](../tools/redo)
+    * [<Hand className="inline-icon" /> כלי היד](../tools/hand).
 
-    Then you have the <Plus className="inline-icon" /> button to add elements to the tool bar, the <Wrench className="inline-icon" /> button to configure the document, and finally the <Lock className="inline-icon" /> tool to lock the zoom and/or the position of the screen. If some of the elements on the toolbar are not visible to you, click and drag (or swipe) left or right to reveal further tools.
+    אחריהם תמצאו את כפתור <Plus className="inline-icon" /> להוספת פריטים לסרגל הכלים, כפתור <Wrench className="inline-icon" /> להגדרת המסמך ולבסוף את הכלי <Lock className="inline-icon" /> לנעילת הזום, מיקום המסך או שניהם. אם חלק מהפריטים בסרגל הכלים אינם גלויים, לחצו וגררו (או החליקו) שמאלה או ימינה כדי לחשוף כלים נוספים.
 
   </TabItem>
   <TabItem label="נייד">
 
-    At the bottom of the screen, you have the toolbar:\
-    ![toolbar](document_view_toolbar.png)
+    בתחתית המסך נמצא סרגל הכלים:\
+    ![סרגל הכלים](document_view_toolbar.png)
 
-    By default, this bar has:
+    כברירת מחדל, הסרגל כולל:
 
-    * The [<ScribbleLoop className="inline-icon" /> Lasso Select tool](../tools/select)
-    * The [<Pen className="inline-icon" /> Pen tool](../tools/pen)
-    * The [<Path className="inline-icon" /> Path Erase tool](../tools/eraser)
-    * The [<ArrowCounterClockwise className="inline-icon" /> Undo](../tools/undo) and [<ArrowClockwise className="inline-icon" /> Redo](../tools/redo) buttons
-    * The [<Hand className="inline-icon" /> Hand tool](../tools/hand).
+    * [<ScribbleLoop className="inline-icon" /> כלי הבחירה בלאסו](../tools/select)
+    * [<Pen className="inline-icon" /> כלי העט](../tools/pen)
+    * [<Path className="inline-icon" /> כלי מחיקת הנתיבים](../tools/eraser)
+    * כפתורי [<ArrowCounterClockwise className="inline-icon" /> ביטול פעולה](../tools/undo) ו[<ArrowClockwise className="inline-icon" /> ביצוע חוזר](../tools/redo)
+    * [<Hand className="inline-icon" /> כלי היד](../tools/hand).
 
-    Then you have the <Plus className="inline-icon" /> button to add elements to the tool bar, the <Wrench className="inline-icon" /> button to configure the document, and finally the <Lock className="inline-icon" /> tool to lock the zoom and/or the position of the screen. If some of the elements on the toolbar are not visible to you, swipe left or right to reveal further tools.
+    אחריהם תמצאו את כפתור <Plus className="inline-icon" /> להוספת פריטים לסרגל הכלים, כפתור <Wrench className="inline-icon" /> להגדרת המסמך ולבסוף את הכלי <Lock className="inline-icon" /> לנעילת הזום, מיקום המסך או שניהם. אם חלק מהפריטים בסרגל הכלים אינם גלויים, החליקו שמאלה או ימינה כדי לחשוף כלים נוספים.
 
   </TabItem>
 </Tabs>
 
-#### Customizing the Toolbar \{#customizing-the-toolbar}
+#### התאמה אישית של סרגל הכלים \{#customizing-the-toolbar\}
 
-<Tabs syncKey="platform">
+<Tabs syncKey="פלטפורמה">
   <TabItem label="שולחן עבודה">
 
-    To add more tools to the toolbar, click the <Plus className="inline-icon" /> Add button. In the Add menu, you can use the search bar or filters to find the tool you are looking for. For more information, see [Add](../add).
+    כדי להוסיף כלים לסרגל הכלים, לחצו על כפתור <Plus className="inline-icon" /> ההוספה. בתפריט ההוספה אפשר למצוא את הכלי הרצוי באמצעות שורת החיפוש או המסננים. למידע נוסף ראו [הוספה](../add).
 
-    To reorder the tools on your toolbar, first select a tool and then click-and-drag it to a new position. Some input methods have shortcuts to quickly switch to tools based on their position on the toolbar, which can be [configured](../shortcuts#tool-activators).
+    כדי לשנות את סדר הכלים בסרגל, בחרו תחילה כלי ואז לחצו עליו וגררו אותו למיקום חדש. בשיטות קלט מסוימות יש קיצורי דרך למעבר מהיר לכלים לפי מיקומם בסרגל הכלים. אפשר [להגדיר אותם](../shortcuts#tool-activators).
 
-    Many tools have a configuration menu, which allows you to change settings about how the tool behaves. To open this menu, first select a tool in the toolbar and then click it again.
+    לכלים רבים יש תפריט הגדרות המאפשר לשנות את אופן הפעולה של הכלי. כדי לפתוח את התפריט בחרו תחילה כלי בסרגל הכלים ולחצו עליו שוב.
 
   </TabItem>
   <TabItem label="נייד">
 
-    To add more tools to the toolbar, tap the <Plus className="inline-icon" /> Add button. In the Add menu, you can use the search bar or filters to find the tool you are looking for. For more information, see [Add](../add).
+    כדי להוסיף כלים לסרגל הכלים, הקישו על כפתור <Plus className="inline-icon" /> ההוספה. בתפריט ההוספה אפשר למצוא את הכלי הרצוי באמצעות שורת החיפוש או המסננים. למידע נוסף ראו [הוספה](../add).
 
-    To reorder the tools on your toolbar, first select a tool and then long-tap and drag it to a new position. Some input methods have shortcuts to quickly switch to tools based on their position on the toolbar, which can be [configured](../shortcuts#tool-activators).
+    כדי לשנות את סדר הכלים בסרגל, בחרו תחילה כלי ואז לחצו עליו לחיצה ממושכת וגררו אותו למיקום חדש. בשיטות קלט מסוימות יש קיצורי דרך למעבר מהיר לכלים לפי מיקומם בסרגל הכלים. אפשר [להגדיר אותם](../shortcuts#tool-activators).
 
-    Many tools have a configuration menu, which allows you to change settings about how the tool behaves. To open this menu, first select a tool in the toolbar and then tap it again.
+    לכלים רבים יש תפריט הגדרות המאפשר לשנות את אופן הפעולה של הכלי. כדי לפתוח את התפריט בחרו תחילה כלי בסרגל הכלים והקישו עליו שוב.
 
   </TabItem>
 </Tabs>
 
-## What to do next
+## השלבים הבאים
 
-* [Add tools and imports](../add/) to customize the toolbar.
-* [Import a document or image](../importing/) into your note.
-* [Organize pages](../pages/) or create [areas](../areas/) within a page.
-* [Export your work](../exporting/) as a Butterfly file, image, SVG, PDF, or Xournal++ file.
+* [הוסיפו כלים ואפשרויות ייבוא](../add/) כדי להתאים את סרגל הכלים לצורכיכם.
+* [ייבאו מסמך או תמונה](../importing/) להערה שלכם.
+* [ארגנו עמודים](../pages/) או צרו [אזורים](../areas/) בתוך עמוד.
+* [ייצאו את העבודה שלכם](../exporting/) כקובץ Butterfly, תמונה, SVG, ‏PDF או קובץ Xournal++.

@@ -5,9 +5,8 @@ title: Herramienta de pantalla completa
 :::note[🔘 Herramienta conmutable
 
 Esta es una herramienta especial.
-It can't be selected and will run the action immediately when you click on it.
+Al hacer clic se ejecuta la acción de inmediato, sin seleccionar la herramienta.
 
 :::
 
-Clicking this tool toggles full-screen mode. In full-screen mode, the sidebar and app bar are hidden
-to make more room for the canvas. A second click restores the previous state.
+Pulsa esta herramienta para activar o desactivar la pantalla completa. La pantalla completa oculta la barra lateral y la de la aplicación para dejar más espacio al lienzo. Otro clic restaura la vista anterior.

@@ -2,26 +2,26 @@
 title: Sider
 ---
 
-Pages are a way to organize your notes by allowing separate infinite canvases to be contained in a single document.
+Med sider kan du organisere notatene dine ved å samle flere separate, uendelige lerreter i ett dokument.
 
 :::note
 
-Pages are **not** used to create regions on the infinite canvas. To create canvas regions, use [Areas](../areas).
+Sider brukes **ikke** til å dele inn det uendelige lerretet. Bruk [områder](../areas) for å dele inn lerretet.
 
 :::
 
-## Open and create pages
+## Åpne og opprett sider
 
-Open **Pages** from the Butterfly menu or the navigator. Select a page in the list to open it. The create bar offers four positions for a new page: before or after the current page, first, or last.
+Åpne **Sider** fra Butterfly-menyen eller navigasjonspanelet. Velg en side i listen for å åpne den. På opprettingslinjen kan du plassere en ny side fire steder: før eller etter gjeldende side, først eller sist.
 
-Each page has its own canvas. Switch between pages to keep separate parts of a note together in one Butterfly document. To mark a location _within_ a page, use a [waypoint](../waypoints/) instead.
+Hver side har sitt eget lerret. Bytt mellom sider for å holde ulike deler av et notat samlet i ett Butterfly-dokument. Bruk et [veipunkt](../waypoints/) hvis du vil merke et sted _på_ en side.
 
-## Organize pages
+## Organiser sider
 
-Drag a page in the list to change its order. Open a page's menu to duplicate it, select it, or delete it. You can also edit its name directly in the list. The current page cannot be deleted from its own menu.
+Dra en side i listen for å endre rekkefølgen. Åpne menyen for en side for å duplisere, velge eller slette den. Du kan også endre navnet direkte i listen. Gjeldende side kan ikke slettes fra sin egen meny.
 
-To create folders of pages, add a `/` in the name of a page, such as `Chapter 1/Notes`. The Pages navigator shows **Chapter 1** as a folder. Open that folder to reach **Notes**, and use the location field or up button to move between folders. Renaming a page with another slash path moves it within the page list.
+Du kan samle sider i mapper ved å sette inn en `/` i sidenavnet, for eksempel `Chapter 1/Notes`. Sidenavigasjonen viser **Chapter 1** som en mappe. Åpne mappen for å finne **Notes**, og bruk plasseringsfeltet eller oppknappen for å flytte mellom mapper. Endrer du banen med skråstrek i sidenavnet, flyttes siden i sidelisten.
 
-For bulk operations, select a page from its menu or long press it to enter selection mode. You can then select more pages and delete the selection. The page number toggle shows internal page numbers and enables the range field for selecting pages by number.
+For å behandle flere sider samtidig velger du en side fra menyen eller holder den inne for å gå til utvalgsmodus. Deretter kan du velge flere sider og slette utvalget. Bryteren for sidetall viser interne sidetall og aktiverer intervallfeltet for å velge sider etter nummer.
 
-If you need fixed regions for [PDF export](../exporting/#export-a-pdf) or want to restrict edits to part of a canvas, use [areas](../areas/) within a page.
+Hvis du trenger faste utsnitt til [PDF-eksport](../exporting/#export-a-pdf) eller vil begrense redigeringen til en del av lerretet, bruker du [områder](../areas/) på siden.

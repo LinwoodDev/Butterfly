@@ -1,30 +1,30 @@
 ---
-title: Barcode tool
+title: Codi de barres
 ---
 
-The barcode tool allows you to add machine-readable codes to the canvas.
-You can use it to create QR codes, Data Matrix codes, and Code 128 barcodes.
+L’eina Codi de barres permet afegir al llenç codis que es poden llegir automàticament.
+Pots crear codis QR, codis Data Matrix i codis de barres Code 128.
 
-## Usage
+## Ús
 
-1. Select the barcode tool.
-2. Choose the barcode type in the tool configuration.
-3. Enter or paste the content that should be encoded.
-4. Click or drag on the canvas to place the barcode.
+1. Selecciona l’eina Codi de barres.
+2. Tria el tipus de codi de barres a la configuració de l’eina.
+3. Escriu o enganxa el contingut que vulguis codificar.
+4. Fes clic al llenç o arrossega-hi el punter per col·locar el codi de barres.
 
-The generated barcode is added as an element on the canvas. Use the [Select tool](../select/) to move or resize it, and the [context menu](../../context_menu/) to arrange or delete it.
+El codi de barres generat s’afegeix al llenç com a element. Fes servir l’[eina Selecciona](../select/) per moure’l o canviar-ne la mida i el [menú contextual](../../context_menu/) per ordenar-lo o suprimir-lo.
 
-## Barcode types
+## Tipus de codis de barres
 
-|       Tipus | Descripció                                                                                             |
-| ----------: | :----------------------------------------------------------------------------------------------------- |
-|     Codi QR | A square 2D code that is commonly used for links, short text, and contact information. |
-| Data Matrix | A compact 2D code that is useful when the barcode should stay small.                   |
-|    Code 128 | A 1D barcode for alphanumeric data.                                                    |
+|       Tipus | Descripció                                                                                                              |
+| ----------: | :---------------------------------------------------------------------------------------------------------------------- |
+|     Codi QR | Un codi bidimensional quadrat que es fa servir sovint per a enllaços, textos breus i dades de contacte. |
+| Data Matrix | Un codi bidimensional compacte, útil quan cal que el codi de barres sigui petit.                        |
+|    Code 128 | Un codi de barres unidimensional per a dades alfanumèriques.                                            |
 
-## Configuration
+## Configuració
 
-|                Property | Default | Descripció                                                |
-| ----------------------: | :-----: | :-------------------------------------------------------- |
-| Tipus de codi de barres | Codi QR | The type of barcode that will be created. |
-|                   Color |  Black  | The color of the generated barcode.       |
+|               Propietat | Per defecte | Descripció                                                |
+| ----------------------: | :---------: | :-------------------------------------------------------- |
+| Tipus de codi de barres |   Codi QR   | El tipus de codi de barres que es crearà. |
+|                   Color |    Negre    | El color del codi de barres generat.      |

@@ -1,9 +1,9 @@
 ---
-title: Embed
+title: Incrustació
 ---
 
-Embedding is a simple way to include the app in your website.
-Add the following code to your website:
+La incrustació et permet integrar fàcilment l’aplicació al teu lloc web.
+Afegeix aquest codi al teu lloc web:
 
 ```html
 <iframe
@@ -15,40 +15,47 @@ Add the following code to your website:
 ></iframe>
 ```
 
-## Options
+## Opcions
 
-| Option     | Tipus                                                                                         | Default | Descripció                                                                                                                                                                  |
-| ---------- | --------------------------------------------------------------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| guardar    | Boolean (true, false)                                                      | true    | Enable save. If disabled, only an exit button will be shown                                                                                                 |
-| editable   | Boolean (true, false)                                                      | true    | Enable editing. If disabled, the document will be read-only                                                                                                 |
-| fullScreen | String (enabled, layoutOnly, startInLayout, forced, disabled)              | enabled | Configure full-screen behavior. Embeds never enter browser or system full screen automatically                                                              |
-| language   | String (..., system, user) | user    | Language of the document. If system, the language will be detected from the browser. If user, the language will set to the users preference |
-| fileName   | String                                                                                        |         | Display this file name in the embed title. It is visual only and does not change the document metadata                                                      |
+| Opció      | Tipus                                                                                         | Per defecte | Descripció                                                                                                                                                                        |
+| ---------- | --------------------------------------------------------------------------------------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| save       | Boolean (true, false)                                                      | true        | Permet desar. Si es desactiva, només es mostra el botó de sortida                                                                                                 |
+| editable   | Boolean (true, false)                                                      | true        | Permet editar. Si es desactiva, el document serà només de lectura                                                                                                 |
+| fullScreen | String (enabled, layoutOnly, startInLayout, forced, disabled)              | enabled     | Configura el comportament del mode de pantalla completa. L’aplicació incrustada mai no activa automàticament la pantalla completa del navegador ni del sistema    |
+| language   | String (..., system, user) | user        | Llengua del document. Amb el valor system, es detecta la llengua del navegador. Amb el valor user, es fa servir la llengua que prefereix l’usuari |
+| fileName   | String                                                                                        |             | Mostra aquest nom de fitxer al títol de l’aplicació incrustada. Només afecta la visualització i no modifica les metadades del document                            |
 
-### Full-screen modes
+### Modes de pantalla completa
 
-| Value         | Initial layout | Toggle | Browser/system full screen |
-| ------------- | -------------- | ------ | -------------------------- |
-| enabled       | Normal         | Sí     | When enabled by the user   |
-| layoutOnly    | Normal         | Sí     | Mai                        |
-| startInLayout | Full screen    | Sí     | Mai                        |
-| forced        | Full screen    | No     | Mai                        |
-| disabled      | Normal         | No     | Mai                        |
+| Valor         | Disposició inicial | Commuta | Pantalla completa del navegador o del sistema |
+| ------------- | ------------------ | ------- | --------------------------------------------- |
+| enabled       | Normal             | Sí      | Quan l’usuari l’activa                        |
+| layoutOnly    | Normal             | Sí      | Mai                                           |
+| startInLayout | Pantalla completa  | Sí      | Mai                                           |
+| forced        | Pantalla completa  | No      | Mai                                           |
+| disabled      | Normal             | No      | Mai                                           |
 
-## Messaging
+## Missatgeria
 
-The embed uses browser `postMessage` events. Only the direct parent window can
-send commands. Butterfly pins the parent's HTTP(S) origin from the referrer or,
-when the referrer is unavailable, the first parent message. With no referrer,
-send a command such as `getViewState` before expecting automatic notifications.
-Messages from other windows, changed parent origins, and opaque origins are
-ignored. Send messages to the iframe with
-`iframe.contentWindow.postMessage({ type, message }, origin)`. Butterfly sends
-messages back to the parent window with the same shape:
+La incrustació fa servir els esdeveniments `postMessage` del navegador. Només la finestra mare directa pot
+enviar ordres. Butterfly fixa l’origen HTTP(S) de la finestra mare a partir de l’URL de referència o,
+si no hi ha cap referència HTTP(S), de la primera ordre reconeguda de la finestra mare.
+S’ignoren els missatges d’altres finestres o d’orígens que hagin canviat.
+
+Si el navegador omet la referència, envia una ordre com ara `getViewState`
+quan es carregui l’editor per activar les notificacions. Un tauler del Joplin basat en fitxers
+també pot tenir un origen opac, identificat com a `"null"`. Butterfly només accepta
+aquest origen si no s’ha fixat cap origen HTTP(S). En aquest cas, les respostes,
+incloses les dades del document, s’envien a la finestra mare directa amb l’origen de destinació `*`
+perquè el navegador no pot identificar un origen opac pel nom.
+
+Envia missatges a l’iframe amb
+`iframe.contentWindow.postMessage({ type, message }, origin)`. Butterfly respon a la finestra mare
+amb missatges de la mateixa estructura:
 `{ type: string, message?: unknown }`.
 
-See the [embedding example](/community/embed-example/) for a live page that sends
-messages to the iframe and listens for messages from it.
+A l’[exemple d’incrustació](/community/embed-example/) pots veure una pàgina en funcionament que envia
+missatges a l’iframe i escolta els que en rep.
 
 ```html
 <iframe
@@ -135,15 +142,15 @@ messages to the iframe and listens for messages from it.
 </script>
 ```
 
-To load document bytes into the embed, send an array of byte values:
+Per carregar els bytes d’un document a l’aplicació incrustada, envia una matriu de valors de byte:
 
 ```javascript
 sendToButterfly('setData', documentBytes);
 ```
 
-The view is separate from the document bytes. To save and restore the same
-camera view, request `getViewState` and store its response with the bytes. Pass
-both to `setData` when loading the document:
+La vista és independent dels bytes del document. Per desar i recuperar la mateixa
+vista de càmera, crida `getViewState` i desa la resposta juntament amb els bytes. Passa
+tots dos valors a `setData` quan carreguis el document:
 
 ```javascript
 // Use the message from the getViewState response, or a stored viewChange event.
@@ -153,12 +160,12 @@ sendToButterfly('setData', {
 });
 ```
 
-Sending both in one `setData` message applies the view after the replacement
-document loads. To move the current embed without replacing its document, use
-`setViewState` instead.
+Si els envies en un sol missatge `setData`, la vista s’aplica un cop carregat
+el document nou. Per desplaçar la vista actual sense substituir-ne el document,
+fes servir `setViewState`.
 
-To replace the current document with a new blank document without reloading the
-iframe, send either of these messages:
+Per substituir el document actual per un de nou en blanc sense tornar a carregar
+l’iframe, envia un d’aquests dos missatges:
 
 ```javascript
 sendToButterfly('reset');
@@ -166,143 +173,148 @@ sendToButterfly('reset');
 sendToButterfly('setData', null);
 ```
 
-## Events
+## Esdeveniments
 
-Listen for events with `window.addEventListener('message', ...)`.
+Escolta els esdeveniments amb `window.addEventListener('message', ...)`.
 
-### guardar
+### save
 
-> The `save` event is emitted when the user clicks the save button.
+> L’esdeveniment `save` s’emet quan l’usuari prem el botó de desar.
 
-Parameters:
+Paràmetres:
 
-- `message` (Type `List<int>`): The data of the document.
+- `message` (tipus `List<int>`): les dades del document.
 
 ### exit
 
-> The `exit` event is emitted when the user clicks the exit button.
+> L’esdeveniment `exit` s’emet quan l’usuari prem el botó de sortir.
 
-Parameters:
+Paràmetres:
 
-- `message` (Type `List<int>`): The data of the document.
+- `message` (tipus `List<int>`): les dades del document.
 
 ### change
 
-> The `change` event is emitted when the user changes the document.
+> L’esdeveniment `change` s’emet quan l’usuari modifica el document.
 
-Parameters:
+Paràmetres:
 
-- `message` (Type `List<int>`): The data of the document.
+- `message` (tipus `List<int>`): les dades del document.
 
 ### viewChange
 
-> The `viewChange` event is emitted after the camera position, zoom, or rotation changes. Events are debounced while the view is moving.
+> L’esdeveniment `viewChange` s’emet quan canvia la posició, el zoom o la rotació de la càmera. Mentre la vista es mou, s’agrupen els esdeveniments successius.
 
-Parameters:
+Paràmetres:
 
-- `message` (Type `Object`): `{ x, y, zoom, rotation }` for the current view.
+- `message` (tipus `Object`): `{ x, y, zoom, rotation }` per a la vista actual.
 
-## Methods
+## Mètodes
 
-Call methods with `iframe.contentWindow.postMessage(...)`. Methods that return
-data send another message back with the same `type`.
+Crida els mètodes amb `iframe.contentWindow.postMessage(...)`. Els mètodes que retornen dades
+responen amb un altre missatge amb el mateix `type`.
 
 ### getData
 
-> The `getData` method returns the data of the document.
+> El mètode `getData` retorna les dades del document.
 
-No parameters.
-Returns: `List<int>`
+Sense paràmetres.
+Retorna: `List<int>`
 
 ### getViewState
 
-> The `getViewState` method returns the current camera view.
+> El mètode `getViewState` retorna la vista actual de la càmera.
 
-No parameters.
-Returns: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
-`x` and `y` are document coordinates of the view origin, `zoom` is a scale
-between `0.1` and `10`, and `rotation` is in radians.
+Sense paràmetres.
+Retorna: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
+`x` i `y` són les coordenades de l’origen de la vista dins del document, `zoom` és un factor d’escala
+entre `0.1` i `10`, i `rotation` s’expressa en radians.
 
 ### setViewState
 
-> The `setViewState` method moves the current camera without changing the document.
+> El mètode `setViewState` mou la càmera actual sense modificar el document.
 
-Parameters:
+Paràmetres:
 
-- `viewState` (Type `Object`): `{ x, y, zoom, rotation }`. All fields are required and must be finite numbers. Zoom must be between `0.1` and `10`.
+- `viewState` (tipus `Object`): `{ x, y, zoom, rotation }`. Tots els camps són obligatoris i han de ser nombres finits. El zoom ha d’estar entre `0.1` i `10`.
 
 ### getThumbnail
 
-> The `getThumbnail` method returns the document's captured thumbnail without rendering the canvas.
+> El mètode `getThumbnail` retorna la miniatura capturada del document sense renderitzar el llenç.
 
-Pass `"png"` or `{ format: "png" }` to receive a Base64 encoded PNG. Pass
-`"svg"` or `{ format: "svg" }` to receive an SVG containing the captured PNG.
-The SVG is a raster image wrapper, not a vector rendering. If the document has
-no captured thumbnail, the response is `null`. Use `render` or `renderSVG` to
-export the current canvas view instead.
+Passa `"png"` o `{ format: "png" }` per rebre un PNG codificat en Base64. Passa
+`"svg"` o `{ format: "svg" }` per rebre un SVG que contingui el PNG capturat.
+L’SVG conté una imatge de mapa de bits i no una representació vectorial. Si el document no té
+cap miniatura capturada, la resposta és `null`. Per exportar la vista actual del llenç,
+fes servir `render` o `renderSVG`.
 
-Returns: `String | null`
+Retorna: `String | null`
 
 ### setData
 
-> The `setData` method replaces the document, or creates a new blank document when passed `null`.
+> El mètode `setData` substitueix el document o en crea un de nou en blanc si li passes `null`.
 
-Parameters:
+Paràmetres:
 
-- `data` (Type `List<int> | { data: List<int>, viewState?: Object } | null`): The document bytes, an object containing the bytes and an optional camera view, or `null` to reset it. Invalid view states return an `error` message and leave the current document in place.
+- `data` (tipus `List<int> | { data: List<int>, viewState?: Object } | null`): els bytes del document, un objecte amb els bytes i una vista de càmera opcional o `null` per reinicialitzar el document. Si l’estat de la vista no és vàlid, es retorna un missatge `error` i es conserva el document actual.
 
 ### reset
 
-> The `reset` method replaces the current document with a new blank document.
+> El mètode `reset` substitueix el document actual per un de nou en blanc.
 
-No parameters.
+Sense paràmetres.
 
 ### render
 
-> The `render` method renders the document to a png image.
+> El mètode `render` genera una imatge PNG del document.
 
-All parameters are optional. With no camera or size parameters, Butterfly
-exports the current visible canvas view. To export from the document origin,
-set `x: 0`, `y: 0`, `scale: 1`, and `rotation: 0` together with the desired
-output size.
+Tots els paràmetres són opcionals. Si no indiques cap paràmetre de càmera ni de mida, Butterfly
+exporta la part del llenç que es veu en aquell moment. Per exportar des de l’origen del document,
+indica `x: 0`, `y: 0`, `scale: 1` i `rotation: 0` juntament amb la mida
+de sortida que vulguis.
 
-Padding expands the output dimensions: the final width is `width + left + right`
-and the final height is `height + top + bottom`.
+El marge interior amplia les dimensions de sortida: l’amplada final és `width + left + right`
+i l’alçada final és `height + top + bottom`.
 
-Parameters:
+Tant per a `render` com per a `renderSVG`, indica nombres finits per als paràmetres de càmera,
+les dimensions i els marges interiors. L’amplada, l’alçada i l’escala han de ser superiors a zero.
+Si les opcions no són vàlides o falla la renderització, es retorna un esdeveniment `error`. El camp `message.method`
+identifica l’ordre i `message.message` descriu el problema.
 
-| Parameter          | Tipus     | Default                 | Descripció                                                                                  |
-| ------------------ | --------- | ----------------------- | ------------------------------------------------------------------------------------------- |
-| `x`                | `Number`  | Current view x          | Document x position of the exported view.                                   |
-| `y`                | `Number`  | Current view y          | Document y position of the exported view.                                   |
-| `width`            | `Number`  | Current viewport width  | Output width in pixels.                                                     |
-| `height`           | `Number`  | Current viewport height | Output height in pixels.                                                    |
-| `scale`            | `Number`  | Current zoom            | Camera zoom used for the export.                                            |
-| `rotation`         | `Number`  | Current rotation        | Camera rotation in radians.                                                 |
-| `padding`          | `Object`  | All sides `0`           | Extra output pixels added with `top`, `right`, `bottom`, and `left` fields. |
-| `renderBackground` | `Boolean` | `true`                  | Whether to include the document background.                                 |
+Paràmetres:
 
-Returns: `String` (Base64 encoded image)
+| Paràmetre          | Tipus     | Per defecte                           | Descripció                                                                                                       |
+| ------------------ | --------- | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `x`                | `Number`  | Coordenada x de la vista actual       | Posició x de la vista exportada dins del document.                                               |
+| `y`                | `Number`  | Coordenada y de la vista actual       | Posició y de la vista exportada dins del document.                                               |
+| `width`            | `Number`  | Amplada actual de la finestra gràfica | Amplada de sortida en píxels.                                                                    |
+| `height`           | `Number`  | Alçada actual de la finestra gràfica  | Alçada de sortida en píxels.                                                                     |
+| `scale`            | `Number`  | Zoom actual                           | Zoom de la càmera que s’aplica en exportar.                                                      |
+| `rotation`         | `Number`  | Rotació actual                        | Rotació de la càmera en radians.                                                                 |
+| `padding`          | `Object`  | `0` a tots els costats                | Píxels addicionals que s’afegeixen a la sortida amb els camps `top`, `right`, `bottom` i `left`. |
+| `renderBackground` | `Boolean` | `true`                                | Indica si cal incloure el fons del document.                                                     |
+
+Retorna un valor `String` (imatge codificada en Base64)
 
 ### renderSVG
 
-> The `renderSVG` method renders the document to a svg image.
+> El mètode `renderSVG` genera una imatge SVG del document.
 
-It accepts the same optional view parameters as `render`. Omitting them exports
-the current visible canvas view; explicitly setting an identity camera exports
-from the document origin.
+Admet els mateixos paràmetres de vista opcionals que `render`. Si els omets, s’exporta la part visible del llenç.
+Si fixes explícitament la transformació de la càmera en la identitat, s’exporta
+des de l’origen del document.
 
-Parameters:
+Paràmetres:
 
-| Parameter          | Tipus     | Default                 | Descripció                                                                                  |
-| ------------------ | --------- | ----------------------- | ------------------------------------------------------------------------------------------- |
-| `x`                | `Number`  | Current view x          | Document x position of the exported view.                                   |
-| `y`                | `Number`  | Current view y          | Document y position of the exported view.                                   |
-| `width`            | `Number`  | Current viewport width  | Output width in pixels.                                                     |
-| `height`           | `Number`  | Current viewport height | Output height in pixels.                                                    |
-| `scale`            | `Number`  | Current zoom            | Camera zoom used for the export.                                            |
-| `rotation`         | `Number`  | Current rotation        | Camera rotation in radians.                                                 |
-| `padding`          | `Object`  | All sides `0`           | Extra output pixels added with `top`, `right`, `bottom`, and `left` fields. |
-| `renderBackground` | `Boolean` | `true`                  | Whether to include the document background.                                 |
+| Paràmetre          | Tipus     | Per defecte                           | Descripció                                                                                                       |
+| ------------------ | --------- | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `x`                | `Number`  | Coordenada x de la vista actual       | Posició x de la vista exportada dins del document.                                               |
+| `y`                | `Number`  | Coordenada y de la vista actual       | Posició y de la vista exportada dins del document.                                               |
+| `width`            | `Number`  | Amplada actual de la finestra gràfica | Amplada de sortida en píxels.                                                                    |
+| `height`           | `Number`  | Alçada actual de la finestra gràfica  | Alçada de sortida en píxels.                                                                     |
+| `scale`            | `Number`  | Zoom actual                           | Zoom de la càmera que s’aplica en exportar.                                                      |
+| `rotation`         | `Number`  | Rotació actual                        | Rotació de la càmera en radians.                                                                 |
+| `padding`          | `Object`  | `0` a tots els costats                | Píxels addicionals que s’afegeixen a la sortida amb els camps `top`, `right`, `bottom` i `left`. |
+| `renderBackground` | `Boolean` | `true`                                | Indica si cal incloure el fons del document.                                                     |
 
-Returns: `String` (SVG)
+Retorna: `String` (SVG)

@@ -2,78 +2,78 @@
 title: ความร่วมมือ
 ---
 
-:::caution[🧪 Experiment]
+:::caution[🧪 ฟีเจอร์ทดลอง]
 
-This feature is behind an experiment flag. Read more [here](/community/nightly#experiments).
-Everything in this section is subject to change.
+ต้องเปิดตัวเลือกทดลองจึงจะใช้ฟีเจอร์นี้ได้ อ่านเพิ่มเติม[ที่นี่](/community/nightly#experiments)
+ทุกอย่างในส่วนนี้อาจเปลี่ยนแปลงได้
 
 :::
 
-## Introduction
+## บทนำ
 
-Since the 2.0 beta version, Butterfly supports collaboration. This means that you can edit the same file with multiple people at the same time. This is useful if you want to work together on a document.
+Butterfly รองรับการทำงานร่วมกันตั้งแต่เวอร์ชันเบตา 2.0 คุณจึงแก้ไขไฟล์เดียวกันพร้อมกับคนอื่นหลายคนได้ เหมาะสำหรับการทำงานร่วมกันในเอกสารเดียว
 
-## Collaboration options
+## ตัวเลือกการทำงานร่วมกัน
 
-Open **Collaboration options** from **Settings → Behaviors**, or use the gear button when starting, joining, or viewing a collaboration session. Choose **Save as default** to use your choices in future sessions, or **Save for this session** to override them for the current connection.
+เปิด **ตัวเลือกการทำงานร่วมกัน** จาก **การตั้งค่า → พฤติกรรม** หรือกดปุ่มเฟืองขณะเริ่ม เข้าร่วม หรือดูเซสชันการทำงานร่วมกัน เลือก **บันทึกเป็นค่าเริ่มต้น** เพื่อใช้ค่าที่เลือกในเซสชันต่อไป หรือ **บันทึกสำหรับเซสชันนี้** เพื่อใช้ค่าอื่นกับการเชื่อมต่อปัจจุบัน
 
-- **Sync toolbar** shares toolbar changes. It is off by default.
-- **Sync current page** follows page navigation. It is off by default, so participants can work on different pages. Edits still update the page on which they were made.
-- **Sync current area** follows area navigation when **Sync current page** is enabled. It is off by default.
-- **Show collaborator cursors** and **Show live previews** control the presence you see on your current page. Both are on by default. Hiding live previews can improve performance on slower devices.
+- **ซิงค์แถบเครื่องมือ** จะแชร์การเปลี่ยนแปลงแถบเครื่องมือ ค่าเริ่มต้นคือปิด
+- **ซิงค์หน้าปัจจุบัน** จะเปลี่ยนหน้าตามกัน ค่าเริ่มต้นคือปิด ผู้เข้าร่วมจึงทำงานคนละหน้าได้ การแก้ไขยังคงมีผลกับหน้าที่แก้ไข
+- **ซิงค์พื้นที่ปัจจุบัน** จะเปลี่ยนพื้นที่ตามกันเมื่อเปิด **ซิงค์หน้าปัจจุบัน** ค่าเริ่มต้นคือปิด
+- **แสดงเคอร์เซอร์ผู้ร่วมงาน** และ **แสดงตัวอย่างสด** ใช้กำหนดว่าคุณจะเห็นกิจกรรมใดของผู้อื่นในหน้าปัจจุบัน ค่าเริ่มต้นคือเปิดทั้งคู่ การซ่อนตัวอย่างสดอาจช่วยให้เครื่องที่ช้าทำงานได้ดีขึ้น
 
-Toolbar, page, and area synchronization require both the sender and receiver to enable the corresponding option. Session overrides end when you stop the connection.
+การซิงค์แถบเครื่องมือ หน้า และพื้นที่จะทำงานเมื่อทั้งผู้ส่งและผู้รับเปิดตัวเลือกนั้น ค่าที่กำหนดเฉพาะเซสชันจะหมดผลเมื่อหยุดการเชื่อมต่อ
 
 ## Swamp
 
-Swamp is a protocol that allows you to share your document with other people by using a remote server. This is useful if the other person is not in the same network as you. The server will just be a proxy for the connection and cannot read the data since it is all end-to-end encrypted.
+Swamp เป็นโพรโทคอลที่ให้คุณแชร์เอกสารกับผู้อื่นผ่านเซิร์ฟเวอร์ระยะไกล เหมาะเมื่ออีกฝ่ายอยู่คนละเครือข่ายกับคุณ เซิร์ฟเวอร์ทำหน้าที่เป็นเพียงพร็อกซีสำหรับการเชื่อมต่อและอ่านข้อมูลไม่ได้ เพราะข้อมูลทั้งหมดเข้ารหัสจากต้นทางถึงปลายทาง
 
-### Setup Swamp
+### ตั้งค่า Swamp
 
-Create a swamp server by visiting the [swamp website](https://swamp.linwood.dev).
-Now enter the URL of the server in the collaboration view. The URL should look like this: `wss://example.com` or `ws://example.com`. Please note that only secure connections are allowed on the web. Please also make sure that the server is reachable from the internet.
+สร้างเซิร์ฟเวอร์ Swamp โดยไปที่[เว็บไซต์ Swamp](https://swamp.linwood.dev)
+ตอนนี้ให้ป้อน URL ของเซิร์ฟเวอร์ในมุมมองการทำงานร่วมกัน URL ควรมีรูปแบบดังนี้ `wss://example.com` หรือ `ws://example.com` โปรดทราบว่าบนเว็บจะใช้ได้เฉพาะการเชื่อมต่อที่ปลอดภัย ตรวจสอบด้วยว่าเข้าถึงเซิร์ฟเวอร์จากอินเทอร์เน็ตได้
 
-Now you can just click on `Start` to start the server. With the given link you can share the document with other people. They can just enter the link in the connect dialog and click on `Connect`. This will connect them to the server and they will be able to edit the document.
+จากนั้นคลิก `เริ่ม` เพื่อเริ่มเซิร์ฟเวอร์ ใช้ลิงก์ที่ได้รับเพื่อแชร์เอกสารกับผู้อื่น อีกฝ่ายเพียงป้อนลิงก์ในกล่องโต้ตอบการเชื่อมต่อแล้วคลิก `เชื่อมต่อ` เมื่อเชื่อมต่อกับเซิร์ฟเวอร์แล้ว อีกฝ่ายจะแก้ไขเอกสารได้
 
-Butterfly tries to join as a guest when you click **Connect** or open an invite link. If the server requires authentication, Butterfly opens a dialog for your access token.
+Butterfly จะพยายามเข้าร่วมในฐานะผู้เยี่ยมชมเมื่อคุณคลิก **เชื่อมต่อ** หรือเปิดลิงก์เชิญ หากเซิร์ฟเวอร์ต้องยืนยันตัวตน Butterfly จะเปิดกล่องโต้ตอบให้ป้อนโทเค็นการเข้าถึง
 
-Hosting can require a token with permission to create rooms. To require a token for hosting and allow guests to join, configure an authentication source and set `SWAMP_AUTH_REQUIRE_CONNECTION=false` and `SWAMP_AUTH_REQUIRE_CREATE=true`. See the [Swamp authentication settings](https://swamp.linwood.dev/docs/v1/setup/#authentication).
+การเป็นโฮสต์อาจต้องใช้โทเค็นที่มีสิทธิ์สร้างห้อง หากต้องการให้โฮสต์ใช้โทเค็นแต่อนุญาตให้ผู้เยี่ยมชมเข้าร่วมได้ ให้กำหนดแหล่งยืนยันตัวตนแล้วตั้งค่า `SWAMP_AUTH_REQUIRE_CONNECTION=false` และ `SWAMP_AUTH_REQUIRE_CREATE=true` ดู[การตั้งค่าการยืนยันตัวตนของ Swamp](https://swamp.linwood.dev/docs/v1/setup/#authentication)
 
-Use **Remember token for this server** to keep a token in secure storage after a successful connection. Butterfly remembers hosting and joining tokens separately. To forget a token, clear the checkbox the next time you connect with it. Invite links do not include access tokens.
+เลือก **จำโทเค็นสำหรับเซิร์ฟเวอร์นี้** เพื่อเก็บโทเค็นไว้ในที่จัดเก็บที่ปลอดภัยหลังเชื่อมต่อสำเร็จ Butterfly จดจำโทเค็นสำหรับการเป็นโฮสต์และการเข้าร่วมแยกกัน หากไม่ต้องการให้จำโทเค็นอีก ให้เอาเครื่องหมายออกจากช่องเมื่อใช้โทเค็นนั้นเชื่อมต่อครั้งถัดไป ลิงก์เชิญไม่มีโทเค็นการเข้าถึง
 
 ## WebSocket
 
-Butterfly uses a WebSocket server that will be hosted on your computer. This server needs to be accessible from the internet or your local network. The client will connect to this server. The server syncs all changes and events with all clients.
+Butterfly ใช้เซิร์ฟเวอร์ WebSocket ที่ทำงานบนคอมพิวเตอร์ของคุณ ต้องเข้าถึงเซิร์ฟเวอร์นี้ได้จากอินเทอร์เน็ตหรือเครือข่ายภายใน ไคลเอนต์จะเชื่อมต่อกับเซิร์ฟเวอร์นี้ เซิร์ฟเวอร์ซิงค์การเปลี่ยนแปลงและเหตุการณ์ทั้งหมดกับไคลเอนต์ทุกเครื่อง
 
-### Setup the server
+### ตั้งค่าเซิร์ฟเวอร์
 
 :::note
 
-This server feature is not available on the web.
+ฟีเจอร์เซิร์ฟเวอร์นี้ใช้บนเว็บไม่ได้
 
 :::
 
-Firstly, enable the collaboration experiment in the settings. After that, open the document you want to share. Then click on the share button in the top-left corner, to the right of the title. This will open a dialog. Click on `Start server`.
+เริ่มจากเปิดการทดลองใช้งานฟีเจอร์ทำงานร่วมกันในการตั้งค่า จากนั้นเปิดเอกสารที่ต้องการแชร์ คลิกปุ่มแชร์ที่มุมซ้ายบนทางขวาของชื่อเอกสาร กล่องโต้ตอบจะเปิดขึ้น คลิก `เริ่มเซิร์ฟเวอร์`
 
-By default, the server will be hosted on all interfaces on port `28005`. You can change this in the dialog. You need to make sure that this server is accessible to the client.
-In the local network this should work out of the box. If you want to access the server from the internet, you need to forward the port in your router. You can find more information about this [here](https://en.wikipedia.org/wiki/Port_forwarding/).
+โดยค่าเริ่มต้น เซิร์ฟเวอร์จะรับการเชื่อมต่อผ่านทุกอินเทอร์เฟซที่พอร์ต `28005` เปลี่ยนค่านี้ในกล่องโต้ตอบได้ ตรวจสอบว่าไคลเอนต์เข้าถึงเซิร์ฟเวอร์นี้ได้
+ในเครือข่ายภายในควรใช้งานได้ทันที หากต้องการเข้าถึงเซิร์ฟเวอร์จากอินเทอร์เน็ต ต้องตั้งค่าการส่งต่อพอร์ตในเราเตอร์ ดูรายละเอียดได้[ที่นี่](https://en.wikipedia.org/wiki/Port_forwarding/)
 
-If you cannot forward the port, you can use a service like [ngrok](https://ngrok.com/). This will create a tunnel to your local server. This is useful if you want to share the document with other people.
+หากส่งต่อพอร์ตไม่ได้ คุณอาจใช้บริการอย่าง [ngrok](https://ngrok.com/) วิธีนี้จะสร้างอุโมงค์เชื่อมต่อไปยังเซิร์ฟเวอร์ในเครื่อง เหมาะเมื่อต้องการแชร์เอกสารกับผู้อื่น
 
-For ngrok the command would look like this:
+สำหรับ ngrok คำสั่งจะมีลักษณะดังนี้
 
 ```bash
 ngrok http 28005
 ```
 
-### Connect to the server
+### เชื่อมต่อกับเซิร์ฟเวอร์
 
-Now you need to connect to the server. To do this, go to the home page and click on the plus button like you would create a new document. There you will see a new menu item called `Connect`.
+ตอนนี้ให้เชื่อมต่อกับเซิร์ฟเวอร์ ไปที่หน้าหลักแล้วคลิกปุ่มบวกเหมือนตอนสร้างเอกสารใหม่ คุณจะเห็นรายการเมนูใหม่ชื่อ `เชื่อมต่อ`
 
-Click on this and you will see a dialog. Enter the connection URL here.
-If you are in the same network, you can use the local IP address of the computer where the server is running.
-The URL should look like this: `ws://{ip}:28005`. Replace `{ip}` with the IP address of the computer. You can find the IP address with the command `ipconfig` on Windows or `ifconfig` on Linux. On Android you can find the IP address in the Wi‑Fi settings.
+คลิกรายการนี้เพื่อเปิดกล่องโต้ตอบ ป้อน URL การเชื่อมต่อที่นี่
+หากอยู่ในเครือข่ายเดียวกัน ใช้ที่อยู่ IP ภายในของคอมพิวเตอร์ที่เรียกใช้เซิร์ฟเวอร์ได้
+URL ควรมีรูปแบบดังนี้ `ws://{ip}:28005` แทน `{ip}` ด้วยที่อยู่ IP ของคอมพิวเตอร์ ดูที่อยู่ IP ได้ด้วยคำสั่ง `ipconfig` บน Windows หรือ `ifconfig` บน Linux บน Android ดูที่อยู่ IP ได้ในการตั้งค่า Wi-Fi
 
-If you are not in the same network, you need to use the public IP address of the computer. You can find this by searching for `what is my IP` in your favorite search engine. The URL should look like the one above, but with the public IP address.
+หากอยู่คนละเครือข่าย ต้องใช้ที่อยู่ IP สาธารณะของคอมพิวเตอร์ ค้นหา `what is my IP` ในเครื่องมือค้นหาที่คุณชอบเพื่อดูที่อยู่นี้ ใช้ URL รูปแบบเดียวกับข้างต้น แต่เปลี่ยนเป็นที่อยู่ IP สาธารณะ
 
-If you use ngrok, the setup is a bit different. Replace the `https` with `wss` and add the port `:28005` at the end. The URL should look like this: `wss://{random}:28005`. Replace the random part with the part that ngrok gives you.
+หากใช้ ngrok การตั้งค่าจะต่างกันเล็กน้อย เปลี่ยน `https` เป็น `wss` แล้วเติมพอร์ต `:28005` ต่อท้าย URL ควรมีรูปแบบดังนี้ `wss://{random}:28005` แทนส่วนที่สุ่มด้วยค่าที่ได้รับจาก ngrok

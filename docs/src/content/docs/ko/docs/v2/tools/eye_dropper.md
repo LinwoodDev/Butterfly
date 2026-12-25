@@ -1,14 +1,14 @@
 ---
-title: Eye dropper tool
+title: 스포이트 도구
 ---
 
-:::note[⚡ Action tool]
+:::note[⚡ 동작 도구]
 
-This is a special action tool.
-It can't be selected permanently and will run the action immediately when you click on it.
+동작을 실행하는 특수 도구입니다.
+계속 선택해 둘 수 없으며 클릭하면 즉시 동작을 실행합니다.
 
 :::
 
-When clicking on this tool you can find the color of the part you clicked on. The color will be copied to the clipboard. You can also choose colors directly with the [color picker](../../colors/).
+이 도구로 원하는 지점을 클릭하면 그곳의 색상을 확인할 수 있습니다. 색상이 클립보드에 복사됩니다. [색상 선택기](../../colors/)에서 직접 색상을 선택할 수도 있습니다.
 
-If used as a [temporary tool](../#temporary-tools), the color will be applied to the primary selected tool.
+[임시 도구](../#temporary-tools)로 사용하면 선택한 기본 도구에 색상이 적용됩니다.

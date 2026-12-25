@@ -2,45 +2,45 @@
 title: Csomag
 ---
 
-A pack holds reusable content for documents. Open the Butterfly menu and select **Packs** to create, import, or manage one. Packs can contain components for the Stamp tool, color palettes, text styles, textures, tool presets, and toolbar layouts.
+A csomagok a dokumentumokban újra felhasználható tartalmakat tárolnak. Csomag létrehozásához, importálásához vagy kezeléséhez válassza a Butterfly menü **Csomagok** pontját. A csomagok a Bélyegző eszköz komponenseit, színpalettákat, szövegstílusokat, textúrákat, eszközbeállításokat és eszköztár-elrendezéseket tartalmazhatnak.
 
-Packs are saved globally, so you can use them in any document. If you want to share the pack in a document, you can bundle it with the document. The Packs dialog also lets you switch storage connections and export a pack as a packaged or raw Butterfly file.
+Az alkalmazás globálisan menti a csomagokat, így bármelyik dokumentumban használhatja őket. Ha a dokumentummal együtt szeretné megosztani a csomagot, belefoglalhatja a dokumentumba. A Csomagok párbeszédpanelen tárhelykapcsolatot is válthat, illetve csomagolt vagy nyers Butterfly-fájlként exportálhatja a csomagot.
 
 ## Tulajdonságok
 
-|    Név | Leírás                    |
-| -----: | :------------------------ |
-|    Név | The name of the pack      |
-| Szerző | The author of the pack    |
-| Verzió | The version of the pack   |
-| Leírás | A description of the pack |
+|    Név | Leírás            |
+| -----: | :---------------- |
+|    Név | A csomag neve     |
+| Szerző | A csomag szerzője |
+| Verzió | A csomag verziója |
+| Leírás | A csomag leírása  |
 
-## Components {#components}
+## Komponensek {#components}
 
-Components are a way to save elements that you use often. You can create your own components or import an existing one using packs.
+Komponensként mentheti a gyakran használt elemeket. Saját komponenseket hozhat létre, vagy csomagokból importálhat meglévőket.
 
-Use the components navigator page to paste components into your notes.
+A Navigátor Komponensek oldaláról illeszthet be komponenseket a jegyzeteibe.
 
-### Adding a component into a pack {#adding-a-component-into-a-pack}
+### Összetevő hozzáadása csomaghoz {#adding-a-component-into-a-pack}
 
-To add a component:
+Komponens hozzáadásához:
 
-1. Select the elements on the infinite canvas
-2. Double tap or right click to summon the context menu
-3. Press the plus icon (Add to pack)
-4. Choose the pack
-5. Give a name to the new component, it can be anything.
+1. Jelölje ki az elemeket a végtelen vásznon
+2. Koppintson duplán vagy kattintson a jobb gombbal a helyi menü megnyitásához
+3. Nyomja meg a plusz ikont (Hozzáadás csomaghoz)
+4. Válassza ki a csomagot
+5. Adjon tetszőleges nevet az új komponensnek.
 
-You can use these components with the [stamp tool](../tools/stamp).
+Ezeket a komponenseket a [Bélyegző eszközzel](../tools/stamp) használhatja.
 
 ## Stílusok
 
-Styles are used to customize the appearance of the text. The paragraph styles can be used to format a whole paragraph (like a heading), while the text styles can be used to format only a part of the text (like a bold word).
+Stílusokkal szabhatja testre a szöveg megjelenését. A bekezdésstílusokkal teljes bekezdéseket, például címsorokat formázhat, míg a szövegstílusokkal akár egyetlen szót is félkövérré tehet.
 
 ## Paletták
 
-The color palettes can be used to quickly select colors for the colorable tools. You will see a color picker overlay (as mentioned in the [color picker documentation](../colors)) when you edit a color.
+A színpalettákkal gyorsan választhat színt a színezhető eszközökhöz. Szín szerkesztésekor megjelenik egy lebegő színválasztó, amelyet a [színválasztó dokumentációja](../colors) ismertet.
 
-## Tools and toolbars
+## Eszközök és eszköztárak
 
-Tool presets from packs appear in the [Add catalog](../add/). Save a configured tool as a preset from its properties view to use those settings again. In [Utilities → Toolbars](../utilities/#toolbars), you can save the current toolbar arrangement into a pack and select a saved layout for the document.
+A csomagok eszközbeállításai a [Hozzáadás katalógusban](../add/) jelennek meg. A beállított eszközt a tulajdonságainál mentheti beállításkészletként, hogy később is használhassa ezeket a beállításokat. A [Segédeszközök → Eszköztárak](../utilities/#toolbars) részen csomagba mentheti az eszköztár aktuális elrendezését, és mentett elrendezést választhat a dokumentumhoz.

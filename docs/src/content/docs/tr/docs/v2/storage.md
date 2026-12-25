@@ -3,66 +3,48 @@ title: Depolama
 sidebar_position: 2
 ---
 
-There are multiple ways of storing notes in Butterfly.
-Either by using your device storage, or by using the cloud storage (WebDAV).
+Butterfly’da notlarınızı birkaç farklı şekilde saklayabilirsiniz.
+Cihaz depolamasını veya bulut depolamayı (WebDAV) kullanabilirsiniz.
 
-## Data directory {#data-directory}
+## Veri dizini {#data-directory}
 
-The data directory is the directory where documents, templates, and packs are stored.
-On desktop you can find it in `~/Documents/Linwood/Butterfly`.
-On mobile it's in `getExternalFilesDir(null)/Linwood/Butterfly`.
-You can also change it under [Settings → Data](../settings/#data-and-connections).
+Veri dizininde belgeler, şablonlar ve paketler saklanır.
+Masaüstünde bu dizini `~/Documents/Linwood/Butterfly` konumunda bulabilirsiniz.
+Mobil cihazlarda `getExternalFilesDir(null)/Linwood/Butterfly` konumundadır.
+Bu ayarı [Ayarlar → Veri](../settings/#data-and-connections) bölümünden de değiştirebilirsiniz.
 
-In this directory you will find a folder `Documents`, `Templates` and `Packs`.
+Bu dizinde `Documents`, `Templates` ve `Packs` klasörlerini bulabilirsiniz.
 
-Changing **Settings → Data → Data directory** moves the existing application data
-to the new directory. To browse additional folders while keeping this directory,
-add local connections instead.
+**Ayarlar → Veri → Veri dizini** ayarını değiştirirseniz mevcut uygulama verileri yeni dizine taşınır. Veri dizinini değiştirmeden başka klasörlere de erişmek için yerel bağlantılar ekleyin.
 
-## Local connections {#local}
+## Yerel bağlantılar {#local}
 
-On native platforms, open **Settings → Connections → Add connection → Local**.
-Choose a name and a base directory, then select **Create**. Add a connection for
-each storage location you want to browse. Use **Sources** in the file view to
-switch between the default storage and your connections. You can also choose a
-default connection in Settings.
+Cihazınıza yüklü uygulamada **Ayarlar → Bağlantılar → Bağlantı ekle → Yerel** yolunu izleyin.
+Bir ad ve temel dizin seçip **Oluştur** düğmesine basın. Göz atmak istediğiniz her depolama konumu için bir bağlantı ekleyin. Varsayılan depolama alanı ile bağlantılarınız arasında geçiş yapmak için dosya görünümünde **Kaynaklar** seçeneğini kullanın. Ayarlar’dan varsayılan bir bağlantı da seçebilirsiniz.
 
-By default, a connection with base directory `/mnt/data/notes` stores notes in
-`/mnt/data/notes/Documents`, templates in `/mnt/data/notes/Templates`, and packs
-in `/mnt/data/notes/Packs`. Open **Advanced** to change these directories:
+Temel dizini `/mnt/data/notes` olan bir bağlantı varsayılan olarak notları `/mnt/data/notes/Documents`, şablonları `/mnt/data/notes/Templates` ve paketleri `/mnt/data/notes/Packs` dizininde saklar. Bu dizinleri değiştirmek için **Gelişmiş** bölümünü açın.
 
-| Belge dizini                                          | Where notes are stored                 |
-| ----------------------------------------------------- | -------------------------------------- |
-| Empty                                                 | Documents disabled for this connection |
-| `Documents` (default)              | `/mnt/data/notes/Documents`            |
-| `myfolder`                                            | `/mnt/data/notes/myfolder`             |
-| `.`                                                   | `/mnt/data/notes` directly             |
-| `/mnt/other/notes` (absolute path) | `/mnt/other/notes`                     |
+| Belge dizini                                       | Notların saklandığı konum            |
+| -------------------------------------------------- | ------------------------------------ |
+| Boş                                                | Bu bağlantı için belgeler devre dışı |
+| `Documents` (Varsayılan)        | `/mnt/data/notes/Documents`          |
+| `myfolder`                                         | `/mnt/data/notes/myfolder`           |
+| `.`                                                | Doğrudan `/mnt/data/notes`           |
+| `/mnt/other/notes` (mutlak yol) | `/mnt/other/notes`                   |
 
-The same rules apply to the Templates and Packs directory fields. An empty field
-disables that directory type for this connection, without creating a replacement
-folder. Use `.` to store files directly in the base folder.
-If you leave the base directory empty, every enabled directory must be an absolute path.
-Choosing a directory adds access to that folder; it does not import or move its
-existing files. Existing connections keep their configured directory layout.
+Aynı kurallar Şablonlar ve Paketler dizinlerine de uygulanır. Bir alanı boş bırakırsanız ilgili dizin türü bu bağlantı için devre dışı kalır. Yerine yeni bir klasör oluşturulmaz. Dosyaları doğrudan temel klasörde saklamak için `.` kullanın.
+Temel dizini boş bırakırsanız etkinleştirdiğiniz her dizin için mutlak yol belirtmelisiniz.
+Bir dizin seçmek o klasöre erişim sağlar. Mevcut dosyalar içe aktarılmaz veya taşınmaz. Mevcut bağlantıların dizin düzeni korunur.
 
-Paths **inside the file view** are relative to the selected source's Documents
-directory. For example, `/myfolder/note.bfly` inside a connection whose Documents
-directory is `/mnt/data/notes` means `/mnt/data/notes/myfolder/note.bfly` on disk.
-Do not enter the full device path in the file view or a template's note directory.
-Enter device paths in the connection's directory settings instead.
+**Dosya görünümündeki** yollar, seçili kaynağın Belgeler dizinine göredir. Örneğin Belgeler dizini `/mnt/data/notes` olan bir bağlantıda `/myfolder/note.bfly` yolu, diskteki `/mnt/data/notes/myfolder/note.bfly` dosyasını gösterir.
+Dosya görünümüne veya bir şablonun not dizinine cihazdaki tam yolu yazmayın.
+Cihaz yollarını bağlantının dizin ayarlarına girin.
 
-### Opening and removing connections
+### Bağlantıları açma ve kaldırma
 
-A note opened from a connection displays `@connection_name` after its path to
-identify the source. A `.bfly` or `.tbfly` note opened from your device's file
-manager uses its device path and saves back to that file. It does not need a
-connection name. Importing other formats creates a new Butterfly note when saved.
+Bağlantıdan açılan notun yolundan sonra kaynağı belirten `@connection_name` görünür. Cihazınızın dosya yöneticisinden açtığınız `.bfly` veya `.tbfly` notu, cihazdaki yolunu kullanır ve aynı dosyaya kaydedilir. Bağlantı adı gerekmez. Başka biçimlerden içe aktardığınız içerik kaydedildiğinde yeni bir Butterfly notu oluşturulur.
 
-Removing a connection only removes its configuration from Butterfly. It does not
-delete or move notes, templates, or packs in the connected directories. Add the
-connection again to browse them. An open document whose connection was removed
-cannot save to that connection; reconnect it or export the note to another folder.
+Bir bağlantıyı kaldırdığınızda yalnızca Butterfly’daki bağlantı ayarları silinir. Bağlı dizinlerdeki notlar, şablonlar veya paketler silinmez ya da taşınmaz. Bunlara göz atmak için bağlantıyı yeniden ekleyin. Bağlantısı kaldırılan açık bir belge bu bağlantıya kaydedilemez. Yeniden bağlanın veya notu başka bir klasöre aktarın.
 
 ## Web {#web}
 
@@ -71,9 +53,9 @@ Tarayıcınızda geliştirici araçlarını açın, verileri göreceksiniz.
 
 ## Yerel Platformlar
 
-By default, the application saves the data in your documents folder in a subfolder called "Linwood/Butterfly". This folder is created when you save data for the first time. Bu klasör ayarlardan değiştirilebilir.
+Uygulama varsayılan olarak verilerinizi Belgeler klasöründeki “Linwood/Butterfly” alt klasörüne kaydeder. Bu klasör ilk kez veri kaydettiğinizde oluşturulur. Bu klasör ayarlardan değiştirilebilir.
 
-## Remote storage {#remote}
+## Uzak depolama {#remote}
 
 :::note
 
@@ -81,106 +63,97 @@ Bu özellik web'de mevcut değildir.
 
 :::
 
-The application data can be stored on a remote server. Bu, verileri başkalarıyla paylaşmak istiyorsanız veya birden fazla bilgisayarınız varsa kullanışlıdır. Currently only the `WebDAV` protocol is supported.
+Uygulama verileri uzak bir sunucuda saklanabilir. Bu, verileri başkalarıyla paylaşmak istiyorsanız veya birden fazla bilgisayarınız varsa kullanışlıdır. Şu anda yalnızca `WebDAV` protokolü desteklenir.
 
-To add a remote server, open [Settings → Connections](../settings/#data-and-connections) and add a connection.
+Uzak sunucu eklemek için [Ayarlar → Bağlantılar](../settings/#data-and-connections) bölümünü açıp bir bağlantı ekleyin.
 Uzak sunucunun URL'sini, kullanıcı adını ve şifreyi ekleyin. Bundan sonra verilerin depolandığı klasörü belirleyebilirsiniz.
 
-To get the WebDAV URL, please visit the documentation:
+WebDAV adresini nasıl alacağınızı öğrenmek için ilgili belgelere bakın.
 
-[Nextcloud](https://docs.nextcloud.com/server/latest/user_manual/en/files/access_webdav.html) (it should look like this: `https://nextcloud.example.com/remote.php/dav/files/username/`, replace `username` and `nextcloud.example.com` with the correct values)
+[Nextcloud](https://docs.nextcloud.com/server/latest/user_manual/en/files/access_webdav.html) için adres `https://nextcloud.example.com/remote.php/dav/files/username/` biçiminde olmalıdır. `username` ve `nextcloud.example.com` yerine kendi bilgilerinizi yazın.
 
-### Instructions for NextCloud
+### Nextcloud talimatları
 
-#### How to get the URL
+#### URL nasıl alınır?
 
-1. Go to `Files`
-   ![](@assets/img/webDAV/URLstep1.png)
-2. Press the button on the bottom of the sidebar `Files settings`
-   ![](@assets/img/webDAV/URLstep2.png)
-3. Scroll down to the `WebDAV` section, then copy the full URL shown inside
-   ![](@assets/img/webDAV/URLstep3and4.png)
-4. Switch to Butterfly, and paste the URL in the URL input box in Butterfly
-   ![](@assets/img/webDAV/URLstep5.png)
+1. `Dosyalar` bölümüne gidin. ![](@assets/img/webDAV/URLstep1.png)
+2. Kenar çubuğunun altındaki `Dosya ayarları` düğmesine basın. ![](@assets/img/webDAV/URLstep2.png)
+3. `WebDAV` bölümüne kadar aşağı kaydırıp gösterilen adresin tamamını kopyalayın. ![](@assets/img/webDAV/URLstep3and4.png)
+4. Butterfly’a geçip adresi URL alanına yapıştırın. ![](@assets/img/webDAV/URLstep5.png)
 
-#### How to get the password and username
+#### Parola ve kullanıcı adı nasıl alınır?
 
-1. Go to your Nextcloud account info by pressing the profile picture on the corner
-2. Then, press `Settings`
-   ![](@assets/img/webDAV/Name1.png)
-3. In the Security tab, scroll down to `Devices & sessions`
-4. Enter any name for the app name input box
-   - "Butterfly Connection" is a good name to use, as it is identifiable and clear.
-5. Press the button called `Create new app password`
-   ![](@assets/img/webDAV/Name2.png)
-6. After authenticating, copy the app password username shown on the page, and paste it in the username input box in Butterfly
-   ![](@assets/img/webDAV/Name3.png)
-7. Finally, copy the password and paste it in the password input box in Butterfly
-   ![](@assets/img/webDAV/Name4.png)
+1. Köşedeki profil resminize basarak Nextcloud hesap bilgilerinizi açın.
+2. Ardından `Ayarlar` seçeneğine basın. ![](@assets/img/webDAV/Name1.png)
+3. Güvenlik sekmesinde `Cihazlar ve oturumlar` bölümüne kadar aşağı kaydırın.
+4. Uygulama adı alanına istediğiniz bir ad yazın.
+   - “Butterfly bağlantısı” gibi daha sonra kolayca tanıyabileceğiniz bir ad seçin.
+5. `Yeni uygulama parolası oluştur` düğmesine basın. ![](@assets/img/webDAV/Name2.png)
+6. Kimliğinizi doğruladıktan sonra sayfada uygulama parolasıyla birlikte gösterilen kullanıcı adını kopyalayıp Butterfly’daki kullanıcı adı alanına yapıştırın. ![](@assets/img/webDAV/Name3.png)
+7. Son olarak parolayı kopyalayıp Butterfly’daki parola alanına yapıştırın. ![](@assets/img/webDAV/Name4.png)
 
-#### Finalizing the connection setup
+#### Bağlantı kurulumunu tamamlama
 
-After doing the above, press the `Connect` button.
+Bu adımları tamamladıktan sonra `Bağlan` düğmesine basın.
 
-If you have done everything correctly, there will be some new stuff down the popup.
-![2 new input boxes appear down the list in the popup](@assets/img/webDAV/Directory1.jpg)
+İşlem başarılıysa açılır pencerenin altında yeni alanlar görünür.
+![Açılır pencerenin alt kısmında iki yeni giriş alanı görünür](@assets/img/webDAV/Directory1.jpg)
 
-Type the name of this connection in the `Name` inputbox, you can name it anything.
+`Ad` alanına bağlantı için istediğiniz adı yazın.
 
-Then, for the `Directory` inputbox, you need to type where should Butterfly store stuff inside this cloud storage.
+`Dizin` alanına Butterfly’ın bulut depolama alanında dosyalarını nereye kaydedeceğini yazın.
 
-For example:
-if you type `ButterflyDocs` for `Directory`, Butterfly will store all your files inside the `ButterflyDocs` folder in your cloud storage.
+Örneğin `Dizin` alanına `ButterflyDocs` yazarsanız Butterfly tüm dosyalarınızı buluttaki `ButterflyDocs` klasörüne kaydeder.
 
 :::note
 
-- Avoid symbols in folder names (to be safe)
-- Butterfly will create the folder if it doesnt exist
-  :::
+- Sorun yaşamamak için klasör adlarında özel karakter kullanmayın.
+- Klasör yoksa Butterfly bu klasörü oluşturur.
+:::
 
-Lastly, after typing the name of the folder you want Butterfly to store your notes in, press `Create`.
+Butterfly’ın notlarınızı kaydedeceği klasörün adını yazdıktan sonra `Oluştur` düğmesine basın.
 
-That's it. Syncing to the cloud should work now. 🎉
+İşlem tamam. Bulut eşitlemesi artık çalışmalıdır. 🎉
 
-### Offline sync {#offline}
+### Çevrimdışı eşitleme {#offline}
 
 Bu özellik, çevrimdışıyken uzak sunuculardaki dosyalarınızı düzenlemenize olanak tanır.
-Open the popup menu on a file or folder and click on `Sync`. Bu işlem, dosyayı veya klasörü indirecek ve yerel olarak kaydedecektir. Tüm kök dizini senkronize etmek için "oluştur iletişim kutusu"ndaki onay işaretine tıklayın veya ayarlarda remote'u ve yönet bölümündeki onay işaretine tıklayın.
+Dosya veya klasörün açılır menüsünden `Eşitle` seçeneğine tıklayın. Bu işlem, dosyayı veya klasörü indirecek ve yerel olarak kaydedecektir. Tüm kök dizini senkronize etmek için "oluştur iletişim kutusu"ndaki onay işaretine tıklayın veya ayarlarda remote'u ve yönet bölümündeki onay işaretine tıklayın.
 
 Birkaç sınırlama vardır:
 
 - Çevrimdışıyken bir dosya veya klasörü silemezsiniz.
 - Çevrimdışıyken şablon ekleyemez, düzenleyemez veya silemezsiniz.
 
-## Other storage methods
+## Diğer depolama yöntemleri
 
-If you are on a native device you can also sync the application directory with your favorite platform.
-Google Drive has [an official app](https://www.google.com/drive/download/) on Windows and there are unofficial ones on the Play Store.
-On Linux you can also use the native remote storage system and change your data directory to this or add a new external storage if you click on the add connection button.
+Cihazınızda yüklü uygulamayı kullanıyorsanız uygulama dizinini tercih ettiğiniz platformla da eşitleyebilirsiniz.
+Google Drive’ın Windows için [resmî bir uygulaması](https://www.google.com/drive/download/) vardır. Play Store’da resmî olmayan uygulamalar da bulunur.
+Linux’ta sistemin uzak depolama özelliğini kullanabilir ve veri dizininizi bu konuma ayarlayabilirsiniz. Bağlantı ekle düğmesiyle yeni bir harici depolama alanı da ekleyebilirsiniz.
 
-## Supported file types {#supported-file-types}
+## Desteklenen dosya türleri {#supported-file-types}
 
-Butterfly supports importing SVG, Butterfly Note (.bfly), Butterfly Raw Note (.tbfly).
+Butterfly, SVG, Butterfly Notu (.bfly) ve Ham Butterfly Notu (.tbfly) dosyalarını içe aktarabilir.
 
-For the steps to bring files into a document or create output files, see [Importing](../importing/) and [Exporting](../exporting/).
+Belgeye dosya ekleme ve çıktı dosyaları oluşturma adımları için [İçe aktarma](../importing/) ve [Dışa aktarma](../exporting/) bölümlerine bakın.
 
-### Butterfly Note (.bfly)
+### Butterfly notu (.bfly)
 
-This file type is the recommended format for saving notes.
+Notlarınızı kaydetmek için bu biçimi kullanmanızı öneririz.
 
-It is a zip archive containing the information (mostly in JSON files) about the note.
-These included JSON files aren't optimized to be readable by a human in its raw form.
+Notla ilgili bilgileri çoğunlukla JSON dosyalarında saklayan bir ZIP arşividir.
+Arşivdeki JSON dosyaları ham hâlleriyle kolay okunacak biçimde düzenlenmemiştir.
 
-### Butterfly Raw Note (.tbfly)
+### Ham Butterfly notu (.tbfly)
 
-This file is recommended for use with version control software like git.
+Git gibi sürüm kontrol yazılımlarıyla çalışırken bu dosya türünü öneririz.
 
-This file is **not** a zip archive; instead it is a _JSON_ file.
-It contains all the information about the note in a single JSON file that is optimized for being readable and nicely formatted. It is slower to load than the normal Butterfly Note.
+Bu dosya bir ZIP arşivi **değildir**. Bir _JSON_ dosyasıdır.
+Notla ilgili tüm bilgileri, kolay okunacak şekilde biçimlendirilmiş tek bir JSON dosyasında saklar. Normal Butterfly Notu dosyasına göre daha yavaş yüklenir.
 
 ### SVG
 
-This file type doesn't save information about the note!
-When this file is imported into Butterfly, it is treated as a single image.
+Bu dosya türü notla ilgili bilgileri kaydetmez!
+Butterfly bu dosyayı içe aktarırken tek bir resim olarak değerlendirir.
 
-Use this _ONLY_ when the note shouldn't be modified by Butterfly.
+Bu biçimi _yalnızca_ Butterfly’ın notu değiştirmemesi gereken durumlarda kullanın.

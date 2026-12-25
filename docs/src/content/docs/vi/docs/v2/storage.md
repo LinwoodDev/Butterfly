@@ -1,186 +1,168 @@
 ---
-title: Storage
+title: Lưu trữ
 sidebar_position: 2
 ---
 
-There are multiple ways of storing notes in Butterfly.
-Either by using your device storage, or by using the cloud storage (WebDAV).
+Butterfly có nhiều cách lưu ghi chú.
+Bạn có thể dùng bộ nhớ thiết bị hoặc bộ nhớ đám mây (WebDAV).
 
-## Data directory {#data-directory}
+## Thư mục dữ liệu {#data-directory}
 
-The data directory is the directory where documents, templates, and packs are stored.
-On desktop you can find it in `~/Documents/Linwood/Butterfly`.
-On mobile it's in `getExternalFilesDir(null)/Linwood/Butterfly`.
-You can also change it under [Settings → Data](../settings/#data-and-connections).
+Thư mục dữ liệu là nơi lưu tài liệu, mẫu và gói.
+Trên máy tính, bạn có thể tìm thư mục này ở `~/Documents/Linwood/Butterfly`.
+Trên thiết bị di động, thư mục nằm ở `getExternalFilesDir(null)/Linwood/Butterfly`.
+Bạn cũng có thể thay đổi trong [Cài đặt → Dữ liệu](../settings/#data-and-connections).
 
-In this directory you will find a folder `Documents`, `Templates` and `Packs`.
+Trong đó có các thư mục `Documents`, `Templates` và `Packs`.
 
-Changing **Settings → Data → Data directory** moves the existing application data
-to the new directory. To browse additional folders while keeping this directory,
-add local connections instead.
+Thay đổi **Cài đặt → Dữ liệu → Thư mục dữ liệu** sẽ di chuyển dữ liệu ứng dụng hiện có sang thư mục mới. Để duyệt thêm thư mục mà vẫn giữ thư mục này, hãy thêm kết nối cục bộ.
 
-## Local connections {#local}
+## Kết nối cục bộ {#local}
 
-On native platforms, open **Settings → Connections → Add connection → Local**.
-Choose a name and a base directory, then select **Create**. Add a connection for
-each storage location you want to browse. Use **Sources** in the file view to
-switch between the default storage and your connections. You can also choose a
-default connection in Settings.
+Trên ứng dụng cài đặt trực tiếp, mở **Cài đặt → Kết nối → Thêm kết nối → Cục bộ**.
+Chọn tên và thư mục cơ sở rồi chọn **Tạo**. Thêm một kết nối cho mỗi vị trí lưu trữ bạn muốn duyệt. Dùng **Nguồn** trong màn hình tệp để chuyển giữa bộ nhớ mặc định và các kết nối của bạn. Bạn cũng có thể chọn kết nối mặc định trong Cài đặt.
 
-By default, a connection with base directory `/mnt/data/notes` stores notes in
-`/mnt/data/notes/Documents`, templates in `/mnt/data/notes/Templates`, and packs
-in `/mnt/data/notes/Packs`. Open **Advanced** to change these directories:
+Theo mặc định, kết nối có thư mục cơ sở `/mnt/data/notes` lưu ghi chú ở `/mnt/data/notes/Documents`, mẫu ở `/mnt/data/notes/Templates` và gói ở `/mnt/data/notes/Packs`. Mở **Nâng cao** để thay đổi các thư mục này.
 
-| Thư mục tài liệu                                      | Where notes are stored                 |
-| ----------------------------------------------------- | -------------------------------------- |
-| Empty                                                 | Documents disabled for this connection |
-| `Documents` (default)              | `/mnt/data/notes/Documents`            |
-| `myfolder`                                            | `/mnt/data/notes/myfolder`             |
-| `.`                                                   | `/mnt/data/notes` directly             |
-| `/mnt/other/notes` (absolute path) | `/mnt/other/notes`                     |
+| Thư mục tài liệu                                            | Nơi lưu ghi chú                         |
+| ----------------------------------------------------------- | --------------------------------------- |
+| Trống                                                       | Đã tắt thư mục tài liệu cho kết nối này |
+| `Documents` (Mặc định)                   | `/mnt/data/notes/Documents`             |
+| `myfolder`                                                  | `/mnt/data/notes/myfolder`              |
+| `.`                                                         | Trực tiếp trong `/mnt/data/notes`       |
+| `/mnt/other/notes` (đường dẫn tuyệt đối) | `/mnt/other/notes`                      |
 
-The same rules apply to the Templates and Packs directory fields. An empty field
-disables that directory type for this connection, without creating a replacement
-folder. Use `.` to store files directly in the base folder.
-If you leave the base directory empty, every enabled directory must be an absolute path.
-Choosing a directory adds access to that folder; it does not import or move its
-existing files. Existing connections keep their configured directory layout.
+Các trường thư mục Mẫu và Gói cũng áp dụng quy tắc tương tự. Để trống trường sẽ tắt loại thư mục này cho kết nối hiện tại mà không tạo thư mục thay thế. Dùng `.` để lưu tệp trực tiếp trong thư mục cơ sở.
+Nếu để trống thư mục cơ sở, mọi thư mục đang bật đều phải dùng đường dẫn tuyệt đối.
+Chọn thư mục cho phép bạn truy cập thư mục đó mà không nhập hoặc di chuyển các tệp hiện có. Các kết nối hiện có vẫn giữ nguyên cấu trúc thư mục đã cấu hình.
 
-Paths **inside the file view** are relative to the selected source's Documents
-directory. For example, `/myfolder/note.bfly` inside a connection whose Documents
-directory is `/mnt/data/notes` means `/mnt/data/notes/myfolder/note.bfly` on disk.
-Do not enter the full device path in the file view or a template's note directory.
-Enter device paths in the connection's directory settings instead.
+Đường dẫn **trong màn hình tệp** là đường dẫn tương đối so với thư mục Documents của nguồn đã chọn. Ví dụ, `/myfolder/note.bfly` trong một kết nối có thư mục Documents là `/mnt/data/notes` tương ứng với `/mnt/data/notes/myfolder/note.bfly` trên đĩa.
+Đừng nhập đường dẫn đầy đủ trên thiết bị vào màn hình tệp hoặc thư mục ghi chú của một mẫu.
+Hãy nhập đường dẫn trên thiết bị trong cài đặt thư mục của kết nối.
 
-### Opening and removing connections
+### Mở và xóa kết nối
 
-A note opened from a connection displays `@connection_name` after its path to
-identify the source. A `.bfly` or `.tbfly` note opened from your device's file
-manager uses its device path and saves back to that file. It does not need a
-connection name. Importing other formats creates a new Butterfly note when saved.
+Ghi chú mở từ một kết nối sẽ hiển thị `@connection_name` sau đường dẫn để xác định nguồn. Ghi chú `.bfly` hoặc `.tbfly` mở từ trình quản lý tệp của thiết bị dùng đường dẫn trên thiết bị và lưu trở lại chính tệp đó. Trường hợp này không cần tên kết nối. Khi bạn nhập định dạng khác, ứng dụng sẽ tạo ghi chú Butterfly mới lúc lưu.
 
-Removing a connection only removes its configuration from Butterfly. It does not
-delete or move notes, templates, or packs in the connected directories. Add the
-connection again to browse them. An open document whose connection was removed
-cannot save to that connection; reconnect it or export the note to another folder.
+Xóa kết nối chỉ xóa cấu hình kết nối đó khỏi Butterfly. Thao tác này không xóa hoặc di chuyển ghi chú, mẫu hay gói trong các thư mục đã kết nối. Thêm lại kết nối để duyệt chúng. Nếu đã xóa kết nối của tài liệu đang mở, bạn không thể lưu vào kết nối đó nữa. Hãy kết nối lại hoặc xuất ghi chú sang thư mục khác.
 
 ## Web {#web}
 
-The application data is stored in your browser. It is stored in a local storage.
-Open the developer tools in your browser and you will see the data.
+Dữ liệu ứng dụng được lưu trong trình duyệt của bạn. Dữ liệu nằm trong bộ nhớ cục bộ.
+Mở công cụ dành cho nhà phát triển trong trình duyệt để xem dữ liệu.
 
-## Native platforms
+## Nền tảng gốc
 
-By default, the application saves the data in your documents folder in a subfolder called "Linwood/Butterfly". This folder is created when you save data for the first time. This folder can be changed in the settings.
+Theo mặc định, ứng dụng lưu dữ liệu trong thư mục con “Linwood/Butterfly” của thư mục tài liệu. Ứng dụng tạo thư mục này khi bạn lưu dữ liệu lần đầu. Bạn có thể thay đổi thư mục này trong phần cài đặt.
 
-## Remote storage {#remote}
+## Lưu trữ từ xa {#remote}
 
 :::note
 
-This feature is not available on the web.
+Bản web không có tính năng này.
 
 :::
 
-The application data can be stored on a remote server. This is useful if you want to share the data with other people or if you have multiple computers. Currently only the `WebDAV` protocol is supported.
+Bạn có thể lưu dữ liệu ứng dụng trên máy chủ từ xa. Tính năng này hữu ích khi bạn muốn chia sẻ dữ liệu với người khác hoặc dùng nhiều máy tính. Hiện tại chỉ hỗ trợ giao thức `WebDAV`.
 
-To add a remote server, open [Settings → Connections](../settings/#data-and-connections) and add a connection.
-Add the URL of the remote server and the username and password. After that you can specify the folder where the data is stored.
+Để thêm máy chủ từ xa, mở [Cài đặt → Kết nối](../settings/#data-and-connections) rồi thêm kết nối.
+Thêm URL máy chủ từ xa, tên người dùng và mật khẩu. Sau đó, bạn có thể chỉ định thư mục lưu dữ liệu.
 
-To get the WebDAV URL, please visit the documentation:
+Để lấy URL WebDAV, hãy xem tài liệu sau.
 
-[Nextcloud](https://docs.nextcloud.com/server/latest/user_manual/en/files/access_webdav.html) (it should look like this: `https://nextcloud.example.com/remote.php/dav/files/username/`, replace `username` and `nextcloud.example.com` with the correct values)
+[Nextcloud](https://docs.nextcloud.com/server/latest/user_manual/en/files/access_webdav.html) (URL có dạng `https://nextcloud.example.com/remote.php/dav/files/username/`, thay `username` và `nextcloud.example.com` bằng các giá trị phù hợp)
 
-### Instructions for NextCloud
+### Hướng dẫn cho Nextcloud
 
-#### How to get the URL
+#### Cách lấy URL
 
-1. Go to `Files`
-   ![](@assets/img/webDAV/URLstep1.png)
-2. Press the button on the bottom of the sidebar `Files settings`
-   ![](@assets/img/webDAV/URLstep2.png)
-3. Scroll down to the `WebDAV` section, then copy the full URL shown inside
-   ![](@assets/img/webDAV/URLstep3and4.png)
-4. Switch to Butterfly, and paste the URL in the URL input box in Butterfly
-   ![](@assets/img/webDAV/URLstep5.png)
+1. Vào `Files`
+  ![](@assets/img/webDAV/URLstep1.png)
+2. Nhấn nút `Files settings` ở cuối thanh bên
+  ![](@assets/img/webDAV/URLstep2.png)
+3. Cuộn xuống mục `WebDAV` rồi sao chép toàn bộ URL hiển thị trong đó
+  ![](@assets/img/webDAV/URLstep3and4.png)
+4. Chuyển sang Butterfly và dán URL vào ô nhập URL
+  ![](@assets/img/webDAV/URLstep5.png)
 
-#### How to get the password and username
+#### Cách lấy mật khẩu và tên người dùng
 
-1. Go to your Nextcloud account info by pressing the profile picture on the corner
-2. Then, press `Settings`
-   ![](@assets/img/webDAV/Name1.png)
-3. In the Security tab, scroll down to `Devices & sessions`
-4. Enter any name for the app name input box
-   - "Butterfly Connection" is a good name to use, as it is identifiable and clear.
-5. Press the button called `Create new app password`
-   ![](@assets/img/webDAV/Name2.png)
-6. After authenticating, copy the app password username shown on the page, and paste it in the username input box in Butterfly
-   ![](@assets/img/webDAV/Name3.png)
-7. Finally, copy the password and paste it in the password input box in Butterfly
-   ![](@assets/img/webDAV/Name4.png)
+1. Nhấn ảnh hồ sơ ở góc màn hình để mở thông tin tài khoản Nextcloud
+2. Sau đó, nhấn `Settings`
+  ![](@assets/img/webDAV/Name1.png)
+3. Trong thẻ Bảo mật, cuộn xuống `Devices & sessions`
+4. Nhập tên tùy ý vào ô tên ứng dụng
+   - “Butterfly Connection” là một tên rõ ràng và dễ nhận biết.
+5. Nhấn nút `Create new app password`
+  ![](@assets/img/webDAV/Name2.png)
+6. Sau khi xác thực, sao chép tên người dùng đi kèm mật khẩu ứng dụng trên trang rồi dán vào ô tên người dùng trong Butterfly
+  ![](@assets/img/webDAV/Name3.png)
+7. Cuối cùng, sao chép mật khẩu và dán vào ô mật khẩu trong Butterfly
+  ![](@assets/img/webDAV/Name4.png)
 
-#### Finalizing the connection setup
+#### Hoàn tất thiết lập kết nối
 
-After doing the above, press the `Connect` button.
+Sau khi hoàn tất các bước trên, nhấn nút `Kết nối`.
 
-If you have done everything correctly, there will be some new stuff down the popup.
-![2 new input boxes appear down the list in the popup](@assets/img/webDAV/Directory1.jpg)
+Nếu làm đúng, bạn sẽ thấy các mục mới phía dưới trong cửa sổ bật lên.
+![Hai ô nhập mới xuất hiện ở cuối danh sách trong cửa sổ bật lên](@assets/img/webDAV/Directory1.jpg)
 
-Type the name of this connection in the `Name` inputbox, you can name it anything.
+Đặt tên tùy ý cho kết nối này trong ô `Tên`.
 
-Then, for the `Directory` inputbox, you need to type where should Butterfly store stuff inside this cloud storage.
+Trong ô `Thư mục`, nhập vị trí bạn muốn Butterfly lưu dữ liệu trên đám mây này.
 
-For example:
-if you type `ButterflyDocs` for `Directory`, Butterfly will store all your files inside the `ButterflyDocs` folder in your cloud storage.
+Ví dụ,
+nếu nhập `ButterflyDocs` vào ô `Thư mục`, Butterfly sẽ lưu tất cả các tệp của bạn trong thư mục `ButterflyDocs` trên đám mây.
 
 :::note
 
-- Avoid symbols in folder names (to be safe)
-- Butterfly will create the folder if it doesnt exist
-  :::
+- Để tránh sự cố, không dùng ký tự đặc biệt trong tên thư mục
+- Butterfly sẽ tạo thư mục nếu chưa có
+:::
 
-Lastly, after typing the name of the folder you want Butterfly to store your notes in, press `Create`.
+Sau khi nhập tên thư mục mà bạn muốn Butterfly lưu ghi chú, nhấn `Tạo`.
 
-That's it. Syncing to the cloud should work now. 🎉
+Vậy là xong. Bây giờ bạn có thể đồng bộ với đám mây. 🎉
 
-### Offline sync {#offline}
+### Đồng bộ ngoại tuyến {#offline}
 
-This feature allows you to edit your files on remote servers while you are offline.
-Open the popup menu on a file or folder and click on `Sync`. This will download the file or folder and save it locally. To sync the whole root directory, click on the checkmark in the create dialog or click on the remote in the setting and click on the checkmark in the manage section.
+Tính năng này cho phép chỉnh sửa tệp trên máy chủ từ xa ngay cả khi bạn ngoại tuyến.
+Mở menu bật lên của tệp hoặc thư mục rồi nhấp `Đồng bộ`. Ứng dụng sẽ tải tệp hoặc thư mục đó xuống và lưu cục bộ. Để đồng bộ toàn bộ thư mục gốc, nhấp dấu kiểm trong hộp thoại tạo, hoặc nhấp kết nối từ xa trong phần cài đặt rồi nhấp dấu kiểm ở mục quản lý.
 
-There are a few limitations:
+Có một số hạn chế sau.
 
-- You cannot delete a file or folder while you are offline.
-- You cannot add, edit or delete templates while you are offline.
+- Bạn không thể xóa tệp hoặc thư mục khi ngoại tuyến.
+- Bạn không thể thêm, chỉnh sửa hoặc xóa mẫu khi ngoại tuyến.
 
-## Other storage methods
+## Cách lưu trữ khác
 
-If you are on a native device you can also sync the application directory with your favorite platform.
-Google Drive has [an official app](https://www.google.com/drive/download/) on Windows and there are unofficial ones on the Play Store.
-On Linux you can also use the native remote storage system and change your data directory to this or add a new external storage if you click on the add connection button.
+Nếu dùng ứng dụng cài trên thiết bị, bạn cũng có thể đồng bộ thư mục ứng dụng với nền tảng yêu thích.
+Google Drive có [ứng dụng chính thức](https://www.google.com/drive/download/) cho Windows và các ứng dụng không chính thức trên Play Store.
+Trên Linux, bạn cũng có thể dùng hệ thống lưu trữ từ xa tích hợp sẵn rồi chuyển thư mục dữ liệu đến đó hoặc nhấp nút thêm kết nối để thêm bộ nhớ ngoài.
 
-## Supported file types {#supported-file-types}
+## Các loại tệp được hỗ trợ {#supported-file-types}
 
-Butterfly supports importing SVG, Butterfly Note (.bfly), Butterfly Raw Note (.tbfly).
+Butterfly hỗ trợ nhập SVG, Butterfly Note (.bfly) và Butterfly Raw Note (.tbfly).
 
-For the steps to bring files into a document or create output files, see [Importing](../importing/) and [Exporting](../exporting/).
+Xem [Nhập dữ liệu](../importing/) và [Xuất dữ liệu](../exporting/) để biết cách đưa tệp vào tài liệu hoặc tạo tệp đầu ra.
 
-### Butterfly Note (.bfly)
+### Ghi chú Butterfly (.bfly)
 
-This file type is the recommended format for saving notes.
+Đây là định dạng được khuyên dùng để lưu ghi chú.
 
-It is a zip archive containing the information (mostly in JSON files) about the note.
-These included JSON files aren't optimized to be readable by a human in its raw form.
+Đây là tệp nén ZIP chứa thông tin về ghi chú, chủ yếu ở dạng tệp JSON.
+Các tệp JSON bên trong không được tối ưu để người dùng đọc trực tiếp ở dạng thô.
 
-### Butterfly Raw Note (.tbfly)
+### Ghi chú Butterfly dạng thô (.tbfly)
 
-This file is recommended for use with version control software like git.
+Nên dùng loại tệp này với phần mềm quản lý phiên bản như Git.
 
-This file is **not** a zip archive; instead it is a _JSON_ file.
-It contains all the information about the note in a single JSON file that is optimized for being readable and nicely formatted. It is slower to load than the normal Butterfly Note.
+Đây là tệp _JSON_, **không** phải tệp nén ZIP.
+Toàn bộ thông tin của ghi chú nằm trong một tệp JSON duy nhất được trình bày gọn gàng, dễ đọc. Tệp này tải chậm hơn tệp Butterfly Note thông thường.
 
 ### SVG
 
-This file type doesn't save information about the note!
-When this file is imported into Butterfly, it is treated as a single image.
+Loại tệp này không lưu thông tin về ghi chú!
+Khi nhập tệp này, Butterfly coi toàn bộ tệp là một hình ảnh.
 
-Use this _ONLY_ when the note shouldn't be modified by Butterfly.
+_CHỈ_ dùng khi bạn không muốn chỉnh sửa ghi chú bằng Butterfly.

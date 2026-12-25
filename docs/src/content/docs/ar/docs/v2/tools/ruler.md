@@ -1,23 +1,23 @@
 ---
-title: Ruler tool
+title: المسطرة
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 أداة قابلة للتبديل]
 
-This is a special tool.
-You can't select it and it gets toggled if you click on it.
+هذه أداة خاصة.
+لا يمكن تحديدها. انقر عليها لتشغيلها أو إيقافها.
 
 :::
 
-Click the Ruler tool to show a ruler over the canvas; click it again to hide it. When the pointer is over the ruler, drawing input snaps to the nearer ruler edge. This makes it easier to draw a straight line with another drawing tool.
+انقر على أداة المسطرة لإظهارها فوق اللوحة، ثم انقر مجددًا لإخفائها. عندما يكون المؤشر فوق المسطرة، يلتصق الخط بأقرب حافة لها. يسهّل ذلك رسم خط مستقيم باستخدام أداة رسم أخرى.
 
-Drag the ruler to move it. Rotate it with a touch gesture or with the secondary mouse button while dragging. The angle control in the ruler's properties lets you enter an exact rotation. Rotation snaps near quarter turns to help align the ruler horizontally or vertically.
+اسحب المسطرة لتحريكها. أدر المسطرة بإيماءة لمس أو اسحبها بزر الفأرة الثانوي. أدخل زاوية دوران دقيقة في خصائص المسطرة. تستقر المسطرة قرب كل ربع دورة لتسهيل محاذاتها أفقيًا أو رأسيًا.
 
 ## الإعدادات
 
-| الممتلكات | الافتراضي | الوصف                                                                     |
-| --------- | --------- | ------------------------------------------------------------------------- |
-| الحجم     | 100       | The ruler's height.                                       |
-| الخلفية   | غير محدد  | Fill color of the ruler; uses the theme when unset.       |
-| الأمامي   | غير محدد  | Color of the ruler marks; chosen for contrast when unset. |
-| الزاوية   | 0°        | Runtime angle control shown while the ruler is active.    |
+| الخاصية | الافتراضي | الوصف                                                                                            |
+| ------- | --------- | ------------------------------------------------------------------------------------------------ |
+| الحجم   | 100       | ارتفاع المسطرة.                                                                  |
+| الخلفية | غير محدد  | لون تعبئة المسطرة. يُستخدم لون السمة إن لم تحدد لونًا.           |
+| الأمامي | غير محدد  | لون علامات المسطرة. يُختار لون متباين تلقائيًا إن لم تحدد لونًا. |
+| الزاوية | 0°        | يظهر عنصر التحكم بالزاوية أثناء استخدام المسطرة.                                 |

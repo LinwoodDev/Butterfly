@@ -2,13 +2,13 @@
 title: Migrare
 ---
 
-This page lists breaking changes that may affect you when updating to newer versions.
+Această pagină prezintă modificările incompatibile cu versiunile anterioare care te pot afecta la actualizare.
 
-## Version 2.0 (File Version 7) {#7}
+## Versiunea 2.0 (versiunea fișierului 7) {#7}
 
-The eraser layer has been removed. Upon updating to version 2.0, the eraser layer will be removed automatically.
+Stratul radierei a fost eliminat. La actualizarea la versiunea 2.0, stratul radierei va fi eliminat automat.
 
 ## Versiuni mai vechi
 
-All migrations for earlier versions will be done automatically.
-The migration code can be found [here](https://github.com/LinwoodDev/Butterfly/blob/95825da4ebbf9ded392c863da577666dbcdda45c/app/lib/models/converter.dart#L17).
+Toate migrările pentru versiunile anterioare se vor face automat.
+Găsești codul pentru migrare [aici](https://github.com/LinwoodDev/Butterfly/blob/95825da4ebbf9ded392c863da577666dbcdda45c/app/lib/models/converter.dart#L17).

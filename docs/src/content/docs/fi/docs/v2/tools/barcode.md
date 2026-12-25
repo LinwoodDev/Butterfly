@@ -1,30 +1,30 @@
 ---
-title: Barcode tool
+title: Viivakoodi
 ---
 
-The barcode tool allows you to add machine-readable codes to the canvas.
-You can use it to create QR codes, Data Matrix codes, and Code 128 barcodes.
+Viivakoodityökalulla voit lisätä piirtoalueelle koneellisesti luettavia koodeja.
+Voit luoda QR-koodeja, Data Matrix -koodeja ja Code 128 -viivakoodeja.
 
-## Usage
+## Käyttö
 
-1. Select the barcode tool.
-2. Choose the barcode type in the tool configuration.
-3. Enter or paste the content that should be encoded.
-4. Click or drag on the canvas to place the barcode.
+1. Valitse viivakoodityökalu.
+2. Valitse viivakoodin tyyppi työkalun asetuksista.
+3. Kirjoita tai liitä koodattava sisältö.
+4. Sijoita viivakoodi napsauttamalla tai vetämällä piirtoalueella.
 
-The generated barcode is added as an element on the canvas. Use the [Select tool](../select/) to move or resize it, and the [context menu](../../context_menu/) to arrange or delete it.
+Luotu viivakoodi lisätään piirtoalueelle omana elementtinään. Siirrä sitä tai muuta sen kokoa [Valitse-työkalulla](../select/) ja muuta sen järjestystä tai poista se [kontekstivalikosta](../../context_menu/).
 
-## Barcode types
+## Viivakoodityypit
 
-|        Tyyppi | Kuvaus                                                                                                 |
-| ------------: | :----------------------------------------------------------------------------------------------------- |
-|       QR Code | A square 2D code that is commonly used for links, short text, and contact information. |
-| Data Matriisi | A compact 2D code that is useful when the barcode should stay small.                   |
-|     Koodi 128 | A 1D barcode for alphanumeric data.                                                    |
+|      Tyyppi | Kuvaus                                                                                                                                    |
+| ----------: | :---------------------------------------------------------------------------------------------------------------------------------------- |
+|    QR-koodi | Neliönmuotoinen kaksiulotteinen koodi, jota käytetään usein linkkien, lyhyiden tekstien ja yhteystietojen tallentamiseen. |
+| Data Matrix | Pienikokoinen kaksiulotteinen koodi, joka sopii ahtaisiin paikkoihin.                                                     |
+|    Code 128 | Yksiulotteinen viivakoodi kirjaimille ja numeroille.                                                                      |
 
 ## Asetukset
 
-|         Ominaisuus |  Oletus | Kuvaus                                                    |
-| -----------------: | :-----: | :-------------------------------------------------------- |
-| Viivakoodin tyyppi | QR Code | The type of barcode that will be created. |
-|               Väri |  Musta  | The color of the generated barcode.       |
+|         Ominaisuus |  Oletus  | Kuvaus                                       |
+| -----------------: | :------: | :------------------------------------------- |
+| Viivakoodin tyyppi | QR-koodi | Luotavan viivakoodin tyyppi. |
+|               Väri |   Musta  | Luotavan viivakoodin väri.   |

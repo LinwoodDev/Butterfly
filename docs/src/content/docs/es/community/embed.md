@@ -1,5 +1,5 @@
 ---
-title: Embed
+title: Integración
 ---
 
 Incrustar es una forma sencilla de incluir la aplicación en tu sitio web.
@@ -17,38 +17,35 @@ Añade el siguiente código a tu sitio web:
 
 ## Opciones
 
-| Opción     | Tipo                                                                                              | Por defecto | Descripción                                                                                                                                                                             |
-| ---------- | ------------------------------------------------------------------------------------------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| guardar    | Boolean (true, false)                                                          | true        | Activar guardar. Si está desactivado, sólo se mostrará un botón de salida                                                                                               |
-| editable   | Boolean (true, false)                                                          | true        | Activar la edición. Si está deshabilitado, el documento será de sólo lectura                                                                                            |
-| fullScreen | String (enabled, layoutOnly, startInLayout, forced, disabled)                  | enabled     | Configure full-screen behavior. Embeds never enter browser or system full screen automatically                                                                          |
-| idioma     | Cadena (..., sistema, usuario) | user        | Idioma del documento. Si el sistema, el idioma se detectará desde el navegador. Si el usuario, el idioma se ajustará a las preferencias de los usuarios |
-| fileName   | String                                                                                            |             | Display this file name in the embed title. It is visual only and does not change the document metadata                                                                  |
+| Opción     | Tipo                                                                                          | Por defecto | Descripción                                                                                                                                                                                       |
+| ---------- | --------------------------------------------------------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| save       | Booleano (true, false)                                                     | true        | Activar guardar. Si está desactivado, sólo se mostrará un botón de salida                                                                                                         |
+| editable   | Booleano (true, false)                                                     | true        | Activar la edición. Si está deshabilitado, el documento será de sólo lectura                                                                                                      |
+| fullScreen | Cadena de texto (enabled, layoutOnly, startInLayout, forced, disabled)     | enabled     | Configura el comportamiento de la pantalla completa. La aplicación integrada nunca activa automáticamente la pantalla completa del navegador ni del sistema.      |
+| language   | String (..., system, user) | user        | Idioma del documento. Si el sistema, el idioma se detectará desde el navegador. Si el usuario, el idioma se ajustará a las preferencias de los usuarios           |
+| fileName   | Cadena de texto                                                                               |             | Muestra este nombre de archivo en el título de la aplicación integrada. Solo cambia la presentación. Los metadatos del documento no se modifican. |
 
-### Full-screen modes
+### Modos de pantalla completa
 
-| Valor         | Initial layout    | Toggle | Browser/system full screen |
-| ------------- | ----------------- | ------ | -------------------------- |
-| enabled       | Normal            | Sí     | When enabled by the user   |
-| layoutOnly    | Normal            | Sí     | Nunca                      |
-| startInLayout | Pantalla completa | Sí     | Nunca                      |
-| forced        | Pantalla completa | Nu     | Nunca                      |
-| disabled      | Normal            | Nu     | Nunca                      |
+| Valor         | Diseño inicial    | Conmutador | Pantalla completa del navegador o del sistema |
+| ------------- | ----------------- | ---------- | --------------------------------------------- |
+| enabled       | Normal            | Sí         | Cuando lo activa el usuario                   |
+| layoutOnly    | Normal            | Sí         | Nunca                                         |
+| startInLayout | Pantalla completa | Sí         | Nunca                                         |
+| forced        | Pantalla completa | No         | Nunca                                         |
+| disabled      | Normal            | No         | Nunca                                         |
 
-## Messaging
+## Mensajería
 
-The embed uses browser `postMessage` events. Only the direct parent window can
-send commands. Butterfly pins the parent's HTTP(S) origin from the referrer or,
-when the referrer is unavailable, the first parent message. With no referrer,
-send a command such as `getViewState` before expecting automatic notifications.
-Messages from other windows, changed parent origins, and opaque origins are
-ignored. Send messages to the iframe with
-`iframe.contentWindow.postMessage({ type, message }, origin)`. Butterfly sends
-messages back to the parent window with the same shape:
+La aplicación integrada usa los eventos `postMessage` del navegador. Solo la ventana superior inmediata puede enviar comandos. Butterfly fija el origen HTTP(S) de la ventana superior a partir de la URL de referencia o, si no hay una referencia HTTP(S), del primer comando reconocido de esa ventana.
+Se ignoran los mensajes de otras ventanas o cuyo origen haya cambiado.
+
+Si el navegador omite la URL de referencia, envía un comando como `getViewState` una vez cargado el editor para activar las notificaciones. Un panel de Joplin cargado desde un archivo también puede tener un origen opaco, indicado como `"null"`. Butterfly solo acepta ese origen si no se ha fijado ningún origen HTTP(S). En ese caso, las respuestas, incluidos los datos del documento, se envían a la ventana superior inmediata con `*` como origen de destino, ya que el navegador no puede dirigirse a un origen opaco por su nombre.
+
+Envía mensajes al iframe mediante `iframe.contentWindow.postMessage({ type, message }, origin)`. Butterfly responde a la ventana principal con mensajes del mismo formato:
 `{ type: string, message?: unknown }`.
 
-See the [embedding example](/community/embed-example/) for a live page that sends
-messages to the iframe and listens for messages from it.
+El [ejemplo de integración](/community/embed-example/) muestra una página que envía mensajes al iframe y escucha sus respuestas.
 
 ```html
 <iframe
@@ -135,15 +132,13 @@ messages to the iframe and listens for messages from it.
 </script>
 ```
 
-To load document bytes into the embed, send an array of byte values:
+Para cargar los bytes del documento en la aplicación integrada, envía una matriz de valores de bytes.
 
 ```javascript
 sendToButterfly('setData', documentBytes);
 ```
 
-The view is separate from the document bytes. To save and restore the same
-camera view, request `getViewState` and store its response with the bytes. Pass
-both to `setData` when loading the document:
+La vista es independiente de los bytes del documento. Para guardar y restaurar la misma vista de la cámara, llama a `getViewState` y guarda la respuesta junto con los bytes. Al cargar el documento, pasa ambos a `setData`:
 
 ```javascript
 // Use the message from the getViewState response, or a stored viewChange event.
@@ -153,12 +148,9 @@ sendToButterfly('setData', {
 });
 ```
 
-Sending both in one `setData` message applies the view after the replacement
-document loads. To move the current embed without replacing its document, use
-`setViewState` instead.
+Si envías ambos en un solo mensaje `setData`, la vista se aplica después de cargar el nuevo documento. Para desplazar la vista incrustada actual sin sustituir el documento, usa `setViewState`.
 
-To replace the current document with a new blank document without reloading the
-iframe, send either of these messages:
+Para sustituir el documento actual por uno en blanco sin recargar el iframe, envía uno de los mensajes siguientes.
 
 ```javascript
 sendToButterfly('reset');
@@ -168,141 +160,133 @@ sendToButterfly('setData', null);
 
 ## Eventos
 
-Listen for events with `window.addEventListener('message', ...)`.
+Escucha los eventos con `window.addEventListener('message', ...)`.
 
-### guardar
+### save
 
-> The `save` event is emitted when the user clicks the save button.
-
-Parámetros:
-
-- `message` (Type `List<int>`): The data of the document.
-
-### salir
-
-> The `exit` event is emitted when the user clicks the exit button.
+> El evento `save` se emite al pulsar el botón de guardar.
 
 Parámetros:
 
-- `message` (Type `List<int>`): The data of the document.
+- `message` (tipo `List<int>`) contiene los datos del documento.
+
+### exit
+
+> El evento `exit` se emite al pulsar el botón de salir.
+
+Parámetros:
+
+- `message` (tipo `List<int>`) contiene los datos del documento.
 
 ### change
 
-> The `change` event is emitted when the user changes the document.
+> El evento `change` se emite al modificar el documento.
 
 Parámetros:
 
-- `message` (Type `List<int>`): The data of the document.
+- `message` (tipo `List<int>`) contiene los datos del documento.
 
 ### viewChange
 
-> The `viewChange` event is emitted after the camera position, zoom, or rotation changes. Events are debounced while the view is moving.
+> El evento `viewChange` se emite al cambiar la posición de la cámara, el zoom o la rotación. Mientras se mueve la vista, los eventos se agrupan y se emiten tras una breve pausa.
 
 Parámetros:
 
-- `message` (Type `Object`): `{ x, y, zoom, rotation }` for the current view.
+- `message` (tipo `Object`): `{ x, y, zoom, rotation }` de la vista actual.
 
 ## Métodos
 
-Call methods with `iframe.contentWindow.postMessage(...)`. Methods that return
-data send another message back with the same `type`.
+Llama a los métodos con `iframe.contentWindow.postMessage(...)`. Los métodos que devuelven datos envían otro mensaje con el mismo `type`.
 
 ### getData
 
-> The `getData` method returns the data of the document.
+> El método `getData` devuelve los datos del documento.
 
 No hay parámetros.
-Returns: `List<int>`
+Devuelve: `List<int>`
 
 ### getViewState
 
-> The `getViewState` method returns the current camera view.
+> El método `getViewState` devuelve la vista actual de la cámara.
 
 No hay parámetros.
-Returns: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
-`x` and `y` are document coordinates of the view origin, `zoom` is a scale
-between `0.1` and `10`, and `rotation` is in radians.
+Devuelve: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
+`x` e `y` son las coordenadas del origen de la vista en el documento. `zoom` es un factor de escala entre `0.1` y `10`. `rotation` se expresa en radianes.
 
 ### setViewState
 
-> The `setViewState` method moves the current camera without changing the document.
+> El método `setViewState` mueve la cámara sin modificar el documento.
 
 Parámetros:
 
-- `viewState` (Type `Object`): `{ x, y, zoom, rotation }`. All fields are required and must be finite numbers. Zoom must be between `0.1` and `10`.
+- `viewState` (tipo `Object`): `{ x, y, zoom, rotation }`. Todos los campos son obligatorios y deben contener números finitos. El zoom debe estar entre `0.1` y `10`.
 
 ### getThumbnail
 
-> The `getThumbnail` method returns the document's captured thumbnail without rendering the canvas.
+> El método `getThumbnail` devuelve la miniatura capturada del documento sin renderizar el lienzo.
 
-Pass `"png"` or `{ format: "png" }` to receive a Base64 encoded PNG. Pass
-`"svg"` or `{ format: "svg" }` to receive an SVG containing the captured PNG.
-The SVG is a raster image wrapper, not a vector rendering. If the document has
-no captured thumbnail, the response is `null`. Use `render` or `renderSVG` to
-export the current canvas view instead.
+Pasa `"png"` o `{ format: "png" }` para obtener un PNG codificado en Base64. Pasa `"svg"` o `{ format: "svg" }` para obtener un SVG con el PNG capturado.
+El SVG contiene una imagen de mapa de bits sin convertirla en gráficos vectoriales. Si no se ha capturado ninguna miniatura del documento, la respuesta es `null`. Para exportar la vista actual del lienzo, usa `render` o `renderSVG`.
 
-Returns: `String | null`
+Devuelve: `String | null`
 
 ### setData
 
-> The `setData` method replaces the document, or creates a new blank document when passed `null`.
+> El método `setData` sustituye el documento o crea uno en blanco si recibe `null`.
 
 Parámetros:
 
-- `data` (Type `List<int> | { data: List<int>, viewState?: Object } | null`): The document bytes, an object containing the bytes and an optional camera view, or `null` to reset it. Invalid view states return an `error` message and leave the current document in place.
+- `data` (tipo `List<int> | { data: List<int>, viewState?: Object } | null`): los bytes del documento, un objeto con los bytes y una vista opcional de la cámara, o `null` para restablecer el documento. Si el estado de la vista no es válido, se devuelve un mensaje `error` y se conserva el documento actual.
 
 ### reset
 
-> The `reset` method replaces the current document with a new blank document.
+> El método `reset` sustituye el documento actual por uno nuevo en blanco.
 
 No hay parámetros.
 
 ### render
 
-> The `render` method renders the document to a png image.
+> El método `render` genera una imagen PNG del documento.
 
-All parameters are optional. With no camera or size parameters, Butterfly
-exports the current visible canvas view. To export from the document origin,
-set `x: 0`, `y: 0`, `scale: 1`, and `rotation: 0` together with the desired
-output size.
+Todos los parámetros son opcionales. Sin parámetros de cámara ni tamaño, Butterfly exporta la vista actual del lienzo. Para exportar desde el origen del documento, indica `x: 0`, `y: 0`, `scale: 1` y `rotation: 0` junto con el tamaño de salida deseado.
 
-Padding expands the output dimensions: the final width is `width + left + right`
-and the final height is `height + top + bottom`.
+El relleno aumenta las dimensiones de salida. El ancho final es `width + left + right` y la altura final es `height + top + bottom`.
+
+Tanto en `render` como en `renderSVG`, usa números finitos para los ajustes de la cámara, las dimensiones y el relleno. El ancho, la altura y la escala deben ser mayores que cero.
+Si las opciones no son válidas o falla el renderizado, se devuelve un evento `error`. El campo `message.method` identifica el comando y `message.message` describe el problema.
 
 Parámetros:
 
-| Parameter          | Tipo      | Por defecto             | Descripción                                                                                 |
-| ------------------ | --------- | ----------------------- | ------------------------------------------------------------------------------------------- |
-| `x`                | `Number`  | Current view x          | Document x position of the exported view.                                   |
-| `y`                | `Number`  | Current view y          | Document y position of the exported view.                                   |
-| `width`            | `Number`  | Current viewport width  | Output width in pixels.                                                     |
-| `height`           | `Number`  | Current viewport height | Output height in pixels.                                                    |
-| `scale`            | `Number`  | Current zoom            | Camera zoom used for the export.                                            |
-| `rotation`         | `Number`  | Current rotation        | Camera rotation in radians.                                                 |
-| `padding`          | `Object`  | All sides `0`           | Extra output pixels added with `top`, `right`, `bottom`, and `left` fields. |
-| `renderBackground` | `Boolean` | `true`                  | Whether to include the document background.                                 |
+| Parámetro          | Tipo      | Por defecto                     | Descripción                                                                                               |
+| ------------------ | --------- | ------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `x`                | `Number`  | Coordenada x de la vista actual | Posición horizontal de la vista exportada en el documento.                                |
+| `y`                | `Number`  | Coordenada y de la vista actual | Posición vertical de la vista exportada en el documento.                                  |
+| `width`            | `Number`  | Ancho de la vista actual        | Ancho de salida en píxeles.                                                               |
+| `height`           | `Number`  | Altura de la vista actual       | Altura de salida en píxeles.                                                              |
+| `scale`            | `Number`  | Zoom actual                     | Zoom de la cámara usado en la exportación.                                                |
+| `rotation`         | `Number`  | Rotación actual                 | Rotación de la cámara en radianes.                                                        |
+| `padding`          | `Object`  | `0` en todos los lados          | Píxeles adicionales de salida definidos por los campos `top`, `right`, `bottom` y `left`. |
+| `renderBackground` | `Boolean` | `true`                          | Indica si se incluye el fondo del documento.                                              |
 
-Returns: `String` (Base64 encoded image)
+Devuelve un valor de tipo `String` (imagen codificada en Base64)
 
 ### renderSVG
 
-> The `renderSVG` method renders the document to a svg image.
+> El método `renderSVG` genera una imagen SVG del documento.
 
-It accepts the same optional view parameters as `render`. Omitting them exports
-the current visible canvas view; explicitly setting an identity camera exports
-from the document origin.
+Acepta los mismos parámetros de vista opcionales que `render`. Si se omiten, se exporta la vista actual del lienzo. Si se aplica explícitamente la transformación identidad a la cámara, la exportación parte del origen del documento.
 
 Parámetros:
 
-| Parameter          | Tipo      | Por defecto             | Descripción                                                                                 |
-| ------------------ | --------- | ----------------------- | ------------------------------------------------------------------------------------------- |
-| `x`                | `Number`  | Current view x          | Document x position of the exported view.                                   |
-| `y`                | `Number`  | Current view y          | Document y position of the exported view.                                   |
-| `width`            | `Number`  | Current viewport width  | Output width in pixels.                                                     |
-| `height`           | `Number`  | Current viewport height | Output height in pixels.                                                    |
-| `scale`            | `Number`  | Current zoom            | Camera zoom used for the export.                                            |
-| `rotation`         | `Number`  | Current rotation        | Camera rotation in radians.                                                 |
-| `padding`          | `Object`  | All sides `0`           | Extra output pixels added with `top`, `right`, `bottom`, and `left` fields. |
-| `renderBackground` | `Boolean` | `true`                  | Whether to include the document background.                                 |
+| Parámetro          | Tipo      | Por defecto                     | Descripción                                                                                               |
+| ------------------ | --------- | ------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `x`                | `Number`  | Coordenada x de la vista actual | Posición horizontal de la vista exportada en el documento.                                |
+| `y`                | `Number`  | Coordenada y de la vista actual | Posición vertical de la vista exportada en el documento.                                  |
+| `width`            | `Number`  | Ancho de la vista actual        | Ancho de salida en píxeles.                                                               |
+| `height`           | `Number`  | Altura de la vista actual       | Altura de salida en píxeles.                                                              |
+| `scale`            | `Number`  | Zoom actual                     | Zoom de la cámara usado en la exportación.                                                |
+| `rotation`         | `Number`  | Rotación actual                 | Rotación de la cámara en radianes.                                                        |
+| `padding`          | `Object`  | `0` en todos los lados          | Píxeles adicionales de salida definidos por los campos `top`, `right`, `bottom` y `left`. |
+| `renderBackground` | `Boolean` | `true`                          | Indica si se incluye el fondo del documento.                                              |
 
-Returns: `String` (SVG)
+Devuelve: `String` (SVG)

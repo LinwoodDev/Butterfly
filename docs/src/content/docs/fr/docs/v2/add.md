@@ -2,22 +2,22 @@
 title: Ajouter
 ---
 
-The **Add** button in the document toolbar opens a searchable catalog of tools and imports. Search by name, use the category sections, or filter by pack to find an item. You can mark tools as favorites so they appear together at the top of the catalog.
+Le bouton **Ajouter** de la barre d’outils du document ouvre un catalogue d’outils et d’options d’importation avec un champ de recherche. Recherchez un nom, parcourez les catégories ou filtrez par pack. Ajoutez vos outils aux favoris pour les regrouper en haut du catalogue.
 
-## Add a tool
+## Ajouter un outil
 
-Choose a tool to place it on the toolbar. Most tools become active immediately. Select the active tool again to open its properties. Drag tools on the toolbar to reorder them. See the [tool overview](../tools/) for how tools work and the individual tool guides for their settings.
+Sélectionnez un outil pour l’ajouter à la barre. La plupart des outils s’activent immédiatement. Sélectionnez à nouveau l’outil actif pour ouvrir ses propriétés. Faites glisser les outils sur la barre pour les réorganiser. Consultez la [vue d’ensemble des outils](../tools/) pour comprendre leur fonctionnement et le guide de chaque outil pour ses réglages.
 
-The catalog groups tools by what they do:
+Le catalogue classe les outils par fonction.
 
-- **Normal tools** draw or edit content on the canvas.
-- **Surface tools** create shapes, textures, [tables](../tools/table/), and other rectangular content.
-- **View tools** change how you interact with the canvas.
-- **Import tools** bring content into the document. See [Importing](../importing/).
-- **Action tools** run when selected, such as Undo or Redo. Use the play button on a catalog item to run it once without adding it to the toolbar.
+- Les **outils standard** permettent de dessiner ou de modifier le contenu du canevas.
+- Les **outils de surface** créent des formes, des textures, des [tableaux](../tools/table/) et d’autres éléments rectangulaires.
+- Les **outils d’affichage** modifient la façon d’interagir avec le canevas.
+- Les **outils d’importation** ajoutent du contenu au document. Consultez [Importer](../importing/).
+- Les **outils d’action**, comme Annuler ou Rétablir, s’exécutent dès leur sélection. Utilisez le bouton de lecture d’un élément du catalogue pour l’exécuter une fois sans l’ajouter à la barre.
 
-Tools can also come from [packs](../pack/), so the available presets can differ between documents and installations.
+Les outils peuvent aussi provenir de [packs](../pack/). Les préréglages disponibles varient donc selon le document et l’installation.
 
-## Import content
+## Importer du contenu
 
-The Import section offers file, OneNote, and camera entries when available on your device. Select an entry to import once, or use its pin button to add a reusable import tool to the toolbar. Available file formats and what happens after import are covered in [Importing](../importing/).
+Selon votre appareil, la section Importer propose des entrées pour les fichiers, OneNote et l’appareil photo. Sélectionnez une entrée pour importer une fois ou épinglez-la pour ajouter un outil d’importation réutilisable à la barre. La page [Importer](../importing/) présente les formats pris en charge et le résultat de l’importation.

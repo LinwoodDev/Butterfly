@@ -1,297 +1,297 @@
 ---
-title: Importing from Microsoft OneNote
+title: ייבוא מ־Microsoft OneNote
 ---
 
 :::note
-This feature is only available in Butterfly 2.6.0-beta.1 and later.
+התכונה זמינה רק ב־Butterfly מגרסה 2.6.0-beta.1 ואילך.
 :::
 
-Butterfly can convert Microsoft OneNote sections and packaged notebooks into
-Butterfly documents.
+Butterfly יכול להמיר מקטעים ומחברות ארוזות של Microsoft OneNote
+למסמכי Butterfly.
 
-## Supported file types
+## סוגי קבצים נתמכים
 
-Butterfly supports these OneNote formats:
+Butterfly תומך בפורמטים הבאים של OneNote:
 
-- `.one` — a single OneNote section
-- `.onepkg` — a packaged OneNote notebook containing multiple sections and
-  section groups
+- `.one` – מקטע יחיד של OneNote
+- `.onepkg` – מחברת OneNote ארוזה שמכילה כמה מקטעים
+  וקבוצות מקטעים
 
-For transferring an entire notebook, `.onepkg` is usually the most convenient
-format. Use `.one` when you only want to transfer one section.
+להעברת מחברת שלמה, `.onepkg` הוא לרוב הפורמט
+הנוח ביותר. השתמשו ב־`.one` כשתרצו להעביר מקטע אחד בלבד.
 
-Butterfly does not currently import loose `.onetoc2` files or a ZIP file
-downloaded from OneNote for the web directly.
+כרגע Butterfly אינו מייבא ישירות קובצי `.onetoc2` נפרדים או קובץ ZIP
+שהורד מ־OneNote באינטרנט.
 
 :::note
-Keep the original OneNote files until you have reviewed the imported document.
-Importing is a conversion, and some OneNote features cannot be represented
-exactly in Butterfly.
+שמרו את קובצי OneNote המקוריים עד שתסיימו לבדוק את המסמך שיובא.
+הייבוא כולל המרה, ויש תכונות של OneNote שאי אפשר לייצג
+במדויק ב־Butterfly.
 :::
 
-## Exporting from the OneNote desktop app
+## ייצוא מיישום OneNote לשולחן העבודה
 
-The instructions below apply to the OneNote desktop application on Windows,
-as included with Microsoft 365 and recent desktop versions of Microsoft
-Office.
+ההוראות הבאות מיועדות ליישום OneNote לשולחן העבודה ב־Windows,
+כפי שהוא נכלל ב־Microsoft 365 ובגרסאות האחרונות של Microsoft
+Office לשולחן העבודה.
 
-Before exporting, allow OneNote to finish synchronizing the notebook. This is
-especially important for notebooks stored in OneDrive or SharePoint.
+לפני הייצוא המתינו עד ש־OneNote יסיים לסנכרן את המחברת. הדבר
+חשוב במיוחד למחברות שמאוחסנות ב־OneDrive או ב־SharePoint.
 
-### Exporting an entire notebook
+### ייצוא מחברת שלמה
 
-1. Open the notebook in the OneNote desktop application.
-2. Select **File** in the upper-left corner.
-3. Select **Export**.
-4. Under **Export Current**, select **Notebook**.
-5. Under **Select Format**, select **OneNote Package (`*.onepkg`)**.
-6. Select **Export**.
-7. Choose a local folder and enter a name for the exported file.
-8. Select **Save**.
+1. פתחו את המחברת ביישום OneNote לשולחן העבודה.
+2. בחרו **קובץ** בפינה השמאלית העליונה.
+3. יש לבחור **ייצוא**.
+4. תחת **ייצוא הפריט הנוכחי**, בחרו **מחברת**.
+5. תחת **בחירת תבנית**, בחרו **חבילת OneNote ‏(`*.onepkg`)**.
+6. יש לבחור **ייצוא**.
+7. בחרו תיקייה מקומית והזינו שם לקובץ המיוצא.
+8. יש לבחור **שמירה**.
 
-You can now import the resulting `.onepkg` file into Butterfly.
+כעת תוכלו לייבא ל־Butterfly את קובץ ה־`.onepkg` שנוצר.
 
-The package contains the notebook's sections and section groups. Butterfly
-uses this structure when naming and organizing the imported pages.
+החבילה מכילה את המקטעים וקבוצות המקטעים שבמחברת. Butterfly
+משתמש במבנה הזה כדי לתת שמות לעמודים שיובאו ולארגן אותם.
 
 :::note
-The available formats can differ between OneNote versions. If **OneNote
-Package (`*.onepkg`)** is not shown, export the sections separately as `.one`
-files using the instructions below.
+הפורמטים הזמינים עשויים להשתנות בין גרסאות OneNote. אם האפשרות **חבילת
+OneNote ‏(`*.onepkg`)** אינה מוצגת, ייצאו את המקטעים בנפרד כקובצי `.one`
+לפי ההוראות הבאות.
 :::
 
-### Exporting a single section
+### ייצוא מקטע יחיד
 
-1. Open the notebook in the OneNote desktop application.
+1. פתחו את המחברת ביישום OneNote לשולחן העבודה.
 
-2. Select the section that you want to export.
+2. בחרו את המקטע שתרצו לייצא.
 
-3. Select **File**.
+3. יש לבחור **קובץ**.
 
-4. Select **Export**.
+4. יש לבחור **ייצוא**.
 
-5. Under **Export Current**, select **Section**.
+5. תחת **ייצוא הפריט הנוכחי**, בחרו **מקטע**.
 
-6. Under **Select Format**, select **OneNote Section (`*.one`)**.
+6. תחת **בחירת תבנית**, בחרו **מקטע OneNote ‏(`*.one`)**.
 
-   Depending on your OneNote version, this option may be named
-   **OneNote 2010–2016 Section (`*.one`)**.
+   בהתאם לגרסת OneNote שברשותכם, אפשרות זו עשויה להיקרא
+   **מקטע OneNote 2010–2016 ‏(`*.one`)**.
 
-7. Select **Export**.
+7. יש לבחור **ייצוא**.
 
-8. Choose a local folder and enter a name for the section.
+8. בחרו תיקייה מקומית והזינו שם למקטע.
 
-9. Select **Save**.
+9. יש לבחור **שמירה**.
 
-Repeat these steps for every section that you want to move to Butterfly.
+חזרו על השלבים האלה עבור כל מקטע שתרצו להעביר ל־Butterfly.
 
-Exporting sections individually does not preserve the complete notebook
-hierarchy in one file. Each `.one` file is imported separately.
+ייצוא מקטעים בנפרד אינו שומר את כל מבנה המחברת
+בקובץ אחד. כל קובץ `.one` מיובא בנפרד.
 
-### Do not export as PDF for a OneNote import
+### לייבוא מ־OneNote אין לייצא ל־PDF
 
-The OneNote export screen also offers formats such as PDF and XPS. These
-formats contain a rendered copy of the pages rather than their original
-OneNote structure.
+מסך הייצוא של OneNote מציע גם פורמטים כמו PDF ו־XPS. פורמטים
+אלה מכילים עותק של תצוגת העמודים ללא מבנה ה־OneNote
+המקורי שלהם.
 
-Choose `.one` or `.onepkg` when you want Butterfly to convert editable content
-such as text, handwriting, images, tables, and attachments.
+בחרו `.one` או `.onepkg` כדי ש־Butterfly ימיר תוכן שניתן לעריכה
+כמו טקסט, כתב יד, תמונות, טבלאות וקבצים מצורפים.
 
-Use PDF import only when a visual, non-editable representation of the OneNote
-pages is sufficient.
+השתמשו בייבוא PDF רק כשדי בייצוג חזותי של עמודי OneNote
+שאינו ניתן לעריכה.
 
-## Alternative: downloading a notebook from OneNote for the web
+## חלופה – הורדת מחברת מ־OneNote באינטרנט
 
-Microsoft also provides a notebook download through OneNote for the web.
+Microsoft מאפשרת גם להוריד מחברת דרך OneNote באינטרנט.
 
-This method is currently limited to notebooks stored in a personal OneDrive
-account. It is not available for notebooks stored in a work or school
-OneDrive account or in SharePoint.
+דרך זו זמינה כרגע רק למחברות המאוחסנות בחשבון OneDrive
+אישי. היא אינה זמינה למחברות המאוחסנות בחשבון OneDrive של מקום העבודה או מוסד
+הלימודים או ב־SharePoint.
 
-1. Open OneNote for the web in a browser.
-2. Find the notebook in the notebook list.
-3. Right-click the notebook.
-4. Select **Export notebook**.
-5. Confirm the export.
-6. Wait for the notebook to be downloaded.
-7. Extract the downloaded ZIP archive.
+1. פתחו את OneNote באינטרנט בדפדפן.
+2. מצאו את המחברת ברשימת המחברות.
+3. לחצו לחיצה ימנית על המחברת.
+4. בחרו **ייצוא מחברת**.
+5. אשרו את הייצוא.
+6. המתינו לסיום הורדת המחברת.
+7. חלצו את תוכן ארכיון ה־ZIP שהורדתם.
 
-The extracted notebook usually contains individual `.one` section files and
-an `.onetoc2` table-of-contents file.
+המחברת שחילצתם כוללת בדרך כלל קובצי מקטעים נפרדים מסוג `.one`
+וקובץ תוכן עניינים מסוג `.onetoc2`.
 
-Butterfly cannot currently import the downloaded ZIP archive or the
-`.onetoc2` file directly. Import the contained `.one` section files one at a
-time.
+כרגע Butterfly אינו יכול לייבא ישירות את ארכיון ה־ZIP שהורדתם או את
+קובץ ה־`.onetoc2`. ייבאו את קובצי המקטעים מסוג `.one` שבתוכו אחד
+בכל פעם.
 
-For a complete notebook import that preserves more of its hierarchy, prefer a
-`.onepkg` export from the Windows desktop application when that option is
-available.
+לייבוא מחברת שלמה תוך שמירה על חלק גדול יותר מהמבנה שלה, העדיפו
+ייצוא ל־`.onepkg` מיישום שולחן העבודה ב־Windows כשהאפשרות
+זמינה.
 
-## Importing the file into Butterfly
+## ייבוא הקובץ ל־Butterfly
 
-1. Open Butterfly.
-2. Open an existing Butterfly document or create a new one.
-3. Open the **Add** dialog.
-4. Select **OneNote**.
-5. Choose the exported `.one` or `.onepkg` file.
-6. Wait while Butterfly reads and converts the file.
-7. Complete any dialogs concerning embedded XPS printouts.
-8. Review the imported pages.
+1. יש לפתוח את Butterfly.
+2. פתחו מסמך Butterfly קיים או צרו מסמך חדש.
+3. פתחו את תיבת הדו־שיח **הוספה**.
+4. יש לבחור **OneNote**.
+5. בחרו את קובץ ה־`.one` או ה־`.onepkg` שייצאתם.
+6. המתינו עד ש־Butterfly יסיים לקרוא ולהמיר את הקובץ.
+7. השלימו את הפעולות בתיבות הדו־שיח הנוגעות לתדפיסי XPS מוטמעים.
+8. בדקו את העמודים שיובאו.
 
-A `.one` file imports one section. A `.onepkg` file can contain multiple
-sections and section groups.
+קובץ `.one` מייבא מקטע יחיד. קובץ `.onepkg` יכול להכיל כמה
+מקטעים וקבוצות מקטעים.
 
-Butterfly creates a page for each supported OneNote page and attempts to
-preserve supported content, including:
+Butterfly יוצר עמוד עבור כל עמוד OneNote נתמך ומנסה
+לשמור על התוכן הנתמך, כולל:
 
-- Text and basic rich-text formatting
-- Handwriting and ink strokes
-- Images
-- Tables
-- Attached files
-- Printed document pages, when their XPS data can be converted to PDF
+- טקסט ועיצוב בסיסי של טקסט עשיר
+- כתב יד וקווי דיו
+- תמונות
+- טבלאות
+- קבצים מצורפים
+- עמודי מסמכים מודפסים, כשניתן להמיר את נתוני ה־XPS שלהם ל־PDF
 
-Section and section-group names are used as part of the imported Butterfly
-page paths.
+שמות המקטעים וקבוצות המקטעים משמשים כחלק מנתיבי העמודים
+המיובאים ל־Butterfly.
 
-## Import limitations
+## מגבלות הייבוא
 
-OneNote and Butterfly use different document models. The importer therefore
-cannot guarantee a pixel-perfect or fully editable copy of every page.
+OneNote ו־Butterfly משתמשים במודלים שונים למסמכים. לכן כלי הייבוא
+אינו יכול להבטיח עותק מדויק עד רמת הפיקסל או עותק ניתן לעריכה מלאה של כל עמוד.
 
-After importing, check in particular:
+לאחר הייבוא בדקו במיוחד את הפריטים הבאים:
 
-- Text positioning and wrapping
-- Fonts that are not installed on the current device
-- Complex formatting
-- Tables and nested content
-- Equations and uncommon OneNote objects
-- Embedded files
-- Page backgrounds
-- Printed documents
-- Internal links between OneNote pages
-- Password-protected or encrypted sections
+- מיקום טקסט וגלישת שורות
+- גופנים שאינם מותקנים במכשיר הנוכחי
+- עיצוב מורכב
+- טבלאות ותוכן מקונן
+- משוואות ואובייקטים לא שכיחים של OneNote
+- קבצים מוטמעים
+- רקעי עמודים
+- מסמכים מודפסים
+- קישורים פנימיים בין עמודי OneNote
+- מקטעים מוגנים בסיסמה או מוצפנים
 
-Unsupported or unknown OneNote objects may be omitted. Parser warnings may
-also be stored with the imported document or page.
+אובייקטים לא נתמכים או לא מוכרים של OneNote עלולים להישמט. ייתכן שגם אזהרות המנתח
+יישמרו עם המסמך או העמוד שיובאו.
 
-For large notebooks, importing can take some time. Notebooks containing many
-images, attachments, or printed documents also require more memory and disk
-space.
+ייבוא מחברות גדולות עשוי לקחת זמן מה. מחברות עם הרבה
+תמונות, קבצים מצורפים או מסמכים מודפסים דורשות גם יותר זיכרון ונפח
+אחסון.
 
-## Printed documents and XPS files
+## מסמכים מודפסים וקובצי XPS
 
-OneNote may store inserted file printouts as XPS files. Butterfly displays
-these printouts as PDF elements, so the XPS data must first be converted to
-PDF.
+OneNote עשוי לשמור תדפיסים של קבצים שנוספו למחברת כקובצי XPS. Butterfly מציג
+תדפיסים אלה כרכיבי PDF, ולכן תחילה צריך להמיר את נתוני ה־XPS
+ל־PDF.
 
-### Automatic conversion
+### המרה אוטומטית
 
-On native desktop platforms, Butterfly first tries to run the following
-command:
+ביישום המותקן בשולחן העבודה, Butterfly מנסה תחילה להריץ את
+הפקודה הבאה:
 
 ```text
 xpstopdf
 ```
 
-Automatic conversion only works when `xpstopdf` is installed and available
-through the system's `PATH`.
+המרה אוטומטית פועלת רק כאשר `xpstopdf` מותקן וזמין
+דרך משתנה המערכת `PATH`.
 
-When the command is missing or conversion fails, Butterfly opens the manual
-conversion workflow.
+אם הפקודה חסרה או שההמרה נכשלת, Butterfly פותח את תהליך
+ההמרה הידנית.
 
-Automatic XPS conversion is unavailable in the web version of Butterfly.
+המרת XPS אוטומטית אינה זמינה בגרסת האינטרנט של Butterfly.
 
-### Manual conversion
+### המרה ידנית
 
-When Butterfly asks you to convert an XPS printout manually:
+כאשר Butterfly מבקש מכם להמיר תדפיס XPS ידנית:
 
-1. Select **Convert manually**.
-2. Select **Export XPS**.
-3. Save the exported `.xps` file somewhere you can find it.
-4. Convert the XPS file to PDF using an external application.
-5. Return to Butterfly.
-6. Select **Select converted PDF**.
-7. Select the corresponding PDF file.
+1. בחרו **המרה ידנית**.
+2. בחרו **ייצוא XPS**.
+3. שמרו את קובץ ה־`.xps` שייצאתם במקום שתוכלו למצוא אותו.
+4. המירו את קובץ ה־XPS ל־PDF באמצעות יישום חיצוני.
+5. חזרו ל־Butterfly.
+6. בחרו **בחירת קובץ PDF שהומר**.
+7. בחרו את קובץ ה־PDF המתאים.
 
-Butterfly verifies that the selected file appears to be a valid PDF before
-continuing the import.
+Butterfly בודק שהקובץ שנבחר נראה כמו קובץ PDF תקין לפני
+המשך הייבוא.
 
-Canceling the file picker returns to the conversion dialog and does not cancel
-the complete OneNote import.
+ביטול בחירת הקובץ מחזיר אתכם לתיבת הדו־שיח של ההמרה ואינו מבטל
+את כל הייבוא מ־OneNote.
 
-You can also choose:
+אפשר גם לבחור:
 
-- **Skip this file** — omit only the current printout
-- **Skip all XPS files** — omit all remaining XPS printouts while importing
-  the rest of the notebook
-- **Export XPS again** — save another copy of the current XPS file
+- **דילוג על הקובץ הזה** – השמטת התדפיס הנוכחי בלבד
+- **דילוג על כל קובצי ה־XPS** – השמטת כל תדפיסי ה־XPS שנותרו תוך ייבוא
+  שאר המחברת
+- **ייצוא XPS מחדש** – שמירת עותק נוסף של קובץ ה־XPS הנוכחי
 
-Skipping an XPS printout does not skip the OneNote page or cancel the remaining
-notebook import. Only the affected printed document is omitted.
+דילוג על תדפיס XPS אינו מדלג על עמוד OneNote ואינו מבטל את ייבוא
+שאר המחברת. רק המסמך המודפס הרלוונטי יושמט.
 
-:::caution[MuPDF and OneNote XPS files]
-MuPDF cannot handle the XPS files produced or embedded by OneNote correctly.
+:::caution[MuPDF וקובצי XPS של OneNote]
+MuPDF אינו מטפל כראוי בקובצי XPS שנוצרו או הוטמעו ב־OneNote.
 
-Do not use MuPDF-based tools, including `mutool`, to convert these files.
-Use a different XPS-to-PDF converter.
+אל תשתמשו בכלים המבוססים על MuPDF, כולל `mutool`, להמרת הקבצים האלה.
+השתמשו בממיר אחר מ־XPS ל־PDF.
 :::
 
-When several OneNote printout pages refer to the same XPS document, Butterfly
-reuses the converted PDF instead of asking for the same conversion repeatedly.
+כאשר כמה עמודי תדפיס של OneNote מפנים לאותו מסמך XPS, Butterfly
+משתמש שוב בקובץ ה־PDF שהומר כדי שלא תצטרכו לחזור על ההמרה.
 
-## Troubleshooting
+## פתרון בעיות
 
-### The OneNote option is missing in Butterfly
+### האפשרות OneNote חסרה ב־Butterfly
 
-Make sure you are using a Butterfly version that includes OneNote import
-support. The importer accepts files ending in `.one` and `.onepkg`.
+ודאו שאתם משתמשים בגרסת Butterfly שכוללת תמיכה בייבוא
+מ־OneNote. כלי הייבוא מקבל קבצים עם הסיומות `.one` ו־`.onepkg`.
 
-### OneNote does not offer a `.onepkg` format
+### OneNote אינו מציע את הפורמט `.onepkg`
 
-The available export formats depend on the OneNote edition and account
-configuration.
+פורמטי הייצוא הזמינים תלויים במהדורת OneNote ובהגדרות
+החשבון.
 
-Export each section as a `.one` file instead. For personal OneDrive notebooks,
-you can also download the notebook through OneNote for the web, extract the
-archive, and import its `.one` files separately.
+במקום זאת ייצאו כל מקטע כקובץ `.one`. למחברות בחשבון OneDrive אישי,
+תוכלו גם להוריד את המחברת דרך OneNote באינטרנט, לחלץ את
+הארכיון ולייבא בנפרד את קובצי ה־`.one` שבו.
 
-### Butterfly asks for `xpstopdf`
+### Butterfly מבקש את `xpstopdf`
 
-The notebook contains one or more printed documents stored as XPS.
+המחברת מכילה מסמך מודפס אחד או יותר בפורמט XPS.
 
-Install `xpstopdf` and ensure that it is available through `PATH`, or use the
-manual conversion workflow.
+התקינו את `xpstopdf` וודאו שהוא זמין דרך `PATH` או השתמשו
+בתהליך ההמרה הידנית.
 
-### The converted PDF is rejected
+### קובץ ה־PDF שהומר נדחה
 
-Make sure you selected the actual converted PDF rather than the original XPS
-file or a renamed file.
+ודאו שבחרתם בקובץ ה־PDF שהתקבל בהמרה ולא בקובץ ה־XPS
+המקורי או בקובץ ששמו שונה.
 
-Changing a filename from `.xps` to `.pdf` does not convert the document.
+שינוי סיומת הקובץ מ־`.xps` ל־`.pdf` אינו ממיר את המסמך.
 
-### A printout is missing after import
+### תדפיס חסר לאחר הייבוא
 
-The XPS conversion may have failed or the file may have been skipped. Import
-the notebook again and provide a converted PDF when Butterfly displays the
-conversion dialog.
+ייתכן שהמרת ה־XPS נכשלה או שדילגתם על הקובץ. ייבאו
+את המחברת מחדש וספקו קובץ PDF שהומר כאשר Butterfly מציג את
+תיבת הדו־שיח של ההמרה.
 
-### Some content is missing or formatted differently
+### חלק מהתוכן חסר או מעוצב אחרת
 
-The object may not yet be supported by the OneNote parser or by Butterfly's
-document model. Keep the original OneNote notebook and compare it with the
-imported result.
+ייתכן שמנתח OneNote או מודל המסמכים של Butterfly
+עדיין אינם תומכים באובייקט. שמרו את מחברת OneNote המקורית והשוו אותה
+לתוצאת הייבוא.
 
-## Acknowledgements
+## תודות
 
-Butterfly's OneNote import uses Dart and Flutter bindings based on
-[onenote.rs](https://github.com/msiemens/onenote.rs), an open-source Microsoft
-OneNote file parser implemented in Rust.
+לייבוא מ־OneNote, ‏Butterfly משתמש בממשקי Dart ו־Flutter המבוססים על
+[onenote.rs](https://github.com/msiemens/onenote.rs), מנתח קבצים בקוד פתוח ל־Microsoft
+OneNote שנכתב ב־Rust.
 
-Special thanks to Matthias Siemens and all contributors to `onenote.rs` for
-their work on understanding and implementing the OneNote file formats.
-Without their project, native OneNote file import in Butterfly would not be
-possible.
+תודה מיוחדת ל־Matthias Siemens ולכל התורמים ל־`onenote.rs` על
+עבודתם בהבנה ובמימוש של פורמטי הקבצים של OneNote.
+ללא המיזם שלהם לא היה אפשר לשלב ב־Butterfly ייבוא ישיר
+של קובצי OneNote.
 
-`onenote.rs` is an independent open-source project and is not affiliated with
-or endorsed by Microsoft.
+`onenote.rs` הוא מיזם עצמאי בקוד פתוח שאין לו קשר ל־Microsoft
+והיא אינה מעניקה לו חסות.

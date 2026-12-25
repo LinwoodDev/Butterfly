@@ -1,22 +1,23 @@
 ---
-title: Nattliga byggnader
+title: Nattversioner
 ---
 
 :::warning
 
-Använd inte den nattliga versionen av Butterfly för produktion.
+Använd inte Butterflys nattversion i produktion.
 
 :::
 
-Nattliga byggen är utformade för att ge dig möjlighet att testa den senaste versionen och få de nyaste funktionerna och ge feedback.
+Med nattversionerna kan du testa den senaste versionen och de nyaste funktionerna
+och lämna synpunkter.
 
-## Hämta byggnationerna
+## Hämta nattversionerna
 
-Gå till nedladdningssidorna på din plattform.
-Alla nattliga byggen publiceras också som förhandsrelease på github.
+Gå till hämtningssidorna för din plattform.
+Alla nattversioner publiceras också som förhandsversioner på GitHub.
 
 ## Experiment
 
 Experiment är funktioner som ännu inte är redo för produktion.
-Standard de är inaktiverade. You can enable them in the settings under `Experiments`.
+De är avstängda som standard. Du kan aktivera dem under `Experiment` i inställningarna.
 Denna flik syns bara i den nattliga versionen.

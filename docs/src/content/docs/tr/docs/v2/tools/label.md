@@ -1,74 +1,79 @@
 ---
-title: Label tool
+title: Etiket
 ---
 
-With this tool you can add text, Markdown, or mathematical formulas into the infinite canvas.
+Bu araçla sonsuz tuvale metin, Markdown veya matematik formülleri ekleyebilirsiniz.
 
-## Modes
+## Modlar
 
-The label tool can be used in different modes:
+Etiket aracını farklı modlarda kullanabilirsiniz.
 
-|     Mode | Tanım                                           |
-| -------: | :---------------------------------------------- |
-|    Metin | Adds plain text labels.         |
-| Markdown | Adds formatted Markdown labels. |
+|      Mod | Tanım                                                       |
+| -------: | :---------------------------------------------------------- |
+|    Metin | Zengin metin etiketleri ekler.              |
+| Markdown | Biçimlendirilmiş Markdown etiketleri ekler. |
 
-## Mathematics
+## Kısayollar
 
-You can write mathematical formulas instead of drawing them by using the text label tool.
+Kalın için `Ctrl+B`, italik için `Ctrl+I`, üstü çizili için `Ctrl+Shift+X` kullanın.
+Metin modunda altını çizmek için `Ctrl+U` kullanın. Hizalama, Markdown ve tuş atamalarını değiştirme hakkında bilgi almak için [etiket kısayollarına](../../shortcuts/#editing-a-label) bakın.
 
-The text label tool supports **LaTeX** for defining mathematical formulas.
+## Matematik
 
-## What is LaTeX?
+Matematik formüllerini çizmek yerine metin etiketi aracıyla yazabilirsiniz.
 
-LaTeX is a markup language that has many features. You can use it to **write** mathematical formulas in Butterfly.
+Metin etiketi aracı, matematik formülleri için **LaTeX** desteği sunar.
 
-### Why should I write math equations when I can draw them?
+## LaTeX nedir?
 
-It is up to you, but sometimes a properly formatted mathematical expression is preferred over handwriting.
+LaTeX pek çok özellik sunan bir işaretleme dilidir. Butterfly’da matematik formüllerini **yazmak** için LaTeX kullanabilirsiniz.
 
-## How do I apply LaTeX?
+### Denklemleri çizebiliyorsam neden yazayım?
 
-To apply LaTeX to the text you have written, select the text and then press the math symbol in the toolbar.
+Seçim size kalmış. Bazı durumlarda düzgün biçimlendirilmiş bir matematiksel ifade el yazısına tercih edilebilir.
 
-You need to follow LaTeX syntax for this to work.
+## LaTeX nasıl uygulanır?
 
-## LaTeX syntax
+Yazdığınız metne LaTeX uygulamak için metni seçip araç çubuğundaki matematik simgesine basın.
 
-To start using LaTeX, you need to know its syntax.
+Bunun çalışması için LaTeX söz dizimine uymanız gerekir.
 
-A backslash (`\`) must precede any LaTeX command to indicate it is a command.
+## LaTeX sözdizimi
 
-An example command is `\int_{7}^{6}`, which is used to show the integral symbol:
+LaTeX kullanmaya başlamak için söz dizimini bilmeniz gerekir.
+
+LaTeX komutlarının başına ters eğik çizgi (`\`) konur.
+
+Örneğin `\int_{7}^{6}` komutu integral simgesini gösterir.
 
 $$
 \int_{7}^{6}
 $$
 
-### Useful commands
+### Yararlı komutlar
 
-| Command                                      | Tanım                                                                            | Example                                                             | Example command                           |
-| -------------------------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ----------------------------------------- |
-| `\sqrt[n]{arg}`                             | Square root symbol, or nth root                                                  | $\sqrt[3]{x+1}$ | `\sqrt[3]{x+1}`                          |
-| `\frac{num}{den}`                           | Fraction with numerator and denominator                                          | $\frac{a+1}{b-1}$                                                   | `\frac{a+1}{b-1}`                        |
-| `\stackrel{a}{b}`                           | Places something (`a`) above another (`b`) | $\stackrel{!}{=}$                                                   | `\stackrel{!}{=}`                        |
-| `\left<delimiter>` and `\right<delimiter>` | Scaling delimiters. `\left` must be paired with a `\right`     | $\left( \frac{x}{2} \right)$                     | `\left( \frac{x}{2} \right)`           |
-| `\sum_{lower}^{upper}`                      | Summation symbol with limits                                                     | $\sum_{i=1}^{n} i$                             | `\sum_{i=1}^{n} i`                       |
-| `\mid`                                      | Vertical bar as relation, such as “divides” or conditional                       | $a\mid b$                                                           | `a\mid b`                                |
-| `\prod_{lower}^{upper}`                     | Product symbol with limits                                                       | $\prod_{k=1}^{m} k$                            | `\prod_{k=1}^{m} k`                      |
-| `\int_{a}^{b}`                              | Integral with limits                                                             | $\int_{0}^{1} x^2\,dx$                        | `\int_{0}^{1} x^2\,dx`                  |
-| `\langle` and `\rangle`                    | Angle brackets for inner products or tuples                                      | $\langle v,w\rangle$                                                | `\langle v,w\rangle`                    |
-| `\in` and `\notin`                         | Set membership or not membership                                                 | $x\in A$, $y\notin B$                                               | `x\in A`, `y\notin B`                   |
-| `\forall` and `\exists`                    | Universal or existential quantifiers                                             | $\forall x\in\mathbb{R},\ \exists y$                                | `\forall x\in\mathbb{R},\ \exists y` |
-| `\to`                                       | Right arrow for functions or limits                                              | $f:A\to B$, $x_n\to x$         | `f:A\to B`, `x_n\to x`                  |
+| Komut                                       | Tanım                                                                                                          | Örnek                                                               | Örnek komut                               |
+| ------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ----------------------------------------- |
+| `\sqrt[n]{arg}`                            | Karekök veya n. dereceden kök simgesi                                                          | $\sqrt[3]{x+1}$ | `\sqrt[3]{x+1}`                          |
+| `\frac{num}{den}`                          | Payı ve paydası olan kesir                                                                                     | $\frac{a+1}{b-1}$                                                   | `\frac{a+1}{b-1}`                        |
+| `\stackrel{a}{b}`                          | Bir ifadeyi (`a`) diğerinin (`b`) üzerine yerleştirir                    | $\stackrel{!}{=}$                                                   | `\stackrel{!}{=}`                        |
+| `\left<delimiter>` ve `\right<delimiter>` | Boyutu içeriğe göre değişen ayraçlar. Her `\left` için bir `\right` gerekir. | $\left( \frac{x}{2} \right)$                     | `\left( \frac{x}{2} \right)`           |
+| `\sum_{lower}^{upper}`                     | Sınırlarıyla birlikte toplam simgesi                                                                           | $\sum_{i=1}^{n} i$                             | `\sum_{i=1}^{n} i`                       |
+| `\mid`                                     | Bölünebilirlik veya koşul gibi ilişkileri gösteren dikey çizgi                                                 | $a\mid b$                                                           | `a\mid b`                                |
+| `\prod_{lower}^{upper}`                    | Sınırlarıyla birlikte çarpım simgesi                                                                           | $\prod_{k=1}^{m} k$                            | `\prod_{k=1}^{m} k`                      |
+| `\int_{a}^{b}`                             | Sınırlarıyla birlikte integral                                                                                 | $\int_{0}^{1} x^2\,dx$                        | `\int_{0}^{1} x^2\,dx`                  |
+| `\langle` ve `\rangle`                    | İç çarpımlar veya sıralı gruplar için açılı ayraçlar                                                           | $\langle v,w\rangle$                                                | `\langle v,w\rangle`                    |
+| `\in` ve `\notin`                         | Kümenin elemanı olma veya olmama                                                                               | $x\in A$, $y\notin B$                                               | `x\in A`, `y\notin B`                   |
+| `\forall` ve `\exists`                    | Evrensel veya varoluşsal niceleyiciler                                                                         | $\forall x\in\mathbb{R},\ \exists y$                                | `\forall x\in\mathbb{R},\ \exists y` |
+| `\to`                                      | Fonksiyonlar veya limitler için sağ ok                                                                         | $f:A\to B$, $x_n\to x$         | `f:A\to B`, `x_n\to x`                  |
 
 ## Yapılandırma
 
-|               Özellik | Varsayılan | Tanım                                                                                  |
-| --------------------: | :--------: | :------------------------------------------------------------------------------------- |
-|                  Mode |    Metin   | The label mode. Available modes are Text and Markdown. |
-|               Ön plan |    Siyah   | The text color.                                                        |
-|              Şefaflık |     255    | Opacity of the foreground color.                                       |
-|                 Ölçek |      2     | The scale of the label.                                                |
-| Bağımlı yakınlaştırma |    false   | Changes the label size based on the zoom level.                        |
-|           Style sheet |     Yok    | The style sheet used for the label.                                    |
+|               Özellik | Varsayılan | Tanım                                                                                            |
+| --------------------: | :--------: | :----------------------------------------------------------------------------------------------- |
+|                   Mod |    Metin   | Etiketin çalışma modu. Metin ve Markdown modları kullanılabilir. |
+|               Ön plan |    Siyah   | Metnin rengi.                                                                    |
+|              Şefaflık |     255    | Ön plan renginin opaklığı.                                                       |
+|                 Ölçek |      2     | Etiketin ölçeği.                                                                 |
+| Bağımlı yakınlaştırma |    false   | Etiket boyutunu yakınlaştırma düzeyine göre değiştirir.                          |
+|          Stil sayfası |     Yok    | Etiket için kullanılan stil sayfası.                                             |

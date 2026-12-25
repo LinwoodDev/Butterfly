@@ -2,8 +2,8 @@
 title: Linux
 ---
 
-![Stable release version](https://img.shields.io/badge/dynamic/yaml?color=c4840d&label=Stable&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fstable%2Fapp%2Fpubspec.yaml&style=for-the-badge)
-![Nightly release version](https://img.shields.io/badge/dynamic/yaml?color=f7d28c&label=Nightly&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fnightly%2Fapp%2Fpubspec.yaml&style=for-the-badge)
+![稳定版版本号](https://img.shields.io/badge/dynamic/yaml?color=c4840d&label=Stable&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fstable%2Fapp%2Fpubspec.yaml&style=for-the-badge)
+![每夜版版本号](https://img.shields.io/badge/dynamic/yaml?color=f7d28c&label=Nightly&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fnightly%2Fapp%2Fpubspec.yaml&style=for-the-badge)
 
 import {CardGrid, LinkCard, TabItem, Tabs} from '@astrojs/starlight/components';
 import DownloadButton from '/src/components/DownloadButton.astro';
@@ -12,9 +12,9 @@ import FlathubDark from '@assets/img/store/flathub_dark.svg';
 import SnapLight from '@assets/img/store/snap.svg';
 import SnapDark from '@assets/img/store/snap_dark.svg';
 
-## Store
+## 应用商店
 
-The recommended way to install Butterfly on Linux is through the store. This ensures that you always have the latest version and updates automatically.
+建议通过应用商店在 Linux 上安装 Butterfly。这样就能自动更新，始终使用最新版本。
 
 <div class="dark:sl-hidden">
 <div class="row">
@@ -37,35 +37,35 @@ The recommended way to install Butterfly on Linux is through the store. This ens
 </div>
 </div>
 
-The nightly version is also available on the flathub beta repository. Read more about the flathub beta repository [here](https://discourse.flathub.org/t/how-to-use-flathub-beta/2111).
+也可以通过 Flathub 测试仓库获取每夜版。如需了解 Flathub 测试仓库，请参阅[此处](https://discourse.flathub.org/t/how-to-use-flathub-beta/2111)。
 
 ## 二进制文件
 
-Please install `libsecret-1-dev` and `libjsoncpp-dev` before installing Butterfly.
+安装 Butterfly 前，请先安装 `libsecret-1-dev` 和 `libjsoncpp-dev`。
 
 <Tabs>
-<TabItem label="Stable">
+<TabItem label="稳定版">
   <CardGrid>
-    <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/stable/linwood-butterfly-linux-x86_64.tar.gz" title="Portable (x86_64)"/>
+    <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/stable/linwood-butterfly-linux-x86_64.tar.gz" title="便携版 (x86_64)"/>
     <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/stable/linwood-butterfly-linux-x86_64.deb" title="DEB (x86_64)"/>
     <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/stable/linwood-butterfly-linux-x86_64.rpm" title="RPM (x86_64)"/>
     <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/stable/linwood-butterfly-linux-x86_64.AppImage" title="AppImage (x86_64)"/>
-    <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/stable/linwood-butterfly-linux-arm64.tar.gz" title="Portable (ARM64)"/>
+    <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/stable/linwood-butterfly-linux-arm64.tar.gz" title="便携版 (ARM64)"/>
     <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/stable/linwood-butterfly-linux-arm64.deb" title="DEB (ARM64)"/>
     <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/stable/linwood-butterfly-linux-arm64.rpm" title="RPM (ARM64)"/>
   </CardGrid>
 </TabItem>
-<TabItem label="Nightly">
+<TabItem label="每夜版">
   <CardGrid>
-    <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/nightly/linwood-butterfly-linux-x86_64.tar.gz" title="Portable (x86_64)"/>
+    <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/nightly/linwood-butterfly-linux-x86_64.tar.gz" title="便携版 (x86_64)"/>
     <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/nightly/linwood-butterfly-linux-x86_64.deb" title="DEB (x86_64)"/>
     <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/nightly/linwood-butterfly-linux-x86_64.rpm" title="RPM (x86_64)"/>
     <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/nightly/linwood-butterfly-linux-x86_64.AppImage" title="AppImage (x86_64)"/>
-    <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/nightly/linwood-butterfly-linux-arm64.tar.gz" title="Portable (ARM64)"/>
+    <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/nightly/linwood-butterfly-linux-arm64.tar.gz" title="便携版 (ARM64)"/>
     <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/nightly/linwood-butterfly-linux-arm64.deb" title="DEB (ARM64)"/>
     <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/nightly/linwood-butterfly-linux-arm64.rpm" title="RPM (ARM64)"/>
   </CardGrid>
 </TabItem>
 </Tabs>
 
-阅读更多关于每晚版本的 Butterfell [here](/community/nightly)。
+[点击此处](/community/nightly)了解 Butterfly 每夜构建版的详情。

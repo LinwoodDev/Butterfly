@@ -1,30 +1,30 @@
 ---
-title: Barcode tool
+title: Штрихкод
 ---
 
-The barcode tool allows you to add machine-readable codes to the canvas.
-You can use it to create QR codes, Data Matrix codes, and Code 128 barcodes.
+Інструмент «Штрихкод» дає змогу додавати на полотно машинозчитувані коди.
+Ви можете створювати QR-коди, коди Data Matrix і штрихкоди Code 128.
 
-## Usage
+## Використання
 
-1. Select the barcode tool.
-2. Choose the barcode type in the tool configuration.
-3. Enter or paste the content that should be encoded.
-4. Click or drag on the canvas to place the barcode.
+1. Виберіть інструмент «Штрихкод».
+2. Виберіть тип штрихкоду в налаштуваннях інструмента.
+3. Введіть або вставте вміст, який потрібно закодувати.
+4. Клацніть на полотні або протягніть вказівник, щоб розмістити штрихкод.
 
-The generated barcode is added as an element on the canvas. Use the [Select tool](../select/) to move or resize it, and the [context menu](../../context_menu/) to arrange or delete it.
+Створений штрихкод додається як елемент полотна. Для переміщення й зміни розміру скористайтеся [інструментом «Вибрати»](../select/), а для зміни порядку чи видалення — [контекстним меню](../../context_menu/).
 
-## Barcode types
+## Типи штрихкодів
 
-|           Тип | Опис                                                                                                   |
-| ------------: | :----------------------------------------------------------------------------------------------------- |
-|       QR Code | A square 2D code that is commonly used for links, short text, and contact information. |
-| Матриця даних | A compact 2D code that is useful when the barcode should stay small.                   |
-|       Код 128 | A 1D barcode for alphanumeric data.                                                    |
+|         Тип | Опис                                                                                                                     |
+| ----------: | :----------------------------------------------------------------------------------------------------------------------- |
+|      QR-код | Квадратний двовимірний код, який часто використовують для посилань, коротких текстів і контактних даних. |
+| Data Matrix | Компактний двовимірний код, зручний, коли штрихкод має займати мало місця.                               |
+|    Code 128 | Одновимірний штрихкод для літер і цифр.                                                                  |
 
 ## Конфігурація
 
-|   Властивість |    Типово    | Опис                                                      |
-| ------------: | :----------: | :-------------------------------------------------------- |
-| Тип штрихкоду |    QR Code   | The type of barcode that will be created. |
-|         Колір | Чорний колір | The color of the generated barcode.       |
+|   Властивість |    Типово    | Опис                                               |
+| ------------: | :----------: | :------------------------------------------------- |
+| Тип штрихкоду |    QR-код    | Тип штрихкоду, який буде створено. |
+|         Колір | Чорний колір | Колір згенерованого штрихкоду.     |

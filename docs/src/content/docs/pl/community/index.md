@@ -9,8 +9,8 @@ Witamy w sekcji społeczności.
 Specjalne podziękowania należą się do:
 
 - [Flutter](https://github.com/flutter/flutter) za zapewnienie użytecznego, wieloplatformowego frameworka interfejsu
-- [window_manager](https://github.com/leanflutter/window_manager) for all this useful desktop window features
-- [Starlight](https://github.com/withastro/starlight) for an easy-to-use static react documentation framework
+- [window_manager](https://github.com/leanflutter/window_manager) za przydatne funkcje zarządzania oknami na komputerze
+- [Starlight](https://github.com/withastro/starlight) za prosty w obsłudze framework do tworzenia statycznej dokumentacji w React
 - [Phosphor Icons](https://phosphoricons.com/) za piękne ikony
 
 Wszystkie inne licencje można znaleźć w ustawieniach.

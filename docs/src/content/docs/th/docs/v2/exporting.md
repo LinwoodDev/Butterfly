@@ -1,33 +1,33 @@
 ---
-title: Exporting
+title: การส่งออก
 ---
 
-Use **Export** in the Butterfly menu while a document is open. Pick a Butterfly note format when you want to preserve the note for later editing, or choose an output format to share its appearance with another app.
+ใช้ **ส่งออก** ในเมนู Butterfly ขณะเปิดเอกสาร เลือกรูปแบบบันทึก Butterfly หากต้องการเก็บไว้แก้ไขภายหลัง หรือเลือกรูปแบบผลลัพธ์เพื่อแชร์หน้าตาบันทึกกับแอปอื่น
 
-| Format                                     | Use it for                                                                                   |
-| ------------------------------------------ | -------------------------------------------------------------------------------------------- |
-| Packaged file (`.bfly`) | A compact, editable Butterfly note.                                          |
-| Raw file (`.tbfly`)     | An editable, text based Butterfly note that works well with version control. |
-| รูปภาพ                                     | A raster picture of the selected view or page.                               |
-| SVG                                        | A vector export of the selected view or page.                                |
-| PDF                                        | One or more pages or areas for printing or sharing.                          |
-| Xournal++                                  | Moving a copy of the note to Xournal++.                                      |
+| รูปแบบ                                       | เหมาะสำหรับ                                                            |
+| -------------------------------------------- | ---------------------------------------------------------------------- |
+| ไฟล์ที่แพ็กมา (`.bfly`)   | บันทึก Butterfly ขนาดกะทัดรัดที่แก้ไขได้                               |
+| ไฟล์แบบข้อความ (`.tbfly`) | บันทึก Butterfly แบบข้อความที่แก้ไขได้และใช้กับระบบควบคุมเวอร์ชันได้ดี |
+| รูปภาพ                                       | ภาพแรสเตอร์ของมุมมองหรือหน้าที่เลือก                                   |
+| SVG                                          | ภาพเวกเตอร์ของมุมมองหรือหน้าที่เลือก                                   |
+| PDF                                          | หน้าหรือพื้นที่อย่างน้อยหนึ่งรายการสำหรับพิมพ์หรือแชร์                 |
+| Xournal++                                    | การย้ายสำเนาบันทึกไปยัง Xournal++                                      |
 
-See [Storage](../storage/#supported-file-types) for more about Butterfly note files. Image, SVG, PDF, and Xournal++ exports should be treated as output copies rather than substitutes for your editable Butterfly note.
+ดูรายละเอียดไฟล์บันทึก Butterfly ได้ที่[การจัดเก็บ](../storage/#supported-file-types) ควรใช้รูปภาพ SVG PDF และ Xournal++ ที่ส่งออกเป็นสำเนาผลลัพธ์ และเก็บบันทึก Butterfly ที่แก้ไขได้ไว้ด้วย
 
-## Export an image or SVG {#export-an-image-or-svg}
+## ส่งออกรูปภาพหรือ SVG {#export-an-image-or-svg}
 
-1. Open the Butterfly menu and choose **Export → Image** or **Export → SVG**.
-2. In the preview dialog, select **View** to use the current viewport or **Page** to fit the page content.
-3. Adjust the position, size, scale, rotation, or padding if needed. Image exports also have image specific options.
-4. Choose **Export** to save the file. **Share** is offered on supported platforms.
+1. เปิดเมนู Butterfly แล้วเลือก **ส่งออก → รูปภาพ** หรือ **ส่งออก → SVG**
+2. ในกล่องโต้ตอบตัวอย่าง เลือก **มุมมอง** เพื่อใช้กรอบมุมมองปัจจุบัน หรือ **หน้า** เพื่อให้พอดีกับเนื้อหาของหน้า
+3. ปรับตำแหน่ง ขนาด อัตราขยาย มุมหมุน หรือระยะขอบตามต้องการ การส่งออกรูปภาพมีตัวเลือกเฉพาะสำหรับรูปภาพด้วย
+4. เลือก **ส่งออก** เพื่อบันทึกไฟล์ มีตัวเลือก **แชร์** บนแพลตฟอร์มที่รองรับ
 
-The pin button in this dialog adds an Export action to the document toolbar using the current settings. Selecting that action opens the export dialog again, so you can review it before saving.
+ปุ่มปักหมุดในกล่องโต้ตอบนี้เพิ่มคำสั่งส่งออกลงในแถบเครื่องมือเอกสารโดยใช้การตั้งค่าปัจจุบัน เมื่อเลือกคำสั่งนี้ กล่องโต้ตอบส่งออกจะเปิดอีกครั้งเพื่อให้ตรวจสอบก่อนบันทึก
 
-You can also use an [area](../areas/) to define a particular region of the canvas for export.
+คุณยังใช้[พื้นที่](../areas/)เพื่อกำหนดส่วนของผืนผ้าใบที่จะส่งออกได้
 
-## Export a PDF {#export-a-pdf}
+## ส่งออกเป็น PDF {#export-a-pdf}
 
-Choose **Export → PDF**. The PDF dialog contains a list of areas to export. Add areas from the document, adjust their order and settings, and export the result. You can save the area list as a preset and reuse an existing preset later.
+เลือก **ส่งออก → PDF** กล่องโต้ตอบ PDF มีรายการพื้นที่ที่จะส่งออก เพิ่มพื้นที่จากเอกสาร ปรับลำดับและการตั้งค่า แล้วส่งออกผลลัพธ์ บันทึกรายการพื้นที่เป็นค่าที่ตั้งไว้ล่วงหน้าและนำค่าที่มีอยู่กลับมาใช้ภายหลังได้
 
-PDF export is useful when you need fixed pages from Butterfly's infinite canvas. Set up [areas](../areas/) around the content you want on each output page before exporting.
+การส่งออก PDF เหมาะเมื่อต้องการหน้าขนาดแน่นอนจากผืนผ้าใบไร้ขอบเขตของ Butterfly ก่อนส่งออก ให้กำหนด[พื้นที่](../areas/)รอบเนื้อหาที่ต้องการให้ปรากฏในแต่ละหน้า

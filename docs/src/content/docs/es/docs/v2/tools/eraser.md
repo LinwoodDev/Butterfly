@@ -6,20 +6,19 @@ Con esta herramienta puedes borrar los elementos en el papel.
 
 ## Configuración
 
-|                  Propiedad |   Por defecto  | Descripción                                                                                                                                                                 |
-| -------------------------: | :------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|                       Mode |      Trazo     | `Stroke` cuts touched portions out of strokes and keeps the remaining fragments. `Path` removes the complete touched path or element.       |
-|            Ancho del trazo |        5       | El ancho del trazo                                                                                                                                                          |
-|              Borrar formas | Touch anywhere | [Erase shapes mode](#erase-shapes-mode)                                                                                                                                     |
-| Borrar todos los elementos |      falso     | Enables erasure for all elements (e.g. images and barcodes), except for those discussed in Erase shapes. |
+|                  Propiedad |        Por defecto       | Descripción                                                                                                                                                            |
+| -------------------------: | :----------------------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|                       Modo |           Trazo          | `Trazo` elimina las partes tocadas del trazo y conserva los fragmentos restantes. `Trazado` elimina todo el trazado o elemento tocado. |
+|            Ancho del trazo |             5            | El ancho del trazo                                                                                                                                                     |
+|              Borrar formas | Tocar en cualquier lugar | [Modo de borrado de formas](#erase-shapes-mode)                                                                                                                        |
+| Borrar todos los elementos |           false          | Permite borrar todos los elementos, como imágenes y códigos de barras, salvo los que se controlan en Borrar formas.                                    |
 
-### Erase shapes mode {#erase-shapes-mode}
+### Modo de borrado de formas {#erase-shapes-mode}
 
-Defines which part of a [shape](../shape) or [polygon](../polygon) needs to be touched for it to be
-erased.
+Define qué parte de una [forma](../shape) o un [polígono](../polygon) hay que tocar para borrarlos.
 
-|                               Mode | Descripción                                                                                 |
-| ---------------------------------: | :------------------------------------------------------------------------------------------ |
-|                   No borrar formas | The eraser will not interact with shapes.                                   |
-|             Borrar al tocar bordes | The shape will be erased when the eraser touches any edge.                  |
-| Borrar al tocar en cualquier lugar | The shape will be erased when the eraser is used anywhere inside the shape. |
+|                               Modo | Descripción                                                                            |
+| ---------------------------------: | :------------------------------------------------------------------------------------- |
+|                   No borrar formas | El borrador no afecta a las formas.                                    |
+|             Borrar al tocar bordes | La forma se borra al tocar cualquiera de sus bordes con el borrador.   |
+| Borrar al tocar en cualquier lugar | La forma se borra al usar el borrador en cualquier punto del interior. |

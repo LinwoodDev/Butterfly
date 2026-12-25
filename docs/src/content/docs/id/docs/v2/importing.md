@@ -1,26 +1,26 @@
 ---
-title: Importing
+title: Impor
 ---
 
-Butterfly can bring documents and media into an open note. Open **Add** in the document toolbar and choose an item in the **Import** section. The available entries depend on your device; the file picker can offer more formats than the quick entries shown in the catalog.
+Butterfly dapat memasukkan dokumen dan media ke catatan yang sedang terbuka. Buka **Tambah** di bilah alat dokumen dan pilih item di bagian **Impor**. Opsi yang tersedia bergantung pada perangkat. Pemilih berkas bisa menawarkan lebih banyak format daripada opsi cepat di katalog.
 
-## Choose a source
+## Memilih sumber
 
-- **File** opens the file picker for supported documents and media. You can select multiple images and import them together.
-- **OneNote** selects a `.one` section or `.onepkg` notebook package. See the [OneNote guide](../onenote/) for export steps and conversion limits.
-- **Camera** captures an image on devices that provide a camera.
+- **Berkas** membuka pemilih berkas untuk dokumen dan media yang didukung. Anda dapat memilih beberapa gambar dan mengimpornya sekaligus.
+- **OneNote** memilih bagian `.one` atau paket buku catatan `.onepkg`. Lihat [panduan OneNote](../onenote/) untuk langkah ekspor dan batasan konversi.
+- **Kamera** mengambil gambar pada perangkat yang memiliki kamera.
 
-The import workflow also supports Butterfly notes (`.bfly` and `.tbfly`), Xournal++ (`.xopp`), Markdown, images, SVG, and PDF. The [storage guide](../storage/#supported-file-types) explains the two Butterfly note formats.
+Proses impor juga mendukung catatan Butterfly (`.bfly` dan `.tbfly`), Xournal++ (`.xopp`), Markdown, gambar, SVG, dan PDF. [Panduan penyimpanan](../storage/#supported-file-types) menjelaskan kedua format catatan Butterfly.
 
-## Place content on the canvas
+## Menempatkan konten di kanvas
 
-1. Open the note where you want the content.
-2. Choose **Add → Import**, then select a source and file.
-3. Follow the import dialog. Some formats have additional options before you confirm.
-4. Place or adjust the imported content on the canvas as needed.
+1. Buka catatan tempat Anda ingin menambahkan konten.
+2. Pilih **Tambah → Impor**, lalu pilih sumber dan berkas.
+3. Ikuti petunjuk di dialog impor. Beberapa format menyediakan opsi tambahan sebelum konfirmasi.
+4. Tempatkan atau sesuaikan konten yang diimpor di kanvas sesuai kebutuhan.
 
-For repeated imports of the same type, use the pin button beside an import entry in **Add**. The resulting toolbar tool starts that import when used on the canvas, at the position you choose. You can change its import type from the tool properties.
+Untuk mengimpor jenis yang sama berulang kali, gunakan tombol sematkan di sebelah opsi impor pada menu **Tambah**. Alat baru pada bilah alat akan memulai impor di posisi yang Anda pilih saat digunakan di kanvas. Anda dapat mengubah jenis impornya dari properti alat.
 
-When selecting multiple images through **File** or an image import tool, Butterfly arranges them vertically in selection order. Place the group on the canvas in one step; each image remains separately editable afterward.
+Saat Anda memilih beberapa gambar melalui **Berkas** atau alat impor gambar, Butterfly menatanya secara vertikal sesuai urutan pemilihan. Tempatkan seluruh kelompok di kanvas dalam satu langkah. Setelah itu, setiap gambar tetap bisa disunting secara terpisah.
 
-An imported SVG is placed as an image rather than being converted into separate editable Butterfly shapes. If you need to keep editing the original Butterfly note, import or open a `.bfly` or `.tbfly` file instead. To produce files for another app, see [Exporting](../exporting/).
+SVG yang diimpor ditempatkan sebagai gambar dan tidak dikonversi menjadi bentuk Butterfly terpisah yang bisa disunting. Untuk terus menyunting catatan Butterfly asli, impor atau buka berkas `.bfly` atau `.tbfly`. Untuk membuat berkas bagi aplikasi lain, lihat [Mengekspor](../exporting/).

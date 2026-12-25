@@ -1,5 +1,5 @@
 ---
-title: Introduction
+title: Bevezetés
 ---
 
 import {
@@ -22,167 +22,167 @@ import {
 import { Tabs, TabItem } from "@astrojs/starlight/components";
 import logo from "/public/img/logo.svg";
 
-![Banner](/img/banner.png)
+![Szalagcím](/img/banner.png)
 
 ---
 
-> Welcome to Butterfly, the open-source note app.
+> Üdvözöljük a Butterfly nyílt forráskódú jegyzetelő alkalmazásban!
 
-Butterfly is a note-taking app that aims for a unified experience across all platforms. It provides a simple UI with powerful customization.
+A Butterfly olyan jegyzetelő alkalmazás, amely minden platformon egységes élményt kíván nyújtani. Egyszerű felületét sokféleképpen testre szabhatja.
 
-## Getting started
+## Első lépések
 
-> You can use the sidebar to navigate quickly through this wiki.
+> Az oldalsávval gyorsan eligazodhat a dokumentációban.
 
-To start working on the app, you have two options:
+Az alkalmazás használatát kétféleképpen kezdheti el:
 
-1. [Download](/downloads) the app version that is appropriate for your platform. Butterfly can run on most mobile, desktop, and web platforms.
-2. Use the [web version](https://web.butterfly.linwood.dev) if you cannot find your platform or if you don't want to install the app. See [here](../storage#web) for information about file storage on the web version.
+1. [Töltse le](/downloads) az alkalmazás platformjának megfelelő verzióját. A Butterfly a legtöbb mobil-, asztali és webes platformon fut.
+2. Ha nem találja a platformját, vagy nem szeretné telepíteni az alkalmazást, használja a [webes verziót](https://web.butterfly.linwood.dev). A webes verzió fájltárolásáról [itt](../storage#web) olvashat.
 
-> Once you open the app, continue reading.
+> Az alkalmazás megnyitása után folytassa az olvasást.
 
-## The Home View
+## Kezdőképernyő
 
-<Tabs syncKey="platform">
+<Tabs syncKey="Platform">
   <TabItem label="Asztali">
 
-    ![Welcome screen](@assets/img/main.png)
-    The top of the screen holds the update banner, a link to this documentation, and the <Gear className="inline-icon" /> Settings button. Finally, to the right of the <Gear className="inline-icon" /> Settings button, you have a drop-down menu for controlling when the update banner will appear (always/never/on updates).
+    ![Üdvözlőképernyő](@assets/img/main.png)
+    A képernyő tetején a frissítési értesítés, az erre a dokumentációra mutató hivatkozás és a <Gear className="inline-icon" /> Beállítások gomb található. Végül a <Gear className="inline-icon" /> Beállítások gombtól jobbra lévő legördülő menüben választhatja ki, hogy a frissítési értesítés mikor jelenjen meg (mindig, soha vagy csak frissítéseknél).
 
-    The Files section is the main area to the left. Here, you can do the following operations:
-    * Select the display type (<GridFour className="inline-icon" /> Grid or <List className="inline-icon" /> List)
-    * Select the [source storage](../storage) of the files
-    * Sort the display order of the files
-    * Add a folder, file, template, or import files by clicking the <Plus className="inline-icon" /> plus sign
-    * Switch to a different directory by typing in the <Folder className="inline-icon" /> Location field
-    * Search for files
+    A bal oldali fő területet a Fájlok rész foglalja el. Itt az alábbi műveleteket végezheti el:
+    * A megjelenítés módjának kiválasztása (<GridFour className="inline-icon" /> Rács vagy <List className="inline-icon" /> Lista)
+    * A fájlok [forrástárhelyének](../storage) kiválasztása
+    * Fájlok rendezése
+    * Mappa, fájl vagy sablon hozzáadása, illetve fájlok importálása a <Plus className="inline-icon" /> pluszjelre kattintva
+    * Átváltás másik könyvtárra az útvonal megadásával a <Folder className="inline-icon" /> Hely mezőben
+    * Fájlok keresése
 
-    Finally, to the right, you have Quickstart. It shows your favorite templates, or the built-in Light and Dark templates when you have not chosen favorites. Use its wrench button to browse and manage templates.
+    Végül a jobb oldalon találja a Gyors kezdés részt. Itt a kedvenc sablonjai jelennek meg. Ha még nem választott kedvenceket, a beépített Világos és Sötét sablonokat látja. A csavarkulcs gombbal böngészheti és kezelheti a sablonokat.
 
   </TabItem>
   <TabItem label="Mobil">
 
-    When opening Butterfly on a mobile device, you will be presented with a screen like this:
-    ![Welcome screen first part](welcome_screen_mobile_1.png)
-    At the top of the screen you will see the release name and a link to the release notes and documentation.
+    Amikor mobileszközön nyitja meg a Butterflyt, ehhez hasonló képernyőt lát:
+    ![Az üdvözlőképernyő első része](welcome_screen_mobile_1.png)
+    A képernyő tetején a kiadás neve, valamint a kiadási megjegyzésekre és a dokumentációra mutató hivatkozás látható.
 
-    Below those, you can find Quickstart with your favorite templates, or the built-in Light and Dark templates when you have not chosen favorites. Below the templates, you will see your recent files.
+    Ezek alatt a Gyors kezdés részben kedvenc sablonjait, vagy ha még nem választott kedvenceket, a beépített Világos és Sötét sablonokat találja. A sablonok alatt a legutóbbi fájljai láthatók.
 
-    Clicking on the files tab at the bottom will bring you to the file list:
+    Az alul lévő Fájlok fülre koppintva megjelenik a fájllista:
     \
-    ![Welcome screen second part](welcome_screen_mobile_2.png)
-    Here, you can do the following operations:
-    * Select the display type (<GridFour className="inline-icon" /> Grid or <List className="inline-icon" /> List)
-    * Reload the file list
-    * Select the [source storage](../storage) of the files
-    * Sort the display order of the files
-    * Add a folder, file, template, or import files by clicking the <Plus className="inline-icon" /> plus sign
-    * Switch to a different directory by typing in the <Folder className="inline-icon" /> Location field
-    * Search for files
+    ![Az üdvözlőképernyő második része](welcome_screen_mobile_2.png)
+    Itt az alábbi műveleteket végezheti el:
+    * A megjelenítés módjának kiválasztása (<GridFour className="inline-icon" /> Rács vagy <List className="inline-icon" /> Lista)
+    * Fájllista újratöltése
+    * A fájlok [forrástárhelyének](../storage) kiválasztása
+    * Fájlok rendezése
+    * Mappa, fájl vagy sablon hozzáadása, illetve fájlok importálása a <Plus className="inline-icon" /> pluszjelre kattintva
+    * Átváltás másik könyvtárra az útvonal megadásával a <Folder className="inline-icon" /> Hely mezőben
+    * Fájlok keresése
 
   </TabItem>
 </Tabs>
 
-Once you open a document by selecting a template or an existing file, you will get to the **Document View**.
+Amikor sablont vagy meglévő fájlt kiválasztva megnyit egy dokumentumot, a **dokumentumnézetbe** kerül.
 
-## The Document View
+## Dokumentumnézet
 
-![Document View](@assets/img/main.png)
+![Dokumentumnézet](@assets/img/main.png)
 
-You can return from the document view to the document list with the back action of your device. As with the home view, the document display changes based on your device.
+A dokumentumnézetből az eszköz Vissza műveletével térhet vissza a dokumentumlistához. A kezdőképernyőhöz hasonlóan a dokumentum megjelenítése is az eszköztől függ.
 
-<Tabs syncKey="platform">
+<Tabs syncKey="Platform">
   <TabItem label="Asztali">
 
-    In the top-left of the screen, you have the file bar:\
-    ![file_bar](document_view_file_bar.png)
+    A képernyő bal felső sarkában találja a fájlsávot:\
+    ![Fájlsáv](document_view_file_bar.png)
 
-    This holds, from left to right:
+    Balról jobbra az alábbiak találhatók rajta:
 
-    * The <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly button, which opens the menu.
-    * The Name field, which displays the name of the note. You can rename the note by typing a new name into the field and saving the note.
-    * The <FloppyDisk className="inline-icon" /> Save button. You can enable auto-saving and optionally disable this button by going to Settings → Behaviors → Autosave.
-    * The <MagnifyingGlass className="inline-icon" /> Search button, which allows you to search for elements within the note.
+    * A <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly gomb, amely megnyitja a menüt.
+    * A Név mező, amely a jegyzet nevét mutatja. A jegyzet átnevezéséhez írjon új nevet a mezőbe, majd mentse a jegyzetet.
+    * A <FloppyDisk className="inline-icon" /> Mentés gomb. A Beállítások → Viselkedés → Automatikus mentés menüben bekapcsolhatja az automatikus mentést, és igény szerint letilthatja ezt a gombot.
+    * A <MagnifyingGlass className="inline-icon" /> Keresés gomb, amellyel elemeket kereshet a jegyzetben.
 
   </TabItem>
   <TabItem label="Mobil">
 
-    At the top of the screen, you have the file bar:\
-    ![file_bar](document_view_file_bar.png)
+    A képernyő tetején találja a fájlsávot:\
+    ![Fájlsáv](document_view_file_bar.png)
 
-    This holds, from left to right:
+    Balról jobbra az alábbiak találhatók rajta:
 
-    * The <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly button, which opens the menu.
-    * The Name field, which displays the name of the note. You can rename the note by typing a new name into the field and saving the note.
-    * The <FloppyDisk className="inline-icon" /> Save button. You can enable auto-saving and optionally disable this button by going to Settings → Behaviors → Autosave.
-    * The <MagnifyingGlass className="inline-icon" /> Search button, which allows you to search for elements within the note.
+    * A <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly gomb, amely megnyitja a menüt.
+    * A Név mező, amely a jegyzet nevét mutatja. A jegyzet átnevezéséhez írjon új nevet a mezőbe, majd mentse a jegyzetet.
+    * A <FloppyDisk className="inline-icon" /> Mentés gomb. A Beállítások → Viselkedés → Automatikus mentés menüben bekapcsolhatja az automatikus mentést, és igény szerint letilthatja ezt a gombot.
+    * A <MagnifyingGlass className="inline-icon" /> Keresés gomb, amellyel elemeket kereshet a jegyzetben.
 
   </TabItem>
 </Tabs>
 
-### The Toolbar
+### Eszköztár
 
-<Tabs syncKey="platform">
+<Tabs syncKey="Platform">
   <TabItem label="Asztali">
 
-    In the top-right of the screen, you have the toolbar:\
-    ![toolbar](document_view_toolbar.png)
+    A képernyő jobb felső sarkában találja az eszköztárat:\
+    ![Eszköztár](document_view_toolbar.png)
 
-    By default, this bar has:
+    Alapértelmezés szerint a következőket tartalmazza:
 
-    * The [<ScribbleLoop className="inline-icon" /> Lasso Select tool](../tools/select)
-    * The [<Pen className="inline-icon" /> Pen tool](../tools/pen)
-    * The [<Path className="inline-icon" /> Path Erase tool](../tools/eraser)
-    * The [<ArrowCounterClockwise className="inline-icon" /> Undo](../tools/undo) and [<ArrowClockwise className="inline-icon" /> Redo](../tools/redo) buttons
-    * The [<Hand className="inline-icon" /> Hand tool](../tools/hand).
+    * A [<ScribbleLoop className="inline-icon" /> Lasszós kijelölés eszköz](../tools/select)
+    * A [<Pen className="inline-icon" /> Toll eszköz](../tools/pen)
+    * A [<Path className="inline-icon" /> Vonalradír eszköz](../tools/eraser)
+    * A [<ArrowCounterClockwise className="inline-icon" /> Visszavonás](../tools/undo) és az [<ArrowClockwise className="inline-icon" /> Újra](../tools/redo) gomb
+    * A [<Hand className="inline-icon" /> Kéz eszköz](../tools/hand).
 
-    Then you have the <Plus className="inline-icon" /> button to add elements to the tool bar, the <Wrench className="inline-icon" /> button to configure the document, and finally the <Lock className="inline-icon" /> tool to lock the zoom and/or the position of the screen. If some of the elements on the toolbar are not visible to you, click and drag (or swipe) left or right to reveal further tools.
+    Ezután a <Plus className="inline-icon" /> gombbal elemeket adhat az eszköztárhoz, a <Wrench className="inline-icon" /> gombbal beállíthatja a dokumentumot, végül a <Lock className="inline-icon" /> eszközzel rögzítheti a nagyítást, a képernyő helyzetét vagy mindkettőt. Ha nem látja az eszköztár minden elemét, húzza balra vagy jobbra az egérrel vagy az ujjával a további eszközök megjelenítéséhez.
 
   </TabItem>
   <TabItem label="Mobil">
 
-    At the bottom of the screen, you have the toolbar:\
-    ![toolbar](document_view_toolbar.png)
+    A képernyő alján találja az eszköztárat:\
+    ![Eszköztár](document_view_toolbar.png)
 
-    By default, this bar has:
+    Alapértelmezés szerint a következőket tartalmazza:
 
-    * The [<ScribbleLoop className="inline-icon" /> Lasso Select tool](../tools/select)
-    * The [<Pen className="inline-icon" /> Pen tool](../tools/pen)
-    * The [<Path className="inline-icon" /> Path Erase tool](../tools/eraser)
-    * The [<ArrowCounterClockwise className="inline-icon" /> Undo](../tools/undo) and [<ArrowClockwise className="inline-icon" /> Redo](../tools/redo) buttons
-    * The [<Hand className="inline-icon" /> Hand tool](../tools/hand).
+    * A [<ScribbleLoop className="inline-icon" /> Lasszós kijelölés eszköz](../tools/select)
+    * A [<Pen className="inline-icon" /> Toll eszköz](../tools/pen)
+    * A [<Path className="inline-icon" /> Vonalradír eszköz](../tools/eraser)
+    * A [<ArrowCounterClockwise className="inline-icon" /> Visszavonás](../tools/undo) és az [<ArrowClockwise className="inline-icon" /> Újra](../tools/redo) gomb
+    * A [<Hand className="inline-icon" /> Kéz eszköz](../tools/hand).
 
-    Then you have the <Plus className="inline-icon" /> button to add elements to the tool bar, the <Wrench className="inline-icon" /> button to configure the document, and finally the <Lock className="inline-icon" /> tool to lock the zoom and/or the position of the screen. If some of the elements on the toolbar are not visible to you, swipe left or right to reveal further tools.
+    Ezután a <Plus className="inline-icon" /> gombbal elemeket adhat az eszköztárhoz, a <Wrench className="inline-icon" /> gombbal beállíthatja a dokumentumot, végül a <Lock className="inline-icon" /> eszközzel rögzítheti a nagyítást, a képernyő helyzetét vagy mindkettőt. Ha nem látja az eszköztár minden elemét, pöccintsen balra vagy jobbra a további eszközök megjelenítéséhez.
 
   </TabItem>
 </Tabs>
 
-#### Customizing the Toolbar \{#customizing-the-toolbar}
+#### Az eszköztár testreszabása \{#customizing-the-toolbar\}
 
-<Tabs syncKey="platform">
+<Tabs syncKey="Platform">
   <TabItem label="Asztali">
 
-    To add more tools to the toolbar, click the <Plus className="inline-icon" /> Add button. In the Add menu, you can use the search bar or filters to find the tool you are looking for. For more information, see [Add](../add).
+    További eszközök hozzáadásához kattintson a <Plus className="inline-icon" /> Hozzáadás gombra. A Hozzáadás menüben a keresősávval vagy szűrőkkel találhatja meg a kívánt eszközt. További részletekért lásd a [Hozzáadás](../add) részt.
 
-    To reorder the tools on your toolbar, first select a tool and then click-and-drag it to a new position. Some input methods have shortcuts to quickly switch to tools based on their position on the toolbar, which can be [configured](../shortcuts#tool-activators).
+    Az eszközök átrendezéséhez először válasszon ki egy eszközt, majd az egérgombot lenyomva húzza az új helyére. Egyes beviteli módokhoz [beállíthat](../shortcuts#tool-activators) gyorsparancsokat, amelyek az eszköztáron elfoglalt helyük alapján váltanak az eszközökre.
 
-    Many tools have a configuration menu, which allows you to change settings about how the tool behaves. To open this menu, first select a tool in the toolbar and then click it again.
+    Sok eszközhöz tartozik beállítási menü, amelyben módosíthatja az eszköz működését. A menü megnyitásához válasszon ki egy eszközt az eszköztáron, majd kattintson rá újra.
 
   </TabItem>
   <TabItem label="Mobil">
 
-    To add more tools to the toolbar, tap the <Plus className="inline-icon" /> Add button. In the Add menu, you can use the search bar or filters to find the tool you are looking for. For more information, see [Add](../add).
+    További eszközök hozzáadásához koppintson a <Plus className="inline-icon" /> Hozzáadás gombra. A Hozzáadás menüben a keresősávval vagy szűrőkkel találhatja meg a kívánt eszközt. További részletekért lásd a [Hozzáadás](../add) részt.
 
-    To reorder the tools on your toolbar, first select a tool and then long-tap and drag it to a new position. Some input methods have shortcuts to quickly switch to tools based on their position on the toolbar, which can be [configured](../shortcuts#tool-activators).
+    Az eszközök átrendezéséhez először válasszon ki egy eszközt, majd tartsa rajta az ujját, és húzza az új helyére. Egyes beviteli módokhoz [beállíthat](../shortcuts#tool-activators) gyorsparancsokat, amelyek az eszköztáron elfoglalt helyük alapján váltanak az eszközökre.
 
-    Many tools have a configuration menu, which allows you to change settings about how the tool behaves. To open this menu, first select a tool in the toolbar and then tap it again.
+    Sok eszközhöz tartozik beállítási menü, amelyben módosíthatja az eszköz működését. A menü megnyitásához válasszon ki egy eszközt az eszköztáron, majd koppintson rá újra.
 
   </TabItem>
 </Tabs>
 
-## What to do next
+## Következő lépések
 
-* [Add tools and imports](../add/) to customize the toolbar.
-* [Import a document or image](../importing/) into your note.
-* [Organize pages](../pages/) or create [areas](../areas/) within a page.
-* [Export your work](../exporting/) as a Butterfly file, image, SVG, PDF, or Xournal++ file.
+* Az eszköztár testreszabásához [adjon hozzá eszközöket és importálási lehetőségeket](../add/).
+* [Importáljon dokumentumot vagy képet](../importing/) a jegyzetébe.
+* [Rendszerezze az oldalakat](../pages/), vagy hozzon létre [területeket](../areas/) egy oldalon belül.
+* [Exportálja munkáját](../exporting/) Butterfly-fájlként, képként, SVG-ként, PDF-ként vagy Xournal++-fájlként.

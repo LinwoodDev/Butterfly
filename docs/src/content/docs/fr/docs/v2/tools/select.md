@@ -2,36 +2,35 @@
 title: Outil sélection
 ---
 
-Use the Select tool to choose one or more canvas elements, then move, resize, or open their [Context menu](../../context_menu). Choose **Rectangle** mode to drag a rectangular selection region or **Lasso** mode to draw around irregular content.
+Sélectionnez un ou plusieurs éléments du canevas avec l’outil Sélection, puis déplacez-les, redimensionnez-les ou ouvrez leur [menu contextuel](../../context_menu). Choisissez **Rectangle** pour délimiter une sélection rectangulaire ou **Lasso** pour entourer des éléments irréguliers.
 
-After selecting an element, open its properties to edit values such as position and rotation. The context menu offers clipboard, arranging, layer, collection, and export actions. If you long press an empty part of the canvas, you can paste clipboard content at that position.
+Ouvrez les propriétés de l’élément sélectionné pour modifier sa position, sa rotation et d’autres valeurs. Le menu contextuel propose des actions pour le presse-papiers, la disposition, les calques, les collections et l’exportation. Appuyez longuement sur une partie vide du canevas pour y coller le contenu du presse-papiers.
 
 ## Configuration
 
-| Propriété                       |   Par défaut   | Libellé                                                                                                     |
-| ------------------------------- | :------------: | ----------------------------------------------------------------------------------------------------------- |
-| Mode                            |    Rectangle   | Mode de sélection. Les éléments valides sont le rectangle et le lasso.      |
-| Hit mode                        | Touch anywhere | [Hit shapes mode](#hit-mode)                                                                                |
-| Redimensionnement proportionnel |        —       | Expand this section to choose which parts of selected elements should scale proportionally. |
+| Propriété                       |      Par défaut      | Description                                                                                                                       |
+| ------------------------------- | :------------------: | --------------------------------------------------------------------------------------------------------------------------------- |
+| Mode                            |       Rectangle      | Mode de sélection. Les éléments valides sont le rectangle et le lasso.                            |
+| Mode de détection               | Toucher n’importe où | [Détection des formes](#hit-mode)                                                                                                 |
+| Redimensionnement proportionnel |           —          | Développez cette section pour choisir les parties des éléments sélectionnés à redimensionner proportionnellement. |
 
-The **Proportional resizing** section contains two independent options:
+La section **Redimensionnement proportionnel** propose deux options indépendantes :
 
-| Option                           | Par défaut | Libellé                                                                                                                      |
-| -------------------------------- | :--------: | ---------------------------------------------------------------------------------------------------------------------------- |
-| Conserver le ratio d'aspect      |  Désactivé | Preserve the selected elements' proportions when resizing. Hold Shift to constrain when off. |
-| Echelle de la largeur des traits |  Désactivé | Scale the width of element strokes proportionally when resizing.                                             |
+| Option                                     | Par défaut | Description                                                                                                                                                                             |
+| ------------------------------------------ | :--------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Conserver le ratio d'aspect                |  Désactivé | Conserve les proportions des éléments sélectionnés lors du redimensionnement. Si l’option est désactivée, maintenez Maj pour conserver les proportions. |
+| Adapter l’épaisseur des traits à l’échelle |  Désactivé | Adapte proportionnellement l’épaisseur des traits des éléments lors du redimensionnement.                                                                               |
 
-The lock control in the selection outline constrains movement only. It does not affect aspect-ratio preservation.
+Le cadenas sur le contour de la sélection limite uniquement les déplacements. Il n’a aucun effet sur la conservation des proportions.
 
-### Hit mode {#hit-mode}
+### Mode de détection {#hit-mode}
 
-Defines which part of an element needs to be touched for it to be selected.
+Définit quelle partie d’un élément il faut toucher pour le sélectionner.
 
-Note that Touch edges and Touch anywhere are only relevant for [shapes](../shape)
-and [polygons](../polygon).
+Les options Toucher les bords et Toucher n’importe où concernent uniquement les [formes](../shape) et les [polygones](../polygon).
 
-|                                           Mode | Libellé                                                                                     |
-| ---------------------------------------------: | :------------------------------------------------------------------------------------------ |
-|                                 Full Selection | The selected area needs to fully enclose the element.                       |
-|    Sélectionner lorsque vous touchez les bords | The shape will be selected when the selected area intersects any edge.      |
-| Sélectionner lorsque vous touchez n'importe où | The shape will be selected when any part of it is inside the selected area. |
+|                                           Mode | Description                                                                              |
+| ---------------------------------------------: | :--------------------------------------------------------------------------------------- |
+|                             Sélection complète | La sélection doit englober tout l’élément.                               |
+|    Sélectionner lorsque vous touchez les bords | La forme est sélectionnée si la sélection coupe l’un de ses bords.       |
+| Sélectionner lorsque vous touchez n'importe où | La forme est sélectionnée dès qu’une partie se trouve dans la sélection. |

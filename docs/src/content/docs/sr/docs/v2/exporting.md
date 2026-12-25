@@ -1,33 +1,33 @@
 ---
-title: Exporting
+title: Izvoz
 ---
 
-Use **Export** in the Butterfly menu while a document is open. Pick a Butterfly note format when you want to preserve the note for later editing, or choose an output format to share its appearance with another app.
+Dok je dokument otvoren, u meniju Butterfly izaberite **Izvezi**. Izaberite format Butterfly beleške ako želite da je kasnije uređujete ili izlazni format ako želite da podelite njen izgled sa drugom aplikacijom.
 
-| Format                                     | Use it for                                                                                   |
-| ------------------------------------------ | -------------------------------------------------------------------------------------------- |
-| Packaged file (`.bfly`) | A compact, editable Butterfly note.                                          |
-| Raw file (`.tbfly`)     | An editable, text based Butterfly note that works well with version control. |
-| Slika                                      | A raster picture of the selected view or page.                               |
-| SVG                                        | A vector export of the selected view or page.                                |
-| PDF                                        | One or more pages or areas for printing or sharing.                          |
-| Xournal++                                  | Moving a copy of the note to Xournal++.                                      |
+| Format datoteke                                   | Namena                                                                                                    |
+| ------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Upakovana datoteka (`.bfly`)   | Kompaktna Butterfly beleška koju možete uređivati.                                        |
+| Tekstualna datoteka (`.tbfly`) | Tekstualna Butterfly beleška koju možete uređivati i koja je pogodna za kontrolu verzija. |
+| Slika                                             | Rasterska slika izabranog prikaza ili stranice.                                           |
+| SVG                                               | Vektorski izvoz izabranog prikaza ili stranice.                                           |
+| PDF                                               | Jedna ili više stranica ili oblasti za štampanje ili deljenje.                            |
+| Xournal++                                         | Prenos kopije beleške u Xournal++.                                                        |
 
-See [Storage](../storage/#supported-file-types) for more about Butterfly note files. Image, SVG, PDF, and Xournal++ exports should be treated as output copies rather than substitutes for your editable Butterfly note.
+Više o datotekama Butterfly beležaka potražite u odeljku [Skladište](../storage/#supported-file-types). Izvezene slike, SVG, PDF i Xournal++ datoteke su izlazne kopije i ne mogu da zamene Butterfly belešku koju možete uređivati.
 
-## Export an image or SVG {#export-an-image-or-svg}
+## Izvoz slike ili SVG datoteke {#export-an-image-or-svg}
 
-1. Open the Butterfly menu and choose **Export → Image** or **Export → SVG**.
-2. In the preview dialog, select **View** to use the current viewport or **Page** to fit the page content.
-3. Adjust the position, size, scale, rotation, or padding if needed. Image exports also have image specific options.
-4. Choose **Export** to save the file. **Share** is offered on supported platforms.
+1. Otvorite meni Butterfly i izaberite **Izvezi → Slika** ili **Izvezi → SVG**.
+2. U dijalogu pregleda izaberite **Prikaz** za trenutno vidljivi deo ili **Stranica** da bi se obuhvatio sadržaj stranice.
+3. Po potrebi prilagodite položaj, veličinu, razmeru, rotaciju ili unutrašnje margine. Izvoz slike ima i posebne opcije za slike.
+4. Izaberite **Izvezi** da biste sačuvali datoteku. Opcija **Podeli** dostupna je na podržanim platformama.
 
-The pin button in this dialog adds an Export action to the document toolbar using the current settings. Selecting that action opens the export dialog again, so you can review it before saving.
+Dugme za kačenje u ovom dijalogu dodaje radnju izvoza sa trenutnim podešavanjima na traku sa alatima dokumenta. Izborom te radnje ponovo otvarate dijalog za izvoz da biste ga pregledali pre čuvanja.
 
-You can also use an [area](../areas/) to define a particular region of the canvas for export.
+Možete koristiti i [oblast](../areas/) da odredite koji deo platna želite da izvezete.
 
-## Export a PDF {#export-a-pdf}
+## Izvezi kao PDF {#export-a-pdf}
 
-Choose **Export → PDF**. The PDF dialog contains a list of areas to export. Add areas from the document, adjust their order and settings, and export the result. You can save the area list as a preset and reuse an existing preset later.
+Izaberite **Izvezi → PDF**. Dijalog za PDF sadrži spisak oblasti za izvoz. Dodajte oblasti iz dokumenta, prilagodite njihov redosled i podešavanja i izvezite rezultat. Spisak oblasti možete sačuvati kao unapred definisanu postavku i kasnije ponovo koristiti postojeću postavku.
 
-PDF export is useful when you need fixed pages from Butterfly's infinite canvas. Set up [areas](../areas/) around the content you want on each output page before exporting.
+Izvoz u PDF koristan je kada su vam potrebne stranice stalne veličine sa beskonačnog platna aplikacije Butterfly. Pre izvoza postavite [oblasti](../areas/) oko sadržaja koji želite na svakoj izlaznoj stranici.

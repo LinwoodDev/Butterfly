@@ -1,29 +1,29 @@
 ---
-title: Utilities
+title: Yardımcı araçlar
 ---
 
-Open the document settings with the wrench button beside the toolbar. The Utilities panel contains **File**, **Toolbars**, and **Camera** tabs.
+Araç çubuğunun yanındaki anahtar düğmesiyle belge ayarlarını açın. Yardımcı programlar panelinde **Dosya**, **Araç çubukları** ve **Kamera** sekmeleri bulunur.
 
 :::note
 
-Canvas controls are documented separately:
+Tuval denetimleri ayrı bölümlerde açıklanmıştır.
 
-- [Background](/docs/v2/background)
-- [Grid](/docs/v2/tools/grid)
-- [Ruler](/docs/v2/tools/ruler)
+- [Arka plan](/docs/v2/background)
+- [Izgara](/docs/v2/tools/grid)
+- [Cetvel](/docs/v2/tools/ruler)
 
 :::
 
 ## Dosya
 
-Use **Description** to add a short summary of the document. The **Capture thumbnail** row takes a preview from the current viewport for the file browser. Its crop button opens a dialog for choosing the thumbnail region more precisely.
+Belgeye kısa bir özet eklemek için **Açıklama** alanını kullanın. **Küçük resim yakala** satırı, dosya tarayıcısı için görünüm alanının önizlemesini kaydeder. Kırpma düğmesi, küçük resim bölgesini daha hassas seçebileceğiniz bir pencere açar.
 
-The encryption row shows whether the document is encrypted. Select **Encrypt** to set a password, or **Unencrypt** to remove encryption after confirming the action. Keep the password available when you need to open the encrypted file again.
+Şifreleme satırı belgenin şifreli olup olmadığını gösterir. Parola belirlemek için **Şifrele** seçeneğini kullanın. Şifrelemeyi kaldırmak için **Şifrelemeyi kaldır** seçeneğini belirleyip işlemi onaylayın. Şifreli dosyayı tekrar açabilmek için parolayı saklayın.
 
-## Toolbars {#toolbars}
+## Araç çubukları {#toolbars}
 
-This tab lists toolbar layouts stored in your packs. Search or filter by pack, then select a layout to replace the document's current tools. If the current toolbar differs from every saved layout, it appears as **Custom**. Select **Custom** to save that arrangement into a pack for reuse. You can also [add and reorder individual tools](../intro/#customizing-the-toolbar) without saving a layout.
+Bu sekmede paketlerinizde kayıtlı araç çubuğu düzenleri listelenir. Pakete göre arama yapın veya filtre uygulayın. Ardından belgenin mevcut araçlarını değiştirmek için bir düzen seçin. Geçerli araç çubuğu kayıtlı düzenlerden farklıysa **Özel** olarak görünür. Bu düzeni yeniden kullanmak üzere bir pakete kaydetmek için **Özel** seçeneğini belirleyin. Düzen kaydetmeden de [tek tek araç ekleyip sıralayabilirsiniz](../intro/#customizing-the-toolbar).
 
-## Camera {#camera}
+## Kamera {#camera}
 
-Use **Position** to jump to canvas coordinates, **Zoom** to set the view scale, and **Rotation** to turn the view by a precise angle. These change the camera view, not the position or rotation of the elements on the canvas. Save a view you want to revisit as a [waypoint](../waypoints/).
+Tuval koordinatlarına gitmek için **Konum**, görünüm ölçeğini ayarlamak için **Yakınlaştırma**, görünümü belirli bir açıyla döndürmek için **Döndürme** seçeneğini kullanın. Bu ayarlar yalnızca kamera görünümünü değiştirir. Tuvaldeki öğelerin konumu ve açısı aynı kalır. Tekrar kullanmak istediğiniz görünümü [yer işareti](../waypoints/) olarak kaydedin.

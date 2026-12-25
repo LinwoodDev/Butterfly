@@ -1,15 +1,15 @@
 ---
-title: Arguments
+title: Argumente
 ---
 
-You can start the app with arguments.
+Jy kan die toepassing met opdragreëlargumente begin.
 
 `butterfly.exe <Path>`
 
-Path is the path to the file you want to open.
+`Path` is die pad na die lêer wat jy wil oopmaak.
 
-## Options
+## Opsies
 
-|         Option | Beskrywing                                                                       |
-| -------------: | :------------------------------------------------------------------------------- |
-| `--path`, `-p` | Choose the data directory where all data of Butterfly is stored. |
+|          Opsie | Beskrywing                                                       |
+| -------------: | :--------------------------------------------------------------- |
+| `--path`, `-p` | Kies die gids waarin Butterfly al sy data stoor. |

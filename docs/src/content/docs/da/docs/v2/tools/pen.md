@@ -1,69 +1,66 @@
 ---
-title: Pen tool
+title: Pen
 ---
 
-With this tool you can draw strokes on the infinite canvas!
+Med dette værktøj kan du tegne streger på det uendelige lærred!
 
-Strokes are the lines that you draw using the pen.
+Streger er de linjer, du tegner med pennen.
 
-Choose a solid color, gradient, image, or SVG for the stroke and fill in the tool properties. See [Paints](../../paints/) for the settings of each type.
+Vælg en ensfarvet flade, farveovergang, et billede eller SVG til streg og fyld i værktøjets egenskaber. Se [Maling](../../paints/) for indstillingerne for hver type.
 
-This tool has many properties, as you can make a highlighter using the pen tool!
+Pennen har så mange indstillinger, at du endda kan gøre den til en overstregningstusch!
 
-## How to ~~Pen~~ Highlighter
+## Sådan bruger du ~~pennen~~ overstregningstuschen
 
-The pen tool can be used as a highlighter if you want!
+Du kan også bruge pennen som overstregningstusch!
 
-### Follow these steps or the video below
+### Følg disse trin, eller se videoen nedenfor
 
-First, add a new pen tool into the toolbar
+Føj først en ny pen til værktøjslinjen.
 
-1. Press the + button in the toolbar!
-2. Add a pen
-3. Hold the new pen icon to move it
-   - Note: when moving any tool, make sure to modify the settings in the behaviors tab to make sure
-     the correct tool is activated for each input
+1. Tryk på knappen + på værktøjslinjen.
+2. Tilføj en pen.
+3. Hold ikonet for den nye pen nede for at flytte den.
+   - Bemærk: Når du flytter værktøjer, skal du justere indstillingerne under Adfærd, så hvert input aktiverer det rigtige værktøj.
 
-Then, modify the new pen
+Tilpas derefter den nye pen.
 
-1. Open the properties panel of the new pen by pressing it again
-2. Rename the pen by double tapping the tool's name.
-3. After renaming the pen to highlighter, change the icon to match the highlighter look by pressing
-   the icon
+1. Tryk på pennen igen for at åbne egenskaberne.
+2. Dobbelttryk på værktøjets navn for at omdøbe pennen.
+3. Omdøb pennen til overstregningstusch, og tryk på ikonet for at vælge et passende ikon.
 
-Finally, after modifying the tool's appearance. It's time to modify the properties!
+Nu har du tilpasset værktøjets udseende. Nu skal du ændre egenskaberne!
 
-1. Change the stroke width to a big number, for example, 50.
-   Highlighters have big strokes after all
-2. Set thinning to 0.  
-   Highlighters don't have variable stroke width.
-3. Also set the smoothing to 0.  
-   Smoothing is something that highlighters never make.
-4. Set the streamline to MAX (1)  
-   to make the highlighter's strokes look more like lines :]
-5. Change the [paint alpha](../../paints/#solid-color) to 50 or similar.
-   this makes sure the strokes under the highlighting are visible.
+1. Vælg en stor stregbredde, f.eks. 50.
+   En overstregningstusch tegner jo brede streger.
+2. Sæt udtynding til 0.
+   En overstregningstusch har fast stregbredde.
+3. Sæt også udglatning til 0.
+   Overstregningstuscher udglatter ikke stregerne.
+4. Sæt stabilisering til maksimum (1), så overstregningstuschen tegner mere lige streger :]
+5. Sæt [malingens alfaværdi](../../paints/#solid-color) til cirka 50.
+   Så kan du stadig se stregerne under fremhævningen.
 
-### This video demonstrates how to apply the guide above
+### Videoen viser trinnene ovenfor
 
 <video controls width="600">
   <source src="/vid/How2Highlighter.mp4" type="video/mp4" />
-  
-  Your browser does not support the video tag.
+
+  Din browser understøtter ikke videoelementet.
 </video>
 
-**Congratulations, you now have a highlighter!**
+**Tillykke, nu har du en overstregningstusch!**
 
 ## Konfiguration
 
-|          Egenskab |                                Standard                                | Varebeskrivelse                                                                                                                         |
-| ----------------: | :--------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
-|     Zoom afhængig |                                  falsk                                 | Dette vil ændre slagbredden baseret på zoomniveauet.                                                                    |
-|    Kombiner stier |                                  falsk                                 | This will merge all strokes it touches into one path                                                                                    |
-| Form- Detektering | false (Delay: 0.5s) | This will try to detect shapes while drawing. If a shape is detected, it will be replaced by the shape. |
-|        Slaglængde |                                    5                                   | Bredden af stregen                                                                                                                      |
-|         Udtynding |                           0.4                          | This effect of pressure on the stroke size                                                                                              |
-|        Udglatning |                           0.5                          | This will smooth the edges of the stroke.                                                                               |
-|        Strømlinet |                           0.3                          | How much the pen will follow the movement of the mouse.                                                                 |
-|      Slagtilfælde |                 Solid Color (Black)                 | [Paint](../../paints/) used along the pen path.                                                                         |
-|            Udfyld |              Solid Color (Transparent)              | [Paint](../../paints/) used inside an enclosed path.                                                                    |
+|           Egenskab |                            Standard                           | Beskrivelse                                                                                                                       |
+| -----------------: | :-----------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------- |
+|   Afhænger af zoom |                             false                             | Ændrer stregbredden efter zoomniveauet.                                                                           |
+|     Kombiner stier |                             false                             | Samler alle berørte streger i én bane.                                                                            |
+|  Form- Detektering | false (forsinkelse: 0,5 s) | Forsøger at genkende former, mens du tegner. Hvis en form genkendes, erstatter den håndtegningen. |
+|        Stregbredde |                               5                               | Bredden af stregen                                                                                                                |
+|          Udtynding |                      0.4                      | Trykkets virkning på stregbredden.                                                                                |
+|         Udglatning |                      0.5                      | Udglatter stregens kanter.                                                                                        |
+| Stregstabilisering |                      0.3                      | Hvor tæt pennen følger musens bevægelse.                                                                          |
+|              Streg |              Ensfarvet (sort)              | [Maling](../../paints/) langs pennens bane.                                                                       |
+|             Udfyld |          Ensfarvet (gennemsigtig)          | [Maling](../../paints/) inde i en lukket bane.                                                                    |

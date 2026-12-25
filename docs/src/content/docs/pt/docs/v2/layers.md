@@ -2,43 +2,34 @@
 title: Camadas
 ---
 
-Layers allow you to separate elements from each other and choose which layers are rendered on top of
-others.
+As camadas permitem separar elementos e escolher quais ficam por cima das outras.
 
-Layers are drawn from bottom to top, so the top layer will be shown above all other layers.
+As camadas são desenhadas de baixo para cima. A camada superior fica acima de todas as outras.
 
-:::note\[Note]
+:::note
 
-Be aware that [Collections](../tools/collection) are not the same as layers. Collections are a
-lightweight way to group elements, but do not affect the order in which they are rendered.
+Tenha em conta a diferença entre [coleções](../tools/collection) e camadas. As coleções agrupam elementos de forma simples sem alterar a ordem de apresentação.
 
 :::
 
-## The Layers dialog
+## Janela Camadas
 
-Open the layer dialog by clicking on the Butterfly button and selecting Layers, or by selecting the
-Layers icon in the Navigation Rail if it is enabled.
+Clique em Butterfly e selecione Camadas ou use o ícone de camadas na barra de navegação, se estiver ativa.
 
-Aqui você pode ver todas as camadas no projeto. To create a new layer, use the Create button. To
-show or hide a layer, use the eye button. To reorder the layers, click and drag the handle on the
-right. You can also delete, rename, or duplicate a layer by right-clicking the layer or selecting
-the three dots.
+Aqui você pode ver todas as camadas no projeto. Use o botão Criar para criar uma camada. Use o botão com o olho para mostrar ou ocultar uma camada. Arraste a pega à direita para reordenar as camadas. Clique com o botão direito na camada ou selecione os três pontos para a eliminar, mudar o nome ou duplicá-la.
 
-## Arrange {#arrange}
+## Organizar {#arrange}
 
-Within a layer you can set the rendering order by arranging the elements using
-the [context menu](../context_menu).
+Defina a ordem dos elementos de uma camada no [menu de contexto](../context_menu).
 
-|        Alternativa | Descrição                                                                         |
-| -----------------: | --------------------------------------------------------------------------------- |
-| Trazer para frente | Renders the selection on top of the first element in front of it. |
-|   Enviar para trás | Renders the selection under the first element behind it.          |
-| Trazer para frente | Renders the selection in front of everything else.                |
-|   Enviar para trás | Renders the selection behind everything else.                     |
+|        Alternativa | Descrição                                                        |
+| -----------------: | ---------------------------------------------------------------- |
+| Trazer para frente | Move a seleção uma posição para a frente.        |
+|   Enviar para trás | Move a seleção uma posição para trás.            |
+| Trazer para frente | Coloca a seleção à frente de todos os elementos. |
+|   Enviar para trás | Coloca a seleção atrás de todos os elementos.    |
 
-By default, elements within the same layer that were placed later are put in front of elements that
-were placed before them.
-This order stays consistent except when changed via the context menu.
+Por predefinição, os elementos mais recentes de uma camada ficam à frente dos anteriores.
+A ordem mantém-se até ser alterada no menu de contexto.
 
-For moved elements to be placed on top, enable `Bring moved elements to front` in the behaviors
-settings.
+Para colocar os elementos movidos por cima, ative `Trazer elementos movidos para a frente` nas definições de comportamento.

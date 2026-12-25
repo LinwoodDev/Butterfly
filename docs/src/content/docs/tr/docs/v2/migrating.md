@@ -2,13 +2,13 @@
 title: Geçiş yapma
 ---
 
-This page lists breaking changes that may affect you when updating to newer versions.
+Bu sayfa, yeni sürümlere geçtiğinizde sizi etkileyebilecek geriye dönük uyumsuz değişiklikleri listeler.
 
-## Version 2.0 (File Version 7) {#7}
+## Sürüm 2.0 (dosya sürümü 7) {#7}
 
-The eraser layer has been removed. Upon updating to version 2.0, the eraser layer will be removed automatically.
+Silgi katmanı kaldırıldı. 2.0 sürümüne güncellediğinizde silgi katmanı otomatik olarak kaldırılır.
 
 ## Eksi Sürümler
 
-All migrations for earlier versions will be done automatically.
-The migration code can be found [here](https://github.com/LinwoodDev/Butterfly/blob/95825da4ebbf9ded392c863da577666dbcdda45c/app/lib/models/converter.dart#L17).
+Önceki sürümlerden geçiş için gereken tüm işlemler otomatik olarak yapılır.
+Geçiş kodunu [burada](https://github.com/LinwoodDev/Butterfly/blob/95825da4ebbf9ded392c863da577666dbcdda45c/app/lib/models/converter.dart#L17) bulabilirsiniz.

@@ -11,53 +11,53 @@ import {Wrench,
 	Trash,
 	ArrowLeft,
 	ArrowRight
-	
+
 } from "@phosphor-icons/react";
 import logo from '/public/img/logo.svg';
 
-To edit the background of a page, click on the <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly button and then select <Image className="inline-icon"/> Background. On a computer, you can also use the shortcut `Ctrl+B`.
+Щоб змінити фон сторінки, натисніть кнопку <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly і виберіть <Image className="inline-icon"/> «Фон». На комп’ютері можна також натиснути `Ctrl+Shift+B`.
 
-Backgrounds can be composed of multiple background layers, which are drawn on top of each other.
+Фон може складатися з кількох шарів, накладених один на одного.
 
-For a pattern limited to a rectangular part of the canvas, use the [Texture tool](../tools/texture/). For patterns inside pen or shape strokes and fills, see [Paints](../paints/).
+Щоб обмежити візерунок прямокутною ділянкою полотна, скористайтеся [інструментом «Текстура»](../tools/texture/). Про візерунки в штрихах ручки, контурах і заливках фігур див. [Контури й заливки](../paints/).
 
-## Configuring Background Layers
+## Налаштування шарів тла
 
-On the Background screen, the first set of tabs shows the layers of the background.
+Перший ряд вкладок на екрані «Фон» показує шари фону.
 
-To add a new layer, use the <Plus className="inline-icon"/> button.
+Щоб додати новий шар, натисніть кнопку <Plus className="inline-icon"/>.
 
-To delete the selected layer, use the <Trash className="inline-icon"/> button.
+Щоб видалити вибраний шар, натисніть кнопку <Trash className="inline-icon"/>.
 
-To reorder the layers, use the <ArrowLeft className="inline-icon"/> and <ArrowRight className="inline-icon"/> buttons. Layers are drawn from left to right, so layers on the right will appear on top of layers on the left.
+Щоб змінити порядок шарів, скористайтеся кнопками <ArrowLeft className="inline-icon"/> і <ArrowRight className="inline-icon"/>. Шари малюються зліва направо, тому шари праворуч відображаються поверх шарів ліворуч.
 
-## Background Layer Types
+## Типи шарів тла
 
-There are two types of background layers: Patterns and Images/SVGs.
+Є два типи шарів фону: візерунки та зображення або SVG.
 
-### Pattern Layers \{#pattern-layers\}
+### Шари візерунків \{#pattern-layers\}
 
-There are many different pattern templates available that you can choose from. After selecting a pattern template, you can configure the following:
+Ви можете вибрати один із багатьох шаблонів візерунків. Вибравши шаблон візерунка, можна налаштувати таке:
 
 #### Фон
 
-- Color - The color of the background of the pattern.
-- Alpha - The alpha/opacity of the background of the pattern.
+- Колір — колір фону візерунка.
+- Альфа — непрозорість фону візерунка.
 
-#### Horizontal / Vertical
+#### Горизонтально / Вертикально
 
-These sections allow you to configure the appearance of grid lines.
+У цих розділах можна налаштувати вигляд ліній сітки.
 
-- Color - The color of the grid lines.
-- Alpha - The alpha/opacity of the grid lines.
-- Width - The distance between grid lines.
-- Count - The number of grid lines in a group. To prevent grouping, use `1`.
-- Space - The distance between each group of grid lines.
-- Stroke Width - The thickness/weight of the grid lines.
+- Колір — колір ліній сітки.
+- Альфа — непрозорість ліній сітки.
+- Ширина — відстань між лініями сітки.
+- Кількість — число ліній сітки в групі. Щоб вимкнути групування, задайте `1`.
+- Проміжок — відстань між групами ліній сітки.
+- Ширина штриха — товщина ліній сітки.
 
-For example, to create sheet music staffs, you can use the following configuration:
+Наприклад, щоб створити нотний стан, можна використати такі налаштування:
 `Width: 40`, `Count: 5`, `Space: 80`
 
-### Image & SVG Layers
+### Шари зображень і SVG
 
-These background layer types allow you to upload an image and use it as background for the page. Images will be tiled on the canvas, and you can configure the scale of the image to make the tiles larger or smaller. To place an image as a movable canvas element instead, see [Importing](../importing/).
+Ці типи шарів дають змогу завантажити зображення й використати його як фон сторінки. Зображення повторюється на полотні, як плитка. Змінивши його масштаб, ви можете збільшити або зменшити розмір плиток. Якщо хочете розмістити зображення як рухомий елемент полотна, див. [Імпорт](../importing/).

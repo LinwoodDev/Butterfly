@@ -2,14 +2,14 @@
 title: "כלים"
 ---
 
-Tools draw, edit, import, or arrange content on the canvas. View tools control how you work with it, while action tools run a command immediately.
+הכלים מאפשרים לצייר, לערוך, לייבא או לסדר תוכן במשטח הציור. כלי תצוגה קובעים את אופן העבודה עם המשטח, וכלי פעולה מבצעים פקודה מיד.
 
-Use the sidebar to learn more about individual tools. For file workflows, see [Importing](../importing/) and [Exporting](../exporting/).
+למידע נוסף על כל כלי עיינו בסרגל הצד. לעבודה עם קבצים ראו [ייבוא](../importing/) ו[ייצוא](../exporting/).
 
-Add a tool with the plus button. Drag toolbar tools to reorder them, and select one to use it. Select a configurable tool again to open its properties. Action tools run immediately when selected.
+הוסיפו כלי באמצעות כפתור הפלוס. גררו כלים בסרגל כדי לשנות את הסדר שלהם ובחרו בכלי כדי להשתמש בו. בחרו שוב בכלי שניתן להגדרה כדי לפתוח את המאפיינים שלו. כלי פעולה מופעלים מיד עם בחירתם.
 
-The name of the tool will be displayed as tooltip on hover on the tool.
+שם הכלי יוצג כרמז בעת ריחוף מעל הכלי.
 
-## Temporary tools {#temporary-tools}
+## כלים זמניים {#temporary-tools}
 
-There can be only one temporary tool at a time. It appears on the left of the toolbar and will disappear when another tool is selected.
+רק כלי זמני אחד יכול להיות פעיל בכל רגע נתון. הוא מופיע בצד שמאל של סרגל הכלים ונעלם כשבוחרים בכלי אחר.

@@ -1,13 +1,12 @@
 ---
-title: Full screen tool
+title: Εργαλείο «Πλήρης οθόνη»
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 Εργαλείο με διακόπτη]
 
-This is a special tool.
-It can't be selected and will run the action immediately when you click on it.
+Πρόκειται για ειδικό εργαλείο.
+Δεν παραμένει επιλεγμένο. Εκτελεί την ενέργεια αμέσως μόλις το πατήσετε.
 
 :::
 
-Clicking this tool toggles full-screen mode. In full-screen mode, the sidebar and app bar are hidden
-to make more room for the canvas. A second click restores the previous state.
+Κάντε κλικ στο εργαλείο για να ενεργοποιήσετε ή να απενεργοποιήσετε την πλήρη οθόνη. Στην πλήρη οθόνη οι γραμμές της εφαρμογής και του πλευρικού μενού κρύβονται για να έχετε περισσότερο χώρο στον καμβά. Κάντε ξανά κλικ για να επαναφέρετε την προηγούμενη προβολή.

@@ -2,26 +2,26 @@
 title: עמודים
 ---
 
-Pages are a way to organize your notes by allowing separate infinite canvases to be contained in a single document.
+עמודים מאפשרים לארגן הערות על גבי כמה משטחי ציור אינסופיים נפרדים במסמך אחד.
 
 :::note
 
-Pages are **not** used to create regions on the infinite canvas. To create canvas regions, use [Areas](../areas).
+עמודים **אינם** משמשים ליצירת אזורים במשטח הציור האינסופי. כדי ליצור אזורים במשטח הציור השתמשו ב[אזורים](../areas).
 
 :::
 
-## Open and create pages
+## פתיחת עמודים ויצירתם
 
-Open **Pages** from the Butterfly menu or the navigator. Select a page in the list to open it. The create bar offers four positions for a new page: before or after the current page, first, or last.
+פתחו את **עמודים** מתפריט Butterfly או מחלונית הניווט. בחרו עמוד ברשימה כדי לפתוח אותו. סרגל היצירה מציע ארבעה מיקומים לעמוד חדש – לפני העמוד הנוכחי או אחריו, בתחילת המסמך או בסופו.
 
-Each page has its own canvas. Switch between pages to keep separate parts of a note together in one Butterfly document. To mark a location _within_ a page, use a [waypoint](../waypoints/) instead.
+לכל עמוד משטח ציור משלו. עברו בין עמודים כדי לשמור חלקים נפרדים של אותה הערה במסמך Butterfly אחד. כדי לסמן מיקום _בתוך_ עמוד השתמשו ב[נקודת ציון](../waypoints/).
 
-## Organize pages
+## ארגון עמודים
 
-Drag a page in the list to change its order. Open a page's menu to duplicate it, select it, or delete it. You can also edit its name directly in the list. The current page cannot be deleted from its own menu.
+גררו עמוד ברשימה כדי לשנות את מיקומו. פתחו את תפריט העמוד כדי לשכפל אותו, לבחור בו או למחוק אותו. אפשר גם לערוך את שמו ישירות ברשימה. אי אפשר למחוק את העמוד הנוכחי מהתפריט שלו.
 
-To create folders of pages, add a `/` in the name of a page, such as `Chapter 1/Notes`. The Pages navigator shows **Chapter 1** as a folder. Open that folder to reach **Notes**, and use the location field or up button to move between folders. Renaming a page with another slash path moves it within the page list.
+כדי ליצור תיקיות של עמודים, הוסיפו `/` לשם העמוד, למשל `Chapter 1/Notes`. בחלונית הניווט של העמודים תופיע תיקייה בשם **Chapter 1**. פתחו אותה כדי להגיע אל **Notes**, והשתמשו בשדה המיקום או בכפתור למעלה כדי לעבור בין תיקיות. שינוי שם העמוד לנתיב אחר עם לוכסן משנה את מיקומו ברשימת העמודים.
 
-For bulk operations, select a page from its menu or long press it to enter selection mode. You can then select more pages and delete the selection. The page number toggle shows internal page numbers and enables the range field for selecting pages by number.
+כדי לבצע פעולה בכמה עמודים, בחרו עמוד מהתפריט שלו או לחצו עליו לחיצה ממושכת כדי לעבור למצב בחירה. אחר כך אפשר לבחור עמודים נוספים ולמחוק את הבחירה. מתג מספור העמודים מציג את מספרי העמודים הפנימיים ומפעיל את שדה הטווח לבחירת עמודים לפי מספר.
 
-If you need fixed regions for [PDF export](../exporting/#export-a-pdf) or want to restrict edits to part of a canvas, use [areas](../areas/) within a page.
+אם דרושים לכם אזורים קבועים ל[ייצוא ל־PDF](../exporting/#export-a-pdf) או שתרצו להגביל את העריכה לחלק ממשטח הציור, השתמשו ב[אזורים](../areas/) בתוך עמוד.

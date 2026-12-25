@@ -4,11 +4,11 @@ title: Pipette
 
 :::note[⚡ Aktionswerkzeug]
 
-This is a special action tool.
-It can't be selected permanently and will run the action immediately when you click on it.
+Dieses Werkzeug führt eine Aktion aus.
+Sie können es nicht dauerhaft auswählen. Ein Klick führt die Aktion sofort aus.
 
 :::
 
-Wenn Sie auf dieses Werkzeug klicken, können Sie die Farbe des angeklickten Bereichs ermitteln. Die Farbe wird in die Zwischenablage kopiert. You can also choose colors directly with the [color picker](../../colors/).
+Wenn Sie auf dieses Werkzeug klicken, können Sie die Farbe des angeklickten Bereichs ermitteln. Die Farbe wird in die Zwischenablage kopiert. Sie können Farben auch direkt über die [Farbauswahl](../../colors/) auswählen.
 
-If used as a [temporary tool](../#temporary-tools), the color will be applied to the primary selected tool.
+Als [temporäres Werkzeug](../#temporary-tools) überträgt die Pipette die Farbe auf das ausgewählte Hauptwerkzeug.

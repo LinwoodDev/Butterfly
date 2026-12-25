@@ -1,59 +1,59 @@
 ---
-title: Paints
+title: Obrysy i wypełnienia
 ---
 
-Paint controls how a stroke or fill appears. The [Pen](../tools/pen/), [Shape](../tools/shape/), and [Polygon](../tools/polygon/) tools offer paint settings for their stroke and, where applicable, their fill. Open the tool's properties and choose Solid color, Gradient, Image, or SVG in the paint control.
+Ustawienia malowania określają wygląd obrysu lub wypełnienia. Narzędzia [Długopis](../tools/pen/), [Kształt](../tools/shape/) i [Wielokąt](../tools/polygon/) umożliwiają zmianę wyglądu obrysu i, w stosownych przypadkach, wypełnienia. We właściwościach narzędzia wybierz w ustawieniach malowania opcję Jednolity kolor, Gradient, Obraz lub SVG.
 
-## Solid color {#solid-color}
+## Jednolity kolor {#solid-color}
 
-Use one color throughout the stroke or fill. Select it with the [color picker](../colors/). A transparent solid color is the initial fill for tools that can enclose an area.
+Zastosuj jeden kolor na całej długości obrysu lub powierzchni wypełnienia. Wybierz go za pomocą [okna wyboru koloru](../colors/). Narzędzia pozwalające zamknąć obszar mają początkowo jednolite przezroczyste wypełnienie.
 
-| Własność | Domyślny                                 | Opis                                                                                                    |
-| -------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| Kolor    | Black for strokes; transparent for fills | Color of the painted region.                                                            |
-| Alfa     | 255 for strokes; 0 for fills             | Opacity from transparent (`0`) to opaque (`255`). |
-| Blur     | 0                                        | Softens the edge of the painted region.                                                 |
+| Własność | Domyślny                                        | Opis                                                                                                                     |
+| -------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Kolor    | Czarny dla obrysów, przezroczysty dla wypełnień | Kolor malowanego obszaru.                                                                                |
+| Alfa     | 255 dla obrysów, 0 dla wypełnień                | Krycie od pełnej przezroczystości (`0`) do pełnego krycia (`255`). |
+| Rozmycie | 0                                               | Zmiękcza krawędź malowanego obszaru.                                                                     |
 
 ## Gradient
 
-Blend between color stops using a linear or radial layout. When you switch an existing paint to a gradient, its first stop uses the current color and alpha. The overall **Alpha** slider changes the alpha of every stop; you can also edit stops individually.
+Tworzy liniowe lub promieniowe przejścia między punktami kolorów. Po zmianie stylu na gradient pierwszy punkt przejmuje bieżący kolor i wartość alfa. Główny suwak **Alfa** zmienia wartość alfa wszystkich punktów. Możesz też edytować je pojedynczo.
 
-| Własność           | Domyślny                                                              | Opis                                                                                                                            |
-| ------------------ | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Przystanki kolorów | Black at `0`; white at `1`                                            | Each stop has an offset, color, and alpha value. The offset determines where the color appears. |
-| Alfa               | 255 for a new opaque stroke; 0 when converted from a transparent fill | Changes the opacity of all stops, from `0` to `255`.                                                            |
-| Blur               | `0`                                                                   | Softens the painted edge.                                                                                       |
+| Własność           | Domyślny                                                                                   | Opis                                                                                                                                 |
+| ------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Przystanki kolorów | Czarny w pozycji `0`, biały w pozycji `1`                                                  | Każdy punkt ma określone położenie, kolor i wartość alfa. Położenie określa, gdzie pojawi się kolor. |
+| Alfa               | 255 dla nowego nieprzezroczystego obrysu, 0 po przekształceniu przezroczystego wypełnienia | Zmienia krycie wszystkich punktów w zakresie od `0` do `255`.                                                        |
+| Rozmycie           | `0`                                                                                        | Zmiękcza pomalowaną krawędź.                                                                                         |
 
-### Linear gradient
+### Gradient liniowy
 
-The start and end positions define the gradient axis. Coordinates are relative to the painted element: `(0, 0)` is its top left and `(1, 1)` its bottom right.
+Punkt początkowy i końcowy wyznaczają oś gradientu. Współrzędne są względne wobec malowanego elementu. `(0, 0)` oznacza jego lewy górny róg, a `(1, 1)` prawy dolny.
 
-| Własność   | Domyślny | Opis                                        |
-| ---------- | -------- | ------------------------------------------- |
-| Rozpocznij | `(0, 0)` | Start of the gradient axis. |
-| Koniec     | `(1, 0)` | End of the gradient axis.   |
+| Własność   | Domyślny | Opis                                    |
+| ---------- | -------- | --------------------------------------- |
+| Rozpocznij | `(0, 0)` | Początek osi gradientu. |
+| Koniec     | `(1, 0)` | Koniec osi gradientu.   |
 
-### Radial gradient
+### Gradient promieniowy
 
-A radial gradient spreads from an inner point toward an outer circle. Positions are relative to the painted element; radii are relative to half the diagonal of its bounds.
+Gradient promieniowy rozchodzi się od punktu wewnętrznego do zewnętrznego okręgu. Położenia są określane względem malowanego elementu, a promienie względem połowy przekątnej jego ramki ograniczającej.
 
-| Własność     | Domyślny             | Opis                                                                          |
-| ------------ | -------------------- | ----------------------------------------------------------------------------- |
-| Środkowy     | `(0.5, 0.5)`         | Center of the outer circle, relative to the element bounds.   |
-| Radius       | `0.5`                | Radius of the outer circle.                                   |
-| Punkt główny | Off; uses the center | Enable to move the inner starting point away from the center. |
-| Focal radius | `0`                  | Radius of the inner circle when the focal point is enabled.   |
+| Własność        | Domyślny                     | Opis                                                                                   |
+| --------------- | ---------------------------- | -------------------------------------------------------------------------------------- |
+| Środkowy        | `(0.5, 0.5)`                 | Środek zewnętrznego okręgu względem granic elementu.                   |
+| Radius          | `0.5`                        | Promień zewnętrznego okręgu.                                           |
+| Punkt główny    | Wyłączone, początek w środku | Włącz tę opcję, aby przesunąć wewnętrzny punkt początkowy poza środek. |
+| Promień ogniska | `0`                          | Promień wewnętrznego okręgu przy włączonym punkcie ogniskowym.         |
 
-## Image and SVG paint
+## Obrazy i SVG jako źródło wzoru
 
-Use an imported raster image or SVG as the paint source. Select **Image** or **SVG**, then use **Import** in the paint controls to choose a file. The source is stored with the document.
+Jako źródła wzoru użyj zaimportowanego obrazu rastrowego lub SVG. Wybierz **Obraz** lub **SVG**, a następnie **Importuj** w ustawieniach malowania, aby wskazać plik. Źródło jest zapisywane razem z dokumentem.
 
-| Własność | Domyślny | Opis                                                                                           |
-| -------- | -------- | ---------------------------------------------------------------------------------------------- |
-| Źródło   | Brak     | Image or SVG to use in the painted region.                                     |
-| Tint     | White    | Color filter. White at full alpha preserves the source colors. |
-| Alfa     | 255      | Opacity of the tinted source, from `0` to `255`.                               |
-| Skala    | `0.25`   | Size of the source pattern in the painted region.                              |
-| Blur     | `0`      | Softens the painted edge.                                                      |
+| Własność | Domyślny | Opis                                                                                                           |
+| -------- | -------- | -------------------------------------------------------------------------------------------------------------- |
+| Źródło   | Brak     | Obraz lub SVG do zastosowania w malowanym obszarze.                                            |
+| Odcień   | Biały    | Filtr koloru. Biel przy maksymalnej wartości alfa zachowuje oryginalne kolory. |
+| Alfa     | 255      | Krycie zabarwionego obrazu źródłowego od `0` do `255`.                                         |
+| Skala    | `0.25`   | Rozmiar wzoru źródłowego w malowanym obszarze.                                                 |
+| Rozmycie | `0`      | Zmiękcza pomalowaną krawędź.                                                                   |
 
-To place an image or SVG as a separate canvas element, see [Importing](../importing/). To cover a rectangular area with a ruled or dotted pattern, use the [Texture tool](../tools/texture/). Page-wide patterns are configured under [Background](../background/).
+Umieszczanie obrazu lub SVG na płótnie jako osobnego elementu opisano w rozdziale [Importowanie](../importing/). Aby pokryć prostokątny obszar liniami lub kropkami, użyj [narzędzia Tekstura](../tools/texture/). Wzory obejmujące całą stronę ustawisz w sekcji [Tło](../background/).

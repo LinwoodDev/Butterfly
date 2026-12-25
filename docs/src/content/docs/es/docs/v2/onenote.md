@@ -1,297 +1,241 @@
 ---
-title: Importing from Microsoft OneNote
+title: Importar desde Microsoft OneNote
 ---
 
 :::note
-This feature is only available in Butterfly 2.6.0-beta.1 and later.
+Esta función está disponible a partir de Butterfly 2.6.0-beta.1.
 :::
 
-Butterfly can convert Microsoft OneNote sections and packaged notebooks into
-Butterfly documents.
+Butterfly puede convertir secciones y blocs de notas empaquetados de Microsoft OneNote en documentos de Butterfly.
 
-## Supported file types
+## Tipos de archivo compatibles
 
-Butterfly supports these OneNote formats:
+Butterfly admite los siguientes formatos de OneNote.
 
-- `.one` — a single OneNote section
-- `.onepkg` — a packaged OneNote notebook containing multiple sections and
-  section groups
+- `.one` — una sola sección de OneNote
+- `.onepkg` — un bloc de notas empaquetado con varias secciones y grupos de secciones
 
-For transferring an entire notebook, `.onepkg` is usually the most convenient
-format. Use `.one` when you only want to transfer one section.
+Para transferir un bloc de notas completo, el formato más práctico suele ser `.onepkg`. Usa `.one` para transferir una sola sección.
 
-Butterfly does not currently import loose `.onetoc2` files or a ZIP file
-downloaded from OneNote for the web directly.
+Por ahora, Butterfly no importa directamente archivos `.onetoc2` sueltos ni archivos ZIP descargados desde OneNote para la Web.
 
 :::note
-Keep the original OneNote files until you have reviewed the imported document.
-Importing is a conversion, and some OneNote features cannot be represented
-exactly in Butterfly.
+Conserva los archivos originales de OneNote hasta revisar el documento importado.
+La importación convierte los datos y algunas funciones de OneNote no se pueden reproducir exactamente en Butterfly.
 :::
 
-## Exporting from the OneNote desktop app
+## Exportar desde la aplicación de escritorio de OneNote
 
-The instructions below apply to the OneNote desktop application on Windows,
-as included with Microsoft 365 and recent desktop versions of Microsoft
-Office.
+Estas instrucciones se aplican a la versión de escritorio de OneNote para Windows que se incluye con Microsoft 365 y las versiones de escritorio recientes de Microsoft Office.
 
-Before exporting, allow OneNote to finish synchronizing the notebook. This is
-especially important for notebooks stored in OneDrive or SharePoint.
+Antes de exportar, espera a que OneNote termine de sincronizar el bloc de notas. Esto es especialmente importante para los blocs de notas guardados en OneDrive o SharePoint.
 
-### Exporting an entire notebook
+### Exportar un bloc de notas completo
 
-1. Open the notebook in the OneNote desktop application.
-2. Select **File** in the upper-left corner.
-3. Select **Export**.
-4. Under **Export Current**, select **Notebook**.
-5. Under **Select Format**, select **OneNote Package (`*.onepkg`)**.
-6. Select **Export**.
-7. Choose a local folder and enter a name for the exported file.
-8. Select **Save**.
+1. Abre el bloc de notas en la aplicación de escritorio de OneNote.
+2. Selecciona **Archivo** en la esquina superior izquierda.
+3. Selecciona **Exportar**.
+4. En **Exportar actual**, selecciona **Bloc de notas**.
+5. En **Seleccionar formato**, elige **Paquete de OneNote (`*.onepkg`)**.
+6. Selecciona **Exportar**.
+7. Elige una carpeta local y escribe un nombre para el archivo exportado.
+8. Selecciona **Guardar**.
 
-You can now import the resulting `.onepkg` file into Butterfly.
+Ya puedes importar en Butterfly el archivo `.onepkg` resultante.
 
-The package contains the notebook's sections and section groups. Butterfly
-uses this structure when naming and organizing the imported pages.
+El paquete incluye las secciones y los grupos de secciones del bloc de notas. Butterfly usa esta estructura para nombrar y organizar las páginas importadas.
 
 :::note
-The available formats can differ between OneNote versions. If **OneNote
-Package (`*.onepkg`)** is not shown, export the sections separately as `.one`
-files using the instructions below.
+Los formatos disponibles pueden variar según la versión de OneNote. Si no aparece **Paquete de OneNote (`*.onepkg`)**, exporta cada sección por separado como archivo `.one` siguiendo las instrucciones de abajo.
 :::
 
-### Exporting a single section
+### Exportar una sola sección
 
-1. Open the notebook in the OneNote desktop application.
+1. Abre el bloc de notas en la aplicación de escritorio de OneNote.
 
-2. Select the section that you want to export.
+2. Selecciona la sección que quieras exportar.
 
-3. Select **File**.
+3. Selecciona **Archivo**.
 
-4. Select **Export**.
+4. Selecciona **Exportar**.
 
-5. Under **Export Current**, select **Section**.
+5. En **Exportar actual**, selecciona **Sección**.
 
-6. Under **Select Format**, select **OneNote Section (`*.one`)**.
+6. En **Seleccionar formato**, elige **Sección de OneNote (`*.one`)**.
 
-   Depending on your OneNote version, this option may be named
-   **OneNote 2010–2016 Section (`*.one`)**.
+   Según la versión de OneNote, esta opción puede llamarse **Sección de OneNote 2010–2016 (`*.one`)**.
 
-7. Select **Export**.
+7. Selecciona **Exportar**.
 
-8. Choose a local folder and enter a name for the section.
+8. Elige una carpeta local y escribe un nombre para la sección.
 
-9. Select **Save**.
+9. Selecciona **Guardar**.
 
-Repeat these steps for every section that you want to move to Butterfly.
+Repite estos pasos con cada sección que quieras transferir a Butterfly.
 
-Exporting sections individually does not preserve the complete notebook
-hierarchy in one file. Each `.one` file is imported separately.
+Exportar las secciones por separado no conserva toda la jerarquía del bloc de notas en un único archivo. Cada archivo `.one` se importa por separado.
 
-### Do not export as PDF for a OneNote import
+### Evita el PDF para la importación desde OneNote
 
-The OneNote export screen also offers formats such as PDF and XPS. These
-formats contain a rendered copy of the pages rather than their original
-OneNote structure.
+OneNote también ofrece formatos de exportación como PDF y XPS. Estos formatos guardan la representación visual de las páginas sin la estructura original de OneNote.
 
-Choose `.one` or `.onepkg` when you want Butterfly to convert editable content
-such as text, handwriting, images, tables, and attachments.
+Elige `.one` o `.onepkg` para que Butterfly convierta contenido editable como texto, escritura a mano, imágenes, tablas y archivos adjuntos.
 
-Use PDF import only when a visual, non-editable representation of the OneNote
-pages is sufficient.
+Importa un PDF solo si te basta con una representación visual no editable de las páginas de OneNote.
 
-## Alternative: downloading a notebook from OneNote for the web
+## Descargar un bloc de notas desde OneNote para la Web
 
-Microsoft also provides a notebook download through OneNote for the web.
+Microsoft también permite descargar blocs de notas desde OneNote para la Web.
 
-This method is currently limited to notebooks stored in a personal OneDrive
-account. It is not available for notebooks stored in a work or school
-OneDrive account or in SharePoint.
+Por ahora, este método solo funciona con blocs de notas guardados en una cuenta personal de OneDrive. No está disponible para cuentas profesionales o educativas de OneDrive ni para SharePoint.
 
-1. Open OneNote for the web in a browser.
-2. Find the notebook in the notebook list.
-3. Right-click the notebook.
-4. Select **Export notebook**.
-5. Confirm the export.
-6. Wait for the notebook to be downloaded.
-7. Extract the downloaded ZIP archive.
+1. Abre OneNote para la Web en un navegador.
+2. Busca el bloc de notas en la lista.
+3. Haz clic con el botón derecho en el bloc de notas.
+4. Selecciona **Exportar bloc de notas**.
+5. Confirma la exportación.
+6. Espera a que termine la descarga.
+7. Descomprime el archivo ZIP descargado.
 
-The extracted notebook usually contains individual `.one` section files and
-an `.onetoc2` table-of-contents file.
+El bloc de notas extraído suele contener un archivo `.one` por sección y un índice `.onetoc2`.
 
-Butterfly cannot currently import the downloaded ZIP archive or the
-`.onetoc2` file directly. Import the contained `.one` section files one at a
-time.
+Butterfly aún no puede importar directamente el ZIP descargado ni el archivo `.onetoc2`. Importa los archivos de sección `.one` de uno en uno.
 
-For a complete notebook import that preserves more of its hierarchy, prefer a
-`.onepkg` export from the Windows desktop application when that option is
-available.
+Para importar el bloc de notas completo y conservar mejor su estructura, usa la exportación `.onepkg` de la aplicación de escritorio para Windows siempre que esté disponible.
 
-## Importing the file into Butterfly
+## Importar el archivo en Butterfly
 
-1. Open Butterfly.
-2. Open an existing Butterfly document or create a new one.
-3. Open the **Add** dialog.
-4. Select **OneNote**.
-5. Choose the exported `.one` or `.onepkg` file.
-6. Wait while Butterfly reads and converts the file.
-7. Complete any dialogs concerning embedded XPS printouts.
-8. Review the imported pages.
+1. Abre Butterfly.
+2. Abre un documento de Butterfly o crea uno nuevo.
+3. Abre el cuadro de diálogo **Añadir**.
+4. Selecciona **OneNote**.
+5. Elige el archivo `.one` o `.onepkg` exportado.
+6. Espera a que Butterfly lea y convierta el archivo.
+7. Si aparecen diálogos sobre impresiones XPS incrustadas, sigue las instrucciones.
+8. Revisa las páginas importadas.
 
-A `.one` file imports one section. A `.onepkg` file can contain multiple
-sections and section groups.
+Un archivo `.one` corresponde a una sección. Un archivo `.onepkg` puede contener varias secciones y grupos de secciones.
 
-Butterfly creates a page for each supported OneNote page and attempts to
-preserve supported content, including:
+Butterfly crea una página por cada página compatible de OneNote e intenta conservar los siguientes contenidos.
 
-- Text and basic rich-text formatting
-- Handwriting and ink strokes
-- Images
-- Tables
-- Attached files
-- Printed document pages, when their XPS data can be converted to PDF
+- Texto y formato básico de texto enriquecido
+- Escritura a mano y trazos de tinta
+- Imágenes
+- Tablas
+- Archivos adjuntos
+- Páginas de documentos impresos cuyos datos XPS puedan convertirse en PDF
 
-Section and section-group names are used as part of the imported Butterfly
-page paths.
+Los nombres de las secciones y los grupos de secciones forman parte de las rutas de las páginas importadas en Butterfly.
 
-## Import limitations
+## Límites de la importación
 
-OneNote and Butterfly use different document models. The importer therefore
-cannot guarantee a pixel-perfect or fully editable copy of every page.
+OneNote y Butterfly usan modelos de documento distintos. Por eso no se garantiza una copia de cada página idéntica píxel a píxel ni totalmente editable.
 
-After importing, check in particular:
+Tras la importación, comprueba especialmente lo siguiente.
 
-- Text positioning and wrapping
-- Fonts that are not installed on the current device
-- Complex formatting
-- Tables and nested content
-- Equations and uncommon OneNote objects
-- Embedded files
-- Page backgrounds
-- Printed documents
-- Internal links between OneNote pages
-- Password-protected or encrypted sections
+- Posición del texto y saltos de línea
+- Fuentes que faltan en el dispositivo actual
+- Formatos complejos
+- Tablas y contenido anidado
+- Ecuaciones y objetos de OneNote poco habituales
+- Archivos incrustados
+- Fondos de página
+- Documentos impresos
+- Enlaces internos entre páginas de OneNote
+- Secciones cifradas o protegidas con contraseña
 
-Unsupported or unknown OneNote objects may be omitted. Parser warnings may
-also be stored with the imported document or page.
+Los objetos de OneNote desconocidos o no compatibles pueden omitirse. También pueden guardarse avisos del analizador junto con el documento o la página importados.
 
-For large notebooks, importing can take some time. Notebooks containing many
-images, attachments, or printed documents also require more memory and disk
-space.
+Importar blocs de notas grandes puede llevar tiempo. Los blocs con muchas imágenes, archivos adjuntos o documentos impresos también necesitan más memoria y espacio en disco.
 
-## Printed documents and XPS files
+## Documentos impresos y archivos XPS
 
-OneNote may store inserted file printouts as XPS files. Butterfly displays
-these printouts as PDF elements, so the XPS data must first be converted to
-PDF.
+OneNote puede guardar las impresiones insertadas como archivos XPS. Butterfly las muestra como elementos PDF, por lo que primero debe convertir los datos XPS en PDF.
 
-### Automatic conversion
+### Conversión automática
 
-On native desktop platforms, Butterfly first tries to run the following
-command:
+En las aplicaciones nativas de escritorio, Butterfly intenta primero ejecutar el siguiente comando.
 
 ```text
 xpstopdf
 ```
 
-Automatic conversion only works when `xpstopdf` is installed and available
-through the system's `PATH`.
+La conversión automática solo funciona si `xpstopdf` está instalado y disponible a través de la variable `PATH` del sistema.
 
-When the command is missing or conversion fails, Butterfly opens the manual
-conversion workflow.
+Si no encuentra el comando o falla la conversión, Butterfly abre el diálogo de conversión manual.
 
-Automatic XPS conversion is unavailable in the web version of Butterfly.
+La versión web de Butterfly no admite la conversión automática de XPS.
 
-### Manual conversion
+### Conversión manual
 
-When Butterfly asks you to convert an XPS printout manually:
+Si Butterfly te pide que conviertas manualmente una impresión XPS, sigue estos pasos.
 
-1. Select **Convert manually**.
-2. Select **Export XPS**.
-3. Save the exported `.xps` file somewhere you can find it.
-4. Convert the XPS file to PDF using an external application.
-5. Return to Butterfly.
-6. Select **Select converted PDF**.
-7. Select the corresponding PDF file.
+1. Selecciona **Convert manually** (Convertir manualmente).
+2. Selecciona **Export XPS** (Exportar XPS).
+3. Guarda el archivo `.xps` exportado en un lugar fácil de encontrar.
+4. Convierte el archivo XPS en PDF con una aplicación externa.
+5. Vuelve a Butterfly.
+6. Selecciona **Select converted PDF** (Seleccionar el PDF convertido).
+7. Elige el archivo PDF correspondiente.
 
-Butterfly verifies that the selected file appears to be a valid PDF before
-continuing the import.
+Butterfly comprueba que el archivo seleccionado parezca un PDF válido antes de continuar con la importación.
 
-Canceling the file picker returns to the conversion dialog and does not cancel
-the complete OneNote import.
+Si cancelas la selección de archivo, vuelves al diálogo de conversión sin cancelar toda la importación de OneNote.
 
-You can also choose:
+También puedes elegir entre estas opciones.
 
-- **Skip this file** — omit only the current printout
-- **Skip all XPS files** — omit all remaining XPS printouts while importing
-  the rest of the notebook
-- **Export XPS again** — save another copy of the current XPS file
+- **Skip this file** — omitir solo la impresión actual
+- **Skip all XPS files** — omitir las impresiones XPS restantes e importar el resto del bloc de notas
+- **Export XPS again** — guardar otra copia del archivo XPS actual
 
-Skipping an XPS printout does not skip the OneNote page or cancel the remaining
-notebook import. Only the affected printed document is omitted.
+Si omites una impresión XPS, Butterfly sigue importando la página de OneNote correspondiente y el resto del bloc. Solo se omite la impresión afectada.
 
-:::caution[MuPDF and OneNote XPS files]
-MuPDF cannot handle the XPS files produced or embedded by OneNote correctly.
+:::caution[MuPDF y los archivos XPS de OneNote]
+MuPDF no procesa correctamente los archivos XPS generados o incrustados por OneNote.
 
-Do not use MuPDF-based tools, including `mutool`, to convert these files.
-Use a different XPS-to-PDF converter.
+No utilices herramientas basadas en MuPDF, como `mutool`, para convertir estos archivos.
+Usa otro conversor de XPS a PDF.
 :::
 
-When several OneNote printout pages refer to the same XPS document, Butterfly
-reuses the converted PDF instead of asking for the same conversion repeatedly.
+Cuando varias páginas impresas de OneNote hacen referencia al mismo documento XPS, Butterfly reutiliza el PDF convertido sin volver a pedirte la conversión.
 
-## Troubleshooting
+## Solución de problemas
 
-### The OneNote option is missing in Butterfly
+### No aparece la opción OneNote en Butterfly
 
-Make sure you are using a Butterfly version that includes OneNote import
-support. The importer accepts files ending in `.one` and `.onepkg`.
+Comprueba que tu versión de Butterfly permita importar desde OneNote. Se admiten archivos con las extensiones `.one` y `.onepkg`.
 
-### OneNote does not offer a `.onepkg` format
+### OneNote no ofrece el formato `.onepkg`
 
-The available export formats depend on the OneNote edition and account
-configuration.
+Los formatos de exportación dependen de la edición de OneNote y de la configuración de la cuenta.
 
-Export each section as a `.one` file instead. For personal OneDrive notebooks,
-you can also download the notebook through OneNote for the web, extract the
-archive, and import its `.one` files separately.
+En ese caso, exporta cada sección como archivo `.one`. Si el bloc está en una cuenta personal de OneDrive, también puedes descargarlo desde OneNote para la Web, descomprimirlo e importar los archivos `.one` por separado.
 
-### Butterfly asks for `xpstopdf`
+### Butterfly solicita `xpstopdf`
 
-The notebook contains one or more printed documents stored as XPS.
+El bloc contiene uno o varios documentos impresos guardados en formato XPS.
 
-Install `xpstopdf` and ensure that it is available through `PATH`, or use the
-manual conversion workflow.
+Instala `xpstopdf` y comprueba que esté disponible en `PATH`, o usa la conversión manual.
 
-### The converted PDF is rejected
+### Se rechaza el PDF convertido
 
-Make sure you selected the actual converted PDF rather than the original XPS
-file or a renamed file.
+Comprueba que hayas seleccionado el PDF convertido y no el XPS original ni un archivo al que solo hayas cambiado el nombre.
 
-Changing a filename from `.xps` to `.pdf` does not convert the document.
+Cambiar la extensión de `.xps` a `.pdf` no convierte el documento.
 
-### A printout is missing after import
+### Falta una impresión tras la importación
 
-The XPS conversion may have failed or the file may have been skipped. Import
-the notebook again and provide a converted PDF when Butterfly displays the
-conversion dialog.
+Es posible que la conversión XPS haya fallado o que se haya omitido el archivo. Vuelve a importar el bloc de notas y elige el PDF convertido cuando Butterfly muestre el diálogo de conversión.
 
-### Some content is missing or formatted differently
+### Falta contenido o ha cambiado el formato
 
-The object may not yet be supported by the OneNote parser or by Butterfly's
-document model. Keep the original OneNote notebook and compare it with the
-imported result.
+Es posible que el analizador de OneNote o el modelo de documento de Butterfly aún no admitan ese objeto. Conserva el bloc de notas original de OneNote y compáralo con el resultado de la importación.
 
 ## Agradecimientos
 
-Butterfly's OneNote import uses Dart and Flutter bindings based on
-[onenote.rs](https://github.com/msiemens/onenote.rs), an open-source Microsoft
-OneNote file parser implemented in Rust.
+Para importar desde OneNote, Butterfly utiliza enlaces de Dart y Flutter basados en [onenote.rs](https://github.com/msiemens/onenote.rs), un analizador de código abierto para archivos de Microsoft OneNote escrito en Rust.
 
-Special thanks to Matthias Siemens and all contributors to `onenote.rs` for
-their work on understanding and implementing the OneNote file formats.
-Without their project, native OneNote file import in Butterfly would not be
-possible.
+Agradecemos especialmente a Matthias Siemens y a quienes contribuyen a `onenote.rs` su trabajo para comprender e implementar los formatos de archivo de OneNote.
+Gracias a su proyecto, Butterfly puede importar archivos de OneNote de forma nativa.
 
-`onenote.rs` is an independent open-source project and is not affiliated with
-or endorsed by Microsoft.
+`onenote.rs` es un proyecto independiente de código abierto, sin afiliación ni respaldo oficial de Microsoft.

@@ -1,12 +1,12 @@
 ---
-title: Stamp tool
+title: Stämpel
 ---
 
-The stamp tool allows you to add components to your canvas.
-Use an existing [pack](../../pack/) or create one with a reusable [component](../../pack/#components).
+Med stämpelverktyget kan du lägga till komponenter på ritytan.
+Använd ett befintligt [paket](../../pack/) eller skapa ett med en återanvändbar [komponent](../../pack/#components).
 
 ## Konfiguration
 
-| Egenskap  | Standard | Beskrivning                                                                                                                                     |
-| --------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Komponent | Ingen    | The selected component from a pack to place on the canvas. You can clear the selection in the properties panel. |
+| Egenskap  | Standard | Beskrivning                                                                                                                                |
+| --------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Komponent | Ingen    | Den komponent som valts från ett paket för att placeras på ritytan. Du kan rensa valet i egenskapspanelen. |

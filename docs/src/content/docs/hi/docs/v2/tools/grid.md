@@ -1,27 +1,27 @@
 ---
-title: Grid tool
+title: ग्रिड
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 चालू या बंद किया जा सकने वाला टूल]
 
-This is a special tool.
-It can't be selected and will run the action immediately when you click on it.
+यह एक विशेष टूल है।
+इसे चुना नहीं जा सकता। क्लिक करते ही इसकी कार्रवाई हो जाती है।
 
 :::
 
-With this tool you can show a grid over the canvas.
-Inputs get snapped to the grid.
+इस टूल से कैनवस पर ग्रिड दिखा सकते हैं।
+इनपुट ग्रिड से संरेखित होते हैं।
 
-The grid is a canvas aid. To draw straight lines at a chosen angle, use the [Ruler tool](../ruler/). To make a grid part of the page itself, configure a [pattern background](../../background/#pattern-layers).
+ग्रिड कैनवस पर चित्र बनाने में मदद करता है। चुने हुए कोण पर सीधी रेखाएँ खींचने के लिए [रूलर](../ruler/) इस्तेमाल करें। ग्रिड को पन्ने का हिस्सा बनाने के लिए [पैटर्न वाली पृष्ठभूमि](../../background/#pattern-layers) सेट करें।
 
-## Configuration
+## कॉन्फ़िगरेशन
 
-|          Property |           Default           | विवरण                                                                                                  |
-| ----------------: | :-------------------------: | :----------------------------------------------------------------------------------------------------- |
-|              आकार | (20, 20) | The size of the grid cells on the x and y axis.                                        |
-|            Offset |  (0, 0)  | The offset of the grid on the x and y axis.                                            |
-|             Color |            Black            | The color of the grid.                                                                 |
-|            अल्फ़ा |             255             | The opacity of the grid lines.                                                         |
-| स्ट्रोक की चौड़ाई |              1              | The width of the grid lines.                                                           |
-|    ज़ूम पर निर्भर |            false            | Changes the grid cell spacing and snapping behavior relative to the zoom level.        |
-|  स्थिति पर निर्भर |            false            | Makes the grid depend on the canvas position instead of staying fixed on the viewport. |
+|               गुण |         डिफ़ॉल्ट मान        | विवरण                                                               |
+| ----------------: | :-------------------------: | :------------------------------------------------------------------ |
+|              आकार | (20, 20) | X और Y अक्ष पर ग्रिड के खानों का आकार।                              |
+|             ऑफसेट |  (0, 0)  | X और Y अक्ष पर ग्रिड का ऑफ़सेट।                                     |
+|               रंग |             काला            | ग्रिड का रंग।                                                       |
+|            अल्फ़ा |             255             | ग्रिड की रेखाओं की अपारदर्शिता।                                     |
+| स्ट्रोक की चौड़ाई |              1              | ग्रिड की रेखाओं की चौड़ाई।                                          |
+|    ज़ूम पर निर्भर |            false            | ज़ूम स्तर के अनुसार ग्रिड के खानों की दूरी और उनसे संरेखण बदलता है। |
+|  स्थिति पर निर्भर |            false            | ग्रिड स्क्रीन पर स्थिर रहने के बजाय कैनवस के साथ खिसकता है।         |

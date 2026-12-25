@@ -1,26 +1,25 @@
 ---
-title: Laser tool
+title: レーザーツール
 ---
 
-With this tool you can draw on this paper temporarily. しばらくすると、絵は薄れていきます。
-Add a new drawing to the paper to cancel the previous laser stroke.
+このツールで用紙に一時的な線を描けます。しばらくすると、絵は薄れていきます。用紙に新しい線を描くと、直前のレーザーの線が消えます。
 
-For marks that should remain in the document, use the [Pen tool](../pen/) instead.
+ドキュメントに書き込みを残すには[ペンツール](../pen/)を使ってください。
 
 ## 設定
 
-|      属性 |        デフォルト        | 説明                                                                                                                    |
-| ------: | :-----------------: | :-------------------------------------------------------------------------------------------------------------------- |
-|       色 |          赤          | The color that will be drawn.                                                                         |
-| ストロークの幅 |          5          | The width of the stroke.                                                                              |
-|     薄肉化 | 0.4 | The effect of pressure on the stroke size. Set it to `0` for a constant stroke width. |
-|      期間 |          5          | The duration in seconds that the drawing will stay visible.                                           |
-|   期間を隠す | 0.5 | How long the laser stroke takes to disappear.                                                         |
-| アニメーション |         Fade        | The animation used when the laser stroke disappears.                                                  |
+|      属性 |        デフォルト        | 説明                                       |
+| ------: | :-----------------: | :--------------------------------------- |
+|       色 |          赤          | 描画に使う色です。                                |
+| ストロークの幅 |          5          | ストロークの幅.                 |
+|     薄肉化 | 0.4 | 筆圧が線の太さに与える影響です。線の太さを一定にするには `0` に設定します。 |
+|      期間 |          5          | 描いた線を表示しておく時間を秒単位で指定します。                 |
+|   期間を隠す | 0.5 | レーザーの線が消え始めてから完全に消えるまでの時間です。             |
+| アニメーション |         フェード        | レーザーの線が消えるときのアニメーションです。                  |
 
-## Animation modes
+## アニメーションモード
 
-| Mode | 説明                                                                  |
-| ---: | :------------------------------------------------------------------ |
-| Fade | The stroke fades out after the duration has passed. |
-|   パス | The stroke disappears along the drawn path.         |
+|  モード | 説明                        |
+| ---: | :------------------------ |
+| フェード | 表示時間が過ぎると、線が徐々に薄くなって消えます。 |
+|   パス | 線が描いた経路に沿って消えます。          |

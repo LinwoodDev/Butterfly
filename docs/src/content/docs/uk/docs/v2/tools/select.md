@@ -1,37 +1,37 @@
 ---
-title: Select tool
+title: Інструмент «Вибрати»
 ---
 
-Use the Select tool to choose one or more canvas elements, then move, resize, or open their [Context menu](../../context_menu). Choose **Rectangle** mode to drag a rectangular selection region or **Lasso** mode to draw around irregular content.
+За допомогою інструмента «Вибрати» виділіть один або кілька елементів полотна, а потім перемістіть їх, змініть розмір або відкрийте [контекстне меню](../../context_menu). У режимі **Прямокутник** розтягніть прямокутну ділянку виділення, а в режимі **Ласо** обведіть об’єкти довільної форми.
 
-After selecting an element, open its properties to edit values such as position and rotation. The context menu offers clipboard, arranging, layer, collection, and export actions. If you long press an empty part of the canvas, you can paste clipboard content at that position.
+Вибравши елемент, відкрийте його властивості, щоб змінити, наприклад, положення або кут повороту. У контекстному меню доступні дії з буфером обміну, порядком елементів, шарами, колекціями та експортом. Натисніть і утримуйте порожнє місце на полотні, щоб вставити туди вміст буфера обміну.
 
 ## Конфігурація
 
-| Властивість         |     Типово     | Опис                                                                                                        |
-| ------------------- | :------------: | ----------------------------------------------------------------------------------------------------------- |
-| Mode                |   Прямокутник  | Mode of selection. Valid are Rectangle and Lasso                                            |
-| Hit mode            | Touch anywhere | [Hit shapes mode](#hit-mode)                                                                                |
-| Пропорційний розмір |        —       | Expand this section to choose which parts of selected elements should scale proportionally. |
+| Властивість               |     Типово    | Опис                                                                                                          |
+| ------------------------- | :-----------: | ------------------------------------------------------------------------------------------------------------- |
+| Режим                     |  Прямокутник  | Режим виділення. Доступні варіанти «Прямокутник» і «Ласо»                                     |
+| Режим визначення дотику   | Дотик будь-де | [Режим вибору фігур за дотиком](#hit-mode)                                                                    |
+| Пропорційна зміна розміру |       —       | Розгорніть цей розділ, щоб вибрати, які частини виділених елементів масштабувати пропорційно. |
 
-The **Proportional resizing** section contains two independent options:
+Розділ **Пропорційна зміна розміру** містить два незалежні параметри:
 
-| Опція                           |  Типово  | Опис                                                                                                                         |
-| ------------------------------- | :------: | ---------------------------------------------------------------------------------------------------------------------------- |
-| Зберігати співвідношення сторін | Вимкнено | Preserve the selected elements' proportions when resizing. Hold Shift to constrain when off. |
-| Масштабування ширин штрихів     | Вимкнено | Scale the width of element strokes proportionally when resizing.                                             |
+| Параметр                        |  Типово  | Опис                                                                                                                                                  |
+| ------------------------------- | :------: | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Зберігати співвідношення сторін | Вимкнено | Зберігати пропорції вибраних елементів під час зміни розміру. Якщо вимкнено, утримуйте Shift, щоб зберегти пропорції. |
+| Масштабувати ширину штрихів     | Вимкнено | Пропорційно змінювати ширину штрихів елементів під час зміни розміру.                                                                 |
 
-The lock control in the selection outline constrains movement only. It does not affect aspect-ratio preservation.
+Замок на рамці виділення обмежує лише переміщення. Він не впливає на збереження пропорцій.
 
-### Hit mode {#hit-mode}
+### Режим визначення дотику {#hit-mode}
 
-Defines which part of an element needs to be touched for it to be selected.
+Визначає, якої частини елемента потрібно торкнутися для його вибору.
 
-Note that Touch edges and Touch anywhere are only relevant for [shapes](../shape)
-and [polygons](../polygon).
+Зверніть увагу, що режими «Дотик до країв» і «Дотик будь-де» стосуються лише [фігур](../shape)
+і [багатокутників](../polygon).
 
-|                        Mode | Опис                                                                                        |
+|                       Режим | Опис                                                                                        |
 | --------------------------: | :------------------------------------------------------------------------------------------ |
-|              Full Selection | The selected area needs to fully enclose the element.                       |
-| Вибрати при дотику до ребер | The shape will be selected when the selected area intersects any edge.      |
-|    Вибрати торкання будь-де | The shape will be selected when any part of it is inside the selected area. |
+|                Повний вибір | Виділена ділянка має повністю охоплювати елемент.                           |
+| Вибирати за дотику до країв | Фігуру буде вибрано, якщо виділена ділянка перетинає будь-який її край.     |
+|  Вибирати за дотику будь-де | Фігуру буде вибрано, якщо будь-яка її частина потрапить у виділену ділянку. |

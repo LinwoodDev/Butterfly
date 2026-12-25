@@ -1,14 +1,14 @@
 ---
-title: Eye dropper tool
+title: Công cụ lấy màu
 ---
 
-:::note[⚡ Action tool]
+:::note[⚡ Công cụ hành động]
 
-This is a special action tool.
-It can't be selected permanently and will run the action immediately when you click on it.
+Đây là công cụ đặc biệt để thực hiện một thao tác.
+Bạn không thể duy trì trạng thái chọn công cụ này. Thao tác diễn ra ngay khi bạn nhấp vào công cụ.
 
 :::
 
-When clicking on this tool you can find the color of the part you clicked on. The color will be copied to the clipboard. You can also choose colors directly with the [color picker](../../colors/).
+Dùng công cụ này nhấp vào một vị trí để xem màu tại đó. Màu sẽ được sao chép vào bảng nhớ tạm. Bạn cũng có thể chọn màu trực tiếp bằng [bộ chọn màu](../../colors/).
 
-If used as a [temporary tool](../#temporary-tools), the color will be applied to the primary selected tool.
+Khi dùng làm [công cụ tạm thời](../#temporary-tools), màu sẽ được áp dụng cho công cụ chính đang chọn.

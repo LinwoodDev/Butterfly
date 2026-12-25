@@ -1,14 +1,14 @@
 ---
-title: Eye dropper tool
+title: Пипетка
 ---
 
-:::note[⚡ Action tool]
+:::note[⚡ Инструмент действия]
 
-This is a special action tool.
-It can't be selected permanently and will run the action immediately when you click on it.
+Это специальный инструмент для выполнения действия.
+Его нельзя выбрать постоянно. Действие выполняется сразу при щелчке.
 
 :::
 
-When clicking on this tool you can find the color of the part you clicked on. The color will be copied to the clipboard. You can also choose colors directly with the [color picker](../../colors/).
+Щёлкните инструментом по точке, чтобы узнать её цвет. Цвет скопируется в буфер обмена. Вы также можете выбрать цвет в [палитре](../../colors/).
 
-If used as a [temporary tool](../#temporary-tools), the color will be applied to the primary selected tool.
+Если использовать пипетку как [временный инструмент](../#temporary-tools), цвет применится к выбранному основному инструменту.

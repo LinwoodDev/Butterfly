@@ -26,163 +26,163 @@ import logo from "/public/img/logo.svg";
 
 ---
 
-> Welcome to Butterfly, the open-source note app.
+> مرحبًا بك في Butterfly، تطبيق الملاحظات مفتوح المصدر.
 
-Butterfly is a note-taking app that aims for a unified experience across all platforms. It provides a simple UI with powerful customization.
+يهدف تطبيق Butterfly لتدوين الملاحظات إلى توفير تجربة موحّدة على جميع المنصات. يقدّم واجهة مستخدم بسيطة وخيارات تخصيص واسعة.
 
 ## الخطوات الأولى
 
-> You can use the sidebar to navigate quickly through this wiki.
+> يمكنك استخدام الشريط الجانبي للتنقل بسرعة بين صفحات هذا الدليل.
 
-To start working on the app, you have two options:
+لبدء العمل في التطبيق، لديك خياران:
 
-1. [Download](/downloads) the app version that is appropriate for your platform. Butterfly can run on most mobile, desktop, and web platforms.
-2. Use the [web version](https://web.butterfly.linwood.dev) if you cannot find your platform or if you don't want to install the app. See [here](../storage#web) for information about file storage on the web version.
+1. [نزّل](/downloads) إصدار التطبيق المناسب لمنصتك. يعمل Butterfly على معظم منصات الأجهزة المحمولة وسطح المكتب والويب.
+2. استخدم [إصدار الويب](https://web.butterfly.linwood.dev) إذا لم تجد منصتك أو لم ترغب في تثبيت التطبيق. راجع [هنا](../storage#web) للحصول على معلومات عن تخزين الملفات في إصدار الويب.
 
-> Once you open the app, continue reading.
+> تابع القراءة بعد فتح التطبيق.
 
-## The Home View
+## الشاشة الرئيسية
 
-<Tabs syncKey="platform">
+<Tabs syncKey="المنصة">
   <TabItem label="سطح المكتب">
 
-    ![Welcome screen](@assets/img/main.png)
-    The top of the screen holds the update banner, a link to this documentation, and the <Gear className="inline-icon" /> Settings button. Finally, to the right of the <Gear className="inline-icon" /> Settings button, you have a drop-down menu for controlling when the update banner will appear (always/never/on updates).
+    ![شاشة الترحيب](@assets/img/main.png)
+    في أعلى الشاشة تجد لافتة التحديث ورابطًا لهذا الدليل وزر <Gear className="inline-icon" /> الإعدادات. أخيرًا، على يمين زر <Gear className="inline-icon" /> الإعدادات، توجد قائمة منسدلة لتحديد وقت ظهور لافتة التحديث (دائمًا أو أبدًا أو عند توفّر تحديثات).
 
-    The Files section is the main area to the left. Here, you can do the following operations:
-    * Select the display type (<GridFour className="inline-icon" /> Grid or <List className="inline-icon" /> List)
-    * Select the [source storage](../storage) of the files
-    * Sort the display order of the files
-    * Add a folder, file, template, or import files by clicking the <Plus className="inline-icon" /> plus sign
-    * Switch to a different directory by typing in the <Folder className="inline-icon" /> Location field
-    * Search for files
+    يشغل قسم الملفات المساحة الرئيسية على اليسار. يمكنك هنا إجراء العمليات التالية:
+    * اختيار طريقة العرض (<GridFour className="inline-icon" /> شبكة أو <List className="inline-icon" /> قائمة)
+    * اختيار [مصدر تخزين](../storage) الملفات
+    * ترتيب عرض الملفات
+    * إضافة مجلد أو ملف أو قالب أو استيراد ملفات بالنقر على علامة الجمع <Plus className="inline-icon" />
+    * الانتقال إلى دليل آخر بالكتابة في حقل <Folder className="inline-icon" /> الموقع
+    * البحث عن ملفات
 
-    Finally, to the right, you have Quickstart. It shows your favorite templates, or the built-in Light and Dark templates when you have not chosen favorites. Use its wrench button to browse and manage templates.
+    أخيرًا، على اليمين تجد قسم البداية السريعة. يعرض قوالبك المفضلة، أو القالبين الفاتح والداكن المدمجين إذا لم تختر قوالب مفضلة. استخدم زر مفتاح الربط فيه لتصفّح القوالب وإدارتها.
 
   </TabItem>
   <TabItem label="الجوال">
 
-    When opening Butterfly on a mobile device, you will be presented with a screen like this:
-    ![Welcome screen first part](welcome_screen_mobile_1.png)
-    At the top of the screen you will see the release name and a link to the release notes and documentation.
+    عند فتح Butterfly على جهاز محمول، ستظهر لك شاشة كهذه:
+    ![الجزء الأول من شاشة الترحيب](welcome_screen_mobile_1.png)
+    في أعلى الشاشة سترى اسم الإصدار ورابطًا لملاحظات الإصدار والوثائق.
 
-    Below those, you can find Quickstart with your favorite templates, or the built-in Light and Dark templates when you have not chosen favorites. Below the templates, you will see your recent files.
+    تحتها تجد قسم البداية السريعة وفيه قوالبك المفضلة، أو القالبان الفاتح والداكن المدمجان إذا لم تختر قوالب مفضلة. تحت القوالب، سترى ملفاتك الأخيرة.
 
-    Clicking on the files tab at the bottom will bring you to the file list:
+    ينقلك النقر على علامة تبويب الملفات في الأسفل إلى قائمة الملفات:
     \
-    ![Welcome screen second part](welcome_screen_mobile_2.png)
-    Here, you can do the following operations:
-    * Select the display type (<GridFour className="inline-icon" /> Grid or <List className="inline-icon" /> List)
-    * Reload the file list
-    * Select the [source storage](../storage) of the files
-    * Sort the display order of the files
-    * Add a folder, file, template, or import files by clicking the <Plus className="inline-icon" /> plus sign
-    * Switch to a different directory by typing in the <Folder className="inline-icon" /> Location field
-    * Search for files
+    ![الجزء الثاني من شاشة الترحيب](welcome_screen_mobile_2.png)
+    يمكنك هنا إجراء العمليات التالية:
+    * اختيار طريقة العرض (<GridFour className="inline-icon" /> شبكة أو <List className="inline-icon" /> قائمة)
+    * إعادة تحميل قائمة الملفات
+    * اختيار [مصدر تخزين](../storage) الملفات
+    * ترتيب عرض الملفات
+    * إضافة مجلد أو ملف أو قالب أو استيراد ملفات بالنقر على علامة الجمع <Plus className="inline-icon" />
+    * الانتقال إلى دليل آخر بالكتابة في حقل <Folder className="inline-icon" /> الموقع
+    * البحث عن ملفات
 
   </TabItem>
 </Tabs>
 
-Once you open a document by selecting a template or an existing file, you will get to the **Document View**.
+بمجرد فتح مستند باختيار قالب أو ملف موجود، ستنتقل إلى **عرض المستند**.
 
-## The Document View
+## عرض المستند
 
-![Document View](@assets/img/main.png)
+![عرض المستند](@assets/img/main.png)
 
-You can return from the document view to the document list with the back action of your device. As with the home view, the document display changes based on your device.
+يمكنك العودة من عرض المستند إلى قائمة المستندات باستخدام إجراء الرجوع على جهازك. كما في الشاشة الرئيسية، يختلف عرض المستند باختلاف جهازك.
 
-<Tabs syncKey="platform">
+<Tabs syncKey="المنصة">
   <TabItem label="سطح المكتب">
 
-    In the top-left of the screen, you have the file bar:\
-    ![file_bar](document_view_file_bar.png)
+    في أعلى يسار الشاشة، تجد شريط الملف:\
+    ![شريط الملف](document_view_file_bar.png)
 
-    This holds, from left to right:
+    يضم هذا الشريط، من اليسار إلى اليمين:
 
-    * The <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly button, which opens the menu.
-    * The Name field, which displays the name of the note. You can rename the note by typing a new name into the field and saving the note.
-    * The <FloppyDisk className="inline-icon" /> Save button. You can enable auto-saving and optionally disable this button by going to Settings → Behaviors → Autosave.
-    * The <MagnifyingGlass className="inline-icon" /> Search button, which allows you to search for elements within the note.
+    * زر <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly الذي يفتح القائمة.
+    * حقل الاسم الذي يعرض اسم الملاحظة. يمكنك إعادة تسمية الملاحظة بكتابة اسم جديد في الحقل وحفظها.
+    * زر <FloppyDisk className="inline-icon" /> الحفظ. يمكنك تفعيل الحفظ التلقائي وتعطيل هذا الزر إن أردت من الإعدادات ← السلوكيات ← الحفظ التلقائي.
+    * زر <MagnifyingGlass className="inline-icon" /> البحث الذي يتيح لك البحث عن عناصر داخل الملاحظة.
 
   </TabItem>
   <TabItem label="الجوال">
 
-    At the top of the screen, you have the file bar:\
-    ![file_bar](document_view_file_bar.png)
+    في أعلى الشاشة، تجد شريط الملف:\
+    ![شريط الملف](document_view_file_bar.png)
 
-    This holds, from left to right:
+    يضم هذا الشريط، من اليسار إلى اليمين:
 
-    * The <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly button, which opens the menu.
-    * The Name field, which displays the name of the note. You can rename the note by typing a new name into the field and saving the note.
-    * The <FloppyDisk className="inline-icon" /> Save button. You can enable auto-saving and optionally disable this button by going to Settings → Behaviors → Autosave.
-    * The <MagnifyingGlass className="inline-icon" /> Search button, which allows you to search for elements within the note.
+    * زر <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly الذي يفتح القائمة.
+    * حقل الاسم الذي يعرض اسم الملاحظة. يمكنك إعادة تسمية الملاحظة بكتابة اسم جديد في الحقل وحفظها.
+    * زر <FloppyDisk className="inline-icon" /> الحفظ. يمكنك تفعيل الحفظ التلقائي وتعطيل هذا الزر إن أردت من الإعدادات ← السلوكيات ← الحفظ التلقائي.
+    * زر <MagnifyingGlass className="inline-icon" /> البحث الذي يتيح لك البحث عن عناصر داخل الملاحظة.
 
   </TabItem>
 </Tabs>
 
-### The Toolbar
+### شريط الأدوات
 
-<Tabs syncKey="platform">
+<Tabs syncKey="المنصة">
   <TabItem label="سطح المكتب">
 
-    In the top-right of the screen, you have the toolbar:\
-    ![toolbar](document_view_toolbar.png)
+    في أعلى يمين الشاشة، تجد شريط الأدوات:\
+    ![شريط الأدوات](document_view_toolbar.png)
 
-    By default, this bar has:
+    يضم هذا الشريط افتراضيًا:
 
-    * The [<ScribbleLoop className="inline-icon" /> Lasso Select tool](../tools/select)
-    * The [<Pen className="inline-icon" /> Pen tool](../tools/pen)
-    * The [<Path className="inline-icon" /> Path Erase tool](../tools/eraser)
-    * The [<ArrowCounterClockwise className="inline-icon" /> Undo](../tools/undo) and [<ArrowClockwise className="inline-icon" /> Redo](../tools/redo) buttons
-    * The [<Hand className="inline-icon" /> Hand tool](../tools/hand).
+    * [<ScribbleLoop className="inline-icon" /> أداة التحديد بالحبل](../tools/select)
+    * [<Pen className="inline-icon" /> أداة القلم](../tools/pen)
+    * [<Path className="inline-icon" /> أداة محو المسار](../tools/eraser)
+    * زرّا [<ArrowCounterClockwise className="inline-icon" /> التراجع](../tools/undo) و[<ArrowClockwise className="inline-icon" /> الإعادة](../tools/redo)
+    * [<Hand className="inline-icon" /> أداة اليد](../tools/hand).
 
-    Then you have the <Plus className="inline-icon" /> button to add elements to the tool bar, the <Wrench className="inline-icon" /> button to configure the document, and finally the <Lock className="inline-icon" /> tool to lock the zoom and/or the position of the screen. If some of the elements on the toolbar are not visible to you, click and drag (or swipe) left or right to reveal further tools.
+    ثم تجد الزر <Plus className="inline-icon" /> لإضافة عناصر إلى شريط الأدوات، والزر <Wrench className="inline-icon" /> لضبط إعدادات المستند، وأخيرًا الأداة <Lock className="inline-icon" /> لقفل مستوى التكبير أو موضع الشاشة أو كليهما. إذا لم تظهر لك بعض عناصر شريط الأدوات، فانقر واسحب (أو مرّر بإصبعك) يمينًا أو يسارًا لإظهار المزيد من الأدوات.
 
   </TabItem>
   <TabItem label="الجوال">
 
-    At the bottom of the screen, you have the toolbar:\
-    ![toolbar](document_view_toolbar.png)
+    في أسفل الشاشة، تجد شريط الأدوات:\
+    ![شريط الأدوات](document_view_toolbar.png)
 
-    By default, this bar has:
+    يضم هذا الشريط افتراضيًا:
 
-    * The [<ScribbleLoop className="inline-icon" /> Lasso Select tool](../tools/select)
-    * The [<Pen className="inline-icon" /> Pen tool](../tools/pen)
-    * The [<Path className="inline-icon" /> Path Erase tool](../tools/eraser)
-    * The [<ArrowCounterClockwise className="inline-icon" /> Undo](../tools/undo) and [<ArrowClockwise className="inline-icon" /> Redo](../tools/redo) buttons
-    * The [<Hand className="inline-icon" /> Hand tool](../tools/hand).
+    * [<ScribbleLoop className="inline-icon" /> أداة التحديد بالحبل](../tools/select)
+    * [<Pen className="inline-icon" /> أداة القلم](../tools/pen)
+    * [<Path className="inline-icon" /> أداة محو المسار](../tools/eraser)
+    * زرّا [<ArrowCounterClockwise className="inline-icon" /> التراجع](../tools/undo) و[<ArrowClockwise className="inline-icon" /> الإعادة](../tools/redo)
+    * [<Hand className="inline-icon" /> أداة اليد](../tools/hand).
 
-    Then you have the <Plus className="inline-icon" /> button to add elements to the tool bar, the <Wrench className="inline-icon" /> button to configure the document, and finally the <Lock className="inline-icon" /> tool to lock the zoom and/or the position of the screen. If some of the elements on the toolbar are not visible to you, swipe left or right to reveal further tools.
+    ثم تجد الزر <Plus className="inline-icon" /> لإضافة عناصر إلى شريط الأدوات، والزر <Wrench className="inline-icon" /> لضبط إعدادات المستند، وأخيرًا الأداة <Lock className="inline-icon" /> لقفل مستوى التكبير أو موضع الشاشة أو كليهما. إذا لم تظهر لك بعض عناصر شريط الأدوات، فمرّر بإصبعك يمينًا أو يسارًا لإظهار المزيد من الأدوات.
 
   </TabItem>
 </Tabs>
 
-#### Customizing the Toolbar \{#customizing-the-toolbar}
+#### تخصيص شريط الأدوات \{#customizing-the-toolbar\}
 
-<Tabs syncKey="platform">
+<Tabs syncKey="المنصة">
   <TabItem label="سطح المكتب">
 
-    To add more tools to the toolbar, click the <Plus className="inline-icon" /> Add button. In the Add menu, you can use the search bar or filters to find the tool you are looking for. For more information, see [Add](../add).
+    لإضافة المزيد من الأدوات إلى شريط الأدوات، انقر على زر <Plus className="inline-icon" /> إضافة. في قائمة الإضافة، يمكنك استخدام شريط البحث أو عوامل التصفية للعثور على الأداة المطلوبة. لمزيد من المعلومات، راجع [الإضافة](../add).
 
-    To reorder the tools on your toolbar, first select a tool and then click-and-drag it to a new position. Some input methods have shortcuts to quickly switch to tools based on their position on the toolbar, which can be [configured](../shortcuts#tool-activators).
+    لإعادة ترتيب الأدوات على شريط الأدوات، حدّد أداة أولًا ثم انقر عليها واسحبها إلى موضع جديد. توفّر بعض طرق الإدخال اختصارات للتبديل بسرعة بين الأدوات حسب موضعها على شريط الأدوات، ويمكنك [ضبطها](../shortcuts#tool-activators).
 
-    Many tools have a configuration menu, which allows you to change settings about how the tool behaves. To open this menu, first select a tool in the toolbar and then click it again.
+    للعديد من الأدوات قائمة إعدادات تتيح لك تغيير طريقة عمل الأداة. لفتح هذه القائمة، حدّد أداة في شريط الأدوات أولًا، ثم انقر عليها مجددًا.
 
   </TabItem>
   <TabItem label="الجوال">
 
-    To add more tools to the toolbar, tap the <Plus className="inline-icon" /> Add button. In the Add menu, you can use the search bar or filters to find the tool you are looking for. For more information, see [Add](../add).
+    لإضافة المزيد من الأدوات إلى شريط الأدوات، اضغط على زر <Plus className="inline-icon" /> إضافة. في قائمة الإضافة، يمكنك استخدام شريط البحث أو عوامل التصفية للعثور على الأداة المطلوبة. لمزيد من المعلومات، راجع [الإضافة](../add).
 
-    To reorder the tools on your toolbar, first select a tool and then long-tap and drag it to a new position. Some input methods have shortcuts to quickly switch to tools based on their position on the toolbar, which can be [configured](../shortcuts#tool-activators).
+    لإعادة ترتيب الأدوات على شريط الأدوات، حدّد أداة أولًا ثم اضغط عليها مطوّلًا واسحبها إلى موضع جديد. توفّر بعض طرق الإدخال اختصارات للتبديل بسرعة بين الأدوات حسب موضعها على شريط الأدوات، ويمكنك [ضبطها](../shortcuts#tool-activators).
 
-    Many tools have a configuration menu, which allows you to change settings about how the tool behaves. To open this menu, first select a tool in the toolbar and then tap it again.
+    للعديد من الأدوات قائمة إعدادات تتيح لك تغيير طريقة عمل الأداة. لفتح هذه القائمة، حدّد أداة في شريط الأدوات أولًا، ثم اضغط عليها مجددًا.
 
   </TabItem>
 </Tabs>
 
-## What to do next
+## الخطوات التالية
 
-* [Add tools and imports](../add/) to customize the toolbar.
-* [Import a document or image](../importing/) into your note.
-* [Organize pages](../pages/) or create [areas](../areas/) within a page.
-* [Export your work](../exporting/) as a Butterfly file, image, SVG, PDF, or Xournal++ file.
+* [أضف أدوات وخيارات استيراد](../add/) لتخصيص شريط الأدوات.
+* [استورد مستندًا أو صورة](../importing/) إلى ملاحظتك.
+* [نظّم الصفحات](../pages/) أو أنشئ [مناطق](../areas/) داخل صفحة.
+* [صدّر عملك](../exporting/) كملف Butterfly أو صورة أو ملف SVG أو PDF أو Xournal++.

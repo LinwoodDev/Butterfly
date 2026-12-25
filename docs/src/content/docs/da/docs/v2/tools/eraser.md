@@ -1,25 +1,24 @@
 ---
-title: Eraser tool
+title: Viskelæder
 ---
 
-With this tool you can erase the elements on the paper.
+Med dette værktøj kan du viske elementer på papiret ud.
 
 ## Konfiguration
 
-|            Egenskab |    Standard    | Varebeskrivelse                                                                                                                                                             |
-| ------------------: | :------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|                Mode |  Slagtilfælde  | `Stroke` cuts touched portions out of strokes and keeps the remaining fragments. `Path` removes the complete touched path or element.       |
-|          Slaglængde |        5       | Bredden af stregen                                                                                                                                                          |
-|        Slet figurer | Touch anywhere | [Erase shapes mode](#erase-shapes-mode)                                                                                                                                     |
-| Slet alle elementer |      falsk     | Enables erasure for all elements (e.g. images and barcodes), except for those discussed in Erase shapes. |
+|            Egenskab |       Standard       | Beskrivelse                                                                                                                                                  |
+| ------------------: | :------------------: | :----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|            Tilstand |         Streg        | `Streg` fjerner de dele af stregerne, du rører, og bevarer resten. `Bane` fjerner hele den bane eller det element, du rører. |
+|         Stregbredde |           5          | Bredden af stregen                                                                                                                                           |
+|        Slet figurer | Berør hvor som helst | [Tilstand for sletning af former](#erase-shapes-mode)                                                                                                        |
+| Slet alle elementer |         false        | Tillader sletning af alle elementer, f.eks. billeder og stregkoder, undtagen dem under Slet former.          |
 
-### Erase shapes mode {#erase-shapes-mode}
+### Tilstand for sletning af figurer {#erase-shapes-mode}
 
-Defines which part of a [shape](../shape) or [polygon](../polygon) needs to be touched for it to be
-erased.
+Bestemmer, hvilken del af en [form](../shape) eller [polygon](../polygon) du skal røre for at slette den.
 
-|                        Mode | Varebeskrivelse                                                                             |
-| --------------------------: | :------------------------------------------------------------------------------------------ |
-|         Ikke slette figurer | The eraser will not interact with shapes.                                   |
-| Slet ved berøring af kanter | The shape will be erased when the eraser touches any edge.                  |
-|   Slet ved berøring overalt | The shape will be erased when the eraser is used anywhere inside the shape. |
+|                    Tilstand | Varebeskrivelse                                                                           |
+| --------------------------: | :---------------------------------------------------------------------------------------- |
+|         Ikke slette figurer | Viskelæderet ignorerer former.                                            |
+| Slet ved berøring af kanter | Formen slettes, når viskelæderet rører en kant.                           |
+|   Slet ved berøring overalt | Formen slettes, når du bruger viskelæderet et vilkårligt sted inde i den. |

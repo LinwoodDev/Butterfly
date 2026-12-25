@@ -2,48 +2,38 @@
 title: Farbauswahl
 ---
 
-Farben können auf zwei Arten ausgewählt werden: über die Farb-Symbolleiste und über das Farbauswahl-Overlay.
+Sie können Farben über die Farbleiste oder das eingeblendete Farbauswahlfenster auswählen.
 
-Um die Farbpalette zu aktualisieren, lies die [Pack-Dokumentation](/docs/v2/pack).
+Wie Sie eine Farbpalette aktualisieren, erfahren Sie in der [Dokumentation zu Paketen](/docs/v2/pack).
 
-The Pen, Shape, and Polygon tools also offer solid, gradient, image, and SVG paint for strokes and fills. See [Paints](../paints/) for when to use each type and how its controls work.
+Die Werkzeuge Stift, Form und Polygon unterstützen für Striche und Füllungen auch einzelne Farben, Farbverläufe, Bilder und SVG-Dateien. Unter [Linien und Füllungen](../paints/) erfahren Sie, wann sich die einzelnen Varianten eignen und wie Sie sie einstellen.
 
-## Farb-Werkzeugleiste
+## Farbleiste
 
-![Farbe Symbolleiste](color_toolbar.png)
+![Farbleiste](color_toolbar.png)
 
-Wenn dies in den Einstellungen aktiviert ist, wird eine Farb-Symbolleiste angezeigt, sobald ein einfärbbares Werkzeug ausgewählt ist.
-Mit dieser Symbolleiste können Sie schnell eine Farbe aus einer vordefinierten Farbauswahl wählen. Click on the plus
-icon to select a custom color.
+Wenn Sie die Farbleiste in den Einstellungen aktivieren, erscheint sie bei Werkzeugen, für die sich eine Farbe festlegen lässt.
+In der Farbleiste können Sie schnell eine der vorgegebenen Farben auswählen. Klicken Sie auf das Pluszeichen, um eine eigene Farbe auszuwählen.
 
-## Farbe picker overlay
+## Farbauswahlfenster
 
-![Farbe picker overlay](color_picker_overlay.png)
+![Farbauswahlfenster](color_picker_overlay.png)
 
-This overlay can be opened by clicking on a property tile that is colorable, for example inside the
-properties panel of the pen tool. Klicken Sie auf eine Farbe, um sie auszuwählen. Click on the custom button to open
-the custom color picker.
+Klicken Sie auf eine Eigenschaft mit Farbauswahl, etwa in den Eigenschaften des Stiftwerkzeugs, um dieses Fenster zu öffnen. Klicken Sie auf eine Farbe, um sie auszuwählen. Klicken Sie auf „Benutzerdefiniert“, um eine eigene Farbe festzulegen.
 
-If you want to delete a color from the palette, right click on it (or long press on touch devices)
-and select delete.
+Um eine Farbe aus der Palette zu entfernen, klicken Sie mit der rechten Maustaste darauf oder halten Sie sie auf einem Touchscreen gedrückt und wählen Sie „Löschen“.
 
-### Custom Farbe picker
+### Benutzerdefinierte Farbauswahl
 
-![Custom Farbe picker](color_picker.png)
+![Benutzerdefinierte Farbauswahl](color_picker.png)
 
-Hier können Sie jede gewünschte Farbe auswählen. Links sehen Sie ein Farbrad. Under it you can
-select the brightness of the color.
-Hinweis: Wenn Sie unten eine dunklere Farbe auswählen, wird die Auswahl im Farbrad ungenauer.
+Hier können Sie eine beliebige Farbe festlegen. Links sehen Sie einen Farbkreis. Darunter stellen Sie die Helligkeit ein.
+Je dunkler Sie die Farbe unten einstellen, desto ungenauer wird die Auswahl im Farbkreis.
 
-Unter dem Helligkeitsregler sehen Sie eine Vorschau der ausgewählten Farbe. You can also enter a hex
-code to select a color. It is specified as `#RRGGBB`, where `RR` is the red value, `GG` is the green
-value, and `BB` is the blue value in hexadecimal notation.
+Unter dem Helligkeitsregler sehen Sie eine Vorschau der ausgewählten Farbe. Sie können die Farbe auch als Hexadezimalcode eingeben. Im Format `#RRGGBB` stehen `RR` für den Rot-, `GG` für den Grün- und `BB` für den Blauanteil, jeweils als Hexadezimalzahl.
 
-Rechts sehen Sie die Rot-, Grün- und Blauwerte, aus denen die Farbe besteht. These values can be
-changed by dragging the sliders or by entering a value between 0 and 255. Pin the color to add it to
-the color palette.
+Rechts sehen Sie die Rot-, Grün- und Blauanteile der Farbe. Verschieben Sie die Regler oder geben Sie jeweils einen Wert zwischen 0 und 255 ein. Heften Sie die Farbe an, um sie der Farbpalette hinzuzufügen.
 
-You can use the buttons above to toggle between RGB, HSV, and HSL views.
+Mit den Schaltflächen oben wechseln Sie zwischen den Ansichten RGB, HSV und HSL.
 
-Clicking the Eye dropper button adds the [Eye dropper tool](../tools/eye_dropper) as
-a [temporary tool](../tools#temporary-tools).
+Mit der Pipetten-Schaltfläche fügen Sie die [Pipette](../tools/eye_dropper) als [temporäres Werkzeug](../tools#temporary-tools) hinzu.

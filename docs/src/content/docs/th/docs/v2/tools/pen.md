@@ -1,69 +1,67 @@
 ---
-title: Pen tool
+title: เครื่องมือ «ปากกา»
 ---
 
-With this tool you can draw strokes on the infinite canvas!
+เครื่องมือนี้ให้คุณวาดเส้นบนผืนผ้าใบไร้ขอบเขตได้!
 
-Strokes are the lines that you draw using the pen.
+เส้นคือรอยที่คุณวาดด้วยปากกา
 
-Choose a solid color, gradient, image, or SVG for the stroke and fill in the tool properties. See [Paints](../../paints/) for the settings of each type.
+เลือกสีพื้น การไล่สี รูปภาพ หรือ SVG สำหรับเส้นและสีเติมในคุณสมบัติเครื่องมือ ดูการตั้งค่าแต่ละประเภทได้ที่[การลงสี](../../paints/)
 
-This tool has many properties, as you can make a highlighter using the pen tool!
+เครื่องมือนี้มีคุณสมบัติมากมาย คุณทำปากกาเน้นข้อความจากเครื่องมือปากกาได้ด้วย!
 
-## How to ~~Pen~~ Highlighter
+## วิธีใช้~~ปากกา~~ ปากกาเน้นข้อความ
 
-The pen tool can be used as a highlighter if you want!
+คุณใช้เครื่องมือปากกาเป็นปากกาเน้นข้อความได้!
 
-### Follow these steps or the video below
+### ทำตามขั้นตอนนี้หรือดูวิดีโอด้านล่าง
 
-First, add a new pen tool into the toolbar
+เริ่มจากเพิ่มเครื่องมือปากกาใหม่ลงในแถบเครื่องมือ
 
-1. Press the + button in the toolbar!
-2. Add a pen
-3. Hold the new pen icon to move it
-   - Note: when moving any tool, make sure to modify the settings in the behaviors tab to make sure
-     the correct tool is activated for each input
+1. กดปุ่ม + บนแถบเครื่องมือ
+2. เพิ่มปากกา
+3. กดไอคอนปากกาใหม่ค้างไว้เพื่อย้าย
+   - หมายเหตุ เมื่อย้ายเครื่องมือ อย่าลืมปรับการตั้งค่าในแท็บพฤติกรรมเพื่อให้อินพุตแต่ละแบบเรียกใช้เครื่องมือที่ถูกต้อง
 
-Then, modify the new pen
+จากนั้นปรับแต่งปากกาใหม่
 
-1. Open the properties panel of the new pen by pressing it again
-2. Rename the pen by double tapping the tool's name.
-3. After renaming the pen to highlighter, change the icon to match the highlighter look by pressing
-   the icon
+1. กดปากกาใหม่อีกครั้งเพื่อเปิดแผงคุณสมบัติ
+2. แตะชื่อเครื่องมือสองครั้งเพื่อเปลี่ยนชื่อปากกา
+3. หลังเปลี่ยนชื่อปากกาเป็นปากกาเน้นข้อความแล้ว ให้กดไอคอนเพื่อเปลี่ยนเป็นรูปปากกาเน้นข้อความ
 
-Finally, after modifying the tool's appearance. It's time to modify the properties!
+สุดท้าย เมื่อปรับแต่งรูปลักษณ์ของเครื่องมือแล้ว ก็ได้เวลาปรับคุณสมบัติ!
 
-1. Change the stroke width to a big number, for example, 50.
-   Highlighters have big strokes after all
-2. Set thinning to 0.  
-   Highlighters don't have variable stroke width.
-3. Also set the smoothing to 0.  
-   Smoothing is something that highlighters never make.
-4. Set the streamline to MAX (1)  
-   to make the highlighter's strokes look more like lines :]
-5. Change the [paint alpha](../../paints/#solid-color) to 50 or similar.
-   this makes sure the strokes under the highlighting are visible.
+1. ตั้งความกว้างเส้นเป็นค่ามาก ๆ เช่น 50
+   เพราะปากกาเน้นข้อความต้องมีเส้นหนา
+2. ตั้งค่าการทำเส้นบางเป็น 0
+   ปากกาเน้นข้อความมีความกว้างเส้นคงที่
+3. ตั้งค่าการปรับเส้นให้เรียบเป็น 0 ด้วย
+   ปากกาเน้นข้อความไม่จำเป็นต้องปรับเส้นให้เรียบ
+4. ตั้งค่าการปรับแนวเส้นเป็นค่าสูงสุด (1)
+   เพื่อให้เส้นที่เน้นดูตรงยิ่งขึ้น :]
+5. เปลี่ยน[ค่าอัลฟาของสี](../../paints/#solid-color)เป็น 50 หรือค่าใกล้เคียง
+   เพื่อให้ยังเห็นเส้นที่อยู่ใต้สีเน้นข้อความ
 
-### This video demonstrates how to apply the guide above
+### วิดีโอนี้สาธิตขั้นตอนข้างต้น
 
 <video controls width="600">
   <source src="/vid/How2Highlighter.mp4" type="video/mp4" />
-  
-  Your browser does not support the video tag.
+
+  เบราว์เซอร์ของคุณไม่รองรับแท็กวิดีโอ
 </video>
 
-**Congratulations, you now have a highlighter!**
+**ยินดีด้วย คุณมีปากกาเน้นข้อความแล้ว!**
 
-## Configuration
+## การตั้งค่า
 
-|            Property |                                 Default                                | คำอธิบาย                                                                                                                                |
-| ------------------: | :--------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
-|   ขึ้นอยู่กับการซูม |                                 ไม่จริง                                | This will change the stroke width based on the zoom level.                                                              |
-|       Combine paths |                                 ไม่จริง                                | This will merge all strokes it touches into one path                                                                                    |
-|       ตรวจจับรูปทรง | false (Delay: 0.5s) | This will try to detect shapes while drawing. If a shape is detected, it will be replaced by the shape. |
-| ความกว้างของเส้นขีด |                                    5                                   | The width of the stroke                                                                                                                 |
-|        การลดความหนา |                           0.4                          | This effect of pressure on the stroke size                                                                                              |
-|           ความเรียบ |                           0.5                          | This will smooth the edges of the stroke.                                                                               |
-|           เส้นเรียว |                           0.3                          | How much the pen will follow the movement of the mouse.                                                                 |
-|              Stroke |                 Solid Color (Black)                 | [Paint](../../paints/) used along the pen path.                                                                         |
-|                เติม |              Solid Color (Transparent)              | [Paint](../../paints/) used inside an enclosed path.                                                                    |
+|                คุณสมบัติ |                          ค่าเริ่มต้น                          | คำอธิบาย                                                                         |
+| -----------------------: | :-----------------------------------------------------------: | :------------------------------------------------------------------------------- |
+|        ขึ้นอยู่กับการซูม |                             false                             | ปรับความกว้างเส้นตามระดับการซูม                                                  |
+|               รวมเส้นทาง |                             false                             | รวมเส้นทั้งหมดที่สัมผัสเป็นเส้นทางเดียว                                          |
+|            ตรวจจับรูปทรง | ปิด (หน่วงเวลา 0.5 วินาที) | พยายามตรวจจับรูปร่างขณะวาด หากตรวจพบรูปร่าง แอปจะแทนที่เส้นที่วาดด้วยรูปร่างนั้น |
+|      ความกว้างของเส้นขีด |                               5                               | ความกว้างของเส้น                                                                 |
+|             การลดความหนา |                      0.4                      | ผลของแรงกดต่อขนาดเส้น                                                            |
+|                ความเรียบ |                      0.5                      | ทำให้ขอบเส้นเรียบขึ้น                                                            |
+| การรักษาเสถียรภาพของเส้น |                      0.3                      | กำหนดว่าปากกาจะเคลื่อนตามเมาส์มากเพียงใด                                         |
+|                     เส้น |                สีพื้น (สีดำ)               | [การลงสี](../../paints/)ตามเส้นทางปากกา                                          |
+|                     เติม |              สีพื้น (โปร่งใส)              | [การลงสี](../../paints/)ภายในเส้นทางปิด                                          |

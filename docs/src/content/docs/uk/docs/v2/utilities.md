@@ -1,29 +1,29 @@
 ---
-title: Utilities
+title: Допоміжні інструменти
 ---
 
-Open the document settings with the wrench button beside the toolbar. The Utilities panel contains **File**, **Toolbars**, and **Camera** tabs.
+Відкрийте налаштування документа кнопкою з гайковим ключем поруч із панеллю інструментів. На панелі допоміжних інструментів є вкладки **Файл**, **Панелі інструментів** і **Камера**.
 
 :::note
 
-Canvas controls are documented separately:
+Керування полотном описано окремо:
 
-- [Background](/docs/v2/background)
-- [Grid](/docs/v2/tools/grid)
-- [Ruler](/docs/v2/tools/ruler)
+- [Фон](/docs/v2/background)
+- [Сітка](/docs/v2/tools/grid)
+- [Лінійка](/docs/v2/tools/ruler)
 
 :::
 
 ## Файл
 
-Use **Description** to add a short summary of the document. The **Capture thumbnail** row takes a preview from the current viewport for the file browser. Its crop button opens a dialog for choosing the thumbnail region more precisely.
+У полі **Опис** додайте короткий виклад змісту документа. У рядку **Створити мініатюру** можна зробити знімок поточної області перегляду для файлового менеджера. Кнопка обрізання відкриває вікно точнішого вибору ділянки для мініатюри.
 
-The encryption row shows whether the document is encrypted. Select **Encrypt** to set a password, or **Unencrypt** to remove encryption after confirming the action. Keep the password available when you need to open the encrypted file again.
+Рядок шифрування показує, чи зашифровано документ. Виберіть **Зашифрувати**, щоб установити пароль, або **Зняти шифрування** та підтвердьте дію, щоб вилучити шифрування. Збережіть пароль, щоб знову відкрити зашифрований файл.
 
-## Toolbars {#toolbars}
+## Панелі інструментів {#toolbars}
 
-This tab lists toolbar layouts stored in your packs. Search or filter by pack, then select a layout to replace the document's current tools. If the current toolbar differs from every saved layout, it appears as **Custom**. Select **Custom** to save that arrangement into a pack for reuse. You can also [add and reorder individual tools](../intro/#customizing-the-toolbar) without saving a layout.
+На цій вкладці перелічено макети панелей інструментів із ваших наборів. Знайдіть або відфільтруйте макети за набором і виберіть один, щоб замінити поточні інструменти документа. Якщо поточна панель не збігається з жодним збереженим макетом, вона позначена як **Власна**. Виберіть **Власна**, щоб зберегти цей макет у наборі для повторного використання. Ви також можете [додавати окремі інструменти й змінювати їх порядок](../intro/#customizing-the-toolbar) без збереження макета.
 
-## Camera {#camera}
+## Камера {#camera}
 
-Use **Position** to jump to canvas coordinates, **Zoom** to set the view scale, and **Rotation** to turn the view by a precise angle. These change the camera view, not the position or rotation of the elements on the canvas. Save a view you want to revisit as a [waypoint](../waypoints/).
+Скористайтеся параметром **Положення** для переходу до координат на полотні, **Масштаб** для зміни масштабу й **Поворот** для повороту на точний кут. Ці параметри змінюють вигляд із камери, не впливаючи на положення чи поворот елементів полотна. Збережіть вигляд, до якого хочете повернутися, як [орієнтир](../waypoints/).

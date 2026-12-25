@@ -2,58 +2,58 @@
 title: Configuració
 ---
 
-Open **Settings** with the gear button on the Home view or from the Butterfly menu in a document. Use the search field to find a setting by name. Many settings pages also have a reset action for returning that section to its defaults.
+Obre **Configuració** amb el botó de l’engranatge de la vista d’inici o des del menú Butterfly d’un document. Fes servir el camp de cerca per trobar un ajust pel nom. Moltes pàgines de configuració també tenen una opció per restablir els valors predeterminats de la secció.
 
-## General and Personalization
+## General i personalització
 
-**General** shows the current version and links to release notes, support, source code, and project information. **Personalization** controls the app's theme, design, language, interface density, high contrast mode, and the native title bar where available.
+**General** mostra la versió actual i enllaços a les notes de la versió, l’assistència, el codi font i la informació del projecte. **Personalització** controla el tema, el disseny, la llengua, la densitat de la interfície, el mode de contrast alt i la barra de títol nativa quan està disponible.
 
-Use **Copy system information** to copy the Butterfly version, available device and operating system details, and reported RAM. **Report a bug** lets you review these details and choose whether to include them in the GitHub form. The **Relevant log output** field includes system details, the current error and stack trace when available, and up to three warnings or errors from the last five minutes. Long entries are shortened. Remove private details from the preview before opening GitHub. The link sends the included details to Linwood and GitHub.
+Fes servir **Copia la informació del sistema** per copiar la versió de Butterfly, les dades disponibles del dispositiu i del sistema operatiu i la memòria RAM indicada. **Informa d’un error** et permet revisar aquestes dades i triar si les vols incloure al formulari de GitHub. El camp **Registres rellevants** inclou dades del sistema, l’error actual i la traça de la pila quan estan disponibles, i fins a tres avisos o errors dels darrers cinc minuts. Les entrades llargues s’escurcen. Treu les dades privades de la previsualització abans d’obrir GitHub. L’enllaç envia les dades incloses a Linwood i GitHub.
 
 ## Comportaments
 
-Choose whether Butterfly saves automatically, saves after a delay, keeps a visible Save button, or requires manual saving. If you choose delayed autosave, set the delay here too. You can also choose what opens at startup and whether the app starts in full screen.
+Tria si Butterfly desa automàticament, espera un temps abans de desar, manté visible el botó Desa o requereix que desis manualment. Si tries el desament automàtic amb retard, indica aquí també el temps d’espera. També pots triar què s’obre en iniciar l’aplicació i si s’inicia a pantalla completa.
 
-The **Document states** page under Behaviors controls which editor state Butterfly remembers between sessions. It can remember the current page, camera position, locks, selected tool, navigator, layers, and areas. These are view and editing preferences; they are separate from the document content itself.
+La pàgina **Estats del document**, dins de Comportament, determina quins aspectes de l’estat de l’editor recorda Butterfly entre sessions. Pot recordar la pàgina actual, la posició de la càmera, els bloquejos, l’eina seleccionada, el navegador, les capes i les àrees. Aquestes preferències de visualització i edició són independents del contingut del document.
 
-**Automatic thumbnail framing** chooses how **Update thumbnail on close** captures the last active page. **Whole page content** is the default and fits all visible content into the thumbnail. Choose **Last viewport** to capture the view you left on screen. Automatic updates start enabled for newly created documents; manually capturing a thumbnail disables them for that document.
+L’**enquadrament automàtic de la miniatura** determina com captura l’última pàgina activa l’opció **Actualitza la miniatura en tancar**. **Tot el contingut de la pàgina** és l’opció predeterminada i ajusta tot el contingut visible a la miniatura. Tria **Última vista** per capturar la vista que has deixat a la pantalla. Les actualitzacions automàtiques estan activades inicialment als documents nous. Si captures una miniatura manualment, es desactiven per a aquell document.
 
-**Collaboration options** sets the default toolbar, page, area, cursor, and live preview behavior for new [collaboration sessions](../collaboration/#collaboration-options).
+**Opcions de col·laboració** determina el comportament predeterminat de la barra d’eines, la pàgina, l’àrea, el cursor i les previsualitzacions en directe a les noves [sessions de col·laboració](../collaboration/#collaboration-options).
 
-Other Behavior settings control canvas navigation, rendering, and how imported material is placed. For example, **Spread to pages** affects page based imports, while **Image scale** changes the size used for imported images.
+Altres opcions de Comportament controlen la navegació pel llenç, la renderització i la col·locació del material importat. Per exemple, **Distribueix en pàgines** afecta les importacions per pàgines i **Escala de la imatge** canvia la mida de les imatges importades.
 
-### Image cache size
+### Mida de la memòria cau d’imatges
 
-**Settings → Behaviors → Image cache size** limits how much memory Butterfly uses to cache images **per open document**. A larger cache can make scrolling through image-heavy notes smoother.
+**Configuració → Comportament → Mida de la memòria cau d’imatges** limita la memòria que Butterfly dedica a la memòria cau d’imatges **per cada document obert**. Una memòria cau més gran pot fer més fluid el desplaçament per notes amb moltes imatges.
 
-By default, **Automatic** chooses a limit based on the RAM your device reports. This can be slightly less than the advertised capacity.
+Per defecte, l’opció **Automàtica** tria un límit segons la memòria RAM que indica el dispositiu. Aquesta xifra pot ser lleugerament inferior a la capacitat anunciada.
 
-| Typical device RAM | Reported RAM       | Automatic limit per document |
-| ------------------ | ------------------ | ---------------------------: |
-| 4 GB or less       | Below 5 GiB        |                      128 MiB |
-| 6 GB               | 5 to under 7 GiB   |                      192 MiB |
-| 8 GB               | 7 to under 10 GiB  |                      256 MiB |
-| 12 GB              | 10 to under 14 GiB |                      384 MiB |
-| 16 GB or more      | 14 GiB or more     |                      512 MiB |
+| RAM habitual del dispositiu | RAM detectada           | Límit automàtic per document |
+| --------------------------- | ----------------------- | ---------------------------: |
+| 4 GB o menys                | Menys de 5 GiB          |                      128 MiB |
+| 6 GB                        | De 5 a menys de 7 GiB   |                      192 MiB |
+| 8 GB                        | De 7 a menys de 10 GiB  |                      256 MiB |
+| 12 GB                       | De 10 a menys de 14 GiB |                      384 MiB |
+| 16 GB o més                 | 14 GiB o més            |                      512 MiB |
 
-If Butterfly can't detect the device's RAM, it uses 128 MiB.
+Si Butterfly no pot detectar la memòria RAM del dispositiu, fa servir 128 MiB.
 
-To set your own limit, drag the slider or enter an exact value in MiB. **Extended range** lets you drag to higher values without changing the current selection. Choose **Automatic** to restore the recommended limit, then select **Save**.
+Per definir el teu propi límit, arrossega el control lliscant o introdueix un valor exacte en MiB. **Interval ampliat** permet arribar a valors més alts amb el control lliscant sense canviar la selecció actual. Tria **Automàtica** per restablir el límit recomanat i selecciona **Desa**.
 
-## Inputs and View {#inputs-and-view}
+## Entrades i visualització {#inputs-and-view}
 
-**Inputs** has separate Mouse, Touch, Keyboard, and Stylus pages. Assign tool activators and document actions, adjust input sensitivity, and use the pointer test to inspect input events. See [Shortcuts](../shortcuts/) and [Stylus support](../stylus-support/) for detailed controls.
+**Entrades** té pàgines independents per a Ratolí, Tacte, Teclat i Llapis digital. Assigna activadors d’eines i accions del document, ajusta la sensibilitat de les entrades i fes servir la prova del punter per examinar els esdeveniments d’entrada. Consulta [Dreceres](../shortcuts/) i [Compatibilitat amb llapis digitals](../stylus-support/) per conèixer els controls en detall.
 
-**View** changes the layout of the editor: zoom controls, properties panel, toolbar position and size, navigation rail, and navigator previews. Its Home section controls file thumbnails and whether file extensions are shown. These settings affect the interface across documents; the [Utilities camera tab](../utilities/#camera) changes the view of the current document.
+**Visualització** canvia la disposició de l’editor: els controls de zoom, el tauler de propietats, la posició i la mida de la barra d’eines, la barra lateral de navegació i les previsualitzacions del navegador. La secció Inici controla les miniatures dels fitxers i si se’n mostren les extensions. Aquests ajustos afecten la interfície de tots els documents. La [pestanya Càmera d’Utilitats](../utilities/#camera) canvia la vista del document actual.
 
-**Camera controls** can be **Temporary on mobile** (the default), **Hidden**, **Temporary**, or **Always**. Temporary controls appear when you zoom or rotate and fade out after five seconds of inactivity. They stay visible while you interact with the controls or edit a value. Temporary on mobile keeps the controls always visible on larger screens. Choose their position, layout, and rotation display separately in View.
+Les opcions dels **controls de la càmera** són **Temporals al mòbil** (predeterminada), **Ocults**, **Temporals** i **Sempre**. Els controls temporals apareixen quan canvies el zoom o gires la vista i s’esvaeixen al cap de cinc segons d’inactivitat. Es mantenen visibles mentre els fas servir o edites un valor. Amb l’opció Temporals al mòbil, els controls sempre són visibles a les pantalles més grans. A Visualització pots triar per separat la posició, la disposició i la manera de mostrar la rotació.
 
-## Data and Connections {#data-and-connections}
+## Dades i connexions {#data-and-connections}
 
-**Data** contains backup and data directory options, template and pack management, file export, and settings import, export, or reset. Before changing the data directory, see [Storage](../storage/#data-directory) for where Butterfly keeps documents and reusable assets.
+**Dades** inclou les opcions de còpia de seguretat i del directori de dades, la gestió de plantilles i paquets, l’exportació de fitxers i la importació, exportació o reinicialització de la configuració. Abans de canviar el directori de dades, consulta [Emmagatzematge](../storage/#data-directory) per saber on desa Butterfly els documents i els recursos reutilitzables.
 
-**Connections** manages external storage on supported native platforms. Add a connection, choose the default connection, or open one to manage it. See [Remote storage](../storage/#remote) for the WebDAV setup steps and offline sync behavior. Connections are unavailable in the web app.
+**Connexions** gestiona l’emmagatzematge extern a les plataformes natives compatibles. Afegeix una connexió, tria la predeterminada o obre’n una per gestionar-la. Consulta [Emmagatzematge remot](../storage/#remote) per saber com configurar WebDAV i com funciona la sincronització sense connexió. Les connexions no estan disponibles a l’aplicació web.
 
-## Experiments and Logs
+## Experiments i registres
 
-**Experiments** contains optional features that may change, including [Collaboration](../collaboration/). **Logs** provides diagnostic information when you need to investigate a problem or report a bug.
+**Experiments** inclou funcions opcionals que poden canviar, com ara la [col·laboració](../collaboration/). **Registres** proporciona informació de diagnòstic per investigar problemes o comunicar errors.

@@ -2,210 +2,235 @@
 title: Genvägar
 ---
 
-Shortcuts are a way to map specific inputs to an action that influences the editor.
+Med genvägar kan du koppla en viss inmatning till en åtgärd i redigeraren.
 
-## Configure shortcuts {#configure}
+## Konfigurera kortkommandon {#configure}
 
-To begin, go to `Settings` → `Inputs` and then select the input method you want to configure, such
-as `Mouse`, `Touch`, `Keyboard` or `Stylus`. You will be presented with a list of configurable inputs
-and the actions they are currently mapped to.
+Börja med att gå till `Inställningar` → `Inmatningsenheter` och välj sedan den inmatningsmetod du vill anpassa,
+till exempel `Mus`, `Pekskärm`, `Tangentbord` eller `Digital penna`. Du ser en lista över inmatningar som kan anpassas
+och de åtgärder som de för närvarande är kopplade till.
 
-These actions are divided into [tool activators](#tool-activators)
-and [document actions](#document-actions).
+Åtgärderna är indelade i [verktygsaktiveringar](#tool-activators)
+och [dokumentåtgärder](#document-actions).
 
-**Note:** Assigning a double- or triple-tap shortcut buffers normal pointer input
-for the corresponding mouse button, touch input, or stylus input. A short single
-tap is released after a 500 ms wait following release. Moving more than 18 logical
-pixels from the initial position releases the buffered input immediately, so
-drawing does not have to wait for the tap timeout. Set both shortcuts for that
-input to `None` to remove this buffering. Keyboard hold shortcuts and two- or
-three-finger tap shortcuts do not enable it.
+**Obs:** När du tilldelar en genväg för dubbel- eller trippeltryck buffras den vanliga pekarinmatningen
+för motsvarande musknapp, pekinmatning eller digitala penna. Ett kort enstaka
+tryck skickas vidare 500 ms efter att du släpper. Om du flyttar pekaren mer än 18 logiska pixlar
+från startpositionen skickas den buffrade inmatningen vidare direkt,
+så du kan börja rita utan att vänta på att tidsgränsen löper ut. Ställ in båda genvägarna för den
+inmatningen på `Ingen` för att stänga av buffringen. Kortkommandon som hålls ned och tryck med två eller
+tre fingrar aktiverar inte buffringen.
 
-## Tool activators {#tool-activators}
+## Aktivera verktyg {#tool-activators}
 
-You can customize your controls by changing which tools your inputs map to.
+Du kan anpassa styrningen genom att ändra vilka verktyg som kopplas till olika inmatningar.
 
-**Note:** Tool activators will be ignored while certain tools are selected, such as the Select tool,
-the Label tool, and the Area tool.
+**Obs:** Verktygsaktiveringar ignoreras medan vissa verktyg är valda, till exempel markeringsverktyget,
+etikettverktyget och områdesverktyget.
 
-- `None`: Nothing will happen when using this input.
-- `Active Tool`: The input will act as the currently selected tool on the toolbar.
-- `Hand Tool`: The input will use the hand tool as a [temporary tool](../tools#temporary-tools),
-  allowing you to move around the canvas.
-- `Presets`: Choose a tool preset from a core or user pack to use as a
-  [temporary tool](../tools#temporary-tools), independently of the toolbar. Shortcut labels show the tool name followed by the pack name. Settings
-  store only the pack and preset path, so updates to the preset also apply to the input.
-- `Specific Tool on Toolbar`: The input will use the specified tool on the toolbar as
-  a [temporary tool](../tools#temporary-tools), based on the position you specify. Positions are
-  counted
-  starting from the left, so if you specify position `1`, the first tool on the left will be
-  selected. See the screenshot below for an example of how position numbers are counted. For
-  information about how to reorder your tools,
-  see [Customizing the Toolbar](../intro/#customizing-the-toolbar).
+- `Ingen`: Ingenting händer när du använder den här inmatningen.
+- `Aktivt verktyg`: Inmatningen använder det verktyg som är valt i verktygsfältet.
+- `Handverktyg`: Inmatningen använder handverktyget som [tillfälligt verktyg](../tools#temporary-tools)
+  så att du kan förflytta dig på ritytan.
+- `Förval`: Välj ett verktygsförval från kärnpaketet eller ett användarpaket som
+  [tillfälligt verktyg](../tools#temporary-tools), oberoende av verktygsfältet. Genvägens etikett visar verktygets namn följt av paketets namn. Inställningarna
+  sparar bara paketet och sökvägen till förvalet, så uppdateringar av förvalet gäller även för inmatningen.
+- `Specifikt verktyg i verktygsfältet`: Inmatningen använder verktyget på den angivna platsen i verktygsfältet som
+  [tillfälligt verktyg](../tools#temporary-tools). Platserna
+  räknas
+  från vänster, så om du anger plats `1` väljs det första verktyget
+  från vänster. Skärmbilden nedan visar hur positionerna numreras. Mer
+  information om hur du ändrar ordningen på verktygen
+  finns i [Anpassa verktygsfältet](../intro/#customizing-the-toolbar).
 
 ![toolbar numrerad](toolbar_numbered.png)
 
-## Document actions {#document-actions}
+## Dokumentåtgärder {#document-actions}
 
-- `None`: Nothing happens
-- `Long press`: Opens the [Context menu](../context_menu)
-- `Search`: Searches the document for pages and tools
-- `Undo`: Triggers the [Undo tool](../tools/undo)
-- `Redo`: Triggers the [Redo tool](../tools/redo)
-- `Background`: Opens the [Background dialog](../background)
-- `Save`: Saves the document state
-- `Change path`: Changes where the document is stored relative to the `Documents` folder
-  in [Data directory](../storage/#data-directory).
-- `Zoom in`: Zooms into the canvas at the current position. See [Camera](../utilities/#camera).
-- `Zoom out`: Zooms out of the canvas at the current position. See [Camera](../utilities/#camera).
-- `Rotate left`: Rotates the canvas counter-clockwise. See [Camera](../utilities/#camera).
-- `Rotate right`: Rotates the canvas clockwise. See [Camera](../utilities/#camera).
-- `Full screen`: Toggles [Full screen](../tools/full_screen)
-- `Hide UI`: Hides everything except the canvas. To leave this view, click the `Exit` button on the
-  bottom right.
-- `Next page`: Navigates to the next [page](../pages)
-- `Previous page`: Navigates to the previous [page](../pages)
-- `Select all`: Selects all elements on the canvas
-- `Paste`: Pastes the clipboard
-- `Tool 1-10`: Switches the active tool to the specified toolbar position
+- `Ingen`: Ingenting händer
+- `Långtryck`: Öppnar [kontextmenyn](../context_menu)
+- `Sök`: Söker efter sidor och verktyg i dokumentet
+- `Ångra`: Aktiverar [verktyget Ångra](../tools/undo)
+- `Gör om`: Aktiverar [verktyget Gör om](../tools/redo)
+- `Bakgrund`: Öppnar [bakgrundsdialogen](../background)
+- `Spara`: Sparar dokumentets tillstånd
+- `Ändra sökväg`: Ändrar var dokumentet sparas i förhållande till mappen `Documents`
+  i [datakatalogen](../storage/#data-directory).
+- `Zooma in`: Zoomar in på den aktuella positionen på ritytan. Se [Kamera](../utilities/#camera).
+- `Zooma ut`: Zoomar ut från den aktuella positionen på ritytan. Se [Kamera](../utilities/#camera).
+- `Rotera vänster`: Roterar ritytan moturs. Se [Kamera](../utilities/#camera).
+- `Rotera höger`: Roterar ritytan medurs. Se [Kamera](../utilities/#camera).
+- `Helskärm`: Växlar [helskärmsläge](../tools/full_screen)
+- `Dölj gränssnitt`: Döljer allt utom ritytan. Lämna vyn genom att klicka på `Avsluta` längst
+  ned till höger.
+- `Nästa sida`: Går till nästa [sida](../pages)
+- `Föregående sida`: Går till föregående [sida](../pages)
+- `Markera alla`: Markerar alla element på ritytan
+- `Klistra in`: Klistrar in innehållet i urklipp
+- `Verktyg 1–10`: Aktiverar verktyget på angiven plats i verktygsfältet
 
-The canvas rotation and zoom step can be changed in `Settings` → `Behaviours`.
+Du kan ändra ritytans rotations- och zoomsteg under `Inställningar` → `Beteenden`.
 
 ---
 
 ## Mus
 
-### Mouse configurations
+### Musinställningar
 
-|                     Egenskap | Standard | Beskrivning                                                                      |
-| ---------------------------: | :------: | :------------------------------------------------------------------------------- |
-| Dölj markören medan du ritar |   true   | Döljer muspekaren medan du ritar, så det täcker inte din stroke. |
+|                     Egenskap | Standard | Beskrivning                                                                        |
+| ---------------------------: | :------: | :--------------------------------------------------------------------------------- |
+| Dölj markören medan du ritar |   true   | Döljer muspekaren medan du ritar så att den inte skymmer strecket. |
 
-### Mouse shortcuts
+### Musgenvägar
 
-**Tool activators**:
+**Aktivera verktyg**:
 
-- `Left`: When holding the left mouse button. Defaults to `Active Tool`
-- `Middle`: When holding the mouse wheel. Defaults to `Hand Tool`
-- `Right`: When holding the right mouse button. Defaults to `Toolbar Position 2`
-- `Back`: When clicking 4th mouse button at the side of some mice.
-- `Forward`: When clicking 5th mouse button at the side of some mice.
+- `Vänster`: När du håller ned vänster musknapp. Standardvärdet är `Aktivt verktyg`
+- `Mitten`: När du håller ned mushjulet. Standardvärdet är `Handverktyg`
+- `Höger`: När du håller ned höger musknapp. Standardvärdet är `Plats i verktygsfältet: 2`
+- `Tillbaka`: När du klickar på den fjärde knappen som finns på sidan av vissa möss.
+- `Framåt`: När du klickar på den femte knappen som finns på sidan av vissa möss.
 
-**Document actions**:
+**Dokumentåtgärder**:
 
-_By default, the mouse document actions are all set to `None`._
+_Som standard är alla dokumentåtgärder för musen inställda på `Ingen`._
 
-- `Double Left`: A double click on the left mouse button
-- `Triple Left`: A triple click on the left mouse button
-- `Double Middle`: A double click on the mouse wheel
-- `Triple Middle`: A triple click on the mouse wheel
-- `Double Right`: A double click on the right mouse button
-- `Triple Right`: A triple click on the right mouse button
-- `Double Back`: A double click on the 4th mouse button at the side of some mice
-- `Triple Back`: A triple click on the 4th mouse button at the side of some mice
-- `Double Forward`: A double click on the 5th mouse button at the side of some mice
-- `Triple Forward`: A triple click on the 5th mouse button at the side of some mice
+- `2× Vänster`: Dubbelklick med vänster musknapp
+- `3× Vänster`: Trippelklick med vänster musknapp
+- `2× Mitten`: Dubbelklick med mushjulet
+- `3× Mitten`: Trippelklick med mushjulet
+- `2× Höger`: Dubbelklick med höger musknapp
+- `3× Höger`: Trippelklick med höger musknapp
+- `2× Tillbaka`: Dubbelklick med den fjärde knappen på sidan av vissa möss
+- `3× Tillbaka`: Trippelklick med den fjärde knappen på sidan av vissa möss
+- `2× Framåt`: Dubbelklick med den femte knappen på sidan av vissa möss
+- `3× Framåt`: Trippelklick med den femte knappen på sidan av vissa möss
 
-## Tryck
+## Pekskärm
 
-### Touch configurations
+### Pekinställningar
 
-|       Egenskap | Standard | Beskrivning                                                                                                 |
-| -------------: | :------: | :---------------------------------------------------------------------------------------------------------- |
-| Input gestures |   true   | Lets you move and zoom the canvas with touch gestures, even while drawing tool is selected. |
-| Flytta på gest |   true   | Låter multi-touch gester flytta duken istället för att interagera med anteckningsinnehåll.  |
+|          Egenskap | Standard | Beskrivning                                                                                                        |
+| ----------------: | :------: | :----------------------------------------------------------------------------------------------------------------- |
+|  Inmatningsgester |   true   | Låter dig flytta och zooma ritytan med pekgester även när du har valt ett ritverktyg.              |
+| Flytta med gester |   true   | Låter gester med flera fingrar flytta ritytan i stället för att påverka innehållet i anteckningen. |
 
-### Touch shortcuts
+### Pekgenvägar
 
-**Tool activators**:
+**Aktivera verktyg**:
 
-- `Touch`: When touching the screen. Defaults to `Active Tool`
+- `Pekskärm`: När du rör vid skärmen. Standardvärdet är `Aktivt verktyg`
 
-**Document actions**:
+**Dokumentåtgärder**:
 
-_By default, the touch document actions are all set to `None`._
+_Som standard är alla dokumentåtgärder för pekskärmen inställda på `Ingen`._
 
-- `Double press action`: A double-tap
-- `Triple press action`: A triple-tap
-- `Two finger tap`: A simultaneous two-finger tap
-- `Three finger tap`: A simultaneous three-finger tap
+- `Åtgärd vid dubbeltryck`: Ett dubbeltryck
+- `Åtgärd vid trippeltryck`: Ett trippeltryck
+- `Tryck med två fingrar`: Ett samtidigt tryck med två fingrar
+- `Tryck med tre fingrar`: Ett samtidigt tryck med tre fingrar
 
-## Keyboard {#keyboard}
+## Tangentbord {#keyboard}
 
-Keyboard actions are divided into the categories hold shortcuts
-for **tool activators**, general and project
-for **document actions**.
+Under **Inställningar → Inmatningsenheter → Tangentbord** använder du **Kortkommandon som hålls ned** för verktygsaktiveringar,
+**Allmänt** och **Projekt** för dokumentåtgärder samt **Etikett** för
+[etikettformatering](#editing-a-label).
 
-### Hold shortcuts
+Välj en åtgärd och tryck på den nya tangentkombinationen. Om en annan åtgärd redan
+använder kombinationen behöver du ändra den kopplingen först. Använd återställningsknappen för att återställa standardvärdet.
+Om en ny standardgenväg efter en uppdatering krockar med en sparad egen genväg
+fortsätter din egen genväg att fungera. Tangentbordsinställningarna visar båda åtgärderna som krockar.
 
-_There is no default configuration. You may add any key mappings
-to **tool activators**._
+### Kortkommandon som hålls ned
+
+_Det finns ingen standardkonfiguration. Du kan koppla valfria tangenter
+till **verktygsaktiveringar**._
 
 ### Allmänt
 
 - `Ctrl` + `N`: Ny fil
 - `Ctrl` + `Shift` + `N`: Ny fil från mallen
-- `Ctrl` + `E`: Exportera fil
-- `Ctrl` + `Shift` + `E`: Export file (text based)
-- `Ctrl` + `Alt` + `Shift` + `E`: Export file as image
-- `Ctrl` + `Shift` + `P`: Export file as PDF
-- `Ctrl` + `Alt` + `E`: Export file as SVG
+- `Ctrl` + `Shift` + `S`: Exportera
+- `Ctrl` + `Shift` + `E`: Exportera som text
+- `Ctrl` + `Alt` + `Shift` + `E`: Exportera som bild
+- `Ctrl` + `Shift` + `P`: Exportera som PDF
+- `Ctrl` + `Alt` + `E`: Exportera som SVG
+- `Ctrl` + `Alt` + `P`: Öppna paket
 - `Ctrl` + `Alt` + `S`: Öppna inställningar
-- `Ctrl` + `Alt` + `S`: Öppna inställningar
-- `Escape`: Escape
+- `Escape`: Esc
 
 ### Projekt
 
-- `Ctrl` + `K`: Open search
+- `Ctrl` + `K`: Öppna sökning
 - `Ctrl` + `Z`: Ångra
 - `Ctrl` + `Y`: Gör om
-- `Ctrl` + `B`: Öppna bakgrundsdialogrutan
+- `Ctrl` + `Shift` + `B`: Öppna dialogrutan för bakgrund
 - `Ctrl` + `S`: Spara
 - `Alt` + `S`: Ändra sökväg
 - `Ctrl` + `+`: Zooma in
 - `Ctrl` + `-`: Zooma ut
-- `Ctrl` + `Shift` + `Left`: Rotate canvas left
-- `Ctrl` + `Shift` + `Right`: Rotate canvas right
-- Hold `Shift` + `Space` and drag with a mouse or stylus: Rotate around the center of the canvas (configurable under Settings → Inputs → Keyboard → Project)
-- `F11`: Full screen
-- `F12`: Hide UI
-- `Arrow Right`: Next slide in presentation
-- `Arrow Left`: Previous slide in presentation
-- `Page Down`: Next page
-- `Page Up`: Previous page
-- `Ctrl` + `Space`: Pause presentation
-- `Ctrl` + `A`: Select all
-- `Ctrl` + `V`: Pastes the clipboard
+- `Ctrl` + `Shift` + `Left`: Rotera vänster
+- `Ctrl` + `Shift` + `Right`: Rotera höger
+- Håll ned `Shift` + `Space` och dra med mus eller digital penna för att rotera runt ritytans mitt (kan ändras under Inställningar → Inmatningsenheter → Tangentbord → Projekt)
+- `F11`: Helskärm
+- `F12`: Dölj gränssnitt
+- `Arrow Right`: Nästa bild
+- `Arrow Left`: Föregående bild
+- `Page Down`: Nästa sida
+- `Page Up`: Föregående sida
+- `Ctrl` + `Space`: Pausa presentation
+- `Ctrl` + `A`: Markera alla
+- `Ctrl` + `V`: Klistra in
 - `Ctrl` + (`1` - `0`): Växla till verktyget
 
-## Stylus
+### Redigera en etikett
 
-### Stylus configurations
+De här kortkommandona fungerar när du redigerar en etikett. I macOS och iOS kan du också
+använda `Command` i stället för `Ctrl` i etikettens standardkortkommandon.
 
-|           Egenskap |              Values              | Beskrivning                                                                                                                             |
-| -----------------: | :------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
-|  Stylus only input | Automatic, Always on, Always off | Prevents accidental marks from your hand or mouse when only stylus input can draw.                                      |
-| Visa endast pennan |            true, false           | Visar en snabb stylus-endast växla i redigeraren efter att Butterfly upptäcker en penna.                                |
-|     Ignorera tryck |       Never, First, Always       | Controls whether a stylus pressure changes the stroke and works around inaccurate pressure readings from some styluses. |
+| Kortkommando           | Formaterad text | Markdown           |
+| ---------------------- | --------------- | ------------------ |
+| `Ctrl` + `B`           | Fet             | Fet                |
+| `Ctrl` + `I`           | Kursiv          | Kursiv             |
+| `Ctrl` + `U`           | Understruken    | —                  |
+| `Ctrl` + `Shift` + `X` | Genomstruken    | Genomstruken       |
+| `Ctrl` + grav accent   | —               | Kod i löpande text |
+| `Ctrl` + `L`           | Vänsterjustera  | —                  |
+| `Ctrl` + `E`           | Centrera        | —                  |
+| `Ctrl` + `R`           | Högerjustera    | —                  |
+| `Ctrl` + `J`           | Justera         | —                  |
 
-### Stylus shortcuts
+Markera text för att formatera den eller använd ett kortkommando innan du skriver. I Markdown omger kortkommandot
+markeringen med formateringstecken eller placerar markören mellan dem.
 
-By default, the stylus is configured to function with the
-following **tool activators**:
+## Digital penna
 
-- `Stylus`: Using the stylus normally. Defaults to `Active Tool`
-- `Inverted Stylus`: Using the stylus in inverted mode. Defaults to the core path eraser preset (existing saved mappings are preserved)
-- `First`: While holding its primary button, if supported. Defaults to  `Toolbar Position 3` (often
-  path-eraser)
-- `Second`: While holding its secondary button, if supported. Defaults to `Toolbar Position 2`
+### Inställningar för pekpenna
 
-_By default, the stylus **document actions** are all set to `None`._
+|                               Egenskap |              Värden              | Beskrivning                                                                                                             |
+| -------------------------------------: | :------------------------------: | :---------------------------------------------------------------------------------------------------------------------- |
+|                   Endast penninmatning | Automatisk, Alltid på, Alltid av | Förhindrar oavsiktliga märken från handen eller musen när det bara går att rita med digital penna.      |
+| Visa reglaget för enbart penninmatning |            true, false           | Visar ett snabbreglage för enbart penninmatning i redigeraren när Butterfly upptäcker en digital penna. |
+|                         Ignorera tryck |      Aldrig, Första, Alltid      | Styr om penntrycket påverkar strecket och kan kompensera för felaktiga tryckvärden från vissa pennor.   |
 
-- `Double Stylus`: Double-tapping using a stylus
-- `Triple Stylus`: Triple-tapping using a stylus
-- `Double Inverted Stylus`: Double-tapping using a stylus in inverted mode
-- `Triple Inverted Stylus`: Triple-tapping using a stylus in inverted mode
-- `Double First`: Double-tapping using a stylus while holding its primary button
-- `Triple First`: Triple-tapping using a stylus while holding its primary button
-- `Double Second`: Double-tapping using a stylus while holding its secondary button
-- `Triple Second`: Triple-tapping using a stylus while holding its secondary button
+### Genvägar för pekpenna
+
+Som standard använder den digitala pennan
+följande **verktygsaktiveringar**:
+
+- `Digital penna`: När du använder pennan som vanligt. Standardvärdet är `Aktivt verktyg`
+- `Omvänd digital penna`: När du använder pennan upp och ned. Standardvärdet är kärnpaketets förval för bansuddgummit (befintliga sparade kopplingar behålls)
+- `Första`: När du håller ned pennans primära knapp, om den stöds. Standardvärdet är `Plats i verktygsfältet: 3` (ofta
+  bansuddgummit)
+- `Andra`: När du håller ned pennans sekundära knapp, om den stöds. Standardvärdet är `Plats i verktygsfältet: 2`
+
+_Som standard är alla **dokumentåtgärder** för den digitala pennan inställda på `Ingen`._
+
+- `2× Digital penna`: Dubbeltryck med digital penna
+- `3× Digital penna`: Trippeltryck med digital penna
+- `2× Omvänd digital penna`: Dubbeltryck med pennan upp och ned
+- `3× Omvänd digital penna`: Trippeltryck med pennan upp och ned
+- `2× Första`: Dubbeltryck med pennans primära knapp nedtryckt
+- `3× Första`: Trippeltryck med pennans primära knapp nedtryckt
+- `2× Andra`: Dubbeltryck med pennans sekundära knapp nedtryckt
+- `3× Andra`: Trippeltryck med pennans sekundära knapp nedtryckt

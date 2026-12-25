@@ -1,12 +1,12 @@
 ---
-title: Stamp tool
+title: Alat «Stempel»
 ---
 
-The stamp tool allows you to add components to your canvas.
-Use an existing [pack](../../pack/) or create one with a reusable [component](../../pack/#components).
+Alat Stempel memungkinkan Anda menambahkan komponen ke kanvas.
+Gunakan [paket](../../pack/) yang sudah ada atau buat paket dengan [komponen](../../pack/#components) yang dapat digunakan kembali.
 
-## Configuration
+## Pengaturan
 
-| Property  | Default   | Deskripsi                                                                                                                                       |
-| --------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Component | Tidak ada | The selected component from a pack to place on the canvas. You can clear the selection in the properties panel. |
+| Properti | Bawaan    | Deskripsi                                                                                                                                        |
+| -------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Komponen | Tidak ada | Komponen yang dipilih dari paket untuk ditempatkan di kanvas. Anda dapat mengosongkan pilihan di panel properti. |

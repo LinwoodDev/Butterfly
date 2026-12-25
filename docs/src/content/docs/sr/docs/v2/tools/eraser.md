@@ -1,25 +1,25 @@
 ---
-title: Eraser tool
+title: Alat «Gumica»
 ---
 
-With this tool you can erase the elements on the paper.
+Ovim alatom možete brisati elemente sa papira.
 
-## Configuration
+## Podešavanja
 
-|           Property |     Default    | Opis                                                                                                                                                                        |
-| -----------------: | :------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|               Mode |     Stroke     | `Stroke` cuts touched portions out of strokes and keeps the remaining fragments. `Path` removes the complete touched path or element.       |
-|    Debljina linije |        5       | The width of the stroke                                                                                                                                                     |
-|       Erase shapes | Touch anywhere | [Erase shapes mode](#erase-shapes-mode)                                                                                                                                     |
-| Erase all elements |      false     | Enables erasure for all elements (e.g. images and barcodes), except for those discussed in Erase shapes. |
+|            Svojstvo |  Podrazumevano | Opis                                                                                                                                                     |
+| ------------------: | :------------: | :------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|               Režim |      Potez     | `Stroke` uklanja dodirnute delove poteza i zadržava preostale delove. `Path` uklanja celu dodirnutu putanju ili element. |
+|     Debljina poteza |        5       | Debljina poteza                                                                                                                                          |
+|        Briši oblike | Dodir bilo gde | [Režim brisanja oblika](#erase-shapes-mode)                                                                                                              |
+| Obriši sve elemente |      false     | Omogućava brisanje svih elemenata, na primer slika i bar-kodova, osim onih opisanih u odeljku Brisanje oblika.                           |
 
-### Erase shapes mode {#erase-shapes-mode}
+### Režim brisanja oblika {#erase-shapes-mode}
 
-Defines which part of a [shape](../shape) or [polygon](../polygon) needs to be touched for it to be
-erased.
+Određuje koji deo [oblika](../shape) ili [mnogougla](../polygon) treba dodirnuti da bi se
+izbrisao.
 
-|                         Mode | Opis                                                                                        |
-| ---------------------------: | :------------------------------------------------------------------------------------------ |
-|           Don't erase shapes | The eraser will not interact with shapes.                                   |
-|    Erase when touching edges | The shape will be erased when the eraser touches any edge.                  |
-| Erase when touching anywhere | The shape will be erased when the eraser is used anywhere inside the shape. |
+|                           Režim | Opis                                                                                |
+| ------------------------------: | :---------------------------------------------------------------------------------- |
+|                 Ne briši oblike | Gumica neće uticati na oblike.                                      |
+|         Obriši pri dodiru ivice | Oblik će se izbrisati kada gumica dodirne bilo koju njegovu ivicu.  |
+| Obriši pri dodiru bilo kog dela | Oblik će se izbrisati kada gumicu upotrebite bilo gde unutar njega. |

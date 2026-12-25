@@ -2,43 +2,33 @@
 title: 图层
 ---
 
-Layers allow you to separate elements from each other and choose which layers are rendered on top of
-others.
+图层可将元素分开，并让您决定哪些图层显示在其他图层上方。
 
-Layers are drawn from bottom to top, so the top layer will be shown above all other layers.
+图层从下往上依次绘制，最上层会显示在其他图层之上。
 
-:::note\[Note]
+:::note
 
-Be aware that [Collections](../tools/collection) are not the same as layers. Collections are a
-lightweight way to group elements, but do not affect the order in which they are rendered.
+请注意，[集合](../tools/collection)与图层不同。集合便于对元素进行简单分组，不会影响绘制顺序。
 
 :::
 
-## The Layers dialog
+## 图层对话框
 
-Open the layer dialog by clicking on the Butterfly button and selecting Layers, or by selecting the
-Layers icon in the Navigation Rail if it is enabled.
+点击 Butterfly 按钮并选择“图层”，或点击已启用的导航栏中的图层图标，即可打开图层对话框。
 
-在这里你可以看到项目中的所有图层。 To create a new layer, use the Create button. To
-show or hide a layer, use the eye button. To reorder the layers, click and drag the handle on the
-right. You can also delete, rename, or duplicate a layer by right-clicking the layer or selecting
-the three dots.
+在这里你可以看到项目中的所有图层。点击“创建”按钮新建图层。点击眼睛按钮可显示或隐藏图层。拖动右侧的手柄可调整图层顺序。右键点击图层或选择三点菜单，还可删除、重命名或复制图层。
 
-## Arrange {#arrange}
+## 安排 {#arrange}
 
-Within a layer you can set the rendering order by arranging the elements using
-the [context menu](../context_menu).
+在同一图层内，可通过[上下文菜单](../context_menu)调整元素的绘制顺序。
 
-|    选项 | 描述                                                                                |
-| ----: | --------------------------------------------------------------------------------- |
-|   前进中 | Renders the selection on top of the first element in front of it. |
-|  向后发送 | Renders the selection under the first element behind it.          |
-|  置于前端 | Renders the selection in front of everything else.                |
-| 发送到背面 | Renders the selection behind everything else.                     |
+|    选项 | 描述          |
+| ----: | ----------- |
+|   前进中 | 将所选内容前移一层。  |
+|  向后发送 | 将所选内容后移一层。  |
+|  置于前端 | 将所选内容移到最前面。 |
+| 发送到背面 | 将所选内容移到最后面。 |
 
-By default, elements within the same layer that were placed later are put in front of elements that
-were placed before them.
-This order stays consistent except when changed via the context menu.
+默认情况下，同一图层中后添加的元素显示在先添加的元素前面。除非通过上下文菜单更改，否则此顺序保持不变。
 
-For moved elements to be placed on top, enable `Bring moved elements to front` in the behaviors
-settings.
+在行为设置中启用`将移动的元素置于顶层`，即可让移动过的元素显示在最前面。

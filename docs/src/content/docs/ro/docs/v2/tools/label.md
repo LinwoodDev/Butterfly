@@ -1,74 +1,79 @@
 ---
-title: Label tool
+title: Etichetă
 ---
 
-With this tool you can add text, Markdown, or mathematical formulas into the infinite canvas.
+Adăugați text, Markdown sau formule matematice pe planșa infinită.
 
-## Modes
+## Moduri
 
-The label tool can be used in different modes:
+Instrumentul Etichetă are mai multe moduri de lucru.
 
-|     Mode | Descriere                                       |
-| -------: | :---------------------------------------------- |
-|     Text | Adds plain text labels.         |
-| Markdown | Adds formatted Markdown labels. |
+|      Mod | Descriere                                              |
+| -------: | :----------------------------------------------------- |
+|     Text | Adaugă etichete cu text îmbogățit.     |
+| Markdown | Adaugă etichete formatate în Markdown. |
 
-## Mathematics
+## Scurtături
 
-You can write mathematical formulas instead of drawing them by using the text label tool.
+Folosiți `Ctrl+B` pentru aldine, `Ctrl+I` pentru cursive și `Ctrl+Shift+X` pentru text tăiat.
+În modul Text, folosiți `Ctrl+U` pentru subliniere. Consultați [scurtăturile pentru etichete](../../shortcuts/#editing-a-label) pentru aliniere, Markdown și modificarea combinațiilor de taste.
 
-The text label tool supports **LaTeX** for defining mathematical formulas.
+## Matematică
 
-## What is LaTeX?
+Instrumentul pentru etichete text vă permite să scrieți formule matematice în loc să le desenați.
 
-LaTeX is a markup language that has many features. You can use it to **write** mathematical formulas in Butterfly.
+Instrumentul pentru etichete text acceptă **LaTeX** pentru formule matematice.
 
-### Why should I write math equations when I can draw them?
+## Ce este LaTeX?
 
-It is up to you, but sometimes a properly formatted mathematical expression is preferred over handwriting.
+LaTeX este un limbaj de marcare cu numeroase funcții. Îl puteți folosi pentru a **scrie** formule matematice în Butterfly.
 
-## How do I apply LaTeX?
+### De ce să tastez ecuații dacă le pot desena?
 
-To apply LaTeX to the text you have written, select the text and then press the math symbol in the toolbar.
+Alegerea vă aparține, dar uneori o expresie matematică bine formatată este mai ușor de citit decât una scrisă de mână.
 
-You need to follow LaTeX syntax for this to work.
+## Cum aplic LaTeX?
 
-## LaTeX syntax
+Pentru a aplica LaTeX, selectați textul scris și apăsați simbolul matematic din bara de instrumente.
 
-To start using LaTeX, you need to know its syntax.
+Pentru ca acest lucru să funcționeze, textul trebuie să respecte sintaxa LaTeX.
 
-A backslash (`\`) must precede any LaTeX command to indicate it is a command.
+## Sintaxa LaTeX
 
-An example command is `\int_{7}^{6}`, which is used to show the integral symbol:
+Pentru a începe să folosiți LaTeX, trebuie să îi cunoașteți sintaxa.
+
+Fiecare comandă LaTeX începe cu o bară oblică inversă (`\`).
+
+De exemplu, comanda `\int_{7}^{6}` afișează semnul integralei.
 
 $$
 \int_{7}^{6}
 $$
 
-### Useful commands
+### Comenzi utile
 
-| Command                                      | Descriere                                                                        | Example                                                             | Example command                           |
-| -------------------------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ----------------------------------------- |
-| `\sqrt[n]{arg}`                             | Square root symbol, or nth root                                                  | $\sqrt[3]{x+1}$ | `\sqrt[3]{x+1}`                          |
-| `\frac{num}{den}`                           | Fraction with numerator and denominator                                          | $\frac{a+1}{b-1}$                                                   | `\frac{a+1}{b-1}`                        |
-| `\stackrel{a}{b}`                           | Places something (`a`) above another (`b`) | $\stackrel{!}{=}$                                                   | `\stackrel{!}{=}`                        |
-| `\left<delimiter>` and `\right<delimiter>` | Scaling delimiters. `\left` must be paired with a `\right`     | $\left( \frac{x}{2} \right)$                     | `\left( \frac{x}{2} \right)`           |
-| `\sum_{lower}^{upper}`                      | Summation symbol with limits                                                     | $\sum_{i=1}^{n} i$                             | `\sum_{i=1}^{n} i`                       |
-| `\mid`                                      | Vertical bar as relation, such as “divides” or conditional                       | $a\mid b$                                                           | `a\mid b`                                |
-| `\prod_{lower}^{upper}`                     | Product symbol with limits                                                       | $\prod_{k=1}^{m} k$                            | `\prod_{k=1}^{m} k`                      |
-| `\int_{a}^{b}`                              | Integral with limits                                                             | $\int_{0}^{1} x^2\,dx$                        | `\int_{0}^{1} x^2\,dx`                  |
-| `\langle` and `\rangle`                    | Angle brackets for inner products or tuples                                      | $\langle v,w\rangle$                                                | `\langle v,w\rangle`                    |
-| `\in` and `\notin`                         | Set membership or not membership                                                 | $x\in A$, $y\notin B$                                               | `x\in A`, `y\notin B`                   |
-| `\forall` and `\exists`                    | Universal or existential quantifiers                                             | $\forall x\in\mathbb{R},\ \exists y$                                | `\forall x\in\mathbb{R},\ \exists y` |
-| `\to`                                       | Right arrow for functions or limits                                              | $f:A\to B$, $x_n\to x$         | `f:A\to B`, `x_n\to x`                  |
+| Comandă                                     | Descriere                                                                                                                                     | Exemplu                                                             | Exemplu de comandă                        |
+| ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ----------------------------------------- |
+| `\sqrt[n]{arg}`                            | Rădăcină pătrată sau de ordinul n                                                                                                             | $\sqrt[3]{x+1}$ | `\sqrt[3]{x+1}`                          |
+| `\frac{num}{den}`                          | Fracție cu numărător și numitor                                                                                                               | $\frac{a+1}{b-1}$                                                   | `\frac{a+1}{b-1}`                        |
+| `\stackrel{a}{b}`                          | Așază `a` deasupra lui `b`                                                                                                                    | $\stackrel{!}{=}$                                                   | `\stackrel{!}{=}`                        |
+| `\left<delimiter>` și `\right<delimiter>` | Delimitatori care se adaptează la dimensiunea conținutului. Fiecare `\left` trebuie asociat cu un `\right`. | $\left( \frac{x}{2} \right)$                     | `\left( \frac{x}{2} \right)`           |
+| `\sum_{lower}^{upper}`                     | Semnul sumei cu limite                                                                                                                        | $\sum_{i=1}^{n} i$                             | `\sum_{i=1}^{n} i`                       |
+| `\mid`                                     | Bară verticală pentru relații precum „divide” sau pentru condiții                                                                             | $a\mid b$                                                           | `a\mid b`                                |
+| `\prod_{lower}^{upper}`                    | Semnul produsului cu limite                                                                                                                   | $\prod_{k=1}^{m} k$                            | `\prod_{k=1}^{m} k`                      |
+| `\int_{a}^{b}`                             | Integrală cu limite                                                                                                                           | $\int_{0}^{1} x^2\,dx$                        | `\int_{0}^{1} x^2\,dx`                  |
+| `\langle` și `\rangle`                    | Paranteze unghiulare pentru produse scalare sau tupluri                                                                                       | $\langle v,w\rangle$                                                | `\langle v,w\rangle`                    |
+| `\in` și `\notin`                         | Apartenență sau neapartenență la o mulțime                                                                                                    | $x\in A$, $y\notin B$                                               | `x\in A`, `y\notin B`                   |
+| `\forall` și `\exists`                    | Cuantificator universal sau existențial                                                                                                       | $\forall x\in\mathbb{R},\ \exists y$                                | `\forall x\in\mathbb{R},\ \exists y` |
+| `\to`                                      | Săgeată spre dreapta pentru funcții sau limite                                                                                                | $f:A\to B$, $x_n\to x$         | `f:A\to B`, `x_n\to x`                  |
 
 ## Configurare
 
-|     Proprietate | Implicit | Descriere                                                                              |
-| --------------: | :------: | :------------------------------------------------------------------------------------- |
-|            Mode |   Text   | The label mode. Available modes are Text and Markdown. |
-|       prim-plan |   Negru  | The text color.                                                        |
-|            Alfa |    255   | Opacity of the foreground color.                                       |
-|           Scala |     2    | The scale of the label.                                                |
-| Depinde de zoom |   fals   | Changes the label size based on the zoom level.                        |
-|     Style sheet | Niciunul | The style sheet used for the label.                                    |
+|     Proprietate | Implicit | Descriere                                                                             |
+| --------------: | :------: | :------------------------------------------------------------------------------------ |
+|             Mod |   Text   | Modul etichetei. Puteți alege între Text și Markdown. |
+|       prim-plan |   Negru  | Culoarea textului.                                                    |
+|            Alfa |    255   | Opacitatea culorii de prim-plan.                                      |
+|           Scară |     2    | Scara etichetei.                                                      |
+| Depinde de zoom |   false  | Modifică dimensiunea etichetei în funcție de nivelul de zoom.         |
+|   Foaie de stil | Niciunul | Foaia de stil aplicată etichetei.                                     |

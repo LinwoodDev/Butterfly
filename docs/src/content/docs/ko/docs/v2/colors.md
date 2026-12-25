@@ -1,49 +1,49 @@
 ---
-title: Color picker
+title: 색상 선택기
 ---
 
-Colors can be selected by using two methods: The color toolbar and the color picker overlay.
+색상은 색상 도구 모음 또는 색상 선택기 오버레이에서 선택할 수 있습니다.
 
-To update the color palette, read the [pack documentation](/docs/v2/pack).
+색상 팔레트를 변경하려면 [팩 문서](/docs/v2/pack)를 참고하세요.
 
-The Pen, Shape, and Polygon tools also offer solid, gradient, image, and SVG paint for strokes and fills. See [Paints](../paints/) for when to use each type and how its controls work.
+펜, 도형, 다각형 도구에서는 획과 채우기에 단색, 그라데이션, 이미지, SVG 페인트를 사용할 수도 있습니다. 각 유형의 용도와 설정 방법은 [페인트](../paints/)를 참고하세요.
 
 ## 색상 도구 모음
 
-![Color toolbar](color_toolbar.png)
+![색상 도구 모음](color_toolbar.png)
 
-If this is enabled in the settings, a color toolbar will be shown when a colorable tool is selected.
-This toolbar allows you to quickly select a color from a predefined set of colors. Click on the plus
-icon to select a custom color.
+설정에서 이 기능을 켜면 색상을 지정할 수 있는 도구를 선택할 때 색상 도구 모음이 표시됩니다.
+이 도구 모음에서는 미리 지정한 색상 중 하나를 빠르게 선택할 수 있습니다. 사용자 지정 색상을 선택하려면 더하기
+아이콘을 클릭하세요.
 
-## Color picker overlay
+## 색상 선택기 오버레이
 
-![Color picker overlay](color_picker_overlay.png)
+![색상 선택기 오버레이](color_picker_overlay.png)
 
-This overlay can be opened by clicking on a property tile that is colorable, for example inside the
-properties panel of the pen tool. Click on a color to select it. Click on the custom button to open
-the custom color picker.
+펜 도구의 속성 패널 등에서 색상을 지정할 수 있는
+속성 타일을 클릭하면 이 오버레이가 열립니다. 원하는 색상을 클릭하여 선택하세요. 사용자 지정 버튼을 클릭하면
+사용자 지정 색상 선택기가 열립니다.
 
-If you want to delete a color from the palette, right click on it (or long press on touch devices)
-and select delete.
+팔레트에서 색상을 삭제하려면 해당 색상을 마우스 오른쪽 버튼으로 클릭하거나 터치 기기에서 길게 누른 뒤
+삭제를 선택하세요.
 
-### Custom color picker
+### 사용자 지정 색상 선택기
 
-![Custom color picker](color_picker.png)
+![사용자 지정 색상 선택기](color_picker.png)
 
-Here you can select any color you want. On the left you can see a color wheel. Under it you can
-select the brightness of the color.
-Note: if you choose a darker color on the bottom, the wheel selection gets less precise.
+여기에서 원하는 색상을 자유롭게 선택할 수 있습니다. 왼쪽에는 색상환이 있습니다. 그 아래에서
+색상의 밝기를 선택할 수 있습니다.
+아래에서 어두운 색상을 선택할수록 색상환의 선택 정밀도가 낮아집니다.
 
-Under the brightness slider you can see a preview of the selected color. You can also enter a hex
-code to select a color. It is specified as `#RRGGBB`, where `RR` is the red value, `GG` is the green
-value, and `BB` is the blue value in hexadecimal notation.
+밝기 슬라이더 아래에는 선택한 색상의 미리보기가 표시됩니다. 16진수 코드를 입력하여
+색상을 선택할 수도 있습니다. 형식은 `#RRGGBB`이며, `RR`은 빨간색, `GG`는 녹색,
+`BB`는 파란색의 값을 16진수로 나타냅니다.
 
-On the right you can see the red, green and blue values that make up the color. These values can be
-changed by dragging the sliders or by entering a value between 0 and 255. Pin the color to add it to
-the color palette.
+오른쪽에는 해당 색상을 구성하는 빨강, 초록, 파랑 값이 표시됩니다. 슬라이더를 드래그하거나
+0부터 255 사이의 값을 입력하여 각 값을 변경할 수 있습니다. 색상을 고정하면
+색상 팔레트에 추가됩니다.
 
-You can use the buttons above to toggle between RGB, HSV, and HSL views.
+위의 버튼으로 RGB, HSV 및 HSL 보기 간에 전환할 수 있습니다.
 
-Clicking the Eye dropper button adds the [Eye dropper tool](../tools/eye_dropper) as
-a [temporary tool](../tools#temporary-tools).
+스포이트 버튼을 클릭하면 [스포이트 도구](../tools/eye_dropper)가
+[임시 도구](../tools#temporary-tools)로 추가됩니다.

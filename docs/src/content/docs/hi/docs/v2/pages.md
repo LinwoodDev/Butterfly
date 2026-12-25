@@ -2,26 +2,26 @@
 title: पेज
 ---
 
-Pages are a way to organize your notes by allowing separate infinite canvases to be contained in a single document.
+पेजों की मदद से आप एक दस्तावेज़ में कई अलग-अलग अनंत कैनवस रखकर अपने नोट व्यवस्थित कर सकते हैं।
 
 :::note
 
-Pages are **not** used to create regions on the infinite canvas. To create canvas regions, use [Areas](../areas).
+अनंत कैनवस पर हिस्से बनाने के लिए पेजों का उपयोग **नहीं** होता। कैनवस पर हिस्से बनाने के लिए [क्षेत्र](../areas) इस्तेमाल करें।
 
 :::
 
-## Open and create pages
+## पेज खोलें और बनाएँ
 
-Open **Pages** from the Butterfly menu or the navigator. Select a page in the list to open it. The create bar offers four positions for a new page: before or after the current page, first, or last.
+Butterfly मेन्यू या नेविगेटर से **पेज** खोलें। सूची में कोई पेज खोलने के लिए उसे चुनें। नया पेज जोड़ने के बार में चार स्थान मिलते हैं: मौजूदा पेज से पहले या बाद में, सबसे पहले या सबसे अंत में।
 
-Each page has its own canvas. Switch between pages to keep separate parts of a note together in one Butterfly document. To mark a location _within_ a page, use a [waypoint](../waypoints/) instead.
+हर पेज का अपना कैनवस होता है। पेज बदलकर आप नोट के अलग-अलग हिस्सों को एक ही Butterfly दस्तावेज़ में रख सकते हैं। पेज के _अंदर_ कोई जगह चिह्नित करने के लिए [वेपॉइंट](../waypoints/) इस्तेमाल करें।
 
-## Organize pages
+## पेज व्यवस्थित करें
 
-Drag a page in the list to change its order. Open a page's menu to duplicate it, select it, or delete it. You can also edit its name directly in the list. The current page cannot be deleted from its own menu.
+सूची में पेज खींचकर उसका क्रम बदलें। पेज की कॉपी बनाने, उसे चुनने या हटाने के लिए उसका मेन्यू खोलें। आप सूची में सीधे उसका नाम भी बदल सकते हैं। मौजूदा पेज को उसके अपने मेन्यू से नहीं हटा सकते।
 
-To create folders of pages, add a `/` in the name of a page, such as `Chapter 1/Notes`. The Pages navigator shows **Chapter 1** as a folder. Open that folder to reach **Notes**, and use the location field or up button to move between folders. Renaming a page with another slash path moves it within the page list.
+पेजों के फ़ोल्डर बनाने के लिए पेज के नाम में `/` जोड़ें, जैसे `Chapter 1/Notes`। पेज नेविगेटर में **Chapter 1** फ़ोल्डर के रूप में दिखता है। **Notes** तक पहुँचने के लिए वह फ़ोल्डर खोलें। फ़ोल्डरों के बीच जाने के लिए स्थान फ़ील्ड या ऊपर बटन इस्तेमाल करें। पेज का नाम बदलकर उसमें स्लैश वाला दूसरा पथ लिखने पर पेज सूची में उसका स्थान बदल जाता है।
 
-For bulk operations, select a page from its menu or long press it to enter selection mode. You can then select more pages and delete the selection. The page number toggle shows internal page numbers and enables the range field for selecting pages by number.
+कई पेजों पर एक साथ काम करने के लिए मेन्यू से एक पेज चुनें या चयन मोड खोलने के लिए पेज को दबाकर रखें। अब आप और पेज चुन सकते हैं और सभी चुने हुए पेज हटा सकते हैं। पेज नंबर स्विच से आंतरिक पेज नंबर दिखते हैं और नंबर के आधार पर पेज चुनने के लिए सीमा फ़ील्ड चालू होती है।
 
-If you need fixed regions for [PDF export](../exporting/#export-a-pdf) or want to restrict edits to part of a canvas, use [areas](../areas/) within a page.
+[PDF निर्यात](../exporting/#export-a-pdf) के लिए तय हिस्से बनाने या संपादन को कैनवस के किसी हिस्से तक सीमित रखने के लिए पेज के अंदर [क्षेत्र](../areas/) इस्तेमाल करें।

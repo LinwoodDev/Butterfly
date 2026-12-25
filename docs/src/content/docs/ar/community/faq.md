@@ -11,9 +11,9 @@ title: الأسئلة المتكررة
 يمكنك تثبيت إصدار الويب بالنقر على زر التثبيت في شريط العنوان.
 بعد ذلك يمكنك استخدام هذا التطبيق دون اتصال.
 
-### الفراشة لا تحمل على الشجاعة
+### لا يتم تحميل Butterfly في متصفح Brave
 
-المستخدمين الشجعان الذين قاموا بتعيين إعداد درع "حظر بصمة الأصابع" إلى "عدواني"، يحتاجون إلى تغييره إلى "قياسي" أو فقط إلى "حظر بصمة الأصابع".
+إذا كنت تستخدم متصفح Brave وضبطت خيار «Block Fingerprinting» في إعدادات الحماية على «Aggressive»، فغيّره إلى «Standard» أو «Block Fingerprinting» فقط.
 انقر على أيقونة الدرع في شريط العنوان لتغيير الإعداد.
 حاول تحديث المتصفح الخاص بك إلى أحدث إصدار.
 
@@ -23,47 +23,47 @@ title: الأسئلة المتكررة
 
 > [#270](https://github.com/LinwoodDev/Butterfly/issues/270)
 
-See [Stylus support](/docs/v2/stylus-support/) for current behavior and workarounds.
+راجع [دعم القلم الرقمي](/docs/v2/stylus-support/) لمعرفة السلوك الحالي والحلول المؤقتة.
 
-أنا أستخدم المدخل الذي يوفره إطار التردد.
-This is the issue to track it: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846).
+أستخدم نظام الإدخال الذي يوفّره إطار عمل Flutter.
+يمكن متابعة المشكلة هنا: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846).
 
-### باترفلاي بطيئ
+### بطء تطبيق Butterfly
 
-يتم تحسين باترفلاي كل تحديث، ولكن في بعض الأحيان قد تكون المشكلة من جهازك.
+يتحسّن Butterfly مع كل تحديث، لكن المشكلة قد تكون أحيانًا في جهازك.
 
 1. أولاً، قم بإيقاف تشغيل وضع توفير الطاقة للجهاز.
 2. ثم قم بتعيين معدل تحديث الشاشة إلى أعلى معدل متاح (إذا كان مدعوماً من قبل جهازك)
 
-وهذا يتيح لـ باترفلاي التحديث بشكل أسرع والاستجابة بشكل أفضل.
+يساعد ذلك Butterfly على تحديث الشاشة بسرعة أكبر وتحسين الاستجابة.
 
-If these steps dont help, please dont hesitate to complain in Matrix (recommended), Discord, or in Github.
+إذا لم تساعدك هذه الخطوات، فلا تتردّد في الإبلاغ عن المشكلة عبر Matrix (موصى به) أو Discord أو GitHub.
 
-### يتم إعادة تشغيل باترفلاي في الخلفية
+### يُعاد تشغيل Butterfly في الخلفية
 
-عطل تحسين البطارية لباترفلاي.  
+عطّل تحسين البطارية لتطبيق Butterfly.
 تحسين البطارية يمنع التطبيقات من العمل بشكل طبيعي في الخلفية لتوفير الطاقة.
 
 عادةً ما تفرض سامسونج، وغيرها من العلامات التجارية، قيودًا صارمة على البطارية بالنسبة للتطبيقات التي تتعطل بشكل متكرر أو تسبب ارتفاع درجة حرارة الجهاز.
 
-إذا كنت لا تعرف كيفية تعطيل تحسين البطارية لباترفلاي، فقد يساعدك هذا الموقع: [لا تقتل تطبيقي!](https://dontkillmyapp.com/)
+إذا لم تعرف كيفية تعطيل تحسين البطارية لتطبيق Butterfly، فقد يساعدك موقع [Don’t Kill My App!](https://dontkillmyapp.com/)
 
 ### دعم iOS
 
 > [#244](https://github.com/LinwoodDev/Butterfly/issues/244)
 
-باترفلاي متاح على iOS كمعاينة. انقر [هنا](https://butterfly.linwood.dev/downloads/ios) لتحميله. انظر [هنا](https://github.com/LinwoodDev/Butterfly/issues/244#issuecomment-1935460878لماذا لا يتوفر في متجر التطبيقات.
+يتوفر Butterfly على iOS بإصدار معاينة. انقر [هنا](https://butterfly.linwood.dev/downloads/ios) لتحميله. يمكنك [هنا](https://github.com/LinwoodDev/Butterfly/issues/244#issuecomment-1935460878) معرفة سبب عدم توفّر التطبيق في App Store.
 
 ## سطح المكتب
 
-### لم يتم التعرف على إدخال Stylus
+### لا يُتعرّف على الإدخال بالقلم الرقمي
 
 > [#238](https://github.com/LinwoodDev/Butterfly/issues/238)
 
-See [Stylus support](/docs/v2/stylus-support/) for current behavior, settings, and issue links.
+راجع [دعم القلم الرقمي](/docs/v2/stylus-support/) للاطّلاع على السلوك الحالي والإعدادات وروابط المشكلات.
 
-أنا أستخدم المدخل الذي يوفره إطار التردد.
-There are already issues to track it:
+أستخدم نظام الإدخال الذي يوفّره إطار عمل Flutter.
+توجد بلاغات لمتابعة المشكلة بالفعل:
 Linux: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
 
 وهذه المسائل قديمة إلى حد ما. يجب أن تعمل نسخة الويب بشكل جيد في الوقت الحالي.

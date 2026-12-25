@@ -1,5 +1,5 @@
 ---
-title: Context Menu
+title: Контекстне меню
 ---
 
 import {Scissors,
@@ -19,25 +19,25 @@ import {Scissors,
 
 } from "@phosphor-icons/react";
 
-To access the Context menu, right-click a selection or use a [long press](../shortcuts#document-actions).
+Щоб відкрити контекстне меню, клацніть виділення правою кнопкою миші або скористайтеся [тривалим натисканням](../shortcuts#document-actions).
 
 ## Дії
 
-The Context menu contains actions that can be executed on the selected elements. Selections with only one element may have special actions specific to that element.
+У контекстному меню зібрано дії, які можна виконати з вибраними елементами. Якщо вибрано лише один елемент, для нього можуть бути доступні особливі дії.
 
-* <Scissors className="inline-icon" /> `Cut` - Deletes the selection and adds it to the clipboard.
-* <Copy className="inline-icon" /> `Copy` - Adds the selection to the clipboard.
-* <CopySimple className="inline-icon" /> `Duplicate` - Creates a duplicate version of the selection to place on the canvas.
-* <Trash className="inline-icon" /> `Delete` - Deletes the selection.
-* <Layout className="inline-icon" /> `Arrange` - [Arrange](../layers#arrange) the order in which the selection is rendered relative to the other elements in its [Layer](../layers).
-* <Wrench className="inline-icon" /> `Operations` - Flips the selection vertically or horizontally and provides renderer-specific operations when available.
-* <Faders className="inline-icon" /> `Properties` - Opens the properties view of the selection. Default properties are position, rotation and shear
-* <Folder className="inline-icon" /> `Change collection` - Changes the [Collection](../tools/collection) this selection belongs to. Here you need to enter the name of the (maybe nonexistent) collection.
-* <Stack className="inline-icon" /> `Move to layer` - Changes the [Layer](../layers) this selection belongs to.
-* <Export className="inline-icon" /> `Export` - Exports the selection as an Image, SVG or PDF.
-* <PlusCircle className="inline-icon" /> `Add to pack` - Adds the selection as an asset to a [Pack](../pack/#adding-a-component-into-a-pack)
+* <Scissors className="inline-icon" /> `Cut` — видаляє виділення й додає його до буфера обміну.
+* <Copy className="inline-icon" /> `Copy` — додає виділення до буфера обміну.
+* <CopySimple className="inline-icon" /> `Duplicate` — створює копію виділення для розміщення на полотні.
+* <Trash className="inline-icon" /> `Delete` — видаляє виділення.
+* <Layout className="inline-icon" /> `Arrange` — дає змогу [змінити порядок](../layers#arrange) відображення виділення відносно інших елементів його [шару](../layers).
+* <Wrench className="inline-icon" /> `Operations` — віддзеркалює виділення по вертикалі чи горизонталі й надає додаткові операції для відповідного засобу відтворення, якщо вони доступні.
+* <Faders className="inline-icon" /> `Properties` — відкриває властивості виділення. Типові властивості — положення, поворот і нахил
+* <Folder className="inline-icon" /> `Change collection` — змінює [колекцію](../tools/collection), до якої належить виділення. Введіть тут назву колекції, навіть якщо її ще не існує.
+* <Stack className="inline-icon" /> `Move to layer` — змінює [шар](../layers), до якого належить виділення.
+* <Export className="inline-icon" /> `Export` — експортує виділення як зображення, SVG або PDF.
+* <PlusCircle className="inline-icon" /> `Add to pack` — додає виділення як ресурс до [набору](../pack/#adding-a-component-into-a-pack)
 
-Special actions:
+Особливі дії:
 
-* <Clipboard className="inline-icon" /> `Paste` - Using long press with the [Select tool](../tools/select) on an empty canvas position pastes the clipboard at that point.
-* <Polygon className="inline-icon" /> `Edit` - Enters edit mode for this specific [Polygon](../tools/polygon)
+* <Clipboard className="inline-icon" /> `Paste` — натисніть і утримуйте порожнє місце на полотні з активним [інструментом «Вибрати»](../tools/select), щоб вставити туди вміст буфера обміну.
+* <Polygon className="inline-icon" /> `Edit` — вмикає режим редагування цього [багатокутника](../tools/polygon)

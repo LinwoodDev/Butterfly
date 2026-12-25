@@ -1,69 +1,66 @@
 ---
-title: Pen tool
+title: Herramienta «Lápiz»
 ---
 
-With this tool you can draw strokes on the infinite canvas!
+Con esta herramienta puedes dibujar trazos en el lienzo infinito.
 
-Strokes are the lines that you draw using the pen.
+Los trazos son las líneas que dibujas con el lápiz.
 
-Choose a solid color, gradient, image, or SVG for the stroke and fill in the tool properties. See [Paints](../../paints/) for the settings of each type.
+En las propiedades de la herramienta, elige un color sólido, un degradado, una imagen o un SVG para el trazo y el relleno. Consulta los ajustes de cada tipo en [Pinturas](../../paints/).
 
-This tool has many properties, as you can make a highlighter using the pen tool!
+El lápiz tiene tantas opciones que puedes convertirlo en resaltador.
 
-## How to ~~Pen~~ Highlighter
+## Cómo usar el ~~lápiz~~ resaltador
 
-The pen tool can be used as a highlighter if you want!
+Puedes usar el lápiz como resaltador.
 
-### Follow these steps or the video below
+### Sigue estos pasos o mira el vídeo de abajo
 
-First, add a new pen tool into the toolbar
+Primero, añade un lápiz a la barra de herramientas.
 
-1. Press the + button in the toolbar!
-2. Add a pen
-3. Hold the new pen icon to move it
-   - Note: when moving any tool, make sure to modify the settings in the behaviors tab to make sure
-     the correct tool is activated for each input
+1. Pulsa el botón + de la barra de herramientas.
+2. Añade un lápiz.
+3. Mantén pulsado el icono del nuevo lápiz para moverlo.
+   - Al mover una herramienta, revisa los ajustes de comportamiento para que cada entrada siga activando la herramienta correcta.
 
-Then, modify the new pen
+A continuación, modifica el nuevo lápiz.
 
-1. Open the properties panel of the new pen by pressing it again
-2. Rename the pen by double tapping the tool's name.
-3. After renaming the pen to highlighter, change the icon to match the highlighter look by pressing
-   the icon
+1. Vuelve a pulsar el lápiz para abrir sus propiedades.
+2. Toca dos veces el nombre de la herramienta para cambiarlo.
+3. Tras cambiar el nombre del lápiz a «Resaltador», pulsa su icono y elige el de un resaltador.
 
-Finally, after modifying the tool's appearance. It's time to modify the properties!
+Ya has terminado de modificar el aspecto de la herramienta. Ahora ajusta sus propiedades.
 
-1. Change the stroke width to a big number, for example, 50.
-   Highlighters have big strokes after all
-2. Set thinning to 0.  
-   Highlighters don't have variable stroke width.
-3. Also set the smoothing to 0.  
-   Smoothing is something that highlighters never make.
-4. Set the streamline to MAX (1)  
-   to make the highlighter's strokes look more like lines :]
-5. Change the [paint alpha](../../paints/#solid-color) to 50 or similar.
-   this makes sure the strokes under the highlighting are visible.
+1. Aumenta el grosor del trazo, por ejemplo, a 50.
+   Los resaltadores dibujan trazos gruesos.
+2. Ajusta el adelgazamiento a 0.
+   El grosor del trazo de un resaltador es constante.
+3. Ajusta también el suavizado a 0.
+   Los resaltadores no suavizan los trazos.
+4. Ajusta la estabilización al máximo (1) para conseguir trazos más rectos.
+5. Ajusta el [valor alfa de la pintura](../../paints/#solid-color) a 50 o un valor similar.
+   Así seguirán viéndose los trazos bajo el resaltado.
 
-### This video demonstrates how to apply the guide above
+### Este vídeo muestra los pasos anteriores
 
 <video controls width="600">
   <source src="/vid/How2Highlighter.mp4" type="video/mp4" />
-  
-  Your browser does not support the video tag.
+
+  Tu navegador no admite la etiqueta de vídeo.
 </video>
 
-**Congratulations, you now have a highlighter!**
+**¡Enhorabuena, ya tienes un resaltador!**
 
 ## Configuración
 
-|           Propiedad |                               Por defecto                              | Descripción                                                                                                                             |
-| ------------------: | :--------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
-| Dependiente de zoom |                                  falso                                 | Esto cambiará el ancho del trazo basado en el nivel de acercamiento.                                                    |
-|      Combinar rutas |                                  falso                                 | This will merge all strokes it touches into one path                                                                                    |
-|  Detección de forma | false (Delay: 0.5s) | This will try to detect shapes while drawing. If a shape is detected, it will be replaced by the shape. |
-|     Ancho del trazo |                                    5                                   | El ancho del trazo                                                                                                                      |
-|         Lanzamiento |                           0.4                          | This effect of pressure on the stroke size                                                                                              |
-|           Suavizado |                           0.5                          | This will smooth the edges of the stroke.                                                                               |
-|          Streamline |                           0.3                          | How much the pen will follow the movement of the mouse.                                                                 |
-|               Trazo |                 Solid Color (Black)                 | [Paint](../../paints/) used along the pen path.                                                                         |
-|            Rellenar |              Solid Color (Transparent)              | [Paint](../../paints/) used inside an enclosed path.                                                                    |
+|                Propiedad |                        Por defecto                        | Descripción                                                                                                                            |
+| -----------------------: | :-------------------------------------------------------: | :------------------------------------------------------------------------------------------------------------------------------------- |
+|      Dependiente de zoom |                           false                           | Ajusta el ancho del trazo según el nivel de zoom.                                                                      |
+|           Combinar rutas |                           false                           | Combina todos los trazos que toca en un solo trazado.                                                                  |
+|       Detección de forma | false (retardo: 0,5 s) | Intenta reconocer formas mientras dibujas. Si se reconoce una forma, sustituye el trazo por esa forma. |
+|          Ancho del trazo |                             5                             | El ancho del trazo                                                                                                                     |
+|              Lanzamiento |                    0.4                    | Efecto de la presión en el grosor del trazo                                                                                            |
+|                Suavizado |                    0.5                    | Suaviza los bordes del trazo.                                                                                          |
+| Estabilización del trazo |                    0.3                    | En qué medida el lápiz sigue el movimiento del ratón.                                                                  |
+|                    Trazo |         Color uniforme (negro)         | [Pintura](../../paints/) aplicada al trazado del lápiz.                                                                |
+|                 Rellenar |      Color uniforme (transparente)     | [Pintura](../../paints/) aplicada dentro de un trazado cerrado.                                                        |

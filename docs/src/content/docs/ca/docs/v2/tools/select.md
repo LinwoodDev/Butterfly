@@ -2,36 +2,36 @@
 title: Seleccioneu l'eina
 ---
 
-Use the Select tool to choose one or more canvas elements, then move, resize, or open their [Context menu](../../context_menu). Choose **Rectangle** mode to drag a rectangular selection region or **Lasso** mode to draw around irregular content.
+Amb l’eina Selecciona, tria un o més elements del llenç per moure’ls, canviar-ne la mida o obrir-ne el [menú contextual](../../context_menu). Tria el mode **Rectangle** per arrossegar una selecció rectangular o el mode **Llaç** per resseguir un contorn irregular.
 
-After selecting an element, open its properties to edit values such as position and rotation. The context menu offers clipboard, arranging, layer, collection, and export actions. If you long press an empty part of the canvas, you can paste clipboard content at that position.
+Després de seleccionar un element, obre’n les propietats per editar valors com ara la posició i la rotació. El menú contextual ofereix accions del porta-retalls, d’ordenació, de capes, de col·leccions i d’exportació. Si mantens premut un punt buit del llenç, hi podràs enganxar el contingut del porta-retalls.
 
-## Configuration
+## Configuració
 
-| Property              |     Default    | Descripció                                                                                                  |
-| --------------------- | :------------: | ----------------------------------------------------------------------------------------------------------- |
-| Mode                  |    Rectangle   | Mode de selecció. Valid are Rectangle and Lasso                                             |
-| Hit mode              | Touch anywhere | [Hit shapes mode](#hit-mode)                                                                                |
-| Proportional resizing |        —       | Expand this section to choose which parts of selected elements should scale proportionally. |
+| Propietat                     |     Per defecte     | Descripció                                                                                                                         |
+| ----------------------------- | :-----------------: | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Mode                          |      Rectangle      | Mode de selecció. Pots triar Rectangle o Llaç                                                                      |
+| Mode de detecció              | Toca qualsevol punt | [Mode de selecció de formes](#hit-mode)                                                                                            |
+| Redimensionament proporcional |          —          | Desplega aquesta secció per triar quines parts dels elements seleccionats han de canviar de mida proporcionalment. |
 
-The **Proportional resizing** section contains two independent options:
+La secció **Canvi de mida proporcional** conté dues opcions independents:
 
-| Option              | Default | Descripció                                                                                                                   |
-| ------------------- | :-----: | ---------------------------------------------------------------------------------------------------------------------------- |
-| Keep aspect ratio   |   Off   | Preserve the selected elements' proportions when resizing. Hold Shift to constrain when off. |
-| Scale stroke widths |   Off   | Scale the width of element strokes proportionally when resizing.                                             |
+| Opció                       | Per defecte | Descripció                                                                                                                                                                                 |
+| --------------------------- | :---------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Mantén la relació d’aspecte |  Desactivat | Conserva les proporcions dels elements seleccionats en canviar-ne la mida. Si està desactivada, mantén premuda la tecla Maj per conservar les proporcions. |
+| Escala el gruix dels traços |  Desactivat | Ajusta proporcionalment el gruix dels traços dels elements en canviar-ne la mida.                                                                                          |
 
-The lock control in the selection outline constrains movement only. It does not affect aspect-ratio preservation.
+El cadenat del contorn de selecció només limita el moviment. No afecta la conservació de les proporcions.
 
-### Hit mode {#hit-mode}
+### Mode de detecció {#hit-mode}
 
-Defines which part of an element needs to be touched for it to be selected.
+Determina quina part d’un element cal tocar per seleccionar-lo.
 
-Note that Touch edges and Touch anywhere are only relevant for [shapes](../shape)
-and [polygons](../polygon).
+Tingues en compte que les opcions Toca les vores i Toca qualsevol punt només s’apliquen a les [formes](../shape)
+i als [polígons](../polygon).
 
-|                          Mode | Descripció                                                                                  |
-| ----------------------------: | :------------------------------------------------------------------------------------------ |
-|                Full Selection | The selected area needs to fully enclose the element.                       |
-|    Select when touching edges | The shape will be selected when the selected area intersects any edge.      |
-| Select when touching anywhere | The shape will be selected when any part of it is inside the selected area. |
+|                               Mode | Descripció                                                                                    |
+| ---------------------------------: | :-------------------------------------------------------------------------------------------- |
+|                  Selecció completa | La regió seleccionada ha d’incloure tot l’element.                            |
+|        Selecciona en tocar la vora | La forma se selecciona quan la regió seleccionada talla alguna de les vores.  |
+| Selecciona en tocar qualsevol punt | La forma se selecciona si qualsevol part queda dins de la regió seleccionada. |

@@ -8,62 +8,62 @@ He aquí algunas preguntas frecuentes.
 
 ### ¿Cómo instalo la versión web?
 
-Puede instalar la versión web haciendo clic en el botón instalar en la barra de título.
+Para instalar la versión web, haz clic en el botón de instalación de la barra de título.
 Después puedes usar esta aplicación sin conexión.
 
-### La mariposa no se carga en Brave
+### Butterfly no carga en Brave
 
-Los usuarios que han configurado el escudo 'Bloquear la huella dactilar' a Agresivo, necesitan cambiarlo a 'Estándar' o simplemente 'Bloquear la huella dactilar'.
-Haga clic en el icono de escudo en la barra de direcciones para cambiar la configuración.
+Si usas Brave y has configurado la opción «Block Fingerprinting» de los escudos como «Aggressive», cámbiala a «Standard» o selecciona solo «Block Fingerprinting».
+Haz clic en el icono del escudo de la barra de direcciones para cambiar el ajuste.
 Intenta actualizar tu navegador a la última versión.
 
 ## Móvil
 
-### S-Pen won't be recognized
+### No se reconoce el S Pen
 
 > [#270](https://github.com/LinwoodDev/Butterfly/issues/270)
 
-See [Stylus support](/docs/v2/stylus-support/) for current behavior and workarounds.
+Consulta [Compatibilidad con lápices digitales](/docs/v2/stylus-support/) para conocer el funcionamiento actual y las soluciones alternativas.
 
-Estoy usando la entrada proporcionada por el framework de flujos.
-This is the issue to track it: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846).
+Uso el sistema de entrada de Flutter.
+Puedes seguir la incidencia en [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846).
 
-### Butterfly is slow
+### Butterfly funciona lentamente
 
-Butterfly is optimized every update, but sometimes the problem could be from your device.
+Butterfly se optimiza en cada actualización, pero a veces el problema está en el dispositivo.
 
-1. First, turn off your device's power saver mode.
-2. Then, set your screen refresh rate to its highest available (if supported by your device)
+1. Primero, desactiva el modo de ahorro de energía del dispositivo.
+2. Después, si tu dispositivo lo permite, ajusta la frecuencia de actualización de la pantalla al máximo.
 
-This allows Butterfly to refresh faster and feel more responsive.
+Así Butterfly puede actualizar la pantalla con más frecuencia y responder más rápido.
 
-If these steps dont help, please dont hesitate to complain in Matrix (recommended), Discord, or in Github.
+Si el problema persiste, comunícalo en Matrix (recomendado), Discord o GitHub.
 
-### Butterfly restarts in the background
+### Butterfly se reinicia en segundo plano
 
-Disable battery optimization for Butterfly.  
-Battery optimizations prevent apps from running normally in the background to save power.
+Desactiva la optimización de batería para Butterfly.
+Para ahorrar energía, estas optimizaciones limitan el funcionamiento de las aplicaciones en segundo plano.
 
-Samsung, among other brands, usually put heavy battery restrictions on apps that crash frequently or overheat the device.
+Samsung y otros fabricantes suelen restringir mucho el consumo de las aplicaciones que fallan a menudo o sobrecalientan el dispositivo.
 
-If you dont know how to disable battery optimization for Butterfly, this website may help: [Dont kill my app!](https://dontkillmyapp.com/)
+Si no sabes cómo desactivar la optimización de batería para Butterfly, consulta [Don’t Kill My App!](https://dontkillmyapp.com/).
 
-### iOS support
+### Compatibilidad con iOS
 
 > [#244](https://github.com/LinwoodDev/Butterfly/issues/244)
 
-Butterfly is available on iOS as preview. Click [here](https://butterfly.linwood.dev/downloads/ios) to download it. See [here](https://github.com/LinwoodDev/Butterfly/issues/244#issuecomment-1935460878) why it's not available on the App Store.
+Hay una versión preliminar de Butterfly para iOS. Haz clic [aquí](https://butterfly.linwood.dev/downloads/ios) para descargarla. Consulta [aquí](https://github.com/LinwoodDev/Butterfly/issues/244#issuecomment-1935460878) por qué no está disponible en el App Store.
 
 ## Escritorio
 
-### No se reconoce la entrada de Stylus
+### No se reconoce la entrada del lápiz digital
 
 > [#238](https://github.com/LinwoodDev/Butterfly/issues/238)
 
-See [Stylus support](/docs/v2/stylus-support/) for current behavior, settings, and issue links.
+Consulta [Compatibilidad con lápices digitales](/docs/v2/stylus-support/) para ver el funcionamiento actual, los ajustes y los enlaces a incidencias.
 
-Estoy usando la entrada proporcionada por el framework de flujos.
-There are already issues to track it:
-Linux: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
+Uso el sistema de entrada de Flutter.
+Puedes seguir la incidencia en Linux aquí:
+[flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
 
-Estas cuestiones son un poco más antiguas. La versión web debería funcionar bien por ahora.
+Estos problemas se notificaron hace tiempo. La versión web debería funcionar bien por ahora.

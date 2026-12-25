@@ -1,13 +1,13 @@
 ---
-title: Redo tool
+title: Strumento «Ripristina»
 ---
 
-:::note[⚡ Action tool]
+:::note[⚡ Strumento di azione]
 
-This is a special action tool.
-It can't be selected and will run the action immediately when you click on it.
+È uno strumento speciale che esegue un’azione.
+Un clic esegue subito l’azione senza selezionare lo strumento.
 
 :::
 
-When clicking on this tool you can redo your last action.
-See the [undo tool](../undo) for undoing your last action.
+Fai clic su questo strumento per ripetere l’ultima azione annullata.
+Per annullare l’ultima azione usa lo [strumento Annulla](../undo).

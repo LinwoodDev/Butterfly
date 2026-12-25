@@ -1,49 +1,49 @@
 ---
-title: Color picker
+title: Színválasztó
 ---
 
-Colors can be selected by using two methods: The color toolbar and the color picker overlay.
+A színeket kétféleképpen választhatja ki: a színeszköztáron vagy a lebegő színválasztóval.
 
-To update the color palette, read the [pack documentation](/docs/v2/pack).
+A színpaletta frissítéséről a [csomagok dokumentációjában](/docs/v2/pack) olvashat.
 
-The Pen, Shape, and Polygon tools also offer solid, gradient, image, and SVG paint for strokes and fills. See [Paints](../paints/) for when to use each type and how its controls work.
+A Toll, az Alakzat és a Sokszög eszköz körvonalaihoz és kitöltéseihez egyszínű festést, színátmenetet, képet és SVG-t is választhat. A [Festés](../paints/) rész ismerteti, mikor melyik típust érdemes használni, és hogyan működnek a vezérlők.
 
-## Színes eszköztár
+## Színeszköztár
 
-![Color toolbar](color_toolbar.png)
+![Színes eszköztár](color_toolbar.png)
 
-If this is enabled in the settings, a color toolbar will be shown when a colorable tool is selected.
-This toolbar allows you to quickly select a color from a predefined set of colors. Click on the plus
-icon to select a custom color.
+Ha engedélyezi a beállításokban, színezhető eszköz kiválasztásakor megjelenik a színeszköztár.
+Ezen az eszköztáron gyorsan választhat egy előre megadott színkészletből. Egyéni szín kiválasztásához kattintson a plusz
+ikonra.
 
-## Color picker overlay
+## Lebegő színválasztó
 
-![Color picker overlay](color_picker_overlay.png)
+![Lebegő színválasztó](color_picker_overlay.png)
 
-This overlay can be opened by clicking on a property tile that is colorable, for example inside the
-properties panel of the pen tool. Click on a color to select it. Click on the custom button to open
-the custom color picker.
+A lebegő panelt egy színezhető tulajdonság mezőjére kattintva nyithatja meg, például a
+Toll eszköz tulajdonságpaneljén. Egy szín kiválasztásához kattintson rá. Az egyéni színválasztó megnyitásához kattintson
+az Egyedi gombra.
 
-If you want to delete a color from the palette, right click on it (or long press on touch devices)
-and select delete.
+Ha törölni szeretne egy színt a palettáról, kattintson rá a jobb gombbal (érintőképernyőn érintse meg hosszan),
+majd válassza a Törlés lehetőséget.
 
-### Custom color picker
+### Egyéni színválasztó
 
-![Custom color picker](color_picker.png)
+![Egyéni színválasztó](color_picker.png)
 
-Here you can select any color you want. On the left you can see a color wheel. Under it you can
-select the brightness of the color.
-Note: if you choose a darker color on the bottom, the wheel selection gets less precise.
+Itt tetszőleges színt választhat. A bal oldalon egy színkör látható. Alatta
+beállíthatja a szín fényerejét.
+Megjegyzés: ha alul sötétebb színt állít be, a színkörön kevésbé pontosan választhat.
 
-Under the brightness slider you can see a preview of the selected color. You can also enter a hex
-code to select a color. It is specified as `#RRGGBB`, where `RR` is the red value, `GG` is the green
-value, and `BB` is the blue value in hexadecimal notation.
+A fényerőcsúszka alatt a kiválasztott szín előnézete látható. A színt hexadecimális
+kód megadásával is kiválaszthatja. A formátum `#RRGGBB`, ahol `RR` a vörös, `GG` a zöld,
+`BB` pedig a kék összetevő értéke tizenhatos számrendszerben.
 
-On the right you can see the red, green and blue values that make up the color. These values can be
-changed by dragging the sliders or by entering a value between 0 and 255. Pin the color to add it to
-the color palette.
+A jobb oldalon a színt alkotó vörös, zöld és kék értékeket láthatja. Ezeket a
+csúszkák húzásával vagy 0 és 255 közötti érték megadásával módosíthatja. Rögzítse a színt, hogy hozzáadja
+a színpalettához.
 
-You can use the buttons above to toggle between RGB, HSV, and HSL views.
+A fenti gombokkal az RGB, HSV és HSL nézetek között válthat.
 
-Clicking the Eye dropper button adds the [Eye dropper tool](../tools/eye_dropper) as
-a [temporary tool](../tools#temporary-tools).
+A Színpipetta gomb a [Színpipetta eszközt](../tools/eye_dropper)
+[ideiglenes eszközként](../tools#temporary-tools) adja hozzá.

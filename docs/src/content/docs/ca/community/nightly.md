@@ -1,22 +1,23 @@
 ---
-title: Nightly Builds
+title: Versions nocturnes
 ---
 
 :::warning
 
-Do not use the nightly version of Butterfly for production.
+No facis servir la versió nocturna de Butterfly en entorns de producció.
 
 :::
 
-Nightly builds are designed to give you the option to test the latest version and get the newest features and give feedback.
+Les versions nocturnes et permeten provar la darrera versió, descobrir les funcions més noves
+i fer-nos arribar la teva opinió.
 
-## Get the builds
+## Descarrega les versions
 
-Go to the download pages of your platform.
-All nightly builds get also published as pre-release on github.
+Ves a la pàgina de baixades de la teva plataforma.
+Totes les compilacions nocturnes també es publiquen com a versions preliminars a GitHub.
 
-## Experiments
+## Funcions experimentals
 
-Experiments are features that are not ready for production yet.
-Default they are disabled. You can enable them in the settings under `Experiments`.
-This tab is only visible in the nightly version.
+Els experiments són funcions que encara no estan a punt per a la producció.
+Per defecte estan desactivats. Pots activar-les a la configuració, a l’apartat `Experiments`.
+Aquesta pestanya només és visible a la versió nocturna.

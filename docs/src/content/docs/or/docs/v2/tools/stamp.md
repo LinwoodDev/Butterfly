@@ -1,12 +1,12 @@
 ---
-title: Stamp tool
+title: ଷ୍ଟାମ୍ପ୍ ଉପକରଣ
 ---
 
-The stamp tool allows you to add components to your canvas.
-Use an existing [pack](../../pack/) or create one with a reusable [component](../../pack/#components).
+ଷ୍ଟାମ୍ପ୍ ଉପକରଣରେ କ୍ୟାନଭାସ୍ରେ ଘଟକ ଯୋଡ଼ିପାରିବେ।
+ପୂର୍ବରୁ ଥିବା [ପ୍ୟାକ୍](../../pack/) ବ୍ୟବହାର କରନ୍ତୁ ବା ପୁଣି ବ୍ୟବହାର କରିହେବା [ଘଟକ](../../pack/#components) ସହ ପ୍ୟାକ୍ ତିଆରି କରନ୍ତୁ।
 
-## Configuration
+## ସେଟିଂସ୍
 
-| Property  | Default    | ବିବରଣୀ                                                                                                                                          |
-| --------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Component | କିଛି ନୁହେଁ | The selected component from a pack to place on the canvas. You can clear the selection in the properties panel. |
+| ଗୁଣ    | ଡିଫଲ୍ଟ     | ବିବରଣୀ                                                                          |
+| ------ | ---------- | ------------------------------------------------------------------------------- |
+| ଉପାଦାନ | କିଛି ନୁହେଁ | କ୍ୟାନଭାସ୍ରେ ରଖିବାକୁ ପ୍ୟାକ୍‌ରୁ ବାଛିଥିବା ଘଟକ। ଗୁଣଧର୍ମ ପ୍ୟାନେଲ୍‌ରେ ଚୟନ ହଟାଇପାରିବେ। |

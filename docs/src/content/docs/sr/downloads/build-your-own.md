@@ -1,39 +1,38 @@
 ---
-title: "Build your own"
+title: "Samostalno kompajliranje"
 ---
 
-1. Install git and the Flutter version specified in `app/pubspec.yaml`
-2. Clone the repository
-3. Navigate to the app directory
-4. Use the flutter tool to compile the application
+1. Instalirajte Git i verziju Fluttera navedenu u `app/pubspec.yaml`
+2. Klonirajte repozitorijum
+3. Pređite u direktorijum aplikacije
+4. Koristite alat Flutter za prevođenje aplikacije u izvršni oblik
    - `flutter build apk`
    - `flutter build appbundle`
-   - `flutter build web --wasm --no-deprecated-js-interop --release --no-web-resources-cdn`, then
-     `dart pub get -C ../tools` and `dart run ../tools/build_web_service_worker.dart` to enable offline loading
+   - [Izgradnja za veb sa podrškom za OneNote i rad van mreže](/downloads/selfhosting#simple-server)
    - `flutter build linux`
    - `flutter build windows`
    - `flutter build ios --release --no-codesign`\
-     after that, create a folder named "Payload", copy Runner.app into it and zip the payload folder. Then rename ".zip" to ".ipa".
-5. The compiled files are in the build directory
+   zatim napravite fasciklu pod nazivom „Payload”, kopirajte u nju Runner.app i zapakujte fasciklu Payload u ZIP arhivu. Zatim promenite nastavak „.zip” u „.ipa”.
+5. Prevedene datoteke nalaze se u direktorijumu za izgradnju
 
-## Offline builds
+## Kompajliranje van mreže
 
-The packaging helper separates preparing dependencies online from building with
-local dependencies. It supports Android, Linux, Windows, macOS, iOS, and web from
-one Dart command. Install the Flutter version specified in `app/pubspec.yaml` and
-[rustup](https://rustup.rs), plus the tools for your target:
+Pomoćni alat za pakovanje razdvaja pripremu zavisnosti preko mreže od izgradnje sa
+lokalnim zavisnostima. Podržava Android, Linux, Windows, macOS, iOS i veb pomoću
+jedne Dart komande. Instalirajte verziju Fluttera navedenu u `app/pubspec.yaml` i
+[rustup](https://rustup.rs), kao i alate za ciljnu platformu:
 
-| `--platform` | Build host               | Additional prerequisites                                                          | Output under `app/build/`                                             |
-| ------------ | ------------------------ | --------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| `android`    | Linux, Windows, or macOS | Java and Android SDK with accepted licenses                                       | `app/outputs/flutter-apk/app-<flavor>-release.apk`                    |
-| `linux`      | Linux                    | Flutter's Linux development libraries, CMake, Ninja, Clang, and libsecret headers | `linux/<arch>/<flavor>/release/bundle/`                               |
-| `windows`    | Windows                  | Visual Studio's Flutter desktop build tools                                       | `windows/<arch>/<flavor>/runner/Release/`                             |
-| `macos`      | macOS                    | Xcode and the project's Apple dependency tooling                                  | `macos/Build/Products/Release/butterfly.app`                          |
-| `ios`        | macOS                    | Xcode and the project's Apple dependency tooling                                  | `ios/iphoneos/Runner.app` (unsigned)               |
-| `web`        | Linux, Windows, or macOS | `wasm-pack` on PATH                                                               | `web/`, including the OneNote Wasm library and offline service worker |
+| `--platform` | Sistem za izgradnju      | Dodatni preduslovi                                                                          | Izlaz u `app/build/`                                                           |
+| ------------ | ------------------------ | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| `android`    | Linux, Windows ili macOS | Java i Android SDK sa prihvaćenim licencama                                                 | `app/outputs/flutter-apk/app-<flavor>-release.apk`                             |
+| `linux`      | Linux                    | Razvojne biblioteke Fluttera za Linux, CMake, Ninja, Clang i zaglavlja biblioteke libsecret | `linux/<arch>/<flavor>/release/bundle/`                                        |
+| `windows`    | Windows                  | Alati iz okruženja Visual Studio za izgradnju Flutter aplikacija za računare                | `windows/<arch>/<flavor>/runner/Release/`                                      |
+| `macos`      | macOS                    | Xcode i projektni alati za upravljanje zavisnostima na Apple platformama                    | `macos/Build/Products/Release/butterfly.app`                                   |
+| `ios`        | macOS                    | Xcode i projektni alati za upravljanje zavisnostima na Apple platformama                    | `ios/iphoneos/Runner.app` (bez potpisa)                     |
+| `web`        | Linux, Windows ili macOS | `wasm-pack` 0.15.0 u promenljivoj PATH                      | `web/`, uključujući OneNote Wasm biblioteku i servisni proces za rad van mreže |
 
-Run these commands from the repository root, choosing the same platform for both
-steps. If omitted, `--platform` defaults to the host OS:
+Pokrenite ove komande iz korena repozitorijuma i izaberite istu platformu za oba
+koraka. Ako izostavite `--platform`, koristi se operativni sistem domaćina:
 
 ```sh
 # Network access is needed for this step, including an initial release build.
@@ -44,56 +43,56 @@ dart tools/build_offline.dart prepare --platform android --flavor production
 dart tools/build_offline.dart build --platform android
 ```
 
-For example, use `--platform linux` for a Linux desktop bundle or `--platform web`
-for the web app. Use `--flavor nightly` for the nightly app; production is the
-default. The build command remembers the prepared flavor and architectures;
-changing them requires preparing again.
+Na primer, koristite `--platform linux` za paket za Linux računare ili `--platform web`
+za veb-aplikaciju. Za noćnu verziju koristite `--flavor nightly`. Podrazumevana je
+produkcijska verzija. Komanda za izgradnju pamti pripremljenu varijantu i arhitekture.
+Ako ih promenite, ponovite pripremu.
 
-Additional `--dart-define=KEY=VALUE` options are remembered too. The build command
-also accepts `--analyze-size` and `--code-size-directory` for size reports.
+Pamte se i dodatne opcije `--dart-define=KEY=VALUE`. Komanda za izgradnju
+prihvata i `--analyze-size` i `--code-size-directory` za izveštaje o veličini.
 
-Android includes ARMv7, ARM64, and x86_64 by default. Pass
-`--target-platform android-arm64` to prepare a smaller APK. Linux and Windows
-default to the host architecture. Linux also accepts an explicit matching target,
-such as `--target-platform linux-arm64` on an ARM64 host. Windows uses the host
-architecture selected by Flutter. macOS prepares both Intel and Apple Silicon
-libraries, and iOS builds for ARM64 devices without code signing. The web build
-also prepares Rust nightly with `rust-src` for the OneNote Wasm compilation.
+Android podrazumevano uključuje ARMv7, ARM64 i x86_64. Prosledite
+`--target-platform android-arm64` da biste pripremili manji APK. Linux i Windows
+podrazumevano koriste arhitekturu računara domaćina. Linux prihvata i izričito naveden odgovarajući cilj,
+na primer `--target-platform linux-arm64` na ARM64 računaru. Windows koristi arhitekturu
+domaćina koju izabere Flutter. macOS priprema biblioteke i za Intel i za Apple Silicon,
+a iOS se gradi za ARM64 uređaje bez potpisivanja koda. Izgradnja za veb
+koristi fiksiranu verziju Rust alata iz parsera sa ciljem `wasm32-unknown-unknown`.
 
-Dependencies are stored in `.offline-build/<platform>`, including a private Pub
-cache, Cargo cache, PDFium archives where used, and Android's Gradle cache.
-Use `--cache-dir /path/to/cache` on both commands to choose another location.
-Flutter and native SDK components, installed Rust toolchains, and native build
-tool caches remain in their installed locations. Keep these, the prepared cache,
-checkout, and platform build directories on the same machine between the two
-steps. Apple builds also need their prepared CocoaPods/Swift package dependencies;
-web builds need the prepared `wasm-pack` tools and their cache.
-Keep `tools/.dart_tool` and the helper's installed Pub dependencies available too.
-Invoke the script directly as shown above so Dart does not resolve dependencies
-automatically during the offline step.
+Zavisnosti se čuvaju u `.offline-build/<platform>`, uključujući privatni Pub
+keš, Cargo keš, PDFium arhive gde se koriste i Gradle keš za Android.
+Koristite `--cache-dir /path/to/cache` u obe komande da biste izabrali drugu lokaciju.
+Komponente Fluttera i izvornih razvojnih paketa, instalirani skupovi Rust alata i keševi izvornih
+alata za izgradnju ostaju na lokacijama na kojima su instalirani. Zadržite njih, pripremljeni keš,
+radnu kopiju i direktorijume za izgradnju platforme na istom računaru između dva
+koraka. Za Apple platforme potrebne su i pripremljene zavisnosti paketa CocoaPods/Swift.
+Za veb su potrebni pripremljeni alati `wasm-pack` i njihov keš.
+Ostavite dostupnim i `tools/.dart_tool` i instalirane Pub zavisnosti pomoćnog alata.
+Pozovite skriptu direktno kao što je prikazano iznad da Dart ne bi automatski razrešavao zavisnosti
+tokom koraka van mreže.
 
-The helper replaces the PDFium download hook only in its private Pub cache. It
-supports the Android, Linux, Windows, and macOS archive layouts; iOS retains its
-existing Core Graphics implementation, and web uses its packaged Wasm assets.
-During the offline build, Pub uses `--offline --enforce-lockfile`, Android's Gradle
-uses offline dependency resolution, and Cargo uses offline mode and a locked
-dependency graph.
-Changed lockfiles, build configuration, or PDFium archives require preparing again.
-Missing dependencies cause the build to fail. To verify that SDKs and other build
-tools also make no unexpected network requests, run the build with networking
-disabled while allowing loopback for local build tool processes.
+Pomoćni alat zamenjuje mehanizam preuzimanja PDFium-a samo u svom privatnom Pub kešu. Podržava
+strukture arhiva za Android, Linux, Windows i macOS. iOS zadržava
+postojeću implementaciju Core Graphics, a veb koristi zapakovane Wasm resurse.
+Tokom izgradnje van mreže Pub koristi `--offline --enforce-lockfile`, Gradle za Android
+razrešava zavisnosti van mreže, a Cargo radi van mreže uz zaključan
+graf zavisnosti.
+Izmenjene datoteke za zaključavanje, konfiguracija izgradnje ili PDFium arhive zahtevaju ponovnu pripremu.
+Ako nedostaju zavisnosti, izgradnja neće uspeti. Da biste proverili da ni razvojni paketi ni drugi alati za
+izgradnju ne šalju neočekivane mrežne zahteve, pokrenite izgradnju uz isključenu
+mrežu i dozvolite komunikaciju preko povratne petlje za lokalne procese izgradnje.
 
-The existing Android, Linux, Windows, macOS, iOS, and web CI jobs run the helper's
-prepare and build steps. Android reuses its legacy-packaging build for the offline
-check, and the x86_64 desktop jobs reuse their size-analysis builds. Other targets
-perform an incremental offline rebuild in the same job. Android, Linux, and web
-checks run with only loopback networking; Windows and Apple builds use the helper's
-offline dependency resolution with their prepared native tool caches.
+Postojeći CI poslovi za Android, Linux, Windows, macOS, iOS i veb pokreću
+korake pripreme i izgradnje pomoćnog alata. Android za proveru van mreže ponovo koristi izdanje napravljeno starijim načinom
+pakovanja, a poslovi za x86_64 računare koriste izdanja za analizu veličine. Za ostale ciljeve
+izgradnja se ponavlja inkrementalno van mreže u istom poslu. Provere za Android, Linux i veb
+rade samo preko povratne petlje. Za Windows i Apple platforme pomoćni alat
+razrešava zavisnosti van mreže uz pripremljene keševe izvornih alata.
 
-### Locally built PDFium
+### Lokalno kompajliran PDFium
 
-Packagers can supply their own PDFium archives instead of downloading upstream
-binaries:
+Autori paketa mogu obezbediti sopstvene PDFium arhive umesto preuzimanja binarnih datoteka
+iz izvornog projekta:
 
 ```sh
 dart tools/build_offline.dart prepare --platform android \
@@ -101,26 +100,26 @@ dart tools/build_offline.dart prepare --platform android \
 dart tools/build_offline.dart build --platform android
 ```
 
-`PDFIUM_ARCHIVE_DIR` is an alternative to `--pdfium-dir`. The directory must contain
-the selected target's gzip-compressed tar archives:
+`PDFIUM_ARCHIVE_DIR` je alternativa za `--pdfium-dir`. Direktorijum mora sadržati
+tar arhive za izabrani cilj komprimovane pomoću gzip-a:
 
-| Platform | Archive names                        | Library inside each archive |
-| -------- | ------------------------------------ | --------------------------- |
-| Android  | `pdfium-android-{arm,arm64,x64}.tgz` | `lib/libpdfium.so`          |
-| Linux    | `pdfium-linux-{arm64,x64}.tgz`       | `lib/libpdfium.so`          |
-| Windows  | `pdfium-win-{arm64,x64}.tgz`         | `bin/pdfium.dll`            |
-| macOS    | `pdfium-mac-{arm64,x64}.tgz`         | `lib/libpdfium.dylib`       |
+| Platforma | Nazivi arhiva                        | Biblioteka unutar svake arhive |
+| --------- | ------------------------------------ | ------------------------------ |
+| Android   | `pdfium-android-{arm,arm64,x64}.tgz` | `lib/libpdfium.so`             |
+| Linux     | `pdfium-linux-{arm64,x64}.tgz`       | `lib/libpdfium.so`             |
+| Windows   | `pdfium-win-{arm64,x64}.tgz`         | `bin/pdfium.dll`               |
+| macOS     | `pdfium-mac-{arm64,x64}.tgz`         | `lib/libpdfium.dylib`          |
 
-Only selected architectures are required. Each library must be a regular file
-for the corresponding ABI. iOS and web do not need these native archives. Build
-PDFium from the Chromium branch specified by `_pdfiumRelease` in the locked
-`pdfium_dart` package's `hook/build.dart`; currently this is `chromium/7811`.
+Potrebne su samo izabrane arhitekture. Svaka biblioteka mora biti obična datoteka
+za odgovarajući ABI. Za iOS i veb ove izvorne arhive nisu potrebne. Izgradite
+PDFium iz Chromium grane koju određuje `_pdfiumRelease` u zaključanoj verziji
+paketa `pdfium_dart` u datoteci `hook/build.dart`. Trenutno je to `chromium/7811`.
 
-The helper checks archive contents and records SHA-256 hashes during preparation.
-These hashes detect changes between the two steps; they do not establish the
-provenance of supplied binaries. F-Droid's separate steps for building PDFium from
-source still apply. The helper expects those archives to exist during preparation.
+Pomoćni alat tokom pripreme proverava sadržaj arhiva i beleži SHA-256 heš vrednosti.
+Ove vrednosti otkrivaju promene između dva koraka, ali ne potvrđuju
+poreklo dostavljenih binarnih datoteka. I dalje važe zasebni koraci F-Droida za izgradnju PDFium-a iz
+izvornog koda. Pomoćni alat očekuje da te arhive postoje tokom pripreme.
 
-After using the helper, running `flutter pub get` in `app` restores the normal
-dependency configuration for development. Run the helper's build command again to
-select its private cache.
+Posle korišćenja pomoćnog alata, pokretanjem `flutter pub get` u `app` vraćate uobičajenu
+konfiguraciju zavisnosti za razvoj. Ponovo pokrenite komandu za izgradnju pomoćnog alata da biste
+izabrali njegov privatni keš.

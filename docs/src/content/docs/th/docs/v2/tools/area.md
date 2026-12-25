@@ -1,32 +1,32 @@
 ---
-title: Area tool
+title: เครื่องมือ «พื้นที่»
 ---
 
-The area tool allows you to create, edit and remove areas.
+เครื่องมือพื้นที่ใช้สร้าง แก้ไข และลบพื้นที่
 
-For an overview of how areas work, see [Areas](../../areas).
+ดูภาพรวมการใช้พื้นที่ได้ที่[พื้นที่](../../areas)
 
 ## การกระทำ
 
-|        เมาส์        |    สัมผัส    |       Action      |
-| :-----------------: | :----------: | :---------------: |
-| Left click and drag | Tap and drag | Create a new area |
-|     Middle click    |  Two fingers |    Move canvas    |
-|     Right click     |   Long tap   |     Edit area     |
+|      เมาส์      |   สัมผัส   |     การกระทำ     |
+| :-------------: | :--------: | :--------------: |
+| คลิกซ้ายแล้วลาก | แตะแล้วลาก | สร้างพื้นที่ใหม่ |
+|   คลิกปุ่มกลาง  |   สองนิ้ว  |  เลื่อนผืนผ้าใบ  |
+|     คลิกขวา     |   แตะค้าง  |   แก้ไขพื้นที่   |
 
-## Configuration {#configuration}
+## การตั้งค่า {#configuration}
 
-|           Property |    Default    | คำอธิบาย                                                                                                                                                                                                                                                                                                                                                                                                         |
-| -----------------: | :-----------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|            ถามชื่อ |    ไม่จริง    | Whether a name prompt will appear before creation.                                                                                                                                                                                                                                                                                                                                               |
-|                 สี | ไม่ได้ตั้งค่า | Optional color used to display the area.                                                                                                                                                                                                                                                                                                                                                         |
-| ค่าที่ตั้งล่วงหน้า |      none     | Size and aspect ratio presets in the area size controls.                                                                                                                                                                                                                                                                                                                                         |
-|          ความกว้าง |      `0`      | The fixed width for new areas. If set to `0`, this setting will be ignored.                                                                                                                                                                                                                                                                                                      |
-|            ความสูง |      `0`      | The fixed height for new areas. If set to `0`, this setting will be ignored.                                                                                                                                                                                                                                                                                                     |
-|          อัตราส่วน |      `0`      | The fixed aspect ratio for new areas. Select a preset from the segmented control or enter a custom value in the input field. An aspect ratio is defined as width / height, so values less than `1` will be taller than they are wide, and values greater than `1` will be wider than they are tall. If set to `0`, this setting will be ignored. |
+|          คุณสมบัติ |  ค่าเริ่มต้น  | คำอธิบาย                                                                                                                                                                                                                                                                      |
+| -----------------: | :-----------: | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|            ถามชื่อ |     false     | กำหนดว่าจะถามชื่อก่อนสร้างหรือไม่                                                                                                                                                                                                                                             |
+|                 สี | ไม่ได้ตั้งค่า | สีที่ใช้แสดงพื้นที่ หากกำหนดไว้                                                                                                                                                                                                                                               |
+| ค่าที่ตั้งล่วงหน้า |     ไม่มี     | ค่าขนาดและอัตราส่วนภาพที่ตั้งไว้ล่วงหน้าในส่วนควบคุมขนาดพื้นที่                                                                                                                                                                                                               |
+|          ความกว้าง |      `0`      | ความกว้างคงที่ของพื้นที่ใหม่ หากตั้งเป็น `0` แอปจะละเว้นค่านี้                                                                                                                                                                                                                |
+|            ความสูง |      `0`      | ความสูงคงที่ของพื้นที่ใหม่ หากตั้งเป็น `0` แอปจะละเว้นค่านี้                                                                                                                                                                                                                  |
+|          อัตราส่วน |      `0`      | อัตราส่วนภาพคงที่ของพื้นที่ใหม่ เลือกค่าที่ตั้งไว้ล่วงหน้าจากกลุ่มปุ่มตัวเลือกหรือป้อนค่าเองในช่อง อัตราส่วนภาพเท่ากับความกว้างหารด้วยความสูง ค่าน้อยกว่า `1` จึงได้พื้นที่สูงกว่าความกว้าง ส่วนค่ามากกว่า `1` จะได้พื้นที่กว้างกว่าความสูง หากตั้งเป็น `0` แอปจะละเว้นค่านี้ |
 
-There are three aspect ratio presets:
+มีอัตราส่วนภาพที่ตั้งไว้ล่วงหน้าสามแบบ
 
-- Square (1:1)
-- Page portrait (1/sqrt(2)) - This is the default aspect ratio of an A4 page in portrait mode.
-- Page landscape (sqrt(2)) - This is the default aspect ratio of an A4 page in landscape mode.
+- จัตุรัส (1:1)
+- หน้ากระดาษแนวตั้ง (1/sqrt(2)) - อัตราส่วนมาตรฐานของกระดาษ A4 แนวตั้ง
+- หน้ากระดาษแนวนอน (sqrt(2)) - อัตราส่วนมาตรฐานของกระดาษ A4 แนวนอน

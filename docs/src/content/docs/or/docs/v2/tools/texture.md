@@ -1,27 +1,27 @@
 ---
-title: ବିତାନା
+title: ଟେକ୍ସଚର୍
 ---
 
-The texture tool allows you to add a background texture to a small area of the canvas.
-Use it when only a part of the canvas should have a background pattern. To change the background of
-the whole page, use the [background settings](../../background) instead.
+ଟେକ୍ସଚର୍ ଉପକରଣ ଦ୍ୱାରା କ୍ୟାନଭାସ୍ର ଛୋଟ ଅଞ୍ଚଳରେ ପୃଷ୍ଠଭୂମି ଟେକ୍ସଚର୍ ଯୋଡ଼ିପାରିବେ।
+କେବଳ କ୍ୟାନଭାସ୍ର କିଛି ଅଂଶରେ ପୃଷ୍ଠଭୂମି ଢାଞ୍ଚା ଚାହିଁଲେ ଏହା ବ୍ୟବହାର କରନ୍ତୁ। ପୂରା ପୃଷ୍ଠାର
+ପୃଷ୍ଠଭୂମି ବଦଳାଇବାକୁ [ପୃଷ୍ଠଭୂମି ସେଟିଂସ୍](../../background) ବ୍ୟବହାର କରନ୍ତୁ।
 
-## Usage
+## ବ୍ୟବହାର
 
-1. Select the texture tool.
-2. Choose the texture in the tool configuration.
-3. Drag on the canvas to create the textured area.
+1. ଟେକ୍ସଚର୍ ଉପକରଣ ବାଛନ୍ତୁ।
+2. ଉପକରଣ ବିନ୍ୟାସରେ ଟେକ୍ସଚର୍ ବାଛନ୍ତୁ।
+3. ଟେକ୍ସଚର୍ ଥିବା ଅଞ୍ଚଳ ତିଆରି କରିବାକୁ କ୍ୟାନଭାସ୍ରେ ଟାଣନ୍ତୁ।
 
-The created texture behaves like a surface element. You can move, resize, arrange, or delete it like
-other elements.
+ତିଆରି ହୋଇଥିବା ଟେକ୍ସଚର୍ ପୃଷ୍ଠ ଉପାଦାନ ପରି କାମ କରେ। ଅନ୍ୟ ଉପାଦାନ ପରି ଏହାକୁ ଘୁଞ୍ଚାଇ, ଆକାର ବଦଳାଇ,
+ସଜାଇ ବା ହଟାଇପାରିବେ।
 
-## Configuration
+## ସେଟିଂସ୍
 
-| Property                   | Default           | ଵର୍ଣ୍ଣନା                                                                          |
-| -------------------------- | ----------------- | --------------------------------------------------------------------------------- |
-| Texture preset             | Blank pattern     | Choose a built-in light or dark pattern, then customize it.       |
-| Background color and alpha | White, 255        | Color and opacity behind the pattern lines.                       |
-| Vertical lines             | Width 0, count 1  | Adjust line color, alpha, spacing, group count, and stroke width. |
-| Horizontal lines           | Height 0, count 1 | Adjust line color, alpha, spacing, group count, and stroke width. |
+| ଗୁଣ                     | ଡିଫଲ୍ଟ             | ଵର୍ଣ୍ଣନା                                                        |
+| ----------------------- | ------------------ | --------------------------------------------------------------- |
+| ଟେକ୍ସଚର୍ ପ୍ରିସେଟ୍       | ଖାଲି ଢାଞ୍ଚା        | ଆଗରୁ ଥିବା ହାଲୁକା ବା ଗାଢ଼ ଢାଞ୍ଚା ବାଛି ନିଜ ହିସାବରେ ବଦଳାନ୍ତୁ।      |
+| ପୃଷ୍ଠଭୂମି ରଙ୍ଗ ଓ ଆଲ୍‌ଫା | ଧଳା, 255           | ଢାଞ୍ଚା ରେଖା ପଛର ରଙ୍ଗ ଓ ଅସ୍ୱଚ୍ଛତା।                               |
+| ଲମ୍ବ ରେଖା               | ପ୍ରସ୍ଥ 0, ସଂଖ୍ୟା 1 | ରେଖାର ରଙ୍ଗ, ଆଲ୍‌ଫା, ଫାଙ୍କ, ଗୋଷ୍ଠୀ ସଂଖ୍ୟା ଓ ଗାରର ମୋଟେଇ ବଦଳାନ୍ତୁ। |
+| ଭୂସମାନ୍ତର ରେଖା          | ଉଚ୍ଚତା 0, ସଂଖ୍ୟା 1 | ରେଖାର ରଙ୍ଗ, ଆଲ୍‌ଫା, ଫାଙ୍କ, ଗୋଷ୍ଠୀ ସଂଖ୍ୟା ଓ ଗାରର ମୋଟେଇ ବଦଳାନ୍ତୁ। |
 
-These are the same pattern controls used for a [page background](../../background/#pattern-layers). The Texture tool creates a separate canvas element; [paint](../../paints/) controls strokes and fills on drawing tools.
+[ପୃଷ୍ଠା ପୃଷ୍ଠଭୂମି](../../background/#pattern-layers) ପାଇଁ ମଧ୍ୟ ଏହି ଢାଞ୍ଚା ନିୟନ୍ତ୍ରକ ବ୍ୟବହାର ହୁଏ। ଟେକ୍ସଚର୍ ଉପକରଣ ଅଲଗା କ୍ୟାନଭାସ୍ ଉପାଦାନ ତିଆରି କରେ। [ରଙ୍ଗ](../../paints/) ଚିତ୍ରାଙ୍କନ ଉପକରଣର ଗାର ଓ ଭରଣ ନିୟନ୍ତ୍ରଣ କରେ।

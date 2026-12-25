@@ -1,15 +1,15 @@
 ---
-title: Arguments
+title: Argumenti
 ---
 
-You can start the app with arguments.
+Aplikaciju možete pokrenuti sa argumentima komandne linije.
 
 `butterfly.exe <Path>`
 
-Path is the path to the file you want to open.
+`Path` je putanja do datoteke koju želite da otvorite.
 
-## Options
+## Opcije
 
-|         Option | Opis                                                                             |
-| -------------: | :------------------------------------------------------------------------------- |
-| `--path`, `-p` | Choose the data directory where all data of Butterfly is stored. |
+|         Opcija | Opis                                                                              |
+| -------------: | :-------------------------------------------------------------------------------- |
+| `--path`, `-p` | Izaberite fasciklu u kojoj će Butterfly čuvati sve svoje podatke. |

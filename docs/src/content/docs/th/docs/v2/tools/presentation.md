@@ -2,29 +2,29 @@
 title: การนำเสนอ
 ---
 
-The Presentation tool animates the camera across a page. You can move and zoom the view between keyframes, pause at breakpoints, and play the result as a presentation. Add the tool from **Add**, then select it to open the presentation toolbar.
+เครื่องมือการนำเสนอทำให้กล้องเคลื่อนที่ไปตามหน้า คุณเลื่อนและซูมมุมมองระหว่างคีย์เฟรม หยุดที่จุดพัก และเล่นผลลัพธ์เป็นงานนำเสนอได้ เพิ่มเครื่องมือจาก **เพิ่ม** แล้วเลือกเครื่องมือเพื่อเปิดแถบเครื่องมือการนำเสนอ
 
-## Create an animation
+## สร้างภาพเคลื่อนไหว
 
-1. Open the animation menu in the presentation toolbar and choose **Create**. Give the animation a name.
-2. Move to a frame on the timeline. Position and zoom the canvas where you want the camera to be at that point.
-3. Open the **Keyframe** menu. Add a camera keyframe to record the current position and zoom. Add more keyframes at later frames to create movement between them.
-4. Use **Play** to preview the animation and **Stop** to return to its start. The timeline and frame field let you jump to a specific frame.
+1. เปิดเมนูภาพเคลื่อนไหวบนแถบเครื่องมือการนำเสนอแล้วเลือก **สร้าง** ตั้งชื่อภาพเคลื่อนไหว
+2. ไปยังเฟรมบนไทม์ไลน์ เลื่อนและซูมผืนผ้าใบให้ได้ตำแหน่งกล้องที่ต้องการ ณ จุดนั้น
+3. เปิดเมนู **คีย์เฟรม** เพิ่มคีย์เฟรมกล้องเพื่อบันทึกตำแหน่งและระดับการซูมปัจจุบัน เพิ่มคีย์เฟรมในเฟรมถัด ๆ ไปเพื่อสร้างการเคลื่อนไหวระหว่างคีย์เฟรม
+4. ใช้ **เล่น** เพื่อดูตัวอย่างภาพเคลื่อนไหว และ **หยุด** เพื่อกลับไปยังจุดเริ่มต้น ใช้ไทม์ไลน์และช่องเฟรมเพื่อข้ามไปยังเฟรมที่ต้องการ
 
-The Keyframe menu can also record only **Position** or **Zoom**. A **Breakpoint** pauses playback at that frame. Remove an unwanted key from the same menu after selecting its frame.
+เมนูคีย์เฟรมยังบันทึกเฉพาะ **ตำแหน่ง** หรือ **ซูม** ได้ด้วย **จุดพัก** จะหยุดการเล่นชั่วคราวที่เฟรมนั้น หากต้องการลบคีย์ที่ไม่ใช้ ให้เลือกเฟรมแล้วลบจากเมนูเดียวกัน
 
-## Adjust and present
+## ปรับแต่งและนำเสนอ
 
-Use the animation menu to duplicate, rename, or delete an animation. The settings menu controls **FPS** (frames per second), the current frame, and the animation's duration. A longer duration gives you more frames to work with; FPS controls playback speed.
+ใช้เมนูภาพเคลื่อนไหวเพื่อทำสำเนา เปลี่ยนชื่อ หรือลบภาพเคลื่อนไหว เมนูการตั้งค่าควบคุม **FPS** (เฟรมต่อวินาที) เฟรมปัจจุบัน และระยะเวลาของภาพเคลื่อนไหว การเพิ่มระยะเวลาจะเพิ่มจำนวนเฟรมให้ใช้งาน ส่วน FPS ควบคุมความเร็วในการเล่น
 
-Open the presentation menu and choose **Play** to enter presentation mode. Butterfly shows the available controls before starting and offers a full-screen option. The same menu can export the animation to PDF using its camera positions and breakpoints. For other output formats, see [Exporting](../../exporting/).
+เปิดเมนูการนำเสนอแล้วเลือก **เล่น** เพื่อเข้าโหมดการนำเสนอ Butterfly จะแสดงตัวควบคุมก่อนเริ่มและมีตัวเลือกเต็มหน้าจอ เมนูเดียวกันใช้ส่งออกภาพเคลื่อนไหวเป็น PDF ตามตำแหน่งกล้องและจุดพักได้ ดูรูปแบบผลลัพธ์อื่นได้ที่[การส่งออก](../../exporting/)
 
-## Animation settings
+## การตั้งค่าภาพเคลื่อนไหว
 
-Animation settings are available after you select the tool:
+เมื่อเลือกเครื่องมือแล้ว คุณจะตั้งค่าภาพเคลื่อนไหวได้ดังนี้
 
-| Setting   | Default    | คำอธิบาย                                                                            |
-| --------- | ---------- | ----------------------------------------------------------------------------------- |
-| FPS       | 24         | Frames played each second.                                          |
-| ระยะเวลา  | 250 frames | Total length of the animation timeline.                             |
-| Keyframes | ไม่มี      | Camera position, zoom, and breakpoints recorded at selected frames. |
+| การตั้งค่า    | ค่าเริ่มต้น | คำอธิบาย                                                     |
+| ------------- | ----------- | ------------------------------------------------------------ |
+| เฟรมต่อวินาที | 24          | จำนวนเฟรมที่เล่นต่อวินาที                                    |
+| ระยะเวลา      | 250 เฟรม    | ความยาวรวมของไทม์ไลน์ภาพเคลื่อนไหว                           |
+| คีย์เฟรม      | ไม่มี       | ตำแหน่งกล้อง ระดับการซูม และจุดพักที่บันทึกไว้ในเฟรมที่เลือก |

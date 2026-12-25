@@ -1,24 +1,24 @@
 ---
-title: Collection tool
+title: Colecție
 ---
 
 import {Cursor, Selection, TextT, Trash, Stack} from "@phosphor-icons/react";
 
-:::note[⚡ Action tool]
+:::note[⚡ Acțiune]
 
-This is a special action tool.
-It can't be selected and will run the action immediately when you click on it.
+Este un instrument special care execută o acțiune.
+Nu poate fi selectată. Acțiunea se execută imediat ce apeși pe ea.
 
 :::
 
-With this tool group multiple elements together. For more complex grouping see [layers](../../layers).
+Cu această unealtă poți grupa mai multe elemente. Pentru grupări mai complexe, consultă [Straturi](../../layers).
 
-When you create an object, its collection will be set to the active collection set in the configuration. To change the collection of an existing object click "Change collection" and then proceed to type the name of the collection (which may or may not already exist). Leaving the collection field empty will set the collection to the default collection.
+Când creezi un obiect, acesta este atribuit colecției active indicate în configurație. Pentru a schimba colecția unui obiect existent, apasă „Schimbă colecția” și introdu numele colecției dorite, chiar dacă nu există încă. Dacă lași câmpul necompletat, se folosește colecția implicită.
 
-To select the active collection click on its name in the collection tool menu. There can only be one empty collection at once, and it will vanish as soon as another collection is selected.
+Pentru a activa o colecție, apasă pe numele ei în meniul uneltei Colecție. Poate exista o singură colecție goală la un moment dat. Aceasta dispare imediat ce selectezi altă colecție.
 
-* <Cursor className="inline-icon" /> `Select a custom collection` - Selects an existing named collection or creates a new empty collection, then makes it active.
-* <Selection className="inline-icon" /> `Select` - Selects all elements of the active collection.
-* <TextT className="inline-icon" /> `Rename` - Changes the name of the active collection. Renaming the default collection moves its elements into the entered collection name.
-* <Trash className="inline-icon" /> `Delete elements` - Deletes the active collection along with all of its elements.
-* <Stack className="inline-icon" /> `Move to Layer` - Moves all elements in the active collection to a specific layer.
+* <Cursor className="inline-icon" /> `Select a custom collection` – Selectează o colecție existentă după nume sau creează una nouă, goală, apoi o activează.
+* <Selection className="inline-icon" /> `Select` – Selectează toate elementele colecției active.
+* <TextT className="inline-icon" /> `Rename` – Schimbă numele colecției active. Redenumirea colecției implicite mută elementele ei în colecția cu numele introdus.
+* <Trash className="inline-icon" /> `Delete elements` – Șterge colecția activă împreună cu toate elementele ei.
+* <Stack className="inline-icon" /> `Move to Layer` – Mută toate elementele din colecția activă într-un anumit strat.

@@ -1,23 +1,23 @@
 ---
-title: Ruler tool
+title: रूलर
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 चालू या बंद किया जा सकने वाला टूल]
 
-This is a special tool.
-You can't select it and it gets toggled if you click on it.
+यह एक विशेष टूल है।
+इसे चुना नहीं जा सकता। क्लिक करके चालू या बंद करें।
 
 :::
 
-Click the Ruler tool to show a ruler over the canvas; click it again to hide it. When the pointer is over the ruler, drawing input snaps to the nearer ruler edge. This makes it easier to draw a straight line with another drawing tool.
+कैनवस पर रूलर दिखाने के लिए रूलर टूल पर क्लिक करें। छिपाने के लिए फिर से क्लिक करें। रूलर पर पॉइंटर होने पर रेखा उसके नज़दीकी किनारे से जुड़ जाती है। इससे दूसरे ड्रॉइंग टूल से सीधी रेखा खींचना आसान होता है।
 
-Drag the ruler to move it. Rotate it with a touch gesture or with the secondary mouse button while dragging. The angle control in the ruler's properties lets you enter an exact rotation. Rotation snaps near quarter turns to help align the ruler horizontally or vertically.
+रूलर को खिसकाने के लिए खींचें। उसे उँगलियों से या माउस का दूसरा बटन दबाकर खींचते हुए घुमाएँ। रूलर के गुणों में घूमने का सटीक कोण दर्ज कर सकते हैं। रूलर हर 90° के पास अपने आप क्षैतिज या लंबवत स्थिति में आ जाता है।
 
-## Configuration
+## कॉन्फ़िगरेशन
 
-| Property  | Default     | विवरण                                                                     |
-| --------- | ----------- | ------------------------------------------------------------------------- |
-| आकार      | 100         | The ruler's height.                                       |
-| पृष्ठभूमि | सेट नहीं है | Fill color of the ruler; uses the theme when unset.       |
-| अग्रभूमि  | सेट नहीं है | Color of the ruler marks; chosen for contrast when unset. |
-| कोण       | 0°          | Runtime angle control shown while the ruler is active.    |
+| गुण       | डिफ़ॉल्ट मान | विवरण                                                                 |
+| --------- | ------------ | --------------------------------------------------------------------- |
+| आकार      | 100          | रूलर की ऊँचाई।                                                        |
+| पृष्ठभूमि | सेट नहीं है  | रूलर का भरण रंग। तय न करने पर थीम का रंग इस्तेमाल होता है।            |
+| अग्रभूमि  | सेट नहीं है  | रूलर के निशानों का रंग। तय न करने पर अलग दिखने वाला रंग चुना जाता है। |
+| कोण       | 0°           | रूलर चालू होने पर कोण नियंत्रण दिखता है।                              |

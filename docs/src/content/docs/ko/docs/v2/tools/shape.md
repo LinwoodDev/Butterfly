@@ -1,27 +1,27 @@
 ---
-title: Shape tool
+title: 도형 도구
 ---
 
-Use this tool to draw shapes on the paper.
-You can draw rectangles, triangles, circles, lines, and other shapes.
+이 도구로 종이에 도형을 그리세요.
+사각형, 삼각형, 원, 직선 등 다양한 도형을 그릴 수 있습니다.
 
-Use `ctrl` to have the same height and width and `shift` to draw from the center.
+가로와 세로를 같게 하려면 `ctrl` 키를, 중심에서부터 그리려면 `shift` 키를 사용하세요.
 
-## Configuration
+## 설정
 
-|     Property |                    Default                   | 설명                                                                                                                                                                                                |
-| -----------: | :------------------------------------------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-|          가운데 |                     false                    | Draws the shape from the center instead of from the corner.                                                                                                                       |
-|        제약 조건 |                     false                    | Applies the shape's size or aspect ratio constraint while drawing.                                                                                                                |
-|           너비 |                       0                      | The fixed width of the area. If set to 0, the width will be calculated automatically.                                                                             |
-|           높이 |                       0                      | The fixed height of the area. If set to 0, the height will be calculated automatically.                                                                           |
-|          종횡비 |                       0                      | The fixed aspect ratio of the area. If set to 0, the aspect ratio will be calculated automatically. An aspect ratio is defined as width / height. |
-|         선 굵기 |                       5                      | The width of the stroke                                                                                                                                                                           |
-| Stroke style |                      실선                      | The style of the stroke. Other styles can use dash and gap lengths.                                                                                               |
-|  Dash length |                       1                      | The length of the dash when using a non-solid stroke style                                                                                                                                        |
-|   Gap length |                       1                      | The length of the gap when using a non-solid stroke style                                                                                                                                         |
-|        Color |    Solid Color (Black)    | [Paint](../../paints/) used for the shape outline.                                                                                                                                |
-|           도형 |                      사각형                     | The shape that will be drawn. Available shapes are Rectangle, Triangle, Circle and Line                                                                                           |
-|      모서리 반지름 |                  0, 0, 0, 0                  | The radius of the corners when shape is Rectangle                                                                                                                                                 |
-|          채우기 | Solid Color (Transparent) | [Paint](../../paints/) used inside the shape. Not available for Line shapes.                                                                                      |
-|    확대/축소에 따라 |                     false                    | This will change the stroke width based on the zoom level.                                                                                                                        |
+|        속성 |             기본값            | 설명                                                                                                                         |
+| --------: | :------------------------: | :------------------------------------------------------------------------------------------------------------------------- |
+|       가운데 |            false           | 모서리 대신 중심에서부터 도형을 그립니다.                                                                                    |
+|     제약 조건 |            false           | 그리는 동안 도형의 크기나 가로세로 비율 제한을 적용합니다.                                                                          |
+|        너비 |              0             | 영역의 고정 너비입니다. 0으로 설정하면 너비를 자동으로 계산합니다.                                                     |
+|        높이 |              0             | 영역의 고정 높이입니다. 0으로 설정하면 높이를 자동으로 계산합니다.                                                     |
+|       종횡비 |              0             | 영역의 고정 가로세로 비율입니다. 0으로 설정하면 가로세로 비율을 자동으로 계산합니다. 가로세로 비율은 너비를 높이로 나눈 값입니다. |
+|      선 굵기 |              5             | 선 굵기                                                                                                                       |
+|     선 스타일 |             실선             | 선 스타일입니다. 다른 스타일에서는 대시와 간격의 길이를 지정할 수 있습니다.                                                |
+|     대시 길이 |              1             | 실선 이외의 선 스타일에서 대시의 길이                                                                                                      |
+|        간격 |              1             | 실선 이외의 선 스타일에서 간격의 길이                                                                                                      |
+|        색상 | 단색(검은색) | 도형의 윤곽선에 사용할 [페인트](../../paints/)입니다.                                                                      |
+|        도형 |            직사각형            | 그릴 도형입니다. 사각형, 삼각형, 원, 직선 중에서 선택할 수 있습니다.                                                  |
+|   모서리 반지름 |         0, 0, 0, 0         | 사각형 모서리의 반지름                                                                                                               |
+|       채우기 |  단색(투명) | 도형 안쪽에 사용할 [페인트](../../paints/)입니다. 직선에는 사용할 수 없습니다.                                       |
+| 확대/축소에 따라 |            false           | 확대/축소 배율에 따라 선 굵기를 변경합니다.                                                                                  |

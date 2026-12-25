@@ -1,22 +1,23 @@
 ---
-title: Nightly Builds
+title: Gecelik derlemeler
 ---
 
 :::warning
 
-Butterfly'ın nightly versiyonunu gündelik notlarınızda kullanmayın.
+Butterfly’ın gecelik sürümünü günlük işlerinizde kullanmayın.
 
 :::
 
-Nightly derlemeleri, size en son sürümü test etme, en yeni özellikleri görme ve geri bildirimde bulunma seçeneği sunmak için tasarlanmıştır.
+Gecelik derlemeler sayesinde en son sürümü test edebilir, yeni özellikleri deneyebilir
+ve geri bildirimde bulunabilirsiniz.
 
-## Derlemeleri alın
+## Derlemeleri indirin
 
-Platformunuzun indirme sayfalarına gidin.
-Tüm nightly derlemeleri, ayrıca github'da ön sürüm olarak yayınlanır.
+Platformunuza ait indirme sayfasına gidin.
+Tüm gecelik derlemeler GitHub’da da ön sürüm olarak yayımlanır.
 
 ## Deneyler
 
-Experiments are features that are not ready for production yet.
-Default they are disabled. You can enable them in the settings under `Experiments`.
-This tab is only visible in the nightly version.
+Deneysel özellikler henüz günlük kullanıma hazır değildir.
+Varsayılan olarak kapalıdırlar. Ayarların `Deneyler` bölümünden bu özellikleri açabilirsiniz.
+Bu sekme yalnızca gecelik sürümde görünür.

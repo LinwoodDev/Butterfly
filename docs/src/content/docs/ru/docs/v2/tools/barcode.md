@@ -1,30 +1,30 @@
 ---
-title: Barcode tool
+title: Штрихкод
 ---
 
-The barcode tool allows you to add machine-readable codes to the canvas.
-You can use it to create QR codes, Data Matrix codes, and Code 128 barcodes.
+Инструмент «Штрихкод» позволяет добавлять на холст машиночитаемые коды.
+С его помощью можно создавать QR-коды, коды Data Matrix и штрихкоды Code 128.
 
-## Usage
+## Использование
 
-1. Select the barcode tool.
-2. Choose the barcode type in the tool configuration.
-3. Enter or paste the content that should be encoded.
-4. Click or drag on the canvas to place the barcode.
+1. Выберите инструмент «Штрихкод».
+2. В настройках инструмента выберите тип штрихкода.
+3. Введите или вставьте данные для кодирования.
+4. Щёлкните на холсте или протяните указатель, чтобы разместить штрихкод.
 
-The generated barcode is added as an element on the canvas. Use the [Select tool](../select/) to move or resize it, and the [context menu](../../context_menu/) to arrange or delete it.
+Созданный штрихкод добавится на холст как отдельный элемент. Для перемещения и изменения размера используйте [инструмент выделения](../select/), для упорядочивания и удаления — [контекстное меню](../../context_menu/).
 
-## Barcode types
+## Типы штрихкодов
 
-|            Тип | Описание                                                                                               |
-| -------------: | :----------------------------------------------------------------------------------------------------- |
-|        QR Code | A square 2D code that is commonly used for links, short text, and contact information. |
-| Матрица данных | A compact 2D code that is useful when the barcode should stay small.                   |
-|        Код 128 | A 1D barcode for alphanumeric data.                                                    |
+|         Тип | Описание                                                                                                             |
+| ----------: | :------------------------------------------------------------------------------------------------------------------- |
+|      QR-код | Квадратный двумерный код, который часто используют для ссылок, коротких текстов и контактных данных. |
+| Data Matrix | Компактный двумерный код. Удобен, когда для штрихкода мало места.                    |
+|     Код 128 | Одномерный штрихкод для буквенно-цифровых данных.                                                    |
 
 ## Конфигурация
 
-|       Свойства | По умолчанию | Описание                                                  |
-| -------------: | :----------: | :-------------------------------------------------------- |
-| Тип штрих-кода |    QR Code   | The type of barcode that will be created. |
-|           Цвет |    Черный    | The color of the generated barcode.       |
+|       Свойства | По умолчанию | Описание                                     |
+| -------------: | :----------: | :------------------------------------------- |
+| Тип штрих-кода |    QR-код    | Тип создаваемого штрихкода.  |
+|           Цвет |    Черный    | Цвет создаваемого штрихкода. |

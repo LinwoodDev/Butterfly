@@ -1,74 +1,79 @@
 ---
-title: Label tool
+title: Công cụ «Nhãn»
 ---
 
-With this tool you can add text, Markdown, or mathematical formulas into the infinite canvas.
+Công cụ này cho phép thêm văn bản, Markdown hoặc công thức toán học vào vùng vẽ vô hạn.
 
-## Modes
+## Các chế độ
 
-The label tool can be used in different modes:
+Công cụ Nhãn có nhiều chế độ sử dụng.
 
-|     Mode | Mô tả                                           |
-| -------: | :---------------------------------------------- |
-|  Văn bản | Adds plain text labels.         |
-| Markdown | Adds formatted Markdown labels. |
+|   Chế độ | Mô tả                                              |
+| -------: | :------------------------------------------------- |
+|  Văn bản | Thêm nhãn văn bản có định dạng.    |
+| Markdown | Thêm nhãn định dạng bằng Markdown. |
 
-## Mathematics
+## Phím tắt
 
-You can write mathematical formulas instead of drawing them by using the text label tool.
+Dùng `Ctrl+B` để in đậm, `Ctrl+I` để in nghiêng và `Ctrl+Shift+X` để gạch ngang.
+Trong chế độ Văn bản, dùng `Ctrl+U` để gạch chân. Xem [phím tắt cho nhãn](../../shortcuts/#editing-a-label) để biết cách căn chỉnh, dùng Markdown và đổi phím đã gán.
 
-The text label tool supports **LaTeX** for defining mathematical formulas.
+## Toán học
 
-## What is LaTeX?
+Bạn có thể dùng công cụ nhãn văn bản để nhập công thức toán học thay vì vẽ tay.
 
-LaTeX is a markup language that has many features. You can use it to **write** mathematical formulas in Butterfly.
+Công cụ nhãn văn bản hỗ trợ **LaTeX** để định nghĩa công thức toán học.
 
-### Why should I write math equations when I can draw them?
+## LaTeX là gì?
 
-It is up to you, but sometimes a properly formatted mathematical expression is preferred over handwriting.
+LaTeX là ngôn ngữ đánh dấu có nhiều tính năng. Bạn có thể dùng nó để **viết** công thức toán học trong Butterfly.
 
-## How do I apply LaTeX?
+### Tại sao phải gõ phương trình khi có thể vẽ?
 
-To apply LaTeX to the text you have written, select the text and then press the math symbol in the toolbar.
+Bạn có thể tùy chọn, nhưng đôi khi một biểu thức toán học được định dạng chuẩn sẽ phù hợp hơn chữ viết tay.
 
-You need to follow LaTeX syntax for this to work.
+## Cách áp dụng LaTeX?
 
-## LaTeX syntax
+Để áp dụng LaTeX cho văn bản đã nhập, chọn văn bản rồi nhấn biểu tượng toán học trên thanh công cụ.
 
-To start using LaTeX, you need to know its syntax.
+Văn bản phải tuân theo cú pháp LaTeX thì tính năng này mới hoạt động.
 
-A backslash (`\`) must precede any LaTeX command to indicate it is a command.
+## Cú pháp LaTeX
 
-An example command is `\int_{7}^{6}`, which is used to show the integral symbol:
+Để bắt đầu dùng LaTeX, bạn cần biết cú pháp của nó.
+
+Mỗi lệnh LaTeX phải bắt đầu bằng dấu gạch chéo ngược (`\`) để phân biệt với văn bản thông thường.
+
+Ví dụ, lệnh `\int_{7}^{6}` hiển thị ký hiệu tích phân như sau.
 
 $$
 \int_{7}^{6}
 $$
 
-### Useful commands
+### Lệnh hữu ích
 
-| Command                                      | Mô tả                                                                            | Example                                                             | Example command                           |
-| -------------------------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ----------------------------------------- |
-| `\sqrt[n]{arg}`                             | Square root symbol, or nth root                                                  | $\sqrt[3]{x+1}$ | `\sqrt[3]{x+1}`                          |
-| `\frac{num}{den}`                           | Fraction with numerator and denominator                                          | $\frac{a+1}{b-1}$                                                   | `\frac{a+1}{b-1}`                        |
-| `\stackrel{a}{b}`                           | Places something (`a`) above another (`b`) | $\stackrel{!}{=}$                                                   | `\stackrel{!}{=}`                        |
-| `\left<delimiter>` and `\right<delimiter>` | Scaling delimiters. `\left` must be paired with a `\right`     | $\left( \frac{x}{2} \right)$                     | `\left( \frac{x}{2} \right)`           |
-| `\sum_{lower}^{upper}`                      | Summation symbol with limits                                                     | $\sum_{i=1}^{n} i$                             | `\sum_{i=1}^{n} i`                       |
-| `\mid`                                      | Vertical bar as relation, such as “divides” or conditional                       | $a\mid b$                                                           | `a\mid b`                                |
-| `\prod_{lower}^{upper}`                     | Product symbol with limits                                                       | $\prod_{k=1}^{m} k$                            | `\prod_{k=1}^{m} k`                      |
-| `\int_{a}^{b}`                              | Integral with limits                                                             | $\int_{0}^{1} x^2\,dx$                        | `\int_{0}^{1} x^2\,dx`                  |
-| `\langle` and `\rangle`                    | Angle brackets for inner products or tuples                                      | $\langle v,w\rangle$                                                | `\langle v,w\rangle`                    |
-| `\in` and `\notin`                         | Set membership or not membership                                                 | $x\in A$, $y\notin B$                                               | `x\in A`, `y\notin B`                   |
-| `\forall` and `\exists`                    | Universal or existential quantifiers                                             | $\forall x\in\mathbb{R},\ \exists y$                                | `\forall x\in\mathbb{R},\ \exists y` |
-| `\to`                                       | Right arrow for functions or limits                                              | $f:A\to B$, $x_n\to x$         | `f:A\to B`, `x_n\to x`                  |
+| Lệnh                                        | Mô tả                                                                                             | Ví dụ                                                               | Lệnh ví dụ                                |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ----------------------------------------- |
+| `\sqrt[n]{arg}`                            | Ký hiệu căn bậc hai hoặc căn bậc n                                                                | $\sqrt[3]{x+1}$ | `\sqrt[3]{x+1}`                          |
+| `\frac{num}{den}`                          | Phân số có tử số và mẫu số                                                                        | $\frac{a+1}{b-1}$                                                   | `\frac{a+1}{b-1}`                        |
+| `\stackrel{a}{b}`                          | Đặt một đối tượng (`a`) phía trên đối tượng khác (`b`)      | $\stackrel{!}{=}$                                                   | `\stackrel{!}{=}`                        |
+| `\left<delimiter>` và `\right<delimiter>` | Dấu phân cách tự điều chỉnh kích thước. Phải dùng `\left` theo cặp với `\right` | $\left( \frac{x}{2} \right)$                     | `\left( \frac{x}{2} \right)`           |
+| `\sum_{lower}^{upper}`                     | Ký hiệu tổng có cận                                                                               | $\sum_{i=1}^{n} i$                             | `\sum_{i=1}^{n} i`                       |
+| `\mid`                                     | Dấu gạch đứng biểu thị quan hệ như “là ước của” hoặc điều kiện                                    | $a\mid b$                                                           | `a\mid b`                                |
+| `\prod_{lower}^{upper}`                    | Ký hiệu tích có cận                                                                               | $\prod_{k=1}^{m} k$                            | `\prod_{k=1}^{m} k`                      |
+| `\int_{a}^{b}`                             | Tích phân có cận                                                                                  | $\int_{0}^{1} x^2\,dx$                        | `\int_{0}^{1} x^2\,dx`                  |
+| `\langle` và `\rangle`                    | Dấu ngoặc nhọn dạng góc cho tích trong hoặc bộ giá trị                                            | $\langle v,w\rangle$                                                | `\langle v,w\rangle`                    |
+| `\in` và `\notin`                         | Thuộc hoặc không thuộc tập hợp                                                                    | $x\in A$, $y\notin B$                                               | `x\in A`, `y\notin B`                   |
+| `\forall` và `\exists`                    | Lượng từ phổ quát hoặc tồn tại                                                                    | $\forall x\in\mathbb{R},\ \exists y$                                | `\forall x\in\mathbb{R},\ \exists y` |
+| `\to`                                      | Mũi tên sang phải cho hàm số hoặc giới hạn                                                        | $f:A\to B$, $x_n\to x$         | `f:A\to B`, `x_n\to x`                  |
 
-## Configuration
+## Cài đặt
 
-|            Property |  Default | Mô tả                                                                                  |
+|          Thuộc tính | Mặc định | Mô tả                                                                                  |
 | ------------------: | :------: | :------------------------------------------------------------------------------------- |
-|                Mode |  Văn bản | The label mode. Available modes are Text and Markdown. |
-|           Tiền cảnh |   Black  | The text color.                                                        |
-|       Độ trong suốt |    255   | Opacity of the foreground color.                                       |
-|               Tỷ lệ |     2    | The scale of the label.                                                |
-| Phụ thuộc thu phóng |   false  | Changes the label size based on the zoom level.                        |
-|         Style sheet | Không có | The style sheet used for the label.                                    |
+|              Chế độ |  Văn bản | Chế độ của nhãn. Có hai chế độ là Văn bản và Markdown. |
+|           Tiền cảnh |    Đen   | Màu văn bản.                                                           |
+|           Độ mờ đục |    255   | Độ mờ đục của màu tiền cảnh.                                           |
+|               Tỷ lệ |     2    | Tỉ lệ của nhãn.                                                        |
+| Phụ thuộc thu phóng |   false  | Thay đổi kích thước nhãn theo mức thu phóng.                           |
+|           Bảng kiểu | Không có | Bảng kiểu áp dụng cho nhãn.                                            |

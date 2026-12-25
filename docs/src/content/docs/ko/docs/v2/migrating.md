@@ -1,14 +1,14 @@
 ---
-title: Migrating
+title: 마이그레이션
 ---
 
-This page lists breaking changes that may affect you when updating to newer versions.
+이 페이지에는 새 버전으로 업데이트할 때 영향을 줄 수 있는 호환성 변경 사항이 나와 있습니다.
 
-## Version 2.0 (File Version 7) {#7}
+## 버전 2.0(파일 버전 7) {#7}
 
-The eraser layer has been removed. Upon updating to version 2.0, the eraser layer will be removed automatically.
+지우개 레이어가 삭제되었습니다. 버전 2.0으로 업데이트하면 지우개 레이어가 자동으로 삭제됩니다.
 
-## Older versions
+## 이전 버전
 
-All migrations for earlier versions will be done automatically.
-The migration code can be found [here](https://github.com/LinwoodDev/Butterfly/blob/95825da4ebbf9ded392c863da577666dbcdda45c/app/lib/models/converter.dart#L17).
+이전 버전의 모든 데이터는 자동으로 이전됩니다.
+마이그레이션 코드는 [여기](https://github.com/LinwoodDev/Butterfly/blob/95825da4ebbf9ded392c863da577666dbcdda45c/app/lib/models/converter.dart#L17)에서 확인할 수 있습니다.

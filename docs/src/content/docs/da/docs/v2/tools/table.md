@@ -1,35 +1,35 @@
 ---
-title: Table tool
+title: Tabel
 ---
 
-Use the Table tool to add a grid of cells to the canvas. Add it from **Add → Surfaces**, select it, then tap or click an empty spot to create a table. The default table has three rows and three columns. Its initial size follows the row and column count unless you set a fixed width or height in the tool properties.
+Med tabelværktøjet kan du føje et gitter af celler til lærredet. Tilføj det fra **Tilføj → Flader**, vælg det, og tryk eller klik på et tomt sted for at oprette en tabel. En tabel har som standard tre rækker og tre kolonner. Startstørrelsen afhænger af antallet af rækker og kolonner, medmindre du angiver en fast bredde eller højde i værktøjets egenskaber.
 
-## Configure the tool
+## Konfigurer værktøjet
 
-Select the Table tool again to open its properties. You can set the number of rows and columns, width and height, border color, stroke width and style, fill color, and whether its appearance depends on zoom. Use the [color picker](../../colors/) for border and fill colors. These settings apply to tables you create with that tool.
+Vælg tabelværktøjet igen for at åbne dets egenskaber. Du kan indstille antallet af rækker og kolonner, bredde og højde, kantfarve, stregbredde og -type, fyldfarve og om udseendet skal afhænge af zoomniveauet. Brug [farvevælgeren](../../colors/) til at vælge farve til kanter og fyld. Indstillingerne gælder for tabeller, du opretter med værktøjet.
 
-## Edit an existing table
+## Rediger en eksisterende tabel
 
-- Select a cell with the Table tool. Drag across cells to select a range.
-- Open a cell's context menu to insert a row above or below it, insert a column before or after it, or delete its row or column. A table must retain at least one row and one column.
-- Open **Properties** from the context menu to change the selected cell's fill, borders, row height, or column width. Changes to row height and column width affect the corresponding row or column.
-- Select a border line to edit the full line. Select the same line again to target one border segment. Open **Properties** to change its color, width, or stroke style.
-- Drag an internal border to resize adjacent rows or columns.
+- Markér en celle med tabelværktøjet. Træk hen over flere celler for at markere et område.
+- Åbn cellens genvejsmenu for at indsætte en række over eller under den, indsætte en kolonne før eller efter den eller slette dens række eller kolonne. En tabel skal beholde mindst én række og én kolonne.
+- Åbn **Egenskaber** i genvejsmenuen for at ændre den markerede celles fyld, kanter, rækkehøjde eller kolonnebredde. Ændringer af rækkehøjden og kolonnebredden gælder for hele den pågældende række eller kolonne.
+- Markér en kantlinje for at redigere hele linjen. Markér den samme linje igen for at vælge ét kantstykke. Åbn **Egenskaber** for at ændre farve, bredde eller stregtype.
+- Træk i en indvendig kant for at ændre størrelsen på tilstødende rækker eller kolonner.
 
-To change the whole table, select the table element and use its properties to change the row and column counts, border, and fill. Use the [Select tool](../select/) for moving or arranging the table with other canvas elements.
+Hvis du vil ændre hele tabellen, skal du markere tabelelementet og bruge dets egenskaber til at ændre antallet af rækker og kolonner, kanter og fyld. Brug [markeringsværktøjet](../select/) til at flytte eller arrangere tabellen sammen med andre elementer på lærredet.
 
-The Table tool creates a visual grid. It does not provide spreadsheet formulas or text editing inside cells; add [labels](../label/) separately if you need text over a table.
+Tabelværktøjet opretter et visuelt gitter. Det understøtter hverken regnearksformler eller tekstredigering i celler. Tilføj separate [tekstfelter](../label/), hvis du vil placere tekst oven på tabellen.
 
 ## Konfiguration
 
-These settings apply to new tables. Select an existing table to edit that element's properties.
+Disse indstillinger gælder for nye tabeller. Markér en eksisterende tabel for at redigere dens egenskaber.
 
-| Egenskab      | Standard              | Varebeskrivelse                                                                                                                     |
-| ------------- | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Rækker        | 3                     | Initial number of rows.                                                                                             |
-| Kolonner      | 3                     | Initial number of columns.                                                                                          |
-| Width         | 0                     | Fixed table width; `0` uses the default width based on the columns.                                                 |
-| Højde         | 0                     | Fixed table height; `0` uses the default height based on the rows.                                                  |
-| Border        | Black, solid, width 1 | Color, width, and stroke style of table borders. Non-solid styles also expose dash and gap lengths. |
-| Udfyld        | Gennemsigtig          | Table background color and alpha.                                                                                   |
-| Zoom afhængig | Fra                   | Changes table creation size based on the zoom level.                                                                |
+| Egenskab      | Standard               | Varebeskrivelse                                                                                                                                    |
+| ------------- | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Rækker        | 3                      | Antal rækker ved oprettelse.                                                                                                       |
+| Kolonner      | 3                      | Antal kolonner ved oprettelse.                                                                                                     |
+| Bredde        | 0                      | Fast tabelbredde. Værdien `0` bruger standardbredden ud fra antallet af kolonner.                                  |
+| Højde         | 0                      | Fast tabelhøjde. Værdien `0` bruger standardhøjden ud fra antallet af rækker.                                      |
+| Kant          | Sort, ubrudt, bredde 1 | Tabelkanternes farve, bredde og stregtype. Ved stiplede linjer kan du også angive længden på streger og mellemrum. |
+| Udfyld        | Gennemsigtig           | Tabellens baggrundsfarve og alfaværdi.                                                                                             |
+| Zoom afhængig | Fra                    | Tilpasser nye tabellers størrelse efter zoomniveauet.                                                                              |

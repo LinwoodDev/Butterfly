@@ -2,26 +2,26 @@
 title: Sivut
 ---
 
-Pages are a way to organize your notes by allowing separate infinite canvases to be contained in a single document.
+Sivujen avulla voit järjestää muistiinpanojasi käyttämällä useita erillisiä rajattomia piirtoalueita samassa asiakirjassa.
 
 :::note
 
-Pages are **not** used to create regions on the infinite canvas. To create canvas regions, use [Areas](../areas).
+Sivuilla **ei** rajata osia rajattomasta piirtoalueesta. Käytä tähän [alueita](../areas).
 
 :::
 
-## Open and create pages
+## Sivujen avaaminen ja luominen
 
-Open **Pages** from the Butterfly menu or the navigator. Select a page in the list to open it. The create bar offers four positions for a new page: before or after the current page, first, or last.
+Avaa Butterfly-valikosta tai navigaattorista **Sivut**. Avaa sivu valitsemalla se luettelosta. Luontipalkissa voit lisätä uuden sivun neljään kohtaan: nykyisen sivun eteen tai jälkeen, ensimmäiseksi tai viimeiseksi.
 
-Each page has its own canvas. Switch between pages to keep separate parts of a note together in one Butterfly document. To mark a location _within_ a page, use a [waypoint](../waypoints/) instead.
+Jokaisella sivulla on oma piirtoalueensa. Vaihtamalla sivua voit pitää muistiinpanon eri osat yhdessä Butterfly-asiakirjassa. Merkitse sijainti sivun _sisällä_ käyttämällä [reittipistettä](../waypoints/).
 
-## Organize pages
+## Sivujen järjestäminen
 
-Drag a page in the list to change its order. Open a page's menu to duplicate it, select it, or delete it. You can also edit its name directly in the list. The current page cannot be deleted from its own menu.
+Muuta sivun paikkaa vetämällä sitä luettelossa. Avaa sivun valikko, jos haluat monistaa, valita tai poistaa sivun. Voit myös muokata sivun nimeä suoraan luettelossa. Nykyistä sivua ei voi poistaa sen omasta valikosta.
 
-To create folders of pages, add a `/` in the name of a page, such as `Chapter 1/Notes`. The Pages navigator shows **Chapter 1** as a folder. Open that folder to reach **Notes**, and use the location field or up button to move between folders. Renaming a page with another slash path moves it within the page list.
+Luo sivuille kansioita lisäämällä sivun nimeen `/`, esimerkiksi `Luku 1/Muistiinpanot`. Sivunavigaattorissa **Luku 1** näkyy kansiona. Avaa kansio päästäksesi sivulle **Muistiinpanot**. Voit siirtyä kansiosta toiseen sijaintikentän tai ylänuolipainikkeen avulla. Kun muutat sivun nimessä olevaa vinoviivalla eroteltua polkua, sivu siirtyy sivuluettelossa.
 
-For bulk operations, select a page from its menu or long press it to enter selection mode. You can then select more pages and delete the selection. The page number toggle shows internal page numbers and enables the range field for selecting pages by number.
+Jos haluat käsitellä useita sivuja kerralla, siirry valintatilaan valitsemalla sivu sen valikosta tai painamalla sitä pitkään. Voit sitten valita lisää sivuja ja poistaa valitut sivut. Sivunumerokytkin näyttää sisäiset sivunumerot ja ottaa käyttöön vaihteluvälikentän, jolla voit valita sivuja numeron perusteella.
 
-If you need fixed regions for [PDF export](../exporting/#export-a-pdf) or want to restrict edits to part of a canvas, use [areas](../areas/) within a page.
+Jos tarvitset kiinteitä osia [PDF-vientiä](../exporting/#export-a-pdf) varten tai haluat rajoittaa muokkaukset osaan piirtoaluetta, käytä sivun sisäisiä [alueita](../areas/).

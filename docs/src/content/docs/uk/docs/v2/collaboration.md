@@ -2,78 +2,78 @@
 title: Співпраця
 ---
 
-:::caution[🧪 Experiment]
+:::caution[🧪 Експеримент]
 
-This feature is behind an experiment flag. Read more [here](/community/nightly#experiments).
-Everything in this section is subject to change.
+Цю функцію потрібно ввімкнути в експериментах. Докладніше читайте [тут](/community/nightly#experiments).
+Усе в цьому розділі може змінитися.
 
 :::
 
 ## Вступ
 
-Since the 2.0 beta version, Butterfly supports collaboration. This means that you can edit the same file with multiple people at the same time. This is useful if you want to work together on a document.
+Butterfly підтримує співпрацю з бета-версії 2.0. Це означає, що кілька людей можуть редагувати той самий файл одночасно. Це зручно для спільної роботи над документом.
 
-## Опції спільної роботи
+## Параметри співпраці
 
-Open **Collaboration options** from **Settings → Behaviors**, or use the gear button when starting, joining, or viewing a collaboration session. Choose **Save as default** to use your choices in future sessions, or **Save for this session** to override them for the current connection.
+Відкрийте **Параметри співпраці** в розділі **Налаштування → Поведінка** або натисніть кнопку із шестернею під час створення, приєднання чи перегляду сеансу співпраці. Виберіть **Зберегти за замовчуванням**, щоб застосувати налаштування до майбутніх сеансів, або **Зберегти для цього сеансу**, щоб змінити їх лише для поточного з’єднання.
 
-- **Sync toolbar** shares toolbar changes. It is off by default.
-- **Sync current page** follows page navigation. It is off by default, so participants can work on different pages. Edits still update the page on which they were made.
-- **Sync current area** follows area navigation when **Sync current page** is enabled. It is off by default.
-- **Show collaborator cursors** and **Show live previews** control the presence you see on your current page. Both are on by default. Hiding live previews can improve performance on slower devices.
+- **Синхронізувати панель інструментів** передає зміни на панелі іншим учасникам. Типово цей параметр вимкнено.
+- **Синхронізувати поточну сторінку** дає змогу разом переходити між сторінками. Типово цей параметр вимкнено, щоб учасники могли працювати на різних сторінках. Зміни й далі відображаються на тій сторінці, де їх внесено.
+- **Синхронізувати поточну область** дає змогу разом переходити між областями, якщо ввімкнено **Синхронізувати поточну сторінку**. Типово цей параметр вимкнено.
+- **Показувати курсори співавторів** і **Попередній перегляд у реальному часі** визначають, які дії інших учасників ви бачите на поточній сторінці. Типово обидва параметри ввімкнено. Вимкнення попереднього перегляду в реальному часі може покращити швидкодію на повільніших пристроях.
 
-Toolbar, page, and area synchronization require both the sender and receiver to enable the corresponding option. Session overrides end when you stop the connection.
+Для синхронізації панелі інструментів, сторінки й області відповідний параметр мають увімкнути і відправник, і одержувач. Тимчасові налаштування сеансу діють до роз’єднання.
 
 ## Swamp
 
-Swamp is a protocol that allows you to share your document with other people by using a remote server. This is useful if the other person is not in the same network as you. The server will just be a proxy for the connection and cannot read the data since it is all end-to-end encrypted.
+Swamp — це протокол, що дає змогу ділитися документом з іншими через віддалений сервер. Це корисно, якщо інша людина перебуває в іншій мережі. Сервер лише передає дані між учасниками й не може їх прочитати, оскільки всі дані захищено наскрізним шифруванням.
 
-### Setup Swamp
+### Налаштування Swamp
 
-Create a swamp server by visiting the [swamp website](https://swamp.linwood.dev).
-Now enter the URL of the server in the collaboration view. The URL should look like this: `wss://example.com` or `ws://example.com`. Please note that only secure connections are allowed on the web. Please also make sure that the server is reachable from the internet.
+Створіть сервер Swamp на [сайті Swamp](https://swamp.linwood.dev).
+Тепер введіть URL-адресу сервера у вікні співпраці. URL-адреса має виглядати так: `wss://example.com` або `ws://example.com`. Зверніть увагу, що у вебверсії дозволено лише захищені з’єднання. Також переконайтеся, що сервер доступний з інтернету.
 
-Now you can just click on `Start` to start the server. With the given link you can share the document with other people. They can just enter the link in the connect dialog and click on `Connect`. This will connect them to the server and they will be able to edit the document.
+Тепер натисніть `Start`, щоб запустити сервер. За отриманим посиланням ви можете поділитися документом з іншими. Їм достатньо ввести посилання в діалоговому вікні підключення й натиснути `Connect`. Вони підключаться до сервера та зможуть редагувати документ.
 
-Butterfly tries to join as a guest when you click **Connect** or open an invite link. If the server requires authentication, Butterfly opens a dialog for your access token.
+Коли ви натискаєте **Підключитися** або відкриваєте посилання-запрошення, Butterfly намагається приєднатися як гість. Якщо сервер вимагає автентифікації, Butterfly відкриває вікно для введення токена доступу.
 
-Hosting can require a token with permission to create rooms. To require a token for hosting and allow guests to join, configure an authentication source and set `SWAMP_AUTH_REQUIRE_CONNECTION=false` and `SWAMP_AUTH_REQUIRE_CREATE=true`. See the [Swamp authentication settings](https://swamp.linwood.dev/docs/v1/setup/#authentication).
+Для проведення сеансу може знадобитися токен із дозволом на створення кімнат. Щоб вимагати токен від організатора й дозволити гостям приєднуватися, налаштуйте джерело автентифікації та задайте `SWAMP_AUTH_REQUIRE_CONNECTION=false` і `SWAMP_AUTH_REQUIRE_CREATE=true`. Див. [налаштування автентифікації Swamp](https://swamp.linwood.dev/docs/v1/setup/#authentication).
 
-Use **Remember token for this server** to keep a token in secure storage after a successful connection. Butterfly remembers hosting and joining tokens separately. To forget a token, clear the checkbox the next time you connect with it. Invite links do not include access tokens.
+Виберіть **Запам’ятати токен для цього сервера**, щоб після успішного підключення зберегти токен у захищеному сховищі. Butterfly окремо зберігає токени для проведення сеансів і приєднання до них. Щоб забути токен, зніміть прапорець під час наступного підключення з ним. Посилання-запрошення не містять токенів доступу.
 
 ## WebSocket
 
-Butterfly uses a WebSocket server that will be hosted on your computer. This server needs to be accessible from the internet or your local network. The client will connect to this server. The server syncs all changes and events with all clients.
+Butterfly використовує сервер WebSocket, який працюватиме на вашому комп’ютері. Сервер має бути доступним з інтернету або локальної мережі. Клієнт підключатиметься до цього сервера. Сервер синхронізує всі зміни й події з усіма клієнтами.
 
-### Setup the server
+### Налаштування сервера
 
 :::note
 
-This server feature is not available on the web.
+У вебверсії серверна функція недоступна.
 
 :::
 
-Firstly, enable the collaboration experiment in the settings. After that, open the document you want to share. Then click on the share button in the top-left corner, to the right of the title. This will open a dialog. Click on `Start server`.
+Спершу ввімкніть експеримент зі співпраці в налаштуваннях. Після цього відкрийте документ, яким хочете поділитися. Далі натисніть кнопку поширення у верхньому лівому куті праворуч від заголовка. Відкриється діалогове вікно. Натисніть `Start server`.
 
-By default, the server will be hosted on all interfaces on port `28005`. You can change this in the dialog. You need to make sure that this server is accessible to the client.
-In the local network this should work out of the box. If you want to access the server from the internet, you need to forward the port in your router. You can find more information about this [here](https://en.wikipedia.org/wiki/Port_forwarding/).
+Типово сервер слухає порт `28005` на всіх мережевих інтерфейсах. Це можна змінити в діалоговому вікні. Переконайтеся, що клієнт має доступ до сервера.
+У локальній мережі все має працювати без додаткових налаштувань. Для доступу до сервера з інтернету налаштуйте переадресацію порту на маршрутизаторі. Докладніше про це читайте [тут](https://en.wikipedia.org/wiki/Port_forwarding/).
 
-If you cannot forward the port, you can use a service like [ngrok](https://ngrok.com/). This will create a tunnel to your local server. This is useful if you want to share the document with other people.
+Якщо не можете налаштувати переадресацію порту, скористайтеся сервісом на кшталт [ngrok](https://ngrok.com/). Буде створено тунель до локального сервера. Це зручно, коли ви хочете поділитися документом з іншими.
 
-For ngrok the command would look like this:
+Для ngrok команда матиме такий вигляд:
 
 ```bash
 ngrok http 28005
 ```
 
-### Connect to the server
+### Підключення до сервера
 
-Now you need to connect to the server. To do this, go to the home page and click on the plus button like you would create a new document. There you will see a new menu item called `Connect`.
+Тепер потрібно підключитися до сервера. Перейдіть на головну сторінку й натисніть кнопку з плюсом, як для створення документа. Там з’явиться новий пункт меню `Connect`.
 
-Click on this and you will see a dialog. Enter the connection URL here.
-If you are in the same network, you can use the local IP address of the computer where the server is running.
-The URL should look like this: `ws://{ip}:28005`. Replace `{ip}` with the IP address of the computer. You can find the IP address with the command `ipconfig` on Windows or `ifconfig` on Linux. On Android you can find the IP address in the Wi‑Fi settings.
+Натисніть його, щоб відкрити діалогове вікно. Введіть тут URL-адресу для підключення.
+Якщо ви в одній мережі, можна використати локальну IP-адресу комп’ютера, на якому працює сервер.
+URL-адреса має виглядати так: `ws://{ip}:28005`. Замініть `{ip}` на IP-адресу комп’ютера. IP-адресу можна дізнатися за допомогою команди `ipconfig` у Windows або `ifconfig` у Linux. На Android IP-адресу можна знайти в налаштуваннях Wi-Fi.
 
-If you are not in the same network, you need to use the public IP address of the computer. You can find this by searching for `what is my IP` in your favorite search engine. The URL should look like the one above, but with the public IP address.
+Якщо ви в різних мережах, потрібна публічна IP-адреса комп’ютера. Щоб дізнатися її, введіть `what is my IP` у пошуковій системі, якою користуєтеся. URL-адреса має виглядати як у прикладі вище, але з публічною IP-адресою.
 
-If you use ngrok, the setup is a bit different. Replace the `https` with `wss` and add the port `:28005` at the end. The URL should look like this: `wss://{random}:28005`. Replace the random part with the part that ngrok gives you.
+Якщо ви користуєтеся ngrok, налаштування дещо відрізняються. Замініть `https` на `wss` і додайте в кінці порт `:28005`. URL-адреса має виглядати так: `wss://{random}:28005`. Замініть випадкову частину на значення, яке надасть ngrok.

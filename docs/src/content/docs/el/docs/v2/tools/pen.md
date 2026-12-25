@@ -1,69 +1,69 @@
 ---
-title: Pen tool
+title: Εργαλείο «Πένα»
 ---
 
-With this tool you can draw strokes on the infinite canvas!
+Με αυτό το εργαλείο σχεδιάζετε πινελιές στον απέραντο καμβά!
 
-Strokes are the lines that you draw using the pen.
+Οι πινελιές είναι οι γραμμές που σχεδιάζετε με την πένα.
 
-Choose a solid color, gradient, image, or SVG for the stroke and fill in the tool properties. See [Paints](../../paints/) for the settings of each type.
+Στις ιδιότητες του εργαλείου επιλέξτε συμπαγές χρώμα, διαβάθμιση, εικόνα ή SVG για την πινελιά και το γέμισμα. Δείτε τις [Βαφές](../../paints/) για τις ρυθμίσεις κάθε τύπου.
 
-This tool has many properties, as you can make a highlighter using the pen tool!
+Το εργαλείο πένας έχει τόσες ιδιότητες που μπορείτε να το μετατρέψετε ακόμη και σε μαρκαδόρο επισήμανσης!
 
-## How to ~~Pen~~ Highlighter
+## Χρήση του ~~στυλό~~ μαρκαδόρου επισήμανσης
 
-The pen tool can be used as a highlighter if you want!
+Αν θέλετε, μπορείτε να χρησιμοποιήσετε την πένα ως μαρκαδόρο επισήμανσης!
 
-### Follow these steps or the video below
+### Ακολουθήστε τα βήματα ή δείτε το παρακάτω βίντεο
 
-First, add a new pen tool into the toolbar
+Αρχικά, προσθέστε μια νέα πένα στη γραμμή εργαλείων
 
-1. Press the + button in the toolbar!
-2. Add a pen
-3. Hold the new pen icon to move it
-   - Note: when moving any tool, make sure to modify the settings in the behaviors tab to make sure
-     the correct tool is activated for each input
+1. Πατήστε το κουμπί + στη γραμμή εργαλείων!
+2. Προσθέστε μια πένα
+3. Κρατήστε πατημένο το εικονίδιο της νέας πένας για να τη μετακινήσετε
+   - Σημείωση: όταν μετακινείτε ένα εργαλείο, προσαρμόστε τις ρυθμίσεις στην καρτέλα «Συμπεριφορές» ώστε
+     κάθε είσοδος να ενεργοποιεί το σωστό εργαλείο
 
-Then, modify the new pen
+Έπειτα τροποποιήστε τη νέα πένα
 
-1. Open the properties panel of the new pen by pressing it again
-2. Rename the pen by double tapping the tool's name.
-3. After renaming the pen to highlighter, change the icon to match the highlighter look by pressing
-   the icon
+1. Πατήστε ξανά τη νέα πένα για να ανοίξετε το πλαίσιο ιδιοτήτων της
+2. Μετονομάστε την πένα πατώντας δύο φορές το όνομα του εργαλείου.
+3. Αφού μετονομάσετε την πένα σε μαρκαδόρο επισήμανσης, αλλάξτε το εικονίδιο ώστε να μοιάζει με μαρκαδόρο πατώντας
+   πάνω του
 
-Finally, after modifying the tool's appearance. It's time to modify the properties!
+Τέλος, αφού αλλάξατε την εμφάνιση του εργαλείου, ήρθε η ώρα να τροποποιήσετε τις ιδιότητες!
 
-1. Change the stroke width to a big number, for example, 50.
-   Highlighters have big strokes after all
-2. Set thinning to 0.  
-   Highlighters don't have variable stroke width.
-3. Also set the smoothing to 0.  
-   Smoothing is something that highlighters never make.
-4. Set the streamline to MAX (1)  
-   to make the highlighter's strokes look more like lines :]
-5. Change the [paint alpha](../../paints/#solid-color) to 50 or similar.
-   this makes sure the strokes under the highlighting are visible.
+1. Ορίστε μεγάλη τιμή για το πλάτος της πινελιάς, για παράδειγμα 50.
+   Άλλωστε οι μαρκαδόροι επισήμανσης έχουν φαρδιές πινελιές
+2. Ορίστε τη λέπτυνση σε 0.
+   Το πλάτος της πινελιάς ενός μαρκαδόρου επισήμανσης δεν μεταβάλλεται.
+3. Ορίστε και την εξομάλυνση σε 0.
+   Οι μαρκαδόροι επισήμανσης δεν εξομαλύνουν τις γραμμές.
+4. Ορίστε τη ροή στη μέγιστη τιμή (1)
+   για να μοιάζουν περισσότερο με ευθείες γραμμές οι πινελιές του μαρκαδόρου :]
+5. Ορίστε την [τιμή άλφα της βαφής](../../paints/#solid-color) σε 50 ή παρόμοια τιμή.
+   Έτσι οι πινελιές κάτω από την επισήμανση παραμένουν ορατές.
 
-### This video demonstrates how to apply the guide above
+### Το βίντεο δείχνει τα παραπάνω βήματα
 
 <video controls width="600">
   <source src="/vid/How2Highlighter.mp4" type="video/mp4" />
-  
-  Your browser does not support the video tag.
+
+  Το πρόγραμμα περιήγησής σας δεν υποστηρίζει την ετικέτα βίντεο.
 </video>
 
-**Congratulations, you now have a highlighter!**
+**Συγχαρητήρια, τώρα έχετε μαρκαδόρο επισήμανσης!**
 
 ## Διαμόρφωση
 
-|             Ιδιότητα |                               Προεπιλογή                               | Περιγραφή                                                                                                                               |
-| -------------------: | :--------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
-|  Εξαρτώμενο από ζουμ |                                 ψευδές                                 | Αυτό θα αλλάξει το πλάτος της διαδρομής με βάση το επίπεδο εστίασης.                                                    |
-|  Συνδυάστε διαδρομές |                                 ψευδές                                 | This will merge all strokes it touches into one path                                                                                    |
-|   Ανίχνευση Σχήματος | false (Delay: 0.5s) | This will try to detect shapes while drawing. If a shape is detected, it will be replaced by the shape. |
-| Πλάτος περιγράμματος |                                    5                                   | Το πλάτος της διαδρομής                                                                                                                 |
-|             Λέπτυνση |                           0.4                          | This effect of pressure on the stroke size                                                                                              |
-|           Εξομάλυνση |                           0.5                          | This will smooth the edges of the stroke.                                                                               |
-|                  Ροή |                           0.3                          | How much the pen will follow the movement of the mouse.                                                                 |
-|           Εγκεφαλικό |                 Solid Color (Black)                 | [Paint](../../paints/) used along the pen path.                                                                         |
-|              Γέμισμα |              Solid Color (Transparent)              | [Paint](../../paints/) used inside an enclosed path.                                                                    |
+|               Ιδιότητα |                                      Προεπιλογή                                      | Περιγραφή                                                                                                                                     |
+| ---------------------: | :----------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------------- |
+|    Εξαρτώμενο από ζουμ |                                         false                                        | Το πλάτος της πινελιάς αλλάζει ανάλογα με το ζουμ.                                                                            |
+|    Συνδυάστε διαδρομές |                                         false                                        | Συγχωνεύει όλες τις πινελιές που αγγίζει σε μία διαδρομή                                                                                      |
+|     Ανίχνευση Σχήματος | Ανενεργό (καθυστέρηση: 0,5 δευτ.) | Επιχειρεί να αναγνωρίσει σχήματα καθώς σχεδιάζετε. Αν αναγνωριστεί σχήμα, αντικαθιστά το ελεύθερο σχέδιό σας. |
+|        Πλάτος πινελιάς |                                           5                                          | Το πλάτος της πινελιάς                                                                                                                        |
+|               Λέπτυνση |                                  0.4                                 | Η επίδραση της πίεσης στο μέγεθος της πινελιάς                                                                                                |
+|             Εξομάλυνση |                                  0.5                                 | Εξομαλύνει τις άκρες της πινελιάς.                                                                                            |
+| Σταθεροποίηση πινελιάς |                                  0.3                                 | Πόσο πιστά ακολουθεί η πένα την κίνηση του ποντικιού.                                                                         |
+|                Πινελιά |                       Συμπαγές χρώμα (μαύρο)                      | Η [βαφή](../../paints/) κατά μήκος της διαδρομής της πένας.                                                                   |
+|                Γέμισμα |                     Συμπαγές χρώμα (διαφανές)                     | Η [βαφή](../../paints/) στο εσωτερικό μιας κλειστής διαδρομής.                                                                |

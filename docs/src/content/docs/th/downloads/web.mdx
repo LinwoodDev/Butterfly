@@ -1,30 +1,30 @@
 ---
-title: Web
+title: เว็บ
 ---
 
-![Stable release version](https://img.shields.io/badge/dynamic/yaml?color=c4840d&label=Stable&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fstable%2Fapp%2Fpubspec.yaml&style=for-the-badge)
-![Nightly release version](https://img.shields.io/badge/dynamic/yaml?color=f7d28c&label=Nightly&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fnightly%2Fapp%2Fpubspec.yaml&style=for-the-badge)
+![หมายเลขรุ่นเสถียร](https://img.shields.io/badge/dynamic/yaml?color=c4840d&label=Stable&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fstable%2Fapp%2Fpubspec.yaml&style=for-the-badge)
+![หมายเลขรุ่น Nightly](https://img.shields.io/badge/dynamic/yaml?color=f7d28c&label=Nightly&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fnightly%2Fapp%2Fpubspec.yaml&style=for-the-badge)
 
 import { CardGrid } from '@astrojs/starlight/components';
 import DownloadButton from '/src/components/DownloadButton.astro';
 
 :::note
 
-This is a progressive web application. You can install it on your browser and use it offline.
-All data is stored in your browser.
+นี่คือเว็บแอปแบบโปรเกรสซีฟ คุณติดตั้งในเบราว์เซอร์แล้วใช้งานแบบออฟไลน์ได้
+ข้อมูลทั้งหมดเก็บไว้ในเบราว์เซอร์
 
-The web version works on all modern browsers, but is more performant on Chromium-based browsers due to their support for WebAssembly (Wasm). Firefox and Safari currently do not support the specific Wasm features required. See [Flutter's browser compatibility documentation](https://docs.flutter.dev/platform-integration/web/wasm#learn-more-about-browser-compatibility) for more details.
+รุ่นเว็บใช้ได้กับเบราว์เซอร์สมัยใหม่ทั้งหมด แต่ทำงานได้ดีกว่าบนเบราว์เซอร์ที่ใช้ Chromium เนื่องจากรองรับ WebAssembly (Wasm) ปัจจุบัน Firefox และ Safari ยังไม่รองรับฟีเจอร์ Wasm บางอย่างที่จำเป็น ดูรายละเอียดใน[เอกสารความเข้ากันได้กับเบราว์เซอร์ของ Flutter](https://docs.flutter.dev/platform-integration/web/wasm#learn-more-about-browser-compatibility)
 
 :::
 
-## Links
+## ลิงก์
 
 <CardGrid>
-  <DownloadButton download={false} href="https://web.butterfly.linwood.dev" title="Main" />
-  <DownloadButton download={false} href="https://preview.butterfly.linwood.dev" title="Preview" />
+  <DownloadButton download={false} href="https://web.butterfly.linwood.dev" title="รุ่นหลัก" />
+  <DownloadButton download={false} href="https://preview.butterfly.linwood.dev" title="รุ่นตัวอย่าง" />
 </CardGrid>
 
-## Versions
+## เวอร์ชัน
 
-The main and the preview (develop) versions of Butterfly are not the same as the stable and nightly versions.
-They are not directly associated with a release. They are updated as soon as a new commit is pushed to the repository.
+Butterfly รุ่นหลัก (main) และรุ่นตัวอย่าง (develop) ต่างจากรุ่นเสถียรและ nightly
+ทั้งสองรุ่นไม่ได้ผูกกับรุ่นเผยแพร่โดยตรง ระบบจะอัปเดตทันทีที่มีการส่งคอมมิตใหม่ไปยังที่เก็บโค้ด

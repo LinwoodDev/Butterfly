@@ -1,15 +1,15 @@
 ---
-title: Arguments
+title: 인수
 ---
 
-You can start the app with arguments.
+명령줄 인수를 지정해 앱을 시작할 수 있습니다.
 
 `butterfly.exe <Path>`
 
-Path is the path to the file you want to open.
+`Path`는 열려는 파일의 경로입니다.
 
-## Options
+## 옵션
 
-|         Option | 설명                                                                               |
-| -------------: | :------------------------------------------------------------------------------- |
-| `--path`, `-p` | Choose the data directory where all data of Butterfly is stored. |
+|             옵션 | 설명                                                |
+| -------------: | :------------------------------------------------ |
+| `--path`, `-p` | Butterfly의 모든 데이터를 저장할 폴더를 선택하세요. |

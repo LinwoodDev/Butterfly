@@ -2,29 +2,29 @@
 title: Presentatie
 ---
 
-The Presentation tool animates the camera across a page. You can move and zoom the view between keyframes, pause at breakpoints, and play the result as a presentation. Add the tool from **Add**, then select it to open the presentation toolbar.
+Met het presentatiegereedschap animeer je de camera over een pagina. Verplaats de weergave en zoom tussen sleutelframes, pauzeer op stoppunten en speel het resultaat af als presentatie. Voeg het gereedschap toe via **Toevoegen** en selecteer het om de presentatiewerkbalk te openen.
 
-## Create an animation
+## Een animatie maken
 
-1. Open the animation menu in the presentation toolbar and choose **Create**. Give the animation a name.
-2. Move to a frame on the timeline. Position and zoom the canvas where you want the camera to be at that point.
-3. Open the **Keyframe** menu. Add a camera keyframe to record the current position and zoom. Add more keyframes at later frames to create movement between them.
-4. Use **Play** to preview the animation and **Stop** to return to its start. The timeline and frame field let you jump to a specific frame.
+1. Open het animatiemenu op de presentatiewerkbalk en kies **Maken**. Geef de animatie een naam.
+2. Ga naar een frame op de tijdlijn. Stel de gewenste camerapositie en het zoomniveau voor dat moment in op het canvas.
+3. Open het menu **Sleutelframe**. Voeg een camerasleutelframe toe om de huidige positie en het zoomniveau vast te leggen. Voeg verderop sleutelframes toe om beweging tussen de frames te maken.
+4. Kies **Afspelen** om de animatie te bekijken en **Stoppen** om terug te keren naar het begin. Ga via de tijdlijn of het frameveld naar een bepaald frame.
 
-The Keyframe menu can also record only **Position** or **Zoom**. A **Breakpoint** pauses playback at that frame. Remove an unwanted key from the same menu after selecting its frame.
+In het menu Sleutelframe kun je ook alleen **Positie** of **Zoom** vastleggen. Een **Stoppunt** pauzeert de weergave op dat frame. Selecteer het frame en verwijder het ongewenste sleutelframe via hetzelfde menu.
 
-## Adjust and present
+## Aanpassen en presenteren
 
-Use the animation menu to duplicate, rename, or delete an animation. The settings menu controls **FPS** (frames per second), the current frame, and the animation's duration. A longer duration gives you more frames to work with; FPS controls playback speed.
+Gebruik het animatiemenu om een animatie te dupliceren, te hernoemen of te verwijderen. In het instellingenmenu stel je **FPS** (frames per seconde), het huidige frame en de animatieduur in. Een langere duur geeft je meer frames. FPS bepaalt de afspeelsnelheid.
 
-Open the presentation menu and choose **Play** to enter presentation mode. Butterfly shows the available controls before starting and offers a full-screen option. The same menu can export the animation to PDF using its camera positions and breakpoints. For other output formats, see [Exporting](../../exporting/).
+Open het presentatiemenu en kies **Afspelen** om de presentatie te starten. Butterfly toont vooraf de bedieningselementen en biedt een optie voor volledig scherm. In hetzelfde menu exporteer je de animatie als PDF op basis van de cameraposities en stoppunten. Zie [Exporteren](../../exporting/) voor andere uitvoerindelingen.
 
-## Animation settings
+## Animatie-instellingen
 
-Animation settings are available after you select the tool:
+Na selectie van het gereedschap verschijnen de animatie-instellingen:
 
-| Setting   | Standaard  | Beschrijving                                                                        |
-| --------- | ---------- | ----------------------------------------------------------------------------------- |
-| FPS       | 24         | Frames played each second.                                          |
-| Duur      | 250 frames | Total length of the animation timeline.                             |
-| Keyframes | geen       | Camera position, zoom, and breakpoints recorded at selected frames. |
+| Instelling    | Standaard  | Beschrijving                                                                        |
+| ------------- | ---------- | ----------------------------------------------------------------------------------- |
+| FPS           | 24         | Aantal frames per seconde.                                          |
+| Duur          | 250 frames | Totale lengte van de animatietijdlijn.                              |
+| Sleutelframes | geen       | Camerapositie, zoomniveau en stoppunten op de geselecteerde frames. |

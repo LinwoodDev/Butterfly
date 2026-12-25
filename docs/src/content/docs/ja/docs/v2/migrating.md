@@ -2,13 +2,12 @@
 title: 移行中
 ---
 
-This page lists breaking changes that may affect you when updating to newer versions.
+このページでは、新しいバージョンに更新したときに影響する可能性のある互換性のない変更を紹介します。
 
-## Version 2.0 (File Version 7) {#7}
+## バージョン 2.0（ファイルバージョン 7） {#7}
 
-The eraser layer has been removed. Upon updating to version 2.0, the eraser layer will be removed automatically.
+消しゴムレイヤーを廃止しました。バージョン 2.0 に更新すると、消しゴムレイヤーは自動的に削除されます。
 
 ## 古いバージョン
 
-All migrations for earlier versions will be done automatically.
-The migration code can be found [here](https://github.com/LinwoodDev/Butterfly/blob/95825da4ebbf9ded392c863da577666dbcdda45c/app/lib/models/converter.dart#L17).
+以前のバージョンからの移行はすべて自動で行われます。移行処理のコードは[こちら](https://github.com/LinwoodDev/Butterfly/blob/95825da4ebbf9ded392c863da577666dbcdda45c/app/lib/models/converter.dart#L17)で確認できます。

@@ -1,74 +1,78 @@
 ---
-title: Label tool
+title: ラベルツール
 ---
 
-With this tool you can add text, Markdown, or mathematical formulas into the infinite canvas.
+このツールで無限キャンバスにテキスト、Markdown、数式を追加できます。
 
-## Modes
+## モード
 
-The label tool can be used in different modes:
+ラベルツールには次のモードがあります。
 
-|     Mode | 説明                                              |
-| -------: | :---------------------------------------------- |
-|     テキスト | Adds plain text labels.         |
-| Markdown | Adds formatted Markdown labels. |
+|      モード | 説明                          |
+| -------: | :-------------------------- |
+|     テキスト | リッチテキストのラベルを追加します。          |
+| Markdown | Markdown で書式を設定したラベルを追加します。 |
 
-## Mathematics
+## ショートカット
 
-You can write mathematical formulas instead of drawing them by using the text label tool.
+太字には `Ctrl+B`、斜体には `Ctrl+I`、取り消し線には `Ctrl+Shift+X` を使います。テキストモードでは `Ctrl+U` で下線を引けます。配置、Markdown、キー割り当ての変更については[ラベルのショートカット](../../shortcuts/#editing-a-label)をご覧ください。
 
-The text label tool supports **LaTeX** for defining mathematical formulas.
+## 数学
 
-## What is LaTeX?
+テキストラベルツールを使うと、数式を手描きせずに入力できます。
 
-LaTeX is a markup language that has many features. You can use it to **write** mathematical formulas in Butterfly.
+テキストラベルツールでは、数式の記述に **LaTeX** を使えます。
 
-### Why should I write math equations when I can draw them?
+## LaTeX とは？
 
-It is up to you, but sometimes a properly formatted mathematical expression is preferred over handwriting.
+LaTeX は多彩な機能を持つマークアップ言語です。 Butterfly で数式を**記述**するために使えます。
 
-## How do I apply LaTeX?
+### 数式を手書きできるのに入力する理由は？
 
-To apply LaTeX to the text you have written, select the text and then press the math symbol in the toolbar.
+手書きもできますが、用途によっては整った書式の数式のほうが読みやすくなります。
 
-You need to follow LaTeX syntax for this to work.
+## LaTeX を適用するには？
 
-## LaTeX syntax
+入力したテキストに LaTeX を適用するには、テキストを選択し、ツールバーの数式記号を押します。
 
-To start using LaTeX, you need to know its syntax.
+正しく表示するには LaTeX の構文に従ってください。
 
-A backslash (`\`) must precede any LaTeX command to indicate it is a command.
+## LaTeX の構文
 
-An example command is `\int_{7}^{6}`, which is used to show the integral symbol:
+まずは LaTeX の基本的な書き方を覚えましょう。
+
+LaTeX のコマンドは、コマンドであることを示すバックスラッシュ（`\`）で始めます。
+
+たとえば次の積分記号は `\int_{7}^{6}` と入力すると表示できます。
 
 $$
 \int_{7}^{6}
 $$
 
-### Useful commands
+### 便利なコマンド
 
-| Command                                      | 説明                                                                               | Example                                                             | Example command                           |
-| -------------------------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ----------------------------------------- |
-| `\sqrt[n]{arg}`                             | Square root symbol, or nth root                                                  | $\sqrt[3]{x+1}$ | `\sqrt[3]{x+1}`                          |
-| `\frac{num}{den}`                           | Fraction with numerator and denominator                                          | $\frac{a+1}{b-1}$                                                   | `\frac{a+1}{b-1}`                        |
-| `\stackrel{a}{b}`                           | Places something (`a`) above another (`b`) | $\stackrel{!}{=}$                                                   | `\stackrel{!}{=}`                        |
-| `\left<delimiter>` and `\right<delimiter>` | Scaling delimiters. `\left` must be paired with a `\right`     | $\left( \frac{x}{2} \right)$                     | `\left( \frac{x}{2} \right)`           |
-| `\sum_{lower}^{upper}`                      | Summation symbol with limits                                                     | $\sum_{i=1}^{n} i$                             | `\sum_{i=1}^{n} i`                       |
-| `\mid`                                      | Vertical bar as relation, such as “divides” or conditional                       | $a\mid b$                                                           | `a\mid b`                                |
-| `\prod_{lower}^{upper}`                     | Product symbol with limits                                                       | $\prod_{k=1}^{m} k$                            | `\prod_{k=1}^{m} k`                      |
-| `\int_{a}^{b}`                              | Integral with limits                                                             | $\int_{0}^{1} x^2\,dx$                        | `\int_{0}^{1} x^2\,dx`                  |
-| `\langle` and `\rangle`                    | Angle brackets for inner products or tuples                                      | $\langle v,w\rangle$                                                | `\langle v,w\rangle`                    |
-| `\in` and `\notin`                         | Set membership or not membership                                                 | $x\in A$, $y\notin B$                                               | `x\in A`, `y\notin B`                   |
-| `\forall` and `\exists`                    | Universal or existential quantifiers                                             | $\forall x\in\mathbb{R},\ \exists y$                                | `\forall x\in\mathbb{R},\ \exists y` |
-| `\to`                                       | Right arrow for functions or limits                                              | $f:A\to B$, $x_n\to x$         | `f:A\to B`, `x_n\to x`                  |
+| コマンド                                       | 説明                                              | 例                                                                   | コマンドの例                                    |
+| ------------------------------------------ | ----------------------------------------------- | ------------------------------------------------------------------- | ----------------------------------------- |
+| `\sqrt[n]{arg}`                           | 平方根または n 乗根の記号                                  | $\sqrt[3]{x+1}$ | `\sqrt[3]{x+1}`                          |
+| `\frac{num}{den}`                         | 分子と分母を持つ分数                                      | $\frac{a+1}{b-1}$                                                   | `\frac{a+1}{b-1}`                        |
+| `\stackrel{a}{b}`                         | `a` を `b` の上に配置します                              | $\stackrel{!}{=}$                                                   | `\stackrel{!}{=}`                        |
+| `\left<delimiter>` と `\right<delimiter>` | 中身に合わせて大きさが変わる括弧。 `\left` と `\right` は対で使います。 | $\left( \frac{x}{2} \right)$                     | `\left( \frac{x}{2} \right)`           |
+| `\sum_{lower}^{upper}`                    | 上限と下限を付けた総和記号                                   | $\sum_{i=1}^{n} i$                             | `\sum_{i=1}^{n} i`                       |
+| `\mid`                                    | 整除関係や条件を表す縦線                                    | $a\mid b$                                                           | `a\mid b`                                |
+| `\prod_{lower}^{upper}`                   | 上限と下限を付けた総乗記号                                   | $\prod_{k=1}^{m} k$                            | `\prod_{k=1}^{m} k`                      |
+| `\int_{a}^{b}`                            | 上限と下限を付けた積分記号                                   | $\int_{0}^{1} x^2\,dx$                        | `\int_{0}^{1} x^2\,dx`                  |
+| `\langle` と `\rangle`                    | 内積や組を表す山括弧                                      | $\langle v,w\rangle$                                                | `\langle v,w\rangle`                    |
+| `\in` と `\notin`                         | 集合に属する、または属さないことを示す記号                           | $x\in A$, $y\notin B$                                               | `x\in A`, `y\notin B`                   |
+| `\forall` と `\exists`                    | 全称記号と存在記号                                       | $\forall x\in\mathbb{R},\ \exists y$                                | `\forall x\in\mathbb{R},\ \exists y` |
+| `\to`                                     | 関数や極限を表す右向き矢印                                   | $f:A\to B$, $x_n\to x$         | `f:A\to B`, `x_n\to x`                  |
 
 ## 設定
 
-|           属性 | デフォルト | 説明                                                                                     |
-| -----------: | :---: | :------------------------------------------------------------------------------------- |
-|         Mode |  テキスト | The label mode. Available modes are Text and Markdown. |
-| フォアグラウンド（前面） |  ブラック | The text color.                                                        |
-|         アルファ |  255  | Opacity of the foreground color.                                       |
-|         拡大縮小 |   2   | The scale of the label.                                                |
-|     ズームに依存する | false | Changes the label size based on the zoom level.                        |
-|  Style sheet |   なし  | The style sheet used for the label.                                    |
+|           属性 | デフォルト | 説明                               |
+| -----------: | :---: | :------------------------------- |
+|          モード |  テキスト | ラベルのモードです。テキストと Markdown から選べます。 |
+| フォアグラウンド（前面） |  ブラック | テキストの色です。                        |
+|         アルファ |  255  | 前景色の不透明度です。                      |
+|         拡大縮小 |   2   | ラベルの倍率です。                        |
+|     ズームに依存する | false | ズーム倍率に応じてラベルのサイズを変更します。          |
+|      スタイルシート |   なし  | ラベルに適用するスタイルシートです。               |

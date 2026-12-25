@@ -1,69 +1,69 @@
 ---
-title: Pen tool
+title: أداة «القلم»
 ---
 
-With this tool you can draw strokes on the infinite canvas!
+يمكنك بهذه الأداة رسم جرّات على اللوحة اللانهائية!
 
-Strokes are the lines that you draw using the pen.
+الجرّات هي الخطوط التي ترسمها بالقلم.
 
-Choose a solid color, gradient, image, or SVG for the stroke and fill in the tool properties. See [Paints](../../paints/) for the settings of each type.
+اختر لونًا خالصًا أو تدرّجًا أو صورة أو ملف SVG للجرّة والتعبئة في خصائص الأداة. راجع [الطلاءات](../../paints/) لمعرفة إعدادات كل نوع.
 
-This tool has many properties, as you can make a highlighter using the pen tool!
+لهذه الأداة خصائص عديدة، حتى إنك تستطيع تحويلها إلى قلم تمييز!
 
-## How to ~~Pen~~ Highlighter
+## استخدام ~~القلم~~ قلم التمييز
 
-The pen tool can be used as a highlighter if you want!
+يمكنك استخدام أداة القلم كقلم تمييز إن أردت!
 
-### Follow these steps or the video below
+### اتبع الخطوات التالية أو شاهد الفيديو أدناه
 
-First, add a new pen tool into the toolbar
+أولًا، أضف أداة قلم جديدة إلى شريط الأدوات
 
-1. Press the + button in the toolbar!
-2. Add a pen
-3. Hold the new pen icon to move it
-   - Note: when moving any tool, make sure to modify the settings in the behaviors tab to make sure
-     the correct tool is activated for each input
+1. اضغط على زر + في شريط الأدوات!
+2. أضف قلمًا
+3. اضغط مطوّلًا على أيقونة القلم الجديد لتحريكه
+   - ملاحظة: عند نقل أي أداة، احرص على تعديل الإعدادات في علامة تبويب السلوكيات لضمان
+     تفعيل الأداة الصحيحة لكل إدخال
 
-Then, modify the new pen
+ثم عدّل القلم الجديد
 
-1. Open the properties panel of the new pen by pressing it again
-2. Rename the pen by double tapping the tool's name.
-3. After renaming the pen to highlighter, change the icon to match the highlighter look by pressing
-   the icon
+1. افتح لوحة خصائص القلم الجديد بالضغط عليه مجددًا
+2. غيّر اسم القلم بالضغط مرتين على اسم الأداة.
+3. بعد تغيير اسم القلم إلى «قلم تمييز»، اضغط على الأيقونة
+   لتغييرها إلى أيقونة تناسب قلم التمييز
 
-Finally, after modifying the tool's appearance. It's time to modify the properties!
+أخيرًا، بعد تعديل مظهر الأداة، حان وقت ضبط الخصائص!
 
-1. Change the stroke width to a big number, for example, 50.
-   Highlighters have big strokes after all
-2. Set thinning to 0.  
-   Highlighters don't have variable stroke width.
-3. Also set the smoothing to 0.  
-   Smoothing is something that highlighters never make.
-4. Set the streamline to MAX (1)  
-   to make the highlighter's strokes look more like lines :]
-5. Change the [paint alpha](../../paints/#solid-color) to 50 or similar.
-   this makes sure the strokes under the highlighting are visible.
+1. اضبط عرض الجرّة على قيمة كبيرة، مثل 50.
+   فجرّات أقلام التمييز عريضة بطبيعتها
+2. اضبط الترفيع على 0.
+   عرض جرّة قلم التمييز ثابت.
+3. اضبط التنعيم على 0 أيضًا.
+   أقلام التمييز لا تُنعّم الحواف أبدًا.
+4. اضبط الانسيابية على القيمة القصوى (1)
+   لتبدو جرّات قلم التمييز أقرب إلى الخطوط المستقيمة :]
+5. غيّر [قيمة ألفا للطلاء](../../paints/#solid-color) إلى 50 أو قيمة قريبة منها.
+   يضمن ذلك بقاء الجرّات ظاهرة تحت التمييز.
 
-### This video demonstrates how to apply the guide above
+### يوضح هذا الفيديو الخطوات السابقة
 
 <video controls width="600">
   <source src="/vid/How2Highlighter.mp4" type="video/mp4" />
-  
-  Your browser does not support the video tag.
+
+  لا يدعم متصفحك وسم الفيديو.
 </video>
 
-**Congratulations, you now have a highlighter!**
+**تهانينا، صار لديك الآن قلم تمييز!**
 
 ## الإعدادات
 
-|         الممتلكات |                                الافتراضي                               | الوصف                                                                                                                                   |
-| ----------------: | :--------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
-| يتغير حسب التكبير |                                  خاطئ                                  | هذا سيغير عرض السكتة الدماغية بناءً على مستوى التكبير.                                                                  |
-|      دمج المسارات |                                  خاطئ                                  | This will merge all strokes it touches into one path                                                                                    |
-|      اكتشاف الشكل | false (Delay: 0.5s) | This will try to detect shapes while drawing. If a shape is detected, it will be replaced by the shape. |
-|          عرض الخط |                                    5                                   | عرض جرة القدم                                                                                                                           |
-|           الترقيق |                           0.4                          | This effect of pressure on the stroke size                                                                                              |
-|           التنعيم |                           0.5                          | This will smooth the edges of the stroke.                                                                               |
-|           التبسيط |                           0.3                          | How much the pen will follow the movement of the mouse.                                                                 |
-|               جرة |                 Solid Color (Black)                 | [Paint](../../paints/) used along the pen path.                                                                         |
-|             تعبئة |              Solid Color (Transparent)              | [Paint](../../paints/) used inside an enclosed path.                                                                    |
+|           الخاصية |                                   الافتراضي                                   | الوصف                                                                                                                  |
+| ----------------: | :---------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------------- |
+| يتغير حسب التكبير |                                     false                                     | يغيّر عرض الجرّة حسب مستوى التكبير.                                                                    |
+|      دمج المسارات |                                     false                                     | يدمج هذا الخيار كل الجرّات التي يلامسها في مسار واحد                                                                   |
+|      اكتشاف الشكل | معطّل (التأخير: 0.5 ثانية) | يحاول هذا الخيار اكتشاف الأشكال أثناء الرسم. إذا اكتشف شكلًا، يستبدل الرسم بذلك الشكل. |
+|          عرض الخط |                                       5                                       | عرض الجرّة                                                                                                             |
+|           الترقيق |                              0.4                              | تأثير الضغط على حجم الجرّة                                                                                             |
+|           التنعيم |                              0.5                              | يُنعّم هذا الخيار حواف الجرّة.                                                                         |
+|        تثبيت الخط |                              0.3                              | مدى تتبّع القلم لحركة الفأرة.                                                                          |
+|                خط |                       لون خالص (أسود)                      | [الطلاء](../../paints/) المستخدم على طول مسار القلم.                                                   |
+|             تعبئة |                       لون خالص (شفاف)                      | [الطلاء](../../paints/) المستخدم داخل مسار مغلق.                                                       |

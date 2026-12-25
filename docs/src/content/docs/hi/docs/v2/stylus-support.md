@@ -1,42 +1,42 @@
 ---
-title: Stylus support
+title: स्टाइलस का समर्थन
 ---
 
-This page collects the current stylus-input behavior in Butterfly.
+इस पेज पर बताया गया है कि फ़िलहाल Butterfly में स्टाइलस इनपुट कैसे काम करता है।
 
-## Supported platforms
+## समर्थित प्लेटफ़ॉर्म
 
-- **Android / mobile:** Stylus input works best and is the main supported path today.
-- **Desktop (Linux):** Stylus input is currently limited by Flutter input support.
-- **Web:** Often a good fallback when desktop stylus behavior is inconsistent.
+- **Android / मोबाइल:** स्टाइलस इनपुट यहाँ सबसे अच्छा काम करता है और फ़िलहाल इसी प्लेटफ़ॉर्म को प्राथमिकता दी जाती है।
+- **डेस्कटॉप (Linux):** फ़िलहाल स्टाइलस इनपुट Flutter की इनपुट सुविधाओं तक सीमित है।
+- **वेब:** डेस्कटॉप पर स्टाइलस ठीक से काम न करे तो यह अक्सर अच्छा विकल्प होता है।
 
-## Stylus-related settings
+## स्टाइलस से जुड़ी सेटिंग्स
 
-You can find stylus-related options in **Settings → Input → Stylus**:
+स्टाइलस से जुड़े विकल्प **सेटिंग्स → इनपुट → स्टाइलस** में मिलेंगे:
 
-See [Settings](../settings/#inputs-and-view) for the other input and view controls.
+इनपुट और दृश्य के अन्य नियंत्रणों के लिए [सेटिंग्स](../settings/#inputs-and-view) देखें।
 
-- **Stylus-only input** (changed in 2.5): helps avoid accidental finger/touch drawing when using a stylus.
-- **Stylus-only toggle on stylus detection:** when a stylus is detected, a quick Stylus-only toggle is activated; you can still disable it in **Settings → Input → Stylus**.
-- **Ignore pressure:** useful when pressure data is unreliable. This is set to help with cases where Firefox reports incorrect pressure on first input.
-- **Input test:** lets you verify what pointer/stylus events your device is currently reporting.
+- **सिर्फ़ स्टाइलस से इनपुट** (2.5 में बदला गया): स्टाइलस इस्तेमाल करते समय उँगली या स्पर्श से अनचाहे निशान लगने से बचाता है।
+- **स्टाइलस पहचाने जाने पर सिर्फ़ स्टाइलस का स्विच:** स्टाइलस का पता चलते ही सिर्फ़ स्टाइलस से इनपुट का त्वरित स्विच सक्रिय हो जाता है। आप इसे **सेटिंग्स → इनपुट → स्टाइलस** में बंद कर सकते हैं।
+- **दबाव अनदेखा करें:** जब दबाव का डेटा भरोसेमंद न हो, तब काम आता है। इससे उन मामलों में मदद मिलती है जहाँ Firefox पहले इनपुट पर दबाव का गलत मान बताता है।
+- **इनपुट टेस्ट:** आप जाँच सकते हैं कि आपका डिवाइस अभी कौन-से पॉइंटर या स्टाइलस इवेंट भेज रहा है।
 
-## Stylus shortcuts and pointer test
+## स्टाइलस शॉर्टकट और पॉइंटर टेस्ट
 
-Butterfly supports stylus shortcuts (button mappings can vary by device/OS). If shortcuts do not behave as expected, open **Input test** first and check button values:
+Butterfly में स्टाइलस शॉर्टकट उपलब्ध हैं। बटनों को सौंपी गई कार्रवाइयाँ डिवाइस या ऑपरेटिंग सिस्टम के अनुसार अलग हो सकती हैं। अगर शॉर्टकट उम्मीद के मुताबिक काम न करें, तो पहले **इनपुट टेस्ट** खोलकर बटनों के मान जाँचें:
 
-You can assign the buttons to [tool activators and document actions](../shortcuts/#tool-activators).
+आप बटनों को [टूल सक्रिय करने वाले इनपुट और दस्तावेज़ कार्रवाइयों](../shortcuts/#tool-activators) से जोड़ सकते हैं।
 
-- **Primary button** commonly appears as `10` (`2`)
-- **Secondary button** commonly appears as `100` (`4`) or `100000` (`32`)
+- **मुख्य बटन** आम तौर पर `10` (`2`) के रूप में दिखता है
+- **दूसरा बटन** आम तौर पर `100` (`4`) या `100000` (`32`) के रूप में दिखता है
 
-These values are bit mappings from pointer button flags.
+ये मान पॉइंटर बटन के फ़्लैग की बिट मैपिंग दर्शाते हैं।
 
-## Known framework limitations
+## फ़्रेमवर्क की ज्ञात सीमाएँ
 
-Some stylus issues come from Flutter input handling rather than Butterfly directly.
+स्टाइलस की कुछ समस्याओं की वजह Flutter में इनपुट को संभालने का तरीका है, जिनका Butterfly से सीधा संबंध नहीं है।
 
-- Android S-Pen tracking issue: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846)
-- Linux stylus issue: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
+- Android पर S Pen की ट्रैकिंग में समस्या: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846)
+- Linux पर स्टाइलस की समस्या: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
 
-If your setup is affected, please still report it in Butterfly issues with your platform, device model, and app version.
+अगर आपके डिवाइस पर भी ऐसा होता है, तो कृपया Butterfly की समस्या सूची में अपने प्लेटफ़ॉर्म, डिवाइस मॉडल और ऐप संस्करण के साथ इसकी रिपोर्ट ज़रूर करें।

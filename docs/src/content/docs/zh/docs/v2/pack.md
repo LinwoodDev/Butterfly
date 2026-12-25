@@ -2,45 +2,45 @@
 title: 包
 ---
 
-A pack holds reusable content for documents. Open the Butterfly menu and select **Packs** to create, import, or manage one. Packs can contain components for the Stamp tool, color palettes, text styles, textures, tool presets, and toolbar layouts.
+资源包用于存放可在文档中重复使用的内容。打开 Butterfly 菜单，选择**资源包**即可创建、导入或管理资源包。资源包可以包含图章工具使用的组件、调色板、文本样式、纹理、工具预设和工具栏布局。
 
-Packs are saved globally, so you can use them in any document. If you want to share the pack in a document, you can bundle it with the document. The Packs dialog also lets you switch storage connections and export a pack as a packaged or raw Butterfly file.
+资源包全局保存，可在任何文档中使用。如需随文档共享资源包，可将它打包到文档中。还可在资源包对话框中切换存储连接，或将资源包导出为打包或原始格式的 Butterfly 文件。
 
 ## 属性
 
-| 名称 | 描述                      |
-| -: | :---------------------- |
-| 名称 | 包名称                     |
-| 作者 | 包作者                     |
-| 版本 | The version of the pack |
-| 描述 | 包描述                     |
+| 名称 | 描述    |
+| -: | :---- |
+| 名称 | 包名称   |
+| 作者 | 包作者   |
+| 版本 | 资源包版本 |
+| 描述 | 包描述   |
 
-## Components {#components}
+## 组件 {#components}
 
-Components are a way to save elements that you use often. You can create your own components or import an existing one using packs.
+组件可用于保存常用元素。您可以自行创建组件，或从资源包导入现有组件。
 
-Use the components navigator page to paste components into your notes.
+在导航器的“组件”页面中将组件粘贴到笔记。
 
-### Adding a component into a pack {#adding-a-component-into-a-pack}
+### 将组件添加到资源包 {#adding-a-component-into-a-pack}
 
-To add a component:
+添加组件的方法如下：
 
-1. Select the elements on the infinite canvas
-2. Double tap or right click to summon the context menu
-3. Press the plus icon (Add to pack)
-4. Choose the pack
-5. Give a name to the new component, it can be anything.
+1. 在无限画布上选中元素。
+2. 双击或右键点击以打开上下文菜单。
+3. 点击加号图标（添加到资源包）。
+4. 选择资源包。
+5. 为新组件取一个您喜欢的名称。
 
-You can use these components with the [stamp tool](../tools/stamp).
+可以通过[图章工具](../tools/stamp)使用这些组件。
 
-## Styles
+## 样式
 
-Styles are used to customize the appearance of the text. The paragraph styles can be used to format a whole paragraph (like a heading), while the text styles can be used to format only a part of the text (like a bold word).
+样式用于自定义文本外观。段落样式可设置整个段落的格式，例如标题。文本样式只作用于部分文字，例如加粗某个词。
 
-## Palettes
+## 调色板
 
-The color palettes can be used to quickly select colors for the colorable tools. You will see a color picker overlay (as mentioned in the [color picker documentation](../colors)) when you edit a color.
+调色板可为支持颜色设置的工具快速选色。编辑颜色时会弹出选色器，详见[选色器说明](../colors)。
 
-## Tools and toolbars
+## 工具和工具栏
 
-Tool presets from packs appear in the [Add catalog](../add/). Save a configured tool as a preset from its properties view to use those settings again. In [Utilities → Toolbars](../utilities/#toolbars), you can save the current toolbar arrangement into a pack and select a saved layout for the document.
+资源包中的工具预设会显示在[添加目录](../add/)中。在属性面板中将配置好的工具保存为预设，以后即可重复使用这些设置。在[实用工具 → 工具栏](../utilities/#toolbars)中，您可以将当前工具栏布局保存到资源包，也可为文档选择已保存的布局。

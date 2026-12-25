@@ -1,13 +1,13 @@
 ---
-title: Redo tool
+title: 다시 실행 도구
 ---
 
-:::note[⚡ Action tool]
+:::note[⚡ 동작 도구]
 
-This is a special action tool.
-It can't be selected and will run the action immediately when you click on it.
+동작을 실행하는 특수 도구입니다.
+이 도구는 선택할 수 없으며 클릭하면 즉시 동작을 실행합니다.
 
 :::
 
-When clicking on this tool you can redo your last action.
-See the [undo tool](../undo) for undoing your last action.
+마지막으로 취소한 작업을 다시 실행하려면 이 도구를 클릭하세요.
+마지막 작업을 취소하려면 [실행 취소](../undo)를 참고하세요.

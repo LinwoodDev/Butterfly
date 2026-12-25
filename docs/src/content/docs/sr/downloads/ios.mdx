@@ -2,23 +2,23 @@
 title: iOS
 ---
 
-![Stable release version](https://img.shields.io/badge/dynamic/yaml?color=c4840d&label=Stable&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fstable%2Fapp%2Fpubspec.yaml&style=for-the-badge)
-![Nightly release version](https://img.shields.io/badge/dynamic/yaml?color=f7d28c&label=Nightly&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fnightly%2Fapp%2Fpubspec.yaml&style=for-the-badge)
+![Stabilna verzija](https://img.shields.io/badge/dynamic/yaml?color=c4840d&label=Stable&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fstable%2Fapp%2Fpubspec.yaml&style=for-the-badge)
+![Noćna verzija](https://img.shields.io/badge/dynamic/yaml?color=f7d28c&label=Nightly&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fnightly%2Fapp%2Fpubspec.yaml&style=for-the-badge)
 
 import {CardGrid, TabItem, Tabs} from '@astrojs/starlight/components';
 import DownloadButton from '/src/components/DownloadButton.astro';
 
 :::warning
 
-The iOS version of Butterfly is in preview and may not work as expected.
-Click [here](https://github.com/LinwoodDev/Butterfly/issues/244) to visit the issue on GitHub to find current known bugs and updates. Please report any issues there.
+Verzija aplikacije Butterfly za iOS je probna i možda neće raditi kako očekujete.
+Kliknite [ovde](https://github.com/LinwoodDev/Butterfly/issues/244) da biste otvorili prijavu na GitHub-u i videli trenutno poznate greške i novosti. Tamo prijavite sve probleme.
 
 :::
 
-## Links
+## Veze
 
 <Tabs>
-<TabItem label="Stable">
+<TabItem label="Stabilna">
   <CardGrid>
     <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/stable/linwood-butterfly-ios.ipa" title="IPA"/>
   </CardGrid>
@@ -30,26 +30,26 @@ Click [here](https://github.com/LinwoodDev/Butterfly/issues/244) to visit the is
 </TabItem>
 </Tabs>
 
-Read more about the nightly version of Butterfly [here](/community/nightly).
+Više o noćnoj verziji aplikacije Butterfly pročitajte [ovde](/community/nightly).
 
-## Installing
+## Instalacija
 
-The IPA file we distribute is unsigned. This means you'll have to sign it yourself before being able to install it onto your iOS device. \
-Fortunately, there are projects like [AltStore](https://altstore.io) (open source) or [sideloadly](https://sideloadly.io) (closed source). \
+IPA datoteka koju distribuiramo nije potpisana. To znači da je morate sami potpisati pre instalacije na svoj iOS uređaj. \
+Srećom, postoje projekti kao što su [AltStore](https://altstore.io) (otvorenog koda) ili [Sideloadly](https://sideloadly.io) (zatvorenog koda). \
 \
-You do need an Apple ID for sideloading Butterfly. We recommend creating a new one especially for this purpose. Please log into [Apple Developer](https://developer.apple.com) at least once and accept their terms.
+Za instalaciju aplikacije Butterfly mimo prodavnice potreban vam je Apple ID. Preporučujemo da napravite novi nalog posebno za ovu svrhu. Prijavite se na [Apple Developer](https://developer.apple.com) bar jednom i prihvatite uslove korišćenja.
 \
-If your device is running iOS 16.0 or newer, enable developer mode in Settings/Privacy/Developer Mode.
+Ako na uređaju imate iOS 16.0 ili noviji, uključite režim za programere u odeljku Podešavanja/Privatnost/Režim za programere.
 
-## Installing (AltStore)
+## Instalacija (AltStore)
 
-1. Set up AltStore using the instructions provided on the AltStore website.
-2. Get a copy of the IPA file onto your device. The best way is to download it using a web browser or sending a zip file containing the IPA to yourself. Do not use Airdrop. Also, do not send the file directly to yourself. You might not be able to open it.
-3. Open the IPA file, use the "share" menu and tap "AltStore". If your device is connected to your PC running AltServer (wired or wirelessly) it'll install automatically.
+1. Podesite AltStore prema uputstvima na sajtu AltStore.
+2. Prenesite kopiju IPA datoteke na uređaj. Najbolje je da je preuzmete preko veb-pregledača ili sebi pošaljete ZIP arhivu koja sadrži IPA datoteku. Nemojte koristiti AirDrop. Takođe nemojte slati datoteku direktno sebi. Možda nećete moći da je otvorite.
+3. Otvorite IPA datoteku, otvorite meni za deljenje i dodirnite „AltStore”. Ako je uređaj povezan sa računarom na kome radi AltServer (kablom ili bežično), aplikacija će se automatski instalirati.
 
-## Installing (Sideloadly)
+## Instalacija (Sideloadly)
 
-1. Set up Sideloadly using the guides provided on sideloadly.io.
-2. Open sideloadly on your PC.
-3. Add the IPA in the top right corner, select your device and Apple ID. Click Start. The app will be installed onto your device.
-   If you get a popup saying a developer isn't trusted go to Settings/General/VPN and Device Management and change that.
+1. Podesite Sideloadly prema vodičima na sajtu sideloadly.io.
+2. Otvorite Sideloadly na računaru.
+3. Dodajte IPA datoteku u gornjem desnom uglu, izaberite uređaj i Apple ID. Kliknite na Start. Aplikacija će se instalirati na vaš uređaj.
+   Ako se pojavi obaveštenje da programer nije pouzdan, idite na Podešavanja/Opšte/VPN i upravljanje uređajem i promenite tu postavku.

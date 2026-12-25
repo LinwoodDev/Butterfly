@@ -1,35 +1,35 @@
 ---
-title: Table tool
+title: Πίνακας
 ---
 
-Use the Table tool to add a grid of cells to the canvas. Add it from **Add → Surfaces**, select it, then tap or click an empty spot to create a table. The default table has three rows and three columns. Its initial size follows the row and column count unless you set a fixed width or height in the tool properties.
+Χρησιμοποιήστε το εργαλείο πίνακα για να προσθέσετε ένα πλέγμα κελιών στον καμβά. Προσθέστε το από την επιλογή **Προσθήκη → Επιφάνειες**, επιλέξτε το και πατήστε ή κάντε κλικ σε ένα κενό σημείο για να δημιουργήσετε πίνακα. Ο προεπιλεγμένος πίνακας έχει τρεις γραμμές και τρεις στήλες. Το αρχικό μέγεθός του εξαρτάται από τον αριθμό γραμμών και στηλών, εκτός αν ορίσετε σταθερό πλάτος ή ύψος στις ιδιότητες του εργαλείου.
 
-## Configure the tool
+## Ρύθμιση του εργαλείου
 
-Select the Table tool again to open its properties. You can set the number of rows and columns, width and height, border color, stroke width and style, fill color, and whether its appearance depends on zoom. Use the [color picker](../../colors/) for border and fill colors. These settings apply to tables you create with that tool.
+Επιλέξτε ξανά το εργαλείο πίνακα για να ανοίξετε τις ιδιότητές του. Μπορείτε να ορίσετε τον αριθμό γραμμών και στηλών, το πλάτος και το ύψος, το χρώμα περιγράμματος, το πλάτος και το στυλ πινελιάς, το χρώμα γεμίσματος και αν η εμφάνιση εξαρτάται από το ζουμ. Χρησιμοποιήστε τον [επιλογέα χρώματος](../../colors/) για τα χρώματα περιγράμματος και γεμίσματος. Οι ρυθμίσεις αυτές ισχύουν για τους πίνακες που δημιουργείτε με αυτό το εργαλείο.
 
-## Edit an existing table
+## Επεξεργασία υπάρχοντος πίνακα
 
-- Select a cell with the Table tool. Drag across cells to select a range.
-- Open a cell's context menu to insert a row above or below it, insert a column before or after it, or delete its row or column. A table must retain at least one row and one column.
-- Open **Properties** from the context menu to change the selected cell's fill, borders, row height, or column width. Changes to row height and column width affect the corresponding row or column.
-- Select a border line to edit the full line. Select the same line again to target one border segment. Open **Properties** to change its color, width, or stroke style.
-- Drag an internal border to resize adjacent rows or columns.
+- Επιλέξτε ένα κελί με το εργαλείο πίνακα. Σύρετε κατά μήκος των κελιών για να επιλέξετε μια περιοχή.
+- Ανοίξτε το μενού περιβάλλοντος ενός κελιού για να εισαγάγετε γραμμή πάνω ή κάτω από αυτό, στήλη πριν ή μετά από αυτό ή να διαγράψετε τη γραμμή ή τη στήλη του. Ο πίνακας πρέπει να διατηρεί τουλάχιστον μία γραμμή και μία στήλη.
+- Ανοίξτε τις **Ιδιότητες** από το μενού περιβάλλοντος για να αλλάξετε το γέμισμα, τα περιγράμματα, το ύψος γραμμής ή το πλάτος στήλης του επιλεγμένου κελιού. Οι αλλαγές στο ύψος γραμμής και το πλάτος στήλης επηρεάζουν ολόκληρη την αντίστοιχη γραμμή ή στήλη.
+- Επιλέξτε μια γραμμή περιγράμματος για να την επεξεργαστείτε ολόκληρη. Επιλέξτε ξανά την ίδια γραμμή για να στοχεύσετε ένα τμήμα του περιγράμματος. Ανοίξτε τις **Ιδιότητες** για να αλλάξετε το χρώμα, το πλάτος ή το στυλ πινελιάς.
+- Σύρετε ένα εσωτερικό περίγραμμα για να αλλάξετε το μέγεθος γειτονικών γραμμών ή στηλών.
 
-To change the whole table, select the table element and use its properties to change the row and column counts, border, and fill. Use the [Select tool](../select/) for moving or arranging the table with other canvas elements.
+Για να αλλάξετε ολόκληρο τον πίνακα, επιλέξτε το στοιχείο του πίνακα και αλλάξτε στις ιδιότητές του τον αριθμό γραμμών και στηλών, το περίγραμμα και το γέμισμα. Χρησιμοποιήστε το [εργαλείο επιλογής](../select/) για να μετακινήσετε τον πίνακα ή να τον τακτοποιήσετε σε σχέση με άλλα στοιχεία του καμβά.
 
-The Table tool creates a visual grid. It does not provide spreadsheet formulas or text editing inside cells; add [labels](../label/) separately if you need text over a table.
+Το εργαλείο πίνακα δημιουργεί ένα οπτικό πλέγμα. Δεν παρέχει τύπους υπολογιστικού φύλλου ούτε επεξεργασία κειμένου μέσα στα κελιά. Προσθέστε ξεχωριστές [ετικέτες](../label/) αν χρειάζεστε κείμενο πάνω σε πίνακα.
 
 ## Διαμόρφωση
 
-These settings apply to new tables. Select an existing table to edit that element's properties.
+Οι ρυθμίσεις αυτές ισχύουν για νέους πίνακες. Επιλέξτε έναν υπάρχοντα πίνακα για να επεξεργαστείτε τις ιδιότητές του.
 
-| Ιδιότητα            | Προεπιλογή            | Περιγραφή                                                                                                                           |
-| ------------------- | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Γραμμές             | 3                     | Initial number of rows.                                                                                             |
-| Στήλες              | 3                     | Initial number of columns.                                                                                          |
-| Width               | 0                     | Fixed table width; `0` uses the default width based on the columns.                                                 |
-| Ύψος                | 0                     | Fixed table height; `0` uses the default height based on the rows.                                                  |
-| Border              | Black, solid, width 1 | Color, width, and stroke style of table borders. Non-solid styles also expose dash and gap lengths. |
-| Γέμισμα             | Διαφανές              | Table background color and alpha.                                                                                   |
-| Εξαρτώμενο από ζουμ | Ανενεργό              | Changes table creation size based on the zoom level.                                                                |
+| Ιδιότητα            | Προεπιλογή                      | Περιγραφή                                                                                                                                                                 |
+| ------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Γραμμές             | 3                               | Αρχικός αριθμός γραμμών.                                                                                                                                  |
+| Στήλες              | 3                               | Αρχικός αριθμός στηλών.                                                                                                                                   |
+| Πλάτος              | 0                               | Σταθερό πλάτος πίνακα. Η τιμή `0` χρησιμοποιεί το προεπιλεγμένο πλάτος με βάση τις στήλες.                                                |
+| Ύψος                | 0                               | Σταθερό ύψος πίνακα. Η τιμή `0` χρησιμοποιεί το προεπιλεγμένο ύψος με βάση τις γραμμές.                                                   |
+| Περίγραμμα          | Μαύρο, συνεχής γραμμή, πλάτος 1 | Χρώμα, πλάτος και στυλ πινελιάς των περιγραμμάτων του πίνακα. Στα μη συνεχή στυλ μπορείτε επίσης να ορίσετε το μήκος παύλας και διακένου. |
+| Γέμισμα             | Διαφανές                        | Χρώμα φόντου και τιμή άλφα του πίνακα.                                                                                                                    |
+| Εξαρτώμενο από ζουμ | Ανενεργό                        | Αλλάζει το μέγεθος του πίνακα κατά τη δημιουργία ανάλογα με το ζουμ.                                                                                      |

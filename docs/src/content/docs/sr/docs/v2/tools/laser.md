@@ -1,26 +1,26 @@
 ---
-title: Laser tool
+title: Alat «Laser»
 ---
 
-With this tool you can draw on this paper temporarily. After a while, the drawing fades away.
-Add a new drawing to the paper to cancel the previous laser stroke.
+Ovim alatom možete privremeno crtati po papiru. Posle nekog vremena crtež bledi i nestaje.
+Dodajte novi crtež na papir da biste poništili prethodni laserski potez.
 
-For marks that should remain in the document, use the [Pen tool](../pen/) instead.
+Za tragove koji treba da ostanu u dokumentu koristite [alat Olovka](../pen/).
 
-## Configuration
+## Podešavanja
 
-|        Property |       Default       | Opis                                                                                                                  |
-| --------------: | :-----------------: | :-------------------------------------------------------------------------------------------------------------------- |
-|           Color |         Red         | The color that will be drawn.                                                                         |
-| Debljina linije |          5          | The width of the stroke.                                                                              |
-|        Tanjanje | 0.4 | The effect of pressure on the stroke size. Set it to `0` for a constant stroke width. |
-|        Trajanje |          5          | The duration in seconds that the drawing will stay visible.                                           |
-| Sakrij trajanje | 0.5 | How long the laser stroke takes to disappear.                                                         |
-|       Animacija |         Fade        | The animation used when the laser stroke disappears.                                                  |
+|            Svojstvo |     Podrazumevano    | Opis                                                                                                                   |
+| ------------------: | :------------------: | :--------------------------------------------------------------------------------------------------------------------- |
+|                Boja |        Crvena        | Boja kojom se crta.                                                                                    |
+|     Debljina poteza |           5          | Debljina poteza.                                                                                       |
+|         Stanjivanje |  0.4 | Uticaj pritiska na debljinu poteza. Za stalnu širinu poteza postavite vrednost na `0`. |
+|            Trajanje |           5          | Trajanje u sekundama tokom kog crtež ostaje vidljiv.                                                   |
+| Trajanje nestajanja |  0.5 | Vreme potrebno da laserski potez nestane.                                                              |
+|           Animacija | Postepeno nestajanje | Animacija pri nestajanju laserskog poteza.                                                             |
 
-## Animation modes
+## Režimi animacije
 
-|    Mode | Opis                                                                |
-| ------: | :------------------------------------------------------------------ |
-|    Fade | The stroke fades out after the duration has passed. |
-| Putanja | The stroke disappears along the drawn path.         |
+|                Režim | Opis                                                             |
+| -------------------: | :--------------------------------------------------------------- |
+| Postepeno nestajanje | Potez postepeno bledi po isteku zadatog vremena. |
+|              Putanja | Potez nestaje duž nacrtane putanje.              |

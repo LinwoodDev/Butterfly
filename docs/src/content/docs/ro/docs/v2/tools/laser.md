@@ -1,26 +1,26 @@
 ---
-title: Laser tool
+title: Laser
 ---
 
-With this tool you can draw on this paper temporarily. După o vreme, desenul dispare.
-Add a new drawing to the paper to cancel the previous laser stroke.
+Cu acest instrument puteți desena temporar pe foaie. După o vreme, desenul dispare.
+Desenați din nou pe foaie pentru a anula trasarea laser anterioară.
 
-For marks that should remain in the document, use the [Pen tool](../pen/) instead.
+Pentru trasări care trebuie să rămână în document, folosiți [instrumentul Stilou](../pen/).
 
 ## Configurare
 
-|        Proprietate |       Implicit      | Descriere                                                                                                             |
-| -----------------: | :-----------------: | :-------------------------------------------------------------------------------------------------------------------- |
-|            Culoare |         Roșu        | The color that will be drawn.                                                                         |
-| Lățimea conturului |          5          | The width of the stroke.                                                                              |
-|           Thinning | 0.4 | The effect of pressure on the stroke size. Set it to `0` for a constant stroke width. |
-|             Durată |          5          | The duration in seconds that the drawing will stay visible.                                           |
-|     Ascunde durata | 0.5 | How long the laser stroke takes to disappear.                                                         |
-|           Animaţie |         Fade        | The animation used when the laser stroke disappears.                                                  |
+|        Proprietate |       Implicit      | Descriere                                                                                                                      |
+| -----------------: | :-----------------: | :----------------------------------------------------------------------------------------------------------------------------- |
+|            Culoare |         Roșu        | Culoarea folosită la desenare.                                                                                 |
+| Lățimea conturului |          5          | Lățimea conturului.                                                                                            |
+|           Subțiere | 0.4 | Influența presiunii asupra grosimii liniei. Setați valoarea la `0` pentru o grosime constantă. |
+|             Durată |          5          | Durata în secunde în care desenul rămâne vizibil.                                                              |
+|     Ascunde durata | 0.5 | Cât durează dispariția liniei laser.                                                                           |
+|           Animaţie |      Estompare      | Animația folosită la dispariția liniei laser.                                                                  |
 
-## Animation modes
+## Moduri de animație
 
-| Mode | Descriere                                                           |
-| ---: | :------------------------------------------------------------------ |
-| Fade | The stroke fades out after the duration has passed. |
-| Cale | The stroke disappears along the drawn path.         |
+|       Mod | Descriere                                                    |
+| --------: | :----------------------------------------------------------- |
+| Estompare | Linia se estompează după expirarea duratei.  |
+|      Cale | Linia dispare de-a lungul traseului desenat. |

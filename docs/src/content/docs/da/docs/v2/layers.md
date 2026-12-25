@@ -2,43 +2,34 @@
 title: Lag
 ---
 
-Layers allow you to separate elements from each other and choose which layers are rendered on top of
-others.
+Med lag kan du adskille elementer og vælge, hvilke lag der skal ligge øverst.
 
-Layers are drawn from bottom to top, so the top layer will be shown above all other layers.
+Lagene tegnes nedefra og op, så det øverste lag ligger over alle de andre.
 
-:::note\[Note]
+:::note
 
-Be aware that [Collections](../tools/collection) are not the same as layers. Collections are a
-lightweight way to group elements, but do not affect the order in which they are rendered.
+Bemærk forskellen på [samlinger](../tools/collection) og lag. Samlinger er en enkel måde at gruppere elementer på uden at ændre visningsrækkefølgen.
 
 :::
 
-## The Layers dialog
+## Dialogboksen Lag
 
-Open the layer dialog by clicking on the Butterfly button and selecting Layers, or by selecting the
-Layers icon in the Navigation Rail if it is enabled.
+Klik på Butterfly og vælg Lag, eller brug lagikonet på navigationslinjen, hvis den er slået til.
 
-Her kan du se alle lag i projektet. To create a new layer, use the Create button. To
-show or hide a layer, use the eye button. To reorder the layers, click and drag the handle on the
-right. You can also delete, rename, or duplicate a layer by right-clicking the layer or selecting
-the three dots.
+Her kan du se alle lag i projektet. Brug knappen Opret til at oprette et lag. Klik på øjet for at vise eller skjule et lag. Træk i håndtaget til højre for at ændre lagenes rækkefølge. Højreklik på laget, eller vælg de tre prikker for at slette, omdøbe eller duplikere det.
 
-## Arrange {#arrange}
+## Arrangér {#arrange}
 
-Within a layer you can set the rendering order by arranging the elements using
-the [context menu](../context_menu).
+Brug [genvejsmenuen](../context_menu) til at ændre elementernes rækkefølge i et lag.
 
-|       Valgmulighed | Varebeskrivelse                                                                   |
-| -----------------: | --------------------------------------------------------------------------------- |
-|       Bring fremad | Renders the selection on top of the first element in front of it. |
-|       Send tilbage | Renders the selection under the first element behind it.          |
-| Bring til forsiden | Renders the selection in front of everything else.                |
-|   Send til tilbage | Renders the selection behind everything else.                     |
+|       Valgmulighed | Varebeskrivelse                                                 |
+| -----------------: | --------------------------------------------------------------- |
+|       Bring fremad | Flytter markeringen én plads frem.              |
+|       Send tilbage | Flytter markeringen én plads tilbage.           |
+| Bring til forsiden | Flytter markeringen foran alle andre elementer. |
+|   Send til tilbage | Flytter markeringen bag alle andre elementer.   |
 
-By default, elements within the same layer that were placed later are put in front of elements that
-were placed before them.
-This order stays consistent except when changed via the context menu.
+I samme lag vises nyere elementer som standard foran ældre elementer.
+Rækkefølgen bevares, indtil du ændrer den via genvejsmenuen.
 
-For moved elements to be placed on top, enable `Bring moved elements to front` in the behaviors
-settings.
+Slå `Placér flyttede elementer forrest` til under Adfærd for at vise dem øverst.

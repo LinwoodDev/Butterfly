@@ -1,27 +1,25 @@
 ---
-title: Grid tool
+title: 格線工具
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 可切換的工具]
 
-This is a special tool.
-It can't be selected and will run the action immediately when you click on it.
+這是特殊工具。此工具無法選取，按一下就會立即執行動作。
 
 :::
 
-With this tool you can show a grid over the canvas.
-Inputs get snapped to the grid.
+使用此工具可以在畫布上顯示格線。輸入位置會自動對齊格線。
 
-The grid is a canvas aid. To draw straight lines at a chosen angle, use the [Ruler tool](../ruler/). To make a grid part of the page itself, configure a [pattern background](../../background/#pattern-layers).
+格線可協助您在畫布上繪圖。若要依指定角度畫直線，請使用[直尺工具](../ruler/)。若要讓格線成為頁面的一部分，請設定[圖樣背景](../../background/#pattern-layers)。
 
-## Configuration
+## 設定
 
-| Property |           Default           | 說明                                                                                                     |
-| -------: | :-------------------------: | :----------------------------------------------------------------------------------------------------- |
-|       大小 | (20, 20) | The size of the grid cells on the x and y axis.                                        |
-|   Offset |  (0, 0)  | The offset of the grid on the x and y axis.                                            |
-|       顏色 |            Black            | The color of the grid.                                                                 |
-|      不透明 |             255             | The opacity of the grid lines.                                                         |
-|     筆劃寬度 |              1              | The width of the grid lines.                                                           |
-|     隨應縮放 |            false            | Changes the grid cell spacing and snapping behavior relative to the zoom level.        |
-|    依位置而定 |            false            | Makes the grid depend on the canvas position instead of staying fixed on the viewport. |
+|      屬性 |             預設值             | 說明                    |
+| ------: | :-------------------------: | :-------------------- |
+|      大小 | (20, 20) | 每個格子在 x 軸和 y 軸方向上的大小。 |
+|      偏移 |  (0, 0)  | 格線在 x 軸和 y 軸方向上的位移量。  |
+|      顏色 |              黑色             | 格線的顏色。                |
+|    不透明度 |             255             | 格線的不透明度。              |
+|    筆畫寬度 |              1              | 格線的寬度。                |
+| 隨縮放比例調整 |            false            | 依縮放比例調整格線間距與吸附方式。     |
+|   依位置而定 |            false            | 讓格線隨畫布移動，而非固定在檢視區內。   |

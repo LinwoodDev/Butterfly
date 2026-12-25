@@ -1,5 +1,5 @@
 ---
-title: Introduction
+title: परिचय
 ---
 
 import {
@@ -22,167 +22,167 @@ import {
 import { Tabs, TabItem } from "@astrojs/starlight/components";
 import logo from "/public/img/logo.svg";
 
-![Banner](/img/banner.png)
+![बैनर](/img/banner.png)
 
 ---
 
-> Welcome to Butterfly, the open-source note app.
+> ओपन सोर्स नोट ऐप Butterfly में आपका स्वागत है।
 
-Butterfly is a note-taking app that aims for a unified experience across all platforms. It provides a simple UI with powerful customization.
+Butterfly एक नोट बनाने वाला ऐप है जिसका उद्देश्य सभी प्लेटफ़ॉर्म पर एक जैसा अनुभव देना है। इसका इंटरफ़ेस सरल है और आप इसे कई तरह से अपनी ज़रूरतों के मुताबिक ढाल सकते हैं।
 
-## Getting started
+## शुरुआत करें
 
-> You can use the sidebar to navigate quickly through this wiki.
+> इस विकी के अलग-अलग हिस्सों में तुरंत जाने के लिए साइडबार इस्तेमाल करें।
 
-To start working on the app, you have two options:
+ऐप इस्तेमाल करना शुरू करने के दो तरीके हैं:
 
-1. [Download](/downloads) the app version that is appropriate for your platform. Butterfly can run on most mobile, desktop, and web platforms.
-2. Use the [web version](https://web.butterfly.linwood.dev) if you cannot find your platform or if you don't want to install the app. See [here](../storage#web) for information about file storage on the web version.
+1. अपने प्लेटफ़ॉर्म के लिए सही संस्करण [डाउनलोड करें](/downloads)। Butterfly ज़्यादातर मोबाइल, डेस्कटॉप और वेब प्लेटफ़ॉर्म पर चल सकता है।
+2. अगर आपका प्लेटफ़ॉर्म सूची में नहीं है या आप ऐप इंस्टॉल नहीं करना चाहते, तो [वेब संस्करण](https://web.butterfly.linwood.dev) इस्तेमाल करें। वेब संस्करण में फ़ाइलें सहेजने की जानकारी के लिए [यहाँ](../storage#web) देखें।
 
-> Once you open the app, continue reading.
+> ऐप खोल लेने के बाद आगे पढ़ें।
 
-## The Home View
+## होम स्क्रीन
 
-<Tabs syncKey="platform">
+<Tabs syncKey="प्लेटफ़ॉर्म">
   <TabItem label="डेस्कटॉप">
 
-    ![Welcome screen](@assets/img/main.png)
-    The top of the screen holds the update banner, a link to this documentation, and the <Gear className="inline-icon" /> Settings button. Finally, to the right of the <Gear className="inline-icon" /> Settings button, you have a drop-down menu for controlling when the update banner will appear (always/never/on updates).
+    ![स्वागत स्क्रीन](@assets/img/main.png)
+    स्क्रीन के ऊपरी हिस्से में अपडेट बैनर, इस प्रलेखन का लिंक और <Gear className="inline-icon" /> सेटिंग्स बटन हैं। अंत में, <Gear className="inline-icon" /> सेटिंग्स बटन के दाईं ओर ड्रॉप-डाउन मेन्यू है जहाँ आप तय कर सकते हैं कि अपडेट बैनर कब दिखे (हमेशा/कभी नहीं/अपडेट आने पर)।
 
-    The Files section is the main area to the left. Here, you can do the following operations:
-    * Select the display type (<GridFour className="inline-icon" /> Grid or <List className="inline-icon" /> List)
-    * Select the [source storage](../storage) of the files
-    * Sort the display order of the files
-    * Add a folder, file, template, or import files by clicking the <Plus className="inline-icon" /> plus sign
-    * Switch to a different directory by typing in the <Folder className="inline-icon" /> Location field
-    * Search for files
+    बाईं ओर के मुख्य हिस्से में फ़ाइलें अनुभाग है। यहाँ आप ये काम कर सकते हैं:
+    * दिखाने का तरीका चुनें (<GridFour className="inline-icon" /> ग्रिड या <List className="inline-icon" /> सूची)
+    * फ़ाइलों का [स्टोरेज स्रोत](../storage) चुनें
+    * फ़ाइलों का क्रम बदलें
+    * <Plus className="inline-icon" /> प्लस के निशान पर क्लिक करके फ़ोल्डर, फ़ाइल या टेम्पलेट जोड़ें या फ़ाइलें आयात करें
+    * <Folder className="inline-icon" /> स्थान फ़ील्ड में पथ लिखकर दूसरी डायरेक्टरी में जाएँ
+    * फ़ाइलें खोजें
 
-    Finally, to the right, you have Quickstart. It shows your favorite templates, or the built-in Light and Dark templates when you have not chosen favorites. Use its wrench button to browse and manage templates.
+    आखिर में दाईं ओर त्वरित आरंभ है। इसमें आपके पसंदीदा टेम्पलेट दिखते हैं। अगर आपने कोई पसंदीदा नहीं चुना है तो ऐप के हल्के और डार्क टेम्पलेट दिखेंगे। टेम्पलेट देखने और प्रबंधित करने के लिए पाना के निशान वाला बटन इस्तेमाल करें।
 
   </TabItem>
   <TabItem label="मोबाइल">
 
-    When opening Butterfly on a mobile device, you will be presented with a screen like this:
-    ![Welcome screen first part](welcome_screen_mobile_1.png)
-    At the top of the screen you will see the release name and a link to the release notes and documentation.
+    मोबाइल डिवाइस पर Butterfly खोलने पर आपको ऐसी स्क्रीन दिखेगी:
+    ![स्वागत स्क्रीन का पहला हिस्सा](welcome_screen_mobile_1.png)
+    स्क्रीन के ऊपरी हिस्से में रिलीज़ का नाम और रिलीज़ नोट्स व प्रलेखन का लिंक दिखेगा।
 
-    Below those, you can find Quickstart with your favorite templates, or the built-in Light and Dark templates when you have not chosen favorites. Below the templates, you will see your recent files.
+    इनके नीचे त्वरित आरंभ में आपके पसंदीदा टेम्पलेट दिखेंगे। अगर आपने कोई पसंदीदा नहीं चुना है तो ऐप के हल्के और डार्क टेम्पलेट दिखेंगे। टेम्पलेट के नीचे आपकी हाल की फ़ाइलें दिखेंगी।
 
-    Clicking on the files tab at the bottom will bring you to the file list:
+    नीचे फ़ाइलें टैब पर क्लिक करने से फ़ाइलों की सूची खुलेगी:
     \
-    ![Welcome screen second part](welcome_screen_mobile_2.png)
-    Here, you can do the following operations:
-    * Select the display type (<GridFour className="inline-icon" /> Grid or <List className="inline-icon" /> List)
-    * Reload the file list
-    * Select the [source storage](../storage) of the files
-    * Sort the display order of the files
-    * Add a folder, file, template, or import files by clicking the <Plus className="inline-icon" /> plus sign
-    * Switch to a different directory by typing in the <Folder className="inline-icon" /> Location field
-    * Search for files
+    ![स्वागत स्क्रीन का दूसरा हिस्सा](welcome_screen_mobile_2.png)
+    यहाँ आप ये काम कर सकते हैं:
+    * दिखाने का तरीका चुनें (<GridFour className="inline-icon" /> ग्रिड या <List className="inline-icon" /> सूची)
+    * फ़ाइल सूची दोबारा लोड करें
+    * फ़ाइलों का [स्टोरेज स्रोत](../storage) चुनें
+    * फ़ाइलों का क्रम बदलें
+    * <Plus className="inline-icon" /> प्लस के निशान पर क्लिक करके फ़ोल्डर, फ़ाइल या टेम्पलेट जोड़ें या फ़ाइलें आयात करें
+    * <Folder className="inline-icon" /> स्थान फ़ील्ड में पथ लिखकर दूसरी डायरेक्टरी में जाएँ
+    * फ़ाइलें खोजें
 
   </TabItem>
 </Tabs>
 
-Once you open a document by selecting a template or an existing file, you will get to the **Document View**.
+टेम्पलेट या मौजूदा फ़ाइल चुनकर दस्तावेज़ खोलते ही आप **दस्तावेज़ दृश्य** में पहुँच जाएँगे।
 
-## The Document View
+## दस्तावेज़ दृश्य
 
-![Document View](@assets/img/main.png)
+![दस्तावेज़ दृश्य](@assets/img/main.png)
 
-You can return from the document view to the document list with the back action of your device. As with the home view, the document display changes based on your device.
+अपने डिवाइस पर वापस जाने की क्रिया से आप दस्तावेज़ दृश्य से दस्तावेज़ों की सूची पर लौट सकते हैं। होम स्क्रीन की तरह दस्तावेज़ का दृश्य भी आपके डिवाइस के अनुसार बदलता है।
 
-<Tabs syncKey="platform">
+<Tabs syncKey="प्लेटफ़ॉर्म">
   <TabItem label="डेस्कटॉप">
 
-    In the top-left of the screen, you have the file bar:\
-    ![file_bar](document_view_file_bar.png)
+    स्क्रीन पर ऊपर बाईं ओर फ़ाइल बार है:\
+    ![फ़ाइल बार](document_view_file_bar.png)
 
-    This holds, from left to right:
+    इसमें बाएँ से दाएँ ये चीज़ें हैं:
 
-    * The <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly button, which opens the menu.
-    * The Name field, which displays the name of the note. You can rename the note by typing a new name into the field and saving the note.
-    * The <FloppyDisk className="inline-icon" /> Save button. You can enable auto-saving and optionally disable this button by going to Settings → Behaviors → Autosave.
-    * The <MagnifyingGlass className="inline-icon" /> Search button, which allows you to search for elements within the note.
+    * <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly बटन, जिससे मेन्यू खुलता है।
+    * नाम फ़ील्ड, जिसमें नोट का नाम दिखता है। नोट का नाम बदलने के लिए इस फ़ील्ड में नया नाम लिखें और नोट सहेजें।
+    * <FloppyDisk className="inline-icon" /> सहेजें बटन। सेटिंग्स → व्यवहार → ऑटोसेव में जाकर आप अपने आप सहेजने की सुविधा चालू कर सकते हैं और चाहें तो यह बटन बंद कर सकते हैं।
+    * <MagnifyingGlass className="inline-icon" /> खोजें बटन, जिससे आप नोट में एलिमेंट खोज सकते हैं।
 
   </TabItem>
   <TabItem label="मोबाइल">
 
-    At the top of the screen, you have the file bar:\
-    ![file_bar](document_view_file_bar.png)
+    स्क्रीन पर सबसे ऊपर फ़ाइल बार है:\
+    ![फ़ाइल बार](document_view_file_bar.png)
 
-    This holds, from left to right:
+    इसमें बाएँ से दाएँ ये चीज़ें हैं:
 
-    * The <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly button, which opens the menu.
-    * The Name field, which displays the name of the note. You can rename the note by typing a new name into the field and saving the note.
-    * The <FloppyDisk className="inline-icon" /> Save button. You can enable auto-saving and optionally disable this button by going to Settings → Behaviors → Autosave.
-    * The <MagnifyingGlass className="inline-icon" /> Search button, which allows you to search for elements within the note.
+    * <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly बटन, जिससे मेन्यू खुलता है।
+    * नाम फ़ील्ड, जिसमें नोट का नाम दिखता है। नोट का नाम बदलने के लिए इस फ़ील्ड में नया नाम लिखें और नोट सहेजें।
+    * <FloppyDisk className="inline-icon" /> सहेजें बटन। सेटिंग्स → व्यवहार → ऑटोसेव में जाकर आप अपने आप सहेजने की सुविधा चालू कर सकते हैं और चाहें तो यह बटन बंद कर सकते हैं।
+    * <MagnifyingGlass className="inline-icon" /> खोजें बटन, जिससे आप नोट में एलिमेंट खोज सकते हैं।
 
   </TabItem>
 </Tabs>
 
-### The Toolbar
+### टूलबार
 
-<Tabs syncKey="platform">
+<Tabs syncKey="प्लेटफ़ॉर्म">
   <TabItem label="डेस्कटॉप">
 
-    In the top-right of the screen, you have the toolbar:\
-    ![toolbar](document_view_toolbar.png)
+    स्क्रीन पर ऊपर दाईं ओर टूलबार है:\
+    ![टूलबार](document_view_toolbar.png)
 
-    By default, this bar has:
+    डिफ़ॉल्ट रूप से इस बार में ये चीज़ें हैं:
 
-    * The [<ScribbleLoop className="inline-icon" /> Lasso Select tool](../tools/select)
-    * The [<Pen className="inline-icon" /> Pen tool](../tools/pen)
-    * The [<Path className="inline-icon" /> Path Erase tool](../tools/eraser)
-    * The [<ArrowCounterClockwise className="inline-icon" /> Undo](../tools/undo) and [<ArrowClockwise className="inline-icon" /> Redo](../tools/redo) buttons
-    * The [<Hand className="inline-icon" /> Hand tool](../tools/hand).
+    * [<ScribbleLoop className="inline-icon" /> लासो चयन टूल](../tools/select)
+    * [<Pen className="inline-icon" /> पेन टूल](../tools/pen)
+    * [<Path className="inline-icon" /> पथ मिटाने का टूल](../tools/eraser)
+    * [<ArrowCounterClockwise className="inline-icon" /> पूर्ववत् करें](../tools/undo) और [<ArrowClockwise className="inline-icon" /> फिर से करें](../tools/redo) बटन
+    * [<Hand className="inline-icon" /> हैंड टूल](../tools/hand)।
 
-    Then you have the <Plus className="inline-icon" /> button to add elements to the tool bar, the <Wrench className="inline-icon" /> button to configure the document, and finally the <Lock className="inline-icon" /> tool to lock the zoom and/or the position of the screen. If some of the elements on the toolbar are not visible to you, click and drag (or swipe) left or right to reveal further tools.
+    इसके बाद टूलबार में एलिमेंट जोड़ने के लिए <Plus className="inline-icon" /> बटन, दस्तावेज़ की सेटिंग बदलने के लिए <Wrench className="inline-icon" /> बटन और अंत में ज़ूम या स्क्रीन की स्थिति या दोनों को लॉक करने के लिए <Lock className="inline-icon" /> टूल है। अगर टूलबार में कुछ एलिमेंट नहीं दिख रहे हैं, तो बाकी टूल देखने के लिए क्लिक करके बाईं या दाईं ओर खींचें या स्वाइप करें।
 
   </TabItem>
   <TabItem label="मोबाइल">
 
-    At the bottom of the screen, you have the toolbar:\
-    ![toolbar](document_view_toolbar.png)
+    स्क्रीन पर सबसे नीचे टूलबार है:\
+    ![टूलबार](document_view_toolbar.png)
 
-    By default, this bar has:
+    डिफ़ॉल्ट रूप से इस बार में ये चीज़ें हैं:
 
-    * The [<ScribbleLoop className="inline-icon" /> Lasso Select tool](../tools/select)
-    * The [<Pen className="inline-icon" /> Pen tool](../tools/pen)
-    * The [<Path className="inline-icon" /> Path Erase tool](../tools/eraser)
-    * The [<ArrowCounterClockwise className="inline-icon" /> Undo](../tools/undo) and [<ArrowClockwise className="inline-icon" /> Redo](../tools/redo) buttons
-    * The [<Hand className="inline-icon" /> Hand tool](../tools/hand).
+    * [<ScribbleLoop className="inline-icon" /> लासो चयन टूल](../tools/select)
+    * [<Pen className="inline-icon" /> पेन टूल](../tools/pen)
+    * [<Path className="inline-icon" /> पथ मिटाने का टूल](../tools/eraser)
+    * [<ArrowCounterClockwise className="inline-icon" /> पूर्ववत् करें](../tools/undo) और [<ArrowClockwise className="inline-icon" /> फिर से करें](../tools/redo) बटन
+    * [<Hand className="inline-icon" /> हैंड टूल](../tools/hand)।
 
-    Then you have the <Plus className="inline-icon" /> button to add elements to the tool bar, the <Wrench className="inline-icon" /> button to configure the document, and finally the <Lock className="inline-icon" /> tool to lock the zoom and/or the position of the screen. If some of the elements on the toolbar are not visible to you, swipe left or right to reveal further tools.
+    इसके बाद टूलबार में एलिमेंट जोड़ने के लिए <Plus className="inline-icon" /> बटन, दस्तावेज़ की सेटिंग बदलने के लिए <Wrench className="inline-icon" /> बटन और अंत में ज़ूम या स्क्रीन की स्थिति या दोनों को लॉक करने के लिए <Lock className="inline-icon" /> टूल है। अगर टूलबार में कुछ एलिमेंट नहीं दिख रहे हैं, तो बाकी टूल देखने के लिए बाईं या दाईं ओर स्वाइप करें।
 
   </TabItem>
 </Tabs>
 
-#### Customizing the Toolbar \{#customizing-the-toolbar}
+#### टूलबार को अपने अनुसार बदलें \{#customizing-the-toolbar\}
 
-<Tabs syncKey="platform">
+<Tabs syncKey="प्लेटफ़ॉर्म">
   <TabItem label="डेस्कटॉप">
 
-    To add more tools to the toolbar, click the <Plus className="inline-icon" /> Add button. In the Add menu, you can use the search bar or filters to find the tool you are looking for. For more information, see [Add](../add).
+    टूलबार में और टूल जोड़ने के लिए <Plus className="inline-icon" /> जोड़ें बटन पर क्लिक करें। जोड़ें मेन्यू में आप खोज बार या फ़िल्टर से मनचाहा टूल ढूँढ सकते हैं। ज़्यादा जानकारी के लिए [जोड़ें](../add) देखें।
 
-    To reorder the tools on your toolbar, first select a tool and then click-and-drag it to a new position. Some input methods have shortcuts to quickly switch to tools based on their position on the toolbar, which can be [configured](../shortcuts#tool-activators).
+    टूलबार में टूल का क्रम बदलने के लिए पहले एक टूल चुनें और फिर उस पर क्लिक करके उसे नई जगह खींचें। कुछ इनपुट विधियों में टूलबार पर स्थिति के अनुसार तुरंत टूल बदलने के लिए शॉर्टकट होते हैं, जिन्हें आप [बदल सकते हैं](../shortcuts#tool-activators)।
 
-    Many tools have a configuration menu, which allows you to change settings about how the tool behaves. To open this menu, first select a tool in the toolbar and then click it again.
+    कई टूल में सेटिंग मेन्यू होता है, जहाँ आप टूल के काम करने का तरीका बदल सकते हैं। यह मेन्यू खोलने के लिए पहले टूलबार में एक टूल चुनें, फिर उस पर दोबारा क्लिक करें।
 
   </TabItem>
   <TabItem label="मोबाइल">
 
-    To add more tools to the toolbar, tap the <Plus className="inline-icon" /> Add button. In the Add menu, you can use the search bar or filters to find the tool you are looking for. For more information, see [Add](../add).
+    टूलबार में और टूल जोड़ने के लिए <Plus className="inline-icon" /> जोड़ें बटन पर टैप करें। जोड़ें मेन्यू में आप खोज बार या फ़िल्टर से मनचाहा टूल ढूँढ सकते हैं। ज़्यादा जानकारी के लिए [जोड़ें](../add) देखें।
 
-    To reorder the tools on your toolbar, first select a tool and then long-tap and drag it to a new position. Some input methods have shortcuts to quickly switch to tools based on their position on the toolbar, which can be [configured](../shortcuts#tool-activators).
+    टूलबार में टूल का क्रम बदलने के लिए पहले एक टूल चुनें और फिर उसे दबाकर नई जगह खींचें। कुछ इनपुट विधियों में टूलबार पर स्थिति के अनुसार तुरंत टूल बदलने के लिए शॉर्टकट होते हैं, जिन्हें आप [बदल सकते हैं](../shortcuts#tool-activators)।
 
-    Many tools have a configuration menu, which allows you to change settings about how the tool behaves. To open this menu, first select a tool in the toolbar and then tap it again.
+    कई टूल में सेटिंग मेन्यू होता है, जहाँ आप टूल के काम करने का तरीका बदल सकते हैं। यह मेन्यू खोलने के लिए पहले टूलबार में एक टूल चुनें, फिर उस पर दोबारा टैप करें।
 
   </TabItem>
 </Tabs>
 
-## What to do next
+## अगले कदम
 
-* [Add tools and imports](../add/) to customize the toolbar.
-* [Import a document or image](../importing/) into your note.
-* [Organize pages](../pages/) or create [areas](../areas/) within a page.
-* [Export your work](../exporting/) as a Butterfly file, image, SVG, PDF, or Xournal++ file.
+* टूलबार को अपनी पसंद के अनुसार ढालने के लिए [टूल और आयात विकल्प जोड़ें](../add/)।
+* अपने नोट में [दस्तावेज़ या इमेज आयात करें](../importing/)।
+* [पेज व्यवस्थित करें](../pages/) या किसी पेज के अंदर [क्षेत्र](../areas/) बनाएँ।
+* अपने काम को Butterfly फ़ाइल, इमेज, SVG, PDF या Xournal++ फ़ाइल के रूप में [निर्यात करें](../exporting/)।

@@ -2,16 +2,16 @@
 title: Wegpunte
 ---
 
-With waypoints, you can save important locations in your notes and quickly navigate between them.
+Met wegpunte kan jy belangrike plekke in jou notas stoor en vinnig tussen hulle beweeg.
 
-Open the Waypoints dialog by clicking on the Butterfly button and selecting Waypoints, or by selecting the Waypoints icon in the Navigation Rail if it is enabled.
+Klik op die Butterfly-knoppie en kies Wegpunte om die wegpuntdialoog oop te maak. As die navigasiebalk aan is, kan jy ook die Wegpunte-ikoon daar kies.
 
-For a precise camera position or zoom before saving a waypoint, use [Utilities → Camera](../utilities/#camera).
+Gebruik [Nutsprogramme → Kamera](../utilities/#camera) om die kameraposisie of zoemvlak presies in te stel voordat jy ’n wegpunt stoor.
 
-To create a waypoint, move to the position on the canvas where you would like to place the waypoint, open the Waypoints dialog, and select Create. If Scale is checked, the canvas's current zoom amount will be saved in the waypoint, and the canvas will return to that same zoom amount whenever you navigate to the waypoint.
+Om ’n wegpunt te skep, gaan na die verlangde posisie op die doek, maak die wegpuntdialoog oop en kies Skep. As Skaal gemerk is, word die doek se huidige zoemvlak in die wegpunt gestoor en keer die doek elke keer na dié zoemvlak terug wanneer jy na die wegpunt gaan.
 
-To replace/overwrite an existing waypoint, move to a new position on the canvas, open the Waypoints dialog, and select Replace.
+Om ’n bestaande wegpunt te vervang, gaan na die nuwe posisie op die doek, maak die wegpuntdialoog oop en kies Vervang.
 
-## The Origin waypoint
+## Die oorsprongmerker
 
-The Origin waypoint is a special waypoint that defines the default position and scale when a document is opened. To change the default position or zoom, simply select Replace on the Origin waypoint.
+Oorsprong is ’n spesiale wegpunt wat die verstekposisie en -skaal bepaal wanneer ’n dokument oopgemaak word. Om die verstekposisie of -zoemvlak te verander, kies Vervang by die Oorsprong-wegpunt.

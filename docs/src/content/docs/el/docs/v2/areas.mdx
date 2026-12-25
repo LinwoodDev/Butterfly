@@ -8,49 +8,49 @@ import logo from '/public/img/logo.svg';
 
 ## Εισαγωγή
 
-![Area](area.png)
+![Περιοχή](area.png)
 
-Areas are a way to create sections of the canvas. Areas have many useful features, such as the ability to export only the contents of an area, as if it was a separate page. You can also "enter" an area, which restricts editing tools to the area, allowing you to safely work in the area without affecting anything outside of it.
+Οι περιοχές σάς επιτρέπουν να χωρίζετε τον καμβά σε τμήματα. Οι περιοχές προσφέρουν πολλές χρήσιμες δυνατότητες, όπως την εξαγωγή μόνο του περιεχομένου μιας περιοχής σαν να ήταν ξεχωριστή σελίδα. Μπορείτε επίσης να «μπείτε» σε μια περιοχή. Τα εργαλεία επεξεργασίας περιορίζονται τότε σε αυτή, ώστε να εργάζεστε με ασφάλεια χωρίς να επηρεάζετε τίποτα έξω από τα όριά της.
 
-## Creating Areas
+## Δημιουργία περιοχών
 
-With the [<Monitor className="inline-icon"/> Area tool](../tools/area) selected, draw a rectangle anywhere on the canvas to define a new area. If you do not have the Area tool on your toolbar, see [Customizing the Toolbar](../intro#customizing-the-toolbar).
+Επιλέξτε το [<Monitor className="inline-icon"/> εργαλείο περιοχής](../tools/area) και σχεδιάστε ένα ορθογώνιο οπουδήποτε στον καμβά για να ορίσετε μια νέα περιοχή. Αν το εργαλείο περιοχής λείπει από τη γραμμή εργαλείων, δείτε την [Προσαρμογή της γραμμής εργαλείων](../intro#customizing-the-toolbar).
 
-After creating an area, you can activate its features using the [Context Menu](#the-context-menu).
+Αφού δημιουργήσετε μια περιοχή, μπορείτε να ενεργοποιήσετε τις λειτουργίες της από το [μενού περιβάλλοντος](#the-context-menu).
 
-## The Context Menu \{#the-context-menu\}
+## Μενού πλαισίου \{#the-context-menu\}
 
 <Tabs syncKey="platform">
-    <TabItem label="Desktop">
-    You can open the context menu by either right-clicking an area or using the <Monitor className="inline-icon"/> Area section of the Navigator on the left side of the screen.
+    <TabItem label="Υπολογιστής">
+    Για να ανοίξετε το μενού περιβάλλοντος, κάντε δεξί κλικ σε μια περιοχή ή χρησιμοποιήστε την ενότητα <Monitor className="inline-icon"/> Περιοχή στο πλαίσιο περιήγησης στα αριστερά της οθόνης.
     </TabItem>
-    <TabItem label="Tablet">
-    You can open the context menu by either long-tapping an area or using the <Monitor className="inline-icon"/> Area section of the Navigator on the left side of the screen.
+    <TabItem label="Τάμπλετ">
+    Για να ανοίξετε το μενού περιβάλλοντος, πατήστε παρατεταμένα μια περιοχή ή χρησιμοποιήστε την ενότητα <Monitor className="inline-icon"/> Περιοχή στο πλαίσιο περιήγησης στα αριστερά της οθόνης.
     </TabItem>
-    <TabItem label="Mobile">
-    You can open the context menu by either long-tapping an area or using the <Monitor className="inline-icon"/> Area section in the <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly menu.
+    <TabItem label="Κινητό">
+    Για να ανοίξετε το μενού περιβάλλοντος, πατήστε παρατεταμένα μια περιοχή ή χρησιμοποιήστε την ενότητα <Monitor className="inline-icon"/> Περιοχή στο μενού <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly.
     </TabItem>
 </Tabs>
 
-The context menu has the following options:
+Το μενού περιβάλλοντος παρέχει τις εξής επιλογές:
 
-- <TextT className="inline-icon"/> `Rename` - Change the name of the area.
-- <SignIn className="inline-icon"/> `Enter the area` - Activate the area, restricting edits to only the contents contained in the area. After entering an area, select this option again to exit it.
-- <Trash className="inline-icon"/> `Delete` - Delete the area. This does **not** delete the content within the area.
-- <Faders className="inline-icon"/> `Properties` - Change the dimensions of the area.
-- <Folder className="inline-icon"/> `Change collection` - Change which [collection](../tools/collection) the area belongs to.
-- <Stack className="inline-icon"/> `Convert to layer` - Move the contents of the area to a new [layer](../layers).
-- <Export className="inline-icon"/> `Export` - Export the content of the selected area. See [Exporting](../exporting/) for other output formats.
-- <PlusCircle className="inline-icon"/> `Add to pack` - Add the area to a [pack](../pack).
+- <TextT className="inline-icon"/> `Rename` – Αλλάζει το όνομα της περιοχής.
+- <SignIn className="inline-icon"/> `Enter the area` – Ενεργοποιεί την περιοχή, περιορίζοντας την επεξεργασία στο περιεχόμενό της. Αφού μπείτε σε μια περιοχή, επιλέξτε ξανά αυτή την εντολή για να βγείτε.
+- <Trash className="inline-icon"/> `Delete` – Διαγράφει την περιοχή. Το περιεχόμενο της περιοχής **δεν** διαγράφεται.
+- <Faders className="inline-icon"/> `Properties` – Αλλάζει τις διαστάσεις της περιοχής.
+- <Folder className="inline-icon"/> `Change collection` – Αλλάζει τη [συλλογή](../tools/collection) στην οποία ανήκει η περιοχή.
+- <Stack className="inline-icon"/> `Convert to layer` – Μεταφέρει το περιεχόμενο της περιοχής σε νέο [επίπεδο](../layers).
+- <Export className="inline-icon"/> `Export` – Εξάγει το περιεχόμενο της επιλεγμένης περιοχής. Δείτε την [Εξαγωγή](../exporting/) για άλλες μορφές εξόδου.
+- <PlusCircle className="inline-icon"/> `Add to pack` – Προσθέτει την περιοχή σε ένα [πακέτο](../pack).
 
-## Exiting an Area
+## Έξοδος από περιοχή
 
-After entering an area, you can leave it by doing any of the following:
+Αφού μπείτε σε μια περιοχή, μπορείτε να βγείτε με έναν από τους εξής τρόπους:
 
-- Tap the <SignOut className="inline-icon"/> button in the app bar.
-- Tap the <SignOut className="inline-icon"/> button in the <Monitor className="inline-icon"/> Area section of the Navigator.
-- Select the <Monitor className="inline-icon"/> Area tool, open the context menu, and then tap <SignOut className="inline-icon"/> Exit the Area.
+- Πατήστε το κουμπί <SignOut className="inline-icon"/> στη γραμμή της εφαρμογής.
+- Πατήστε το κουμπί <SignOut className="inline-icon"/> στην ενότητα <Monitor className="inline-icon"/> Περιοχή του πλαισίου περιήγησης.
+- Επιλέξτε το εργαλείο <Monitor className="inline-icon"/> Περιοχή, ανοίξτε το μενού περιβάλλοντος και πατήστε <SignOut className="inline-icon"/> Έξοδος από την περιοχή.
 
-## Configuring the Area Tool
+## Ρύθμιση του εργαλείου περιοχής
 
-You can configure the Area tool by selecting the <Monitor className="inline-icon"/> Area tool in the toolbar and then clicking it again. See [Area Tool: Configuration](../tools/area#configuration) for more information.
+Για να ρυθμίσετε το εργαλείο περιοχής, επιλέξτε το εργαλείο <Monitor className="inline-icon"/> Περιοχή στη γραμμή εργαλείων και πατήστε το ξανά. Δείτε την ενότητα [Ρύθμιση του εργαλείου περιοχής](../tools/area#configuration) για περισσότερες πληροφορίες.

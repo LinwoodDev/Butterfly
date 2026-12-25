@@ -2,31 +2,31 @@
 title: แม่แบบ
 ---
 
-In Butterfly, templates are a helpful way to make a document a starting point for quick use.
+แม่แบบใน Butterfly ช่วยให้ใช้เอกสารเป็นจุดเริ่มต้นของงานใหม่ได้รวดเร็ว
 
-For example, if you like having a [highlighter](../tools/pen/) and a dotted [background](../background/) when taking notes, you can use templates to quickly apply the tools you need and the specific background you like.
+ตัวอย่างเช่น หากชอบใช้[ปากกาเน้นข้อความ](../tools/pen/)และ[พื้นหลัง](../background/)ลายจุดเวลาจดบันทึก คุณใช้แม่แบบเพื่อเตรียมเครื่องมือและพื้นหลังที่ชอบได้อย่างรวดเร็ว
 
-## What do templates store?
+## แม่แบบเก็บอะไรไว้บ้าง
 
-Templates are basically documents that you use as a starting point.
+แม่แบบก็คือเอกสารที่คุณใช้เป็นจุดเริ่มต้น
 
-They store everything a normal document does, including:
+แม่แบบเก็บทุกอย่างได้เหมือนเอกสารทั่วไป รวมถึง
 
-- [Tools](../tools/)
-- Document Content like pictures, drawings, strokes, etc.
-- The settings for each tool
-- [Layers](../layers/)
-- [Areas](../areas/)
-- [Pages](../pages/)
+- [เครื่องมือ](../tools/)
+- เนื้อหาเอกสาร เช่น รูปภาพ ภาพวาด เส้น และอื่น ๆ
+- การตั้งค่าของเครื่องมือแต่ละตัว
+- [เลเยอร์](../layers/)
+- [พื้นที่](../areas/)
+- [หน้า](../pages/)
 
-## How to make a template?
+## วิธีสร้างแม่แบบ
 
-Make a note with the content, tools, pages, and background you want to reuse. Open the Butterfly menu, choose **Templates**, then select **Create** in the template dialog. Enter a name. The file name and directory fields are optional; use them if you want to control how the template is stored.
+สร้างบันทึกที่มีเนื้อหา เครื่องมือ หน้า และพื้นหลังที่ต้องการใช้ซ้ำ เปิดเมนู Butterfly เลือก **แม่แบบ** แล้วเลือก **สร้าง** ในกล่องโต้ตอบแม่แบบ ป้อนชื่อ ช่องชื่อไฟล์และไดเรกทอรีจะเว้นว่างไว้ก็ได้ ใช้เมื่อต้องการกำหนดวิธีเก็บแม่แบบ
 
-When creating another note, select a template from the Home view's Quickstart section or choose **Templates** from the Butterfly menu in an open document. Creating a note from a template makes a separate document, so later edits to that note do not change the template.
+เมื่อสร้างบันทึกใหม่ ให้เลือกแม่แบบจากส่วนเริ่มต้นอย่างรวดเร็วในหน้าหลัก หรือเลือก **แม่แบบ** จากเมนู Butterfly ในเอกสารที่เปิดอยู่ การสร้างบันทึกจากแม่แบบจะสร้างเอกสารแยก การแก้ไขบันทึกภายหลังจึงไม่เปลี่ยนแม่แบบ
 
-The template dialog can switch storage connections and export templates as packaged or raw Butterfly files. You can also select multiple user templates to export or delete them.
+กล่องโต้ตอบแม่แบบใช้สลับการเชื่อมต่อที่จัดเก็บและส่งออกแม่แบบเป็นไฟล์ Butterfly แบบบรรจุแพ็กเกจหรือแบบดิบได้ คุณยังเลือกแม่แบบผู้ใช้หลายรายการเพื่อส่งออกหรือลบได้
 
-## Where can I find more templates?
+## จะหาแม่แบบเพิ่มเติมได้ที่ไหน
 
-Export a template from the template dialog to share it as a Butterfly file. You can also share templates with the community through [Matrix or Discord](/community/).
+ส่งออกแม่แบบจากกล่องโต้ตอบแม่แบบเพื่อแชร์เป็นไฟล์ Butterfly คุณยังแชร์แม่แบบกับชุมชนผ่าน [Matrix หรือ Discord](/community/) ได้

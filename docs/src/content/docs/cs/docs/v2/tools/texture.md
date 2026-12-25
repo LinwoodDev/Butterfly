@@ -2,26 +2,24 @@
 title: Textilie
 ---
 
-The texture tool allows you to add a background texture to a small area of the canvas.
-Use it when only a part of the canvas should have a background pattern. To change the background of
-the whole page, use the [background settings](../../background) instead.
+Nástroj Textura přidá texturu pozadí na malou část plátna.
+Použijte ho, když má mít vzor jen část plátna. Pozadí celé stránky změníte v [nastavení pozadí](../../background).
 
-## Usage
+## Použití
 
-1. Select the texture tool.
-2. Choose the texture in the tool configuration.
-3. Drag on the canvas to create the textured area.
+1. Vyberte nástroj Textura.
+2. Vyberte texturu v nastavení nástroje.
+3. Přetažením na plátně vytvořte oblast s texturou.
 
-The created texture behaves like a surface element. You can move, resize, arrange, or delete it like
-other elements.
+Vytvořená textura se chová jako plošný prvek. Stejně jako jiné prvky ji můžete přesouvat, řadit, měnit její velikost nebo ji odstranit.
 
 ## Konfigurace
 
-| Majetek                    | Výchozí           | L 343, 22.12.2009, s. 1). |
-| -------------------------- | ----------------- | ----------------------------------------------------------------------------------------- |
-| Texture preset             | Blank pattern     | Choose a built-in light or dark pattern, then customize it.               |
-| Background color and alpha | White, 255        | Color and opacity behind the pattern lines.                               |
-| Vertical lines             | Width 0, count 1  | Adjust line color, alpha, spacing, group count, and stroke width.         |
-| Horizontal lines           | Height 0, count 1 | Adjust line color, alpha, spacing, group count, and stroke width.         |
+| Majetek             | Výchozí          | L 343, 22.12.2009, s. 1). |
+| ------------------- | ---------------- | ----------------------------------------------------------------------------------------- |
+| Předvolba textury   | Prázdný vzor     | Vyberte vestavěný světlý nebo tmavý vzor a upravte ho.                    |
+| Barva pozadí a alfa | Bílá, 255        | Barva a krytí pozadí za čarami vzoru.                                     |
+| Svislé čáry         | Šířka 0, počet 1 | Upravte barvu čar, alfu, rozestupy, počet čar ve skupině a šířku tahu.    |
+| Vodorovné čáry      | Výška 0, počet 1 | Upravte barvu čar, alfu, rozestupy, počet čar ve skupině a šířku tahu.    |
 
-These are the same pattern controls used for a [page background](../../background/#pattern-layers). The Texture tool creates a separate canvas element; [paint](../../paints/) controls strokes and fills on drawing tools.
+Jde o stejné nastavení vzoru jako u [pozadí stránky](../../background/#pattern-layers). Textura vytvoří samostatný prvek plátna. [Nátěr](../../paints/) řídí tahy a výplně kreslicích nástrojů.

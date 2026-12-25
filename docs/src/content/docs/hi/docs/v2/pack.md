@@ -2,45 +2,45 @@
 title: पैक
 ---
 
-A pack holds reusable content for documents. Open the Butterfly menu and select **Packs** to create, import, or manage one. Packs can contain components for the Stamp tool, color palettes, text styles, textures, tool presets, and toolbar layouts.
+पैक में दस्तावेज़ों के लिए दोबारा इस्तेमाल की जा सकने वाली सामग्री होती है। पैक बनाने, आयात करने या प्रबंधित करने के लिए Butterfly मेन्यू खोलें और **पैक** चुनें। पैक में स्टाम्प टूल के घटक, रंग पैलेट, टेक्स्ट शैलियाँ, बनावट, टूल प्रीसेट और टूलबार लेआउट हो सकते हैं।
 
-Packs are saved globally, so you can use them in any document. If you want to share the pack in a document, you can bundle it with the document. The Packs dialog also lets you switch storage connections and export a pack as a packaged or raw Butterfly file.
+पैक पूरे ऐप के लिए सहेजे जाते हैं, इसलिए आप उन्हें किसी भी दस्तावेज़ में इस्तेमाल कर सकते हैं। अगर आप दस्तावेज़ के साथ पैक शेयर करना चाहते हैं, तो उसे दस्तावेज़ में शामिल कर सकते हैं। पैक डायलॉग में आप स्टोरेज कनेक्शन बदल सकते हैं और पैक को पैकेज की गई या रॉ Butterfly फ़ाइल के रूप में निर्यात कर सकते हैं।
 
 ## गुण
 
-|    Name | विवरण                     |
-| ------: | :------------------------ |
-|    Name | The name of the pack      |
-|    लेखक | The author of the pack    |
-| संस्करण | The version of the pack   |
-|   विवरण | A description of the pack |
+|     नाम | विवरण              |
+| ------: | :----------------- |
+|     नाम | पैक का नाम         |
+|    लेखक | पैक के लेखक का नाम |
+| संस्करण | पैक का संस्करण     |
+|   विवरण | पैक का विवरण       |
 
-## Components {#components}
+## घटक {#components}
 
-Components are a way to save elements that you use often. You can create your own components or import an existing one using packs.
+घटकों की मदद से आप बार-बार इस्तेमाल होने वाले एलिमेंट सहेज सकते हैं। आप अपने घटक बना सकते हैं या पैक के ज़रिए किसी मौजूदा घटक को आयात कर सकते हैं।
 
-Use the components navigator page to paste components into your notes.
+नोट में घटक चिपकाने के लिए नेविगेटर का घटक पेज इस्तेमाल करें।
 
-### Adding a component into a pack {#adding-a-component-into-a-pack}
+### पैक में घटक जोड़ना {#adding-a-component-into-a-pack}
 
-To add a component:
+घटक जोड़ने के लिए:
 
-1. Select the elements on the infinite canvas
-2. Double tap or right click to summon the context menu
-3. Press the plus icon (Add to pack)
-4. Choose the pack
-5. Give a name to the new component, it can be anything.
+1. अनंत कैनवस पर एलिमेंट चुनें
+2. संदर्भ मेन्यू खोलने के लिए दो बार टैप करें या दायाँ क्लिक करें
+3. प्लस आइकन दबाएँ (पैक में जोड़ें)
+4. पैक चुनें
+5. नए घटक को अपनी पसंद का कोई भी नाम दें।
 
-You can use these components with the [stamp tool](../tools/stamp).
+आप इन घटकों का उपयोग [स्टाम्प टूल](../tools/stamp) के साथ कर सकते हैं।
 
 ## शैलियाँ
 
-Styles are used to customize the appearance of the text. The paragraph styles can be used to format a whole paragraph (like a heading), while the text styles can be used to format only a part of the text (like a bold word).
+शैलियों से आप टेक्स्ट का रूप बदल सकते हैं। पैराग्राफ शैलियाँ पूरे पैराग्राफ (जैसे शीर्षक) पर लागू होती हैं, जबकि टेक्स्ट शैलियाँ टेक्स्ट के सिर्फ़ एक हिस्से (जैसे किसी शब्द को बोल्ड करने) के लिए होती हैं।
 
 ## पैलेट
 
-The color palettes can be used to quickly select colors for the colorable tools. You will see a color picker overlay (as mentioned in the [color picker documentation](../colors)) when you edit a color.
+जिन टूल का रंग बदला जा सकता है, उनके लिए रंग पैलेट से तुरंत रंग चुन सकते हैं। रंग संपादित करते समय आपको रंग चयन का ओवरले दिखेगा (जैसा कि [रंग चयन के प्रलेखन](../colors) में बताया गया है)।
 
-## Tools and toolbars
+## टूल और टूलबार
 
-Tool presets from packs appear in the [Add catalog](../add/). Save a configured tool as a preset from its properties view to use those settings again. In [Utilities → Toolbars](../utilities/#toolbars), you can save the current toolbar arrangement into a pack and select a saved layout for the document.
+पैक से मिले टूल प्रीसेट [जोड़ें कैटलॉग](../add/) में दिखते हैं। किसी टूल की सेटिंग्स फिर से इस्तेमाल करने के लिए उसे गुणों के दृश्य से प्रीसेट के रूप में सहेजें। [उपयोगिताएँ → टूलबार](../utilities/#toolbars) में आप टूलबार की मौजूदा व्यवस्था एक पैक में सहेज सकते हैं और दस्तावेज़ के लिए कोई सहेजा हुआ लेआउट चुन सकते हैं।

@@ -1,13 +1,12 @@
 ---
-title: Full screen tool
+title: أداة «ملء الشاشة»
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 أداة قابلة للتبديل]
 
-This is a special tool.
-It can't be selected and will run the action immediately when you click on it.
+هذه أداة خاصة.
+لا يمكن تحديدها، فهي تنفّذ الإجراء فور النقر عليها.
 
 :::
 
-Clicking this tool toggles full-screen mode. In full-screen mode, the sidebar and app bar are hidden
-to make more room for the canvas. A second click restores the previous state.
+انقر على هذه الأداة للدخول في وضع ملء الشاشة أو الخروج منه. في وضع ملء الشاشة، يختفي الشريط الجانبي وشريط التطبيق لتوفير مساحة أكبر للوحة الرسم. انقر مرة أخرى لاستعادة العرض السابق.

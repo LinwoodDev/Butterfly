@@ -1,13 +1,11 @@
 ---
-title: Full screen tool
+title: 全画面ツール
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 オンとオフを切り替えるツール]
 
-This is a special tool.
-It can't be selected and will run the action immediately when you click on it.
+これは特殊なツールです。このツールは選択できません。クリックするとすぐにアクションが実行されます。
 
 :::
 
-Clicking this tool toggles full-screen mode. In full-screen mode, the sidebar and app bar are hidden
-to make more room for the canvas. A second click restores the previous state.
+クリックすると全画面表示のオンとオフが切り替わります。全画面表示ではサイドバーとアプリバーが隠れ、キャンバスを広く使えます。もう一度クリックすると元の表示に戻ります。

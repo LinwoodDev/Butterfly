@@ -1,13 +1,13 @@
 ---
-title: Undo tool
+title: Ferramenta «Desfazer»
 ---
 
-:::note[⚡ Action tool]
+:::note[⚡ Ferramenta de ação]
 
-This is a special action tool.
-It can't be selected and will run the action immediately when you click on it.
+Esta ferramenta especial executa uma ação.
+Ao clicar, a ação é executada de imediato sem selecionar a ferramenta.
 
 :::
 
-When clicking on this tool you can undo your last action.
-See the [redo tool](../redo) for redoing your last action.
+Clique nesta ferramenta para desfazer a última ação.
+Para refazer a última ação, consulte [Refazer](../redo).

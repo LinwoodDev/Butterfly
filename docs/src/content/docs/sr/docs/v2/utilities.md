@@ -1,29 +1,29 @@
 ---
-title: Utilities
+title: Pomoćni alati
 ---
 
-Open the document settings with the wrench button beside the toolbar. The Utilities panel contains **File**, **Toolbars**, and **Camera** tabs.
+Otvorite podešavanja dokumenta dugmetom sa ključem pored trake sa alatima. Panel Pomoćni alati sadrži kartice **Datoteka**, **Trake sa alatkama** i **Kamera**.
 
 :::note
 
-Canvas controls are documented separately:
+Kontrole platna opisane su zasebno:
 
-- [Background](/docs/v2/background)
-- [Grid](/docs/v2/tools/grid)
-- [Ruler](/docs/v2/tools/ruler)
+- [Pozadina](/docs/v2/background)
+- [Mreža](/docs/v2/tools/grid)
+- [Lenjir](/docs/v2/tools/ruler)
 
 :::
 
 ## Datoteka
 
-Use **Description** to add a short summary of the document. The **Capture thumbnail** row takes a preview from the current viewport for the file browser. Its crop button opens a dialog for choosing the thumbnail region more precisely.
+Koristite **Opis** da biste dodali kratak sažetak dokumenta. Red **Snimi sličicu** pravi pregled trenutnog vidljivog dela za pregledač datoteka. Njegovo dugme za isecanje otvara dijalog za precizniji izbor oblasti sličice.
 
-The encryption row shows whether the document is encrypted. Select **Encrypt** to set a password, or **Unencrypt** to remove encryption after confirming the action. Keep the password available when you need to open the encrypted file again.
+Red za šifrovanje pokazuje da li je dokument šifrovan. Izaberite **Šifruj** da biste postavili lozinku ili **Dešifruj** da biste uklonili šifrovanje nakon potvrde radnje. Sačuvajte lozinku da biste mogli ponovo da otvorite šifrovanu datoteku.
 
-## Toolbars {#toolbars}
+## Trake sa alatkama {#toolbars}
 
-This tab lists toolbar layouts stored in your packs. Search or filter by pack, then select a layout to replace the document's current tools. If the current toolbar differs from every saved layout, it appears as **Custom**. Select **Custom** to save that arrangement into a pack for reuse. You can also [add and reorder individual tools](../intro/#customizing-the-toolbar) without saving a layout.
+Ova kartica prikazuje rasporede traka sa alatima sačuvane u vašim paketima. Pretražite ili filtrirajte po paketu pa izaberite raspored koji će zameniti trenutne alate dokumenta. Ako se trenutna traka sa alatima razlikuje od svih sačuvanih rasporeda, prikazuje se kao **Prilagođeno**. Izaberite **Prilagođeno** da biste sačuvali taj raspored u paketu za ponovnu upotrebu. Možete i [dodavati pojedinačne alate i menjati im redosled](../intro/#customizing-the-toolbar) bez čuvanja rasporeda.
 
-## Camera {#camera}
+## Kamera {#camera}
 
-Use **Position** to jump to canvas coordinates, **Zoom** to set the view scale, and **Rotation** to turn the view by a precise angle. These change the camera view, not the position or rotation of the elements on the canvas. Save a view you want to revisit as a [waypoint](../waypoints/).
+Koristite **Položaj** za prelazak na koordinate platna, **Zumiranje** za podešavanje razmere prikaza i **Rotaciju** za okretanje prikaza za tačno određen ugao. Ovim menjate prikaz kamere, dok položaj i rotacija elemenata na platnu ostaju nepromenjeni. Sačuvajte prikaz kome želite da se vratite kao [tačku putanje](../waypoints/).

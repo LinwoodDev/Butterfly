@@ -1,32 +1,32 @@
 ---
-title: Area tool
+title: क्षेत्र टूल
 ---
 
-The area tool allows you to create, edit and remove areas.
+क्षेत्र टूल से आप क्षेत्र बना सकते हैं, उनमें बदलाव कर सकते हैं और उन्हें हटा सकते हैं।
 
-For an overview of how areas work, see [Areas](../../areas).
+क्षेत्र कैसे काम करते हैं, इसकी जानकारी के लिए [क्षेत्र](../../areas) देखें।
 
 ## क्रियाएँ
 
-|         माउस        |      टच      |       Action      |
-| :-----------------: | :----------: | :---------------: |
-| Left click and drag | Tap and drag | Create a new area |
-|     Middle click    |  Two fingers |    Move canvas    |
-|     Right click     |   Long tap   |     Edit area     |
+|           माउस          |        टच       |       कार्रवाई       |
+| :---------------------: | :-------------: | :------------------: |
+| बायाँ क्लिक करके खींचें | टैप करके खींचें |   नया क्षेत्र बनाएँ  |
+|        मध्य क्लिक       |   दो उँगलियाँ   |    कैनवास खिसकाएँ    |
+|       दायाँ क्लिक       |    दबाकर रखें   | क्षेत्र संपादित करें |
 
-## Configuration {#configuration}
+## सेटिंग्स {#configuration}
 
-|    Property |   Default   | विवरण                                                                                                                                                                                                                                                                                                                                                                                                            |
-| ----------: | :---------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|   नाम पूछें |    false    | Whether a name prompt will appear before creation.                                                                                                                                                                                                                                                                                                                                               |
-|       Color | सेट नहीं है | Optional color used to display the area.                                                                                                                                                                                                                                                                                                                                                         |
-|     प्रीसेट |     none    | Size and aspect ratio presets in the area size controls.                                                                                                                                                                                                                                                                                                                                         |
-|      चौड़ाई |     `0`     | The fixed width for new areas. If set to `0`, this setting will be ignored.                                                                                                                                                                                                                                                                                                      |
-|       ऊंचाई |     `0`     | The fixed height for new areas. If set to `0`, this setting will be ignored.                                                                                                                                                                                                                                                                                                     |
-| पहलू अनुपात |     `0`     | The fixed aspect ratio for new areas. Select a preset from the segmented control or enter a custom value in the input field. An aspect ratio is defined as width / height, so values less than `1` will be taller than they are wide, and values greater than `1` will be wider than they are tall. If set to `0`, this setting will be ignored. |
+|        गुण |   डिफ़ॉल्ट  | विवरण                                                                                                                                                                                                                                                                                              |
+| ---------: | :---------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|  नाम पूछें |    false    | बनाने से पहले नाम पूछा जाएगा या नहीं।                                                                                                                                                                                                                                                              |
+|        रंग | सेट नहीं है | क्षेत्र दिखाने के लिए वैकल्पिक रंग।                                                                                                                                                                                                                                                                |
+|    प्रीसेट |   कोई नहीं  | क्षेत्र के आकार के नियंत्रणों में आकार और पक्षानुपात के प्रीसेट।                                                                                                                                                                                                                                   |
+|     चौड़ाई |     `0`     | नए क्षेत्रों की तय चौड़ाई। `0` सेट करने पर इस सेटिंग को अनदेखा किया जाएगा।                                                                                                                                                                                                                         |
+|      ऊंचाई |     `0`     | नए क्षेत्रों की तय ऊँचाई। `0` सेट करने पर इस सेटिंग को अनदेखा किया जाएगा।                                                                                                                                                                                                                          |
+| पक्षानुपात |     `0`     | नए क्षेत्रों का तय पक्षानुपात। दिए गए विकल्पों में से प्रीसेट चुनें या इनपुट फ़ील्ड में अपनी पसंद का मान लिखें। पक्षानुपात चौड़ाई को ऊँचाई से भाग देने पर मिलता है। `1` से कम मान पर ऊँचाई ज़्यादा होगी और `1` से बड़े मान पर चौड़ाई ज़्यादा होगी। `0` सेट करने पर इस सेटिंग को अनदेखा किया जाएगा। |
 
-There are three aspect ratio presets:
+पक्षानुपात के तीन प्रीसेट उपलब्ध हैं:
 
-- Square (1:1)
-- Page portrait (1/sqrt(2)) - This is the default aspect ratio of an A4 page in portrait mode.
-- Page landscape (sqrt(2)) - This is the default aspect ratio of an A4 page in landscape mode.
+- वर्ग (1:1)
+- पोर्ट्रेट पेज (1/sqrt(2)) - यह पोर्ट्रेट मोड में A4 पेज का डिफ़ॉल्ट पक्षानुपात है।
+- लैंडस्केप पेज (sqrt(2)) - यह लैंडस्केप मोड में A4 पेज का डिफ़ॉल्ट पक्षानुपात है।

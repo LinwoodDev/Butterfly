@@ -1,29 +1,29 @@
 ---
-title: Utilities
+title: Utilità
 ---
 
-Open the document settings with the wrench button beside the toolbar. The Utilities panel contains **File**, **Toolbars**, and **Camera** tabs.
+Apri le impostazioni del documento con l’icona della chiave inglese accanto alla barra degli strumenti. Il pannello Utilità contiene le schede **File**, **Barre degli strumenti** e **Fotocamera**.
 
 :::note
 
-Canvas controls are documented separately:
+I comandi della tela sono documentati separatamente.
 
-- [Background](/docs/v2/background)
-- [Grid](/docs/v2/tools/grid)
-- [Ruler](/docs/v2/tools/ruler)
+- [Sfondo](/docs/v2/background)
+- [Griglia](/docs/v2/tools/grid)
+- [Righello](/docs/v2/tools/ruler)
 
 :::
 
 ## File
 
-Use **Description** to add a short summary of the document. The **Capture thumbnail** row takes a preview from the current viewport for the file browser. Its crop button opens a dialog for choosing the thumbnail region more precisely.
+Usa **Descrizione** per aggiungere un breve riepilogo del documento. L’opzione **Cattura miniatura** usa la vista corrente per creare un’anteprima per il gestore dei file. Il pulsante di ritaglio apre una finestra per delimitare la miniatura con maggiore precisione.
 
-The encryption row shows whether the document is encrypted. Select **Encrypt** to set a password, or **Unencrypt** to remove encryption after confirming the action. Keep the password available when you need to open the encrypted file again.
+La riga della crittografia indica se il documento è cifrato. Scegli **Cifra** per impostare una password o **Decifra** per rimuovere la crittografia dopo la conferma. Conserva la password per riaprire il file cifrato.
 
-## Toolbars {#toolbars}
+## Barre Strumenti {#toolbars}
 
-This tab lists toolbar layouts stored in your packs. Search or filter by pack, then select a layout to replace the document's current tools. If the current toolbar differs from every saved layout, it appears as **Custom**. Select **Custom** to save that arrangement into a pack for reuse. You can also [add and reorder individual tools](../intro/#customizing-the-toolbar) without saving a layout.
+Questa scheda elenca le disposizioni della barra degli strumenti salvate nei tuoi pacchetti. Cerca o filtra per pacchetto, poi scegli una disposizione per sostituire gli strumenti correnti del documento. Se la barra attuale non corrisponde a nessuna disposizione salvata, appare come **Personalizzata**. Seleziona **Personalizzata** per salvare la disposizione in un pacchetto e riutilizzarla. Puoi anche [aggiungere e riordinare gli strumenti](../intro/#customizing-the-toolbar) senza salvare una disposizione.
 
-## Camera {#camera}
+## Videocamera {#camera}
 
-Use **Position** to jump to canvas coordinates, **Zoom** to set the view scale, and **Rotation** to turn the view by a precise angle. These change the camera view, not the position or rotation of the elements on the canvas. Save a view you want to revisit as a [waypoint](../waypoints/).
+Usa **Posizione** per raggiungere le coordinate sulla tela, **Zoom** per regolare la scala e **Rotazione** per ruotare la vista di un angolo preciso. Queste impostazioni cambiano la vista della fotocamera. La posizione e la rotazione degli elementi sulla tela restano invariate. Salva la vista come [punto di riferimento](../waypoints/) per ritrovarla.

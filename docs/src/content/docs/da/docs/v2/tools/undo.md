@@ -1,13 +1,13 @@
 ---
-title: Undo tool
+title: Fortryd
 ---
 
-:::note[⚡ Action tool]
+:::note[⚡ Handlingsværktøj]
 
-This is a special action tool.
-It can't be selected and will run the action immediately when you click on it.
+Dette er et særligt handlingsværktøj.
+Værktøjet kan ikke vælges. Handlingen udføres, så snart du klikker på det.
 
 :::
 
-When clicking on this tool you can undo your last action.
-See the [redo tool](../redo) for redoing your last action.
+Klik på værktøjet for at fortryde din seneste handling.
+Se [Gentag](../redo) for at gentage den handling, du sidst fortrød.

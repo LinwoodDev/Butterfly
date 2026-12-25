@@ -1,13 +1,12 @@
 ---
-title: Full screen tool
+title: เครื่องมือ «เต็มหน้าจอ»
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 เครื่องมือที่เปิดปิดได้]
 
-This is a special tool.
-It can't be selected and will run the action immediately when you click on it.
+นี่คือเครื่องมือพิเศษ
+เลือกเครื่องมือนี้ค้างไว้ไม่ได้ เมื่อคลิกจะทำงานทันที
 
 :::
 
-Clicking this tool toggles full-screen mode. In full-screen mode, the sidebar and app bar are hidden
-to make more room for the canvas. A second click restores the previous state.
+คลิกเครื่องมือนี้เพื่อเปิดหรือปิดโหมดเต็มหน้าจอ โหมดเต็มหน้าจอจะซ่อนแถบด้านข้างและแถบแอปเพื่อให้มีพื้นที่สำหรับผืนผ้าใบมากขึ้น คลิกอีกครั้งเพื่อกลับไปยังมุมมองก่อนหน้า

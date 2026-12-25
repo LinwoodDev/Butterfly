@@ -1,13 +1,13 @@
 ---
-title: Undo tool
+title: Visszavonás
 ---
 
-:::note[⚡ Action tool]
+:::note[⚡ Műveleteszköz]
 
-This is a special action tool.
-It can't be selected and will run the action immediately when you click on it.
+Ez egy műveletet végrehajtó speciális eszköz.
+Nem jelölhető ki, kattintáskor azonnal végrehajtja a műveletet.
 
 :::
 
-When clicking on this tool you can undo your last action.
-See the [redo tool](../redo) for redoing your last action.
+Az eszközre kattintva visszavonhatja az utolsó műveletet.
+A visszavont művelet megismétléséhez lásd az [Újra](../redo) eszközt.

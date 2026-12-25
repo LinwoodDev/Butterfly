@@ -2,14 +2,14 @@
 title: "Hulpmiddelen"
 ---
 
-Tools draw, edit, import, or arrange content on the canvas. View tools control how you work with it, while action tools run a command immediately.
+Met gereedschappen teken, bewerk, importeer of rangschik je inhoud op het canvas. Weergavegereedschappen bepalen hoe je met het canvas werkt. Actiegereedschappen voeren direct een opdracht uit.
 
-Use the sidebar to learn more about individual tools. For file workflows, see [Importing](../importing/) and [Exporting](../exporting/).
+Lees meer over elk gereedschap via de zijbalk. Zie [Importeren](../importing/) en [Exporteren](../exporting/) voor het werken met bestanden.
 
-Add a tool with the plus button. Drag toolbar tools to reorder them, and select one to use it. Select a configurable tool again to open its properties. Action tools run immediately when selected.
+Voeg een gereedschap toe met de plusknop. Sleep gereedschappen op de werkbalk om ze te herschikken en selecteer er een om te gebruiken. Selecteer een instelbaar gereedschap opnieuw om de eigenschappen te openen. Actiegereedschappen werken meteen zodra je ze selecteert.
 
-The name of the tool will be displayed as tooltip on hover on the tool.
+Beweeg de aanwijzer over het gereedschap om de naam in een tooltip te zien.
 
-## Temporary tools {#temporary-tools}
+## Tijdelijk gereedschap {#temporary-tools}
 
-There can be only one temporary tool at a time. It appears on the left of the toolbar and will disappear when another tool is selected.
+Er kan maar één tijdelijk gereedschap tegelijk actief zijn. Het verschijnt links op de werkbalk en verdwijnt zodra je een ander gereedschap kiest.

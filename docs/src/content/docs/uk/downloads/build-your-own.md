@@ -1,39 +1,38 @@
 ---
-title: "Створіть свій власний"
+title: "Самостійне збирання"
 ---
 
-1. Install git and the Flutter version specified in `app/pubspec.yaml`
-2. Скопіювати репозиторій
-3. Перейти до каталогу додатків
-4. Використовувати інструмент спалаху для компіляції програми
+1. Установіть Git і версію Flutter, зазначену в `app/pubspec.yaml`
+2. Клонуйте репозиторій
+3. Перейдіть до каталогу app
+4. Скомпілюйте застосунок за допомогою інструмента Flutter
    - `flutter build apk`
    - `flutter build appbundle`
-   - `flutter build web --wasm --no-deprecated-js-interop --release --no-web-resources-cdn`, then
-     `dart pub get -C ../tools` and `dart run ../tools/build_web_service_worker.dart` to enable offline loading
+   - [Збирання вебверсії з підтримкою OneNote й автономної роботи](/downloads/selfhosting#simple-server)
    - `flutter build linux`
    - `flutter build windows`
    - `flutter build ios --release --no-codesign`\
-     after that, create a folder named "Payload", copy Runner.app into it and zip the payload folder. Then rename ".zip" to ".ipa".
-5. Скомпільовані файли в каталозі збірки
+   Потім створіть папку «Payload», скопіюйте в неї Runner.app і запакуйте папку Payload в архів ZIP. Змініть розширення «.zip» на «.ipa».
+5. Скомпільовані файли містяться в каталозі build
 
-## Offline builds
+## Збирання без мережі
 
-The packaging helper separates preparing dependencies online from building with
-local dependencies. It supports Android, Linux, Windows, macOS, iOS, and web from
-one Dart command. Install the Flutter version specified in `app/pubspec.yaml` and
-[rustup](https://rustup.rs), plus the tools for your target:
+Допоміжний засіб пакування відокремлює підготовку залежностей через інтернет від збирання з
+локальними залежностями. Одна команда Dart підтримує
+Android, Linux, Windows, macOS, iOS і вебверсію. Установіть версію Flutter, зазначену в `app/pubspec.yaml`, і
+[rustup](https://rustup.rs), а також засоби для цільової платформи:
 
-| `--platform` | Build host               | Additional prerequisites                                                          | Output under `app/build/`                                             |
-| ------------ | ------------------------ | --------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| `android`    | Linux, Windows, or macOS | Java and Android SDK with accepted licenses                                       | `app/outputs/flutter-apk/app-<flavor>-release.apk`                    |
-| `linux`      | Linux                    | Flutter's Linux development libraries, CMake, Ninja, Clang, and libsecret headers | `linux/<arch>/<flavor>/release/bundle/`                               |
-| `windows`    | Вікна                    | Visual Studio's Flutter desktop build tools                                       | `windows/<arch>/<flavor>/runner/Release/`                             |
-| `macos`      | macOS                    | Xcode and the project's Apple dependency tooling                                  | `macos/Build/Products/Release/butterfly.app`                          |
-| `ios`        | macOS                    | Xcode and the project's Apple dependency tooling                                  | `ios/iphoneos/Runner.app` (unsigned)               |
-| `web`        | Linux, Windows, or macOS | `wasm-pack` on PATH                                                               | `web/`, including the OneNote Wasm library and offline service worker |
+| `--platform` | Система збирання         | Додаткові вимоги                                                                           | Результат у `app/build/`                                                                |
+| ------------ | ------------------------ | ------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------- |
+| `android`    | Linux, Windows або macOS | Java й Android SDK із прийнятими ліцензіями                                                | `app/outputs/flutter-apk/app-<flavor>-release.apk`                                      |
+| `linux`      | Linux                    | Бібліотеки Flutter для розробки під Linux, CMake, Ninja, Clang і заголовні файли libsecret | `linux/<arch>/<flavor>/release/bundle/`                                                 |
+| `windows`    | Windows                  | Засоби збирання настільних застосунків Flutter у Visual Studio                             | `windows/<arch>/<flavor>/runner/Release/`                                               |
+| `macos`      | macOS                    | Xcode і засоби проєкту для керування залежностями Apple                                    | `macos/Build/Products/Release/butterfly.app`                                            |
+| `ios`        | macOS                    | Xcode і засоби проєкту для керування залежностями Apple                                    | `ios/iphoneos/Runner.app` (без підпису)                              |
+| `web`        | Linux, Windows або macOS | `wasm-pack` 0.15.0 у PATH                                  | `web/`, зокрема бібліотека Wasm для OneNote і службовий процес для роботи без інтернету |
 
-Run these commands from the repository root, choosing the same platform for both
-steps. If omitted, `--platform` defaults to the host OS:
+Виконайте ці команди з кореневого каталогу репозиторію, вибравши ту саму платформу для обох
+кроків. Якщо параметр `--platform` пропущено, використовується ОС комп’ютера:
 
 ```sh
 # Network access is needed for this step, including an initial release build.
@@ -44,56 +43,56 @@ dart tools/build_offline.dart prepare --platform android --flavor production
 dart tools/build_offline.dart build --platform android
 ```
 
-For example, use `--platform linux` for a Linux desktop bundle or `--platform web`
-for the web app. Use `--flavor nightly` for the nightly app; production is the
-default. The build command remembers the prepared flavor and architectures;
-changing them requires preparing again.
+Наприклад, укажіть `--platform linux` для настільного пакета Linux або `--platform web`
+для вебзастосунку. Для нічної збірки вкажіть `--flavor nightly`. Типово створюється
+виробнича збірка. Команда збирання запам’ятовує підготовлений варіант і архітектури.
+Якщо змінити їх, доведеться повторити підготовку.
 
-Additional `--dart-define=KEY=VALUE` options are remembered too. The build command
-also accepts `--analyze-size` and `--code-size-directory` for size reports.
+Додаткові параметри `--dart-define=KEY=VALUE` також запам’ятовуються. Команда збирання
+також приймає `--analyze-size` і `--code-size-directory` для звітів про розмір.
 
-Android includes ARMv7, ARM64, and x86_64 by default. Pass
-`--target-platform android-arm64` to prepare a smaller APK. Linux and Windows
-default to the host architecture. Linux also accepts an explicit matching target,
-such as `--target-platform linux-arm64` on an ARM64 host. Windows uses the host
-architecture selected by Flutter. macOS prepares both Intel and Apple Silicon
-libraries, and iOS builds for ARM64 devices without code signing. The web build
-also prepares Rust nightly with `rust-src` for the OneNote Wasm compilation.
+Типово до збірки Android входять ARMv7, ARM64 і x86_64. Передайте
+`--target-platform android-arm64`, щоб підготувати менший APK. Linux і Windows
+типово використовують архітектуру комп’ютера, на якому виконується збирання. У Linux також можна явно вказати відповідну цільову архітектуру,
+наприклад `--target-platform linux-arm64` на комп’ютері ARM64. Windows використовує архітектуру
+комп’ютера, яку вибирає Flutter. Для macOS готуються бібліотеки Intel та Apple Silicon,
+а для iOS — збірки для пристроїв ARM64 без підписування коду. Вебзбірка
+використовує зафіксований для парсера набір засобів Rust із цільовою платформою `wasm32-unknown-unknown`.
 
-Dependencies are stored in `.offline-build/<platform>`, including a private Pub
-cache, Cargo cache, PDFium archives where used, and Android's Gradle cache.
-Use `--cache-dir /path/to/cache` on both commands to choose another location.
-Flutter and native SDK components, installed Rust toolchains, and native build
-tool caches remain in their installed locations. Keep these, the prepared cache,
-checkout, and platform build directories on the same machine between the two
-steps. Apple builds also need their prepared CocoaPods/Swift package dependencies;
-web builds need the prepared `wasm-pack` tools and their cache.
-Keep `tools/.dart_tool` and the helper's installed Pub dependencies available too.
-Invoke the script directly as shown above so Dart does not resolve dependencies
-automatically during the offline step.
+Залежності зберігаються в `.offline-build/<platform>`, зокрема окремий кеш
+Pub, кеш Cargo, архіви PDFium, де вони потрібні, та кеш Gradle для Android.
+Укажіть `--cache-dir /path/to/cache` в обох командах, щоб вибрати інше розташування.
+Flutter, компоненти SDK платформи, установлені набори засобів Rust і кеші платформних
+засобів збирання залишаються в місцях установлення. Між цими двома кроками зберігайте їх, підготовлений кеш,
+робочу копію репозиторію й каталоги збирання платформи на одному
+комп’ютері. Для збірок Apple також потрібні підготовлені залежності CocoaPods і пакети Swift.
+Для вебзбірок потрібні підготовлені засоби `wasm-pack` та їхній кеш.
+Залиште доступними також `tools/.dart_tool` й установлені залежності Pub засобу пакування.
+Викликайте скрипт безпосередньо, як показано вище, щоб Dart не визначав залежності
+автоматично під час автономного етапу.
 
-The helper replaces the PDFium download hook only in its private Pub cache. It
-supports the Android, Linux, Windows, and macOS archive layouts; iOS retains its
-existing Core Graphics implementation, and web uses its packaged Wasm assets.
-During the offline build, Pub uses `--offline --enforce-lockfile`, Android's Gradle
-uses offline dependency resolution, and Cargo uses offline mode and a locked
-dependency graph.
-Changed lockfiles, build configuration, or PDFium archives require preparing again.
-Missing dependencies cause the build to fail. To verify that SDKs and other build
-tools also make no unexpected network requests, run the build with networking
-disabled while allowing loopback for local build tool processes.
+Засіб пакування замінює обробник завантаження PDFium лише у своєму окремому кеші Pub. Він
+підтримує структури архівів Android, Linux, Windows і macOS. В iOS залишається
+наявна реалізація Core Graphics, а вебверсія використовує вбудовані ресурси Wasm.
+Під час автономного збирання Pub використовує `--offline --enforce-lockfile`, Gradle для Android
+визначає залежності без мережі, а Cargo працює автономно із зафіксованим
+графом залежностей.
+Після зміни файлів фіксації залежностей, конфігурації збирання чи архівів PDFium слід повторити підготовку.
+Якщо бракує залежностей, збирання завершується помилкою. Щоб переконатися, що SDK й інші засоби
+збирання також не надсилають неочікуваних мережевих запитів, запустіть збирання з вимкненою
+мережею, дозволивши локальним процесам засобів збирання використовувати петльовий інтерфейс.
 
-The existing Android, Linux, Windows, macOS, iOS, and web CI jobs run the helper's
-prepare and build steps. Android reuses its legacy-packaging build for the offline
-check, and the x86_64 desktop jobs reuse their size-analysis builds. Other targets
-perform an incremental offline rebuild in the same job. Android, Linux, and web
-checks run with only loopback networking; Windows and Apple builds use the helper's
-offline dependency resolution with their prepared native tool caches.
+Наявні завдання CI для Android, Linux, Windows, macOS, iOS і вебверсії виконують
+підготовку та збирання за допомогою засобу пакування. Android повторно використовує збірку з пакуванням Legacy для автономної
+перевірки, а настільні завдання x86_64 — збірки для аналізу розміру. Інші цільові платформи
+виконують інкрементальне автономне перезбирання в тому ж завданні. Перевірки Android, Linux і вебверсії
+використовують лише петльовий інтерфейс. Збірки Windows і Apple визначають залежності автономно за допомогою
+засобу пакування й підготовлених кешів платформних інструментів.
 
-### Locally built PDFium
+### Локально зібрана бібліотека PDFium
 
-Packagers can supply their own PDFium archives instead of downloading upstream
-binaries:
+Супровідники пакунків можуть надати власні архіви PDFium замість завантаження готових
+двійкових файлів із вихідного проєкту:
 
 ```sh
 dart tools/build_offline.dart prepare --platform android \
@@ -101,26 +100,26 @@ dart tools/build_offline.dart prepare --platform android \
 dart tools/build_offline.dart build --platform android
 ```
 
-`PDFIUM_ARCHIVE_DIR` is an alternative to `--pdfium-dir`. The directory must contain
-the selected target's gzip-compressed tar archives:
+`PDFIUM_ARCHIVE_DIR` — альтернатива `--pdfium-dir`. Каталог має містити
+стиснені gzip архіви tar для вибраної цільової платформи:
 
-| Platform | Archive names                        | Library inside each archive |
-| -------- | ------------------------------------ | --------------------------- |
-| Android  | `pdfium-android-{arm,arm64,x64}.tgz` | `lib/libpdfium.so`          |
-| Linux    | `pdfium-linux-{arm64,x64}.tgz`       | `lib/libpdfium.so`          |
-| Вікна    | `pdfium-win-{arm64,x64}.tgz`         | `bin/pdfium.dll`            |
-| macOS    | `pdfium-mac-{arm64,x64}.tgz`         | `lib/libpdfium.dylib`       |
+| Платформа | Назви архівів                        | Бібліотека в кожному архіві |
+| --------- | ------------------------------------ | --------------------------- |
+| Android   | `pdfium-android-{arm,arm64,x64}.tgz` | `lib/libpdfium.so`          |
+| Linux     | `pdfium-linux-{arm64,x64}.tgz`       | `lib/libpdfium.so`          |
+| Windows   | `pdfium-win-{arm64,x64}.tgz`         | `bin/pdfium.dll`            |
+| macOS     | `pdfium-mac-{arm64,x64}.tgz`         | `lib/libpdfium.dylib`       |
 
-Only selected architectures are required. Each library must be a regular file
-for the corresponding ABI. iOS and web do not need these native archives. Build
-PDFium from the Chromium branch specified by `_pdfiumRelease` in the locked
-`pdfium_dart` package's `hook/build.dart`; currently this is `chromium/7811`.
+Потрібні лише вибрані архітектури. Кожна бібліотека має бути звичайним файлом
+для відповідного ABI. Для iOS і вебверсії ці платформні архіви не потрібні. Зберіть
+PDFium із гілки Chromium, яку задає `_pdfiumRelease` у зафіксованій версії
+пакета `pdfium_dart` у файлі `hook/build.dart`. Наразі це `chromium/7811`.
 
-The helper checks archive contents and records SHA-256 hashes during preparation.
-These hashes detect changes between the two steps; they do not establish the
-provenance of supplied binaries. F-Droid's separate steps for building PDFium from
-source still apply. The helper expects those archives to exist during preparation.
+Засіб пакування перевіряє вміст архівів і записує хеші SHA-256 під час підготовки.
+Ці хеші виявляють зміни між двома етапами, але не підтверджують
+походження наданих двійкових файлів. Окремі кроки F-Droid для збирання PDFium з
+вихідного коду залишаються чинними. Засіб пакування очікує, що ці архіви вже існуватимуть на етапі підготовки.
 
-After using the helper, running `flutter pub get` in `app` restores the normal
-dependency configuration for development. Run the helper's build command again to
-select its private cache.
+Після використання засобу пакування виконайте `flutter pub get` в `app`, щоб відновити звичайну
+конфігурацію залежностей для розробки. Знову виконайте команду збирання засобу пакування, щоб
+вибрати його окремий кеш.

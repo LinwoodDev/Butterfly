@@ -2,26 +2,23 @@
 title: テクスチャ
 ---
 
-The texture tool allows you to add a background texture to a small area of the canvas.
-Use it when only a part of the canvas should have a background pattern. To change the background of
-the whole page, use the [background settings](../../background) instead.
+テクスチャツールを使うと、キャンバスの一部に背景の模様を追加できます。キャンバスの一部だけに背景の模様を付けたいときに使用します。ページ全体の背景を変更するには、[背景設定](../../background)を使ってください。
 
-## Usage
+## 使い方
 
-1. Select the texture tool.
-2. Choose the texture in the tool configuration.
-3. Drag on the canvas to create the textured area.
+1. テクスチャツールを選びます。
+2. ツールの設定でテクスチャを選びます。
+3. キャンバス上でドラッグし、模様を付ける範囲を作成します。
 
-The created texture behaves like a surface element. You can move, resize, arrange, or delete it like
-other elements.
+作成したテクスチャは面の要素として扱われます。他の要素と同じように移動、サイズ変更、並べ替え、削除ができます。
 
 ## 設定
 
-| 属性                         | デフォルト             | 説明                                                                                |
-| -------------------------- | ----------------- | --------------------------------------------------------------------------------- |
-| Texture preset             | Blank pattern     | Choose a built-in light or dark pattern, then customize it.       |
-| Background color and alpha | White, 255        | Color and opacity behind the pattern lines.                       |
-| Vertical lines             | Width 0, count 1  | Adjust line color, alpha, spacing, group count, and stroke width. |
-| Horizontal lines           | Height 0, count 1 | Adjust line color, alpha, spacing, group count, and stroke width. |
+| 属性          | デフォルト     | 説明                                 |
+| ----------- | --------- | ---------------------------------- |
+| テクスチャのプリセット | 模様なし      | 標準のライトまたはダークのパターンを選び、好みに合わせて調整します。 |
+| 背景色とアルファ値   | 白、255     | パターンの線の背後にある背景の色と不透明度です。           |
+| 縦線          | 幅 0、本数 1  | 線の色、アルファ値、間隔、グループごとの本数、線幅を調整します。   |
+| 横線          | 高さ 0、本数 1 | 線の色、アルファ値、間隔、グループごとの本数、線幅を調整します。   |
 
-These are the same pattern controls used for a [page background](../../background/#pattern-layers). The Texture tool creates a separate canvas element; [paint](../../paints/) controls strokes and fills on drawing tools.
+[ページの背景](../../background/#pattern-layers)と同じパターン設定を使います。テクスチャツールはキャンバス上に独立した要素を作成します。[ペイント](../../paints/)は描画ツールの線と塗りつぶしを設定します。

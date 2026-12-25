@@ -1,15 +1,15 @@
 ---
-title: "Nástroje a nářadí"
+title: "Nástroje"
 ---
 
-Tools draw, edit, import, or arrange content on the canvas. View tools control how you work with it, while action tools run a command immediately.
+Nástroje slouží ke kreslení, úpravám, importu a uspořádání obsahu na plátně. Nástroje zobrazení určují způsob práce s plátnem, akční nástroje ihned spustí příkaz.
 
-Use the sidebar to learn more about individual tools. For file workflows, see [Importing](../importing/) and [Exporting](../exporting/).
+Více o jednotlivých nástrojích najdete na postranním panelu. Práci se soubory popisují části [Import](../importing/) a [Export](../exporting/).
 
-Add a tool with the plus button. Drag toolbar tools to reorder them, and select one to use it. Select a configurable tool again to open its properties. Action tools run immediately when selected.
+Nástroj přidáte tlačítkem plus. Přetažením změníte pořadí nástrojů na liště, výběrem nástroj použijete. Opětovným výběrem nastavitelného nástroje otevřete jeho vlastnosti. Akční nástroje se spustí hned po výběru.
 
-The name of the tool will be displayed as tooltip on hover on the tool.
+Když najedete na nástroj, zobrazí se v popisku jeho název.
 
-## Temporary tools {#temporary-tools}
+## Dočasné nástroje {#temporary-tools}
 
-There can be only one temporary tool at a time. It appears on the left of the toolbar and will disappear when another tool is selected.
+Vždy může být aktivní jen jeden dočasný nástroj. Zobrazí se vlevo na liště a po výběru jiného nástroje zmizí.

@@ -1,14 +1,14 @@
 ---
-title: Eye dropper tool
+title: Conta-gotas
 ---
 
-:::note[⚡ Action tool]
+:::note[⚡ Ferramenta de ação]
 
-This is a special action tool.
-It can't be selected permanently and will run the action immediately when you click on it.
+Esta ferramenta especial executa uma ação.
+Não é possível selecioná-la permanentemente. A ação é executada assim que clicar nela.
 
 :::
 
-When clicking on this tool you can find the color of the part you clicked on. The color will be copied to the clipboard. You can also choose colors directly with the [color picker](../../colors/).
+Clique com esta ferramenta num ponto para identificar a sua cor. A cor será copiada para a área de transferência. Também pode escolher cores diretamente no [seletor de cores](../../colors/).
 
-If used as a [temporary tool](../#temporary-tools), the color will be applied to the primary selected tool.
+Como [ferramenta temporária](../#temporary-tools), o conta-gotas aplica a cor à ferramenta principal selecionada.

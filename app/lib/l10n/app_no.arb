@@ -8,22 +8,22 @@
     "description": "Reveal a file or folder in the operating system's file explorer"
   },
   "settings": "Innstillinger",
-  "personalization": "Personalisering",
+  "personalization": "Tilpasning",
   "theme": "Tema",
   "darkTheme": "Mørkt tema",
   "lightTheme": "Lyst tema",
   "systemTheme": "Bruk standard systemtema",
-  "view": "Vis",
-  "contentViewport": "Innholdsvisnings port",
+  "view": "Visning",
+  "contentViewport": "Visningsområde for innhold",
   "@contentViewport": {
     "description": "Limit how far the viewport can move beyond the content"
   },
-  "limitViewportToPositiveCoordinates": "Begrens visningsporten til positive koordinater",
+  "limitViewportToPositiveCoordinates": "Begrens visningsområdet til positive koordinater",
   "@limitViewportToPositiveCoordinates": {
     "description": "Prevent the viewport from moving into negative coordinates"
   },
   "off": "Av",
-  "canvas": "Canvas",
+  "canvas": "Lerret",
   "interface": "Grensesnitt",
   "@view": {
     "description": "View mode or menu"
@@ -37,45 +37,45 @@
   "@save": {
     "description": "Save action"
   },
-  "zoom": "Forstørre",
+  "zoom": "Zoom",
   "@zoom": {
     "description": "Zoom action or level"
   },
   "zoomIn": "Zoom inn",
   "zoomOut": "Zoom ut",
-  "resetZoom": "Reset zoom",
+  "resetZoom": "Tilbakestill zoom",
   "calibratedZoom": "Kalibrert zoom",
-  "calibratedZoomDescription": "Bruk visningskalibreringen din slik at 100% zoom matcher dokumentets størrelse som er skrevet ut.",
+  "calibratedZoomDescription": "Bruk skjermkalibreringen slik at 100 % zoom tilsvarer dokumentets størrelse på utskriften.",
   "calibrateDisplay": "Kalibrer skjerm",
   "displayCalibrationDescription": "Mål linjen mellom de to sluttmerkene med en linjal og skriv inn lengden i millimeter for å kalibrere denne visningen. Kalibrer igjen etter at skjermen eller skaleringen er endret.",
   "measuredLength": "Målt lengde",
   "displayCalibrationInvalid": "Skriv inn en positiv lengde innenfor det støttede zoomområdet.",
   "displayCalibrationQuestion": "Hvordan ønsker du å kalibrere skjermen?",
-  "matchKnownLength": "Velg en kjent lengde",
+  "matchKnownLength": "Tilpass til en kjent lengde",
   "measureReference": "Mål linjen",
-  "enterDisplayData": "Angi visnings data",
-  "displayCalibrationAdjustDescription": "Sett en kjent lengde, deretter juster linjen til avstanden mellom sluttmerket samsvarer med linjeobjektet eller referanseobjektet. Bruk en kortere lengde hvis den ikke passer på skjermen.",
+  "enterDisplayData": "Angi skjermdata",
+  "displayCalibrationAdjustDescription": "Angi en kjent lengde og juster linjen til avstanden mellom endemerkene stemmer med linjalen eller referanseobjektet. Bruk en kortere lengde hvis linjen ikke får plass på skjermen.",
   "knownLength": "Kjent lengde",
-  "displayCalibrationDataDescription": "Skriv inn visningens fysiske pikseltetthet. Gjeldende grense for pikselforhold blir oppdaget automatisk.",
+  "displayCalibrationDataDescription": "Angi skjermens fysiske pikseltetthet. Pikselforholdet for gjeldende visning registreres automatisk.",
   "physicalPixelDensity": "Fysisk pikseltetthet",
   "devicePixelRatio": "Pikselforhold for enhet",
-  "displayCalibrationSettingsDescription": "Velg en kjent lengde, mål en referanse eller angi PPI. Lagret for denne visningen og skalering. Rekalibrere etter å ha endret visning.",
-  "strokeWidth": "Bredde på slagbredde",
-  "strokeStyle": "Stil for stripe",
-  "dashLength": "Punkt lengde",
-  "gapLength": "Gap lengde",
-  "includeEraser": "Inkluder eraser?",
-  "thinning": "Tynn",
+  "displayCalibrationSettingsDescription": "Tilpass til en kjent lengde, mål en referanse eller angi PPI. Kalibreringen lagres for denne skjermen og skaleringen. Kalibrer på nytt hvis du bytter skjerm.",
+  "strokeWidth": "Strekbredde",
+  "strokeStyle": "Strekstil",
+  "dashLength": "Strekens lengde",
+  "gapLength": "Lengde på mellomrom",
+  "includeEraser": "Ta med viskelær?",
+  "thinning": "Fortynning",
   "pen": "Penn",
   "@pen": {
     "description": "Pen tool"
   },
-  "invertedPen": "Invertert stilke",
-  "eraser": "Eraser",
+  "invertedPen": "Omvendt digital penn",
+  "eraser": "Viskelær",
   "@eraser": {
     "description": "Eraser tool"
   },
-  "stroke": "Slag",
+  "stroke": "Strek",
   "label": "Etikett",
   "@label": {
     "description": "Label tool"
@@ -107,7 +107,7 @@
   "@size": {
     "description": "Size property"
   },
-  "width": "Width",
+  "width": "Bredde",
   "@width": {
     "description": "Width property"
   },
@@ -125,7 +125,7 @@
   },
   "background": "Bakgrunn",
   "applyBackground": "Bruk bakgrunn",
-  "applyAreas": "Påfør områder",
+  "applyAreas": "Bruk områder",
   "currentPage": "Nåværende side",
   "allPages": "Alle sider",
   "box": "Boks",
@@ -133,10 +133,10 @@
     "description": "Box shape"
   },
   "locale": "Språk",
-  "systemLocale": "System nasjonale innstillinger",
+  "systemLocale": "Systemspråk",
   "information": "Informasjon",
   "license": "Lisens",
-  "imprint": "Avtrykk",
+  "imprint": "Juridisk informasjon",
   "privacypolicy": "Retningslinjer for personvern",
   "sourceCode": "Kildekode",
   "documentation": "Dokumentasjon",
@@ -148,8 +148,8 @@
   "@fill": {
     "description": "Fill property"
   },
-  "defaultPalette": "Standard palett",
-  "highlighter": "Uthever",
+  "defaultPalette": "Standardpalett",
+  "highlighter": "Merkepenn",
   "combinePaths": "Kombiner baner",
   "add": "Legg til",
   "@add": {
@@ -160,7 +160,7 @@
     "description": "Remove action"
   },
   "removeConfirm": "Vil du virkelig fjerne dette?",
-  "resetPalette": "Reset palette",
+  "resetPalette": "Tilbakestill palett",
   "custom": "Egendefinert",
   "@custom": {
     "description": "Custom value"
@@ -174,23 +174,23 @@
   "@style": {
     "description": "Style property"
   },
-  "solid": "Solid",
-  "solidColor": "Enslig farge",
-  "gradient": "Gradert",
-  "gradientType": "Type gradient",
+  "solid": "Ensfarget",
+  "solidColor": "Ensfarget",
+  "gradient": "Fargeovergang",
+  "gradientType": "Type fargeovergang",
   "linear": "Lineær",
   "radial": "Radial",
-  "tint": "Tint",
-  "blur": "Blur",
+  "tint": "Fargetone",
+  "blur": "Uskarphet",
   "double": "Dobbel",
   "dotted": "Prikket",
   "dottedDark": "Prikket mørkt",
   "dashed": "Stiplet",
-  "wavy": "Bølgefull",
-  "fontWeight": "Skriftens vekt",
+  "wavy": "Bølget",
+  "fontWeight": "Skrifttykkelse",
   "normal": "Vanlig",
-  "bold": "Bold",
-  "italic": "Italic",
+  "bold": "Fet",
+  "italic": "Kursiv",
   "clipboard": "Utklippstavle",
   "file": "Fil",
   "@file": {
@@ -205,7 +205,7 @@
     "description": "Share action"
   },
   "spacing": "Avstand",
-  "padding": "Padding",
+  "padding": "Indre marg",
   "@padding": {
     "description": "Padding around an exported image"
   },
@@ -232,10 +232,10 @@
   "@backup": {
     "description": "Backup action"
   },
-  "backupConnection": "Sikkerhetskopier tilkobling",
+  "backupConnection": "Tilkobling for sikkerhetskopiering",
   "automaticBackups": "Automatisk sikkerhetskopiering",
   "automaticBackupsDescription": "Oppretter sikkerhetskopier mens Butterfly kjører.",
-  "backupInterval": "Sikkerhetskopier intervall",
+  "backupInterval": "Intervall for sikkerhetskopiering",
   "backupNow": "Sikkerhetskopier nå",
   "lastBackup": "Siste sikkerhetskopi",
   "backupCreated": "Sikkerhetskopi opprettet",
@@ -259,7 +259,7 @@
     }
   },
   "waypoints": "Veipunkter",
-  "origin": "Opprinnelse",
+  "origin": "Origo",
   "@origin": {
     "description": "Origin point"
   },
@@ -273,19 +273,19 @@
   "shiftKey": "Skift",
   "altKey": "Alt",
   "copyVersion": "Kopier versjon",
-  "input": "Input",
+  "input": "Inndata",
   "@input": {
     "description": "Input settings"
   },
-  "behaviors": "Oppførsler",
-  "dataDirectory": "Datamaskin katalog",
+  "behaviors": "Atferd",
+  "dataDirectory": "Datamappe",
   "dataDirectoryMoveFailed": "Kunne ikke flytte datamappen. Gjeldende sti er uendret.",
   "warning": "Advarsel",
   "platformExperimentalWarning": "Advarsel: Denne innstillingen er eksperimentell og kan ha problemer på denne plattformen.",
   "changeDataDirectoryWarningContent": "Er du sikker på at du vil endre datamappen? Du bør ta en sikkerhetskopi av dataene før du fortsetter.",
-  "defaultPath": "Standard sti",
-  "dateFormat": "Dato format",
-  "updatedAt": "Oppdatert kl: {dateTime}",
+  "defaultPath": "Standardbane",
+  "dateFormat": "Datoformat",
+  "updatedAt": "Oppdatert: {dateTime}",
   "@updatedAt": {
     "placeholders": {
       "dateTime": {
@@ -295,7 +295,7 @@
       }
     }
   },
-  "createdAt": "Opprettet den: {dateTime}",
+  "createdAt": "Opprettet: {dateTime}",
   "@createdAt": {
     "placeholders": {
       "dateTime": {
@@ -305,8 +305,8 @@
       }
     }
   },
-  "rename": "Omdøp",
-  "duplicate": "Duplicate",
+  "rename": "Gi nytt navn",
+  "duplicate": "Dupliser",
   "hand": "Hånd",
   "@hand": {
     "description": "Hand tool"
@@ -320,7 +320,7 @@
     "description": "Move action"
   },
   "copy": "Kopier",
-  "openContextMenu": "Åpne kontekstmeny",
+  "openContextMenu": "Åpne hurtigmenyen",
   "@copy": {
     "description": "Copy action"
   },
@@ -328,17 +328,17 @@
   "@back": {
     "description": "Back action"
   },
-  "forward": "Videresend",
+  "forward": "Frem",
   "@forward": {
     "description": "Forward action"
   },
-  "zoomDependent": "Zoom avhengig",
+  "zoomDependent": "Avhengig av zoomnivå",
   "shapeDetection": "Finn form",
   "delay": "Forsinkelse",
   "@delay": {
     "description": "Delay property"
   },
-  "defaultLayer": "Standard lag",
+  "defaultLayer": "Standardlag",
   "layer": "Lag",
   "@layer": {
     "description": "Layer object"
@@ -351,35 +351,35 @@
   "enterLayer": "Angi navn på lag",
   "eraseShapes": "Slett figurer",
   "eraseShapeModeNone": "Ikke slett figurer",
-  "eraseShapeModeTouchEdges": "Slett når kantene berører",
-  "eraseShapeModeTouchAnywhere": "Slett under berøring hvor som helst",
-  "selectElementModeTouchEdges": "Velg når kanter berører",
+  "eraseShapeModeTouchEdges": "Slett ved berøring av kanter",
+  "eraseShapeModeTouchAnywhere": "Slett ved berøring hvor som helst",
+  "selectElementModeTouchEdges": "Velg ved berøring av kanter",
   "selectElementModeTouchAnywhere": "Velg ved berøring hvor som helst",
   "selectElements": "Velg elementer",
   "deleteElements": "Slett elementer",
   "eraseAllElements": "Slett alle elementer",
   "deleteElementsConfirm": "Vil du virkelig slette de valgte elementene?",
   "selectCustomCollection": "Velg en egendefinert samling",
-  "svg": "Svg",
+  "svg": "SVG",
   "@svg": {
     "description": "SVG format"
   },
   "sensitivity": "Sensitivitet",
-  "selectionTolerance": "Utvelgelsestoleranse",
-  "selectionToleranceDescription": "Hvordan lukke en peker må være til et element eller område for å velge det. Høyere verdier gjør det enklere.",
-  "selectionHandleSensitivity": "Velg håndtak treffområde",
-  "selectionHandleSensitivityDescription": "Størrelse på treffområdet rundt utvelgelsen og områdehåndtaket for alle peketyper.",
-  "panGestureSensitivity": "Følsomhet i fan",
-  "panGestureSensitivityDescription": "Canvas bevegelse fra berøring eller trackpad bevegelser. Høyere verdier flytter lerretet lengre.",
-  "zoomGestureSensitivity": "Kontinuerlig zoom-følsomhet",
-  "zoomGestureSensitivityDescription": "Zoom fra å knip ut, trackpaddebevegelser og Ctrl+scroll. Høyere verdier zoom langt.",
-  "rotationGestureSensitivity": "Rotasjonsbevegelser følsomhet",
-  "rotationGestureSensitivityDescription": "Lerret rotasjon fra gestere. Høyere verdier roterer videre.",
-  "touchRotationDeadzone": "Berøring rotasjon låses",
-  "touchRotationDeadzoneDescription": "Hvor langt fingrene dine vris i grader, før lerretet begynner å rotere. Sett til 0 for umiddelbar rotasjon.",
-  "appFont": "App font",
-  "scrollPanSensitivity": "Rull pan følsomhet",
-  "scrollPanSensitivityDescription": "Canvas bevegelse fra musehjul og trackpad scrolling. Høyere verdier panorerer lenger",
+  "selectionTolerance": "Toleranse ved valg",
+  "selectionToleranceDescription": "Hvor nær et element eller område pekeren må være for å velge det. Høyere verdier gjør det enklere å velge.",
+  "selectionHandleSensitivity": "Treffområde for utvalgshåndtak",
+  "selectionHandleSensitivityDescription": "Størrelsen på treffområdet rundt håndtak for utvalg og områder. Gjelder alle pekertyper.",
+  "panGestureSensitivity": "Følsomhet for panorering",
+  "panGestureSensitivityDescription": "Hvor langt lerretet flyttes med bevegelser på berøringsskjerm eller styreflate. Høyere verdier flytter lerretet lenger.",
+  "zoomGestureSensitivity": "Følsomhet for kontinuerlig zoom",
+  "zoomGestureSensitivityDescription": "Zoom med knipebevegelser, bevegelser på styreflaten og Ctrl+rulling. Høyere verdier gir større zoomendring.",
+  "rotationGestureSensitivity": "Følsomhet for rotasjon",
+  "rotationGestureSensitivityDescription": "Hvor mye lerretet roteres med bevegelser. Høyere verdier gir større rotasjon.",
+  "touchRotationDeadzone": "Dødsone for rotasjon med fingrene",
+  "touchRotationDeadzoneDescription": "Hvor mange grader du må vri fingrene før lerretet begynner å rotere. Sett verdien til 0 for umiddelbar rotasjon.",
+  "appFont": "Skrifttype i appen",
+  "scrollPanSensitivity": "Følsomhet for panorering ved rulling",
+  "scrollPanSensitivityDescription": "Hvor langt lerretet flyttes når du ruller med musehjulet eller styreflaten. Høyere verdier flytter lerretet lenger.",
   "horizontal": "Horisontal",
   "vertical": "Vertikal",
   "plain": "Enkel",
@@ -391,28 +391,28 @@
   "@ruled": {
     "description": "Background pattern"
   },
-  "quad": "Avrunding",
+  "quad": "Rutet",
   "@quad": {
     "description": "Background pattern"
   },
-  "music": "Musikk",
+  "music": "Notelinjer",
   "@music": {
     "description": "Background pattern"
   },
   "dark": "Mørk",
-  "plainDark": "Enkel mørk",
-  "ruledDark": "Rulert mørk",
-  "quadDark": "Quad dark",
-  "musicDark": "Musikk mørkt",
+  "plainDark": "Enkel, mørk",
+  "ruledDark": "Linjert, mørk",
+  "quadDark": "Rutet, mørk",
+  "musicDark": "Notelinjer, mørk",
   "templates": "Maler",
   "untitled": "Navnløs",
   "createTemplate": "Opprett mal",
   "createTemplateContent": "Vil du virkelig opprette en mal fra dette dokumentet? Det opprinnelige dokumentet vil bli slettet.",
-  "fileName": "Fil navn",
+  "fileName": "Filnavn",
   "noteTitle": "Tittel på notat",
   "fileNameHint": "Tegn som ikke kan brukes i filnavn erstattes med understrekingstegn.",
   "defaultFileName": "Standard filnavn",
-  "templateFileNameDescription": "Dokumenter åpnet fra malvelgeren lagres automatisk med dette navnet. Maler uten navn kan benyttes som standard konfigurert i datainnstillinger. Kombiner din egen tekst med {dateExample} og {timeExample}. Tegn som ikke er tillatt i filnavn vil bli avvist.",
+  "templateFileNameDescription": "Dokumenter som åpnes fra malvelgeren, lagres automatisk med dette navnet. Maler uten navn bruker standardverdien i datainnstillingene. Kombiner egen tekst med {dateExample} og {timeExample}. Tegn som ikke er tillatt i filnavn, avvises.",
   "@templateFileNameDescription": {
     "placeholders": {
       "dateExample": {
@@ -431,21 +431,21 @@
     "description": "Replace action"
   },
   "reallyReplace": "Er du sikker på at du vil erstatte malen? Den kan ikke bli reversert!",
-  "defaultTemplate": "Standard mal",
-  "insert": "Insert",
+  "defaultTemplate": "Standardmal",
+  "insert": "Sett inn",
   "@insert": {
     "description": "Insert action"
   },
   "document": "Dokument",
-  "documentStates": "Dokument statuser",
+  "documentStates": "Dokumenttilstander",
   "camera": "Kamera",
   "@camera": {
     "description": "Camera tool"
   },
   "printout": "Utskrift",
   "selectCamera": "Velg et kamera",
-  "changeDocumentPath": "Endre sti for dokument",
-  "deleteWholeStroke": "Slett hele slag",
+  "changeDocumentPath": "Endre dokumentbane",
+  "deleteWholeStroke": "Slett hele streken",
   "alpha": "Alfa",
   "@alpha": {
     "description": "Alpha channel"
@@ -455,11 +455,11 @@
     "description": "Area object"
   },
   "selectArea": "Velg et område",
-  "aspectRatio": "Høyde- og breddeforhold",
+  "aspectRatio": "Størrelsesforhold",
   "presets": "Forhåndsinnstillinger",
-  "pagePortrait": "Side portrett",
-  "pageLandscape": "Side landskap",
-  "square": "Firkant",
+  "pagePortrait": "Stående side",
+  "pageLandscape": "Liggende side",
+  "square": "Kvadrat",
   "@square": {
     "description": "Square shape"
   },
@@ -467,8 +467,8 @@
   "@areas": {
     "description": "Areas list"
   },
-  "enterArea": "Angi området",
-  "exitArea": "Avslutt området",
+  "enterArea": "Gå inn i området",
+  "exitArea": "Gå ut av området",
   "currentArea": "Gjeldende område",
   "design": "Utforming",
   "@design": {
@@ -478,7 +478,7 @@
   "@text": {
     "description": "Text tool"
   },
-  "welcome": "Hei, dette er Linwood Butterfly {codeName}",
+  "welcome": "Velkommen til Linwood Butterfly {codeName}!",
   "@welcome": {
     "placeholders": {
       "codeName": {
@@ -487,7 +487,7 @@
       }
     }
   },
-  "welcomeContent": "En gratis og åpen kildekode tegning plass!",
+  "welcomeContent": "Et gratis tegneområde med åpen kildekode!",
   "updated": "App oppdatert til versjon {version}",
   "@updated": {
     "placeholders": {
@@ -498,8 +498,8 @@
     },
     "description": "This message is shown when the app is updated"
   },
-  "releaseNotes": "Slipp notater",
-  "constraints": "Betingelser",
+  "releaseNotes": "Versjonsmerknader",
+  "constraints": "Begrensninger",
   "scaled": "Skalert",
   "fixed": "Fast",
   "dynamicContent": "Dynamisk",
@@ -534,18 +534,18 @@
   "@justify": {
     "description": "Alignment"
   },
-  "constraint": "Begrunnelse",
+  "constraint": "Begrensning",
   "length": "Lengde",
   "@length": {
     "description": "Length property"
   },
   "exportSvg": "Eksporter SVG",
-  "pdf": "Pdf",
+  "pdf": "PDF",
   "@pdf": {
     "description": "PDF format"
   },
   "importPdf": "Importer PDF",
-  "pdfImportSelectionCount": "{total, plural, =1{{selected} of 1 page selected} other{{selected} of {total} pages selected}}",
+  "pdfImportSelectionCount": "{total, plural, =1{{selected} av 1 side valgt} other{{selected} av {total} sider valgt}}",
   "@pdfImportSelectionCount": {
     "description": "Number of selected pages out of the total in the PDF import dialog",
     "placeholders": {
@@ -591,10 +591,19 @@
   "invertSelection": "Inverter merking",
   "errorWhileImporting": "Feil ved import",
   "errorWhileImportingContent": "En feil oppstod under import av filen",
+  "noteNotFound": "Fant ikke notatet «{path}».",
+  "@noteNotFound": {
+    "placeholders": {
+      "path": {
+        "type": "String",
+        "example": "Notes/Meeting.bfly"
+      }
+    }
+  },
   "showDetails": "Vis detaljer",
   "hideDetails": "Skjul detaljer",
   "error": "Feil",
-  "stackTrace": "Stabel spor",
+  "stackTrace": "Stakksporing",
   "laser": "Laser",
   "@laser": {
     "description": "Laser tool"
@@ -606,7 +615,7 @@
   "@local": {
     "description": "Local storage"
   },
-  "addConnection": "Legg til forbindelse",
+  "addConnection": "Legg til tilkobling",
   "connections": "Tilkoblinger",
   "noConnections": "Ingen tilkoblinger",
   "url": "Nettadresse",
@@ -615,10 +624,10 @@
   },
   "webDavUrlDescription": "Kopier hele WebDAV-adressen fra din lagringsleverandør. For Nextcloud, åpne filinnstillinger og kopier WebDAV-URLen.\n\nEksempel: https://cloud.example.com/remote.php/dav/filer/USERNAME/",
   "connectionUsernameDescription": "Skriv inn påloggingsnavnet for din WebDAV-konto. For en Nextcloud URL som slutter i /filer/USERNAME/, bruk verdien som vises i stedet for USERNAME.",
-  "connectionPasswordDescription": "Bruk WebDAV passordet eller et apppassord fra leverandøren din. For Nextcloud, åpne personlige innstillinger → Sikkerheter, opprett et apppassord som heter Butterfly, og lim den inn her.",
+  "connectionPasswordDescription": "Bruk WebDAV-passordet eller et app-passord fra leverandøren. I Nextcloud åpner du Personlige innstillinger → Sikkerhet, oppretter et app-passord med navnet Butterfly og limer det inn her.",
   "connectionSyncRootDescription": "Behold hele dokumentmappen tilgjengelig uten internett, inkludert undermapper. For eksempel, aktiver dette for å få tilgang til alle notatene uten en internettforbindelse.",
-  "deleteConnection": "Slett forbindelse",
-  "deleteConnectionDescription": "Fjern tilkoblingen\"{name}\" fra Butterfly? Filer lagret i denne forbindelsen blir ikke slettet.",
+  "deleteConnection": "Slett tilkobling",
+  "deleteConnectionDescription": "Vil du fjerne tilkoblingen «{name}» fra Butterfly? Filene som er lagret der, beholdes.",
   "@deleteConnectionDescription": {
     "placeholders": {
       "name": {
@@ -626,32 +635,35 @@
       }
     }
   },
-  "connect": "Nettverk",
+  "connect": "Koble til",
   "username": "Brukernavn",
+  "encryptedArchive": "Kryptert ZIP-arkiv",
+  "incorrectPassword": "Feil passord. Prøv på nytt.",
+  "incorrectArchivePassword": "Feil passord for ZIP-arkivet. Prøv på nytt.",
   "password": "Passord",
-  "authenticationPassword": "Godkjenning passord",
+  "authenticationPassword": "Passord for autentisering",
   "documentEncryptionPassword": "Krypteringspassord for dokument",
-  "documentEncryptionPasswordDescription": "Velg et separat passord for å kryptere dokumenter opprettet i denne tilkoblingen. Bruk samme passord på dine andre enheter for å åpne dem. La være tom for å beholde nye dokumenter ukryptert.\n\nEksempel: bruk passordfrase du kan beholde i passordbehandleren din.",
+  "documentEncryptionPasswordDescription": "Velg et eget passord for å kryptere dokumenter som opprettes via denne tilkoblingen. Bruk samme passord på andre enheter for å åpne dem. La feltet stå tomt hvis nye dokumenter skal være ukrypterte.\n\nEksempel: Bruk en passordfrase du kan lagre i passordbehandleren.",
   "documentEncryptionEnabled": "Dokumentkryptering aktivert",
-  "reauthenticate": "Reauthenticate",
+  "reauthenticate": "Logg på igjen",
   "addDocumentEncryptionPassword": "Legg til passord for kryptering av dokument",
   "changeDocumentEncryptionPassword": "Endre passord for kryptering av dokument",
-  "webNotSupported": "Web støttes ikke",
+  "webNotSupported": "Støttes ikke i nettversjonen",
   "advanced": "Avansert",
   "symmetric": "Symmetrisk",
   "perSide": "Pr. side",
   "directory": "Katalog",
-  "connectionNameDescription": "Velg et navn for å gjenkjenne denne tilkoblingen i Smutt. Den endrer ikke mappene på enheten eller serveren din.\n\nEksempel: Nextcloud.",
-  "connectionDirectoryDescription": "Velg en basismappe i WebDAV-lageret, for eksempel Butterfly. Notater lagres i sin dokuments undermappe som standard. Endre undermappenavn under Avansert.",
-  "localConnectionDirectoryDescription": "Velg en basismappe på denne enheten med mappe-knappen, eller skriv inn hele mappens bane, for eksempel /path/to/folder eller C:\\path\\to\\mappe. Notater lagres i sin dokuments undermappe som standard. Endre undermappenavn under Avansert.",
-  "connectionPathDescription": "Velg hvor du vil lagre denne type innhold. For eksempel Dokumenter bruker en undermappe i originalmappen, . bruker selve basismappen og en tom verdi deaktiverer denne typen. Du kan også skrive inn en full bane. For en lokal tilkobling uten en basismappe, trenger hver aktiverte type en full bane.",
-  "connectionPathRequired": "Velg en absolutt basismappe, eller bruk absolutte stier for de aktiverte mappetypene",
-  "connectionAlreadyExists": "En forbindelse med dette navnet eksisterer allerede. Velg et annet navn",
-  "documentsDirectory": "Dokumenter katalog",
+  "connectionNameDescription": "Velg et navn du kjenner igjen i Butterfly. Dette endrer ikke mappenavnene på enheten eller serveren.\n\nEksempel: Nextcloud.",
+  "connectionDirectoryDescription": "Velg en basismappe i WebDAV-lageret, for eksempel Butterfly. Notater lagres som standard i undermappen Documents. Endre navnene på undermappene under Avansert.",
+  "localConnectionDirectoryDescription": "Velg en basismappe på enheten med mappeknappen, eller skriv inn hele banen, for eksempel /path/to/folder eller C:\\path\\to\\folder. Notater lagres som standard i undermappen Documents. Endre navnene på undermappene under Avansert.",
+  "connectionPathDescription": "Velg hvor denne typen innhold skal lagres. For eksempel bruker Documents en undermappe i basismappen, . bruker selve basismappen, og en tom verdi deaktiverer typen. Du kan også angi en fullstendig bane. For en lokal tilkobling uten basismappe trenger hver aktiverte type en fullstendig bane.",
+  "connectionPathRequired": "Angi en absolutt bane til basismappen eller bruk absolutte baner for alle aktiverte mappetyper",
+  "connectionAlreadyExists": "Det finnes allerede en tilkobling med dette navnet. Velg et annet navn",
+  "documentsDirectory": "Dokumentmappe",
   "templatesDirectory": "Mappe for maler",
   "errorWhileCreatingConnection": "Feil under oppretting av tilkobling",
   "cannotConnect": "Kan ikke koble til",
-  "urlNotValid": "URL ikke gyldig",
+  "urlNotValid": "Ugyldig URL",
   "icon": "Ikon",
   "@icon": {
     "description": "Icon property"
@@ -668,12 +680,12 @@
   "@stable": {
     "description": "Release channel"
   },
-  "nightly": "Nattlig",
+  "nightly": "Nattlig versjon",
   "@nightly": {
     "description": "Release channel"
   },
   "checkForUpdates": "Se etter oppdateringer",
-  "checkForUpdatesWarning": "Utføre en sjekk for oppdateringer vil koble til nettstedet Butterfly for å få informasjonen.",
+  "checkForUpdatesWarning": "Når du ser etter oppdateringer, kobler appen til nettstedet til Butterfly for å hente informasjon.",
   "usingLatestStable": "Du bruker den nyeste stabile versjonen",
   "usingLatestNightly": "Du bruker den siste nattlige versjonen",
   "copySystemInfo": "Kopier systemopplysninger",
@@ -695,20 +707,20 @@
   "columns": "Kolonner",
   "row": "Rad",
   "column": "Kolonne",
-  "insertRowBefore": "Sette inn rad før",
+  "insertRowBefore": "Sett inn rad før",
   "insertRowAfter": "Sett inn rad etter",
-  "insertColumnBefore": "Sette inn kolonne før",
-  "insertColumnAfter": "Sette inn kolonne etter",
+  "insertColumnBefore": "Sett inn kolonne før",
+  "insertColumnAfter": "Sett inn kolonne etter",
   "deleteRow": "Slett rad",
   "deleteColumn": "Slett kolonne",
   "cellColor": "Cellefarge",
-  "cellBorders": "Celle borders",
+  "cellBorders": "Kantlinjer for celle",
   "cellBorder": "Kantlinje for celle",
-  "horizontalBorder": "Horisontal kant",
-  "verticalBorder": "Vertikal kant",
-  "rowHeight": "Rad høyde",
-  "columnWidth": "Kolonne bredde",
-  "border": "Border",
+  "horizontalBorder": "Vannrett kantlinje",
+  "verticalBorder": "Loddrett kantlinje",
+  "rowHeight": "Radhøyde",
+  "columnWidth": "Kolonnebredde",
+  "border": "Kant",
   "circle": "Sirkel",
   "@circle": {
     "description": "Shape type"
@@ -725,7 +737,7 @@
   "@line": {
     "description": "Shape type"
   },
-  "cornerRadius": "Corner radius",
+  "cornerRadius": "Hjørneradius",
   "topLeft": "Øverst til venstre",
   "topRight": "Øverst til høyre",
   "bottomLeft": "Nederst til venstre",
@@ -734,14 +746,14 @@
   "@zoomPosition": {
     "description": "Choose where the zoom controls appear"
   },
-  "caches": "Cacher",
+  "caches": "Mellomlagre",
   "manage": "Administrer",
   "@manage": {
     "description": "Manage action"
   },
-  "clearCaches": "Tøm hurtiglager",
-  "createCache": "Opprett cache",
-  "thirdPartyLicenses": "Tredjeparts lisenser",
+  "clearCaches": "Tøm mellomlagre",
+  "createCache": "Opprett mellomlager",
+  "thirdPartyLicenses": "Tredjepartslisenser",
   "syncing": "Synkroniserer...",
   "synced": "Synkronisert",
   "notSynced": "Ikke synkronisert",
@@ -770,47 +782,47 @@
   "@offline": {
     "description": "Offline status"
   },
-  "localLatest": "Lokal siste",
-  "connectionLatest": "Tilkobling nyeste",
-  "path": "Sti",
+  "localLatest": "Nyeste lokale versjon",
+  "connectionLatest": "Nyeste versjon på tilkoblingen",
+  "path": "Bane",
   "@path": {
     "description": "Path property"
   },
   "folderSynced": "Mappe synkronisert",
   "syncRootDirectory": "Synkroniser rotkatalogen",
-  "stylus": "Stylus",
-  "penOnlyInput": "Stylus only input",
+  "stylus": "Digital penn",
+  "penOnlyInput": "Bare penn",
   "@penOnlyInput": {
     "description": "Setting to enable stylus only input mode"
   },
-  "penOnlyInputAutoDescription": "Aktiverer stilen automatisk bare når en penn oppdages. Denne innstillingen varer bare for gjeldende økt.",
-  "penOnlyInputOnDescription": "Alltid avvis berøring og museinngang, bare godta penneinndata.",
-  "penOnlyInputOffDescription": "Godta alle inndatatyper, inkludert berøring, mus og stil.",
+  "penOnlyInputAutoDescription": "Slår automatisk på «Bare penn» når en digital penn registreres. Innstillingen gjelder bare for denne økten.",
+  "penOnlyInputOnDescription": "Godta bare inndata fra digital penn og avvis alltid berøring og mus.",
+  "penOnlyInputOffDescription": "Godta alle typer inndata, inkludert berøring, mus og digital penn.",
   "automatic": "Automatisk",
   "alwaysOn": "Alltid på",
   "alwaysOff": "Alltid av",
-  "showPenOnlyToggle": "Vis kun pennen veksling",
+  "showPenOnlyToggle": "Vis bryteren for «Bare penn»",
   "@showPenOnlyToggle": {
     "description": "Setting to show stylus only toggle button when stylus is detected"
   },
-  "inputGestures": "Input gestures",
+  "inputGestures": "Bevegelser",
   "inputGesturesDescription": "Lar deg flytte og zoome lerretet med berøringsbevegelser, selv mens et tegningsverktøy er valgt.",
-  "nativeTitleBar": "Native tittellinjen",
-  "mode": "Mode",
-  "syncMode": "Synk modus",
+  "nativeTitleBar": "Systemets tittellinje",
+  "mode": "Modus",
+  "syncMode": "Synkroniseringsmodus",
   "connection": "Tilkobling",
   "always": "Alltid",
   "@always": {
     "description": "Frequency"
   },
-  "noMobile": "Ingen mobil",
+  "noMobile": "Unntatt på mobilenheter",
   "syncModeAlwaysDescription": "Synkroniserer eksterne filer automatisk når de endres.",
-  "syncModeNoMobileDescription": "Synkroniserer automatisk unntatt på mobile enheter, som kan redusere bruk av mobildata.",
+  "syncModeNoMobileDescription": "Synkroniserer automatisk unntatt på mobilenheter. Dette kan redusere bruken av mobildata.",
   "manual": "Manuell",
   "@manual": {
     "description": "Manual mode"
   },
-  "syncModeManualDescription": "Bare synkroniserer når du starter det selv.",
+  "syncModeManualDescription": "Synkroniserer bare når du starter det selv.",
   "search": "Søk",
   "searchDocument": "Søk i dette dokumentet",
   "searchDocumentHelp": "Finn sider, tekst, områder, veipunkter og verktøy.",
@@ -829,7 +841,7 @@
   "@pin": {
     "description": "Pin action"
   },
-  "unpin": "Unpin",
+  "unpin": "Løsne",
   "@unpin": {
     "description": "Pin action"
   },
@@ -837,7 +849,7 @@
   "@element": {
     "description": "Element object"
   },
-  "painter": "Kunstner",
+  "painter": "Tegneverktøy",
   "@painter": {
     "description": "Painter object"
   },
@@ -873,8 +885,8 @@
       }
     }
   },
-  "startInFullScreen": "Start på fullskjerm",
-  "inputs": "Inputs",
+  "startInFullScreen": "Start i fullskjermmodus",
+  "inputs": "Inndataenheter",
   "@inputs": {
     "description": "Input settings"
   },
@@ -882,17 +894,17 @@
   "@mouse": {
     "description": "Input device"
   },
-  "touch": "Berør",
+  "touch": "Berøring",
   "@touch": {
     "description": "Input device"
   },
-  "keyboard": "Keyboard",
+  "keyboard": "Tastatur",
   "@keyboard": {
     "description": "Input device"
   },
   "shortcuts": "Snarveier",
-  "repeatedTapShortcuts": "Dobbelt- og trippelklikk",
-  "repeatedTapShortcutsDescription": "Tilordne en snarvei i denne seksjonen kan forsinke normale trykk og start på tegningen for samsvarende input mens Butterfly sjekker for flere trykk. Flytter langt nok kommer tilbake til normalt innhold uten å vente på tidsavbrudd. Angi begge dobbelt- og triple-trykk snarveier for det inntastet til Ingen for å fjerne denne forsinkelsen.",
+  "repeatedTapShortcuts": "Dobbelttrykk og trippeltrykk",
+  "repeatedTapShortcutsDescription": "Hvis du tilordner en snarvei her, venter Butterfly på flere trykk. Det kan forsinke enkelttrykk og starten på en strek for den aktuelle inndatametoden. Ventetiden avsluttes når du beveger pekeren langt nok. Slå av snarveiene for både dobbelttrykk og trippeltrykk for å fjerne forsinkelsen.",
   "middle": "Midten",
   "@middle": {
     "description": "Mouse button"
@@ -901,17 +913,17 @@
   "@first": {
     "description": "Mouse button"
   },
-  "second": "Sekund",
+  "second": "Andre",
   "@second": {
     "description": "Mouse button"
   },
-  "activeTool": "Aktive verktøy",
+  "activeTool": "Aktivt verktøy",
   "activeToolDescription": "Bruk det valgte verktøyet på verktøylinjen",
   "handTool": "Håndverktøy",
   "handToolDescription": "Dra for å flytte rundt lerretet",
-  "toolOnToolbar": "Spesifikke verktøy på verktøylinjen",
+  "toolOnToolbar": "Bestemt verktøy på verktøylinjen",
   "toolOnToolbarDescription": "Bruk verktøyet ved den angitte posisjonen på verktøylinjen, fra venstre side",
-  "toolOnToolbarShort": "Verktøylinjens posisjon: {display_position}",
+  "toolOnToolbarShort": "Posisjon på verktøylinjen: {display_position}",
   "@toolOnToolbarShort": {
     "placeholders": {
       "display_position": {
@@ -962,7 +974,7 @@
   },
   "author": "Forfatter",
   "addAsset": "Legg til ressurs",
-  "editAsset": "Rediger eiendel",
+  "editAsset": "Rediger ressurs",
   "scope": "Omfang",
   "@scope": {
     "description": "Scope property"
@@ -971,9 +983,9 @@
   "components": "Komponenter",
   "waypoint": "Veipunkt",
   "actions": "Handlinger",
-  "painters": "Malere",
-  "breakingChangesTitle": "Endringer brytes",
-  "breakingChangesMessage": "Det er brytende endringer i denne versjonen. Vennligst les endringsloggen før du oppdaterer. Gjeldende filversjon er {version}, den nye versjonen er {newVersion}.",
+  "painters": "Tegneverktøy",
+  "breakingChangesTitle": "Endringer som bryter kompatibiliteten",
+  "breakingChangesMessage": "Denne versjonen inneholder endringer som bryter kompatibiliteten. Les endringsloggen før du oppdaterer. Gjeldende filversjon er {version}, og den nye versjonen er {newVersion}.",
   "@breakingChangesMessage": {
     "placeholders": {
       "version": {
@@ -986,23 +998,23 @@
       }
     }
   },
-  "styles": "Styles",
+  "styles": "Stiler",
   "@styles": {
     "description": "Styles list"
   },
   "paragraph": "Avsnitt",
-  "fontFamily": "Skrift familie",
+  "fontFamily": "Skriftfamilie",
   "smoothing": "Utjevning",
-  "streamline": "Streamline",
+  "streamline": "Strekstabilisering",
   "presentation": "Presentasjon",
   "simple": "Enkel",
-  "createPresentation": "Create presentation",
-  "addSlide": "Legg til ny lysbilde",
+  "createPresentation": "Opprett presentasjon",
+  "addSlide": "Legg til lysbilde",
   "updateSlide": "Oppdater lysbilde",
   "deleteSlide": "Slett lysbildet",
-  "transitionDuration": "Overgang varighet",
-  "transitionDurationDescription": "Hvor lenge kameraet tar å gå på neste lysbilde. På siste side brukes den når du legger til en ny.",
-  "transitionDurationValue": "{seconds}s overgang",
+  "transitionDuration": "Overgangsvarighet",
+  "transitionDurationDescription": "Tiden kameraet bruker på å gå til neste lysbilde. På det siste lysbildet brukes dette når du legger til et nytt.",
+  "transitionDurationValue": "Overgang på {seconds} s",
   "@transitionDurationValue": {
     "placeholders": {
       "seconds": {
@@ -1010,13 +1022,13 @@
       }
     }
   },
-  "configureKeyframe": "Configure keyframe",
+  "configureKeyframe": "Konfigurer nøkkelbilde",
   "addKeyframe": "Legg til nøkkelbilde her",
   "updateKeyframe": "Oppdater fra gjeldende kamera",
   "deleteKeyframe": "Slett nøkkelbilde",
   "markAsSlide": "Marker som lysbilde",
   "removeSlideMarker": "Fjern lysbildemarkør",
-  "frameValue": "Frame {frame}",
+  "frameValue": "Bilde {frame}",
   "@frameValue": {
     "placeholders": {
       "frame": {
@@ -1024,7 +1036,7 @@
       }
     }
   },
-  "keyframeAtFrame": "Keyframe · Frame {frame}",
+  "keyframeAtFrame": "Nøkkelbilde · Bilde {frame}",
   "@keyframeAtFrame": {
     "placeholders": {
       "frame": {
@@ -1032,7 +1044,7 @@
       }
     }
   },
-  "slideAtFrame": "Slide {slide} · Ramme {frame}",
+  "slideAtFrame": "Lysbilde {slide} · Bilde {frame}",
   "@slideAtFrame": {
     "placeholders": {
       "slide": {
@@ -1043,7 +1055,7 @@
       }
     }
   },
-  "slideOf": "Slide {current} of {total}",
+  "slideOf": "Lysbilde {current} av {total}",
   "@slideOf": {
     "placeholders": {
       "current": {
@@ -1058,11 +1070,11 @@
   "clearStyle": "Fjern stil",
   "unknownImportType": "Ukjent importtype",
   "sureImportTemplate": "Er du sikker på at du vil importere malen?",
-  "frame": "Frame",
+  "frame": "Bilde",
   "@frame": {
     "description": "Frame object"
   },
-  "play": "Spill",
+  "play": "Spill av",
   "@play": {
     "description": "Play action"
   },
@@ -1070,24 +1082,24 @@
   "@video": {
     "description": "Video object"
   },
-  "fps": "BPS",
+  "fps": "FPS",
   "@fps": {
     "description": "Frames per second"
   },
-  "breakpoint": "Brytningspunkt",
-  "presentationControls": "Slike presentasjonskontroller",
-  "nextSlide": "Neste side",
-  "nextSlideDescription": "Sveip til høyre eller trykk på høyre piltast for å gå til neste side",
-  "previousSlide": "Forrige side",
-  "previousSlideDescription": "Sveip til venstre eller trykk på venstre piltasten for å gå til forrige lysbilde",
+  "breakpoint": "Stoppunkt",
+  "presentationControls": "Presentasjonskontroller",
+  "nextSlide": "Neste lysbilde",
+  "nextSlideDescription": "Sveip mot høyre eller trykk på høyre piltast for å gå til neste lysbilde",
+  "previousSlide": "Forrige lysbilde",
+  "previousSlideDescription": "Sveip mot venstre eller trykk på venstre piltast for å gå til forrige lysbilde",
   "exitPresentation": "Avslutt presentasjon",
-  "exitPresentationDescription": "Trykk på rømningstasten eller dra ned for å avslutte presentasjonen",
-  "pausePresentation": "Pause presentasjonen",
-  "pausePresentationDescription": "Trykk på skjermen eller trykk på mellomromstangen for å stanse eller gjenoppta presentasjonen",
-  "keyframe": "Keyframe",
+  "exitPresentationDescription": "Trykk på Esc eller sveip ned for å avslutte presentasjonen",
+  "pausePresentation": "Sett presentasjonen på pause",
+  "pausePresentationDescription": "Trykk på skjermen eller mellomromstasten for å sette presentasjonen på pause eller fortsette",
+  "keyframe": "Nøkkelbilde",
   "endOfPresentation": "Du har nådd slutten av presentasjonen",
   "startOfPresentation": "Du har nådd starten av presentasjonen",
-  "palettes": "Palettes",
+  "palettes": "Paletter",
   "headline": "Overskrift {index}",
   "@headline": {
     "placeholders": {
@@ -1111,9 +1123,9 @@
   },
   "checkbox": "Avmerkingsboks",
   "deleted": "Slettet",
-  "emphasis": "Emphasis",
-  "listBullet": "Liste punkt",
-  "strong": "Sterk",
+  "emphasis": "Utheving",
+  "listBullet": "Listepunkt",
+  "strong": "Sterk utheving",
   "@strong": {
     "description": "Strong emphasis"
   },
@@ -1127,10 +1139,11 @@
     "description": "Files list"
   },
   "sortBy": "Sorter etter",
-  "location": "Sted",
+  "sortByName": "Sorter etter navn",
+  "location": "Plassering",
   "whatsNew": "Hva er nytt?",
-  "unstar": "Stjerne",
-  "star": "Stjerne",
+  "unstar": "Fjern fra favoritter",
+  "star": "Legg til i favoritter",
   "goUp": "Gå opp",
   "created": "Opprettet",
   "@created": {
@@ -1142,22 +1155,22 @@
   },
   "quickstart": "Hurtigstart",
   "noTemplates": "Det er ingen maler tilgjengelig",
-  "importCorePack": "Importer kjerne pakke",
-  "importCorePackDescription": "Importer kjerne pakken som inneholder alle grunnleggende ressurser for å komme i gang. Dette vil overstyre den gjeldende kjernepakken.",
+  "importCorePack": "Importer grunnpakke",
+  "importCorePackDescription": "Importer grunnpakken med alle ressursene du trenger for å komme i gang. Dette erstatter gjeldende grunnpakke.",
   "never": "Aldri",
   "@never": {
     "description": "Frequency"
   },
-  "onlyOnUpdates": "Bare når det gjelder oppdateringer",
+  "onlyOnUpdates": "Bare ved oppdateringer",
   "visibility": "Synlighet",
-  "captureThumbnail": "Ta opp miniatyrbilde",
+  "captureThumbnail": "Ta miniatyrbilde",
   "autoThumbnail": "Oppdater miniatyrbilde ved lukking",
-  "autoThumbnailDescription": "Ta opp den siste aktive siden når du lukker dette dokumentet. Manuelt henter du et miniatyrbilde ned dette.",
-  "automaticThumbnailFraming": "Automatisk miniatyrbilde bilde bilde",
+  "autoThumbnailDescription": "Ta et bilde av den sist aktive siden når du lukker dokumentet. Tar du et miniatyrbilde manuelt, slås dette av.",
+  "automaticThumbnailFraming": "Automatisk utsnitt for miniatyrbilder",
   "wholePageContent": "Hele sideinnholdet",
-  "lastViewport": "Siste visningsport",
-  "capturedThumbnail": "Miniatyrbildet ble tatt opp",
-  "chooseLabelMode": "Velg etikett-modus",
+  "lastViewport": "Siste visningsområde",
+  "capturedThumbnail": "Miniatyrbildet er tatt",
+  "chooseLabelMode": "Velg etikettmodus",
   "foreground": "Forgrunn",
   "version": "Versjon",
   "@version": {
@@ -1168,19 +1181,19 @@
   "@pages": {
     "description": "Pages list"
   },
-  "navigator": "Navigator",
+  "navigator": "Navigasjonspanel",
   "arrange": "Ordne",
   "@arrange": {
     "description": "Arrange menu"
   },
   "bringToFront": "Plasser lengst frem",
-  "sendToBack": "Send til tilbake",
-  "bringForward": "Send fremover",
-  "sendBackward": "Send bakover",
+  "sendToBack": "Plasser bakerst",
+  "bringForward": "Flytt fremover",
+  "sendBackward": "Flytt bakover",
   "rotation": "Rotasjon",
-  "rotationStep": "Rotasjon trinn",
-  "zoomStep": "Zoom trinn",
-  "zoomStepDescription": "Mengde som brukes av zoom inn og zoome ut tastatursnarveier. Kontinuerlige zoom-bevegelser bruker sine egne sensitivitetsinnstillinger.",
+  "rotationStep": "Rotasjonstrinn",
+  "zoomStep": "Zoomtrinn",
+  "zoomStepDescription": "Hvor mye hurtigtastene for å zoome inn og ut endrer zoomnivået. Kontinuerlige zoombevegelser har en egen innstilling for følsomhet.",
   "direction": "Retning",
   "onlyAvailableLargerScreen": "Bare tilgjengelig på større skjermer",
   "toolbarPosition": "Plassering av verktøylinje",
@@ -1197,7 +1210,7 @@
   "@spacer": {
     "description": "Spacer element"
   },
-  "navigationRail": "Navigasjon bane",
+  "navigationRail": "Navigasjonsfelt",
   "@navigationRail": {
     "description": "Show a navigation rail on wider screens"
   },
@@ -1205,20 +1218,20 @@
   "@cut": {
     "description": "Clipboard action"
   },
-  "insertBefore": "Innsett før",
-  "insertAfter": "Innsett etter",
+  "insertBefore": "Sett inn før",
+  "insertAfter": "Sett inn etter",
   "insertFirst": "Sett inn først",
-  "insertLast": "Insert last",
-  "paste": "Lim",
+  "insertLast": "Sett inn sist",
+  "paste": "Lim inn",
   "@paste": {
     "description": "Clipboard action"
   },
   "ascending": "Stigende",
   "descending": "Synkende",
-  "imageScale": "Bilde skalering",
-  "pdfScale": "PDF skalering",
-  "svgScale": "SVG skala",
-  "noImageSelected": "Ingen bilde valgt",
+  "imageScale": "Bildeskala",
+  "pdfScale": "PDF-skala",
+  "svgScale": "SVG-skala",
+  "noImageSelected": "Intet bilde er valgt",
   "noSvgSelected": "Ingen SVG valgt",
   "select": "Velg",
   "@select": {
@@ -1258,7 +1271,7 @@
   "@page": {
     "description": "Page object"
   },
-  "iceServers": "ICE servere",
+  "iceServers": "ICE-servere",
   "collaboration": "Samarbeid",
   "@collaboration": {
     "description": "Allow multiple people to edit the same note together"
@@ -1268,27 +1281,27 @@
   "saveForCurrentSession": "Lagre for denne sesjonen",
   "saveAsDefault": "Lagre som standard",
   "syncToolbar": "Synkroniser verktøylinje",
-  "syncToolbarDescription": "Hold verktøylinjen i synkronisering med andre samarbeidspartnere.",
+  "syncToolbarDescription": "Synkroniser verktøylinjen med de andre deltakerne.",
   "syncCurrentPage": "Synkroniser gjeldende side",
   "syncCurrentPageDescription": "Bytt sider sammen slik at alle forblir på samme side.",
   "syncCurrentArea": "Synkroniser gjeldende område",
   "syncCurrentAreaDescription": "Bytt områder sammen slik at alle forblir i samme område. Krever synkronisering av gjeldende side.",
-  "showCursor": "Vis samarbeidskurver",
-  "showCursorDescription": "Se om andre samarbeidspartnere peker på lerretet.",
-  "showTemporary": "Vis live forhåndsvisninger",
-  "showTemporaryDescription": "Se andre samarbeidspartnere har slag og endringer når de virker, før de blir ferdige. Kan påvirke ytelsen på langsommere enheter eller tilkoblinger.",
-  "webRtc": "Web RTC",
-  "webSocket": "Web Socket",
-  "iceServer": "ICE server",
+  "showCursor": "Vis andres markører",
+  "showCursorDescription": "Se hvor de andre peker på lerretet.",
+  "showTemporary": "Vis forhåndsvisninger i sanntid",
+  "showTemporaryDescription": "Se andres streker og endringer underveis. Dette kan påvirke ytelsen på tregere enheter eller forbindelser.",
+  "webRtc": "WebRTC",
+  "webSocket": "WebSocket",
+  "iceServer": "ICE-server",
   "port": "Port",
   "@port": {
     "description": "Port number"
   },
-  "type": "Type:",
+  "type": "Type",
   "@type": {
     "description": "Type property"
   },
-  "side": "Farge",
+  "side": "Side",
   "@side": {
     "description": "Side property"
   },
@@ -1296,7 +1309,7 @@
   "@client": {
     "description": "Role"
   },
-  "server": "Tjener",
+  "server": "Server",
   "@server": {
     "description": "Role"
   },
@@ -1324,8 +1337,8 @@
     "description": "Lock action"
   },
   "addElement": "Legg til element",
-  "notDefaultConnection": "Ikke standard tilkobling",
-  "defaultConnection": "Standard tilkobling",
+  "notDefaultConnection": "Ikke standardtilkobling",
+  "defaultConnection": "Standardtilkobling",
   "hide": "Skjul",
   "@hide": {
     "description": "Visibility action"
@@ -1334,7 +1347,7 @@
   "@show": {
     "description": "Visibility action"
   },
-  "pause": "pause",
+  "pause": "Pause",
   "@pause": {
     "description": "Media action"
   },
@@ -1354,22 +1367,22 @@
   "@dav": {
     "description": "WebDAV"
   },
-  "eyeDropper": "Øyedråper",
+  "eyeDropper": "Fargepipette",
   "users": "Brukere",
   "@users": {
     "description": "Users list"
   },
   "experiments": "Eksperimenter",
-  "experimentsWarning": "Disse funksjonene er eksperimentelle og kan endre, bryte eller forsvinne når som helst. Aktivering av dem kan føre til ustabilitet eller tap av data. Fortsett med forsiktighet. Vennligst rapporter eventuelle feil.",
+  "experimentsWarning": "Disse funksjonene er eksperimentelle og kan når som helst endres, slutte å virke eller forsvinne. Hvis du slår dem på, kan appen bli ustabil eller data gå tapt. Vær forsiktig og meld fra om eventuelle feil.",
   "address": "Adresse",
   "@address": {
     "description": "Address property"
   },
   "spreadToPages": "Spre til sider",
-  "rootDirectorySpecifiedDescription": "Rotmappen er angitt. Alle avanserte katalogbaner vil være relative til denne mappen. Behold den tom for å deaktivere denne mappen.",
-  "rootDirectoryNotSpecifiedDescription": "Rotmappen er ikke angitt. Et navn kreves. Alle avanserte katalogbaner er absolutt. Behold den tom for å deaktivere denne mappetypen.",
+  "rootDirectorySpecifiedDescription": "Rotmappen er angitt. Alle avanserte mappebaner er relative til denne mappen. La feltet stå tomt for å deaktivere denne mappetypen.",
+  "rootDirectoryNotSpecifiedDescription": "Ingen rotmappe er angitt. Du må oppgi et navn. Alle avanserte mappebaner må være absolutte. La feltet stå tomt for å deaktivere denne mappetypen.",
   "unsecureConnectionTitle": "Usikker tilkobling",
-  "unsecureConnectionMessage": "Tilkoblingen er ikke sikker. Dette kan være en sikkerhetsrisiko. Bare fortsett hvis du stoler på tilkoblingen. Da er sha1 fingeravtrykk er {fingerprint}.",
+  "unsecureConnectionMessage": "Tilkoblingen er ikke sikker. Dette kan utgjøre en sikkerhetsrisiko. Fortsett bare hvis du stoler på tilkoblingen. SHA-1-fingeravtrykket er {fingerprint}.",
   "@unsecureConnectionMessage": {
     "placeholders": {
       "fingerprint": {
@@ -1379,34 +1392,34 @@
     }
   },
   "continueAnyway": "Fortsett likevel",
-  "zoomControl": "Kamera kontroll",
+  "zoomControl": "Kamerakontroller",
   "@zoomControl": {
     "description": "Show zoom controls in the canvas view"
   },
-  "showThumbnails": "Show thumbnails",
+  "showThumbnails": "Vis miniatyrbilder",
   "@showThumbnails": {
     "description": "Show thumbnails for notes in the file list"
   },
-  "showNavigatorPreviews": "Vis navigeringsoversikt",
+  "showNavigatorPreviews": "Vis forhåndsvisninger i navigasjonspanelet",
   "@showNavigatorPreviews": {
     "description": "Show cached preview thumbnails in the areas and pages navigators"
   },
-  "showNavigatorPreviewsDescription": "Vis bufrede forhåndsvisningsbilder i områder og sider navigatorer",
+  "showNavigatorPreviewsDescription": "Vis mellomlagrede miniatyrbilder i navigasjonspanelene for områder og sider",
   "highContrast": "Høy kontrast",
   "@highContrast": {
     "description": "Use stronger contrast in the app theme"
   },
   "shouldANumber": "Denne verdien må være et gyldig tall",
   "createAreas": "Opprett områder",
-  "autosave": "Autosave",
+  "autosave": "Automatisk lagring",
   "@autosave": {
     "description": "Choose how changes are saved"
   },
-  "invert": "Invert",
+  "invert": "Inverter",
   "@invert": {
     "description": "Invert action"
   },
-  "operations": "Aktiviteter",
+  "operations": "Operasjoner",
   "medium": "Middels",
   "@medium": {
     "description": "Size value"
@@ -1425,7 +1438,7 @@
   "@smoothNavigation": {
     "description": "Reduce the amount of rendering work while navigating"
   },
-  "edgePanAreaSwitching": "Pan område område av kant",
+  "edgePanAreaSwitching": "Bytt område ved panorering langs kanten",
   "@edgePanAreaSwitching": {
     "description": "Switch areas when you pan near the edge of the canvas"
   },
@@ -1438,11 +1451,11 @@
   "@inline": {
     "description": "Inline position"
   },
-  "toolbarRows": "Linjer på verktøylinje",
+  "toolbarRows": "Rader på verktøylinjen",
   "@toolbarRows": {
     "description": "Set how many rows the toolbar can use"
   },
-  "pointerTest": "Pekers test",
+  "pointerTest": "Pekertest",
   "pressure": "Trykk",
   "small": "Liten",
   "@small": {
@@ -1468,7 +1481,7 @@
   "collections": "Samlinger",
   "fullSelection": "Fullt valg",
   "collection": "Samling",
-  "defaultCollection": "Standard samling",
+  "defaultCollection": "Standardsamling",
   "scroll": "Rull",
   "@scroll": {
     "description": "Scroll action"
@@ -1477,7 +1490,7 @@
   "@onStartup": {
     "description": "Choose what opens when the app starts"
   },
-  "homeScreen": "Hjem-skjerm",
+  "homeScreen": "Startskjerm",
   "lastNote": "Siste notat",
   "newNote": "Nytt notat",
   "moveToLayer": "Flytt til lag",
@@ -1507,20 +1520,20 @@
       }
     }
   },
-  "colorToolbar": "Farge Verktøylinje",
+  "colorToolbar": "Fargeverktøylinje",
   "yesButShowButtons": "Ja, men vis knapper",
-  "optionsPanelPosition": "Options panel plassering",
+  "optionsPanelPosition": "Plassering av alternativpanelet",
   "hideDuration": "Skjul varighet",
   "animation": "Animasjon",
   "performance": "Ytelse",
-  "performanceDescription": "Optimalisert for hastighet og minnebruk. Bare synlig del av notatet blir bakt i bildet.",
-  "normalDescription": "Balanser kvalitet og ytelse. Baker et bilde over 1,5 ganger synlig område, gir jevnere overgang når man scroller.",
+  "performanceDescription": "Optimalisert for hastighet og minnebruk. Bare den synlige delen av notatet gjengis i bildet.",
+  "normalDescription": "Balanserer kvalitet og ytelse. Gjengir et bilde som dekker 1,5 ganger det synlige området, slik at rullingen blir jevnere.",
   "high": "Høy",
-  "highDescription": "Maksimerer kvaliteten på ytelsen. Baker et bilde som dekker to ganger det synlige området, og sørger for sømløs gjengivelse selv under rask rulling eller zooming.",
+  "highDescription": "Gir høyest kvalitet på bekostning av ytelsen. Gjengir et bilde som dekker dobbelt så mye som det synlige området, slik at visningen forblir jevn selv ved rask rulling eller zooming.",
   "extendedSliderRange": "Utvidet område",
-  "imageCacheSize": "Størrelse på mellomlager for bilde",
-  "imageCacheSizeDescription": "Grenser minnet som brukes til å mellomlagre bilder per dokument. En større cache kan gjøre rullende røyk. Automatisk bruk enhetens RAM for å velge en grense.",
-  "renderResolution": "Gjengi oppløsning",
+  "imageCacheSize": "Størrelse på bildebuffer",
+  "imageCacheSizeDescription": "Begrenser minnet som brukes til å mellomlagre bilder per dokument. En større buffer kan gi jevnere rulling. Automatisk velger en grense ut fra enhetens RAM.",
+  "renderResolution": "Gjengivelsesoppløsning",
   "translate": "Oversett",
   "@translate": {
     "description": "Translate action"
@@ -1529,17 +1542,17 @@
   "encrypted": "Kryptert",
   "encryptDocumentMessage": "Klikk for å kryptere dokumentet",
   "unencryptDocumentMessage": "Klikk for å fjerne kryptering av dokumentet",
-  "unencrypt": "Ukryptert",
+  "unencrypt": "Fjern kryptering",
   "encrypt": "Krypter",
-  "encryptWarning": "Vil kryptere dokumentet. Du må huske passordet for å dekryptere dokumentet.",
-  "unencryptWarning": "Dette vil ukryptere dokumentet. Passordet vil bli fjernet, og alle med tilgang vil kunne åpne det.",
+  "encryptWarning": "Dokumentet krypteres. Du må huske passordet for å dekryptere det.",
+  "unencryptWarning": "Krypteringen fjernes fra dokumentet. Passordet fjernes, og alle som har tilgang, kan åpne dokumentet.",
   "confirmPassword": "Bekreft passord",
   "passwordMismatch": "Passordene samsvarer ikke",
   "action": "Handling",
   "@action": {
     "description": "Action property"
   },
-  "svgText": "SVG tekst",
+  "svgText": "SVG-tekst",
   "offset": "Forskyvning",
   "@offset": {
     "description": "Offset property"
@@ -1547,28 +1560,28 @@
   "end": "Slutt",
   "radius": "Radius",
   "focalPoint": "Fokuspunkt",
-  "useOffCenterStartPoint": "Bruke et startpunkt i midten",
-  "focal": "Focal",
-  "focalRadius": "Focal radius",
-  "colorStops": "Farge stopper",
+  "useOffCenterStartPoint": "Bruk et startpunkt utenfor sentrum",
+  "focal": "Brennpunkt",
+  "focalRadius": "Brennpunktsradius",
+  "colorStops": "Fargestopp",
   "addStop": "Legg til stopp",
-  "positionDependent": "Posisjon avhengig",
+  "positionDependent": "Avhengig av posisjon",
   "flipHorizontal": "Vend horisontalt",
   "flipVertical": "Vend vertikalt",
-  "grayscale": "Grayscale",
-  "moveOnGesture": "Flytt på bevegelse",
+  "grayscale": "Gråtoner",
+  "moveOnGesture": "Flytt med bevegelser",
   "exportAllFiles": "Eksporter alle filer",
   "restoreSettingsFromFile": "Gjenopprett innstillinger fra fil",
   "resetAllSettings": "Tilbakestill alle innstillinger",
   "exportSettingsToFile": "Eksporter innstillinger til fil",
-  "barcode": "Barcode",
+  "barcode": "Strekkode",
   "@barcode": {
     "description": "Barcode object"
   },
-  "barcodeType": "Strekkode type",
-  "qrCode": "QR Code",
-  "dataMatrix": "Data matrise",
-  "code128": "Kode 128",
+  "barcodeType": "Strekkodetype",
+  "qrCode": "QR-kode",
+  "dataMatrix": "Data Matrix",
+  "code128": "Code 128",
   "defaultUserName": "Bruker {index}",
   "@defaultUserName": {
     "placeholders": {
@@ -1586,24 +1599,24 @@
     "description": "Component object"
   },
   "selectComponent": "Velg komponent",
-  "bundlePackInDocument": "Pakke i dokument",
-  "bundledPacksDescription": "Inkluderte pakker er inkludert i dokumentet og brukes bare til å dele med dokumentet. Eiendeler kan bare brukes i dokumentet hvis pakken er installert. Pakker kan installeres ved å klikke på dem.",
-  "fillAlpha": "Fyll alfa",
+  "bundlePackInDocument": "Inkluder pakken i dokumentet",
+  "bundledPacksDescription": "Vedlagte pakker følger med dokumentet når det deles. Du kan bare bruke ressursene i dokumentet hvis pakken er installert. Klikk på en pakke for å installere den.",
+  "fillAlpha": "Fyllets ugjennomsiktighet",
   "packagedFile": "Pakket fil",
-  "rawFile": "Rå fil",
-  "webSocketDescription": "Dine enheter støtter serveren, så samarbeidspartnere kan bare bli med på det samme nettverket eller fra hvor som helst hvis du videresender porten på din router.",
-  "swampDescription": "Meldingene dine er rutet gjennom en sikker relee-server med ende-til-ende kryptering. En swamp server adresse er nødvendig for å lage en økt.",
-  "swampAccessToken": "Swamp tilgang token",
-  "swampTokenRequired": "Swamp tilgangstoken kreves",
+  "rawFile": "Tekstfil",
+  "webSocketDescription": "Enheten din kjører serveren. Andre kan koble til fra samme nettverk eller hvor som helst hvis du videresender porten i ruteren.",
+  "swampDescription": "Meldingene sendes via en sikker mellomtjener med ende-til-ende-kryptering. Du må angi adressen til en Swamp-server for å opprette en økt.",
+  "swampAccessToken": "Tilgangstoken for Swamp",
+  "swampTokenRequired": "Tilgangstoken for Swamp kreves",
   "swampRememberToken": "Husk token for denne serveren",
-  "swampTokenStorageFailed": "Kunne ikke oppdatere den lagrede Swamp tilgangstoken.",
-  "createRawNote": "Opprett rå notat",
+  "swampTokenStorageFailed": "Kunne ikke oppdatere det lagrede tilgangstokenet for Swamp.",
+  "createRawNote": "Opprett rått notat",
   "polygon": "Polygon",
   "@polygon": {
     "description": "Polygon shape"
   },
-  "finishShape": "Fullfør figur",
-  "submit": "Send",
+  "finishShape": "Lukk figuren",
+  "submit": "Bekreft uten å lukke",
   "@submit": {
     "description": "Submit action"
   },
@@ -1615,15 +1628,15 @@
   "@ignorePressure": {
     "description": "Choose how stylus pressure is handled"
   },
-  "ignoreFirstPressureDescription": "Ignorerer den første trykkavlesningen, som kan være unøyaktig på noen stiler.",
-  "ignorePressureNeverDescription": "Bruker alle trykkavlesninger fra stilen.",
-  "ignorePressureAlwaysDescription": "Ignorerer trykket og behandler pennen som fullt ut.",
+  "ignoreFirstPressureDescription": "Ignorerer den første trykkmålingen, som kan være unøyaktig på enkelte digitale penner.",
+  "ignorePressureNeverDescription": "Bruker alle trykkmålinger fra den digitale pennen.",
+  "ignorePressureAlwaysDescription": "Ignorerer trykket og behandler den digitale pennen som om den trykkes helt ned.",
   "temporary": "Midlertidig",
-  "simpleToolbarVisibility": "Enkel verktøylinjens synlighet",
+  "simpleToolbarVisibility": "Synlighet for forenklet verktøylinje",
   "@simpleToolbarVisibility": {
     "description": "Choose when the simplified toolbar is shown"
   },
-  "autosaveDelay": "Autolagring forsinkelse",
+  "autosaveDelay": "Forsinkelse for automatisk lagring",
   "@autosaveDelay": {
     "description": "Wait time before delayed autosave runs"
   },
@@ -1636,28 +1649,28 @@
     "description": "Save status"
   },
   "readOnly": "Kun lesetilgang",
-  "saveDelayed": "Lagre forsinket",
+  "saveDelayed": "Lagre med forsinkelse",
   "unsaved": "Ulagret",
   "@unsaved": {
     "description": "Save status"
   },
   "pdfEmptyDescription": "Det er for tiden ingen områder å eksportere. Velg minst ett område med pluss-knappen oppe i høyre hjørne eller legg til alle områder fra gjeldende side eller fra hele dokumentet nedenfor.",
-  "densityMaximize": "Maximize",
+  "densityMaximize": "Maksimer",
   "@densityMaximize": {
     "description": "Density value"
   },
   "customizeShortcuts": "Tilpass snarveier",
   "clickToSave": "Klikk for å lagre",
-  "toolbars": "Verktøyfelt",
+  "toolbars": "Verktøylinjer",
   "logs": "Logger",
-  "ruledSimple": "Linjert enkel",
-  "ruledSimpleDark": "Regnet enkelt, mørkt",
-  "quadSimple": "Rull enkelt",
-  "quadSimpleDark": "Quad simple dark",
-  "redLinedRuled": "Rød påslått",
-  "redLinedRuledDark": "Rødt avrundet mørkt",
-  "redLinedQuad": "Rød tauset avslutning",
-  "redLinedQuadDark": "Rødfarget murt mørkt",
+  "ruledSimple": "Enkelt linjert",
+  "ruledSimpleDark": "Enkelt linjert, mørk",
+  "quadSimple": "Enkelt rutenett",
+  "quadSimpleDark": "Enkelt rutenett, mørkt",
+  "redLinedRuled": "Linjert med rød marg",
+  "redLinedRuledDark": "Linjert med rød marg, mørk",
+  "redLinedQuad": "Rutet med rød marg",
+  "redLinedQuadDark": "Rutet med rød marg, mørk",
   "noItemSelected": "Ingen elementer er valgt",
   "areaAsInitial": "Åpne område som første visning",
   "swap": "Bytte",
@@ -1665,7 +1678,7 @@
     "description": "Two elements swap their positions"
   },
   "hideFileExtension": "Skjul filtypen",
-  "aspectRatioHint": "eg. 16:9 or 1.5",
+  "aspectRatioHint": "F.eks. 16:9 eller 1,5",
   "@aspectRatioHint": {
     "description": "Hint text for aspect ratio input"
   },
@@ -1676,10 +1689,10 @@
   "exportAsSvgShortcut": "Eksporter som SVG",
   "changePathShortcut": "Endre bane",
   "fullScreenShortcut": "Full skjerm",
-  "doublePressAction": "Dobbelttrykk handling",
-  "triplePressAction": "Trippel trykk handling",
-  "twoFingerTap": "To-finger trykk",
-  "threeFingerTap": "Trefinger trykk",
+  "doublePressAction": "Handling ved dobbelttrykk",
+  "triplePressAction": "Handling ved trippeltrykk",
+  "twoFingerTap": "Trykk med to fingre",
+  "threeFingerTap": "Trykk med tre fingre",
   "longPress": "Langt trykk",
   "toolNumber": "Verktøy {number}",
   "@toolNumber": {
@@ -1689,26 +1702,26 @@
       }
     }
   },
-  "holdShortcuts": "Hold snarveier",
-  "holdShortcutsDescription": "Hold en nøkkel for å midlertidig bytte til et annet verktøy. Løs inn tasten skifter tilbake til det forrige verktøyet.",
-  "key": "Nøkkel",
-  "bringMovedElementsToFront": "Plasser flyttede elementer forsiden",
+  "holdShortcuts": "Hold inne",
+  "holdShortcutsDescription": "Hold inne en tast for å bytte midlertidig til et annet verktøy. Når du slipper tasten, går du tilbake til det forrige verktøyet.",
+  "key": "Tast",
+  "bringMovedElementsToFront": "Flytt flyttede elementer fremst",
   "addTool": "Legg til verktøy",
   "nextPage": "Neste side",
   "previousPage": "Forrige side",
   "persistenceDocumentStates": "Vedvarende dokumenttilstander",
   "persistentStatesEnabled": "Aktiver vedvarende dokumenttilstander",
   "persistentStateCurrentPage": "Nåværende side",
-  "persistentStateViewport": "Visnings portposisjon og zoom",
+  "persistentStateViewport": "Visningsområdets posisjon og zoomnivå",
   "persistentStateSelectedTool": "Valgt verktøy",
   "persistentStateMaxRecords": "Maksimalt antall lagrede poster",
-  "persistentStateDeleteOlderThanDays": "Slett poster som er eldre enn dager",
-  "persistentStateCleanup": "Opprydding i lagrede stater",
+  "persistentStateDeleteOlderThanDays": "Slett oppføringer eldre enn dette antallet dager",
+  "persistentStateCleanup": "Rydd opp i lagrede tilstander",
   "persistentStateCleanupDescription": "Slett oppføringer eldre enn grensene over",
   "persistentStateCleanupInProgress": "Rydder opp...",
-  "persistentStateDefaultLocks": "Standard låser",
+  "persistentStateDefaultLocks": "Standardlåser",
   "persistentStateDefaultLocksDescription": "Bruk disse låsene når et dokument ikke har lagret status",
-  "persistentStateCleanupFeedback": "{locations, plural, =1{Rens opp 1 lagringsplassering} other{Fjernet opp {locations} Lagringsplasseringene}}! ! {records, plural, =1{fjernet 1 rekord} other{fjernet {records} poster}}",
+  "persistentStateCleanupFeedback": "{locations, plural, =1{Ryddet opp på 1 lagringssted} other{Ryddet opp på {locations} lagringssteder}}. {records, plural, =1{Fjernet 1 oppføring} other{Fjernet {records} oppføringer}}.",
   "@persistentStateCleanupFeedback": {
     "placeholders": {
       "locations": {
@@ -1719,40 +1732,41 @@
       }
     }
   },
-  "autosaveEnabledDescription": "Lagrer endringer automatisk som du arbeider.",
+  "webManualSaveDescription": "Lagre lokale notater manuelt i nettappen. Automatisk lagring er slått av fordi lagring kan avbryte redigeringen et kort øyeblikk.",
+  "autosaveEnabledDescription": "Lagrer endringer automatisk mens du arbeider.",
   "autosaveDelayedDescription": "Lagrer endringer automatisk etter den valgte forsinkelsen.",
   "autosaveShowButtonDescription": "Lagrer automatisk og holder også lagreknappen synlig.",
-  "autosaveDisabledDescription": "Bare lagrer når du bruker lagringskommando.",
-  "hideCursorWhileDrawingDescription": "Skjuler musepekeren mens du trekker, slik at den ikke dekker slaget ditt.",
-  "onStartupHomeScreenDescription": "Åpner hjemmeskjermen når Sommerfugl starter.",
-  "onStartupLastNoteDescription": "Vil du gjenåpne det sist brukte notatet når Sommerfugl starter.",
-  "onStartupNewNoteDescription": "Lager et nytt notat når utterfly starter.",
-  "floatingEditor": "Flytende redaktør",
-  "floatingEditorDescription": "Flyter redaktørkontrollene over lerretet på brede skjermer.",
-  "smoothNavigationDescription": "Gjør at du panorerer og zoomer røyke ved å forenkle lerretet mens det beveger seg.",
+  "autosaveDisabledDescription": "Lagrer bare når du bruker lagringskommandoen.",
+  "hideCursorWhileDrawingDescription": "Skjuler musepekeren mens du tegner, slik at den ikke dekker streken.",
+  "onStartupHomeScreenDescription": "Viser startskjermen når Butterfly starter.",
+  "onStartupLastNoteDescription": "Åpner det sist brukte notatet når Butterfly starter.",
+  "onStartupNewNoteDescription": "Oppretter et nytt notat når Butterfly starter.",
+  "floatingEditor": "Flytende redigeringsverktøy",
+  "floatingEditorDescription": "Viser redigeringskontrollene flytende over lerretet på brede skjermer.",
+  "smoothNavigationDescription": "Gir jevnere panorering og zooming ved å forenkle visningen av lerretet mens det beveger seg.",
   "edgePanAreaSwitchingDescription": "Bytter til et naboområde når du panorerer nær kanten av lerretet.",
   "collaborationDescription": "Lar flere personer redigere det samme notatet sammen i sanntid.",
-  "verbose": "Verbose",
+  "verbose": "Detaljert",
   "showVerboseLogsDescription": "Inneholder detaljerte diagnose-meldinger i loggvisningen og konsollen. Disse meldingene kan hjelpe når du feilsøker et problem.",
   "bringMovedElementsToFrontDescription": "Plasserer et element over overlappende elementer etter at du har flyttet det.",
-  "persistenceDocumentStatesDescription": "Kontrollerer hvilke deler av arbeidsområdet som husker det for hvert notat, for eksempel gjeldende side, zoom og valgt verktøy.",
-  "persistentStatesEnabledDescription": "Lagre dokumentstatus informasjon mellom appsesjoner",
+  "persistenceDocumentStatesDescription": "Velg hva Butterfly skal huske for hvert notat, som gjeldende side, zoomnivå og valgt verktøy.",
+  "persistentStatesEnabledDescription": "Lagre dokumenttilstander mellom økter",
   "persistentStateCurrentPageDescription": "Husk gjeldende side ved gjenåpning av en fil",
   "persistentStateViewportDescription": "Husk visningsposisjonen, zoom og rotasjon for hver side",
   "persistentStateSelectedToolDescription": "Husk det valgte verktøyet ved gjenåpning av en fil",
   "persistentStateLocksDescription": "Husk låsinnstillinger når du gjenåpner en fil",
   "persistentStateNavigatorDescription": "Husk navigatortilstanden når du gjenåpner en fil",
-  "persistentStateLayersDescription": "Husk lag-panelet når en fil åpnes på nytt",
-  "persistentStateAreasDescription": "Husk områdepanel når du gjenåpner en fil",
+  "persistentStateLayersDescription": "Husk lagpanelet når en fil åpnes på nytt",
+  "persistentStateAreasDescription": "Husk områdepanelet når en fil åpnes på nytt",
   "persistentStateAutoThumbnail": "Automatiske miniatyrbilder",
-  "persistentStateAutoThumbnailDescription": "Vis bryteren for per-dokument og tillat miniatyrbilder å oppdatere når dokumenter lukkes",
-  "persistentStateMaxRecordsDescription": "Ha stort sett så mange lagrede stater per fil",
-  "persistentStateDeleteOlderThanDaysDescription": "Slett lagrede stater eldre enn dette mange dager",
-  "contentViewportDescription": "Begrenser hvor langt du kan låne bort fra innholdet på ditt notat.",
+  "persistentStateAutoThumbnailDescription": "Vis bryteren for hvert dokument og tillat oppdatering av miniatyrbilder når dokumenter lukkes",
+  "persistentStateMaxRecordsDescription": "Behold høyst så mange lagrede tilstander per fil",
+  "persistentStateDeleteOlderThanDaysDescription": "Slett tilstander som har vært lagret lenger enn det angitte antallet dager",
+  "contentViewportDescription": "Begrenser hvor langt du kan panorere bort fra innholdet i notatet.",
   "limitViewportPositiveDescription": "Holder lerretet innenfor området til høyre og under sitt utgangspunkt.",
-  "startInFullScreenDescription": "Åpner sommerfugl i fullskjermsmodus når den støttes.",
+  "startInFullScreenDescription": "Åpner Butterfly i fullskjerm hvis enheten støtter det.",
   "designDescription": "Endrer den generelle visuelle stilen på Butterfly uten å endre om appen bruker lys eller mørke farger.",
-  "platformThemeDescription": "Lar deg bruke skrivebord eller mobiloppsett i stedet for layouten sommerfugen velger normalt for enheten.",
+  "platformThemeDescription": "Velg skrivebords- eller mobiloppsett i stedet for oppsettet Butterfly velger automatisk for enheten.",
   "densityDescription": "Endrer avstand og størrelse på grensesnittelementer. Det endrer ikke størrelsen på notatinnholdet.",
   "highContrastDescription": "Bruker sterkere fargeforskjeller for å gjøre kontroller og tekst enklere å skille mellom farger.",
   "nativeTitleBarDescription": "Bruker ditt operativsystem sin standard vindutittelfelt i stedet for Butterflys egendefinerte tittellinje.",
@@ -1760,34 +1774,34 @@
   "navigationRailDescription": "Viser en permanent navigasjonslinje på brede skjermer for raskere tilgang til app-deler.",
   "optionsPanelPositionDescription": "Velger om verktøyalternativene vises over eller under lerretet.",
   "simpleToolbarVisibilityDescription": "Kontrollerer når den mindre, forenklede verktøylinjen vises mens du redigerer en merknad.",
-  "penOnlyInputDescription": "Hindrer utilsiktede merker fra hånd eller mus ved å velge når bare tips kan hente.",
-  "showPenOnlyToggleDescription": "Viser en rask stil-bytter bare i editoren etter Butterfly oppdager en stil.",
-  "ignorePressureDescription": "Kontrollerer om pennen endrer slaget, og fungerer rundt unøyaktige trykkavlesninger fra noen stilarter.",
-  "moveOnGestureDescription": "Lar multi-touch bevegelser flytte lerretet i stedet for å samhandle med notatinnhold.",
-  "spreadPagesDescription": "Deler av flerside import på tvers av forskjellige notatsider i stedet for å plassere alt på en side.",
-  "shear": "Klipp",
+  "penOnlyInputDescription": "Unngå utilsiktede merker fra hånden eller musen ved å velge når bare den digitale pennen kan tegne.",
+  "showPenOnlyToggleDescription": "Viser en hurtigbryter for «Bare penn» i redigeringsverktøyet når Butterfly registrerer en digital penn.",
+  "ignorePressureDescription": "Styrer om pennetrykket påvirker streken, og kompenserer for unøyaktige trykkmålinger fra enkelte penner.",
+  "moveOnGestureDescription": "Lar deg flytte lerretet med flere fingre uten å påvirke innholdet i notatet.",
+  "spreadPagesDescription": "Fordel importert innhold med flere sider på separate notatsider i stedet for å plassere alt på én side.",
+  "shear": "Skråstilling",
   "resetRotation": "Nullstill rotasjon",
-  "temporaryOnMobile": "Midlertidig på mobilen",
-  "cameraControlsVisibilityDescription": "Vis brytere for zoom og rotasjon midlertidig på mobil, skjul dem, vis dem midlertidig på alle enheter, eller alltid vis dem. Midlertidige kontroller forsvinner ut etter 5 sekunder uten å zoome inn, rotere eller samhandle med kontrollene.",
+  "temporaryOnMobile": "Midlertidig på mobil",
+  "cameraControlsVisibilityDescription": "Vis zoom- og rotasjonskontrollene midlertidig på mobil, skjul dem, vis dem midlertidig på alle enheter eller vis dem alltid. Midlertidige kontroller tones ut etter 5 sekunder uten zooming, rotasjon eller bruk av kontrollene.",
   "zoomPanelControls": "Oppsett av kamerabetjening",
-  "zoomPanelControlsDescription": "Vis glidere, tekstfelt og knapper uavhengig for zoom og rotasjon. Velg bort alle alternativene for å bare tilbakestille knappene.",
+  "zoomPanelControlsDescription": "Vis glidebrytere, tekstfelt og knapper separat for zoom og rotasjon. Fjern alle avmerkinger for å beholde bare tilbakestillingsknappene.",
   "zoomPanelFull": "Full (glider, tekstfelt og knapper)",
   "zoomPanelSliderInput": "Glidebryter og tekstfelt",
   "zoomPanelSlider": "Glidebryter",
   "zoomPanelInputButtons": "Tekstfelt og knapper",
-  "zoomPanelInput": "Tekst felt",
+  "zoomPanelInput": "Tekstfelt",
   "zoomPanelButtons": "Knapper",
   "zoomPanelResetOnly": "Kun tilbakestilling",
-  "rotationDisplay": "Rotasjon skjerm",
+  "rotationDisplay": "Rotasjonsvisning",
   "rotationDisplayDescription": "Velg når rotasjonsraden vises over zoom. Dette endrer ikke rotasjonsbevegelser eller snarveier.",
   "whenRotated": "Når rotert",
-  "hidden": "Hidden",
+  "hidden": "Skjult",
   "rotateCanvasByDragging": "Roter lerret ved å dra",
-  "proportionalResizing": "Proporsjonal endring",
+  "proportionalResizing": "Proporsjonal skalering",
   "keepAspectRatio": "Behold sideforhold",
-  "scaleStrokeWidths": "Skaler slagbredder",
+  "scaleStrokeWidths": "Skaler strekbredder",
   "currentView": "Gjeldende visning",
-  "images": "Images",
+  "images": "Bilder",
   "exportAs": "Eksporter som",
   "moreOptions": "Flere alternativer",
   "saveExportSelection": "Lagre gjeldende utvalg…",
@@ -1796,24 +1810,24 @@
   "noExportItems": "Legg til sider eller områder for eksport.",
   "collapsePreview": "Minimer forhåndsvisning",
   "expandPreview": "Utvid forhåndsvisning",
-  "exportRegion": "Fylke",
-  "exportItems": "Eksporter produkter",
+  "exportRegion": "Område",
+  "exportItems": "Elementer som skal eksporteres",
   "vectorAndPdf": "Vektor & PDF",
   "otherImages": "Andre bilder",
-  "exportEncodingOptions": "Koding alternativer",
+  "exportEncodingOptions": "Kodingsalternativer",
   "pngCompression": "Komprimering",
   "pngFastCompression": "Raskest",
   "pngMaximumCompression": "Maksimum",
-  "webpLossless": "Tapsløs trykk",
-  "webpEncodingEffort": "Koding innsats",
-  "webpEncodingEffortDescription": "Høyere innsats tar lengre tid og kan produsere mindre filer.",
-  "webpTransparencyQuality": "Åpenhet kvalitet",
+  "webpLossless": "Tapsfri komprimering",
+  "webpEncodingEffort": "Kodingsinnsats",
+  "webpEncodingEffortDescription": "Høyere innsats tar lengre tid og kan gi mindre filer.",
+  "webpTransparencyQuality": "Kvalitet på gjennomsiktighet",
   "applySettingsToAll": "Bruk innstillingene på alle",
-  "allPagesInNote": "Alle sider i notat",
+  "allPagesInNote": "Alle sider i notatet",
   "allAreasOnPage": "Alle områder på gjeldende side",
-  "allAreasInNote": "Alle områder i note",
-  "iconExportSize": "ICO og CUR krever en pikselbredde og høyde på maksimalt 256. Reduser størrelsen eller render-oppløsning.",
-  "pvrExportSize": "PVR krever et firkantet bilde med en ”power-of-two pixel-dimensjoner”, minst 8 × 8.",
+  "allAreasInNote": "Alle områder i notatet",
+  "iconExportSize": "ICO og CUR krever en bredde og høyde på høyst 256 piksler. Reduser størrelsen eller gjengivelsesoppløsningen.",
+  "pvrExportSize": "PVR krever et kvadratisk bilde med en sidelengde i piksler som er en potens av to, minst 8 × 8.",
   "pdfExportSummary": "{count, plural, =1{1 side · En PDF} other{{count} sider · En PDF}}",
   "@pdfExportSummary": {
     "placeholders": {
@@ -1822,7 +1836,7 @@
       }
     }
   },
-  "imageExportSummary": "{count, plural, =1{1 {format} image} other{{count} {format} images}}",
+  "imageExportSummary": "{count, plural, =1{1 {format}-bilde} other{{count} {format}-bilder}}",
   "@imageExportSummary": {
     "placeholders": {
       "count": {

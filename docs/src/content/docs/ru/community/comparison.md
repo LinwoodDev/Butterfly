@@ -1,217 +1,217 @@
 ---
-title: Comparison
+title: Сравнение
 ---
 
-Butterfly is a note-taking app that aims for a unified experience across all platforms. It combines a simple UI with powerful customization. This page compares Butterfly to other popular note-taking and drawing applications to highlight what makes Butterfly unique.
+В Butterfly мы стремимся сделать работу с заметками одинаково удобной на всех платформах. В нём простой интерфейс сочетается с широкими возможностями настройки. На этой странице мы сравним Butterfly с другими популярными приложениями для заметок и рисования и покажем, чем он отличается.
 
-This comparison reflects Butterfly 2.6.0 and later. See the [changelog](/changelog/) for changes in newer releases.
+Сравнение относится к Butterfly версии 2.6.0 и новее. Изменения в новых версиях перечислены в [журнале изменений](/changelog/).
 
-## Quick Comparison Table
+## Краткая сравнительная таблица
 
-| Feature             | Butterfly                                           | OneNote                | Obsidian                           | Excalidraw                     | Xournal++                                          | Samsung Notes                                        |
-| ------------------- | --------------------------------------------------- | ---------------------- | ---------------------------------- | ------------------------------ | -------------------------------------------------- | ---------------------------------------------------- |
-| **Open Source**     | ✅ Yes (AGPL-3.0) | ❌ No                   | ❌ No                               | ✅ Yes (MIT) | ✅ Yes (GPL-2.0) | ❌ No                                                 |
-| **Cost**            | Free                                                | Free                   | Free (personal) | Free + Paid tiers              | Free                                               | Free                                                 |
-| **Android**         | ✅                                                   | ✅                      | ✅                                  | ❌                              | ❌                                                  | ✅                                                    |
-| **Windows**         | ✅                                                   | ✅                      | ✅                                  | ❌                              | ✅ (Windows 10)                  | 🟧 Limited (Samsung devices ONLY) |
-| **Linux**           | ✅                                                   | ❌                      | ✅                                  | ❌                              | ✅                                                  | ❌                                                    |
-| **macOS**           | ✅                                                   | ✅                      | ✅                                  | ❌                              | ✅                                                  | ❌                                                    |
-| **Web**             | ✅                                                   | ✅                      | ❌                                  | ✅                              | ❌                                                  | ❌                                                    |
-| **Infinite Canvas** | ✅ Full                                              | ✅ Positive coords only | ✅                                  | ✅                              | ❌ Fixed pages                                      | ❌ Fixed pages                                        |
-| **Handwriting**     | ✅                                                   | ✅                      | 🟧 Limited                         | ✅ Drawing                      | ✅                                                  | ✅                                                    |
-| **Custom Colors**   | ✅ Full palette                                      | ✅                      | ✅ Themes                           | ✅                              | ✅                                                  | ✅                                                    |
-| **PDF Import**      | ✅                                                   | ✅                      | 🟧 Limited                         | ❌                              | ✅                                                  | ✅                                                    |
-| **PDF Export**      | ✅                                                   | ✅                      | ✅                                  | ✅                              | ✅                                                  | ✅                                                    |
-| **SVG Support**     | ✅                                                   | ❌                      | ❌                                  | ✅                              | ❌                                                  | ❌                                                    |
-| **Offline Use**     | ✅                                                   | ✅                      | ✅                                  | ✅ Basic                        | ✅                                                  | ✅                                                    |
-| **Cloud Sync**      | WebDAV                                              | OneDrive/SharePoint    | Paid sync                          | Paid collab                    | Ручной                                             | OneDrive/Samsung Cloud                               |
+| Функция                    | Butterfly                                          | OneNote                           | Obsidian                            | Excalidraw                    | Xournal++                                         | Samsung Notes                                                |
+| -------------------------- | -------------------------------------------------- | --------------------------------- | ----------------------------------- | ----------------------------- | ------------------------------------------------- | ------------------------------------------------------------ |
+| **Открытый исходный код**  | ✅ Да (AGPL-3.0) | ❌ Нет                             | ❌ Нет                               | ✅ Да (MIT) | ✅ Да (GPL-2.0) | ❌ Нет                                                        |
+| **Стоимость**              | Бесплатно                                          | Бесплатно                         | Бесплатно для личного использования | Бесплатные и платные тарифы   | Бесплатно                                         | Бесплатно                                                    |
+| **Android**                | ✅                                                  | ✅                                 | ✅                                   | ❌                             | ❌                                                 | ✅                                                            |
+| **Windows**                | ✅                                                  | ✅                                 | ✅                                   | ❌                             | ✅ (Windows 10)                 | 🟧 Ограничено (только устройства Samsung) |
+| **Linux**                  | ✅                                                  | ❌                                 | ✅                                   | ❌                             | ✅                                                 | ❌                                                            |
+| **macOS**                  | ✅                                                  | ✅                                 | ✅                                   | ❌                             | ✅                                                 | ❌                                                            |
+| **Веб-версия**             | ✅                                                  | ✅                                 | ❌                                   | ✅                             | ❌                                                 | ❌                                                            |
+| **Бесконечный холст**      | ✅ Полная поддержка                                 | ✅ Только положительные координаты | ✅                                   | ✅                             | ❌ Фиксированные страницы                          | ❌ Фиксированные страницы                                     |
+| **Рукописный ввод**        | ✅                                                  | ✅                                 | 🟧 Ограничено                       | ✅ Рисование                   | ✅                                                 | ✅                                                            |
+| **Свои цвета**             | ✅ Полная палитра                                   | ✅                                 | ✅ Темы                              | ✅                             | ✅                                                 | ✅                                                            |
+| **Импорт PDF**             | ✅                                                  | ✅                                 | 🟧 Ограничено                       | ❌                             | ✅                                                 | ✅                                                            |
+| **Экспорт PDF**            | ✅                                                  | ✅                                 | ✅                                   | ✅                             | ✅                                                 | ✅                                                            |
+| **Поддержка SVG**          | ✅                                                  | ❌                                 | ❌                                   | ✅                             | ❌                                                 | ❌                                                            |
+| **Работа без интернета**   | ✅                                                  | ✅                                 | ✅                                   | ✅ Базовые функции             | ✅                                                 | ✅                                                            |
+| **Облачная синхронизация** | WebDAV                                             | OneDrive/SharePoint               | Платная синхронизация               | Платная совместная работа     | Ручной                                            | OneDrive/Samsung Cloud                                       |
 
-## Detailed Comparisons
+## Подробное сравнение
 
-### Butterfly vs Microsoft OneNote
+### Сравнение Butterfly и Microsoft OneNote
 
-**Similarities:**
+**Общие черты:**
 
-- Infinite canvas for freeform note-taking
-- Strong handwriting and drawing support
-- Support for images and multimedia content
-- Cross-platform availability
+- Бесконечный холст для заметок в свободной форме
+- Широкие возможности для рукописного ввода и рисования
+- Поддержка изображений и мультимедиа
+- Доступность на разных платформах
 
-**Butterfly Advantages:**
+**Преимущества Butterfly:**
 
-- **Open source** – You can inspect, modify, and contribute to the code
-- **True infinite canvas** – No coordinate limitations
-- **Better privacy** – Store data locally or choose your own WebDAV provider
-- **Lighter weight** – Faster startup and lower resource usage
-- **SVG support** – Vector graphics import and export
-- **No vendor lock-in** – Your data stays under your control
-- **OneNote import** – Convert `.one` sections and `.onepkg` notebooks into Butterfly documents. See the [OneNote import guide](/docs/v2/onenote/) for supported content and conversion limits
+- **Открытый код** — его можно изучать, изменять и предлагать свои доработки
+- **По-настоящему бесконечный холст** — нет ограничений по координатам
+- **Больше конфиденциальности** — храните данные локально или выберите своего провайдера WebDAV
+- **Меньше нагрузка** — быстрее запускается и потребляет меньше ресурсов
+- **Поддержка SVG** — импорт и экспорт векторной графики
+- **Независимость от поставщика** — данные остаются под вашим контролем
+- **Импорт из OneNote** — преобразуйте разделы `.one` и записные книжки `.onepkg` в документы Butterfly. О поддерживаемом содержимом и ограничениях преобразования читайте в [руководстве по импорту из OneNote](/docs/v2/onenote/)
 
-**OneNote Advantages:**
+**Преимущества OneNote:**
 
-- **Deep Microsoft ecosystem integration** – Works seamlessly with Office 365
-- **Advanced OCR** – Text recognition from handwritten notes and images
-- **Enterprise features** – Advanced sharing and permission management
+- **Тесная интеграция с экосистемой Microsoft** — удобная совместная работа с Office 365
+- **Расширенное распознавание текста** — чтение текста в рукописных заметках и на изображениях
+- **Корпоративные функции** — расширенное управление общим доступом и разрешениями
 
-**Best for:**
+**Кому подойдёт:**
 
-- **Butterfly**: Privacy-conscious users, Linux users, those wanting lightweight open-source solutions
-- **OneNote**: Microsoft ecosystem users, teams needing collaboration, macOS users
+- **Butterfly** подойдёт тем, кто ценит конфиденциальность, использует Linux или ищет лёгкое приложение с открытым кодом
+- **OneNote** подойдёт пользователям экосистемы Microsoft и macOS, а также командам, которым нужна совместная работа
 
-### Butterfly vs Obsidian
+### Сравнение Butterfly и Obsidian
 
-**Similarities:**
+**Общие черты:**
 
-- Cross-platform support
-- Customizable interface and themes
-- Local data storage with sync options
-- Markdown support, including [formatted labels on the canvas](/docs/v2/tools/label/)
+- Поддержка разных платформ
+- Настраиваемый интерфейс и темы
+- Локальное хранение данных с возможностью синхронизации
+- Поддержка Markdown, в том числе [форматированных надписей на холсте](/docs/v2/tools/label/)
 
-**Butterfly Advantages:**
+**Преимущества Butterfly:**
 
-- **Canvas-based interface** – Freeform drawing and note placement
-- **Built-in drawing tools** – No plugins required for handwriting
-- **Simpler learning curve** – Ready to use out of the box
-- **Better for visual thinkers** – Infinite canvas for mind mapping
-- **Web version available** – No installation required
+- **Интерфейс на основе холста** — свободно рисуйте и размещайте заметки
+- **Встроенные инструменты рисования** — для письма от руки не нужны плагины
+- **Легко освоить** — можно сразу приступить к работе
+- **Удобно для наглядной работы с идеями** — бесконечный холст для интеллект-карт
+- **Доступна веб-версия** — установка не требуется
 
-**Obsidian Advantages:**
+**Преимущества Obsidian:**
 
-- **Powerful linking system** – Bidirectional links between notes
-- **Markdown-based** – Future-proof plain text format
-- **Advanced search** – Complex queries and filtering
-- **Graph view** – Visualize connections between notes
-- **Better for text-heavy notes** – Structured note organization
-- **Plugin/extension support** – For enhanced functionality
+- **Развитая система ссылок** — двусторонние связи между заметками
+- **В основе Markdown** — обычный текстовый формат, который останется читаемым в будущем
+- **Расширенный поиск** — сложные запросы и фильтры
+- **Граф связей** — наглядное представление связей между заметками
+- **Удобно для объёмных текстов** — структурированная организация заметок
+- **Поддержка плагинов и расширений** — можно добавлять новые функции
 
-**Best for:**
+**Кому подойдёт:**
 
-- **Butterfly**: Visual note-takers, sketching, casual note-taking, students
-- **Obsidian**: Knowledge workers, researchers, those building personal knowledge bases
+- **Butterfly** подойдёт студентам и тем, кто делает визуальные заметки, наброски или короткие записи
+- **Obsidian** подойдёт исследователям и тем, кто работает с информацией или создаёт личную базу знаний
 
-### Butterfly vs Excalidraw
+### Сравнение Butterfly и Excalidraw
 
-**Similarities:**
+**Общие черты:**
 
-- Excellent drawing and diagramming capabilities
-- Clean, intuitive interface
-- Web-based accessibility
-- Open-source foundation
-- Hand-drawn aesthetic for diagrams
-- Reusable components through [Butterfly packs](/docs/v2/pack/#components)
+- Развитые средства рисования и создания схем
+- Простой и понятный интерфейс
+- Доступ через браузер
+- В основе — открытый исходный код
+- Схемы в стиле рисунков от руки
+- Повторное использование компонентов с помощью [пакетов Butterfly](/docs/v2/pack/#components)
 
-**Butterfly Advantages:**
+**Преимущества Butterfly:**
 
-- **Mobile apps** – iOS and Android support
-- **Desktop applications** – Windows and Linux apps available
-- **Text editing** – Rich text, Markdown, mathematical formulas, and [tables](/docs/v2/tools/table/)
-- **File management** – Organize notes with pages and structure
-- **PDF import** – Annotate existing documents
-- **Offline-first** – Works without an internet connection
+- **Мобильные приложения** — поддержка iOS и Android
+- **Настольные приложения** — доступны версии для Windows и Linux
+- **Редактирование текста** — форматированный текст, Markdown, математические формулы и [таблицы](/docs/v2/tools/table/)
+- **Управление файлами** — организуйте заметки, разбивая их на страницы
+- **Импорт PDF** — добавляйте аннотации в готовые документы
+- **Ориентация на автономную работу** — подключение к интернету не требуется
 
-**Excalidraw Advantages:**
+**Преимущества Excalidraw:**
 
-- **Collaboration focus** – Real-time collaborative drawing; Butterfly's [collaboration](/docs/v2/collaboration/) is experimental and requires enabling an experiment
-- **Excalidraw Plus features** – Professional collaboration tools
-- **Integration friendly** – Embeds well in other applications
-- **Specialized for diagrams** – Purpose-built for technical drawings
+- **Упор на совместную работу** — рисование вместе в реальном времени. В Butterfly [совместная работа](/docs/v2/collaboration/) пока экспериментальная, её нужно включить в настройках экспериментов
+- **Возможности Excalidraw Plus** — профессиональные инструменты совместной работы
+- **Простая интеграция** — легко встраивается в другие приложения
+- **Специализация на схемах** — разработано для технических чертежей
 
-**Best for:**
+**Кому подойдёт:**
 
-- **Butterfly**: General note-taking with drawing, mobile users, offline work
-- **Excalidraw**: Team diagramming, technical documentation, collaborative sketching
+- **Butterfly** подойдёт для заметок с рисунками, работы на мобильных устройствах и без интернета
+- **Excalidraw** подойдёт для совместного создания схем и набросков, а также подготовки технической документации
 
-### Butterfly vs Xournal++
+### Сравнение Butterfly и Xournal++
 
-**Similarities:**
+**Общие черты:**
 
-- Excellent handwriting support
-- PDF annotation capabilities
-- Open-source and free
-- Cross-platform (Windows, Linux)
-- Stylus/pen input optimization
+- Отличная поддержка рукописного ввода
+- Аннотации в PDF
+- Бесплатно и с открытым кодом
+- Работа на разных платформах (Windows и Linux)
+- Оптимизация ввода стилусом или цифровым пером
 
-**Butterfly Advantages:**
+**Преимущества Butterfly:**
 
-- **Mobile support** – iOS and Android support
-- **Web version** – Browser-based access
-- **Modern interface** – Contemporary design and UX
-- **Infinite canvas** – Not limited to page boundaries
-- **Cloud sync** – WebDAV integration built-in
-- **Multiple export formats** – SVG, PNG, PDF support
-- **Xournal++ compatibility** – Import and export `.xopp` files alongside PDF workflows
+- **Поддержка мобильных устройств** — работает на iOS и Android
+- **Веб-версия** — доступ через браузер
+- **Современный интерфейс** — актуальный дизайн и удобное управление
+- **Бесконечный холст** — нет ограничений по размеру страницы
+- **Облачная синхронизация** — встроенная поддержка WebDAV
+- **Несколько форматов экспорта** — SVG, PNG и PDF
+- **Совместимость с Xournal++** — помимо работы с PDF можно импортировать и экспортировать файлы `.xopp`
 
-**Xournal++ Advantages:**
+**Преимущества Xournal++:**
 
-- **Built with GTK** – Natively integrated in the GNOME interface
-- **Audio recording** – Link audio notes to written content
+- **На основе GTK** — нативная интеграция с интерфейсом GNOME
+- **Запись звука** — связывайте голосовые заметки с записями на странице
 
-**Best for:**
+**Кому подойдёт:**
 
-- **Butterfly**: Mobile note-taking, modern UI preferences, cloud sync needs
-- **Xournal++**: Academic users, PDF-heavy workflows
+- **Butterfly** подойдёт тем, кто делает заметки на ходу, предпочитает современный интерфейс или использует облачную синхронизацию
+- **Xournal++** подойдёт для учёбы, научной работы и частой работы с PDF
 
-### Butterfly vs Samsung Notes
+### Сравнение Butterfly и Samsung Notes
 
-**Similarities:**
+**Общие черты:**
 
-- Excellent handwriting support
-- PDF annotation capabilities
-- Free
-- Stylus/pen input optimization
+- Отличная поддержка рукописного ввода
+- Аннотации в PDF
+- Бесплатно
+- Оптимизация ввода стилусом или цифровым пером
 - Шаблоны
 
-**Butterfly Advantages:**
+**Преимущества Butterfly:**
 
-- **Mobile support** – iOS and Android support
-- **Web version** – Browser-based access
-- **Infinite canvas** – Not limited to page boundaries
-- **Cloud sync** – WebDAV integration built-in
-- **Multiple export formats** – SVG, PNG, PDF support
-- **Cross-platform** – Windows, Android, iOS, and Linux
+- **Поддержка мобильных устройств** — работает на iOS и Android
+- **Веб-версия** — доступ через браузер
+- **Бесконечный холст** — нет ограничений по размеру страницы
+- **Облачная синхронизация** — встроенная поддержка WebDAV
+- **Несколько форматов экспорта** — SVG, PNG и PDF
+- **Кроссплатформенность** — Windows, Android, iOS и Linux
 
-**Samsung Notes Advantages:**
+**Преимущества Samsung Notes:**
 
-- **Native OneUI** – OneUI’s interface design
-- **Audio recording** – Link audio notes to written content
-- **Optimized for Samsung devices** – Works best on Samsung devices running OneUI, Samsung’s operating system
+- **Родной интерфейс One UI** — оформление в стиле One UI
+- **Запись звука** — связывайте голосовые заметки с записями на странице
+- **Оптимизация для устройств Samsung** — лучше всего работает на устройствах Samsung с системой One UI
 
-**Best for:**
+**Кому подойдёт:**
 
-- **Butterfly**: Mobile note-taking, cloud sync needs, infinite canvas, cross-platform usage
-- **Samsung Notes**: PDF-heavy workflows, Samsung devices
+- **Butterfly** подойдёт тем, кому нужны заметки на ходу, облачная синхронизация, бесконечный холст или работа на разных платформах
+- **Samsung Notes** подойдёт тем, кто часто работает с PDF или пользуется устройствами Samsung
 
-## Migration and Compatibility
+## Переход и совместимость
 
-**From OneNote:**
+**Из OneNote:**
 
-- Export a section as `.one` or a notebook as `.onepkg`, then choose **Add → Import → OneNote** in Butterfly. Native OneNote import is available from 2.6.0-beta.1 onward
-- Follow the [OneNote import guide](/docs/v2/onenote/) for export instructions, supported content, import limitations, and XPS printout conversion
-- Review the imported pages and keep the original notebook: unsupported objects may be omitted, and formatting can differ
-- Use PDF export and import when a rendered copy is sufficient
-- Consider using WebDAV sync to replace OneDrive synchronization
+- Экспортируйте раздел в `.one` или записную книжку в `.onepkg`, затем в Butterfly выберите **«Добавить → Импорт → OneNote»**. Прямой импорт из OneNote доступен начиная с версии 2.6.0-beta.1
+- Инструкции по экспорту, поддерживаемое содержимое, ограничения импорта и преобразование распечаток XPS описаны в [руководстве по импорту из OneNote](/docs/v2/onenote/)
+- Проверьте импортированные страницы и сохраните исходную записную книжку. Неподдерживаемые объекты могут быть пропущены, а форматирование может отличаться
+- Если достаточно копии с исходным внешним видом, используйте экспорт и импорт в формате PDF
+- Рассмотрите возможность синхронизации через WebDAV вместо OneDrive
 
-**From Obsidian:**
+**Из Obsidian:**
 
-- Import Markdown files using **Add → Import → File**, or add formatted text with the [Label tool](/docs/v2/tools/label/)
-- Convert Markdown files to PDF for import if needed
-- Review links and formatting after import; Obsidian's vault structure and plugins are not converted into Butterfly features
-- Use Butterfly's infinite canvas for mind maps instead of the graph view
+- Импортируйте файлы Markdown через **«Добавить → Импорт → Файл»** или добавьте форматированный текст с помощью [инструмента «Надпись»](/docs/v2/tools/label/)
+- При необходимости перед импортом преобразуйте файлы Markdown в PDF
+- После импорта проверьте ссылки и форматирование. Структура хранилища и плагины Obsidian не переносятся в Butterfly
+- Вместо графа связей используйте бесконечный холст Butterfly для создания интеллект-карт
 
-**From Excalidraw:**
+**Из Excalidraw:**
 
-- Export drawings as SVG and import them into Butterfly. The SVG is placed as an image rather than converted into editable Butterfly shapes; see [Importing](/docs/v2/importing/)
-- For shared editing, see Butterfly's experimental [collaboration](/docs/v2/collaboration/). WebDAV sync keeps files synchronized between devices
-- Transition from pure diagramming to mixed note-taking
+- Экспортируйте рисунки в SVG и импортируйте их в Butterfly. SVG вставляется как изображение и не преобразуется в редактируемые фигуры Butterfly. См. раздел [«Импорт»](/docs/v2/importing/)
+- Для совместного редактирования ознакомьтесь с экспериментальной функцией [совместной работы](/docs/v2/collaboration/) в Butterfly. Синхронизация через WebDAV поддерживает файлы на разных устройствах в актуальном состоянии
+- Перейдите от отдельных схем к заметкам, в которых сочетаются схемы и текст
 
-**From Xournal++:**
+**Из Xournal++:**
 
-- Import `.xopp` files directly using **Add → Import → File**, or export annotated PDFs from Xournal++ and import them into Butterfly
-- Review imported handwriting, images, and page layout. Butterfly can also [export to Xournal++](/docs/v2/exporting/) when you need to move a copy back
-- Adapt from a page-based to an infinite canvas workflow
+- Импортируйте файлы `.xopp` напрямую через **«Добавить → Импорт → Файл»** или экспортируйте PDF с аннотациями из Xournal++ и импортируйте их в Butterfly
+- После импорта проверьте рукописные записи, изображения и расположение элементов на страницах. Если нужно вернуть копию в Xournal++, в Butterfly также доступен [экспорт в Xournal++](/docs/v2/exporting/)
+- Перейдите от отдельных страниц к работе на бесконечном холсте
 
-**From Samsung Notes:**
+**Из Samsung Notes:**
 
-- Export notes as PDFs and import them into Butterfly
-- Handwritten annotations should be redrawn in Butterfly for the best experience
-- Adapt from a page-based to an infinite canvas workflow
+- Экспортируйте заметки в PDF и импортируйте их в Butterfly
+- Для лучшего результата заново добавьте рукописные пометки в Butterfly
+- Перейдите от отдельных страниц к работе на бесконечном холсте

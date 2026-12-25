@@ -1,25 +1,25 @@
 ---
-title: Eraser tool
+title: Alat «Penghapus»
 ---
 
-With this tool you can erase the elements on the paper.
+Alat ini digunakan untuk menghapus elemen di kertas.
 
-## Configuration
+## Pengaturan
 
-|           Property |     Default    | Deskripsi                                                                                                                                                                   |
-| -----------------: | :------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|               Mode |     Stroke     | `Stroke` cuts touched portions out of strokes and keeps the remaining fragments. `Path` removes the complete touched path or element.       |
-|      Lebar goresan |        5       | The width of the stroke                                                                                                                                                     |
-|       Erase shapes | Touch anywhere | [Erase shapes mode](#erase-shapes-mode)                                                                                                                                     |
-| Erase all elements |      false     | Enables erasure for all elements (e.g. images and barcodes), except for those discussed in Erase shapes. |
+|           Properti |         Bawaan         | Deskripsi                                                                                                                                                                                                                             |
+| -----------------: | :--------------------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+|               Mode |         Goresan        | Goresan (`Stroke`) memotong bagian goresan yang tersentuh dan mempertahankan bagian lainnya. Jalur (`Path`) menghapus seluruh jalur atau elemen yang tersentuh. |
+|      Lebar goresan |            5           | Lebar goresan                                                                                                                                                                                                                         |
+|       Hapus bentuk | Sentuh bagian mana pun | [Mode hapus bentuk](#erase-shapes-mode)                                                                                                                                                                                               |
+| Hapus semua elemen |          false         | Mengaktifkan penghapusan semua elemen, misalnya gambar dan kode batang, kecuali elemen yang dibahas di bagian Hapus bentuk.                                                                                           |
 
-### Erase shapes mode {#erase-shapes-mode}
+### Mode hapus bentuk {#erase-shapes-mode}
 
-Defines which part of a [shape](../shape) or [polygon](../polygon) needs to be touched for it to be
-erased.
+Menentukan bagian [bentuk](../shape) atau [poligon](../polygon) yang perlu disentuh agar
+terhapus.
 
-|                         Mode | Deskripsi                                                                                   |
-| ---------------------------: | :------------------------------------------------------------------------------------------ |
-|           Don't erase shapes | The eraser will not interact with shapes.                                   |
-|    Erase when touching edges | The shape will be erased when the eraser touches any edge.                  |
-| Erase when touching anywhere | The shape will be erased when the eraser is used anywhere inside the shape. |
+|                                Mode | Deskripsi                                                                                   |
+| ----------------------------------: | :------------------------------------------------------------------------------------------ |
+|                 Jangan hapus bentuk | Penghapus tidak memengaruhi bentuk.                                         |
+|            Hapus saat tepi disentuh | Bentuk dihapus saat penghapus menyentuh salah satu tepinya.                 |
+| Hapus saat bagian mana pun disentuh | Bentuk dihapus saat penghapus digunakan di bagian mana pun di dalam bentuk. |

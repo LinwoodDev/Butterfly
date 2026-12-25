@@ -1,42 +1,42 @@
 ---
-title: Stylus support
+title: 觸控筆支援
 ---
 
-This page collects the current stylus-input behavior in Butterfly.
+本頁說明 Butterfly 目前支援觸控筆輸入的情況。
 
-## Supported platforms
+## 支援的平台
 
-- **Android / mobile:** Stylus input works best and is the main supported path today.
-- **Desktop (Linux):** Stylus input is currently limited by Flutter input support.
-- **Web:** Often a good fallback when desktop stylus behavior is inconsistent.
+- \*\*Android / 行動裝置：\*\*觸控筆輸入在這些平台上效果最佳，也是目前主要支援的方式。
+- \*\*桌面版（Linux）：\*\*觸控筆輸入目前受限於 Flutter 對輸入的支援程度。
+- \*\*網頁版：\*\*如果桌面版的觸控筆操作不穩定，通常可以改用網頁版。
 
-## Stylus-related settings
+## 觸控筆相關設定
 
-You can find stylus-related options in **Settings → Input → Stylus**:
+在**設定 → 輸入 → 觸控筆**中可以找到下列選項：
 
-See [Settings](../settings/#inputs-and-view) for the other input and view controls.
+其他輸入與檢視選項請參閱[設定](../settings/#inputs-and-view)。
 
-- **Stylus-only input** (changed in 2.5): helps avoid accidental finger/touch drawing when using a stylus.
-- **Stylus-only toggle on stylus detection:** when a stylus is detected, a quick Stylus-only toggle is activated; you can still disable it in **Settings → Input → Stylus**.
-- **Ignore pressure:** useful when pressure data is unreliable. This is set to help with cases where Firefox reports incorrect pressure on first input.
-- **Input test:** lets you verify what pointer/stylus events your device is currently reporting.
+- **僅限觸控筆輸入**（2.5 版中有所調整）：使用觸控筆時，可避免因手指誤觸而畫出多餘的筆跡。
+- **偵測到觸控筆時啟用「僅限觸控筆」開關：**偵測到觸控筆時會啟用這個快速開關。你仍可在**設定 → 輸入 → 觸控筆**中將它關閉。
+- \*\*忽略壓力：\*\*適用於壓力資料不可靠的情況。這項設定有助於解決 Firefox 在首次輸入時回報錯誤壓力值的問題。
+- \*\*輸入測試：\*\*可檢查裝置目前回報了哪些指標或觸控筆事件。
 
-## Stylus shortcuts and pointer test
+## 觸控筆快捷操作與指標測試
 
-Butterfly supports stylus shortcuts (button mappings can vary by device/OS). If shortcuts do not behave as expected, open **Input test** first and check button values:
+Butterfly 支援觸控筆快捷操作（按鈕對應方式可能因裝置和作業系統而異）。如果快捷操作未如預期運作，請先開啟**輸入測試**並檢查按鈕值：
 
-You can assign the buttons to [tool activators and document actions](../shortcuts/#tool-activators).
+可以為按鈕指定[啟用工具的方式和文件動作](../shortcuts/#tool-activators)。
 
-- **Primary button** commonly appears as `10` (`2`)
-- **Secondary button** commonly appears as `100` (`4`) or `100000` (`32`)
+- **主要按鈕**通常顯示為 `10`（`2`）
+- **次要按鈕**通常顯示為 `100`（`4`）或 `100000`（`32`）
 
-These values are bit mappings from pointer button flags.
+這些值對應到指標按鈕旗標中的各個位元。
 
-## Known framework limitations
+## 已知的框架限制
 
-Some stylus issues come from Flutter input handling rather than Butterfly directly.
+部分觸控筆問題源自 Flutter 處理輸入的方式，並非 Butterfly 本身所致。
 
-- Android S-Pen tracking issue: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846)
-- Linux stylus issue: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
+- Android S Pen 追蹤問題：[flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846)
+- Linux 觸控筆問題：[flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
 
-If your setup is affected, please still report it in Butterfly issues with your platform, device model, and app version.
+如果你也遇到這些問題，仍請在 Butterfly 的問題追蹤頁面提交回報，並註明平台、裝置型號和應用程式版本。

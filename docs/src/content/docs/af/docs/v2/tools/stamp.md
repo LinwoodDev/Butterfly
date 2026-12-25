@@ -1,12 +1,12 @@
 ---
-title: Stamp tool
+title: Stempel
 ---
 
-The stamp tool allows you to add components to your canvas.
-Use an existing [pack](../../pack/) or create one with a reusable [component](../../pack/#components).
+Met die stempel kan jy komponente by jou doek voeg.
+Gebruik ’n bestaande [pak](../../pack/) of skep een met ’n herbruikbare [komponent](../../pack/#components).
 
-## Configuration
+## Instellings
 
-| Property  | Default | Beskrywing                                                                                                                                      |
-| --------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Component | Geen    | The selected component from a pack to place on the canvas. You can clear the selection in the properties panel. |
+| Eienskap  | Verstek | Beskrywing                                                                                                                                  |
+| --------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Komponent | Geen    | Die gekose komponent uit ’n pak om op die doek te plaas. Jy kan die seleksie in die eienskapspaneel uitvee. |

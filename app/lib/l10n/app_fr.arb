@@ -1,5 +1,5 @@
 {
-  "open": "Ouvert",
+  "open": "Ouvrir",
   "@open": {
     "description": "Open a file or dialog"
   },
@@ -13,12 +13,12 @@
   "darkTheme": "Thème sombre",
   "lightTheme": "Thème clair",
   "systemTheme": "Utiliser le thème système par défaut",
-  "view": "Voir",
+  "view": "Affichage",
   "contentViewport": "Vue du contenu",
   "@contentViewport": {
     "description": "Limit how far the viewport can move beyond the content"
   },
-  "limitViewportToPositiveCoordinates": "Limiter le Viewport aux coordonnées positives",
+  "limitViewportToPositiveCoordinates": "Limiter la zone visible aux coordonnées positives",
   "@limitViewportToPositiveCoordinates": {
     "description": "Prevent the viewport from moving into negative coordinates"
   },
@@ -28,11 +28,11 @@
   "@view": {
     "description": "View mode or menu"
   },
-  "edit": "Editer",
+  "edit": "Modifier",
   "@edit": {
     "description": "Edit mode or menu"
   },
-  "export": "Exportation",
+  "export": "Exporter",
   "save": "Enregistrer",
   "@save": {
     "description": "Save action"
@@ -56,7 +56,7 @@
   "enterDisplayData": "Saisir les données d'affichage",
   "displayCalibrationAdjustDescription": "Définissez une longueur connue, puis ajustez la ligne jusqu'à ce que la distance entre ses marques de fin corresponde à votre règle ou à l'objet de référence. Utilisez une longueur plus courte si elle ne tient pas à l'écran.",
   "knownLength": "Longueur connue",
-  "displayCalibrationDataDescription": "Entrez la densité physique de pixel de votre écran. Le ratio de pixel de la vue actuelle est détecté automatiquement.",
+  "displayCalibrationDataDescription": "Saisissez la densité physique de pixels de l’écran. Le rapport de pixels de l’appareil pour la vue actuelle est détecté automatiquement.",
   "physicalPixelDensity": "Densité physique des pixels",
   "devicePixelRatio": "Ratio de pixels de l'appareil",
   "displayCalibrationSettingsDescription": "Faire correspondre une longueur connue, mesurer une référence ou entrer un PPI. Enregistré pour cet affichage et cette échelle. Recalibrer après changement d'affichage.",
@@ -70,8 +70,8 @@
   "@pen": {
     "description": "Pen tool"
   },
-  "invertedPen": "Stylus inversé",
-  "eraser": "Eraser",
+  "invertedPen": "Stylet inversé",
+  "eraser": "Gomme",
   "@eraser": {
     "description": "Eraser tool"
   },
@@ -80,7 +80,7 @@
   "@label": {
     "description": "Label tool"
   },
-  "delete": "Supprimez",
+  "delete": "Supprimer",
   "@delete": {
     "description": "Delete action"
   },
@@ -92,11 +92,11 @@
   "@undo": {
     "description": "Undo action"
   },
-  "redo": "Refaire",
+  "redo": "Rétablir",
   "@redo": {
     "description": "Redo action"
   },
-  "general": "Généraux",
+  "general": "Général",
   "@general": {
     "description": "General settings"
   },
@@ -115,11 +115,11 @@
   "@height": {
     "description": "Height property"
   },
-  "count": "Compter",
+  "count": "Nombre",
   "@count": {
     "description": "Count property"
   },
-  "space": "Espace libre",
+  "space": "Espacement",
   "@space": {
     "description": "Spacing property"
   },
@@ -143,8 +143,8 @@
   "changelog": "Historique des modifications",
   "source": "Source",
   "existOverride": "Cet élément existe déjà. Écraser ?",
-  "description": "Libellé",
-  "fill": "Remplir",
+  "description": "Description",
+  "fill": "Remplissage",
   "@fill": {
     "description": "Fill property"
   },
@@ -167,36 +167,36 @@
   },
   "decoration": "Décoration",
   "underline": "Souligné",
-  "overline": "Surligne",
+  "overline": "Trait au-dessus",
   "strikethrough": "Barré",
   "thickness": "Épaisseur",
   "style": "Style",
   "@style": {
     "description": "Style property"
   },
-  "solid": "Solid",
+  "solid": "Uni",
   "solidColor": "Couleur unie",
   "gradient": "Dégradé",
   "gradientType": "Type de dégradé",
   "linear": "Linéaire",
   "radial": "Radial",
-  "tint": "Tint",
-  "blur": "Blur",
+  "tint": "Teinte",
+  "blur": "Flou",
   "double": "Double",
   "dotted": "Pointillé",
   "dottedDark": "Pointillé foncé",
   "dashed": "Tiret",
-  "wavy": "Vague",
+  "wavy": "Ondulé",
   "fontWeight": "Poids de la police",
   "normal": "Normale",
-  "bold": "Bold",
-  "italic": "Italic",
+  "bold": "Gras",
+  "italic": "Italique",
   "clipboard": "Presse-papiers",
   "file": "Fichier",
   "@file": {
     "description": "File menu or object"
   },
-  "data": "Donnée",
+  "data": "Données",
   "@data": {
     "description": "Data settings"
   },
@@ -205,7 +205,7 @@
     "description": "Share action"
   },
   "spacing": "Espacement",
-  "padding": "Padding",
+  "padding": "Marge intérieure",
   "@padding": {
     "description": "Padding around an exported image"
   },
@@ -258,7 +258,7 @@
       }
     }
   },
-  "waypoints": "Waypoints",
+  "waypoints": "Points de repère",
   "origin": "Origine",
   "@origin": {
     "description": "Origin point"
@@ -273,7 +273,7 @@
   "shiftKey": "Shift",
   "altKey": "Alt",
   "copyVersion": "Copier la version",
-  "input": "Input",
+  "input": "Saisie",
   "@input": {
     "description": "Input settings"
   },
@@ -319,16 +319,16 @@
   "@move": {
     "description": "Move action"
   },
-  "copy": "Copie",
+  "copy": "Copier",
   "openContextMenu": "Ouvrir le menu contextuel",
   "@copy": {
     "description": "Copy action"
   },
-  "back": "Précédent",
+  "back": "Retour",
   "@back": {
     "description": "Back action"
   },
-  "forward": "Transférer",
+  "forward": "Suivant",
   "@forward": {
     "description": "Forward action"
   },
@@ -368,42 +368,42 @@
   "selectionTolerance": "Tolérance de la sélection",
   "selectionToleranceDescription": "À quel point un pointeur doit être proche d'un élément ou d'une zone pour le sélectionner. Des valeurs plus élevées facilitent la sélection.",
   "selectionHandleSensitivity": "Zone de contact de la poignée de sélection",
-  "selectionHandleSensitivityDescription": "Taille de la zone de frappe autour de la sélection et de la zone pour tous les types de pointeurs.",
-  "panGestureSensitivity": "Sensibilité des gestes de pancarte",
-  "panGestureSensitivityDescription": "Déplacement de la toile à partir de gestes tactiles ou sur trackpad. Des valeurs plus élevées déplacent plus loin le canevas.",
+  "selectionHandleSensitivityDescription": "Taille de la zone active autour des poignées des sélections et des zones pour tous les types de pointeurs.",
+  "panGestureSensitivity": "Sensibilité du déplacement de la toile",
+  "panGestureSensitivityDescription": "Déplacement de la toile avec les gestes tactiles ou le pavé tactile. Plus la valeur est élevée, plus la toile se déplace.",
   "zoomGestureSensitivity": "Sensibilité au zoom continu",
   "zoomGestureSensitivityDescription": "Zoom à partir du pincement, des gestes de trackpad, et Ctrl+défilement. Des valeurs plus élevées zooment plus loin.",
   "rotationGestureSensitivity": "Sensibilité du geste de rotation",
   "rotationGestureSensitivityDescription": "Rotation du canevas à partir des gestes. Des valeurs plus élevées tournent plus loin.",
-  "touchRotationDeadzone": "Zone mortelle de rotation tactile",
-  "touchRotationDeadzoneDescription": "La distance à laquelle il faut tordre les doigts, en degrés, avant que la toile ne commence à tourner. Réglez sur 0 pour une rotation immédiate.",
+  "touchRotationDeadzone": "Seuil de rotation tactile",
+  "touchRotationDeadzoneDescription": "Angle en degrés dont vous devez tourner les doigts avant que la toile ne commence à pivoter. Réglez sur 0 pour une rotation immédiate.",
   "appFont": "Police de l'application",
-  "scrollPanSensitivity": "Sensibilité de la pelle de défilement",
-  "scrollPanSensitivityDescription": "Déplacement du canevas depuis la molette de la souris et le défilement du trackpad. Des valeurs plus élevées sont plus éloignées.",
+  "scrollPanSensitivity": "Sensibilité du déplacement par défilement",
+  "scrollPanSensitivityDescription": "Déplacement de la toile avec la molette de la souris ou le défilement sur le pavé tactile. Une valeur élevée augmente la distance parcourue.",
   "horizontal": "Horizontal",
   "vertical": "Vertical",
-  "plain": "Plaine",
+  "plain": "Uni",
   "@plain": {
     "description": "Background pattern"
   },
   "light": "Clair",
-  "ruled": "Recommandé",
+  "ruled": "Ligné",
   "@ruled": {
     "description": "Background pattern"
   },
-  "quad": "Quadruple",
+  "quad": "Quadrillé",
   "@quad": {
     "description": "Background pattern"
   },
-  "music": "Musique",
+  "music": "Papier à musique",
   "@music": {
     "description": "Background pattern"
   },
   "dark": "Sombre",
-  "plainDark": "Sombre simple",
-  "ruledDark": "Sombre en ruine",
-  "quadDark": "Quad sombre",
-  "musicDark": "Musique sombre",
+  "plainDark": "Uni sombre",
+  "ruledDark": "Ligné sombre",
+  "quadDark": "Quadrillé sombre",
+  "musicDark": "Papier à musique sombre",
   "templates": "Modèles",
   "untitled": "Sans titre",
   "createTemplate": "Créer un modèle",
@@ -432,7 +432,7 @@
   },
   "reallyReplace": "Voulez-vous vraiment remplacer le modèle ? Cette opération ne peut pas être annulée !",
   "defaultTemplate": "Modèle par défaut",
-  "insert": "Insert",
+  "insert": "Insérer",
   "@insert": {
     "description": "Insert action"
   },
@@ -446,7 +446,7 @@
   "selectCamera": "Sélectionnez une caméra",
   "changeDocumentPath": "Changer le chemin d'accès du document",
   "deleteWholeStroke": "Supprimer tout le tracé",
-  "alpha": "Alphabétisation",
+  "alpha": "Alpha",
   "@alpha": {
     "description": "Alpha channel"
   },
@@ -467,18 +467,18 @@
   "@areas": {
     "description": "Areas list"
   },
-  "enterArea": "Entrez la zone",
+  "enterArea": "Entrer dans la zone",
   "exitArea": "Quitter la zone",
   "currentArea": "Zone actuelle",
   "design": "Conception",
   "@design": {
     "description": "Design mode"
   },
-  "text": "Texte du texte",
+  "text": "Texte",
   "@text": {
     "description": "Text tool"
   },
-  "welcome": "Hé, voici Butterfly par Linwood {codeName}",
+  "welcome": "Bienvenue dans Linwood Butterfly {codeName} !",
   "@welcome": {
     "placeholders": {
       "codeName": {
@@ -545,7 +545,7 @@
     "description": "PDF format"
   },
   "importPdf": "Importer un PDF",
-  "pdfImportSelectionCount": "{total, plural, =1{{selected} sur 1 page sélectionnée} other{{selected} de {total} pages sélectionnées}}",
+  "pdfImportSelectionCount": "{total, plural, =1{Pages sélectionnées : {selected} sur 1} other{Pages sélectionnées : {selected} sur {total}}}",
   "@pdfImportSelectionCount": {
     "description": "Number of selected pages out of the total in the PDF import dialog",
     "placeholders": {
@@ -591,6 +591,15 @@
   "invertSelection": "Inverser la sélection",
   "errorWhileImporting": "Erreur lors de l'importation",
   "errorWhileImportingContent": "Une erreur s'est produite lors de l'importation du fichier",
+  "noteNotFound": "Impossible de trouver la note « {path} ».",
+  "@noteNotFound": {
+    "placeholders": {
+      "path": {
+        "type": "String",
+        "example": "Notes/Meeting.bfly"
+      }
+    }
+  },
   "showDetails": "Afficher les détails",
   "hideDetails": "Cacher les détails",
   "error": "Erreur",
@@ -618,7 +627,7 @@
   "connectionPasswordDescription": "Utilisez votre mot de passe WebDAV ou un mot de passe de l'application de votre fournisseur. Pour Nextcloud, ouvrez Paramètres personnels → Sécurité, créez un mot de passe d'application nommé Butterfly, et collez-le ici.",
   "connectionSyncRootDescription": "Gardez le répertoire de documents disponible hors ligne, y compris ses sous-dossiers. Par exemple, activez cette option pour accéder à toutes vos notes sans connexion Internet.",
   "deleteConnection": "Supprimer la connexion",
-  "deleteConnectionDescription": "Supprimer la connexion \"{name}\" de Butterfly? Les fichiers stockés dans cette connexion ne seront pas supprimés.",
+  "deleteConnectionDescription": "Retirer la connexion « {name} » de Butterfly ? Les fichiers qui y sont stockés seront conservés.",
   "@deleteConnectionDescription": {
     "placeholders": {
       "name": {
@@ -628,14 +637,17 @@
   },
   "connect": "Connecter",
   "username": "Nom d'utilisateur",
+  "encryptedArchive": "Archive ZIP chiffrée",
+  "incorrectPassword": "Mot de passe incorrect. Réessayez.",
+  "incorrectArchivePassword": "Mot de passe de l’archive ZIP incorrect. Réessayez.",
   "password": "Mot de passe",
   "authenticationPassword": "Mot de passe d'authentification",
-  "documentEncryptionPassword": "Mot de passe de cryptage du document",
+  "documentEncryptionPassword": "Mot de passe de chiffrement du document",
   "documentEncryptionPasswordDescription": "Choisissez un mot de passe séparé pour chiffrer les documents créés dans cette connexion. Utilisez le même mot de passe sur vos autres appareils pour les ouvrir. Laissez vide pour garder les nouveaux documents non chiffrés.\n\nExemple : utilisez une phrase de passe que vous pouvez conserver dans votre gestionnaire de mots de passe.",
   "documentEncryptionEnabled": "Chiffrement des documents activé",
-  "reauthenticate": "Reauthenticate",
-  "addDocumentEncryptionPassword": "Ajouter un mot de passe de cryptage de document",
-  "changeDocumentEncryptionPassword": "Modifier le mot de passe de cryptage du document",
+  "reauthenticate": "Se réauthentifier",
+  "addDocumentEncryptionPassword": "Ajouter un mot de passe de chiffrement du document",
+  "changeDocumentEncryptionPassword": "Modifier le mot de passe de chiffrement du document",
   "webNotSupported": "Web non pris en charge",
   "advanced": "Avancé",
   "symmetric": "Symétrique",
@@ -668,7 +680,7 @@
   "@stable": {
     "description": "Release channel"
   },
-  "nightly": "Nuit",
+  "nightly": "Version nocturne",
   "@nightly": {
     "description": "Release channel"
   },
@@ -705,10 +717,10 @@
   "cellBorders": "Bordures de la cellule",
   "cellBorder": "Bordure de la cellule",
   "horizontalBorder": "Bordure horizontale",
-  "verticalBorder": "Frontière verticale",
+  "verticalBorder": "Bordure verticale",
   "rowHeight": "Hauteur de ligne",
   "columnWidth": "Largeur de la colonne",
-  "border": "Border",
+  "border": "Bordure",
   "circle": "Cercle",
   "@circle": {
     "description": "Shape type"
@@ -721,16 +733,16 @@
   "@triangle": {
     "description": "Shape type"
   },
-  "line": "Lignes",
+  "line": "Ligne",
   "@line": {
     "description": "Shape type"
   },
-  "cornerRadius": "Rayon du coin",
+  "cornerRadius": "Rayon des angles",
   "topLeft": "En haut à gauche",
   "topRight": "En haut à droite",
   "bottomLeft": "En bas à gauche",
   "bottomRight": "En bas à droite",
-  "zoomPosition": "Position des commandes de l'appareil photo",
+  "zoomPosition": "Position des commandes de la caméra",
   "@zoomPosition": {
     "description": "Choose where the zoom controls appear"
   },
@@ -740,7 +752,7 @@
     "description": "Manage action"
   },
   "clearCaches": "Vider les caches",
-  "createCache": "Créer une cache",
+  "createCache": "Créer un cache",
   "thirdPartyLicenses": "Licences tierces",
   "syncing": "Synchronisation en cours...",
   "synced": "Synchronisé",
@@ -770,42 +782,42 @@
   "@offline": {
     "description": "Offline status"
   },
-  "localLatest": "Dernier jour local",
-  "connectionLatest": "Dernière connexion",
+  "localLatest": "La version locale est plus récente",
+  "connectionLatest": "La version distante est plus récente",
   "path": "Chemin d'accès",
   "@path": {
     "description": "Path property"
   },
   "folderSynced": "Dossier synchronisé",
   "syncRootDirectory": "Synchroniser le répertoire racine",
-  "stylus": "Stylus",
-  "penOnlyInput": "Stylus only input",
+  "stylus": "Stylet",
+  "penOnlyInput": "Saisie au stylet uniquement",
   "@penOnlyInput": {
     "description": "Setting to enable stylus only input mode"
   },
   "penOnlyInputAutoDescription": "Active automatiquement le mode stylet uniquement quand un stylet est détecté. Ce paramètre ne dure que pour la session en cours.",
-  "penOnlyInputOnDescription": "Toujours rejeter la touche et la souris, n'accepter que l'entrée stylet.",
+  "penOnlyInputOnDescription": "Ignore toujours les gestes tactiles et la souris. Seule la saisie au stylet est acceptée.",
   "penOnlyInputOffDescription": "Accepter tous les types d'entrée, y compris le toucher, la souris et le stylet.",
   "automatic": "Automatique",
   "alwaysOn": "Toujours allumé",
   "alwaysOff": "Toujours éteint",
-  "showPenOnlyToggle": "Afficher uniquement le stylet",
+  "showPenOnlyToggle": "Afficher le bouton « Stylet uniquement »",
   "@showPenOnlyToggle": {
     "description": "Setting to show stylus only toggle button when stylus is detected"
   },
-  "inputGestures": "Input gestures",
+  "inputGestures": "Gestes de saisie",
   "inputGesturesDescription": "Vous permet de déplacer et de zoomer la toile avec des gestes tactiles, même si un outil de dessin est sélectionné.",
   "nativeTitleBar": "Barre de titre native",
   "mode": "Mode",
   "syncMode": "Mode de synchronisation",
-  "connection": "Raccordement",
+  "connection": "Connexion",
   "always": "Toujours",
   "@always": {
     "description": "Frequency"
   },
-  "noMobile": "Aucun mobile",
+  "noMobile": "Sans données mobiles",
   "syncModeAlwaysDescription": "Synchronise automatiquement les fichiers distants chaque fois qu'ils changent.",
-  "syncModeNoMobileDescription": "Synchronise automatiquement sauf sur les appareils mobiles, ce qui peut réduire l'utilisation des données mobiles.",
+  "syncModeNoMobileDescription": "Synchronise automatiquement, sauf si vous utilisez les données mobiles.",
   "manual": "Manuelle",
   "@manual": {
     "description": "Manual mode"
@@ -829,7 +841,7 @@
   "@pin": {
     "description": "Pin action"
   },
-  "unpin": "Unpin",
+  "unpin": "Désépingler",
   "@unpin": {
     "description": "Pin action"
   },
@@ -837,7 +849,7 @@
   "@element": {
     "description": "Element object"
   },
-  "painter": "Peintre",
+  "painter": "Outil de dessin",
   "@painter": {
     "description": "Painter object"
   },
@@ -874,7 +886,7 @@
     }
   },
   "startInFullScreen": "Démarrer en plein écran",
-  "inputs": "Inputs",
+  "inputs": "Périphériques de saisie",
   "@inputs": {
     "description": "Input settings"
   },
@@ -886,13 +898,13 @@
   "@touch": {
     "description": "Input device"
   },
-  "keyboard": "Keyboard",
+  "keyboard": "Clavier",
   "@keyboard": {
     "description": "Input device"
   },
   "shortcuts": "Raccourcis",
   "repeatedTapShortcuts": "Double et triple appui",
-  "repeatedTapShortcutsDescription": "L'attribution de n'importe quel raccourci dans cette section peut retarder les rotations normales et le début du dessin pour son entrée correspondante tandis que Butterfly vérifie plus de robinets. Déplacer assez loin reprend l'entrée normale sans attendre le délai d'attente du tapot. Définissez les raccourcis à la fois du double et du triple appui pour cette entrée sur None pour supprimer ce délai.",
+  "repeatedTapShortcutsDescription": "Si vous attribuez un raccourci ici, Butterfly attend d’éventuels appuis supplémentaires. Cela peut retarder un appui simple ou le début du tracé pour le mode de saisie concerné. Un mouvement suffisant met fin à l’attente. Pour supprimer ce délai, désactivez les deux raccourcis de double et de triple appui pour ce mode de saisie.",
   "middle": "Milieu",
   "@middle": {
     "description": "Mouse button"
@@ -901,7 +913,7 @@
   "@first": {
     "description": "Mouse button"
   },
-  "second": "Seconde",
+  "second": "Deuxième",
   "@second": {
     "description": "Mouse button"
   },
@@ -945,7 +957,7 @@
   "createPack": "Créer un pack",
   "editPack": "Modifier le pack",
   "packsDirectory": "Répertoire des paquets",
-  "stamp": "Médaille",
+  "stamp": "Tampon",
   "@stamp": {
     "description": "Stamp tool"
   },
@@ -971,9 +983,9 @@
   "components": "Composants",
   "waypoint": "Point de repère",
   "actions": "Actions",
-  "painters": "Peintres",
-  "breakingChangesTitle": "Changements en cours",
-  "breakingChangesMessage": "Il y a des modifications cassées dans cette version. Veuillez lire le journal des modifications avant de mettre à jour. La version actuelle du fichier est {version}, la nouvelle version est {newVersion}.",
+  "painters": "Outils de dessin",
+  "breakingChangesTitle": "Modifications incompatibles",
+  "breakingChangesMessage": "Cette version contient des modifications incompatibles avec les versions précédentes. Consultez le journal des modifications avant la mise à jour. La version actuelle du fichier est {version}, la nouvelle est {newVersion}.",
   "@breakingChangesMessage": {
     "placeholders": {
       "version": {
@@ -993,15 +1005,15 @@
   "paragraph": "Paragraphe",
   "fontFamily": "Famille de police",
   "smoothing": "Lissage",
-  "streamline": "Streamline",
+  "streamline": "Stabilisation du trait",
   "presentation": "Présentation",
   "simple": "Simple",
-  "createPresentation": "Create presentation",
+  "createPresentation": "Créer une présentation",
   "addSlide": "Ajouter une nouvelle diapositive",
   "updateSlide": "Mettre à jour la diapositive",
   "deleteSlide": "Supprimer la diapositive",
   "transitionDuration": "Durée de la transition",
-  "transitionDurationDescription": "Combien de temps prend la caméra pour passer à la diapositive suivante. Sur la dernière diapositive.",
+  "transitionDurationDescription": "Temps nécessaire à la caméra pour passer à la diapositive suivante. Sur la dernière diapositive, ce réglage s’applique à la transition vers la nouvelle diapositive que vous ajoutez.",
   "transitionDurationValue": "Transition {seconds}s",
   "@transitionDurationValue": {
     "placeholders": {
@@ -1010,13 +1022,13 @@
       }
     }
   },
-  "configureKeyframe": "Configure keyframe",
+  "configureKeyframe": "Configurer l’image clé",
   "addKeyframe": "Ajouter une image clé ici",
   "updateKeyframe": "Mise à jour depuis la caméra actuelle",
   "deleteKeyframe": "Supprimer l'image clé",
   "markAsSlide": "Marquer comme diapositive",
   "removeSlideMarker": "Supprimer le marqueur de diapositive",
-  "frameValue": "Frame {frame}",
+  "frameValue": "Image {frame}",
   "@frameValue": {
     "placeholders": {
       "frame": {
@@ -1024,7 +1036,7 @@
       }
     }
   },
-  "keyframeAtFrame": "Keyframe · Frame {frame}",
+  "keyframeAtFrame": "Image clé · Image {frame}",
   "@keyframeAtFrame": {
     "placeholders": {
       "frame": {
@@ -1058,7 +1070,7 @@
   "clearStyle": "Vider le style",
   "unknownImportType": "Type d'import inconnu",
   "sureImportTemplate": "Êtes-vous sûr de vouloir importer le modèle ?",
-  "frame": "Frame",
+  "frame": "Image",
   "@frame": {
     "description": "Frame object"
   },
@@ -1084,7 +1096,7 @@
   "exitPresentationDescription": "Appuyez sur la touche d'échappement ou glissez vers le bas pour quitter la présentation",
   "pausePresentation": "Mettre en pause la présentation",
   "pausePresentationDescription": "Appuyez sur l'écran ou appuyez sur la barre d'espace pour mettre en pause ou reprendre la présentation",
-  "keyframe": "Keyframe",
+  "keyframe": "Image clé",
   "endOfPresentation": "Vous avez atteint la fin de la présentation",
   "startOfPresentation": "Vous avez atteint le début de la présentation",
   "palettes": "Palettes",
@@ -1101,24 +1113,24 @@
   "@code": {
     "description": "Code block"
   },
-  "quote": "Devis",
+  "quote": "Citation",
   "@quote": {
     "description": "Quote block"
   },
-  "link": "Lier",
+  "link": "Lien",
   "@link": {
     "description": "Link object"
   },
   "checkbox": "Case à cocher",
   "deleted": "Supprimé",
-  "emphasis": "Emphasis",
-  "listBullet": "Lister les puces",
-  "strong": "Forte",
+  "emphasis": "Mise en valeur",
+  "listBullet": "Liste à puces",
+  "strong": "Gras",
   "@strong": {
     "description": "Strong emphasis"
   },
   "markdown": "Markdown",
-  "home": "Domicile",
+  "home": "Accueil",
   "@home": {
     "description": "Home screen"
   },
@@ -1127,10 +1139,11 @@
     "description": "Files list"
   },
   "sortBy": "Trier par",
+  "sortByName": "Trier par nom",
   "location": "Localisation",
   "whatsNew": "Quoi de neuf ?",
   "unstar": "Retirer des favoris",
-  "star": "Étoiles",
+  "star": "Ajouter aux favoris",
   "goUp": "Monter",
   "created": "Créé",
   "@created": {
@@ -1142,8 +1155,8 @@
   },
   "quickstart": "Démarrage rapide",
   "noTemplates": "Il n'y a actuellement aucun modèle disponible",
-  "importCorePack": "Importer le pack core",
-  "importCorePackDescription": "Importez le pack du noyau qui contient toutes les ressources de base pour commencer. Cela remplacera le pack du noyau actuel.",
+  "importCorePack": "Importer le pack de base",
+  "importCorePackDescription": "Importez le pack de base qui contient toutes les ressources nécessaires pour commencer. Le pack de base actuel sera remplacé.",
   "never": "Jamais",
   "@never": {
     "description": "Frequency"
@@ -1179,8 +1192,8 @@
   "sendBackward": "Envoyer vers l'arrière",
   "rotation": "Rotation",
   "rotationStep": "Étape de rotation",
-  "zoomStep": "Etape de zoom",
-  "zoomStepDescription": "Quantité utilisée par le zoom avant et le zoom arrière des raccourcis clavier. Les gestes de zoom continus utilisent leur propre réglage de sensibilité.",
+  "zoomStep": "Pas de zoom",
+  "zoomStepDescription": "Amplitude du zoom avant et arrière avec les raccourcis clavier. Les gestes de zoom continu ont leur propre réglage de sensibilité.",
   "direction": "Orientation",
   "onlyAvailableLargerScreen": "Disponible uniquement sur les écrans plus grands",
   "toolbarPosition": "Position de la barre d'outils",
@@ -1208,14 +1221,14 @@
   "insertBefore": "Insérer avant",
   "insertAfter": "Insérer après",
   "insertFirst": "Insérer d'abord",
-  "insertLast": "Insert last",
+  "insertLast": "Insérer le dernier élément",
   "paste": "Coller",
   "@paste": {
     "description": "Clipboard action"
   },
   "ascending": "Ascendant",
   "descending": "Descendant",
-  "imageScale": "Echelle de l'image",
+  "imageScale": "Échelle de l’image",
   "pdfScale": "Échelle PDF",
   "svgScale": "Échelle SVG",
   "noImageSelected": "Aucune image sélectionnée",
@@ -1258,7 +1271,7 @@
   "@page": {
     "description": "Page object"
   },
-  "iceServers": "Serveur ICE",
+  "iceServers": "Serveurs ICE",
   "collaboration": "Collaboration",
   "@collaboration": {
     "description": "Allow multiple people to edit the same note together"
@@ -1276,15 +1289,15 @@
   "showCursor": "Afficher les curseurs du collaborateur",
   "showCursorDescription": "Voyez où d'autres collaborateurs pointent sur la toile.",
   "showTemporary": "Afficher les aperçus en direct",
-  "showTemporaryDescription": "Voir les traits et les modifications des autres collaborateurs au fur et à mesure qu'ils fonctionnent, avant de finir. Peut affecter les performances sur des appareils ou des connexions plus lentes.",
-  "webRtc": "Web RTC",
-  "webSocket": "Web Socket",
+  "showTemporaryDescription": "Affiche les traits et les modifications des autres participants en temps réel, avant même qu’ils aient terminé. Peut ralentir l’application si l’appareil ou la connexion est lent.",
+  "webRtc": "WebRTC",
+  "webSocket": "WebSocket",
   "iceServer": "Serveur ICE",
   "port": "Port",
   "@port": {
     "description": "Port number"
   },
-  "type": "Type de texte",
+  "type": "Type",
   "@type": {
     "description": "Type property"
   },
@@ -1354,18 +1367,18 @@
   "@dav": {
     "description": "WebDAV"
   },
-  "eyeDropper": "Goutteur d'yeux",
+  "eyeDropper": "Pipette",
   "users": "Utilisateurs",
   "@users": {
     "description": "Users list"
   },
   "experiments": "Expériences",
-  "experimentsWarning": "Ces fonctionnalités sont expérimentales et peuvent changer, casser, ou disparaître à tout moment. Les activer peut causer des pertes d'instabilité ou de données. Continuez avec prudence. Veuillez signaler tout bogue.",
+  "experimentsWarning": "Ces fonctionnalités expérimentales peuvent changer, cesser de fonctionner ou disparaître à tout moment. Leur activation peut rendre l’application instable ou entraîner une perte de données. Faites preuve de prudence et signalez tout problème.",
   "address": "Adresse",
   "@address": {
     "description": "Address property"
   },
-  "spreadToPages": "Diffuser vers les pages",
+  "spreadToPages": "Répartir sur plusieurs pages",
   "rootDirectorySpecifiedDescription": "Le répertoire racine est spécifié. Tous les répertoires avancés seront relatifs à ce répertoire. Laissez vide pour désactiver ce type de répertoire.",
   "rootDirectoryNotSpecifiedDescription": "Le répertoire racine n'est pas spécifié. Un nom est requis. Tous les répertoires avancés seront absolus. Gardez-le vide pour désactiver ce type de répertoire.",
   "unsecureConnectionTitle": "Connexion non sécurisée",
@@ -1379,11 +1392,11 @@
     }
   },
   "continueAnyway": "Continuer quand même",
-  "zoomControl": "Contrôles de l'appareil photo",
+  "zoomControl": "Commandes de la caméra",
   "@zoomControl": {
     "description": "Show zoom controls in the canvas view"
   },
-  "showThumbnails": "Show thumbnails",
+  "showThumbnails": "Afficher les miniatures",
   "@showThumbnails": {
     "description": "Show thumbnails for notes in the file list"
   },
@@ -1391,18 +1404,18 @@
   "@showNavigatorPreviews": {
     "description": "Show cached preview thumbnails in the areas and pages navigators"
   },
-  "showNavigatorPreviewsDescription": "Afficher les vignettes d'aperçu en cache dans les zones et les navigateurs de pages",
+  "showNavigatorPreviewsDescription": "Affiche les vignettes en cache dans les navigateurs de zones et de pages.",
   "highContrast": "Contraste élevé",
   "@highContrast": {
     "description": "Use stronger contrast in the app theme"
   },
   "shouldANumber": "Cette valeur doit être un nombre valide",
   "createAreas": "Créer des zones",
-  "autosave": "Autosave",
+  "autosave": "Enregistrement automatique",
   "@autosave": {
     "description": "Choose how changes are saved"
   },
-  "invert": "Invert",
+  "invert": "Inverser",
   "@invert": {
     "description": "Invert action"
   },
@@ -1425,7 +1438,7 @@
   "@smoothNavigation": {
     "description": "Reduce the amount of rendering work while navigating"
   },
-  "edgePanAreaSwitching": "Changement de zone de la bordure",
+  "edgePanAreaSwitching": "Changer de zone au bord de la toile",
   "@edgePanAreaSwitching": {
     "description": "Switch areas when you pan near the edge of the canvas"
   },
@@ -1448,7 +1461,7 @@
   "@small": {
     "description": "Size value"
   },
-  "tiny": "Petit",
+  "tiny": "Très petit",
   "@tiny": {
     "description": "Size value"
   },
@@ -1467,7 +1480,7 @@
   "changeCollection": "Changer de collection",
   "collections": "Collections",
   "fullSelection": "Sélection complète",
-  "collection": "Collecte",
+  "collection": "Collection",
   "defaultCollection": "Collection par défaut",
   "scroll": "Défilement",
   "@scroll": {
@@ -1507,19 +1520,19 @@
       }
     }
   },
-  "colorToolbar": "Barre d'outils de couleur",
+  "colorToolbar": "Barre de couleurs",
   "yesButShowButtons": "Oui, mais afficher les boutons",
   "optionsPanelPosition": "Position du panneau des options",
   "hideDuration": "Cacher la durée",
   "animation": "Animation",
   "performance": "Performances",
-  "performanceDescription": "Optimisé pour l'utilisation de la vitesse et de la mémoire. Seule la partie visible de la note est cuite dans l'image.",
-  "normalDescription": "Balance la qualité et les performances. Passe une image couvrant 1,5 fois la zone visible, fournissant des transitions plus fluides lors du défilement.",
+  "performanceDescription": "Privilégie la rapidité et limite la mémoire utilisée. Seule la partie visible de la note est prérendue.",
+  "normalDescription": "Équilibre la qualité et les performances. Prérend une image couvrant 1,5 fois la zone visible pour fluidifier les transitions lors du défilement.",
   "high": "Élevé",
-  "highDescription": "Maximise la qualité au détriment des performances. Passe une image couvrant 2 fois la zone visible, assurant un rendu fluide même lors du défilement rapide ou du zoom.",
+  "highDescription": "Privilégie la qualité au détriment des performances. Prérend une image couvrant deux fois la zone visible pour conserver un affichage fluide, même lors d’un défilement ou d’un zoom rapide.",
   "extendedSliderRange": "Plage étendue",
   "imageCacheSize": "Taille du cache des images",
-  "imageCacheSizeDescription": "Limite la mémoire utilisée pour mettre en cache les images par document. Une plus grande cache peut rendre le défilement plus fluide. Automatique utilise la RAM de l'appareil pour choisir une limite.",
+  "imageCacheSizeDescription": "Limite la mémoire utilisée pour mettre les images en cache par document. Un cache plus grand peut fluidifier le défilement. Le mode automatique fixe la limite selon la mémoire vive de l’appareil.",
   "renderResolution": "Résolution du rendu",
   "translate": "Traduire",
   "@translate": {
@@ -1545,29 +1558,29 @@
     "description": "Offset property"
   },
   "end": "Fin",
-  "radius": "Radius",
+  "radius": "Rayon",
   "focalPoint": "Point focal",
   "useOffCenterStartPoint": "Utiliser un point de départ hors centre",
-  "focal": "Focal",
-  "focalRadius": "Focal radius",
+  "focal": "Foyer",
+  "focalRadius": "Rayon focal",
   "colorStops": "Arrêts de couleur",
   "addStop": "Ajouter un arrêt",
   "positionDependent": "Dépendant de la position",
-  "flipHorizontal": "Retourner horizontale",
+  "flipHorizontal": "Retourner horizontalement",
   "flipVertical": "Retourner verticalement",
-  "grayscale": "Grayscale",
+  "grayscale": "Niveaux de gris",
   "moveOnGesture": "Geste de déplacement",
   "exportAllFiles": "Exporter tous les fichiers",
   "restoreSettingsFromFile": "Restaurer les paramètres à partir du fichier",
   "resetAllSettings": "Réinitialiser tous les paramètres",
   "exportSettingsToFile": "Exporter les paramètres vers un fichier",
-  "barcode": "Barcode",
+  "barcode": "Code-barres",
   "@barcode": {
     "description": "Barcode object"
   },
   "barcodeType": "Type de code-barres",
-  "qrCode": "QR Code",
-  "dataMatrix": "Matrice de données",
+  "qrCode": "Code QR",
+  "dataMatrix": "Data Matrix",
   "code128": "Code 128",
   "defaultUserName": "Utilisateur {index}",
   "@defaultUserName": {
@@ -1580,30 +1593,30 @@
   },
   "moveLeft": "Déplacer vers la gauche",
   "moveRight": "Déplacer vers la droite",
-  "bundledPacks": "Coffrets groupés",
+  "bundledPacks": "Packs intégrés",
   "component": "Composant",
   "@component": {
     "description": "Component object"
   },
   "selectComponent": "Sélectionner un composant",
-  "bundlePackInDocument": "Pack de paquets dans le document",
-  "bundledPacksDescription": "Les packs groupés sont inclus dans le document et ne peuvent être utilisés que pour le partager avec le document. Les actifs ne peuvent être utilisés dans le document que si le pack est installé. Les paquets peuvent être installés en cliquant dessus.",
-  "fillAlpha": "Remplir l'alpha",
+  "bundlePackInDocument": "Intégrer le pack au document",
+  "bundledPacksDescription": "Les packs intégrés sont inclus dans le document uniquement pour être partagés avec celui-ci. Pour utiliser leurs ressources dans le document, installez les packs en cliquant dessus.",
+  "fillAlpha": "Opacité du remplissage",
   "packagedFile": "Fichier compressé",
   "rawFile": "Fichier brut",
   "webSocketDescription": "Votre périphérique héberge le serveur, de sorte que les collaborateurs ne peuvent se joindre que sur le même réseau ou depuis n'importe où si vous redirigez le port sur votre routeur.",
-  "swampDescription": "Vos messages sont acheminés à travers un serveur de relais sécurisé avec chiffrement de bout en bout. Une adresse de serveur swamp est nécessaire pour créer une session.",
-  "swampAccessToken": "Jeton d'accès aux marais",
-  "swampTokenRequired": "Jeton d'accès aux marais requis",
+  "swampDescription": "Vos messages transitent par un serveur relais sécurisé avec chiffrement de bout en bout. Pour créer une session, indiquez l’adresse d’un serveur Swamp.",
+  "swampAccessToken": "Jeton d’accès à Swamp",
+  "swampTokenRequired": "Un jeton d’accès à Swamp est nécessaire",
   "swampRememberToken": "Se souvenir du jeton pour ce serveur",
-  "swampTokenStorageFailed": "Impossible de mettre à jour le jeton d'accès aux marais enregistré.",
+  "swampTokenStorageFailed": "Impossible de mettre à jour le jeton d’accès à Swamp enregistré.",
   "createRawNote": "Créer une note brute",
   "polygon": "Polygone",
   "@polygon": {
     "description": "Polygon shape"
   },
-  "finishShape": "Finir la forme",
-  "submit": "Soumettre",
+  "finishShape": "Fermer la forme",
+  "submit": "Valider sans fermer",
   "@submit": {
     "description": "Submit action"
   },
@@ -1615,11 +1628,11 @@
   "@ignorePressure": {
     "description": "Choose how stylus pressure is handled"
   },
-  "ignoreFirstPressureDescription": "Ignore la première lecture de pression, qui peut être inexacte sur certains stylus.",
+  "ignoreFirstPressureDescription": "Ignore la première mesure de pression, parfois imprécise sur certains stylets.",
   "ignorePressureNeverDescription": "Utilise toutes les lectures de pression du stylet.",
-  "ignorePressureAlwaysDescription": "Ignore la pression et traite le stylet comme une pression complète.",
+  "ignorePressureAlwaysDescription": "Ignore la pression mesurée et utilise toujours la pression maximale du stylet.",
   "temporary": "Temporaire",
-  "simpleToolbarVisibility": "Visibilité simple de la barre d'outils",
+  "simpleToolbarVisibility": "Visibilité de la barre d’outils simplifiée",
   "@simpleToolbarVisibility": {
     "description": "Choose when the simplified toolbar is shown"
   },
@@ -1636,13 +1649,13 @@
     "description": "Save status"
   },
   "readOnly": "Lecture seule",
-  "saveDelayed": "Enregistrer en retard",
+  "saveDelayed": "Enregistrement différé",
   "unsaved": "Non sauvegardé",
   "@unsaved": {
     "description": "Save status"
   },
   "pdfEmptyDescription": "Il n'y a actuellement aucune zone à exporter. Veuillez sélectionner au moins une zone en utilisant le bouton plus en haut à droite ou ajouter toutes les zones de la page en cours ou à partir du document entier ci-dessous.",
-  "densityMaximize": "Maximiser",
+  "densityMaximize": "Agrandir",
   "@densityMaximize": {
     "description": "Density value"
   },
@@ -1650,14 +1663,14 @@
   "clickToSave": "Cliquez pour enregistrer",
   "toolbars": "Barres d'outils",
   "logs": "Journaux",
-  "ruledSimple": "Simplifiez-vous",
-  "ruledSimpleDark": "Noir ruiné simple",
-  "quadSimple": "Quadruple simple",
-  "quadSimpleDark": "Quad simple foncé",
-  "redLinedRuled": "Règle en ligne rouge",
-  "redLinedRuledDark": "La ligne rouge a régné sombre",
-  "redLinedQuad": "Quad en ligne rouge",
-  "redLinedQuadDark": "Quad rouge foncé",
+  "ruledSimple": "Ligné simple",
+  "ruledSimpleDark": "Ligné simple sombre",
+  "quadSimple": "Quadrillé simple",
+  "quadSimpleDark": "Quadrillé simple sombre",
+  "redLinedRuled": "Ligné avec marge rouge",
+  "redLinedRuledDark": "Ligné sombre avec marge rouge",
+  "redLinedQuad": "Quadrillé avec marge rouge",
+  "redLinedQuadDark": "Quadrillé sombre avec marge rouge",
   "noItemSelected": "Aucun élément sélectionné",
   "areaAsInitial": "Ouvrir la zone en vue initiale",
   "swap": "Permuter",
@@ -1665,7 +1678,7 @@
     "description": "Two elements swap their positions"
   },
   "hideFileExtension": "Masquer l'extension de fichier",
-  "aspectRatioHint": "eg. 16:9 or 1.5",
+  "aspectRatioHint": "Par ex. 16:9 ou 1,5",
   "@aspectRatioHint": {
     "description": "Hint text for aspect ratio input"
   },
@@ -1689,9 +1702,9 @@
       }
     }
   },
-  "holdShortcuts": "Maintenir les raccourcis",
-  "holdShortcutsDescription": "Maintenez une touche enfoncée pour basculer temporairement vers un autre outil. Relâchez les commutateurs de touches vers l'outil précédent.",
-  "key": "Clés",
+  "holdShortcuts": "Raccourcis par appui prolongé",
+  "holdShortcutsDescription": "Maintenez une touche enfoncée pour changer temporairement d’outil. Relâchez-la pour revenir à l’outil précédent.",
+  "key": "Touche",
   "bringMovedElementsToFront": "Apporter les éléments déplacés à l'avant",
   "addTool": "Ajouter un outil",
   "nextPage": "Page suivante",
@@ -1702,13 +1715,13 @@
   "persistentStateViewport": "Position de la vue et zoom",
   "persistentStateSelectedTool": "Outil sélectionné",
   "persistentStateMaxRecords": "Nombre maximum d'enregistrements stockés",
-  "persistentStateDeleteOlderThanDays": "Supprimer les enregistrements plus anciens que les jours",
+  "persistentStateDeleteOlderThanDays": "Supprimer les entrées de plus de (jours)",
   "persistentStateCleanup": "Nettoyer les états stockés",
   "persistentStateCleanupDescription": "Supprimer les enregistrements antérieurs aux limites ci-dessus",
   "persistentStateCleanupInProgress": "Nettoyage en cours...",
   "persistentStateDefaultLocks": "Verrous par défaut",
   "persistentStateDefaultLocksDescription": "Appliquer ces verrous lorsqu'un document n'a pas d'état enregistré",
-  "persistentStateCleanupFeedback": "{locations, plural, =1{Nettoyé 1 emplacement de stockage} other{Nettoyé {locations} emplacements de stockage}}; {records, plural, =1{a enlevé 1 record} other{enlevé {records} records}}.",
+  "persistentStateCleanupFeedback": "{locations, plural, =1{1 emplacement de stockage nettoyé} other{{locations} emplacements de stockage nettoyés}}. {records, plural, =1{1 enregistrement supprimé} other{{records} enregistrements supprimés}}.",
   "@persistentStateCleanupFeedback": {
     "placeholders": {
       "locations": {
@@ -1719,23 +1732,24 @@
       }
     }
   },
+  "webManualSaveDescription": "Dans l’application web, enregistrez vos notes locales manuellement. L’enregistrement automatique est désactivé, car il peut interrompre brièvement la saisie.",
   "autosaveEnabledDescription": "Sauvegarde les modifications automatiquement au fur et à mesure que vous travaillez.",
   "autosaveDelayedDescription": "Enregistre automatiquement les modifications après le délai sélectionné.",
   "autosaveShowButtonDescription": "Sauvegarde automatiquement et garde le bouton de sauvegarde visible.",
   "autosaveDisabledDescription": "Enregistre uniquement lorsque vous utilisez la commande de sauvegarde.",
-  "hideCursorWhileDrawingDescription": "Masque le pointeur de la souris pendant que vous dessinez, donc il ne couvre pas votre tracé.",
-  "onStartupHomeScreenDescription": "Ouvre l'écran d'accueil lorsque le papillon démarre.",
-  "onStartupLastNoteDescription": "Réouvre votre note la plus récente au démarrage du papillon.",
-  "onStartupNewNoteDescription": "Crée une nouvelle note au démarrage du papillon.",
+  "hideCursorWhileDrawingDescription": "Masque le pointeur de la souris pendant que vous dessinez pour qu’il ne recouvre pas votre trait.",
+  "onStartupHomeScreenDescription": "Affiche l’écran d’accueil au démarrage de Butterfly.",
+  "onStartupLastNoteDescription": "Rouvre la dernière note utilisée au démarrage de Butterfly.",
+  "onStartupNewNoteDescription": "Crée une note au démarrage de Butterfly.",
   "floatingEditor": "Éditeur flottant",
-  "floatingEditorDescription": "Flotte les commandes de l'éditeur sur la toile sur les écrans larges.",
-  "smoothNavigationDescription": "Rend la panne et le zoom plus lisse en simplifiant la toile pendant son déplacement.",
-  "edgePanAreaSwitchingDescription": "Bascule vers une zone voisine lorsque vous faites une casserole près du bord de la toile.",
+  "floatingEditorDescription": "Sur les grands écrans, les commandes de l’éditeur flottent au-dessus de la toile.",
+  "smoothNavigationDescription": "Fluidifie le déplacement et le zoom en simplifiant l’affichage de la toile pendant les mouvements.",
+  "edgePanAreaSwitchingDescription": "Passe à une zone voisine lorsque vous déplacez la vue près du bord de la toile.",
   "collaborationDescription": "Permet à plusieurs personnes de modifier la même note ensemble en temps réel.",
-  "verbose": "Verbose",
+  "verbose": "Détaillé",
   "showVerboseLogsDescription": "Inclut des messages de diagnostic détaillés dans la vue journal et la console. Ces messages peuvent aider lors du dépannage d'un problème.",
-  "bringMovedElementsToFrontDescription": "Place un élément au-dessus des éléments qui se chevauchent après le déplacer.",
-  "persistenceDocumentStatesDescription": "Contrôle quelles parties de votre espace de travail se rapportent à chaque note, comme la page courante, le zoom et l'outil sélectionné.",
+  "bringMovedElementsToFrontDescription": "Place l’élément déplacé au-dessus des éléments qu’il chevauche.",
+  "persistenceDocumentStatesDescription": "Choisissez ce que Butterfly mémorise pour chaque note, comme la page actuelle, le niveau de zoom et l’outil sélectionné.",
   "persistentStatesEnabledDescription": "Stocker les informations d'état du document entre les sessions de l'application",
   "persistentStateCurrentPageDescription": "Se souvenir de la page en cours lors de la réouverture d'un fichier",
   "persistentStateViewportDescription": "Se souvenir de la position de la fenêtre, du zoom et de la rotation de chaque page",
@@ -1751,27 +1765,27 @@
   "contentViewportDescription": "Limite la distance à laquelle vous pouvez vous éloigner du contenu de votre note.",
   "limitViewportPositiveDescription": "Garde la toile dans la zone à droite et au-dessous de son point de départ.",
   "startInFullScreenDescription": "Ouvre Butterfly en mode plein écran lorsque pris en charge.",
-  "designDescription": "Modifie le style visuel global du papillon sans changer si l'application utilise des couleurs claires ou sombres.",
-  "platformThemeDescription": "Vous permet d'utiliser la mise en page du bureau ou du mobile au lieu de la mise en page Butterfly choisit normalement pour votre appareil.",
+  "designDescription": "Modifie l’apparence de Butterfly sans changer le mode clair ou sombre.",
+  "platformThemeDescription": "Utilisez la disposition pour ordinateur ou mobile à la place de celle que Butterfly choisit automatiquement pour votre appareil.",
   "densityDescription": "Modifie l'espacement et la taille des éléments de l'interface. Cela ne modifie pas la taille du contenu de votre note.",
-  "highContrastDescription": "Utilise des différences de couleurs plus fortes pour rendre les contrôles et le texte plus facile à distinguer.",
+  "highContrastDescription": "Renforce les contrastes de couleur pour mieux distinguer les commandes et le texte.",
   "nativeTitleBarDescription": "Utilise la barre de titre standard de la fenêtre de votre système d'exploitation au lieu de la barre de titre personnalisée de Butterfly.",
   "propertiesDescription": "Choisit où le panneau pour éditer l'outil ou l'élément sélectionné apparaît.",
   "navigationRailDescription": "Affiche une barre de navigation permanente sur les écrans larges pour un accès plus rapide aux sections de l'application.",
   "optionsPanelPositionDescription": "Choisir si les options de l'outil apparaissent au-dessus ou en dessous de la toile.",
   "simpleToolbarVisibilityDescription": "Contrôle quand la petite barre d'outils simplifiée apparaît lors de l'édition d'une note.",
-  "penOnlyInputDescription": "Empêche les marques accidentelles de votre main ou de votre souris en choisissant lorsque seule la saisie du stylet peut être dessinée.",
-  "showPenOnlyToggleDescription": "Affiche un changement rapide de style seulement dans l'éditeur après que Butterfly ait détecté un stylet.",
-  "ignorePressureDescription": "Contrôle si la pression du stylet modifie le coup et contourne les lectures de pression inexactes de certains stylus.",
+  "penOnlyInputDescription": "Évitez les traces accidentelles de la main ou de la souris en choisissant quand seul le stylet peut dessiner.",
+  "showPenOnlyToggleDescription": "Affiche un commutateur « Stylet uniquement » dans l’éditeur dès que Butterfly détecte un stylet.",
+  "ignorePressureDescription": "Détermine si la pression du stylet modifie le trait et permet de pallier les mesures de pression imprécises de certains stylets.",
   "moveOnGestureDescription": "Permet aux gestes tactiles de déplacer la toile au lieu d'interagir avec le contenu de la note.",
   "spreadPagesDescription": "Divise l'importation de plusieurs pages sur des pages distinctes au lieu de tout placer sur une seule page.",
   "shear": "Cisaillement",
   "resetRotation": "Réinitialiser la rotation",
   "temporaryOnMobile": "Temporaire sur mobile",
   "cameraControlsVisibilityDescription": "Afficher temporairement les commandes de zoom et de rotation sur mobile, les masquer, les afficher temporairement sur tous les appareils, ou toujours les afficher. Les commandes temporaires s'estompent après 5 secondes sans zoomer, pivoter ou interagir avec les commandes.",
-  "zoomPanelControls": "Disposition des commandes de l'appareil photo",
+  "zoomPanelControls": "Disposition des commandes de la caméra",
   "zoomPanelControlsDescription": "Afficher les curseurs, champs de texte et boutons indépendamment pour le zoom et la rotation. Désélectionnez toutes les options pour ne conserver que les boutons de réinitialisation.",
-  "zoomPanelFull": "Plein (curseur, champ de texte et boutons)",
+  "zoomPanelFull": "Complet (curseur, champ de texte et boutons)",
   "zoomPanelSliderInput": "Curseur et champ texte",
   "zoomPanelSlider": "Curseur",
   "zoomPanelInputButtons": "Champ de texte et boutons",
@@ -1781,11 +1795,11 @@
   "rotationDisplay": "Affichage de la rotation",
   "rotationDisplayDescription": "Choisissez quand la ligne de rotation apparaît au-dessus du zoom. Cela ne change pas les gestes de rotation ou les raccourcis.",
   "whenRotated": "En rotation",
-  "hidden": "Hidden",
+  "hidden": "Masqué",
   "rotateCanvasByDragging": "Faire pivoter la toile en faisant glisser",
   "proportionalResizing": "Redimensionnement proportionnel",
   "keepAspectRatio": "Conserver le ratio d'aspect",
-  "scaleStrokeWidths": "Echelle de la largeur des traits",
+  "scaleStrokeWidths": "Adapter l’épaisseur des traits à l’échelle",
   "currentView": "Vue actuelle",
   "images": "Images",
   "exportAs": "Exporter en tant que",
@@ -1812,8 +1826,8 @@
   "allPagesInNote": "Toutes les pages dans la note",
   "allAreasOnPage": "Toutes les zones de la page courante",
   "allAreasInNote": "Toutes les zones dans la note",
-  "iconExportSize": "ICO et CUR requièrent une largeur et une hauteur de pixel au maximum 256. Réduisez la taille ou la résolution de rendu.",
-  "pvrExportSize": "Le PVR nécessite une image carrée avec deux dimensions de puissance de deux pixels, au moins 8 × 8.",
+  "iconExportSize": "Les formats ICO et CUR exigent une largeur et une hauteur de 256 pixels maximum. Réduisez la taille ou la résolution de rendu.",
+  "pvrExportSize": "Le format PVR exige une image carrée d’au moins 8 × 8 pixels, dont le côté mesure une puissance de deux en pixels.",
   "pdfExportSummary": "{count, plural, =1{1 page · Un PDF} other{{count} pages · Un PDF}}",
   "@pdfExportSummary": {
     "placeholders": {
@@ -1822,7 +1836,7 @@
       }
     }
   },
-  "imageExportSummary": "{count, plural, =1{1 {format} image} other{{count} {format} images}}",
+  "imageExportSummary": "{count, plural, =1{1 image {format}} other{{count} images {format}}}",
   "@imageExportSummary": {
     "placeholders": {
       "count": {

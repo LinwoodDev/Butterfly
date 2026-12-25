@@ -6,51 +6,51 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 import {Monitor, Plus, TextT, Faders, Folder, Stack, SignOut, SignIn, Trash, Export, PlusCircle, Door, DotsThreeVertical} from "@phosphor-icons/react";
 import logo from '/public/img/logo.svg';
 
-## Introduction
+## บทนำ
 
-![Area](area.png)
+![พื้นที่](area.png)
 
-Areas are a way to create sections of the canvas. Areas have many useful features, such as the ability to export only the contents of an area, as if it was a separate page. You can also "enter" an area, which restricts editing tools to the area, allowing you to safely work in the area without affecting anything outside of it.
+พื้นที่ช่วยแบ่งผืนผ้าใบออกเป็นส่วน ๆ พื้นที่มีฟีเจอร์ที่เป็นประโยชน์มากมาย เช่น ส่งออกเฉพาะเนื้อหาในพื้นที่เสมือนเป็นหน้าแยก คุณยัง “เข้า” พื้นที่เพื่อจำกัดเครื่องมือแก้ไขให้อยู่ภายในพื้นที่ได้ จึงทำงานได้อย่างปลอดภัยโดยไม่กระทบสิ่งที่อยู่นอกพื้นที่
 
-## Creating Areas
+## สร้างพื้นที่
 
-With the [<Monitor className="inline-icon"/> Area tool](../tools/area) selected, draw a rectangle anywhere on the canvas to define a new area. If you do not have the Area tool on your toolbar, see [Customizing the Toolbar](../intro#customizing-the-toolbar).
+เลือก[<Monitor className="inline-icon"/> เครื่องมือพื้นที่](../tools/area) แล้ววาดสี่เหลี่ยมผืนผ้าที่ใดก็ได้บนผืนผ้าใบเพื่อกำหนดพื้นที่ใหม่ หากแถบเครื่องมือไม่มีเครื่องมือพื้นที่ ให้ดู[การปรับแต่งแถบเครื่องมือ](../intro#customizing-the-toolbar)
 
-After creating an area, you can activate its features using the [Context Menu](#the-context-menu).
+เมื่อสร้างพื้นที่แล้ว คุณใช้ฟีเจอร์ต่าง ๆ ได้ผ่าน[เมนูบริบท](#the-context-menu)
 
-## The Context Menu \{#the-context-menu\}
+## เมนูตามบริบท \{#the-context-menu\}
 
 <Tabs syncKey="platform">
-    <TabItem label="Desktop">
-    You can open the context menu by either right-clicking an area or using the <Monitor className="inline-icon"/> Area section of the Navigator on the left side of the screen.
+    <TabItem label="เดสก์ท็อป">
+    เปิดเมนูบริบทโดยคลิกขวาที่พื้นที่ หรือใช้ส่วน <Monitor className="inline-icon"/> พื้นที่ ในตัวนำทางทางซ้ายของหน้าจอ
     </TabItem>
-    <TabItem label="Tablet">
-    You can open the context menu by either long-tapping an area or using the <Monitor className="inline-icon"/> Area section of the Navigator on the left side of the screen.
+    <TabItem label="แท็บเล็ต">
+    เปิดเมนูบริบทโดยแตะพื้นที่ค้างไว้ หรือใช้ส่วน <Monitor className="inline-icon"/> พื้นที่ ในตัวนำทางทางซ้ายของหน้าจอ
     </TabItem>
-    <TabItem label="Mobile">
-    You can open the context menu by either long-tapping an area or using the <Monitor className="inline-icon"/> Area section in the <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly menu.
+    <TabItem label="มือถือ">
+    เปิดเมนูบริบทโดยแตะพื้นที่ค้างไว้ หรือใช้ส่วน <Monitor className="inline-icon"/> พื้นที่ ในเมนู <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly
     </TabItem>
 </Tabs>
 
-The context menu has the following options:
+เมนูบริบทมีตัวเลือกดังนี้
 
-- <TextT className="inline-icon"/> `Rename` - Change the name of the area.
-- <SignIn className="inline-icon"/> `Enter the area` - Activate the area, restricting edits to only the contents contained in the area. After entering an area, select this option again to exit it.
-- <Trash className="inline-icon"/> `Delete` - Delete the area. This does **not** delete the content within the area.
-- <Faders className="inline-icon"/> `Properties` - Change the dimensions of the area.
-- <Folder className="inline-icon"/> `Change collection` - Change which [collection](../tools/collection) the area belongs to.
-- <Stack className="inline-icon"/> `Convert to layer` - Move the contents of the area to a new [layer](../layers).
-- <Export className="inline-icon"/> `Export` - Export the content of the selected area. See [Exporting](../exporting/) for other output formats.
-- <PlusCircle className="inline-icon"/> `Add to pack` - Add the area to a [pack](../pack).
+- <TextT className="inline-icon"/> `เปลี่ยนชื่อ` - เปลี่ยนชื่อพื้นที่
+- <SignIn className="inline-icon"/> `เข้าสู่พื้นที่` - เปิดใช้พื้นที่เพื่อจำกัดการแก้ไขเฉพาะเนื้อหาภายใน เมื่อเข้าพื้นที่แล้ว ให้เลือกตัวเลือกนี้อีกครั้งเพื่อออก
+- <Trash className="inline-icon"/> `ลบ` - ลบพื้นที่ การทำเช่นนี้จะ**ไม่**ลบเนื้อหาในพื้นที่
+- <Faders className="inline-icon"/> `คุณสมบัติ` - เปลี่ยนขนาดพื้นที่
+- <Folder className="inline-icon"/> `เปลี่ยนคอลเล็กชัน` - เปลี่ยน[คอลเล็กชัน](../tools/collection)ที่มีพื้นที่นี้อยู่
+- <Stack className="inline-icon"/> `แปลงเป็นเลเยอร์` - ย้ายเนื้อหาของพื้นที่ไปยัง[เลเยอร์](../layers)ใหม่
+- <Export className="inline-icon"/> `ส่งออก` - ส่งออกเนื้อหาของพื้นที่ที่เลือก ดูรูปแบบผลลัพธ์อื่นได้ที่[การส่งออก](../exporting/)
+- <PlusCircle className="inline-icon"/> `เพิ่มลงในแพ็ก` - เพิ่มพื้นที่ลงใน[แพ็ก](../pack)
 
-## Exiting an Area
+## ออกจากพื้นที่
 
-After entering an area, you can leave it by doing any of the following:
+เมื่อเข้าพื้นที่แล้ว คุณออกได้ด้วยวิธีใดวิธีหนึ่งดังนี้
 
-- Tap the <SignOut className="inline-icon"/> button in the app bar.
-- Tap the <SignOut className="inline-icon"/> button in the <Monitor className="inline-icon"/> Area section of the Navigator.
-- Select the <Monitor className="inline-icon"/> Area tool, open the context menu, and then tap <SignOut className="inline-icon"/> Exit the Area.
+- แตะปุ่ม <SignOut className="inline-icon"/> บนแถบแอป
+- แตะปุ่ม <SignOut className="inline-icon"/> ในส่วน <Monitor className="inline-icon"/> พื้นที่ ของตัวนำทาง
+- เลือกเครื่องมือ <Monitor className="inline-icon"/> พื้นที่ เปิดเมนูบริบท แล้วแตะ <SignOut className="inline-icon"/> ออกจากพื้นที่
 
-## Configuring the Area Tool
+## ตั้งค่าเครื่องมือพื้นที่
 
-You can configure the Area tool by selecting the <Monitor className="inline-icon"/> Area tool in the toolbar and then clicking it again. See [Area Tool: Configuration](../tools/area#configuration) for more information.
+ตั้งค่าเครื่องมือพื้นที่โดยเลือกเครื่องมือ <Monitor className="inline-icon"/> พื้นที่ บนแถบเครื่องมือแล้วคลิกอีกครั้ง ดูรายละเอียดที่[เครื่องมือพื้นที่และการตั้งค่า](../tools/area#configuration)

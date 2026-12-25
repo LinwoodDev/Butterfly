@@ -1,32 +1,32 @@
 ---
-title: Area tool
+title: כלי «אזור»
 ---
 
-The area tool allows you to create, edit and remove areas.
+כלי האזור מאפשר ליצור אזורים, לערוך אותם ולהסירם.
 
-For an overview of how areas work, see [Areas](../../areas).
+לסקירה של אופן הפעולה של אזורים ראו [אזורים](../../areas).
 
 ## פעולות
 
-|         עכבר        |      מגע     |       Action      |
-| :-----------------: | :----------: | :---------------: |
-| Left click and drag | Tap and drag | Create a new area |
-|     Middle click    |  Two fingers |    Move canvas    |
-|     Right click     |   Long tap   |     Edit area     |
+|         עכבר        |      מגע     |      פעולה      |
+| :-----------------: | :----------: | :-------------: |
+| לחיצה שמאלית וגרירה |  הקשה וגרירה |  יצירת אזור חדש |
+|     לחיצה אמצעית    |  שתי אצבעות  | הזזת משטח הציור |
+|     לחיצה ימנית     | לחיצה ממושכת |    עריכת אזור   |
 
-## Configuration {#configuration}
+## הגדרות {#configuration}
 
-|           Property |  Default | תיאור                                                                                                                                                                                                                                                                                                                                                                                                            |
-| -----------------: | :------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|             בקש שם |   false  | Whether a name prompt will appear before creation.                                                                                                                                                                                                                                                                                                                                               |
-|              Color | לא הוגדר | Optional color used to display the area.                                                                                                                                                                                                                                                                                                                                                         |
-| הגדרות קבועות מראש |   none   | Size and aspect ratio presets in the area size controls.                                                                                                                                                                                                                                                                                                                                         |
-|               רוחב |    `0`   | The fixed width for new areas. If set to `0`, this setting will be ignored.                                                                                                                                                                                                                                                                                                      |
-|               גובה |    `0`   | The fixed height for new areas. If set to `0`, this setting will be ignored.                                                                                                                                                                                                                                                                                                     |
-|      יחס גובה-רוחב |    `0`   | The fixed aspect ratio for new areas. Select a preset from the segmented control or enter a custom value in the input field. An aspect ratio is defined as width / height, so values less than `1` will be taller than they are wide, and values greater than `1` will be wider than they are tall. If set to `0`, this setting will be ignored. |
+|             מאפיין | ברירת מחדל | תיאור                                                                                                                                                                                                                                                                                                                               |
+| -----------------: | :--------: | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|             בקש שם |    false   | האם להציג בקשה להזנת שם לפני היצירה.                                                                                                                                                                                                                                                                                |
+|                צבע |  לא הוגדר  | צבע אופציונלי להצגת האזור.                                                                                                                                                                                                                                                                                          |
+| הגדרות קבועות מראש |     ללא    | הגדרות מוכנות לגודל וליחס הממדים בפקדי גודל האזור.                                                                                                                                                                                                                                                                  |
+|               רוחב |     `0`    | הרוחב הקבוע לאזורים חדשים. אם הערך הוא `0`, היישום יתעלם מהגדרה זו.                                                                                                                                                                                                                                 |
+|               גובה |     `0`    | הגובה הקבוע לאזורים חדשים. אם הערך הוא `0`, היישום יתעלם מהגדרה זו.                                                                                                                                                                                                                                 |
+|          יחס ממדים |     `0`    | יחס הממדים הקבוע לאזורים חדשים. בחרו הגדרה מוכנה בפקד המפוצל או הזינו ערך משלכם בשדה הקלט. יחס הממדים הוא הרוחב חלקי הגובה. בערכים נמוכים מ־`1` הגובה גדול מהרוחב, ובערכים גבוהים מ־`1` הרוחב גדול מהגובה. אם הערך הוא `0`, היישום יתעלם מהגדרה זו. |
 
-There are three aspect ratio presets:
+יש שלוש הגדרות מוכנות ליחס הממדים:
 
-- Square (1:1)
-- Page portrait (1/sqrt(2)) - This is the default aspect ratio of an A4 page in portrait mode.
-- Page landscape (sqrt(2)) - This is the default aspect ratio of an A4 page in landscape mode.
+- ריבוע (1:1)
+- עמוד לאורך (1/sqrt(2)) – יחס הממדים המוגדר כברירת מחדל לעמוד A4 לאורך.
+- עמוד לרוחב (sqrt(2)) – יחס הממדים המוגדר כברירת מחדל לעמוד A4 לרוחב.

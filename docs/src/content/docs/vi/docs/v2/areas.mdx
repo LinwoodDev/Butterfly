@@ -6,51 +6,51 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 import {Monitor, Plus, TextT, Faders, Folder, Stack, SignOut, SignIn, Trash, Export, PlusCircle, Door, DotsThreeVertical} from "@phosphor-icons/react";
 import logo from '/public/img/logo.svg';
 
-## Introduction
+## Giới thiệu
 
-![Area](area.png)
+![Khu vực](area.png)
 
-Areas are a way to create sections of the canvas. Areas have many useful features, such as the ability to export only the contents of an area, as if it was a separate page. You can also "enter" an area, which restricts editing tools to the area, allowing you to safely work in the area without affecting anything outside of it.
+Khu vực giúp chia vùng vẽ thành nhiều phần. Khu vực có nhiều tính năng hữu ích, chẳng hạn như chỉ xuất nội dung của một khu vực như thể đó là một trang riêng. Bạn cũng có thể “vào” một khu vực để giới hạn các công cụ chỉnh sửa trong khu vực đó và yên tâm làm việc mà không ảnh hưởng đến bên ngoài.
 
-## Creating Areas
+## Tạo khu vực
 
-With the [<Monitor className="inline-icon"/> Area tool](../tools/area) selected, draw a rectangle anywhere on the canvas to define a new area. If you do not have the Area tool on your toolbar, see [Customizing the Toolbar](../intro#customizing-the-toolbar).
+Chọn [<Monitor className="inline-icon"/> công cụ Khu vực](../tools/area) rồi vẽ một hình chữ nhật ở bất kỳ đâu trên vùng vẽ để xác định khu vực mới. Nếu thanh công cụ chưa có công cụ Khu vực, hãy xem [Tùy chỉnh thanh công cụ](../intro#customizing-the-toolbar).
 
-After creating an area, you can activate its features using the [Context Menu](#the-context-menu).
+Sau khi tạo khu vực, bạn có thể sử dụng các tính năng của khu vực qua [menu ngữ cảnh](#the-context-menu).
 
-## The Context Menu \{#the-context-menu\}
+## Trình đơn ngữ cảnh \{#the-context-menu\}
 
 <Tabs syncKey="platform">
-    <TabItem label="Desktop">
-    You can open the context menu by either right-clicking an area or using the <Monitor className="inline-icon"/> Area section of the Navigator on the left side of the screen.
+    <TabItem label="Máy tính">
+    Để mở menu ngữ cảnh, hãy nhấp chuột phải vào một khu vực hoặc dùng mục <Monitor className="inline-icon"/> Khu vực trong trình điều hướng bên trái màn hình.
     </TabItem>
-    <TabItem label="Tablet">
-    You can open the context menu by either long-tapping an area or using the <Monitor className="inline-icon"/> Area section of the Navigator on the left side of the screen.
+    <TabItem label="Máy tính bảng">
+    Để mở menu ngữ cảnh, hãy nhấn giữ một khu vực hoặc dùng mục <Monitor className="inline-icon"/> Khu vực trong trình điều hướng bên trái màn hình.
     </TabItem>
-    <TabItem label="Mobile">
-    You can open the context menu by either long-tapping an area or using the <Monitor className="inline-icon"/> Area section in the <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly menu.
+    <TabItem label="Điện thoại">
+    Để mở menu ngữ cảnh, hãy nhấn giữ một khu vực hoặc dùng mục <Monitor className="inline-icon"/> Khu vực trong menu <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly.
     </TabItem>
 </Tabs>
 
-The context menu has the following options:
+Menu ngữ cảnh có các tùy chọn sau.
 
-- <TextT className="inline-icon"/> `Rename` - Change the name of the area.
-- <SignIn className="inline-icon"/> `Enter the area` - Activate the area, restricting edits to only the contents contained in the area. After entering an area, select this option again to exit it.
-- <Trash className="inline-icon"/> `Delete` - Delete the area. This does **not** delete the content within the area.
-- <Faders className="inline-icon"/> `Properties` - Change the dimensions of the area.
-- <Folder className="inline-icon"/> `Change collection` - Change which [collection](../tools/collection) the area belongs to.
-- <Stack className="inline-icon"/> `Convert to layer` - Move the contents of the area to a new [layer](../layers).
-- <Export className="inline-icon"/> `Export` - Export the content of the selected area. See [Exporting](../exporting/) for other output formats.
-- <PlusCircle className="inline-icon"/> `Add to pack` - Add the area to a [pack](../pack).
+- <TextT className="inline-icon"/> `Đổi tên` - Thay đổi tên khu vực.
+- <SignIn className="inline-icon"/> `Vào khu vực` - Kích hoạt khu vực, chỉ cho phép chỉnh sửa nội dung bên trong. Sau khi vào khu vực, chọn lại mục này để thoát.
+- <Trash className="inline-icon"/> `Xóa` - Xóa khu vực. Thao tác này **không** xóa nội dung bên trong khu vực.
+- <Faders className="inline-icon"/> `Thuộc tính` - Thay đổi kích thước khu vực.
+- <Folder className="inline-icon"/> `Đổi bộ sưu tập` - Thay đổi [bộ sưu tập](../tools/collection) chứa khu vực này.
+- <Stack className="inline-icon"/> `Chuyển thành lớp` - Chuyển nội dung khu vực sang một [lớp](../layers) mới.
+- <Export className="inline-icon"/> `Xuất dữ liệu` - Xuất nội dung của khu vực đã chọn. Xem [Xuất dữ liệu](../exporting/) để biết các định dạng đầu ra khác.
+- <PlusCircle className="inline-icon"/> `Thêm vào gói` - Thêm khu vực vào một [gói](../pack).
 
-## Exiting an Area
+## Thoát khỏi khu vực
 
-After entering an area, you can leave it by doing any of the following:
+Sau khi vào khu vực, bạn có thể thoát bằng một trong các cách sau.
 
-- Tap the <SignOut className="inline-icon"/> button in the app bar.
-- Tap the <SignOut className="inline-icon"/> button in the <Monitor className="inline-icon"/> Area section of the Navigator.
-- Select the <Monitor className="inline-icon"/> Area tool, open the context menu, and then tap <SignOut className="inline-icon"/> Exit the Area.
+- Nhấn nút <SignOut className="inline-icon"/> trên thanh ứng dụng.
+- Nhấn nút <SignOut className="inline-icon"/> trong mục <Monitor className="inline-icon"/> Khu vực của trình điều hướng.
+- Chọn công cụ <Monitor className="inline-icon"/> Khu vực, mở menu ngữ cảnh rồi nhấn <SignOut className="inline-icon"/> Thoát khỏi khu vực.
 
-## Configuring the Area Tool
+## Thiết lập công cụ khu vực
 
-You can configure the Area tool by selecting the <Monitor className="inline-icon"/> Area tool in the toolbar and then clicking it again. See [Area Tool: Configuration](../tools/area#configuration) for more information.
+Để cấu hình công cụ Khu vực, chọn công cụ <Monitor className="inline-icon"/> Khu vực trên thanh công cụ rồi nhấp lại vào công cụ đó. Xem [Cấu hình công cụ Khu vực](../tools/area#configuration) để biết thêm chi tiết.

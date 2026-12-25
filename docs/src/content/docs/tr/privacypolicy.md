@@ -4,7 +4,7 @@ tableOfContents: false
 ---
 
 Bu, uygulamanın gizlilik politikasıdır. Lütfen dikkatlice okuyunuz.
-Click [here](https://go.linwood.dev/privacypolicy) to read the privacy policy of the website.
+Web sitesinin gizlilik politikasını [buradan](https://go.linwood.dev/privacypolicy) okuyabilirsiniz.
 
 CodeDoctor, Butterfly uygulamasını bir Açık Kaynak uygulaması olarak oluşturulmuştur. Bu HİZMET, CodeDoctor tarafından ücretsiz olarak sağlanmakta ve olduğu gibi kullanılması amaçlanmaktadır.
 
@@ -24,7 +24,7 @@ Uygulama tarafından kullanılan üçüncü taraf hizmet sağlayıcılarının g
 
 - [Google Play Services](https://www.google.com/policies/privacy/)
 
-**Cookies**
+**Çerezler**
 
 Çerezler, genellikle anonim benzersiz tanımlayıcılar olarak kullanılan az miktarda veri içeren dosyalardır. Bunlar, ziyaret ettiğiniz web sitelerinden tarayıcınıza gönderilir ve cihazınızın dahili hafızasında saklanır.
 
@@ -41,7 +41,7 @@ Aşağıdaki nedenlerden dolayı üçüncü taraf şirketleri ve bireyleri göre
 
 Bu Hizmetin kullanıcılarını, bahsi geçen üçüncü tarafların Kişisel Bilgilerinize erişimi olduğu konusunda bilgilendirmek istiyorum. Bunun amacı ise kendilerine verilen görevleri bizim adımıza yerine getirmektir. Ancak, bu bilgileri başka bir amaçla açıklamamak veya kullanmamakla yükümlüdürler.
 
-**Security**
+**Güvenlik**
 
 Bize Kişisel Bilgilerinizi sağlama konusundaki güveninize değer veriyorum, bu nedenle ticari olarak kabul edilebilir koruma yöntemlerini kullanmaya çalışıyoruz. Ancak, internet üzerinden hiçbir aktarım yönteminin veya elektronik depolama yönteminin %100 güvenli ve güvenilir olmadığını ve mutlak güvenliğini garanti edemediğimi unutmayın.
 
@@ -55,9 +55,8 @@ Gizlilik Politikamızı zaman zaman güncelleyebilirim. Bu nedenle, herhangi bir
 
 Bu politika 2021-02-07 tarihinden itibaren geçerlidir
 
-**Contact Us**
+**Bize ulaşın**
 
 Gizlilik Politikam hakkında herhangi bir sorunuz veya öneriniz varsa, contact@linwood.dev adresinden benimle iletişime geçmekten çekinmeyin.
 
-This privacy policy page was created at [privacypolicytemplate.net](https://privacypolicytemplate.net) and modified/generated
-by [App Privacy Policy Generator](https://app-privacy-policy-generator.nisrulz.com/)
+Bu gizlilik politikası sayfası [privacypolicytemplate.net](https://privacypolicytemplate.net) sitesinde oluşturulmuş ve [App Privacy Policy Generator](https://app-privacy-policy-generator.nisrulz.com/) ile düzenlenip hazırlanmıştır.

@@ -1,11 +1,11 @@
 ---
-title: Spacer tool
+title: Afstandshouder
 ---
 
-With this tool you can add space between elements by dragging where you want to add space. Note that [Areas](../../areas) are not affected by this tool. Only their content is.
+Sleep op de plek waar je ruimte tussen elementen wilt toevoegen. Dit gereedschap verandert de [gebieden](../../areas) zelf niet. Alleen de inhoud verandert.
 
 ## Configuratie
 
-| Eigenschap | Standaard   | Beschrijving                                                                   |
-| ---------- | ----------- | ------------------------------------------------------------------------------ |
-| Richting   | Horizontaal | Choose whether the tool adds space horizontally or vertically. |
+| Eigenschap | Standaard   | Beschrijving                                                         |
+| ---------- | ----------- | -------------------------------------------------------------------- |
+| Richting   | Horizontaal | Kies of je horizontaal of verticaal ruimte toevoegt. |

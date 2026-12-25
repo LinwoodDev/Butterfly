@@ -1,26 +1,26 @@
 ---
-title: Laser tool
+title: लेज़र टूल
 ---
 
-With this tool you can draw on this paper temporarily. After a while, the drawing fades away.
-Add a new drawing to the paper to cancel the previous laser stroke.
+इस टूल से आप कागज़ पर थोड़ी देर के लिए कुछ बना सकते हैं। कुछ देर बाद चित्र धीरे-धीरे गायब हो जाता है।
+पिछला लेज़र स्ट्रोक हटाने के लिए कागज़ पर कुछ नया बनाएँ।
 
-For marks that should remain in the document, use the [Pen tool](../pen/) instead.
+दस्तावेज़ में बने रहने वाले निशानों के लिए [पेन टूल](../pen/) इस्तेमाल करें।
 
-## Configuration
+## सेटिंग्स
 
-|          Property |       Default       | विवरण                                                                                                                 |
-| ----------------: | :-----------------: | :-------------------------------------------------------------------------------------------------------------------- |
-|             Color |         Red         | The color that will be drawn.                                                                         |
-| स्ट्रोक की चौड़ाई |          5          | The width of the stroke.                                                                              |
-|            पतलापन | 0.4 | The effect of pressure on the stroke size. Set it to `0` for a constant stroke width. |
-|              अवधि |          5          | The duration in seconds that the drawing will stay visible.                                           |
-|       अवधि छिपाएं | 0.5 | How long the laser stroke takes to disappear.                                                         |
-|           एनिमेशन |         Fade        | The animation used when the laser stroke disappears.                                                  |
+|                         गुण |        डिफ़ॉल्ट       | विवरण                                                                                      |
+| --------------------------: | :-------------------: | :----------------------------------------------------------------------------------------- |
+|                         रंग |          लाल          | जिस रंग से चित्र बनाया जाएगा।                                                              |
+|           स्ट्रोक की चौड़ाई |           5           | स्ट्रोक की चौड़ाई.                                                         |
+|                      पतलापन |  0.4  | स्ट्रोक के आकार पर दबाव का असर। स्ट्रोक की चौड़ाई एक जैसी रखने के लिए इसे `0` पर सेट करें। |
+|                        अवधि |           5           | चित्र कितने सेकंड तक दिखता रहेगा।                                                          |
+| धीरे-धीरे गायब होने की अवधि |  0.5  | लेज़र स्ट्रोक को गायब होने में लगने वाला समय।                                              |
+|                     एनिमेशन | धीरे-धीरे धुंधला होना | लेज़र स्ट्रोक गायब होते समय दिखने वाला एनिमेशन।                                            |
 
-## Animation modes
+## एनिमेशन मोड
 
-| Mode | विवरण                                                               |
-| ---: | :------------------------------------------------------------------ |
-| Fade | The stroke fades out after the duration has passed. |
-|   पथ | The stroke disappears along the drawn path.         |
+|                   मोड | विवरण                                                        |
+| --------------------: | :----------------------------------------------------------- |
+| धीरे-धीरे धुंधला होना | तय समय के बाद स्ट्रोक धीरे-धीरे धुंधला होकर गायब हो जाता है। |
+|                    पथ | स्ट्रोक उसी पथ पर गायब होता है जिस पर वह बनाया गया था।       |

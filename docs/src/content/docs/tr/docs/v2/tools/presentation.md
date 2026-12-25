@@ -2,29 +2,29 @@
 title: Sunum
 ---
 
-The Presentation tool animates the camera across a page. You can move and zoom the view between keyframes, pause at breakpoints, and play the result as a presentation. Add the tool from **Add**, then select it to open the presentation toolbar.
+Sunum aracı kamerayı sayfa üzerinde hareket ettirir. Görünümü anahtar kareler arasında kaydırıp yakınlaştırabilir, duraklama noktalarında durabilir ve sonucu sunum olarak oynatabilirsiniz. Aracı **Ekle** menüsünden ekleyin, ardından sunum araç çubuğunu açmak için seçin.
 
-## Create an animation
+## Animasyon oluşturma
 
-1. Open the animation menu in the presentation toolbar and choose **Create**. Give the animation a name.
-2. Move to a frame on the timeline. Position and zoom the canvas where you want the camera to be at that point.
-3. Open the **Keyframe** menu. Add a camera keyframe to record the current position and zoom. Add more keyframes at later frames to create movement between them.
-4. Use **Play** to preview the animation and **Stop** to return to its start. The timeline and frame field let you jump to a specific frame.
+1. Sunum araç çubuğunda animasyon menüsünü açıp **Oluştur** seçeneğini belirleyin. Animasyona bir ad verin.
+2. Zaman çizelgesinde bir kareye gidin. Tuvalin konumunu ve yakınlaştırma düzeyini kameranın o karede göstermesini istediğiniz şekilde ayarlayın.
+3. **Anahtar kare** menüsünü açın. Geçerli konumu ve yakınlaştırma düzeyini kaydetmek için bir kamera anahtar karesi ekleyin. Kareler arasında hareket oluşturmak için ilerideki karelere başka anahtar kareler ekleyin.
+4. Animasyonu önizlemek için **Oynat**, başa dönmek için **Durdur** seçeneğini kullanın. Zaman çizelgesi ve kare alanı, belirli bir kareye atlamanızı sağlar.
 
-The Keyframe menu can also record only **Position** or **Zoom**. A **Breakpoint** pauses playback at that frame. Remove an unwanted key from the same menu after selecting its frame.
+Anahtar kare menüsünden yalnızca **Konum** veya **Yakınlaştırma** değerini de kaydedebilirsiniz. **Duraklama noktası** oynatmayı o karede duraklatır. Silmek istediğiniz anahtar karenin bulunduğu kareyi seçip aynı menüden kaldırın.
 
-## Adjust and present
+## Ayarlama ve sunma
 
-Use the animation menu to duplicate, rename, or delete an animation. The settings menu controls **FPS** (frames per second), the current frame, and the animation's duration. A longer duration gives you more frames to work with; FPS controls playback speed.
+Animasyon menüsünden bir animasyonu çoğaltabilir, yeniden adlandırabilir veya silebilirsiniz. Ayarlar menüsünden **FPS** (saniyedeki kare sayısı), geçerli kare ve animasyon süresini ayarlayabilirsiniz. Süreyi uzattığınızda daha fazla kareyle çalışabilirsiniz. FPS ise oynatma hızını belirler.
 
-Open the presentation menu and choose **Play** to enter presentation mode. Butterfly shows the available controls before starting and offers a full-screen option. The same menu can export the animation to PDF using its camera positions and breakpoints. For other output formats, see [Exporting](../../exporting/).
+Sunum moduna geçmek için sunum menüsünü açıp **Oynat** seçeneğini belirleyin. Butterfly, başlamadan önce kullanılabilen denetimleri gösterir ve tam ekran seçeneği sunar. Aynı menüden kamera konumlarını ve duraklama noktalarını kullanarak animasyonu PDF olarak dışa aktarabilirsiniz. Diğer çıktı biçimleri için [Dışa aktarma](../../exporting/) bölümüne bakın.
 
-## Animation settings
+## Animasyon ayarları
 
-Animation settings are available after you select the tool:
+Aracı seçtiğinizde animasyon ayarları görünür.
 
-| Setting   | Varsayılan | Tanım                                                                               |
-| --------- | ---------- | ----------------------------------------------------------------------------------- |
-| FPS       | 24         | Frames played each second.                                          |
-| Süre      | 250 frames | Total length of the animation timeline.                             |
-| Keyframes | Yok        | Camera position, zoom, and breakpoints recorded at selected frames. |
+| Ayar            | Varsayılan | Tanım                                                                                                    |
+| --------------- | ---------- | -------------------------------------------------------------------------------------------------------- |
+| FPS             | 24         | Saniyede oynatılan kare sayısı.                                                          |
+| Süre            | 250 kare   | Animasyon zaman çizelgesinin toplam uzunluğu.                                            |
+| Anahtar kareler | Yok        | Seçilen karelerde kaydedilen kamera konumu, yakınlaştırma düzeyi ve duraklama noktaları. |

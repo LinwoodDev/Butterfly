@@ -1,5 +1,5 @@
 ---
-title: Hand tool
+title: เครื่องมือ «มือ»
 ---
 
-With this tool you can move on the page.
+ใช้เครื่องมือนี้เพื่อเลื่อนดูส่วนต่าง ๆ ของหน้า

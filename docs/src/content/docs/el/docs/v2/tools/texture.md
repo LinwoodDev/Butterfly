@@ -2,26 +2,26 @@
 title: Υφή
 ---
 
-The texture tool allows you to add a background texture to a small area of the canvas.
-Use it when only a part of the canvas should have a background pattern. To change the background of
-the whole page, use the [background settings](../../background) instead.
+Το εργαλείο υφής σάς επιτρέπει να προσθέσετε υφή φόντου σε μια μικρή περιοχή του καμβά.
+Χρησιμοποιήστε το όταν θέλετε μοτίβο φόντου μόνο σε ένα τμήμα του καμβά. Για να αλλάξετε το φόντο
+ολόκληρης της σελίδας, χρησιμοποιήστε τις [ρυθμίσεις φόντου](../../background).
 
-## Usage
+## Χρήση
 
-1. Select the texture tool.
-2. Choose the texture in the tool configuration.
-3. Drag on the canvas to create the textured area.
+1. Επιλέξτε το εργαλείο υφής.
+2. Επιλέξτε την υφή στις ρυθμίσεις του εργαλείου.
+3. Σύρετε στον καμβά για να δημιουργήσετε την περιοχή με υφή.
 
-The created texture behaves like a surface element. You can move, resize, arrange, or delete it like
-other elements.
+Η υφή που δημιουργείται συμπεριφέρεται ως στοιχείο επιφάνειας. Μπορείτε να τη μετακινήσετε, να αλλάξετε το μέγεθος ή τη σειρά της ή να τη διαγράψετε όπως
+κάθε άλλο στοιχείο.
 
 ## Διαμόρφωση
 
-| Ιδιότητα                   | Προεπιλογή        | Περιγραφή                                                                         |
-| -------------------------- | ----------------- | --------------------------------------------------------------------------------- |
-| Texture preset             | Blank pattern     | Choose a built-in light or dark pattern, then customize it.       |
-| Background color and alpha | White, 255        | Color and opacity behind the pattern lines.                       |
-| Vertical lines             | Width 0, count 1  | Adjust line color, alpha, spacing, group count, and stroke width. |
-| Horizontal lines           | Height 0, count 1 | Adjust line color, alpha, spacing, group count, and stroke width. |
+| Ιδιότητα                   | Προεπιλογή         | Περιγραφή                                                                                                             |
+| -------------------------- | ------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| Προρύθμιση υφής            | Κενό μοτίβο        | Επιλέξτε ένα ενσωματωμένο φωτεινό ή σκοτεινό μοτίβο και προσαρμόστε το.                               |
+| Χρώμα φόντου και τιμή άλφα | Λευκό, 255         | Χρώμα και αδιαφάνεια πίσω από τις γραμμές του μοτίβου.                                                |
+| Κατακόρυφες γραμμές        | Πλάτος 0, πλήθος 1 | Ρυθμίστε το χρώμα γραμμής, την τιμή άλφα, τις αποστάσεις, το πλήθος ανά ομάδα και το πλάτος πινελιάς. |
+| Οριζόντιες γραμμές         | Ύψος 0, πλήθος 1   | Ρυθμίστε το χρώμα γραμμής, την τιμή άλφα, τις αποστάσεις, το πλήθος ανά ομάδα και το πλάτος πινελιάς. |
 
-These are the same pattern controls used for a [page background](../../background/#pattern-layers). The Texture tool creates a separate canvas element; [paint](../../paints/) controls strokes and fills on drawing tools.
+Είναι τα ίδια χειριστήρια μοτίβων που χρησιμοποιούνται στο [φόντο σελίδας](../../background/#pattern-layers). Το εργαλείο υφής δημιουργεί ξεχωριστό στοιχείο στον καμβά. Η [βαφή](../../paints/) ελέγχει τις πινελιές και τα γεμίσματα των εργαλείων σχεδίασης.

@@ -1,25 +1,24 @@
 ---
-title: Eraser tool
+title: Strumento «Gomma»
 ---
 
-With this tool you can erase the elements on the paper.
+Con questo strumento puoi cancellare gli elementi sul foglio.
 
 ## Configurazione
 
-|                   Proprietà |   Predefinito  | Descrizione                                                                                                                                                                 |
-| --------------------------: | :------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|                        Mode |     Delinea    | `Stroke` cuts touched portions out of strokes and keeps the remaining fragments. `Path` removes the complete touched path or element.       |
-|             Spessore tratto |        5       | La larghezza del tratto                                                                                                                                                     |
-|              Cancella forme | Touch anywhere | [Erase shapes mode](#erase-shapes-mode)                                                                                                                                     |
-| Cancella tutti gli elementi |      falso     | Enables erasure for all elements (e.g. images and barcodes), except for those discussed in Erase shapes. |
+|                   Proprietà |  Predefinito  | Descrizione                                                                                                                                                               |
+| --------------------------: | :-----------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+|                    Modalità |     Tratto    | `Tratto` cancella le parti toccate dei tratti e conserva i frammenti restanti. `Tracciato` elimina l’intero tracciato o elemento toccato. |
+|             Spessore tratto |       5       | Lo spessore del tratto                                                                                                                                                    |
+|              Cancella forme | Tocca ovunque | [Modalità di cancellazione delle forme](#erase-shapes-mode)                                                                                                               |
+| Cancella tutti gli elementi |     false     | Permette di cancellare tutti gli elementi, ad esempio immagini e codici a barre, tranne quelli gestiti da Cancella forme.                                 |
 
-### Erase shapes mode {#erase-shapes-mode}
+### Modalità di cancellazione delle forme {#erase-shapes-mode}
 
-Defines which part of a [shape](../shape) or [polygon](../polygon) needs to be touched for it to be
-erased.
+Definisce quale parte di una [forma](../shape) o di un [poligono](../polygon) bisogna toccare per cancellarli.
 
-|                               Mode | Descrizione                                                                                 |
-| ---------------------------------: | :------------------------------------------------------------------------------------------ |
-|               Non cancellare forme | The eraser will not interact with shapes.                                   |
-| Cancella quando si toccano i bordi | The shape will be erased when the eraser touches any edge.                  |
-|   Cancella quando si tocca ovunque | The shape will be erased when the eraser is used anywhere inside the shape. |
+|                           Modalità | Descrizione                                                                  |
+| ---------------------------------: | :--------------------------------------------------------------------------- |
+|               Non cancellare forme | La gomma lascia intatte le forme.                            |
+| Cancella quando si toccano i bordi | La gomma cancella la forma quando ne tocca un bordo.         |
+|   Cancella quando si tocca ovunque | La gomma cancella la forma quando ne tocca un punto interno. |

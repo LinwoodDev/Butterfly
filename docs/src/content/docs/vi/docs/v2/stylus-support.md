@@ -1,42 +1,42 @@
 ---
-title: Stylus support
+title: Hỗ trợ bút cảm ứng
 ---
 
-This page collects the current stylus-input behavior in Butterfly.
+Trang này tổng hợp cách Butterfly hiện xử lý đầu vào từ bút cảm ứng.
 
-## Supported platforms
+## Nền tảng được hỗ trợ
 
-- **Android / mobile:** Stylus input works best and is the main supported path today.
-- **Desktop (Linux):** Stylus input is currently limited by Flutter input support.
-- **Web:** Often a good fallback when desktop stylus behavior is inconsistent.
+- **Android / thiết bị di động** là nền tảng bút cảm ứng hoạt động tốt nhất và được hỗ trợ chính hiện nay.
+- **Máy tính (Linux)** hiện bị giới hạn bởi khả năng hỗ trợ đầu vào của Flutter đối với bút cảm ứng.
+- **Web** thường là lựa chọn dự phòng tốt khi bút cảm ứng hoạt động không ổn định trên máy tính.
 
-## Stylus-related settings
+## Cài đặt liên quan đến bút cảm ứng
 
-You can find stylus-related options in **Settings → Input → Stylus**:
+Bạn có thể tìm các tùy chọn cho bút cảm ứng trong **Cài đặt → Đầu vào → Bút cảm ứng**.
 
-See [Settings](../settings/#inputs-and-view) for the other input and view controls.
+Xem [Cài đặt](../settings/#inputs-and-view) để biết các tùy chọn khác về đầu vào và hiển thị.
 
-- **Stylus-only input** (changed in 2.5): helps avoid accidental finger/touch drawing when using a stylus.
-- **Stylus-only toggle on stylus detection:** when a stylus is detected, a quick Stylus-only toggle is activated; you can still disable it in **Settings → Input → Stylus**.
-- **Ignore pressure:** useful when pressure data is unreliable. This is set to help with cases where Firefox reports incorrect pressure on first input.
-- **Input test:** lets you verify what pointer/stylus events your device is currently reporting.
+- **Chỉ nhập bằng bút cảm ứng** (thay đổi trong 2.5) giúp tránh vô tình vẽ bằng ngón tay hoặc chạm màn hình khi dùng bút.
+- **Bật chế độ chỉ dùng bút khi phát hiện bút cảm ứng** kích hoạt nút chuyển nhanh sang chế độ chỉ dùng bút khi phát hiện bút. Bạn vẫn có thể tắt tùy chọn này trong **Cài đặt → Đầu vào → Bút cảm ứng**.
+- **Bỏ qua lực nhấn** hữu ích khi dữ liệu lực nhấn không đáng tin cậy. Cài đặt này giúp xử lý trường hợp Firefox báo sai lực nhấn ở lần nhập đầu tiên.
+- **Kiểm tra đầu vào** cho phép xem các sự kiện con trỏ hoặc bút cảm ứng mà thiết bị đang báo.
 
-## Stylus shortcuts and pointer test
+## Phím tắt bút cảm ứng và kiểm tra con trỏ
 
-Butterfly supports stylus shortcuts (button mappings can vary by device/OS). If shortcuts do not behave as expected, open **Input test** first and check button values:
+Butterfly hỗ trợ phím tắt bút cảm ứng (cách gán nút có thể khác nhau tùy thiết bị và hệ điều hành). Nếu phím tắt không hoạt động như mong đợi, trước hết hãy mở **Kiểm tra đầu vào** và xem giá trị các nút.
 
-You can assign the buttons to [tool activators and document actions](../shortcuts/#tool-activators).
+Bạn có thể gán các nút để [kích hoạt công cụ và thao tác trên tài liệu](../shortcuts/#tool-activators).
 
-- **Primary button** commonly appears as `10` (`2`)
-- **Secondary button** commonly appears as `100` (`4`) or `100000` (`32`)
+- **Nút chính** thường hiển thị là `10` (`2`)
+- **Nút phụ** thường hiển thị là `100` (`4`) hoặc `100000` (`32`)
 
-These values are bit mappings from pointer button flags.
+Đây là các giá trị ánh xạ bit từ cờ nút của con trỏ.
 
-## Known framework limitations
+## Giới hạn đã biết của bộ khung phát triển
 
-Some stylus issues come from Flutter input handling rather than Butterfly directly.
+Một số sự cố bút cảm ứng bắt nguồn từ cách Flutter xử lý đầu vào, không trực tiếp từ Butterfly.
 
-- Android S-Pen tracking issue: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846)
-- Linux stylus issue: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
+- Theo dõi sự cố S Pen trên Android tại [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846)
+- Sự cố bút cảm ứng trên Linux được ghi nhận tại [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
 
-If your setup is affected, please still report it in Butterfly issues with your platform, device model, and app version.
+Nếu bạn gặp sự cố, hãy báo trong mục vấn đề của Butterfly kèm nền tảng, mẫu thiết bị và phiên bản ứng dụng.

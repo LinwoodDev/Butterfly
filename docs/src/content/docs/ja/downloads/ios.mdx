@@ -2,54 +2,52 @@
 title: iOS
 ---
 
-![Stable release version](https://img.shields.io/badge/dynamic/yaml?color=c4840d&label=Stable&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fstable%2Fapp%2Fpubspec.yaml&style=for-the-badge)
-![Nightly release version](https://img.shields.io/badge/dynamic/yaml?color=f7d28c&label=Nightly&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fnightly%2Fapp%2Fpubspec.yaml&style=for-the-badge)
+![安定版のバージョン](https://img.shields.io/badge/dynamic/yaml?color=c4840d&label=Stable&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fstable%2Fapp%2Fpubspec.yaml&style=for-the-badge)
+![ナイトリー版のバージョン](https://img.shields.io/badge/dynamic/yaml?color=f7d28c&label=Nightly&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fnightly%2Fapp%2Fpubspec.yaml&style=for-the-badge)
 
 import {CardGrid, TabItem, Tabs} from '@astrojs/starlight/components';
 import DownloadButton from '/src/components/DownloadButton.astro';
 
 :::warning
 
-The iOS version of Butterfly is in preview and may not work as expected.
-Click [here](https://github.com/LinwoodDev/Butterfly/issues/244) to visit the issue on GitHub to find current known bugs and updates. Please report any issues there.
+iOS 版の Butterfly はプレビュー段階のため、正常に動作しないことがあります。既知の不具合と最新情報は [GitHub の課題ページ](https://github.com/LinwoodDev/Butterfly/issues/244)で確認できます。問題があれば同じページで報告してください。
 
 :::
 
 ## リンク
 
 <Tabs>
-<TabItem label="Stable">
+<TabItem label="安定版">
   <CardGrid>
     <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/stable/linwood-butterfly-ios.ipa" title="IPA"/>
   </CardGrid>
 </TabItem>
-<TabItem label="Nightly">
+<TabItem label="ナイトリー版">
   <CardGrid>
     <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/nightly/linwood-butterfly-ios.ipa" title="IPA"/>
   </CardGrid>
 </TabItem>
 </Tabs>
 
-Read more about the nightly version of Butterfly [here](/community/nightly).
+Butterfly のナイトリー版については[こちら](/community/nightly)をご覧ください。
 
-## Installing
+## インストール
 
-The IPA file we distribute is unsigned. This means you'll have to sign it yourself before being able to install it onto your iOS device. \
-Fortunately, there are projects like [AltStore](https://altstore.io) (open source) or [sideloadly](https://sideloadly.io) (closed source). \
+配布している IPA ファイルは未署名です。 iOS デバイスにインストールする前に、ご自身で署名する必要があります。 \
+署名には [AltStore](https://altstore.io)（オープンソース）や [Sideloadly](https://sideloadly.io)（クローズドソース）などを利用できます。 \
 \
-You do need an Apple ID for sideloading Butterfly. We recommend creating a new one especially for this purpose. Please log into [Apple Developer](https://developer.apple.com) at least once and accept their terms.
+Butterfly のサイドロードには Apple ID が必要です。この用途専用の Apple ID を新しく作成することをおすすめします。 [Apple Developer](https://developer.apple.com) に少なくとも一度ログインし、利用規約に同意してください。
 \
-If your device is running iOS 16.0 or newer, enable developer mode in Settings/Privacy/Developer Mode.
+iOS 16.0 以降のデバイスでは、「設定」→「プライバシー」→「デベロッパモード」でデベロッパモードを有効にしてください。
 
-## Installing (AltStore)
+## インストール (AltStore)
 
-1. Set up AltStore using the instructions provided on the AltStore website.
-2. Get a copy of the IPA file onto your device. The best way is to download it using a web browser or sending a zip file containing the IPA to yourself. Do not use Airdrop. Also, do not send the file directly to yourself. You might not be able to open it.
-3. Open the IPA file, use the "share" menu and tap "AltStore". If your device is connected to your PC running AltServer (wired or wirelessly) it'll install automatically.
+1. AltStore のウェブサイトの手順に従って AltStore を設定します。
+2. IPA ファイルをデバイスにコピーします。ブラウザでダウンロードするか、IPA ファイルを ZIP に圧縮して自分宛てに送るのがおすすめです。 AirDrop は使わないでください。また、IPA ファイルをそのまま自分宛てに送らないでください。開けなくなる場合があります。
+3. IPA ファイルを開き、「共有」メニューで「AltStore」をタップします。 AltServer を実行中の PC にデバイスが有線または無線で接続されていれば、自動的にインストールされます。
 
-## Installing (Sideloadly)
+## インストール (Sideloadly)
 
-1. Set up Sideloadly using the guides provided on sideloadly.io.
-2. Open sideloadly on your PC.
-3. Add the IPA in the top right corner, select your device and Apple ID. Click Start. The app will be installed onto your device.
-   If you get a popup saying a developer isn't trusted go to Settings/General/VPN and Device Management and change that.
+1. sideloadly.io のガイドに従って Sideloadly を設定します。
+2. PC で Sideloadly を開きます。
+3. 右上で IPA を追加し、デバイスと Apple ID を選択します。 「Start」をクリックします。デバイスにアプリがインストールされます。デベロッパが信頼されていないと表示されたら、「設定」→「一般」→「VPN とデバイス管理」で信頼設定を変更してください。

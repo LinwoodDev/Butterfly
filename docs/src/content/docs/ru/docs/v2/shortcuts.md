@@ -2,210 +2,205 @@
 title: Ярлыки
 ---
 
-Shortcuts are a way to map specific inputs to an action that influences the editor.
+С помощью быстрых команд можно назначать определённым способам ввода действия в редакторе.
 
-## Configure shortcuts {#configure}
+## Настройка сочетаний клавиш {#configure}
 
-To begin, go to `Settings` → `Inputs` and then select the input method you want to configure, such
-as `Mouse`, `Touch`, `Keyboard` or `Stylus`. You will be presented with a list of configurable inputs
-and the actions they are currently mapped to.
+Для начала откройте `Настройки` → `Ввод` и выберите способ ввода, который хотите настроить: `Мышь`, `Касание`, `Клавиатура` или `Стилус`. Откроется список настраиваемых способов ввода и назначенных им действий.
 
-These actions are divided into [tool activators](#tool-activators)
-and [document actions](#document-actions).
+Они делятся на [активацию инструментов](#tool-activators) и [действия с документом](#document-actions).
 
-**Note:** Assigning a double- or triple-tap shortcut buffers normal pointer input
-for the corresponding mouse button, touch input, or stylus input. A short single
-tap is released after a 500 ms wait following release. Moving more than 18 logical
-pixels from the initial position releases the buffered input immediately, so
-drawing does not have to wait for the tap timeout. Set both shortcuts for that
-input to `None` to remove this buffering. Keyboard hold shortcuts and two- or
-three-finger tap shortcuts do not enable it.
+**Примечание.** Если назначить команду на двойное или тройное касание, обычный ввод с соответствующей кнопки мыши, сенсорного экрана или стилуса будет обрабатываться с задержкой. После короткого одиночного нажатия ввод передаётся через 500 мс после отпускания. Если указатель смещается более чем на 18 логических пикселей от начальной точки, ввод передаётся сразу. Поэтому для начала рисования ждать не придётся. Чтобы убрать задержку для этого способа ввода, выберите `Нет` для обеих команд. Команды с удержанием клавиш и касания двумя или тремя пальцами такую задержку не вызывают.
 
-## Tool activators {#tool-activators}
+## Активация инструментов {#tool-activators}
 
-You can customize your controls by changing which tools your inputs map to.
+Управление можно настроить, назначив разные инструменты разным способам ввода.
 
-**Note:** Tool activators will be ignored while certain tools are selected, such as the Select tool,
-the Label tool, and the Area tool.
+**Примечание.** При выборе некоторых инструментов, например «Выделение», «Надпись» и «Область», команды активации инструментов игнорируются.
 
-- `None`: Nothing will happen when using this input.
-- `Active Tool`: The input will act as the currently selected tool on the toolbar.
-- `Hand Tool`: The input will use the hand tool as a [temporary tool](../tools#temporary-tools),
-  allowing you to move around the canvas.
-- `Presets`: Choose a tool preset from a core or user pack to use as a
-  [temporary tool](../tools#temporary-tools), independently of the toolbar. Shortcut labels show the tool name followed by the pack name. Settings
-  store only the pack and preset path, so updates to the preset also apply to the input.
-- `Specific Tool on Toolbar`: The input will use the specified tool on the toolbar as
-  a [temporary tool](../tools#temporary-tools), based on the position you specify. Positions are
-  counted
-  starting from the left, so if you specify position `1`, the first tool on the left will be
-  selected. See the screenshot below for an example of how position numbers are counted. For
-  information about how to reorder your tools,
-  see [Customizing the Toolbar](../intro/#customizing-the-toolbar).
+- `Нет` — при таком вводе ничего не происходит.
+- `Активный инструмент` — используется инструмент, выбранный на панели.
+- `Рука` — инструмент «Рука» используется как [временный инструмент](../tools#temporary-tools) для перемещения по холсту.
+- `Наборы настроек` — выберите настроенный инструмент из встроенного или пользовательского пакета, чтобы использовать его как [временный инструмент](../tools#temporary-tools) независимо от панели инструментов. В подписи к команде сначала отображается название инструмента, затем название пакета. В настройках сохраняется только путь к пакету и набору настроек, поэтому обновления набора также применяются к назначенному способу ввода.
+- `Инструмент на панели` — инструмент в указанной позиции на панели используется как [временный инструмент](../tools#temporary-tools). Позиции отсчитываются слева направо. Например, если указать позицию `1`, будет выбран крайний левый инструмент. На снимке экрана ниже показано, как нумеруются позиции. О том, как менять порядок инструментов, читайте в разделе [Настройка панели инструментов](../intro/#customizing-the-toolbar).
 
 ![номер панели инструментов](toolbar_numbered.png)
 
-## Document actions {#document-actions}
+## Действия с документом {#document-actions}
 
-- `None`: Nothing happens
-- `Long press`: Opens the [Context menu](../context_menu)
-- `Search`: Searches the document for pages and tools
-- `Undo`: Triggers the [Undo tool](../tools/undo)
-- `Redo`: Triggers the [Redo tool](../tools/redo)
-- `Background`: Opens the [Background dialog](../background)
-- `Save`: Saves the document state
-- `Change path`: Changes where the document is stored relative to the `Documents` folder
-  in [Data directory](../storage/#data-directory).
-- `Zoom in`: Zooms into the canvas at the current position. See [Camera](../utilities/#camera).
-- `Zoom out`: Zooms out of the canvas at the current position. See [Camera](../utilities/#camera).
-- `Rotate left`: Rotates the canvas counter-clockwise. See [Camera](../utilities/#camera).
-- `Rotate right`: Rotates the canvas clockwise. See [Camera](../utilities/#camera).
-- `Full screen`: Toggles [Full screen](../tools/full_screen)
-- `Hide UI`: Hides everything except the canvas. To leave this view, click the `Exit` button on the
-  bottom right.
-- `Next page`: Navigates to the next [page](../pages)
-- `Previous page`: Navigates to the previous [page](../pages)
-- `Select all`: Selects all elements on the canvas
-- `Paste`: Pastes the clipboard
-- `Tool 1-10`: Switches the active tool to the specified toolbar position
+- `Нет` — ничего не происходит.
+- `Долгое нажатие` — открывает [контекстное меню](../context_menu).
+- `Поиск` — ищет в документе страницы и инструменты.
+- `Отменить` — активирует [инструмент отмены](../tools/undo).
+- `Повторить` — активирует [инструмент повтора](../tools/redo).
+- `Фон` — открывает [окно настройки фона](../background).
+- `Сохранить` — сохраняет текущее состояние документа.
+- `Изменить путь` — меняет место хранения документа относительно папки `Documents` в [папке данных](../storage/#data-directory).
+- `Увеличить` — увеличивает масштаб холста в текущей точке. См. раздел [Камера](../utilities/#camera).
+- `Уменьшить` — уменьшает масштаб холста в текущей точке. См. раздел [Камера](../utilities/#camera).
+- `Повернуть влево` — поворачивает холст против часовой стрелки. См. раздел [Камера](../utilities/#camera).
+- `Повернуть вправо` — поворачивает холст по часовой стрелке. См. раздел [Камера](../utilities/#camera).
+- `Полный экран` — включает или выключает [полноэкранный режим](../tools/full_screen).
+- `Скрыть интерфейс` — скрывает всё, кроме холста. Чтобы выйти из этого режима, нажмите кнопку `Выйти` в правом нижнем углу.
+- `Следующая страница` — открывает следующую [страницу](../pages).
+- `Предыдущая страница` — открывает предыдущую [страницу](../pages).
+- `Выделить всё` — выделяет все элементы холста.
+- `Вставить` — вставляет содержимое буфера обмена.
+- `Инструмент 1–10` — активирует инструмент в указанной позиции на панели.
 
-The canvas rotation and zoom step can be changed in `Settings` → `Behaviours`.
+Шаг поворота и масштабирования холста можно изменить в разделе `Настройки` → `Поведение`.
 
 ---
 
 ## Мышь
 
-### Mouse configurations
+### Настройки мыши
 
-|                         Свойства | По умолчанию | Описание                                                                                           |
-| -------------------------------: | :----------: | :------------------------------------------------------------------------------------------------- |
-| Скрыть курсор во время рисования |     true     | Скрывает указатель мыши при наведении курсора, так что он не охватывает ваш штрих. |
+|                         Свойства | По умолчанию | Описание                                                                                |
+| -------------------------------: | :----------: | :-------------------------------------------------------------------------------------- |
+| Скрыть курсор во время рисования |     true     | Скрывает указатель мыши во время рисования, чтобы он не закрывал штрих. |
 
-### Mouse shortcuts
+### Быстрые действия мышью
 
-**Tool activators**:
+**Активация инструментов**:
 
-- `Left`: When holding the left mouse button. Defaults to `Active Tool`
-- `Middle`: When holding the mouse wheel. Defaults to `Hand Tool`
-- `Right`: When holding the right mouse button. Defaults to `Toolbar Position 2`
-- `Back`: When clicking 4th mouse button at the side of some mice.
-- `Forward`: When clicking 5th mouse button at the side of some mice.
+- `Левая` — при удержании левой кнопки мыши. По умолчанию — `Активный инструмент`.
+- `Средняя` — при удержании нажатого колёсика мыши. По умолчанию — `Рука`.
+- `Правая` — при удержании правой кнопки мыши. По умолчанию — `Позиция 2 на панели инструментов`.
+- `Назад` — при нажатии четвёртой кнопки мыши. На некоторых моделях она расположена сбоку.
+- `Вперёд` — при нажатии пятой кнопки мыши. На некоторых моделях она расположена сбоку.
 
-**Document actions**:
+**Действия с документом**:
 
-_By default, the mouse document actions are all set to `None`._
+_По умолчанию для всех действий с документом, выполняемых мышью, выбрано `Нет`._
 
-- `Double Left`: A double click on the left mouse button
-- `Triple Left`: A triple click on the left mouse button
-- `Double Middle`: A double click on the mouse wheel
-- `Triple Middle`: A triple click on the mouse wheel
-- `Double Right`: A double click on the right mouse button
-- `Triple Right`: A triple click on the right mouse button
-- `Double Back`: A double click on the 4th mouse button at the side of some mice
-- `Triple Back`: A triple click on the 4th mouse button at the side of some mice
-- `Double Forward`: A double click on the 5th mouse button at the side of some mice
-- `Triple Forward`: A triple click on the 5th mouse button at the side of some mice
+- `Двойной щелчок левой` — двойной щелчок левой кнопкой мыши
+- `Тройной щелчок левой` — тройной щелчок левой кнопкой мыши
+- `Двойной щелчок средней` — двойное нажатие на колёсико мыши
+- `Тройной щелчок средней` — тройное нажатие на колёсико мыши
+- `Двойной щелчок правой` — двойной щелчок правой кнопкой мыши
+- `Тройной щелчок правой` — тройной щелчок правой кнопкой мыши
+- `Дважды «Назад»` — двойное нажатие на четвёртую боковую кнопку мыши, если она есть
+- `Трижды «Назад»` — тройное нажатие на четвёртую боковую кнопку мыши, если она есть
+- `Дважды «Вперёд»` — двойное нажатие на пятую боковую кнопку мыши, если она есть
+- `Трижды «Вперёд»` — тройное нажатие на пятую боковую кнопку мыши, если она есть
 
 ## Прикосновение
 
-### Touch configurations
+### Настройки касаний
 
-|         Свойства | По умолчанию | Описание                                                                                                      |
-| ---------------: | :----------: | :------------------------------------------------------------------------------------------------------------ |
-|      Жесты ввода |     true     | Lets you move and zoom the canvas with touch gestures, even while drawing tool is selected.   |
-| Переместить жест |     true     | Позволяет многокасательно жестов перемещать холст вместо взаимодействия с содержимым заметок. |
+|         Свойства | По умолчанию | Описание                                                                                                         |
+| ---------------: | :----------: | :--------------------------------------------------------------------------------------------------------------- |
+|      Жесты ввода |     true     | Позволяет жестами перемещать холст и менять его масштаб, даже когда выбран инструмент рисования. |
+| Переместить жест |     true     | Позволяет многокасательно жестов перемещать холст вместо взаимодействия с содержимым заметок.    |
 
-### Touch shortcuts
+### Быстрые действия касанием
 
-**Tool activators**:
+**Активация инструментов**:
 
-- `Touch`: When touching the screen. Defaults to `Active Tool`
+- `Касание` — при касании экрана. По умолчанию — `Активный инструмент`.
 
-**Document actions**:
+**Действия с документом**:
 
-_By default, the touch document actions are all set to `None`._
+_По умолчанию для всех действий с документом, выполняемых касанием, выбрано `Нет`._
 
-- `Double press action`: A double-tap
-- `Triple press action`: A triple-tap
-- `Two finger tap`: A simultaneous two-finger tap
-- `Three finger tap`: A simultaneous three-finger tap
+- `Действие при двойном нажатии` — двойное касание
+- `Действие при тройном нажатии` — тройное касание
+- `Касание двумя пальцами` — одновременное касание двумя пальцами
+- `Касание тремя пальцами` — одновременное касание тремя пальцами
 
-## Keyboard {#keyboard}
+## Клавиатура {#keyboard}
 
-Keyboard actions are divided into the categories hold shortcuts
-for **tool activators**, general and project
-for **document actions**.
+В разделе **Настройки → Ввод → Клавиатура** используйте **Удержание клавиш** для активации инструментов, **Общие** и **Проект** для действий с документом и **Надпись** для [форматирования надписей](#editing-a-label).
 
-### Hold shortcuts
+Выберите действие и нажмите новое сочетание клавиш. Если оно уже назначено другому действию, сначала измените это назначение. Чтобы вернуть исходное сочетание клавиш, нажмите кнопку сброса.
+Если после обновления новое сочетание по умолчанию совпадёт с сохранённым пользовательским сочетанием, приоритет останется у пользовательского. В настройках клавиатуры будут показаны оба конфликтующих действия.
 
-_There is no default configuration. You may add any key mappings
-to **tool activators**._
+### Сочетания с удержанием клавиши
+
+_По умолчанию клавиши не назначены. Для **активации инструментов** можно назначить любые сочетания клавиш._
 
 ### Общие
 
 - `Ctrl` + `N`: Новый файл
 - `Ctrl` + `Shift` + `N`: Новый файл из шаблона
-- `Ctrl` + `E`: Экспорт файла
-- `Ctrl` + `Shift` + `E`: Export file (text based)
-- `Ctrl` + `Alt` + `Shift` + `E`: Export file as image
-- `Ctrl` + `Shift` + `P`: Export file as PDF
-- `Ctrl` + `Alt` + `E`: Export file as SVG
+- `Ctrl` + `Shift` + `S`: Экспорт
+- `Ctrl` + `Shift` + `E`: Экспортировать как текст
+- `Ctrl` + `Alt` + `Shift` + `E`: Экспортировать как изображение
+- `Ctrl` + `Shift` + `P`: Экспорт в PDF
+- `Ctrl` + `Alt` + `E`: Экспорт в SVG
+- `Ctrl` + `Alt` + `P`: Открыть пакеты
 - `Ctrl` + `Alt` + `S`: Открыть настройки
-- `Ctrl` + `Alt` + `P`: Открытые пакеты
-- `Escape`: Escape
+- `Escape` — клавиша Esc
 
 ### Проект
 
-- `Ctrl` + `K`: Open search
+- `Ctrl` + `K`: Открыть поиск
 - `Ctrl` + `Z`: Отменить
 - `Ctrl` + `Y`: Повторить
-- `Ctrl` + `B`: Открыть фоновое окно
+- `Ctrl` + `Shift` + `B`: Открыть настройки фона
 - `Ctrl` + `S`: Сохранить
 - `Alt` + `S`: Изменить путь
 - `Ctrl` + `+`: Увеличить
 - `Ctrl` + `-`: уменьшить масштаб
-- `Ctrl` + `Shift` + `Left`: Rotate canvas left
-- `Ctrl` + `Shift` + `Right`: Rotate canvas right
-- Hold `Shift` + `Space` and drag with a mouse or stylus: Rotate around the center of the canvas (configurable under Settings → Inputs → Keyboard → Project)
-- `F11`: Full screen
-- `F12`: Hide UI
-- `Arrow Right`: Next slide in presentation
-- `Arrow Left`: Previous slide in presentation
-- `Page Down`: Next page
-- `Page Up`: Previous page
-- `Ctrl` + `Space`: Pause presentation
-- `Ctrl` + `A`: Select all
-- `Ctrl` + `V`: Pastes the clipboard
+- `Ctrl` + `Shift` + `Left`: Повернуть влево
+- `Ctrl` + `Shift` + `Right`: Повернуть вправо
+- Удерживайте `Shift` + `Space` и перемещайте мышь или стилус, чтобы повернуть холст вокруг его центра. Изменить сочетание можно в разделе «Настройки → Ввод → Клавиатура → Проект».
+- `F11`: На весь экран
+- `F12`: Скрыть UI
+- `Arrow Right`: Следующий слайд
+- `Arrow Left`: Предыдущий слайд
+- `Page Down`: Следующая страница
+- `Page Up`: Предыдущая страница
+- `Ctrl` + `Space`: Приостановить презентацию
+- `Ctrl` + `A`: Выбрать все
+- `Ctrl` + `V`: Вставить
 - `Ctrl` + (`1` - `0`): Переключиться на инструмент
 
-## Stylus
+### Изменение подписи
 
-### Stylus configurations
+Эти сочетания клавиш работают при редактировании надписи. В macOS и iOS в стандартных сочетаниях клавиш для надписей вместо `Ctrl` можно также использовать `Command`.
 
-|                         Свойства |              Values              | Описание                                                                                                                                |
-| -------------------------------: | :------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
-|                Stylus only input | Automatic, Always on, Always off | Prevents accidental marks from your hand or mouse when only stylus input can draw.                                      |
-| Показывать переключатель стилуса |            true, false           | Показывает быстрое переключение стиля только в редакторе после обнаружения бабочки.                                     |
-|            Игнорировать давление |       Never, First, Always       | Controls whether a stylus pressure changes the stroke and works around inaccurate pressure readings from some styluses. |
+| Сочетание клавиш          | Форматированный текст     | Markdown     |
+| ------------------------- | ------------------------- | ------------ |
+| `Ctrl` + `B`              | Полужирный                | Полужирный   |
+| `Ctrl` + `I`              | Курсив                    | Курсив       |
+| `Ctrl` + `U`              | Подчёркивание             | —            |
+| `Ctrl` + `Shift` + `X`    | Зачёркнутый               | Зачёркнутый  |
+| `Ctrl` + обратная кавычка | —                         | Код в строке |
+| `Ctrl` + `L`              | Выровнять по левому краю  | —            |
+| `Ctrl` + `E`              | По центру                 | —            |
+| `Ctrl` + `R`              | Выровнять по правому краю | —            |
+| `Ctrl` + `J`              | По ширине                 | —            |
 
-### Stylus shortcuts
+Выделите текст для форматирования или нажмите сочетание клавиш перед вводом. В Markdown сочетание клавиш обрамляет выделенный фрагмент символами разметки или помещает курсор между ними.
 
-By default, the stylus is configured to function with the
-following **tool activators**:
+## Стилус
 
-- `Stylus`: Using the stylus normally. Defaults to `Active Tool`
-- `Inverted Stylus`: Using the stylus in inverted mode. Defaults to the core path eraser preset (existing saved mappings are preserved)
-- `First`: While holding its primary button, if supported. Defaults to  `Toolbar Position 3` (often
-  path-eraser)
-- `Second`: While holding its secondary button, if supported. Defaults to `Toolbar Position 2`
+### Настройки стилуса
 
-_By default, the stylus **document actions** are all set to `None`._
+|                                        Свойства |                  Значения                  | Описание                                                                                                                                              |
+| ----------------------------------------------: | :----------------------------------------: | :---------------------------------------------------------------------------------------------------------------------------------------------------- |
+|                            Ввод только стилусом | Автоматически, Всегда включен, Всегда выкл | Если рисовать можно только стилусом, случайные касания рукой или движения мыши не оставляют следов.                                   |
+| Показывать переключатель «Ввод только стилусом» |                 true, false                | Когда Butterfly обнаруживает стилус, в редакторе появляется переключатель режима ввода только стилусом.                               |
+|                       Игнорировать силу нажатия |           Никогда, Первое, Всегда          | Определяет, влияет ли сила нажатия стилуса на штрих, и помогает избежать проблем с неточными показаниями давления некоторых стилусов. |
 
-- `Double Stylus`: Double-tapping using a stylus
-- `Triple Stylus`: Triple-tapping using a stylus
-- `Double Inverted Stylus`: Double-tapping using a stylus in inverted mode
-- `Triple Inverted Stylus`: Triple-tapping using a stylus in inverted mode
-- `Double First`: Double-tapping using a stylus while holding its primary button
-- `Triple First`: Triple-tapping using a stylus while holding its primary button
-- `Double Second`: Double-tapping using a stylus while holding its secondary button
-- `Triple Second`: Triple-tapping using a stylus while holding its secondary button
+### Быстрые действия стилусом
+
+По умолчанию для стилуса настроены следующие способы **активации инструментов**:
+
+- `Стилус` — обычное использование стилуса. По умолчанию — `Активный инструмент`.
+- `Перевёрнутый стилус` — использование стилуса в перевёрнутом положении. По умолчанию используется встроенный набор настроек ластика для удаления штрихов целиком. Ранее сохранённые назначения сохраняются.
+- `Первая` — при удержании основной кнопки, если она поддерживается. По умолчанию — `Позиция 3 на панели инструментов` (часто это ластик для удаления штрихов целиком).
+- `Вторая` — при удержании дополнительной кнопки, если она поддерживается. По умолчанию — `Позиция 2 на панели инструментов`.
+
+_По умолчанию для всех **действий с документом**, выполняемых стилусом, выбрано `Нет`._
+
+- `Дважды стилусом` — двойное касание стилусом
+- `Трижды стилусом` — тройное касание стилусом
+- `Дважды перевёрнутым стилусом` — двойное касание перевёрнутым стилусом
+- `Трижды перевёрнутым стилусом` — тройное касание перевёрнутым стилусом
+- `Дважды с первой кнопкой` — двойное касание стилусом с зажатой основной кнопкой
+- `Трижды с первой кнопкой` — тройное касание стилусом с зажатой основной кнопкой
+- `Дважды со второй кнопкой` — двойное касание стилусом с зажатой дополнительной кнопкой
+- `Трижды со второй кнопкой` — тройное касание стилусом с зажатой дополнительной кнопкой

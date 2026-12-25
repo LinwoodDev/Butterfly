@@ -1,5 +1,5 @@
 ---
-title: Hand tool
+title: Eina «Mà»
 ---
 
-With this tool you can move on the page.
+Amb aquesta eina us podeu desplaçar per la pàgina.

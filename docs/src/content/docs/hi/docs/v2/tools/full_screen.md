@@ -1,13 +1,12 @@
 ---
-title: Full screen tool
+title: फ़ुल स्क्रीन टूल
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 चालू या बंद किया जा सकने वाला टूल]
 
-This is a special tool.
-It can't be selected and will run the action immediately when you click on it.
+यह एक विशेष टूल है।
+इसे चुना नहीं जा सकता। क्लिक करते ही इसकी कार्रवाई हो जाती है।
 
 :::
 
-Clicking this tool toggles full-screen mode. In full-screen mode, the sidebar and app bar are hidden
-to make more room for the canvas. A second click restores the previous state.
+फ़ुल स्क्रीन मोड चालू या बंद करने के लिए इस टूल पर क्लिक करें। फ़ुल स्क्रीन मोड में साइडबार और ऐप बार छिप जाते हैं ताकि कैनवस के लिए ज़्यादा जगह मिले। पिछले दृश्य पर लौटने के लिए फिर से क्लिक करें।

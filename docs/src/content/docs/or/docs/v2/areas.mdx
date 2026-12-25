@@ -6,51 +6,51 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 import {Monitor, Plus, TextT, Faders, Folder, Stack, SignOut, SignIn, Trash, Export, PlusCircle, Door, DotsThreeVertical} from "@phosphor-icons/react";
 import logo from '/public/img/logo.svg';
 
-## Introduction
+## ପରିଚୟ
 
-![Area](area.png)
+![ଅଞ୍ଚଳ](area.png)
 
-Areas are a way to create sections of the canvas. Areas have many useful features, such as the ability to export only the contents of an area, as if it was a separate page. You can also "enter" an area, which restricts editing tools to the area, allowing you to safely work in the area without affecting anything outside of it.
+ଅଞ୍ଚଳ ଦ୍ୱାରା କ୍ୟାନଭାସ୍କୁ ଭାଗ କରିପାରିବେ। ଅଞ୍ଚଳର ଅନେକ ସୁବିଧା ଅଛି। ଯେମିତିକି ଏକ ଅଞ୍ଚଳକୁ ଅଲଗା ପୃଷ୍ଠା ପରି ଧରି କେବଳ ତାହାର ବିଷୟବସ୍ତୁ ରପ୍ତାନି କରିପାରିବେ। ଆପଣ ଗୋଟିଏ ଅଞ୍ଚଳରେ “ପ୍ରବେଶ” ମଧ୍ୟ କରିପାରିବେ। ଏଥିରେ ସମ୍ପାଦନା ଉପକରଣ ସେହି ଅଞ୍ଚଳ ଭିତରେ ସୀମିତ ରହେ ଓ ବାହାରର କୌଣସି ଜିନିଷକୁ ପ୍ରଭାବିତ ନ କରି ନିରାପଦରେ କାମ କରିପାରିବେ।
 
-## Creating Areas
+## ଅଞ୍ଚଳ ତିଆରି
 
-With the [<Monitor className="inline-icon"/> Area tool](../tools/area) selected, draw a rectangle anywhere on the canvas to define a new area. If you do not have the Area tool on your toolbar, see [Customizing the Toolbar](../intro#customizing-the-toolbar).
+[<Monitor className="inline-icon"/> ଅଞ୍ଚଳ ଉପକରଣ](../tools/area) ବାଛି କ୍ୟାନଭାସ୍ର ଯେକୌଣସି ସ୍ଥାନରେ ଆୟତକ୍ଷେତ୍ର ଆଙ୍କି ନୂଆ ଅଞ୍ଚଳ ନିର୍ଦ୍ଧାରଣ କରନ୍ତୁ। ଟୁଲ୍‌ବାର୍ରେ ଅଞ୍ଚଳ ଉପକରଣ ନ ଥିଲେ [ଟୁଲ୍‌ବାର୍ ସଜାଇବା](../intro#customizing-the-toolbar) ଦେଖନ୍ତୁ।
 
-After creating an area, you can activate its features using the [Context Menu](#the-context-menu).
+ଅଞ୍ଚଳ ତିଆରି ପରେ [ପ୍ରସଙ୍ଗ ମେନୁ](#the-context-menu) ବ୍ୟବହାର କରି ଏହାର ସୁବିଧାଗୁଡ଼ିକ ସକ୍ରିୟ କରିପାରିବେ।
 
-## The Context Menu \{#the-context-menu\}
+## ପ୍ରସଙ୍ଗ ମେନୁ \{#the-context-menu\}
 
 <Tabs syncKey="platform">
-    <TabItem label="Desktop">
-    You can open the context menu by either right-clicking an area or using the <Monitor className="inline-icon"/> Area section of the Navigator on the left side of the screen.
+    <TabItem label="ଡେସ୍କଟପ୍">
+    ଅଞ୍ଚଳରେ ଡାହାଣ କ୍ଲିକ୍ କରି ବା ସ୍କ୍ରିନ୍‌ର ବାମ ପଟେ ନାଭିଗେଟର୍‌ର <Monitor className="inline-icon"/> ଅଞ୍ଚଳ ବିଭାଗ ବ୍ୟବହାର କରି ପ୍ରସଙ୍ଗ ମେନୁ ଖୋଲିପାରିବେ।
     </TabItem>
-    <TabItem label="Tablet">
-    You can open the context menu by either long-tapping an area or using the <Monitor className="inline-icon"/> Area section of the Navigator on the left side of the screen.
+    <TabItem label="ଟାବଲେଟ୍">
+    ଅଞ୍ଚଳକୁ ଚାପି ଧରି ବା ସ୍କ୍ରିନ୍‌ର ବାମ ପଟେ ନାଭିଗେଟର୍‌ର <Monitor className="inline-icon"/> ଅଞ୍ଚଳ ବିଭାଗ ବ୍ୟବହାର କରି ପ୍ରସଙ୍ଗ ମେନୁ ଖୋଲିପାରିବେ।
     </TabItem>
-    <TabItem label="Mobile">
-    You can open the context menu by either long-tapping an area or using the <Monitor className="inline-icon"/> Area section in the <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly menu.
+    <TabItem label="ମୋବାଇଲ୍">
+    ଅଞ୍ଚଳକୁ ଚାପି ଧରି ବା <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly ମେନୁର <Monitor className="inline-icon"/> ଅଞ୍ଚଳ ବିଭାଗ ବ୍ୟବହାର କରି ପ୍ରସଙ୍ଗ ମେନୁ ଖୋଲିପାରିବେ।
     </TabItem>
 </Tabs>
 
-The context menu has the following options:
+ପ୍ରସଙ୍ଗ ମେନୁରେ ଏହି ବିକଳ୍ପ ଅଛି:
 
-- <TextT className="inline-icon"/> `Rename` - Change the name of the area.
-- <SignIn className="inline-icon"/> `Enter the area` - Activate the area, restricting edits to only the contents contained in the area. After entering an area, select this option again to exit it.
-- <Trash className="inline-icon"/> `Delete` - Delete the area. This does **not** delete the content within the area.
-- <Faders className="inline-icon"/> `Properties` - Change the dimensions of the area.
-- <Folder className="inline-icon"/> `Change collection` - Change which [collection](../tools/collection) the area belongs to.
-- <Stack className="inline-icon"/> `Convert to layer` - Move the contents of the area to a new [layer](../layers).
-- <Export className="inline-icon"/> `Export` - Export the content of the selected area. See [Exporting](../exporting/) for other output formats.
-- <PlusCircle className="inline-icon"/> `Add to pack` - Add the area to a [pack](../pack).
+- <TextT className="inline-icon"/> `Rename` - ଅଞ୍ଚଳର ନାମ ବଦଳାନ୍ତୁ।
+- <SignIn className="inline-icon"/> `Enter the area` - କେବଳ ଅଞ୍ଚଳ ଭିତରର ବିଷୟବସ୍ତୁ ସମ୍ପାଦନା କରିହେବା ପରି ଅଞ୍ଚଳକୁ ସକ୍ରିୟ କରନ୍ତୁ। ଅଞ୍ଚଳରେ ପ୍ରବେଶ ପରେ ବାହାରିବାକୁ ପୁଣି ଏହି ବିକଳ୍ପ ବାଛନ୍ତୁ।
+- <Trash className="inline-icon"/> `Delete` - ଅଞ୍ଚଳ ହଟାନ୍ତୁ। ଏଥିରେ ଅଞ୍ଚଳ ଭିତରର ବିଷୟବସ୍ତୁ ହଟେ **ନାହିଁ**।
+- <Faders className="inline-icon"/> `Properties` - ଅଞ୍ଚଳର ମାପ ବଦଳାନ୍ତୁ।
+- <Folder className="inline-icon"/> `Change collection` - ଅଞ୍ଚଳ କେଉଁ [ସଂଗ୍ରହ](../tools/collection)ରେ ରହିବ ବଦଳାନ୍ତୁ।
+- <Stack className="inline-icon"/> `Convert to layer` - ଅଞ୍ଚଳର ବିଷୟବସ୍ତୁକୁ ନୂଆ [ସ୍ତର](../layers)କୁ ନିଅନ୍ତୁ।
+- <Export className="inline-icon"/> `Export` - ବାଛିଥିବା ଅଞ୍ଚଳର ବିଷୟବସ୍ତୁ ରପ୍ତାନି କରନ୍ତୁ। ଅନ୍ୟ ଆଉଟପୁଟ୍ ଫର୍ମାଟ୍ ପାଇଁ [ରପ୍ତାନି](../exporting/) ଦେଖନ୍ତୁ।
+- <PlusCircle className="inline-icon"/> `Add to pack` - ଏକ [ପ୍ୟାକ୍](../pack)ରେ ଅଞ୍ଚଳ ଯୋଗ କରନ୍ତୁ।
 
-## Exiting an Area
+## ଅଞ୍ଚଳ ଛାଡ଼ିବା
 
-After entering an area, you can leave it by doing any of the following:
+ଅଞ୍ଚଳରେ ପ୍ରବେଶ ପରେ ଏଥିରୁ ଯେକୌଣସି ଉପାୟରେ ବାହାରିପାରିବେ:
 
-- Tap the <SignOut className="inline-icon"/> button in the app bar.
-- Tap the <SignOut className="inline-icon"/> button in the <Monitor className="inline-icon"/> Area section of the Navigator.
-- Select the <Monitor className="inline-icon"/> Area tool, open the context menu, and then tap <SignOut className="inline-icon"/> Exit the Area.
+- ଆପ୍ ପଟିରେ <SignOut className="inline-icon"/> ବଟନ୍ ଟ୍ୟାପ୍ କରନ୍ତୁ।
+- ନାଭିଗେଟର୍‌ର <Monitor className="inline-icon"/> ଅଞ୍ଚଳ ବିଭାଗରେ <SignOut className="inline-icon"/> ବଟନ୍ ଟ୍ୟାପ୍ କରନ୍ତୁ।
+- <Monitor className="inline-icon"/> ଅଞ୍ଚଳ ଉପକରଣ ବାଛନ୍ତୁ, ପ୍ରସଙ୍ଗ ମେନୁ ଖୋଲନ୍ତୁ ଓ <SignOut className="inline-icon"/> ଅଞ୍ଚଳରୁ ବାହାରନ୍ତୁ ବିକଳ୍ପ ଟ୍ୟାପ୍ କରନ୍ତୁ।
 
-## Configuring the Area Tool
+## ଅଞ୍ଚଳ ଉପକରଣ ସେଟିଂ
 
-You can configure the Area tool by selecting the <Monitor className="inline-icon"/> Area tool in the toolbar and then clicking it again. See [Area Tool: Configuration](../tools/area#configuration) for more information.
+ଟୁଲ୍‌ବାର୍ରେ <Monitor className="inline-icon"/> ଅଞ୍ଚଳ ଉପକରଣ ବାଛି ପୁଣି ତାହାକୁ କ୍ଲିକ୍ କରି ଅଞ୍ଚଳ ଉପକରଣର ସେଟିଂସ୍ ବଦଳାଇପାରିବେ। ଅଧିକ ତଥ୍ୟ ପାଇଁ [ଅଞ୍ଚଳ ଉପକରଣର ବିନ୍ୟାସ](../tools/area#configuration) ଦେଖନ୍ତୁ।

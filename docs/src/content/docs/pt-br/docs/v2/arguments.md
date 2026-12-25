@@ -10,6 +10,6 @@ O caminho é o caminho para o arquivo que você deseja abrir
 
 ## Opções
 
-|    Alternativa | Descrição                                                                                      |
-| -------------: | :--------------------------------------------------------------------------------------------- |
-| `--path`, `-p` | Escolha o diretório de dados onde todos os dados da Borboleta são armazenados. |
+|    Alternativa | Descrição                                                                               |
+| -------------: | :-------------------------------------------------------------------------------------- |
+| `--path`, `-p` | Escolha o diretório onde todos os dados do Butterfly serão armazenados. |

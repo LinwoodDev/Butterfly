@@ -2,29 +2,29 @@
 title: Web
 ---
 
-![Stable release version](https://img.shields.io/badge/dynamic/yaml?color=c4840d&label=Stable&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fstable%2Fapp%2Fpubspec.yaml&style=for-the-badge)
-![Nightly release version](https://img.shields.io/badge/dynamic/yaml?color=f7d28c&label=Nightly&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fnightly%2Fapp%2Fpubspec.yaml&style=for-the-badge)
+![Versiune stabilă](https://img.shields.io/badge/dynamic/yaml?color=c4840d&label=Stable&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fstable%2Fapp%2Fpubspec.yaml&style=for-the-badge)
+![Versiune nocturnă](https://img.shields.io/badge/dynamic/yaml?color=f7d28c&label=Nightly&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fnightly%2Fapp%2Fpubspec.yaml&style=for-the-badge)
 
 import { CardGrid } from '@astrojs/starlight/components';
 import DownloadButton from '/src/components/DownloadButton.astro';
 
 :::note
 
-This is a progressive web application. You can install it on your browser and use it offline.
-All data is stored in your browser.
+Aceasta este o aplicație web progresivă. O poți instala din browser și o poți folosi offline.
+Toate datele se stochează în browserul tău.
 
-The web version works on all modern browsers, but is more performant on Chromium-based browsers due to their support for WebAssembly (Wasm). Firefox and Safari currently do not support the specific Wasm features required. See [Flutter's browser compatibility documentation](https://docs.flutter.dev/platform-integration/web/wasm#learn-more-about-browser-compatibility) for more details.
+Versiunea web funcționează în toate browserele moderne, dar are performanțe mai bune în browserele bazate pe Chromium datorită compatibilității lor cu WebAssembly (Wasm). Firefox și Safari nu acceptă momentan funcțiile Wasm specifice necesare. Pentru detalii, consultă [documentația Flutter despre compatibilitatea browserelor](https://docs.flutter.dev/platform-integration/web/wasm#learn-more-about-browser-compatibility).
 
 :::
 
 ## Link-uri
 
 <CardGrid>
-  <DownloadButton download={false} href="https://web.butterfly.linwood.dev" title="Main" />
-  <DownloadButton download={false} href="https://preview.butterfly.linwood.dev" title="Preview" />
+  <DownloadButton download={false} href="https://web.butterfly.linwood.dev" title="Versiunea principală" />
+  <DownloadButton download={false} href="https://preview.butterfly.linwood.dev" title="Versiunea de test" />
 </CardGrid>
 
 ## Versiuni
 
-The main and the preview (develop) versions of Butterfly are not the same as the stable and nightly versions.
-They are not directly associated with a release. They are updated as soon as a new commit is pushed to the repository.
+Versiunile main și preview (develop) ale Butterfly diferă de versiunile stable și nightly.
+Acestea nu sunt asociate direct cu o lansare. Se actualizează imediat ce un nou commit este trimis în depozit.

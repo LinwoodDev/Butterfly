@@ -2,31 +2,31 @@
 title: Mẫu
 ---
 
-In Butterfly, templates are a helpful way to make a document a starting point for quick use.
+Trong Butterfly, mẫu giúp bạn nhanh chóng dùng một tài liệu làm điểm khởi đầu.
 
-For example, if you like having a [highlighter](../tools/pen/) and a dotted [background](../background/) when taking notes, you can use templates to quickly apply the tools you need and the specific background you like.
+Ví dụ, nếu thích dùng [bút đánh dấu](../tools/pen/) và [nền](../background/) chấm khi ghi chú, bạn có thể dùng mẫu để nhanh chóng áp dụng công cụ cần thiết cùng kiểu nền yêu thích.
 
-## What do templates store?
+## Mẫu lưu những gì?
 
-Templates are basically documents that you use as a starting point.
+Về cơ bản, mẫu là tài liệu bạn dùng để bắt đầu công việc.
 
-They store everything a normal document does, including:
+Mẫu lưu mọi thứ như một tài liệu thông thường, bao gồm
 
-- [Tools](../tools/)
-- Document Content like pictures, drawings, strokes, etc.
-- The settings for each tool
-- [Layers](../layers/)
-- [Areas](../areas/)
-- [Pages](../pages/)
+- [Công cụ](../tools/)
+- Nội dung tài liệu như hình ảnh, bản vẽ, nét vẽ và các nội dung khác.
+- Cài đặt của từng công cụ
+- [Các lớp](../layers/)
+- [Các khu vực](../areas/)
+- [Trang](../pages/)
 
-## How to make a template?
+## Cách tạo mẫu
 
-Make a note with the content, tools, pages, and background you want to reuse. Open the Butterfly menu, choose **Templates**, then select **Create** in the template dialog. Enter a name. The file name and directory fields are optional; use them if you want to control how the template is stored.
+Tạo ghi chú có nội dung, công cụ, trang và nền bạn muốn dùng lại. Mở menu Butterfly, chọn **Mẫu** rồi chọn **Tạo** trong hộp thoại mẫu. Nhập tên. Các trường tên tệp và thư mục không bắt buộc. Hãy dùng chúng khi muốn kiểm soát cách lưu mẫu.
 
-When creating another note, select a template from the Home view's Quickstart section or choose **Templates** from the Butterfly menu in an open document. Creating a note from a template makes a separate document, so later edits to that note do not change the template.
+Khi tạo ghi chú khác, chọn mẫu từ mục Bắt đầu nhanh trên Trang chủ hoặc chọn **Mẫu** trong menu Butterfly của một tài liệu đang mở. Tạo ghi chú từ mẫu sẽ tạo một tài liệu riêng nên việc chỉnh sửa ghi chú sau này không làm thay đổi mẫu.
 
-The template dialog can switch storage connections and export templates as packaged or raw Butterfly files. You can also select multiple user templates to export or delete them.
+Trong hộp thoại mẫu, bạn có thể chuyển kết nối lưu trữ và xuất mẫu thành tệp Butterfly dạng đóng gói hoặc dạng thô. Bạn cũng có thể chọn nhiều mẫu người dùng để xuất hoặc xóa.
 
-## Where can I find more templates?
+## Tìm thêm mẫu ở đâu?
 
-Export a template from the template dialog to share it as a Butterfly file. You can also share templates with the community through [Matrix or Discord](/community/).
+Xuất mẫu từ hộp thoại mẫu để chia sẻ dưới dạng tệp Butterfly. Bạn còn có thể chia sẻ mẫu với cộng đồng qua [Matrix hoặc Discord](/community/).

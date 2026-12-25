@@ -1,5 +1,5 @@
 ---
-title: Usein Kysytyt Kysymykset
+title: Usein kysytyt kysymykset
 ---
 
 Tässä muutamia usein kysyttyjä kysymyksiä.
@@ -8,62 +8,62 @@ Tässä muutamia usein kysyttyjä kysymyksiä.
 
 ### Miten voin asentaa web-version?
 
-You can install the web version by clicking on the install button in the title bar.
-After that you can use this app offline.
+Voit asentaa verkkoversion napsauttamalla otsikkopalkin asennuspainiketta.
+Sen jälkeen voit käyttää sovellusta ilman verkkoyhteyttä.
 
-### Perhonen ei lataudu Bravelle
+### Butterfly ei lataudu Brave-selaimessa
 
-Brave Users who have set the 'Block Fingerprinting' Shield setting to Aggressive, need to change it to 'Standard' or just plain 'Block Fingerprinting'.
-Click on the shield icon in the address bar to change the setting.
-Try updating your browser to the latest version.
+Jos käytät Bravea ja Shields-suojauksen sormenjälkitunnistuksen esto on asetettu tasolle ”Aggressive”, vaihda asetukseksi ”Standard” tai pelkkä ”Block Fingerprinting”.
+Muuta asetusta napsauttamalla osoiterivin kilpikuvaketta.
+Kokeile päivittää selaimesi uusimpaan versioon.
 
 ## Mobiili
 
-### S-Pen won't be recognized
+### S Pen -kynää ei tunnisteta
 
 > [#270](https://github.com/LinwoodDev/Butterfly/issues/270)
 
-See [Stylus support](/docs/v2/stylus-support/) for current behavior and workarounds.
+Katso nykyinen toiminta ja kiertotavat sivulta [Kosketuskynän tuki](/docs/v2/stylus-support/).
 
-I'm using the input provided by the flutter framework.
-This is the issue to track it: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846).
+Käytän Flutter-sovelluskehyksen tarjoamaa syötteenkäsittelyä.
+Voit seurata ongelman käsittelyä täällä: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846).
 
-### Butterfly is slow
+### Butterfly on hidas
 
-Butterfly is optimized every update, but sometimes the problem could be from your device.
+Butterflyn suorituskykyä parannetaan jokaisessa päivityksessä, mutta joskus ongelma johtuu laitteestasi.
 
-1. First, turn off your device's power saver mode.
-2. Then, set your screen refresh rate to its highest available (if supported by your device)
+1. Poista ensin laitteesi virransäästötila käytöstä.
+2. Aseta sitten näytön virkistystaajuus suurimpaan mahdolliseen arvoon, jos laitteesi tukee tätä.
 
-This allows Butterfly to refresh faster and feel more responsive.
+Näin Butterfly voi päivittää näkymää nopeammin ja reagoida sujuvammin.
 
-If these steps dont help, please dont hesitate to complain in Matrix (recommended), Discord, or in Github.
+Jos nämä ohjeet eivät auta, kerro ongelmasta rohkeasti Matrixissa (suositus), Discordissa tai GitHubissa.
 
-### Butterfly restarts in the background
+### Butterfly käynnistyy uudelleen taustalla
 
-Disable battery optimization for Butterfly.  
-Battery optimizations prevent apps from running normally in the background to save power.
+Poista akun käytön optimointi käytöstä Butterflyssa.
+Akun käytön optimointi säästää virtaa rajoittamalla sovellusten normaalia toimintaa taustalla.
 
-Samsung, among other brands, usually put heavy battery restrictions on apps that crash frequently or overheat the device.
+Esimerkiksi Samsung rajoittaa yleensä voimakkaasti sellaisten sovellusten akunkäyttöä, jotka kaatuvat usein tai ylikuumentavat laitetta.
 
-If you dont know how to disable battery optimization for Butterfly, this website may help: [Dont kill my app!](https://dontkillmyapp.com/)
+Jos et tiedä, miten akun käytön optimointi poistetaan käytöstä Butterflyssa, tästä sivustosta voi olla apua: [Dont kill my app!](https://dontkillmyapp.com/)
 
-### iOS support
+### iOS-tuki
 
 > [#244](https://github.com/LinwoodDev/Butterfly/issues/244)
 
-Butterfly is available on iOS as preview. Click [here](https://butterfly.linwood.dev/downloads/ios) to download it. See [here](https://github.com/LinwoodDev/Butterfly/issues/244#issuecomment-1935460878) why it's not available on the App Store.
+Butterflysta on saatavilla esikatseluversio iOS:lle. Lataa se [tästä](https://butterfly.linwood.dev/downloads/ios). [Lue täältä](https://github.com/LinwoodDev/Butterfly/issues/244#issuecomment-1935460878), miksi sovellusta ei ole saatavilla App Storesta.
 
 ## Työpöytä
 
-### Stylus syötettä ei tunnisteta
+### Kosketuskynän syötettä ei tunnisteta
 
 > [#238](https://github.com/LinwoodDev/Butterfly/issues/238)
 
-See [Stylus support](/docs/v2/stylus-support/) for current behavior, settings, and issue links.
+Katso nykyinen toiminta, asetukset ja linkit virheraportteihin sivulta [Kosketuskynän tuki](/docs/v2/stylus-support/).
 
-I'm using the input provided by the flutter framework.
-There are already issues to track it:
+Käytän Flutter-sovelluskehyksen tarjoamaa syötteenkäsittelyä.
+Ongelman käsittelyä voi jo seurata täällä:
 Linux: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
 
-These issues are a bit older. The web version should work fine for now.
+Nämä ongelmat ovat jo hieman vanhempia. Verkkoversion pitäisi toistaiseksi toimia hyvin.

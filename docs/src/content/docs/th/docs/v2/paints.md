@@ -1,59 +1,59 @@
 ---
-title: Paints
+title: สีและการเติมสี
 ---
 
-Paint controls how a stroke or fill appears. The [Pen](../tools/pen/), [Shape](../tools/shape/), and [Polygon](../tools/polygon/) tools offer paint settings for their stroke and, where applicable, their fill. Open the tool's properties and choose Solid color, Gradient, Image, or SVG in the paint control.
+การลงสีกำหนดลักษณะของเส้นหรือสีเติม เครื่องมือ[ปากกา](../tools/pen/) [รูปร่าง](../tools/shape/) และ[รูปหลายเหลี่ยม](../tools/polygon/)มีการตั้งค่าการลงสีเส้น และสีเติมหากใช้ได้ เปิดคุณสมบัติเครื่องมือแล้วเลือกสีพื้น การไล่สี รูปภาพ หรือ SVG ในตัวควบคุมการลงสี
 
-## Solid color {#solid-color}
+## สีพื้น {#solid-color}
 
-Use one color throughout the stroke or fill. Select it with the [color picker](../colors/). A transparent solid color is the initial fill for tools that can enclose an area.
+ใช้สีเดียวตลอดทั้งเส้นหรือพื้นที่เติมสี เลือกด้วย[ตัวเลือกสี](../colors/) เครื่องมือที่วาดกรอบปิดได้จะใช้สีพื้นโปร่งใสเป็นสีเติมเริ่มต้น
 
-| Property | Default                                  | คำอธิบาย                                                                                                |
-| -------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| สี       | Black for strokes; transparent for fills | Color of the painted region.                                                            |
-| แอลฟา    | 255 for strokes; 0 for fills             | Opacity from transparent (`0`) to opaque (`255`). |
-| Blur     | 0                                        | Softens the edge of the painted region.                                                 |
+| คุณสมบัติ  | ค่าเริ่มต้น                   | คำอธิบาย                                                                               |
+| ---------- | ----------------------------- | -------------------------------------------------------------------------------------- |
+| สี         | เส้นสีดำ สีเติมโปร่งใส        | สีของบริเวณที่ลงสี                                                                     |
+| ความทึบแสง | 255 สำหรับเส้น 0 สำหรับสีเติม | ความทึบตั้งแต่โปร่งใส (`0`) จนถึงทึบสนิท (`255`) |
+| ความเบลอ   | 0                             | ทำให้ขอบบริเวณที่ลงสีนุ่มนวลขึ้น                                                       |
 
-## Gradient
+## การไล่สี
 
-Blend between color stops using a linear or radial layout. When you switch an existing paint to a gradient, its first stop uses the current color and alpha. The overall **Alpha** slider changes the alpha of every stop; you can also edit stops individually.
+ผสมสีระหว่างจุดสีตามแนวเส้นตรงหรือแนวรัศมี เมื่อเปลี่ยนการลงสีเดิมเป็นการไล่สี จุดสีแรกจะใช้สีและค่าอัลฟาปัจจุบัน แถบเลื่อน **อัลฟา** รวมเปลี่ยนค่าอัลฟาของทุกจุดสี และคุณยังแก้ไขแยกทีละจุดได้
 
-| Property    | Default                                                               | คำอธิบาย                                                                                                                        |
-| ----------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Color stops | Black at `0`; white at `1`                                            | Each stop has an offset, color, and alpha value. The offset determines where the color appears. |
-| แอลฟา       | 255 for a new opaque stroke; 0 when converted from a transparent fill | Changes the opacity of all stops, from `0` to `255`.                                                            |
-| Blur        | `0`                                                                   | Softens the painted edge.                                                                                       |
+| คุณสมบัติ  | ค่าเริ่มต้น                                       | คำอธิบาย                                                             |
+| ---------- | ------------------------------------------------- | -------------------------------------------------------------------- |
+| จุดสี      | สีดำที่ `0` สีขาวที่ `1`                          | แต่ละจุดมีค่าระยะเยื้อง สี และอัลฟา ระยะเยื้องกำหนดตำแหน่งที่สีปรากฏ |
+| ความทึบแสง | 255 สำหรับเส้นทึบใหม่ 0 เมื่อแปลงจากสีเติมโปร่งใส | เปลี่ยนความทึบของทุกจุดสีได้ตั้งแต่ `0` ถึง `255`                    |
+| ความเบลอ   | `0`                                               | ทำให้ขอบสีอ่อนนุ่มขึ้น                                               |
 
-### Linear gradient
+### การไล่สีเชิงเส้น
 
-The start and end positions define the gradient axis. Coordinates are relative to the painted element: `(0, 0)` is its top left and `(1, 1)` its bottom right.
+ตำแหน่งเริ่มต้นและสิ้นสุดกำหนดแกนการไล่สี พิกัดอ้างอิงจากองค์ประกอบที่ลงสี โดย `(0, 0)` คือมุมซ้ายบนและ `(1, 1)` คือมุมขวาล่าง
 
-| Property | Default  | คำอธิบาย                                    |
-| -------- | -------- | ------------------------------------------- |
-| เริ่ม    | `(0, 0)` | Start of the gradient axis. |
-| End      | `(1, 0)` | End of the gradient axis.   |
+| คุณสมบัติ | ค่าเริ่มต้น | คำอธิบาย                  |
+| --------- | ----------- | ------------------------- |
+| เริ่ม     | `(0, 0)`    | จุดเริ่มต้นของแกนการไล่สี |
+| สิ้นสุด   | `(1, 0)`    | จุดสิ้นสุดของแกนการไล่สี  |
 
-### Radial gradient
+### การไล่สีแบบรัศมี
 
-A radial gradient spreads from an inner point toward an outer circle. Positions are relative to the painted element; radii are relative to half the diagonal of its bounds.
+การไล่สีแนวรัศมีจะแผ่จากจุดด้านในไปยังวงกลมด้านนอก ตำแหน่งอ้างอิงจากองค์ประกอบที่ลงสี ส่วนรัศมีอ้างอิงจากครึ่งหนึ่งของเส้นทแยงมุมของกรอบองค์ประกอบ
 
-| Property     | Default              | คำอธิบาย                                                                      |
-| ------------ | -------------------- | ----------------------------------------------------------------------------- |
-| กึ่งกลาง     | `(0.5, 0.5)`         | Center of the outer circle, relative to the element bounds.   |
-| Radius       | `0.5`                | Radius of the outer circle.                                   |
-| Focal point  | Off; uses the center | Enable to move the inner starting point away from the center. |
-| Focal radius | `0`                  | Radius of the inner circle when the focal point is enabled.   |
+| คุณสมบัติ     | ค่าเริ่มต้น         | คำอธิบาย                                          |
+| ------------- | ------------------- | ------------------------------------------------- |
+| กึ่งกลาง      | `(0.5, 0.5)`        | จุดศูนย์กลางของวงกลมด้านนอกเทียบกับกรอบองค์ประกอบ |
+| รัศมี         | `0.5`               | รัศมีของวงกลมด้านนอก                              |
+| จุดโฟกัส      | ปิด ใช้จุดศูนย์กลาง | เปิดเพื่อย้ายจุดเริ่มต้นด้านในออกจากจุดศูนย์กลาง  |
+| รัศมีจุดโฟกัส | `0`                 | รัศมีของวงกลมด้านในเมื่อเปิดใช้จุดโฟกัส           |
 
-## Image and SVG paint
+## การลงสีด้วยรูปภาพและ SVG
 
-Use an imported raster image or SVG as the paint source. Select **Image** or **SVG**, then use **Import** in the paint controls to choose a file. The source is stored with the document.
+ใช้ภาพแรสเตอร์หรือ SVG ที่นำเข้าเป็นต้นแบบในการลงสี เลือก **รูปภาพ** หรือ **SVG** แล้วใช้ **นำเข้า** ในตัวควบคุมการลงสีเพื่อเลือกไฟล์ ต้นแบบจะเก็บไว้กับเอกสาร
 
-| Property | Default | คำอธิบาย                                                                                       |
-| -------- | ------- | ---------------------------------------------------------------------------------------------- |
-| ที่มา    | ไม่มี   | Image or SVG to use in the painted region.                                     |
-| Tint     | White   | Color filter. White at full alpha preserves the source colors. |
-| แอลฟา    | 255     | Opacity of the tinted source, from `0` to `255`.                               |
-| สเกล     | `0.25`  | Size of the source pattern in the painted region.                              |
-| Blur     | `0`     | Softens the painted edge.                                                      |
+| คุณสมบัติ  | ค่าเริ่มต้น | คำอธิบาย                                              |
+| ---------- | ----------- | ----------------------------------------------------- |
+| ที่มา      | ไม่มี       | รูปภาพหรือ SVG ที่ใช้ในบริเวณที่ลงสี                  |
+| โทนสี      | สีขาว       | ตัวกรองสี สีขาวที่มีค่าอัลฟาสูงสุดจะคงสีเดิมของต้นแบบ |
+| ความทึบแสง | 255         | ความทึบของต้นแบบหลังย้อมสี ตั้งแต่ `0` ถึง `255`      |
+| มาตราส่วน  | `0.25`      | ขนาดลวดลายต้นแบบในบริเวณที่ลงสี                       |
+| ความเบลอ   | `0`         | ทำให้ขอบสีอ่อนนุ่มขึ้น                                |
 
-To place an image or SVG as a separate canvas element, see [Importing](../importing/). To cover a rectangular area with a ruled or dotted pattern, use the [Texture tool](../tools/texture/). Page-wide patterns are configured under [Background](../background/).
+หากต้องการวางรูปภาพหรือ SVG เป็นองค์ประกอบแยกบนผืนผ้าใบ ให้ดู[การนำเข้า](../importing/) หากต้องการเติมลายเส้นหรือลายจุดในพื้นที่สี่เหลี่ยม ให้ใช้[เครื่องมือพื้นผิว](../tools/texture/) ตั้งค่าลวดลายทั้งหน้าได้ที่[พื้นหลัง](../background/)

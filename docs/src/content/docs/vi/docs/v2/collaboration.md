@@ -2,78 +2,78 @@
 title: Cộng tác
 ---
 
-:::caution[🧪 Experiment]
+:::caution[🧪 Thử nghiệm]
 
-This feature is behind an experiment flag. Read more [here](/community/nightly#experiments).
-Everything in this section is subject to change.
+Bạn cần bật tùy chọn thử nghiệm để dùng tính năng này. Đọc thêm [tại đây](/community/nightly#experiments).
+Mọi nội dung trong phần này đều có thể thay đổi.
 
 :::
 
-## Introduction
+## Giới thiệu
 
-Since the 2.0 beta version, Butterfly supports collaboration. This means that you can edit the same file with multiple people at the same time. This is useful if you want to work together on a document.
+Butterfly hỗ trợ cộng tác từ phiên bản 2.0 beta. Điều này có nghĩa là bạn có thể cùng nhiều người chỉnh sửa một tệp cùng lúc. Tính năng này hữu ích khi bạn muốn cùng người khác làm việc trên một tài liệu.
 
-## Collaboration options
+## Tùy chọn cộng tác
 
-Open **Collaboration options** from **Settings → Behaviors**, or use the gear button when starting, joining, or viewing a collaboration session. Choose **Save as default** to use your choices in future sessions, or **Save for this session** to override them for the current connection.
+Mở **Tùy chọn cộng tác** trong **Cài đặt → Hành vi** hoặc dùng nút bánh răng khi bắt đầu, tham gia hay xem phiên cộng tác. Chọn **Lưu làm mặc định** để dùng các lựa chọn này trong những phiên sau, hoặc **Lưu cho phiên này** để áp dụng riêng cho kết nối hiện tại.
 
-- **Sync toolbar** shares toolbar changes. It is off by default.
-- **Sync current page** follows page navigation. It is off by default, so participants can work on different pages. Edits still update the page on which they were made.
-- **Sync current area** follows area navigation when **Sync current page** is enabled. It is off by default.
-- **Show collaborator cursors** and **Show live previews** control the presence you see on your current page. Both are on by default. Hiding live previews can improve performance on slower devices.
+- **Đồng bộ thanh công cụ** chia sẻ các thay đổi trên thanh công cụ. Theo mặc định, tùy chọn này tắt.
+- **Đồng bộ trang hiện tại** giúp mọi người cùng chuyển trang. Theo mặc định, tùy chọn này tắt để người tham gia có thể làm việc trên các trang khác nhau. Mọi chỉnh sửa vẫn được cập nhật trên trang nơi bạn thực hiện.
+- **Đồng bộ khu vực hiện tại** giúp mọi người chuyển khu vực cùng nhau khi đã bật **Đồng bộ trang hiện tại**. Theo mặc định, tùy chọn này tắt.
+- **Hiện con trỏ của người cộng tác** và **Hiện bản xem trước trực tiếp** xác định hoạt động của người khác mà bạn thấy trên trang hiện tại. Cả hai đều bật theo mặc định. Ẩn bản xem trước trực tiếp có thể cải thiện hiệu suất trên thiết bị chậm.
 
-Toolbar, page, and area synchronization require both the sender and receiver to enable the corresponding option. Session overrides end when you stop the connection.
+Để đồng bộ thanh công cụ, trang hay khu vực, cả người gửi và người nhận đều phải bật tùy chọn tương ứng. Cài đặt riêng của phiên sẽ hết hiệu lực khi bạn ngắt kết nối.
 
 ## Swamp
 
-Swamp is a protocol that allows you to share your document with other people by using a remote server. This is useful if the other person is not in the same network as you. The server will just be a proxy for the connection and cannot read the data since it is all end-to-end encrypted.
+Swamp là giao thức cho phép bạn chia sẻ tài liệu với người khác qua máy chủ từ xa. Cách này hữu ích khi người kia không ở cùng mạng với bạn. Máy chủ chỉ làm trung gian kết nối và không thể đọc dữ liệu vì tất cả dữ liệu đều được mã hóa đầu cuối.
 
-### Setup Swamp
+### Thiết lập Swamp
 
-Create a swamp server by visiting the [swamp website](https://swamp.linwood.dev).
-Now enter the URL of the server in the collaboration view. The URL should look like this: `wss://example.com` or `ws://example.com`. Please note that only secure connections are allowed on the web. Please also make sure that the server is reachable from the internet.
+Truy cập [trang web Swamp](https://swamp.linwood.dev) để tạo máy chủ Swamp.
+Nhập URL máy chủ vào màn hình cộng tác. URL cần có dạng `wss://example.com` hoặc `ws://example.com`. Lưu ý rằng bản web chỉ cho phép kết nối bảo mật. Hãy bảo đảm bạn có thể truy cập máy chủ từ Internet.
 
-Now you can just click on `Start` to start the server. With the given link you can share the document with other people. They can just enter the link in the connect dialog and click on `Connect`. This will connect them to the server and they will be able to edit the document.
+Bây giờ, chỉ cần nhấp `Bắt đầu` để khởi động máy chủ. Bạn có thể dùng liên kết được cung cấp để chia sẻ tài liệu với người khác. Họ chỉ cần nhập liên kết vào hộp thoại kết nối rồi nhấp `Kết nối`. Sau khi kết nối với máy chủ, họ có thể chỉnh sửa tài liệu.
 
-Butterfly tries to join as a guest when you click **Connect** or open an invite link. If the server requires authentication, Butterfly opens a dialog for your access token.
+Butterfly thử tham gia với tư cách khách khi bạn nhấp **Kết nối** hoặc mở liên kết mời. Nếu máy chủ yêu cầu xác thực, Butterfly mở hộp thoại để bạn nhập mã truy cập.
 
-Hosting can require a token with permission to create rooms. To require a token for hosting and allow guests to join, configure an authentication source and set `SWAMP_AUTH_REQUIRE_CONNECTION=false` and `SWAMP_AUTH_REQUIRE_CREATE=true`. See the [Swamp authentication settings](https://swamp.linwood.dev/docs/v1/setup/#authentication).
+Để tổ chức phiên, bạn có thể cần mã có quyền tạo phòng. Để yêu cầu mã khi tạo phòng nhưng vẫn cho khách tham gia, hãy cấu hình nguồn xác thực rồi đặt `SWAMP_AUTH_REQUIRE_CONNECTION=false` và `SWAMP_AUTH_REQUIRE_CREATE=true`. Xem [cài đặt xác thực Swamp](https://swamp.linwood.dev/docs/v1/setup/#authentication).
 
-Use **Remember token for this server** to keep a token in secure storage after a successful connection. Butterfly remembers hosting and joining tokens separately. To forget a token, clear the checkbox the next time you connect with it. Invite links do not include access tokens.
+Dùng **Ghi nhớ mã cho máy chủ này** để lưu mã trong kho bảo mật sau khi kết nối thành công. Butterfly ghi nhớ riêng mã tạo phòng và mã tham gia. Để quên một mã, hãy bỏ chọn ô này vào lần kết nối tiếp theo bằng mã đó. Liên kết mời không chứa mã truy cập.
 
 ## WebSocket
 
-Butterfly uses a WebSocket server that will be hosted on your computer. This server needs to be accessible from the internet or your local network. The client will connect to this server. The server syncs all changes and events with all clients.
+Butterfly sử dụng máy chủ WebSocket chạy trên máy tính của bạn. Máy chủ này phải truy cập được từ Internet hoặc mạng cục bộ. Máy khách sẽ kết nối với máy chủ này. Máy chủ đồng bộ mọi thay đổi và sự kiện với tất cả máy khách.
 
-### Setup the server
+### Thiết lập máy chủ
 
 :::note
 
-This server feature is not available on the web.
+Bản web không hỗ trợ tính năng máy chủ này.
 
 :::
 
-Firstly, enable the collaboration experiment in the settings. After that, open the document you want to share. Then click on the share button in the top-left corner, to the right of the title. This will open a dialog. Click on `Start server`.
+Trước hết, bật tính năng cộng tác thử nghiệm trong phần cài đặt. Sau đó, mở tài liệu bạn muốn chia sẻ. Nhấp nút chia sẻ ở góc trên bên trái, ngay bên phải tiêu đề. Một hộp thoại sẽ mở ra. Nhấp `Khởi động máy chủ`.
 
-By default, the server will be hosted on all interfaces on port `28005`. You can change this in the dialog. You need to make sure that this server is accessible to the client.
-In the local network this should work out of the box. If you want to access the server from the internet, you need to forward the port in your router. You can find more information about this [here](https://en.wikipedia.org/wiki/Port_forwarding/).
+Theo mặc định, máy chủ lắng nghe trên tất cả giao diện mạng ở cổng `28005`. Bạn có thể thay đổi thiết lập này trong hộp thoại. Hãy bảo đảm máy khách có thể truy cập máy chủ này.
+Trong mạng cục bộ, tính năng này thường hoạt động ngay. Nếu muốn truy cập máy chủ từ Internet, bạn cần chuyển tiếp cổng trên bộ định tuyến. Xem thêm thông tin [tại đây](https://en.wikipedia.org/wiki/Port_forwarding/).
 
-If you cannot forward the port, you can use a service like [ngrok](https://ngrok.com/). This will create a tunnel to your local server. This is useful if you want to share the document with other people.
+Nếu không thể chuyển tiếp cổng, bạn có thể dùng một dịch vụ như [ngrok](https://ngrok.com/). Dịch vụ này tạo đường hầm đến máy chủ cục bộ. Cách này hữu ích khi bạn muốn chia sẻ tài liệu với người khác.
 
-For ngrok the command would look like this:
+Với ngrok, câu lệnh có dạng như sau.
 
 ```bash
 ngrok http 28005
 ```
 
-### Connect to the server
+### Kết nối với máy chủ
 
-Now you need to connect to the server. To do this, go to the home page and click on the plus button like you would create a new document. There you will see a new menu item called `Connect`.
+Bây giờ bạn cần kết nối với máy chủ. Vào trang chủ và nhấp nút dấu cộng như khi tạo tài liệu mới. Bạn sẽ thấy mục mới có tên `Kết nối`.
 
-Click on this and you will see a dialog. Enter the connection URL here.
-If you are in the same network, you can use the local IP address of the computer where the server is running.
-The URL should look like this: `ws://{ip}:28005`. Replace `{ip}` with the IP address of the computer. You can find the IP address with the command `ipconfig` on Windows or `ifconfig` on Linux. On Android you can find the IP address in the Wi‑Fi settings.
+Nhấp vào đó để mở hộp thoại. Nhập URL kết nối tại đây.
+Nếu ở cùng mạng, bạn có thể dùng địa chỉ IP cục bộ của máy tính đang chạy máy chủ.
+URL cần có dạng `ws://{ip}:28005`. Thay `{ip}` bằng địa chỉ IP của máy tính. Bạn có thể tìm địa chỉ IP bằng lệnh `ipconfig` trên Windows hoặc `ifconfig` trên Linux. Trên Android, bạn có thể tìm địa chỉ IP trong cài đặt Wi-Fi.
 
-If you are not in the same network, you need to use the public IP address of the computer. You can find this by searching for `what is my IP` in your favorite search engine. The URL should look like the one above, but with the public IP address.
+Nếu không ở cùng mạng, bạn cần dùng địa chỉ IP công cộng của máy tính. Bạn có thể tìm địa chỉ này bằng cách tra `what is my IP` trên công cụ tìm kiếm yêu thích. URL có dạng như trên, nhưng dùng địa chỉ IP công cộng.
 
-If you use ngrok, the setup is a bit different. Replace the `https` with `wss` and add the port `:28005` at the end. The URL should look like this: `wss://{random}:28005`. Replace the random part with the part that ngrok gives you.
+Nếu dùng ngrok, cách thiết lập hơi khác. Thay `https` bằng `wss` rồi thêm cổng `:28005` ở cuối. URL cần có dạng `wss://{random}:28005`. Thay phần ngẫu nhiên bằng giá trị ngrok cung cấp.

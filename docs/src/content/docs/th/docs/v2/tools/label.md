@@ -1,74 +1,79 @@
 ---
-title: Label tool
+title: เครื่องมือ «ป้าย»
 ---
 
-With this tool you can add text, Markdown, or mathematical formulas into the infinite canvas.
+เครื่องมือนี้ใช้เพิ่มข้อความ Markdown หรือสูตรคณิตศาสตร์ลงบนผืนผ้าใบไร้ขอบเขต
 
-## Modes
+## โหมด
 
-The label tool can be used in different modes:
+เครื่องมือป้ายมีหลายโหมดดังนี้
 
-|       Mode | คำอธิบาย                                        |
-| ---------: | :---------------------------------------------- |
-|    ข้อความ | Adds plain text labels.         |
-| มาร์กดาวน์ | Adds formatted Markdown labels. |
+|       โหมด | คำอธิบาย                           |
+| ---------: | :--------------------------------- |
+|    ข้อความ | เพิ่มป้ายข้อความที่จัดรูปแบบได้    |
+| มาร์กดาวน์ | เพิ่มป้ายที่จัดรูปแบบด้วย Markdown |
 
-## Mathematics
+## คีย์ลัด
 
-You can write mathematical formulas instead of drawing them by using the text label tool.
+ใช้ `Ctrl+B` สำหรับตัวหนา `Ctrl+I` สำหรับตัวเอียง และ `Ctrl+Shift+X` สำหรับขีดฆ่า
+ในโหมดข้อความ ให้ใช้ `Ctrl+U` เพื่อขีดเส้นใต้ ดูวิธีจัดแนว ใช้ Markdown และเปลี่ยนการจับคู่ปุ่มได้ที่[แป้นลัดของป้าย](../../shortcuts/#editing-a-label)
 
-The text label tool supports **LaTeX** for defining mathematical formulas.
+## คณิตศาสตร์
 
-## What is LaTeX?
+ใช้เครื่องมือป้ายข้อความเพื่อพิมพ์สูตรคณิตศาสตร์แทนการวาดได้
 
-LaTeX is a markup language that has many features. You can use it to **write** mathematical formulas in Butterfly.
+เครื่องมือป้ายข้อความรองรับ **LaTeX** สำหรับเขียนสูตรคณิตศาสตร์
 
-### Why should I write math equations when I can draw them?
+## LaTeX คืออะไร
 
-It is up to you, but sometimes a properly formatted mathematical expression is preferred over handwriting.
+LaTeX เป็นภาษามาร์กอัปที่มีฟีเจอร์หลากหลาย ใช้เพื่อ**เขียน**สูตรคณิตศาสตร์ใน Butterfly ได้
 
-## How do I apply LaTeX?
+### ทำไมต้องพิมพ์สมการเมื่อวาดได้
 
-To apply LaTeX to the text you have written, select the text and then press the math symbol in the toolbar.
+เลือกได้ตามชอบ แต่บางครั้งนิพจน์คณิตศาสตร์ที่จัดรูปแบบเรียบร้อยอาจเหมาะกว่าการเขียนด้วยมือ
 
-You need to follow LaTeX syntax for this to work.
+## จะใช้ LaTeX ได้อย่างไร
 
-## LaTeX syntax
+หากต้องการใช้ LaTeX กับข้อความที่เขียนไว้ ให้เลือกข้อความแล้วกดสัญลักษณ์คณิตศาสตร์บนแถบเครื่องมือ
 
-To start using LaTeX, you need to know its syntax.
+ข้อความต้องใช้ไวยากรณ์ LaTeX ที่ถูกต้อง
 
-A backslash (`\`) must precede any LaTeX command to indicate it is a command.
+## ไวยากรณ์ LaTeX
 
-An example command is `\int_{7}^{6}`, which is used to show the integral symbol:
+ก่อนเริ่มใช้ LaTeX คุณต้องรู้จักไวยากรณ์ของภาษานี้
+
+ต้องใส่เครื่องหมายทับกลับ (`\`) นำหน้าคำสั่ง LaTeX ทุกคำสั่งเพื่อระบุว่าเป็นคำสั่ง
+
+ตัวอย่างคำสั่งคือ `\int_{7}^{6}` ซึ่งใช้แสดงสัญลักษณ์อินทิกรัลดังนี้
 
 $$
 \int_{7}^{6}
 $$
 
-### Useful commands
+### คำสั่งที่มีประโยชน์
 
-| Command                                      | คำอธิบาย                                                                         | Example                                                             | Example command                           |
+| คำสั่ง                                       | คำอธิบาย                                                                         | ตัวอย่าง                                                            | ตัวอย่างคำสั่ง                            |
 | -------------------------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ----------------------------------------- |
-| `\sqrt[n]{arg}`                             | Square root symbol, or nth root                                                  | $\sqrt[3]{x+1}$ | `\sqrt[3]{x+1}`                          |
-| `\frac{num}{den}`                           | Fraction with numerator and denominator                                          | $\frac{a+1}{b-1}$                                                   | `\frac{a+1}{b-1}`                        |
-| `\stackrel{a}{b}`                           | Places something (`a`) above another (`b`) | $\stackrel{!}{=}$                                                   | `\stackrel{!}{=}`                        |
-| `\left<delimiter>` and `\right<delimiter>` | Scaling delimiters. `\left` must be paired with a `\right`     | $\left( \frac{x}{2} \right)$                     | `\left( \frac{x}{2} \right)`           |
-| `\sum_{lower}^{upper}`                      | Summation symbol with limits                                                     | $\sum_{i=1}^{n} i$                             | `\sum_{i=1}^{n} i`                       |
-| `\mid`                                      | Vertical bar as relation, such as “divides” or conditional                       | $a\mid b$                                                           | `a\mid b`                                |
-| `\prod_{lower}^{upper}`                     | Product symbol with limits                                                       | $\prod_{k=1}^{m} k$                            | `\prod_{k=1}^{m} k`                      |
-| `\int_{a}^{b}`                              | Integral with limits                                                             | $\int_{0}^{1} x^2\,dx$                        | `\int_{0}^{1} x^2\,dx`                  |
-| `\langle` and `\rangle`                    | Angle brackets for inner products or tuples                                      | $\langle v,w\rangle$                                                | `\langle v,w\rangle`                    |
-| `\in` and `\notin`                         | Set membership or not membership                                                 | $x\in A$, $y\notin B$                                               | `x\in A`, `y\notin B`                   |
-| `\forall` and `\exists`                    | Universal or existential quantifiers                                             | $\forall x\in\mathbb{R},\ \exists y$                                | `\forall x\in\mathbb{R},\ \exists y` |
-| `\to`                                       | Right arrow for functions or limits                                              | $f:A\to B$, $x_n\to x$         | `f:A\to B`, `x_n\to x`                  |
+| `\sqrt[n]{arg}`                             | สัญลักษณ์รากที่สองหรือรากที่ n                                                   | $\sqrt[3]{x+1}$ | `\sqrt[3]{x+1}`                          |
+| `\frac{num}{den}`                           | เศษส่วนที่มีตัวเศษและตัวส่วน                                                     | $\frac{a+1}{b-1}$                                                   | `\frac{a+1}{b-1}`                        |
+| `\stackrel{a}{b}`                           | วางสิ่งหนึ่ง (`a`) เหนืออีกสิ่งหนึ่ง (`b`) | $\stackrel{!}{=}$                                                   | `\stackrel{!}{=}`                        |
+| `\left<delimiter>` และ `\right<delimiter>` | ตัวคั่นที่ปรับขนาดได้ ต้องใช้ `\left` คู่กับ `\right`                          | $\left( \frac{x}{2} \right)$                     | `\left( \frac{x}{2} \right)`           |
+| `\sum_{lower}^{upper}`                      | สัญลักษณ์ผลรวมพร้อมขอบเขต                                                        | $\sum_{i=1}^{n} i$                             | `\sum_{i=1}^{n} i`                       |
+| `\mid`                                      | ขีดตั้งแสดงความสัมพันธ์ เช่น “หารลงตัว” หรือเงื่อนไข                             | $a\mid b$                                                           | `a\mid b`                                |
+| `\prod_{lower}^{upper}`                     | สัญลักษณ์ผลคูณพร้อมขอบเขต                                                        | $\prod_{k=1}^{m} k$                            | `\prod_{k=1}^{m} k`                      |
+| `\int_{a}^{b}`                              | อินทิกรัลพร้อมขอบเขต                                                             | $\int_{0}^{1} x^2\,dx$                        | `\int_{0}^{1} x^2\,dx`                  |
+| `\langle` และ `\rangle`                    | วงเล็บมุมสำหรับผลคูณภายในหรือทูเพิล                                              | $\langle v,w\rangle$                                                | `\langle v,w\rangle`                    |
+| `\in` และ `\notin`                         | การเป็นหรือไม่เป็นสมาชิกของเซต                                                   | $x\in A$, $y\notin B$                                               | `x\in A`, `y\notin B`                   |
+| `\forall` และ `\exists`                    | ตัวบ่งปริมาณสากลหรือตัวบ่งปริมาณว่ามีอยู่                                        | $\forall x\in\mathbb{R},\ \exists y$                                | `\forall x\in\mathbb{R},\ \exists y` |
+| `\to`                                       | ลูกศรขวาสำหรับฟังก์ชันหรือลิมิต                                                  | $f:A\to B$, $x_n\to x$         | `f:A\to B`, `x_n\to x`                  |
 
-## Configuration
+## การตั้งค่า
 
-|          Property | Default | คำอธิบาย                                                                               |
-| ----------------: | :-----: | :------------------------------------------------------------------------------------- |
-|              Mode | ข้อความ | The label mode. Available modes are Text and Markdown. |
-|          พื้นหน้า |  Black  | The text color.                                                        |
-|             แอลฟา |   255   | Opacity of the foreground color.                                       |
-|              สเกล |    2    | The scale of the label.                                                |
-| ขึ้นอยู่กับการซูม | ไม่จริง | Changes the label size based on the zoom level.                        |
-|       Style sheet |  ไม่มี  | The style sheet used for the label.                                    |
+|         คุณสมบัติ | ค่าเริ่มต้น | คำอธิบาย                              |
+| ----------------: | :---------: | :------------------------------------ |
+|              โหมด |   ข้อความ   | โหมดของป้าย มีโหมดข้อความและ Markdown |
+|          พื้นหน้า |      ดำ     | สีข้อความ                             |
+|        ความทึบแสง |     255     | ความทึบของสีพื้นหน้า                  |
+|         มาตราส่วน |      2      | อัตราขยายของป้าย                      |
+| ขึ้นอยู่กับการซูม |    false    | เปลี่ยนขนาดป้ายตามระดับการซูม         |
+|          สไตล์ชีต |    ไม่มี    | สไตล์ชีตที่ใช้กับป้าย                 |

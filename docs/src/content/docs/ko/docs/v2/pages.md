@@ -2,26 +2,26 @@
 title: 페이지
 ---
 
-Pages are a way to organize your notes by allowing separate infinite canvases to be contained in a single document.
+하나의 문서 안에 여러 개의 독립된 무한 캔버스를 페이지로 두어 노트를 정리할 수 있습니다.
 
 :::note
 
-Pages are **not** used to create regions on the infinite canvas. To create canvas regions, use [Areas](../areas).
+페이지는 무한 캔버스의 일부를 구획하는 데 사용하지 **않습니다**. 캔버스를 구획하려면 [영역](../areas)을 사용하세요.
 
 :::
 
-## Open and create pages
+## 페이지 열기 및 만들기
 
-Open **Pages** from the Butterfly menu or the navigator. Select a page in the list to open it. The create bar offers four positions for a new page: before or after the current page, first, or last.
+Butterfly 메뉴나 탐색기에서 **페이지**를 여세요. 목록에서 페이지를 선택하여 여세요. 만들기 표시줄에서 새 페이지의 위치를 현재 페이지 앞이나 뒤, 맨 처음 또는 맨 끝 중에서 선택할 수 있습니다.
 
-Each page has its own canvas. Switch between pages to keep separate parts of a note together in one Butterfly document. To mark a location _within_ a page, use a [waypoint](../waypoints/) instead.
+페이지마다 독립된 캔버스가 있습니다. 페이지를 전환하면서 노트의 여러 부분을 하나의 Butterfly 문서에 모아 두세요. 페이지 _안의_ 특정 위치를 표시하려면 [경유지](../waypoints/)를 사용하세요.
 
-## Organize pages
+## 페이지 정리
 
-Drag a page in the list to change its order. Open a page's menu to duplicate it, select it, or delete it. You can also edit its name directly in the list. The current page cannot be deleted from its own menu.
+목록에서 페이지를 드래그하여 순서를 변경하세요. 페이지 메뉴에서 페이지를 복제하거나 선택하거나 삭제할 수 있습니다. 목록에서 직접 이름을 바꿀 수도 있습니다. 현재 페이지는 해당 페이지의 메뉴에서 삭제할 수 없습니다.
 
-To create folders of pages, add a `/` in the name of a page, such as `Chapter 1/Notes`. The Pages navigator shows **Chapter 1** as a folder. Open that folder to reach **Notes**, and use the location field or up button to move between folders. Renaming a page with another slash path moves it within the page list.
+페이지를 폴더로 구성하려면 `/`를 페이지 이름에 넣으세요. 예를 들면 `Chapter 1/Notes`와 같습니다. 페이지 탐색기에는 **Chapter 1**이 폴더로 표시됩니다. 해당 폴더에서 **Notes**를 열 수 있습니다. 폴더 간에는 위치 입력란이나 위로 이동 버튼을 사용해 이동하세요. 페이지 이름을 슬래시가 포함된 다른 경로로 바꾸면 페이지 목록에서 위치도 바뀝니다.
 
-For bulk operations, select a page from its menu or long press it to enter selection mode. You can then select more pages and delete the selection. The page number toggle shows internal page numbers and enables the range field for selecting pages by number.
+여러 페이지를 한꺼번에 처리하려면 메뉴에서 페이지를 선택하거나 페이지를 길게 눌러 선택 모드로 들어가세요. 그런 다음 페이지를 더 선택하고 선택한 페이지를 삭제할 수 있습니다. 페이지 번호 표시를 켜면 내부 페이지 번호가 보이고 범위 입력란이 활성화되어 번호로 페이지를 선택할 수 있습니다.
 
-If you need fixed regions for [PDF export](../exporting/#export-a-pdf) or want to restrict edits to part of a canvas, use [areas](../areas/) within a page.
+[PDF 내보내기](../exporting/#export-a-pdf)에 고정된 범위가 필요하거나 캔버스 일부만 편집하도록 제한하려면 페이지 안에서 [영역](../areas/)을 사용하세요.

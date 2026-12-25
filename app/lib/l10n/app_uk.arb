@@ -1,9 +1,9 @@
 {
-  "open": "Відкриті",
+  "open": "Відкрити",
   "@open": {
     "description": "Open a file or dialog"
   },
-  "revealInFileExplorer": "Показати в провіднику файлу",
+  "revealInFileExplorer": "Показати у файловому менеджері",
   "@revealInFileExplorer": {
     "description": "Reveal a file or folder in the operating system's file explorer"
   },
@@ -13,12 +13,12 @@
   "darkTheme": "Темна тема",
   "lightTheme": "Світла тема",
   "systemTheme": "Використовувати типову системну тему",
-  "view": "Дивитись",
-  "contentViewport": "Перегляд вмісту",
+  "view": "Вигляд",
+  "contentViewport": "Область перегляду вмісту",
   "@contentViewport": {
     "description": "Limit how far the viewport can move beyond the content"
   },
-  "limitViewportToPositiveCoordinates": "Обмежити Перегляд порту до позитивних координат",
+  "limitViewportToPositiveCoordinates": "Обмежити область перегляду додатними координатами",
   "@limitViewportToPositiveCoordinates": {
     "description": "Prevent the viewport from moving into negative coordinates"
   },
@@ -43,39 +43,39 @@
   },
   "zoomIn": "Збільшити масштаб",
   "zoomOut": "Зменшити масштаб",
-  "resetZoom": "Reset zoom",
+  "resetZoom": "Скинути масштаб",
   "calibratedZoom": "Відкаліброване масштабування",
-  "calibratedZoomDescription": "Використовувати калібрування дисплея, тому 100% масштабування відповідає друкованому розміру документу.",
+  "calibratedZoomDescription": "Використовувати калібрування дисплея, щоб за масштабу 100 % розмір документа відповідав роздрукованому.",
   "calibrateDisplay": "Калібрування дисплея",
-  "displayCalibrationDescription": "Виміряти пряму між двома кінцями знаків з лінійкою і ввести її довжину міліметри для калібрування цього відображення. Відкалібрувати знову після зміни масштабу дисплея.",
-  "measuredLength": "Вимірювана довжина",
+  "displayCalibrationDescription": "Виміряйте лінійкою відстань між крайніми позначками й введіть її в міліметрах, щоб відкалібрувати дисплей. Повторіть калібрування після зміни дисплея чи його масштабу.",
+  "measuredLength": "Виміряна довжина",
   "displayCalibrationInvalid": "Введіть позитивну довжину в підтримуваному діапазоні розміру.",
   "displayCalibrationQuestion": "Як би ви хотіли калібрувати свій дисплей?",
-  "matchKnownLength": "Встанови відповідність між відомою довжиною",
-  "measureReference": "Вимірювати лінію",
-  "enterDisplayData": "Введіть дані для відображення",
-  "displayCalibrationAdjustDescription": "Встановіть відому довжину, потім відрегулюйте лінію до відстані між її кінцевими позначками співпадає з вашим правителем або довідковим об'єктом. коротше значення розміру, якщо воно не співпадає на екрані.",
-  "knownLength": "Відомі довжини",
-  "displayCalibrationDataDescription": "Введіть фізичну щільність вашого дисплея. Розпізнається коефіцієнт пікселя поточного перегляду.",
+  "matchKnownLength": "Підігнати під відому довжину",
+  "measureReference": "Виміряти лінію",
+  "enterDisplayData": "Ввести дані дисплея",
+  "displayCalibrationAdjustDescription": "Задайте відому довжину й відрегулюйте лінію так, щоб відстань між крайніми позначками відповідала лінійці чи еталонному предмету. Якщо лінія не вміщується на екрані, виберіть меншу довжину.",
+  "knownLength": "Відома довжина",
+  "displayCalibrationDataDescription": "Введіть фізичну щільність пікселів дисплея. Співвідношення фізичних і логічних пікселів поточної області перегляду визначається автоматично.",
   "physicalPixelDensity": "Фізична щільність пікселів",
   "devicePixelRatio": "Піксельне співвідношення пристрою",
-  "displayCalibrationSettingsDescription": "Встановіть відповідність відомої довжини, вимірюйте посилання або введіть ПП. Збережено для цього дисплею і масштабування. Пералібрувати після зміни дисплеїв.",
+  "displayCalibrationSettingsDescription": "Підженіть лінію під відому довжину, виміряйте зразок або введіть PPI. Налаштування зберігаються для цього дисплея й масштабу. Після зміни дисплея повторіть калібрування.",
   "strokeWidth": "Ширина штриха",
-  "strokeStyle": "Стиль обведення",
-  "dashLength": "Довжина тире",
-  "gapLength": "Довжина прогалини",
-  "includeEraser": "Включати гущаду?",
-  "thinning": "Думки",
+  "strokeStyle": "Стиль штриха",
+  "dashLength": "Довжина риски",
+  "gapLength": "Довжина проміжку",
+  "includeEraser": "Додати гумку?",
+  "thinning": "Стоншення",
   "pen": "Ручка",
   "@pen": {
     "description": "Pen tool"
   },
-  "invertedPen": "Інвертований стилус",
-  "eraser": "Eraser",
+  "invertedPen": "Перевернутий стилус",
+  "eraser": "Гумка",
   "@eraser": {
     "description": "Eraser tool"
   },
-  "stroke": "Обведення",
+  "stroke": "Штрих",
   "label": "Мітка",
   "@label": {
     "description": "Label tool"
@@ -100,14 +100,14 @@
   "@general": {
     "description": "General settings"
   },
-  "copyTitle": "Скопійовано до буферу обміну",
+  "copyTitle": "Скопійовано до буфера обміну",
   "loading": "Завантажується...",
   "enterText": "Введіть текст",
   "size": "Розмір",
   "@size": {
     "description": "Size property"
   },
-  "width": "Width",
+  "width": "Ширина",
   "@width": {
     "description": "Width property"
   },
@@ -115,42 +115,42 @@
   "@height": {
     "description": "Height property"
   },
-  "count": "Підрахунок",
+  "count": "Кількість",
   "@count": {
     "description": "Count property"
   },
-  "space": "З відступом",
+  "space": "Проміжок",
   "@space": {
     "description": "Spacing property"
   },
   "background": "Фон",
-  "applyBackground": "Застосувати тло",
+  "applyBackground": "Застосувати фон",
   "applyAreas": "Застосувати області",
   "currentPage": "Поточна сторінка",
   "allPages": "Усі сторінки",
-  "box": "Ящик",
+  "box": "Рамка",
   "@box": {
     "description": "Box shape"
   },
-  "locale": "Локалізація",
-  "systemLocale": "Мова локалізації системи",
-  "information": "Інформація про нас",
+  "locale": "Мова",
+  "systemLocale": "Мова системи",
+  "information": "Інформація",
   "license": "Ліцензія",
-  "imprint": "Відомості",
+  "imprint": "Відомості про видавця",
   "privacypolicy": "Політика конфіденційності",
-  "sourceCode": "Початковий код",
+  "sourceCode": "Вихідний код",
   "documentation": "Документація",
   "changelog": "Список змін",
   "source": "Джерело",
   "existOverride": "Цей елемент уже існує. Перезаписати?",
   "description": "Опис",
-  "fill": "Заливка рядка",
+  "fill": "Заливка",
   "@fill": {
     "description": "Fill property"
   },
   "defaultPalette": "Стандартна палітра",
   "highlighter": "Маркер",
-  "combinePaths": "Комбайнові шляхи",
+  "combinePaths": "Об’єднати контури",
   "add": "Додати",
   "@add": {
     "description": "Add action"
@@ -160,37 +160,37 @@
     "description": "Remove action"
   },
   "removeConfirm": "Ви дійсно хочете видалити це?",
-  "resetPalette": "Reset palette",
+  "resetPalette": "Скинути палітру",
   "custom": "Користувацька",
   "@custom": {
     "description": "Custom value"
   },
   "decoration": "Декорація",
   "underline": "Підкреслений",
-  "overline": "Оверлайн",
+  "overline": "Лінія над текстом",
   "strikethrough": "Закреслений",
   "thickness": "Товщина",
   "style": "Стиль",
   "@style": {
     "description": "Style property"
   },
-  "solid": "Solid",
+  "solid": "Суцільний",
   "solidColor": "Суцільний колір",
   "gradient": "Градієнт",
-  "gradientType": "Градієнт",
-  "linear": "Лінійна",
-  "radial": "Radial",
-  "tint": "Tint",
-  "blur": "Blur",
+  "gradientType": "Тип градієнта",
+  "linear": "Лінійний",
+  "radial": "Радіальний",
+  "tint": "Відтінок",
+  "blur": "Розмиття",
   "double": "Подвійний",
-  "dotted": "Пунктирна",
-  "dottedDark": "Пунктирна темна",
-  "dashed": "Пунктирна",
-  "wavy": "Хвилі",
-  "fontWeight": "Вага Шрифту",
+  "dotted": "У крапку",
+  "dottedDark": "У крапку, темний фон",
+  "dashed": "Штрихова",
+  "wavy": "Хвиляста",
+  "fontWeight": "Насиченість шрифту",
   "normal": "Нормальний",
-  "bold": "Bold",
-  "italic": "Italic",
+  "bold": "Жирний",
+  "italic": "Курсив",
   "clipboard": "Буфер обміну",
   "file": "Файл",
   "@file": {
@@ -205,7 +205,7 @@
     "description": "Share action"
   },
   "spacing": "Інтервал",
-  "padding": "Padding",
+  "padding": "Внутрішній відступ",
   "@padding": {
     "description": "Padding around an exported image"
   },
@@ -223,7 +223,7 @@
     "description": "Help action"
   },
   "reallyReset": "Ви дійсно хочете скинути його?",
-  "whatToDo": "Що ти хочеш зробити?",
+  "whatToDo": "Що ви хочете зробити?",
   "ignore": "Ігнорувати",
   "@ignore": {
     "description": "Ignore action"
@@ -232,9 +232,9 @@
   "@backup": {
     "description": "Backup action"
   },
-  "backupConnection": "Резервне копіювання",
+  "backupConnection": "Підключення для резервного копіювання",
   "automaticBackups": "Автоматичні резервні копії",
-  "automaticBackupsDescription": "Створює резервні копії на запущеному метелику.",
+  "automaticBackupsDescription": "Створює резервні копії під час роботи Butterfly.",
   "backupInterval": "Інтервал резервного копіювання",
   "backupNow": "Створити резервну копію",
   "lastBackup": "Останнє резервне копіювання",
@@ -258,7 +258,7 @@
       }
     }
   },
-  "waypoints": "Точки",
+  "waypoints": "Орієнтири",
   "origin": "Початок координат",
   "@origin": {
     "description": "Origin point"
@@ -269,11 +269,11 @@
   },
   "newContent": "Новий",
   "selectElement": "Виберіть елемент",
-  "ctrlKey": "Сtrl",
-  "shiftKey": "Зсув",
+  "ctrlKey": "Ctrl",
+  "shiftKey": "Shift",
   "altKey": "Alt",
   "copyVersion": "Копіювати версію",
-  "input": "Input",
+  "input": "Введення",
   "@input": {
     "description": "Input settings"
   },
@@ -285,7 +285,7 @@
   "changeDataDirectoryWarningContent": "Ви впевнені, що хочете змінити теку з даними? Створіть резервну копію даних перед продовженням.",
   "defaultPath": "Типовий шлях",
   "dateFormat": "Формат дати",
-  "updatedAt": "Оновлено на: {dateTime}",
+  "updatedAt": "Оновлено: {dateTime}",
   "@updatedAt": {
     "placeholders": {
       "dateTime": {
@@ -306,33 +306,33 @@
     }
   },
   "rename": "Перейменувати",
-  "duplicate": "Duplicate",
-  "hand": "Кисть",
+  "duplicate": "Дублювати",
+  "hand": "Рука",
   "@hand": {
     "description": "Hand tool"
   },
-  "folder": "Тека",
+  "folder": "Папка",
   "@folder": {
     "description": "Folder object"
   },
-  "move": "Пересунути",
+  "move": "Перемістити",
   "@move": {
     "description": "Move action"
   },
-  "copy": "Копія",
-  "openContextMenu": "Відкрийте контекстне меню",
+  "copy": "Копіювати",
+  "openContextMenu": "Відкрити контекстне меню",
   "@copy": {
     "description": "Copy action"
   },
-  "back": "Відмінити",
+  "back": "Назад",
   "@back": {
     "description": "Back action"
   },
-  "forward": "Переслати",
+  "forward": "Уперед",
   "@forward": {
     "description": "Forward action"
   },
-  "zoomDependent": "Залежність масштабу",
+  "zoomDependent": "Залежить від масштабу",
   "shapeDetection": "Визначення форми",
   "delay": "Затримка",
   "@delay": {
@@ -350,11 +350,11 @@
   "notSet": "Не задано",
   "enterLayer": "Введіть назву шару",
   "eraseShapes": "Стерти фігури",
-  "eraseShapeModeNone": "Не стирайте фігури",
-  "eraseShapeModeTouchEdges": "Стерти при торканні ребер",
-  "eraseShapeModeTouchAnywhere": "Стерти при торканні будь-де",
-  "selectElementModeTouchEdges": "Вибрати при дотику до ребер",
-  "selectElementModeTouchAnywhere": "Вибрати торкання будь-де",
+  "eraseShapeModeNone": "Не стирати фігури",
+  "eraseShapeModeTouchEdges": "Стирати за дотику до країв",
+  "eraseShapeModeTouchAnywhere": "Стирати за дотику будь-де",
+  "selectElementModeTouchEdges": "Вибирати за дотику до країв",
+  "selectElementModeTouchAnywhere": "Вибирати за дотику будь-де",
   "selectElements": "Обрати елементи",
   "deleteElements": "Видалити елементи",
   "eraseAllElements": "Стерти всі елементи",
@@ -365,45 +365,45 @@
     "description": "SVG format"
   },
   "sensitivity": "Чутливість",
-  "selectionTolerance": "Допустимість виділення",
-  "selectionToleranceDescription": "Наскільки близько вказівника має бути елемент або площа, щоб вибрати її. Вищі значення полегшують відбір.",
-  "selectionHandleSensitivity": "Вибір області натискання",
-  "selectionHandleSensitivityDescription": "Розмір області навколо виділення і площі для всіх типів вказівників.",
-  "panGestureSensitivity": "Чутливість Пана жесту",
-  "panGestureSensitivityDescription": "Canvas рух від сенсорних або елементів стеження. Вищі значення переміщують полотно далі.",
-  "zoomGestureSensitivity": "Неперервна чутливість масштабування",
-  "zoomGestureSensitivityDescription": "Збільшення масштабу з уточнення, жестів на трекпаді та Ctrl+прокручування. Чим вище значення, тим більше масштабування.",
+  "selectionTolerance": "Допуск виділення",
+  "selectionToleranceDescription": "Наскільки близько до елемента чи області має бути вказівник, щоб їх вибрати. Більші значення полегшують вибір.",
+  "selectionHandleSensitivity": "Зона натискання маркера виділення",
+  "selectionHandleSensitivityDescription": "Розмір зони натискання навколо маркерів виділення й областей для всіх типів вказівників.",
+  "panGestureSensitivity": "Чутливість панорамування жестами",
+  "panGestureSensitivityDescription": "Переміщення полотна жестами на сенсорному екрані чи панелі. Що більше значення, то далі пересувається полотно.",
+  "zoomGestureSensitivity": "Чутливість плавного масштабування",
+  "zoomGestureSensitivityDescription": "Масштабування двома пальцями, жестами на сенсорній панелі й прокручуванням із Ctrl. Що більше значення, то сильніше змінюється масштаб.",
   "rotationGestureSensitivity": "Чутливість жесту повороту",
-  "rotationGestureSensitivityDescription": "Маршрутизація повороту жестів. Вищі значення обертаються далі.",
-  "touchRotationDeadzone": "Кінцевий пояс обертання",
-  "touchRotationDeadzoneDescription": "Як далеко розвернути пальці, у градусах, перш ніж полотно почне обертатися. Встановіть 0 для негайного обертання.",
+  "rotationGestureSensitivityDescription": "Поворот полотна жестами. Що більше значення, то більший кут повороту.",
+  "touchRotationDeadzone": "Поріг повороту дотиком",
+  "touchRotationDeadzoneDescription": "На скільки градусів потрібно повернути пальці, щоб полотно почало обертатися. Задайте 0 для негайного обертання.",
   "appFont": "Шрифт програми",
-  "scrollPanSensitivity": "Чутливість прокрутки",
-  "scrollPanSensitivityDescription": "Canvas рух з колеса миші та елементів прокручування. Чим вищі значення, тим більше.",
+  "scrollPanSensitivity": "Чутливість панорамування прокручуванням",
+  "scrollPanSensitivityDescription": "Переміщення полотна прокручуванням коліщатка миші чи жестом на сенсорній панелі. Що більше значення, то далі пересувається полотно.",
   "horizontal": "Горизонтально",
   "vertical": "Вертикально",
-  "plain": "Рівнина",
+  "plain": "Без ліній",
   "@plain": {
     "description": "Background pattern"
   },
   "light": "Світла",
-  "ruled": "Лінійність",
+  "ruled": "У лінійку",
   "@ruled": {
     "description": "Background pattern"
   },
-  "quad": "Кварка",
+  "quad": "У клітинку",
   "@quad": {
     "description": "Background pattern"
   },
-  "music": "Музика",
+  "music": "Нотний стан",
   "@music": {
     "description": "Background pattern"
   },
   "dark": "Темна",
-  "plainDark": "Просто темна",
-  "ruledDark": "Лінійчата темна",
-  "quadDark": "Квад темний",
-  "musicDark": "Музика темна",
+  "plainDark": "Без ліній, темний фон",
+  "ruledDark": "У лінійку, темний фон",
+  "quadDark": "У клітинку, темний фон",
+  "musicDark": "Нотний стан, темний фон",
   "templates": "Шаблони",
   "untitled": "Без назви",
   "createTemplate": "Створити шаблон",
@@ -412,7 +412,7 @@
   "noteTitle": "Заголовок нотатки",
   "fileNameHint": "Символи, які не можна використати в назвах файлів, замінюються знаками підкреслення.",
   "defaultFileName": "Усталена назва файлу",
-  "templateFileNameDescription": "Документи, які відкриваються з вибору шаблону, зберігаються автоматично з такою назвою. В налаштуваннях даних використовуються стандартні шаблони. Об'єднайте свій текст з {dateExample} та {timeExample}. Символи, які не допускаються в іменах файлів, будуть відхилені.",
+  "templateFileNameDescription": "Документи, відкриті через вікно вибору шаблону, автоматично зберігаються під цією назвою. Для шаблонів без назви використовується типова назва з налаштувань даних. Поєднуйте власний текст із {dateExample} і {timeExample}. Символи, неприпустимі в назвах файлів, буде відхилено.",
   "@templateFileNameDescription": {
     "placeholders": {
       "dateExample": {
@@ -425,50 +425,50 @@
       }
     }
   },
-  "preview": "Прев'ю",
-  "replace": "Заміняти",
+  "preview": "Попередній перегляд",
+  "replace": "Замінити",
   "@replace": {
     "description": "Replace action"
   },
   "reallyReplace": "Ви дійсно хочете замінити шаблон? Цю операцію неможливо скасувати!",
   "defaultTemplate": "Шаблон за замовчуванням",
-  "insert": "Insert",
+  "insert": "Вставити",
   "@insert": {
     "description": "Insert action"
   },
   "document": "Документ",
-  "documentStates": "Дані документа",
+  "documentStates": "Стани документів",
   "camera": "Камера",
   "@camera": {
     "description": "Camera tool"
   },
-  "printout": "Прінтут",
+  "printout": "Роздруківка",
   "selectCamera": "Обрати камеру",
-  "changeDocumentPath": "Змінити шлях до документу",
-  "deleteWholeStroke": "Видалити весь розряд",
+  "changeDocumentPath": "Змінити шлях до документа",
+  "deleteWholeStroke": "Видалити весь штрих",
   "alpha": "Альфа",
   "@alpha": {
     "description": "Alpha channel"
   },
-  "area": "Площа",
+  "area": "Область",
   "@area": {
     "description": "Area object"
   },
   "selectArea": "Вибір області",
-  "aspectRatio": "Відношення сторін",
-  "presets": "Шаблони",
-  "pagePortrait": "Вертикальна орієнтація",
-  "pageLandscape": "Сторінка в ландшафтному режимі",
+  "aspectRatio": "Співвідношення сторін",
+  "presets": "Заготовки",
+  "pagePortrait": "Книжкова орієнтація",
+  "pageLandscape": "Альбомна орієнтація",
   "square": "Квадрат",
   "@square": {
     "description": "Square shape"
   },
-  "areas": "Розділи",
+  "areas": "Області",
   "@areas": {
     "description": "Areas list"
   },
-  "enterArea": "Введіть область",
-  "exitArea": "Вийти з району",
+  "enterArea": "Увійти в область",
+  "exitArea": "Вийти з області",
   "currentArea": "Поточна область",
   "design": "Дизайн",
   "@design": {
@@ -478,7 +478,7 @@
   "@text": {
     "description": "Text tool"
   },
-  "welcome": "Гей, це метелик Лінвуда {codeName}",
+  "welcome": "Вітаємо в Linwood Butterfly {codeName}!",
   "@welcome": {
     "placeholders": {
       "codeName": {
@@ -487,7 +487,7 @@
       }
     }
   },
-  "welcomeContent": "Вільне та відкрите місце для малювання!",
+  "welcomeContent": "Безкоштовний простір для малювання з відкритим кодом!",
   "updated": "Додаток оновлено до версії {version}",
   "@updated": {
     "placeholders": {
@@ -501,13 +501,13 @@
   "releaseNotes": "Примітки до випуску",
   "constraints": "Обмеження",
   "scaled": "Масштабування",
-  "fixed": "Виправлена",
+  "fixed": "Фіксований",
   "dynamicContent": "Динамічний",
-  "none": "Без ефекту",
+  "none": "Немає",
   "@none": {
     "description": "None value"
   },
-  "includeArea": "Включити площу",
+  "includeArea": "Додати область",
   "verticalAlignment": "Вертикальне вирівнювання",
   "horizontalAlignment": "Горизонтальне вирівнювання",
   "top": "Верх",
@@ -518,7 +518,7 @@
   "@center": {
     "description": "Alignment"
   },
-  "bottom": "Униз",
+  "bottom": "Внизу",
   "@bottom": {
     "description": "Alignment"
   },
@@ -540,12 +540,12 @@
     "description": "Length property"
   },
   "exportSvg": "Експорт SVG",
-  "pdf": "Файл pdf",
+  "pdf": "PDF",
   "@pdf": {
     "description": "PDF format"
   },
   "importPdf": "Імпорт PDF",
-  "pdfImportSelectionCount": "{total, plural, =1{{selected} Вибрана 1 сторінка} other{{selected} від {total} Сторінки обрані}}",
+  "pdfImportSelectionCount": "{total, plural, =1{Вибрано сторінок: {selected} із 1} other{Вибрано сторінок: {selected} із {total}}}",
   "@pdfImportSelectionCount": {
     "description": "Number of selected pages out of the total in the PDF import dialog",
     "placeholders": {
@@ -565,7 +565,7 @@
     "description": "Start action"
   },
   "noRecentFiles": "Немає останніх файлів",
-  "countPages": "{count,plural, =0{Жодних сторінок} =1{1 сторінка} other{{count} Сторінки}}",
+  "countPages": "{count, plural, =0{Немає сторінок} =1{{count} сторінка} few{{count} сторінки} other{{count} сторінок}}",
   "@countPages": {
     "placeholders": {
       "count": {
@@ -591,10 +591,19 @@
   "invertSelection": "Інвертувати виділення",
   "errorWhileImporting": "Помилка при імпорті",
   "errorWhileImportingContent": "Помилка при імпорті файлу",
-  "showDetails": "Детальніше про твіт",
+  "noteNotFound": "Не вдалося знайти нотатку «{path}».",
+  "@noteNotFound": {
+    "placeholders": {
+      "path": {
+        "type": "String",
+        "example": "Notes/Meeting.bfly"
+      }
+    }
+  },
+  "showDetails": "Показати подробиці",
   "hideDetails": "Приховати подробиці",
   "error": "Помилка",
-  "stackTrace": "Траса стеку",
+  "stackTrace": "Трасування стека",
   "laser": "Лазер",
   "@laser": {
     "description": "Laser tool"
@@ -602,12 +611,12 @@
   "duration": "Тривалість",
   "quality": "Якість",
   "exportPdf": "Експорт PDF",
-  "local": "Місцевий",
+  "local": "Локальне",
   "@local": {
     "description": "Local storage"
   },
-  "addConnection": "Додати зв'язок",
-  "connections": "З'єднання",
+  "addConnection": "Додати підключення",
+  "connections": "Підключення",
   "noConnections": "Немає підключень",
   "url": "Адреса",
   "@url": {
@@ -615,10 +624,10 @@
   },
   "webDavUrlDescription": "Скопіюйте повну адресу WebDAV з вашого постачальника сховища. Для Nextcloud, відкрийте Налаштування файлів і скопіюйте WebDAV URL.\n\nНаприклад: https://cloud.example.com/remote.php/dav/files/USERNAME/",
   "connectionUsernameDescription": "Введіть ім'я користувача для вашого облікового запису WebDAV. Для Nextcloud URL, що закінчується /files/USERNAME/, використовуйте значення, показане замість USERNAME.",
-  "connectionPasswordDescription": "Використовувати пароль WebDAV чи пароль додатку від вашого постачальника. Для Nextcloud, відкрийте Персональні налаштування → Безпека, створіть пароль додатка з назвою Butterfly, і вставте його тут.",
+  "connectionPasswordDescription": "Використайте пароль WebDAV або пароль застосунку від свого постачальника. Для Nextcloud відкрийте «Особисті налаштування → Безпека», створіть пароль застосунку з назвою Butterfly і вставте його сюди.",
   "connectionSyncRootDescription": "Зберігайте весь каталог документів у режимі офлайн, включаючи його вкладені папки. Наприклад, увімкніть це для доступу до всіх ваших нотаток без підключення до Інтернету.",
-  "deleteConnection": "Видалити з’єднання",
-  "deleteConnectionDescription": "Видалити підключення \"{name}\" з методі \"? Файли, що зберігаються в цьому підключенні, не будуть видалені.",
+  "deleteConnection": "Видалити підключення",
+  "deleteConnectionDescription": "Видалити підключення «{name}» з Butterfly? Збережені там файли залишаться на місці.",
   "@deleteConnectionDescription": {
     "placeholders": {
       "name": {
@@ -628,35 +637,38 @@
   },
   "connect": "Підключитися",
   "username": "Ім'я користувача",
+  "encryptedArchive": "Зашифрований ZIP-архів",
+  "incorrectPassword": "Неправильний пароль. Спробуйте ще раз.",
+  "incorrectArchivePassword": "Неправильний пароль до ZIP-архіву. Спробуйте ще раз.",
   "password": "Пароль",
-  "authenticationPassword": "Пароль авторизації",
+  "authenticationPassword": "Пароль для автентифікації",
   "documentEncryptionPassword": "Пароль шифрування документа",
-  "documentEncryptionPasswordDescription": "Виберіть окремий пароль для шифрування документів, створених при цьому з'єднанні. Використовуйте той самий пароль на своїх інших пристроях, щоб відкрити їх. Залиште порожнім, щоб зберегти нові документи не зашифровані.\n\nПриклад: використовуйте кодову фразу, яку ви можете зберігати у вашому менеджері паролів.",
-  "documentEncryptionEnabled": "Шифрування документу ввімкнене",
-  "reauthenticate": "Reauthenticate",
+  "documentEncryptionPasswordDescription": "Виберіть окремий пароль для шифрування документів, створених через це підключення. Використовуйте той самий пароль для їх відкриття на інших пристроях. Залиште поле порожнім, щоб не шифрувати нові документи.\n\nНаприклад, виберіть парольну фразу, яку зможете зберегти в менеджері паролів.",
+  "documentEncryptionEnabled": "Шифрування документа ввімкнено",
+  "reauthenticate": "Увійти повторно",
   "addDocumentEncryptionPassword": "Додати пароль шифрування документа",
   "changeDocumentEncryptionPassword": "Змінити пароль шифрування документа",
-  "webNotSupported": "Мережа не підтримується",
+  "webNotSupported": "У вебверсії не підтримується",
   "advanced": "Додатково",
   "symmetric": "Симетричний",
   "perSide": "За сторону",
   "directory": "Каталог",
-  "connectionNameDescription": "Виберіть ім'я для розпізнавання цього підключення в Butterfly. Він не перейменує теки на вашому пристрої або сервері.\n\nПриклад: Nextcloud.",
-  "connectionDirectoryDescription": "Оберіть базову папку для вашого WebDAV сховища, наприклад Butterfly. Нотатки зберігаються в її підпапці документів за замовчуванням. Змінити назви підтек в область Налаштування.",
-  "localConnectionDirectoryDescription": "Виберіть базову папку на цьому пристрої з кнопкою папки або введіть свій повний шлях, наприклад /path/path/to/to/folder або C:\\path\\to\\folder. Нотатки зберігаються в її підпапці документів за замовчуванням. Змінити назви підтек в область Налаштування.",
-  "connectionPathDescription": "Виберіть, де зберігати даний тип вмісту. Наприклад, Документи використовують підпапку базової теки. використовує базову папку і порожнє значення вимикає цей тип. Ви також можете ввести повний шлях. Для локального з'єднання без базової папки, кожен ввімкнений тип потребує повного шляху.",
-  "connectionPathRequired": "Виберіть абсолютну базову папку або використовуйте абсолютні шляхи для нових типів папок",
-  "connectionAlreadyExists": "З'єднання з таким іменем уже існує. Виберіть інше ім'я",
+  "connectionNameDescription": "Виберіть назву, за якою впізнаєте це підключення в Butterfly. Назви папок на пристрої чи сервері не зміняться.\n\nПриклад: Nextcloud.",
+  "connectionDirectoryDescription": "Виберіть базову папку в сховищі WebDAV, наприклад Butterfly. Типово нотатки зберігаються в її підпапці Documents. Назви підпапок можна змінити в розділі «Додатково».",
+  "localConnectionDirectoryDescription": "Виберіть базову папку на пристрої кнопкою з піктограмою папки або введіть повний шлях, наприклад /path/to/folder чи C:\\path\\to\\folder. Типово нотатки зберігаються в її підпапці Documents. Назви підпапок можна змінити в розділі «Додатково».",
+  "connectionPathDescription": "Виберіть, де зберігати цей тип вмісту. Наприклад, Documents означає підпапку базової папки, крапка (.) — саму базову папку, а порожнє значення вимикає цей тип. Також можна ввести повний шлях. Для локального підключення без базової папки кожен увімкнений тип потребує повного шляху.",
+  "connectionPathRequired": "Укажіть абсолютний шлях до базової папки або абсолютні шляхи для ввімкнених типів каталогів",
+  "connectionAlreadyExists": "Підключення з такою назвою вже існує. Виберіть іншу назву",
   "documentsDirectory": "Каталог документів",
-  "templatesDirectory": "Шаблонівський каталог",
-  "errorWhileCreatingConnection": "Помилка при створенні з'єднання",
+  "templatesDirectory": "Каталог шаблонів",
+  "errorWhileCreatingConnection": "Помилка створення підключення",
   "cannotConnect": "Не вдалося підключитися",
   "urlNotValid": "Неприпустима URL-адреса",
   "icon": "Іконка",
   "@icon": {
     "description": "Icon property"
   },
-  "connectionIconDescription": "Необов'язковий URL зображення для використання в якості значка з'єднання",
+  "connectionIconDescription": "Необов’язкова URL-адреса зображення для піктограми підключення",
   "chooseConnectionIcon": "Вибрати зображення",
   "invalidConnectionIcon": "Виберіть правильний файл зображення",
   "update": "Оновити",
@@ -668,47 +680,47 @@
   "@stable": {
     "description": "Release channel"
   },
-  "nightly": "Нічна",
+  "nightly": "Нічна збірка",
   "@nightly": {
     "description": "Release channel"
   },
   "checkForUpdates": "Перевірити наявність оновлень",
-  "checkForUpdatesWarning": "Перевірка оновлень з’єднується з сайтом Butterfly для отримання інформації.",
+  "checkForUpdatesWarning": "Для перевірки оновлень застосунок підключиться до сайту Butterfly й отримає потрібні відомості.",
   "usingLatestStable": "Ви використовуєте останню стабільну версію",
   "usingLatestNightly": "Ви використовуєте останню нічну версію",
-  "copySystemInfo": "Копіювати системну інформацію",
+  "copySystemInfo": "Скопіювати відомості про систему",
   "reportBug": "Повідомити про помилку",
-  "bugReportPreview": "Перегляньте ці дані та видаліть приватну інформацію з журналів. Включені дані будуть надіслані в URL на Linwood та GitHub.",
+  "bugReportPreview": "Перевірте ці дані й вилучіть приватну інформацію з журналів. Вибрані дані буде надіслано Linwood і GitHub у складі URL-адреси.",
   "withoutSystemInfo": "Відкрити без подробиць",
-  "includeSystemInfo": "Включає деталі",
+  "includeSystemInfo": "Додати відомості",
   "currentVersion": "Поточна версія",
   "updateNow": "Оновити зараз",
   "shape": "Форма",
   "@shape": {
     "description": "Shape tool"
   },
-  "table": "Стіл",
+  "table": "Таблиця",
   "@table": {
     "description": "Table tool and element"
   },
   "rows": "Рядки",
   "columns": "Стовпці",
   "row": "Рядок",
-  "column": "Колонка",
+  "column": "Стовпець",
   "insertRowBefore": "Вставити рядок перед",
   "insertRowAfter": "Вставити рядок після",
-  "insertColumnBefore": "Додати стовпець перед",
+  "insertColumnBefore": "Вставити стовпець перед",
   "insertColumnAfter": "Вставити стовпець після",
   "deleteRow": "Видалити рядок",
   "deleteColumn": "Видалити стовпець",
   "cellColor": "Колір клітинки",
-  "cellBorders": "Границі клітин",
-  "cellBorder": "Клітинна рамка",
-  "horizontalBorder": "Горизонтальна рамка",
-  "verticalBorder": "Вертикальна границя",
+  "cellBorders": "Межі клітинки",
+  "cellBorder": "Межа клітинки",
+  "horizontalBorder": "Горизонтальна межа",
+  "verticalBorder": "Вертикальна межа",
   "rowHeight": "Висота рядка",
   "columnWidth": "Ширина стовпця",
-  "border": "Border",
+  "border": "Межа",
   "circle": "Коло",
   "@circle": {
     "description": "Shape type"
@@ -725,7 +737,7 @@
   "@line": {
     "description": "Shape type"
   },
-  "cornerRadius": "Corner radius",
+  "cornerRadius": "Радіус заокруглення",
   "topLeft": "Зверху зліва",
   "topRight": "Зверху праворуч",
   "bottomLeft": "Внизу ліворуч",
@@ -750,7 +762,7 @@
     "description": "Conflict status"
   },
   "keepLocal": "Зберегти локально",
-  "keepConnection": "Залишити з’єднання",
+  "keepConnection": "Залишити версію з підключення",
   "keepBoth": "Залишити обидва",
   "forAll": "Для всіх",
   "fileConflict": "{file} у {connection} має конфлікт",
@@ -770,50 +782,50 @@
   "@offline": {
     "description": "Offline status"
   },
-  "localLatest": "Локальне оновлення",
-  "connectionLatest": "Підключення до останнього",
+  "localLatest": "Найновіша локальна версія",
+  "connectionLatest": "Найновіша версія з підключення",
   "path": "Шлях",
   "@path": {
     "description": "Path property"
   },
   "folderSynced": "Папку синхронізовано",
   "syncRootDirectory": "Синхронізація кореневого каталогу",
-  "stylus": "Stylus",
-  "penOnlyInput": "Stylus only input",
+  "stylus": "Стилус",
+  "penOnlyInput": "Введення лише стилусом",
   "@penOnlyInput": {
     "description": "Setting to enable stylus only input mode"
   },
-  "penOnlyInputAutoDescription": "Автоматично вмикати режим тільки стилі при виявленні стилю. Це налаштування триває тільки для поточної сесії.",
-  "penOnlyInputOnDescription": "Завжди відхиляти дотик та мишу, приймати лише перус введення.",
-  "penOnlyInputOffDescription": "Приймати всі типи вводу, включаючи дотик, мишу та стилюс.",
+  "penOnlyInputAutoDescription": "Автоматично вмикати режим «Лише стилус» після виявлення стилуса. Налаштування діє лише протягом поточного сеансу.",
+  "penOnlyInputOnDescription": "Завжди ігнорувати дотики й мишу, приймати введення лише стилусом.",
+  "penOnlyInputOffDescription": "Приймати всі способи введення, зокрема дотики, мишу й стилус.",
   "automatic": "Автоматично",
   "alwaysOn": "Завжди увімкнено",
   "alwaysOff": "Завжди вимкнено",
-  "showPenOnlyToggle": "Показати лише перемикач стилусу",
+  "showPenOnlyToggle": "Показувати перемикач «Введення лише стилусом»",
   "@showPenOnlyToggle": {
     "description": "Setting to show stylus only toggle button when stylus is detected"
   },
-  "inputGestures": "Input gestures",
-  "inputGesturesDescription": "Дозволяє перемістити та збільшити полотно за допомогою сенсорних жестів, навіть при виборі інструменту малювання.",
-  "nativeTitleBar": "Область заголовка",
-  "mode": "Mode",
+  "inputGestures": "Жести введення",
+  "inputGesturesDescription": "Дає змогу переміщати й масштабувати полотно жестами, навіть якщо вибрано інструмент малювання.",
+  "nativeTitleBar": "Системний рядок заголовка",
+  "mode": "Режим",
   "syncMode": "Режим синхронізації",
-  "connection": "З'єднання",
+  "connection": "Підключення",
   "always": "Завжди",
   "@always": {
     "description": "Frequency"
   },
-  "noMobile": "Немає мобільного телефону",
-  "syncModeAlwaysDescription": "Синхронізація віддалених файлів автоматично, коли вони змінюються.",
-  "syncModeNoMobileDescription": "Синхронізація автоматично, крім мобільних пристроїв, що може зменшувати використання мобільних даних.",
+  "noMobile": "Крім мобільних пристроїв",
+  "syncModeAlwaysDescription": "Автоматично синхронізує віддалені файли після кожної зміни.",
+  "syncModeNoMobileDescription": "Автоматично синхронізує файли на всіх пристроях, крім мобільних, що може зменшити споживання мобільних даних.",
   "manual": "Вручну",
   "@manual": {
     "description": "Manual mode"
   },
-  "syncModeManualDescription": "Синхронізація тільки при запуску самого запуску.",
+  "syncModeManualDescription": "Синхронізує файли лише за вашим запитом.",
   "search": "Пошук",
-  "searchDocument": "Шукати цей документ",
-  "searchDocumentHelp": "Пошук сторінок, тексту, областей, шляхових точок та інструментів.",
+  "searchDocument": "Пошук у цьому документі",
+  "searchDocumentHelp": "Пошук сторінок, тексту, областей, орієнтирів та інструментів.",
   "searchNoResults": "Нічого не знайдено",
   "searchNoResultsHelp": "Спробуйте інше слово або фразу.",
   "searchFailed": "Не вдалося завершити пошук",
@@ -825,11 +837,11 @@
   "@properties": {
     "description": "Choose where the properties panel appears"
   },
-  "pin": "Закріплення повідомлень",
+  "pin": "Закріпити",
   "@pin": {
     "description": "Pin action"
   },
-  "unpin": "Unpin",
+  "unpin": "Відкріпити",
   "@unpin": {
     "description": "Pin action"
   },
@@ -837,7 +849,7 @@
   "@element": {
     "description": "Element object"
   },
-  "painter": "Вазописець",
+  "painter": "Інструмент малювання",
   "@painter": {
     "description": "Painter object"
   },
@@ -845,11 +857,11 @@
   "@position": {
     "description": "Position property"
   },
-  "note": "Примітка",
+  "note": "Нотатка",
   "@note": {
     "description": "Note object"
   },
-  "packs": "Пакунки",
+  "packs": "Набори",
   "textures": "Текстури",
   "fonts": "Шрифти",
   "@packs": {
@@ -864,7 +876,7 @@
     "description": "More options"
   },
   "askForName": "Запитати про ім'я",
-  "areaIndex": "Площа {index}",
+  "areaIndex": "Область {index}",
   "@areaIndex": {
     "placeholders": {
       "index": {
@@ -874,7 +886,7 @@
     }
   },
   "startInFullScreen": "Запускати в повноекранному режимі",
-  "inputs": "Inputs",
+  "inputs": "Пристрої введення",
   "@inputs": {
     "description": "Input settings"
   },
@@ -886,13 +898,13 @@
   "@touch": {
     "description": "Input device"
   },
-  "keyboard": "Keyboard",
+  "keyboard": "Клавіатура",
   "@keyboard": {
     "description": "Input device"
   },
   "shortcuts": "Гарячі клавіші",
-  "repeatedTapShortcuts": "Подвійні та потрійні крани",
-  "repeatedTapShortcutsDescription": "Призначення будь-яких ярликів у цьому розділі може затримувати звичайні дотики і починати малюнок для підходящого вводу під час перевірки Butterfly при перегляді додаткових дотиків. Пересуваючи досить далеко від нормального вхідного запису, не чекаючи часу очікування. Встановити обидва ярлики подвійного й потрійного натискання для цього введення в None видалити цю затримку.",
+  "repeatedTapShortcuts": "Подвійні й потрійні натискання",
+  "repeatedTapShortcutsDescription": "Якщо призначити тут скорочення, Butterfly чекатиме на додаткові натискання. Через це одинарне натискання або початок малювання для відповідного способу введення може затримуватися. Достатньо перемістити вказівник, щоб очікування завершилося. Щоб прибрати затримку, вимкніть скорочення для подвійного й потрійного натискання.",
   "middle": "По центру",
   "@middle": {
     "description": "Mouse button"
@@ -901,17 +913,17 @@
   "@first": {
     "description": "Mouse button"
   },
-  "second": "Секунда",
+  "second": "Другий",
   "@second": {
     "description": "Mouse button"
   },
   "activeTool": "Активний інструмент",
   "activeToolDescription": "Використовувати зараз обраний інструмент на панелі інструментів",
-  "handTool": "Інструмент для рук",
+  "handTool": "Інструмент «Рука»",
   "handToolDescription": "Перетягніть, щоб перемістити полотно",
-  "toolOnToolbar": "Специфічний інструмент на панелі інструментів",
-  "toolOnToolbarDescription": "Використовувати інструмент у зазначеній позиції на панелі інструментів, починаючи з зліва",
-  "toolOnToolbarShort": "Позиція панелі інструментів: {display_position}",
+  "toolOnToolbar": "Певний інструмент на панелі",
+  "toolOnToolbarDescription": "Використовувати інструмент у вказаній позиції на панелі, рахуючи зліва",
+  "toolOnToolbarShort": "Позиція на панелі: {display_position}",
   "@toolOnToolbarShort": {
     "placeholders": {
       "display_position": {
@@ -942,15 +954,15 @@
     "description": "Report action"
   },
   "newFolder": "Нова папка",
-  "createPack": "Створити пакет",
-  "editPack": "Редагувати пакет",
-  "packsDirectory": "Пакунковий каталог",
-  "stamp": "Відзнака",
+  "createPack": "Створити набір",
+  "editPack": "Редагувати набір",
+  "packsDirectory": "Каталог наборів",
+  "stamp": "Штамп",
   "@stamp": {
     "description": "Stamp tool"
   },
   "addToPack": "Додати до набору",
-  "sureImportPack": "Ви впевнені, що хочете імпортувати пакет?",
+  "sureImportPack": "Справді імпортувати цей набір?",
   "byAuthor": "від {author}",
   "@byAuthor": {
     "placeholders": {
@@ -961,19 +973,19 @@
     }
   },
   "author": "Автор",
-  "addAsset": "Додати медіафайл",
-  "editAsset": "Редагувати медіафайли",
+  "addAsset": "Додати ресурс",
+  "editAsset": "Редагувати ресурс",
   "scope": "Область використання",
   "@scope": {
     "description": "Scope property"
   },
-  "noPacks": "Наразі немає доступних пакетів",
+  "noPacks": "Наразі немає доступних наборів",
   "components": "Компоненти",
-  "waypoint": "Шляхова Точка",
+  "waypoint": "Орієнтир",
   "actions": "Дії",
-  "painters": "Художники",
-  "breakingChangesTitle": "Порушення змін",
-  "breakingChangesMessage": "Зміни у цій версії є недоступними. Будь ласка, прочитайте список змін перед оновленням. Поточна версія файлу {version}, нова версія {newVersion}.",
+  "painters": "Інструменти малювання",
+  "breakingChangesTitle": "Несумісні зміни",
+  "breakingChangesMessage": "Ця версія містить несумісні зміни. Перед оновленням прочитайте список змін. Поточна версія файлу — {version}, нова — {newVersion}.",
   "@breakingChangesMessage": {
     "placeholders": {
       "version": {
@@ -986,23 +998,23 @@
       }
     }
   },
-  "styles": "Styles",
+  "styles": "Стилі",
   "@styles": {
     "description": "Styles list"
   },
   "paragraph": "Абзац",
   "fontFamily": "Сімейство шрифтів",
   "smoothing": "Згладжування",
-  "streamline": "Стреймлін",
+  "streamline": "Стабілізація штриха",
   "presentation": "Презентація",
   "simple": "Просте",
-  "createPresentation": "Create presentation",
+  "createPresentation": "Створити презентацію",
   "addSlide": "Додати новий слайд",
   "updateSlide": "Оновити слайд",
   "deleteSlide": "Видалити слайд",
   "transitionDuration": "Тривалість переходу",
-  "transitionDurationDescription": "На останньому слайді це буде період використання камери, якщо додати новий.",
-  "transitionDurationValue": "Перехід {seconds}",
+  "transitionDurationDescription": "Час переміщення камери до наступного слайда. На останньому слайді це значення використовується під час додавання нового слайда.",
+  "transitionDurationValue": "Перехід за {seconds} с",
   "@transitionDurationValue": {
     "placeholders": {
       "seconds": {
@@ -1010,13 +1022,13 @@
       }
     }
   },
-  "configureKeyframe": "Configure keyframe",
-  "addKeyframe": "Додавайте сюди ключові кадри",
+  "configureKeyframe": "Налаштувати ключовий кадр",
+  "addKeyframe": "Додати ключовий кадр тут",
   "updateKeyframe": "Оновити з поточної камери",
   "deleteKeyframe": "Видалити ключовий кадр",
-  "markAsSlide": "Зсунути як мітку",
-  "removeSlideMarker": "Видалити маркер слайду",
-  "frameValue": "Frame {frame}",
+  "markAsSlide": "Позначити як слайд",
+  "removeSlideMarker": "Видалити маркер слайда",
+  "frameValue": "Кадр {frame}",
   "@frameValue": {
     "placeholders": {
       "frame": {
@@ -1024,7 +1036,7 @@
       }
     }
   },
-  "keyframeAtFrame": "Keyframe · Frame {frame}",
+  "keyframeAtFrame": "Ключовий кадр · Кадр {frame}",
   "@keyframeAtFrame": {
     "placeholders": {
       "frame": {
@@ -1032,7 +1044,7 @@
       }
     }
   },
-  "slideAtFrame": "Slide {slide} · Frame {frame}",
+  "slideAtFrame": "Слайд {slide} · Кадр {frame}",
   "@slideAtFrame": {
     "placeholders": {
       "slide": {
@@ -1054,11 +1066,11 @@
       }
     }
   },
-  "selectAsset": "Виберіть медіафайл",
+  "selectAsset": "Вибрати ресурс",
   "clearStyle": "Очистити стиль",
   "unknownImportType": "Невідомий тип імпорту",
   "sureImportTemplate": "Ви впевнені, що хочете імпортувати шаблон?",
-  "frame": "Frame",
+  "frame": "Кадр",
   "@frame": {
     "description": "Frame object"
   },
@@ -1070,24 +1082,24 @@
   "@video": {
     "description": "Video object"
   },
-  "fps": "Кадрів в секунду",
+  "fps": "Кадрів за секунду",
   "@fps": {
     "description": "Frames per second"
   },
-  "breakpoint": "Точка зупину",
-  "presentationControls": "Керування представленням",
+  "breakpoint": "Точка зупинки",
+  "presentationControls": "Керування презентацією",
   "nextSlide": "Наступний слайд",
-  "nextSlideDescription": "Проведіть пальцем вправо або натисніть клавішу стрілки, щоб перейти до наступного слайду",
+  "nextSlideDescription": "Проведіть пальцем праворуч або натисніть клавішу зі стрілкою праворуч, щоб перейти до наступного слайда",
   "previousSlide": "Попередній слайд",
-  "previousSlideDescription": "Проведіть пальцем вліво або натисніть клавішу стрілки, щоб перейти до попереднього слайду",
+  "previousSlideDescription": "Проведіть пальцем ліворуч або натисніть клавішу зі стрілкою ліворуч, щоб перейти до попереднього слайда",
   "exitPresentation": "Вийти з презентації",
-  "exitPresentationDescription": "Натисніть клавішу виходу або проведіть пальцем униз, щоб вийти з презентації",
+  "exitPresentationDescription": "Натисніть Esc або проведіть пальцем униз, щоб вийти з презентації",
   "pausePresentation": "Призупинити презентацію",
-  "pausePresentationDescription": "Торкніться екрану або натисніть пробілу, щоб призупинити або відновити презентацію",
-  "keyframe": "Keyframe",
+  "pausePresentationDescription": "Торкніться екрана або натисніть пробіл, щоб призупинити чи продовжити презентацію",
+  "keyframe": "Ключовий кадр",
   "endOfPresentation": "Ви досягли кінця презентації",
   "startOfPresentation": "Ви досягли початку презентації",
-  "palettes": "Palettes",
+  "palettes": "Палітри",
   "headline": "Заголовок {index}",
   "@headline": {
     "placeholders": {
@@ -1101,19 +1113,19 @@
   "@code": {
     "description": "Code block"
   },
-  "quote": "Цитувати",
+  "quote": "Цитата",
   "@quote": {
     "description": "Quote block"
   },
-  "link": "Лінк",
+  "link": "Посилання",
   "@link": {
     "description": "Link object"
   },
   "checkbox": "Прапорець",
   "deleted": "Видалено",
-  "emphasis": "У Emphasє",
-  "listBullet": "Список кулі",
-  "strong": "Сильний",
+  "emphasis": "Виділення курсивом",
+  "listBullet": "Маркер списку",
+  "strong": "Жирне накреслення",
   "@strong": {
     "description": "Strong emphasis"
   },
@@ -1127,10 +1139,11 @@
     "description": "Files list"
   },
   "sortBy": "Сортувати за",
-  "location": "Місцезнаходження",
+  "sortByName": "Сортувати за назвою",
+  "location": "Розташування",
   "whatsNew": "Що новенького?",
-  "unstar": "Вилучити з обраного",
-  "star": "Зірка",
+  "unstar": "Вилучити з улюблених",
+  "star": "Додати до улюблених",
   "goUp": "Догори",
   "created": "Створений",
   "@created": {
@@ -1142,23 +1155,23 @@
   },
   "quickstart": "Швидкий старт",
   "noTemplates": "Наразі немає доступних шаблонів",
-  "importCorePack": "Імпортувати базовий пакет",
-  "importCorePackDescription": "Імпортувати основний пакет, який містить всі основні активи для початку. Це перевизначить поточний базовий пакет.",
+  "importCorePack": "Імпортувати базовий набір",
+  "importCorePackDescription": "Імпортувати базовий набір з усіма основними ресурсами для початку роботи. Це замінить поточний базовий набір.",
   "never": "Ніколи",
   "@never": {
     "description": "Frequency"
   },
-  "onlyOnUpdates": "Тільки при оновленні",
+  "onlyOnUpdates": "Лише за наявності оновлень",
   "visibility": "Видимість",
-  "captureThumbnail": "Захопити ескіз",
-  "autoThumbnail": "Оновлення мініатюр при закритті",
-  "autoThumbnailDescription": "Захоплювати останню активну сторінку, коли закриваєте цей документ. Вручну запис ескізу виводить його.",
-  "automaticThumbnailFraming": "Автоматична мініатюра",
-  "wholePageContent": "Вміст всієї сторінки",
-  "lastViewport": "Останній перегляд",
-  "capturedThumbnail": "Успішно захоплено ескіз",
+  "captureThumbnail": "Створити мініатюру",
+  "autoThumbnail": "Оновлювати мініатюру під час закриття",
+  "autoThumbnailDescription": "Створювати знімок останньої активної сторінки під час закриття документа. Створення мініатюри вручну вимикає цю функцію.",
+  "automaticThumbnailFraming": "Автоматичне кадрування мініатюри",
+  "wholePageContent": "Увесь вміст сторінки",
+  "lastViewport": "Остання область перегляду",
+  "capturedThumbnail": "Мініатюру створено",
   "chooseLabelMode": "Виберіть режим мітки",
-  "foreground": "Активний режим",
+  "foreground": "Передній план",
   "version": "Версія",
   "@version": {
     "description": "Version property"
@@ -1168,19 +1181,19 @@
   "@pages": {
     "description": "Pages list"
   },
-  "navigator": "Navigator",
+  "navigator": "Панель навігації",
   "arrange": "Організувати",
   "@arrange": {
     "description": "Arrange menu"
   },
-  "bringToFront": "Привести на передній план",
-  "sendToBack": "Відправити на задній план",
-  "bringForward": "Поверніть вперед",
-  "sendBackward": "Відправити назад",
-  "rotation": "Поворот екрану",
+  "bringToFront": "Перемістити на передній план",
+  "sendToBack": "Перемістити на задній план",
+  "bringForward": "Перемістити вперед",
+  "sendBackward": "Перемістити назад",
+  "rotation": "Поворот",
   "rotationStep": "Крок обертання",
   "zoomStep": "Крок масштабування",
-  "zoomStepDescription": "Сума, що використовується при масштабуванні та зменшенні ярликів клавіатури. Безперервні масштабування використовують власні налаштування чутливості.",
+  "zoomStepDescription": "Крок збільшення й зменшення масштабу за допомогою клавіатури. Для жестів плавного масштабування чутливість налаштовується окремо.",
   "direction": "Напрямок",
   "onlyAvailableLargerScreen": "Доступно тільки на більших екранах",
   "toolbarPosition": "Позиція панелі інструментів",
@@ -1197,7 +1210,7 @@
   "@spacer": {
     "description": "Spacer element"
   },
-  "navigationRail": "Навігаційна залізниця",
+  "navigationRail": "Навігаційна смуга",
   "@navigationRail": {
     "description": "Show a navigation rail on wider screens"
   },
@@ -1207,17 +1220,17 @@
   },
   "insertBefore": "Вставити до",
   "insertAfter": "Вставити після",
-  "insertFirst": "Вставити перший",
-  "insertLast": "Insert last",
+  "insertFirst": "Вставити на початку",
+  "insertLast": "Вставити в кінці",
   "paste": "Вставити",
   "@paste": {
     "description": "Clipboard action"
   },
   "ascending": "За зростанням",
   "descending": "За спаданням",
-  "imageScale": "Масштаб зображення",
-  "pdfScale": "Шкала PDF",
-  "svgScale": "Шкала SVG",
+  "imageScale": "Масштаб зображень",
+  "pdfScale": "Масштаб PDF",
+  "svgScale": "Масштаб SVG",
   "noImageSelected": "Не вибрано зображення",
   "noSvgSelected": "Не вибрано SVG",
   "select": "Вибрати",
@@ -1248,7 +1261,7 @@
   "@surface": {
     "description": "Surface tool"
   },
-  "pattern": "Графічний ключ",
+  "pattern": "Візерунок",
   "@pattern": {
     "description": "Pattern property"
   },
@@ -1258,27 +1271,27 @@
   "@page": {
     "description": "Page object"
   },
-  "iceServers": "ICE сервери",
+  "iceServers": "Сервери ICE",
   "collaboration": "Співпраця",
   "@collaboration": {
     "description": "Allow multiple people to edit the same note together"
   },
-  "collaborationOptions": "Опції спільної роботи",
-  "collaborationOptionsDescription": "Виберіть типові параметри для нових співправ.",
+  "collaborationOptions": "Параметри співпраці",
+  "collaborationOptionsDescription": "Виберіть типові параметри для нових сеансів співпраці.",
   "saveForCurrentSession": "Зберегти для цього сеансу",
   "saveAsDefault": "Зберегти за замовчуванням",
   "syncToolbar": "Синхронізувати панель інструментів",
-  "syncToolbarDescription": "Тримайте панель інструментів синхронізованою з іншими співавторами.",
+  "syncToolbarDescription": "Синхронізувати панель інструментів з іншими співавторами.",
   "syncCurrentPage": "Синхронізувати поточну сторінку",
-  "syncCurrentPageDescription": "Перемкніть сторінки разом, щоб всі залишалися на одній сторінці.",
+  "syncCurrentPageDescription": "Переходити між сторінками разом, щоб усі залишалися на одній сторінці.",
   "syncCurrentArea": "Синхронізувати поточну область",
-  "syncCurrentAreaDescription": "Потрібно синхронізувати з області, щоб усі залишалися в одній області.",
-  "showCursor": "Показати курсори співавторів",
-  "showCursorDescription": "Погляньте, на якім місці знаходяться інші співробітники.",
-  "showTemporary": "Показати попередній перегляд в реальному часі",
-  "showTemporaryDescription": "Завітайте на розряди і редагування інших співавторів. Може вплинути на роботу на повільних пристроях та зв'язках.",
-  "webRtc": "Web RTC",
-  "webSocket": "Веб-сокет",
+  "syncCurrentAreaDescription": "Переходити між областями разом, щоб усі залишалися в одній області. Потрібна синхронізація поточної сторінки.",
+  "showCursor": "Показувати курсори співавторів",
+  "showCursorDescription": "Бачити, куди вказують інші співавтори на полотні.",
+  "showTemporary": "Попередній перегляд у реальному часі",
+  "showTemporaryDescription": "Бачити штрихи й зміни інших співавторів ще під час роботи над ними. Може впливати на швидкодію на повільніших пристроях або за повільного з’єднання.",
+  "webRtc": "WebRTC",
+  "webSocket": "WebSocket",
   "iceServer": "Сервер ICE",
   "port": "Порт",
   "@port": {
@@ -1300,13 +1313,13 @@
   "@server": {
     "description": "Role"
   },
-  "switchView": "Перемкнути у вигляд",
-  "lasso": "Lasso",
+  "switchView": "Перемкнути вигляд",
+  "lasso": "Ласо",
   "@lasso": {
     "description": "Lasso tool"
   },
   "hideUI": "Приховати інтерфейс",
-  "density": "Густина",
+  "density": "Щільність",
   "@density": {
     "description": "Choose how compact the interface should be"
   },
@@ -1319,13 +1332,13 @@
   "@standard": {
     "description": "Density value"
   },
-  "lock": "Зачинити",
+  "lock": "Заблокувати",
   "@lock": {
     "description": "Lock action"
   },
   "addElement": "Додати елемент",
-  "notDefaultConnection": "Не з'єднатися за замовчуванням",
-  "defaultConnection": "З'єднання за замовчуванням",
+  "notDefaultConnection": "Не є типовим підключенням",
+  "defaultConnection": "Типове підключення",
   "hide": "Приховати",
   "@hide": {
     "description": "Visibility action"
@@ -1350,26 +1363,26 @@
   "@print": {
     "description": "Print action"
   },
-  "dav": "ДАНІ",
+  "dav": "DAV",
   "@dav": {
     "description": "WebDAV"
   },
   "eyeDropper": "Піпетка",
-  "users": "Спільноти",
+  "users": "Користувачі",
   "@users": {
     "description": "Users list"
   },
   "experiments": "Експерименти",
-  "experimentsWarning": "Ці функції експериментальні і можуть змінюватися, перебиватися чи зникати в будь-який час. Включення їх може викликати нестабільність або втрату даних. Будьте обачні. Будь ласка, повідомте про будь-які помилки.",
+  "experimentsWarning": "Ці експериментальні функції можуть будь-коли змінитися, перестати працювати чи зникнути. Їх увімкнення може спричинити нестабільну роботу або втрату даних. Дійте обережно й повідомляйте про помилки.",
   "address": "Адреса",
   "@address": {
     "description": "Address property"
   },
-  "spreadToPages": "Поширення на сторінки",
-  "rootDirectorySpecifiedDescription": "Кореневий каталог вказаний. Всі просунуті шляхи будуть відносно цієї теки. Залиште порожнім, щоб вимкнути цей тип каталогу.",
-  "rootDirectoryNotSpecifiedDescription": "Кореневий каталог не вказано. Ім'я вимагається. Всі розширені шляхи до каталогів будуть абсолютні. Залиште порожнім, щоб вимкнути цей тип каталогу.",
+  "spreadToPages": "Розподілити по сторінках",
+  "rootDirectorySpecifiedDescription": "Кореневий каталог задано. Усі шляхи в додаткових налаштуваннях будуть відносними до нього. Залиште поле порожнім, щоб вимкнути цей тип каталогу.",
+  "rootDirectoryNotSpecifiedDescription": "Кореневий каталог не задано. Потрібна назва. Усі шляхи в додаткових налаштуваннях мають бути абсолютними. Залиште поле порожнім, щоб вимкнути цей тип каталогу.",
   "unsecureConnectionTitle": "Незахищене з'єднання",
-  "unsecureConnectionMessage": "Підключення не безпечне. Це може бути безпечним ризиком. Будь ласка, продовжуйте, якщо довіряєте підключенню. Відбиток на рівні {fingerprint}.",
+  "unsecureConnectionMessage": "З’єднання не захищене. Це може становити загрозу безпеці. Продовжуйте, лише якщо довіряєте з’єднанню. Відбиток SHA-1: {fingerprint}.",
   "@unsecureConnectionMessage": {
     "placeholders": {
       "fingerprint": {
@@ -1383,31 +1396,31 @@
   "@zoomControl": {
     "description": "Show zoom controls in the canvas view"
   },
-  "showThumbnails": "Show thumbnails",
+  "showThumbnails": "Показувати мініатюри",
   "@showThumbnails": {
     "description": "Show thumbnails for notes in the file list"
   },
-  "showNavigatorPreviews": "Показувати превью навігації",
+  "showNavigatorPreviews": "Показувати мініатюри на панелі навігації",
   "@showNavigatorPreviews": {
     "description": "Show cached preview thumbnails in the areas and pages navigators"
   },
-  "showNavigatorPreviewsDescription": "Показувати кешовані ескізи попереднього перегляду в області і навігатором сторінок",
+  "showNavigatorPreviewsDescription": "Показувати кешовані мініатюри на панелях навігації областями й сторінками",
   "highContrast": "Високий контраст",
   "@highContrast": {
     "description": "Use stronger contrast in the app theme"
   },
   "shouldANumber": "Це значення має бути дійсним числом",
-  "createAreas": "Створення області",
-  "autosave": "Autosave",
+  "createAreas": "Створити області",
+  "autosave": "Автозбереження",
   "@autosave": {
     "description": "Choose how changes are saved"
   },
-  "invert": "Invert",
+  "invert": "Інвертувати",
   "@invert": {
     "description": "Invert action"
   },
   "operations": "Операції",
-  "medium": "Медіум",
+  "medium": "Середній",
   "@medium": {
     "description": "Size value"
   },
@@ -1425,7 +1438,7 @@
   "@smoothNavigation": {
     "description": "Reduce the amount of rendering work while navigating"
   },
-  "edgePanAreaSwitching": "Вимикання області pan",
+  "edgePanAreaSwitching": "Перемикання областей біля краю полотна",
   "@edgePanAreaSwitching": {
     "description": "Switch areas when you pan near the edge of the canvas"
   },
@@ -1443,7 +1456,7 @@
     "description": "Set how many rows the toolbar can use"
   },
   "pointerTest": "Тест вказівника",
-  "pressure": "Тиск",
+  "pressure": "Натиск",
   "small": "Маленький",
   "@small": {
     "description": "Size value"
@@ -1464,11 +1477,11 @@
     "description": "Install action"
   },
   "deselect": "Зняти виділення",
-  "changeCollection": "Змінити збірку",
+  "changeCollection": "Змінити колекцію",
   "collections": "Колекції",
   "fullSelection": "Повний вибір",
   "collection": "Колекція",
-  "defaultCollection": "Типова збірка",
+  "defaultCollection": "Типова колекція",
   "scroll": "Прокрутка",
   "@scroll": {
     "description": "Scroll action"
@@ -1478,7 +1491,7 @@
     "description": "Choose what opens when the app starts"
   },
   "homeScreen": "Домашній екран",
-  "lastNote": "Остання примітка",
+  "lastNote": "Остання нотатка",
   "newNote": "Нова нотатка",
   "moveToLayer": "Перемістити до шару",
   "createLayer": "Створити шар",
@@ -1498,7 +1511,7 @@
   "@other": {
     "description": "Other category"
   },
-  "countElements": "{count,plural, =0{Немає елементів} =1{1 елемент} other{{count} елементи}}",
+  "countElements": "{count, plural, =0{Немає елементів} =1{{count} елемент} few{{count} елементи} other{{count} елементів}}",
   "@countElements": {
     "placeholders": {
       "count": {
@@ -1513,13 +1526,13 @@
   "hideDuration": "Приховати тривалість",
   "animation": "Анімація",
   "performance": "Продуктивність",
-  "performanceDescription": "Оптимізується для швидкості та використання пам'яті. Відображається лише видима частина нотаток, яка відтворена у зображення.",
-  "normalDescription": "Активує якість та продуктивність. Створює зображення що охоплює відстань в 1,5 рази від видимої області, забезпечуючи більш плавні переходи при прокручуванні.",
+  "performanceDescription": "Оптимізовано для швидкодії й економії пам’яті. У зображенні відтворюється лише видима частина нотатки.",
+  "normalDescription": "Баланс між якістю та швидкодією. Створюється зображення, яке охоплює в 1,5 раза більшу ділянку за видиму, для плавнішого прокручування.",
   "high": "Високий",
-  "highDescription": "Підвищує якість відповідно до продуктивності. Випускає область зображення, що розкриває 2 рази видимості, забезпечує безшовний рендеринг навіть під час швидкого прокручування чи масштабування.",
+  "highDescription": "Максимальна якість коштом швидкодії. Створюється зображення, яке охоплює вдвічі більшу ділянку за видиму, для плавного відображення навіть за швидкого прокручування чи масштабування.",
   "extendedSliderRange": "Розширений діапазон",
   "imageCacheSize": "Розмір кешу зображень",
-  "imageCacheSizeDescription": "Обмежує пам'ять для кешування зображень для кожного документа. Збільшення кешу може зробити прокрутку більш приємним. Автоматично використовує оперативну пам'ять пристрою для вибору ліміту.",
+  "imageCacheSizeDescription": "Обмежує пам’ять для кешування зображень у кожному документі. Більший кеш може зробити прокручування плавнішим. Автоматичний режим вибирає обмеження за обсягом оперативної пам’яті пристрою.",
   "renderResolution": "Роздільна здатність візуалізації",
   "translate": "Переклад",
   "@translate": {
@@ -1529,46 +1542,46 @@
   "encrypted": "Зашифрований",
   "encryptDocumentMessage": "Натисніть для шифрування документа",
   "unencryptDocumentMessage": "Натисніть, щоб розшифрувати документ",
-  "unencrypt": "Нешифрувати",
-  "encrypt": "Шифрувати",
-  "encryptWarning": "Це буде шифрувати документ. Вам потрібно буде пам'ятати пароль, щоб розшифрувати його.",
-  "unencryptWarning": "Це розшифрує документ. Пароль буде видалений, і всі користувачі з доступом зможуть відкрити його.",
+  "unencrypt": "Зняти шифрування",
+  "encrypt": "Зашифрувати",
+  "encryptWarning": "Документ буде зашифровано. Для розшифрування вам знадобиться пароль. Запам’ятайте його.",
+  "unencryptWarning": "Шифрування документа буде знято. Пароль буде видалено, і кожен, хто має доступ до документа, зможе його відкрити.",
   "confirmPassword": "Підтвердити пароль",
-  "passwordMismatch": "Паролі не співпадають",
+  "passwordMismatch": "Паролі не збігаються",
   "action": "Дія",
   "@action": {
     "description": "Action property"
   },
-  "svgText": "SVG текст",
+  "svgText": "Текст SVG",
   "offset": "Зміщення",
   "@offset": {
     "description": "Offset property"
   },
   "end": "Кінець",
-  "radius": "Radius",
+  "radius": "Радіус",
   "focalPoint": "Фокусна точка",
-  "useOffCenterStartPoint": "Використовувати початкову точку зміщеного центру",
-  "focal": "Focal",
-  "focalRadius": "Focal radius",
-  "colorStops": "Зупинка кольору",
-  "addStop": "Додати зупинку",
+  "useOffCenterStartPoint": "Використовувати зміщену від центра початкову точку",
+  "focal": "Фокус",
+  "focalRadius": "Радіус фокуса",
+  "colorStops": "Контрольні точки кольору",
+  "addStop": "Додати контрольну точку",
   "positionDependent": "Залежність від позиції",
   "flipHorizontal": "Віддзеркалити горизонтально",
   "flipVertical": "Віддзеркалити вертикально",
-  "grayscale": "Grayscale",
-  "moveOnGesture": "Перемістити жест",
+  "grayscale": "Відтінки сірого",
+  "moveOnGesture": "Переміщати жестами",
   "exportAllFiles": "Експортувати всі файли",
   "restoreSettingsFromFile": "Відновити налаштування з файлу",
   "resetAllSettings": "Скинути всі налаштування",
   "exportSettingsToFile": "Експорт налаштувань у файл",
-  "barcode": "Barcode",
+  "barcode": "Штрихкод",
   "@barcode": {
     "description": "Barcode object"
   },
   "barcodeType": "Тип штрихкоду",
-  "qrCode": "QR Code",
-  "dataMatrix": "Матриця даних",
-  "code128": "Код 128",
+  "qrCode": "QR-код",
+  "dataMatrix": "Data Matrix",
+  "code128": "Code 128",
   "defaultUserName": "Користувач {index}",
   "@defaultUserName": {
     "placeholders": {
@@ -1580,30 +1593,30 @@
   },
   "moveLeft": "Посунути ліворуч",
   "moveRight": "Рухатися праворуч",
-  "bundledPacks": "Зібрані пакети",
+  "bundledPacks": "Вкладені набори",
   "component": "Компонент",
   "@component": {
     "description": "Component object"
   },
-  "selectComponent": "Компонент",
-  "bundlePackInDocument": "Комплектний пакет в документі",
-  "bundledPacksDescription": "Комплектні пакети включені в документ і використовуються тільки для спільного використання з документом. Активи можуть бути використані тільки в документі, якщо пакет встановлений. Пакунки можуть бути встановлені за допомогою натискання на них.",
-  "fillAlpha": "Заповнити альфа",
+  "selectComponent": "Вибрати компонент",
+  "bundlePackInDocument": "Вкласти набір у документ",
+  "bundledPacksDescription": "Вкладені набори зберігаються в документі для поширення разом із ним. Використовувати їхні ресурси в документі можна лише після встановлення набору. Натисніть набір, щоб установити його.",
+  "fillAlpha": "Непрозорість заливки",
   "packagedFile": "Упакований файл",
-  "rawFile": "Raw файл",
-  "webSocketDescription": "Ваш пристрій хостить сервер, тому співробітники можуть приєднатися тільки до тієї ж мережі або з деінде, якщо переходити до порту на маршрутизаторі.",
-  "swampDescription": "Ваші повідомлення перенаправляються через безпечний сервер ретранслятора з обмеженим шифруванням. Для створення сеансу потрібна адреса болота.",
-  "swampAccessToken": "Токен доступу для болота",
-  "swampTokenRequired": "Потрібний маркер доступу для болота",
+  "rawFile": "Текстовий файл",
+  "webSocketDescription": "Сервер працює на вашому пристрої. Інші учасники можуть підключатися з тієї самої мережі або звідусіль, якщо налаштувати переадресацію порту на маршрутизаторі.",
+  "swampDescription": "Повідомлення передаються через захищений сервер ретрансляції з наскрізним шифруванням. Щоб створити сеанс, укажіть адресу сервера Swamp.",
+  "swampAccessToken": "Токен доступу до Swamp",
+  "swampTokenRequired": "Потрібен токен доступу до Swamp",
   "swampRememberToken": "Запам'ятати токен для цього сервера",
-  "swampTokenStorageFailed": "Не вдалося оновити токен доступу для мавп.",
-  "createRawNote": "Створити сиру нотатку",
-  "polygon": "Многокутник",
+  "swampTokenStorageFailed": "Не вдалося оновити збережений токен доступу до Swamp.",
+  "createRawNote": "Створити незапаковану нотатку",
+  "polygon": "Багатокутник",
   "@polygon": {
     "description": "Polygon shape"
   },
-  "finishShape": "Завершити форму",
-  "submit": "Ввести",
+  "finishShape": "Замкнути фігуру",
+  "submit": "Підтвердити без замикання",
   "@submit": {
     "description": "Submit action"
   },
@@ -1611,15 +1624,15 @@
   "@math": {
     "description": "Math tool"
   },
-  "ignorePressure": "Ігнорувати тиск",
+  "ignorePressure": "Ігнорувати натиск",
   "@ignorePressure": {
     "description": "Choose how stylus pressure is handled"
   },
-  "ignoreFirstPressureDescription": "Ігнорує перше зчитування тиску, яке може бути неточним з деяких стилів.",
-  "ignorePressureNeverDescription": "Використовує кожен тиск, який читає зі стилуса.",
-  "ignorePressureAlwaysDescription": "Ігнорує тиск і ставиться до стилусу як до повного тиску.",
+  "ignoreFirstPressureDescription": "Ігнорує перший показник натиску, який у деяких стилусів може бути неточним.",
+  "ignorePressureNeverDescription": "Використовує кожен показник натиску стилуса.",
+  "ignorePressureAlwaysDescription": "Ігнорує силу натиску й вважає, що стилус завжди натиснуто до кінця.",
   "temporary": "Тимчасово",
-  "simpleToolbarVisibility": "Проста видимість панелі інструментів",
+  "simpleToolbarVisibility": "Видимість спрощеної панелі інструментів",
   "@simpleToolbarVisibility": {
     "description": "Choose when the simplified toolbar is shown"
   },
@@ -1636,28 +1649,28 @@
     "description": "Save status"
   },
   "readOnly": "Тільки для читання",
-  "saveDelayed": "Зберегти затримку",
+  "saveDelayed": "Зберегти із затримкою",
   "unsaved": "Не збережено",
   "@unsaved": {
     "description": "Save status"
   },
   "pdfEmptyDescription": "Наразі немає областей для експорту. Будь ласка, виберіть принаймні одну ділянку, використовуючи \"+\" у правому верхньому куті, або додайте усі області з поточної сторінки або з документу нижче.",
-  "densityMaximize": "Maximize",
+  "densityMaximize": "Розгорнути",
   "@densityMaximize": {
     "description": "Density value"
   },
-  "customizeShortcuts": "Налаштування поєднання клавіш",
+  "customizeShortcuts": "Налаштувати гарячі клавіші",
   "clickToSave": "Натисніть, щоб зберегти",
   "toolbars": "Панелі інструментів",
-  "logs": "Логи",
-  "ruledSimple": "Простий",
-  "ruledSimpleDark": "Звичайна темна",
-  "quadSimple": "Простий квадрат",
-  "quadSimpleDark": "Чотирикратна темна",
-  "redLinedRuled": "Рудий вистелений",
-  "redLinedRuledDark": "Червоний колір",
-  "redLinedQuad": "Червоний квад",
-  "redLinedQuadDark": "Темно-червоний квад",
+  "logs": "Журнали",
+  "ruledSimple": "Проста лінійка",
+  "ruledSimpleDark": "Проста лінійка, темний фон",
+  "quadSimple": "Проста сітка",
+  "quadSimpleDark": "Проста сітка, темний фон",
+  "redLinedRuled": "У лінійку з червоним полем",
+  "redLinedRuledDark": "У лінійку з червоним полем, темний фон",
+  "redLinedQuad": "У клітинку з червоним полем",
+  "redLinedQuadDark": "У клітинку з червоним полем, темний фон",
   "noItemSelected": "Жоден елемент не вибрано",
   "areaAsInitial": "Відкрити область як початковий вигляд",
   "swap": "Поміняти",
@@ -1665,21 +1678,21 @@
     "description": "Two elements swap their positions"
   },
   "hideFileExtension": "Сховати розширення файлу",
-  "aspectRatioHint": "eg. 16:9 or 1.5",
+  "aspectRatioHint": "Наприклад, 16:9 або 1,5",
   "@aspectRatioHint": {
     "description": "Hint text for aspect ratio input"
   },
   "newFromTemplateShortcut": "Нова з шаблону",
   "exportAsTextShortcut": "Експортувати як текст",
   "exportAsImageShortcut": "Експортувати як зображення",
-  "exportAsPdfShortcut": "Експорт в PDF",
+  "exportAsPdfShortcut": "Експортувати як PDF",
   "exportAsSvgShortcut": "Експортувати як SVG",
   "changePathShortcut": "Змінити шлях",
   "fullScreenShortcut": "На весь екран",
-  "doublePressAction": "Дії подвійного натискання",
+  "doublePressAction": "Дія подвійного натискання",
   "triplePressAction": "Дія потрійного натискання",
-  "twoFingerTap": "Двопалець",
-  "threeFingerTap": "Трипалець",
+  "twoFingerTap": "Дотик двома пальцями",
+  "threeFingerTap": "Дотик трьома пальцями",
   "longPress": "Тривале натискання",
   "toolNumber": "Інструмент {number}",
   "@toolNumber": {
@@ -1689,26 +1702,26 @@
       }
     }
   },
-  "holdShortcuts": "Утримуйте комбінації клавіш",
-  "holdShortcutsDescription": "Утримуйте клавішу, щоб тимчасово переключитися на інший інструмент. Звільнення перемикачів ключів знову до попереднього інструменту.",
-  "key": "Ключ",
-  "bringMovedElementsToFront": "Принести переміщені елементи на передній план",
+  "holdShortcuts": "Утримання клавіш",
+  "holdShortcutsDescription": "Утримуйте клавішу для тимчасового переходу до іншого інструмента. Коли ви відпустите її, знову стане активним попередній інструмент.",
+  "key": "Клавіша",
+  "bringMovedElementsToFront": "Виводити переміщені елементи на передній план",
   "addTool": "Додати інструмент",
   "nextPage": "Наступна сторінка",
   "previousPage": "Попередня сторінка",
-  "persistenceDocumentStates": "Постійні області документів",
-  "persistentStatesEnabled": "Увімкнути постійний стан документів",
+  "persistenceDocumentStates": "Збереження станів документів",
+  "persistentStatesEnabled": "Зберігати стани документів",
   "persistentStateCurrentPage": "Поточна сторінка",
-  "persistentStateViewport": "Положення і збільшення вікна перегляду",
+  "persistentStateViewport": "Положення й масштаб області перегляду",
   "persistentStateSelectedTool": "Вибраний інструмент",
   "persistentStateMaxRecords": "Максимальна кількість збережених записів",
-  "persistentStateDeleteOlderThanDays": "Видалити записи старші за дні",
+  "persistentStateDeleteOlderThanDays": "Видаляти записи, старші за вказану кількість днів",
   "persistentStateCleanup": "Очистити збережені стани",
-  "persistentStateCleanupDescription": "Видалити записи старші за межі",
+  "persistentStateCleanupDescription": "Видалити записи, старші за вказані вище межі",
   "persistentStateCleanupInProgress": "Очищення...",
-  "persistentStateDefaultLocks": "Стандартні замки",
+  "persistentStateDefaultLocks": "Типові блокування",
   "persistentStateDefaultLocksDescription": "Застосувати ці блокування, коли документ не має збереженого стану",
-  "persistentStateCleanupFeedback": "{locations, plural, =1{Cleaned up 1 storage location} other{Cleaned up {locations} storage locations}}; {records, plural, =1{removed 1 record} other{removed {records} records}}.",
+  "persistentStateCleanupFeedback": "{locations, plural, =1{Очищено {locations} місце зберігання} few{Очищено {locations} місця зберігання} other{Очищено {locations} місць зберігання}}. {records, plural, =1{Видалено {records} запис} few{Видалено {records} записи} other{Видалено {records} записів}}.",
   "@persistentStateCleanupFeedback": {
     "placeholders": {
       "locations": {
@@ -1719,85 +1732,86 @@
       }
     }
   },
+  "webManualSaveDescription": "У вебзастосунку зберігайте локальні нотатки вручну. Автозбереження вимкнено, оскільки збереження може ненадовго перервати редагування.",
   "autosaveEnabledDescription": "Зберігає зміни автоматично, коли працюєте.",
   "autosaveDelayedDescription": "Автоматично зберігати зміни після обраної затримки.",
-  "autosaveShowButtonDescription": "Зберігається автоматично і також зберігає кнопку збереження.",
+  "autosaveShowButtonDescription": "Зберігає автоматично й залишає кнопку збереження видимою.",
   "autosaveDisabledDescription": "Зберігається лише при використанні команди збереження.",
-  "hideCursorWhileDrawingDescription": "Приховує курсор миші, коли ви малюєте, тому він не покриває ваш інсульт.",
-  "onStartupHomeScreenDescription": "Відкриває домашній екран, коли починається метелик.",
-  "onStartupLastNoteDescription": "Знову відкриває останню останню використану нотатку, коли метелики починаються.",
-  "onStartupNewNoteDescription": "Створює нову нотатку, коли починається метелик.",
-  "floatingEditor": "Редактор плаваючих вікон",
-  "floatingEditorDescription": "Плаває налаштування редактора над полотном на широких екранах.",
-  "smoothNavigationDescription": "Робить точне заповнення та масштабування, спрощуючи полотно під час руху.",
-  "edgePanAreaSwitchingDescription": "Перемикання на сусідню ділянку, коли ви стукаєте біля краю полотна.",
-  "collaborationDescription": "Дозволяє декільком людям редагувати однакову нотатку в реальному часі.",
-  "verbose": "Verbose",
-  "showVerboseLogsDescription": "Містить детальні діагностичні повідомлення в полі перегляду і консолі. Ці повідомлення можуть допомогти при усуненні проблеми.",
-  "bringMovedElementsToFrontDescription": "Поміщає елемент вище елементів перекриття після переміщення.",
-  "persistenceDocumentStatesDescription": "Визначає, які частини вашої робочої області пам'ятають члени метелика для кожної нотатки, наприклад поточна сторінка, масштаб і обраний інструмент.",
-  "persistentStatesEnabledDescription": "Зберігати інформацію про стан документів між додатками",
+  "hideCursorWhileDrawingDescription": "Приховує вказівник миші під час малювання, щоб він не закривав штрих.",
+  "onStartupHomeScreenDescription": "Відкриває головний екран під час запуску Butterfly.",
+  "onStartupLastNoteDescription": "Під час запуску Butterfly відкриває останню використану нотатку.",
+  "onStartupNewNoteDescription": "Створює нову нотатку під час запуску Butterfly.",
+  "floatingEditor": "Плавучий редактор",
+  "floatingEditorDescription": "На широких екранах розміщує елементи керування редактором поверх полотна.",
+  "smoothNavigationDescription": "Робить панорамування й масштабування плавнішими, спрощуючи відображення полотна під час руху.",
+  "edgePanAreaSwitchingDescription": "Перемикає на сусідню область під час панорамування біля краю полотна.",
+  "collaborationDescription": "Дає змогу кільком людям разом редагувати ту саму нотатку в реальному часі.",
+  "verbose": "Докладно",
+  "showVerboseLogsDescription": "Додає докладні діагностичні повідомлення до журналу й консолі. Вони можуть допомогти знайти причину проблеми.",
+  "bringMovedElementsToFrontDescription": "Після переміщення розміщує елемент поверх тих елементів, з якими він перекривається.",
+  "persistenceDocumentStatesDescription": "Виберіть, що Butterfly запам’ятовуватиме для кожної нотатки, зокрема поточну сторінку, масштаб і вибраний інструмент.",
+  "persistentStatesEnabledDescription": "Зберігати дані про стан документа між сеансами роботи із застосунком",
   "persistentStateCurrentPageDescription": "Запам'ятати поточну сторінку при повторному відкритті файлу",
-  "persistentStateViewportDescription": "Запам'ятати положення viewпорту, масштабування і поворот для кожної сторінки",
-  "persistentStateSelectedToolDescription": "Запам'ятати обраний інструмент, коли повторно відкрити файл",
+  "persistentStateViewportDescription": "Запам’ятовувати положення області перегляду, масштаб і поворот для кожної сторінки",
+  "persistentStateSelectedToolDescription": "Запам’ятовувати вибраний інструмент для повторного відкриття файлу",
   "persistentStateLocksDescription": "Пам'ятати параметри блокування при повторному відкритті файлу",
   "persistentStateNavigatorDescription": "Запам'ятовувати стан навігації при повторному відкритті файлу",
-  "persistentStateLayersDescription": "Запам'ятати стан панелі шару під час перезавантаження файлу",
-  "persistentStateAreasDescription": "Запам'ятати стан області під час перезавантаження файлу",
+  "persistentStateLayersDescription": "Запам’ятовувати стан панелі шарів для повторного відкриття файлу",
+  "persistentStateAreasDescription": "Запам’ятовувати стан панелі областей для повторного відкриття файлу",
   "persistentStateAutoThumbnail": "Автоматичні мініатюри",
-  "persistentStateAutoThumbnailDescription": "Показувати перемикач для кожного документа і дозволяти ескізи оновлюватися, коли документи закриються",
-  "persistentStateMaxRecordsDescription": "Зберегти максимум стільки збережених станів в файлі",
-  "persistentStateDeleteOlderThanDaysDescription": "Видалення збережених держав старше цієї кількості днів",
-  "contentViewportDescription": "Обмежує, як далеко ви можете відійти від вмісту вашої нотатки.",
+  "persistentStateAutoThumbnailDescription": "Показувати перемикач для кожного документа й дозволяти оновлення мініатюр під час закриття документів",
+  "persistentStateMaxRecordsDescription": "Зберігати щонайбільше вказану кількість станів для кожного файлу",
+  "persistentStateDeleteOlderThanDaysDescription": "Видаляти збережені стани, старші за вказану кількість днів",
+  "contentViewportDescription": "Обмежує відстань, на яку можна перемістити область перегляду від вмісту нотатки.",
   "limitViewportPositiveDescription": "Тримає полотно в межах області справа та під початковою точкою.",
-  "startInFullScreenDescription": "Відкриває кнопку в повноекранному режимі, якщо він підтримується.",
+  "startInFullScreenDescription": "Відкриває Butterfly у повноекранному режимі, якщо пристрій його підтримує.",
   "designDescription": "Змінює загальний візуальний стиль Butterfly не змінюючи, чи використовує додаток світлий чи темний колір.",
-  "platformThemeDescription": "Дозволяє використовувати розкладку робочого столу або мобільного замість розкладки метелика, який зазвичай обирає ваш пристрій.",
+  "platformThemeDescription": "Дозволяє вибрати комп’ютерний або мобільний інтерфейс замість того, який Butterfly автоматично добирає для вашого пристрою.",
   "densityDescription": "Змінює інтервал і розмір елементів інтерфейсу. Розмір нотатки не змінює розмір.",
   "highContrastDescription": "Використовує сильніші кольори для того, щоб зробити управління і текст легшим відрізняти.",
   "nativeTitleBarDescription": "Використовує стандартну панель заголовку вікна операційної системи замість Butterfly власного заголовка.",
   "propertiesDescription": "Вибір, де з'являється панель для редагування вибраного інструменту або елемента.",
-  "navigationRailDescription": "Показує панель навігації на всіх екранах для швидшого доступу до розділів додатків.",
-  "optionsPanelPositionDescription": "Вибирати, чи з'явиться інструмент над або нижче полотна.",
-  "simpleToolbarVisibilityDescription": "Контролює коли менша, спрощена панель інструментів відображається під час редагування нотатки.",
-  "penOnlyInputDescription": "Запобігає випадковим маркам з вашої руки або миші, вибираючи тільки введення стилюса.",
-  "showPenOnlyToggleDescription": "Показує тільки перемикач стилю в редакторі після того, як Butterfly виявить стилюс.",
-  "ignorePressureDescription": "Визначає, чи змінює стиль тиску і працює навколо неточних показників тиску з деяких стилів.",
-  "moveOnGestureDescription": "Дозволяє жести мультисенсорного екрану перемістити полотно замість взаємодії з вмістом нотаток.",
-  "spreadPagesDescription": "Розділяє багатосторінковий імпорт окремих сторінок замість розміщення всього на одній сторінці.",
-  "shear": "Стригти",
+  "navigationRailDescription": "Показує постійну навігаційну смугу на широких екранах для швидкого доступу до розділів застосунку.",
+  "optionsPanelPositionDescription": "Визначає, де показувати параметри інструмента — над полотном чи під ним.",
+  "simpleToolbarVisibilityDescription": "Визначає, коли під час редагування нотатки показувати компактну спрощену панель інструментів.",
+  "penOnlyInputDescription": "Запобігає випадковим слідам від руки чи миші, даючи змогу вибрати, коли малювати можна лише стилусом.",
+  "showPenOnlyToggleDescription": "Показує в редакторі перемикач режиму «Лише стилус», коли Butterfly виявляє стилус.",
+  "ignorePressureDescription": "Визначає, чи впливає натиск стилуса на штрих, і допомагає уникнути проблем із неточними показниками натиску деяких стилусів.",
+  "moveOnGestureDescription": "Дає змогу переміщати полотно кількома пальцями без взаємодії з вмістом нотатки.",
+  "spreadPagesDescription": "Розподіляє сторінки імпортованого документа по окремих сторінках нотатки замість розміщення всього на одній сторінці.",
+  "shear": "Нахил",
   "resetRotation": "Скинути обертання",
-  "temporaryOnMobile": "Тимчасово на мобільному телефоні",
-  "cameraControlsVisibilityDescription": "Показати навігацію масштабу та обертання тимчасово на мобільному телефоні, приховувати їх, тимчасово показати на всіх пристроях, або завжди показувати їх. Тимчасове налаштування випливає через 5 секунд без масштабування, обертання чи взаємодії з елементами.",
-  "zoomPanelControls": "Стиль керування камерою",
-  "zoomPanelControlsDescription": "Показувати повзунки, поля тексту та кнопки регулювання масштабу та обертання. Зніміть всі параметри, щоб зберегти тільки скинуті кнопки.",
+  "temporaryOnMobile": "Тимчасово на мобільних пристроях",
+  "cameraControlsVisibilityDescription": "Показувати елементи керування масштабом і поворотом тимчасово на мобільних пристроях, приховати їх, показувати тимчасово на всіх пристроях або завжди. Тимчасові елементи зникають через 5 секунд без зміни масштабу, повороту чи взаємодії з ними.",
+  "zoomPanelControls": "Компонування елементів керування камерою",
+  "zoomPanelControlsDescription": "Показувати повзунки, текстові поля й кнопки окремо для масштабу й повороту. Зніміть усі прапорці, щоб залишити лише кнопки скидання.",
   "zoomPanelFull": "Повний (повзунок, текстове поле та кнопки)",
-  "zoomPanelSliderInput": "Поле слайдера і тексту",
-  "zoomPanelSlider": "Слайдер",
+  "zoomPanelSliderInput": "Повзунок і текстове поле",
+  "zoomPanelSlider": "Повзунок",
   "zoomPanelInputButtons": "Текстове поле та кнопки",
   "zoomPanelInput": "Текстове поле",
   "zoomPanelButtons": "Кнопки",
-  "zoomPanelResetOnly": "Скинути тільки",
-  "rotationDisplay": "Поворот дисплея",
+  "zoomPanelResetOnly": "Лише скидання",
+  "rotationDisplay": "Відображення кута повороту",
   "rotationDisplayDescription": "Виберіть, коли рядок обертання з'являється у верхньому масштабі. Не змінює жести обертання або ярлики.",
   "whenRotated": "При обертанні",
-  "hidden": "Hidden",
+  "hidden": "Приховано",
   "rotateCanvasByDragging": "Повернути полотно, перетягнувши",
-  "proportionalResizing": "Пропорційний розмір",
+  "proportionalResizing": "Пропорційна зміна розміру",
   "keepAspectRatio": "Зберігати співвідношення сторін",
-  "scaleStrokeWidths": "Масштабування ширин штрихів",
+  "scaleStrokeWidths": "Масштабувати ширину штрихів",
   "currentView": "Поточний вигляд",
-  "images": "Images",
+  "images": "Зображення",
   "exportAs": "Експортувати як",
   "moreOptions": "Більше опцій",
-  "saveExportSelection": "Save current selection…",
-  "managePresets": "Manage presets…",
+  "saveExportSelection": "Зберегти поточний вибір…",
+  "managePresets": "Керувати заготовками…",
   "addExport": "Додати експорт",
   "noExportItems": "Додайте сторінки або області для експорту.",
   "collapsePreview": "Згорнути попередній перегляд",
   "expandPreview": "Розгорнути попередній перегляд",
-  "exportRegion": "Регіон",
-  "exportItems": "Експорт елементів",
+  "exportRegion": "Область",
+  "exportItems": "Елементи для експорту",
   "vectorAndPdf": "Вектор та PDF",
   "otherImages": "Інші зображення",
   "exportEncodingOptions": "Параметри кодування",
@@ -1805,16 +1819,16 @@
   "pngFastCompression": "Найшвидше",
   "pngMaximumCompression": "Максимум",
   "webpLossless": "Стиснення без втрат",
-  "webpEncodingEffort": "Вивчення з кодування",
-  "webpEncodingEffortDescription": "Більш високі зусилля потребують більше і можуть створювати менші файли.",
+  "webpEncodingEffort": "Інтенсивність кодування",
+  "webpEncodingEffortDescription": "Інтенсивніше кодування триває довше, але може зменшити розмір файлів.",
   "webpTransparencyQuality": "Якість прозорості",
   "applySettingsToAll": "Застосувати параметри до всіх",
   "allPagesInNote": "Всі сторінки в нотатці",
   "allAreasOnPage": "Всі області на поточній сторінці",
   "allAreasInNote": "Всі області в нотатці",
-  "iconExportSize": "ICO і CUR вимагають ширину і висота не більше 256. Зменшіть розмір і обчислювальну роздільну здатність.",
-  "pvrExportSize": "Для PVR потрібна квадратне зображення з довжиною в два пікселі, мінімум 8 × 8.",
-  "pdfExportSummary": "{count, plural, =1{1 сторінка · Один PDF} other{{count} Сторінки · Один PDF}}",
+  "iconExportSize": "Для ICO й CUR ширина й висота мають бути не більшими за 256 пікселів. Зменште розмір або роздільність відтворення.",
+  "pvrExportSize": "Для PVR потрібне квадратне зображення, довжина сторони якого в пікселях є степенем двійки, щонайменше 8 × 8.",
+  "pdfExportSummary": "{count, plural, =1{{count} сторінка · Один PDF-файл} few{{count} сторінки · Один PDF-файл} other{{count} сторінок · Один PDF-файл}}",
   "@pdfExportSummary": {
     "placeholders": {
       "count": {
@@ -1822,7 +1836,7 @@
       }
     }
   },
-  "imageExportSummary": "{count, plural, =1{1 {format} image} other{{count} {format} images}}",
+  "imageExportSummary": "{count, plural, =1{{count} зображення {format}} few{{count} зображення {format}} other{{count} зображень {format}}}",
   "@imageExportSummary": {
     "placeholders": {
       "count": {

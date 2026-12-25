@@ -1,211 +1,236 @@
 ---
-title: ଶଧାନ୍ତ୍ର
+title: ସର୍ଟକଟ୍
 ---
 
-Shortcuts are a way to map specific inputs to an action that influences the editor.
+ସର୍ଟକଟ୍ ଦ୍ୱାରା ନିର୍ଦ୍ଦିଷ୍ଟ ଇନପୁଟ୍କୁ ସମ୍ପାଦକ ଉପରେ ପ୍ରଭାବ ପକାଉଥିବା କାର୍ଯ୍ୟ ସହ ଯୋଡ଼ିପାରିବେ।
 
-## Configure shortcuts {#configure}
+## ସର୍ଟକଟ୍ ସେଟିଂ {#configure}
 
-To begin, go to `Settings` → `Inputs` and then select the input method you want to configure, such
-as `Mouse`, `Touch`, `Keyboard` or `Stylus`. You will be presented with a list of configurable inputs
-and the actions they are currently mapped to.
+ଆରମ୍ଭ କରିବାକୁ `Settings` → `Inputs` କୁ ଯାଇ ଯେଉଁ ଇନପୁଟ୍ ପଦ୍ଧତି ବିନ୍ୟାସ କରିବେ ତାହା ବାଛନ୍ତୁ,
+ଯେପରି `Mouse`, `Touch`, `Keyboard` ବା `Stylus`। ବଦଳାଇହେଉଥିବା ଇନପୁଟ୍ ଓ ସେଗୁଡ଼ିକ ସହ ବର୍ତ୍ତମାନ
+ଯୋଡ଼ା ଥିବା କାର୍ଯ୍ୟର ତାଲିକା ଦିଶିବ।
 
-These actions are divided into [tool activators](#tool-activators)
-and [document actions](#document-actions).
+ଏହି କାର୍ଯ୍ୟ ଦୁଇ ଭାଗରେ ବିଭକ୍ତ, [ଉପକରଣ ସକ୍ରିୟକାରୀ](#tool-activators)
+ଓ [ଦସ୍ତାବିଜ କାର୍ଯ୍ୟ](#document-actions)।
 
-**Note:** Assigning a double- or triple-tap shortcut buffers normal pointer input
-for the corresponding mouse button, touch input, or stylus input. A short single
-tap is released after a 500 ms wait following release. Moving more than 18 logical
-pixels from the initial position releases the buffered input immediately, so
-drawing does not have to wait for the tap timeout. Set both shortcuts for that
-input to `None` to remove this buffering. Keyboard hold shortcuts and two- or
-three-finger tap shortcuts do not enable it.
+**ମନେ ରଖନ୍ତୁ:** ଦୁଇ ବା ତିନିଥର ଟ୍ୟାପ୍ ସର୍ଟକଟ୍ ସେଟ୍ କଲେ ସମ୍ପୃକ୍ତ ମାଉସ୍ ବଟନ୍, ସ୍ପର୍ଶ ଇନପୁଟ୍ ବା
+ଷ୍ଟାଇଲସ୍ ଇନପୁଟ୍ର ସାଧାରଣ ପଏଣ୍ଟର୍ ଇନପୁଟ୍ ବଫର୍‌ରେ ରହେ। ଗୋଟିଏ ଛୋଟ
+ଟ୍ୟାପ୍ ଛାଡ଼ିବାର 500 ms ପରେ କାମ କରେ। ଆରମ୍ଭ ସ୍ଥାନରୁ 18 ଲଜିକାଲ୍
+ପିକ୍ସେଲ୍‌ରୁ ଅଧିକ ଘୁଞ୍ଚିଲେ ବଫର୍‌ର ଇନପୁଟ୍ ତୁରନ୍ତ ଛଡ଼ାଯାଏ, ତେଣୁ
+ଆଙ୍କିବାକୁ ଟ୍ୟାପ୍ ସମୟସୀମା ଯାଏଁ ଅପେକ୍ଷା କରିବାକୁ ପଡ଼େ ନାହିଁ। ବଫରିଂ ହଟାଇବାକୁ ସେହି
+ଇନପୁଟ୍ର ଉଭୟ ସର୍ଟକଟ୍ `None` ରେ ସେଟ୍ କରନ୍ତୁ। କୀବୋର୍ଡ୍ ଧରିବା ସର୍ଟକଟ୍ ଓ ଦୁଇ ବା
+ତିନି ଆଙ୍ଗୁଠି ଟ୍ୟାପ୍ ସର୍ଟକଟ୍ ଏହା ସକ୍ରିୟ କରେ ନାହିଁ।
 
-## Tool activators {#tool-activators}
+## ଉପକରଣ ସକ୍ରିୟକରଣ {#tool-activators}
 
-You can customize your controls by changing which tools your inputs map to.
+କେଉଁ ଇନପୁଟ୍ରେ କେଉଁ ଉପକରଣ କାମ କରିବ ବଦଳାଇ ନିୟନ୍ତ୍ରଣ ନିଜ ହିସାବରେ ସଜାଇପାରିବେ।
 
-**Note:** Tool activators will be ignored while certain tools are selected, such as the Select tool,
-the Label tool, and the Area tool.
+**ମନେ ରଖନ୍ତୁ:** ଚୟନ ଉପକରଣ, ଲେବେଲ୍ ଉପକରଣ ଓ ଅଞ୍ଚଳ ଉପକରଣ ପରି କିଛି ଉପକରଣ ବାଛିଥିଲେ
+ଉପକରଣ ସକ୍ରିୟକାରୀ କାମ କରିବ ନାହିଁ।
 
-- `None`: Nothing will happen when using this input.
-- `Active Tool`: The input will act as the currently selected tool on the toolbar.
-- `Hand Tool`: The input will use the hand tool as a [temporary tool](../tools#temporary-tools),
-  allowing you to move around the canvas.
-- `Presets`: Choose a tool preset from a core or user pack to use as a
-  [temporary tool](../tools#temporary-tools), independently of the toolbar. Shortcut labels show the tool name followed by the pack name. Settings
-  store only the pack and preset path, so updates to the preset also apply to the input.
-- `Specific Tool on Toolbar`: The input will use the specified tool on the toolbar as
-  a [temporary tool](../tools#temporary-tools), based on the position you specify. Positions are
-  counted
-  starting from the left, so if you specify position `1`, the first tool on the left will be
-  selected. See the screenshot below for an example of how position numbers are counted. For
-  information about how to reorder your tools,
-  see [Customizing the Toolbar](../intro/#customizing-the-toolbar).
+- `None`: ଏହି ଇନପୁଟ୍ ବ୍ୟବହାର କଲେ କିଛି ହେବ ନାହିଁ।
+- `Active Tool`: ଇନପୁଟ୍ ଟୁଲ୍‌ବାର୍ରେ ବର୍ତ୍ତମାନ ବାଛିଥିବା ଉପକରଣ ପରି କାମ କରିବ।
+- `Hand Tool`: ଇନପୁଟ୍ ହାତ ଉପକରଣକୁ [ଅସ୍ଥାୟୀ ଉପକରଣ](../tools#temporary-tools) ଭାବେ ବ୍ୟବହାର କରିବ,
+  ଫଳରେ କ୍ୟାନଭାସ୍ରେ ବୁଲିପାରିବେ।
+- `Presets`: ଟୁଲ୍‌ବାର୍ ଉପରେ ନିର୍ଭର ନ କରି
+  [ଅସ୍ଥାୟୀ ଉପକରଣ](../tools#temporary-tools) ଭାବେ ବ୍ୟବହାର କରିବାକୁ ମୂଳ ବା ବ୍ୟବହାରକାରୀ ପ୍ୟାକ୍‌ରୁ ଉପକରଣ ପ୍ରିସେଟ୍ ବାଛନ୍ତୁ। ସର୍ଟକଟ୍ ଲେବେଲ୍ରେ ଉପକରଣ ନାମ ପରେ ପ୍ୟାକ୍ ନାମ ଦିଶେ। ସେଟିଂସ୍‌ରେ
+  କେବଳ ପ୍ୟାକ୍ ଓ ପ୍ରିସେଟ୍ ପଥ ସଞ୍ଚୟ ହୁଏ, ତେଣୁ ପ୍ରିସେଟ୍ର ବଦଳ ଇନପୁଟ୍ରେ ମଧ୍ୟ ଲାଗୁ ହୁଏ।
+- `Specific Tool on Toolbar`: ଆପଣ ଦେଇଥିବା ସ୍ଥାନ ଅନୁସାରେ ଇନପୁଟ୍ ଟୁଲ୍‌ବାର୍ର ନିର୍ଦ୍ଦିଷ୍ଟ ଉପକରଣକୁ
+  [ଅସ୍ଥାୟୀ ଉପକରଣ](../tools#temporary-tools) ଭାବେ ବ୍ୟବହାର କରିବ। ସ୍ଥାନ
+  ବାମରୁ
+  ଗଣାଯାଏ, ତେଣୁ ସ୍ଥାନ `1` ଦେଲେ ବାମରୁ ପ୍ରଥମ ଉପକରଣ
+  ବଛାହେବ। ସ୍ଥାନ ସଂଖ୍ୟା କିପରି ଗଣାଯାଏ ତାହାର ଉଦାହରଣ ତଳ ସ୍କ୍ରିନ୍‌ସଟ୍‌ରେ ଦେଖନ୍ତୁ। ଉପକରଣର
+  କ୍ରମ ବଦଳାଇବା ବିଷୟରେ ଜାଣିବାକୁ
+  [ଟୁଲ୍‌ବାର୍ ସଜାଇବା](../intro/#customizing-the-toolbar) ଦେଖନ୍ତୁ।
 
-![toolbar numbered](toolbar_numbered.png)
+![ସଂଖ୍ୟାଯୁକ୍ତ ଉପକରଣ ପଟି](toolbar_numbered.png)
 
-## Document actions {#document-actions}
+## ଡକ୍ୟୁମେଣ୍ଟ କାର୍ଯ୍ୟ {#document-actions}
 
-- `None`: Nothing happens
-- `Long press`: Opens the [Context menu](../context_menu)
-- `Search`: Searches the document for pages and tools
-- `Undo`: Triggers the [Undo tool](../tools/undo)
-- `Redo`: Triggers the [Redo tool](../tools/redo)
-- `Background`: Opens the [Background dialog](../background)
-- `Save`: Saves the document state
-- `Change path`: Changes where the document is stored relative to the `Documents` folder
-  in [Data directory](../storage/#data-directory).
-- `Zoom in`: Zooms into the canvas at the current position. See [Camera](../utilities/#camera).
-- `Zoom out`: Zooms out of the canvas at the current position. See [Camera](../utilities/#camera).
-- `Rotate left`: Rotates the canvas counter-clockwise. See [Camera](../utilities/#camera).
-- `Rotate right`: Rotates the canvas clockwise. See [Camera](../utilities/#camera).
-- `Full screen`: Toggles [Full screen](../tools/full_screen)
-- `Hide UI`: Hides everything except the canvas. To leave this view, click the `Exit` button on the
-  bottom right.
-- `Next page`: Navigates to the next [page](../pages)
-- `Previous page`: Navigates to the previous [page](../pages)
-- `Select all`: Selects all elements on the canvas
-- `Paste`: Pastes the clipboard
-- `Tool 1-10`: Switches the active tool to the specified toolbar position
+- `None`: କିଛି ହୁଏ ନାହିଁ
+- `Long press`: [ପ୍ରସଙ୍ଗ ମେନୁ](../context_menu) ଖୋଲେ
+- `Search`: ଦସ୍ତାବିଜରେ ପୃଷ୍ଠା ଓ ଉପକରଣ ଖୋଜେ
+- `Undo`: [ପୂର୍ବ କାମକୁ ଫେରିବା ଉପକରଣ](../tools/undo) ଚାଲୁ କରେ
+- `Redo`: [ପୁଣି କରିବା ଉପକରଣ](../tools/redo) ଚାଲୁ କରେ
+- `Background`: [ପୃଷ୍ଠଭୂମି ସଂଳାପ ବାକ୍ସ](../background) ଖୋଲେ
+- `Save`: ଦସ୍ତାବିଜର ସ୍ଥିତି ସଞ୍ଚୟ କରେ
+- `Change path`: [ତଥ୍ୟ ଡିରେକ୍ଟୋରି](../storage/#data-directory)ର `Documents` ଫୋଲ୍ଡର୍ ସାପେକ୍ଷରେ
+  ଦସ୍ତାବିଜ ସଞ୍ଚୟ ସ୍ଥାନ ବଦଳାଏ।
+- `Zoom in`: ବର୍ତ୍ତମାନ ସ୍ଥାନରେ କ୍ୟାନଭାସ୍ ବଡ଼ କରେ। [କ୍ୟାମେରା](../utilities/#camera) ଦେଖନ୍ତୁ।
+- `Zoom out`: ବର୍ତ୍ତମାନ ସ୍ଥାନରେ କ୍ୟାନଭାସ୍ ଛୋଟ କରେ। [କ୍ୟାମେରା](../utilities/#camera) ଦେଖନ୍ତୁ।
+- `Rotate left`: କ୍ୟାନଭାସ୍କୁ ଘଣ୍ଟାକଣ୍ଟାର ବିପରୀତ ଦିଗରେ ବୁଲାଏ। [କ୍ୟାମେରା](../utilities/#camera) ଦେଖନ୍ତୁ।
+- `Rotate right`: କ୍ୟାନଭାସ୍କୁ ଘଣ୍ଟାକଣ୍ଟା ଦିଗରେ ବୁଲାଏ। [କ୍ୟାମେରା](../utilities/#camera) ଦେଖନ୍ତୁ।
+- `Full screen`: [ପୂରା ସ୍କ୍ରିନ୍](../tools/full_screen) ଚାଲୁ ବା ବନ୍ଦ କରେ
+- `Hide UI`: କ୍ୟାନଭାସ୍ ଛଡ଼ା ସବୁକିଛି ଲୁଚାଏ। ଏହି ଦୃଶ୍ୟରୁ ବାହାରିବାକୁ ତଳ ଡାହାଣରେ
+  `Exit` ବଟନ୍ କ୍ଲିକ୍ କରନ୍ତୁ।
+- `Next page`: ପର [ପୃଷ୍ଠା](../pages)କୁ ଯାଏ
+- `Previous page`: ପୂର୍ବ [ପୃଷ୍ଠା](../pages)କୁ ଯାଏ
+- `Select all`: କ୍ୟାନଭାସ୍ର ସବୁ ଉପାଦାନ ବାଛେ
+- `Paste`: କ୍ଲିପ୍‌ବୋର୍ଡର ବିଷୟବସ୍ତୁ ଲଗାଏ
+- `Tool 1-10`: ନିର୍ଦ୍ଦିଷ୍ଟ ଟୁଲ୍‌ବାର୍ ସ୍ଥାନର ଉପକରଣ ସକ୍ରିୟ କରେ
 
-The canvas rotation and zoom step can be changed in `Settings` → `Behaviours`.
+`Settings` → `Behaviours` ରେ କ୍ୟାନଭାସ୍ ଘୂର୍ଣ୍ଣନ ଓ ଜୁମ୍‌ର ପ୍ରତି ପଦକ୍ଷେପର ମାପ ବଦଳାଇପାରିବେ।
 
 ---
 
 ## ମାଉସ୍
 
-### Mouse configurations
+### ମାଉସ୍ ସେଟିଂ
 
-|                         Property | Default | ବିବରଣୀ                                                                                    |
-| -------------------------------: | :-----: | :---------------------------------------------------------------------------------------- |
-| ଚିତ୍ରାଙ୍କନ କାଳୀନ କର୍ସର୍ ଲୁଚାନ୍ତୁ |   true  | Hides the mouse pointer while you draw, so it does not cover your stroke. |
+|                              ଗୁଣ | ଡିଫଲ୍ଟ | ବିବରଣୀ                                              |
+| -------------------------------: | :----: | :-------------------------------------------------- |
+| ଚିତ୍ରାଙ୍କନ କାଳୀନ କର୍ସର୍ ଲୁଚାନ୍ତୁ |  true  | ଆଙ୍କିବାବେଳେ ଗାର ଢାଙ୍କି ନହେବା ପାଇଁ ମାଉସ୍ ସୂଚକ ଲୁଚାଏ। |
 
-### Mouse shortcuts
+### ମାଉସ୍ ସର୍ଟକଟ୍
 
-**Tool activators**:
+**ଉପକରଣ ସକ୍ରିୟକରଣ**:
 
-- `Left`: When holding the left mouse button. Defaults to `Active Tool`
-- `Middle`: When holding the mouse wheel. Defaults to `Hand Tool`
-- `Right`: When holding the right mouse button. Defaults to `Toolbar Position 2`
-- `Back`: When clicking 4th mouse button at the side of some mice.
-- `Forward`: When clicking 5th mouse button at the side of some mice.
+- `Left`: ମାଉସ୍ର ବାମ ବଟନ୍ ଦବାଇ ଧରିଲେ। ଡିଫଲ୍ଟ ଭାବେ `Active Tool`
+- `Middle`: ମାଉସ୍ ଚକ ଦବାଇ ଧରିଲେ। ଡିଫଲ୍ଟ ଭାବେ `Hand Tool`
+- `Right`: ମାଉସ୍ର ଡାହାଣ ବଟନ୍ ଦବାଇ ଧରିଲେ। ଡିଫଲ୍ଟ ଭାବେ `Toolbar Position 2`
+- `Back`: କିଛି ମାଉସ୍ର ପାର୍ଶ୍ୱରେ ଚତୁର୍ଥ ବଟନ୍ କ୍ଲିକ୍ କଲେ।
+- `Forward`: କିଛି ମାଉସ୍ର ପାର୍ଶ୍ୱରେ ପଞ୍ଚମ ବଟନ୍ କ୍ଲିକ୍ କଲେ।
 
-**Document actions**:
+**ଡକ୍ୟୁମେଣ୍ଟ କାର୍ଯ୍ୟ**:
 
-_By default, the mouse document actions are all set to `None`._
+_ଡିଫଲ୍ଟ ଭାବେ ମାଉସ୍ର ସବୁ ଦସ୍ତାବିଜ କାର୍ଯ୍ୟ `None` ରେ ସେଟ୍ ଥାଏ।_
 
-- `Double Left`: A double click on the left mouse button
-- `Triple Left`: A triple click on the left mouse button
-- `Double Middle`: A double click on the mouse wheel
-- `Triple Middle`: A triple click on the mouse wheel
-- `Double Right`: A double click on the right mouse button
-- `Triple Right`: A triple click on the right mouse button
-- `Double Back`: A double click on the 4th mouse button at the side of some mice
-- `Triple Back`: A triple click on the 4th mouse button at the side of some mice
-- `Double Forward`: A double click on the 5th mouse button at the side of some mice
-- `Triple Forward`: A triple click on the 5th mouse button at the side of some mice
+- `2× ବାମ`: ମାଉସ୍‌ର ବାମ ବଟନ୍‌ରେ ଦୁଇ ଥର କ୍ଲିକ୍ କରନ୍ତୁ
+- `3× ବାମ`: ମାଉସ୍‌ର ବାମ ବଟନ୍‌ରେ ତିନି ଥର କ୍ଲିକ୍ କରନ୍ତୁ
+- `2× ମଧ୍ୟମ`: ମାଉସ୍ ଚକରେ ଦୁଇ ଥର କ୍ଲିକ୍ କରନ୍ତୁ
+- `3× ମଧ୍ୟମ`: ମାଉସ୍ ଚକରେ ତିନି ଥର କ୍ଲିକ୍ କରନ୍ତୁ
+- `2× ଡାହାଣ`: ମାଉସ୍‌ର ଡାହାଣ ବଟନ୍‌ରେ ଦୁଇ ଥର କ୍ଲିକ୍ କରନ୍ତୁ
+- `3× ଡାହାଣ`: ମାଉସ୍‌ର ଡାହାଣ ବଟନ୍‌ରେ ତିନି ଥର କ୍ଲିକ୍ କରନ୍ତୁ
+- `2× ପଛକୁ`: ମାଉସ୍ ପାର୍ଶ୍ୱର ଚତୁର୍ଥ ବଟନ୍‌ରେ ଦୁଇ ଥର କ୍ଲିକ୍ କରନ୍ତୁ
+- `3× ପଛକୁ`: ମାଉସ୍ ପାର୍ଶ୍ୱର ଚତୁର୍ଥ ବଟନ୍‌ରେ ତିନି ଥର କ୍ଲିକ୍ କରନ୍ତୁ
+- `2× ଆଗକୁ`: ମାଉସ୍ ପାର୍ଶ୍ୱର ପଞ୍ଚମ ବଟନ୍‌ରେ ଦୁଇ ଥର କ୍ଲିକ୍ କରନ୍ତୁ
+- `3× ଆଗକୁ`: ମାଉସ୍ ପାର୍ଶ୍ୱର ପଞ୍ଚମ ବଟନ୍‌ରେ ତିନି ଥର କ୍ଲିକ୍ କରନ୍ତୁ
 
 ## ଟଚ୍
 
-### Touch configurations
+### ସ୍ପର୍ଶ ସେଟିଂ
 
-|           Property | Default | ବିବରଣୀ                                                                                                      |
-| -----------------: | :-----: | :---------------------------------------------------------------------------------------------------------- |
-| ଇନ୍ପୁଟ୍ ଇଶାରାଗୁଡିକ |   true  | Lets you move and zoom the canvas with touch gestures, even while drawing tool is selected. |
-|    ଇଶାରାରେ ସରାନ୍ତୁ |   true  | Lets multi-touch gestures move the canvas instead of interacting with note content.         |
+|                ଗୁଣ | ଡିଫଲ୍ଟ | ବିବରଣୀ                                                                                 |
+| -----------------: | :----: | :------------------------------------------------------------------------------------- |
+| ଇନ୍ପୁଟ୍ ଇଶାରାଗୁଡିକ |  true  | ଚିତ୍ରାଙ୍କନ ଉପକରଣ ବାଛିଥିଲେ ମଧ୍ୟ ସ୍ପର୍ଶ ଇଙ୍ଗିତରେ କ୍ୟାନଭାସ୍ ଘୁଞ୍ଚାଇବା ଓ ଜୁମ୍ କରିବାକୁ ଦିଏ। |
+|    ଇଶାରାରେ ସରାନ୍ତୁ |  true  | ଏକାଧିକ ଆଙ୍ଗୁଠିର ସ୍ପର୍ଶ ଟିପ୍ପଣୀର ବିଷୟବସ୍ତୁ ବଦଳରେ କ୍ୟାନଭାସ୍ ସରାଏ।                        |
 
-### Touch shortcuts
+### ସ୍ପର୍ଶ ସର୍ଟକଟ୍
 
-**Tool activators**:
+**ଉପକରଣ ସକ୍ରିୟକରଣ**:
 
-- `Touch`: When touching the screen. Defaults to `Active Tool`
+- `Touch`: ସ୍କ୍ରିନ୍ ସ୍ପର୍ଶ କଲେ। ଡିଫଲ୍ଟ ଭାବେ `Active Tool`
 
-**Document actions**:
+**ଡକ୍ୟୁମେଣ୍ଟ କାର୍ଯ୍ୟ**:
 
-_By default, the touch document actions are all set to `None`._
+_ଡିଫଲ୍ଟ ଭାବେ ସ୍ପର୍ଶର ସବୁ ଦସ୍ତାବିଜ କାର୍ଯ୍ୟ `None` ରେ ସେଟ୍ ଥାଏ।_
 
-- `Double press action`: A double-tap
-- `Triple press action`: A triple-tap
-- `Two finger tap`: A simultaneous two-finger tap
-- `Three finger tap`: A simultaneous three-finger tap
+- `ଦୁଇ ଥର ଦବାଇବାର କାମ`: ଦୁଇ ଥର ଟ୍ୟାପ୍ କରନ୍ତୁ
+- `ତିନି ଥର ଦବାଇବାର କାମ`: ତିନି ଥର ଟ୍ୟାପ୍ କରନ୍ତୁ
+- `ଦୁଇ ଆଙ୍ଗୁଠିରେ ଟ୍ୟାପ୍`: ଦୁଇ ଆଙ୍ଗୁଠିରେ ଏକାସାଙ୍ଗରେ ଟ୍ୟାପ୍ କରନ୍ତୁ
+- `ତିନି ଆଙ୍ଗୁଠିରେ ଟ୍ୟାପ୍`: ତିନି ଆଙ୍ଗୁଠିରେ ଏକାସାଙ୍ଗରେ ଟ୍ୟାପ୍ କରନ୍ତୁ
 
-## Keyboard {#keyboard}
+## କୀବୋର୍ଡ୍ {#keyboard}
 
-Keyboard actions are divided into the categories hold shortcuts
-for **tool activators**, general and project
-for **document actions**.
+**ସେଟିଂସ୍ → ଇନପୁଟ୍ → କୀବୋର୍ଡ୍**ରେ ଉପକରଣ ସକ୍ରିୟକାରୀ ପାଇଁ **ଧରିବା ସର୍ଟକଟ୍**,
+ଦସ୍ତାବିଜ କାର୍ଯ୍ୟ ପାଇଁ **ସାଧାରଣ** ଓ **ପ୍ରକଳ୍ପ**, ଏବଂ
+[ଲେବେଲ୍ ଫର୍ମାଟିଂ](#editing-a-label) ପାଇଁ **ଲେବେଲ୍** ବ୍ୟବହାର କରନ୍ତୁ।
 
-### Hold shortcuts
+କାର୍ଯ୍ୟ ବାଛି ନୂଆ କୀ ସମୂହ ଦବାନ୍ତୁ। ଅନ୍ୟ କାର୍ଯ୍ୟ ଆଗରୁ ତାହା
+ବ୍ୟବହାର କରୁଥିଲେ ପ୍ରଥମେ ସେହି ମ୍ୟାପିଂ ବଦଳାନ୍ତୁ। ଡିଫଲ୍ଟ ଫେରାଇବାକୁ ପୁନଃସ୍ଥାପନ ବଟନ୍ ବ୍ୟବହାର କରନ୍ତୁ।
+ଅପଡେଟ୍ ପରେ ନୂଆ ଡିଫଲ୍ଟ ଓ ସଞ୍ଚିତ ନିଜସ୍ୱ ସର୍ଟକଟ୍ ମଧ୍ୟରେ ଦ୍ୱନ୍ଦ୍ୱ ହେଲେ
+ନିଜସ୍ୱ ସର୍ଟକଟ୍ କାମ କରୁଥିବ। କୀବୋର୍ଡ୍ ସେଟିଂସ୍‌ରେ ଦ୍ୱନ୍ଦ୍ୱ ଥିବା ଉଭୟ କାର୍ଯ୍ୟ ଦିଶେ।
 
-_There is no default configuration. You may add any key mappings
-to **tool activators**._
+### ଦବାଇ ଧରିବା ସର୍ଟକଟ୍
+
+_ଡିଫଲ୍ଟ ବିନ୍ୟାସ ନାହିଁ। **ଉପକରଣ ସକ୍ରିୟକାରୀ**ରେ
+ଯେକୌଣସି କୀ ମ୍ୟାପିଂ ଯୋଡ଼ିପାରିବେ।_
 
 ### ସାଧାରଣ
 
-- `Ctrl` + `N`: New file
-- `Ctrl` + `Shift` + `N`: New file from template
-- `Ctrl` + `E`: Export file
-- `Ctrl` + `Shift` + `E`: Export file (text based)
-- `Ctrl` + `Alt` + `Shift` + `E`: Export file as image
-- `Ctrl` + `Shift` + `P`: Export file as PDF
-- `Ctrl` + `Alt` + `E`: Export file as SVG
-- `Ctrl` + `Alt` + `P`: Open packs
-- `Ctrl` + `Alt` + `S`: Open settings
-- `Escape`: Escape
+- `Ctrl` + `N`: ନୂଆ ଫାଇଲ୍
+- `Ctrl` + `Shift` + `N`: ଟେମ୍ପଲେଟ୍‌ରୁ ନୂଆ ତିଆରି କରନ୍ତୁ
+- `Ctrl` + `Shift` + `S`: ରପ୍ତାନି
+- `Ctrl` + `Shift` + `E`: ଲେଖା ଭାବେ ରପ୍ତାନି କରନ୍ତୁ
+- `Ctrl` + `Alt` + `Shift` + `E`: ଛବି ଭାବେ ରପ୍ତାନି କରନ୍ତୁ
+- `Ctrl` + `Shift` + `P`: PDF ଭାବେ ରପ୍ତାନି କରନ୍ତୁ
+- `Ctrl` + `Alt` + `E`: SVG ଭାବେ ରପ୍ତାନି କରନ୍ତୁ
+- `Ctrl` + `Alt` + `P`: ପ୍ୟାକ୍ ଖୋଲନ୍ତୁ
+- `Ctrl` + `Alt` + `S`: ସେଟିଂସ୍ ଖୋଲନ୍ତୁ
+- `Escape`: ଏସ୍କେପ୍
 
-### Project
+### ପ୍ରକଳ୍ପ
 
-- `Ctrl` + `K`: Open search
-- `Ctrl` + `Z`: Undo
-- `Ctrl` + `Y`: Redo
-- `Ctrl` + `B`: Open background dialog
-- `Ctrl` + `S`: Save
-- `Alt` + `S`: Change path
-- `Ctrl` + `+`: Zoom in
-- `Ctrl` + `-`: Zoom out
-- `Ctrl` + `Shift` + `Left`: Rotate canvas left
-- `Ctrl` + `Shift` + `Right`: Rotate canvas right
-- Hold `Shift` + `Space` and drag with a mouse or stylus: Rotate around the center of the canvas (configurable under Settings → Inputs → Keyboard → Project)
-- `F11`: Full screen
-- `F12`: Hide UI
-- `Arrow Right`: Next slide in presentation
-- `Arrow Left`: Previous slide in presentation
-- `Page Down`: Next page
-- `Page Up`: Previous page
-- `Ctrl` + `Space`: Pause presentation
-- `Ctrl` + `A`: Select all
-- `Ctrl` + `V`: Pastes the clipboard
-- `Ctrl` + (`1` - `0`): Switch to tool
+- `Ctrl` + `K`: ସନ୍ଧାନ ଖୋଲନ୍ତୁ
+- `Ctrl` + `Z`: ପୂର୍ବ କାମକୁ ଫେରନ୍ତୁ
+- `Ctrl` + `Y`: ପୁଣି କରନ୍ତୁ
+- `Ctrl` + `Shift` + `B`: ପୃଷ୍ଠଭୂମି ଡାଏଲଗ୍ ଖୋଲନ୍ତୁ
+- `Ctrl` + `S`: ସଞ୍ଚୟ
+- `Alt` + `S`: ପଥ ବଦଳାନ୍ତୁ
+- `Ctrl` + `+`: ବଡ଼ କରନ୍ତୁ
+- `Ctrl` + `-`: ଛୋଟ କରନ୍ତୁ
+- `Ctrl` + `Shift` + `Left`: ବାମକୁ ଘୂରାନ୍ତୁ
+- `Ctrl` + `Shift` + `Right`: ଡାହାଣକୁ ଘୂରାନ୍ତୁ
+- `Shift` + `Space` ଧରି ମାଉସ୍ ବା ଷ୍ଟାଇଲସ୍ରେ ଟାଣନ୍ତୁ: କ୍ୟାନଭାସ୍ର କେନ୍ଦ୍ର ଚାରିପଟେ ଘୂରାନ୍ତୁ (ସେଟିଂସ୍ → ଇନପୁଟ୍ → କୀବୋର୍ଡ୍ → ପ୍ରକଳ୍ପରେ ବଦଳାଇପାରିବେ)
+- `F11`: ପୂର୍ଣ୍ଣ ସ୍କ୍ରିନ୍
+- `F12`: UI ଲୁଚାନ୍ତୁ
+- `Arrow Right`: ପରବର୍ତ୍ତୀ ସ୍ଲାଇଡ୍
+- `Arrow Left`: ପୂର୍ବବର୍ତ୍ତୀ ସ୍ଲାଇଡ୍
+- `Page Down`: ପର ପୃଷ୍ଠା
+- `Page Up`: ପୂର୍ବ ପୃଷ୍ଠା
+- `Ctrl` + `Space`: ପ୍ରସ୍ତୁତିକରଣ ବିରତି
+- `Ctrl` + `A`: ସବୁ ଚୟନ କରନ୍ତୁ
+- `Ctrl` + `V`: ପେଷ୍ଟ୍
+- `Ctrl` + (`1` - `0`): ଉପକରଣ ବଦଳାନ୍ତୁ
 
-## Stylus
+### ଲେବେଲ୍ ସମ୍ପାଦନା
 
-### Stylus configurations
+ଲେବେଲ୍ ସମ୍ପାଦନା ବେଳେ ଏହି ସର୍ଟକଟ୍ କାମ କରେ। macOS ଓ iOS ରେ ଡିଫଲ୍ଟ ଲେବେଲ୍ ସର୍ଟକଟ୍ ପାଇଁ
+`Ctrl` ବଦଳରେ `Command` ମଧ୍ୟ ବ୍ୟବହାର କରିପାରିବେ।
 
-|                Property |              Values              | ବିବରଣୀ                                                                                                                                  |
-| ----------------------: | :------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
-|       Stylus only input | Automatic, Always on, Always off | Prevents accidental marks from your hand or mouse when only stylus input can draw.                                      |
-| Show stylus only toggle |            true, false           | Shows a quick stylus-only switch in the editor after Butterfly detects a stylus.                                        |
-|         Ignore pressure |       Never, First, Always       | Controls whether a stylus pressure changes the stroke and works around inaccurate pressure readings from some styluses. |
+| ସର୍ଟକଟ୍                | ରିଚ୍ ଟେକ୍ସଟ୍    | Markdown       |
+| ---------------------- | --------------- | -------------- |
+| `Ctrl` + `B`           | ମୋଟା            | ମୋଟା           |
+| `Ctrl` + `I`           | ଇଟାଲିକ୍         | ଇଟାଲିକ୍        |
+| `Ctrl` + `U`           | ତଳ ରେଖା         | —              |
+| `Ctrl` + `Shift` + `X` | କଟକଣ୍ଡ ରେଖା     | କଟକଣ୍ଡ ରେଖା    |
+| `Ctrl` + ବ୍ୟାକ୍‌ଟିକ୍   | —               | ଇନ୍‌ଲାଇନ୍ କୋଡ୍ |
+| `Ctrl` + `L`           | ବାମକୁ ସଜାନ୍ତୁ   | —              |
+| `Ctrl` + `E`           | ମଧ୍ୟ            | —              |
+| `Ctrl` + `R`           | ଡାହାଣକୁ ସଜାନ୍ତୁ | —              |
+| `Ctrl` + `J`           | ସମାନ            | —              |
 
-### Stylus shortcuts
+ଫର୍ମାଟ୍ କରିବାକୁ ପାଠ୍ୟ ବାଛନ୍ତୁ ବା ଟାଇପ୍ ପୂର୍ବରୁ ସର୍ଟକଟ୍ ବ୍ୟବହାର କରନ୍ତୁ। Markdown ରେ
+ସର୍ଟକଟ୍ ବାଛିଥିବା ଅଂଶ ଚାରିପଟେ ଚିହ୍ନ ରଖେ ବା ସେଗୁଡ଼ିକ ମଝିରେ କର୍ସର୍ ରଖେ।
 
-By default, the stylus is configured to function with the
-following **tool activators**:
+## ଷ୍ଟାଇଲସ୍
 
-- `Stylus`: Using the stylus normally. Defaults to `Active Tool`
-- `Inverted Stylus`: Using the stylus in inverted mode. Defaults to the core path eraser preset (existing saved mappings are preserved)
-- `First`: While holding its primary button, if supported. Defaults to  `Toolbar Position 3` (often
-  path-eraser)
-- `Second`: While holding its secondary button, if supported. Defaults to `Toolbar Position 2`
+### ଷ୍ଟାଇଲସ୍ ସେଟିଂ
 
-_By default, the stylus **document actions** are all set to `None`._
+|                            ଗୁଣ |           ମୂଲ୍ୟଗୁଡ଼ିକ          | ବିବରଣୀ                                                                                    |
+| -----------------------------: | :----------------------------: | :---------------------------------------------------------------------------------------- |
+|                  କେବଳ ଷ୍ଟାଇଲସ୍ | ସ୍ୱୟଂଚାଳିତ, ସଦା ଚାଲୁ, ସଦା ବନ୍ଦ | କେବଳ ଷ୍ଟାଇଲସ୍ ଇନପୁଟ୍ ଦ୍ୱାରା ଆଙ୍କିହେଲେ ହାତ ବା ମାଉସ୍ରୁ ଅଜାଣତରେ ଦାଗ ପଡ଼ିବା ରୋକେ।             |
+| “କେବଳ ଷ୍ଟାଇଲସ୍” ସୁଇଚ୍ ଦେଖାନ୍ତୁ |           true, false          | Butterfly ଷ୍ଟାଇଲସ୍ ଚିହ୍ନଟ କଲେ ସମ୍ପାଦକରେ “କେବଳ ଷ୍ଟାଇଲସ୍” ସୁଇଚ୍ ଦେଖାଏ।                      |
+|              ଚାପ ଅଣଦେଖା କରନ୍ତୁ |    କେବେ ନୁହେଁ, ପ୍ରଥମ, ସର୍ବଦା   | ଷ୍ଟାଇଲସ୍ ଚାପ ଗାର ବଦଳାଇବ କି ନାହିଁ ନିୟନ୍ତ୍ରଣ କରେ ଓ କିଛି ଷ୍ଟାଇଲସ୍ର ଭୁଲ ଚାପ ମାପ ସମସ୍ୟା ଏଡ଼ାଏ। |
 
-- `Double Stylus`: Double-tapping using a stylus
-- `Triple Stylus`: Triple-tapping using a stylus
-- `Double Inverted Stylus`: Double-tapping using a stylus in inverted mode
-- `Triple Inverted Stylus`: Triple-tapping using a stylus in inverted mode
-- `Double First`: Double-tapping using a stylus while holding its primary button
-- `Triple First`: Triple-tapping using a stylus while holding its primary button
-- `Double Second`: Double-tapping using a stylus while holding its secondary button
-- `Triple Second`: Triple-tapping using a stylus while holding its secondary button
+### ଷ୍ଟାଇଲସ୍ ସର୍ଟକଟ୍
+
+ଡିଫଲ୍ଟ ଭାବେ ଷ୍ଟାଇଲସ୍ ଏହି
+**ଉପକରଣ ସକ୍ରିୟକାରୀ** ସହ କାମ କରିବାକୁ ସେଟ୍ ହୋଇଥାଏ:
+
+- `Stylus`: ଷ୍ଟାଇଲସ୍ ସାଧାରଣ ଭାବେ ବ୍ୟବହାର କଲେ। ଡିଫଲ୍ଟ ଭାବେ `Active Tool`
+- `Inverted Stylus`: ଷ୍ଟାଇଲସ୍ ଓଲଟା ମୋଡ୍‌ରେ ବ୍ୟବହାର କଲେ। ଡିଫଲ୍ଟ ଭାବେ ମୂଳ ପଥ ଇରେଜର୍ ପ୍ରିସେଟ୍ (ଆଗରୁ ସଞ୍ଚିତ ମ୍ୟାପିଂ ରହିବ)
+- `First`: ସମର୍ଥିତ ଥିଲେ ଏହାର ପ୍ରଥମ ବଟନ୍ ଦବାଇ ଧରିଲେ। ଡିଫଲ୍ଟ ଭାବେ `Toolbar Position 3` (ପ୍ରାୟତଃ
+  ପଥ ଇରେଜର୍)
+- `Second`: ସମର୍ଥିତ ଥିଲେ ଏହାର ଦ୍ୱିତୀୟ ବଟନ୍ ଦବାଇ ଧରିଲେ। ଡିଫଲ୍ଟ ଭାବେ `Toolbar Position 2`
+
+_ଡିଫଲ୍ଟ ଭାବେ ଷ୍ଟାଇଲସ୍ର ସବୁ **ଦସ୍ତାବିଜ କାର୍ଯ୍ୟ** `None` ରେ ସେଟ୍ ଥାଏ।_
+
+- `2× ଷ୍ଟାଇଲସ୍`: ଷ୍ଟାଇଲସ୍‌ରେ ଦୁଇ ଥର ଟ୍ୟାପ୍ କରନ୍ତୁ
+- `3× ଷ୍ଟାଇଲସ୍`: ଷ୍ଟାଇଲସ୍‌ରେ ତିନି ଥର ଟ୍ୟାପ୍ କରନ୍ତୁ
+- `2× ଓଲଟା ଷ୍ଟାଇଲସ୍`: ଓଲଟା ଷ୍ଟାଇଲସ୍‌ରେ ଦୁଇ ଥର ଟ୍ୟାପ୍ କରନ୍ତୁ
+- `3× ଓଲଟା ଷ୍ଟାଇଲସ୍`: ଓଲଟା ଷ୍ଟାଇଲସ୍‌ରେ ତିନି ଥର ଟ୍ୟାପ୍ କରନ୍ତୁ
+- `2× ପ୍ରଥମ`: ଷ୍ଟାଇଲସ୍‌ର ପ୍ରଥମ ବଟନ୍ ଧରି ଦୁଇ ଥର ଟ୍ୟାପ୍ କରନ୍ତୁ
+- `3× ପ୍ରଥମ`: ଷ୍ଟାଇଲସ୍‌ର ପ୍ରଥମ ବଟନ୍ ଧରି ତିନି ଥର ଟ୍ୟାପ୍ କରନ୍ତୁ
+- `2× ଦ୍ୱିତୀୟ`: ଷ୍ଟାଇଲସ୍‌ର ଦ୍ୱିତୀୟ ବଟନ୍ ଧରି ଦୁଇ ଥର ଟ୍ୟାପ୍ କରନ୍ତୁ
+- `3× ଦ୍ୱିତୀୟ`: ଷ୍ଟାଇଲସ୍‌ର ଦ୍ୱିତୀୟ ବଟନ୍ ଧରି ତିନି ଥର ଟ୍ୟାପ୍ କରନ୍ତୁ

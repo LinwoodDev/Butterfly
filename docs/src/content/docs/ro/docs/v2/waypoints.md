@@ -2,16 +2,16 @@
 title: Puncte
 ---
 
-With waypoints, you can save important locations in your notes and quickly navigate between them.
+Cu punctele de reper poți salva locurile importante din note și poți naviga rapid între ele.
 
-Open the Waypoints dialog by clicking on the Butterfly button and selecting Waypoints, or by selecting the Waypoints icon in the Navigation Rail if it is enabled.
+Pentru a deschide caseta de dialog Puncte de reper, apasă butonul Butterfly și selectează Puncte de reper sau apasă pictograma corespunzătoare din bara de navigare, dacă aceasta este activată.
 
-For a precise camera position or zoom before saving a waypoint, use [Utilities → Camera](../utilities/#camera).
+Pentru a stabili precis poziția sau zoomul camerei înainte de a salva un punct de reper, folosește [Utilitare → Cameră](../utilities/#camera).
 
-To create a waypoint, move to the position on the canvas where you would like to place the waypoint, open the Waypoints dialog, and select Create. If Scale is checked, the canvas's current zoom amount will be saved in the waypoint, and the canvas will return to that same zoom amount whenever you navigate to the waypoint.
+Pentru a crea un punct de reper, mergi la poziția dorită pe pânză, deschide caseta de dialog Puncte de reper și selectează Creează. Dacă bifezi Scară, punctul de reper va memora nivelul de zoom curent al pânzei. De fiecare dată când revii la acel punct, pânza va reveni la același nivel de zoom.
 
-To replace/overwrite an existing waypoint, move to a new position on the canvas, open the Waypoints dialog, and select Replace.
+Pentru a înlocui un punct de reper existent, mergi într-o poziție nouă pe pânză, deschide caseta de dialog Puncte de reper și selectează Înlocuiește.
 
-## The Origin waypoint
+## Punctul de origine
 
-The Origin waypoint is a special waypoint that defines the default position and scale when a document is opened. To change the default position or zoom, simply select Replace on the Origin waypoint.
+Origine este un punct de reper special care stabilește poziția și scara implicite la deschiderea unui document. Pentru a schimba poziția sau zoomul implicit, selectează Înlocuiește pentru punctul de reper Origine.

@@ -1,23 +1,23 @@
 ---
-title: Ruler tool
+title: Righello
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 Strumento attivabile e disattivabile]
 
-This is a special tool.
-You can't select it and it gets toggled if you click on it.
+È uno strumento speciale.
+Non puoi selezionarlo. Un clic lo attiva o lo disattiva.
 
 :::
 
-Click the Ruler tool to show a ruler over the canvas; click it again to hide it. When the pointer is over the ruler, drawing input snaps to the nearer ruler edge. This makes it easier to draw a straight line with another drawing tool.
+Fai clic sul righello per mostrarlo sulla tela e di nuovo per nasconderlo. Quando il puntatore passa sul righello, il tratto si aggancia al bordo più vicino. Così è più facile tracciare una retta con un altro strumento di disegno.
 
-Drag the ruler to move it. Rotate it with a touch gesture or with the secondary mouse button while dragging. The angle control in the ruler's properties lets you enter an exact rotation. Rotation snaps near quarter turns to help align the ruler horizontally or vertically.
+Trascina il righello per spostarlo. Ruotalo con un gesto sullo schermo o trascinalo con il pulsante secondario del mouse. Il controllo dell’angolo nelle proprietà del righello consente di inserire una rotazione precisa. In prossimità di ogni quarto di giro il righello si allinea in orizzontale o in verticale.
 
 ## Configurazione
 
-| Proprietà   | Predefinito   | Descrizione                                                               |
-| ----------- | ------------- | ------------------------------------------------------------------------- |
-| Dimensione  | 100           | The ruler's height.                                       |
-| Sfondo      | Non impostato | Fill color of the ruler; uses the theme when unset.       |
-| Primo Piano | Non impostato | Color of the ruler marks; chosen for contrast when unset. |
-| Angolo      | 0°            | Runtime angle control shown while the ruler is active.    |
+| Proprietà   | Predefinito   | Descrizione                                                                                                  |
+| ----------- | ------------- | ------------------------------------------------------------------------------------------------------------ |
+| Dimensione  | 100           | L’altezza del righello.                                                                      |
+| Sfondo      | Non impostato | Colore di riempimento del righello. Se non è impostato, segue il tema.       |
+| Primo Piano | Non impostato | Colore delle tacche. Se non è impostato, viene scelto un colore a contrasto. |
+| Angolo      | 0°            | Il controllo dell’angolo compare mentre il righello è attivo.                                |

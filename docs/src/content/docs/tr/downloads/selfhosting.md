@@ -2,47 +2,49 @@
 title: Bireysel barındırma
 ---
 
-![Stable release version](https://img.shields.io/badge/dynamic/yaml?color=c4840d&label=Stable&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fstable%2Fapp%2Fpubspec.yaml&style=for-the-badge)
-![Nightly release version](https://img.shields.io/badge/dynamic/yaml?color=f7d28c&label=Nightly&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fnightly%2Fapp%2Fpubspec.yaml&style=for-the-badge)
+![Kararlı sürüm numarası](https://img.shields.io/badge/dynamic/yaml?color=c4840d&label=Stable&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fstable%2Fapp%2Fpubspec.yaml&style=for-the-badge)
+![Gecelik sürüm numarası](https://img.shields.io/badge/dynamic/yaml?color=f7d28c&label=Nightly&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fnightly%2Fapp%2Fpubspec.yaml&style=for-the-badge)
 
-Kendi butterfly web sunucunuzu barındırmak çok kolaydır.
+Butterfly için kendi web sunucunuzu kurmak çok kolaydır.
 
 ## Basit sunucu
 
-Flutter'ı yükleyin ve aşağıdakileri kullanarak uygulamayı oluşturun:
+Flutter’ı ve [rustup ile Rust’ı](https://rustup.rs) kurun. Web araçlarını bir kez hazırlayın, ardından depo kök dizininden derlemeyi başlatın. Flutter, oluşturulan OneNote ayrıştırıcısını `app/web/pkg` dizininden dağıtım sürümüne kopyalar.
 
 ```bash
+rustup target add wasm32-unknown-unknown
+cargo install wasm-pack --version 0.15.0 --locked
+dart pub get -C tools
 cd app
 flutter pub get
-flutter build web
+dart ../tools/build_onenote_web.dart
+flutter build web --no-pub --wasm --no-deprecated-js-interop --release --no-web-resources-cdn
+dart ../tools/build_web_service_worker.dart
 ```
 
-Serve files from `app/build/web` and fall back to `index.html` when no file
-matches the URL. This lets users open and reload direct links such as `/embed`
-and `/local/...`. For Wasm builds, serve `.mjs` as `application/javascript` and
-`.wasm` as `application/wasm`.
+Dosyaları `app/build/web` dizininden sunun. URL ile eşleşen dosya yoksa `index.html` döndürün. Böylece kullanıcılar `/embed` ve `/local/...` gibi doğrudan bağlantıları açıp yeniden yükleyebilir. Wasm derlemelerinde `.mjs` dosyalarını `application/javascript`, `.wasm` dosyalarını ise `application/wasm` türünde sunun.
 
 ## Docker
 
-### Dockerhub
+### Docker Hub
 
-You can pull the latest version of the image from Dockerhub using:
+Docker Hub’dan en son imajı şu komutla indirebilirsiniz.
 
 ```bash
 docker pull linwooddev/butterfly
 ```
 
-The tags are:
+Kullanılabilir etiketler aşağıdadır.
 
-- `:latest` is the current main branch
-- `:dev` is the current develop branch
-- `:stable` is the latest stable release (like the git tag)
-- `:nightly` is the latest nightly release (like the git tag)
-- Tags starting with `:v` are releases
+- `:latest` güncel main dalıdır
+- `:dev` güncel develop dalıdır
+- `:stable` en son kararlı sürümdür (Git etiketiyle aynıdır)
+- `:nightly` en son gecelik sürümdür (Git etiketiyle aynıdır)
+- `:v` ile başlayan etiketler yayımlanan sürümleri gösterir
 
-Start the server using: `docker run -p 8080:80 -d linwooddev/butterfly`.
+Sunucuyu `docker run -p 8080:80 -d linwooddev/butterfly` komutuyla başlatın.
 
-### Selfbuilding
+### Kaynaktan derleme
 
-Clone the repository and run `docker build -t linwood-butterfly .` from its root.
-Start the server using: `docker run -p 8080:80 -d linwood-butterfly`.
+Depoyu klonlayın ve kök dizininde `docker build -t linwood-butterfly .` çalıştırın.
+Sunucuyu `docker run -p 8080:80 -d linwood-butterfly` komutuyla başlatın.

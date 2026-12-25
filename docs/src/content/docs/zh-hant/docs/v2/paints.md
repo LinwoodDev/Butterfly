@@ -1,59 +1,59 @@
 ---
-title: Paints
+title: 色彩與填滿
 ---
 
-Paint controls how a stroke or fill appears. The [Pen](../tools/pen/), [Shape](../tools/shape/), and [Polygon](../tools/polygon/) tools offer paint settings for their stroke and, where applicable, their fill. Open the tool's properties and choose Solid color, Gradient, Image, or SVG in the paint control.
+繪製設定決定筆畫或填滿區域的外觀。[鋼筆](../tools/pen/)、[形狀](../tools/shape/)和[多邊形](../tools/polygon/)工具都可設定筆畫的繪製方式，支援填滿的工具也可設定填滿方式。開啟工具屬性，在繪製控制項中選擇純色、漸層、圖片或 SVG。
 
-## Solid color {#solid-color}
+## 純色 {#solid-color}
 
-Use one color throughout the stroke or fill. Select it with the [color picker](../colors/). A transparent solid color is the initial fill for tools that can enclose an area.
+整條筆畫或整個填滿區域使用同一種顏色。使用[選色器](../colors/)選取顏色。可圍出封閉區域的工具預設以透明純色填滿。
 
-| Property | Default                                  | 說明                                                                                                      |
-| -------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| 顏色       | Black for strokes; transparent for fills | Color of the painted region.                                                            |
-| 不透明      | 255 for strokes; 0 for fills             | Opacity from transparent (`0`) to opaque (`255`). |
-| Blur     | 0                                        | Softens the edge of the painted region.                                                 |
+| 屬性   | 預設值             | 說明                              |
+| ---- | --------------- | ------------------------------- |
+| 顏色   | 筆畫為黑色，填滿色彩為透明   | 繪製區域的顏色。                        |
+| 不透明度 | 筆畫為 255，填滿區域為 0 | 不透明度，範圍從完全透明（`0`）到完全不透明（`255`）。 |
+| 模糊   | 0               | 柔化繪製區域的邊緣。                      |
 
-## Gradient
+## 漸層
 
-Blend between color stops using a linear or radial layout. When you switch an existing paint to a gradient, its first stop uses the current color and alpha. The overall **Alpha** slider changes the alpha of every stop; you can also edit stops individually.
+在線性或放射狀配置的各色標之間產生漸層。切換至漸層時，第一個色標會沿用目前的顏色和 Alpha 值。整體 **Alpha** 滑桿可同時調整所有色標的 Alpha 值。也可以個別編輯各個色標。
 
-| Property    | Default                                                               | 說明                                                                                                                              |
-| ----------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Color stops | Black at `0`; white at `1`                                            | Each stop has an offset, color, and alpha value. The offset determines where the color appears. |
-| 不透明         | 255 for a new opaque stroke; 0 when converted from a transparent fill | Changes the opacity of all stops, from `0` to `255`.                                                            |
-| Blur        | `0`                                                                   | Softens the painted edge.                                                                                       |
+| 屬性   | 預設值                       | 說明                                  |
+| ---- | ------------------------- | ----------------------------------- |
+| 漸層色標 | `0` 處為黑色，`1` 處為白色         | 每個色標都有位移量、顏色和 Alpha 值。位移量決定顏色出現的位置。 |
+| 不透明度 | 新建不透明筆畫時為 255，從透明填滿轉換時為 0 | 調整所有色標的不透明度，範圍為 `0` 到 `255`。        |
+| 模糊   | `0`                       | 柔化繪製邊緣。                             |
 
-### Linear gradient
+### 線性漸層
 
-The start and end positions define the gradient axis. Coordinates are relative to the painted element: `(0, 0)` is its top left and `(1, 1)` its bottom right.
+起點和終點的位置決定漸層軸。座標以繪製的元素為基準：左上角為 `(0, 0)`，右下角為 `(1, 1)`。
 
-| Property | Default  | 說明                                          |
-| -------- | -------- | ------------------------------------------- |
-| 開始       | `(0, 0)` | Start of the gradient axis. |
-| End      | `(1, 0)` | End of the gradient axis.   |
+| 屬性 | 預設值      | 說明      |
+| -- | -------- | ------- |
+| 開始 | `(0, 0)` | 漸層軸的起點。 |
+| 結束 | `(1, 0)` | 漸層軸的終點。 |
 
-### Radial gradient
+### 放射狀漸層
 
-A radial gradient spreads from an inner point toward an outer circle. Positions are relative to the painted element; radii are relative to half the diagonal of its bounds.
+放射狀漸層從內部的一點向外圓擴散。位置以繪製的元素為基準，半徑則以元素外框對角線長度的一半為基準。
 
-| Property     | Default              | 說明                                                                            |
-| ------------ | -------------------- | ----------------------------------------------------------------------------- |
-| 中            | `(0.5, 0.5)`         | Center of the outer circle, relative to the element bounds.   |
-| Radius       | `0.5`                | Radius of the outer circle.                                   |
-| Focal point  | Off; uses the center | Enable to move the inner starting point away from the center. |
-| Focal radius | `0`                  | Radius of the inner circle when the focal point is enabled.   |
+| 屬性   | 預設值          | 說明              |
+| ---- | ------------ | --------------- |
+| 中    | `(0.5, 0.5)` | 外圓圓心相對於元素外框的位置。 |
+| 半徑   | `0.5`        | 外圓半徑。           |
+| 焦點   | 關閉，使用圓心      | 啟用後可將內部起點移離圓心。  |
+| 焦點半徑 | `0`          | 啟用焦點時的內圓半徑。     |
 
-## Image and SVG paint
+## 使用圖片和 SVG 繪製
 
-Use an imported raster image or SVG as the paint source. Select **Image** or **SVG**, then use **Import** in the paint controls to choose a file. The source is stored with the document.
+使用匯入的點陣圖或 SVG 作為繪製來源。選取**圖片**或 **SVG**，然後使用繪製控制項中的**匯入**選擇檔案。來源檔案會與文件一起儲存。
 
-| Property | Default | 說明                                                                                             |
-| -------- | ------- | ---------------------------------------------------------------------------------------------- |
-| 來源       | 無       | Image or SVG to use in the painted region.                                     |
-| Tint     | White   | Color filter. White at full alpha preserves the source colors. |
-| 不透明      | 255     | Opacity of the tinted source, from `0` to `255`.                               |
-| 縮放       | `0.25`  | Size of the source pattern in the painted region.                              |
-| Blur     | `0`     | Softens the painted edge.                                                      |
+| 屬性   | 預設值    | 說明                                   |
+| ---- | ------ | ------------------------------------ |
+| 來源   | 無      | 繪製區域使用的圖片或 SVG。                      |
+| 色調   | 白色     | 色彩濾鏡。將顏色設為白色並將 Alpha 值調至最大，即可保留原始色彩。 |
+| 不透明度 | 255    | 著色後的影像不透明度，範圍為 `0` 到 `255`。          |
+| 縮放   | `0.25` | 來源圖樣在繪製區域中的大小。                       |
+| 模糊   | `0`    | 柔化繪製邊緣。                              |
 
-To place an image or SVG as a separate canvas element, see [Importing](../importing/). To cover a rectangular area with a ruled or dotted pattern, use the [Texture tool](../tools/texture/). Page-wide patterns are configured under [Background](../background/).
+若要將圖片或 SVG 當作獨立元素放在畫布上，請參閱[匯入](../importing/)。若要在矩形區域鋪滿橫線或點陣圖樣，請使用[紋理工具](../tools/texture/)。整頁圖樣可在[背景](../background/)中設定。

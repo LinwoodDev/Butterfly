@@ -5,7 +5,7 @@ title: Narzędzie redo
 :::note[⚡ Narzędzie działania]
 
 Jest to specjalne narzędzie.
-It can't be selected and will run the action immediately when you click on it.
+Kliknięcie natychmiast wykonuje działanie bez wybierania narzędzia.
 
 :::
 

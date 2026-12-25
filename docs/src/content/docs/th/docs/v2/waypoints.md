@@ -2,16 +2,16 @@
 title: จุดทางผ่าน
 ---
 
-With waypoints, you can save important locations in your notes and quickly navigate between them.
+จุดทางผ่านช่วยบันทึกตำแหน่งสำคัญในบันทึกและข้ามไปมาระหว่างตำแหน่งเหล่านั้นได้อย่างรวดเร็ว
 
-Open the Waypoints dialog by clicking on the Butterfly button and selecting Waypoints, or by selecting the Waypoints icon in the Navigation Rail if it is enabled.
+เปิดกล่องโต้ตอบจุดทางผ่านโดยคลิกปุ่ม Butterfly แล้วเลือกจุดทางผ่าน หรือเลือกไอคอนจุดทางผ่านบนแถบนำทางด้านข้างหากเปิดไว้
 
-For a precise camera position or zoom before saving a waypoint, use [Utilities → Camera](../utilities/#camera).
+หากต้องการระบุตำแหน่งกล้องหรือระดับการซูมอย่างแม่นยำก่อนบันทึกจุดทางผ่าน ให้ใช้[ยูทิลิตี → กล้อง](../utilities/#camera)
 
-To create a waypoint, move to the position on the canvas where you would like to place the waypoint, open the Waypoints dialog, and select Create. If Scale is checked, the canvas's current zoom amount will be saved in the waypoint, and the canvas will return to that same zoom amount whenever you navigate to the waypoint.
+หากต้องการสร้างจุดทางผ่าน ให้เลื่อนไปยังตำแหน่งที่ต้องการบนผืนผ้าใบ เปิดกล่องโต้ตอบจุดทางผ่าน แล้วเลือกสร้าง หากเลือกอัตราขยาย จุดทางผ่านจะเก็บระดับการซูมปัจจุบันของผืนผ้าใบไว้และคืนระดับการซูมเดิมทุกครั้งที่ไปยังจุดนั้น
 
-To replace/overwrite an existing waypoint, move to a new position on the canvas, open the Waypoints dialog, and select Replace.
+หากต้องการแทนที่หรือเขียนทับจุดทางผ่านเดิม ให้เลื่อนไปยังตำแหน่งใหม่บนผืนผ้าใบ เปิดกล่องโต้ตอบจุดทางผ่าน แล้วเลือกแทนที่
 
-## The Origin waypoint
+## จุดทางผ่านที่จุดกำเนิด
 
-The Origin waypoint is a special waypoint that defines the default position and scale when a document is opened. To change the default position or zoom, simply select Replace on the Origin waypoint.
+จุดกำเนิดเป็นจุดทางผ่านพิเศษที่กำหนดตำแหน่งและอัตราขยายเริ่มต้นเมื่อเปิดเอกสาร หากต้องการเปลี่ยนตำแหน่งหรือระดับการซูมเริ่มต้น เพียงเลือกแทนที่ที่จุดกำเนิด

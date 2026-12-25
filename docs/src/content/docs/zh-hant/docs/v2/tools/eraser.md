@@ -1,25 +1,24 @@
 ---
-title: Eraser tool
+title: 橡皮擦工具
 ---
 
-With this tool you can erase the elements on the paper.
+使用此工具可以擦除紙上的元素。
 
-## Configuration
+## 設定
 
-|           Property |     Default    | 說明                                                                                                                                                                          |
-| -----------------: | :------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|               Mode |     Stroke     | `Stroke` cuts touched portions out of strokes and keeps the remaining fragments. `Path` removes the complete touched path or element.       |
-|               筆劃寬度 |        5       | The width of the stroke                                                                                                                                                     |
-|       Erase shapes | Touch anywhere | [Erase shapes mode](#erase-shapes-mode)                                                                                                                                     |
-| Erase all elements |      false     | Enables erasure for all elements (e.g. images and barcodes), except for those discussed in Erase shapes. |
+|     屬性 |   預設值  | 說明                                         |
+| -----: | :----: | :----------------------------------------- |
+|     模式 |   筆畫   | `筆畫`只擦除碰到的筆畫部分，保留其餘片段。`路徑`會刪除碰到的整條路徑或整個元素。 |
+|   筆畫寬度 |    5   | 筆畫寬度                                       |
+|   擦除形狀 | 觸碰任意位置 | [形狀擦除模式](#erase-shapes-mode)               |
+| 擦除所有元素 |  false | 除了「擦除形狀」中列出的元素外，允許擦除所有元素，包括圖片和條碼。          |
 
-### Erase shapes mode {#erase-shapes-mode}
+### 形狀擦除模式 {#erase-shapes-mode}
 
-Defines which part of a [shape](../shape) or [polygon](../polygon) needs to be touched for it to be
-erased.
+指定要觸碰[形狀](../shape)或[多邊形](../polygon)的哪個部位才能擦除。
 
-|                         Mode | 說明                                                                                          |
-| ---------------------------: | :------------------------------------------------------------------------------------------ |
-|           Don't erase shapes | The eraser will not interact with shapes.                                   |
-|    Erase when touching edges | The shape will be erased when the eraser touches any edge.                  |
-| Erase when touching anywhere | The shape will be erased when the eraser is used anywhere inside the shape. |
+|       模式 | 說明                     |
+| -------: | :--------------------- |
+|    不擦除形狀 | 橡皮擦不會影響形狀。             |
+|  碰到邊緣時擦除 | 橡皮擦碰到任一邊緣時就會擦除形狀。      |
+| 碰到任一處時擦除 | 在形狀內部任意位置使用橡皮擦即可擦除該形狀。 |

@@ -1,9 +1,9 @@
 ---
-title: Embed
+title: Ugrađivanje
 ---
 
-Embedding is a simple way to include the app in your website.
-Add the following code to your website:
+Ugrađivanjem možete lako da uključite aplikaciju u svoj veb-sajt.
+Dodajte sledeći kôd na svoj sajt:
 
 ```html
 <iframe
@@ -15,40 +15,47 @@ Add the following code to your website:
 ></iframe>
 ```
 
-## Options
+## Opcije
 
-| Option     | Tip                                                                                           | Default | Opis                                                                                                                                                                        |
-| ---------- | --------------------------------------------------------------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| save       | Boolean (true, false)                                                      | true    | Enable save. If disabled, only an exit button will be shown                                                                                                 |
-| editable   | Boolean (true, false)                                                      | true    | Enable editing. If disabled, the document will be read-only                                                                                                 |
-| fullScreen | String (enabled, layoutOnly, startInLayout, forced, disabled)              | enabled | Configure full-screen behavior. Embeds never enter browser or system full screen automatically                                                              |
-| language   | String (..., system, user) | user    | Language of the document. If system, the language will be detected from the browser. If user, the language will set to the users preference |
-| fileName   | String                                                                                        |         | Display this file name in the embed title. It is visual only and does not change the document metadata                                                      |
+| Opcija     | Tip                                                                                           | Podrazumevano | Opis                                                                                                                                                                         |
+| ---------- | --------------------------------------------------------------------------------------------- | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| save       | Boolean (true, false)                                                      | true          | Omogućava čuvanje. Ako je isključeno, prikazuje se samo dugme za izlaz                                                                                       |
+| editable   | Boolean (true, false)                                                      | true          | Omogućava uređivanje. Ako je isključeno, dokument može samo da se čita                                                                                       |
+| fullScreen | String (enabled, layoutOnly, startInLayout, forced, disabled)              | enabled       | Podešava ponašanje prikaza preko celog ekrana. Ugrađene aplikacije nikada ne prelaze automatski u režim celog ekrana pregledača ili sistema                  |
+| language   | String (..., system, user) | user          | Jezik dokumenta. Ako je vrednost system, jezik se određuje prema pregledaču. Ako je vrednost user, koristi se jezik koji je korisnik izabrao |
+| fileName   | String                                                                                        |               | Prikazuje ovaj naziv datoteke u naslovu ugrađene aplikacije. Služi samo za prikaz i ne menja metapodatke dokumenta                                           |
 
-### Full-screen modes
+### Režimi celog ekrana
 
-| Value         | Initial layout | Toggle | Browser/system full screen |
-| ------------- | -------------- | ------ | -------------------------- |
-| enabled       | Normalno       | Da     | When enabled by the user   |
-| layoutOnly    | Normalno       | Da     | Nikada                     |
-| startInLayout | Full screen    | Da     | Nikada                     |
-| forced        | Full screen    | Ne     | Nikada                     |
-| disabled      | Normalno       | Ne     | Nikada                     |
+| Vrednost      | Početni raspored | Prekidač | Ceo ekran pregledača ili sistema |
+| ------------- | ---------------- | -------- | -------------------------------- |
+| enabled       | Normalno         | Da       | Kada korisnik uključi opciju     |
+| layoutOnly    | Normalno         | Da       | Nikada                           |
+| startInLayout | Ceo ekran        | Da       | Nikada                           |
+| forced        | Ceo ekran        | Ne       | Nikada                           |
+| disabled      | Normalno         | Ne       | Nikada                           |
 
-## Messaging
+## Razmena poruka
 
-The embed uses browser `postMessage` events. Only the direct parent window can
-send commands. Butterfly pins the parent's HTTP(S) origin from the referrer or,
-when the referrer is unavailable, the first parent message. With no referrer,
-send a command such as `getViewState` before expecting automatic notifications.
-Messages from other windows, changed parent origins, and opaque origins are
-ignored. Send messages to the iframe with
-`iframe.contentWindow.postMessage({ type, message }, origin)`. Butterfly sends
-messages back to the parent window with the same shape:
+Ugrađena aplikacija koristi događaje `postMessage` iz pregledača. Samo neposredno nadređeni prozor može
+da šalje komande. Butterfly utvrđuje HTTP(S) poreklo nadređenog prozora na osnovu adrese upućivača ili,
+ako HTTP(S) adresa upućivača nije dostupna, prve prepoznate komande tog prozora.
+Poruke iz drugih prozora ili sa izmenjenim poreklom se zanemaruju.
+
+Ako pregledač izostavi adresu upućivača, pošaljite komandu poput `getViewState`
+čim se uređivač učita da biste omogućili obaveštenja. Joplin panel zasnovan na datoteci
+takođe može imati neprozirno poreklo, prijavljeno kao `"null"`. Butterfly prihvata
+takvo poreklo samo ako HTTP(S) poreklo nije već utvrđeno. U tom slučaju odgovori,
+uključujući podatke dokumenta, idu neposredno nadređenom prozoru sa ciljnim poreklom `*`
+jer pregledač ne može da odredi neprozirno poreklo po imenu.
+
+Šaljite poruke okviru iframe pomoću poziva
+`iframe.contentWindow.postMessage({ type, message }, origin)`. Butterfly šalje
+poruke nazad nadređenom prozoru u istom obliku:
 `{ type: string, message?: unknown }`.
 
-See the [embedding example](/community/embed-example/) for a live page that sends
-messages to the iframe and listens for messages from it.
+Pogledajte [primer ugrađivanja](/community/embed-example/) na stranici koja šalje
+poruke okviru iframe i osluškuje poruke iz njega.
 
 ```html
 <iframe
@@ -135,15 +142,15 @@ messages to the iframe and listens for messages from it.
 </script>
 ```
 
-To load document bytes into the embed, send an array of byte values:
+Da biste učitali bajtove dokumenta u ugrađenu aplikaciju, pošaljite niz vrednosti bajtova:
 
 ```javascript
 sendToButterfly('setData', documentBytes);
 ```
 
-The view is separate from the document bytes. To save and restore the same
-camera view, request `getViewState` and store its response with the bytes. Pass
-both to `setData` when loading the document:
+Prikaz je odvojen od bajtova dokumenta. Da biste sačuvali i vratili isti
+prikaz kamere, pozovite `getViewState` i sačuvajte odgovor uz bajtove. Pri učitavanju dokumenta
+prosledite oba podatka metodi `setData`:
 
 ```javascript
 // Use the message from the getViewState response, or a stored viewChange event.
@@ -153,12 +160,12 @@ sendToButterfly('setData', {
 });
 ```
 
-Sending both in one `setData` message applies the view after the replacement
-document loads. To move the current embed without replacing its document, use
-`setViewState` instead.
+Ako oba podatka pošaljete u jednoj poruci `setData`, prikaz će se primeniti po učitavanju
+zamenskog dokumenta. Da biste pomerili prikaz ugrađene aplikacije bez zamene dokumenta, koristite
+`setViewState`.
 
-To replace the current document with a new blank document without reloading the
-iframe, send either of these messages:
+Da biste zamenili trenutni dokument novim praznim dokumentom bez ponovnog učitavanja
+okvira iframe, pošaljite jednu od sledećih poruka:
 
 ```javascript
 sendToButterfly('reset');
@@ -166,143 +173,148 @@ sendToButterfly('reset');
 sendToButterfly('setData', null);
 ```
 
-## Events
+## Događaji
 
-Listen for events with `window.addEventListener('message', ...)`.
+Osluškujte događaje pomoću `window.addEventListener('message', ...)`.
 
 ### save
 
-> The `save` event is emitted when the user clicks the save button.
+> Događaj `save` se šalje kada korisnik klikne na dugme za čuvanje.
 
-Parameters:
+Parametri:
 
-- `message` (Type `List<int>`): The data of the document.
+- `message` (tip `List<int>`): podaci dokumenta.
 
 ### exit
 
-> The `exit` event is emitted when the user clicks the exit button.
+> Događaj `exit` se šalje kada korisnik klikne na dugme za izlaz.
 
-Parameters:
+Parametri:
 
-- `message` (Type `List<int>`): The data of the document.
+- `message` (tip `List<int>`): podaci dokumenta.
 
 ### change
 
-> The `change` event is emitted when the user changes the document.
+> Događaj `change` se šalje kada korisnik izmeni dokument.
 
-Parameters:
+Parametri:
 
-- `message` (Type `List<int>`): The data of the document.
+- `message` (tip `List<int>`): podaci dokumenta.
 
 ### viewChange
 
-> The `viewChange` event is emitted after the camera position, zoom, or rotation changes. Events are debounced while the view is moving.
+> Događaj `viewChange` se šalje nakon promene položaja, uvećanja ili rotacije kamere. Dok se prikaz pomera, slanje događaja se odlaže do pauze u kretanju.
 
-Parameters:
+Parametri:
 
-- `message` (Type `Object`): `{ x, y, zoom, rotation }` for the current view.
+- `message` (tip `Object`): `{ x, y, zoom, rotation }` za trenutni prikaz.
 
-## Methods
+## Metode
 
-Call methods with `iframe.contentWindow.postMessage(...)`. Methods that return
-data send another message back with the same `type`.
+Pozivajte metode pomoću `iframe.contentWindow.postMessage(...)`. Metode koje vraćaju
+podatke šalju još jednu poruku sa istom vrednošću polja `type`.
 
 ### getData
 
-> The `getData` method returns the data of the document.
+> Metoda `getData` vraća podatke dokumenta.
 
-No parameters.
-Returns: `List<int>`
+Nema parametara.
+Vraća: `List<int>`
 
 ### getViewState
 
-> The `getViewState` method returns the current camera view.
+> Metoda `getViewState` vraća trenutni prikaz kamere.
 
-No parameters.
-Returns: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
-`x` and `y` are document coordinates of the view origin, `zoom` is a scale
-between `0.1` and `10`, and `rotation` is in radians.
+Nema parametara.
+Vraća: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
+`x` i `y` su koordinate početka prikaza u dokumentu, `zoom` je faktor uvećanja
+između `0.1` i `10`, a `rotation` je izražen u radijanima.
 
 ### setViewState
 
-> The `setViewState` method moves the current camera without changing the document.
+> Metoda `setViewState` pomera trenutnu kameru bez promene dokumenta.
 
-Parameters:
+Parametri:
 
-- `viewState` (Type `Object`): `{ x, y, zoom, rotation }`. All fields are required and must be finite numbers. Zoom must be between `0.1` and `10`.
+- `viewState` (tip `Object`): `{ x, y, zoom, rotation }`. Sva polja su obavezna i moraju sadržati konačne brojeve. Uvećanje mora biti između `0.1` i `10`.
 
 ### getThumbnail
 
-> The `getThumbnail` method returns the document's captured thumbnail without rendering the canvas.
+> Metoda `getThumbnail` vraća snimljenu sličicu dokumenta bez iscrtavanja platna.
 
-Pass `"png"` or `{ format: "png" }` to receive a Base64 encoded PNG. Pass
-`"svg"` or `{ format: "svg" }` to receive an SVG containing the captured PNG.
-The SVG is a raster image wrapper, not a vector rendering. If the document has
-no captured thumbnail, the response is `null`. Use `render` or `renderSVG` to
-export the current canvas view instead.
+Prosledite `"png"` ili `{ format: "png" }` da biste dobili PNG kodiran u formatu Base64. Prosledite
+`"svg"` ili `{ format: "svg" }` da biste dobili SVG koji sadrži snimljeni PNG.
+SVG je omotač rasterske slike i ne predstavlja vektorski prikaz. Ako dokument nema
+snimljenu sličicu, odgovor je `null`. Za izvoz trenutnog prikaza platna
+koristite `render` ili `renderSVG`.
 
-Returns: `String | null`
+Vraća: `String | null`
 
 ### setData
 
-> The `setData` method replaces the document, or creates a new blank document when passed `null`.
+> Metoda `setData` zamenjuje dokument, a ako joj prosledite `null`, pravi novi prazan dokument.
 
-Parameters:
+Parametri:
 
-- `data` (Type `List<int> | { data: List<int>, viewState?: Object } | null`): The document bytes, an object containing the bytes and an optional camera view, or `null` to reset it. Invalid view states return an `error` message and leave the current document in place.
+- `data` (tip `List<int> | { data: List<int>, viewState?: Object } | null`): bajtovi dokumenta, objekat koji sadrži bajtove i opcioni prikaz kamere ili `null` za vraćanje na početno stanje. Neispravna stanja prikaza vraćaju poruku `error` i ostavljaju trenutni dokument nepromenjen.
 
 ### reset
 
-> The `reset` method replaces the current document with a new blank document.
+> Metoda `reset` zamenjuje trenutni dokument novim praznim dokumentom.
 
-No parameters.
+Nema parametara.
 
 ### render
 
-> The `render` method renders the document to a png image.
+> Metoda `render` iscrtava dokument kao PNG sliku.
 
-All parameters are optional. With no camera or size parameters, Butterfly
-exports the current visible canvas view. To export from the document origin,
-set `x: 0`, `y: 0`, `scale: 1`, and `rotation: 0` together with the desired
-output size.
+Svi parametri su opcioni. Bez parametara kamere ili veličine, Butterfly
+izvozi trenutno vidljivi deo platna. Za izvoz od koordinatnog početka dokumenta,
+postavite `x: 0`, `y: 0`, `scale: 1` i `rotation: 0` zajedno sa željenom
+veličinom izlaza.
 
-Padding expands the output dimensions: the final width is `width + left + right`
-and the final height is `height + top + bottom`.
+Unutrašnje margine povećavaju dimenzije izlaza. Konačna širina je `width + left + right`,
+a konačna visina `height + top + bottom`.
 
-Parameters:
+Za `render` i `renderSVG` prosledite konačne brojeve za podešavanja kamere,
+dimenzije i unutrašnje margine. Širina, visina i faktor uvećanja moraju biti veći od nule.
+Neispravne opcije ili neuspešno iscrtavanje vraćaju događaj `error`. Njegovo polje `message.method`
+određuje komandu, a `message.message` opisuje problem.
 
-| Parameter          | Tip       | Default                 | Opis                                                                                        |
-| ------------------ | --------- | ----------------------- | ------------------------------------------------------------------------------------------- |
-| `x`                | `Number`  | Current view x          | Document x position of the exported view.                                   |
-| `y`                | `Number`  | Current view y          | Document y position of the exported view.                                   |
-| `width`            | `Number`  | Current viewport width  | Output width in pixels.                                                     |
-| `height`           | `Number`  | Current viewport height | Output height in pixels.                                                    |
-| `scale`            | `Number`  | Current zoom            | Camera zoom used for the export.                                            |
-| `rotation`         | `Number`  | Current rotation        | Camera rotation in radians.                                                 |
-| `padding`          | `Object`  | All sides `0`           | Extra output pixels added with `top`, `right`, `bottom`, and `left` fields. |
-| `renderBackground` | `Boolean` | `true`                  | Whether to include the document background.                                 |
+Parametri:
 
-Returns: `String` (Base64 encoded image)
+| Parametar          | Tip       | Podrazumevano                  | Opis                                                                                       |
+| ------------------ | --------- | ------------------------------ | ------------------------------------------------------------------------------------------ |
+| `x`                | `Number`  | Koordinata x trenutnog prikaza | Položaj izvezenog prikaza po osi x u dokumentu.                            |
+| `y`                | `Number`  | Koordinata y trenutnog prikaza | Položaj izvezenog prikaza po osi y u dokumentu.                            |
+| `width`            | `Number`  | Trenutna širina vidljivog dela | Širina izlaza u pikselima.                                                 |
+| `height`           | `Number`  | Trenutna visina vidljivog dela | Visina izlaza u pikselima.                                                 |
+| `scale`            | `Number`  | Trenutno uvećanje              | Uvećanje kamere za izvoz.                                                  |
+| `rotation`         | `Number`  | Trenutna rotacija              | Rotacija kamere u radijanima.                                              |
+| `padding`          | `Object`  | Sve strane `0`                 | Dodatni pikseli izlaza određeni poljima `top`, `right`, `bottom` i `left`. |
+| `renderBackground` | `Boolean` | `true`                         | Da li uključiti pozadinu dokumenta.                                        |
+
+Vraća: `String` (slika kodirana u formatu Base64)
 
 ### renderSVG
 
-> The `renderSVG` method renders the document to a svg image.
+> Metoda `renderSVG` iscrtava dokument kao SVG sliku.
 
-It accepts the same optional view parameters as `render`. Omitting them exports
-the current visible canvas view; explicitly setting an identity camera exports
-from the document origin.
+Prihvata iste opcione parametre prikaza kao `render`. Ako ih izostavite, izvozi se
+trenutno vidljivi deo platna. Ako izričito podesite kameru bez transformacije, izvoz
+počinje od koordinatnog početka dokumenta.
 
-Parameters:
+Parametri:
 
-| Parameter          | Tip       | Default                 | Opis                                                                                        |
-| ------------------ | --------- | ----------------------- | ------------------------------------------------------------------------------------------- |
-| `x`                | `Number`  | Current view x          | Document x position of the exported view.                                   |
-| `y`                | `Number`  | Current view y          | Document y position of the exported view.                                   |
-| `width`            | `Number`  | Current viewport width  | Output width in pixels.                                                     |
-| `height`           | `Number`  | Current viewport height | Output height in pixels.                                                    |
-| `scale`            | `Number`  | Current zoom            | Camera zoom used for the export.                                            |
-| `rotation`         | `Number`  | Current rotation        | Camera rotation in radians.                                                 |
-| `padding`          | `Object`  | All sides `0`           | Extra output pixels added with `top`, `right`, `bottom`, and `left` fields. |
-| `renderBackground` | `Boolean` | `true`                  | Whether to include the document background.                                 |
+| Parametar          | Tip       | Podrazumevano                  | Opis                                                                                       |
+| ------------------ | --------- | ------------------------------ | ------------------------------------------------------------------------------------------ |
+| `x`                | `Number`  | Koordinata x trenutnog prikaza | Položaj izvezenog prikaza po osi x u dokumentu.                            |
+| `y`                | `Number`  | Koordinata y trenutnog prikaza | Položaj izvezenog prikaza po osi y u dokumentu.                            |
+| `width`            | `Number`  | Trenutna širina vidljivog dela | Širina izlaza u pikselima.                                                 |
+| `height`           | `Number`  | Trenutna visina vidljivog dela | Visina izlaza u pikselima.                                                 |
+| `scale`            | `Number`  | Trenutno uvećanje              | Uvećanje kamere za izvoz.                                                  |
+| `rotation`         | `Number`  | Trenutna rotacija              | Rotacija kamere u radijanima.                                              |
+| `padding`          | `Object`  | Sve strane `0`                 | Dodatni pikseli izlaza određeni poljima `top`, `right`, `bottom` i `left`. |
+| `renderBackground` | `Boolean` | `true`                         | Da li uključiti pozadinu dokumenta.                                        |
 
-Returns: `String` (SVG)
+Vraća: `String` (SVG)

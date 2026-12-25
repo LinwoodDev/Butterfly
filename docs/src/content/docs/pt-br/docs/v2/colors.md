@@ -2,48 +2,38 @@
 title: Seletor de cores
 ---
 
-Colors can be selected by using two methods: The color toolbar and the color picker overlay.
+Você pode escolher uma cor na barra de cores ou na janela do seletor de cores.
 
-To update the color palette, read the [pack documentation](/docs/v2/pack).
+Para atualizar a paleta, consulte a [documentação dos pacotes](/docs/v2/pack).
 
-The Pen, Shape, and Polygon tools also offer solid, gradient, image, and SVG paint for strokes and fills. See [Paints](../paints/) for when to use each type and how its controls work.
+As ferramentas Caneta, Forma e Polígono também oferecem cores sólidas, degradês, imagens e SVG para traços e preenchimentos. Consulte [Traços e preenchimentos](../paints/) para saber quando usar cada tipo e como funcionam os controles.
 
 ## Barra de cores
 
-![Color toolbar](color_toolbar.png)
+![Barra de cores](color_toolbar.png)
 
-If this is enabled in the settings, a color toolbar will be shown when a colorable tool is selected.
-This toolbar allows you to quickly select a color from a predefined set of colors. Click on the plus
-icon to select a custom color.
+Se você ativar a barra de cores nas configurações, ela aparecerá ao selecionar uma ferramenta que permita mudar a cor.
+A barra permite escolher rapidamente uma cor predefinida. Clique no sinal de mais para escolher uma cor personalizada.
 
-## Color picker overlay
+## Janela do seletor de cores
 
-![Color picker overlay](color_picker_overlay.png)
+![Janela do seletor de cores](color_picker_overlay.png)
 
-This overlay can be opened by clicking on a property tile that is colorable, for example inside the
-properties panel of the pen tool. Click on a color to select it. Click on the custom button to open
-the custom color picker.
+Clique em uma propriedade que permita escolher a cor, por exemplo no painel de propriedades da caneta, para abrir esta janela. Clique em uma cor para selecioná-la. Clique em “Personalizado” para abrir o seletor de cores personalizadas.
 
-If you want to delete a color from the palette, right click on it (or long press on touch devices)
-and select delete.
+Para remover uma cor da paleta, clique nela com o botão direito do mouse ou mantenha o dedo sobre ela na tela sensível ao toque e escolha “Excluir”.
 
-### Custom color picker
+### Seletor de cores personalizadas
 
-![Custom color picker](color_picker.png)
+![Seletor de cores personalizadas](color_picker.png)
 
-Here you can select any color you want. On the left you can see a color wheel. Under it you can
-select the brightness of the color.
-Note: if you choose a darker color on the bottom, the wheel selection gets less precise.
+Aqui pode escolher qualquer cor. À esquerda fica o círculo cromático. Logo abaixo pode ajustar o brilho da cor.
+Quanto mais escura for a cor escolhida na parte inferior, menos precisa será a seleção no círculo.
 
-Under the brightness slider you can see a preview of the selected color. You can also enter a hex
-code to select a color. It is specified as `#RRGGBB`, where `RR` is the red value, `GG` is the green
-value, and `BB` is the blue value in hexadecimal notation.
+Abaixo do controle de brilho há uma prévia da cor selecionada. Também pode digitar um código hexadecimal. No formato `#RRGGBB`, `RR` representa o vermelho, `GG` o verde e `BB` o azul, em notação hexadecimal.
 
-On the right you can see the red, green and blue values that make up the color. These values can be
-changed by dragging the sliders or by entering a value between 0 and 255. Pin the color to add it to
-the color palette.
+À direita aparecem os valores de vermelho, verde e azul que compõem a cor. Arraste os controles deslizantes ou digite valores entre 0 e 255. Fixe a cor para adicioná-la à paleta.
 
-You can use the buttons above to toggle between RGB, HSV, and HSL views.
+Use os botões acima para alternar entre as visualizações RGB, HSV e HSL.
 
-Clicking the Eye dropper button adds the [Eye dropper tool](../tools/eye_dropper) as
-a [temporary tool](../tools#temporary-tools).
+O botão Conta-gotas adiciona o [conta-gotas](../tools/eye_dropper) como [ferramenta temporária](../tools#temporary-tools).

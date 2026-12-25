@@ -22,167 +22,167 @@ import {
 import { Tabs, TabItem } from "@astrojs/starlight/components";
 import logo from "/public/img/logo.svg";
 
-![Banner](/img/banner.png)
+![Afiş](/img/banner.png)
 
 ---
 
-> Welcome to Butterfly, the open-source note app.
+> Açık kaynaklı not uygulaması Butterfly’a hoş geldiniz.
 
-Butterfly is a note-taking app that aims for a unified experience across all platforms. It provides a simple UI with powerful customization.
+Butterfly, tüm platformlarda aynı kullanım deneyimini sunmayı amaçlayan bir not alma uygulamasıdır. Sade arayüzü pek çok yönden özelleştirebilirsiniz.
 
 ## Başlarken
 
-> You can use the sidebar to navigate quickly through this wiki.
+> Bu vikide hızla gezinmek için kenar çubuğunu kullanabilirsiniz.
 
-To start working on the app, you have two options:
+Uygulamayı kullanmaya başlamanın iki yolu vardır.
 
-1. [Download](/downloads) the app version that is appropriate for your platform. Butterfly can run on most mobile, desktop, and web platforms.
-2. Use the [web version](https://web.butterfly.linwood.dev) if you cannot find your platform or if you don't want to install the app. See [here](../storage#web) for information about file storage on the web version.
+1. Uygulamanın platformunuza uygun sürümünü [indirin](/downloads). Butterfly çoğu mobil cihazda, masaüstü sistemde ve web tarayıcısında çalışır.
+2. Platformunuzu bulamıyorsanız veya uygulamayı yüklemek istemiyorsanız [web sürümünü](https://web.butterfly.linwood.dev) kullanın. Web sürümünde dosya depolamayla ilgili bilgileri [burada](../storage#web) bulabilirsiniz.
 
-> Once you open the app, continue reading.
+> Uygulamayı açtıktan sonra okumaya devam edin.
 
-## The Home View
+## Ana ekran
 
-<Tabs syncKey="platform">
+<Tabs syncKey="Platform">
   <TabItem label="Masaüstü">
 
-    ![Welcome screen](@assets/img/main.png)
-    The top of the screen holds the update banner, a link to this documentation, and the <Gear className="inline-icon" /> Settings button. Finally, to the right of the <Gear className="inline-icon" /> Settings button, you have a drop-down menu for controlling when the update banner will appear (always/never/on updates).
+    ![Karşılama ekranı](@assets/img/main.png)
+    Ekranın üstünde güncelleme bandı, bu belgelere giden bağlantı ve <Gear className="inline-icon" /> Ayarlar düğmesi bulunur. <Gear className="inline-icon" /> Ayarlar düğmesinin sağındaki açılır menüde güncelleme bandının ne zaman gösterileceğini seçebilirsiniz (her zaman, hiçbir zaman veya yalnızca güncelleme olduğunda).
 
-    The Files section is the main area to the left. Here, you can do the following operations:
-    * Select the display type (<GridFour className="inline-icon" /> Grid or <List className="inline-icon" /> List)
-    * Select the [source storage](../storage) of the files
-    * Sort the display order of the files
-    * Add a folder, file, template, or import files by clicking the <Plus className="inline-icon" /> plus sign
-    * Switch to a different directory by typing in the <Folder className="inline-icon" /> Location field
-    * Search for files
+    Soldaki ana alan Dosyalar bölümüdür. Burada aşağıdaki işlemleri yapabilirsiniz.
+    * Görünümü seçme (<GridFour className="inline-icon" /> Izgara veya <List className="inline-icon" /> Liste)
+    * Dosyaların bulunduğu [depolama alanını](../storage) seçme
+    * Dosyaları sırala
+    * Artı işaretine <Plus className="inline-icon" /> tıklayarak klasör, dosya veya şablon ekleme ya da dosya içe aktarma
+    * <Folder className="inline-icon" /> Konum alanına yol yazarak başka bir dizine geçme
+    * Dosya ara
 
-    Finally, to the right, you have Quickstart. It shows your favorite templates, or the built-in Light and Dark templates when you have not chosen favorites. Use its wrench button to browse and manage templates.
+    En sağda Hızlı Başlangıç bölümü bulunur. Burada favori şablonlarınız gösterilir. Henüz favori seçmediyseniz yerleşik Açık ve Koyu şablonlarını görürsünüz. Şablonlara göz atmak ve onları yönetmek için İngiliz anahtarı düğmesini kullanın.
 
   </TabItem>
   <TabItem label="Mobil">
 
-    When opening Butterfly on a mobile device, you will be presented with a screen like this:
-    ![Welcome screen first part](welcome_screen_mobile_1.png)
-    At the top of the screen you will see the release name and a link to the release notes and documentation.
+    Butterfly’ı mobil cihazda açtığınızda buna benzer bir ekran görürsünüz.
+    ![Karşılama ekranının ilk bölümü](welcome_screen_mobile_1.png)
+    Ekranın üstünde sürüm adı ile sürüm notlarına ve belgelere giden bağlantı bulunur.
 
-    Below those, you can find Quickstart with your favorite templates, or the built-in Light and Dark templates when you have not chosen favorites. Below the templates, you will see your recent files.
+    Bunların altında Hızlı Başlangıç bölümünde favori şablonlarınız yer alır. Henüz favori seçmediyseniz yerleşik Açık ve Koyu şablonlarını görürsünüz. Şablonların altında son kullandığınız dosyaları görürsünüz.
 
-    Clicking on the files tab at the bottom will bring you to the file list:
+    Dosya listesini açmak için alttaki Dosyalar sekmesine dokunun.
     \
-    ![Welcome screen second part](welcome_screen_mobile_2.png)
-    Here, you can do the following operations:
-    * Select the display type (<GridFour className="inline-icon" /> Grid or <List className="inline-icon" /> List)
-    * Reload the file list
-    * Select the [source storage](../storage) of the files
-    * Sort the display order of the files
-    * Add a folder, file, template, or import files by clicking the <Plus className="inline-icon" /> plus sign
-    * Switch to a different directory by typing in the <Folder className="inline-icon" /> Location field
-    * Search for files
+    ![Karşılama ekranının ikinci bölümü](welcome_screen_mobile_2.png)
+    Burada aşağıdaki işlemleri yapabilirsiniz.
+    * Görünümü seçme (<GridFour className="inline-icon" /> Izgara veya <List className="inline-icon" /> Liste)
+    * Dosya listesini yenile
+    * Dosyaların bulunduğu [depolama alanını](../storage) seçme
+    * Dosyaları sırala
+    * Artı işaretine <Plus className="inline-icon" /> tıklayarak klasör, dosya veya şablon ekleme ya da dosya içe aktarma
+    * <Folder className="inline-icon" /> Konum alanına yol yazarak başka bir dizine geçme
+    * Dosya ara
 
   </TabItem>
 </Tabs>
 
-Once you open a document by selecting a template or an existing file, you will get to the **Document View**.
+Bir şablon veya mevcut dosya seçerek belge açtığınızda **Belge görünümüne** geçersiniz.
 
-## The Document View
+## Belge görünümü
 
-![Document View](@assets/img/main.png)
+![Belge görünümü](@assets/img/main.png)
 
-You can return from the document view to the document list with the back action of your device. As with the home view, the document display changes based on your device.
+Belge görünümünden belge listesine dönmek için cihazınızın geri işlevini kullanın. Ana ekranda olduğu gibi belge görünümü de cihazınıza göre değişir.
 
-<Tabs syncKey="platform">
+<Tabs syncKey="Platform">
   <TabItem label="Masaüstü">
 
-    In the top-left of the screen, you have the file bar:\
-    ![file_bar](document_view_file_bar.png)
+    Dosya çubuğu ekranın sol üst köşesindedir.\
+    ![Dosya çubuğu](document_view_file_bar.png)
 
-    This holds, from left to right:
+    Soldan sağa şu öğeler bulunur.
 
-    * The <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly button, which opens the menu.
-    * The Name field, which displays the name of the note. You can rename the note by typing a new name into the field and saving the note.
-    * The <FloppyDisk className="inline-icon" /> Save button. You can enable auto-saving and optionally disable this button by going to Settings → Behaviors → Autosave.
-    * The <MagnifyingGlass className="inline-icon" /> Search button, which allows you to search for elements within the note.
+    * Menüyü açan <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly düğmesi.
+    * Notun adını gösteren Ad alanı. Notu yeniden adlandırmak için alana yeni bir ad yazıp notu kaydedin.
+    * <FloppyDisk className="inline-icon" /> Kaydet düğmesi. Ayarlar → Davranışlar → Otomatik kaydetme bölümünde otomatik kaydetmeyi açabilir ve isterseniz bu düğmeyi devre dışı bırakabilirsiniz.
+    * Notun içindeki öğeleri bulmanızı sağlayan <MagnifyingGlass className="inline-icon" /> Ara düğmesi.
 
   </TabItem>
   <TabItem label="Mobil">
 
-    At the top of the screen, you have the file bar:\
-    ![file_bar](document_view_file_bar.png)
+    Dosya çubuğu ekranın üst kısmındadır.\
+    ![Dosya çubuğu](document_view_file_bar.png)
 
-    This holds, from left to right:
+    Soldan sağa şu öğeler bulunur.
 
-    * The <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly button, which opens the menu.
-    * The Name field, which displays the name of the note. You can rename the note by typing a new name into the field and saving the note.
-    * The <FloppyDisk className="inline-icon" /> Save button. You can enable auto-saving and optionally disable this button by going to Settings → Behaviors → Autosave.
-    * The <MagnifyingGlass className="inline-icon" /> Search button, which allows you to search for elements within the note.
+    * Menüyü açan <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly düğmesi.
+    * Notun adını gösteren Ad alanı. Notu yeniden adlandırmak için alana yeni bir ad yazıp notu kaydedin.
+    * <FloppyDisk className="inline-icon" /> Kaydet düğmesi. Ayarlar → Davranışlar → Otomatik kaydetme bölümünde otomatik kaydetmeyi açabilir ve isterseniz bu düğmeyi devre dışı bırakabilirsiniz.
+    * Notun içindeki öğeleri bulmanızı sağlayan <MagnifyingGlass className="inline-icon" /> Ara düğmesi.
 
   </TabItem>
 </Tabs>
 
-### The Toolbar
+### Araç çubuğu
 
-<Tabs syncKey="platform">
+<Tabs syncKey="Platform">
   <TabItem label="Masaüstü">
 
-    In the top-right of the screen, you have the toolbar:\
-    ![toolbar](document_view_toolbar.png)
+    Araç çubuğu ekranın sağ üst köşesindedir.\
+    ![Araç çubuğu](document_view_toolbar.png)
 
-    By default, this bar has:
+    Bu çubukta varsayılan olarak şu öğeler bulunur.
 
-    * The [<ScribbleLoop className="inline-icon" /> Lasso Select tool](../tools/select)
-    * The [<Pen className="inline-icon" /> Pen tool](../tools/pen)
-    * The [<Path className="inline-icon" /> Path Erase tool](../tools/eraser)
-    * The [<ArrowCounterClockwise className="inline-icon" /> Undo](../tools/undo) and [<ArrowClockwise className="inline-icon" /> Redo](../tools/redo) buttons
-    * The [<Hand className="inline-icon" /> Hand tool](../tools/hand).
+    * [<ScribbleLoop className="inline-icon" /> Kementle seçim aracı](../tools/select)
+    * [<Pen className="inline-icon" /> Kalem aracı](../tools/pen)
+    * [<Path className="inline-icon" /> Yol silgisi aracı](../tools/eraser)
+    * [<ArrowCounterClockwise className="inline-icon" /> Geri al](../tools/undo) ve [<ArrowClockwise className="inline-icon" /> Yinele](../tools/redo) düğmeleri
+    * [<Hand className="inline-icon" /> El aracı](../tools/hand).
 
-    Then you have the <Plus className="inline-icon" /> button to add elements to the tool bar, the <Wrench className="inline-icon" /> button to configure the document, and finally the <Lock className="inline-icon" /> tool to lock the zoom and/or the position of the screen. If some of the elements on the toolbar are not visible to you, click and drag (or swipe) left or right to reveal further tools.
+    Ardından araç çubuğuna öğe eklemek için <Plus className="inline-icon" /> düğmesi, belgeyi yapılandırmak için <Wrench className="inline-icon" /> düğmesi ve yakınlaştırmayı, ekran konumunu veya ikisini birden kilitlemek için <Lock className="inline-icon" /> aracı gelir. Araç çubuğundaki bazı öğeler görünmüyorsa diğer araçları görmek için sola veya sağa sürükleyin ya da kaydırın.
 
   </TabItem>
   <TabItem label="Mobil">
 
-    At the bottom of the screen, you have the toolbar:\
-    ![toolbar](document_view_toolbar.png)
+    Araç çubuğu ekranın alt kısmındadır.\
+    ![Araç çubuğu](document_view_toolbar.png)
 
-    By default, this bar has:
+    Bu çubukta varsayılan olarak şu öğeler bulunur.
 
-    * The [<ScribbleLoop className="inline-icon" /> Lasso Select tool](../tools/select)
-    * The [<Pen className="inline-icon" /> Pen tool](../tools/pen)
-    * The [<Path className="inline-icon" /> Path Erase tool](../tools/eraser)
-    * The [<ArrowCounterClockwise className="inline-icon" /> Undo](../tools/undo) and [<ArrowClockwise className="inline-icon" /> Redo](../tools/redo) buttons
-    * The [<Hand className="inline-icon" /> Hand tool](../tools/hand).
+    * [<ScribbleLoop className="inline-icon" /> Kementle seçim aracı](../tools/select)
+    * [<Pen className="inline-icon" /> Kalem aracı](../tools/pen)
+    * [<Path className="inline-icon" /> Yol silgisi aracı](../tools/eraser)
+    * [<ArrowCounterClockwise className="inline-icon" /> Geri al](../tools/undo) ve [<ArrowClockwise className="inline-icon" /> Yinele](../tools/redo) düğmeleri
+    * [<Hand className="inline-icon" /> El aracı](../tools/hand).
 
-    Then you have the <Plus className="inline-icon" /> button to add elements to the tool bar, the <Wrench className="inline-icon" /> button to configure the document, and finally the <Lock className="inline-icon" /> tool to lock the zoom and/or the position of the screen. If some of the elements on the toolbar are not visible to you, swipe left or right to reveal further tools.
+    Ardından araç çubuğuna öğe eklemek için <Plus className="inline-icon" /> düğmesi, belgeyi yapılandırmak için <Wrench className="inline-icon" /> düğmesi ve yakınlaştırmayı, ekran konumunu veya ikisini birden kilitlemek için <Lock className="inline-icon" /> aracı gelir. Araç çubuğundaki bazı öğeler görünmüyorsa diğer araçları görmek için sola veya sağa kaydırın.
 
   </TabItem>
 </Tabs>
 
-#### Customizing the Toolbar \{#customizing-the-toolbar}
+#### Araç çubuğunu özelleştirme \{#customizing-the-toolbar\}
 
-<Tabs syncKey="platform">
+<Tabs syncKey="Platform">
   <TabItem label="Masaüstü">
 
-    To add more tools to the toolbar, click the <Plus className="inline-icon" /> Add button. In the Add menu, you can use the search bar or filters to find the tool you are looking for. For more information, see [Add](../add).
+    Araç çubuğuna başka araçlar eklemek için <Plus className="inline-icon" /> Ekle düğmesine tıklayın. Ekle menüsünde arama çubuğunu veya filtreleri kullanarak istediğiniz aracı bulabilirsiniz. Ayrıntılar için [Ekle](../add) sayfasına bakın.
 
-    To reorder the tools on your toolbar, first select a tool and then click-and-drag it to a new position. Some input methods have shortcuts to quickly switch to tools based on their position on the toolbar, which can be [configured](../shortcuts#tool-activators).
+    Araçları yeniden sıralamak için önce bir aracı seçin, ardından tıklayıp yeni konumuna sürükleyin. Bazı giriş yöntemlerinde araç çubuğundaki konumlarına göre araçlar arasında hızla geçiş yapmak için [kısayolları ayarlayabilirsiniz](../shortcuts#tool-activators).
 
-    Many tools have a configuration menu, which allows you to change settings about how the tool behaves. To open this menu, first select a tool in the toolbar and then click it again.
+    Pek çok aracın nasıl çalışacağını ayarlayabileceğiniz bir yapılandırma menüsü vardır. Menüyü açmak için araç çubuğundan bir araç seçin ve tekrar tıklayın.
 
   </TabItem>
   <TabItem label="Mobil">
 
-    To add more tools to the toolbar, tap the <Plus className="inline-icon" /> Add button. In the Add menu, you can use the search bar or filters to find the tool you are looking for. For more information, see [Add](../add).
+    Araç çubuğuna başka araçlar eklemek için <Plus className="inline-icon" /> Ekle düğmesine dokunun. Ekle menüsünde arama çubuğunu veya filtreleri kullanarak istediğiniz aracı bulabilirsiniz. Ayrıntılar için [Ekle](../add) sayfasına bakın.
 
-    To reorder the tools on your toolbar, first select a tool and then long-tap and drag it to a new position. Some input methods have shortcuts to quickly switch to tools based on their position on the toolbar, which can be [configured](../shortcuts#tool-activators).
+    Araçları yeniden sıralamak için önce bir aracı seçin, ardından araca basılı tutup yeni konumuna sürükleyin. Bazı giriş yöntemlerinde araç çubuğundaki konumlarına göre araçlar arasında hızla geçiş yapmak için [kısayolları ayarlayabilirsiniz](../shortcuts#tool-activators).
 
-    Many tools have a configuration menu, which allows you to change settings about how the tool behaves. To open this menu, first select a tool in the toolbar and then tap it again.
+    Pek çok aracın nasıl çalışacağını ayarlayabileceğiniz bir yapılandırma menüsü vardır. Menüyü açmak için araç çubuğundan bir araç seçin ve araca tekrar dokunun.
 
   </TabItem>
 </Tabs>
 
-## What to do next
+## Sonraki adımlar
 
-* [Add tools and imports](../add/) to customize the toolbar.
-* [Import a document or image](../importing/) into your note.
-* [Organize pages](../pages/) or create [areas](../areas/) within a page.
-* [Export your work](../exporting/) as a Butterfly file, image, SVG, PDF, or Xournal++ file.
+* Araç çubuğunu özelleştirmek için [araçlar ve içe aktarma seçenekleri ekleyin](../add/).
+* Notunuza [belge veya resim aktarın](../importing/).
+* [Sayfaları düzenleyin](../pages/) veya bir sayfada [alanlar](../areas/) oluşturun.
+* [Çalışmanızı dışa aktarırken](../exporting/) Butterfly dosyası, resim, SVG, PDF veya Xournal++ dosyası biçimlerinden birini seçin.

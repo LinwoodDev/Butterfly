@@ -1,49 +1,39 @@
 ---
-title: Värin valitsin
+title: Värivalitsin
 ---
 
-Colors can be selected by using two methods: The color toolbar and the color picker overlay.
+Voit valita värin kahdella tavalla: väripalkista tai avautuvasta värivalitsimesta.
 
-To update the color palette, read the [pack documentation](/docs/v2/pack).
+Ohjeet väripaletin päivittämiseen löytyvät [pakettien ohjeista](/docs/v2/pack).
 
-The Pen, Shape, and Polygon tools also offer solid, gradient, image, and SVG paint for strokes and fills. See [Paints](../paints/) for when to use each type and how its controls work.
+Myös Kynä-, Muoto- ja Monikulmio-työkalujen viivoihin ja täyttöihin voi valita tasaisen värin, liukuvärin, kuvan tai SVG:n. Sivulla [Maalaustyylit](../paints/) kerrotaan, milloin eri tyyppejä kannattaa käyttää ja miten niiden säätimet toimivat.
 
-## Värin työkalupalkki
+## Väripalkki
 
-![Color toolbar](color_toolbar.png)
+![Väripalkki](color_toolbar.png)
 
-If this is enabled in the settings, a color toolbar will be shown when a colorable tool is selected.
-This toolbar allows you to quickly select a color from a predefined set of colors. Click on the plus
-icon to select a custom color.
+Jos toiminto on otettu käyttöön asetuksissa, väripalkki näkyy, kun valitset työkalun, jonka väriä voi muuttaa.
+Palkista voit valita nopeasti jonkin valmiista väreistä. Valitse oma väri napsauttamalla pluskuvaketta.
 
-## Color picker overlay
+## Avautuva värivalitsin
 
-![Color picker overlay](color_picker_overlay.png)
+![Avautuva värivalitsin](color_picker_overlay.png)
 
-This overlay can be opened by clicking on a property tile that is colorable, for example inside the
-properties panel of the pen tool. Click on a color to select it. Click on the custom button to open
-the custom color picker.
+Avaa valitsin napsauttamalla ominaisuutta, jonka väriä voi muuttaa, esimerkiksi kynän ominaisuuspaneelissa. Valitse väri napsauttamalla sitä. Avaa oman värin valitsin napsauttamalla Mukautettu-painiketta.
 
-If you want to delete a color from the palette, right click on it (or long press on touch devices)
-and select delete.
+Jos haluat poistaa värin paletista, napsauta sitä hiiren kakkospainikkeella (tai paina pitkään kosketusnäytöllä) ja valitse Poista.
 
-### Custom color picker
+### Oman värin valitsin
 
-![Custom color picker](color_picker.png)
+![Oman värin valitsin](color_picker.png)
 
-Here you can select any color you want. On the left you can see a color wheel. Under it you can
-select the brightness of the color.
-Note: if you choose a darker color on the bottom, the wheel selection gets less precise.
+Tässä voit valita minkä tahansa värin. Vasemmalla on väriympyrä. Sen alapuolella voit säätää värin kirkkautta.
+Huomaa, että mitä tummemman värin valitset alareunasta, sitä epätarkempaa värin valinta ympyrästä on.
 
-Under the brightness slider you can see a preview of the selected color. You can also enter a hex
-code to select a color. It is specified as `#RRGGBB`, where `RR` is the red value, `GG` is the green
-value, and `BB` is the blue value in hexadecimal notation.
+Kirkkauden liukusäätimen alapuolella näkyy valitun värin esikatselu. Voit valita värin myös kirjoittamalla heksadesimaalikoodin. Koodin muoto on `#RRGGBB`, jossa `RR` on punaisen, `GG` vihreän ja `BB` sinisen arvo heksadesimaalilukuna.
 
-On the right you can see the red, green and blue values that make up the color. These values can be
-changed by dragging the sliders or by entering a value between 0 and 255. Pin the color to add it to
-the color palette.
+Oikealla näkyvät värin punaisen, vihreän ja sinisen osan arvot. Voit muuttaa arvoja vetämällä liukusäätimiä tai syöttämällä luvun väliltä 0–255. Lisää väri palettiin kiinnittämällä se.
 
-You can use the buttons above to toggle between RGB, HSV, and HSL views.
+Yläreunan painikkeilla voit vaihtaa RGB-, HSV- ja HSL-näkymien välillä.
 
-Clicking the Eye dropper button adds the [Eye dropper tool](../tools/eye_dropper) as
-a [temporary tool](../tools#temporary-tools).
+Kun napsautat pipettipainiketta, [pipettityökalu](../tools/eye_dropper) lisätään [tilapäiseksi työkaluksi](../tools#temporary-tools).

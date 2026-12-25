@@ -1,35 +1,35 @@
 ---
-title: Table tool
+title: Bảng
 ---
 
-Use the Table tool to add a grid of cells to the canvas. Add it from **Add → Surfaces**, select it, then tap or click an empty spot to create a table. The default table has three rows and three columns. Its initial size follows the row and column count unless you set a fixed width or height in the tool properties.
+Dùng công cụ Bảng để thêm một lưới ô vào vùng vẽ. Thêm công cụ từ **Thêm → Bề mặt**, chọn công cụ rồi nhấn hoặc nhấp vào chỗ trống để tạo bảng. Bảng mặc định có ba hàng và ba cột. Kích thước ban đầu phụ thuộc vào số hàng và cột, trừ khi bạn đặt chiều rộng hoặc chiều cao cố định trong thuộc tính công cụ.
 
-## Configure the tool
+## Thiết lập công cụ
 
-Select the Table tool again to open its properties. You can set the number of rows and columns, width and height, border color, stroke width and style, fill color, and whether its appearance depends on zoom. Use the [color picker](../../colors/) for border and fill colors. These settings apply to tables you create with that tool.
+Chọn lại công cụ Bảng để mở thuộc tính. Bạn có thể đặt số hàng và cột, chiều rộng và chiều cao, màu viền, chiều rộng và kiểu nét, màu tô và chọn có thay đổi hình thức theo mức thu phóng hay không. Dùng [bộ chọn màu](../../colors/) để chọn màu viền và màu tô. Các cài đặt này áp dụng cho bảng bạn tạo bằng công cụ đó.
 
-## Edit an existing table
+## Chỉnh sửa bảng hiện có
 
-- Select a cell with the Table tool. Drag across cells to select a range.
-- Open a cell's context menu to insert a row above or below it, insert a column before or after it, or delete its row or column. A table must retain at least one row and one column.
-- Open **Properties** from the context menu to change the selected cell's fill, borders, row height, or column width. Changes to row height and column width affect the corresponding row or column.
-- Select a border line to edit the full line. Select the same line again to target one border segment. Open **Properties** to change its color, width, or stroke style.
-- Drag an internal border to resize adjacent rows or columns.
+- Chọn một ô bằng công cụ Bảng. Kéo qua nhiều ô để chọn một dải ô.
+- Mở menu ngữ cảnh của ô để chèn hàng phía trên hoặc dưới, chèn cột trước hoặc sau, hay xóa hàng hoặc cột chứa ô đó. Bảng phải giữ lại ít nhất một hàng và một cột.
+- Mở **Thuộc tính** từ menu ngữ cảnh để đổi màu tô, viền, chiều cao hàng hoặc chiều rộng cột của ô đã chọn. Thay đổi chiều cao hàng hoặc chiều rộng cột ảnh hưởng đến toàn bộ hàng hoặc cột tương ứng.
+- Chọn một đường viền để sửa cả đường. Chọn lại chính đường đó để chỉ sửa một đoạn viền. Mở **Thuộc tính** để thay đổi màu, chiều rộng hoặc kiểu nét.
+- Kéo đường viền bên trong để đổi kích thước các hàng hoặc cột liền kề.
 
-To change the whole table, select the table element and use its properties to change the row and column counts, border, and fill. Use the [Select tool](../select/) for moving or arranging the table with other canvas elements.
+Để thay đổi toàn bộ bảng, chọn phần tử bảng rồi dùng thuộc tính để đổi số hàng và cột, đường viền và màu tô. Dùng [công cụ Chọn](../select/) để di chuyển hoặc sắp xếp bảng cùng các phần tử khác trên vùng vẽ.
 
-The Table tool creates a visual grid. It does not provide spreadsheet formulas or text editing inside cells; add [labels](../label/) separately if you need text over a table.
+Công cụ Bảng tạo một lưới hiển thị trực quan. Công cụ này không hỗ trợ công thức bảng tính hoặc chỉnh sửa văn bản trong ô. Nếu cần văn bản trên bảng, hãy thêm [nhãn](../label/) riêng.
 
-## Configuration
+## Cài đặt
 
-These settings apply to new tables. Select an existing table to edit that element's properties.
+Các cài đặt này áp dụng cho bảng mới. Chọn bảng có sẵn để chỉnh sửa thuộc tính của bảng đó.
 
-| Property            | Default               | Mô tả                                                                                                                               |
-| ------------------- | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Rows                | 3                     | Initial number of rows.                                                                                             |
-| Columns             | 3                     | Initial number of columns.                                                                                          |
-| Chiều rộng          | 0                     | Fixed table width; `0` uses the default width based on the columns.                                                 |
-| Chiều cao           | 0                     | Fixed table height; `0` uses the default height based on the rows.                                                  |
-| Border              | Black, solid, width 1 | Color, width, and stroke style of table borders. Non-solid styles also expose dash and gap lengths. |
-| Tô                  | Transparent           | Table background color and alpha.                                                                                   |
-| Phụ thuộc thu phóng | Off                   | Changes table creation size based on the zoom level.                                                                |
+| Thuộc tính          | Mặc định                    | Mô tả                                                                                                                                                              |
+| ------------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Các hàng            | 3                           | Số hàng ban đầu.                                                                                                                                   |
+| Các cột             | 3                           | Số cột ban đầu.                                                                                                                                    |
+| Chiều rộng          | 0                           | Chiều rộng cố định của bảng. Giá trị `0` dùng chiều rộng mặc định theo số cột.                                                     |
+| Chiều cao           | 0                           | Chiều cao cố định của bảng. Giá trị `0` dùng chiều cao mặc định theo số hàng.                                                      |
+| Đường viền          | Đen, nét liền, chiều rộng 1 | Màu, chiều rộng và kiểu nét của đường viền bảng. Các kiểu nét không liền còn cho phép điều chỉnh độ dài đoạn gạch và khoảng trống. |
+| Tô                  | Trong suốt                  | Màu nền và độ mờ đục của bảng.                                                                                                                     |
+| Phụ thuộc thu phóng | Tắt                         | Thay đổi kích thước bảng khi tạo theo mức thu phóng.                                                                                               |

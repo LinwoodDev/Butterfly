@@ -2,29 +2,29 @@
 title: 簡報
 ---
 
-The Presentation tool animates the camera across a page. You can move and zoom the view between keyframes, pause at breakpoints, and play the result as a presentation. Add the tool from **Add**, then select it to open the presentation toolbar.
+簡報工具可讓相機在頁面上沿動畫路徑移動。您可以在關鍵影格之間移動和縮放檢視範圍，在中斷點暫停，並將結果當作簡報播放。透過**新增**加入此工具，再選取它以開啟簡報工具列。
 
-## Create an animation
+## 建立動畫
 
-1. Open the animation menu in the presentation toolbar and choose **Create**. Give the animation a name.
-2. Move to a frame on the timeline. Position and zoom the canvas where you want the camera to be at that point.
-3. Open the **Keyframe** menu. Add a camera keyframe to record the current position and zoom. Add more keyframes at later frames to create movement between them.
-4. Use **Play** to preview the animation and **Stop** to return to its start. The timeline and frame field let you jump to a specific frame.
+1. 開啟簡報工具列中的動畫選單，選取**建立**。為動畫命名。
+2. 移至時間軸上的某個影格。移動和縮放畫布，讓相機在此影格顯示所需的範圍。
+3. 開啟**關鍵影格**選單。新增相機關鍵影格，記錄目前的位置和縮放比例。在後續影格中新增更多關鍵影格，讓相機在它們之間移動。
+4. 選取**播放**預覽動畫，選取**停止**回到開頭。透過時間軸或影格欄位可跳至指定影格。
 
-The Keyframe menu can also record only **Position** or **Zoom**. A **Breakpoint** pauses playback at that frame. Remove an unwanted key from the same menu after selecting its frame.
+關鍵影格選單也可以只記錄**位置**或**縮放**。設定**中斷點**會讓播放在該影格暫停。選取對應的影格後，可在同一選單中移除不需要的關鍵影格。
 
-## Adjust and present
+## 調整與展示
 
-Use the animation menu to duplicate, rename, or delete an animation. The settings menu controls **FPS** (frames per second), the current frame, and the animation's duration. A longer duration gives you more frames to work with; FPS controls playback speed.
+在動畫選單中可複製、重新命名或刪除動畫。設定選單可調整 **FPS**（每秒影格數）、目前影格和動畫長度。時間越長，可用的影格越多。FPS 控制播放速度。
 
-Open the presentation menu and choose **Play** to enter presentation mode. Butterfly shows the available controls before starting and offers a full-screen option. The same menu can export the animation to PDF using its camera positions and breakpoints. For other output formats, see [Exporting](../../exporting/).
+開啟簡報選單並選取**播放**進入簡報模式。 Butterfly 開始前會顯示可用的控制項，並提供全螢幕選項。在同一選單中，也可依動畫的相機位置和中斷點將它匯出為 PDF。其他輸出格式請參閱[匯出](../../exporting/)。
 
-## Animation settings
+## 動畫設定
 
-Animation settings are available after you select the tool:
+選取工具後，可調整下列動畫設定：
 
-| Setting   | Default    | 說明                                                                                  |
-| --------- | ---------- | ----------------------------------------------------------------------------------- |
-| FPS       | 24         | Frames played each second.                                          |
-| 存續時間      | 250 frames | Total length of the animation timeline.                             |
-| Keyframes | 無          | Camera position, zoom, and breakpoints recorded at selected frames. |
+| 設定    | 預設值     | 說明                     |
+| ----- | ------- | ---------------------- |
+| 每秒影格數 | 24      | 每秒播放的影格數。              |
+| 持續時間  | 250 個影格 | 動畫時間軸的總長度。             |
+| 關鍵影格  | 無       | 在所選影格記錄的相機位置、縮放比例和中斷點。 |

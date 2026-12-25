@@ -1,27 +1,25 @@
 ---
-title: Grid tool
+title: グリッドツール
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 オンとオフを切り替えるツール]
 
-This is a special tool.
-It can't be selected and will run the action immediately when you click on it.
+これは特殊なツールです。このツールは選択できません。クリックするとすぐにアクションが実行されます。
 
 :::
 
-With this tool you can show a grid over the canvas.
-Inputs get snapped to the grid.
+キャンバスの上にグリッドを表示できます。入力位置がグリッドに吸着します。
 
-The grid is a canvas aid. To draw straight lines at a chosen angle, use the [Ruler tool](../ruler/). To make a grid part of the page itself, configure a [pattern background](../../background/#pattern-layers).
+グリッドはキャンバスでの描画を補助します。指定の角度で直線を引くには[定規ツール](../ruler/)を使います。グリッドをページ自体に含めるには、[パターン背景](../../background/#pattern-layers)を設定します。
 
 ## 設定
 
-|       属性 |            デフォルト            | 説明                                                                                                     |
-| -------: | :-------------------------: | :----------------------------------------------------------------------------------------------------- |
-|      サイズ | (20, 20) | The size of the grid cells on the x and y axis.                                        |
-|   Offset |  (0, 0)  | The offset of the grid on the x and y axis.                                            |
-|        色 |             ブラック            | The color of the grid.                                                                 |
-|     アルファ |             255             | The opacity of the grid lines.                                                         |
-|  ストロークの幅 |              1              | The width of the grid lines.                                                           |
-| ズームに依存する |            false            | Changes the grid cell spacing and snapping behavior relative to the zoom level.        |
-|   依存する位置 |            false            | Makes the grid depend on the canvas position instead of staying fixed on the viewport. |
+|       属性 |            デフォルト            | 説明                              |
+| -------: | :-------------------------: | :------------------------------ |
+|      サイズ | (20, 20) | X 軸と Y 軸方向のグリッドのマス目の大きさ。        |
+|    オフセット |  (0, 0)  | X 軸と Y 軸方向のグリッドのオフセット。          |
+|        色 |             ブラック            | グリッドの色。                         |
+|     アルファ |             255             | グリッド線の不透明度。                     |
+|  ストロークの幅 |              1              | グリッド線の太さ。                       |
+| ズームに依存する |            false            | ズーム倍率に応じてグリッドの間隔とスナップの動作を変更します。 |
+|   依存する位置 |            false            | グリッドを表示領域に固定せず、キャンバスに合わせて移動します。 |

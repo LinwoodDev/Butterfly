@@ -1,10 +1,10 @@
 ---
-title: Area tool
+title: Nástroj «Oblast»
 ---
 
-The area tool allows you to create, edit and remove areas.
+Nástroj Oblast umožňuje vytvářet, upravovat a odstraňovat oblasti.
 
-For an overview of how areas work, see [Areas](../../areas).
+Přehled práce s oblastmi najdete v části [Oblasti](../../areas).
 
 ## Akce
 
@@ -14,19 +14,19 @@ For an overview of how areas work, see [Areas](../../areas).
 |              Kliknutí na střed              |       Dva prsty       |    Přesunout plátno   |
 |          Kliknutí pravým tlačítkem          |   Dlouhým poklepáním  |     Upravit oblast    |
 
-## Configuration {#configuration}
+## Nastavení {#configuration}
 
-|         Majetek |   Výchozí   | L 343, 22.12.2009, s. 1).                                                                                                                                                                                                                                                                                                                        |
-| --------------: | :---------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Požádat o název |   nepravda  | Whether a name prompt will appear before creation.                                                                                                                                                                                                                                                                                                                                               |
-|           Barva | Nenastaveno | Optional color used to display the area.                                                                                                                                                                                                                                                                                                                                                         |
-|       Předvolby |     none    | Size and aspect ratio presets in the area size controls.                                                                                                                                                                                                                                                                                                                                         |
-|           Šířka |     `0`     | The fixed width for new areas. If set to `0`, this setting will be ignored.                                                                                                                                                                                                                                                                                                      |
-|           Výška |     `0`     | The fixed height for new areas. If set to `0`, this setting will be ignored.                                                                                                                                                                                                                                                                                                     |
-|     Poměr stran |     `0`     | The fixed aspect ratio for new areas. Select a preset from the segmented control or enter a custom value in the input field. An aspect ratio is defined as width / height, so values less than `1` will be taller than they are wide, and values greater than `1` will be wider than they are tall. If set to `0`, this setting will be ignored. |
+|         Majetek |   Výchozí   | L 343, 22.12.2009, s. 1).                                                                                                                                                                                                                                              |
+| --------------: | :---------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Požádat o název |    false    | Zda se před vytvořením zobrazí výzva k zadání názvu.                                                                                                                                                                                                                                                                   |
+|           Barva | Nenastaveno | Volitelná barva pro zobrazení oblasti.                                                                                                                                                                                                                                                                                 |
+|       Předvolby |    žádný    | Předvolby rozměrů a poměru stran v nastavení velikosti oblasti.                                                                                                                                                                                                                                                        |
+|           Šířka |     `0`     | Pevná šířka nových oblastí. Hodnota `0` toto nastavení vypne.                                                                                                                                                                                                                                          |
+|           Výška |     `0`     | Pevná výška nových oblastí. Hodnota `0` toto nastavení vypne.                                                                                                                                                                                                                                          |
+|     Poměr stran |     `0`     | Pevný poměr stran nových oblastí. Vyberte předvolbu v přepínači nebo zadejte vlastní hodnotu do pole. Poměr stran je šířka dělená výškou. Při hodnotě pod `1` je oblast vyšší než širší, nad `1` je širší než vyšší. Hodnota `0` toto nastavení vypne. |
 
 Jsou zde tři předvolby poměru:
 
 - Čtverce (1:1)
-- Page portrait (1/sqrt(2)) - This is the default aspect ratio of an A4 page in portrait mode.
-- Page landscape (sqrt(2)) - This is the default aspect ratio of an A4 page in landscape mode.
+- Stránka na výšku (1/sqrt(2)) – výchozí poměr stran A4 na výšku.
+- Stránka na šířku (sqrt(2)) – výchozí poměr stran A4 na šířku.

@@ -1,14 +1,13 @@
 ---
-title: Migrating
+title: 資料移轉
 ---
 
-This page lists breaking changes that may affect you when updating to newer versions.
+本頁列出升級至新版本時可能影響您的不相容變更。
 
-## Version 2.0 (File Version 7) {#7}
+## 版本 2.0（檔案版本 7） {#7}
 
-The eraser layer has been removed. Upon updating to version 2.0, the eraser layer will be removed automatically.
+橡皮擦圖層已移除。升級至 2.0 版時會自動移除橡皮擦圖層。
 
-## Older versions
+## 舊版
 
-All migrations for earlier versions will be done automatically.
-The migration code can be found [here](https://github.com/LinwoodDev/Butterfly/blob/95825da4ebbf9ded392c863da577666dbcdda45c/app/lib/models/converter.dart#L17).
+舊版本的所有移轉都會自動完成。移轉程式碼請見[這裡](https://github.com/LinwoodDev/Butterfly/blob/95825da4ebbf9ded392c863da577666dbcdda45c/app/lib/models/converter.dart#L17)。

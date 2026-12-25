@@ -1,39 +1,38 @@
 ---
-title: "Build your own"
+title: "ନିଜେ ବିଲ୍ଡ କରନ୍ତୁ"
 ---
 
-1. Install git and the Flutter version specified in `app/pubspec.yaml`
-2. Clone the repository
-3. Navigate to the app directory
-4. Use the flutter tool to compile the application
+1. git ଓ `app/pubspec.yaml` ରେ ଦିଆଯାଇଥିବା Flutter ସଂସ୍କରଣ ଇନଷ୍ଟଲ୍ କରନ୍ତୁ
+2. ରିପୋଜିଟୋରୀ କ୍ଲୋନ୍ କରନ୍ତୁ
+3. ଆପ୍ ଡିରେକ୍ଟୋରୀକୁ ଯାଆନ୍ତୁ
+4. ଆପ୍ କମ୍ପାଇଲ୍ କରିବାକୁ Flutter ଉପକରଣ ବ୍ୟବହାର କରନ୍ତୁ
    - `flutter build apk`
    - `flutter build appbundle`
-   - `flutter build web --wasm --no-deprecated-js-interop --release --no-web-resources-cdn`, then
-     `dart pub get -C ../tools` and `dart run ../tools/build_web_service_worker.dart` to enable offline loading
+   - [OneNote ଓ ଅଫଲାଇନ୍ ସମର୍ଥନ ସହ ୱେବ୍ ପାଇଁ ବିଲ୍ଡ କରନ୍ତୁ](/downloads/selfhosting#simple-server)
    - `flutter build linux`
    - `flutter build windows`
    - `flutter build ios --release --no-codesign`\
-     after that, create a folder named "Payload", copy Runner.app into it and zip the payload folder. Then rename ".zip" to ".ipa".
-5. The compiled files are in the build directory
+   ତା’ପରେ “Payload” ନାମରେ ଫୋଲ୍ଡର୍ ତିଆରି କରି ସେଥିରେ Runner.app କପି କରନ୍ତୁ ଓ Payload ଫୋଲ୍ଡର୍ ZIP କରନ୍ତୁ। ତା’ପରେ ".zip" କୁ ".ipa" ନାମ ଦିଅନ୍ତୁ।
+5. କମ୍ପାଇଲ୍ ହୋଇଥିବା ଫାଇଲ୍ ବିଲ୍ଡ ଡିରେକ୍ଟୋରିରେ ମିଳିବ
 
-## Offline builds
+## ଅଫଲାଇନ୍ ବିଲ୍ଡ
 
-The packaging helper separates preparing dependencies online from building with
-local dependencies. It supports Android, Linux, Windows, macOS, iOS, and web from
-one Dart command. Install the Flutter version specified in `app/pubspec.yaml` and
-[rustup](https://rustup.rs), plus the tools for your target:
+ପ୍ୟାକେଜ୍ କରିବା ସହାୟକ ଅନଲାଇନ୍‌ରେ ନିର୍ଭରତା ପ୍ରସ୍ତୁତ କରିବା ଓ
+ସ୍ଥାନୀୟ ନିର୍ଭରତା ସହ ବିଲ୍ଡ କରିବାକୁ ଅଲଗା ରଖେ। ଗୋଟିଏ Dart କମାଣ୍ଡରେ
+Android, Linux, Windows, macOS, iOS ଓ ୱେବ୍ ସମର୍ଥିତ। `app/pubspec.yaml` ରେ ଦିଆଯାଇଥିବା Flutter ସଂସ୍କରଣ,
+[rustup](https://rustup.rs) ଓ ନିଜ ଲକ୍ଷ୍ୟ ପାଇଁ ଆବଶ୍ୟକ ଉପକରଣ ଇନଷ୍ଟଲ୍ କରନ୍ତୁ:
 
-| `--platform` | Build host               | Additional prerequisites                                                          | Output under `app/build/`                                             |
-| ------------ | ------------------------ | --------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| `android`    | Linux, Windows, or macOS | Java and Android SDK with accepted licenses                                       | `app/outputs/flutter-apk/app-<flavor>-release.apk`                    |
-| `linux`      | Linux                    | Flutter's Linux development libraries, CMake, Ninja, Clang, and libsecret headers | `linux/<arch>/<flavor>/release/bundle/`                               |
-| `windows`    | Windows                  | Visual Studio's Flutter desktop build tools                                       | `windows/<arch>/<flavor>/runner/Release/`                             |
-| `macos`      | macOS                    | Xcode and the project's Apple dependency tooling                                  | `macos/Build/Products/Release/butterfly.app`                          |
-| `ios`        | macOS                    | Xcode and the project's Apple dependency tooling                                  | `ios/iphoneos/Runner.app` (unsigned)               |
-| `web`        | Linux, Windows, or macOS | `wasm-pack` on PATH                                                               | `web/`, including the OneNote Wasm library and offline service worker |
+| `--platform` | ବିଲ୍ଡ ହୋଷ୍ଟ             | ଅତିରିକ୍ତ ପୂର୍ବସର୍ତ୍ତ                                                   | `app/build/` ଭିତରେ ଆଉଟପୁଟ୍                                   |
+| ------------ | ----------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------ |
+| `android`    | Linux, Windows ବା macOS | Java ଓ ଲାଇସେନ୍ସ ଗ୍ରହଣ କରାଯାଇଥିବା Android SDK                           | `app/outputs/flutter-apk/app-<flavor>-release.apk`           |
+| `linux`      | Linux                   | Flutter ର Linux ବିକାଶ ଲାଇବ୍ରେରି, CMake, Ninja, Clang ଓ libsecret ହେଡର୍ | `linux/<arch>/<flavor>/release/bundle/`                      |
+| `windows`    | Windows                 | Visual Studio ର Flutter ଡେସ୍କଟପ୍ ବିଲ୍ଡ ଉପକରଣ                           | `windows/<arch>/<flavor>/runner/Release/`                    |
+| `macos`      | macOS                   | Xcode ଓ ପ୍ରକଳ୍ପର Apple ନିର୍ଭରତା ଉପକରଣ                                  | `macos/Build/Products/Release/butterfly.app`                 |
+| `ios`        | macOS                   | Xcode ଓ ପ୍ରକଳ୍ପର Apple ନିର୍ଭରତା ଉପକରଣ                                  | `ios/iphoneos/Runner.app` (ସ୍ୱାକ୍ଷର ବିନା) |
+| `web`        | Linux, Windows ବା macOS | PATH ରେ `wasm-pack` 0.15.0             | `web/`, OneNote Wasm ଲାଇବ୍ରେରି ଓ ଅଫଲାଇନ୍ ସର୍ଭିସ୍ ୱର୍କର୍ ସହ   |
 
-Run these commands from the repository root, choosing the same platform for both
-steps. If omitted, `--platform` defaults to the host OS:
+ଉଭୟ ପର୍ଯ୍ୟାୟ ପାଇଁ ସମାନ ପ୍ଲାଟଫର୍ମ ବାଛି
+ରିପୋଜିଟୋରିର ମୂଳରୁ ଏହି କମାଣ୍ଡଗୁଡ଼ିକ ଚଲାନ୍ତୁ। ନ ଦେଲେ `--platform` ପାଇଁ ଡିଫଲ୍ଟ ହେଉଛି ହୋଷ୍ଟ OS:
 
 ```sh
 # Network access is needed for this step, including an initial release build.
@@ -44,56 +43,56 @@ dart tools/build_offline.dart prepare --platform android --flavor production
 dart tools/build_offline.dart build --platform android
 ```
 
-For example, use `--platform linux` for a Linux desktop bundle or `--platform web`
-for the web app. Use `--flavor nightly` for the nightly app; production is the
-default. The build command remembers the prepared flavor and architectures;
-changing them requires preparing again.
+ଉଦାହରଣ ସ୍ୱରୂପ Linux ଡେସ୍କଟପ୍ ବଣ୍ଡଲ୍ ପାଇଁ `--platform linux` ବା ୱେବ୍ ଆପ୍ ପାଇଁ
+`--platform web` ବ୍ୟବହାର କରନ୍ତୁ। ନାଇଟ୍‌ଲି ଆପ୍ ପାଇଁ `--flavor nightly` ବ୍ୟବହାର କରନ୍ତୁ।
+ଡିଫଲ୍ଟ ହେଉଛି production। ବିଲ୍ଡ କମାଣ୍ଡ ପ୍ରସ୍ତୁତ ଫ୍ଲେଭର୍ ଓ ଆର୍କିଟେକ୍ଚର୍ ମନେ ରଖେ।
+ସେଗୁଡ଼ିକ ବଦଳାଇଲେ ପୁଣି ପ୍ରସ୍ତୁତ କରିବାକୁ ପଡ଼େ।
 
-Additional `--dart-define=KEY=VALUE` options are remembered too. The build command
-also accepts `--analyze-size` and `--code-size-directory` for size reports.
+ଅତିରିକ୍ତ `--dart-define=KEY=VALUE` ବିକଳ୍ପ ମଧ୍ୟ ମନେ ରହେ। ଆକାର ରିପୋର୍ଟ ପାଇଁ ବିଲ୍ଡ କମାଣ୍ଡ
+`--analyze-size` ଓ `--code-size-directory` ମଧ୍ୟ ଗ୍ରହଣ କରେ।
 
-Android includes ARMv7, ARM64, and x86_64 by default. Pass
-`--target-platform android-arm64` to prepare a smaller APK. Linux and Windows
-default to the host architecture. Linux also accepts an explicit matching target,
-such as `--target-platform linux-arm64` on an ARM64 host. Windows uses the host
-architecture selected by Flutter. macOS prepares both Intel and Apple Silicon
-libraries, and iOS builds for ARM64 devices without code signing. The web build
-also prepares Rust nightly with `rust-src` for the OneNote Wasm compilation.
+Android ରେ ଡିଫଲ୍ଟ ଭାବେ ARMv7, ARM64 ଓ x86_64 ଥାଏ। ଛୋଟ APK ପ୍ରସ୍ତୁତ କରିବାକୁ
+`--target-platform android-arm64` ଦିଅନ୍ତୁ। Linux ଓ Windows ରେ
+ହୋଷ୍ଟ ଆର୍କିଟେକ୍ଚର୍ ଡିଫଲ୍ଟ ଥାଏ। Linux ରେ ମେଳ ଖାଉଥିବା ଲକ୍ଷ୍ୟ ସ୍ପଷ୍ଟ ଭାବେ ମଧ୍ୟ ଦେଇପାରିବେ,
+ଯେପରି ARM64 ହୋଷ୍ଟରେ `--target-platform linux-arm64`। Windows ରେ Flutter ବାଛିଥିବା
+ହୋଷ୍ଟ ଆର୍କିଟେକ୍ଚର୍ ବ୍ୟବହାର ହୁଏ। macOS ରେ Intel ଓ Apple Silicon ଉଭୟର ଲାଇବ୍ରେରି
+ପ୍ରସ୍ତୁତ ହୁଏ ଓ iOS ରେ କୋଡ୍ ସ୍ୱାକ୍ଷର ବିନା ARM64 ଡିଭାଇସ୍ ପାଇଁ ବିଲ୍ଡ ହୁଏ। ୱେବ୍ ବିଲ୍ଡରେ
+`wasm32-unknown-unknown` ଲକ୍ଷ୍ୟ ସହ ପାର୍ସର୍‌ର ନିର୍ଦ୍ଦିଷ୍ଟ Rust ଟୁଲ୍‌ଚେନ୍ ବ୍ୟବହାର ହୁଏ।
 
-Dependencies are stored in `.offline-build/<platform>`, including a private Pub
-cache, Cargo cache, PDFium archives where used, and Android's Gradle cache.
-Use `--cache-dir /path/to/cache` on both commands to choose another location.
-Flutter and native SDK components, installed Rust toolchains, and native build
-tool caches remain in their installed locations. Keep these, the prepared cache,
-checkout, and platform build directories on the same machine between the two
-steps. Apple builds also need their prepared CocoaPods/Swift package dependencies;
-web builds need the prepared `wasm-pack` tools and their cache.
-Keep `tools/.dart_tool` and the helper's installed Pub dependencies available too.
-Invoke the script directly as shown above so Dart does not resolve dependencies
-automatically during the offline step.
+ନିର୍ଭରତା `.offline-build/<platform>` ରେ ସଞ୍ଚୟ ହୁଏ। ଏଥିରେ ନିଜସ୍ୱ Pub
+କ୍ୟାଶ୍, Cargo କ୍ୟାଶ୍, ବ୍ୟବହାର ହେଉଥିବା ସ୍ଥାନରେ PDFium ଆର୍କାଇଭ୍ ଓ Android ର Gradle କ୍ୟାଶ୍ ଥାଏ।
+ଅନ୍ୟ ସ୍ଥାନ ବାଛିବାକୁ ଉଭୟ କମାଣ୍ଡରେ `--cache-dir /path/to/cache` ବ୍ୟବହାର କରନ୍ତୁ।
+Flutter ଓ ନେଟିଭ୍ SDK ଘଟକ, ଇନଷ୍ଟଲ୍ ହୋଇଥିବା Rust ଟୁଲ୍‌ଚେନ୍ ଓ ନେଟିଭ୍ ବିଲ୍ଡ
+ଉପକରଣ କ୍ୟାଶ୍ ନିଜ ଇନଷ୍ଟଲ୍ ସ୍ଥାନରେ ରହେ। ଦୁଇ ପର୍ଯ୍ୟାୟ ମଧ୍ୟରେ ଏଗୁଡ଼ିକ, ପ୍ରସ୍ତୁତ କ୍ୟାଶ୍,
+ଚେକଆଉଟ୍ ଓ ପ୍ଲାଟଫର୍ମ ବିଲ୍ଡ ଡିରେକ୍ଟୋରି ସେହି ଏକା ମେସିନ୍‌ରେ
+ରଖନ୍ତୁ। Apple ବିଲ୍ଡ ପାଇଁ ପ୍ରସ୍ତୁତ CocoaPods/Swift ପ୍ୟାକେଜ୍ ନିର୍ଭରତା ମଧ୍ୟ ଦରକାର।
+ୱେବ୍ ବିଲ୍ଡ ପାଇଁ ପ୍ରସ୍ତୁତ `wasm-pack` ଉପକରଣ ଓ ତାହାର କ୍ୟାଶ୍ ଦରକାର।
+`tools/.dart_tool` ଓ ସହାୟକର ଇନଷ୍ଟଲ୍ ହୋଇଥିବା Pub ନିର୍ଭରତା ମଧ୍ୟ ଉପଲବ୍ଧ ରଖନ୍ତୁ।
+ଉପରେ ଦେଖାଇଥିବା ପରି ସ୍କ୍ରିପ୍ଟ ସିଧାସଳଖ ଚଲାନ୍ତୁ ଯେପରି Dart ଅଫଲାଇନ୍ ପର୍ଯ୍ୟାୟରେ
+ଆପେ ନିର୍ଭରତା ନିର୍ଣ୍ଣୟ କରିବ ନାହିଁ।
 
-The helper replaces the PDFium download hook only in its private Pub cache. It
-supports the Android, Linux, Windows, and macOS archive layouts; iOS retains its
-existing Core Graphics implementation, and web uses its packaged Wasm assets.
-During the offline build, Pub uses `--offline --enforce-lockfile`, Android's Gradle
-uses offline dependency resolution, and Cargo uses offline mode and a locked
-dependency graph.
-Changed lockfiles, build configuration, or PDFium archives require preparing again.
-Missing dependencies cause the build to fail. To verify that SDKs and other build
-tools also make no unexpected network requests, run the build with networking
-disabled while allowing loopback for local build tool processes.
+ସହାୟକ କେବଳ ନିଜସ୍ୱ Pub କ୍ୟାଶ୍ରେ PDFium ଡାଉନଲୋଡ୍ ହୁକ୍ ବଦଳାଏ। ଏହା
+Android, Linux, Windows ଓ macOS ଆର୍କାଇଭ୍ ବିନ୍ୟାସ ସମର୍ଥନ କରେ। iOS ରେ ପୂର୍ବରୁ ଥିବା
+Core Graphics କାର୍ଯ୍ୟକାରୀ ରହେ ଓ ୱେବ୍ରେ ପ୍ୟାକ୍ ହୋଇଥିବା Wasm ସମ୍ପଦ ବ୍ୟବହାର ହୁଏ।
+ଅଫଲାଇନ୍ ବିଲ୍ଡ ବେଳେ Pub `--offline --enforce-lockfile` ବ୍ୟବହାର କରେ, Android ର Gradle
+ଅଫଲାଇନ୍ରେ ନିର୍ଭରତା ନିର୍ଣ୍ଣୟ କରେ ଓ Cargo ଅଫଲାଇନ୍ ମୋଡ୍ ଓ ଲକ୍ ହୋଇଥିବା
+ନିର୍ଭରତା ଗ୍ରାଫ୍ ବ୍ୟବହାର କରେ।
+ଲକ୍‌ଫାଇଲ୍, ବିଲ୍ଡ ବିନ୍ୟାସ ବା PDFium ଆର୍କାଇଭ୍ ବଦଳିଲେ ପୁଣି ପ୍ରସ୍ତୁତ କରିବାକୁ ପଡ଼େ।
+ନିର୍ଭରତା ନ ମିଳିଲେ ବିଲ୍ଡ ବିଫଳ ହୁଏ। SDK ଓ ଅନ୍ୟ ବିଲ୍ଡ
+ଉପକରଣ ମଧ୍ୟ ଅପ୍ରତ୍ୟାଶିତ ନେଟୱର୍କ ଅନୁରୋଧ କରୁନାହାନ୍ତି ବୋଲି ଯାଞ୍ଚ କରିବାକୁ ନେଟୱର୍କ ବନ୍ଦ ରଖି
+ସ୍ଥାନୀୟ ବିଲ୍ଡ ଉପକରଣ ପ୍ରକ୍ରିୟା ପାଇଁ ଲୁପ୍‌ବ୍ୟାକ୍ ଅନୁମତି ଦେଇ ବିଲ୍ଡ ଚଲାନ୍ତୁ।
 
-The existing Android, Linux, Windows, macOS, iOS, and web CI jobs run the helper's
-prepare and build steps. Android reuses its legacy-packaging build for the offline
-check, and the x86_64 desktop jobs reuse their size-analysis builds. Other targets
-perform an incremental offline rebuild in the same job. Android, Linux, and web
-checks run with only loopback networking; Windows and Apple builds use the helper's
-offline dependency resolution with their prepared native tool caches.
+ବର୍ତ୍ତମାନର Android, Linux, Windows, macOS, iOS ଓ ୱେବ୍ CI କାମରେ ସହାୟକର
+prepare ଓ build ପର୍ଯ୍ୟାୟ ଚାଲେ। Android ଅଫଲାଇନ୍
+ଯାଞ୍ଚ ପାଇଁ legacy-packaging ବିଲ୍ଡ ପୁଣି ବ୍ୟବହାର କରେ ଓ x86_64 ଡେସ୍କଟପ୍ କାମରେ ଆକାର ବିଶ୍ଳେଷଣ ବିଲ୍ଡ ପୁଣି ବ୍ୟବହାର ହୁଏ। ଅନ୍ୟ ଲକ୍ଷ୍ୟରେ
+ସେହି କାମ ଭିତରେ ଅଫଲାଇନ୍ରେ କେବଳ ବଦଳିଥିବା ଅଂଶ ପୁଣି ବିଲ୍ଡ ହୁଏ। Android, Linux ଓ ୱେବ୍
+ଯାଞ୍ଚ କେବଳ ଲୁପ୍‌ବ୍ୟାକ୍ ନେଟୱର୍କରେ ଚାଲେ। Windows ଓ Apple ବିଲ୍ଡ ପ୍ରସ୍ତୁତ ନେଟିଭ୍ ଉପକରଣ କ୍ୟାଶ୍ ସହ ସହାୟକର
+ଅଫଲାଇନ୍ ନିର୍ଭରତା ନିର୍ଣ୍ଣୟ ବ୍ୟବହାର କରେ।
 
-### Locally built PDFium
+### ସ୍ଥାନୀୟ ଭାବେ ବିଲ୍ଡ ହୋଇଥିବା PDFium
 
-Packagers can supply their own PDFium archives instead of downloading upstream
-binaries:
+ପ୍ୟାକେଜ୍ ପ୍ରସ୍ତୁତ କରୁଥିବା ବ୍ୟକ୍ତି ମୂଳ ଉତ୍ସର ବାଇନାରି ଡାଉନଲୋଡ୍ ନ କରି
+ନିଜ PDFium ଆର୍କାଇଭ୍ ଦେଇପାରିବେ:
 
 ```sh
 dart tools/build_offline.dart prepare --platform android \
@@ -101,26 +100,26 @@ dart tools/build_offline.dart prepare --platform android \
 dart tools/build_offline.dart build --platform android
 ```
 
-`PDFIUM_ARCHIVE_DIR` is an alternative to `--pdfium-dir`. The directory must contain
-the selected target's gzip-compressed tar archives:
+`PDFIUM_ARCHIVE_DIR` ହେଉଛି `--pdfium-dir` ର ବିକଳ୍ପ। ଡିରେକ୍ଟୋରିରେ ବାଛିଥିବା ଲକ୍ଷ୍ୟର
+gzip ଦ୍ୱାରା ସଙ୍କୁଚିତ tar ଆର୍କାଇଭ୍ ରହିବା ଦରକାର:
 
-| Platform | Archive names                        | Library inside each archive |
-| -------- | ------------------------------------ | --------------------------- |
-| Android  | `pdfium-android-{arm,arm64,x64}.tgz` | `lib/libpdfium.so`          |
-| Linux    | `pdfium-linux-{arm64,x64}.tgz`       | `lib/libpdfium.so`          |
-| Windows  | `pdfium-win-{arm64,x64}.tgz`         | `bin/pdfium.dll`            |
-| macOS    | `pdfium-mac-{arm64,x64}.tgz`         | `lib/libpdfium.dylib`       |
+| ପ୍ଲାଟଫର୍ମ | ଆର୍କାଇଭ୍ର ନାମ                        | ପ୍ରତି ଆର୍କାଇଭ୍ ଭିତରର ଲାଇବ୍ରେରି |
+| --------- | ------------------------------------ | ------------------------------ |
+| Android   | `pdfium-android-{arm,arm64,x64}.tgz` | `lib/libpdfium.so`             |
+| Linux     | `pdfium-linux-{arm64,x64}.tgz`       | `lib/libpdfium.so`             |
+| Windows   | `pdfium-win-{arm64,x64}.tgz`         | `bin/pdfium.dll`               |
+| macOS     | `pdfium-mac-{arm64,x64}.tgz`         | `lib/libpdfium.dylib`          |
 
-Only selected architectures are required. Each library must be a regular file
-for the corresponding ABI. iOS and web do not need these native archives. Build
-PDFium from the Chromium branch specified by `_pdfiumRelease` in the locked
-`pdfium_dart` package's `hook/build.dart`; currently this is `chromium/7811`.
+କେବଳ ବାଛିଥିବା ଆର୍କିଟେକ୍ଚର୍ ଆବଶ୍ୟକ। ପ୍ରତି ଲାଇବ୍ରେରି ସମ୍ପୃକ୍ତ ABI ପାଇଁ
+ଏକ ସାଧାରଣ ଫାଇଲ୍ ହେବା ଆବଶ୍ୟକ। iOS ଓ ୱେବ୍ ପାଇଁ ଏହି ନେଟିଭ୍ ଆର୍କାଇଭ୍ ଦରକାର ନାହିଁ। ଲକ୍ ହୋଇଥିବା
+`pdfium_dart` ପ୍ୟାକେଜ୍ର `hook/build.dart` ରେ `_pdfiumRelease` ଦ୍ୱାରା ନିର୍ଦ୍ଦିଷ୍ଟ Chromium ଶାଖାରୁ
+PDFium ବିଲ୍ଡ କରନ୍ତୁ। ବର୍ତ୍ତମାନ ଏହା `chromium/7811`।
 
-The helper checks archive contents and records SHA-256 hashes during preparation.
-These hashes detect changes between the two steps; they do not establish the
-provenance of supplied binaries. F-Droid's separate steps for building PDFium from
-source still apply. The helper expects those archives to exist during preparation.
+ପ୍ରସ୍ତୁତି ବେଳେ ସହାୟକ ଆର୍କାଇଭ୍ ବିଷୟବସ୍ତୁ ଯାଞ୍ଚ କରେ ଓ SHA-256 ହ୍ୟାଶ୍ ଲେଖି ରଖେ।
+ଏହି ହ୍ୟାଶ୍ ଦୁଇ ପର୍ଯ୍ୟାୟ ମଧ୍ୟରେ ବଦଳ ଚିହ୍ନାଏ। ଯୋଗାଇଥିବା ବାଇନାରିର
+ଉତ୍ସ ପ୍ରମାଣ କରେ ନାହିଁ। ଉତ୍ସ କୋଡ୍‌ରୁ PDFium ବିଲ୍ଡ କରିବାକୁ F-Droid ର
+ସ୍ୱତନ୍ତ୍ର ପଦକ୍ଷେପ ଏବେ ବି ଲାଗୁ ହୁଏ। ପ୍ରସ୍ତୁତି ବେଳେ ସେହି ଆର୍କାଇଭ୍ ଉପଲବ୍ଧ ଥିବା ସହାୟକ ଆଶା କରେ।
 
-After using the helper, running `flutter pub get` in `app` restores the normal
-dependency configuration for development. Run the helper's build command again to
-select its private cache.
+ସହାୟକ ବ୍ୟବହାର ପରେ `app` ରେ `flutter pub get` ଚଲାଇଲେ ବିକାଶ ପାଇଁ ସାଧାରଣ
+ନିର୍ଭରତା ବିନ୍ୟାସ ଫେରେ। ସହାୟକର ନିଜସ୍ୱ କ୍ୟାଶ୍ ବାଛିବାକୁ
+ତାହାର ବିଲ୍ଡ କମାଣ୍ଡ ପୁଣି ଚଲାନ୍ତୁ।

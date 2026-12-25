@@ -2,22 +2,22 @@
 title: Tambah
 ---
 
-The **Add** button in the document toolbar opens a searchable catalog of tools and imports. Search by name, use the category sections, or filter by pack to find an item. You can mark tools as favorites so they appear together at the top of the catalog.
+Tombol **Tambah** di bilah alat dokumen membuka katalog alat dan opsi impor yang dapat ditelusuri. Cari berdasarkan nama, jelajahi kategori, atau filter berdasarkan paket untuk menemukan item. Anda dapat menandai alat sebagai favorit agar semuanya tampil di bagian atas katalog.
 
-## Add a tool
+## Tambah alat
 
-Choose a tool to place it on the toolbar. Most tools become active immediately. Select the active tool again to open its properties. Drag tools on the toolbar to reorder them. See the [tool overview](../tools/) for how tools work and the individual tool guides for their settings.
+Pilih alat untuk menambahkannya ke bilah alat. Sebagian besar alat langsung aktif. Pilih kembali alat yang aktif untuk membuka propertinya. Seret alat di bilah alat untuk mengubah urutannya. Lihat [ikhtisar alat](../tools/) untuk mengetahui cara kerjanya dan panduan setiap alat untuk pengaturannya.
 
-The catalog groups tools by what they do:
+Katalog mengelompokkan alat menurut fungsinya.
 
-- **Normal tools** draw or edit content on the canvas.
-- **Surface tools** create shapes, textures, [tables](../tools/table/), and other rectangular content.
-- **View tools** change how you interact with the canvas.
-- **Import tools** bring content into the document. See [Importing](../importing/).
-- **Action tools** run when selected, such as Undo or Redo. Use the play button on a catalog item to run it once without adding it to the toolbar.
+- **Alat biasa** digunakan untuk menggambar atau menyunting konten di kanvas.
+- **Alat permukaan** membuat bentuk, tekstur, [tabel](../tools/table/), dan konten lain yang menempati bidang persegi panjang.
+- **Alat tampilan** mengubah cara Anda berinteraksi dengan kanvas.
+- **Alat impor** memasukkan konten ke dalam dokumen. Lihat [Mengimpor](../importing/).
+- **Alat tindakan** seperti Urungkan atau Ulangi langsung dijalankan saat dipilih. Gunakan tombol putar pada item katalog untuk menjalankannya sekali tanpa menambahkannya ke bilah alat.
 
-Tools can also come from [packs](../pack/), so the available presets can differ between documents and installations.
+Alat juga bisa berasal dari [paket](../pack/), sehingga prasetel yang tersedia bisa berbeda antar dokumen dan instalasi.
 
-## Import content
+## Impor konten
 
-The Import section offers file, OneNote, and camera entries when available on your device. Select an entry to import once, or use its pin button to add a reusable import tool to the toolbar. Available file formats and what happens after import are covered in [Importing](../importing/).
+Bagian Impor menawarkan opsi berkas, OneNote, dan kamera jika tersedia di perangkat Anda. Pilih opsi untuk mengimpor sekali, atau gunakan tombol sematkan untuk menambahkan alat impor yang dapat digunakan berulang kali ke bilah alat. Format berkas yang tersedia dan proses setelah impor dijelaskan di [Mengimpor](../importing/).

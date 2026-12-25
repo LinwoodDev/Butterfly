@@ -1,14 +1,14 @@
 ---
-title: Migrerer
+title: Migrering
 ---
 
-This page lists breaking changes that may affect you when updating to newer versions.
+Her finder du ændringer, der bryder kompatibiliteten og kan påvirke dig ved opdatering.
 
-## Version 2.0 (File Version 7) {#7}
+## Version 2.0 (filversion 7) {#7}
 
-The eraser layer has been removed. Upon updating to version 2.0, the eraser layer will be removed automatically.
+Viskelæderlaget er fjernet. Ved opdatering til version 2.0 fjernes viskelæderlaget automatisk.
 
 ## Ældre versioner
 
-All migrations for earlier versions will be done automatically.
-The migration code can be found [here](https://github.com/LinwoodDev/Butterfly/blob/95825da4ebbf9ded392c863da577666dbcdda45c/app/lib/models/converter.dart#L17).
+Alle overførsler fra tidligere versioner sker automatisk.
+Se koden til migrering [her](https://github.com/LinwoodDev/Butterfly/blob/95825da4ebbf9ded392c863da577666dbcdda45c/app/lib/models/converter.dart#L17).

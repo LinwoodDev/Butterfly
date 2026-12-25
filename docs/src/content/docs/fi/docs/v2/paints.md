@@ -1,59 +1,59 @@
 ---
-title: Paints
+title: Maalaustyylit
 ---
 
-Paint controls how a stroke or fill appears. The [Pen](../tools/pen/), [Shape](../tools/shape/), and [Polygon](../tools/polygon/) tools offer paint settings for their stroke and, where applicable, their fill. Open the tool's properties and choose Solid color, Gradient, Image, or SVG in the paint control.
+Maalaustyyli määrää viivan tai täytön ulkoasun. [Kynä](../tools/pen/)-, [Muoto](../tools/shape/)- ja [Monikulmio](../tools/polygon/)-työkaluissa on maalausasetukset viivalle ja tarvittaessa täytölle. Avaa työkalun ominaisuudet ja valitse maalaustyyliksi Tasainen väri, Liukuväri, Kuva tai SVG.
 
-## Solid color {#solid-color}
+## Tasainen väri {#solid-color}
 
-Use one color throughout the stroke or fill. Select it with the [color picker](../colors/). A transparent solid color is the initial fill for tools that can enclose an area.
+Käytä samaa väriä koko viivassa tai täytössä. Valitse väri [värivalitsimella](../colors/). Alueen sulkevien työkalujen oletustäyttö on läpinäkyvä tasainen väri.
 
-| Ominaisuus | Oletus                                   | Kuvaus                                                                                                  |
-| ---------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| Väri       | Black for strokes; transparent for fills | Color of the painted region.                                                            |
-| Alfa       | 255 for strokes; 0 for fills             | Opacity from transparent (`0`) to opaque (`255`). |
-| Blur       | 0                                        | Softens the edge of the painted region.                                                 |
+| Ominaisuus | Oletus                                | Kuvaus                                                                                                          |
+| ---------- | ------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Väri       | Viivoilla musta, täytöillä läpinäkyvä | Maalatun alueen väri.                                                                           |
+| Alfa       | Viivoilla 255, täytöillä 0            | Peittävyys läpinäkyvästä (`0`) täysin peittävään (`255`). |
+| Sumennus   | 0                                     | Pehmentää maalatun alueen reunaa.                                                               |
 
-## Gradientti
+## Liukuväri
 
-Blend between color stops using a linear or radial layout. When you switch an existing paint to a gradient, its first stop uses the current color and alpha. The overall **Alpha** slider changes the alpha of every stop; you can also edit stops individually.
+Liu'uta värit toisiinsa väripisteiden välillä lineaarisesti tai säteittäisesti. Kun vaihdat maalaustyyliksi liukuvärin, ensimmäinen väripiste saa nykyisen värin ja alfa-arvon. Yhteinen **Alfa**-liukusäädin muuttaa kaikkien väripisteiden alfa-arvoa. Voit myös muokata pisteitä yksitellen.
 
-| Ominaisuus         | Oletus                                                                | Kuvaus                                                                                                                          |
-| ------------------ | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Värien pysäytykset | Black at `0`; white at `1`                                            | Each stop has an offset, color, and alpha value. The offset determines where the color appears. |
-| Alfa               | 255 for a new opaque stroke; 0 when converted from a transparent fill | Changes the opacity of all stops, from `0` to `255`.                                                            |
-| Blur               | `0`                                                                   | Softens the painted edge.                                                                                       |
+| Ominaisuus  | Oletus                                                                   | Kuvaus                                                                                                                               |
+| ----------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Väripisteet | Musta kohdassa `0`, valkoinen kohdassa `1`                               | Jokaisella väripisteellä on siirtymä, väri ja alfa-arvo. Siirtymä määrää, missä kohdassa väri näkyy. |
+| Alfa        | Uudella peittävällä viivalla 255, läpinäkyvästä täytöstä muunnettaessa 0 | Muuttaa kaikkien pisteiden peittävyyttä välillä `0`–`255`.                                                           |
+| Sumennus    | `0`                                                                      | Pehmentää maalattua reunaa.                                                                                          |
 
-### Linear gradient
+### Lineaarinen liukuväri
 
-The start and end positions define the gradient axis. Coordinates are relative to the painted element: `(0, 0)` is its top left and `(1, 1)` its bottom right.
+Alku- ja loppupiste määrittävät liukuvärin akselin. Koordinaatit ovat suhteessa maalattuun elementtiin. `(0, 0)` on sen vasen yläkulma ja `(1, 1)` oikea alakulma.
 
-| Ominaisuus | Oletus   | Kuvaus                                      |
-| ---------- | -------- | ------------------------------------------- |
-| Aloita     | `(0, 0)` | Start of the gradient axis. |
-| Loppu      | `(1, 0)` | End of the gradient axis.   |
+| Ominaisuus | Oletus   | Kuvaus                                         |
+| ---------- | -------- | ---------------------------------------------- |
+| Aloita     | `(0, 0)` | Liukuvärin akselin alkupiste.  |
+| Loppu      | `(1, 0)` | Liukuvärin akselin loppupiste. |
 
-### Radial gradient
+### Säteittäinen liukuväri
 
-A radial gradient spreads from an inner point toward an outer circle. Positions are relative to the painted element; radii are relative to half the diagonal of its bounds.
+Säteittäinen liukuväri leviää sisäpisteestä kohti ulkokehää. Sijainnit ovat suhteessa maalattuun elementtiin ja säteet puoleen sen rajauslaatikon lävistäjästä.
 
-| Ominaisuus   | Oletus               | Kuvaus                                                                        |
-| ------------ | -------------------- | ----------------------------------------------------------------------------- |
-| Keskitetty   | `(0.5, 0.5)`         | Center of the outer circle, relative to the element bounds.   |
-| Radius       | `0.5`                | Radius of the outer circle.                                   |
-| Keskipiste   | Off; uses the center | Enable to move the inner starting point away from the center. |
-| Focal radius | `0`                  | Radius of the inner circle when the focal point is enabled.   |
+| Ominaisuus         | Oletus                                 | Kuvaus                                                                                     |
+| ------------------ | -------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Keskitetty         | `(0.5, 0.5)`                           | Ulkokehän keskipiste suhteessa elementin rajoihin.                         |
+| Säde               | `0.5`                                  | Ulkokehän säde.                                                            |
+| Keskipiste         | Pois käytöstä, käytetään keskipistettä | Ota käyttöön, jos haluat siirtää sisemmän alkupisteen pois keskipisteestä. |
+| Polttopisteen säde | `0`                                    | Sisäympyrän säde, kun polttopiste on käytössä.                             |
 
-## Image and SVG paint
+## Kuva- ja SVG-maalaustyylit
 
-Use an imported raster image or SVG as the paint source. Select **Image** or **SVG**, then use **Import** in the paint controls to choose a file. The source is stored with the document.
+Käytä maalaustyylin lähteenä tuotua rasterikuvaa tai SVG:tä. Valitse **Kuva** tai **SVG** ja valitse tiedosto maalausasetusten **Tuo**-toiminnolla. Lähde tallennetaan asiakirjan mukana.
 
-| Ominaisuus | Oletus    | Kuvaus                                                                                         |
-| ---------- | --------- | ---------------------------------------------------------------------------------------------- |
-| Lähde      | Ei Mitään | Image or SVG to use in the painted region.                                     |
-| Tint       | White     | Color filter. White at full alpha preserves the source colors. |
-| Alfa       | 255       | Opacity of the tinted source, from `0` to `255`.                               |
-| Skaalaa    | `0.25`    | Size of the source pattern in the painted region.                              |
-| Blur       | `0`       | Softens the painted edge.                                                      |
+| Ominaisuus | Oletus    | Kuvaus                                                                                                        |
+| ---------- | --------- | ------------------------------------------------------------------------------------------------------------- |
+| Lähde      | Ei mitään | Maalatulla alueella käytettävä kuva tai SVG.                                                  |
+| Sävy       | Valkoinen | Värisuodatin. Täysin peittävä valkoinen säilyttää lähteen alkuperäiset värit. |
+| Alfa       | 255       | Sävytetyn lähteen peittävyys välillä `0`–`255`.                                               |
+| Skaalaa    | `0.25`    | Lähdekuvion koko maalatulla alueella.                                                         |
+| Sumennus   | `0`       | Pehmentää maalattua reunaa.                                                                   |
 
-To place an image or SVG as a separate canvas element, see [Importing](../importing/). To cover a rectangular area with a ruled or dotted pattern, use the [Texture tool](../tools/texture/). Page-wide patterns are configured under [Background](../background/).
+Kuvan tai SVG:n sijoittaminen erilliseksi piirtoalueen elementiksi esitellään sivulla [Tuonti](../importing/). Peitä suorakulmainen alue viivoituksella tai pistekuviolla [Tekstuuri-työkalun](../tools/texture/) avulla. Koko sivun kuviot määritetään kohdassa [Tausta](../background/).

@@ -1,30 +1,30 @@
 ---
-title: Barcode tool
+title: Outil Code-barres
 ---
 
-The barcode tool allows you to add machine-readable codes to the canvas.
-You can use it to create QR codes, Data Matrix codes, and Code 128 barcodes.
+L’outil Code-barres permet d’ajouter des codes lisibles par machine sur la toile.
+Il prend en charge les codes QR, Data Matrix et Code 128.
 
 ## Utilisation
 
-1. Select the barcode tool.
-2. Choose the barcode type in the tool configuration.
-3. Enter or paste the content that should be encoded.
-4. Click or drag on the canvas to place the barcode.
+1. Sélectionnez l’outil Code-barres.
+2. Choisissez le type de code-barres dans les réglages de l’outil.
+3. Saisissez ou collez le contenu à encoder.
+4. Cliquez sur la toile ou faites glisser le pointeur pour placer le code-barres.
 
-The generated barcode is added as an element on the canvas. Use the [Select tool](../select/) to move or resize it, and the [context menu](../../context_menu/) to arrange or delete it.
+Le code-barres généré devient un élément de la toile. Utilisez l’[outil de sélection](../select/) pour déplacer ou redimensionner le code-barres et le [menu contextuel](../../context_menu/) pour l’ordonner ou le supprimer.
 
-## Barcode types
+## Types de codes-barres
 
-|      Type de texte | Libellé                                                                                                |
-| -----------------: | :----------------------------------------------------------------------------------------------------- |
-|            QR Code | A square 2D code that is commonly used for links, short text, and contact information. |
-| Matrice de données | A compact 2D code that is useful when the barcode should stay small.                   |
-|           Code 128 | A 1D barcode for alphanumeric data.                                                    |
+|        Type | Description                                                                                                         |
+| ----------: | :------------------------------------------------------------------------------------------------------------------ |
+|     Code QR | Code carré en deux dimensions souvent utilisé pour les liens, les textes courts et les coordonnées. |
+| Data Matrix | Code compact en deux dimensions, pratique lorsque la place est limitée.                             |
+|    Code 128 | Code-barres unidimensionnel pour données alphanumériques.                                           |
 
 ## Configuration
 
-|           Propriété | Par défaut | Libellé                                                   |
-| ------------------: | :--------: | :-------------------------------------------------------- |
-| Type de code-barres |   QR Code  | The type of barcode that will be created. |
-|             Couleur |    Noir    | The color of the generated barcode.       |
+|           Propriété | Par défaut | Description                                    |
+| ------------------: | :--------: | :--------------------------------------------- |
+| Type de code-barres |   Code QR  | Type de code-barres à créer.   |
+|             Couleur |    Noir    | Couleur du code-barres généré. |

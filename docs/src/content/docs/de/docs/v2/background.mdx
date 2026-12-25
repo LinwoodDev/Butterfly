@@ -11,31 +11,31 @@ import {Wrench,
 	Trash,
 	ArrowLeft,
 	ArrowRight
-	
+
 } from "@phosphor-icons/react";
 import logo from '/public/img/logo.svg';
 
-Um den Hintergrund einer Seite zu bearbeiten, klicken Sie auf die <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly-Schaltfläche und wählen Sie dann <Image className="inline-icon"/> Hintergrund aus. Auf einem Computer können Sie auch die Tastenkombination `Strg+B` verwenden.
+Um den Hintergrund einer Seite zu bearbeiten, klicken Sie auf die <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly-Schaltfläche und wählen Sie dann <Image className="inline-icon"/> Hintergrund aus. Am Computer können Sie auch die Tastenkombination `Ctrl+Shift+B` verwenden.
 
 Hintergründe können aus mehreren Hintergrundebenen bestehen, die übereinander gezeichnet werden.
 
-For a pattern limited to a rectangular part of the canvas, use the [Texture tool](../tools/texture/). For patterns inside pen or shape strokes and fills, see [Paints](../paints/).
+Mit dem [Texturwerkzeug](../tools/texture/) können Sie ein Muster auf einen rechteckigen Ausschnitt der Leinwand beschränken. Wie Sie Muster für die Striche und Füllungen von Stiften und Formen verwenden, erfahren Sie unter [Linien und Füllungen](../paints/).
 
 ## Hintergrundebenen konfigurieren
 
 Auf dem Hintergrundbildschirm zeigt die erste Gruppe von Tabs die Ebenen des Hintergrunds.
 
-Verwende die Schaltfläche <Plus className="inline-icon"/>, um eine neue Ebene hinzuzufügen.
+Mit <Plus className="inline-icon"/> fügen Sie eine neue Ebene hinzu.
 
-Verwende die Schaltfläche <Trash className="inline-icon"/>, um die ausgewählte Ebene zu löschen.
+Mit <Trash className="inline-icon"/> löschen Sie die ausgewählte Ebene.
 
-Verwende die Schaltflächen <ArrowLeft className="inline-icon"/> und <ArrowRight className="inline-icon"/>, um die Ebenen neu anzuordnen. Ebenen werden von links nach rechts gezeichnet; Ebenen rechts erscheinen daher über den Ebenen links.
+Mit <ArrowLeft className="inline-icon"/> und <ArrowRight className="inline-icon"/> ändern Sie die Reihenfolge der Ebenen. Ebenen werden von links nach rechts gezeichnet; Ebenen rechts erscheinen daher über den Ebenen links.
 
 ## Arten von Hintergrundebenen
 
 Es gibt zwei Arten von Hintergrundebenen: Muster und Bilder/SVGs.
 
-### Pattern Layers \{#pattern-layers\}
+### Musterebenen \{#pattern-layers\}
 
 Es stehen viele verschiedene Mustervorlagen zur Auswahl. Nach Auswahl einer Mustervorlage können Sie Folgendes konfigurieren:
 
@@ -51,7 +51,7 @@ In diesen Abschnitten können Sie das Aussehen der Rasterlinien konfigurieren.
 - Farbe – Die Farbe der Rasterlinien.
 - Alpha – Die Alpha-/Deckkraft der Rasterlinien.
 - Breite – Der Abstand zwischen den Rasterlinien.
-- Anzahl – Die Anzahl der Rasterlinien in einer Gruppe. Verwende `1`, um eine Gruppierung zu verhindern.
+- Anzahl – Die Anzahl der Rasterlinien in einer Gruppe. Mit `1` deaktivieren Sie die Gruppierung.
 - Abstand – Der Abstand zwischen den Gruppen von Rasterlinien.
 - Strichbreite – Die Stärke der Rasterlinien.
 
@@ -60,4 +60,4 @@ Um zum Beispiel Notenlinien zu erstellen, können Sie die folgende Konfiguration
 
 ### Bild- und SVG-Ebenen
 
-Mit diesen Hintergrundebenentypen können Sie ein Bild hochladen und als Seitenhintergrund verwenden. Bilder werden auf der Leinwand gekachelt; über die Skalierung können Sie die Kacheln größer oder kleiner machen. To place an image as a movable canvas element instead, see [Importing](../importing/).
+Mit diesen Hintergrundebenentypen können Sie ein Bild hochladen und als Seitenhintergrund verwenden. Bilder werden auf der Leinwand gekachelt; über die Skalierung können Sie die Kacheln größer oder kleiner machen. Wie Sie ein Bild als verschiebbares Element auf die Leinwand setzen, erfahren Sie unter [Importieren](../importing/).

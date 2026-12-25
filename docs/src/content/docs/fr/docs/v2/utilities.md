@@ -1,29 +1,29 @@
 ---
-title: Utilities
+title: Utilitaires
 ---
 
-Open the document settings with the wrench button beside the toolbar. The Utilities panel contains **File**, **Toolbars**, and **Camera** tabs.
+Ouvrez les paramètres du document avec l’icône de clé à côté de la barre d’outils. Le panneau Utilitaires contient les onglets **Fichier**, **Barres d’outils** et **Caméra**.
 
 :::note
 
-Canvas controls are documented separately:
+Les commandes du canevas ont leur propre documentation.
 
-- [Background](/docs/v2/background)
-- [Grid](/docs/v2/tools/grid)
-- [Ruler](/docs/v2/tools/ruler)
+- [Arrière-plan](/docs/v2/background)
+- [Grille](/docs/v2/tools/grid)
+- [Règle](/docs/v2/tools/ruler)
 
 :::
 
 ## Fichier
 
-Use **Description** to add a short summary of the document. The **Capture thumbnail** row takes a preview from the current viewport for the file browser. Its crop button opens a dialog for choosing the thumbnail region more precisely.
+Utilisez **Description** pour résumer le document en quelques mots. L’option **Capturer la miniature** crée un aperçu de la vue actuelle pour le gestionnaire de fichiers. Le bouton de recadrage permet de délimiter plus précisément la miniature.
 
-The encryption row shows whether the document is encrypted. Select **Encrypt** to set a password, or **Unencrypt** to remove encryption after confirming the action. Keep the password available when you need to open the encrypted file again.
+La ligne de chiffrement indique si le document est chiffré. Choisissez **Chiffrer** pour définir un mot de passe ou **Déchiffrer** pour retirer le chiffrement après confirmation. Conservez le mot de passe pour rouvrir le fichier chiffré.
 
-## Toolbars {#toolbars}
+## Barres d'outils {#toolbars}
 
-This tab lists toolbar layouts stored in your packs. Search or filter by pack, then select a layout to replace the document's current tools. If the current toolbar differs from every saved layout, it appears as **Custom**. Select **Custom** to save that arrangement into a pack for reuse. You can also [add and reorder individual tools](../intro/#customizing-the-toolbar) without saving a layout.
+Cet onglet répertorie les dispositions de barre d’outils enregistrées dans vos packs. Recherchez ou filtrez par pack, puis choisissez une disposition pour remplacer les outils actuels du document. Si la barre actuelle ne correspond à aucune disposition enregistrée, elle apparaît comme **Personnalisée**. Sélectionnez **Personnalisée** pour enregistrer la disposition dans un pack et la réutiliser. Vous pouvez aussi [ajouter et réorganiser les outils](../intro/#customizing-the-toolbar) sans enregistrer de disposition.
 
-## Camera {#camera}
+## Caméra {#camera}
 
-Use **Position** to jump to canvas coordinates, **Zoom** to set the view scale, and **Rotation** to turn the view by a precise angle. These change the camera view, not the position or rotation of the elements on the canvas. Save a view you want to revisit as a [waypoint](../waypoints/).
+**Position** permet d’atteindre des coordonnées du canevas, **Zoom** règle l’échelle et **Rotation** définit un angle précis. Ces réglages modifient la vue de la caméra. La position et la rotation des éléments restent intactes. Enregistrez une vue comme [point de repère](../waypoints/) pour la retrouver.

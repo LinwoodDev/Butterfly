@@ -1,23 +1,23 @@
 ---
-title: Ruler tool
+title: Riglă
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 Instrument care poate fi activat și dezactivat]
 
-This is a special tool.
-You can't select it and it gets toggled if you click on it.
+Este un instrument special.
+Nu îl poți selecta. Fă clic pentru a-l activa sau dezactiva.
 
 :::
 
-Click the Ruler tool to show a ruler over the canvas; click it again to hide it. When the pointer is over the ruler, drawing input snaps to the nearer ruler edge. This makes it easier to draw a straight line with another drawing tool.
+Fă clic pe riglă ca să apară peste pânză. Fă clic din nou pentru a o ascunde. Când cursorul e deasupra riglei, linia se aliniază la marginea cea mai apropiată. Astfel poți trasa mai ușor o linie dreaptă cu alt instrument de desen.
 
-Drag the ruler to move it. Rotate it with a touch gesture or with the secondary mouse button while dragging. The angle control in the ruler's properties lets you enter an exact rotation. Rotation snaps near quarter turns to help align the ruler horizontally or vertically.
+Trageți rigla pentru a o muta. Rotește rigla printr-un gest tactil sau trage cu butonul secundar al mouse-ului. În proprietățile riglei poți introduce unghiul exact de rotație. La fiecare sfert de rotație, rigla se aliniază pe orizontală sau verticală.
 
 ## Configurare
 
-| Proprietate | Implicit      | Descriere                                                                 |
-| ----------- | ------------- | ------------------------------------------------------------------------- |
-| Dimensiune  | 100           | The ruler's height.                                       |
-| Context     | Nu este setat | Fill color of the ruler; uses the theme when unset.       |
-| prim-plan   | Nu este setat | Color of the ruler marks; chosen for contrast when unset. |
-| Unghiul     | 0°            | Runtime angle control shown while the ruler is active.    |
+| Proprietate | Implicit      | Descriere                                                                                           |
+| ----------- | ------------- | --------------------------------------------------------------------------------------------------- |
+| Dimensiune  | 100           | Înălțimea riglei.                                                                   |
+| Fundal      | Nu este setat | Culoarea de umplere a riglei. Implicit se folosește culoarea temei. |
+| prim-plan   | Nu este setat | Culoarea gradațiilor. Implicit se alege o culoare contrastantă.     |
+| Unghiul     | 0°            | Controlul unghiului apare cât timp rigla este activă.                               |

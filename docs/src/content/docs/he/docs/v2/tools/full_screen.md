@@ -1,13 +1,12 @@
 ---
-title: Full screen tool
+title: כלי «מסך מלא»
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 כלי שניתן להפעיל ולכבות]
 
-This is a special tool.
-It can't be selected and will run the action immediately when you click on it.
+זהו כלי מיוחד.
+אי אפשר לבחור בו. הפעולה מתבצעת מיד בלחיצה עליו.
 
 :::
 
-Clicking this tool toggles full-screen mode. In full-screen mode, the sidebar and app bar are hidden
-to make more room for the canvas. A second click restores the previous state.
+לחיצה על הכלי מפעילה או מכבה את מצב המסך המלא. במצב מסך מלא סרגל הצד וסרגל היישום מוסתרים כדי לפנות מקום נוסף למשטח הציור. לחיצה נוספת מחזירה את התצוגה הקודמת.

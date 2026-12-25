@@ -1,25 +1,24 @@
 ---
-title: Eraser tool
+title: Radieră
 ---
 
-With this tool you can erase the elements on the paper.
+Cu acest instrument puteți șterge elementele de pe foaie.
 
 ## Configurare
 
-|             Proprietate |    Implicit    | Descriere                                                                                                                                                                   |
-| ----------------------: | :------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|                    Mode |    Accident    | `Stroke` cuts touched portions out of strokes and keeps the remaining fragments. `Path` removes the complete touched path or element.       |
-|      Lățimea conturului |        5       | Lățimea conturului                                                                                                                                                          |
-|            Șterge forme | Touch anywhere | [Erase shapes mode](#erase-shapes-mode)                                                                                                                                     |
-| Şterge toate elementele |      fals      | Enables erasure for all elements (e.g. images and barcodes), except for those discussed in Erase shapes. |
+|             Proprietate |     Implicit     | Descriere                                                                                                                                                     |
+| ----------------------: | :--------------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+|                     Mod |     Trăsătură    | `Trasare` șterge doar porțiunile atinse ale liniilor și păstrează restul. `Traseu` elimină întregul traseu sau element atins. |
+|      Lățimea conturului |         5        | Lățimea conturului                                                                                                                                            |
+|            Șterge forme | Atingeți oriunde | [Mod de ștergere a formelor](#erase-shapes-mode)                                                                                                              |
+| Șterge toate elementele |       false      | Permite ștergerea tuturor elementelor, inclusiv imagini și coduri de bare, cu excepția celor gestionate prin Ștergerea formelor.              |
 
-### Erase shapes mode {#erase-shapes-mode}
+### Mod de ștergere a formelor {#erase-shapes-mode}
 
-Defines which part of a [shape](../shape) or [polygon](../polygon) needs to be touched for it to be
-erased.
+Stabilește ce parte a unei [forme](../shape) sau a unui [poligon](../polygon) trebuie atinsă pentru ștergere.
 
-|                             Mode | Descriere                                                                                   |
-| -------------------------------: | :------------------------------------------------------------------------------------------ |
-|                Nu șterge formele | The eraser will not interact with shapes.                                   |
-| Ștergeți când atingeți marginile | The shape will be erased when the eraser touches any edge.                  |
-|   Ștergeți când atingeți oriunde | The shape will be erased when the eraser is used anywhere inside the shape. |
+|                                Mod | Descriere                                                                       |
+| ---------------------------------: | :------------------------------------------------------------------------------ |
+|                  Nu șterge formele | Radiera nu afectează formele.                                   |
+|     Șterge la atingerea marginilor | Forma se șterge când radiera atinge oricare dintre laturi.      |
+| Șterge la atingerea oricărei părți | Forma se șterge când folosiți radiera oriunde în interiorul ei. |

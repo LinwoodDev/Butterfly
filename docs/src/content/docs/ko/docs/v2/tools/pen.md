@@ -1,69 +1,69 @@
 ---
-title: Pen tool
+title: 펜 도구
 ---
 
-With this tool you can draw strokes on the infinite canvas!
+이 도구로 무한 캔버스에 획을 그을 수 있습니다!
 
-Strokes are the lines that you draw using the pen.
+획은 펜으로 그리는 선입니다.
 
-Choose a solid color, gradient, image, or SVG for the stroke and fill in the tool properties. See [Paints](../../paints/) for the settings of each type.
+도구 속성에서 획과 채우기에 사용할 단색, 그라데이션, 이미지 또는 SVG를 선택하세요. 유형별 설정은 [페인트](../../paints/)를 참고하세요.
 
-This tool has many properties, as you can make a highlighter using the pen tool!
+펜 도구에는 속성이 다양해서 형광펜까지 만들 수 있습니다!
 
-## How to ~~Pen~~ Highlighter
+## ~~펜~~ 형광펜 사용법
 
-The pen tool can be used as a highlighter if you want!
+원한다면 펜 도구를 형광펜으로 사용해 보세요!
 
-### Follow these steps or the video below
+### 다음 단계를 따르거나 아래 동영상을 시청하세요
 
-First, add a new pen tool into the toolbar
+먼저 도구 모음에 새 펜 도구를 추가하세요.
 
-1. Press the + button in the toolbar!
-2. Add a pen
-3. Hold the new pen icon to move it
-   - Note: when moving any tool, make sure to modify the settings in the behaviors tab to make sure
-     the correct tool is activated for each input
+1. 도구 모음의 + 버튼을 누르세요!
+2. 펜을 추가하세요.
+3. 새 펜 아이콘을 길게 눌러 이동하세요.
+   - 참고로 도구 위치를 바꿀 때는 각 입력에 올바른 도구가 활성화되도록
+     동작 탭에서 설정도 변경하세요.
 
-Then, modify the new pen
+이제 새 펜을 수정하세요.
 
-1. Open the properties panel of the new pen by pressing it again
-2. Rename the pen by double tapping the tool's name.
-3. After renaming the pen to highlighter, change the icon to match the highlighter look by pressing
-   the icon
+1. 새 펜을 다시 눌러 속성 패널을 여세요.
+2. 도구 이름을 두 번 눌러 펜 이름을 바꾸세요.
+3. 펜 이름을 형광펜으로 바꾼 뒤에는 아이콘을 눌러
+   형광펜 모양으로 변경하세요.
 
-Finally, after modifying the tool's appearance. It's time to modify the properties!
+이제 도구의 겉모습을 바꿨으니 마지막 단계입니다. 속성을 수정할 차례입니다!
 
-1. Change the stroke width to a big number, for example, 50.
-   Highlighters have big strokes after all
-2. Set thinning to 0.  
-   Highlighters don't have variable stroke width.
-3. Also set the smoothing to 0.  
-   Smoothing is something that highlighters never make.
-4. Set the streamline to MAX (1)  
-   to make the highlighter's strokes look more like lines :]
-5. Change the [paint alpha](../../paints/#solid-color) to 50 or similar.
-   this makes sure the strokes under the highlighting are visible.
+1. 선 굵기를 50과 같이 큰 값으로 변경하세요.
+   형광펜은 굵은 선을 그리니까요.
+2. 획 가늘게 하기를 0으로 설정하세요.
+   형광펜은 선 굵기가 일정합니다.
+3. 부드럽게도 0으로 설정하세요.
+   실제 형광펜은 획을 부드럽게 보정하지 않기 때문입니다.
+4. 스트림라인을 최댓값(1)으로 설정하면
+   형광펜 획이 더 곧게 그려집니다 :]
+5. [페인트 알파값](../../paints/#solid-color)을 50 정도로 변경하세요.
+   그러면 형광펜으로 칠한 부분 아래의 획도 보입니다.
 
-### This video demonstrates how to apply the guide above
+### 위의 과정을 동영상으로 확인하세요
 
 <video controls width="600">
   <source src="/vid/How2Highlighter.mp4" type="video/mp4" />
-  
-  Your browser does not support the video tag.
+
+  사용 중인 브라우저는 동영상 태그를 지원하지 않습니다.
 </video>
 
-**Congratulations, you now have a highlighter!**
+**축하합니다! 형광펜이 완성되었습니다!**
 
-## Configuration
+## 설정
 
-|      Property |                                 Default                                | 설명                                                                                                                                      |
-| ------------: | :--------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
-|     확대/축소에 따라 |                                  false                                 | This will change the stroke width based on the zoom level.                                                              |
-| Combine paths |                                  false                                 | This will merge all strokes it touches into one path                                                                                    |
-|         도형 인식 | false (Delay: 0.5s) | This will try to detect shapes while drawing. If a shape is detected, it will be replaced by the shape. |
-|          선 굵기 |                                    5                                   | The width of the stroke                                                                                                                 |
-|         필압 감지 |                           0.4                          | This effect of pressure on the stroke size                                                                                              |
-|          부드럽게 |                           0.5                          | This will smooth the edges of the stroke.                                                                               |
-|         스트림라인 |                           0.3                          | How much the pen will follow the movement of the mouse.                                                                 |
-|        Stroke |                 Solid Color (Black)                 | [Paint](../../paints/) used along the pen path.                                                                         |
-|           채우기 |              Solid Color (Transparent)              | [Paint](../../paints/) used inside an enclosed path.                                                                    |
+|        속성 |                          기본값                         | 설명                                                                              |
+| --------: | :--------------------------------------------------: | :------------------------------------------------------------------------------ |
+| 확대/축소에 따라 |                         false                        | 확대/축소 배율에 따라 선 굵기를 변경합니다.                                       |
+|     경로 결합 |                         false                        | 닿은 모든 획을 하나의 경로로 결합합니다.                                         |
+|     도형 인식 | false(지연 시간 0.5초) | 그리는 동안 도형을 인식합니다. 도형이 인식되면 그린 내용을 해당 도형으로 바꿉니다. |
+|      선 굵기 |                           5                          | 선 굵기                                                                            |
+|  획 가늘게 하기 |                  0.4                 | 필압이 선 굵기에 미치는 영향                                                                |
+|      부드럽게 |                  0.5                 | 획의 가장자리를 부드럽게 합니다.                                              |
+|      획 보정 |                  0.3                 | 펜이 마우스 움직임을 얼마나 밀접하게 따라갈지 지정합니다.                                |
+|         획 |              단색(검은색)              | 펜 경로를 따라 적용할 [페인트](../../paints/)입니다.                           |
+|       채우기 |               단색(투명)              | 닫힌 경로 안쪽에 적용할 [페인트](../../paints/)입니다.                          |

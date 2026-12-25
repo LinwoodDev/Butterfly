@@ -1,12 +1,12 @@
 ---
-title: Stamp tool
+title: Herramienta «Sello»
 ---
 
-The stamp tool allows you to add components to your canvas.
-Use an existing [pack](../../pack/) or create one with a reusable [component](../../pack/#components).
+La herramienta Sello permite añadir componentes al lienzo.
+Usa un [paquete](../../pack/) existente o crea uno con un [componente](../../pack/#components) reutilizable.
 
 ## Configuración
 
-| Propiedad  | Por defecto | Descripción                                                                                                                                     |
-| ---------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Componente | Ninguna     | The selected component from a pack to place on the canvas. You can clear the selection in the properties panel. |
+| Propiedad  | Por defecto | Descripción                                                                                                                                                |
+| ---------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Componente | Ninguna     | Componente seleccionado de un paquete para colocar en el lienzo. Puedes borrar la selección desde el panel de propiedades. |

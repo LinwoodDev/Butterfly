@@ -2,8 +2,8 @@
 title: Încorporează
 ---
 
-Embedding is a simple way to include the app in your website.
-Add the following code to your website:
+Prin încorporare poți integra cu ușurință aplicația în site-ul tău.
+Adaugă următorul cod pe site:
 
 ```html
 <iframe
@@ -17,38 +17,45 @@ Add the following code to your website:
 
 ## Opţiuni
 
-| Opţiune    | Tip                                                                                              | Implicit | Descriere                                                                                                                                                                   |
-| ---------- | ------------------------------------------------------------------------------------------------ | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| salvează   | Boolean (true, false)                                                         | true     | Enable save. If disabled, only an exit button will be shown                                                                                                 |
-| editable   | Boolean (true, false)                                                         | true     | Enable editing. If disabled, the document will be read-only                                                                                                 |
-| fullScreen | String (enabled, layoutOnly, startInLayout, forced, disabled)                 | enabled  | Configure full-screen behavior. Embeds never enter browser or system full screen automatically                                                              |
-| limba      | Șir (..., sistem, utilizator) | user     | Language of the document. If system, the language will be detected from the browser. If user, the language will set to the users preference |
-| fileName   | String                                                                                           |          | Display this file name in the embed title. It is visual only and does not change the document metadata                                                      |
+| Opţiune    | Tip                                                                                           | Implicit | Descriere                                                                                                                                                                     |
+| ---------- | --------------------------------------------------------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| save       | Boolean (true, false)                                                      | true     | Activează salvarea. Dacă opțiunea este dezactivată, apare doar butonul de ieșire                                                                              |
+| editable   | Boolean (true, false)                                                      | true     | Activează editarea. Dacă opțiunea este dezactivată, documentul poate fi doar citit                                                                            |
+| fullScreen | String (enabled, layoutOnly, startInLayout, forced, disabled)              | enabled  | Configurează comportamentul în modul ecran complet. Aplicația încorporată nu activează niciodată automat modul ecran complet al browserului sau al sistemului |
+| language   | String (..., system, user) | user     | Limba documentului. Cu valoarea system, limba este detectată din browser. Cu valoarea user, se folosește limba preferată a utilizatorului     |
+| fileName   | String                                                                                        |          | Afișează acest nume de fișier în titlul aplicației încorporate. Are doar rol vizual și nu schimbă metadatele documentului                                     |
 
-### Full-screen modes
+### Moduri de ecran complet
 
-| Valoare       | Initial layout | Toggle | Browser/system full screen |
-| ------------- | -------------- | ------ | -------------------------- |
-| enabled       | Normală        | Da     | When enabled by the user   |
-| layoutOnly    | Normală        | Da     | Niciodată                  |
-| startInLayout | Ecran complet  | Da     | Niciodată                  |
-| forced        | Ecran complet  | Nr     | Niciodată                  |
-| disabled      | Normală        | Nr     | Niciodată                  |
+| Valoare       | Aspect inițial | Comutator | Ecran complet în browser sau în sistem |
+| ------------- | -------------- | --------- | -------------------------------------- |
+| enabled       | Normală        | Da        | Când utilizatorul activează opțiunea   |
+| layoutOnly    | Normală        | Da        | Niciodată                              |
+| startInLayout | Ecran complet  | Da        | Niciodată                              |
+| forced        | Ecran complet  | Nu        | Niciodată                              |
+| disabled      | Normală        | Nu        | Niciodată                              |
 
-## Messaging
+## Mesagerie
 
-The embed uses browser `postMessage` events. Only the direct parent window can
-send commands. Butterfly pins the parent's HTTP(S) origin from the referrer or,
-when the referrer is unavailable, the first parent message. With no referrer,
-send a command such as `getViewState` before expecting automatic notifications.
-Messages from other windows, changed parent origins, and opaque origins are
-ignored. Send messages to the iframe with
-`iframe.contentWindow.postMessage({ type, message }, origin)`. Butterfly sends
-messages back to the parent window with the same shape:
+Aplicația încorporată folosește evenimentele `postMessage` ale browserului. Doar fereastra părinte directă poate
+trimite comenzi. Butterfly fixează originea HTTP(S) a ferestrei părinte pe baza adresei de referință sau,
+în lipsa unei adrese HTTP(S), a primei comenzi recunoscute de la fereastra părinte.
+Mesajele de la alte ferestre sau de la origini care s-au schimbat sunt ignorate.
+
+Dacă browserul omite adresa de referință, trimite o comandă precum `getViewState`
+după încărcarea editorului pentru a activa notificările. Un panou Joplin încărcat dintr-un fișier
+poate avea și o origine opacă, raportată drept `"null"`. Butterfly acceptă
+această origine doar dacă nu a fost fixată nicio origine HTTP(S). În acest caz, răspunsurile,
+inclusiv datele documentului, ajung la fereastra părinte directă cu originea țintă `*`,
+deoarece browserul nu poate indica o origine opacă după nume.
+
+Trimite mesaje către iframe folosind
+`iframe.contentWindow.postMessage({ type, message }, origin)`. Butterfly trimite
+mesaje înapoi ferestrei părinte în același format:
 `{ type: string, message?: unknown }`.
 
-See the [embedding example](/community/embed-example/) for a live page that sends
-messages to the iframe and listens for messages from it.
+Vezi [exemplul de încorporare](/community/embed-example/) pentru o pagină interactivă care trimite
+mesaje către iframe și ascultă mesajele primite de la acesta.
 
 ```html
 <iframe
@@ -135,15 +142,15 @@ messages to the iframe and listens for messages from it.
 </script>
 ```
 
-To load document bytes into the embed, send an array of byte values:
+Pentru a încărca octeții unui document în aplicația încorporată, trimite un tablou cu valorile octeților:
 
 ```javascript
 sendToButterfly('setData', documentBytes);
 ```
 
-The view is separate from the document bytes. To save and restore the same
-camera view, request `getViewState` and store its response with the bytes. Pass
-both to `setData` when loading the document:
+Vizualizarea este separată de octeții documentului. Pentru a salva și a restabili aceeași
+vizualizare a camerei, apelează `getViewState` și salvează răspunsul împreună cu octeții. Transmite-le
+pe ambele metodei `setData` la încărcarea documentului:
 
 ```javascript
 // Use the message from the getViewState response, or a stored viewChange event.
@@ -153,12 +160,12 @@ sendToButterfly('setData', {
 });
 ```
 
-Sending both in one `setData` message applies the view after the replacement
-document loads. To move the current embed without replacing its document, use
-`setViewState` instead.
+Dacă trimiți ambele valori într-un singur mesaj `setData`, vizualizarea se aplică după încărcarea
+noului document. Pentru a muta vizualizarea în aplicația încorporată fără a înlocui documentul, folosește
+`setViewState`.
 
-To replace the current document with a new blank document without reloading the
-iframe, send either of these messages:
+Pentru a înlocui documentul curent cu un document gol fără a reîncărca
+iframe-ul, trimite oricare dintre mesajele următoare:
 
 ```javascript
 sendToButterfly('reset');
@@ -168,141 +175,146 @@ sendToButterfly('setData', null);
 
 ## Evenimente
 
-Listen for events with `window.addEventListener('message', ...)`.
+Ascultă evenimentele cu `window.addEventListener('message', ...)`.
 
-### salvează
+### save
 
-> The `save` event is emitted when the user clicks the save button.
-
-Parametrii:
-
-- `message` (Type `List<int>`): The data of the document.
-
-### ieșire
-
-> The `exit` event is emitted when the user clicks the exit button.
+> Evenimentul `save` este emis când utilizatorul apasă butonul de salvare.
 
 Parametrii:
 
-- `message` (Type `List<int>`): The data of the document.
+- `message` (tip `List<int>`): datele documentului.
+
+### exit
+
+> Evenimentul `exit` este emis când utilizatorul apasă butonul de ieșire.
+
+Parametrii:
+
+- `message` (tip `List<int>`): datele documentului.
 
 ### change
 
-> The `change` event is emitted when the user changes the document.
+> Evenimentul `change` este emis când utilizatorul modifică documentul.
 
 Parametrii:
 
-- `message` (Type `List<int>`): The data of the document.
+- `message` (tip `List<int>`): datele documentului.
 
 ### viewChange
 
-> The `viewChange` event is emitted after the camera position, zoom, or rotation changes. Events are debounced while the view is moving.
+> Evenimentul `viewChange` este emis după modificarea poziției, a zoomului sau a rotației camerei. În timpul deplasării vizualizării, evenimentele succesive sunt grupate.
 
 Parametrii:
 
-- `message` (Type `Object`): `{ x, y, zoom, rotation }` for the current view.
+- `message` (tip `Object`): `{ x, y, zoom, rotation }` pentru vizualizarea curentă.
 
 ## Metode
 
-Call methods with `iframe.contentWindow.postMessage(...)`. Methods that return
-data send another message back with the same `type`.
+Apelează metodele cu `iframe.contentWindow.postMessage(...)`. Metodele care returnează
+date trimit un mesaj de răspuns cu aceeași valoare pentru `type`.
 
 ### getData
 
-> The `getData` method returns the data of the document.
+> Metoda `getData` returnează datele documentului.
 
-No parameters.
-Returns: `List<int>`
+Fără parametri.
+Returnează: `List<int>`
 
 ### getViewState
 
-> The `getViewState` method returns the current camera view.
+> Metoda `getViewState` returnează vizualizarea curentă a camerei.
 
-No parameters.
-Returns: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
-`x` and `y` are document coordinates of the view origin, `zoom` is a scale
-between `0.1` and `10`, and `rotation` is in radians.
+Fără parametri.
+Returnează: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
+`x` și `y` sunt coordonatele originii vizualizării în document, `zoom` este un factor de scară
+între `0.1` și `10`, iar `rotation` se exprimă în radiani.
 
 ### setViewState
 
-> The `setViewState` method moves the current camera without changing the document.
+> Metoda `setViewState` mută camera curentă fără a modifica documentul.
 
 Parametrii:
 
-- `viewState` (Type `Object`): `{ x, y, zoom, rotation }`. All fields are required and must be finite numbers. Zoom must be between `0.1` and `10`.
+- `viewState` (tip `Object`): `{ x, y, zoom, rotation }`. Toate câmpurile sunt obligatorii și trebuie să conțină numere finite. Zoomul trebuie să fie între `0.1` și `10`.
 
 ### getThumbnail
 
-> The `getThumbnail` method returns the document's captured thumbnail without rendering the canvas.
+> Metoda `getThumbnail` returnează miniatura capturată a documentului fără a reda pânza.
 
-Pass `"png"` or `{ format: "png" }` to receive a Base64 encoded PNG. Pass
-`"svg"` or `{ format: "svg" }` to receive an SVG containing the captured PNG.
-The SVG is a raster image wrapper, not a vector rendering. If the document has
-no captured thumbnail, the response is `null`. Use `render` or `renderSVG` to
-export the current canvas view instead.
+Transmite `"png"` sau `{ format: "png" }` pentru a primi un PNG codificat în Base64. Transmite
+`"svg"` sau `{ format: "svg" }` pentru a primi un SVG care conține imaginea PNG capturată.
+Fișierul SVG conține imaginea raster, fără a o converti în grafică vectorială. Dacă documentul nu are
+o miniatură capturată, răspunsul este `null`. Pentru a exporta vizualizarea curentă a pânzei,
+folosește `render` sau `renderSVG`.
 
-Returns: `String | null`
+Returnează: `String | null`
 
 ### setData
 
-> The `setData` method replaces the document, or creates a new blank document when passed `null`.
+> Metoda `setData` înlocuiește documentul sau creează unul gol dacă primește `null`.
 
 Parametrii:
 
-- `data` (Type `List<int> | { data: List<int>, viewState?: Object } | null`): The document bytes, an object containing the bytes and an optional camera view, or `null` to reset it. Invalid view states return an `error` message and leave the current document in place.
+- `data` (tip `List<int> | { data: List<int>, viewState?: Object } | null`): octeții documentului, un obiect care conține octeții și, opțional, vizualizarea camerei sau `null` pentru resetare. Dacă starea vizualizării nu este validă, se returnează un mesaj `error` și se păstrează documentul curent.
 
 ### reset
 
-> The `reset` method replaces the current document with a new blank document.
+> Metoda `reset` înlocuiește documentul curent cu unul gol.
 
-No parameters.
+Fără parametri.
 
 ### render
 
-> The `render` method renders the document to a png image.
+> Metoda `render` redă documentul ca imagine PNG.
 
-All parameters are optional. With no camera or size parameters, Butterfly
-exports the current visible canvas view. To export from the document origin,
-set `x: 0`, `y: 0`, `scale: 1`, and `rotation: 0` together with the desired
-output size.
+Toți parametrii sunt opționali. Dacă omiți parametrii camerei și dimensiunile, Butterfly
+exportă porțiunea vizibilă a pânzei. Pentru a exporta de la originea documentului,
+setează `x: 0`, `y: 0`, `scale: 1` și `rotation: 0` împreună cu dimensiunile
+dorite la export.
 
-Padding expands the output dimensions: the final width is `width + left + right`
-and the final height is `height + top + bottom`.
+Marginile măresc dimensiunile imaginii exportate. Lățimea finală este `width + left + right`,
+iar înălțimea finală este `height + top + bottom`.
+
+Atât pentru `render`, cât și pentru `renderSVG`, transmite numere finite pentru setările camerei,
+dimensiuni și margini. Lățimea, înălțimea și factorul de scară trebuie să fie mai mari decât zero.
+Opțiunile nevalide sau eșecul redării declanșează un eveniment `error`. Câmpul `message.method`
+identifică comanda, iar `message.message` descrie problema.
 
 Parametrii:
 
-| Parameter          | Tip       | Implicit                | Descriere                                                                                   |
-| ------------------ | --------- | ----------------------- | ------------------------------------------------------------------------------------------- |
-| `x`                | `Number`  | Current view x          | Document x position of the exported view.                                   |
-| `y`                | `Number`  | Current view y          | Document y position of the exported view.                                   |
-| `width`            | `Number`  | Current viewport width  | Output width in pixels.                                                     |
-| `height`           | `Number`  | Current viewport height | Output height in pixels.                                                    |
-| `scale`            | `Number`  | Current zoom            | Camera zoom used for the export.                                            |
-| `rotation`         | `Number`  | Current rotation        | Camera rotation in radians.                                                 |
-| `padding`          | `Object`  | All sides `0`           | Extra output pixels added with `top`, `right`, `bottom`, and `left` fields. |
-| `renderBackground` | `Boolean` | `true`                  | Whether to include the document background.                                 |
+| Parametru          | Tip       | Implicit                            | Descriere                                                                                                 |
+| ------------------ | --------- | ----------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `x`                | `Number`  | Coordonata x a vizualizării curente | Poziția pe axa x a vizualizării exportate în document.                                    |
+| `y`                | `Number`  | Coordonata y a vizualizării curente | Poziția pe axa y a vizualizării exportate în document.                                    |
+| `width`            | `Number`  | Lățimea zonei vizibile curente      | Lățimea imaginii exportate, în pixeli.                                                    |
+| `height`           | `Number`  | Înălțimea zonei vizibile curente    | Înălțimea imaginii exportate, în pixeli.                                                  |
+| `scale`            | `Number`  | Zoomul curent                       | Zoomul camerei folosit la export.                                                         |
+| `rotation`         | `Number`  | Rotația curentă                     | Rotația camerei, în radiani.                                                              |
+| `padding`          | `Object`  | `0` pe toate laturile               | Pixeli suplimentari adăugați la export prin câmpurile `top`, `right`, `bottom` și `left`. |
+| `renderBackground` | `Boolean` | `true`                              | Stabilește dacă se include fundalul documentului.                                         |
 
-Returns: `String` (Base64 encoded image)
+Returnează `String` (imagine codificată în Base64)
 
 ### renderSVG
 
-> The `renderSVG` method renders the document to a svg image.
+> Metoda `renderSVG` redă documentul ca imagine SVG.
 
-It accepts the same optional view parameters as `render`. Omitting them exports
-the current visible canvas view; explicitly setting an identity camera exports
-from the document origin.
+Acceptă aceiași parametri opționali de vizualizare ca `render`. Dacă îi omiți, se exportă
+porțiunea vizibilă a pânzei. Dacă setezi explicit camera la transformarea identitate, exportul
+începe de la originea documentului.
 
 Parametrii:
 
-| Parameter          | Tip       | Implicit                | Descriere                                                                                   |
-| ------------------ | --------- | ----------------------- | ------------------------------------------------------------------------------------------- |
-| `x`                | `Number`  | Current view x          | Document x position of the exported view.                                   |
-| `y`                | `Number`  | Current view y          | Document y position of the exported view.                                   |
-| `width`            | `Number`  | Current viewport width  | Output width in pixels.                                                     |
-| `height`           | `Number`  | Current viewport height | Output height in pixels.                                                    |
-| `scale`            | `Number`  | Current zoom            | Camera zoom used for the export.                                            |
-| `rotation`         | `Number`  | Current rotation        | Camera rotation in radians.                                                 |
-| `padding`          | `Object`  | All sides `0`           | Extra output pixels added with `top`, `right`, `bottom`, and `left` fields. |
-| `renderBackground` | `Boolean` | `true`                  | Whether to include the document background.                                 |
+| Parametru          | Tip       | Implicit                            | Descriere                                                                                                 |
+| ------------------ | --------- | ----------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `x`                | `Number`  | Coordonata x a vizualizării curente | Poziția pe axa x a vizualizării exportate în document.                                    |
+| `y`                | `Number`  | Coordonata y a vizualizării curente | Poziția pe axa y a vizualizării exportate în document.                                    |
+| `width`            | `Number`  | Lățimea zonei vizibile curente      | Lățimea imaginii exportate, în pixeli.                                                    |
+| `height`           | `Number`  | Înălțimea zonei vizibile curente    | Înălțimea imaginii exportate, în pixeli.                                                  |
+| `scale`            | `Number`  | Zoomul curent                       | Zoomul camerei folosit la export.                                                         |
+| `rotation`         | `Number`  | Rotația curentă                     | Rotația camerei, în radiani.                                                              |
+| `padding`          | `Object`  | `0` pe toate laturile               | Pixeli suplimentari adăugați la export prin câmpurile `top`, `right`, `bottom` și `left`. |
+| `renderBackground` | `Boolean` | `true`                              | Stabilește dacă se include fundalul documentului.                                         |
 
-Returns: `String` (SVG)
+Returnează: `String` (SVG)

@@ -1,23 +1,23 @@
 ---
-title: Ruler tool
+title: Règle
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 Outil activable et désactivable]
 
 C'est un outil spécial.
-You can't select it and it gets toggled if you click on it.
+Cet outil ne se sélectionne pas. Cliquez dessus pour l’activer ou le désactiver.
 
 :::
 
-Click the Ruler tool to show a ruler over the canvas; click it again to hide it. When the pointer is over the ruler, drawing input snaps to the nearer ruler edge. This makes it easier to draw a straight line with another drawing tool.
+Cliquez sur la règle pour l’afficher sur la toile. Cliquez à nouveau pour la masquer. Lorsque le pointeur survole la règle, le trait s’aligne sur le bord le plus proche. Il est ainsi plus facile de tracer une droite avec un autre outil de dessin.
 
-Drag the ruler to move it. Rotate it with a touch gesture or with the secondary mouse button while dragging. The angle control in the ruler's properties lets you enter an exact rotation. Rotation snaps near quarter turns to help align the ruler horizontally or vertically.
+Faites glisser la règle pour la déplacer. Faites-la pivoter avec un geste tactile ou en la faisant glisser avec le bouton secondaire de la souris. Le réglage de l’angle dans les propriétés de la règle permet de saisir une rotation précise. À chaque quart de tour, la règle se cale à l’horizontale ou à la verticale pour faciliter son alignement.
 
 ## Configuration
 
-| Propriété    | Par défaut | Libellé                                                                   |
-| ------------ | ---------- | ------------------------------------------------------------------------- |
-| Taille       | 100        | The ruler's height.                                       |
-| Arrière-plan | Non défini | Fill color of the ruler; uses the theme when unset.       |
-| Premier plan | Non défini | Color of the ruler marks; chosen for contrast when unset. |
-| Angle        | 0°         | Runtime angle control shown while the ruler is active.    |
+| Propriété    | Par défaut | Description                                                                                                  |
+| ------------ | ---------- | ------------------------------------------------------------------------------------------------------------ |
+| Taille       | 100        | La hauteur de la règle.                                                                      |
+| Arrière-plan | Non défini | Couleur de remplissage de la règle. Par défaut, celle du thème est utilisée. |
+| Premier plan | Non défini | Couleur des graduations. Par défaut, une couleur contrastée est choisie.     |
+| Angle        | 0°         | Le réglage de l’angle apparaît quand la règle est active.                                    |

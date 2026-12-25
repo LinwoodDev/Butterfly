@@ -1,27 +1,27 @@
 ---
-title: Shape tool
+title: Alat «Oblik»
 ---
 
-Use this tool to draw shapes on the paper.
-You can draw rectangles, triangles, circles, lines, and other shapes.
+Koristite ovaj alat za crtanje oblika na papiru.
+Možete crtati pravougaonike, trouglove, krugove, linije i druge oblike.
 
-Use `ctrl` to have the same height and width and `shift` to draw from the center.
+Držite `ctrl` za jednaku visinu i širinu, a `shift` za crtanje iz centra.
 
-## Configuration
+## Podešavanja
 
-|              Property |                    Default                   | Opis                                                                                                                                                                                              |
-| --------------------: | :------------------------------------------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-|                Centar |                     false                    | Draws the shape from the center instead of from the corner.                                                                                                                       |
-|           Ograničenje |                     false                    | Applies the shape's size or aspect ratio constraint while drawing.                                                                                                                |
-|                Širina |                       0                      | The fixed width of the area. If set to 0, the width will be calculated automatically.                                                                             |
-|                Visina |                       0                      | The fixed height of the area. If set to 0, the height will be calculated automatically.                                                                           |
-| Odnos širine i visine |                       0                      | The fixed aspect ratio of the area. If set to 0, the aspect ratio will be calculated automatically. An aspect ratio is defined as width / height. |
-|       Debljina linije |                       5                      | The width of the stroke                                                                                                                                                                           |
-|          Stroke style |                     Puna                     | The style of the stroke. Other styles can use dash and gap lengths.                                                                                               |
-|           Dash length |                       1                      | The length of the dash when using a non-solid stroke style                                                                                                                                        |
-|            Gap length |                       1                      | The length of the gap when using a non-solid stroke style                                                                                                                                         |
-|                 Color |    Solid Color (Black)    | [Paint](../../paints/) used for the shape outline.                                                                                                                                |
-|                 Oblik |                 Pravougaonik                 | The shape that will be drawn. Available shapes are Rectangle, Triangle, Circle and Line                                                                                           |
-|          Radijus ugla |                  0, 0, 0, 0                  | The radius of the corners when shape is Rectangle                                                                                                                                                 |
-|                Popuna | Solid Color (Transparent) | [Paint](../../paints/) used inside the shape. Not available for Line shapes.                                                                                      |
-|       Zavisno od zuma |                     false                    | This will change the stroke width based on the zoom level.                                                                                                                        |
+|              Svojstvo |               Podrazumevano              | Opis                                                                                                                                                                                   |
+| --------------------: | :--------------------------------------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|                Centar |                   false                  | Crta oblik iz centra umesto iz ugla.                                                                                                                                   |
+|           Ograničenje |                   false                  | Primenjuje ograničenje veličine ili odnosa stranica oblika tokom crtanja.                                                                                              |
+|                Širina |                     0                    | Fiksna širina oblasti. Ako je vrednost 0, širina se izračunava automatski.                                                                             |
+|                Visina |                     0                    | Fiksna visina oblasti. Ako je vrednost 0, visina se izračunava automatski.                                                                             |
+| Odnos širine i visine |                     0                    | Fiksni odnos stranica oblasti. Ako je vrednost 0, odnos stranica se izračunava automatski. Odnos stranica je širina podeljena visinom. |
+|       Debljina poteza |                     5                    | Debljina poteza                                                                                                                                                                        |
+|           Stil poteza |                   Puna                   | Stil poteza. Za druge stilove možete zadati dužinu crtica i razmaka.                                                                                   |
+|         Dužina crtice |                     1                    | Dužina crtice kada potez nije neprekidan                                                                                                                                               |
+|        Dužina razmaka |                     1                    | Dužina razmaka kada potez nije neprekidan                                                                                                                                              |
+|                  Boja |   Jednobojno (crna)   | [Boja](../../paints/) za obris oblika.                                                                                                                                 |
+|                 Oblik |               Pravougaonik               | Oblik koji će se nacrtati. Dostupni oblici su pravougaonik, trougao, krug i linija                                                                                     |
+|      Poluprečnik ugla |                0, 0, 0, 0                | Poluprečnik zaobljenja uglova pravougaonika                                                                                                                                            |
+|                Popuna | Jednobojno (providno) | [Boja](../../paints/) unutar oblika. Nije dostupno za linije.                                                                                          |
+|       Zavisno od zuma |                   false                  | Širina poteza će se menjati u zavisnosti od nivoa uvećanja.                                                                                                            |

@@ -11,53 +11,53 @@ import {Wrench,
 	Trash,
 	ArrowLeft,
 	ArrowRight
-	
+
 } from "@phosphor-icons/react";
 import logo from '/public/img/logo.svg';
 
-To edit the background of a page, click on the <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly button and then select <Image className="inline-icon"/> Background. On a computer, you can also use the shortcut `Ctrl+B`.
+Για να επεξεργαστείτε το φόντο μιας σελίδας, πατήστε το κουμπί <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly και επιλέξτε <Image className="inline-icon"/> Φόντο. Σε υπολογιστή μπορείτε επίσης να χρησιμοποιήσετε τη συντόμευση `Ctrl+Shift+B`.
 
-Backgrounds can be composed of multiple background layers, which are drawn on top of each other.
+Το φόντο μπορεί να αποτελείται από πολλά επίπεδα, που σχεδιάζονται το ένα πάνω στο άλλο.
 
-For a pattern limited to a rectangular part of the canvas, use the [Texture tool](../tools/texture/). For patterns inside pen or shape strokes and fills, see [Paints](../paints/).
+Για να περιορίσετε ένα μοτίβο σε ορθογώνιο τμήμα του καμβά, χρησιμοποιήστε το [εργαλείο υφής](../tools/texture/). Για μοτίβα στις πινελιές και τα γεμίσματα της πένας ή των σχημάτων, δείτε τις [Βαφές](../paints/).
 
-## Configuring Background Layers
+## Ρύθμιση επιπέδων φόντου
 
-On the Background screen, the first set of tabs shows the layers of the background.
+Στην οθόνη «Φόντο», η πρώτη ομάδα καρτελών εμφανίζει τα επίπεδα του φόντου.
 
-To add a new layer, use the <Plus className="inline-icon"/> button.
+Για να προσθέσετε νέο επίπεδο, χρησιμοποιήστε το κουμπί <Plus className="inline-icon"/>.
 
-To delete the selected layer, use the <Trash className="inline-icon"/> button.
+Για να διαγράψετε το επιλεγμένο επίπεδο, χρησιμοποιήστε το κουμπί <Trash className="inline-icon"/>.
 
-To reorder the layers, use the <ArrowLeft className="inline-icon"/> and <ArrowRight className="inline-icon"/> buttons. Layers are drawn from left to right, so layers on the right will appear on top of layers on the left.
+Για να αλλάξετε τη σειρά των επιπέδων, χρησιμοποιήστε τα κουμπιά <ArrowLeft className="inline-icon"/> και <ArrowRight className="inline-icon"/>. Τα επίπεδα σχεδιάζονται από αριστερά προς τα δεξιά, οπότε τα δεξιότερα εμφανίζονται πάνω από τα αριστερότερα.
 
-## Background Layer Types
+## Τύποι επιπέδων φόντου
 
-There are two types of background layers: Patterns and Images/SVGs.
+Υπάρχουν δύο τύποι επιπέδων φόντου: μοτίβα και εικόνες ή SVG.
 
-### Pattern Layers \{#pattern-layers\}
+### Επίπεδα μοτίβου \{#pattern-layers\}
 
-There are many different pattern templates available that you can choose from. After selecting a pattern template, you can configure the following:
+Υπάρχουν πολλά διαφορετικά πρότυπα μοτίβων για να διαλέξετε. Αφού επιλέξετε πρότυπο μοτίβου, μπορείτε να ρυθμίσετε τα εξής:
 
 #### Φόντο
 
-- Color - The color of the background of the pattern.
-- Alpha - The alpha/opacity of the background of the pattern.
+- Χρώμα – Το χρώμα του φόντου του μοτίβου.
+- Άλφα – Η τιμή άλφα, δηλαδή η αδιαφάνεια του φόντου του μοτίβου.
 
-#### Horizontal / Vertical
+#### Οριζόντια / Κάθετα
 
-These sections allow you to configure the appearance of grid lines.
+Σε αυτές τις ενότητες μπορείτε να ρυθμίσετε την εμφάνιση των γραμμών του πλέγματος.
 
-- Color - The color of the grid lines.
-- Alpha - The alpha/opacity of the grid lines.
-- Width - The distance between grid lines.
-- Count - The number of grid lines in a group. To prevent grouping, use `1`.
-- Space - The distance between each group of grid lines.
-- Stroke Width - The thickness/weight of the grid lines.
+- Χρώμα – Το χρώμα των γραμμών του πλέγματος.
+- Άλφα – Η τιμή άλφα, δηλαδή η αδιαφάνεια των γραμμών του πλέγματος.
+- Πλάτος – Η απόσταση μεταξύ των γραμμών του πλέγματος.
+- Πλήθος – Ο αριθμός γραμμών του πλέγματος σε κάθε ομάδα. Για να αποφύγετε την ομαδοποίηση, χρησιμοποιήστε την τιμή `1`.
+- Διάκενο – Η απόσταση μεταξύ των ομάδων γραμμών του πλέγματος.
+- Πλάτος πινελιάς – Το πάχος των γραμμών του πλέγματος.
 
-For example, to create sheet music staffs, you can use the following configuration:
+Για παράδειγμα, για να δημιουργήσετε πεντάγραμμα, μπορείτε να χρησιμοποιήσετε τις εξής ρυθμίσεις:
 `Width: 40`, `Count: 5`, `Space: 80`
 
-### Image & SVG Layers
+### Επίπεδα εικόνων και SVG
 
-These background layer types allow you to upload an image and use it as background for the page. Images will be tiled on the canvas, and you can configure the scale of the image to make the tiles larger or smaller. To place an image as a movable canvas element instead, see [Importing](../importing/).
+Αυτοί οι τύποι επιπέδων φόντου σάς επιτρέπουν να ανεβάσετε μια εικόνα και να τη χρησιμοποιήσετε ως φόντο της σελίδας. Η εικόνα επαναλαμβάνεται σε πλακίδια στον καμβά. Ρυθμίστε την κλίμακά της για να μεγαλώσετε ή να μικρύνετε τα πλακίδια. Για να τοποθετήσετε μια εικόνα στον καμβά ως στοιχείο που μετακινείται, δείτε την [Εισαγωγή](../importing/).

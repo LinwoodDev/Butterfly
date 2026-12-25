@@ -1,69 +1,66 @@
 ---
-title: Pen tool
+title: Ferramenta «Caneta»
 ---
 
-With this tool you can draw strokes on the infinite canvas!
+Use esta ferramenta para desenhar traços na tela infinita!
 
-Strokes are the lines that you draw using the pen.
+Os traços são as linhas que você desenha com a caneta.
 
-Choose a solid color, gradient, image, or SVG for the stroke and fill in the tool properties. See [Paints](../../paints/) for the settings of each type.
+Nas propriedades da ferramenta, escolha uma cor sólida, um degradê, uma imagem ou um SVG para o traço e o preenchimento. Consulte [Tintas](../../paints/) para ver as opções de cada tipo.
 
-This tool has many properties, as you can make a highlighter using the pen tool!
+A caneta tem tantas opções que até pode transformá-la em um marca-texto!
 
-## How to ~~Pen~~ Highlighter
+## Como usar a ~~caneta~~ marca-texto
 
-The pen tool can be used as a highlighter if you want!
+Você também pode usar a caneta como marca-texto!
 
-### Follow these steps or the video below
+### Siga estas etapas ou assista ao vídeo abaixo
 
-First, add a new pen tool into the toolbar
+Primeiro, adicione uma nova caneta à barra de ferramentas.
 
-1. Press the + button in the toolbar!
-2. Add a pen
-3. Hold the new pen icon to move it
-   - Note: when moving any tool, make sure to modify the settings in the behaviors tab to make sure
-     the correct tool is activated for each input
+1. Clique no botão + na barra de ferramentas.
+2. Adicione uma caneta.
+3. Toque e segure o ícone da nova caneta para movê-lo.
+   - Nota: ao mover uma ferramenta, ajuste as configurações na aba Comportamentos para que cada entrada ative a ferramenta correta.
 
-Then, modify the new pen
+Depois, ajuste a nova caneta.
 
-1. Open the properties panel of the new pen by pressing it again
-2. Rename the pen by double tapping the tool's name.
-3. After renaming the pen to highlighter, change the icon to match the highlighter look by pressing
-   the icon
+1. Toque novamente na nova caneta para abrir o painel de propriedades.
+2. Toque duas vezes no nome da ferramenta para renomear a caneta.
+3. Depois de renomear a caneta para Marca-texto, toque no ícone para escolher um que corresponda ao novo nome.
 
-Finally, after modifying the tool's appearance. It's time to modify the properties!
+A aparência da ferramenta já está ajustada. É hora de ajustar as propriedades!
 
-1. Change the stroke width to a big number, for example, 50.
-   Highlighters have big strokes after all
-2. Set thinning to 0.  
-   Highlighters don't have variable stroke width.
-3. Also set the smoothing to 0.  
-   Smoothing is something that highlighters never make.
-4. Set the streamline to MAX (1)  
-   to make the highlighter's strokes look more like lines :]
-5. Change the [paint alpha](../../paints/#solid-color) to 50 or similar.
-   this makes sure the strokes under the highlighting are visible.
+1. Escolha uma espessura de traço elevada, por exemplo, 50.
+   Afinal, os marca-textos fazem traços grossos.
+2. Defina o afinamento como 0.
+   A espessura do traço do marca-texto é constante.
+3. Defina também a suavização como 0.
+   Os marca-textos não suavizam os traços.
+4. Defina a estabilização no máximo (1) para obter traços mais retos com o marca-texto :]
+5. Ajuste o [alfa da tinta](../../paints/#solid-color) para cerca de 50.
+   Assim, os traços sob o destaque continuam visíveis.
 
-### This video demonstrates how to apply the guide above
+### Este vídeo mostra as etapas acima
 
 <video controls width="600">
   <source src="/vid/How2Highlighter.mp4" type="video/mp4" />
-  
-  Your browser does not support the video tag.
+
+ Seu navegador não é compatível com a tag de vídeo.
 </video>
 
-**Congratulations, you now have a highlighter!**
+**Parabéns, agora você tem um marca-texto!**
 
 ## Configuração
 
-|        Propriedade |                                 Padrão                                 | Descrição                                                                                                                               |
-| -----------------: | :--------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
-| Dependendo do zoom |                                  Falso                                 | Isto mudará a largura do traço com base no nível de zoom.                                                               |
-|  Combinar caminhos |                                  Falso                                 | This will merge all strokes it touches into one path                                                                                    |
-|  Detecção de forma | false (Delay: 0.5s) | This will try to detect shapes while drawing. If a shape is detected, it will be replaced by the shape. |
-| Espessura do traço |                                    5                                   | A largura do traço                                                                                                                      |
-|           Diluição |                           0.4                          | This effect of pressure on the stroke size                                                                                              |
-|         Suavização |                           0.5                          | This will smooth the edges of the stroke.                                                                               |
-|        Simplificar |                           0.3                          | How much the pen will follow the movement of the mouse.                                                                 |
-|            Braçada |                 Solid Color (Black)                 | [Paint](../../paints/) used along the pen path.                                                                         |
-|          Preencher |              Solid Color (Transparent)              | [Paint](../../paints/) used inside an enclosed path.                                                                    |
+|            Propriedade |                          Padrão                          | Descrição                                                                                                                           |
+| ---------------------: | :------------------------------------------------------: | :---------------------------------------------------------------------------------------------------------------------------------- |
+|     Dependendo do zoom |                           false                          | Ajusta a espessura do traço de acordo com o nível de zoom.                                                          |
+|      Combinar caminhos |                           false                          | Une todos os traços tocados em um único caminho.                                                                    |
+|      Detecção de forma | false (atraso: 0,5 s) | Tenta detectar formas durante o desenho. Se reconhecer uma forma, substitui o traço por essa forma. |
+|     Espessura do traço |                             5                            | A espessura do traço                                                                                                                |
+|               Diluição |                    0.4                   | Efeito da pressão na espessura do traço.                                                                            |
+|             Suavização |                    0.5                   | Suaviza as bordas do traço.                                                                                         |
+| Estabilização do traço |                    0.3                   | Precisão com que a caneta acompanha o movimento do mouse.                                                           |
+|                  Traço |           Cor sólida (preto)          | [Tinta](../../paints/) ao longo do traçado da caneta.                                                               |
+|              Preencher |       Cor sólida (transparente)       | [Tinta](../../paints/) no interior de um caminho fechado.                                                           |

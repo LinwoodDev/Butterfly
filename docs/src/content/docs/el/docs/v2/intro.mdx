@@ -26,163 +26,163 @@ import logo from "/public/img/logo.svg";
 
 ---
 
-> Welcome to Butterfly, the open-source note app.
+> Καλώς ήρθατε στο Butterfly, την εφαρμογή σημειώσεων ανοιχτού κώδικα.
 
-Butterfly is a note-taking app that aims for a unified experience across all platforms. It provides a simple UI with powerful customization.
+Το Butterfly είναι μια εφαρμογή σημειώσεων με στόχο την ενιαία εμπειρία χρήσης σε όλες τις πλατφόρμες. Προσφέρει απλή διεπαφή με πολλές δυνατότητες προσαρμογής.
 
 ## Ξεκινώντας
 
-> You can use the sidebar to navigate quickly through this wiki.
+> Χρησιμοποιήστε την πλευρική γραμμή για γρήγορη πλοήγηση σε αυτό το wiki.
 
-To start working on the app, you have two options:
+Για να αρχίσετε να χρησιμοποιείτε την εφαρμογή, έχετε δύο επιλογές:
 
-1. [Download](/downloads) the app version that is appropriate for your platform. Butterfly can run on most mobile, desktop, and web platforms.
-2. Use the [web version](https://web.butterfly.linwood.dev) if you cannot find your platform or if you don't want to install the app. See [here](../storage#web) for information about file storage on the web version.
+1. [Κατεβάστε](/downloads) την κατάλληλη έκδοση της εφαρμογής για την πλατφόρμα σας. Το Butterfly λειτουργεί στις περισσότερες πλατφόρμες κινητών συσκευών, υπολογιστών και ιστού.
+2. Χρησιμοποιήστε την [έκδοση ιστού](https://web.butterfly.linwood.dev) αν δεν βρίσκετε την πλατφόρμα σας ή δεν θέλετε να εγκαταστήσετε την εφαρμογή. Δείτε [εδώ](../storage#web) πληροφορίες για την αποθήκευση αρχείων στην έκδοση ιστού.
 
-> Once you open the app, continue reading.
+> Αφού ανοίξετε την εφαρμογή, συνεχίστε την ανάγνωση.
 
-## The Home View
+## Αρχική οθόνη
 
-<Tabs syncKey="platform">
+<Tabs syncKey="Πλατφόρμα">
   <TabItem label="Επιφάνεια Εργασίας">
 
-    ![Welcome screen](@assets/img/main.png)
-    The top of the screen holds the update banner, a link to this documentation, and the <Gear className="inline-icon" /> Settings button. Finally, to the right of the <Gear className="inline-icon" /> Settings button, you have a drop-down menu for controlling when the update banner will appear (always/never/on updates).
+    ![Οθόνη υποδοχής](@assets/img/main.png)
+    Στο επάνω μέρος της οθόνης βρίσκονται το πλαίσιο ενημερώσεων, ένας σύνδεσμος προς αυτή την τεκμηρίωση και το κουμπί <Gear className="inline-icon" /> Ρυθμίσεις. Τέλος, δεξιά από το κουμπί <Gear className="inline-icon" /> Ρυθμίσεις, υπάρχει ένα αναπτυσσόμενο μενού που καθορίζει πότε εμφανίζεται το πλαίσιο ενημερώσεων (πάντα, ποτέ ή όταν υπάρχουν ενημερώσεις).
 
-    The Files section is the main area to the left. Here, you can do the following operations:
-    * Select the display type (<GridFour className="inline-icon" /> Grid or <List className="inline-icon" /> List)
-    * Select the [source storage](../storage) of the files
-    * Sort the display order of the files
-    * Add a folder, file, template, or import files by clicking the <Plus className="inline-icon" /> plus sign
-    * Switch to a different directory by typing in the <Folder className="inline-icon" /> Location field
-    * Search for files
+    Η ενότητα «Αρχεία» καταλαμβάνει τον κύριο χώρο στα αριστερά. Εδώ μπορείτε να κάνετε τα εξής:
+    * Επιλέξτε τρόπο προβολής (<GridFour className="inline-icon" /> Πλέγμα ή <List className="inline-icon" /> Λίστα)
+    * Επιλέξτε την [πηγή αποθήκευσης](../storage) των αρχείων
+    * Ταξινόμηση των αρχείων
+    * Προσθέστε φάκελο, αρχείο ή πρότυπο ή εισαγάγετε αρχεία πατώντας το σύμβολο συν <Plus className="inline-icon" />
+    * Μεταβείτε σε άλλον κατάλογο πληκτρολογώντας στο πεδίο <Folder className="inline-icon" /> Τοποθεσία
+    * Αναζήτηση αρχείων
 
-    Finally, to the right, you have Quickstart. It shows your favorite templates, or the built-in Light and Dark templates when you have not chosen favorites. Use its wrench button to browse and manage templates.
+    Τέλος, στα δεξιά βρίσκεται η Γρήγορη εκκίνηση. Εμφανίζει τα αγαπημένα σας πρότυπα ή, αν δεν έχετε επιλέξει αγαπημένα, τα ενσωματωμένα πρότυπα «Φωτεινό» και «Σκοτεινό». Χρησιμοποιήστε το κουμπί με το κλειδί για να περιηγηθείτε στα πρότυπα και να τα διαχειριστείτε.
 
   </TabItem>
   <TabItem label="Κινητό">
 
-    When opening Butterfly on a mobile device, you will be presented with a screen like this:
-    ![Welcome screen first part](welcome_screen_mobile_1.png)
-    At the top of the screen you will see the release name and a link to the release notes and documentation.
+    Όταν ανοίγετε το Butterfly σε κινητή συσκευή, εμφανίζεται μια οθόνη όπως αυτή:
+    ![Πρώτο μέρος της οθόνης υποδοχής](welcome_screen_mobile_1.png)
+    Στο επάνω μέρος της οθόνης θα δείτε το όνομα της έκδοσης και έναν σύνδεσμο προς τις σημειώσεις έκδοσης και την τεκμηρίωση.
 
-    Below those, you can find Quickstart with your favorite templates, or the built-in Light and Dark templates when you have not chosen favorites. Below the templates, you will see your recent files.
+    Από κάτω βρίσκεται η Γρήγορη εκκίνηση με τα αγαπημένα σας πρότυπα ή, αν δεν έχετε επιλέξει αγαπημένα, τα ενσωματωμένα πρότυπα «Φωτεινό» και «Σκοτεινό». Κάτω από τα πρότυπα θα δείτε τα πρόσφατα αρχεία σας.
 
-    Clicking on the files tab at the bottom will bring you to the file list:
+    Πατήστε την καρτέλα αρχείων στο κάτω μέρος για να μεταβείτε στη λίστα αρχείων:
     \
-    ![Welcome screen second part](welcome_screen_mobile_2.png)
-    Here, you can do the following operations:
-    * Select the display type (<GridFour className="inline-icon" /> Grid or <List className="inline-icon" /> List)
-    * Reload the file list
-    * Select the [source storage](../storage) of the files
-    * Sort the display order of the files
-    * Add a folder, file, template, or import files by clicking the <Plus className="inline-icon" /> plus sign
-    * Switch to a different directory by typing in the <Folder className="inline-icon" /> Location field
-    * Search for files
+    ![Δεύτερο μέρος της οθόνης υποδοχής](welcome_screen_mobile_2.png)
+    Εδώ μπορείτε να κάνετε τα εξής:
+    * Επιλέξτε τρόπο προβολής (<GridFour className="inline-icon" /> Πλέγμα ή <List className="inline-icon" /> Λίστα)
+    * Επαναφόρτωση της λίστας αρχείων
+    * Επιλέξτε την [πηγή αποθήκευσης](../storage) των αρχείων
+    * Ταξινόμηση των αρχείων
+    * Προσθέστε φάκελο, αρχείο ή πρότυπο ή εισαγάγετε αρχεία πατώντας το σύμβολο συν <Plus className="inline-icon" />
+    * Μεταβείτε σε άλλον κατάλογο πληκτρολογώντας στο πεδίο <Folder className="inline-icon" /> Τοποθεσία
+    * Αναζήτηση αρχείων
 
   </TabItem>
 </Tabs>
 
-Once you open a document by selecting a template or an existing file, you will get to the **Document View**.
+Μόλις ανοίξετε ένα έγγραφο επιλέγοντας πρότυπο ή υπάρχον αρχείο, θα μεταβείτε στην **Προβολή εγγράφου**.
 
-## The Document View
+## Προβολή εγγράφου
 
-![Document View](@assets/img/main.png)
+![Προβολή εγγράφου](@assets/img/main.png)
 
-You can return from the document view to the document list with the back action of your device. As with the home view, the document display changes based on your device.
+Μπορείτε να επιστρέψετε από την προβολή εγγράφου στη λίστα εγγράφων με την ενέργεια επιστροφής της συσκευής σας. Όπως και η αρχική οθόνη, η προβολή εγγράφου αλλάζει ανάλογα με τη συσκευή σας.
 
-<Tabs syncKey="platform">
+<Tabs syncKey="Πλατφόρμα">
   <TabItem label="Επιφάνεια Εργασίας">
 
-    In the top-left of the screen, you have the file bar:\
-    ![file_bar](document_view_file_bar.png)
+    Επάνω αριστερά στην οθόνη βρίσκεται η γραμμή αρχείου:\
+    ![Γραμμή αρχείου](document_view_file_bar.png)
 
-    This holds, from left to right:
+    Από αριστερά προς τα δεξιά περιλαμβάνει:
 
-    * The <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly button, which opens the menu.
-    * The Name field, which displays the name of the note. You can rename the note by typing a new name into the field and saving the note.
-    * The <FloppyDisk className="inline-icon" /> Save button. You can enable auto-saving and optionally disable this button by going to Settings → Behaviors → Autosave.
-    * The <MagnifyingGlass className="inline-icon" /> Search button, which allows you to search for elements within the note.
+    * Το κουμπί <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly, που ανοίγει το μενού.
+    * Το πεδίο «Όνομα», που εμφανίζει το όνομα της σημείωσης. Μπορείτε να μετονομάσετε τη σημείωση πληκτρολογώντας νέο όνομα στο πεδίο και αποθηκεύοντάς τη.
+    * Το κουμπί <FloppyDisk className="inline-icon" /> Αποθήκευση. Μπορείτε να ενεργοποιήσετε την αυτόματη αποθήκευση και προαιρετικά να απενεργοποιήσετε αυτό το κουμπί στις Ρυθμίσεις → Συμπεριφορές → Αυτόματη αποθήκευση.
+    * Το κουμπί <MagnifyingGlass className="inline-icon" /> Αναζήτηση, για να αναζητάτε στοιχεία μέσα στη σημείωση.
 
   </TabItem>
   <TabItem label="Κινητό">
 
-    At the top of the screen, you have the file bar:\
-    ![file_bar](document_view_file_bar.png)
+    Στο επάνω μέρος της οθόνης βρίσκεται η γραμμή αρχείου:\
+    ![Γραμμή αρχείου](document_view_file_bar.png)
 
-    This holds, from left to right:
+    Από αριστερά προς τα δεξιά περιλαμβάνει:
 
-    * The <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly button, which opens the menu.
-    * The Name field, which displays the name of the note. You can rename the note by typing a new name into the field and saving the note.
-    * The <FloppyDisk className="inline-icon" /> Save button. You can enable auto-saving and optionally disable this button by going to Settings → Behaviors → Autosave.
-    * The <MagnifyingGlass className="inline-icon" /> Search button, which allows you to search for elements within the note.
+    * Το κουμπί <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly, που ανοίγει το μενού.
+    * Το πεδίο «Όνομα», που εμφανίζει το όνομα της σημείωσης. Μπορείτε να μετονομάσετε τη σημείωση πληκτρολογώντας νέο όνομα στο πεδίο και αποθηκεύοντάς τη.
+    * Το κουμπί <FloppyDisk className="inline-icon" /> Αποθήκευση. Μπορείτε να ενεργοποιήσετε την αυτόματη αποθήκευση και προαιρετικά να απενεργοποιήσετε αυτό το κουμπί στις Ρυθμίσεις → Συμπεριφορές → Αυτόματη αποθήκευση.
+    * Το κουμπί <MagnifyingGlass className="inline-icon" /> Αναζήτηση, για να αναζητάτε στοιχεία μέσα στη σημείωση.
 
   </TabItem>
 </Tabs>
 
-### The Toolbar
+### Γραμμή εργαλείων
 
-<Tabs syncKey="platform">
+<Tabs syncKey="Πλατφόρμα">
   <TabItem label="Επιφάνεια Εργασίας">
 
-    In the top-right of the screen, you have the toolbar:\
-    ![toolbar](document_view_toolbar.png)
+    Επάνω δεξιά στην οθόνη βρίσκεται η γραμμή εργαλείων:\
+    ![Γραμμή εργαλείων](document_view_toolbar.png)
 
-    By default, this bar has:
+    Από προεπιλογή η γραμμή αυτή περιλαμβάνει:
 
-    * The [<ScribbleLoop className="inline-icon" /> Lasso Select tool](../tools/select)
-    * The [<Pen className="inline-icon" /> Pen tool](../tools/pen)
-    * The [<Path className="inline-icon" /> Path Erase tool](../tools/eraser)
-    * The [<ArrowCounterClockwise className="inline-icon" /> Undo](../tools/undo) and [<ArrowClockwise className="inline-icon" /> Redo](../tools/redo) buttons
-    * The [<Hand className="inline-icon" /> Hand tool](../tools/hand).
+    * Το [<ScribbleLoop className="inline-icon" /> εργαλείο επιλογής με λάσο](../tools/select)
+    * Το [<Pen className="inline-icon" /> εργαλείο πένας](../tools/pen)
+    * Το [<Path className="inline-icon" /> εργαλείο διαγραφής διαδρομής](../tools/eraser)
+    * Τα κουμπιά [<ArrowCounterClockwise className="inline-icon" /> Αναίρεση](../tools/undo) και [<ArrowClockwise className="inline-icon" /> Επανάληψη](../tools/redo)
+    * Το [<Hand className="inline-icon" /> εργαλείο χεριού](../tools/hand).
 
-    Then you have the <Plus className="inline-icon" /> button to add elements to the tool bar, the <Wrench className="inline-icon" /> button to configure the document, and finally the <Lock className="inline-icon" /> tool to lock the zoom and/or the position of the screen. If some of the elements on the toolbar are not visible to you, click and drag (or swipe) left or right to reveal further tools.
+    Ακολουθούν το κουμπί <Plus className="inline-icon" /> για προσθήκη στοιχείων στη γραμμή εργαλείων, το κουμπί <Wrench className="inline-icon" /> για τις ρυθμίσεις εγγράφου και τέλος το εργαλείο <Lock className="inline-icon" /> για κλείδωμα του ζουμ, της θέσης της οθόνης ή και των δύο. Αν δεν βλέπετε όλα τα στοιχεία της γραμμής εργαλείων, κάντε κλικ και σύρετε (ή σαρώστε με το δάχτυλο) αριστερά ή δεξιά για να εμφανιστούν περισσότερα εργαλεία.
 
   </TabItem>
   <TabItem label="Κινητό">
 
-    At the bottom of the screen, you have the toolbar:\
-    ![toolbar](document_view_toolbar.png)
+    Στο κάτω μέρος της οθόνης βρίσκεται η γραμμή εργαλείων:\
+    ![Γραμμή εργαλείων](document_view_toolbar.png)
 
-    By default, this bar has:
+    Από προεπιλογή η γραμμή αυτή περιλαμβάνει:
 
-    * The [<ScribbleLoop className="inline-icon" /> Lasso Select tool](../tools/select)
-    * The [<Pen className="inline-icon" /> Pen tool](../tools/pen)
-    * The [<Path className="inline-icon" /> Path Erase tool](../tools/eraser)
-    * The [<ArrowCounterClockwise className="inline-icon" /> Undo](../tools/undo) and [<ArrowClockwise className="inline-icon" /> Redo](../tools/redo) buttons
-    * The [<Hand className="inline-icon" /> Hand tool](../tools/hand).
+    * Το [<ScribbleLoop className="inline-icon" /> εργαλείο επιλογής με λάσο](../tools/select)
+    * Το [<Pen className="inline-icon" /> εργαλείο πένας](../tools/pen)
+    * Το [<Path className="inline-icon" /> εργαλείο διαγραφής διαδρομής](../tools/eraser)
+    * Τα κουμπιά [<ArrowCounterClockwise className="inline-icon" /> Αναίρεση](../tools/undo) και [<ArrowClockwise className="inline-icon" /> Επανάληψη](../tools/redo)
+    * Το [<Hand className="inline-icon" /> εργαλείο χεριού](../tools/hand).
 
-    Then you have the <Plus className="inline-icon" /> button to add elements to the tool bar, the <Wrench className="inline-icon" /> button to configure the document, and finally the <Lock className="inline-icon" /> tool to lock the zoom and/or the position of the screen. If some of the elements on the toolbar are not visible to you, swipe left or right to reveal further tools.
+    Ακολουθούν το κουμπί <Plus className="inline-icon" /> για προσθήκη στοιχείων στη γραμμή εργαλείων, το κουμπί <Wrench className="inline-icon" /> για τις ρυθμίσεις εγγράφου και τέλος το εργαλείο <Lock className="inline-icon" /> για κλείδωμα του ζουμ, της θέσης της οθόνης ή και των δύο. Αν δεν βλέπετε όλα τα στοιχεία της γραμμής εργαλείων, σαρώστε αριστερά ή δεξιά για να εμφανιστούν περισσότερα εργαλεία.
 
   </TabItem>
 </Tabs>
 
-#### Customizing the Toolbar \{#customizing-the-toolbar}
+#### Προσαρμογή της γραμμής εργαλείων \{#customizing-the-toolbar\}
 
-<Tabs syncKey="platform">
+<Tabs syncKey="Πλατφόρμα">
   <TabItem label="Επιφάνεια Εργασίας">
 
-    To add more tools to the toolbar, click the <Plus className="inline-icon" /> Add button. In the Add menu, you can use the search bar or filters to find the tool you are looking for. For more information, see [Add](../add).
+    Για να προσθέσετε περισσότερα εργαλεία στη γραμμή εργαλείων, κάντε κλικ στο κουμπί <Plus className="inline-icon" /> Προσθήκη. Στο μενού προσθήκης, χρησιμοποιήστε τη γραμμή αναζήτησης ή τα φίλτρα για να βρείτε το εργαλείο που αναζητάτε. Για περισσότερες πληροφορίες, δείτε την [Προσθήκη](../add).
 
-    To reorder the tools on your toolbar, first select a tool and then click-and-drag it to a new position. Some input methods have shortcuts to quickly switch to tools based on their position on the toolbar, which can be [configured](../shortcuts#tool-activators).
+    Για να αλλάξετε τη σειρά των εργαλείων, επιλέξτε πρώτα ένα εργαλείο και έπειτα κάντε κλικ και σύρετέ το σε νέα θέση. Ορισμένες μέθοδοι εισαγωγής έχουν συντομεύσεις για γρήγορη εναλλαγή εργαλείων με βάση τη θέση τους στη γραμμή εργαλείων. Μπορείτε να τις [ρυθμίσετε](../shortcuts#tool-activators).
 
-    Many tools have a configuration menu, which allows you to change settings about how the tool behaves. To open this menu, first select a tool in the toolbar and then click it again.
+    Πολλά εργαλεία διαθέτουν μενού ρυθμίσεων που σας επιτρέπει να αλλάξετε τη συμπεριφορά τους. Για να ανοίξετε αυτό το μενού, επιλέξτε ένα εργαλείο στη γραμμή εργαλείων και κάντε ξανά κλικ πάνω του.
 
   </TabItem>
   <TabItem label="Κινητό">
 
-    To add more tools to the toolbar, tap the <Plus className="inline-icon" /> Add button. In the Add menu, you can use the search bar or filters to find the tool you are looking for. For more information, see [Add](../add).
+    Για να προσθέσετε περισσότερα εργαλεία στη γραμμή εργαλείων, πατήστε το κουμπί <Plus className="inline-icon" /> Προσθήκη. Στο μενού προσθήκης, χρησιμοποιήστε τη γραμμή αναζήτησης ή τα φίλτρα για να βρείτε το εργαλείο που αναζητάτε. Για περισσότερες πληροφορίες, δείτε την [Προσθήκη](../add).
 
-    To reorder the tools on your toolbar, first select a tool and then long-tap and drag it to a new position. Some input methods have shortcuts to quickly switch to tools based on their position on the toolbar, which can be [configured](../shortcuts#tool-activators).
+    Για να αλλάξετε τη σειρά των εργαλείων, επιλέξτε πρώτα ένα εργαλείο, πατήστε το παρατεταμένα και σύρετέ το σε νέα θέση. Ορισμένες μέθοδοι εισαγωγής έχουν συντομεύσεις για γρήγορη εναλλαγή εργαλείων με βάση τη θέση τους στη γραμμή εργαλείων. Μπορείτε να τις [ρυθμίσετε](../shortcuts#tool-activators).
 
-    Many tools have a configuration menu, which allows you to change settings about how the tool behaves. To open this menu, first select a tool in the toolbar and then tap it again.
+    Πολλά εργαλεία διαθέτουν μενού ρυθμίσεων που σας επιτρέπει να αλλάξετε τη συμπεριφορά τους. Για να ανοίξετε αυτό το μενού, επιλέξτε ένα εργαλείο στη γραμμή εργαλείων και πατήστε το ξανά.
 
   </TabItem>
 </Tabs>
 
-## What to do next
+## Επόμενα βήματα
 
-* [Add tools and imports](../add/) to customize the toolbar.
-* [Import a document or image](../importing/) into your note.
-* [Organize pages](../pages/) or create [areas](../areas/) within a page.
-* [Export your work](../exporting/) as a Butterfly file, image, SVG, PDF, or Xournal++ file.
+* [Προσθέστε εργαλεία και επιλογές εισαγωγής](../add/) για να προσαρμόσετε τη γραμμή εργαλείων.
+* [Εισαγάγετε έγγραφο ή εικόνα](../importing/) στη σημείωσή σας.
+* [Οργανώστε τις σελίδες](../pages/) ή δημιουργήστε [περιοχές](../areas/) μέσα σε μια σελίδα.
+* [Εξαγάγετε τη δουλειά σας](../exporting/) ως αρχείο Butterfly, εικόνα, SVG, PDF ή αρχείο Xournal++.

@@ -1,23 +1,23 @@
 ---
-title: Ruler tool
+title: เครื่องมือไม้บรรทัด
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 เครื่องมือที่เปิดปิดได้]
 
-This is a special tool.
-You can't select it and it gets toggled if you click on it.
+นี่คือเครื่องมือพิเศษ
+คุณเลือกเครื่องมือนี้ค้างไว้ไม่ได้ คลิกเพื่อเปิดหรือปิด
 
 :::
 
-Click the Ruler tool to show a ruler over the canvas; click it again to hide it. When the pointer is over the ruler, drawing input snaps to the nearer ruler edge. This makes it easier to draw a straight line with another drawing tool.
+คลิกเครื่องมือไม้บรรทัดเพื่อแสดงไม้บรรทัดบนผืนผ้าใบ คลิกอีกครั้งเพื่อซ่อน เมื่อตัวชี้อยู่บนไม้บรรทัด เส้นที่วาดจะดูดติดกับขอบไม้บรรทัดที่ใกล้ที่สุด วิธีนี้ช่วยให้วาดเส้นตรงด้วยเครื่องมือวาดอื่นได้ง่ายขึ้น
 
-Drag the ruler to move it. Rotate it with a touch gesture or with the secondary mouse button while dragging. The angle control in the ruler's properties lets you enter an exact rotation. Rotation snaps near quarter turns to help align the ruler horizontally or vertically.
+ลากไม้บรรทัดเพื่อย้าย หมุนไม้บรรทัดด้วยท่าทางสัมผัสหรือกดปุ่มรองของเมาส์ค้างไว้แล้วลาก คุณป้อนมุมหมุนที่แน่นอนได้ในช่องมุมของคุณสมบัติไม้บรรทัด เมื่อหมุนใกล้ถึงแต่ละระยะ 90° ไม้บรรทัดจะดูดเข้าตำแหน่งแนวนอนหรือแนวตั้งโดยอัตโนมัติ
 
-## Configuration
+## การตั้งค่า
 
-| Property | Default       | คำอธิบาย                                                                  |
-| -------- | ------------- | ------------------------------------------------------------------------- |
-| ขนาด     | 100           | The ruler's height.                                       |
-| พื้นหลัง | ไม่ได้ตั้งค่า | Fill color of the ruler; uses the theme when unset.       |
-| พื้นหน้า | ไม่ได้ตั้งค่า | Color of the ruler marks; chosen for contrast when unset. |
-| มุม      | 0°            | Runtime angle control shown while the ruler is active.    |
+| คุณสมบัติ | ค่าเริ่มต้น   | คำอธิบาย                                                            |
+| --------- | ------------- | ------------------------------------------------------------------- |
+| ขนาด      | 100           | ความสูงของไม้บรรทัด                                                 |
+| พื้นหลัง  | ไม่ได้ตั้งค่า | สีพื้นของไม้บรรทัด หากไม่ได้ตั้งค่าจะใช้สีตามธีม                    |
+| พื้นหน้า  | ไม่ได้ตั้งค่า | สีของขีดบนไม้บรรทัด หากไม่ได้ตั้งค่า ระบบจะเลือกสีที่ตัดกับพื้นหลัง |
+| มุม       | 0°            | ตัวปรับมุมที่แสดงขณะใช้ไม้บรรทัด                                    |

@@ -1,26 +1,26 @@
 ---
-title: Importing
+title: Tuonti
 ---
 
-Butterfly can bring documents and media into an open note. Open **Add** in the document toolbar and choose an item in the **Import** section. The available entries depend on your device; the file picker can offer more formats than the quick entries shown in the catalog.
+Butterflylla voit tuoda asiakirjoja ja mediasisältöä avoimeen muistiinpanoon. Avaa asiakirjan työkalupalkista **Lisää** ja valitse kohde osiosta **Tuo**. Vaihtoehdot riippuvat laitteestasi. Tiedostovalitsin voi tarjota useampia muotoja kuin luettelon pikavalinnat.
 
-## Choose a source
+## Valitse lähde
 
-- **File** opens the file picker for supported documents and media. You can select multiple images and import them together.
-- **OneNote** selects a `.one` section or `.onepkg` notebook package. See the [OneNote guide](../onenote/) for export steps and conversion limits.
-- **Camera** captures an image on devices that provide a camera.
+- **Tiedosto** avaa tuettujen asiakirjojen ja mediatiedostojen tiedostovalitsimen. Voit valita useita kuvia ja tuoda ne yhdessä.
+- Valinnalla **OneNote** voit valita `.one`-osan tai `.onepkg`-muistikirjapaketin. Vientivaiheet ja muunnosrajoitukset on kuvattu [OneNote-ohjeessa](../onenote/).
+- **Kamera** ottaa kuvan laitteella, jossa on kamera.
 
-The import workflow also supports Butterfly notes (`.bfly` and `.tbfly`), Xournal++ (`.xopp`), Markdown, images, SVG, and PDF. The [storage guide](../storage/#supported-file-types) explains the two Butterfly note formats.
+Tuonti tukee myös Butterfly-muistiinpanoja (`.bfly` ja `.tbfly`), Xournal++-tiedostoja (`.xopp`), Markdownia, kuvia sekä SVG- ja PDF-tiedostoja. [Tallennusohje](../storage/#supported-file-types) esittelee Butterflyn kaksi muistiinpanomuotoa.
 
-## Place content on the canvas
+## Sisällön sijoittaminen piirtoalueelle
 
-1. Open the note where you want the content.
-2. Choose **Add → Import**, then select a source and file.
-3. Follow the import dialog. Some formats have additional options before you confirm.
-4. Place or adjust the imported content on the canvas as needed.
+1. Avaa muistiinpano, johon haluat lisätä sisältöä.
+2. Valitse **Lisää → Tuo** ja valitse sitten lähde ja tiedosto.
+3. Noudata tuonti-ikkunan ohjeita. Joidenkin tiedostomuotojen kohdalla voit valita lisäasetuksia ennen vahvistamista.
+4. Sijoita tuotu sisältö piirtoalueelle ja säädä sitä tarvittaessa.
 
-For repeated imports of the same type, use the pin button beside an import entry in **Add**. The resulting toolbar tool starts that import when used on the canvas, at the position you choose. You can change its import type from the tool properties.
+Jos tuot samantyyppistä sisältöä usein, käytä **Lisää**-luettelon tuontikohdan vieressä olevaa kiinnityspainiketta. Työkalupalkkiin lisätty työkalu käynnistää tuonnin valitsemaasi kohtaan piirtoalueella. Voit vaihtaa tuontityypin työkalun ominaisuuksissa.
 
-When selecting multiple images through **File** or an image import tool, Butterfly arranges them vertically in selection order. Place the group on the canvas in one step; each image remains separately editable afterward.
+Kun valitset useita kuvia **Tiedosto**-toiminnolla tai kuvien tuontityökalulla, Butterfly järjestää ne allekkain valintajärjestyksessä. Sijoita koko ryhmä piirtoalueelle kerralla. Voit muokata jokaista kuvaa erikseen myöhemmin.
 
-An imported SVG is placed as an image rather than being converted into separate editable Butterfly shapes. If you need to keep editing the original Butterfly note, import or open a `.bfly` or `.tbfly` file instead. To produce files for another app, see [Exporting](../exporting/).
+Tuotu SVG sijoitetaan kuvana, eikä sitä muunneta erillisiksi muokattaviksi Butterfly-muodoiksi. Jos haluat jatkaa alkuperäisen Butterfly-muistiinpanon muokkaamista, tuo tai avaa `.bfly`- tai `.tbfly`-tiedosto. Tiedostojen luominen toiseen sovellukseen esitellään sivulla [Vienti](../exporting/).

@@ -1,30 +1,30 @@
 ---
-title: Barcode tool
+title: Streepjescode
 ---
 
-The barcode tool allows you to add machine-readable codes to the canvas.
-You can use it to create QR codes, Data Matrix codes, and Code 128 barcodes.
+Met het gereedschap Streepjescode voegt u machinaal leesbare codes aan het canvas toe.
+U kunt QR-codes, Data Matrix-codes en Code 128-streepjescodes maken.
 
-## Usage
+## Gebruik
 
-1. Select the barcode tool.
-2. Choose the barcode type in the tool configuration.
-3. Enter or paste the content that should be encoded.
-4. Click or drag on the canvas to place the barcode.
+1. Selecteer het gereedschap Streepjescode.
+2. Kies het type streepjescode in de gereedschapsinstellingen.
+3. Typ of plak de inhoud die u wilt coderen.
+4. Klik of sleep op het canvas om de streepjescode te plaatsen.
 
-The generated barcode is added as an element on the canvas. Use the [Select tool](../select/) to move or resize it, and the [context menu](../../context_menu/) to arrange or delete it.
+De aangemaakte streepjescode wordt een element op het canvas. Verplaats de streepjescode of wijzig het formaat met het [selectiegereedschap](../select/) en gebruik het [contextmenu](../../context_menu/) om de code te ordenen of te verwijderen.
 
-## Barcode types
+## Soorten streepjescodes
 
-|        Type | Beschrijving                                                                                           |
-| ----------: | :----------------------------------------------------------------------------------------------------- |
-|     QR Code | A square 2D code that is commonly used for links, short text, and contact information. |
-| Data Matrix | A compact 2D code that is useful when the barcode should stay small.                   |
-|    Code 128 | A 1D barcode for alphanumeric data.                                                    |
+|        Type | Beschrijving                                                                                                     |
+| ----------: | :--------------------------------------------------------------------------------------------------------------- |
+|     QR-code | Een vierkante tweedimensionale code, veel gebruikt voor links, korte teksten en contactgegevens. |
+| Data Matrix | Een compacte tweedimensionale code voor als er weinig ruimte is.                                 |
+|    Code 128 | Een eendimensionale streepjescode voor letters en cijfers.                                       |
 
 ## Configuratie
 
-|         Eigenschap | Standaard | Beschrijving                                              |
-| -----------------: | :-------: | :-------------------------------------------------------- |
-| Streepjescode type |  QR Code  | The type of barcode that will be created. |
-|              Kleur |   Zwart   | The color of the generated barcode.       |
+|         Eigenschap | Standaard | Beschrijving                                                 |
+| -----------------: | :-------: | :----------------------------------------------------------- |
+| Streepjescode type |  QR-code  | Het type streepjescode dat wordt aangemaakt. |
+|              Kleur |   Zwart   | De kleur van de aangemaakte streepjescode.   |

@@ -1,27 +1,27 @@
 ---
-title: Grid tool
+title: Gitter
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 Værktøj, der kan slås til og fra]
 
-This is a special tool.
-It can't be selected and will run the action immediately when you click on it.
+Dette er et særligt værktøj.
+Værktøjet kan ikke vælges. Handlingen udføres, så snart du klikker på det.
 
 :::
 
-With this tool you can show a grid over the canvas.
-Inputs get snapped to the grid.
+Værktøjet viser et gitter over lærredet.
+Input fastgøres til gitteret.
 
-The grid is a canvas aid. To draw straight lines at a chosen angle, use the [Ruler tool](../ruler/). To make a grid part of the page itself, configure a [pattern background](../../background/#pattern-layers).
+Gitteret er en tegnehjælp på lærredet. Brug [linealen](../ruler/) til at tegne rette linjer i en bestemt vinkel. Indstil en [mønstret baggrund](../../background/#pattern-layers) for at gøre gitteret til en del af siden.
 
 ## Konfiguration
 
-|           Egenskab |           Standard          | Varebeskrivelse                                                                                        |
-| -----------------: | :-------------------------: | :----------------------------------------------------------------------------------------------------- |
-|          Størrelse | (20, 20) | The size of the grid cells on the x and y axis.                                        |
-|             Offset |  (0, 0)  | The offset of the grid on the x and y axis.                                            |
-|              Farve |             Sort            | The color of the grid.                                                                 |
-|               Alfa |             255             | The opacity of the grid lines.                                                         |
-|         Slaglængde |              1              | The width of the grid lines.                                                           |
-|      Zoom afhængig |            falsk            | Changes the grid cell spacing and snapping behavior relative to the zoom level.        |
-| Placering afhængig |            falsk            | Makes the grid depend on the canvas position instead of staying fixed on the viewport. |
+|           Egenskab |           Standard          | Beskrivelse                                                                                               |
+| -----------------: | :-------------------------: | :-------------------------------------------------------------------------------------------------------- |
+|          Størrelse | (20, 20) | Gittercellernes størrelse langs x- og y-aksen.                                            |
+|        Forskydning |  (0, 0)  | Gitterets forskydning langs x- og y-aksen.                                                |
+|              Farve |             Sort            | Gitterets farve.                                                                          |
+|               Alfa |             255             | Gitterlinjernes opacitet.                                                                 |
+|        Stregbredde |              1              | Gitterlinjernes bredde.                                                                   |
+|      Zoom afhængig |            false            | Justerer afstanden mellem gitterlinjerne og fastgørelsen til gitteret efter zoomniveauet. |
+| Placering afhængig |            false            | Gitteret følger lærredet i stedet for at være låst til visningen.                         |

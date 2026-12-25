@@ -8,49 +8,49 @@ import logo from '/public/img/logo.svg';
 
 ## Introduksjon
 
-![Area](area.png)
+![Område](area.png)
 
-Areas are a way to create sections of the canvas. Areas have many useful features, such as the ability to export only the contents of an area, as if it was a separate page. You can also "enter" an area, which restricts editing tools to the area, allowing you to safely work in the area without affecting anything outside of it.
+Med områder kan du dele inn lerretet i seksjoner. Områder har mange nyttige funksjoner. Du kan for eksempel eksportere bare innholdet i ett område som om det var en egen side. Du kan også «gå inn» i et område slik at redigeringsverktøyene bare virker der. Da kan du arbeide trygt uten å påvirke noe utenfor området.
 
-## Creating Areas
+## Opprett områder
 
-With the [<Monitor className="inline-icon"/> Area tool](../tools/area) selected, draw a rectangle anywhere on the canvas to define a new area. If you do not have the Area tool on your toolbar, see [Customizing the Toolbar](../intro#customizing-the-toolbar).
+Velg [<Monitor className="inline-icon"/> områdeverktøyet](../tools/area) og tegn et rektangel hvor som helst på lerretet for å definere et nytt område. Hvis områdeverktøyet mangler på verktøylinjen, kan du se [Tilpasse verktøylinjen](../intro#customizing-the-toolbar).
 
-After creating an area, you can activate its features using the [Context Menu](#the-context-menu).
+Når du har opprettet et område, kan du aktivere funksjonene via [hurtigmenyen](#the-context-menu).
 
-## The Context Menu \{#the-context-menu\}
+## Hurtigmenyen \{#the-context-menu\}
 
 <Tabs syncKey="platform">
-    <TabItem label="Desktop">
-    You can open the context menu by either right-clicking an area or using the <Monitor className="inline-icon"/> Area section of the Navigator on the left side of the screen.
+    <TabItem label="Datamaskin">
+    Du kan åpne hurtigmenyen ved å høyreklikke på et område eller bruke delen <Monitor className="inline-icon"/> Områder i navigasjonspanelet til venstre på skjermen.
     </TabItem>
-    <TabItem label="Tablet">
-    You can open the context menu by either long-tapping an area or using the <Monitor className="inline-icon"/> Area section of the Navigator on the left side of the screen.
+    <TabItem label="Nettbrett">
+    Du kan åpne hurtigmenyen ved å trykke og holde på et område eller bruke delen <Monitor className="inline-icon"/> Områder i navigasjonspanelet til venstre på skjermen.
     </TabItem>
-    <TabItem label="Mobile">
-    You can open the context menu by either long-tapping an area or using the <Monitor className="inline-icon"/> Area section in the <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly menu.
+    <TabItem label="Mobil">
+    Du kan åpne hurtigmenyen ved å trykke og holde på et område eller bruke delen <Monitor className="inline-icon"/> Områder i navigasjonspanelet i <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly-menyen.
     </TabItem>
 </Tabs>
 
-The context menu has the following options:
+Hurtigmenyen har følgende valg:
 
-- <TextT className="inline-icon"/> `Rename` - Change the name of the area.
-- <SignIn className="inline-icon"/> `Enter the area` - Activate the area, restricting edits to only the contents contained in the area. After entering an area, select this option again to exit it.
-- <Trash className="inline-icon"/> `Delete` - Delete the area. This does **not** delete the content within the area.
-- <Faders className="inline-icon"/> `Properties` - Change the dimensions of the area.
-- <Folder className="inline-icon"/> `Change collection` - Change which [collection](../tools/collection) the area belongs to.
-- <Stack className="inline-icon"/> `Convert to layer` - Move the contents of the area to a new [layer](../layers).
-- <Export className="inline-icon"/> `Export` - Export the content of the selected area. See [Exporting](../exporting/) for other output formats.
-- <PlusCircle className="inline-icon"/> `Add to pack` - Add the area to a [pack](../pack).
+- <TextT className="inline-icon"/> `Rename` – Endre navnet på området.
+- <SignIn className="inline-icon"/> `Enter the area` – Aktiver området slik at du bare kan redigere innholdet i det. Velg dette alternativet på nytt for å gå ut av området.
+- <Trash className="inline-icon"/> `Delete` – Slett området. Innholdet i området slettes **ikke**.
+- <Faders className="inline-icon"/> `Properties` – Endre størrelsen på området.
+- <Folder className="inline-icon"/> `Change collection` – Endre hvilken [samling](../tools/collection) området tilhører.
+- <Stack className="inline-icon"/> `Convert to layer` – Flytt innholdet i området til et nytt [lag](../layers).
+- <Export className="inline-icon"/> `Export` – Eksporter innholdet i det valgte området. Se [Eksport](../exporting/) for andre utdataformater.
+- <PlusCircle className="inline-icon"/> `Add to pack` – Legg til området i en [pakke](../pack).
 
-## Exiting an Area
+## Gå ut av et område
 
-After entering an area, you can leave it by doing any of the following:
+Når du har gått inn i et område, kan du gå ut på en av disse måtene:
 
-- Tap the <SignOut className="inline-icon"/> button in the app bar.
-- Tap the <SignOut className="inline-icon"/> button in the <Monitor className="inline-icon"/> Area section of the Navigator.
-- Select the <Monitor className="inline-icon"/> Area tool, open the context menu, and then tap <SignOut className="inline-icon"/> Exit the Area.
+- Trykk på knappen <SignOut className="inline-icon"/> på applinjen.
+- Trykk på knappen <SignOut className="inline-icon"/> i delen <Monitor className="inline-icon"/> Områder i navigasjonspanelet.
+- Velg <Monitor className="inline-icon"/> områdeverktøyet, åpne hurtigmenyen og trykk på <SignOut className="inline-icon"/> Gå ut av området.
 
-## Configuring the Area Tool
+## Konfigurer områdeverktøyet
 
-You can configure the Area tool by selecting the <Monitor className="inline-icon"/> Area tool in the toolbar and then clicking it again. See [Area Tool: Configuration](../tools/area#configuration) for more information.
+Du kan konfigurere områdeverktøyet ved å velge <Monitor className="inline-icon"/> områdeverktøyet på verktøylinjen og deretter klikke på det igjen. Se [Konfigurere områdeverktøyet](../tools/area#configuration) for mer informasjon.

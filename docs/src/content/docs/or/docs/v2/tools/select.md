@@ -1,37 +1,37 @@
 ---
-title: Select tool
+title: ଚୟନ କରନ୍ତୁ ଉପକରଣ
 ---
 
-Use the Select tool to choose one or more canvas elements, then move, resize, or open their [Context menu](../../context_menu). Choose **Rectangle** mode to drag a rectangular selection region or **Lasso** mode to draw around irregular content.
+ଚୟନ ଉପକରଣରେ କ୍ୟାନଭାସ୍ର ଗୋଟିଏ ବା ଅଧିକ ଉପାଦାନ ବାଛି ଘୁଞ୍ଚାନ୍ତୁ, ଆକାର ବଦଳାନ୍ତୁ ବା ସେଗୁଡ଼ିକର [ପ୍ରସଙ୍ଗ ମେନୁ](../../context_menu) ଖୋଲନ୍ତୁ। ଆୟତାକାର ଚୟନ ଅଞ୍ଚଳ ଟାଣିବାକୁ **ଆୟତକ୍ଷେତ୍ର** ମୋଡ୍ ବା ଅନିୟମିତ ବିଷୟବସ୍ତୁ ଚାରିପଟେ ଆଙ୍କିବାକୁ **ଲାସୋ** ମୋଡ୍ ବାଛନ୍ତୁ।
 
-After selecting an element, open its properties to edit values such as position and rotation. The context menu offers clipboard, arranging, layer, collection, and export actions. If you long press an empty part of the canvas, you can paste clipboard content at that position.
+ଉପାଦାନ ବାଛିବା ପରେ ଅବସ୍ଥାନ ଓ ଘୂର୍ଣ୍ଣନ ପରି ମାନ ବଦଳାଇବାକୁ ତାହାର ଗୁଣଧର୍ମ ଖୋଲନ୍ତୁ। ପ୍ରସଙ୍ଗ ମେନୁରେ କ୍ଲିପ୍‌ବୋର୍ଡ, ସଜାଣି, ସ୍ତର, ସଂଗ୍ରହ ଓ ରପ୍ତାନି କାମ କରିପାରିବେ। କ୍ୟାନଭାସ୍ର ଖାଲି ଅଂଶ ଚାପି ଧରିଲେ ସେଠି କ୍ଲିପ୍‌ବୋର୍ଡର ବିଷୟବସ୍ତୁ ଲଗାଇପାରିବେ।
 
-## Configuration
+## ସେଟିଂସ୍
 
-| Property              |     Default    | ଵର୍ଣ୍ଣନା                                                                                                    |
-| --------------------- | :------------: | ----------------------------------------------------------------------------------------------------------- |
-| Mode                  |       ଆୟତ      | Mode of selection. Valid are Rectangle and Lasso                                            |
-| Hit mode              | Touch anywhere | [Hit shapes mode](#hit-mode)                                                                                |
-| Proportional resizing |        —       | Expand this section to choose which parts of selected elements should scale proportionally. |
+| ଗୁଣ                      |             ଡିଫଲ୍ଟ            | ଵର୍ଣ୍ଣନା                                                                         |
+| ------------------------ | :---------------------------: | -------------------------------------------------------------------------------- |
+| ମୋଡ୍                     |              ଆୟତ              | ଚୟନ ମୋଡ୍। ଆୟତକ୍ଷେତ୍ର ଓ ଲାସୋ ବୈଧ                                                  |
+| ସ୍ପର୍ଶ ଚିହ୍ନଟ ମୋଡ୍       | ଯେକୌଣସି ସ୍ଥାନରେ ସ୍ପର୍ଶ କରନ୍ତୁ | [ଆକୃତି ସ୍ପର୍ଶ ମୋଡ୍](#hit-mode)                                                   |
+| ଆନୁପାତିକ ଆକାର ପରିବର୍ତ୍ତନ |               —               | ବାଛିଥିବା ଉପାଦାନର କେଉଁ ଅଂଶ ସମାନ ଅନୁପାତରେ ବଦଳିବ ବାଛିବାକୁ ଏହି ବିଭାଗ ବିସ୍ତାର କରନ୍ତୁ। |
 
-The **Proportional resizing** section contains two independent options:
+**ଆନୁପାତିକ ଆକାର ପରିବର୍ତ୍ତନ** ବିଭାଗରେ ଦୁଇଟି ସ୍ୱାଧୀନ ବିକଳ୍ପ ଅଛି:
 
-| Option              | Default | ବିବରଣୀ                                                                                                                       |
-| ------------------- | :-----: | ---------------------------------------------------------------------------------------------------------------------------- |
-| Keep aspect ratio   |   Off   | Preserve the selected elements' proportions when resizing. Hold Shift to constrain when off. |
-| Scale stroke widths |   Off   | Scale the width of element strokes proportionally when resizing.                                             |
+| ବିକଳ୍ପ                     | ଡିଫଲ୍ଟ | ବିବରଣୀ                                                                                           |
+| -------------------------- | :----: | ------------------------------------------------------------------------------------------------ |
+| ଲମ୍ବ ଓ ଓସାର ଅନୁପାତ ରଖନ୍ତୁ  |  ବନ୍ଦ  | ଆକାର ବଦଳାଇବାବେଳେ ବାଛିଥିବା ଉପାଦାନର ଅନୁପାତ ବଜାୟ ରଖନ୍ତୁ। ବନ୍ଦ ଥିଲେ ସୀମିତ ରଖିବାକୁ Shift ଦବାଇ ଧରନ୍ତୁ। |
+| ଗାର ଓସାର ଅନୁପାତରେ ବଦଳାନ୍ତୁ |  ବନ୍ଦ  | ଆକାର ବଦଳାଇବାବେଳେ ଉପାଦାନର ଗାର ମୋଟେଇ ଆନୁପାତିକ ଭାବେ ବଦଳାନ୍ତୁ।                                       |
 
-The lock control in the selection outline constrains movement only. It does not affect aspect-ratio preservation.
+ଚୟନ ବାହ୍ୟରେଖାର ଲକ୍ ନିୟନ୍ତ୍ରକ କେବଳ ଗତି ସୀମିତ କରେ। ଏହା ପ୍ରସ୍ଥ ଓ ଉଚ୍ଚତା ଅନୁପାତ ବଜାୟ ରଖିବାରେ ପ୍ରଭାବ ପକାଏ ନାହିଁ।
 
-### Hit mode {#hit-mode}
+### ସ୍ପର୍ଶ ଚିହ୍ନଟ ମୋଡ୍ {#hit-mode}
 
-Defines which part of an element needs to be touched for it to be selected.
+ଉପାଦାନ ବାଛିବାକୁ ତାହାର କେଉଁ ଅଂଶ ସ୍ପର୍ଶ କରିବାକୁ ହେବ ନିର୍ଦ୍ଧାରଣ କରେ।
 
-Note that Touch edges and Touch anywhere are only relevant for [shapes](../shape)
-and [polygons](../polygon).
+ମନେ ରଖନ୍ତୁ, ଧାର ସ୍ପର୍ଶ ଓ ଯେକୌଣସି ସ୍ଥାନରେ ସ୍ପର୍ଶ କେବଳ [ଆକୃତି](../shape)
+ଓ [ବହୁଭୁଜ](../polygon) ପାଇଁ ପ୍ରଯୁଜ୍ୟ।
 
-|                          Mode | ବିବରଣୀ                                                                                      |
-| ----------------------------: | :------------------------------------------------------------------------------------------ |
-|                Full Selection | The selected area needs to fully enclose the element.                       |
-|    Select when touching edges | The shape will be selected when the selected area intersects any edge.      |
-| Select when touching anywhere | The shape will be selected when any part of it is inside the selected area. |
+|                         ମୋଡ୍ | ବିବରଣୀ                                                    |
+| ---------------------------: | :-------------------------------------------------------- |
+|               ସମ୍ପୂର୍ଣ୍ଣ ଚୟନ | ବାଛିଥିବା ଅଞ୍ଚଳରେ ପୂରା ଉପାଦାନ ରହିବା ଦରକାର।                 |
+|           ଧାର ଛୁଇଁଲେ ବାଛନ୍ତୁ | ବାଛିଥିବା ଅଞ୍ଚଳ କୌଣସି ଧାର କାଟିଲେ ଆକୃତି ବଛାହେବ।             |
+| ଯେକୌଣସି ସ୍ଥାନ ଛୁଇଁଲେ ବାଛନ୍ତୁ | ବାଛିଥିବା ଅଞ୍ଚଳ ଭିତରେ ଆକୃତିର ଯେକୌଣସି ଅଂଶ ଥିଲେ ତାହା ବଛାହେବ। |

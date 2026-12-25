@@ -1,5 +1,5 @@
 ---
-title: Introduction
+title: Pendahuluan
 ---
 
 import {
@@ -22,167 +22,167 @@ import {
 import { Tabs, TabItem } from "@astrojs/starlight/components";
 import logo from "/public/img/logo.svg";
 
-![Banner](/img/banner.png)
+![Spanduk](/img/banner.png)
 
 ---
 
-> Welcome to Butterfly, the open-source note app.
+> Selamat datang di Butterfly, aplikasi catatan sumber terbuka.
 
-Butterfly is a note-taking app that aims for a unified experience across all platforms. It provides a simple UI with powerful customization.
+Butterfly adalah aplikasi pencatatan yang dirancang untuk memberikan pengalaman seragam di semua platform. Antarmukanya sederhana dan dapat disesuaikan secara leluasa.
 
-## Getting started
+## Memulai
 
-> You can use the sidebar to navigate quickly through this wiki.
+> Gunakan bilah sisi untuk menjelajahi wiki ini dengan cepat.
 
-To start working on the app, you have two options:
+Ada dua cara untuk mulai menggunakan aplikasi.
 
-1. [Download](/downloads) the app version that is appropriate for your platform. Butterfly can run on most mobile, desktop, and web platforms.
-2. Use the [web version](https://web.butterfly.linwood.dev) if you cannot find your platform or if you don't want to install the app. See [here](../storage#web) for information about file storage on the web version.
+1. [Unduh](/downloads) versi aplikasi yang sesuai dengan platform Anda. Butterfly dapat berjalan di sebagian besar platform seluler, desktop, dan web.
+2. Gunakan [versi web](https://web.butterfly.linwood.dev) jika platform Anda tidak tercantum atau Anda tidak ingin memasang aplikasi. Lihat [di sini](../storage#web) untuk informasi tentang penyimpanan berkas di versi web.
 
-> Once you open the app, continue reading.
+> Setelah membuka aplikasi, lanjutkan membaca.
 
-## The Home View
+## Tampilan beranda
 
-<Tabs syncKey="platform">
+<Tabs syncKey="Platform">
   <TabItem label="Desktop">
 
-    ![Welcome screen](@assets/img/main.png)
-    The top of the screen holds the update banner, a link to this documentation, and the <Gear className="inline-icon" /> Settings button. Finally, to the right of the <Gear className="inline-icon" /> Settings button, you have a drop-down menu for controlling when the update banner will appear (always/never/on updates).
+    ![Layar sambutan](@assets/img/main.png)
+    Di bagian atas layar terdapat spanduk pembaruan, tautan ke dokumentasi ini, dan tombol <Gear className="inline-icon" /> Pengaturan. Terakhir, di sebelah kanan tombol <Gear className="inline-icon" /> Pengaturan, ada menu tarik-turun untuk mengatur kapan spanduk pembaruan muncul (selalu/tidak pernah/hanya saat pembaruan).
 
-    The Files section is the main area to the left. Here, you can do the following operations:
-    * Select the display type (<GridFour className="inline-icon" /> Grid or <List className="inline-icon" /> List)
-    * Select the [source storage](../storage) of the files
-    * Sort the display order of the files
-    * Add a folder, file, template, or import files by clicking the <Plus className="inline-icon" /> plus sign
-    * Switch to a different directory by typing in the <Folder className="inline-icon" /> Location field
-    * Search for files
+    Bagian Berkas menempati area utama di sebelah kiri. Di sini Anda dapat melakukan hal berikut.
+    * Memilih jenis tampilan (<GridFour className="inline-icon" /> Kisi atau <List className="inline-icon" /> Daftar)
+    * Memilih [penyimpanan sumber](../storage) berkas
+    * Urutkan berkas
+    * Menambahkan folder, berkas, atau templat maupun mengimpor berkas dengan mengeklik tanda tambah <Plus className="inline-icon" />
+    * Beralih ke direktori lain dengan mengetik di kolom <Folder className="inline-icon" /> Lokasi
+    * Cari berkas
 
-    Finally, to the right, you have Quickstart. It shows your favorite templates, or the built-in Light and Dark templates when you have not chosen favorites. Use its wrench button to browse and manage templates.
+    Terakhir, di sebelah kanan terdapat bagian Mulai cepat. Bagian ini menampilkan templat favorit Anda, atau templat bawaan Terang dan Gelap jika belum ada favorit. Gunakan tombol kunci pas untuk menjelajahi dan mengelola templat.
 
   </TabItem>
   <TabItem label="Seluler">
 
-    When opening Butterfly on a mobile device, you will be presented with a screen like this:
-    ![Welcome screen first part](welcome_screen_mobile_1.png)
-    At the top of the screen you will see the release name and a link to the release notes and documentation.
+    Saat membuka Butterfly di perangkat seluler, Anda akan melihat layar seperti ini.
+    ![Bagian pertama layar sambutan](welcome_screen_mobile_1.png)
+    Di bagian atas layar terdapat nama rilis serta tautan ke catatan rilis dan dokumentasi.
 
-    Below those, you can find Quickstart with your favorite templates, or the built-in Light and Dark templates when you have not chosen favorites. Below the templates, you will see your recent files.
+    Di bawahnya ada bagian Mulai cepat berisi templat favorit Anda, atau templat bawaan Terang dan Gelap jika belum ada favorit. Di bawah templat, Anda akan melihat berkas terbaru.
 
-    Clicking on the files tab at the bottom will bring you to the file list:
+    Klik tab Berkas di bagian bawah untuk membuka daftar berkas.
     \
-    ![Welcome screen second part](welcome_screen_mobile_2.png)
-    Here, you can do the following operations:
-    * Select the display type (<GridFour className="inline-icon" /> Grid or <List className="inline-icon" /> List)
-    * Reload the file list
-    * Select the [source storage](../storage) of the files
-    * Sort the display order of the files
-    * Add a folder, file, template, or import files by clicking the <Plus className="inline-icon" /> plus sign
-    * Switch to a different directory by typing in the <Folder className="inline-icon" /> Location field
-    * Search for files
+    ![Bagian kedua layar sambutan](welcome_screen_mobile_2.png)
+    Di sini Anda dapat melakukan hal berikut.
+    * Memilih jenis tampilan (<GridFour className="inline-icon" /> Kisi atau <List className="inline-icon" /> Daftar)
+    * Muat ulang daftar berkas
+    * Memilih [penyimpanan sumber](../storage) berkas
+    * Urutkan berkas
+    * Menambahkan folder, berkas, atau templat maupun mengimpor berkas dengan mengeklik tanda tambah <Plus className="inline-icon" />
+    * Beralih ke direktori lain dengan mengetik di kolom <Folder className="inline-icon" /> Lokasi
+    * Cari berkas
 
   </TabItem>
 </Tabs>
 
-Once you open a document by selecting a template or an existing file, you will get to the **Document View**.
+Setelah membuka dokumen dengan memilih templat atau berkas yang ada, Anda masuk ke **Tampilan dokumen**.
 
-## The Document View
+## Tampilan dokumen
 
-![Document View](@assets/img/main.png)
+![Tampilan dokumen](@assets/img/main.png)
 
-You can return from the document view to the document list with the back action of your device. As with the home view, the document display changes based on your device.
+Gunakan tindakan kembali pada perangkat untuk kembali dari tampilan dokumen ke daftar dokumen. Seperti beranda, tampilan dokumen menyesuaikan perangkat Anda.
 
-<Tabs syncKey="platform">
+<Tabs syncKey="Platform">
   <TabItem label="Desktop">
 
-    In the top-left of the screen, you have the file bar:\
-    ![file_bar](document_view_file_bar.png)
+    Di kiri atas layar terdapat bilah berkas.\
+    ![Bilah berkas](document_view_file_bar.png)
 
-    This holds, from left to right:
+    Dari kiri ke kanan, bilah ini memuat item berikut.
 
-    * The <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly button, which opens the menu.
-    * The Name field, which displays the name of the note. You can rename the note by typing a new name into the field and saving the note.
-    * The <FloppyDisk className="inline-icon" /> Save button. You can enable auto-saving and optionally disable this button by going to Settings → Behaviors → Autosave.
-    * The <MagnifyingGlass className="inline-icon" /> Search button, which allows you to search for elements within the note.
+    * Tombol <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly untuk membuka menu.
+    * Kolom Nama yang menampilkan nama catatan. Untuk mengganti nama catatan, ketik nama baru di kolom ini lalu simpan catatan.
+    * Tombol <FloppyDisk className="inline-icon" /> Simpan. Anda dapat mengaktifkan penyimpanan otomatis dan, jika mau, menonaktifkan tombol ini melalui Pengaturan → Perilaku → Simpan otomatis.
+    * Tombol <MagnifyingGlass className="inline-icon" /> Cari untuk mencari elemen dalam catatan.
 
   </TabItem>
   <TabItem label="Seluler">
 
-    At the top of the screen, you have the file bar:\
-    ![file_bar](document_view_file_bar.png)
+    Di bagian atas layar terdapat bilah berkas.\
+    ![Bilah berkas](document_view_file_bar.png)
 
-    This holds, from left to right:
+    Dari kiri ke kanan, bilah ini memuat item berikut.
 
-    * The <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly button, which opens the menu.
-    * The Name field, which displays the name of the note. You can rename the note by typing a new name into the field and saving the note.
-    * The <FloppyDisk className="inline-icon" /> Save button. You can enable auto-saving and optionally disable this button by going to Settings → Behaviors → Autosave.
-    * The <MagnifyingGlass className="inline-icon" /> Search button, which allows you to search for elements within the note.
+    * Tombol <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly untuk membuka menu.
+    * Kolom Nama yang menampilkan nama catatan. Untuk mengganti nama catatan, ketik nama baru di kolom ini lalu simpan catatan.
+    * Tombol <FloppyDisk className="inline-icon" /> Simpan. Anda dapat mengaktifkan penyimpanan otomatis dan, jika mau, menonaktifkan tombol ini melalui Pengaturan → Perilaku → Simpan otomatis.
+    * Tombol <MagnifyingGlass className="inline-icon" /> Cari untuk mencari elemen dalam catatan.
 
   </TabItem>
 </Tabs>
 
-### The Toolbar
+### Bilah alat
 
-<Tabs syncKey="platform">
+<Tabs syncKey="Platform">
   <TabItem label="Desktop">
 
-    In the top-right of the screen, you have the toolbar:\
-    ![toolbar](document_view_toolbar.png)
+    Di kanan atas layar terdapat bilah alat.\
+    ![Bilah alat](document_view_toolbar.png)
 
-    By default, this bar has:
+    Secara bawaan, bilah ini memuat item berikut.
 
-    * The [<ScribbleLoop className="inline-icon" /> Lasso Select tool](../tools/select)
-    * The [<Pen className="inline-icon" /> Pen tool](../tools/pen)
-    * The [<Path className="inline-icon" /> Path Erase tool](../tools/eraser)
-    * The [<ArrowCounterClockwise className="inline-icon" /> Undo](../tools/undo) and [<ArrowClockwise className="inline-icon" /> Redo](../tools/redo) buttons
-    * The [<Hand className="inline-icon" /> Hand tool](../tools/hand).
+    * [<ScribbleLoop className="inline-icon" /> Alat Pilih dengan laso](../tools/select)
+    * [<Pen className="inline-icon" /> Alat Pena](../tools/pen)
+    * [<Path className="inline-icon" /> Alat penghapus jalur](../tools/eraser)
+    * Tombol [<ArrowCounterClockwise className="inline-icon" /> Urungkan](../tools/undo) dan [<ArrowClockwise className="inline-icon" /> Ulangi](../tools/redo)
+    * [<Hand className="inline-icon" /> Alat Tangan](../tools/hand).
 
-    Then you have the <Plus className="inline-icon" /> button to add elements to the tool bar, the <Wrench className="inline-icon" /> button to configure the document, and finally the <Lock className="inline-icon" /> tool to lock the zoom and/or the position of the screen. If some of the elements on the toolbar are not visible to you, click and drag (or swipe) left or right to reveal further tools.
+    Selanjutnya ada tombol <Plus className="inline-icon" /> untuk menambahkan elemen ke bilah alat, tombol <Wrench className="inline-icon" /> untuk mengatur dokumen, serta alat <Lock className="inline-icon" /> untuk mengunci zum, posisi layar, atau keduanya. Jika sebagian item bilah alat tidak terlihat, klik dan seret atau usap ke kiri atau kanan untuk melihat alat lainnya.
 
   </TabItem>
   <TabItem label="Seluler">
 
-    At the bottom of the screen, you have the toolbar:\
-    ![toolbar](document_view_toolbar.png)
+    Di bagian bawah layar terdapat bilah alat.\
+    ![Bilah alat](document_view_toolbar.png)
 
-    By default, this bar has:
+    Secara bawaan, bilah ini memuat item berikut.
 
-    * The [<ScribbleLoop className="inline-icon" /> Lasso Select tool](../tools/select)
-    * The [<Pen className="inline-icon" /> Pen tool](../tools/pen)
-    * The [<Path className="inline-icon" /> Path Erase tool](../tools/eraser)
-    * The [<ArrowCounterClockwise className="inline-icon" /> Undo](../tools/undo) and [<ArrowClockwise className="inline-icon" /> Redo](../tools/redo) buttons
-    * The [<Hand className="inline-icon" /> Hand tool](../tools/hand).
+    * [<ScribbleLoop className="inline-icon" /> Alat Pilih dengan laso](../tools/select)
+    * [<Pen className="inline-icon" /> Alat Pena](../tools/pen)
+    * [<Path className="inline-icon" /> Alat penghapus jalur](../tools/eraser)
+    * Tombol [<ArrowCounterClockwise className="inline-icon" /> Urungkan](../tools/undo) dan [<ArrowClockwise className="inline-icon" /> Ulangi](../tools/redo)
+    * [<Hand className="inline-icon" /> Alat Tangan](../tools/hand).
 
-    Then you have the <Plus className="inline-icon" /> button to add elements to the tool bar, the <Wrench className="inline-icon" /> button to configure the document, and finally the <Lock className="inline-icon" /> tool to lock the zoom and/or the position of the screen. If some of the elements on the toolbar are not visible to you, swipe left or right to reveal further tools.
+    Selanjutnya ada tombol <Plus className="inline-icon" /> untuk menambahkan elemen ke bilah alat, tombol <Wrench className="inline-icon" /> untuk mengatur dokumen, serta alat <Lock className="inline-icon" /> untuk mengunci zum, posisi layar, atau keduanya. Jika sebagian item bilah alat tidak terlihat, usap ke kiri atau kanan untuk melihat alat lainnya.
 
   </TabItem>
 </Tabs>
 
-#### Customizing the Toolbar \{#customizing-the-toolbar}
+#### Menyesuaikan bilah alat \{#customizing-the-toolbar\}
 
-<Tabs syncKey="platform">
+<Tabs syncKey="Platform">
   <TabItem label="Desktop">
 
-    To add more tools to the toolbar, click the <Plus className="inline-icon" /> Add button. In the Add menu, you can use the search bar or filters to find the tool you are looking for. For more information, see [Add](../add).
+    Untuk menambah alat ke bilah alat, klik tombol <Plus className="inline-icon" /> Tambah. Di menu Tambah, gunakan bilah pencarian atau filter untuk menemukan alat yang diinginkan. Untuk informasi selengkapnya, lihat [Tambah](../add).
 
-    To reorder the tools on your toolbar, first select a tool and then click-and-drag it to a new position. Some input methods have shortcuts to quickly switch to tools based on their position on the toolbar, which can be [configured](../shortcuts#tool-activators).
+    Untuk mengubah urutan alat di bilah alat, pilih alat, lalu klik dan seret ke posisi baru. Beberapa metode masukan memiliki pintasan yang dapat [diatur](../shortcuts#tool-activators) untuk beralih alat dengan cepat berdasarkan posisinya di bilah alat.
 
-    Many tools have a configuration menu, which allows you to change settings about how the tool behaves. To open this menu, first select a tool in the toolbar and then click it again.
+    Banyak alat memiliki menu konfigurasi untuk mengubah cara kerja alat. Untuk membuka menu ini, pilih alat di bilah alat lalu klik lagi.
 
   </TabItem>
   <TabItem label="Seluler">
 
-    To add more tools to the toolbar, tap the <Plus className="inline-icon" /> Add button. In the Add menu, you can use the search bar or filters to find the tool you are looking for. For more information, see [Add](../add).
+    Untuk menambah alat ke bilah alat, ketuk tombol <Plus className="inline-icon" /> Tambah. Di menu Tambah, gunakan bilah pencarian atau filter untuk menemukan alat yang diinginkan. Untuk informasi selengkapnya, lihat [Tambah](../add).
 
-    To reorder the tools on your toolbar, first select a tool and then long-tap and drag it to a new position. Some input methods have shortcuts to quickly switch to tools based on their position on the toolbar, which can be [configured](../shortcuts#tool-activators).
+    Untuk mengubah urutan alat di bilah alat, pilih alat, lalu tekan lama dan seret ke posisi baru. Beberapa metode masukan memiliki pintasan yang dapat [diatur](../shortcuts#tool-activators) untuk beralih alat dengan cepat berdasarkan posisinya di bilah alat.
 
-    Many tools have a configuration menu, which allows you to change settings about how the tool behaves. To open this menu, first select a tool in the toolbar and then tap it again.
+    Banyak alat memiliki menu konfigurasi untuk mengubah cara kerja alat. Untuk membuka menu ini, pilih alat di bilah alat lalu ketuk lagi.
 
   </TabItem>
 </Tabs>
 
-## What to do next
+## Langkah berikutnya
 
-* [Add tools and imports](../add/) to customize the toolbar.
-* [Import a document or image](../importing/) into your note.
-* [Organize pages](../pages/) or create [areas](../areas/) within a page.
-* [Export your work](../exporting/) as a Butterfly file, image, SVG, PDF, or Xournal++ file.
+* [Tambahkan alat dan opsi impor](../add/) untuk menyesuaikan bilah alat.
+* [Impor dokumen atau gambar](../importing/) ke dalam catatan Anda.
+* [Atur halaman](../pages/) atau buat [area](../areas/) di dalam halaman.
+* [Ekspor hasil kerja Anda](../exporting/) sebagai berkas Butterfly, gambar, SVG, PDF, atau berkas Xournal++.

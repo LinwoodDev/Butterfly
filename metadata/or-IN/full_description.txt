@@ -1,11 +1,11 @@
-Butterfly is an open-source app for people who think better with space around their ideas. Instead of writing everything from top to bottom on a fixed page, you get an endless workspace where you can place notes, sketches, diagrams, images, and documents wherever they make sense.
+ନିଜ ଭାବନାକୁ ବିସ୍ତାର କରିବା ପାଇଁ ଖୋଲା ଜାଗା ଚାହୁଁଥିବା ଲୋକଙ୍କ ପାଇଁ Butterfly ଏକ ମୁକ୍ତ ଉତ୍ସର ଆପ୍। ପୃଷ୍ଠାର ସୀମା ଭିତରେ ଉପରୁ ତଳକୁ ଲେଖିବା ବଦଳରେ ଏହି ଅସୀମ କାର୍ଯ୍ୟକ୍ଷେତ୍ରରେ ଟିପ୍ପଣୀ, ରେଖାଚିତ୍ର, ନକ୍ସା, ଛବି ଓ ଦଲିଲ ଯେଉଁଠି ଚାହିଁବେ ରଖିପାରିବେ।
 
-Use it for class notes, meeting notes, research, math, worksheets, planning, whiteboarding, storyboards, product sketches, or any project that starts messy and needs room to grow. Write by hand with a stylus, touch, or mouse, type text and Markdown, add shapes and lines, place images and photos, import PDFs, SVGs, and image files, then export your work as PDF, SVG, images, or portable Butterfly files.
+ଶ୍ରେଣୀ ଓ ବୈଠକରେ ଟିପ୍ପଣୀ ନେବା, ଗବେଷଣା, ଗଣିତ, ଅଭ୍ୟାସପତ୍ର, ଯୋଜନା, ହ୍ୱାଇଟ୍‌ବୋର୍ଡରେ କାମ, ଚିତ୍ରରେ କାହାଣୀ ସଜାଇବା, ଉତ୍ପାଦର ନକ୍ସା ଓ ଧୀରେ ଧୀରେ ରୂପ ନେଉଥିବା ପ୍ରକଳ୍ପ ପାଇଁ ଏହାକୁ ବ୍ୟବହାର କରନ୍ତୁ। ଷ୍ଟାଇଲସ୍‌, ଆଙ୍ଗୁଠି ବା ମାଉସ୍‌ରେ ଲେଖନ୍ତୁ, ପାଠ୍ୟ ଓ Markdown ଟାଇପ୍ କରନ୍ତୁ, ଆକୃତି, ରେଖା ଓ ଫଟୋ ଯୋଡ଼ନ୍ତୁ, PDF, SVG ଓ ଛବି ଆମଦାନି କରି ନିଜ କାମକୁ PDF, SVG, ଛବି ବା ଅନ୍ୟ ଡିଭାଇସ୍‌କୁ ନେଇପାରୁଥିବା Butterfly ଫାଇଲ୍ ଭାବେ ରପ୍ତାନି କରନ୍ତୁ।
 
-Butterfly tries to stay out of your way while you work. Recent files, quick-start templates, search, folders, imports, page navigation, and tool settings are close when you need them, but the document stays at the center. You can begin with a plain page, ruled paper, a grid, dotted paper, music paper, or your own template.
+Butterfly ଆପଣଙ୍କୁ ବିନା ବାଧାରେ କାମ କରିବାକୁ ଦିଏ। ସଦ୍ୟ ବ୍ୟବହୃତ ଫାଇଲ୍, ଶୀଘ୍ର ଆରମ୍ଭ ପାଇଁ ଟେମ୍ପଲେଟ୍, ଖୋଜିବା ସୁବିଧା, ଫୋଲ୍ଡର, ଆମଦାନି, ପୃଷ୍ଠା ବଦଳାଇବା ଓ ଉପକରଣର ସେଟିଂସ୍ ସହଜରେ ମିଳେ, ତେଣୁ ଆପଣ ଦଲିଲରେ ଧ୍ୟାନ ଦେଇପାରିବେ। ଖାଲି ପୃଷ୍ଠା, ଗାର, ଘର, ବିନ୍ଦୁ ବା ସ୍ୱରଲିପି ଥିବା କାଗଜ କିମ୍ବା ନିଜ ଟେମ୍ପଲେଟ୍‌ରୁ ଆରମ୍ଭ କରନ୍ତୁ।
 
-As your document grows, Butterfly gives you ways to keep it understandable. Split work into pages and page folders, use layers, mark important places with areas and waypoints, save reusable parts in packs, and keep palettes and text styles ready for the next document. Almost everything you add remains editable, so you can move, resize, recolor, reorder, and refine your work later instead of starting over.
+ଦଲିଲ ବଡ଼ ହେଲେ ମଧ୍ୟ Butterfly ଏହାକୁ ସଜାଡ଼ି ରଖିବାରେ ସାହାଯ୍ୟ କରେ। ପୃଷ୍ଠାଗୁଡ଼ିକୁ ଫୋଲ୍ଡରରେ ରଖନ୍ତୁ, ସ୍ତର ବ୍ୟବହାର କରନ୍ତୁ, ଅଞ୍ଚଳ ଓ ମାର୍ଗବିନ୍ଦୁ ଦ୍ୱାରା ଜରୁରୀ ସ୍ଥାନ ଚିହ୍ନାନ୍ତୁ, ବାରମ୍ବାର ଦରକାର ହେଉଥିବା ଅଂଶ ପ୍ୟାକ୍‌ରେ ସାଇତନ୍ତୁ ଓ ପରବର୍ତ୍ତୀ ଦଲିଲ ପାଇଁ ରଙ୍ଗ ଓ ପାଠ୍ୟ ଶୈଳୀ ପ୍ରସ୍ତୁତ ରଖନ୍ତୁ। ପୁଣି ଆରମ୍ଭ ନ କରି ଆପଣ ପ୍ରାୟ ସବୁ ଅଂଶର ସ୍ଥାନ, ଆକାର, ରଙ୍ଗ ଓ କ୍ରମ ବଦଳାଇ ପରେ ଆହୁରି ସୁଧାରିପାରିବେ।
 
-Your files stay under your control. Work offline, store documents on your device, choose a different data directory, or connect WebDAV and Nextcloud if you want your own sync setup. There is no required account, no required subscription, and no required proprietary cloud.
+ନିଜ ଫାଇଲ୍ ଆପଣଙ୍କ ନିୟନ୍ତ୍ରଣରେ ରହେ। ଅଫ୍‌ଲାଇନ୍‌ରେ କାମ କରନ୍ତୁ, ଡିଭାଇସ୍‌ରେ ଦଲିଲ ସାଇତନ୍ତୁ, ତଥ୍ୟ ପାଇଁ ଅନ୍ୟ ଫୋଲ୍ଡର ବାଛନ୍ତୁ କିମ୍ବା WebDAV ଓ Nextcloud ସହ ନିଜେ ସିଙ୍କ୍ ବ୍ୟବସ୍ଥା କରନ୍ତୁ। କୌଣସି ଖାତା, ସଦସ୍ୟତା ବା ନିର୍ଦ୍ଦିଷ୍ଟ କ୍ଲାଉଡ୍ ସେବା ଦରକାର ନାହିଁ।
 
-Butterfly is free, community translated, available on phones, tablets, desktops, and the web, and developed in public under the AGPL-3.0 license.
+ଫୋନ୍, ଟାବଲେଟ୍, କମ୍ପ୍ୟୁଟର ଓ ୱେବ୍‌ରେ ମାଗଣାରେ ମିଳୁଥିବା Butterfly ସମୁଦାୟ ଦ୍ୱାରା ଅନୁବାଦିତ ଏବଂ AGPL-3.0 ଲାଇସେନ୍ସ ଅଧୀନରେ ଖୋଲା ଭାବେ ବିକଶିତ ହେଉଛି।

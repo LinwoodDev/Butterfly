@@ -6,17 +6,17 @@ title: Κοινότητα
 
 ## Ευχαριστίες
 
-Ιδιαίτερες ευχαριστίες απευθύνεται:
+Ευχαριστούμε ιδιαίτερα:
 
-- [Flutter](https://github.com/flutter/flutter) for providing this useful crossplatform ui framework
-- [window_manager](https://github.com/leanflutter/window_manager) for all this useful desktop window features
-- [Starlight](https://github.com/withastro/starlight) for an easy-to-use static react documentation framework
-- [Phosphor Icons](https://phosphoricons.com/) for the beautiful icons
+- Το [Flutter](https://github.com/flutter/flutter) για αυτό το χρήσιμο πλαίσιο ανάπτυξης διεπαφών για πολλές πλατφόρμες
+- Το [window_manager](https://github.com/leanflutter/window_manager) για όλες αυτές τις χρήσιμες λειτουργίες παραθύρων στην επιφάνεια εργασίας
+- Το [Starlight](https://github.com/withastro/starlight) για το εύχρηστο πλαίσιο δημιουργίας στατικής τεκμηρίωσης με React
+- Το [Phosphor Icons](https://phosphoricons.com/) για τα όμορφα εικονίδια
 
-Όλες οι άλλες άδειες χρήσης μπορείτε να βρείτε στις ρυθμίσεις.
+Θα βρείτε όλες τις άλλες άδειες χρήσης στις ρυθμίσεις.
 
 ## Χρήσιμοι σύνδεσμοι
 
 - [GitHub](https://github.com/LinwoodDev/Butterfly)
-- [Matrix](https://go.linwood.dev/matrix) (Recommended)
+- [Matrix](https://go.linwood.dev/matrix) (συνιστάται)
 - [Discord](https://go.linwood.dev/discord)

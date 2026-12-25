@@ -1,26 +1,26 @@
 ---
-title: Importing
+title: Importeren
 ---
 
-Butterfly can bring documents and media into an open note. Open **Add** in the document toolbar and choose an item in the **Import** section. The available entries depend on your device; the file picker can offer more formats than the quick entries shown in the catalog.
+In Butterfly kunt u documenten en media aan een geopende notitie toevoegen. Open **Toevoegen** op de documentwerkbalk en kies een optie onder **Importeren**. De beschikbare opties hangen af van uw apparaat. De bestandskiezer kan meer indelingen aanbieden dan de snelkoppelingen in de catalogus.
 
-## Choose a source
+## Een bron kiezen
 
-- **File** opens the file picker for supported documents and media. You can select multiple images and import them together.
-- **OneNote** selects a `.one` section or `.onepkg` notebook package. See the [OneNote guide](../onenote/) for export steps and conversion limits.
-- **Camera** captures an image on devices that provide a camera.
+- Met **Bestand** opent u de bestandskiezer voor ondersteunde documenten en media. U kunt meerdere afbeeldingen selecteren en samen importeren.
+- Met **OneNote** kiest u een `.one`-sectie of een notitieblokpakket in `.onepkg`-indeling. De [OneNote-handleiding](../onenote/) beschrijft de exportstappen en de beperkingen van de conversie.
+- Met **Camera** maakt u op apparaten met een camera een foto.
 
-The import workflow also supports Butterfly notes (`.bfly` and `.tbfly`), Xournal++ (`.xopp`), Markdown, images, SVG, and PDF. The [storage guide](../storage/#supported-file-types) explains the two Butterfly note formats.
+U kunt ook Butterfly-notities (`.bfly` en `.tbfly`), Xournal++ (`.xopp`), Markdown, afbeeldingen, SVG en PDF importeren. De [handleiding voor opslag](../storage/#supported-file-types) beschrijft de twee bestandsindelingen van Butterfly-notities.
 
-## Place content on the canvas
+## Inhoud op het canvas plaatsen
 
-1. Open the note where you want the content.
-2. Choose **Add → Import**, then select a source and file.
-3. Follow the import dialog. Some formats have additional options before you confirm.
-4. Place or adjust the imported content on the canvas as needed.
+1. Open de notitie waaraan u de inhoud wilt toevoegen.
+2. Kies **Toevoegen → Importeren** en selecteer de bron en het bestand.
+3. Volg de instructies in het importvenster. Bij sommige indelingen kunt u vóór het bevestigen extra opties instellen.
+4. Plaats de geïmporteerde inhoud op het canvas en pas deze zo nodig aan.
 
-For repeated imports of the same type, use the pin button beside an import entry in **Add**. The resulting toolbar tool starts that import when used on the canvas, at the position you choose. You can change its import type from the tool properties.
+Als u vaak hetzelfde bestandstype importeert, gebruikt u de vastmaakknop naast die importoptie onder **Toevoegen**. Het nieuwe gereedschap op de werkbalk start de import op de plek die u op het canvas aanwijst. Het importtype wijzigt u in de eigenschappen van het gereedschap.
 
-When selecting multiple images through **File** or an image import tool, Butterfly arranges them vertically in selection order. Place the group on the canvas in one step; each image remains separately editable afterward.
+Als u meerdere afbeeldingen selecteert via **Bestand** of een gereedschap voor het importeren van afbeeldingen, plaatst Butterfly ze in de volgorde van selectie onder elkaar. Plaats de groep in één keer op het canvas. Elke afbeelding blijft daarna apart bewerkbaar.
 
-An imported SVG is placed as an image rather than being converted into separate editable Butterfly shapes. If you need to keep editing the original Butterfly note, import or open a `.bfly` or `.tbfly` file instead. To produce files for another app, see [Exporting](../exporting/).
+Een geïmporteerde SVG wordt één afbeelding zonder afzonderlijk bewerkbare Butterfly-vormen. Als u de oorspronkelijke Butterfly-notitie wilt blijven bewerken, importeert of opent u het `.bfly`- of `.tbfly`-bestand. Zie [Exporteren](../exporting/) om bestanden voor een andere app te maken.

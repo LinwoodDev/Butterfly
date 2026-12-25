@@ -1,35 +1,35 @@
 ---
-title: Table tool
+title: Tablo
 ---
 
-Use the Table tool to add a grid of cells to the canvas. Add it from **Add → Surfaces**, select it, then tap or click an empty spot to create a table. The default table has three rows and three columns. Its initial size follows the row and column count unless you set a fixed width or height in the tool properties.
+Tablo aracıyla tuvale hücrelerden oluşan bir ızgara ekleyebilirsiniz. Aracı **Ekle → Yüzeyler** bölümünden ekleyip seçin. Ardından tablo oluşturmak için boş bir noktaya dokunun veya tıklayın. Varsayılan tabloda üç satır ve üç sütun vardır. Araç özelliklerinde sabit bir genişlik veya yükseklik ayarlamadığınız sürece ilk boyut satır ve sütun sayısına göre belirlenir.
 
-## Configure the tool
+## Aracı yapılandırma
 
-Select the Table tool again to open its properties. You can set the number of rows and columns, width and height, border color, stroke width and style, fill color, and whether its appearance depends on zoom. Use the [color picker](../../colors/) for border and fill colors. These settings apply to tables you create with that tool.
+Özelliklerini açmak için Tablo aracını yeniden seçin. Satır ve sütun sayısını, genişliği ve yüksekliği, kenarlık rengini, çizgi kalınlığını ve stilini, dolgu rengini ve görünümün yakınlaştırmaya göre değişip değişmeyeceğini ayarlayabilirsiniz. Kenarlık ve dolgu renklerini [renk seçiciyle](../../colors/) belirleyin. Bu ayarlar, söz konusu araçla oluşturduğunuz tablolara uygulanır.
 
-## Edit an existing table
+## Mevcut tabloyu düzenleme
 
-- Select a cell with the Table tool. Drag across cells to select a range.
-- Open a cell's context menu to insert a row above or below it, insert a column before or after it, or delete its row or column. A table must retain at least one row and one column.
-- Open **Properties** from the context menu to change the selected cell's fill, borders, row height, or column width. Changes to row height and column width affect the corresponding row or column.
-- Select a border line to edit the full line. Select the same line again to target one border segment. Open **Properties** to change its color, width, or stroke style.
-- Drag an internal border to resize adjacent rows or columns.
+- Tablo aracıyla bir hücre seçin. Bir aralık seçmek için hücrelerin üzerinde sürükleyin.
+- Bir hücrenin bağlam menüsünü açarak üstüne veya altına satır, soluna veya sağına sütun ekleyebilir ya da bulunduğu satırı veya sütunu silebilirsiniz. Tabloda en az bir satır ve bir sütun kalmalıdır.
+- Seçili hücrenin dolgusunu, kenarlıklarını, satır yüksekliğini veya sütun genişliğini değiştirmek için bağlam menüsünden **Özellikler** bölümünü açın. Satır yüksekliği ve sütun genişliğindeki değişiklikler ilgili satırın veya sütunun tamamını etkiler.
+- Bir kenarlık çizgisinin tamamını düzenlemek için çizgiyi seçin. Yalnızca bir bölümünü düzenlemek için aynı çizgiyi tekrar seçin. Rengini, kalınlığını veya çizgi stilini değiştirmek için **Özellikler** bölümünü açın.
+- Bitişik satır veya sütunları yeniden boyutlandırmak için bir iç kenarlığı sürükleyin.
 
-To change the whole table, select the table element and use its properties to change the row and column counts, border, and fill. Use the [Select tool](../select/) for moving or arranging the table with other canvas elements.
+Tablonun tamamını değiştirmek için tablo öğesini seçip özelliklerinden satır ve sütun sayılarını, kenarlığı ve dolguyu değiştirin. Tabloyu tuvaldeki diğer öğelerle birlikte taşımak veya sıralamak için [Seçim aracını](../select/) kullanın.
 
-The Table tool creates a visual grid. It does not provide spreadsheet formulas or text editing inside cells; add [labels](../label/) separately if you need text over a table.
+Tablo aracı görsel bir ızgara oluşturur. Elektronik tablo formüllerini veya hücre içinde metin düzenlemeyi desteklemez. Tablo üzerinde metin istiyorsanız ayrıca [etiketler](../label/) ekleyin.
 
 ## Yapılandırma
 
-These settings apply to new tables. Select an existing table to edit that element's properties.
+Bu ayarlar yeni tablolara uygulanır. Mevcut bir tablonun özelliklerini düzenlemek için tabloyu seçin.
 
-| Özellik               | Varsayılan            | Tanım                                                                                                                               |
-| --------------------- | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Rows                  | 3                     | Initial number of rows.                                                                                             |
-| Columns               | 3                     | Initial number of columns.                                                                                          |
-| Genişlik              | 0                     | Fixed table width; `0` uses the default width based on the columns.                                                 |
-| Yükseklik             | 0                     | Fixed table height; `0` uses the default height based on the rows.                                                  |
-| Kenar                 | Black, solid, width 1 | Color, width, and stroke style of table borders. Non-solid styles also expose dash and gap lengths. |
-| Dolgu                 | Şeffaf                | Table background color and alpha.                                                                                   |
-| Bağımlı yakınlaştırma | Kapalı                | Changes table creation size based on the zoom level.                                                                |
+| Özellik               | Varsayılan             | Tanım                                                                                                                                                          |
+| --------------------- | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Satırlar              | 3                      | Başlangıçtaki satır sayısı.                                                                                                                    |
+| Sütunlar              | 3                      | Başlangıçtaki sütun sayısı.                                                                                                                    |
+| Genişlik              | 0                      | Sabit tablo genişliği. `0` değeri sütun sayısına göre belirlenen varsayılan genişliği kullanır.                                |
+| Yükseklik             | 0                      | Sabit tablo yüksekliği. `0` değeri satır sayısına göre belirlenen varsayılan yüksekliği kullanır.                              |
+| Kenar                 | Siyah, düz, kalınlık 1 | Tablo kenarlıklarının rengi, kalınlığı ve çizgi stili. Kesikli çizgi stillerinde çizgi ve boşluk uzunlukları da ayarlanabilir. |
+| Dolgu                 | Şeffaf                 | Tablo arka planının rengi ve alfa değeri.                                                                                                      |
+| Bağımlı yakınlaştırma | Kapalı                 | Yeni tablonun boyutunu yakınlaştırma düzeyine göre değiştirir.                                                                                 |

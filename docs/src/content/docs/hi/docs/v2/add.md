@@ -2,22 +2,22 @@
 title: जोड़ें
 ---
 
-The **Add** button in the document toolbar opens a searchable catalog of tools and imports. Search by name, use the category sections, or filter by pack to find an item. You can mark tools as favorites so they appear together at the top of the catalog.
+दस्तावेज़ के टूलबार में **जोड़ें** बटन से टूल और आयात विकल्पों का कैटलॉग खुलता है, जिसमें आप खोज कर सकते हैं। आइटम ढूँढने के लिए नाम से खोजें, श्रेणियाँ देखें या पैक के आधार पर फ़िल्टर करें। टूल को पसंदीदा के रूप में चिह्नित करके आप उन्हें कैटलॉग में सबसे ऊपर एक साथ देख सकते हैं।
 
-## Add a tool
+## टूल जोड़ें
 
-Choose a tool to place it on the toolbar. Most tools become active immediately. Select the active tool again to open its properties. Drag tools on the toolbar to reorder them. See the [tool overview](../tools/) for how tools work and the individual tool guides for their settings.
+किसी टूल को टूलबार में रखने के लिए उसे चुनें। ज़्यादातर टूल तुरंत सक्रिय हो जाते हैं। सक्रिय टूल के गुण खोलने के लिए उसे फिर से चुनें। टूलबार में टूल खींचकर उनका क्रम बदलें। टूल कैसे काम करते हैं, इसके लिए [टूल का परिचय](../tools/) और उनकी सेटिंग्स के लिए अलग-अलग टूल की गाइड देखें।
 
-The catalog groups tools by what they do:
+कैटलॉग में टूल उनके काम के आधार पर इन समूहों में बँटे हैं:
 
-- **Normal tools** draw or edit content on the canvas.
-- **Surface tools** create shapes, textures, [tables](../tools/table/), and other rectangular content.
-- **View tools** change how you interact with the canvas.
-- **Import tools** bring content into the document. See [Importing](../importing/).
-- **Action tools** run when selected, such as Undo or Redo. Use the play button on a catalog item to run it once without adding it to the toolbar.
+- **सामान्य टूल** कैनवस पर सामग्री बनाते या संपादित करते हैं।
+- **सतह टूल** आकृतियाँ, बनावट, [तालिकाएँ](../tools/table/) और दूसरी आयताकार सामग्री बनाते हैं।
+- **दृश्य टूल** कैनवस पर काम करने का तरीका बदलते हैं।
+- **आयात टूल** दस्तावेज़ में सामग्री लाते हैं। [आयात करना](../importing/) देखें।
+- **कार्रवाई टूल** चुनते ही चलते हैं, जैसे पूर्ववत् करें और फिर से करें। कैटलॉग के किसी आइटम को टूलबार में जोड़े बिना एक बार चलाने के लिए उसका चलाएँ बटन इस्तेमाल करें।
 
-Tools can also come from [packs](../pack/), so the available presets can differ between documents and installations.
+टूल [पैक](../pack/) से भी मिल सकते हैं, इसलिए अलग-अलग दस्तावेज़ और इंस्टॉलेशन में उपलब्ध प्रीसेट अलग हो सकते हैं।
 
-## Import content
+## सामग्री आयात करें
 
-The Import section offers file, OneNote, and camera entries when available on your device. Select an entry to import once, or use its pin button to add a reusable import tool to the toolbar. Available file formats and what happens after import are covered in [Importing](../importing/).
+आयात अनुभाग में आपके डिवाइस पर उपलब्धता के अनुसार फ़ाइल, OneNote और कैमरा के विकल्प मिलते हैं। एक बार आयात करने के लिए कोई विकल्प चुनें। बार-बार इस्तेमाल के लिए टूलबार में आयात टूल जोड़ने के लिए उसका पिन बटन दबाएँ। उपलब्ध फ़ाइल प्रारूपों और आयात के बाद के चरणों की जानकारी [आयात करना](../importing/) में है।

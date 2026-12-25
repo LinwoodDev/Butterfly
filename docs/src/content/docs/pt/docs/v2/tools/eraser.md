@@ -1,25 +1,24 @@
 ---
-title: Eraser tool
+title: Ferramenta «Borracha»
 ---
 
-With this tool you can erase the elements on the paper.
+Esta ferramenta apaga elementos do papel.
 
 ## Configuração
 
-|               Propriedade |     Padrão     | Descrição                                                                                                                                                                   |
-| ------------------------: | :------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|                      Mode |     Braçada    | `Stroke` cuts touched portions out of strokes and keeps the remaining fragments. `Path` removes the complete touched path or element.       |
-|          Largura do traço |        5       | A largura do traço                                                                                                                                                          |
-|             Apagar formas | Touch anywhere | [Erase shapes mode](#erase-shapes-mode)                                                                                                                                     |
-| Apagar todos os elementos |      Falso     | Enables erasure for all elements (e.g. images and barcodes), except for those discussed in Erase shapes. |
+|               Propriedade |          Padrão         | Descrição                                                                                                                                                        |
+| ------------------------: | :---------------------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|                      Modo |          Traço          | `Traço` apaga as partes tocadas dos traços e mantém os fragmentos restantes. `Caminho` remove todo o caminho ou elemento tocado. |
+|          Largura do traço |            5            | A largura do traço                                                                                                                                               |
+|             Apagar formas | Tocar em qualquer ponto | [Modo de apagar formas](#erase-shapes-mode)                                                                                                                      |
+| Apagar todos os elementos |          false          | Permite apagar todos os elementos, como imagens e códigos de barras, exceto os descritos em Apagar formas.                                       |
 
-### Erase shapes mode {#erase-shapes-mode}
+### Modo de apagar formas {#erase-shapes-mode}
 
-Defines which part of a [shape](../shape) or [polygon](../polygon) needs to be touched for it to be
-erased.
+Define a parte de uma [forma](../shape) ou de um [polígono](../polygon) que é preciso tocar para apagar o elemento.
 
-|                                  Mode | Descrição                                                                                   |
-| ------------------------------------: | :------------------------------------------------------------------------------------------ |
-|                     Não apagar formas | The eraser will not interact with shapes.                                   |
-|             Apagar ao tocar as bordas | The shape will be erased when the eraser touches any edge.                  |
-| Apagar quando tocar em qualquer lugar | The shape will be erased when the eraser is used anywhere inside the shape. |
+|                                  Modo | Descrição                                                                            |
+| ------------------------------------: | :----------------------------------------------------------------------------------- |
+|                     Não apagar formas | A borracha ignora as formas.                                         |
+|             Apagar ao tocar as bordas | A borracha apaga a forma ao tocar em qualquer limite.                |
+| Apagar quando tocar em qualquer lugar | A borracha apaga a forma ao tocar em qualquer ponto no seu interior. |

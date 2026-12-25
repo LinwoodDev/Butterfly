@@ -2,22 +2,22 @@
 title: Afegeix
 ---
 
-The **Add** button in the document toolbar opens a searchable catalog of tools and imports. Search by name, use the category sections, or filter by pack to find an item. You can mark tools as favorites so they appear together at the top of the catalog.
+El botó **Afegeix** de la barra d’eines del document obre un catàleg d’eines i opcions d’importació amb cercador. Pots cercar un element pel nom, explorar les categories o filtrar per paquet. Pots marcar eines com a preferides perquè apareguin juntes al principi del catàleg.
 
-## Add a tool
+## Afegeix una eina
 
-Choose a tool to place it on the toolbar. Most tools become active immediately. Select the active tool again to open its properties. Drag tools on the toolbar to reorder them. See the [tool overview](../tools/) for how tools work and the individual tool guides for their settings.
+Tria una eina per afegir-la a la barra d’eines. La majoria d’eines s’activen immediatament. Torna a seleccionar l’eina activa per obrir-ne les propietats. Arrossega les eines dins la barra per canviar-ne l’ordre. Consulta el [resum de les eines](../tools/) per saber com funcionen i la guia de cada eina per configurar-la.
 
-The catalog groups tools by what they do:
+El catàleg agrupa les eines segons la funció:
 
-- **Normal tools** draw or edit content on the canvas.
-- **Surface tools** create shapes, textures, [tables](../tools/table/), and other rectangular content.
-- **View tools** change how you interact with the canvas.
-- **Import tools** bring content into the document. See [Importing](../importing/).
-- **Action tools** run when selected, such as Undo or Redo. Use the play button on a catalog item to run it once without adding it to the toolbar.
+- Les **eines normals** permeten dibuixar o editar contingut al llenç.
+- Les **eines de superfície** creen formes, textures, [taules](../tools/table/) i altres elements rectangulars.
+- Les **eines de visualització** canvien la manera d’interactuar amb el llenç.
+- Les **eines d’importació** incorporen contingut al document. Consulta [Importació](../importing/).
+- Les **eines d’acció**, com ara Desfés o Refés, s’executen quan les selecciones. Prem el botó de reproducció d’un element del catàleg per executar-lo una sola vegada sense afegir-lo a la barra d’eines.
 
-Tools can also come from [packs](../pack/), so the available presets can differ between documents and installations.
+També hi ha eines que provenen de [paquets](../pack/), de manera que els valors predefinits disponibles poden variar segons el document i la instal·lació.
 
-## Import content
+## Importar contingut
 
-The Import section offers file, OneNote, and camera entries when available on your device. Select an entry to import once, or use its pin button to add a reusable import tool to the toolbar. Available file formats and what happens after import are covered in [Importing](../importing/).
+La secció d’importació ofereix opcions per importar fitxers, contingut del OneNote i imatges de la càmera si el dispositiu ho permet. Selecciona una opció per importar una vegada o prem la xinxeta per afegir una eina d’importació reutilitzable a la barra d’eines. A [Importació](../importing/) trobaràs els formats de fitxer admesos i què passa després d’importar-los.

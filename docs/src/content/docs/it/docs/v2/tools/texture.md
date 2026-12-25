@@ -2,26 +2,24 @@
 title: Texture
 ---
 
-The texture tool allows you to add a background texture to a small area of the canvas.
-Use it when only a part of the canvas should have a background pattern. To change the background of
-the whole page, use the [background settings](../../background) instead.
+Lo strumento Texture aggiunge una texture di sfondo a una piccola parte della tela.
+Usalo per limitare il motivo di sfondo a una parte della tela. Per cambiare lo sfondo dell’intera pagina, usa le [impostazioni dello sfondo](../../background).
 
-## Usage
+## Utilizzo
 
-1. Select the texture tool.
-2. Choose the texture in the tool configuration.
-3. Drag on the canvas to create the textured area.
+1. Seleziona lo strumento Texture.
+2. Scegli la texture nelle impostazioni dello strumento.
+3. Trascina sulla tela per creare l’area con la texture.
 
-The created texture behaves like a surface element. You can move, resize, arrange, or delete it like
-other elements.
+La texture creata si comporta come un elemento di superficie. Come gli altri elementi, puoi spostarla, ridimensionarla, disporla o eliminarla.
 
 ## Configurazione
 
-| Proprietà                  | Predefinito       | Descrizione                                                                       |
-| -------------------------- | ----------------- | --------------------------------------------------------------------------------- |
-| Texture preset             | Blank pattern     | Choose a built-in light or dark pattern, then customize it.       |
-| Background color and alpha | White, 255        | Color and opacity behind the pattern lines.                       |
-| Vertical lines             | Width 0, count 1  | Adjust line color, alpha, spacing, group count, and stroke width. |
-| Horizontal lines           | Height 0, count 1 | Adjust line color, alpha, spacing, group count, and stroke width. |
+| Proprietà                     | Predefinito           | Descrizione                                                                                                                  |
+| ----------------------------- | --------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Preimpostazione della texture | Motivo vuoto          | Scegli un motivo chiaro o scuro tra quelli inclusi e personalizzalo.                                         |
+| Colore di sfondo e alfa       | Bianco, 255           | Colore e opacità dello sfondo dietro le linee del motivo.                                                    |
+| Linee verticali               | Larghezza 0, numero 1 | Regola il colore delle linee, l’alfa, la spaziatura, il numero di linee per gruppo e lo spessore del tratto. |
+| Linee orizzontali             | Altezza 0, numero 1   | Regola il colore delle linee, l’alfa, la spaziatura, il numero di linee per gruppo e lo spessore del tratto. |
 
-These are the same pattern controls used for a [page background](../../background/#pattern-layers). The Texture tool creates a separate canvas element; [paint](../../paints/) controls strokes and fills on drawing tools.
+Sono gli stessi controlli dei motivi dello [sfondo della pagina](../../background/#pattern-layers). Lo strumento Texture crea un elemento separato sulla tela. La [pittura](../../paints/) controlla tratti e riempimenti degli strumenti di disegno.

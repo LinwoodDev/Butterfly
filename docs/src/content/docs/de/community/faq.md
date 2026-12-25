@@ -11,7 +11,7 @@ Hier sind einige häufig gestellte Fragen.
 Sie können die Web-Version installieren, indem Sie auf die Installieren-Schaltfläche in der Titelleiste klicken.
 Danach können Sie diese App offline nutzen.
 
-### Butterfly lädt nicht auf Brave
+### Butterfly lädt in Brave nicht
 
 Brave Benutzer, die die 'Fingerabdruck blockieren'-Einstellung auf "Aggressiv" eingestellt haben, müssen diese in "Standard" oder einfach nur 'Fingerabdruckblock' ändern.
 Klicken Sie auf das Schildsymbol in der Adressleiste, um die Einstellung zu ändern.
@@ -23,9 +23,9 @@ Versuchen Sie, Ihren Browser auf die neueste Version zu aktualisieren.
 
 > [#270](https://github.com/LinwoodDev/Butterfly/issues/270)
 
-See [Stylus support](/docs/v2/stylus-support/) for current behavior and workarounds.
+Unter [Stiftunterstützung](/docs/v2/stylus-support/) finden Sie Hinweise zum aktuellen Verhalten und zu möglichen Lösungen.
 
-Ich benutze die Eingabe des Flutter-Frameworks.
+Butterfly verarbeitet die Stifteingabe über das Flutter-Framework.
 Dies ist das Issue zum Nachverfolgen: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846).
 
 ### Butterfly ist langsam
@@ -41,7 +41,7 @@ Wenn diese Schritte nicht helfen, melden Sie sich gerne in Matrix (empfohlen), D
 
 ### Butterfly startet im Hintergrund neu
 
-Deaktiviere die Akkuoptimierung für Butterfly.  
+Deaktiviere die Akkuoptimierung für Butterfly.
 Akkuoptimierungen verhindern, dass Apps im Hintergrund normal laufen, um Energie zu sparen.
 
 Samsung und andere Hersteller legen Apps, die häufig abstürzen oder das Gerät überhitzen, meist starke Akku-Beschränkungen auf.
@@ -56,14 +56,14 @@ Butterfly ist auf iOS als Vorschau verfügbar. Klicken Sie [hier](https://butter
 
 ## Desktop
 
-### Stylus Eingabe wird nicht erkannt
+### Stifteingabe wird nicht erkannt
 
 > [#238](https://github.com/LinwoodDev/Butterfly/issues/238)
 
-See [Stylus support](/docs/v2/stylus-support/) for current behavior, settings, and issue links.
+Unter [Stiftunterstützung](/docs/v2/stylus-support/) finden Sie Informationen zum aktuellen Verhalten, zu den Einstellungen und zu bekannten Problemen.
 
-Ich benutze die Eingabe des Flutter-Frameworks.
-There are already issues to track it:
-Linux: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
+Butterfly verarbeitet die Stifteingabe über das Flutter-Framework.
+Für Linux wird das Problem bereits hier verfolgt:
+[flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
 
 Diese Probleme sind etwas älter. Die Web-Version sollte im Moment gut funktionieren.

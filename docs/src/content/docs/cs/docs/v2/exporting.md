@@ -1,33 +1,33 @@
 ---
-title: Exporting
+title: Export
 ---
 
-Use **Export** in the Butterfly menu while a document is open. Pick a Butterfly note format when you want to preserve the note for later editing, or choose an output format to share its appearance with another app.
+V otevřeném dokumentu vyberte v nabídce Butterfly možnost **Exportovat**. Chcete-li poznámku později upravit, zvolte některý z formátů poznámek Butterfly. Pokud chcete její vzhled sdílet s jinou aplikací, zvolte vhodný výstupní formát.
 
-| Format                                     | Use it for                                                                                   |
-| ------------------------------------------ | -------------------------------------------------------------------------------------------- |
-| Packaged file (`.bfly`) | A compact, editable Butterfly note.                                          |
-| Raw file (`.tbfly`)     | An editable, text based Butterfly note that works well with version control. |
-| Obrázek                                    | A raster picture of the selected view or page.                               |
-| SVG                                        | A vector export of the selected view or page.                                |
-| PDF                                        | One or more pages or areas for printing or sharing.                          |
-| Xournal++                                  | Moving a copy of the note to Xournal++.                                      |
+| Formát                                       | Použití                                                                                     |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Zabalený soubor (`.bfly`) | Kompaktní upravitelná poznámka Butterfly.                                   |
+| Surový soubor (`.tbfly`)  | Upravitelná poznámka Butterfly v textovém formátu vhodném pro správu verzí. |
+| Obrázek                                      | Rastrový obrázek vybraného pohledu nebo stránky.                            |
+| SVG                                          | Vektorový export vybraného pohledu nebo stránky.                            |
+| PDF                                          | Jedna nebo více stránek či oblastí k tisku nebo sdílení.                    |
+| Xournal++                                    | Přenos kopie poznámky do aplikace Xournal++.                                |
 
-See [Storage](../storage/#supported-file-types) for more about Butterfly note files. Image, SVG, PDF, and Xournal++ exports should be treated as output copies rather than substitutes for your editable Butterfly note.
+Další informace o souborech poznámek Butterfly najdete v části [Úložiště](../storage/#supported-file-types). Obrázky a soubory SVG, PDF a Xournal++ vzniklé exportem jsou výstupní kopie. Původní upravitelnou poznámku Butterfly si ponechte.
 
-## Export an image or SVG {#export-an-image-or-svg}
+## Export obrázku nebo SVG {#export-an-image-or-svg}
 
-1. Open the Butterfly menu and choose **Export → Image** or **Export → SVG**.
-2. In the preview dialog, select **View** to use the current viewport or **Page** to fit the page content.
-3. Adjust the position, size, scale, rotation, or padding if needed. Image exports also have image specific options.
-4. Choose **Export** to save the file. **Share** is offered on supported platforms.
+1. Otevřete nabídku Butterfly a zvolte **Exportovat → Obrázek** nebo **Exportovat → SVG**.
+2. V dialogu náhledu vyberte **Pohled** pro aktuálně viditelnou část plátna nebo **Stránka** pro celý obsah stránky.
+3. Podle potřeby upravte polohu, velikost, měřítko, otočení nebo odsazení. Při exportu obrázků jsou k dispozici i další volby pro obrázky.
+4. Soubor uložíte výběrem možnosti **Exportovat**. Na podporovaných platformách je k dispozici i možnost **Sdílet**.
 
-The pin button in this dialog adds an Export action to the document toolbar using the current settings. Selecting that action opens the export dialog again, so you can review it before saving.
+Tlačítkem připnutí v tomto dialogu přidáte na panel nástrojů dokumentu akci Exportovat s aktuálním nastavením. Výběrem této akce znovu otevřete dialog exportu, takže před uložením můžete vše zkontrolovat.
 
-You can also use an [area](../areas/) to define a particular region of the canvas for export.
+K vymezení části plátna pro export můžete použít také [oblast](../areas/).
 
-## Export a PDF {#export-a-pdf}
+## Exportovat do PDF {#export-a-pdf}
 
-Choose **Export → PDF**. The PDF dialog contains a list of areas to export. Add areas from the document, adjust their order and settings, and export the result. You can save the area list as a preset and reuse an existing preset later.
+Vyberte **Exportovat → PDF**. Dialog PDF obsahuje seznam oblastí k exportu. Přidejte oblasti z dokumentu, upravte jejich pořadí a nastavení a výsledek exportujte. Seznam oblastí můžete uložit jako předvolbu a později ji znovu použít.
 
-PDF export is useful when you need fixed pages from Butterfly's infinite canvas. Set up [areas](../areas/) around the content you want on each output page before exporting.
+Export do PDF se hodí, když z nekonečného plátna Butterfly potřebujete vytvořit stránky pevné velikosti. Před exportem vymezte [oblasti](../areas/) kolem obsahu, který chcete mít na jednotlivých výstupních stránkách.

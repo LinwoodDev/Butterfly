@@ -1,42 +1,42 @@
 ---
-title: Podpora Stylus
+title: Podpora dotykového pera
 ---
 
-This page collects the current stylus-input behavior in Butterfly.
+Tato stránka shrnuje, jak v současnosti funguje zadávání stylusem v Butterfly.
 
-## Supported platforms
+## Podporované platformy
 
-- **Android / mobile:** Stylus input works best and is the main supported path today.
-- **Desktop (Linux):** Stylus input is currently limited by Flutter input support.
-- **Web:** Often a good fallback when desktop stylus behavior is inconsistent.
+- **Android / mobilní zařízení:** Zde funguje stylus nejlépe a tato zařízení mají v současnosti nejširší podporu.
+- **Počítače (Linux):** Možnosti stylusu zatím omezuje podpora vstupu ve Flutteru.
+- **Web:** Pokud stylus v desktopové aplikaci nefunguje spolehlivě, často pomůže webová verze.
 
-## Stylus-related settings
+## Nastavení stylusu
 
-You can find stylus-related options in **Settings → Input → Stylus**:
+Možnosti stylusu najdete v části **Nastavení → Vstup → Stylus**:
 
-See [Settings](../settings/#inputs-and-view) for the other input and view controls.
+Další možnosti vstupu a zobrazení najdete v části [Nastavení](../settings/#inputs-and-view).
 
-- **Stylus-only input** (changed in 2.5): helps avoid accidental finger/touch drawing when using a stylus.
-- **Stylus-only toggle on stylus detection:** when a stylus is detected, a quick Stylus-only toggle is activated; you can still disable it in **Settings → Input → Stylus**.
-- **Ignore pressure:** useful when pressure data is unreliable. This is set to help with cases where Firefox reports incorrect pressure on first input.
-- **Input test:** lets you verify what pointer/stylus events your device is currently reporting.
+- **Vstup pouze stylusem** (změněno ve verzi 2.5): pomáhá zabránit nechtěným tahům při dotyku prstem během kreslení stylusem.
+- **Přepínač režimu „Pouze stylus“ při rozpoznání stylusu:** Při rozpoznání stylusu se aktivuje rychlý přepínač tohoto režimu. Vypnout ho můžete v části **Nastavení → Vstup → Stylus**.
+- **Ignorovat přítlak:** Hodí se při nespolehlivých údajích o přítlaku. Tato možnost pomáhá i v případech, kdy Firefox při prvním dotyku hlásí nesprávný přítlak.
+- **Test vstupu:** Umožňuje ověřit, jaké události ukazatele nebo stylusu zařízení právě hlásí.
 
-## Stylus shortcuts and pointer test
+## Zkratky stylusu a test ukazatele
 
-Butterfly supports stylus shortcuts (button mappings can vary by device/OS). If shortcuts do not behave as expected, open **Input test** first and check button values:
+Butterfly podporuje zkratky stylusu. Přiřazení tlačítek se může lišit podle zařízení a operačního systému. Pokud zkratky nefungují podle očekávání, nejprve otevřete **Test vstupu** a zkontrolujte hodnoty tlačítek:
 
-You can assign the buttons to [tool activators and document actions](../shortcuts/#tool-activators).
+Tlačítkům můžete přiřadit [aktivaci nástrojů a akce dokumentu](../shortcuts/#tool-activators).
 
-- **Primary button** commonly appears as `10` (`2`)
-- **Secondary button** commonly appears as `100` (`4`) or `100000` (`32`)
+- **Hlavní tlačítko** se obvykle zobrazuje jako `10` (`2`).
+- **Vedlejší tlačítko** se obvykle zobrazuje jako `100` (`4`) nebo `100000` (`32`).
 
-These values are bit mappings from pointer button flags.
+Tyto hodnoty odpovídají bitům příznaků tlačítek ukazatele.
 
-## Known framework limitations
+## Známá omezení frameworku
 
-Some stylus issues come from Flutter input handling rather than Butterfly directly.
+Některé potíže se stylusem způsobuje zpracování vstupu ve Flutteru, nikoli přímo Butterfly.
 
-- Android S-Pen tracking issue: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846)
-- Linux stylus issue: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
+- Problém se sledováním pera S Pen v Androidu: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846)
+- Problém se stylusem v Linuxu: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
 
-If your setup is affected, please still report it in Butterfly issues with your platform, device model, and app version.
+Pokud se vás problém týká, nahlaste ho prosím i v projektu Butterfly. Uveďte platformu, model zařízení a verzi aplikace.

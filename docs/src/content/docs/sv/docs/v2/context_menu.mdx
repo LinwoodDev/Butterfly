@@ -1,5 +1,5 @@
 ---
-title: Context Menu
+title: Kontextmeny
 ---
 
 import {Scissors,
@@ -19,25 +19,25 @@ import {Scissors,
 
 } from "@phosphor-icons/react";
 
-To access the Context menu, right-click a selection or use a [long press](../shortcuts#document-actions).
+Öppna kontextmenyn genom att högerklicka på en markering eller använda ett [långtryck](../shortcuts#document-actions).
 
 ## Åtgärder
 
-The Context menu contains actions that can be executed on the selected elements. Selections with only one element may have special actions specific to that element.
+Kontextmenyn innehåller åtgärder som kan utföras på de markerade elementen. När du markerar ett enda element kan det finnas särskilda åtgärder för just det elementet.
 
-* <Scissors className="inline-icon" /> `Cut` - Deletes the selection and adds it to the clipboard.
-* <Copy className="inline-icon" /> `Copy` - Adds the selection to the clipboard.
-* <CopySimple className="inline-icon" /> `Duplicate` - Creates a duplicate version of the selection to place on the canvas.
-* <Trash className="inline-icon" /> `Delete` - Deletes the selection.
-* <Layout className="inline-icon" /> `Arrange` - [Arrange](../layers#arrange) the order in which the selection is rendered relative to the other elements in its [Layer](../layers).
-* <Wrench className="inline-icon" /> `Operations` - Flips the selection vertically or horizontally and provides renderer-specific operations when available.
-* <Faders className="inline-icon" /> `Properties` - Opens the properties view of the selection. Default properties are position, rotation and shear
-* <Folder className="inline-icon" /> `Change collection` - Changes the [Collection](../tools/collection) this selection belongs to. Here you need to enter the name of the (maybe nonexistent) collection.
-* <Stack className="inline-icon" /> `Move to layer` - Changes the [Layer](../layers) this selection belongs to.
-* <Export className="inline-icon" /> `Export` - Exports the selection as an Image, SVG or PDF.
-* <PlusCircle className="inline-icon" /> `Add to pack` - Adds the selection as an asset to a [Pack](../pack/#adding-a-component-into-a-pack)
+* <Scissors className="inline-icon" /> `Klipp` – Tar bort markeringen och lägger den i urklipp.
+* <Copy className="inline-icon" /> `Kopiera` – Lägger markeringen i urklipp.
+* <CopySimple className="inline-icon" /> `Duplicera` – Skapar en kopia av markeringen som du kan placera på ritytan.
+* <Trash className="inline-icon" /> `Radera` – Tar bort markeringen.
+* <Layout className="inline-icon" /> `Ordna` – [Ändra ordningen](../layers#arrange) som markeringen ritas i jämfört med andra element i samma [lager](../layers).
+* <Wrench className="inline-icon" /> `Åtgärder` – Vänder markeringen lodrätt eller vågrätt och visar eventuella åtgärder som är specifika för renderaren.
+* <Faders className="inline-icon" /> `Egenskaper` – Öppnar egenskapsvyn för markeringen. Standardegenskaperna är position, rotation och skevning
+* <Folder className="inline-icon" /> `Ändra samling` – Ändrar vilken [samling](../tools/collection) markeringen tillhör. Här anger du namnet på en samling som redan finns eller som du vill skapa.
+* <Stack className="inline-icon" /> `Flytta till lager` – Ändrar vilket [lager](../layers) markeringen tillhör.
+* <Export className="inline-icon" /> `Exportera` – Exporterar markeringen som bild, SVG eller PDF.
+* <PlusCircle className="inline-icon" /> `Lägg till i paket` – Lägger till markeringen som en resurs i ett [paket](../pack/#adding-a-component-into-a-pack)
 
-Special actions:
+Särskilda åtgärder:
 
-* <Clipboard className="inline-icon" /> `Paste` - Using long press with the [Select tool](../tools/select) on an empty canvas position pastes the clipboard at that point.
-* <Polygon className="inline-icon" /> `Edit` - Enters edit mode for this specific [Polygon](../tools/polygon)
+* <Clipboard className="inline-icon" /> `Klistra in` – Håll fingret på en tom plats på ritytan med [markeringsverktyget](../tools/select) för att klistra in innehållet i urklipp där.
+* <Polygon className="inline-icon" /> `Redigera` – Aktiverar redigeringsläget för den här [polygonen](../tools/polygon)

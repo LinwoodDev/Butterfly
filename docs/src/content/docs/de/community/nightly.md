@@ -1,22 +1,23 @@
 ---
-title: Nachts Builds
+title: Nightly-Builds
 ---
 
 :::warning
 
-Verwenden Sie nicht die nächtliche Version von Butterfly für die Produktion.
+Verwenden Sie die Nightly-Version von Butterfly nicht im Produktivbetrieb.
 
 :::
 
-Die nächtlichen Builds sind so konzipiert, dass sie Ihnen die Möglichkeit geben, die neueste Version zu testen und die neuesten Funktionen zu erhalten und Feedback zu geben.
+Mit Nightly-Builds können Sie die neueste Version testen, neue Funktionen ausprobieren
+und Rückmeldung geben.
 
-## Erhalte die Builds
+## Builds herunterladen
 
 Gehen Sie zu den Download-Seiten Ihrer Plattform.
-Alle Nightly Builds werden auch als Pre-Release auf github veröffentlicht.
+Alle Nightly-Builds erscheinen auch als Vorabversionen auf GitHub.
 
 ## Experimente
 
 Experimente sind Funktionen, die noch nicht für die Produktion bereit sind.
 Standardmäßig sind diese deaktiviert. Sie können sie in den Einstellungen unter `Experimente` aktivieren.
-Diese Registerkarte ist nur in der nächtlichen Version sichtbar.
+Diese Registerkarte ist nur in der Nightly-Version sichtbar.

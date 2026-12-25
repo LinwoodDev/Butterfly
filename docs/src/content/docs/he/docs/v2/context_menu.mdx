@@ -1,5 +1,5 @@
 ---
-title: Context Menu
+title: תפריט הקשר
 ---
 
 import {Scissors,
@@ -19,25 +19,25 @@ import {Scissors,
 
 } from "@phosphor-icons/react";
 
-To access the Context menu, right-click a selection or use a [long press](../shortcuts#document-actions).
+כדי לפתוח את תפריט ההקשר לחצו לחיצה ימנית על בחירה או השתמשו ב[לחיצה ממושכת](../shortcuts#document-actions).
 
 ## פעולות
 
-The Context menu contains actions that can be executed on the selected elements. Selections with only one element may have special actions specific to that element.
+תפריט ההקשר מכיל פעולות שאפשר לבצע ברכיבים שנבחרו. כשנבחר רכיב אחד בלבד, עשויות להופיע פעולות מיוחדות עבורו.
 
-* <Scissors className="inline-icon" /> `Cut` - Deletes the selection and adds it to the clipboard.
-* <Copy className="inline-icon" /> `Copy` - Adds the selection to the clipboard.
-* <CopySimple className="inline-icon" /> `Duplicate` - Creates a duplicate version of the selection to place on the canvas.
-* <Trash className="inline-icon" /> `Delete` - Deletes the selection.
-* <Layout className="inline-icon" /> `Arrange` - [Arrange](../layers#arrange) the order in which the selection is rendered relative to the other elements in its [Layer](../layers).
-* <Wrench className="inline-icon" /> `Operations` - Flips the selection vertically or horizontally and provides renderer-specific operations when available.
-* <Faders className="inline-icon" /> `Properties` - Opens the properties view of the selection. Default properties are position, rotation and shear
-* <Folder className="inline-icon" /> `Change collection` - Changes the [Collection](../tools/collection) this selection belongs to. Here you need to enter the name of the (maybe nonexistent) collection.
-* <Stack className="inline-icon" /> `Move to layer` - Changes the [Layer](../layers) this selection belongs to.
-* <Export className="inline-icon" /> `Export` - Exports the selection as an Image, SVG or PDF.
-* <PlusCircle className="inline-icon" /> `Add to pack` - Adds the selection as an asset to a [Pack](../pack/#adding-a-component-into-a-pack)
+* <Scissors className="inline-icon" /> `Cut` – מחיקת הבחירה והוספתה ללוח.
+* <Copy className="inline-icon" /> `Copy` – הוספת הבחירה ללוח.
+* <CopySimple className="inline-icon" /> `Duplicate` – יצירת עותק של הבחירה למיקום במשטח הציור.
+* <Trash className="inline-icon" /> `Delete` – מחיקת הבחירה.
+* <Layout className="inline-icon" /> `Arrange` – [שינוי סדר ההצגה](../layers#arrange) של הבחירה ביחס לרכיבים האחרים ב[שכבה](../layers) שלה.
+* <Wrench className="inline-icon" /> `Operations` – היפוך הבחירה אנכית או אופקית והצגת פעולות ייחודיות למנוע התצוגה, אם זמינות.
+* <Faders className="inline-icon" /> `Properties` – פתיחת תצוגת המאפיינים של הבחירה. מאפייני ברירת המחדל הם מיקום, סיבוב וגזירה
+* <Folder className="inline-icon" /> `Change collection` – שינוי ה[אוסף](../tools/collection) שהבחירה שייכת אליו. כאן יש להזין את שם האוסף (גם אם עדיין אינו קיים).
+* <Stack className="inline-icon" /> `Move to layer` – שינוי ה[שכבה](../layers) שהבחירה שייכת אליה.
+* <Export className="inline-icon" /> `Export` – ייצוא הבחירה כתמונה, SVG או PDF.
+* <PlusCircle className="inline-icon" /> `Add to pack` – הוספת הבחירה כמשאב ל[חבילה](../pack/#adding-a-component-into-a-pack)
 
-Special actions:
+פעולות מיוחדות:
 
-* <Clipboard className="inline-icon" /> `Paste` - Using long press with the [Select tool](../tools/select) on an empty canvas position pastes the clipboard at that point.
-* <Polygon className="inline-icon" /> `Edit` - Enters edit mode for this specific [Polygon](../tools/polygon)
+* <Clipboard className="inline-icon" /> `Paste` – לחיצה ממושכת עם [כלי הבחירה](../tools/select) במקום ריק במשטח הציור מדביקה את תוכן הלוח באותה נקודה.
+* <Polygon className="inline-icon" /> `Edit` – כניסה למצב עריכה של ה[מצולע](../tools/polygon) הזה

@@ -1,5 +1,5 @@
 ---
-title: Hand tool
+title: Käsi
 ---
 
-With this tool you can move on the page.
+Tällä työkalulla voit liikkua sivulla.

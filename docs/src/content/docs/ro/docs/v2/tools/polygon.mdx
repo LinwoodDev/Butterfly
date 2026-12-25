@@ -1,42 +1,42 @@
 ---
-title: Polygon tool
+title: Poligon
 ---
 
 import {Check, Trash, Polygon} from "@phosphor-icons/react";
 
-With this tool you can create custom shapes.
+Cu această unealtă poți crea forme personalizate.
 
-## Usage
+## Utilizare
 
-1. Click on the canvas to add the first point of the polygon.
-2. Click again to add subsequent points.
-3. Now you have three options to finish the polygon:
-   1. Click in the toolbar on the <Check className="inline-icon" /> `Finish` button. This will connect the last point to the first
-      point.
-   2. Click in the toolbar on the <Polygon className="inline-icon" /> `Submit` button. This will create the polygon without connecting
-      the last point to the first.
-   3. Change the tool. This will also create the polygon without connecting the last point to the
-      first.
-4. If you want to remove the selected point, click on the <Trash className="inline-icon" /> `Delete` button in the toolbar.
-5. To edit a point, click on it and drag it to round it off. To return to edit mode, open its [Context menu](../../context_menu) and click <Polygon className="inline-icon" /> `Edit`.
+1. Fă clic pe pânză pentru a adăuga primul punct al poligonului.
+2. Fă clic din nou pentru a adăuga următoarele puncte.
+3. Acum ai trei opțiuni pentru a finaliza poligonul:
+   1. Apasă butonul <Polygon className="inline-icon" /> `Finalizează forma` din bara de instrumente. Astfel, ultimul punct va fi unit cu primul
+      punct.
+   2. Apasă butonul <Check className="inline-icon" /> `Confirmă fără închidere` din bara de instrumente. Astfel, se va crea poligonul fără a uni
+      ultimul punct cu primul.
+   3. Schimbă unealta. Și în acest caz se va crea poligonul fără a uni ultimul punct cu
+      primul.
+4. Pentru a elimina punctul selectat, apasă butonul <Trash className="inline-icon" /> `Delete` din bara de instrumente.
+5. Pentru a edita un punct, apasă pe el și trage pentru a rotunji colțul. Pentru a reveni la modul de editare, deschide [meniul contextual](../../context_menu) al poligonului și apasă <Polygon className="inline-icon" /> `Edit`.
 
-## Bézier Curves
+## Curbe Bézier
 
-You can use this tool to create Bézier Curves which gives your shape a smooth curvature.
-To adjust the curvature around a selected point, drag on the paper until a tangent line appears.
+Cu această unealtă poți crea curbe Bézier pentru a da formei tale o curbură lină.
+Pentru a ajusta curbura din jurul punctului selectat, trage pe hârtie până apare o tangentă.
 
-## Toolbar
+## Bara de instrumente
 
-While in Polygon edit mode the toolbar contains the following buttons:
+În modul de editare a poligonului, bara de instrumente conține următoarele butoane:
 
-* <Trash className="inline-icon" /> `Delete` - Allows you to delete the selected point of the polygon.
-* <Check className="inline-icon" /> `Finish` - Connects the last point to the first point, completing the polygon.
-* <Polygon className="inline-icon" /> `Submit` - Completes the polygon without connecting the last point to the first.
+* <Trash className="inline-icon" /> `Delete` – Îți permite să ștergi punctul selectat al poligonului.
+* <Polygon className="inline-icon" /> `Finalizează forma` – Unește ultimul punct cu primul și închide poligonul.
+* <Check className="inline-icon" /> `Confirmă fără închidere` – Finalizează poligonul fără a uni ultimul punct cu primul.
 
 ## Configurare
 
-|        Proprietate |          Implicit         | Descriere                                            |
-| -----------------: | :-----------------------: | :--------------------------------------------------- |
-| Lățimea conturului |             5             | Lățimea conturului                                   |
-|            Culoare |    Solid Color (Black)    | [Paint](../../paints/) used for the polygon outline. |
-|        Completează | Solid Color (Transparent) | [Paint](../../paints/) used inside the polygon.      |
+|        Proprietate |             Implicit            | Descriere                                                                |
+| -----------------: | :-----------------------------: | :----------------------------------------------------------------------- |
+| Lățimea conturului |                5                | Lățimea conturului                                                       |
+|            Culoare |     Culoare uniformă (negru)    | [Stilul de colorare](../../paints/) folosit pentru conturul poligonului. |
+|          Umplutură | Culoare uniformă (transparentă) | [Stilul de colorare](../../paints/) folosit în interiorul poligonului.   |

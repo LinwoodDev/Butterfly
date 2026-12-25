@@ -2,22 +2,22 @@
 title: 添加
 ---
 
-The **Add** button in the document toolbar opens a searchable catalog of tools and imports. Search by name, use the category sections, or filter by pack to find an item. You can mark tools as favorites so they appear together at the top of the catalog.
+文档工具栏中的**添加**按钮会打开可搜索的工具和导入选项目录。可按名称搜索、浏览分类或按资源包筛选。收藏常用工具后，它们会集中显示在目录顶部。
 
-## Add a tool
+## 添加工具
 
-Choose a tool to place it on the toolbar. Most tools become active immediately. Select the active tool again to open its properties. Drag tools on the toolbar to reorder them. See the [tool overview](../tools/) for how tools work and the individual tool guides for their settings.
+选择一个工具即可将其添加到工具栏。大多数工具会立即激活。再次选择当前工具可打开其属性。拖动工具栏上的工具即可调整顺序。请参阅[工具概览](../tools/)了解工具的用法，具体设置见各工具指南。
 
-The catalog groups tools by what they do:
+目录按功能对工具进行分组：
 
-- **Normal tools** draw or edit content on the canvas.
-- **Surface tools** create shapes, textures, [tables](../tools/table/), and other rectangular content.
-- **View tools** change how you interact with the canvas.
-- **Import tools** bring content into the document. See [Importing](../importing/).
-- **Action tools** run when selected, such as Undo or Redo. Use the play button on a catalog item to run it once without adding it to the toolbar.
+- **常规工具**用于在画布上绘制或编辑内容。
+- **表面工具**用于创建形状、纹理、[表格](../tools/table/)和其他矩形内容。
+- **视图工具**可改变您与画布的交互方式。
+- **导入工具**可将内容导入文档。请参阅[导入](../importing/)。
+- **操作工具**选中后会立即执行，例如撤销或重做。点击目录项上的播放按钮可单次执行，无需将其添加到工具栏。
 
-Tools can also come from [packs](../pack/), so the available presets can differ between documents and installations.
+工具也可以来自[资源包](../pack/)，因此不同文档和安装环境中的可用预设可能有所不同。
 
-## Import content
+## 导入内容
 
-The Import section offers file, OneNote, and camera entries when available on your device. Select an entry to import once, or use its pin button to add a reusable import tool to the toolbar. Available file formats and what happens after import are covered in [Importing](../importing/).
+“导入”部分会根据设备支持情况显示文件、OneNote 和相机选项。选择一个选项可导入一次，或点击固定按钮将可重复使用的导入工具添加到工具栏。有关支持的文件格式和导入后的处理方式，请参阅[导入](../importing/)。

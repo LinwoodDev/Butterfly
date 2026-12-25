@@ -1,32 +1,32 @@
 ---
-title: Area tool
+title: Område
 ---
 
-The area tool allows you to create, edit and remove areas.
+Med områdeværktøjet kan du oprette, redigere og slette områder.
 
-For an overview of how areas work, see [Areas](../../areas).
+Læs om områder under [Områder](../../areas).
 
 ## Handlinger
 
-|         Mus         |   Berøring   |       Handling      |
-| :-----------------: | :----------: | :-----------------: |
-| Venstreklik og træk | Tryk og træk | Opret et nyt område |
-|    Midterste klik   |   To fingre  |     Flyt lærred     |
-|      Højreklik      |  Langt tryk  |    Rediger område   |
+|               Mus               |   Berøring   |       Handling      |
+| :-----------------------------: | :----------: | :-----------------: |
+|       Venstreklik og træk       | Tryk og træk | Opret et nyt område |
+| Klik med den midterste museknap |   To fingre  |     Flyt lærred     |
+|            Højreklik            |  Langt tryk  |    Rediger område   |
 
-## Configuration {#configuration}
+## Indstillinger {#configuration}
 
-|           Egenskab |   Standard   | Varebeskrivelse                                                                                                                                                                                                                                                                                                                                                                                                  |
-| -----------------: | :----------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|        Bed om navn |     falsk    | Whether a name prompt will appear before creation.                                                                                                                                                                                                                                                                                                                                               |
-|              Farve | Ikke angivet | Optional color used to display the area.                                                                                                                                                                                                                                                                                                                                                         |
-| Forudindstillinger |     none     | Size and aspect ratio presets in the area size controls.                                                                                                                                                                                                                                                                                                                                         |
-|              Width |      `0`     | The fixed width for new areas. If set to `0`, this setting will be ignored.                                                                                                                                                                                                                                                                                                      |
-|              Højde |      `0`     | The fixed height for new areas. If set to `0`, this setting will be ignored.                                                                                                                                                                                                                                                                                                     |
-|     Aspekt forhold |      `0`     | The fixed aspect ratio for new areas. Select a preset from the segmented control or enter a custom value in the input field. An aspect ratio is defined as width / height, so values less than `1` will be taller than they are wide, and values greater than `1` will be wider than they are tall. If set to `0`, this setting will be ignored. |
+|           Egenskab |   Standard   | Beskrivelse                                                                                                                                                                                                                                                                                                                                                                 |
+| -----------------: | :----------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|        Bed om navn |     false    | Om du bliver bedt om et navn før oprettelse.                                                                                                                                                                                                                                                                                                                |
+|              Farve | Ikke angivet | Valgfri farve til visning af området.                                                                                                                                                                                                                                                                                                                       |
+| Forudindstillinger |     ingen    | Forudindstillede størrelser og sideforhold i områdets størrelsesindstillinger.                                                                                                                                                                                                                                                                              |
+|             Bredde |      `0`     | Fast bredde på nye områder. Ved værdien `0` ignoreres indstillingen.                                                                                                                                                                                                                                                                        |
+|              Højde |      `0`     | Fast højde på nye områder. Ved værdien `0` ignoreres indstillingen.                                                                                                                                                                                                                                                                         |
+|       Billedformat |      `0`     | Fast højde-bredde-forhold for nye områder. Vælg en forudindstilling blandt knapperne, eller indtast en værdi i feltet. Forholdet beregnes som bredde divideret med højde. Under `1` er området højere end bredt, over `1` er det bredere end højt. Ved værdien `0` ignoreres indstillingen. |
 
-Der er tre aspektforhold forudindstillinger:
+Der er tre forudindstillede billedformater:
 
 - Kvadrat (1:1)
-- Page portrait (1/sqrt(2)) - This is the default aspect ratio of an A4 page in portrait mode.
-- Page landscape (sqrt(2)) - This is the default aspect ratio of an A4 page in landscape mode.
+- Stående side (1/sqrt(2)) – standardformatet for en stående A4-side.
+- Liggende side (sqrt(2)) – standardformatet for en liggende A4-side.

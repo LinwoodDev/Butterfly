@@ -1,11 +1,11 @@
 ---
-title: Spacer tool
+title: स्पेसर टूल
 ---
 
-With this tool you can add space between elements by dragging where you want to add space. Note that [Areas](../../areas) are not affected by this tool. Only their content is.
+इस टूल से एलिमेंट के बीच जगह बनाने के लिए जहाँ जगह चाहिए, वहाँ खींचें। ध्यान दें कि इस टूल का [क्षेत्रों](../../areas) पर कोई असर नहीं पड़ता। इसका असर सिर्फ़ उनकी सामग्री पर पड़ता है।
 
-## Configuration
+## सेटिंग्स
 
-| Property  | Default | विवरण                                                                          |
-| --------- | ------- | ------------------------------------------------------------------------------ |
-| Direction | क्षैतिज | Choose whether the tool adds space horizontally or vertically. |
+| गुण  | डिफ़ॉल्ट | विवरण                                             |
+| ---- | -------- | ------------------------------------------------- |
+| दिशा | क्षैतिज  | चुनें कि टूल क्षैतिज या लंबवत दिशा में जगह जोड़े। |

@@ -1,27 +1,27 @@
 ---
-title: Grid tool
+title: ଗ୍ରିଡ୍
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 ଚାଲୁ ଓ ବନ୍ଦ କରିହେଉଥିବା ଉପକରଣ]
 
-This is a special tool.
-It can't be selected and will run the action immediately when you click on it.
+ଏହା ଏକ ବିଶେଷ ଉପକରଣ।
+ଏହାକୁ ଚୟନ କରିହେବ ନାହିଁ। କ୍ଲିକ୍ କଲେ ସଙ୍ଗେ ସଙ୍ଗେ କାମଟି ହୁଏ।
 
 :::
 
-With this tool you can show a grid over the canvas.
-Inputs get snapped to the grid.
+ଏଥିରେ କାନଭାସ୍ ଉପରେ ଗ୍ରିଡ୍ ଦେଖାଇପାରିବେ।
+ଇନପୁଟ୍ ଗ୍ରିଡ୍ ସହ ମେଳ ଖାଏ।
 
-The grid is a canvas aid. To draw straight lines at a chosen angle, use the [Ruler tool](../ruler/). To make a grid part of the page itself, configure a [pattern background](../../background/#pattern-layers).
+ଗ୍ରିଡ୍ କାନଭାସ୍‌ରେ ଚିତ୍ର ଆଙ୍କିବାରେ ସାହାଯ୍ୟ କରେ। ନିର୍ଦ୍ଦିଷ୍ଟ କୋଣରେ ସିଧା ରେଖା ଆଙ୍କିବାକୁ [ରୁଲର୍](../ruler/) ବ୍ୟବହାର କରନ୍ତୁ। ଗ୍ରିଡ୍‌କୁ ପୃଷ୍ଠାର ଅଂଶ କରିବାକୁ [ଢାଞ୍ଚାଯୁକ୍ତ ପୃଷ୍ଠଭୂମି](../../background/#pattern-layers) ରଖନ୍ତୁ।
 
-## Configuration
+## ବିନ୍ୟାସ
 
-|      Property |           Default           | ଵର୍ଣ୍ଣନା                                                                                               |
-| ------------: | :-------------------------: | :----------------------------------------------------------------------------------------------------- |
-|          ଆକାର | (20, 20) | The size of the grid cells on the x and y axis.                                        |
-|        Offset |  (0, 0)  | The offset of the grid on the x and y axis.                                            |
-|          ରଙ୍ଗ |            Black            | The color of the grid.                                                                 |
-|          ଆଲଫା |             255             | The opacity of the grid lines.                                                         |
-|  ଲାଇନ୍ ପ୍ରସ୍ଥ |              1              | The width of the grid lines.                                                           |
-|   ଜୁମ୍ ନିର୍ଭର |            false            | Changes the grid cell spacing and snapping behavior relative to the zoom level.        |
-| ସ୍ଥିତି ନିର୍ଭର |            false            | Makes the grid depend on the canvas position instead of staying fixed on the viewport. |
+|       ଗୁଣଧର୍ମ |    ପୂର୍ବନିର୍ଦ୍ଧାରିତ ମୂଲ୍ୟ   | ଵର୍ଣ୍ଣନା                                          |
+| ------------: | :-------------------------: | :------------------------------------------------ |
+|          ଆକାର | (20, 20) | X ଓ Y ଅକ୍ଷରେ ଗ୍ରିଡ୍ ଘରଗୁଡ଼ିକର ଆକାର।               |
+|        ଓଫସେଟ୍ |  (0, 0)  | X ଓ Y ଅକ୍ଷରେ ଗ୍ରିଡ୍‌ର ବିସ୍ଥାପନ।                   |
+|          ରଙ୍ଗ |             କଳା             | ଗ୍ରିଡ୍‌ର ରଙ୍ଗ।                                    |
+|          ଆଲଫା |             255             | ଗ୍ରିଡ୍ ରେଖାର ଅସ୍ୱଚ୍ଛତା।                           |
+|  ଲାଇନ୍ ପ୍ରସ୍ଥ |              1              | ଗ୍ରିଡ୍ ରେଖାର ଓସାର।                                |
+|   ଜୁମ୍ ନିର୍ଭର |            false            | ଜୁମ୍ ସ୍ତର ଅନୁସାରେ ଗ୍ରିଡ୍ ଘରର ଦୂରତା ଓ ସ୍ନାପ୍ ବଦଳେ। |
+| ସ୍ଥିତି ନିର୍ଭର |            false            | ଗ୍ରିଡ୍ ପରଦାରେ ସ୍ଥିର ନ ରହି କାନଭାସ୍ ସହ ଘୁଞ୍ଚେ।      |

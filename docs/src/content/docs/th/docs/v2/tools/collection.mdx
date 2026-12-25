@@ -1,24 +1,24 @@
 ---
-title: Collection tool
+title: คอลเล็กชัน
 ---
 
 import {Cursor, Selection, TextT, Trash, Stack} from "@phosphor-icons/react";
 
-:::note[⚡ Action tool]
+:::note[⚡ การกระทำ]
 
-This is a special action tool.
-It can't be selected and will run the action immediately when you click on it.
+นี่เป็นเครื่องมือพิเศษสำหรับสั่งให้ดำเนินการ
+เลือกเครื่องมือนี้ค้างไว้ไม่ได้ เมื่อคลิกจะทำงานทันที
 
 :::
 
-With this tool group multiple elements together. For more complex grouping see [layers](../../layers).
+ใช้เครื่องมือนี้จัดกลุ่มองค์ประกอบหลายรายการเข้าด้วยกัน หากต้องการจัดกลุ่มที่ซับซ้อนขึ้น ให้ดู[เลเยอร์](../../layers)
 
-When you create an object, its collection will be set to the active collection set in the configuration. To change the collection of an existing object click "Change collection" and then proceed to type the name of the collection (which may or may not already exist). Leaving the collection field empty will set the collection to the default collection.
+เมื่อสร้างวัตถุ แอปจะใส่วัตถุลงในคอลเล็กชันที่กำหนดให้ใช้งานอยู่ หากต้องการเปลี่ยนคอลเล็กชันของวัตถุที่มีอยู่ ให้คลิก “เปลี่ยนคอลเล็กชัน” แล้วพิมพ์ชื่อคอลเล็กชันเดิมหรือชื่อใหม่ หากเว้นช่องคอลเล็กชันว่างไว้ แอปจะใช้คอลเล็กชันเริ่มต้น
 
-To select the active collection click on its name in the collection tool menu. There can only be one empty collection at once, and it will vanish as soon as another collection is selected.
+คลิกชื่อคอลเล็กชันในเมนูเครื่องมือคอลเล็กชันเพื่อเลือกใช้งาน มีคอลเล็กชันว่างได้ครั้งละหนึ่งรายการเท่านั้น และจะหายไปทันทีที่เลือกคอลเล็กชันอื่น
 
-* <Cursor className="inline-icon" /> `Select a custom collection` - Selects an existing named collection or creates a new empty collection, then makes it active.
-* <Selection className="inline-icon" /> `Select` - Selects all elements of the active collection.
-* <TextT className="inline-icon" /> `Rename` - Changes the name of the active collection. Renaming the default collection moves its elements into the entered collection name.
-* <Trash className="inline-icon" /> `Delete elements` - Deletes the active collection along with all of its elements.
-* <Stack className="inline-icon" /> `Move to Layer` - Moves all elements in the active collection to a specific layer.
+* <Cursor className="inline-icon" /> `เลือกคอลเล็กชันที่กำหนดเอง` - เลือกคอลเล็กชันที่มีชื่อตรงกันหรือสร้างคอลเล็กชันว่างใหม่ แล้วเปิดใช้งาน
+* <Selection className="inline-icon" /> `เลือก` - เลือกองค์ประกอบทั้งหมดของคอลเล็กชันที่ใช้งานอยู่
+* <TextT className="inline-icon" /> `เปลี่ยนชื่อ` - เปลี่ยนชื่อคอลเล็กชันที่ใช้งานอยู่ การเปลี่ยนชื่อคอลเล็กชันเริ่มต้นจะย้ายองค์ประกอบไปยังคอลเล็กชันตามชื่อที่ป้อน
+* <Trash className="inline-icon" /> `ลบองค์ประกอบ` - ลบคอลเล็กชันที่ใช้งานอยู่พร้อมองค์ประกอบทั้งหมด
+* <Stack className="inline-icon" /> `ย้ายไปยังเลเยอร์` - ย้ายองค์ประกอบทั้งหมดในคอลเล็กชันที่ใช้งานอยู่ไปยังเลเยอร์ที่ระบุ

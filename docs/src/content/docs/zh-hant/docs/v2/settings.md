@@ -2,58 +2,58 @@
 title: 設定
 ---
 
-Open **Settings** with the gear button on the Home view or from the Butterfly menu in a document. Use the search field to find a setting by name. Many settings pages also have a reset action for returning that section to its defaults.
+按一下首頁的齒輪按鈕，或從文件中的 Butterfly 選單開啟**設定**。使用搜尋欄依名稱尋找設定。許多設定頁面也提供重設功能，可將該區段還原為預設值。
 
-## General and Personalization
+## 一般與個人化
 
-**General** shows the current version and links to release notes, support, source code, and project information. **Personalization** controls the app's theme, design, language, interface density, high contrast mode, and the native title bar where available.
+**一般**會顯示目前版本，並提供版本資訊、支援、原始程式碼和專案資訊的連結。**個人化**可設定應用程式主題、設計、語言、介面密度、高對比模式，以及支援平台上的原生標題列。
 
-Use **Copy system information** to copy the Butterfly version, available device and operating system details, and reported RAM. **Report a bug** lets you review these details and choose whether to include them in the GitHub form. The **Relevant log output** field includes system details, the current error and stack trace when available, and up to three warnings or errors from the last five minutes. Long entries are shortened. Remove private details from the preview before opening GitHub. The link sends the included details to Linwood and GitHub.
+使用**複製系統資訊**可複製 Butterfly 版本、可取得的裝置和作業系統詳細資料，以及系統回報的記憶體容量。選取**回報錯誤**可檢視這些資訊，並決定是否將其加入 GitHub 表單。**相關記錄輸出**欄位包含系統詳細資料、目前的錯誤和堆疊追蹤（如有），以及過去五分鐘內最多三則警告或錯誤。較長的項目會縮短顯示。開啟 GitHub 前，請從預覽中移除私人資訊。此連結會將包含的資訊傳送給 Linwood 和 GitHub。
 
-## 行爲
+## 行為
 
-Choose whether Butterfly saves automatically, saves after a delay, keeps a visible Save button, or requires manual saving. If you choose delayed autosave, set the delay here too. You can also choose what opens at startup and whether the app starts in full screen.
+可讓 Butterfly 自動儲存、延遲儲存、持續顯示儲存按鈕，或僅允許手動儲存。如果選擇延遲自動儲存，也請在此設定延遲時間。也可以選擇啟動時開啟的內容，以及是否以全螢幕模式啟動。
 
-The **Document states** page under Behaviors controls which editor state Butterfly remembers between sessions. It can remember the current page, camera position, locks, selected tool, navigator, layers, and areas. These are view and editing preferences; they are separate from the document content itself.
+「行為」下的**文件狀態**頁面可設定 Butterfly 下次開啟時要還原的編輯器狀態。可記住目前頁面、相機位置、鎖定狀態、所選工具、導覽器、圖層和區域。這些是檢視和編輯的偏好設定，與文件內容分開儲存。
 
-**Automatic thumbnail framing** chooses how **Update thumbnail on close** captures the last active page. **Whole page content** is the default and fits all visible content into the thumbnail. Choose **Last viewport** to capture the view you left on screen. Automatic updates start enabled for newly created documents; manually capturing a thumbnail disables them for that document.
+**縮圖自動取景**決定**關閉時更新縮圖**如何擷取最後使用的頁面。預設選項**整頁內容**會將所有可見內容縮放至縮圖中。選擇**最後的檢視區**可擷取離開時螢幕上顯示的內容。新建立的文件預設會啟用自動更新。手動擷取縮圖後，該文件就會停用自動更新。
 
-**Collaboration options** sets the default toolbar, page, area, cursor, and live preview behavior for new [collaboration sessions](../collaboration/#collaboration-options).
+**協作選項**可設定新[協作工作階段](../collaboration/#collaboration-options)中工具列、頁面、區域、游標和即時預覽的預設行為。
 
-Other Behavior settings control canvas navigation, rendering, and how imported material is placed. For example, **Spread to pages** affects page based imports, while **Image scale** changes the size used for imported images.
+「行為」中的其他設定可控制畫布導覽、算繪以及匯入內容的放置方式。例如，**分散到各頁**會影響按頁匯入的方式，**圖片縮放比例**則會改變匯入圖片的大小。
 
-### Image cache size
+### 圖片快取大小
 
-**Settings → Behaviors → Image cache size** limits how much memory Butterfly uses to cache images **per open document**. A larger cache can make scrolling through image-heavy notes smoother.
+**設定 → 行為 → 圖片快取大小**可限制 Butterfly 為**每份開啟的文件**快取圖片時使用的記憶體。增加快取大小可讓含有大量圖片的筆記捲動得更順暢。
 
-By default, **Automatic** chooses a limit based on the RAM your device reports. This can be slightly less than the advertised capacity.
+預設選取**自動**，依裝置回報的記憶體容量設定上限。這個數值可能略低於標示的容量。
 
-| Typical device RAM | Reported RAM       | Automatic limit per document |
-| ------------------ | ------------------ | ---------------------------: |
-| 4 GB or less       | Below 5 GiB        |                      128 MiB |
-| 6 GB               | 5 to under 7 GiB   |                      192 MiB |
-| 8 GB               | 7 to under 10 GiB  |                      256 MiB |
-| 12 GB              | 10 to under 14 GiB |                      384 MiB |
-| 16 GB or more      | 14 GiB or more     |                      512 MiB |
+| 裝置常見的記憶體容量 | 系統回報的記憶體容量        | 每份文件的自動上限 |
+| ---------- | ----------------- | --------: |
+| 4 GB 以下    | 低於 5 GiB          |   128 MiB |
+| 6 GB       | 5 GiB 至未滿 7 GiB   |   192 MiB |
+| 8 GB       | 7 GiB 至未滿 10 GiB  |   256 MiB |
+| 12 GB      | 10 GiB 至未滿 14 GiB |   384 MiB |
+| 16 GB 以上   | 14 GiB 以上         |   512 MiB |
 
-If Butterfly can't detect the device's RAM, it uses 128 MiB.
+如果 Butterfly 無法偵測裝置的記憶體容量，就會使用 128 MiB。
 
-To set your own limit, drag the slider or enter an exact value in MiB. **Extended range** lets you drag to higher values without changing the current selection. Choose **Automatic** to restore the recommended limit, then select **Save**.
+若要自訂上限，請拖曳滑桿或輸入以 MiB 為單位的精確值。啟用**擴大範圍**可將滑桿拖至更高的數值，啟用時不會變更目前的選取值。選取**自動**以還原建議上限，然後選取**儲存**。
 
-## Inputs and View {#inputs-and-view}
+## 輸入與檢視 {#inputs-and-view}
 
-**Inputs** has separate Mouse, Touch, Keyboard, and Stylus pages. Assign tool activators and document actions, adjust input sensitivity, and use the pointer test to inspect input events. See [Shortcuts](../shortcuts/) and [Stylus support](../stylus-support/) for detailed controls.
+**輸入**中分別提供滑鼠、觸控、鍵盤和觸控筆的設定頁面。可以指定啟用工具的方式和文件動作、調整輸入靈敏度，並使用指標測試檢查輸入事件。詳細操作方式請參閱[快速鍵](../shortcuts/)和[觸控筆支援](../stylus-support/)。
 
-**View** changes the layout of the editor: zoom controls, properties panel, toolbar position and size, navigation rail, and navigator previews. Its Home section controls file thumbnails and whether file extensions are shown. These settings affect the interface across documents; the [Utilities camera tab](../utilities/#camera) changes the view of the current document.
+**檢視**可調整編輯器版面配置，包括縮放控制項、屬性面板、工具列位置和大小、導覽列與導覽器預覽。其中的「首頁」區段可設定檔案縮圖，以及是否顯示副檔名。這些設定會影響所有文件的介面。[公用程式中的相機分頁](../utilities/#camera)則用於變更目前文件的檢視畫面。
 
-**Camera controls** can be **Temporary on mobile** (the default), **Hidden**, **Temporary**, or **Always**. Temporary controls appear when you zoom or rotate and fade out after five seconds of inactivity. They stay visible while you interact with the controls or edit a value. Temporary on mobile keeps the controls always visible on larger screens. Choose their position, layout, and rotation display separately in View.
+**相機控制項**可設為**在行動裝置上暫時顯示**（預設）、**隱藏**、**暫時顯示**或**一律顯示**。暫時顯示的控制項會在縮放或旋轉時出現，停止操作五秒後逐漸淡出。操作控制項或編輯數值時，控制項會持續顯示。選擇「在行動裝置上暫時顯示」後，控制項在較大螢幕上會持續顯示。可在「檢視」中分別設定控制項位置、版面配置和旋轉角度的顯示方式。
 
-## Data and Connections {#data-and-connections}
+## 資料與連線 {#data-and-connections}
 
-**Data** contains backup and data directory options, template and pack management, file export, and settings import, export, or reset. Before changing the data directory, see [Storage](../storage/#data-directory) for where Butterfly keeps documents and reusable assets.
+**資料**提供備份和資料目錄選項，也可以管理範本和資源包、匯出檔案，以及匯入、匯出或重設設定。變更資料目錄前，請參閱[儲存空間](../storage/#data-directory)，瞭解 Butterfly 儲存文件和可重複使用資源的位置。
 
-**Connections** manages external storage on supported native platforms. Add a connection, choose the default connection, or open one to manage it. See [Remote storage](../storage/#remote) for the WebDAV setup steps and offline sync behavior. Connections are unavailable in the web app.
+在支援的平台上，可透過原生應用程式中的**連線**管理外部儲存空間。可以新增連線、選擇預設連線，或開啟現有連線進行管理。如需瞭解 WebDAV 設定步驟和離線同步方式，請參閱[遠端儲存空間](../storage/#remote)。網頁版不支援連線功能。
 
-## Experiments and Logs
+## 實驗性功能與記錄
 
-**Experiments** contains optional features that may change, including [Collaboration](../collaboration/). **Logs** provides diagnostic information when you need to investigate a problem or report a bug.
+**實驗性功能**包含一些可能變更的選用功能，例如[協作](../collaboration/)。**記錄**提供排查問題或回報錯誤時所需的診斷資訊。

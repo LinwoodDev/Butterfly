@@ -1,49 +1,37 @@
 ---
-title: Color picker
+title: 選色器
 ---
 
-Colors can be selected by using two methods: The color toolbar and the color picker overlay.
+有兩種選色方式：使用顏色工具列或選色器浮動視窗。
 
-To update the color palette, read the [pack documentation](/docs/v2/pack).
+如需更新調色盤，請參閱[資源包文件](/docs/v2/pack)。
 
-The Pen, Shape, and Polygon tools also offer solid, gradient, image, and SVG paint for strokes and fills. See [Paints](../paints/) for when to use each type and how its controls work.
+鋼筆、形狀和多邊形工具也支援使用純色、漸層、圖片和 SVG 繪製筆畫和填滿區域。各類型的適用情境和控制項用法請參閱[色彩與填滿](../paints/)。
 
 ## 顏色工具列
 
-![Color toolbar](color_toolbar.png)
+![顏色工具列](color_toolbar.png)
 
-If this is enabled in the settings, a color toolbar will be shown when a colorable tool is selected.
-This toolbar allows you to quickly select a color from a predefined set of colors. Click on the plus
-icon to select a custom color.
+在設定中啟用這項功能後，選取可設定顏色的工具時就會顯示顏色工具列。使用這個工具列可以快速選取預設顏色。按一下加號圖示即可自訂顏色。
 
-## Color picker overlay
+## 選色器浮動視窗
 
-![Color picker overlay](color_picker_overlay.png)
+![選色器浮動視窗](color_picker_overlay.png)
 
-This overlay can be opened by clicking on a property tile that is colorable, for example inside the
-properties panel of the pen tool. Click on a color to select it. Click on the custom button to open
-the custom color picker.
+按一下可設定顏色的屬性項目，即可開啟浮動視窗，例如鋼筆工具屬性面板中的顏色選項。按一下要使用的顏色。按一下「自訂」按鈕開啟自訂選色器。
 
-If you want to delete a color from the palette, right click on it (or long press on touch devices)
-and select delete.
+若要從調色盤刪除某個顏色，請在該顏色上按一下滑鼠右鍵（觸控裝置上請長按），然後選取「刪除」。
 
-### Custom color picker
+### 自訂選色器
 
-![Custom color picker](color_picker.png)
+![自訂選色器](color_picker.png)
 
-Here you can select any color you want. On the left you can see a color wheel. Under it you can
-select the brightness of the color.
-Note: if you choose a darker color on the bottom, the wheel selection gets less precise.
+在這裡可以選擇任何顏色。左側是色相環。可在色相環下方調整顏色的亮度。注意：在下方將顏色調暗後，色相環的選色精確度會降低。
 
-Under the brightness slider you can see a preview of the selected color. You can also enter a hex
-code to select a color. It is specified as `#RRGGBB`, where `RR` is the red value, `GG` is the green
-value, and `BB` is the blue value in hexadecimal notation.
+亮度滑桿下方會顯示所選顏色的預覽。也可以輸入十六進位色碼來選色。格式為 `#RRGGBB`，其中 `RR`、`GG` 和 `BB` 分別代表紅、綠、藍三種色彩的十六進位數值。
 
-On the right you can see the red, green and blue values that make up the color. These values can be
-changed by dragging the sliders or by entering a value between 0 and 255. Pin the color to add it to
-the color palette.
+右側會顯示組成該顏色的紅、綠、藍三種色彩的數值。拖曳滑桿或輸入 0 到 255 之間的數值即可調整。釘選顏色即可將它加入調色盤。
 
-You can use the buttons above to toggle between RGB, HSV, and HSL views.
+使用上方的按鈕可在 RGB、HSV 和 HSL 檢視模式之間切換。
 
-Clicking the Eye dropper button adds the [Eye dropper tool](../tools/eye_dropper) as
-a [temporary tool](../tools#temporary-tools).
+按一下滴管按鈕可將[滴管工具](../tools/eye_dropper)加入為[暫用工具](../tools#temporary-tools)。

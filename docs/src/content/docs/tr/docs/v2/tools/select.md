@@ -1,37 +1,36 @@
 ---
-title: Select tool
+title: Seç
 ---
 
-Use the Select tool to choose one or more canvas elements, then move, resize, or open their [Context menu](../../context_menu). Choose **Rectangle** mode to drag a rectangular selection region or **Lasso** mode to draw around irregular content.
+Seç aracıyla tuvalde bir veya daha fazla öğe seçin. Ardından öğeleri taşıyabilir, yeniden boyutlandırabilir veya [bağlam menüsünü](../../context_menu) açabilirsiniz. Dikdörtgen bir seçim alanı çizmek için **Dikdörtgen**, düzensiz içeriğin etrafını çizmek için **Kement** modunu seçin.
 
-After selecting an element, open its properties to edit values such as position and rotation. The context menu offers clipboard, arranging, layer, collection, and export actions. If you long press an empty part of the canvas, you can paste clipboard content at that position.
+Bir öğeyi seçtikten sonra konum ve döndürme gibi değerleri düzenlemek için özelliklerini açın. Bağlam menüsü pano, sıralama, katman, koleksiyon ve dışa aktarma işlemleri sunar. Tuvalin boş bir yerine uzun basarak pano içeriğini o konuma yapıştırabilirsiniz.
 
 ## Yapılandırma
 
-| Özellik               |   Varsayılan   | Tanım                                                                                                       |
-| --------------------- | :------------: | ----------------------------------------------------------------------------------------------------------- |
-| Mode                  |   Dikdörtgen   | Mode of selection. Valid are Rectangle and Lasso                                            |
-| Hit mode              | Touch anywhere | [Hit shapes mode](#hit-mode)                                                                                |
-| Proportional resizing |        —       | Expand this section to choose which parts of selected elements should scale proportionally. |
+| Özellik                |        Varsayılan       | Tanım                                                                                                             |
+| ---------------------- | :---------------------: | ----------------------------------------------------------------------------------------------------------------- |
+| Mod                    |        Dikdörtgen       | Seçim modu. Dikdörtgen veya Kement seçilebilir.                                   |
+| Temas algılama modu    | Herhangi bir yere dokun | [Şekil seçme modu](#hit-mode)                                                                                     |
+| Orantılı boyutlandırma |            —            | Seçili öğelerin hangi kısımlarının orantılı ölçekleneceğini belirlemek için bu bölümü genişletin. |
 
-The **Proportional resizing** section contains two independent options:
+**Orantılı yeniden boyutlandırma** bölümünde birbirinden bağımsız iki seçenek vardır.
 
-| Seçenek             | Varsayılan | Tanım                                                                                                                        |
-| ------------------- | :--------: | ---------------------------------------------------------------------------------------------------------------------------- |
-| Keep aspect ratio   |   Kapalı   | Preserve the selected elements' proportions when resizing. Hold Shift to constrain when off. |
-| Scale stroke widths |   Kapalı   | Scale the width of element strokes proportionally when resizing.                                             |
+| Seçenek                      | Varsayılan | Tanım                                                                                                                                                   |
+| ---------------------------- | :--------: | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| En boy oranını koru          |   Kapalı   | Yeniden boyutlandırırken seçilen öğelerin oranlarını korur. Kapalıyken oranları korumak için Shift tuşunu basılı tutun. |
+| Çizgi kalınlıklarını ölçekle |   Kapalı   | Yeniden boyutlandırırken öğelerin çizgi kalınlığını orantılı olarak ölçekler.                                                           |
 
-The lock control in the selection outline constrains movement only. It does not affect aspect-ratio preservation.
+Seçim çerçevesindeki kilit yalnızca hareketi kısıtlar. En boy oranının korunmasını etkilemez.
 
-### Hit mode {#hit-mode}
+### Temas algılama modu {#hit-mode}
 
-Defines which part of an element needs to be touched for it to be selected.
+Bir öğeyi seçmek için neresine dokunmanız gerektiğini belirler.
 
-Note that Touch edges and Touch anywhere are only relevant for [shapes](../shape)
-and [polygons](../polygon).
+Kenarlara dokun ve Herhangi bir yere dokun seçenekleri yalnızca [şekiller](../shape) ve [çokgenler](../polygon) için geçerlidir.
 
-|                            Mode | Tanım                                                                                       |
-| ------------------------------: | :------------------------------------------------------------------------------------------ |
-|                  Full Selection | The selected area needs to fully enclose the element.                       |
-|         Kenarlara dokununca seç | The shape will be selected when the selected area intersects any edge.      |
-| Herhangi bir yere dokununca seç | The shape will be selected when any part of it is inside the selected area. |
+|                             Mod | Tanım                                                                             |
+| ------------------------------: | :-------------------------------------------------------------------------------- |
+|                       Tam seçim | Seçim alanı öğeyi tamamen çevrelemelidir.                         |
+|         Kenarlara dokununca seç | Seçim alanı herhangi bir kenarla kesiştiğinde şekil seçilir.      |
+| Herhangi bir yere dokununca seç | Şeklin herhangi bir kısmı seçim alanının içindeyse şekil seçilir. |

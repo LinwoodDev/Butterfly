@@ -2,29 +2,29 @@
 title: プレゼンテーション
 ---
 
-The Presentation tool animates the camera across a page. You can move and zoom the view between keyframes, pause at breakpoints, and play the result as a presentation. Add the tool from **Add**, then select it to open the presentation toolbar.
+プレゼンテーションツールで、ページ上を移動するカメラのアニメーションを作成できます。キーフレーム間で表示位置や倍率を変え、ブレークポイントで一時停止し、作成したアニメーションをプレゼンテーションとして再生できます。**追加**からツールを追加し、選択してプレゼンテーションツールバーを開きます。
 
-## Create an animation
+## アニメーションの作成
 
-1. Open the animation menu in the presentation toolbar and choose **Create**. Give the animation a name.
-2. Move to a frame on the timeline. Position and zoom the canvas where you want the camera to be at that point.
-3. Open the **Keyframe** menu. Add a camera keyframe to record the current position and zoom. Add more keyframes at later frames to create movement between them.
-4. Use **Play** to preview the animation and **Stop** to return to its start. The timeline and frame field let you jump to a specific frame.
+1. プレゼンテーションツールバーのアニメーションメニューを開き、**作成**を選びます。アニメーションに名前を付けます。
+2. タイムライン上で目的のフレームに移動します。その時点のカメラの位置と倍率に合わせて、キャンバスの表示位置とズームを調整します。
+3. **キーフレーム**メニューを開きます。カメラのキーフレームを追加して現在の位置とズーム倍率を記録します。後続のフレームにもキーフレームを追加すると、キーフレーム間でカメラが移動します。
+4. **再生**でアニメーションをプレビューし、**停止**で先頭に戻ります。タイムラインやフレーム入力欄を使って、特定のフレームに移動できます。
 
-The Keyframe menu can also record only **Position** or **Zoom**. A **Breakpoint** pauses playback at that frame. Remove an unwanted key from the same menu after selecting its frame.
+キーフレームメニューでは、**位置**または**ズーム**だけを記録することもできます。**ブレークポイント**を設定すると、そのフレームで再生が一時停止します。不要なキーフレームを削除するには、該当するフレームを選んで同じメニューから削除します。
 
-## Adjust and present
+## 調整とプレゼンテーション
 
-Use the animation menu to duplicate, rename, or delete an animation. The settings menu controls **FPS** (frames per second), the current frame, and the animation's duration. A longer duration gives you more frames to work with; FPS controls playback speed.
+アニメーションメニューでアニメーションの複製、名前の変更、削除ができます。設定メニューでは、**FPS**（1 秒あたりのフレーム数）、現在のフレーム、アニメーションの長さを調整できます。アニメーションを長くすると使えるフレームが増えます。FPS で再生速度を調整できます。
 
-Open the presentation menu and choose **Play** to enter presentation mode. Butterfly shows the available controls before starting and offers a full-screen option. The same menu can export the animation to PDF using its camera positions and breakpoints. For other output formats, see [Exporting](../../exporting/).
+プレゼンテーションメニューを開いて**再生**を選ぶと、プレゼンテーションモードになります。開始前に使用できる操作が表示されます。全画面表示も選べます。同じメニューで、カメラ位置とブレークポイントを使ってアニメーションを PDF にエクスポートすることもできます。その他の出力形式については[エクスポート](../../exporting/)をご覧ください。
 
-## Animation settings
+## アニメーション設定
 
-Animation settings are available after you select the tool:
+ツールを選ぶと、次のアニメーション設定が使えます。
 
-| Setting   | デフォルト      | 説明                                                                                  |
-| --------- | ---------- | ----------------------------------------------------------------------------------- |
-| FPS       | 24         | Frames played each second.                                          |
-| 期間        | 250 frames | Total length of the animation timeline.                             |
-| Keyframes | なし         | Camera position, zoom, and breakpoints recorded at selected frames. |
+| 設定     | デフォルト    | 説明                                    |
+| ------ | -------- | ------------------------------------- |
+| FPS    | 24       | 1 秒間に再生するフレーム数です。                     |
+| 期間     | 250 フレーム | アニメーションのタイムライン全体の長さです。                |
+| キーフレーム | なし       | 選択したフレームに記録したカメラの位置、ズーム倍率、ブレークポイントです。 |

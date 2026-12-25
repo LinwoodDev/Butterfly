@@ -1,30 +1,30 @@
 ---
-title: Barcode tool
+title: Kode batang
 ---
 
-The barcode tool allows you to add machine-readable codes to the canvas.
-You can use it to create QR codes, Data Matrix codes, and Code 128 barcodes.
+Alat Kode batang memungkinkan Anda menambahkan kode yang dapat dibaca mesin ke kanvas.
+Anda dapat membuat kode QR, kode Data Matrix, dan kode batang Code 128.
 
-## Usage
+## Penggunaan
 
-1. Select the barcode tool.
-2. Choose the barcode type in the tool configuration.
-3. Enter or paste the content that should be encoded.
-4. Click or drag on the canvas to place the barcode.
+1. Pilih alat Kode batang.
+2. Pilih jenis kode batang di konfigurasi alat.
+3. Masukkan atau tempelkan konten yang ingin dikodekan.
+4. Klik atau seret di kanvas untuk menempatkan kode batang.
 
-The generated barcode is added as an element on the canvas. Use the [Select tool](../select/) to move or resize it, and the [context menu](../../context_menu/) to arrange or delete it.
+Kode batang yang dihasilkan ditambahkan sebagai elemen di kanvas. Gunakan [alat Pilih](../select/) untuk memindahkan atau mengubah ukurannya dan [menu konteks](../../context_menu/) untuk menata atau menghapusnya.
 
-## Barcode types
+## Jenis kode batang
 
-|       Jenis | Deskripsi                                                                                              |
-| ----------: | :----------------------------------------------------------------------------------------------------- |
-|     Kode QR | A square 2D code that is commonly used for links, short text, and contact information. |
-| Data Matrix | A compact 2D code that is useful when the barcode should stay small.                   |
-|    Code 128 | A 1D barcode for alphanumeric data.                                                    |
+|       Jenis | Deskripsi                                                                                            |
+| ----------: | :--------------------------------------------------------------------------------------------------- |
+|     Kode QR | Kode 2D persegi yang umum digunakan untuk tautan, teks pendek, dan informasi kontak. |
+| Data Matrix | Kode 2D ringkas yang berguna saat ukuran kode harus tetap kecil.                     |
+|    Code 128 | Kode batang 1D untuk data alfanumerik.                                               |
 
-## Configuration
+## Pengaturan
 
-|          Property | Default | Deskripsi                                                 |
-| ----------------: | :-----: | :-------------------------------------------------------- |
-| Jenis kode batang | Kode QR | The type of barcode that will be created. |
-|             Color |  Black  | The color of the generated barcode.       |
+|          Properti |  Bawaan | Deskripsi                                           |
+| ----------------: | :-----: | :-------------------------------------------------- |
+| Jenis kode batang | Kode QR | Jenis kode batang yang akan dibuat. |
+|             Warna |  Hitam  | Warna kode batang yang dihasilkan.  |

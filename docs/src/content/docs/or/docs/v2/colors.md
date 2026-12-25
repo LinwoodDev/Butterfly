@@ -1,49 +1,49 @@
 ---
-title: Color picker
+title: ରଙ୍ଗ ଚୟନକାରୀ
 ---
 
-Colors can be selected by using two methods: The color toolbar and the color picker overlay.
+ଦୁଇଟି ଉପାୟରେ ରଙ୍ଗ ବାଛିପାରିବେ। ରଙ୍ଗ ଟୁଲ୍ବାର କିମ୍ବା ରଙ୍ଗ ଚୟନ ପ୍ୟାନେଲ୍ ବ୍ୟବହାର କରନ୍ତୁ।
 
-To update the color palette, read the [pack documentation](/docs/v2/pack).
+ରଙ୍ଗ ପ୍ୟାଲେଟ୍ ବଦଳାଇବାକୁ [ପ୍ୟାକ୍ ସମ୍ବନ୍ଧୀୟ ନିର୍ଦ୍ଦେଶିକା](/docs/v2/pack) ପଢ଼ନ୍ତୁ।
 
-The Pen, Shape, and Polygon tools also offer solid, gradient, image, and SVG paint for strokes and fills. See [Paints](../paints/) for when to use each type and how its controls work.
+କଳମ, ଆକୃତି ଓ ବହୁଭୁଜ ଉପକରଣରେ ଗାର ଓ ପୂରଣ ପାଇଁ ଏକକ ରଙ୍ଗ, ଗ୍ରେଡିଏଣ୍ଟ, ଛବି ଓ SVG ମଧ୍ୟ ବାଛିପାରିବେ। କେଉଁ ପ୍ରକାର କେତେବେଳେ ବ୍ୟବହାର କରିବେ ଏବଂ ତାହାର ନିୟନ୍ତ୍ରଣ କିପରି କାମ କରେ ଜାଣିବାକୁ [ରଙ୍ଗ ଲଗାଇବା](../paints/) ଦେଖନ୍ତୁ।
 
 ## ରଙ୍ଗ ଟୁଲ୍ବାର
 
-![Color toolbar](color_toolbar.png)
+![ରଙ୍ଗ ଟୁଲ୍ବାର](color_toolbar.png)
 
-If this is enabled in the settings, a color toolbar will be shown when a colorable tool is selected.
-This toolbar allows you to quickly select a color from a predefined set of colors. Click on the plus
-icon to select a custom color.
+ସେଟିଂସ୍‌ରେ ଏହା ଚାଲୁ ଥିଲେ ରଙ୍ଗ ବଦଳାଇ ହେଉଥିବା ଉପକରଣ ବାଛିଲେ ରଙ୍ଗ ଟୁଲ୍ବାର ଦେଖାଯିବ।
+ଏହି ଟୁଲ୍ବାରରୁ ଆଗରୁ ନିର୍ଦ୍ଧାରିତ ରଙ୍ଗଗୁଡ଼ିକ ମଧ୍ୟରୁ ତୁରନ୍ତ ଗୋଟିଏ ରଙ୍ଗ ବାଛିପାରିବେ। ନିଜ ପସନ୍ଦର ରଙ୍ଗ ବାଛିବାକୁ ଯୋଗ
+ଚିହ୍ନରେ କ୍ଲିକ୍ କରନ୍ତୁ।
 
-## Color picker overlay
+## ରଙ୍ଗ ଚୟନ ପ୍ୟାନେଲ୍
 
-![Color picker overlay](color_picker_overlay.png)
+![ରଙ୍ଗ ଚୟନ ପ୍ୟାନେଲ୍](color_picker_overlay.png)
 
-This overlay can be opened by clicking on a property tile that is colorable, for example inside the
-properties panel of the pen tool. Click on a color to select it. Click on the custom button to open
-the custom color picker.
+ରଙ୍ଗ ବଦଳାଇ ହେଉଥିବା ଗୁଣର ଟାଇଲ୍‌ରେ କ୍ଲିକ୍ କଲେ ଏହି ପ୍ୟାନେଲ୍ ଖୋଲିବ। ଉଦାହରଣ ସ୍ୱରୂପ କଳମ ଉପକରଣର
+ଗୁଣ ପ୍ୟାନେଲ୍‌ରେ ଏହା କରିପାରିବେ। ଏକ ରଙ୍ଗ ବାଛିବାକୁ ସେଥିରେ କ୍ଲିକ୍ କରନ୍ତୁ। ନିଜ ପସନ୍ଦର ରଙ୍ଗ ବାଛିବା ପ୍ୟାନେଲ୍ ଖୋଲିବାକୁ
+କଷ୍ଟମ୍ ବଟନ୍‌ରେ କ୍ଲିକ୍ କରନ୍ତୁ।
 
-If you want to delete a color from the palette, right click on it (or long press on touch devices)
-and select delete.
+ପ୍ୟାଲେଟ୍‌ରୁ ରଙ୍ଗ ହଟାଇବାକୁ ସେଥିରେ ଡାହାଣ କ୍ଲିକ୍ କରନ୍ତୁ (ଟଚ୍ ଡିଭାଇସ୍‌ରେ କିଛି ସମୟ ଚାପି ଧରନ୍ତୁ)
+ଏବଂ ହଟାନ୍ତୁ ବାଛନ୍ତୁ।
 
-### Custom color picker
+### କଷ୍ଟମ୍ ରଙ୍ଗ ଚୟନକାରୀ
 
-![Custom color picker](color_picker.png)
+![କଷ୍ଟମ୍ ରଙ୍ଗ ଚୟନକାରୀ](color_picker.png)
 
-Here you can select any color you want. On the left you can see a color wheel. Under it you can
-select the brightness of the color.
-Note: if you choose a darker color on the bottom, the wheel selection gets less precise.
+ଏଠାରେ ଆପଣ ନିଜ ପସନ୍ଦର ଯେକୌଣସି ରଙ୍ଗ ବାଛିପାରିବେ। ବାମ ପଟେ ଏକ ରଙ୍ଗ ଚକ୍ର ଦେଖିବେ। ତାହା ତଳେ
+ରଙ୍ଗର ଉଜ୍ଜ୍ୱଳତା ବାଛିପାରିବେ।
+ମନେ ରଖନ୍ତୁ, ତଳେ ଅଧିକ ଗାଢ଼ ରଙ୍ଗ ବାଛିଲେ ଚକ୍ରରେ ସଠିକ୍ ରଙ୍ଗ ବାଛିବା କଷ୍ଟକର ହୁଏ।
 
-Under the brightness slider you can see a preview of the selected color. You can also enter a hex
-code to select a color. It is specified as `#RRGGBB`, where `RR` is the red value, `GG` is the green
-value, and `BB` is the blue value in hexadecimal notation.
+ଉଜ୍ଜ୍ୱଳତା ସ୍ଲାଇଡର୍ ତଳେ ବାଛିଥିବା ରଙ୍ଗର ପୂର୍ବାବଲୋକନ ଦେଖିପାରିବେ। ରଙ୍ଗ ବାଛିବାକୁ ହେକ୍ସ
+କୋଡ୍ ମଧ୍ୟ ଲେଖିପାରିବେ। ଏହାର ଢାଞ୍ଚା `#RRGGBB`। ଏଠାରେ ଷୋଡ଼ଶମିକ ପଦ୍ଧତିରେ `RR` ଲାଲ୍, `GG` ସବୁଜ
+ଏବଂ `BB` ନୀଳ ରଙ୍ଗର ମାନ ଦର୍ଶାଏ।
 
-On the right you can see the red, green and blue values that make up the color. These values can be
-changed by dragging the sliders or by entering a value between 0 and 255. Pin the color to add it to
-the color palette.
+ଡାହାଣ ପଟେ ଏହି ରଙ୍ଗ ତିଆରି କରୁଥିବା ଲାଲ୍, ସବୁଜ ଓ ନୀଳ ରଙ୍ଗର ମାନ ଦେଖିପାରିବେ। ସ୍ଲାଇଡର୍ ଟାଣି କିମ୍ବା
+0 ରୁ 255 ମଧ୍ୟରେ ଏକ ମାନ ଲେଖି ଏଗୁଡ଼ିକୁ ବଦଳାଇପାରିବେ। ରଙ୍ଗକୁ ପ୍ୟାଲେଟ୍‌ରେ
+ଯୋଡ଼ିବାକୁ ପିନ୍ କରନ୍ତୁ।
 
-You can use the buttons above to toggle between RGB, HSV, and HSL views.
+ଉପର ବଟନ୍‌ଗୁଡ଼ିକ ବ୍ୟବହାର କରି RGB, HSV ଓ HSL ଦୃଶ୍ୟ ମଧ୍ୟରେ ବଦଳାଇପାରିବେ।
 
-Clicking the Eye dropper button adds the [Eye dropper tool](../tools/eye_dropper) as
-a [temporary tool](../tools#temporary-tools).
+ରଙ୍ଗ ଚୟନକାରୀ ବଟନ୍‌ରେ କ୍ଲିକ୍ କଲେ [ରଙ୍ଗ ଚୟନକାରୀ ଉପକରଣ](../tools/eye_dropper) ଏକ
+[ଅସ୍ଥାୟୀ ଉପକରଣ](../tools#temporary-tools) ଭାବେ ଯୋଡ଼ାଯାଏ।

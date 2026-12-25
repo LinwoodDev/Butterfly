@@ -1,27 +1,27 @@
 ---
-title: Embedding example
+title: 삽입 예시
 tableOfContents: false
 ---
 
 import EmbedMessagingExample from "@components/EmbedMessagingExample.astro";
 
-This page demonstrates the Butterfly embed message bridge. Use the buttons to
-send `postMessage` requests to the iframe, then watch the replies from Butterfly
-appear in the message log. Document byte responses are offered as `.bfly`
-downloads instead of being printed into the page. The render panel can export
-the current canvas view, start at the document origin, or use a custom camera
-position. PNG and SVG share the same size, scale, rotation, padding, and
-background controls.
+이 페이지에서는 Butterfly 임베드의 메시지 통신 기능을 시연합니다. 버튼을 눌러
+iframe에 `postMessage` 요청을 보내고 메시지 로그에
+Butterfly의 응답이 표시되는지 살펴보세요. 문서 바이트 응답은 페이지에 출력되는 대신 `.bfly` 파일로
+다운로드할 수 있습니다. 렌더링 패널에서는
+현재 캔버스 화면을 내보내거나 문서 원점에서 시작하거나 카메라 위치를
+직접 지정할 수 있습니다. PNG와 SVG 모두 동일한 크기, 배율, 회전, 안쪽 여백 및
+배경 설정을 사용합니다.
 
 <EmbedMessagingExample />
 
-The parent page sends messages with this shape:
+부모 페이지는 다음 형식으로 메시지를 보냅니다.
 
 ```javascript
 iframe.contentWindow.postMessage({ type, message }, butterflyOrigin);
 ```
 
-Butterfly sends responses and events back with the same shape:
+Butterfly도 같은 형식으로 응답과 이벤트를 보냅니다.
 
 ```javascript
 window.addEventListener('message', (event) => {

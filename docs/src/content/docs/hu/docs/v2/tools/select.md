@@ -1,37 +1,37 @@
 ---
-title: Select tool
+title: Kiválasztás
 ---
 
-Use the Select tool to choose one or more canvas elements, then move, resize, or open their [Context menu](../../context_menu). Choose **Rectangle** mode to drag a rectangular selection region or **Lasso** mode to draw around irregular content.
+A Kijelölés eszközzel jelöljön ki egy vagy több elemet a vásznon, majd mozgassa vagy méretezze át őket, illetve nyissa meg a [helyi menüjüket](../../context_menu). A **Téglalap** módban húzással jelölhet ki téglalap alakú területet, a **Lasszó** módban pedig körberajzolhatja a szabálytalan alakú tartalmat.
 
-After selecting an element, open its properties to edit values such as position and rotation. The context menu offers clipboard, arranging, layer, collection, and export actions. If you long press an empty part of the canvas, you can paste clipboard content at that position.
+Egy elem kijelölése után nyissa meg a tulajdonságait a helyzet, az elforgatás és más értékek szerkesztéséhez. A helyi menü vágólap-, elrendezési, réteg-, gyűjtemény- és exportálási műveleteket kínál. Ha hosszan megérinti a vászon egy üres részét, oda illesztheti be a vágólap tartalmát.
 
-## Configuration
+## Beállítások
 
-| Property              |     Default    | Leírás                                                                                                      |
-| --------------------- | :------------: | ----------------------------------------------------------------------------------------------------------- |
-| Mode                  |    Téglalap    | Mode of selection. Valid are Rectangle and Lasso                                            |
-| Hit mode              | Touch anywhere | [Hit shapes mode](#hit-mode)                                                                                |
-| Proportional resizing |        —       | Expand this section to choose which parts of selected elements should scale proportionally. |
+| Tulajdonság         | Alapértelmezett | Leírás                                                                                                           |
+| ------------------- | :-------------: | ---------------------------------------------------------------------------------------------------------------- |
+| Mód                 |     Téglalap    | A kijelölés módja. A Téglalap és a Lasszó közül választhat                                       |
+| Találatérzékelés    |  Érintés bárhol | [Alakzatok kijelölési módja](#hit-mode)                                                                          |
+| Arányos átméretezés |        —        | Nyissa le ezt a részt, és válassza ki, hogy a kijelölt elemek mely részei változzanak arányosan. |
 
-The **Proportional resizing** section contains two independent options:
+Az **Arányos átméretezés** részben két független beállítás található:
 
-| Option              | Default | Leírás                                                                                                                       |
-| ------------------- | :-----: | ---------------------------------------------------------------------------------------------------------------------------- |
-| Keep aspect ratio   |   Off   | Preserve the selected elements' proportions when resizing. Hold Shift to constrain when off. |
-| Scale stroke widths |   Off   | Scale the width of element strokes proportionally when resizing.                                             |
+| Beállítás                         | Alapértelmezett | Leírás                                                                                                                                                          |
+| --------------------------------- | :-------------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Oldalarány megtartása             |        Ki       | Átméretezéskor megtartja a kijelölt elemek arányait. Kikapcsolt állapotban a Shift nyomva tartásával őrizheti meg az arányokat. |
+| Vonalvastagság arányos módosítása |        Ki       | Átméretezéskor arányosan változtatja az elemek vonalvastagságát.                                                                                |
 
-The lock control in the selection outline constrains movement only. It does not affect aspect-ratio preservation.
+A kijelölés keretén lévő lakat csak a mozgatást korlátozza. Az oldalarány megőrzését nem befolyásolja.
 
-### Hit mode {#hit-mode}
+### Találatérzékelés {#hit-mode}
 
-Defines which part of an element needs to be touched for it to be selected.
+Meghatározza, hogy az elem melyik részét kell megérinteni a kijelöléséhez.
 
-Note that Touch edges and Touch anywhere are only relevant for [shapes](../shape)
-and [polygons](../polygon).
+Az Élek érintése és az Érintés bárhol beállítás csak [alakzatokra](../shape)
+és [sokszögekre](../polygon) vonatkozik.
 
-|                          Mode | Leírás                                                                                      |
-| ----------------------------: | :------------------------------------------------------------------------------------------ |
-|                Full Selection | The selected area needs to fully enclose the element.                       |
-|    Select when touching edges | The shape will be selected when the selected area intersects any edge.      |
-| Select when touching anywhere | The shape will be selected when any part of it is inside the selected area. |
+|                                Mód | Leírás                                                                                            |
+| ---------------------------------: | :------------------------------------------------------------------------------------------------ |
+|                   Teljes kijelölés | A kijelölt területnek teljesen körül kell zárnia az elemet.                       |
+|     Kijelölés a szélek érintésekor | Az alakzat akkor lesz kijelölve, ha a kijelölt terület bármelyik élét metszi.     |
+| Kijelölés bármely pont érintésekor | Az alakzat akkor lesz kijelölve, ha bármely része a kijelölt területen belül van. |

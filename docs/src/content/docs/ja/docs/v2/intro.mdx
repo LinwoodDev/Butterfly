@@ -26,163 +26,163 @@ import logo from "/public/img/logo.svg";
 
 ---
 
-> Welcome to Butterfly, the open-source note app.
+> オープンソースのノートアプリ Butterfly へようこそ。
 
-Butterfly is a note-taking app that aims for a unified experience across all platforms. It provides a simple UI with powerful customization.
+Butterfly は、どのプラットフォームでも同じ感覚で使えることを目指したノートアプリです。シンプルな画面を好みに合わせて細かく調整できます。
 
 ## はじめに
 
-> You can use the sidebar to navigate quickly through this wiki.
+> サイドバーからこの Wiki の各ページにすばやく移動できます。
 
-To start working on the app, you have two options:
+アプリの使い始め方は 2 通りあります。
 
-1. [Download](/downloads) the app version that is appropriate for your platform. Butterfly can run on most mobile, desktop, and web platforms.
-2. Use the [web version](https://web.butterfly.linwood.dev) if you cannot find your platform or if you don't want to install the app. See [here](../storage#web) for information about file storage on the web version.
+1. お使いの環境に合ったアプリを[ダウンロード](/downloads)します。 Butterfly はほとんどのモバイル端末、パソコン、ウェブブラウザで動作します。
+2. お使いの環境に合うバージョンが見つからない場合やアプリをインストールしたくない場合は、[ウェブ版](https://web.butterfly.linwood.dev)をご利用ください。ウェブ版のファイル保存については[こちら](../storage#web)をご覧ください。
 
-> Once you open the app, continue reading.
+> アプリを開いたら、続きをお読みください。
 
-## The Home View
+## ホーム画面
 
-<Tabs syncKey="platform">
+<Tabs syncKey="プラットフォーム">
   <TabItem label="デスクトップ">
 
-    ![Welcome screen](@assets/img/main.png)
-    The top of the screen holds the update banner, a link to this documentation, and the <Gear className="inline-icon" /> Settings button. Finally, to the right of the <Gear className="inline-icon" /> Settings button, you have a drop-down menu for controlling when the update banner will appear (always/never/on updates).
+    ![ウェルカム画面](@assets/img/main.png)
+    画面上部には更新バナー、このドキュメントへのリンク、<Gear className="inline-icon" /> 設定ボタンがあります。 <Gear className="inline-icon" /> 設定ボタンの右にあるプルダウンメニューで、更新バナーの表示条件（常に表示、表示しない、更新時のみ）を選べます。
 
-    The Files section is the main area to the left. Here, you can do the following operations:
-    * Select the display type (<GridFour className="inline-icon" /> Grid or <List className="inline-icon" /> List)
-    * Select the [source storage](../storage) of the files
-    * Sort the display order of the files
-    * Add a folder, file, template, or import files by clicking the <Plus className="inline-icon" /> plus sign
-    * Switch to a different directory by typing in the <Folder className="inline-icon" /> Location field
-    * Search for files
+    左側の主な領域は「ファイル」セクションです。ここでは次の操作ができます。
+    * 表示形式（<GridFour className="inline-icon" /> グリッドまたは <List className="inline-icon" /> リスト）を選択する
+    * ファイルの[保存先](../storage)を選択する
+    * ファイルの表示順を変更
+    * プラス記号 <Plus className="inline-icon" /> をクリックしてフォルダ、ファイル、テンプレートを追加したり、ファイルをインポートしたりする
+    * <Folder className="inline-icon" />「場所」欄にパスを入力して別のディレクトリに移動する
+    * ファイルを検索
 
-    Finally, to the right, you have Quickstart. It shows your favorite templates, or the built-in Light and Dark templates when you have not chosen favorites. Use its wrench button to browse and manage templates.
+    右端には「クイックスタート」があります。お気に入りのテンプレートが表示されます。未登録の場合は、標準のライトとダークのテンプレートが表示されます。レンチボタンでテンプレートの閲覧と管理ができます。
 
   </TabItem>
   <TabItem label="モバイル">
 
-    When opening Butterfly on a mobile device, you will be presented with a screen like this:
-    ![Welcome screen first part](welcome_screen_mobile_1.png)
-    At the top of the screen you will see the release name and a link to the release notes and documentation.
+    モバイル端末で Butterfly を開くと、次のような画面が表示されます。
+    ![ウェルカム画面の前半](welcome_screen_mobile_1.png)
+    画面上部にはリリース名と、リリースノートやドキュメントへのリンクがあります。
 
-    Below those, you can find Quickstart with your favorite templates, or the built-in Light and Dark templates when you have not chosen favorites. Below the templates, you will see your recent files.
+    その下の「クイックスタート」にお気に入りのテンプレートが表示されます。未登録の場合は、標準のライトとダークのテンプレートが表示されます。テンプレートの下には最近使ったファイルが表示されます。
 
-    Clicking on the files tab at the bottom will bring you to the file list:
+    下部の「ファイル」タブをタップするとファイル一覧が開きます。
     \
-    ![Welcome screen second part](welcome_screen_mobile_2.png)
-    Here, you can do the following operations:
-    * Select the display type (<GridFour className="inline-icon" /> Grid or <List className="inline-icon" /> List)
-    * Reload the file list
-    * Select the [source storage](../storage) of the files
-    * Sort the display order of the files
-    * Add a folder, file, template, or import files by clicking the <Plus className="inline-icon" /> plus sign
-    * Switch to a different directory by typing in the <Folder className="inline-icon" /> Location field
-    * Search for files
+    ![ウェルカム画面の後半](welcome_screen_mobile_2.png)
+    ここでは次の操作ができます。
+    * 表示形式（<GridFour className="inline-icon" /> グリッドまたは <List className="inline-icon" /> リスト）を選択する
+    * ファイル一覧を再読み込み
+    * ファイルの[保存先](../storage)を選択する
+    * ファイルの表示順を変更
+    * プラス記号 <Plus className="inline-icon" /> をクリックしてフォルダ、ファイル、テンプレートを追加したり、ファイルをインポートしたりする
+    * <Folder className="inline-icon" />「場所」欄にパスを入力して別のディレクトリに移動する
+    * ファイルを検索
 
   </TabItem>
 </Tabs>
 
-Once you open a document by selecting a template or an existing file, you will get to the **Document View**.
+テンプレートまたは既存のファイルを選んでドキュメントを開くと、**ドキュメント画面**に移ります。
 
-## The Document View
+## ドキュメント画面
 
-![Document View](@assets/img/main.png)
+![ドキュメント画面](@assets/img/main.png)
 
-You can return from the document view to the document list with the back action of your device. As with the home view, the document display changes based on your device.
+デバイスの「戻る」操作でドキュメント画面から一覧に戻れます。ホーム画面と同様に、ドキュメント画面のレイアウトもデバイスによって変わります。
 
-<Tabs syncKey="platform">
+<Tabs syncKey="プラットフォーム">
   <TabItem label="デスクトップ">
 
-    In the top-left of the screen, you have the file bar:\
-    ![file_bar](document_view_file_bar.png)
+    画面左上にファイルバーがあります。\
+    ![ファイルバー](document_view_file_bar.png)
 
-    This holds, from left to right:
+    左から順に次の項目が並んでいます。
 
-    * The <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly button, which opens the menu.
-    * The Name field, which displays the name of the note. You can rename the note by typing a new name into the field and saving the note.
-    * The <FloppyDisk className="inline-icon" /> Save button. You can enable auto-saving and optionally disable this button by going to Settings → Behaviors → Autosave.
-    * The <MagnifyingGlass className="inline-icon" /> Search button, which allows you to search for elements within the note.
+    * メニューを開く <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly ボタン。
+    * ノート名を表示する「名前」欄。この欄に新しい名前を入力してノートを保存すると、名前を変更できます。
+    * <FloppyDisk className="inline-icon" /> 保存ボタン。「設定」→「動作」→「自動保存」で自動保存を有効にし、必要に応じてこのボタンを無効にできます。
+    * ノート内の要素を探す <MagnifyingGlass className="inline-icon" /> 検索ボタン。
 
   </TabItem>
   <TabItem label="モバイル">
 
-    At the top of the screen, you have the file bar:\
-    ![file_bar](document_view_file_bar.png)
+    画面上部にファイルバーがあります。\
+    ![ファイルバー](document_view_file_bar.png)
 
-    This holds, from left to right:
+    左から順に次の項目が並んでいます。
 
-    * The <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly button, which opens the menu.
-    * The Name field, which displays the name of the note. You can rename the note by typing a new name into the field and saving the note.
-    * The <FloppyDisk className="inline-icon" /> Save button. You can enable auto-saving and optionally disable this button by going to Settings → Behaviors → Autosave.
-    * The <MagnifyingGlass className="inline-icon" /> Search button, which allows you to search for elements within the note.
+    * メニューを開く <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly ボタン。
+    * ノート名を表示する「名前」欄。この欄に新しい名前を入力してノートを保存すると、名前を変更できます。
+    * <FloppyDisk className="inline-icon" /> 保存ボタン。「設定」→「動作」→「自動保存」で自動保存を有効にし、必要に応じてこのボタンを無効にできます。
+    * ノート内の要素を探す <MagnifyingGlass className="inline-icon" /> 検索ボタン。
 
   </TabItem>
 </Tabs>
 
-### The Toolbar
+### ツールバー
 
-<Tabs syncKey="platform">
+<Tabs syncKey="プラットフォーム">
   <TabItem label="デスクトップ">
 
-    In the top-right of the screen, you have the toolbar:\
-    ![toolbar](document_view_toolbar.png)
+    画面右上にツールバーがあります。\
+    ![ツールバー](document_view_toolbar.png)
 
-    By default, this bar has:
+    既定では次の項目が表示されます。
 
-    * The [<ScribbleLoop className="inline-icon" /> Lasso Select tool](../tools/select)
-    * The [<Pen className="inline-icon" /> Pen tool](../tools/pen)
-    * The [<Path className="inline-icon" /> Path Erase tool](../tools/eraser)
-    * The [<ArrowCounterClockwise className="inline-icon" /> Undo](../tools/undo) and [<ArrowClockwise className="inline-icon" /> Redo](../tools/redo) buttons
-    * The [<Hand className="inline-icon" /> Hand tool](../tools/hand).
+    * [<ScribbleLoop className="inline-icon" /> なげなわ選択ツール](../tools/select)
+    * [<Pen className="inline-icon" /> ペンツール](../tools/pen)
+    * [<Path className="inline-icon" /> パス消しゴムツール](../tools/eraser)
+    * [<ArrowCounterClockwise className="inline-icon" /> 元に戻す](../tools/undo)ボタンと[<ArrowClockwise className="inline-icon" /> やり直す](../tools/redo)ボタン
+    * [<Hand className="inline-icon" /> 手のひらツール](../tools/hand)。
 
-    Then you have the <Plus className="inline-icon" /> button to add elements to the tool bar, the <Wrench className="inline-icon" /> button to configure the document, and finally the <Lock className="inline-icon" /> tool to lock the zoom and/or the position of the screen. If some of the elements on the toolbar are not visible to you, click and drag (or swipe) left or right to reveal further tools.
+    続いて、ツールバーに項目を追加する <Plus className="inline-icon" /> ボタン、ドキュメントを設定する <Wrench className="inline-icon" /> ボタン、ズーム倍率と画面の位置を個別に、または両方固定する <Lock className="inline-icon" /> ツールがあります。ツールバーの項目が見切れているときは、左右にドラッグまたはスワイプして他のツールを表示します。
 
   </TabItem>
   <TabItem label="モバイル">
 
-    At the bottom of the screen, you have the toolbar:\
-    ![toolbar](document_view_toolbar.png)
+    画面下部にツールバーがあります。\
+    ![ツールバー](document_view_toolbar.png)
 
-    By default, this bar has:
+    既定では次の項目が表示されます。
 
-    * The [<ScribbleLoop className="inline-icon" /> Lasso Select tool](../tools/select)
-    * The [<Pen className="inline-icon" /> Pen tool](../tools/pen)
-    * The [<Path className="inline-icon" /> Path Erase tool](../tools/eraser)
-    * The [<ArrowCounterClockwise className="inline-icon" /> Undo](../tools/undo) and [<ArrowClockwise className="inline-icon" /> Redo](../tools/redo) buttons
-    * The [<Hand className="inline-icon" /> Hand tool](../tools/hand).
+    * [<ScribbleLoop className="inline-icon" /> なげなわ選択ツール](../tools/select)
+    * [<Pen className="inline-icon" /> ペンツール](../tools/pen)
+    * [<Path className="inline-icon" /> パス消しゴムツール](../tools/eraser)
+    * [<ArrowCounterClockwise className="inline-icon" /> 元に戻す](../tools/undo)ボタンと[<ArrowClockwise className="inline-icon" /> やり直す](../tools/redo)ボタン
+    * [<Hand className="inline-icon" /> 手のひらツール](../tools/hand)。
 
-    Then you have the <Plus className="inline-icon" /> button to add elements to the tool bar, the <Wrench className="inline-icon" /> button to configure the document, and finally the <Lock className="inline-icon" /> tool to lock the zoom and/or the position of the screen. If some of the elements on the toolbar are not visible to you, swipe left or right to reveal further tools.
+    続いて、ツールバーに項目を追加する <Plus className="inline-icon" /> ボタン、ドキュメントを設定する <Wrench className="inline-icon" /> ボタン、ズーム倍率と画面の位置を個別に、または両方固定する <Lock className="inline-icon" /> ツールがあります。ツールバーの項目が見切れているときは、左右にスワイプして他のツールを表示します。
 
   </TabItem>
 </Tabs>
 
-#### Customizing the Toolbar \{#customizing-the-toolbar}
+#### ツールバーをカスタマイズする \{#customizing-the-toolbar\}
 
-<Tabs syncKey="platform">
+<Tabs syncKey="プラットフォーム">
   <TabItem label="デスクトップ">
 
-    To add more tools to the toolbar, click the <Plus className="inline-icon" /> Add button. In the Add menu, you can use the search bar or filters to find the tool you are looking for. For more information, see [Add](../add).
+    ツールバーにツールを追加するには、<Plus className="inline-icon" /> 追加ボタンをクリックします。「追加」メニューの検索バーやフィルターで目的のツールを探せます。詳しくは[追加](../add)をご覧ください。
 
-    To reorder the tools on your toolbar, first select a tool and then click-and-drag it to a new position. Some input methods have shortcuts to quickly switch to tools based on their position on the toolbar, which can be [configured](../shortcuts#tool-activators).
+    ツールの順序を変えるには、まずツールを選択し、移動先にドラッグします。入力方法によっては、ツールバーの並び順に応じてツールをすばやく切り替える[ショートカットを設定](../shortcuts#tool-activators)できます。
 
-    Many tools have a configuration menu, which allows you to change settings about how the tool behaves. To open this menu, first select a tool in the toolbar and then click it again.
+    多くのツールには、動作を調整できる設定メニューがあります。このメニューを開くには、ツールバーでツールを選択し、もう一度クリックします。
 
   </TabItem>
   <TabItem label="モバイル">
 
-    To add more tools to the toolbar, tap the <Plus className="inline-icon" /> Add button. In the Add menu, you can use the search bar or filters to find the tool you are looking for. For more information, see [Add](../add).
+    ツールバーにツールを追加するには、<Plus className="inline-icon" /> 追加ボタンをタップします。「追加」メニューの検索バーやフィルターで目的のツールを探せます。詳しくは[追加](../add)をご覧ください。
 
-    To reorder the tools on your toolbar, first select a tool and then long-tap and drag it to a new position. Some input methods have shortcuts to quickly switch to tools based on their position on the toolbar, which can be [configured](../shortcuts#tool-activators).
+    ツールの順序を変えるには、まずツールを選択し、長押しして移動先にドラッグします。入力方法によっては、ツールバーの並び順に応じてツールをすばやく切り替える[ショートカットを設定](../shortcuts#tool-activators)できます。
 
-    Many tools have a configuration menu, which allows you to change settings about how the tool behaves. To open this menu, first select a tool in the toolbar and then tap it again.
+    多くのツールには、動作を調整できる設定メニューがあります。このメニューを開くには、ツールバーでツールを選択し、もう一度タップします。
 
   </TabItem>
 </Tabs>
 
-## What to do next
+## 次のステップ
 
-* [Add tools and imports](../add/) to customize the toolbar.
-* [Import a document or image](../importing/) into your note.
-* [Organize pages](../pages/) or create [areas](../areas/) within a page.
-* [Export your work](../exporting/) as a Butterfly file, image, SVG, PDF, or Xournal++ file.
+* [ツールやインポート項目を追加](../add/)してツールバーをカスタマイズします。
+* ノートに[ドキュメントや画像をインポート](../importing/)します。
+* [ページを整理](../pages/)したり、ページ内に[領域](../areas/)を作成したりします。
+* Butterfly ファイル、画像、SVG、PDF、Xournal++ ファイルとして[作品をエクスポート](../exporting/)します。

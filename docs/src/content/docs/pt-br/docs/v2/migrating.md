@@ -2,13 +2,13 @@
 title: Migrando
 ---
 
-This page lists breaking changes that may affect you when updating to newer versions.
+Esta página lista alterações incompatíveis que podem afetar a atualização para versões mais recentes.
 
-## Version 2.0 (File Version 7) {#7}
+## Versão 2.0 (versão do arquivo 7) {#7}
 
-The eraser layer has been removed. Upon updating to version 2.0, the eraser layer will be removed automatically.
+A camada da borracha foi removida. A atualização para a versão 2.0 remove automaticamente a camada da borracha.
 
 ## Versões mais antigas
 
-All migrations for earlier versions will be done automatically.
-The migration code can be found [here](https://github.com/LinwoodDev/Butterfly/blob/95825da4ebbf9ded392c863da577666dbcdda45c/app/lib/models/converter.dart#L17).
+Todas as migrações de versões anteriores são automáticas.
+Consulte o código de migração [aqui](https://github.com/LinwoodDev/Butterfly/blob/95825da4ebbf9ded392c863da577666dbcdda45c/app/lib/models/converter.dart#L17).

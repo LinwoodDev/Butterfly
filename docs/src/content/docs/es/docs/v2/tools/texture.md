@@ -2,26 +2,24 @@
 title: Textura
 ---
 
-The texture tool allows you to add a background texture to a small area of the canvas.
-Use it when only a part of the canvas should have a background pattern. To change the background of
-the whole page, use the [background settings](../../background) instead.
+La herramienta Textura añade una textura de fondo a una pequeña zona del lienzo.
+Úsala para aplicar un patrón de fondo solo a una parte del lienzo. Para cambiar el fondo de toda la página, usa los [ajustes de fondo](../../background).
 
-## Usage
+## Uso
 
-1. Select the texture tool.
-2. Choose the texture in the tool configuration.
-3. Drag on the canvas to create the textured area.
+1. Selecciona la herramienta Textura.
+2. Elige la textura en los ajustes de la herramienta.
+3. Arrastra sobre el lienzo para crear el área con textura.
 
-The created texture behaves like a surface element. You can move, resize, arrange, or delete it like
-other elements.
+La textura creada se comporta como un elemento de superficie. Como cualquier elemento, puedes moverla, cambiar su tamaño, ordenarla o eliminarla.
 
 ## Configuración
 
-| Propiedad                  | Por defecto       | Descripción                                                                       |
-| -------------------------- | ----------------- | --------------------------------------------------------------------------------- |
-| Texture preset             | Blank pattern     | Choose a built-in light or dark pattern, then customize it.       |
-| Background color and alpha | White, 255        | Color and opacity behind the pattern lines.                       |
-| Vertical lines             | Width 0, count 1  | Adjust line color, alpha, spacing, group count, and stroke width. |
-| Horizontal lines           | Height 0, count 1 | Adjust line color, alpha, spacing, group count, and stroke width. |
+| Propiedad             | Por defecto          | Descripción                                                                                                    |
+| --------------------- | -------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Preajuste de textura  | Patrón en blanco     | Elige un patrón claro u oscuro de los incluidos y personalízalo.                               |
+| Color de fondo y alfa | Blanco, 255          | Color y opacidad del fondo detrás de las líneas del patrón.                                    |
+| Líneas verticales     | Ancho 0, cantidad 1  | Ajusta el color, el alfa, el espaciado, la cantidad de líneas por grupo y el grosor del trazo. |
+| Líneas horizontales   | Altura 0, cantidad 1 | Ajusta el color, el alfa, el espaciado, la cantidad de líneas por grupo y el grosor del trazo. |
 
-These are the same pattern controls used for a [page background](../../background/#pattern-layers). The Texture tool creates a separate canvas element; [paint](../../paints/) controls strokes and fills on drawing tools.
+Son los mismos controles de patrones que los del [fondo de página](../../background/#pattern-layers). La herramienta Textura crea un elemento independiente en el lienzo. La [pintura](../../paints/) controla los trazos y rellenos de las herramientas de dibujo.

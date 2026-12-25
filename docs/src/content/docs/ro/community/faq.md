@@ -8,62 +8,62 @@ Iată câteva întrebări puse frecvent.
 
 ### Cum instalez versiunea web?
 
-You can install the web version by clicking on the install button in the title bar.
-After that you can use this app offline.
+Poți instala versiunea web apăsând butonul de instalare din bara de titlu.
+Apoi poți folosi aplicația și offline.
 
-### Flutura nu se încarcă pe Brave
+### Butterfly nu se încarcă în Brave
 
-Brave Users who have set the 'Block Fingerprinting' Shield setting to Aggressive, need to change it to 'Standard' or just plain 'Block Fingerprinting'.
-Click on the shield icon in the address bar to change the setting.
-Try updating your browser to the latest version.
+Dacă folosești Brave și ai setat opțiunea „Block Fingerprinting” din Shields la „Aggressive”, schimb-o în „Standard” sau pur și simplu în „Block Fingerprinting”.
+Apasă pictograma cu scut din bara de adrese pentru a schimba setarea.
+Încearcă să actualizezi browserul la cea mai recentă versiune.
 
 ## Mobil
 
-### S-Pen won't be recognized
+### S Pen nu este recunoscut
 
 > [#270](https://github.com/LinwoodDev/Butterfly/issues/270)
 
-See [Stylus support](/docs/v2/stylus-support/) for current behavior and workarounds.
+Consultă [Compatibilitatea cu creioanele digitale](/docs/v2/stylus-support/) pentru detalii despre comportamentul actual și soluțiile provizorii.
 
-I'm using the input provided by the flutter framework.
-This is the issue to track it: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846).
+Folosesc sistemul de introducere a datelor oferit de Flutter.
+Poți urmări problema aici: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846).
 
-### Butterfly is slow
+### Butterfly funcționează lent
 
-Butterfly is optimized every update, but sometimes the problem could be from your device.
+Optimizăm Butterfly la fiecare actualizare, dar uneori cauza poate fi dispozitivul tău.
 
-1. First, turn off your device's power saver mode.
-2. Then, set your screen refresh rate to its highest available (if supported by your device)
+1. Mai întâi, dezactivează modul de economisire a energiei pe dispozitiv.
+2. Apoi setează rata de reîmprospătare a ecranului la valoarea maximă disponibilă, dacă dispozitivul permite acest lucru.
 
-This allows Butterfly to refresh faster and feel more responsive.
+Astfel, Butterfly actualizează afișajul mai des și răspunde mai rapid la comenzi.
 
-If these steps dont help, please dont hesitate to complain in Matrix (recommended), Discord, or in Github.
+Dacă acești pași nu te ajută, semnalează problema pe Matrix (recomandat), Discord sau GitHub.
 
-### Butterfly restarts in the background
+### Butterfly repornește în fundal
 
-Disable battery optimization for Butterfly.  
-Battery optimizations prevent apps from running normally in the background to save power.
+Dezactivează optimizarea bateriei pentru Butterfly.
+Pentru a economisi energie, optimizarea bateriei împiedică funcționarea normală a aplicațiilor în fundal.
 
-Samsung, among other brands, usually put heavy battery restrictions on apps that crash frequently or overheat the device.
+Samsung și alți producători impun adesea restricții stricte de consum aplicațiilor care se închid frecvent în mod neașteptat sau supraîncălzesc dispozitivul.
 
-If you dont know how to disable battery optimization for Butterfly, this website may help: [Dont kill my app!](https://dontkillmyapp.com/)
+Dacă nu știi cum să dezactivezi optimizarea bateriei pentru Butterfly, consultă [Don’t kill my app!](https://dontkillmyapp.com/)
 
-### iOS support
+### Compatibilitate cu iOS
 
 > [#244](https://github.com/LinwoodDev/Butterfly/issues/244)
 
-Butterfly is available on iOS as preview. Click [here](https://butterfly.linwood.dev/downloads/ios) to download it. See [here](https://github.com/LinwoodDev/Butterfly/issues/244#issuecomment-1935460878) why it's not available on the App Store.
+Butterfly este disponibil pe iOS în versiune de test. Descarcă aplicația de [aici](https://butterfly.linwood.dev/downloads/ios). Vezi [aici](https://github.com/LinwoodDev/Butterfly/issues/244#issuecomment-1935460878) de ce aplicația nu este disponibilă în App Store.
 
-## Birou
+## Desktop
 
 ### Intrarea stylus nu este recunoscută
 
 > [#238](https://github.com/LinwoodDev/Butterfly/issues/238)
 
-See [Stylus support](/docs/v2/stylus-support/) for current behavior, settings, and issue links.
+Consultă [Compatibilitatea cu creioanele digitale](/docs/v2/stylus-support/) pentru detalii despre comportamentul actual, setări și linkuri către problemele raportate.
 
-I'm using the input provided by the flutter framework.
-There are already issues to track it:
+Folosesc sistemul de introducere a datelor oferit de Flutter.
+Poți urmări problemele deja raportate aici:
 Linux: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
 
-These issues are a bit older. The web version should work fine for now.
+Aceste probleme sunt ceva mai vechi. Deocamdată, versiunea web ar trebui să funcționeze bine.

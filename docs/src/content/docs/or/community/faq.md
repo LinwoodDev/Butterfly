@@ -1,69 +1,69 @@
 ---
-title: Frequently Asked Questions
+title: ସାଧାରଣ ପ୍ରଶ୍ନ
 ---
 
-Here are some frequently asked questions.
+ଏଠାରେ କିଛି ବାରମ୍ବାର ପଚରାଯାଉଥିବା ପ୍ରଶ୍ନ ରହିଛି।
 
 ## Web
 
-### How do I install the web version?
+### ୱେବ୍ ସଂସ୍କରଣ କିପରି ଇନଷ୍ଟଲ୍ କରିବି?
 
-You can install the web version by clicking on the install button in the title bar.
-After that you can use this app offline.
+ଶୀର୍ଷକ ପଟିରେ ଇନଷ୍ଟଲ୍ ବଟନ୍ କ୍ଲିକ୍ କରି ୱେବ୍ ସଂସ୍କରଣ ଇନଷ୍ଟଲ୍ କରିପାରିବେ।
+ତା’ପରେ ଏହି ଆପ୍ ଅଫଲାଇନ୍‌ରେ ବ୍ୟବହାର କରିପାରିବେ।
 
-### Butterfly does not load on Brave
+### Brave ରେ Butterfly ଲୋଡ୍ ହେଉନାହିଁ
 
-Brave Users who have set the 'Block Fingerprinting' Shield setting to Aggressive, need to change it to 'Standard' or just plain 'Block Fingerprinting'.
-Click on the shield icon in the address bar to change the setting.
-Try updating your browser to the latest version.
+Brave ବ୍ୟବହାରକାରୀମାନେ Shield ର ‘Block Fingerprinting’ ସେଟିଂକୁ Aggressive କରିଥିଲେ ‘Standard’ ବା କେବଳ ‘Block Fingerprinting’ କୁ ବଦଳାଇବା ଦରକାର।
+ସେଟିଂ ବଦଳାଇବାକୁ ଠିକଣା ପଟିରେ ଢାଲ ଆଇକନ୍ କ୍ଲିକ୍ କରନ୍ତୁ।
+ବ୍ରାଉଜରକୁ ନୂଆ ସଂସ୍କରଣକୁ ଅପଡେଟ୍ କରିବାକୁ ଚେଷ୍ଟା କରନ୍ତୁ।
 
 ## ମୋବାଇଲ୍
 
-### S-Pen won't be recognized
+### S Pen ଚିହ୍ନଟ ହେଉନାହିଁ
 
 > [#270](https://github.com/LinwoodDev/Butterfly/issues/270)
 
-See [Stylus support](/docs/v2/stylus-support/) for current behavior and workarounds.
+ବର୍ତ୍ତମାନର ଆଚରଣ ଓ ଅସ୍ଥାୟୀ ସମାଧାନ ପାଇଁ [ଷ୍ଟାଇଲସ୍ ସମର୍ଥନ](/docs/v2/stylus-support/) ଦେଖନ୍ତୁ।
 
-I'm using the input provided by the flutter framework.
-This is the issue to track it: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846).
+ମୁଁ Flutter ଫ୍ରେମୱର୍କ ଦେଉଥିବା ଇନପୁଟ୍ ବ୍ୟବହାର କରୁଛି।
+ସମସ୍ୟାର ସ୍ଥିତି ଏଠାରେ ଦେଖନ୍ତୁ: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846)।
 
-### Butterfly is slow
+### Butterfly ଧୀରେ ଚାଲୁଛି
 
-Butterfly is optimized every update, but sometimes the problem could be from your device.
+ପ୍ରତି ଅପଡେଟ୍‌ରେ Butterfly ର କାର୍ଯ୍ୟଦକ୍ଷତା ବଢ଼ାଯାଏ, ହେଲେ ବେଳେବେଳେ ସମସ୍ୟା ଆପଣଙ୍କ ଡିଭାଇସ୍ରେ ଥାଇପାରେ।
 
-1. First, turn off your device's power saver mode.
-2. Then, set your screen refresh rate to its highest available (if supported by your device)
+1. ପ୍ରଥମେ ଆପଣଙ୍କ ଡିଭାଇସ୍ର ଶକ୍ତି ସଞ୍ଚୟ ମୋଡ୍ ବନ୍ଦ କରନ୍ତୁ।
+2. ତା’ପରେ ସ୍କ୍ରିନ୍ ରିଫ୍ରେଶ୍ ହାର ସର୍ବାଧିକ ରଖନ୍ତୁ (ଡିଭାଇସ୍ରେ ଏହି ସୁବିଧା ଥିଲେ)
 
-This allows Butterfly to refresh faster and feel more responsive.
+ଏହା ଫଳରେ Butterfly ଶୀଘ୍ର ରିଫ୍ରେଶ୍ ହୁଏ ଓ ତୁରନ୍ତ ପ୍ରତିକ୍ରିୟା ଦିଏ।
 
-If these steps dont help, please dont hesitate to complain in Matrix (recommended), Discord, or in Github.
+ଏସବୁ କରି ମଧ୍ୟ ଲାଭ ନ ହେଲେ Matrix (ପରାମର୍ଶିତ), Discord ବା GitHub ରେ ନିଃସଙ୍କୋଚରେ ସମସ୍ୟା ଜଣାନ୍ତୁ।
 
-### Butterfly restarts in the background
+### Butterfly ପୃଷ୍ଠଭୂମିରେ ପୁଣି ଆରମ୍ଭ ହୁଏ
 
-Disable battery optimization for Butterfly.  
-Battery optimizations prevent apps from running normally in the background to save power.
+Butterfly ପାଇଁ ବ୍ୟାଟେରି ଅପ୍ଟିମାଇଜେସନ୍ ବନ୍ଦ କରନ୍ତୁ।
+ଶକ୍ତି ବଞ୍ଚାଇବାକୁ ବ୍ୟାଟେରି ଅପ୍ଟିମାଇଜେସନ୍ ଆପ୍ଗୁଡ଼ିକୁ ପଛରେ ସାଧାରଣ ଭାବେ ଚାଲିବାକୁ ଦିଏ ନାହିଁ।
 
-Samsung, among other brands, usually put heavy battery restrictions on apps that crash frequently or overheat the device.
+ବାରମ୍ବାର କ୍ରାଶ୍ ହେଉଥିବା ବା ଡିଭାଇସ୍କୁ ଅତି ଗରମ କରୁଥିବା ଆପ୍ ଉପରେ Samsung ସମେତ ଅନେକ ବ୍ରାଣ୍ଡ ସାଧାରଣତଃ କଡ଼ା ବ୍ୟାଟେରି କଟକଣା ଲଗାନ୍ତି।
 
-If you dont know how to disable battery optimization for Butterfly, this website may help: [Dont kill my app!](https://dontkillmyapp.com/)
+Butterfly ପାଇଁ ବ୍ୟାଟେରି ଅପ୍ଟିମାଇଜେସନ୍ କିପରି ବନ୍ଦ କରିବେ ଜାଣି ନ ଥିଲେ ଏହି ୱେବସାଇଟ୍ ସାହାଯ୍ୟ କରିପାରେ: [Dont kill my app!](https://dontkillmyapp.com/)
 
-### iOS support
+### iOS ସମର୍ଥନ
 
 > [#244](https://github.com/LinwoodDev/Butterfly/issues/244)
 
-Butterfly is available on iOS as preview. Click [here](https://butterfly.linwood.dev/downloads/ios) to download it. See [here](https://github.com/LinwoodDev/Butterfly/issues/244#issuecomment-1935460878) why it's not available on the App Store.
+iOS ରେ Butterfly ର ପୂର୍ବାବଲୋକନ ସଂସ୍କରଣ ଉପଲବ୍ଧ। ଡାଉନଲୋଡ୍ କରିବାକୁ [ଏଠାରେ](https://butterfly.linwood.dev/downloads/ios) କ୍ଲିକ୍ କରନ୍ତୁ। App Store ରେ କାହିଁକି ଉପଲବ୍ଧ ନୁହେଁ [ଏଠାରେ](https://github.com/LinwoodDev/Butterfly/issues/244#issuecomment-1935460878) ଦେଖନ୍ତୁ।
 
 ## ଡେସ୍କଟପ୍
 
-### Stylus input are not recognized
+### ଷ୍ଟାଇଲସ୍ ଇନପୁଟ୍ ଚିହ୍ନଟ ହେଉନାହିଁ
 
 > [#238](https://github.com/LinwoodDev/Butterfly/issues/238)
 
-See [Stylus support](/docs/v2/stylus-support/) for current behavior, settings, and issue links.
+ବର୍ତ୍ତମାନର ଆଚରଣ, ସେଟିଂସ୍ ଓ ସମସ୍ୟାର ଲିଙ୍କ୍ ପାଇଁ [ଷ୍ଟାଇଲସ୍ ସମର୍ଥନ](/docs/v2/stylus-support/) ଦେଖନ୍ତୁ।
 
-I'm using the input provided by the flutter framework.
-There are already issues to track it:
+ମୁଁ Flutter ଫ୍ରେମୱର୍କ ଦେଉଥିବା ଇନପୁଟ୍ ବ୍ୟବହାର କରୁଛି।
+ଏହାର ସ୍ଥିତି ଜାଣିବାକୁ ପୂର୍ବରୁ ରିପୋର୍ଟ ହୋଇଥିବା ସମସ୍ୟା ଦେଖନ୍ତୁ:
 Linux: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
 
-These issues are a bit older. The web version should work fine for now.
+ଏହି ସମସ୍ୟାଗୁଡ଼ିକ ଟିକେ ପୁରୁଣା। ଏବେ ପାଇଁ ୱେବ୍ ସଂସ୍କରଣ ଠିକ୍ କାମ କରିବା କଥା।

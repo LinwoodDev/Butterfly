@@ -1,22 +1,23 @@
 ---
-title: Natlige Bygninger
+title: Natlige udgaver
 ---
 
 :::warning
 
-Brug ikke natteversionen af Butterfly til produktion.
+Brug ikke den natlige udgave af Butterfly i produktion.
 
 :::
 
-Nightly builds er designet til at give dig mulighed for at teste den nyeste version og få de nyeste funktioner og give feedback.
+Med de natlige udgaver kan du teste den nyeste version og de nyeste funktioner
+og give feedback.
 
-## Få bygherrer
+## Hent de natlige udgaver
 
-Gå til download-siderne på din platform.
-Alle natlige bygger får også offentliggjort som pre-release på github.
+Gå til downloadsiderne for din platform.
+Alle natlige udgaver offentliggøres også som prøveversioner på GitHub.
 
 ## Eksperimenter
 
 Eksperimenter er funktioner, der ikke er klar til produktion endnu.
-Standard de er deaktiveret. You can enable them in the settings under `Experiments`.
-Denne fane er kun synlig i natlig version.
+De er som standard slået fra. Du kan slå dem til under `Eksperimenter` i indstillingerne.
+Fanen vises kun i den natlige udgave.

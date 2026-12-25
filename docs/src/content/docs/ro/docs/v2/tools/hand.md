@@ -1,5 +1,5 @@
 ---
-title: Hand tool
+title: Mână
 ---
 
-With this tool you can move on the page.
+Cu acest instrument vă puteți deplasa pe pagină.

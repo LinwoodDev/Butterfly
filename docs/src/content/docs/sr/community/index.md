@@ -1,22 +1,22 @@
 ---
-title: Community
+title: Zajednica
 ---
 
-Welcome to the community section.
+Dobro došli u odeljak zajednice.
 
-## Acknowledgements
+## Zahvalnice
 
-A special thanks goes to:
+Posebno zahvaljujemo:
 
-- [Flutter](https://github.com/flutter/flutter) for providing this useful crossplatform ui framework
-- [window_manager](https://github.com/leanflutter/window_manager) for all this useful desktop window features
-- [Starlight](https://github.com/withastro/starlight) for an easy-to-use static react documentation framework
-- [Phosphor Icons](https://phosphoricons.com/) for the beautiful icons
+- [Flutter](https://github.com/flutter/flutter) za koristan radni okvir za razvoj korisničkog interfejsa na više platformi
+- [window_manager](https://github.com/leanflutter/window_manager) za sve korisne funkcije prozora na radnoj površini
+- [Starlight](https://github.com/withastro/starlight) za jednostavan radni okvir za statičku dokumentaciju u React-u
+- [Phosphor Icons](https://phosphoricons.com/) za prelepe ikone
 
-All other licenses can you found in the settings.
+Sve ostale licence možete pronaći u podešavanjima.
 
-## Useful links
+## Korisne veze
 
 - [GitHub](https://github.com/LinwoodDev/Butterfly)
-- [Matrix](https://go.linwood.dev/matrix) (Recommended)
+- [Matrix](https://go.linwood.dev/matrix) (preporučeno)
 - [Discord](https://go.linwood.dev/discord)

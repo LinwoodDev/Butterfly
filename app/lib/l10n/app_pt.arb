@@ -37,13 +37,13 @@
   "@save": {
     "description": "Save action"
   },
-  "zoom": "Ampliar",
+  "zoom": "Zoom",
   "@zoom": {
     "description": "Zoom action or level"
   },
   "zoomIn": "Ampliar",
   "zoomOut": "Reduzir",
-  "resetZoom": "Redefinir a ampliação",
+  "resetZoom": "Repor ampliação",
   "calibratedZoom": "Zoom calibrado",
   "calibratedZoomDescription": "Use a calibração de tela para 100% de zoom corresponde ao tamanho impresso do documento.",
   "calibrateDisplay": "Calibrar tela",
@@ -70,12 +70,12 @@
   "@pen": {
     "description": "Pen tool"
   },
-  "invertedPen": "Estilus invertida",
+  "invertedPen": "Caneta digital invertida",
   "eraser": "Borracha",
   "@eraser": {
     "description": "Eraser tool"
   },
-  "stroke": "Braçada",
+  "stroke": "Traço",
   "label": "Texto",
   "@label": {
     "description": "Label tool"
@@ -136,7 +136,7 @@
   "systemLocale": "Região do sistema",
   "information": "Informação",
   "license": "Licença",
-  "imprint": "Imprimir",
+  "imprint": "Aviso legal",
   "privacypolicy": "Política de privacidade",
   "sourceCode": "Código fonte",
   "documentation": "Documentação",
@@ -160,7 +160,7 @@
     "description": "Remove action"
   },
   "removeConfirm": "Tem certeza que deseja remover isto?",
-  "resetPalette": "Redefinir paleta",
+  "resetPalette": "Repor paleta",
   "custom": "Personalizado",
   "@custom": {
     "description": "Custom value"
@@ -176,12 +176,12 @@
   },
   "solid": "Sólido",
   "solidColor": "Cor sólida",
-  "gradient": "Degradê",
+  "gradient": "Gradiente",
   "gradientType": "Tipo de gradiente",
   "linear": "Linear",
   "radial": "Radial",
-  "tint": "Tint",
-  "blur": "Blur",
+  "tint": "Tonalidade",
+  "blur": "Desfoque",
   "double": "Duplo",
   "dotted": "Pontilhado",
   "dottedDark": "Pontilhado escuro",
@@ -192,7 +192,7 @@
   "bold": "Negrito",
   "italic": "Itálico",
   "clipboard": "Área de transferência",
-  "file": "Arquivo",
+  "file": "Ficheiro",
   "@file": {
     "description": "File menu or object"
   },
@@ -205,7 +205,7 @@
     "description": "Share action"
   },
   "spacing": "Espaçamento",
-  "padding": "Padding",
+  "padding": "Margem interior",
   "@padding": {
     "description": "Padding around an exported image"
   },
@@ -234,7 +234,7 @@
   },
   "backupConnection": "Conexão de backup",
   "automaticBackups": "Backup automático",
-  "automaticBackupsDescription": "Cria backups enquanto a Borboleta está sendo executada.",
+  "automaticBackupsDescription": "Cria cópias de segurança enquanto o Butterfly está em execução.",
   "backupInterval": "Intervalo de backup",
   "backupNow": "Fazer backup agora",
   "lastBackup": "Último backup",
@@ -324,11 +324,11 @@
   "@copy": {
     "description": "Copy action"
   },
-  "back": "Anterior",
+  "back": "Voltar",
   "@back": {
     "description": "Back action"
   },
-  "forward": "Encaminhar",
+  "forward": "Avançar",
   "@forward": {
     "description": "Forward action"
   },
@@ -478,7 +478,7 @@
   "@text": {
     "description": "Text tool"
   },
-  "welcome": "Olá, este é o Linwood Butterfly {codeName}",
+  "welcome": "Boas-vindas ao Linwood Butterfly {codeName}!",
   "@welcome": {
     "placeholders": {
       "codeName": {
@@ -545,7 +545,7 @@
     "description": "PDF format"
   },
   "importPdf": "Importar PDF",
-  "pdfImportSelectionCount": "{total, plural, =1{{selected} of 1 page selected} other{{selected} of {total} pages selected}}",
+  "pdfImportSelectionCount": "{total, plural, =1{Páginas selecionadas: {selected} de 1} other{Páginas selecionadas: {selected} de {total}}}",
   "@pdfImportSelectionCount": {
     "description": "Number of selected pages out of the total in the PDF import dialog",
     "placeholders": {
@@ -591,6 +591,15 @@
   "invertSelection": "Inverter seleção",
   "errorWhileImporting": "Erro ao importar",
   "errorWhileImportingContent": "Ocorreu um erro ao importar o arquivo",
+  "noteNotFound": "Não foi possível encontrar a nota «{path}».",
+  "@noteNotFound": {
+    "placeholders": {
+      "path": {
+        "type": "String",
+        "example": "Notes/Meeting.bfly"
+      }
+    }
+  },
   "showDetails": "Exibir detalhes",
   "hideDetails": "Ocultar detalhes",
   "error": "Erro",
@@ -618,7 +627,7 @@
   "connectionPasswordDescription": "Use sua senha WebDAV ou uma senha de aplicativo do seu provedor. Para a próxima nuvem, abra as configurações pessoais → Segurança, crie uma senha de aplicativo chamada Butterfly, e cole-a aqui.",
   "connectionSyncRootDescription": "Mantenha o diretório de documentos completo disponível offline, incluindo suas subpastas. Por exemplo, permita que isso acesse todas as suas anotações sem uma conexão com a internet.",
   "deleteConnection": "Excluir conexão",
-  "deleteConnectionDescription": "Remover a conexão \"{name}\" de Borboleta? Arquivos armazenados nesta conexão não serão excluídos.",
+  "deleteConnectionDescription": "Remover a ligação «{name}» do Butterfly? Os ficheiros guardados nessa ligação serão mantidos.",
   "@deleteConnectionDescription": {
     "placeholders": {
       "name": {
@@ -628,12 +637,15 @@
   },
   "connect": "Conectar",
   "username": "Utilizador",
+  "encryptedArchive": "Arquivo ZIP encriptado",
+  "incorrectPassword": "Palavra-passe incorreta. Tente novamente.",
+  "incorrectArchivePassword": "Palavra-passe do arquivo ZIP incorreta. Tente novamente.",
   "password": "Palavra-passe",
   "authenticationPassword": "Senha de autenticação",
   "documentEncryptionPassword": "Senha de encriptação do documento",
   "documentEncryptionPasswordDescription": "Escolha uma senha separada para criptografar documentos criados nesta conexão. Use a mesma senha em seus outros dispositivos para abri-los. Deixe em branco para manter novos documentos não criptografados.\n\nExemplo: use uma senha que você pode manter no seu gerenciador de senha.",
   "documentEncryptionEnabled": "Criptografia de documento ativada",
-  "reauthenticate": "Reauthenticate",
+  "reauthenticate": "Autenticar novamente",
   "addDocumentEncryptionPassword": "Adicionar senha de criptografia do documento",
   "changeDocumentEncryptionPassword": "Alterar senha de criptografia de documento",
   "webNotSupported": "Não suportado na Web",
@@ -641,8 +653,8 @@
   "symmetric": "Simétrica",
   "perSide": "Por lado",
   "directory": "Diretório",
-  "connectionNameDescription": "Escolha um nome para reconhecer esta conexão na Borboleta. Ela não renomeia nenhuma pasta no seu dispositivo ou servidor.\n\nExemplo: Nextcloud.",
-  "connectionDirectoryDescription": "Escolha uma pasta base dentro de seu armazenamento WebDAV, por exemplo, Borboleta. As notas são armazenadas em sua subpasta de documentos por padrão. Altere os nomes das subpastas no Avançado.",
+  "connectionNameDescription": "Escolha um nome para identificar esta ligação no Butterfly. Os nomes das pastas no dispositivo e no servidor mantêm-se.\n\nExemplo: Nextcloud.",
+  "connectionDirectoryDescription": "Escolha uma pasta base no armazenamento WebDAV, por exemplo, Butterfly. Por predefinição, as notas são guardadas na subpasta Documents. Pode alterar os nomes das subpastas em Avançado.",
   "localConnectionDirectoryDescription": "Escolha uma pasta de base neste dispositivo com o botão da pasta, ou digite seu caminho completo, por exemplo /path/to/folder ou C:\\path\\to\\folder. As notas são armazenadas em sua subpasta de documentos por padrão. Altere os nomes das subpastas no Avançado.",
   "connectionPathDescription": "Escolha onde armazenar este tipo de conteúdo. Por exemplo, o Documents usa uma subpasta da pasta base, . utiliza a própria pasta base, e um valor vazio desativa este tipo. Você também pode inserir um caminho completo. Para uma conexão local sem uma pasta base, cada tipo habilitado precisa de um caminho completo.",
   "connectionPathRequired": "Escolha uma pasta base absoluta, ou use caminhos absolutos para os tipos de diretório habilitados",
@@ -668,7 +680,7 @@
   "@stable": {
     "description": "Release channel"
   },
-  "nightly": "Noturna",
+  "nightly": "Versão noturna",
   "@nightly": {
     "description": "Release channel"
   },
@@ -687,7 +699,7 @@
   "@shape": {
     "description": "Shape tool"
   },
-  "table": "Classificações",
+  "table": "Tabela",
   "@table": {
     "description": "Table tool and element"
   },
@@ -708,7 +720,7 @@
   "verticalBorder": "Borda vertical",
   "rowHeight": "Altura da Linha",
   "columnWidth": "Largura da coluna",
-  "border": "Border",
+  "border": "Contorno",
   "circle": "Círculo",
   "@circle": {
     "description": "Shape type"
@@ -725,7 +737,7 @@
   "@line": {
     "description": "Shape type"
   },
-  "cornerRadius": "Cantos arredondados",
+  "cornerRadius": "Raio dos cantos",
   "topLeft": "Superior esquerdo",
   "topRight": "Superior direito",
   "bottomLeft": "Inferior esquerdo",
@@ -778,8 +790,8 @@
   },
   "folderSynced": "Pasta sincronizada",
   "syncRootDirectory": "Sincronizar diretório raiz",
-  "stylus": "Stylus",
-  "penOnlyInput": "Stylus only input",
+  "stylus": "Caneta digital",
+  "penOnlyInput": "Apenas caneta digital",
   "@penOnlyInput": {
     "description": "Setting to enable stylus only input mode"
   },
@@ -789,14 +801,14 @@
   "automatic": "Automático",
   "alwaysOn": "Sempre Ligado",
   "alwaysOff": "Sempre desligado",
-  "showPenOnlyToggle": "Mostrar alternância apenas da caneta",
+  "showPenOnlyToggle": "Mostrar o interruptor «Apenas caneta digital»",
   "@showPenOnlyToggle": {
     "description": "Setting to show stylus only toggle button when stylus is detected"
   },
-  "inputGestures": "Gestos de Entrada",
+  "inputGestures": "Gestos de entrada",
   "inputGesturesDescription": "Permite mover e ampliar a tela com gestos de toque, mesmo enquanto uma ferramenta de desenho for selecionada.",
   "nativeTitleBar": "Barra de título nativa",
-  "mode": "Mode",
+  "mode": "Modo",
   "syncMode": "Modo de sincronização",
   "connection": "Ligação",
   "always": "Sempre",
@@ -805,7 +817,7 @@
   },
   "noMobile": "Sem dados móveis",
   "syncModeAlwaysDescription": "Sincroniza arquivos remotos automaticamente quando alteram.",
-  "syncModeNoMobileDescription": "Sincroniza automaticamente exceto em dispositivos móveis, o que pode reduzir o uso de dados móveis.",
+  "syncModeNoMobileDescription": "Sincroniza automaticamente, exceto quando utiliza dados móveis.",
   "manual": "Manualmente",
   "@manual": {
     "description": "Manual mode"
@@ -829,7 +841,7 @@
   "@pin": {
     "description": "Pin action"
   },
-  "unpin": "Desfixar",
+  "unpin": "Desafixar",
   "@unpin": {
     "description": "Pin action"
   },
@@ -837,7 +849,7 @@
   "@element": {
     "description": "Element object"
   },
-  "painter": "Pintor",
+  "painter": "Ferramenta de desenho",
   "@painter": {
     "description": "Painter object"
   },
@@ -874,7 +886,7 @@
     }
   },
   "startInFullScreen": "Iniciar em tela cheia",
-  "inputs": "Entradas",
+  "inputs": "Dispositivos de entrada",
   "@inputs": {
     "description": "Input settings"
   },
@@ -892,7 +904,7 @@
   },
   "shortcuts": "Atalhos",
   "repeatedTapShortcuts": "Toques duplos e triplos",
-  "repeatedTapShortcutsDescription": "Atribuindo qualquer atalho nesta seção pode atrasar toques normais e começar a desenhar para sua entrada correspondente enquanto a Borboleta verifica mais toques. Mover longe o suficiente retome a entrada normal sem esperar pelo tempo de toque esgotado. Defina os atalhos de toque duplo e triplo para que a entrada Nenhum possa remover este atraso.",
+  "repeatedTapShortcutsDescription": "Ao atribuir um atalho nesta secção, o Butterfly aguarda mais toques. Isto pode atrasar um toque simples ou o início do desenho com esse método de introdução. Um movimento suficientemente longo termina a espera. Para eliminar o atraso, selecione «Nenhuma» nos atalhos de toque duplo e triplo desse método.",
   "middle": "Meio",
   "@middle": {
     "description": "Mouse button"
@@ -971,7 +983,7 @@
   "components": "Componentes",
   "waypoint": "Ponto de referência",
   "actions": "Ações",
-  "painters": "Pintores",
+  "painters": "Ferramentas de desenho",
   "breakingChangesTitle": "Grandes alterações",
   "breakingChangesMessage": "Há grandes alterações nesta versão. Por favor, leia o registo de mudanças antes de atualizar. A versão atual do arquivo é {version}, a nova versão é {newVersion}.",
   "@breakingChangesMessage": {
@@ -993,10 +1005,10 @@
   "paragraph": "Parágrafo",
   "fontFamily": "Família da fonte",
   "smoothing": "Suavização",
-  "streamline": "Simplificar",
+  "streamline": "Estabilização do traço",
   "presentation": "Apresentação",
   "simple": "Simples",
-  "createPresentation": "Create presentation",
+  "createPresentation": "Criar apresentação",
   "addSlide": "Adicionar novo slide",
   "updateSlide": "Atualizar slide",
   "deleteSlide": "Apagar slide",
@@ -1010,13 +1022,13 @@
       }
     }
   },
-  "configureKeyframe": "Configure keyframe",
+  "configureKeyframe": "Configurar fotograma-chave",
   "addKeyframe": "Adicionar quadro-chave aqui",
   "updateKeyframe": "Atualizar da câmera atual",
   "deleteKeyframe": "Excluir quadro-chave",
   "markAsSlide": "Marcar como slide",
   "removeSlideMarker": "Remover marcador de slide",
-  "frameValue": "Frame {frame}",
+  "frameValue": "Fotograma {frame}",
   "@frameValue": {
     "placeholders": {
       "frame": {
@@ -1024,7 +1036,7 @@
       }
     }
   },
-  "keyframeAtFrame": "Keyframe · Frame {frame}",
+  "keyframeAtFrame": "Fotograma-chave · Fotograma {frame}",
   "@keyframeAtFrame": {
     "placeholders": {
       "frame": {
@@ -1058,7 +1070,7 @@
   "clearStyle": "Limpar estilo",
   "unknownImportType": "Tipo de importação desconhecido",
   "sureImportTemplate": "Tem certeza que deseja importar o modelo?",
-  "frame": "Frame",
+  "frame": "Fotograma",
   "@frame": {
     "description": "Frame object"
   },
@@ -1084,10 +1096,10 @@
   "exitPresentationDescription": "Pressione a tecla de escape ou deslize para baixo para sair da apresentação",
   "pausePresentation": "Pausar apresentação",
   "pausePresentationDescription": "Toque na tela ou pressione a barra de espaço para pausar ou continuar a apresentação",
-  "keyframe": "Keyframe",
+  "keyframe": "Fotograma-chave",
   "endOfPresentation": "Chegou ao final da apresentação",
   "startOfPresentation": "Chegou ao início da apresentação",
-  "palettes": "Palettes",
+  "palettes": "Paletas",
   "headline": "Título {index}",
   "@headline": {
     "placeholders": {
@@ -1109,7 +1121,7 @@
   "@link": {
     "description": "Link object"
   },
-  "checkbox": "Checkbox",
+  "checkbox": "Caixa de verificação",
   "deleted": "Excluído",
   "emphasis": "Ênfase",
   "listBullet": "Lista de itens",
@@ -1127,6 +1139,7 @@
     "description": "Files list"
   },
   "sortBy": "Ordenar por",
+  "sortByName": "Ordenar por nome",
   "location": "Local",
   "whatsNew": "O que há de novo?",
   "unstar": "Desmarcar",
@@ -1208,7 +1221,7 @@
   "insertBefore": "Inserir antes",
   "insertAfter": "Inserir depois",
   "insertFirst": "Insira primeiro",
-  "insertLast": "Inserir por último",
+  "insertLast": "Inserir o último elemento",
   "paste": "Colar",
   "@paste": {
     "description": "Clipboard action"
@@ -1276,9 +1289,9 @@
   "showCursor": "Mostrar cursores do colaborador",
   "showCursorDescription": "Veja para onde outros colaboradores estão apontando para a tela.",
   "showTemporary": "Mostrar visualização ao vivo",
-  "showTemporaryDescription": "Veja os traços e edições de outros colaboradores enquanto trabalham, antes de terminarem. Pode afetar o desempenho em dispositivos mais lentos ou em conexões.",
-  "webRtc": "Web RTC",
-  "webSocket": "Encaixe Web",
+  "showTemporaryDescription": "Veja os traços e as alterações dos outros participantes enquanto trabalham. Pode afetar o desempenho em dispositivos ou ligações mais lentos.",
+  "webRtc": "WebRTC",
+  "webSocket": "WebSocket",
   "iceServer": "Servidor ICE",
   "port": "Porta",
   "@port": {
@@ -1354,7 +1367,7 @@
   "@dav": {
     "description": "WebDAV"
   },
-  "eyeDropper": "Gota de olho",
+  "eyeDropper": "Conta-gotas",
   "users": "Utilizadores",
   "@users": {
     "description": "Users list"
@@ -1383,7 +1396,7 @@
   "@zoomControl": {
     "description": "Show zoom controls in the canvas view"
   },
-  "showThumbnails": "Show thumbnails",
+  "showThumbnails": "Mostrar miniaturas",
   "@showThumbnails": {
     "description": "Show thumbnails for notes in the file list"
   },
@@ -1398,11 +1411,11 @@
   },
   "shouldANumber": "Este valor deve ser um número válido",
   "createAreas": "Criar áreas",
-  "autosave": "Autosave",
+  "autosave": "Gravação automática",
   "@autosave": {
     "description": "Choose how changes are saved"
   },
-  "invert": "Invert",
+  "invert": "Inverter",
   "@invert": {
     "description": "Invert action"
   },
@@ -1535,7 +1548,7 @@
   "unencryptWarning": "Isto irá descriptografar o documento. A senha será removida e todos com acesso poderão abri-lo.",
   "confirmPassword": "Confirmar a senha",
   "passwordMismatch": "As senhas não coincidem",
-  "action": "Acão",
+  "action": "Ação",
   "@action": {
     "description": "Action property"
   },
@@ -1548,26 +1561,26 @@
   "radius": "Radius",
   "focalPoint": "Ponto focal",
   "useOffCenterStartPoint": "Usar um ponto de partida fora do centro",
-  "focal": "Focal",
-  "focalRadius": "Focal radius",
+  "focal": "Foco",
+  "focalRadius": "Raio focal",
   "colorStops": "Cor de parada",
   "addStop": "Adicionar parada",
   "positionDependent": "dependente da posição",
   "flipHorizontal": "Inverter horizontalmente",
   "flipVertical": "Inverter verticalmente",
-  "grayscale": "Grayscale",
+  "grayscale": "Escala de cinzentos",
   "moveOnGesture": "Mover para gesto",
   "exportAllFiles": "Exportar todos os arquivos",
   "restoreSettingsFromFile": "Restaurar configurações do arquivo",
   "resetAllSettings": "Redefinir todas as configurações",
   "exportSettingsToFile": "Exportar configurações para arquivo",
-  "barcode": "Barcode",
+  "barcode": "Código de barras",
   "@barcode": {
     "description": "Barcode object"
   },
   "barcodeType": "Tipo de código de barras",
-  "qrCode": "QR Code",
-  "dataMatrix": "Matriz de Dados",
+  "qrCode": "Código QR",
+  "dataMatrix": "Data Matrix",
   "code128": "Código 128",
   "defaultUserName": "Usuário {index}",
   "@defaultUserName": {
@@ -1588,22 +1601,22 @@
   "selectComponent": "Selecionar componente",
   "bundlePackInDocument": "Pacote de pacote no documento",
   "bundledPacksDescription": "Pacotes de pacotes estão incluídos no documento e são usados apenas para compartilhar com o documento. Ativos só podem ser usados no documento se o pacote estiver instalado. Pacotes podem ser instalados clicando sobre eles.",
-  "fillAlpha": "Preencher alfa",
-  "packagedFile": "Arquivo empacotado",
-  "rawFile": "Arquivo Raw",
+  "fillAlpha": "Opacidade do preenchimento",
+  "packagedFile": "Ficheiro compactado",
+  "rawFile": "Ficheiro de texto",
   "webSocketDescription": "Seu dispositivo hospeda o servidor, então os colaboradores só podem entrar na mesma rede ou em qualquer lugar se você encaminhar a porta do seu roteador.",
-  "swampDescription": "Suas mensagens são encaminhadas através de um servidor de retransmissão seguro com criptografia de ponta a ponta. É necessário um endereço de servidor de swamp para criar uma sessão.",
+  "swampDescription": "As mensagens são encaminhadas através de um servidor de retransmissão seguro com encriptação ponto a ponto. Para criar uma sessão, precisa do endereço de um servidor Swamp.",
   "swampAccessToken": "Token de acesso Swamp",
   "swampTokenRequired": "Token de acesso do Swamp necessário",
   "swampRememberToken": "Lembrar o token para este servidor",
-  "swampTokenStorageFailed": "Não foi possível atualizar o token de acesso do Pântano.",
+  "swampTokenStorageFailed": "Não foi possível atualizar o token de acesso ao Swamp guardado.",
   "createRawNote": "Criar nota bruta",
   "polygon": "Polígono",
   "@polygon": {
     "description": "Polygon shape"
   },
-  "finishShape": "Forma de final",
-  "submit": "submeter",
+  "finishShape": "Fechar forma",
+  "submit": "Confirmar sem fechar",
   "@submit": {
     "description": "Submit action"
   },
@@ -1642,14 +1655,14 @@
     "description": "Save status"
   },
   "pdfEmptyDescription": "Actualmente não há áreas para exportar. Por favor, selecione pelo menos uma área usando o botão mais no canto superior direito ou adicione todas as áreas da página atual ou do documento inteiro abaixo.",
-  "densityMaximize": "Maximize",
+  "densityMaximize": "Maximizar",
   "@densityMaximize": {
     "description": "Density value"
   },
   "customizeShortcuts": "Personalizar Atalhos",
   "clickToSave": "Clique para salvar",
-  "toolbars": "Barras",
-  "logs": "Registros",
+  "toolbars": "Barras de ferramentas",
+  "logs": "Registos",
   "ruledSimple": "Rendimento simples",
   "ruledSimpleDark": "Rendimento simples escuro",
   "quadSimple": "Quadril simples",
@@ -1665,7 +1678,7 @@
     "description": "Two elements swap their positions"
   },
   "hideFileExtension": "Ocultar extensão do arquivo",
-  "aspectRatioHint": "eg. 16:9 or 1.5",
+  "aspectRatioHint": "Por ex., 16:9 ou 1,5",
   "@aspectRatioHint": {
     "description": "Hint text for aspect ratio input"
   },
@@ -1708,7 +1721,7 @@
   "persistentStateCleanupInProgress": "Limpando...",
   "persistentStateDefaultLocks": "Bloqueio padrão",
   "persistentStateDefaultLocksDescription": "Aplicar estes bloqueios quando um documento não tiver estado salvo",
-  "persistentStateCleanupFeedback": "{locations, plural, =1{Limpou 1 local de armazenamento} other{Limpou {locations} locais de armazenamento}} {records, plural, =1{removeu 1 registro} other{removeu {records} Registros}}",
+  "persistentStateCleanupFeedback": "{locations, plural, =1{Limpeza efetuada em 1 local de armazenamento} other{Limpeza efetuada em {locations} locais de armazenamento}}. {records, plural, =1{1 registo removido} other{{records} registos removidos}}.",
   "@persistentStateCleanupFeedback": {
     "placeholders": {
       "locations": {
@@ -1719,23 +1732,24 @@
       }
     }
   },
+  "webManualSaveDescription": "Na aplicação Web, guarde as notas locais manualmente. A gravação automática está desativada porque pode interromper brevemente a edição.",
   "autosaveEnabledDescription": "Salva as alterações automaticamente enquanto você trabalha.",
   "autosaveDelayedDescription": "Salva as alterações automaticamente após o atraso selecionado.",
   "autosaveShowButtonDescription": "Salva automaticamente e também mantém o botão de salvar visível.",
   "autosaveDisabledDescription": "Apenas salva quando você usa o comando salvar.",
-  "hideCursorWhileDrawingDescription": "Oculta o ponteiro do mouse enquanto você desenha, então ele não cobre seu traçado.",
-  "onStartupHomeScreenDescription": "Abre a tela inicial quando a Borboleta iniciar.",
-  "onStartupLastNoteDescription": "Reabre sua nota usada mais recentemente quando começar a Borboleta.",
-  "onStartupNewNoteDescription": "Cria uma nova nota quando a Borboleta inicia.",
+  "hideCursorWhileDrawingDescription": "Oculta o ponteiro do rato enquanto desenha para não tapar o traço.",
+  "onStartupHomeScreenDescription": "Mostra o ecrã inicial ao abrir o Butterfly.",
+  "onStartupLastNoteDescription": "Volta a abrir a última nota utilizada ao iniciar o Butterfly.",
+  "onStartupNewNoteDescription": "Cria uma nota ao iniciar o Butterfly.",
   "floatingEditor": "Editor flutuante",
   "floatingEditorDescription": "Flutua os controles do editor sobre a tela em telas largas.",
   "smoothNavigationDescription": "Faz com que uma panela e zoom pareçam mais suaves simplificando a tela enquanto ela está em movimento.",
   "edgePanAreaSwitchingDescription": "Muda para uma área de vizinhança quando você virar para perto da borda da tela.",
   "collaborationDescription": "Permite que várias pessoas editem a mesma nota juntos em tempo real.",
-  "verbose": "Verbose",
+  "verbose": "Detalhado",
   "showVerboseLogsDescription": "Inclui mensagens detalhadas de diagnóstico na visualização de log e no console. Estas mensagens podem ajudar quando solucionar um problema.",
   "bringMovedElementsToFrontDescription": "Coloca um elemento acima da sobreposição de elementos após movê-lo.",
-  "persistenceDocumentStatesDescription": "Controla quais partes do seu espaço de trabalho Borboleta se lembra de cada nota, como a página atual, zoom, e ferramenta selecionada.",
+  "persistenceDocumentStatesDescription": "Escolha o que o Butterfly memoriza em cada nota, como a página atual, a ampliação e a ferramenta selecionada.",
   "persistentStatesEnabledDescription": "Armazenar informações do documento entre sessões de app",
   "persistentStateCurrentPageDescription": "Lembrar a página atual ao reabrir um arquivo",
   "persistentStateViewportDescription": "Lembrar a posição da visualização, zoom e rotação para cada página",
@@ -1750,19 +1764,19 @@
   "persistentStateDeleteOlderThanDaysDescription": "Eliminar os estados armazenados mais antigos que estes dias",
   "contentViewportDescription": "Limita o quão longe você pode afastar o conteúdo da sua anotação.",
   "limitViewportPositiveDescription": "Mantém a tela dentro da área para a direita e abaixo do ponto de partida.",
-  "startInFullScreenDescription": "Abre uma Borboleta em modo de tela cheia quando suportado.",
-  "designDescription": "Altera o estilo visual geral da Borboleta sem alterar se a aplicação utiliza cores claras ou escuras.",
-  "platformThemeDescription": "Permite que você use o layout da área de trabalho ou dispositivo móvel ao invés do layout que a Borboleta normalmente escolhe para o seu dispositivo.",
+  "startInFullScreenDescription": "Abre o Butterfly em ecrã inteiro se o dispositivo o permitir.",
+  "designDescription": "Altera o aspeto do Butterfly sem mudar o modo claro ou escuro.",
+  "platformThemeDescription": "Permite escolher a disposição para computador ou telemóvel em vez da que o Butterfly seleciona para o dispositivo.",
   "densityDescription": "Altera o espaçamento e o tamanho dos elementos da interface. Ele não altera o tamanho do conteúdo da sua nota.",
   "highContrastDescription": "Usa diferenças de cor mais fortes para tornar os controles e o texto mais fáceis de distinguir.",
-  "nativeTitleBarDescription": "Usa a barra de título da janela padrão do seu sistema operacional ao invés da barra de título personalizada da borboleta.",
+  "nativeTitleBarDescription": "Usa a barra de título do sistema operativo em vez da barra personalizada do Butterfly.",
   "propertiesDescription": "Escolha onde aparece o painel para editar a ferramenta ou elemento selecionado.",
   "navigationRailDescription": "Mostra uma barra de navegação permanente em telas amplas para acesso mais rápido a seções de aplicativos.",
   "optionsPanelPositionDescription": "Escolha se as opções da ferramenta serão exibidas acima ou abaixo da tela.",
   "simpleToolbarVisibilityDescription": "Controla quando a barra de ferramentas (toolbar) menor e simplificada aparece durante a edição de uma nota.",
   "penOnlyInputDescription": "Impede marcas acidentais da mão ou do rato, escolhendo quando apenas a caneta pode desenhar.",
-  "showPenOnlyToggleDescription": "Exibe uma troca de estilo rápida no editor depois que a Borterfly detectar um estilo.",
-  "ignorePressureDescription": "Controla se a pressão do stylus muda o traço e funciona em torno de leituras de pressão imprecisas de alguns estilos.",
+  "showPenOnlyToggleDescription": "Quando o Butterfly deteta uma caneta digital, mostra um interruptor no editor para ativar o modo de escrita apenas com caneta.",
+  "ignorePressureDescription": "Permite escolher se a pressão da caneta altera o traço e contornar problemas de leitura imprecisa da pressão de algumas canetas.",
   "moveOnGestureDescription": "Permite que os gestos de vários toque movam a tela em vez de interagir com o conteúdo de notas.",
   "spreadPagesDescription": "Divide as importações multi-páginas em páginas de notas separadas, em vez de colocar tudo em uma página.",
   "shear": "Cortar",
@@ -1781,13 +1795,13 @@
   "rotationDisplay": "Exibição de rotação",
   "rotationDisplayDescription": "Escolha quando a linha de rotação aparecer acima do zoom. Isto não altera os gestos de rotação ou atalhos.",
   "whenRotated": "Quando girado",
-  "hidden": "Hidden",
+  "hidden": "Oculto",
   "rotateCanvasByDragging": "Girar a tela arrastando",
   "proportionalResizing": "Redimensionamento proporcional",
   "keepAspectRatio": "Manter proporção",
-  "scaleStrokeWidths": "Largura do traço em escala",
+  "scaleStrokeWidths": "Ajustar a espessura dos traços à escala",
   "currentView": "Visualização atual",
-  "images": "Images",
+  "images": "Imagens",
   "exportAs": "Exportar como",
   "moreOptions": "Mais opções",
   "saveExportSelection": "Salvar seleção atual…",
@@ -1822,7 +1836,7 @@
       }
     }
   },
-  "imageExportSummary": "{count, plural, =1{1 {format} image} other{{count} {format} images}}",
+  "imageExportSummary": "{count, plural, =1{1 imagem {format}} other{{count} imagens {format}}}",
   "@imageExportSummary": {
     "placeholders": {
       "count": {

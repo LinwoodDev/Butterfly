@@ -1,25 +1,24 @@
 ---
-title: Eraser tool
+title: 消しゴムツール
 ---
 
-With this tool you can erase the elements on the paper.
+このツールで用紙上の要素を消せます。
 
 ## 設定
 
-|        属性 |                   デフォルト                  | 説明                                                                                                                                                                          |
-| --------: | :--------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|      Mode | ストロークformat@@0 | `Stroke` cuts touched portions out of strokes and keeps the remaining fragments. `Path` removes the complete touched path or element.       |
-|   ストロークの幅 |                     5                    | ストロークの幅                                                                                                                                                                     |
-|     図形を消去 |              Touch anywhere              | [Erase shapes mode](#erase-shapes-mode)                                                                                                                                     |
-| すべての要素を消去 |                   false                  | Enables erasure for all elements (e.g. images and barcodes), except for those discussed in Erase shapes. |
+|        属性 |  デフォルト  | 説明                                                                   |
+| --------: | :-----: | :------------------------------------------------------------------- |
+|       モード |  ストローク  | `Stroke` は線のうち触れた部分だけを消し、残りの部分はそのまま残します。 `Path` は触れたパスまたは要素を丸ごと消します。 |
+|   ストロークの幅 |    5    | ストロークの幅                                                              |
+|     図形を消去 | どこかに触れる | [図形の消去モード](#erase-shapes-mode)                                       |
+| すべての要素を消去 |  false  | 「図形の消去」で扱う要素を除き、画像やバーコードなどすべての要素を消せるようにします。                          |
 
-### Erase shapes mode {#erase-shapes-mode}
+### 図形の消去モード {#erase-shapes-mode}
 
-Defines which part of a [shape](../shape) or [polygon](../polygon) needs to be touched for it to be
-erased.
+[図形](../shape)や[多角形](../polygon)のどこに触れると消去するかを指定します。
 
-|           Mode | 説明                                                                                          |
-| -------------: | :------------------------------------------------------------------------------------------ |
-|     シェイプを消去しない | The eraser will not interact with shapes.                                   |
-| エッジに触れたときに消去する | The shape will be erased when the eraser touches any edge.                  |
-|    どこに触れても消去する | The shape will be erased when the eraser is used anywhere inside the shape. |
+|            モード | 説明                          |
+| -------------: | :-------------------------- |
+|     シェイプを消去しない | 消しゴムは図形に作用しません。             |
+| エッジに触れたときに消去する | 消しゴムがいずれかの辺に触れると図形が消えます。    |
+|    どこに触れても消去する | 図形の内側のどこかに消しゴムを当てると図形が消えます。 |

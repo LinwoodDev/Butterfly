@@ -1,59 +1,59 @@
 ---
-title: Paints
+title: ରଙ୍ଗ ଉପକରଣ
 ---
 
-Paint controls how a stroke or fill appears. The [Pen](../tools/pen/), [Shape](../tools/shape/), and [Polygon](../tools/polygon/) tools offer paint settings for their stroke and, where applicable, their fill. Open the tool's properties and choose Solid color, Gradient, Image, or SVG in the paint control.
+ରେଖା ବା ପୂରଣ କିପରି ଦେଖାଯିବ ତାହା ପେଣ୍ଟ୍ ନିର୍ଦ୍ଧାରଣ କରେ। [କଳମ](../tools/pen/), [ଆକୃତି](../tools/shape/) ଓ [ବହୁଭୁଜ](../tools/polygon/) ଉପକରଣରେ ରେଖା ଏବଂ ପ୍ରଯୁଜ୍ୟ ସ୍ଥଳରେ ପୂରଣ ପାଇଁ ପେଣ୍ଟ୍ ସେଟିଂସ୍ ଅଛି। ଉପକରଣର ଗୁଣ ଖୋଲି ପେଣ୍ଟ୍ ନିୟନ୍ତ୍ରଣରୁ ଏକକ ରଙ୍ଗ, ଗ୍ରେଡିଏଣ୍ଟ, ଛବି ବା SVG ବାଛନ୍ତୁ।
 
-## Solid color {#solid-color}
+## ଏକକ ରଙ୍ଗ {#solid-color}
 
-Use one color throughout the stroke or fill. Select it with the [color picker](../colors/). A transparent solid color is the initial fill for tools that can enclose an area.
+ସମ୍ପୂର୍ଣ୍ଣ ରେଖା ବା ପୂରଣ ପାଇଁ ଗୋଟିଏ ରଙ୍ଗ ବ୍ୟବହାର କରନ୍ତୁ। [ରଙ୍ଗ ଚୟନକାରୀ](../colors/)ରେ ତାହା ବାଛନ୍ତୁ। ଅଞ୍ଚଳ ଘେରି ପାରୁଥିବା ଉପକରଣରେ ପ୍ରଥମେ ପୂରଣ ପାଇଁ ଏକ ସ୍ୱଚ୍ଛ ଏକକ ରଙ୍ଗ ଥାଏ।
 
-| Property | Default                                  | ବିବରଣୀ                                                                                                  |
-| -------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| ରଙ୍ଗ     | Black for strokes; transparent for fills | Color of the painted region.                                                            |
-| ଆଲଫା     | 255 for strokes; 0 for fills             | Opacity from transparent (`0`) to opaque (`255`). |
-| Blur     | 0                                        | Softens the edge of the painted region.                                                 |
+| ଗୁଣ   | ଡିଫଲ୍ଟ                           | ବିବରଣୀ                                                                                       |
+| ----- | -------------------------------- | -------------------------------------------------------------------------------------------- |
+| ରଙ୍ଗ  | ରେଖା ପାଇଁ କଳା ଓ ପୂରଣ ପାଇଁ ସ୍ୱଚ୍ଛ | ରଙ୍ଗ ଦିଆଯାଇଥିବା ଅଞ୍ଚଳର ରଙ୍ଗ।                                                                 |
+| ଆଲଫା  | ରେଖା ପାଇଁ 255 ଓ ପୂରଣ ପାଇଁ 0      | ସ୍ୱଚ୍ଛ (`0`) ଠାରୁ ଅସ୍ୱଚ୍ଛ (`255`) ପର୍ଯ୍ୟନ୍ତ ଅସ୍ୱଚ୍ଛତା। |
+| ଝାପସା | 0                                | ରଙ୍ଗ ଦିଆଯାଇଥିବା ଅଞ୍ଚଳର ଧାରକୁ କୋମଳ କରେ।                                                       |
 
-## Gradient
+## ଗ୍ରେଡିଏଣ୍ଟ
 
-Blend between color stops using a linear or radial layout. When you switch an existing paint to a gradient, its first stop uses the current color and alpha. The overall **Alpha** slider changes the alpha of every stop; you can also edit stops individually.
+ରୈଖିକ ବା ଅରୀୟ ବିନ୍ୟାସରେ ରଙ୍ଗ ବିନ୍ଦୁଗୁଡ଼ିକ ମଧ୍ୟରେ ରଙ୍ଗ ମିଶାନ୍ତୁ। ପୂର୍ବରୁ ଥିବା ପେଣ୍ଟ୍‌କୁ ଗ୍ରେଡିଏଣ୍ଟରେ ବଦଳାଇଲେ ପ୍ରଥମ ବିନ୍ଦୁରେ ବର୍ତ୍ତମାନର ରଙ୍ଗ ଓ ଆଲ୍‌ଫା ବ୍ୟବହୃତ ହୁଏ। ମୁଖ୍ୟ **ଆଲ୍‌ଫା** ସ୍ଲାଇଡର୍ ସବୁ ବିନ୍ଦୁର ଆଲ୍‌ଫା ବଦଳାଏ। ପ୍ରତି ବିନ୍ଦୁକୁ ଅଲଗା ମଧ୍ୟ ସମ୍ପାଦନା କରିପାରିବେ।
 
-| Property    | Default                                                               | ବିବରଣୀ                                                                                                                          |
-| ----------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Color stops | Black at `0`; white at `1`                                            | Each stop has an offset, color, and alpha value. The offset determines where the color appears. |
-| ଆଲଫା        | 255 for a new opaque stroke; 0 when converted from a transparent fill | Changes the opacity of all stops, from `0` to `255`.                                                            |
-| Blur        | `0`                                                                   | Softens the painted edge.                                                                                       |
+| ଗୁଣ         | ଡିଫଲ୍ଟ                                                   | ବିବରଣୀ                                                                                       |
+| ----------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| ରଙ୍ଗ ବିନ୍ଦୁ | `0`ରେ କଳା ଓ `1`ରେ ଧଳା                                    | ପ୍ରତି ବିନ୍ଦୁର ଅଫସେଟ୍, ରଙ୍ଗ ଓ ଆଲ୍‌ଫା ମାନ ଥାଏ। ରଙ୍ଗ କେଉଁଠି ଦେଖାଯିବ ତାହା ଅଫସେଟ୍ ନିର୍ଦ୍ଧାରଣ କରେ। |
+| ଆଲଫା        | ନୂଆ ଅସ୍ୱଚ୍ଛ ରେଖା ପାଇଁ 255 ଓ ସ୍ୱଚ୍ଛ ପୂରଣରୁ ରୂପାନ୍ତର କଲେ 0 | ସବୁ ବିନ୍ଦୁର ଅସ୍ୱଚ୍ଛତା `0` ଠାରୁ `255` ମଧ୍ୟରେ ବଦଳାଏ।                                           |
+| ଝାପସା       | `0`                                                      | ରଙ୍ଗ ଦିଆଯାଇଥିବା ଧାରକୁ କୋମଳ କରେ।                                                              |
 
-### Linear gradient
+### ରୈଖିକ ଗ୍ରେଡିଏଣ୍ଟ
 
-The start and end positions define the gradient axis. Coordinates are relative to the painted element: `(0, 0)` is its top left and `(1, 1)` its bottom right.
+ଆରମ୍ଭ ଓ ଶେଷ ସ୍ଥିତି ଗ୍ରେଡିଏଣ୍ଟର ଅକ୍ଷ ନିର୍ଦ୍ଧାରଣ କରେ। ସ୍ଥାନାଙ୍କ ରଙ୍ଗ ଦିଆଯାଇଥିବା ଉପାଦାନ ସାପେକ୍ଷରେ ଥାଏ। `(0, 0)` ଏହାର ଉପର ବାମ କୋଣ ଓ `(1, 1)` ତଳ ଡାହାଣ କୋଣ।
 
-| Property | Default  | ବିବରଣୀ                                      |
-| -------- | -------- | ------------------------------------------- |
-| ଆରମ୍ଭ    | `(0, 0)` | Start of the gradient axis. |
-| End      | `(1, 0)` | End of the gradient axis.   |
+| ଗୁଣ   | ଡିଫଲ୍ଟ   | ବିବରଣୀ                  |
+| ----- | -------- | ----------------------- |
+| ଆରମ୍ଭ | `(0, 0)` | ଗ୍ରେଡିଏଣ୍ଟ ଅକ୍ଷର ଆରମ୍ଭ। |
+| ଶେଷ   | `(1, 0)` | ଗ୍ରେଡିଏଣ୍ଟ ଅକ୍ଷର ଶେଷ।   |
 
-### Radial gradient
+### ଅରୀୟ ଗ୍ରେଡିଏଣ୍ଟ
 
-A radial gradient spreads from an inner point toward an outer circle. Positions are relative to the painted element; radii are relative to half the diagonal of its bounds.
+ଅରୀୟ ଗ୍ରେଡିଏଣ୍ଟ ଭିତରର ଏକ ବିନ୍ଦୁରୁ ବାହାର ବୃତ୍ତ ଆଡ଼କୁ ବିସ୍ତାରିତ ହୁଏ। ସ୍ଥିତି ରଙ୍ଗ ଦିଆଯାଇଥିବା ଉପାଦାନ ସାପେକ୍ଷରେ ଏବଂ ବ୍ୟାସାର୍ଦ୍ଧ ଏହାର ସୀମାବଦ୍ଧ ଆୟତର କର୍ଣ୍ଣର ଅଧା ସାପେକ୍ଷରେ ଥାଏ।
 
-| Property     | Default              | ବିବରଣୀ                                                                        |
-| ------------ | -------------------- | ----------------------------------------------------------------------------- |
-| ମଧ୍ୟ         | `(0.5, 0.5)`         | Center of the outer circle, relative to the element bounds.   |
-| Radius       | `0.5`                | Radius of the outer circle.                                   |
-| Focal point  | Off; uses the center | Enable to move the inner starting point away from the center. |
-| Focal radius | `0`                  | Radius of the inner circle when the focal point is enabled.   |
+| ଗୁଣ               | ଡିଫଲ୍ଟ                        | ବିବରଣୀ                                                          |
+| ----------------- | ----------------------------- | --------------------------------------------------------------- |
+| ମଧ୍ୟ              | `(0.5, 0.5)`                  | ଉପାଦାନର ସୀମା ସାପେକ୍ଷରେ ବାହାର ବୃତ୍ତର କେନ୍ଦ୍ର।                    |
+| ବ୍ୟାସାର୍ଦ୍ଧ       | `0.5`                         | ବାହାର ବୃତ୍ତର ବ୍ୟାସାର୍ଦ୍ଧ।                                       |
+| ଫୋକସ୍ ବିନ୍ଦୁ      | ବନ୍ଦ ଥିଲେ କେନ୍ଦ୍ର ବ୍ୟବହୃତ ହୁଏ | ଭିତରର ଆରମ୍ଭ ବିନ୍ଦୁକୁ କେନ୍ଦ୍ରଠାରୁ ଦୂରକୁ ସରାଇବା ପାଇଁ ଚାଲୁ କରନ୍ତୁ। |
+| ଫୋକସ୍ ବ୍ୟାସାର୍ଦ୍ଧ | `0`                           | ଫୋକସ୍ ବିନ୍ଦୁ ଚାଲୁ ଥିଲେ ଭିତର ବୃତ୍ତର ବ୍ୟାସାର୍ଦ୍ଧ।                 |
 
-## Image and SVG paint
+## ଛବି ଓ SVG ପେଣ୍ଟ୍
 
-Use an imported raster image or SVG as the paint source. Select **Image** or **SVG**, then use **Import** in the paint controls to choose a file. The source is stored with the document.
+ଆମଦାନି ହୋଇଥିବା ରାଷ୍ଟର୍ ଛବି ବା SVGକୁ ପେଣ୍ଟ୍ ଉତ୍ସ ଭାବେ ବ୍ୟବହାର କରନ୍ତୁ। **ଛବି** ବା **SVG** ବାଛନ୍ତୁ, ତା’ପରେ ପେଣ୍ଟ୍ ନିୟନ୍ତ୍ରଣରେ **ଆମଦାନି** ଦ୍ୱାରା ଏକ ଫାଇଲ୍ ବାଛନ୍ତୁ। ଉତ୍ସ ଡକ୍ୟୁମେଣ୍ଟ ସହ ସଞ୍ଚୟ ହୁଏ।
 
-| Property | Default    | ବିବରଣୀ                                                                                         |
-| -------- | ---------- | ---------------------------------------------------------------------------------------------- |
-| ସ୍ରୋତ    | କିଛି ନୁହେଁ | Image or SVG to use in the painted region.                                     |
-| Tint     | White      | Color filter. White at full alpha preserves the source colors. |
-| ଆଲଫା     | 255        | Opacity of the tinted source, from `0` to `255`.                               |
-| ପ୍ରମାଣ   | `0.25`     | Size of the source pattern in the painted region.                              |
-| Blur     | `0`        | Softens the painted edge.                                                      |
+| ଗୁଣ      | ଡିଫଲ୍ଟ     | ବିବରଣୀ                                                           |
+| -------- | ---------- | ---------------------------------------------------------------- |
+| ସ୍ରୋତ    | କିଛି ନୁହେଁ | ରଙ୍ଗ ଦିଆଯାଇଥିବା ଅଞ୍ଚଳରେ ବ୍ୟବହାର ପାଇଁ ଛବି ବା SVG।                 |
+| ରଙ୍ଗ ଆଭା | ଧଳା        | ରଙ୍ଗ ଫିଲ୍ଟର୍। ପୂର୍ଣ୍ଣ ଆଲ୍‌ଫାରେ ଧଳା ରଙ୍ଗ ଉତ୍ସର ମୂଳ ରଙ୍ଗ ବଜାୟ ରଖେ। |
+| ଆଲଫା     | 255        | ରଙ୍ଗ ଛଟା ଦିଆଯାଇଥିବା ଉତ୍ସର ଅସ୍ୱଚ୍ଛତା, `0` ଠାରୁ `255` ପର୍ଯ୍ୟନ୍ତ।   |
+| ସ୍କେଲ୍   | `0.25`     | ରଙ୍ଗ ଦିଆଯାଇଥିବା ଅଞ୍ଚଳରେ ଉତ୍ସ ନମୁନାର ଆକାର।                        |
+| ଝାପସା    | `0`        | ରଙ୍ଗ ଦିଆଯାଇଥିବା ଧାରକୁ କୋମଳ କରେ।                                  |
 
-To place an image or SVG as a separate canvas element, see [Importing](../importing/). To cover a rectangular area with a ruled or dotted pattern, use the [Texture tool](../tools/texture/). Page-wide patterns are configured under [Background](../background/).
+କ୍ୟାନଭାସ୍‌ରେ ଏକ ଛବି ବା SVGକୁ ଅଲଗା ଉପାଦାନ ଭାବେ ରଖିବାକୁ [ଆମଦାନି](../importing/) ଦେଖନ୍ତୁ। ଆୟତାକାର ଅଞ୍ଚଳରେ ରେଖା ବା ବିନ୍ଦୁର ନମୁନା ଭରିବାକୁ [ଟେକ୍ସଚର୍ ଉପକରଣ](../tools/texture/) ବ୍ୟବହାର କରନ୍ତୁ। ସମ୍ପୂର୍ଣ୍ଣ ପୃଷ୍ଠାର ନମୁନା [ପୃଷ୍ଠଭୂମି](../background/)ରେ ସେଟ୍ କରାଯାଏ।

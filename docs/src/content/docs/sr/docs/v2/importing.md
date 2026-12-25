@@ -1,26 +1,26 @@
 ---
-title: Importing
+title: Uvoz
 ---
 
-Butterfly can bring documents and media into an open note. Open **Add** in the document toolbar and choose an item in the **Import** section. The available entries depend on your device; the file picker can offer more formats than the quick entries shown in the catalog.
+Butterfly može uneti dokumente i medije u otvorenu belešku. Otvorite **Dodaj** na traci sa alatima dokumenta i izaberite stavku u odeljku **Uvezi**. Dostupne stavke zavise od uređaja. Birač datoteka može ponuditi više formata od prečica prikazanih u katalogu.
 
-## Choose a source
+## Izaberite izvor
 
-- **File** opens the file picker for supported documents and media. You can select multiple images and import them together.
-- **OneNote** selects a `.one` section or `.onepkg` notebook package. See the [OneNote guide](../onenote/) for export steps and conversion limits.
-- **Camera** captures an image on devices that provide a camera.
+- **Datoteka** otvara birač datoteka za podržane dokumente i medije. Možete izabrati više slika i uvesti ih zajedno.
+- **OneNote** omogućava izbor odeljka `.one` ili paketa beležnice `.onepkg`. Za korake izvoza i ograničenja konverzije pogledajte [vodič za OneNote](../onenote/).
+- **Kamera** snima fotografiju na uređajima koji imaju kameru.
 
-The import workflow also supports Butterfly notes (`.bfly` and `.tbfly`), Xournal++ (`.xopp`), Markdown, images, SVG, and PDF. The [storage guide](../storage/#supported-file-types) explains the two Butterfly note formats.
+Uvoz podržava i Butterfly beleške (`.bfly` i `.tbfly`), Xournal++ (`.xopp`), Markdown, slike, SVG i PDF. [Vodič za skladištenje](../storage/#supported-file-types) objašnjava oba formata Butterfly beležaka.
 
-## Place content on the canvas
+## Postavite sadržaj na platno
 
-1. Open the note where you want the content.
-2. Choose **Add → Import**, then select a source and file.
-3. Follow the import dialog. Some formats have additional options before you confirm.
-4. Place or adjust the imported content on the canvas as needed.
+1. Otvorite belešku u koju želite da unesete sadržaj.
+2. Izaberite **Dodaj → Uvezi**, zatim izaberite izvor i datoteku.
+3. Pratite uputstva u dijalogu za uvoz. Za neke formate pre potvrde se prikazuju dodatne opcije.
+4. Po potrebi postavite ili prilagodite uvezeni sadržaj na platnu.
 
-For repeated imports of the same type, use the pin button beside an import entry in **Add**. The resulting toolbar tool starts that import when used on the canvas, at the position you choose. You can change its import type from the tool properties.
+Za ponovljene uvoze iste vrste koristite dugme za kačenje pored stavke za uvoz u meniju **Dodaj**. Kada tako dodati alat sa trake upotrebite na platnu, uvoz se pokreće na mestu koje izaberete. Vrstu uvoza možete promeniti u svojstvima alata.
 
-When selecting multiple images through **File** or an image import tool, Butterfly arranges them vertically in selection order. Place the group on the canvas in one step; each image remains separately editable afterward.
+Kada izaberete više slika preko opcije **Datoteka** ili alata za uvoz slika, Butterfly ih raspoređuje jednu ispod druge redosledom izbora. Postavite grupu na platno u jednom koraku. Svaku sliku posle možete zasebno uređivati.
 
-An imported SVG is placed as an image rather than being converted into separate editable Butterfly shapes. If you need to keep editing the original Butterfly note, import or open a `.bfly` or `.tbfly` file instead. To produce files for another app, see [Exporting](../exporting/).
+Uvezeni SVG postavlja se kao slika i ne pretvara se u zasebne Butterfly oblike koje možete uređivati. Ako želite da nastavite sa uređivanjem izvorne Butterfly beleške, uvezite ili otvorite `.bfly` ili `.tbfly` datoteku. Za pravljenje datoteka za drugu aplikaciju pogledajte [Izvoz](../exporting/).

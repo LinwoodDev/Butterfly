@@ -1,13 +1,12 @@
 ---
-title: Full screen tool
+title: Volskerm
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 Wisselbare hulpmiddel]
 
-This is a special tool.
-It can't be selected and will run the action immediately when you click on it.
+Dit is ’n spesiale hulpmiddel.
+Jy kan dit nie as aktiewe gereedskap kies nie. Die aksie word onmiddellik uitgevoer wanneer jy daarop klik.
 
 :::
 
-Clicking this tool toggles full-screen mode. In full-screen mode, the sidebar and app bar are hidden
-to make more room for the canvas. A second click restores the previous state.
+Klik hier om volskermmodus aan of af te skakel. In volskermmodus word die sybalk en toepassingsbalk versteek sodat die doek meer plek het. Klik weer om die vorige aansig te herstel.

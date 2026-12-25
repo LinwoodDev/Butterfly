@@ -2,54 +2,52 @@
 title: iOS
 ---
 
-![Stable release version](https://img.shields.io/badge/dynamic/yaml?color=c4840d&label=Stable&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fstable%2Fapp%2Fpubspec.yaml&style=for-the-badge)
-![Nightly release version](https://img.shields.io/badge/dynamic/yaml?color=f7d28c&label=Nightly&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fnightly%2Fapp%2Fpubspec.yaml&style=for-the-badge)
+![稳定版版本号](https://img.shields.io/badge/dynamic/yaml?color=c4840d&label=Stable&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fstable%2Fapp%2Fpubspec.yaml&style=for-the-badge)
+![每夜版版本号](https://img.shields.io/badge/dynamic/yaml?color=f7d28c&label=Nightly&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fnightly%2Fapp%2Fpubspec.yaml&style=for-the-badge)
 
 import {CardGrid, TabItem, Tabs} from '@astrojs/starlight/components';
 import DownloadButton from '/src/components/DownloadButton.astro';
 
 :::warning
 
-The iOS version of Butterfly is in preview and may not work as expected.
-Click [here](https://github.com/LinwoodDev/Butterfly/issues/244) to visit the issue on GitHub to find current known bugs and updates. Please report any issues there.
+Butterfly 的 iOS 版仍处于预览阶段，部分功能可能无法正常运行。请查看 [GitHub 上的问题页面](https://github.com/LinwoodDev/Butterfly/issues/244)，了解已知问题和最新进展。如遇到问题，请在该页面报告。
 
 :::
 
 ## 链接
 
 <Tabs>
-<TabItem label="Stable">
+<TabItem label="稳定版">
   <CardGrid>
     <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/stable/linwood-butterfly-ios.ipa" title="IPA"/>
   </CardGrid>
 </TabItem>
-<TabItem label="Nightly">
+<TabItem label="每夜版">
   <CardGrid>
     <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/nightly/linwood-butterfly-ios.ipa" title="IPA"/>
   </CardGrid>
 </TabItem>
 </Tabs>
 
-阅读更多关于每晚版本的 Butterfell [here](/community/nightly)。
+[点击此处](/community/nightly)了解 Butterfly 每夜构建版的详情。
 
-## Installing
+## 安装
 
-The IPA file we distribute is unsigned. This means you'll have to sign it yourself before being able to install it onto your iOS device. \
-Fortunately, there are projects like [AltStore](https://altstore.io) (open source) or [sideloadly](https://sideloadly.io) (closed source). \
+我们提供的 IPA 文件未经签名。因此，在将其安装到 iOS 设备之前，您需要自行签名。 \
+可以借助 [AltStore](https://altstore.io)（开源）或 [Sideloadly](https://sideloadly.io)（闭源）等工具完成签名。 \
 \
-You do need an Apple ID for sideloading Butterfly. We recommend creating a new one especially for this purpose. Please log into [Apple Developer](https://developer.apple.com) at least once and accept their terms.
+侧载 Butterfly 需要 Apple ID。建议专门为此创建一个新的 Apple ID。请至少登录一次 [Apple Developer](https://developer.apple.com) 并接受相关条款。
 \
-If your device is running iOS 16.0 or newer, enable developer mode in Settings/Privacy/Developer Mode.
+如果设备运行 iOS 16.0 或更高版本，请前往“设置 → 隐私 → 开发者模式”启用开发者模式。
 
-## Installing (AltStore)
+## 安装 (AltStore)
 
-1. Set up AltStore using the instructions provided on the AltStore website.
-2. Get a copy of the IPA file onto your device. The best way is to download it using a web browser or sending a zip file containing the IPA to yourself. Do not use Airdrop. Also, do not send the file directly to yourself. You might not be able to open it.
-3. Open the IPA file, use the "share" menu and tap "AltStore". If your device is connected to your PC running AltServer (wired or wirelessly) it'll install automatically.
+1. 按照 AltStore 网站上的说明设置 AltStore。
+2. 将 IPA 文件复制到设备上。建议使用浏览器下载，或先将 IPA 文件打包成 ZIP 文件再发送给自己。请勿使用隔空投送。也不要直接将 IPA 文件发送给自己。否则可能无法打开。
+3. 打开 IPA 文件，在“共享”菜单中轻点“AltStore”。如果设备已通过有线或无线方式连接到运行 AltServer 的电脑，应用就会自动安装。
 
-## Installing (Sideloadly)
+## 安装 (Sideloadly)
 
-1. Set up Sideloadly using the guides provided on sideloadly.io.
-2. Open sideloadly on your PC.
-3. Add the IPA in the top right corner, select your device and Apple ID. Click Start. The app will be installed onto your device.
-   If you get a popup saying a developer isn't trusted go to Settings/General/VPN and Device Management and change that.
+1. 按照 sideloadly.io 上的指南设置 Sideloadly。
+2. 在电脑上打开 Sideloadly。
+3. 在右上角添加 IPA 文件，然后选择设备和 Apple ID。点击“Start”。应用将安装到您的设备上。如果弹窗提示开发者不受信任，请前往“设置 → 通用 → VPN 与设备管理”调整信任设置。

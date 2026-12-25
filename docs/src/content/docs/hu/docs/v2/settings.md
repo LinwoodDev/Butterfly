@@ -2,58 +2,58 @@
 title: Beállítások
 ---
 
-Open **Settings** with the gear button on the Home view or from the Butterfly menu in a document. Use the search field to find a setting by name. Many settings pages also have a reset action for returning that section to its defaults.
+A **Beállításokat** a kezdőképernyő fogaskerék gombjával vagy egy dokumentum Butterfly menüjéből nyithatja meg. A keresőmezőben név szerint kereshet beállításokat. Számos beállítási oldalon az adott szakasz alapértékeit is visszaállíthatja.
 
-## General and Personalization
+## Általános beállítások és személyre szabás
 
-**General** shows the current version and links to release notes, support, source code, and project information. **Personalization** controls the app's theme, design, language, interface density, high contrast mode, and the native title bar where available.
+Az **Általános** rész megjeleníti az aktuális verziót, valamint a kiadási megjegyzésekre, támogatásra, forráskódra és projektinformációkra mutató hivatkozásokat. A **Személyre szabás** részben állíthatja be az alkalmazás témáját, megjelenését, nyelvét, felületének sűrűségét, a kontrasztos módot és ahol elérhető, a natív címsort.
 
-Use **Copy system information** to copy the Butterfly version, available device and operating system details, and reported RAM. **Report a bug** lets you review these details and choose whether to include them in the GitHub form. The **Relevant log output** field includes system details, the current error and stack trace when available, and up to three warnings or errors from the last five minutes. Long entries are shortened. Remove private details from the preview before opening GitHub. The link sends the included details to Linwood and GitHub.
+A **Rendszerinformációk másolása** a Butterfly verzióját, az eszköz és az operációs rendszer elérhető adatait, valamint a jelentett RAM-méretet másolja. A **Hiba jelentése** lehetőséggel áttekintheti ezeket az adatokat, és eldöntheti, hogy szerepeljenek-e a GitHub-űrlapon. A **Kapcsolódó naplóbejegyzések** mező a rendszeradatokat, az aktuális hibát és a hívásvermet (ha elérhetők), valamint az elmúlt öt perc legfeljebb három figyelmeztetését vagy hibáját tartalmazza. A hosszú bejegyzések rövidítve jelennek meg. A GitHub megnyitása előtt távolítsa el a személyes adatokat az előnézetből. A hivatkozás elküldi a benne szereplő adatokat a Linwoodnak és a GitHubnak.
 
 ## Viselkedés
 
-Choose whether Butterfly saves automatically, saves after a delay, keeps a visible Save button, or requires manual saving. If you choose delayed autosave, set the delay here too. You can also choose what opens at startup and whether the app starts in full screen.
+Válassza ki, hogy a Butterfly automatikusan, késleltetve, látható Mentés gomb mellett vagy kizárólag kézzel mentsen. Ha késleltetett automatikus mentést választ, itt állítsa be a késleltetést is. Azt is beállíthatja, hogy indításkor mi nyíljon meg, és hogy az alkalmazás teljes képernyőn induljon-e.
 
-The **Document states** page under Behaviors controls which editor state Butterfly remembers between sessions. It can remember the current page, camera position, locks, selected tool, navigator, layers, and areas. These are view and editing preferences; they are separate from the document content itself.
+A Viselkedés rész **Dokumentumállapotok** oldalán szabályozhatja, hogy a Butterfly a szerkesztő mely állapotait jegyezze meg a munkamenetek között. Megjegyezheti az aktuális oldalt, a kamerahelyzetet, a zárolásokat, a kiválasztott eszközt, a navigátort, a rétegeket és a területeket. Ezek a nézet- és szerkesztési beállítások elkülönülnek a dokumentum tartalmától.
 
-**Automatic thumbnail framing** chooses how **Update thumbnail on close** captures the last active page. **Whole page content** is the default and fits all visible content into the thumbnail. Choose **Last viewport** to capture the view you left on screen. Automatic updates start enabled for newly created documents; manually capturing a thumbnail disables them for that document.
+Az **Automatikus bélyegképkivágás** határozza meg, hogyan rögzíti a **Bélyegkép frissítése bezáráskor** funkció az utoljára aktív oldalt. Az alapértelmezett **Teljes oldaltartalom** minden látható tartalmat a bélyegképbe illeszt. A képernyőn hagyott nézet rögzítéséhez válassza a **Legutóbbi nézet** lehetőséget. Új dokumentumoknál az automatikus frissítés kezdetben engedélyezett. Bélyegkép kézi készítésekor az adott dokumentumban kikapcsol.
 
-**Collaboration options** sets the default toolbar, page, area, cursor, and live preview behavior for new [collaboration sessions](../collaboration/#collaboration-options).
+Az **Együttműködési beállítások** határozzák meg az eszköztár, az oldal, a terület, a kurzor és az élő előnézet alapértelmezett működését az új [együttműködési munkamenetekben](../collaboration/#collaboration-options).
 
-Other Behavior settings control canvas navigation, rendering, and how imported material is placed. For example, **Spread to pages** affects page based imports, while **Image scale** changes the size used for imported images.
+A Viselkedés további beállításai a vásznon való navigációt, a kirajzolást és az importált tartalom elhelyezését szabályozzák. Az **Elosztás oldalakra** például az oldalalapú importálást, a **Kép méretaránya** pedig az importált képek méretét befolyásolja.
 
-### Image cache size
+### Képgyorsítótár mérete
 
-**Settings → Behaviors → Image cache size** limits how much memory Butterfly uses to cache images **per open document**. A larger cache can make scrolling through image-heavy notes smoother.
+A **Beállítások → Viselkedés → Képgyorsítótár mérete** korlátozza, mennyi memóriát használhat a Butterfly a képek gyorsítótárazására **megnyitott dokumentumonként**. A nagyobb gyorsítótár gördülékenyebbé teheti a sok képet tartalmazó jegyzetek görgetését.
 
-By default, **Automatic** chooses a limit based on the RAM your device reports. This can be slightly less than the advertised capacity.
+Az alapértelmezett **Automatikus** beállítás az eszköz által jelentett RAM mérete alapján választ korlátot. Ez valamivel kisebb lehet a névleges kapacitásnál.
 
-| Typical device RAM | Reported RAM       | Automatic limit per document |
-| ------------------ | ------------------ | ---------------------------: |
-| 4 GB or less       | Below 5 GiB        |                      128 MiB |
-| 6 GB               | 5 to under 7 GiB   |                      192 MiB |
-| 8 GB               | 7 to under 10 GiB  |                      256 MiB |
-| 12 GB              | 10 to under 14 GiB |                      384 MiB |
-| 16 GB or more      | 14 GiB or more     |                      512 MiB |
+| A készülék jellemző RAM-mérete | Jelzett RAM                          | Automatikus korlát dokumentumonként |
+| ------------------------------ | ------------------------------------ | ----------------------------------: |
+| 4 GB vagy kevesebb             | 5 GiB alatt                          |                             128 MiB |
+| 6 GB                           | Legalább 5, de kevesebb mint 7 GiB   |                             192 MiB |
+| 8 GB                           | Legalább 7, de kevesebb mint 10 GiB  |                             256 MiB |
+| 12 GB                          | Legalább 10, de kevesebb mint 14 GiB |                             384 MiB |
+| 16 GB vagy több                | 14 GiB vagy több                     |                             512 MiB |
 
-If Butterfly can't detect the device's RAM, it uses 128 MiB.
+Ha a Butterfly nem tudja megállapítani a RAM méretét, 128 MiB-ot használ.
 
-To set your own limit, drag the slider or enter an exact value in MiB. **Extended range** lets you drag to higher values without changing the current selection. Choose **Automatic** to restore the recommended limit, then select **Save**.
+Saját korlát beállításához húzza a csúszkát, vagy írja be a pontos értéket MiB-ban. A **Kibővített tartomány** az aktuális érték megváltoztatása nélkül teszi elérhetővé a nagyobb értékeket a csúszkán. Az ajánlott korlát visszaállításához válassza az **Automatikus** lehetőséget, majd a **Mentés** gombot.
 
-## Inputs and View {#inputs-and-view}
+## Bemenetek és nézet {#inputs-and-view}
 
-**Inputs** has separate Mouse, Touch, Keyboard, and Stylus pages. Assign tool activators and document actions, adjust input sensitivity, and use the pointer test to inspect input events. See [Shortcuts](../shortcuts/) and [Stylus support](../stylus-support/) for detailed controls.
+A **Bemenetek** részben külön lap tartozik az egérhez, az érintéshez, a billentyűzethez és az érintőtollhoz. Rendeljen hozzá eszközaktiválókat és dokumentumműveleteket, állítsa be a beviteli érzékenységet, és vizsgálja meg a beviteli eseményeket a mutatóteszttel. A vezérlés részleteit a [Gyorsparancsok](../shortcuts/) és az [Érintőtoll támogatása](../stylus-support/) részben találja.
 
-**View** changes the layout of the editor: zoom controls, properties panel, toolbar position and size, navigation rail, and navigator previews. Its Home section controls file thumbnails and whether file extensions are shown. These settings affect the interface across documents; the [Utilities camera tab](../utilities/#camera) changes the view of the current document.
+A **Nézet** a szerkesztő elrendezését szabályozza, beleértve a nagyításvezérlőket, a tulajdonságpanelt, az eszköztár helyét és méretét, a navigációs sávot és a navigátor előnézeteit. A Kezdőlap szakaszban a fájlok bélyegképeit és a fájlkiterjesztések megjelenítését állíthatja be. Ezek a beállítások minden dokumentum felületére vonatkoznak. A [Segédeszközök Kamera lapján](../utilities/#camera) az aktuális dokumentum nézetét módosíthatja.
 
-**Camera controls** can be **Temporary on mobile** (the default), **Hidden**, **Temporary**, or **Always**. Temporary controls appear when you zoom or rotate and fade out after five seconds of inactivity. They stay visible while you interact with the controls or edit a value. Temporary on mobile keeps the controls always visible on larger screens. Choose their position, layout, and rotation display separately in View.
+A **Kameravezérlők** lehetséges beállításai: **Mobilon ideiglenes** (alapértelmezett), **Rejtett**, **Ideiglenes** és **Mindig**. Az ideiglenes vezérlők nagyításkor vagy elforgatáskor jelennek meg, és öt másodperc tétlenség után elhalványulnak. A vezérlők használata vagy egy érték szerkesztése közben végig láthatók maradnak. A Mobilon ideiglenes beállítással nagyobb képernyőkön mindig láthatók a vezérlők. Helyüket, elrendezésüket és az elforgatás megjelenítését külön állíthatja be a Nézet részben.
 
-## Data and Connections {#data-and-connections}
+## Adatok és kapcsolatok {#data-and-connections}
 
-**Data** contains backup and data directory options, template and pack management, file export, and settings import, export, or reset. Before changing the data directory, see [Storage](../storage/#data-directory) for where Butterfly keeps documents and reusable assets.
+Az **Adatok** részben kezelheti a biztonsági mentéseket, az adatmappát, a sablonokat és a csomagokat, exportálhat fájlokat, valamint importálhatja, exportálhatja vagy visszaállíthatja a beállításokat. Az adatmappa módosítása előtt nézze meg a [Tárolás](../storage/#data-directory) részben, hol tárolja a Butterfly a dokumentumokat és az újra felhasználható erőforrásokat.
 
-**Connections** manages external storage on supported native platforms. Add a connection, choose the default connection, or open one to manage it. See [Remote storage](../storage/#remote) for the WebDAV setup steps and offline sync behavior. Connections are unavailable in the web app.
+A **Kapcsolatok** részben a támogatott natív platformok külső tárhelyeit kezelheti. Adjon hozzá kapcsolatot, válassza ki az alapértelmezett kapcsolatot, vagy nyisson meg egyet a kezeléséhez. A WebDAV beállításának lépéseit és az offline szinkronizálás működését a [Távoli tárhely](../storage/#remote) rész ismerteti. A webalkalmazásban nem érhetők el kapcsolatok.
 
-## Experiments and Logs
+## Kísérletek és naplók
 
-**Experiments** contains optional features that may change, including [Collaboration](../collaboration/). **Logs** provides diagnostic information when you need to investigate a problem or report a bug.
+A **Kísérletek** részben választható, még változó funkciók találhatók, például az [Együttműködés](../collaboration/). A **Naplók** rész diagnosztikai adatokat nyújt a problémák feltárásához és a hibák bejelentéséhez.

@@ -1,29 +1,29 @@
 ---
-title: Utilities
+title: ସହାୟକ ଉପକରଣ
 ---
 
-Open the document settings with the wrench button beside the toolbar. The Utilities panel contains **File**, **Toolbars**, and **Camera** tabs.
+ଟୁଲ୍‌ବାର୍ ପାଖରେ ରେଞ୍ଚ୍ ବଟନ୍ ଦ୍ୱାରା ଦସ୍ତାବିଜ ସେଟିଂସ୍ ଖୋଲନ୍ତୁ। ସହାୟକ ଉପକରଣ ପ୍ୟାନେଲ୍‌ରେ **ଫାଇଲ୍**, **ଟୁଲ୍‌ବାର୍** ଓ **କ୍ୟାମେରା** ଟ୍ୟାବ୍ ଅଛି।
 
 :::note
 
-Canvas controls are documented separately:
+କ୍ୟାନଭାସ୍ ନିୟନ୍ତ୍ରକ ଅଲଗା ଭାବେ ବର୍ଣ୍ଣିତ:
 
-- [Background](/docs/v2/background)
-- [Grid](/docs/v2/tools/grid)
-- [Ruler](/docs/v2/tools/ruler)
+- [ପୃଷ୍ଠଭୂମି](/docs/v2/background)
+- [ଗ୍ରିଡ୍](/docs/v2/tools/grid)
+- [ରୁଲର୍](/docs/v2/tools/ruler)
 
 :::
 
 ## ଫାଇଲ୍
 
-Use **Description** to add a short summary of the document. The **Capture thumbnail** row takes a preview from the current viewport for the file browser. Its crop button opens a dialog for choosing the thumbnail region more precisely.
+ଦସ୍ତାବିଜର ଛୋଟ ସାରାଂଶ ଯୋଡ଼ିବାକୁ **ବର୍ଣ୍ଣନା** ବ୍ୟବହାର କରନ୍ତୁ। **ଥମ୍ବନେଲ୍ ନିଅନ୍ତୁ** ଧାଡ଼ି ଫାଇଲ୍ ବ୍ରାଉଜର ପାଇଁ ବର୍ତ୍ତମାନର ଦୃଶ୍ୟକ୍ଷେତ୍ରରୁ ପୂର୍ବାବଲୋକନ ନିଏ। ଏହାର କ୍ରପ୍ ବଟନ୍ ଥମ୍ବନେଲ୍ ଅଞ୍ଚଳ ଅଧିକ ସଠିକ୍ ଭାବେ ବାଛିବାକୁ ସଂଳାପ ବାକ୍ସ ଖୋଲେ।
 
-The encryption row shows whether the document is encrypted. Select **Encrypt** to set a password, or **Unencrypt** to remove encryption after confirming the action. Keep the password available when you need to open the encrypted file again.
+ଏନକ୍ରିପ୍ସନ୍ ଧାଡ଼ିରେ ଦସ୍ତାବିଜ ଏନକ୍ରିପ୍ଟ ହୋଇଛି କି ନାହିଁ ଦିଶେ। ପାସୱାର୍ଡ୍ ରଖିବାକୁ **ଏନକ୍ରିପ୍ଟ କରନ୍ତୁ** ବା ନିଶ୍ଚିତ କରିବା ପରେ ଏନକ୍ରିପ୍ସନ୍ ହଟାଇବାକୁ **ଏନକ୍ରିପ୍ସନ୍ ହଟାନ୍ତୁ** ବାଛନ୍ତୁ। ଏନକ୍ରିପ୍ଟ ହୋଇଥିବା ଫାଇଲ୍ ପୁଣି ଖୋଲିବା ପାଇଁ ପାସୱାର୍ଡ୍ ପାଖରେ ରଖନ୍ତୁ।
 
-## Toolbars {#toolbars}
+## ଉପକରଣ ପଟି {#toolbars}
 
-This tab lists toolbar layouts stored in your packs. Search or filter by pack, then select a layout to replace the document's current tools. If the current toolbar differs from every saved layout, it appears as **Custom**. Select **Custom** to save that arrangement into a pack for reuse. You can also [add and reorder individual tools](../intro/#customizing-the-toolbar) without saving a layout.
+ଏହି ଟ୍ୟାବ୍‌ରେ ନିଜ ପ୍ୟାକ୍‌ରେ ସଞ୍ଚିତ ଟୁଲ୍‌ବାର୍ ବିନ୍ୟାସ ତାଲିକା ଦିଶେ। ଖୋଜନ୍ତୁ ବା ପ୍ୟାକ୍ ଅନୁସାରେ ଛାଣନ୍ତୁ, ତା’ପରେ ଦସ୍ତାବିଜର ବର୍ତ୍ତମାନର ଉପକରଣ ବଦଳାଇବାକୁ ବିନ୍ୟାସ ବାଛନ୍ତୁ। ବର୍ତ୍ତମାନର ଟୁଲ୍‌ବାର୍ ସବୁ ସଞ୍ଚିତ ବିନ୍ୟାସଠାରୁ ଭିନ୍ନ ହେଲେ **ନିଜସ୍ୱ** ଭାବେ ଦିଶେ। ସେହି ବିନ୍ୟାସ ପୁଣି ବ୍ୟବହାର ପାଇଁ ପ୍ୟାକ୍‌ରେ ସଞ୍ଚୟ କରିବାକୁ **ନିଜସ୍ୱ** ବାଛନ୍ତୁ। ବିନ୍ୟାସ ସଞ୍ଚୟ ନ କରି ମଧ୍ୟ [ଗୋଟି ଗୋଟି କରି ଉପକରଣ ଯୋଡ଼ିବା ଓ କ୍ରମ ବଦଳାଇବା](../intro/#customizing-the-toolbar) କାମ କରିପାରିବେ।
 
-## Camera {#camera}
+## କ୍ୟାମେରା {#camera}
 
-Use **Position** to jump to canvas coordinates, **Zoom** to set the view scale, and **Rotation** to turn the view by a precise angle. These change the camera view, not the position or rotation of the elements on the canvas. Save a view you want to revisit as a [waypoint](../waypoints/).
+କ୍ୟାନଭାସ୍ ସ୍ଥାନାଙ୍କକୁ ଯିବାକୁ **ଅବସ୍ଥାନ**, ଦୃଶ୍ୟର ସ୍କେଲ୍ ସେଟ୍ କରିବାକୁ **ଜୁମ୍** ଓ ନିର୍ଦ୍ଦିଷ୍ଟ କୋଣରେ ଦୃଶ୍ୟ ବୁଲାଇବାକୁ **ଘୂର୍ଣ୍ଣନ** ବ୍ୟବହାର କରନ୍ତୁ। ଏଗୁଡ଼ିକ କ୍ୟାମେରା ଦୃଶ୍ୟ ବଦଳାଏ। କ୍ୟାନଭାସ୍ର ଉପାଦାନଗୁଡ଼ିକର ଅବସ୍ଥାନ ବା ଘୂର୍ଣ୍ଣନ ବଦଳେ ନାହିଁ। ପୁଣି ଦେଖିବାକୁ ଚାହୁଁଥିବା ଦୃଶ୍ୟ [ପଥବିନ୍ଦୁ](../waypoints/) ଭାବେ ସଞ୍ଚୟ କରନ୍ତୁ।

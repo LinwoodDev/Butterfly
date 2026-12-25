@@ -2,45 +2,45 @@
 title: Paket
 ---
 
-A pack holds reusable content for documents. Open the Butterfly menu and select **Packs** to create, import, or manage one. Packs can contain components for the Stamp tool, color palettes, text styles, textures, tool presets, and toolbar layouts.
+Paket menyimpan konten yang bisa digunakan kembali dalam dokumen. Buka menu Butterfly dan pilih **Paket** untuk membuat, mengimpor, atau mengelola paket. Paket dapat memuat komponen untuk alat Stempel, palet warna, gaya teks, tekstur, prasetel alat, dan tata letak bilah alat.
 
-Packs are saved globally, so you can use them in any document. If you want to share the pack in a document, you can bundle it with the document. The Packs dialog also lets you switch storage connections and export a pack as a packaged or raw Butterfly file.
+Paket disimpan secara global sehingga bisa digunakan dalam dokumen apa pun. Jika ingin membagikan paket dalam dokumen, Anda dapat menyertakannya bersama dokumen tersebut. Dialog Paket juga memungkinkan Anda beralih koneksi penyimpanan dan mengekspor paket sebagai berkas Butterfly terpaket atau mentah.
 
 ## Properti
 
-|      Name | Deskripsi                 |
-| --------: | :------------------------ |
-|      Name | The name of the pack      |
-|   Penulis | The author of the pack    |
-|     Versi | The version of the pack   |
-| Deskripsi | A description of the pack |
+|      Nama | Deskripsi       |
+| --------: | :-------------- |
+|      Nama | Nama paket      |
+|   Penulis | Penulis paket   |
+|     Versi | Versi paket     |
+| Deskripsi | Deskripsi paket |
 
-## Components {#components}
+## Komponen {#components}
 
-Components are a way to save elements that you use often. You can create your own components or import an existing one using packs.
+Komponen memungkinkan Anda menyimpan elemen yang sering digunakan. Anda dapat membuat komponen sendiri atau mengimpor komponen yang sudah ada melalui paket.
 
-Use the components navigator page to paste components into your notes.
+Gunakan halaman Komponen di navigator untuk menempelkan komponen ke dalam catatan.
 
-### Adding a component into a pack {#adding-a-component-into-a-pack}
+### Menambahkan komponen ke paket {#adding-a-component-into-a-pack}
 
-To add a component:
+Untuk menambahkan komponen, ikuti langkah berikut.
 
-1. Select the elements on the infinite canvas
-2. Double tap or right click to summon the context menu
-3. Press the plus icon (Add to pack)
-4. Choose the pack
-5. Give a name to the new component, it can be anything.
+1. Pilih elemen di kanvas tanpa batas.
+2. Ketuk dua kali atau klik kanan untuk membuka menu konteks.
+3. Tekan ikon tambah (Tambahkan ke paket).
+4. Pilih paket.
+5. Beri nama komponen baru sesuai keinginan.
 
-You can use these components with the [stamp tool](../tools/stamp).
+Anda dapat menggunakan komponen ini dengan [alat Stempel](../tools/stamp).
 
 ## Gaya
 
-Styles are used to customize the appearance of the text. The paragraph styles can be used to format a whole paragraph (like a heading), while the text styles can be used to format only a part of the text (like a bold word).
+Gaya digunakan untuk menyesuaikan tampilan teks. Gaya paragraf mengatur format seluruh paragraf, misalnya judul. Gaya teks mengatur format sebagian teks saja, misalnya satu kata bercetak tebal.
 
 ## Palet
 
-The color palettes can be used to quickly select colors for the colorable tools. You will see a color picker overlay (as mentioned in the [color picker documentation](../colors)) when you edit a color.
+Palet warna memudahkan Anda memilih warna dengan cepat untuk alat yang mendukungnya. Saat menyunting warna, Anda akan melihat panel pemilih warna seperti yang dijelaskan dalam [dokumentasi pemilih warna](../colors).
 
-## Tools and toolbars
+## Alat dan bilah alat
 
-Tool presets from packs appear in the [Add catalog](../add/). Save a configured tool as a preset from its properties view to use those settings again. In [Utilities → Toolbars](../utilities/#toolbars), you can save the current toolbar arrangement into a pack and select a saved layout for the document.
+Prasetel alat dari paket muncul di [katalog Tambah](../add/). Dari tampilan properti, simpan alat yang sudah diatur sebagai prasetel agar pengaturannya dapat digunakan kembali. Di [Utilitas → Bilah alat](../utilities/#toolbars), Anda dapat menyimpan susunan bilah alat saat ini ke paket dan memilih tata letak tersimpan untuk dokumen.

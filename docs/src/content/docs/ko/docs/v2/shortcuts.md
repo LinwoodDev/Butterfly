@@ -2,210 +2,235 @@
 title: 단축키
 ---
 
-Shortcuts are a way to map specific inputs to an action that influences the editor.
+단축키를 사용하면 특정 입력을 편집기에서 실행할 동작에 연결할 수 있습니다.
 
-## Configure shortcuts {#configure}
+## 단축키 설정 {#configure}
 
-To begin, go to `Settings` → `Inputs` and then select the input method you want to configure, such
-as `Mouse`, `Touch`, `Keyboard` or `Stylus`. You will be presented with a list of configurable inputs
-and the actions they are currently mapped to.
+먼저 설정(`Settings`) → 입력(`Inputs`)으로 이동하고
+마우스(`Mouse`), 터치(`Touch`), 키보드(`Keyboard`), 스타일러스(`Stylus`) 중 설정할 입력 방식을 선택하세요. 설정 가능한 입력 목록과
+각 입력에 현재 연결된 동작이 표시됩니다.
 
-These actions are divided into [tool activators](#tool-activators)
-and [document actions](#document-actions).
+이 동작은 [도구 활성화](#tool-activators)와
+[문서 동작](#document-actions)으로 나뉩니다.
 
-**Note:** Assigning a double- or triple-tap shortcut buffers normal pointer input
-for the corresponding mouse button, touch input, or stylus input. A short single
-tap is released after a 500 ms wait following release. Moving more than 18 logical
-pixels from the initial position releases the buffered input immediately, so
-drawing does not have to wait for the tap timeout. Set both shortcuts for that
-input to `None` to remove this buffering. Keyboard hold shortcuts and two- or
-three-finger tap shortcuts do not enable it.
+**참고:** 두 번 또는 세 번 누르는 단축 동작을 지정하면 해당 마우스 버튼, 터치 또는 스타일러스의
+일반 포인터 입력이 일시적으로 보류됩니다. 짧게 한 번 누른 경우
+손을 뗀 후 500ms가 지나면 입력이 전달됩니다. 시작 위치에서 논리 픽셀 기준으로 18픽셀 넘게
+움직이면 보류된 입력이 즉시 전달되므로
+탭 인식 시간이 끝날 때까지 기다리지 않고 그릴 수 있습니다. 입력 보류를 해제하려면 해당 입력의
+두 단축 동작을 모두 없음(`None`)으로 설정하세요. 키를 누르고 있는 단축키와 두 손가락 또는
+세 손가락 탭 단축 동작은 입력을 보류하지 않습니다.
 
-## Tool activators {#tool-activators}
+## 도구 활성화 {#tool-activators}
 
-You can customize your controls by changing which tools your inputs map to.
+각 입력에 연결된 도구를 바꿔 조작 방식을 사용자 지정할 수 있습니다.
 
-**Note:** Tool activators will be ignored while certain tools are selected, such as the Select tool,
-the Label tool, and the Area tool.
+**참고:** 선택 도구, 레이블 도구, 영역 도구 등 일부 도구가 선택되어 있으면
+도구 활성화 입력이 무시됩니다.
 
-- `None`: Nothing will happen when using this input.
-- `Active Tool`: The input will act as the currently selected tool on the toolbar.
-- `Hand Tool`: The input will use the hand tool as a [temporary tool](../tools#temporary-tools),
-  allowing you to move around the canvas.
-- `Presets`: Choose a tool preset from a core or user pack to use as a
-  [temporary tool](../tools#temporary-tools), independently of the toolbar. Shortcut labels show the tool name followed by the pack name. Settings
-  store only the pack and preset path, so updates to the preset also apply to the input.
-- `Specific Tool on Toolbar`: The input will use the specified tool on the toolbar as
-  a [temporary tool](../tools#temporary-tools), based on the position you specify. Positions are
-  counted
-  starting from the left, so if you specify position `1`, the first tool on the left will be
-  selected. See the screenshot below for an example of how position numbers are counted. For
-  information about how to reorder your tools,
-  see [Customizing the Toolbar](../intro/#customizing-the-toolbar).
+- 없음(`None`)을 지정하면 이 입력에 아무 동작도 수행하지 않습니다.
+- 활성 도구(`Active Tool`)를 지정하면 도구 모음에서 현재 선택한 도구로 입력합니다.
+- 손 도구(`Hand Tool`)를 지정하면 손 도구가 [임시 도구](../tools#temporary-tools)로 활성화되어
+  캔버스를 이리저리 이동할 수 있습니다.
+- 프리셋(`Presets`) - 기본 팩 또는 사용자 팩에서 도구 프리셋을 선택하여 도구 모음과 관계없이
+  [임시 도구](../tools#temporary-tools)로 사용합니다. 단축키 레이블에는 도구 이름 뒤에 팩 이름이 표시됩니다. 설정에는
+  팩과 프리셋 경로만 저장되므로 프리셋을 업데이트하면 해당 입력에도 반영됩니다.
+- 도구 모음의 특정 도구(`Specific Tool on Toolbar`)를 지정하면 도구 모음에서 지정한 위치의 도구를
+  [임시 도구](../tools#temporary-tools)로 사용합니다. 위치 번호는
+  왼쪽부터 세므로
+  위치를 `1`로 지정하면 맨 왼쪽의 첫 번째 도구가
+  선택됩니다. 위치 번호를 매기는 예는 아래 스크린샷을 참고하세요. 도구 순서를
+  변경하는 방법은
+  [도구 모음 사용자 지정](../intro/#customizing-the-toolbar)을 참고하세요.
 
-![toolbar numbered](toolbar_numbered.png)
+![번호가 표시된 도구 모음](toolbar_numbered.png)
 
-## Document actions {#document-actions}
+## 문서 작업 {#document-actions}
 
-- `None`: Nothing happens
-- `Long press`: Opens the [Context menu](../context_menu)
-- `Search`: Searches the document for pages and tools
-- `Undo`: Triggers the [Undo tool](../tools/undo)
-- `Redo`: Triggers the [Redo tool](../tools/redo)
-- `Background`: Opens the [Background dialog](../background)
-- `Save`: Saves the document state
-- `Change path`: Changes where the document is stored relative to the `Documents` folder
-  in [Data directory](../storage/#data-directory).
-- `Zoom in`: Zooms into the canvas at the current position. See [Camera](../utilities/#camera).
-- `Zoom out`: Zooms out of the canvas at the current position. See [Camera](../utilities/#camera).
-- `Rotate left`: Rotates the canvas counter-clockwise. See [Camera](../utilities/#camera).
-- `Rotate right`: Rotates the canvas clockwise. See [Camera](../utilities/#camera).
-- `Full screen`: Toggles [Full screen](../tools/full_screen)
-- `Hide UI`: Hides everything except the canvas. To leave this view, click the `Exit` button on the
-  bottom right.
-- `Next page`: Navigates to the next [page](../pages)
-- `Previous page`: Navigates to the previous [page](../pages)
-- `Select all`: Selects all elements on the canvas
-- `Paste`: Pastes the clipboard
-- `Tool 1-10`: Switches the active tool to the specified toolbar position
+- 없음(`None`) - 아무 동작도 수행하지 않습니다.
+- 길게 누르기(`Long press`) - [상황에 맞는 메뉴](../context_menu)를 엽니다.
+- 검색(`Search`) - 문서에서 페이지와 도구를 검색합니다.
+- 실행 취소(`Undo`) - [실행 취소 도구](../tools/undo)를 실행합니다.
+- 다시 실행(`Redo`) - [다시 실행 도구](../tools/redo)를 실행합니다.
+- 배경(`Background`) - [배경 대화 상자](../background)를 엽니다.
+- 저장(`Save`) - 문서 상태를 저장합니다.
+- 경로 변경(`Change path`) - [데이터 디렉터리](../storage/#data-directory)의 `Documents` 폴더를 기준으로
+  문서 저장 위치를 변경합니다.
+- 확대(`Zoom in`) - 현재 위치를 중심으로 캔버스를 확대합니다. [카메라](../utilities/#camera)를 참고하세요.
+- 축소(`Zoom out`) - 현재 위치를 중심으로 캔버스를 축소합니다. [카메라](../utilities/#camera)를 참고하세요.
+- 왼쪽으로 회전(`Rotate left`) - 캔버스를 시계 반대 방향으로 회전합니다. [카메라](../utilities/#camera)를 참고하세요.
+- 오른쪽으로 회전(`Rotate right`) - 캔버스를 시계 방향으로 회전합니다. [카메라](../utilities/#camera)를 참고하세요.
+- 전체 화면(`Full screen`) - [전체 화면](../tools/full_screen)을 켜거나 끕니다.
+- UI 숨기기(`Hide UI`) - 캔버스를 제외한 모든 항목을 숨깁니다. 이 보기에서 나가려면 오른쪽 아래에서
+  나가기(`Exit`) 버튼을 클릭하세요.
+- 다음 페이지(`Next page`) - 다음 [페이지](../pages)로 이동합니다.
+- 이전 페이지(`Previous page`) - 이전 [페이지](../pages)로 이동합니다.
+- 모두 선택(`Select all`) - 캔버스의 모든 요소를 선택합니다.
+- 붙여넣기(`Paste`) - 클립보드 내용을 붙여넣습니다.
+- 도구 1–10(`Tool 1-10`) - 활성 도구를 도구 모음의 지정된 위치에 있는 도구로 바꿉니다.
 
-The canvas rotation and zoom step can be changed in `Settings` → `Behaviours`.
+캔버스 회전 및 확대/축소 단위는 설정(`Settings`) → 동작(`Behaviours`)에서 변경할 수 있습니다.
 
 ---
 
 ## 마우스
 
-### Mouse configurations
+### 마우스 설정
 
-|      Property | Default | 설명                                                                                        |
-| ------------: | :-----: | :---------------------------------------------------------------------------------------- |
-| 그리는 동안 커서 숨기기 |   true  | Hides the mouse pointer while you draw, so it does not cover your stroke. |
+|            속성 |  기본값 | 설명                                               |
+| ------------: | :--: | :----------------------------------------------- |
+| 그리는 동안 커서 숨기기 | true | 그리는 동안 획을 가리지 않도록 마우스 포인터를 숨깁니다. |
 
-### Mouse shortcuts
+### 마우스 단축 동작
 
-**Tool activators**:
+**도구 활성화**:
 
-- `Left`: When holding the left mouse button. Defaults to `Active Tool`
-- `Middle`: When holding the mouse wheel. Defaults to `Hand Tool`
-- `Right`: When holding the right mouse button. Defaults to `Toolbar Position 2`
-- `Back`: When clicking 4th mouse button at the side of some mice.
-- `Forward`: When clicking 5th mouse button at the side of some mice.
+- 왼쪽(`Left`) - 마우스 왼쪽 버튼을 누르고 있을 때 적용됩니다. 기본값은 활성 도구(`Active Tool`)입니다.
+- 가운데(`Middle`) - 마우스 휠을 누르고 있을 때 적용됩니다. 기본값은 손 도구(`Hand Tool`)입니다.
+- 오른쪽(`Right`) - 마우스 오른쪽 버튼을 누르고 있을 때 적용됩니다. 기본값은 도구 모음의 두 번째 위치(`Toolbar Position 2`)입니다.
+- 뒤로(`Back`) - 일부 마우스 측면의 네 번째 버튼을 클릭할 때 적용됩니다.
+- 앞으로(`Forward`) - 일부 마우스 측면의 다섯 번째 버튼을 클릭할 때 적용됩니다.
 
-**Document actions**:
+**문서 작업**:
 
-_By default, the mouse document actions are all set to `None`._
+_마우스의 문서 동작은 기본적으로 모두 없음(`None`)으로 설정됩니다._
 
-- `Double Left`: A double click on the left mouse button
-- `Triple Left`: A triple click on the left mouse button
-- `Double Middle`: A double click on the mouse wheel
-- `Triple Middle`: A triple click on the mouse wheel
-- `Double Right`: A double click on the right mouse button
-- `Triple Right`: A triple click on the right mouse button
-- `Double Back`: A double click on the 4th mouse button at the side of some mice
-- `Triple Back`: A triple click on the 4th mouse button at the side of some mice
-- `Double Forward`: A double click on the 5th mouse button at the side of some mice
-- `Triple Forward`: A triple click on the 5th mouse button at the side of some mice
+- `2× 왼쪽`: 마우스 왼쪽 버튼을 두 번 클릭합니다
+- `3× 왼쪽`: 마우스 왼쪽 버튼을 세 번 클릭합니다
+- `2× 가운데`: 마우스 휠을 두 번 클릭합니다
+- `3× 가운데`: 마우스 휠을 세 번 클릭합니다
+- `2× 오른쪽`: 마우스 오른쪽 버튼을 두 번 클릭합니다
+- `3× 오른쪽`: 마우스 오른쪽 버튼을 세 번 클릭합니다
+- `2× 뒤로`: 일부 마우스 옆면의 네 번째 버튼을 두 번 클릭합니다
+- `3× 뒤로`: 일부 마우스 옆면의 네 번째 버튼을 세 번 클릭합니다
+- `2× 앞으로`: 일부 마우스 옆면의 다섯 번째 버튼을 두 번 클릭합니다
+- `3× 앞으로`: 일부 마우스 옆면의 다섯 번째 버튼을 세 번 클릭합니다
 
 ## 터치
 
-### Touch configurations
+### 터치 설정
 
-| Property | Default | 설명                                                                                                          |
-| -------: | :-----: | :---------------------------------------------------------------------------------------------------------- |
-|   입력 제스처 |   true  | Lets you move and zoom the canvas with touch gestures, even while drawing tool is selected. |
-|  제스처로 이동 |   true  | Lets multi-touch gestures move the canvas instead of interacting with note content.         |
+|      속성 |  기본값 | 설명                                                                    |
+| ------: | :--: | :-------------------------------------------------------------------- |
+|  입력 제스처 | true | 그리기 도구를 선택한 상태에서도 터치 제스처로 캔버스를 이동하고 확대하거나 축소할 수 있습니다. |
+| 제스처로 이동 | true | 여러 손가락으로 터치하면 노트 내용을 조작하는 대신 캔버스가 이동합니다.              |
 
-### Touch shortcuts
+### 터치 단축 동작
 
-**Tool activators**:
+**도구 활성화**:
 
-- `Touch`: When touching the screen. Defaults to `Active Tool`
+- 터치(`Touch`) - 화면을 터치할 때 적용됩니다. 기본값은 활성 도구(`Active Tool`)입니다.
 
-**Document actions**:
+**문서 작업**:
 
-_By default, the touch document actions are all set to `None`._
+_터치의 문서 동작은 기본적으로 모두 없음(`None`)으로 설정됩니다._
 
-- `Double press action`: A double-tap
-- `Triple press action`: A triple-tap
-- `Two finger tap`: A simultaneous two-finger tap
-- `Three finger tap`: A simultaneous three-finger tap
+- `두 번 누를 때 동작`: 두 번 탭합니다
+- `세 번 누를 때 동작`: 세 번 탭합니다
+- `두 손가락으로 탭`: 두 손가락으로 동시에 탭합니다
+- `세 손가락으로 탭`: 세 손가락으로 동시에 탭합니다
 
-## Keyboard {#keyboard}
+## 키보드 {#keyboard}
 
-Keyboard actions are divided into the categories hold shortcuts
-for **tool activators**, general and project
-for **document actions**.
+**설정 → 입력 → 키보드**에서 도구 활성화는 **길게 누르기 단축키**,
+문서 동작은 **일반**과 **프로젝트**, [레이블 서식](#editing-a-label)은
+**레이블**에서 설정하세요.
 
-### Hold shortcuts
+동작을 선택하고 새 키 조합을 누르세요. 다른 동작이 이미 같은 조합을
+사용하면 해당 동작의 단축키를 먼저 바꾸세요. 기본값으로 복원하려면 초기화 버튼을 누르세요.
+업데이트 후 새 기본 단축키와 저장된 사용자 지정 단축키가 충돌하면
+사용자 지정 단축키가 계속 작동합니다. 키보드 설정에서 충돌하는 두 동작을 모두 확인할 수 있습니다.
 
-_There is no default configuration. You may add any key mappings
-to **tool activators**._
+### 길게 누르는 단축키
+
+_기본 설정은 없습니다. 원하는 키 조합을
+**도구 활성화**에 추가할 수 있습니다._
 
 ### 일반
 
-- `Ctrl` + `N`: New file
-- `Ctrl` + `Shift` + `N`: New file from template
-- `Ctrl` + `E`: Export file
-- `Ctrl` + `Shift` + `E`: Export file (text based)
-- `Ctrl` + `Alt` + `Shift` + `E`: Export file as image
-- `Ctrl` + `Shift` + `P`: Export file as PDF
-- `Ctrl` + `Alt` + `E`: Export file as SVG
-- `Ctrl` + `Alt` + `P`: Open packs
-- `Ctrl` + `Alt` + `S`: Open settings
-- `Escape`: Escape
+- `Ctrl` + `N`: 새 파일
+- `Ctrl` + `Shift` + `N`: 템플릿으로 새로 만들기
+- `Ctrl` + `Shift` + `S`: 내보내기
+- `Ctrl` + `Shift` + `E`: 텍스트로 내보내기
+- `Ctrl` + `Alt` + `Shift` + `E`: 이미지로 내보내기
+- `Ctrl` + `Shift` + `P`: PDF로 내보내기
+- `Ctrl` + `Alt` + `E`: SVG로 내보내기
+- `Ctrl` + `Alt` + `P`: 팩 열기
+- `Ctrl` + `Alt` + `S`: 설정 열기
+- `Escape` - Esc 키
 
-### Project
+### 프로젝트
 
-- `Ctrl` + `K`: Open search
-- `Ctrl` + `Z`: Undo
-- `Ctrl` + `Y`: Redo
-- `Ctrl` + `B`: Open background dialog
-- `Ctrl` + `S`: Save
-- `Alt` + `S`: Change path
-- `Ctrl` + `+`: Zoom in
-- `Ctrl` + `-`: Zoom out
-- `Ctrl` + `Shift` + `Left`: Rotate canvas left
-- `Ctrl` + `Shift` + `Right`: Rotate canvas right
-- Hold `Shift` + `Space` and drag with a mouse or stylus: Rotate around the center of the canvas (configurable under Settings → Inputs → Keyboard → Project)
-- `F11`: Full screen
-- `F12`: Hide UI
-- `Arrow Right`: Next slide in presentation
-- `Arrow Left`: Previous slide in presentation
-- `Page Down`: Next page
-- `Page Up`: Previous page
-- `Ctrl` + `Space`: Pause presentation
-- `Ctrl` + `A`: Select all
-- `Ctrl` + `V`: Pastes the clipboard
-- `Ctrl` + (`1` - `0`): Switch to tool
+- `Ctrl` + `K`: 검색 열기
+- `Ctrl` + `Z`: 실행 취소
+- `Ctrl` + `Y`: 다시 실행
+- `Ctrl` + `Shift` + `B`: 배경 대화 상자 열기
+- `Ctrl` + `S`: 저장
+- `Alt` + `S`: 경로 변경
+- `Ctrl` + `+`: 확대
+- `Ctrl` + `-`: 축소
+- `Ctrl` + `Shift` + `Left`: 왼쪽으로 회전
+- `Ctrl` + `Shift` + `Right`: 오른쪽으로 회전
+- `Shift` + `Space`를 누른 채 마우스나 스타일러스로 드래그하면 캔버스 중심을 기준으로 회전합니다(설정 → 입력 → 키보드 → 프로젝트에서 변경 가능).
+- `F11`: 전체 화면
+- `F12`: UI 숨기기
+- `Arrow Right`: 다음 슬라이드
+- `Arrow Left`: 이전 슬라이드
+- `Page Down`: 다음 페이지
+- `Page Up`: 이전 페이지
+- `Ctrl` + `Space`: 프레젠테이션 일시 중지
+- `Ctrl` + `A`: 모두 선택
+- `Ctrl` + `V`: 붙여넣기
+- `Ctrl` + (`1` - `0`): 도구 전환
 
-## Stylus
+### 레이블 편집
 
-### Stylus configurations
+레이블을 편집할 때 다음 단축키를 사용할 수 있습니다. macOS와 iOS에서는 기본 레이블 단축키에
+`Command` 키를 `Ctrl` 키 대신 사용할 수도 있습니다.
 
-|                Property |              Values              | 설명                                                                                                                                      |
-| ----------------------: | :------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
-|       Stylus only input | Automatic, Always on, Always off | Prevents accidental marks from your hand or mouse when only stylus input can draw.                                      |
-| Show stylus only toggle |            true, false           | Shows a quick stylus-only switch in the editor after Butterfly detects a stylus.                                        |
-|         Ignore pressure |       Never, First, Always       | Controls whether a stylus pressure changes the stroke and works around inaccurate pressure readings from some styluses. |
+| 단축키                    | 서식 있는 텍스트 | 마크다운   |
+| ---------------------- | --------- | ------ |
+| `Ctrl` + `B`           | 굵게        | 굵게     |
+| `Ctrl` + `I`           | 기울임꼴      | 기울임꼴   |
+| `Ctrl` + `U`           | 밑줄        | —      |
+| `Ctrl` + `Shift` + `X` | 취소선       | 취소선    |
+| `Ctrl` + 백틱            | —         | 인라인 코드 |
+| `Ctrl` + `L`           | 왼쪽 정렬     | —      |
+| `Ctrl` + `E`           | 가운데       | —      |
+| `Ctrl` + `R`           | 오른쪽 정렬    | —      |
+| `Ctrl` + `J`           | 양쪽 맞춤     | —      |
 
-### Stylus shortcuts
+서식을 지정할 텍스트를 선택하거나 입력 전에 단축키를 사용하세요. Markdown에서 단축키를 사용하면
+선택한 부분을 서식 기호로 감싸거나 기호 사이에 커서를 놓습니다.
 
-By default, the stylus is configured to function with the
-following **tool activators**:
+## 스타일러스
 
-- `Stylus`: Using the stylus normally. Defaults to `Active Tool`
-- `Inverted Stylus`: Using the stylus in inverted mode. Defaults to the core path eraser preset (existing saved mappings are preserved)
-- `First`: While holding its primary button, if supported. Defaults to  `Toolbar Position 3` (often
-  path-eraser)
-- `Second`: While holding its secondary button, if supported. Defaults to `Toolbar Position 2`
+### 스타일러스 설정
 
-_By default, the stylus **document actions** are all set to `None`._
+|                 속성 |         값        | 설명                                                                                       |
+| -----------------: | :--------------: | :--------------------------------------------------------------------------------------- |
+|          스타일러스만 사용 | 자동, 항상 켜기, 항상 끄기 | 스타일러스로만 그릴 수 있도록 제한하여 손이나 마우스로 실수로 그리는 것을 방지합니다.                         |
+| 스타일러스 전용 모드 스위치 표시 |    true, false   | Butterfly가 스타일러스를 감지하면 편집기에 스타일러스 전용 모드 스위치를 표시합니다.                      |
+|              필압 무시 |   안 함, 첫 번째, 항상  | 스타일러스의 필압에 따라 획을 바꿀지 지정할 수 있으며, 일부 스타일러스에서 필압이 부정확하게 감지되는 문제를 피할 수 있습니다. |
 
-- `Double Stylus`: Double-tapping using a stylus
-- `Triple Stylus`: Triple-tapping using a stylus
-- `Double Inverted Stylus`: Double-tapping using a stylus in inverted mode
-- `Triple Inverted Stylus`: Triple-tapping using a stylus in inverted mode
-- `Double First`: Double-tapping using a stylus while holding its primary button
-- `Triple First`: Triple-tapping using a stylus while holding its primary button
-- `Double Second`: Double-tapping using a stylus while holding its secondary button
-- `Triple Second`: Triple-tapping using a stylus while holding its secondary button
+### 스타일러스 단축 동작
+
+스타일러스의 기본 **도구 활성화** 설정은
+다음과 같습니다.
+
+- 스타일러스(`Stylus`) - 스타일러스를 일반적인 방향으로 사용할 때 적용됩니다. 기본값은 활성 도구(`Active Tool`)입니다.
+- 뒤집은 스타일러스(`Inverted Stylus`) - 스타일러스를 뒤집어 사용할 때 적용됩니다. 기본값은 기본 팩의 경로 지우개 프리셋입니다(기존에 저장한 연결은 유지됩니다).
+- 첫 번째 버튼(`First`) - 지원되는 경우 기본 버튼을 누르고 있을 때 적용됩니다. 기본값은 도구 모음의 세 번째 위치(`Toolbar Position 3`)로, 대개
+  경로 지우개입니다.
+- 두 번째 버튼(`Second`) - 지원되는 경우 보조 버튼을 누르고 있을 때 적용됩니다. 기본값은 도구 모음의 두 번째 위치(`Toolbar Position 2`)입니다.
+
+_스타일러스의 **문서 동작**은 기본적으로 모두 없음(`None`)으로 설정됩니다._
+
+- `2× 스타일러스`: 스타일러스로 두 번 탭합니다
+- `3× 스타일러스`: 스타일러스로 세 번 탭합니다
+- `2× 뒤집은 스타일러스`: 스타일러스를 뒤집어 두 번 탭합니다
+- `3× 뒤집은 스타일러스`: 스타일러스를 뒤집어 세 번 탭합니다
+- `2× 첫 번째`: 스타일러스의 첫 번째 버튼을 누른 채 두 번 탭합니다
+- `3× 첫 번째`: 스타일러스의 첫 번째 버튼을 누른 채 세 번 탭합니다
+- `2× 두 번째`: 스타일러스의 두 번째 버튼을 누른 채 두 번 탭합니다
+- `3× 두 번째`: 스타일러스의 두 번째 버튼을 누른 채 세 번 탭합니다

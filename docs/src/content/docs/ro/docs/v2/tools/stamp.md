@@ -1,12 +1,12 @@
 ---
-title: Stamp tool
+title: Ștampilă
 ---
 
-The stamp tool allows you to add components to your canvas.
-Use an existing [pack](../../pack/) or create one with a reusable [component](../../pack/#components).
+Unealta Ștampilă îți permite să adaugi componente pe pânză.
+Folosește un [pachet](../../pack/) existent sau creează unul cu o [componentă](../../pack/#components) reutilizabilă.
 
 ## Configurare
 
-| Proprietate | Implicit | Descriere                                                                                                                                       |
-| ----------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Componentă  | Niciunul | The selected component from a pack to place on the canvas. You can clear the selection in the properties panel. |
+| Proprietate | Implicit | Descriere                                                                                                                                         |
+| ----------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Componentă  | Niciunul | Componenta selectată dintr-un pachet pentru a fi plasată pe pânză. Poți anula selecția din panoul de proprietăți. |

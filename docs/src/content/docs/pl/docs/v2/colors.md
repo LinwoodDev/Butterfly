@@ -2,48 +2,38 @@
 title: Wybór kolorów
 ---
 
-Colors can be selected by using two methods: The color toolbar and the color picker overlay.
+Kolor możesz wybrać na pasku kolorów lub w oknie wyboru koloru.
 
-To update the color palette, read the [pack documentation](/docs/v2/pack).
+Jak zaktualizować paletę, dowiesz się z [dokumentacji paczek](/docs/v2/pack).
 
-The Pen, Shape, and Polygon tools also offer solid, gradient, image, and SVG paint for strokes and fills. See [Paints](../paints/) for when to use each type and how its controls work.
+Narzędzia Długopis, Kształt i Wielokąt pozwalają też stosować jednolite kolory, gradienty, obrazy i SVG do obrysów i wypełnień. W rozdziale [Obrysy i wypełnienia](../paints/) opisano zastosowanie każdego typu i sposób jego konfiguracji.
 
-## Kolor paska narzędzi
+## Pasek kolorów
 
-![Color toolbar](color_toolbar.png)
+![Pasek kolorów](color_toolbar.png)
 
-If this is enabled in the settings, a color toolbar will be shown when a colorable tool is selected.
-This toolbar allows you to quickly select a color from a predefined set of colors. Click on the plus
-icon to select a custom color.
+Jeśli włączysz pasek kolorów w ustawieniach, pojawi się on po wybraniu narzędzia, którego kolor można zmieniać.
+Na pasku szybko wybierzesz jeden z gotowych kolorów. Kliknij znak plus, aby wybrać własny kolor.
 
-## Color picker overlay
+## Okno wyboru koloru
 
-![Color picker overlay](color_picker_overlay.png)
+![Okno wyboru koloru](color_picker_overlay.png)
 
-This overlay can be opened by clicking on a property tile that is colorable, for example inside the
-properties panel of the pen tool. Click on a color to select it. Click on the custom button to open
-the custom color picker.
+Aby je otworzyć, kliknij właściwość umożliwiającą zmianę koloru, na przykład w panelu właściwości długopisu. Kliknij kolor, aby go wybrać. Kliknij „Własny”, aby otworzyć okno wyboru własnego koloru.
 
-If you want to delete a color from the palette, right click on it (or long press on touch devices)
-and select delete.
+Aby usunąć kolor z palety, kliknij go prawym przyciskiem myszy lub przytrzymaj na ekranie dotykowym, a następnie wybierz „Usuń”.
 
-### Custom color picker
+### Wybór własnego koloru
 
-![Custom color picker](color_picker.png)
+![Wybór własnego koloru](color_picker.png)
 
-Here you can select any color you want. On the left you can see a color wheel. Under it you can
-select the brightness of the color.
-Note: if you choose a darker color on the bottom, the wheel selection gets less precise.
+Tutaj możesz wybrać dowolny kolor. Po lewej stronie znajduje się koło kolorów. Poniżej możesz ustawić jasność koloru.
+Im ciemniejszy kolor ustawisz na dole, tym mniej precyzyjny będzie wybór na kole.
 
-Under the brightness slider you can see a preview of the selected color. You can also enter a hex
-code to select a color. It is specified as `#RRGGBB`, where `RR` is the red value, `GG` is the green
-value, and `BB` is the blue value in hexadecimal notation.
+Pod suwakiem jasności zobaczysz podgląd wybranego koloru. Możesz też podać szesnastkowy kod koloru. W zapisie `#RRGGBB` składniki czerwony, zielony i niebieski mają odpowiednio wartości szesnastkowe `RR`, `GG` i `BB`.
 
-On the right you can see the red, green and blue values that make up the color. These values can be
-changed by dragging the sliders or by entering a value between 0 and 255. Pin the color to add it to
-the color palette.
+Po prawej stronie widoczne są składowe koloru — czerwona, zielona i niebieska. Przesuń suwaki lub wpisz wartości od 0 do 255. Przypnij kolor, aby dodać go do palety.
 
-You can use the buttons above to toggle between RGB, HSV, and HSL views.
+Przyciskami u góry możesz przełączać widoki RGB, HSV i HSL.
 
-Clicking the Eye dropper button adds the [Eye dropper tool](../tools/eye_dropper) as
-a [temporary tool](../tools#temporary-tools).
+Przycisk pipety dodaje [pipetę](../tools/eye_dropper) jako [narzędzie tymczasowe](../tools#temporary-tools).

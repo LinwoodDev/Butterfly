@@ -2,31 +2,31 @@
 title: Templat
 ---
 
-In Butterfly, templates are a helpful way to make a document a starting point for quick use.
+Di Butterfly, templat membantu Anda menggunakan dokumen sebagai titik awal untuk segera bekerja.
 
-For example, if you like having a [highlighter](../tools/pen/) and a dotted [background](../background/) when taking notes, you can use templates to quickly apply the tools you need and the specific background you like.
+Misalnya, jika Anda suka mencatat dengan [penyorot](../tools/pen/) dan [latar belakang](../background/) bertitik, gunakan templat untuk menerapkan alat yang diperlukan dan latar belakang favorit dengan cepat.
 
-## What do templates store?
+## Apa yang disimpan dalam templat?
 
-Templates are basically documents that you use as a starting point.
+Pada dasarnya, templat adalah dokumen yang Anda gunakan sebagai titik awal.
 
-They store everything a normal document does, including:
+Templat menyimpan semua hal yang ada dalam dokumen biasa, termasuk hal berikut.
 
-- [Tools](../tools/)
-- Document Content like pictures, drawings, strokes, etc.
-- The settings for each tool
-- [Layers](../layers/)
-- [Areas](../areas/)
-- [Pages](../pages/)
+- [Alat](../tools/)
+- Konten dokumen seperti foto, gambar, goresan, dan sebagainya.
+- Pengaturan setiap alat
+- [Lapisan](../layers/)
+- [Area](../areas/)
+- [Halaman](../pages/)
 
-## How to make a template?
+## Bagaimana cara membuat templat?
 
-Make a note with the content, tools, pages, and background you want to reuse. Open the Butterfly menu, choose **Templates**, then select **Create** in the template dialog. Enter a name. The file name and directory fields are optional; use them if you want to control how the template is stored.
+Buat catatan dengan konten, alat, halaman, dan latar belakang yang ingin Anda gunakan kembali. Buka menu Butterfly, pilih **Templat**, lalu pilih **Buat** di dialog templat. Masukkan nama. Kolom nama berkas dan direktori bersifat opsional. Gunakan jika Anda ingin mengatur cara penyimpanan templat.
 
-When creating another note, select a template from the Home view's Quickstart section or choose **Templates** from the Butterfly menu in an open document. Creating a note from a template makes a separate document, so later edits to that note do not change the template.
+Saat membuat catatan lain, pilih templat dari bagian Mulai cepat di Beranda atau pilih **Templat** dari menu Butterfly dalam dokumen yang terbuka. Membuat catatan dari templat menghasilkan dokumen terpisah sehingga penyuntingan catatan selanjutnya tidak mengubah templat.
 
-The template dialog can switch storage connections and export templates as packaged or raw Butterfly files. You can also select multiple user templates to export or delete them.
+Di dialog templat, Anda dapat beralih koneksi penyimpanan dan mengekspor templat sebagai berkas Butterfly terpaket atau mentah. Anda juga dapat memilih beberapa templat pengguna untuk diekspor atau dihapus.
 
-## Where can I find more templates?
+## Di mana saya bisa menemukan templat lain?
 
-Export a template from the template dialog to share it as a Butterfly file. You can also share templates with the community through [Matrix or Discord](/community/).
+Ekspor templat dari dialog templat untuk membagikannya sebagai berkas Butterfly. Anda juga dapat berbagi templat dengan komunitas melalui [Matrix atau Discord](/community/).

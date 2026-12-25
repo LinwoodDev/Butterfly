@@ -1,25 +1,24 @@
 ---
-title: Eraser tool
+title: Công cụ «Tẩy»
 ---
 
-With this tool you can erase the elements on the paper.
+Dùng công cụ này để tẩy các phần tử trên giấy.
 
-## Configuration
+## Cài đặt
 
-|           Property |     Default    | Mô tả                                                                                                                                                                       |
-| -----------------: | :------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|               Mode |     Stroke     | `Stroke` cuts touched portions out of strokes and keeps the remaining fragments. `Path` removes the complete touched path or element.       |
-|         Độ dày nét |        5       | The width of the stroke                                                                                                                                                     |
-|       Erase shapes | Touch anywhere | [Erase shapes mode](#erase-shapes-mode)                                                                                                                                     |
-| Erase all elements |      false     | Enables erasure for all elements (e.g. images and barcodes), except for those discussed in Erase shapes. |
+|         Thuộc tính |         Mặc định         | Mô tả                                                                                                                                                            |
+| -----------------: | :----------------------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|             Chế độ |          Nét vẽ          | `Nét vẽ` chỉ tẩy phần nét bạn chạm vào và giữ lại các đoạn còn lại. `Đường dẫn` xóa toàn bộ đường dẫn hoặc phần tử bạn chạm vào. |
+|         Độ dày nét |             5            | Độ dày nét                                                                                                                                                       |
+|           Xóa hình | Chạm vào bất kỳ phần nào | [Chế độ xóa hình](#erase-shapes-mode)                                                                                                                            |
+| Xóa tất cả phần tử |           false          | Cho phép xóa mọi phần tử (ví dụ như hình ảnh và mã vạch), trừ các loại nêu trong mục Xóa hình.                                |
 
-### Erase shapes mode {#erase-shapes-mode}
+### Chế độ xóa hình {#erase-shapes-mode}
 
-Defines which part of a [shape](../shape) or [polygon](../polygon) needs to be touched for it to be
-erased.
+Xác định phần cần chạm vào trên [hình](../shape) hoặc [đa giác](../polygon) để xóa.
 
-|                         Mode | Mô tả                                                                                       |
-| ---------------------------: | :------------------------------------------------------------------------------------------ |
-|           Don't erase shapes | The eraser will not interact with shapes.                                   |
-|    Erase when touching edges | The shape will be erased when the eraser touches any edge.                  |
-| Erase when touching anywhere | The shape will be erased when the eraser is used anywhere inside the shape. |
+|                           Chế độ | Mô tả                                                                                             |
+| -------------------------------: | :------------------------------------------------------------------------------------------------ |
+|                   Không xóa hình | Công cụ tẩy không tác động đến hình.                                              |
+|            Xóa khi chạm vào cạnh | Ứng dụng sẽ xóa hình khi công cụ tẩy chạm vào bất kỳ cạnh nào.                    |
+| Xóa khi chạm vào bất kỳ phần nào | Ứng dụng sẽ xóa hình khi bạn dùng công cụ tẩy tại bất kỳ điểm nào bên trong hình. |

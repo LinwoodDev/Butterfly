@@ -11,53 +11,53 @@ import {Wrench,
 	Trash,
 	ArrowLeft,
 	ArrowRight
-	
+
 } from "@phosphor-icons/react";
 import logo from '/public/img/logo.svg';
 
-To edit the background of a page, click on the <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly button and then select <Image className="inline-icon"/> Background. On a computer, you can also use the shortcut `Ctrl+B`.
+Da biste uredili pozadinu stranice, kliknite na dugme <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly i izaberite <Image className="inline-icon"/> Pozadina. Na računaru možete koristiti i prečicu `Ctrl+Shift+B`.
 
-Backgrounds can be composed of multiple background layers, which are drawn on top of each other.
+Pozadina može imati više slojeva koji se iscrtavaju jedan preko drugog.
 
-For a pattern limited to a rectangular part of the canvas, use the [Texture tool](../tools/texture/). For patterns inside pen or shape strokes and fills, see [Paints](../paints/).
+Za šaru ograničenu na pravougaoni deo platna koristite [alat Tekstura](../tools/texture/). Za šare u potezima i ispunama olovke ili oblika pogledajte [Boje i ispune](../paints/).
 
-## Configuring Background Layers
+## Podešavanje pozadinskih slojeva
 
-On the Background screen, the first set of tabs shows the layers of the background.
+Na ekranu Pozadina prva grupa kartica prikazuje slojeve pozadine.
 
-To add a new layer, use the <Plus className="inline-icon"/> button.
+Da biste dodali novi sloj, koristite dugme <Plus className="inline-icon"/>.
 
-To delete the selected layer, use the <Trash className="inline-icon"/> button.
+Da biste izbrisali izabrani sloj, koristite dugme <Trash className="inline-icon"/>.
 
-To reorder the layers, use the <ArrowLeft className="inline-icon"/> and <ArrowRight className="inline-icon"/> buttons. Layers are drawn from left to right, so layers on the right will appear on top of layers on the left.
+Da biste promenili redosled slojeva, koristite dugmad <ArrowLeft className="inline-icon"/> i <ArrowRight className="inline-icon"/>. Slojevi se iscrtavaju sleva nadesno, tako da se desni slojevi prikazuju preko levih.
 
-## Background Layer Types
+## Vrste pozadinskih slojeva
 
-There are two types of background layers: Patterns and Images/SVGs.
+Postoje dve vrste slojeva pozadine – šare i slike ili SVG datoteke.
 
-### Pattern Layers \{#pattern-layers\}
+### Slojevi šara \{#pattern-layers\}
 
-There are many different pattern templates available that you can choose from. After selecting a pattern template, you can configure the following:
+Možete birati među brojnim šablonima šara. Kada izaberete šablon šare, možete podesiti sledeće:
 
 #### Pozadina
 
-- Color - The color of the background of the pattern.
-- Alpha - The alpha/opacity of the background of the pattern.
+- Boja – boja pozadine šare.
+- Alfa – neprozirnost pozadine šare.
 
-#### Horizontal / Vertical
+#### Vodoravno / Uspravno
 
-These sections allow you to configure the appearance of grid lines.
+Ovi odeljci omogućavaju podešavanje izgleda linija mreže.
 
-- Color - The color of the grid lines.
-- Alpha - The alpha/opacity of the grid lines.
-- Width - The distance between grid lines.
-- Count - The number of grid lines in a group. To prevent grouping, use `1`.
-- Space - The distance between each group of grid lines.
-- Stroke Width - The thickness/weight of the grid lines.
+- Boja – boja linija mreže.
+- Alfa – neprozirnost linija mreže.
+- Širina – rastojanje između linija mreže.
+- Broj – broj linija mreže u grupi. Da biste sprečili grupisanje, koristite `1`.
+- Razmak – rastojanje između grupa linija mreže.
+- Širina poteza – debljina linija mreže.
 
-For example, to create sheet music staffs, you can use the following configuration:
+Na primer, da biste napravili notne sisteme, možete koristiti sledeća podešavanja:
 `Width: 40`, `Count: 5`, `Space: 80`
 
-### Image & SVG Layers
+### Slojevi slika i SVG-a
 
-These background layer types allow you to upload an image and use it as background for the page. Images will be tiled on the canvas, and you can configure the scale of the image to make the tiles larger or smaller. To place an image as a movable canvas element instead, see [Importing](../importing/).
+Ove vrste slojeva pozadine omogućavaju vam da otpremite sliku i koristite je kao pozadinu stranice. Slike se ponavljaju kao pločice na platnu. Promenom razmere slike možete povećati ili smanjiti pločice. Da biste sliku postavili kao pokretni element na platnu, pogledajte [Uvoz](../importing/).

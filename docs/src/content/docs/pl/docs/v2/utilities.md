@@ -1,29 +1,29 @@
 ---
-title: Utilities
+title: Narzędzia pomocnicze
 ---
 
-Open the document settings with the wrench button beside the toolbar. The Utilities panel contains **File**, **Toolbars**, and **Camera** tabs.
+Otwórz ustawienia dokumentu przyciskiem z kluczem obok paska narzędzi. Panel narzędzi pomocniczych zawiera karty **Plik**, **Paski narzędzi** i **Kamera**.
 
 :::note
 
-Canvas controls are documented separately:
+Sterowanie płótnem opisano osobno:
 
-- [Background](/docs/v2/background)
-- [Grid](/docs/v2/tools/grid)
-- [Ruler](/docs/v2/tools/ruler)
+- [Kontekst](/docs/v2/background)
+- [Siatka](/docs/v2/tools/grid)
+- [Rywalizacja](/docs/v2/tools/ruler)
 
 :::
 
 ## Plik
 
-Use **Description** to add a short summary of the document. The **Capture thumbnail** row takes a preview from the current viewport for the file browser. Its crop button opens a dialog for choosing the thumbnail region more precisely.
+W polu **Opis** dodaj krótkie streszczenie dokumentu. Opcja **Przechwyć miniaturę** tworzy podgląd widocznego obszaru dla przeglądarki plików. Przycisk kadrowania otwiera okno dokładnego wyboru obszaru miniatury.
 
-The encryption row shows whether the document is encrypted. Select **Encrypt** to set a password, or **Unencrypt** to remove encryption after confirming the action. Keep the password available when you need to open the encrypted file again.
+Wiersz szyfrowania pokazuje, czy dokument jest zaszyfrowany. Wybierz **Zaszyfruj**, aby ustawić hasło, lub **Odszyfruj** i potwierdź, aby usunąć szyfrowanie. Zachowaj hasło, aby móc ponownie otworzyć zaszyfrowany plik.
 
-## Toolbars {#toolbars}
+## Paski narzędzi {#toolbars}
 
-This tab lists toolbar layouts stored in your packs. Search or filter by pack, then select a layout to replace the document's current tools. If the current toolbar differs from every saved layout, it appears as **Custom**. Select **Custom** to save that arrangement into a pack for reuse. You can also [add and reorder individual tools](../intro/#customizing-the-toolbar) without saving a layout.
+Ta karta zawiera układy paska narzędzi zapisane w pakietach. Wyszukaj lub wybierz filtr pakietu, a następnie wybierz układ, aby zastąpić narzędzia dokumentu. Jeśli pasek nie pasuje do żadnego zapisanego układu, widnieje jako **Niestandardowy**. Wybierz **Niestandardowy**, aby zapisać ten układ w pakiecie do ponownego użycia. Możesz też [dodawać i porządkować pojedyncze narzędzia](../intro/#customizing-the-toolbar) bez zapisywania układu.
 
-## Camera {#camera}
+## Kamera {#camera}
 
-Use **Position** to jump to canvas coordinates, **Zoom** to set the view scale, and **Rotation** to turn the view by a precise angle. These change the camera view, not the position or rotation of the elements on the canvas. Save a view you want to revisit as a [waypoint](../waypoints/).
+**Pozycja** przenosi do współrzędnych płótna, **Powiększenie** ustawia skalę widoku, a **Obrót** obraca go o dokładny kąt. Zmienia się tylko widok kamery. Pozycja i obrót elementów płótna pozostają bez zmian. Zapisz widok jako [punkt nawigacyjny](../waypoints/), aby do niego wrócić.

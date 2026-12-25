@@ -1,30 +1,30 @@
 ---
-title: Barcode tool
+title: Stregkode
 ---
 
-The barcode tool allows you to add machine-readable codes to the canvas.
-You can use it to create QR codes, Data Matrix codes, and Code 128 barcodes.
+Med stregkodeværktøjet kan du føje maskinlæsbare koder til lærredet.
+Du kan oprette QR-koder, Data Matrix-koder og Code 128-stregkoder.
 
-## Usage
+## Brug
 
-1. Select the barcode tool.
-2. Choose the barcode type in the tool configuration.
-3. Enter or paste the content that should be encoded.
-4. Click or drag on the canvas to place the barcode.
+1. Vælg stregkodeværktøjet.
+2. Vælg stregkodetype i værktøjets indstillinger.
+3. Skriv eller indsæt det indhold, der skal kodes.
+4. Klik eller træk på lærredet for at placere stregkoden.
 
-The generated barcode is added as an element on the canvas. Use the [Select tool](../select/) to move or resize it, and the [context menu](../../context_menu/) to arrange or delete it.
+Den genererede stregkode føjes til lærredet som et element. Brug [markeringsværktøjet](../select/) til at flytte eller ændre størrelsen på elementet og [genvejsmenuen](../../context_menu/) til at arrangere eller slette det.
 
-## Barcode types
+## Stregkodetyper
 
 |        Type | Varebeskrivelse                                                                                        |
 | ----------: | :----------------------------------------------------------------------------------------------------- |
-|     QR Code | A square 2D code that is commonly used for links, short text, and contact information. |
-| Data Matrix | A compact 2D code that is useful when the barcode should stay small.                   |
-|    Kode 128 | A 1D barcode for alphanumeric data.                                                    |
+|     QR-kode | En kvadratisk 2D-kode, der ofte bruges til links, korte tekster og kontaktoplysninger. |
+| Data Matrix | En kompakt 2D-kode, der er nyttig, når stregkoden skal fylde så lidt som muligt.       |
+|    Kode 128 | En endimensionel stregkode til bogstaver og tal.                                       |
 
 ## Konfiguration
 
-|       Egenskab | Standard | Varebeskrivelse                                           |
-| -------------: | :------: | :-------------------------------------------------------- |
-| Stregkode type |  QR Code | The type of barcode that will be created. |
-|          Farve |   Sort   | The color of the generated barcode.       |
+|       Egenskab | Standard | Varebeskrivelse                                     |
+| -------------: | :------: | :-------------------------------------------------- |
+| Stregkode type |  QR-kode | Den type stregkode, der oprettes.   |
+|          Farve |   Sort   | Farven på den genererede stregkode. |

@@ -1,25 +1,24 @@
 ---
-title: Eraser tool
+title: 橡皮擦工具
 ---
 
-With this tool you can erase the elements on the paper.
+使用此工具可以擦除纸上的元素。
 
 ## 配置
 
-|     属性 |      默认设置      | 描述                                                                                                                                                                          |
-| -----: | :------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|   Mode |       笔画       | `Stroke` cuts touched portions out of strokes and keeps the remaining fragments. `Path` removes the complete touched path or element.       |
-|   笔画宽度 |        5       | 笔画的宽度                                                                                                                                                                       |
-|   擦除形状 | Touch anywhere | [Erase shapes mode](#erase-shapes-mode)                                                                                                                                     |
-| 删除所有元素 |      false     | Enables erasure for all elements (e.g. images and barcodes), except for those discussed in Erase shapes. |
+|     属性 |  默认设置  | 描述                                           |
+| -----: | :----: | :------------------------------------------- |
+|     模式 |   笔画   | `笔画`只擦除触碰到的笔画部分，保留其余片段。`路径`会删除触碰到的整条路径或整个元素。 |
+|   笔画宽度 |    5   | 笔画的宽度                                        |
+|   擦除形状 | 触碰任意位置 | [形状擦除模式](#erase-shapes-mode)                 |
+| 删除所有元素 |  false | 除“擦除形状”中列出的元素外，允许擦除所有元素，包括图片和条形码。            |
 
-### Erase shapes mode {#erase-shapes-mode}
+### 形状擦除模式 {#erase-shapes-mode}
 
-Defines which part of a [shape](../shape) or [polygon](../polygon) needs to be touched for it to be
-erased.
+指定需要触碰[形状](../shape)或[多边形](../polygon)的哪个部位才能将其擦除。
 
-|      Mode | 描述                                                                                          |
-| --------: | :------------------------------------------------------------------------------------------ |
-|     不擦除形状 | The eraser will not interact with shapes.                                   |
-|   触摸边缘时擦除 | The shape will be erased when the eraser touches any edge.                  |
-| 触摸任何地方时擦除 | The shape will be erased when the eraser is used anywhere inside the shape. |
+|        模式 | 描述                     |
+| --------: | :--------------------- |
+|     不擦除形状 | 橡皮擦不会影响形状。             |
+|   触摸边缘时擦除 | 橡皮擦触碰任意边缘时擦除形状。        |
+| 触摸任何地方时擦除 | 在形状内部任意位置使用橡皮擦即可擦除该形状。 |

@@ -1,69 +1,66 @@
 ---
-title: Pen tool
+title: Nástroj «Tužka»
 ---
 
-With this tool you can draw strokes on the infinite canvas!
+Tímto nástrojem můžete kreslit tahy na nekonečném plátně!
 
-Strokes are the lines that you draw using the pen.
+Tahy jsou čáry, které kreslíte tužkou.
 
-Choose a solid color, gradient, image, or SVG for the stroke and fill in the tool properties. See [Paints](../../paints/) for the settings of each type.
+Ve vlastnostech nástroje vyberte pro tah a výplň jednolitou barvu, přechod, obrázek nebo SVG. Nastavení jednotlivých typů najdete v části [Nátěry](../../paints/).
 
-This tool has many properties, as you can make a highlighter using the pen tool!
+Tužka má mnoho nastavení. Můžete z ní udělat i zvýrazňovač!
 
-## How to ~~Pen~~ Highlighter
+## Jak používat ~~pero~~ zvýrazňovač
 
-The pen tool can be used as a highlighter if you want!
+Tužku můžete použít i jako zvýrazňovač!
 
-### Follow these steps or the video below
+### Postupujte podle těchto kroků nebo videa níže
 
-First, add a new pen tool into the toolbar
+Nejprve přidejte na lištu novou tužku.
 
-1. Press the + button in the toolbar!
-2. Add a pen
-3. Hold the new pen icon to move it
-   - Note: when moving any tool, make sure to modify the settings in the behaviors tab to make sure
-     the correct tool is activated for each input
+1. Stiskněte tlačítko + na liště.
+2. Přidejte tužku.
+3. Přesuňte novou tužku podržením její ikony.
+   - Poznámka: Po přesunu nástroje upravte nastavení na kartě Chování, aby každý vstup aktivoval správný nástroj.
 
-Then, modify the new pen
+Nyní upravte novou tužku.
 
-1. Open the properties panel of the new pen by pressing it again
-2. Rename the pen by double tapping the tool's name.
-3. After renaming the pen to highlighter, change the icon to match the highlighter look by pressing
-   the icon
+1. Opětovným stisknutím tužky otevřete panel vlastností.
+2. Poklepáním na název nástroje tužku přejmenujete.
+3. Po přejmenování tužky na zvýrazňovač klepněte na ikonu a zvolte ikonu zvýrazňovače.
 
-Finally, after modifying the tool's appearance. It's time to modify the properties!
+Vzhled nástroje máte nyní upravený. Je čas změnit vlastnosti!
 
-1. Change the stroke width to a big number, for example, 50.
-   Highlighters have big strokes after all
-2. Set thinning to 0.  
-   Highlighters don't have variable stroke width.
-3. Also set the smoothing to 0.  
-   Smoothing is something that highlighters never make.
-4. Set the streamline to MAX (1)  
-   to make the highlighter's strokes look more like lines :]
-5. Change the [paint alpha](../../paints/#solid-color) to 50 or similar.
-   this makes sure the strokes under the highlighting are visible.
+1. Nastavte velkou šířku tahu, například 50.
+   Zvýrazňovač přece kreslí široké čáry.
+2. Nastavte ztenčení na 0.
+   Zvýrazňovač má stálou šířku tahu.
+3. Také vyhlazení nastavte na 0.
+   Zvýrazňovač tahy nevyhlazuje.
+4. Nastavte stabilizaci tahu na maximum (1), aby zvýrazňovač kreslil rovnější čáry :]
+5. Nastavte [hodnotu alfa nátěru](../../paints/#solid-color) přibližně na 50.
+   Tahy pod zvýrazněním tak zůstanou viditelné.
 
-### This video demonstrates how to apply the guide above
+### Video ukazuje postup popsaný výše
 
 <video controls width="600">
   <source src="/vid/How2Highlighter.mp4" type="video/mp4" />
-  
-  Your browser does not support the video tag.
+
+  Váš prohlížeč nepodporuje značku video.
 </video>
 
-**Congratulations, you now have a highlighter!**
+**Blahopřejeme, máte zvýrazňovač!**
 
 ## Konfigurace
 
-|            Majetek |                                 Výchozí                                | Popis                                                                                                                                   |
-| -----------------: | :--------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
-| Přiblížení závislé |                                nepravda                                | To změní šířku tahu v závislosti na úrovni přiblížení.                                                                  |
-|   Kombinovat cesty |                                nepravda                                | This will merge all strokes it touches into one path                                                                                    |
-|      Detekce tvarů | false (Delay: 0.5s) | This will try to detect shapes while drawing. If a shape is detected, it will be replaced by the shape. |
-|              Šířka |                                    5                                   | Šířka zdvihu                                                                                                                            |
-|         Ztenčování |                           0.4                          | This effect of pressure on the stroke size                                                                                              |
-|        Vyhlazování |                           0.5                          | This will smooth the edges of the stroke.                                                                               |
-|         Streamline |                           0.3                          | How much the pen will follow the movement of the mouse.                                                                 |
-|              Zdvih |                 Solid Color (Black)                 | [Paint](../../paints/) used along the pen path.                                                                         |
-|            Vyplnit |              Solid Color (Transparent)              | [Paint](../../paints/) used inside an enclosed path.                                                                    |
+|            Majetek |                           Výchozí                          | Popis                                                                                                         |
+| -----------------: | :--------------------------------------------------------: | :------------------------------------------------------------------------------------------------------------ |
+| Přiblížení závislé |                            false                           | Šířka tahu se mění podle úrovně přiblížení.                                                   |
+|   Kombinovat cesty |                            false                           | Sloučí všechny dotčené tahy do jedné cesty.                                                   |
+|      Detekce tvarů | false (prodleva: 0,5 s) | Při kreslení se pokusí rozpoznat tvary. Rozpoznaný tvar nahradí ruční kresbu. |
+|         Šířka tahu |                              5                             | Šířka tahu                                                                                                    |
+|         Ztenčování |                     0.4                    | Vliv přítlaku na šířku tahu.                                                                  |
+|        Vyhlazování |                     0.5                    | Vyhladí okraje tahu.                                                                          |
+|   Stabilizace tahu |                     0.3                    | Jak přesně tužka sleduje pohyb myši.                                                          |
+|                Tah |         Jednolitá barva (černá)         | [Nátěr](../../paints/) použitý podél tahu tužky.                                              |
+|            Vyplnit |       Jednolitá barva (průhledná)       | [Nátěr](../../paints/) použitý uvnitř uzavřené cesty.                                         |

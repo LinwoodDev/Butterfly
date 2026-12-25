@@ -1,24 +1,24 @@
 ---
-title: Sammlungstool
+title: Sammlungswerkzeug
 ---
 
 import {Cursor, Selection, TextT, Trash, Stack} from "@phosphor-icons/react";
 
-:::note[⚡ Action tool]
+:::note[⚡ Aktionswerkzeug]
 
-This is a special action tool.
-It can't be selected and will run the action immediately when you click on it.
+Dieses Werkzeug führt eine Aktion aus.
+Ein Klick löst die Aktion sofort aus, ohne das Werkzeug auszuwählen.
 
 :::
 
-Mit diesem Werkzeug gruppieren Sie mehrere Elemente zusammen. Für komplexere Gruppierung siehe [Ebenen](../../layers).
+Mit diesem Werkzeug fassen Sie mehrere Elemente zu einer Gruppe zusammen. Für komplexere Gruppierungen können Sie [Ebenen](../../layers) verwenden.
 
-When you create an object, its collection will be set to the active collection set in the configuration. To change the collection of an existing object click "Change collection" and then proceed to type the name of the collection (which may or may not already exist). Wenn Sie das Sammlungsfeld leer lassen, wird die Sammlung auf die Standardsammlung gesetzt.
+Neue Objekte werden der Sammlung zugeordnet, die Sie in der Konfiguration als aktiv festgelegt haben. Um ein vorhandenes Objekt einer anderen Sammlung zuzuordnen, klicken Sie auf „Sammlung ändern“ und geben Sie den Namen einer vorhandenen oder neuen Sammlung ein. Lassen Sie das Feld leer, um die Standardsammlung zu verwenden.
 
-To select the active collection click on its name in the collection tool menu. There can only be one empty collection at once, and it will vanish as soon as another collection is selected.
+Klicken Sie im Menü des Sammlungswerkzeugs auf den Namen einer Sammlung, um sie zu aktivieren. Es kann jeweils nur eine leere Sammlung geben. Sie verschwindet, sobald Sie eine andere Sammlung auswählen.
 
-* <Cursor className="inline-icon" /> `Select a custom collection` - Selects an existing named collection or creates a new empty collection, then makes it active.
-* <Selection className="inline-icon" /> `Select` - Selects all elements of the active collection.
-* <TextT className="inline-icon" /> `Rename` - Changes the name of the active collection. Renaming the default collection moves its elements into the entered collection name.
-* <Trash className="inline-icon" /> `Delete elements` - Deletes the active collection along with all of its elements.
-* <Stack className="inline-icon" /> `Move to Layer` - Moves all elements in the active collection to a specific layer.
+* <Cursor className="inline-icon" /> `Eigene Sammlung auswählen` – Aktiviert eine vorhandene Sammlung mit dem angegebenen Namen oder erstellt und aktiviert eine neue, leere Sammlung.
+* <Selection className="inline-icon" /> `Auswählen` – Wählt alle Elemente der aktiven Sammlung aus.
+* <TextT className="inline-icon" /> `Umbenennen` – Ändert den Namen der aktiven Sammlung. Wenn Sie die Standardsammlung umbenennen, verschiebt Butterfly ihre Elemente in die Sammlung mit dem eingegebenen Namen.
+* <Trash className="inline-icon" /> `Elemente löschen` – Löscht die aktive Sammlung samt allen enthaltenen Elementen.
+* <Stack className="inline-icon" /> `In Ebene verschieben` – Verschiebt alle Elemente der aktiven Sammlung auf die angegebene Ebene.

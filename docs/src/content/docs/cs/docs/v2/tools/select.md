@@ -1,37 +1,36 @@
 ---
-title: Select tool
+title: Nástroj «Vybrat»
 ---
 
-Use the Select tool to choose one or more canvas elements, then move, resize, or open their [Context menu](../../context_menu). Choose **Rectangle** mode to drag a rectangular selection region or **Lasso** mode to draw around irregular content.
+Nástrojem Vybrat označte jeden či více prvků plátna. Pak je přesuňte, změňte jejich velikost nebo otevřete [místní nabídku](../../context_menu). V režimu **Obdélník** tažením vytvoříte obdélníkový výběr, v režimu **Laso** obtáhnete nepravidelný obsah.
 
-After selecting an element, open its properties to edit values such as position and rotation. The context menu offers clipboard, arranging, layer, collection, and export actions. If you long press an empty part of the canvas, you can paste clipboard content at that position.
+Ve vlastnostech vybraného prvku upravíte například polohu a otočení. Místní nabídka obsahuje akce pro schránku, uspořádání, vrstvy, kolekce a export. Podržte prst na prázdném místě plátna a vložte tam obsah schránky.
 
 ## Konfigurace
 
-| Majetek                   |     Výchozí    | L 343, 22.12.2009, s. 1).                   |
-| ------------------------- | :------------: | ----------------------------------------------------------------------------------------------------------- |
-| Mode                      |    Obdélník    | Mode of selection. Valid are Rectangle and Lasso                                            |
-| Hit mode                  | Touch anywhere | [Hit shapes mode](#hit-mode)                                                                                |
-| Přiměřená změna velikosti |        —       | Expand this section to choose which parts of selected elements should scale proportionally. |
+| Majetek                   |    Výchozí    | L 343, 22.12.2009, s. 1).   |
+| ------------------------- | :-----------: | ------------------------------------------------------------------------------------------- |
+| Režim                     |    Obdélník   | Režim výběru. Možnosti jsou Obdélník a Laso.                |
+| Režim zásahu              | Dotyk kdekoli | [Režim výběru tvarů](#hit-mode)                                                             |
+| Přiměřená změna velikosti |       —       | Rozbalte tuto část a vyberte, které části prvků mají měnit velikost úměrně. |
 
-The **Proportional resizing** section contains two independent options:
+Část **Proporcionální změna velikosti** obsahuje dvě nezávislé volby:
 
-| Možnost              | Výchozí | Popis                                                                                                                        |
-| -------------------- | :-----: | ---------------------------------------------------------------------------------------------------------------------------- |
-| Zachovat poměr stran | Vypnuto | Preserve the selected elements' proportions when resizing. Hold Shift to constrain when off. |
-| Škálování čáry       | Vypnuto | Scale the width of element strokes proportionally when resizing.                                             |
+| Možnost                        | Výchozí | Popis                                                                                                                                            |
+| ------------------------------ | :-----: | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Zachovat poměr stran           | Vypnuto | Při změně velikosti zachová poměr stran vybraných prvků. Při vypnuté volbě podržte Shift pro zachování proporcí. |
+| Přizpůsobit šířku tahů měřítku | Vypnuto | Změní šířku tahů úměrně velikosti prvků.                                                                                         |
 
-The lock control in the selection outline constrains movement only. It does not affect aspect-ratio preservation.
+Zámek na obrysu výběru omezuje pouze pohyb. Na zachování poměru stran nemá vliv.
 
-### Hit mode {#hit-mode}
+### Režim zásahu {#hit-mode}
 
-Defines which part of an element needs to be touched for it to be selected.
+Určuje, které části prvku se musíte dotknout, abyste ho vybrali.
 
-Note that Touch edges and Touch anywhere are only relevant for [shapes](../shape)
-and [polygons](../polygon).
+Volby Dotyk okrajů a Dotyk kdekoli platí jen pro [tvary](../shape) a [mnohoúhelníky](../polygon).
 
-|                               Mode | Popis                                                                                       |
-| ---------------------------------: | :------------------------------------------------------------------------------------------ |
-|                     Full Selection | The selected area needs to fully enclose the element.                       |
-|            Vybrat při dotyku hrany | The shape will be selected when the selected area intersects any edge.      |
-| Vyberte, když se dotknete kdekoliv | The shape will be selected when any part of it is inside the selected area. |
+|                              Režim | Popis                                                                     |
+| ---------------------------------: | :------------------------------------------------------------------------ |
+|                         Plný výběr | Výběr musí prvek zcela obklopovat.                        |
+|            Vybrat při dotyku hrany | Tvar se vybere, když výběr protne některý jeho okraj.     |
+| Vyberte, když se dotknete kdekoliv | Tvar se vybere, pokud výběr obsahuje jakoukoli jeho část. |

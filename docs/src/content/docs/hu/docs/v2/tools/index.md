@@ -2,14 +2,14 @@
 title: "Eszközök"
 ---
 
-Tools draw, edit, import, or arrange content on the canvas. View tools control how you work with it, while action tools run a command immediately.
+Az eszközökkel rajzolhat, valamint tartalmakat szerkeszthet, importálhat és rendezhet el a vásznon. A nézeteszközök a vászon kezelését szabályozzák, a műveleti eszközök pedig azonnal végrehajtanak egy parancsot.
 
-Use the sidebar to learn more about individual tools. For file workflows, see [Importing](../importing/) and [Exporting](../exporting/).
+Az egyes eszközökről az oldalsávon keresztül tudhat meg többet. A fájlműveletekről az [Importálás](../importing/) és az [Exportálás](../exporting/) részben olvashat.
 
-Add a tool with the plus button. Drag toolbar tools to reorder them, and select one to use it. Select a configurable tool again to open its properties. Action tools run immediately when selected.
+A plusz gombbal adhat hozzá eszközt. Az eszköztár eszközeit húzással rendezheti át, használatukhoz pedig válassza ki őket. Egy beállítható eszköz tulajdonságainak megnyitásához válassza ki újra. A műveleti eszközök kiválasztáskor azonnal végrehajtják a műveletet.
 
-The name of the tool will be displayed as tooltip on hover on the tool.
+Ha az eszköz fölé viszi az egérmutatót, elemleírásként megjelenik az eszköz neve.
 
-## Temporary tools {#temporary-tools}
+## Ideiglenes eszközök {#temporary-tools}
 
-There can be only one temporary tool at a time. It appears on the left of the toolbar and will disappear when another tool is selected.
+Egyszerre csak egy ideiglenes eszköz lehet aktív. Az eszköztár bal oldalán jelenik meg, és másik eszköz kiválasztásakor eltűnik.

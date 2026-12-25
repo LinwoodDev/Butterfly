@@ -2,43 +2,43 @@
 title: Straturi
 ---
 
-Layers allow you to separate elements from each other and choose which layers are rendered on top of
-others.
+Straturile îți permit să separi elementele și să alegi ce straturi apar deasupra
+celorlalte.
 
-Layers are drawn from bottom to top, so the top layer will be shown above all other layers.
+Straturile sunt desenate de jos în sus, astfel că stratul de sus apare deasupra tuturor celorlalte.
 
-:::note\[Note]
+:::note
 
-Be aware that [Collections](../tools/collection) are not the same as layers. Collections are a
-lightweight way to group elements, but do not affect the order in which they are rendered.
+Reține că [noțiunea de colecție](../tools/collection) diferă de cea de strat. Colecțiile îți permit
+să grupezi ușor elementele fără a influența ordinea în care sunt afișate.
 
 :::
 
-## The Layers dialog
+## Caseta de dialog Straturi
 
-Open the layer dialog by clicking on the Butterfly button and selecting Layers, or by selecting the
-Layers icon in the Navigation Rail if it is enabled.
+Pentru a deschide caseta de dialog a straturilor, apasă butonul Butterfly și alege Straturi sau selectează
+pictograma Straturi din bara de navigare, dacă aceasta este activată.
 
-Aici puteţi vedea toate straturile din proiect. To create a new layer, use the Create button. To
-show or hide a layer, use the eye button. To reorder the layers, click and drag the handle on the
-right. You can also delete, rename, or duplicate a layer by right-clicking the layer or selecting
-the three dots.
+Aici puteţi vedea toate straturile din proiect. Pentru a crea un strat nou, apasă butonul Creează. Pentru a
+afișa sau ascunde un strat, apasă butonul cu pictograma unui ochi. Pentru a schimba ordinea straturilor, apasă și trage mânerul din
+dreapta. De asemenea, poți șterge, redenumi sau duplica un strat făcând clic dreapta pe el sau selectând
+cele trei puncte.
 
-## Arrange {#arrange}
+## Aranjare {#arrange}
 
-Within a layer you can set the rendering order by arranging the elements using
-the [context menu](../context_menu).
+În cadrul unui strat poți stabili ordinea de afișare aranjând elementele din
+[meniul contextual](../context_menu).
 
-|        Opţiune | Descriere                                                                         |
-| -------------: | --------------------------------------------------------------------------------- |
-|    Adu înainte | Renders the selection on top of the first element in front of it. |
-| Trimite înapoi | Renders the selection under the first element behind it.          |
-|  Aduce în față | Renders the selection in front of everything else.                |
-| Trimite înapoi | Renders the selection behind everything else.                     |
+|                    Opţiune | Descriere                                                                 |
+| -------------------------: | ------------------------------------------------------------------------- |
+|                Adu înainte | Afișează selecția deasupra primului element din fața ei.  |
+|             Trimite înapoi | Afișează selecția sub primul element din spatele ei.      |
+|        Adu în fața tuturor | Afișează selecția în fața tuturor celorlalte elemente.    |
+| Trimite în spatele tuturor | Afișează selecția în spatele tuturor celorlalte elemente. |
 
-By default, elements within the same layer that were placed later are put in front of elements that
-were placed before them.
-This order stays consistent except when changed via the context menu.
+Implicit, într-un strat, elementele adăugate mai târziu apar în fața celor adăugate
+anterior.
+Ordinea rămâne aceeași până când o schimbi din meniul contextual.
 
-For moved elements to be placed on top, enable `Bring moved elements to front` in the behaviors
-settings.
+Pentru ca elementele mutate să apară deasupra, activează `Bring moved elements to front` în setările
+de comportament.

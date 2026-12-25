@@ -1,14 +1,14 @@
 ---
-title: Migrating
+title: การย้ายข้อมูล
 ---
 
-This page lists breaking changes that may affect you when updating to newer versions.
+หน้านี้รวบรวมการเปลี่ยนแปลงที่ทำให้เข้ากันไม่ได้กับรุ่นเดิมและอาจส่งผลต่อคุณเมื่ออัปเดตเป็นเวอร์ชันใหม่
 
-## Version 2.0 (File Version 7) {#7}
+## เวอร์ชัน 2.0 (เวอร์ชันไฟล์ 7) {#7}
 
-The eraser layer has been removed. Upon updating to version 2.0, the eraser layer will be removed automatically.
+นำเลเยอร์ยางลบออกแล้ว เมื่ออัปเดตเป็นเวอร์ชัน 2.0 แอปจะนำเลเยอร์ยางลบออกโดยอัตโนมัติ
 
-## Older versions
+## เวอร์ชันเก่า
 
-All migrations for earlier versions will be done automatically.
-The migration code can be found [here](https://github.com/LinwoodDev/Butterfly/blob/95825da4ebbf9ded392c863da577666dbcdda45c/app/lib/models/converter.dart#L17).
+แอปจะย้ายข้อมูลจากเวอร์ชันเก่าให้โดยอัตโนมัติทั้งหมด
+ดูโค้ดสำหรับย้ายข้อมูลได้[ที่นี่](https://github.com/LinwoodDev/Butterfly/blob/95825da4ebbf9ded392c863da577666dbcdda45c/app/lib/models/converter.dart#L17)

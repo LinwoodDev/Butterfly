@@ -2,8 +2,8 @@
 title: Android
 ---
 
-![Stable release version](https://img.shields.io/badge/dynamic/yaml?color=c4840d&label=Stable&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fstable%2Fapp%2Fpubspec.yaml&style=for-the-badge)
-![Nightly release version](https://img.shields.io/badge/dynamic/yaml?color=f7d28c&label=Nightly&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fnightly%2Fapp%2Fpubspec.yaml&style=for-the-badge)
+![安定版のバージョン](https://img.shields.io/badge/dynamic/yaml?color=c4840d&label=Stable&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fstable%2Fapp%2Fpubspec.yaml&style=for-the-badge)
+![ナイトリー版のバージョン](https://img.shields.io/badge/dynamic/yaml?color=f7d28c&label=Nightly&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fnightly%2Fapp%2Fpubspec.yaml&style=for-the-badge)
 
 import {CardGrid, LinkCard, TabItem, Tabs} from '@astrojs/starlight/components';
 import DownloadButton from '/src/components/DownloadButton.astro';
@@ -12,11 +12,11 @@ import Fdroid from '@assets/img/store/fdroid.svg';
 
 ## 最小システム要件
 
-- Android Nougat 7.0 (API level 24) or higher.
+- Android Nougat 7.0（API レベル 24）以降。
 
-## Store
+## ストア
 
-The recommended way to install Butterfly on Android is through the store. This ensures that you always have the latest version and updates automatically.
+Android ではストアから Butterfly をインストールする方法をおすすめします。自動更新により、常に最新版を使用できます。
 
 <div class="row">
 <a href="https://play.google.com/store/apps/details?id=dev.linwood.butterfly">
@@ -27,7 +27,7 @@ The recommended way to install Butterfly on Android is through the store. This e
 </a>
 </div>
 
-The nightly version is also available on the stores. このバージョンにはバグがありますのでご注意ください。
+ナイトリー版もストアから入手できます。このバージョンにはバグがありますのでご注意ください。
 
 <div class="row">
 <a href="https://play.google.com/apps/testing/dev.linwood.butterfly">
@@ -41,33 +41,33 @@ The nightly version is also available on the stores. このバージョンには
 ## バイナリ
 
 <Tabs>
-<TabItem label="Stable">
+<TabItem label="安定版">
   <CardGrid>
-    <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/stable/linwood-butterfly-android.apk" title="APK (Universal)"/>
+    <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/stable/linwood-butterfly-android.apk" title="APK (ユニバーサル版)"/>
     <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/stable/linwood-butterfly-android-arm.apk" title="APK (ARM)"/>
     <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/stable/linwood-butterfly-android-arm64.apk" title="APK (ARM64)"/>
     <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/stable/linwood-butterfly-android-x86_64.apk" title="APK (x86_64)"/>
   </CardGrid>
 </TabItem>
-<TabItem label="Stable (Legacy)">
+<TabItem label="安定版 (従来方式)">
   <CardGrid>
-    <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/stable/linwood-butterfly-android-legacy.apk" title="APK (Universal)"/>
+    <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/stable/linwood-butterfly-android-legacy.apk" title="APK (ユニバーサル版)"/>
     <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/stable/linwood-butterfly-android-arm-legacy.apk" title="APK (ARM)"/>
     <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/stable/linwood-butterfly-android-arm64-legacy.apk" title="APK (ARM64)"/>
     <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/stable/linwood-butterfly-android-x86_64-legacy.apk" title="APK (x86_64)"/>
   </CardGrid>
 </TabItem>
-<TabItem label="Nightly">
+<TabItem label="ナイトリー版">
   <CardGrid>
-    <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/nightly/linwood-butterfly-android.apk" title="APK (Universal)"/>
+    <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/nightly/linwood-butterfly-android.apk" title="APK (ユニバーサル版)"/>
     <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/nightly/linwood-butterfly-android-arm.apk" title="APK (ARM)"/>
     <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/nightly/linwood-butterfly-android-arm64.apk" title="APK (ARM64)"/>
     <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/nightly/linwood-butterfly-android-x86_64.apk" title="APK (x86_64)"/>
   </CardGrid>
 </TabItem>
-<TabItem label="Nightly (Legacy)">
+<TabItem label="ナイトリー版 (従来方式)">
   <CardGrid>
-    <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/nightly/linwood-butterfly-android-legacy.apk" title="APK (Universal)"/>
+    <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/nightly/linwood-butterfly-android-legacy.apk" title="APK (ユニバーサル版)"/>
     <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/nightly/linwood-butterfly-android-arm-legacy.apk" title="APK (ARM)"/>
     <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/nightly/linwood-butterfly-android-arm64-legacy.apk" title="APK (ARM64)"/>
     <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/nightly/linwood-butterfly-android-x86_64-legacy.apk" title="APK (x86_64)"/>
@@ -75,21 +75,19 @@ The nightly version is also available on the stores. このバージョンには
 </TabItem>
 </Tabs>
 
-Read more about the nightly version of Butterfly [here](/community/nightly).
+Butterfly のナイトリー版については[こちら](/community/nightly)をご覧ください。
 
-:::tip[What apk should I use?]
+:::tip[どの APK を使えばよいですか？]
 
-**Universal** should work on all devices. If you want a smaller apk, use the one that matches your device's architecture.
-**Legacy** apks are using the `useLegacyPackaging` flag on the build which compresses the native libraries to reduce the apk size. However, this can affect loading performance. Read more [in the android documentation](https://developer.android.com/reference/tools/gradle-api/7.1/com/android/build/api/dsl/JniLibsPackagingOptions#uselegacypackaging).
+**ユニバーサル版**はすべてのデバイスで使用できます。 APK のサイズを抑えたい場合は、デバイスのアーキテクチャに合ったものを選択してください。**従来方式**の APK は、ビルド時に `useLegacyPackaging` フラグを指定してネイティブライブラリを圧縮し、ファイルサイズを抑えています。ただし、読み込み速度に影響することがあります。詳しくは [Android のドキュメント](https://developer.android.com/reference/tools/gradle-api/7.1/com/android/build/api/dsl/JniLibsPackagingOptions#uselegacypackaging)をご覧ください。
 
 :::
 
-## Verify APK authenticity
+## APK の真正性を確認する
 
-The GitHub APKs linked above use the same SHA-256 signing certificate fingerprint for stable and nightly releases, all architectures, and legacy packaging.
-The certificate fingerprint identifies the signer; an APK file checksum identifies a specific download.
+上記の GitHub で配布する APK は、安定版とナイトリー版のどちらも、すべてのアーキテクチャと従来のパッケージ方式で同じ署名証明書の SHA-256 フィンガープリントを使用します。証明書のフィンガープリントは署名者を、APK ファイルのチェックサムはダウンロードした個々のファイルを識別します。
 
-To verify Butterfly with [AppVerifier](https://github.com/soupslurpr/AppVerifier), copy or share the block for your installed version to AppVerifier and compare it with the installed app's verification info.
+[AppVerifier](https://github.com/soupslurpr/AppVerifier) で Butterfly を検証するには、インストール済みのバージョンに対応するブロックを AppVerifier にコピーまたは共有し、インストール済みアプリの検証情報と照合してください。
 
 ### 安定版
 
@@ -105,16 +103,16 @@ dev.linwood.butterfly.nightly
 A8:64:86:37:CA:C7:66:A9:2A:3E:3C:6E:DF:42:89:E5:D0:B1:67:1A:33:9C:78:BB:29:D3:64:B3:72:9F:D1:DC
 ```
 
-You can also verify a downloaded APK with [apksigner](https://developer.android.com/tools/apksigner), included in the Android SDK Build Tools:
+Android SDK Build Tools に含まれる [apksigner](https://developer.android.com/tools/apksigner) でも、ダウンロードした APK を検証できます。
 
 ```sh
 apksigner verify --print-certs linwood-butterfly-android.apk
 ```
 
-Check that verification succeeds and that the `Signer #1 certificate SHA-256 digest` matches the fingerprint above, ignoring letter case and colons.
+検証が成功し、`Signer #1 certificate SHA-256 digest` が上記のフィンガープリントと一致することを確認してください。大文字と小文字の違いとコロンは無視します。
 
-:::note[Store signing certificates]
+:::note[アプリストアの署名証明書]
 
-These fingerprints apply to the GitHub APKs. [F-Droid builds](https://f-droid.org/en/packages/dev.linwood.butterfly/) are signed by F-Droid with different certificates. Google Play builds may also use a different signing certificate.
+これらのフィンガープリントは GitHub で配布する APK 用です。 [F-Droid 版](https://f-droid.org/en/packages/dev.linwood.butterfly/)は F-Droid が別の証明書で署名しています。 Google Play 版でも別の署名証明書を使用している場合があります。
 
 :::

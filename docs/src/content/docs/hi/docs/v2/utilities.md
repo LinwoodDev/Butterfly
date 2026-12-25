@@ -1,29 +1,29 @@
 ---
-title: Utilities
+title: उपयोगी टूल
 ---
 
-Open the document settings with the wrench button beside the toolbar. The Utilities panel contains **File**, **Toolbars**, and **Camera** tabs.
+टूलबार के पास पाना के निशान वाले बटन से दस्तावेज़ की सेटिंग्स खोलें। उपयोगिताएँ पैनल में **फ़ाइल**, **टूलबार** और **कैमरा** टैब होते हैं।
 
 :::note
 
-Canvas controls are documented separately:
+कैनवस के नियंत्रणों का विवरण अलग से दिया गया है:
 
-- [Background](/docs/v2/background)
-- [Grid](/docs/v2/tools/grid)
-- [Ruler](/docs/v2/tools/ruler)
+- [पृष्ठभूमि](/docs/v2/background)
+- [ग्रिड](/docs/v2/tools/grid)
+- [रूलर](/docs/v2/tools/ruler)
 
 :::
 
 ## फ़ाइल
 
-Use **Description** to add a short summary of the document. The **Capture thumbnail** row takes a preview from the current viewport for the file browser. Its crop button opens a dialog for choosing the thumbnail region more precisely.
+दस्तावेज़ का छोटा सा सार जोड़ने के लिए **विवरण** इस्तेमाल करें। **थंबनेल कैप्चर करें** पंक्ति से फ़ाइल ब्राउज़र के लिए मौजूदा व्यूपोर्ट का प्रीव्यू लिया जाता है। इसका क्रॉप बटन एक डायलॉग खोलता है, जहाँ आप थंबनेल का क्षेत्र ज़्यादा सटीक तरीके से चुन सकते हैं।
 
-The encryption row shows whether the document is encrypted. Select **Encrypt** to set a password, or **Unencrypt** to remove encryption after confirming the action. Keep the password available when you need to open the encrypted file again.
+एन्क्रिप्शन वाली पंक्ति में दिखता है कि दस्तावेज़ एन्क्रिप्टेड है या नहीं। पासवर्ड सेट करने के लिए **एन्क्रिप्ट करें** चुनें या पुष्टि के बाद एन्क्रिप्शन हटाने के लिए **एन्क्रिप्शन हटाएँ** चुनें। पासवर्ड सँभालकर रखें। एन्क्रिप्ट की गई फ़ाइल दोबारा खोलने के लिए इसकी ज़रूरत होगी।
 
-## Toolbars {#toolbars}
+## टूलबार {#toolbars}
 
-This tab lists toolbar layouts stored in your packs. Search or filter by pack, then select a layout to replace the document's current tools. If the current toolbar differs from every saved layout, it appears as **Custom**. Select **Custom** to save that arrangement into a pack for reuse. You can also [add and reorder individual tools](../intro/#customizing-the-toolbar) without saving a layout.
+इस टैब में आपके पैक में सहेजे गए टूलबार लेआउट की सूची है। पैक के आधार पर खोजें या फ़िल्टर करें, फिर दस्तावेज़ के मौजूदा टूल बदलने के लिए कोई लेआउट चुनें। मौजूदा टूलबार किसी भी सहेजे गए लेआउट से मेल न खाए तो वह **कस्टम** के रूप में दिखता है। इस व्यवस्था को दोबारा इस्तेमाल करने के लिए किसी पैक में सहेजना हो तो **कस्टम** चुनें। आप लेआउट सहेजे बिना भी [अलग-अलग टूल जोड़ सकते हैं और उनका क्रम बदल सकते हैं](../intro/#customizing-the-toolbar)।
 
-## Camera {#camera}
+## कैमरा {#camera}
 
-Use **Position** to jump to canvas coordinates, **Zoom** to set the view scale, and **Rotation** to turn the view by a precise angle. These change the camera view, not the position or rotation of the elements on the canvas. Save a view you want to revisit as a [waypoint](../waypoints/).
+कैनवस के किसी निर्देशांक पर जाने के लिए **स्थिति**, दृश्य का स्केल तय करने के लिए **ज़ूम** और दृश्य को सटीक कोण पर घुमाने के लिए **घुमाव** इस्तेमाल करें। इनसे सिर्फ़ कैमरे का दृश्य बदलता है। कैनवस के एलिमेंट की स्थिति और घुमाव वही रहते हैं। जिस दृश्य पर वापस आना हो, उसे [वेपॉइंट](../waypoints/) के रूप में सहेजें।

@@ -1,10 +1,10 @@
 ---
-title: Area tool
+title: Alan
 ---
 
-The area tool allows you to create, edit and remove areas.
+Alan aracıyla alan oluşturabilir, düzenleyebilir ve silebilirsiniz.
 
-For an overview of how areas work, see [Areas](../../areas).
+Alanların nasıl çalıştığını öğrenmek için [Alanlar](../../areas) bölümüne bakın.
 
 ## Eylemler
 
@@ -14,19 +14,19 @@ For an overview of how areas work, see [Areas](../../areas).
 |      Ortaya tıkla     |    İki parmak    |       Tuvali taşı       |
 |       Sağa tıkla      |   Uzun dokunma   |      Alanı düzenle      |
 
-## Configuration {#configuration}
+## Ayarlar {#configuration}
 
-|       Özellik |  Varsayılan  | Tanım                                                                                                                                                                                                                                                                                                                                                                                                            |
-| ------------: | :----------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|      Isim sor |     false    | Whether a name prompt will appear before creation.                                                                                                                                                                                                                                                                                                                                               |
-|          Renk | Ayarlanmamış | Optional color used to display the area.                                                                                                                                                                                                                                                                                                                                                         |
-| Hazır Ayarlar |     none     | Size and aspect ratio presets in the area size controls.                                                                                                                                                                                                                                                                                                                                         |
-|      Genişlik |      `0`     | The fixed width for new areas. If set to `0`, this setting will be ignored.                                                                                                                                                                                                                                                                                                      |
-|     Yükseklik |      `0`     | The fixed height for new areas. If set to `0`, this setting will be ignored.                                                                                                                                                                                                                                                                                                     |
-|  En boy oranı |      `0`     | The fixed aspect ratio for new areas. Select a preset from the segmented control or enter a custom value in the input field. An aspect ratio is defined as width / height, so values less than `1` will be taller than they are wide, and values greater than `1` will be wider than they are tall. If set to `0`, this setting will be ignored. |
+|       Özellik |  Varsayılan  | Tanım                                                                                                                                                                                                                                                                                                                                                                   |
+| ------------: | :----------: | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|      Isim sor |     false    | Alan oluşturulmadan önce adının sorulup sorulmayacağını belirler.                                                                                                                                                                                                                                                                                       |
+|          Renk | Ayarlanmamış | Alanı göstermek için kullanılan isteğe bağlı renk.                                                                                                                                                                                                                                                                                                      |
+| Hazır Ayarlar |      yok     | Alan boyutu denetimlerindeki boyut ve en boy oranı ön ayarları.                                                                                                                                                                                                                                                                                         |
+|      Genişlik |      `0`     | Yeni alanların sabit genişliği. Değer `0` ise bu ayar yok sayılır.                                                                                                                                                                                                                                                                      |
+|     Yükseklik |      `0`     | Yeni alanların sabit yüksekliği. Değer `0` ise bu ayar yok sayılır.                                                                                                                                                                                                                                                                     |
+|  En boy oranı |      `0`     | Yeni alanların sabit en boy oranı. Seçeneklerden bir hazır ayar seçin veya giriş alanına özel bir değer yazın. En boy oranı, genişliğin yüksekliğe bölünmesiyle hesaplanır. Oran `1` değerinden küçükse alan dikey, `1` değerinden büyükse yataydır. Değer `0` ise bu ayar yok sayılır. |
 
 Üç farklı en boy oranı ön ayarı vardır:
 
 - Kare (1:1)
-- Page portrait (1/sqrt(2)) - This is the default aspect ratio of an A4 page in portrait mode.
-- Page landscape (sqrt(2)) - This is the default aspect ratio of an A4 page in landscape mode.
+- Dikey sayfa (1/sqrt(2)) – Dikey A4 sayfasının varsayılan en boy oranıdır.
+- Yatay sayfa (sqrt(2)) – Yatay A4 sayfasının varsayılan en boy oranıdır.

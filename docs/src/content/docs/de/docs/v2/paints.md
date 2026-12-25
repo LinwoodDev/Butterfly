@@ -1,59 +1,59 @@
 ---
-title: Paints
+title: Linien und Füllungen
 ---
 
-Paint controls how a stroke or fill appears. The [Pen](../tools/pen/), [Shape](../tools/shape/), and [Polygon](../tools/polygon/) tools offer paint settings for their stroke and, where applicable, their fill. Open the tool's properties and choose Solid color, Gradient, Image, or SVG in the paint control.
+Die Farbeinstellungen bestimmen das Aussehen von Strichen und Füllungen. Bei den Werkzeugen [Stift](../tools/pen/), [Form](../tools/shape/) und [Polygon](../tools/polygon/) können Sie das Aussehen des Strichs und gegebenenfalls der Füllung festlegen. Öffnen Sie die Werkzeugeigenschaften und wählen Sie in der Farbauswahl „Einfarbig“, „Farbverlauf“, „Bild“ oder „SVG“.
 
-## Solid color {#solid-color}
+## Einfarbig {#solid-color}
 
-Use one color throughout the stroke or fill. Select it with the [color picker](../colors/). A transparent solid color is the initial fill for tools that can enclose an area.
+Verwenden Sie für den gesamten Strich oder die gesamte Füllung eine einzige Farbe. Wählen Sie diese über die [Farbauswahl](../colors/) aus. Bei Werkzeugen, die eine Fläche umschließen können, ist die Füllung zunächst einfarbig und transparent.
 
-| Objekt | Standard                                 | Beschreibung                                                                                            |
-| ------ | ---------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| Farbe  | Black for strokes; transparent for fills | Color of the painted region.                                                            |
-| Alpha  | 255 for strokes; 0 for fills             | Opacity from transparent (`0`) to opaque (`255`). |
-| Blur   | 0                                        | Softens the edge of the painted region.                                                 |
+| Objekt         | Standard                                 | Beschreibung                                                                                                                       |
+| -------------- | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Farbe          | Schwarze Striche, transparente Füllungen | Farbe des gezeichneten Bereichs.                                                                                   |
+| Alpha          | 255 für Striche, 0 für Füllungen         | Deckkraft von vollständig transparent (`0`) bis vollständig deckend (`255`). |
+| Weichzeichnung | 0                                        | Zeichnet den Rand des farbigen Bereichs weich.                                                                     |
 
 ## Farbverlauf
 
-Blend between color stops using a linear or radial layout. When you switch an existing paint to a gradient, its first stop uses the current color and alpha. The overall **Alpha** slider changes the alpha of every stop; you can also edit stops individually.
+Lassen Sie die Farben der einzelnen Farbstopps linear oder radial ineinander übergehen. Wenn Sie auf einen Farbverlauf umstellen, übernimmt der erste Farbstopp die aktuelle Farbe und den Alphawert. Der Regler **Alpha** ändert den Alphawert aller Farbstopps gleichzeitig. Sie können die Stopps auch einzeln bearbeiten.
 
-| Objekt     | Standard                                                              | Beschreibung                                                                                                                    |
-| ---------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Farbstopps | Black at `0`; white at `1`                                            | Each stop has an offset, color, and alpha value. The offset determines where the color appears. |
-| Alpha      | 255 for a new opaque stroke; 0 when converted from a transparent fill | Changes the opacity of all stops, from `0` to `255`.                                                            |
-| Blur       | `0`                                                                   | Softens the painted edge.                                                                                       |
+| Objekt         | Standard                                                                               | Beschreibung                                                                                                                                                             |
+| -------------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Farbstopps     | Schwarz bei `0`, Weiß bei `1`                                                          | Jeder Farbstopp hat einen Positionswert, eine Farbe und einen Alphawert. Der Positionswert legt fest, wo im Verlauf die Farbe erscheint. |
+| Alpha          | 255 für einen neuen deckenden Strich, 0 bei der Umwandlung einer transparenten Füllung | Ändert die Deckkraft aller Farbstopps im Bereich von `0` bis `255`.                                                                                      |
+| Weichzeichnung | `0`                                                                                    | Zeichnet die farbige Kante weich.                                                                                                                        |
 
-### Linear gradient
+### Linearer Farbverlauf
 
-The start and end positions define the gradient axis. Coordinates are relative to the painted element: `(0, 0)` is its top left and `(1, 1)` its bottom right.
+Start- und Endpunkt bestimmen die Achse des Farbverlaufs. Die Koordinaten beziehen sich auf das eingefärbte Element. `(0, 0)` ist die linke obere Ecke, `(1, 1)` die rechte untere.
 
-| Objekt | Standard | Beschreibung                                |
-| ------ | -------- | ------------------------------------------- |
-| Start  | `(0, 0)` | Start of the gradient axis. |
-| Ende   | `(1, 0)` | End of the gradient axis.   |
+| Objekt | Standard | Beschreibung                                  |
+| ------ | -------- | --------------------------------------------- |
+| Start  | `(0, 0)` | Startpunkt der Verlaufsachse. |
+| Ende   | `(1, 0)` | Endpunkt der Verlaufsachse.   |
 
-### Radial gradient
+### Radialer Farbverlauf
 
-A radial gradient spreads from an inner point toward an outer circle. Positions are relative to the painted element; radii are relative to half the diagonal of its bounds.
+Ein radialer Farbverlauf breitet sich von einem inneren Punkt zu einem äußeren Kreis aus. Die Positionen beziehen sich auf das eingefärbte Element, die Radien auf die halbe Diagonale seines Begrenzungsrahmens.
 
-| Objekt       | Standard             | Beschreibung                                                                  |
-| ------------ | -------------------- | ----------------------------------------------------------------------------- |
-| Zentriert    | `(0.5, 0.5)`         | Center of the outer circle, relative to the element bounds.   |
-| Radius       | `0.5`                | Radius of the outer circle.                                   |
-| Brennpunkt   | Off; uses the center | Enable to move the inner starting point away from the center. |
-| Focal radius | `0`                  | Radius of the inner circle when the focal point is enabled.   |
+| Objekt           | Standard                               | Beschreibung                                                                                         |
+| ---------------- | -------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Zentriert        | `(0.5, 0.5)`                           | Mittelpunkt des äußeren Kreises relativ zum Begrenzungsrahmen des Elements.          |
+| Radius           | `0.5`                                  | Radius des äußeren Kreises.                                                          |
+| Brennpunkt       | Aus, der Startpunkt liegt in der Mitte | Aktivieren Sie diese Option, um den inneren Startpunkt aus der Mitte zu verschieben. |
+| Brennpunktradius | `0`                                    | Radius des inneren Kreises bei aktiviertem Brennpunkt.                               |
 
-## Image and SVG paint
+## Bilder und SVG als Farbquelle
 
-Use an imported raster image or SVG as the paint source. Select **Image** or **SVG**, then use **Import** in the paint controls to choose a file. The source is stored with the document.
+Verwenden Sie ein importiertes Rasterbild oder eine SVG-Datei als Farbquelle. Wählen Sie **Bild** oder **SVG** und anschließend in den Farbeinstellungen **Importieren**, um eine Datei auszuwählen. Die Quelldatei wird mit dem Dokument gespeichert.
 
-| Objekt  | Standard | Beschreibung                                                                                   |
-| ------- | -------- | ---------------------------------------------------------------------------------------------- |
-| Quelle  | Keine    | Image or SVG to use in the painted region.                                     |
-| Tint    | White    | Color filter. White at full alpha preserves the source colors. |
-| Alpha   | 255      | Opacity of the tinted source, from `0` to `255`.                               |
-| Maßstab | `0.25`   | Size of the source pattern in the painted region.                              |
-| Blur    | `0`      | Softens the painted edge.                                                      |
+| Objekt         | Standard | Beschreibung                                                                                        |
+| -------------- | -------- | --------------------------------------------------------------------------------------------------- |
+| Quelle         | Keine    | Bild oder SVG-Datei für den einzufärbenden Bereich.                                 |
+| Tönung         | Weiß     | Farbfilter. Weiß mit maximalem Alphawert erhält die Originalfarben. |
+| Alpha          | 255      | Deckkraft der eingefärbten Vorlage von `0` bis `255`.                               |
+| Skalierung     | `0.25`   | Größe des Ausgangsmusters im eingefärbten Bereich.                                  |
+| Weichzeichnung | `0`      | Zeichnet die farbige Kante weich.                                                   |
 
-To place an image or SVG as a separate canvas element, see [Importing](../importing/). To cover a rectangular area with a ruled or dotted pattern, use the [Texture tool](../tools/texture/). Page-wide patterns are configured under [Background](../background/).
+Wie Sie ein Bild oder eine SVG-Datei als eigenes Element auf der Leinwand platzieren, erfahren Sie unter [Importieren](../importing/). Um einen rechteckigen Bereich mit Linien oder Punkten zu füllen, verwenden Sie das [Texturwerkzeug](../tools/texture/). Seitenfüllende Muster richten Sie unter [Hintergrund](../background/) ein.

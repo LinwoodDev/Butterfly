@@ -1,13 +1,13 @@
 ---
-title: Redo tool
+title: Alat «Ponovi»
 ---
 
-:::note[⚡ Action tool]
+:::note[⚡ Alat za radnje]
 
-This is a special action tool.
-It can't be selected and will run the action immediately when you click on it.
+Ovo je poseban alat za izvršavanje radnje.
+Ne može se izabrati i izvršava radnju čim kliknete na njega.
 
 :::
 
-When clicking on this tool you can redo your last action.
-See the [undo tool](../undo) for undoing your last action.
+Kliknite na ovu alatku da ponovite poslednju opozvanu radnju.
+Da biste opozvali poslednju radnju, pogledajte [Opozovi](../undo).

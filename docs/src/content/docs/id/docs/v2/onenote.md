@@ -1,297 +1,297 @@
 ---
-title: Importing from Microsoft OneNote
+title: Mengimpor dari Microsoft OneNote
 ---
 
 :::note
-This feature is only available in Butterfly 2.6.0-beta.1 and later.
+Fitur ini hanya tersedia di Butterfly 2.6.0-beta.1 atau yang lebih baru.
 :::
 
-Butterfly can convert Microsoft OneNote sections and packaged notebooks into
-Butterfly documents.
+Butterfly dapat mengonversi bagian dan paket buku catatan Microsoft OneNote menjadi
+dokumen Butterfly.
 
-## Supported file types
+## Jenis berkas yang didukung
 
-Butterfly supports these OneNote formats:
+Butterfly mendukung format OneNote berikut.
 
-- `.one` — a single OneNote section
-- `.onepkg` — a packaged OneNote notebook containing multiple sections and
-  section groups
+- `.one` — satu bagian OneNote
+- `.onepkg` — paket buku catatan OneNote yang berisi beberapa bagian dan
+  grup bagian
 
-For transferring an entire notebook, `.onepkg` is usually the most convenient
-format. Use `.one` when you only want to transfer one section.
+Untuk memindahkan seluruh buku catatan, `.onepkg` biasanya merupakan format
+yang paling praktis. Gunakan `.one` jika hanya ingin memindahkan satu bagian.
 
-Butterfly does not currently import loose `.onetoc2` files or a ZIP file
-downloaded from OneNote for the web directly.
+Saat ini Butterfly tidak dapat langsung mengimpor berkas `.onetoc2` terpisah atau berkas ZIP
+yang diunduh dari OneNote untuk web.
 
 :::note
-Keep the original OneNote files until you have reviewed the imported document.
-Importing is a conversion, and some OneNote features cannot be represented
-exactly in Butterfly.
+Simpan berkas OneNote asli sampai Anda selesai memeriksa dokumen yang diimpor.
+Proses impor melibatkan konversi, dan beberapa fitur OneNote tidak dapat direproduksi
+secara persis di Butterfly.
 :::
 
-## Exporting from the OneNote desktop app
+## Mengekspor dari aplikasi desktop OneNote
 
-The instructions below apply to the OneNote desktop application on Windows,
-as included with Microsoft 365 and recent desktop versions of Microsoft
+Petunjuk berikut berlaku untuk aplikasi desktop OneNote di Windows,
+seperti yang disertakan dalam Microsoft 365 dan versi desktop terbaru Microsoft
 Office.
 
-Before exporting, allow OneNote to finish synchronizing the notebook. This is
-especially important for notebooks stored in OneDrive or SharePoint.
+Sebelum mengekspor, tunggu hingga OneNote selesai menyinkronkan buku catatan. Langkah ini
+sangat penting untuk buku catatan yang disimpan di OneDrive atau SharePoint.
 
-### Exporting an entire notebook
+### Mengekspor seluruh buku catatan
 
-1. Open the notebook in the OneNote desktop application.
-2. Select **File** in the upper-left corner.
-3. Select **Export**.
-4. Under **Export Current**, select **Notebook**.
-5. Under **Select Format**, select **OneNote Package (`*.onepkg`)**.
-6. Select **Export**.
-7. Choose a local folder and enter a name for the exported file.
-8. Select **Save**.
+1. Buka buku catatan di aplikasi desktop OneNote.
+2. Pilih **File** di sudut kiri atas.
+3. Pilih **Ekspor**.
+4. Di bagian **Ekspor Saat Ini**, pilih **Buku Catatan**.
+5. Di bagian **Pilih Format**, pilih **Paket OneNote (`*.onepkg`)**.
+6. Pilih **Ekspor**.
+7. Pilih folder lokal dan masukkan nama berkas yang akan diekspor.
+8. Pilih **Simpan**.
 
-You can now import the resulting `.onepkg` file into Butterfly.
+Sekarang Anda dapat mengimpor berkas `.onepkg` yang dihasilkan ke Butterfly.
 
-The package contains the notebook's sections and section groups. Butterfly
-uses this structure when naming and organizing the imported pages.
+Paket ini berisi bagian dan grup bagian buku catatan. Butterfly
+menggunakan struktur ini untuk menamai dan menata halaman yang diimpor.
 
 :::note
-The available formats can differ between OneNote versions. If **OneNote
-Package (`*.onepkg`)** is not shown, export the sections separately as `.one`
-files using the instructions below.
+Format yang tersedia dapat berbeda antarversi OneNote. Jika **Paket
+OneNote (`*.onepkg`)** tidak ditampilkan, ekspor setiap bagian sebagai berkas `.one`
+terpisah sesuai petunjuk di bawah.
 :::
 
-### Exporting a single section
+### Mengekspor satu bagian
 
-1. Open the notebook in the OneNote desktop application.
+1. Buka buku catatan di aplikasi desktop OneNote.
 
-2. Select the section that you want to export.
+2. Pilih bagian yang ingin diekspor.
 
-3. Select **File**.
+3. Pilih **Berkas**.
 
-4. Select **Export**.
+4. Pilih **Ekspor**.
 
-5. Under **Export Current**, select **Section**.
+5. Di bagian **Ekspor Saat Ini**, pilih **Bagian**.
 
-6. Under **Select Format**, select **OneNote Section (`*.one`)**.
+6. Di bagian **Pilih Format**, pilih **Bagian OneNote (`*.one`)**.
 
-   Depending on your OneNote version, this option may be named
-   **OneNote 2010–2016 Section (`*.one`)**.
+   Tergantung versi OneNote, opsi ini mungkin bernama
+   **Bagian OneNote 2010–2016 (`*.one`)**.
 
-7. Select **Export**.
+7. Pilih **Ekspor**.
 
-8. Choose a local folder and enter a name for the section.
+8. Pilih folder lokal dan masukkan nama bagian.
 
-9. Select **Save**.
+9. Pilih **Simpan**.
 
-Repeat these steps for every section that you want to move to Butterfly.
+Ulangi langkah ini untuk setiap bagian yang ingin dipindahkan ke Butterfly.
 
-Exporting sections individually does not preserve the complete notebook
-hierarchy in one file. Each `.one` file is imported separately.
+Mengekspor bagian satu per satu tidak mempertahankan seluruh hierarki buku catatan
+dalam satu berkas. Setiap berkas `.one` diimpor secara terpisah.
 
-### Do not export as PDF for a OneNote import
+### Jangan mengekspor ke PDF untuk impor OneNote
 
-The OneNote export screen also offers formats such as PDF and XPS. These
-formats contain a rendered copy of the pages rather than their original
-OneNote structure.
+Layar ekspor OneNote juga menawarkan format seperti PDF dan XPS. Format
+tersebut berisi salinan halaman hasil render tanpa struktur
+OneNote aslinya.
 
-Choose `.one` or `.onepkg` when you want Butterfly to convert editable content
-such as text, handwriting, images, tables, and attachments.
+Pilih `.one` atau `.onepkg` jika ingin Butterfly mengonversi konten yang dapat disunting
+seperti teks, tulisan tangan, gambar, tabel, dan lampiran.
 
-Use PDF import only when a visual, non-editable representation of the OneNote
-pages is sufficient.
+Gunakan impor PDF hanya jika salinan visual halaman OneNote yang tidak dapat disunting
+sudah memadai.
 
-## Alternative: downloading a notebook from OneNote for the web
+## Cara lain untuk mengunduh buku catatan dari OneNote untuk web
 
-Microsoft also provides a notebook download through OneNote for the web.
+Microsoft juga menyediakan unduhan buku catatan melalui OneNote untuk web.
 
-This method is currently limited to notebooks stored in a personal OneDrive
-account. It is not available for notebooks stored in a work or school
-OneDrive account or in SharePoint.
+Saat ini cara ini hanya berlaku untuk buku catatan yang disimpan di akun
+OneDrive pribadi. Cara ini tidak tersedia untuk buku catatan yang disimpan di akun OneDrive kantor atau sekolah
+maupun di SharePoint.
 
-1. Open OneNote for the web in a browser.
-2. Find the notebook in the notebook list.
-3. Right-click the notebook.
-4. Select **Export notebook**.
-5. Confirm the export.
-6. Wait for the notebook to be downloaded.
-7. Extract the downloaded ZIP archive.
+1. Buka OneNote untuk web di peramban.
+2. Temukan buku catatan yang diinginkan di daftar buku catatan.
+3. Klik kanan buku catatan.
+4. Pilih **Ekspor buku catatan**.
+5. Konfirmasikan ekspor.
+6. Tunggu hingga buku catatan selesai diunduh.
+7. Ekstrak arsip ZIP yang diunduh.
 
-The extracted notebook usually contains individual `.one` section files and
-an `.onetoc2` table-of-contents file.
+Buku catatan yang diekstrak biasanya berisi berkas `.one` untuk setiap bagian dan
+berkas daftar isi `.onetoc2`.
 
-Butterfly cannot currently import the downloaded ZIP archive or the
-`.onetoc2` file directly. Import the contained `.one` section files one at a
-time.
+Saat ini Butterfly tidak dapat langsung mengimpor arsip ZIP yang diunduh atau
+berkas `.onetoc2`. Impor berkas bagian `.one` di dalamnya satu per
+satu.
 
-For a complete notebook import that preserves more of its hierarchy, prefer a
-`.onepkg` export from the Windows desktop application when that option is
-available.
+Untuk mengimpor buku catatan lengkap dengan mempertahankan lebih banyak susunan hierarkinya, utamakan
+ekspor `.onepkg` dari aplikasi desktop Windows jika opsi tersebut
+tersedia.
 
-## Importing the file into Butterfly
+## Mengimpor berkas ke Butterfly
 
-1. Open Butterfly.
-2. Open an existing Butterfly document or create a new one.
-3. Open the **Add** dialog.
-4. Select **OneNote**.
-5. Choose the exported `.one` or `.onepkg` file.
-6. Wait while Butterfly reads and converts the file.
-7. Complete any dialogs concerning embedded XPS printouts.
-8. Review the imported pages.
+1. Buka Butterfly.
+2. Buka dokumen Butterfly yang sudah ada atau buat dokumen baru.
+3. Buka dialog **Tambah**.
+4. Pilih **OneNote**.
+5. Pilih berkas `.one` atau `.onepkg` yang sudah diekspor.
+6. Tunggu hingga Butterfly selesai membaca dan mengonversi berkas.
+7. Ikuti petunjuk pada setiap dialog tentang cetakan XPS yang disematkan.
+8. Periksa halaman yang diimpor.
 
-A `.one` file imports one section. A `.onepkg` file can contain multiple
-sections and section groups.
+Berkas `.one` mengimpor satu bagian. Berkas `.onepkg` dapat memuat beberapa
+bagian dan grup bagian.
 
-Butterfly creates a page for each supported OneNote page and attempts to
-preserve supported content, including:
+Butterfly membuat satu halaman untuk setiap halaman OneNote yang didukung dan berupaya
+mempertahankan konten yang didukung, termasuk hal berikut.
 
-- Text and basic rich-text formatting
-- Handwriting and ink strokes
-- Images
-- Tables
-- Attached files
-- Printed document pages, when their XPS data can be converted to PDF
+- Teks dan pemformatan dasar seperti cetak tebal atau miring
+- Tulisan tangan dan goresan tinta
+- Gambar
+- Tabel
+- Berkas terlampir
+- Halaman dokumen cetak jika data XPS-nya dapat dikonversi menjadi PDF
 
-Section and section-group names are used as part of the imported Butterfly
-page paths.
+Nama bagian dan grup bagian digunakan sebagai bagian dari jalur halaman Butterfly
+yang diimpor.
 
-## Import limitations
+## Batasan impor
 
-OneNote and Butterfly use different document models. The importer therefore
-cannot guarantee a pixel-perfect or fully editable copy of every page.
+OneNote dan Butterfly menggunakan model dokumen yang berbeda. Karena itu, alat impor
+tidak dapat menjamin bahwa salinan setiap halaman akan identik hingga ke pikselnya atau sepenuhnya dapat disunting.
 
-After importing, check in particular:
+Setelah mengimpor, periksa terutama hal berikut.
 
-- Text positioning and wrapping
-- Fonts that are not installed on the current device
-- Complex formatting
-- Tables and nested content
-- Equations and uncommon OneNote objects
-- Embedded files
-- Page backgrounds
-- Printed documents
-- Internal links between OneNote pages
-- Password-protected or encrypted sections
+- Posisi teks dan pemenggalan baris
+- Fon yang tidak terpasang di perangkat saat ini
+- Pemformatan kompleks
+- Tabel dan konten bertingkat
+- Persamaan dan objek OneNote yang jarang digunakan
+- Berkas tersemat
+- Latar belakang halaman
+- Dokumen cetak
+- Tautan internal antarhalaman OneNote
+- Bagian yang dilindungi kata sandi atau dienkripsi
 
-Unsupported or unknown OneNote objects may be omitted. Parser warnings may
-also be stored with the imported document or page.
+Objek OneNote yang tidak didukung atau tidak dikenali mungkin dilewati. Peringatan pengurai mungkin
+juga disimpan bersama dokumen atau halaman yang diimpor.
 
-For large notebooks, importing can take some time. Notebooks containing many
-images, attachments, or printed documents also require more memory and disk
-space.
+Mengimpor buku catatan besar dapat memerlukan waktu. Buku catatan dengan banyak
+gambar, lampiran, atau dokumen cetak juga membutuhkan lebih banyak memori dan ruang
+penyimpanan.
 
-## Printed documents and XPS files
+## Dokumen cetak dan berkas XPS
 
-OneNote may store inserted file printouts as XPS files. Butterfly displays
-these printouts as PDF elements, so the XPS data must first be converted to
+OneNote dapat menyimpan cetakan berkas yang disisipkan sebagai berkas XPS. Butterfly menampilkan
+cetakan ini sebagai elemen PDF sehingga data XPS harus dikonversi terlebih dahulu menjadi
 PDF.
 
-### Automatic conversion
+### Konversi otomatis
 
-On native desktop platforms, Butterfly first tries to run the following
-command:
+Pada aplikasi desktop asli, Butterfly mula-mula mencoba menjalankan
+perintah berikut.
 
 ```text
 xpstopdf
 ```
 
-Automatic conversion only works when `xpstopdf` is installed and available
-through the system's `PATH`.
+Konversi otomatis hanya berfungsi jika `xpstopdf` sudah terpasang dan tersedia
+melalui `PATH` sistem.
 
-When the command is missing or conversion fails, Butterfly opens the manual
-conversion workflow.
+Jika perintah tidak ditemukan atau konversi gagal, Butterfly membuka alur kerja
+konversi manual.
 
-Automatic XPS conversion is unavailable in the web version of Butterfly.
+Konversi XPS otomatis tidak tersedia di Butterfly versi web.
 
-### Manual conversion
+### Konversi manual
 
-When Butterfly asks you to convert an XPS printout manually:
+Jika Butterfly meminta Anda mengonversi cetakan XPS secara manual, ikuti langkah berikut.
 
-1. Select **Convert manually**.
-2. Select **Export XPS**.
-3. Save the exported `.xps` file somewhere you can find it.
-4. Convert the XPS file to PDF using an external application.
-5. Return to Butterfly.
-6. Select **Select converted PDF**.
-7. Select the corresponding PDF file.
+1. Pilih **Konversi secara manual**.
+2. Pilih **Ekspor XPS**.
+3. Simpan berkas `.xps` hasil ekspor di lokasi yang mudah ditemukan.
+4. Konversikan berkas XPS ke PDF dengan aplikasi eksternal.
+5. Kembali ke Butterfly.
+6. Pilih **Pilih PDF hasil konversi**.
+7. Pilih berkas PDF yang sesuai.
 
-Butterfly verifies that the selected file appears to be a valid PDF before
-continuing the import.
+Butterfly memeriksa apakah berkas yang dipilih tampak sebagai PDF yang valid sebelum
+melanjutkan impor.
 
-Canceling the file picker returns to the conversion dialog and does not cancel
-the complete OneNote import.
+Membatalkan pemilihan berkas mengembalikan Anda ke dialog konversi tanpa membatalkan
+seluruh impor OneNote.
 
-You can also choose:
+Anda juga dapat memilih opsi berikut.
 
-- **Skip this file** — omit only the current printout
-- **Skip all XPS files** — omit all remaining XPS printouts while importing
-  the rest of the notebook
-- **Export XPS again** — save another copy of the current XPS file
+- **Lewati berkas ini** — hanya melewati cetakan saat ini
+- **Lewati semua berkas XPS** — melewati semua cetakan XPS yang tersisa sambil mengimpor
+  konten buku catatan lainnya
+- **Ekspor XPS lagi** — menyimpan salinan lain dari berkas XPS saat ini
 
-Skipping an XPS printout does not skip the OneNote page or cancel the remaining
-notebook import. Only the affected printed document is omitted.
+Melewati cetakan XPS tidak akan melewati halaman OneNote atau membatalkan impor
+bagian buku catatan lainnya. Hanya dokumen cetak yang bersangkutan yang dilewati.
 
-:::caution[MuPDF and OneNote XPS files]
-MuPDF cannot handle the XPS files produced or embedded by OneNote correctly.
+:::caution[MuPDF dan berkas XPS OneNote]
+MuPDF tidak dapat menangani berkas XPS yang dihasilkan atau disematkan oleh OneNote dengan benar.
 
-Do not use MuPDF-based tools, including `mutool`, to convert these files.
-Use a different XPS-to-PDF converter.
+Jangan gunakan alat berbasis MuPDF, termasuk `mutool`, untuk mengonversi berkas ini.
+Gunakan pengonversi XPS ke PDF lainnya.
 :::
 
-When several OneNote printout pages refer to the same XPS document, Butterfly
-reuses the converted PDF instead of asking for the same conversion repeatedly.
+Jika beberapa halaman cetakan OneNote merujuk ke dokumen XPS yang sama, Butterfly
+menggunakan kembali PDF hasil konversi agar Anda tidak perlu mengulangi konversi.
 
-## Troubleshooting
+## Pemecahan masalah
 
-### The OneNote option is missing in Butterfly
+### Opsi OneNote tidak muncul di Butterfly
 
-Make sure you are using a Butterfly version that includes OneNote import
-support. The importer accepts files ending in `.one` and `.onepkg`.
+Pastikan versi Butterfly yang Anda gunakan mendukung impor
+OneNote. Alat impor menerima berkas berekstensi `.one` dan `.onepkg`.
 
-### OneNote does not offer a `.onepkg` format
+### OneNote tidak menawarkan format `.onepkg`
 
-The available export formats depend on the OneNote edition and account
-configuration.
+Format ekspor yang tersedia bergantung pada edisi OneNote dan konfigurasi
+akun Anda.
 
-Export each section as a `.one` file instead. For personal OneDrive notebooks,
-you can also download the notebook through OneNote for the web, extract the
-archive, and import its `.one` files separately.
+Sebagai gantinya, ekspor setiap bagian sebagai berkas `.one`. Untuk buku catatan OneDrive pribadi,
+Anda juga dapat mengunduh buku catatan melalui OneNote untuk web, mengekstrak
+arsipnya, lalu mengimpor berkas `.one` satu per satu.
 
-### Butterfly asks for `xpstopdf`
+### Butterfly meminta `xpstopdf`
 
-The notebook contains one or more printed documents stored as XPS.
+Buku catatan berisi satu atau beberapa dokumen cetak yang disimpan sebagai XPS.
 
-Install `xpstopdf` and ensure that it is available through `PATH`, or use the
-manual conversion workflow.
+Pasang `xpstopdf` dan pastikan tersedia melalui `PATH`, atau gunakan alur kerja
+konversi manual.
 
-### The converted PDF is rejected
+### PDF hasil konversi ditolak
 
-Make sure you selected the actual converted PDF rather than the original XPS
-file or a renamed file.
+Pastikan Anda memilih PDF hasil konversi yang sebenarnya, bukan berkas XPS asli
+atau berkas yang hanya diganti namanya.
 
-Changing a filename from `.xps` to `.pdf` does not convert the document.
+Mengubah ekstensi berkas dari `.xps` menjadi `.pdf` tidak mengonversi dokumen.
 
-### A printout is missing after import
+### Cetakan tidak ditemukan setelah impor
 
-The XPS conversion may have failed or the file may have been skipped. Import
-the notebook again and provide a converted PDF when Butterfly displays the
-conversion dialog.
+Konversi XPS mungkin gagal atau berkasnya dilewati. Impor
+kembali buku catatan dan berikan PDF hasil konversi saat Butterfly menampilkan
+dialog konversi.
 
-### Some content is missing or formatted differently
+### Sebagian konten hilang atau formatnya berbeda
 
-The object may not yet be supported by the OneNote parser or by Butterfly's
-document model. Keep the original OneNote notebook and compare it with the
-imported result.
+Objek tersebut mungkin belum didukung oleh pengurai OneNote atau model
+dokumen Butterfly. Simpan buku catatan OneNote asli dan bandingkan dengan
+hasil impor.
 
-## Acknowledgements
+## Ucapan terima kasih
 
-Butterfly's OneNote import uses Dart and Flutter bindings based on
-[onenote.rs](https://github.com/msiemens/onenote.rs), an open-source Microsoft
-OneNote file parser implemented in Rust.
+Fitur impor OneNote di Butterfly menggunakan pengikatan Dart dan Flutter berbasis
+[onenote.rs](https://github.com/msiemens/onenote.rs), pengurai berkas Microsoft OneNote sumber terbuka yang
+ditulis dalam Rust.
 
-Special thanks to Matthias Siemens and all contributors to `onenote.rs` for
-their work on understanding and implementing the OneNote file formats.
-Without their project, native OneNote file import in Butterfly would not be
-possible.
+Terima kasih khusus kepada Matthias Siemens dan semua kontributor `onenote.rs` atas
+upaya mereka memahami dan mengimplementasikan format berkas OneNote.
+Berkat proyek mereka, Butterfly dapat mengimpor berkas OneNote secara
+langsung.
 
-`onenote.rs` is an independent open-source project and is not affiliated with
-or endorsed by Microsoft.
+`onenote.rs` adalah proyek sumber terbuka independen yang tidak berafiliasi dengan
+atau mendapat dukungan resmi dari Microsoft.

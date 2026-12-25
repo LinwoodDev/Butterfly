@@ -1,24 +1,24 @@
 ---
-title: Collection tool
+title: Koleksiyon
 ---
 
 import {Cursor, Selection, TextT, Trash, Stack} from "@phosphor-icons/react";
 
-:::note[⚡ Action tool]
+:::note[⚡ Eylem]
 
-This is a special action tool.
-It can't be selected and will run the action immediately when you click on it.
+Bu, belirli bir eylemi gerçekleştiren özel bir araçtır.
+Bu araç seçilemez. Tıkladığınızda eylem hemen gerçekleştirilir.
 
 :::
 
-With this tool group multiple elements together. For more complex grouping see [layers](../../layers).
+Bu araçla birden fazla öğeyi gruplandırabilirsiniz. Daha karmaşık gruplandırmalar için [katmanlara](../../layers) bakın.
 
-When you create an object, its collection will be set to the active collection set in the configuration. To change the collection of an existing object click "Change collection" and then proceed to type the name of the collection (which may or may not already exist). Leaving the collection field empty will set the collection to the default collection.
+Yeni bir nesne oluşturduğunuzda nesne, ayarlarda etkin olan koleksiyona eklenir. Mevcut bir nesnenin koleksiyonunu değiştirmek için “Koleksiyonu değiştir”e tıklayıp mevcut veya yeni bir koleksiyonun adını girin. Koleksiyon alanını boş bırakırsanız varsayılan koleksiyon kullanılır.
 
-To select the active collection click on its name in the collection tool menu. There can only be one empty collection at once, and it will vanish as soon as another collection is selected.
+Bir koleksiyonu etkinleştirmek için koleksiyon aracı menüsünde adına tıklayın. Aynı anda yalnızca bir boş koleksiyon olabilir. Başka bir koleksiyon seçtiğinizde boş koleksiyon kaybolur.
 
-* <Cursor className="inline-icon" /> `Select a custom collection` - Selects an existing named collection or creates a new empty collection, then makes it active.
-* <Selection className="inline-icon" /> `Select` - Selects all elements of the active collection.
-* <TextT className="inline-icon" /> `Rename` - Changes the name of the active collection. Renaming the default collection moves its elements into the entered collection name.
-* <Trash className="inline-icon" /> `Delete elements` - Deletes the active collection along with all of its elements.
-* <Stack className="inline-icon" /> `Move to Layer` - Moves all elements in the active collection to a specific layer.
+* <Cursor className="inline-icon" /> `Özel bir koleksiyon seç` — Adı olan mevcut bir koleksiyonu seçer veya yeni bir boş koleksiyon oluşturur ve bu koleksiyonu etkinleştirir.
+* <Selection className="inline-icon" /> `Seç` — Etkin koleksiyondaki tüm öğeleri seçer.
+* <TextT className="inline-icon" /> `Yeniden adlandır` — Etkin koleksiyonun adını değiştirir. Varsayılan koleksiyonu yeniden adlandırdığınızda içindeki öğeler belirttiğiniz adı taşıyan koleksiyona taşınır.
+* <Trash className="inline-icon" /> `Öğeleri sil` — Etkin koleksiyonu içindeki tüm öğelerle birlikte siler.
+* <Stack className="inline-icon" /> `Katmana taşı` — Etkin koleksiyondaki tüm öğeleri belirli bir katmana taşır.

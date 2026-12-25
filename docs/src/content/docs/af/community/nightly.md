@@ -1,22 +1,23 @@
 ---
-title: Nightly Builds
+title: Nagweergawes
 ---
 
 :::warning
 
-Do not use the nightly version of Butterfly for production.
+Moenie die nagweergawe van Butterfly vir produksiewerk gebruik nie.
 
 :::
 
-Nightly builds are designed to give you the option to test the latest version and get the newest features and give feedback.
+Met nagweergawes kan jy die jongste weergawe toets, die nuutste funksies beproef
+en terugvoer gee.
 
-## Get the builds
+## Laai die weergawes af
 
-Go to the download pages of your platform.
-All nightly builds get also published as pre-release on github.
+Gaan na die aflaaibladsy vir jou platform.
+Alle nagweergawes verskyn ook as voorlopige weergawes op GitHub.
 
 ## Eksperimente
 
-Experiments are features that are not ready for production yet.
-Default they are disabled. You can enable them in the settings under `Experiments`.
-This tab is only visible in the nightly version.
+Eksperimente is funksies wat nog nie gereed is vir gewone gebruik nie.
+Hulle is by verstek afgeskakel. Skakel hulle in die instellings onder `Eksperimente` aan.
+Hierdie oortjie is net in die nagweergawe sigbaar.

@@ -1,26 +1,26 @@
 ---
-title: Laser tool
+title: Laser
 ---
 
-With this tool you can draw on this paper temporarily. Hetken kuluttua piirros katoaa pois.
-Add a new drawing to the paper to cancel the previous laser stroke.
+Tällä työkalulla voit piirtää paperille tilapäisesti. Hetken kuluttua piirros katoaa pois.
+Poista edellinen laserviiva piirtämällä paperille uudelleen.
 
-For marks that should remain in the document, use the [Pen tool](../pen/) instead.
+Jos haluat merkintöjen säilyvän asiakirjassa, käytä [Kynä-työkalua](../pen/).
 
 ## Asetukset
 
-|     Ominaisuus |        Oletus       | Kuvaus                                                                                                                |
-| -------------: | :-----------------: | :-------------------------------------------------------------------------------------------------------------------- |
-|           Väri |       Punainen      | The color that will be drawn.                                                                         |
-| Aivojen leveys |          5          | The width of the stroke.                                                                              |
-|     Hehkuminen | 0.4 | The effect of pressure on the stroke size. Set it to `0` for a constant stroke width. |
-|          Kesto |          5          | The duration in seconds that the drawing will stay visible.                                           |
-|  Piilota kesto | 0.5 | How long the laser stroke takes to disappear.                                                         |
-|      Animaatio |         Fade        | The animation used when the laser stroke disappears.                                                  |
+|    Ominaisuus |        Oletus       | Kuvaus                                                                                                               |
+| ------------: | :-----------------: | :------------------------------------------------------------------------------------------------------------------- |
+|          Väri |       Punainen      | Piirtämiseen käytettävä väri.                                                                        |
+| Viivan leveys |          5          | Viivan leveys.                                                                                       |
+|       Ohennus | 0.4 | Paineen vaikutus viivan leveyteen. Saat tasalevyisen viivan asettamalla arvoksi `0`. |
+|         Kesto |          5          | Aika sekunteina, jonka piirros pysyy näkyvissä.                                                      |
+| Piilota kesto | 0.5 | Kuinka kauan laserviivan katoaminen kestää.                                                          |
+|     Animaatio |       Häivytys      | Laserviivan kadotessa käytettävä animaatio.                                                          |
 
-## Animation modes
+## Animaatiotilat
 
-|  Mode | Kuvaus                                                              |
-| ----: | :------------------------------------------------------------------ |
-|  Fade | The stroke fades out after the duration has passed. |
-| Polku | The stroke disappears along the drawn path.         |
+|     Tila | Kuvaus                                                 |
+| -------: | :----------------------------------------------------- |
+| Häivytys | Viiva häipyy määritetyn ajan kuluttua. |
+|    Polku | Viiva katoaa piirrettyä polkua pitkin. |

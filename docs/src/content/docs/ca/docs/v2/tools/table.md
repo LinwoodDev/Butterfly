@@ -1,35 +1,35 @@
 ---
-title: Table tool
+title: Taula
 ---
 
-Use the Table tool to add a grid of cells to the canvas. Add it from **Add → Surfaces**, select it, then tap or click an empty spot to create a table. The default table has three rows and three columns. Its initial size follows the row and column count unless you set a fixed width or height in the tool properties.
+Fes servir l’eina Taula per afegir una quadrícula de cel·les al llenç. Afegeix-la des d’**Afegeix → Superfícies**, selecciona-la i toca un punt buit o fes-hi clic per crear una taula. La taula predeterminada té tres files i tres columnes. La mida inicial depèn del nombre de files i columnes, tret que estableixis una amplada o alçada fixa a les propietats de l’eina.
 
-## Configure the tool
+## Configura l’eina
 
-Select the Table tool again to open its properties. You can set the number of rows and columns, width and height, border color, stroke width and style, fill color, and whether its appearance depends on zoom. Use the [color picker](../../colors/) for border and fill colors. These settings apply to tables you create with that tool.
+Torna a seleccionar l’eina Taula per obrir-ne les propietats. Pots definir el nombre de files i columnes, l’amplada i l’alçada, el color de les vores, el gruix i l’estil del traç, el color de farciment i si l’aspecte depèn del zoom. Fes servir el [selector de colors](../../colors/) per triar els colors de les vores i del farciment. Aquests ajustos s’apliquen a les taules que creïs amb aquesta eina.
 
-## Edit an existing table
+## Edita una taula existent
 
-- Select a cell with the Table tool. Drag across cells to select a range.
-- Open a cell's context menu to insert a row above or below it, insert a column before or after it, or delete its row or column. A table must retain at least one row and one column.
-- Open **Properties** from the context menu to change the selected cell's fill, borders, row height, or column width. Changes to row height and column width affect the corresponding row or column.
-- Select a border line to edit the full line. Select the same line again to target one border segment. Open **Properties** to change its color, width, or stroke style.
-- Drag an internal border to resize adjacent rows or columns.
+- Selecciona una cel·la amb l’eina Taula. Arrossega per sobre de diverses cel·les per seleccionar un interval.
+- Obre el menú contextual d’una cel·la per inserir una fila a sobre o a sota, inserir una columna abans o després, o suprimir la fila o la columna de la cel·la. La taula ha de conservar almenys una fila i una columna.
+- Obre **Propietats** al menú contextual per canviar el farciment, les vores, l’alçada de la fila o l’amplada de la columna de la cel·la seleccionada. Els canvis en l’alçada de la fila i l’amplada de la columna afecten tota la fila o columna corresponent.
+- Selecciona una línia de vora per editar-la sencera. Torna a seleccionar la mateixa línia per editar un sol segment de la vora. Obre **Propietats** per canviar-ne el color, el gruix o l’estil del traç.
+- Arrossega una vora interior per canviar la mida de les files o columnes adjacents.
 
-To change the whole table, select the table element and use its properties to change the row and column counts, border, and fill. Use the [Select tool](../select/) for moving or arranging the table with other canvas elements.
+Per modificar tota la taula, selecciona l’element de taula i obre’n les propietats per canviar el nombre de files i columnes, les vores i el farciment. Fes servir l’[eina Selecciona](../select/) per moure la taula o ordenar-la respecte d’altres elements del llenç.
 
-The Table tool creates a visual grid. It does not provide spreadsheet formulas or text editing inside cells; add [labels](../label/) separately if you need text over a table.
+L’eina Taula crea una quadrícula visual. No admet fórmules de full de càlcul ni l’edició de text dins les cel·les. Si necessites text sobre una taula, afegeix-hi [etiquetes](../label/) per separat.
 
-## Configuration
+## Configuració
 
-These settings apply to new tables. Select an existing table to edit that element's properties.
+Aquests ajustos s’apliquen a les taules noves. Selecciona una taula existent per editar-ne les propietats.
 
-| Property          | Default               | Descripció                                                                                                                          |
-| ----------------- | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Rows              | 3                     | Initial number of rows.                                                                                             |
-| Columns           | 3                     | Initial number of columns.                                                                                          |
-| Amplada           | 0                     | Fixed table width; `0` uses the default width based on the columns.                                                 |
-| Alçada            | 0                     | Fixed table height; `0` uses the default height based on the rows.                                                  |
-| Border            | Black, solid, width 1 | Color, width, and stroke style of table borders. Non-solid styles also expose dash and gap lengths. |
-| Omplir            | Transparent           | Table background color and alpha.                                                                                   |
-| Depenent del zoom | Off                   | Changes table creation size based on the zoom level.                                                                |
+| Propietat         | Per defecte             | Descripció                                                                                                                                                                   |
+| ----------------- | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Files             | 3                       | Nombre inicial de files.                                                                                                                                     |
+| Columnes          | 3                       | Nombre inicial de columnes.                                                                                                                                  |
+| Amplada           | 0                       | Amplada fixa de la taula. Amb `0` es fa servir l’amplada predeterminada segons les columnes.                                                 |
+| Alçada            | 0                       | Alçada fixa de la taula. Amb `0` es fa servir l’alçada predeterminada segons les files.                                                      |
+| Vora              | Negre, continu, gruix 1 | Color, gruix i estil del traç de les vores de la taula. Els estils discontinus també permeten ajustar la longitud dels guions i dels espais. |
+| Farciment         | Transparent             | Color de fons i valor alfa de la taula.                                                                                                                      |
+| Depenent del zoom | Desactivat              | Canvia la mida de les taules en crear-les en funció del zoom.                                                                                                |

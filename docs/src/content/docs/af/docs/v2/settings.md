@@ -2,58 +2,58 @@
 title: Instellings
 ---
 
-Open **Settings** with the gear button on the Home view or from the Butterfly menu in a document. Use the search field to find a setting by name. Many settings pages also have a reset action for returning that section to its defaults.
+Maak **Instellings** oop met die ratknoppie op die tuisaansig of via die Butterfly-kieslys in ’n dokument. Gebruik die soekveld om ’n instelling op naam te soek. Baie instellingsbladsye het ook ’n terugstelopsie om die afdeling se verstekwaardes te herstel.
 
-## General and Personalization
+## Algemeen en Personalisering
 
-**General** shows the current version and links to release notes, support, source code, and project information. **Personalization** controls the app's theme, design, language, interface density, high contrast mode, and the native title bar where available.
+**Algemeen** wys die huidige weergawe en skakels na vrystellingnotas, ondersteuning, bronkode en projekinligting. **Personalisering** beheer die toepassing se tema, ontwerp, taal, koppelvlakdigtheid, hoëkontrasmodus en die stelseltitelbalk waar beskikbaar.
 
-Use **Copy system information** to copy the Butterfly version, available device and operating system details, and reported RAM. **Report a bug** lets you review these details and choose whether to include them in the GitHub form. The **Relevant log output** field includes system details, the current error and stack trace when available, and up to three warnings or errors from the last five minutes. Long entries are shortened. Remove private details from the preview before opening GitHub. The link sends the included details to Linwood and GitHub.
+Gebruik **Kopieer stelselinligting** om die Butterfly-weergawe, beskikbare toestel- en bedryfstelselbesonderhede en gerapporteerde RAM te kopieer. Met **Meld ’n fout aan** kan jy die besonderhede nagaan en kies of jy dit by die GitHub-vorm wil insluit. Die veld **Relevante logboekuitvoer** bevat stelselbesonderhede, die huidige fout en stapelnasporing waar beskikbaar en tot drie waarskuwings of foute van die afgelope vyf minute. Lang inskrywings word verkort. Verwyder privaat besonderhede uit die voorskou voordat jy GitHub oopmaak. Die skakel stuur die ingeslote besonderhede na Linwood en GitHub.
 
 ## Gedrag
 
-Choose whether Butterfly saves automatically, saves after a delay, keeps a visible Save button, or requires manual saving. If you choose delayed autosave, set the delay here too. You can also choose what opens at startup and whether the app starts in full screen.
+Kies of Butterfly outomaties stoor, ná ’n vertraging stoor, ’n sigbare Stoor-knoppie behou of vereis dat jy self stoor. As jy vertraagde outostoor kies, stel ook hier die vertraging in. Jy kan ook kies wat met opstart oopmaak en of die toepassing in volskermmodus begin.
 
-The **Document states** page under Behaviors controls which editor state Butterfly remembers between sessions. It can remember the current page, camera position, locks, selected tool, navigator, layers, and areas. These are view and editing preferences; they are separate from the document content itself.
+Op die **Dokumenttoestande**-bladsy onder Gedrag bepaal jy wat Butterfly tussen sessies van die redigeerder se toestand onthou. Dit kan die huidige bladsy, kameraposisie, slotte, gekose gereedskap, navigator, lae en gebiede onthou. Hierdie voorkeure vir vertoning en redigering staan apart van die dokumentinhoud self.
 
-**Automatic thumbnail framing** chooses how **Update thumbnail on close** captures the last active page. **Whole page content** is the default and fits all visible content into the thumbnail. Choose **Last viewport** to capture the view you left on screen. Automatic updates start enabled for newly created documents; manually capturing a thumbnail disables them for that document.
+**Outomatiese kleinkiekieraam** bepaal hoe **Werk kleinkiekie by wanneer dokument sluit** die laaste aktiewe bladsy vaslê. **Hele bladsyinhoud** is die verstek en pas al die sigbare inhoud in die kleinkiekie in. Kies **Laaste aansig** om vas te lê wat op die skerm was toe jy die dokument verlaat het. Outomatiese opdaterings is aanvanklik aan vir nuwe dokumente. As jy self ’n kleinkiekie neem, skakel dit dié opdaterings vir daardie dokument af.
 
-**Collaboration options** sets the default toolbar, page, area, cursor, and live preview behavior for new [collaboration sessions](../collaboration/#collaboration-options).
+**Samewerkingsopsies** stel die verstekgedrag van die nutsbalk, bladsy, gebied, wysers en regstreekse voorskoue vir nuwe [samewerkingsessies](../collaboration/#collaboration-options) in.
 
-Other Behavior settings control canvas navigation, rendering, and how imported material is placed. For example, **Spread to pages** affects page based imports, while **Image scale** changes the size used for imported images.
+Ander gedragsinstellings beheer navigasie op die doek, die weergawe van inhoud en die plasing van ingevoerde materiaal. **Versprei oor bladsye** beïnvloed byvoorbeeld bladsygebaseerde invoer, terwyl **Prentskaal** die grootte van ingevoerde prente verander.
 
-### Image cache size
+### Grootte van prentkas
 
-**Settings → Behaviors → Image cache size** limits how much memory Butterfly uses to cache images **per open document**. A larger cache can make scrolling through image-heavy notes smoother.
+**Instellings → Gedrag → Prentkasgrootte** beperk hoeveel geheue Butterfly **per oop dokument** vir die prentkas gebruik. ’n Groter kas kan die deurrol van notas met baie prente gladder laat verloop.
 
-By default, **Automatic** chooses a limit based on the RAM your device reports. This can be slightly less than the advertised capacity.
+By verstek kies **Outomaties** ’n perk volgens die hoeveelheid RAM wat jou toestel rapporteer. Dit kan effens minder as die geadverteerde kapasiteit wees.
 
-| Typical device RAM | Reported RAM       | Automatic limit per document |
-| ------------------ | ------------------ | ---------------------------: |
-| 4 GB or less       | Below 5 GiB        |                      128 MiB |
-| 6 GB               | 5 to under 7 GiB   |                      192 MiB |
-| 8 GB               | 7 to under 10 GiB  |                      256 MiB |
-| 12 GB              | 10 to under 14 GiB |                      384 MiB |
-| 16 GB or more      | 14 GiB or more     |                      512 MiB |
+| Tipiese toestelgeheue | Bespeurde RAM           | Outomatiese limiet per dokument |
+| --------------------- | ----------------------- | ------------------------------: |
+| 4 GB of minder        | Minder as 5 GiB         |                         128 MiB |
+| 6 GB                  | 5 tot minder as 7 GiB   |                         192 MiB |
+| 8 GB                  | 7 tot minder as 10 GiB  |                         256 MiB |
+| 12 GB                 | 10 tot minder as 14 GiB |                         384 MiB |
+| 16 GB of meer         | 14 GiB of meer          |                         512 MiB |
 
-If Butterfly can't detect the device's RAM, it uses 128 MiB.
+As Butterfly nie die toestel se RAM kan bepaal nie, gebruik dit 128 MiB.
 
-To set your own limit, drag the slider or enter an exact value in MiB. **Extended range** lets you drag to higher values without changing the current selection. Choose **Automatic** to restore the recommended limit, then select **Save**.
+Om self ’n perk te stel, sleep die skuifknoppie of voer ’n presiese waarde in MiB in. Met **Uitgebreide reeks** kan jy na hoër waardes sleep sonder om die huidige keuse te verander. Kies **Outomaties** om die aanbevole perk te herstel en kies dan **Stoor**.
 
-## Inputs and View {#inputs-and-view}
+## Invoere en aansig {#inputs-and-view}
 
-**Inputs** has separate Mouse, Touch, Keyboard, and Stylus pages. Assign tool activators and document actions, adjust input sensitivity, and use the pointer test to inspect input events. See [Shortcuts](../shortcuts/) and [Stylus support](../stylus-support/) for detailed controls.
+**Invoere** het aparte bladsye vir Muis, Raak, Sleutelbord en Skryfpen. Wys gereedskapaktiveerders en dokumentaksies toe, pas die invoergevoeligheid aan en ondersoek invoergebeure met die wysertoets. Sien [Kortpaaie](../shortcuts/) en [Skryfpenondersteuning](../stylus-support/) vir meer oor die kontroles.
 
-**View** changes the layout of the editor: zoom controls, properties panel, toolbar position and size, navigation rail, and navigator previews. Its Home section controls file thumbnails and whether file extensions are shown. These settings affect the interface across documents; the [Utilities camera tab](../utilities/#camera) changes the view of the current document.
+**Aansig** verander die uitleg van die redigeerder, insluitend die zoemkontroles, eienskapspaneel, nutsbalkposisie en -grootte, navigasiebalk en navigatorvoorskoue. Die Tuis-afdeling beheer lêerkleinkiekies en of lêeruitbreidings gewys word. Hierdie instellings beïnvloed die koppelvlak vir alle dokumente. Die [Kamera-oortjie onder Nutsprogramme](../utilities/#camera) verander die huidige dokument se aansig.
 
-**Camera controls** can be **Temporary on mobile** (the default), **Hidden**, **Temporary**, or **Always**. Temporary controls appear when you zoom or rotate and fade out after five seconds of inactivity. They stay visible while you interact with the controls or edit a value. Temporary on mobile keeps the controls always visible on larger screens. Choose their position, layout, and rotation display separately in View.
+Die opsies vir **Kamerakontroles** is **Tydelik op mobiele toestelle** (verstek), **Versteek**, **Tydelik** en **Altyd**. Tydelike kontroles verskyn wanneer jy zoem of draai en vervaag ná vyf sekondes se onaktiwiteit. Hulle bly sigbaar terwyl jy die kontroles gebruik of ’n waarde redigeer. Met Tydelik op mobiele toestelle bly die kontroles altyd sigbaar op groter skerms. Kies die posisie, uitleg en rotasievertoning afsonderlik onder Aansig.
 
-## Data and Connections {#data-and-connections}
+## Data en verbindings {#data-and-connections}
 
-**Data** contains backup and data directory options, template and pack management, file export, and settings import, export, or reset. Before changing the data directory, see [Storage](../storage/#data-directory) for where Butterfly keeps documents and reusable assets.
+**Data** bied opsies vir rugsteun, die datagids, sjabloon- en pakbestuur, lêeruitvoer en die invoer, uitvoer of terugstel van instellings. Voordat jy die datagids verander, kyk onder [Berging](../storage/#data-directory) waar Butterfly dokumente en herbruikbare bates hou.
 
-**Connections** manages external storage on supported native platforms. Add a connection, choose the default connection, or open one to manage it. See [Remote storage](../storage/#remote) for the WebDAV setup steps and offline sync behavior. Connections are unavailable in the web app.
+Met **Verbindings** bestuur jy eksterne berging op ondersteunde platforms waarop die toepassing geïnstalleer is. Voeg ’n verbinding by, kies die verstekverbinding of maak ’n verbinding oop om dit te bestuur. Sien [Afgeleë berging](../storage/#remote) vir die WebDAV-opstelling en die werking van vanlyn sinchronisasie. Verbindings is nie in die webtoep beskikbaar nie.
 
-## Experiments and Logs
+## Eksperimente en logboeke
 
-**Experiments** contains optional features that may change, including [Collaboration](../collaboration/). **Logs** provides diagnostic information when you need to investigate a problem or report a bug.
+**Eksperimente** bevat opsionele funksies wat nog kan verander, insluitend [Samewerking](../collaboration/). **Logboeke** bied diagnostiese inligting wanneer jy ’n probleem moet ondersoek of ’n fout moet aanmeld.

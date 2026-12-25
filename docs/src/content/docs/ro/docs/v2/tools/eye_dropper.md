@@ -1,14 +1,14 @@
 ---
-title: Eye dropper tool
+title: Pipetă
 ---
 
-:::note[⚡ Action tool]
+:::note[⚡ Instrument de acțiune]
 
-This is a special action tool.
-It can't be selected permanently and will run the action immediately when you click on it.
+Este un instrument special care execută o acțiune.
+Nu îl poți selecta permanent. Acțiunea se execută imediat ce faci clic.
 
 :::
 
-When clicking on this tool you can find the color of the part you clicked on. The color will be copied to the clipboard. You can also choose colors directly with the [color picker](../../colors/).
+Fă clic cu instrumentul pe un punct pentru a-i afla culoarea. Culoarea va fi copiată în clipboard. Poți alege culori și direct din [selectorul de culori](../../colors/).
 
-If used as a [temporary tool](../#temporary-tools), the color will be applied to the primary selected tool.
+Dacă folosești pipeta ca [instrument temporar](../#temporary-tools), culoarea se aplică instrumentului principal selectat.

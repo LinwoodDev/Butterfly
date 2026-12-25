@@ -2,26 +2,26 @@
 title: Страницы
 ---
 
-Pages are a way to organize your notes by allowing separate infinite canvases to be contained in a single document.
+Страницы помогают упорядочить заметки: в одном документе может быть несколько отдельных бесконечных холстов.
 
 :::note
 
-Pages are **not** used to create regions on the infinite canvas. To create canvas regions, use [Areas](../areas).
+Страницы **не** предназначены для выделения участков бесконечного холста. Для этого используйте [области](../areas).
 
 :::
 
-## Open and create pages
+## Открытие и создание страниц
 
-Open **Pages** from the Butterfly menu or the navigator. Select a page in the list to open it. The create bar offers four positions for a new page: before or after the current page, first, or last.
+Откройте **Страницы** в меню Butterfly или в навигаторе. Выберите страницу в списке, чтобы открыть её. На панели создания можно указать одно из четырёх мест для новой страницы: перед текущей, после неё, в начале или в конце списка.
 
-Each page has its own canvas. Switch between pages to keep separate parts of a note together in one Butterfly document. To mark a location _within_ a page, use a [waypoint](../waypoints/) instead.
+У каждой страницы свой холст. Переключайтесь между страницами, чтобы хранить разные части заметки в одном документе Butterfly. Чтобы отметить место _внутри_ страницы, используйте [путевую точку](../waypoints/).
 
-## Organize pages
+## Упорядочивание страниц
 
-Drag a page in the list to change its order. Open a page's menu to duplicate it, select it, or delete it. You can also edit its name directly in the list. The current page cannot be deleted from its own menu.
+Перетащите страницу в списке, чтобы изменить её положение. В меню страницы можно создать её копию, выделить или удалить её. Название также можно изменить прямо в списке. Текущую страницу нельзя удалить из её собственного меню.
 
-To create folders of pages, add a `/` in the name of a page, such as `Chapter 1/Notes`. The Pages navigator shows **Chapter 1** as a folder. Open that folder to reach **Notes**, and use the location field or up button to move between folders. Renaming a page with another slash path moves it within the page list.
+Чтобы разложить страницы по папкам, добавьте в название страницы символ `/`, например `Глава 1/Заметки`. В навигаторе страниц **Глава 1** отобразится как папка. Откройте эту папку, чтобы перейти к странице **Заметки**. Для перемещения между папками используйте поле пути или кнопку перехода на уровень выше. Чтобы переместить страницу внутри списка, переименуйте её, указав другой путь с разделителем «/».
 
-For bulk operations, select a page from its menu or long press it to enter selection mode. You can then select more pages and delete the selection. The page number toggle shows internal page numbers and enables the range field for selecting pages by number.
+Для групповых операций выделите страницу через меню или нажмите и удерживайте её, чтобы перейти в режим выделения. Затем можно выделить другие страницы и удалить всё выделенное. Переключатель нумерации страниц показывает внутренние номера и включает поле диапазона для выделения страниц по номерам.
 
-If you need fixed regions for [PDF export](../exporting/#export-a-pdf) or want to restrict edits to part of a canvas, use [areas](../areas/) within a page.
+Если нужны участки фиксированного размера для [экспорта в PDF](../exporting/#export-a-pdf) или требуется ограничить редактирование частью холста, используйте [области](../areas/) внутри страницы.

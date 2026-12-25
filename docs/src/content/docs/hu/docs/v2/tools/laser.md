@@ -1,26 +1,26 @@
 ---
-title: Laser tool
+title: Lézer
 ---
 
-With this tool you can draw on this paper temporarily. After a while, the drawing fades away.
-Add a new drawing to the paper to cancel the previous laser stroke.
+Ezzel az eszközzel ideiglenesen rajzolhat a papírra. Egy idő után a rajz elhalványul.
+Az előző lézervonás megszüntetéséhez rajzoljon újat a papírra.
 
-For marks that should remain in the document, use the [Pen tool](../pen/) instead.
+Maradandó jelölésekhez használja a [Toll eszközt](../pen/).
 
-## Configuration
+## Beállítások
 
-|            Property |       Default       | Leírás                                                                                                                |
-| ------------------: | :-----------------: | :-------------------------------------------------------------------------------------------------------------------- |
-|                Szín |         Red         | The color that will be drawn.                                                                         |
-|           Vastagság |          5          | The width of the stroke.                                                                              |
-|          Vékonyítás | 0.4 | The effect of pressure on the stroke size. Set it to `0` for a constant stroke width. |
-|           Időtartam |          5          | The duration in seconds that the drawing will stay visible.                                           |
-| Elrejtés időtartama | 0.5 | How long the laser stroke takes to disappear.                                                         |
-|            Animáció |         Fade        | The animation used when the laser stroke disappears.                                                  |
+|         Tulajdonság |   Alapértelmezett   | Leírás                                                                                                             |
+| ------------------: | :-----------------: | :----------------------------------------------------------------------------------------------------------------- |
+|                Szín |        Piros        | A rajzoláshoz használt szín.                                                                       |
+|           Vastagság |          5          | Vastagság.                                                                                         |
+|          Vékonyítás | 0.4 | A nyomás hatása a vonalvastagságra. Állandó vonalvastagsághoz állítsa `0` értékre. |
+|           Időtartam |          5          | Ennyi másodpercig marad látható a rajz.                                                            |
+| Elrejtés időtartama | 0.5 | Mennyi idő alatt tűnjön el a lézervonás.                                                           |
+|            Animáció |    Elhalványulás    | A lézervonás eltűnésekor használt animáció.                                                        |
 
-## Animation modes
+## Animációs módok
 
-|    Mode | Leírás                                                              |
-| ------: | :------------------------------------------------------------------ |
-|    Fade | The stroke fades out after the duration has passed. |
-| Útvonal | The stroke disappears along the drawn path.         |
+|           Mód | Leírás                                                         |
+| ------------: | :------------------------------------------------------------- |
+| Elhalványulás | A megadott idő elteltével a vonás elhalványul. |
+|       Útvonal | A vonás a megrajzolt útvonal mentén tűnik el.  |

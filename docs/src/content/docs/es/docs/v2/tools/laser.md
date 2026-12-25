@@ -3,24 +3,24 @@ title: Herramienta láser
 ---
 
 Con esta herramienta se puede dibujar temporalmente sobre este papel. Después de un tiempo, el dibujo se desvanece.
-Add a new drawing to the paper to cancel the previous laser stroke.
+Dibuja algo nuevo en el papel para borrar el trazo láser anterior.
 
-For marks that should remain in the document, use the [Pen tool](../pen/) instead.
+Para que los trazos permanezcan en el documento, usa la [herramienta Pluma](../pen/).
 
 ## Configuración
 
-|        Propiedad |     Por defecto     | Descripción                                                                                                           |
-| ---------------: | :-----------------: | :-------------------------------------------------------------------------------------------------------------------- |
-|            Color |         Rojo        | The color that will be drawn.                                                                         |
-|  Ancho del trazo |          5          | The width of the stroke.                                                                              |
-|      Lanzamiento | 0.4 | The effect of pressure on the stroke size. Set it to `0` for a constant stroke width. |
-|         Duración |          5          | The duration in seconds that the drawing will stay visible.                                           |
-| Ocultar duración | 0.5 | How long the laser stroke takes to disappear.                                                         |
-|        Animación |         Fade        | The animation used when the laser stroke disappears.                                                  |
+|        Propiedad |     Por defecto     | Descripción                                                                                                             |
+| ---------------: | :-----------------: | :---------------------------------------------------------------------------------------------------------------------- |
+|            Color |         Rojo        | Color del trazo.                                                                                        |
+|  Ancho del trazo |          5          | Ancho del trazo.                                                                                        |
+|      Lanzamiento | 0.4 | Efecto de la presión en el grosor del trazo. Usa `0` para mantener un grosor constante. |
+|         Duración |          5          | Tiempo que el dibujo permanece visible, en segundos.                                                    |
+| Ocultar duración | 0.5 | Tiempo que tarda en desaparecer el trazo láser.                                                         |
+|        Animación |   Desvanecimiento   | Animación que se usa al desaparecer el trazo láser.                                                     |
 
-## Animation modes
+## Modos de animación
 
-| Mode | Descripción                                                         |
-| ---: | :------------------------------------------------------------------ |
-| Fade | The stroke fades out after the duration has passed. |
-| Ruta | The stroke disappears along the drawn path.         |
+|            Modo | Descripción                                                           |
+| --------------: | :-------------------------------------------------------------------- |
+| Desvanecimiento | El trazo se desvanece al terminar el tiempo indicado. |
+|            Ruta | El trazo desaparece siguiendo el recorrido dibujado.  |

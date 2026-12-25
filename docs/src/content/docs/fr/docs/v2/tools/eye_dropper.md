@@ -2,13 +2,13 @@
 title: Outil pipette
 ---
 
-:::note[⚡ Action tool]
+:::note[⚡ Outil d’action]
 
-This is a special action tool.
-It can't be selected permanently and will run the action immediately when you click on it.
+Cet outil spécial déclenche une action.
+Vous ne pouvez pas le sélectionner de façon permanente. Un clic suffit pour exécuter l’action immédiatement.
 
 :::
 
-Lorsque vous cliquez sur cet outil, vous pouvez trouver la couleur de l'élément cliqué. La couleur sera copiée dans le presse-papier. You can also choose colors directly with the [color picker](../../colors/).
+Lorsque vous cliquez sur cet outil, vous pouvez trouver la couleur de l'élément cliqué. La couleur sera copiée dans le presse-papier. Vous pouvez aussi choisir des couleurs directement dans le [sélecteur de couleurs](../../colors/).
 
-If used as a [temporary tool](../#temporary-tools), the color will be applied to the primary selected tool.
+Utilisée comme [outil temporaire](../#temporary-tools), la pipette applique la couleur à l’outil principal sélectionné.

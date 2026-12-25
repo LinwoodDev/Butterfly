@@ -1,74 +1,80 @@
 ---
-title: Label tool
+title: أداة «التسمية»
 ---
 
-With this tool you can add text, Markdown, or mathematical formulas into the infinite canvas.
+تتيح لك هذه الأداة إضافة نص أو Markdown أو صيغ رياضية إلى اللوحة اللانهائية.
 
-## Modes
+## الأوضاع
 
-The label tool can be used in different modes:
+يمكنك استخدام أداة التسمية في أوضاع مختلفة:
 
-|     Mode | الوصف                                           |
-| -------: | :---------------------------------------------- |
-|       نص | Adds plain text labels.         |
-| Markdown | Adds formatted Markdown labels. |
+|    الوضع | الوصف                                              |
+| -------: | :------------------------------------------------- |
+|       نص | يضيف تسميات بنص منسّق.             |
+| Markdown | يضيف تسميات منسّقة بصيغة Markdown. |
 
-## Mathematics
+## اختصارات لوحة المفاتيح
 
-You can write mathematical formulas instead of drawing them by using the text label tool.
+استخدم `Ctrl+B` للخط العريض، و`Ctrl+I` للخط المائل، و`Ctrl+Shift+X` للنص المشطوب.
+في وضع النص، استخدم `Ctrl+U` للتسطير. راجع [اختصارات التسميات](../../shortcuts/#editing-a-label)
+لمعرفة اختصارات المحاذاة وMarkdown وكيفية تغيير تعيينات المفاتيح.
 
-The text label tool supports **LaTeX** for defining mathematical formulas.
+## الرياضيات
 
-## What is LaTeX?
+يمكنك كتابة الصيغ الرياضية بدلًا من رسمها باستخدام أداة التسمية النصية.
 
-LaTeX is a markup language that has many features. You can use it to **write** mathematical formulas in Butterfly.
+تدعم أداة التسمية النصية **LaTeX** لكتابة الصيغ الرياضية.
 
-### Why should I write math equations when I can draw them?
+## ما هو LaTeX؟
 
-It is up to you, but sometimes a properly formatted mathematical expression is preferred over handwriting.
+LaTeX لغة ترميز غنية بالميزات. يمكنك استخدامها **لكتابة** الصيغ الرياضية في Butterfly.
 
-## How do I apply LaTeX?
+### لماذا أكتب المعادلات إذا كنت أستطيع رسمها؟
 
-To apply LaTeX to the text you have written, select the text and then press the math symbol in the toolbar.
+الخيار لك، لكن قد تفضّل أحيانًا تعبيرًا رياضيًا منسّقًا بدقة على الكتابة اليدوية.
 
-You need to follow LaTeX syntax for this to work.
+## كيف أطبّق LaTeX؟
 
-## LaTeX syntax
+لتطبيق LaTeX على ما كتبته، حدّد النص ثم اضغط على رمز الرياضيات في شريط الأدوات.
 
-To start using LaTeX, you need to know its syntax.
+يجب اتّباع قواعد كتابة LaTeX لنجاح ذلك.
 
-A backslash (`\`) must precede any LaTeX command to indicate it is a command.
+## صياغة LaTeX
 
-An example command is `\int_{7}^{6}`, which is used to show the integral symbol:
+للبدء باستخدام LaTeX، عليك معرفة قواعد كتابتها.
+
+يجب أن تسبق كل أمر في LaTeX شرطة مائلة معكوسة (`\`) لتمييزه كأمر.
+
+من أمثلة الأوامر `\int_{7}^{6}`، ويُستخدم لإظهار رمز التكامل:
 
 $$
 \int_{7}^{6}
 $$
 
-### Useful commands
+### أوامر مفيدة
 
-| Command                                      | الوصف                                                                            | Example                                                             | Example command                           |
-| -------------------------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ----------------------------------------- |
-| `\sqrt[n]{arg}`                             | Square root symbol, or nth root                                                  | $\sqrt[3]{x+1}$ | `\sqrt[3]{x+1}`                          |
-| `\frac{num}{den}`                           | Fraction with numerator and denominator                                          | $\frac{a+1}{b-1}$                                                   | `\frac{a+1}{b-1}`                        |
-| `\stackrel{a}{b}`                           | Places something (`a`) above another (`b`) | $\stackrel{!}{=}$                                                   | `\stackrel{!}{=}`                        |
-| `\left<delimiter>` and `\right<delimiter>` | Scaling delimiters. `\left` must be paired with a `\right`     | $\left( \frac{x}{2} \right)$                     | `\left( \frac{x}{2} \right)`           |
-| `\sum_{lower}^{upper}`                      | Summation symbol with limits                                                     | $\sum_{i=1}^{n} i$                             | `\sum_{i=1}^{n} i`                       |
-| `\mid`                                      | Vertical bar as relation, such as “divides” or conditional                       | $a\mid b$                                                           | `a\mid b`                                |
-| `\prod_{lower}^{upper}`                     | Product symbol with limits                                                       | $\prod_{k=1}^{m} k$                            | `\prod_{k=1}^{m} k`                      |
-| `\int_{a}^{b}`                              | Integral with limits                                                             | $\int_{0}^{1} x^2\,dx$                        | `\int_{0}^{1} x^2\,dx`                  |
-| `\langle` and `\rangle`                    | Angle brackets for inner products or tuples                                      | $\langle v,w\rangle$                                                | `\langle v,w\rangle`                    |
-| `\in` and `\notin`                         | Set membership or not membership                                                 | $x\in A$, $y\notin B$                                               | `x\in A`, `y\notin B`                   |
-| `\forall` and `\exists`                    | Universal or existential quantifiers                                             | $\forall x\in\mathbb{R},\ \exists y$                                | `\forall x\in\mathbb{R},\ \exists y` |
-| `\to`                                       | Right arrow for functions or limits                                              | $f:A\to B$, $x_n\to x$         | `f:A\to B`, `x_n\to x`                  |
+| أمر                                        | الوصف                                                                | مثال                                                                | مثال على أمر                              |
+| ------------------------------------------ | -------------------------------------------------------------------- | ------------------------------------------------------------------- | ----------------------------------------- |
+| `\sqrt[n]{arg}`                           | رمز الجذر التربيعي أو الجذر من الرتبة n                              | $\sqrt[3]{x+1}$ | `\sqrt[3]{x+1}`                          |
+| `\frac{num}{den}`                         | كسر ببسط ومقام                                                       | $\frac{a+1}{b-1}$                                                   | `\frac{a+1}{b-1}`                        |
+| `\stackrel{a}{b}`                         | يضع عنصرًا (`a`) فوق آخر (`b`) | $\stackrel{!}{=}$                                                   | `\stackrel{!}{=}`                        |
+| `\left<delimiter>` و `\right<delimiter>` | تغيير حجم المحدّدات. يجب إقران `\left` بـ `\right` | $\left( \frac{x}{2} \right)$                     | `\left( \frac{x}{2} \right)`           |
+| `\sum_{lower}^{upper}`                    | رمز المجموع مع الحدّين                                               | $\sum_{i=1}^{n} i$                             | `\sum_{i=1}^{n} i`                       |
+| `\mid`                                    | خط رأسي يعبّر عن علاقة، مثل القسمة دون باقٍ أو الشرط                 | $a\mid b$                                                           | `a\mid b`                                |
+| `\prod_{lower}^{upper}`                   | رمز حاصل الضرب مع الحدّين                                            | $\prod_{k=1}^{m} k$                            | `\prod_{k=1}^{m} k`                      |
+| `\int_{a}^{b}`                            | تكامل مع الحدّين                                                     | $\int_{0}^{1} x^2\,dx$                        | `\int_{0}^{1} x^2\,dx`                  |
+| `\langle` و `\rangle`                    | قوسان زاويّان للضرب الداخلي أو الصفوف المرتبة                        | $\langle v,w\rangle$                                                | `\langle v,w\rangle`                    |
+| `\in` و `\notin`                         | الانتماء إلى مجموعة أو عدم الانتماء إليها                            | $x\in A$, $y\notin B$                                               | `x\in A`, `y\notin B`                   |
+| `\forall` و `\exists`                    | الكمّ الكلي أو الوجودي                                               | $\forall x\in\mathbb{R},\ \exists y$                                | `\forall x\in\mathbb{R},\ \exists y` |
+| `\to`                                     | سهم إلى اليمين للدوال أو النهايات                                    | $f:A\to B$, $x_n\to x$         | `f:A\to B`, `x_n\to x`                  |
 
 ## الإعدادات
 
-|         الممتلكات | الافتراضي | الوصف                                                                                  |
-| ----------------: | :-------: | :------------------------------------------------------------------------------------- |
-|              Mode |     نص    | The label mode. Available modes are Text and Markdown. |
-|           الأمامي |    أسود   | The text color.                                                        |
-|          الشفافية |    255    | Opacity of the foreground color.                                       |
-|              مقاس |     2     | The scale of the label.                                                |
-| يتغير حسب التكبير |    خاطئ   | Changes the label size based on the zoom level.                        |
-|       Style sheet |  لا شَيْء | The style sheet used for the label.                                    |
+|           الخاصية | الافتراضي | الوصف                                                                             |
+| ----------------: | :-------: | :-------------------------------------------------------------------------------- |
+|             الوضع |     نص    | وضع التسمية. الوضعان المتاحان هما النص وMarkdown. |
+|           الأمامي |    أسود   | لون النص.                                                         |
+|          الشفافية |    255    | عتامة لون المقدمة.                                                |
+|              مقاس |     2     | مقياس التسمية.                                                    |
+| يتغير حسب التكبير |   false   | يغيّر حجم التسمية حسب مستوى التكبير.                              |
+|      ورقة الأنماط |  لا شَيْء | ورقة الأنماط المستخدمة للتسمية.                                   |

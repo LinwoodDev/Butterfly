@@ -2,31 +2,31 @@
 title: Şablonlar
 ---
 
-In Butterfly, templates are a helpful way to make a document a starting point for quick use.
+Butterfly’da şablonlar sayesinde bir belgeyi temel alarak hızla yeni belgeler oluşturabilirsiniz.
 
-For example, if you like having a [highlighter](../tools/pen/) and a dotted [background](../background/) when taking notes, you can use templates to quickly apply the tools you need and the specific background you like.
+Örneğin not alırken [fosforlu kalem](../tools/pen/) ve noktalı [arka plan](../background/) kullanmayı seviyorsanız bir şablonla istediğiniz araçları ve arka planı hızla uygulayabilirsiniz.
 
-## What do templates store?
+## Şablonlarda neler saklanır?
 
-Templates are basically documents that you use as a starting point.
+Şablon, başlangıç noktası olarak kullandığınız bir belgedir.
 
-They store everything a normal document does, including:
+Şablonlar, normal bir belgenin tüm içeriğini saklar. Buna şunlar da dahildir.
 
-- [Tools](../tools/)
-- Document Content like pictures, drawings, strokes, etc.
-- The settings for each tool
-- [Layers](../layers/)
-- [Areas](../areas/)
-- [Pages](../pages/)
+- [Araçlar](../tools/)
+- Resimler, çizimler ve kalem izleri gibi belge içeriği
+- Her aracın ayarları
+- [Katmanlar](../layers/)
+- [Alanlar](../areas/)
+- [Sayfalar](../pages/)
 
-## How to make a template?
+## Nasıl şablon oluşturabilirim?
 
-Make a note with the content, tools, pages, and background you want to reuse. Open the Butterfly menu, choose **Templates**, then select **Create** in the template dialog. Enter a name. The file name and directory fields are optional; use them if you want to control how the template is stored.
+Yeniden kullanmak istediğiniz içeriği, araçları, sayfaları ve arka planı içeren bir not oluşturun. Butterfly menüsünden **Şablonlar** seçeneğini, ardından şablon penceresinde **Oluştur** seçeneğini seçin. Bir ad girin. Dosya adı ve dizin alanları isteğe bağlıdır. Şablonun nerede ve hangi adla saklanacağını belirlemek için bu alanları doldurun.
 
-When creating another note, select a template from the Home view's Quickstart section or choose **Templates** from the Butterfly menu in an open document. Creating a note from a template makes a separate document, so later edits to that note do not change the template.
+Yeni bir not oluştururken ana ekrandaki Hızlı Başlangıç bölümünden bir şablon seçin veya açık bir belgede Butterfly menüsünden **Şablonlar** seçeneğini seçin. Şablondan oluşturduğunuz not ayrı bir belgedir. Notta daha sonra yaptığınız değişiklikler şablonu etkilemez.
 
-The template dialog can switch storage connections and export templates as packaged or raw Butterfly files. You can also select multiple user templates to export or delete them.
+Şablon penceresinde depolama bağlantıları arasında geçiş yapabilir ve şablonları paketlenmiş veya ham Butterfly dosyaları olarak dışa aktarabilirsiniz. Birden fazla kullanıcı şablonunu seçip dışa aktarabilir veya silebilirsiniz.
 
-## Where can I find more templates?
+## Daha fazla şablonu nerede bulabilirim?
 
-Export a template from the template dialog to share it as a Butterfly file. You can also share templates with the community through [Matrix or Discord](/community/).
+Bir şablonu Butterfly dosyası olarak paylaşmak için şablon penceresinden dışa aktarın. Şablonları [Matrix veya Discord](/community/) üzerinden toplulukla da paylaşabilirsiniz.

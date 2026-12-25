@@ -20,29 +20,29 @@ title: 常见问题
 
 > [#270](https://github.com/LinwoodDev/Butterfly/issues/270)
 
-See [Stylus support](/docs/v2/stylus-support/) for current behavior and workarounds.
+当前行为和临时解决方案请参阅[手写笔支持](/docs/v2/stylus-support/)。
 
 我使用流体框架提供的输入。查看相关issue: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846)
 
-### Butterfly is slow
+### Butterfly 运行缓慢
 
-Butterfly is optimized every update, but sometimes the problem could be from your device.
+Butterfly 在每次更新时都会优化，但有时问题可能出在设备上。
 
-1. First, turn off your device's power saver mode.
-2. Then, set your screen refresh rate to its highest available (if supported by your device)
+1. 首先，关闭设备的省电模式。
+2. 然后，如果设备支持，将屏幕刷新率调至最高。
 
-This allows Butterfly to refresh faster and feel more responsive.
+这样可以让 Butterfly 更快地刷新画面，响应更灵敏。
 
-If these steps dont help, please dont hesitate to complain in Matrix (recommended), Discord, or in Github.
+如果这些步骤无效，欢迎在 Matrix（推荐）、Discord 或 GitHub 上反馈问题。
 
-### Butterfly restarts in the background
+### Butterfly 在后台重新启动
 
-Disable battery optimization for Butterfly.  
-Battery optimizations prevent apps from running normally in the background to save power.
+关闭 Butterfly 的电池优化。
+为了省电，电池优化会限制应用在后台正常运行。
 
-Samsung, among other brands, usually put heavy battery restrictions on apps that crash frequently or overheat the device.
+三星等品牌通常会严格限制经常崩溃或导致设备过热的应用耗电。
 
-If you dont know how to disable battery optimization for Butterfly, this website may help: [Dont kill my app!](https://dontkillmyapp.com/)
+如需了解如何为 Butterfly 关闭电池优化，请参阅 [Don’t kill my app!](https://dontkillmyapp.com/)。
 
 ### iOS支持
 
@@ -56,10 +56,9 @@ Butterfly在iOS下有预览版。点击此[链接](https://butterfly.linwood.dev
 
 > [#238](https://github.com/LinwoodDev/Butterfly/issues/238)
 
-See [Stylus support](/docs/v2/stylus-support/) for current behavior, settings, and issue links.
+当前行为、设置和问题链接请参阅[手写笔支持](/docs/v2/stylus-support/)。
 
-我使用流体框架提供的输入。
-There are already issues to track it:
-Linux: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
+我使用流体框架提供的输入。可在以下问题中跟踪进度：
+Linux：[flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
 
 这些问题比以前更长。网络版本现在应该很好。

@@ -2,26 +2,26 @@
 title: Páginas
 ---
 
-Pages are a way to organize your notes by allowing separate infinite canvases to be contained in a single document.
+Las páginas organizan las notas en varios lienzos infinitos independientes dentro de un mismo documento.
 
 :::note
 
-Pages are **not** used to create regions on the infinite canvas. To create canvas regions, use [Areas](../areas).
+Las páginas **no** sirven para delimitar regiones del lienzo infinito. Para delimitar regiones del lienzo, usa las [áreas](../areas).
 
 :::
 
-## Open and create pages
+## Abrir y crear páginas
 
-Open **Pages** from the Butterfly menu or the navigator. Select a page in the list to open it. The create bar offers four positions for a new page: before or after the current page, first, or last.
+Abre **Páginas** desde el menú de Butterfly o el navegador. Selecciona una página de la lista para abrirla. La barra de creación permite insertar una página antes o después de la actual, al principio o al final.
 
-Each page has its own canvas. Switch between pages to keep separate parts of a note together in one Butterfly document. To mark a location _within_ a page, use a [waypoint](../waypoints/) instead.
+Cada página tiene su propio lienzo. Distribuye las partes de una nota en varias páginas dentro de un mismo documento de Butterfly. Para marcar una ubicación _dentro_ de una página, usa un [punto de referencia](../waypoints/).
 
-## Organize pages
+## Organizar páginas
 
-Drag a page in the list to change its order. Open a page's menu to duplicate it, select it, or delete it. You can also edit its name directly in the list. The current page cannot be deleted from its own menu.
+Arrastra una página en la lista para cambiarla de posición. Abre el menú de una página para duplicarla, seleccionarla o eliminarla. También puedes cambiarle el nombre directamente en la lista. No se puede eliminar la página actual desde su propio menú.
 
-To create folders of pages, add a `/` in the name of a page, such as `Chapter 1/Notes`. The Pages navigator shows **Chapter 1** as a folder. Open that folder to reach **Notes**, and use the location field or up button to move between folders. Renaming a page with another slash path moves it within the page list.
+Para crear carpetas de páginas, escribe una barra `/` en el nombre de una página, como `Capítulo 1/Notas`. El navegador de páginas muestra **Capítulo 1** como una carpeta. Abre la carpeta para acceder a **Notas**. Usa el campo de ubicación o el botón Subir para cambiar de carpeta. Si cambias el nombre de la página indicando otra ruta con barras, se moverá dentro de la lista.
 
-For bulk operations, select a page from its menu or long press it to enter selection mode. You can then select more pages and delete the selection. The page number toggle shows internal page numbers and enables the range field for selecting pages by number.
+Para operar con varias páginas, selecciona una desde su menú o mantenla pulsada para activar el modo de selección. Después puedes seleccionar más páginas y eliminar toda la selección. El interruptor de numeración muestra los números internos y activa el campo de intervalo para seleccionar páginas por número.
 
-If you need fixed regions for [PDF export](../exporting/#export-a-pdf) or want to restrict edits to part of a canvas, use [areas](../areas/) within a page.
+Para fijar regiones para [exportar a PDF](../exporting/#export-a-pdf) o limitar la edición a una parte del lienzo, usa [áreas](../areas/) dentro de la página.

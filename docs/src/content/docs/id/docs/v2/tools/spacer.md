@@ -1,11 +1,11 @@
 ---
-title: Spacer tool
+title: Alat «Spasi»
 ---
 
-With this tool you can add space between elements by dragging where you want to add space. Note that [Areas](../../areas) are not affected by this tool. Only their content is.
+Dengan alat ini, Anda dapat menambahkan ruang antarelemen dengan menyeret di lokasi yang diinginkan. Alat ini tidak memengaruhi [area](../../areas) itu sendiri. Hanya isinya yang terpengaruh.
 
-## Configuration
+## Pengaturan
 
-| Property  | Default    | Deskripsi                                                                      |
-| --------- | ---------- | ------------------------------------------------------------------------------ |
-| Direction | Horizontal | Choose whether the tool adds space horizontally or vertically. |
+| Properti | Bawaan   | Deskripsi                                                                       |
+| -------- | -------- | ------------------------------------------------------------------------------- |
+| Arah     | Mendatar | Pilih apakah alat menambah ruang secara mendatar atau vertikal. |

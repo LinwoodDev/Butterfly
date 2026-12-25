@@ -1,297 +1,241 @@
 ---
-title: Importing from Microsoft OneNote
+title: นำเข้าจาก Microsoft OneNote
 ---
 
 :::note
-This feature is only available in Butterfly 2.6.0-beta.1 and later.
+ฟีเจอร์นี้ใช้ได้เฉพาะใน Butterfly 2.6.0-beta.1 ขึ้นไป
 :::
 
-Butterfly can convert Microsoft OneNote sections and packaged notebooks into
-Butterfly documents.
+Butterfly แปลงส่วนต่าง ๆ และสมุดบันทึกที่บรรจุเป็นแพ็กเกจของ Microsoft OneNote เป็นเอกสาร Butterfly ได้
 
-## Supported file types
+## ประเภทไฟล์ที่รองรับ
 
-Butterfly supports these OneNote formats:
+Butterfly รองรับรูปแบบ OneNote ต่อไปนี้
 
-- `.one` — a single OneNote section
-- `.onepkg` — a packaged OneNote notebook containing multiple sections and
-  section groups
+- `.one` — ส่วนเดียวของ OneNote
+- `.onepkg` — สมุดบันทึก OneNote ที่บรรจุเป็นแพ็กเกจ รวมหลายส่วนและกลุ่มส่วน
 
-For transferring an entire notebook, `.onepkg` is usually the most convenient
-format. Use `.one` when you only want to transfer one section.
+หากต้องการย้ายทั้งสมุดบันทึก โดยทั่วไป `.onepkg` เป็นรูปแบบที่สะดวกที่สุด ใช้ `.one` เมื่อต้องการย้ายเพียงส่วนเดียว
 
-Butterfly does not currently import loose `.onetoc2` files or a ZIP file
-downloaded from OneNote for the web directly.
+ขณะนี้ Butterfly ยังนำเข้าไฟล์ `.onetoc2` แยกเดี่ยวหรือไฟล์ ZIP ที่ดาวน์โหลดจาก OneNote สำหรับเว็บโดยตรงไม่ได้
 
 :::note
-Keep the original OneNote files until you have reviewed the imported document.
-Importing is a conversion, and some OneNote features cannot be represented
-exactly in Butterfly.
+เก็บไฟล์ OneNote ต้นฉบับไว้จนกว่าจะตรวจสอบเอกสารที่นำเข้าแล้ว
+การนำเข้าต้องแปลงข้อมูล และ Butterfly อาจแสดงฟีเจอร์บางอย่างของ OneNote ได้ไม่ตรงตามต้นฉบับ
 :::
 
-## Exporting from the OneNote desktop app
+## การส่งออกจากแอป OneNote บนเดสก์ท็อป
 
-The instructions below apply to the OneNote desktop application on Windows,
-as included with Microsoft 365 and recent desktop versions of Microsoft
-Office.
+คำแนะนำด้านล่างใช้กับแอป OneNote บนเดสก์ท็อป Windows ที่มาพร้อม Microsoft 365 และ Microsoft Office รุ่นใหม่สำหรับเดสก์ท็อป
 
-Before exporting, allow OneNote to finish synchronizing the notebook. This is
-especially important for notebooks stored in OneDrive or SharePoint.
+ก่อนส่งออก ให้รอจน OneNote ซิงค์สมุดบันทึกเสร็จ ขั้นตอนนี้สำคัญเป็นพิเศษสำหรับสมุดบันทึกที่เก็บใน OneDrive หรือ SharePoint
 
-### Exporting an entire notebook
+### การส่งออกทั้งสมุดบันทึก
 
-1. Open the notebook in the OneNote desktop application.
-2. Select **File** in the upper-left corner.
-3. Select **Export**.
-4. Under **Export Current**, select **Notebook**.
-5. Under **Select Format**, select **OneNote Package (`*.onepkg`)**.
-6. Select **Export**.
-7. Choose a local folder and enter a name for the exported file.
-8. Select **Save**.
+1. เปิดสมุดบันทึกในแอป OneNote บนเดสก์ท็อป
+2. เลือก **ไฟล์** ที่มุมซ้ายบน
+3. เลือก **ส่งออก**
+4. ใน **ส่งออกปัจจุบัน** เลือก **สมุดบันทึก**
+5. ใน **เลือกรูปแบบ** เลือก **แพ็กเกจ OneNote (`*.onepkg`)**
+6. เลือก **ส่งออก**
+7. เลือกโฟลเดอร์ในเครื่องแล้วป้อนชื่อไฟล์ที่จะส่งออก
+8. เลือก **บันทึก**
 
-You can now import the resulting `.onepkg` file into Butterfly.
+ตอนนี้คุณนำเข้าไฟล์ `.onepkg` ที่ได้ลงใน Butterfly ได้แล้ว
 
-The package contains the notebook's sections and section groups. Butterfly
-uses this structure when naming and organizing the imported pages.
+แพ็กเกจนี้มีส่วนและกลุ่มส่วนต่าง ๆ ของสมุดบันทึก Butterfly ใช้โครงสร้างนี้ตั้งชื่อและจัดระเบียบหน้าที่นำเข้า
 
 :::note
-The available formats can differ between OneNote versions. If **OneNote
-Package (`*.onepkg`)** is not shown, export the sections separately as `.one`
-files using the instructions below.
+รูปแบบที่มีให้เลือกอาจต่างกันในแต่ละเวอร์ชันของ OneNote หากไม่เห็น **แพ็กเกจ OneNote (`*.onepkg`)** ให้ส่งออกแต่ละส่วนแยกเป็นไฟล์ `.one` ตามคำแนะนำด้านล่าง
 :::
 
-### Exporting a single section
+### การส่งออกส่วนเดียว
 
-1. Open the notebook in the OneNote desktop application.
+1. เปิดสมุดบันทึกในแอป OneNote บนเดสก์ท็อป
 
-2. Select the section that you want to export.
+2. เลือกส่วนที่ต้องการส่งออก
 
-3. Select **File**.
+3. เลือก **ไฟล์**
 
-4. Select **Export**.
+4. เลือก **ส่งออก**
 
-5. Under **Export Current**, select **Section**.
+5. ใน **ส่งออกปัจจุบัน** เลือก **ส่วน**
 
-6. Under **Select Format**, select **OneNote Section (`*.one`)**.
+6. ใน **เลือกรูปแบบ** เลือก **ส่วน OneNote (`*.one`)**
 
-   Depending on your OneNote version, this option may be named
-   **OneNote 2010–2016 Section (`*.one`)**.
+   ตัวเลือกนี้อาจชื่อ **ส่วน OneNote 2010–2016 (`*.one`)** ขึ้นอยู่กับเวอร์ชัน OneNote
 
-7. Select **Export**.
+7. เลือก **ส่งออก**
 
-8. Choose a local folder and enter a name for the section.
+8. เลือกโฟลเดอร์ในเครื่องแล้วป้อนชื่อส่วน
 
-9. Select **Save**.
+9. เลือก **บันทึก**
 
-Repeat these steps for every section that you want to move to Butterfly.
+ทำซ้ำทุกขั้นตอนกับแต่ละส่วนที่ต้องการย้ายไป Butterfly
 
-Exporting sections individually does not preserve the complete notebook
-hierarchy in one file. Each `.one` file is imported separately.
+การส่งออกแยกทีละส่วนจะไม่เก็บโครงสร้างสมุดบันทึกทั้งหมดไว้ในไฟล์เดียว ต้องนำเข้าไฟล์ `.one` แต่ละไฟล์แยกกัน
 
-### Do not export as PDF for a OneNote import
+### อย่าส่งออกเป็น PDF หากต้องการนำเข้าแบบ OneNote
 
-The OneNote export screen also offers formats such as PDF and XPS. These
-formats contain a rendered copy of the pages rather than their original
-OneNote structure.
+หน้าจอส่งออกของ OneNote มีรูปแบบอื่นให้เลือกด้วย เช่น PDF และ XPS รูปแบบเหล่านี้เก็บสำเนาหน้าที่เรนเดอร์แล้ว จึงไม่มีโครงสร้าง OneNote ดั้งเดิม
 
-Choose `.one` or `.onepkg` when you want Butterfly to convert editable content
-such as text, handwriting, images, tables, and attachments.
+เลือก `.one` หรือ `.onepkg` หากต้องการให้ Butterfly แปลงเนื้อหาที่แก้ไขได้ เช่น ข้อความ ลายมือ รูปภาพ ตาราง และไฟล์แนบ
 
-Use PDF import only when a visual, non-editable representation of the OneNote
-pages is sufficient.
+ใช้การนำเข้า PDF เฉพาะเมื่อต้องการเพียงภาพหน้า OneNote ที่แก้ไขไม่ได้
 
-## Alternative: downloading a notebook from OneNote for the web
+## อีกวิธีหนึ่งคือดาวน์โหลดสมุดบันทึกจาก OneNote สำหรับเว็บ
 
-Microsoft also provides a notebook download through OneNote for the web.
+Microsoft มีตัวเลือกดาวน์โหลดสมุดบันทึกผ่าน OneNote สำหรับเว็บด้วย
 
-This method is currently limited to notebooks stored in a personal OneDrive
-account. It is not available for notebooks stored in a work or school
-OneDrive account or in SharePoint.
+ปัจจุบันวิธีนี้ใช้ได้เฉพาะสมุดบันทึกที่เก็บในบัญชี OneDrive ส่วนตัว ใช้ไม่ได้กับสมุดบันทึกที่เก็บในบัญชี OneDrive ของที่ทำงานหรือสถานศึกษา หรือใน SharePoint
 
-1. Open OneNote for the web in a browser.
-2. Find the notebook in the notebook list.
-3. Right-click the notebook.
-4. Select **Export notebook**.
-5. Confirm the export.
-6. Wait for the notebook to be downloaded.
-7. Extract the downloaded ZIP archive.
+1. เปิด OneNote สำหรับเว็บในเบราว์เซอร์
+2. ค้นหาสมุดบันทึกในรายการสมุดบันทึก
+3. คลิกขวาที่สมุดบันทึก
+4. เลือก **ส่งออกสมุดบันทึก**
+5. ยืนยันการส่งออก
+6. รอให้ดาวน์โหลดสมุดบันทึกเสร็จ
+7. แตกไฟล์ ZIP ที่ดาวน์โหลดมา
 
-The extracted notebook usually contains individual `.one` section files and
-an `.onetoc2` table-of-contents file.
+เมื่อแตกไฟล์แล้ว โดยทั่วไปจะพบไฟล์ `.one` ของแต่ละส่วนและไฟล์สารบัญ `.onetoc2`
 
-Butterfly cannot currently import the downloaded ZIP archive or the
-`.onetoc2` file directly. Import the contained `.one` section files one at a
-time.
+ขณะนี้ Butterfly ยังนำเข้าไฟล์ ZIP ที่ดาวน์โหลดมาหรือไฟล์ `.onetoc2` โดยตรงไม่ได้ ให้นำเข้าไฟล์ `.one` ของแต่ละส่วนทีละไฟล์
 
-For a complete notebook import that preserves more of its hierarchy, prefer a
-`.onepkg` export from the Windows desktop application when that option is
-available.
+หากต้องการนำเข้าทั้งสมุดบันทึกและคงโครงสร้างไว้ให้มากขึ้น แนะนำให้ส่งออกเป็น `.onepkg` จากแอปเดสก์ท็อป Windows หากมีตัวเลือกนี้
 
-## Importing the file into Butterfly
+## การนำเข้าไฟล์ใน Butterfly
 
-1. Open Butterfly.
-2. Open an existing Butterfly document or create a new one.
-3. Open the **Add** dialog.
-4. Select **OneNote**.
-5. Choose the exported `.one` or `.onepkg` file.
-6. Wait while Butterfly reads and converts the file.
-7. Complete any dialogs concerning embedded XPS printouts.
-8. Review the imported pages.
+1. เปิด Butterfly
+2. เปิดเอกสาร Butterfly ที่มีอยู่หรือสร้างเอกสารใหม่
+3. เปิดกล่องโต้ตอบ **เพิ่ม**
+4. เลือก **OneNote**
+5. เลือกไฟล์ `.one` หรือ `.onepkg` ที่ส่งออกไว้
+6. รอให้ Butterfly อ่านและแปลงไฟล์
+7. ทำตามขั้นตอนในกล่องโต้ตอบเกี่ยวกับเอกสารพิมพ์ XPS ที่ฝังไว้ให้ครบ
+8. ตรวจสอบหน้าที่นำเข้า
 
-A `.one` file imports one section. A `.onepkg` file can contain multiple
-sections and section groups.
+ไฟล์ `.one` ใช้นำเข้าหนึ่งส่วน ไฟล์ `.onepkg` อาจมีหลายส่วนและหลายกลุ่มส่วน
 
-Butterfly creates a page for each supported OneNote page and attempts to
-preserve supported content, including:
+Butterfly จะสร้างหน้าสำหรับแต่ละหน้า OneNote ที่รองรับ และพยายามเก็บเนื้อหาที่รองรับไว้ รวมถึง
 
-- Text and basic rich-text formatting
-- Handwriting and ink strokes
-- Images
-- Tables
-- Attached files
-- Printed document pages, when their XPS data can be converted to PDF
+- ข้อความและการจัดรูปแบบข้อความพื้นฐาน
+- ลายมือและเส้นหมึก
+- รูปภาพ
+- ตาราง
+- ไฟล์แนบ
+- หน้าเอกสารพิมพ์ที่แปลงข้อมูล XPS เป็น PDF ได้
 
-Section and section-group names are used as part of the imported Butterfly
-page paths.
+ชื่อส่วนและกลุ่มส่วนจะกลายเป็นส่วนหนึ่งของเส้นทางหน้าที่นำเข้าใน Butterfly
 
-## Import limitations
+## ข้อจำกัดในการนำเข้า
 
-OneNote and Butterfly use different document models. The importer therefore
-cannot guarantee a pixel-perfect or fully editable copy of every page.
+OneNote กับ Butterfly ใช้โครงสร้างเอกสารต่างกัน ตัวนำเข้าจึงไม่อาจรับประกันได้ว่าสำเนาทุกหน้าจะตรงต้นฉบับทุกพิกเซลหรือแก้ไขได้ทั้งหมด
 
-After importing, check in particular:
+หลังนำเข้า ให้ตรวจสอบรายการต่อไปนี้เป็นพิเศษ
 
-- Text positioning and wrapping
-- Fonts that are not installed on the current device
-- Complex formatting
-- Tables and nested content
-- Equations and uncommon OneNote objects
-- Embedded files
-- Page backgrounds
-- Printed documents
-- Internal links between OneNote pages
-- Password-protected or encrypted sections
+- ตำแหน่งข้อความและการตัดบรรทัด
+- แบบอักษรที่ไม่ได้ติดตั้งบนอุปกรณ์ปัจจุบัน
+- การจัดรูปแบบที่ซับซ้อน
+- ตารางและเนื้อหาที่ซ้อนกัน
+- สมการและวัตถุ OneNote ที่ไม่ค่อยใช้
+- ไฟล์ฝังตัว
+- พื้นหลังของหน้า
+- เอกสารที่พิมพ์
+- ลิงก์ภายในระหว่างหน้า OneNote
+- ส่วนที่ป้องกันด้วยรหัสผ่านหรือเข้ารหัส
 
-Unsupported or unknown OneNote objects may be omitted. Parser warnings may
-also be stored with the imported document or page.
+วัตถุ OneNote ที่ไม่รองรับหรือไม่รู้จักอาจถูกละไว้ คำเตือนจากตัวแยกวิเคราะห์อาจถูกเก็บไว้กับเอกสารหรือหน้าที่นำเข้าด้วย
 
-For large notebooks, importing can take some time. Notebooks containing many
-images, attachments, or printed documents also require more memory and disk
-space.
+การนำเข้าสมุดบันทึกขนาดใหญ่อาจใช้เวลาสักครู่ สมุดบันทึกที่มีรูปภาพ ไฟล์แนบ หรือเอกสารพิมพ์จำนวนมากยังต้องใช้หน่วยความจำและพื้นที่ดิสก์มากขึ้น
 
-## Printed documents and XPS files
+## เอกสารพิมพ์และไฟล์ XPS
 
-OneNote may store inserted file printouts as XPS files. Butterfly displays
-these printouts as PDF elements, so the XPS data must first be converted to
-PDF.
+OneNote อาจเก็บสำเนาไฟล์ที่แทรกในรูปเอกสารพิมพ์เป็นไฟล์ XPS Butterfly แสดงเอกสารพิมพ์เหล่านี้เป็นองค์ประกอบ PDF จึงต้องแปลงข้อมูล XPS เป็น PDF ก่อน
 
-### Automatic conversion
+### การแปลงอัตโนมัติ
 
-On native desktop platforms, Butterfly first tries to run the following
-command:
+ในแอปเดสก์ท็อปที่ติดตั้งบนเครื่อง Butterfly จะลองเรียกคำสั่งต่อไปนี้ก่อน
 
 ```text
 xpstopdf
 ```
 
-Automatic conversion only works when `xpstopdf` is installed and available
-through the system's `PATH`.
+การแปลงอัตโนมัติจะทำงานเมื่อติดตั้ง `xpstopdf` และเรียกใช้ได้ผ่าน `PATH` ของระบบเท่านั้น
 
-When the command is missing or conversion fails, Butterfly opens the manual
-conversion workflow.
+หากไม่พบคำสั่งหรือแปลงไม่สำเร็จ Butterfly จะเปิดขั้นตอนแปลงด้วยตนเอง
 
-Automatic XPS conversion is unavailable in the web version of Butterfly.
+Butterfly รุ่นเว็บแปลง XPS อัตโนมัติไม่ได้
 
-### Manual conversion
+### การแปลงด้วยตนเอง
 
-When Butterfly asks you to convert an XPS printout manually:
+เมื่อ Butterfly ขอให้คุณแปลงเอกสารพิมพ์ XPS ด้วยตนเอง ให้ทำดังนี้
 
-1. Select **Convert manually**.
-2. Select **Export XPS**.
-3. Save the exported `.xps` file somewhere you can find it.
-4. Convert the XPS file to PDF using an external application.
-5. Return to Butterfly.
-6. Select **Select converted PDF**.
-7. Select the corresponding PDF file.
+1. เลือก **แปลงด้วยตนเอง**
+2. เลือก **ส่งออก XPS**
+3. บันทึกไฟล์ `.xps` ที่ส่งออกไว้ในที่ที่หาได้ง่าย
+4. ใช้แอปภายนอกแปลงไฟล์ XPS เป็น PDF
+5. กลับไปที่ Butterfly
+6. เลือก **เลือก PDF ที่แปลงแล้ว**
+7. เลือกไฟล์ PDF ที่ตรงกัน
 
-Butterfly verifies that the selected file appears to be a valid PDF before
-continuing the import.
+Butterfly จะตรวจสอบว่าไฟล์ที่เลือกมีลักษณะเป็น PDF ที่ถูกต้องก่อนนำเข้าต่อ
 
-Canceling the file picker returns to the conversion dialog and does not cancel
-the complete OneNote import.
+หากยกเลิกการเลือกไฟล์ คุณจะกลับไปยังกล่องโต้ตอบการแปลงโดยไม่ยกเลิกการนำเข้า OneNote ทั้งหมด
 
-You can also choose:
+คุณยังเลือกตัวเลือกต่อไปนี้ได้
 
-- **Skip this file** — omit only the current printout
-- **Skip all XPS files** — omit all remaining XPS printouts while importing
-  the rest of the notebook
-- **Export XPS again** — save another copy of the current XPS file
+- **ข้ามไฟล์นี้** — ข้ามเฉพาะเอกสารพิมพ์ปัจจุบัน
+- **ข้ามไฟล์ XPS ทั้งหมด** — ข้ามเอกสารพิมพ์ XPS ที่เหลือ แต่ยังนำเข้าส่วนอื่นของสมุดบันทึก
+- **ส่งออก XPS อีกครั้ง** — บันทึกสำเนาไฟล์ XPS ปัจจุบันเพิ่มอีกฉบับ
 
-Skipping an XPS printout does not skip the OneNote page or cancel the remaining
-notebook import. Only the affected printed document is omitted.
+การข้ามเอกสารพิมพ์ XPS จะไม่ข้ามหน้า OneNote หรือยกเลิกการนำเข้าสมุดบันทึกส่วนที่เหลือ จะละไว้เฉพาะเอกสารพิมพ์ที่เกี่ยวข้อง
 
-:::caution[MuPDF and OneNote XPS files]
-MuPDF cannot handle the XPS files produced or embedded by OneNote correctly.
+:::caution[MuPDF และไฟล์ XPS ของ OneNote]
+MuPDF จัดการไฟล์ XPS ที่ OneNote สร้างหรือฝังไว้ได้ไม่ถูกต้อง
 
-Do not use MuPDF-based tools, including `mutool`, to convert these files.
-Use a different XPS-to-PDF converter.
+อย่าใช้เครื่องมือที่อาศัย MuPDF รวมถึง `mutool` เพื่อแปลงไฟล์เหล่านี้
+ใช้ตัวแปลง XPS เป็น PDF อื่น
 :::
 
-When several OneNote printout pages refer to the same XPS document, Butterfly
-reuses the converted PDF instead of asking for the same conversion repeatedly.
+เมื่อเอกสารพิมพ์หลายหน้าใน OneNote อ้างถึงเอกสาร XPS เดียวกัน Butterfly จะใช้ PDF ที่แปลงแล้วซ้ำแทนการขอให้แปลงไฟล์เดิมหลายครั้ง
 
-## Troubleshooting
+## การแก้ไขปัญหา
 
-### The OneNote option is missing in Butterfly
+### ไม่มีตัวเลือก OneNote ใน Butterfly
 
-Make sure you are using a Butterfly version that includes OneNote import
-support. The importer accepts files ending in `.one` and `.onepkg`.
+ตรวจสอบว่าคุณใช้ Butterfly เวอร์ชันที่รองรับการนำเข้า OneNote ตัวนำเข้ารับไฟล์ที่ลงท้ายด้วย `.one` และ `.onepkg`
 
-### OneNote does not offer a `.onepkg` format
+### OneNote ไม่มีรูปแบบ `.onepkg` ให้เลือก
 
-The available export formats depend on the OneNote edition and account
-configuration.
+รูปแบบส่งออกที่มีให้ขึ้นอยู่กับรุ่น OneNote และการกำหนดค่าบัญชี
 
-Export each section as a `.one` file instead. For personal OneDrive notebooks,
-you can also download the notebook through OneNote for the web, extract the
-archive, and import its `.one` files separately.
+ให้ส่งออกแต่ละส่วนเป็นไฟล์ `.one` แทน สำหรับสมุดบันทึก OneDrive ส่วนตัว คุณยังดาวน์โหลดสมุดบันทึกผ่าน OneNote สำหรับเว็บ แตกไฟล์ แล้วนำเข้าไฟล์ `.one` แยกกันได้
 
-### Butterfly asks for `xpstopdf`
+### Butterfly ขอให้ใช้ `xpstopdf`
 
-The notebook contains one or more printed documents stored as XPS.
+สมุดบันทึกมีเอกสารพิมพ์อย่างน้อยหนึ่งรายการที่เก็บเป็น XPS
 
-Install `xpstopdf` and ensure that it is available through `PATH`, or use the
-manual conversion workflow.
+ติดตั้ง `xpstopdf` แล้วตรวจสอบว่าเรียกใช้ผ่าน `PATH` ได้ หรือใช้ขั้นตอนแปลงด้วยตนเอง
 
-### The converted PDF is rejected
+### แอปไม่ยอมรับ PDF ที่แปลงแล้ว
 
-Make sure you selected the actual converted PDF rather than the original XPS
-file or a renamed file.
+ตรวจสอบว่าเลือกไฟล์ PDF ที่แปลงแล้วจริง ๆ ไม่ใช่ไฟล์ XPS ต้นฉบับหรือไฟล์ที่เปลี่ยนชื่อ
 
-Changing a filename from `.xps` to `.pdf` does not convert the document.
+การเปลี่ยนชื่อไฟล์จาก `.xps` เป็น `.pdf` ไม่ได้แปลงเอกสาร
 
-### A printout is missing after import
+### เอกสารพิมพ์หายไปหลังนำเข้า
 
-The XPS conversion may have failed or the file may have been skipped. Import
-the notebook again and provide a converted PDF when Butterfly displays the
-conversion dialog.
+การแปลง XPS อาจล้มเหลวหรือไฟล์อาจถูกข้าม นำเข้าสมุดบันทึกอีกครั้ง แล้วระบุ PDF ที่แปลงแล้วเมื่อ Butterfly แสดงกล่องโต้ตอบการแปลง
 
-### Some content is missing or formatted differently
+### เนื้อหาบางส่วนหายไปหรือมีรูปแบบต่างจากเดิม
 
-The object may not yet be supported by the OneNote parser or by Butterfly's
-document model. Keep the original OneNote notebook and compare it with the
-imported result.
+ตัวแยกวิเคราะห์ OneNote หรือโครงสร้างเอกสารของ Butterfly อาจยังไม่รองรับวัตถุนั้น เก็บสมุดบันทึก OneNote ต้นฉบับไว้แล้วเปรียบเทียบกับผลการนำเข้า
 
-## Acknowledgements
+## คำขอบคุณ
 
-Butterfly's OneNote import uses Dart and Flutter bindings based on
-[onenote.rs](https://github.com/msiemens/onenote.rs), an open-source Microsoft
-OneNote file parser implemented in Rust.
+ฟีเจอร์นำเข้า OneNote ของ Butterfly ใช้ตัวเชื่อมต่อ Dart และ Flutter ที่พัฒนาจาก [onenote.rs](https://github.com/msiemens/onenote.rs) ซึ่งเป็นตัวแยกวิเคราะห์ไฟล์ Microsoft OneNote แบบโอเพนซอร์สที่เขียนด้วย Rust
 
-Special thanks to Matthias Siemens and all contributors to `onenote.rs` for
-their work on understanding and implementing the OneNote file formats.
-Without their project, native OneNote file import in Butterfly would not be
-possible.
+ขอขอบคุณ Matthias Siemens และผู้ร่วมพัฒนา `onenote.rs` ทุกท่านเป็นพิเศษสำหรับการศึกษาและพัฒนาการรองรับรูปแบบไฟล์ OneNote
+หากไม่มีโครงการนี้ Butterfly คงนำเข้าไฟล์ OneNote โดยตรงไม่ได้
 
-`onenote.rs` is an independent open-source project and is not affiliated with
-or endorsed by Microsoft.
+`onenote.rs` เป็นโครงการโอเพนซอร์สอิสระ ไม่มีส่วนเกี่ยวข้องกับ Microsoft และไม่ได้รับการรับรองจาก Microsoft

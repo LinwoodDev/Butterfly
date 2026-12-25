@@ -1,74 +1,78 @@
 ---
-title: Label tool
+title: 標記工具
 ---
 
-With this tool you can add text, Markdown, or mathematical formulas into the infinite canvas.
+使用此工具可將文字、Markdown 或數學公式加入無限畫布。
 
-## Modes
+## 模式
 
-The label tool can be used in different modes:
+標籤工具支援以下模式：
 
-|     Mode | 說明                                              |
-| -------: | :---------------------------------------------- |
-|       文字 | Adds plain text labels.         |
-| Markdown | Adds formatted Markdown labels. |
+|       模式 | 說明                  |
+| -------: | :------------------ |
+|       文字 | 新增富文字標籤。            |
+| Markdown | 新增含格式的 Markdown 標籤。 |
 
-## Mathematics
+## 快速鍵
 
-You can write mathematical formulas instead of drawing them by using the text label tool.
+使用 `Ctrl+B` 設為粗體、`Ctrl+I` 設為斜體、`Ctrl+Shift+X` 加上刪除線。在文字模式下，使用 `Ctrl+U` 加上底線。如需瞭解對齊、Markdown 和變更按鍵對應的方式，請參閱[標籤快速鍵](../../shortcuts/#editing-a-label)。
 
-The text label tool supports **LaTeX** for defining mathematical formulas.
+## 數學
 
-## What is LaTeX?
+使用文字標籤工具可直接輸入數學公式，無須手繪。
 
-LaTeX is a markup language that has many features. You can use it to **write** mathematical formulas in Butterfly.
+文字標籤工具支援使用 **LaTeX** 編寫數學公式。
 
-### Why should I write math equations when I can draw them?
+## 什麼是 LaTeX？
 
-It is up to you, but sometimes a properly formatted mathematical expression is preferred over handwriting.
+LaTeX 是一種功能豐富的標記語言。您可以用它在 Butterfly 中**編寫**數學公式。
 
-## How do I apply LaTeX?
+### 既然可以手寫，為什麼還要輸入公式？
 
-To apply LaTeX to the text you have written, select the text and then press the math symbol in the toolbar.
+您可以自行選擇。有時，排版整齊的數學式比手寫公式更容易閱讀。
 
-You need to follow LaTeX syntax for this to work.
+## 如何套用 LaTeX？
 
-## LaTeX syntax
+選取已輸入的文字，再按一下工具列上的數學符號，即可套用 LaTeX。
 
-To start using LaTeX, you need to know its syntax.
+請確認輸入的內容符合 LaTeX 語法。
 
-A backslash (`\`) must precede any LaTeX command to indicate it is a command.
+## LaTeX 語法
 
-An example command is `\int_{7}^{6}`, which is used to show the integral symbol:
+使用 LaTeX 前，請先瞭解它的語法。
+
+每個 LaTeX 指令前都必須加上反斜線（`\`），以標明這是指令。
+
+例如，指令 `\int_{7}^{6}` 可顯示積分符號：
 
 $$
 \int_{7}^{6}
 $$
 
-### Useful commands
+### 實用指令
 
-| Command                                      | 說明                                                                               | Example                                                             | Example command                           |
-| -------------------------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ----------------------------------------- |
-| `\sqrt[n]{arg}`                             | Square root symbol, or nth root                                                  | $\sqrt[3]{x+1}$ | `\sqrt[3]{x+1}`                          |
-| `\frac{num}{den}`                           | Fraction with numerator and denominator                                          | $\frac{a+1}{b-1}$                                                   | `\frac{a+1}{b-1}`                        |
-| `\stackrel{a}{b}`                           | Places something (`a`) above another (`b`) | $\stackrel{!}{=}$                                                   | `\stackrel{!}{=}`                        |
-| `\left<delimiter>` and `\right<delimiter>` | Scaling delimiters. `\left` must be paired with a `\right`     | $\left( \frac{x}{2} \right)$                     | `\left( \frac{x}{2} \right)`           |
-| `\sum_{lower}^{upper}`                      | Summation symbol with limits                                                     | $\sum_{i=1}^{n} i$                             | `\sum_{i=1}^{n} i`                       |
-| `\mid`                                      | Vertical bar as relation, such as “divides” or conditional                       | $a\mid b$                                                           | `a\mid b`                                |
-| `\prod_{lower}^{upper}`                     | Product symbol with limits                                                       | $\prod_{k=1}^{m} k$                            | `\prod_{k=1}^{m} k`                      |
-| `\int_{a}^{b}`                              | Integral with limits                                                             | $\int_{0}^{1} x^2\,dx$                        | `\int_{0}^{1} x^2\,dx`                  |
-| `\langle` and `\rangle`                    | Angle brackets for inner products or tuples                                      | $\langle v,w\rangle$                                                | `\langle v,w\rangle`                    |
-| `\in` and `\notin`                         | Set membership or not membership                                                 | $x\in A$, $y\notin B$                                               | `x\in A`, `y\notin B`                   |
-| `\forall` and `\exists`                    | Universal or existential quantifiers                                             | $\forall x\in\mathbb{R},\ \exists y$                                | `\forall x\in\mathbb{R},\ \exists y` |
-| `\to`                                       | Right arrow for functions or limits                                              | $f:A\to B$, $x_n\to x$         | `f:A\to B`, `x_n\to x`                  |
+| 指令                                         | 說明                                       | 範例                                                                  | 指令範例                                      |
+| ------------------------------------------ | ---------------------------------------- | ------------------------------------------------------------------- | ----------------------------------------- |
+| `\sqrt[n]{arg}`                           | 平方根或 n 次方根符號                             | $\sqrt[3]{x+1}$ | `\sqrt[3]{x+1}`                          |
+| `\frac{num}{den}`                         | 含分子和分母的分數                                | $\frac{a+1}{b-1}$                                                   | `\frac{a+1}{b-1}`                        |
+| `\stackrel{a}{b}`                         | 將 `a` 放在 `b` 上方                          | $\stackrel{!}{=}$                                                   | `\stackrel{!}{=}`                        |
+| `\left<delimiter>` 和 `\right<delimiter>` | 可自動縮放的定界符號。 `\left` 必須與 `\right` 成對使用。 | $\left( \frac{x}{2} \right)$                     | `\left( \frac{x}{2} \right)`           |
+| `\sum_{lower}^{upper}`                    | 含上下限的總和符號                                | $\sum_{i=1}^{n} i$                             | `\sum_{i=1}^{n} i`                       |
+| `\mid`                                    | 表示整除或條件關係的直線符號                           | $a\mid b$                                                           | `a\mid b`                                |
+| `\prod_{lower}^{upper}`                   | 含上下限的連乘符號                                | $\prod_{k=1}^{m} k$                            | `\prod_{k=1}^{m} k`                      |
+| `\int_{a}^{b}`                            | 含上下限的積分                                  | $\int_{0}^{1} x^2\,dx$                        | `\int_{0}^{1} x^2\,dx`                  |
+| `\langle` 和 `\rangle`                    | 用於表示內積或元組的角括號                            | $\langle v,w\rangle$                                                | `\langle v,w\rangle`                    |
+| `\in` 和 `\notin`                         | 屬於或不屬於某個集合                               | $x\in A$, $y\notin B$                                               | `x\in A`, `y\notin B`                   |
+| `\forall` 和 `\exists`                    | 全稱量詞或存在量詞                                | $\forall x\in\mathbb{R},\ \exists y$                                | `\forall x\in\mathbb{R},\ \exists y` |
+| `\to`                                     | 用於表示函數或極限的向右箭頭                           | $f:A\to B$, $x_n\to x$         | `f:A\to B`, `x_n\to x`                  |
 
-## Configuration
+## 設定
 
-|    Property | Default | 說明                                                                                     |
-| ----------: | :-----: | :------------------------------------------------------------------------------------- |
-|        Mode |    文字   | The label mode. Available modes are Text and Markdown. |
-|          前景 |  Black  | The text color.                                                        |
-|         不透明 |   255   | Opacity of the foreground color.                                       |
-|          縮放 |    2    | The scale of the label.                                                |
-|        隨應縮放 |  false  | Changes the label size based on the zoom level.                        |
-| Style sheet |    無    | The style sheet used for the label.                                    |
+|      屬性 |  預設值  | 說明                       |
+| ------: | :---: | :----------------------- |
+|      模式 |   文字  | 標籤模式。可選擇文字或 Markdown 模式。 |
+|      前景 |   黑色  | 文字顏色。                    |
+|    不透明度 |  255  | 前景色的不透明度。                |
+|      縮放 |   2   | 標籤的縮放比例。                 |
+| 隨縮放比例調整 | false | 依縮放比例調整標籤大小。             |
+|     樣式表 |   無   | 標籤使用的樣式表。                |

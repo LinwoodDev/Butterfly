@@ -1,39 +1,38 @@
 ---
-title: "Build your own"
+title: "בנייה עצמאית"
 ---
 
-1. Install git and the Flutter version specified in `app/pubspec.yaml`
-2. Clone the repository
-3. Navigate to the app directory
-4. Use the flutter tool to compile the application
+1. התקינו את Git ואת גרסת Flutter המצוינת ב־`app/pubspec.yaml`
+2. שכפול המאגר
+3. מעבר לתיקיית היישום
+4. השתמשו בכלי Flutter להידור היישום
    - `flutter build apk`
    - `flutter build appbundle`
-   - `flutter build web --wasm --no-deprecated-js-interop --release --no-web-resources-cdn`, then
-     `dart pub get -C ../tools` and `dart run ../tools/build_web_service_worker.dart` to enable offline loading
+   - [בנייה לאינטרנט עם תמיכה ב־OneNote ובעבודה ללא רשת](/downloads/selfhosting#simple-server)
    - `flutter build linux`
    - `flutter build windows`
    - `flutter build ios --release --no-codesign`\
-     after that, create a folder named "Payload", copy Runner.app into it and zip the payload folder. Then rename ".zip" to ".ipa".
-5. The compiled files are in the build directory
+   לאחר מכן צרו תיקייה בשם "Payload", העתיקו אליה את Runner.app ודחסו את התיקייה לקובץ ZIP. לאחר מכן שנו את הסיומת מ־".zip" ל־".ipa".
+5. הקבצים המהודרים נמצאים בתיקיית הבנייה
 
-## Offline builds
+## בנייה ללא חיבור לרשת
 
-The packaging helper separates preparing dependencies online from building with
-local dependencies. It supports Android, Linux, Windows, macOS, iOS, and web from
-one Dart command. Install the Flutter version specified in `app/pubspec.yaml` and
-[rustup](https://rustup.rs), plus the tools for your target:
+כלי העזר לאריזה מפריד בין הכנת התלויות בחיבור לרשת לבין בנייה עם
+תלויות מקומיות. הוא תומך ב־Android, ב־Linux, ב־Windows, ב־macOS, ב־iOS ובאינטרנט באמצעות
+פקודת Dart אחת. התקינו את גרסת Flutter המצוינת ב־`app/pubspec.yaml` ואת
+[rustup](https://rustup.rs), וכן את הכלים הדרושים ליעד שלכם:
 
-| `--platform` | Build host               | Additional prerequisites                                                          | Output under `app/build/`                                             |
-| ------------ | ------------------------ | --------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| `android`    | Linux, Windows, or macOS | Java and Android SDK with accepted licenses                                       | `app/outputs/flutter-apk/app-<flavor>-release.apk`                    |
-| `linux`      | Linux                    | Flutter's Linux development libraries, CMake, Ninja, Clang, and libsecret headers | `linux/<arch>/<flavor>/release/bundle/`                               |
-| `windows`    | Windows                  | Visual Studio's Flutter desktop build tools                                       | `windows/<arch>/<flavor>/runner/Release/`                             |
-| `macos`      | macOS                    | Xcode and the project's Apple dependency tooling                                  | `macos/Build/Products/Release/butterfly.app`                          |
-| `ios`        | macOS                    | Xcode and the project's Apple dependency tooling                                  | `ios/iphoneos/Runner.app` (unsigned)               |
-| `web`        | Linux, Windows, or macOS | `wasm-pack` on PATH                                                               | `web/`, including the OneNote Wasm library and offline service worker |
+| `--platform` | סביבת הבנייה            | דרישות מקדימות נוספות                                                               | פלט תחת `app/build/`                                                |
+| ------------ | ----------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `android`    | Linux, Windows או macOS | Java ו־Android SDK לאחר אישור הרישיונות                                             | `app/outputs/flutter-apk/app-<flavor>-release.apk`                  |
+| `linux`      | Linux                   | ספריות הפיתוח של Flutter ל־Linux, ‏CMake, ‏Ninja, ‏Clang וקובצי הכותרת של libsecret | `linux/<arch>/<flavor>/release/bundle/`                             |
+| `windows`    | Windows                 | כלי הבנייה של Visual Studio ליישומי Flutter לשולחן העבודה                           | `windows/<arch>/<flavor>/runner/Release/`                           |
+| `macos`      | macOS                   | Xcode וכלי ניהול התלויות של המיזם לפלטפורמות Apple                                  | `macos/Build/Products/Release/butterfly.app`                        |
+| `ios`        | macOS                   | Xcode וכלי ניהול התלויות של המיזם לפלטפורמות Apple                                  | `ios/iphoneos/Runner.app` (ללא חתימה)            |
+| `web`        | Linux, Windows או macOS | `wasm-pack` בגרסה 0.15.0 ב־PATH                     | `web/`, כולל ספריית Wasm של OneNote ו־service worker לעבודה ללא רשת |
 
-Run these commands from the repository root, choosing the same platform for both
-steps. If omitted, `--platform` defaults to the host OS:
+הריצו את הפקודות האלה משורש המאגר ובחרו אותה פלטפורמה לשני
+השלבים. אם משמיטים את `--platform`, ברירת המחדל היא מערכת ההפעלה המארחת:
 
 ```sh
 # Network access is needed for this step, including an initial release build.
@@ -44,56 +43,56 @@ dart tools/build_offline.dart prepare --platform android --flavor production
 dart tools/build_offline.dart build --platform android
 ```
 
-For example, use `--platform linux` for a Linux desktop bundle or `--platform web`
-for the web app. Use `--flavor nightly` for the nightly app; production is the
-default. The build command remembers the prepared flavor and architectures;
-changing them requires preparing again.
+למשל, השתמשו ב־`--platform linux` לחבילת שולחן עבודה ל־Linux או ב־`--platform web`
+ליישום האינטרנט. השתמשו ב־`--flavor nightly` לגרסה הלילית. ברירת המחדל היא
+גרסת הייצור. פקודת הבנייה זוכרת את סוג הגרסה והארכיטקטורות שהוכנו.
+שינוי שלהם דורש הכנה חוזרת.
 
-Additional `--dart-define=KEY=VALUE` options are remembered too. The build command
-also accepts `--analyze-size` and `--code-size-directory` for size reports.
+גם אפשרויות `--dart-define=KEY=VALUE` נוספות נשמרות. פקודת הבנייה
+מקבלת גם את `--analyze-size` ואת `--code-size-directory` ליצירת דוחות גודל.
 
-Android includes ARMv7, ARM64, and x86_64 by default. Pass
-`--target-platform android-arm64` to prepare a smaller APK. Linux and Windows
-default to the host architecture. Linux also accepts an explicit matching target,
-such as `--target-platform linux-arm64` on an ARM64 host. Windows uses the host
-architecture selected by Flutter. macOS prepares both Intel and Apple Silicon
-libraries, and iOS builds for ARM64 devices without code signing. The web build
-also prepares Rust nightly with `rust-src` for the OneNote Wasm compilation.
+ב־Android נכללות כברירת מחדל הארכיטקטורות ARMv7, ‏ARM64 ו־x86_64. העבירו
+`--target-platform android-arm64` כדי להכין קובץ APK קטן יותר. ב־Linux וב־Windows
+ברירת המחדל היא ארכיטקטורת המחשב המארח. ב־Linux אפשר גם לציין במפורש יעד תואם,
+למשל `--target-platform linux-arm64` במחשב מארח עם ARM64. ב־Windows נעשה שימוש בארכיטקטורת
+המחשב המארח שנבחרה על ידי Flutter. ב־macOS מוכנות ספריות ל־Intel ול־Apple Silicon
+גם יחד, וב־iOS נבנית גרסה למכשירי ARM64 ללא חתימת קוד. הבנייה לאינטרנט
+משתמשת בשרשרת הכלים של Rust בגרסה הקבועה של המנתח עם היעד `wasm32-unknown-unknown`.
 
-Dependencies are stored in `.offline-build/<platform>`, including a private Pub
-cache, Cargo cache, PDFium archives where used, and Android's Gradle cache.
-Use `--cache-dir /path/to/cache` on both commands to choose another location.
-Flutter and native SDK components, installed Rust toolchains, and native build
-tool caches remain in their installed locations. Keep these, the prepared cache,
-checkout, and platform build directories on the same machine between the two
-steps. Apple builds also need their prepared CocoaPods/Swift package dependencies;
-web builds need the prepared `wasm-pack` tools and their cache.
-Keep `tools/.dart_tool` and the helper's installed Pub dependencies available too.
-Invoke the script directly as shown above so Dart does not resolve dependencies
-automatically during the offline step.
+התלויות נשמרות ב־`.offline-build/<platform>`, כולל מטמון פרטי של
+Pub, מטמון Cargo, ארכיוני PDFium במידת הצורך ומטמון Gradle של Android.
+השתמשו ב־`--cache-dir /path/to/cache` בשתי הפקודות כדי לבחור מיקום אחר.
+רכיבי Flutter וערכות הפיתוח של המערכת, שרשראות הכלים המותקנות של Rust ומטמוני כלי
+הבנייה של המערכת נשארים במיקומים שבהם הותקנו. השאירו אותם, את המטמון שהוכן,
+את עותק העבודה ואת תיקיות הבנייה של הפלטפורמה באותו מחשב בין שני
+השלבים. בנייה לפלטפורמות Apple דורשת גם את התלויות שהוכנו לחבילות CocoaPods/Swift.
+בנייה לאינטרנט דורשת את כלי `wasm-pack` שהוכנו ואת המטמון שלהם.
+השאירו זמינים גם את `tools/.dart_tool` ואת תלויות Pub המותקנות של כלי העזר.
+הפעילו את הסקריפט ישירות כמודגם למעלה כדי ש־Dart לא יפתור תלויות
+אוטומטית בשלב העבודה ללא רשת.
 
-The helper replaces the PDFium download hook only in its private Pub cache. It
-supports the Android, Linux, Windows, and macOS archive layouts; iOS retains its
-existing Core Graphics implementation, and web uses its packaged Wasm assets.
-During the offline build, Pub uses `--offline --enforce-lockfile`, Android's Gradle
-uses offline dependency resolution, and Cargo uses offline mode and a locked
-dependency graph.
-Changed lockfiles, build configuration, or PDFium archives require preparing again.
-Missing dependencies cause the build to fail. To verify that SDKs and other build
-tools also make no unexpected network requests, run the build with networking
-disabled while allowing loopback for local build tool processes.
+כלי העזר מחליף את מנגנון ההורדה של PDFium רק במטמון Pub הפרטי שלו. הוא
+תומך במבני הארכיונים של Android, ‏Linux, ‏Windows ו־macOS. ב־iOS נשמר
+המימוש הקיים של Core Graphics ובגרסת האינטרנט משמשים משאבי Wasm הארוזים שלה.
+בבנייה ללא רשת, Pub משתמש ב־`--offline --enforce-lockfile`, ‏Gradle של Android
+פותר תלויות ללא רשת, ו־Cargo פועל במצב לא מקוון עם גרף
+תלויות נעול.
+שינויים בקובצי הנעילה, בתצורת הבנייה או בארכיוני PDFium דורשים הכנה חוזרת.
+תלויות חסרות יגרמו לכישלון הבנייה. כדי לוודא שגם ערכות הפיתוח וכלי
+בנייה אחרים אינם שולחים בקשות רשת בלתי צפויות, הריצו את הבנייה כשהרשת
+מושבתת ואפשרו תקשורת בלולאה חוזרת לתהליכי הבנייה המקומיים.
 
-The existing Android, Linux, Windows, macOS, iOS, and web CI jobs run the helper's
-prepare and build steps. Android reuses its legacy-packaging build for the offline
-check, and the x86_64 desktop jobs reuse their size-analysis builds. Other targets
-perform an incremental offline rebuild in the same job. Android, Linux, and web
-checks run with only loopback networking; Windows and Apple builds use the helper's
-offline dependency resolution with their prepared native tool caches.
+משימות ה־CI הקיימות ל־Android, ‏Linux, ‏Windows, ‏macOS, ‏iOS ולאינטרנט מריצות את
+שלבי ההכנה והבנייה של כלי העזר. ב־Android נעשה שימוש חוזר בבנייה באריזה הישנה לבדיקה ללא
+רשת, ומשימות שולחן העבודה ל־x86_64 משתמשות שוב בבניות לניתוח גודל. יעדים אחרים
+מבצעים בנייה חוזרת מצטברת ללא רשת באותה משימה. בדיקות Android, ‏Linux והאינטרנט
+פועלות עם תקשורת בלולאה חוזרת בלבד. בניות Windows ו־Apple משתמשות במנגנון
+פתרון התלויות הלא מקוון של כלי העזר עם מטמוני כלי המערכת שהוכנו עבורן.
 
-### Locally built PDFium
+### בנייה מקומית של PDFium
 
-Packagers can supply their own PDFium archives instead of downloading upstream
-binaries:
+אורזי חבילות יכולים לספק ארכיוני PDFium משלהם במקום להוריד קבצים בינריים
+ממיזם המקור:
 
 ```sh
 dart tools/build_offline.dart prepare --platform android \
@@ -101,26 +100,26 @@ dart tools/build_offline.dart prepare --platform android \
 dart tools/build_offline.dart build --platform android
 ```
 
-`PDFIUM_ARCHIVE_DIR` is an alternative to `--pdfium-dir`. The directory must contain
-the selected target's gzip-compressed tar archives:
+`PDFIUM_ARCHIVE_DIR` הוא חלופה ל־`--pdfium-dir`. התיקייה חייבת להכיל
+את ארכיוני ה־tar של היעד הנבחר כשהם דחוסים ב־gzip:
 
-| Platform | Archive names                        | Library inside each archive |
-| -------- | ------------------------------------ | --------------------------- |
-| Android  | `pdfium-android-{arm,arm64,x64}.tgz` | `lib/libpdfium.so`          |
-| Linux    | `pdfium-linux-{arm64,x64}.tgz`       | `lib/libpdfium.so`          |
-| Windows  | `pdfium-win-{arm64,x64}.tgz`         | `bin/pdfium.dll`            |
-| macOS    | `pdfium-mac-{arm64,x64}.tgz`         | `lib/libpdfium.dylib`       |
+| פלטפורמה | שמות הארכיונים                       | הספרייה בכל ארכיון    |
+| -------- | ------------------------------------ | --------------------- |
+| Android  | `pdfium-android-{arm,arm64,x64}.tgz` | `lib/libpdfium.so`    |
+| Linux    | `pdfium-linux-{arm64,x64}.tgz`       | `lib/libpdfium.so`    |
+| Windows  | `pdfium-win-{arm64,x64}.tgz`         | `bin/pdfium.dll`      |
+| macOS    | `pdfium-mac-{arm64,x64}.tgz`         | `lib/libpdfium.dylib` |
 
-Only selected architectures are required. Each library must be a regular file
-for the corresponding ABI. iOS and web do not need these native archives. Build
-PDFium from the Chromium branch specified by `_pdfiumRelease` in the locked
-`pdfium_dart` package's `hook/build.dart`; currently this is `chromium/7811`.
+נדרשות רק הארכיטקטורות שנבחרו. כל ספרייה חייבת להיות קובץ רגיל
+עבור ה־ABI המתאים. ארכיונים אלה אינם נדרשים ב־iOS ובגרסת האינטרנט. בנו את
+PDFium מענף Chromium שמוגדר על ידי `_pdfiumRelease` בגרסה הנעולה של
+חבילת `pdfium_dart` בקובץ `hook/build.dart`. כרגע זהו הענף `chromium/7811`.
 
-The helper checks archive contents and records SHA-256 hashes during preparation.
-These hashes detect changes between the two steps; they do not establish the
-provenance of supplied binaries. F-Droid's separate steps for building PDFium from
-source still apply. The helper expects those archives to exist during preparation.
+כלי העזר בודק את תוכן הארכיונים ומתעד ערכי גיבוב מסוג SHA-256 בשלב ההכנה.
+ערכים אלה מאפשרים לזהות שינויים בין שני השלבים, אך אינם מוכיחים את
+מקור הקבצים הבינריים שסופקו. השלבים הנפרדים של F-Droid לבניית PDFium מקוד
+המקור עדיין חלים. כלי העזר מצפה שהארכיונים האלה כבר יהיו זמינים בשלב ההכנה.
 
-After using the helper, running `flutter pub get` in `app` restores the normal
-dependency configuration for development. Run the helper's build command again to
-select its private cache.
+לאחר השימוש בכלי העזר, הרצת `flutter pub get` בתיקייה `app` משחזרת את תצורת
+התלויות הרגילה לפיתוח. הריצו שוב את פקודת הבנייה של כלי העזר כדי
+לבחור במטמון הפרטי שלו.

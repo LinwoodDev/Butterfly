@@ -1,11 +1,11 @@
 ---
-title: Spacer tool
+title: ସ୍ପେସର୍ ଉପକରଣ
 ---
 
-With this tool you can add space between elements by dragging where you want to add space. Note that [Areas](../../areas) are not affected by this tool. Only their content is.
+ଏହି ଉପକରଣରେ ଉପାଦାନ ମଝିରେ ଯେଉଁଠି ଖାଲି ସ୍ଥାନ ଚାହୁଁଛନ୍ତି ସେଠି ଟାଣି ସ୍ଥାନ ଯୋଡ଼ିପାରିବେ। ମନେ ରଖନ୍ତୁ, ଏହି ଉପକରଣର ପ୍ରଭାବ [ଅଞ୍ଚଳ](../../areas) ଉପରେ ପଡ଼େ ନାହିଁ। କେବଳ ସେଗୁଡ଼ିକ ଭିତରର ବିଷୟବସ୍ତୁ ଉପରେ ପଡ଼େ।
 
-## Configuration
+## ସେଟିଂସ୍
 
-| Property  | Default | ବିବରଣୀ                                                                         |
-| --------- | ------- | ------------------------------------------------------------------------------ |
-| Direction | ଆଡ଼     | Choose whether the tool adds space horizontally or vertically. |
+| ଗୁଣ | ଡିଫଲ୍ଟ | ବିବରଣୀ                                                   |
+| --- | ------ | -------------------------------------------------------- |
+| ଦିଗ | ଆଡ଼    | ଉପକରଣ ଭୂସମାନ୍ତର ବା ଲମ୍ବ ଦିଗରେ ଖାଲି ସ୍ଥାନ ଯୋଡ଼ିବ ବାଛନ୍ତୁ। |

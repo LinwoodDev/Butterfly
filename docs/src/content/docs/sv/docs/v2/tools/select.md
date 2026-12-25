@@ -1,37 +1,37 @@
 ---
-title: Select tool
+title: Välj
 ---
 
-Use the Select tool to choose one or more canvas elements, then move, resize, or open their [Context menu](../../context_menu). Choose **Rectangle** mode to drag a rectangular selection region or **Lasso** mode to draw around irregular content.
+Markera ett eller flera element på ritytan med markeringsverktyget. Sedan kan du flytta dem, ändra storlek eller öppna deras [kontextmeny](../../context_menu). Välj **Rektangel** för att dra ett rektangulärt markeringsområde eller **Lasso** för att rita runt oregelbundet innehåll.
 
-After selecting an element, open its properties to edit values such as position and rotation. The context menu offers clipboard, arranging, layer, collection, and export actions. If you long press an empty part of the canvas, you can paste clipboard content at that position.
+När du har markerat ett element öppnar du dess egenskaper för att ändra värden som position och rotation. Kontextmenyn innehåller åtgärder för urklipp, ordning, lager, samlingar och export. Om du håller fingret på en tom del av ritytan kan du klistra in innehållet i urklipp där.
 
 ## Konfiguration
 
-| Egenskap                      |    Standard    | Beskrivning                                                                                                 |
-| ----------------------------- | :------------: | ----------------------------------------------------------------------------------------------------------- |
-| Mode                          |    Rektangel   | Mode of selection. Valid are Rectangle and Lasso                                            |
-| Hit mode                      | Touch anywhere | [Hit shapes mode](#hit-mode)                                                                                |
-| Proportionell storleksändring |        —       | Expand this section to choose which parts of selected elements should scale proportionally. |
+| Egenskap                      |       Standard       | Beskrivning                                                                                                          |
+| ----------------------------- | :------------------: | -------------------------------------------------------------------------------------------------------------------- |
+| Läge                          |       Rektangel      | Markeringsläge. Tillgängliga lägen är Rektangel och Lasso                                            |
+| Träffläge                     | Vidrör var som helst | [Träffläge för former](#hit-mode)                                                                                    |
+| Proportionell storleksändring |           —          | Fäll ut avsnittet för att välja vilka delar av de markerade elementen som ska skalas proportionellt. |
 
-The **Proportional resizing** section contains two independent options:
+Avsnittet **Proportionell storleksändring** har två oberoende alternativ:
 
-| Alternativ             | Standard | Beskrivning                                                                                                                  |
-| ---------------------- | :------: | ---------------------------------------------------------------------------------------------------------------------------- |
-| Behåll bildförhållande |    Av    | Preserve the selected elements' proportions when resizing. Hold Shift to constrain when off. |
-| Skala stroke bredder   |    Av    | Scale the width of element strokes proportionally when resizing.                                             |
+| Alternativ             | Standard | Beskrivning                                                                                                                                                                    |
+| ---------------------- | :------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Behåll bildförhållande |    Av    | Behåll de markerade elementens proportioner när du ändrar storlek. Håll ned Skift för att behålla proportionerna när alternativet är avstängt. |
+| Skala streckbredder    |    Av    | Skala elementens streckbredder proportionellt när du ändrar storlek.                                                                                           |
 
-The lock control in the selection outline constrains movement only. It does not affect aspect-ratio preservation.
+Låset i markeringsramen begränsar bara förflyttningar. Det påverkar inte om bildförhållandet bevaras.
 
-### Hit mode {#hit-mode}
+### Träffläge {#hit-mode}
 
-Defines which part of an element needs to be touched for it to be selected.
+Anger vilken del av ett element du behöver vidröra för att markera det.
 
-Note that Touch edges and Touch anywhere are only relevant for [shapes](../shape)
-and [polygons](../polygon).
+Observera att beröring av kanter och beröring var som helst bara gäller [former](../shape)
+och [polygoner](../polygon).
 
-|                          Mode | Beskrivning                                                                                 |
-| ----------------------------: | :------------------------------------------------------------------------------------------ |
-|                Full Selection | The selected area needs to fully enclose the element.                       |
-|        Välj när kanter vidrör | The shape will be selected when the selected area intersects any edge.      |
-| Välj när du rör var som helst | The shape will be selected when any part of it is inside the selected area. |
+|                            Läge | Beskrivning                                                                         |
+| ------------------------------: | :---------------------------------------------------------------------------------- |
+|                     Fullt urval | Markeringsområdet måste omsluta hela elementet.                     |
+|     Välj vid beröring av kanten | Formen markeras när markeringsområdet skär någon av kanterna.       |
+| Välj vid beröring var som helst | Formen markeras när någon del av den ligger inom markeringsområdet. |

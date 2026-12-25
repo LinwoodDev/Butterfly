@@ -1,74 +1,79 @@
 ---
-title: Label tool
+title: Strumento «Etichetta»
 ---
 
-With this tool you can add text, Markdown, or mathematical formulas into the infinite canvas.
+Aggiungi testo, Markdown o formule matematiche alla tela infinita.
 
-## Modes
+## Modalità
 
-The label tool can be used in different modes:
+Lo strumento Etichetta offre diverse modalità.
 
-|     Mode | Descrizione                                     |
-| -------: | :---------------------------------------------- |
-|    Testo | Adds plain text labels.         |
-| Markdown | Adds formatted Markdown labels. |
+| Modalità | Descrizione                                                |
+| -------: | :--------------------------------------------------------- |
+|    Testo | Aggiunge etichette di testo formattato.    |
+| Markdown | Aggiunge etichette formattate in Markdown. |
 
-## Mathematics
+## Scorciatoie
 
-You can write mathematical formulas instead of drawing them by using the text label tool.
+Usa `Ctrl+B` per il grassetto, `Ctrl+I` per il corsivo e `Ctrl+Maiusc+X` per il barrato.
+In modalità Testo, usa `Ctrl+U` per sottolineare. Consulta le [scorciatoie delle etichette](../../shortcuts/#editing-a-label) per l’allineamento, Markdown e le istruzioni per modificare le combinazioni di tasti.
 
-The text label tool supports **LaTeX** for defining mathematical formulas.
+## Matematica
 
-## What is LaTeX?
+Lo strumento Etichetta consente di digitare formule matematiche invece di disegnarle.
 
-LaTeX is a markup language that has many features. You can use it to **write** mathematical formulas in Butterfly.
+Lo strumento Etichetta supporta **LaTeX** per scrivere formule matematiche.
 
-### Why should I write math equations when I can draw them?
+## Che cos’è LaTeX?
 
-It is up to you, but sometimes a properly formatted mathematical expression is preferred over handwriting.
+LaTeX è un linguaggio di markup ricco di funzionalità. Puoi usarlo per **scrivere** formule matematiche in Butterfly.
 
-## How do I apply LaTeX?
+### Perché digitare le equazioni se posso disegnarle?
 
-To apply LaTeX to the text you have written, select the text and then press the math symbol in the toolbar.
+Scegli tu. A volte un’espressione matematica ben formattata è più leggibile di una scritta a mano.
 
-You need to follow LaTeX syntax for this to work.
+## Come si applica LaTeX?
 
-## LaTeX syntax
+Per applicare LaTeX, seleziona il testo che hai scritto e premi il simbolo matematico nella barra degli strumenti.
 
-To start using LaTeX, you need to know its syntax.
+Il testo deve rispettare la sintassi LaTeX.
 
-A backslash (`\`) must precede any LaTeX command to indicate it is a command.
+## Sintassi LaTeX
 
-An example command is `\int_{7}^{6}`, which is used to show the integral symbol:
+Per iniziare a usare LaTeX, familiarizza con la sua sintassi.
+
+Ogni comando LaTeX deve iniziare con una barra rovesciata (`\`).
+
+Ad esempio, il comando `\int_{7}^{6}` mostra il simbolo di integrale.
 
 $$
 \int_{7}^{6}
 $$
 
-### Useful commands
+### Comandi utili
 
-| Command                                      | Descrizione                                                                      | Example                                                             | Example command                           |
-| -------------------------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ----------------------------------------- |
-| `\sqrt[n]{arg}`                             | Square root symbol, or nth root                                                  | $\sqrt[3]{x+1}$ | `\sqrt[3]{x+1}`                          |
-| `\frac{num}{den}`                           | Fraction with numerator and denominator                                          | $\frac{a+1}{b-1}$                                                   | `\frac{a+1}{b-1}`                        |
-| `\stackrel{a}{b}`                           | Places something (`a`) above another (`b`) | $\stackrel{!}{=}$                                                   | `\stackrel{!}{=}`                        |
-| `\left<delimiter>` and `\right<delimiter>` | Scaling delimiters. `\left` must be paired with a `\right`     | $\left( \frac{x}{2} \right)$                     | `\left( \frac{x}{2} \right)`           |
-| `\sum_{lower}^{upper}`                      | Summation symbol with limits                                                     | $\sum_{i=1}^{n} i$                             | `\sum_{i=1}^{n} i`                       |
-| `\mid`                                      | Vertical bar as relation, such as “divides” or conditional                       | $a\mid b$                                                           | `a\mid b`                                |
-| `\prod_{lower}^{upper}`                     | Product symbol with limits                                                       | $\prod_{k=1}^{m} k$                            | `\prod_{k=1}^{m} k`                      |
-| `\int_{a}^{b}`                              | Integral with limits                                                             | $\int_{0}^{1} x^2\,dx$                        | `\int_{0}^{1} x^2\,dx`                  |
-| `\langle` and `\rangle`                    | Angle brackets for inner products or tuples                                      | $\langle v,w\rangle$                                                | `\langle v,w\rangle`                    |
-| `\in` and `\notin`                         | Set membership or not membership                                                 | $x\in A$, $y\notin B$                                               | `x\in A`, `y\notin B`                   |
-| `\forall` and `\exists`                    | Universal or existential quantifiers                                             | $\forall x\in\mathbb{R},\ \exists y$                                | `\forall x\in\mathbb{R},\ \exists y` |
-| `\to`                                       | Right arrow for functions or limits                                              | $f:A\to B$, $x_n\to x$         | `f:A\to B`, `x_n\to x`                  |
+| Comando                                    | Descrizione                                                                                                             | Esempio                                                             | Esempio di comando                        |
+| ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ----------------------------------------- |
+| `\sqrt[n]{arg}`                           | Radice quadrata o ennesima                                                                                              | $\sqrt[3]{x+1}$ | `\sqrt[3]{x+1}`                          |
+| `\frac{num}{den}`                         | Frazione con numeratore e denominatore                                                                                  | $\frac{a+1}{b-1}$                                                   | `\frac{a+1}{b-1}`                        |
+| `\stackrel{a}{b}`                         | Posiziona `a` sopra `b`                                                                                                 | $\stackrel{!}{=}$                                                   | `\stackrel{!}{=}`                        |
+| `\left<delimiter>` e `\right<delimiter>` | Delimitatori a dimensione variabile. Ogni `\left` deve essere abbinato a un `\right`. | $\left( \frac{x}{2} \right)$                     | `\left( \frac{x}{2} \right)`           |
+| `\sum_{lower}^{upper}`                    | Simbolo di sommatoria con estremi                                                                                       | $\sum_{i=1}^{n} i$                             | `\sum_{i=1}^{n} i`                       |
+| `\mid`                                    | Barra verticale di relazione, per divisibilità o condizione                                                             | $a\mid b$                                                           | `a\mid b`                                |
+| `\prod_{lower}^{upper}`                   | Simbolo di produttoria con estremi                                                                                      | $\prod_{k=1}^{m} k$                            | `\prod_{k=1}^{m} k`                      |
+| `\int_{a}^{b}`                            | Integrale con estremi                                                                                                   | $\int_{0}^{1} x^2\,dx$                        | `\int_{0}^{1} x^2\,dx`                  |
+| `\langle` e `\rangle`                    | Parentesi angolari per prodotti scalari o tuple                                                                         | $\langle v,w\rangle$                                                | `\langle v,w\rangle`                    |
+| `\in` e `\notin`                         | Appartenenza o non appartenenza a un insieme                                                                            | $x\in A$, $y\notin B$                                               | `x\in A`, `y\notin B`                   |
+| `\forall` e `\exists`                    | Quantificatori universali o esistenziali                                                                                | $\forall x\in\mathbb{R},\ \exists y$                                | `\forall x\in\mathbb{R},\ \exists y` |
+| `\to`                                     | Freccia verso destra per funzioni o limiti                                                                              | $f:A\to B$, $x_n\to x$         | `f:A\to B`, `x_n\to x`                  |
 
 ## Configurazione
 
-|             Proprietà | Predefinito | Descrizione                                                                            |
-| --------------------: | :---------: | :------------------------------------------------------------------------------------- |
-|                  Mode |    Testo    | The label mode. Available modes are Text and Markdown. |
-|           Primo Piano |     Nero    | The text color.                                                        |
-|                  Alfa |     255     | Opacity of the foreground color.                                       |
-|                 Scala |      2      | The scale of the label.                                                |
-| Dipendente dallo zoom |    falso    | Changes the label size based on the zoom level.                        |
-|           Style sheet |   Nessuno   | The style sheet used for the label.                                    |
+|             Proprietà | Predefinito | Descrizione                                                                                             |
+| --------------------: | :---------: | :------------------------------------------------------------------------------------------------------ |
+|              Modalità |    Testo    | Modalità dell’etichetta. Le modalità disponibili sono Testo e Markdown. |
+|           Primo Piano |     Nero    | Colore del testo.                                                                       |
+|                  Alfa |     255     | Opacità del colore di primo piano.                                                      |
+|                 Scala |      2      | Scala dell’etichetta.                                                                   |
+| Dipendente dallo zoom |    false    | Adatta le dimensioni dell’etichetta al livello di zoom.                                 |
+|       Foglio di stile |   Nessuno   | Foglio di stile dell’etichetta.                                                         |

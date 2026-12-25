@@ -1,39 +1,34 @@
 ---
-title: "Build your own"
+title: "คอมไพล์เอง"
 ---
 
-1. Install git and the Flutter version specified in `app/pubspec.yaml`
-2. Clone the repository
-3. Navigate to the app directory
-4. Use the flutter tool to compile the application
+1. ติดตั้ง Git และ Flutter เวอร์ชันที่ระบุใน `app/pubspec.yaml`
+2. โคลนที่เก็บโค้ด
+3. ไปยังไดเรกทอรีแอป
+4. ใช้เครื่องมือ Flutter เพื่อคอมไพล์แอป
    - `flutter build apk`
    - `flutter build appbundle`
-   - `flutter build web --wasm --no-deprecated-js-interop --release --no-web-resources-cdn`, then
-     `dart pub get -C ../tools` and `dart run ../tools/build_web_service_worker.dart` to enable offline loading
+   - [บิลด์สำหรับเว็บพร้อมรองรับ OneNote และการใช้ออฟไลน์](/downloads/selfhosting#simple-server)
    - `flutter build linux`
    - `flutter build windows`
    - `flutter build ios --release --no-codesign`\
-     after that, create a folder named "Payload", copy Runner.app into it and zip the payload folder. Then rename ".zip" to ".ipa".
-5. The compiled files are in the build directory
+   จากนั้นสร้างโฟลเดอร์ชื่อ “Payload” คัดลอก Runner.app ลงไป แล้วบีบอัดโฟลเดอร์ Payload เป็น ZIP จากนั้นเปลี่ยนนามสกุล “.zip” เป็น “.ipa”
+5. ไฟล์ที่คอมไพล์แล้วอยู่ในไดเรกทอรี build
 
-## Offline builds
+## การคอมไพล์แบบออฟไลน์
 
-The packaging helper separates preparing dependencies online from building with
-local dependencies. It supports Android, Linux, Windows, macOS, iOS, and web from
-one Dart command. Install the Flutter version specified in `app/pubspec.yaml` and
-[rustup](https://rustup.rs), plus the tools for your target:
+เครื่องมือช่วยสร้างแพ็กเกจแยกขั้นตอนเตรียมส่วนที่ต้องใช้ทางออนไลน์ออกจากการบิลด์ด้วยส่วนที่เตรียมไว้ในเครื่อง รองรับ Android, Linux, Windows, macOS, iOS และเว็บด้วยคำสั่ง Dart คำสั่งเดียว ติดตั้ง Flutter เวอร์ชันที่ระบุใน `app/pubspec.yaml` และ [rustup](https://rustup.rs) พร้อมเครื่องมือสำหรับแพลตฟอร์มเป้าหมาย
 
-| `--platform` | Build host               | Additional prerequisites                                                          | Output under `app/build/`                                             |
-| ------------ | ------------------------ | --------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| `android`    | Linux, Windows, or macOS | Java and Android SDK with accepted licenses                                       | `app/outputs/flutter-apk/app-<flavor>-release.apk`                    |
-| `linux`      | Linux                    | Flutter's Linux development libraries, CMake, Ninja, Clang, and libsecret headers | `linux/<arch>/<flavor>/release/bundle/`                               |
-| `windows`    | Windows                  | Visual Studio's Flutter desktop build tools                                       | `windows/<arch>/<flavor>/runner/Release/`                             |
-| `macos`      | macOS                    | Xcode and the project's Apple dependency tooling                                  | `macos/Build/Products/Release/butterfly.app`                          |
-| `ios`        | macOS                    | Xcode and the project's Apple dependency tooling                                  | `ios/iphoneos/Runner.app` (unsigned)               |
-| `web`        | Linux, Windows, or macOS | `wasm-pack` on PATH                                                               | `web/`, including the OneNote Wasm library and offline service worker |
+| `--platform` | ระบบที่ใช้บิลด์           | สิ่งที่ต้องมีเพิ่มเติม                                                             | ผลลัพธ์ใน `app/build/`                                                |
+| ------------ | ------------------------- | ---------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| `android`    | Linux, Windows หรือ macOS | Java และ Android SDK ที่ยอมรับสัญญาอนุญาตแล้ว                                      | `app/outputs/flutter-apk/app-<flavor>-release.apk`                    |
+| `linux`      | Linux                     | ไลบรารีพัฒนาแอป Linux ของ Flutter, CMake, Ninja, Clang และไฟล์ส่วนหัวของ libsecret | `linux/<arch>/<flavor>/release/bundle/`                               |
+| `windows`    | Windows                   | เครื่องมือบิลด์แอปเดสก์ท็อป Flutter ของ Visual Studio                              | `windows/<arch>/<flavor>/runner/Release/`                             |
+| `macos`      | macOS                     | Xcode และเครื่องมือจัดการแพ็กเกจที่โครงการใช้บนแพลตฟอร์ม Apple                     | `macos/Build/Products/Release/butterfly.app`                          |
+| `ios`        | macOS                     | Xcode และเครื่องมือจัดการแพ็กเกจที่โครงการใช้บนแพลตฟอร์ม Apple                     | `ios/iphoneos/Runner.app` (ยังไม่ลงนาม)            |
+| `web`        | Linux, Windows หรือ macOS | `wasm-pack` รุ่น 0.15.0 ใน PATH                    | `web/` รวมไลบรารี OneNote Wasm และเซอร์วิสเวิร์กเกอร์สำหรับใช้ออฟไลน์ |
 
-Run these commands from the repository root, choosing the same platform for both
-steps. If omitted, `--platform` defaults to the host OS:
+เรียกใช้คำสั่งเหล่านี้จากรากของที่เก็บโค้ด โดยเลือกแพลตฟอร์มเดียวกันทั้งสองขั้นตอน หากละ `--platform` ไว้ จะใช้ระบบปฏิบัติการของเครื่องที่บิลด์เป็นค่าเริ่มต้น
 
 ```sh
 # Network access is needed for this step, including an initial release build.
@@ -44,56 +39,28 @@ dart tools/build_offline.dart prepare --platform android --flavor production
 dart tools/build_offline.dart build --platform android
 ```
 
-For example, use `--platform linux` for a Linux desktop bundle or `--platform web`
-for the web app. Use `--flavor nightly` for the nightly app; production is the
-default. The build command remembers the prepared flavor and architectures;
-changing them requires preparing again.
+ตัวอย่างเช่น ใช้ `--platform linux` สำหรับชุดไฟล์เดสก์ท็อป Linux หรือ `--platform web` สำหรับเว็บแอป ใช้ `--flavor nightly` สำหรับแอปรุ่น nightly ค่าเริ่มต้นคือรุ่นใช้งานจริง คำสั่งบิลด์จะจำรุ่นและสถาปัตยกรรมที่เตรียมไว้ หากเปลี่ยนต้องเตรียมใหม่
 
-Additional `--dart-define=KEY=VALUE` options are remembered too. The build command
-also accepts `--analyze-size` and `--code-size-directory` for size reports.
+ตัวเลือก `--dart-define=KEY=VALUE` เพิ่มเติมจะถูกจดจำไว้ด้วย คำสั่งบิลด์ยังรับ `--analyze-size` และ `--code-size-directory` เพื่อสร้างรายงานขนาด
 
-Android includes ARMv7, ARM64, and x86_64 by default. Pass
-`--target-platform android-arm64` to prepare a smaller APK. Linux and Windows
-default to the host architecture. Linux also accepts an explicit matching target,
-such as `--target-platform linux-arm64` on an ARM64 host. Windows uses the host
-architecture selected by Flutter. macOS prepares both Intel and Apple Silicon
-libraries, and iOS builds for ARM64 devices without code signing. The web build
-also prepares Rust nightly with `rust-src` for the OneNote Wasm compilation.
+โดยค่าเริ่มต้น Android รวม ARMv7, ARM64 และ x86_64 ระบุ `--target-platform android-arm64` เพื่อเตรียม APK ขนาดเล็กลง Linux และ Windows ใช้สถาปัตยกรรมของเครื่องที่บิลด์เป็นค่าเริ่มต้น Linux ยังให้ระบุเป้าหมายที่ตรงกันได้ เช่น `--target-platform linux-arm64` บนเครื่อง ARM64 Windows ใช้สถาปัตยกรรมของเครื่องที่ Flutter เลือก macOS เตรียมไลบรารีทั้ง Intel และ Apple Silicon ส่วน iOS บิลด์สำหรับอุปกรณ์ ARM64 โดยไม่ลงนามโค้ด การบิลด์เว็บใช้ชุดเครื่องมือ Rust รุ่นที่ตัวแยกวิเคราะห์กำหนดไว้ โดยมีเป้าหมายเป็น `wasm32-unknown-unknown`
 
-Dependencies are stored in `.offline-build/<platform>`, including a private Pub
-cache, Cargo cache, PDFium archives where used, and Android's Gradle cache.
-Use `--cache-dir /path/to/cache` on both commands to choose another location.
-Flutter and native SDK components, installed Rust toolchains, and native build
-tool caches remain in their installed locations. Keep these, the prepared cache,
-checkout, and platform build directories on the same machine between the two
-steps. Apple builds also need their prepared CocoaPods/Swift package dependencies;
-web builds need the prepared `wasm-pack` tools and their cache.
-Keep `tools/.dart_tool` and the helper's installed Pub dependencies available too.
-Invoke the script directly as shown above so Dart does not resolve dependencies
-automatically during the offline step.
+ส่วนที่ต้องใช้จัดเก็บใน `.offline-build/<platform>` รวมถึงแคช Pub ส่วนตัว แคช Cargo ไฟล์เก็บถาวรของ PDFium หากใช้งาน และแคช Gradle ของ Android
+ใช้ `--cache-dir /path/to/cache` กับทั้งสองคำสั่งเพื่อเลือกตำแหน่งอื่น
+Flutter และส่วนประกอบ SDK เนทีฟ ชุดเครื่องมือ Rust ที่ติดตั้งไว้ และแคชเครื่องมือบิลด์เนทีฟจะอยู่ในตำแหน่งที่ติดตั้งเดิม ระหว่างสองขั้นตอน ให้เก็บสิ่งเหล่านี้ แคชที่เตรียมไว้ โค้ดที่เช็กเอาต์ และไดเรกทอรีบิลด์ของแพลตฟอร์มไว้ในเครื่องเดียวกัน การบิลด์สำหรับ Apple ยังต้องใช้แพ็กเกจ CocoaPods/Swift ที่เตรียมไว้ ส่วนการบิลด์สำหรับเว็บต้องใช้เครื่องมือ `wasm-pack` และแคชที่เตรียมไว้
+เก็บ `tools/.dart_tool` และแพ็กเกจ Pub ที่ติดตั้งไว้สำหรับเครื่องมือช่วยให้พร้อมใช้ด้วย
+เรียกสคริปต์โดยตรงตามตัวอย่างด้านบน เพื่อไม่ให้ Dart ค้นหาแพ็กเกจที่ต้องใช้โดยอัตโนมัติในขั้นตอนออฟไลน์
 
-The helper replaces the PDFium download hook only in its private Pub cache. It
-supports the Android, Linux, Windows, and macOS archive layouts; iOS retains its
-existing Core Graphics implementation, and web uses its packaged Wasm assets.
-During the offline build, Pub uses `--offline --enforce-lockfile`, Android's Gradle
-uses offline dependency resolution, and Cargo uses offline mode and a locked
-dependency graph.
-Changed lockfiles, build configuration, or PDFium archives require preparing again.
-Missing dependencies cause the build to fail. To verify that SDKs and other build
-tools also make no unexpected network requests, run the build with networking
-disabled while allowing loopback for local build tool processes.
+เครื่องมือช่วยจะแทนที่ฮุกดาวน์โหลด PDFium เฉพาะในแคช Pub ส่วนตัว รองรับโครงสร้างไฟล์เก็บถาวรของ Android, Linux, Windows และ macOS ส่วน iOS ยังคงใช้ Core Graphics ตามเดิม และเว็บใช้ทรัพยากร Wasm ที่บรรจุมาแล้ว
+ระหว่างบิลด์ออฟไลน์ Pub ใช้ `--offline --enforce-lockfile` ส่วน Gradle ของ Android แก้ไขการพึ่งพาแบบออฟไลน์ และ Cargo ใช้โหมดออฟไลน์พร้อมกราฟการพึ่งพาที่ล็อกไว้
+หากไฟล์ล็อก การกำหนดค่าบิลด์ หรือไฟล์เก็บถาวรของ PDFium เปลี่ยนไป ต้องเตรียมใหม่
+หากขาดส่วนที่จำเป็น การบิลด์จะล้มเหลว หากต้องการตรวจสอบว่า SDK และเครื่องมือบิลด์อื่นไม่ส่งคำขอเครือข่ายโดยไม่คาดคิด ให้ปิดเครือข่ายขณะบิลด์โดยยังอนุญาตลูปแบ็กสำหรับกระบวนการบิลด์ในเครื่อง
 
-The existing Android, Linux, Windows, macOS, iOS, and web CI jobs run the helper's
-prepare and build steps. Android reuses its legacy-packaging build for the offline
-check, and the x86_64 desktop jobs reuse their size-analysis builds. Other targets
-perform an incremental offline rebuild in the same job. Android, Linux, and web
-checks run with only loopback networking; Windows and Apple builds use the helper's
-offline dependency resolution with their prepared native tool caches.
+งาน CI ที่มีอยู่สำหรับ Android, Linux, Windows, macOS, iOS และเว็บเรียกใช้ขั้นตอนเตรียมและบิลด์ของเครื่องมือช่วย Android ใช้ผลบิลด์แพ็กเกจแบบเดิมซ้ำเพื่อตรวจสอบออฟไลน์ ส่วนงานเดสก์ท็อป x86_64 ใช้ผลบิลด์สำหรับวิเคราะห์ขนาดซ้ำ เป้าหมายอื่นจะบิลด์ซ้ำแบบเพิ่มเฉพาะส่วนที่เปลี่ยนในโหมดออฟไลน์ภายในงานเดิม การตรวจสอบ Android, Linux และเว็บใช้เครือข่ายเฉพาะลูปแบ็ก ส่วนบิลด์ Windows และ Apple ใช้เครื่องมือช่วยค้นหาส่วนที่ต้องใช้แบบออฟไลน์ร่วมกับแคชเครื่องมือเนทีฟที่เตรียมไว้
 
-### Locally built PDFium
+### PDFium ที่คอมไพล์ในเครื่อง
 
-Packagers can supply their own PDFium archives instead of downloading upstream
-binaries:
+ผู้จัดทำแพ็กเกจใช้ไฟล์เก็บถาวรของ PDFium ที่เตรียมเองแทนการดาวน์โหลดไบนารีจากต้นทางได้ดังนี้
 
 ```sh
 dart tools/build_offline.dart prepare --platform android \
@@ -101,26 +68,18 @@ dart tools/build_offline.dart prepare --platform android \
 dart tools/build_offline.dart build --platform android
 ```
 
-`PDFIUM_ARCHIVE_DIR` is an alternative to `--pdfium-dir`. The directory must contain
-the selected target's gzip-compressed tar archives:
+ใช้ `PDFIUM_ARCHIVE_DIR` แทน `--pdfium-dir` ได้ ไดเรกทอรีต้องมีไฟล์ tar ที่บีบอัดด้วย gzip สำหรับเป้าหมายที่เลือกดังนี้
 
-| Platform | Archive names                        | Library inside each archive |
-| -------- | ------------------------------------ | --------------------------- |
-| Android  | `pdfium-android-{arm,arm64,x64}.tgz` | `lib/libpdfium.so`          |
-| Linux    | `pdfium-linux-{arm64,x64}.tgz`       | `lib/libpdfium.so`          |
-| Windows  | `pdfium-win-{arm64,x64}.tgz`         | `bin/pdfium.dll`            |
-| macOS    | `pdfium-mac-{arm64,x64}.tgz`         | `lib/libpdfium.dylib`       |
+| แพลตฟอร์ม | ชื่อไฟล์เก็บถาวร                     | ไลบรารีในไฟล์เก็บถาวรแต่ละไฟล์ |
+| --------- | ------------------------------------ | ------------------------------ |
+| Android   | `pdfium-android-{arm,arm64,x64}.tgz` | `lib/libpdfium.so`             |
+| Linux     | `pdfium-linux-{arm64,x64}.tgz`       | `lib/libpdfium.so`             |
+| Windows   | `pdfium-win-{arm64,x64}.tgz`         | `bin/pdfium.dll`               |
+| macOS     | `pdfium-mac-{arm64,x64}.tgz`         | `lib/libpdfium.dylib`          |
 
-Only selected architectures are required. Each library must be a regular file
-for the corresponding ABI. iOS and web do not need these native archives. Build
-PDFium from the Chromium branch specified by `_pdfiumRelease` in the locked
-`pdfium_dart` package's `hook/build.dart`; currently this is `chromium/7811`.
+ต้องมีเฉพาะสถาปัตยกรรมที่เลือก ไลบรารีแต่ละตัวต้องเป็นไฟล์ปกติสำหรับ ABI ที่ตรงกัน iOS และเว็บไม่จำเป็นต้องใช้ไฟล์เก็บถาวรเนทีฟเหล่านี้ บิลด์ PDFium จากสาขา Chromium ที่ `_pdfiumRelease` ระบุในแพ็กเกจ `pdfium_dart` รุ่นที่ล็อกไว้ในไฟล์ `hook/build.dart` ซึ่งปัจจุบันคือ `chromium/7811`
 
-The helper checks archive contents and records SHA-256 hashes during preparation.
-These hashes detect changes between the two steps; they do not establish the
-provenance of supplied binaries. F-Droid's separate steps for building PDFium from
-source still apply. The helper expects those archives to exist during preparation.
+เครื่องมือช่วยตรวจสอบเนื้อหาไฟล์เก็บถาวรและบันทึกค่าแฮช SHA-256 ระหว่างเตรียมการ
+ค่าแฮชใช้ตรวจจับการเปลี่ยนแปลงระหว่างสองขั้นตอน แต่ไม่ยืนยันแหล่งที่มาของไบนารีที่จัดเตรียม ยังต้องทำตามขั้นตอนแยกของ F-Droid สำหรับบิลด์ PDFium จากซอร์สโค้ด เครื่องมือช่วยต้องมีไฟล์เก็บถาวรเหล่านั้นในขั้นตอนเตรียมการ
 
-After using the helper, running `flutter pub get` in `app` restores the normal
-dependency configuration for development. Run the helper's build command again to
-select its private cache.
+หลังใช้เครื่องมือช่วย ให้เรียก `flutter pub get` ใน `app` เพื่อคืนค่าการพึ่งพาตามปกติสำหรับการพัฒนา เรียกคำสั่งบิลด์ของเครื่องมือช่วยอีกครั้งเพื่อเลือกแคชส่วนตัว

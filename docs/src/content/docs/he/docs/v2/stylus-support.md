@@ -1,42 +1,42 @@
 ---
-title: Stylus support
+title: תמיכה בעט דיגיטלי
 ---
 
-This page collects the current stylus-input behavior in Butterfly.
+דף זה מרכז מידע על אופן הפעולה הנוכחי של קלט בעט דיגיטלי ב־Butterfly.
 
-## Supported platforms
+## פלטפורמות נתמכות
 
-- **Android / mobile:** Stylus input works best and is the main supported path today.
-- **Desktop (Linux):** Stylus input is currently limited by Flutter input support.
-- **Web:** Often a good fallback when desktop stylus behavior is inconsistent.
+- **Android ומכשירים ניידים:** קלט בעט דיגיטלי פועל בהם בצורה הטובה ביותר, וכיום זו הסביבה העיקרית הנתמכת.
+- **שולחן עבודה (Linux):** הקלט בעט דיגיטלי מוגבל כרגע עקב התמיכה בקלט ב־Flutter.
+- **אינטרנט:** לעיתים קרובות זו חלופה טובה כשפעולת העט בשולחן העבודה אינה עקבית.
 
-## Stylus-related settings
+## הגדרות הקשורות לעט דיגיטלי
 
-You can find stylus-related options in **Settings → Input → Stylus**:
+תמצאו את האפשרויות לעט הדיגיטלי תחת **הגדרות ← קלט ← עט דיגיטלי**:
 
-See [Settings](../settings/#inputs-and-view) for the other input and view controls.
+לשאר פקדי הקלט והתצוגה ראו [הגדרות](../settings/#inputs-and-view).
 
-- **Stylus-only input** (changed in 2.5): helps avoid accidental finger/touch drawing when using a stylus.
-- **Stylus-only toggle on stylus detection:** when a stylus is detected, a quick Stylus-only toggle is activated; you can still disable it in **Settings → Input → Stylus**.
-- **Ignore pressure:** useful when pressure data is unreliable. This is set to help with cases where Firefox reports incorrect pressure on first input.
-- **Input test:** lets you verify what pointer/stylus events your device is currently reporting.
+- **קלט בעט דיגיטלי בלבד** (השתנה בגרסה 2.5): מסייע למנוע ציור מקרי באצבע או במגע בזמן השימוש בעט.
+- **מתג למצב עט בלבד בעת זיהוי עט:** כשמזוהה עט דיגיטלי, מופעל מתג מהיר למצב עט בלבד. אפשר להשבית אותו דרך **הגדרות ← קלט ← עט דיגיטלי**.
+- **התעלמות מלחץ:** שימושית כשנתוני הלחץ אינם אמינים. הגדרה זו נועדה לעזור במקרים שבהם Firefox מדווח על לחץ שגוי בקלט הראשון.
+- **בדיקת קלט:** מאפשרת לבדוק אילו אירועי מצביע או עט המכשיר מדווח כעת.
 
-## Stylus shortcuts and pointer test
+## קיצורי דרך לעט דיגיטלי ובדיקת מצביע
 
-Butterfly supports stylus shortcuts (button mappings can vary by device/OS). If shortcuts do not behave as expected, open **Input test** first and check button values:
+Butterfly תומך בקיצורי דרך לעט דיגיטלי (שיוך הכפתורים עשוי להשתנות לפי המכשיר ומערכת ההפעלה). אם קיצורי הדרך אינם פועלים כצפוי, פתחו תחילה את **בדיקת הקלט** ובדקו את ערכי הכפתורים:
 
-You can assign the buttons to [tool activators and document actions](../shortcuts/#tool-activators).
+תוכלו לשייך את הכפתורים ל[מפעילי כלים ולפעולות במסמך](../shortcuts/#tool-activators).
 
-- **Primary button** commonly appears as `10` (`2`)
-- **Secondary button** commonly appears as `100` (`4`) or `100000` (`32`)
+- **הכפתור הראשי** מופיע לרוב כ־`10` (`2`)
+- **הכפתור המשני** מופיע לרוב כ־`100` (`4`) או כ־`100000` (`32`)
 
-These values are bit mappings from pointer button flags.
+ערכים אלה מייצגים מיפוי סיביות של דגלי לחצני המצביע.
 
-## Known framework limitations
+## מגבלות מוכרות בסביבת הפיתוח
 
-Some stylus issues come from Flutter input handling rather than Butterfly directly.
+חלק מהבעיות בעט הדיגיטלי נובעות מהטיפול של Flutter בקלט ואינן נובעות ישירות מ־Butterfly.
 
-- Android S-Pen tracking issue: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846)
-- Linux stylus issue: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
+- בעיית מעקב אחר S Pen ב־Android: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846)
+- בעיה בעט דיגיטלי ב־Linux: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
 
-If your setup is affected, please still report it in Butterfly issues with your platform, device model, and app version.
+אם גם אצלכם יש בעיה, אנא דווחו עליה בכל זאת במערכת דיווח התקלות של Butterfly וציינו את הפלטפורמה, דגם המכשיר וגרסת היישום.

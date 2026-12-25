@@ -1,24 +1,24 @@
 ---
-title: Collection tool
+title: Collectie
 ---
 
 import {Cursor, Selection, TextT, Trash, Stack} from "@phosphor-icons/react";
 
-:::note[⚡ Action tool]
+:::note[⚡ Actie]
 
-This is a special action tool.
-It can't be selected and will run the action immediately when you click on it.
+Dit is een speciaal hulpmiddel dat een actie uitvoert.
+Eén klik voert de actie meteen uit zonder het gereedschap te selecteren.
 
 :::
 
-With this tool group multiple elements together. For more complex grouping see [layers](../../layers).
+Met dit gereedschap groepeert u meerdere elementen. Zie [Lagen](../../layers) voor complexere groeperingen.
 
-When you create an object, its collection will be set to the active collection set in the configuration. To change the collection of an existing object click "Change collection" and then proceed to type the name of the collection (which may or may not already exist). Leaving the collection field empty will set the collection to the default collection.
+Nieuwe objecten komen terecht in de collectie die in de instellingen als actief is gekozen. Klik bij een bestaand object op ‘Verzameling wijzigen’ en voer de naam van een bestaande of nieuwe collectie in. Laat het veld leeg om de standaardcollectie te gebruiken.
 
-To select the active collection click on its name in the collection tool menu. There can only be one empty collection at once, and it will vanish as soon as another collection is selected.
+Klik in het menu van het gereedschap op de naam van een collectie om deze te activeren. Er kan maar één lege collectie tegelijk zijn. Deze verdwijnt zodra u een andere collectie selecteert.
 
-* <Cursor className="inline-icon" /> `Select a custom collection` - Selects an existing named collection or creates a new empty collection, then makes it active.
-* <Selection className="inline-icon" /> `Select` - Selects all elements of the active collection.
-* <TextT className="inline-icon" /> `Rename` - Changes the name of the active collection. Renaming the default collection moves its elements into the entered collection name.
-* <Trash className="inline-icon" /> `Delete elements` - Deletes the active collection along with all of its elements.
-* <Stack className="inline-icon" /> `Move to Layer` - Moves all elements in the active collection to a specific layer.
+* <Cursor className="inline-icon" /> `Een aangepaste collectie selecteren` – Activeert een bestaande collectie op naam of maakt een nieuwe lege collectie aan en activeert deze.
+* <Selection className="inline-icon" /> `Selecteren` – Selecteert alle elementen in de actieve collectie.
+* <TextT className="inline-icon" /> `Hernoemen` – Wijzigt de naam van de actieve collectie. Als u de standaardcollectie hernoemt, verhuizen de elementen naar de collectie met de ingevoerde naam.
+* <Trash className="inline-icon" /> `Elementen verwijderen` – Verwijdert de actieve collectie en alle bijbehorende elementen.
+* <Stack className="inline-icon" /> `Verplaatsen naar laag` – Verplaatst alle elementen uit de actieve collectie naar de gekozen laag.

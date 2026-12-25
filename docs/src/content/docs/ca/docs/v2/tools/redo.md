@@ -1,13 +1,13 @@
 ---
-title: Redo tool
+title: Eina «Tornar a fer»
 ---
 
-:::note[⚡ Action tool]
+:::note[⚡ Eina d’acció]
 
-This is a special action tool.
-It can't be selected and will run the action immediately when you click on it.
+És una eina d’acció especial.
+No es pot seleccionar. L’acció s’executa tan bon punt hi fas clic.
 
 :::
 
-When clicking on this tool you can redo your last action.
-See the [undo tool](../undo) for undoing your last action.
+Feu clic en aquesta eina per refer la darrera acció desfeta.
+Per desfer la darrera acció, consulteu [Desfés](../undo).

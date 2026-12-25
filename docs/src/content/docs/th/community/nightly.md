@@ -1,22 +1,22 @@
 ---
-title: Nightly Builds
+title: รุ่นทดสอบรายคืน
 ---
 
 :::warning
 
-Do not use the nightly version of Butterfly for production.
+อย่าใช้ Butterfly รุ่น Nightly สำหรับงานจริง
 
 :::
 
-Nightly builds are designed to give you the option to test the latest version and get the newest features and give feedback.
+รุ่นทดสอบรายคืนเปิดโอกาสให้คุณลองใช้เวอร์ชันล่าสุด ทดลองฟีเจอร์ใหม่ และส่งความคิดเห็น
 
-## Get the builds
+## ดาวน์โหลดรุ่นทดสอบ
 
-Go to the download pages of your platform.
-All nightly builds get also published as pre-release on github.
+ไปที่หน้าดาวน์โหลดสำหรับแพลตฟอร์มของคุณ
+ทุกบิลด์ของรุ่น Nightly จะเผยแพร่บน GitHub ในรูปแบบรุ่นก่อนเผยแพร่ด้วย
 
 ## ทดลอง
 
-Experiments are features that are not ready for production yet.
-Default they are disabled. You can enable them in the settings under `Experiments`.
-This tab is only visible in the nightly version.
+ฟีเจอร์ทดลองคือฟีเจอร์ที่ยังไม่พร้อมใช้งานจริง
+ฟีเจอร์เหล่านี้ปิดอยู่โดยค่าเริ่มต้น คุณเปิดฟีเจอร์เหล่านี้ได้ในส่วน `การทดลอง` ของการตั้งค่า
+แท็บนี้จะแสดงเฉพาะในรุ่น Nightly

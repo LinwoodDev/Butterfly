@@ -2,78 +2,78 @@
 title: Colaborare
 ---
 
-:::caution[🧪 Experiment]
+:::caution[🧪 Funcție experimentală]
 
-This feature is behind an experiment flag. Read more [here](/community/nightly#experiments).
-Everything in this section is subject to change.
+Această funcție necesită activarea unei opțiuni experimentale. Află mai multe [aici](/community/nightly#experiments).
+Tot ce este descris în această secțiune se poate schimba.
 
 :::
 
 ## Introducere
 
-Since the 2.0 beta version, Butterfly supports collaboration. This means that you can edit the same file with multiple people at the same time. This is useful if you want to work together on a document.
+Butterfly permite colaborarea începând cu versiunea 2.0 beta. Astfel, mai multe persoane pot edita același fișier în același timp. Este util când vrei să lucrezi la un document împreună cu alte persoane.
 
 ## Opțiuni de colaborare
 
-Open **Collaboration options** from **Settings → Behaviors**, or use the gear button when starting, joining, or viewing a collaboration session. Choose **Save as default** to use your choices in future sessions, or **Save for this session** to override them for the current connection.
+Deschide **Opțiuni de colaborare** din **Setări → Comportamente** sau apasă butonul cu roată dințată când pornești, accesezi sau vizualizezi o sesiune de colaborare. Alege **Salvează ca implicit** pentru a păstra opțiunile în sesiunile viitoare sau **Salvează pentru această sesiune** pentru a le modifica doar pentru conexiunea curentă.
 
-- **Sync toolbar** shares toolbar changes. It is off by default.
-- **Sync current page** follows page navigation. It is off by default, so participants can work on different pages. Edits still update the page on which they were made.
-- **Sync current area** follows area navigation when **Sync current page** is enabled. It is off by default.
-- **Show collaborator cursors** and **Show live previews** control the presence you see on your current page. Both are on by default. Hiding live previews can improve performance on slower devices.
+- **Sincronizează bara de instrumente** partajează modificările barei de instrumente. Opțiunea este dezactivată implicit.
+- **Sincronizează pagina curentă** urmărește navigarea între pagini. Opțiunea este dezactivată implicit, pentru ca participanții să poată lucra pe pagini diferite. Modificările se aplică în continuare pe pagina unde au fost făcute.
+- **Sincronizează zona curentă** urmărește navigarea între zone când este activată opțiunea **Sincronizează pagina curentă**. Opțiunea este dezactivată implicit.
+- **Arată cursoarele colaboratorilor** și **Arată previzualizările în timp real** stabilesc ce indicii despre activitatea celorlalți vezi pe pagina curentă. Ambele opțiuni sunt activate implicit. Ascunderea previzualizărilor în timp real poate îmbunătăți performanța pe dispozitivele mai lente.
 
-Toolbar, page, and area synchronization require both the sender and receiver to enable the corresponding option. Session overrides end when you stop the connection.
+Pentru sincronizarea barei de instrumente, a paginii sau a zonei, atât expeditorul, cât și destinatarul trebuie să activeze opțiunea corespunzătoare. Setările specifice sesiunii expiră când închizi conexiunea.
 
 ## Swamp
 
-Swamp is a protocol that allows you to share your document with other people by using a remote server. This is useful if the other person is not in the same network as you. The server will just be a proxy for the connection and cannot read the data since it is all end-to-end encrypted.
+Swamp este un protocol care îți permite să partajezi documentul cu alte persoane printr-un server la distanță. Este util când cealaltă persoană se află în altă rețea. Serverul doar intermediază conexiunea și nu poate citi datele, deoarece toate sunt criptate de la un capăt la altul.
 
-### Setup Swamp
+### Configurarea Swamp
 
-Create a swamp server by visiting the [swamp website](https://swamp.linwood.dev).
-Now enter the URL of the server in the collaboration view. The URL should look like this: `wss://example.com` or `ws://example.com`. Please note that only secure connections are allowed on the web. Please also make sure that the server is reachable from the internet.
+Creează un server Swamp pe [site-ul Swamp](https://swamp.linwood.dev).
+Introdu acum adresa URL a serverului în ecranul de colaborare. Adresa URL ar trebui să arate astfel: `wss://example.com` sau `ws://example.com`. Reține că versiunea web permite doar conexiuni securizate. Asigură-te și că serverul este accesibil de pe internet.
 
-Now you can just click on `Start` to start the server. With the given link you can share the document with other people. They can just enter the link in the connect dialog and click on `Connect`. This will connect them to the server and they will be able to edit the document.
+Acum poți porni serverul apăsând `Start`. Prin linkul primit poți partaja documentul cu alte persoane. Acestea trebuie doar să introducă linkul în caseta de conectare și să apese `Connect`. Astfel, se vor conecta la server și vor putea edita documentul.
 
-Butterfly tries to join as a guest when you click **Connect** or open an invite link. If the server requires authentication, Butterfly opens a dialog for your access token.
+Butterfly încearcă să se conecteze ca invitat când apeși **Conectează-te** sau deschizi un link de invitație. Dacă serverul cere autentificare, Butterfly deschide o casetă de dialog pentru introducerea tokenului de acces.
 
-Hosting can require a token with permission to create rooms. To require a token for hosting and allow guests to join, configure an authentication source and set `SWAMP_AUTH_REQUIRE_CONNECTION=false` and `SWAMP_AUTH_REQUIRE_CREATE=true`. See the [Swamp authentication settings](https://swamp.linwood.dev/docs/v1/setup/#authentication).
+Pentru găzduire este posibil să ai nevoie de un token cu permisiunea de a crea camere. Pentru a solicita un token la găzduire și a permite accesul invitaților, configurează o sursă de autentificare și setează `SWAMP_AUTH_REQUIRE_CONNECTION=false` și `SWAMP_AUTH_REQUIRE_CREATE=true`. Consultă [setările de autentificare Swamp](https://swamp.linwood.dev/docs/v1/setup/#authentication).
 
-Use **Remember token for this server** to keep a token in secure storage after a successful connection. Butterfly remembers hosting and joining tokens separately. To forget a token, clear the checkbox the next time you connect with it. Invite links do not include access tokens.
+Folosește **Reține tokenul pentru acest server** pentru a păstra tokenul într-un spațiu de stocare securizat după conectarea cu succes. Butterfly reține separat tokenurile pentru găzduire și pentru participare. Pentru a elimina un token memorat, debifează caseta la următoarea conectare cu acel token. Linkurile de invitație nu includ tokenuri de acces.
 
 ## WebSocket
 
-Butterfly uses a WebSocket server that will be hosted on your computer. This server needs to be accessible from the internet or your local network. The client will connect to this server. The server syncs all changes and events with all clients.
+Butterfly folosește un server WebSocket găzduit pe calculatorul tău. Serverul trebuie să fie accesibil de pe internet sau din rețeaua locală. Clientul se va conecta la acest server. Serverul sincronizează toate modificările și evenimentele cu toți clienții.
 
-### Setup the server
+### Configurarea serverului
 
 :::note
 
-This server feature is not available on the web.
+Funcția de server nu este disponibilă în versiunea web.
 
 :::
 
-Firstly, enable the collaboration experiment in the settings. After that, open the document you want to share. Then click on the share button in the top-left corner, to the right of the title. This will open a dialog. Click on `Start server`.
+Mai întâi, activează funcția experimentală de colaborare din setări. Apoi deschide documentul pe care vrei să îl partajezi. Apasă butonul de partajare din colțul din stânga sus, în dreapta titlului. Se va deschide o casetă de dialog. Apasă `Start server`.
 
-By default, the server will be hosted on all interfaces on port `28005`. You can change this in the dialog. You need to make sure that this server is accessible to the client.
-In the local network this should work out of the box. If you want to access the server from the internet, you need to forward the port in your router. You can find more information about this [here](https://en.wikipedia.org/wiki/Port_forwarding/).
+Implicit, serverul ascultă pe portul `28005` pe toate interfețele. Poți modifica aceste valori în caseta de dialog. Asigură-te că serverul este accesibil clientului.
+În rețeaua locală, conexiunea ar trebui să funcționeze fără configurări suplimentare. Pentru a accesa serverul de pe internet, trebuie să configurezi redirecționarea portului pe router. Găsești mai multe informații [aici](https://en.wikipedia.org/wiki/Port_forwarding/).
 
-If you cannot forward the port, you can use a service like [ngrok](https://ngrok.com/). This will create a tunnel to your local server. This is useful if you want to share the document with other people.
+Dacă nu poți redirecționa portul, poți folosi un serviciu precum [ngrok](https://ngrok.com/). Acesta va crea un tunel către serverul tău local. Este util când vrei să partajezi documentul cu alte persoane.
 
-For ngrok the command would look like this:
+Pentru ngrok, comanda ar arăta astfel:
 
 ```bash
 ngrok http 28005
 ```
 
-### Connect to the server
+### Conectarea la server
 
-Now you need to connect to the server. To do this, go to the home page and click on the plus button like you would create a new document. There you will see a new menu item called `Connect`.
+Acum trebuie să te conectezi la server. Mergi la pagina principală și apasă butonul plus, ca atunci când creezi un document nou. În meniu vei găsi o opțiune nouă numită `Connect`.
 
-Click on this and you will see a dialog. Enter the connection URL here.
-If you are in the same network, you can use the local IP address of the computer where the server is running.
-The URL should look like this: `ws://{ip}:28005`. Replace `{ip}` with the IP address of the computer. You can find the IP address with the command `ipconfig` on Windows or `ifconfig` on Linux. On Android you can find the IP address in the Wi‑Fi settings.
+Apasă pe ea pentru a deschide o casetă de dialog. Introdu aici adresa URL pentru conectare.
+Dacă sunteți în aceeași rețea, poți folosi adresa IP locală a calculatorului pe care rulează serverul.
+Adresa URL ar trebui să arate astfel: `ws://{ip}:28005`. Înlocuiește `{ip}` cu adresa IP a calculatorului. Poți afla adresa IP cu comanda `ipconfig` pe Windows sau `ifconfig` pe Linux. Pe Android, găsești adresa IP în setările Wi-Fi.
 
-If you are not in the same network, you need to use the public IP address of the computer. You can find this by searching for `what is my IP` in your favorite search engine. The URL should look like the one above, but with the public IP address.
+Dacă sunteți în rețele diferite, trebuie să folosești adresa IP publică a calculatorului. O poți afla căutând `what is my IP` cu motorul de căutare preferat. Adresa URL ar trebui să arate ca mai sus, dar cu adresa IP publică.
 
-If you use ngrok, the setup is a bit different. Replace the `https` with `wss` and add the port `:28005` at the end. The URL should look like this: `wss://{random}:28005`. Replace the random part with the part that ngrok gives you.
+Dacă folosești ngrok, configurarea diferă puțin. Înlocuiește `https` cu `wss` și adaugă portul `:28005` la sfârșit. Adresa URL ar trebui să arate astfel: `wss://{random}:28005`. Înlocuiește partea aleatorie cu valoarea primită de la ngrok.

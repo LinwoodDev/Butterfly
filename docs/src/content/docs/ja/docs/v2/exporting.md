@@ -1,33 +1,33 @@
 ---
-title: Exporting
+title: エクスポート
 ---
 
-Use **Export** in the Butterfly menu while a document is open. Pick a Butterfly note format when you want to preserve the note for later editing, or choose an output format to share its appearance with another app.
+ドキュメントを開いた状態で、Butterfly メニューから **エクスポート** を選択します。後で編集する場合は Butterfly のノート形式を、見た目をほかのアプリで共有する場合は用途に合った出力形式を選択します。
 
-| Format                                     | Use it for                                                                                   |
-| ------------------------------------------ | -------------------------------------------------------------------------------------------- |
-| Packaged file (`.bfly`) | A compact, editable Butterfly note.                                          |
-| Raw file (`.tbfly`)     | An editable, text based Butterfly note that works well with version control. |
-| 画像                                         | A raster picture of the selected view or page.                               |
-| SVG                                        | A vector export of the selected view or page.                                |
-| PDF                                        | One or more pages or areas for printing or sharing.                          |
-| Xournal++                                  | Moving a copy of the note to Xournal++.                                      |
+| 形式                                        | 用途                                      |
+| ----------------------------------------- | --------------------------------------- |
+| パッケージされたファイル (`.bfly`) | コンパクトで編集可能な Butterfly ノート。              |
+| テキスト形式のファイル (`.tbfly`) | バージョン管理に適した、テキスト形式で編集可能な Butterfly ノート。 |
+| 画像                                        | 選択した表示範囲またはページのラスター画像。                  |
+| SVG                                       | 選択した表示範囲またはページのベクター画像。                  |
+| PDF                                       | 印刷や共有に使う 1 つ以上のページまたはエリア。               |
+| Xournal++                                 | ノートのコピーを Xournal++ に移行する場合。             |
 
-See [Storage](../storage/#supported-file-types) for more about Butterfly note files. Image, SVG, PDF, and Xournal++ exports should be treated as output copies rather than substitutes for your editable Butterfly note.
+Butterfly のノートファイルについて詳しくは、[ストレージ](../storage/#supported-file-types)をご覧ください。画像、SVG、PDF、Xournal++ 形式のエクスポートは出力用のコピーです。編集用の Butterfly ノートは別に保管してください。
 
-## Export an image or SVG {#export-an-image-or-svg}
+## 画像または SVG としてエクスポートする {#export-an-image-or-svg}
 
-1. Open the Butterfly menu and choose **Export → Image** or **Export → SVG**.
-2. In the preview dialog, select **View** to use the current viewport or **Page** to fit the page content.
-3. Adjust the position, size, scale, rotation, or padding if needed. Image exports also have image specific options.
-4. Choose **Export** to save the file. **Share** is offered on supported platforms.
+1. Butterfly メニューを開き、**エクスポート → 画像** または **エクスポート → SVG** を選択します。
+2. プレビューダイアログで、現在の表示範囲を使う場合は **表示**、ページの内容全体を収める場合は **ページ** を選択します。
+3. 必要に応じて位置、サイズ、倍率、回転、余白を調整します。画像のエクスポートには、画像専用のオプションもあります。
+4. **エクスポート** を選択してファイルを保存します。対応するプラットフォームでは **共有** も利用できます。
 
-The pin button in this dialog adds an Export action to the document toolbar using the current settings. Selecting that action opens the export dialog again, so you can review it before saving.
+このダイアログのピン留めボタンを押すと、現在の設定を使ったエクスポート操作がドキュメントのツールバーに追加されます。その操作を選択するとエクスポートダイアログが再び開き、保存前に内容を確認できます。
 
-You can also use an [area](../areas/) to define a particular region of the canvas for export.
+[エリア](../areas/)を使ってキャンバスの特定の範囲を指定してエクスポートすることもできます。
 
-## Export a PDF {#export-a-pdf}
+## PDF としてエクスポート {#export-a-pdf}
 
-Choose **Export → PDF**. The PDF dialog contains a list of areas to export. Add areas from the document, adjust their order and settings, and export the result. You can save the area list as a preset and reuse an existing preset later.
+**エクスポート → PDF** を選択します。 PDF ダイアログにはエクスポートするエリアの一覧が表示されます。ドキュメントからエリアを追加し、順序や設定を調整してからエクスポートします。エリアの一覧をプリセットとして保存し、後で再利用できます。
 
-PDF export is useful when you need fixed pages from Butterfly's infinite canvas. Set up [areas](../areas/) around the content you want on each output page before exporting.
+Butterfly の無限キャンバスを固定サイズのページに分けたい場合は、PDF エクスポートが便利です。エクスポートする前に、各ページに収めたい内容を囲むように[エリア](../areas/)を設定してください。

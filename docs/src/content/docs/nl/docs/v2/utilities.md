@@ -1,29 +1,29 @@
 ---
-title: Utilities
+title: Hulpmiddelen
 ---
 
-Open the document settings with the wrench button beside the toolbar. The Utilities panel contains **File**, **Toolbars**, and **Camera** tabs.
+Open de documentinstellingen via de moersleutel naast de werkbalk. Het paneel Hulpmiddelen heeft de tabbladen **Bestand**, **Werkbalken** en **Camera**.
 
 :::note
 
-Canvas controls are documented separately:
+De bediening van het canvas wordt apart beschreven:
 
-- [Background](/docs/v2/background)
-- [Grid](/docs/v2/tools/grid)
-- [Ruler](/docs/v2/tools/ruler)
+- [Achtergrond](/docs/v2/background)
+- [Rooster](/docs/v2/tools/grid)
+- [Liniaal](/docs/v2/tools/ruler)
 
 :::
 
 ## Bestand
 
-Use **Description** to add a short summary of the document. The **Capture thumbnail** row takes a preview from the current viewport for the file browser. Its crop button opens a dialog for choosing the thumbnail region more precisely.
+Voeg onder **Beschrijving** een korte samenvatting van het document toe. Met **Miniatuur vastleggen** maak je van het zichtbare gebied een voorbeeld voor de bestandsbrowser. Klik op de bijsnijdknop om het gebied voor de miniatuur nauwkeuriger te kiezen.
 
-The encryption row shows whether the document is encrypted. Select **Encrypt** to set a password, or **Unencrypt** to remove encryption after confirming the action. Keep the password available when you need to open the encrypted file again.
+Bij Versleuteling zie je of het document is versleuteld. Kies **Versleutelen** om een wachtwoord in te stellen of **Ontsleutelen** en bevestig om de versleuteling te verwijderen. Bewaar het wachtwoord om het versleutelde bestand later opnieuw te openen.
 
-## Toolbars {#toolbars}
+## Werkbalken {#toolbars}
 
-This tab lists toolbar layouts stored in your packs. Search or filter by pack, then select a layout to replace the document's current tools. If the current toolbar differs from every saved layout, it appears as **Custom**. Select **Custom** to save that arrangement into a pack for reuse. You can also [add and reorder individual tools](../intro/#customizing-the-toolbar) without saving a layout.
+Dit tabblad toont de werkbalkindelingen uit je pakketten. Zoek of filter op pakket en kies een indeling om de huidige gereedschappen te vervangen. Komt de werkbalk met geen enkele opgeslagen indeling overeen, dan verschijnt **Aangepast**. Kies **Aangepast** om deze indeling in een pakket te bewaren voor later gebruik. Je kunt ook [losse gereedschappen toevoegen en herschikken](../intro/#customizing-the-toolbar) zonder een indeling op te slaan.
 
 ## Camera {#camera}
 
-Use **Position** to jump to canvas coordinates, **Zoom** to set the view scale, and **Rotation** to turn the view by a precise angle. These change the camera view, not the position or rotation of the elements on the canvas. Save a view you want to revisit as a [waypoint](../waypoints/).
+Ga met **Positie** naar coördinaten op het canvas, stel met **Zoom** de schaal in en draai de weergave met **Rotatie** over een precieze hoek. Dit verandert alleen de cameraweergave. Elementen op het canvas behouden hun positie en draaihoek. Bewaar een weergave als [bladwijzer](../waypoints/) om er later naar terug te keren.

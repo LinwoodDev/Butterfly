@@ -1,297 +1,241 @@
 ---
-title: Importing from Microsoft OneNote
+title: Import z Microsoft OneNotu
 ---
 
 :::note
-This feature is only available in Butterfly 2.6.0-beta.1 and later.
+Tato funkce je dostupná od verze Butterfly 2.6.0-beta.1.
 :::
 
-Butterfly can convert Microsoft OneNote sections and packaged notebooks into
-Butterfly documents.
+Butterfly umí převést oddíly a zabalené poznámkové bloky Microsoft OneNotu na dokumenty Butterfly.
 
-## Supported file types
+## Podporované typy souborů
 
-Butterfly supports these OneNote formats:
+Butterfly podporuje následující formáty OneNotu:
 
-- `.one` — a single OneNote section
-- `.onepkg` — a packaged OneNote notebook containing multiple sections and
-  section groups
+- `.one` — jeden oddíl OneNotu
+- `.onepkg` — zabalený poznámkový blok OneNotu obsahující více oddílů a skupin oddílů
 
-For transferring an entire notebook, `.onepkg` is usually the most convenient
-format. Use `.one` when you only want to transfer one section.
+K přenosu celého poznámkového bloku je obvykle nejvhodnější formát `.onepkg`. Pokud chcete přenést jen jeden oddíl, použijte `.one`.
 
-Butterfly does not currently import loose `.onetoc2` files or a ZIP file
-downloaded from OneNote for the web directly.
+Butterfly zatím neumí přímo importovat samostatné soubory `.onetoc2` ani archivy ZIP stažené z OneNotu pro web.
 
 :::note
-Keep the original OneNote files until you have reviewed the imported document.
-Importing is a conversion, and some OneNote features cannot be represented
-exactly in Butterfly.
+Původní soubory OneNotu si ponechte, dokud importovaný dokument nezkontrolujete.
+Při importu se převádí formát, takže některé funkce OneNotu nelze v Butterfly přesně reprodukovat.
 :::
 
-## Exporting from the OneNote desktop app
+## Export z desktopové aplikace OneNote
 
-The instructions below apply to the OneNote desktop application on Windows,
-as included with Microsoft 365 and recent desktop versions of Microsoft
-Office.
+Následující pokyny platí pro desktopovou aplikaci OneNote pro Windows, která je součástí Microsoft 365 a novějších desktopových verzí Microsoft Office.
 
-Before exporting, allow OneNote to finish synchronizing the notebook. This is
-especially important for notebooks stored in OneDrive or SharePoint.
+Před exportem počkejte, až OneNote dokončí synchronizaci poznámkového bloku. To je důležité zejména u poznámkových bloků uložených na OneDrivu nebo SharePointu.
 
-### Exporting an entire notebook
+### Export celého poznámkového bloku
 
-1. Open the notebook in the OneNote desktop application.
-2. Select **File** in the upper-left corner.
-3. Select **Export**.
-4. Under **Export Current**, select **Notebook**.
-5. Under **Select Format**, select **OneNote Package (`*.onepkg`)**.
-6. Select **Export**.
-7. Choose a local folder and enter a name for the exported file.
-8. Select **Save**.
+1. Otevřete poznámkový blok v desktopové aplikaci OneNote.
+2. V levém horním rohu vyberte **Soubor**.
+3. Vyberte **Exportovat**.
+4. V části **Exportovat aktuální** vyberte **Poznámkový blok**.
+5. V části **Vybrat formát** vyberte **Balíček OneNotu (`*.onepkg`)**.
+6. Vyberte **Exportovat**.
+7. Vyberte místní složku a zadejte název exportovaného souboru.
+8. Vyberte **Uložit**.
 
-You can now import the resulting `.onepkg` file into Butterfly.
+Výsledný soubor `.onepkg` teď můžete importovat do Butterfly.
 
-The package contains the notebook's sections and section groups. Butterfly
-uses this structure when naming and organizing the imported pages.
+Balíček obsahuje oddíly a skupiny oddílů poznámkového bloku. Butterfly podle této struktury pojmenovává a uspořádává importované stránky.
 
 :::note
-The available formats can differ between OneNote versions. If **OneNote
-Package (`*.onepkg`)** is not shown, export the sections separately as `.one`
-files using the instructions below.
+Dostupné formáty se mohou v jednotlivých verzích OneNotu lišit. Pokud se možnost **Balíček OneNotu (`*.onepkg`)** nezobrazuje, exportujte podle následujících pokynů každý oddíl zvlášť jako soubor `.one`.
 :::
 
-### Exporting a single section
+### Export jednoho oddílu
 
-1. Open the notebook in the OneNote desktop application.
+1. Otevřete poznámkový blok v desktopové aplikaci OneNote.
 
-2. Select the section that you want to export.
+2. Vyberte oddíl, který chcete exportovat.
 
-3. Select **File**.
+3. Vyberte **Soubor**.
 
-4. Select **Export**.
+4. Vyberte **Exportovat**.
 
-5. Under **Export Current**, select **Section**.
+5. V části **Exportovat aktuální** vyberte **Oddíl**.
 
-6. Under **Select Format**, select **OneNote Section (`*.one`)**.
+6. V části **Vybrat formát** vyberte **Oddíl OneNotu (`*.one`)**.
 
-   Depending on your OneNote version, this option may be named
-   **OneNote 2010–2016 Section (`*.one`)**.
+   V některých verzích OneNotu se tato možnost jmenuje **Oddíl OneNotu 2010–2016 (`*.one`)**.
 
-7. Select **Export**.
+7. Vyberte **Exportovat**.
 
-8. Choose a local folder and enter a name for the section.
+8. Vyberte místní složku a zadejte název oddílu.
 
-9. Select **Save**.
+9. Vyberte **Uložit**.
 
-Repeat these steps for every section that you want to move to Butterfly.
+Postup zopakujte pro každý oddíl, který chcete přenést do Butterfly.
 
-Exporting sections individually does not preserve the complete notebook
-hierarchy in one file. Each `.one` file is imported separately.
+Při exportu jednotlivých oddílů se celá hierarchie poznámkového bloku neuloží do jednoho souboru. Každý soubor `.one` se importuje zvlášť.
 
-### Do not export as PDF for a OneNote import
+### K importu z OneNotu nepoužívejte export do PDF
 
-The OneNote export screen also offers formats such as PDF and XPS. These
-formats contain a rendered copy of the pages rather than their original
-OneNote structure.
+OneNote nabízí při exportu i formáty jako PDF a XPS. Tyto formáty zachovávají vzhled stránek, ale ne původní strukturu OneNotu.
 
-Choose `.one` or `.onepkg` when you want Butterfly to convert editable content
-such as text, handwriting, images, tables, and attachments.
+Pokud má Butterfly převést upravitelný obsah, jako je text, rukopis, obrázky, tabulky a přílohy, zvolte `.one` nebo `.onepkg`.
 
-Use PDF import only when a visual, non-editable representation of the OneNote
-pages is sufficient.
+Import PDF použijte jen tehdy, když vám stačí zachovat vzhled stránek OneNotu bez možnosti úprav.
 
-## Alternative: downloading a notebook from OneNote for the web
+## Další možnost: stažení poznámkového bloku z OneNotu pro web
 
-Microsoft also provides a notebook download through OneNote for the web.
+Microsoft umožňuje stáhnout poznámkový blok také prostřednictvím OneNotu pro web.
 
-This method is currently limited to notebooks stored in a personal OneDrive
-account. It is not available for notebooks stored in a work or school
-OneDrive account or in SharePoint.
+Tento postup zatím funguje jen pro poznámkové bloky uložené v osobním účtu OneDrivu. Pro poznámkové bloky uložené v pracovním či školním účtu OneDrivu nebo na SharePointu není dostupný.
 
-1. Open OneNote for the web in a browser.
-2. Find the notebook in the notebook list.
-3. Right-click the notebook.
-4. Select **Export notebook**.
-5. Confirm the export.
-6. Wait for the notebook to be downloaded.
-7. Extract the downloaded ZIP archive.
+1. V prohlížeči otevřete OneNote pro web.
+2. V seznamu poznámkových bloků najděte požadovaný blok.
+3. Klikněte na něj pravým tlačítkem myši.
+4. Vyberte **Exportovat poznámkový blok**.
+5. Potvrďte export.
+6. Počkejte, až se poznámkový blok stáhne.
+7. Rozbalte stažený archiv ZIP.
 
-The extracted notebook usually contains individual `.one` section files and
-an `.onetoc2` table-of-contents file.
+Rozbalený poznámkový blok obvykle obsahuje soubory `.one` pro jednotlivé oddíly a soubor `.onetoc2` s obsahem bloku.
 
-Butterfly cannot currently import the downloaded ZIP archive or the
-`.onetoc2` file directly. Import the contained `.one` section files one at a
-time.
+Butterfly zatím neumí přímo importovat stažený archiv ZIP ani soubor `.onetoc2`. Importujte jednotlivé soubory oddílů `.one` z archivu jeden po druhém.
 
-For a complete notebook import that preserves more of its hierarchy, prefer a
-`.onepkg` export from the Windows desktop application when that option is
-available.
+Chcete-li importovat celý poznámkový blok a co nejlépe zachovat jeho hierarchii, použijte pokud možno export do `.onepkg` v desktopové aplikaci pro Windows.
 
-## Importing the file into Butterfly
+## Import souboru do Butterfly
 
-1. Open Butterfly.
-2. Open an existing Butterfly document or create a new one.
-3. Open the **Add** dialog.
-4. Select **OneNote**.
-5. Choose the exported `.one` or `.onepkg` file.
-6. Wait while Butterfly reads and converts the file.
-7. Complete any dialogs concerning embedded XPS printouts.
-8. Review the imported pages.
+1. Otevřete Butterfly.
+2. Otevřete stávající dokument Butterfly nebo vytvořte nový.
+3. Otevřete dialog **Přidat**.
+4. Vyberte **OneNote**.
+5. Vyberte exportovaný soubor `.one` nebo `.onepkg`.
+6. Počkejte, až Butterfly soubor načte a převede.
+7. Pokud se zobrazí dialogy pro vložené výtisky XPS, postupujte podle pokynů.
+8. Zkontrolujte importované stránky.
 
-A `.one` file imports one section. A `.onepkg` file can contain multiple
-sections and section groups.
+Ze souboru `.one` se importuje jeden oddíl. Soubor `.onepkg` může obsahovat více oddílů a skupin oddílů.
 
-Butterfly creates a page for each supported OneNote page and attempts to
-preserve supported content, including:
+Butterfly vytvoří pro každou podporovanou stránku OneNotu novou stránku a pokusí se zachovat podporovaný obsah, například:
 
-- Text and basic rich-text formatting
-- Handwriting and ink strokes
-- Images
-- Tables
-- Attached files
-- Printed document pages, when their XPS data can be converted to PDF
+- Text a základní formátování textu
+- Rukopis a tahy pera
+- Obrázky
+- Tabulky
+- Přiložené soubory
+- Stránky výtisků dokumentů, pokud lze jejich data XPS převést do PDF
 
-Section and section-group names are used as part of the imported Butterfly
-page paths.
+Názvy oddílů a skupin oddílů se stanou součástí cest k importovaným stránkám v Butterfly.
 
-## Import limitations
+## Omezení importu
 
-OneNote and Butterfly use different document models. The importer therefore
-cannot guarantee a pixel-perfect or fully editable copy of every page.
+OneNote a Butterfly používají odlišné modely dokumentů. Při importu proto nelze zaručit přesné zachování vzhledu každé stránky ani možnost upravit veškerý obsah.
 
-After importing, check in particular:
+Po importu zkontrolujte zejména:
 
-- Text positioning and wrapping
-- Fonts that are not installed on the current device
-- Complex formatting
-- Tables and nested content
-- Equations and uncommon OneNote objects
-- Embedded files
-- Page backgrounds
-- Printed documents
-- Internal links between OneNote pages
-- Password-protected or encrypted sections
+- Umístění a zalamování textu
+- Písma, která na tomto zařízení nejsou nainstalovaná
+- Složité formátování
+- Tabulky a vnořený obsah
+- Rovnice a méně obvyklé objekty OneNotu
+- Vložené soubory
+- Pozadí stránek
+- Tištěné dokumenty
+- Vnitřní odkazy mezi stránkami OneNotu
+- Oddíly chráněné heslem nebo šifrované oddíly
 
-Unsupported or unknown OneNote objects may be omitted. Parser warnings may
-also be stored with the imported document or page.
+Nepodporované nebo neznámé objekty OneNotu mohou být vynechány. S importovaným dokumentem nebo stránkou se mohou uložit také upozornění z analýzy souboru.
 
-For large notebooks, importing can take some time. Notebooks containing many
-images, attachments, or printed documents also require more memory and disk
-space.
+Import velkých poznámkových bloků může chvíli trvat. Bloky s mnoha obrázky, přílohami nebo výtisky dokumentů také vyžadují více paměti a místa na disku.
 
-## Printed documents and XPS files
+## Výtisky dokumentů a soubory XPS
 
-OneNote may store inserted file printouts as XPS files. Butterfly displays
-these printouts as PDF elements, so the XPS data must first be converted to
-PDF.
+OneNote může vložené výtisky souborů ukládat jako soubory XPS. Butterfly zobrazuje tyto výtisky jako prvky PDF, takže data XPS je nutné nejprve převést do PDF.
 
-### Automatic conversion
+### Automatický převod
 
-On native desktop platforms, Butterfly first tries to run the following
-command:
+V nativní desktopové aplikaci se Butterfly nejprve pokusí spustit tento příkaz:
 
 ```text
 xpstopdf
 ```
 
-Automatic conversion only works when `xpstopdf` is installed and available
-through the system's `PATH`.
+Automatický převod funguje, jen když je nainstalovaný nástroj `xpstopdf` a je dostupný prostřednictvím systémové proměnné `PATH`.
 
-When the command is missing or conversion fails, Butterfly opens the manual
-conversion workflow.
+Pokud příkaz chybí nebo převod selže, Butterfly vás provede ručním převodem.
 
-Automatic XPS conversion is unavailable in the web version of Butterfly.
+Webová verze Butterfly automatický převod XPS nepodporuje.
 
-### Manual conversion
+### Ruční převod
 
-When Butterfly asks you to convert an XPS printout manually:
+Když vás Butterfly požádá o ruční převod výtisku XPS:
 
-1. Select **Convert manually**.
-2. Select **Export XPS**.
-3. Save the exported `.xps` file somewhere you can find it.
-4. Convert the XPS file to PDF using an external application.
-5. Return to Butterfly.
-6. Select **Select converted PDF**.
-7. Select the corresponding PDF file.
+1. Vyberte **Převést ručně**.
+2. Vyberte **Exportovat XPS**.
+3. Uložte exportovaný soubor `.xps` na místo, kde ho snadno najdete.
+4. V jiné aplikaci převeďte soubor XPS do PDF.
+5. Vraťte se do Butterfly.
+6. Klikněte na **Vybrat převedené PDF**.
+7. Vyberte odpovídající soubor PDF.
 
-Butterfly verifies that the selected file appears to be a valid PDF before
-continuing the import.
+Než bude Butterfly pokračovat v importu, ověří, zda má vybraný soubor formát PDF.
 
-Canceling the file picker returns to the conversion dialog and does not cancel
-the complete OneNote import.
+Zrušením výběru souboru se vrátíte do dialogu převodu. Celý import z OneNotu se tím nezruší.
 
-You can also choose:
+K dispozici jsou i další možnosti:
 
-- **Skip this file** — omit only the current printout
-- **Skip all XPS files** — omit all remaining XPS printouts while importing
-  the rest of the notebook
-- **Export XPS again** — save another copy of the current XPS file
+- **Přeskočit tento soubor** — vynechá pouze aktuální výtisk
+- **Přeskočit všechny soubory XPS** — vynechá všechny zbývající výtisky XPS a naimportuje zbytek poznámkového bloku
+- **Znovu exportovat XPS** — uloží další kopii aktuálního souboru XPS
 
-Skipping an XPS printout does not skip the OneNote page or cancel the remaining
-notebook import. Only the affected printed document is omitted.
+Přeskočením výtisku XPS se nevynechá stránka OneNotu ani nezruší import zbytku poznámkového bloku. Vynechá se jen příslušný výtisk dokumentu.
 
-:::caution[MuPDF and OneNote XPS files]
-MuPDF cannot handle the XPS files produced or embedded by OneNote correctly.
+:::caution[MuPDF a soubory XPS z OneNotu]
+MuPDF nedokáže správně zpracovat soubory XPS vytvořené nebo vložené v OneNotu.
 
-Do not use MuPDF-based tools, including `mutool`, to convert these files.
-Use a different XPS-to-PDF converter.
+K převodu těchto souborů nepoužívejte nástroje založené na MuPDF, včetně `mutool`.
+Použijte jiný nástroj pro převod XPS do PDF.
 :::
 
-When several OneNote printout pages refer to the same XPS document, Butterfly
-reuses the converted PDF instead of asking for the same conversion repeatedly.
+Pokud se několik stránek výtisku v OneNotu odkazuje na stejný dokument XPS, Butterfly znovu použije převedené PDF, takže převod nemusíte opakovat.
 
-## Troubleshooting
+## Řešení problémů
 
-### The OneNote option is missing in Butterfly
+### V Butterfly chybí možnost OneNote
 
-Make sure you are using a Butterfly version that includes OneNote import
-support. The importer accepts files ending in `.one` and `.onepkg`.
+Ověřte, že používáte verzi Butterfly, která podporuje import z OneNotu. Importovat lze soubory s příponami `.one` a `.onepkg`.
 
-### OneNote does not offer a `.onepkg` format
+### OneNote nenabízí formát `.onepkg`
 
-The available export formats depend on the OneNote edition and account
-configuration.
+Dostupné formáty exportu závisí na edici OneNotu a nastavení účtu.
 
-Export each section as a `.one` file instead. For personal OneDrive notebooks,
-you can also download the notebook through OneNote for the web, extract the
-archive, and import its `.one` files separately.
+Místo toho exportujte každý oddíl jako soubor `.one`. Bloky z osobního OneDrivu můžete také stáhnout přes OneNote pro web, rozbalit archiv a importovat soubory `.one` jednotlivě.
 
-### Butterfly asks for `xpstopdf`
+### Butterfly vyžaduje `xpstopdf`
 
-The notebook contains one or more printed documents stored as XPS.
+Poznámkový blok obsahuje jeden nebo více výtisků uložených ve formátu XPS.
 
-Install `xpstopdf` and ensure that it is available through `PATH`, or use the
-manual conversion workflow.
+Nainstalujte `xpstopdf` a ověřte, že je dostupný přes `PATH`, nebo proveďte převod ručně.
 
-### The converted PDF is rejected
+### Butterfly odmítá převedené PDF
 
-Make sure you selected the actual converted PDF rather than the original XPS
-file or a renamed file.
+Zkontrolujte, že jste vybrali skutečně převedené PDF, nikoli původní soubor XPS nebo jen přejmenovaný soubor.
 
-Changing a filename from `.xps` to `.pdf` does not convert the document.
+Pouhá změna přípony z `.xps` na `.pdf` dokument nepřevede.
 
-### A printout is missing after import
+### Po importu chybí výtisk
 
-The XPS conversion may have failed or the file may have been skipped. Import
-the notebook again and provide a converted PDF when Butterfly displays the
-conversion dialog.
+Převod XPS mohl selhat nebo jste soubor přeskočili. Importujte poznámkový blok znovu a v dialogu převodu v Butterfly vyberte převedené PDF.
 
-### Some content is missing or formatted differently
+### Část obsahu chybí nebo má jiné formátování
 
-The object may not yet be supported by the OneNote parser or by Butterfly's
-document model. Keep the original OneNote notebook and compare it with the
-imported result.
+Analyzátor souborů OneNotu nebo model dokumentů Butterfly možná tento objekt zatím nepodporuje. Původní poznámkový blok OneNotu si ponechte a porovnejte ho s výsledkem importu.
 
 ## Poděkování
 
-Butterfly's OneNote import uses Dart and Flutter bindings based on
-[onenote.rs](https://github.com/msiemens/onenote.rs), an open-source Microsoft
-OneNote file parser implemented in Rust.
+Pro import z OneNotu používá Butterfly rozhraní pro Dart a Flutter založená na [onenote.rs](https://github.com/msiemens/onenote.rs), open source analyzátoru souborů Microsoft OneNotu napsaném v Rustu.
 
-Special thanks to Matthias Siemens and all contributors to `onenote.rs` for
-their work on understanding and implementing the OneNote file formats.
-Without their project, native OneNote file import in Butterfly would not be
-possible.
+Zvláštní poděkování patří Matthiasu Siemensovi a všem přispěvatelům projektu `onenote.rs` za jejich práci na prozkoumání a implementaci formátů souborů OneNotu.
+Bez jejich projektu by přímý import souborů OneNotu do Butterfly nebyl možný.
 
-`onenote.rs` is an independent open-source project and is not affiliated with
-or endorsed by Microsoft.
+`onenote.rs` je nezávislý open source projekt. Se společností Microsoft není nijak spojený a nemá její oficiální podporu.

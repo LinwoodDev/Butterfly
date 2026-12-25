@@ -3,10 +3,10 @@ title: Stempelwerkzeug
 ---
 
 Mit dem Stempelwerkzeug können Sie Komponenten zu Ihrer Leinwand hinzufügen.
-Use an existing [pack](../../pack/) or create one with a reusable [component](../../pack/#components).
+Verwenden Sie ein vorhandenes [Paket](../../pack/) oder erstellen Sie eines mit einer wiederverwendbaren [Komponente](../../pack/#components).
 
 ## Konfiguration
 
-| Objekt     | Standard | Beschreibung                                                                                                                                    |
-| ---------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Komponente | Keine    | The selected component from a pack to place on the canvas. You can clear the selection in the properties panel. |
+| Objekt     | Standard | Beschreibung                                                                                                                                                                      |
+| ---------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Komponente | Keine    | Die ausgewählte Komponente aus einem Paket, die Sie auf der Leinwand platzieren möchten. Im Eigenschaftenbereich können Sie die Auswahl aufheben. |

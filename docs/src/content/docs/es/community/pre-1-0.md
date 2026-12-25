@@ -3,15 +3,15 @@ title: Versiones previas a 1.0
 ---
 
 Estas versiones ya no están soportadas.
-New versions are available at [versions](/community/versions).
+Las nuevas versiones están en la [página de versiones](/community/versions).
 
-| Versión                                                      | Soportado                           |                                                                                                                                               |
-| ------------------------------------------------------------ | ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1.0.0-rc.6   | :x: | [Docs](https://butterfly.linwood.dev/docs/1.0.0-rc.6/intro) [Release](https://github.com/LinwoodDev/Butterfly/releases/tag/v1.0.0-rc.6)       |
-| 1.0.0-rc.5   | :x: | [Docs](https://butterfly.linwood.dev/docs/1.0.0-rc.5/intro) [Release](https://github.com/LinwoodDev/Butterfly/releases/tag/v1.0.0-rc.5)       |
-| 1.0.0-rc.4   | :x: | [Docs](https://butterfly.linwood.dev/docs/1.0.0-rc.4/intro) [Release](https://github.com/LinwoodDev/Butterfly/releases/tag/v1.0.0-rc.4)       |
-| 1.0.0-rc.3   | :x: | [Docs](https://butterfly.linwood.dev/docs/1.0.0-rc.3/intro) [Release](https://github.com/LinwoodDev/Butterfly/releases/tag/v1.0.0-rc.3)       |
-| 1.0.0-rc.2   | :x: | [Docs](https://butterfly.linwood.dev/docs/1.0.0-rc.2/intro) [Release](https://github.com/LinwoodDev/Butterfly/releases/tag/v1.0.0-rc.2)       |
-| 1.0.0-rc.1   | :x: | [Docs](https://butterfly.linwood.dev/docs/1.0.0-rc.1/intro) [Release](https://github.com/LinwoodDev/Butterfly/releases/tag/v1.0.0-rc.1)       |
-| 1.0.0-beta.0 | :x: | [Docs](https://butterfly.linwood.dev/docs/1.0.0-beta.0/intro) [Release](https://github.com/LinwoodDev/Butterfly/releases/tag/v1.0.0-beta.0)   |
-| 1.0.0-alfa.0 | :x: | [Docs](https://butterfly.linwood.dev/docs/1.0.0-alpha.0/intro) [Release](https://github.com/LinwoodDev/Butterfly/releases/tag/v1.0.0-alpha.0) |
+| Versión                                                       | Soportado                           |                                                                                                                                                        |
+| ------------------------------------------------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1.0.0-rc.6    | :x: | [Documentación](https://butterfly.linwood.dev/docs/1.0.0-rc.6/intro) [Versión](https://github.com/LinwoodDev/Butterfly/releases/tag/v1.0.0-rc.6)       |
+| 1.0.0-rc.5    | :x: | [Documentación](https://butterfly.linwood.dev/docs/1.0.0-rc.5/intro) [Versión](https://github.com/LinwoodDev/Butterfly/releases/tag/v1.0.0-rc.5)       |
+| 1.0.0-rc.4    | :x: | [Documentación](https://butterfly.linwood.dev/docs/1.0.0-rc.4/intro) [Versión](https://github.com/LinwoodDev/Butterfly/releases/tag/v1.0.0-rc.4)       |
+| 1.0.0-rc.3    | :x: | [Documentación](https://butterfly.linwood.dev/docs/1.0.0-rc.3/intro) [Versión](https://github.com/LinwoodDev/Butterfly/releases/tag/v1.0.0-rc.3)       |
+| 1.0.0-rc.2    | :x: | [Documentación](https://butterfly.linwood.dev/docs/1.0.0-rc.2/intro) [Versión](https://github.com/LinwoodDev/Butterfly/releases/tag/v1.0.0-rc.2)       |
+| 1.0.0-rc.1    | :x: | [Documentación](https://butterfly.linwood.dev/docs/1.0.0-rc.1/intro) [Versión](https://github.com/LinwoodDev/Butterfly/releases/tag/v1.0.0-rc.1)       |
+| 1.0.0-beta.0  | :x: | [Documentación](https://butterfly.linwood.dev/docs/1.0.0-beta.0/intro) [Versión](https://github.com/LinwoodDev/Butterfly/releases/tag/v1.0.0-beta.0)   |
+| 1.0.0-alpha.0 | :x: | [Documentación](https://butterfly.linwood.dev/docs/1.0.0-alpha.0/intro) [Versión](https://github.com/LinwoodDev/Butterfly/releases/tag/v1.0.0-alpha.0) |

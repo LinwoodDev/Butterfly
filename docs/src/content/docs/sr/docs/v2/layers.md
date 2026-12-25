@@ -2,43 +2,43 @@
 title: Slojevi
 ---
 
-Layers allow you to separate elements from each other and choose which layers are rendered on top of
-others.
+Pomoću slojeva možete razdvojiti elemente i birati koji se slojevi iscrtavaju iznad
+ostalih.
 
-Layers are drawn from bottom to top, so the top layer will be shown above all other layers.
+Slojevi se iscrtavaju odozdo nagore, tako da se najviši sloj prikazuje iznad svih ostalih.
 
-:::note\[Note]
+:::note
 
-Be aware that [Collections](../tools/collection) are not the same as layers. Collections are a
-lightweight way to group elements, but do not affect the order in which they are rendered.
+Imajte na umu da se [kolekcije](../tools/collection) razlikuju od slojeva. Kolekcije su
+jednostavan način grupisanja elemenata bez uticaja na redosled njihovog iscrtavanja.
 
 :::
 
-## The Layers dialog
+## Dijalog Slojevi
 
-Open the layer dialog by clicking on the Butterfly button and selecting Layers, or by selecting the
-Layers icon in the Navigation Rail if it is enabled.
+Otvorite dijalog slojeva klikom na dugme Butterfly i izborom stavke Slojevi ili izborom
+ikone Slojevi na navigacionoj traci ako je uključena.
 
-Here you can see all the layers in the project. To create a new layer, use the Create button. To
-show or hide a layer, use the eye button. To reorder the layers, click and drag the handle on the
-right. You can also delete, rename, or duplicate a layer by right-clicking the layer or selecting
-the three dots.
+Ovde možete videti sve slojeve u projektu. Da biste napravili novi sloj, koristite dugme Napravi. Da biste
+prikazali ili sakrili sloj, koristite dugme sa ikonom oka. Da biste promenili redosled slojeva, kliknite na ručicu sa desne strane i
+prevucite je. Sloj možete i izbrisati, preimenovati ili udvostručiti desnim klikom na sloj ili izborom
+tri tačke.
 
-## Arrange {#arrange}
+## Rasporedi {#arrange}
 
-Within a layer you can set the rendering order by arranging the elements using
-the [context menu](../context_menu).
+Unutar sloja možete podesiti redosled iscrtavanja raspoređivanjem elemenata pomoću
+[kontekstnog menija](../context_menu).
 
-|        Option | Opis                                                                              |
-| ------------: | --------------------------------------------------------------------------------- |
-| Pomeri napred | Renders the selection on top of the first element in front of it. |
-|  Pomeri nazad | Renders the selection under the first element behind it.          |
-| Dovedi napred | Renders the selection in front of everything else.                |
-| Pošalji nazad | Renders the selection behind everything else.                     |
+|                    Opcija | Opis                                                              |
+| ------------------------: | ----------------------------------------------------------------- |
+| Pomeri jedno mesto napred | Iscrtava izbor preko prvog elementa ispred njega. |
+|  Pomeri jedno mesto nazad | Iscrtava izbor ispod prvog elementa iza njega.    |
+|       Postavi u prvi plan | Iscrtava izbor ispred svega ostalog.              |
+|        Postavi u pozadinu | Iscrtava izbor iza svega ostalog.                 |
 
-By default, elements within the same layer that were placed later are put in front of elements that
-were placed before them.
-This order stays consistent except when changed via the context menu.
+U istom sloju se kasnije dodati elementi podrazumevano postavljaju ispred elemenata koji
+su dodati ranije.
+Redosled ostaje isti dok ga ne promenite preko kontekstnog menija.
 
-For moved elements to be placed on top, enable `Bring moved elements to front` in the behaviors
-settings.
+Da bi se pomereni elementi postavljali na vrh, uključite `Bring moved elements to front` u podešavanjima
+ponašanja.

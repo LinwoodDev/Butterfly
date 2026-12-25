@@ -2,26 +2,26 @@
 title: Pagina's
 ---
 
-Pages are a way to organize your notes by allowing separate infinite canvases to be contained in a single document.
+Met pagina’s orden je je notities op afzonderlijke oneindige canvassen in één document.
 
 :::note
 
-Pages are **not** used to create regions on the infinite canvas. To create canvas regions, use [Areas](../areas).
+Pagina’s dienen **niet** om het oneindige canvas in gebieden te verdelen. Gebruik [Gebieden](../areas) om het canvas in te delen.
 
 :::
 
-## Open and create pages
+## Pagina’s openen en maken
 
-Open **Pages** from the Butterfly menu or the navigator. Select a page in the list to open it. The create bar offers four positions for a new page: before or after the current page, first, or last.
+Open **Pagina’s** via het Butterfly-menu of de navigator. Selecteer een pagina in de lijst om die te openen. Voeg een nieuwe pagina toe vóór of na de huidige pagina, als eerste of als laatste.
 
-Each page has its own canvas. Switch between pages to keep separate parts of a note together in one Butterfly document. To mark a location _within_ a page, use a [waypoint](../waypoints/) instead.
+Elke pagina heeft een eigen canvas. Wissel tussen pagina’s om afzonderlijke delen van een notitie in één Butterfly-document bij elkaar te houden. Gebruik een [bladwijzer](../waypoints/) om een plek _op_ een pagina te markeren.
 
-## Organize pages
+## Pagina’s ordenen
 
-Drag a page in the list to change its order. Open a page's menu to duplicate it, select it, or delete it. You can also edit its name directly in the list. The current page cannot be deleted from its own menu.
+Sleep een pagina om de volgorde te wijzigen. Open het paginamenu om de pagina te dupliceren, te selecteren of te verwijderen. Je kunt de naam ook direct in de lijst aanpassen. Je kunt de huidige pagina niet via het eigen menu verwijderen.
 
-To create folders of pages, add a `/` in the name of a page, such as `Chapter 1/Notes`. The Pages navigator shows **Chapter 1** as a folder. Open that folder to reach **Notes**, and use the location field or up button to move between folders. Renaming a page with another slash path moves it within the page list.
+Voeg `/` toe aan een paginanaam om paginamappen te maken, bijvoorbeeld `Hoofdstuk 1/Notities`. De paginanavigator toont **Hoofdstuk 1** als map. Open die map om **Notities** te zien. Navigeer tussen mappen via het locatieveld of de knop omhoog. Wijzig het pad met schuine strepen in de paginanaam om de pagina binnen de lijst te verplaatsen.
 
-For bulk operations, select a page from its menu or long press it to enter selection mode. You can then select more pages and delete the selection. The page number toggle shows internal page numbers and enables the range field for selecting pages by number.
+Kies Selecteren in het paginamenu of houd de pagina ingedrukt om meerdere pagina’s te bewerken. Selecteer daarna meer pagina’s en verwijder de selectie. Schakel paginanummers in om interne nummers te tonen en via het bereikveld pagina’s op nummer te selecteren.
 
-If you need fixed regions for [PDF export](../exporting/#export-a-pdf) or want to restrict edits to part of a canvas, use [areas](../areas/) within a page.
+Wil je vaste regio’s voor [PDF-export](../exporting/#export-a-pdf) of bewerkingen beperken tot een deel van het canvas? Gebruik dan [gebieden](../areas/) op een pagina.

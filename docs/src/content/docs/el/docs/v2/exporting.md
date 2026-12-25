@@ -1,33 +1,33 @@
 ---
-title: Exporting
+title: Εξαγωγή
 ---
 
-Use **Export** in the Butterfly menu while a document is open. Pick a Butterfly note format when you want to preserve the note for later editing, or choose an output format to share its appearance with another app.
+Όσο είναι ανοιχτό ένα έγγραφο, επιλέξτε **Εξαγωγή** από το μενού Butterfly. Επιλέξτε μια μορφή σημείωσης Butterfly για να διατηρήσετε τη σημείωση για μελλοντική επεξεργασία ή μια μορφή εξόδου για να μοιραστείτε την οπτική της απόδοση με άλλη εφαρμογή.
 
-| Format                                     | Use it for                                                                                   |
-| ------------------------------------------ | -------------------------------------------------------------------------------------------- |
-| Packaged file (`.bfly`) | A compact, editable Butterfly note.                                          |
-| Raw file (`.tbfly`)     | An editable, text based Butterfly note that works well with version control. |
-| Εικόνα                                     | A raster picture of the selected view or page.                               |
-| SVG                                        | A vector export of the selected view or page.                                |
-| PDF                                        | One or more pages or areas for printing or sharing.                          |
-| Xournal++                                  | Moving a copy of the note to Xournal++.                                      |
+| Μορφή                                             | Χρήση                                                                                                            |
+| ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Πακεταρισμένο αρχείο (`.bfly`) | Μια επεξεργάσιμη σημείωση Butterfly μικρού μεγέθους.                                             |
+| Αρχείο κειμένου (`.tbfly`)     | Μια επεξεργάσιμη σημείωση Butterfly σε μορφή κειμένου, κατάλληλη για συστήματα ελέγχου εκδόσεων. |
+| Εικόνα                                            | Μια ψηφιδωτή εικόνα της επιλεγμένης προβολής ή σελίδας.                                          |
+| SVG                                               | Διανυσματική εξαγωγή της επιλεγμένης προβολής ή σελίδας.                                         |
+| PDF                                               | Μία ή περισσότερες σελίδες ή περιοχές για εκτύπωση ή κοινή χρήση.                                |
+| Xournal++                                         | Μεταφορά αντιγράφου της σημείωσης στο Xournal++.                                                 |
 
-See [Storage](../storage/#supported-file-types) for more about Butterfly note files. Image, SVG, PDF, and Xournal++ exports should be treated as output copies rather than substitutes for your editable Butterfly note.
+Δείτε την [Αποθήκευση](../storage/#supported-file-types) για περισσότερα σχετικά με τα αρχεία σημειώσεων Butterfly. Κρατήστε την επεξεργάσιμη σημείωση Butterfly και χρησιμοποιήστε τις εξαγωγές σε εικόνα, SVG, PDF και Xournal++ ως αντίγραφα εξόδου.
 
-## Export an image or SVG {#export-an-image-or-svg}
+## Εξαγωγή εικόνας ή SVG {#export-an-image-or-svg}
 
-1. Open the Butterfly menu and choose **Export → Image** or **Export → SVG**.
-2. In the preview dialog, select **View** to use the current viewport or **Page** to fit the page content.
-3. Adjust the position, size, scale, rotation, or padding if needed. Image exports also have image specific options.
-4. Choose **Export** to save the file. **Share** is offered on supported platforms.
+1. Ανοίξτε το μενού Butterfly και επιλέξτε **Εξαγωγή → Εικόνα** ή **Εξαγωγή → SVG**.
+2. Στο παράθυρο προεπισκόπησης, επιλέξτε **Προβολή** για την τρέχουσα περιοχή προβολής ή **Σελίδα** για να χωρέσει το περιεχόμενο της σελίδας.
+3. Προσαρμόστε τη θέση, το μέγεθος, την κλίμακα, την περιστροφή ή τα περιθώρια αν χρειάζεται. Για την εξαγωγή εικόνων υπάρχουν επίσης ειδικές επιλογές εικόνας.
+4. Επιλέξτε **Εξαγωγή** για να αποθηκεύσετε το αρχείο. Η **Κοινή χρήση** διατίθεται στις πλατφόρμες που την υποστηρίζουν.
 
-The pin button in this dialog adds an Export action to the document toolbar using the current settings. Selecting that action opens the export dialog again, so you can review it before saving.
+Το κουμπί καρφιτσώματος σε αυτό το παράθυρο προσθέτει μια ενέργεια εξαγωγής στη γραμμή εργαλείων του εγγράφου με τις τρέχουσες ρυθμίσεις. Αν επιλέξετε αυτή την ενέργεια, ανοίγει ξανά το παράθυρο εξαγωγής για έλεγχο πριν από την αποθήκευση.
 
-You can also use an [area](../areas/) to define a particular region of the canvas for export.
+Μπορείτε επίσης να χρησιμοποιήσετε μια [περιοχή](../areas/) για να ορίσετε συγκεκριμένο τμήμα του καμβά για εξαγωγή.
 
-## Export a PDF {#export-a-pdf}
+## Εξαγωγή ως PDF {#export-a-pdf}
 
-Choose **Export → PDF**. The PDF dialog contains a list of areas to export. Add areas from the document, adjust their order and settings, and export the result. You can save the area list as a preset and reuse an existing preset later.
+Επιλέξτε **Εξαγωγή → PDF**. Το παράθυρο PDF περιέχει μια λίστα περιοχών προς εξαγωγή. Προσθέστε περιοχές από το έγγραφο, προσαρμόστε τη σειρά και τις ρυθμίσεις τους και εξαγάγετε το αποτέλεσμα. Μπορείτε να αποθηκεύσετε τη λίστα περιοχών ως προρύθμιση και αργότερα να χρησιμοποιήσετε ξανά μια υπάρχουσα προρύθμιση.
 
-PDF export is useful when you need fixed pages from Butterfly's infinite canvas. Set up [areas](../areas/) around the content you want on each output page before exporting.
+Η εξαγωγή PDF είναι χρήσιμη όταν χρειάζεστε σελίδες σταθερών διαστάσεων από τον απέραντο καμβά του Butterfly. Πριν από την εξαγωγή, ορίστε [περιοχές](../areas/) γύρω από το περιεχόμενο που θέλετε σε κάθε σελίδα εξόδου.

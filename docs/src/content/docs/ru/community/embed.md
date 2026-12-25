@@ -1,5 +1,5 @@
 ---
-title: Embed
+title: Встраивание
 ---
 
 Встраивание - это простой способ включить приложение на ваш сайт.
@@ -17,38 +17,34 @@ title: Embed
 
 ## Варианты
 
-| Вариант    | Тип                                                                                                    | По умолчанию | Описание                                                                                                                                                                 |
-| ---------- | ------------------------------------------------------------------------------------------------------ | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| сохранить  | Boolean (true, false)                                                               | true         | Включить сохранение. Если отключено, будет показана только кнопка выхода                                                                                 |
-| editable   | Boolean (true, false)                                                               | true         | Включить редактирование. Если отключено, документ будет доступен только для чтения                                                                       |
-| fullScreen | String (enabled, layoutOnly, startInLayout, forced, disabled)                       | enabled      | Configure full-screen behavior. Embeds never enter browser or system full screen automatically                                                           |
-| язык       | Строка (..., система, пользователь) | user         | Язык документа. Если система, то язык будет обнаружен из браузера. Если пользователь, язык будет установлен в предпочтение пользователей |
-| fileName   | String                                                                                                 |              | Display this file name in the embed title. It is visual only and does not change the document metadata                                                   |
+| Вариант    | Тип                                                                                           | По умолчанию | Описание                                                                                                                                                                                    |
+| ---------- | --------------------------------------------------------------------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| save       | Boolean (true, false)                                                      | true         | Включить сохранение. Если отключено, будет показана только кнопка выхода                                                                                                    |
+| editable   | Boolean (true, false)                                                      | true         | Включить редактирование. Если отключено, документ будет доступен только для чтения                                                                                          |
+| fullScreen | String (enabled, layoutOnly, startInLayout, forced, disabled)              | enabled      | Настройка полноэкранного режима. Встроенное приложение не переводит браузер или систему в полноэкранный режим автоматически.                                |
+| language   | String (..., system, user) | user         | Язык документа. Если система, то язык будет обнаружен из браузера. Если пользователь, язык будет установлен в предпочтение пользователей                    |
+| fileName   | String                                                                                        |              | Показывать это имя файла в заголовке встроенного приложения. Меняется только отображаемое имя. Метаданные документа остаются без изменений. |
 
-### Full-screen modes
+### Полноэкранные режимы
 
-| Значение      | Initial layout | Toggle | Browser/system full screen |
-| ------------- | -------------- | ------ | -------------------------- |
-| enabled       | Обычный        | Да     | When enabled by the user   |
-| layoutOnly    | Обычный        | Да     | Никогда                    |
-| startInLayout | На весь экран  | Да     | Никогда                    |
-| forced        | На весь экран  | Нет    | Никогда                    |
-| disabled      | Обычный        | Нет    | Никогда                    |
+| Значение      | Исходная компоновка | Переключатель | Полноэкранный режим браузера или системы |
+| ------------- | ------------------- | ------------- | ---------------------------------------- |
+| enabled       | Обычный             | Да            | Когда пользователь включит этот режим    |
+| layoutOnly    | Обычный             | Да            | Никогда                                  |
+| startInLayout | На весь экран       | Да            | Никогда                                  |
+| forced        | На весь экран       | Нет           | Никогда                                  |
+| disabled      | Обычный             | Нет           | Никогда                                  |
 
-## Messaging
+## Обмен сообщениями
 
-The embed uses browser `postMessage` events. Only the direct parent window can
-send commands. Butterfly pins the parent's HTTP(S) origin from the referrer or,
-when the referrer is unavailable, the first parent message. With no referrer,
-send a command such as `getViewState` before expecting automatic notifications.
-Messages from other windows, changed parent origins, and opaque origins are
-ignored. Send messages to the iframe with
-`iframe.contentWindow.postMessage({ type, message }, origin)`. Butterfly sends
-messages back to the parent window with the same shape:
-`{ type: string, message?: unknown }`.
+Встроенное приложение использует события браузера `postMessage`. Отправлять команды может только непосредственное родительское окно. Butterfly фиксирует источник HTTP(S) родительского окна по адресу ссылающейся страницы. Если адрес HTTP(S) недоступен, источник определяется по первой распознанной команде родительского окна.
+Сообщения от других окон или из изменившегося источника игнорируются.
 
-See the [embedding example](/community/embed-example/) for a live page that sends
-messages to the iframe and listens for messages from it.
+Если браузер не передаёт адрес ссылающейся страницы, после загрузки редактора отправьте команду, например `getViewState`, чтобы включить уведомления. У панели Joplin, загружаемой из файла, источник также может быть непрозрачным и обозначаться как `"null"`. Butterfly принимает такой источник, только если источник HTTP(S) ещё не зафиксирован. В этом случае ответы, в том числе данные документа, отправляются непосредственному родительскому окну с целевым источником `*`, поскольку браузер не может указать непрозрачный источник по имени.
+
+Отправляйте сообщения в iframe с помощью `iframe.contentWindow.postMessage({ type, message }, origin)`. Butterfly отправляет сообщения обратно в родительское окно в том же формате: `{ type: string, message?: unknown }`.
+
+В [примере встраивания](/community/embed-example/) показана действующая страница, которая отправляет сообщения в iframe и принимает их оттуда.
 
 ```html
 <iframe
@@ -135,15 +131,13 @@ messages to the iframe and listens for messages from it.
 </script>
 ```
 
-To load document bytes into the embed, send an array of byte values:
+Чтобы загрузить данные документа во встроенное приложение, отправьте массив значений байтов:
 
 ```javascript
 sendToButterfly('setData', documentBytes);
 ```
 
-The view is separate from the document bytes. To save and restore the same
-camera view, request `getViewState` and store its response with the bytes. Pass
-both to `setData` when loading the document:
+Параметры вида хранятся отдельно от байтов документа. Чтобы сохранить и восстановить положение камеры, вызовите `getViewState` и сохраните ответ вместе с байтами документа. При загрузке документа передайте и то и другое в `setData`:
 
 ```javascript
 // Use the message from the getViewState response, or a stored viewChange event.
@@ -153,12 +147,9 @@ sendToButterfly('setData', {
 });
 ```
 
-Sending both in one `setData` message applies the view after the replacement
-document loads. To move the current embed without replacing its document, use
-`setViewState` instead.
+Если отправить оба значения в одном сообщении `setData`, параметры вида применятся после загрузки нового документа. Чтобы переместить камеру во встроенном приложении без замены документа, используйте `setViewState`.
 
-To replace the current document with a new blank document without reloading the
-iframe, send either of these messages:
+Чтобы заменить текущий документ новым пустым документом без перезагрузки iframe, отправьте одно из следующих сообщений:
 
 ```javascript
 sendToButterfly('reset');
@@ -168,141 +159,133 @@ sendToButterfly('setData', null);
 
 ## События
 
-Listen for events with `window.addEventListener('message', ...)`.
+Используйте `window.addEventListener('message', ...)`, чтобы отслеживать события.
 
-### сохранить
+### save
 
-> The `save` event is emitted when the user clicks the save button.
-
-Параметры:
-
-- `message` (Type `List<int>`): The data of the document.
-
-### выход
-
-> The `exit` event is emitted when the user clicks the exit button.
+> Событие `save` возникает, когда пользователь нажимает кнопку сохранения.
 
 Параметры:
 
-- `message` (Type `List<int>`): The data of the document.
+- `message` (тип `List<int>`): данные документа.
+
+### exit
+
+> Событие `exit` возникает, когда пользователь нажимает кнопку выхода.
+
+Параметры:
+
+- `message` (тип `List<int>`): данные документа.
 
 ### change
 
-> The `change` event is emitted when the user changes the document.
+> Событие `change` возникает, когда пользователь изменяет документ.
 
 Параметры:
 
-- `message` (Type `List<int>`): The data of the document.
+- `message` (тип `List<int>`): данные документа.
 
 ### viewChange
 
-> The `viewChange` event is emitted after the camera position, zoom, or rotation changes. Events are debounced while the view is moving.
+> Событие `viewChange` возникает после изменения положения, масштаба или угла поворота камеры. При движении камеры отправка событий откладывается до паузы между изменениями.
 
 Параметры:
 
-- `message` (Type `Object`): `{ x, y, zoom, rotation }` for the current view.
+- `message` (тип `Object`): `{ x, y, zoom, rotation }` для текущего вида.
 
 ## Методы
 
-Call methods with `iframe.contentWindow.postMessage(...)`. Methods that return
-data send another message back with the same `type`.
+Вызывайте методы с помощью `iframe.contentWindow.postMessage(...)`. Методы, возвращающие данные, отправляют ответное сообщение с тем же значением `type`.
 
 ### getData
 
-> The `getData` method returns the data of the document.
+> Метод `getData` возвращает данные документа.
 
 Нет параметров.
-Returns: `List<int>`
+Возвращает: `List<int>`
 
 ### getViewState
 
-> The `getViewState` method returns the current camera view.
+> Метод `getViewState` возвращает текущие параметры камеры.
 
 Нет параметров.
-Returns: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
-`x` and `y` are document coordinates of the view origin, `zoom` is a scale
-between `0.1` and `10`, and `rotation` is in radians.
+Возвращает: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
+`x` и `y` — координаты начала области просмотра в документе, `zoom` — масштаб от `0.1` до `10`, а `rotation` — угол поворота в радианах.
 
 ### setViewState
 
-> The `setViewState` method moves the current camera without changing the document.
+> Метод `setViewState` перемещает камеру без изменения документа.
 
 Параметры:
 
-- `viewState` (Type `Object`): `{ x, y, zoom, rotation }`. All fields are required and must be finite numbers. Zoom must be between `0.1` and `10`.
+- `viewState` (тип `Object`): `{ x, y, zoom, rotation }`. Все поля обязательны и должны содержать конечные числовые значения. Масштаб должен быть в диапазоне от `0.1` до `10`.
 
 ### getThumbnail
 
-> The `getThumbnail` method returns the document's captured thumbnail without rendering the canvas.
+> Метод `getThumbnail` возвращает сохранённую миниатюру документа без отрисовки холста.
 
-Pass `"png"` or `{ format: "png" }` to receive a Base64 encoded PNG. Pass
-`"svg"` or `{ format: "svg" }` to receive an SVG containing the captured PNG.
-The SVG is a raster image wrapper, not a vector rendering. If the document has
-no captured thumbnail, the response is `null`. Use `render` or `renderSVG` to
-export the current canvas view instead.
+Передайте `"png"` или `{ format: "png" }`, чтобы получить PNG в кодировке Base64. Передайте `"svg"` или `{ format: "svg" }`, чтобы получить SVG с сохранённым изображением PNG.
+Полученный SVG содержит растровое изображение, которое не преобразуется в векторную графику. Если у документа нет сохранённой миниатюры, в ответ придёт `null`. Для экспорта текущего вида холста используйте `render` или `renderSVG`.
 
-Returns: `String | null`
+Возвращает: `String | null`
 
 ### setData
 
-> The `setData` method replaces the document, or creates a new blank document when passed `null`.
+> Метод `setData` заменяет документ или создаёт новый пустой документ, если передать `null`.
 
 Параметры:
 
-- `data` (Type `List<int> | { data: List<int>, viewState?: Object } | null`): The document bytes, an object containing the bytes and an optional camera view, or `null` to reset it. Invalid view states return an `error` message and leave the current document in place.
+- `data` (тип `List<int> | { data: List<int>, viewState?: Object } | null`): байты документа, объект с байтами документа и необязательными параметрами камеры или `null` для сброса документа. Если параметры вида некорректны, возвращается сообщение `error`, а текущий документ остаётся без изменений.
 
 ### reset
 
-> The `reset` method replaces the current document with a new blank document.
+> Метод `reset` заменяет текущий документ новым пустым документом.
 
 Нет параметров.
 
-### рендер
+### render
 
-> The `render` method renders the document to a png image.
+> Метод `render` преобразует документ в изображение PNG.
 
-All parameters are optional. With no camera or size parameters, Butterfly
-exports the current visible canvas view. To export from the document origin,
-set `x: 0`, `y: 0`, `scale: 1`, and `rotation: 0` together with the desired
-output size.
+Все параметры необязательны. Если не задать параметры камеры и размеры, Butterfly экспортирует видимую сейчас часть холста. Для экспорта от начала координат документа укажите `x: 0`, `y: 0`, `scale: 1` и `rotation: 0` вместе с нужными размерами результата.
 
-Padding expands the output dimensions: the final width is `width + left + right`
-and the final height is `height + top + bottom`.
+Отступы увеличивают размеры результата: итоговая ширина равна `width + left + right`, а высота — `height + top + bottom`.
+
+Для `render` и `renderSVG` задавайте параметры камеры, размеры и отступы конечными числами. Ширина, высота и масштаб должны быть больше нуля.
+Если параметры некорректны или отрисовка не удалась, возвращается событие `error`. Поле `message.method` указывает команду, а `message.message` содержит описание проблемы.
 
 Параметры:
 
-| Parameter          | Тип       | По умолчанию            | Описание                                                                                    |
-| ------------------ | --------- | ----------------------- | ------------------------------------------------------------------------------------------- |
-| `x`                | `Number`  | Current view x          | Document x position of the exported view.                                   |
-| `y`                | `Number`  | Current view y          | Document y position of the exported view.                                   |
-| `width`            | `Number`  | Current viewport width  | Output width in pixels.                                                     |
-| `height`           | `Number`  | Current viewport height | Output height in pixels.                                                    |
-| `scale`            | `Number`  | Current zoom            | Camera zoom used for the export.                                            |
-| `rotation`         | `Number`  | Current rotation        | Camera rotation in radians.                                                 |
-| `padding`          | `Object`  | All sides `0`           | Extra output pixels added with `top`, `right`, `bottom`, and `left` fields. |
-| `renderBackground` | `Boolean` | `true`                  | Whether to include the document background.                                 |
+| Параметр           | Тип       | По умолчанию                           | Описание                                                                                                       |
+| ------------------ | --------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `x`                | `Number`  | Текущая координата X области просмотра | Координата X экспортируемой области в документе.                                               |
+| `y`                | `Number`  | Текущая координата Y области просмотра | Координата Y экспортируемой области в документе.                                               |
+| `width`            | `Number`  | Текущая ширина области просмотра       | Ширина результата в пикселях.                                                                  |
+| `height`           | `Number`  | Текущая высота области просмотра       | Высота результата в пикселях.                                                                  |
+| `scale`            | `Number`  | Текущий масштаб                        | Масштаб камеры при экспорте.                                                                   |
+| `rotation`         | `Number`  | Текущий угол поворота                  | Угол поворота камеры в радианах.                                                               |
+| `padding`          | `Object`  | Со всех сторон `0`                     | Дополнительные пиксели по краям результата, заданные полями `top`, `right`, `bottom` и `left`. |
+| `renderBackground` | `Boolean` | `true`                                 | Включать ли фон документа.                                                                     |
 
-Returns: `String` (Base64 encoded image)
+Возвращаемое значение: `String` (изображение в кодировке Base64)
 
 ### renderSVG
 
-> The `renderSVG` method renders the document to a svg image.
+> Метод `renderSVG` преобразует документ в изображение SVG.
 
-It accepts the same optional view parameters as `render`. Omitting them exports
-the current visible canvas view; explicitly setting an identity camera exports
-from the document origin.
+Метод принимает те же необязательные параметры вида, что и `render`. Если их не задать, будет экспортирована видимая часть холста. Если явно задать камеру без смещения и поворота с единичным масштабом, экспорт начнётся от начала координат документа.
 
 Параметры:
 
-| Parameter          | Тип       | По умолчанию            | Описание                                                                                    |
-| ------------------ | --------- | ----------------------- | ------------------------------------------------------------------------------------------- |
-| `x`                | `Number`  | Current view x          | Document x position of the exported view.                                   |
-| `y`                | `Number`  | Current view y          | Document y position of the exported view.                                   |
-| `width`            | `Number`  | Current viewport width  | Output width in pixels.                                                     |
-| `height`           | `Number`  | Current viewport height | Output height in pixels.                                                    |
-| `scale`            | `Number`  | Current zoom            | Camera zoom used for the export.                                            |
-| `rotation`         | `Number`  | Current rotation        | Camera rotation in radians.                                                 |
-| `padding`          | `Object`  | All sides `0`           | Extra output pixels added with `top`, `right`, `bottom`, and `left` fields. |
-| `renderBackground` | `Boolean` | `true`                  | Whether to include the document background.                                 |
+| Параметр           | Тип       | По умолчанию                           | Описание                                                                                                       |
+| ------------------ | --------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `x`                | `Number`  | Текущая координата X области просмотра | Координата X экспортируемой области в документе.                                               |
+| `y`                | `Number`  | Текущая координата Y области просмотра | Координата Y экспортируемой области в документе.                                               |
+| `width`            | `Number`  | Текущая ширина области просмотра       | Ширина результата в пикселях.                                                                  |
+| `height`           | `Number`  | Текущая высота области просмотра       | Высота результата в пикселях.                                                                  |
+| `scale`            | `Number`  | Текущий масштаб                        | Масштаб камеры при экспорте.                                                                   |
+| `rotation`         | `Number`  | Текущий угол поворота                  | Угол поворота камеры в радианах.                                                               |
+| `padding`          | `Object`  | Со всех сторон `0`                     | Дополнительные пиксели по краям результата, заданные полями `top`, `right`, `bottom` и `left`. |
+| `renderBackground` | `Boolean` | `true`                                 | Включать ли фон документа.                                                                     |
 
-Returns: `String` (SVG)
+Возвращает: `String` (SVG)

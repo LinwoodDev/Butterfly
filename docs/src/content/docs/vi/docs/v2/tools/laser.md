@@ -1,26 +1,26 @@
 ---
-title: Laser tool
+title: Công cụ «Laser»
 ---
 
-With this tool you can draw on this paper temporarily. After a while, the drawing fades away.
-Add a new drawing to the paper to cancel the previous laser stroke.
+Công cụ này cho phép bạn vẽ tạm thời trên giấy. Sau một lúc, hình vẽ sẽ mờ dần rồi biến mất.
+Vẽ nét mới lên giấy để hủy nét laser trước đó.
 
-For marks that should remain in the document, use the [Pen tool](../pen/) instead.
+Nếu muốn giữ lại nét trong tài liệu, hãy dùng [công cụ Bút vẽ](../pen/).
 
-## Configuration
+## Cài đặt
 
-|     Property |       Default       | Mô tả                                                                                                                 |
-| -----------: | :-----------------: | :-------------------------------------------------------------------------------------------------------------------- |
-|      Màu sắc |         Red         | The color that will be drawn.                                                                         |
-|   Độ dày nét |          5          | The width of the stroke.                                                                              |
-|     Làm mảnh | 0.4 | The effect of pressure on the stroke size. Set it to `0` for a constant stroke width. |
-|   Thời lượng |          5          | The duration in seconds that the drawing will stay visible.                                           |
-| Thời gian ẩn | 0.5 | How long the laser stroke takes to disappear.                                                         |
-|     Hoạt ảnh |         Fade        | The animation used when the laser stroke disappears.                                                  |
+|       Thuộc tính |       Mặc định      | Mô tả                                                                                                                     |
+| ---------------: | :-----------------: | :------------------------------------------------------------------------------------------------------------------------ |
+|          Màu sắc |          Đỏ         | Màu dùng để vẽ.                                                                                           |
+|       Độ dày nét |          5          | Độ dày nét.                                                                                               |
+|         Làm mảnh | 0.4 | Ảnh hưởng của lực nhấn lên kích thước nét vẽ. Đặt thành `0` để giữ nguyên chiều rộng nét. |
+|       Thời lượng |          5          | Thời gian hiển thị hình vẽ tính bằng giây.                                                                |
+| Thời gian mờ dần | 0.5 | Thời gian để nét laser biến mất.                                                                          |
+|         Hoạt ảnh |        Mờ dần       | Hiệu ứng khi nét laser biến mất.                                                                          |
 
-## Animation modes
+## Chế độ hoạt ảnh
 
-|      Mode | Mô tả                                                               |
-| --------: | :------------------------------------------------------------------ |
-|      Fade | The stroke fades out after the duration has passed. |
-| Đường dẫn | The stroke disappears along the drawn path.         |
+|    Chế độ | Mô tả                                                         |
+| --------: | :------------------------------------------------------------ |
+|    Mờ dần | Nét vẽ mờ dần sau khi hết thời gian hiển thị. |
+| Đường dẫn | Nét vẽ biến mất dọc theo đường đã vẽ.         |

@@ -2,26 +2,26 @@
 title: الصفحات
 ---
 
-Pages are a way to organize your notes by allowing separate infinite canvases to be contained in a single document.
+تساعدك الصفحات على تنظيم ملاحظاتك عبر جمع لوحات لانهائية منفصلة في مستند واحد.
 
 :::note
 
-Pages are **not** used to create regions on the infinite canvas. To create canvas regions, use [Areas](../areas).
+**لا** تُستخدم الصفحات لإنشاء أجزاء محدّدة على اللوحة اللانهائية. لتحديد أجزاء من اللوحة، استخدم [المناطق](../areas).
 
 :::
 
-## Open and create pages
+## فتح الصفحات وإنشاؤها
 
-Open **Pages** from the Butterfly menu or the navigator. Select a page in the list to open it. The create bar offers four positions for a new page: before or after the current page, first, or last.
+افتح **الصفحات** من قائمة Butterfly أو المستكشف. حدّد صفحة في القائمة لفتحها. يتيح شريط الإنشاء أربعة مواضع للصفحة الجديدة: قبل الصفحة الحالية أو بعدها، أو في البداية أو النهاية.
 
-Each page has its own canvas. Switch between pages to keep separate parts of a note together in one Butterfly document. To mark a location _within_ a page, use a [waypoint](../waypoints/) instead.
+لكل صفحة لوحتها الخاصة. تنقّل بين الصفحات لجمع الأجزاء المنفصلة من ملاحظة في مستند Butterfly واحد. لوضع علامة على موقع _داخل_ صفحة، استخدم [نقطة مرجعية](../waypoints/) بدلًا من ذلك.
 
-## Organize pages
+## تنظيم الصفحات
 
-Drag a page in the list to change its order. Open a page's menu to duplicate it, select it, or delete it. You can also edit its name directly in the list. The current page cannot be deleted from its own menu.
+اسحب صفحة في القائمة لتغيير ترتيبها. افتح قائمة الصفحة لتكرارها أو تحديدها أو حذفها. يمكنك أيضًا تعديل اسمها مباشرة في القائمة. لا يمكن حذف الصفحة الحالية من قائمتها الخاصة.
 
-To create folders of pages, add a `/` in the name of a page, such as `Chapter 1/Notes`. The Pages navigator shows **Chapter 1** as a folder. Open that folder to reach **Notes**, and use the location field or up button to move between folders. Renaming a page with another slash path moves it within the page list.
+لإنشاء مجلدات للصفحات، أضف `/` إلى اسم الصفحة، مثل `Chapter 1/Notes`. يعرض مستكشف الصفحات **Chapter 1** كمجلد. افتح هذا المجلد للوصول إلى **Notes**، واستخدم حقل الموقع أو زر الصعود للتنقل بين المجلدات. تؤدي إعادة تسمية صفحة بمسار آخر يتضمن شرطة مائلة إلى نقلها ضمن قائمة الصفحات.
 
-For bulk operations, select a page from its menu or long press it to enter selection mode. You can then select more pages and delete the selection. The page number toggle shows internal page numbers and enables the range field for selecting pages by number.
+للعمل على عدة صفحات معًا، حدّد صفحة من قائمتها أو اضغط عليها مطوّلًا للدخول في وضع التحديد. يمكنك عندئذٍ تحديد المزيد من الصفحات وحذف ما حددته. يُظهر مفتاح تبديل أرقام الصفحات أرقام الصفحات الداخلية ويفعّل حقل النطاق لتحديد الصفحات بأرقامها.
 
-If you need fixed regions for [PDF export](../exporting/#export-a-pdf) or want to restrict edits to part of a canvas, use [areas](../areas/) within a page.
+إذا احتجت إلى مناطق ثابتة [لتصدير ملف PDF](../exporting/#export-a-pdf) أو أردت حصر التعديلات في جزء من اللوحة، فاستخدم [المناطق](../areas/) داخل الصفحة.

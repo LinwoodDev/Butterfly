@@ -1,24 +1,24 @@
 ---
-title: Collection tool
+title: Kolekcija
 ---
 
 import {Cursor, Selection, TextT, Trash, Stack} from "@phosphor-icons/react";
 
-:::note[⚡ Action tool]
+:::note[⚡ Akcija]
 
-This is a special action tool.
-It can't be selected and will run the action immediately when you click on it.
+Ovo je poseban alat za izvršavanje radnje.
+Ne može se izabrati i izvršava radnju čim kliknete na njega.
 
 :::
 
-With this tool group multiple elements together. For more complex grouping see [layers](../../layers).
+Ovim alatom grupišite više elemenata. Za složenije grupisanje pogledajte [slojeve](../../layers).
 
-When you create an object, its collection will be set to the active collection set in the configuration. To change the collection of an existing object click "Change collection" and then proceed to type the name of the collection (which may or may not already exist). Leaving the collection field empty will set the collection to the default collection.
+Kada napravite objekat, dodeljuje mu se aktivna kolekcija iz podešavanja. Da biste promenili kolekciju postojećeg objekta, kliknite na „Promeni kolekciju” i unesite naziv postojeće ili nove kolekcije. Ako polje kolekcije ostavite prazno, koristiće se podrazumevana kolekcija.
 
-To select the active collection click on its name in the collection tool menu. There can only be one empty collection at once, and it will vanish as soon as another collection is selected.
+Da biste izabrali aktivnu kolekciju, kliknite na njen naziv u meniju alata Kolekcija. Istovremeno može postojati samo jedna prazna kolekcija. Ona nestaje čim izaberete drugu kolekciju.
 
-* <Cursor className="inline-icon" /> `Select a custom collection` - Selects an existing named collection or creates a new empty collection, then makes it active.
-* <Selection className="inline-icon" /> `Select` - Selects all elements of the active collection.
-* <TextT className="inline-icon" /> `Rename` - Changes the name of the active collection. Renaming the default collection moves its elements into the entered collection name.
-* <Trash className="inline-icon" /> `Delete elements` - Deletes the active collection along with all of its elements.
-* <Stack className="inline-icon" /> `Move to Layer` - Moves all elements in the active collection to a specific layer.
+* <Cursor className="inline-icon" /> `Select a custom collection` – Bira postojeću imenovanu kolekciju ili pravi novu praznu kolekciju, a zatim je aktivira.
+* <Selection className="inline-icon" /> `Select` – Bira sve elemente aktivne kolekcije.
+* <TextT className="inline-icon" /> `Rename` – Menja naziv aktivne kolekcije. Preimenovanjem podrazumevane kolekcije premeštate njene elemente u kolekciju sa unetim nazivom.
+* <Trash className="inline-icon" /> `Delete elements` – Briše aktivnu kolekciju zajedno sa svim njenim elementima.
+* <Stack className="inline-icon" /> `Move to Layer` – Premešta sve elemente aktivne kolekcije na određeni sloj.

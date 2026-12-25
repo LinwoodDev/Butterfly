@@ -2,26 +2,26 @@
 title: Stranice
 ---
 
-Pages are a way to organize your notes by allowing separate infinite canvases to be contained in a single document.
+Stranice vam pomažu da organizujete beleške tako što omogućavaju više zasebnih beskonačnih platana u jednom dokumentu.
 
 :::note
 
-Pages are **not** used to create regions on the infinite canvas. To create canvas regions, use [Areas](../areas).
+Stranice **ne** služe za izdvajanje delova beskonačnog platna. Za izdvajanje delova platna koristite [oblasti](../areas).
 
 :::
 
-## Open and create pages
+## Otvaranje i pravljenje stranica
 
-Open **Pages** from the Butterfly menu or the navigator. Select a page in the list to open it. The create bar offers four positions for a new page: before or after the current page, first, or last.
+Otvorite **Stranice** iz menija Butterfly ili navigatora. Izaberite stranicu na spisku da biste je otvorili. Traka za pravljenje nudi četiri položaja za novu stranicu – pre ili posle trenutne stranice, na početku ili na kraju.
 
-Each page has its own canvas. Switch between pages to keep separate parts of a note together in one Butterfly document. To mark a location _within_ a page, use a [waypoint](../waypoints/) instead.
+Svaka stranica ima svoje platno. Prelazite sa stranice na stranicu da biste zasebne delove beleške sačuvali zajedno u jednom Butterfly dokumentu. Da biste označili mesto _unutar_ stranice, koristite [tačku putanje](../waypoints/).
 
-## Organize pages
+## Organizovanje stranica
 
-Drag a page in the list to change its order. Open a page's menu to duplicate it, select it, or delete it. You can also edit its name directly in the list. The current page cannot be deleted from its own menu.
+Prevucite stranicu na spisku da biste joj promenili redosled. Otvorite meni stranice da biste je udvostručili, izabrali ili izbrisali. Naziv možete menjati i direktno na spisku. Trenutnu stranicu nije moguće izbrisati iz njenog menija.
 
-To create folders of pages, add a `/` in the name of a page, such as `Chapter 1/Notes`. The Pages navigator shows **Chapter 1** as a folder. Open that folder to reach **Notes**, and use the location field or up button to move between folders. Renaming a page with another slash path moves it within the page list.
+Da biste napravili fascikle stranica, dodajte `/` u naziv stranice, na primer `Chapter 1/Notes`. Navigator stranica prikazuje **Chapter 1** kao fasciklu. Otvorite tu fasciklu da biste došli do stranice **Notes**, a za kretanje između fascikli koristite polje lokacije ili dugme za prelazak na viši nivo. Kada stranici promenite naziv koristeći drugu putanju sa kosim crtama, premeštate je unutar spiska stranica.
 
-For bulk operations, select a page from its menu or long press it to enter selection mode. You can then select more pages and delete the selection. The page number toggle shows internal page numbers and enables the range field for selecting pages by number.
+Za grupne radnje izaberite stranicu iz njenog menija ili je dugo pritisnite da biste prešli u režim izbora. Zatim možete izabrati još stranica i izbrisati izbor. Prekidač za brojeve stranica prikazuje interne brojeve i omogućava izbor stranica po broju pomoću polja za opseg.
 
-If you need fixed regions for [PDF export](../exporting/#export-a-pdf) or want to restrict edits to part of a canvas, use [areas](../areas/) within a page.
+Ako su vam potrebne oblasti stalne veličine za [izvoz u PDF](../exporting/#export-a-pdf) ili želite da ograničite uređivanje na deo platna, koristite [oblasti](../areas/) unutar stranice.

@@ -1,13 +1,11 @@
 ---
-title: Undo tool
+title: 元に戻すツール
 ---
 
-:::note[⚡ Action tool]
+:::note[⚡ アクションツール]
 
-This is a special action tool.
-It can't be selected and will run the action immediately when you click on it.
+これは操作を実行する特殊なツールです。このツールは選択できません。クリックするとすぐにアクションが実行されます。
 
 :::
 
-When clicking on this tool you can undo your last action.
-See the [redo tool](../redo) for redoing your last action.
+クリックすると、直前の操作を取り消せます。取り消した操作をやり直すには、[やり直す](../redo)をご覧ください。

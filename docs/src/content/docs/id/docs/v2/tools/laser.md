@@ -1,26 +1,26 @@
 ---
-title: Laser tool
+title: Alat «Laser»
 ---
 
-With this tool you can draw on this paper temporarily. After a while, the drawing fades away.
-Add a new drawing to the paper to cancel the previous laser stroke.
+Dengan alat ini, Anda dapat menggambar sementara di kertas. Setelah beberapa saat, gambar akan memudar.
+Buat gambar baru di kertas untuk membatalkan goresan laser sebelumnya.
 
-For marks that should remain in the document, use the [Pen tool](../pen/) instead.
+Untuk membuat tanda yang tetap tersimpan dalam dokumen, gunakan [alat Pena](../pen/).
 
-## Configuration
+## Pengaturan
 
-|        Property |       Default       | Deskripsi                                                                                                             |
-| --------------: | :-----------------: | :-------------------------------------------------------------------------------------------------------------------- |
-|           Color |         Red         | The color that will be drawn.                                                                         |
-|   Lebar goresan |          5          | The width of the stroke.                                                                              |
-|       Penipisan | 0.4 | The effect of pressure on the stroke size. Set it to `0` for a constant stroke width. |
-|          Durasi |          5          | The duration in seconds that the drawing will stay visible.                                           |
-| Durasi sembunyi | 0.5 | How long the laser stroke takes to disappear.                                                         |
-|         Animasi |         Fade        | The animation used when the laser stroke disappears.                                                  |
+|        Properti |        Bawaan       | Deskripsi                                                                                                  |
+| --------------: | :-----------------: | :--------------------------------------------------------------------------------------------------------- |
+|           Warna |        Merah        | Warna yang digunakan untuk menggambar.                                                     |
+|   Lebar goresan |          5          | Lebar goresan.                                                                             |
+|       Penipisan | 0.4 | Pengaruh tekanan pada lebar goresan. Atur ke `0` agar lebar goresan tetap. |
+|          Durasi |          5          | Lama gambar tetap terlihat, dalam detik.                                                   |
+| Durasi sembunyi | 0.5 | Waktu yang dibutuhkan goresan laser untuk menghilang.                                      |
+|         Animasi |       Memudar       | Animasi saat goresan laser menghilang.                                                     |
 
-## Animation modes
+## Mode animasi
 
-|  Mode | Deskripsi                                                           |
-| ----: | :------------------------------------------------------------------ |
-|  Fade | The stroke fades out after the duration has passed. |
-| Jalur | The stroke disappears along the drawn path.         |
+|    Mode | Deskripsi                                                         |
+| ------: | :---------------------------------------------------------------- |
+| Memudar | Goresan memudar setelah durasinya berakhir.       |
+|   Jalur | Goresan menghilang mengikuti jalur yang digambar. |

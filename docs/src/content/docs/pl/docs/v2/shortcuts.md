@@ -2,210 +2,205 @@
 title: Skróty
 ---
 
-Shortcuts are a way to map specific inputs to an action that influences the editor.
+Skróty przypisują określone sposoby wprowadzania danych do działań w edytorze.
 
-## Configure shortcuts {#configure}
+## Konfiguracja skrótów {#configure}
 
-To begin, go to `Settings` → `Inputs` and then select the input method you want to configure, such
-as `Mouse`, `Touch`, `Keyboard` or `Stylus`. You will be presented with a list of configurable inputs
-and the actions they are currently mapped to.
+Otwórz `Ustawienia` → `Wejścia` i wybierz metodę do skonfigurowania, np. `Mysz`, `Dotyk`, `Klawiatura` lub `Rysik`. Zobaczysz listę dostępnych wejść i przypisanych do nich działań.
 
-These actions are divided into [tool activators](#tool-activators)
-and [document actions](#document-actions).
+Dzielą się one na [aktywatory narzędzi](#tool-activators) i [działania na dokumencie](#document-actions).
 
-**Note:** Assigning a double- or triple-tap shortcut buffers normal pointer input
-for the corresponding mouse button, touch input, or stylus input. A short single
-tap is released after a 500 ms wait following release. Moving more than 18 logical
-pixels from the initial position releases the buffered input immediately, so
-drawing does not have to wait for the tap timeout. Set both shortcuts for that
-input to `None` to remove this buffering. Keyboard hold shortcuts and two- or
-three-finger tap shortcuts do not enable it.
+**Uwaga:** przypisanie skrótu do podwójnego lub potrójnego stuknięcia buforuje zwykłe działania danego przycisku myszy, dotyku lub rysika. Pojedyncze krótkie stuknięcie jest przetwarzane 500 ms po zwolnieniu. Ruch o ponad 18 pikseli logicznych od punktu początkowego od razu zwalnia buforowane dane, więc możesz rysować bez czekania. Ustaw oba skróty tego wejścia na `Brak`, aby wyłączyć buforowanie. Przytrzymywanie klawiszy i stuknięcia dwoma lub trzema palcami nie włączają buforowania.
 
-## Tool activators {#tool-activators}
+## Aktywacja narzędzi {#tool-activators}
 
-You can customize your controls by changing which tools your inputs map to.
+Dostosuj sterowanie, przypisując narzędzia do poszczególnych metod wprowadzania.
 
-**Note:** Tool activators will be ignored while certain tools are selected, such as the Select tool,
-the Label tool, and the Area tool.
+**Uwaga:** aktywatory narzędzi są ignorowane podczas używania niektórych narzędzi, takich jak Zaznaczanie, Etykieta i Obszar.
 
-- `None`: Nothing will happen when using this input.
-- `Active Tool`: The input will act as the currently selected tool on the toolbar.
-- `Hand Tool`: The input will use the hand tool as a [temporary tool](../tools#temporary-tools),
-  allowing you to move around the canvas.
-- `Presets`: Choose a tool preset from a core or user pack to use as a
-  [temporary tool](../tools#temporary-tools), independently of the toolbar. Shortcut labels show the tool name followed by the pack name. Settings
-  store only the pack and preset path, so updates to the preset also apply to the input.
-- `Specific Tool on Toolbar`: The input will use the specified tool on the toolbar as
-  a [temporary tool](../tools#temporary-tools), based on the position you specify. Positions are
-  counted
-  starting from the left, so if you specify position `1`, the first tool on the left will be
-  selected. See the screenshot below for an example of how position numbers are counted. For
-  information about how to reorder your tools,
-  see [Customizing the Toolbar](../intro/#customizing-the-toolbar).
+- `Brak`: nic się nie dzieje.
+- `Aktywne narzędzie`: używa narzędzia wybranego na pasku narzędzi.
+- `Dłoń`: używa dłoni jako [narzędzia tymczasowego](../tools#temporary-tools) do przesuwania widoku płótna.
+- `Ustawienia wstępne`: wybierz ustawienie z pakietu wbudowanego lub użytkownika jako [narzędzie tymczasowe](../tools#temporary-tools) niezależne od paska. Etykiety skrótów pokazują nazwę narzędzia, a następnie nazwę pakietu. Ustawienia przechowują tylko ścieżkę pakietu i ustawienia wstępnego, więc jego zmiany dotyczą też przypisanego wejścia.
+- `Narzędzie z paska`: używa narzędzia ze wskazanej pozycji na pasku jako [narzędzia tymczasowego](../tools#temporary-tools). Pozycje liczy się od lewej, więc `1` wybiera pierwsze narzędzie z lewej. Poniższy zrzut ekranu pokazuje sposób numerowania pozycji. Aby zmienić kolejność narzędzi, zobacz [Dostosowywanie paska narzędzi](../intro/#customizing-the-toolbar).
 
 ![pasek narzędzi numerowany](toolbar_numbered.png)
 
-## Document actions {#document-actions}
+## Operacje na dokumencie {#document-actions}
 
-- `None`: Nothing happens
-- `Long press`: Opens the [Context menu](../context_menu)
-- `Search`: Searches the document for pages and tools
-- `Undo`: Triggers the [Undo tool](../tools/undo)
-- `Redo`: Triggers the [Redo tool](../tools/redo)
-- `Background`: Opens the [Background dialog](../background)
-- `Save`: Saves the document state
-- `Change path`: Changes where the document is stored relative to the `Documents` folder
-  in [Data directory](../storage/#data-directory).
-- `Zoom in`: Zooms into the canvas at the current position. See [Camera](../utilities/#camera).
-- `Zoom out`: Zooms out of the canvas at the current position. See [Camera](../utilities/#camera).
-- `Rotate left`: Rotates the canvas counter-clockwise. See [Camera](../utilities/#camera).
-- `Rotate right`: Rotates the canvas clockwise. See [Camera](../utilities/#camera).
-- `Full screen`: Toggles [Full screen](../tools/full_screen)
-- `Hide UI`: Hides everything except the canvas. To leave this view, click the `Exit` button on the
-  bottom right.
-- `Next page`: Navigates to the next [page](../pages)
-- `Previous page`: Navigates to the previous [page](../pages)
-- `Select all`: Selects all elements on the canvas
-- `Paste`: Pastes the clipboard
-- `Tool 1-10`: Switches the active tool to the specified toolbar position
+- `Brak`: nic się nie dzieje.
+- `Przytrzymanie`: otwiera [menu kontekstowe](../context_menu).
+- `Szukaj`: wyszukuje strony i narzędzia w dokumencie.
+- `Cofnij`: uruchamia narzędzie [Cofnij](../tools/undo).
+- `Ponów`: uruchamia narzędzie [Ponów](../tools/redo).
+- `Tło`: otwiera [okno tła](../background).
+- `Zapisz`: zapisuje bieżący stan dokumentu.
+- `Zmień ścieżkę`: zmienia miejsce zapisu względem folderu `Documents` w [katalogu danych](../storage/#data-directory).
+- `Powiększ`: przybliża płótno w bieżącym miejscu. Zobacz [Kamera](../utilities/#camera).
+- `Pomniejsz`: oddala płótno w bieżącym miejscu. Zobacz [Kamera](../utilities/#camera).
+- `Obróć w lewo`: obraca płótno w lewo. Zobacz [Kamera](../utilities/#camera).
+- `Obróć w prawo`: obraca płótno w prawo. Zobacz [Kamera](../utilities/#camera).
+- `Pełny ekran`: przełącza [tryb pełnoekranowy](../tools/full_screen).
+- `Ukryj interfejs`: ukrywa wszystko poza płótnem. Aby wyjść z tego widoku, kliknij `Wyjdź` w prawym dolnym rogu.
+- `Następna strona`: przechodzi do następnej [strony](../pages).
+- `Poprzednia strona`: przechodzi do poprzedniej [strony](../pages).
+- `Zaznacz wszystko`: zaznacza wszystkie elementy płótna.
+- `Wklej`: wkleja zawartość schowka.
+- `Narzędzie 1–10`: aktywuje narzędzie ze wskazanej pozycji na pasku.
 
-The canvas rotation and zoom step can be changed in `Settings` → `Behaviours`.
+Krok obrotu i powiększenia płótna zmienisz w `Ustawienia` → `Zachowanie`.
 
 ---
 
 ## Mysz
 
-### Mouse configurations
+### Ustawienia myszy
 
-|                       Własność | Domyślny | Opis                                                                                         |
-| -----------------------------: | :------: | :------------------------------------------------------------------------------------------- |
-| Ukryj kursor podczas rysowania |   true   | Ukrywa wskaźnik myszy podczas rysowania, więc nie pokrywa twojego uderzenia. |
+|                       Własność | Domyślny | Opis                                                                               |
+| -----------------------------: | :------: | :--------------------------------------------------------------------------------- |
+| Ukryj kursor podczas rysowania |   true   | Ukrywa wskaźnik myszy podczas rysowania, aby nie zasłaniał kreski. |
 
-### Mouse shortcuts
+### Skróty myszy
 
-**Tool activators**:
+**Aktywacja narzędzi**:
 
-- `Left`: When holding the left mouse button. Defaults to `Active Tool`
-- `Middle`: When holding the mouse wheel. Defaults to `Hand Tool`
-- `Right`: When holding the right mouse button. Defaults to `Toolbar Position 2`
-- `Back`: When clicking 4th mouse button at the side of some mice.
-- `Forward`: When clicking 5th mouse button at the side of some mice.
+- `Lewy`: przytrzymanie lewego przycisku myszy. Domyślnie `Aktywne narzędzie`
+- `Środkowy`: przytrzymanie kółka myszy. Domyślnie `Dłoń`
+- `Prawy`: przytrzymanie prawego przycisku myszy. Domyślnie `Pozycja 2 na pasku`
+- `Wstecz`: kliknięcie czwartego przycisku z boku niektórych myszy.
+- `Dalej`: kliknięcie piątego przycisku z boku niektórych myszy.
 
-**Document actions**:
+**Operacje na dokumencie**:
 
-_By default, the mouse document actions are all set to `None`._
+_Domyślnie wszystkie działania myszy na dokumencie mają wartość `Brak`._
 
-- `Double Left`: A double click on the left mouse button
-- `Triple Left`: A triple click on the left mouse button
-- `Double Middle`: A double click on the mouse wheel
-- `Triple Middle`: A triple click on the mouse wheel
-- `Double Right`: A double click on the right mouse button
-- `Triple Right`: A triple click on the right mouse button
-- `Double Back`: A double click on the 4th mouse button at the side of some mice
-- `Triple Back`: A triple click on the 4th mouse button at the side of some mice
-- `Double Forward`: A double click on the 5th mouse button at the side of some mice
-- `Triple Forward`: A triple click on the 5th mouse button at the side of some mice
+- `Podwójny lewy`: dwukrotne kliknięcie lewego przycisku myszy
+- `Potrójny lewy`: trzykrotne kliknięcie lewego przycisku myszy
+- `Podwójny środkowy`: dwukrotne kliknięcie kółka myszy
+- `Potrójny środkowy`: trzykrotne kliknięcie kółka myszy
+- `Podwójny prawy`: dwukrotne kliknięcie prawego przycisku myszy
+- `Potrójny prawy`: trzykrotne kliknięcie prawego przycisku myszy
+- `Podwójny wstecz`: dwukrotne kliknięcie czwartego przycisku bocznego myszy
+- `Potrójny wstecz`: trzykrotne kliknięcie czwartego przycisku bocznego myszy
+- `Podwójny dalej`: dwukrotne kliknięcie piątego przycisku bocznego myszy
+- `Potrójny dalej`: trzykrotne kliknięcie piątego przycisku bocznego myszy
 
 ## Dotknij
 
-### Touch configurations
+### Ustawienia dotyku
 
-|           Własność | Domyślny | Opis                                                                                                        |
-| -----------------: | :------: | :---------------------------------------------------------------------------------------------------------- |
-|     Input gestures |   true   | Lets you move and zoom the canvas with touch gestures, even while drawing tool is selected. |
-| Przesuń po gestach |   true   | Pozwala na przenoszenie gestów z wielu dotyków zamiast interakcji z treścią notatki.        |
+|           Własność | Domyślny | Opis                                                                                                            |
+| -----------------: | :------: | :-------------------------------------------------------------------------------------------------------------- |
+|              Gesty |   true   | Umożliwia przesuwanie i powiększanie płótna gestami nawet przy wybranym narzędziu do rysowania. |
+| Przesuń po gestach |   true   | Pozwala na przenoszenie gestów z wielu dotyków zamiast interakcji z treścią notatki.            |
 
-### Touch shortcuts
+### Skróty dotykowe
 
-**Tool activators**:
+**Aktywacja narzędzi**:
 
-- `Touch`: When touching the screen. Defaults to `Active Tool`
+- `Dotyk`: dotknięcie ekranu. Domyślnie `Aktywne narzędzie`
 
-**Document actions**:
+**Operacje na dokumencie**:
 
-_By default, the touch document actions are all set to `None`._
+_Domyślnie wszystkie działania dotykowe na dokumencie mają wartość `Brak`._
 
-- `Double press action`: A double-tap
-- `Triple press action`: A triple-tap
-- `Two finger tap`: A simultaneous two-finger tap
-- `Three finger tap`: A simultaneous three-finger tap
+- `Działanie po dwukrotnym stuknięciu`: dwa stuknięcia
+- `Działanie po trzykrotnym stuknięciu`: trzy stuknięcia
+- `Stuknięcie dwoma palcami`: jednoczesne dotknięcie dwoma palcami
+- `Stuknięcie trzema palcami`: jednoczesne dotknięcie trzema palcami
 
-## Keyboard {#keyboard}
+## Klawiatura {#keyboard}
 
-Keyboard actions are divided into the categories hold shortcuts
-for **tool activators**, general and project
-for **document actions**.
+W **Ustawienia → Wejścia → Klawiatura** użyj **Skrótów przytrzymania** dla aktywatorów narzędzi, **Ogólne** i **Projekt** dla działań na dokumencie oraz **Etykieta** dla [formatowania etykiet](#editing-a-label).
 
-### Hold shortcuts
+Wybierz działanie i naciśnij nową kombinację klawiszy. Jeśli korzysta z niej inne działanie, najpierw zmień jego skrót. Przyciskiem resetowania przywróć ustawienie domyślne.
+Jeśli po aktualizacji nowy skrót domyślny koliduje z zapisanym skrótem własnym, skrót własny nadal działa. Ustawienia klawiatury pokazują oba kolidujące działania.
 
-_There is no default configuration. You may add any key mappings
-to **tool activators**._
+### Skróty przy przytrzymaniu klawisza
+
+_Brak domyślnej konfiguracji. Do **aktywatorów narzędzi** możesz przypisać dowolne klawisze._
 
 ### Ogólny
 
 - `Ctrl` + `N`: Nowy plik
 - `Ctrl` + `Shift` + `N`: Nowy plik z szablonu
-- `Ctrl` + `E`: Eksportuj plik
-- `Ctrl` + `Shift` + `E`: Export file (text based)
-- `Ctrl` + `Alt` + `Shift` + `E`: Export file as image
-- `Ctrl` + `Shift` + `P`: Export file as PDF
-- `Ctrl` + `Alt` + `E`: Export file as SVG
+- `Ctrl` + `Shift` + `S`: Eksportuj
+- `Ctrl` + `Shift` + `E`: Eksportuj jako tekst
+- `Ctrl` + `Alt` + `Shift` + `E`: Eksportuj jako obraz
+- `Ctrl` + `Shift` + `P`: Eksportuj jako PDF
+- `Ctrl` + `Alt` + `E`: Eksportuj jako SVG
+- `Ctrl` + `Alt` + `P`: Otwórz pakiety
 - `Ctrl` + `Alt` + `S`: Otwórz ustawienia
-- `Ctrl` + `Alt` + `P`: Otwarte paczki
-- `Escape`: Escape
+- `Escape`: anuluj
 
 ### Projekt
 
-- `Ctrl` + `K`: Open search
+- `Ctrl` + `K`: otwórz wyszukiwanie
 - `Ctrl` + `Z`: Cofnij
 - `Ctrl` + `Y`: Ponów
-- `Ctrl` + `B`: Otwórz okno w tle
+- `Ctrl` + `Shift` + `B`: otwórz okno tła
 - `Ctrl` + `S`: Zapisz
 - `Alt` + `S`: Zmień ścieżkę
 - `Ctrl` + `+`: Powiększ
 - `Ctrl` + `-`: Pomniejsz
-- `Ctrl` + `Shift` + `Left`: Rotate canvas left
-- `Ctrl` + `Shift` + `Right`: Rotate canvas right
-- Hold `Shift` + `Space` and drag with a mouse or stylus: Rotate around the center of the canvas (configurable under Settings → Inputs → Keyboard → Project)
-- `F11`: Full screen
-- `F12`: Hide UI
-- `Arrow Right`: Next slide in presentation
-- `Arrow Left`: Previous slide in presentation
-- `Page Down`: Next page
-- `Page Up`: Previous page
-- `Ctrl` + `Space`: Pause presentation
-- `Ctrl` + `A`: Select all
-- `Ctrl` + `V`: Pastes the clipboard
+- `Ctrl` + `Shift` + `Left`: Obróć w lewo
+- `Ctrl` + `Shift` + `Right`: Obróć w prawo
+- Przytrzymaj `Shift` + `Spacja` i przeciągnij myszą lub rysikiem, aby obrócić widok wokół środka płótna (Ustawienia → Wejścia → Klawiatura → Projekt).
+- `F11`: Pełny ekran
+- `F12`: Ukryj interfejs użytkownika
+- `Arrow Right`: Następny slajd
+- `Arrow Left`: Poprzedni slajd
+- `Page Down`: Następna strona
+- `Page Up`: Poprzednia strona
+- `Ctrl` + `Space`: Wstrzymaj prezentację
+- `Ctrl` + `A`: Zaznacz wszystkie
+- `Ctrl` + `V`: Wklej
 - `Ctrl` + (`1` - `0`): Przełącz na narzędzie
 
-## Stylus
+### Edycja etykiety
 
-### Stylus configurations
+Te skróty działają podczas edycji etykiety. W macOS i iOS w domyślnych skrótach etykiet możesz użyć `Command` zamiast `Ctrl`.
 
-|                       Własność |              Values              | Opis                                                                                                                                    |
-| -----------------------------: | :------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
-|              Stylus only input | Automatic, Always on, Always off | Prevents accidental marks from your hand or mouse when only stylus input can draw.                                      |
-| Pokaż tylko przełącznik rysika |            true, false           | Pokazuje szybki przełącznik stylu tylko w edytorze po wykryciu stylu Butterfly.                                         |
-|                 Ignoruj nacisk |       Never, First, Always       | Controls whether a stylus pressure changes the stroke and works around inaccurate pressure readings from some styluses. |
+| Skrót                       | Tekst sformatowany | Markdown      |
+| --------------------------- | ------------------ | ------------- |
+| `Ctrl` + `B`                | Pogrubienie        | Pogrubienie   |
+| `Ctrl` + `I`                | Kursywa            | Kursywa       |
+| `Ctrl` + `U`                | Podkreślenie       | —             |
+| `Ctrl` + `Shift` + `X`      | Przekreślenie      | Przekreślenie |
+| `Ctrl` + odwrócony apostrof | —                  | Kod w tekście |
+| `Ctrl` + `L`                | Wyrównaj do lewej  | —             |
+| `Ctrl` + `E`                | Środkowy           | —             |
+| `Ctrl` + `R`                | Wyrównaj do prawej | —             |
+| `Ctrl` + `J`                | Wyrównaj           | —             |
 
-### Stylus shortcuts
+Zaznacz tekst do sformatowania lub użyj skrótu przed pisaniem. W Markdown skrót otacza zaznaczenie znacznikami lub umieszcza kursor między nimi.
 
-By default, the stylus is configured to function with the
-following **tool activators**:
+## Rysik
 
-- `Stylus`: Using the stylus normally. Defaults to `Active Tool`
-- `Inverted Stylus`: Using the stylus in inverted mode. Defaults to the core path eraser preset (existing saved mappings are preserved)
-- `First`: While holding its primary button, if supported. Defaults to  `Toolbar Position 3` (often
-  path-eraser)
-- `Second`: While holding its secondary button, if supported. Defaults to `Toolbar Position 2`
+### Ustawienia rysika
 
-_By default, the stylus **document actions** are all set to `None`._
+|                        Własność |                     Wartości                    | Opis                                                                                                                    |
+| ------------------------------: | :---------------------------------------------: | :---------------------------------------------------------------------------------------------------------------------- |
+|                     Tylko rysik | Automatyczne, Zawsze włączony, Zawsze wyłączone | Gdy rysowanie jest możliwe tylko rysikiem, zapobiega przypadkowym śladom dłoni lub myszy.               |
+| Pokaż przełącznik „Tylko rysik” |                   true, false                   | Pokazuje szybki przełącznik stylu tylko w edytorze po wykryciu stylu Butterfly.                         |
+|                  Ignoruj nacisk |             Nigdy, Pierwszy, Zawsze             | Określa wpływ nacisku rysika na kreskę i pozwala obejść niedokładne pomiary nacisku niektórych rysików. |
 
-- `Double Stylus`: Double-tapping using a stylus
-- `Triple Stylus`: Triple-tapping using a stylus
-- `Double Inverted Stylus`: Double-tapping using a stylus in inverted mode
-- `Triple Inverted Stylus`: Triple-tapping using a stylus in inverted mode
-- `Double First`: Double-tapping using a stylus while holding its primary button
-- `Triple First`: Triple-tapping using a stylus while holding its primary button
-- `Double Second`: Double-tapping using a stylus while holding its secondary button
-- `Triple Second`: Triple-tapping using a stylus while holding its secondary button
+### Skróty rysika
+
+Domyślnie rysik korzysta z następujących **aktywatorów narzędzi**:
+
+- `Rysik`: zwykłe użycie rysika. Domyślnie `Aktywne narzędzie`
+- `Odwrócony rysik`: użycie odwróconego rysika. Domyślnie wbudowana gumka ścieżek. Zapisane przypisania pozostają bez zmian.
+- `Pierwszy`: przytrzymanie głównego przycisku, jeśli jest obsługiwany. Domyślnie `Pozycja 3 na pasku` (często gumka ścieżek)
+- `Drugi`: przytrzymanie dodatkowego przycisku, jeśli jest obsługiwany. Domyślnie `Pozycja 2 na pasku`
+
+_Domyślnie wszystkie **działania na dokumencie** wykonywane rysikiem mają wartość `Brak`._
+
+- `Dwukrotnie – rysikiem`: dwukrotne stuknięcie rysikiem
+- `Trzykrotnie – rysikiem`: trzykrotne stuknięcie rysikiem
+- `Dwukrotnie – odwróconym rysikiem`: dwukrotne stuknięcie odwróconym rysikiem
+- `Trzykrotnie – odwróconym rysikiem`: trzykrotne stuknięcie odwróconym rysikiem
+- `Dwukrotnie – pierwszy przycisk`: dwukrotne stuknięcie rysikiem przy wciśniętym głównym przycisku
+- `Trzykrotnie – pierwszy przycisk`: trzykrotne stuknięcie rysikiem przy wciśniętym głównym przycisku
+- `Dwukrotnie – drugi przycisk`: dwukrotne stuknięcie rysikiem przy wciśniętym dodatkowym przycisku
+- `Trzykrotnie – drugi przycisk`: trzykrotne stuknięcie rysikiem przy wciśniętym dodatkowym przycisku

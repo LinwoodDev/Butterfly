@@ -18,7 +18,7 @@
   "@contentViewport": {
     "description": "Limit how far the viewport can move beyond the content"
   },
-  "limitViewportToPositiveCoordinates": "Limit Viewport to positive coordinates",
+  "limitViewportToPositiveCoordinates": "Görünümü pozitif koordinatlarla sınırla",
   "@limitViewportToPositiveCoordinates": {
     "description": "Prevent the viewport from moving into negative coordinates"
   },
@@ -44,22 +44,22 @@
   "zoomIn": "Yakınlaştır",
   "zoomOut": "Uzaklaştır",
   "resetZoom": "Yakınlaştırmayı sıfırla",
-  "calibratedZoom": "Calibrated zoom",
-  "calibratedZoomDescription": "Use your display calibration so 100% zoom matches the document’s printed size.",
-  "calibrateDisplay": "Calibrate display",
-  "displayCalibrationDescription": "Measure the line between the two end marks with a ruler and enter its length in millimeters to calibrate this display. Calibrate again after changing the display or its scaling.",
-  "measuredLength": "Measured length",
-  "displayCalibrationInvalid": "Enter a positive length within the supported zoom range.",
-  "displayCalibrationQuestion": "How would you like to calibrate your display?",
-  "matchKnownLength": "Match a known length",
-  "measureReference": "Measure the line",
-  "enterDisplayData": "Enter display data",
-  "displayCalibrationAdjustDescription": "Set a known length, then adjust the line until the distance between its end marks matches your ruler or reference object. Use a shorter length if it does not fit on screen.",
-  "knownLength": "Known length",
-  "displayCalibrationDataDescription": "Enter your display’s physical pixel density. The current view’s device pixel ratio is detected automatically.",
-  "physicalPixelDensity": "Physical pixel density",
-  "devicePixelRatio": "Device pixel ratio",
-  "displayCalibrationSettingsDescription": "Match a known length, measure a reference or enter PPI. Saved for this display and scaling. Recalibrate after changing displays.",
+  "calibratedZoom": "Kalibre edilmiş yakınlaştırma",
+  "calibratedZoomDescription": "%100 yakınlaştırmada belgenin ekranda basılı hâliyle aynı boyutta görünmesi için ekran kalibrasyonunu kullanın.",
+  "calibrateDisplay": "Ekranı kalibre et",
+  "displayCalibrationDescription": "İki uç işareti arasındaki çizgiyi cetvelle ölçüp uzunluğunu milimetre cinsinden girin. Ekranı veya ölçeklendirmeyi değiştirirseniz kalibrasyonu tekrarlayın.",
+  "measuredLength": "Ölçülen uzunluk",
+  "displayCalibrationInvalid": "Desteklenen yakınlaştırma aralığında pozitif bir uzunluk girin.",
+  "displayCalibrationQuestion": "Ekranınızı nasıl kalibre etmek istersiniz?",
+  "matchKnownLength": "Bilinen bir uzunlukla eşleştir",
+  "measureReference": "Referans çizgisini ölç",
+  "enterDisplayData": "Ekran bilgilerini gir",
+  "displayCalibrationAdjustDescription": "Bilinen bir uzunluk girin. Uç işaretleri arasındaki mesafe cetvelinizle veya örnek nesneyle eşleşene kadar çizgiyi ayarlayın. Çizgi ekrana sığmıyorsa daha kısa bir uzunluk seçin.",
+  "knownLength": "Bilinen uzunluk",
+  "displayCalibrationDataDescription": "Ekranın fiziksel piksel yoğunluğunu girin. Geçerli görünümün cihaz piksel oranı otomatik olarak algılanır.",
+  "physicalPixelDensity": "Fiziksel piksel yoğunluğu",
+  "devicePixelRatio": "Cihaz piksel oranı",
+  "displayCalibrationSettingsDescription": "Bilinen bir uzunlukla eşleştirin, referans çizgisini ölçün veya PPI değerini girin. Bu ayar geçerli ekran ve ölçek için kaydedilir. Ekran değiştiğinde yeniden kalibre edin.",
   "strokeWidth": "Kontur genişliği",
   "strokeStyle": "Çizgi stili",
   "dashLength": "Kesikli çizgi uzunluğu",
@@ -70,12 +70,12 @@
   "@pen": {
     "description": "Pen tool"
   },
-  "invertedPen": "Ters Kalem",
+  "invertedPen": "Ters kalem",
   "eraser": "Silgi",
   "@eraser": {
     "description": "Eraser tool"
   },
-  "stroke": "Stroke",
+  "stroke": "Çizgi",
   "label": "Etiket",
   "@label": {
     "description": "Label tool"
@@ -150,7 +150,7 @@
   },
   "defaultPalette": "Varsayılan palet",
   "highlighter": "Fosforlu kalem",
-  "combinePaths": "Combine paths",
+  "combinePaths": "Yolları birleştir",
   "add": "Ekle",
   "@add": {
     "description": "Add action"
@@ -180,11 +180,11 @@
   "gradientType": "Renk geçişi türü",
   "linear": "Çizgisel",
   "radial": "Çembersel",
-  "tint": "Tint",
+  "tint": "Renk tonu",
   "blur": "Bulanık",
   "double": "Çift",
   "dotted": "Noktalı",
-  "dottedDark": "Dotted dark",
+  "dottedDark": "Noktalı, koyu",
   "dashed": "Kesik çizgili",
   "wavy": "Dalgalı",
   "fontWeight": "Yazı tipi kalınlığı",
@@ -205,7 +205,7 @@
     "description": "Share action"
   },
   "spacing": "Aralık",
-  "padding": "Padding",
+  "padding": "İç boşluk",
   "@padding": {
     "description": "Padding around an exported image"
   },
@@ -259,7 +259,7 @@
     }
   },
   "waypoints": "Yer İşaretleri",
-  "origin": "Kaynak",
+  "origin": "Koordinat başlangıcı",
   "@origin": {
     "description": "Origin point"
   },
@@ -279,7 +279,7 @@
   },
   "behaviors": "Davranışlar",
   "dataDirectory": "Veri dizini",
-  "dataDirectoryMoveFailed": "Could not move the data directory. The current path is unchanged.",
+  "dataDirectoryMoveFailed": "Veri klasörü taşınamadı. Mevcut yol değişmedi.",
   "warning": "Uyarı",
   "platformExperimentalWarning": "Uyarı: Bu ayar deneyseldir ve bu platformda sorunlara yol açabilir.",
   "changeDataDirectoryWarningContent": "Veri klasörünün yerini değiştirmek istediğinden emin misin? Devam etmeden verilerinin yedeğini yapmalısın.",
@@ -328,7 +328,7 @@
   "@back": {
     "description": "Back action"
   },
-  "forward": "Forward",
+  "forward": "İleri",
   "@forward": {
     "description": "Forward action"
   },
@@ -366,20 +366,20 @@
   },
   "sensitivity": "Hassasiyet",
   "selectionTolerance": "Seçim toleransı",
-  "selectionToleranceDescription": "How close a pointer must be to an element or area to select it. Higher values make selection easier.",
-  "selectionHandleSensitivity": "Selection handle hit area",
-  "selectionHandleSensitivityDescription": "Size of the hit area around selection and area handles for all pointer types.",
-  "panGestureSensitivity": "Pan gesture sensitivity",
-  "panGestureSensitivityDescription": "Canvas movement from touch or trackpad gestures. Higher values move the canvas farther.",
+  "selectionToleranceDescription": "Bir öğeyi veya alanı seçmek için işaretçinin ne kadar yaklaşması gerektiğini belirler. Yüksek değerler seçimi kolaylaştırır.",
+  "selectionHandleSensitivity": "Seçim tutamacı hassasiyeti",
+  "selectionHandleSensitivityDescription": "Tüm işaretçi türleri için seçim ve alan tutamaçlarının çevresindeki etkileşim bölgesinin boyutu.",
+  "panGestureSensitivity": "Kaydırma hareketi hassasiyeti",
+  "panGestureSensitivityDescription": "Dokunma veya dokunmatik yüzey hareketleriyle tuvalin ne kadar kayacağını belirler. Değer arttıkça tuval daha fazla kayar.",
   "zoomGestureSensitivity": "Devamlı yskınlaştırma hassasiyeti",
-  "zoomGestureSensitivityDescription": "Zoom from pinching, trackpad gestures, and Ctrl+scroll. Higher values zoom farther.",
-  "rotationGestureSensitivity": "Rotation gesture sensitivity",
-  "rotationGestureSensitivityDescription": "Canvas rotation from gestures. Higher values rotate farther.",
-  "touchRotationDeadzone": "Touch rotation deadzone",
-  "touchRotationDeadzoneDescription": "How far to twist your fingers, in degrees, before the canvas starts rotating. Set to 0 for immediate rotation.",
-  "appFont": "App font",
-  "scrollPanSensitivity": "Scroll pan sensitivity",
-  "scrollPanSensitivityDescription": "Canvas movement from mouse wheel and trackpad scrolling. Higher values pan farther.",
+  "zoomGestureSensitivityDescription": "İki parmakla, dokunmatik yüzeyle veya Ctrl ve kaydırma tekerleğiyle yapılan yakınlaştırmanın miktarını belirler. Yüksek değerlerde ölçek daha hızlı değişir.",
+  "rotationGestureSensitivity": "Döndürme hareketi hassasiyeti",
+  "rotationGestureSensitivityDescription": "Hareketlerle tuvalin ne kadar döneceğini belirler. Değer arttıkça tuval daha fazla döner.",
+  "touchRotationDeadzone": "Dokunarak döndürme eşiği",
+  "touchRotationDeadzoneDescription": "Tuval dönmeye başlamadan önce parmaklarınızı kaç derece döndürmeniz gerektiğini belirler. Hemen dönmesi için 0 girin.",
+  "appFont": "Uygulama yazı tipi",
+  "scrollPanSensitivity": "Tekerlekle kaydırma hassasiyeti",
+  "scrollPanSensitivityDescription": "Fare tekerleği veya dokunmatik yüzeyle kaydırma mesafesini belirler. Değer arttıkça tuval daha fazla kayar.",
   "horizontal": "Yatay",
   "vertical": "Dikey",
   "plain": "Sade",
@@ -408,11 +408,11 @@
   "untitled": "Başlıksız",
   "createTemplate": "Şablon oluştur",
   "createTemplateContent": "Bu belgeyi şablon haline getirmek istediğinizden emin misiniz? Orijinal belge silinecektir.",
-  "fileName": "File name",
-  "noteTitle": "Note title",
-  "fileNameHint": "Characters that cannot be used in file names are replaced with underscores.",
-  "defaultFileName": "Default file name",
-  "templateFileNameDescription": "Documents opened from the template picker are saved automatically with this name. Templates without a name use the default configured in Data settings. Combine your own text with {dateExample} and {timeExample}. Characters that are not allowed in file names will be rejected.",
+  "fileName": "Dosya adı",
+  "noteTitle": "Not başlığı",
+  "fileNameHint": "Dosya adında kullanılamayan karakterler alt çizgiyle değiştirilir.",
+  "defaultFileName": "Varsayılan dosya adı",
+  "templateFileNameDescription": "Şablon seçiciden açılan belgeler bu adla otomatik olarak kaydedilir. Adsız şablonlarda Veri ayarlarındaki varsayılan ad kullanılır. Kendi metninizi {dateExample} ve {timeExample} ile birleştirebilirsiniz. Dosya adlarında geçersiz karakterler kabul edilmez.",
   "@templateFileNameDescription": {
     "placeholders": {
       "dateExample": {
@@ -425,7 +425,7 @@
       }
     }
   },
-  "preview": "Preview",
+  "preview": "Önizleme",
   "replace": "Değiştir",
   "@replace": {
     "description": "Replace action"
@@ -437,7 +437,7 @@
     "description": "Insert action"
   },
   "document": "Belge",
-  "documentStates": "Document states",
+  "documentStates": "Belge durumları",
   "camera": "Kamera",
   "@camera": {
     "description": "Camera tool"
@@ -478,7 +478,7 @@
   "@text": {
     "description": "Text tool"
   },
-  "welcome": "Hey, this is Linwood Butterfly {codeName}",
+  "welcome": "Linwood Butterfly {codeName} uygulamasına hoş geldiniz!",
   "@welcome": {
     "placeholders": {
       "codeName": {
@@ -544,8 +544,8 @@
   "@pdf": {
     "description": "PDF format"
   },
-  "importPdf": "Import PDF",
-  "pdfImportSelectionCount": "{total, plural, =1{{selected} of 1 page selected} other{{selected} of {total} pages selected}}",
+  "importPdf": "PDF içe aktar",
+  "pdfImportSelectionCount": "{total, plural, =1{Seçilen sayfa sayısı: {selected}/1} other{Seçilen sayfa sayısı: {selected}/{total}}}",
   "@pdfImportSelectionCount": {
     "description": "Number of selected pages out of the total in the PDF import dialog",
     "placeholders": {
@@ -557,7 +557,7 @@
       }
     }
   },
-  "pdfImportCreateExportPreset": "Create export preset",
+  "pdfImportCreateExportPreset": "Dışa aktarma önayarı oluştur",
   "selectPages": "Sayfaları seçin",
   "recentFiles": "Son kullanılanlar",
   "start": "Başlat",
@@ -565,7 +565,7 @@
     "description": "Start action"
   },
   "noRecentFiles": "Son kullanılan dosya yok",
-  "countPages": "{count,plural, =0{No pages} =1{1 page} other{{count} pages}}",
+  "countPages": "{count, plural, =0{Sayfa yok} =1{1 sayfa} other{{count} sayfa}}",
   "@countPages": {
     "placeholders": {
       "count": {
@@ -591,6 +591,15 @@
   "invertSelection": "Seçimi tersine çevir",
   "errorWhileImporting": "İçeri aktarılırken hata oluştu",
   "errorWhileImportingContent": "Dosya içeri aktarırken bir hata oluştu",
+  "noteNotFound": "“{path}” notu bulunamadı.",
+  "@noteNotFound": {
+    "placeholders": {
+      "path": {
+        "type": "String",
+        "example": "Notes/Meeting.bfly"
+      }
+    }
+  },
   "showDetails": "Ayrıntıları göster",
   "hideDetails": "Detayları gizle",
   "error": "Hata",
@@ -613,12 +622,12 @@
   "@url": {
     "description": "URL field"
   },
-  "webDavUrlDescription": "Copy the full WebDAV address from your storage provider. For Nextcloud, open Files settings and copy the WebDAV URL.\n\nExample: https://cloud.example.com/remote.php/dav/files/USERNAME/",
-  "connectionUsernameDescription": "Enter the login name for your WebDAV account. For a Nextcloud URL ending in /files/USERNAME/, use the value shown in place of USERNAME.",
-  "connectionPasswordDescription": "Use your WebDAV password or an app password from your provider. For Nextcloud, open Personal settings → Security, create an app password named Butterfly, and paste it here.",
-  "connectionSyncRootDescription": "Keep the entire documents directory available offline, including its subfolders. For example, enable this to access all your notes without an internet connection.",
-  "deleteConnection": "Delete connection",
-  "deleteConnectionDescription": "Remove the connection \"{name}\" from Butterfly? Files stored in this connection will not be deleted.",
+  "webDavUrlDescription": "Depolama sağlayıcınızdan tam WebDAV adresini kopyalayın. Nextcloud için Dosyalar ayarlarını açıp WebDAV adresini kopyalayın.\n\nÖrnek: https://cloud.example.com/remote.php/dav/files/USERNAME/",
+  "connectionUsernameDescription": "WebDAV hesabınızın kullanıcı adını girin. Nextcloud adresiniz /files/USERNAME/ ile bitiyorsa USERNAME yerine görünen değeri kullanın.",
+  "connectionPasswordDescription": "WebDAV parolanızı veya sağlayıcınızın verdiği uygulama parolasını kullanın. Nextcloud’da Kişisel ayarlar → Güvenlik bölümünde Butterfly adlı bir uygulama parolası oluşturup buraya yapıştırın.",
+  "connectionSyncRootDescription": "Belgeler klasörünü tüm alt klasörleriyle çevrimdışı kullanılabilir durumda tutar. Örneğin, tüm notlarınıza internet bağlantısı olmadan erişmek için bu seçeneği açın.",
+  "deleteConnection": "Bağlantıyı sil",
+  "deleteConnectionDescription": "“{name}” bağlantısı Butterfly’dan kaldırılsın mı? Bu bağlantıda saklanan dosyalar silinmez.",
   "@deleteConnectionDescription": {
     "placeholders": {
       "name": {
@@ -628,25 +637,28 @@
   },
   "connect": "Bağlan",
   "username": "Kullanıcı Adı",
-  "password": "Şifre",
-  "authenticationPassword": "Authentication password",
-  "documentEncryptionPassword": "Document encryption password",
-  "documentEncryptionPasswordDescription": "Choose a separate password to encrypt documents created in this connection. Use the same password on your other devices to open them. Leave empty to keep new documents unencrypted.\n\nExample: use a passphrase you can keep in your password manager.",
-  "documentEncryptionEnabled": "Document encryption enabled",
-  "reauthenticate": "Reauthenticate",
-  "addDocumentEncryptionPassword": "Add document encryption password",
-  "changeDocumentEncryptionPassword": "Change document encryption password",
+  "encryptedArchive": "Şifreli ZIP arşivi",
+  "incorrectPassword": "Parola yanlış. Tekrar deneyin.",
+  "incorrectArchivePassword": "ZIP arşivinin parolası yanlış. Tekrar deneyin.",
+  "password": "Parola",
+  "authenticationPassword": "Kimlik doğrulama parolası",
+  "documentEncryptionPassword": "Belge şifreleme parolası",
+  "documentEncryptionPasswordDescription": "Bu bağlantıda oluşturulan belgeleri şifrelemek için ayrı bir parola seçin. Belgeleri diğer cihazlarda açmak için aynı parolayı kullanın. Yeni belgelerin şifrelenmemesi için alanı boş bırakın.\n\nÖrneğin, parola yöneticinizde saklayabileceğiniz bir parola cümlesi kullanabilirsiniz.",
+  "documentEncryptionEnabled": "Belge şifreleme etkin",
+  "reauthenticate": "Yeniden kimlik doğrula",
+  "addDocumentEncryptionPassword": "Belge şifreleme parolası ekle",
+  "changeDocumentEncryptionPassword": "Belge şifreleme parolasını değiştir",
   "webNotSupported": "Web desteklenmiyor",
   "advanced": "Gelişmiş",
-  "symmetric": "Symmetric",
-  "perSide": "Per side",
+  "symmetric": "Simetrik",
+  "perSide": "Her kenar için ayrı",
   "directory": "Dizin",
-  "connectionNameDescription": "Choose a name to recognize this connection in Butterfly. It does not rename any folders on your device or server.\n\nExample: Nextcloud.",
-  "connectionDirectoryDescription": "Choose a base folder inside your WebDAV storage, for example Butterfly. Notes are stored in its Documents subfolder by default. Change the subfolder names under Advanced.",
-  "localConnectionDirectoryDescription": "Choose a base folder on this device with the folder button, or enter its full path, for example /path/to/folder or C:\\path\\to\\folder. Notes are stored in its Documents subfolder by default. Change the subfolder names under Advanced.",
-  "connectionPathDescription": "Choose where to store this type of content. For example, Documents uses a subfolder of the base folder, . uses the base folder itself, and an empty value disables this type. You can also enter a full path. For a local connection without a base folder, each enabled type needs a full path.",
-  "connectionPathRequired": "Choose an absolute base folder, or use absolute paths for the enabled directory types",
-  "connectionAlreadyExists": "A connection with this name already exists. Choose another name",
+  "connectionNameDescription": "Butterfly’da bu bağlantıyı tanımak için bir ad seçin. Cihazınızdaki veya sunucunuzdaki klasör adları değişmez.\n\nÖrnek: Nextcloud.",
+  "connectionDirectoryDescription": "WebDAV depolama alanınızda Butterfly gibi bir ana klasör seçin. Notlar varsayılan olarak Documents alt klasörüne kaydedilir. Alt klasör adlarını Gelişmiş bölümünden değiştirebilirsiniz.",
+  "localConnectionDirectoryDescription": "Klasör düğmesiyle bu cihazda bir ana klasör seçin veya /path/to/folder ya da C:\\path\\to\\folder gibi tam bir yol girin. Notlar varsayılan olarak Documents alt klasörüne kaydedilir. Alt klasör adlarını Gelişmiş bölümünden değiştirebilirsiniz.",
+  "connectionPathDescription": "Bu tür içeriklerin kaydedileceği konumu seçin. Documents ana klasörün altındaki Documents klasörünü, nokta (.) ana klasörün kendisini belirtir. Boş bırakırsanız bu tür devre dışı kalır. Tam bir yol da girebilirsiniz. Ana klasörü olmayan yerel bağlantılarda etkin olan her tür için tam yol gerekir.",
+  "connectionPathRequired": "Ana klasör için mutlak bir yol seçin veya etkin klasör türlerinin her biri için mutlak yol girin.",
+  "connectionAlreadyExists": "Bu ada sahip bir bağlantı zaten var. Başka bir ad seçin.",
   "documentsDirectory": "Belge dizini",
   "templatesDirectory": "Şablon dizini",
   "errorWhileCreatingConnection": "Bağlantı oluşturulurken hata",
@@ -656,9 +668,9 @@
   "@icon": {
     "description": "Icon property"
   },
-  "connectionIconDescription": "Optional URL of an image to use as the connection icon",
-  "chooseConnectionIcon": "Choose image",
-  "invalidConnectionIcon": "Choose a valid image file",
+  "connectionIconDescription": "Bağlantı simgesi olarak kullanılacak görselin adresi (isteğe bağlı)",
+  "chooseConnectionIcon": "Bağlantı simgesi seç",
+  "invalidConnectionIcon": "Geçersiz bağlantı simgesi",
   "update": "Güncelleme",
   "@update": {
     "description": "Update action"
@@ -668,38 +680,38 @@
   "@stable": {
     "description": "Release channel"
   },
-  "nightly": "Nightly",
+  "nightly": "Gecelik sürüm",
   "@nightly": {
     "description": "Release channel"
   },
   "checkForUpdates": "Güncellemeleri denetle",
-  "checkForUpdatesWarning": "Performing a check for updates will connect to the Butterfly website to get the information.",
+  "checkForUpdatesWarning": "Güncelleme bilgilerini almak için Butterfly web sitesine bağlanılacak.",
   "usingLatestStable": "En son sürümü kullanıyorsunuz",
   "usingLatestNightly": "En son nightly (kod tabanından gelen) sürümü kullanıyorsunuz",
-  "copySystemInfo": "Copy system information",
-  "reportBug": "Report a bug",
-  "bugReportPreview": "Review these details and remove private information from the logs. Included details will be sent in the URL to Linwood and GitHub.",
-  "withoutSystemInfo": "Open without details",
-  "includeSystemInfo": "Include details",
+  "copySystemInfo": "Sistem bilgilerini kopyala",
+  "reportBug": "Hata bildir",
+  "bugReportPreview": "Bu bilgileri kontrol edin ve günlüklerdeki özel bilgileri kaldırın. Eklediğiniz bilgiler URL içinde Linwood ve GitHub’a gönderilir.",
+  "withoutSystemInfo": "Bilgileri eklemeden aç",
+  "includeSystemInfo": "Bilgileri ekle",
   "currentVersion": "Şu anki sürüm",
   "updateNow": "Şimdi güncelle",
   "shape": "Şekil",
   "@shape": {
     "description": "Shape tool"
   },
-  "table": "Table",
+  "table": "Tablo",
   "@table": {
     "description": "Table tool and element"
   },
-  "rows": "Rows",
-  "columns": "Columns",
-  "row": "Row",
-  "column": "Column",
-  "insertRowBefore": "Insert row before",
-  "insertRowAfter": "Insert row after",
-  "insertColumnBefore": "Insert column before",
-  "insertColumnAfter": "Insert column after",
-  "deleteRow": "Delete row",
+  "rows": "Satırlar",
+  "columns": "Sütunlar",
+  "row": "Satır",
+  "column": "Sütun",
+  "insertRowBefore": "Üste satır ekle",
+  "insertRowAfter": "Alta satır ekle",
+  "insertColumnBefore": "Sola sütun ekle",
+  "insertColumnAfter": "Sağa sütun ekle",
+  "deleteRow": "Satırı sil",
   "deleteColumn": "Sütünu sil",
   "cellColor": "Hücre rengi",
   "cellBorders": "Hücre kenarları",
@@ -783,39 +795,39 @@
   "@penOnlyInput": {
     "description": "Setting to enable stylus only input mode"
   },
-  "penOnlyInputAutoDescription": "Automatically enables stylus-only mode when a stylus is detected. This setting only lasts for the current session.",
+  "penOnlyInputAutoDescription": "Kalem algılandığında yalnızca kalemle giriş modunu otomatik olarak etkinleştirir. Bu ayar sadece geçerli oturum için geçerlidir.",
   "penOnlyInputOnDescription": "Her zaman dokunma ve fare girdilerini yok sayar, sadece kalem girdisini kabul eder.",
   "penOnlyInputOffDescription": "Dokunma, fare ve kalem dahil tüm girdi çeşitlerini kabul et.",
   "automatic": "Otomatik",
   "alwaysOn": "Sürekli açık",
   "alwaysOff": "Sürekli kapalı",
-  "showPenOnlyToggle": "Show stylus only toggle",
+  "showPenOnlyToggle": "Yalnızca kalemle giriş düğmesini göster",
   "@showPenOnlyToggle": {
     "description": "Setting to show stylus only toggle button when stylus is detected"
   },
   "inputGestures": "Giriş hareketleri",
-  "inputGesturesDescription": "Lets you move and zoom the canvas with touch gestures, even while a drawing tool is selected.",
+  "inputGesturesDescription": "Bir çizim aracı seçiliyken bile dokunma hareketleriyle tuvali kaydırıp yakınlaştırmanızı sağlar.",
   "nativeTitleBar": "Yerel başlık çubuğu",
-  "mode": "Mode",
+  "mode": "Mod",
   "syncMode": "Eşitleme kipi",
   "connection": "Bağlantı",
   "always": "Her zaman",
   "@always": {
     "description": "Frequency"
   },
-  "noMobile": "Mobil olmayan",
-  "syncModeAlwaysDescription": "Syncs remote files automatically whenever they change.",
-  "syncModeNoMobileDescription": "Syncs automatically except on mobile devices, which can reduce mobile data usage.",
+  "noMobile": "Mobil veri kullanma",
+  "syncModeAlwaysDescription": "Uzak dosyaları her değişiklikte otomatik olarak eşitler.",
+  "syncModeNoMobileDescription": "Mobil veri kullanılmadığı sürece otomatik olarak eşitler.",
   "manual": "Kullanım kılavuzu",
   "@manual": {
     "description": "Manual mode"
   },
-  "syncModeManualDescription": "Only syncs when you start it yourself.",
+  "syncModeManualDescription": "Yalnızca siz başlattığınızda eşitler.",
   "search": "Ara",
-  "searchDocument": "Search this document",
-  "searchDocumentHelp": "Find pages, text, areas, waypoints, and tools.",
+  "searchDocument": "Belgede ara",
+  "searchDocumentHelp": "Sayfaları, metinleri, alanları, yol noktalarını ve araçları bulun.",
   "searchNoResults": "Sonuç bulunamadı",
-  "searchNoResultsHelp": "Try a different word or phrase.",
+  "searchNoResultsHelp": "Farklı bir arama terimi deneyin.",
   "searchFailed": "Aramq tamamlanamadı",
   "searchFailedHelp": "Tekrar aramayı dene.",
   "@search": {
@@ -837,7 +849,7 @@
   "@element": {
     "description": "Element object"
   },
-  "painter": "Araç",
+  "painter": "Çizim aracı",
   "@painter": {
     "description": "Painter object"
   },
@@ -850,7 +862,7 @@
     "description": "Note object"
   },
   "packs": "Paketler",
-  "textures": "Textures",
+  "textures": "Dokular",
   "fonts": "Yazı tipleri",
   "@packs": {
     "description": "Asset pack"
@@ -892,7 +904,7 @@
   },
   "shortcuts": "Kısayollar",
   "repeatedTapShortcuts": "Çift ve üçlü dokunmalar",
-  "repeatedTapShortcutsDescription": "Assigning any shortcut in this section can delay normal taps and the start of drawing for its matching input while Butterfly checks for more taps. Moving far enough resumes normal input without waiting for the tap timeout. Set both double- and triple-tap shortcuts for that input to None to remove this delay.",
+  "repeatedTapShortcutsDescription": "Bu bölümde bir kısayol atadığınızda Butterfly başka dokunuşlar beklediği için ilgili girişte normal dokunuşlar ve çizime başlama gecikebilir. Yeterince hareket ettirdiğinizde bekleme süresi dolmadan giriş devam eder. Gecikmeyi kaldırmak için bu girişin hem çift hem de üçlü dokunma kısayollarını Yok olarak ayarlayın.",
   "middle": "Orta",
   "@middle": {
     "description": "Mouse button"
@@ -920,7 +932,7 @@
       }
     }
   },
-  "tools": "Aletler",
+  "tools": "Araçlar",
   "@tools": {
     "description": "Tools list"
   },
@@ -971,7 +983,7 @@
   "components": "Bileşenler",
   "waypoint": "Yer İşareti",
   "actions": "Eylemler",
-  "painters": "Araçlar",
+  "painters": "Çizim araçları",
   "breakingChangesTitle": "Son dakika değişiklikleri",
   "breakingChangesMessage": "Bu sürümde çok önemli değişiklikler var. Güncellemeden önce lütfen değişiklik günlüğünü okuyun. Geçerli dosya sürümü {version}, yeni sürüm ise {newVersion}.",
   "@breakingChangesMessage": {
@@ -993,7 +1005,7 @@
   "paragraph": "Paragraf",
   "fontFamily": "Yazı tipi ailesi",
   "smoothing": "Yumuşatma",
-  "streamline": "Kolaylaştırmak",
+  "streamline": "Çizgi sabitleme",
   "presentation": "Sunum",
   "simple": "Basit",
   "createPresentation": "Sunum oluştur",
@@ -1001,8 +1013,8 @@
   "updateSlide": "Slaydı güncelle",
   "deleteSlide": "Slaydı sil",
   "transitionDuration": "Geçiş süresi",
-  "transitionDurationDescription": "How long the camera takes to move to the next slide. On the last slide, this is used when you add a new one.",
-  "transitionDurationValue": "{seconds}s transition",
+  "transitionDurationDescription": "Kameranın sonraki slayda geçiş süresi. Son slayttaysanız bu süre yeni slayt eklediğinizde kullanılır.",
+  "transitionDurationValue": "{seconds} sn geçiş",
   "@transitionDurationValue": {
     "placeholders": {
       "seconds": {
@@ -1012,11 +1024,11 @@
   },
   "configureKeyframe": "Anahtar kare ayarla",
   "addKeyframe": "Buraya anahtar kare ekle",
-  "updateKeyframe": "Update from current camera",
+  "updateKeyframe": "Anahtar kareyi güncelle",
   "deleteKeyframe": "Anahtar kareyi sil",
   "markAsSlide": "Slayt olarak işaretle",
-  "removeSlideMarker": "Remove slide marker",
-  "frameValue": "Frame {frame}",
+  "removeSlideMarker": "Slayt işaretini kaldır",
+  "frameValue": "Kare {frame}",
   "@frameValue": {
     "placeholders": {
       "frame": {
@@ -1024,7 +1036,7 @@
       }
     }
   },
-  "keyframeAtFrame": "Keyframe · Frame {frame}",
+  "keyframeAtFrame": "Anahtar kare · Kare {frame}",
   "@keyframeAtFrame": {
     "placeholders": {
       "frame": {
@@ -1032,7 +1044,7 @@
       }
     }
   },
-  "slideAtFrame": "Slide {slide} · Frame {frame}",
+  "slideAtFrame": "Slayt {slide} · Kare {frame}",
   "@slideAtFrame": {
     "placeholders": {
       "slide": {
@@ -1043,7 +1055,7 @@
       }
     }
   },
-  "slideOf": "Slide {current} of {total}",
+  "slideOf": "Slayt {current}/{total}",
   "@slideOf": {
     "placeholders": {
       "current": {
@@ -1084,7 +1096,7 @@
   "exitPresentationDescription": "Sunundan çıkmak için escape tuşuna basın veya aşağı kaydırın",
   "pausePresentation": "Sunum modunu duraklat",
   "pausePresentationDescription": "Sunumu duraklatmak veya sürdürmek için ekrana dokunun veya boşluk çubuğuna basın",
-  "keyframe": "Keyframe",
+  "keyframe": "Anahtar kare",
   "endOfPresentation": "Sunumun sonuna geldiniz",
   "startOfPresentation": "Sunumun başlangıcına ulaştınız",
   "palettes": "Paletler",
@@ -1127,6 +1139,7 @@
     "description": "Files list"
   },
   "sortBy": "Şuna göre sırala",
+  "sortByName": "Ada göre sırala",
   "location": "Konum",
   "whatsNew": "Yenilikler",
   "unstar": "Yıldızı kaldır",
@@ -1151,11 +1164,11 @@
   "onlyOnUpdates": "Yalnızca güncellemelerde",
   "visibility": "Görünürlük",
   "captureThumbnail": "Önizleme görseli yakala",
-  "autoThumbnail": "Update thumbnail on close",
-  "autoThumbnailDescription": "Capture the last active page when you close this document. Manually capturing a thumbnail turns this off.",
-  "automaticThumbnailFraming": "Automatic thumbnail framing",
-  "wholePageContent": "Whole page content",
-  "lastViewport": "Last viewport",
+  "autoThumbnail": "Otomatik küçük resim",
+  "autoThumbnailDescription": "Belgeyi kapattığınızda son etkin sayfanın görüntüsünü alır. Elle küçük resim oluşturursanız bu özellik kapanır.",
+  "automaticThumbnailFraming": "Otomatik küçük resim çerçevesi",
+  "wholePageContent": "Tüm sayfa içeriği",
+  "lastViewport": "Son görünüm",
   "capturedThumbnail": "Önizleme görseli başarıyla yakalandı",
   "chooseLabelMode": "Etiket modunu seç",
   "foreground": "Ön plan",
@@ -1178,10 +1191,10 @@
   "bringForward": "Bir adım öne getir",
   "sendBackward": "Bir adım geriye gönder",
   "rotation": "Döndürme",
-  "rotationStep": "Rotation step",
-  "zoomStep": "Zoom step",
-  "zoomStepDescription": "Amount used by the zoom in and zoom out keyboard shortcuts. Continuous zoom gestures use their own sensitivity setting.",
-  "direction": "Direction",
+  "rotationStep": "Döndürme adımı",
+  "zoomStep": "Yakınlaştırma adımı",
+  "zoomStepDescription": "Yakınlaştırma ve uzaklaştırma kısayollarında kullanılan miktar. Kesintisiz yakınlaştırma hareketlerinin ayrı bir hassasiyet ayarı vardır.",
+  "direction": "Yön",
   "onlyAvailableLargerScreen": "Sadece daha büyük ekranlarda kullanılabilir",
   "toolbarPosition": "Araç çubuğu konumu",
   "@toolbarPosition": {
@@ -1191,8 +1204,8 @@
   "@rotate": {
     "description": "Rotate action"
   },
-  "rotateLeft": "Rotate left",
-  "rotateRight": "Rotate right",
+  "rotateLeft": "Sola döndür",
+  "rotateRight": "Sağa döndür",
   "spacer": "Boşluk",
   "@spacer": {
     "description": "Spacer element"
@@ -1216,10 +1229,10 @@
   "ascending": "Artan",
   "descending": "Azalan",
   "imageScale": "Görsel ölçeği",
-  "pdfScale": "PDF scale",
-  "svgScale": "SVG scale",
-  "noImageSelected": "No image selected",
-  "noSvgSelected": "No SVG selected",
+  "pdfScale": "PDF ölçeği",
+  "svgScale": "SVG ölçeği",
+  "noImageSelected": "Görsel seçilmedi",
+  "noSvgSelected": "SVG seçilmedi",
   "select": "Seç",
   "@select": {
     "description": "Select action"
@@ -1263,22 +1276,22 @@
   "@collaboration": {
     "description": "Allow multiple people to edit the same note together"
   },
-  "collaborationOptions": "Collaboration options",
-  "collaborationOptionsDescription": "Choose the default options for new collaboration sessions.",
-  "saveForCurrentSession": "Save for this session",
-  "saveAsDefault": "Save as default",
-  "syncToolbar": "Sync toolbar",
-  "syncToolbarDescription": "Keep the toolbar in sync with other collaborators.",
-  "syncCurrentPage": "Sync current page",
-  "syncCurrentPageDescription": "Switch pages together so everyone stays on the same page.",
-  "syncCurrentArea": "Sync current area",
-  "syncCurrentAreaDescription": "Switch areas together so everyone stays in the same area. Requires syncing the current page.",
-  "showCursor": "Show collaborator cursors",
-  "showCursorDescription": "See where other collaborators are pointing on the canvas.",
-  "showTemporary": "Show live previews",
-  "showTemporaryDescription": "See other collaborators' strokes and edits as they work, before they finish. Can impact performance on slower devices or connections.",
-  "webRtc": "Web RTC",
-  "webSocket": "Web Soket",
+  "collaborationOptions": "İş birliği seçenekleri",
+  "collaborationOptionsDescription": "Yeni iş birliği oturumları için varsayılan seçenekleri belirleyin.",
+  "saveForCurrentSession": "Bu oturum için kaydet",
+  "saveAsDefault": "Varsayılan olarak kaydet",
+  "syncToolbar": "Araç çubuğunu eşitle",
+  "syncToolbarDescription": "Araç çubuğunu diğer katılımcılarla eşitler.",
+  "syncCurrentPage": "Geçerli sayfayı eşitle",
+  "syncCurrentPageDescription": "Sayfalar birlikte değiştirilir, böylece herkes aynı sayfada kalır.",
+  "syncCurrentArea": "Geçerli alanı eşitle",
+  "syncCurrentAreaDescription": "Alanlar birlikte değiştirilir, böylece herkes aynı alanda kalır. Geçerli sayfanın da eşitlenmesi gerekir.",
+  "showCursor": "İmleci göster",
+  "showCursorDescription": "Diğer katılımcıların tuvalde nereyi işaret ettiğini gösterir.",
+  "showTemporary": "Devam eden değişiklikleri göster",
+  "showTemporaryDescription": "Diğer katılımcıların çizim ve düzenlemelerini tamamlanmadan gösterir. Yavaş cihaz veya bağlantılarda performansı etkileyebilir.",
+  "webRtc": "WebRTC",
+  "webSocket": "WebSocket",
   "iceServer": "ICE Sunucusu",
   "port": "Port",
   "@port": {
@@ -1379,19 +1392,19 @@
     }
   },
   "continueAnyway": "Yine de devam et",
-  "zoomControl": "Camera controls",
+  "zoomControl": "Yakınlaştırma denetimi",
   "@zoomControl": {
     "description": "Show zoom controls in the canvas view"
   },
-  "showThumbnails": "Show thumbnails",
+  "showThumbnails": "Küçük resimleri göster",
   "@showThumbnails": {
     "description": "Show thumbnails for notes in the file list"
   },
-  "showNavigatorPreviews": "Show navigator previews",
+  "showNavigatorPreviews": "Gezginde önizlemeleri göster",
   "@showNavigatorPreviews": {
     "description": "Show cached preview thumbnails in the areas and pages navigators"
   },
-  "showNavigatorPreviewsDescription": "Show cached preview thumbnails in the areas and pages navigators",
+  "showNavigatorPreviewsDescription": "Alan ve sayfa gezginlerinde önbelleğe alınmış küçük resimleri gösterir.",
   "highContrast": "Yüksek kontrast",
   "@highContrast": {
     "description": "Use stronger contrast in the app theme"
@@ -1425,11 +1438,11 @@
   "@smoothNavigation": {
     "description": "Reduce the amount of rendering work while navigating"
   },
-  "edgePanAreaSwitching": "Edge pan area switching",
+  "edgePanAreaSwitching": "Kenara kaydırarak alan değiştir",
   "@edgePanAreaSwitching": {
     "description": "Switch areas when you pan near the edge of the canvas"
   },
-  "useAndroidSaf": "Use Android SAF",
+  "useAndroidSaf": "Android Depolama Erişim Çerçevesi’ni kullan",
   "exact": "Tam",
   "@exact": {
     "description": "Exact match"
@@ -1480,8 +1493,8 @@
   "homeScreen": "Ana ekran",
   "lastNote": "Son not",
   "newNote": "Yeni not",
-  "moveToLayer": "Move to layer",
-  "createLayer": "Create layer",
+  "moveToLayer": "Katmana taşı",
+  "createLayer": "Katman oluştur",
   "merge": "Birleştir",
   "@merge": {
     "description": "Merge action"
@@ -1498,7 +1511,7 @@
   "@other": {
     "description": "Other category"
   },
-  "countElements": "{count,plural, =0{No elements} =1{1 element} other{{count} elements}}",
+  "countElements": "{count, plural, =0{Öğe yok} =1{1 öğe} other{{count} öğe}}",
   "@countElements": {
     "placeholders": {
       "count": {
@@ -1516,10 +1529,10 @@
   "performanceDescription": "Hız ve bellek kullanımı için optimize edildi. Notun yalnızca görünen kısmı görüntüye işlenir.",
   "normalDescription": "Kalite ve performans arasında denge sağlar. Görünen alanın 1.5 katını kapsayan bir görüntü oluşturur, kaydırırken daha pürüzsüz geçişler sağlar.",
   "high": "Yüksek",
-  "highDescription": "Maximizes quality at the cost of performance. Bakes an image covering 2 times the visible area, ensuring seamless rendering even during rapid scrolling or zooming.",
-  "extendedSliderRange": "Extended range",
-  "imageCacheSize": "Image cache size",
-  "imageCacheSizeDescription": "Limits the memory used to cache images per document. A larger cache can make scrolling smoother. Automatic uses the device’s RAM to choose a limit.",
+  "highDescription": "Performans pahasına en yüksek kaliteyi sağlar. Hızlı kaydırma veya yakınlaştırma sırasında bile kesintisiz görüntü için görünür alanın iki katını kapsayan bir görüntü hazırlar.",
+  "extendedSliderRange": "Genişletilmiş kaydırıcı aralığı",
+  "imageCacheSize": "Görsel önbelleği boyutu",
+  "imageCacheSizeDescription": "Belge başına görsel önbelleğinin kullanabileceği belleği sınırlar. Daha büyük bir önbellek kaydırmayı akıcı hâle getirebilir. Otomatik mod, sınırı cihazın RAM miktarına göre seçer.",
   "renderResolution": "Render çözünürlüğü",
   "translate": "Çevir",
   "@translate": {
@@ -1545,13 +1558,13 @@
     "description": "Offset property"
   },
   "end": "Bitiş",
-  "radius": "Radius",
-  "focalPoint": "Focal point",
-  "useOffCenterStartPoint": "Use an off-center start point",
-  "focal": "Focal",
-  "focalRadius": "Focal radius",
-  "colorStops": "Color stops",
-  "addStop": "Add stop",
+  "radius": "Yarıçap",
+  "focalPoint": "Odak noktası",
+  "useOffCenterStartPoint": "Merkez dışında bir başlangıç noktası kullan",
+  "focal": "Odak",
+  "focalRadius": "Odak yarıçapı",
+  "colorStops": "Renk durakları",
+  "addStop": "Durak ekle",
   "positionDependent": "Konuma bağlı",
   "flipHorizontal": "Yatay çevir",
   "flipVertical": "Dikey çevir",
@@ -1559,7 +1572,7 @@
   "moveOnGesture": "Eylemle taşı",
   "exportAllFiles": "Tüm dosyaları dışa aktar",
   "restoreSettingsFromFile": "Ayarları dosyadan geri yükle",
-  "resetAllSettings": "Reset all settings",
+  "resetAllSettings": "Tüm ayarları sıfırla",
   "exportSettingsToFile": "Ayarları dosyaya dışa aktar",
   "barcode": "Barkod",
   "@barcode": {
@@ -1581,107 +1594,107 @@
   "moveLeft": "Sola taşı",
   "moveRight": "Sağa taşı",
   "bundledPacks": "Paketlenmiş Paketler",
-  "component": "Component",
+  "component": "Bileşen",
   "@component": {
     "description": "Component object"
   },
   "selectComponent": "Bileşen seç",
   "bundlePackInDocument": "Paketi belgeye dahil et",
   "bundledPacksDescription": "Birlikte paketlenmiş paketler belgeye dahil edilir ve yalnızca belge ile paylaşmak için kullanılabilir. Paket yüklendiğinde varlıklar yalnızca belgede kullanılabilir. Paketler üzerine tıklanarak yüklenebilir.",
-  "fillAlpha": "Doldurma alfa",
+  "fillAlpha": "Dolgu opaklığı",
   "packagedFile": "Paketlenmiş dosya",
   "rawFile": "Ham dosya",
   "webSocketDescription": "Cihazınız sunucu olarak hizmet veriyor, bu nedenle işbirlikçiler yalnızca aynı ağ üzerinden veya yönlendiricinizdeki portu yönlendirirseniz her yerden bağlanabilir.",
-  "swampDescription": "Mesajlarınız uçtan uca şifrelemeli güvenli bir röle sunucusu üzerinden yönlendirilir. Bir swamp sunucu adresi oturum oluşturmak için gereklidir.",
-  "swampAccessToken": "Swamp access token",
-  "swampTokenRequired": "Swamp access token required",
-  "swampRememberToken": "Remember token for this server",
-  "swampTokenStorageFailed": "Could not update the saved Swamp access token.",
+  "swampDescription": "İletileriniz uçtan uca şifrelenerek güvenli bir aktarma sunucusu üzerinden gönderilir. Oturum oluşturmak için bir Swamp sunucusunun adresi gerekir.",
+  "swampAccessToken": "Swamp erişim belirteci",
+  "swampTokenRequired": "Swamp erişim belirteci gerekli",
+  "swampRememberToken": "Bu sunucu için belirteci hatırla",
+  "swampTokenStorageFailed": "Kayıtlı Swamp erişim belirteci güncellenemedi.",
   "createRawNote": "Ham not oluştur",
   "polygon": "Çokgen",
   "@polygon": {
     "description": "Polygon shape"
   },
-  "finishShape": "Şekli tamamla",
-  "submit": "Gönder",
+  "finishShape": "Şekli kapat",
+  "submit": "Kapatmadan onayla",
   "@submit": {
     "description": "Submit action"
   },
-  "math": "Math",
+  "math": "Matematik",
   "@math": {
     "description": "Math tool"
   },
-  "ignorePressure": "Ignore pressure",
+  "ignorePressure": "Basıncı yok say",
   "@ignorePressure": {
     "description": "Choose how stylus pressure is handled"
   },
-  "ignoreFirstPressureDescription": "Ignores the first pressure reading, which can be inaccurate on some styluses.",
-  "ignorePressureNeverDescription": "Uses every pressure reading from the stylus.",
-  "ignorePressureAlwaysDescription": "Ignores pressure and treats the stylus as fully pressed.",
-  "temporary": "Temporary",
-  "simpleToolbarVisibility": "Simple toolbar visibility",
+  "ignoreFirstPressureDescription": "Bazı kalemlerde hatalı olabilen ilk basınç ölçümünü yok sayar.",
+  "ignorePressureNeverDescription": "Kalemin tüm basınç ölçümlerini kullanır.",
+  "ignorePressureAlwaysDescription": "Basıncı yok sayar ve kaleme tam basınç uygulanmış gibi davranır.",
+  "temporary": "Geçici",
+  "simpleToolbarVisibility": "Basit araç çubuğu görünürlüğü",
   "@simpleToolbarVisibility": {
     "description": "Choose when the simplified toolbar is shown"
   },
-  "autosaveDelay": "Autosave delay",
+  "autosaveDelay": "Otomatik kaydetme gecikmesi",
   "@autosaveDelay": {
     "description": "Wait time before delayed autosave runs"
   },
-  "saved": "Saved",
+  "saved": "Kaydedildi",
   "@saved": {
     "description": "Save status"
   },
-  "saving": "Saving...",
+  "saving": "Kaydediliyor…",
   "@saving": {
     "description": "Save status"
   },
-  "readOnly": "Read only",
-  "saveDelayed": "Save delayed",
-  "unsaved": "Unsaved",
+  "readOnly": "Salt okunur",
+  "saveDelayed": "Kaydetme ertelendi",
+  "unsaved": "Kaydedilmedi",
   "@unsaved": {
     "description": "Save status"
   },
-  "pdfEmptyDescription": "There are currently no areas to export. Please select at least one area using the plus button in the top right corner or add all areas from the current page or from the whole document below.",
+  "pdfEmptyDescription": "Dışa aktarılacak alan yok. Sağ üstteki artı düğmesiyle en az bir alan seçin veya aşağıdan geçerli sayfanın ya da belgenin tüm alanlarını ekleyin.",
   "densityMaximize": "Büyüt",
   "@densityMaximize": {
     "description": "Density value"
   },
-  "customizeShortcuts": "Customize shortcuts",
-  "clickToSave": "Click to save",
-  "toolbars": "Toolbars",
-  "logs": "Logs",
-  "ruledSimple": "Ruled simple",
-  "ruledSimpleDark": "Ruled simple dark",
-  "quadSimple": "Quad simple",
-  "quadSimpleDark": "Quad simple dark",
-  "redLinedRuled": "Red lined ruled",
-  "redLinedRuledDark": "Red lined ruled dark",
-  "redLinedQuad": "Red lined quad",
-  "redLinedQuadDark": "Red lined quad dark",
-  "noItemSelected": "No item selected",
-  "areaAsInitial": "Open area as initial view",
-  "swap": "Swap",
+  "customizeShortcuts": "Kısayolları özelleştir",
+  "clickToSave": "Kaydetmek için tıklayın",
+  "toolbars": "Araç çubukları",
+  "logs": "Günlükler",
+  "ruledSimple": "Sade çizgili",
+  "ruledSimpleDark": "Sade çizgili, koyu",
+  "quadSimple": "Sade kareli",
+  "quadSimpleDark": "Sade kareli, koyu",
+  "redLinedRuled": "Kırmızı kenarlı çizgili",
+  "redLinedRuledDark": "Kırmızı kenarlı çizgili, koyu",
+  "redLinedQuad": "Kırmızı kenarlı kareli",
+  "redLinedQuadDark": "Kırmızı kenarlı kareli, koyu",
+  "noItemSelected": "Öğe seçilmedi",
+  "areaAsInitial": "Başlangıçta bu alanı aç",
+  "swap": "Yer değiştir",
   "@swap": {
     "description": "Two elements swap their positions"
   },
-  "hideFileExtension": "Hide file extension",
-  "aspectRatioHint": "eg. 16:9 or 1.5",
+  "hideFileExtension": "Dosya uzantısını gizle",
+  "aspectRatioHint": "Ör. 16:9 veya 1,5",
   "@aspectRatioHint": {
     "description": "Hint text for aspect ratio input"
   },
-  "newFromTemplateShortcut": "New from template",
-  "exportAsTextShortcut": "Export as text",
-  "exportAsImageShortcut": "Export as image",
-  "exportAsPdfShortcut": "Export as PDF",
-  "exportAsSvgShortcut": "Export as SVG",
-  "changePathShortcut": "Change path",
+  "newFromTemplateShortcut": "Şablondan oluştur",
+  "exportAsTextShortcut": "Metin olarak dışa aktar",
+  "exportAsImageShortcut": "Görsel olarak dışa aktar",
+  "exportAsPdfShortcut": "PDF olarak dışa aktar",
+  "exportAsSvgShortcut": "SVG olarak dışa aktar",
+  "changePathShortcut": "Yolu değiştir",
   "fullScreenShortcut": "Tam ekran",
-  "doublePressAction": "Double press action",
-  "triplePressAction": "Triple press action",
-  "twoFingerTap": "Two-finger tap",
-  "threeFingerTap": "Three-finger tap",
-  "longPress": "Long press",
-  "toolNumber": "Tool {number}",
+  "doublePressAction": "İki kez basıldığında",
+  "triplePressAction": "Üç kez basıldığında",
+  "twoFingerTap": "İki parmakla dokunma",
+  "threeFingerTap": "Üç parmakla dokunma",
+  "longPress": "Uzun basma",
+  "toolNumber": "Araç {number}",
   "@toolNumber": {
     "placeholders": {
       "number": {
@@ -1689,26 +1702,26 @@
       }
     }
   },
-  "holdShortcuts": "Hold Shortcuts",
-  "holdShortcutsDescription": "Hold a key to temporarily switch to another tool. Releasing the key switches back to the previous tool.",
-  "key": "Key",
-  "bringMovedElementsToFront": "Bring moved elements to front",
-  "addTool": "Add tool",
-  "nextPage": "Next page",
-  "previousPage": "Previous page",
-  "persistenceDocumentStates": "Persistent document states",
-  "persistentStatesEnabled": "Enable persistent document states",
+  "holdShortcuts": "Basılı tutma kısayolları",
+  "holdShortcutsDescription": "Geçici olarak başka bir araca geçmek için bir tuşu basılı tutun. Tuşu bıraktığınızda önceki araca dönersiniz.",
+  "key": "Tuş",
+  "bringMovedElementsToFront": "Taşınan öğeleri öne getir",
+  "addTool": "Araç ekle",
+  "nextPage": "Sonraki sayfa",
+  "previousPage": "Önceki sayfa",
+  "persistenceDocumentStates": "Kalıcı belge durumları",
+  "persistentStatesEnabled": "Belge durumlarını kalıcı olarak sakla",
   "persistentStateCurrentPage": "Şu anki sayfa",
-  "persistentStateViewport": "Viewport position and zoom",
-  "persistentStateSelectedTool": "Selected tool",
-  "persistentStateMaxRecords": "Maximum stored records",
-  "persistentStateDeleteOlderThanDays": "Delete records older than days",
-  "persistentStateCleanup": "Clean up stored states",
-  "persistentStateCleanupDescription": "Delete records older than the limits above",
-  "persistentStateCleanupInProgress": "Cleaning up...",
-  "persistentStateDefaultLocks": "Default locks",
-  "persistentStateDefaultLocksDescription": "Apply these locks when a document has no saved state",
-  "persistentStateCleanupFeedback": "{locations, plural, =1{Cleaned up 1 storage location} other{Cleaned up {locations} storage locations}}; {records, plural, =1{removed 1 record} other{removed {records} records}}.",
+  "persistentStateViewport": "Görünüm konumu ve yakınlaştırma",
+  "persistentStateSelectedTool": "Seçili araç",
+  "persistentStateMaxRecords": "En fazla kayıt sayısı",
+  "persistentStateDeleteOlderThanDays": "Kayıt silme eşiği (gün)",
+  "persistentStateCleanup": "Kayıtlı durumları temizle",
+  "persistentStateCleanupDescription": "Yukarıdaki sınırları aşan eski kayıtları siler.",
+  "persistentStateCleanupInProgress": "Temizleniyor…",
+  "persistentStateDefaultLocks": "Varsayılan kilitler",
+  "persistentStateDefaultLocksDescription": "Kayıtlı durumu olmayan belgelere bu kilitleri uygular.",
+  "persistentStateCleanupFeedback": "{locations, plural, =1{1 depolama konumu temizlendi} other{{locations} depolama konumu temizlendi}}. {records, plural, =1{1 kayıt silindi} other{{records} kayıt silindi}}.",
   "@persistentStateCleanupFeedback": {
     "placeholders": {
       "locations": {
@@ -1719,102 +1732,103 @@
       }
     }
   },
-  "autosaveEnabledDescription": "Saves changes automatically as you work.",
-  "autosaveDelayedDescription": "Saves changes automatically after the selected delay.",
-  "autosaveShowButtonDescription": "Saves automatically and also keeps the save button visible.",
-  "autosaveDisabledDescription": "Only saves when you use the save command.",
-  "hideCursorWhileDrawingDescription": "Hides the mouse pointer while you draw, so it does not cover your stroke.",
-  "onStartupHomeScreenDescription": "Opens the home screen when Butterfly starts.",
-  "onStartupLastNoteDescription": "Reopens your most recently used note when Butterfly starts.",
-  "onStartupNewNoteDescription": "Creates a new note when Butterfly starts.",
-  "floatingEditor": "Floating editor",
-  "floatingEditorDescription": "Floats the editor controls over the canvas on wide screens.",
-  "smoothNavigationDescription": "Makes panning and zooming feel smoother by simplifying the canvas while it is moving.",
-  "edgePanAreaSwitchingDescription": "Switches to a neighboring area when you pan near the edge of the canvas.",
-  "collaborationDescription": "Allows multiple people to edit the same note together in real time.",
-  "verbose": "Verbose",
-  "showVerboseLogsDescription": "Includes detailed diagnostic messages in the log view and console. These messages can help when troubleshooting a problem.",
-  "bringMovedElementsToFrontDescription": "Places an element above overlapping elements after you move it.",
-  "persistenceDocumentStatesDescription": "Controls which parts of your workspace Butterfly remembers for each note, such as the current page, zoom, and selected tool.",
-  "persistentStatesEnabledDescription": "Store document state information between app sessions",
-  "persistentStateCurrentPageDescription": "Remember the current page when reopening a file",
-  "persistentStateViewportDescription": "Remember the viewport position, zoom and rotation for each page",
-  "persistentStateSelectedToolDescription": "Remember the selected tool when reopening a file",
-  "persistentStateLocksDescription": "Remember lock settings when reopening a file",
-  "persistentStateNavigatorDescription": "Remember the navigator state when reopening a file",
-  "persistentStateLayersDescription": "Remember the layer panel state when reopening a file",
-  "persistentStateAreasDescription": "Remember the area panel state when reopening a file",
-  "persistentStateAutoThumbnail": "Automatic thumbnails",
-  "persistentStateAutoThumbnailDescription": "Show the per-document switch and allow thumbnails to update when documents close",
-  "persistentStateMaxRecordsDescription": "Keep at most this many stored states per file",
-  "persistentStateDeleteOlderThanDaysDescription": "Delete stored states older than this many days",
-  "contentViewportDescription": "Limits how far you can pan away from the content of your note.",
-  "limitViewportPositiveDescription": "Keeps the canvas within the area to the right and below its starting point.",
-  "startInFullScreenDescription": "Opens Butterfly in full-screen mode when supported.",
-  "designDescription": "Changes the overall visual style of Butterfly without changing whether the app uses light or dark colors.",
-  "platformThemeDescription": "Lets you use the desktop or mobile layout instead of the layout Butterfly normally chooses for your device.",
-  "densityDescription": "Changes the spacing and size of interface elements. It does not change the size of your note content.",
-  "highContrastDescription": "Uses stronger color differences to make controls and text easier to distinguish.",
-  "nativeTitleBarDescription": "Uses your operating system's standard window title bar instead of Butterfly's custom title bar.",
-  "propertiesDescription": "Chooses where the panel for editing the selected tool or element appears.",
-  "navigationRailDescription": "Shows a permanent navigation bar on wide screens for quicker access to app sections.",
-  "optionsPanelPositionDescription": "Chooses whether tool options appear above or below the canvas.",
-  "simpleToolbarVisibilityDescription": "Controls when the smaller, simplified toolbar appears while editing a note.",
-  "penOnlyInputDescription": "Prevents accidental marks from your hand or mouse by choosing when only stylus input can draw.",
-  "showPenOnlyToggleDescription": "Shows a quick stylus-only switch in the editor after Butterfly detects a stylus.",
-  "ignorePressureDescription": "Controls whether stylus pressure changes the stroke and works around inaccurate pressure readings from some styluses.",
-  "moveOnGestureDescription": "Lets multi-touch gestures move the canvas instead of interacting with note content.",
-  "spreadPagesDescription": "Splits multi-page imports across separate note pages instead of placing everything on one page.",
-  "shear": "Shear",
-  "resetRotation": "Reset rotation",
-  "temporaryOnMobile": "Temporary on mobile",
-  "cameraControlsVisibilityDescription": "Show zoom and rotation controls temporarily on mobile, hide them, show them temporarily on all devices, or always show them. Temporary controls fade out after 5 seconds without zooming, rotating or interacting with the controls.",
-  "zoomPanelControls": "Camera controls layout",
-  "zoomPanelControlsDescription": "Show sliders, text fields and buttons independently for zoom and rotation. Deselect all options to keep only the reset buttons.",
-  "zoomPanelFull": "Full (slider, text field and buttons)",
-  "zoomPanelSliderInput": "Slider and text field",
-  "zoomPanelSlider": "Slider",
-  "zoomPanelInputButtons": "Text field and buttons",
+  "webManualSaveDescription": "Web uygulamasında yerel notları elle kaydedin. Kaydetme işlemi düzenlemeyi kısa süreliğine kesintiye uğratabildiğinden otomatik kaydetme kapalıdır.",
+  "autosaveEnabledDescription": "Değişiklikleri otomatik kaydeder.",
+  "autosaveDelayedDescription": "Değişiklikleri seçilen süre sonunda otomatik kaydeder.",
+  "autosaveShowButtonDescription": "Otomatik kaydeder ve kaydet düğmesini görünür tutar.",
+  "autosaveDisabledDescription": "Yalnızca kaydet komutunu kullandığınızda kaydeder.",
+  "hideCursorWhileDrawingDescription": "Çizim sırasında fare işaretçisini gizleyerek çizginizin görünmesini sağlar.",
+  "onStartupHomeScreenDescription": "Butterfly başlatıldığında ana ekranı açar.",
+  "onStartupLastNoteDescription": "Butterfly başlatıldığında son kullandığınız notu yeniden açar.",
+  "onStartupNewNoteDescription": "Butterfly başlatıldığında yeni bir not oluşturur.",
+  "floatingEditor": "Yüzen düzenleyici",
+  "floatingEditorDescription": "Geniş ekranlarda düzenleyici denetimlerini tuvalin üzerinde gösterir.",
+  "smoothNavigationDescription": "Tuval hareket ederken görüntüyü sadeleştirerek kaydırma ve yakınlaştırmayı daha akıcı hâle getirir.",
+  "edgePanAreaSwitchingDescription": "Tuvalin kenarına doğru kaydırdığınızda komşu alana geçer.",
+  "collaborationDescription": "Birden fazla kişinin aynı notu gerçek zamanlı olarak birlikte düzenlemesini sağlar.",
+  "verbose": "Ayrıntılı",
+  "showVerboseLogsDescription": "Günlük görünümünde ve konsolda ayrıntılı tanılama mesajları gösterir. Bu mesajlar sorun gidermeye yardımcı olabilir.",
+  "bringMovedElementsToFrontDescription": "Taşıdığınız öğeyi, üst üste geldiği diğer öğelerin önüne getirir.",
+  "persistenceDocumentStatesDescription": "Butterfly’ın her not için geçerli sayfa, yakınlaştırma ve seçili araç gibi hangi çalışma alanı ayarlarını hatırlayacağını belirler.",
+  "persistentStatesEnabledDescription": "Belge durumunu oturumlar arasında saklar.",
+  "persistentStateCurrentPageDescription": "Dosyayı yeniden açtığınızda son sayfayı hatırlar.",
+  "persistentStateViewportDescription": "Her sayfanın görünüm konumunu, yakınlaştırmasını ve dönüş açısını hatırlar.",
+  "persistentStateSelectedToolDescription": "Dosyayı yeniden açtığınızda seçili aracı hatırlar.",
+  "persistentStateLocksDescription": "Dosyayı yeniden açtığınızda kilit ayarlarını hatırlar.",
+  "persistentStateNavigatorDescription": "Dosyayı yeniden açtığınızda gezginin durumunu hatırlar.",
+  "persistentStateLayersDescription": "Dosyayı yeniden açtığınızda katman panelinin durumunu hatırlar.",
+  "persistentStateAreasDescription": "Dosyayı yeniden açtığınızda alan panelinin durumunu hatırlar.",
+  "persistentStateAutoThumbnail": "Otomatik küçük resimler",
+  "persistentStateAutoThumbnailDescription": "Her belge için ayrı bir anahtar gösterir ve belge kapatıldığında küçük resmin güncellenmesine izin verir.",
+  "persistentStateMaxRecordsDescription": "Dosya başına en fazla bu kadar durum saklar.",
+  "persistentStateDeleteOlderThanDaysDescription": "Belirtilen gün sayısından daha eski durumları siler.",
+  "contentViewportDescription": "Tuvali kaydırırken notun içeriğinden ne kadar uzaklaşabileceğinizi sınırlar.",
+  "limitViewportPositiveDescription": "Tuvali başlangıç noktasının sağında ve altında kalan bölgeyle sınırlar.",
+  "startInFullScreenDescription": "Desteklenen cihazlarda Butterfly’ı tam ekran açar.",
+  "designDescription": "Açık veya koyu renk tercihinizi etkilemeden Butterfly’ın genel görünümünü değiştirir.",
+  "platformThemeDescription": "Butterfly’ın cihazınız için seçtiği düzeni masaüstü veya mobil düzenle değiştirmenizi sağlar.",
+  "densityDescription": "Arayüz öğelerinin boyutunu ve aralığını değiştirir. Not içeriğinin boyutunu etkilemez.",
+  "highContrastDescription": "Denetimleri ve metinleri ayırt etmeyi kolaylaştırmak için renkler arasındaki farkı artırır.",
+  "nativeTitleBarDescription": "Butterfly’ın özel başlık çubuğu yerine işletim sisteminin standart pencere başlık çubuğunu kullanır.",
+  "propertiesDescription": "Seçili aracı veya öğeyi düzenleme panelinin nerede görüneceğini belirler.",
+  "navigationRailDescription": "Uygulama bölümlerine hızlı erişim için geniş ekranlarda kalıcı bir gezinme çubuğu gösterir.",
+  "optionsPanelPositionDescription": "Araç seçeneklerinin tuvalin üstünde mi altında mı gösterileceğini belirler.",
+  "simpleToolbarVisibilityDescription": "Not düzenlerken daha küçük ve sade araç çubuğunun ne zaman görüneceğini belirler.",
+  "penOnlyInputDescription": "Yalnızca kalemle çizim yapılabilen durumları belirleyerek elinizle veya fareyle yanlışlıkla iz bırakmanızı önler.",
+  "showPenOnlyToggleDescription": "Butterfly bir kalem algıladığında düzenleyicide yalnızca kalemle giriş için hızlı geçiş düğmesi gösterir.",
+  "ignorePressureDescription": "Kalem basıncının çizgiyi etkileyip etkilemeyeceğini belirler ve bazı kalemlerdeki hatalı basınç ölçümlerini telafi eder.",
+  "moveOnGestureDescription": "Çoklu dokunma hareketleriyle not içeriği yerine tuvali hareket ettirmenizi sağlar.",
+  "spreadPagesDescription": "İçe aktarılan çok sayfalı belgelerin her sayfasını ayrı bir not sayfasına yerleştirir.",
+  "shear": "Eğ",
+  "resetRotation": "Döndürmeyi sıfırla",
+  "temporaryOnMobile": "Mobilde geçici",
+  "cameraControlsVisibilityDescription": "Yakınlaştırma ve döndürme denetimlerini mobilde geçici olarak gösterin, gizleyin, tüm cihazlarda geçici gösterin veya her zaman görünür tutun. Yakınlaştırma, döndürme veya denetimlerle etkileşim olmazsa geçici denetimler 5 saniye sonra kaybolur.",
+  "zoomPanelControls": "Kamera denetimlerinin düzeni",
+  "zoomPanelControlsDescription": "Yakınlaştırma ve döndürme için kaydırıcıları, metin alanlarını ve düğmeleri ayrı ayrı seçin. Yalnızca sıfırlama düğmelerini tutmak için tüm seçimleri kaldırın.",
+  "zoomPanelFull": "Tümü (kaydırıcı, metin alanı ve düğmeler)",
+  "zoomPanelSliderInput": "Kaydırıcı ve metin alanı",
+  "zoomPanelSlider": "Kaydırıcı",
+  "zoomPanelInputButtons": "Metin alanı ve düğmeler",
   "zoomPanelInput": "Metin alanı",
-  "zoomPanelButtons": "Buttons",
-  "zoomPanelResetOnly": "Reset only",
-  "rotationDisplay": "Rotation display",
-  "rotationDisplayDescription": "Choose when the rotation row appears above zoom. This does not change rotation gestures or shortcuts.",
-  "whenRotated": "When rotated",
-  "hidden": "Hidden",
-  "rotateCanvasByDragging": "Rotate canvas by dragging",
-  "proportionalResizing": "Proportional resizing",
-  "keepAspectRatio": "Keep aspect ratio",
-  "scaleStrokeWidths": "Scale stroke widths",
-  "currentView": "Current view",
-  "images": "Images",
-  "exportAs": "Export as",
-  "moreOptions": "More options",
-  "saveExportSelection": "Save current selection…",
-  "managePresets": "Manage presets…",
-  "addExport": "Add export",
-  "noExportItems": "Add pages or areas to export.",
-  "collapsePreview": "Collapse preview",
-  "expandPreview": "Expand preview",
-  "exportRegion": "Region",
-  "exportItems": "Export items",
-  "vectorAndPdf": "Vector & PDF",
-  "otherImages": "Other images",
-  "exportEncodingOptions": "Encoding options",
-  "pngCompression": "Compression",
-  "pngFastCompression": "Fastest",
-  "pngMaximumCompression": "Maximum",
-  "webpLossless": "Lossless compression",
-  "webpEncodingEffort": "Encoding effort",
-  "webpEncodingEffortDescription": "Higher effort takes longer and can produce smaller files.",
-  "webpTransparencyQuality": "Transparency quality",
-  "applySettingsToAll": "Apply settings to all",
-  "allPagesInNote": "All pages in note",
-  "allAreasOnPage": "All areas on current page",
-  "allAreasInNote": "All areas in note",
-  "iconExportSize": "ICO and CUR require a pixel width and height of at most 256. Reduce the size or render resolution.",
-  "pvrExportSize": "PVR requires a square image with power-of-two pixel dimensions, at least 8 × 8.",
-  "pdfExportSummary": "{count, plural, =1{1 page · One PDF} other{{count} pages · One PDF}}",
+  "zoomPanelButtons": "Düğmeler",
+  "zoomPanelResetOnly": "Yalnızca sıfırlama",
+  "rotationDisplay": "Döndürme denetimlerinin görünürlüğü",
+  "rotationDisplayDescription": "Döndürme satırının yakınlaştırma satırı üzerinde ne zaman görüneceğini seçin. Bu ayar döndürme hareketlerini veya kısayollarını değiştirmez.",
+  "whenRotated": "Döndürüldüğünde",
+  "hidden": "Gizli",
+  "rotateCanvasByDragging": "Sürükleyerek tuvali döndür",
+  "proportionalResizing": "Orantılı boyutlandırma",
+  "keepAspectRatio": "En boy oranını koru",
+  "scaleStrokeWidths": "Çizgi kalınlıklarını ölçekle",
+  "currentView": "Geçerli görünüm",
+  "images": "Görseller",
+  "exportAs": "Farklı biçimde dışa aktar",
+  "moreOptions": "Diğer seçenekler",
+  "saveExportSelection": "Geçerli seçimi kaydet…",
+  "managePresets": "Önayarları yönet…",
+  "addExport": "Dışa aktarma ekle",
+  "noExportItems": "Dışa aktarmak için sayfa veya alan ekleyin.",
+  "collapsePreview": "Önizlemeyi daralt",
+  "expandPreview": "Önizlemeyi genişlet",
+  "exportRegion": "Bölge",
+  "exportItems": "Dışa aktarılacak öğeler",
+  "vectorAndPdf": "Vektör ve PDF",
+  "otherImages": "Diğer görseller",
+  "exportEncodingOptions": "Kodlama seçenekleri",
+  "pngCompression": "Sıkıştırma",
+  "pngFastCompression": "En hızlı",
+  "pngMaximumCompression": "En yüksek",
+  "webpLossless": "Kayıpsız sıkıştırma",
+  "webpEncodingEffort": "Kodlama çabası",
+  "webpEncodingEffortDescription": "Daha yüksek değerlerde kodlama daha uzun sürer ancak dosyalar küçülebilir.",
+  "webpTransparencyQuality": "Saydamlık kalitesi",
+  "applySettingsToAll": "Ayarları tümüne uygula",
+  "allPagesInNote": "Nottaki tüm sayfalar",
+  "allAreasOnPage": "Geçerli sayfadaki tüm alanlar",
+  "allAreasInNote": "Nottaki tüm alanlar",
+  "iconExportSize": "ICO ve CUR için genişlik ve yükseklik en fazla 256 piksel olmalıdır. Boyutu veya işleme çözünürlüğünü azaltın.",
+  "pvrExportSize": "PVR için kenar uzunluğu piksel cinsinden ikinin kuvveti olan, en az 8 × 8 piksellik kare bir görsel gerekir.",
+  "pdfExportSummary": "{count, plural, =1{1 sayfa · Tek PDF} other{{count} sayfa · Tek PDF}}",
   "@pdfExportSummary": {
     "placeholders": {
       "count": {
@@ -1822,7 +1836,7 @@
       }
     }
   },
-  "imageExportSummary": "{count, plural, =1{1 {format} image} other{{count} {format} images}}",
+  "imageExportSummary": "{count, plural, =1{1 {format} görseli} other{{count} {format} görseli}}",
   "@imageExportSummary": {
     "placeholders": {
       "count": {

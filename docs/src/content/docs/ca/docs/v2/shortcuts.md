@@ -2,210 +2,235 @@
 title: Dreceres
 ---
 
-Shortcuts are a way to map specific inputs to an action that influences the editor.
+Les dreceres permeten assignar entrades concretes a accions de l’editor.
 
-## Configure shortcuts {#configure}
+## Configurar les dreceres {#configure}
 
-To begin, go to `Settings` → `Inputs` and then select the input method you want to configure, such
-as `Mouse`, `Touch`, `Keyboard` or `Stylus`. You will be presented with a list of configurable inputs
-and the actions they are currently mapped to.
+Per començar, ves a `Settings` → `Inputs` i tria el mètode d’entrada que vulguis configurar,
+com ara `Mouse`, `Touch`, `Keyboard` o `Stylus`. Veuràs una llista de les entrades configurables
+i les accions que tenen assignades.
 
-These actions are divided into [tool activators](#tool-activators)
-and [document actions](#document-actions).
+Aquestes accions es divideixen en [activadors d’eines](#tool-activators)
+i [accions del document](#document-actions).
 
-**Note:** Assigning a double- or triple-tap shortcut buffers normal pointer input
-for the corresponding mouse button, touch input, or stylus input. A short single
-tap is released after a 500 ms wait following release. Moving more than 18 logical
-pixels from the initial position releases the buffered input immediately, so
-drawing does not have to wait for the tap timeout. Set both shortcuts for that
-input to `None` to remove this buffering. Keyboard hold shortcuts and two- or
-three-finger tap shortcuts do not enable it.
+**Nota:** quan assignes una drecera de doble o triple toc, l’aplicació reté temporalment l’entrada normal del punter
+per al botó del ratolí, l’entrada tàctil o el llapis digital corresponent. Un toc breu
+i únic es processa 500 ms després de deixar anar el botó, aixecar el dit o separar el llapis. Si et desplaces més de 18 píxels
+lògics des de la posició inicial, l’entrada retinguda es processa a l’instant perquè
+puguis dibuixar sense haver d’esperar que s’acabi el termini del toc. Assigna el valor `None` a totes dues dreceres
+d’aquesta entrada per evitar la retenció. Les dreceres de mantenir tecles premudes i les de
+tocar amb dos o tres dits no activen aquesta retenció.
 
-## Tool activators {#tool-activators}
+## Activadors d’eines {#tool-activators}
 
-You can customize your controls by changing which tools your inputs map to.
+Pots personalitzar els controls canviant l’eina assignada a cada entrada.
 
-**Note:** Tool activators will be ignored while certain tools are selected, such as the Select tool,
-the Label tool, and the Area tool.
+**Nota:** els activadors d’eines s’ignoren quan tens seleccionades determinades eines, com ara Selecciona,
+Etiqueta o Àrea.
 
-- `None`: Nothing will happen when using this input.
-- `Active Tool`: The input will act as the currently selected tool on the toolbar.
-- `Hand Tool`: The input will use the hand tool as a [temporary tool](../tools#temporary-tools),
-  allowing you to move around the canvas.
-- `Presets`: Choose a tool preset from a core or user pack to use as a
-  [temporary tool](../tools#temporary-tools), independently of the toolbar. Shortcut labels show the tool name followed by the pack name. Settings
-  store only the pack and preset path, so updates to the preset also apply to the input.
-- `Specific Tool on Toolbar`: The input will use the specified tool on the toolbar as
-  a [temporary tool](../tools#temporary-tools), based on the position you specify. Positions are
-  counted
-  starting from the left, so if you specify position `1`, the first tool on the left will be
-  selected. See the screenshot below for an example of how position numbers are counted. For
-  information about how to reorder your tools,
-  see [Customizing the Toolbar](../intro/#customizing-the-toolbar).
+- `None`: no passa res quan fas servir aquesta entrada.
+- `Active Tool`: l’entrada actua com l’eina seleccionada a la barra d’eines.
+- `Hand Tool`: l’entrada activa l’eina Mà com a [eina temporal](../tools#temporary-tools)
+  perquè puguis desplaçar-te pel llenç.
+- `Presets`: tria una eina predefinida d’un paquet bàsic o d’usuari per fer-la servir com a
+  [eina temporal](../tools#temporary-tools) independentment de la barra d’eines. Les etiquetes de les dreceres mostren el nom de l’eina seguit del nom del paquet. La configuració
+  només desa el paquet i el camí del valor predefinit, de manera que els canvis en aquest valor també s’apliquen a l’entrada.
+- `Specific Tool on Toolbar`: l’entrada activa com a
+  [eina temporal](../tools#temporary-tools) l’eina que ocupa la posició indicada a la barra. Les posicions
+  es compten
+  des de l’esquerra. Si indiques la posició `1`, se seleccionarà
+  la primera eina de l’esquerra. La captura de pantalla següent mostra un exemple de com es numeren les posicions. Per
+  saber com canviar l’ordre de les eines,
+  consulta [Personalització de la barra d’eines](../intro/#customizing-the-toolbar).
 
-![toolbar numbered](toolbar_numbered.png)
+![Barra d’eines numerada](toolbar_numbered.png)
 
-## Document actions {#document-actions}
+## Accions del document {#document-actions}
 
-- `None`: Nothing happens
-- `Long press`: Opens the [Context menu](../context_menu)
-- `Search`: Searches the document for pages and tools
-- `Undo`: Triggers the [Undo tool](../tools/undo)
-- `Redo`: Triggers the [Redo tool](../tools/redo)
-- `Background`: Opens the [Background dialog](../background)
-- `Save`: Saves the document state
-- `Change path`: Changes where the document is stored relative to the `Documents` folder
-  in [Data directory](../storage/#data-directory).
-- `Zoom in`: Zooms into the canvas at the current position. See [Camera](../utilities/#camera).
-- `Zoom out`: Zooms out of the canvas at the current position. See [Camera](../utilities/#camera).
-- `Rotate left`: Rotates the canvas counter-clockwise. See [Camera](../utilities/#camera).
-- `Rotate right`: Rotates the canvas clockwise. See [Camera](../utilities/#camera).
-- `Full screen`: Toggles [Full screen](../tools/full_screen)
-- `Hide UI`: Hides everything except the canvas. To leave this view, click the `Exit` button on the
-  bottom right.
-- `Next page`: Navigates to the next [page](../pages)
-- `Previous page`: Navigates to the previous [page](../pages)
-- `Select all`: Selects all elements on the canvas
-- `Paste`: Pastes the clipboard
-- `Tool 1-10`: Switches the active tool to the specified toolbar position
+- `None`: no fa res
+- `Long press`: obre el [menú contextual](../context_menu)
+- `Search`: cerca pàgines i eines al document
+- `Undo`: activa l’[eina Desfés](../tools/undo)
+- `Redo`: activa l’[eina Refés](../tools/redo)
+- `Background`: obre el [diàleg Fons](../background)
+- `Save`: desa l’estat del document
+- `Change path`: canvia la ubicació del document respecte de la carpeta `Documents`
+  del [directori de dades](../storage/#data-directory).
+- `Zoom in`: amplia el llenç a la posició actual. Consulta [Càmera](../utilities/#camera).
+- `Zoom out`: redueix el llenç a la posició actual. Consulta [Càmera](../utilities/#camera).
+- `Rotate left`: gira el llenç en sentit antihorari. Consulta [Càmera](../utilities/#camera).
+- `Rotate right`: gira el llenç en sentit horari. Consulta [Càmera](../utilities/#camera).
+- `Full screen`: activa o desactiva la [pantalla completa](../tools/full_screen)
+- `Hide UI`: amaga tot el que no sigui el llenç. Per sortir d’aquesta vista, prem el botó `Exit` de la
+  cantonada inferior dreta.
+- `Next page`: va a la [pàgina](../pages) següent
+- `Previous page`: va a la [pàgina](../pages) anterior
+- `Select all`: selecciona tots els elements del llenç
+- `Paste`: enganxa el contingut del porta-retalls
+- `Tool 1-10`: activa l’eina de la posició indicada de la barra d’eines
 
-The canvas rotation and zoom step can be changed in `Settings` → `Behaviours`.
+Pots canviar els increments de rotació i de zoom del llenç a `Settings` → `Behaviours`.
 
 ---
 
 ## Ratolí
 
-### Mouse configurations
+### Configuració del ratolí
 
-|                        Property | Default | Descripció                                                                                |
-| ------------------------------: | :-----: | :---------------------------------------------------------------------------------------- |
-| Amaga el cursor mentre dibuixes |   true  | Hides the mouse pointer while you draw, so it does not cover your stroke. |
+|                       Propietat | Per defecte | Descripció                                                                         |
+| ------------------------------: | :---------: | :--------------------------------------------------------------------------------- |
+| Amaga el cursor mentre dibuixes |     true    | Amaga el punter del ratolí mentre dibuixes perquè no tapi el traç. |
 
-### Mouse shortcuts
+### Dreceres del ratolí
 
-**Tool activators**:
+**Activadors d’eines**:
 
-- `Left`: When holding the left mouse button. Defaults to `Active Tool`
-- `Middle`: When holding the mouse wheel. Defaults to `Hand Tool`
-- `Right`: When holding the right mouse button. Defaults to `Toolbar Position 2`
-- `Back`: When clicking 4th mouse button at the side of some mice.
-- `Forward`: When clicking 5th mouse button at the side of some mice.
+- `Left`: quan mantens premut el botó esquerre del ratolí. Per defecte, `Active Tool`
+- `Middle`: quan mantens premuda la roda del ratolí. Per defecte, `Hand Tool`
+- `Right`: quan mantens premut el botó dret del ratolí. Per defecte, `Toolbar Position 2`
+- `Back`: quan prems el quart botó que alguns ratolins tenen al lateral.
+- `Forward`: quan prems el cinquè botó que alguns ratolins tenen al lateral.
 
-**Document actions**:
+**Accions del document**:
 
-_By default, the mouse document actions are all set to `None`._
+_Per defecte, totes les accions del document amb el ratolí tenen el valor `None`._
 
-- `Double Left`: A double click on the left mouse button
-- `Triple Left`: A triple click on the left mouse button
-- `Double Middle`: A double click on the mouse wheel
-- `Triple Middle`: A triple click on the mouse wheel
-- `Double Right`: A double click on the right mouse button
-- `Triple Right`: A triple click on the right mouse button
-- `Double Back`: A double click on the 4th mouse button at the side of some mice
-- `Triple Back`: A triple click on the 4th mouse button at the side of some mice
-- `Double Forward`: A double click on the 5th mouse button at the side of some mice
-- `Triple Forward`: A triple click on the 5th mouse button at the side of some mice
+- `2× Esquerra`: Feu clic dues vegades amb el botó esquerre del ratolí
+- `3× Esquerra`: Feu clic tres vegades amb el botó esquerre del ratolí
+- `2× Mig`: Feu clic dues vegades amb la roda del ratolí
+- `3× Mig`: Feu clic tres vegades amb la roda del ratolí
+- `2× Dreta`: Feu clic dues vegades amb el botó dret del ratolí
+- `3× Dreta`: Feu clic tres vegades amb el botó dret del ratolí
+- `2× Enrere`: Feu clic dues vegades amb el quart botó lateral del ratolí, si n’hi ha
+- `3× Enrere`: Feu clic tres vegades amb el quart botó lateral del ratolí, si n’hi ha
+- `2× Endavant`: Feu clic dues vegades amb el cinquè botó lateral del ratolí, si n’hi ha
+- `3× Endavant`: Feu clic tres vegades amb el cinquè botó lateral del ratolí, si n’hi ha
 
 ## Tacte
 
-### Touch configurations
+### Configuració tàctil
 
-|         Property | Default | Descripció                                                                                                  |
-| ---------------: | :-----: | :---------------------------------------------------------------------------------------------------------- |
-| Gestos d'entrada |   true  | Lets you move and zoom the canvas with touch gestures, even while drawing tool is selected. |
-|     Mou amb gest |   true  | Lets multi-touch gestures move the canvas instead of interacting with note content.         |
+|               Propietat | Per defecte | Descripció                                                                                                                               |
+| ----------------------: | :---------: | :--------------------------------------------------------------------------------------------------------------------------------------- |
+|        Gestos d'entrada |     true    | Et permet desplaçar el llenç i canviar-ne el zoom amb gestos tàctils encara que tinguis seleccionada una eina de dibuix. |
+| Mou el llenç amb gestos |     true    | Utilitza els gestos amb diversos dits per moure el llenç en lloc d’interactuar amb el contingut de la nota.              |
 
-### Touch shortcuts
+### Dreceres tàctils
 
-**Tool activators**:
+**Activadors d’eines**:
 
-- `Touch`: When touching the screen. Defaults to `Active Tool`
+- `Touch`: quan toques la pantalla. Per defecte, `Active Tool`
 
-**Document actions**:
+**Accions del document**:
 
-_By default, the touch document actions are all set to `None`._
+_Per defecte, totes les accions tàctils del document tenen el valor `None`._
 
-- `Double press action`: A double-tap
-- `Triple press action`: A triple-tap
-- `Two finger tap`: A simultaneous two-finger tap
-- `Three finger tap`: A simultaneous three-finger tap
+- `Acció en prémer dues vegades`: Toqueu la pantalla dues vegades
+- `Acció en prémer tres vegades`: Toqueu la pantalla tres vegades
+- `Toc amb dos dits`: Toqueu la pantalla amb dos dits alhora
+- `Toc amb tres dits`: Toqueu la pantalla amb tres dits alhora
 
-## Keyboard {#keyboard}
+## Teclat {#keyboard}
 
-Keyboard actions are divided into the categories hold shortcuts
-for **tool activators**, general and project
-for **document actions**.
+A **Configuració → Entrades → Teclat**, fes servir **Dreceres de pulsació mantinguda** per als activadors d’eines,
+**General** i **Projecte** per a les accions del document i **Etiqueta** per
+[donar format a les etiquetes](#editing-a-label).
 
-### Hold shortcuts
+Selecciona una acció i prem la combinació de tecles nova. Si una altra acció ja
+la fa servir, canvia primer aquella assignació. Prem el botó de restabliment per recuperar el valor predeterminat.
+Si després d’una actualització una drecera predeterminada nova entra en conflicte amb una de personalitzada,
+la personalitzada continua funcionant. La configuració del teclat mostra les dues accions en conflicte.
 
-_There is no default configuration. You may add any key mappings
-to **tool activators**._
+### Dreceres en mantenir una tecla premuda
+
+_No hi ha cap configuració predeterminada. Pots assignar les tecles que vulguis
+als **activadors d’eines**._
 
 ### General
 
-- `Ctrl` + `N`: New file
-- `Ctrl` + `Shift` + `N`: New file from template
-- `Ctrl` + `E`: Export file
-- `Ctrl` + `Shift` + `E`: Export file (text based)
-- `Ctrl` + `Alt` + `Shift` + `E`: Export file as image
-- `Ctrl` + `Shift` + `P`: Export file as PDF
-- `Ctrl` + `Alt` + `E`: Export file as SVG
-- `Ctrl` + `Alt` + `P`: Open packs
-- `Ctrl` + `Alt` + `S`: Open settings
-- `Escape`: Escape
+- `Ctrl` + `N`: Fitxer nou
+- `Ctrl` + `Shift` + `N`: Crea a partir d’una plantilla
+- `Ctrl` + `Shift` + `S`: Exporta
+- `Ctrl` + `Shift` + `E`: Exporta com a text
+- `Ctrl` + `Alt` + `Shift` + `E`: Exporta com a imatge
+- `Ctrl` + `Shift` + `P`: Exporta com a PDF
+- `Ctrl` + `Alt` + `E`: Exporta com a SVG
+- `Ctrl` + `Alt` + `P`: Obre els paquets
+- `Ctrl` + `Alt` + `S`: Obre la configuració
+- `Escape`: tecla d’escapada
 
-### Project
+### Projecte
 
-- `Ctrl` + `K`: Open search
-- `Ctrl` + `Z`: Undo
-- `Ctrl` + `Y`: Redo
-- `Ctrl` + `B`: Open background dialog
-- `Ctrl` + `S`: Save
-- `Alt` + `S`: Change path
-- `Ctrl` + `+`: Zoom in
-- `Ctrl` + `-`: Zoom out
-- `Ctrl` + `Shift` + `Left`: Rotate canvas left
-- `Ctrl` + `Shift` + `Right`: Rotate canvas right
-- Hold `Shift` + `Space` and drag with a mouse or stylus: Rotate around the center of the canvas (configurable under Settings → Inputs → Keyboard → Project)
-- `F11`: Full screen
-- `F12`: Hide UI
-- `Arrow Right`: Next slide in presentation
-- `Arrow Left`: Previous slide in presentation
-- `Page Down`: Next page
-- `Page Up`: Previous page
-- `Ctrl` + `Space`: Pause presentation
-- `Ctrl` + `A`: Select all
-- `Ctrl` + `V`: Pastes the clipboard
-- `Ctrl` + (`1` - `0`): Switch to tool
+- `Ctrl` + `K`: Obre la cerca
+- `Ctrl` + `Z`: Desfer
+- `Ctrl` + `Y`: Tornar a fer
+- `Ctrl` + `Shift` + `B`: Obre el diàleg del fons
+- `Ctrl` + `S`: Desa
+- `Alt` + `S`: Canvia el camí
+- `Ctrl` + `+`: Amplia
+- `Ctrl` + `-`: Redueix
+- `Ctrl` + `Shift` + `Left`: Gira a l’esquerra
+- `Ctrl` + `Shift` + `Right`: Gira a la dreta
+- Mantén premudes `Shift` + `Space` i arrossega amb el ratolí o el llapis digital per girar al voltant del centre del llenç (configurable a Configuració → Entrades → Teclat → Projecte)
+- `F11`: Pantalla completa
+- `F12`: Amaga la interfície
+- `Arrow Right`: Següent diapositiva
+- `Arrow Left`: Diapositiva anterior
+- `Page Down`: Pàgina següent
+- `Page Up`: Pàgina anterior
+- `Ctrl` + `Space`: Posa la presentació en pausa
+- `Ctrl` + `A`: Selecciona-ho tot
+- `Ctrl` + `V`: Enganxa
+- `Ctrl` + (`1` - `0`): Canvia d’eina
 
-## Stylus
+### Editar una etiqueta
 
-### Stylus configurations
+Aquestes dreceres funcionen mentre edites una etiqueta. Al macOS i a l’iOS també
+pots fer servir `Command` en lloc de `Ctrl` per a les dreceres predeterminades de les etiquetes.
 
-|                Property |              Values              | Descripció                                                                                                                              |
-| ----------------------: | :------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
-|       Stylus only input | Automatic, Always on, Always off | Prevents accidental marks from your hand or mouse when only stylus input can draw.                                      |
-| Show stylus only toggle |            true, false           | Shows a quick stylus-only switch in the editor after Butterfly detects a stylus.                                        |
-|         Ignore pressure |       Never, First, Always       | Controls whether a stylus pressure changes the stroke and works around inaccurate pressure readings from some styluses. |
+| Drecera                | Text enriquit       | Markdown      |
+| ---------------------- | ------------------- | ------------- |
+| `Ctrl` + `B`           | Negreta             | Negreta       |
+| `Ctrl` + `I`           | Cursiva             | Cursiva       |
+| `Ctrl` + `U`           | Subratllat          | —             |
+| `Ctrl` + `Shift` + `X` | Ratllat             | Ratllat       |
+| `Ctrl` + accent greu   | —                   | Codi en línia |
+| `Ctrl` + `L`           | Alinea a l’esquerra | —             |
+| `Ctrl` + `E`           | Centre              | —             |
+| `Ctrl` + `R`           | Alinea a la dreta   | —             |
+| `Ctrl` + `J`           | Justifica           | —             |
 
-### Stylus shortcuts
+Selecciona el text per donar-li format o fes servir una drecera abans d’escriure. En Markdown, la
+drecera envolta la selecció amb marques o col·loca el cursor entre les marques.
 
-By default, the stylus is configured to function with the
-following **tool activators**:
+## Llapis digital
 
-- `Stylus`: Using the stylus normally. Defaults to `Active Tool`
-- `Inverted Stylus`: Using the stylus in inverted mode. Defaults to the core path eraser preset (existing saved mappings are preserved)
-- `First`: While holding its primary button, if supported. Defaults to  `Toolbar Position 3` (often
-  path-eraser)
-- `Second`: While holding its secondary button, if supported. Defaults to `Toolbar Position 2`
+### Configuració del llapis digital
 
-_By default, the stylus **document actions** are all set to `None`._
+|                                     Propietat |                    Valors                    | Descripció                                                                                                                                 |
+| --------------------------------------------: | :------------------------------------------: | :----------------------------------------------------------------------------------------------------------------------------------------- |
+|              Entrada només amb llapis digital | Automàtic, Sempre activat, Sempre desactivat | Evita marques accidentals de la mà o del ratolí quan només es permet dibuixar amb el llapis digital.                       |
+| Mostra l’interruptor del mode de només llapis |                  true, false                 | Quan Butterfly detecta un llapis digital, mostra a l’editor un interruptor per activar ràpidament el mode de només llapis. |
+|                             Ignora la pressió |              Mai, Primer, Sempre             | Determina si la pressió del llapis modifica el traç i permet compensar les lectures de pressió imprecises d’alguns llapis. |
 
-- `Double Stylus`: Double-tapping using a stylus
-- `Triple Stylus`: Triple-tapping using a stylus
-- `Double Inverted Stylus`: Double-tapping using a stylus in inverted mode
-- `Triple Inverted Stylus`: Triple-tapping using a stylus in inverted mode
-- `Double First`: Double-tapping using a stylus while holding its primary button
-- `Triple First`: Triple-tapping using a stylus while holding its primary button
-- `Double Second`: Double-tapping using a stylus while holding its secondary button
-- `Triple Second`: Triple-tapping using a stylus while holding its secondary button
+### Dreceres del llapis digital
+
+Per defecte, el llapis digital està configurat amb els
+**activadors d’eines** següents:
+
+- `Stylus`: quan fas servir el llapis de la manera habitual. Per defecte, `Active Tool`
+- `Inverted Stylus`: quan fas servir el llapis a l’inrevés. Per defecte es fa servir l’esborrador de traçats predefinit del paquet bàsic (es conserven les assignacions desades)
+- `First`: mentre mantens premut el botó principal, si el llapis ho admet. Per defecte, `Toolbar Position 3` (sovint
+  l’esborrador de traçats)
+- `Second`: mentre mantens premut el botó secundari, si el llapis ho admet. Per defecte, `Toolbar Position 2`
+
+_Per defecte, totes les **accions del document** del llapis digital tenen el valor `None`._
+
+- `2× Llapis digital`: Toqueu la pantalla dues vegades amb el llapis digital
+- `3× Llapis digital`: Toqueu la pantalla tres vegades amb el llapis digital
+- `2× Llapis digital invertit`: Toqueu la pantalla dues vegades amb el llapis digital invertit
+- `3× Llapis digital invertit`: Toqueu la pantalla tres vegades amb el llapis digital invertit
+- `2× Primer`: Toqueu la pantalla dues vegades amb el llapis digital mentre manteniu premut el primer botó
+- `3× Primer`: Toqueu la pantalla tres vegades amb el llapis digital mentre manteniu premut el primer botó
+- `2× Segon`: Toqueu la pantalla dues vegades amb el llapis digital mentre manteniu premut el segon botó
+- `3× Segon`: Toqueu la pantalla tres vegades amb el llapis digital mentre manteniu premut el segon botó

@@ -1,69 +1,69 @@
 ---
-title: Pen tool
+title: Alat «Pena»
 ---
 
-With this tool you can draw strokes on the infinite canvas!
+Dengan alat ini, Anda dapat membuat goresan di kanvas tanpa batas!
 
-Strokes are the lines that you draw using the pen.
+Goresan adalah garis yang Anda gambar menggunakan pena.
 
-Choose a solid color, gradient, image, or SVG for the stroke and fill in the tool properties. See [Paints](../../paints/) for the settings of each type.
+Pilih warna solid, gradien, gambar, atau SVG untuk goresan dan isi di properti alat. Lihat [Cat](../../paints/) untuk pengaturan setiap jenis.
 
-This tool has many properties, as you can make a highlighter using the pen tool!
+Alat Pena memiliki banyak properti sehingga Anda bahkan bisa membuat penyorot!
 
-## How to ~~Pen~~ Highlighter
+## Cara memakai ~~pena~~ penyorot
 
-The pen tool can be used as a highlighter if you want!
+Jika mau, Anda dapat menggunakan alat Pena sebagai penyorot!
 
-### Follow these steps or the video below
+### Ikuti langkah berikut atau tonton video di bawah
 
-First, add a new pen tool into the toolbar
+Pertama, tambahkan alat Pena baru ke bilah alat.
 
-1. Press the + button in the toolbar!
-2. Add a pen
-3. Hold the new pen icon to move it
-   - Note: when moving any tool, make sure to modify the settings in the behaviors tab to make sure
-     the correct tool is activated for each input
+1. Tekan tombol + di bilah alat!
+2. Tambahkan pena.
+3. Tekan dan tahan ikon pena baru untuk memindahkannya.
+   - Catatan: setiap kali memindahkan alat, sesuaikan pengaturan di tab Perilaku agar
+     setiap masukan mengaktifkan alat yang tepat.
 
-Then, modify the new pen
+Kemudian, sesuaikan pena baru tersebut.
 
-1. Open the properties panel of the new pen by pressing it again
-2. Rename the pen by double tapping the tool's name.
-3. After renaming the pen to highlighter, change the icon to match the highlighter look by pressing
-   the icon
+1. Tekan kembali pena baru untuk membuka panel propertinya.
+2. Ketuk dua kali nama alat untuk mengganti nama pena.
+3. Setelah mengganti nama pena menjadi penyorot, tekan ikonnya untuk
+   mengubahnya menjadi ikon penyorot.
 
-Finally, after modifying the tool's appearance. It's time to modify the properties!
+Setelah menyesuaikan tampilan alat, Anda sampai di langkah terakhir. Saatnya mengubah properti!
 
-1. Change the stroke width to a big number, for example, 50.
-   Highlighters have big strokes after all
-2. Set thinning to 0.  
-   Highlighters don't have variable stroke width.
-3. Also set the smoothing to 0.  
-   Smoothing is something that highlighters never make.
-4. Set the streamline to MAX (1)  
-   to make the highlighter's strokes look more like lines :]
-5. Change the [paint alpha](../../paints/#solid-color) to 50 or similar.
-   this makes sure the strokes under the highlighting are visible.
+1. Atur lebar goresan ke angka yang besar, misalnya 50.
+   Penyorot memang menghasilkan goresan lebar.
+2. Atur penipisan ke 0.
+   Lebar goresan penyorot tidak berubah-ubah.
+3. Atur juga penghalusan ke 0.
+   Penyorot asli tidak menghaluskan goresan.
+4. Atur stabilisasi goresan ke nilai maksimum (1)
+   agar goresan penyorot tampak lebih lurus :]
+5. Ubah [alfa cat](../../paints/#solid-color) ke sekitar 50.
+   Dengan begitu, goresan di bawah sorotan tetap terlihat.
 
-### This video demonstrates how to apply the guide above
+### Video ini memperagakan langkah di atas
 
 <video controls width="600">
   <source src="/vid/How2Highlighter.mp4" type="video/mp4" />
-  
-  Your browser does not support the video tag.
+
+  Peramban Anda tidak mendukung tag video.
 </video>
 
-**Congratulations, you now have a highlighter!**
+**Selamat, penyorot Anda sudah siap!**
 
-## Configuration
+## Pengaturan
 
-|             Property |                                 Default                                | Deskripsi                                                                                                                               |
-| -------------------: | :--------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
-| Bergantung pada zoom |                                  false                                 | This will change the stroke width based on the zoom level.                                                              |
-|        Combine paths |                                  false                                 | This will merge all strokes it touches into one path                                                                                    |
-|       Deteksi bentuk | false (Delay: 0.5s) | This will try to detect shapes while drawing. If a shape is detected, it will be replaced by the shape. |
-|        Lebar goresan |                                    5                                   | The width of the stroke                                                                                                                 |
-|            Penipisan |                           0.4                          | This effect of pressure on the stroke size                                                                                              |
-|          Penghalusan |                           0.5                          | This will smooth the edges of the stroke.                                                                               |
-|           Streamline |                           0.3                          | How much the pen will follow the movement of the mouse.                                                                 |
-|               Stroke |                 Solid Color (Black)                 | [Paint](../../paints/) used along the pen path.                                                                         |
-|                  Isi |              Solid Color (Transparent)              | [Paint](../../paints/) used inside an enclosed path.                                                                    |
+|            Properti |                     Bawaan                     | Deskripsi                                                                                                                                                |
+| ------------------: | :--------------------------------------------: | :------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Bergantung pada zum |                      false                     | Mengubah lebar goresan berdasarkan tingkat zum.                                                                                          |
+|     Gabungkan jalur |                      false                     | Menggabungkan semua goresan yang tersentuh menjadi satu jalur.                                                                           |
+|      Deteksi bentuk | false (penundaan 0,5 detik) | Mencoba mendeteksi bentuk saat Anda menggambar. Jika bentuk terdeteksi, gambar Anda akan diganti dengan bentuk tersebut. |
+|       Lebar goresan |                        5                       | Lebar goresan                                                                                                                                            |
+|           Penipisan |               0.4              | Pengaruh tekanan pada lebar goresan                                                                                                                      |
+|         Penghalusan |               0.5              | Menghaluskan tepi goresan.                                                                                                               |
+| Stabilisasi goresan |               0.3              | Seberapa dekat pena mengikuti gerakan tetikus.                                                                                           |
+|             Goresan |     Warna solid (hitam)     | [Cat](../../paints/) yang digunakan di sepanjang jalur pena.                                                                             |
+|                 Isi |   Warna solid (transparan)  | [Cat](../../paints/) yang digunakan di dalam jalur tertutup.                                                                             |

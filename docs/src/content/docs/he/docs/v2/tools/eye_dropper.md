@@ -1,14 +1,14 @@
 ---
-title: Eye dropper tool
+title: דוגם צבע
 ---
 
-:::note[⚡ Action tool]
+:::note[⚡ כלי פעולה]
 
-This is a special action tool.
-It can't be selected permanently and will run the action immediately when you click on it.
+זהו כלי מיוחד לביצוע פעולה.
+אי אפשר לבחור אותו באופן קבוע. לחיצה עליו מבצעת את הפעולה מיד.
 
 :::
 
-When clicking on this tool you can find the color of the part you clicked on. The color will be copied to the clipboard. You can also choose colors directly with the [color picker](../../colors/).
+לחיצה עם הכלי על נקודה מגלה את הצבע שלה. הצבע יועתק ללוח. אפשר גם לבחור צבעים ישירות באמצעות [בורר הצבעים](../../colors/).
 
-If used as a [temporary tool](../#temporary-tools), the color will be applied to the primary selected tool.
+בשימוש כ[כלי זמני](../#temporary-tools), הצבע מוחל על הכלי הראשי שנבחר.

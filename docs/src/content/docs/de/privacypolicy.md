@@ -3,7 +3,7 @@ title: Datenschutzerklärung
 tableOfContents: false
 ---
 
-Dies ist die Datenschutzerklärung der App. Bitte lesen Sie es sorgfältig.
+Dies ist die Datenschutzerklärung der App. Bitte lesen Sie sie sorgfältig durch.
 Klicken Sie [hier](https://go.linwood.dev/privacypolicy), um die Datenschutzerklärung der Website zu lesen.
 
 CodeDoctor hat die Butterfly-App als Open-Source-App entwickelt. Dieser SERVICE wird von CodeDoctor kostenlos zur Verfügung gestellt und ist so konzipiert, wie er ist.
@@ -14,7 +14,7 @@ Wenn Sie sich für die Nutzung meines Dienstes entscheiden, stimmen Sie der Erhe
 
 Die in dieser Datenschutzerklärung verwendeten Begriffe haben die gleiche Bedeutung wie in unseren Nutzungsbedingungen, , die bei Butterfly zugänglich ist, sofern in dieser Datenschutzrichtlinie nicht anders definiert ist.
 
-**Informationssammlung und -nutzung**
+**Erhebung und Nutzung von Daten**
 
 Für eine bessere Erfahrung bei der Nutzung unseres Services kann ich von Ihnen verlangen, dass Sie uns bestimmte personenbezogene Daten zur Verfügung stellen. Die von mir angeforderten Informationen werden auf Ihrem Gerät gespeichert und wird von mir in keiner Weise gesammelt.
 
@@ -34,10 +34,10 @@ Dieser Service verwendet diese „Cookies“ nicht explizit. Die App kann jedoch
 
 Ich kann aus folgenden Gründen Drittunternehmen und Einzelpersonen beschäftigen:
 
-- Um unseren Service zu erleichtern;
-- Den Service in unserem Namen erbringen;
-- Dienstebezogene Dienste durchführen; oder
-- Um uns bei der Analyse der Nutzung unseres Services zu unterstützen.
+- um die Nutzung unseres Dienstes zu erleichtern,
+- um den Dienst in unserem Auftrag bereitzustellen,
+- um Aufgaben im Zusammenhang mit dem Dienst zu übernehmen oder
+- um uns bei der Auswertung der Dienstnutzung zu unterstützen.
 
 Ich möchte die Nutzer dieses Dienstes darüber informieren, dass diese Dritten Zugriff auf Ihre persönlichen Daten haben. Der Grund dafür ist, die ihnen zugewiesenen Aufgaben in unserem Namen auszuführen. Sie sind jedoch verpflichtet, die Informationen nicht für andere Zwecke offen zu legen oder zu verwenden.
 

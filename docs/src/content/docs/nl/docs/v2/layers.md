@@ -2,43 +2,34 @@
 title: Lagen
 ---
 
-Layers allow you to separate elements from each other and choose which layers are rendered on top of
-others.
+Met lagen houd je elementen gescheiden en bepaal je welke lagen boven andere verschijnen.
 
-Layers are drawn from bottom to top, so the top layer will be shown above all other layers.
+Lagen worden van onder naar boven getekend. De bovenste laag ligt dus boven alle andere.
 
-:::note\[Note]
+:::note
 
-Be aware that [Collections](../tools/collection) are not the same as layers. Collections are a
-lightweight way to group elements, but do not affect the order in which they are rendered.
+Let op het verschil tussen [verzamelingen](../tools/collection) en lagen. Met verzamelingen groepeer je elementen eenvoudig zonder de weergavevolgorde te veranderen.
 
 :::
 
-## The Layers dialog
+## Het dialoogvenster Lagen
 
-Open the layer dialog by clicking on the Butterfly button and selecting Layers, or by selecting the
-Layers icon in the Navigation Rail if it is enabled.
+Klik op Butterfly en kies Lagen of klik op het lagenpictogram in de navigatiebalk als die zichtbaar is.
 
-Hier kunt u alle lagen in het project zien. To create a new layer, use the Create button. To
-show or hide a layer, use the eye button. To reorder the layers, click and drag the handle on the
-right. You can also delete, rename, or duplicate a layer by right-clicking the layer or selecting
-the three dots.
+Hier kunt u alle lagen in het project zien. Klik op Maken om een laag te maken. Klik op het oog om een laag te tonen of te verbergen. Sleep de greep rechts om de volgorde te wijzigen. Klik met de rechtermuisknop op een laag of kies de drie puntjes om de laag te verwijderen, te hernoemen of te dupliceren.
 
-## Arrange {#arrange}
+## Ordenen {#arrange}
 
-Within a layer you can set the rendering order by arranging the elements using
-the [context menu](../context_menu).
+Bepaal binnen een laag de weergavevolgorde van de elementen via het [contextmenu](../context_menu).
 
-|                 Optie | Beschrijving                                                                      |
-| --------------------: | --------------------------------------------------------------------------------- |
-|      Breng naar voren | Renders the selection on top of the first element in front of it. |
-|       Stuur achteruit | Renders the selection under the first element behind it.          |
-|    Naar voren brengen | Renders the selection in front of everything else.                |
-| Stuur naar achterkant | Renders the selection behind everything else.                     |
+|                 Optie | Beschrijving                                                      |
+| --------------------: | ----------------------------------------------------------------- |
+|      Breng naar voren | Plaatst de selectie één positie naar voren.       |
+|       Stuur achteruit | Plaatst de selectie één positie naar achteren.    |
+|    Naar voren brengen | Plaatst de selectie vóór alle andere elementen.   |
+| Stuur naar achterkant | Plaatst de selectie achter alle andere elementen. |
 
-By default, elements within the same layer that were placed later are put in front of elements that
-were placed before them.
-This order stays consistent except when changed via the context menu.
+Op dezelfde laag komen nieuwere elementen standaard vóór eerder geplaatste elementen.
+Deze volgorde blijft behouden tot je die in het contextmenu wijzigt.
 
-For moved elements to be placed on top, enable `Bring moved elements to front` in the behaviors
-settings.
+Schakel bij Gedrag de optie `Verplaatste elementen naar voren halen` in om ze bovenaan te plaatsen.

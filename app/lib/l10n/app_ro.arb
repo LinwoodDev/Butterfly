@@ -1,24 +1,24 @@
 {
-  "open": "Deschideți",
+  "open": "Deschide",
   "@open": {
     "description": "Open a file or dialog"
   },
-  "revealInFileExplorer": "Dezvăluie în exploratorul de fișiere",
+  "revealInFileExplorer": "Arată în managerul de fișiere",
   "@revealInFileExplorer": {
     "description": "Reveal a file or folder in the operating system's file explorer"
   },
   "settings": "Setări",
   "personalization": "Personalizare",
-  "theme": "Tema",
+  "theme": "Temă",
   "darkTheme": "Temă întunecată",
   "lightTheme": "Temă luminoasă",
-  "systemTheme": "Foloseste tema de sistem implicita",
+  "systemTheme": "Folosește tema implicită a sistemului",
   "view": "Vizualizare",
-  "contentViewport": "Vizualizare conținut",
+  "contentViewport": "Zona vizibilă a conținutului",
   "@contentViewport": {
     "description": "Limit how far the viewport can move beyond the content"
   },
-  "limitViewportToPositiveCoordinates": "Vizualizare Limită la coordonate pozitive",
+  "limitViewportToPositiveCoordinates": "Limitează zona vizibilă la coordonate pozitive",
   "@limitViewportToPositiveCoordinates": {
     "description": "Prevent the viewport from moving into negative coordinates"
   },
@@ -37,66 +37,66 @@
   "@save": {
     "description": "Save action"
   },
-  "zoom": "Mareste",
+  "zoom": "Zoom",
   "@zoom": {
     "description": "Zoom action or level"
   },
-  "zoomIn": "Zoom in",
-  "zoomOut": "Zoom out",
-  "resetZoom": "Reset zoom",
+  "zoomIn": "Mărește",
+  "zoomOut": "Micșorează",
+  "resetZoom": "Resetează zoomul",
   "calibratedZoom": "Zoom calibrat",
-  "calibratedZoomDescription": "Utilizați calibrarea afișajului astfel încât 100% zoom să se potrivească cu dimensiunea tipărită a documentului.",
+  "calibratedZoomDescription": "Folosește calibrarea afișajului pentru ca la un zoom de 100% documentul să aibă dimensiunea pe care o va avea la tipărire.",
   "calibrateDisplay": "Calibrează afișajul",
   "displayCalibrationDescription": "Măsurați linia dintre cele două marcaje finale cu o riglă și introduceți lungimea în milimetri, pentru a calibra acest ecran. Calibrați din nou după schimbarea ecranului sau a scalării acestuia.",
   "measuredLength": "Lungime măsurată",
   "displayCalibrationInvalid": "Introduceți o lungime pozitivă în intervalul de zoom acceptat.",
   "displayCalibrationQuestion": "Cum doriţi să vă calibraţi afişajul?",
   "matchKnownLength": "Potrivește o lungime cunoscută",
-  "measureReference": "Măsuraţi linia",
+  "measureReference": "Măsoară linia",
   "enterDisplayData": "Introduceţi datele de afişare",
   "displayCalibrationAdjustDescription": "Setați o lungime cunoscută, apoi reglați linia până când distanța dintre semnele de sfârșit se potrivește cu rigla sau cu obiectul de referință. Utilizaţi o lungime mai scurtă dacă nu se potriveşte pe ecran.",
   "knownLength": "Lungime cunoscută",
-  "displayCalibrationDataDescription": "Introdu densitatea fizică a pixelilor afișajului tău. Raportul pixel al dispozitivului curent este detectat automat.",
-  "physicalPixelDensity": "Densitatea fizică a pixelului",
-  "devicePixelRatio": "Raport pixel dispozitiv",
-  "displayCalibrationSettingsDescription": "Potriviți o lungime cunoscută, măsurați o referință sau introduceți PPI. Salvat pentru afișare și scalare. Recalibrați după schimbarea afișajelor.",
+  "displayCalibrationDataDescription": "Introdu densitatea fizică a pixelilor afișajului. Raportul pixelilor dispozitivului pentru vizualizarea curentă se detectează automat.",
+  "physicalPixelDensity": "Densitatea fizică a pixelilor",
+  "devicePixelRatio": "Raportul pixelilor dispozitivului",
+  "displayCalibrationSettingsDescription": "Potrivește o lungime cunoscută, măsoară o referință sau introdu valoarea PPI. Calibrarea se salvează pentru afișajul și scara curente. Recalibrează după schimbarea afișajului.",
   "strokeWidth": "Lățimea conturului",
-  "strokeStyle": "Stil stâlp",
-  "dashLength": "Lungime defrișare",
-  "gapLength": "Lungimea decalajului",
-  "includeEraser": "Includeți ștergerea?",
-  "thinning": "Thinning",
-  "pen": "Stiloul",
+  "strokeStyle": "Stilul conturului",
+  "dashLength": "Lungimea segmentelor",
+  "gapLength": "Lungimea spațiilor",
+  "includeEraser": "Incluzi radiera?",
+  "thinning": "Subțiere",
+  "pen": "Stilou",
   "@pen": {
     "description": "Pen tool"
   },
-  "invertedPen": "Stylus inversat",
-  "eraser": "Eraser",
+  "invertedPen": "Creion digital inversat",
+  "eraser": "Radieră",
   "@eraser": {
     "description": "Eraser tool"
   },
-  "stroke": "Accident",
+  "stroke": "Trăsătură",
   "label": "Etichetă",
   "@label": {
     "description": "Label tool"
   },
-  "delete": "Ștergere",
+  "delete": "Șterge",
   "@delete": {
     "description": "Delete action"
   },
   "areYouSure": "Ești sigur?",
   "reallyDelete": "Sunteţi sigur că doriţi să ştergeţi acest element?",
-  "no": "Nr",
+  "no": "Nu",
   "yes": "Da",
   "undo": "Anulează",
   "@undo": {
     "description": "Undo action"
   },
-  "redo": "Reface",
+  "redo": "Refă",
   "@redo": {
     "description": "Redo action"
   },
-  "general": "Generalități",
+  "general": "General",
   "@general": {
     "description": "General settings"
   },
@@ -107,7 +107,7 @@
   "@size": {
     "description": "Size property"
   },
-  "width": "Width",
+  "width": "Lățime",
   "@width": {
     "description": "Width property"
   },
@@ -123,7 +123,7 @@
   "@space": {
     "description": "Spacing property"
   },
-  "background": "Context",
+  "background": "Fundal",
   "applyBackground": "Aplică fundal",
   "applyAreas": "Aplică zone",
   "currentPage": "Pagina curentă",
@@ -135,22 +135,22 @@
   "locale": "Localizare",
   "systemLocale": "Localizare sistem",
   "information": "Informare",
-  "license": "Licenta",
-  "imprint": "Amprentă",
+  "license": "Licență",
+  "imprint": "Informații legale",
   "privacypolicy": "Politica de confidenţialitate",
   "sourceCode": "Cod sursă",
   "documentation": "Documentație",
-  "changelog": "Jurnal modificări",
+  "changelog": "Jurnalul modificărilor",
   "source": "Sursa",
   "existOverride": "Acest element există deja. Suprascrieți?",
   "description": "Descriere",
-  "fill": "Completează",
+  "fill": "Umplutură",
   "@fill": {
     "description": "Fill property"
   },
   "defaultPalette": "Paletă implicită",
-  "highlighter": "Evidențiere",
-  "combinePaths": "Combinați căile",
+  "highlighter": "Marker",
+  "combinePaths": "Unește traseele",
   "add": "Adăugare",
   "@add": {
     "description": "Add action"
@@ -160,39 +160,39 @@
     "description": "Remove action"
   },
   "removeConfirm": "Sigur doriți să eliminați acest lucru?",
-  "resetPalette": "Reset palette",
+  "resetPalette": "Resetează paleta",
   "custom": "Personalizat",
   "@custom": {
     "description": "Custom value"
   },
   "decoration": "Decorațiune",
   "underline": "Subliniere",
-  "overline": "Subliniere",
+  "overline": "Linie deasupra",
   "strikethrough": "Tăiat",
   "thickness": "Grosime",
   "style": "Stil",
   "@style": {
     "description": "Style property"
   },
-  "solid": "Solid",
-  "solidColor": "Culoare solidă",
+  "solid": "Uniform",
+  "solidColor": "Culoare uniformă",
   "gradient": "Gradient",
-  "gradientType": "Tip Gradient",
+  "gradientType": "Tipul gradientului",
   "linear": "Liniară",
   "radial": "Radial",
-  "tint": "Tint",
-  "blur": "Blur",
+  "tint": "Nuanță",
+  "blur": "Estompare",
   "double": "Dublu",
   "dotted": "Punctat",
   "dottedDark": "Punctat întunecat",
-  "dashed": "Oprită",
-  "wavy": "Vrăjitor",
-  "fontWeight": "Greutate font",
+  "dashed": "Linie întreruptă",
+  "wavy": "Ondulat",
+  "fontWeight": "Grosimea caracterelor",
   "normal": "Normală",
-  "bold": "Bold",
-  "italic": "Italic",
+  "bold": "Aldin",
+  "italic": "Cursiv",
   "clipboard": "Clipboard",
-  "file": "Fişier",
+  "file": "Fișier",
   "@file": {
     "description": "File menu or object"
   },
@@ -205,7 +205,7 @@
     "description": "Share action"
   },
   "spacing": "Spațiere",
-  "padding": "Padding",
+  "padding": "Spațiere interioară",
   "@padding": {
     "description": "Padding around an exported image"
   },
@@ -214,7 +214,7 @@
     "description": "Image object or tool"
   },
   "enterUrl": "Introduceți adresa URL",
-  "scale": "Scala",
+  "scale": "Scară",
   "@scale": {
     "description": "Scale property"
   },
@@ -228,7 +228,7 @@
   "@ignore": {
     "description": "Ignore action"
   },
-  "backup": "Backup",
+  "backup": "Copie de rezervă",
   "@backup": {
     "description": "Backup action"
   },
@@ -245,7 +245,7 @@
   "days": "zile",
   "week": "săptămână",
   "weeks": "săptămâni",
-  "createdInNewerVersion": "Fișierul {fileName} a fost creat într-o versiune mai nouă ({fileVersion}). Ce ar trebui să facă cu acest fișier?",
+  "createdInNewerVersion": "Fișierul {fileName} a fost creat într-o versiune mai nouă ({fileVersion}). Ce vrei să faci cu acest fișier?",
   "@createdInNewerVersion": {
     "placeholders": {
       "fileName": {
@@ -258,7 +258,7 @@
       }
     }
   },
-  "waypoints": "Puncte",
+  "waypoints": "Puncte de reper",
   "origin": "Origine",
   "@origin": {
     "description": "Origin point"
@@ -270,10 +270,10 @@
   "newContent": "Nou",
   "selectElement": "Selectaţi elementul",
   "ctrlKey": "Ctrl",
-  "shiftKey": "Schimb",
+  "shiftKey": "Shift",
   "altKey": "Alt",
   "copyVersion": "Copiază versiunea",
-  "input": "Input",
+  "input": "Intrare",
   "@input": {
     "description": "Input settings"
   },
@@ -306,7 +306,7 @@
     }
   },
   "rename": "Redenumire",
-  "duplicate": "Duplicate",
+  "duplicate": "Duplică",
   "hand": "Mână",
   "@hand": {
     "description": "Hand tool"
@@ -328,18 +328,18 @@
   "@back": {
     "description": "Back action"
   },
-  "forward": "Redirecționare",
+  "forward": "Înainte",
   "@forward": {
     "description": "Forward action"
   },
   "zoomDependent": "Depinde de zoom",
-  "shapeDetection": "Detectare Formă",
+  "shapeDetection": "Detectarea formelor",
   "delay": "Întârziere",
   "@delay": {
     "description": "Delay property"
   },
   "defaultLayer": "Stratul implicit",
-  "layer": "Stratul",
+  "layer": "Strat",
   "@layer": {
     "description": "Layer object"
   },
@@ -351,68 +351,68 @@
   "enterLayer": "Introduceți numele stratului",
   "eraseShapes": "Șterge forme",
   "eraseShapeModeNone": "Nu șterge formele",
-  "eraseShapeModeTouchEdges": "Ștergeți când atingeți marginile",
-  "eraseShapeModeTouchAnywhere": "Ștergeți când atingeți oriunde",
-  "selectElementModeTouchEdges": "Selectați când atingeți marginile",
-  "selectElementModeTouchAnywhere": "Selectați când atingeți oriunde",
+  "eraseShapeModeTouchEdges": "Șterge la atingerea marginilor",
+  "eraseShapeModeTouchAnywhere": "Șterge la atingerea oricărei părți",
+  "selectElementModeTouchEdges": "Selectează la atingerea marginilor",
+  "selectElementModeTouchAnywhere": "Selectează la atingerea oricărei părți",
   "selectElements": "Selectare elemente",
   "deleteElements": "Ștergere elemente",
-  "eraseAllElements": "Şterge toate elementele",
+  "eraseAllElements": "Șterge toate elementele",
   "deleteElementsConfirm": "Eşti sigur că vrei să ştergi elementele selectate?",
   "selectCustomCollection": "Selectează o colecție personalizată",
-  "svg": "VSG",
+  "svg": "SVG",
   "@svg": {
     "description": "SVG format"
   },
   "sensitivity": "Sensibilitate",
   "selectionTolerance": "Toleranță la selecție",
   "selectionToleranceDescription": "Cât de aproape trebuie să fie un cursor de un element sau o zonă pentru a-l selecta. Valorile mai mari fac selecția mai ușoară.",
-  "selectionHandleSensitivity": "Zona de lovire la selecţie",
-  "selectionHandleSensitivityDescription": "Dimensiunea zonei de lovire din jurul selecţiei şi zona de manevrare pentru toate tipurile de indicatoare.",
-  "panGestureSensitivity": "Sensibilitate gest panou",
-  "panGestureSensitivityDescription": "Mișcarea canvas de la atingere sau trackpad. Valorile mai mari mișcă pânza mai departe.",
-  "zoomGestureSensitivity": "Sensibilitate continuă la zoom",
-  "zoomGestureSensitivityDescription": "Zoom de la prindere, gesturi de trackpad și Ctrl+scroll. Valorile mai mari măresc mai departe.",
-  "rotationGestureSensitivity": "Sensibilitate gest de rotație",
-  "rotationGestureSensitivityDescription": "Rotația canvas de la gesturi. Valorile mai mari se rotesc mai departe.",
-  "touchRotationDeadzone": "Atingeţi zona liberă de rotaţie",
-  "touchRotationDeadzoneDescription": "Cât de mult să răsuciţi degetele, în grade, înainte ca pânza să înceapă să se rotească. Setaţi 0 pentru rotaţie imediată.",
+  "selectionHandleSensitivity": "Zona activă a mânerelor de selecție",
+  "selectionHandleSensitivityDescription": "Dimensiunea zonei active din jurul mânerelor de selecție și de zonă pentru toate tipurile de indicatoare.",
+  "panGestureSensitivity": "Sensibilitate la deplasare",
+  "panGestureSensitivityDescription": "Deplasarea pânzei prin gesturi tactile sau pe trackpad. Valorile mai mari deplasează pânza mai mult.",
+  "zoomGestureSensitivity": "Sensibilitatea zoomului continuu",
+  "zoomGestureSensitivityDescription": "Zoom prin apropierea sau depărtarea degetelor, gesturi pe trackpad și Ctrl + derulare. Valorile mai mari modifică mai mult zoomul.",
+  "rotationGestureSensitivity": "Sensibilitate la rotație",
+  "rotationGestureSensitivityDescription": "Rotația pânzei prin gesturi. Valorile mai mari rotesc pânza mai mult.",
+  "touchRotationDeadzone": "Prag de rotație prin atingere",
+  "touchRotationDeadzoneDescription": "Unghiul în grade cu care trebuie să rotești degetele înainte ca pânza să înceapă să se rotească. Setează 0 pentru rotație imediată.",
   "appFont": "Fontul aplicației",
-  "scrollPanSensitivity": "Sensibilitatea panoului de derulare",
-  "scrollPanSensitivityDescription": "Canvas se mișcă de la rotița mouse-ului și de la derularea tartinului. Valorile mai mari sunt mai îndepărtate.",
+  "scrollPanSensitivity": "Sensibilitatea deplasării prin derulare",
+  "scrollPanSensitivityDescription": "Deplasarea pânzei cu rotița mouse-ului sau prin derulare pe trackpad. Valorile mai mari deplasează pânza mai mult.",
   "horizontal": "Orizontal",
   "vertical": "Verticală",
   "plain": "Simplu",
   "@plain": {
     "description": "Background pattern"
   },
-  "light": "Lumină",
-  "ruled": "Regulat",
+  "light": "Deschis",
+  "ruled": "Liniat",
   "@ruled": {
     "description": "Background pattern"
   },
-  "quad": "Quad",
+  "quad": "Pătrățele",
   "@quad": {
     "description": "Background pattern"
   },
-  "music": "Muzică",
+  "music": "Portative",
   "@music": {
     "description": "Background pattern"
   },
   "dark": "Întunecat",
-  "plainDark": "Inchis intunecat",
-  "ruledDark": "Normal întunecat",
-  "quadDark": "Quad întunecat",
-  "musicDark": "Muzică întunecată",
-  "templates": "Şabloane",
+  "plainDark": "Simplu, întunecat",
+  "ruledDark": "Liniat, întunecat",
+  "quadDark": "Pătrățele, întunecat",
+  "musicDark": "Portative, întunecat",
+  "templates": "Șabloane",
   "untitled": "Fără titlu",
   "createTemplate": "Creează șablon",
   "createTemplateContent": "Sigur doriți să creați un șablon din acest document? Documentul original va fi șters.",
   "fileName": "Nume fișier",
   "noteTitle": "Titlul notei",
-  "fileNameHint": "Caracterele care nu pot fi folosite în numele fișierelor sunt înlocuite cu underscore-uri.",
+  "fileNameHint": "Caracterele nepermise în numele fișierelor se înlocuiesc cu liniuțe de subliniere.",
   "defaultFileName": "Nume fișier implicit",
-  "templateFileNameDescription": "Documentele deschise din selectorul de șabloane sunt salvate automat cu acest nume. Șabloanele fără nume utilizează implicit configurat în setările de date. Combinați propriul text cu {dateExample} și {timeExample}. Caracterele care nu sunt permise în numele fișierelor vor fi respinse.",
+  "templateFileNameDescription": "Documentele deschise din selectorul de șabloane se salvează automat cu acest nume. Șabloanele fără nume folosesc valoarea implicită din setările de date. Combină textul propriu cu {dateExample} și {timeExample}. Caracterele nepermise în numele fișierelor vor fi respinse.",
   "@templateFileNameDescription": {
     "placeholders": {
       "dateExample": {
@@ -432,12 +432,12 @@
   },
   "reallyReplace": "Sigur doriți să înlocuiți șablonul? Această operațiune nu poate fi anulată!",
   "defaultTemplate": "Șablon implicit",
-  "insert": "Insert",
+  "insert": "Inserează",
   "@insert": {
     "description": "Insert action"
   },
   "document": "Document",
-  "documentStates": "Stări document",
+  "documentStates": "Stări ale documentului",
   "camera": "Cameră",
   "@camera": {
     "description": "Camera tool"
@@ -445,12 +445,12 @@
   "printout": "Printare",
   "selectCamera": "Selectează o cameră foto",
   "changeDocumentPath": "Schimbă calea documentului",
-  "deleteWholeStroke": "Ștergeți întregul strop",
+  "deleteWholeStroke": "Șterge întreaga trăsătură",
   "alpha": "Alfa",
   "@alpha": {
     "description": "Alpha channel"
   },
-  "area": "Suprafață",
+  "area": "Zonă",
   "@area": {
     "description": "Area object"
   },
@@ -459,16 +459,16 @@
   "presets": "Presetări",
   "pagePortrait": "Portret pagină",
   "pageLandscape": "Pagina peisaj",
-  "square": "Patrat",
+  "square": "Pătrat",
   "@square": {
     "description": "Square shape"
   },
-  "areas": "Domenii",
+  "areas": "Zone",
   "@areas": {
     "description": "Areas list"
   },
   "enterArea": "Intră în zonă",
-  "exitArea": "Ieșiți din zonă",
+  "exitArea": "Ieși din zonă",
   "currentArea": "Zona curentă",
   "design": "Proiectare",
   "@design": {
@@ -478,7 +478,7 @@
   "@text": {
     "description": "Text tool"
   },
-  "welcome": "Hei, acesta este Linwood Butterfly {codeName}",
+  "welcome": "Bun venit în Linwood Butterfly {codeName}!",
   "@welcome": {
     "placeholders": {
       "codeName": {
@@ -545,7 +545,7 @@
     "description": "PDF format"
   },
   "importPdf": "Importă PDF",
-  "pdfImportSelectionCount": "{total, plural, =1{{selected} dintr-o pagină selectată} other{{selected} din {total} paginile selectate}}",
+  "pdfImportSelectionCount": "{total, plural, =1{Pagini selectate: {selected} din 1} other{Pagini selectate: {selected} din {total}}}",
   "@pdfImportSelectionCount": {
     "description": "Number of selected pages out of the total in the PDF import dialog",
     "placeholders": {
@@ -558,7 +558,7 @@
     }
   },
   "pdfImportCreateExportPreset": "Creare presetare export",
-  "selectPages": "Selecteaza pagini",
+  "selectPages": "Selectează pagini",
   "recentFiles": "Fișiere recente",
   "start": "Pornire",
   "@start": {
@@ -591,6 +591,15 @@
   "invertSelection": "Inversează selecția",
   "errorWhileImporting": "Eroare la importare",
   "errorWhileImportingContent": "A apărut o eroare la importarea fișierului",
+  "noteNotFound": "Nu s-a găsit nota „{path}”.",
+  "@noteNotFound": {
+    "placeholders": {
+      "path": {
+        "type": "String",
+        "example": "Notes/Meeting.bfly"
+      }
+    }
+  },
   "showDetails": "Afișare detalii",
   "hideDetails": "Ascundeți detaliile",
   "error": "Eroare",
@@ -606,7 +615,7 @@
   "@local": {
     "description": "Local storage"
   },
-  "addConnection": "Adăugați conexiune",
+  "addConnection": "Adaugă o conexiune",
   "connections": "Conexiuni",
   "noConnections": "Nicio conexiune",
   "url": "URL",
@@ -614,11 +623,11 @@
     "description": "URL field"
   },
   "webDavUrlDescription": "Copiați adresa completă WebDAV de pe furnizorul de stocare. Pentru Nextcloud, deschideți setările fișierelor și copiați URL-ul WebDAV.\n\nExemplu: https://cloud.example.com/remote.php/dav/files/USERNAME/",
-  "connectionUsernameDescription": "Introduceți numele de conectare pentru contul WebDAV. Pentru o adresă URL Nextcloud care se termină în /fișiere/USERNAME/, utilizați valoarea afișată în locul USERNAME.",
+  "connectionUsernameDescription": "Introdu numele de utilizator al contului WebDAV. Pentru o adresă URL Nextcloud care se termină în /files/USERNAME/, folosește valoarea afișată în loc de USERNAME.",
   "connectionPasswordDescription": "Folosiți parola WebDAV sau o parolă a aplicației de la furnizor. Pentru Nextcloud, deschideți setările personale → Securitate, creați o parolă a aplicației numită Butterfly, și lipiți-o aici.",
   "connectionSyncRootDescription": "Păstrați disponibil offline întregul dosar de documente, inclusiv subdosarele sale. De exemplu, activați acest lucru pentru a accesa toate notele fără conexiune la internet.",
   "deleteConnection": "Ştergeţi conexiunea",
-  "deleteConnectionDescription": "Eliminați conexiunea \"{name}\" din Butterfly? Fișierele stocate în această conexiune nu vor fi șterse.",
+  "deleteConnectionDescription": "Eliminați conexiunea „{name}” din Butterfly? Fișierele stocate prin această conexiune se păstrează.",
   "@deleteConnectionDescription": {
     "placeholders": {
       "name": {
@@ -627,13 +636,16 @@
     }
   },
   "connect": "Conectează-te",
-  "username": "Nume",
+  "username": "Nume de utilizator",
+  "encryptedArchive": "Arhivă ZIP criptată",
+  "incorrectPassword": "Parolă incorectă. Încercați din nou.",
+  "incorrectArchivePassword": "Parola arhivei ZIP este incorectă. Încercați din nou.",
   "password": "Parolă",
   "authenticationPassword": "Parola de autentificare",
   "documentEncryptionPassword": "Parola de criptare document",
   "documentEncryptionPasswordDescription": "Alegeți o parolă separată pentru criptarea documentelor create în această conexiune. Utilizați aceeași parolă pe celelalte dispozitive pentru a le deschide. Lăsați gol pentru a păstra documentele noi necriptate.\n\nExemplu: utilizați o parolă de acces pe care o puteți păstra în managerul de parole.",
   "documentEncryptionEnabled": "Criptare document activată",
-  "reauthenticate": "Reauthenticate",
+  "reauthenticate": "Autentifică-te din nou",
   "addDocumentEncryptionPassword": "Adăugați parola de criptare a documentului",
   "changeDocumentEncryptionPassword": "Schimbați parola de criptare a documentului",
   "webNotSupported": "Web neacceptat",
@@ -642,10 +654,10 @@
   "perSide": "Pe parte",
   "directory": "Director",
   "connectionNameDescription": "Alegeți un nume pentru a recunoaște această conexiune în Butterfly. Nu redenumește niciun dosar pe dispozitivul sau serverul dumneavoastră.\n\nExemplu: Nextcloud.",
-  "connectionDirectoryDescription": "Alegeți un folder de bază în interiorul stocării WebDAV, de exemplu Butterfly. Notele sunt stocate în subdosarul său de documente în mod implicit. Modificați numele subdosarelor sub Advanced.",
-  "localConnectionDirectoryDescription": "Alegeți un dosar de bază pe acest dispozitiv cu butonul de dosar sau introduceți calea completă, de exemplu /path/to/folder sau C:\\path\\to\\folder. Notele sunt stocate în subdosarul său de documente în mod implicit. Modificați numele subdosarelor sub Advanced.",
-  "connectionPathDescription": "Alegeți unde să fie stocat acest tip de conținut. De exemplu, documentele utilizează un subdosar al dosarului de bază, . folosește directorul de bază în sine, iar o valoare goală dezactivează acest tip. De asemenea, puteți introduce o cale completă. Pentru o conexiune locală fără un dosar de bază, fiecare tip activat necesită o cale completă.",
-  "connectionPathRequired": "Alegeți un dosar de bază absolută, sau folosiți căi absolute pentru tipurile de directoare activate",
+  "connectionDirectoryDescription": "Alege un dosar de bază în spațiul WebDAV, de exemplu Butterfly. Implicit, notele se stochează în subdosarul Documents. Poți schimba numele subdosarelor în secțiunea Avansat.",
+  "localConnectionDirectoryDescription": "Alege un dosar de bază pe acest dispozitiv cu butonul de dosar sau introdu calea completă, de exemplu /path/to/folder sau C:\\path\\to\\folder. Implicit, notele se stochează în subdosarul Documents. Poți schimba numele subdosarelor în secțiunea Avansat.",
+  "connectionPathDescription": "Alege unde se stochează acest tip de conținut. De exemplu, Documents folosește un subdosar al dosarului de bază, punctul (.) folosește chiar dosarul de bază, iar o valoare goală dezactivează acest tip. Poți introduce și o cale completă. Pentru o conexiune locală fără dosar de bază, fiecare tip activat necesită o cale completă.",
+  "connectionPathRequired": "Alege o cale absolută pentru dosarul de bază sau folosește căi absolute pentru tipurile de directoare activate",
   "connectionAlreadyExists": "Există deja o conexiune cu acest nume. Alegeți un alt nume",
   "documentsDirectory": "Dosar documente",
   "templatesDirectory": "Directorul de șabloane",
@@ -668,14 +680,14 @@
   "@stable": {
     "description": "Release channel"
   },
-  "nightly": "Noptez",
+  "nightly": "Nightly",
   "@nightly": {
     "description": "Release channel"
   },
-  "checkForUpdates": "Verifică pentru actualizări",
+  "checkForUpdates": "Caută actualizări",
   "checkForUpdatesWarning": "Verificarea actualizărilor se va conecta la site-ul Butterfly pentru a obţine informaţiile.",
   "usingLatestStable": "Folosești cea mai recentă versiune stabilă",
-  "usingLatestNightly": "Folosești ultima versiune nocturnă",
+  "usingLatestNightly": "Folosești cea mai recentă versiune nightly",
   "copySystemInfo": "Copiază informațiile de sistem",
   "reportBug": "Raportează o eroare",
   "bugReportPreview": "Examinați aceste detalii și eliminați informațiile private din jurnale. Detaliile incluse vor fi trimise în URL către Linwood și GitHub.",
@@ -695,20 +707,20 @@
   "columns": "Coloane",
   "row": "Rând",
   "column": "Coloana",
-  "insertRowBefore": "Introduceți un rând înainte de",
-  "insertRowAfter": "Introduceți un rând după",
-  "insertColumnBefore": "Introduceți coloana înainte de",
-  "insertColumnAfter": "Introduceți o coloană după",
+  "insertRowBefore": "Inserează un rând deasupra",
+  "insertRowAfter": "Inserează un rând dedesubt",
+  "insertColumnBefore": "Inserează o coloană înainte",
+  "insertColumnAfter": "Inserează o coloană după",
   "deleteRow": "Ștergere rând",
   "deleteColumn": "Ștergeți coloana",
   "cellColor": "Culoare celulă",
-  "cellBorders": "Frontiere celulare",
-  "cellBorder": "Frontieră celulă",
-  "horizontalBorder": "Frontieră orizontală",
-  "verticalBorder": "Frontieră verticală",
+  "cellBorders": "Bordurile celulei",
+  "cellBorder": "Bordura celulei",
+  "horizontalBorder": "Bordură orizontală",
+  "verticalBorder": "Bordură verticală",
   "rowHeight": "Înălțimea rândului",
   "columnWidth": "Lățimea coloanei",
-  "border": "Border",
+  "border": "Bordură",
   "circle": "Cerc",
   "@circle": {
     "description": "Shape type"
@@ -725,22 +737,22 @@
   "@line": {
     "description": "Shape type"
   },
-  "cornerRadius": "Corner radius",
+  "cornerRadius": "Raza colțurilor",
   "topLeft": "Sus stânga",
   "topRight": "Dreapta sus",
   "bottomLeft": "Stânga jos",
   "bottomRight": "Jos dreapta",
-  "zoomPosition": "Poziția comenzii camerei foto",
+  "zoomPosition": "Poziția comenzilor camerei",
   "@zoomPosition": {
     "description": "Choose where the zoom controls appear"
   },
-  "caches": "Geocutii",
+  "caches": "Memorii cache",
   "manage": "Gestionează",
   "@manage": {
     "description": "Manage action"
   },
-  "clearCaches": "Șterge geocutiile",
-  "createCache": "Crează geocutie",
+  "clearCaches": "Golește memoriile cache",
+  "createCache": "Creează o memorie cache",
   "thirdPartyLicenses": "Licențe terțe",
   "syncing": "Sincronizare...",
   "synced": "Sincronizat",
@@ -770,51 +782,51 @@
   "@offline": {
     "description": "Offline status"
   },
-  "localLatest": "Ultimul local",
-  "connectionLatest": "Conexiune recentă",
+  "localLatest": "Ultima versiune locală",
+  "connectionLatest": "Ultima versiune din conexiune",
   "path": "Cale",
   "@path": {
     "description": "Path property"
   },
   "folderSynced": "Dosar sincronizat",
   "syncRootDirectory": "Sincronizare director rădăcină",
-  "stylus": "Stylus",
-  "penOnlyInput": "Stylus only input",
+  "stylus": "Creion digital",
+  "penOnlyInput": "Doar creion digital",
   "@penOnlyInput": {
     "description": "Setting to enable stylus only input mode"
   },
-  "penOnlyInputAutoDescription": "Activează automat modul doar stylus, atunci când un stylus este detectat. Această setare durează doar pentru sesiunea curentă.",
-  "penOnlyInputOnDescription": "Respingeți întotdeauna intrarea tactilei și a mouse-ului, acceptă doar input de stylus.",
-  "penOnlyInputOffDescription": "Acceptă toate tipurile de intrare, inclusiv atingerea, mouse-ul și stylusul.",
+  "penOnlyInputAutoDescription": "Activează automat modul „Doar creion digital” la detectarea unui creion digital. Setarea se aplică doar sesiunii curente.",
+  "penOnlyInputOnDescription": "Ignoră întotdeauna atingerile și mouse-ul. Acceptă doar creionul digital.",
+  "penOnlyInputOffDescription": "Acceptă toate tipurile de intrare, inclusiv atingerile, mouse-ul și creionul digital.",
   "automatic": "Automat",
   "alwaysOn": "Mereu activ",
   "alwaysOff": "Întotdeauna oprit",
-  "showPenOnlyToggle": "Arată doar comutator stylus",
+  "showPenOnlyToggle": "Arată comutatorul „Doar creion digital”",
   "@showPenOnlyToggle": {
     "description": "Setting to show stylus only toggle button when stylus is detected"
   },
-  "inputGestures": "Input gestures",
-  "inputGesturesDescription": "Vă permite să vă mutaţi şi să măriţi pânzele cu gesturi tactile, chiar dacă o unealtă de desenare este selectată.",
-  "nativeTitleBar": "Bară titlu nativ",
-  "mode": "Mode",
+  "inputGestures": "Gesturi de introducere",
+  "inputGesturesDescription": "Îți permite să deplasezi pânza și să modifici zoomul prin gesturi tactile chiar și când este selectată o unealtă de desen.",
+  "nativeTitleBar": "Bară de titlu nativă",
+  "mode": "Mod",
   "syncMode": "Mod sincronizare",
   "connection": "Conexiune",
   "always": "Întotdeauna",
   "@always": {
     "description": "Frequency"
   },
-  "noMobile": "Niciun mobil",
+  "noMobile": "Fără date mobile",
   "syncModeAlwaysDescription": "Sincronizează automat fişierele la distanţă ori de câte ori se schimbă.",
-  "syncModeNoMobileDescription": "Sincronizează automat, cu excepția dispozitivelor mobile, ceea ce poate reduce utilizarea datelor mobile.",
+  "syncModeNoMobileDescription": "Sincronizează automat, cu excepția cazului în care folosiți date mobile.",
   "manual": "Manual",
   "@manual": {
     "description": "Manual mode"
   },
-  "syncModeManualDescription": "Ne sincronizăm doar când pornim singur.",
+  "syncModeManualDescription": "Sincronizează doar când pornești manual sincronizarea.",
   "search": "Caută",
-  "searchDocument": "Căutați acest document",
-  "searchDocumentHelp": "Găsiți pagini, text, zone, puncte de trecere și unelte.",
-  "searchNoResults": "Nici un rezultat găsit",
+  "searchDocument": "Caută în document",
+  "searchDocumentHelp": "Găsește pagini, text, zone, puncte de reper și unelte.",
+  "searchNoResults": "Niciun rezultat",
   "searchNoResultsHelp": "Încercați un cuvânt sau o frază diferită.",
   "searchFailed": "Căutarea nu poate fi finalizată",
   "searchFailedHelp": "Încearcă să cauți din nou.",
@@ -829,7 +841,7 @@
   "@pin": {
     "description": "Pin action"
   },
-  "unpin": "Unpin",
+  "unpin": "Anulează fixarea",
   "@unpin": {
     "description": "Pin action"
   },
@@ -837,7 +849,7 @@
   "@element": {
     "description": "Element object"
   },
-  "painter": "Pictor",
+  "painter": "Unealtă de desen",
   "@painter": {
     "description": "Painter object"
   },
@@ -859,12 +871,12 @@
   "@pack": {
     "description": "Asset pack"
   },
-  "more": "Mai",
+  "more": "Mai multe",
   "@more": {
     "description": "More options"
   },
   "askForName": "Cere nume",
-  "areaIndex": "Suprafață {index}",
+  "areaIndex": "Zona {index}",
   "@areaIndex": {
     "placeholders": {
       "index": {
@@ -874,11 +886,11 @@
     }
   },
   "startInFullScreen": "Pornește în ecran complet",
-  "inputs": "Inputs",
+  "inputs": "Intrări",
   "@inputs": {
     "description": "Input settings"
   },
-  "mouse": "Șoricel",
+  "mouse": "Mouse",
   "@mouse": {
     "description": "Input device"
   },
@@ -886,13 +898,13 @@
   "@touch": {
     "description": "Input device"
   },
-  "keyboard": "Keyboard",
+  "keyboard": "Tastatură",
   "@keyboard": {
     "description": "Input device"
   },
   "shortcuts": "Scurtături",
-  "repeatedTapShortcuts": "Dublu și triplu atingeri",
-  "repeatedTapShortcutsDescription": "Atribuirea oricărei comenzi rapide în această secțiune poate întârzia robinetele normale și începutul desenului pentru intrarea sa în concordanță în timp ce butoanele verifică mai multe benzi. Se mută destul de departe reia intrarea normală fără a aștepta timpul de atingere a butonului. Setați scurtăturile dublă și triplă apăsare pentru acea intrare la Nimeni pentru a elimina această întârziere.",
+  "repeatedTapShortcuts": "Atingeri duble și triple",
+  "repeatedTapShortcutsDescription": "Dacă atribuiți aici o scurtătură, Butterfly așteaptă și alte atingeri. Aceasta poate întârzia atingerea simplă și începerea desenului pentru metoda de introducere respectivă. O mișcare suficient de amplă încheie așteptarea. Pentru a elimina întârzierea, alegeți „Niciunul” atât pentru atingerea dublă, cât și pentru cea triplă.",
   "middle": "Mijloc",
   "@middle": {
     "description": "Mouse button"
@@ -907,11 +919,11 @@
   },
   "activeTool": "Unealtă activă",
   "activeToolDescription": "Folosește unealta selectată în prezent în bara de instrumente",
-  "handTool": "Unealta de maini",
-  "handToolDescription": "Trageţi pentru a vă mişca în jurul pânzei",
-  "toolOnToolbar": "Unelte specifice în bara de instrumente",
-  "toolOnToolbarDescription": "Utilizați unealta la poziția specificată pe bara de instrumente, începând cu stânga",
-  "toolOnToolbarShort": "Poziție Bară de instrumente: {display_position}",
+  "handTool": "Unealta Mână",
+  "handToolDescription": "Trage pentru a te deplasa pe pânză",
+  "toolOnToolbar": "Unealtă din bara de instrumente",
+  "toolOnToolbarDescription": "Folosește unealta din poziția indicată în bara de instrumente, numărând din stânga",
+  "toolOnToolbarShort": "Poziția în bara de instrumente: {display_position}",
   "@toolOnToolbarShort": {
     "placeholders": {
       "display_position": {
@@ -929,7 +941,7 @@
   "@grid": {
     "description": "Helper tool"
   },
-  "ruler": "Regulă",
+  "ruler": "Riglă",
   "@ruler": {
     "description": "Helper tool"
   },
@@ -945,13 +957,13 @@
   "createPack": "Creare pachet",
   "editPack": "Editare pachet",
   "packsDirectory": "Directorul de pachete",
-  "stamp": "Timbru",
+  "stamp": "Ștampilă",
   "@stamp": {
     "description": "Stamp tool"
   },
   "addToPack": "Adaugă la pachet",
   "sureImportPack": "Sunteţi sigur că doriţi să importați pachetul?",
-  "byAuthor": "până la {author}",
+  "byAuthor": "de {author}",
   "@byAuthor": {
     "placeholders": {
       "author": {
@@ -961,19 +973,19 @@
     }
   },
   "author": "Autor",
-  "addAsset": "Adăugare activ",
-  "editAsset": "Editare activ",
+  "addAsset": "Adaugă o resursă",
+  "editAsset": "Editează resursa",
   "scope": "Domeniu",
   "@scope": {
     "description": "Scope property"
   },
   "noPacks": "În acest moment nu există pachete disponibile",
   "components": "Componente",
-  "waypoint": "Punct",
+  "waypoint": "Punct de reper",
   "actions": "Acțiuni",
-  "painters": "Pași",
-  "breakingChangesTitle": "Ruperea modificărilor",
-  "breakingChangesMessage": "Există modificări de rupere în această versiune. Vă rugăm să citiţi jurnalul modificărilor înainte de actualizare. Versiunea curentă a fișierului este {version}, noua versiune este {newVersion}.",
+  "painters": "Unelte de desen",
+  "breakingChangesTitle": "Modificări incompatibile",
+  "breakingChangesMessage": "Această versiune conține modificări incompatibile cu versiunile anterioare. Citește jurnalul modificărilor înainte de actualizare. Versiunea curentă a fișierului este {version}, iar cea nouă este {newVersion}.",
   "@breakingChangesMessage": {
     "placeholders": {
       "version": {
@@ -986,23 +998,23 @@
       }
     }
   },
-  "styles": "Styles",
+  "styles": "Stiluri",
   "@styles": {
     "description": "Styles list"
   },
   "paragraph": "Paragraful",
   "fontFamily": "Familia de fonturi",
-  "smoothing": "Amortizor",
-  "streamline": "Raţionalizare",
+  "smoothing": "Netezire",
+  "streamline": "Stabilizare",
   "presentation": "Prezentare",
   "simple": "Simplu",
-  "createPresentation": "Create presentation",
+  "createPresentation": "Creează o prezentare",
   "addSlide": "Adaugă diapozitiv nou",
   "updateSlide": "Actualizare diapozitiv",
   "deleteSlide": "Ștergeți diapozitivul",
   "transitionDuration": "Durata tranziției",
-  "transitionDurationDescription": "Cât timp durează camera să se mute la următorul slide. Pe ultimul slide, acesta este folosit atunci când adăugați unul nou.",
-  "transitionDurationValue": "{seconds}tranziție",
+  "transitionDurationDescription": "Timpul necesar camerei pentru a trece la diapozitivul următor. Pe ultimul diapozitiv, durata se aplică la adăugarea unuia nou.",
+  "transitionDurationValue": "Tranziție de {seconds} s",
   "@transitionDurationValue": {
     "placeholders": {
       "seconds": {
@@ -1010,13 +1022,13 @@
       }
     }
   },
-  "configureKeyframe": "Configure keyframe",
-  "addKeyframe": "Adaugă cadrul cheie aici",
+  "configureKeyframe": "Configurează cadrul-cheie",
+  "addKeyframe": "Adaugă aici un cadru-cheie",
   "updateKeyframe": "Actualizează din camera curentă",
-  "deleteKeyframe": "Șterge cadrul cheie",
+  "deleteKeyframe": "Șterge cadrul-cheie",
   "markAsSlide": "Marchează ca diapozitiv",
   "removeSlideMarker": "Elimină marker slide",
-  "frameValue": "Frame {frame}",
+  "frameValue": "Cadrul {frame}",
   "@frameValue": {
     "placeholders": {
       "frame": {
@@ -1024,7 +1036,7 @@
       }
     }
   },
-  "keyframeAtFrame": "Keyframe · Frame {frame}",
+  "keyframeAtFrame": "Cadru-cheie · Cadrul {frame}",
   "@keyframeAtFrame": {
     "placeholders": {
       "frame": {
@@ -1032,7 +1044,7 @@
       }
     }
   },
-  "slideAtFrame": "Slide {slide} · {frame}",
+  "slideAtFrame": "Diapozitivul {slide} · Cadrul {frame}",
   "@slideAtFrame": {
     "placeholders": {
       "slide": {
@@ -1043,7 +1055,7 @@
       }
     }
   },
-  "slideOf": "Slide {current} {total}",
+  "slideOf": "Diapozitivul {current} din {total}",
   "@slideOf": {
     "placeholders": {
       "current": {
@@ -1054,11 +1066,11 @@
       }
     }
   },
-  "selectAsset": "Selecteaza activ",
-  "clearStyle": "Sterge stil",
+  "selectAsset": "Selectează o resursă",
+  "clearStyle": "Șterge stilul",
   "unknownImportType": "Tip de import necunoscut",
   "sureImportTemplate": "Sunteți sigur că doriți să importați șablonul?",
-  "frame": "Frame",
+  "frame": "Cadru",
   "@frame": {
     "description": "Frame object"
   },
@@ -1074,20 +1086,20 @@
   "@fps": {
     "description": "Frames per second"
   },
-  "breakpoint": "Breakpoint",
+  "breakpoint": "Punct de întrerupere",
   "presentationControls": "Controale de prezentare",
   "nextSlide": "Următorul diapozitiv",
   "nextSlideDescription": "Glisați spre dreapta sau apăsați tasta săgeată dreapta pentru a merge la următorul slide",
   "previousSlide": "Diapozitivul anterior",
   "previousSlideDescription": "Glisați spre stânga sau apăsați tasta săgeată stânga pentru a merge la slide-ul anterior",
   "exitPresentation": "Ieșire din prezentare",
-  "exitPresentationDescription": "Apăsați tasta de evacuare sau glisați în jos pentru a ieși din prezentare",
+  "exitPresentationDescription": "Apasă tasta Esc sau glisează în jos pentru a ieși din prezentare",
   "pausePresentation": "Întrerupeți prezentarea",
   "pausePresentationDescription": "Atingeți ecranul sau apăsați bara de spațiu pentru a întrerupe sau pentru a relua prezentarea",
-  "keyframe": "Keyframe",
+  "keyframe": "Cadru-cheie",
   "endOfPresentation": "Ați ajuns la sfârșitul prezentării",
   "startOfPresentation": "Ați ajuns la începutul prezentării",
-  "palettes": "Palettes",
+  "palettes": "Palete",
   "headline": "Titlu {index}",
   "@headline": {
     "placeholders": {
@@ -1101,7 +1113,7 @@
   "@code": {
     "description": "Code block"
   },
-  "quote": "Ofertă",
+  "quote": "Citat",
   "@quote": {
     "description": "Quote block"
   },
@@ -1109,11 +1121,11 @@
   "@link": {
     "description": "Link object"
   },
-  "checkbox": "Casuta",
+  "checkbox": "Casetă de selectare",
   "deleted": "Șters",
-  "emphasis": "Accentuarea",
+  "emphasis": "Accent",
   "listBullet": "Listă marcaje",
-  "strong": "Puternic",
+  "strong": "Aldin",
   "@strong": {
     "description": "Strong emphasis"
   },
@@ -1127,10 +1139,11 @@
     "description": "Files list"
   },
   "sortBy": "Sortează după",
+  "sortByName": "Sortează după nume",
   "location": "Locaţie",
   "whatsNew": "Ce este nou?",
-  "unstar": "Nerestea",
-  "star": "Stea",
+  "unstar": "Elimină de la favorite",
+  "star": "Adaugă la favorite",
   "goUp": "Mergi mai sus",
   "created": "Creat",
   "@created": {
@@ -1140,10 +1153,10 @@
   "@modified": {
     "description": "Date property"
   },
-  "quickstart": "Quickstart",
+  "quickstart": "Pornire rapidă",
   "noTemplates": "În acest moment nu există șabloane disponibile",
-  "importCorePack": "Importă pachetul de nucleu",
-  "importCorePackDescription": "Importați pachetul de nucleu care conține toate activele de bază pentru a începe. Acest lucru va suprascrie actualul nucleu pachet.",
+  "importCorePack": "Importă pachetul de bază",
+  "importCorePackDescription": "Importă pachetul care conține toate resursele de bază necesare pentru a începe. Pachetul de bază actual va fi suprascris.",
   "never": "Niciodată",
   "@never": {
     "description": "Frequency"
@@ -1151,11 +1164,11 @@
   "onlyOnUpdates": "Numai la actualizări",
   "visibility": "Vizibilitate",
   "captureThumbnail": "Capturează miniatura",
-  "autoThumbnail": "Actualizare miniatură la închidere",
-  "autoThumbnailDescription": "Capturează ultima pagină activă atunci când închizi acest document. Se oprește manual capturarea unei miniaturi.",
-  "automaticThumbnailFraming": "Configurare automată miniaturi",
-  "wholePageContent": "Întreaga pagină de conținut",
-  "lastViewport": "Ultima vizionare",
+  "autoThumbnail": "Actualizează miniatura la închidere",
+  "autoThumbnailDescription": "Capturează ultima pagină activă la închiderea documentului. Capturarea manuală a unei miniaturi dezactivează actualizarea automată.",
+  "automaticThumbnailFraming": "Încadrarea automată a miniaturii",
+  "wholePageContent": "Întregul conținut al paginii",
+  "lastViewport": "Ultima zonă vizibilă",
   "capturedThumbnail": "Miniatură captată cu succes",
   "chooseLabelMode": "Alege modul etichetă",
   "foreground": "prim-plan",
@@ -1173,14 +1186,14 @@
   "@arrange": {
     "description": "Arrange menu"
   },
-  "bringToFront": "Aduce în față",
-  "sendToBack": "Trimite înapoi",
+  "bringToFront": "Adu în fața tuturor",
+  "sendToBack": "Trimite în spatele tuturor",
   "bringForward": "Adu înainte",
   "sendBackward": "Trimite înapoi",
   "rotation": "Rotație",
-  "rotationStep": "Etapa de rotație",
-  "zoomStep": "Pasul de mărire",
-  "zoomStepDescription": "Suma folosită de zoom și micșorarea scurtăturilor pentru tastatură. Gesturile de zoom continue folosesc setările proprii de sensibilitate.",
+  "rotationStep": "Pas de rotație",
+  "zoomStep": "Pas de zoom",
+  "zoomStepDescription": "Valoarea folosită de scurtăturile de la tastatură pentru mărire și micșorare. Gesturile de zoom continuu au o setare de sensibilitate separată.",
   "direction": "Direcție",
   "onlyAvailableLargerScreen": "Disponibil doar pe ecrane mai mari",
   "toolbarPosition": "Poziția barei de instrumente",
@@ -1193,7 +1206,7 @@
   },
   "rotateLeft": "Rotire la stânga",
   "rotateRight": "Rotire la dreapta",
-  "spacer": "Spatier",
+  "spacer": "Spațiator",
   "@spacer": {
     "description": "Spacer element"
   },
@@ -1208,7 +1221,7 @@
   "insertBefore": "Inserare înainte",
   "insertAfter": "Inserare după",
   "insertFirst": "Inserare prima",
-  "insertLast": "Insert last",
+  "insertLast": "Inserează ultimul element",
   "paste": "Lipește",
   "@paste": {
     "description": "Clipboard action"
@@ -1224,7 +1237,7 @@
   "@select": {
     "description": "Select action"
   },
-  "tool": "Unelte",
+  "tool": "Unealtă",
   "@tool": {
     "description": "Tool object"
   },
@@ -1236,7 +1249,7 @@
   "@platformTheme": {
     "description": "Choose whether the app follows the system, desktop, or mobile layout"
   },
-  "desktop": "Birou",
+  "desktop": "Desktop",
   "@desktop": {
     "description": "Platform"
   },
@@ -1265,20 +1278,20 @@
   },
   "collaborationOptions": "Opțiuni de colaborare",
   "collaborationOptionsDescription": "Alegeți opțiunile implicite pentru noi sesiuni de colaborare.",
-  "saveForCurrentSession": "Salvați pentru această sesiune",
+  "saveForCurrentSession": "Salvează pentru această sesiune",
   "saveAsDefault": "Salvează ca implicit",
-  "syncToolbar": "Bara de instrumente de sincronizare",
+  "syncToolbar": "Sincronizează bara de instrumente",
   "syncToolbarDescription": "Păstraţi bara de instrumente sincronizată cu alţi colaboratori.",
-  "syncCurrentPage": "Sincronizare pagină curentă",
+  "syncCurrentPage": "Sincronizează pagina curentă",
   "syncCurrentPageDescription": "Comută paginile împreună pentru ca toată lumea să rămână pe aceeași pagină.",
   "syncCurrentArea": "Sincronizează zona curentă",
   "syncCurrentAreaDescription": "Schimbă zonele împreună pentru ca toată lumea să rămână în aceeași zonă. Necesită sincronizarea paginii curente.",
-  "showCursor": "Arată cursorul colaboratorului",
+  "showCursor": "Arată cursoarele colaboratorilor",
   "showCursorDescription": "Vezi unde arată alți colaboratori pe pânză.",
-  "showTemporary": "Arată previzualizări live",
-  "showTemporaryDescription": "Vezi atacurile și editările altor colaboratori în timp ce lucrează, înainte de a termina. Poți influența performanța pe dispozitive sau conexiuni mai lente.",
-  "webRtc": "Web RTC",
-  "webSocket": "Socket web",
+  "showTemporary": "Arată previzualizările în timp real",
+  "showTemporaryDescription": "Vezi trăsăturile și modificările celorlalți colaboratori în timp ce lucrează, înainte de a termina. Poate afecta performanța pe dispozitive sau conexiuni mai lente.",
+  "webRtc": "WebRTC",
+  "webSocket": "WebSocket",
   "iceServer": "Server ICE",
   "port": "Portul",
   "@port": {
@@ -1301,11 +1314,11 @@
     "description": "Role"
   },
   "switchView": "Comutare vizualizare",
-  "lasso": "Lasso",
+  "lasso": "Lasou",
   "@lasso": {
     "description": "Lasso tool"
   },
-  "hideUI": "Ascunde UI",
+  "hideUI": "Ascunde interfața",
   "density": "Densitate",
   "@density": {
     "description": "Choose how compact the interface should be"
@@ -1314,7 +1327,7 @@
   "@compact": {
     "description": "Density value"
   },
-  "comfortable": "Comfortable",
+  "comfortable": "Confortabil",
   "standard": "Standard",
   "@standard": {
     "description": "Density value"
@@ -1354,7 +1367,7 @@
   "@dav": {
     "description": "WebDAV"
   },
-  "eyeDropper": "Picături oftalmice",
+  "eyeDropper": "Pipetă",
   "users": "Utilizatori",
   "@users": {
     "description": "Users list"
@@ -1365,8 +1378,8 @@
   "@address": {
     "description": "Address property"
   },
-  "spreadToPages": "Răspândește la pagini",
-  "rootDirectorySpecifiedDescription": "Directorul rădăcină este specificat. Toate directoarele avansate vor fi relative la acest director. Păstrați-l gol pentru a dezactiva acest tip de directoriu.",
+  "spreadToPages": "Distribuie pe pagini",
+  "rootDirectorySpecifiedDescription": "Directorul rădăcină este specificat. Toate directoarele din setările avansate vor fi relative la acesta. Lasă câmpul gol pentru a dezactiva acest tip de director.",
   "rootDirectoryNotSpecifiedDescription": "Directorul rădăcină nu este specificat. Este necesar un nume. Toate directoarele avansate vor fi absolute. Păstrați gol pentru a dezactiva acest tip de director.",
   "unsecureConnectionTitle": "Conexiune nesigură",
   "unsecureConnectionMessage": "Conexiunea nu este securizată. Aceasta poate fi un risc de securitate. Vă rugăm să continuați numai dacă aveți încredere în conexiune. Amprenta sha1 este {fingerprint}.",
@@ -1379,11 +1392,11 @@
     }
   },
   "continueAnyway": "Continuă oricum",
-  "zoomControl": "Controale cameră foto",
+  "zoomControl": "Comenzile camerei",
   "@zoomControl": {
     "description": "Show zoom controls in the canvas view"
   },
-  "showThumbnails": "Show thumbnails",
+  "showThumbnails": "Afișează miniaturile",
   "@showThumbnails": {
     "description": "Show thumbnails for notes in the file list"
   },
@@ -1391,18 +1404,18 @@
   "@showNavigatorPreviews": {
     "description": "Show cached preview thumbnails in the areas and pages navigators"
   },
-  "showNavigatorPreviewsDescription": "Arată miniaturile de previzualizare în zonele şi paginile navigatoare",
+  "showNavigatorPreviewsDescription": "Afișează miniaturi în secțiunile Zone și Pagini ale navigatorului.",
   "highContrast": "Contrast mare",
   "@highContrast": {
     "description": "Use stronger contrast in the app theme"
   },
   "shouldANumber": "Această valoare trebuie să fie un număr valid",
   "createAreas": "Creează zone",
-  "autosave": "Autosave",
+  "autosave": "Salvare automată",
   "@autosave": {
     "description": "Choose how changes are saved"
   },
-  "invert": "Invert",
+  "invert": "Inversează",
   "@invert": {
     "description": "Invert action"
   },
@@ -1425,7 +1438,7 @@
   "@smoothNavigation": {
     "description": "Reduce the amount of rendering work while navigating"
   },
-  "edgePanAreaSwitching": "Comutarea zonei panoului de margini",
+  "edgePanAreaSwitching": "Schimbă zona la deplasarea spre margine",
   "@edgePanAreaSwitching": {
     "description": "Switch areas when you pan near the edge of the canvas"
   },
@@ -1434,7 +1447,7 @@
   "@exact": {
     "description": "Exact match"
   },
-  "inline": "Inline",
+  "inline": "Pe același rând",
   "@inline": {
     "description": "Inline position"
   },
@@ -1467,8 +1480,8 @@
   "changeCollection": "Schimbă colecția",
   "collections": "Colecții",
   "fullSelection": "Selecţie completă",
-  "collection": "Colectare",
-  "defaultCollection": "Colectare implicită",
+  "collection": "Colecție",
+  "defaultCollection": "Colecție implicită",
   "scroll": "Derulează",
   "@scroll": {
     "description": "Scroll action"
@@ -1513,13 +1526,13 @@
   "hideDuration": "Ascunde durata",
   "animation": "Animaţie",
   "performance": "Performanță",
-  "performanceDescription": "Optimizat pentru viteză și utilizarea memoriei. Numai partea vizibilă a notei este copită în imagine.",
-  "normalDescription": "Echilibrează calitatea și performanța. Bake o imagine care acoperă de 1,5 ori zona vizibilă, oferind tranziții mai ușoare atunci când derulează.",
+  "performanceDescription": "Optimizează viteza și consumul de memorie. Imaginea generată acoperă doar partea vizibilă a notei.",
+  "normalDescription": "Echilibrează calitatea și performanța. Generează o imagine care acoperă de 1,5 ori zona vizibilă pentru tranziții mai line la derulare.",
   "high": "Ridicat",
-  "highDescription": "Maximizează calitatea cu preţul performanţei. Bakează o imagine care acoperă de 2 ori suprafaţa vizibilă, asigurând o redare fără întreruperi chiar şi în timpul derulării sau măririi rapide.",
+  "highDescription": "Maximizează calitatea în detrimentul performanței. Generează o imagine care acoperă de două ori zona vizibilă, pentru o redare fluentă chiar și la derulare sau zoom rapid.",
   "extendedSliderRange": "Interval extins",
-  "imageCacheSize": "Dimensiune geocutie imagine",
-  "imageCacheSizeDescription": "Limitează memoria folosită la imaginile din cache-ul documentului. O geocutie mai mare poate face derularea mai lină. Utilizează automat memoria RAM a dispozitivului pentru a alege o limită.",
+  "imageCacheSize": "Dimensiunea memoriei cache pentru imagini",
+  "imageCacheSizeDescription": "Limitează memoria folosită pentru stocarea temporară a imaginilor din fiecare document. Un cache mai mare poate face derularea mai fluidă. Opțiunea Automat alege limita în funcție de memoria RAM a dispozitivului.",
   "renderResolution": "Rezoluție de randare",
   "translate": "Tradu",
   "@translate": {
@@ -1529,9 +1542,9 @@
   "encrypted": "Criptat",
   "encryptDocumentMessage": "Click pentru a cripta documentul",
   "unencryptDocumentMessage": "Click pentru a dezcripta documentul",
-  "unencrypt": "Necriptare",
+  "unencrypt": "Decriptează",
   "encrypt": "Criptează",
-  "encryptWarning": "Aceasta va cripta documentul. Va trebui să reamintiți parola pentru a o decripta.",
+  "encryptWarning": "Documentul va fi criptat. Va trebui să reții parola pentru a-l decripta.",
   "unencryptWarning": "Acest lucru va decripta documentul. Parola va fi eliminată și toată lumea cu acces îl va putea deschide.",
   "confirmPassword": "Confirmă parola",
   "passwordMismatch": "Parolele nu se potrivesc",
@@ -1545,30 +1558,30 @@
     "description": "Offset property"
   },
   "end": "Sfârșit",
-  "radius": "Radius",
+  "radius": "Rază",
   "focalPoint": "Punct focal",
   "useOffCenterStartPoint": "Folosește un punct de pornire în afara centrului",
-  "focal": "Focal",
-  "focalRadius": "Focal radius",
-  "colorStops": "Oprire culoare",
-  "addStop": "Adaugă oprire",
+  "focal": "Focar",
+  "focalRadius": "Rază focală",
+  "colorStops": "Puncte de culoare",
+  "addStop": "Adaugă un punct",
   "positionDependent": "Depinde de poziție",
-  "flipHorizontal": "Rotire orizontală",
-  "flipVertical": "Întoarce vertical",
-  "grayscale": "Grayscale",
+  "flipHorizontal": "Oglindește pe orizontală",
+  "flipVertical": "Oglindește pe verticală",
+  "grayscale": "Tonuri de gri",
   "moveOnGesture": "Mută la gest",
   "exportAllFiles": "Exportă toate fișierele",
   "restoreSettingsFromFile": "Restabilește setările din fișier",
   "resetAllSettings": "Resetează toate setările",
   "exportSettingsToFile": "Exportă setările în fișier",
-  "barcode": "Barcode",
+  "barcode": "Cod de bare",
   "@barcode": {
     "description": "Barcode object"
   },
   "barcodeType": "Tip cod de bare",
-  "qrCode": "QR Code",
-  "dataMatrix": "Matricea datelor",
-  "code128": "Codul 128",
+  "qrCode": "Cod QR",
+  "dataMatrix": "Data Matrix",
+  "code128": "Code 128",
   "defaultUserName": "Utilizator {index}",
   "@defaultUserName": {
     "placeholders": {
@@ -1580,30 +1593,30 @@
   },
   "moveLeft": "Mută în stânga",
   "moveRight": "Mută în dreapta",
-  "bundledPacks": "Pachete pachet",
+  "bundledPacks": "Pachete incluse",
   "component": "Componentă",
   "@component": {
     "description": "Component object"
   },
   "selectComponent": "Selectaţi componenta",
-  "bundlePackInDocument": "Pachet pachet în document",
-  "bundledPacksDescription": "Pachetele combinate sunt incluse în document și sunt utilizate numai pentru a partaja documentul. Activele pot fi utilizate în document numai dacă pachetul este instalat. Pachetele pot fi instalate cu click pe ele.",
-  "fillAlpha": "Completează alfa",
+  "bundlePackInDocument": "Include pachetul în document",
+  "bundledPacksDescription": "Pachetele incluse în document servesc doar la partajarea acestuia. Poți folosi resursele în document numai dacă pachetul este instalat. Apasă pe un pachet pentru a-l instala.",
+  "fillAlpha": "Valoarea alfa a umpluturii",
   "packagedFile": "Fișier împachetat",
   "rawFile": "Fișier brut",
-  "webSocketDescription": "Dispozitivul tău găzduiește serverul, astfel încât colaboratorii se pot alătura doar prin aceeași rețea sau de oriunde ai înainta portul de pe router.",
-  "swampDescription": "Mesajele dvs. sunt transmise printr-un server de releu securizat cu criptare de la un capăt la altul. O adresă server swamp este necesară pentru a crea o sesiune.",
-  "swampAccessToken": "Token-ul de acces mlaștină",
-  "swampTokenRequired": "Este necesar simbolul de acces mlaștină",
-  "swampRememberToken": "Memorează token pentru acest server",
+  "webSocketDescription": "Dispozitivul tău găzduiește serverul. Colaboratorii se pot conecta din aceeași rețea sau de oriunde dacă redirecționezi portul pe router.",
+  "swampDescription": "Mesajele sunt transmise printr-un server intermediar securizat, cu criptare de la un capăt la altul. Pentru a crea o sesiune este necesară adresa unui server Swamp.",
+  "swampAccessToken": "Token de acces Swamp",
+  "swampTokenRequired": "Este necesar un token de acces Swamp",
+  "swampRememberToken": "Reține tokenul pentru acest server",
   "swampTokenStorageFailed": "Nu s-a putut actualiza token-ul de acces Swamp salvat.",
   "createRawNote": "Creați o notă brută",
   "polygon": "Poligon",
   "@polygon": {
     "description": "Polygon shape"
   },
-  "finishShape": "Formă finală",
-  "submit": "Trimiteți",
+  "finishShape": "Finalizează forma",
+  "submit": "Confirmă fără închidere",
   "@submit": {
     "description": "Submit action"
   },
@@ -1615,9 +1628,9 @@
   "@ignorePressure": {
     "description": "Choose how stylus pressure is handled"
   },
-  "ignoreFirstPressureDescription": "Ignoră prima citire a presiunii, care poate fi inexactă pe unele stilusuri.",
-  "ignorePressureNeverDescription": "Folosește orice presiune citită din stylus.",
-  "ignorePressureAlwaysDescription": "Ignoră presiunea şi tratează stylus-ul aşa cum este apăsat complet.",
+  "ignoreFirstPressureDescription": "Ignoră prima valoare a presiunii, care poate fi inexactă la unele creioane digitale.",
+  "ignorePressureNeverDescription": "Folosește toate valorile presiunii raportate de creionul digital.",
+  "ignorePressureAlwaysDescription": "Ignoră presiunea și consideră că apeși mereu la maximum pe creionul digital.",
   "temporary": "Temporar",
   "simpleToolbarVisibility": "Vizibilitate simplă a barei de instrumente",
   "@simpleToolbarVisibility": {
@@ -1642,7 +1655,7 @@
     "description": "Save status"
   },
   "pdfEmptyDescription": "În acest moment nu există zone pentru export. Vă rugăm să selectaţi cel puţin o zonă folosind butonul plus în colţul din dreapta sus sau să adăugaţi toate zonele din pagina curentă sau din tot documentul de mai jos.",
-  "densityMaximize": "Maximize",
+  "densityMaximize": "Maximizează",
   "@densityMaximize": {
     "description": "Density value"
   },
@@ -1650,14 +1663,14 @@
   "clickToSave": "Click pentru a salva",
   "toolbars": "Bare de instrumente",
   "logs": "Jurnale",
-  "ruledSimple": "Reglementat simplu",
-  "ruledSimpleDark": "Întunecată simplă",
-  "quadSimple": "Quad simplu",
-  "quadSimpleDark": "Quad simplu întunecat",
-  "redLinedRuled": "Căptușit roșu",
-  "redLinedRuledDark": "Roșu căptușit întunecat",
-  "redLinedQuad": "Quad roșu",
-  "redLinedQuadDark": "Quad roșu închis",
+  "ruledSimple": "Liniat simplu",
+  "ruledSimpleDark": "Liniat simplu, întunecat",
+  "quadSimple": "Pătrățele simple",
+  "quadSimpleDark": "Pătrățele simple, întunecat",
+  "redLinedRuled": "Liniat cu margine roșie",
+  "redLinedRuledDark": "Liniat cu margine roșie, întunecat",
+  "redLinedQuad": "Pătrățele cu margine roșie",
+  "redLinedQuadDark": "Pătrățele cu margine roșie, întunecat",
   "noItemSelected": "Niciun element selectat",
   "areaAsInitial": "Deschideți zona ca vizualizare inițială",
   "swap": "Schimbă",
@@ -1665,7 +1678,7 @@
     "description": "Two elements swap their positions"
   },
   "hideFileExtension": "Ascunde extensia fișierului",
-  "aspectRatioHint": "eg. 16:9 or 1.5",
+  "aspectRatioHint": "De ex. 16:9 sau 1,5",
   "@aspectRatioHint": {
     "description": "Hint text for aspect ratio input"
   },
@@ -1678,10 +1691,10 @@
   "fullScreenShortcut": "Ecran complet",
   "doublePressAction": "Acțiune la apăsare dublă",
   "triplePressAction": "Acțiune apăsare triplă",
-  "twoFingerTap": "Atingere în două degete",
+  "twoFingerTap": "Atingere cu două degete",
   "threeFingerTap": "Atingere cu trei degete",
   "longPress": "Apăsare lungă",
-  "toolNumber": "Unelte {number}",
+  "toolNumber": "Unealta {number}",
   "@toolNumber": {
     "placeholders": {
       "number": {
@@ -1689,9 +1702,9 @@
       }
     }
   },
-  "holdShortcuts": "Țineți apăsat Comenzile rapide",
-  "holdShortcutsDescription": "Țineți apăsată o cheie pentru a trece temporar la un alt instrument. Lansând tasta se schimbă înapoi la unealta anterioară.",
-  "key": "Cheie",
+  "holdShortcuts": "Scurtături prin apăsare prelungită",
+  "holdShortcutsDescription": "Ține apăsată o tastă pentru a trece temporar la altă unealtă. Când eliberezi tasta, revii la unealta anterioară.",
+  "key": "Tastă",
   "bringMovedElementsToFront": "Aduce elementele mutate în față",
   "addTool": "Adăugare unealtă",
   "nextPage": "Pagina următoare",
@@ -1699,16 +1712,16 @@
   "persistenceDocumentStates": "Stări persistente ale documentului",
   "persistentStatesEnabled": "Activează stările persistente de document",
   "persistentStateCurrentPage": "Pagina curentă",
-  "persistentStateViewport": "Pozitie vizualizare si zoom",
+  "persistentStateViewport": "Poziția zonei vizibile și zoomul",
   "persistentStateSelectedTool": "Unealtă selectată",
   "persistentStateMaxRecords": "Maxim de înregistrări stocate",
-  "persistentStateDeleteOlderThanDays": "Ștergeți înregistrările mai vechi de zile",
+  "persistentStateDeleteOlderThanDays": "Șterge înregistrările mai vechi de (zile)",
   "persistentStateCleanup": "Curăță stările stocate",
   "persistentStateCleanupDescription": "Ştergeţi înregistrările mai vechi decât limitele de mai sus",
-  "persistentStateCleanupInProgress": "Curățare în sus...",
+  "persistentStateCleanupInProgress": "Se curăță…",
   "persistentStateDefaultLocks": "Blocaje implicite",
   "persistentStateDefaultLocksDescription": "Aplică aceste blocaje atunci când un document nu are stare salvată",
-  "persistentStateCleanupFeedback": "{locations, plural, =1{A curățat o locație de stocare} other{A șters {locations} Locații de stocare}} {records, plural, =1{a eliminat 1 record} other{a șters {records} înregistrările}}",
+  "persistentStateCleanupFeedback": "{locations, plural, =1{S-a curățat 1 locație de stocare} few{S-au curățat {locations} locații de stocare} other{S-au curățat {locations} de locații de stocare}}. {records, plural, =1{S-a eliminat 1 înregistrare} few{S-au eliminat {records} înregistrări} other{S-au eliminat {records} de înregistrări}}.",
   "@persistentStateCleanupFeedback": {
     "placeholders": {
       "locations": {
@@ -1719,75 +1732,76 @@
       }
     }
   },
+  "webManualSaveDescription": "Salvați manual notele locale în aplicația web. Salvarea automată este dezactivată deoarece poate întrerupe pentru scurt timp editarea.",
   "autosaveEnabledDescription": "Salvează modificările automat pe măsură ce lucrezi.",
   "autosaveDelayedDescription": "Salvează modificările automat după întârzierea selectată.",
   "autosaveShowButtonDescription": "Salvează automat și păstrează și butonul de salvare vizibil.",
   "autosaveDisabledDescription": "Salvează doar când folosești comanda de salvare.",
-  "hideCursorWhileDrawingDescription": "Ascunde cursorul mouse-ului în timp ce desenezi, astfel încât să nu acopere șmecheria.",
-  "onStartupHomeScreenDescription": "Deschide ecranul de start la pornirea butonului.",
-  "onStartupLastNoteDescription": "Redeschide cea mai recentă notă folosită atunci când Butterfly pornește.",
-  "onStartupNewNoteDescription": "Creează o nouă notă atunci când Butterfly începe.",
+  "hideCursorWhileDrawingDescription": "Ascunde cursorul mouse-ului în timp ce desenezi pentru a nu acoperi trăsătura.",
+  "onStartupHomeScreenDescription": "Afișează ecranul de pornire la deschiderea aplicației Butterfly.",
+  "onStartupLastNoteDescription": "Redeschide ultima notă folosită la pornirea aplicației Butterfly.",
+  "onStartupNewNoteDescription": "Creează o notă nouă la pornirea aplicației Butterfly.",
   "floatingEditor": "Editor plutitor",
-  "floatingEditorDescription": "Floează editorul controlează pe pânză pe ecrane mari.",
-  "smoothNavigationDescription": "Face să se simtă mai liniştite prin simplificarea pânzei în timp ce se mişcă.",
-  "edgePanAreaSwitchingDescription": "Comută la o zonă vecină când urci lângă marginea pânzilor.",
+  "floatingEditorDescription": "Afișează comenzile editorului deasupra pânzei pe ecranele mari.",
+  "smoothNavigationDescription": "Simplifică afișarea pânzei în timpul deplasării pentru o navigare mai fluidă.",
+  "edgePanAreaSwitchingDescription": "Trece la o zonă vecină când te deplasezi spre marginea pânzei.",
   "collaborationDescription": "Permite mai multor persoane să editeze aceeași notă împreună în timp real.",
-  "verbose": "Verbose",
-  "showVerboseLogsDescription": "Include mesaje detaliate de diagnosticare in vizualizarea jurnalului si consola. Aceste mesaje pot ajuta cand depanati o problema.",
+  "verbose": "Detaliat",
+  "showVerboseLogsDescription": "Include mesaje detaliate de diagnosticare în jurnal și în consolă. Aceste mesaje pot ajuta la depanarea unei probleme.",
   "bringMovedElementsToFrontDescription": "Plasează un element deasupra elementelor suprapuse după ce îl muți.",
-  "persistenceDocumentStatesDescription": "Controlează ce părţi din spaţiul tău de lucru îşi aminteşte fluturaşul pentru fiecare notă, cum ar fi pagina curentă, zoom-ul şi unealta selectată.",
+  "persistenceDocumentStatesDescription": "Alegeți ce reține Butterfly pentru fiecare notă, de exemplu pagina curentă, nivelul de zoom și instrumentul selectat.",
   "persistentStatesEnabledDescription": "Salvați informații despre starea documentului între sesiunile aplicațiilor",
   "persistentStateCurrentPageDescription": "Amintiţi-vă pagina curentă la redeschiderea unui fişier",
   "persistentStateViewportDescription": "Amintiți-vă poziția viewportului, zoom și rotație pentru fiecare pagină",
   "persistentStateSelectedToolDescription": "Reține instrumentul selectat la redeschiderea unui fișier",
   "persistentStateLocksDescription": "Reține setările de blocare la redeschiderea unui fișier",
   "persistentStateNavigatorDescription": "Amintiţi-vă starea navigatorului la redeschiderea unui fişier",
-  "persistentStateLayersDescription": "Reţineţi starea panoului pe strat la redeschiderea unui fişier",
-  "persistentStateAreasDescription": "Memorează starea zonei panoului la redeschiderea unui fișier",
+  "persistentStateLayersDescription": "Reține starea panoului de straturi la redeschiderea unui fișier",
+  "persistentStateAreasDescription": "Reține starea panoului de zone la redeschiderea unui fișier",
   "persistentStateAutoThumbnail": "Miniaturi automate",
   "persistentStateAutoThumbnailDescription": "Afișează comutatorul pe document și permite miniaturilor să se actualizeze atunci când documentele se închid",
   "persistentStateMaxRecordsDescription": "Păstrați cel mult atâtea stări stocate pe fișier",
-  "persistentStateDeleteOlderThanDaysDescription": "Ştergeţi statele stocate mai vechi de atâtea zile",
-  "contentViewportDescription": "Limitează cât de departe poți scăpa de conținutul notei tale.",
-  "limitViewportPositiveDescription": "Păstraţi pânzele în interiorul zonei la dreapta şi dedesubtul punctului de plecare.",
+  "persistentStateDeleteOlderThanDaysDescription": "Șterge stările salvate cu mai mult de acest număr de zile în urmă",
+  "contentViewportDescription": "Limitează distanța la care te poți îndepărta de conținutul notei.",
+  "limitViewportPositiveDescription": "Menține pânza în zona din dreapta și de sub punctul de origine.",
   "startInFullScreenDescription": "Deschide Butterfly în modul ecran complet când este suportat.",
   "designDescription": "Schimbă stilul vizual general al Butterfly fără a schimba dacă aplicația folosește culori luminoase sau întunecate.",
-  "platformThemeDescription": "Vă permite să utilizaţi aspectul desktop sau mobil în loc de aspectul Butterfly în mod normal alege pentru dispozitivul dvs.",
+  "platformThemeDescription": "Îți permite să alegi aspectul pentru desktop sau mobil în locul celui ales automat de Butterfly pentru dispozitivul tău.",
   "densityDescription": "Modifică spațierea și dimensiunea elementelor de interfață. Nu schimbă dimensiunea conținutului notelor tale.",
   "highContrastDescription": "Folosește diferențe de culoare mai mari pentru a face comenzile și textul mai ușor de diferențiat.",
-  "nativeTitleBarDescription": "Foloseşte bara standard de titlu a ferestrei în loc de bara de titlu personalizată a butterfle.",
+  "nativeTitleBarDescription": "Folosește bara de titlu standard a sistemului de operare în locul celei personalizate din Butterfly.",
   "propertiesDescription": "Alege unde apare panoul pentru editarea uneltei sau elementului selectat.",
   "navigationRailDescription": "Afișează o bară permanentă de navigare pe ecranele largi pentru acces mai rapid la secțiunile aplicației.",
   "optionsPanelPositionDescription": "Alegeți dacă opțiunile de instrumente apar deasupra sau sub pânză.",
-  "simpleToolbarVisibilityDescription": "Controlează când apare bara de instrumente mai mică, simplificată în timp ce editează o notă.",
-  "penOnlyInputDescription": "Previne semnele accidentale din mâna ta sau mouse-ul alegând când doar intrarea de stylus poate fi desenată.",
-  "showPenOnlyToggleDescription": "Arată un întrerupător rapid doar de stylus în editor după ce Butterfly detectează un stylus.",
-  "ignorePressureDescription": "Controlează dacă presiunea stylusului modifică accidentul vascular cerebral şi acţionează în jurul valorilor inexacte ale presiunii din unele stylus.",
+  "simpleToolbarVisibilityDescription": "Stabilește când apare bara de instrumente mai mică și simplificată în timpul editării unei note.",
+  "penOnlyInputDescription": "Alege când poți desena doar cu creionul digital pentru a evita urmele accidentale lăsate de mână sau de mouse.",
+  "showPenOnlyToggleDescription": "Afișează în editor un comutator rapid pentru modul „Doar creion digital” după ce Butterfly detectează un creion digital.",
+  "ignorePressureDescription": "Stabilește dacă presiunea creionului digital modifică trăsătura și permite evitarea erorilor de măsurare a presiunii la unele creioane.",
   "moveOnGestureDescription": "Lasă gesturi multi-touch să mute pânza în loc să interacționeze cu conținutul notei.",
-  "spreadPagesDescription": "Împarte importurile în mai multe pagini pe pagini separate de note, în loc să plasezi totul pe o singură pagină.",
+  "spreadPagesDescription": "Distribuie conținutul importat din documente cu mai multe pagini pe pagini separate ale notei, în loc să îl plaseze pe o singură pagină.",
   "shear": "Șuruburi",
   "resetRotation": "Resetare rotație",
   "temporaryOnMobile": "Temporar pe mobil",
-  "cameraControlsVisibilityDescription": "Arată comenzile de mărire și rotație temporar pe mobil, ascunde-le, arată-le temporar pe toate dispozitivele sau arată-le întotdeauna. Controalele temporare dispar după 5 secunde fără a mări zooming-ul, a roti sau a interacţiona cu controalele.",
-  "zoomPanelControls": "Aspectul comenzilor camerei foto",
+  "cameraControlsVisibilityDescription": "Afișează comenzile de zoom și rotație temporar pe mobil, temporar pe toate dispozitivele, întotdeauna sau deloc. Comenzile temporare dispar după 5 secunde fără modificări de zoom, rotații sau interacțiuni cu comenzile.",
+  "zoomPanelControls": "Dispunerea comenzilor camerei",
   "zoomPanelControlsDescription": "Afișează glisoarele, câmpurile de text și butoanele independent pentru zoom și rotație. Deselectează toate opțiunile pentru a păstra doar butoanele de resetare.",
-  "zoomPanelFull": "Complet (slider, text field and buttons)",
-  "zoomPanelSliderInput": "Camp glisare si text",
-  "zoomPanelSlider": "Slider",
+  "zoomPanelFull": "Complet (glisor, câmp de text și butoane)",
+  "zoomPanelSliderInput": "Glisor și câmp de text",
+  "zoomPanelSlider": "Glisor",
   "zoomPanelInputButtons": "Câmp text și butoane",
-  "zoomPanelInput": "Camp text",
+  "zoomPanelInput": "Câmp de text",
   "zoomPanelButtons": "Butoane",
   "zoomPanelResetOnly": "Numai resetare",
   "rotationDisplay": "Afișare rotație",
-  "rotationDisplayDescription": "Alegeți când rândul de rotație apare deasupra micșorării. Acest lucru nu schimbă gesturile de rotație sau scurtăturile.",
+  "rotationDisplayDescription": "Alege când apare rândul de rotație deasupra comenzilor de zoom. Gesturile și scurtăturile de rotație rămân neschimbate.",
   "whenRotated": "Când este rotit",
-  "hidden": "Hidden",
+  "hidden": "Ascuns",
   "rotateCanvasByDragging": "Rotiți pânza prin tragere",
   "proportionalResizing": "Redimensionare proporțională",
   "keepAspectRatio": "Păstrați raportul de aspect",
-  "scaleStrokeWidths": "Grosimea conturului de scalare",
+  "scaleStrokeWidths": "Redimensionează grosimea contururilor",
   "currentView": "Vizualizare curentă",
-  "images": "Images",
+  "images": "Imagini",
   "exportAs": "Exportă ca",
   "moreOptions": "Mai multe opțiuni",
   "saveExportSelection": "Salvează selecția curentă…",
@@ -1797,14 +1811,14 @@
   "collapsePreview": "Restrânge previzualizarea",
   "expandPreview": "Extinde previzualizarea",
   "exportRegion": "Regiune",
-  "exportItems": "Exportă produsele",
-  "vectorAndPdf": "Vector & PDF",
+  "exportItems": "Elemente de exportat",
+  "vectorAndPdf": "Grafică vectorială și PDF",
   "otherImages": "Alte imagini",
   "exportEncodingOptions": "Opțiuni de codificare",
   "pngCompression": "Compresie",
   "pngFastCompression": "Rapidă",
   "pngMaximumCompression": "Maxim",
-  "webpLossless": "Compresie diminuată",
+  "webpLossless": "Compresie fără pierderi",
   "webpEncodingEffort": "Efortul de codificare",
   "webpEncodingEffortDescription": "Efortul mai mare durează mai mult şi poate produce fişiere mai mici.",
   "webpTransparencyQuality": "Calitate transparență",
@@ -1812,8 +1826,8 @@
   "allPagesInNote": "Toate paginile în notă",
   "allAreasOnPage": "Toate zonele de pe pagina curentă",
   "allAreasInNote": "Toate zonele în notă",
-  "iconExportSize": "ICO și CUR necesită o lățime și înălțime de cel mult 256. Reduceți dimensiunea sau redați rezoluția.",
-  "pvrExportSize": "RVP necesită o imagine pătrată cu dimensiuni de cel puțin 8 × 8 pixeli,",
+  "iconExportSize": "ICO și CUR necesită o lățime și o înălțime de cel mult 256 de pixeli. Redu dimensiunea sau rezoluția de randare.",
+  "pvrExportSize": "PVR necesită o imagine pătrată cu latura de cel puțin 8 pixeli, a cărei lungime în pixeli este o putere a lui 2.",
   "pdfExportSummary": "{count, plural, =1{1 pagină · Un PDF} other{{count} pagini · Un PDF}}",
   "@pdfExportSummary": {
     "placeholders": {
@@ -1822,7 +1836,7 @@
       }
     }
   },
-  "imageExportSummary": "{count, plural, =1{1 {format} image} other{{count} {format} images}}",
+  "imageExportSummary": "{count, plural, =1{1 imagine {format}} few{{count} imagini {format}} other{{count} de imagini {format}}}",
   "@imageExportSummary": {
     "placeholders": {
       "count": {

@@ -1,35 +1,35 @@
 ---
-title: Table tool
+title: Tabela
 ---
 
-Use the Table tool to add a grid of cells to the canvas. Add it from **Add → Surfaces**, select it, then tap or click an empty spot to create a table. The default table has three rows and three columns. Its initial size follows the row and column count unless you set a fixed width or height in the tool properties.
+Alatom Tabela dodajte mrežu ćelija na platno. Dodajte ga preko **Dodaj → Površine**, izaberite ga pa dodirnite prazno mesto ili kliknite na njega da biste napravili tabelu. Podrazumevana tabela ima tri reda i tri kolone. Početna veličina zavisi od broja redova i kolona, osim ako u svojstvima alata ne zadate fiksnu širinu ili visinu.
 
-## Configure the tool
+## Podešavanje alatke
 
-Select the Table tool again to open its properties. You can set the number of rows and columns, width and height, border color, stroke width and style, fill color, and whether its appearance depends on zoom. Use the [color picker](../../colors/) for border and fill colors. These settings apply to tables you create with that tool.
+Ponovo izaberite alat Tabela da biste otvorili njegova svojstva. Možete podesiti broj redova i kolona, širinu i visinu, boju ivica, širinu i stil poteza, boju ispune i zavisnost izgleda od uvećanja. Za boje ivica i ispune koristite [birač boja](../../colors/). Ova podešavanja važe za tabele koje napravite tim alatom.
 
-## Edit an existing table
+## Uređivanje postojeće tabele
 
-- Select a cell with the Table tool. Drag across cells to select a range.
-- Open a cell's context menu to insert a row above or below it, insert a column before or after it, or delete its row or column. A table must retain at least one row and one column.
-- Open **Properties** from the context menu to change the selected cell's fill, borders, row height, or column width. Changes to row height and column width affect the corresponding row or column.
-- Select a border line to edit the full line. Select the same line again to target one border segment. Open **Properties** to change its color, width, or stroke style.
-- Drag an internal border to resize adjacent rows or columns.
+- Izaberite ćeliju alatom Tabela. Prevucite preko ćelija da biste izabrali opseg.
+- Otvorite kontekstni meni ćelije da biste umetnuli red iznad ili ispod nje, kolonu pre ili posle nje ili izbrisali njen red ili kolonu. U tabeli moraju ostati bar jedan red i jedna kolona.
+- Otvorite **Svojstva** iz kontekstnog menija da biste promenili ispunu, ivice, visinu reda ili širinu kolone izabrane ćelije. Promene visine reda i širine kolone utiču na ceo odgovarajući red ili kolonu.
+- Izaberite liniju ivice da biste uredili celu liniju. Ponovo izaberite istu liniju da biste označili jedan segment ivice. Otvorite **Svojstva** da biste promenili boju, širinu ili stil poteza.
+- Prevucite unutrašnju ivicu da biste promenili veličinu susednih redova ili kolona.
 
-To change the whole table, select the table element and use its properties to change the row and column counts, border, and fill. Use the [Select tool](../select/) for moving or arranging the table with other canvas elements.
+Da biste izmenili celu tabelu, izaberite element tabele i u njegovim svojstvima promenite broj redova i kolona, ivicu i ispunu. Koristite [alat Izaberi](../select/) da biste pomerali ili raspoređivali tabelu sa drugim elementima platna.
 
-The Table tool creates a visual grid. It does not provide spreadsheet formulas or text editing inside cells; add [labels](../label/) separately if you need text over a table.
+Alat Tabela pravi vizuelnu mrežu. Ne podržava formule za tabelarne proračune ni uređivanje teksta u ćelijama. Ako vam treba tekst preko tabele, zasebno dodajte [oznake](../label/).
 
-## Configuration
+## Podešavanja
 
-These settings apply to new tables. Select an existing table to edit that element's properties.
+Ova podešavanja važe za nove tabele. Izaberite postojeću tabelu da biste uredili svojstva tog elementa.
 
-| Property        | Default               | Opis                                                                                                                                |
-| --------------- | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Rows            | 3                     | Initial number of rows.                                                                                             |
-| Columns         | 3                     | Initial number of columns.                                                                                          |
-| Širina          | 0                     | Fixed table width; `0` uses the default width based on the columns.                                                 |
-| Visina          | 0                     | Fixed table height; `0` uses the default height based on the rows.                                                  |
-| Border          | Black, solid, width 1 | Color, width, and stroke style of table borders. Non-solid styles also expose dash and gap lengths. |
-| Popuna          | Transparent           | Table background color and alpha.                                                                                   |
-| Zavisno od zuma | Off                   | Changes table creation size based on the zoom level.                                                                |
+| Svojstvo        | Podrazumevano               | Opis                                                                                                                                   |
+| --------------- | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Redovi          | 3                           | Početni broj redova.                                                                                                   |
+| Kolone          | 3                           | Početni broj kolona.                                                                                                   |
+| Širina          | 0                           | Fiksna širina tabele. Vrednost `0` koristi podrazumevanu širinu prema broju kolona.                    |
+| Visina          | 0                           | Fiksna visina tabele. Vrednost `0` koristi podrazumevanu visinu prema broju redova.                    |
+| Ivica           | Crna, puna linija, širina 1 | Boja, širina i stil poteza ivica tabele. Za isprekidane stilove dostupne su i dužine crtica i razmaka. |
+| Popuna          | Providno                    | Boja i neprozirnost pozadine tabele.                                                                                   |
+| Zavisno od zuma | Isključeno                  | Menja veličinu tabele pri pravljenju u zavisnosti od nivoa uvećanja.                                                   |

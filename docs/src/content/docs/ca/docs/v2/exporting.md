@@ -1,33 +1,33 @@
 ---
-title: Exporting
+title: Exportació
 ---
 
-Use **Export** in the Butterfly menu while a document is open. Pick a Butterfly note format when you want to preserve the note for later editing, or choose an output format to share its appearance with another app.
+Amb un document obert, tria **Exporta** al menú Butterfly. Tria un format de nota de Butterfly si vols continuar editant la nota més endavant o un format de sortida si vols compartir-ne l’aspecte amb una altra aplicació.
 
-| Format                                     | Use it for                                                                                   |
-| ------------------------------------------ | -------------------------------------------------------------------------------------------- |
-| Packaged file (`.bfly`) | A compact, editable Butterfly note.                                          |
-| Raw file (`.tbfly`)     | An editable, text based Butterfly note that works well with version control. |
-| Imatge                                     | A raster picture of the selected view or page.                               |
-| SVG                                        | A vector export of the selected view or page.                                |
-| PDF                                        | One or more pages or areas for printing or sharing.                          |
-| Xournal++                                  | Moving a copy of the note to Xournal++.                                      |
+| Format                                         | Ús recomanat                                                                                           |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Fitxer empaquetat (`.bfly`) | Una nota de Butterfly compacta i editable.                                             |
+| Fitxer brut (`.tbfly`)      | Una nota de Butterfly editable en format de text, adequada per al control de versions. |
+| Imatge                                         | Una imatge de mapa de bits de la vista o la pàgina seleccionada.                       |
+| SVG                                            | Una exportació vectorial de la vista o la pàgina seleccionada.                         |
+| PDF                                            | Una o més pàgines o àrees per imprimir o compartir.                                    |
+| Xournal++                                      | Traslladar una còpia de la nota a Xournal++.                                           |
 
-See [Storage](../storage/#supported-file-types) for more about Butterfly note files. Image, SVG, PDF, and Xournal++ exports should be treated as output copies rather than substitutes for your editable Butterfly note.
+Consulta [Emmagatzematge](../storage/#supported-file-types) per saber-ne més sobre els fitxers de notes de Butterfly. Considera les exportacions a imatge, SVG, PDF i Xournal++ com a còpies de sortida i conserva la nota editable de Butterfly.
 
-## Export an image or SVG {#export-an-image-or-svg}
+## Exportació d’una imatge o un SVG {#export-an-image-or-svg}
 
-1. Open the Butterfly menu and choose **Export → Image** or **Export → SVG**.
-2. In the preview dialog, select **View** to use the current viewport or **Page** to fit the page content.
-3. Adjust the position, size, scale, rotation, or padding if needed. Image exports also have image specific options.
-4. Choose **Export** to save the file. **Share** is offered on supported platforms.
+1. Obre el menú Butterfly i tria **Exporta → Imatge** o **Exporta → SVG**.
+2. Al diàleg de previsualització, selecciona **Vista** per fer servir la part visible del llenç o **Pàgina** per ajustar l’enquadrament al contingut de la pàgina.
+3. Ajusta la posició, la mida, l’escala, la rotació o els marges interiors si cal. Les exportacions d’imatges també tenen opcions específiques per a imatges.
+4. Tria **Exporta** per desar el fitxer. L’opció **Comparteix** està disponible a les plataformes compatibles.
 
-The pin button in this dialog adds an Export action to the document toolbar using the current settings. Selecting that action opens the export dialog again, so you can review it before saving.
+El botó de la xinxeta d’aquest diàleg afegeix una acció d’exportació a la barra d’eines del document amb la configuració actual. Quan selecciones aquesta acció, es torna a obrir el diàleg d’exportació perquè el puguis revisar abans de desar.
 
-You can also use an [area](../areas/) to define a particular region of the canvas for export.
+També pots fer servir una [àrea](../areas/) per definir una regió concreta del llenç que vulguis exportar.
 
-## Export a PDF {#export-a-pdf}
+## Exporta com a PDF {#export-a-pdf}
 
-Choose **Export → PDF**. The PDF dialog contains a list of areas to export. Add areas from the document, adjust their order and settings, and export the result. You can save the area list as a preset and reuse an existing preset later.
+Selecciona **Exporta → PDF**. El diàleg de PDF conté una llista de les àrees que s’exportaran. Afegeix àrees del document, ajusta’n l’ordre i la configuració i exporta el resultat. Pots desar la llista d’àrees com a valor predefinit i reutilitzar-la més endavant.
 
-PDF export is useful when you need fixed pages from Butterfly's infinite canvas. Set up [areas](../areas/) around the content you want on each output page before exporting.
+L’exportació a PDF és útil si necessites obtenir pàgines fixes del llenç infinit de Butterfly. Abans d’exportar, defineix [àrees](../areas/) al voltant del contingut que vulguis incloure a cada pàgina de sortida.

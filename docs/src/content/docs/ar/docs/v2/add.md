@@ -2,22 +2,22 @@
 title: إضافة
 ---
 
-The **Add** button in the document toolbar opens a searchable catalog of tools and imports. Search by name, use the category sections, or filter by pack to find an item. You can mark tools as favorites so they appear together at the top of the catalog.
+يفتح زر **إضافة** في شريط أدوات المستند فهرسًا قابلًا للبحث يضم الأدوات وخيارات الاستيراد. للعثور على عنصر، ابحث باسمه أو تصفّح الفئات أو صفِّ النتائج حسب الحزمة. يمكنك إضافة أدوات إلى المفضلة لتظهر معًا في أعلى الفهرس.
 
-## Add a tool
+## إضافة أداة
 
-Choose a tool to place it on the toolbar. Most tools become active immediately. Select the active tool again to open its properties. Drag tools on the toolbar to reorder them. See the [tool overview](../tools/) for how tools work and the individual tool guides for their settings.
+اختر أداة لوضعها على شريط الأدوات. تُفعَّل معظم الأدوات فورًا. حدّد الأداة النشطة مجددًا لفتح خصائصها. اسحب الأدوات على شريط الأدوات لإعادة ترتيبها. راجع [نظرة عامة على الأدوات](../tools/) للتعرّف على طريقة عملها، ودليل كل أداة لمعرفة إعداداتها.
 
-The catalog groups tools by what they do:
+يجمع الفهرس الأدوات حسب وظيفتها:
 
-- **Normal tools** draw or edit content on the canvas.
-- **Surface tools** create shapes, textures, [tables](../tools/table/), and other rectangular content.
-- **View tools** change how you interact with the canvas.
-- **Import tools** bring content into the document. See [Importing](../importing/).
-- **Action tools** run when selected, such as Undo or Redo. Use the play button on a catalog item to run it once without adding it to the toolbar.
+- تُستخدم **الأدوات العادية** لرسم المحتوى على اللوحة أو تحريره.
+- تُنشئ **أدوات السطح** أشكالًا وأنسجة و[جداول](../tools/table/) ومحتوى مستطيلًا آخر.
+- تغيّر **أدوات العرض** طريقة تفاعلك مع اللوحة.
+- تجلب **أدوات الاستيراد** المحتوى إلى المستند. راجع [الاستيراد](../importing/).
+- تُنفَّذ **أدوات الإجراءات** عند تحديدها، مثل التراجع والإعادة. استخدم زر التشغيل بجانب عنصر في الفهرس لتشغيله مرة واحدة دون إضافته إلى شريط الأدوات.
 
-Tools can also come from [packs](../pack/), so the available presets can differ between documents and installations.
+يمكنك أيضًا الحصول على أدوات من [الحزم](../pack/)، لذا قد تختلف الإعدادات المسبقة المتاحة من مستند إلى آخر ومن تثبيت إلى آخر.
 
-## Import content
+## استيراد المحتوى
 
-The Import section offers file, OneNote, and camera entries when available on your device. Select an entry to import once, or use its pin button to add a reusable import tool to the toolbar. Available file formats and what happens after import are covered in [Importing](../importing/).
+يقدّم قسم الاستيراد خيارات للاستيراد من ملف أو من OneNote أو من الكاميرا حسب المتاح على جهازك. حدّد خيارًا للاستيراد مرة واحدة، أو استخدم زر التثبيت الخاص به لإضافة أداة استيراد قابلة لإعادة الاستخدام إلى شريط الأدوات. يتناول قسم [الاستيراد](../importing/) صيغ الملفات المتاحة وما يحدث بعد الاستيراد.

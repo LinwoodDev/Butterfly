@@ -1,42 +1,42 @@
 ---
-title: Polygon tool
+title: Багатокутник
 ---
 
 import {Check, Trash, Polygon} from "@phosphor-icons/react";
 
-With this tool you can create custom shapes.
+Цим інструментом можна створювати довільні фігури.
 
-## Usage
+## Використання
 
-1. Click on the canvas to add the first point of the polygon.
-2. Click again to add subsequent points.
-3. Now you have three options to finish the polygon:
-   1. Click in the toolbar on the <Check className="inline-icon" /> `Finish` button. This will connect the last point to the first
-      point.
-   2. Click in the toolbar on the <Polygon className="inline-icon" /> `Submit` button. This will create the polygon without connecting
-      the last point to the first.
-   3. Change the tool. This will also create the polygon without connecting the last point to the
-      first.
-4. If you want to remove the selected point, click on the <Trash className="inline-icon" /> `Delete` button in the toolbar.
-5. To edit a point, click on it and drag it to round it off. To return to edit mode, open its [Context menu](../../context_menu) and click <Polygon className="inline-icon" /> `Edit`.
+1. Клацніть на полотні, щоб додати першу точку багатокутника.
+2. Клацайте далі, щоб додати наступні точки.
+3. Завершити багатокутник можна трьома способами:
+   1. На панелі інструментів натисніть кнопку <Polygon className="inline-icon" /> `Замкнути фігуру`. Остання точка з’єднається з першою
+      точкою.
+   2. На панелі інструментів натисніть кнопку <Check className="inline-icon" /> `Підтвердити без замикання`. Буде створено багатокутник без з’єднання
+      останньої точки з першою.
+   3. Змініть інструмент. Це також створить багатокутник без з’єднання останньої точки з
+      першою.
+4. Щоб видалити вибрану точку, натисніть кнопку <Trash className="inline-icon" /> `Delete` на панелі інструментів.
+5. Щоб відредагувати точку, натисніть і перетягніть її для заокруглення. Щоб повернутися в режим редагування, відкрийте [контекстне меню](../../context_menu) й натисніть <Polygon className="inline-icon" /> `Edit`.
 
-## Bézier Curves
+## Криві Безьє
 
-You can use this tool to create Bézier Curves which gives your shape a smooth curvature.
-To adjust the curvature around a selected point, drag on the paper until a tangent line appears.
+Цим інструментом можна створювати криві Безьє для плавних вигинів фігури.
+Щоб налаштувати кривину навколо вибраної точки, тягніть вказівник по аркушу, доки не з’явиться дотична.
 
-## Toolbar
+## Панель інструментів
 
-While in Polygon edit mode the toolbar contains the following buttons:
+У режимі редагування багатокутника на панелі інструментів є такі кнопки:
 
-* <Trash className="inline-icon" /> `Delete` - Allows you to delete the selected point of the polygon.
-* <Check className="inline-icon" /> `Finish` - Connects the last point to the first point, completing the polygon.
-* <Polygon className="inline-icon" /> `Submit` - Completes the polygon without connecting the last point to the first.
+* <Trash className="inline-icon" /> `Delete` — дає змогу видалити вибрану точку багатокутника.
+* <Polygon className="inline-icon" /> `Замкнути фігуру` — з’єднує останню точку з першою й завершує багатокутник.
+* <Check className="inline-icon" /> `Підтвердити без замикання` — завершує багатокутник без з’єднання останньої точки з першою.
 
 ## Конфігурація
 
-|   Властивість |           Типово          | Опис                                                 |
-| ------------: | :-----------------------: | :--------------------------------------------------- |
-| Ширина штриха |             5             | Ширина риски                                         |
-|         Колір |    Solid Color (Black)    | [Paint](../../paints/) used for the polygon outline. |
-| Заливка рядка | Solid Color (Transparent) | [Paint](../../paints/) used inside the polygon.      |
+|   Властивість |           Типово           | Опис                                                |
+| ------------: | :------------------------: | :-------------------------------------------------- |
+| Ширина штриха |              5             | Ширина штриха                                       |
+|         Колір |  Суцільний колір (чорний)  | [Забарвлення](../../paints/) контуру багатокутника. |
+|       Заливка | Суцільний колір (прозорий) | [Заливка](../../paints/) всередині багатокутника.   |

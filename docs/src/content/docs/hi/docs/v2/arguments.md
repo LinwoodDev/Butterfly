@@ -1,15 +1,15 @@
 ---
-title: Arguments
+title: आर्ग्युमेंट
 ---
 
-You can start the app with arguments.
+आप कमांड लाइन आर्ग्युमेंट के साथ ऐप शुरू कर सकते हैं।
 
 `butterfly.exe <Path>`
 
-Path is the path to the file you want to open.
+`Path` उस फ़ाइल का पथ है जिसे आप खोलना चाहते हैं।
 
-## Options
+## विकल्प
 
-|         Option | विवरण                                                                            |
-| -------------: | :------------------------------------------------------------------------------- |
-| `--path`, `-p` | Choose the data directory where all data of Butterfly is stored. |
+|         विकल्प | विवरण                                                     |
+| -------------: | :-------------------------------------------------------- |
+| `--path`, `-p` | वह फ़ोल्डर चुनें जहाँ Butterfly अपना सारा डेटा सेव करेगा। |

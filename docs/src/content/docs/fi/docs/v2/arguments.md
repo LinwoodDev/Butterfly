@@ -2,14 +2,14 @@
 title: Argumentit
 ---
 
-Voit aloittaa sovelluksen parametreilla.
+Voit käynnistää sovelluksen argumenteilla.
 
 `butterfly.exe <Path>`
 
-Polku on polku tiedostoon, jonka haluat avata.
+Anna avattavan tiedoston polku.
 
 ## Valinnat
 
-|        Valinta | Kuvaus                                                                             |
-| -------------: | :--------------------------------------------------------------------------------- |
-| `--path`, `-p` | Valitse datahakemisto, jossa kaikki Butterfly tiedot tallennetaan. |
+|        Valinta | Kuvaus                                                                           |
+| -------------: | :------------------------------------------------------------------------------- |
+| `--path`, `-p` | Valitse datakansio, johon kaikki Butterflyn tiedot tallennetaan. |

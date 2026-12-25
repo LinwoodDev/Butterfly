@@ -2,78 +2,78 @@
 title: İş birliği
 ---
 
-:::caution[🧪 Experiment]
+:::caution[🧪 Deneysel özellik]
 
-This feature is behind an experiment flag. Read more [here](/community/nightly#experiments).
-Everything in this section is subject to change.
+Bu özelliği kullanmak için deneysel özellikler bölümünden etkinleştirmeniz gerekir. Ayrıntılar için [buraya](/community/nightly#experiments) bakın.
+Bu bölümde açıklanan her şey değişebilir.
 
 :::
 
 ## Giriş
 
-Since the 2.0 beta version, Butterfly supports collaboration. This means that you can edit the same file with multiple people at the same time. This is useful if you want to work together on a document.
+Butterfly, 2.0 beta sürümünden bu yana iş birliğini destekler. Böylece birden fazla kişi aynı dosyayı aynı anda düzenleyebilir. Bu özellik, bir belge üzerinde birlikte çalışmak istediğinizde kullanışlıdır.
 
-## Collaboration options
+## İş birliği seçenekleri
 
-Open **Collaboration options** from **Settings → Behaviors**, or use the gear button when starting, joining, or viewing a collaboration session. Choose **Save as default** to use your choices in future sessions, or **Save for this session** to override them for the current connection.
+**Ayarlar → Davranışlar** bölümünden **İş birliği seçenekleri** ekranını açın veya bir iş birliği oturumu başlatırken, oturuma katılırken ya da oturumu görüntülerken dişli düğmesini kullanın. Seçimlerinizi sonraki oturumlarda da kullanmak için **Varsayılan olarak kaydet**, yalnızca mevcut bağlantıda geçerli kılmak için **Bu oturum için kaydet** seçeneğini belirleyin.
 
-- **Sync toolbar** shares toolbar changes. It is off by default.
-- **Sync current page** follows page navigation. It is off by default, so participants can work on different pages. Edits still update the page on which they were made.
-- **Sync current area** follows area navigation when **Sync current page** is enabled. It is off by default.
-- **Show collaborator cursors** and **Show live previews** control the presence you see on your current page. Both are on by default. Hiding live previews can improve performance on slower devices.
+- **Araç çubuğunu eşitle**, araç çubuğundaki değişiklikleri diğer katılımcılarla paylaşır. Varsayılan olarak kapalıdır.
+- **Geçerli sayfayı eşitle**, sayfalar arasındaki geçişleri izler. Katılımcıların farklı sayfalarda çalışabilmesi için varsayılan olarak kapalıdır. Düzenlemeler her durumda yapıldıkları sayfaya uygulanır.
+- **Geçerli alanı eşitle**, **Geçerli sayfayı eşitle** etkinken alanlar arasındaki geçişleri izler. Varsayılan olarak kapalıdır.
+- **Katılımcıların imleçlerini göster** ve **Canlı önizlemeleri göster** seçenekleri, geçerli sayfada diğer katılımcıların hangi hareketlerini görebileceğinizi belirler. Her ikisi de varsayılan olarak açıktır. Canlı önizlemeleri gizlemek daha yavaş cihazlarda performansı artırabilir.
 
-Toolbar, page, and area synchronization require both the sender and receiver to enable the corresponding option. Session overrides end when you stop the connection.
+Araç çubuğu, sayfa ve alan eşitlemesi için hem gönderenin hem de alıcının ilgili seçeneği etkinleştirmesi gerekir. Oturuma özel ayarlar, bağlantıyı sonlandırdığınızda geçerliliğini yitirir.
 
 ## Swamp
 
-Swamp is a protocol that allows you to share your document with other people by using a remote server. This is useful if the other person is not in the same network as you. The server will just be a proxy for the connection and cannot read the data since it is all end-to-end encrypted.
+Swamp, uzak bir sunucu üzerinden belgenizi başkalarıyla paylaşmanızı sağlayan bir protokoldür. Bu yöntem, diğer kişi sizinle aynı ağda değilse kullanışlıdır. Sunucu yalnızca bağlantıya aracılık eder. Tüm veriler uçtan uca şifrelendiği için sunucu bunları okuyamaz.
 
-### Setup Swamp
+### Swamp kurulumu
 
-Create a swamp server by visiting the [swamp website](https://swamp.linwood.dev).
-Now enter the URL of the server in the collaboration view. The URL should look like this: `wss://example.com` or `ws://example.com`. Please note that only secure connections are allowed on the web. Please also make sure that the server is reachable from the internet.
+[Swamp web sitesini](https://swamp.linwood.dev) ziyaret ederek bir Swamp sunucusu oluşturun.
+Şimdi iş birliği ekranına sunucunun URL’sini girin. URL şu biçimde olmalıdır: `wss://example.com` veya `ws://example.com`. Web sürümünde yalnızca güvenli bağlantılara izin verildiğini unutmayın. Ayrıca sunucuya internetten erişilebildiğinden emin olun.
 
-Now you can just click on `Start` to start the server. With the given link you can share the document with other people. They can just enter the link in the connect dialog and click on `Connect`. This will connect them to the server and they will be able to edit the document.
+Artık sunucuyu başlatmak için `Başlat` düğmesine tıklayabilirsiniz. Size verilen bağlantıyla belgeyi başkalarıyla paylaşabilirsiniz. Diğer katılımcıların bu adresi bağlantı iletişim kutusuna girip `Bağlan` düğmesine tıklaması yeterlidir. Böylece sunucuya bağlanıp belgeyi düzenleyebilirler.
 
-Butterfly tries to join as a guest when you click **Connect** or open an invite link. If the server requires authentication, Butterfly opens a dialog for your access token.
+**Bağlan** düğmesine tıkladığınızda veya bir davet bağlantısını açtığınızda Butterfly konuk olarak katılmayı dener. Sunucu kimlik doğrulaması gerektiriyorsa Butterfly erişim belirtecinizi girmeniz için bir iletişim kutusu açar.
 
-Hosting can require a token with permission to create rooms. To require a token for hosting and allow guests to join, configure an authentication source and set `SWAMP_AUTH_REQUIRE_CONNECTION=false` and `SWAMP_AUTH_REQUIRE_CREATE=true`. See the [Swamp authentication settings](https://swamp.linwood.dev/docs/v1/setup/#authentication).
+Oturum başlatmak için oda oluşturma iznine sahip bir belirteç gerekebilir. Oturum başlatırken belirteç istenmesi ve konukların katılabilmesi için bir kimlik doğrulama kaynağı yapılandırıp `SWAMP_AUTH_REQUIRE_CONNECTION=false` ve `SWAMP_AUTH_REQUIRE_CREATE=true` ayarlarını kullanın. [Swamp kimlik doğrulama ayarlarına](https://swamp.linwood.dev/docs/v1/setup/#authentication) bakın.
 
-Use **Remember token for this server** to keep a token in secure storage after a successful connection. Butterfly remembers hosting and joining tokens separately. To forget a token, clear the checkbox the next time you connect with it. Invite links do not include access tokens.
+Başarıyla bağlandıktan sonra belirteci güvenli depolama alanında tutmak için **Bu sunucu için belirteci hatırla** seçeneğini kullanın. Butterfly oturum başlatma ve oturuma katılma belirteçlerini ayrı ayrı saklar. Kaydedilen bir belirteci silmek için o belirteçle bir sonraki bağlantınızda onay kutusunun işaretini kaldırın. Davet bağlantıları erişim belirteçlerini içermez.
 
 ## WebSocket
 
-Butterfly uses a WebSocket server that will be hosted on your computer. This server needs to be accessible from the internet or your local network. The client will connect to this server. The server syncs all changes and events with all clients.
+Butterfly, bilgisayarınızda çalışan bir WebSocket sunucusu kullanır. Sunucuya internetten veya yerel ağınızdan erişilebilmelidir. İstemci bu sunucuya bağlanır. Sunucu tüm değişiklikleri ve olayları tüm istemcilerle eşitler.
 
-### Setup the server
+### Sunucuyu ayarlama
 
 :::note
 
-This server feature is not available on the web.
+Web sürümünde sunucu başlatılamaz.
 
 :::
 
-Firstly, enable the collaboration experiment in the settings. After that, open the document you want to share. Then click on the share button in the top-left corner, to the right of the title. This will open a dialog. Click on `Start server`.
+Önce ayarlardan deneysel iş birliği özelliğini etkinleştirin. Ardından paylaşmak istediğiniz belgeyi açın. Sol üst köşede başlığın sağındaki paylaş düğmesine tıklayın. Bir iletişim kutusu açılır. `Sunucuyu başlat` düğmesine tıklayın.
 
-By default, the server will be hosted on all interfaces on port `28005`. You can change this in the dialog. You need to make sure that this server is accessible to the client.
-In the local network this should work out of the box. If you want to access the server from the internet, you need to forward the port in your router. You can find more information about this [here](https://en.wikipedia.org/wiki/Port_forwarding/).
+Sunucu varsayılan olarak tüm ağ arayüzlerinde `28005` numaralı bağlantı noktasını dinler. Bu ayarı iletişim kutusundan değiştirebilirsiniz. İstemcinin sunucuya erişebildiğinden emin olun.
+Yerel ağda bunun için genellikle ek bir ayar gerekmez. Sunucuya internetten erişmek istiyorsanız yönlendiricinizde bağlantı noktası yönlendirmeyi ayarlamanız gerekir. Bu konuda daha fazla bilgiyi [burada](https://en.wikipedia.org/wiki/Port_forwarding/) bulabilirsiniz.
 
-If you cannot forward the port, you can use a service like [ngrok](https://ngrok.com/). This will create a tunnel to your local server. This is useful if you want to share the document with other people.
+Bağlantı noktasını yönlendiremiyorsanız [ngrok](https://ngrok.com/) gibi bir hizmet kullanabilirsiniz. Bu hizmet, yerel sunucunuza bir tünel açar. Belgeyi başkalarıyla paylaşmak istediğinizde bu yöntem işinize yarar.
 
-For ngrok the command would look like this:
+ngrok için komut şöyle görünür:
 
 ```bash
 ngrok http 28005
 ```
 
-### Connect to the server
+### Sunucuya bağlanma
 
-Now you need to connect to the server. To do this, go to the home page and click on the plus button like you would create a new document. There you will see a new menu item called `Connect`.
+Şimdi sunucuya bağlanmanız gerekir. Bunun için ana sayfaya gidip yeni bir belge oluştururken yaptığınız gibi artı düğmesine tıklayın. Menüde `Bağlan` adlı yeni bir seçenek göreceksiniz.
 
-Click on this and you will see a dialog. Enter the connection URL here.
-If you are in the same network, you can use the local IP address of the computer where the server is running.
-The URL should look like this: `ws://{ip}:28005`. Replace `{ip}` with the IP address of the computer. You can find the IP address with the command `ipconfig` on Windows or `ifconfig` on Linux. On Android you can find the IP address in the Wi‑Fi settings.
+Bu seçeneğe tıkladığınızda bir iletişim kutusu açılır. Bağlantı URL’sini buraya girin.
+Aynı ağdaysanız sunucunun çalıştığı bilgisayarın yerel IP adresini kullanabilirsiniz.
+URL şu biçimde olmalıdır: `ws://{ip}:28005`. `{ip}` yerine bilgisayarın IP adresini yazın. IP adresini Windows’ta `ipconfig`, Linux’ta ise `ifconfig` komutuyla öğrenebilirsiniz. Android’de IP adresini Wi-Fi ayarlarında bulabilirsiniz.
 
-If you are not in the same network, you need to use the public IP address of the computer. You can find this by searching for `what is my IP` in your favorite search engine. The URL should look like the one above, but with the public IP address.
+Aynı ağda değilseniz bilgisayarın genel IP adresini kullanmanız gerekir. Bunu öğrenmek için tercih ettiğiniz arama motorunda `IP adresim nedir` diye aratabilirsiniz. URL yukarıdaki örnekle aynı biçimde olmalı, ancak genel IP adresini içermelidir.
 
-If you use ngrok, the setup is a bit different. Replace the `https` with `wss` and add the port `:28005` at the end. The URL should look like this: `wss://{random}:28005`. Replace the random part with the part that ngrok gives you.
+ngrok kullanıyorsanız kurulum biraz farklıdır. `https` yerine `wss` yazın ve adresin sonuna `:28005` bağlantı noktasını ekleyin. URL şu biçimde olmalıdır: `wss://{random}:28005`. Rastgele oluşturulan kısmı ngrok’un size verdiği değerle değiştirin.

@@ -1,23 +1,22 @@
 ---
-title: Ruler tool
+title: 标尺工具
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 可开关的工具]
 
-This is a special tool.
-You can't select it and it gets toggled if you click on it.
+这是一种特殊工具。无法选中此工具。每次点击都会切换其开关状态。
 
 :::
 
-Click the Ruler tool to show a ruler over the canvas; click it again to hide it. When the pointer is over the ruler, drawing input snaps to the nearer ruler edge. This makes it easier to draw a straight line with another drawing tool.
+点击直尺工具即可在画布上显示直尺，再次点击即可隐藏。当指针位于直尺上时，笔迹会吸附到直尺较近的一边。这样就能更轻松地用其他绘图工具画直线。
 
-Drag the ruler to move it. Rotate it with a touch gesture or with the secondary mouse button while dragging. The angle control in the ruler's properties lets you enter an exact rotation. Rotation snaps near quarter turns to help align the ruler horizontally or vertically.
+拖动标尺即可移动。使用触控手势或按住鼠标次键拖动即可旋转直尺。可以在直尺属性的角度控件中输入精确的旋转角度。旋转角度接近 90° 的倍数时，直尺会自动吸附到该角度，方便水平或垂直对齐。
 
 ## 配置
 
-| 属性 | 默认设置 | 描述                                                                        |
-| -- | ---- | ------------------------------------------------------------------------- |
-| 大小 | 100  | The ruler's height.                                       |
-| 背景 | 未设置  | Fill color of the ruler; uses the theme when unset.       |
-| 前景 | 未设置  | Color of the ruler marks; chosen for contrast when unset. |
-| 角度 | 0°   | Runtime angle control shown while the ruler is active.    |
+| 属性 | 默认设置 | 描述                        |
+| -- | ---- | ------------------------- |
+| 大小 | 100  | 标尺的高度。                    |
+| 背景 | 未设置  | 直尺的填充色。未设置时使用主题颜色。        |
+| 前景 | 未设置  | 直尺刻度的颜色。未设置时会自动选择对比鲜明的颜色。 |
+| 角度 | 0°   | 启用直尺时显示的角度调节控件。           |

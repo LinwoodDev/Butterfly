@@ -1,23 +1,23 @@
 ---
-title: Neu
+title: Hinzufügen
 ---
 
-The **Add** button in the document toolbar opens a searchable catalog of tools and imports. Search by name, use the category sections, or filter by pack to find an item. You can mark tools as favorites so they appear together at the top of the catalog.
+Über **Hinzufügen** in der Werkzeugleiste des Dokuments öffnen Sie einen durchsuchbaren Katalog mit Werkzeugen und Importmöglichkeiten. Suchen Sie nach einem Namen, durchsuchen Sie die Kategorien oder filtern Sie nach Paket. Markieren Sie Werkzeuge als Favoriten, damit sie gemeinsam ganz oben im Katalog erscheinen.
 
-## Add a tool
+## Werkzeug hinzufügen
 
-Choose a tool to place it on the toolbar. Most tools become active immediately. Select the active tool again to open its properties. Drag tools on the toolbar to reorder them. See the [tool overview](../tools/) for how tools work and the individual tool guides for their settings.
+Wählen Sie ein Werkzeug aus, um es der Werkzeugleiste hinzuzufügen. Die meisten Werkzeuge sind sofort aktiv. Wählen Sie das aktive Werkzeug erneut aus, um seine Eigenschaften zu öffnen. Ziehen Sie die Werkzeuge in der Werkzeugleiste an die gewünschte Position. Die [Werkzeugübersicht](../tools/) erklärt die Funktionsweise der Werkzeuge. Die jeweiligen Anleitungen beschreiben die Einstellungen.
 
-The catalog groups tools by what they do:
+Der Katalog ordnet die Werkzeuge nach ihrer Funktion.
 
-- **Normal tools** draw or edit content on the canvas.
-- **Surface tools** create shapes, textures, [tables](../tools/table/), and other rectangular content.
-- **View tools** change how you interact with the canvas.
-- **Import tools** bring content into the document. See [Importing](../importing/).
-- **Action tools** run when selected, such as Undo or Redo. Use the play button on a catalog item to run it once without adding it to the toolbar.
+- Mit **Standardwerkzeugen** zeichnen oder bearbeiten Sie Inhalte auf der Leinwand.
+- Mit **Flächenwerkzeugen** erstellen Sie Formen, Texturen, [Tabellen](../tools/table/) und andere rechteckige Inhalte.
+- **Ansichtswerkzeuge** ändern die Bedienung der Leinwand.
+- **Importwerkzeuge** fügen Inhalte in das Dokument ein. Weitere Informationen finden Sie unter [Importieren](../importing/).
+- **Aktionswerkzeuge** wie „Rückgängig“ oder „Wiederherstellen“ führen ihre Aktion sofort bei der Auswahl aus. Über die Wiedergabeschaltfläche eines Katalogeintrags können Sie ihn einmal ausführen, ohne ihn zur Werkzeugleiste hinzuzufügen.
 
-Tools can also come from [packs](../pack/), so the available presets can differ between documents and installations.
+Werkzeuge können auch aus [Paketen](../pack/) stammen. Deshalb unterscheiden sich die verfügbaren Voreinstellungen je nach Dokument und Installation.
 
-## Import content
+## Inhalte importieren
 
-The Import section offers file, OneNote, and camera entries when available on your device. Select an entry to import once, or use its pin button to add a reusable import tool to the toolbar. Available file formats and what happens after import are covered in [Importing](../importing/).
+Im Abschnitt „Importieren“ finden Sie je nach Gerät Einträge für Dateien, OneNote und die Kamera. Wählen Sie einen Eintrag für einen einmaligen Import aus oder heften Sie ihn als wiederverwendbares Importwerkzeug an die Werkzeugleiste an. Unter [Importieren](../importing/) erfahren Sie, welche Dateiformate unterstützt werden und was nach dem Import geschieht.

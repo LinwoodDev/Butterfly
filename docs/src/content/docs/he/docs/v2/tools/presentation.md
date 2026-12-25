@@ -2,29 +2,29 @@
 title: מצגת
 ---
 
-The Presentation tool animates the camera across a page. You can move and zoom the view between keyframes, pause at breakpoints, and play the result as a presentation. Add the tool from **Add**, then select it to open the presentation toolbar.
+כלי המצגת מנפיש את תנועת המצלמה ברחבי העמוד. אפשר להזיז את התצוגה ולשנות את הזום בין תמונות מפתח, להשהות בנקודות עצירה ולהפעיל את התוצאה כמצגת. הוסיפו את הכלי דרך **הוספה** ואז בחרו בו כדי לפתוח את סרגל הכלים של המצגת.
 
-## Create an animation
+## יצירת הנפשה
 
-1. Open the animation menu in the presentation toolbar and choose **Create**. Give the animation a name.
-2. Move to a frame on the timeline. Position and zoom the canvas where you want the camera to be at that point.
-3. Open the **Keyframe** menu. Add a camera keyframe to record the current position and zoom. Add more keyframes at later frames to create movement between them.
-4. Use **Play** to preview the animation and **Stop** to return to its start. The timeline and frame field let you jump to a specific frame.
+1. פתחו את תפריט ההנפשה בסרגל הכלים של המצגת ובחרו **יצירה**. תנו להנפשה שם.
+2. עברו לתמונה בציר הזמן. כוונו את מיקום משטח הציור ואת רמת הזום בהתאם לתצוגת המצלמה הרצויה בשלב זה.
+3. פתחו את התפריט **תמונת מפתח**. הוסיפו תמונת מפתח למצלמה כדי לשמור את המיקום והזום הנוכחיים. הוסיפו עוד תמונות מפתח בהמשך ציר הזמן כדי ליצור תנועה ביניהן.
+4. בחרו **הפעלה** לתצוגה מקדימה של ההנפשה ו**עצירה** לחזרה לתחילתה. ציר הזמן ושדה מספר התמונה מאפשרים לדלג ישירות לתמונה מסוימת.
 
-The Keyframe menu can also record only **Position** or **Zoom**. A **Breakpoint** pauses playback at that frame. Remove an unwanted key from the same menu after selecting its frame.
+בתפריט תמונת המפתח אפשר גם לשמור רק **מיקום** או רק **זום**. **נקודת עצירה** משהה את ההפעלה בתמונה זו. כדי להסיר מפתח מיותר בחרו בתמונה המתאימה והסירו אותו מאותו תפריט.
 
-## Adjust and present
+## התאמה והצגה
 
-Use the animation menu to duplicate, rename, or delete an animation. The settings menu controls **FPS** (frames per second), the current frame, and the animation's duration. A longer duration gives you more frames to work with; FPS controls playback speed.
+בתפריט ההנפשה אפשר לשכפל הנפשה, לשנות את שמה או למחוק אותה. תפריט ההגדרות מאפשר לקבוע את ערך ה־**FPS** (תמונות לשנייה), את התמונה הנוכחית ואת משך ההנפשה. הארכת משך ההנפשה מוסיפה תמונות לעבודה. ערך ה־FPS קובע את מהירות ההפעלה.
 
-Open the presentation menu and choose **Play** to enter presentation mode. Butterfly shows the available controls before starting and offers a full-screen option. The same menu can export the animation to PDF using its camera positions and breakpoints. For other output formats, see [Exporting](../../exporting/).
+פתחו את תפריט המצגת ובחרו **הפעלה** כדי להיכנס למצב מצגת. לפני ההתחלה Butterfly מציג את אמצעי השליטה הזמינים ומציע אפשרות למסך מלא. מאותו תפריט אפשר לייצא את ההנפשה ל־PDF לפי מיקומי המצלמה ונקודות העצירה שלה. לפורמטים נוספים לפלט ראו [ייצוא](../../exporting/).
 
-## Animation settings
+## הגדרות הנפשה
 
-Animation settings are available after you select the tool:
+הגדרות ההנפשה זמינות לאחר בחירת הכלי:
 
-| Setting   | Default    | תיאור                                                                               |
-| --------- | ---------- | ----------------------------------------------------------------------------------- |
-| FPS       | 24         | Frames played each second.                                          |
-| משך       | 250 frames | Total length of the animation timeline.                             |
-| Keyframes | ללא        | Camera position, zoom, and breakpoints recorded at selected frames. |
+| הגדרה       | ברירת מחדל | תיאור                                                                    |
+| ----------- | ---------- | ------------------------------------------------------------------------ |
+| FPS         | 24         | מספר התמונות המוצגות בכל שנייה.                          |
+| משך         | 250 תמונות | האורך הכולל של ציר הזמן של ההנפשה.                       |
+| תמונות מפתח | ללא        | מיקום המצלמה, הזום ונקודות העצירה שנשמרו בתמונות שנבחרו. |

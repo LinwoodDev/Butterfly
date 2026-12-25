@@ -11,53 +11,53 @@ import {Wrench,
 	Trash,
 	ArrowLeft,
 	ArrowRight
-	
+
 } from "@phosphor-icons/react";
 import logo from '/public/img/logo.svg';
 
-To edit the background of a page, click on the <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly button and then select <Image className="inline-icon"/> Background. On a computer, you can also use the shortcut `Ctrl+B`.
+Để chỉnh sửa nền trang, nhấp nút <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly rồi chọn <Image className="inline-icon"/> Nền. Trên máy tính, bạn cũng có thể dùng phím tắt `Ctrl+Shift+B`.
 
-Backgrounds can be composed of multiple background layers, which are drawn on top of each other.
+Nền có thể gồm nhiều lớp vẽ chồng lên nhau.
 
-For a pattern limited to a rectangular part of the canvas, use the [Texture tool](../tools/texture/). For patterns inside pen or shape strokes and fills, see [Paints](../paints/).
+Để giới hạn họa tiết trong một phần hình chữ nhật của vùng vẽ, hãy dùng [công cụ Kết cấu](../tools/texture/). Để dùng họa tiết cho nét và phần tô của bút hoặc hình dạng, xem [Cách tô](../paints/).
 
-## Configuring Background Layers
+## Thiết lập lớp nền
 
-On the Background screen, the first set of tabs shows the layers of the background.
+Trên màn hình Nền, nhóm thẻ đầu tiên hiển thị các lớp nền.
 
-To add a new layer, use the <Plus className="inline-icon"/> button.
+Dùng nút <Plus className="inline-icon"/> để thêm lớp mới.
 
-To delete the selected layer, use the <Trash className="inline-icon"/> button.
+Dùng nút <Trash className="inline-icon"/> để xóa lớp đã chọn.
 
-To reorder the layers, use the <ArrowLeft className="inline-icon"/> and <ArrowRight className="inline-icon"/> buttons. Layers are drawn from left to right, so layers on the right will appear on top of layers on the left.
+Dùng các nút <ArrowLeft className="inline-icon"/> và <ArrowRight className="inline-icon"/> để sắp xếp lại lớp. Ứng dụng vẽ các lớp từ trái sang phải nên các lớp bên phải sẽ nằm trên các lớp bên trái.
 
-## Background Layer Types
+## Các loại lớp nền
 
-There are two types of background layers: Patterns and Images/SVGs.
+Có hai loại lớp nền là họa tiết và hình ảnh/SVG.
 
-### Pattern Layers \{#pattern-layers\}
+### Lớp họa tiết \{#pattern-layers\}
 
-There are many different pattern templates available that you can choose from. After selecting a pattern template, you can configure the following:
+Có nhiều mẫu họa tiết khác nhau để bạn lựa chọn. Sau khi chọn mẫu họa tiết, bạn có thể cấu hình các mục sau.
 
 #### Nền
 
-- Color - The color of the background of the pattern.
-- Alpha - The alpha/opacity of the background of the pattern.
+- Màu - Màu nền của họa tiết.
+- Độ mờ đục - Giá trị alpha của nền họa tiết.
 
-#### Horizontal / Vertical
+#### Ngang / Dọc
 
-These sections allow you to configure the appearance of grid lines.
+Các mục này cho phép bạn điều chỉnh hình thức của đường lưới.
 
-- Color - The color of the grid lines.
-- Alpha - The alpha/opacity of the grid lines.
-- Width - The distance between grid lines.
-- Count - The number of grid lines in a group. To prevent grouping, use `1`.
-- Space - The distance between each group of grid lines.
-- Stroke Width - The thickness/weight of the grid lines.
+- Màu - Màu của đường lưới.
+- Độ mờ đục - Giá trị alpha của đường lưới.
+- Chiều rộng - Khoảng cách giữa các đường lưới.
+- Số lượng - Số đường lưới trong một nhóm. Để không nhóm các đường, dùng `1`.
+- Khoảng trống - Khoảng cách giữa các nhóm đường lưới.
+- Chiều rộng nét - Độ dày của đường lưới.
 
-For example, to create sheet music staffs, you can use the following configuration:
-`Width: 40`, `Count: 5`, `Space: 80`
+Ví dụ, để tạo khuông nhạc, bạn có thể dùng cấu hình sau.
+`Chiều rộng: 40`, `Số lượng: 5`, `Khoảng trống: 80`
 
-### Image & SVG Layers
+### Lớp hình ảnh và SVG
 
-These background layer types allow you to upload an image and use it as background for the page. Images will be tiled on the canvas, and you can configure the scale of the image to make the tiles larger or smaller. To place an image as a movable canvas element instead, see [Importing](../importing/).
+Các loại lớp nền này cho phép bạn tải ảnh lên và dùng làm nền trang. Ảnh sẽ được lát lặp lại trên vùng vẽ. Bạn có thể điều chỉnh tỉ lệ ảnh để tăng hoặc giảm kích thước từng ô. Để đặt hình ảnh dưới dạng phần tử có thể di chuyển trên vùng vẽ, xem [Nhập dữ liệu](../importing/).

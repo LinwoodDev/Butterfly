@@ -2,38 +2,37 @@
 title: "Construiți-vă propriul"
 ---
 
-1. Install git and the Flutter version specified in `app/pubspec.yaml`
+1. Instalează Git și versiunea Flutter indicată în `app/pubspec.yaml`
 2. Clonează depozitul
 3. Navigați în directorul de aplicații
-4. Folosiți instrumentul flutter pentru a compila aplicația
+4. Compilează aplicația cu Flutter
    - `flutter build apk`
    - `flutter build appbundle`
-   - `flutter build web --wasm --no-deprecated-js-interop --release --no-web-resources-cdn`, then
-     `dart pub get -C ../tools` and `dart run ../tools/build_web_service_worker.dart` to enable offline loading
+   - [Compilare pentru web cu suport pentru OneNote și funcționare offline](/downloads/selfhosting#simple-server)
    - `flutter build linux`
    - `flutter build windows`
    - `flutter build ios --release --no-codesign`\
-     after that, create a folder named "Payload", copy Runner.app into it and zip the payload folder. Then rename ".zip" to ".ipa".
+   apoi creează un dosar numit „Payload”, copiază Runner.app în el și arhivează dosarul Payload în format ZIP. Schimbă apoi extensia „.zip” în „.ipa”.
 5. Fișierele compilate sunt în directorul de construcții
 
-## Offline builds
+## Compilări offline
 
-The packaging helper separates preparing dependencies online from building with
-local dependencies. It supports Android, Linux, Windows, macOS, iOS, and web from
-one Dart command. Install the Flutter version specified in `app/pubspec.yaml` and
-[rustup](https://rustup.rs), plus the tools for your target:
+Utilitarul de împachetare separă pregătirea online a dependențelor de compilarea cu
+dependențe locale. Acceptă Android, Linux, Windows, macOS, iOS și web printr-o
+singură comandă Dart. Instalează versiunea Flutter indicată în `app/pubspec.yaml` și
+[rustup](https://rustup.rs), plus uneltele necesare pentru platforma țintă:
 
-| `--platform` | Build host               | Additional prerequisites                                                          | Output under `app/build/`                                             |
-| ------------ | ------------------------ | --------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| `android`    | Linux, Windows, or macOS | Java and Android SDK with accepted licenses                                       | `app/outputs/flutter-apk/app-<flavor>-release.apk`                    |
-| `linux`      | Linux                    | Flutter's Linux development libraries, CMake, Ninja, Clang, and libsecret headers | `linux/<arch>/<flavor>/release/bundle/`                               |
-| `windows`    | Ferestre                 | Visual Studio's Flutter desktop build tools                                       | `windows/<arch>/<flavor>/runner/Release/`                             |
-| `macos`      | macOS                    | Xcode and the project's Apple dependency tooling                                  | `macos/Build/Products/Release/butterfly.app`                          |
-| `ios`        | macOS                    | Xcode and the project's Apple dependency tooling                                  | `ios/iphoneos/Runner.app` (unsigned)               |
-| `web`        | Linux, Windows, or macOS | `wasm-pack` on PATH                                                               | `web/`, including the OneNote Wasm library and offline service worker |
+| `--platform` | Sistem gazdă pentru compilare | Cerințe suplimentare                                                                              | Rezultat în `app/build/`                                                                                 |
+| ------------ | ----------------------------- | ------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `android`    | Linux, Windows sau macOS      | Java și Android SDK cu licențele acceptate                                                        | `app/outputs/flutter-apk/app-<flavor>-release.apk`                                                       |
+| `linux`      | Linux                         | Bibliotecile Flutter pentru dezvoltare pe Linux, CMake, Ninja, Clang și fișierele antet libsecret | `linux/<arch>/<flavor>/release/bundle/`                                                                  |
+| `windows`    | Windows                       | Uneltele Visual Studio pentru compilarea aplicațiilor desktop Flutter                             | `windows/<arch>/<flavor>/runner/Release/`                                                                |
+| `macos`      | macOS                         | Xcode și uneltele proiectului pentru gestionarea dependențelor Apple                              | `macos/Build/Products/Release/butterfly.app`                                                             |
+| `ios`        | macOS                         | Xcode și uneltele proiectului pentru gestionarea dependențelor Apple                              | `ios/iphoneos/Runner.app` (nesemnat)                                                  |
+| `web`        | Linux, Windows sau macOS      | `wasm-pack` 0.15.0 în PATH                                        | `web/`, inclusiv biblioteca Wasm pentru OneNote și componenta service worker pentru funcționarea offline |
 
-Run these commands from the repository root, choosing the same platform for both
-steps. If omitted, `--platform` defaults to the host OS:
+Rulează comenzile din rădăcina depozitului, alegând aceeași platformă pentru ambele
+etape. Dacă omiți `--platform`, se folosește implicit sistemul de operare gazdă:
 
 ```sh
 # Network access is needed for this step, including an initial release build.
@@ -44,56 +43,56 @@ dart tools/build_offline.dart prepare --platform android --flavor production
 dart tools/build_offline.dart build --platform android
 ```
 
-For example, use `--platform linux` for a Linux desktop bundle or `--platform web`
-for the web app. Use `--flavor nightly` for the nightly app; production is the
-default. The build command remembers the prepared flavor and architectures;
-changing them requires preparing again.
+De exemplu, folosește `--platform linux` pentru un pachet desktop Linux sau `--platform web`
+pentru aplicația web. Folosește `--flavor nightly` pentru versiunea nightly. Implicit se compilează varianta
+de producție. Comanda de compilare reține varianta și arhitecturile pregătite.
+Dacă le schimbi, trebuie să repeți pregătirea.
 
-Additional `--dart-define=KEY=VALUE` options are remembered too. The build command
-also accepts `--analyze-size` and `--code-size-directory` for size reports.
+Se rețin și opțiunile suplimentare `--dart-define=KEY=VALUE`. Comanda de compilare
+acceptă și `--analyze-size` și `--code-size-directory` pentru rapoarte de dimensiune.
 
-Android includes ARMv7, ARM64, and x86_64 by default. Pass
-`--target-platform android-arm64` to prepare a smaller APK. Linux and Windows
-default to the host architecture. Linux also accepts an explicit matching target,
-such as `--target-platform linux-arm64` on an ARM64 host. Windows uses the host
-architecture selected by Flutter. macOS prepares both Intel and Apple Silicon
-libraries, and iOS builds for ARM64 devices without code signing. The web build
-also prepares Rust nightly with `rust-src` for the OneNote Wasm compilation.
+Pe Android se includ implicit ARMv7, ARM64 și x86_64. Transmite
+`--target-platform android-arm64` pentru a pregăti un APK mai mic. Linux și Windows
+folosesc implicit arhitectura gazdei. Pe Linux poți indica explicit și o țintă compatibilă,
+precum `--target-platform linux-arm64` pe o gazdă ARM64. Pe Windows se folosește arhitectura
+gazdei selectată de Flutter. Pentru macOS se pregătesc biblioteci atât pentru Intel, cât și pentru Apple Silicon,
+iar pentru iOS se compilează fără semnarea codului pentru dispozitive ARM64. Compilarea web
+folosește versiunea fixată a uneltelor Rust ale analizorului cu ținta `wasm32-unknown-unknown`.
 
-Dependencies are stored in `.offline-build/<platform>`, including a private Pub
-cache, Cargo cache, PDFium archives where used, and Android's Gradle cache.
-Use `--cache-dir /path/to/cache` on both commands to choose another location.
-Flutter and native SDK components, installed Rust toolchains, and native build
-tool caches remain in their installed locations. Keep these, the prepared cache,
-checkout, and platform build directories on the same machine between the two
-steps. Apple builds also need their prepared CocoaPods/Swift package dependencies;
-web builds need the prepared `wasm-pack` tools and their cache.
-Keep `tools/.dart_tool` and the helper's installed Pub dependencies available too.
-Invoke the script directly as shown above so Dart does not resolve dependencies
-automatically during the offline step.
+Dependențele se stochează în `.offline-build/<platform>`, inclusiv un cache Pub
+privat, cache-ul Cargo, arhivele PDFium unde sunt folosite și cache-ul Gradle pentru Android.
+Folosește `--cache-dir /path/to/cache` în ambele comenzi pentru a alege altă locație.
+Componentele Flutter și ale SDK-urilor native, seturile de unelte Rust instalate și cache-urile uneltelor native de
+compilare rămân în locurile unde au fost instalate. Între cele două etape, păstrează pe același calculator toate acestea, cache-ul pregătit,
+copia locală a codului și directoarele de compilare ale
+platformelor. Compilările pentru Apple necesită și dependențele CocoaPods/Swift pregătite.
+Cele pentru web necesită uneltele `wasm-pack` pregătite și cache-ul lor.
+Păstrează disponibile și `tools/.dart_tool` și dependențele Pub instalate ale utilitarului.
+Apelează scriptul direct, așa cum se arată mai sus, pentru ca Dart să nu rezolve automat dependențele
+în etapa offline.
 
-The helper replaces the PDFium download hook only in its private Pub cache. It
-supports the Android, Linux, Windows, and macOS archive layouts; iOS retains its
-existing Core Graphics implementation, and web uses its packaged Wasm assets.
-During the offline build, Pub uses `--offline --enforce-lockfile`, Android's Gradle
-uses offline dependency resolution, and Cargo uses offline mode and a locked
-dependency graph.
-Changed lockfiles, build configuration, or PDFium archives require preparing again.
-Missing dependencies cause the build to fail. To verify that SDKs and other build
-tools also make no unexpected network requests, run the build with networking
-disabled while allowing loopback for local build tool processes.
+Utilitarul înlocuiește rutina de descărcare PDFium doar în cache-ul său Pub privat. Acesta
+acceptă structurile de arhivă pentru Android, Linux, Windows și macOS. iOS păstrează
+implementarea Core Graphics existentă, iar versiunea web folosește resursele Wasm incluse.
+La compilarea offline, Pub folosește `--offline --enforce-lockfile`, Gradle pentru Android
+rezolvă dependențele offline, iar Cargo folosește modul offline și un graf
+fix de dependențe.
+Dacă modifici fișierele de blocare a versiunilor, configurația de compilare sau arhivele PDFium, repetă pregătirea.
+Compilarea eșuează dacă lipsesc dependențe. Pentru a verifica dacă SDK-urile și celelalte unelte de
+compilare fac cereri de rețea neprevăzute, rulează compilarea cu rețeaua
+dezactivată, permițând conexiunile loopback pentru procesele locale de compilare.
 
-The existing Android, Linux, Windows, macOS, iOS, and web CI jobs run the helper's
-prepare and build steps. Android reuses its legacy-packaging build for the offline
-check, and the x86_64 desktop jobs reuse their size-analysis builds. Other targets
-perform an incremental offline rebuild in the same job. Android, Linux, and web
-checks run with only loopback networking; Windows and Apple builds use the helper's
-offline dependency resolution with their prepared native tool caches.
+Sarcinile CI existente pentru Android, Linux, Windows, macOS, iOS și web execută etapele de
+pregătire și compilare ale utilitarului. Pentru verificarea offline, Android refolosește compilarea în format Legacy,
+iar sarcinile desktop x86_64 refolosesc compilările pentru analiza dimensiunii. Celelalte ținte
+repetă compilarea incremental, offline, în cadrul aceleiași sarcini. Verificările pentru Android, Linux și web
+permit doar conexiuni loopback. Compilările pentru Windows și Apple folosesc rezolvarea offline
+a dependențelor de către utilitar, cu cache-urile pregătite ale uneltelor native.
 
-### Locally built PDFium
+### PDFium compilat local
 
-Packagers can supply their own PDFium archives instead of downloading upstream
-binaries:
+Cei care pregătesc pachetele pot furniza propriile arhive PDFium în loc să descarce fișierele binare
+din proiectul de origine:
 
 ```sh
 dart tools/build_offline.dart prepare --platform android \
@@ -101,26 +100,26 @@ dart tools/build_offline.dart prepare --platform android \
 dart tools/build_offline.dart build --platform android
 ```
 
-`PDFIUM_ARCHIVE_DIR` is an alternative to `--pdfium-dir`. The directory must contain
-the selected target's gzip-compressed tar archives:
+`PDFIUM_ARCHIVE_DIR` este o alternativă la `--pdfium-dir`. Directorul trebuie să conțină
+arhivele tar comprimate cu gzip pentru ținta selectată:
 
-| Platform | Archive names                        | Library inside each archive |
-| -------- | ------------------------------------ | --------------------------- |
-| Android  | `pdfium-android-{arm,arm64,x64}.tgz` | `lib/libpdfium.so`          |
-| Linux    | `pdfium-linux-{arm64,x64}.tgz`       | `lib/libpdfium.so`          |
-| Ferestre | `pdfium-win-{arm64,x64}.tgz`         | `bin/pdfium.dll`            |
-| macOS    | `pdfium-mac-{arm64,x64}.tgz`         | `lib/libpdfium.dylib`       |
+| Platformă | Numele arhivelor                     | Biblioteca din fiecare arhivă |
+| --------- | ------------------------------------ | ----------------------------- |
+| Android   | `pdfium-android-{arm,arm64,x64}.tgz` | `lib/libpdfium.so`            |
+| Linux     | `pdfium-linux-{arm64,x64}.tgz`       | `lib/libpdfium.so`            |
+| Windows   | `pdfium-win-{arm64,x64}.tgz`         | `bin/pdfium.dll`              |
+| macOS     | `pdfium-mac-{arm64,x64}.tgz`         | `lib/libpdfium.dylib`         |
 
-Only selected architectures are required. Each library must be a regular file
-for the corresponding ABI. iOS and web do not need these native archives. Build
-PDFium from the Chromium branch specified by `_pdfiumRelease` in the locked
-`pdfium_dart` package's `hook/build.dart`; currently this is `chromium/7811`.
+Sunt necesare doar arhitecturile selectate. Fiecare bibliotecă trebuie să fie un fișier obișnuit
+pentru interfața ABI corespunzătoare. Versiunile pentru iOS și web nu necesită aceste arhive native. Compilează
+PDFium din ramura Chromium indicată de `_pdfiumRelease` în `hook/build.dart` din versiunea fixată
+a pachetului `pdfium_dart`. În prezent, aceasta este `chromium/7811`.
 
-The helper checks archive contents and records SHA-256 hashes during preparation.
-These hashes detect changes between the two steps; they do not establish the
-provenance of supplied binaries. F-Droid's separate steps for building PDFium from
-source still apply. The helper expects those archives to exist during preparation.
+În timpul pregătirii, utilitarul verifică conținutul arhivelor și înregistrează valorile hash SHA-256.
+Aceste valori detectează modificările dintre cele două etape, fără a stabili
+proveniența fișierelor binare furnizate. Rămân valabili pașii separați ai F-Droid pentru compilarea PDFium din
+codul sursă. Utilitarul presupune că aceste arhive există în timpul pregătirii.
 
-After using the helper, running `flutter pub get` in `app` restores the normal
-dependency configuration for development. Run the helper's build command again to
-select its private cache.
+După utilizarea utilitarului, rulează `flutter pub get` în `app` pentru a restabili configurația obișnuită
+a dependențelor pentru dezvoltare. Rulează din nou comanda de compilare a utilitarului pentru a
+selecta cache-ul său privat.

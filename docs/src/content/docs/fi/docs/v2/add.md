@@ -2,22 +2,22 @@
 title: Lisää
 ---
 
-The **Add** button in the document toolbar opens a searchable catalog of tools and imports. Search by name, use the category sections, or filter by pack to find an item. You can mark tools as favorites so they appear together at the top of the catalog.
+Asiakirjan työkalupalkin **Lisää**-painike avaa luettelon, josta voit hakea työkaluja ja tuontitoimintoja. Hae nimellä, selaa luokkia tai suodata paketin mukaan. Voit merkitä työkaluja suosikeiksi, jolloin ne näkyvät yhdessä luettelon alussa.
 
-## Add a tool
+## Lisää työkalu
 
-Choose a tool to place it on the toolbar. Most tools become active immediately. Select the active tool again to open its properties. Drag tools on the toolbar to reorder them. See the [tool overview](../tools/) for how tools work and the individual tool guides for their settings.
+Lisää työkalu työkalupalkkiin valitsemalla se. Useimmat työkalut aktivoituvat heti. Avaa aktiivisen työkalun ominaisuudet valitsemalla se uudelleen. Muuta työkalujen järjestystä vetämällä niitä työkalupalkissa. [Työkalujen yleiskatsaus](../tools/) kertoo, miten työkaluja käytetään. Asetukset esitellään työkalukohtaisissa ohjeissa.
 
-The catalog groups tools by what they do:
+Luettelo ryhmittelee työkalut käyttötarkoituksen mukaan:
 
-- **Normal tools** draw or edit content on the canvas.
-- **Surface tools** create shapes, textures, [tables](../tools/table/), and other rectangular content.
-- **View tools** change how you interact with the canvas.
-- **Import tools** bring content into the document. See [Importing](../importing/).
-- **Action tools** run when selected, such as Undo or Redo. Use the play button on a catalog item to run it once without adding it to the toolbar.
+- **Tavallisilla työkaluilla** piirretään ja muokataan piirtoalueen sisältöä.
+- **Pintatyökaluilla** luodaan muotoja, tekstuureja, [taulukoita](../tools/table/) ja muuta suorakulmaista sisältöä.
+- **Näkymätyökalut** muuttavat tapaa, jolla käytät piirtoaluetta.
+- **Tuontityökaluilla** tuodaan sisältöä asiakirjaan. Katso [Tuonti](../importing/).
+- **Toimintotyökalut**, kuten Kumoa ja Tee uudelleen, suorittavat toiminnon heti valittaessa. Luettelokohteen toistopainikkeella voit käyttää työkalua kerran lisäämättä sitä työkalupalkkiin.
 
-Tools can also come from [packs](../pack/), so the available presets can differ between documents and installations.
+Työkaluja voi saada myös [paketeista](../pack/), joten esiasetukset voivat vaihdella asiakirjoittain ja asennuksittain.
 
-## Import content
+## Sisällön tuominen
 
-The Import section offers file, OneNote, and camera entries when available on your device. Select an entry to import once, or use its pin button to add a reusable import tool to the toolbar. Available file formats and what happens after import are covered in [Importing](../importing/).
+Tuontiosiossa voit valita tiedoston, OneNoten tai kameran, jos ne ovat käytettävissä laitteellasi. Valitse kohde kertatuontia varten tai lisää työkalupalkkiin uudelleen käytettävä tuontityökalu kiinnityspainikkeella. Tuetut tiedostomuodot ja tuonnin jälkeiset vaiheet esitellään sivulla [Tuonti](../importing/).

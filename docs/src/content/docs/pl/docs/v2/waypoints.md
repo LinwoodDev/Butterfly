@@ -2,16 +2,16 @@
 title: Punkty drogi
 ---
 
-With waypoints, you can save important locations in your notes and quickly navigate between them.
+Punkty nawigacyjne pozwalają zapisywać ważne miejsca w notatkach i szybko się między nimi przemieszczać.
 
-Open the Waypoints dialog by clicking on the Butterfly button and selecting Waypoints, or by selecting the Waypoints icon in the Navigation Rail if it is enabled.
+Kliknij Butterfly i wybierz Punkty nawigacyjne lub kliknij ich ikonę na pasku nawigacji, jeśli jest włączony.
 
-For a precise camera position or zoom before saving a waypoint, use [Utilities → Camera](../utilities/#camera).
+Przed zapisaniem punktu nawigacyjnego ustaw dokładną pozycję kamery lub powiększenie w [Narzędzia pomocnicze → Kamera](../utilities/#camera).
 
-To create a waypoint, move to the position on the canvas where you would like to place the waypoint, open the Waypoints dialog, and select Create. If Scale is checked, the canvas's current zoom amount will be saved in the waypoint, and the canvas will return to that same zoom amount whenever you navigate to the waypoint.
+Przejdź do wybranego miejsca na płótnie, otwórz okno Punkty nawigacyjne i wybierz Utwórz. Zaznacz Skalę, aby zapisać bieżące powiększenie płótna i przywracać je po każdym przejściu do tego punktu.
 
-To replace/overwrite an existing waypoint, move to a new position on the canvas, open the Waypoints dialog, and select Replace.
+Aby zastąpić punkt, przejdź do nowego miejsca na płótnie, otwórz okno Punkty nawigacyjne i wybierz Zastąp.
 
-## The Origin waypoint
+## Punkt początkowy
 
-The Origin waypoint is a special waypoint that defines the default position and scale when a document is opened. To change the default position or zoom, simply select Replace on the Origin waypoint.
+Specjalny punkt Początek wyznacza domyślną pozycję i skalę przy otwieraniu dokumentu. Aby zmienić domyślną pozycję lub powiększenie, wybierz Zastąp przy punkcie Początek.

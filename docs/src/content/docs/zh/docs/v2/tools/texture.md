@@ -2,26 +2,23 @@
 title: 纹理
 ---
 
-The texture tool allows you to add a background texture to a small area of the canvas.
-Use it when only a part of the canvas should have a background pattern. To change the background of
-the whole page, use the [background settings](../../background) instead.
+纹理工具可为画布的一小块区域添加背景纹理。只需为部分画布设置背景图案时，可使用此工具。要更改整个页面的背景，请使用[背景设置](../../background)。
 
-## Usage
+## 用法
 
-1. Select the texture tool.
-2. Choose the texture in the tool configuration.
-3. Drag on the canvas to create the textured area.
+1. 选择纹理工具。
+2. 在工具设置中选择纹理。
+3. 在画布上拖动以创建纹理区域。
 
-The created texture behaves like a surface element. You can move, resize, arrange, or delete it like
-other elements.
+创建的纹理与其他表面元素的操作方式相同。和其他元素一样，您可以移动、缩放、排列或删除它。
 
 ## 配置
 
-| 属性                         | 默认设置              | 描述                                                                                |
-| -------------------------- | ----------------- | --------------------------------------------------------------------------------- |
-| Texture preset             | Blank pattern     | Choose a built-in light or dark pattern, then customize it.       |
-| Background color and alpha | White, 255        | Color and opacity behind the pattern lines.                       |
-| Vertical lines             | Width 0, count 1  | Adjust line color, alpha, spacing, group count, and stroke width. |
-| Horizontal lines           | Height 0, count 1 | Adjust line color, alpha, spacing, group count, and stroke width. |
+| 属性           | 默认设置      | 描述                            |
+| ------------ | --------- | ----------------------------- |
+| 纹理预设         | 空白图案      | 选择内置的浅色或深色图案，然后进行自定义。         |
+| 背景色和 Alpha 值 | 白色，255    | 图案线条后方的颜色和不透明度。               |
+| 垂直线          | 宽度 0，数量 1 | 调整线条颜色、Alpha 值、间距、每组线条数和描边宽度。 |
+| 水平线          | 高度 0，数量 1 | 调整线条颜色、Alpha 值、间距、每组线条数和描边宽度。 |
 
-These are the same pattern controls used for a [page background](../../background/#pattern-layers). The Texture tool creates a separate canvas element; [paint](../../paints/) controls strokes and fills on drawing tools.
+这些图案设置与[页面背景](../../background/#pattern-layers)中的设置相同。纹理工具会创建独立的画布元素。[绘制样式](../../paints/)用于控制绘图工具的描边和填充。

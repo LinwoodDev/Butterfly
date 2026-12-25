@@ -1,27 +1,27 @@
 ---
-title: Shape tool
+title: Alat «Bentuk»
 ---
 
-Use this tool to draw shapes on the paper.
-You can draw rectangles, triangles, circles, lines, and other shapes.
+Gunakan alat ini untuk menggambar bentuk di kertas.
+Anda dapat menggambar persegi panjang, segitiga, lingkaran, garis, dan bentuk lainnya.
 
-Use `ctrl` to have the same height and width and `shift` to draw from the center.
+Gunakan `ctrl` agar tinggi dan lebarnya sama dan `shift` untuk menggambar dari tengah.
 
-## Configuration
+## Pengaturan
 
-|             Property |                    Default                   | Deskripsi                                                                                                                                                                                         |
-| -------------------: | :------------------------------------------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-|               Tengah |                     false                    | Draws the shape from the center instead of from the corner.                                                                                                                       |
-|              Batasan |                     false                    | Applies the shape's size or aspect ratio constraint while drawing.                                                                                                                |
-|                Lebar |                       0                      | The fixed width of the area. If set to 0, the width will be calculated automatically.                                                                             |
-|               Tinggi |                       0                      | The fixed height of the area. If set to 0, the height will be calculated automatically.                                                                           |
-|          Rasio aspek |                       0                      | The fixed aspect ratio of the area. If set to 0, the aspect ratio will be calculated automatically. An aspect ratio is defined as width / height. |
-|        Lebar goresan |                       5                      | The width of the stroke                                                                                                                                                                           |
-|         Gaya goresan |                     Padat                    | The style of the stroke. Other styles can use dash and gap lengths.                                                                                               |
-|  Panjang garis putus |                       1                      | The length of the dash when using a non-solid stroke style                                                                                                                                        |
-|        Panjang celah |                       1                      | The length of the gap when using a non-solid stroke style                                                                                                                                         |
-|                Color |    Solid Color (Black)    | [Paint](../../paints/) used for the shape outline.                                                                                                                                |
-|               Bentuk |                Persegi panjang               | The shape that will be drawn. Available shapes are Rectangle, Triangle, Circle and Line                                                                                           |
-|         Radius sudut |                  0, 0, 0, 0                  | The radius of the corners when shape is Rectangle                                                                                                                                                 |
-|                  Isi | Solid Color (Transparent) | [Paint](../../paints/) used inside the shape. Not available for Line shapes.                                                                                      |
-| Bergantung pada zoom |                     false                    | This will change the stroke width based on the zoom level.                                                                                                                        |
+|            Properti |                    Bawaan                   | Deskripsi                                                                                                                                                        |
+| ------------------: | :-----------------------------------------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|              Tengah |                    false                    | Menggambar bentuk dari tengah, bukan dari sudut.                                                                                                 |
+|             Batasan |                    false                    | Menerapkan batasan ukuran atau rasio aspek bentuk saat menggambar.                                                                               |
+|               Lebar |                      0                      | Lebar tetap area. Jika diatur ke 0, lebar dihitung otomatis.                                                                     |
+|              Tinggi |                      0                      | Tinggi tetap area. Jika diatur ke 0, tinggi dihitung otomatis.                                                                   |
+|         Rasio aspek |                      0                      | Rasio aspek tetap area. Jika diatur ke 0, rasio aspek dihitung otomatis. Rasio aspek adalah lebar dibagi tinggi. |
+|       Lebar goresan |                      5                      | Lebar goresan                                                                                                                                                    |
+|        Gaya goresan |                  Garis utuh                 | Gaya goresan. Gaya lain dapat menggunakan pengaturan panjang garis putus dan celah.                                              |
+| Panjang garis putus |                      1                      | Panjang setiap ruas garis saat gaya goresan bukan garis utuh                                                                                                     |
+|       Panjang celah |                      1                      | Panjang celah saat gaya goresan bukan garis utuh                                                                                                                 |
+|               Warna |    Warna solid (hitam)   | [Cat](../../paints/) untuk garis luar bentuk.                                                                                                    |
+|              Bentuk |               Persegi panjang               | Bentuk yang akan digambar. Bentuk yang tersedia adalah Persegi panjang, Segitiga, Lingkaran, dan Garis.                          |
+|        Radius sudut |                  0, 0, 0, 0                 | Jari-jari sudut jika bentuknya Persegi panjang                                                                                                                   |
+|                 Isi | Warna solid (transparan) | [Cat](../../paints/) untuk bagian dalam bentuk. Tidak tersedia untuk bentuk Garis.                                               |
+| Bergantung pada zum |                    false                    | Mengubah lebar goresan berdasarkan tingkat zum.                                                                                                  |

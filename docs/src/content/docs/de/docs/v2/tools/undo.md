@@ -4,8 +4,8 @@ title: Rückgängig-Werkzeug
 
 :::note[⚡ Aktionswerkzeug]
 
-This is a special action tool.
-It can't be selected and will run the action immediately when you click on it.
+Dieses Werkzeug führt eine Aktion aus.
+Ein Klick löst die Aktion sofort aus, ohne das Werkzeug auszuwählen.
 
 :::
 

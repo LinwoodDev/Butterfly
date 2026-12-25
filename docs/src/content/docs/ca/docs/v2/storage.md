@@ -1,186 +1,186 @@
 ---
-title: Storage
+title: Emmagatzematge
 sidebar_position: 2
 ---
 
-There are multiple ways of storing notes in Butterfly.
-Either by using your device storage, or by using the cloud storage (WebDAV).
+A Butterfly pots desar les notes de diverses maneres.
+Pots fer servir l’emmagatzematge del dispositiu o el del núvol (WebDAV).
 
-## Data directory {#data-directory}
+## Directori de dades {#data-directory}
 
-The data directory is the directory where documents, templates, and packs are stored.
-On desktop you can find it in `~/Documents/Linwood/Butterfly`.
-On mobile it's in `getExternalFilesDir(null)/Linwood/Butterfly`.
-You can also change it under [Settings → Data](../settings/#data-and-connections).
+Al directori de dades es desen els documents, les plantilles i els paquets.
+A l’escriptori el trobaràs a `~/Documents/Linwood/Butterfly`.
+Als dispositius mòbils és a `getExternalFilesDir(null)/Linwood/Butterfly`.
+També ho pots canviar a [Configuració → Dades](../settings/#data-and-connections).
 
-In this directory you will find a folder `Documents`, `Templates` and `Packs`.
+En aquest directori trobaràs les carpetes `Documents`, `Templates` i `Packs`.
 
-Changing **Settings → Data → Data directory** moves the existing application data
-to the new directory. To browse additional folders while keeping this directory,
-add local connections instead.
+Si canvies **Configuració → Dades → Directori de dades**, les dades existents de l’aplicació es traslladen
+al directori nou. Per explorar altres carpetes i conservar aquest directori,
+afegeix connexions locals.
 
-## Local connections {#local}
+## Connexions locals {#local}
 
-On native platforms, open **Settings → Connections → Add connection → Local**.
-Choose a name and a base directory, then select **Create**. Add a connection for
-each storage location you want to browse. Use **Sources** in the file view to
-switch between the default storage and your connections. You can also choose a
-default connection in Settings.
+A les plataformes natives, obre **Configuració → Connexions → Afegeix una connexió → Local**.
+Tria un nom i un directori base i selecciona **Crea**. Afegeix una connexió per
+a cada ubicació d’emmagatzematge que vulguis explorar. A la vista de fitxers, fes servir **Fonts** per
+alternar entre l’emmagatzematge predeterminat i les teves connexions. També pots triar una
+connexió predeterminada a la configuració.
 
-By default, a connection with base directory `/mnt/data/notes` stores notes in
-`/mnt/data/notes/Documents`, templates in `/mnt/data/notes/Templates`, and packs
-in `/mnt/data/notes/Packs`. Open **Advanced** to change these directories:
+Per defecte, una connexió amb el directori base `/mnt/data/notes` desa les notes a
+`/mnt/data/notes/Documents`, les plantilles a `/mnt/data/notes/Templates` i els paquets
+a `/mnt/data/notes/Packs`. Obre **Opcions avançades** per canviar aquests directoris:
 
-| Directori de documents                                | Where notes are stored                 |
-| ----------------------------------------------------- | -------------------------------------- |
-| Empty                                                 | Documents disabled for this connection |
-| `Documents` (default)              | `/mnt/data/notes/Documents`            |
-| `myfolder`                                            | `/mnt/data/notes/myfolder`             |
-| `.`                                                   | `/mnt/data/notes` directly             |
-| `/mnt/other/notes` (absolute path) | `/mnt/other/notes`                     |
+| Directori de documents                               | On es desen les notes                        |
+| ---------------------------------------------------- | -------------------------------------------- |
+| Buit                                                 | Documents desactivats per a aquesta connexió |
+| `Documents` (Per defecte)         | `/mnt/data/notes/Documents`                  |
+| `myfolder`                                           | `/mnt/data/notes/myfolder`                   |
+| `.`                                                  | Directament a `/mnt/data/notes`              |
+| `/mnt/other/notes` (camí absolut) | `/mnt/other/notes`                           |
 
-The same rules apply to the Templates and Packs directory fields. An empty field
-disables that directory type for this connection, without creating a replacement
-folder. Use `.` to store files directly in the base folder.
-If you leave the base directory empty, every enabled directory must be an absolute path.
-Choosing a directory adds access to that folder; it does not import or move its
-existing files. Existing connections keep their configured directory layout.
+Les mateixes regles s’apliquen als camps dels directoris de plantilles i paquets. Un camp buit
+desactiva aquest tipus de directori per a la connexió sense crear cap carpeta
+de substitució. Fes servir `.` per desar els fitxers directament a la carpeta base.
+Si deixes buit el directori base, tots els directoris activats han de tenir un camí absolut.
+Triar un directori dona accés a la carpeta sense importar ni moure els fitxers
+que ja conté. Les connexions existents conserven l’estructura de directoris configurada.
 
-Paths **inside the file view** are relative to the selected source's Documents
-directory. For example, `/myfolder/note.bfly` inside a connection whose Documents
-directory is `/mnt/data/notes` means `/mnt/data/notes/myfolder/note.bfly` on disk.
-Do not enter the full device path in the file view or a template's note directory.
-Enter device paths in the connection's directory settings instead.
+Els camins **dins de la vista de fitxers** són relatius al directori Documents
+de la font seleccionada. Per exemple, el camí `/myfolder/note.bfly` en una connexió amb el directori Documents
+a `/mnt/data/notes` correspon a `/mnt/data/notes/myfolder/note.bfly` al disc.
+No introdueixis el camí complet del dispositiu a la vista de fitxers ni al directori de notes d’una plantilla.
+Introdueix els camins del dispositiu a la configuració dels directoris de la connexió.
 
-### Opening and removing connections
+### Obrir i eliminar connexions
 
-A note opened from a connection displays `@connection_name` after its path to
-identify the source. A `.bfly` or `.tbfly` note opened from your device's file
-manager uses its device path and saves back to that file. It does not need a
-connection name. Importing other formats creates a new Butterfly note when saved.
+Quan obres una nota des d’una connexió, apareix `@connection_name` després del camí per
+identificar la font. Quan obres una nota `.bfly` o `.tbfly` des del gestor de fitxers
+del dispositiu, es fa servir el camí del dispositiu i els canvis es desen al mateix fitxer. No cal cap
+nom de connexió. Quan importes altres formats, es crea una nota de Butterfly nova en desar.
 
-Removing a connection only removes its configuration from Butterfly. It does not
-delete or move notes, templates, or packs in the connected directories. Add the
-connection again to browse them. An open document whose connection was removed
-cannot save to that connection; reconnect it or export the note to another folder.
+Quan treus una connexió, només n’elimines la configuració de Butterfly. No se suprimeixen
+ni es mouen les notes, les plantilles ni els paquets dels directoris connectats. Torna a afegir la
+connexió per explorar-los. Si treus la connexió d’un document obert,
+ja no el podràs desar en aquesta connexió. Torna a connectar-t’hi o exporta la nota a una altra carpeta.
 
 ## Web {#web}
 
-The application data is stored in your browser. It is stored in a local storage.
-Open the developer tools in your browser and you will see the data.
+Les dades de l’aplicació es desen al navegador. Es desen a l’emmagatzematge local.
+Obre les eines de desenvolupador del navegador per veure les dades.
 
-## Native platforms
+## Plataformes natives
 
-By default, the application saves the data in your documents folder in a subfolder called "Linwood/Butterfly". This folder is created when you save data for the first time. This folder can be changed in the settings.
+Per defecte, l’aplicació desa les dades dins la carpeta de documents, en una subcarpeta anomenada «Linwood/Butterfly». Aquesta carpeta es crea el primer cop que deses dades. Pots canviar aquesta carpeta a la configuració.
 
-## Remote storage {#remote}
+## Emmagatzematge remot {#remote}
 
 :::note
 
-This feature is not available on the web.
+Aquesta funció no està disponible a la versió web.
 
 :::
 
-The application data can be stored on a remote server. This is useful if you want to share the data with other people or if you have multiple computers. Currently only the `WebDAV` protocol is supported.
+Les dades de l’aplicació es poden desar en un servidor remot. És útil si vols compartir les dades amb altres persones o si tens diversos ordinadors. Actualment només s’admet el protocol `WebDAV`.
 
-To add a remote server, open [Settings → Connections](../settings/#data-and-connections) and add a connection.
-Add the URL of the remote server and the username and password. After that you can specify the folder where the data is stored.
+Per afegir un servidor remot, obre [Configuració → Connexions](../settings/#data-and-connections) i afegeix una connexió.
+Introdueix l’URL del servidor remot, el nom d’usuari i la contrasenya. Després podràs indicar la carpeta on es desen les dades.
 
-To get the WebDAV URL, please visit the documentation:
+Per obtenir l’URL de WebDAV, consulta la documentació:
 
-[Nextcloud](https://docs.nextcloud.com/server/latest/user_manual/en/files/access_webdav.html) (it should look like this: `https://nextcloud.example.com/remote.php/dav/files/username/`, replace `username` and `nextcloud.example.com` with the correct values)
+[Nextcloud](https://docs.nextcloud.com/server/latest/user_manual/en/files/access_webdav.html) (hauria de tenir aquest format: `https://nextcloud.example.com/remote.php/dav/files/username/`, substitueix `username` i `nextcloud.example.com` pels valors corresponents)
 
-### Instructions for NextCloud
+### Instruccions per a Nextcloud
 
-#### How to get the URL
+#### Com obtenir l’URL
 
-1. Go to `Files`
-   ![](@assets/img/webDAV/URLstep1.png)
-2. Press the button on the bottom of the sidebar `Files settings`
-   ![](@assets/img/webDAV/URLstep2.png)
-3. Scroll down to the `WebDAV` section, then copy the full URL shown inside
-   ![](@assets/img/webDAV/URLstep3and4.png)
-4. Switch to Butterfly, and paste the URL in the URL input box in Butterfly
-   ![](@assets/img/webDAV/URLstep5.png)
+1. Ves a `Files`
+  ![](@assets/img/webDAV/URLstep1.png)
+2. Prem el botó `Files settings` de la part inferior de la barra lateral
+  ![](@assets/img/webDAV/URLstep2.png)
+3. Desplaça’t fins a la secció `WebDAV` i copia l’URL complet que hi apareix
+  ![](@assets/img/webDAV/URLstep3and4.png)
+4. Torna a Butterfly i enganxa l’URL al camp corresponent
+  ![](@assets/img/webDAV/URLstep5.png)
 
-#### How to get the password and username
+#### Com obtenir la contrasenya i el nom d’usuari
 
-1. Go to your Nextcloud account info by pressing the profile picture on the corner
-2. Then, press `Settings`
-   ![](@assets/img/webDAV/Name1.png)
-3. In the Security tab, scroll down to `Devices & sessions`
-4. Enter any name for the app name input box
-   - "Butterfly Connection" is a good name to use, as it is identifiable and clear.
-5. Press the button called `Create new app password`
-   ![](@assets/img/webDAV/Name2.png)
-6. After authenticating, copy the app password username shown on the page, and paste it in the username input box in Butterfly
-   ![](@assets/img/webDAV/Name3.png)
-7. Finally, copy the password and paste it in the password input box in Butterfly
-   ![](@assets/img/webDAV/Name4.png)
+1. Prem la foto de perfil de la cantonada per accedir a les dades del compte de Nextcloud
+2. A continuació, prem `Settings`
+  ![](@assets/img/webDAV/Name1.png)
+3. A la pestanya de seguretat, desplaça’t fins a `Devices & sessions`
+4. Escriu el nom que vulguis al camp del nom de l’aplicació
+   - «Connexió de Butterfly» és un nom clar i fàcil d’identificar.
+5. Prem el botó `Create new app password`
+  ![](@assets/img/webDAV/Name2.png)
+6. Un cop feta l’autenticació, copia el nom d’usuari de la contrasenya d’aplicació que es mostra a la pàgina i enganxa’l al camp del nom d’usuari de Butterfly
+  ![](@assets/img/webDAV/Name3.png)
+7. Per acabar, copia la contrasenya i enganxa-la al camp de contrasenya de Butterfly
+  ![](@assets/img/webDAV/Name4.png)
 
-#### Finalizing the connection setup
+#### Finalitzar la configuració de la connexió
 
-After doing the above, press the `Connect` button.
+Quan hagis seguit aquests passos, prem el botó `Connect`.
 
-If you have done everything correctly, there will be some new stuff down the popup.
-![2 new input boxes appear down the list in the popup](@assets/img/webDAV/Directory1.jpg)
+Si tot ha anat bé, veuràs opcions noves a la part inferior de la finestra emergent.
+![Apareixen dos camps nous al final de la llista de la finestra emergent](@assets/img/webDAV/Directory1.jpg)
 
-Type the name of this connection in the `Name` inputbox, you can name it anything.
+Escriu el nom que vulguis per a aquesta connexió al camp `Name`.
 
-Then, for the `Directory` inputbox, you need to type where should Butterfly store stuff inside this cloud storage.
+A continuació, al camp `Directory`, indica on vols que Butterfly desi les dades dins d’aquest espai al núvol.
 
-For example:
-if you type `ButterflyDocs` for `Directory`, Butterfly will store all your files inside the `ButterflyDocs` folder in your cloud storage.
+Per exemple,
+si escrius `ButterflyDocs` al camp `Directory`, Butterfly desarà tots els fitxers a la carpeta `ButterflyDocs` del núvol.
 
 :::note
 
-- Avoid symbols in folder names (to be safe)
-- Butterfly will create the folder if it doesnt exist
-  :::
+- Per precaució, evita els símbols als noms de les carpetes
+- Si la carpeta no existeix, Butterfly la crearà
+:::
 
-Lastly, after typing the name of the folder you want Butterfly to store your notes in, press `Create`.
+Per acabar, un cop indicat el nom de la carpeta on vols que Butterfly desi les notes, prem `Create`.
 
-That's it. Syncing to the cloud should work now. 🎉
+Ja ho tens. Ara la sincronització amb el núvol hauria de funcionar. 🎉
 
-### Offline sync {#offline}
+### Sincronització fora de línia {#offline}
 
-This feature allows you to edit your files on remote servers while you are offline.
-Open the popup menu on a file or folder and click on `Sync`. This will download the file or folder and save it locally. To sync the whole root directory, click on the checkmark in the create dialog or click on the remote in the setting and click on the checkmark in the manage section.
+Aquesta funció permet editar sense connexió els fitxers que tens en servidors remots.
+Obre el menú emergent d’un fitxer o carpeta i fes clic a `Sync`. El fitxer o la carpeta es baixaran i es desaran localment. Per sincronitzar tot el directori arrel, prem la marca de verificació del diàleg de creació o selecciona el servidor remot a la configuració i prem la marca de verificació de l’apartat de gestió.
 
-There are a few limitations:
+Hi ha algunes limitacions:
 
-- You cannot delete a file or folder while you are offline.
-- You cannot add, edit or delete templates while you are offline.
+- Sense connexió no pots suprimir fitxers ni carpetes.
+- Sense connexió no pots afegir, editar ni suprimir plantilles.
 
-## Other storage methods
+## Altres mètodes d’emmagatzematge
 
-If you are on a native device you can also sync the application directory with your favorite platform.
-Google Drive has [an official app](https://www.google.com/drive/download/) on Windows and there are unofficial ones on the Play Store.
-On Linux you can also use the native remote storage system and change your data directory to this or add a new external storage if you click on the add connection button.
+Si fas servir l’aplicació nativa, també pots sincronitzar-ne el directori amb la plataforma que prefereixis.
+Google Drive té [una aplicació oficial](https://www.google.com/drive/download/) per al Windows i n’hi ha de no oficials a la Play Store.
+Al Linux també pots fer servir el sistema natiu d’emmagatzematge remot i situar-hi el directori de dades o afegir un emmagatzematge extern amb el botó d’afegir una connexió.
 
-## Supported file types {#supported-file-types}
+## Tipus de fitxer admesos {#supported-file-types}
 
-Butterfly supports importing SVG, Butterfly Note (.bfly), Butterfly Raw Note (.tbfly).
+Butterfly permet importar fitxers SVG, notes de Butterfly (.bfly) i notes de Butterfly en brut (.tbfly).
 
-For the steps to bring files into a document or create output files, see [Importing](../importing/) and [Exporting](../exporting/).
+Per saber com incorporar fitxers a un document o generar fitxers de sortida, consulta [Importació](../importing/) i [Exportació](../exporting/).
 
-### Butterfly Note (.bfly)
+### Nota de Butterfly (.bfly)
 
-This file type is the recommended format for saving notes.
+Aquest és el format recomanat per desar notes.
 
-It is a zip archive containing the information (mostly in JSON files) about the note.
-These included JSON files aren't optimized to be readable by a human in its raw form.
+És un arxiu ZIP que conté la informació de la nota, principalment en fitxers JSON.
+El contingut en brut d’aquests fitxers JSON no està pensat per facilitar-ne la lectura a les persones.
 
-### Butterfly Raw Note (.tbfly)
+### Nota de Butterfly en brut (.tbfly)
 
-This file is recommended for use with version control software like git.
+Aquest fitxer és recomanable per treballar amb programes de control de versions com ara Git.
 
-This file is **not** a zip archive; instead it is a _JSON_ file.
-It contains all the information about the note in a single JSON file that is optimized for being readable and nicely formatted. It is slower to load than the normal Butterfly Note.
+Aquest fitxer **no** és un arxiu ZIP, sinó un fitxer _JSON_.
+Conté tota la informació de la nota en un sol fitxer JSON amb un format acurat que en facilita la lectura. Triga més a carregar-se que una nota de Butterfly normal.
 
 ### SVG
 
-This file type doesn't save information about the note!
-When this file is imported into Butterfly, it is treated as a single image.
+Aquest tipus de fitxer no desa la informació de la nota!
+Quan s’importa a Butterfly, es tracta com una sola imatge.
 
-Use this _ONLY_ when the note shouldn't be modified by Butterfly.
+Fes-lo servir _NOMÉS_ quan no vulguis que Butterfly modifiqui la nota.

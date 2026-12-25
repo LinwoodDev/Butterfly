@@ -1,217 +1,217 @@
 ---
-title: Comparison
+title: Összehasonlítás
 ---
 
-Butterfly is a note-taking app that aims for a unified experience across all platforms. It combines a simple UI with powerful customization. This page compares Butterfly to other popular note-taking and drawing applications to highlight what makes Butterfly unique.
+A Butterfly olyan jegyzetelő alkalmazás, amely minden platformon egységes élményt kíván nyújtani. Egyszerű felületét sokféleképpen testre szabhatja. Ez az oldal más népszerű jegyzetelő és rajzoló alkalmazásokkal hasonlítja össze a Butterflyt, és bemutatja, miben egyedi.
 
-This comparison reflects Butterfly 2.6.0 and later. See the [changelog](/changelog/) for changes in newer releases.
+Ez az összehasonlítás a Butterfly 2.6.0-s és újabb verzióira vonatkozik. Az újabb kiadások változásait a [változásnaplóban](/changelog/) találja.
 
-## Quick Comparison Table
+## Gyors összehasonlító táblázat
 
-| Feature             | Butterfly                                           | OneNote                | Obsidian                           | Excalidraw                     | Xournal++                                          | Samsung Notes                                        |
-| ------------------- | --------------------------------------------------- | ---------------------- | ---------------------------------- | ------------------------------ | -------------------------------------------------- | ---------------------------------------------------- |
-| **Open Source**     | ✅ Yes (AGPL-3.0) | ❌ No                   | ❌ No                               | ✅ Yes (MIT) | ✅ Yes (GPL-2.0) | ❌ No                                                 |
-| **Cost**            | Free                                                | Free                   | Free (personal) | Free + Paid tiers              | Free                                               | Free                                                 |
-| **Android**         | ✅                                                   | ✅                      | ✅                                  | ❌                              | ❌                                                  | ✅                                                    |
-| **Windows**         | ✅                                                   | ✅                      | ✅                                  | ❌                              | ✅ (Windows 10)                  | 🟧 Limited (Samsung devices ONLY) |
-| **Linux**           | ✅                                                   | ❌                      | ✅                                  | ❌                              | ✅                                                  | ❌                                                    |
-| **macOS**           | ✅                                                   | ✅                      | ✅                                  | ❌                              | ✅                                                  | ❌                                                    |
-| **Web**             | ✅                                                   | ✅                      | ❌                                  | ✅                              | ❌                                                  | ❌                                                    |
-| **Infinite Canvas** | ✅ Full                                              | ✅ Positive coords only | ✅                                  | ✅                              | ❌ Fixed pages                                      | ❌ Fixed pages                                        |
-| **Handwriting**     | ✅                                                   | ✅                      | 🟧 Limited                         | ✅ Drawing                      | ✅                                                  | ✅                                                    |
-| **Custom Colors**   | ✅ Full palette                                      | ✅                      | ✅ Themes                           | ✅                              | ✅                                                  | ✅                                                    |
-| **PDF Import**      | ✅                                                   | ✅                      | 🟧 Limited                         | ❌                              | ✅                                                  | ✅                                                    |
-| **PDF Export**      | ✅                                                   | ✅                      | ✅                                  | ✅                              | ✅                                                  | ✅                                                    |
-| **SVG Support**     | ✅                                                   | ❌                      | ❌                                  | ✅                              | ❌                                                  | ❌                                                    |
-| **Offline Use**     | ✅                                                   | ✅                      | ✅                                  | ✅ Basic                        | ✅                                                  | ✅                                                    |
-| **Cloud Sync**      | WebDAV                                              | OneDrive/SharePoint    | Paid sync                          | Paid collab                    | Kézi                                               | OneDrive/Samsung Cloud                               |
+| Funkció                       | Butterfly                                            | OneNote                    | Obsidian                       | Excalidraw                      | Xournal++                                           | Samsung Notes                                               |
+| ----------------------------- | ---------------------------------------------------- | -------------------------- | ------------------------------ | ------------------------------- | --------------------------------------------------- | ----------------------------------------------------------- |
+| **Nyílt forráskód**           | ✅ Igen (AGPL-3.0) | ❌ Nem                      | ❌ Nem                          | ✅ Igen (MIT) | ✅ Igen (GPL-2.0) | ❌ Nem                                                       |
+| **Ár**                        | Ingyenes                                             | Ingyenes                   | Személyes használatra ingyenes | Ingyenes és fizetős csomagok    | Ingyenes                                            | Ingyenes                                                    |
+| **Android**                   | ✅                                                    | ✅                          | ✅                              | ❌                               | ❌                                                   | ✅                                                           |
+| **Windows**                   | ✅                                                    | ✅                          | ✅                              | ❌                               | ✅ (Windows 10)                   | 🟧 Korlátozott (csak Samsung-eszközökön) |
+| **Linux**                     | ✅                                                    | ❌                          | ✅                              | ❌                               | ✅                                                   | ❌                                                           |
+| **macOS**                     | ✅                                                    | ✅                          | ✅                              | ❌                               | ✅                                                   | ❌                                                           |
+| **Web**                       | ✅                                                    | ✅                          | ❌                              | ✅                               | ❌                                                   | ❌                                                           |
+| **Végtelen vászon**           | ✅ Teljes                                             | ✅ Csak pozitív koordináták | ✅                              | ✅                               | ❌ Rögzített oldalak                                 | ❌ Rögzített oldalak                                         |
+| **Kézírás**                   | ✅                                                    | ✅                          | 🟧 Korlátozott                 | ✅ Rajzolás                      | ✅                                                   | ✅                                                           |
+| **Egyéni színek**             | ✅ Teljes paletta                                     | ✅                          | ✅ Témák                        | ✅                               | ✅                                                   | ✅                                                           |
+| **PDF-importálás**            | ✅                                                    | ✅                          | 🟧 Korlátozott                 | ❌                               | ✅                                                   | ✅                                                           |
+| **PDF-exportálás**            | ✅                                                    | ✅                          | ✅                              | ✅                               | ✅                                                   | ✅                                                           |
+| **SVG-támogatás**             | ✅                                                    | ❌                          | ❌                              | ✅                               | ❌                                                   | ❌                                                           |
+| **Offline használat**         | ✅                                                    | ✅                          | ✅                              | ✅ Alapszintű                    | ✅                                                   | ✅                                                           |
+| **Felhőalapú szinkronizálás** | WebDAV                                               | OneDrive/SharePoint        | Fizetős szinkronizálás         | Fizetős együttműködés           | Kézi                                                | OneDrive/Samsung Cloud                                      |
 
-## Detailed Comparisons
+## Részletes összehasonlítások
 
-### Butterfly vs Microsoft OneNote
+### Butterfly és Microsoft OneNote
 
-**Similarities:**
+**Hasonlóságok:**
 
-- Infinite canvas for freeform note-taking
-- Strong handwriting and drawing support
-- Support for images and multimedia content
-- Cross-platform availability
+- Végtelen vászon a kötetlen jegyzeteléshez
+- A kézírás és a rajzolás széles körű támogatása
+- Képek és multimédiás tartalmak támogatása
+- Több platformon is elérhető
 
-**Butterfly Advantages:**
+**Butterfly – előnyök:**
 
-- **Open source** – You can inspect, modify, and contribute to the code
-- **True infinite canvas** – No coordinate limitations
-- **Better privacy** – Store data locally or choose your own WebDAV provider
-- **Lighter weight** – Faster startup and lower resource usage
-- **SVG support** – Vector graphics import and export
-- **No vendor lock-in** – Your data stays under your control
-- **OneNote import** – Convert `.one` sections and `.onepkg` notebooks into Butterfly documents. See the [OneNote import guide](/docs/v2/onenote/) for supported content and conversion limits
+- **Nyílt forráskód** – A kódot megvizsgálhatja, módosíthatja, és a fejlesztéshez is hozzájárulhat
+- **Valóban végtelen vászon** – Nincsenek koordinátakorlátok
+- **Nagyobb adatvédelem** – Tárolja adatait helyben, vagy válasszon saját WebDAV-szolgáltatót
+- **Kisebb erőforrásigény** – Gyorsabb indulás, alacsonyabb erőforrás-felhasználás
+- **SVG-támogatás** – Vektorgrafikák importálása és exportálása
+- **Szolgáltatói függetlenség** – Ön rendelkezik az adataival
+- **OneNote-importálás** – `.one` szakaszok és `.onepkg` jegyzetfüzetek átalakítása Butterfly-dokumentumokká. A támogatott tartalmakat és az átalakítás korlátait a [OneNote-importálási útmutató](/docs/v2/onenote/) ismerteti
 
-**OneNote Advantages:**
+**OneNote – előnyök:**
 
-- **Deep Microsoft ecosystem integration** – Works seamlessly with Office 365
-- **Advanced OCR** – Text recognition from handwritten notes and images
-- **Enterprise features** – Advanced sharing and permission management
+- **Szoros Microsoft-integráció** – Zökkenőmentesen működik az Office 365-tel
+- **Fejlett OCR** – Szövegfelismerés kézzel írt jegyzetekben és képeken
+- **Vállalati funkciók** – Fejlett megosztás és jogosultságkezelés
 
-**Best for:**
+**Ideális felhasználás:**
 
-- **Butterfly**: Privacy-conscious users, Linux users, those wanting lightweight open-source solutions
-- **OneNote**: Microsoft ecosystem users, teams needing collaboration, macOS users
+- **Butterfly**: az adatvédelemre figyelő felhasználók, Linux-felhasználók, kis erőforrásigényű, nyílt forráskódú megoldást keresők
+- **OneNote**: Microsoft-termékek felhasználói, együttműködést igénylő csapatok, macOS-felhasználók
 
-### Butterfly vs Obsidian
+### Butterfly és Obsidian
 
-**Similarities:**
+**Hasonlóságok:**
 
-- Cross-platform support
-- Customizable interface and themes
-- Local data storage with sync options
-- Markdown support, including [formatted labels on the canvas](/docs/v2/tools/label/)
+- Több platform támogatása
+- Testreszabható felület és témák
+- Helyi adattárolás szinkronizálási lehetőségekkel
+- Markdown-támogatás, beleértve a [vásznon elhelyezett formázott címkéket](/docs/v2/tools/label/) is
 
-**Butterfly Advantages:**
+**Butterfly – előnyök:**
 
-- **Canvas-based interface** – Freeform drawing and note placement
-- **Built-in drawing tools** – No plugins required for handwriting
-- **Simpler learning curve** – Ready to use out of the box
-- **Better for visual thinkers** – Infinite canvas for mind mapping
-- **Web version available** – No installation required
+- **Vásznat használó felület** – Szabadkézi rajzolás és jegyzetek tetszőleges elhelyezése
+- **Beépített rajzeszközök** – A kézíráshoz nincs szükség bővítményekre
+- **Könnyebben elsajátítható** – Azonnal használatra kész
+- **Vizuálisan gondolkodóknak** – Végtelen vászon gondolattérképekhez
+- **Elérhető webes verzió** – Nem kell telepíteni
 
-**Obsidian Advantages:**
+**Obsidian – előnyök:**
 
-- **Powerful linking system** – Bidirectional links between notes
-- **Markdown-based** – Future-proof plain text format
-- **Advanced search** – Complex queries and filtering
-- **Graph view** – Visualize connections between notes
-- **Better for text-heavy notes** – Structured note organization
-- **Plugin/extension support** – For enhanced functionality
+- **Sokoldalú hivatkozások** – Kétirányú kapcsolatok a jegyzetek között
+- **Markdown-alapú** – Hosszú távon is olvasható egyszerű szövegformátum
+- **Összetett keresés** – Bonyolult lekérdezések és szűrés
+- **Gráfnézet** – A jegyzetek közötti kapcsolatok szemléltetése
+- **Sok szöveget tartalmazó jegyzetekhez** – A jegyzetek strukturált rendszerezése
+- **Bővítmények és kiegészítők támogatása** – További funkciókhoz
 
-**Best for:**
+**Ideális felhasználás:**
 
-- **Butterfly**: Visual note-takers, sketching, casual note-taking, students
-- **Obsidian**: Knowledge workers, researchers, those building personal knowledge bases
+- **Butterfly**: vizuális jegyzetelés, vázlatkészítés, alkalmi jegyzetelés, diákok
+- **Obsidian**: szellemi munkát végzők, kutatók és személyes tudásbázist építők
 
-### Butterfly vs Excalidraw
+### Butterfly és Excalidraw
 
-**Similarities:**
+**Hasonlóságok:**
 
-- Excellent drawing and diagramming capabilities
-- Clean, intuitive interface
-- Web-based accessibility
-- Open-source foundation
-- Hand-drawn aesthetic for diagrams
-- Reusable components through [Butterfly packs](/docs/v2/pack/#components)
+- Kiváló rajzolási és diagramkészítési lehetőségek
+- Letisztult, könnyen kezelhető felület
+- Webes elérés
+- Nyílt forráskódú alapok
+- Kézzel rajzolt hatású diagramok
+- Újra felhasználható komponensek a [Butterfly-csomagokban](/docs/v2/pack/#components)
 
-**Butterfly Advantages:**
+**Butterfly – előnyök:**
 
-- **Mobile apps** – iOS and Android support
-- **Desktop applications** – Windows and Linux apps available
-- **Text editing** – Rich text, Markdown, mathematical formulas, and [tables](/docs/v2/tools/table/)
-- **File management** – Organize notes with pages and structure
-- **PDF import** – Annotate existing documents
-- **Offline-first** – Works without an internet connection
+- **Mobilalkalmazások** – iOS és Android támogatása
+- **Asztali alkalmazások** – Windowsra és Linuxra is elérhetők
+- **Szövegszerkesztés** – Formázott szöveg, Markdown, matematikai képletek és [táblázatok](/docs/v2/tools/table/)
+- **Fájlkezelés** – Jegyzetek rendszerezése oldalakkal és tagolással
+- **PDF-importálás** – Meglévő dokumentumok jegyzetekkel való ellátása
+- **Offline használatra tervezve** – Internetkapcsolat nélkül is működik
 
-**Excalidraw Advantages:**
+**Excalidraw – előnyök:**
 
-- **Collaboration focus** – Real-time collaborative drawing; Butterfly's [collaboration](/docs/v2/collaboration/) is experimental and requires enabling an experiment
-- **Excalidraw Plus features** – Professional collaboration tools
-- **Integration friendly** – Embeds well in other applications
-- **Specialized for diagrams** – Purpose-built for technical drawings
+- **Az együttműködés áll a középpontban** – Valós idejű közös rajzolás. A Butterfly [együttműködési funkciója](/docs/v2/collaboration/) kísérleti, külön be kell kapcsolni a kísérletek között
+- **Excalidraw Plus-funkciók** – Professzionális együttműködési eszközök
+- **Egyszerű integráció** – Könnyen beágyazható más alkalmazásokba
+- **Diagramokra szakosodott** – Kifejezetten műszaki rajzokhoz készült
 
-**Best for:**
+**Ideális felhasználás:**
 
-- **Butterfly**: General note-taking with drawing, mobile users, offline work
-- **Excalidraw**: Team diagramming, technical documentation, collaborative sketching
+- **Butterfly**: általános jegyzetelés rajzokkal, mobilfelhasználók, offline munka
+- **Excalidraw**: közös diagramkészítés, műszaki dokumentáció, közös vázlatkészítés
 
-### Butterfly vs Xournal++
+### Butterfly és Xournal++
 
-**Similarities:**
+**Hasonlóságok:**
 
-- Excellent handwriting support
-- PDF annotation capabilities
-- Open-source and free
-- Cross-platform (Windows, Linux)
-- Stylus/pen input optimization
+- Kiváló kézírás-támogatás
+- PDF-fájlok jegyzetekkel való ellátása
+- Nyílt forráskódú és ingyenes
+- Többplatformos (Windows, Linux)
+- Érintőtollas bevitelre optimalizálva
 
-**Butterfly Advantages:**
+**Butterfly – előnyök:**
 
-- **Mobile support** – iOS and Android support
-- **Web version** – Browser-based access
-- **Modern interface** – Contemporary design and UX
-- **Infinite canvas** – Not limited to page boundaries
-- **Cloud sync** – WebDAV integration built-in
-- **Multiple export formats** – SVG, PNG, PDF support
-- **Xournal++ compatibility** – Import and export `.xopp` files alongside PDF workflows
+- **Mobiltámogatás** – iOS és Android támogatása
+- **Webes verzió** – Böngészőből is elérhető
+- **Modern felület** – Korszerű megjelenés és felhasználói élmény
+- **Végtelen vászon** – A rajzolást nem korlátozzák az oldalhatárok
+- **Felhőalapú szinkronizálás** – Beépített WebDAV-integráció
+- **Több exportformátum** – SVG, PNG és PDF támogatása
+- **Xournal++-kompatibilitás** – A PDF-ek kezelése mellett `.xopp` fájlok importálása és exportálása
 
-**Xournal++ Advantages:**
+**Xournal++ – előnyök:**
 
-- **Built with GTK** – Natively integrated in the GNOME interface
-- **Audio recording** – Link audio notes to written content
+- **GTK-val készült** – Natívan illeszkedik a GNOME felületébe
+- **Hangrögzítés** – Hangjegyzetek összekapcsolása írott tartalommal
 
-**Best for:**
+**Ideális felhasználás:**
 
-- **Butterfly**: Mobile note-taking, modern UI preferences, cloud sync needs
-- **Xournal++**: Academic users, PDF-heavy workflows
+- **Butterfly**: mobilos jegyzetelés, modern felület, felhőalapú szinkronizálás
+- **Xournal++**: egyetemi és kutatói felhasználás, gyakori munka PDF-fájlokkal
 
-### Butterfly vs Samsung Notes
+### Butterfly és Samsung Notes
 
-**Similarities:**
+**Hasonlóságok:**
 
-- Excellent handwriting support
-- PDF annotation capabilities
-- Free
-- Stylus/pen input optimization
+- Kiváló kézírás-támogatás
+- PDF-fájlok jegyzetekkel való ellátása
+- Ingyenes
+- Érintőtollas bevitelre optimalizálva
 - Sablonok
 
-**Butterfly Advantages:**
+**Butterfly – előnyök:**
 
-- **Mobile support** – iOS and Android support
-- **Web version** – Browser-based access
-- **Infinite canvas** – Not limited to page boundaries
-- **Cloud sync** – WebDAV integration built-in
-- **Multiple export formats** – SVG, PNG, PDF support
-- **Cross-platform** – Windows, Android, iOS, and Linux
+- **Mobiltámogatás** – iOS és Android támogatása
+- **Webes verzió** – Böngészőből is elérhető
+- **Végtelen vászon** – A rajzolást nem korlátozzák az oldalhatárok
+- **Felhőalapú szinkronizálás** – Beépített WebDAV-integráció
+- **Több exportformátum** – SVG, PNG és PDF támogatása
+- **Többplatformos** – Windows, Android, iOS és Linux
 
-**Samsung Notes Advantages:**
+**Samsung Notes – előnyök:**
 
-- **Native OneUI** – OneUI’s interface design
-- **Audio recording** – Link audio notes to written content
-- **Optimized for Samsung devices** – Works best on Samsung devices running OneUI, Samsung’s operating system
+- **Natív One UI** – A One UI felület megjelenése
+- **Hangrögzítés** – Hangjegyzetek összekapcsolása írott tartalommal
+- **Samsung-eszközökre optimalizálva** – A Samsung One UI rendszerét futtató Samsung-eszközökön működik a legjobban
 
-**Best for:**
+**Ideális felhasználás:**
 
-- **Butterfly**: Mobile note-taking, cloud sync needs, infinite canvas, cross-platform usage
-- **Samsung Notes**: PDF-heavy workflows, Samsung devices
+- **Butterfly**: mobilos jegyzetelés, felhőalapú szinkronizálás, végtelen vászon, többplatformos használat
+- **Samsung Notes**: gyakori munka PDF-fájlokkal, Samsung-eszközök
 
-## Migration and Compatibility
+## Áttérés és kompatibilitás
 
-**From OneNote:**
+**Áttérés innen: OneNote:**
 
-- Export a section as `.one` or a notebook as `.onepkg`, then choose **Add → Import → OneNote** in Butterfly. Native OneNote import is available from 2.6.0-beta.1 onward
-- Follow the [OneNote import guide](/docs/v2/onenote/) for export instructions, supported content, import limitations, and XPS printout conversion
-- Review the imported pages and keep the original notebook: unsupported objects may be omitted, and formatting can differ
-- Use PDF export and import when a rendered copy is sufficient
-- Consider using WebDAV sync to replace OneDrive synchronization
+- Exportáljon egy szakaszt `.one` vagy egy jegyzetfüzetet `.onepkg` formátumban, majd a Butterflyban válassza a **Hozzáadás → Importálás → OneNote** lehetőséget. A natív OneNote-importálás a 2.6.0-beta.1 verziótól érhető el
+- A [OneNote-importálási útmutató](/docs/v2/onenote/) ismerteti az exportálás lépéseit, a támogatott tartalmakat, az importálás korlátait és az XPS-nyomatok átalakítását
+- Ellenőrizze az importált oldalakat, és őrizze meg az eredeti jegyzetfüzetet. A nem támogatott objektumok kimaradhatnak, és a formázás eltérhet
+- Ha elegendő egy vizuális másolat, használjon PDF-exportálást és -importálást
+- Fontolja meg a WebDAV használatát a OneDrive-szinkronizálás helyett
 
-**From Obsidian:**
+**Áttérés innen: Obsidian:**
 
-- Import Markdown files using **Add → Import → File**, or add formatted text with the [Label tool](/docs/v2/tools/label/)
-- Convert Markdown files to PDF for import if needed
-- Review links and formatting after import; Obsidian's vault structure and plugins are not converted into Butterfly features
-- Use Butterfly's infinite canvas for mind maps instead of the graph view
+- A Markdown-fájlokat a **Hozzáadás → Importálás → Fájl** menüben importálhatja, vagy a [Címke eszközzel](/docs/v2/tools/label/) adhat hozzá formázott szöveget
+- Importáláshoz szükség esetén alakítsa át a Markdown-fájlokat PDF-fé
+- Importálás után ellenőrizze a hivatkozásokat és a formázást. Az Obsidian tárolószerkezete és bővítményei nem alakulnak át Butterfly-funkciókká
+- A gráfnézet helyett használja a Butterfly végtelen vásznát gondolattérképekhez
 
-**From Excalidraw:**
+**Áttérés innen: Excalidraw:**
 
-- Export drawings as SVG and import them into Butterfly. The SVG is placed as an image rather than converted into editable Butterfly shapes; see [Importing](/docs/v2/importing/)
-- For shared editing, see Butterfly's experimental [collaboration](/docs/v2/collaboration/). WebDAV sync keeps files synchronized between devices
-- Transition from pure diagramming to mixed note-taking
+- Exportálja a rajzokat SVG-ként, majd importálja őket a Butterflyba. Az SVG képként kerül a vászonra, nem alakul át szerkeszthető Butterfly-alakzatokká. Lásd az [Importálás](/docs/v2/importing/) részt
+- Közös szerkesztéshez lásd a Butterfly kísérleti [együttműködési funkcióját](/docs/v2/collaboration/). A WebDAV-szinkronizálás naprakészen tartja a fájlokat az eszközök között
+- Térjen át a puszta diagramkészítésről többféle tartalmat ötvöző jegyzetelésre
 
-**From Xournal++:**
+**Áttérés innen: Xournal++:**
 
-- Import `.xopp` files directly using **Add → Import → File**, or export annotated PDFs from Xournal++ and import them into Butterfly
-- Review imported handwriting, images, and page layout. Butterfly can also [export to Xournal++](/docs/v2/exporting/) when you need to move a copy back
-- Adapt from a page-based to an infinite canvas workflow
+- Importáljon `.xopp` fájlokat közvetlenül a **Hozzáadás → Importálás → Fájl** menüvel, vagy exportáljon jegyzetekkel ellátott PDF-eket a Xournal++ alkalmazásból, és importálja őket a Butterflyba
+- Ellenőrizze az importált kézírást, képeket és az oldalelrendezést. A Butterflyból [Xournal++-formátumba is exportálhat](/docs/v2/exporting/), ha vissza szeretne vinni egy másolatot
+- Az oldalakon alapuló munkáról térjen át a végtelen vászon használatára
 
-**From Samsung Notes:**
+**Áttérés innen: Samsung Notes:**
 
-- Export notes as PDFs and import them into Butterfly
-- Handwritten annotations should be redrawn in Butterfly for the best experience
-- Adapt from a page-based to an infinite canvas workflow
+- Exportálja a jegyzeteket PDF-ként, majd importálja őket a Butterflyba
+- A legjobb eredmény érdekében írja újra a kézírásos megjegyzéseket a Butterflyban
+- Az oldalakon alapuló munkáról térjen át a végtelen vászon használatára

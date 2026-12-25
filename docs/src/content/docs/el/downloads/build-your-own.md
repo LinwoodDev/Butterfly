@@ -1,39 +1,38 @@
 ---
-title: "Φτιάξτε το δικό σας"
+title: "Μεταγλώττιση δικής σας έκδοσης"
 ---
 
-1. Install git and the Flutter version specified in `app/pubspec.yaml`
+1. Εγκαταστήστε το Git και την έκδοση του Flutter που ορίζεται στο `app/pubspec.yaml`
 2. Κλωνοποίηση του αποθετηρίου
-3. Μεταβείτε στον κατάλογο εφαρμογών
-4. Χρησιμοποιήστε το εργαλείο πτερυγισμού για να μεταγλωττίσετε την εφαρμογή
+3. Μεταβείτε στον κατάλογο της εφαρμογής
+4. Χρησιμοποιήστε το εργαλείο Flutter για να μεταγλωττίσετε την εφαρμογή
    - `flutter build apk`
    - `flutter build appbundle`
-   - `flutter build web --wasm --no-deprecated-js-interop --release --no-web-resources-cdn`, then
-     `dart pub get -C ../tools` and `dart run ../tools/build_web_service_worker.dart` to enable offline loading
+   - [Δημιουργία έκδοσης ιστού με υποστήριξη OneNote και λειτουργίας εκτός σύνδεσης](/downloads/selfhosting#simple-server)
    - `flutter build linux`
    - `flutter build windows`
    - `flutter build ios --release --no-codesign`\
-     after that, create a folder named "Payload", copy Runner.app into it and zip the payload folder. Then rename ".zip" to ".ipa".
+   Στη συνέχεια, δημιουργήστε έναν φάκελο με το όνομα «Payload», αντιγράψτε σε αυτόν το Runner.app και συμπιέστε τον φάκελο σε ZIP. Έπειτα αλλάξτε την επέκταση από «.zip» σε «.ipa».
 5. Τα μεταγλωττισμένα αρχεία βρίσκονται στον κατάλογο κατασκευής
 
-## Offline builds
+## Μεταγλώττιση εκτός σύνδεσης
 
-The packaging helper separates preparing dependencies online from building with
-local dependencies. It supports Android, Linux, Windows, macOS, iOS, and web from
-one Dart command. Install the Flutter version specified in `app/pubspec.yaml` and
-[rustup](https://rustup.rs), plus the tools for your target:
+Το βοηθητικό εργαλείο δημιουργίας πακέτων διαχωρίζει την προετοιμασία των εξαρτήσεων μέσω διαδικτύου από τη μεταγλώττιση με
+τοπικές εξαρτήσεις. Υποστηρίζει Android, Linux, Windows, macOS, iOS και ιστό με
+μία εντολή Dart. Εγκαταστήστε την έκδοση Flutter που ορίζεται στο `app/pubspec.yaml` και το
+[rustup](https://rustup.rs), καθώς και τα εργαλεία της πλατφόρμας προορισμού:
 
-| `--platform` | Build host               | Additional prerequisites                                                          | Output under `app/build/`                                             |
-| ------------ | ------------------------ | --------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| `android`    | Linux, Windows, or macOS | Java and Android SDK with accepted licenses                                       | `app/outputs/flutter-apk/app-<flavor>-release.apk`                    |
-| `linux`      | Linux                    | Flutter's Linux development libraries, CMake, Ninja, Clang, and libsecret headers | `linux/<arch>/<flavor>/release/bundle/`                               |
-| `windows`    | Παράθυρα                 | Visual Studio's Flutter desktop build tools                                       | `windows/<arch>/<flavor>/runner/Release/`                             |
-| `macos`      | macOS                    | Xcode and the project's Apple dependency tooling                                  | `macos/Build/Products/Release/butterfly.app`                          |
-| `ios`        | macOS                    | Xcode and the project's Apple dependency tooling                                  | `ios/iphoneos/Runner.app` (unsigned)               |
-| `web`        | Linux, Windows, or macOS | `wasm-pack` on PATH                                                               | `web/`, including the OneNote Wasm library and offline service worker |
+| `--platform` | Σύστημα μεταγλώττισης  | Πρόσθετες απαιτήσεις                                                                            | Έξοδος στον κατάλογο `app/build/`                                                                  |
+| ------------ | ---------------------- | ----------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `android`    | Linux, Windows ή macOS | Java και Android SDK με αποδοχή των αδειών χρήσης                                               | `app/outputs/flutter-apk/app-<flavor>-release.apk`                                                 |
+| `linux`      | Linux                  | Βιβλιοθήκες ανάπτυξης Flutter για Linux, CMake, Ninja, Clang και αρχεία κεφαλίδων του libsecret | `linux/<arch>/<flavor>/release/bundle/`                                                            |
+| `windows`    | Windows                | Εργαλεία του Visual Studio για μεταγλώττιση εφαρμογών Flutter για υπολογιστές                   | `windows/<arch>/<flavor>/runner/Release/`                                                          |
+| `macos`      | macOS                  | Xcode και εργαλεία διαχείρισης εξαρτήσεων του έργου για πλατφόρμες Apple                        | `macos/Build/Products/Release/butterfly.app`                                                       |
+| `ios`        | macOS                  | Xcode και εργαλεία διαχείρισης εξαρτήσεων του έργου για πλατφόρμες Apple                        | `ios/iphoneos/Runner.app` (χωρίς υπογραφή)                                      |
+| `web`        | Linux, Windows ή macOS | `wasm-pack` έκδοσης 0.15.0 στο PATH                             | `web/`, μαζί με τη βιβλιοθήκη Wasm του OneNote και το service worker για λειτουργία εκτός σύνδεσης |
 
-Run these commands from the repository root, choosing the same platform for both
-steps. If omitted, `--platform` defaults to the host OS:
+Εκτελέστε αυτές τις εντολές από τη ρίζα του αποθετηρίου επιλέγοντας την ίδια πλατφόρμα και στα δύο
+βήματα. Αν παραλείψετε το `--platform`, χρησιμοποιείται το λειτουργικό σύστημα του υπολογιστή μεταγλώττισης:
 
 ```sh
 # Network access is needed for this step, including an initial release build.
@@ -44,56 +43,56 @@ dart tools/build_offline.dart prepare --platform android --flavor production
 dart tools/build_offline.dart build --platform android
 ```
 
-For example, use `--platform linux` for a Linux desktop bundle or `--platform web`
-for the web app. Use `--flavor nightly` for the nightly app; production is the
-default. The build command remembers the prepared flavor and architectures;
-changing them requires preparing again.
+Για παράδειγμα, χρησιμοποιήστε `--platform linux` για πακέτο εφαρμογής υπολογιστή Linux ή `--platform web`
+για την εφαρμογή ιστού. Χρησιμοποιήστε `--flavor nightly` για τη νυχτερινή έκδοση. Η προεπιλογή είναι η έκδοση
+παραγωγής. Η εντολή μεταγλώττισης θυμάται την παραλλαγή και τις αρχιτεκτονικές που προετοιμάσατε.
+Αν τις αλλάξετε, επαναλάβετε την προετοιμασία.
 
-Additional `--dart-define=KEY=VALUE` options are remembered too. The build command
-also accepts `--analyze-size` and `--code-size-directory` for size reports.
+Αποθηκεύονται επίσης τυχόν πρόσθετες επιλογές `--dart-define=KEY=VALUE`. Η εντολή μεταγλώττισης
+δέχεται επίσης τις επιλογές `--analyze-size` και `--code-size-directory` για αναφορές μεγέθους.
 
-Android includes ARMv7, ARM64, and x86_64 by default. Pass
-`--target-platform android-arm64` to prepare a smaller APK. Linux and Windows
-default to the host architecture. Linux also accepts an explicit matching target,
-such as `--target-platform linux-arm64` on an ARM64 host. Windows uses the host
-architecture selected by Flutter. macOS prepares both Intel and Apple Silicon
-libraries, and iOS builds for ARM64 devices without code signing. The web build
-also prepares Rust nightly with `rust-src` for the OneNote Wasm compilation.
+Το Android περιλαμβάνει από προεπιλογή ARMv7, ARM64 και x86_64. Δώστε
+`--target-platform android-arm64` για να ετοιμάσετε μικρότερο APK. Στο Linux και στα Windows
+προεπιλέγεται η αρχιτεκτονική του υπολογιστή μεταγλώττισης. Στο Linux μπορείτε επίσης να ορίσετε ρητά αντίστοιχο στόχο,
+όπως `--target-platform linux-arm64` σε υπολογιστή ARM64. Τα Windows χρησιμοποιούν την αρχιτεκτονική
+του υπολογιστή που επιλέγει το Flutter. Το macOS προετοιμάζει βιβλιοθήκες για Intel και Apple Silicon,
+ενώ η έκδοση iOS μεταγλωττίζεται για συσκευές ARM64 χωρίς υπογραφή κώδικα. Η έκδοση ιστού
+χρησιμοποιεί την καθορισμένη έκδοση της αλυσίδας εργαλείων Rust του αναλυτή με στόχο `wasm32-unknown-unknown`.
 
-Dependencies are stored in `.offline-build/<platform>`, including a private Pub
-cache, Cargo cache, PDFium archives where used, and Android's Gradle cache.
-Use `--cache-dir /path/to/cache` on both commands to choose another location.
-Flutter and native SDK components, installed Rust toolchains, and native build
-tool caches remain in their installed locations. Keep these, the prepared cache,
-checkout, and platform build directories on the same machine between the two
-steps. Apple builds also need their prepared CocoaPods/Swift package dependencies;
-web builds need the prepared `wasm-pack` tools and their cache.
-Keep `tools/.dart_tool` and the helper's installed Pub dependencies available too.
-Invoke the script directly as shown above so Dart does not resolve dependencies
-automatically during the offline step.
+Οι εξαρτήσεις αποθηκεύονται στο `.offline-build/<platform>`. Περιλαμβάνουν ιδιωτική κρυφή μνήμη του Pub,
+την κρυφή μνήμη του Cargo, τα αρχεία PDFium όπου χρησιμοποιούνται και την κρυφή μνήμη Gradle του Android.
+Χρησιμοποιήστε `--cache-dir /path/to/cache` και στις δύο εντολές για να επιλέξετε άλλη τοποθεσία.
+Τα στοιχεία του Flutter και των εγγενών SDK, οι εγκατεστημένες αλυσίδες εργαλείων Rust και οι κρυφές μνήμες
+των εγγενών εργαλείων μεταγλώττισης παραμένουν στις θέσεις εγκατάστασής τους. Διατηρήστε τα μαζί με την προετοιμασμένη κρυφή μνήμη,
+το τοπικό αντίγραφο του αποθετηρίου και τους καταλόγους μεταγλώττισης των πλατφορμών στο ίδιο μηχάνημα μεταξύ των δύο
+βημάτων. Οι εκδόσεις Apple χρειάζονται επίσης τις προετοιμασμένες εξαρτήσεις πακέτων CocoaPods και Swift.
+Οι εκδόσεις ιστού χρειάζονται τα προετοιμασμένα εργαλεία `wasm-pack` και την κρυφή μνήμη τους.
+Διατηρήστε επίσης διαθέσιμα τον κατάλογο `tools/.dart_tool` και τις εγκατεστημένες εξαρτήσεις Pub του βοηθητικού εργαλείου.
+Καλέστε το σενάριο απευθείας όπως φαίνεται παραπάνω, ώστε το Dart να μην επιλύσει τις εξαρτήσεις
+αυτόματα στο βήμα εκτός σύνδεσης.
 
-The helper replaces the PDFium download hook only in its private Pub cache. It
-supports the Android, Linux, Windows, and macOS archive layouts; iOS retains its
-existing Core Graphics implementation, and web uses its packaged Wasm assets.
-During the offline build, Pub uses `--offline --enforce-lockfile`, Android's Gradle
-uses offline dependency resolution, and Cargo uses offline mode and a locked
-dependency graph.
-Changed lockfiles, build configuration, or PDFium archives require preparing again.
-Missing dependencies cause the build to fail. To verify that SDKs and other build
-tools also make no unexpected network requests, run the build with networking
-disabled while allowing loopback for local build tool processes.
+Το βοηθητικό εργαλείο αντικαθιστά τον μηχανισμό λήψης του PDFium μόνο στην ιδιωτική κρυφή μνήμη Pub. Υποστηρίζει
+τις δομές συμπιεσμένων αρχείων των Android, Linux, Windows και macOS. Το iOS διατηρεί την
+υπάρχουσα υλοποίηση Core Graphics και η έκδοση ιστού χρησιμοποιεί τους ενσωματωμένους πόρους Wasm.
+Στη μεταγλώττιση εκτός σύνδεσης το Pub χρησιμοποιεί `--offline --enforce-lockfile`, το Gradle του Android
+επιλύει εξαρτήσεις εκτός σύνδεσης και το Cargo λειτουργεί εκτός σύνδεσης με κλειδωμένο
+γράφο εξαρτήσεων.
+Αν αλλάξουν τα αρχεία κλειδώματος, οι ρυθμίσεις μεταγλώττισης ή τα συμπιεσμένα αρχεία PDFium, απαιτείται νέα προετοιμασία.
+Αν λείπουν εξαρτήσεις, η μεταγλώττιση αποτυγχάνει. Για να ελέγξετε ότι ούτε τα SDK ούτε τα άλλα εργαλεία
+μεταγλώττισης στέλνουν απρόσμενα αιτήματα δικτύου, εκτελέστε τη μεταγλώττιση με απενεργοποιημένο
+δίκτυο, επιτρέποντας το loopback για τις τοπικές διεργασίες των εργαλείων μεταγλώττισης.
 
-The existing Android, Linux, Windows, macOS, iOS, and web CI jobs run the helper's
-prepare and build steps. Android reuses its legacy-packaging build for the offline
-check, and the x86_64 desktop jobs reuse their size-analysis builds. Other targets
-perform an incremental offline rebuild in the same job. Android, Linux, and web
-checks run with only loopback networking; Windows and Apple builds use the helper's
-offline dependency resolution with their prepared native tool caches.
+Οι υπάρχουσες εργασίες συνεχούς ενσωμάτωσης για Android, Linux, Windows, macOS, iOS και ιστό εκτελούν τα βήματα
+προετοιμασίας και μεταγλώττισης του βοηθητικού εργαλείου. Το Android επαναχρησιμοποιεί την έκδοση παλαιού τύπου συσκευασίας για τον έλεγχο εκτός
+σύνδεσης και οι εργασίες υπολογιστή x86_64 τις εκδόσεις ανάλυσης μεγέθους. Οι άλλοι στόχοι
+κάνουν αυξητική αναμεταγλώττιση εκτός σύνδεσης στην ίδια εργασία. Οι έλεγχοι για Android, Linux και ιστό
+επιτρέπουν μόνο loopback. Οι εκδόσεις Windows και Apple χρησιμοποιούν την επίλυση εξαρτήσεων
+εκτός σύνδεσης του βοηθητικού εργαλείου με τις προετοιμασμένες κρυφές μνήμες των εγγενών εργαλείων.
 
-### Locally built PDFium
+### Τοπική μεταγλώττιση του PDFium
 
-Packagers can supply their own PDFium archives instead of downloading upstream
-binaries:
+Όσοι δημιουργούν πακέτα μπορούν να διαθέσουν δικά τους συμπιεσμένα αρχεία PDFium αντί να κατεβάσουν τα έτοιμα δυαδικά αρχεία
+του αρχικού έργου:
 
 ```sh
 dart tools/build_offline.dart prepare --platform android \
@@ -101,26 +100,26 @@ dart tools/build_offline.dart prepare --platform android \
 dart tools/build_offline.dart build --platform android
 ```
 
-`PDFIUM_ARCHIVE_DIR` is an alternative to `--pdfium-dir`. The directory must contain
-the selected target's gzip-compressed tar archives:
+Το `PDFIUM_ARCHIVE_DIR` αποτελεί εναλλακτική του `--pdfium-dir`. Ο κατάλογος πρέπει να περιέχει
+τα αρχεία tar του επιλεγμένου στόχου συμπιεσμένα με gzip:
 
-| Platform | Archive names                        | Library inside each archive |
-| -------- | ------------------------------------ | --------------------------- |
-| Android  | `pdfium-android-{arm,arm64,x64}.tgz` | `lib/libpdfium.so`          |
-| Linux    | `pdfium-linux-{arm64,x64}.tgz`       | `lib/libpdfium.so`          |
-| Παράθυρα | `pdfium-win-{arm64,x64}.tgz`         | `bin/pdfium.dll`            |
-| macOS    | `pdfium-mac-{arm64,x64}.tgz`         | `lib/libpdfium.dylib`       |
+| Πλατφόρμα | Ονόματα συμπιεσμένων αρχείων         | Βιβλιοθήκη μέσα σε κάθε συμπιεσμένο αρχείο |
+| --------- | ------------------------------------ | ------------------------------------------ |
+| Android   | `pdfium-android-{arm,arm64,x64}.tgz` | `lib/libpdfium.so`                         |
+| Linux     | `pdfium-linux-{arm64,x64}.tgz`       | `lib/libpdfium.so`                         |
+| Windows   | `pdfium-win-{arm64,x64}.tgz`         | `bin/pdfium.dll`                           |
+| macOS     | `pdfium-mac-{arm64,x64}.tgz`         | `lib/libpdfium.dylib`                      |
 
-Only selected architectures are required. Each library must be a regular file
-for the corresponding ABI. iOS and web do not need these native archives. Build
-PDFium from the Chromium branch specified by `_pdfiumRelease` in the locked
-`pdfium_dart` package's `hook/build.dart`; currently this is `chromium/7811`.
+Απαιτούνται μόνο οι επιλεγμένες αρχιτεκτονικές. Κάθε βιβλιοθήκη πρέπει να είναι κανονικό αρχείο
+για το αντίστοιχο ABI. Το iOS και η έκδοση ιστού δεν χρειάζονται αυτά τα αρχεία εγγενών βιβλιοθηκών. Μεταγλωττίστε το
+PDFium από τον κλάδο Chromium που καθορίζει η τιμή `_pdfiumRelease` στην κλειδωμένη
+έκδοση του πακέτου `pdfium_dart`, στο αρχείο `hook/build.dart`. Προς το παρόν είναι ο `chromium/7811`.
 
-The helper checks archive contents and records SHA-256 hashes during preparation.
-These hashes detect changes between the two steps; they do not establish the
-provenance of supplied binaries. F-Droid's separate steps for building PDFium from
-source still apply. The helper expects those archives to exist during preparation.
+Το βοηθητικό εργαλείο ελέγχει τα περιεχόμενα των συμπιεσμένων αρχείων και καταγράφει τιμές κατακερματισμού SHA-256 κατά την προετοιμασία.
+Οι τιμές αυτές εντοπίζουν αλλαγές μεταξύ των δύο βημάτων, αλλά δεν αποδεικνύουν την
+προέλευση των παρεχόμενων δυαδικών αρχείων. Τα ξεχωριστά βήματα του F-Droid για τη μεταγλώττιση του PDFium από τον
+πηγαίο κώδικα εξακολουθούν να ισχύουν. Το βοηθητικό εργαλείο αναμένει να υπάρχουν αυτά τα αρχεία κατά την προετοιμασία.
 
-After using the helper, running `flutter pub get` in `app` restores the normal
-dependency configuration for development. Run the helper's build command again to
-select its private cache.
+Μετά τη χρήση του βοηθητικού εργαλείου, εκτελέστε `flutter pub get` στον κατάλογο `app` για να επαναφέρετε τις συνήθεις
+ρυθμίσεις εξαρτήσεων για ανάπτυξη. Εκτελέστε ξανά την εντολή μεταγλώττισης του βοηθητικού εργαλείου για να
+επιλέξετε την ιδιωτική κρυφή μνήμη του.

@@ -2,31 +2,31 @@
 title: Maler
 ---
 
-In Butterfly, templates are a helpful way to make a document a starting point for quick use.
+Med maler i Butterfly kan du raskt bruke et dokument som utgangspunkt for nye notater.
 
-For example, if you like having a [highlighter](../tools/pen/) and a dotted [background](../background/) when taking notes, you can use templates to quickly apply the tools you need and the specific background you like.
+Hvis du for eksempel liker å bruke en [merkepenn](../tools/pen/) og en prikket [bakgrunn](../background/) når du tar notater, kan du bruke maler for raskt å få de verktøyene og den bakgrunnen du vil ha.
 
-## What do templates store?
+## Hva lagrer malene?
 
-Templates are basically documents that you use as a starting point.
+En mal er i bunn og grunn et dokument du bruker som utgangspunkt.
 
-They store everything a normal document does, including:
+Maler lagrer alt et vanlig dokument lagrer, blant annet:
 
-- [Tools](../tools/)
-- Document Content like pictures, drawings, strokes, etc.
-- The settings for each tool
-- [Layers](../layers/)
-- [Areas](../areas/)
-- [Pages](../pages/)
+- [Verktøy](../tools/)
+- Dokumentinnhold som bilder, tegninger, streker osv.
+- Innstillingene for hvert verktøy
+- [Lag](../layers/)
+- [Områder](../areas/)
+- [Sider](../pages/)
 
-## How to make a template?
+## Hvordan lager jeg en mal?
 
-Make a note with the content, tools, pages, and background you want to reuse. Open the Butterfly menu, choose **Templates**, then select **Create** in the template dialog. Enter a name. The file name and directory fields are optional; use them if you want to control how the template is stored.
+Lag et notat med innholdet, verktøyene, sidene og bakgrunnen du vil bruke igjen. Åpne Butterfly-menyen, velg **Maler** og deretter **Opprett** i maldialogen. Skriv inn et navn. Feltene for filnavn og mappe er valgfrie. Bruk dem hvis du vil styre hvordan malen lagres.
 
-When creating another note, select a template from the Home view's Quickstart section or choose **Templates** from the Butterfly menu in an open document. Creating a note from a template makes a separate document, so later edits to that note do not change the template.
+Når du oppretter et nytt notat, velger du en mal fra Hurtigstart på startsiden eller **Maler** fra Butterfly-menyen i et åpent dokument. Et notat opprettet fra en mal er et eget dokument. Senere endringer i notatet påvirker derfor ikke malen.
 
-The template dialog can switch storage connections and export templates as packaged or raw Butterfly files. You can also select multiple user templates to export or delete them.
+I maldialogen kan du bytte lagringstilkobling og eksportere maler som pakkede eller rå Butterfly-filer. Du kan også velge flere brukermaler og eksportere eller slette dem.
 
-## Where can I find more templates?
+## Hvor finner jeg flere maler?
 
-Export a template from the template dialog to share it as a Butterfly file. You can also share templates with the community through [Matrix or Discord](/community/).
+Eksporter en mal fra maldialogen for å dele den som en Butterfly-fil. Du kan også dele maler med fellesskapet via [Matrix eller Discord](/community/).

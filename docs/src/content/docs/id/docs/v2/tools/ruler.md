@@ -1,23 +1,23 @@
 ---
-title: Ruler tool
+title: Penggaris
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 Alat yang bisa diaktifkan dan dinonaktifkan]
 
-This is a special tool.
-You can't select it and it gets toggled if you click on it.
+Ini adalah alat khusus.
+Alat ini tidak bisa dipilih. Klik untuk mengaktifkan atau menonaktifkannya.
 
 :::
 
-Click the Ruler tool to show a ruler over the canvas; click it again to hide it. When the pointer is over the ruler, drawing input snaps to the nearer ruler edge. This makes it easier to draw a straight line with another drawing tool.
+Klik penggaris untuk menampilkannya di atas kanvas. Klik lagi untuk menyembunyikannya. Saat penunjuk berada di atas penggaris, goresan mengikuti tepi terdekat. Dengan begitu, Anda lebih mudah membuat garis lurus memakai alat gambar lain.
 
-Drag the ruler to move it. Rotate it with a touch gesture or with the secondary mouse button while dragging. The angle control in the ruler's properties lets you enter an exact rotation. Rotation snaps near quarter turns to help align the ruler horizontally or vertically.
+Seret penggaris untuk memindahkannya. Putar dengan gestur sentuh atau seret menggunakan tombol sekunder tetikus. Kontrol sudut di properti penggaris memungkinkan Anda memasukkan sudut putaran yang tepat. Mendekati tiap seperempat putaran, penggaris otomatis sejajar mendatar atau tegak.
 
-## Configuration
+## Konfigurasi
 
-| Property       | Default      | Deskripsi                                                                 |
-| -------------- | ------------ | ------------------------------------------------------------------------- |
-| Ukuran         | 100          | The ruler's height.                                       |
-| Latar belakang | Belum diatur | Fill color of the ruler; uses the theme when unset.       |
-| Latar depan    | Belum diatur | Color of the ruler marks; chosen for contrast when unset. |
-| Sudut          | 0°           | Runtime angle control shown while the ruler is active.    |
+| Properti       | Nilai bawaan | Deskripsi                                                                                        |
+| -------------- | ------------ | ------------------------------------------------------------------------------------------------ |
+| Ukuran         | 100          | Tinggi penggaris.                                                                |
+| Latar belakang | Belum diatur | Warna isian penggaris. Jika tidak diatur, warna tema digunakan.  |
+| Latar depan    | Belum diatur | Warna tanda penggaris. Jika tidak diatur, warna kontras dipilih. |
+| Sudut          | 0°           | Kontrol sudut terlihat saat penggaris aktif.                                     |

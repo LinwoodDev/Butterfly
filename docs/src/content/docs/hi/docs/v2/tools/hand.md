@@ -1,5 +1,5 @@
 ---
-title: Hand tool
+title: हाथ टूल
 ---
 
-With this tool you can move on the page.
+इस टूल से आप पेज पर इधर-उधर जा सकते हैं।

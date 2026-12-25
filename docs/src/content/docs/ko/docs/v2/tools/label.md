@@ -1,74 +1,80 @@
 ---
-title: Label tool
+title: 레이블 도구
 ---
 
-With this tool you can add text, Markdown, or mathematical formulas into the infinite canvas.
+이 도구로 무한 캔버스에 텍스트, Markdown 또는 수식을 추가할 수 있습니다.
 
-## Modes
+## 모드
 
-The label tool can be used in different modes:
+레이블 도구에는 다음 모드가 있습니다.
 
-| Mode | 설명                                              |
-| ---: | :---------------------------------------------- |
-|  텍스트 | Adds plain text labels.         |
-| 마크다운 | Adds formatted Markdown labels. |
+|   모드 | 설명                                           |
+| ---: | :------------------------------------------- |
+|  텍스트 | 서식 있는 텍스트 레이블을 추가합니다.        |
+| 마크다운 | 서식이 적용된 Markdown 레이블을 추가합니다. |
 
-## Mathematics
+## 단축키
 
-You can write mathematical formulas instead of drawing them by using the text label tool.
+굵게는 `Ctrl+B`, 기울임꼴은 `Ctrl+I`, 취소선은 `Ctrl+Shift+X`를 사용하세요.
+텍스트 모드에서는 `Ctrl+U`로 밑줄을 그을 수 있습니다. 정렬과 Markdown 단축키 및 키 조합을 변경하는 방법은
+[레이블 단축키](../../shortcuts/#editing-a-label)를 참고하세요.
 
-The text label tool supports **LaTeX** for defining mathematical formulas.
+## 수학
 
-## What is LaTeX?
+텍스트 레이블 도구를 사용하면 수학 공식을 직접 그리지 않고 입력할 수 있습니다.
 
-LaTeX is a markup language that has many features. You can use it to **write** mathematical formulas in Butterfly.
+텍스트 레이블 도구는 수식 작성을 위해 **LaTeX**를 지원합니다.
 
-### Why should I write math equations when I can draw them?
+## LaTeX란 무엇인가요?
 
-It is up to you, but sometimes a properly formatted mathematical expression is preferred over handwriting.
+LaTeX는 다양한 기능을 갖춘 마크업 언어입니다. Butterfly에서 LaTeX로 수식을 **입력**할 수 있습니다.
 
-## How do I apply LaTeX?
+### 수식을 직접 그릴 수 있는데 왜 입력하나요?
 
-To apply LaTeX to the text you have written, select the text and then press the math symbol in the toolbar.
+취향에 따라 손으로 써도 좋지만, 서식이 잘 갖춰진 수식이 더 적합할 때도 있습니다.
 
-You need to follow LaTeX syntax for this to work.
+## LaTeX를 어떻게 적용하나요?
 
-## LaTeX syntax
+작성한 텍스트에 LaTeX를 적용하려면 텍스트를 선택한 다음 도구 모음의 수학 기호를 누르세요.
 
-To start using LaTeX, you need to know its syntax.
+이 기능을 사용하려면 LaTeX 문법을 따라야 합니다.
 
-A backslash (`\`) must precede any LaTeX command to indicate it is a command.
+## LaTeX 구문
 
-An example command is `\int_{7}^{6}`, which is used to show the integral symbol:
+LaTeX를 사용하려면 먼저 문법을 알아야 합니다.
+
+모든 LaTeX 명령 앞에는 명령임을 나타내는 역슬래시(`\`)가 있어야 합니다.
+
+예를 들어 적분 기호를 표시하려면 `\int_{7}^{6}` 명령을 사용합니다.
 
 $$
 \int_{7}^{6}
 $$
 
-### Useful commands
+### 유용한 명령어
 
-| Command                                      | 설명                                                                               | Example                                                             | Example command                           |
-| -------------------------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ----------------------------------------- |
-| `\sqrt[n]{arg}`                             | Square root symbol, or nth root                                                  | $\sqrt[3]{x+1}$ | `\sqrt[3]{x+1}`                          |
-| `\frac{num}{den}`                           | Fraction with numerator and denominator                                          | $\frac{a+1}{b-1}$                                                   | `\frac{a+1}{b-1}`                        |
-| `\stackrel{a}{b}`                           | Places something (`a`) above another (`b`) | $\stackrel{!}{=}$                                                   | `\stackrel{!}{=}`                        |
-| `\left<delimiter>` and `\right<delimiter>` | Scaling delimiters. `\left` must be paired with a `\right`     | $\left( \frac{x}{2} \right)$                     | `\left( \frac{x}{2} \right)`           |
-| `\sum_{lower}^{upper}`                      | Summation symbol with limits                                                     | $\sum_{i=1}^{n} i$                             | `\sum_{i=1}^{n} i`                       |
-| `\mid`                                      | Vertical bar as relation, such as “divides” or conditional                       | $a\mid b$                                                           | `a\mid b`                                |
-| `\prod_{lower}^{upper}`                     | Product symbol with limits                                                       | $\prod_{k=1}^{m} k$                            | `\prod_{k=1}^{m} k`                      |
-| `\int_{a}^{b}`                              | Integral with limits                                                             | $\int_{0}^{1} x^2\,dx$                        | `\int_{0}^{1} x^2\,dx`                  |
-| `\langle` and `\rangle`                    | Angle brackets for inner products or tuples                                      | $\langle v,w\rangle$                                                | `\langle v,w\rangle`                    |
-| `\in` and `\notin`                         | Set membership or not membership                                                 | $x\in A$, $y\notin B$                                               | `x\in A`, `y\notin B`                   |
-| `\forall` and `\exists`                    | Universal or existential quantifiers                                             | $\forall x\in\mathbb{R},\ \exists y$                                | `\forall x\in\mathbb{R},\ \exists y` |
-| `\to`                                       | Right arrow for functions or limits                                              | $f:A\to B$, $x_n\to x$         | `f:A\to B`, `x_n\to x`                  |
+| 명령어                                        | 설명                                                                                               | 예시                                                                  | 명령 예시                                     |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------- | ----------------------------------------- |
+| `\sqrt[n]{arg}`                           | 제곱근 기호 또는 n제곱근                                                                                   | $\sqrt[3]{x+1}$ | `\sqrt[3]{x+1}`                          |
+| `\frac{num}{den}`                         | 분자와 분모가 있는 분수                                                                                    | $\frac{a+1}{b-1}$                                                   | `\frac{a+1}{b-1}`                        |
+| `\stackrel{a}{b}`                         | 한 항목(`a`)을 다른 항목(`b`) 위에 배치                                | $\stackrel{!}{=}$                                                   | `\stackrel{!}{=}`                        |
+| `\left<delimiter>` 및 `\right<delimiter>` | 내용에 맞춰 크기가 조절되는 구분 기호입니다. `\left`는 반드시 `\right`와 쌍으로 사용해야 합니다. | $\left( \frac{x}{2} \right)$                     | `\left( \frac{x}{2} \right)`           |
+| `\sum_{lower}^{upper}`                    | 상한과 하한이 있는 합 기호                                                                                  | $\sum_{i=1}^{n} i$                             | `\sum_{i=1}^{n} i`                       |
+| `\mid`                                    | 나누어떨어짐이나 조건 등 관계를 나타내는 세로 막대                                                                     | $a\mid b$                                                           | `a\mid b`                                |
+| `\prod_{lower}^{upper}`                   | 상한과 하한이 있는 곱 기호                                                                                  | $\prod_{k=1}^{m} k$                            | `\prod_{k=1}^{m} k`                      |
+| `\int_{a}^{b}`                            | 상한과 하한이 있는 적분 기호                                                                                 | $\int_{0}^{1} x^2\,dx$                        | `\int_{0}^{1} x^2\,dx`                  |
+| `\langle` 및 `\rangle`                    | 내적 또는 튜플에 쓰는 꺾쇠괄호                                                                                | $\langle v,w\rangle$                                                | `\langle v,w\rangle`                    |
+| `\in` 및 `\notin`                         | 집합에 속하거나 속하지 않음을 나타내는 기호                                                                         | $x\in A$, $y\notin B$                                               | `x\in A`, `y\notin B`                   |
+| `\forall` 및 `\exists`                    | 전칭 또는 존재 한정 기호                                                                                   | $\forall x\in\mathbb{R},\ \exists y$                                | `\forall x\in\mathbb{R},\ \exists y` |
+| `\to`                                     | 함수나 극한에 쓰는 오른쪽 화살표                                                                               | $f:A\to B$, $x_n\to x$         | `f:A\to B`, `x_n\to x`                  |
 
-## Configuration
+## 설정
 
-|    Property | Default | 설명                                                                                     |
-| ----------: | :-----: | :------------------------------------------------------------------------------------- |
-|        Mode |   텍스트   | The label mode. Available modes are Text and Markdown. |
-|          전경 |  Black  | The text color.                                                        |
-|          알파 |   255   | Opacity of the foreground color.                                       |
-|          배율 |    2    | The scale of the label.                                                |
-|   확대/축소에 따라 |  false  | Changes the label size based on the zoom level.                        |
-| Style sheet |    없음   | The style sheet used for the label.                                    |
+|        속성 |  기본값  | 설명                                                                 |
+| --------: | :---: | :----------------------------------------------------------------- |
+|        모드 |  텍스트  | 레이블 모드입니다. 텍스트와 Markdown 모드가 있습니다. |
+|        전경 |   검정  | 텍스트 색상입니다.                                         |
+|        알파 |  255  | 전경색의 불투명도입니다.                                      |
+|        배율 |   2   | 레이블 배율입니다.                                         |
+| 확대/축소에 따라 | false | 확대/축소 배율에 따라 레이블 크기를 변경합니다.                        |
+|     스타일시트 |   없음  | 레이블에 사용할 스타일시트입니다.                                 |

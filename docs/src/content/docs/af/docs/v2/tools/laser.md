@@ -1,26 +1,26 @@
 ---
-title: Laser tool
+title: Laser
 ---
 
-With this tool you can draw on this paper temporarily. After a while, the drawing fades away.
-Add a new drawing to the paper to cancel the previous laser stroke.
+Met hierdie gereedskap kan jy tydelik op die papier teken. Ná ’n rukkie vervaag die tekening.
+Teken iets nuuts op die papier om die vorige laserlyn te kanselleer.
 
-For marks that should remain in the document, use the [Pen tool](../pen/) instead.
+Vir merke wat in die dokument moet bly, gebruik eerder die [pen](../pen/).
 
-## Configuration
+## Instellings
 
-|          Property |       Default       | Beskrywing                                                                                                            |
-| ----------------: | :-----------------: | :-------------------------------------------------------------------------------------------------------------------- |
-|             Color |         Red         | The color that will be drawn.                                                                         |
-|          Lynwydte |          5          | The width of the stroke.                                                                              |
-|        Verdunning | 0.4 | The effect of pressure on the stroke size. Set it to `0` for a constant stroke width. |
-|          Tydsduur |          5          | The duration in seconds that the drawing will stay visible.                                           |
-| Versteek tydsduur | 0.5 | How long the laser stroke takes to disappear.                                                         |
-|          Animasie |         Fade        | The animation used when the laser stroke disappears.                                                  |
+|         Eienskap |       Verstek       | Beskrywing                                                                                                          |
+| ---------------: | :-----------------: | :------------------------------------------------------------------------------------------------------------------ |
+|            Kleur |         Rooi        | Die kleur waarmee jy teken.                                                                         |
+|         Lynwydte |          5          | Lynwydte.                                                                                           |
+|       Verdunning | 0.4 | Die uitwerking van druk op die lynwydte. Stel dit op `0` vir ’n konstante lynwydte. |
+|         Tydsduur |          5          | Hoeveel sekondes die tekening sigbaar bly.                                                          |
+| Duur van uitdoof | 0.5 | Hoe lank dit neem vir die laserlyn om te verdwyn.                                                   |
+|         Animasie |       Vervaag       | Die animasie wat speel wanneer die laserlyn verdwyn.                                                |
 
-## Animation modes
+## Animasiemodusse
 
-| Mode | Beskrywing                                                          |
-| ---: | :------------------------------------------------------------------ |
-| Fade | The stroke fades out after the duration has passed. |
-|  Pad | The stroke disappears along the drawn path.         |
+|   Modus | Beskrywing                                                    |
+| ------: | :------------------------------------------------------------ |
+| Vervaag | Die lyn vervaag wanneer die tyd verstreke is. |
+|     Pad | Die lyn verdwyn al langs die getekende pad.   |

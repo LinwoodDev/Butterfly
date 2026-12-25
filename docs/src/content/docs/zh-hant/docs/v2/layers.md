@@ -2,43 +2,33 @@
 title: 圖層
 ---
 
-Layers allow you to separate elements from each other and choose which layers are rendered on top of
-others.
+圖層可將元素分開，讓您決定哪些圖層顯示在其他圖層上方。
 
-Layers are drawn from bottom to top, so the top layer will be shown above all other layers.
+圖層由下往上依序繪製，最上層會顯示在其他圖層上方。
 
-:::note\[Note]
+:::note
 
-Be aware that [Collections](../tools/collection) are not the same as layers. Collections are a
-lightweight way to group elements, but do not affect the order in which they are rendered.
+請注意，[集合](../tools/collection)與圖層不同。集合方便將元素分組，不會影響繪製順序。
 
 :::
 
-## The Layers dialog
+## 圖層對話方塊
 
-Open the layer dialog by clicking on the Butterfly button and selecting Layers, or by selecting the
-Layers icon in the Navigation Rail if it is enabled.
+按一下 Butterfly 按鈕並選取「圖層」，或按一下已啟用的導覽列上的圖層圖示，即可開啟圖層對話方塊。
 
-Here you can see all the layers in the project. To create a new layer, use the Create button. To
-show or hide a layer, use the eye button. To reorder the layers, click and drag the handle on the
-right. You can also delete, rename, or duplicate a layer by right-clicking the layer or selecting
-the three dots.
+您可以在這裡查看專案中的所有圖層。按一下「建立」按鈕新增圖層。按一下眼睛按鈕可顯示或隱藏圖層。拖曳右側的控點可調整圖層順序。在圖層上按右鍵或選取三點選單，還可刪除、重新命名或複製圖層。
 
-## Arrange {#arrange}
+## 排列 {#arrange}
 
-Within a layer you can set the rendering order by arranging the elements using
-the [context menu](../context_menu).
+在同一圖層內，可透過[快顯選單](../context_menu)調整元素的繪製順序。
 
-| Option | 說明                                                                                |
-| -----: | --------------------------------------------------------------------------------- |
-|   上提一層 | Renders the selection on top of the first element in front of it. |
-|   下推一層 | Renders the selection under the first element behind it.          |
-|   提至頂層 | Renders the selection in front of everything else.                |
-|   推至底層 | Renders the selection behind everything else.                     |
+|    選項 | 說明          |
+| ----: | ----------- |
+|  上移一層 | 將所選內容往前移一層。 |
+|  下移一層 | 將所選內容往後移一層。 |
+| 移至最上層 | 將所選內容移到最前面。 |
+| 移至最下層 | 將所選內容移到最後面。 |
 
-By default, elements within the same layer that were placed later are put in front of elements that
-were placed before them.
-This order stays consistent except when changed via the context menu.
+依預設，同一圖層中較晚加入的元素會顯示在較早加入的元素前面。除非透過快顯選單變更，否則此順序保持不變。
 
-For moved elements to be placed on top, enable `Bring moved elements to front` in the behaviors
-settings.
+在行為設定中啟用`將移動的元素移至最前方`，即可讓移動過的元素顯示在最前面。

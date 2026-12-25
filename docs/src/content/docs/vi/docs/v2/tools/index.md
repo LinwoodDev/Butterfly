@@ -2,14 +2,14 @@
 title: "Công cụ"
 ---
 
-Tools draw, edit, import, or arrange content on the canvas. View tools control how you work with it, while action tools run a command immediately.
+Các công cụ dùng để vẽ, chỉnh sửa, nhập hoặc sắp xếp nội dung trên vùng vẽ. Công cụ hiển thị kiểm soát cách bạn làm việc với vùng vẽ, còn công cụ thao tác chạy lệnh ngay.
 
-Use the sidebar to learn more about individual tools. For file workflows, see [Importing](../importing/) and [Exporting](../exporting/).
+Dùng thanh bên để tìm hiểu thêm về từng công cụ. Để biết cách làm việc với tệp, xem [Nhập dữ liệu](../importing/) và [Xuất dữ liệu](../exporting/).
 
-Add a tool with the plus button. Drag toolbar tools to reorder them, and select one to use it. Select a configurable tool again to open its properties. Action tools run immediately when selected.
+Thêm công cụ bằng nút dấu cộng. Kéo các công cụ trên thanh để sắp xếp lại và chọn một công cụ để dùng. Chọn lại công cụ có thể cấu hình để mở thuộc tính. Công cụ thao tác chạy ngay khi được chọn.
 
-The name of the tool will be displayed as tooltip on hover on the tool.
+Tên công cụ xuất hiện dưới dạng chú giải khi bạn di chuột lên công cụ.
 
-## Temporary tools {#temporary-tools}
+## Công cụ tạm thời {#temporary-tools}
 
-There can be only one temporary tool at a time. It appears on the left of the toolbar and will disappear when another tool is selected.
+Mỗi lần chỉ có thể dùng một công cụ tạm thời. Công cụ này nằm bên trái thanh công cụ và biến mất khi bạn chọn công cụ khác.

@@ -2,31 +2,31 @@
 title: Шаблони
 ---
 
-In Butterfly, templates are a helpful way to make a document a starting point for quick use.
+Завдяки шаблонам у Butterfly можна швидко створювати нові документи на основі наявних.
 
-For example, if you like having a [highlighter](../tools/pen/) and a dotted [background](../background/) when taking notes, you can use templates to quickly apply the tools you need and the specific background you like.
+Наприклад, якщо для нотаток вам подобається використовувати [маркер](../tools/pen/) і [фон](../background/) у крапку, шаблони допоможуть швидко застосувати потрібні інструменти й улюблений фон.
 
-## What do templates store?
+## Що зберігається в шаблонах?
 
-Templates are basically documents that you use as a starting point.
+Шаблони — це документи, які слугують відправною точкою.
 
-They store everything a normal document does, including:
+Вони зберігають усе, що й звичайний документ, зокрема:
 
-- [Tools](../tools/)
-- Document Content like pictures, drawings, strokes, etc.
-- The settings for each tool
-- [Layers](../layers/)
-- [Areas](../areas/)
-- [Pages](../pages/)
+- [Інструменти](../tools/)
+- Вміст документа, як-от зображення, малюнки, штрихи тощо.
+- Налаштування кожного інструмента
+- [Шари](../layers/)
+- [Області](../areas/)
+- [Сторінки](../pages/)
 
-## How to make a template?
+## Як створити шаблон?
 
-Make a note with the content, tools, pages, and background you want to reuse. Open the Butterfly menu, choose **Templates**, then select **Create** in the template dialog. Enter a name. The file name and directory fields are optional; use them if you want to control how the template is stored.
+Створіть нотатку з вмістом, інструментами, сторінками й фоном, які хочете використовувати повторно. Відкрийте меню Butterfly, виберіть **Шаблони**, а потім **Створити** у вікні шаблонів. Введіть назву. Поля назви файлу й каталогу необов’язкові. Заповніть їх, якщо хочете вказати, як зберігати шаблон.
 
-When creating another note, select a template from the Home view's Quickstart section or choose **Templates** from the Butterfly menu in an open document. Creating a note from a template makes a separate document, so later edits to that note do not change the template.
+Створюючи іншу нотатку, виберіть шаблон у розділі «Швидкий старт» на домашньому екрані або **Шаблони** в меню Butterfly у відкритому документі. Нотатка на основі шаблону є окремим документом, тому подальші зміни нотатки не змінюють шаблон.
 
-The template dialog can switch storage connections and export templates as packaged or raw Butterfly files. You can also select multiple user templates to export or delete them.
+У вікні шаблонів можна перемикати підключення до сховищ і експортувати шаблони як запаковані або незапаковані файли Butterfly. Також можна вибрати кілька власних шаблонів для експорту чи видалення.
 
-## Where can I find more templates?
+## Де знайти інші шаблони?
 
-Export a template from the template dialog to share it as a Butterfly file. You can also share templates with the community through [Matrix or Discord](/community/).
+Експортуйте шаблон із вікна шаблонів, щоб поділитися ним як файлом Butterfly. Шаблонами також можна поділитися зі спільнотою через [Matrix або Discord](/community/).

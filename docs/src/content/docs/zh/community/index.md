@@ -18,5 +18,5 @@ title: 社区
 ## 有用的链接
 
 - [GitHub](https://github.com/LinwoodDev/Butterfly)
-- [Matrix](https://go.linwood.dev/matrix) (Recommended)
+- [Matrix](https://go.linwood.dev/matrix)（推荐）
 - [Discord](https://go.linwood.dev/discord)

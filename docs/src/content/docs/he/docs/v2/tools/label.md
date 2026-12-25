@@ -1,74 +1,80 @@
 ---
-title: Label tool
+title: כלי «תווית»
 ---
 
-With this tool you can add text, Markdown, or mathematical formulas into the infinite canvas.
+כלי זה מאפשר להוסיף טקסט, Markdown או נוסחאות מתמטיות למשטח הציור האינסופי.
 
-## Modes
+## מצבים
 
-The label tool can be used in different modes:
+אפשר להשתמש בכלי התווית בכמה מצבים:
 
-|     Mode | תיאור                                           |
-| -------: | :---------------------------------------------- |
-|     טקסט | Adds plain text labels.         |
-| Markdown | Adds formatted Markdown labels. |
+|      מצב | תיאור                                         |
+| -------: | :-------------------------------------------- |
+|     טקסט | הוספת תוויות בטקסט עשיר.      |
+| Markdown | הוספת תוויות בעיצוב Markdown. |
 
-## Mathematics
+## קיצורי דרך
 
-You can write mathematical formulas instead of drawing them by using the text label tool.
+השתמשו ב־`Ctrl+B` להדגשה, ב־`Ctrl+I` להטיה וב־`Ctrl+Shift+X` לקו חוצה.
+במצב טקסט, השתמשו ב־`Ctrl+U` לקו תחתון. ראו [קיצורי דרך לתוויות](../../shortcuts/#editing-a-label)
+למידע על יישור, Markdown ושינוי שיוכי המקשים.
 
-The text label tool supports **LaTeX** for defining mathematical formulas.
+## מתמטיקה
 
-## What is LaTeX?
+במקום לצייר נוסחאות מתמטיות, אפשר לכתוב אותן בעזרת כלי תווית הטקסט.
 
-LaTeX is a markup language that has many features. You can use it to **write** mathematical formulas in Butterfly.
+כלי תווית הטקסט תומך ב־**LaTeX** להגדרת נוסחאות מתמטיות.
 
-### Why should I write math equations when I can draw them?
+## מהו LaTeX?
 
-It is up to you, but sometimes a properly formatted mathematical expression is preferred over handwriting.
+LaTeX היא שפת סימון עשירה בתכונות. אפשר להשתמש בה כדי **לכתוב** נוסחאות מתמטיות ב־Butterfly.
 
-## How do I apply LaTeX?
+### למה להקליד משוואות אם אפשר לצייר אותן?
 
-To apply LaTeX to the text you have written, select the text and then press the math symbol in the toolbar.
+הבחירה בידיכם, אבל לפעמים עדיף ביטוי מתמטי מעוצב היטב על פני כתב יד.
 
-You need to follow LaTeX syntax for this to work.
+## איך מחילים LaTeX?
 
-## LaTeX syntax
+כדי להחיל LaTeX על הטקסט שכתבתם, בחרו את הטקסט ולחצו על סמל המתמטיקה בסרגל הכלים.
 
-To start using LaTeX, you need to know its syntax.
+לשם כך יש להקפיד על התחביר של LaTeX.
 
-A backslash (`\`) must precede any LaTeX command to indicate it is a command.
+## תחביר LaTeX
 
-An example command is `\int_{7}^{6}`, which is used to show the integral symbol:
+כדי להתחיל להשתמש ב־LaTeX צריך להכיר את התחביר שלה.
+
+לפני כל פקודת LaTeX צריך להופיע לוכסן הפוך (`\`) כדי לציין שזו פקודה.
+
+דוגמה לפקודה היא `\int_{7}^{6}`, המשמשת להצגת סימן האינטגרל:
 
 $$
 \int_{7}^{6}
 $$
 
-### Useful commands
+### פקודות שימושיות
 
-| Command                                      | תיאור                                                                            | Example                                                             | Example command                           |
-| -------------------------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ----------------------------------------- |
-| `\sqrt[n]{arg}`                             | Square root symbol, or nth root                                                  | $\sqrt[3]{x+1}$ | `\sqrt[3]{x+1}`                          |
-| `\frac{num}{den}`                           | Fraction with numerator and denominator                                          | $\frac{a+1}{b-1}$                                                   | `\frac{a+1}{b-1}`                        |
-| `\stackrel{a}{b}`                           | Places something (`a`) above another (`b`) | $\stackrel{!}{=}$                                                   | `\stackrel{!}{=}`                        |
-| `\left<delimiter>` and `\right<delimiter>` | Scaling delimiters. `\left` must be paired with a `\right`     | $\left( \frac{x}{2} \right)$                     | `\left( \frac{x}{2} \right)`           |
-| `\sum_{lower}^{upper}`                      | Summation symbol with limits                                                     | $\sum_{i=1}^{n} i$                             | `\sum_{i=1}^{n} i`                       |
-| `\mid`                                      | Vertical bar as relation, such as “divides” or conditional                       | $a\mid b$                                                           | `a\mid b`                                |
-| `\prod_{lower}^{upper}`                     | Product symbol with limits                                                       | $\prod_{k=1}^{m} k$                            | `\prod_{k=1}^{m} k`                      |
-| `\int_{a}^{b}`                              | Integral with limits                                                             | $\int_{0}^{1} x^2\,dx$                        | `\int_{0}^{1} x^2\,dx`                  |
-| `\langle` and `\rangle`                    | Angle brackets for inner products or tuples                                      | $\langle v,w\rangle$                                                | `\langle v,w\rangle`                    |
-| `\in` and `\notin`                         | Set membership or not membership                                                 | $x\in A$, $y\notin B$                                               | `x\in A`, `y\notin B`                   |
-| `\forall` and `\exists`                    | Universal or existential quantifiers                                             | $\forall x\in\mathbb{R},\ \exists y$                                | `\forall x\in\mathbb{R},\ \exists y` |
-| `\to`                                       | Right arrow for functions or limits                                              | $f:A\to B$, $x_n\to x$         | `f:A\to B`, `x_n\to x`                  |
+| פקודה                                       | תיאור                                                                      | דוגמה                                                               | פקודה לדוגמה                              |
+| ------------------------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------- | ----------------------------------------- |
+| `\sqrt[n]{arg}`                            | סימן שורש ריבועי או שורש מסדר n                                            | $\sqrt[3]{x+1}$ | `\sqrt[3]{x+1}`                          |
+| `\frac{num}{den}`                          | שבר עם מונה ומכנה                                                          | $\frac{a+1}{b-1}$                                                   | `\frac{a+1}{b-1}`                        |
+| `\stackrel{a}{b}`                          | הצבת ערך אחד (`a`) מעל ערך אחר (`b`) | $\stackrel{!}{=}$                                                   | `\stackrel{!}{=}`                        |
+| `\left<delimiter>` ו־ `\right<delimiter>` | התאמת גודל סימני התיחום. יש לצרף לכל `\left` גם `\right` | $\left( \frac{x}{2} \right)$                     | `\left( \frac{x}{2} \right)`           |
+| `\sum_{lower}^{upper}`                     | סימן סכום עם גבולות                                                        | $\sum_{i=1}^{n} i$                             | `\sum_{i=1}^{n} i`                       |
+| `\mid`                                     | קו אנכי לציון יחס כגון ״מחלק את״ או תנאי                                   | $a\mid b$                                                           | `a\mid b`                                |
+| `\prod_{lower}^{upper}`                    | סימן מכפלה עם גבולות                                                       | $\prod_{k=1}^{m} k$                            | `\prod_{k=1}^{m} k`                      |
+| `\int_{a}^{b}`                             | אינטגרל עם גבולות                                                          | $\int_{0}^{1} x^2\,dx$                        | `\int_{0}^{1} x^2\,dx`                  |
+| `\langle` ו־ `\rangle`                    | סוגריים זוויתיים למכפלות פנימיות או לסדרות סדורות                          | $\langle v,w\rangle$                                                | `\langle v,w\rangle`                    |
+| `\in` ו־ `\notin`                         | שייכות או אי־שייכות לקבוצה                                                 | $x\in A$, $y\notin B$                                               | `x\in A`, `y\notin B`                   |
+| `\forall` ו־ `\exists`                    | כמת כולל או כמת קיומי                                                      | $\forall x\in\mathbb{R},\ \exists y$                                | `\forall x\in\mathbb{R},\ \exists y` |
+| `\to`                                      | חץ ימינה לפונקציות או לגבולות                                              | $f:A\to B$, $x_n\to x$         | `f:A\to B`, `x_n\to x`                  |
 
-## Configuration
+## הגדרות
 
-|    Property | Default | תיאור                                                                                  |
-| ----------: | :-----: | :------------------------------------------------------------------------------------- |
-|        Mode |   טקסט  | The label mode. Available modes are Text and Markdown. |
-|        חזית |  Black  | The text color.                                                        |
-|        אלפא |   255   | Opacity of the foreground color.                                       |
-|    קנה מידה |    2    | The scale of the label.                                                |
-|    תלוי זום |  false  | Changes the label size based on the zoom level.                        |
-| Style sheet |   ללא   | The style sheet used for the label.                                    |
+|         מאפיין | ברירת מחדל | תיאור                                                                          |
+| -------------: | :--------: | :----------------------------------------------------------------------------- |
+|            מצב |    טקסט    | מצב התווית. המצבים הזמינים הם טקסט ו־Markdown. |
+|           חזית |    שחור    | צבע הטקסט.                                                     |
+|           אלפא |     255    | אטימות צבע החזית.                                              |
+|       קנה מידה |      2     | קנה המידה של התווית.                                           |
+|       תלוי זום |    false   | שינוי גודל התווית בהתאם לרמת הזום.                             |
+| גיליון סגנונות |     ללא    | גיליון הסגנונות המשמש לתווית.                                  |

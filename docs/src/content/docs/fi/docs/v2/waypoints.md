@@ -2,16 +2,16 @@
 title: Reittipisteet
 ---
 
-With waypoints, you can save important locations in your notes and quickly navigate between them.
+Reittipisteillä voit tallentaa muistiinpanojesi tärkeitä kohtia ja siirtyä nopeasti niiden välillä.
 
-Open the Waypoints dialog by clicking on the Butterfly button and selecting Waypoints, or by selecting the Waypoints icon in the Navigation Rail if it is enabled.
+Avaa Reittipisteet-ikkuna napsauttamalla Butterfly-painiketta ja valitsemalla Reittipisteet tai valitsemalla navigointipalkista Reittipisteet-kuvake, jos palkki on käytössä.
 
-For a precise camera position or zoom before saving a waypoint, use [Utilities → Camera](../utilities/#camera).
+Jos haluat määrittää kameran sijainnin tai zoomauksen tarkasti ennen reittipisteen tallentamista, käytä kohtaa [Apuohjelmat → Kamera](../utilities/#camera).
 
-To create a waypoint, move to the position on the canvas where you would like to place the waypoint, open the Waypoints dialog, and select Create. If Scale is checked, the canvas's current zoom amount will be saved in the waypoint, and the canvas will return to that same zoom amount whenever you navigate to the waypoint.
+Luo reittipiste siirtymällä haluamaasi kohtaan piirtoalueella, avaamalla Reittipisteet-ikkuna ja valitsemalla Luo. Jos Skaalaa on valittuna, piirtoalueen nykyinen zoomaustaso tallennetaan reittipisteeseen. Näkymä palaa samalle zoomaustasolle aina, kun siirryt reittipisteeseen.
 
-To replace/overwrite an existing waypoint, move to a new position on the canvas, open the Waypoints dialog, and select Replace.
+Korvaa aiempi reittipiste siirtymällä uuteen kohtaan piirtoalueella, avaamalla Reittipisteet-ikkuna ja valitsemalla Korvaa.
 
-## The Origin waypoint
+## Origo-reittipiste
 
-The Origin waypoint is a special waypoint that defines the default position and scale when a document is opened. To change the default position or zoom, simply select Replace on the Origin waypoint.
+Alkuperä on erityinen reittipiste, joka määrittää asiakirjan avautuessa käytettävät oletussijainnin ja mittakaavan. Voit muuttaa oletussijaintia tai zoomausta valitsemalla Alkuperä-reittipisteen kohdalla Korvaa.

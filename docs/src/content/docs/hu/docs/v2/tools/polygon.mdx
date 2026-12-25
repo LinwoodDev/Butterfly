@@ -1,42 +1,42 @@
 ---
-title: Polygon tool
+title: Sokszög
 ---
 
 import {Check, Trash, Polygon} from "@phosphor-icons/react";
 
-With this tool you can create custom shapes.
+Ezzel az eszközzel egyéni alakzatokat hozhat létre.
 
-## Usage
+## Használat
 
-1. Click on the canvas to add the first point of the polygon.
-2. Click again to add subsequent points.
-3. Now you have three options to finish the polygon:
-   1. Click in the toolbar on the <Check className="inline-icon" /> `Finish` button. This will connect the last point to the first
-      point.
-   2. Click in the toolbar on the <Polygon className="inline-icon" /> `Submit` button. This will create the polygon without connecting
-      the last point to the first.
-   3. Change the tool. This will also create the polygon without connecting the last point to the
-      first.
-4. If you want to remove the selected point, click on the <Trash className="inline-icon" /> `Delete` button in the toolbar.
-5. To edit a point, click on it and drag it to round it off. To return to edit mode, open its [Context menu](../../context_menu) and click <Polygon className="inline-icon" /> `Edit`.
+1. Kattintson a vászonra a sokszög első pontjának hozzáadásához.
+2. Újabb kattintásokkal adja hozzá a további pontokat.
+3. A sokszöget háromféleképpen fejezheti be:
+   1. Kattintson az eszköztár <Polygon className="inline-icon" /> `Alakzat bezárása` gombjára. Ezzel összeköti az utolsó pontot az első
+      ponttal.
+   2. Kattintson az eszköztár <Check className="inline-icon" /> `Jóváhagyás bezárás nélkül` gombjára. Így a sokszög az utolsó és az első pont
+      összekötése nélkül jön létre.
+   3. Váltson másik eszközre. Így is az utolsó és az első pont összekötése nélkül jön létre a
+      sokszög.
+4. A kijelölt pont eltávolításához kattintson az eszköztár <Trash className="inline-icon" /> `Delete` gombjára.
+5. Egy pont szerkesztéséhez kattintson rá, majd húzással kerekítse le a sarkot. A szerkesztési módba való visszatéréshez nyissa meg a [helyi menüjét](../../context_menu), majd kattintson a <Polygon className="inline-icon" /> `Edit` lehetőségre.
 
-## Bézier Curves
+## Bézier-görbék
 
-You can use this tool to create Bézier Curves which gives your shape a smooth curvature.
-To adjust the curvature around a selected point, drag on the paper until a tangent line appears.
+Az eszközzel Bézier-görbéket hozhat létre, amelyekkel sima íveket rajzolhat az alakzathoz.
+A kijelölt pont körüli görbület beállításához húzza a mutatót a papíron, amíg meg nem jelenik egy érintőegyenes.
 
-## Toolbar
+## Eszköztár
 
-While in Polygon edit mode the toolbar contains the following buttons:
+A sokszög szerkesztésekor az eszköztár a következő gombokat tartalmazza:
 
-* <Trash className="inline-icon" /> `Delete` - Allows you to delete the selected point of the polygon.
-* <Check className="inline-icon" /> `Finish` - Connects the last point to the first point, completing the polygon.
-* <Polygon className="inline-icon" /> `Submit` - Completes the polygon without connecting the last point to the first.
+* <Trash className="inline-icon" /> `Delete` – Törölheti a sokszög kijelölt pontját.
+* <Polygon className="inline-icon" /> `Alakzat bezárása` – Összeköti az utolsó pontot az elsővel, és bezárja a sokszöget.
+* <Check className="inline-icon" /> `Jóváhagyás bezárás nélkül` – Az utolsó és az első pont összekötése nélkül fejezi be a sokszöget.
 
-## Configuration
+## Beállítások
 
-|  Property |          Default          | Leírás                                               |
-| --------: | :-----------------------: | :--------------------------------------------------- |
-| Vastagság |             5             | The width of the stroke                              |
-|      Szín |    Solid Color (Black)    | [Paint](../../paints/) used for the polygon outline. |
-|  Kitöltés | Solid Color (Transparent) | [Paint](../../paints/) used inside the polygon.      |
+| Tulajdonság |   Alapértelmezett   | Leírás                                                    |
+| ----------: | :-----------------: | :-------------------------------------------------------- |
+|   Vastagság |          5          | Vastagság                                                 |
+|        Szín |  Egyszínű (fekete)  | A sokszög körvonalán alkalmazott [festés](../../paints/). |
+|    Kitöltés | Egyszínű (átlátszó) | A sokszög belsejében alkalmazott [festés](../../paints/). |

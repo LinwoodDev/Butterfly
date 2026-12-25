@@ -1,27 +1,27 @@
 ---
-title: Embedding example
+title: एम्बेड करने का उदाहरण
 tableOfContents: false
 ---
 
 import EmbedMessagingExample from "@components/EmbedMessagingExample.astro";
 
-This page demonstrates the Butterfly embed message bridge. Use the buttons to
-send `postMessage` requests to the iframe, then watch the replies from Butterfly
-appear in the message log. Document byte responses are offered as `.bfly`
-downloads instead of being printed into the page. The render panel can export
-the current canvas view, start at the document origin, or use a custom camera
-position. PNG and SVG share the same size, scale, rotation, padding, and
-background controls.
+यह पेज दिखाता है कि एम्बेड किए गए Butterfly और वेबसाइट के बीच संदेशों का आदान-प्रदान कैसे होता है। बटन दबाकर iframe को `postMessage` अनुरोध भेजें
+और देखें कि Butterfly के जवाब
+संदेश लॉग में कैसे दिखते हैं। जवाब में मिले दस्तावेज़ के बाइट पेज पर दिखाने के बजाय
+`.bfly` फ़ाइल के रूप में डाउनलोड के लिए उपलब्ध होते हैं। रेंडर पैनल से आप कैनवस का मौजूदा दृश्य निर्यात कर सकते हैं,
+दस्तावेज़ के मूल बिंदु से शुरू कर सकते हैं या कैमरे की अपनी पसंद की
+स्थिति इस्तेमाल कर सकते हैं। PNG और SVG के लिए आकार, स्केल, घुमाव, पैडिंग और
+पृष्ठभूमि के नियंत्रण एक जैसे हैं।
 
 <EmbedMessagingExample />
 
-The parent page sends messages with this shape:
+मूल पेज इस प्रारूप में संदेश भेजता है:
 
 ```javascript
 iframe.contentWindow.postMessage({ type, message }, butterflyOrigin);
 ```
 
-Butterfly sends responses and events back with the same shape:
+Butterfly इसी प्रारूप में जवाब और इवेंट वापस भेजता है:
 
 ```javascript
 window.addEventListener('message', (event) => {

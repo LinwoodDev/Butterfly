@@ -1,13 +1,11 @@
 ---
-title: Undo tool
+title: 撤销工具
 ---
 
-:::note[⚡ Action tool]
+:::note[⚡ 操作工具]
 
-This is a special action tool.
-It can't be selected and will run the action immediately when you click on it.
+这是一种执行特定操作的特殊工具。此工具无法选中，点击后会立即执行相应操作。
 
 :::
 
-When clicking on this tool you can undo your last action.
-See the [redo tool](../redo) for redoing your last action.
+点击此工具可撤销上一步操作。如需重做上一步操作，请参阅[重做工具](../redo)。

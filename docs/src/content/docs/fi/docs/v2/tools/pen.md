@@ -1,69 +1,69 @@
 ---
-title: Pen tool
+title: Kynä
 ---
 
-With this tool you can draw strokes on the infinite canvas!
+Tällä työkalulla voit piirtää viivoja rajattomalle piirtoalueelle!
 
-Strokes are the lines that you draw using the pen.
+Viivat ovat kynällä piirtämiäsi jälkiä.
 
-Choose a solid color, gradient, image, or SVG for the stroke and fill in the tool properties. See [Paints](../../paints/) for the settings of each type.
+Valitse työkalun ominaisuuksissa viivalle ja täytölle tasainen väri, liukuväri, kuva tai SVG. Kunkin tyypin asetukset esitellään sivulla [Maalaustyylit](../../paints/).
 
-This tool has many properties, as you can make a highlighter using the pen tool!
+Kynä-työkalussa on paljon ominaisuuksia. Siitä voi tehdä jopa korostuskynän!
 
-## How to ~~Pen~~ Highlighter
+## Näin käytät ~~kynää~~ korostuskynää
 
-The pen tool can be used as a highlighter if you want!
+Voit halutessasi käyttää Kynä-työkalua korostuskynänä!
 
-### Follow these steps or the video below
+### Seuraa näitä ohjeita tai katso alla oleva video
 
-First, add a new pen tool into the toolbar
+Lisää ensin uusi Kynä-työkalu työkalupalkkiin
 
-1. Press the + button in the toolbar!
-2. Add a pen
-3. Hold the new pen icon to move it
-   - Note: when moving any tool, make sure to modify the settings in the behaviors tab to make sure
-     the correct tool is activated for each input
+1. Paina työkalupalkin +-painiketta!
+2. Lisää kynä
+3. Siirrä uutta kynää pitämällä sen kuvaketta painettuna
+   - Huomaa: kun siirrät työkaluja, tarkista Toiminta-välilehden asetuksista,
+     että jokainen syöte aktivoi oikean työkalun
 
-Then, modify the new pen
+Muokkaa sitten uutta kynää
 
-1. Open the properties panel of the new pen by pressing it again
-2. Rename the pen by double tapping the tool's name.
-3. After renaming the pen to highlighter, change the icon to match the highlighter look by pressing
-   the icon
+1. Avaa uuden kynän ominaisuuspaneeli painamalla kynää uudelleen
+2. Nimeä kynä uudelleen kaksoisnapauttamalla työkalun nimeä.
+3. Kun olet nimennyt kynän korostuskynäksi, vaihda kuvake vastaamaan korostuskynää painamalla
+   kuvaketta
 
-Finally, after modifying the tool's appearance. It's time to modify the properties!
+Kun olet muokannut työkalun ulkoasua, jäljellä on vielä yksi vaihe. Nyt on aika muuttaa ominaisuuksia!
 
-1. Change the stroke width to a big number, for example, 50.
-   Highlighters have big strokes after all
-2. Set thinning to 0.  
-   Highlighters don't have variable stroke width.
-3. Also set the smoothing to 0.  
-   Smoothing is something that highlighters never make.
-4. Set the streamline to MAX (1)  
-   to make the highlighter's strokes look more like lines :]
-5. Change the [paint alpha](../../paints/#solid-color) to 50 or similar.
-   this makes sure the strokes under the highlighting are visible.
+1. Aseta viivan leveydeksi suuri luku, esimerkiksi 50.
+   Korostuskynällähän piirretään leveitä viivoja
+2. Aseta ohennukseksi 0.
+   Korostuskynän viivan leveys ei vaihtele.
+3. Aseta myös pehmennykseksi 0.
+   Korostuskynät eivät pehmennä viivoja.
+4. Aseta viivan tasoitus enimmäisarvoon (1),
+   jotta korostuskynän viivat näyttävät suoremmilta :]
+5. Muuta [maalaustyylin alfa-arvoksi](../../paints/#solid-color) noin 50.
+   Näin korostuksen alla olevat viivat näkyvät edelleen.
 
-### This video demonstrates how to apply the guide above
+### Videossa näytetään edellä kuvatut vaiheet
 
 <video controls width="600">
   <source src="/vid/How2Highlighter.mp4" type="video/mp4" />
-  
-  Your browser does not support the video tag.
+
+  Selaimesi ei tue videoelementtiä.
 </video>
 
-**Congratulations, you now have a highlighter!**
+**Onnittelut, sinulla on nyt korostuskynä!**
 
 ## Asetukset
 
-|            Ominaisuus |                                 Oletus                                 | Kuvaus                                                                                                                                  |
-| --------------------: | :--------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
-| Lähennys riippuvainen |                                 epätosi                                | Tämä muuttaa aivohalvauksen leveyttä, joka perustuu zoomaustasoon.                                                      |
-|         Yhdistä polut |                                 epätosi                                | This will merge all strokes it touches into one path                                                                                    |
-|  Muodon Tunnistaminen | false (Delay: 0.5s) | This will try to detect shapes while drawing. If a shape is detected, it will be replaced by the shape. |
-|        Aivojen leveys |                                    5                                   | Aivohalvauksen leveys                                                                                                                   |
-|            Hehkuminen |                           0.4                          | This effect of pressure on the stroke size                                                                                              |
-|             Pehmennys |                           0.5                          | This will smooth the edges of the stroke.                                                                               |
-|            Streamline |                           0.3                          | How much the pen will follow the movement of the mouse.                                                                 |
-|           Aivohalvaus |                 Solid Color (Black)                 | [Paint](../../paints/) used along the pen path.                                                                         |
-|                 Täytä |              Solid Color (Transparent)              | [Paint](../../paints/) used inside an enclosed path.                                                                    |
+|           Ominaisuus |                      Oletus                     | Kuvaus                                                                                                                      |
+| -------------------: | :---------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------- |
+| Riippuu zoomauksesta |                      false                      | Muuttaa viivan leveyttä zoomaustason mukaan.                                                                |
+|        Yhdistä polut |                      false                      | Yhdistää kaikki koskettamansa viivat yhdeksi poluksi                                                                        |
+|   Muotojen tunnistus |  pois käytöstä (viive 0,5 s) | Yrittää tunnistaa muotoja piirtämisen aikana. Jos muoto tunnistetaan, se korvaa piirroksen. |
+|        Viivan leveys |                        5                        | Viivan leveys                                                                                                               |
+|              Ohennus |               0.4               | Paineen vaikutus viivan leveyteen                                                                                           |
+|            Pehmennys |               0.5               | Pehmentää viivan reunoja.                                                                                   |
+|      Viivan vakautus |               0.3               | Kuinka tarkasti kynä seuraa hiiren liikettä.                                                                |
+|                Viiva |    Yhtenäinen väri (musta)   | Kynän polulla käytettävä [maalaustyyli](../../paints/).                                                     |
+|                Täytä | Yhtenäinen väri (läpinäkyvä) | Suljetun polun sisällä käytettävä [maalaustyyli](../../paints/).                                            |

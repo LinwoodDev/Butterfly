@@ -1,17 +1,17 @@
 ---
-title: Waypoints
+title: Puntos de referencia
 ---
 
-With waypoints, you can save important locations in your notes and quickly navigate between them.
+Los puntos de referencia permiten guardar ubicaciones importantes de las notas y pasar rápidamente de una a otra.
 
-Open the Waypoints dialog by clicking on the Butterfly button and selecting Waypoints, or by selecting the Waypoints icon in the Navigation Rail if it is enabled.
+Pulsa el botón Butterfly y selecciona Puntos de referencia, o usa el icono correspondiente en la barra de navegación si está visible.
 
-For a precise camera position or zoom before saving a waypoint, use [Utilities → Camera](../utilities/#camera).
+Para ajustar con precisión la posición de la cámara o el zoom antes de guardar un punto de referencia, usa [Utilidades → Cámara](../utilities/#camera).
 
-To create a waypoint, move to the position on the canvas where you would like to place the waypoint, open the Waypoints dialog, and select Create. If Scale is checked, the canvas's current zoom amount will be saved in the waypoint, and the canvas will return to that same zoom amount whenever you navigate to the waypoint.
+Ve al lugar deseado del lienzo, abre el cuadro de diálogo Puntos de referencia y elige Crear. Si marcas Escala, el punto de referencia guardará el nivel de zoom del lienzo y lo restaurará cada vez que vuelvas a ese punto.
 
-To replace/overwrite an existing waypoint, move to a new position on the canvas, open the Waypoints dialog, and select Replace.
+Para sustituir un punto de referencia, ve a la nueva ubicación, abre el cuadro de diálogo Puntos de referencia y elige Reemplazar.
 
-## The Origin waypoint
+## El punto de origen
 
-The Origin waypoint is a special waypoint that defines the default position and scale when a document is opened. To change the default position or zoom, simply select Replace on the Origin waypoint.
+El punto de referencia Origen define la posición y la escala predeterminadas al abrir el documento. Para cambiar la posición o el zoom predeterminados, elige Reemplazar en el punto Origen.

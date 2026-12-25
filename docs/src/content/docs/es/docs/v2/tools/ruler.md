@@ -1,5 +1,5 @@
 ---
-title: Ruler tool
+title: Regla
 ---
 
 :::note[🔘 Herramienta conmutable
@@ -9,15 +9,15 @@ No puedes seleccionarla y se activa al presionarse.
 
 :::
 
-Click the Ruler tool to show a ruler over the canvas; click it again to hide it. When the pointer is over the ruler, drawing input snaps to the nearer ruler edge. This makes it easier to draw a straight line with another drawing tool.
+Haz clic en la regla para mostrarla sobre el lienzo y vuelve a hacer clic para ocultarla. Cuando el puntero está sobre la regla, el trazo se ajusta al borde más cercano. Así resulta más fácil trazar una línea recta con otra herramienta de dibujo.
 
-Drag the ruler to move it. Rotate it with a touch gesture or with the secondary mouse button while dragging. The angle control in the ruler's properties lets you enter an exact rotation. Rotation snaps near quarter turns to help align the ruler horizontally or vertically.
+Arrastra la regla para moverla. Gírala con un gesto táctil o arrastrándola con el botón secundario del ratón. El control de ángulo en las propiedades de la regla permite introducir una rotación exacta. Al acercarse a un cuarto de vuelta, la regla se alinea en horizontal o vertical.
 
 ## Configuración
 
-| Propiedad    | Por defecto    | Descripción                                                               |
-| ------------ | -------------- | ------------------------------------------------------------------------- |
-| Tamaño       | 100            | The ruler's height.                                       |
-| Fondo        | No establecido | Fill color of the ruler; uses the theme when unset.       |
-| Primer plano | No establecido | Color of the ruler marks; chosen for contrast when unset. |
-| Ángulo       | 0°             | Runtime angle control shown while the ruler is active.    |
+| Propiedad    | Por defecto    | Descripción                                                                                                   |
+| ------------ | -------------- | ------------------------------------------------------------------------------------------------------------- |
+| Tamaño       | 100            | La altura de la regla.                                                                        |
+| Fondo        | No establecido | Color de relleno de la regla. Si no se especifica, se usa el del tema.        |
+| Primer plano | No establecido | Color de las marcas de la regla. Por defecto se elige un color que contraste. |
+| Ángulo       | 0°             | Control de ángulo visible mientras la regla está activa.                                      |

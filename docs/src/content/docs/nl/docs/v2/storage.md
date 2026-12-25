@@ -3,66 +3,49 @@ title: Opslagruimte
 sidebar_position: 2
 ---
 
-There are multiple ways of storing notes in Butterfly.
-Either by using your device storage, or by using the cloud storage (WebDAV).
+Je kunt notities in Butterfly op verschillende manieren opslaan.
+Gebruik de opslagruimte van je apparaat of cloudopslag (WebDAV).
 
-## Data directory {#data-directory}
+## Gegevensmap {#data-directory}
 
-The data directory is the directory where documents, templates, and packs are stored.
-On desktop you can find it in `~/Documents/Linwood/Butterfly`.
+De gegevensmap bevat je documenten, sjablonen en pakketten.
+Op de computer vind je de map in `
+/Documents/Linwood/Butterfly`.
 Op mobiel is het in `getExternalFilesDir(null)/Linwood/Butterfly`.
-You can also change it under [Settings → Data](../settings/#data-and-connections).
+Je kunt dit ook wijzigen via [Instellingen → Gegevens](../settings/#data-and-connections).
 
 In deze map vindt u de map `Documenten`, `Templates` en `Packs`.
 
-Changing **Settings → Data → Data directory** moves the existing application data
-to the new directory. To browse additional folders while keeping this directory,
-add local connections instead.
+Als je **Instellingen → Gegevens → Gegevensmap** wijzigt, verhuizen de bestaande appgegevens naar de nieuwe map. Voeg lokale verbindingen toe om andere mappen te bekijken en deze map te behouden.
 
-## Local connections {#local}
+## Lokale verbindingen {#local}
 
-On native platforms, open **Settings → Connections → Add connection → Local**.
-Choose a name and a base directory, then select **Create**. Add a connection for
-each storage location you want to browse. Use **Sources** in the file view to
-switch between the default storage and your connections. You can also choose a
-default connection in Settings.
+Open in de geïnstalleerde app **Instellingen → Verbindingen → Verbinding toevoegen → Lokaal**.
+Kies een naam en basismap en selecteer **Maken**. Voeg voor elke opslaglocatie die je wilt bekijken een verbinding toe. Wissel via **Bronnen** in de bestandsweergave tussen de standaardopslag en je verbindingen. In de instellingen kun je ook een standaardverbinding kiezen.
 
-By default, a connection with base directory `/mnt/data/notes` stores notes in
-`/mnt/data/notes/Documents`, templates in `/mnt/data/notes/Templates`, and packs
-in `/mnt/data/notes/Packs`. Open **Advanced** to change these directories:
+Een verbinding met basismap `/mnt/data/notes` bewaart standaard notities in `/mnt/data/notes/Documents`, sjablonen in `/mnt/data/notes/Templates` en pakketten in `/mnt/data/notes/Packs`. Open **Geavanceerd** om deze mappen te wijzigen:
 
-| Documenten map                                        | Where notes are stored                 |
-| ----------------------------------------------------- | -------------------------------------- |
-| Empty                                                 | Documents disabled for this connection |
-| `Documents` (default)              | `/mnt/data/notes/Documents`            |
-| `myfolder`                                            | `/mnt/data/notes/myfolder`             |
-| `.`                                                   | `/mnt/data/notes` directly             |
-| `/mnt/other/notes` (absolute path) | `/mnt/other/notes`                     |
+| Documentenmap                                        | Opslaglocatie van notities                    |
+| ---------------------------------------------------- | --------------------------------------------- |
+| Leeg                                                 | Documenten uitgeschakeld voor deze verbinding |
+| `Documents` (Standaard)           | `/mnt/data/notes/Documents`                   |
+| `myfolder`                                           | `/mnt/data/notes/myfolder`                    |
+| `.`                                                  | Rechtstreeks in `/mnt/data/notes`             |
+| `/mnt/other/notes` (absoluut pad) | `/mnt/other/notes`                            |
 
-The same rules apply to the Templates and Packs directory fields. An empty field
-disables that directory type for this connection, without creating a replacement
-folder. Use `.` to store files directly in the base folder.
-If you leave the base directory empty, every enabled directory must be an absolute path.
-Choosing a directory adds access to that folder; it does not import or move its
-existing files. Existing connections keep their configured directory layout.
+Dezelfde regels gelden voor de velden voor sjabloon- en pakketmappen. Een leeg veld schakelt dit maptype voor de verbinding uit zonder een vervangende map te maken. Gebruik `.` om bestanden direct in de basismap te bewaren.
+Laat je de basismap leeg, geef dan voor elke ingeschakelde map een absoluut pad op.
+Door een map te kiezen, krijg je toegang zonder de bestaande bestanden te importeren of te verplaatsen. Bestaande verbindingen behouden hun ingestelde mappenstructuur.
 
-Paths **inside the file view** are relative to the selected source's Documents
-directory. For example, `/myfolder/note.bfly` inside a connection whose Documents
-directory is `/mnt/data/notes` means `/mnt/data/notes/myfolder/note.bfly` on disk.
-Do not enter the full device path in the file view or a template's note directory.
-Enter device paths in the connection's directory settings instead.
+Paden **in de bestandsweergave** zijn relatief ten opzichte van de map Documenten van de gekozen bron. Bij een verbinding met `/myfolder/note.bfly` als bestandspad en `/mnt/data/notes` als documentenmap is het pad op schijf bijvoorbeeld `/mnt/data/notes/myfolder/note.bfly`.
+Vul in de bestandsweergave of in de notitiemap van een sjabloon geen volledig apparaatpad in.
+Voer apparaatpaden in bij de mapinstellingen van de verbinding.
 
-### Opening and removing connections
+### Verbindingen openen en verwijderen
 
-A note opened from a connection displays `@connection_name` after its path to
-identify the source. A `.bfly` or `.tbfly` note opened from your device's file
-manager uses its device path and saves back to that file. It does not need a
-connection name. Importing other formats creates a new Butterfly note when saved.
+Bij een notitie uit een verbinding staat `@connection_name` achter het pad om de bron aan te geven. Een `.bfly`- of `.tbfly`-notitie die je opent via het bestandsbeheer van je apparaat gebruikt het apparaatpad en wordt in hetzelfde bestand opgeslagen. Hiervoor is geen verbindingsnaam nodig. Bij import van andere indelingen ontstaat bij het opslaan een nieuwe Butterfly-notitie.
 
-Removing a connection only removes its configuration from Butterfly. It does not
-delete or move notes, templates, or packs in the connected directories. Add the
-connection again to browse them. An open document whose connection was removed
-cannot save to that connection; reconnect it or export the note to another folder.
+Als je een verbinding verwijdert, verdwijnt alleen de configuratie uit Butterfly. Notities, sjablonen en pakketten in de gekoppelde mappen blijven op hun plek. Voeg de verbinding opnieuw toe om ze te bekijken. Na verwijdering kun je een geopend document niet meer via die verbinding opslaan. Herstel de verbinding of exporteer de notitie naar een andere map.
 
 ## Web {#web}
 
@@ -71,7 +54,7 @@ Open de ontwikkelaarshulpmiddelen in uw browser en u zult de gegevens zien.
 
 ## Oorspronkelijke platformen
 
-By default, the application saves the data in your documents folder in a subfolder called "Linwood/Butterfly". This folder is created when you save data for the first time. Deze map kan worden gewijzigd in de instellingen.
+Standaard bewaart de app gegevens in de submap ‘Linwood/Butterfly’ van je documentenmap. De map wordt gemaakt wanneer je voor het eerst gegevens opslaat. Deze map kan worden gewijzigd in de instellingen.
 
 ## Externe opslag {#remote}
 
@@ -81,66 +64,65 @@ Deze functie is niet beschikbaar op het web.
 
 :::
 
-The application data can be stored on a remote server. Dit is handig als je de gegevens wilt delen met andere mensen of als je meerdere computers hebt. Momenteel wordt alleen het `WebDAV` protocol ondersteund.
+Je kunt de appgegevens op een externe server opslaan. Dit is handig als je de gegevens wilt delen met andere mensen of als je meerdere computers hebt. Momenteel wordt alleen het `WebDAV` protocol ondersteund.
 
-To add a remote server, open [Settings → Connections](../settings/#data-and-connections) and add a connection.
+Open [Instellingen → Verbindingen](../settings/#data-and-connections) en voeg een verbinding toe om een externe server te gebruiken.
 Voeg de URL van de externe server en de gebruikersnaam en het wachtwoord toe. Daarna kunt u de map opgeven waar de gegevens worden opgeslagen.
 
-To get the WebDAV URL, please visit the documentation:
+Raadpleeg de documentatie voor de WebDAV-URL:
 
-[Nextcloud](https://docs.nextcloud.com/server/latest/user_manual/en/files/access_webdav.html) (it should look like this: `https://nextcloud.example.com/remote.php/dav/files/username/`, replace `username` and `nextcloud.example.com` with the correct values)
+[Nextcloud](https://docs.nextcloud.com/server/latest/user_manual/en/files/access_webdav.html) (bijvoorbeeld `https://nextcloud.example.com/remote.php/dav/files/username/`, vervang `username` en `nextcloud.example.com` door de juiste waarden)
 
-### Instructions for NextCloud
+### Instructies voor Nextcloud
 
-#### How to get the URL
+#### De URL vinden
 
-1. Go to `Files`
-   ![](@assets/img/webDAV/URLstep1.png)
-2. Press the button on the bottom of the sidebar `Files settings`
-   ![](@assets/img/webDAV/URLstep2.png)
-3. Scroll down to the `WebDAV` section, then copy the full URL shown inside
-   ![](@assets/img/webDAV/URLstep3and4.png)
-4. Switch to Butterfly, and paste the URL in the URL input box in Butterfly
-   ![](@assets/img/webDAV/URLstep5.png)
+1. Ga naar `Bestanden`
+  ![](@assets/img/webDAV/URLstep1.png)
+2. Klik onderaan de zijbalk op `Bestandsinstellingen`
+  ![](@assets/img/webDAV/URLstep2.png)
+3. Scrol naar `WebDAV` en kopieer de volledige URL
+  ![](@assets/img/webDAV/URLstep3and4.png)
+4. Ga terug naar Butterfly en plak de URL in het URL-veld
+  ![](@assets/img/webDAV/URLstep5.png)
 
-#### How to get the password and username
+#### Het wachtwoord en de gebruikersnaam vinden
 
-1. Go to your Nextcloud account info by pressing the profile picture on the corner
-2. Then, press `Settings`
-   ![](@assets/img/webDAV/Name1.png)
-3. In the Security tab, scroll down to `Devices & sessions`
-4. Enter any name for the app name input box
-   - "Butterfly Connection" is a good name to use, as it is identifiable and clear.
-5. Press the button called `Create new app password`
-   ![](@assets/img/webDAV/Name2.png)
-6. After authenticating, copy the app password username shown on the page, and paste it in the username input box in Butterfly
-   ![](@assets/img/webDAV/Name3.png)
-7. Finally, copy the password and paste it in the password input box in Butterfly
-   ![](@assets/img/webDAV/Name4.png)
+1. Klik op je profielfoto in de hoek om je Nextcloud-accountgegevens te openen.
+2. Klik op `Instellingen`
+  ![](@assets/img/webDAV/Name1.png)
+3. Scrol op het tabblad Beveiliging naar `Apparaten en sessies`.
+4. Vul een appnaam naar keuze in.
+   - ‘Butterfly-verbinding’ is bijvoorbeeld duidelijk en herkenbaar.
+5. Klik op `Nieuw appwachtwoord maken`
+  ![](@assets/img/webDAV/Name2.png)
+6. Kopieer na de verificatie de gebruikersnaam bij het appwachtwoord en plak die in het veld voor de gebruikersnaam in Butterfly
+  ![](@assets/img/webDAV/Name3.png)
+7. Kopieer ten slotte het wachtwoord en plak het in het wachtwoordveld van Butterfly
+  ![](@assets/img/webDAV/Name4.png)
 
-#### Finalizing the connection setup
+#### Het instellen van de verbinding afronden
 
-After doing the above, press the `Connect` button.
+Klik daarna op `Verbinden`.
 
-If you have done everything correctly, there will be some new stuff down the popup.
-![2 new input boxes appear down the list in the popup](@assets/img/webDAV/Directory1.jpg)
+Als alles klopt, verschijnen onderaan het venster nieuwe velden.
+![Onderaan het venster verschijnen twee invoervelden](@assets/img/webDAV/Directory1.jpg)
 
-Type the name of this connection in the `Name` inputbox, you can name it anything.
+Geef deze verbinding een naam naar keuze in het veld `Naam`.
 
-Then, for the `Directory` inputbox, you need to type where should Butterfly store stuff inside this cloud storage.
+Vul bij `Map` in waar Butterfly de gegevens in deze cloudopslag moet bewaren.
 
-For example:
-if you type `ButterflyDocs` for `Directory`, Butterfly will store all your files inside the `ButterflyDocs` folder in your cloud storage.
+Vul je bijvoorbeeld `ButterflyDocs` in bij `Map`, dan bewaart Butterfly al je bestanden in de cloudmap `ButterflyDocs`.
 
 :::note
 
-- Avoid symbols in folder names (to be safe)
-- Butterfly will create the folder if it doesnt exist
-  :::
+- Vermijd voor de zekerheid speciale tekens in mapnamen.
+- Butterfly maakt de map als deze nog niet bestaat.
+:::
 
-Lastly, after typing the name of the folder you want Butterfly to store your notes in, press `Create`.
+Klik na het invoeren van de mapnaam voor je Butterfly-notities op `Maken`.
 
-That's it. Syncing to the cloud should work now. 🎉
+Klaar! De synchronisatie met de cloud zou nu moeten werken. 🎉
 
 ### Offline synchronisatie {#offline}
 
@@ -155,32 +137,32 @@ Er zijn enkele beperkingen:
 ## Andere opslagmethoden
 
 Als je op een native apparaat bent, kun je ook de applicatiemap synchroniseren met je favoriete platform.
-Google Drive has [an official app](https://www.google.com/drive/download/) on Windows and there are unofficial ones on the Play Store.
-On Linux you can also use the native remote storage system and change your data directory to this or add a new external storage if you click on the add connection button.
+Google Drive heeft een [officiële app](https://www.google.com/drive/download/) voor Windows. In de Play Store vind je ook onofficiële apps.
+In Linux kun je de ingebouwde externe opslag gebruiken. Stel je gegevensmap daarop in of voeg externe opslag toe via Verbinding toevoegen.
 
-## Supported file types {#supported-file-types}
+## Ondersteunde bestandstypen {#supported-file-types}
 
-Butterfly supports importing SVG, Butterfly Note (.bfly), Butterfly Raw Note (.tbfly).
+Butterfly kan SVG, Butterfly-notities (.bfly) en onbewerkte Butterfly-notities (.tbfly) importeren.
 
-For the steps to bring files into a document or create output files, see [Importing](../importing/) and [Exporting](../exporting/).
+Zie [Importeren](../importing/) en [Exporteren](../exporting/) voor het toevoegen van bestanden aan documenten en het maken van uitvoerbestanden.
 
-### Butterfly Note (.bfly)
+### Butterfly-notitie (.bfly)
 
-This file type is the recommended format for saving notes.
+Dit is de aanbevolen bestandsindeling voor notities.
 
-It is a zip archive containing the information (mostly in JSON files) about the note.
-These included JSON files aren't optimized to be readable by a human in its raw form.
+Het is een ZIP-archief met gegevens over de notitie, vooral in JSON-bestanden.
+De ruwe JSON-bestanden zijn niet opgemaakt voor menselijke lezers.
 
-### Butterfly Raw Note (.tbfly)
+### Onverpakte Butterfly-notitie (.tbfly)
 
-This file is recommended for use with version control software like git.
+Gebruik dit bestand bij voorkeur met versiebeheer zoals Git.
 
-This file is **not** a zip archive; instead it is a _JSON_ file.
-It contains all the information about the note in a single JSON file that is optimized for being readable and nicely formatted. It is slower to load than the normal Butterfly Note.
+Dit is **geen** ZIP-archief, maar een _JSON_-bestand.
+Alle gegevens van de notitie staan in één overzichtelijk, leesbaar JSON-bestand. Het laden duurt langer dan bij een gewone Butterfly-notitie.
 
 ### SVG
 
-This file type doesn't save information about the note!
-When this file is imported into Butterfly, it is treated as a single image.
+Dit bestandstype bewaart geen gegevens over de notitie!
+Butterfly importeert dit bestand als één afbeelding.
 
-Use this _ONLY_ when the note shouldn't be modified by Butterfly.
+Gebruik dit _ALLEEN_ als de notitie niet meer in Butterfly bewerkt mag worden.

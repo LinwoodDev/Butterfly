@@ -2,14 +2,14 @@
 title: "Verktøy"
 ---
 
-Tools draw, edit, import, or arrange content on the canvas. View tools control how you work with it, while action tools run a command immediately.
+Med verktøyene kan du tegne, redigere, importere eller ordne innhold på lerretet. Visningsverktøy styrer hvordan du arbeider på lerretet. Handlingsverktøy utfører en kommando med én gang.
 
-Use the sidebar to learn more about individual tools. For file workflows, see [Importing](../importing/) and [Exporting](../exporting/).
+Les mer om hvert verktøy i sidepanelet. Se [Import](../importing/) og [Eksport](../exporting/) for å lære mer om filbehandling.
 
-Add a tool with the plus button. Drag toolbar tools to reorder them, and select one to use it. Select a configurable tool again to open its properties. Action tools run immediately when selected.
+Legg til et verktøy med plussknappen. Dra verktøyene på verktøylinjen for å endre rekkefølgen. Velg et verktøy for å bruke det. Velg et verktøy som kan tilpasses, på nytt for å åpne egenskapene. Handlingsverktøy utføres straks du velger dem.
 
-The name of the tool will be displayed as tooltip on hover on the tool.
+Når du holder pekeren over verktøyet, vises navnet i et verktøytips.
 
-## Temporary tools {#temporary-tools}
+## Midlertidige verktøy {#temporary-tools}
 
-There can be only one temporary tool at a time. It appears on the left of the toolbar and will disappear when another tool is selected.
+Bare ett midlertidig verktøy kan være aktivt om gangen. Det vises til venstre på verktøylinjen og forsvinner når du velger et annet verktøy.

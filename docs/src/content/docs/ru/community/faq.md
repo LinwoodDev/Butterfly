@@ -11,7 +11,7 @@ title: Часто задаваемые вопросы
 Вы можете установить веб-версию, нажав на кнопку установки в заголовке.
 После этого вы можете использовать это приложение оффлайн.
 
-### Бабочка не загружается на Brave
+### Butterfly не загружается в Brave
 
 Brave Пользователи, которые установили параметр щита 'Блокировать отпечатки' на агрессивный, должны изменить его на 'Стандартный' или просто 'Блокировать отпечатки пальцев'.
 Нажмите на значок щита в адресной строке, чтобы изменить настройки.
@@ -19,40 +19,40 @@ Brave Пользователи, которые установили параме
 
 ## Мобильный
 
-### S-Pen won't be recognized
+### Стилус S Pen не распознаётся
 
 > [#270](https://github.com/LinwoodDev/Butterfly/issues/270)
 
-See [Stylus support](/docs/v2/stylus-support/) for current behavior and workarounds.
+Текущее поведение и способы обойти ограничения описаны в разделе [Поддержка стилуса](/docs/v2/stylus-support/).
 
 Я использую вход, предоставленный флэттер.
-This is the issue to track it: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846).
+За решением этой проблемы можно следить здесь: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846).
 
-### Butterfly is slow
+### Butterfly работает медленно
 
-Butterfly is optimized every update, but sometimes the problem could be from your device.
+Мы оптимизируем Butterfly с каждым обновлением, но иногда причина проблемы кроется в самом устройстве.
 
-1. First, turn off your device's power saver mode.
-2. Then, set your screen refresh rate to its highest available (if supported by your device)
+1. Сначала отключите режим энергосбережения на устройстве.
+2. Затем установите максимальную частоту обновления экрана, если устройство это поддерживает.
 
-This allows Butterfly to refresh faster and feel more responsive.
+Так Butterfly сможет чаще обновлять изображение и быстрее реагировать на ваши действия.
 
-If these steps dont help, please dont hesitate to complain in Matrix (recommended), Discord, or in Github.
+Если эти действия не помогли, сообщите о проблеме в Matrix (рекомендуется), Discord или на GitHub.
 
-### Butterfly restarts in the background
+### Butterfly перезапускается в фоновом режиме
 
-Disable battery optimization for Butterfly.  
-Battery optimizations prevent apps from running normally in the background to save power.
+Отключите оптимизацию расхода заряда для Butterfly.
+Для экономии заряда система ограничивает работу приложений в фоновом режиме.
 
-Samsung, among other brands, usually put heavy battery restrictions on apps that crash frequently or overheat the device.
+Устройства Samsung и ряда других производителей часто вводят строгие ограничения для приложений, которые регулярно завершаются с ошибкой или вызывают перегрев устройства.
 
-If you dont know how to disable battery optimization for Butterfly, this website may help: [Dont kill my app!](https://dontkillmyapp.com/)
+Если вы не знаете, как отключить оптимизацию расхода заряда для Butterfly, вам поможет сайт [Don’t kill my app!](https://dontkillmyapp.com/).
 
-### iOS support
+### Поддержка iOS
 
 > [#244](https://github.com/LinwoodDev/Butterfly/issues/244)
 
-Butterfly is available on iOS as preview. Click [here](https://butterfly.linwood.dev/downloads/ios) to download it. See [here](https://github.com/LinwoodDev/Butterfly/issues/244#issuecomment-1935460878) why it's not available on the App Store.
+Для iOS доступна предварительная версия Butterfly. Скачать её можно [здесь](https://butterfly.linwood.dev/downloads/ios). О том, почему приложения нет в App Store, читайте [здесь](https://github.com/LinwoodDev/Butterfly/issues/244#issuecomment-1935460878).
 
 ## Рабочий стол
 
@@ -60,10 +60,10 @@ Butterfly is available on iOS as preview. Click [here](https://butterfly.linwood
 
 > [#238](https://github.com/LinwoodDev/Butterfly/issues/238)
 
-See [Stylus support](/docs/v2/stylus-support/) for current behavior, settings, and issue links.
+О текущем поведении и настройках, а также о связанных отчётах об ошибках читайте в разделе [Поддержка стилуса](/docs/v2/stylus-support/).
 
 Я использую вход, предоставленный флэттер.
-There are already issues to track it:
+За решением проблемы уже можно следить здесь:
 Linux: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
 
 Эти проблемы несколько выше. Теперь веб-версия должна работать нормально.

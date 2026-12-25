@@ -2,210 +2,205 @@
 title: Scorciatoie
 ---
 
-Shortcuts are a way to map specific inputs to an action that influences the editor.
+Le scorciatoie associano un input a un’azione dell’editor.
 
-## Configure shortcuts {#configure}
+## Configurare le scorciatoie {#configure}
 
-To begin, go to `Settings` → `Inputs` and then select the input method you want to configure, such
-as `Mouse`, `Touch`, `Keyboard` or `Stylus`. You will be presented with a list of configurable inputs
-and the actions they are currently mapped to.
+Apri `Impostazioni` → `Input` e scegli il metodo da configurare, ad esempio `Mouse`, `Tocco`, `Tastiera` o `Stilo`. L’elenco mostra gli input configurabili e le azioni assegnate.
 
-These actions are divided into [tool activators](#tool-activators)
-and [document actions](#document-actions).
+Le azioni si dividono in [attivazione degli strumenti](#tool-activators) e [azioni sul documento](#document-actions).
 
-**Note:** Assigning a double- or triple-tap shortcut buffers normal pointer input
-for the corresponding mouse button, touch input, or stylus input. A short single
-tap is released after a 500 ms wait following release. Moving more than 18 logical
-pixels from the initial position releases the buffered input immediately, so
-drawing does not have to wait for the tap timeout. Set both shortcuts for that
-input to `None` to remove this buffering. Keyboard hold shortcuts and two- or
-three-finger tap shortcuts do not enable it.
+**Nota:** se assegni una scorciatoia a un doppio o triplo tocco, Butterfly mette temporaneamente in attesa gli input normali del pulsante del mouse, del touchscreen o della penna interessati. Un singolo tocco breve viene elaborato 500 ms dopo il rilascio. Se ti sposti di oltre 18 pixel logici dal punto iniziale, l’input viene elaborato subito e puoi disegnare senza attendere. Per eliminare questa attesa, imposta entrambe le scorciatoie di quell’input su `Nessuna`. Le scorciatoie attivate tenendo premuto un tasto o toccando con due o tre dita non introducono questa attesa.
 
-## Tool activators {#tool-activators}
+## Attivazione degli strumenti {#tool-activators}
 
-You can customize your controls by changing which tools your inputs map to.
+Personalizza i comandi cambiando gli strumenti associati a ciascun input.
 
-**Note:** Tool activators will be ignored while certain tools are selected, such as the Select tool,
-the Label tool, and the Area tool.
+**Nota:** I comandi di attivazione vengono ignorati quando sono selezionati alcuni strumenti, tra cui Seleziona, Etichetta e Area.
 
-- `None`: Nothing will happen when using this input.
-- `Active Tool`: The input will act as the currently selected tool on the toolbar.
-- `Hand Tool`: The input will use the hand tool as a [temporary tool](../tools#temporary-tools),
-  allowing you to move around the canvas.
-- `Presets`: Choose a tool preset from a core or user pack to use as a
-  [temporary tool](../tools#temporary-tools), independently of the toolbar. Shortcut labels show the tool name followed by the pack name. Settings
-  store only the pack and preset path, so updates to the preset also apply to the input.
-- `Specific Tool on Toolbar`: The input will use the specified tool on the toolbar as
-  a [temporary tool](../tools#temporary-tools), based on the position you specify. Positions are
-  counted
-  starting from the left, so if you specify position `1`, the first tool on the left will be
-  selected. See the screenshot below for an example of how position numbers are counted. For
-  information about how to reorder your tools,
-  see [Customizing the Toolbar](../intro/#customizing-the-toolbar).
+- `Nessuno` non esegue alcuna azione.
+- `Strumento attivo` usa lo strumento selezionato nella barra degli strumenti.
+- `Mano` attiva la mano come [strumento temporaneo](../tools#temporary-tools) per spostare la tela.
+- `Preimpostazioni`: scegli una preimpostazione da un pacchetto integrato o dell’utente per usarla come [strumento temporaneo](../tools#temporary-tools), indipendentemente dalla barra degli strumenti. Le etichette delle scorciatoie mostrano il nome dello strumento seguito da quello del pacchetto. Le impostazioni salvano solo il percorso del pacchetto e della preimpostazione, quindi le modifiche alla preimpostazione si applicano anche all’input.
+- `Strumento della barra` attiva come [strumento temporaneo](../tools#temporary-tools) quello nella posizione indicata. Le posizioni si contano da sinistra. La posizione `1` corrisponde al primo strumento a sinistra. La schermata seguente mostra come vengono numerate le posizioni. Per riordinare gli strumenti, consulta [Personalizzare la barra degli strumenti](../intro/#customizing-the-toolbar).
 
-![toolbar numbered](toolbar_numbered.png)
+![Barra degli strumenti numerata](toolbar_numbered.png)
 
-## Document actions {#document-actions}
+## Azioni sul documento {#document-actions}
 
-- `None`: Nothing happens
-- `Long press`: Opens the [Context menu](../context_menu)
-- `Search`: Searches the document for pages and tools
-- `Undo`: Triggers the [Undo tool](../tools/undo)
-- `Redo`: Triggers the [Redo tool](../tools/redo)
-- `Background`: Opens the [Background dialog](../background)
-- `Save`: Saves the document state
-- `Change path`: Changes where the document is stored relative to the `Documents` folder
-  in [Data directory](../storage/#data-directory).
-- `Zoom in`: Zooms into the canvas at the current position. See [Camera](../utilities/#camera).
-- `Zoom out`: Zooms out of the canvas at the current position. See [Camera](../utilities/#camera).
-- `Rotate left`: Rotates the canvas counter-clockwise. See [Camera](../utilities/#camera).
-- `Rotate right`: Rotates the canvas clockwise. See [Camera](../utilities/#camera).
-- `Full screen`: Toggles [Full screen](../tools/full_screen)
-- `Hide UI`: Hides everything except the canvas. To leave this view, click the `Exit` button on the
-  bottom right.
-- `Next page`: Navigates to the next [page](../pages)
-- `Previous page`: Navigates to the previous [page](../pages)
-- `Select all`: Selects all elements on the canvas
-- `Paste`: Pastes the clipboard
-- `Tool 1-10`: Switches the active tool to the specified toolbar position
+- `Nessuno` non esegue alcuna azione.
+- `Pressione prolungata` apre il [menu contestuale](../context_menu).
+- `Cerca` cerca pagine e strumenti nel documento.
+- `Annulla` attiva lo [strumento Annulla](../tools/undo).
+- `Ripristina` attiva lo [strumento Ripristina](../tools/redo).
+- `Sfondo` apre la [finestra Sfondo](../background).
+- `Salva` salva lo stato del documento.
+- `Cambia percorso` modifica la posizione del documento rispetto alla cartella `Documents` nella [cartella dei dati](../storage/#data-directory).
+- `Ingrandisci` ingrandisce la tela nella posizione corrente. Consulta [Fotocamera](../utilities/#camera).
+- `Riduci` riduce la tela nella posizione corrente. Consulta [Fotocamera](../utilities/#camera).
+- `Ruota a sinistra` ruota la tela in senso antiorario. Consulta [Fotocamera](../utilities/#camera).
+- `Ruota a destra` ruota la tela in senso orario. Consulta [Fotocamera](../utilities/#camera).
+- `Schermo intero` attiva o disattiva la [modalità a schermo intero](../tools/full_screen).
+- `Nascondi interfaccia` lascia visibile solo la tela. Per uscire da questa vista, fai clic su `Esci` in basso a destra.
+- `Pagina successiva` apre la [pagina](../pages) successiva.
+- `Pagina precedente` apre la [pagina](../pages) precedente.
+- `Seleziona tutto` seleziona tutti gli elementi della tela.
+- `Incolla` inserisce il contenuto degli appunti.
+- `Strumento 1–10` attiva lo strumento nella posizione indicata sulla barra.
 
-The canvas rotation and zoom step can be changed in `Settings` → `Behaviours`.
+Regola gli incrementi di rotazione e zoom della tela in `Impostazioni` → `Comportamento`.
 
 ---
 
 ## Mouse
 
-### Mouse configurations
+### Impostazioni del mouse
 
-|                              Proprietà | Predefinito | Descrizione                                                                                     |
-| -------------------------------------: | :---------: | :---------------------------------------------------------------------------------------------- |
-| Nascondi il cursore durante il disegno |     true    | Nasconde il puntatore del mouse mentre disegni, quindi non copre il tuo tratto. |
+|                              Proprietà | Predefinito | Descrizione                                                                               |
+| -------------------------------------: | :---------: | :---------------------------------------------------------------------------------------- |
+| Nascondi il cursore durante il disegno |     true    | Nasconde il puntatore del mouse mentre disegni per non coprire il tratto. |
 
-### Mouse shortcuts
+### Scorciatoie del mouse
 
-**Tool activators**:
+**Attivazione degli strumenti**:
 
-- `Left`: When holding the left mouse button. Defaults to `Active Tool`
-- `Middle`: When holding the mouse wheel. Defaults to `Hand Tool`
-- `Right`: When holding the right mouse button. Defaults to `Toolbar Position 2`
-- `Back`: When clicking 4th mouse button at the side of some mice.
-- `Forward`: When clicking 5th mouse button at the side of some mice.
+- `Sinistro`: tieni premuto il pulsante sinistro. Per impostazione predefinita, `Strumento attivo`.
+- `Centrale`: tieni premuta la rotellina. Per impostazione predefinita, `Mano`.
+- `Destro`: tieni premuto il pulsante destro. Per impostazione predefinita, `Posizione 2 sulla barra degli strumenti`.
+- `Indietro`: clic sul quarto pulsante, sul lato di alcuni mouse.
+- `Avanti`: clic sul quinto pulsante, sul lato di alcuni mouse.
 
-**Document actions**:
+**Azioni sul documento**:
 
-_By default, the mouse document actions are all set to `None`._
+_Per impostazione predefinita, tutte le azioni del mouse sul documento sono impostate su `Nessuna`._
 
-- `Double Left`: A double click on the left mouse button
-- `Triple Left`: A triple click on the left mouse button
-- `Double Middle`: A double click on the mouse wheel
-- `Triple Middle`: A triple click on the mouse wheel
-- `Double Right`: A double click on the right mouse button
-- `Triple Right`: A triple click on the right mouse button
-- `Double Back`: A double click on the 4th mouse button at the side of some mice
-- `Triple Back`: A triple click on the 4th mouse button at the side of some mice
-- `Double Forward`: A double click on the 5th mouse button at the side of some mice
-- `Triple Forward`: A triple click on the 5th mouse button at the side of some mice
+- `Doppio clic sinistro`: doppio clic sul pulsante sinistro.
+- `Triplo clic sinistro`: triplo clic sul pulsante sinistro.
+- `Doppio clic centrale`: doppio clic sulla rotellina.
+- `Triplo clic centrale`: triplo clic sulla rotellina.
+- `Doppio clic destro`: doppio clic sul pulsante destro.
+- `Triplo clic destro`: triplo clic sul pulsante destro.
+- `Doppio clic indietro`: doppio clic sul quarto pulsante del mouse, posto sul lato.
+- `Triplo clic indietro`: triplo clic sul quarto pulsante del mouse, posto sul lato.
+- `Doppio clic avanti`: doppio clic sul quinto pulsante del mouse, posto sul lato.
+- `Triplo clic avanti`: triplo clic sul quinto pulsante del mouse, posto sul lato.
 
 ## Tocco
 
-### Touch configurations
+### Impostazioni touch
 
-|         Proprietà | Predefinito | Descrizione                                                                                                         |
-| ----------------: | :---------: | :------------------------------------------------------------------------------------------------------------------ |
-| Gestures di input |     true    | Lets you move and zoom the canvas with touch gestures, even while drawing tool is selected.         |
-|   Sposta al gesto |     true    | Permette ai gesti multi-touch di spostare la tela invece di interagire con il contenuto delle note. |
+|       Proprietà | Predefinito | Descrizione                                                                                                                            |
+| --------------: | :---------: | :------------------------------------------------------------------------------------------------------------------------------------- |
+|           Gesti |     true    | Consente di spostare la tela e regolare lo zoom con gesti tattili anche quando è selezionato uno strumento di disegno. |
+| Sposta al gesto |     true    | Permette ai gesti multi-touch di spostare la tela invece di interagire con il contenuto delle note.                    |
 
-### Touch shortcuts
+### Scorciatoie touch
 
-**Tool activators**:
+**Attivazione degli strumenti**:
 
-- `Touch`: When touching the screen. Defaults to `Active Tool`
+- `Tocco`: tocca lo schermo. Per impostazione predefinita, `Strumento attivo`.
 
-**Document actions**:
+**Azioni sul documento**:
 
-_By default, the touch document actions are all set to `None`._
+_Per impostazione predefinita, tutte le azioni tattili sul documento sono impostate su `Nessuna`._
 
-- `Double press action`: A double-tap
-- `Triple press action`: A triple-tap
-- `Two finger tap`: A simultaneous two-finger tap
-- `Three finger tap`: A simultaneous three-finger tap
+- `Doppia pressione`: tocca due volte.
+- `Tripla pressione`: tocca tre volte.
+- `Tocco con due dita`: tocca lo schermo con due dita contemporaneamente.
+- `Tocco con tre dita`: tocca lo schermo con tre dita contemporaneamente.
 
-## Keyboard {#keyboard}
+## Tastiera {#keyboard}
 
-Keyboard actions are divided into the categories hold shortcuts
-for **tool activators**, general and project
-for **document actions**.
+In **Impostazioni → Input → Tastiera**, usa **Scorciatoie con pressione prolungata** per attivare gli strumenti, **Generale** e **Progetto** per le azioni sul documento ed **Etichetta** per la [formattazione delle etichette](#editing-a-label).
 
-### Hold shortcuts
+Seleziona un’azione e premi la nuova combinazione di tasti. Se un’altra azione usa già quella combinazione, modifica prima la relativa scorciatoia. Usa il pulsante di ripristino per ripristinare la scorciatoia predefinita.
+Se dopo un aggiornamento una nuova scorciatoia predefinita entra in conflitto con una personalizzata già salvata, quella personalizzata continua a funzionare. Le impostazioni della tastiera mostrano entrambe le azioni in conflitto.
 
-_There is no default configuration. You may add any key mappings
-to **tool activators**._
+### Scorciatoie con pressione prolungata
+
+_Non c’è una configurazione predefinita. Puoi assegnare i tasti che preferisci all’**attivazione degli strumenti**._
 
 ### Generale
 
 - `Ctrl` + `N`: Nuovo file
 - `Ctrl` + `Shift` + `N`: Nuovo file dal modello
-- `Ctrl` + `E`: Esporta file
-- `Ctrl` + `Shift` + `E`: Export file (text based)
-- `Ctrl` + `Alt` + `Shift` + `E`: Export file as image
-- `Ctrl` + `Shift` + `P`: Export file as PDF
-- `Ctrl` + `Alt` + `E`: Export file as SVG
-- `Ctrl` + `Alt` + `S`: Apri le impostazioni
+- `Ctrl` + `Shift` + `S`: Esporta
+- `Ctrl` + `Shift` + `E`: Esporta come testo
+- `Ctrl` + `Alt` + `Shift` + `E`: Esporta come immagine
+- `Ctrl` + `Shift` + `P`: Esporta come PDF
+- `Ctrl` + `Alt` + `E`: Esporta come SVG
 - `Ctrl` + `Alt` + `P`: Apri pacchetti
-- `Escape`: Escape
+- `Ctrl` + `Alt` + `S`: Apri le impostazioni
+- `Escape`: Esci
 
 ### Progetto
 
-- `Ctrl` + `K`: Open search
+- `Ctrl` + `K`: apri la ricerca
 - `Ctrl` + `Z`: Annulla
 - `Ctrl` + `Y`: Ripeti
-- `Ctrl` + `B`: Apri finestra di sfondo
+- `Ctrl` + `Maiusc` + `B`: apre la finestra di dialogo dello sfondo
 - `Ctrl` + `S`: Salva
 - `Alt` + `S`: Cambia percorso
 - `Ctrl` + `+`: Zoom avanti
 - `Ctrl` + `-`: Zoom indietro
-- `Ctrl` + `Shift` + `Left`: Rotate canvas left
-- `Ctrl` + `Shift` + `Right`: Rotate canvas right
-- Hold `Shift` + `Space` and drag with a mouse or stylus: Rotate around the center of the canvas (configurable under Settings → Inputs → Keyboard → Project)
-- `F11`: Full screen
-- `F12`: Hide UI
-- `Arrow Right`: Next slide in presentation
-- `Arrow Left`: Previous slide in presentation
-- `Page Down`: Next page
-- `Page Up`: Previous page
-- `Ctrl` + `Space`: Pause presentation
-- `Ctrl` + `A`: Select all
-- `Ctrl` + `V`: Pastes the clipboard
+- `Ctrl` + `Shift` + `Left`: Ruota a sinistra
+- `Ctrl` + `Shift` + `Right`: Ruota a destra
+- Tieni premuti `Maiusc` + `Spazio` e trascina il mouse o la penna per ruotare attorno al centro della tela (configurabile in Impostazioni → Input → Tastiera → Progetto).
+- `F11`: Schermo intero
+- `F12`: Nascondi UI
+- `Arrow Right`: Diapositiva successiva
+- `Arrow Left`: Diapositive precedente
+- `Page Down`: Pagina successiva
+- `Page Up`: Pagina precedente
+- `Ctrl` + `Space`: Pausa presentazione
+- `Ctrl` + `A`: Seleziona tutto
+- `Ctrl` + `V`: Incolla
 - `Ctrl` + (`1` - `0`): Passa allo strumento
 
-## Stylus
+### Modificare un’etichetta
 
-### Stylus configurations
+Queste scorciatoie funzionano durante la modifica di un’etichetta. Su macOS e iOS puoi anche usare `Comando` al posto di `Ctrl` per le scorciatoie predefinite delle etichette.
 
-|                          Proprietà |              Values              | Descrizione                                                                                                                             |
-| ---------------------------------: | :------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
-|                  Stylus only input | Automatic, Always on, Always off | Prevents accidental marks from your hand or mouse when only stylus input can draw.                                      |
-| Mostra solo stilo attiva/disattiva |            true, false           | Mostra un rapido interruttore solo stilo nell'editor dopo che Butterfly rileva uno stilo.                               |
-|                   Ignora pressione |       Never, First, Always       | Controls whether a stylus pressure changes the stroke and works around inaccurate pressure readings from some styluses. |
+| Scorciatoia             | Testo formattato   | Markdown        |
+| ----------------------- | ------------------ | --------------- |
+| `Ctrl` + `B`            | Grassetto          | Grassetto       |
+| `Ctrl` + `I`            | Corsivo            | Corsivo         |
+| `Ctrl` + `U`            | Sottolinea         | —               |
+| `Ctrl` + `Maiusc` + `X` | Barrato            | Barrato         |
+| `Ctrl` + accento grave  | —                  | Codice in linea |
+| `Ctrl` + `L`            | Allinea a sinistra | —               |
+| `Ctrl` + `E`            | Centro             | —               |
+| `Ctrl` + `R`            | Allinea a destra   | —               |
+| `Ctrl` + `J`            | Giustifica         | —               |
 
-### Stylus shortcuts
+Seleziona il testo da formattare oppure usa una scorciatoia prima di scrivere. In Markdown, la scorciatoia racchiude la selezione tra marcatori o posiziona il cursore tra di essi.
 
-By default, the stylus is configured to function with the
-following **tool activators**:
+## Penna digitale
 
-- `Stylus`: Using the stylus normally. Defaults to `Active Tool`
-- `Inverted Stylus`: Using the stylus in inverted mode. Defaults to the core path eraser preset (existing saved mappings are preserved)
-- `First`: While holding its primary button, if supported. Defaults to  `Toolbar Position 3` (often
-  path-eraser)
-- `Second`: While holding its secondary button, if supported. Defaults to `Toolbar Position 2`
+### Impostazioni dello stilo
 
-_By default, the stylus **document actions** are all set to `None`._
+|                                   Proprietà |                  Valori                  | Descrizione                                                                                                                |
+| ------------------------------------------: | :--------------------------------------: | :------------------------------------------------------------------------------------------------------------------------- |
+|                         Solo penna digitale | Automatico, Sempre acceso, Sempre spento | Quando solo lo stilo può disegnare, evita segni involontari della mano o del mouse.                        |
+| Mostra l’interruttore «Solo penna digitale» |                true, false               | Mostra un rapido interruttore solo stilo nell'editor dopo che Butterfly rileva uno stilo.                  |
+|                            Ignora pressione |            Mai, Primo, Sempre            | Stabilisce se la pressione dello stilo modifica il tratto e compensa le letture imprecise di alcuni stili. |
 
-- `Double Stylus`: Double-tapping using a stylus
-- `Triple Stylus`: Triple-tapping using a stylus
-- `Double Inverted Stylus`: Double-tapping using a stylus in inverted mode
-- `Triple Inverted Stylus`: Triple-tapping using a stylus in inverted mode
-- `Double First`: Double-tapping using a stylus while holding its primary button
-- `Triple First`: Triple-tapping using a stylus while holding its primary button
-- `Double Second`: Double-tapping using a stylus while holding its secondary button
-- `Triple Second`: Triple-tapping using a stylus while holding its secondary button
+### Scorciatoie dello stilo
+
+Per impostazione predefinita lo stilo usa i seguenti comandi di **attivazione degli strumenti**.
+
+- `Stilo`: uso normale dello stilo. Per impostazione predefinita, `Strumento attivo`.
+- `Stilo capovolto`: uso dell’altra estremità dello stilo. Usa per impostazione predefinita la preimpostazione integrata della gomma per tracciati (le associazioni già salvate vengono mantenute).
+- `Primo`: tieni premuto il pulsante principale, se disponibile. Per impostazione predefinita, `Posizione 3 sulla barra degli strumenti` (spesso la gomma per tracciati).
+- `Secondo`: tieni premuto il pulsante secondario, se disponibile. Per impostazione predefinita, `Posizione 2 sulla barra degli strumenti`.
+
+_Per impostazione predefinita tutte le **azioni sul documento** dello stilo sono impostate su `Nessuna`._
+
+- `Doppio tocco con stilo`: tocca due volte con lo stilo.
+- `Triplo tocco con stilo`: tocca tre volte con lo stilo.
+- `Doppio tocco con stilo capovolto`: tocca due volte con lo stilo capovolto.
+- `Triplo tocco con stilo capovolto`: tocca tre volte con lo stilo capovolto.
+- `Doppio tocco, primo pulsante`: tocca due volte con lo stilo tenendo premuto il pulsante principale.
+- `Triplo tocco, primo pulsante`: tocca tre volte con lo stilo tenendo premuto il pulsante principale.
+- `Doppio tocco, secondo pulsante`: tocca due volte con lo stilo tenendo premuto il pulsante secondario.
+- `Triplo tocco, secondo pulsante`: tocca tre volte con lo stilo tenendo premuto il pulsante secondario.

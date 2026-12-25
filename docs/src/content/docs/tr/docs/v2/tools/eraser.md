@@ -1,25 +1,24 @@
 ---
-title: Eraser tool
+title: Silgi
 ---
 
-With this tool you can erase the elements on the paper.
+Bu araçla sayfadaki öğeleri silebilirsiniz.
 
 ## Yapılandırma
 
-|          Özellik |   Varsayılan   | Tanım                                                                                                                                                                       |
-| ---------------: | :------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|             Mode |     Stroke     | `Stroke` cuts touched portions out of strokes and keeps the remaining fragments. `Path` removes the complete touched path or element.       |
-| Kontur genişliği |        5       | Kontur genişliği                                                                                                                                                            |
-|    Şekilleri sil | Touch anywhere | [Erase shapes mode](#erase-shapes-mode)                                                                                                                                     |
-|  Tüm öğeleri sil |      false     | Enables erasure for all elements (e.g. images and barcodes), except for those discussed in Erase shapes. |
+|          Özellik |        Varsayılan       | Tanım                                                                                                                                                        |
+| ---------------: | :---------------------: | :----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|              Mod |          Çizgi          | `Çizgi` yalnızca dokunduğunuz kısımları siler ve kalan parçaları korur. `Yol` dokunduğunuz yolun veya öğenin tamamını siler. |
+| Kontur genişliği |            5            | Kontur genişliği                                                                                                                                             |
+|    Şekilleri sil | Herhangi bir yere dokun | [Şekil silme modu](#erase-shapes-mode)                                                                                                                       |
+|  Tüm öğeleri sil |          false          | Şekil silme ayarının kapsadığı öğeler dışında kalan tüm öğelerin (örneğin resimlerin ve barkodların) silinmesini sağlar.  |
 
-### Erase shapes mode {#erase-shapes-mode}
+### Şekil silme modu {#erase-shapes-mode}
 
-Defines which part of a [shape](../shape) or [polygon](../polygon) needs to be touched for it to be
-erased.
+Bir [şekli](../shape) veya [çokgeni](../polygon) silmek için neresine dokunmanız gerektiğini belirler.
 
-|                            Mode | Tanım                                                                                       |
-| ------------------------------: | :------------------------------------------------------------------------------------------ |
-|                 Şekilleri silme | The eraser will not interact with shapes.                                   |
-|           Kenarlara değince sil | The shape will be erased when the eraser touches any edge.                  |
-| Herhangi bir yere dokununca sil | The shape will be erased when the eraser is used anywhere inside the shape. |
+|                             Mod | Tanım                                                                                   |
+| ------------------------------: | :-------------------------------------------------------------------------------------- |
+|                 Şekilleri silme | Silgi şekilleri etkilemez.                                              |
+|           Kenarlara değince sil | Silgi herhangi bir kenara dokununca şekil silinir.                      |
+| Herhangi bir yere dokununca sil | Silgiyi şeklin içinde herhangi bir yerde kullandığınızda şekil silinir. |

@@ -1,26 +1,26 @@
 ---
-title: Importing
+title: Імпорт
 ---
 
-Butterfly can bring documents and media into an open note. Open **Add** in the document toolbar and choose an item in the **Import** section. The available entries depend on your device; the file picker can offer more formats than the quick entries shown in the catalog.
+Butterfly дає змогу додавати документи й медіафайли до відкритої нотатки. Відкрийте **Додати** на панелі інструментів документа й виберіть пункт у розділі **Імпорт**. Доступні пункти залежать від пристрою. Вікно вибору файлів може пропонувати більше форматів, ніж швидкі дії в каталозі.
 
-## Choose a source
+## Вибір джерела
 
-- **File** opens the file picker for supported documents and media. You can select multiple images and import them together.
-- **OneNote** selects a `.one` section or `.onepkg` notebook package. See the [OneNote guide](../onenote/) for export steps and conversion limits.
-- **Camera** captures an image on devices that provide a camera.
+- **Файл** відкриває вікно вибору підтримуваних документів і медіафайлів. Можна вибрати кілька зображень та імпортувати їх разом.
+- **OneNote** дає змогу вибрати розділ `.one` або пакет блокнота `.onepkg`. Кроки експорту й обмеження перетворення описані в [посібнику з OneNote](../onenote/).
+- **Камера** робить знімок на пристроях із камерою.
 
-The import workflow also supports Butterfly notes (`.bfly` and `.tbfly`), Xournal++ (`.xopp`), Markdown, images, SVG, and PDF. The [storage guide](../storage/#supported-file-types) explains the two Butterfly note formats.
+Також підтримується імпорт нотаток Butterfly (`.bfly` і `.tbfly`), Xournal++ (`.xopp`), Markdown, зображень, SVG і PDF. Обидва формати нотаток Butterfly описано в [посібнику зі зберігання](../storage/#supported-file-types).
 
-## Place content on the canvas
+## Розміщення вмісту на полотні
 
-1. Open the note where you want the content.
-2. Choose **Add → Import**, then select a source and file.
-3. Follow the import dialog. Some formats have additional options before you confirm.
-4. Place or adjust the imported content on the canvas as needed.
+1. Відкрийте нотатку, до якої хочете додати вміст.
+2. Виберіть **Додати → Імпорт**, а потім джерело й файл.
+3. Дотримуйтеся вказівок у вікні імпорту. Для деяких форматів перед підтвердженням доступні додаткові параметри.
+4. Розмістіть або налаштуйте імпортований вміст на полотні за потреби.
 
-For repeated imports of the same type, use the pin button beside an import entry in **Add**. The resulting toolbar tool starts that import when used on the canvas, at the position you choose. You can change its import type from the tool properties.
+Для повторного імпорту того самого типу натисніть кнопку закріплення біля відповідного пункту в розділі **Додати**. На панелі з’явиться інструмент, який запустить цей імпорт у вибраному місці полотна. Тип імпорту можна змінити у властивостях інструмента.
 
-When selecting multiple images through **File** or an image import tool, Butterfly arranges them vertically in selection order. Place the group on the canvas in one step; each image remains separately editable afterward.
+Якщо вибрати кілька зображень через **Файл** або інструмент імпорту зображень, Butterfly розмістить їх вертикально в порядку вибору. Розмістіть усю групу на полотні за один крок. Після цього кожне зображення можна буде редагувати окремо.
 
-An imported SVG is placed as an image rather than being converted into separate editable Butterfly shapes. If you need to keep editing the original Butterfly note, import or open a `.bfly` or `.tbfly` file instead. To produce files for another app, see [Exporting](../exporting/).
+Імпортований SVG розміщується як зображення без перетворення на окремі редаговані фігури Butterfly. Щоб продовжити редагування вихідної нотатки Butterfly, натомість імпортуйте або відкрийте файл `.bfly` чи `.tbfly`. Про створення файлів для іншого застосунку див. [Експорт](../exporting/).

@@ -1,35 +1,35 @@
 ---
-title: Table tool
+title: טבלה
 ---
 
-Use the Table tool to add a grid of cells to the canvas. Add it from **Add → Surfaces**, select it, then tap or click an empty spot to create a table. The default table has three rows and three columns. Its initial size follows the row and column count unless you set a fixed width or height in the tool properties.
+השתמשו בכלי הטבלה להוספת רשת תאים למשטח הציור. הוסיפו אותו דרך **הוספה ← משטחים**, בחרו בו ואז הקישו או לחצו במקום ריק כדי ליצור טבלה. טבלת ברירת המחדל מכילה שלוש שורות ושלוש עמודות. הגודל ההתחלתי נקבע לפי מספר השורות והעמודות, אלא אם הגדרתם רוחב או גובה קבועים במאפייני הכלי.
 
-## Configure the tool
+## הגדרת הכלי
 
-Select the Table tool again to open its properties. You can set the number of rows and columns, width and height, border color, stroke width and style, fill color, and whether its appearance depends on zoom. Use the [color picker](../../colors/) for border and fill colors. These settings apply to tables you create with that tool.
+בחרו שוב בכלי הטבלה כדי לפתוח את המאפיינים שלו. אפשר לקבוע את מספר השורות והעמודות, הרוחב והגובה, צבע הגבולות, עובי הקו וסגנונו, צבע המילוי ואם המראה תלוי ברמת הזום. השתמשו ב[בורר הצבעים](../../colors/) לבחירת צבעי הגבול והמילוי. הגדרות אלה חלות על טבלאות שתיצרו בכלי הזה.
 
-## Edit an existing table
+## עריכת טבלה קיימת
 
-- Select a cell with the Table tool. Drag across cells to select a range.
-- Open a cell's context menu to insert a row above or below it, insert a column before or after it, or delete its row or column. A table must retain at least one row and one column.
-- Open **Properties** from the context menu to change the selected cell's fill, borders, row height, or column width. Changes to row height and column width affect the corresponding row or column.
-- Select a border line to edit the full line. Select the same line again to target one border segment. Open **Properties** to change its color, width, or stroke style.
-- Drag an internal border to resize adjacent rows or columns.
+- בחרו תא באמצעות כלי הטבלה. גררו על פני תאים כדי לבחור טווח.
+- פתחו את תפריט ההקשר של תא כדי להוסיף שורה מעליו או מתחתיו, להוסיף עמודה לפניו או אחריו או למחוק את השורה או העמודה שלו. בטבלה חייבות להישאר לפחות שורה אחת ועמודה אחת.
+- פתחו את **מאפיינים** מתפריט ההקשר כדי לשנות את המילוי, הגבולות, גובה השורה או רוחב העמודה של התא הנבחר. שינויים בגובה השורה וברוחב העמודה משפיעים על כל השורה או העמודה המתאימה.
+- בחרו קו גבול כדי לערוך את הקו כולו. בחרו שוב באותו קו כדי להתמקד בקטע גבול אחד. פתחו את **מאפיינים** כדי לשנות את הצבע, הרוחב או סגנון הקו שלו.
+- גררו גבול פנימי כדי לשנות את הגודל של שורות או עמודות סמוכות.
 
-To change the whole table, select the table element and use its properties to change the row and column counts, border, and fill. Use the [Select tool](../select/) for moving or arranging the table with other canvas elements.
+כדי לשנות את הטבלה כולה, בחרו ברכיב הטבלה והשתמשו במאפיינים שלו לשינוי מספר השורות והעמודות, הגבול והמילוי. השתמשו ב[כלי הבחירה](../select/) כדי להזיז את הטבלה או לסדר אותה ביחס לרכיבים אחרים במשטח הציור.
 
-The Table tool creates a visual grid. It does not provide spreadsheet formulas or text editing inside cells; add [labels](../label/) separately if you need text over a table.
+כלי הטבלה יוצר רשת חזותית. הוא אינו מספק נוסחאות של גיליון אלקטרוני או עריכת טקסט בתאים. אם דרוש טקסט מעל הטבלה הוסיפו [תוויות](../label/) בנפרד.
 
-## Configuration
+## הגדרות
 
-These settings apply to new tables. Select an existing table to edit that element's properties.
+הגדרות אלה חלות על טבלאות חדשות. בחרו טבלה קיימת כדי לערוך את המאפיינים שלה.
 
-| Property | Default               | תיאור                                                                                                                               |
-| -------- | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Rows     | 3                     | Initial number of rows.                                                                                             |
-| Columns  | 3                     | Initial number of columns.                                                                                          |
-| רוחב     | 0                     | Fixed table width; `0` uses the default width based on the columns.                                                 |
-| גובה     | 0                     | Fixed table height; `0` uses the default height based on the rows.                                                  |
-| Border   | Black, solid, width 1 | Color, width, and stroke style of table borders. Non-solid styles also expose dash and gap lengths. |
-| מילוי    | Transparent           | Table background color and alpha.                                                                                   |
-| תלוי זום | Off                   | Changes table creation size based on the zoom level.                                                                |
+| מאפיין   | ברירת מחדל         | תיאור                                                                                                                      |
+| -------- | ------------------ | -------------------------------------------------------------------------------------------------------------------------- |
+| שורות    | 3                  | מספר השורות ההתחלתי.                                                                                       |
+| עמודות   | 3                  | מספר העמודות ההתחלתי.                                                                                      |
+| רוחב     | 0                  | רוחב טבלה קבוע. הערך `0` משתמש ברוחב ברירת המחדל שנקבע לפי העמודות.                        |
+| גובה     | 0                  | גובה טבלה קבוע. הערך `0` משתמש בגובה ברירת המחדל שנקבע לפי השורות.                         |
+| גבול     | שחור, רציף, רוחב 1 | צבע, רוחב וסגנון הקו של גבולות הטבלה. בסגנונות לא רציפים מוצגים גם אורכי המקפים והמרווחים. |
+| מילוי    | שקוף               | צבע הרקע וערך האלפא של הטבלה.                                                                              |
+| תלוי זום | כבוי               | שינוי גודל הטבלה בעת היצירה בהתאם לרמת הזום.                                                               |

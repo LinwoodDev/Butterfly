@@ -1,69 +1,69 @@
 ---
-title: Pen tool
+title: Інструмент «Ручка»
 ---
 
-With this tool you can draw strokes on the infinite canvas!
+Цим інструментом можна малювати штрихи на нескінченному полотні!
 
-Strokes are the lines that you draw using the pen.
+Штрихи — це лінії, які ви малюєте ручкою.
 
-Choose a solid color, gradient, image, or SVG for the stroke and fill in the tool properties. See [Paints](../../paints/) for the settings of each type.
+У властивостях інструмента виберіть суцільний колір, градієнт, зображення або SVG для штриха й заливки. Налаштування кожного типу описано в розділі [Контури й заливки](../../paints/).
 
-This tool has many properties, as you can make a highlighter using the pen tool!
+Інструмент «Ручка» має багато властивостей, тож із нього можна зробити навіть маркер!
 
-## How to ~~Pen~~ Highlighter
+## Як користуватися ~~ручкою~~ маркером
 
-The pen tool can be used as a highlighter if you want!
+За бажанням інструмент «Ручка» можна використовувати як маркер!
 
-### Follow these steps or the video below
+### Виконайте ці кроки або перегляньте відео нижче
 
-First, add a new pen tool into the toolbar
+Спочатку додайте нову ручку на панель інструментів
 
-1. Press the + button in the toolbar!
-2. Add a pen
-3. Hold the new pen icon to move it
-   - Note: when moving any tool, make sure to modify the settings in the behaviors tab to make sure
-     the correct tool is activated for each input
+1. Натисніть кнопку + на панелі інструментів!
+2. Додайте ручку
+3. Утримуйте піктограму нової ручки, щоб перемістити її
+   - Примітка: після переміщення будь-якого інструмента оновіть налаштування на вкладці «Поведінка», щоб
+     для кожного способу введення вмикався потрібний інструмент
 
-Then, modify the new pen
+Потім налаштуйте нову ручку
 
-1. Open the properties panel of the new pen by pressing it again
-2. Rename the pen by double tapping the tool's name.
-3. After renaming the pen to highlighter, change the icon to match the highlighter look by pressing
-   the icon
+1. Ще раз натисніть нову ручку, щоб відкрити панель її властивостей
+2. Двічі торкніться назви інструмента, щоб перейменувати ручку.
+3. Перейменувавши ручку на «Маркер», натисніть піктограму й замініть її
+   на піктограму маркера
 
-Finally, after modifying the tool's appearance. It's time to modify the properties!
+Тепер ви змінили вигляд інструмента. Час налаштувати його властивості!
 
-1. Change the stroke width to a big number, for example, 50.
-   Highlighters have big strokes after all
-2. Set thinning to 0.  
-   Highlighters don't have variable stroke width.
-3. Also set the smoothing to 0.  
-   Smoothing is something that highlighters never make.
-4. Set the streamline to MAX (1)  
-   to make the highlighter's strokes look more like lines :]
-5. Change the [paint alpha](../../paints/#solid-color) to 50 or similar.
-   this makes sure the strokes under the highlighting are visible.
+1. Задайте велику ширину штриха, наприклад 50.
+   Зрештою, маркери залишають широкі штрихи
+2. Установіть стоншення на 0.
+   У маркерів ширина штриха не змінюється.
+3. Також установіть згладжування на 0.
+   Маркери ніколи не згладжують штрихів.
+4. Задайте максимальну стабілізацію (1),
+   щоб штрихи маркера більше нагадували прямі лінії :]
+5. Задайте для [альфа-каналу](../../paints/#solid-color) значення близько 50.
+   Так штрихи під виділенням залишаться видимими.
 
-### This video demonstrates how to apply the guide above
+### У цьому відео показано наведені вище кроки
 
 <video controls width="600">
   <source src="/vid/How2Highlighter.mp4" type="video/mp4" />
-  
-  Your browser does not support the video tag.
+
+  Ваш браузер не підтримує тег відео.
 </video>
 
-**Congratulations, you now have a highlighter!**
+**Вітаємо! Тепер у вас є маркер!**
 
 ## Конфігурація
 
-|         Властивість |                                 Типово                                 | Опис                                                                                                                                    |
-| ------------------: | :--------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
-| Залежність масштабу |                                хибність                                | Це змінить ширину штриха в залежності від рівня збільшення.                                                             |
-|    Комбайнові шляхи |                                хибність                                | This will merge all strokes it touches into one path                                                                                    |
-|    Визначення форми | false (Delay: 0.5s) | This will try to detect shapes while drawing. If a shape is detected, it will be replaced by the shape. |
-|       Ширина штриха |                                    5                                   | Ширина риски                                                                                                                            |
-|               Думки |                           0.4                          | This effect of pressure on the stroke size                                                                                              |
-|        Згладжування |                           0.5                          | This will smooth the edges of the stroke.                                                                               |
-|           Стреймлін |                           0.3                          | How much the pen will follow the movement of the mouse.                                                                 |
-|           Обведення |                 Solid Color (Black)                 | [Paint](../../paints/) used along the pen path.                                                                         |
-|       Заливка рядка |              Solid Color (Transparent)              | [Paint](../../paints/) used inside an enclosed path.                                                                    |
+|           Властивість |                             Типово                            | Опис                                                                                                                                         |
+| --------------------: | :-----------------------------------------------------------: | :------------------------------------------------------------------------------------------------------------------------------------------- |
+| Залежить від масштабу |                             false                             | Змінює ширину штриха залежно від масштабу.                                                                                   |
+|     Об’єднати контури |                             false                             | Об’єднує всі штрихи, яких торкається ручка, в один контур                                                                                    |
+|      Визначення форми | вимкнено (затримка: 0,5 с) | Спроба розпізнати фігури під час малювання. Якщо фігуру розпізнано, малюнок замінюється відповідною фігурою. |
+|         Ширина штриха |                               5                               | Ширина штриха                                                                                                                                |
+|             Стоншення |                      0.4                      | Вплив натиску на товщину штриха                                                                                                              |
+|          Згладжування |                      0.5                      | Згладжує краї штриха.                                                                                                        |
+|   Стабілізація штриха |                      0.3                      | Наскільки точно ручка повторює рух миші.                                                                                     |
+|                 Штрих |          Суцільний колір (чорний)          | [Забарвлення](../../paints/) вздовж траєкторії ручки.                                                                        |
+|               Заливка |         Суцільний колір (прозорий)         | [Заливка](../../paints/) всередині замкненого контуру.                                                                       |

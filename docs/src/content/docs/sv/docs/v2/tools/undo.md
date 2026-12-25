@@ -1,13 +1,13 @@
 ---
-title: Undo tool
+title: Ångra
 ---
 
-:::note[⚡ Action tool]
+:::note[⚡ Åtgärdsverktyg]
 
-This is a special action tool.
-It can't be selected and will run the action immediately when you click on it.
+Det här är ett särskilt åtgärdsverktyg.
+Det kan inte väljas som aktivt verktyg. Åtgärden körs direkt när du klickar på det.
 
 :::
 
-When clicking on this tool you can undo your last action.
-See the [redo tool](../redo) for redoing your last action.
+Klicka på verktyget för att ångra den senaste åtgärden.
+Se [Gör om](../redo) för att upprepa den åtgärd du ångrade.

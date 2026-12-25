@@ -2,14 +2,14 @@
 title: "Verktyg"
 ---
 
-Tools draw, edit, import, or arrange content on the canvas. View tools control how you work with it, while action tools run a command immediately.
+Med verktygen kan du rita, redigera, importera och ordna innehåll på ritytan. Visningsverktyg styr hur du arbetar med ritytan medan åtgärdsverktyg kör ett kommando direkt.
 
-Use the sidebar to learn more about individual tools. For file workflows, see [Importing](../importing/) and [Exporting](../exporting/).
+Läs mer om de enskilda verktygen i sidofältet. För filhantering, se [Import](../importing/) och [Export](../exporting/).
 
-Add a tool with the plus button. Drag toolbar tools to reorder them, and select one to use it. Select a configurable tool again to open its properties. Action tools run immediately when selected.
+Lägg till ett verktyg med plusknappen. Dra verktygen i verktygsfältet för att ändra ordningen och välj ett för att använda det. Välj ett konfigurerbart verktyg igen för att öppna dess egenskaper. Åtgärdsverktyg körs direkt när du väljer dem.
 
-The name of the tool will be displayed as tooltip on hover on the tool.
+Verktygets namn visas som ett verktygstips när du håller pekaren över det.
 
-## Temporary tools {#temporary-tools}
+## Tillfälliga verktyg {#temporary-tools}
 
-There can be only one temporary tool at a time. It appears on the left of the toolbar and will disappear when another tool is selected.
+Du kan bara ha ett tillfälligt verktyg åt gången. Det visas till vänster i verktygsfältet och försvinner när du väljer ett annat verktyg.

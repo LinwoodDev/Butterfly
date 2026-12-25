@@ -1,13 +1,13 @@
 ---
-title: Redo tool
+title: أداة «إعادة»
 ---
 
-:::note[⚡ Action tool]
+:::note[⚡ أداة إجراء]
 
-This is a special action tool.
-It can't be selected and will run the action immediately when you click on it.
+هذه أداة خاصة لتنفيذ إجراء.
+لا يمكن تحديدها، فهي تنفّذ الإجراء فور النقر عليها.
 
 :::
 
-When clicking on this tool you can redo your last action.
-See the [undo tool](../undo) for undoing your last action.
+انقر على هذه الأداة لإعادة آخر إجراء تراجعت عنه.
+لإلغاء الإجراء الأخير، راجع [أداة التراجع](../undo).

@@ -1,186 +1,168 @@
 ---
-title: Storage
+title: พื้นที่จัดเก็บ
 sidebar_position: 2
 ---
 
-There are multiple ways of storing notes in Butterfly.
-Either by using your device storage, or by using the cloud storage (WebDAV).
+Butterfly มีหลายวิธีให้จัดเก็บบันทึก
+คุณเลือกใช้ที่จัดเก็บในอุปกรณ์หรือบนคลาวด์ (WebDAV) ได้
 
-## Data directory {#data-directory}
+## ไดเรกทอรีข้อมูล {#data-directory}
 
-The data directory is the directory where documents, templates, and packs are stored.
-On desktop you can find it in `~/Documents/Linwood/Butterfly`.
-On mobile it's in `getExternalFilesDir(null)/Linwood/Butterfly`.
-You can also change it under [Settings → Data](../settings/#data-and-connections).
+ไดเรกทอรีข้อมูลใช้เก็บเอกสาร แม่แบบ และแพ็ก
+บนเดสก์ท็อปอยู่ที่ `~/Documents/Linwood/Butterfly`
+บนมือถืออยู่ที่ `getExternalFilesDir(null)/Linwood/Butterfly`
+คุณยังเปลี่ยนค่านี้ได้ที่[การตั้งค่า → ข้อมูล](../settings/#data-and-connections)
 
-In this directory you will find a folder `Documents`, `Templates` and `Packs`.
+ในไดเรกทอรีนี้มีโฟลเดอร์ `Documents`, `Templates` และ `Packs`
 
-Changing **Settings → Data → Data directory** moves the existing application data
-to the new directory. To browse additional folders while keeping this directory,
-add local connections instead.
+การเปลี่ยน **การตั้งค่า → ข้อมูล → ไดเรกทอรีข้อมูล** จะย้ายข้อมูลแอปที่มีอยู่ไปยังไดเรกทอรีใหม่ หากต้องการดูโฟลเดอร์อื่นโดยคงไดเรกทอรีนี้ไว้ ให้เพิ่มการเชื่อมต่อในเครื่องแทน
 
-## Local connections {#local}
+## การเชื่อมต่อภายในเครื่อง {#local}
 
-On native platforms, open **Settings → Connections → Add connection → Local**.
-Choose a name and a base directory, then select **Create**. Add a connection for
-each storage location you want to browse. Use **Sources** in the file view to
-switch between the default storage and your connections. You can also choose a
-default connection in Settings.
+ในแอปที่ติดตั้งบนอุปกรณ์ ให้เปิด **การตั้งค่า → การเชื่อมต่อ → เพิ่มการเชื่อมต่อ → ในเครื่อง**
+เลือกชื่อและไดเรกทอรีฐาน แล้วเลือก **สร้าง** เพิ่มการเชื่อมต่อสำหรับแต่ละตำแหน่งจัดเก็บที่ต้องการเปิดดู ใช้ **แหล่งที่มา** ในมุมมองไฟล์เพื่อสลับระหว่างที่จัดเก็บเริ่มต้นกับการเชื่อมต่อของคุณ คุณยังเลือกการเชื่อมต่อเริ่มต้นได้ในการตั้งค่า
 
-By default, a connection with base directory `/mnt/data/notes` stores notes in
-`/mnt/data/notes/Documents`, templates in `/mnt/data/notes/Templates`, and packs
-in `/mnt/data/notes/Packs`. Open **Advanced** to change these directories:
+โดยค่าเริ่มต้น การเชื่อมต่อที่มีไดเรกทอรีฐาน `/mnt/data/notes` จะเก็บบันทึกใน `/mnt/data/notes/Documents` แม่แบบใน `/mnt/data/notes/Templates` และแพ็กใน `/mnt/data/notes/Packs` เปิด **ขั้นสูง** เพื่อเปลี่ยนไดเรกทอรีเหล่านี้
 
-| ไดเรกทอรีเอกสาร                                       | Where notes are stored                 |
-| ----------------------------------------------------- | -------------------------------------- |
-| Empty                                                 | Documents disabled for this connection |
-| `Documents` (default)              | `/mnt/data/notes/Documents`            |
-| `myfolder`                                            | `/mnt/data/notes/myfolder`             |
-| `.`                                                   | `/mnt/data/notes` directly             |
-| `/mnt/other/notes` (absolute path) | `/mnt/other/notes`                     |
+| ไดเรกทอรีเอกสาร                                         | ตำแหน่งจัดเก็บบันทึก                 |
+| ------------------------------------------------------- | ------------------------------------ |
+| ว่าง                                                    | ปิดการใช้เอกสารสำหรับการเชื่อมต่อนี้ |
+| `Documents` (ค่าเริ่มต้น)            | `/mnt/data/notes/Documents`          |
+| `myfolder`                                              | `/mnt/data/notes/myfolder`           |
+| `.`                                                     | ใน `/mnt/data/notes` โดยตรง          |
+| `/mnt/other/notes` (เส้นทางสัมบูรณ์) | `/mnt/other/notes`                   |
 
-The same rules apply to the Templates and Packs directory fields. An empty field
-disables that directory type for this connection, without creating a replacement
-folder. Use `.` to store files directly in the base folder.
-If you leave the base directory empty, every enabled directory must be an absolute path.
-Choosing a directory adds access to that folder; it does not import or move its
-existing files. Existing connections keep their configured directory layout.
+ช่องไดเรกทอรีแม่แบบและแพ็กใช้กฎเดียวกัน การเว้นช่องว่างจะปิดการใช้ไดเรกทอรีประเภทนั้นสำหรับการเชื่อมต่อนี้โดยไม่สร้างโฟลเดอร์ทดแทน ใช้ `.` เพื่อเก็บไฟล์ในโฟลเดอร์ฐานโดยตรง
+หากเว้นไดเรกทอรีฐานว่างไว้ ไดเรกทอรีที่เปิดใช้ทุกแห่งต้องระบุเป็นเส้นทางสัมบูรณ์
+การเลือกไดเรกทอรีช่วยให้เข้าถึงโฟลเดอร์นั้นได้ โดยไม่นำเข้าหรือย้ายไฟล์ที่มีอยู่ การเชื่อมต่อเดิมจะคงโครงสร้างไดเรกทอรีที่ตั้งไว้
 
-Paths **inside the file view** are relative to the selected source's Documents
-directory. For example, `/myfolder/note.bfly` inside a connection whose Documents
-directory is `/mnt/data/notes` means `/mnt/data/notes/myfolder/note.bfly` on disk.
-Do not enter the full device path in the file view or a template's note directory.
-Enter device paths in the connection's directory settings instead.
+เส้นทาง**ในมุมมองไฟล์**จะอ้างอิงจากไดเรกทอรี Documents ของแหล่งที่เลือก ตัวอย่างเช่น `/myfolder/note.bfly` ในการเชื่อมต่อที่ใช้ `/mnt/data/notes` เป็นไดเรกทอรี Documents หมายถึง `/mnt/data/notes/myfolder/note.bfly` บนดิสก์
+อย่าป้อนเส้นทางเต็มในอุปกรณ์ลงในมุมมองไฟล์หรือไดเรกทอรีบันทึกของแม่แบบ
+ให้ป้อนเส้นทางในอุปกรณ์ในการตั้งค่าไดเรกทอรีของการเชื่อมต่อแทน
 
-### Opening and removing connections
+### เปิดและลบการเชื่อมต่อ
 
-A note opened from a connection displays `@connection_name` after its path to
-identify the source. A `.bfly` or `.tbfly` note opened from your device's file
-manager uses its device path and saves back to that file. It does not need a
-connection name. Importing other formats creates a new Butterfly note when saved.
+บันทึกที่เปิดผ่านการเชื่อมต่อจะแสดง `@connection_name` ต่อท้ายเส้นทางเพื่อระบุแหล่งที่มา บันทึก `.bfly` หรือ `.tbfly` ที่เปิดจากตัวจัดการไฟล์ของอุปกรณ์จะใช้เส้นทางในอุปกรณ์และบันทึกกลับไปยังไฟล์เดิม ไม่จำเป็นต้องมีชื่อการเชื่อมต่อ เมื่อนำเข้ารูปแบบอื่น แอปจะสร้างบันทึก Butterfly ใหม่เมื่อบันทึกไฟล์
 
-Removing a connection only removes its configuration from Butterfly. It does not
-delete or move notes, templates, or packs in the connected directories. Add the
-connection again to browse them. An open document whose connection was removed
-cannot save to that connection; reconnect it or export the note to another folder.
+การนำการเชื่อมต่อออกจะลบเฉพาะการกำหนดค่าจาก Butterfly ไม่มีการลบหรือย้ายบันทึก แม่แบบ หรือแพ็กในไดเรกทอรีที่เชื่อมต่อ เพิ่มการเชื่อมต่ออีกครั้งเพื่อเปิดดู หากนำการเชื่อมต่อของเอกสารที่เปิดอยู่ออก จะบันทึกไปยังการเชื่อมต่อนั้นไม่ได้ ให้เชื่อมต่อใหม่หรือส่งออกบันทึกไปยังโฟลเดอร์อื่น
 
 ## Web {#web}
 
-The application data is stored in your browser. It is stored in a local storage.
-Open the developer tools in your browser and you will see the data.
+ข้อมูลแอปเก็บอยู่ในเบราว์เซอร์ ข้อมูลอยู่ในที่จัดเก็บภายในเครื่อง
+เปิดเครื่องมือสำหรับนักพัฒนาในเบราว์เซอร์เพื่อดูข้อมูล
 
-## Native platforms
+## แพลตฟอร์มเนทีฟ
 
-By default, the application saves the data in your documents folder in a subfolder called "Linwood/Butterfly". This folder is created when you save data for the first time. This folder can be changed in the settings.
+โดยค่าเริ่มต้น แอปจะบันทึกข้อมูลในโฟลเดอร์ย่อย “Linwood/Butterfly” ภายในโฟลเดอร์เอกสารของคุณ แอปจะสร้างโฟลเดอร์นี้เมื่อบันทึกข้อมูลครั้งแรก เปลี่ยนโฟลเดอร์นี้ได้ในการตั้งค่า
 
-## Remote storage {#remote}
+## พื้นที่จัดเก็บระยะไกล {#remote}
 
 :::note
 
-This feature is not available on the web.
+ฟีเจอร์นี้ใช้บนเว็บไม่ได้
 
 :::
 
-The application data can be stored on a remote server. This is useful if you want to share the data with other people or if you have multiple computers. Currently only the `WebDAV` protocol is supported.
+คุณเก็บข้อมูลแอปไว้บนเซิร์ฟเวอร์ระยะไกลได้ เหมาะเมื่อต้องการแชร์ข้อมูลกับผู้อื่นหรือใช้คอมพิวเตอร์หลายเครื่อง ขณะนี้รองรับเฉพาะโพรโทคอล `WebDAV`
 
-To add a remote server, open [Settings → Connections](../settings/#data-and-connections) and add a connection.
-Add the URL of the remote server and the username and password. After that you can specify the folder where the data is stored.
+หากต้องการเพิ่มเซิร์ฟเวอร์ระยะไกล ให้เปิด[การตั้งค่า → การเชื่อมต่อ](../settings/#data-and-connections)แล้วเพิ่มการเชื่อมต่อ
+เพิ่ม URL ของเซิร์ฟเวอร์ระยะไกล ชื่อผู้ใช้ และรหัสผ่าน จากนั้นระบุโฟลเดอร์สำหรับจัดเก็บข้อมูลได้
 
-To get the WebDAV URL, please visit the documentation:
+ดูวิธีหา URL ของ WebDAV ในเอกสารต่อไปนี้
 
-[Nextcloud](https://docs.nextcloud.com/server/latest/user_manual/en/files/access_webdav.html) (it should look like this: `https://nextcloud.example.com/remote.php/dav/files/username/`, replace `username` and `nextcloud.example.com` with the correct values)
+[Nextcloud](https://docs.nextcloud.com/server/latest/user_manual/en/files/access_webdav.html) (URL ควรมีรูปแบบ `https://nextcloud.example.com/remote.php/dav/files/username/` ให้แทน `username` และ `nextcloud.example.com` ด้วยค่าที่ถูกต้อง)
 
-### Instructions for NextCloud
+### คำแนะนำสำหรับ Nextcloud
 
-#### How to get the URL
+#### วิธีดู URL
 
-1. Go to `Files`
-   ![](@assets/img/webDAV/URLstep1.png)
-2. Press the button on the bottom of the sidebar `Files settings`
-   ![](@assets/img/webDAV/URLstep2.png)
-3. Scroll down to the `WebDAV` section, then copy the full URL shown inside
-   ![](@assets/img/webDAV/URLstep3and4.png)
-4. Switch to Butterfly, and paste the URL in the URL input box in Butterfly
-   ![](@assets/img/webDAV/URLstep5.png)
+1. ไปที่ `Files`
+  ![](@assets/img/webDAV/URLstep1.png)
+2. กดปุ่ม `Files settings` ด้านล่างแถบด้านข้าง
+  ![](@assets/img/webDAV/URLstep2.png)
+3. เลื่อนลงไปที่ส่วน `WebDAV` แล้วคัดลอก URL ทั้งหมดที่แสดงอยู่
+  ![](@assets/img/webDAV/URLstep3and4.png)
+4. สลับไปที่ Butterfly แล้ววาง URL ในช่อง URL ของแอป
+  ![](@assets/img/webDAV/URLstep5.png)
 
-#### How to get the password and username
+#### วิธีรับรหัสผ่านและชื่อผู้ใช้
 
-1. Go to your Nextcloud account info by pressing the profile picture on the corner
-2. Then, press `Settings`
-   ![](@assets/img/webDAV/Name1.png)
-3. In the Security tab, scroll down to `Devices & sessions`
-4. Enter any name for the app name input box
-   - "Butterfly Connection" is a good name to use, as it is identifiable and clear.
-5. Press the button called `Create new app password`
-   ![](@assets/img/webDAV/Name2.png)
-6. After authenticating, copy the app password username shown on the page, and paste it in the username input box in Butterfly
-   ![](@assets/img/webDAV/Name3.png)
-7. Finally, copy the password and paste it in the password input box in Butterfly
-   ![](@assets/img/webDAV/Name4.png)
+1. กดรูปโปรไฟล์ที่มุมจอเพื่อไปยังข้อมูลบัญชี Nextcloud
+2. จากนั้นกด `Settings`
+  ![](@assets/img/webDAV/Name1.png)
+3. ในแท็บความปลอดภัย เลื่อนลงไปที่ `Devices & sessions`
+4. ใส่ชื่อใดก็ได้ในช่องชื่อแอป
+   - “Butterfly Connection” เป็นตัวอย่างชื่อที่ชัดเจนและจำได้ง่าย
+5. กดปุ่ม `Create new app password`
+  ![](@assets/img/webDAV/Name2.png)
+6. เมื่อยืนยันตัวตนแล้ว ให้คัดลอกชื่อผู้ใช้สำหรับรหัสผ่านแอปที่แสดงบนหน้า แล้ววางในช่องชื่อผู้ใช้ของ Butterfly
+  ![](@assets/img/webDAV/Name3.png)
+7. สุดท้ายคัดลอกรหัสผ่านแล้ววางในช่องรหัสผ่านของ Butterfly
+  ![](@assets/img/webDAV/Name4.png)
 
-#### Finalizing the connection setup
+#### ตั้งค่าการเชื่อมต่อให้เสร็จ
 
-After doing the above, press the `Connect` button.
+เมื่อทำตามขั้นตอนข้างต้นแล้ว ให้กดปุ่ม `เชื่อมต่อ`
 
-If you have done everything correctly, there will be some new stuff down the popup.
-![2 new input boxes appear down the list in the popup](@assets/img/webDAV/Directory1.jpg)
+หากทำถูกต้อง จะเห็นรายการใหม่ด้านล่างในป๊อปอัป
+![ช่องกรอกข้อมูลใหม่สองช่องปรากฏที่ท้ายรายการในป๊อปอัป](@assets/img/webDAV/Directory1.jpg)
 
-Type the name of this connection in the `Name` inputbox, you can name it anything.
+ป้อนชื่อการเชื่อมต่อนี้ในช่อง `ชื่อ` ตั้งชื่อได้ตามต้องการ
 
-Then, for the `Directory` inputbox, you need to type where should Butterfly store stuff inside this cloud storage.
+จากนั้นระบุในช่อง `ไดเรกทอรี` ว่าจะให้ Butterfly เก็บข้อมูลไว้ที่ใดบนคลาวด์นี้
 
-For example:
-if you type `ButterflyDocs` for `Directory`, Butterfly will store all your files inside the `ButterflyDocs` folder in your cloud storage.
+ตัวอย่างเช่น
+หากป้อน `ButterflyDocs` ในช่อง `ไดเรกทอรี` Butterfly จะเก็บไฟล์ทั้งหมดไว้ในโฟลเดอร์ `ButterflyDocs` บนคลาวด์
 
 :::note
 
-- Avoid symbols in folder names (to be safe)
-- Butterfly will create the folder if it doesnt exist
-  :::
+- หลีกเลี่ยงการใช้สัญลักษณ์ในชื่อโฟลเดอร์เพื่อป้องกันปัญหา
+- หากยังไม่มีโฟลเดอร์ Butterfly จะสร้างให้
+:::
 
-Lastly, after typing the name of the folder you want Butterfly to store your notes in, press `Create`.
+เมื่อป้อนชื่อโฟลเดอร์ที่จะให้ Butterfly จัดเก็บบันทึกแล้ว ให้กด `สร้าง`
 
-That's it. Syncing to the cloud should work now. 🎉
+เท่านี้ก็เรียบร้อย ตอนนี้น่าจะซิงค์กับคลาวด์ได้แล้ว 🎉
 
-### Offline sync {#offline}
+### การซิงค์ออฟไลน์ {#offline}
 
-This feature allows you to edit your files on remote servers while you are offline.
-Open the popup menu on a file or folder and click on `Sync`. This will download the file or folder and save it locally. To sync the whole root directory, click on the checkmark in the create dialog or click on the remote in the setting and click on the checkmark in the manage section.
+ฟีเจอร์นี้ให้คุณแก้ไขไฟล์บนเซิร์ฟเวอร์ระยะไกลได้ขณะออฟไลน์
+เปิดเมนูป๊อปอัปของไฟล์หรือโฟลเดอร์แล้วคลิก `ซิงค์` แอปจะดาวน์โหลดไฟล์หรือโฟลเดอร์และบันทึกไว้ในเครื่อง หากต้องการซิงค์ทั้งไดเรกทอรีราก ให้คลิกเครื่องหมายถูกในกล่องโต้ตอบการสร้าง หรือคลิกเซิร์ฟเวอร์ระยะไกลในการตั้งค่าแล้วคลิกเครื่องหมายถูกในส่วนจัดการ
 
-There are a few limitations:
+มีข้อจำกัดบางประการดังนี้
 
-- You cannot delete a file or folder while you are offline.
-- You cannot add, edit or delete templates while you are offline.
+- ลบไฟล์หรือโฟลเดอร์ขณะออฟไลน์ไม่ได้
+- เพิ่ม แก้ไข หรือลบแม่แบบขณะออฟไลน์ไม่ได้
 
-## Other storage methods
+## วิธีจัดเก็บอื่น ๆ
 
-If you are on a native device you can also sync the application directory with your favorite platform.
-Google Drive has [an official app](https://www.google.com/drive/download/) on Windows and there are unofficial ones on the Play Store.
-On Linux you can also use the native remote storage system and change your data directory to this or add a new external storage if you click on the add connection button.
+หากใช้แอปที่ติดตั้งบนอุปกรณ์ คุณยังซิงค์ไดเรกทอรีของแอปกับแพลตฟอร์มที่ชอบได้
+Google Drive มี[แอปอย่างเป็นทางการ](https://www.google.com/drive/download/)สำหรับ Windows และมีแอปที่ไม่เป็นทางการบน Play Store
+บน Linux คุณยังใช้ระบบจัดเก็บระยะไกลของระบบปฏิบัติการได้ โดยเปลี่ยนไดเรกทอรีข้อมูลไปที่นั่น หรือคลิกปุ่มเพิ่มการเชื่อมต่อเพื่อเพิ่มที่จัดเก็บภายนอกใหม่
 
-## Supported file types {#supported-file-types}
+## ประเภทไฟล์ที่รองรับ {#supported-file-types}
 
-Butterfly supports importing SVG, Butterfly Note (.bfly), Butterfly Raw Note (.tbfly).
+Butterfly รองรับการนำเข้า SVG, Butterfly Note (.bfly) และ Butterfly Raw Note (.tbfly)
 
-For the steps to bring files into a document or create output files, see [Importing](../importing/) and [Exporting](../exporting/).
+ดูขั้นตอนการเพิ่มไฟล์ลงในเอกสารหรือสร้างไฟล์ผลลัพธ์ได้ที่[การนำเข้า](../importing/)และ[การส่งออก](../exporting/)
 
-### Butterfly Note (.bfly)
+### บันทึก Butterfly (.bfly)
 
-This file type is the recommended format for saving notes.
+แนะนำให้ใช้รูปแบบไฟล์นี้สำหรับบันทึกโน้ต
 
-It is a zip archive containing the information (mostly in JSON files) about the note.
-These included JSON files aren't optimized to be readable by a human in its raw form.
+เป็นไฟล์ ZIP ที่เก็บข้อมูลเกี่ยวกับโน้ต โดยส่วนใหญ่อยู่ในไฟล์ JSON
+ไฟล์ JSON ภายในไม่ได้จัดรูปแบบให้คนอ่านได้ง่ายเมื่อเปิดดูโดยตรง
 
-### Butterfly Raw Note (.tbfly)
+### บันทึกดิบ Butterfly (.tbfly)
 
-This file is recommended for use with version control software like git.
+แนะนำไฟล์นี้สำหรับใช้กับซอฟต์แวร์ควบคุมเวอร์ชัน เช่น Git
 
-This file is **not** a zip archive; instead it is a _JSON_ file.
-It contains all the information about the note in a single JSON file that is optimized for being readable and nicely formatted. It is slower to load than the normal Butterfly Note.
+ไฟล์นี้**ไม่ใช่**ไฟล์ ZIP แต่เป็นไฟล์ _JSON_
+ข้อมูลทั้งหมดของบันทึกจะอยู่ในไฟล์ JSON ไฟล์เดียวที่จัดรูปแบบไว้อย่างเรียบร้อยและอ่านง่าย โหลดช้ากว่าไฟล์ Butterfly Note ปกติ
 
 ### SVG
 
-This file type doesn't save information about the note!
-When this file is imported into Butterfly, it is treated as a single image.
+ไฟล์ประเภทนี้ไม่เก็บข้อมูลเกี่ยวกับบันทึก!
+เมื่อนำเข้าไฟล์นี้ Butterfly จะมองว่าเป็นรูปภาพภาพเดียว
 
-Use this _ONLY_ when the note shouldn't be modified by Butterfly.
+ใช้รูปแบบนี้ _เฉพาะ_ เมื่อไม่ต้องการให้ Butterfly แก้ไขบันทึก

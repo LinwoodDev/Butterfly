@@ -1,186 +1,186 @@
 ---
-title: Storage
+title: Skladište
 sidebar_position: 2
 ---
 
-There are multiple ways of storing notes in Butterfly.
-Either by using your device storage, or by using the cloud storage (WebDAV).
+Beleške u aplikaciji Butterfly možete čuvati na više načina.
+Možete koristiti skladište uređaja ili skladište u oblaku (WebDAV).
 
-## Data directory {#data-directory}
+## Fascikla sa podacima {#data-directory}
 
-The data directory is the directory where documents, templates, and packs are stored.
-On desktop you can find it in `~/Documents/Linwood/Butterfly`.
-On mobile it's in `getExternalFilesDir(null)/Linwood/Butterfly`.
-You can also change it under [Settings → Data](../settings/#data-and-connections).
+U direktorijumu sa podacima čuvaju se dokumenti, šabloni i paketi.
+Na računaru ga možete pronaći u `~/Documents/Linwood/Butterfly`.
+Na mobilnim uređajima nalazi se u `getExternalFilesDir(null)/Linwood/Butterfly`.
+Ovo možete promeniti i u odeljku [Podešavanja → Podaci](../settings/#data-and-connections).
 
-In this directory you will find a folder `Documents`, `Templates` and `Packs`.
+U ovom direktorijumu naći ćete fascikle `Documents`, `Templates` i `Packs`.
 
-Changing **Settings → Data → Data directory** moves the existing application data
-to the new directory. To browse additional folders while keeping this directory,
-add local connections instead.
+Promena opcije **Podešavanja → Podaci → Fascikla sa podacima** premešta postojeće podatke aplikacije
+u novi direktorijum. Da biste pregledali dodatne fascikle i zadržali ovaj direktorijum,
+dodajte lokalne veze.
 
-## Local connections {#local}
+## Lokalne veze {#local}
 
-On native platforms, open **Settings → Connections → Add connection → Local**.
-Choose a name and a base directory, then select **Create**. Add a connection for
-each storage location you want to browse. Use **Sources** in the file view to
-switch between the default storage and your connections. You can also choose a
-default connection in Settings.
+U instaliranoj aplikaciji otvorite **Podešavanja → Veze → Dodaj vezu → Lokalno**.
+Izaberite naziv i osnovni direktorijum, a zatim izaberite **Napravi**. Dodajte vezu za
+svaku lokaciju skladišta koju želite da pregledate. Koristite **Izvore** u prikazu datoteka da biste
+prelazili između podrazumevanog skladišta i svojih veza. U podešavanjima možete izabrati i
+podrazumevanu vezu.
 
-By default, a connection with base directory `/mnt/data/notes` stores notes in
-`/mnt/data/notes/Documents`, templates in `/mnt/data/notes/Templates`, and packs
-in `/mnt/data/notes/Packs`. Open **Advanced** to change these directories:
+Veza sa osnovnim direktorijumom `/mnt/data/notes` podrazumevano čuva beleške u
+`/mnt/data/notes/Documents`, šablone u `/mnt/data/notes/Templates`, a pakete
+u `/mnt/data/notes/Packs`. Otvorite **Napredno** da biste promenili ove direktorijume:
 
-| Direktorijum dokumenata                               | Where notes are stored                 |
-| ----------------------------------------------------- | -------------------------------------- |
-| Empty                                                 | Documents disabled for this connection |
-| `Documents` (default)              | `/mnt/data/notes/Documents`            |
-| `myfolder`                                            | `/mnt/data/notes/myfolder`             |
-| `.`                                                   | `/mnt/data/notes` directly             |
-| `/mnt/other/notes` (absolute path) | `/mnt/other/notes`                     |
+| Direktorijum dokumenata                                   | Mesto čuvanja beležaka              |
+| --------------------------------------------------------- | ----------------------------------- |
+| Prazno                                                    | Dokumenti su isključeni za ovu vezu |
+| `Documents` (Podrazumevano)            | `/mnt/data/notes/Documents`         |
+| `myfolder`                                                | `/mnt/data/notes/myfolder`          |
+| `.`                                                       | Direktno u `/mnt/data/notes`        |
+| `/mnt/other/notes` (apsolutna putanja) | `/mnt/other/notes`                  |
 
-The same rules apply to the Templates and Packs directory fields. An empty field
-disables that directory type for this connection, without creating a replacement
-folder. Use `.` to store files directly in the base folder.
-If you leave the base directory empty, every enabled directory must be an absolute path.
-Choosing a directory adds access to that folder; it does not import or move its
-existing files. Existing connections keep their configured directory layout.
+Ista pravila važe za polja direktorijuma šablona i paketa. Prazno polje
+isključuje taj tip direktorijuma za ovu vezu bez pravljenja zamenske
+fascikle. Koristite `.` da biste čuvali datoteke direktno u osnovnoj fascikli.
+Ako ostavite osnovni direktorijum prazan, za svaki uključeni direktorijum morate navesti apsolutnu putanju.
+Izbor direktorijuma omogućava pristup toj fascikli bez uvoza ili premeštanja
+postojećih datoteka u njoj. Postojeće veze zadržavaju podešeni raspored direktorijuma.
 
-Paths **inside the file view** are relative to the selected source's Documents
-directory. For example, `/myfolder/note.bfly` inside a connection whose Documents
-directory is `/mnt/data/notes` means `/mnt/data/notes/myfolder/note.bfly` on disk.
-Do not enter the full device path in the file view or a template's note directory.
-Enter device paths in the connection's directory settings instead.
+Putanje **unutar prikaza datoteka** računaju se u odnosu na direktorijum dokumenata
+izabranog izvora. Na primer, `/myfolder/note.bfly` u vezi čiji je direktorijum
+dokumenata `/mnt/data/notes` označava `/mnt/data/notes/myfolder/note.bfly` na disku.
+Ne unosite punu putanju na uređaju u prikaz datoteka ili u direktorijum beležaka šablona.
+Putanje na uređaju unesite u podešavanja direktorijuma veze.
 
-### Opening and removing connections
+### Otvaranje i uklanjanje veza
 
-A note opened from a connection displays `@connection_name` after its path to
-identify the source. A `.bfly` or `.tbfly` note opened from your device's file
-manager uses its device path and saves back to that file. It does not need a
-connection name. Importing other formats creates a new Butterfly note when saved.
+Beleška otvorena preko veze prikazuje `@connection_name` iza putanje radi
+prepoznavanja izvora. Beleška tipa `.bfly` ili `.tbfly` otvorena iz upravljača datotekama
+na uređaju koristi putanju na uređaju i čuva izmene u istoj datoteci. Nije joj potreban
+naziv veze. Pri uvozu drugih formata nastaje nova Butterfly beleška kada je sačuvate.
 
-Removing a connection only removes its configuration from Butterfly. It does not
-delete or move notes, templates, or packs in the connected directories. Add the
-connection again to browse them. An open document whose connection was removed
-cannot save to that connection; reconnect it or export the note to another folder.
+Uklanjanjem veze brišu se samo njena podešavanja iz aplikacije Butterfly. Time se ne
+brišu niti premeštaju beleške, šabloni i paketi u povezanim direktorijumima. Ponovo dodajte
+vezu da biste ih pregledali. Otvoreni dokument čija je veza uklonjena
+ne može da se sačuva preko te veze. Ponovo je uspostavite ili izvezite belešku u drugu fasciklu.
 
 ## Web {#web}
 
-The application data is stored in your browser. It is stored in a local storage.
-Open the developer tools in your browser and you will see the data.
+Podaci aplikacije čuvaju se u pregledaču. Smešteni su u lokalnom skladištu.
+Otvorite razvojne alate u pregledaču da biste videli podatke.
 
-## Native platforms
+## Izvorne platforme
 
-By default, the application saves the data in your documents folder in a subfolder called "Linwood/Butterfly". This folder is created when you save data for the first time. This folder can be changed in the settings.
+Aplikacija podrazumevano čuva podatke u potfascikli „Linwood/Butterfly” u vašoj fascikli dokumenata. Ova fascikla se pravi pri prvom čuvanju podataka. Ovu fasciklu možete promeniti u podešavanjima.
 
-## Remote storage {#remote}
+## Udaljeno skladište {#remote}
 
 :::note
 
-This feature is not available on the web.
+Ova funkcija nije dostupna u veb-verziji.
 
 :::
 
-The application data can be stored on a remote server. This is useful if you want to share the data with other people or if you have multiple computers. Currently only the `WebDAV` protocol is supported.
+Podaci aplikacije mogu se čuvati na udaljenom serveru. Ovo je korisno ako želite da delite podatke sa drugima ili koristite više računara. Trenutno je podržan samo protokol `WebDAV`.
 
-To add a remote server, open [Settings → Connections](../settings/#data-and-connections) and add a connection.
-Add the URL of the remote server and the username and password. After that you can specify the folder where the data is stored.
+Da biste dodali udaljeni server, otvorite [Podešavanja → Veze](../settings/#data-and-connections) i dodajte vezu.
+Dodajte URL udaljenog servera, korisničko ime i lozinku. Zatim možete navesti fasciklu u kojoj se čuvaju podaci.
 
-To get the WebDAV URL, please visit the documentation:
+Da biste pronašli WebDAV URL, pogledajte dokumentaciju:
 
-[Nextcloud](https://docs.nextcloud.com/server/latest/user_manual/en/files/access_webdav.html) (it should look like this: `https://nextcloud.example.com/remote.php/dav/files/username/`, replace `username` and `nextcloud.example.com` with the correct values)
+[Nextcloud](https://docs.nextcloud.com/server/latest/user_manual/en/files/access_webdav.html) (adresa treba da izgleda ovako: `https://nextcloud.example.com/remote.php/dav/files/username/`, zamenite `username` i `nextcloud.example.com` odgovarajućim vrednostima)
 
-### Instructions for NextCloud
+### Uputstva za Nextcloud
 
-#### How to get the URL
+#### Kako pronaći URL
 
-1. Go to `Files`
-   ![](@assets/img/webDAV/URLstep1.png)
-2. Press the button on the bottom of the sidebar `Files settings`
-   ![](@assets/img/webDAV/URLstep2.png)
-3. Scroll down to the `WebDAV` section, then copy the full URL shown inside
-   ![](@assets/img/webDAV/URLstep3and4.png)
-4. Switch to Butterfly, and paste the URL in the URL input box in Butterfly
-   ![](@assets/img/webDAV/URLstep5.png)
+1. Idite na `Files`
+  ![](@assets/img/webDAV/URLstep1.png)
+2. Pritisnite dugme `Files settings` na dnu bočne trake
+  ![](@assets/img/webDAV/URLstep2.png)
+3. Pomerite se nadole do odeljka `WebDAV` i kopirajte ceo URL koji je tamo prikazan
+  ![](@assets/img/webDAV/URLstep3and4.png)
+4. Pređite u Butterfly i nalepite URL u polje za unos URL-a
+  ![](@assets/img/webDAV/URLstep5.png)
 
-#### How to get the password and username
+#### Kako dobiti lozinku i korisničko ime
 
-1. Go to your Nextcloud account info by pressing the profile picture on the corner
-2. Then, press `Settings`
-   ![](@assets/img/webDAV/Name1.png)
-3. In the Security tab, scroll down to `Devices & sessions`
-4. Enter any name for the app name input box
-   - "Butterfly Connection" is a good name to use, as it is identifiable and clear.
-5. Press the button called `Create new app password`
-   ![](@assets/img/webDAV/Name2.png)
-6. After authenticating, copy the app password username shown on the page, and paste it in the username input box in Butterfly
-   ![](@assets/img/webDAV/Name3.png)
-7. Finally, copy the password and paste it in the password input box in Butterfly
-   ![](@assets/img/webDAV/Name4.png)
+1. Pritisnite profilnu sliku u uglu da biste otvorili podatke o svom Nextcloud nalogu
+2. Zatim pritisnite `Settings`
+  ![](@assets/img/webDAV/Name1.png)
+3. Na kartici za bezbednost pomerite se nadole do `Devices & sessions`
+4. U polje za naziv aplikacije unesite bilo koji naziv
+   - „Butterfly Connection” je dobar naziv jer je jasan i prepoznatljiv.
+5. Pritisnite dugme `Create new app password`
+  ![](@assets/img/webDAV/Name2.png)
+6. Nakon potvrde identiteta kopirajte korisničko ime prikazano uz lozinku aplikacije i nalepite ga u polje za korisničko ime u aplikaciji Butterfly
+  ![](@assets/img/webDAV/Name3.png)
+7. Na kraju kopirajte lozinku i nalepite je u polje za lozinku u aplikaciji Butterfly
+  ![](@assets/img/webDAV/Name4.png)
 
-#### Finalizing the connection setup
+#### Dovršavanje podešavanja veze
 
-After doing the above, press the `Connect` button.
+Kada završite prethodne korake, pritisnite dugme `Connect`.
 
-If you have done everything correctly, there will be some new stuff down the popup.
-![2 new input boxes appear down the list in the popup](@assets/img/webDAV/Directory1.jpg)
+Ako ste sve uradili kako treba, na dnu iskačućeg prozora pojaviće se nove opcije.
+![Na dnu spiska u iskačućem prozoru pojavljuju se dva nova polja za unos](@assets/img/webDAV/Directory1.jpg)
 
-Type the name of this connection in the `Name` inputbox, you can name it anything.
+U polje `Name` unesite naziv ove veze po svom izboru.
 
-Then, for the `Directory` inputbox, you need to type where should Butterfly store stuff inside this cloud storage.
+Zatim u polju `Directory` navedite gde u ovom skladištu u oblaku Butterfly treba da čuva podatke.
 
-For example:
-if you type `ButterflyDocs` for `Directory`, Butterfly will store all your files inside the `ButterflyDocs` folder in your cloud storage.
+Na primer,
+ako unesete `ButterflyDocs` u polje `Directory`, Butterfly će sve vaše datoteke čuvati u fascikli `ButterflyDocs` u oblaku.
 
 :::note
 
-- Avoid symbols in folder names (to be safe)
-- Butterfly will create the folder if it doesnt exist
-  :::
+- Za svaki slučaj izbegavajte posebne znakove u nazivima fascikli
+- Ako fascikla ne postoji, Butterfly će je napraviti
+:::
 
-Lastly, after typing the name of the folder you want Butterfly to store your notes in, press `Create`.
+Na kraju, kada unesete naziv fascikle u kojoj želite da Butterfly čuva beleške, pritisnite `Create`.
 
-That's it. Syncing to the cloud should work now. 🎉
+To je sve. Sinhronizacija sa oblakom sada bi trebalo da radi. 🎉
 
-### Offline sync {#offline}
+### Sinhronizacija van mreže {#offline}
 
-This feature allows you to edit your files on remote servers while you are offline.
-Open the popup menu on a file or folder and click on `Sync`. This will download the file or folder and save it locally. To sync the whole root directory, click on the checkmark in the create dialog or click on the remote in the setting and click on the checkmark in the manage section.
+Ova funkcija omogućava uređivanje datoteka sa udaljenih servera i kada niste na mreži.
+Otvorite iskačući meni datoteke ili fascikle i kliknite na `Sync`. Datoteka ili fascikla će se preuzeti i sačuvati lokalno. Da biste sinhronizovali ceo korenski direktorijum, kliknite na kvačicu u dijalogu za pravljenje ili u podešavanjima izaberite udaljeno skladište i kliknite na kvačicu u odeljku za upravljanje.
 
-There are a few limitations:
+Postoji nekoliko ograničenja:
 
-- You cannot delete a file or folder while you are offline.
-- You cannot add, edit or delete templates while you are offline.
+- Van mreže ne možete izbrisati datoteku ili fasciklu.
+- Van mreže ne možete dodavati, uređivati ni brisati šablone.
 
-## Other storage methods
+## Drugi načini čuvanja
 
-If you are on a native device you can also sync the application directory with your favorite platform.
-Google Drive has [an official app](https://www.google.com/drive/download/) on Windows and there are unofficial ones on the Play Store.
-On Linux you can also use the native remote storage system and change your data directory to this or add a new external storage if you click on the add connection button.
+U aplikaciji instaliranoj na uređaju možete sinhronizovati i direktorijum aplikacije sa omiljenom platformom.
+Google Drive ima [zvaničnu aplikaciju](https://www.google.com/drive/download/) za Windows, a nezvanične su dostupne u prodavnici Play.
+Na Linuxu možete koristiti i ugrađeni sistem udaljenog skladišta i tamo postaviti direktorijum sa podacima ili dodati novo spoljno skladište klikom na dugme za dodavanje veze.
 
-## Supported file types {#supported-file-types}
+## Podržani tipovi datoteka {#supported-file-types}
 
-Butterfly supports importing SVG, Butterfly Note (.bfly), Butterfly Raw Note (.tbfly).
+Butterfly podržava uvoz formata SVG, Butterfly Note (.bfly) i Butterfly Raw Note (.tbfly).
 
-For the steps to bring files into a document or create output files, see [Importing](../importing/) and [Exporting](../exporting/).
+Za korake unošenja datoteka u dokument ili pravljenja izlaznih datoteka pogledajte [Uvoz](../importing/) i [Izvoz](../exporting/).
 
-### Butterfly Note (.bfly)
+### Beleška Butterfly (.bfly)
 
-This file type is the recommended format for saving notes.
+Ova vrsta datoteke preporučuje se za čuvanje beležaka.
 
-It is a zip archive containing the information (mostly in JSON files) about the note.
-These included JSON files aren't optimized to be readable by a human in its raw form.
+To je ZIP arhiva koja sadrži podatke o belešci, uglavnom u JSON datotekama.
+Ove JSON datoteke u izvornom obliku nisu prilagođene ljudskom čitanju.
 
-### Butterfly Raw Note (.tbfly)
+### Neobrađena beleška Butterfly (.tbfly)
 
-This file is recommended for use with version control software like git.
+Ova datoteka preporučuje se za rad sa sistemima za kontrolu verzija kao što je Git.
 
-This file is **not** a zip archive; instead it is a _JSON_ file.
-It contains all the information about the note in a single JSON file that is optimized for being readable and nicely formatted. It is slower to load than the normal Butterfly Note.
+Ova datoteka **nije** ZIP arhiva. To je _JSON_ datoteka.
+Sadrži sve podatke o belešci u jednoj preglednoj i čitljivoj JSON datoteci. Učitava se sporije od obične Butterfly beleške.
 
 ### SVG
 
-This file type doesn't save information about the note!
-When this file is imported into Butterfly, it is treated as a single image.
+Ova vrsta datoteke ne čuva podatke o belešci!
+Kada se uveze u Butterfly, datoteka se obrađuje kao jedna slika.
 
-Use this _ONLY_ when the note shouldn't be modified by Butterfly.
+Koristite je _SAMO_ kada belešku ne treba menjati u aplikaciji Butterfly.

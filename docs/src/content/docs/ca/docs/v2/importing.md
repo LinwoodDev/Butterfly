@@ -1,26 +1,26 @@
 ---
-title: Importing
+title: Importació
 ---
 
-Butterfly can bring documents and media into an open note. Open **Add** in the document toolbar and choose an item in the **Import** section. The available entries depend on your device; the file picker can offer more formats than the quick entries shown in the catalog.
+Butterfly pot incorporar documents i fitxers multimèdia a una nota oberta. Obre **Afegeix** a la barra d’eines del document i tria una opció de la secció **Importa**. Les opcions disponibles depenen del dispositiu. El selector de fitxers pot oferir més formats que les opcions ràpides del catàleg.
 
-## Choose a source
+## Tria una font
 
-- **File** opens the file picker for supported documents and media. You can select multiple images and import them together.
-- **OneNote** selects a `.one` section or `.onepkg` notebook package. See the [OneNote guide](../onenote/) for export steps and conversion limits.
-- **Camera** captures an image on devices that provide a camera.
+- **Fitxer** obre el selector de fitxers per als documents i fitxers multimèdia admesos. Pots seleccionar diverses imatges i importar-les alhora.
+- **OneNote** permet seleccionar una secció `.one` o un paquet de bloc de notes `.onepkg`. Consulta la [guia del OneNote](../onenote/) per conèixer els passos de l’exportació i les limitacions de la conversió.
+- **Càmera** captura una imatge als dispositius que disposen de càmera.
 
-The import workflow also supports Butterfly notes (`.bfly` and `.tbfly`), Xournal++ (`.xopp`), Markdown, images, SVG, and PDF. The [storage guide](../storage/#supported-file-types) explains the two Butterfly note formats.
+També pots importar notes de Butterfly (`.bfly` i `.tbfly`), fitxers de Xournal++ (`.xopp`), Markdown, imatges, SVG i PDF. La [guia d’emmagatzematge](../storage/#supported-file-types) explica els dos formats de nota de Butterfly.
 
-## Place content on the canvas
+## Col·loca el contingut al llenç
 
-1. Open the note where you want the content.
-2. Choose **Add → Import**, then select a source and file.
-3. Follow the import dialog. Some formats have additional options before you confirm.
-4. Place or adjust the imported content on the canvas as needed.
+1. Obre la nota on vols afegir el contingut.
+2. Tria **Afegeix → Importa** i selecciona una font i un fitxer.
+3. Segueix les indicacions del diàleg d’importació. Alguns formats ofereixen opcions addicionals abans de confirmar.
+4. Col·loca o ajusta el contingut importat al llenç segons calgui.
 
-For repeated imports of the same type, use the pin button beside an import entry in **Add**. The resulting toolbar tool starts that import when used on the canvas, at the position you choose. You can change its import type from the tool properties.
+Per importar sovint contingut del mateix tipus, prem la xinxeta que hi ha al costat de l’opció d’importació a **Afegeix**. L’eina que s’afegeix a la barra inicia la importació al punt que triïs quan la facis servir al llenç. Pots canviar el tipus d’importació a les propietats de l’eina.
 
-When selecting multiple images through **File** or an image import tool, Butterfly arranges them vertically in selection order. Place the group on the canvas in one step; each image remains separately editable afterward.
+Quan selecciones diverses imatges amb **Fitxer** o amb una eina d’importació d’imatges, Butterfly les disposa en vertical en l’ordre de selecció. Col·loca tot el grup al llenç en un sol pas. Després podràs continuar editant cada imatge per separat.
 
-An imported SVG is placed as an image rather than being converted into separate editable Butterfly shapes. If you need to keep editing the original Butterfly note, import or open a `.bfly` or `.tbfly` file instead. To produce files for another app, see [Exporting](../exporting/).
+Els SVG importats es col·loquen com a imatges i no es descomponen en formes editables de Butterfly. Si vols continuar editant la nota original de Butterfly, importa o obre un fitxer `.bfly` o `.tbfly`. Per generar fitxers per a una altra aplicació, consulta [Exportació](../exporting/).

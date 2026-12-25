@@ -1,13 +1,12 @@
 ---
-title: Full screen tool
+title: Alat «Ceo ekran»
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 Alat koji se uključuje i isključuje]
 
-This is a special tool.
-It can't be selected and will run the action immediately when you click on it.
+Ovo je posebna alatka.
+Ne može se izabrati i izvršava radnju čim kliknete na njega.
 
 :::
 
-Clicking this tool toggles full-screen mode. In full-screen mode, the sidebar and app bar are hidden
-to make more room for the canvas. A second click restores the previous state.
+Kliknite na ovu alatku da uključite ili isključite prikaz preko celog ekrana. U prikazu preko celog ekrana bočna traka i traka aplikacije su skrivene kako bi ostalo više mesta za platno. Ponovo kliknite da se vratite na prethodni prikaz.

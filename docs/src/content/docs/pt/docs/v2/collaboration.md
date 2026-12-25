@@ -2,78 +2,78 @@
 title: Colaboração
 ---
 
-:::caution[🧪 Experiment]
+:::caution[🧪 Experiência]
 
-This feature is behind an experiment flag. Read more [here](/community/nightly#experiments).
-Everything in this section is subject to change.
+Para usar esta funcionalidade, ative a opção experimental correspondente. Saiba mais [aqui](/community/nightly#experiments).
+Todo o conteúdo desta secção pode mudar.
 
 :::
 
 ## Introdução
 
-Since the 2.0 beta version, Butterfly supports collaboration. This means that you can edit the same file with multiple people at the same time. This is useful if you want to work together on a document.
+O Butterfly permite a colaboração desde a versão 2.0 beta. Assim, várias pessoas podem editar o mesmo ficheiro ao mesmo tempo. Isto facilita a colaboração num documento.
 
 ## Opções de colaboração
 
-Open **Collaboration options** from **Settings → Behaviors**, or use the gear button when starting, joining, or viewing a collaboration session. Choose **Save as default** to use your choices in future sessions, or **Save for this session** to override them for the current connection.
+Abra **Opções de colaboração** em **Definições → Comportamentos** ou use o botão de engrenagem ao iniciar, consultar ou participar numa sessão. Escolha **Guardar como predefinição** para sessões futuras ou **Guardar para esta sessão** para alterar apenas a ligação atual.
 
-- **Sync toolbar** shares toolbar changes. It is off by default.
-- **Sync current page** follows page navigation. It is off by default, so participants can work on different pages. Edits still update the page on which they were made.
-- **Sync current area** follows area navigation when **Sync current page** is enabled. It is off by default.
-- **Show collaborator cursors** and **Show live previews** control the presence you see on your current page. Both are on by default. Hiding live previews can improve performance on slower devices.
+- **Sincronizar barra de ferramentas** partilha as alterações na barra. A opção está desativada por predefinição.
+- **Sincronizar página atual** acompanha as mudanças de página. Está desativada por predefinição para que os participantes possam trabalhar em páginas diferentes. As alterações continuam a ser aplicadas na página onde foram feitas.
+- **Sincronizar área atual** acompanha as mudanças de área quando **Sincronizar página atual** está ativa. A opção está desativada por predefinição.
+- **Mostrar cursores dos colaboradores** e **Mostrar pré-visualizações em tempo real** controlam as atividades dos outros participantes visíveis na página atual. Ambas estão ativas por predefinição. Ocultar as pré-visualizações em tempo real pode melhorar o desempenho em dispositivos mais lentos.
 
-Toolbar, page, and area synchronization require both the sender and receiver to enable the corresponding option. Session overrides end when you stop the connection.
+Para sincronizar a barra, página ou área, tanto o remetente como o destinatário têm de ativar a opção correspondente. As opções da sessão deixam de se aplicar ao terminar a ligação.
 
 ## Swamp
 
-Swamp is a protocol that allows you to share your document with other people by using a remote server. This is useful if the other person is not in the same network as you. The server will just be a proxy for the connection and cannot read the data since it is all end-to-end encrypted.
+O Swamp é um protocolo para partilhar documentos com outras pessoas através de um servidor remoto. É útil quando a outra pessoa está noutra rede. O servidor apenas intermedeia a ligação e não consegue ler os dados, pois estão protegidos por encriptação de ponta a ponta.
 
-### Setup Swamp
+### Configurar o Swamp
 
-Create a swamp server by visiting the [swamp website](https://swamp.linwood.dev).
-Now enter the URL of the server in the collaboration view. The URL should look like this: `wss://example.com` or `ws://example.com`. Please note that only secure connections are allowed on the web. Please also make sure that the server is reachable from the internet.
+Crie um servidor Swamp no [site do Swamp](https://swamp.linwood.dev).
+Introduza o URL do servidor na vista de colaboração. O URL deve ter o formato `wss://example.com` ou `ws://example.com`. A versão web só permite ligações seguras. Verifique também se o servidor está acessível pela Internet.
 
-Now you can just click on `Start` to start the server. With the given link you can share the document with other people. They can just enter the link in the connect dialog and click on `Connect`. This will connect them to the server and they will be able to edit the document.
+Clique em `Iniciar` para iniciar o servidor. Use a ligação fornecida para partilhar o documento com outras pessoas. Basta introduzirem a ligação na caixa de diálogo de ligação e clicarem em `Ligar`. Assim, ligam-se ao servidor e podem editar o documento.
 
-Butterfly tries to join as a guest when you click **Connect** or open an invite link. If the server requires authentication, Butterfly opens a dialog for your access token.
+Ao clicar em **Ligar** ou abrir uma ligação de convite, o Butterfly tenta entrar como convidado. Se o servidor exigir autenticação, o Butterfly abre uma caixa de diálogo para pedir o token de acesso.
 
-Hosting can require a token with permission to create rooms. To require a token for hosting and allow guests to join, configure an authentication source and set `SWAMP_AUTH_REQUIRE_CONNECTION=false` and `SWAMP_AUTH_REQUIRE_CREATE=true`. See the [Swamp authentication settings](https://swamp.linwood.dev/docs/v1/setup/#authentication).
+Para alojar uma sessão, pode ser necessário um token com permissão para criar salas. Para exigir um token de quem aloja a sessão e permitir a entrada de convidados, configure uma fonte de autenticação e defina `SWAMP_AUTH_REQUIRE_CONNECTION=false` e `SWAMP_AUTH_REQUIRE_CREATE=true`. Consulte as [definições de autenticação do Swamp](https://swamp.linwood.dev/docs/v1/setup/#authentication).
 
-Use **Remember token for this server** to keep a token in secure storage after a successful connection. Butterfly remembers hosting and joining tokens separately. To forget a token, clear the checkbox the next time you connect with it. Invite links do not include access tokens.
+Use **Memorizar token deste servidor** para guardar o token em armazenamento seguro após estabelecer a ligação. O Butterfly guarda separadamente os tokens para alojar sessões e para participar nelas. Para esquecer um token, desmarque a opção da próxima vez que o usar para se ligar. As ligações de convite não incluem tokens de acesso.
 
 ## WebSocket
 
-Butterfly uses a WebSocket server that will be hosted on your computer. This server needs to be accessible from the internet or your local network. The client will connect to this server. The server syncs all changes and events with all clients.
+O Butterfly usa um servidor WebSocket alojado no seu computador. O servidor tem de estar acessível pela Internet ou pela rede local. O cliente estabelece ligação com este servidor. O servidor sincroniza todas as alterações e eventos com todos os clientes.
 
-### Setup the server
+### Configurar o servidor
 
 :::note
 
-This server feature is not available on the web.
+A função de servidor não está disponível na versão web.
 
 :::
 
-Firstly, enable the collaboration experiment in the settings. After that, open the document you want to share. Then click on the share button in the top-left corner, to the right of the title. This will open a dialog. Click on `Start server`.
+Primeiro, ative a função experimental de colaboração nas definições. Depois, abra o documento que pretende partilhar. No canto superior esquerdo, clique no botão de partilha à direita do título. Abre-se uma caixa de diálogo. Clique em `Iniciar servidor`.
 
-By default, the server will be hosted on all interfaces on port `28005`. You can change this in the dialog. You need to make sure that this server is accessible to the client.
-In the local network this should work out of the box. If you want to access the server from the internet, you need to forward the port in your router. You can find more information about this [here](https://en.wikipedia.org/wiki/Port_forwarding/).
+Por predefinição, o servidor usa a porta `28005` em todas as interfaces. Pode alterar este valor na caixa de diálogo. Verifique se o cliente consegue aceder ao servidor.
+Na rede local, deve funcionar sem configuração adicional. Para aceder ao servidor pela Internet, configure o redirecionamento da porta no router. Saiba mais [aqui](https://en.wikipedia.org/wiki/Port_forwarding/).
 
-If you cannot forward the port, you can use a service like [ngrok](https://ngrok.com/). This will create a tunnel to your local server. This is useful if you want to share the document with other people.
+Se não conseguir redirecionar a porta, use um serviço como o [ngrok](https://ngrok.com/). Será criado um túnel para o servidor local. Isto facilita a partilha do documento com outras pessoas.
 
-For ngrok the command would look like this:
+No ngrok, o comando seria:
 
 ```bash
 ngrok http 28005
 ```
 
-### Connect to the server
+### Ligar ao servidor
 
-Now you need to connect to the server. To do this, go to the home page and click on the plus button like you would create a new document. There you will see a new menu item called `Connect`.
+Agora, estabeleça ligação ao servidor. Na página inicial, clique no botão de mais, como se fosse criar um documento. Surge uma nova opção no menu, `Ligar`.
 
-Click on this and you will see a dialog. Enter the connection URL here.
-If you are in the same network, you can use the local IP address of the computer where the server is running.
-The URL should look like this: `ws://{ip}:28005`. Replace `{ip}` with the IP address of the computer. You can find the IP address with the command `ipconfig` on Windows or `ifconfig` on Linux. On Android you can find the IP address in the Wi‑Fi settings.
+Clique nessa opção para abrir a caixa de diálogo. Introduza aqui o URL de ligação.
+Na mesma rede, use o endereço IP local do computador onde o servidor está a funcionar.
+O URL deve ter o formato `ws://{ip}:28005`. Substitua `{ip}` pelo endereço IP do computador. Consulte o endereço IP com o comando `ipconfig` no Windows ou `ifconfig` no Linux. No Android, o endereço IP aparece nas definições de Wi-Fi.
 
-If you are not in the same network, you need to use the public IP address of the computer. You can find this by searching for `what is my IP` in your favorite search engine. The URL should look like the one above, but with the public IP address.
+Se estiver noutra rede, use o endereço IP público do computador. Pesquise `qual é o meu IP` no seu motor de pesquisa preferido. Use o formato do URL acima com o endereço IP público.
 
-If you use ngrok, the setup is a bit different. Replace the `https` with `wss` and add the port `:28005` at the end. The URL should look like this: `wss://{random}:28005`. Replace the random part with the part that ngrok gives you.
+Com o ngrok, a configuração é um pouco diferente. Substitua `https` por `wss` e acrescente a porta `:28005` no fim. O URL deve ter o formato `wss://{random}:28005`. Substitua a parte aleatória pelo valor fornecido pelo ngrok.

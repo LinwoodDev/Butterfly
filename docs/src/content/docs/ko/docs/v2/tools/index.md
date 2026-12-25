@@ -2,14 +2,14 @@
 title: "도구"
 ---
 
-Tools draw, edit, import, or arrange content on the canvas. View tools control how you work with it, while action tools run a command immediately.
+도구로 캔버스에 내용을 그리거나 기존 내용을 편집하고, 가져오거나 정렬할 수 있습니다. 보기 도구는 캔버스 조작 방식을 제어하고 동작 도구는 즉시 명령을 실행합니다.
 
-Use the sidebar to learn more about individual tools. For file workflows, see [Importing](../importing/) and [Exporting](../exporting/).
+각 도구에 관한 자세한 내용은 사이드바에서 확인하세요. 파일 작업은 [가져오기](../importing/)와 [내보내기](../exporting/)를 참고하세요.
 
-Add a tool with the plus button. Drag toolbar tools to reorder them, and select one to use it. Select a configurable tool again to open its properties. Action tools run immediately when selected.
+더하기 버튼으로 도구를 추가하세요. 도구 모음에서 도구를 드래그하여 순서를 바꾸고 사용할 도구를 선택하세요. 설정 가능한 도구를 다시 선택하면 속성이 열립니다. 동작 도구는 선택하는 즉시 실행됩니다.
 
-The name of the tool will be displayed as tooltip on hover on the tool.
+도구 위에 포인터를 올리면 도구 설명에 이름이 표시됩니다.
 
-## Temporary tools {#temporary-tools}
+## 임시 도구 {#temporary-tools}
 
-There can be only one temporary tool at a time. It appears on the left of the toolbar and will disappear when another tool is selected.
+임시 도구는 한 번에 하나만 사용할 수 있습니다. 도구 모음 왼쪽에 표시되며 다른 도구를 선택하면 사라집니다.

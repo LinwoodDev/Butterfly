@@ -1,74 +1,80 @@
 ---
-title: Label tool
+title: ଲେବେଲ୍ ଉପକରଣ
 ---
 
-With this tool you can add text, Markdown, or mathematical formulas into the infinite canvas.
+ଏହି ଉପକରଣରେ ଅସୀମ କ୍ୟାନଭାସ୍ରେ ପାଠ୍ୟ, Markdown ବା ଗାଣିତିକ ସୂତ୍ର ଯୋଡ଼ିପାରିବେ।
 
-## Modes
+## ମୋଡ୍
 
-The label tool can be used in different modes:
+ଲେବେଲ୍ ଉପକରଣ ବିଭିନ୍ନ ମୋଡ୍ରେ ବ୍ୟବହାର କରିପାରିବେ:
 
-|     Mode | ବିବରଣୀ                                          |
-| -------: | :---------------------------------------------- |
-|    ପାଠ୍ୟ | Adds plain text labels.         |
-| Markdown | Adds formatted Markdown labels. |
+|     ମୋଡ୍ | ବିବରଣୀ                                 |
+| -------: | :------------------------------------- |
+|    ପାଠ୍ୟ | ରିଚ୍ ଟେକ୍ସଟ୍ ଲେବେଲ୍ ଯୋଡ଼େ।             |
+| Markdown | ଫର୍ମାଟ୍ ହୋଇଥିବା Markdown ଲେବେଲ୍ ଯୋଡ଼େ। |
 
-## Mathematics
+## ସର୍ଟକଟ୍
 
-You can write mathematical formulas instead of drawing them by using the text label tool.
+ମୋଟା ପାଇଁ `Ctrl+B`, ତେର୍ଛା ପାଇଁ `Ctrl+I` ଓ ମଝିରେ ଗାର ଟାଣିବାକୁ `Ctrl+Shift+X` ବ୍ୟବହାର କରନ୍ତୁ।
+ପାଠ୍ୟ ମୋଡ୍ରେ ତଳେ ଗାର ଟାଣିବାକୁ `Ctrl+U` ବ୍ୟବହାର କରନ୍ତୁ। ସଜାଇବା, Markdown ଓ କୀ ମ୍ୟାପିଂ ବଦଳାଇବା ପାଇଁ
+[ଲେବେଲ୍ ସର୍ଟକଟ୍](../../shortcuts/#editing-a-label) ଦେଖନ୍ତୁ।
 
-The text label tool supports **LaTeX** for defining mathematical formulas.
+## ଗଣିତ
 
-## What is LaTeX?
+ପାଠ୍ୟ ଲେବେଲ୍ ଉପକରଣରେ ଗାଣିତିକ ସୂତ୍ର ଆଙ୍କିବା ବଦଳରେ ଲେଖିପାରିବେ।
 
-LaTeX is a markup language that has many features. You can use it to **write** mathematical formulas in Butterfly.
+ଗାଣିତିକ ସୂତ୍ର ଲେଖିବା ପାଇଁ ପାଠ୍ୟ ଲେବେଲ୍ ଉପକରଣ **LaTeX** ସମର୍ଥନ କରେ।
 
-### Why should I write math equations when I can draw them?
+## LaTeX କଣ?
 
-It is up to you, but sometimes a properly formatted mathematical expression is preferred over handwriting.
+LaTeX ଅନେକ ସୁବିଧା ଥିବା ଏକ ମାର୍କଅପ୍ ଭାଷା। ଏହା ଦ୍ୱାରା Butterfly ରେ ଗାଣିତିକ ସୂତ୍ର **ଲେଖିପାରିବେ**।
 
-## How do I apply LaTeX?
+### ସମୀକରଣ ଆଙ୍କିପାରିଲେ ଟାଇପ୍ କାହିଁକି କରିବି?
 
-To apply LaTeX to the text you have written, select the text and then press the math symbol in the toolbar.
+ପସନ୍ଦ ଆପଣଙ୍କର, ତେବେ ବେଳେବେଳେ ହାତଲେଖା ଅପେକ୍ଷା ଠିକ୍ ଭାବେ ସଜାଯାଇଥିବା ଗାଣିତିକ ରାଶି ଭଲ ଲାଗେ।
 
-You need to follow LaTeX syntax for this to work.
+## LaTeX କିପରି ଲାଗୁ କରିବି?
 
-## LaTeX syntax
+ଲେଖିଥିବା ପାଠ୍ୟରେ LaTeX ଲାଗୁ କରିବାକୁ ପାଠ୍ୟ ବାଛି ଟୁଲ୍‌ବାର୍ରେ ଗଣିତ ଚିହ୍ନ ଦବାନ୍ତୁ।
 
-To start using LaTeX, you need to know its syntax.
+ଏଥିପାଇଁ LaTeX ଲେଖନ ନିୟମ ମାନିବାକୁ ହେବ।
 
-A backslash (`\`) must precede any LaTeX command to indicate it is a command.
+## LaTeX ସିଣ୍ଟାକ୍ସ
 
-An example command is `\int_{7}^{6}`, which is used to show the integral symbol:
+LaTeX ବ୍ୟବହାର ଆରମ୍ଭ କରିବାକୁ ଏହାର ଲେଖନ ନିୟମ ଜାଣିବା ଦରକାର।
+
+ପ୍ରତି LaTeX କମାଣ୍ଡ ଆଗରେ ତାହାକୁ କମାଣ୍ଡ ଭାବେ ଚିହ୍ନାଇବାକୁ ବ୍ୟାକ୍‌ସ୍ଲାଶ୍ (`\`) ରହିବା ଦରକାର।
+
+ଉଦାହରଣ ଭାବେ `\int_{7}^{6}` କମାଣ୍ଡ ସମାକଳନ ଚିହ୍ନ ଦେଖାଏ:
 
 $$
 \int_{7}^{6}
 $$
 
-### Useful commands
+### ଉପଯୋଗୀ ନିର୍ଦ୍ଦେଶ
 
-| Command                                      | ବିବରଣୀ                                                                           | Example                                                             | Example command                           |
-| -------------------------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ----------------------------------------- |
-| `\sqrt[n]{arg}`                             | Square root symbol, or nth root                                                  | $\sqrt[3]{x+1}$ | `\sqrt[3]{x+1}`                          |
-| `\frac{num}{den}`                           | Fraction with numerator and denominator                                          | $\frac{a+1}{b-1}$                                                   | `\frac{a+1}{b-1}`                        |
-| `\stackrel{a}{b}`                           | Places something (`a`) above another (`b`) | $\stackrel{!}{=}$                                                   | `\stackrel{!}{=}`                        |
-| `\left<delimiter>` and `\right<delimiter>` | Scaling delimiters. `\left` must be paired with a `\right`     | $\left( \frac{x}{2} \right)$                     | `\left( \frac{x}{2} \right)`           |
-| `\sum_{lower}^{upper}`                      | Summation symbol with limits                                                     | $\sum_{i=1}^{n} i$                             | `\sum_{i=1}^{n} i`                       |
-| `\mid`                                      | Vertical bar as relation, such as “divides” or conditional                       | $a\mid b$                                                           | `a\mid b`                                |
-| `\prod_{lower}^{upper}`                     | Product symbol with limits                                                       | $\prod_{k=1}^{m} k$                            | `\prod_{k=1}^{m} k`                      |
-| `\int_{a}^{b}`                              | Integral with limits                                                             | $\int_{0}^{1} x^2\,dx$                        | `\int_{0}^{1} x^2\,dx`                  |
-| `\langle` and `\rangle`                    | Angle brackets for inner products or tuples                                      | $\langle v,w\rangle$                                                | `\langle v,w\rangle`                    |
-| `\in` and `\notin`                         | Set membership or not membership                                                 | $x\in A$, $y\notin B$                                               | `x\in A`, `y\notin B`                   |
-| `\forall` and `\exists`                    | Universal or existential quantifiers                                             | $\forall x\in\mathbb{R},\ \exists y$                                | `\forall x\in\mathbb{R},\ \exists y` |
-| `\to`                                       | Right arrow for functions or limits                                              | $f:A\to B$, $x_n\to x$         | `f:A\to B`, `x_n\to x`                  |
+| ନିର୍ଦ୍ଦେଶ                                  | ବିବରଣୀ                                                                          | ଉଦାହରଣ                                                              | ଉଦାହରଣ କମାଣ୍ଡ                             |
+| ------------------------------------------ | ------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ----------------------------------------- |
+| `\sqrt[n]{arg}`                           | ବର୍ଗମୂଳ ଚିହ୍ନ ବା n-ତମ ମୂଳ                                                       | $\sqrt[3]{x+1}$ | `\sqrt[3]{x+1}`                          |
+| `\frac{num}{den}`                         | ଲବ ଓ ହର ସହ ଭଗ୍ନାଂଶ                                                              | $\frac{a+1}{b-1}$                                                   | `\frac{a+1}{b-1}`                        |
+| `\stackrel{a}{b}`                         | ଅନ୍ୟ ରାଶି (`b`) ଉପରେ ଗୋଟିଏ ରାଶି (`a`) ରଖେ | $\stackrel{!}{=}$                                                   | `\stackrel{!}{=}`                        |
+| `\left<delimiter>` ଓ `\right<delimiter>` | ଆକାର ବଦଳୁଥିବା ସୀମାଚିହ୍ନ। `\left` ସହ ଅବଶ୍ୟ `\right` ଯୋଡ଼ିବାକୁ ହେବ              | $\left( \frac{x}{2} \right)$                     | `\left( \frac{x}{2} \right)`           |
+| `\sum_{lower}^{upper}`                    | ସୀମା ସହ ସମଷ୍ଟି ଚିହ୍ନ                                                            | $\sum_{i=1}^{n} i$                             | `\sum_{i=1}^{n} i`                       |
+| `\mid`                                    | ସମ୍ପର୍କ ସୂଚକ ଲମ୍ବ ଦଣ୍ଡ, ଯେପରି “ଭାଗ କରେ” ବା ସର୍ତ୍ତ                               | $a\mid b$                                                           | `a\mid b`                                |
+| `\prod_{lower}^{upper}`                   | ସୀମା ସହ ଗୁଣଫଳ ଚିହ୍ନ                                                             | $\prod_{k=1}^{m} k$                            | `\prod_{k=1}^{m} k`                      |
+| `\int_{a}^{b}`                            | ସୀମା ସହ ସମାକଳନ                                                                  | $\int_{0}^{1} x^2\,dx$                        | `\int_{0}^{1} x^2\,dx`                  |
+| `\langle` ଓ `\rangle`                    | ଆଭ୍ୟନ୍ତରୀଣ ଗୁଣଫଳ ବା ଟପଲ୍ ପାଇଁ କୋଣିଆ ବନ୍ଧନୀ                                      | $\langle v,w\rangle$                                                | `\langle v,w\rangle`                    |
+| `\in` ଓ `\notin`                         | ସେଟ୍‌ର ସଦସ୍ୟ ହେବା ବା ନ ହେବା                                                     | $x\in A$, $y\notin B$                                               | `x\in A`, `y\notin B`                   |
+| `\forall` ଓ `\exists`                    | ସାର୍ବଜନୀନ ବା ଅସ୍ତିତ୍ୱସୂଚକ ପରିମାଣକ                                               | $\forall x\in\mathbb{R},\ \exists y$                                | `\forall x\in\mathbb{R},\ \exists y` |
+| `\to`                                     | ଫଳନ ବା ସୀମା ପାଇଁ ଡାହାଣ ତୀର                                                      | $f:A\to B$, $x_n\to x$         | `f:A\to B`, `x_n\to x`                  |
 
-## Configuration
+## ସେଟିଂସ୍
 
-|    Property |   Default  | ବିବରଣୀ                                                                                 |
-| ----------: | :--------: | :------------------------------------------------------------------------------------- |
-|        Mode |    ପାଠ୍ୟ   | The label mode. Available modes are Text and Markdown. |
-|      ସାମ୍ନା |    Black   | The text color.                                                        |
-|        ଆଲଫା |     255    | Opacity of the foreground color.                                       |
-|      ପ୍ରମାଣ |      2     | The scale of the label.                                                |
-| ଜୁମ୍ ନିର୍ଭର |    false   | Changes the label size based on the zoom level.                        |
-| Style sheet | କିଛି ନୁହେଁ | The style sheet used for the label.                                    |
+|         ଗୁଣ |   ଡିଫଲ୍ଟ   | ବିବରଣୀ                                           |
+| ----------: | :--------: | :----------------------------------------------- |
+|        ମୋଡ୍ |    ପାଠ୍ୟ   | ଲେବେଲ୍ ମୋଡ୍। ଉପଲବ୍ଧ ମୋଡ୍ ହେଉଛି ପାଠ୍ୟ ଓ Markdown। |
+|      ସାମ୍ନା |     କଳା    | ପାଠ୍ୟର ରଙ୍ଗ।                                     |
+|        ଆଲଫା |     255    | ଆଗ ରଙ୍ଗର ଅସ୍ୱଚ୍ଛତା।                              |
+|      ସ୍କେଲ୍ |      2     | ଲେବେଲ୍ର ସ୍କେଲ୍।                                  |
+| ଜୁମ୍ ନିର୍ଭର |    false   | ଜୁମ୍ ସ୍ତର ଅନୁସାରେ ଲେବେଲ୍ ଆକାର ବଦଳାଏ।             |
+|   ଶୈଳୀ ପତ୍ର | କିଛି ନୁହେଁ | ଲେବେଲ୍ରେ ବ୍ୟବହୃତ ଶୈଳୀ ପତ୍ର।                      |

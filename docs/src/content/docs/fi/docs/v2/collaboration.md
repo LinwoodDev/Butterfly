@@ -2,78 +2,78 @@
 title: Yhteistyö
 ---
 
-:::caution[🧪 Experiment]
+:::caution[🧪 Kokeilu]
 
-This feature is behind an experiment flag. Read more [here](/community/nightly#experiments).
-Everything in this section is subject to change.
+Tämä ominaisuus on otettava käyttöön kokeellisista asetuksista. Lue lisää [täältä](/community/nightly#experiments).
+Kaikki tässä osiossa kuvattu voi muuttua.
 
 :::
 
 ## Johdanto
 
-Since the 2.0 beta version, Butterfly supports collaboration. This means that you can edit the same file with multiple people at the same time. This is useful if you want to work together on a document.
+Butterfly on tukenut yhteistyötä 2.0-beetaversiosta lähtien. Useat ihmiset voivat siis muokata samaa tiedostoa yhtä aikaa. Tämä on hyödyllistä, kun haluatte työstää asiakirjaa yhdessä.
 
 ## Yhteistyön valinnat
 
-Open **Collaboration options** from **Settings → Behaviors**, or use the gear button when starting, joining, or viewing a collaboration session. Choose **Save as default** to use your choices in future sessions, or **Save for this session** to override them for the current connection.
+Avaa **Yhteistyön valinnat** kohdasta **Asetukset → Toiminta** tai käytä hammasrataspainiketta, kun aloitat yhteistyöistunnon, liityt siihen tai tarkastelet sitä. Käytä valintoja tulevissa istunnoissa valitsemalla **Tallenna oletukseksi** tai korvaa asetukset nykyisen yhteyden ajaksi valitsemalla **Tallenna tälle istunnolle**.
 
-- **Sync toolbar** shares toolbar changes. It is off by default.
-- **Sync current page** follows page navigation. It is off by default, so participants can work on different pages. Edits still update the page on which they were made.
-- **Sync current area** follows area navigation when **Sync current page** is enabled. It is off by default.
-- **Show collaborator cursors** and **Show live previews** control the presence you see on your current page. Both are on by default. Hiding live previews can improve performance on slower devices.
+- **Synkronoi työkalupalkki** jakaa työkalupalkin muutokset. Se on oletuksena pois käytöstä.
+- **Synkronoi nykyinen sivu** seuraa sivunvaihtoja. Se on oletuksena pois käytöstä, joten osallistujat voivat työskennellä eri sivuilla. Muutokset päivittyvät silti sille sivulle, jolla ne tehtiin.
+- **Synkronoi nykyinen alue** seuraa alueen vaihtoja, kun **Synkronoi nykyinen sivu** on käytössä. Se on oletuksena pois käytöstä.
+- **Näytä muiden osallistujien osoittimet** ja **Näytä reaaliaikaiset esikatselut** määräävät, miten näet muiden toiminnan nykyisellä sivulla. Molemmat ovat oletuksena käytössä. Reaaliaikaisten esikatselujen piilottaminen voi parantaa hitaiden laitteiden suorituskykyä.
 
-Toolbar, page, and area synchronization require both the sender and receiver to enable the corresponding option. Session overrides end when you stop the connection.
+Työkalupalkin, sivun ja alueen synkronointi edellyttää, että sekä lähettäjä että vastaanottaja ottavat vastaavan asetuksen käyttöön. Istuntokohtaiset asetukset lakkaavat olemasta voimassa, kun katkaiset yhteyden.
 
 ## Swamp
 
-Swamp is a protocol that allows you to share your document with other people by using a remote server. This is useful if the other person is not in the same network as you. The server will just be a proxy for the connection and cannot read the data since it is all end-to-end encrypted.
+Swamp on protokolla, jonka avulla voit jakaa asiakirjasi muiden kanssa etäpalvelimen kautta. Tämä on hyödyllistä, jos toinen käyttäjä on eri verkossa kuin sinä. Palvelin toimii vain välittäjänä eikä voi lukea tietoja, sillä kaikki tiedot salataan päästä päähän.
 
-### Setup Swamp
+### Swampin määritys
 
-Create a swamp server by visiting the [swamp website](https://swamp.linwood.dev).
-Now enter the URL of the server in the collaboration view. The URL should look like this: `wss://example.com` or `ws://example.com`. Please note that only secure connections are allowed on the web. Please also make sure that the server is reachable from the internet.
+Luo Swamp-palvelin [Swampin verkkosivustolla](https://swamp.linwood.dev).
+Anna nyt palvelimen URL-osoite yhteistyönäkymässä. Osoitteen on oltava muotoa `wss://example.com` tai `ws://example.com`. Huomaa, että verkkoversiossa sallitaan vain suojatut yhteydet. Varmista myös, että palvelimeen saa yhteyden internetistä.
 
-Now you can just click on `Start` to start the server. With the given link you can share the document with other people. They can just enter the link in the connect dialog and click on `Connect`. This will connect them to the server and they will be able to edit the document.
+Voit nyt käynnistää palvelimen napsauttamalla `Aloita`. Saamallasi linkillä voit jakaa asiakirjan muiden kanssa. Heidän tarvitsee vain syöttää linkki yhteysikkunaan ja napsauttaa `Yhdistä`. Näin he muodostavat yhteyden palvelimeen ja voivat muokata asiakirjaa.
 
-Butterfly tries to join as a guest when you click **Connect** or open an invite link. If the server requires authentication, Butterfly opens a dialog for your access token.
+Butterfly yrittää liittyä vieraana, kun napsautat **Yhdistä** tai avaat kutsulinkin. Jos palvelin vaatii tunnistautumista, Butterfly avaa valintaikkunan käyttöoikeustunnusta varten.
 
-Hosting can require a token with permission to create rooms. To require a token for hosting and allow guests to join, configure an authentication source and set `SWAMP_AUTH_REQUIRE_CONNECTION=false` and `SWAMP_AUTH_REQUIRE_CREATE=true`. See the [Swamp authentication settings](https://swamp.linwood.dev/docs/v1/setup/#authentication).
+Istunnon järjestäminen voi edellyttää tunnusta, jolla on oikeus luoda huoneita. Jos haluat vaatia tunnuksen järjestäjältä ja sallia vieraiden liittymisen, määritä tunnistautumislähde ja asetukset `SWAMP_AUTH_REQUIRE_CONNECTION=false` ja `SWAMP_AUTH_REQUIRE_CREATE=true`. Katso [Swampin tunnistautumisasetukset](https://swamp.linwood.dev/docs/v1/setup/#authentication).
 
-Use **Remember token for this server** to keep a token in secure storage after a successful connection. Butterfly remembers hosting and joining tokens separately. To forget a token, clear the checkbox the next time you connect with it. Invite links do not include access tokens.
+Valitse **Muista tämän palvelimen tunnus**, jos haluat säilyttää tunnuksen suojatussa tallennustilassa yhteyden muodostuttua. Butterfly muistaa järjestämiseen ja liittymiseen käytetyt tunnukset erikseen. Jos haluat poistaa tunnuksen muistista, poista valinta seuraavan kerran, kun käytät tunnusta yhteyden muodostamiseen. Kutsulinkit eivät sisällä käyttöoikeustunnuksia.
 
 ## WebSocket
 
-Butterfly uses a WebSocket server that will be hosted on your computer. This server needs to be accessible from the internet or your local network. The client will connect to this server. The server syncs all changes and events with all clients.
+Butterfly käyttää tietokoneellasi toimivaa WebSocket-palvelinta. Palvelimeen on saatava yhteys internetistä tai lähiverkosta. Asiakas muodostaa yhteyden tähän palvelimeen. Palvelin synkronoi kaikki muutokset ja tapahtumat kaikkien asiakkaiden kanssa.
 
-### Setup the server
+### Palvelimen määritys
 
 :::note
 
-This server feature is not available on the web.
+Tämä palvelintoiminto ei ole käytettävissä verkkoversiossa.
 
 :::
 
-Firstly, enable the collaboration experiment in the settings. After that, open the document you want to share. Then click on the share button in the top-left corner, to the right of the title. This will open a dialog. Click on `Start server`.
+Ota ensin kokeellinen yhteistyötoiminto käyttöön asetuksissa. Avaa sitten asiakirja, jonka haluat jakaa. Napsauta vasemmassa yläkulmassa otsikon oikealla puolella olevaa jakopainiketta. Valintaikkuna avautuu. Napsauta `Käynnistä palvelin`.
 
-By default, the server will be hosted on all interfaces on port `28005`. You can change this in the dialog. You need to make sure that this server is accessible to the client.
-In the local network this should work out of the box. If you want to access the server from the internet, you need to forward the port in your router. You can find more information about this [here](https://en.wikipedia.org/wiki/Port_forwarding/).
+Oletuksena palvelin kuuntelee porttia `28005` kaikissa verkkoliitännöissä. Voit muuttaa tätä valintaikkunassa. Varmista, että asiakas saa yhteyden palvelimeen.
+Lähiverkossa yhteyden pitäisi toimia ilman erillisiä asetuksia. Jos haluat käyttää palvelinta internetistä, määritä reitittimeen portinohjaus. Lisätietoja on [täällä](https://en.wikipedia.org/wiki/Port_forwarding/).
 
-If you cannot forward the port, you can use a service like [ngrok](https://ngrok.com/). This will create a tunnel to your local server. This is useful if you want to share the document with other people.
+Jos portinohjaus ei onnistu, voit käyttää esimerkiksi [ngrok](https://ngrok.com/)-palvelua. Se luo tunnelin paikalliseen palvelimeesi. Näin voit helposti jakaa asiakirjan muiden kanssa.
 
-For ngrok the command would look like this:
+ngrok-komento näyttää tältä:
 
 ```bash
 ngrok http 28005
 ```
 
-### Connect to the server
+### Yhteyden muodostaminen palvelimeen
 
-Now you need to connect to the server. To do this, go to the home page and click on the plus button like you would create a new document. There you will see a new menu item called `Connect`.
+Muodosta nyt yhteys palvelimeen. Siirry aloitussivulle ja napsauta pluspainiketta aivan kuin olisit luomassa uutta asiakirjaa. Valikossa näkyy uusi kohta `Yhdistä`.
 
-Click on this and you will see a dialog. Enter the connection URL here.
-If you are in the same network, you can use the local IP address of the computer where the server is running.
-The URL should look like this: `ws://{ip}:28005`. Replace `{ip}` with the IP address of the computer. You can find the IP address with the command `ipconfig` on Windows or `ifconfig` on Linux. On Android you can find the IP address in the Wi‑Fi settings.
+Napsauta sitä avataksesi valintaikkunan. Anna tähän yhteyden URL-osoite.
+Jos olette samassa verkossa, voit käyttää palvelinta suorittavan tietokoneen paikallista IP-osoitetta.
+Osoitteen on oltava muotoa `ws://{ip}:28005`. Korvaa `{ip}` tietokoneen IP-osoitteella. Saat IP-osoitteen selville Windowsissa komennolla `ipconfig` ja Linuxissa komennolla `ifconfig`. Androidissa IP-osoite löytyy Wi-Fi-asetuksista.
 
-If you are not in the same network, you need to use the public IP address of the computer. You can find this by searching for `what is my IP` in your favorite search engine. The URL should look like the one above, but with the public IP address.
+Jos olette eri verkoissa, sinun on käytettävä tietokoneen julkista IP-osoitetta. Saat sen selville hakemalla valitsemallasi hakukoneella `what is my IP`. URL-osoitteen tulee olla yllä esitettyä muotoa, mutta siinä käytetään julkista IP-osoitetta.
 
-If you use ngrok, the setup is a bit different. Replace the `https` with `wss` and add the port `:28005` at the end. The URL should look like this: `wss://{random}:28005`. Replace the random part with the part that ngrok gives you.
+Jos käytät ngrokia, asetukset poikkeavat hieman tästä. Korvaa `https` arvolla `wss` ja lisää loppuun portti `:28005`. Osoitteen on oltava muotoa `wss://{random}:28005`. Korvaa satunnainen osa ngrokin antamalla arvolla.

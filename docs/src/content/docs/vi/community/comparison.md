@@ -1,217 +1,217 @@
 ---
-title: Comparison
+title: So sánh
 ---
 
-Butterfly is a note-taking app that aims for a unified experience across all platforms. It combines a simple UI with powerful customization. This page compares Butterfly to other popular note-taking and drawing applications to highlight what makes Butterfly unique.
+Butterfly là ứng dụng ghi chú hướng đến trải nghiệm nhất quán trên mọi nền tảng. Ứng dụng kết hợp giao diện đơn giản với khả năng tùy chỉnh linh hoạt. Trang này so sánh Butterfly với những ứng dụng ghi chú và vẽ phổ biến khác để làm rõ điểm riêng của Butterfly.
 
-This comparison reflects Butterfly 2.6.0 and later. See the [changelog](/changelog/) for changes in newer releases.
+Nội dung so sánh này áp dụng cho Butterfly 2.6.0 trở lên. Xem [nhật ký thay đổi](/changelog/) để biết nội dung cập nhật trong các bản mới hơn.
 
-## Quick Comparison Table
+## Bảng so sánh nhanh
 
-| Feature             | Butterfly                                           | OneNote                | Obsidian                           | Excalidraw                     | Xournal++                                          | Samsung Notes                                        |
-| ------------------- | --------------------------------------------------- | ---------------------- | ---------------------------------- | ------------------------------ | -------------------------------------------------- | ---------------------------------------------------- |
-| **Open Source**     | ✅ Yes (AGPL-3.0) | ❌ No                   | ❌ No                               | ✅ Yes (MIT) | ✅ Yes (GPL-2.0) | ❌ No                                                 |
-| **Cost**            | Free                                                | Free                   | Free (personal) | Free + Paid tiers              | Free                                               | Free                                                 |
-| **Android**         | ✅                                                   | ✅                      | ✅                                  | ❌                              | ❌                                                  | ✅                                                    |
-| **Windows**         | ✅                                                   | ✅                      | ✅                                  | ❌                              | ✅ (Windows 10)                  | 🟧 Limited (Samsung devices ONLY) |
-| **Linux**           | ✅                                                   | ❌                      | ✅                                  | ❌                              | ✅                                                  | ❌                                                    |
-| **macOS**           | ✅                                                   | ✅                      | ✅                                  | ❌                              | ✅                                                  | ❌                                                    |
-| **Web**             | ✅                                                   | ✅                      | ❌                                  | ✅                              | ❌                                                  | ❌                                                    |
-| **Infinite Canvas** | ✅ Full                                              | ✅ Positive coords only | ✅                                  | ✅                              | ❌ Fixed pages                                      | ❌ Fixed pages                                        |
-| **Handwriting**     | ✅                                                   | ✅                      | 🟧 Limited                         | ✅ Drawing                      | ✅                                                  | ✅                                                    |
-| **Custom Colors**   | ✅ Full palette                                      | ✅                      | ✅ Themes                           | ✅                              | ✅                                                  | ✅                                                    |
-| **PDF Import**      | ✅                                                   | ✅                      | 🟧 Limited                         | ❌                              | ✅                                                  | ✅                                                    |
-| **PDF Export**      | ✅                                                   | ✅                      | ✅                                  | ✅                              | ✅                                                  | ✅                                                    |
-| **SVG Support**     | ✅                                                   | ❌                      | ❌                                  | ✅                              | ❌                                                  | ❌                                                    |
-| **Offline Use**     | ✅                                                   | ✅                      | ✅                                  | ✅ Basic                        | ✅                                                  | ✅                                                    |
-| **Cloud Sync**      | WebDAV                                              | OneDrive/SharePoint    | Paid sync                          | Paid collab                    | Thủ công                                           | OneDrive/Samsung Cloud                               |
+| Tính năng               | Butterfly                                          | OneNote             | Obsidian             | Excalidraw                    | Xournal++                                         | Samsung Notes                                        |
+| ----------------------- | -------------------------------------------------- | ------------------- | -------------------- | ----------------------------- | ------------------------------------------------- | ---------------------------------------------------- |
+| **Mã nguồn mở**         | ✅ Có (AGPL-3.0) | ❌ Không             | ❌ Không              | ✅ Có (MIT) | ✅ Có (GPL-2.0) | ❌ Không                                              |
+| **Chi phí**             | Miễn phí                                           | Miễn phí            | Miễn phí cho cá nhân | Gói miễn phí và trả phí       | Miễn phí                                          | Miễn phí                                             |
+| **Android**             | ✅                                                  | ✅                   | ✅                    | ❌                             | ❌                                                 | ✅                                                    |
+| **Windows**             | ✅                                                  | ✅                   | ✅                    | ❌                             | ✅ (Windows 10)                 | 🟧 Hạn chế (chỉ thiết bị Samsung) |
+| **Linux**               | ✅                                                  | ❌                   | ✅                    | ❌                             | ✅                                                 | ❌                                                    |
+| **macOS**               | ✅                                                  | ✅                   | ✅                    | ❌                             | ✅                                                 | ❌                                                    |
+| **Web**                 | ✅                                                  | ✅                   | ❌                    | ✅                             | ❌                                                 | ❌                                                    |
+| **Vùng vẽ vô hạn**      | ✅ Đầy đủ                                           | ✅ Chỉ tọa độ dương  | ✅                    | ✅                             | ❌ Trang cố định                                   | ❌ Trang cố định                                      |
+| **Viết tay**            | ✅                                                  | ✅                   | 🟧 Hạn chế           | ✅ Vẽ                          | ✅                                                 | ✅                                                    |
+| **Màu tùy chỉnh**       | ✅ Bảng màu đầy đủ                                  | ✅                   | ✅ Chủ đề             | ✅                             | ✅                                                 | ✅                                                    |
+| **Nhập PDF**            | ✅                                                  | ✅                   | 🟧 Hạn chế           | ❌                             | ✅                                                 | ✅                                                    |
+| **Xuất PDF**            | ✅                                                  | ✅                   | ✅                    | ✅                             | ✅                                                 | ✅                                                    |
+| **Hỗ trợ SVG**          | ✅                                                  | ❌                   | ❌                    | ✅                             | ❌                                                 | ❌                                                    |
+| **Sử dụng ngoại tuyến** | ✅                                                  | ✅                   | ✅                    | ✅ Cơ bản                      | ✅                                                 | ✅                                                    |
+| **Đồng bộ đám mây**     | WebDAV                                             | OneDrive/SharePoint | Đồng bộ trả phí      | Cộng tác trả phí              | Thủ công                                          | OneDrive/Samsung Cloud                               |
 
-## Detailed Comparisons
+## So sánh chi tiết
 
-### Butterfly vs Microsoft OneNote
+### So sánh Butterfly và Microsoft OneNote
 
-**Similarities:**
+**Điểm tương đồng:**
 
-- Infinite canvas for freeform note-taking
-- Strong handwriting and drawing support
-- Support for images and multimedia content
-- Cross-platform availability
+- Vùng vẽ vô hạn để ghi chú tự do
+- Hỗ trợ tốt chữ viết tay và hình vẽ
+- Hỗ trợ hình ảnh và nội dung đa phương tiện
+- Có mặt trên nhiều nền tảng
 
-**Butterfly Advantages:**
+**Ưu điểm của Butterfly:**
 
-- **Open source** – You can inspect, modify, and contribute to the code
-- **True infinite canvas** – No coordinate limitations
-- **Better privacy** – Store data locally or choose your own WebDAV provider
-- **Lighter weight** – Faster startup and lower resource usage
-- **SVG support** – Vector graphics import and export
-- **No vendor lock-in** – Your data stays under your control
-- **OneNote import** – Convert `.one` sections and `.onepkg` notebooks into Butterfly documents. See the [OneNote import guide](/docs/v2/onenote/) for supported content and conversion limits
+- **Mã nguồn mở** – Bạn có thể xem, sửa đổi và đóng góp mã
+- **Vùng vẽ thực sự vô hạn** – Không giới hạn tọa độ
+- **Quyền riêng tư tốt hơn** – Lưu dữ liệu cục bộ hoặc tự chọn nhà cung cấp WebDAV
+- **Gọn nhẹ hơn** – Khởi động nhanh hơn và dùng ít tài nguyên hơn
+- **Hỗ trợ SVG** – Nhập và xuất đồ họa véc-tơ
+- **Không phụ thuộc nhà cung cấp** – Bạn luôn kiểm soát dữ liệu của mình
+- **Nhập OneNote** – Chuyển phần `.one` và sổ tay `.onepkg` thành tài liệu Butterfly. Xem [hướng dẫn nhập OneNote](/docs/v2/onenote/) để biết nội dung được hỗ trợ và giới hạn chuyển đổi
 
-**OneNote Advantages:**
+**Ưu điểm của OneNote:**
 
-- **Deep Microsoft ecosystem integration** – Works seamlessly with Office 365
-- **Advanced OCR** – Text recognition from handwritten notes and images
-- **Enterprise features** – Advanced sharing and permission management
+- **Tích hợp sâu với hệ sinh thái Microsoft** – Hoạt động liền mạch với Office 365
+- **OCR nâng cao** – Nhận dạng văn bản trong ghi chú viết tay và hình ảnh
+- **Tính năng doanh nghiệp** – Chia sẻ và quản lý quyền nâng cao
 
-**Best for:**
+**Phù hợp nhất với:**
 
-- **Butterfly**: Privacy-conscious users, Linux users, those wanting lightweight open-source solutions
-- **OneNote**: Microsoft ecosystem users, teams needing collaboration, macOS users
+- **Butterfly** phù hợp với người quan tâm đến quyền riêng tư, người dùng Linux và người muốn giải pháp mã nguồn mở gọn nhẹ
+- **OneNote** phù hợp với người dùng hệ sinh thái Microsoft, nhóm cần cộng tác và người dùng macOS
 
-### Butterfly vs Obsidian
+### So sánh Butterfly và Obsidian
 
-**Similarities:**
+**Điểm tương đồng:**
 
-- Cross-platform support
-- Customizable interface and themes
-- Local data storage with sync options
-- Markdown support, including [formatted labels on the canvas](/docs/v2/tools/label/)
+- Hỗ trợ đa nền tảng
+- Giao diện và chủ đề có thể tùy chỉnh
+- Lưu dữ liệu cục bộ với tùy chọn đồng bộ
+- Hỗ trợ Markdown, bao gồm cả [nhãn có định dạng trên vùng vẽ](/docs/v2/tools/label/)
 
-**Butterfly Advantages:**
+**Ưu điểm của Butterfly:**
 
-- **Canvas-based interface** – Freeform drawing and note placement
-- **Built-in drawing tools** – No plugins required for handwriting
-- **Simpler learning curve** – Ready to use out of the box
-- **Better for visual thinkers** – Infinite canvas for mind mapping
-- **Web version available** – No installation required
+- **Giao diện dựa trên vùng vẽ** – Tự do vẽ và đặt ghi chú
+- **Công cụ vẽ tích hợp** – Không cần tiện ích bổ sung để viết tay
+- **Dễ làm quen hơn** – Có thể dùng ngay
+- **Phù hợp hơn với người tư duy bằng hình ảnh** – Vùng vẽ vô hạn để lập sơ đồ tư duy
+- **Có bản web** – Không cần cài đặt
 
-**Obsidian Advantages:**
+**Ưu điểm của Obsidian:**
 
-- **Powerful linking system** – Bidirectional links between notes
-- **Markdown-based** – Future-proof plain text format
-- **Advanced search** – Complex queries and filtering
-- **Graph view** – Visualize connections between notes
-- **Better for text-heavy notes** – Structured note organization
-- **Plugin/extension support** – For enhanced functionality
+- **Hệ thống liên kết mạnh mẽ** – Liên kết hai chiều giữa các ghi chú
+- **Dựa trên Markdown** – Định dạng văn bản thuần túy có thể dùng lâu dài
+- **Tìm kiếm nâng cao** – Truy vấn phức tạp và lọc kết quả
+- **Chế độ xem đồ thị** – Hiển thị trực quan mối liên hệ giữa các ghi chú
+- **Phù hợp hơn với ghi chú nhiều chữ** – Sắp xếp ghi chú theo cấu trúc
+- **Hỗ trợ tiện ích mở rộng** – Bổ sung chức năng
 
-**Best for:**
+**Phù hợp nhất với:**
 
-- **Butterfly**: Visual note-takers, sketching, casual note-taking, students
-- **Obsidian**: Knowledge workers, researchers, those building personal knowledge bases
+- **Butterfly** phù hợp để ghi chú trực quan, phác thảo, ghi chép hằng ngày và học tập
+- **Obsidian** phù hợp với người làm công việc tri thức, nhà nghiên cứu và người xây dựng kho kiến thức cá nhân
 
-### Butterfly vs Excalidraw
+### So sánh Butterfly và Excalidraw
 
-**Similarities:**
+**Điểm tương đồng:**
 
-- Excellent drawing and diagramming capabilities
-- Clean, intuitive interface
-- Web-based accessibility
-- Open-source foundation
-- Hand-drawn aesthetic for diagrams
-- Reusable components through [Butterfly packs](/docs/v2/pack/#components)
+- Khả năng vẽ và tạo sơ đồ vượt trội
+- Giao diện gọn gàng, trực quan
+- Truy cập qua web
+- Nền tảng mã nguồn mở
+- Sơ đồ mang phong cách vẽ tay
+- Dùng lại thành phần thông qua các [gói Butterfly](/docs/v2/pack/#components)
 
-**Butterfly Advantages:**
+**Ưu điểm của Butterfly:**
 
-- **Mobile apps** – iOS and Android support
-- **Desktop applications** – Windows and Linux apps available
-- **Text editing** – Rich text, Markdown, mathematical formulas, and [tables](/docs/v2/tools/table/)
-- **File management** – Organize notes with pages and structure
-- **PDF import** – Annotate existing documents
-- **Offline-first** – Works without an internet connection
+- **Ứng dụng di động** – Hỗ trợ iOS và Android
+- **Ứng dụng máy tính** – Có bản cho Windows và Linux
+- **Chỉnh sửa văn bản** – Văn bản có định dạng, Markdown, công thức toán học và [bảng](/docs/v2/tools/table/)
+- **Quản lý tệp** – Sắp xếp ghi chú theo trang và cấu trúc
+- **Nhập PDF** – Chú thích tài liệu có sẵn
+- **Ưu tiên ngoại tuyến** – Hoạt động không cần kết nối Internet
 
-**Excalidraw Advantages:**
+**Ưu điểm của Excalidraw:**
 
-- **Collaboration focus** – Real-time collaborative drawing; Butterfly's [collaboration](/docs/v2/collaboration/) is experimental and requires enabling an experiment
-- **Excalidraw Plus features** – Professional collaboration tools
-- **Integration friendly** – Embeds well in other applications
-- **Specialized for diagrams** – Purpose-built for technical drawings
+- **Chú trọng cộng tác** – Cùng vẽ theo thời gian thực. Tính năng [cộng tác](/docs/v2/collaboration/) của Butterfly vẫn đang thử nghiệm và cần được bật trong phần thử nghiệm
+- **Tính năng Excalidraw Plus** – Công cụ cộng tác chuyên nghiệp
+- **Dễ tích hợp** – Nhúng thuận tiện vào các ứng dụng khác
+- **Chuyên về sơ đồ** – Thiết kế riêng cho bản vẽ kỹ thuật
 
-**Best for:**
+**Phù hợp nhất với:**
 
-- **Butterfly**: General note-taking with drawing, mobile users, offline work
-- **Excalidraw**: Team diagramming, technical documentation, collaborative sketching
+- **Butterfly** phù hợp để ghi chú kết hợp vẽ, dùng trên thiết bị di động và làm việc ngoại tuyến
+- **Excalidraw** phù hợp để vẽ sơ đồ theo nhóm, soạn tài liệu kỹ thuật và cùng phác thảo
 
-### Butterfly vs Xournal++
+### So sánh Butterfly và Xournal++
 
-**Similarities:**
+**Điểm tương đồng:**
 
-- Excellent handwriting support
-- PDF annotation capabilities
-- Open-source and free
-- Cross-platform (Windows, Linux)
-- Stylus/pen input optimization
+- Hỗ trợ chữ viết tay rất tốt
+- Có thể chú thích PDF
+- Mã nguồn mở và miễn phí
+- Đa nền tảng (Windows, Linux)
+- Tối ưu hóa thao tác nhập bằng bút cảm ứng
 
-**Butterfly Advantages:**
+**Ưu điểm của Butterfly:**
 
-- **Mobile support** – iOS and Android support
-- **Web version** – Browser-based access
-- **Modern interface** – Contemporary design and UX
-- **Infinite canvas** – Not limited to page boundaries
-- **Cloud sync** – WebDAV integration built-in
-- **Multiple export formats** – SVG, PNG, PDF support
-- **Xournal++ compatibility** – Import and export `.xopp` files alongside PDF workflows
+- **Hỗ trợ di động** – Dùng được trên iOS và Android
+- **Bản web** – Truy cập bằng trình duyệt
+- **Giao diện hiện đại** – Thiết kế và trải nghiệm người dùng đương đại
+- **Vùng vẽ vô hạn** – Không bị giới hạn bởi biên trang
+- **Đồng bộ đám mây** – Tích hợp sẵn WebDAV
+- **Nhiều định dạng xuất** – Hỗ trợ SVG, PNG và PDF
+- **Tương thích với Xournal++** – Nhập và xuất tệp `.xopp` song song với quy trình làm việc bằng PDF
 
-**Xournal++ Advantages:**
+**Ưu điểm của Xournal++:**
 
-- **Built with GTK** – Natively integrated in the GNOME interface
-- **Audio recording** – Link audio notes to written content
+- **Xây dựng bằng GTK** – Tích hợp trực tiếp vào giao diện GNOME
+- **Ghi âm** – Liên kết ghi chú âm thanh với nội dung đã viết
 
-**Best for:**
+**Phù hợp nhất với:**
 
-- **Butterfly**: Mobile note-taking, modern UI preferences, cloud sync needs
-- **Xournal++**: Academic users, PDF-heavy workflows
+- **Butterfly** phù hợp với người ghi chú trên di động, thích giao diện hiện đại và cần đồng bộ đám mây
+- **Xournal++** phù hợp với giới học thuật và người thường xuyên làm việc với PDF
 
-### Butterfly vs Samsung Notes
+### So sánh Butterfly và Samsung Notes
 
-**Similarities:**
+**Điểm tương đồng:**
 
-- Excellent handwriting support
-- PDF annotation capabilities
-- Free
-- Stylus/pen input optimization
+- Hỗ trợ chữ viết tay rất tốt
+- Có thể chú thích PDF
+- Miễn phí
+- Tối ưu hóa thao tác nhập bằng bút cảm ứng
 - Mẫu
 
-**Butterfly Advantages:**
+**Ưu điểm của Butterfly:**
 
-- **Mobile support** – iOS and Android support
-- **Web version** – Browser-based access
-- **Infinite canvas** – Not limited to page boundaries
-- **Cloud sync** – WebDAV integration built-in
-- **Multiple export formats** – SVG, PNG, PDF support
-- **Cross-platform** – Windows, Android, iOS, and Linux
+- **Hỗ trợ di động** – Dùng được trên iOS và Android
+- **Bản web** – Truy cập bằng trình duyệt
+- **Vùng vẽ vô hạn** – Không bị giới hạn bởi biên trang
+- **Đồng bộ đám mây** – Tích hợp sẵn WebDAV
+- **Nhiều định dạng xuất** – Hỗ trợ SVG, PNG và PDF
+- **Đa nền tảng** – Windows, Android, iOS và Linux
 
-**Samsung Notes Advantages:**
+**Ưu điểm của Samsung Notes:**
 
-- **Native OneUI** – OneUI’s interface design
-- **Audio recording** – Link audio notes to written content
-- **Optimized for Samsung devices** – Works best on Samsung devices running OneUI, Samsung’s operating system
+- **One UI gốc** – Dùng thiết kế giao diện của One UI
+- **Ghi âm** – Liên kết ghi chú âm thanh với nội dung đã viết
+- **Tối ưu cho thiết bị Samsung** – Hoạt động tốt nhất trên thiết bị chạy One UI, hệ điều hành của Samsung
 
-**Best for:**
+**Phù hợp nhất với:**
 
-- **Butterfly**: Mobile note-taking, cloud sync needs, infinite canvas, cross-platform usage
-- **Samsung Notes**: PDF-heavy workflows, Samsung devices
+- **Butterfly** phù hợp với nhu cầu ghi chú di động, đồng bộ đám mây, dùng vùng vẽ vô hạn và làm việc trên nhiều nền tảng
+- **Samsung Notes** phù hợp với công việc dùng nhiều PDF và thiết bị Samsung
 
-## Migration and Compatibility
+## Chuyển đổi và khả năng tương thích
 
-**From OneNote:**
+**Từ OneNote:**
 
-- Export a section as `.one` or a notebook as `.onepkg`, then choose **Add → Import → OneNote** in Butterfly. Native OneNote import is available from 2.6.0-beta.1 onward
-- Follow the [OneNote import guide](/docs/v2/onenote/) for export instructions, supported content, import limitations, and XPS printout conversion
-- Review the imported pages and keep the original notebook: unsupported objects may be omitted, and formatting can differ
-- Use PDF export and import when a rendered copy is sufficient
-- Consider using WebDAV sync to replace OneDrive synchronization
+- Xuất một phần thành `.one` hoặc một sổ tay thành `.onepkg` rồi chọn **Thêm → Nhập → OneNote** trong Butterfly. Có thể nhập trực tiếp OneNote từ phiên bản 2.6.0-beta.1 trở lên
+- Xem [hướng dẫn nhập OneNote](/docs/v2/onenote/) để biết cách xuất, nội dung được hỗ trợ, giới hạn khi nhập và cách chuyển đổi bản in XPS
+- Kiểm tra các trang đã nhập và giữ lại sổ tay gốc vì đối tượng không được hỗ trợ có thể bị bỏ qua và định dạng có thể thay đổi
+- Dùng tính năng xuất và nhập PDF khi bạn chỉ cần bản sao đã kết xuất
+- Cân nhắc đồng bộ qua WebDAV thay cho OneDrive
 
-**From Obsidian:**
+**Từ Obsidian:**
 
-- Import Markdown files using **Add → Import → File**, or add formatted text with the [Label tool](/docs/v2/tools/label/)
-- Convert Markdown files to PDF for import if needed
-- Review links and formatting after import; Obsidian's vault structure and plugins are not converted into Butterfly features
-- Use Butterfly's infinite canvas for mind maps instead of the graph view
+- Nhập tệp Markdown bằng **Thêm → Nhập → Tệp tin** hoặc thêm văn bản có định dạng bằng [công cụ Nhãn](/docs/v2/tools/label/)
+- Chuyển tệp Markdown thành PDF để nhập nếu cần
+- Kiểm tra liên kết và định dạng sau khi nhập vì cấu trúc kho và tiện ích của Obsidian không được chuyển thành tính năng của Butterfly
+- Dùng vùng vẽ vô hạn của Butterfly để lập sơ đồ tư duy thay cho chế độ xem đồ thị
 
-**From Excalidraw:**
+**Từ Excalidraw:**
 
-- Export drawings as SVG and import them into Butterfly. The SVG is placed as an image rather than converted into editable Butterfly shapes; see [Importing](/docs/v2/importing/)
-- For shared editing, see Butterfly's experimental [collaboration](/docs/v2/collaboration/). WebDAV sync keeps files synchronized between devices
-- Transition from pure diagramming to mixed note-taking
+- Xuất hình vẽ thành SVG rồi nhập vào Butterfly. SVG được đặt dưới dạng ảnh, không chuyển thành hình có thể chỉnh sửa trong Butterfly. Xem [Nhập dữ liệu](/docs/v2/importing/)
+- Để cùng chỉnh sửa, hãy xem tính năng [cộng tác](/docs/v2/collaboration/) thử nghiệm của Butterfly. Đồng bộ qua WebDAV giúp các tệp luôn nhất quán giữa các thiết bị
+- Chuyển từ vẽ sơ đồ thuần túy sang ghi chú kết hợp nhiều hình thức
 
-**From Xournal++:**
+**Từ Xournal++:**
 
-- Import `.xopp` files directly using **Add → Import → File**, or export annotated PDFs from Xournal++ and import them into Butterfly
-- Review imported handwriting, images, and page layout. Butterfly can also [export to Xournal++](/docs/v2/exporting/) when you need to move a copy back
-- Adapt from a page-based to an infinite canvas workflow
+- Nhập trực tiếp tệp `.xopp` bằng **Thêm → Nhập → Tệp tin** hoặc xuất PDF có chú thích từ Xournal++ rồi nhập vào Butterfly
+- Kiểm tra chữ viết tay, hình ảnh và bố cục trang đã nhập. Butterfly cũng có thể [xuất sang Xournal++](/docs/v2/exporting/) khi bạn cần chuyển một bản sao trở lại
+- Chuyển từ cách làm việc theo trang sang vùng vẽ vô hạn
 
-**From Samsung Notes:**
+**Từ Samsung Notes:**
 
-- Export notes as PDFs and import them into Butterfly
-- Handwritten annotations should be redrawn in Butterfly for the best experience
-- Adapt from a page-based to an infinite canvas workflow
+- Xuất ghi chú thành PDF rồi nhập vào Butterfly
+- Để có kết quả tốt nhất, bạn nên viết lại các chú thích viết tay trong Butterfly
+- Chuyển từ cách làm việc theo trang sang vùng vẽ vô hạn

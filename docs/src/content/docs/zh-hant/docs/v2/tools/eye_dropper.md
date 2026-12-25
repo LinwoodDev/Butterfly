@@ -1,14 +1,13 @@
 ---
-title: Eye dropper tool
+title: 吸管工具
 ---
 
-:::note[⚡ Action tool]
+:::note[⚡ 動作工具]
 
-This is a special action tool.
-It can't be selected permanently and will run the action immediately when you click on it.
+這是用來執行特定動作的特殊工具。此工具無法保持選取狀態，點選後會立即執行動作。
 
 :::
 
-When clicking on this tool you can find the color of the part you clicked on. The color will be copied to the clipboard. You can also choose colors directly with the [color picker](../../colors/).
+使用此工具點選畫布上的任一位置，即可取得該處的顏色。色彩會複製到剪貼簿。您也可以直接用[選色器](../../colors/)挑選顏色。
 
-If used as a [temporary tool](../#temporary-tools), the color will be applied to the primary selected tool.
+當作[暫用工具](../#temporary-tools)使用時，選取的顏色會套用到目前選取的主要工具。

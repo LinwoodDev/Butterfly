@@ -1,24 +1,24 @@
 ---
-title: Collection tool
+title: مجموعة
 ---
 
 import {Cursor, Selection, TextT, Trash, Stack} from "@phosphor-icons/react";
 
-:::note[⚡ Action tool]
+:::note[⚡ إجراء]
 
-This is a special action tool.
-It can't be selected and will run the action immediately when you click on it.
+هذه أداة خاصة لتنفيذ إجراء.
+لا يمكن تحديدها، فهي تنفّذ الإجراء فور النقر عليها.
 
 :::
 
-With this tool group multiple elements together. For more complex grouping see [layers](../../layers).
+اجمع عناصر متعددة معًا باستخدام هذه الأداة. للتجميع الأكثر تعقيدًا، راجع [الطبقات](../../layers).
 
-When you create an object, its collection will be set to the active collection set in the configuration. To change the collection of an existing object click "Change collection" and then proceed to type the name of the collection (which may or may not already exist). Leaving the collection field empty will set the collection to the default collection.
+عند إنشاء كائن، يُضاف إلى المجموعة النشطة المحدّدة في الإعدادات. لتغيير مجموعة كائن موجود، انقر على «تغيير المجموعة» ثم اكتب اسم المجموعة (سواء كانت موجودة مسبقًا أم لا). يؤدي ترك حقل المجموعة فارغًا إلى اختيار المجموعة الافتراضية.
 
-To select the active collection click on its name in the collection tool menu. There can only be one empty collection at once, and it will vanish as soon as another collection is selected.
+لتحديد المجموعة النشطة، انقر على اسمها في قائمة أداة المجموعة. لا يمكن أن توجد سوى مجموعة فارغة واحدة في كل مرة، وتختفي بمجرد تحديد مجموعة أخرى.
 
-* <Cursor className="inline-icon" /> `Select a custom collection` - Selects an existing named collection or creates a new empty collection, then makes it active.
-* <Selection className="inline-icon" /> `Select` - Selects all elements of the active collection.
-* <TextT className="inline-icon" /> `Rename` - Changes the name of the active collection. Renaming the default collection moves its elements into the entered collection name.
-* <Trash className="inline-icon" /> `Delete elements` - Deletes the active collection along with all of its elements.
-* <Stack className="inline-icon" /> `Move to Layer` - Moves all elements in the active collection to a specific layer.
+* <Cursor className="inline-icon" /> `Select a custom collection` - يختار مجموعة مسمّاة موجودة أو ينشئ مجموعة فارغة جديدة، ثم يجعلها نشطة.
+* <Selection className="inline-icon" /> `Select` - يحدّد كل عناصر المجموعة النشطة.
+* <TextT className="inline-icon" /> `Rename` - يغيّر اسم المجموعة النشطة. تؤدي إعادة تسمية المجموعة الافتراضية إلى نقل عناصرها إلى المجموعة التي أدخلت اسمها.
+* <Trash className="inline-icon" /> `Delete elements` - يحذف المجموعة النشطة بكل عناصرها.
+* <Stack className="inline-icon" /> `Move to Layer` - ينقل كل عناصر المجموعة النشطة إلى طبقة محدّدة.

@@ -2,9 +2,9 @@
 title: Paket
 ---
 
-A pack holds reusable content for documents. Open the Butterfly menu and select **Packs** to create, import, or manage one. Packs can contain components for the Stamp tool, color palettes, text styles, textures, tool presets, and toolbar layouts.
+Ein Paket enthält wiederverwendbare Inhalte für Dokumente. Öffnen Sie das Butterfly-Menü und wählen Sie **Pakete**, um Pakete zu erstellen, zu importieren oder zu verwalten. Pakete können Komponenten für den Stempel, Farbpaletten, Textstile, Texturen, Werkzeugvoreinstellungen und Anordnungen der Werkzeugleiste enthalten.
 
-Packs werden global gespeichert, sodass Sie sie in jedem Dokument verwenden können. Wenn Sie das Pack in einem Dokument teilen möchten, können Sie es mit dem Dokument bündeln. The Packs dialog also lets you switch storage connections and export a pack as a packaged or raw Butterfly file.
+Pakete werden zentral gespeichert und stehen in allen Dokumenten zur Verfügung. Wenn Sie das Pack in einem Dokument teilen möchten, können Sie es mit dem Dokument bündeln. Im Paketdialog können Sie außerdem zwischen Speicherverbindungen wechseln und ein Paket als gepackte oder ungepackte Butterfly-Datei exportieren.
 
 ## Eigenschaften
 
@@ -12,24 +12,24 @@ Packs werden global gespeichert, sodass Sie sie in jedem Dokument verwenden kön
 | -----------: | :--------------------------- |
 |         Name | Der Name des Pakets          |
 |        Autor | Der Autor des Pakets         |
-|      Version | Die Version des Packs        |
+|      Version | Die Version des Pakets       |
 | Beschreibung | Eine Beschreibung des Pakets |
 
-## Components {#components}
+## Komponenten {#components}
 
 Komponenten sind eine Möglichkeit, Elemente zu speichern, die Sie oft verwenden. Sie können Ihre eigenen Komponenten erstellen oder eine vorhandene mit Paketen importieren.
 
 Verwenden Sie die Komponentennavigator-Seite, um Komponenten in Ihre Notizen einzufügen.
 
-### Adding a component into a pack {#adding-a-component-into-a-pack}
+### Komponente zu einem Paket hinzufügen {#adding-a-component-into-a-pack}
 
 So fügen Sie eine Komponente hinzu:
 
 1. Wählen Sie die Elemente auf der unendlichen Leinwand aus
 2. Tippen Sie doppelt oder klicken Sie mit der rechten Maustaste, um das Kontextmenü zu öffnen
-3. Drücke das Plus-Symbol (Zu Pack hinzufügen)
-4. Wählen Sie das Pack aus
-5. Gib der neuen Komponente einen Namen; er kann beliebig sein.
+3. Tippen Sie auf das Pluszeichen („Zum Paket hinzufügen“).
+4. Wählen Sie das Paket aus.
+5. Geben Sie der neuen Komponente einen beliebigen Namen.
 
 Sie können diese Komponenten mit dem [Stempelwerkzeug](../tools/stamp) verwenden.
 
@@ -39,8 +39,8 @@ Stile werden verwendet, um das Aussehen des Textes anzupassen. Absatzstile könn
 
 ## Paletten
 
-Mit Farbpaletten können Sie schnell Farben für einfärbbare Werkzeuge auswählen. You will see a color picker overlay (as mentioned in the [color picker documentation](../colors)) when you edit a color.
+Mit Farbpaletten können Sie schnell Farben für einfärbbare Werkzeuge auswählen. Beim Bearbeiten einer Farbe öffnet sich die [Farbauswahl](../colors).
 
-## Tools and toolbars
+## Werkzeuge und Werkzeugleisten
 
-Tool presets from packs appear in the [Add catalog](../add/). Save a configured tool as a preset from its properties view to use those settings again. In [Utilities → Toolbars](../utilities/#toolbars), you can save the current toolbar arrangement into a pack and select a saved layout for the document.
+Werkzeugvoreinstellungen aus Paketen finden Sie im [Katalog unter „Hinzufügen“](../add/). Speichern Sie ein eingerichtetes Werkzeug in der Eigenschaftenansicht als Voreinstellung, um die Einstellungen später wiederzuverwenden. Unter [Hilfswerkzeuge → Werkzeugleisten](../utilities/#toolbars) können Sie die aktuelle Anordnung der Werkzeugleiste in einem Paket speichern und eine gespeicherte Anordnung für das Dokument auswählen.

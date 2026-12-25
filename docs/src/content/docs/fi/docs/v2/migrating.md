@@ -2,13 +2,13 @@
 title: Siirtyminen
 ---
 
-This page lists breaking changes that may affect you when updating to newer versions.
+Tällä sivulla luetellaan yhteensopivuutta rikkovat muutokset, jotka voivat vaikuttaa sinuun, kun päivität uudempaan versioon.
 
-## Version 2.0 (File Version 7) {#7}
+## Versio 2.0 (tiedostoversio 7) {#7}
 
-The eraser layer has been removed. Upon updating to version 2.0, the eraser layer will be removed automatically.
+Pyyhekumitaso on poistettu. Kun päivität versioon 2.0, pyyhekumitaso poistetaan automaattisesti.
 
 ## Vanhemmat versiot
 
-All migrations for earlier versions will be done automatically.
-The migration code can be found [here](https://github.com/LinwoodDev/Butterfly/blob/95825da4ebbf9ded392c863da577666dbcdda45c/app/lib/models/converter.dart#L17).
+Kaikki aiempien versioiden siirtymät tehdään automaattisesti.
+Muunnoksen lähdekoodi on [täällä](https://github.com/LinwoodDev/Butterfly/blob/95825da4ebbf9ded392c863da577666dbcdda45c/app/lib/models/converter.dart#L17).

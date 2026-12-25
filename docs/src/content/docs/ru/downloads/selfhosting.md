@@ -2,47 +2,49 @@
 title: Самостоятельно развернуть у себя
 ---
 
-![Stable release version](https://img.shields.io/badge/dynamic/yaml?color=c4840d&label=Stable&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fstable%2Fapp%2Fpubspec.yaml&style=for-the-badge)
-![Nightly release version](https://img.shields.io/badge/dynamic/yaml?color=f7d28c&label=Nightly&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fnightly%2Fapp%2Fpubspec.yaml&style=for-the-badge)
+![Версия стабильной сборки](https://img.shields.io/badge/dynamic/yaml?color=c4840d&label=Stable&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fstable%2Fapp%2Fpubspec.yaml&style=for-the-badge)
+![Версия ночной сборки](https://img.shields.io/badge/dynamic/yaml?color=f7d28c&label=Nightly&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fnightly%2Fapp%2Fpubspec.yaml&style=for-the-badge)
 
-Это очень легко разместить свой собственный бабочный веб-сервер.
+Запустить собственный веб-сервер Butterfly очень просто.
 
 ## Простой сервер
 
-Установите flutter и постройте приложение с помощью:
+Установите Flutter и [Rust с помощью rustup](https://rustup.rs). Один раз подготовьте инструменты для веб-версии, затем запустите сборку из корня репозитория. Flutter копирует сгенерированный парсер OneNote из `app/web/pkg` в релизную сборку.
 
 ```bash
+rustup target add wasm32-unknown-unknown
+cargo install wasm-pack --version 0.15.0 --locked
+dart pub get -C tools
 cd app
 flutter pub get
-flutter build web
+dart ../tools/build_onenote_web.dart
+flutter build web --no-pub --wasm --no-deprecated-js-interop --release --no-web-resources-cdn
+dart ../tools/build_web_service_worker.dart
 ```
 
-Serve files from `app/build/web` and fall back to `index.html` when no file
-matches the URL. This lets users open and reload direct links such as `/embed`
-and `/local/...`. For Wasm builds, serve `.mjs` as `application/javascript` and
-`.wasm` as `application/wasm`.
+Раздавайте файлы из `app/build/web`. Если URL не соответствует ни одному файлу, возвращайте `index.html`. Так пользователи смогут открывать и перезагружать прямые ссылки, например `/embed` и `/local/...`. Для сборок Wasm отдавайте `.mjs` с типом `application/javascript`, а `.wasm` — с типом `application/wasm`.
 
-## Докер
+## Docker
 
-### Dockerhub
+### Docker Hub
 
-You can pull the latest version of the image from Dockerhub using:
+Чтобы скачать последнюю версию образа из Docker Hub, выполните следующую команду.
 
 ```bash
 docker pull linwooddev/butterfly
 ```
 
-The tags are:
+Доступны следующие теги.
 
-- `:latest` is the current main branch
-- `:dev` is the current develop branch
-- `:stable` is the latest stable release (like the git tag)
-- `:nightly` is the latest nightly release (like the git tag)
-- Tags starting with `:v` are releases
+- `:latest` соответствует текущему состоянию ветки main
+- `:dev` соответствует текущему состоянию ветки develop
+- `:stable` — последняя стабильная сборка, как и одноимённый тег Git
+- `:nightly` — последняя ночная сборка, как и одноимённый тег Git
+- Теги, начинающиеся с `:v`, обозначают выпуски
 
-Start the server using: `docker run -p 8080:80 -d linwooddev/butterfly`.
+Запустите сервер командой `docker run -p 8080:80 -d linwooddev/butterfly`.
 
-### Selfbuilding
+### Самостоятельная сборка
 
-Clone the repository and run `docker build -t linwood-butterfly .` from its root.
-Start the server using: `docker run -p 8080:80 -d linwood-butterfly`.
+Клонируйте репозиторий и выполните `docker build -t linwood-butterfly .` в его корневом каталоге.
+Запустите сервер командой `docker run -p 8080:80 -d linwood-butterfly`.

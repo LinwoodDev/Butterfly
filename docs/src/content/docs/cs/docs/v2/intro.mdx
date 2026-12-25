@@ -26,163 +26,163 @@ import logo from "/public/img/logo.svg";
 
 ---
 
-> Welcome to Butterfly, the open-source note app.
+> Vítejte v Butterfly, aplikaci na poznámky s otevřeným zdrojovým kódem.
 
-Butterfly is a note-taking app that aims for a unified experience across all platforms. It provides a simple UI with powerful customization.
+Butterfly je aplikace na poznámky, jejímž cílem je nabídnout stejné ovládání na všech platformách. Jednoduché rozhraní si můžete přizpůsobit do detailu.
 
 ## Jak začít
 
-> You can use the sidebar to navigate quickly through this wiki.
+> Postranní panel slouží k rychlé orientaci v této wiki.
 
-To start working on the app, you have two options:
+S aplikací můžete začít pracovat dvěma způsoby.
 
-1. [Download](/downloads) the app version that is appropriate for your platform. Butterfly can run on most mobile, desktop, and web platforms.
-2. Use the [web version](https://web.butterfly.linwood.dev) if you cannot find your platform or if you don't want to install the app. See [here](../storage#web) for information about file storage on the web version.
+1. [Stáhněte si](/downloads) verzi aplikace pro svou platformu. Butterfly funguje na většině mobilních zařízení a počítačů i ve webových prohlížečích.
+2. Pokud svou platformu nenajdete nebo aplikaci nechcete instalovat, použijte [webovou verzi](https://web.butterfly.linwood.dev). Informace o ukládání souborů ve webové verzi najdete [zde](../storage#web).
 
-> Once you open the app, continue reading.
+> Až aplikaci otevřete, pokračujte ve čtení.
 
-## The Home View
+## Domovská obrazovka
 
-<Tabs syncKey="platform">
+<Tabs syncKey="Platforma">
   <TabItem label="Stolní počítače">
 
-    ![Welcome screen](@assets/img/main.png)
-    The top of the screen holds the update banner, a link to this documentation, and the <Gear className="inline-icon" /> Settings button. Finally, to the right of the <Gear className="inline-icon" /> Settings button, you have a drop-down menu for controlling when the update banner will appear (always/never/on updates).
+    ![Úvodní obrazovka](@assets/img/main.png)
+    V horní části obrazovky najdete upozornění na aktualizace, odkaz na tuto dokumentaci a tlačítko <Gear className="inline-icon" /> Nastavení. V rozbalovací nabídce vpravo od tlačítka <Gear className="inline-icon" /> Nastavení zvolíte, kdy se má zobrazovat upozornění na aktualizaci (vždy, nikdy nebo jen při dostupné aktualizaci).
 
-    The Files section is the main area to the left. Here, you can do the following operations:
-    * Select the display type (<GridFour className="inline-icon" /> Grid or <List className="inline-icon" /> List)
-    * Select the [source storage](../storage) of the files
-    * Sort the display order of the files
-    * Add a folder, file, template, or import files by clicking the <Plus className="inline-icon" /> plus sign
-    * Switch to a different directory by typing in the <Folder className="inline-icon" /> Location field
-    * Search for files
+    Hlavní prostor vlevo zabírá část Soubory. Zde můžete provádět následující akce.
+    * Zvolit způsob zobrazení (<GridFour className="inline-icon" /> Mřížka nebo <List className="inline-icon" /> Seznam)
+    * Vybrat [úložiště](../storage), ze kterého chcete načíst soubory
+    * Seřadit soubory
+    * Kliknutím na znaménko plus <Plus className="inline-icon" /> přidat složku, soubor či šablonu nebo importovat soubory
+    * Zadáním cesty do pole <Folder className="inline-icon" /> Umístění přejít do jiného adresáře
+    * Hledat soubory
 
-    Finally, to the right, you have Quickstart. It shows your favorite templates, or the built-in Light and Dark templates when you have not chosen favorites. Use its wrench button to browse and manage templates.
+    Úplně vpravo najdete Rychlý start. Zobrazují se tu oblíbené šablony. Pokud jste žádné nevybrali, uvidíte vestavěné šablony Světlá a Tmavá. Tlačítkem s klíčem otevřete přehled a správu šablon.
 
   </TabItem>
   <TabItem label="Mobil">
 
-    When opening Butterfly on a mobile device, you will be presented with a screen like this:
-    ![Welcome screen first part](welcome_screen_mobile_1.png)
-    At the top of the screen you will see the release name and a link to the release notes and documentation.
+    Po otevření Butterfly na mobilním zařízení uvidíte podobnou obrazovku.
+    ![První část úvodní obrazovky](welcome_screen_mobile_1.png)
+    V horní části obrazovky je název verze a odkaz na poznámky k vydání a dokumentaci.
 
-    Below those, you can find Quickstart with your favorite templates, or the built-in Light and Dark templates when you have not chosen favorites. Below the templates, you will see your recent files.
+    Níže najdete Rychlý start s oblíbenými šablonami. Pokud jste žádné nevybrali, uvidíte vestavěné šablony Světlá a Tmavá. Pod šablonami najdete nedávno použité soubory.
 
-    Clicking on the files tab at the bottom will bring you to the file list:
+    Klepnutím na kartu Soubory dole otevřete seznam souborů.
     \
-    ![Welcome screen second part](welcome_screen_mobile_2.png)
-    Here, you can do the following operations:
-    * Select the display type (<GridFour className="inline-icon" /> Grid or <List className="inline-icon" /> List)
-    * Reload the file list
-    * Select the [source storage](../storage) of the files
-    * Sort the display order of the files
-    * Add a folder, file, template, or import files by clicking the <Plus className="inline-icon" /> plus sign
-    * Switch to a different directory by typing in the <Folder className="inline-icon" /> Location field
-    * Search for files
+    ![Druhá část úvodní obrazovky](welcome_screen_mobile_2.png)
+    Zde můžete provádět následující akce.
+    * Zvolit způsob zobrazení (<GridFour className="inline-icon" /> Mřížka nebo <List className="inline-icon" /> Seznam)
+    * Znovu načíst seznam souborů
+    * Vybrat [úložiště](../storage), ze kterého chcete načíst soubory
+    * Seřadit soubory
+    * Kliknutím na znaménko plus <Plus className="inline-icon" /> přidat složku, soubor či šablonu nebo importovat soubory
+    * Zadáním cesty do pole <Folder className="inline-icon" /> Umístění přejít do jiného adresáře
+    * Hledat soubory
 
   </TabItem>
 </Tabs>
 
-Once you open a document by selecting a template or an existing file, you will get to the **Document View**.
+Když otevřete dokument výběrem šablony nebo existujícího souboru, přejdete do **zobrazení dokumentu**.
 
-## The Document View
+## Zobrazení dokumentu
 
-![Document View](@assets/img/main.png)
+![Zobrazení dokumentu](@assets/img/main.png)
 
-You can return from the document view to the document list with the back action of your device. As with the home view, the document display changes based on your device.
+Do seznamu dokumentů se vrátíte pomocí funkce Zpět na zařízení. Stejně jako úvodní obrazovka se i zobrazení dokumentu liší podle zařízení.
 
-<Tabs syncKey="platform">
+<Tabs syncKey="Platforma">
   <TabItem label="Stolní počítače">
 
-    In the top-left of the screen, you have the file bar:\
-    ![file_bar](document_view_file_bar.png)
+    V levém horním rohu obrazovky je lišta souboru.\
+    ![Lišta souboru](document_view_file_bar.png)
 
-    This holds, from left to right:
+    Zleva doprava na ní najdete tyto položky.
 
-    * The <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly button, which opens the menu.
-    * The Name field, which displays the name of the note. You can rename the note by typing a new name into the field and saving the note.
-    * The <FloppyDisk className="inline-icon" /> Save button. You can enable auto-saving and optionally disable this button by going to Settings → Behaviors → Autosave.
-    * The <MagnifyingGlass className="inline-icon" /> Search button, which allows you to search for elements within the note.
+    * Tlačítko <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly, které otevírá nabídku.
+    * Pole Název, ve kterém se zobrazuje název poznámky. Poznámku přejmenujete zadáním nového názvu do pole a uložením poznámky.
+    * Tlačítko <FloppyDisk className="inline-icon" /> Uložit. V části Nastavení → Chování → Automatické ukládání můžete zapnout automatické ukládání a případně toto tlačítko vypnout.
+    * Tlačítko <MagnifyingGlass className="inline-icon" /> Hledat, které umožňuje vyhledávat prvky v poznámce.
 
   </TabItem>
   <TabItem label="Mobil">
 
-    At the top of the screen, you have the file bar:\
-    ![file_bar](document_view_file_bar.png)
+    V horní části obrazovky je lišta souboru.\
+    ![Lišta souboru](document_view_file_bar.png)
 
-    This holds, from left to right:
+    Zleva doprava na ní najdete tyto položky.
 
-    * The <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly button, which opens the menu.
-    * The Name field, which displays the name of the note. You can rename the note by typing a new name into the field and saving the note.
-    * The <FloppyDisk className="inline-icon" /> Save button. You can enable auto-saving and optionally disable this button by going to Settings → Behaviors → Autosave.
-    * The <MagnifyingGlass className="inline-icon" /> Search button, which allows you to search for elements within the note.
+    * Tlačítko <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly, které otevírá nabídku.
+    * Pole Název, ve kterém se zobrazuje název poznámky. Poznámku přejmenujete zadáním nového názvu do pole a uložením poznámky.
+    * Tlačítko <FloppyDisk className="inline-icon" /> Uložit. V části Nastavení → Chování → Automatické ukládání můžete zapnout automatické ukládání a případně toto tlačítko vypnout.
+    * Tlačítko <MagnifyingGlass className="inline-icon" /> Hledat, které umožňuje vyhledávat prvky v poznámce.
 
   </TabItem>
 </Tabs>
 
-### The Toolbar
+### Panel nástrojů
 
-<Tabs syncKey="platform">
+<Tabs syncKey="Platforma">
   <TabItem label="Stolní počítače">
 
-    In the top-right of the screen, you have the toolbar:\
-    ![toolbar](document_view_toolbar.png)
+    V pravém horním rohu obrazovky je panel nástrojů.\
+    ![Panel nástrojů](document_view_toolbar.png)
 
-    By default, this bar has:
+    Ve výchozím nastavení na něm najdete následující položky.
 
-    * The [<ScribbleLoop className="inline-icon" /> Lasso Select tool](../tools/select)
-    * The [<Pen className="inline-icon" /> Pen tool](../tools/pen)
-    * The [<Path className="inline-icon" /> Path Erase tool](../tools/eraser)
-    * The [<ArrowCounterClockwise className="inline-icon" /> Undo](../tools/undo) and [<ArrowClockwise className="inline-icon" /> Redo](../tools/redo) buttons
-    * The [<Hand className="inline-icon" /> Hand tool](../tools/hand).
+    * Nástroj [<ScribbleLoop className="inline-icon" /> Výběr lasem](../tools/select)
+    * Nástroj [<Pen className="inline-icon" /> Pero](../tools/pen)
+    * Nástroj [<Path className="inline-icon" /> Guma na cesty](../tools/eraser)
+    * Tlačítka [<ArrowCounterClockwise className="inline-icon" /> Zpět](../tools/undo) a [<ArrowClockwise className="inline-icon" /> Znovu](../tools/redo)
+    * Nástroj [<Hand className="inline-icon" /> Ruka](../tools/hand).
 
-    Then you have the <Plus className="inline-icon" /> button to add elements to the tool bar, the <Wrench className="inline-icon" /> button to configure the document, and finally the <Lock className="inline-icon" /> tool to lock the zoom and/or the position of the screen. If some of the elements on the toolbar are not visible to you, click and drag (or swipe) left or right to reveal further tools.
+    Následuje tlačítko <Plus className="inline-icon" /> pro přidávání položek na panel nástrojů, tlačítko <Wrench className="inline-icon" /> pro nastavení dokumentu a nástroj <Lock className="inline-icon" /> pro uzamčení přiblížení, polohy zobrazení nebo obojího. Pokud všechny nástroje nevidíte, přetáhněte panel myší nebo po něm přejeďte prstem doleva či doprava.
 
   </TabItem>
   <TabItem label="Mobil">
 
-    At the bottom of the screen, you have the toolbar:\
-    ![toolbar](document_view_toolbar.png)
+    V dolní části obrazovky je panel nástrojů.\
+    ![Panel nástrojů](document_view_toolbar.png)
 
-    By default, this bar has:
+    Ve výchozím nastavení na něm najdete následující položky.
 
-    * The [<ScribbleLoop className="inline-icon" /> Lasso Select tool](../tools/select)
-    * The [<Pen className="inline-icon" /> Pen tool](../tools/pen)
-    * The [<Path className="inline-icon" /> Path Erase tool](../tools/eraser)
-    * The [<ArrowCounterClockwise className="inline-icon" /> Undo](../tools/undo) and [<ArrowClockwise className="inline-icon" /> Redo](../tools/redo) buttons
-    * The [<Hand className="inline-icon" /> Hand tool](../tools/hand).
+    * Nástroj [<ScribbleLoop className="inline-icon" /> Výběr lasem](../tools/select)
+    * Nástroj [<Pen className="inline-icon" /> Pero](../tools/pen)
+    * Nástroj [<Path className="inline-icon" /> Guma na cesty](../tools/eraser)
+    * Tlačítka [<ArrowCounterClockwise className="inline-icon" /> Zpět](../tools/undo) a [<ArrowClockwise className="inline-icon" /> Znovu](../tools/redo)
+    * Nástroj [<Hand className="inline-icon" /> Ruka](../tools/hand).
 
-    Then you have the <Plus className="inline-icon" /> button to add elements to the tool bar, the <Wrench className="inline-icon" /> button to configure the document, and finally the <Lock className="inline-icon" /> tool to lock the zoom and/or the position of the screen. If some of the elements on the toolbar are not visible to you, swipe left or right to reveal further tools.
+    Následuje tlačítko <Plus className="inline-icon" /> pro přidávání položek na panel nástrojů, tlačítko <Wrench className="inline-icon" /> pro nastavení dokumentu a nástroj <Lock className="inline-icon" /> pro uzamčení přiblížení, polohy zobrazení nebo obojího. Pokud všechny nástroje nevidíte, přejeďte po panelu prstem doleva či doprava.
 
   </TabItem>
 </Tabs>
 
-#### Customizing the Toolbar \{#customizing-the-toolbar}
+#### Přizpůsobení panelu nástrojů \{#customizing-the-toolbar\}
 
-<Tabs syncKey="platform">
+<Tabs syncKey="Platforma">
   <TabItem label="Stolní počítače">
 
-    To add more tools to the toolbar, click the <Plus className="inline-icon" /> Add button. In the Add menu, you can use the search bar or filters to find the tool you are looking for. For more information, see [Add](../add).
+    Další nástroje přidáte na panel kliknutím na tlačítko <Plus className="inline-icon" /> Přidat. V nabídce Přidat můžete požadovaný nástroj najít pomocí vyhledávacího pole nebo filtrů. Podrobnosti najdete v části [Přidat](../add).
 
-    To reorder the tools on your toolbar, first select a tool and then click-and-drag it to a new position. Some input methods have shortcuts to quickly switch to tools based on their position on the toolbar, which can be [configured](../shortcuts#tool-activators).
+    Pořadí nástrojů na panelu změníte tak, že nástroj vyberete a pak ho myší přetáhnete na nové místo. U některých způsobů zadávání můžete [nastavit zkratky](../shortcuts#tool-activators) pro rychlé přepínání nástrojů podle jejich pozice na panelu.
 
-    Many tools have a configuration menu, which allows you to change settings about how the tool behaves. To open this menu, first select a tool in the toolbar and then click it again.
+    Řada nástrojů má nabídku nastavení, kde můžete upravit jejich chování. Nabídku otevřete tak, že nástroj na panelu vyberete a poté na něj znovu kliknete.
 
   </TabItem>
   <TabItem label="Mobil">
 
-    To add more tools to the toolbar, tap the <Plus className="inline-icon" /> Add button. In the Add menu, you can use the search bar or filters to find the tool you are looking for. For more information, see [Add](../add).
+    Další nástroje přidáte na panel klepnutím na tlačítko <Plus className="inline-icon" /> Přidat. V nabídce Přidat můžete požadovaný nástroj najít pomocí vyhledávacího pole nebo filtrů. Podrobnosti najdete v části [Přidat](../add).
 
-    To reorder the tools on your toolbar, first select a tool and then long-tap and drag it to a new position. Some input methods have shortcuts to quickly switch to tools based on their position on the toolbar, which can be [configured](../shortcuts#tool-activators).
+    Pořadí nástrojů změníte tak, že nástroj vyberete, podržíte na něm prst a přetáhnete ho na nové místo. U některých způsobů zadávání můžete [nastavit zkratky](../shortcuts#tool-activators) pro rychlé přepínání nástrojů podle jejich pozice na panelu.
 
-    Many tools have a configuration menu, which allows you to change settings about how the tool behaves. To open this menu, first select a tool in the toolbar and then tap it again.
+    Řada nástrojů má nabídku nastavení, kde můžete upravit jejich chování. Nabídku otevřete tak, že nástroj na panelu vyberete a poté na něj znovu klepnete.
 
   </TabItem>
 </Tabs>
 
-## What to do next
+## Další kroky
 
-* [Add tools and imports](../add/) to customize the toolbar.
-* [Import a document or image](../importing/) into your note.
-* [Organize pages](../pages/) or create [areas](../areas/) within a page.
-* [Export your work](../exporting/) as a Butterfly file, image, SVG, PDF, or Xournal++ file.
+* Přizpůsobte si panel [přidáním nástrojů a možností importu](../add/).
+* [Importujte dokument nebo obrázek](../importing/) do poznámky.
+* [Uspořádejte stránky](../pages/) nebo na stránce vytvořte [oblasti](../areas/).
+* [Exportujte svou práci](../exporting/) jako soubor Butterfly, obrázek, SVG, PDF nebo soubor Xournal++.

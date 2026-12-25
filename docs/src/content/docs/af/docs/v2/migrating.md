@@ -1,14 +1,14 @@
 ---
-title: Migrating
+title: Migrasie
 ---
 
-This page lists breaking changes that may affect you when updating to newer versions.
+Hierdie blad lys veranderings wat versoenbaarheid kan raak wanneer jy na ’n nuwer weergawe opdateer.
 
-## Version 2.0 (File Version 7) {#7}
+## Weergawe 2.0 (lêerweergawe 7) {#7}
 
-The eraser layer has been removed. Upon updating to version 2.0, the eraser layer will be removed automatically.
+Die uitveërlaag is verwyder. Wanneer jy na weergawe 2.0 opdateer, word die uitveërlaag outomaties verwyder.
 
-## Older versions
+## Ouer weergawes
 
-All migrations for earlier versions will be done automatically.
-The migration code can be found [here](https://github.com/LinwoodDev/Butterfly/blob/95825da4ebbf9ded392c863da577666dbcdda45c/app/lib/models/converter.dart#L17).
+Alle migrasies vir vroeëre weergawes vind outomaties plaas.
+Die migrasiekode is [hier](https://github.com/LinwoodDev/Butterfly/blob/95825da4ebbf9ded392c863da577666dbcdda45c/app/lib/models/converter.dart#L17) beskikbaar.

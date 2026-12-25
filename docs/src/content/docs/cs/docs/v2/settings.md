@@ -2,58 +2,58 @@
 title: Nastavení
 ---
 
-Open **Settings** with the gear button on the Home view or from the Butterfly menu in a document. Use the search field to find a setting by name. Many settings pages also have a reset action for returning that section to its defaults.
+Otevřete **Nastavení** tlačítkem s ozubeným kolem na domovské obrazovce nebo z nabídky Butterfly v dokumentu. Pomocí vyhledávacího pole najdete nastavení podle názvu. Na mnoha stránkách nastavení můžete také obnovit výchozí hodnoty dané části.
 
-## General and Personalization
+## Obecné a přizpůsobení
 
-**General** shows the current version and links to release notes, support, source code, and project information. **Personalization** controls the app's theme, design, language, interface density, high contrast mode, and the native title bar where available.
+V části **Obecné** najdete aktuální verzi a odkazy na poznámky k vydání, podporu, zdrojový kód a informace o projektu. V části **Přizpůsobení** nastavíte motiv aplikace, vzhled, jazyk, hustotu rozhraní, režim vysokého kontrastu a případně systémový záhlavní pruh okna.
 
-Use **Copy system information** to copy the Butterfly version, available device and operating system details, and reported RAM. **Report a bug** lets you review these details and choose whether to include them in the GitHub form. The **Relevant log output** field includes system details, the current error and stack trace when available, and up to three warnings or errors from the last five minutes. Long entries are shortened. Remove private details from the preview before opening GitHub. The link sends the included details to Linwood and GitHub.
+Pomocí možnosti **Kopírovat informace o systému** zkopírujete verzi Butterfly, dostupné údaje o zařízení a operačním systému a hlášenou velikost RAM. Volba **Nahlásit chybu** umožňuje údaje zkontrolovat a rozhodnout, zda je zahrnout do formuláře na GitHubu. Pole **Relevantní výstup protokolu** obsahuje údaje o systému, aktuální chybu a výpis zásobníku, pokud jsou dostupné, a až tři varování či chyby z posledních pěti minut. Dlouhé položky se zkracují. Před otevřením GitHubu odstraňte z náhledu soukromé údaje. Odkaz odešle zahrnuté údaje společnostem Linwood a GitHub.
 
 ## Chování
 
-Choose whether Butterfly saves automatically, saves after a delay, keeps a visible Save button, or requires manual saving. If you choose delayed autosave, set the delay here too. You can also choose what opens at startup and whether the app starts in full screen.
+Vyberte, zda má Butterfly ukládat automaticky, ukládat se zpožděním, stále zobrazovat tlačítko Uložit, nebo vyžadovat ruční ukládání. Pokud zvolíte automatické ukládání se zpožděním, nastavte zde i délku prodlevy. Můžete také vybrat, co se otevře při spuštění a zda se aplikace spustí na celé obrazovce.
 
-The **Document states** page under Behaviors controls which editor state Butterfly remembers between sessions. It can remember the current page, camera position, locks, selected tool, navigator, layers, and areas. These are view and editing preferences; they are separate from the document content itself.
+Na stránce **Stavy dokumentu** v části Chování určíte, co si má Butterfly ze stavu editoru zapamatovat do příští relace. Může si zapamatovat aktuální stránku, polohu kamery, zámky, vybraný nástroj, navigátor, vrstvy a oblasti. Jde o předvolby zobrazení a úprav, které se ukládají odděleně od obsahu dokumentu.
 
-**Automatic thumbnail framing** chooses how **Update thumbnail on close** captures the last active page. **Whole page content** is the default and fits all visible content into the thumbnail. Choose **Last viewport** to capture the view you left on screen. Automatic updates start enabled for newly created documents; manually capturing a thumbnail disables them for that document.
+**Automatický výřez miniatury** určuje, jak funkce **Aktualizovat miniaturu při zavření** zachytí poslední aktivní stránku. Výchozí volba **Celý obsah stránky** přizpůsobí veškerý viditelný obsah velikosti miniatury. Volbou **Poslední zobrazená oblast** zachytíte pohled, který byl na obrazovce při zavření. U nových dokumentů jsou automatické aktualizace zapnuté. Ručním vytvořením miniatury je pro daný dokument vypnete.
 
-**Collaboration options** sets the default toolbar, page, area, cursor, and live preview behavior for new [collaboration sessions](../collaboration/#collaboration-options).
+V části **Možnosti spolupráce** nastavíte výchozí chování panelu nástrojů, stránky, oblasti, kurzoru a živého náhledu pro nové [relace spolupráce](../collaboration/#collaboration-options).
 
-Other Behavior settings control canvas navigation, rendering, and how imported material is placed. For example, **Spread to pages** affects page based imports, while **Image scale** changes the size used for imported images.
+Další nastavení v části Chování určují pohyb po plátně, vykreslování a umístění importovaných materiálů. Například **Rozdělit na stránky** ovlivňuje import po stránkách, zatímco **Měřítko obrázků** mění velikost importovaných obrázků.
 
 ### Velikost mezipaměti obrázku
 
-**Settings → Behaviors → Image cache size** limits how much memory Butterfly uses to cache images **per open document**. A larger cache can make scrolling through image-heavy notes smoother.
+Volba **Nastavení → Chování → Velikost mezipaměti obrázků** omezuje množství paměti, kterou Butterfly využívá k ukládání obrázků do mezipaměti **pro každý otevřený dokument**. Větší mezipaměť může zajistit plynulejší posouvání poznámek se spoustou obrázků.
 
-By default, **Automatic** chooses a limit based on the RAM your device reports. This can be slightly less than the advertised capacity.
+Výchozí volba **Automaticky** určí limit podle velikosti paměti RAM, kterou hlásí zařízení. Ta může být o něco menší než udávaná kapacita.
 
-| Typical device RAM | Reported RAM       | Automatic limit per document |
-| ------------------ | ------------------ | ---------------------------: |
-| 4 GB or less       | Below 5 GiB        |                      128 MiB |
-| 6 GB               | 5 to under 7 GiB   |                      192 MiB |
-| 8 GB               | 7 to under 10 GiB  |                      256 MiB |
-| 12 GB              | 10 to under 14 GiB |                      384 MiB |
-| 16 GB or more      | 14 GiB or more     |                      512 MiB |
+| Obvyklá velikost RAM zařízení | Zjištěná RAM             | Automatický limit na dokument |
+| ----------------------------- | ------------------------ | ----------------------------: |
+| 4 GB nebo méně                | Méně než 5 GiB           |                       128 MiB |
+| 6 GB                          | Od 5 do méně než 7 GiB   |                       192 MiB |
+| 8 GB                          | Od 7 do méně než 10 GiB  |                       256 MiB |
+| 12 GB                         | Od 10 do méně než 14 GiB |                       384 MiB |
+| 16 GB nebo více               | 14 GiB nebo více         |                       512 MiB |
 
-If Butterfly can't detect the device's RAM, it uses 128 MiB.
+Pokud Butterfly nezjistí velikost paměti RAM, použije 128 MiB.
 
-To set your own limit, drag the slider or enter an exact value in MiB. **Extended range** lets you drag to higher values without changing the current selection. Choose **Automatic** to restore the recommended limit, then select **Save**.
+Vlastní limit nastavíte přetažením posuvníku nebo zadáním přesné hodnoty v MiB. Možnost **Rozšířený rozsah** zpřístupní na posuvníku vyšší hodnoty, aniž změní aktuální výběr. Doporučený limit obnovíte výběrem možnosti **Automaticky** a poté **Uložit**.
 
-## Inputs and View {#inputs-and-view}
+## Vstupy a zobrazení {#inputs-and-view}
 
-**Inputs** has separate Mouse, Touch, Keyboard, and Stylus pages. Assign tool activators and document actions, adjust input sensitivity, and use the pointer test to inspect input events. See [Shortcuts](../shortcuts/) and [Stylus support](../stylus-support/) for detailed controls.
+V části **Vstupy** jsou samostatné stránky pro myš, dotyk, klávesnici a stylus. Přiřaďte způsoby aktivace nástrojů a akce dokumentu, upravte citlivost vstupu a pomocí testu ukazatele zkontrolujte vstupní události. Podrobnosti o ovládání najdete v částech [Zkratky](../shortcuts/) a [Podpora stylusu](../stylus-support/).
 
-**View** changes the layout of the editor: zoom controls, properties panel, toolbar position and size, navigation rail, and navigator previews. Its Home section controls file thumbnails and whether file extensions are shown. These settings affect the interface across documents; the [Utilities camera tab](../utilities/#camera) changes the view of the current document.
+V části **Zobrazení** můžete upravit rozložení editoru: ovládání přiblížení, panel vlastností, polohu a velikost panelu nástrojů, navigační lištu a náhledy v navigátoru. V podčásti Domovská obrazovka nastavíte miniatury souborů a zobrazení přípon. Tato nastavení ovlivňují rozhraní ve všech dokumentech. Zobrazení aktuálního dokumentu upravíte na [kartě Kamera v Nástrojích](../utilities/#camera).
 
-**Camera controls** can be **Temporary on mobile** (the default), **Hidden**, **Temporary**, or **Always**. Temporary controls appear when you zoom or rotate and fade out after five seconds of inactivity. They stay visible while you interact with the controls or edit a value. Temporary on mobile keeps the controls always visible on larger screens. Choose their position, layout, and rotation display separately in View.
+Pro **Ovládání kamery** můžete zvolit **Dočasně na mobilu** (výchozí), **Skrýt**, **Dočasně** nebo **Vždy**. Dočasné ovládací prvky se zobrazí při přiblížení nebo otočení a po pěti sekundách nečinnosti postupně zmizí. Během používání ovládacích prvků nebo úpravy hodnoty zůstávají viditelné. Při volbě Dočasně na mobilu jsou ovládací prvky na větších obrazovkách viditelné stále. V části Zobrazení můžete zvlášť nastavit jejich polohu, rozložení a způsob zobrazení otočení.
 
-## Data and Connections {#data-and-connections}
+## Data a připojení {#data-and-connections}
 
-**Data** contains backup and data directory options, template and pack management, file export, and settings import, export, or reset. Before changing the data directory, see [Storage](../storage/#data-directory) for where Butterfly keeps documents and reusable assets.
+V části **Data** najdete zálohování, nastavení datové složky, správu šablon a balíčků, export souborů a možnosti importu, exportu nebo obnovení nastavení. Před změnou datové složky si v části [Úložiště](../storage/#data-directory) přečtěte, kam Butterfly ukládá dokumenty a opakovaně použitelné zdroje.
 
-**Connections** manages external storage on supported native platforms. Add a connection, choose the default connection, or open one to manage it. See [Remote storage](../storage/#remote) for the WebDAV setup steps and offline sync behavior. Connections are unavailable in the web app.
+V části **Připojení** můžete na podporovaných platformách v nativní aplikaci spravovat externí úložiště. Přidejte připojení, vyberte výchozí připojení nebo otevřete existující připojení a upravte ho. Nastavení WebDAV a fungování synchronizace offline popisuje část [Vzdálené úložiště](../storage/#remote). Ve webové aplikaci nejsou připojení dostupná.
 
-## Experiments and Logs
+## Experimenty a protokoly
 
-**Experiments** contains optional features that may change, including [Collaboration](../collaboration/). **Logs** provides diagnostic information when you need to investigate a problem or report a bug.
+V části **Experimenty** najdete volitelné funkce, které se mohou změnit, například [Spolupráci](../collaboration/). Část **Protokoly** obsahuje diagnostické údaje pro řešení potíží a hlášení chyb.

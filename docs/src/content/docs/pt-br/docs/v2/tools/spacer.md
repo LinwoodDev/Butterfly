@@ -1,11 +1,11 @@
 ---
-title: Spacer tool
+title: Ferramenta «Espaçador»
 ---
 
-With this tool you can add space between elements by dragging where you want to add space. Note that [Areas](../../areas) are not affected by this tool. Only their content is.
+Arraste no local onde pretende inserir espaço entre os elementos. A ferramenta não altera as [áreas](../../areas) em si. Só altera o conteúdo.
 
 ## Configuração
 
-| Propriedade | Padrão     | Descrição                                                                      |
-| ----------- | ---------- | ------------------------------------------------------------------------------ |
-| Direção     | Horizontal | Choose whether the tool adds space horizontally or vertically. |
+| Propriedade | Padrão     | Descrição                                                                           |
+| ----------- | ---------- | ----------------------------------------------------------------------------------- |
+| Direção     | Horizontal | Escolha se a ferramenta insere espaço na horizontal ou na vertical. |

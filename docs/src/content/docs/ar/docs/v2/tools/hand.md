@@ -1,5 +1,5 @@
 ---
-title: Hand tool
+title: أداة «اليد»
 ---
 
-With this tool you can move on the page.
+تتيح لك هذه الأداة التنقل في الصفحة.

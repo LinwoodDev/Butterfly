@@ -1,69 +1,69 @@
 ---
-title: Pen tool
+title: Toll
 ---
 
-With this tool you can draw strokes on the infinite canvas!
+Ezzel az eszközzel vonásokat rajzolhat a végtelen vászonra!
 
-Strokes are the lines that you draw using the pen.
+A vonások a tollal rajzolt vonalak.
 
-Choose a solid color, gradient, image, or SVG for the stroke and fill in the tool properties. See [Paints](../../paints/) for the settings of each type.
+Az eszköz tulajdonságainál válasszon egyszínű festést, színátmenetet, képet vagy SVG-t a körvonalhoz és a kitöltéshez. Az egyes típusok beállításait a [Festés](../../paints/) részben találja.
 
-This tool has many properties, as you can make a highlighter using the pen tool!
+A Toll eszköznek számos tulajdonsága van, így akár szövegkiemelőt is készíthet belőle!
 
-## How to ~~Pen~~ Highlighter
+## A ~~toll~~ szövegkiemelő használata
 
-The pen tool can be used as a highlighter if you want!
+Igény szerint a Toll eszközt szövegkiemelőként is használhatja!
 
-### Follow these steps or the video below
+### Kövesse a lépéseket, vagy nézze meg az alábbi videót
 
-First, add a new pen tool into the toolbar
+Először adjon hozzá egy új Toll eszközt az eszköztárhoz
 
-1. Press the + button in the toolbar!
-2. Add a pen
-3. Hold the new pen icon to move it
-   - Note: when moving any tool, make sure to modify the settings in the behaviors tab to make sure
-     the correct tool is activated for each input
+1. Nyomja meg a + gombot az eszköztáron!
+2. Adjon hozzá egy tollat
+3. Az új toll áthelyezéséhez tartsa nyomva az ikonját
+   - Megjegyzés: eszköz áthelyezésekor módosítsa a Viselkedés lap beállításait, hogy
+     minden bevitelnél a megfelelő eszköz váljon aktívvá
 
-Then, modify the new pen
+Ezután módosítsa az új tollat
 
-1. Open the properties panel of the new pen by pressing it again
-2. Rename the pen by double tapping the tool's name.
-3. After renaming the pen to highlighter, change the icon to match the highlighter look by pressing
-   the icon
+1. Az új toll ismételt megnyomásával nyissa meg a tulajdonságpanelt
+2. A toll átnevezéséhez koppintson duplán az eszköz nevére.
+3. Miután átnevezte a tollat szövegkiemelőre, nyomja meg az ikont, és cserélje le
+   a szövegkiemelő ikonjára
 
-Finally, after modifying the tool's appearance. It's time to modify the properties!
+Ezzel elkészült az eszköz megjelenésének módosítása. Most következhetnek a tulajdonságok!
 
-1. Change the stroke width to a big number, for example, 50.
-   Highlighters have big strokes after all
-2. Set thinning to 0.  
-   Highlighters don't have variable stroke width.
-3. Also set the smoothing to 0.  
-   Smoothing is something that highlighters never make.
-4. Set the streamline to MAX (1)  
-   to make the highlighter's strokes look more like lines :]
-5. Change the [paint alpha](../../paints/#solid-color) to 50 or similar.
-   this makes sure the strokes under the highlighting are visible.
+1. Állítsa a vonalvastagságot nagy értékre, például 50-re.
+   Elvégre a szövegkiemelő vastag vonalakat húz
+2. Állítsa a vékonyítást 0-ra.
+   A szövegkiemelő vonalvastagsága állandó.
+3. A simítást is állítsa 0-ra.
+   A szövegkiemelők nem simítják a vonásokat.
+4. Állítsa a vonalvezetés stabilizálását a legnagyobb értékre (1),
+   hogy a szövegkiemelő egyenesebb vonalakat húzzon :]
+5. Állítsa a [festés alfaértékét](../../paints/#solid-color) 50-re vagy hasonló értékre.
+   így láthatók maradnak a kiemelés alatti vonások.
 
-### This video demonstrates how to apply the guide above
+### A videó a fenti lépéseket mutatja be
 
 <video controls width="600">
   <source src="/vid/How2Highlighter.mp4" type="video/mp4" />
-  
-  Your browser does not support the video tag.
+
+  A böngészője nem támogatja a videócímkét.
 </video>
 
-**Congratulations, you now have a highlighter!**
+**Gratulálunk, elkészült a szövegkiemelője!**
 
-## Configuration
+## Beállítások
 
-|            Property |                                 Default                                | Leírás                                                                                                                                  |
-| ------------------: | :--------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
-| Függőleges nagyítás |                                  false                                 | This will change the stroke width based on the zoom level.                                                              |
-|       Combine paths |                                  false                                 | This will merge all strokes it touches into one path                                                                                    |
-|    Forma felismerés | false (Delay: 0.5s) | This will try to detect shapes while drawing. If a shape is detected, it will be replaced by the shape. |
-|           Vastagság |                                    5                                   | The width of the stroke                                                                                                                 |
-|          Vékonyítás |                           0.4                          | This effect of pressure on the stroke size                                                                                              |
-|             Simítás |                           0.5                          | This will smooth the edges of the stroke.                                                                               |
-|         Letisztítás |                           0.3                          | How much the pen will follow the movement of the mouse.                                                                 |
-|              Stroke |                 Solid Color (Black)                 | [Paint](../../paints/) used along the pen path.                                                                         |
-|            Kitöltés |              Solid Color (Transparent)              | [Paint](../../paints/) used inside an enclosed path.                                                                    |
+|       Tulajdonság |                        Alapértelmezett                        | Leírás                                                                                                                                       |
+| ----------------: | :-----------------------------------------------------------: | :------------------------------------------------------------------------------------------------------------------------------------------- |
+|     Nagyításfüggő |                             false                             | A nagyítás mértékétől függően módosítja a vonalvastagságot.                                                                  |
+| Görbék egyesítése |                             false                             | Az összes érintett vonást egyetlen útvonalba egyesíti                                                                                        |
+| Alakzatfelismerés | false (késleltetés: 0,5 s) | Rajzolás közben megpróbálja felismerni az alakzatokat. Felismeréskor a rajzot a megfelelő alakzatra cseréli. |
+|         Vastagság |                               5                               | Vastagság                                                                                                                                    |
+|        Vékonyítás |                      0.4                      | A nyomás hatása a vonalvastagságra                                                                                                           |
+|           Simítás |                      0.5                      | Kisimítja a vonás széleit.                                                                                                   |
+| Vonalstabilizálás |                      0.3                      | Milyen szorosan kövesse a toll az egér mozgását.                                                                             |
+|         Tollvonás |              Egyszínű (fekete)             | A toll útvonala mentén alkalmazott [festés](../../paints/).                                                                  |
+|          Kitöltés |             Egyszínű (átlátszó)            | A zárt útvonalon belül alkalmazott [festés](../../paints/).                                                                  |

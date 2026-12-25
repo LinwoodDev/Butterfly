@@ -2,58 +2,58 @@
 title: การตั้งค่า
 ---
 
-Open **Settings** with the gear button on the Home view or from the Butterfly menu in a document. Use the search field to find a setting by name. Many settings pages also have a reset action for returning that section to its defaults.
+เปิด **การตั้งค่า** ด้วยปุ่มเฟืองบนหน้าหลักหรือจากเมนู Butterfly ภายในเอกสาร ใช้ช่องค้นหาเพื่อหาการตั้งค่าตามชื่อ หน้าการตั้งค่าหลายหน้ายังมีปุ่มรีเซ็ตเพื่อคืนค่าเริ่มต้นของส่วนนั้น
 
-## General and Personalization
+## ทั่วไปและการปรับแต่งส่วนบุคคล
 
-**General** shows the current version and links to release notes, support, source code, and project information. **Personalization** controls the app's theme, design, language, interface density, high contrast mode, and the native title bar where available.
+**ทั่วไป** แสดงเวอร์ชันปัจจุบันและลิงก์ไปยังบันทึกประจำรุ่น การสนับสนุน ซอร์สโค้ด และข้อมูลโครงการ **การปรับแต่งส่วนบุคคล** ใช้กำหนดธีม การออกแบบ ภาษา ความหนาแน่นของส่วนติดต่อ โหมดความเปรียบต่างสูง และแถบชื่อเรื่องของระบบหากรองรับ
 
-Use **Copy system information** to copy the Butterfly version, available device and operating system details, and reported RAM. **Report a bug** lets you review these details and choose whether to include them in the GitHub form. The **Relevant log output** field includes system details, the current error and stack trace when available, and up to three warnings or errors from the last five minutes. Long entries are shortened. Remove private details from the preview before opening GitHub. The link sends the included details to Linwood and GitHub.
+ใช้ **คัดลอกข้อมูลระบบ** เพื่อคัดลอกเวอร์ชัน Butterfly รายละเอียดอุปกรณ์และระบบปฏิบัติการที่มี และ RAM ที่รายงาน **รายงานข้อผิดพลาด** ให้คุณตรวจสอบรายละเอียดเหล่านี้และเลือกว่าจะรวมไว้ในแบบฟอร์ม GitHub หรือไม่ ช่อง **บันทึกเหตุการณ์ที่เกี่ยวข้อง** มีรายละเอียดระบบ ข้อผิดพลาดปัจจุบันและลำดับการเรียกหากมี รวมถึงคำเตือนหรือข้อผิดพลาดจากห้านาทีล่าสุดไม่เกินสามรายการ รายการที่ยาวจะถูกย่อ ลบข้อมูลส่วนตัวออกจากตัวอย่างก่อนเปิด GitHub ลิงก์จะส่งรายละเอียดที่แนบไปยัง Linwood และ GitHub
 
 ## พฤติกรรม
 
-Choose whether Butterfly saves automatically, saves after a delay, keeps a visible Save button, or requires manual saving. If you choose delayed autosave, set the delay here too. You can also choose what opens at startup and whether the app starts in full screen.
+เลือกว่าจะให้ Butterfly บันทึกอัตโนมัติ หน่วงเวลาก่อนบันทึก แสดงปุ่มบันทึกไว้ หรือต้องบันทึกด้วยตัวเอง หากเลือกหน่วงเวลาก่อนบันทึกอัตโนมัติ ให้ตั้งเวลาหน่วงที่นี่ด้วย คุณยังเลือกสิ่งที่จะเปิดเมื่อเริ่มแอปและเลือกว่าจะเริ่มในโหมดเต็มหน้าจอหรือไม่
 
-The **Document states** page under Behaviors controls which editor state Butterfly remembers between sessions. It can remember the current page, camera position, locks, selected tool, navigator, layers, and areas. These are view and editing preferences; they are separate from the document content itself.
+หน้า **สถานะเอกสาร** ในส่วนพฤติกรรมใช้กำหนดสถานะตัวแก้ไขที่ Butterfly จดจำระหว่างเซสชัน จดจำหน้าปัจจุบัน ตำแหน่งกล้อง ค่าล็อก เครื่องมือที่เลือก ตัวนำทาง เลเยอร์ และพื้นที่ได้ ค่าเหล่านี้เป็นการตั้งค่ามุมมองและการแก้ไขซึ่งแยกจากเนื้อหาเอกสาร
 
-**Automatic thumbnail framing** chooses how **Update thumbnail on close** captures the last active page. **Whole page content** is the default and fits all visible content into the thumbnail. Choose **Last viewport** to capture the view you left on screen. Automatic updates start enabled for newly created documents; manually capturing a thumbnail disables them for that document.
+**การจัดกรอบภาพขนาดย่ออัตโนมัติ** กำหนดวิธีที่ **อัปเดตภาพขนาดย่อเมื่อปิด** จับภาพหน้าที่ใช้งานล่าสุด **เนื้อหาทั้งหน้า** เป็นค่าเริ่มต้นที่ย่อเนื้อหาที่มองเห็นทั้งหมดให้พอดีกับภาพขนาดย่อ เลือก **กรอบมุมมองล่าสุด** เพื่อจับภาพมุมมองที่แสดงบนหน้าจอก่อนปิด เอกสารใหม่จะเปิดการอัปเดตอัตโนมัติไว้ หากจับภาพขนาดย่อเอง การอัปเดตอัตโนมัติของเอกสารนั้นจะปิดลง
 
-**Collaboration options** sets the default toolbar, page, area, cursor, and live preview behavior for new [collaboration sessions](../collaboration/#collaboration-options).
+**ตัวเลือกการทำงานร่วมกัน** กำหนดพฤติกรรมเริ่มต้นของแถบเครื่องมือ หน้า พื้นที่ เคอร์เซอร์ และตัวอย่างสดสำหรับ[เซสชันการทำงานร่วมกัน](../collaboration/#collaboration-options)ใหม่
 
-Other Behavior settings control canvas navigation, rendering, and how imported material is placed. For example, **Spread to pages** affects page based imports, while **Image scale** changes the size used for imported images.
+การตั้งค่าพฤติกรรมอื่นควบคุมการเลื่อนบนผืนผ้าใบ การเรนเดอร์ และวิธีวางเนื้อหาที่นำเข้า ตัวอย่างเช่น **กระจายไปยังหน้า** มีผลกับการนำเข้าแบบแบ่งหน้า ส่วน **อัตราขยายรูปภาพ** เปลี่ยนขนาดของภาพที่นำเข้า
 
-### Image cache size
+### ขนาดแคชรูปภาพ
 
-**Settings → Behaviors → Image cache size** limits how much memory Butterfly uses to cache images **per open document**. A larger cache can make scrolling through image-heavy notes smoother.
+**การตั้งค่า → พฤติกรรม → ขนาดแคชรูปภาพ** จำกัดหน่วยความจำที่ Butterfly ใช้เก็บแคชรูปภาพ**ต่อเอกสารที่เปิดอยู่** แคชที่ใหญ่ขึ้นอาจช่วยให้เลื่อนดูบันทึกที่มีภาพมากได้ลื่นไหลขึ้น
 
-By default, **Automatic** chooses a limit based on the RAM your device reports. This can be slightly less than the advertised capacity.
+โดยค่าเริ่มต้น **อัตโนมัติ** จะเลือกขีดจำกัดตาม RAM ที่อุปกรณ์รายงาน ค่านี้อาจน้อยกว่าความจุที่โฆษณาเล็กน้อย
 
-| Typical device RAM | Reported RAM       | Automatic limit per document |
-| ------------------ | ------------------ | ---------------------------: |
-| 4 GB or less       | Below 5 GiB        |                      128 MiB |
-| 6 GB               | 5 to under 7 GiB   |                      192 MiB |
-| 8 GB               | 7 to under 10 GiB  |                      256 MiB |
-| 12 GB              | 10 to under 14 GiB |                      384 MiB |
-| 16 GB or more      | 14 GiB or more     |                      512 MiB |
+| RAM โดยทั่วไปของอุปกรณ์ | RAM ที่ระบบรายงาน           | ขีดจำกัดอัตโนมัติต่อเอกสาร |
+| ----------------------- | --------------------------- | -------------------------: |
+| 4 GB หรือน้อยกว่า       | ต่ำกว่า 5 GiB               |                    128 MiB |
+| 6 GB                    | ตั้งแต่ 5 แต่ไม่ถึง 7 GiB   |                    192 MiB |
+| 8 GB                    | ตั้งแต่ 7 แต่ไม่ถึง 10 GiB  |                    256 MiB |
+| 12 GB                   | ตั้งแต่ 10 แต่ไม่ถึง 14 GiB |                    384 MiB |
+| 16 GB ขึ้นไป            | 14 GiB ขึ้นไป               |                    512 MiB |
 
-If Butterfly can't detect the device's RAM, it uses 128 MiB.
+หากตรวจหา RAM ของอุปกรณ์ไม่ได้ Butterfly จะใช้ 128 MiB
 
-To set your own limit, drag the slider or enter an exact value in MiB. **Extended range** lets you drag to higher values without changing the current selection. Choose **Automatic** to restore the recommended limit, then select **Save**.
+หากต้องการกำหนดขีดจำกัดเอง ให้ลากแถบเลื่อนหรือป้อนค่าเป็น MiB โดยตรง **ขยายช่วง** ช่วยให้ลากไปยังค่าที่สูงขึ้นได้โดยไม่เปลี่ยนค่าที่เลือกอยู่ เลือก **อัตโนมัติ** เพื่อคืนขีดจำกัดที่แนะนำ แล้วเลือก **บันทึก**
 
-## Inputs and View {#inputs-and-view}
+## อินพุตและมุมมอง {#inputs-and-view}
 
-**Inputs** has separate Mouse, Touch, Keyboard, and Stylus pages. Assign tool activators and document actions, adjust input sensitivity, and use the pointer test to inspect input events. See [Shortcuts](../shortcuts/) and [Stylus support](../stylus-support/) for detailed controls.
+**อินพุต** มีหน้าแยกสำหรับเมาส์ การสัมผัส แป้นพิมพ์ และปากกาสไตลัส กำหนดตัวเรียกใช้เครื่องมือและการกระทำในเอกสาร ปรับความไวอินพุต และใช้การทดสอบตัวชี้เพื่อตรวจสอบเหตุการณ์อินพุต ดูรายละเอียดการควบคุมได้ที่[ทางลัด](../shortcuts/)และ[การรองรับปากกาสไตลัส](../stylus-support/)
 
-**View** changes the layout of the editor: zoom controls, properties panel, toolbar position and size, navigation rail, and navigator previews. Its Home section controls file thumbnails and whether file extensions are shown. These settings affect the interface across documents; the [Utilities camera tab](../utilities/#camera) changes the view of the current document.
+**ดู** ใช้เปลี่ยนเค้าโครงตัวแก้ไข ทั้งตัวควบคุมการซูม แผงคุณสมบัติ ตำแหน่งและขนาดแถบเครื่องมือ แถบนำทางด้านข้าง และภาพตัวอย่างในตัวนำทาง ส่วนหน้าหลักใช้กำหนดภาพขนาดย่อของไฟล์และการแสดงนามสกุลไฟล์ การตั้งค่าเหล่านี้มีผลต่อส่วนติดต่อในทุกเอกสาร ส่วน[แท็บกล้องในยูทิลิตี](../utilities/#camera)จะเปลี่ยนมุมมองของเอกสารปัจจุบัน
 
-**Camera controls** can be **Temporary on mobile** (the default), **Hidden**, **Temporary**, or **Always**. Temporary controls appear when you zoom or rotate and fade out after five seconds of inactivity. They stay visible while you interact with the controls or edit a value. Temporary on mobile keeps the controls always visible on larger screens. Choose their position, layout, and rotation display separately in View.
+**ตัวควบคุมกล้อง** ตั้งเป็น **ชั่วคราวบนมือถือ** (ค่าเริ่มต้น) **ซ่อน** **ชั่วคราว** หรือ **เสมอ** ได้ ตัวควบคุมชั่วคราวจะปรากฏเมื่อซูมหรือหมุน แล้วจางหายหลังไม่มีการใช้งานห้าวินาที ตัวควบคุมจะยังปรากฏขณะใช้งานหรือแก้ไขค่า ตัวเลือกชั่วคราวบนมือถือจะแสดงตัวควบคุมตลอดเวลาบนหน้าจอขนาดใหญ่ เลือกตำแหน่ง เค้าโครง และการแสดงมุมหมุนแยกกันได้ในส่วนดู
 
-## Data and Connections {#data-and-connections}
+## ข้อมูลและการเชื่อมต่อ {#data-and-connections}
 
-**Data** contains backup and data directory options, template and pack management, file export, and settings import, export, or reset. Before changing the data directory, see [Storage](../storage/#data-directory) for where Butterfly keeps documents and reusable assets.
+**ข้อมูล** มีตัวเลือกการสำรองข้อมูลและไดเรกทอรีข้อมูล การจัดการแม่แบบและแพ็ก การส่งออกไฟล์ ตลอดจนการนำเข้า ส่งออก หรือรีเซ็ตการตั้งค่า ก่อนเปลี่ยนไดเรกทอรีข้อมูล ให้ดูตำแหน่งที่ Butterfly เก็บเอกสารและทรัพยากรที่ใช้ซ้ำได้ใน[การจัดเก็บ](../storage/#data-directory)
 
-**Connections** manages external storage on supported native platforms. Add a connection, choose the default connection, or open one to manage it. See [Remote storage](../storage/#remote) for the WebDAV setup steps and offline sync behavior. Connections are unavailable in the web app.
+**การเชื่อมต่อ** ใช้จัดการที่จัดเก็บภายนอกบนแพลตฟอร์มเนทีฟที่รองรับ เพิ่มการเชื่อมต่อ เลือกการเชื่อมต่อเริ่มต้น หรือเปิดการเชื่อมต่อเพื่อจัดการ ดูขั้นตอนตั้งค่า WebDAV และการซิงค์ออฟไลน์ได้ที่[ที่จัดเก็บระยะไกล](../storage/#remote) เว็บแอปไม่รองรับการเชื่อมต่อ
 
-## Experiments and Logs
+## การทดลองและบันทึกเหตุการณ์
 
-**Experiments** contains optional features that may change, including [Collaboration](../collaboration/). **Logs** provides diagnostic information when you need to investigate a problem or report a bug.
+**การทดลอง** รวมฟีเจอร์ที่เลือกเปิดได้และอาจเปลี่ยนแปลง เช่น [การทำงานร่วมกัน](../collaboration/) **บันทึกเหตุการณ์** มีข้อมูลวินิจฉัยสำหรับตรวจสอบปัญหาหรือรายงานข้อผิดพลาด

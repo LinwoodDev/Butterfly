@@ -1,297 +1,238 @@
 ---
-title: Importing from Microsoft OneNote
+title: 從 Microsoft OneNote 匯入
 ---
 
 :::note
-This feature is only available in Butterfly 2.6.0-beta.1 and later.
+此功能僅適用於 Butterfly 2.6.0-beta.1 及後續版本。
 :::
 
-Butterfly can convert Microsoft OneNote sections and packaged notebooks into
-Butterfly documents.
+Butterfly 可將 Microsoft OneNote 節和封裝的筆記本轉換為 Butterfly 文件。
 
-## Supported file types
+## 支援的檔案類型
 
-Butterfly supports these OneNote formats:
+Butterfly 支援下列 OneNote 格式：
 
-- `.one` — a single OneNote section
-- `.onepkg` — a packaged OneNote notebook containing multiple sections and
-  section groups
+- `.one` — 單一 OneNote 節
+- `.onepkg` — 封裝的 OneNote 筆記本，包含多個節和節群組
 
-For transferring an entire notebook, `.onepkg` is usually the most convenient
-format. Use `.one` when you only want to transfer one section.
+若要移轉整本筆記本，使用 `.onepkg` 格式通常最方便。若只想移轉一個節，請使用 `.one`。
 
-Butterfly does not currently import loose `.onetoc2` files or a ZIP file
-downloaded from OneNote for the web directly.
+Butterfly 目前無法直接匯入單獨的 `.onetoc2` 檔案或從 OneNote 網頁版下載的 ZIP 檔。
 
 :::note
-Keep the original OneNote files until you have reviewed the imported document.
-Importing is a conversion, and some OneNote features cannot be represented
-exactly in Butterfly.
+檢查完匯入的文件之前，請保留原始 OneNote 檔案。匯入時會轉換格式，因此 Butterfly 可能無法完整呈現 OneNote 的部分功能。
 :::
 
-## Exporting from the OneNote desktop app
+## 從 OneNote 桌面應用程式匯出
 
-The instructions below apply to the OneNote desktop application on Windows,
-as included with Microsoft 365 and recent desktop versions of Microsoft
-Office.
+以下說明適用於 Microsoft 365 和較新版 Microsoft Office 桌面版所包含的 Windows 版 OneNote 桌面應用程式。
 
-Before exporting, allow OneNote to finish synchronizing the notebook. This is
-especially important for notebooks stored in OneDrive or SharePoint.
+匯出前，請等候 OneNote 完成筆記本同步。如果筆記本儲存在 OneDrive 或 SharePoint，這個步驟尤其重要。
 
-### Exporting an entire notebook
+### 匯出整本筆記本
 
-1. Open the notebook in the OneNote desktop application.
-2. Select **File** in the upper-left corner.
-3. Select **Export**.
-4. Under **Export Current**, select **Notebook**.
-5. Under **Select Format**, select **OneNote Package (`*.onepkg`)**.
-6. Select **Export**.
-7. Choose a local folder and enter a name for the exported file.
-8. Select **Save**.
+1. 在 OneNote 桌面應用程式中開啟筆記本。
+2. 選取左上角的**檔案**。
+3. 選取**匯出**。
+4. 在**匯出目前項目**下，選取**筆記本**。
+5. 在**選取格式**下，選取 **OneNote 套件 (`*.onepkg`)**。
+6. 選取**匯出**。
+7. 選擇本機資料夾，然後輸入匯出檔案的名稱。
+8. 選取**儲存**。
 
-You can now import the resulting `.onepkg` file into Butterfly.
+現在可以將產生的 `.onepkg` 檔案匯入 Butterfly。
 
-The package contains the notebook's sections and section groups. Butterfly
-uses this structure when naming and organizing the imported pages.
+此套件包含筆記本中的節和節群組。 Butterfly 會依照這個結構為匯入的頁面命名並整理頁面。
 
 :::note
-The available formats can differ between OneNote versions. If **OneNote
-Package (`*.onepkg`)** is not shown, export the sections separately as `.one`
-files using the instructions below.
+不同版本的 OneNote 提供的格式可能不同。如果沒有 **OneNote 套件 (`*.onepkg`)** 選項，請依照下列說明，將各節分別匯出為 `.one` 檔案。
 :::
 
-### Exporting a single section
+### 匯出單一節
 
-1. Open the notebook in the OneNote desktop application.
+1. 在 OneNote 桌面應用程式中開啟筆記本。
 
-2. Select the section that you want to export.
+2. 選取要匯出的節。
 
-3. Select **File**.
+3. 選取**檔案**。
 
-4. Select **Export**.
+4. 選取**匯出**。
 
-5. Under **Export Current**, select **Section**.
+5. 在**匯出目前項目**下，選取**節**。
 
-6. Under **Select Format**, select **OneNote Section (`*.one`)**.
+6. 在**選取格式**下，選取 **OneNote 節 (`*.one`)**。
 
-   Depending on your OneNote version, this option may be named
-   **OneNote 2010–2016 Section (`*.one`)**.
+   在某些版本的 OneNote 中，這個選項可能稱為 **OneNote 2010–2016 節 (`*.one`)**。
 
-7. Select **Export**.
+7. 選取**匯出**。
 
-8. Choose a local folder and enter a name for the section.
+8. 選擇本機資料夾，然後輸入節的名稱。
 
-9. Select **Save**.
+9. 選取**儲存**。
 
-Repeat these steps for every section that you want to move to Butterfly.
+針對要移轉到 Butterfly 的每個節，重複上述步驟。
 
-Exporting sections individually does not preserve the complete notebook
-hierarchy in one file. Each `.one` file is imported separately.
+分別匯出各節時，無法在單一檔案中保留筆記本的完整階層結構。每個 `.one` 檔案都要分別匯入。
 
-### Do not export as PDF for a OneNote import
+### 若要匯入 OneNote 內容，請勿匯出為 PDF
 
-The OneNote export screen also offers formats such as PDF and XPS. These
-formats contain a rendered copy of the pages rather than their original
-OneNote structure.
+OneNote 的匯出畫面也提供 PDF、XPS 等格式。這些格式僅保留頁面的呈現結果，不會保留原始的 OneNote 結構。
 
-Choose `.one` or `.onepkg` when you want Butterfly to convert editable content
-such as text, handwriting, images, tables, and attachments.
+如果希望 Butterfly 轉換文字、手寫筆跡、圖片、表格和附加檔案等可編輯內容，請選擇 `.one` 或 `.onepkg`。
 
-Use PDF import only when a visual, non-editable representation of the OneNote
-pages is sufficient.
+只有在需要檢視 OneNote 頁面而無須編輯時，才建議使用 PDF 匯入功能。
 
-## Alternative: downloading a notebook from OneNote for the web
+## 另一種方式：從 OneNote 網頁版下載筆記本
 
-Microsoft also provides a notebook download through OneNote for the web.
+Microsoft 也提供透過 OneNote 網頁版下載筆記本的功能。
 
-This method is currently limited to notebooks stored in a personal OneDrive
-account. It is not available for notebooks stored in a work or school
-OneDrive account or in SharePoint.
+這個方法目前僅適用於儲存在個人 OneDrive 帳戶中的筆記本。如果筆記本儲存在公司或學校的 OneDrive 帳戶或 SharePoint，就無法使用這個方法。
 
-1. Open OneNote for the web in a browser.
-2. Find the notebook in the notebook list.
-3. Right-click the notebook.
-4. Select **Export notebook**.
-5. Confirm the export.
-6. Wait for the notebook to be downloaded.
-7. Extract the downloaded ZIP archive.
+1. 在瀏覽器中開啟 OneNote 網頁版。
+2. 在筆記本清單中找到所需的筆記本。
+3. 在筆記本上按一下滑鼠右鍵。
+4. 選取**匯出筆記本**。
+5. 確認匯出。
+6. 等候筆記本下載完成。
+7. 解壓縮下載的 ZIP 檔。
 
-The extracted notebook usually contains individual `.one` section files and
-an `.onetoc2` table-of-contents file.
+解壓縮後的筆記本通常包含各節的 `.one` 檔案和一個 `.onetoc2` 目錄檔。
 
-Butterfly cannot currently import the downloaded ZIP archive or the
-`.onetoc2` file directly. Import the contained `.one` section files one at a
-time.
+Butterfly 目前無法直接匯入下載的 ZIP 壓縮檔或 `.onetoc2` 檔案。請逐一匯入其中的 `.one` 節檔案。
 
-For a complete notebook import that preserves more of its hierarchy, prefer a
-`.onepkg` export from the Windows desktop application when that option is
-available.
+若要匯入整本筆記本並盡可能保留其階層結構，建議優先使用 Windows 桌面應用程式中的 `.onepkg` 匯出選項（如有）。
 
-## Importing the file into Butterfly
+## 將檔案匯入 Butterfly
 
-1. Open Butterfly.
-2. Open an existing Butterfly document or create a new one.
-3. Open the **Add** dialog.
-4. Select **OneNote**.
-5. Choose the exported `.one` or `.onepkg` file.
-6. Wait while Butterfly reads and converts the file.
-7. Complete any dialogs concerning embedded XPS printouts.
-8. Review the imported pages.
+1. 開啟 Butterfly。
+2. 開啟現有的 Butterfly 文件或建立新文件。
+3. 開啟**新增**對話方塊。
+4. 選取**OneNote**。
+5. 選取匯出的 `.one` 或 `.onepkg` 檔案。
+6. 等候 Butterfly 讀取並轉換檔案。
+7. 如果出現有關內嵌 XPS 列印成品的對話方塊，請依照提示完成操作。
+8. 檢查匯入的頁面。
 
-A `.one` file imports one section. A `.onepkg` file can contain multiple
-sections and section groups.
+每個 `.one` 檔案可匯入一個節。一個 `.onepkg` 檔案可包含多個節和節群組。
 
-Butterfly creates a page for each supported OneNote page and attempts to
-preserve supported content, including:
+Butterfly 會為每個支援的 OneNote 頁面建立一個頁面，並嘗試保留下列支援的內容：
 
-- Text and basic rich-text formatting
-- Handwriting and ink strokes
-- Images
-- Tables
-- Attached files
-- Printed document pages, when their XPS data can be converted to PDF
+- 文字和基本的文字格式
+- 手寫內容和筆墨筆劃
+- 圖片
+- 表格
+- 附加檔案
+- XPS 資料可轉換為 PDF 的文件列印頁面
 
-Section and section-group names are used as part of the imported Butterfly
-page paths.
+匯入 Butterfly 的頁面路徑會包含節和節群組的名稱。
 
-## Import limitations
+## 匯入限制
 
-OneNote and Butterfly use different document models. The importer therefore
-cannot guarantee a pixel-perfect or fully editable copy of every page.
+OneNote 和 Butterfly 使用不同的文件模型。因此，匯入工具無法保證每個頁面的外觀都與原稿完全一致，或所有內容都可編輯。
 
-After importing, check in particular:
+匯入後，請特別檢查下列內容：
 
-- Text positioning and wrapping
-- Fonts that are not installed on the current device
-- Complex formatting
-- Tables and nested content
-- Equations and uncommon OneNote objects
-- Embedded files
-- Page backgrounds
-- Printed documents
-- Internal links between OneNote pages
-- Password-protected or encrypted sections
+- 文字位置和換行
+- 目前裝置上未安裝的字型
+- 複雜的格式
+- 表格和巢狀內容
+- 方程式和較少見的 OneNote 物件
+- 內嵌檔案
+- 頁面背景
+- 列印文件
+- OneNote 頁面之間的內部連結
+- 受密碼保護或已加密的節
 
-Unsupported or unknown OneNote objects may be omitted. Parser warnings may
-also be stored with the imported document or page.
+不支援或無法辨識的 OneNote 物件可能會被略過。剖析時產生的警告也可能與匯入的文件或頁面一併儲存。
 
-For large notebooks, importing can take some time. Notebooks containing many
-images, attachments, or printed documents also require more memory and disk
-space.
+匯入大型筆記本可能需要一些時間。包含大量圖片、附加檔案或列印文件的筆記本也需要更多記憶體和磁碟空間。
 
-## Printed documents and XPS files
+## 列印文件與 XPS 檔案
 
-OneNote may store inserted file printouts as XPS files. Butterfly displays
-these printouts as PDF elements, so the XPS data must first be converted to
-PDF.
+OneNote 可能會將插入的檔案列印成品儲存為 XPS 檔案。 Butterfly 會以 PDF 元素的形式顯示這些列印成品，因此必須先將 XPS 資料轉換為 PDF。
 
-### Automatic conversion
+### 自動轉換
 
-On native desktop platforms, Butterfly first tries to run the following
-command:
+在桌面版原生應用程式中，Butterfly 會先嘗試執行下列指令：
 
 ```text
 xpstopdf
 ```
 
-Automatic conversion only works when `xpstopdf` is installed and available
-through the system's `PATH`.
+必須先安裝 `xpstopdf`，且系統能透過 `PATH` 找到此程式，才能自動轉換。
 
-When the command is missing or conversion fails, Butterfly opens the manual
-conversion workflow.
+如果找不到指令或轉換失敗，Butterfly 會引導你手動轉換。
 
-Automatic XPS conversion is unavailable in the web version of Butterfly.
+Butterfly 網頁版不支援自動轉換 XPS。
 
-### Manual conversion
+### 手動轉換
 
-When Butterfly asks you to convert an XPS printout manually:
+當 Butterfly 提示你手動轉換 XPS 列印成品時：
 
-1. Select **Convert manually**.
-2. Select **Export XPS**.
-3. Save the exported `.xps` file somewhere you can find it.
-4. Convert the XPS file to PDF using an external application.
-5. Return to Butterfly.
-6. Select **Select converted PDF**.
-7. Select the corresponding PDF file.
+1. 選取**手動轉換**。
+2. 選取**匯出 XPS**。
+3. 將匯出的 `.xps` 檔案儲存在容易找到的位置。
+4. 使用其他應用程式將 XPS 檔案轉換為 PDF。
+5. 返回 Butterfly。
+6. 按一下**選取轉換後的 PDF**。
+7. 選取對應的 PDF 檔案。
 
-Butterfly verifies that the selected file appears to be a valid PDF before
-continuing the import.
+Butterfly 會先檢查選取的檔案是否為有效的 PDF，再繼續匯入。
 
-Canceling the file picker returns to the conversion dialog and does not cancel
-the complete OneNote import.
+在檔案選擇器中取消選取只會返回轉換對話方塊，不會取消整個 OneNote 匯入作業。
 
-You can also choose:
+也可以選取：
 
-- **Skip this file** — omit only the current printout
-- **Skip all XPS files** — omit all remaining XPS printouts while importing
-  the rest of the notebook
-- **Export XPS again** — save another copy of the current XPS file
+- **略過此檔案** — 僅略過目前的列印成品
+- **略過所有 XPS 檔案** — 略過其餘的 XPS 列印成品，繼續匯入筆記本中的其他內容
+- **再次匯出 XPS** — 另存一份目前 XPS 檔案的複本
 
-Skipping an XPS printout does not skip the OneNote page or cancel the remaining
-notebook import. Only the affected printed document is omitted.
+略過 XPS 列印成品不會略過所在的 OneNote 頁面，也不會取消匯入筆記本的其餘內容。只會略過受影響的列印文件。
 
-:::caution[MuPDF and OneNote XPS files]
-MuPDF cannot handle the XPS files produced or embedded by OneNote correctly.
+:::caution[MuPDF 與 OneNote XPS 檔案]
+MuPDF 無法正確處理 OneNote 產生或內嵌的 XPS 檔案。
 
-Do not use MuPDF-based tools, including `mutool`, to convert these files.
-Use a different XPS-to-PDF converter.
+請勿使用以 MuPDF 為基礎的工具（包括 `mutool`）轉換這些檔案。請改用其他 XPS 轉 PDF 工具。
 :::
 
-When several OneNote printout pages refer to the same XPS document, Butterfly
-reuses the converted PDF instead of asking for the same conversion repeatedly.
+如果多個 OneNote 列印頁面參照同一份 XPS 文件，Butterfly 會重複使用已轉換的 PDF，不會多次要求轉換。
 
-## Troubleshooting
+## 疑難排解
 
-### The OneNote option is missing in Butterfly
+### 在 Butterfly 中找不到 OneNote 選項
 
-Make sure you are using a Butterfly version that includes OneNote import
-support. The importer accepts files ending in `.one` and `.onepkg`.
+請確認目前版本的 Butterfly 支援匯入 OneNote 檔案。匯入工具支援副檔名為 `.one` 和 `.onepkg` 的檔案。
 
-### OneNote does not offer a `.onepkg` format
+### OneNote 未提供 `.onepkg` 格式
 
-The available export formats depend on the OneNote edition and account
-configuration.
+可用的匯出格式取決於 OneNote 版本和帳戶設定。
 
-Export each section as a `.one` file instead. For personal OneDrive notebooks,
-you can also download the notebook through OneNote for the web, extract the
-archive, and import its `.one` files separately.
+請改為將各節分別匯出為 `.one` 檔案。若筆記本儲存在個人 OneDrive 中，也可以從 OneNote 網頁版下載筆記本，解壓縮後分別匯入其中的 `.one` 檔案。
 
-### Butterfly asks for `xpstopdf`
+### Butterfly 提示需要 `xpstopdf`
 
-The notebook contains one or more printed documents stored as XPS.
+筆記本中有一份或多份列印文件以 XPS 格式儲存。
 
-Install `xpstopdf` and ensure that it is available through `PATH`, or use the
-manual conversion workflow.
+請安裝 `xpstopdf` 並確認系統可透過 `PATH` 找到它，或改用手動轉換。
 
-### The converted PDF is rejected
+### 轉換後的 PDF 未通過驗證
 
-Make sure you selected the actual converted PDF rather than the original XPS
-file or a renamed file.
+請確認選取的是實際轉換後的 PDF，而非原始 XPS 檔案或僅重新命名的檔案。
 
-Changing a filename from `.xps` to `.pdf` does not convert the document.
+光是將副檔名從 `.xps` 改為 `.pdf` 並不會轉換文件。
 
-### A printout is missing after import
+### 匯入後缺少列印成品
 
-The XPS conversion may have failed or the file may have been skipped. Import
-the notebook again and provide a converted PDF when Butterfly displays the
-conversion dialog.
+可能是 XPS 轉換失敗，或是略過了該檔案。請重新匯入筆記本，並在 Butterfly 顯示轉換對話方塊時提供轉換後的 PDF。
 
-### Some content is missing or formatted differently
+### 部分內容遺失或格式不同
 
-The object may not yet be supported by the OneNote parser or by Butterfly's
-document model. Keep the original OneNote notebook and compare it with the
-imported result.
+OneNote 剖析器或 Butterfly 的文件模型可能尚未支援該物件。請保留原始 OneNote 筆記本，以便與匯入結果比對。
 
-## Acknowledgements
+## 致謝
 
-Butterfly's OneNote import uses Dart and Flutter bindings based on
-[onenote.rs](https://github.com/msiemens/onenote.rs), an open-source Microsoft
-OneNote file parser implemented in Rust.
+Butterfly 的 OneNote 匯入功能使用以 [onenote.rs](https://github.com/msiemens/onenote.rs) 為基礎的 Dart 和 Flutter 繫結。此專案是以 Rust 撰寫的開放原始碼 Microsoft OneNote 檔案剖析器。
 
-Special thanks to Matthias Siemens and all contributors to `onenote.rs` for
-their work on understanding and implementing the OneNote file formats.
-Without their project, native OneNote file import in Butterfly would not be
-possible.
+特別感謝 Matthias Siemens 和 `onenote.rs` 的所有貢獻者為研究與實作 OneNote 檔案格式所付出的心力。有了他們的專案，Butterfly 才能原生支援匯入 OneNote 檔案。
 
-`onenote.rs` is an independent open-source project and is not affiliated with
-or endorsed by Microsoft.
+`onenote.rs` 是獨立的開放原始碼專案，與 Microsoft 無關，也未獲得 Microsoft 的背書。

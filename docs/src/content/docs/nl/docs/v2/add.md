@@ -2,22 +2,22 @@
 title: Toevoegen
 ---
 
-The **Add** button in the document toolbar opens a searchable catalog of tools and imports. Search by name, use the category sections, or filter by pack to find an item. You can mark tools as favorites so they appear together at the top of the catalog.
+De knop **Toevoegen** op de documentwerkbalk opent een doorzoekbare catalogus met gereedschappen en importopties. Zoek op naam, blader door de categorieën of filter op pakket. Markeer gereedschappen als favoriet om ze bovenaan de catalogus te groeperen.
 
-## Add a tool
+## Gereedschap toevoegen
 
-Choose a tool to place it on the toolbar. Most tools become active immediately. Select the active tool again to open its properties. Drag tools on the toolbar to reorder them. See the [tool overview](../tools/) for how tools work and the individual tool guides for their settings.
+Kies een gereedschap om het aan de werkbalk toe te voegen. De meeste gereedschappen zijn meteen actief. Selecteer het actieve gereedschap opnieuw om de eigenschappen te openen. Sleep gereedschappen op de werkbalk om ze te herschikken. Het [gereedschapsoverzicht](../tools/) beschrijft de werking. De afzonderlijke handleidingen leggen de instellingen uit.
 
-The catalog groups tools by what they do:
+De catalogus groepeert gereedschappen op functie:
 
-- **Normal tools** draw or edit content on the canvas.
-- **Surface tools** create shapes, textures, [tables](../tools/table/), and other rectangular content.
-- **View tools** change how you interact with the canvas.
-- **Import tools** bring content into the document. See [Importing](../importing/).
-- **Action tools** run when selected, such as Undo or Redo. Use the play button on a catalog item to run it once without adding it to the toolbar.
+- **Gewone gereedschappen** tekenen of bewerken inhoud op het canvas.
+- **Oppervlaktegereedschappen** maken vormen, texturen, [tabellen](../tools/table/) en andere rechthoekige inhoud.
+- **Weergavegereedschappen** veranderen hoe je met het canvas werkt.
+- **Importgereedschappen** voegen inhoud toe aan het document. Zie [Importeren](../importing/).
+- **Actiegereedschappen** zoals Ongedaan maken en Opnieuw werken direct bij selectie. Klik bij een item op de afspeelknop om het eenmalig uit te voeren zonder het aan de werkbalk toe te voegen.
 
-Tools can also come from [packs](../pack/), so the available presets can differ between documents and installations.
+Gereedschappen kunnen ook uit [pakketten](../pack/) komen. Beschikbare voorinstellingen verschillen daarom per document en installatie.
 
-## Import content
+## Inhoud importeren
 
-The Import section offers file, OneNote, and camera entries when available on your device. Select an entry to import once, or use its pin button to add a reusable import tool to the toolbar. Available file formats and what happens after import are covered in [Importing](../importing/).
+Onder Importeren vind je bestanden, OneNote en de camera als je apparaat die ondersteunt. Selecteer een optie om één keer te importeren of klik op de punaise om het importgereedschap aan de werkbalk vast te maken. Zie [Importeren](../importing/) voor de ondersteunde bestandsindelingen en wat er na de import gebeurt.

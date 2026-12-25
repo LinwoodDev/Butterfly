@@ -3,7 +3,7 @@
   "@open": {
     "description": "Open a file or dialog"
   },
-  "revealInFileExplorer": "Reveal in file explorer",
+  "revealInFileExplorer": "Prikaži u upravljaču datoteka",
   "@revealInFileExplorer": {
     "description": "Reveal a file or folder in the operating system's file explorer"
   },
@@ -14,17 +14,17 @@
   "lightTheme": "Svetla tema",
   "systemTheme": "Koristi podrazumevanu sistemsku temu",
   "view": "Prikaz",
-  "contentViewport": "Content Viewport",
+  "contentViewport": "Ograniči prikaz na sadržaj",
   "@contentViewport": {
     "description": "Limit how far the viewport can move beyond the content"
   },
-  "limitViewportToPositiveCoordinates": "Limit Viewport to positive coordinates",
+  "limitViewportToPositiveCoordinates": "Ograniči prikaz na pozitivne koordinate",
   "@limitViewportToPositiveCoordinates": {
     "description": "Prevent the viewport from moving into negative coordinates"
   },
-  "off": "Off",
-  "canvas": "Canvas",
-  "interface": "Interface",
+  "off": "Isključeno",
+  "canvas": "Platno",
+  "interface": "Interfejs",
   "@view": {
     "description": "View mode or menu"
   },
@@ -44,38 +44,38 @@
   "zoomIn": "Uvećaj",
   "zoomOut": "Umanji",
   "resetZoom": "Resetuj zumiranje",
-  "calibratedZoom": "Calibrated zoom",
-  "calibratedZoomDescription": "Use your display calibration so 100% zoom matches the document’s printed size.",
-  "calibrateDisplay": "Calibrate display",
-  "displayCalibrationDescription": "Measure the line between the two end marks with a ruler and enter its length in millimeters to calibrate this display. Calibrate again after changing the display or its scaling.",
-  "measuredLength": "Measured length",
-  "displayCalibrationInvalid": "Enter a positive length within the supported zoom range.",
-  "displayCalibrationQuestion": "How would you like to calibrate your display?",
-  "matchKnownLength": "Match a known length",
-  "measureReference": "Measure the line",
-  "enterDisplayData": "Enter display data",
-  "displayCalibrationAdjustDescription": "Set a known length, then adjust the line until the distance between its end marks matches your ruler or reference object. Use a shorter length if it does not fit on screen.",
-  "knownLength": "Known length",
-  "displayCalibrationDataDescription": "Enter your display’s physical pixel density. The current view’s device pixel ratio is detected automatically.",
-  "physicalPixelDensity": "Physical pixel density",
-  "devicePixelRatio": "Device pixel ratio",
-  "displayCalibrationSettingsDescription": "Match a known length, measure a reference or enter PPI. Saved for this display and scaling. Recalibrate after changing displays.",
-  "strokeWidth": "Debljina linije",
-  "strokeStyle": "Stroke style",
-  "dashLength": "Dash length",
-  "gapLength": "Gap length",
+  "calibratedZoom": "Kalibrisano zumiranje",
+  "calibratedZoomDescription": "Koristi kalibraciju ekrana da prikaz na 100% odgovara veličini odštampanog dokumenta.",
+  "calibrateDisplay": "Kalibriši ekran",
+  "displayCalibrationDescription": "Lenjirom izmerite razmak između krajnjih oznaka linije i unesite dužinu u milimetrima. Ponovite kalibraciju ako promenite ekran ili razmeru prikaza.",
+  "measuredLength": "Izmerena dužina",
+  "displayCalibrationInvalid": "Unesite pozitivnu dužinu u podržanom opsegu zumiranja.",
+  "displayCalibrationQuestion": "Kako želite da kalibrišete ekran?",
+  "matchKnownLength": "Uskladi sa poznatom dužinom",
+  "measureReference": "Izmeri liniju",
+  "enterDisplayData": "Unesi podatke o ekranu",
+  "displayCalibrationAdjustDescription": "Unesite poznatu dužinu i podesite razmak između krajnjih oznaka linije prema lenjiru ili predmetu za poređenje. Ako linija ne staje na ekran, izaberite manju dužinu.",
+  "knownLength": "Poznata dužina",
+  "displayCalibrationDataDescription": "Unesite fizičku gustinu piksela ekrana. Odnos fizičkih i logičkih piksela za trenutni prikaz određuje se automatski.",
+  "physicalPixelDensity": "Fizička gustina piksela",
+  "devicePixelRatio": "Odnos piksela uređaja",
+  "displayCalibrationSettingsDescription": "Uskladite poznatu dužinu, izmerite liniju ili unesite PPI. Podešavanja se čuvaju za ovaj ekran i razmeru prikaza. Ponovite kalibraciju kad promenite ekran.",
+  "strokeWidth": "Debljina poteza",
+  "strokeStyle": "Stil poteza",
+  "dashLength": "Dužina crtice",
+  "gapLength": "Dužina razmaka",
   "includeEraser": "Uključi gumicu?",
-  "thinning": "Tanjanje",
+  "thinning": "Stanjivanje",
   "pen": "Olovka",
   "@pen": {
     "description": "Pen tool"
   },
-  "invertedPen": "Inverted Stylus",
+  "invertedPen": "Okrenuta digitalna olovka",
   "eraser": "Gumica",
   "@eraser": {
     "description": "Eraser tool"
   },
-  "stroke": "Stroke",
+  "stroke": "Potez",
   "label": "Oznaka",
   "@label": {
     "description": "Label tool"
@@ -119,15 +119,15 @@
   "@count": {
     "description": "Count property"
   },
-  "space": "Prostor",
+  "space": "Razmak",
   "@space": {
     "description": "Spacing property"
   },
   "background": "Pozadina",
-  "applyBackground": "Apply background",
-  "applyAreas": "Apply areas",
-  "currentPage": "Current page",
-  "allPages": "All pages",
+  "applyBackground": "Primeni pozadinu",
+  "applyAreas": "Primeni oblasti",
+  "currentPage": "Trenutna stranica",
+  "allPages": "Sve stranice",
   "box": "Kutija",
   "@box": {
     "description": "Box shape"
@@ -150,7 +150,7 @@
   },
   "defaultPalette": "Podrazumevana paleta",
   "highlighter": "Marker",
-  "combinePaths": "Combine paths",
+  "combinePaths": "Spoji putanje",
   "add": "Dodaj",
   "@add": {
     "description": "Add action"
@@ -175,16 +175,16 @@
     "description": "Style property"
   },
   "solid": "Puna",
-  "solidColor": "Solid color",
-  "gradient": "Gradient",
-  "gradientType": "Gradient type",
-  "linear": "Linear",
-  "radial": "Radial",
-  "tint": "Tint",
-  "blur": "Blur",
+  "solidColor": "Jednobojna ispuna",
+  "gradient": "Preliv boja",
+  "gradientType": "Vrsta preliva",
+  "linear": "Linearni",
+  "radial": "Radijalni",
+  "tint": "Nijansa",
+  "blur": "Zamućenje",
   "double": "Dvostruka",
   "dotted": "Tačkasta",
-  "dottedDark": "Dotted dark",
+  "dottedDark": "Tačkasto (tamno)",
   "dashed": "Isprekidana",
   "wavy": "Talasasta",
   "fontWeight": "Debljina fonta",
@@ -205,7 +205,7 @@
     "description": "Share action"
   },
   "spacing": "Razmak",
-  "padding": "Padding",
+  "padding": "Unutrašnja margina",
   "@padding": {
     "description": "Padding around an exported image"
   },
@@ -214,7 +214,7 @@
     "description": "Image object or tool"
   },
   "enterUrl": "Unesite URL",
-  "scale": "Skala",
+  "scale": "Razmera",
   "@scale": {
     "description": "Scale property"
   },
@@ -232,19 +232,19 @@
   "@backup": {
     "description": "Backup action"
   },
-  "backupConnection": "Backup connection",
-  "automaticBackups": "Automatic backups",
-  "automaticBackupsDescription": "Creates backups while Butterfly is running.",
-  "backupInterval": "Backup interval",
-  "backupNow": "Back up now",
-  "lastBackup": "Last backup",
-  "backupCreated": "Backup created",
-  "hour": "hour",
-  "hours": "hours",
-  "day": "day",
-  "days": "days",
-  "week": "week",
-  "weeks": "weeks",
+  "backupConnection": "Veza za rezervne kopije",
+  "automaticBackups": "Automatske rezervne kopije",
+  "automaticBackupsDescription": "Pravi rezervne kopije dok je Butterfly pokrenut.",
+  "backupInterval": "Razmak između rezervnih kopija",
+  "backupNow": "Napravi rezervnu kopiju sada",
+  "lastBackup": "Poslednja rezervna kopija",
+  "backupCreated": "Rezervna kopija je napravljena",
+  "hour": "sat",
+  "hours": "sati",
+  "day": "dan",
+  "days": "dana",
+  "week": "nedelja",
+  "weeks": "nedelja",
   "createdInNewerVersion": "Datoteka {fileName} je kreirana u novijoj verziji ({fileVersion}). Šta treba uraditi sa ovom datotekom?",
   "@createdInNewerVersion": {
     "placeholders": {
@@ -259,7 +259,7 @@
     }
   },
   "waypoints": "Tačke putanje",
-  "origin": "Poreklo",
+  "origin": "Koordinatni početak",
   "@origin": {
     "description": "Origin point"
   },
@@ -277,12 +277,12 @@
   "@input": {
     "description": "Input settings"
   },
-  "behaviors": "Ponašanja",
-  "dataDirectory": "Direktorijum sa podacima",
-  "dataDirectoryMoveFailed": "Could not move the data directory. The current path is unchanged.",
-  "warning": "Warning",
-  "platformExperimentalWarning": "Warning: This setting is experimental and can have problems on this platform.",
-  "changeDataDirectoryWarningContent": "Are you sure you want to change the data folder? You should make a backup of your data before proceeding.",
+  "behaviors": "Ponašanje",
+  "dataDirectory": "Fascikla sa podacima",
+  "dataDirectoryMoveFailed": "Nije moguće premestiti fasciklu sa podacima. Putanja nije promenjena.",
+  "warning": "Upozorenje",
+  "platformExperimentalWarning": "Ovo podešavanje je eksperimentalno i može izazvati probleme na ovoj platformi.",
+  "changeDataDirectoryWarningContent": "Da li zaista želite da promenite fasciklu sa podacima? Pre nastavka napravite rezervnu kopiju podataka.",
   "defaultPath": "Podrazumevana putanja",
   "dateFormat": "Format datuma",
   "updatedAt": "Ažurirano: {dateTime}",
@@ -320,7 +320,7 @@
     "description": "Move action"
   },
   "copy": "Kopiraj",
-  "openContextMenu": "Open context menu",
+  "openContextMenu": "Otvori kontekstni meni",
   "@copy": {
     "description": "Copy action"
   },
@@ -328,7 +328,7 @@
   "@back": {
     "description": "Back action"
   },
-  "forward": "Forward",
+  "forward": "Napred",
   "@forward": {
     "description": "Forward action"
   },
@@ -349,15 +349,15 @@
   },
   "notSet": "Nije postavljeno",
   "enterLayer": "Unesite naziv sloja",
-  "eraseShapes": "Erase shapes",
-  "eraseShapeModeNone": "Don't erase shapes",
-  "eraseShapeModeTouchEdges": "Erase when touching edges",
-  "eraseShapeModeTouchAnywhere": "Erase when touching anywhere",
-  "selectElementModeTouchEdges": "Select when touching edges",
-  "selectElementModeTouchAnywhere": "Select when touching anywhere",
+  "eraseShapes": "Briši oblike",
+  "eraseShapeModeNone": "Ne briši oblike",
+  "eraseShapeModeTouchEdges": "Obriši pri dodiru ivice",
+  "eraseShapeModeTouchAnywhere": "Obriši pri dodiru bilo kog dela",
+  "selectElementModeTouchEdges": "Izaberi pri dodiru ivice",
+  "selectElementModeTouchAnywhere": "Izaberi pri dodiru bilo kog dela",
   "selectElements": "Izaberi elemente",
   "deleteElements": "Obriši elemente",
-  "eraseAllElements": "Erase all elements",
+  "eraseAllElements": "Obriši sve elemente",
   "deleteElementsConfirm": "Da li zaista želite da obrišete izabrane elemente?",
   "selectCustomCollection": "Izaberite prilagođenu kolekciju",
   "svg": "SVG",
@@ -365,24 +365,24 @@
     "description": "SVG format"
   },
   "sensitivity": "Osetljivost",
-  "selectionTolerance": "Selection tolerance",
-  "selectionToleranceDescription": "How close a pointer must be to an element or area to select it. Higher values make selection easier.",
-  "selectionHandleSensitivity": "Selection handle hit area",
-  "selectionHandleSensitivityDescription": "Size of the hit area around selection and area handles for all pointer types.",
-  "panGestureSensitivity": "Pan gesture sensitivity",
-  "panGestureSensitivityDescription": "Canvas movement from touch or trackpad gestures. Higher values move the canvas farther.",
-  "zoomGestureSensitivity": "Continuous zoom sensitivity",
-  "zoomGestureSensitivityDescription": "Zoom from pinching, trackpad gestures, and Ctrl+scroll. Higher values zoom farther.",
-  "rotationGestureSensitivity": "Rotation gesture sensitivity",
-  "rotationGestureSensitivityDescription": "Canvas rotation from gestures. Higher values rotate farther.",
-  "touchRotationDeadzone": "Touch rotation deadzone",
-  "touchRotationDeadzoneDescription": "How far to twist your fingers, in degrees, before the canvas starts rotating. Set to 0 for immediate rotation.",
-  "appFont": "App font",
-  "scrollPanSensitivity": "Scroll pan sensitivity",
-  "scrollPanSensitivityDescription": "Canvas movement from mouse wheel and trackpad scrolling. Higher values pan farther.",
+  "selectionTolerance": "Tolerancija izbora",
+  "selectionToleranceDescription": "Koliko blizu elementa ili oblasti pokazivač mora biti za izbor. Veće vrednosti olakšavaju izbor.",
+  "selectionHandleSensitivity": "Aktivna površina ručica",
+  "selectionHandleSensitivityDescription": "Veličina aktivne površine oko ručica izbora i oblasti za sve vrste pokazivača.",
+  "panGestureSensitivity": "Osetljivost pomeranja gestovima",
+  "panGestureSensitivityDescription": "Veće vrednosti pomeraju platno dalje pri gestovima na ekranu ili tačpedu.",
+  "zoomGestureSensitivity": "Osetljivost neprekidnog zumiranja",
+  "zoomGestureSensitivityDescription": "Veće vrednosti pojačavaju zumiranje prstima, gestovima na tačpedu i skrolovanjem uz Ctrl.",
+  "rotationGestureSensitivity": "Osetljivost rotacije gestovima",
+  "rotationGestureSensitivityDescription": "Veće vrednosti više rotiraju platno pri istom gestu.",
+  "touchRotationDeadzone": "Prag rotacije dodirom",
+  "touchRotationDeadzoneDescription": "Za koliko stepeni treba okrenuti prste da platno počne da se rotira. Postavite 0 za trenutnu rotaciju.",
+  "appFont": "Font aplikacije",
+  "scrollPanSensitivity": "Osetljivost pomeranja skrolovanjem",
+  "scrollPanSensitivityDescription": "Veće vrednosti pomeraju platno dalje pri skrolovanju točkićem miša ili tačpedom.",
   "horizontal": "Horizontalno",
   "vertical": "Vertikalno",
-  "plain": "Obično",
+  "plain": "Prazno",
   "@plain": {
     "description": "Background pattern"
   },
@@ -391,28 +391,28 @@
   "@ruled": {
     "description": "Background pattern"
   },
-  "quad": "Kvadrat",
+  "quad": "Kvadratići",
   "@quad": {
     "description": "Background pattern"
   },
-  "music": "Muzika",
+  "music": "Notni papir",
   "@music": {
     "description": "Background pattern"
   },
   "dark": "Tamno",
-  "plainDark": "Plain dark",
-  "ruledDark": "Tamne linije",
-  "quadDark": "Tamni kvadrati",
-  "musicDark": "Tamna muzika",
+  "plainDark": "Prazno (tamno)",
+  "ruledDark": "Linije (tamno)",
+  "quadDark": "Kvadratići (tamno)",
+  "musicDark": "Notni papir (tamno)",
   "templates": "Šabloni",
   "untitled": "Bez naslova",
   "createTemplate": "Kreiraj šablon",
   "createTemplateContent": "Da li zaista želite da kreirate šablon od ovog dokumenta? Originalni dokument će biti obrisan.",
-  "fileName": "File name",
-  "noteTitle": "Note title",
-  "fileNameHint": "Characters that cannot be used in file names are replaced with underscores.",
-  "defaultFileName": "Default file name",
-  "templateFileNameDescription": "Documents opened from the template picker are saved automatically with this name. Templates without a name use the default configured in Data settings. Combine your own text with {dateExample} and {timeExample}. Characters that are not allowed in file names will be rejected.",
+  "fileName": "Naziv datoteke",
+  "noteTitle": "Naslov beleške",
+  "fileNameHint": "Nedozvoljeni znakovi u nazivu datoteke zamenjuju se donjim crtama.",
+  "defaultFileName": "Podrazumevani naziv datoteke",
+  "templateFileNameDescription": "Dokumenti otvoreni iz birača šablona automatski se čuvaju pod ovim nazivom. Za šablone bez naziva koristi se podrazumevani naziv iz podešavanja podataka. Tekst možete kombinovati sa {dateExample} i {timeExample}. Nedozvoljeni znakovi u nazivu neće biti prihvaćeni.",
   "@templateFileNameDescription": {
     "placeholders": {
       "dateExample": {
@@ -425,7 +425,7 @@
       }
     }
   },
-  "preview": "Preview",
+  "preview": "Pregled",
   "replace": "Zameni",
   "@replace": {
     "description": "Replace action"
@@ -437,7 +437,7 @@
     "description": "Insert action"
   },
   "document": "Dokument",
-  "documentStates": "Document states",
+  "documentStates": "Stanja dokumenta",
   "camera": "Kamera",
   "@camera": {
     "description": "Camera tool"
@@ -445,8 +445,8 @@
   "printout": "Ispis",
   "selectCamera": "Izaberite kameru",
   "changeDocumentPath": "Promeni putanju dokumenta",
-  "deleteWholeStroke": "Obriši celu liniju",
-  "alpha": "Alfa",
+  "deleteWholeStroke": "Obriši ceo potez",
+  "alpha": "Neprozirnost",
   "@alpha": {
     "description": "Alpha channel"
   },
@@ -456,9 +456,9 @@
   },
   "selectArea": "Izaberite oblast",
   "aspectRatio": "Odnos širine i visine",
-  "presets": "Unapred podešeno",
-  "pagePortrait": "Portret stranica",
-  "pageLandscape": "Pejzaž stranica",
+  "presets": "Unapred definisane postavke",
+  "pagePortrait": "Uspravna stranica",
+  "pageLandscape": "Položena stranica",
   "square": "Kvadrat",
   "@square": {
     "description": "Square shape"
@@ -467,8 +467,8 @@
   "@areas": {
     "description": "Areas list"
   },
-  "enterArea": "Unesite oblast",
-  "exitArea": "Izađite iz oblasti",
+  "enterArea": "Uđi u oblast",
+  "exitArea": "Izađi iz oblasti",
   "currentArea": "Trenutna oblast",
   "design": "Dizajn",
   "@design": {
@@ -544,8 +544,8 @@
   "@pdf": {
     "description": "PDF format"
   },
-  "importPdf": "Import PDF",
-  "pdfImportSelectionCount": "{total, plural, =1{{selected} of 1 page selected} other{{selected} of {total} pages selected}}",
+  "importPdf": "Uvezi PDF",
+  "pdfImportSelectionCount": "{total, plural, =1{Izabrano stranica: {selected} od 1} other{Izabrano stranica: {selected} od {total}}}",
   "@pdfImportSelectionCount": {
     "description": "Number of selected pages out of the total in the PDF import dialog",
     "placeholders": {
@@ -557,7 +557,7 @@
       }
     }
   },
-  "pdfImportCreateExportPreset": "Create export preset",
+  "pdfImportCreateExportPreset": "Napravi postavku za izvoz",
   "selectPages": "Izaberi stranice",
   "recentFiles": "Nedavne datoteke",
   "start": "Početak",
@@ -565,7 +565,7 @@
     "description": "Start action"
   },
   "noRecentFiles": "Nema nedavnih datoteka",
-  "countPages": "{count,plural, =0{Nema stranica} =1{1 stranica} other{{count} stranice}}",
+  "countPages": "{count, plural, =0{Nema stranica} =1{{count} stranica} few{{count} stranice} other{{count} stranica}}",
   "@countPages": {
     "placeholders": {
       "count": {
@@ -588,9 +588,18 @@
     "description": "Exit action"
   },
   "noElements": "Nema elemenata",
-  "invertSelection": "Invertuj selekciju",
+  "invertSelection": "Obrni izbor",
   "errorWhileImporting": "Greška prilikom uvoza",
   "errorWhileImportingContent": "Došlo je do greške prilikom uvoza datoteke",
+  "noteNotFound": "Beleška „{path}“ nije pronađena.",
+  "@noteNotFound": {
+    "placeholders": {
+      "path": {
+        "type": "String",
+        "example": "Notes/Meeting.bfly"
+      }
+    }
+  },
   "showDetails": "Prikaži detalje",
   "hideDetails": "Sakrij detalje",
   "error": "Greška",
@@ -613,12 +622,12 @@
   "@url": {
     "description": "URL field"
   },
-  "webDavUrlDescription": "Copy the full WebDAV address from your storage provider. For Nextcloud, open Files settings and copy the WebDAV URL.\n\nExample: https://cloud.example.com/remote.php/dav/files/USERNAME/",
-  "connectionUsernameDescription": "Enter the login name for your WebDAV account. For a Nextcloud URL ending in /files/USERNAME/, use the value shown in place of USERNAME.",
-  "connectionPasswordDescription": "Use your WebDAV password or an app password from your provider. For Nextcloud, open Personal settings → Security, create an app password named Butterfly, and paste it here.",
-  "connectionSyncRootDescription": "Keep the entire documents directory available offline, including its subfolders. For example, enable this to access all your notes without an internet connection.",
-  "deleteConnection": "Delete connection",
-  "deleteConnectionDescription": "Remove the connection \"{name}\" from Butterfly? Files stored in this connection will not be deleted.",
+  "webDavUrlDescription": "Kopirajte punu WebDAV adresu od dobavljača skladišta. U Nextcloud-u kopirajte WebDAV URL iz podešavanja datoteka.\n\nhttps://cloud.example.com/remote.php/dav/files/USERNAME/",
+  "connectionUsernameDescription": "Unesite korisničko ime za WebDAV. Ako se Nextcloud adresa završava sa /files/USERNAME/, unesite tekst na mestu USERNAME.",
+  "connectionPasswordDescription": "Unesite WebDAV lozinku ili lozinku za aplikaciju koju daje dobavljač. U Nextcloud-u otvorite Lična podešavanja → Bezbednost, napravite lozinku za aplikaciju pod nazivom Butterfly i nalepite je ovde.",
+  "connectionSyncRootDescription": "Čuva celu fasciklu dokumenata i sve potfascikle za rad van mreže. Uključite da biste svim beleškama pristupali bez interneta.",
+  "deleteConnection": "Ukloni konekciju",
+  "deleteConnectionDescription": "Ukloniti konekciju „{name}“ iz aplikacije Butterfly? Sačuvane datoteke neće biti obrisane.",
   "@deleteConnectionDescription": {
     "placeholders": {
       "name": {
@@ -628,25 +637,28 @@
   },
   "connect": "Poveži se",
   "username": "Korisničko ime",
+  "encryptedArchive": "Šifrovana ZIP arhiva",
+  "incorrectPassword": "Pogrešna lozinka. Pokušajte ponovo.",
+  "incorrectArchivePassword": "Pogrešna lozinka za ZIP arhivu. Pokušajte ponovo.",
   "password": "Lozinka",
-  "authenticationPassword": "Authentication password",
-  "documentEncryptionPassword": "Document encryption password",
-  "documentEncryptionPasswordDescription": "Choose a separate password to encrypt documents created in this connection. Use the same password on your other devices to open them. Leave empty to keep new documents unencrypted.\n\nExample: use a passphrase you can keep in your password manager.",
-  "documentEncryptionEnabled": "Document encryption enabled",
-  "reauthenticate": "Reauthenticate",
-  "addDocumentEncryptionPassword": "Add document encryption password",
-  "changeDocumentEncryptionPassword": "Change document encryption password",
-  "webNotSupported": "Web nije podržan",
+  "authenticationPassword": "Lozinka za prijavu",
+  "documentEncryptionPassword": "Lozinka za šifrovanje dokumenata",
+  "documentEncryptionPasswordDescription": "Izaberite posebnu lozinku za šifrovanje dokumenata napravljenih preko ove konekcije. Otvarajte ih istom lozinkom na drugim uređajima. Ostavite prazno ako ne želite da šifrujete nove dokumente.\n\nMožete koristiti dužu frazu i sačuvati je u upravljaču lozinki.",
+  "documentEncryptionEnabled": "Šifrovanje dokumenata je uključeno",
+  "reauthenticate": "Ponovo se prijavi",
+  "addDocumentEncryptionPassword": "Dodaj lozinku za šifrovanje dokumenata",
+  "changeDocumentEncryptionPassword": "Promeni lozinku za šifrovanje dokumenata",
+  "webNotSupported": "Nije podržano u veb aplikaciji",
   "advanced": "Napredno",
-  "symmetric": "Symmetric",
-  "perSide": "Per side",
+  "symmetric": "Simetrično",
+  "perSide": "Za svaku stranu",
   "directory": "Direktorijum",
-  "connectionNameDescription": "Choose a name to recognize this connection in Butterfly. It does not rename any folders on your device or server.\n\nExample: Nextcloud.",
-  "connectionDirectoryDescription": "Choose a base folder inside your WebDAV storage, for example Butterfly. Notes are stored in its Documents subfolder by default. Change the subfolder names under Advanced.",
-  "localConnectionDirectoryDescription": "Choose a base folder on this device with the folder button, or enter its full path, for example /path/to/folder or C:\\path\\to\\folder. Notes are stored in its Documents subfolder by default. Change the subfolder names under Advanced.",
-  "connectionPathDescription": "Choose where to store this type of content. For example, Documents uses a subfolder of the base folder, . uses the base folder itself, and an empty value disables this type. You can also enter a full path. For a local connection without a base folder, each enabled type needs a full path.",
-  "connectionPathRequired": "Choose an absolute base folder, or use absolute paths for the enabled directory types",
-  "connectionAlreadyExists": "A connection with this name already exists. Choose another name",
+  "connectionNameDescription": "Dajte konekciji prepoznatljiv naziv u aplikaciji Butterfly, na primer Nextcloud. Nazivi fascikli na uređaju ili serveru ostaju isti.",
+  "connectionDirectoryDescription": "Izaberite osnovnu fasciklu u WebDAV skladištu, na primer Butterfly. Beleške se podrazumevano čuvaju u potfascikli Documents. Nazive potfascikli menjate u naprednim podešavanjima.",
+  "localConnectionDirectoryDescription": "Dugmetom za fasciklu izaberite osnovnu fasciklu na uređaju ili unesite punu putanju, npr. /path/to/folder ili C:\\path\\to\\folder. Beleške se čuvaju u potfascikli Documents. Nazive potfascikli menjate u naprednim podešavanjima.",
+  "connectionPathDescription": "Izaberite gde se čuva ova vrsta sadržaja. Documents označava potfasciklu, a tačka (.) osnovnu fasciklu. Prazno polje isključuje ovu vrstu. Možete uneti i punu putanju. Za lokalnu konekciju bez osnovne fascikle unesite punu putanju za svaku uključenu vrstu.",
+  "connectionPathRequired": "Unesite apsolutnu putanju osnovne fascikle ili apsolutne putanje za sve uključene vrste",
+  "connectionAlreadyExists": "Konekcija sa ovim nazivom već postoji. Izaberite drugi naziv.",
   "documentsDirectory": "Direktorijum dokumenata",
   "templatesDirectory": "Direktorijum šablona",
   "errorWhileCreatingConnection": "Greška pri kreiranju konekcije",
@@ -656,9 +668,9 @@
   "@icon": {
     "description": "Icon property"
   },
-  "connectionIconDescription": "Optional URL of an image to use as the connection icon",
-  "chooseConnectionIcon": "Choose image",
-  "invalidConnectionIcon": "Choose a valid image file",
+  "connectionIconDescription": "Opciona adresa slike za ikonu konekcije",
+  "chooseConnectionIcon": "Izaberi sliku",
+  "invalidConnectionIcon": "Izaberite ispravnu datoteku slike",
   "update": "Ažuriraj",
   "@update": {
     "description": "Update action"
@@ -668,7 +680,7 @@
   "@stable": {
     "description": "Release channel"
   },
-  "nightly": "Noćno",
+  "nightly": "Noćno izdanje",
   "@nightly": {
     "description": "Release channel"
   },
@@ -676,39 +688,39 @@
   "checkForUpdatesWarning": "Provera ažuriranja će se povezati sa Butterfly veb-sajtom radi dobijanja informacija.",
   "usingLatestStable": "Koristite najnoviju stabilnu verziju",
   "usingLatestNightly": "Koristite najnoviju noćnu verziju",
-  "copySystemInfo": "Copy system information",
-  "reportBug": "Report a bug",
-  "bugReportPreview": "Review these details and remove private information from the logs. Included details will be sent in the URL to Linwood and GitHub.",
-  "withoutSystemInfo": "Open without details",
-  "includeSystemInfo": "Include details",
+  "copySystemInfo": "Kopiraj podatke o sistemu",
+  "reportBug": "Prijavi grešku",
+  "bugReportPreview": "Proverite ove podatke i uklonite privatne informacije iz evidencije. Uključeni podaci biće poslati kompaniji Linwood i servisu GitHub putem URL-a.",
+  "withoutSystemInfo": "Otvori bez detalja",
+  "includeSystemInfo": "Uključi detalje",
   "currentVersion": "Trenutna verzija",
   "updateNow": "Ažuriraj sada",
   "shape": "Oblik",
   "@shape": {
     "description": "Shape tool"
   },
-  "table": "Table",
+  "table": "Tabela",
   "@table": {
     "description": "Table tool and element"
   },
-  "rows": "Rows",
-  "columns": "Columns",
-  "row": "Row",
-  "column": "Column",
-  "insertRowBefore": "Insert row before",
-  "insertRowAfter": "Insert row after",
-  "insertColumnBefore": "Insert column before",
-  "insertColumnAfter": "Insert column after",
-  "deleteRow": "Delete row",
-  "deleteColumn": "Delete column",
-  "cellColor": "Cell color",
-  "cellBorders": "Cell borders",
-  "cellBorder": "Cell border",
-  "horizontalBorder": "Horizontal border",
-  "verticalBorder": "Vertical border",
-  "rowHeight": "Row height",
-  "columnWidth": "Column width",
-  "border": "Border",
+  "rows": "Redovi",
+  "columns": "Kolone",
+  "row": "Red",
+  "column": "Kolona",
+  "insertRowBefore": "Umetni red iznad",
+  "insertRowAfter": "Umetni red ispod",
+  "insertColumnBefore": "Umetni kolonu levo",
+  "insertColumnAfter": "Umetni kolonu desno",
+  "deleteRow": "Obriši red",
+  "deleteColumn": "Obriši kolonu",
+  "cellColor": "Boja ćelije",
+  "cellBorders": "Ivice ćelije",
+  "cellBorder": "Ivica ćelije",
+  "horizontalBorder": "Vodoravna ivica",
+  "verticalBorder": "Uspravna ivica",
+  "rowHeight": "Visina reda",
+  "columnWidth": "Širina kolone",
+  "border": "Ivica",
   "circle": "Krug",
   "@circle": {
     "description": "Shape type"
@@ -725,21 +737,21 @@
   "@line": {
     "description": "Shape type"
   },
-  "cornerRadius": "Radijus ugla",
+  "cornerRadius": "Poluprečnik ugla",
   "topLeft": "Gore levo",
   "topRight": "Gore desno",
   "bottomLeft": "Dole levo",
   "bottomRight": "Dole desno",
-  "zoomPosition": "Camera controls position",
+  "zoomPosition": "Položaj kontrola prikaza",
   "@zoomPosition": {
     "description": "Choose where the zoom controls appear"
   },
-  "caches": "Keš memorije",
+  "caches": "Keš memorija",
   "manage": "Upravljaj",
   "@manage": {
     "description": "Manage action"
   },
-  "clearCaches": "Očisti keš memorije",
+  "clearCaches": "Očisti keš memoriju",
   "createCache": "Kreiraj keš",
   "thirdPartyLicenses": "Licence trećih strana",
   "syncing": "Sinhronizovanje...",
@@ -749,10 +761,10 @@
   "@conflict": {
     "description": "Conflict status"
   },
-  "keepLocal": "Zadrži lokalno",
-  "keepConnection": "Zadrži sa konekcije",
-  "keepBoth": "Zadrži oba",
-  "forAll": "Za sve",
+  "keepLocal": "Zadrži lokalnu verziju",
+  "keepConnection": "Zadrži verziju sa konekcije",
+  "keepBoth": "Zadrži obe verzije",
+  "forAll": "Primeni na sve",
   "fileConflict": "Datoteka {file} na {connection} ima konflikt",
   "@fileConflict": {
     "placeholders": {
@@ -770,54 +782,54 @@
   "@offline": {
     "description": "Offline status"
   },
-  "localLatest": "Lokalno najnovije",
-  "connectionLatest": "Sa konekcije najnovije",
+  "localLatest": "Lokalna verzija je novija",
+  "connectionLatest": "Verzija sa konekcije je novija",
   "path": "Putanja",
   "@path": {
     "description": "Path property"
   },
   "folderSynced": "Fascikla sinhronizovana",
   "syncRootDirectory": "Sinhronizuj korenski direktorijum",
-  "stylus": "Stylus",
-  "penOnlyInput": "Stylus only input",
+  "stylus": "Digitalna olovka",
+  "penOnlyInput": "Samo digitalna olovka",
   "@penOnlyInput": {
     "description": "Setting to enable stylus only input mode"
   },
-  "penOnlyInputAutoDescription": "Automatically enables stylus-only mode when a stylus is detected. This setting only lasts for the current session.",
-  "penOnlyInputOnDescription": "Always reject touch and mouse input, only accept stylus input.",
-  "penOnlyInputOffDescription": "Accept all input types including touch, mouse, and stylus.",
-  "automatic": "Automatic",
-  "alwaysOn": "Always on",
-  "alwaysOff": "Always off",
-  "showPenOnlyToggle": "Show stylus only toggle",
+  "penOnlyInputAutoDescription": "Čim se prepozna digitalna olovka, dozvoljava samo unos olovkom do kraja tekuće sesije.",
+  "penOnlyInputOnDescription": "Prihvata samo unos digitalnom olovkom, a zanemaruje dodire i miš.",
+  "penOnlyInputOffDescription": "Prihvata dodire, miš, digitalnu olovku i sve druge načine unosa.",
+  "automatic": "Automatski",
+  "alwaysOn": "Uvek uključeno",
+  "alwaysOff": "Uvek isključeno",
+  "showPenOnlyToggle": "Prikaži prekidač za unos samo olovkom",
   "@showPenOnlyToggle": {
     "description": "Setting to show stylus only toggle button when stylus is detected"
   },
-  "inputGestures": "Pokreti unosa",
-  "inputGesturesDescription": "Lets you move and zoom the canvas with touch gestures, even while a drawing tool is selected.",
-  "nativeTitleBar": "Nativna naslovna traka",
-  "mode": "Mode",
+  "inputGestures": "Gestovi",
+  "inputGesturesDescription": "Omogućava pomeranje i zumiranje platna prstima i kada je izabran alat za crtanje.",
+  "nativeTitleBar": "Sistemska naslovna traka",
+  "mode": "Režim",
   "syncMode": "Režim sinhronizacije",
   "connection": "Konekcija",
   "always": "Uvek",
   "@always": {
     "description": "Frequency"
   },
-  "noMobile": "Nema na mobilnom",
-  "syncModeAlwaysDescription": "Syncs remote files automatically whenever they change.",
-  "syncModeNoMobileDescription": "Syncs automatically except on mobile devices, which can reduce mobile data usage.",
+  "noMobile": "Bez mobilnih podataka",
+  "syncModeAlwaysDescription": "Automatski sinhronizuje udaljene datoteke pri svakoj izmeni.",
+  "syncModeNoMobileDescription": "Sinhronizuje automatski, osim kada koristite mobilne podatke.",
   "manual": "Ručno",
   "@manual": {
     "description": "Manual mode"
   },
-  "syncModeManualDescription": "Only syncs when you start it yourself.",
+  "syncModeManualDescription": "Sinhronizuje samo kad sami pokrenete sinhronizaciju.",
   "search": "Pretraga",
-  "searchDocument": "Search this document",
-  "searchDocumentHelp": "Find pages, text, areas, waypoints, and tools.",
-  "searchNoResults": "No results found",
-  "searchNoResultsHelp": "Try a different word or phrase.",
-  "searchFailed": "Search couldn't be completed",
-  "searchFailedHelp": "Try searching again.",
+  "searchDocument": "Pretraži ovaj dokument",
+  "searchDocumentHelp": "Pronađite stranice, tekst, oblasti, tačke putanje i alate.",
+  "searchNoResults": "Nema rezultata",
+  "searchNoResultsHelp": "Pokušajte sa drugom rečju ili izrazom.",
+  "searchFailed": "Pretraga nije završena",
+  "searchFailedHelp": "Pokušajte ponovo.",
   "@search": {
     "description": "Search action"
   },
@@ -837,7 +849,7 @@
   "@element": {
     "description": "Element object"
   },
-  "painter": "Crtaljka",
+  "painter": "Alat za crtanje",
   "@painter": {
     "description": "Painter object"
   },
@@ -850,8 +862,8 @@
     "description": "Note object"
   },
   "packs": "Paketi",
-  "textures": "Textures",
-  "fonts": "Fonts",
+  "textures": "Teksture",
+  "fonts": "Fontovi",
   "@packs": {
     "description": "Asset pack"
   },
@@ -863,7 +875,7 @@
   "@more": {
     "description": "More options"
   },
-  "askForName": "Pitaj za ime",
+  "askForName": "Pitaj za naziv",
   "areaIndex": "Oblast {index}",
   "@areaIndex": {
     "placeholders": {
@@ -891,8 +903,8 @@
     "description": "Input device"
   },
   "shortcuts": "Prečice",
-  "repeatedTapShortcuts": "Double and triple taps",
-  "repeatedTapShortcutsDescription": "Assigning any shortcut in this section can delay normal taps and the start of drawing for its matching input while Butterfly checks for more taps. Moving far enough resumes normal input without waiting for the tap timeout. Set both double- and triple-tap shortcuts for that input to None to remove this delay.",
+  "repeatedTapShortcuts": "Dvostruki i trostruki dodir",
+  "repeatedTapShortcutsDescription": "Kada dodelite prečicu, Butterfly čeka dodatne dodire za taj način unosa. To može odložiti običan dodir i početak crtanja. Čim se dovoljno pomerite, unos se nastavlja bez čekanja. Da izbegnete kašnjenje, za dvostruki i trostruki dodir izaberite opciju bez prečice.",
   "middle": "Srednji",
   "@middle": {
     "description": "Mouse button"
@@ -909,7 +921,7 @@
   "activeToolDescription": "Koristi trenutno izabrani alat sa trake sa alatkama",
   "handTool": "Alat Ruka",
   "handToolDescription": "Prevucite za kretanje po platnu",
-  "toolOnToolbar": "Specifičan alat na traci sa alatkama",
+  "toolOnToolbar": "Određeni alat na traci",
   "toolOnToolbarDescription": "Koristi alat na navedenoj poziciji na traci sa alatkama, počevši sa leve strane",
   "toolOnToolbarShort": "Pozicija na traci: {display_position}",
   "@toolOnToolbarShort": {
@@ -971,9 +983,9 @@
   "components": "Komponente",
   "waypoint": "Tačka putanje",
   "actions": "Akcije",
-  "painters": "Crtaljke",
-  "breakingChangesTitle": "Značajne izmene",
-  "breakingChangesMessage": "U ovoj verziji postoje značajne izmene. Molimo pročitajte dnevnik izmena pre ažuriranja. Trenutna verzija datoteke je {version}, nova verzija je {newVersion}.",
+  "painters": "Alati za crtanje",
+  "breakingChangesTitle": "Izmene koje narušavaju kompatibilnost",
+  "breakingChangesMessage": "Ova verzija sadrži izmene koje narušavaju kompatibilnost. Pročitajte dnevnik izmena pre ažuriranja. Trenutna verzija datoteke je {version}, a nova je {newVersion}.",
   "@breakingChangesMessage": {
     "placeholders": {
       "version": {
@@ -993,16 +1005,16 @@
   "paragraph": "Pasus",
   "fontFamily": "Porodica fontova",
   "smoothing": "Izglađivanje",
-  "streamline": "Pojednostavljenje",
+  "streamline": "Stabilizacija poteza",
   "presentation": "Prezentacija",
-  "simple": "Simple",
-  "createPresentation": "Create presentation",
-  "addSlide": "Add new slide",
-  "updateSlide": "Update slide",
-  "deleteSlide": "Delete slide",
-  "transitionDuration": "Transition duration",
-  "transitionDurationDescription": "How long the camera takes to move to the next slide. On the last slide, this is used when you add a new one.",
-  "transitionDurationValue": "{seconds}s transition",
+  "simple": "Jednostavno",
+  "createPresentation": "Napravi prezentaciju",
+  "addSlide": "Dodaj novi slajd",
+  "updateSlide": "Ažuriraj slajd",
+  "deleteSlide": "Obriši slajd",
+  "transitionDuration": "Trajanje prelaza",
+  "transitionDurationDescription": "Vreme za prelazak kamere na sledeći slajd. Na poslednjem slajdu primenjuje se kad dodate novi slajd.",
+  "transitionDurationValue": "Prelaz od {seconds} s",
   "@transitionDurationValue": {
     "placeholders": {
       "seconds": {
@@ -1010,13 +1022,13 @@
       }
     }
   },
-  "configureKeyframe": "Configure keyframe",
-  "addKeyframe": "Add keyframe here",
-  "updateKeyframe": "Update from current camera",
-  "deleteKeyframe": "Delete keyframe",
-  "markAsSlide": "Mark as slide",
-  "removeSlideMarker": "Remove slide marker",
-  "frameValue": "Frame {frame}",
+  "configureKeyframe": "Podesi ključni kadar",
+  "addKeyframe": "Dodaj ključni kadar ovde",
+  "updateKeyframe": "Preuzmi trenutni položaj kamere",
+  "deleteKeyframe": "Obriši ključni kadar",
+  "markAsSlide": "Označi kao slajd",
+  "removeSlideMarker": "Ukloni oznaku slajda",
+  "frameValue": "Kadar {frame}",
   "@frameValue": {
     "placeholders": {
       "frame": {
@@ -1024,7 +1036,7 @@
       }
     }
   },
-  "keyframeAtFrame": "Keyframe · Frame {frame}",
+  "keyframeAtFrame": "Ključni kadar · Kadar {frame}",
   "@keyframeAtFrame": {
     "placeholders": {
       "frame": {
@@ -1032,7 +1044,7 @@
       }
     }
   },
-  "slideAtFrame": "Slide {slide} · Frame {frame}",
+  "slideAtFrame": "Slajd {slide} · Kadar {frame}",
   "@slideAtFrame": {
     "placeholders": {
       "slide": {
@@ -1043,7 +1055,7 @@
       }
     }
   },
-  "slideOf": "Slide {current} of {total}",
+  "slideOf": "Slajd {current} od {total}",
   "@slideOf": {
     "placeholders": {
       "current": {
@@ -1058,7 +1070,7 @@
   "clearStyle": "Očisti stil",
   "unknownImportType": "Nepoznat tip uvoza",
   "sureImportTemplate": "Da li ste sigurni da želite da uvezete šablon?",
-  "frame": "Okvir",
+  "frame": "Kadar",
   "@frame": {
     "description": "Frame object"
   },
@@ -1070,7 +1082,7 @@
   "@video": {
     "description": "Video object"
   },
-  "fps": "FPS",
+  "fps": "Kadrova u sekundi",
   "@fps": {
     "description": "Frames per second"
   },
@@ -1105,15 +1117,15 @@
   "@quote": {
     "description": "Quote block"
   },
-  "link": "Link",
+  "link": "Veza",
   "@link": {
     "description": "Link object"
   },
   "checkbox": "Polje za potvrdu",
-  "deleted": "Obrisano",
-  "emphasis": "Naglasak",
+  "deleted": "Precrtano",
+  "emphasis": "Kurziv",
   "listBullet": "Znak za nabrajanje",
-  "strong": "Jako",
+  "strong": "Podebljano",
   "@strong": {
     "description": "Strong emphasis"
   },
@@ -1127,11 +1139,12 @@
     "description": "Files list"
   },
   "sortBy": "Sortiraj po",
-  "location": "Lokacija",
+  "sortByName": "Sortiraj po nazivu",
+  "location": "Putanja",
   "whatsNew": "Šta je novo?",
   "unstar": "Ukloni zvezdicu",
   "star": "Dodaj zvezdicu",
-  "goUp": "Idi gore",
+  "goUp": "Idi nivo iznad",
   "created": "Kreirano",
   "@created": {
     "description": "Date property"
@@ -1151,11 +1164,11 @@
   "onlyOnUpdates": "Samo pri ažuriranjima",
   "visibility": "Vidljivost",
   "captureThumbnail": "Snimi sličicu",
-  "autoThumbnail": "Update thumbnail on close",
-  "autoThumbnailDescription": "Capture the last active page when you close this document. Manually capturing a thumbnail turns this off.",
-  "automaticThumbnailFraming": "Automatic thumbnail framing",
-  "wholePageContent": "Whole page content",
-  "lastViewport": "Last viewport",
+  "autoThumbnail": "Ažuriraj sličicu pri zatvaranju",
+  "autoThumbnailDescription": "Pri zatvaranju dokumenta snima poslednju aktivnu stranicu. Ručno snimanje sličice isključuje ovu opciju.",
+  "automaticThumbnailFraming": "Kadriranje automatske sličice",
+  "wholePageContent": "Sav sadržaj stranice",
+  "lastViewport": "Poslednji prikaz",
   "capturedThumbnail": "Uspešno snimljena sličica",
   "chooseLabelMode": "Izaberite režim oznake",
   "foreground": "Prednji plan",
@@ -1173,15 +1186,15 @@
   "@arrange": {
     "description": "Arrange menu"
   },
-  "bringToFront": "Dovedi napred",
-  "sendToBack": "Pošalji nazad",
-  "bringForward": "Pomeri napred",
-  "sendBackward": "Pomeri nazad",
+  "bringToFront": "Postavi u prvi plan",
+  "sendToBack": "Postavi u pozadinu",
+  "bringForward": "Pomeri jedno mesto napred",
+  "sendBackward": "Pomeri jedno mesto nazad",
   "rotation": "Rotacija",
-  "rotationStep": "Rotation step",
-  "zoomStep": "Zoom step",
-  "zoomStepDescription": "Amount used by the zoom in and zoom out keyboard shortcuts. Continuous zoom gestures use their own sensitivity setting.",
-  "direction": "Direction",
+  "rotationStep": "Korak rotacije",
+  "zoomStep": "Korak zumiranja",
+  "zoomStepDescription": "Promena zuma pomoću prečica na tastaturi. Neprekidno zumiranje gestovima ima posebno podešavanje osetljivosti.",
+  "direction": "Smer",
   "onlyAvailableLargerScreen": "Dostupno samo na većim ekranima",
   "toolbarPosition": "Pozicija trake sa alatkama",
   "@toolbarPosition": {
@@ -1191,8 +1204,8 @@
   "@rotate": {
     "description": "Rotate action"
   },
-  "rotateLeft": "Rotate left",
-  "rotateRight": "Rotate right",
+  "rotateLeft": "Rotiraj ulevo",
+  "rotateRight": "Rotiraj udesno",
   "spacer": "Odstojnik",
   "@spacer": {
     "description": "Spacer element"
@@ -1215,11 +1228,11 @@
   },
   "ascending": "Uzlazno",
   "descending": "Silazno",
-  "imageScale": "Skala slike",
-  "pdfScale": "PDF scale",
-  "svgScale": "SVG scale",
-  "noImageSelected": "No image selected",
-  "noSvgSelected": "No SVG selected",
+  "imageScale": "Razmera slike",
+  "pdfScale": "Razmera PDF-a",
+  "svgScale": "Razmera SVG-a",
+  "noImageSelected": "Nije izabrana slika",
+  "noSvgSelected": "Nije izabrana SVG datoteka",
   "select": "Izaberi",
   "@select": {
     "description": "Select action"
@@ -1232,15 +1245,15 @@
   "@texture": {
     "description": "Texture property"
   },
-  "platformTheme": "Tema platforme",
+  "platformTheme": "Raspored interfejsa",
   "@platformTheme": {
     "description": "Choose whether the app follows the system, desktop, or mobile layout"
   },
-  "desktop": "Desktop",
+  "desktop": "Računar",
   "@desktop": {
     "description": "Platform"
   },
-  "mobile": "Mobilni",
+  "mobile": "Mobilni uređaj",
   "@mobile": {
     "description": "Platform"
   },
@@ -1248,7 +1261,7 @@
   "@surface": {
     "description": "Surface tool"
   },
-  "pattern": "Šablon",
+  "pattern": "Uzorak",
   "@pattern": {
     "description": "Pattern property"
   },
@@ -1263,23 +1276,23 @@
   "@collaboration": {
     "description": "Allow multiple people to edit the same note together"
   },
-  "collaborationOptions": "Collaboration options",
-  "collaborationOptionsDescription": "Choose the default options for new collaboration sessions.",
-  "saveForCurrentSession": "Save for this session",
-  "saveAsDefault": "Save as default",
-  "syncToolbar": "Sync toolbar",
-  "syncToolbarDescription": "Keep the toolbar in sync with other collaborators.",
-  "syncCurrentPage": "Sync current page",
-  "syncCurrentPageDescription": "Switch pages together so everyone stays on the same page.",
-  "syncCurrentArea": "Sync current area",
-  "syncCurrentAreaDescription": "Switch areas together so everyone stays in the same area. Requires syncing the current page.",
-  "showCursor": "Show collaborator cursors",
-  "showCursorDescription": "See where other collaborators are pointing on the canvas.",
-  "showTemporary": "Show live previews",
-  "showTemporaryDescription": "See other collaborators' strokes and edits as they work, before they finish. Can impact performance on slower devices or connections.",
-  "webRtc": "Web RTC",
-  "webSocket": "Web Socket",
-  "iceServer": "ICE Server",
+  "collaborationOptions": "Opcije saradnje",
+  "collaborationOptionsDescription": "Izaberite podrazumevana podešavanja za nove sesije saradnje.",
+  "saveForCurrentSession": "Sačuvaj za ovu sesiju",
+  "saveAsDefault": "Sačuvaj kao podrazumevano",
+  "syncToolbar": "Sinhronizuj traku sa alatkama",
+  "syncToolbarDescription": "Usklađuje traku sa alatkama svih učesnika.",
+  "syncCurrentPage": "Sinhronizuj trenutnu stranicu",
+  "syncCurrentPageDescription": "Kada neko promeni stranicu, svi prelaze na istu stranicu.",
+  "syncCurrentArea": "Sinhronizuj trenutnu oblast",
+  "syncCurrentAreaDescription": "Svi zajedno prelaze u istu oblast. Potrebna je sinhronizacija trenutne stranice.",
+  "showCursor": "Prikaži pokazivače učesnika",
+  "showCursorDescription": "Prikazuje gde drugi učesnici pokazuju na platnu.",
+  "showTemporary": "Prikaži izmene uživo",
+  "showTemporaryDescription": "Prikazuje poteze i izmene drugih učesnika dok još rade. Može usporiti rad na sporijim uređajima ili vezama.",
+  "webRtc": "WebRTC",
+  "webSocket": "WebSocket",
+  "iceServer": "ICE server",
   "port": "Port",
   "@port": {
     "description": "Port number"
@@ -1365,11 +1378,11 @@
   "@address": {
     "description": "Address property"
   },
-  "spreadToPages": "Proširi na stranice",
+  "spreadToPages": "Raspodeli po stranicama",
   "rootDirectorySpecifiedDescription": "Korenski direktorijum je naveden. Sve napredne putanje direktorijuma biće relativne u odnosu na ovaj direktorijum. Ostavite prazno da biste onemogućili ovaj tip direktorijuma.",
   "rootDirectoryNotSpecifiedDescription": "Korenski direktorijum nije naveden. Ime je obavezno. Sve napredne putanje direktorijuma biće apsolutne. Ostavite prazno da biste onemogućili ovaj tip direktorijuma.",
   "unsecureConnectionTitle": "Nebezbedna konekcija",
-  "unsecureConnectionMessage": "Konekcija nije bezbedna. Ovo može predstavljati bezbednosni rizik. Molimo nastavite samo ako verujete konekciji. SHA1 otisak prsta je {fingerprint}.",
+  "unsecureConnectionMessage": "Konekcija nije bezbedna. Nastavite samo ako joj verujete. SHA-1 otisak je {fingerprint}.",
   "@unsecureConnectionMessage": {
     "placeholders": {
       "fingerprint": {
@@ -1379,19 +1392,19 @@
     }
   },
   "continueAnyway": "Nastavi svejedno",
-  "zoomControl": "Camera controls",
+  "zoomControl": "Kontrole prikaza",
   "@zoomControl": {
     "description": "Show zoom controls in the canvas view"
   },
-  "showThumbnails": "Show thumbnails",
+  "showThumbnails": "Prikaži sličice",
   "@showThumbnails": {
     "description": "Show thumbnails for notes in the file list"
   },
-  "showNavigatorPreviews": "Show navigator previews",
+  "showNavigatorPreviews": "Prikaži preglede u navigatoru",
   "@showNavigatorPreviews": {
     "description": "Show cached preview thumbnails in the areas and pages navigators"
   },
-  "showNavigatorPreviewsDescription": "Show cached preview thumbnails in the areas and pages navigators",
+  "showNavigatorPreviewsDescription": "Prikazuje keširane sličice u navigatorima oblasti i stranica.",
   "highContrast": "Visok kontrast",
   "@highContrast": {
     "description": "Use stronger contrast in the app theme"
@@ -1421,15 +1434,15 @@
   },
   "addAll": "Dodaj sve",
   "onlyCurrentPage": "Samo trenutna stranica",
-  "smoothNavigation": "Glatka navigacija",
+  "smoothNavigation": "Tečna navigacija",
   "@smoothNavigation": {
     "description": "Reduce the amount of rendering work while navigating"
   },
-  "edgePanAreaSwitching": "Edge pan area switching",
+  "edgePanAreaSwitching": "Menjaj oblast na ivici platna",
   "@edgePanAreaSwitching": {
     "description": "Switch areas when you pan near the edge of the canvas"
   },
-  "useAndroidSaf": "Use Android SAF",
+  "useAndroidSaf": "Koristi Android SAF",
   "exact": "Tačno",
   "@exact": {
     "description": "Exact match"
@@ -1480,8 +1493,8 @@
   "homeScreen": "Početni ekran",
   "lastNote": "Poslednja beleška",
   "newNote": "Nova beleška",
-  "moveToLayer": "Move to layer",
-  "createLayer": "Create layer",
+  "moveToLayer": "Premesti na sloj",
+  "createLayer": "Napravi sloj",
   "merge": "Spoji",
   "@merge": {
     "description": "Merge action"
@@ -1498,7 +1511,7 @@
   "@other": {
     "description": "Other category"
   },
-  "countElements": "{count,plural, =0{Nema elemenata} =1{1 element} other{{count} elementa}}",
+  "countElements": "{count, plural, =0{Nema elemenata} =1{{count} element} few{{count} elementa} other{{count} elemenata}}",
   "@countElements": {
     "placeholders": {
       "count": {
@@ -1510,16 +1523,16 @@
   "colorToolbar": "Traka sa bojama",
   "yesButShowButtons": "Da, ali prikaži dugmad",
   "optionsPanelPosition": "Pozicija panela sa opcijama",
-  "hideDuration": "Sakrij trajanje",
+  "hideDuration": "Trajanje nestajanja",
   "animation": "Animacija",
   "performance": "Performanse",
   "performanceDescription": "Optimizovano za brzinu i korišćenje memorije. Samo vidljivi deo beleške se renderuje u sliku.",
   "normalDescription": "Balansira kvalitet i performanse. Renderuje sliku koja pokriva 1,5 puta vidljivu oblast, pružajući glatkije prelaze pri skrolovanju.",
   "high": "Visoko",
-  "highDescription": "Maximizes quality at the cost of performance. Bakes an image covering 2 times the visible area, ensuring seamless rendering even during rapid scrolling or zooming.",
-  "extendedSliderRange": "Extended range",
-  "imageCacheSize": "Image cache size",
-  "imageCacheSizeDescription": "Limits the memory used to cache images per document. A larger cache can make scrolling smoother. Automatic uses the device’s RAM to choose a limit.",
+  "highDescription": "Daje prednost kvalitetu na račun performansi. Za gladak prikaz i pri brzom skrolovanju ili zumiranju čuva sliku dvostruko veću od vidljive oblasti.",
+  "extendedSliderRange": "Prošireni opseg",
+  "imageCacheSize": "Veličina keša slika",
+  "imageCacheSizeDescription": "Ograničava memoriju za keširane slike po dokumentu. Veći keš može olakšati skrolovanje. Automatski režim određuje ograničenje prema RAM-u uređaja.",
   "renderResolution": "Rezolucija renderovanja",
   "translate": "Prevedi",
   "@translate": {
@@ -1544,22 +1557,22 @@
   "@offset": {
     "description": "Offset property"
   },
-  "end": "End",
-  "radius": "Radius",
-  "focalPoint": "Focal point",
-  "useOffCenterStartPoint": "Use an off-center start point",
-  "focal": "Focal",
-  "focalRadius": "Focal radius",
-  "colorStops": "Color stops",
-  "addStop": "Add stop",
+  "end": "Kraj",
+  "radius": "Poluprečnik",
+  "focalPoint": "Žarište",
+  "useOffCenterStartPoint": "Koristi početnu tačku van centra",
+  "focal": "Položaj žarišta",
+  "focalRadius": "Poluprečnik žarišta",
+  "colorStops": "Tačke boje",
+  "addStop": "Dodaj tačku boje",
   "positionDependent": "Zavisno od pozicije",
   "flipHorizontal": "Okreni horizontalno",
   "flipVertical": "Okreni vertikalno",
   "grayscale": "Sivi tonovi",
-  "moveOnGesture": "Pomeri na pokret",
+  "moveOnGesture": "Pomeri gestom",
   "exportAllFiles": "Izvezi sve datoteke",
   "restoreSettingsFromFile": "Vrati podešavanja iz datoteke",
-  "resetAllSettings": "Reset all settings",
+  "resetAllSettings": "Vrati sva podrazumevana podešavanja",
   "exportSettingsToFile": "Izvezi podešavanja u datoteku",
   "barcode": "Barkod",
   "@barcode": {
@@ -1581,107 +1594,107 @@
   "moveLeft": "Pomeri levo",
   "moveRight": "Pomeri desno",
   "bundledPacks": "Uključeni paketi",
-  "component": "Component",
+  "component": "Komponenta",
   "@component": {
     "description": "Component object"
   },
   "selectComponent": "Izaberi komponentu",
   "bundlePackInDocument": "Uključi paket u dokument",
-  "bundledPacksDescription": "Uključeni paketi su sadržani u dokumentu i koriste se samo za deljenje sa dokumentom. Resursi se mogu koristiti u dokumentu samo ako je paket instaliran. Paketi se mogu instalirati klikom na njih.",
-  "fillAlpha": "Alfa popune",
+  "bundledPacksDescription": "Paketi uključeni u dokument služe za deljenje uz dokument. Da biste koristili njihove resurse, kliknite na paket da ga instalirate.",
+  "fillAlpha": "Neprozirnost ispune",
   "packagedFile": "Upakovana datoteka",
-  "rawFile": "Sirova datoteka",
-  "webSocketDescription": "Vaš uređaj hostuje server, tako da se saradnici mogu pridružiti samo preko iste mreže ili sa bilo kog mesta ako prosledite port na svom ruteru.",
-  "swampDescription": "Vaše poruke se rutiraju kroz siguran relejni server sa end-to-end enkripcijom. Adresa swamp servera je potrebna za kreiranje sesije.",
-  "swampAccessToken": "Swamp access token",
-  "swampTokenRequired": "Swamp access token required",
-  "swampRememberToken": "Remember token for this server",
-  "swampTokenStorageFailed": "Could not update the saved Swamp access token.",
-  "createRawNote": "Kreiraj sirovu belešku",
+  "rawFile": "Tekstualna datoteka",
+  "webSocketDescription": "Server radi na vašem uređaju. Drugi mogu da se pridruže sa iste mreže, a ako na ruteru podesite prosleđivanje porta, i sa drugih mreža.",
+  "swampDescription": "Poruke se šalju preko bezbednog posredničkog servera uz šifrovanje s kraja na kraj. Za novu sesiju potrebna je adresa Swamp servera.",
+  "swampAccessToken": "Pristupni token za Swamp",
+  "swampTokenRequired": "Potreban je pristupni token za Swamp",
+  "swampRememberToken": "Zapamti token za ovaj server",
+  "swampTokenStorageFailed": "Nije moguće ažurirati sačuvani pristupni token za Swamp.",
+  "createRawNote": "Napravi belešku u tekstualnom formatu",
   "polygon": "Poligon",
   "@polygon": {
     "description": "Polygon shape"
   },
-  "finishShape": "Završi oblik",
-  "submit": "Pošalji",
+  "finishShape": "Zatvori oblik",
+  "submit": "Potvrdi bez zatvaranja",
   "@submit": {
     "description": "Submit action"
   },
-  "math": "Math",
+  "math": "Matematika",
   "@math": {
     "description": "Math tool"
   },
-  "ignorePressure": "Ignore pressure",
+  "ignorePressure": "Zanemari pritisak",
   "@ignorePressure": {
     "description": "Choose how stylus pressure is handled"
   },
-  "ignoreFirstPressureDescription": "Ignores the first pressure reading, which can be inaccurate on some styluses.",
-  "ignorePressureNeverDescription": "Uses every pressure reading from the stylus.",
-  "ignorePressureAlwaysDescription": "Ignores pressure and treats the stylus as fully pressed.",
-  "temporary": "Temporary",
-  "simpleToolbarVisibility": "Simple toolbar visibility",
+  "ignoreFirstPressureDescription": "Zanemaruje prvo očitavanje pritiska jer kod nekih olovaka može biti netačno.",
+  "ignorePressureNeverDescription": "Koristi sva očitavanja pritiska olovke.",
+  "ignorePressureAlwaysDescription": "Zanemaruje stvarni pritisak i uvek koristi najveću vrednost.",
+  "temporary": "Privremeno",
+  "simpleToolbarVisibility": "Vidljivost jednostavne trake sa alatkama",
   "@simpleToolbarVisibility": {
     "description": "Choose when the simplified toolbar is shown"
   },
-  "autosaveDelay": "Autosave delay",
+  "autosaveDelay": "Odlaganje automatskog čuvanja",
   "@autosaveDelay": {
     "description": "Wait time before delayed autosave runs"
   },
-  "saved": "Saved",
+  "saved": "Sačuvano",
   "@saved": {
     "description": "Save status"
   },
-  "saving": "Saving...",
+  "saving": "Čuvanje…",
   "@saving": {
     "description": "Save status"
   },
-  "readOnly": "Read only",
-  "saveDelayed": "Save delayed",
-  "unsaved": "Unsaved",
+  "readOnly": "Samo za čitanje",
+  "saveDelayed": "Čuvanje odloženo",
+  "unsaved": "Nije sačuvano",
   "@unsaved": {
     "description": "Save status"
   },
-  "pdfEmptyDescription": "There are currently no areas to export. Please select at least one area using the plus button in the top right corner or add all areas from the current page or from the whole document below.",
-  "densityMaximize": "Maximize",
+  "pdfEmptyDescription": "Nema oblasti za izvoz. Dugmetom plus gore desno izaberite bar jednu oblast ili ispod dodajte sve oblasti sa trenutne stranice ili iz celog dokumenta.",
+  "densityMaximize": "Maksimalno",
   "@densityMaximize": {
     "description": "Density value"
   },
-  "customizeShortcuts": "Customize shortcuts",
-  "clickToSave": "Click to save",
-  "toolbars": "Toolbars",
-  "logs": "Logs",
-  "ruledSimple": "Ruled simple",
-  "ruledSimpleDark": "Ruled simple dark",
-  "quadSimple": "Quad simple",
-  "quadSimpleDark": "Quad simple dark",
-  "redLinedRuled": "Red lined ruled",
-  "redLinedRuledDark": "Red lined ruled dark",
-  "redLinedQuad": "Red lined quad",
-  "redLinedQuadDark": "Red lined quad dark",
-  "noItemSelected": "No item selected",
-  "areaAsInitial": "Open area as initial view",
-  "swap": "Swap",
+  "customizeShortcuts": "Prilagodi prečice",
+  "clickToSave": "Kliknite da sačuvate",
+  "toolbars": "Trake sa alatkama",
+  "logs": "Evidencija",
+  "ruledSimple": "Jednostavne linije",
+  "ruledSimpleDark": "Jednostavne linije (tamno)",
+  "quadSimple": "Jednostavni kvadratići",
+  "quadSimpleDark": "Jednostavni kvadratići (tamno)",
+  "redLinedRuled": "Linije sa crvenom marginom",
+  "redLinedRuledDark": "Linije sa crvenom marginom (tamno)",
+  "redLinedQuad": "Kvadratići sa crvenom marginom",
+  "redLinedQuadDark": "Kvadratići sa crvenom marginom (tamno)",
+  "noItemSelected": "Nijedna stavka nije izabrana",
+  "areaAsInitial": "Otvori oblast kao početni prikaz",
+  "swap": "Zameni mesta",
   "@swap": {
     "description": "Two elements swap their positions"
   },
-  "hideFileExtension": "Hide file extension",
-  "aspectRatioHint": "eg. 16:9 or 1.5",
+  "hideFileExtension": "Sakrij nastavak datoteke",
+  "aspectRatioHint": "npr. 16:9 ili 1,5",
   "@aspectRatioHint": {
     "description": "Hint text for aspect ratio input"
   },
-  "newFromTemplateShortcut": "New from template",
-  "exportAsTextShortcut": "Export as text",
-  "exportAsImageShortcut": "Export as image",
-  "exportAsPdfShortcut": "Export as PDF",
-  "exportAsSvgShortcut": "Export as SVG",
-  "changePathShortcut": "Change path",
-  "fullScreenShortcut": "Full screen",
-  "doublePressAction": "Double press action",
-  "triplePressAction": "Triple press action",
-  "twoFingerTap": "Two-finger tap",
-  "threeFingerTap": "Three-finger tap",
-  "longPress": "Long press",
-  "toolNumber": "Tool {number}",
+  "newFromTemplateShortcut": "Napravi iz šablona",
+  "exportAsTextShortcut": "Izvezi kao tekst",
+  "exportAsImageShortcut": "Izvezi kao sliku",
+  "exportAsPdfShortcut": "Izvezi kao PDF",
+  "exportAsSvgShortcut": "Izvezi kao SVG",
+  "changePathShortcut": "Promeni putanju",
+  "fullScreenShortcut": "Ceo ekran",
+  "doublePressAction": "Radnja pri dvostrukom pritisku",
+  "triplePressAction": "Radnja pri trostrukom pritisku",
+  "twoFingerTap": "Dodir sa dva prsta",
+  "threeFingerTap": "Dodir sa tri prsta",
+  "longPress": "Dugi pritisak",
+  "toolNumber": "Alat {number}",
   "@toolNumber": {
     "placeholders": {
       "number": {
@@ -1689,26 +1702,26 @@
       }
     }
   },
-  "holdShortcuts": "Hold Shortcuts",
-  "holdShortcutsDescription": "Hold a key to temporarily switch to another tool. Releasing the key switches back to the previous tool.",
-  "key": "Key",
-  "bringMovedElementsToFront": "Bring moved elements to front",
-  "addTool": "Add tool",
-  "nextPage": "Next page",
-  "previousPage": "Previous page",
-  "persistenceDocumentStates": "Persistent document states",
-  "persistentStatesEnabled": "Enable persistent document states",
-  "persistentStateCurrentPage": "Current page",
-  "persistentStateViewport": "Viewport position and zoom",
-  "persistentStateSelectedTool": "Selected tool",
-  "persistentStateMaxRecords": "Maximum stored records",
-  "persistentStateDeleteOlderThanDays": "Delete records older than days",
-  "persistentStateCleanup": "Clean up stored states",
-  "persistentStateCleanupDescription": "Delete records older than the limits above",
-  "persistentStateCleanupInProgress": "Cleaning up...",
-  "persistentStateDefaultLocks": "Default locks",
-  "persistentStateDefaultLocksDescription": "Apply these locks when a document has no saved state",
-  "persistentStateCleanupFeedback": "{locations, plural, =1{Cleaned up 1 storage location} other{Cleaned up {locations} storage locations}}; {records, plural, =1{removed 1 record} other{removed {records} records}}.",
+  "holdShortcuts": "Prečice držanjem tastera",
+  "holdShortcutsDescription": "Držite taster da privremeno pređete na drugi alat. Kad ga otpustite, vraćate se na prethodni alat.",
+  "key": "Taster",
+  "bringMovedElementsToFront": "Postavi pomerene elemente u prvi plan",
+  "addTool": "Dodaj alat",
+  "nextPage": "Sledeća stranica",
+  "previousPage": "Prethodna stranica",
+  "persistenceDocumentStates": "Sačuvana stanja dokumenata",
+  "persistentStatesEnabled": "Čuvaj stanja dokumenata",
+  "persistentStateCurrentPage": "Trenutna stranica",
+  "persistentStateViewport": "Položaj prikaza i zum",
+  "persistentStateSelectedTool": "Izabrani alat",
+  "persistentStateMaxRecords": "Najveći broj zapisa",
+  "persistentStateDeleteOlderThanDays": "Broj dana do brisanja zapisa",
+  "persistentStateCleanup": "Očisti sačuvana stanja",
+  "persistentStateCleanupDescription": "Obriši zapise koji premašuju navedena ograničenja",
+  "persistentStateCleanupInProgress": "Čišćenje…",
+  "persistentStateDefaultLocks": "Podrazumevana zaključavanja",
+  "persistentStateDefaultLocksDescription": "Primeni ova zaključavanja ako dokument nema sačuvano stanje",
+  "persistentStateCleanupFeedback": "{locations, plural, =1{Očišćena je {locations} lokacija} few{Očišćene su {locations} lokacije} other{Očišćeno je {locations} lokacija}}. {records, plural, =1{Uklonjen je {records} zapis} few{Uklonjena su {records} zapisa} other{Uklonjeno je {records} zapisa}}.",
   "@persistentStateCleanupFeedback": {
     "placeholders": {
       "locations": {
@@ -1719,102 +1732,103 @@
       }
     }
   },
-  "autosaveEnabledDescription": "Saves changes automatically as you work.",
-  "autosaveDelayedDescription": "Saves changes automatically after the selected delay.",
-  "autosaveShowButtonDescription": "Saves automatically and also keeps the save button visible.",
-  "autosaveDisabledDescription": "Only saves when you use the save command.",
-  "hideCursorWhileDrawingDescription": "Hides the mouse pointer while you draw, so it does not cover your stroke.",
-  "onStartupHomeScreenDescription": "Opens the home screen when Butterfly starts.",
-  "onStartupLastNoteDescription": "Reopens your most recently used note when Butterfly starts.",
-  "onStartupNewNoteDescription": "Creates a new note when Butterfly starts.",
-  "floatingEditor": "Floating editor",
-  "floatingEditorDescription": "Floats the editor controls over the canvas on wide screens.",
-  "smoothNavigationDescription": "Makes panning and zooming feel smoother by simplifying the canvas while it is moving.",
-  "edgePanAreaSwitchingDescription": "Switches to a neighboring area when you pan near the edge of the canvas.",
-  "collaborationDescription": "Allows multiple people to edit the same note together in real time.",
-  "verbose": "Verbose",
-  "showVerboseLogsDescription": "Includes detailed diagnostic messages in the log view and console. These messages can help when troubleshooting a problem.",
-  "bringMovedElementsToFrontDescription": "Places an element above overlapping elements after you move it.",
-  "persistenceDocumentStatesDescription": "Controls which parts of your workspace Butterfly remembers for each note, such as the current page, zoom, and selected tool.",
-  "persistentStatesEnabledDescription": "Store document state information between app sessions",
-  "persistentStateCurrentPageDescription": "Remember the current page when reopening a file",
-  "persistentStateViewportDescription": "Remember the viewport position, zoom and rotation for each page",
-  "persistentStateSelectedToolDescription": "Remember the selected tool when reopening a file",
-  "persistentStateLocksDescription": "Remember lock settings when reopening a file",
-  "persistentStateNavigatorDescription": "Remember the navigator state when reopening a file",
-  "persistentStateLayersDescription": "Remember the layer panel state when reopening a file",
-  "persistentStateAreasDescription": "Remember the area panel state when reopening a file",
-  "persistentStateAutoThumbnail": "Automatic thumbnails",
-  "persistentStateAutoThumbnailDescription": "Show the per-document switch and allow thumbnails to update when documents close",
-  "persistentStateMaxRecordsDescription": "Keep at most this many stored states per file",
-  "persistentStateDeleteOlderThanDaysDescription": "Delete stored states older than this many days",
-  "contentViewportDescription": "Limits how far you can pan away from the content of your note.",
-  "limitViewportPositiveDescription": "Keeps the canvas within the area to the right and below its starting point.",
-  "startInFullScreenDescription": "Opens Butterfly in full-screen mode when supported.",
-  "designDescription": "Changes the overall visual style of Butterfly without changing whether the app uses light or dark colors.",
-  "platformThemeDescription": "Lets you use the desktop or mobile layout instead of the layout Butterfly normally chooses for your device.",
-  "densityDescription": "Changes the spacing and size of interface elements. It does not change the size of your note content.",
-  "highContrastDescription": "Uses stronger color differences to make controls and text easier to distinguish.",
-  "nativeTitleBarDescription": "Uses your operating system's standard window title bar instead of Butterfly's custom title bar.",
-  "propertiesDescription": "Chooses where the panel for editing the selected tool or element appears.",
-  "navigationRailDescription": "Shows a permanent navigation bar on wide screens for quicker access to app sections.",
-  "optionsPanelPositionDescription": "Chooses whether tool options appear above or below the canvas.",
-  "simpleToolbarVisibilityDescription": "Controls when the smaller, simplified toolbar appears while editing a note.",
-  "penOnlyInputDescription": "Prevents accidental marks from your hand or mouse by choosing when only stylus input can draw.",
-  "showPenOnlyToggleDescription": "Shows a quick stylus-only switch in the editor after Butterfly detects a stylus.",
-  "ignorePressureDescription": "Controls whether stylus pressure changes the stroke and works around inaccurate pressure readings from some styluses.",
-  "moveOnGestureDescription": "Lets multi-touch gestures move the canvas instead of interacting with note content.",
-  "spreadPagesDescription": "Splits multi-page imports across separate note pages instead of placing everything on one page.",
-  "shear": "Shear",
-  "resetRotation": "Reset rotation",
-  "temporaryOnMobile": "Temporary on mobile",
-  "cameraControlsVisibilityDescription": "Show zoom and rotation controls temporarily on mobile, hide them, show them temporarily on all devices, or always show them. Temporary controls fade out after 5 seconds without zooming, rotating or interacting with the controls.",
-  "zoomPanelControls": "Camera controls layout",
-  "zoomPanelControlsDescription": "Show sliders, text fields and buttons independently for zoom and rotation. Deselect all options to keep only the reset buttons.",
-  "zoomPanelFull": "Full (slider, text field and buttons)",
-  "zoomPanelSliderInput": "Slider and text field",
-  "zoomPanelSlider": "Slider",
-  "zoomPanelInputButtons": "Text field and buttons",
-  "zoomPanelInput": "Text field",
-  "zoomPanelButtons": "Buttons",
-  "zoomPanelResetOnly": "Reset only",
-  "rotationDisplay": "Rotation display",
-  "rotationDisplayDescription": "Choose when the rotation row appears above zoom. This does not change rotation gestures or shortcuts.",
-  "whenRotated": "When rotated",
-  "hidden": "Hidden",
-  "rotateCanvasByDragging": "Rotate canvas by dragging",
-  "proportionalResizing": "Proportional resizing",
-  "keepAspectRatio": "Keep aspect ratio",
-  "scaleStrokeWidths": "Scale stroke widths",
-  "currentView": "Current view",
-  "images": "Images",
-  "exportAs": "Export as",
-  "moreOptions": "More options",
-  "saveExportSelection": "Save current selection…",
-  "managePresets": "Manage presets…",
-  "addExport": "Add export",
-  "noExportItems": "Add pages or areas to export.",
-  "collapsePreview": "Collapse preview",
-  "expandPreview": "Expand preview",
-  "exportRegion": "Region",
-  "exportItems": "Export items",
-  "vectorAndPdf": "Vector & PDF",
-  "otherImages": "Other images",
-  "exportEncodingOptions": "Encoding options",
-  "pngCompression": "Compression",
-  "pngFastCompression": "Fastest",
-  "pngMaximumCompression": "Maximum",
-  "webpLossless": "Lossless compression",
-  "webpEncodingEffort": "Encoding effort",
-  "webpEncodingEffortDescription": "Higher effort takes longer and can produce smaller files.",
-  "webpTransparencyQuality": "Transparency quality",
-  "applySettingsToAll": "Apply settings to all",
-  "allPagesInNote": "All pages in note",
-  "allAreasOnPage": "All areas on current page",
-  "allAreasInNote": "All areas in note",
-  "iconExportSize": "ICO and CUR require a pixel width and height of at most 256. Reduce the size or render resolution.",
-  "pvrExportSize": "PVR requires a square image with power-of-two pixel dimensions, at least 8 × 8.",
-  "pdfExportSummary": "{count, plural, =1{1 page · One PDF} other{{count} pages · One PDF}}",
+  "webManualSaveDescription": "U veb aplikaciji ručno čuvajte lokalne beleške. Automatsko čuvanje je isključeno jer čuvanje može nakratko prekinuti uređivanje.",
+  "autosaveEnabledDescription": "Automatski čuva izmene tokom rada.",
+  "autosaveDelayedDescription": "Automatski čuva izmene nakon izabranog vremena.",
+  "autosaveShowButtonDescription": "Automatski čuva izmene i zadržava dugme za čuvanje na ekranu.",
+  "autosaveDisabledDescription": "Čuva samo kada izaberete komandu za čuvanje.",
+  "hideCursorWhileDrawingDescription": "Skriva pokazivač miša dok crtate da ne zaklanja potez.",
+  "onStartupHomeScreenDescription": "Otvara početni ekran pri pokretanju aplikacije Butterfly.",
+  "onStartupLastNoteDescription": "Pri pokretanju aplikacije Butterfly ponovo otvara poslednju korišćenu belešku.",
+  "onStartupNewNoteDescription": "Pravi novu belešku pri pokretanju aplikacije Butterfly.",
+  "floatingEditor": "Plutajući uređivač",
+  "floatingEditorDescription": "Na širokim ekranima prikazuje kontrole uređivača iznad platna.",
+  "smoothNavigationDescription": "Pojednostavljuje prikaz platna tokom pomeranja i zumiranja radi tečnijeg kretanja.",
+  "edgePanAreaSwitchingDescription": "Prelazi u susednu oblast kada pomerate prikaz blizu ivice platna.",
+  "collaborationDescription": "Omogućava da više osoba zajedno uređuje istu belešku u realnom vremenu.",
+  "verbose": "Detaljno",
+  "showVerboseLogsDescription": "Prikazuje detaljne dijagnostičke poruke u evidenciji i konzoli radi lakšeg otkrivanja problema.",
+  "bringMovedElementsToFrontDescription": "Nakon pomeranja postavlja element iznad drugih elemenata sa kojima se preklapa.",
+  "persistenceDocumentStatesDescription": "Odredite šta Butterfly pamti za svaku belešku, na primer trenutnu stranicu, zum i izabrani alat.",
+  "persistentStatesEnabledDescription": "Čuvaj stanje dokumenta između sesija",
+  "persistentStateCurrentPageDescription": "Vrati se na trenutnu stranicu pri ponovnom otvaranju datoteke",
+  "persistentStateViewportDescription": "Zapamti položaj, zum i rotaciju prikaza za svaku stranicu",
+  "persistentStateSelectedToolDescription": "Vrati izabrani alat pri ponovnom otvaranju datoteke",
+  "persistentStateLocksDescription": "Vrati podešavanja zaključavanja pri ponovnom otvaranju datoteke",
+  "persistentStateNavigatorDescription": "Vrati stanje navigatora pri ponovnom otvaranju datoteke",
+  "persistentStateLayersDescription": "Vrati stanje panela slojeva pri ponovnom otvaranju datoteke",
+  "persistentStateAreasDescription": "Vrati stanje panela oblasti pri ponovnom otvaranju datoteke",
+  "persistentStateAutoThumbnail": "Automatske sličice",
+  "persistentStateAutoThumbnailDescription": "Prikaži prekidač za svaki dokument i omogući ažuriranje sličice pri zatvaranju",
+  "persistentStateMaxRecordsDescription": "Ograniči broj sačuvanih stanja po datoteci",
+  "persistentStateDeleteOlderThanDaysDescription": "Obriši stanja starija od navedenog broja dana",
+  "contentViewportDescription": "Ograničava koliko se prikaz može udaljiti od sadržaja beleške.",
+  "limitViewportPositiveDescription": "Ograničava platno na oblast desno i ispod početne tačke.",
+  "startInFullScreenDescription": "Otvara Butterfly preko celog ekrana ako je to podržano.",
+  "designDescription": "Menja izgled aplikacije Butterfly bez promene svetlog ili tamnog režima.",
+  "platformThemeDescription": "Izaberite raspored za računar ili mobilni uređaj umesto automatski izabranog rasporeda.",
+  "densityDescription": "Menja veličinu i razmak elemenata interfejsa. Veličina sadržaja beleške ostaje ista.",
+  "highContrastDescription": "Pojačava kontrast boja da biste lakše razlikovali kontrole i tekst.",
+  "nativeTitleBarDescription": "Koristi standardnu naslovnu traku sistema umesto trake aplikacije Butterfly.",
+  "propertiesDescription": "Odredite gde se prikazuje panel za uređivanje izabranog alata ili elementa.",
+  "navigationRailDescription": "Na širokim ekranima stalno prikazuje traku za brži prelazak između delova aplikacije.",
+  "optionsPanelPositionDescription": "Odredite da li se opcije alata prikazuju iznad ili ispod platna.",
+  "simpleToolbarVisibilityDescription": "Odredite kada se tokom uređivanja beleške prikazuje manja, jednostavnija traka sa alatkama.",
+  "penOnlyInputDescription": "Izaberite kada je crtanje moguće samo digitalnom olovkom da izbegnete slučajne poteze rukom ili mišem.",
+  "showPenOnlyToggleDescription": "Kad Butterfly prepozna olovku, u uređivaču se pojavljuje prekidač za unos samo olovkom.",
+  "ignorePressureDescription": "Odredite da li pritisak olovke utiče na potez da biste izbegli probleme sa netačnim očitavanjima.",
+  "moveOnGestureDescription": "Gestovi sa više prstiju pomeraju platno umesto da deluju na sadržaj beleške.",
+  "spreadPagesDescription": "Pri uvozu dokumenta sa više stranica svaku stavlja na zasebnu stranicu beleške.",
+  "shear": "Ugao smicanja",
+  "resetRotation": "Poništi rotaciju",
+  "temporaryOnMobile": "Privremeno na mobilnim uređajima",
+  "cameraControlsVisibilityDescription": "Kontrole zumiranja i rotacije možete sakriti, uvek prikazivati ili privremeno prikazivati na svim uređajima ili samo na mobilnim. Privremene kontrole nestaju posle 5 sekundi bez zumiranja, rotacije ili korišćenja kontrola.",
+  "zoomPanelControls": "Raspored kontrola prikaza",
+  "zoomPanelControlsDescription": "Zasebno uključite klizače, tekstualna polja i dugmad za zumiranje i rotaciju. Poništite sve izbore da ostanu samo dugmad za vraćanje početnih vrednosti.",
+  "zoomPanelFull": "Sve (klizač, tekstualno polje i dugmad)",
+  "zoomPanelSliderInput": "Klizač i tekstualno polje",
+  "zoomPanelSlider": "Klizač",
+  "zoomPanelInputButtons": "Tekstualno polje i dugmad",
+  "zoomPanelInput": "Tekstualno polje",
+  "zoomPanelButtons": "Dugmad",
+  "zoomPanelResetOnly": "Samo vraćanje početnih vrednosti",
+  "rotationDisplay": "Prikaz rotacije",
+  "rotationDisplayDescription": "Izaberite kada se kontrole rotacije prikazuju iznad zuma. Gestovi i prečice za rotaciju ostaju isti.",
+  "whenRotated": "Kada je platno rotirano",
+  "hidden": "Skriveno",
+  "rotateCanvasByDragging": "Rotiraj platno prevlačenjem",
+  "proportionalResizing": "Proporcionalna promena veličine",
+  "keepAspectRatio": "Zadrži odnos širine i visine",
+  "scaleStrokeWidths": "Prilagodi debljinu poteza",
+  "currentView": "Trenutni prikaz",
+  "images": "Slike",
+  "exportAs": "Izvezi kao",
+  "moreOptions": "Više opcija",
+  "saveExportSelection": "Sačuvaj trenutni izbor…",
+  "managePresets": "Upravljaj unapred podešenim postavkama…",
+  "addExport": "Dodaj stavku za izvoz",
+  "noExportItems": "Dodajte stranice ili oblasti za izvoz.",
+  "collapsePreview": "Skupi pregled",
+  "expandPreview": "Proširi pregled",
+  "exportRegion": "Područje",
+  "exportItems": "Stavke za izvoz",
+  "vectorAndPdf": "Vektori i PDF",
+  "otherImages": "Ostale slike",
+  "exportEncodingOptions": "Opcije kodiranja",
+  "pngCompression": "Kompresija",
+  "pngFastCompression": "Najbrže",
+  "pngMaximumCompression": "Maksimalno",
+  "webpLossless": "Kompresija bez gubitaka",
+  "webpEncodingEffort": "Nivo obrade pri kodiranju",
+  "webpEncodingEffortDescription": "Viši nivo zahteva više vremena, ali može smanjiti datoteku.",
+  "webpTransparencyQuality": "Kvalitet providnosti",
+  "applySettingsToAll": "Primeni podešavanja na sve",
+  "allPagesInNote": "Sve stranice beleške",
+  "allAreasOnPage": "Sve oblasti na trenutnoj stranici",
+  "allAreasInNote": "Sve oblasti u belešci",
+  "iconExportSize": "Slike ICO i CUR mogu imati najviše 256 piksela po širini i visini. Smanjite veličinu ili rezoluciju prikaza.",
+  "pvrExportSize": "PVR zahteva kvadratnu sliku od najmanje 8 × 8 piksela. Dužina stranice u pikselima mora biti stepen broja dva.",
+  "pdfExportSummary": "{count, plural, =1{{count} stranica · Jedan PDF} few{{count} stranice · Jedan PDF} other{{count} stranica · Jedan PDF}}",
   "@pdfExportSummary": {
     "placeholders": {
       "count": {
@@ -1822,7 +1836,7 @@
       }
     }
   },
-  "imageExportSummary": "{count, plural, =1{1 {format} image} other{{count} {format} images}}",
+  "imageExportSummary": "{count, plural, =1{{count} {format} slika} few{{count} {format} slike} other{{count} {format} slika}}",
   "@imageExportSummary": {
     "placeholders": {
       "count": {

@@ -2,16 +2,16 @@
 title: Tačke putanje
 ---
 
-With waypoints, you can save important locations in your notes and quickly navigate between them.
+Pomoću tačaka putanje možete sačuvati važna mesta u beleškama i brzo prelaziti sa jednog na drugo.
 
-Open the Waypoints dialog by clicking on the Butterfly button and selecting Waypoints, or by selecting the Waypoints icon in the Navigation Rail if it is enabled.
+Otvorite dijalog Tačke putanje klikom na dugme Butterfly i izborom stavke Tačke putanje ili izborom ikone Tačke putanje na navigacionoj traci ako je uključena.
 
-For a precise camera position or zoom before saving a waypoint, use [Utilities → Camera](../utilities/#camera).
+Za precizno podešavanje položaja ili uvećanja kamere pre čuvanja tačke putanje koristite [Pomoćni alati → Kamera](../utilities/#camera).
 
-To create a waypoint, move to the position on the canvas where you would like to place the waypoint, open the Waypoints dialog, and select Create. If Scale is checked, the canvas's current zoom amount will be saved in the waypoint, and the canvas will return to that same zoom amount whenever you navigate to the waypoint.
+Da biste napravili tačku putanje, pređite na željeno mesto na platnu, otvorite dijalog Tačke putanje i izaberite Napravi. Ako je označena Razmera, trenutno uvećanje platna biće sačuvano u tački putanje i vraćeno svaki put kada pređete na tu tačku.
 
-To replace/overwrite an existing waypoint, move to a new position on the canvas, open the Waypoints dialog, and select Replace.
+Da biste zamenili postojeću tačku putanje, pređite na novo mesto na platnu, otvorite dijalog Tačke putanje i izaberite Zameni.
 
-## The Origin waypoint
+## Početna putna tačka
 
-The Origin waypoint is a special waypoint that defines the default position and scale when a document is opened. To change the default position or zoom, simply select Replace on the Origin waypoint.
+Koordinatni početak je posebna tačka putanje koja određuje podrazumevani položaj i razmeru pri otvaranju dokumenta. Da biste promenili podrazumevani položaj ili uvećanje, izaberite Zameni na tački koordinatnog početka.

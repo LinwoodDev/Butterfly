@@ -1,23 +1,23 @@
 ---
-title: Ruler tool
+title: Pravítko
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 Přepínatelný nástroj]
 
-This is a special tool.
-You can't select it and it gets toggled if you click on it.
+Jde o speciální nástroj.
+Nelze ho vybrat. Kliknutím ho zapnete nebo vypnete.
 
 :::
 
-Click the Ruler tool to show a ruler over the canvas; click it again to hide it. When the pointer is over the ruler, drawing input snaps to the nearer ruler edge. This makes it easier to draw a straight line with another drawing tool.
+Kliknutím na pravítko ho zobrazíte nad plátnem, dalším kliknutím ho skryjete. Když je ukazatel nad pravítkem, tah se přichytí k bližší hraně. Snadno tak nakreslíte rovnou čáru jiným kreslicím nástrojem.
 
-Drag the ruler to move it. Rotate it with a touch gesture or with the secondary mouse button while dragging. The angle control in the ruler's properties lets you enter an exact rotation. Rotation snaps near quarter turns to help align the ruler horizontally or vertically.
+Pravítko přesunete přetažením. Otočte ho dotykovým gestem nebo tažením se stisknutým vedlejším tlačítkem myši. Ve vlastnostech pravítka zadejte přesný úhel natočení. Poblíž každé čtvrtotáčky se pravítko přichytí do vodorovné nebo svislé polohy.
 
 ## Konfigurace
 
-| Majetek  | Výchozí     | L 343, 22.12.2009, s. 1). |
-| -------- | ----------- | ----------------------------------------------------------------------------------------- |
-| Velikost | 100         | The ruler's height.                                                       |
-| Pozadí   | Nenastaveno | Fill color of the ruler; uses the theme when unset.                       |
-| Popředí  | Nenastaveno | Color of the ruler marks; chosen for contrast when unset.                 |
-| Úhel     | 0°          | Runtime angle control shown while the ruler is active.                    |
+| Majetek  | Výchozí     | L 343, 22.12.2009, s. 1).                |
+| -------- | ----------- | -------------------------------------------------------------------------------------------------------- |
+| Velikost | 100         | Výška pravítka.                                                                          |
+| Pozadí   | Nenastaveno | Barva výplně pravítka. Bez nastavení se použije barva motivu.            |
+| Popředí  | Nenastaveno | Barva značek pravítka. Ve výchozím nastavení se vybere kontrastní barva. |
+| Úhel     | 0°          | Ovládání úhlu se zobrazí při aktivním pravítku.                                          |

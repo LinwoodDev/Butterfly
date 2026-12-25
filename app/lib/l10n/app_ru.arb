@@ -43,7 +43,7 @@
   },
   "zoomIn": "Увеличить",
   "zoomOut": "Уменьшить",
-  "resetZoom": "Сбросить",
+  "resetZoom": "Сбросить масштаб",
   "calibratedZoom": "Калиброванный зум",
   "calibratedZoomDescription": "Используйте свою калибровку дисплея, чтобы 100% масштаб соответствовал размеру печатного документа.",
   "calibrateDisplay": "Калибровка дисплея",
@@ -70,7 +70,7 @@
   "@pen": {
     "description": "Pen tool"
   },
-  "invertedPen": "Обратный Стиль",
+  "invertedPen": "Перевёрнутый стилус",
   "eraser": "Ластик",
   "@eraser": {
     "description": "Eraser tool"
@@ -136,7 +136,7 @@
   "systemLocale": "Системный язык",
   "information": "Информация",
   "license": "Лицензия",
-  "imprint": "О компании",
+  "imprint": "Правовая информация",
   "privacypolicy": "Политика конфиденциальности",
   "sourceCode": "Исходный код",
   "documentation": "Документация",
@@ -179,9 +179,9 @@
   "gradient": "Градиент",
   "gradientType": "Тип градиента",
   "linear": "Линейный",
-  "radial": "Radial",
-  "tint": "Tint",
-  "blur": "Blur",
+  "radial": "Радиальный",
+  "tint": "Оттенок",
+  "blur": "Размытие",
   "double": "Двойной",
   "dotted": "Точечный",
   "dottedDark": "Точечная темнота",
@@ -189,7 +189,7 @@
   "wavy": "Волнистый",
   "fontWeight": "Насыщенность шрифта",
   "normal": "Обычный",
-  "bold": "Жирный",
+  "bold": "Полужирный",
   "italic": "Курсив",
   "clipboard": "Буфер обмена",
   "file": "Файл",
@@ -205,7 +205,7 @@
     "description": "Share action"
   },
   "spacing": "Интервал",
-  "padding": "Padding",
+  "padding": "Внутренний отступ",
   "@padding": {
     "description": "Padding around an exported image"
   },
@@ -259,7 +259,7 @@
     }
   },
   "waypoints": "Путевые точки",
-  "origin": "Источник",
+  "origin": "Начало координат",
   "@origin": {
     "description": "Origin point"
   },
@@ -273,7 +273,7 @@
   "shiftKey": "Shift",
   "altKey": "Alt",
   "copyVersion": "Скопировать версию",
-  "input": "Input",
+  "input": "Ввод",
   "@input": {
     "description": "Input settings"
   },
@@ -445,7 +445,7 @@
   "printout": "Печать",
   "selectCamera": "Выбор камеры",
   "changeDocumentPath": "Изменить путь к документу",
-  "deleteWholeStroke": "Удалить весь контур",
+  "deleteWholeStroke": "Удалить весь штрих",
   "alpha": "Прозрачность",
   "@alpha": {
     "description": "Alpha channel"
@@ -478,7 +478,7 @@
   "@text": {
     "description": "Text tool"
   },
-  "welcome": "Эй, это Linwood Butterfly {codeName}",
+  "welcome": "Добро пожаловать в Linwood Butterfly {codeName}!",
   "@welcome": {
     "placeholders": {
       "codeName": {
@@ -545,7 +545,7 @@
     "description": "PDF format"
   },
   "importPdf": "Импорт PDF",
-  "pdfImportSelectionCount": "{total, plural, =1{{selected} 1 страница выбрана} other{{selected} Aconstruction@@ {total} страниц выбрано}}",
+  "pdfImportSelectionCount": "{total, plural, =1{Выбрано страниц: {selected} из 1} other{Выбрано страниц: {selected} из {total}}}",
   "@pdfImportSelectionCount": {
     "description": "Number of selected pages out of the total in the PDF import dialog",
     "placeholders": {
@@ -565,7 +565,7 @@
     "description": "Start action"
   },
   "noRecentFiles": "Нет недавних файлов",
-  "countPages": "{count,plural, =0{Нет страниц} =1{1 страница} other{{count} страницы}}",
+  "countPages": "{count, plural, =0{Нет страниц} =1{{count} страница} few{{count} страницы} other{{count} страниц}}",
   "@countPages": {
     "placeholders": {
       "count": {
@@ -591,6 +591,15 @@
   "invertSelection": "Обратить выделение",
   "errorWhileImporting": "Ошибка при импорте",
   "errorWhileImportingContent": "Произошла ошибка при импорте файла",
+  "noteNotFound": "Не удалось найти заметку «{path}».",
+  "@noteNotFound": {
+    "placeholders": {
+      "path": {
+        "type": "String",
+        "example": "Notes/Meeting.bfly"
+      }
+    }
+  },
   "showDetails": "Показать подробности",
   "hideDetails": "Скрыть детали",
   "error": "Ошибка",
@@ -618,7 +627,7 @@
   "connectionPasswordDescription": "Используйте ваш WebDAV пароль или пароль от вашего провайдера. Для NextCloud откройте Персональные настройки → Безопасность, создайте пароль приложения под названием Butterfly и вставьте его здесь.",
   "connectionSyncRootDescription": "Держите весь каталог документов в автономном режиме, включая подпапки. Например, включите доступ к заметкам без подключения к интернету.",
   "deleteConnection": "Удалить соединение",
-  "deleteConnectionDescription": "Удалить соединение \"{name}\" из Бабочки? Файлы, хранящиеся в этом соединении, не будут удалены.",
+  "deleteConnectionDescription": "Удалить подключение «{name}» из Butterfly? Хранящиеся там файлы сохранятся.",
   "@deleteConnectionDescription": {
     "placeholders": {
       "name": {
@@ -628,12 +637,15 @@
   },
   "connect": "Подключиться",
   "username": "Имя пользователя",
+  "encryptedArchive": "Зашифрованный ZIP-архив",
+  "incorrectPassword": "Неверный пароль. Повторите попытку.",
+  "incorrectArchivePassword": "Неверный пароль от ZIP-архива. Повторите попытку.",
   "password": "Пароль",
   "authenticationPassword": "Пароль аутентификации",
   "documentEncryptionPassword": "Пароль шифрования документа",
-  "documentEncryptionPasswordDescription": "Choose a separate password to encrypt documents created in this connection. Use the same password on your other devices to open them. Leave empty to keep new documents unencrypted.\n\nExample: use a passphrase you can keep in your password manager.",
+  "documentEncryptionPasswordDescription": "Укажите отдельный пароль для шифрования документов, создаваемых в этом подключении. Чтобы открыть их на других устройствах, используйте тот же пароль. Оставьте поле пустым, если не хотите шифровать новые документы.\n\nНапример, используйте парольную фразу и сохраните её в менеджере паролей.",
   "documentEncryptionEnabled": "Шифрование документов включено",
-  "reauthenticate": "Reauthenticate",
+  "reauthenticate": "Войти повторно",
   "addDocumentEncryptionPassword": "Добавить пароль шифрования документа",
   "changeDocumentEncryptionPassword": "Изменить пароль шифрования документа",
   "webNotSupported": "Сеть не поддерживается",
@@ -641,7 +653,7 @@
   "symmetric": "Симметричный",
   "perSide": "На стороне",
   "directory": "Каталог",
-  "connectionNameDescription": "Choose a name to recognize this connection in Butterfly. It does not rename any folders on your device or server.\n\nExample: Nextcloud.",
+  "connectionNameDescription": "Выберите имя, по которому вы узнаете это подключение в Butterfly. Имена папок на устройстве и сервере не изменятся.\n\nПример: Nextcloud.",
   "connectionDirectoryDescription": "Выберите базовую папку внутри вашего хранилища WebDAV, например Butterfly. Заметки хранятся в папке Документы по умолчанию. Измените имена подпапок в разделе Дополнительно.",
   "localConnectionDirectoryDescription": "Выберите базовую папку на этом устройстве с помощью кнопки папки или введите полный путь, например /path/to/folder или C:\\path\\to\\folder. Заметки хранятся в папке Документы по умолчанию. Измените имена подпапок в разделе Дополнительно.",
   "connectionPathDescription": "Выберите, где хранить этот тип содержимого. Например, в Documents используется подпапка базовой папки, . использует базовую папку, а пустое значение отключает этот тип. Вы также можете ввести полный путь. Для локального соединения без базовой папки для каждого включенного типа необходим полный путь.",
@@ -668,7 +680,7 @@
   "@stable": {
     "description": "Release channel"
   },
-  "nightly": "Ночной",
+  "nightly": "Ночная сборка",
   "@nightly": {
     "description": "Release channel"
   },
@@ -708,7 +720,7 @@
   "verticalBorder": "Вертикальные границы",
   "rowHeight": "Высота строки",
   "columnWidth": "Ширина столбца",
-  "border": "Border",
+  "border": "Граница",
   "circle": "Круг",
   "@circle": {
     "description": "Shape type"
@@ -778,8 +790,8 @@
   },
   "folderSynced": "Папка синхронизирована",
   "syncRootDirectory": "Корневой каталог синхронизации",
-  "stylus": "Stylus",
-  "penOnlyInput": "Stylus only input",
+  "stylus": "Стилус",
+  "penOnlyInput": "Ввод только стилусом",
   "@penOnlyInput": {
     "description": "Setting to enable stylus only input mode"
   },
@@ -789,23 +801,23 @@
   "automatic": "Автоматически",
   "alwaysOn": "Всегда включен",
   "alwaysOff": "Всегда выкл",
-  "showPenOnlyToggle": "Показывать переключатель стилуса",
+  "showPenOnlyToggle": "Показывать переключатель «Ввод только стилусом»",
   "@showPenOnlyToggle": {
     "description": "Setting to show stylus only toggle button when stylus is detected"
   },
   "inputGestures": "Жесты ввода",
   "inputGesturesDescription": "Позволяет перемещать и масштабировать холст с помощью жестов касания, даже если выбран инструмент рисования.",
   "nativeTitleBar": "Родной заголовок",
-  "mode": "Mode",
+  "mode": "Режим",
   "syncMode": "Режим синхронизации",
   "connection": "Подключение",
   "always": "Всегда",
   "@always": {
     "description": "Frequency"
   },
-  "noMobile": "Нет мобильных устройств",
+  "noMobile": "Без мобильного интернета",
   "syncModeAlwaysDescription": "Синхронизация удаленных файлов автоматически, когда они изменяются.",
-  "syncModeNoMobileDescription": "Синхронизируется автоматически, кроме мобильных устройств, что может снизить нагрузку на мобильные данные.",
+  "syncModeNoMobileDescription": "Синхронизирует автоматически, кроме случаев, когда используется мобильный интернет.",
   "manual": "Ручной",
   "@manual": {
     "description": "Manual mode"
@@ -837,7 +849,7 @@
   "@element": {
     "description": "Element object"
   },
-  "painter": "Художник",
+  "painter": "Инструмент рисования",
   "@painter": {
     "description": "Painter object"
   },
@@ -845,7 +857,7 @@
   "@position": {
     "description": "Position property"
   },
-  "note": "Примечание",
+  "note": "Заметка",
   "@note": {
     "description": "Note object"
   },
@@ -874,7 +886,7 @@
     }
   },
   "startInFullScreen": "Запуск в полноэкранном режиме",
-  "inputs": "Управление",
+  "inputs": "Устройства ввода",
   "@inputs": {
     "description": "Input settings"
   },
@@ -892,7 +904,7 @@
   },
   "shortcuts": "Ярлыки",
   "repeatedTapShortcuts": "Двойные и тройные касания",
-  "repeatedTapShortcutsDescription": "Назначение любого ярлыка в этом разделе может задержать обычные нажатия и начать рисование для соответствующего ввода в то время как бабочки проверяют больше нажатий. Перемещение достаточно резюмирует нормальный вход, не дожидаясь таймаута нажатия. Установите горячие клавиши двойного и тройного касаний для этого входа в None, чтобы убрать эту задержку.",
+  "repeatedTapShortcutsDescription": "Если назначить здесь сочетание, Butterfly будет ждать дополнительных нажатий. Из-за этого одиночное нажатие или начало рисования при таком способе ввода может обрабатываться с задержкой. Достаточно сдвинуть указатель, чтобы ожидание прекратилось. Чтобы убрать задержку, выберите «Нет» для двойного и тройного нажатия.",
   "middle": "Средний",
   "@middle": {
     "description": "Mouse button"
@@ -901,7 +913,7 @@
   "@first": {
     "description": "Mouse button"
   },
-  "second": "Секунда",
+  "second": "Второе",
   "@second": {
     "description": "Mouse button"
   },
@@ -971,7 +983,7 @@
   "components": "Компоненты",
   "waypoint": "Путевая точка",
   "actions": "Действия",
-  "painters": "Художники",
+  "painters": "Инструменты рисования",
   "breakingChangesTitle": "Важные изменения",
   "breakingChangesMessage": "В этой версии есть важные изменения. Пожалуйста, ознакомьтесь со списком изменений перед обновлением. Текущая версия файла - {version}, новая версия - {newVersion}.",
   "@breakingChangesMessage": {
@@ -986,17 +998,17 @@
       }
     }
   },
-  "styles": "Styles",
+  "styles": "Стили",
   "@styles": {
     "description": "Styles list"
   },
   "paragraph": "Пункт 2",
   "fontFamily": "Семейство шрифтов",
   "smoothing": "Сглаживание",
-  "streamline": "Трансляция",
+  "streamline": "Стабилизация штриха",
   "presentation": "Представление",
   "simple": "Простой",
-  "createPresentation": "Create presentation",
+  "createPresentation": "Создать презентацию",
   "addSlide": "Добавить новый слайд",
   "updateSlide": "Обновить слайд",
   "deleteSlide": "Удалить слайд",
@@ -1010,13 +1022,13 @@
       }
     }
   },
-  "configureKeyframe": "Configure keyframe",
+  "configureKeyframe": "Настроить ключевой кадр",
   "addKeyframe": "Добавить ключевой фрейм здесь",
   "updateKeyframe": "Обновить с текущей камеры",
   "deleteKeyframe": "Удалить ключевой фрейм",
   "markAsSlide": "Пометить как слайд",
   "removeSlideMarker": "Удалить слайд маркер",
-  "frameValue": "Frame {frame}",
+  "frameValue": "Кадр {frame}",
   "@frameValue": {
     "placeholders": {
       "frame": {
@@ -1024,7 +1036,7 @@
       }
     }
   },
-  "keyframeAtFrame": "Keyframe · Frame {frame}",
+  "keyframeAtFrame": "Ключевой кадр · Кадр {frame}",
   "@keyframeAtFrame": {
     "placeholders": {
       "frame": {
@@ -1058,7 +1070,7 @@
   "clearStyle": "Очистить стиль",
   "unknownImportType": "Неизвестный тип импорта",
   "sureImportTemplate": "Вы уверены, что хотите импортировать шаблон?",
-  "frame": "Frame",
+  "frame": "Кадр",
   "@frame": {
     "description": "Frame object"
   },
@@ -1084,10 +1096,10 @@
   "exitPresentationDescription": "Нажмите кнопку экрана, чтобы выйти из презентации",
   "pausePresentation": "Приостановить презентацию",
   "pausePresentationDescription": "Нажмите на экран или нажмите пробел, чтобы приостановить или возобновить презентацию",
-  "keyframe": "Keyframe",
+  "keyframe": "Ключевой кадр",
   "endOfPresentation": "Вы завершили презентацию",
   "startOfPresentation": "Вы достигли начала презентации",
-  "palettes": "Palettes",
+  "palettes": "Палитры",
   "headline": "Заголовок {index}",
   "@headline": {
     "placeholders": {
@@ -1118,7 +1130,7 @@
     "description": "Strong emphasis"
   },
   "markdown": "Markdown",
-  "home": "Домашний",
+  "home": "Главная",
   "@home": {
     "description": "Home screen"
   },
@@ -1127,6 +1139,7 @@
     "description": "Files list"
   },
   "sortBy": "Сортировать по",
+  "sortByName": "Сортировать по имени",
   "location": "Местоположение",
   "whatsNew": "Что нового?",
   "unstar": "Убрать из Избранного",
@@ -1208,7 +1221,7 @@
   "insertBefore": "Вставить снизу",
   "insertAfter": "Вставить после",
   "insertFirst": "Вставить первый",
-  "insertLast": "Insert last",
+  "insertLast": "Вставить последний элемент",
   "paste": "Вставить",
   "@paste": {
     "description": "Clipboard action"
@@ -1276,9 +1289,9 @@
   "showCursor": "Показать курсоры соавторов",
   "showCursorDescription": "Посмотрите, где другие соавторы указывают на холст.",
   "showTemporary": "Показать превью в реальном времени",
-  "showTemporaryDescription": "Посмотрите штрихи и правки других соавторов по мере их работы, прежде чем они закончит. Может повлиять на производительность более медленных устройств или соединений.",
-  "webRtc": "Web RTC",
-  "webSocket": "Веб-сокет",
+  "showTemporaryDescription": "Показывает штрихи и правки других участников в процессе работы. На медленных устройствах или при низкой скорости соединения это может замедлить работу.",
+  "webRtc": "WebRTC",
+  "webSocket": "WebSocket",
   "iceServer": "ICE сервер",
   "port": "Порт",
   "@port": {
@@ -1354,12 +1367,12 @@
   "@dav": {
     "description": "WebDAV"
   },
-  "eyeDropper": "Крушитель глаз",
+  "eyeDropper": "Пипетка",
   "users": "Пользователи",
   "@users": {
     "description": "Users list"
   },
-  "experiments": "Эксперимент",
+  "experiments": "Эксперименты",
   "experimentsWarning": "Эти функции являются экспериментальными и могут изменить, прервать или исчезнуть в любое время. Включение их может привести к нестабильности или потере данных. Будьте осторожны. Пожалуйста, сообщите о любых ошибках.",
   "address": "Адрес",
   "@address": {
@@ -1383,7 +1396,7 @@
   "@zoomControl": {
     "description": "Show zoom controls in the canvas view"
   },
-  "showThumbnails": "Show thumbnails",
+  "showThumbnails": "Показывать миниатюры",
   "@showThumbnails": {
     "description": "Show thumbnails for notes in the file list"
   },
@@ -1398,11 +1411,11 @@
   },
   "shouldANumber": "Это значение должно быть действительным числом",
   "createAreas": "Создать области",
-  "autosave": "Autosave",
+  "autosave": "Автосохранение",
   "@autosave": {
     "description": "Choose how changes are saved"
   },
-  "invert": "Invert",
+  "invert": "Инвертировать",
   "@invert": {
     "description": "Invert action"
   },
@@ -1498,7 +1511,7 @@
   "@other": {
     "description": "Other category"
   },
-  "countElements": "{count,plural, =0{Нет элементов} =1{1 элемент} other{{count} элементов}}",
+  "countElements": "{count, plural, =0{Нет элементов} =1{{count} элемент} few{{count} элемента} other{{count} элементов}}",
   "@countElements": {
     "placeholders": {
       "count": {
@@ -1548,26 +1561,26 @@
   "radius": "Radius",
   "focalPoint": "Точка фокуса",
   "useOffCenterStartPoint": "Использовать стартовую точку вне центра",
-  "focal": "Focal",
-  "focalRadius": "Focal radius",
+  "focal": "Фокус",
+  "focalRadius": "Радиус фокуса",
   "colorStops": "Остановки цвета",
   "addStop": "Добавить остановку",
   "positionDependent": "Зависит от позиции",
   "flipHorizontal": "Отразить по горизонтали",
   "flipVertical": "Отразить вертикально",
-  "grayscale": "Grayscale",
+  "grayscale": "Оттенки серого",
   "moveOnGesture": "Переместить жест",
   "exportAllFiles": "Экспортировать все файлы",
   "restoreSettingsFromFile": "Восстановить настройки из файла",
   "resetAllSettings": "Сбросить все настройки",
   "exportSettingsToFile": "Экспорт настроек в файл",
-  "barcode": "Barcode",
+  "barcode": "Штрихкод",
   "@barcode": {
     "description": "Barcode object"
   },
   "barcodeType": "Тип штрих-кода",
-  "qrCode": "QR Code",
-  "dataMatrix": "Матрица данных",
+  "qrCode": "QR-код",
+  "dataMatrix": "Data Matrix",
   "code128": "Код 128",
   "defaultUserName": "Пользователь {index}",
   "@defaultUserName": {
@@ -1588,22 +1601,22 @@
   "selectComponent": "Выберите компонент",
   "bundlePackInDocument": "Включить пакет в документ",
   "bundledPacksDescription": "Пакеты включены в документ и используются только для обмена с документом. Активы могут использоваться только в документе, если пакет установлен. Пакеты могут быть установлены щелчком по ним.",
-  "fillAlpha": "Заполнить альфа",
+  "fillAlpha": "Непрозрачность заливки",
   "packagedFile": "Упакованный файл",
-  "rawFile": "Файл сырых данных",
+  "rawFile": "Текстовый файл",
   "webSocketDescription": "Ваше устройство содержит сервер, поэтому соавторы могут подключаться только по той же сети или откуда угодно, если вы перенаправляете порт на маршрутизатор.",
-  "swampDescription": "Ваши сообщения направляются через безопасный сервер ретрансляции с сквозным шифрованием. Для создания сеанса требуется адрес сервера swamp.",
-  "swampAccessToken": "Токен доступа к болоту",
-  "swampTokenRequired": "Требуется маркер доступа к болоту",
+  "swampDescription": "Сообщения передаются через защищённый сервер-ретранслятор со сквозным шифрованием. Для создания сеанса нужен адрес сервера Swamp.",
+  "swampAccessToken": "Токен доступа к Swamp",
+  "swampTokenRequired": "Требуется токен доступа к Swamp",
   "swampRememberToken": "Запомнить токен для этого сервера",
   "swampTokenStorageFailed": "Не удалось обновить сохраненный маркер доступа Swamp.",
   "createRawNote": "Создать заметку",
-  "polygon": "Полигон",
+  "polygon": "Многоугольник",
   "@polygon": {
     "description": "Polygon shape"
   },
-  "finishShape": "Закончить форму",
-  "submit": "Отправить",
+  "finishShape": "Замкнуть фигуру",
+  "submit": "Подтвердить без замыкания",
   "@submit": {
     "description": "Submit action"
   },
@@ -1611,7 +1624,7 @@
   "@math": {
     "description": "Math tool"
   },
-  "ignorePressure": "Игнорировать давление",
+  "ignorePressure": "Игнорировать силу нажатия",
   "@ignorePressure": {
     "description": "Choose how stylus pressure is handled"
   },
@@ -1665,7 +1678,7 @@
     "description": "Two elements swap their positions"
   },
   "hideFileExtension": "Скрыть расширение файла",
-  "aspectRatioHint": "eg. 16:9 or 1.5",
+  "aspectRatioHint": "Например, 16:9 или 1,5",
   "@aspectRatioHint": {
     "description": "Hint text for aspect ratio input"
   },
@@ -1708,7 +1721,7 @@
   "persistentStateCleanupInProgress": "Очистка...",
   "persistentStateDefaultLocks": "Блокировки по умолчанию",
   "persistentStateDefaultLocksDescription": "Применить эти блокировки, если документ не имеет сохраненного состояния",
-  "persistentStateCleanupFeedback": "{locations, plural, =1{Очищено 1 место для хранения} other{{locations} Места для хранения}}; {records, plural, =1{Удалена 1 запись} other{Удалена {records} записей}}",
+  "persistentStateCleanupFeedback": "{locations, plural, =1{Очищено {locations} место хранения} few{Очищено {locations} места хранения} other{Очищено {locations} мест хранения}}. {records, plural, =1{Удалена {records} запись} few{Удалено {records} записи} other{Удалено {records} записей}}.",
   "@persistentStateCleanupFeedback": {
     "placeholders": {
       "locations": {
@@ -1719,20 +1732,21 @@
       }
     }
   },
+  "webManualSaveDescription": "В веб-приложении сохраняйте локальные заметки вручную. Автосохранение отключено, так как при сохранении редактирование может ненадолго прерываться.",
   "autosaveEnabledDescription": "Сохраняет изменения автоматически по мере работы.",
   "autosaveDelayedDescription": "Изменения сохраняются автоматически после выбранной задержки.",
   "autosaveShowButtonDescription": "Кнопка «Сохранить» автоматически сохраняется, а кнопка «Сохранить».",
   "autosaveDisabledDescription": "Сохраняет только при использовании команды сохранения.",
-  "hideCursorWhileDrawingDescription": "Скрывает указатель мыши при наведении курсора, так что он не охватывает ваш штрих.",
-  "onStartupHomeScreenDescription": "Открывает главный экран при запуске Бабочки.",
-  "onStartupLastNoteDescription": "При запуске Бабочки откроет ваше последнее использование.",
-  "onStartupNewNoteDescription": "Создает новую заметку при запуске Бабочки.",
+  "hideCursorWhileDrawingDescription": "Скрывает указатель мыши во время рисования, чтобы он не закрывал штрих.",
+  "onStartupHomeScreenDescription": "Открывает главный экран при запуске Butterfly.",
+  "onStartupLastNoteDescription": "При запуске Butterfly открывает заметку, с которой вы работали в прошлый раз.",
+  "onStartupNewNoteDescription": "Создаёт новую заметку при запуске Butterfly.",
   "floatingEditor": "Плавающий редактор",
   "floatingEditorDescription": "Плавающий редактор управляет холстом на широких экранах.",
   "smoothNavigationDescription": "Делает перекачивание и масштабирование чувствует себя гладко, упрощая холст во время движения.",
   "edgePanAreaSwitchingDescription": "Переключается на соседний участок, когда Вы ошеломитесь рядом с краем холста.",
   "collaborationDescription": "Позволяет нескольким людям редактировать одну и ту же запись вместе в реальном времени.",
-  "verbose": "Verbose",
+  "verbose": "Подробно",
   "showVerboseLogsDescription": "Включает подробные диагностические сообщения в журнал просмотра и консоли. Эти сообщения могут помочь при диагностике проблемы.",
   "bringMovedElementsToFrontDescription": "Размещает элемент над перекрывающимися элементами после его перемещения.",
   "persistenceDocumentStatesDescription": "Контролирует какие части вашей рабочей области Butterfly запоминаются для каждой записи, такой как текущая страница, масштаб и выбранный инструмент.",
@@ -1750,19 +1764,19 @@
   "persistentStateDeleteOlderThanDaysDescription": "Удалить сохраненные состояния старше этого количества дней",
   "contentViewportDescription": "Ограничения, как далеко вы можете отказаться от содержания вашей заметки.",
   "limitViewportPositiveDescription": "Сохраняет холст вправо и под его начальной точкой.",
-  "startInFullScreenDescription": "Открывает Бабочку в полноэкранном режиме при поддержке.",
-  "designDescription": "Изменяет общий визуальный стиль Бабочки без изменения того, использует ли приложение светлые или темные цвета.",
+  "startInFullScreenDescription": "Открывает Butterfly в полноэкранном режиме, если устройство его поддерживает.",
+  "designDescription": "Меняет оформление Butterfly, сохраняя выбранную светлую или тёмную тему.",
   "platformThemeDescription": "Позволяет использовать рабочий стол или мобильный макет вместо макета Butterfly обычно выбирается для вашего устройства.",
   "densityDescription": "Изменяет интервал между элементами интерфейса и его размер не изменяет их размера.",
   "highContrastDescription": "Использует более сильные цветовые различия, чтобы облегчить выделение элементов управления и текста.",
-  "nativeTitleBarDescription": "Использует стандартную строку заголовка окна вашей операционной системы вместо пользовательской строки заголовка бабочки.",
+  "nativeTitleBarDescription": "Использует стандартную строку заголовка окна операционной системы вместо строки заголовка Butterfly.",
   "propertiesDescription": "Выберите, где появится панель для редактирования выбранного инструмента или элемента.",
   "navigationRailDescription": "Показывает постоянную панель навигации на широких экранах для более быстрого доступа к разделам приложений.",
   "optionsPanelPositionDescription": "Выберите, будут ли параметры инструмента отображаться выше или под холстом.",
   "simpleToolbarVisibilityDescription": "Управляет, когда при редактировании заметки появляется меньшая упрощенная панель инструментов.",
   "penOnlyInputDescription": "Предотвращает случайные отметки от руки или мыши, выбрав, когда может рисоваться только печать стилуса.",
-  "showPenOnlyToggleDescription": "Показывает быстрое переключение стиля только в редакторе после обнаружения бабочки.",
-  "ignorePressureDescription": "Регулирует ли давление стилуса изменяет ход и работает вокруг неточных показаний давления из некоторых стилусов.",
+  "showPenOnlyToggleDescription": "Когда Butterfly обнаруживает стилус, в редакторе появляется переключатель режима ввода только стилусом.",
+  "ignorePressureDescription": "Определяет, влияет ли сила нажатия стилуса на штрих. Помогает избежать проблем с неточными показаниями датчиков давления у некоторых стилусов.",
   "moveOnGestureDescription": "Позволяет многокасательно жестов перемещать холст вместо взаимодействия с содержимым заметок.",
   "spreadPagesDescription": "Разделяет многостраничные импорты на отдельные страницы заметок вместо размещения всего на одной странице.",
   "shear": "Срез",
@@ -1781,13 +1795,13 @@
   "rotationDisplay": "Поворот экрана",
   "rotationDisplayDescription": "Выберите, когда линия вращения появляется над масштабом. Это не изменяет жесты или ярлыки.",
   "whenRotated": "При повернутом",
-  "hidden": "Hidden",
+  "hidden": "Скрыто",
   "rotateCanvasByDragging": "Повернуть холст перетаскиванием",
   "proportionalResizing": "Пропорциональное изменение размеров",
   "keepAspectRatio": "Сохранять пропорции",
   "scaleStrokeWidths": "Масштабирование ширины штрихов",
   "currentView": "Текущий вид",
-  "images": "Images",
+  "images": "Изображения",
   "exportAs": "Экспортировать как",
   "moreOptions": "Больше опций",
   "saveExportSelection": "Сохранить текущую выборку…",
@@ -1814,7 +1828,7 @@
   "allAreasInNote": "Все области заметки",
   "iconExportSize": "ICO и CUR требуют ширины и высоты пикселей максимум 256. Уменьшите размер или результируйте разрешение.",
   "pvrExportSize": "PVR требует квадратное изображение с мощностью в два пиксела размера, по крайней мере 8 × 8.",
-  "pdfExportSummary": "{count, plural, =1{1 страница · Один PDF} other{{count} страницы · Один PDF}}",
+  "pdfExportSummary": "{count, plural, =1{{count} страница · Один PDF-файл} few{{count} страницы · Один PDF-файл} other{{count} страниц · Один PDF-файл}}",
   "@pdfExportSummary": {
     "placeholders": {
       "count": {
@@ -1822,7 +1836,7 @@
       }
     }
   },
-  "imageExportSummary": "{count, plural, =1{1 {format} image} other{{count} {format} images}}",
+  "imageExportSummary": "{count, plural, =1{{count} изображение {format}} few{{count} изображения {format}} other{{count} изображений {format}}}",
   "@imageExportSummary": {
     "placeholders": {
       "count": {

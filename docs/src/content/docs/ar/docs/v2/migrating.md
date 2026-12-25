@@ -1,14 +1,14 @@
 ---
-title: هجرة
+title: ترحيل البيانات
 ---
 
-This page lists breaking changes that may affect you when updating to newer versions.
+تسرد هذه الصفحة التغييرات التي قد تؤثر في التوافق عند التحديث إلى إصدارات أحدث.
 
-## Version 2.0 (File Version 7) {#7}
+## الإصدار 2.0 (إصدار الملف 7) {#7}
 
-The eraser layer has been removed. Upon updating to version 2.0, the eraser layer will be removed automatically.
+أُزيلت طبقة الممحاة. تُزال طبقة الممحاة تلقائيًا عند التحديث إلى الإصدار 2.0.
 
 ## الإصدارات القديمة
 
-All migrations for earlier versions will be done automatically.
-The migration code can be found [here](https://github.com/LinwoodDev/Butterfly/blob/95825da4ebbf9ded392c863da577666dbcdda45c/app/lib/models/converter.dart#L17).
+تُجرى كل عمليات الترحيل من الإصدارات السابقة تلقائيًا.
+يمكنك العثور على شيفرة الترحيل [هنا](https://github.com/LinwoodDev/Butterfly/blob/95825da4ebbf9ded392c863da577666dbcdda45c/app/lib/models/converter.dart#L17).

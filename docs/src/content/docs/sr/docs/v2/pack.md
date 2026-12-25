@@ -2,45 +2,45 @@
 title: Paket
 ---
 
-A pack holds reusable content for documents. Open the Butterfly menu and select **Packs** to create, import, or manage one. Packs can contain components for the Stamp tool, color palettes, text styles, textures, tool presets, and toolbar layouts.
+Paket sadrži sadržaj koji možete ponovo koristiti u dokumentima. Otvorite meni Butterfly i izaberite **Paketi** da biste napravili ili uvezli paket ili upravljali njime. Paketi mogu sadržati komponente za alat Pečat, palete boja, stilove teksta, teksture, unapred podešene alate i rasporede traka sa alatima.
 
-Packs are saved globally, so you can use them in any document. If you want to share the pack in a document, you can bundle it with the document. The Packs dialog also lets you switch storage connections and export a pack as a packaged or raw Butterfly file.
+Paketi se čuvaju globalno, pa ih možete koristiti u svakom dokumentu. Ako želite da delite paket u dokumentu, možete ga priložiti uz dokument. U dijalogu Paketi možete i da menjate veze sa skladištima i izvezete paket kao zapakovanu ili sirovu Butterfly datoteku.
 
 ## Svojstva
 
-|    Name | Opis                      |
-| ------: | :------------------------ |
-|    Name | The name of the pack      |
-|   Autor | The author of the pack    |
-| Verzija | The version of the pack   |
-|    Opis | A description of the pack |
+|   Naziv | Opis           |
+| ------: | :------------- |
+|   Naziv | Naziv paketa   |
+|   Autor | Autor paketa   |
+| Verzija | Verzija paketa |
+|    Opis | Opis paketa    |
 
-## Components {#components}
+## Komponente {#components}
 
-Components are a way to save elements that you use often. You can create your own components or import an existing one using packs.
+Pomoću komponenti možete sačuvati elemente koje često koristite. Možete napraviti sopstvene komponente ili uvesti postojeću pomoću paketa.
 
-Use the components navigator page to paste components into your notes.
+Na stranici komponenti u navigatoru možete nalepiti komponente u svoje beleške.
 
-### Adding a component into a pack {#adding-a-component-into-a-pack}
+### Dodavanje komponente u paket {#adding-a-component-into-a-pack}
 
-To add a component:
+Da biste dodali komponentu:
 
-1. Select the elements on the infinite canvas
-2. Double tap or right click to summon the context menu
-3. Press the plus icon (Add to pack)
-4. Choose the pack
-5. Give a name to the new component, it can be anything.
+1. Izaberite elemente na beskonačnom platnu
+2. Dodirnite dvaput ili kliknite desnim tasterom miša da biste otvorili kontekstni meni
+3. Pritisnite ikonu plusa (Dodaj u paket)
+4. Izaberite paket
+5. Novoj komponenti dajte bilo koji naziv.
 
-You can use these components with the [stamp tool](../tools/stamp).
+Ove komponente možete koristiti pomoću [alata Pečat](../tools/stamp).
 
 ## Stilovi
 
-Styles are used to customize the appearance of the text. The paragraph styles can be used to format a whole paragraph (like a heading), while the text styles can be used to format only a part of the text (like a bold word).
+Stilovi služe za prilagođavanje izgleda teksta. Stilovima pasusa možete oblikovati ceo pasus, na primer naslov, a stilovima teksta samo deo teksta, na primer podebljanu reč.
 
 ## Palete
 
-The color palettes can be used to quickly select colors for the colorable tools. You will see a color picker overlay (as mentioned in the [color picker documentation](../colors)) when you edit a color.
+Palete boja omogućavaju brz izbor boja za alate koji podržavaju bojenje. Pri uređivanju boje pojaviće se panel za izbor boje (opisan u [dokumentaciji birača boja](../colors)).
 
-## Tools and toolbars
+## Alati i trake sa alatkama
 
-Tool presets from packs appear in the [Add catalog](../add/). Save a configured tool as a preset from its properties view to use those settings again. In [Utilities → Toolbars](../utilities/#toolbars), you can save the current toolbar arrangement into a pack and select a saved layout for the document.
+Unapred podešeni alati iz paketa prikazuju se u [katalogu Dodaj](../add/). U prikazu svojstava sačuvajte podešeni alat kao unapred definisanu postavku da biste ponovo koristili ista podešavanja. U odeljku [Pomoćni alati → Trake sa alatkama](../utilities/#toolbars) možete sačuvati trenutni raspored trake u paketu i izabrati sačuvani raspored za dokument.

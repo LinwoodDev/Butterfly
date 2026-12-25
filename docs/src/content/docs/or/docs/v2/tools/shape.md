@@ -1,27 +1,27 @@
 ---
-title: Shape tool
+title: ଆକୃତି ଉପକରଣ
 ---
 
-Use this tool to draw shapes on the paper.
-You can draw rectangles, triangles, circles, lines, and other shapes.
+କାଗଜରେ ଆକୃତି ଆଙ୍କିବାକୁ ଏହି ଉପକରଣ ବ୍ୟବହାର କରନ୍ତୁ।
+ଆୟତକ୍ଷେତ୍ର, ତ୍ରିଭୁଜ, ବୃତ୍ତ, ରେଖା ଓ ଅନ୍ୟ ଆକୃତି ଆଙ୍କିପାରିବେ।
 
-Use `ctrl` to have the same height and width and `shift` to draw from the center.
+ଉଚ୍ଚତା ଓ ପ୍ରସ୍ଥ ସମାନ ରଖିବାକୁ `ctrl` ଓ କେନ୍ଦ୍ରରୁ ଆଙ୍କିବାକୁ `shift` ବ୍ୟବହାର କରନ୍ତୁ।
 
-## Configuration
+## ସେଟିଂସ୍
 
-|     Property |                    Default                   | ବିବରଣୀ                                                                                                                                                                                            |
-| -----------: | :------------------------------------------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-|         ମଧ୍ୟ |                     false                    | Draws the shape from the center instead of from the corner.                                                                                                                       |
-|      ନିବନ୍ଧନ |                     false                    | Applies the shape's size or aspect ratio constraint while drawing.                                                                                                                |
-|       ପ୍ରସ୍ଥ |                       0                      | The fixed width of the area. If set to 0, the width will be calculated automatically.                                                                             |
-|       ଉଚ୍ଚତା |                       0                      | The fixed height of the area. If set to 0, the height will be calculated automatically.                                                                           |
-|   ପ୍ରମାଣୁପାତ |                       0                      | The fixed aspect ratio of the area. If set to 0, the aspect ratio will be calculated automatically. An aspect ratio is defined as width / height. |
-| ଲାଇନ୍ ପ୍ରସ୍ଥ |                       5                      | The width of the stroke                                                                                                                                                                           |
-| Stroke style |                      ଦୃଢ                     | The style of the stroke. Other styles can use dash and gap lengths.                                                                                               |
-|  Dash length |                       1                      | The length of the dash when using a non-solid stroke style                                                                                                                                        |
-|   Gap length |                       1                      | The length of the gap when using a non-solid stroke style                                                                                                                                         |
-|         ରଙ୍ଗ |    Solid Color (Black)    | [Paint](../../paints/) used for the shape outline.                                                                                                                                |
-|        ଆକୃତି |                      ଆୟତ                     | The shape that will be drawn. Available shapes are Rectangle, Triangle, Circle and Line                                                                                           |
-| କୋନ୍ ରୌଦ୍ରତା |                  0, 0, 0, 0                  | The radius of the corners when shape is Rectangle                                                                                                                                                 |
-|         ପୂରଣ | Solid Color (Transparent) | [Paint](../../paints/) used inside the shape. Not available for Line shapes.                                                                                      |
-|  ଜୁମ୍ ନିର୍ଭର |                     false                    | This will change the stroke width based on the zoom level.                                                                                                                        |
+|              ଗୁଣ |                ଡିଫଲ୍ଟ                | ବିବରଣୀ                                                                                                 |
+| ---------------: | :----------------------------------: | :----------------------------------------------------------------------------------------------------- |
+|             ମଧ୍ୟ |                 false                | କୋଣ ବଦଳରେ କେନ୍ଦ୍ରରୁ ଆକୃତି ଆଙ୍କେ।                                                                       |
+|          ନିବନ୍ଧନ |                 false                | ଆଙ୍କିବାବେଳେ ଆକୃତିର ଆକାର ବା ଅନୁପାତ କଟକଣା ଲାଗୁ କରେ।                                                      |
+|           ପ୍ରସ୍ଥ |                   0                  | ଅଞ୍ଚଳର ସ୍ଥିର ପ୍ରସ୍ଥ। 0 ରଖିଲେ ପ୍ରସ୍ଥ ଆପେ ହିସାବ ହେବ।                                                     |
+|           ଉଚ୍ଚତା |                   0                  | ଅଞ୍ଚଳର ସ୍ଥିର ଉଚ୍ଚତା। 0 ରଖିଲେ ଉଚ୍ଚତା ଆପେ ହିସାବ ହେବ।                                                     |
+|       ପ୍ରମାଣୁପାତ |                   0                  | ଅଞ୍ଚଳର ସ୍ଥିର ପ୍ରସ୍ଥ ଓ ଉଚ୍ଚତା ଅନୁପାତ। 0 ରଖିଲେ ଅନୁପାତ ଆପେ ହିସାବ ହେବ। ଦୃଶ୍ୟ ଅନୁପାତ ହେଉଛି ପ୍ରସ୍ଥ / ଉଚ୍ଚତା। |
+|     ଲାଇନ୍ ପ୍ରସ୍ଥ |                   5                  | ଲାଇନ୍ ପ୍ରସ୍ଥ                                                                                           |
+|        ରେଖା ଶୈଳୀ |             ନିରନ୍ତର ରେଖା             | ଗାରର ଶୈଳୀ। ଅନ୍ୟ ଶୈଳୀରେ ରେଖାଖଣ୍ଡ ଓ ଫାଙ୍କର ଲମ୍ବ ବ୍ୟବହାର କରିହୁଏ।                                          |
+|   ରେଖାଖଣ୍ଡର ଲମ୍ବ |                   1                  | ଅଖଣ୍ଡ ନ ଥିବା ଗାର ଶୈଳୀରେ ରେଖାଖଣ୍ଡର ଲମ୍ବ                                                                 |
+|      ଫାଙ୍କର ଲମ୍ବ |                   1                  | ଅଖଣ୍ଡ ନ ଥିବା ଗାର ଶୈଳୀରେ ଫାଙ୍କର ଲମ୍ବ                                                                    |
+|             ରଙ୍ଗ |   ଏକକ ରଙ୍ଗ (କଳା)  | ଆକୃତିର ବାହ୍ୟରେଖା ପାଇଁ ବ୍ୟବହୃତ [ରଙ୍ଗ](../../paints/)।                                                   |
+|            ଆକୃତି |                  ଆୟତ                 | ଯେଉଁ ଆକୃତି ଅଙ୍କାଯିବ। ଉପଲବ୍ଧ ଆକୃତି ହେଉଛି ଆୟତକ୍ଷେତ୍ର, ତ୍ରିଭୁଜ, ବୃତ୍ତ ଓ ରେଖା                              |
+| କୋଣର ବ୍ୟାସାର୍ଦ୍ଧ |              0, 0, 0, 0              | ଆୟତକ୍ଷେତ୍ରର କୋଣଗୁଡ଼ିକର ବ୍ୟାସାର୍ଦ୍ଧ                                                                     |
+|             ପୂରଣ | ଏକକ ରଙ୍ଗ (ସ୍ୱଚ୍ଛ) | ଆକୃତି ଭିତରେ ବ୍ୟବହୃତ [ରଙ୍ଗ](../../paints/)। ସରଳରେଖା ଆକୃତି ପାଇଁ ଉପଲବ୍ଧ ନୁହେଁ।                            |
+|      ଜୁମ୍ ନିର୍ଭର |                 false                | ଜୁମ୍ ସ୍ତର ଅନୁସାରେ ଗାରର ମୋଟେଇ ବଦଳାଏ।                                                                    |

@@ -2,22 +2,22 @@
 title: Hozzáadás
 ---
 
-The **Add** button in the document toolbar opens a searchable catalog of tools and imports. Search by name, use the category sections, or filter by pack to find an item. You can mark tools as favorites so they appear together at the top of the catalog.
+A dokumentum eszköztárán a **Hozzáadás** gombbal megnyithatja az eszközök és importálási lehetőségek kereshető katalógusát. Keressen név szerint, böngésszen a kategóriák között, vagy szűrjön csomag szerint. A kedvencnek jelölt eszközök együtt jelennek meg a katalógus tetején.
 
-## Add a tool
+## Eszköz hozzáadása
 
-Choose a tool to place it on the toolbar. Most tools become active immediately. Select the active tool again to open its properties. Drag tools on the toolbar to reorder them. See the [tool overview](../tools/) for how tools work and the individual tool guides for their settings.
+Válasszon egy eszközt az eszköztárra helyezéséhez. A legtöbb eszköz azonnal aktívvá válik. A tulajdonságok megnyitásához válassza ki újra az aktív eszközt. Húzással rendezheti át az eszközöket az eszköztáron. Az eszközök működését az [eszközök áttekintése](../tools/) ismerteti, a beállításokat az egyes eszközök útmutatói részletezik.
 
-The catalog groups tools by what they do:
+A katalógus funkció szerint csoportosítja az eszközöket:
 
-- **Normal tools** draw or edit content on the canvas.
-- **Surface tools** create shapes, textures, [tables](../tools/table/), and other rectangular content.
-- **View tools** change how you interact with the canvas.
-- **Import tools** bring content into the document. See [Importing](../importing/).
-- **Action tools** run when selected, such as Undo or Redo. Use the play button on a catalog item to run it once without adding it to the toolbar.
+- Az **általános eszközökkel** rajzolhat vagy szerkesztheti a vászon tartalmát.
+- A **felületi eszközökkel** alakzatokat, textúrákat, [táblázatokat](../tools/table/) és más téglalap alakú tartalmakat készíthet.
+- A **nézeteszközök** a vászon kezelésének módját változtatják meg.
+- Az **importálóeszközökkel** tartalmat vihet be a dokumentumba. Lásd az [Importálás](../importing/) című részt.
+- A **műveleti eszközök**, például a Visszavonás és az Újra, kiválasztáskor azonnal végrehajtják a műveletet. A katalógus egy elemének lejátszás gombjával egyszer végrehajthatja a műveletet anélkül, hogy hozzáadná az eszköztárhoz.
 
-Tools can also come from [packs](../pack/), so the available presets can differ between documents and installations.
+Eszközök [csomagokból](../pack/) is származhatnak, így az elérhető beállításkészletek dokumentumonként és telepítésenként eltérhetnek.
 
-## Import content
+## Tartalom importálása
 
-The Import section offers file, OneNote, and camera entries when available on your device. Select an entry to import once, or use its pin button to add a reusable import tool to the toolbar. Available file formats and what happens after import are covered in [Importing](../importing/).
+Az Importálás részben az eszköz képességeitől függően fájlból, OneNote-ból vagy kamerából importálhat. Egyszeri importáláshoz válasszon egy lehetőséget, vagy a rögzítés gombbal adjon újra használható importálóeszközt az eszköztárhoz. Az elérhető fájlformátumokról és az importálás utáni lépésekről az [Importálás](../importing/) részben olvashat.

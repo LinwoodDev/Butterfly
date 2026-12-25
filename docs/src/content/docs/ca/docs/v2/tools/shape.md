@@ -1,27 +1,27 @@
 ---
-title: Shape tool
+title: Eina «Forma»
 ---
 
-Use this tool to draw shapes on the paper.
-You can draw rectangles, triangles, circles, lines, and other shapes.
+Fes servir aquesta eina per dibuixar formes al paper.
+Pots dibuixar rectangles, triangles, cercles, línies i altres formes.
 
-Use `ctrl` to have the same height and width and `shift` to draw from the center.
+Prem `ctrl` perquè l’alçada i l’amplada siguin iguals i `shift` per dibuixar des del centre.
 
-## Configuration
+## Configuració
 
-|          Property |                    Default                   | Descripció                                                                                                                                                                                        |
-| ----------------: | :------------------------------------------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-|            Centre |                     false                    | Draws the shape from the center instead of from the corner.                                                                                                                       |
-|        Restricció |                     false                    | Applies the shape's size or aspect ratio constraint while drawing.                                                                                                                |
-|           Amplada |                       0                      | The fixed width of the area. If set to 0, the width will be calculated automatically.                                                                             |
-|            Alçada |                       0                      | The fixed height of the area. If set to 0, the height will be calculated automatically.                                                                           |
-| Relació d'aspecte |                       0                      | The fixed aspect ratio of the area. If set to 0, the aspect ratio will be calculated automatically. An aspect ratio is defined as width / height. |
-|  Amplada del traç |                       5                      | The width of the stroke                                                                                                                                                                           |
-|      Stroke style |                     Sòlid                    | The style of the stroke. Other styles can use dash and gap lengths.                                                                                               |
-|       Dash length |                       1                      | The length of the dash when using a non-solid stroke style                                                                                                                                        |
-|        Gap length |                       1                      | The length of the gap when using a non-solid stroke style                                                                                                                                         |
-|             Color |    Solid Color (Black)    | [Paint](../../paints/) used for the shape outline.                                                                                                                                |
-|             Forma |                   Rectangle                  | The shape that will be drawn. Available shapes are Rectangle, Triangle, Circle and Line                                                                                           |
-| Radi de cantonada |                  0, 0, 0, 0                  | The radius of the corners when shape is Rectangle                                                                                                                                                 |
-|            Omplir | Solid Color (Transparent) | [Paint](../../paints/) used inside the shape. Not available for Line shapes.                                                                                      |
-| Depenent del zoom |                     false                    | This will change the stroke width based on the zoom level.                                                                                                                        |
+|           Propietat |                 Per defecte                 | Descripció                                                                                                                                                                                      |
+| ------------------: | :-----------------------------------------: | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|              Centre |                    false                    | Dibuixa la forma des del centre en lloc de fer-ho des d’una cantonada.                                                                                                          |
+|          Restricció |                    false                    | Aplica la restricció de mida o de proporció de la forma mentre dibuixes.                                                                                                        |
+|             Amplada |                      0                      | L’amplada fixa de l’àrea. Si el valor és 0, l’amplada es calcula automàticament.                                                                                |
+|              Alçada |                      0                      | L’alçada fixa de l’àrea. Si el valor és 0, l’alçada es calcula automàticament.                                                                                  |
+|   Relació d'aspecte |                      0                      | La proporció fixa de l’àrea. Si el valor és 0, la proporció es calcula automàticament. La proporció es calcula dividint l’amplada per l’alçada. |
+|    Amplada del traç |                      5                      | Amplada del traç                                                                                                                                                                                |
+|      Estil del traç |                    Sòlid                    | L’estil del traç. Altres estils permeten definir la longitud dels guions i dels espais.                                                                         |
+|   Longitud del guió |                      1                      | La longitud dels guions quan el traç no és continu                                                                                                                                              |
+| Longitud de l’espai |                      1                      | La longitud dels espais quan el traç no és continu                                                                                                                                              |
+|               Color |    Color llis (negre)    | [Pintura](../../paints/) que s’aplica al contorn de la forma.                                                                                                                   |
+|               Forma |                  Rectangle                  | La forma que es dibuixarà. Les formes disponibles són Rectangle, Triangle, Cercle i Línia                                                                                       |
+|   Radi de cantonada |                  0, 0, 0, 0                 | El radi de les cantonades si la forma és un rectangle                                                                                                                                           |
+|           Farciment | Color llis (transparent) | [Pintura](../../paints/) que s’aplica a l’interior de la forma. No està disponible per a les línies.                                                            |
+|   Depenent del zoom |                    false                    | Canvia l’amplada del traç en funció del zoom.                                                                                                                                   |

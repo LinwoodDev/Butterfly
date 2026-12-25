@@ -1,27 +1,27 @@
 ---
-title: Grid tool
+title: Izgara
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 Açılıp kapatılabilen araç]
 
-This is a special tool.
-It can't be selected and will run the action immediately when you click on it.
+Bu özel bir araçtır.
+Bu araç seçilemez. Tıkladığınızda eylem hemen gerçekleştirilir.
 
 :::
 
-With this tool you can show a grid over the canvas.
-Inputs get snapped to the grid.
+Bu araçla tuvalin üzerinde bir ızgara gösterebilirsiniz.
+Girdiler ızgaraya hizalanır.
 
-The grid is a canvas aid. To draw straight lines at a chosen angle, use the [Ruler tool](../ruler/). To make a grid part of the page itself, configure a [pattern background](../../background/#pattern-layers).
+Izgara, tuvalde çizim yapmaya yardımcı olur. Seçtiğiniz açıda düz çizgiler çizmek için [Cetvel aracını](../ruler/) kullanın. Izgarayı sayfanın bir parçası yapmak için [desenli arka plan](../../background/#pattern-layers) ayarlayın.
 
 ## Yapılandırma
 
-|               Özellik |          Varsayılan         | Tanım                                                                                                  |
-| --------------------: | :-------------------------: | :----------------------------------------------------------------------------------------------------- |
-|                 Boyut | (20, 20) | The size of the grid cells on the x and y axis.                                        |
-|                Offset |  (0, 0)  | The offset of the grid on the x and y axis.                                            |
-|                  Renk |            Siyah            | The color of the grid.                                                                 |
-|              Şefaflık |             255             | The opacity of the grid lines.                                                         |
-|      Kontur genişliği |              1              | The width of the grid lines.                                                           |
-| Bağımlı yakınlaştırma |            false            | Changes the grid cell spacing and snapping behavior relative to the zoom level.        |
-|          Konuma bağlı |            false            | Makes the grid depend on the canvas position instead of staying fixed on the viewport. |
+|               Özellik |          Varsayılan         | Tanım                                                                                            |
+| --------------------: | :-------------------------: | :----------------------------------------------------------------------------------------------- |
+|                 Boyut | (20, 20) | Izgara hücrelerinin x ve y eksenlerindeki boyutu.                                |
+|                 Ofset |  (0, 0)  | Izgaranın x ve y eksenlerindeki kaydırma miktarı.                                |
+|                  Renk |            Siyah            | Izgaranın rengi.                                                                 |
+|              Şefaflık |             255             | Izgara çizgilerinin opaklığı.                                                    |
+|      Kontur genişliği |              1              | Izgara çizgilerinin kalınlığı.                                                   |
+| Bağımlı yakınlaştırma |            false            | Izgara aralığını ve hizalama davranışını yakınlaştırma düzeyine göre değiştirir. |
+|          Konuma bağlı |            false            | Izgarayı görünüm alanında sabit tutmak yerine tuvalle birlikte hareket ettirir.  |

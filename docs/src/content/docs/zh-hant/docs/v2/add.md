@@ -2,22 +2,22 @@
 title: 新增
 ---
 
-The **Add** button in the document toolbar opens a searchable catalog of tools and imports. Search by name, use the category sections, or filter by pack to find an item. You can mark tools as favorites so they appear together at the top of the catalog.
+文件工具列上的**新增**按鈕會開啟可搜尋的工具和匯入選項目錄。可依名稱搜尋、瀏覽分類或依資源包篩選。將常用工具加入最愛後，這些工具會集中顯示在目錄頂端。
 
-## Add a tool
+## 新增工具
 
-Choose a tool to place it on the toolbar. Most tools become active immediately. Select the active tool again to open its properties. Drag tools on the toolbar to reorder them. See the [tool overview](../tools/) for how tools work and the individual tool guides for their settings.
+選取工具即可將它加入工具列。大多數工具會立即啟用。再次選取目前的工具可開啟其屬性。拖曳工具列上的工具即可調整順序。請參閱[工具總覽](../tools/)瞭解工具的用法，個別設定請見各工具指南。
 
-The catalog groups tools by what they do:
+目錄依功能將工具分組：
 
-- **Normal tools** draw or edit content on the canvas.
-- **Surface tools** create shapes, textures, [tables](../tools/table/), and other rectangular content.
-- **View tools** change how you interact with the canvas.
-- **Import tools** bring content into the document. See [Importing](../importing/).
-- **Action tools** run when selected, such as Undo or Redo. Use the play button on a catalog item to run it once without adding it to the toolbar.
+- **一般工具**用來在畫布上繪製或編輯內容。
+- **表面工具**用來建立形狀、紋理、[表格](../tools/table/)和其他矩形內容。
+- **檢視工具**可變更您與畫布的互動方式。
+- **匯入工具**可將內容匯入文件。請參閱[匯入](../importing/)。
+- **動作工具**選取後會立即執行，例如復原或重做。按一下目錄項目的播放按鈕即可執行一次，無須將它加入工具列。
 
-Tools can also come from [packs](../pack/), so the available presets can differ between documents and installations.
+工具也可來自[資源包](../pack/)，因此不同文件和安裝環境中的可用預設可能有所不同。
 
-## Import content
+## 匯入內容
 
-The Import section offers file, OneNote, and camera entries when available on your device. Select an entry to import once, or use its pin button to add a reusable import tool to the toolbar. Available file formats and what happens after import are covered in [Importing](../importing/).
+「匯入」區段會依裝置的支援情形顯示檔案、OneNote 和相機選項。選取一個項目可匯入一次，或按一下釘選按鈕將可重複使用的匯入工具加入工具列。如需瞭解支援的檔案格式及匯入後的處理方式，請參閱[匯入](../importing/)。

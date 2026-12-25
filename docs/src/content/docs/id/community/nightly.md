@@ -1,23 +1,22 @@
 ---
-title: Nightly Builds
+title: Versi nightly
 ---
 
 :::warning
 
-Do not use the nightly version of Butterfly for production.
+Jangan gunakan Butterfly versi nightly untuk pekerjaan produksi.
 
 :::
 
-Nightly builds are designed to give you the option to test the latest version and get the newest features
-and give feedback.
+Dengan versi nightly, Anda dapat mencoba versi dan fitur terbaru serta memberikan masukan.
 
-## Get the builds
+## Unduh versi
 
-Go to the download pages of your platform.
-All nightly builds get also published as pre-release on github.
+Buka halaman unduhan untuk platform Anda.
+Semua versi nightly juga diterbitkan sebagai prarilis di GitHub.
 
 ## Eksperimen
 
-Experiments are features that are not ready for production yet.
-Default they are disabled. You can enable them in the settings under `Experiments`.
-This tab is only visible in the nightly version.
+Eksperimen adalah fitur yang belum siap digunakan dalam produksi.
+Secara default, fitur ini dinonaktifkan. Anda dapat mengaktifkannya di bagian `Eksperimen` dalam pengaturan.
+Tab ini hanya muncul pada versi nightly.

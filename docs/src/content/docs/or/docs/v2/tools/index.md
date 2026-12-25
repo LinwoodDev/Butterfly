@@ -1,15 +1,15 @@
 ---
-title: "ଟୁଲ୍"
+title: "ଉପକରଣ"
 ---
 
-Tools draw, edit, import, or arrange content on the canvas. View tools control how you work with it, while action tools run a command immediately.
+ଉପକରଣ ଦ୍ୱାରା କ୍ୟାନଭାସ୍ରେ ବିଷୟବସ୍ତୁ ଆଙ୍କି, ସମ୍ପାଦନା କରି, ଆମଦାନି କରି ବା ସଜାଇପାରିବେ। ଦୃଶ୍ୟ ଉପକରଣ ଏଥିରେ କାମ କରିବା ଢଙ୍ଗ ନିୟନ୍ତ୍ରଣ କରେ ଓ କାର୍ଯ୍ୟ ଉପକରଣ ତୁରନ୍ତ କମାଣ୍ଡ ଚଲାଏ।
 
-Use the sidebar to learn more about individual tools. For file workflows, see [Importing](../importing/) and [Exporting](../exporting/).
+ପ୍ରତି ଉପକରଣ ବିଷୟରେ ଅଧିକ ଜାଣିବାକୁ ପାର୍ଶ୍ୱ ପଟି ବ୍ୟବହାର କରନ୍ତୁ। ଫାଇଲ୍ରେ କାମ କରିବା ପାଇଁ [ଆମଦାନି](../importing/) ଓ [ରପ୍ତାନି](../exporting/) ଦେଖନ୍ତୁ।
 
-Add a tool with the plus button. Drag toolbar tools to reorder them, and select one to use it. Select a configurable tool again to open its properties. Action tools run immediately when selected.
+ଯୋଗ ଚିହ୍ନ ବଟନ୍ରେ ଉପକରଣ ଯୋଗ କରନ୍ତୁ। କ୍ରମ ବଦଳାଇବାକୁ ଟୁଲ୍‌ବାର୍ର ଉପକରଣ ଟାଣନ୍ତୁ ଓ ବ୍ୟବହାର କରିବାକୁ ଗୋଟିଏ ବାଛନ୍ତୁ। ଗୁଣଧର୍ମ ଖୋଲିବାକୁ ବିନ୍ୟାସଯୋଗ୍ୟ ଉପକରଣ ପୁଣି ବାଛନ୍ତୁ। କାର୍ଯ୍ୟ ଉପକରଣ ବାଛିବା ମାତ୍ରେ ଚାଲେ।
 
-The name of the tool will be displayed as tooltip on hover on the tool.
+ଉପକରଣ ଉପରେ ପଏଣ୍ଟର୍ ରଖିଲେ ତାହାର ନାମ ଟୁଲ୍‌ଟିପ୍ ଭାବେ ଦିଶିବ।
 
-## Temporary tools {#temporary-tools}
+## ଅସ୍ଥାୟୀ ଉପକରଣ {#temporary-tools}
 
-There can be only one temporary tool at a time. It appears on the left of the toolbar and will disappear when another tool is selected.
+ଏକାବେଳେ କେବଳ ଗୋଟିଏ ଅସ୍ଥାୟୀ ଉପକରଣ ରହିପାରେ। ଏହା ଟୁଲ୍‌ବାର୍ର ବାମରେ ଦିଶେ ଓ ଅନ୍ୟ ଉପକରଣ ବାଛିଲେ ଅଦୃଶ୍ୟ ହୁଏ।

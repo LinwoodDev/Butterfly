@@ -1,23 +1,23 @@
 ---
-title: Ruler tool
+title: Лінійка
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 Інструмент, який можна вмикати й вимикати]
 
-This is a special tool.
-You can't select it and it gets toggled if you click on it.
+Це спеціальний інструмент.
+Його не можна вибрати. Натисніть, щоб увімкнути або вимкнути.
 
 :::
 
-Click the Ruler tool to show a ruler over the canvas; click it again to hide it. When the pointer is over the ruler, drawing input snaps to the nearer ruler edge. This makes it easier to draw a straight line with another drawing tool.
+Натисніть інструмент «Лінійка», щоб показати лінійку поверх полотна. Натисніть ще раз, щоб приховати її. Коли вказівник перебуває над лінійкою, штрих прив’язується до її найближчого краю. Так легше накреслити пряму лінію іншим інструментом малювання.
 
-Drag the ruler to move it. Rotate it with a touch gesture or with the secondary mouse button while dragging. The angle control in the ruler's properties lets you enter an exact rotation. Rotation snaps near quarter turns to help align the ruler horizontally or vertically.
+Перетягніть лінійку, щоб перемістити її. Обертайте лінійку жестом на сенсорному екрані або перетягуйте її, утримуючи додаткову кнопку миші. Поле кута у властивостях лінійки дає змогу точно задати кут повороту. Поблизу кутів, кратних 90°, лінійка автоматично вирівнюється горизонтально або вертикально.
 
 ## Конфігурація
 
-| Властивість    | Типово    | Опис                                                                      |
-| -------------- | --------- | ------------------------------------------------------------------------- |
-| Розмір         | 100       | The ruler's height.                                       |
-| Фон            | Не задано | Fill color of the ruler; uses the theme when unset.       |
-| Активний режим | Не задано | Color of the ruler marks; chosen for contrast when unset. |
-| Кут            | 0°        | Runtime angle control shown while the ruler is active.    |
+| Властивість   | Типово    | Опис                                                                                                              |
+| ------------- | --------- | ----------------------------------------------------------------------------------------------------------------- |
+| Розмір        | 100       | Висота лінійки.                                                                                   |
+| Фон           | Не задано | Колір заливки лінійки. Якщо не задано, використовується колір теми.               |
+| Передній план | Не задано | Колір поділок лінійки. Якщо не задано, автоматично вибирається контрастний колір. |
+| Кут           | 0°        | Регулятор кута, який відображається, коли лінійка активна.                                        |

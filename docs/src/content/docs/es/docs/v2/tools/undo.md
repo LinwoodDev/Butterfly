@@ -1,13 +1,13 @@
 ---
-title: Undo tool
+title: Herramienta «Deshacer»
 ---
 
 :::note[⚡ Herramienta de acción
 
-This is a special action tool.
-It can't be selected and will run the action immediately when you click on it.
+Es una herramienta de acción especial.
+Al hacer clic se ejecuta la acción de inmediato, sin seleccionar la herramienta.
 
 :::
 
-When clicking on this tool you can undo your last action.
-See the [redo tool](../redo) for redoing your last action.
+Haz clic en esta herramienta para deshacer la última acción.
+Usa la [herramienta Rehacer](../redo) para repetir la última acción deshecha.

@@ -1,5 +1,5 @@
 ---
-title: Hand tool
+title: Hand
 ---
 
-With this tool you can move on the page.
+Met dit gereedschap verplaats je de weergave over de pagina.

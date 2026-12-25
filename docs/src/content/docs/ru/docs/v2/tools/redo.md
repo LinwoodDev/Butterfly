@@ -1,13 +1,13 @@
 ---
-title: Redo tool
+title: Инструмент «Повторить»
 ---
 
-:::note[⚡ Action tool]
+:::note[⚡ Инструмент действия]
 
-This is a special action tool.
-It can't be selected and will run the action immediately when you click on it.
+Это специальный инструмент для выполнения действия.
+Этот инструмент нельзя выбрать. Действие выполняется сразу при нажатии.
 
 :::
 
-When clicking on this tool you can redo your last action.
-See the [undo tool](../undo) for undoing your last action.
+Нажмите на инструмент, чтобы повторить последнее отменённое действие.
+Чтобы отменить последнее действие, см. раздел [«Отменить»](../undo).

@@ -1,29 +1,29 @@
 ---
-title: Utilities
+title: Segédeszközök
 ---
 
-Open the document settings with the wrench button beside the toolbar. The Utilities panel contains **File**, **Toolbars**, and **Camera** tabs.
+Az eszköztár melletti csavarkulcs gombbal nyissa meg a dokumentum beállításait. A Segédeszközök panelen a **Fájl**, az **Eszköztárak** és a **Kamera** lapot találja.
 
 :::note
 
-Canvas controls are documented separately:
+A vászon vezérlőit külön ismertetjük:
 
-- [Background](/docs/v2/background)
-- [Grid](/docs/v2/tools/grid)
-- [Ruler](/docs/v2/tools/ruler)
+- [Háttér](/docs/v2/background)
+- [Rács](/docs/v2/tools/grid)
+- [Vonalzó](/docs/v2/tools/ruler)
 
 :::
 
 ## Fájl
 
-Use **Description** to add a short summary of the document. The **Capture thumbnail** row takes a preview from the current viewport for the file browser. Its crop button opens a dialog for choosing the thumbnail region more precisely.
+A **Leírás** mezőben rövid összefoglalót adhat a dokumentumhoz. A **Bélyegkép készítése** sorban a jelenleg látható területről készíthet előnézetet a fájlböngésző számára. A kivágás gomb párbeszédpaneljén pontosabban kijelölheti a bélyegkép területét.
 
-The encryption row shows whether the document is encrypted. Select **Encrypt** to set a password, or **Unencrypt** to remove encryption after confirming the action. Keep the password available when you need to open the encrypted file again.
+A titkosítás sorában látható, hogy titkosítva van-e a dokumentum. A **Titkosítás** lehetőséggel jelszót adhat meg, a **Titkosítás feloldása** pedig megerősítés után eltávolítja a titkosítást. Őrizze meg a jelszót, hogy később újra meg tudja nyitni a titkosított fájlt.
 
-## Toolbars {#toolbars}
+## Eszköztárak {#toolbars}
 
-This tab lists toolbar layouts stored in your packs. Search or filter by pack, then select a layout to replace the document's current tools. If the current toolbar differs from every saved layout, it appears as **Custom**. Select **Custom** to save that arrangement into a pack for reuse. You can also [add and reorder individual tools](../intro/#customizing-the-toolbar) without saving a layout.
+Ezen a lapon a csomagjaiban tárolt eszköztár-elrendezések láthatók. Keressen vagy szűrjön csomag szerint, majd válasszon elrendezést a dokumentum jelenlegi eszközeinek lecseréléséhez. Ha az aktuális eszköztár minden mentett elrendezéstől eltér, **Egyedi** néven jelenik meg. Válassza az **Egyedi** lehetőséget, ha az elrendezést későbbi használatra csomagba szeretné menteni. Az elrendezés mentése nélkül is [hozzáadhat és átrendezhet egyes eszközöket](../intro/#customizing-the-toolbar).
 
-## Camera {#camera}
+## Kamera {#camera}
 
-Use **Position** to jump to canvas coordinates, **Zoom** to set the view scale, and **Rotation** to turn the view by a precise angle. These change the camera view, not the position or rotation of the elements on the canvas. Save a view you want to revisit as a [waypoint](../waypoints/).
+A **Pozíció** megadott koordinátákra ugrik a vásznon, a **Nagyítás** a nézet méretarányát állítja be, az **Elforgatás** pedig pontosan megadott szöggel fordítja el a nézetet. Ezek a kameranézetet módosítják, a vászon elemeinek helyzete és elforgatása változatlan marad. Ha később visszatérne egy nézethez, mentse [útvonalpontként](../waypoints/).

@@ -1,14 +1,14 @@
 ---
-title: Eye dropper tool
+title: Σταγονόμετρο χρώματος
 ---
 
-:::note[⚡ Action tool]
+:::note[⚡ Εργαλείο ενέργειας]
 
-This is a special action tool.
-It can't be selected permanently and will run the action immediately when you click on it.
+Είναι ειδικό εργαλείο ενέργειας.
+Δεν επιλέγεται μόνιμα. Η ενέργεια εκτελείται αμέσως μόλις κάνετε κλικ.
 
 :::
 
-When clicking on this tool you can find the color of the part you clicked on. The color will be copied to the clipboard. You can also choose colors directly with the [color picker](../../colors/).
+Κάντε κλικ με το εργαλείο σε ένα σημείο για να βρείτε το χρώμα του. Το χρώμα θα αντιγραφεί στο πρόχειρο. Μπορείτε επίσης να διαλέξετε χρώματα απευθείας με τον [επιλογέα χρωμάτων](../../colors/).
 
-If used as a [temporary tool](../#temporary-tools), the color will be applied to the primary selected tool.
+Ως [προσωρινό εργαλείο](../#temporary-tools) εφαρμόζει το χρώμα στο επιλεγμένο κύριο εργαλείο.

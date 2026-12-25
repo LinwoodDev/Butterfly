@@ -1,5 +1,5 @@
 ---
-title: Context Menu
+title: Контекстное меню
 ---
 
 import {Scissors,
@@ -19,25 +19,25 @@ import {Scissors,
 
 } from "@phosphor-icons/react";
 
-To access the Context menu, right-click a selection or use a [long press](../shortcuts#document-actions).
+Чтобы открыть контекстное меню, щёлкните выделение правой кнопкой мыши или используйте [долгое нажатие](../shortcuts#document-actions).
 
 ## Действия
 
-The Context menu contains actions that can be executed on the selected elements. Selections with only one element may have special actions specific to that element.
+В контекстном меню собраны действия, которые можно выполнить с выделенными элементами. Если выделен один элемент, могут появиться дополнительные действия, доступные только для этого типа элементов.
 
-* <Scissors className="inline-icon" /> `Cut` - Deletes the selection and adds it to the clipboard.
-* <Copy className="inline-icon" /> `Copy` - Adds the selection to the clipboard.
-* <CopySimple className="inline-icon" /> `Duplicate` - Creates a duplicate version of the selection to place on the canvas.
-* <Trash className="inline-icon" /> `Delete` - Deletes the selection.
-* <Layout className="inline-icon" /> `Arrange` - [Arrange](../layers#arrange) the order in which the selection is rendered relative to the other elements in its [Layer](../layers).
-* <Wrench className="inline-icon" /> `Operations` - Flips the selection vertically or horizontally and provides renderer-specific operations when available.
-* <Faders className="inline-icon" /> `Properties` - Opens the properties view of the selection. Default properties are position, rotation and shear
-* <Folder className="inline-icon" /> `Change collection` - Changes the [Collection](../tools/collection) this selection belongs to. Here you need to enter the name of the (maybe nonexistent) collection.
-* <Stack className="inline-icon" /> `Move to layer` - Changes the [Layer](../layers) this selection belongs to.
-* <Export className="inline-icon" /> `Export` - Exports the selection as an Image, SVG or PDF.
-* <PlusCircle className="inline-icon" /> `Add to pack` - Adds the selection as an asset to a [Pack](../pack/#adding-a-component-into-a-pack)
+* <Scissors className="inline-icon" /> `Вырезать` — удаляет выделенное и помещает его в буфер обмена.
+* <Copy className="inline-icon" /> `Копировать` — копирует выделенное в буфер обмена.
+* <CopySimple className="inline-icon" /> `Дублировать` — создаёт копию выделенного для размещения на холсте.
+* <Trash className="inline-icon" /> `Удалить` — удаляет выделенное.
+* <Layout className="inline-icon" /> `Упорядочить` — [меняет порядок отрисовки](../layers#arrange) выделенных элементов относительно других элементов того же [слоя](../layers).
+* <Wrench className="inline-icon" /> `Операции` — отражает выделение по вертикали или горизонтали. Здесь также доступны дополнительные операции, если их поддерживает модуль отрисовки.
+* <Faders className="inline-icon" /> `Свойства` — открывает свойства выделенного. К стандартным свойствам относятся положение, поворот и наклон.
+* <Folder className="inline-icon" /> `Сменить коллекцию` — меняет [коллекцию](../tools/collection), к которой относятся выделенные элементы. Введите название коллекции. Можно указать имя ещё не существующей коллекции.
+* <Stack className="inline-icon" /> `Переместить на слой` — меняет [слой](../layers), на котором находятся выделенные элементы.
+* <Export className="inline-icon" /> `Экспортировать` — экспортирует выделенное в виде изображения, SVG или PDF.
+* <PlusCircle className="inline-icon" /> `Добавить в пакет` — добавляет выделенное в [пакет](../pack/#adding-a-component-into-a-pack) в качестве ресурса.
 
-Special actions:
+Особые действия:
 
-* <Clipboard className="inline-icon" /> `Paste` - Using long press with the [Select tool](../tools/select) on an empty canvas position pastes the clipboard at that point.
-* <Polygon className="inline-icon" /> `Edit` - Enters edit mode for this specific [Polygon](../tools/polygon)
+* <Clipboard className="inline-icon" /> `Вставить` — при работе с [инструментом выделения](../tools/select) нажмите и удерживайте пустое место на холсте, чтобы вставить туда содержимое буфера обмена.
+* <Polygon className="inline-icon" /> `Изменить` — включает режим редактирования этого [многоугольника](../tools/polygon).

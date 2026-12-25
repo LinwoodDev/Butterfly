@@ -8,49 +8,49 @@ import logo from '/public/img/logo.svg';
 
 ## Introducción
 
-![Area](area.png)
+![Área](area.png)
 
-Areas are a way to create sections of the canvas. Areas have many useful features, such as the ability to export only the contents of an area, as if it was a separate page. You can also "enter" an area, which restricts editing tools to the area, allowing you to safely work in the area without affecting anything outside of it.
+Las áreas permiten dividir el lienzo en secciones. Entre otras cosas, puedes exportar el contenido de una sola área como si fuera una página independiente. También puedes entrar en un área para limitar las herramientas de edición a su contenido y trabajar sin alterar nada fuera de ella.
 
-## Creating Areas
+## Crear áreas
 
-With the [<Monitor className="inline-icon"/> Area tool](../tools/area) selected, draw a rectangle anywhere on the canvas to define a new area. If you do not have the Area tool on your toolbar, see [Customizing the Toolbar](../intro#customizing-the-toolbar).
+Selecciona la [herramienta <Monitor className="inline-icon"/> Área](../tools/area) y dibuja un rectángulo en el lienzo para definir una nueva área. Si no ves la herramienta Área en la barra, consulta [Personalizar la barra de herramientas](../intro#customizing-the-toolbar).
 
-After creating an area, you can activate its features using the [Context Menu](#the-context-menu).
+Una vez creada el área, puedes acceder a sus funciones desde el [menú contextual](#the-context-menu).
 
-## The Context Menu \{#the-context-menu\}
+## Menú contextual \{#the-context-menu\}
 
 <Tabs syncKey="platform">
     <TabItem label="Desktop">
-    You can open the context menu by either right-clicking an area or using the <Monitor className="inline-icon"/> Area section of the Navigator on the left side of the screen.
+    Para abrir el menú contextual, haz clic derecho en un área o usa la sección <Monitor className="inline-icon"/> Áreas del navegador a la izquierda de la pantalla.
     </TabItem>
     <TabItem label="Tablet">
-    You can open the context menu by either long-tapping an area or using the <Monitor className="inline-icon"/> Area section of the Navigator on the left side of the screen.
+    Para abrir el menú contextual, mantén pulsada un área o usa la sección <Monitor className="inline-icon"/> Áreas del navegador a la izquierda de la pantalla.
     </TabItem>
     <TabItem label="Mobile">
-    You can open the context menu by either long-tapping an area or using the <Monitor className="inline-icon"/> Area section in the <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly menu.
+    Para abrir el menú contextual, mantén pulsada un área o usa la sección <Monitor className="inline-icon"/> Áreas del menú <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly.
     </TabItem>
 </Tabs>
 
-The context menu has the following options:
+El menú contextual ofrece las siguientes opciones.
 
-- <TextT className="inline-icon"/> `Rename` - Change the name of the area.
-- <SignIn className="inline-icon"/> `Enter the area` - Activate the area, restricting edits to only the contents contained in the area. After entering an area, select this option again to exit it.
-- <Trash className="inline-icon"/> `Delete` - Delete the area. This does **not** delete the content within the area.
-- <Faders className="inline-icon"/> `Properties` - Change the dimensions of the area.
-- <Folder className="inline-icon"/> `Change collection` - Change which [collection](../tools/collection) the area belongs to.
-- <Stack className="inline-icon"/> `Convert to layer` - Move the contents of the area to a new [layer](../layers).
-- <Export className="inline-icon"/> `Export` - Export the content of the selected area. See [Exporting](../exporting/) for other output formats.
-- <PlusCircle className="inline-icon"/> `Add to pack` - Add the area to a [pack](../pack).
+- <TextT className="inline-icon"/> `Cambiar nombre` cambia el nombre del área.
+- <SignIn className="inline-icon"/> `Entrar en el área` activa el área y limita la edición a su contenido. Vuelve a elegir esta opción para salir del área.
+- <Trash className="inline-icon"/> `Eliminar` borra el área. El contenido del área **no** se elimina.
+- <Faders className="inline-icon"/> `Propiedades` permite cambiar las dimensiones del área.
+- <Folder className="inline-icon"/> `Cambiar colección` cambia la [colección](../tools/collection) a la que pertenece el área.
+- <Stack className="inline-icon"/> `Convertir en capa` mueve el contenido del área a una nueva [capa](../layers).
+- <Export className="inline-icon"/> `Exportar` exporta el contenido del área seleccionada. Para otros formatos de salida, consulta [Exportar](../exporting/).
+- <PlusCircle className="inline-icon"/> `Añadir al paquete` añade el área a un [paquete](../pack).
 
-## Exiting an Area
+## Salir de un área
 
-After entering an area, you can leave it by doing any of the following:
+Una vez dentro del área, puedes salir de varias formas.
 
-- Tap the <SignOut className="inline-icon"/> button in the app bar.
-- Tap the <SignOut className="inline-icon"/> button in the <Monitor className="inline-icon"/> Area section of the Navigator.
-- Select the <Monitor className="inline-icon"/> Area tool, open the context menu, and then tap <SignOut className="inline-icon"/> Exit the Area.
+- Pulsa el botón <SignOut className="inline-icon"/> de la barra de la aplicación.
+- Pulsa el botón <SignOut className="inline-icon"/> en la sección <Monitor className="inline-icon"/> Áreas del navegador.
+- Selecciona la herramienta <Monitor className="inline-icon"/> Área, abre el menú contextual y pulsa <SignOut className="inline-icon"/> Salir del área.
 
-## Configuring the Area Tool
+## Configurar la herramienta de área
 
-You can configure the Area tool by selecting the <Monitor className="inline-icon"/> Area tool in the toolbar and then clicking it again. See [Area Tool: Configuration](../tools/area#configuration) for more information.
+Para configurar la herramienta <Monitor className="inline-icon"/> Área, selecciónala en la barra y vuelve a pulsarla. Consulta [Configuración de la herramienta Área](../tools/area#configuration) para más información.

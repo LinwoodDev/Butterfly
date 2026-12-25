@@ -1,30 +1,30 @@
 ---
-title: Barcode tool
+title: बारकोड
 ---
 
-The barcode tool allows you to add machine-readable codes to the canvas.
-You can use it to create QR codes, Data Matrix codes, and Code 128 barcodes.
+बारकोड टूल से आप कैनवस पर मशीन से पढ़े जा सकने वाले कोड जोड़ सकते हैं।
+इससे आप QR कोड, डेटा मैट्रिक्स कोड और Code 128 बारकोड बना सकते हैं।
 
-## Usage
+## उपयोग
 
-1. Select the barcode tool.
-2. Choose the barcode type in the tool configuration.
-3. Enter or paste the content that should be encoded.
-4. Click or drag on the canvas to place the barcode.
+1. बारकोड टूल चुनें।
+2. टूल की सेटिंग्स में बारकोड का प्रकार चुनें।
+3. वह सामग्री लिखें या चिपकाएँ जिसे एन्कोड करना है।
+4. बारकोड रखने के लिए कैनवस पर क्लिक करें या खींचें।
 
-The generated barcode is added as an element on the canvas. Use the [Select tool](../select/) to move or resize it, and the [context menu](../../context_menu/) to arrange or delete it.
+बना हुआ बारकोड कैनवस पर एक एलिमेंट के रूप में जुड़ जाता है। इसे खिसकाने या आकार बदलने के लिए [चयन टूल](../select/) और व्यवस्थित करने या हटाने के लिए [संदर्भ मेन्यू](../../context_menu/) इस्तेमाल करें।
 
-## Barcode types
+## बारकोड के प्रकार
 
-|         प्रकार | विवरण                                                                                                  |
-| -------------: | :----------------------------------------------------------------------------------------------------- |
-|         QR कोड | A square 2D code that is commonly used for links, short text, and contact information. |
-| डेटा मैट्रिक्स | A compact 2D code that is useful when the barcode should stay small.                   |
-|        कोड 128 | A 1D barcode for alphanumeric data.                                                    |
+|      प्रकार | विवरण                                                                                         |
+| ----------: | :-------------------------------------------------------------------------------------------- |
+|      QR कोड | वर्गाकार 2D कोड जिसका इस्तेमाल आम तौर पर लिंक, छोटे टेक्स्ट और संपर्क जानकारी के लिए होता है। |
+| Data Matrix | छोटा 2D कोड जो तब काम आता है जब बारकोड का आकार छोटा रखना हो।                                  |
+|     कोड 128 | अक्षरों और अंकों वाले डेटा के लिए 1D बारकोड।                                                  |
 
-## Configuration
+## सेटिंग्स
 
-|      Property | Default | विवरण                                                     |
-| ------------: | :-----: | :-------------------------------------------------------- |
-| बारकोड प्रकार |  QR कोड | The type of barcode that will be created. |
-|         Color |  Black  | The color of the generated barcode.       |
+|           गुण | डिफ़ॉल्ट | विवरण                            |
+| ------------: | :------: | :------------------------------- |
+| बारकोड प्रकार |  QR कोड  | बनाए जाने वाले बारकोड का प्रकार। |
+|           रंग |   काला   | बनाए गए बारकोड का रंग।           |

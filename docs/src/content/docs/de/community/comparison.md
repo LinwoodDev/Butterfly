@@ -2,28 +2,28 @@
 title: Vergleich
 ---
 
-Butterfly ist eine Notizen-App, die auf eine einheitliche Erfahrung auf allen Plattformen abzielt. It combines a simple UI mit powerful customization. Diese Seite vergleicht Butterfly mit anderen beliebten Notiz- und Zeichenanwendungen, um hervorzuheben, was Butterfly einzigartig macht.
+Butterfly ist eine Notizen-App, die auf eine einheitliche Erfahrung auf allen Plattformen abzielt. Die einfache Benutzeroberfläche lässt sich umfangreich anpassen. Diese Seite vergleicht Butterfly mit anderen beliebten Notiz- und Zeichenanwendungen, um hervorzuheben, was Butterfly einzigartig macht.
 
-This comparison reflects Butterfly 2.6.0 and later. See the [changelog](/changelog/) for changes in newer releases.
+Dieser Vergleich bezieht sich auf Butterfly ab Version 2.6.0. Änderungen in neueren Versionen finden Sie im [Änderungsprotokoll](/changelog/).
 
 ## Schnellvergleichstabelle
 
 | Funktion                   | Butterfly                                          | OneNote                    | Obsidian                                  | Excalidraw                          | Xournal++                                         | Samsung Notes                                            |
 | -------------------------- | -------------------------------------------------- | -------------------------- | ----------------------------------------- | ----------------------------------- | ------------------------------------------------- | -------------------------------------------------------- |
-| **Öffnen Source**          | ✅ Ja (AGPL-3.0) | ❌ Nein                     | ❌ Nein                                    | ✅ Ja (MIT)       | ✅ Ja (GPL-2.0) | ❌ Nein                                                   |
+| **Quelloffen**             | ✅ Ja (AGPL-3.0) | ❌ Nein                     | ❌ Nein                                    | ✅ Ja (MIT)       | ✅ Ja (GPL-2.0) | ❌ Nein                                                   |
 | **Kosten**                 | Kostenlos                                          | Kostenlos                  | Kostenlos (persönlich) | Kostenlos + kostenpflichtige Tarife | Kostenlos                                         | Kostenlos                                                |
 | **Android**                | ✅                                                  | ✅                          | ✅                                         | ❌                                   | ❌                                                 | ✅                                                        |
 | **Windows**                | ✅                                                  | ✅                          | ✅                                         | ❌                                   | ✅ (Windows 10)                 | 🟧 Eingeschränkt (NUR Samsung-Geräte) |
 | **Linux**                  | ✅                                                  | ❌                          | ✅                                         | ❌                                   | ✅                                                 | ❌                                                        |
 | **macOS**                  | ✅                                                  | ✅                          | ✅                                         | ❌                                   | ✅                                                 | ❌                                                        |
 | **Web**                    | ✅                                                  | ✅                          | ❌                                         | ✅                                   | ❌                                                 | ❌                                                        |
-| **Unendliche Leinwand**    | ✅ Vollständig                                      | ✅ Nur positive Koordinaten | ✅                                         | ✅                                   | ❌ Fixed Seiten                                    | ❌ Fixed Seiten                                           |
+| **Unendliche Leinwand**    | ✅ Vollständig                                      | ✅ Nur positive Koordinaten | ✅                                         | ✅                                   | ❌ Feste Seitengröße                               | ❌ Feste Seitengröße                                      |
 | **Handschrift**            | ✅                                                  | ✅                          | 🟧 Eingeschränkt                          | ✅ Zeichnen                          | ✅                                                 | ✅                                                        |
 | **Eigene Farben**          | ✅ Vollständige Palette                             | ✅                          | ✅ Designs                                 | ✅                                   | ✅                                                 | ✅                                                        |
-| **PDF Importieren**        | ✅                                                  | ✅                          | 🟧 Eingeschränkt                          | ❌                                   | ✅                                                 | ✅                                                        |
-| **PDF Exportieren**        | ✅                                                  | ✅                          | ✅                                         | ✅                                   | ✅                                                 | ✅                                                        |
+| **PDF-Import**             | ✅                                                  | ✅                          | 🟧 Eingeschränkt                          | ❌                                   | ✅                                                 | ✅                                                        |
+| **PDF-Export**             | ✅                                                  | ✅                          | ✅                                         | ✅                                   | ✅                                                 | ✅                                                        |
 | **SVG-Unterstützung**      | ✅                                                  | ❌                          | ❌                                         | ✅                                   | ❌                                                 | ❌                                                        |
-| **Offline Verwende**       | ✅                                                  | ✅                          | ✅                                         | ✅ Grundlegend                       | ✅                                                 | ✅                                                        |
+| **Offline-Nutzung**        | ✅                                                  | ✅                          | ✅                                         | ✅ Grundlegend                       | ✅                                                 | ✅                                                        |
 | **Cloud-Synchronisierung** | WebDAV                                             | OneDrive/SharePoint        | Kostenpflichtige Synchronisierung         | Kostenpflichtige Zusammenarbeit     | Manuell                                           | OneDrive/Samsung Cloud                                   |
 
 ## Detaillierte Vergleiche
@@ -40,16 +40,16 @@ This comparison reflects Butterfly 2.6.0 and later. See the [changelog](/changel
 **Vorteile von Butterfly:**
 
 - **Open Source** – Sie können den Code prüfen, ändern und dazu beitragen
-- **True unendliche Leinwand** – No coordinate limitations
+- **Unbegrenzte Leinwand** – Keine Einschränkungen bei den Koordinaten
 - **Besserer Datenschutz** – Speichern Sie Daten lokal oder wählen Sie Ihren eigenen WebDAV-Anbieter
 - **Schlanker** – Schnellerer Start und geringerer Ressourcenverbrauch
 - **SVG-Unterstützung** – Import und Export von Vektorgrafiken
 - **Kein Vendor-Lock-in** – Ihre Daten bleiben unter Ihrer Kontrolle
-- **OneNote import** – Convert `.one` sections and `.onepkg` notebooks into Butterfly documents. See the [OneNote import guide](/docs/v2/onenote/) for supported content and conversion limits
+- **OneNote-Import** – Konvertieren Sie Abschnitte im Format `.one` und Notizbücher im Format `.onepkg` in Butterfly-Dokumente. Die [Anleitung zum OneNote-Import](/docs/v2/onenote/) beschreibt die unterstützten Inhalte und die Grenzen der Konvertierung
 
 **Vorteile von OneNote:**
 
-- **Deep Microsoft ecosystem integration** – Works seamlessly mit Office 365
+- **Enge Anbindung an Microsoft-Dienste** – Nahtlose Zusammenarbeit mit Office 365
 - **Fortgeschrittene OCR** – Texterkennung aus handschriftlichen Notizen und Bildern
 - **Enterprise-Funktionen** – Erweiterte Freigabe- und Berechtigungsverwaltung
 
@@ -64,8 +64,8 @@ This comparison reflects Butterfly 2.6.0 and later. See the [changelog](/changel
 
 - Plattformübergreifende Unterstützung
 - Anpassbare Oberfläche und Designs
-- Local data storage mit sync options
-- Markdown support, including [formatted labels on the canvas](/docs/v2/tools/label/)
+- Lokale Datenspeicherung mit optionaler Synchronisierung
+- Markdown-Unterstützung einschließlich [formatierter Beschriftungen auf der Leinwand](/docs/v2/tools/label/)
 
 **Vorteile von Butterfly:**
 
@@ -73,7 +73,7 @@ This comparison reflects Butterfly 2.6.0 and later. See the [changelog](/changel
 - **Integrierte Zeichenwerkzeuge** – Keine Plugins für Handschrift erforderlich
 - **Einfachere Lernkurve** – Direkt einsatzbereit
 - **Besser für visuell Denkende** – Unendliche Leinwand für Mindmaps
-- **Web version verfügbar** – No installation required
+- **Webversion verfügbar** – Keine Installation erforderlich
 
 **Vorteile von Obsidian:**
 
@@ -96,23 +96,23 @@ This comparison reflects Butterfly 2.6.0 and later. See the [changelog](/changel
 - Hervorragende Zeichen- und Diagrammfunktionen
 - Klare, intuitive Oberfläche
 - Webbasierter Zugriff
-- Öffnen-source foundation
+- Quelloffene Software
 - Handgezeichnete Ästhetik für Diagramme
-- Reusable components through [Butterfly packs](/docs/v2/pack/#components)
+- Wiederverwendbare Komponenten in [Butterfly-Paketen](/docs/v2/pack/#components)
 
 **Vorteile von Butterfly:**
 
 - **Mobile Apps** – Unterstützung für iOS und Android
 - **Desktop-Anwendungen** – Apps für Windows und Linux verfügbar
-- **Text editing** – Rich text, Markdown, mathematical formulas, and [tables](/docs/v2/tools/table/)
+- **Textbearbeitung** – Formatierter Text, Markdown, mathematische Formeln und [Tabellen](/docs/v2/tools/table/)
 - **Dateiverwaltung** – Notizen mit Seiten und Struktur organisieren
-- **PDF import** – Annotate existing Dokumente
+- **PDF-Import** – Vorhandene Dokumente mit Anmerkungen versehen
 - **Offline-first** – Funktioniert ohne Internetverbindung
 
 **Vorteile von Excalidraw:**
 
-- **Collaboration focus** – Real-time collaborative drawing; Butterfly's [collaboration](/docs/v2/collaboration/) is experimental and requires enabling an experiment
-- **Excalidraw Plus features** – Professional collaboration Werkzeuge
+- **Zusammenarbeit** – Gemeinsam in Echtzeit zeichnen. In Butterfly müssen Sie die experimentelle [Zusammenarbeit](/docs/v2/collaboration/) zuerst unter „Experimente“ aktivieren
+- **Excalidraw Plus** – Professionelle Werkzeuge für die Zusammenarbeit
 - **Integrationsfreundlich** – Lässt sich gut in andere Anwendungen einbetten
 - **Auf Diagramme spezialisiert** – Speziell für technische Zeichnungen entwickelt
 
@@ -129,17 +129,17 @@ This comparison reflects Butterfly 2.6.0 and later. See the [changelog](/changel
 - PDF-Anmerkungsfunktionen
 - Open Source und kostenlos
 - Plattformübergreifend (Windows, Linux)
-- Stylus/Stift input optimization
+- Optimierte Stifteingabe
 
 **Vorteile von Butterfly:**
 
 - **Mobile Unterstützung** – Unterstützung für iOS und Android
 - **Web-Version** – Browserbasierter Zugriff
 - **Moderne Oberfläche** – Zeitgemäßes Design und UX
-- **Infinite canvas** – Not limited to Seite boundaries
+- **Unendliche Leinwand** – Keine Beschränkung auf Seitengrenzen
 - **Cloud-Synchronisierung** – WebDAV-Integration eingebaut
 - **Mehrere Exportformate** – Unterstützung für SVG, PNG und PDF
-- **Xournal++ compatibility** – Import and export `.xopp` files alongside PDF workflows
+- **Xournal++-Kompatibilität** – Neben PDF-Dateien lassen sich auch `.xopp`-Dateien importieren und exportieren
 
 **Vorteile von Xournal++:**
 
@@ -158,14 +158,14 @@ This comparison reflects Butterfly 2.6.0 and later. See the [changelog](/changel
 - Hervorragende Unterstützung für Handschrift
 - PDF-Anmerkungsfunktionen
 - Kostenlos
-- Stylus/Stift input optimization
+- Optimierte Stifteingabe
 - Vorlagen
 
 **Vorteile von Butterfly:**
 
 - **Mobile Unterstützung** – Unterstützung für iOS und Android
 - **Web-Version** – Browserbasierter Zugriff
-- **Infinite canvas** – Not limited to Seite boundaries
+- **Unendliche Leinwand** – Keine Beschränkung auf Seitengrenzen
 - **Cloud-Synchronisierung** – WebDAV-Integration eingebaut
 - **Mehrere Exportformate** – Unterstützung für SVG, PNG und PDF
 - **Plattformübergreifend** – Windows, Android, iOS und Linux
@@ -185,33 +185,33 @@ This comparison reflects Butterfly 2.6.0 and later. See the [changelog](/changel
 
 **Von OneNote:**
 
-- Export a section as `.one` or a notebook as `.onepkg`, then choose **Add → Import → OneNote** in Butterfly. Native OneNote import is available from 2.6.0-beta.1 onward
-- Follow the [OneNote import guide](/docs/v2/onenote/) for export instructions, supported content, import limitations, and XPS printout conversion
-- Review the imported pages and keep the original notebook: unsupported objects may be omitted, and formatting can differ
-- Use PDF export and import when a rendered copy is sufficient
-- Consider mit WebDAV sync to replace OneDrive synchronization
+- Exportieren Sie einen Abschnitt als `.one` oder ein Notizbuch als `.onepkg`. Wählen Sie dann in Butterfly **Hinzufügen → Importieren → OneNote**. Der direkte OneNote-Import ist ab Version 2.6.0-beta.1 verfügbar
+- In der [Anleitung zum OneNote-Import](/docs/v2/onenote/) finden Sie Hinweise zum Export, zu unterstützten Inhalten, zu Einschränkungen beim Import und zur Konvertierung von XPS-Ausdrucken
+- Prüfen Sie die importierten Seiten und behalten Sie das ursprüngliche Notizbuch. Nicht unterstützte Objekte können fehlen und die Formatierung kann abweichen
+- Wenn eine Kopie der dargestellten Seiten genügt, können Sie diese als PDF exportieren und wieder importieren
+- Sie können die OneDrive-Synchronisierung durch WebDAV ersetzen.
 
 **Von Obsidian:**
 
-- Import Markdown files using **Add → Import → File**, or add formatted text with the [Label tool](/docs/v2/tools/label/)
-- Konvertiere Markdown-Dateien bei Bedarf für den Import in PDF
-- Review links and formatting after import; Obsidian's vault structure and plugins are not converted into Butterfly features
-- Verwende Butterflys unendliche Leinwand für Mindmaps statt der Graphansicht
+- Importieren Sie Markdown-Dateien über **Hinzufügen → Importieren → Datei** oder fügen Sie mit dem [Beschriftungswerkzeug](/docs/v2/tools/label/) formatierten Text hinzu
+- Wandeln Sie Markdown-Dateien bei Bedarf vor dem Import in PDF-Dateien um.
+- Prüfen Sie nach dem Import die Links und die Formatierung. Die Ordnerstruktur Ihres Obsidian-Vaults und die Plug-ins werden nicht in Butterfly-Funktionen umgewandelt
+- Nutzen Sie für Mindmaps die unendliche Leinwand von Butterfly anstelle der Graphansicht.
 
 **Von Excalidraw:**
 
-- Export drawings as SVG and import them into Butterfly. The SVG is placed as an image rather than converted into editable Butterfly shapes; see [Importing](/docs/v2/importing/)
-- For shared editing, see Butterfly's experimental [collaboration](/docs/v2/collaboration/). WebDAV sync keeps files synchronized between devices
+- Exportieren Sie Zeichnungen als SVG und importieren Sie sie in Butterfly. Die SVG-Datei wird als Bild eingefügt und lässt sich nicht als einzelne Butterfly-Formen bearbeiten. Mehr dazu unter [Importieren](/docs/v2/importing/)
+- Für die gemeinsame Bearbeitung bietet Butterfly die experimentelle [Zusammenarbeit](/docs/v2/collaboration/). Die WebDAV-Synchronisierung hält Dateien auf verschiedenen Geräten auf demselben Stand
 - Wechsel von reinen Diagrammen zu gemischten Notizen
 
 **Von Xournal++:**
 
-- Import `.xopp` files directly using **Add → Import → File**, or export annotated PDFs from Xournal++ and import them into Butterfly
-- Review imported handwriting, images, and page layout. Butterfly can also [export to Xournal++](/docs/v2/exporting/) when you need to move a copy back
-- Stellen Sie Sie von einem seitenbasierten Workflow auf einen Workflow mit unendlicher Leinwand um
+- Importieren Sie `.xopp`-Dateien direkt über **Hinzufügen → Importieren → Datei** oder exportieren Sie PDFs mit Anmerkungen aus Xournal++ und importieren Sie diese in Butterfly
+- Prüfen Sie nach dem Import die Handschrift, die Bilder und das Seitenlayout. Wenn Sie eine Kopie zurückübertragen möchten, können Sie in Butterfly auch [nach Xournal++ exportieren](/docs/v2/exporting/)
+- Stellen Sie sich darauf ein, auf einer unendlichen Leinwand statt auf einzelnen Seiten zu arbeiten.
 
 **Von Samsung Notes:**
 
-- Exportiere Notizen als PDFs und importieren Sie sie in Butterfly
-- Handschriftliche Anmerkungen sollten in Butterfly neu gezeichnet werden, um die beste Erfahrung zu erzielen
-- Stellen Sie Sie von einem seitenbasierten Workflow auf einen Workflow mit unendlicher Leinwand um
+- Exportieren Sie Ihre Notizen als PDF-Dateien und importieren Sie sie in Butterfly.
+- Am besten zeichnen Sie handschriftliche Anmerkungen in Butterfly neu.
+- Stellen Sie sich darauf ein, auf einer unendlichen Leinwand statt auf einzelnen Seiten zu arbeiten.

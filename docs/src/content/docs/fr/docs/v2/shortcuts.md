@@ -2,210 +2,205 @@
 title: Raccourcis
 ---
 
-Shortcuts are a way to map specific inputs to an action that influences the editor.
+Les raccourcis associent une entrée à une action dans l’éditeur.
 
-## Configure shortcuts {#configure}
+## Configurer les raccourcis {#configure}
 
-To begin, go to `Settings` → `Inputs` and then select the input method you want to configure, such
-as `Mouse`, `Touch`, `Keyboard` or `Stylus`. You will be presented with a list of configurable inputs
-and the actions they are currently mapped to.
+Ouvrez `Paramètres` → `Entrées`, puis choisissez la méthode à configurer, par exemple `Souris`, `Écran tactile`, `Clavier` ou `Stylet`. La liste présente les entrées configurables et les actions qui leur sont associées.
 
-These actions are divided into [tool activators](#tool-activators)
-and [document actions](#document-actions).
+Les actions se répartissent entre [activation des outils](#tool-activators) et [actions sur le document](#document-actions).
 
-**Note:** Assigning a double- or triple-tap shortcut buffers normal pointer input
-for the corresponding mouse button, touch input, or stylus input. A short single
-tap is released after a 500 ms wait following release. Moving more than 18 logical
-pixels from the initial position releases the buffered input immediately, so
-drawing does not have to wait for the tap timeout. Set both shortcuts for that
-input to `None` to remove this buffering. Keyboard hold shortcuts and two- or
-three-finger tap shortcuts do not enable it.
+**Remarque :** Si vous attribuez un raccourci à un double ou triple appui, Butterfly met temporairement en attente les actions ordinaires du bouton de souris, de l’écran tactile ou du stylet concerné. Un appui bref et simple est pris en compte 500 ms après le relâchement. Dès que le pointeur s’éloigne de plus de 18 pixels logiques du point de départ, l’action est prise en compte immédiatement. Vous pouvez donc dessiner sans attendre. Pour supprimer ce délai, réglez les deux raccourcis de cette entrée sur `Aucun`. Les raccourcis par maintien d’une touche ou par appui à deux ou trois doigts n’entraînent aucun délai.
 
-## Tool activators {#tool-activators}
+## Activation des outils {#tool-activators}
 
-You can customize your controls by changing which tools your inputs map to.
+Personnalisez les commandes en changeant les outils associés à vos entrées.
 
-**Note:** Tool activators will be ignored while certain tools are selected, such as the Select tool,
-the Label tool, and the Area tool.
+**Remarque :** Butterfly ignore les raccourcis d’activation lorsque certains outils sont sélectionnés, notamment Sélection, Étiquette et Zone.
 
-- `None`: Nothing will happen when using this input.
-- `Active Tool`: The input will act as the currently selected tool on the toolbar.
-- `Hand Tool`: The input will use the hand tool as a [temporary tool](../tools#temporary-tools),
-  allowing you to move around the canvas.
-- `Presets`: Choose a tool preset from a core or user pack to use as a
-  [temporary tool](../tools#temporary-tools), independently of the toolbar. Shortcut labels show the tool name followed by the pack name. Settings
-  store only the pack and preset path, so updates to the preset also apply to the input.
-- `Specific Tool on Toolbar`: The input will use the specified tool on the toolbar as
-  a [temporary tool](../tools#temporary-tools), based on the position you specify. Positions are
-  counted
-  starting from the left, so if you specify position `1`, the first tool on the left will be
-  selected. See the screenshot below for an example of how position numbers are counted. For
-  information about how to reorder your tools,
-  see [Customizing the Toolbar](../intro/#customizing-the-toolbar).
+- `Aucun` ne déclenche aucune action.
+- `Outil actif` utilise l’outil sélectionné dans la barre d’outils.
+- `Main` active la main comme [outil temporaire](../tools#temporary-tools) pour déplacer le canevas.
+- `Préréglages` : choisissez un préréglage d’outil dans un pack intégré ou personnalisé pour l’utiliser comme [outil temporaire](../tools#temporary-tools), indépendamment de la barre d’outils. Les libellés des raccourcis affichent le nom de l’outil suivi de celui du pack. Les paramètres ne conservent que le chemin du pack et du préréglage. Les modifications du préréglage s’appliquent donc aussi à l’entrée.
+- `Outil de la barre d’outils` active l’outil à la position indiquée comme [outil temporaire](../tools#temporary-tools). Les positions se comptent depuis la gauche. La position `1` correspond au premier outil à gauche. La capture d’écran ci-dessous illustre la numérotation des positions. Pour réorganiser vos outils, consultez [Personnaliser la barre d’outils](../intro/#customizing-the-toolbar).
 
-![toolbar numbered](toolbar_numbered.png)
+![Barre d’outils numérotée](toolbar_numbered.png)
 
-## Document actions {#document-actions}
+## Actions sur le document {#document-actions}
 
-- `None`: Nothing happens
-- `Long press`: Opens the [Context menu](../context_menu)
-- `Search`: Searches the document for pages and tools
-- `Undo`: Triggers the [Undo tool](../tools/undo)
-- `Redo`: Triggers the [Redo tool](../tools/redo)
-- `Background`: Opens the [Background dialog](../background)
-- `Save`: Saves the document state
-- `Change path`: Changes where the document is stored relative to the `Documents` folder
-  in [Data directory](../storage/#data-directory).
-- `Zoom in`: Zooms into the canvas at the current position. See [Camera](../utilities/#camera).
-- `Zoom out`: Zooms out of the canvas at the current position. See [Camera](../utilities/#camera).
-- `Rotate left`: Rotates the canvas counter-clockwise. See [Camera](../utilities/#camera).
-- `Rotate right`: Rotates the canvas clockwise. See [Camera](../utilities/#camera).
-- `Full screen`: Toggles [Full screen](../tools/full_screen)
-- `Hide UI`: Hides everything except the canvas. To leave this view, click the `Exit` button on the
-  bottom right.
-- `Next page`: Navigates to the next [page](../pages)
-- `Previous page`: Navigates to the previous [page](../pages)
-- `Select all`: Selects all elements on the canvas
-- `Paste`: Pastes the clipboard
-- `Tool 1-10`: Switches the active tool to the specified toolbar position
+- `Aucun` ne déclenche aucune action.
+- `Appui long` ouvre le [menu contextuel](../context_menu).
+- `Rechercher` recherche des pages et des outils dans le document.
+- `Annuler` active l’[outil Annuler](../tools/undo).
+- `Rétablir` active l’[outil Rétablir](../tools/redo).
+- `Arrière-plan` ouvre les [paramètres d’arrière-plan](../background).
+- `Enregistrer` sauvegarde l’état du document.
+- `Changer le chemin` modifie l’emplacement du document par rapport au dossier `Documents` du [répertoire de données](../storage/#data-directory).
+- `Zoom avant` agrandit le canevas à la position actuelle. Consultez [Caméra](../utilities/#camera).
+- `Zoom arrière` réduit le canevas à la position actuelle. Consultez [Caméra](../utilities/#camera).
+- `Tourner à gauche` fait pivoter le canevas dans le sens inverse des aiguilles d’une montre. Consultez [Caméra](../utilities/#camera).
+- `Tourner à droite` fait pivoter le canevas dans le sens des aiguilles d’une montre. Consultez [Caméra](../utilities/#camera).
+- `Plein écran` active ou désactive le [mode plein écran](../tools/full_screen).
+- `Masquer l’interface` laisse uniquement le canevas visible. Pour quitter cette vue, cliquez sur `Quitter` en bas à droite.
+- `Page suivante` passe à la [page](../pages) suivante.
+- `Page précédente` revient à la [page](../pages) précédente.
+- `Tout sélectionner` sélectionne tous les éléments du canevas.
+- `Coller` insère le contenu du presse-papiers.
+- `Outil 1–10` active l’outil à la position indiquée dans la barre.
 
-The canvas rotation and zoom step can be changed in `Settings` → `Behaviours`.
+Réglez les pas de rotation et de zoom du canevas dans `Paramètres` → `Comportement`.
 
 ---
 
 ## Souris
 
-### Mouse configurations
+### Paramètres de la souris
 
-|                            Propriété | Par défaut | Libellé                                                                                                       |
-| -----------------------------------: | :--------: | :------------------------------------------------------------------------------------------------------------ |
-| Masquer le curseur pendant le dessin |    true    | Masque le pointeur de la souris pendant que vous dessinez, donc il ne couvre pas votre tracé. |
+|                            Propriété | Par défaut | Description                                                                                                       |
+| -----------------------------------: | :--------: | :---------------------------------------------------------------------------------------------------------------- |
+| Masquer le curseur pendant le dessin |    true    | Masque le pointeur de la souris pendant que vous dessinez pour qu’il ne recouvre pas votre trait. |
 
-### Mouse shortcuts
+### Raccourcis de la souris
 
-**Tool activators**:
+**Activation des outils**:
 
-- `Left`: When holding the left mouse button. Defaults to `Active Tool`
-- `Middle`: When holding the mouse wheel. Defaults to `Hand Tool`
-- `Right`: When holding the right mouse button. Defaults to `Toolbar Position 2`
-- `Back`: When clicking 4th mouse button at the side of some mice.
-- `Forward`: When clicking 5th mouse button at the side of some mice.
+- `Gauche` : bouton gauche maintenu enfoncé. Par défaut, `Outil actif`.
+- `Milieu` : molette maintenue enfoncée. Par défaut, `Main`.
+- `Droite` : bouton droit maintenu enfoncé. Par défaut, `Position 2 de la barre d’outils`.
+- `Retour` : clic sur le quatrième bouton, situé sur le côté de certaines souris.
+- `Suivant` : clic sur le cinquième bouton, situé sur le côté de certaines souris.
 
-**Document actions**:
+**Actions sur le document**:
 
-_By default, the mouse document actions are all set to `None`._
+_Par défaut, toutes les actions de la souris sur le document sont réglées sur `Aucune`._
 
-- `Double Left`: A double click on the left mouse button
-- `Triple Left`: A triple click on the left mouse button
-- `Double Middle`: A double click on the mouse wheel
-- `Triple Middle`: A triple click on the mouse wheel
-- `Double Right`: A double click on the right mouse button
-- `Triple Right`: A triple click on the right mouse button
-- `Double Back`: A double click on the 4th mouse button at the side of some mice
-- `Triple Back`: A triple click on the 4th mouse button at the side of some mice
-- `Double Forward`: A double click on the 5th mouse button at the side of some mice
-- `Triple Forward`: A triple click on the 5th mouse button at the side of some mice
+- `Double clic gauche` : double clic sur le bouton gauche.
+- `Triple clic gauche` : triple clic sur le bouton gauche.
+- `Double clic du milieu` : double clic sur la molette.
+- `Triple clic du milieu` : triple clic sur la molette.
+- `Double clic droit` : double clic sur le bouton droit.
+- `Triple clic droit` : triple clic sur le bouton droit.
+- `Double clic de retour` : double clic sur le quatrième bouton latéral.
+- `Triple clic de retour` : triple clic sur le quatrième bouton latéral.
+- `Double clic d’avance` : double clic sur le cinquième bouton latéral.
+- `Triple clic d’avance` : triple clic sur le cinquième bouton latéral.
 
 ## Toucher
 
-### Touch configurations
+### Paramètres tactiles
 
-|            Propriété | Par défaut | Libellé                                                                                                         |
-| -------------------: | :--------: | :-------------------------------------------------------------------------------------------------------------- |
-|       Input gestures |    true    | Lets you move and zoom the canvas with touch gestures, even while drawing tool is selected.     |
-| Geste de déplacement |    true    | Permet aux gestes tactiles de déplacer la toile au lieu d'interagir avec le contenu de la note. |
+|            Propriété | Par défaut | Description                                                                                                         |
+| -------------------: | :--------: | :------------------------------------------------------------------------------------------------------------------ |
+|     Gestes de saisie |    true    | Déplacez le canevas et zoomez avec des gestes tactiles, même si un outil de dessin est sélectionné. |
+| Geste de déplacement |    true    | Permet aux gestes tactiles de déplacer la toile au lieu d'interagir avec le contenu de la note.     |
 
-### Touch shortcuts
+### Raccourcis tactiles
 
-**Tool activators**:
+**Activation des outils**:
 
-- `Touch`: When touching the screen. Defaults to `Active Tool`
+- `Toucher` : contact avec l’écran. Par défaut, `Outil actif`.
 
-**Document actions**:
+**Actions sur le document**:
 
-_By default, the touch document actions are all set to `None`._
+_Par défaut, toutes les actions tactiles sur le document sont réglées sur `Aucune`._
 
-- `Double press action`: A double-tap
-- `Triple press action`: A triple-tap
-- `Two finger tap`: A simultaneous two-finger tap
-- `Three finger tap`: A simultaneous three-finger tap
+- `Double appui` : appuyer deux fois.
+- `Triple appui` : appuyer trois fois.
+- `Appui à deux doigts` : toucher l’écran avec deux doigts simultanément.
+- `Appui à trois doigts` : toucher l’écran avec trois doigts simultanément.
 
-## Keyboard {#keyboard}
+## Clavier {#keyboard}
 
-Keyboard actions are divided into the categories hold shortcuts
-for **tool activators**, general and project
-for **document actions**.
+Dans **Paramètres → Entrées → Clavier**, utilisez **Raccourcis par maintien** pour activer les outils, **Général** et **Projet** pour les actions sur le document et **Étiquette** pour la [mise en forme des étiquettes](#editing-a-label).
 
-### Hold shortcuts
+Sélectionnez une action et appuyez sur la nouvelle combinaison de touches. Si une autre action utilise déjà cette combinaison, modifiez d’abord son raccourci. Utilisez le bouton de réinitialisation pour restaurer le raccourci par défaut.
+Si, après une mise à jour, un nouveau raccourci par défaut entre en conflit avec un raccourci personnalisé enregistré, ce dernier reste actif. Les paramètres du clavier affichent les deux actions en conflit.
 
-_There is no default configuration. You may add any key mappings
-to **tool activators**._
+### Raccourcis par appui prolongé
 
-### Généraux
+_Il n’y a pas de configuration par défaut. Vous pouvez associer les touches de votre choix à l’**activation des outils**._
+
+### Général
 
 - `Ctrl` + `N` : Nouveau fichier
 - `Ctrl` + `Shift` + `N` : Nouveau fichier du modèle
-- `Ctrl` + `E` : Exporter le fichier
-- `Ctrl` + `Shift` + `E`: Export file (text based)
-- `Ctrl` + `Alt` + `Shift` + `E`: Export file as image
-- `Ctrl` + `Shift` + `P`: Export file as PDF
-- `Ctrl` + `Alt` + `E`: Export file as SVG
-- `Ctrl` + `Alt` + `S` : Ouvrir les paramètres
+- `Ctrl` + `Shift` + `S`: Exportation
+- `Ctrl` + `Shift` + `E`: Exporter en tant que texte
+- `Ctrl` + `Alt` + `Shift` + `E`: Exporter en tant qu'image
+- `Ctrl` + `Shift` + `P`: Exporter en PDF
+- `Ctrl` + `Alt` + `E`: Exporter en SVG
 - `Ctrl` + `Alt` + `P` : Ouvrir les packs
-- `Escape`: Escape
+- `Ctrl` + `Alt` + `S` : Ouvrir les paramètres
+- `Escape` : Échap
 
 ### Projet
 
-- `Ctrl` + `K`: Open search
+- `Ctrl` + `K` : ouvrir la recherche
 - `Ctrl` + `Z` : Annuler
 - `Ctrl` + `Y` : Refaire
-- `Ctrl` + `B` : Ouvrir la boîte de dialogue d'arrière-plan
+- `Ctrl` + `Maj` + `B` : ouvrir la boîte de dialogue de l’arrière-plan
 - `Ctrl` + `S` : Enregistrer
 - `Alt` + `S` : Changer le chemin d'accès
 - `Ctrl` + `+`: Zoom avant
 - `Ctrl` + `-`: Zoom arrière
-- `Ctrl` + `Shift` + `Left`: Rotate canvas left
-- `Ctrl` + `Shift` + `Right`: Rotate canvas right
-- Hold `Shift` + `Space` and drag with a mouse or stylus: Rotate around the center of the canvas (configurable under Settings → Inputs → Keyboard → Project)
-- `F11`: Full screen
-- `F12`: Hide UI
-- `Arrow Right`: Next slide in presentation
-- `Arrow Left`: Previous slide in presentation
-- `Page Down`: Next page
-- `Page Up`: Previous page
-- `Ctrl` + `Space`: Pause presentation
-- `Ctrl` + `A`: Select all
-- `Ctrl` + `V`: Pastes the clipboard
+- `Ctrl` + `Shift` + `Left`: Rotation vers la gauche
+- `Ctrl` + `Shift` + `Right`: Faire pivoter à droite
+- Maintenez `Maj` + `Espace` et faites glisser la souris ou le stylet pour pivoter autour du centre du canevas (configurable dans Paramètres → Entrées → Clavier → Projet).
+- `F11`: Plein écran
+- `F12`: Cacher l'interface utilisateur
+- `Arrow Right`: Diapositive suivante
+- `Arrow Left`: Diapositive précédente
+- `Page Down`: Page suivante
+- `Page Up`: Page précédente
+- `Ctrl` + `Space`: Mettre en pause la présentation
+- `Ctrl` + `A`: Tout sélectionner
+- `Ctrl` + `V`: Coller
 - `Ctrl` + (`1` - `0`) : Basculer vers l'outil
 
-## Stylus
+### Modifier une étiquette
 
-### Stylus configurations
+Ces raccourcis fonctionnent pendant la modification d’une étiquette. Sous macOS et iOS, vous pouvez aussi utiliser `Commande` à la place de `Ctrl` pour les raccourcis par défaut des étiquettes.
 
-|                     Propriété |              Values              | Libellé                                                                                                                                 |
-| ----------------------------: | :------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
-|             Stylus only input | Automatic, Always on, Always off | Prevents accidental marks from your hand or mouse when only stylus input can draw.                                      |
-| Afficher uniquement le stylet |            true, false           | Affiche un changement rapide de style seulement dans l'éditeur après que Butterfly ait détecté un stylet.               |
-|           Ignorer la pression |       Never, First, Always       | Controls whether a stylus pressure changes the stroke and works around inaccurate pressure readings from some styluses. |
+| Raccourci             | Texte enrichi    | Markdown      |
+| --------------------- | ---------------- | ------------- |
+| `Ctrl` + `B`          | Gras             | Gras          |
+| `Ctrl` + `I`          | Italique         | Italique      |
+| `Ctrl` + `U`          | Souligné         | —             |
+| `Ctrl` + `Maj` + `X`  | Barré            | Barré         |
+| `Ctrl` + accent grave | —                | Code en ligne |
+| `Ctrl` + `L`          | Aligner à gauche | —             |
+| `Ctrl` + `E`          | Centrer          | —             |
+| `Ctrl` + `R`          | Aligner à droite | —             |
+| `Ctrl` + `J`          | Justifier        | —             |
 
-### Stylus shortcuts
+Sélectionnez du texte pour le mettre en forme ou utilisez un raccourci avant de commencer à écrire. En Markdown, le raccourci entoure la sélection de marqueurs ou place le curseur entre eux.
 
-By default, the stylus is configured to function with the
-following **tool activators**:
+## Stylet
 
-- `Stylus`: Using the stylus normally. Defaults to `Active Tool`
-- `Inverted Stylus`: Using the stylus in inverted mode. Defaults to the core path eraser preset (existing saved mappings are preserved)
-- `First`: While holding its primary button, if supported. Defaults to  `Toolbar Position 3` (often
-  path-eraser)
-- `Second`: While holding its secondary button, if supported. Defaults to `Toolbar Position 2`
+### Paramètres du stylet
 
-_By default, the stylus **document actions** are all set to `None`._
+|                                Propriété |                    Valeurs                    | Description                                                                                                                 |
+| ---------------------------------------: | :-------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------- |
+|              Saisie au stylet uniquement | Automatique, Toujours allumé, Toujours éteint | Le dessin réservé au stylet évite les marques accidentelles de la main ou de la souris.                     |
+| Afficher le bouton « Stylet uniquement » |                  true, false                  | Affiche un commutateur « Stylet uniquement » dans l’éditeur dès que Butterfly détecte un stylet.            |
+|                      Ignorer la pression |           Jamais, Premier, Toujours           | Détermine si la pression du stylet modifie le trait et compense les mesures imprécises de certains stylets. |
 
-- `Double Stylus`: Double-tapping using a stylus
-- `Triple Stylus`: Triple-tapping using a stylus
-- `Double Inverted Stylus`: Double-tapping using a stylus in inverted mode
-- `Triple Inverted Stylus`: Triple-tapping using a stylus in inverted mode
-- `Double First`: Double-tapping using a stylus while holding its primary button
-- `Triple First`: Triple-tapping using a stylus while holding its primary button
-- `Double Second`: Double-tapping using a stylus while holding its secondary button
-- `Triple Second`: Triple-tapping using a stylus while holding its secondary button
+### Raccourcis du stylet
+
+Par défaut, le stylet utilise les raccourcis d’**activation des outils** suivants.
+
+- `Stylet` : utilisation normale du stylet. Par défaut, `Outil actif`.
+- `Stylet inversé` : utilisation de l’autre extrémité du stylet. Utilise par défaut le préréglage intégré de la gomme de tracés (les affectations déjà enregistrées sont conservées).
+- `Premier` : maintenez le bouton principal enfoncé, si le stylet en possède un. Par défaut, `Position 3 de la barre d’outils` (souvent la gomme de tracé).
+- `Second` : maintenez le bouton secondaire enfoncé, si le stylet en possède un. Par défaut, `Position 2 de la barre d’outils`.
+
+_Par défaut, toutes les **actions sur le document** du stylet sont réglées sur `Aucune`._
+
+- `Double appui au stylet` : appuyer deux fois avec le stylet.
+- `Triple appui au stylet` : appuyer trois fois avec le stylet.
+- `Double appui au stylet inversé` : appuyer deux fois avec le stylet retourné.
+- `Triple appui au stylet inversé` : appuyer trois fois avec le stylet retourné.
+- `Double appui, premier bouton` : appuyer deux fois avec le stylet en maintenant le bouton principal enfoncé.
+- `Triple appui, premier bouton` : appuyer trois fois avec le stylet en maintenant le bouton principal enfoncé.
+- `Double appui, second bouton` : appuyer deux fois avec le stylet en maintenant le bouton secondaire enfoncé.
+- `Triple appui, second bouton` : appuyer trois fois avec le stylet en maintenant le bouton secondaire enfoncé.

@@ -2,14 +2,14 @@
 title: "टूल्स"
 ---
 
-Tools draw, edit, import, or arrange content on the canvas. View tools control how you work with it, while action tools run a command immediately.
+टूल कैनवस पर सामग्री बनाते हैं, संपादित करते हैं, आयात करते हैं या व्यवस्थित करते हैं। दृश्य टूल आपके काम करने का तरीका तय करते हैं, जबकि कार्रवाई टूल तुरंत कमांड चलाते हैं।
 
-Use the sidebar to learn more about individual tools. For file workflows, see [Importing](../importing/) and [Exporting](../exporting/).
+अलग-अलग टूल के बारे में और जानने के लिए साइडबार इस्तेमाल करें। फ़ाइलों से जुड़े काम के लिए [आयात करना](../importing/) और [निर्यात करना](../exporting/) देखें।
 
-Add a tool with the plus button. Drag toolbar tools to reorder them, and select one to use it. Select a configurable tool again to open its properties. Action tools run immediately when selected.
+प्लस बटन से टूल जोड़ें। क्रम बदलने के लिए टूलबार में टूल खींचें और इस्तेमाल करने के लिए किसी टूल को चुनें। जिस टूल की सेटिंग्स बदली जा सकती हैं, उसके गुण खोलने के लिए उसे फिर से चुनें। कार्रवाई टूल चुनते ही चलते हैं।
 
-The name of the tool will be displayed as tooltip on hover on the tool.
+टूल पर पॉइंटर ले जाने पर उसका नाम टूलटिप में दिखेगा।
 
-## Temporary tools {#temporary-tools}
+## अस्थायी टूल {#temporary-tools}
 
-There can be only one temporary tool at a time. It appears on the left of the toolbar and will disappear when another tool is selected.
+एक बार में सिर्फ़ एक अस्थायी टूल हो सकता है। यह टूलबार में बाईं ओर दिखता है और दूसरा टूल चुनते ही गायब हो जाता है।

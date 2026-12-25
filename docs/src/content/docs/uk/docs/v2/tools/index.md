@@ -2,14 +2,14 @@
 title: "Інструменти"
 ---
 
-Tools draw, edit, import, or arrange content on the canvas. View tools control how you work with it, while action tools run a command immediately.
+Інструменти дають змогу малювати, редагувати, імпортувати й упорядковувати вміст полотна. Інструменти перегляду визначають спосіб роботи з ним, а інструменти дій одразу виконують команду.
 
-Use the sidebar to learn more about individual tools. For file workflows, see [Importing](../importing/) and [Exporting](../exporting/).
+Скористайтеся бічною панеллю, щоб дізнатися більше про окремі інструменти. Про роботу з файлами читайте в розділах [Імпорт](../importing/) та [Експорт](../exporting/).
 
-Add a tool with the plus button. Drag toolbar tools to reorder them, and select one to use it. Select a configurable tool again to open its properties. Action tools run immediately when selected.
+Додайте інструмент кнопкою з плюсом. Перетягуйте інструменти на панелі, щоб змінити їхній порядок, і виберіть один для роботи. Повторно виберіть інструмент, який можна налаштувати, щоб відкрити його властивості. Інструменти дій спрацьовують одразу після вибору.
 
-The name of the tool will be displayed as tooltip on hover on the tool.
+Якщо навести вказівник на інструмент, у підказці з’явиться його назва.
 
-## Temporary tools {#temporary-tools}
+## Тимчасові інструменти {#temporary-tools}
 
-There can be only one temporary tool at a time. It appears on the left of the toolbar and will disappear when another tool is selected.
+Одночасно може бути лише один тимчасовий інструмент. Він з’являється ліворуч на панелі й зникає, коли ви вибираєте інший інструмент.

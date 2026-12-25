@@ -1,24 +1,24 @@
 ---
-title: Collection tool
+title: 컬렉션
 ---
 
 import {Cursor, Selection, TextT, Trash, Stack} from "@phosphor-icons/react";
 
-:::note[⚡ Action tool]
+:::note[⚡ 동작]
 
-This is a special action tool.
-It can't be selected and will run the action immediately when you click on it.
+동작을 실행하는 특수 도구입니다.
+이 도구는 선택할 수 없으며 클릭하면 즉시 동작을 실행합니다.
 
 :::
 
-With this tool group multiple elements together. For more complex grouping see [layers](../../layers).
+이 도구로 여러 요소를 하나로 묶을 수 있습니다. 더 복잡한 그룹 구성은 [레이어](../../layers)를 참고하세요.
 
-When you create an object, its collection will be set to the active collection set in the configuration. To change the collection of an existing object click "Change collection" and then proceed to type the name of the collection (which may or may not already exist). Leaving the collection field empty will set the collection to the default collection.
+개체를 만들면 설정에서 지정한 활성 컬렉션에 개체가 추가됩니다. 기존 개체의 컬렉션을 바꾸려면 ‘컬렉션 변경’을 클릭하고 기존 컬렉션이나 새로 만들 컬렉션의 이름을 입력하세요. 컬렉션 입력란을 비워 두면 기본 컬렉션이 적용됩니다.
 
-To select the active collection click on its name in the collection tool menu. There can only be one empty collection at once, and it will vanish as soon as another collection is selected.
+활성 컬렉션을 지정하려면 컬렉션 도구 메뉴에서 해당 이름을 클릭하세요. 빈 컬렉션은 한 번에 하나만 존재할 수 있으며 다른 컬렉션을 선택하면 즉시 사라집니다.
 
-* <Cursor className="inline-icon" /> `Select a custom collection` - Selects an existing named collection or creates a new empty collection, then makes it active.
-* <Selection className="inline-icon" /> `Select` - Selects all elements of the active collection.
-* <TextT className="inline-icon" /> `Rename` - Changes the name of the active collection. Renaming the default collection moves its elements into the entered collection name.
-* <Trash className="inline-icon" /> `Delete elements` - Deletes the active collection along with all of its elements.
-* <Stack className="inline-icon" /> `Move to Layer` - Moves all elements in the active collection to a specific layer.
+* <Cursor className="inline-icon" /> 사용자 지정 컬렉션 선택(`Select a custom collection`) - 이름이 지정된 기존 컬렉션을 선택하거나 새 빈 컬렉션을 만든 후 활성화합니다.
+* <Selection className="inline-icon" /> 선택(`Select`) - 활성 컬렉션의 모든 요소를 선택합니다.
+* <TextT className="inline-icon" /> 이름 바꾸기(`Rename`) - 활성 컬렉션의 이름을 변경합니다. 기본 컬렉션의 이름을 바꾸면 해당 요소가 입력한 이름의 컬렉션으로 이동합니다.
+* <Trash className="inline-icon" /> 요소 삭제(`Delete elements`) - 활성 컬렉션과 그 안의 모든 요소를 삭제합니다.
+* <Stack className="inline-icon" /> 레이어로 이동(`Move to Layer`) - 활성 컬렉션의 모든 요소를 특정 레이어로 옮깁니다.

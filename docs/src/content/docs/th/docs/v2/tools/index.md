@@ -2,14 +2,14 @@
 title: "เครื่องมือ"
 ---
 
-Tools draw, edit, import, or arrange content on the canvas. View tools control how you work with it, while action tools run a command immediately.
+เครื่องมือใช้วาด แก้ไข นำเข้า หรือจัดเรียงเนื้อหาบนผืนผ้าใบ เครื่องมือมุมมองควบคุมวิธีใช้งานผืนผ้าใบ ส่วนเครื่องมือการกระทำจะเรียกคำสั่งทันที
 
-Use the sidebar to learn more about individual tools. For file workflows, see [Importing](../importing/) and [Exporting](../exporting/).
+ดูข้อมูลเพิ่มเติมของเครื่องมือแต่ละอย่างได้จากแถบด้านข้าง ดูวิธีจัดการไฟล์ได้ที่[การนำเข้า](../importing/)และ[การส่งออก](../exporting/)
 
-Add a tool with the plus button. Drag toolbar tools to reorder them, and select one to use it. Select a configurable tool again to open its properties. Action tools run immediately when selected.
+เพิ่มเครื่องมือด้วยปุ่มบวก ลากเครื่องมือบนแถบเพื่อจัดเรียงใหม่ แล้วเลือกเครื่องมือที่ต้องการใช้ เลือกเครื่องมือที่ปรับแต่งได้อีกครั้งเพื่อเปิดคุณสมบัติ เครื่องมือการกระทำจะทำงานทันทีที่เลือก
 
-The name of the tool will be displayed as tooltip on hover on the tool.
+เมื่อวางเมาส์เหนือเครื่องมือ จะมีคำแนะนำแสดงชื่อเครื่องมือ
 
-## Temporary tools {#temporary-tools}
+## เครื่องมือชั่วคราว {#temporary-tools}
 
-There can be only one temporary tool at a time. It appears on the left of the toolbar and will disappear when another tool is selected.
+ใช้เครื่องมือชั่วคราวได้ครั้งละหนึ่งอย่างเท่านั้น เครื่องมือจะอยู่ทางซ้ายของแถบเครื่องมือและหายไปเมื่อเลือกเครื่องมืออื่น

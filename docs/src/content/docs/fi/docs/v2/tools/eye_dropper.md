@@ -1,14 +1,14 @@
 ---
-title: Eye dropper tool
+title: Väripipetti
 ---
 
-:::note[⚡ Action tool]
+:::note[⚡ Toimintotyökalu]
 
-This is a special action tool.
-It can't be selected permanently and will run the action immediately when you click on it.
+Tämä työkalu suorittaa erityistoiminnon.
+Sitä ei voi valita pysyvästi. Toiminto suoritetaan heti, kun napsautat työkalua.
 
 :::
 
-When clicking on this tool you can find the color of the part you clicked on. The color will be copied to the clipboard. You can also choose colors directly with the [color picker](../../colors/).
+Napsauta työkalulla kohtaa, jonka värin haluat selvittää. Väri kopioidaan leikepöydälle. Voit valita värit myös suoraan [värinvalitsimella](../../colors/).
 
-If used as a [temporary tool](../#temporary-tools), the color will be applied to the primary selected tool.
+[Tilapäisenä työkaluna](../#temporary-tools) se vaihtaa valitun päätyökalun värin.

@@ -1,12 +1,12 @@
 ---
-title: Stamp tool
+title: Nástroj «Razítko»
 ---
 
-The stamp tool allows you to add components to your canvas.
-Use an existing [pack](../../pack/) or create one with a reusable [component](../../pack/#components).
+Razítkem můžete na plátno přidávat komponenty.
+Použijte existující [balíček](../../pack/) nebo vytvořte nový s opakovaně použitelnou [komponentou](../../pack/#components).
 
 ## Konfigurace
 
-| Majetek    | Výchozí | Popis                                                                                                                                           |
-| ---------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Komponenty | Nic     | The selected component from a pack to place on the canvas. You can clear the selection in the properties panel. |
+| Majetek    | Výchozí | Popis                                                                                                                  |
+| ---------- | ------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Komponenty | Nic     | Komponenta z balíčku vybraná k umístění na plátno. Výběr zrušíte na panelu vlastností. |

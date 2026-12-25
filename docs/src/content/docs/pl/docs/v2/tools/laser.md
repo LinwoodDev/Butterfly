@@ -1,26 +1,26 @@
 ---
-title: Laser tool
+title: Narzędzie «Laser»
 ---
 
-With this tool you can draw on this paper temporarily. Po pewnym czasie rysunek zanika.
-Add a new drawing to the paper to cancel the previous laser stroke.
+Tym narzędziem możesz tymczasowo rysować na papierze. Po pewnym czasie rysunek zanika.
+Narysuj coś na papierze, aby usunąć poprzedni ślad lasera.
 
-For marks that should remain in the document, use the [Pen tool](../pen/) instead.
+Aby kreski pozostały w dokumencie, użyj [pióra](../pen/).
 
 ## Konfiguracja
 
-|           Własność |       Domyślny      | Opis                                                                                                                  |
-| -----------------: | :-----------------: | :-------------------------------------------------------------------------------------------------------------------- |
-|              Kolor |       Czerwony      | The color that will be drawn.                                                                         |
-|    Szerokość skoku |          5          | The width of the stroke.                                                                              |
-|         Miażdżenie | 0.4 | The effect of pressure on the stroke size. Set it to `0` for a constant stroke width. |
-|       Czas trwania |          5          | The duration in seconds that the drawing will stay visible.                                           |
-| Ukryj czas trwania | 0.5 | How long the laser stroke takes to disappear.                                                         |
-|           Animacja |         Fade        | The animation used when the laser stroke disappears.                                                  |
+|           Własność |       Domyślny      | Opis                                                                                                           |
+| -----------------: | :-----------------: | :------------------------------------------------------------------------------------------------------------- |
+|              Kolor |       Czerwony      | Kolor rysowania.                                                                               |
+|    Szerokość skoku |          5          | Szerokość obrysu.                                                                              |
+|         Miażdżenie | 0.4 | Wpływ nacisku na grubość kreski. Ustaw `0`, aby zachować stałą grubość kreski. |
+|       Czas trwania |          5          | Czas widoczności rysunku w sekundach.                                                          |
+| Ukryj czas trwania | 0.5 | Czas zanikania śladu lasera.                                                                   |
+|           Animacja |      Zanikanie      | Animacja zanikania śladu lasera.                                                               |
 
-## Animation modes
+## Tryby animacji
 
-|    Mode | Opis                                                                |
-| ------: | :------------------------------------------------------------------ |
-|    Fade | The stroke fades out after the duration has passed. |
-| Ścieżka | The stroke disappears along the drawn path.         |
+|      Tryb | Opis                                                                  |
+| --------: | :-------------------------------------------------------------------- |
+| Zanikanie | Po upływie ustawionego czasu kreska stopniowo zanika. |
+|   Ścieżka | Kreska znika wzdłuż narysowanej ścieżki.              |

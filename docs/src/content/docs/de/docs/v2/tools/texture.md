@@ -2,26 +2,24 @@
 title: Textur
 ---
 
-The texture tool allows you to add a background texture to a small area of the canvas.
-Use it when only a part of the canvas should have a background pattern. To change the background of
-the whole page, use the [background settings](../../background) instead.
+Mit dem Texturwerkzeug können Sie einen kleinen Teil der Leinwand mit einer Hintergrundtextur versehen.
+So können Sie ein Hintergrundmuster auf einen Ausschnitt der Leinwand beschränken. Den Hintergrund der gesamten Seite ändern Sie in den [Hintergrundeinstellungen](../../background).
 
 ## Verwendung
 
-1. Select the texture tool.
-2. Choose the texture in the tool configuration.
-3. Drag on the canvas to create the textured area.
+1. Wählen Sie das Texturwerkzeug.
+2. Wählen Sie die Textur in den Werkzeugeinstellungen aus.
+3. Ziehen Sie auf der Leinwand den Bereich auf, der die Textur erhalten soll.
 
-The created texture behaves like a surface element. You can move, resize, arrange, or delete it like
-other elements.
+Die angelegte Textur verhält sich wie ein Flächenelement. Sie können sie wie andere Elemente verschieben, skalieren, anordnen oder löschen.
 
 ## Konfiguration
 
-| Objekt                     | Standard          | Beschreibung                                                                      |
-| -------------------------- | ----------------- | --------------------------------------------------------------------------------- |
-| Texture preset             | Blank pattern     | Choose a built-in light or dark pattern, then customize it.       |
-| Background color and alpha | White, 255        | Color and opacity behind the pattern lines.                       |
-| Vertical lines             | Width 0, count 1  | Adjust line color, alpha, spacing, group count, and stroke width. |
-| Horizontal lines           | Height 0, count 1 | Adjust line color, alpha, spacing, group count, and stroke width. |
+| Objekt                         | Standard           | Beschreibung                                                                                                  |
+| ------------------------------ | ------------------ | ------------------------------------------------------------------------------------------------------------- |
+| Texturvoreinstellung           | Leeres Muster      | Wählen Sie ein mitgeliefertes helles oder dunkles Muster aus und passen Sie es an.            |
+| Hintergrundfarbe und Alphawert | Weiß, 255          | Farbe und Deckkraft des Hintergrunds hinter den Musterlinien.                                 |
+| Vertikale Linien               | Breite 0, Anzahl 1 | Passen Sie Linienfarbe, Alphawert, Abstand, Anzahl der Linien pro Gruppe und Strichbreite an. |
+| Horizontale Linien             | Höhe 0, Anzahl 1   | Passen Sie Linienfarbe, Alphawert, Abstand, Anzahl der Linien pro Gruppe und Strichbreite an. |
 
-These are the same pattern controls used for a [page background](../../background/#pattern-layers). The Texture tool creates a separate canvas element; [paint](../../paints/) controls strokes and fills on drawing tools.
+Dieselben Mustereinstellungen finden Sie auch beim [Seitenhintergrund](../../background/#pattern-layers). Das Texturwerkzeug erstellt ein eigenes Element auf der Leinwand. Die Einstellungen für [Linien und Füllungen](../../paints/) gelten für Zeichenwerkzeuge.

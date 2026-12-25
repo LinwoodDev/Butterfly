@@ -1,63 +1,71 @@
 ---
-title: Privacy Policy
+title: 개인정보처리방침
 tableOfContents: false
 ---
 
-This is the privacy policy of the app. Please read it carefully.
-Click [here](https://go.linwood.dev/privacypolicy) to read the privacy policy of the website.
+이 앱의 개인정보 처리방침입니다. 주의 깊게 읽어 주세요.
+웹사이트의 개인정보 처리방침은 [여기](https://go.linwood.dev/privacypolicy)에서 확인하세요.
 
-CodeDoctor built the Butterfly app as an Open Source app. This SERVICE is provided by CodeDoctor at no cost and is intended for use as is.
+CodeDoctor는 Butterfly를 오픈 소스 앱으로 개발했습니다. CodeDoctor는 이 서비스를 무료로 제공하며 사용자는 제공된 상태 그대로 이용할 수 있습니다.
 
-This page is used to inform visitors regarding my policies with the collection, use, and disclosure of Personal Information if anyone decided to use my Service.
+이 페이지에서는 서비스 이용자의 개인정보 수집, 이용 및 공개에 관한 방침을 방문자에게 안내합니다.
 
-If you choose to use my Service, then you agree to the collection and use of information in relation to this policy. The Personal Information that I collect is used for providing and improving the Service. I will not use or share your information with anyone except as described in this Privacy Policy.
+서비스 이용을 선택하면 이 방침에 따른 정보 수집 및 이용에 동의하게 됩니다. 수집한 개인정보는 서비스를 제공하고
+개선하는 데 사용됩니다. 이 개인정보 처리방침에 명시된 경우 외에는 사용자의 정보를 이용하거나 타인과 공유하지 않습니다.
 
-The terms used in this Privacy Policy have the same meanings as in our Terms and Conditions, which is accessible at Butterfly unless otherwise defined in this Privacy Policy.
+이 개인정보 처리방침에서 별도로 정의하지 않은 용어는 Butterfly에서 확인할 수 있는 이용약관과 같은 의미로 사용됩니다.
 
-**Information Collection and Use**
+**정보 수집 및 이용**
 
-For a better experience, while using our Service, I may require you to provide us with certain personally identifiable information. The information that I request will be retained on your device and is not collected by me in any way.
+더 나은 서비스 이용 경험을 제공하기 위해 사용자를 식별할 수 있는 일부 정보를 요청할 수 있습니다. 요청한 정보는 사용자의 기기에만 보관되며
+당사는 어떠한 방법으로도 이 정보를 수집하지 않습니다.
 
-The app does use third party services that may collect information used to identify you.
+앱은 사용자를 식별하는 데 쓰이는 정보를 수집할 수 있는 제3자 서비스를 이용합니다.
 
-Link to privacy policy of third party service providers used by the app
+앱에서 이용하는 제3자 서비스 제공업체의 개인정보 처리방침 링크
 
 - [Google Play Services](https://www.google.com/policies/privacy/)
 
-**Cookies**
+**쿠키**
 
-Cookies are files with a small amount of data that are commonly used as anonymous unique identifiers. These are sent to your browser from the websites that you visit and are stored on your device's internal memory.
+쿠키는 소량의 데이터를 담은 파일로, 일반적으로 익명의 고유 식별자로 사용됩니다. 사용자가 방문하는 웹사이트에서 브라우저로 쿠키를 보내면 기기의
+내부 메모리에 저장됩니다.
 
-This Service does not use these “cookies” explicitly. However, the app may use third party code and libraries that use “cookies” to collect information and improve their services. You have the option to either accept or refuse these cookies and know when a cookie is being sent to your device. If you choose to refuse our cookies, you may not be able to use some portions of this Service.
+이 서비스는 쿠키를 직접 사용하지 않습니다. 그러나 앱에서 사용하는 제3자 코드와 라이브러리는 정보 수집과 서비스 개선을 위해 쿠키를 사용할 수 있습니다. 사용자는 쿠키를 허용하거나 거부할 수 있으며
+기기로 쿠키가 전송되는 시점도 확인할 수 있습니다. 쿠키를 거부하면 이 서비스의 일부 기능을 이용하지 못할 수 있습니다.
 
-**Service Providers**
+**서비스 제공업체**
 
-I may employ third-party companies and individuals due to the following reasons:
+다음과 같은 목적으로 외부 업체나 개인에게 업무를 맡길 수 있습니다.
 
-- To facilitate our Service;
-- To provide the Service on our behalf;
-- To perform Service-related services; or
-- To assist us in analyzing how our Service is used.
+- 서비스 운영 지원
+- 당사를 대신한 서비스 제공
+- 서비스 관련 업무 수행
+- 서비스 이용 방식 분석 지원
 
-I want to inform users of this Service that these third parties have access to your Personal Information. The reason is to perform the tasks assigned to them on our behalf. However, they are obligated not to disclose or use the information for any other purpose.
+이러한 제3자는 사용자의 개인정보에 접근할 수 있음을 알려 드립니다. 이는 당사를 대신하여 맡은 업무를 수행하기 위해서입니다. 다만 이들은 다른 목적으로 해당 정보를 공개하거나 이용하지 않을
+의무가 있습니다.
 
-**Security**
+**보안**
 
-I value your trust in providing us your Personal Information, thus we are striving to use commercially acceptable means of protecting it. But remember that no method of transmission over the internet, or method of electronic storage is 100% secure and reliable, and I cannot guarantee its absolute security.
+개인정보를 맡겨 주신 사용자의 신뢰를 소중히 여기며, 이를 보호하기 위해 상업적으로 통용되는 수단을 사용하고자 노력합니다. 다만 인터넷 전송 방식이나 전자적 저장 방식 중 어느 것도
+100% 안전하고 신뢰할 수는 없으므로 절대적인 보안을 보장할 수 없습니다.
 
-**Links to Other Sites**
+**다른 사이트로 연결되는 링크**
 
-This Service may contain links to other sites. If you click on a third-party link, you will be directed to that site. Note that these external sites are not operated by me. Therefore, I strongly advise you to review the Privacy Policy of these websites. I have no control over and assume no responsibility for the content, privacy policies, or practices of any third-party sites or services.
+이 서비스에는 다른 사이트로 연결되는 링크가 포함될 수 있습니다. 제3자 링크를 클릭하면 해당 사이트로 이동합니다. 이러한 외부 사이트는 당사가 운영하지 않습니다. 따라서 해당 웹사이트의 개인정보 처리방침을
+반드시 확인하시기 바랍니다. 당사는 제3자 사이트나 서비스의 콘텐츠, 개인정보 처리방침 또는 운영 방식을 통제하지 않으며 이에 대한 책임을 지지 않습니다.
 
-**Changes to This Privacy Policy**
+**개인정보 처리방침 변경**
 
-I may update our Privacy Policy from time to time. Thus, you are advised to review this page periodically for any changes. I will notify you of any changes by posting the new Privacy Policy on this page.
+개인정보 처리방침은 수시로 변경될 수 있습니다. 따라서 이 페이지에서 변경 사항을 정기적으로 확인하시기 바랍니다. 변경 사항이 있으면 이 페이지에 새로운 개인정보 처리방침을 게시하여
+알려 드리겠습니다.
 
-This policy is effective as of 2021-02-07
+이 방침은 2021년 2월 7일부터 시행됩니다.
 
-**Contact Us**
+**문의하기**
 
-If you have any questions or suggestions about my Privacy Policy, do not hesitate to contact me at contact@linwood.dev.
+개인정보 처리방침에 관한 질문이나 제안이 있으면 언제든지 contact@linwood.dev로 문의해 주세요.
 
-This privacy policy page was created at [privacypolicytemplate.net](https://privacypolicytemplate.net) and modified/generated
-by [App Privacy Policy Generator](https://app-privacy-policy-generator.nisrulz.com/)
+이 개인정보 처리방침 페이지는 [privacypolicytemplate.net](https://privacypolicytemplate.net)에서 작성하고
+[App Privacy Policy Generator](https://app-privacy-policy-generator.nisrulz.com/)로 수정 및 생성했습니다.

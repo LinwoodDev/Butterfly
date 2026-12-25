@@ -2,48 +2,48 @@
 title: Selector culoare
 ---
 
-Colors can be selected by using two methods: The color toolbar and the color picker overlay.
+Poți alege culorile în două moduri, din bara de culori sau din selectorul de culori suprapus.
 
-To update the color palette, read the [pack documentation](/docs/v2/pack).
+Pentru a actualiza paleta de culori, consultă [documentația pachetelor](/docs/v2/pack).
 
-The Pen, Shape, and Polygon tools also offer solid, gradient, image, and SVG paint for strokes and fills. See [Paints](../paints/) for when to use each type and how its controls work.
+Uneltele Stilou, Formă și Poligon permit și colorarea contururilor și umpluturilor cu o culoare uniformă, un gradient, o imagine sau un SVG. Consultă [Stiluri de colorare](../paints/) pentru a afla când să folosești fiecare tip și cum funcționează comenzile.
 
 ## Bară de culori
 
-![Color toolbar](color_toolbar.png)
+![Bară de culori](color_toolbar.png)
 
-If this is enabled in the settings, a color toolbar will be shown when a colorable tool is selected.
-This toolbar allows you to quickly select a color from a predefined set of colors. Click on the plus
-icon to select a custom color.
+Dacă ai activat opțiunea în setări, bara de culori apare când selectezi o unealtă căreia îi poți schimba culoarea.
+Bara îți permite să alegi rapid o culoare dintr-un set predefinit. Apasă pictograma
+plus pentru a alege o culoare personalizată.
 
-## Color picker overlay
+## Selector de culori suprapus
 
-![Color picker overlay](color_picker_overlay.png)
+![Selector de culori suprapus](color_picker_overlay.png)
 
-This overlay can be opened by clicking on a property tile that is colorable, for example inside the
-properties panel of the pen tool. Click on a color to select it. Click on the custom button to open
-the custom color picker.
+Poți deschide selectorul apăsând pe o proprietate care permite alegerea culorii, de exemplu în
+panoul de proprietăți al stiloului. Apasă pe o culoare pentru a o selecta. Apasă butonul Personalizat pentru a deschide
+selectorul de culori personalizate.
 
-If you want to delete a color from the palette, right click on it (or long press on touch devices)
-and select delete.
+Pentru a șterge o culoare din paletă, fă clic dreapta pe ea (sau ține apăsat pe ecranele tactile)
+și alege Șterge.
 
-### Custom color picker
+### Selector de culori personalizate
 
-![Custom color picker](color_picker.png)
+![Selector de culori personalizate](color_picker.png)
 
-Here you can select any color you want. On the left you can see a color wheel. Under it you can
-select the brightness of the color.
-Note: if you choose a darker color on the bottom, the wheel selection gets less precise.
+Aici poți alege orice culoare dorești. În stânga vezi un cerc cromatic. Sub el poți
+alege luminozitatea culorii.
+Notă: dacă alegi o culoare mai închisă în partea de jos, selecția pe cerc devine mai puțin precisă.
 
-Under the brightness slider you can see a preview of the selected color. You can also enter a hex
-code to select a color. It is specified as `#RRGGBB`, where `RR` is the red value, `GG` is the green
-value, and `BB` is the blue value in hexadecimal notation.
+Sub glisorul de luminozitate vezi o previzualizare a culorii selectate. Poți alege o culoare și introducând un cod
+hexazecimal. Formatul este `#RRGGBB`, unde `RR` reprezintă valoarea pentru roșu, `GG` valoarea pentru verde
+și `BB` valoarea pentru albastru, în notație hexazecimală.
 
-On the right you can see the red, green and blue values that make up the color. These values can be
-changed by dragging the sliders or by entering a value between 0 and 255. Pin the color to add it to
-the color palette.
+În dreapta vezi valorile componentelor roșu, verde și albastru ale culorii. Le poți
+schimba trăgând de glisoare sau introducând o valoare între 0 și 255. Fixează culoarea pentru a o adăuga în
+paletă.
 
-You can use the buttons above to toggle between RGB, HSV, and HSL views.
+Poți folosi butoanele de mai sus pentru a comuta între vizualizările RGB, HSV și HSL.
 
-Clicking the Eye dropper button adds the [Eye dropper tool](../tools/eye_dropper) as
-a [temporary tool](../tools#temporary-tools).
+Când apeși butonul Pipetă, [unealta Pipetă](../tools/eye_dropper) se adaugă ca
+[unealtă temporară](../tools#temporary-tools).

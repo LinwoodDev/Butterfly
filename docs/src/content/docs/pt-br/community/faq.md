@@ -8,25 +8,25 @@ Eis algumas perguntas que são feitas com frequência.
 
 ### Como faço para instalar a versão web?
 
-Você pode instalar a versão web clicando no botão de instalação na barra do título.
-Depois disso, você poderá usar este app offline.
+Para instalar a versão web, clique no botão de instalação na barra de título.
+Depois, você pode usar o aplicativo offline.
 
-### Borboleta não carrega no Brave
+### O Butterfly não carrega no Brave
 
-Usuários corajosos que definiram a opção 'Bloquear impressão digital' para Agressivo, precisam alterá-la para 'Padrão' ou apenas para 'Bloquear impressão digital'.
+Se você usa o Brave e definiu a opção “Block Fingerprinting” dos Escudos como “Aggressive”, mude para “Standard” ou selecione apenas “Block Fingerprinting”.
 Clique no ícone do escudo na barra de endereços para alterar a configuração.
 Tente atualizar seu navegador para a versão mais recente.
 
-## Celular
+## Dispositivos móveis
 
-### S-Pen não vai ser reconhecida
+### A S Pen não é reconhecida
 
 > [#270](https://github.com/LinwoodDev/Butterfly/issues/270)
 
-See [Stylus support](/docs/v2/stylus-support/) for current behavior and workarounds.
+Consulte [Suporte para canetas digitais](/docs/v2/stylus-support/) para conhecer o comportamento atual e as soluções alternativas.
 
-Eu estou usando os dados fornecidos pelo framework de agitação.
-This is the issue to track it: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846).
+Uso o sistema de entrada de dados do Flutter.
+Acompanhe o progresso em [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846).
 
 ### Butterfly é lento
 
@@ -37,11 +37,11 @@ Butterfly é otimizado em todas as atualizações, mas algumas vezes possa ser u
 
 Isso permite que o Butterfly atualize mais rapidamente e pareça mais responsivo.
 
-If these steps dont help, please dont hesitate to complain in Matrix (recommended), Discord, or in Github.
+Se estes passos não ajudarem, comunique o problema no Matrix (recomendado), Discord ou GitHub.
 
-### Buterfly reinicia em segundo plano
+### O Butterfly reinicia em segundo plano
 
-Desative a otimização de bateria para o Butterfly  
+Desative a otimização de bateria para o Butterfly
 Otimizações de bateria impedem que apps sejam executados normalmente em segundo plano para economizar energia.
 
 Samsung, entre outras marcas, geralmente colocam grandes restrições de bateria em apps que travam com frequência ou superaquecem o dispositivo.
@@ -52,18 +52,18 @@ Se você não souber como desativar a otimização de bateria para o Butterfly, 
 
 > [#244](https://github.com/LinwoodDev/Butterfly/issues/244)
 
-O Buttefly está disponível no iOS como prévia. Click [here](https://butterfly.linwood.dev/downloads/ios) to download it. See [here](https://github.com/LinwoodDev/Butterfly/issues/244#issuecomment-1935460878) why it's not available on the App Store.
+O Butterfly está disponível para iOS em versão preliminar. Clique [aqui](https://butterfly.linwood.dev/downloads/ios) para baixar o aplicativo. Veja [aqui](https://github.com/LinwoodDev/Butterfly/issues/244#issuecomment-1935460878) por que o aplicativo não está disponível na App Store.
 
 ## Computadores
 
-### Entrada de caneta Stylus não reconhecida
+### A entrada com a caneta digital não é reconhecida
 
 > [#238](https://github.com/LinwoodDev/Butterfly/issues/238)
 
-See [Stylus support](/docs/v2/stylus-support/) for current behavior, settings, and issue links.
+Consulte [Suporte para canetas digitais](/docs/v2/stylus-support/) para conhecer o comportamento atual, as configurações e os links dos problemas.
 
-Eu estou usando os dados fornecidos pelo framework de agitação.
-There are already issues to track it:
+Uso o sistema de entrada de dados do Flutter.
+Já existem registros para acompanhar o problema:
 Linux: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
 
-Estas questões são um pouco mais antigas. A versão web deve funcionar bem por enquanto.
+Esses problemas já foram relatados há algum tempo. A versão web deve funcionar bem por enquanto.

@@ -2,13 +2,13 @@
 title: Міграція
 ---
 
-This page lists breaking changes that may affect you when updating to newer versions.
+Тут перелічено несумісні зміни, які можуть вплинути на вас під час оновлення до новіших версій.
 
-## Version 2.0 (File Version 7) {#7}
+## Версія 2.0 (версія файлу 7) {#7}
 
-The eraser layer has been removed. Upon updating to version 2.0, the eraser layer will be removed automatically.
+Шар гумки вилучено. Під час оновлення до версії 2.0 шар гумки видалиться автоматично.
 
 ## Попередні версії
 
-All migrations for earlier versions will be done automatically.
-The migration code can be found [here](https://github.com/LinwoodDev/Butterfly/blob/95825da4ebbf9ded392c863da577666dbcdda45c/app/lib/models/converter.dart#L17).
+Усі переходи з попередніх версій виконуються автоматично.
+Код міграції можна знайти [тут](https://github.com/LinwoodDev/Butterfly/blob/95825da4ebbf9ded392c863da577666dbcdda45c/app/lib/models/converter.dart#L17).

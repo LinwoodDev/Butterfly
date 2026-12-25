@@ -1,74 +1,79 @@
 ---
-title: Label tool
+title: Nástroj «Štítek»
 ---
 
-With this tool you can add text, Markdown, or mathematical formulas into the infinite canvas.
+Nástroj vloží na nekonečné plátno text, Markdown nebo matematické vzorce.
 
-## Modes
+## Režimy
 
-The label tool can be used in different modes:
+Nástroj Štítek nabízí několik režimů:
 
-|     Mode | Popis                                           |
-| -------: | :---------------------------------------------- |
-|     Text | Adds plain text labels.         |
-| Markdown | Adds formatted Markdown labels. |
+|    Režim | Popis                                                   |
+| -------: | :------------------------------------------------------ |
+|     Text | Přidává štítky s formátovaným textem.   |
+| Markdown | Přidává formátované štítky v Markdownu. |
 
-## Mathematics
+## Zkratky
 
-You can write mathematical formulas instead of drawing them by using the text label tool.
+Použijte `Ctrl+B` pro tučné písmo, `Ctrl+I` pro kurzívu a `Ctrl+Shift+X` pro přeškrtnutí.
+V režimu Text podtrhnete text zkratkou `Ctrl+U`. Zarovnání, Markdown a změnu přiřazení popisují [zkratky štítků](../../shortcuts/#editing-a-label).
 
-The text label tool supports **LaTeX** for defining mathematical formulas.
+## Matematika
 
-## What is LaTeX?
+Nástrojem pro textové štítky můžete vzorce místo kreslení psát.
 
-LaTeX is a markup language that has many features. You can use it to **write** mathematical formulas in Butterfly.
+Textové štítky podporují zápis vzorců v **LaTeXu**.
 
-### Why should I write math equations when I can draw them?
+## Co je LaTeX?
 
-It is up to you, but sometimes a properly formatted mathematical expression is preferred over handwriting.
+LaTeX je značkovací jazyk s mnoha funkcemi. V Butterfly s ním můžete **psát** matematické vzorce.
 
-## How do I apply LaTeX?
+### Proč rovnice psát, když je můžu nakreslit?
 
-To apply LaTeX to the text you have written, select the text and then press the math symbol in the toolbar.
+Volba je na vás, ale správně vysázený výraz bývá někdy čitelnější než ruční zápis.
 
-You need to follow LaTeX syntax for this to work.
+## Jak použít LaTeX?
 
-## LaTeX syntax
+Chcete-li použít LaTeX, označte napsaný text a stiskněte matematický symbol na liště.
 
-To start using LaTeX, you need to know its syntax.
+Zápis musí dodržovat syntaxi LaTeXu.
 
-A backslash (`\`) must precede any LaTeX command to indicate it is a command.
+## Syntaxe LaTeXu
 
-An example command is `\int_{7}^{6}`, which is used to show the integral symbol:
+Nejdřív se seznamte se syntaxí LaTeXu.
+
+Každý příkaz LaTeXu začíná zpětným lomítkem (`\`), které ho označuje jako příkaz.
+
+Například příkaz `\int_{7}^{6}` zobrazí symbol integrálu:
 
 $$
 \int_{7}^{6}
 $$
 
-### Useful commands
+### Užitečné příkazy
 
-| Command                                      | Popis                                                                            | Example                                                             | Example command                           |
-| -------------------------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ----------------------------------------- |
-| `\sqrt[n]{arg}`                             | Square root symbol, or nth root                                                  | $\sqrt[3]{x+1}$ | `\sqrt[3]{x+1}`                          |
-| `\frac{num}{den}`                           | Fraction with numerator and denominator                                          | $\frac{a+1}{b-1}$                                                   | `\frac{a+1}{b-1}`                        |
-| `\stackrel{a}{b}`                           | Places something (`a`) above another (`b`) | $\stackrel{!}{=}$                                                   | `\stackrel{!}{=}`                        |
-| `\left<delimiter>` and `\right<delimiter>` | Scaling delimiters. `\left` must be paired with a `\right`     | $\left( \frac{x}{2} \right)$                     | `\left( \frac{x}{2} \right)`           |
-| `\sum_{lower}^{upper}`                      | Summation symbol with limits                                                     | $\sum_{i=1}^{n} i$                             | `\sum_{i=1}^{n} i`                       |
-| `\mid`                                      | Vertical bar as relation, such as “divides” or conditional                       | $a\mid b$                                                           | `a\mid b`                                |
-| `\prod_{lower}^{upper}`                     | Product symbol with limits                                                       | $\prod_{k=1}^{m} k$                            | `\prod_{k=1}^{m} k`                      |
-| `\int_{a}^{b}`                              | Integral with limits                                                             | $\int_{0}^{1} x^2\,dx$                        | `\int_{0}^{1} x^2\,dx`                  |
-| `\langle` and `\rangle`                    | Angle brackets for inner products or tuples                                      | $\langle v,w\rangle$                                                | `\langle v,w\rangle`                    |
-| `\in` and `\notin`                         | Set membership or not membership                                                 | $x\in A$, $y\notin B$                                               | `x\in A`, `y\notin B`                   |
-| `\forall` and `\exists`                    | Universal or existential quantifiers                                             | $\forall x\in\mathbb{R},\ \exists y$                                | `\forall x\in\mathbb{R},\ \exists y` |
-| `\to`                                       | Right arrow for functions or limits                                              | $f:A\to B$, $x_n\to x$         | `f:A\to B`, `x_n\to x`                  |
+| Příkaz                                     | Popis                                                                                                  | Příklad                                                             | Příklad příkazu                           |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------- | ----------------------------------------- |
+| `\sqrt[n]{arg}`                           | Druhá nebo n-tá odmocnina                                                                              | $\sqrt[3]{x+1}$ | `\sqrt[3]{x+1}`                          |
+| `\frac{num}{den}`                         | Zlomek s čitatelem a jmenovatelem                                                                      | $\frac{a+1}{b-1}$                                                   | `\frac{a+1}{b-1}`                        |
+| `\stackrel{a}{b}`                         | Umístí `a` nad `b`                                                                                     | $\stackrel{!}{=}$                                                   | `\stackrel{!}{=}`                        |
+| `\left<delimiter>` a `\right<delimiter>` | Oddělovače s proměnnou velikostí. Ke každému `\left` patří `\right`. | $\left( \frac{x}{2} \right)$                     | `\left( \frac{x}{2} \right)`           |
+| `\sum_{lower}^{upper}`                    | Znak sumy s mezemi                                                                                     | $\sum_{i=1}^{n} i$                             | `\sum_{i=1}^{n} i`                       |
+| `\mid`                                    | Svislá čára jako znak dělitelnosti nebo podmínky                                                       | $a\mid b$                                                           | `a\mid b`                                |
+| `\prod_{lower}^{upper}`                   | Znak součinu s mezemi                                                                                  | $\prod_{k=1}^{m} k$                            | `\prod_{k=1}^{m} k`                      |
+| `\int_{a}^{b}`                            | Integrál s mezemi                                                                                      | $\int_{0}^{1} x^2\,dx$                        | `\int_{0}^{1} x^2\,dx`                  |
+| `\langle` a `\rangle`                    | Lomené závorky pro skalární součiny nebo n-tice                                                        | $\langle v,w\rangle$                                                | `\langle v,w\rangle`                    |
+| `\in` a `\notin`                         | Příslušnost či nepříslušnost k množině                                                                 | $x\in A$, $y\notin B$                                               | `x\in A`, `y\notin B`                   |
+| `\forall` a `\exists`                    | Obecný nebo existenční kvantifikátor                                                                   | $\forall x\in\mathbb{R},\ \exists y$                                | `\forall x\in\mathbb{R},\ \exists y` |
+| `\to`                                     | Šipka doprava pro funkce nebo limity                                                                   | $f:A\to B$, $x_n\to x$         | `f:A\to B`, `x_n\to x`                  |
 
 ## Konfigurace
 
-|            Majetek |  Výchozí | Popis                                                                                  |
-| -----------------: | :------: | :------------------------------------------------------------------------------------- |
-|               Mode |   Text   | The label mode. Available modes are Text and Markdown. |
-|            Popředí |   Černý  | The text color.                                                        |
-|               Alfa |    255   | Opacity of the foreground color.                                       |
-|            Měřítko |     2    | The scale of the label.                                                |
-| Přiblížení závislé | nepravda | Changes the label size based on the zoom level.                        |
-|        Style sheet |    Nic   | The style sheet used for the label.                                    |
+|            Majetek | Výchozí | Popis                                                                               |
+| -----------------: | :-----: | :---------------------------------------------------------------------------------- |
+|              Režim |   Text  | Režim štítku. Dostupné režimy jsou Text a Markdown. |
+|            Popředí |  Černý  | Barva textu.                                                        |
+|               Alfa |   255   | Krytí barvy popředí.                                                |
+|            Měřítko |    2    | Měřítko štítku.                                                     |
+| Přiblížení závislé |  false  | Přizpůsobí velikost štítku přiblížení.                              |
+|      Šablona stylů |   Nic   | Šablona stylů použitá pro štítek.                                   |

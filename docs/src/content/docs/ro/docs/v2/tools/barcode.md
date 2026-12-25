@@ -1,30 +1,30 @@
 ---
-title: Barcode tool
+title: Cod de bare
 ---
 
-The barcode tool allows you to add machine-readable codes to the canvas.
-You can use it to create QR codes, Data Matrix codes, and Code 128 barcodes.
+Unealta Cod de bare îți permite să adaugi pe pânză coduri care pot fi citite de scanere.
+Poți crea coduri QR, coduri Data Matrix și coduri de bare Code 128.
 
-## Usage
+## Utilizare
 
-1. Select the barcode tool.
-2. Choose the barcode type in the tool configuration.
-3. Enter or paste the content that should be encoded.
-4. Click or drag on the canvas to place the barcode.
+1. Selectează unealta Cod de bare.
+2. Alege tipul codului de bare din setările uneltei.
+3. Introdu sau lipește conținutul pe care vrei să îl codifici.
+4. Fă clic sau trage pe pânză pentru a plasa codul de bare.
 
-The generated barcode is added as an element on the canvas. Use the [Select tool](../select/) to move or resize it, and the [context menu](../../context_menu/) to arrange or delete it.
+Codul de bare generat se adaugă ca element pe pânză. Folosește [unealta Selectare](../select/) pentru a-l muta sau redimensiona și [meniul contextual](../../context_menu/) pentru a-l aranja sau șterge.
 
-## Barcode types
+## Tipuri de coduri de bare
 
-|              Tip | Descriere                                                                                              |
-| ---------------: | :----------------------------------------------------------------------------------------------------- |
-|          QR Code | A square 2D code that is commonly used for links, short text, and contact information. |
-| Matricea datelor | A compact 2D code that is useful when the barcode should stay small.                   |
-|        Codul 128 | A 1D barcode for alphanumeric data.                                                    |
+|         Tip | Descriere                                                                                           |
+| ----------: | :-------------------------------------------------------------------------------------------------- |
+|      Cod QR | Un cod 2D pătrat, folosit frecvent pentru linkuri, texte scurte și date de contact. |
+| Data Matrix | Un cod 2D compact, util când codul de bare trebuie să ocupe puțin spațiu.           |
+|    Code 128 | Un cod de bare 1D pentru date alfanumerice.                                         |
 
 ## Configurare
 
-|     Proprietate | Implicit | Descriere                                                 |
-| --------------: | :------: | :-------------------------------------------------------- |
-| Tip cod de bare |  QR Code | The type of barcode that will be created. |
-|         Culoare |   Negru  | The color of the generated barcode.       |
+|     Proprietate | Implicit | Descriere                                               |
+| --------------: | :------: | :------------------------------------------------------ |
+| Tip cod de bare |  Cod QR  | Tipul codului de bare care va fi creat. |
+|         Culoare |   Negru  | Culoarea codului de bare generat.       |

@@ -2,26 +2,26 @@
 title: Tekstuur
 ---
 
-The texture tool allows you to add a background texture to a small area of the canvas.
-Use it when only a part of the canvas should have a background pattern. To change the background of
-the whole page, use the [background settings](../../background) instead.
+Met die tekstuurgereedskap kan jy ’n agtergrondtekstuur by ’n klein deel van die doek voeg.
+Gebruik dit wanneer net ’n deel van die doek ’n agtergrondpatroon moet hê. Om die hele bladsy se agtergrond te verander,
+gebruik eerder die [agtergrondinstellings](../../background).
 
-## Usage
+## Gebruik
 
-1. Select the texture tool.
-2. Choose the texture in the tool configuration.
-3. Drag on the canvas to create the textured area.
+1. Kies die tekstuurgereedskap.
+2. Kies die tekstuur in die gereedskap se instellings.
+3. Sleep op die doek om die gebied met tekstuur te skep.
 
-The created texture behaves like a surface element. You can move, resize, arrange, or delete it like
-other elements.
+Die nuwe tekstuur tree soos ’n oppervlakelement op. Soos ander elemente kan jy dit skuif, die grootte verander,
+dit rangskik of skrap.
 
-## Configuration
+## Instellings
 
-| Property                   | Default           | Beskrywing                                                                        |
-| -------------------------- | ----------------- | --------------------------------------------------------------------------------- |
-| Texture preset             | Blank pattern     | Choose a built-in light or dark pattern, then customize it.       |
-| Background color and alpha | White, 255        | Color and opacity behind the pattern lines.                       |
-| Vertical lines             | Width 0, count 1  | Adjust line color, alpha, spacing, group count, and stroke width. |
-| Horizontal lines           | Height 0, count 1 | Adjust line color, alpha, spacing, group count, and stroke width. |
+| Eienskap                      | Verstek            | Beskrywing                                                                            |
+| ----------------------------- | ------------------ | ------------------------------------------------------------------------------------- |
+| Voorafinstelling vir tekstuur | Leë patroon        | Kies ’n ingeboude ligte of donker patroon en pas dit dan aan.         |
+| Agtergrondkleur en alfa       | Wit, 255           | Kleur en ondeursigtigheid agter die patroonlyne.                      |
+| Vertikale lyne                | Wydte 0, aantal 1  | Pas die lynkleur, alfa, spasiëring, aantal per groep en lynwydte aan. |
+| Horisontale lyne              | Hoogte 0, aantal 1 | Pas die lynkleur, alfa, spasiëring, aantal per groep en lynwydte aan. |
 
-These are the same pattern controls used for a [page background](../../background/#pattern-layers). The Texture tool creates a separate canvas element; [paint](../../paints/) controls strokes and fills on drawing tools.
+Dit is dieselfde patroonkontroles as vir ’n [bladsyagtergrond](../../background/#pattern-layers). Die tekstuurgereedskap skep ’n aparte element op die doek. [Verf](../../paints/) bepaal die lyne en vullings van tekengereedskap.

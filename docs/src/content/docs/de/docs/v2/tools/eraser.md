@@ -6,20 +6,19 @@ Mit diesem Werkzeug können Sie Elemente auf Ihrer Arbeitsfläche radieren.
 
 ## Konfiguration
 
-|                Objekt |    Standard    | Beschreibung                                                                                                                                                                |
-| --------------------: | :------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|                 Modus |     Strich     | `Stroke` cuts touched portions out of strokes and keeps the remaining fragments. `Path` removes the complete touched path or element.       |
-|          Strichbreite |        5       | Die Breite des Strichs                                                                                                                                                      |
-|        Formen löschen | Touch anywhere | [Erase shapes mode](#erase-shapes-mode)                                                                                                                                     |
-| Alle Elemente löschen |     falsch     | Enables erasure for all elements (e.g. images and barcodes), except for those discussed in Erase shapes. |
+|                Objekt |            Standard           | Beschreibung                                                                                                                                                                                                       |
+| --------------------: | :---------------------------: | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|                 Modus |             Strich            | `Strich` entfernt nur die berührten Teile eines Strichs. Die übrigen Teile bleiben erhalten. `Pfad` entfernt den gesamten berührten Pfad oder das gesamte Element. |
+|          Strichbreite |               5               | Die Breite des Strichs                                                                                                                                                                                             |
+|        Formen löschen | An beliebiger Stelle berühren | [Modus zum Löschen von Formen](#erase-shapes-mode)                                                                                                                                                                 |
+| Alle Elemente löschen |             false             | Ermöglicht das Radieren aller Elemente, etwa Bilder und Barcodes. Für die unter „Formen löschen“ beschriebenen Formen gelten gesonderte Einstellungen.                             |
 
-### Erase shapes mode {#erase-shapes-mode}
+### Modus zum Löschen von Formen {#erase-shapes-mode}
 
-Defines which part of a [shape](../shape) or [polygon](../polygon) needs to be touched for it to be
-erased.
+Legt fest, welchen Teil einer [Form](../shape) oder eines [Vielecks](../polygon) Sie berühren müssen, um sie oder es zu löschen.
 
-|                            Modus | Beschreibung                                                                                |
-| -------------------------------: | :------------------------------------------------------------------------------------------ |
-|             Formen nicht löschen | The eraser will not interact with shapes.                                   |
-| Beim Berühren von Kanten löschen | The shape will be erased when the eraser touches any edge.                  |
-|   Beim Berühren irgendwo löschen | The shape will be erased when the eraser is used anywhere inside the shape. |
+|                                      Modus | Beschreibung                                                                                                           |
+| -----------------------------------------: | :--------------------------------------------------------------------------------------------------------------------- |
+|                       Formen nicht löschen | Der Radierer lässt Formen unverändert.                                                                 |
+|        Nur bei Berührung des Rands löschen | Der Radierer löscht eine Form, sobald er eine ihrer Kanten berührt.                                    |
+| Bei Berührung an beliebiger Stelle löschen | Der Radierer löscht eine Form, sobald Sie ihn an einer beliebigen Stelle innerhalb der Form einsetzen. |

@@ -1,59 +1,59 @@
 ---
-title: Paints
+title: Màu và kiểu tô
 ---
 
-Paint controls how a stroke or fill appears. The [Pen](../tools/pen/), [Shape](../tools/shape/), and [Polygon](../tools/polygon/) tools offer paint settings for their stroke and, where applicable, their fill. Open the tool's properties and choose Solid color, Gradient, Image, or SVG in the paint control.
+Cách tô quyết định hình thức của nét vẽ hoặc phần tô. Các công cụ [Bút vẽ](../tools/pen/), [Hình dạng](../tools/shape/) và [Đa giác](../tools/polygon/) cho phép cài đặt cách tô cho nét vẽ và cả phần bên trong nếu có. Mở thuộc tính công cụ rồi chọn Màu đơn, Chuyển sắc, Hình ảnh hoặc SVG trong phần điều chỉnh cách tô.
 
-## Solid color {#solid-color}
+## Màu đơn {#solid-color}
 
-Use one color throughout the stroke or fill. Select it with the [color picker](../colors/). A transparent solid color is the initial fill for tools that can enclose an area.
+Dùng một màu duy nhất cho toàn bộ nét vẽ hoặc phần tô. Chọn màu bằng [bộ chọn màu](../colors/). Màu đơn trong suốt là màu tô ban đầu của những công cụ có thể tạo vùng khép kín.
 
-| Property      | Default                                  | Mô tả                                                                                                   |
-| ------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| Màu sắc       | Black for strokes; transparent for fills | Color of the painted region.                                                            |
-| Độ trong suốt | 255 for strokes; 0 for fills             | Opacity from transparent (`0`) to opaque (`255`). |
-| Blur          | 0                                        | Softens the edge of the painted region.                                                 |
+| Thuộc tính | Mặc định                                   | Mô tả                                                                                                          |
+| ---------- | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| Màu sắc    | Màu đen cho nét vẽ, trong suốt cho phần tô | Màu của vùng được tô.                                                                          |
+| Độ mờ đục  | 255 cho nét vẽ, 0 cho phần tô              | Độ mờ đục từ trong suốt (`0`) đến đục hoàn toàn (`255`). |
+| Làm mờ     | 0                                          | Làm mềm cạnh của vùng được tô.                                                                 |
 
-## Gradient
+## Chuyển màu
 
-Blend between color stops using a linear or radial layout. When you switch an existing paint to a gradient, its first stop uses the current color and alpha. The overall **Alpha** slider changes the alpha of every stop; you can also edit stops individually.
+Pha trộn các màu giữa các điểm dừng theo đường thẳng hoặc hướng tâm. Khi bạn chuyển kiểu tô hiện có sang chuyển sắc, điểm dừng đầu tiên dùng màu và độ mờ đục hiện tại. Thanh trượt **Độ mờ đục** chung thay đổi giá trị alpha của mọi điểm dừng. Bạn cũng có thể sửa riêng từng điểm.
 
-| Property      | Default                                                               | Mô tả                                                                                                                           |
-| ------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Color stops   | Black at `0`; white at `1`                                            | Each stop has an offset, color, and alpha value. The offset determines where the color appears. |
-| Độ trong suốt | 255 for a new opaque stroke; 0 when converted from a transparent fill | Changes the opacity of all stops, from `0` to `255`.                                                            |
-| Blur          | `0`                                                                   | Softens the painted edge.                                                                                       |
+| Thuộc tính    | Mặc định                                                          | Mô tả                                                                                                                  |
+| ------------- | ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Điểm dừng màu | Đen tại `0`, trắng tại `1`                                        | Mỗi điểm dừng có độ lệch, màu và giá trị alpha. Độ lệch xác định vị trí màu xuất hiện. |
+| Độ mờ đục     | 255 cho nét mới đục hoàn toàn, 0 khi chuyển từ phần tô trong suốt | Thay đổi độ mờ đục của tất cả điểm dừng, từ `0` đến `255`.                                             |
+| Làm mờ        | `0`                                                               | Làm mềm cạnh vùng tô.                                                                                  |
 
-### Linear gradient
+### Chuyển màu tuyến tính
 
-The start and end positions define the gradient axis. Coordinates are relative to the painted element: `(0, 0)` is its top left and `(1, 1)` its bottom right.
+Vị trí bắt đầu và kết thúc xác định trục chuyển sắc. Tọa độ được tính tương đối so với phần tử được tô. `(0, 0)` là góc trên bên trái và `(1, 1)` là góc dưới bên phải.
 
-| Property | Default  | Mô tả                                       |
-| -------- | -------- | ------------------------------------------- |
-| Bắt đầu  | `(0, 0)` | Start of the gradient axis. |
-| End      | `(1, 0)` | End of the gradient axis.   |
+| Thuộc tính | Mặc định | Mô tả                                          |
+| ---------- | -------- | ---------------------------------------------- |
+| Bắt đầu    | `(0, 0)` | Điểm đầu của trục chuyển sắc.  |
+| Kết thúc   | `(1, 0)` | Điểm cuối của trục chuyển sắc. |
 
-### Radial gradient
+### Chuyển màu tỏa tròn
 
-A radial gradient spreads from an inner point toward an outer circle. Positions are relative to the painted element; radii are relative to half the diagonal of its bounds.
+Chuyển sắc hướng tâm lan từ một điểm bên trong ra vòng tròn bên ngoài. Vị trí tính theo phần tử được tô, còn bán kính tính theo một nửa đường chéo của khung bao phần tử.
 
-| Property     | Default              | Mô tả                                                                         |
-| ------------ | -------------------- | ----------------------------------------------------------------------------- |
-| Giữa         | `(0.5, 0.5)`         | Center of the outer circle, relative to the element bounds.   |
-| Radius       | `0.5`                | Radius of the outer circle.                                   |
-| Focal point  | Off; uses the center | Enable to move the inner starting point away from the center. |
-| Focal radius | `0`                  | Radius of the inner circle when the focal point is enabled.   |
+| Thuộc tính         | Mặc định      | Mô tả                                                                |
+| ------------------ | ------------- | -------------------------------------------------------------------- |
+| Giữa               | `(0.5, 0.5)`  | Tâm vòng tròn ngoài tính theo khung bao phần tử.     |
+| Bán kính           | `0.5`         | Bán kính vòng tròn ngoài.                            |
+| Tiêu điểm          | Tắt, dùng tâm | Bật để di chuyển điểm bắt đầu bên trong ra khỏi tâm. |
+| Bán kính tiêu điểm | `0`           | Bán kính vòng tròn trong khi bật tiêu điểm.          |
 
-## Image and SVG paint
+## Tô bằng hình ảnh và SVG
 
-Use an imported raster image or SVG as the paint source. Select **Image** or **SVG**, then use **Import** in the paint controls to choose a file. The source is stored with the document.
+Dùng ảnh raster hoặc SVG đã nhập làm nguồn tô. Chọn **Hình ảnh** hoặc **SVG** rồi dùng **Nhập** trong phần điều chỉnh cách tô để chọn tệp. Nguồn được lưu cùng tài liệu.
 
-| Property      | Default  | Mô tả                                                                                          |
-| ------------- | -------- | ---------------------------------------------------------------------------------------------- |
-| Nguồn         | Không có | Image or SVG to use in the painted region.                                     |
-| Tint          | White    | Color filter. White at full alpha preserves the source colors. |
-| Độ trong suốt | 255      | Opacity of the tinted source, from `0` to `255`.                               |
-| Tỷ lệ         | `0.25`   | Size of the source pattern in the painted region.                              |
-| Blur          | `0`      | Softens the painted edge.                                                      |
+| Thuộc tính | Mặc định | Mô tả                                                                                                  |
+| ---------- | -------- | ------------------------------------------------------------------------------------------------------ |
+| Nguồn      | Không có | Hình ảnh hoặc SVG dùng trong vùng tô.                                                  |
+| Sắc màu    | Trắng    | Bộ lọc màu. Màu trắng với giá trị alpha tối đa giữ nguyên các màu gốc. |
+| Độ mờ đục  | 255      | Độ mờ đục của nguồn đã nhuộm màu, từ `0` đến `255`.                                    |
+| Tỷ lệ      | `0.25`   | Kích thước họa tiết nguồn trong vùng tô.                                               |
+| Làm mờ     | `0`      | Làm mềm cạnh vùng tô.                                                                  |
 
-To place an image or SVG as a separate canvas element, see [Importing](../importing/). To cover a rectangular area with a ruled or dotted pattern, use the [Texture tool](../tools/texture/). Page-wide patterns are configured under [Background](../background/).
+Để đặt ảnh hoặc SVG như một phần tử riêng trên vùng vẽ, xem [Nhập dữ liệu](../importing/). Để phủ họa tiết kẻ dòng hoặc chấm lên khu vực hình chữ nhật, dùng [công cụ Kết cấu](../tools/texture/). Cấu hình họa tiết cho cả trang trong mục [Nền](../background/).

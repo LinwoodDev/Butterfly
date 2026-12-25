@@ -1,24 +1,24 @@
 ---
-title: Collection tool
+title: ସଂଗ୍ରହ
 ---
 
 import {Cursor, Selection, TextT, Trash, Stack} from "@phosphor-icons/react";
 
-:::note[⚡ Action tool]
+:::note[⚡ କାର୍ୟ]
 
-This is a special action tool.
-It can't be selected and will run the action immediately when you click on it.
+ଏହା ଏକ ବିଶେଷ କାର୍ଯ୍ୟ ଉପକରଣ।
+ଏହାକୁ ଚୟନ କରିହେବ ନାହିଁ। କ୍ଲିକ୍ କଲେ ସଙ୍ଗେ ସଙ୍ଗେ କାମଟି ହୁଏ।
 
 :::
 
-With this tool group multiple elements together. For more complex grouping see [layers](../../layers).
+ଏହି ଉପକରଣରେ ଏକାଧିକ ଉପାଦାନକୁ ଏକାଠି ଗୋଟିଏ ଗୋଷ୍ଠୀରେ ରଖିପାରିବେ। ଅଧିକ ଜଟିଳ ଗୋଷ୍ଠୀ ତିଆରି ପାଇଁ [ସ୍ତରଗୁଡ଼ିକ](../../layers) ଦେଖନ୍ତୁ।
 
-When you create an object, its collection will be set to the active collection set in the configuration. To change the collection of an existing object click "Change collection" and then proceed to type the name of the collection (which may or may not already exist). Leaving the collection field empty will set the collection to the default collection.
+କୌଣସି ବସ୍ତୁ ତିଆରି କଲେ ତାହା ସେଟିଂସ୍‌ରେ ବଛାଯାଇଥିବା ସକ୍ରିୟ ସଂଗ୍ରହରେ ଯୋଡ଼ାଯାଏ। ପୂର୍ବରୁ ଥିବା ବସ୍ତୁର ସଂଗ୍ରହ ବଦଳାଇବାକୁ “ସଂଗ୍ରହ ପରିବର୍ତ୍ତନ”ରେ କ୍ଲିକ୍ କରି ପୁରୁଣା କିମ୍ବା ନୂଆ ସଂଗ୍ରହର ନାମ ଲେଖନ୍ତୁ। ସଂଗ୍ରହ ଘର ଖାଲି ଛାଡ଼ିଲେ ଡିଫଲ୍ଟ ସଂଗ୍ରହ ବଛାଯିବ।
 
-To select the active collection click on its name in the collection tool menu. There can only be one empty collection at once, and it will vanish as soon as another collection is selected.
+ସଂଗ୍ରହ ସକ୍ରିୟ କରିବାକୁ ସଂଗ୍ରହ ଉପକରଣ ମେନୁରେ ତାହାର ନାମରେ କ୍ଲିକ୍ କରନ୍ତୁ। ଏକ ସମୟରେ କେବଳ ଗୋଟିଏ ଖାଲି ସଂଗ୍ରହ ରହିପାରେ। ଅନ୍ୟ ସଂଗ୍ରହ ବାଛିବା ମାତ୍ରେ ଏହା ହଟିଯିବ।
 
-* <Cursor className="inline-icon" /> `Select a custom collection` - Selects an existing named collection or creates a new empty collection, then makes it active.
-* <Selection className="inline-icon" /> `Select` - Selects all elements of the active collection.
-* <TextT className="inline-icon" /> `Rename` - Changes the name of the active collection. Renaming the default collection moves its elements into the entered collection name.
-* <Trash className="inline-icon" /> `Delete elements` - Deletes the active collection along with all of its elements.
-* <Stack className="inline-icon" /> `Move to Layer` - Moves all elements in the active collection to a specific layer.
+* <Cursor className="inline-icon" /> କଷ୍ଟମ୍ ସଂଗ୍ରହ ଚୟନ କରନ୍ତୁ (`Select a custom collection`) – ପୂର୍ବରୁ ନାମ ଦିଆଯାଇଥିବା ସଂଗ୍ରହ ବାଛେ କିମ୍ବା ନୂଆ ଖାଲି ସଂଗ୍ରହ ତିଆରି କରି ତାହାକୁ ସକ୍ରିୟ କରେ।
+* <Selection className="inline-icon" /> ଚୟନ କରନ୍ତୁ (`Select`) – ସକ୍ରିୟ ସଂଗ୍ରହର ସବୁ ଉପାଦାନ ବାଛେ।
+* <TextT className="inline-icon" /> ନାମ ପରିବର୍ତ୍ତନ କରନ୍ତୁ (`Rename`) – ସକ୍ରିୟ ସଂଗ୍ରହର ନାମ ବଦଳାଏ। ଡିଫଲ୍ଟ ସଂଗ୍ରହର ନାମ ବଦଳାଇଲେ ଏହାର ଉପାଦାନଗୁଡ଼ିକ ଆପଣ ଲେଖିଥିବା ନାମର ସଂଗ୍ରହକୁ ଚାଲିଯାଏ।
+* <Trash className="inline-icon" /> ଉପାଦାନଗୁଡ଼ିକ ହଟାନ୍ତୁ (`Delete elements`) – ସକ୍ରିୟ ସଂଗ୍ରହ ଓ ତାହାର ସବୁ ଉପାଦାନ ହଟାଏ।
+* <Stack className="inline-icon" /> ସ୍ତରକୁ ସରାନ୍ତୁ (`Move to Layer`) – ସକ୍ରିୟ ସଂଗ୍ରହର ସବୁ ଉପାଦାନକୁ ଏକ ନିର୍ଦ୍ଦିଷ୍ଟ ସ୍ତରକୁ ସରାଏ।

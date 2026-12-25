@@ -1,9 +1,9 @@
 ---
-title: Embed
+title: Penyematan
 ---
 
-Embedding is a simple way to include the app in your website.
-Add the following code to your website:
+Anda dapat menyematkan aplikasi dengan mudah di situs web Anda.
+Tambahkan kode berikut ke situs web Anda.
 
 ```html
 <iframe
@@ -15,40 +15,47 @@ Add the following code to your website:
 ></iframe>
 ```
 
-## Options
+## Opsi
 
-| Option     | Jenis                                                                                         | Default | Deskripsi                                                                                                                                                                   |
-| ---------- | --------------------------------------------------------------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| save       | Boolean (true, false)                                                      | true    | Enable save. If disabled, only an exit button will be shown                                                                                                 |
-| editable   | Boolean (true, false)                                                      | true    | Enable editing. If disabled, the document will be read-only                                                                                                 |
-| fullScreen | String (enabled, layoutOnly, startInLayout, forced, disabled)              | enabled | Configure full-screen behavior. Embeds never enter browser or system full screen automatically                                                              |
-| language   | String (..., system, user) | user    | Language of the document. If system, the language will be detected from the browser. If user, the language will set to the users preference |
-| fileName   | String                                                                                        |         | Display this file name in the embed title. It is visual only and does not change the document metadata                                                      |
+| Opsi       | Jenis                                                                                         | Bawaan  | Deskripsi                                                                                                                                                                         |
+| ---------- | --------------------------------------------------------------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| save       | Boolean (true, false)                                                      | true    | Aktifkan penyimpanan. Jika dinonaktifkan, hanya tombol keluar yang ditampilkan.                                                                   |
+| editable   | Boolean (true, false)                                                      | true    | Aktifkan penyuntingan. Jika dinonaktifkan, dokumen hanya bisa dibaca.                                                                             |
+| fullScreen | String (enabled, layoutOnly, startInLayout, forced, disabled)              | enabled | Atur perilaku layar penuh. Aplikasi yang disematkan tidak pernah mengaktifkan layar penuh peramban atau sistem secara otomatis.                   |
+| language   | String (..., system, user) | user    | Bahasa dokumen. Jika diatur ke system, bahasa dideteksi dari peramban. Jika diatur ke user, bahasa mengikuti preferensi pengguna. |
+| fileName   | String                                                                                        |         | Tampilkan nama berkas ini pada judul aplikasi yang disematkan. Ini hanya memengaruhi tampilan dan tidak mengubah metadata dokumen.                |
 
-### Full-screen modes
+### Mode layar penuh
 
-| Value         | Initial layout | Toggle | Browser/system full screen |
-| ------------- | -------------- | ------ | -------------------------- |
-| enabled       | Biasa          | Ya     | When enabled by the user   |
-| layoutOnly    | Biasa          | Ya     | Tidak pernah               |
-| startInLayout | Full screen    | Ya     | Tidak pernah               |
-| forced        | Full screen    | Tidak  | Tidak pernah               |
-| disabled      | Biasa          | Tidak  | Tidak pernah               |
+| Nilai         | Tata letak awal | Sakelar | Layar penuh peramban/sistem   |
+| ------------- | --------------- | ------- | ----------------------------- |
+| enabled       | Biasa           | Ya      | Saat diaktifkan oleh pengguna |
+| layoutOnly    | Biasa           | Ya      | Tidak pernah                  |
+| startInLayout | Layar penuh     | Ya      | Tidak pernah                  |
+| forced        | Layar penuh     | Tidak   | Tidak pernah                  |
+| disabled      | Biasa           | Tidak   | Tidak pernah                  |
 
-## Messaging
+## Pertukaran pesan
 
-The embed uses browser `postMessage` events. Only the direct parent window can
-send commands. Butterfly pins the parent's HTTP(S) origin from the referrer or,
-when the referrer is unavailable, the first parent message. With no referrer,
-send a command such as `getViewState` before expecting automatic notifications.
-Messages from other windows, changed parent origins, and opaque origins are
-ignored. Send messages to the iframe with
-`iframe.contentWindow.postMessage({ type, message }, origin)`. Butterfly sends
-messages back to the parent window with the same shape:
+Aplikasi yang disematkan menggunakan peristiwa `postMessage` dari peramban. Hanya jendela induk langsung yang dapat
+mengirim perintah. Butterfly mengunci asal HTTP(S) induk berdasarkan perujuk atau,
+jika perujuk HTTP(S) tidak tersedia, perintah induk pertama yang dikenali.
+Pesan dari jendela lain atau asal yang berubah akan diabaikan.
+
+Jika peramban tidak menyertakan perujuk, kirim perintah seperti `getViewState`
+setelah penyunting dimuat untuk mengaktifkan notifikasi. Panel Joplin berbasis berkas
+juga dapat memiliki asal buram yang dilaporkan sebagai `"null"`. Butterfly hanya menerima
+asal ini jika belum ada asal HTTP(S) yang dikunci. Dalam hal ini, balasan
+termasuk data dokumen dikirim ke induk langsung dengan asal tujuan `*`
+karena peramban tidak dapat menyasar asal buram berdasarkan namanya.
+
+Kirim pesan ke iframe dengan
+`iframe.contentWindow.postMessage({ type, message }, origin)`. Butterfly mengirim pesan
+kembali ke jendela induk dengan struktur yang sama, yaitu
 `{ type: string, message?: unknown }`.
 
-See the [embedding example](/community/embed-example/) for a live page that sends
-messages to the iframe and listens for messages from it.
+Lihat [contoh penyematan](/community/embed-example/) untuk mencoba halaman yang mengirim
+pesan ke iframe dan mendengarkan pesan darinya.
 
 ```html
 <iframe
@@ -135,15 +142,15 @@ messages to the iframe and listens for messages from it.
 </script>
 ```
 
-To load document bytes into the embed, send an array of byte values:
+Untuk memuat bita dokumen ke aplikasi yang disematkan, kirim larik nilai bita berikut.
 
 ```javascript
 sendToButterfly('setData', documentBytes);
 ```
 
-The view is separate from the document bytes. To save and restore the same
-camera view, request `getViewState` and store its response with the bytes. Pass
-both to `setData` when loading the document:
+Tampilan disimpan terpisah dari bita dokumen. Untuk menyimpan dan memulihkan tampilan
+kamera yang sama, minta `getViewState` dan simpan responsnya bersama bita dokumen. Kirim
+keduanya ke `setData` saat memuat dokumen.
 
 ```javascript
 // Use the message from the getViewState response, or a stored viewChange event.
@@ -153,12 +160,12 @@ sendToButterfly('setData', {
 });
 ```
 
-Sending both in one `setData` message applies the view after the replacement
-document loads. To move the current embed without replacing its document, use
-`setViewState` instead.
+Jika keduanya dikirim dalam satu pesan `setData`, tampilan diterapkan setelah
+dokumen pengganti dimuat. Untuk menggeser tampilan aplikasi yang disematkan tanpa mengganti dokumen, gunakan
+`setViewState`.
 
-To replace the current document with a new blank document without reloading the
-iframe, send either of these messages:
+Untuk mengganti dokumen saat ini dengan dokumen kosong baru tanpa memuat ulang
+iframe, kirim salah satu pesan berikut.
 
 ```javascript
 sendToButterfly('reset');
@@ -166,143 +173,148 @@ sendToButterfly('reset');
 sendToButterfly('setData', null);
 ```
 
-## Events
+## Peristiwa
 
-Listen for events with `window.addEventListener('message', ...)`.
+Dengarkan peristiwa dengan `window.addEventListener('message', ...)`.
 
 ### save
 
-> The `save` event is emitted when the user clicks the save button.
+> Peristiwa `save` dipicu saat pengguna mengeklik tombol simpan.
 
-Parameters:
+Parameter:
 
-- `message` (Type `List<int>`): The data of the document.
+- `message` (tipe `List<int>`) berisi data dokumen.
 
 ### exit
 
-> The `exit` event is emitted when the user clicks the exit button.
+> Peristiwa `exit` dipicu saat pengguna mengeklik tombol keluar.
 
-Parameters:
+Parameter:
 
-- `message` (Type `List<int>`): The data of the document.
+- `message` (tipe `List<int>`) berisi data dokumen.
 
 ### change
 
-> The `change` event is emitted when the user changes the document.
+> Peristiwa `change` dipicu saat pengguna mengubah dokumen.
 
-Parameters:
+Parameter:
 
-- `message` (Type `List<int>`): The data of the document.
+- `message` (tipe `List<int>`) berisi data dokumen.
 
 ### viewChange
 
-> The `viewChange` event is emitted after the camera position, zoom, or rotation changes. Events are debounced while the view is moving.
+> Peristiwa `viewChange` dipicu setelah posisi, zum, atau rotasi kamera berubah. Selama tampilan bergerak, pengiriman peristiwa ditunda hingga perubahan mereda.
 
-Parameters:
+Parameter:
 
-- `message` (Type `Object`): `{ x, y, zoom, rotation }` for the current view.
+- `message` (tipe `Object`) berisi `{ x, y, zoom, rotation }` untuk tampilan saat ini.
 
-## Methods
+## Metode
 
-Call methods with `iframe.contentWindow.postMessage(...)`. Methods that return
-data send another message back with the same `type`.
+Panggil metode dengan `iframe.contentWindow.postMessage(...)`. Metode yang mengembalikan
+data akan mengirim balasan dengan `type` yang sama.
 
 ### getData
 
-> The `getData` method returns the data of the document.
+> Metode `getData` mengembalikan data dokumen.
 
-No parameters.
-Returns: `List<int>`
+Tanpa parameter.
+Nilai kembalian: `List<int>`
 
 ### getViewState
 
-> The `getViewState` method returns the current camera view.
+> Metode `getViewState` mengembalikan tampilan kamera saat ini.
 
-No parameters.
-Returns: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
-`x` and `y` are document coordinates of the view origin, `zoom` is a scale
-between `0.1` and `10`, and `rotation` is in radians.
+Tanpa parameter.
+Nilai kembalian: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
+`x` dan `y` adalah koordinat titik asal tampilan dalam dokumen, `zoom` adalah skala
+antara `0.1` dan `10`, sedangkan `rotation` dinyatakan dalam radian.
 
 ### setViewState
 
-> The `setViewState` method moves the current camera without changing the document.
+> Metode `setViewState` menggerakkan kamera saat ini tanpa mengubah dokumen.
 
-Parameters:
+Parameter:
 
-- `viewState` (Type `Object`): `{ x, y, zoom, rotation }`. All fields are required and must be finite numbers. Zoom must be between `0.1` and `10`.
+- `viewState` (tipe `Object`) berisi `{ x, y, zoom, rotation }`. Semua kolom wajib diisi dengan bilangan berhingga. Zum harus berada di antara `0.1` dan `10`.
 
 ### getThumbnail
 
-> The `getThumbnail` method returns the document's captured thumbnail without rendering the canvas.
+> Metode `getThumbnail` mengembalikan gambar mini yang sudah diambil dari dokumen tanpa merender kanvas.
 
-Pass `"png"` or `{ format: "png" }` to receive a Base64 encoded PNG. Pass
-`"svg"` or `{ format: "svg" }` to receive an SVG containing the captured PNG.
-The SVG is a raster image wrapper, not a vector rendering. If the document has
-no captured thumbnail, the response is `null`. Use `render` or `renderSVG` to
-export the current canvas view instead.
+Berikan `"png"` atau `{ format: "png" }` untuk menerima PNG dengan pengodean Base64. Berikan
+`"svg"` atau `{ format: "svg" }` untuk menerima SVG yang berisi PNG yang sudah diambil.
+SVG ini membungkus gambar raster dan bukan hasil render vektor. Jika dokumen belum memiliki
+gambar mini, responsnya adalah `null`. Gunakan `render` atau `renderSVG` untuk
+mengekspor tampilan kanvas saat ini.
 
-Returns: `String | null`
+Nilai kembalian: `String | null`
 
 ### setData
 
-> The `setData` method replaces the document, or creates a new blank document when passed `null`.
+> Metode `setData` mengganti dokumen atau membuat dokumen kosong baru jika diberi nilai `null`.
 
-Parameters:
+Parameter:
 
-- `data` (Type `List<int> | { data: List<int>, viewState?: Object } | null`): The document bytes, an object containing the bytes and an optional camera view, or `null` to reset it. Invalid view states return an `error` message and leave the current document in place.
+- `data` (tipe `List<int> | { data: List<int>, viewState?: Object } | null`) berisi bita dokumen, objek berisi bita beserta tampilan kamera opsional, atau `null` untuk mengatur ulang dokumen. Jika status tampilan tidak valid, Butterfly mengembalikan pesan `error` dan mempertahankan dokumen saat ini.
 
 ### reset
 
-> The `reset` method replaces the current document with a new blank document.
+> Metode `reset` mengganti dokumen saat ini dengan dokumen kosong baru.
 
-No parameters.
+Tanpa parameter.
 
 ### render
 
-> The `render` method renders the document to a png image.
+> Metode `render` merender dokumen menjadi gambar PNG.
 
-All parameters are optional. With no camera or size parameters, Butterfly
-exports the current visible canvas view. To export from the document origin,
-set `x: 0`, `y: 0`, `scale: 1`, and `rotation: 0` together with the desired
-output size.
+Semua parameter bersifat opsional. Jika parameter kamera atau ukuran tidak diberikan, Butterfly
+mengekspor tampilan kanvas yang sedang terlihat. Untuk mengekspor dari titik asal dokumen,
+atur `x: 0`, `y: 0`, `scale: 1`, dan `rotation: 0` beserta ukuran
+keluaran yang diinginkan.
 
-Padding expands the output dimensions: the final width is `width + left + right`
-and the final height is `height + top + bottom`.
+Jarak dalam memperbesar ukuran keluaran. Lebar akhirnya adalah `width + left + right`
+dan tinggi akhirnya adalah `height + top + bottom`.
 
-Parameters:
+Untuk `render` maupun `renderSVG`, gunakan bilangan berhingga untuk pengaturan kamera,
+ukuran, dan jarak dalam. Lebar, tinggi, dan skala harus lebih besar dari nol.
+Opsi yang tidak valid atau render yang gagal akan menghasilkan peristiwa `error`. `message.method` menunjukkan perintahnya
+dan `message.message` menjelaskan masalahnya.
 
-| Parameter          | Jenis     | Default                 | Deskripsi                                                                                   |
-| ------------------ | --------- | ----------------------- | ------------------------------------------------------------------------------------------- |
-| `x`                | `Number`  | Current view x          | Document x position of the exported view.                                   |
-| `y`                | `Number`  | Current view y          | Document y position of the exported view.                                   |
-| `width`            | `Number`  | Current viewport width  | Output width in pixels.                                                     |
-| `height`           | `Number`  | Current viewport height | Output height in pixels.                                                    |
-| `scale`            | `Number`  | Current zoom            | Camera zoom used for the export.                                            |
-| `rotation`         | `Number`  | Current rotation        | Camera rotation in radians.                                                 |
-| `padding`          | `Object`  | All sides `0`           | Extra output pixels added with `top`, `right`, `bottom`, and `left` fields. |
-| `renderBackground` | `Boolean` | `true`                  | Whether to include the document background.                                 |
+Parameter:
 
-Returns: `String` (Base64 encoded image)
+| Parameter          | Jenis     | Bawaan                        | Deskripsi                                                                                                     |
+| ------------------ | --------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `x`                | `Number`  | Koordinat x tampilan saat ini | Posisi x tampilan yang diekspor dalam koordinat dokumen.                                      |
+| `y`                | `Number`  | Koordinat y tampilan saat ini | Posisi y tampilan yang diekspor dalam koordinat dokumen.                                      |
+| `width`            | `Number`  | Lebar area tampilan saat ini  | Lebar keluaran dalam piksel.                                                                  |
+| `height`           | `Number`  | Tinggi area tampilan saat ini | Tinggi keluaran dalam piksel.                                                                 |
+| `scale`            | `Number`  | Zum saat ini                  | Tingkat zum kamera untuk ekspor.                                                              |
+| `rotation`         | `Number`  | Rotasi saat ini               | Rotasi kamera dalam radian.                                                                   |
+| `padding`          | `Object`  | Semua sisi `0`                | Piksel tambahan pada keluaran yang diatur melalui kolom `top`, `right`, `bottom`, dan `left`. |
+| `renderBackground` | `Boolean` | `true`                        | Menentukan apakah latar belakang dokumen disertakan.                                          |
+
+Nilai kembalian berupa `String` (gambar dengan pengodean Base64).
 
 ### renderSVG
 
-> The `renderSVG` method renders the document to a svg image.
+> Metode `renderSVG` merender dokumen menjadi gambar SVG.
 
-It accepts the same optional view parameters as `render`. Omitting them exports
-the current visible canvas view; explicitly setting an identity camera exports
-from the document origin.
+Parameter tampilan opsionalnya sama dengan `render`. Jika diabaikan, yang diekspor adalah tampilan kanvas saat ini.
+Jika kamera diatur secara eksplisit ke transformasi identitas, ekspor dimulai
+dari titik asal dokumen.
 
-Parameters:
+Parameter:
 
-| Parameter          | Jenis     | Default                 | Deskripsi                                                                                   |
-| ------------------ | --------- | ----------------------- | ------------------------------------------------------------------------------------------- |
-| `x`                | `Number`  | Current view x          | Document x position of the exported view.                                   |
-| `y`                | `Number`  | Current view y          | Document y position of the exported view.                                   |
-| `width`            | `Number`  | Current viewport width  | Output width in pixels.                                                     |
-| `height`           | `Number`  | Current viewport height | Output height in pixels.                                                    |
-| `scale`            | `Number`  | Current zoom            | Camera zoom used for the export.                                            |
-| `rotation`         | `Number`  | Current rotation        | Camera rotation in radians.                                                 |
-| `padding`          | `Object`  | All sides `0`           | Extra output pixels added with `top`, `right`, `bottom`, and `left` fields. |
-| `renderBackground` | `Boolean` | `true`                  | Whether to include the document background.                                 |
+| Parameter          | Jenis     | Bawaan                        | Deskripsi                                                                                                     |
+| ------------------ | --------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `x`                | `Number`  | Koordinat x tampilan saat ini | Posisi x tampilan yang diekspor dalam koordinat dokumen.                                      |
+| `y`                | `Number`  | Koordinat y tampilan saat ini | Posisi y tampilan yang diekspor dalam koordinat dokumen.                                      |
+| `width`            | `Number`  | Lebar area tampilan saat ini  | Lebar keluaran dalam piksel.                                                                  |
+| `height`           | `Number`  | Tinggi area tampilan saat ini | Tinggi keluaran dalam piksel.                                                                 |
+| `scale`            | `Number`  | Zum saat ini                  | Tingkat zum kamera untuk ekspor.                                                              |
+| `rotation`         | `Number`  | Rotasi saat ini               | Rotasi kamera dalam radian.                                                                   |
+| `padding`          | `Object`  | Semua sisi `0`                | Piksel tambahan pada keluaran yang diatur melalui kolom `top`, `right`, `bottom`, dan `left`. |
+| `renderBackground` | `Boolean` | `true`                        | Menentukan apakah latar belakang dokumen disertakan.                                          |
 
-Returns: `String` (SVG)
+Nilai kembalian: `String` (SVG)

@@ -3,7 +3,7 @@
   "@open": {
     "description": "Open a file or dialog"
   },
-  "revealInFileExplorer": "Reveal in file explorer",
+  "revealInFileExplorer": "แสดงในตัวจัดการไฟล์",
   "@revealInFileExplorer": {
     "description": "Reveal a file or folder in the operating system's file explorer"
   },
@@ -14,17 +14,17 @@
   "lightTheme": "ธีมสีอ่อน",
   "systemTheme": "ใช้ธีมระบบเริ่มต้น",
   "view": "ดู",
-  "contentViewport": "Content Viewport",
+  "contentViewport": "จำกัดมุมมองตามเนื้อหา",
   "@contentViewport": {
     "description": "Limit how far the viewport can move beyond the content"
   },
-  "limitViewportToPositiveCoordinates": "Limit Viewport to positive coordinates",
+  "limitViewportToPositiveCoordinates": "จำกัดมุมมองไว้ที่พิกัดบวก",
   "@limitViewportToPositiveCoordinates": {
     "description": "Prevent the viewport from moving into negative coordinates"
   },
-  "off": "Off",
-  "canvas": "Canvas",
-  "interface": "Interface",
+  "off": "ปิด",
+  "canvas": "ผืนผ้าใบ",
+  "interface": "ส่วนติดต่อผู้ใช้",
   "@view": {
     "description": "View mode or menu"
   },
@@ -44,38 +44,38 @@
   "zoomIn": "ซูมเข้า",
   "zoomOut": "ซูมออก",
   "resetZoom": "รีเซ็ตการซูม",
-  "calibratedZoom": "Calibrated zoom",
-  "calibratedZoomDescription": "Use your display calibration so 100% zoom matches the document’s printed size.",
-  "calibrateDisplay": "Calibrate display",
-  "displayCalibrationDescription": "Measure the line between the two end marks with a ruler and enter its length in millimeters to calibrate this display. Calibrate again after changing the display or its scaling.",
-  "measuredLength": "Measured length",
-  "displayCalibrationInvalid": "Enter a positive length within the supported zoom range.",
-  "displayCalibrationQuestion": "How would you like to calibrate your display?",
-  "matchKnownLength": "Match a known length",
-  "measureReference": "Measure the line",
-  "enterDisplayData": "Enter display data",
-  "displayCalibrationAdjustDescription": "Set a known length, then adjust the line until the distance between its end marks matches your ruler or reference object. Use a shorter length if it does not fit on screen.",
-  "knownLength": "Known length",
-  "displayCalibrationDataDescription": "Enter your display’s physical pixel density. The current view’s device pixel ratio is detected automatically.",
-  "physicalPixelDensity": "Physical pixel density",
-  "devicePixelRatio": "Device pixel ratio",
-  "displayCalibrationSettingsDescription": "Match a known length, measure a reference or enter PPI. Saved for this display and scaling. Recalibrate after changing displays.",
+  "calibratedZoom": "ซูมตามการปรับเทียบ",
+  "calibratedZoomDescription": "ใช้การปรับเทียบหน้าจอเพื่อให้ขนาดที่ซูม 100% ตรงกับขนาดเอกสารที่พิมพ์",
+  "calibrateDisplay": "ปรับเทียบหน้าจอ",
+  "displayCalibrationDescription": "วัดระยะระหว่างขีดที่ปลายทั้งสองของเส้นด้วยไม้บรรทัด แล้วป้อนความยาวเป็นมิลลิเมตร ปรับเทียบอีกครั้งเมื่อเปลี่ยนหน้าจอหรือมาตราส่วนการแสดงผล",
+  "measuredLength": "ความยาวที่วัดได้",
+  "displayCalibrationInvalid": "ป้อนความยาวที่มากกว่าศูนย์และอยู่ในช่วงการซูมที่รองรับ",
+  "displayCalibrationQuestion": "ต้องการปรับเทียบหน้าจอด้วยวิธีใด",
+  "matchKnownLength": "เทียบกับความยาวที่ทราบ",
+  "measureReference": "วัดความยาวเส้น",
+  "enterDisplayData": "ป้อนข้อมูลหน้าจอ",
+  "displayCalibrationAdjustDescription": "ระบุความยาวที่ทราบ แล้วปรับระยะระหว่างขีดที่ปลายเส้นให้ตรงกับไม้บรรทัดหรือวัตถุอ้างอิง หากเส้นยาวเกินหน้าจอ ให้ใช้ความยาวที่สั้นลง",
+  "knownLength": "ความยาวที่ทราบ",
+  "displayCalibrationDataDescription": "ป้อนความหนาแน่นพิกเซลจริงของหน้าจอ ระบบจะตรวจหาอัตราส่วนพิกเซลของมุมมองปัจจุบันโดยอัตโนมัติ",
+  "physicalPixelDensity": "ความหนาแน่นพิกเซลจริง",
+  "devicePixelRatio": "อัตราส่วนพิกเซลของอุปกรณ์",
+  "displayCalibrationSettingsDescription": "เทียบกับความยาวที่ทราบ วัดเส้นอ้างอิง หรือป้อนค่า PPI ระบบจะบันทึกค่าสำหรับหน้าจอและมาตราส่วนนี้ เมื่อเปลี่ยนหน้าจอให้ปรับเทียบอีกครั้ง",
   "strokeWidth": "ความกว้างของเส้น",
-  "strokeStyle": "Stroke style",
-  "dashLength": "Dash length",
-  "gapLength": "Gap length",
+  "strokeStyle": "รูปแบบเส้น",
+  "dashLength": "ความยาวขีด",
+  "gapLength": "ความยาวช่องว่าง",
   "includeEraser": "รวมยางลบด้วยหรือไม่?",
   "thinning": "การลดความหนา",
   "pen": "ปากกา",
   "@pen": {
     "description": "Pen tool"
   },
-  "invertedPen": "Inverted Stylus",
+  "invertedPen": "ปลายอีกด้านของปากกาสไตลัส",
   "eraser": "ยางลบ",
   "@eraser": {
     "description": "Eraser tool"
   },
-  "stroke": "Stroke",
+  "stroke": "เส้น",
   "label": "ป้าย",
   "@label": {
     "description": "Label tool"
@@ -124,16 +124,16 @@
     "description": "Spacing property"
   },
   "background": "พื้นหลัง",
-  "applyBackground": "Apply background",
-  "applyAreas": "Apply areas",
-  "currentPage": "Current page",
-  "allPages": "All pages",
+  "applyBackground": "ใช้พื้นหลัง",
+  "applyAreas": "ใช้พื้นที่",
+  "currentPage": "หน้าปัจจุบัน",
+  "allPages": "ทุกหน้า",
   "box": "กล่อง",
   "@box": {
     "description": "Box shape"
   },
-  "locale": "ภาษาท้องถิ่น",
-  "systemLocale": "ภาษาท้องถิ่นของระบบ",
+  "locale": "ภาษา",
+  "systemLocale": "ภาษาของระบบ",
   "information": "ข้อมูล",
   "license": "ใบอนุญาต",
   "imprint": "ข้อมูลผู้จัดทำ",
@@ -150,7 +150,7 @@
   },
   "defaultPalette": "พาเลตเริ่มต้น",
   "highlighter": "ปากกาเน้นข้อความ",
-  "combinePaths": "Combine paths",
+  "combinePaths": "รวมเส้นทาง",
   "add": "เพิ่ม",
   "@add": {
     "description": "Add action"
@@ -175,16 +175,16 @@
     "description": "Style property"
   },
   "solid": "ทึบ",
-  "solidColor": "Solid color",
-  "gradient": "Gradient",
-  "gradientType": "Gradient type",
-  "linear": "Linear",
-  "radial": "Radial",
-  "tint": "Tint",
-  "blur": "Blur",
+  "solidColor": "สีพื้น",
+  "gradient": "การไล่สี",
+  "gradientType": "ประเภทการไล่สี",
+  "linear": "เชิงเส้น",
+  "radial": "รัศมี",
+  "tint": "โทนสี",
+  "blur": "ความเบลอ",
   "double": "คู่",
   "dotted": "ลายจุด",
-  "dottedDark": "Dotted dark",
+  "dottedDark": "จุด (สีเข้ม)",
   "dashed": "ลายขีด",
   "wavy": "ลายคลื่น",
   "fontWeight": "ความหนาของฟอนต์",
@@ -205,7 +205,7 @@
     "description": "Share action"
   },
   "spacing": "ระยะห่าง",
-  "padding": "Padding",
+  "padding": "ระยะขอบด้านใน",
   "@padding": {
     "description": "Padding around an exported image"
   },
@@ -214,7 +214,7 @@
     "description": "Image object or tool"
   },
   "enterUrl": "ป้อน URL",
-  "scale": "สเกล",
+  "scale": "มาตราส่วน",
   "@scale": {
     "description": "Scale property"
   },
@@ -232,19 +232,19 @@
   "@backup": {
     "description": "Backup action"
   },
-  "backupConnection": "Backup connection",
-  "automaticBackups": "Automatic backups",
-  "automaticBackupsDescription": "Creates backups while Butterfly is running.",
-  "backupInterval": "Backup interval",
-  "backupNow": "Back up now",
-  "lastBackup": "Last backup",
-  "backupCreated": "Backup created",
-  "hour": "hour",
-  "hours": "hours",
-  "day": "day",
-  "days": "days",
-  "week": "week",
-  "weeks": "weeks",
+  "backupConnection": "การเชื่อมต่อสำหรับสำรองข้อมูล",
+  "automaticBackups": "สำรองข้อมูลอัตโนมัติ",
+  "automaticBackupsDescription": "สร้างข้อมูลสำรองขณะที่ Butterfly ทำงาน",
+  "backupInterval": "ช่วงเวลาสำรองข้อมูล",
+  "backupNow": "สำรองข้อมูลตอนนี้",
+  "lastBackup": "สำรองข้อมูลล่าสุด",
+  "backupCreated": "สร้างข้อมูลสำรองแล้ว",
+  "hour": "ชั่วโมง",
+  "hours": "ชั่วโมง",
+  "day": "วัน",
+  "days": "วัน",
+  "week": "สัปดาห์",
+  "weeks": "สัปดาห์",
   "createdInNewerVersion": "ไฟล์ {fileName} ถูกสร้างในเวอร์ชันที่ใหม่กว่า ({fileVersion}) ควรจัดการไฟล์นี้อย่างไร?",
   "@createdInNewerVersion": {
     "placeholders": {
@@ -279,10 +279,10 @@
   },
   "behaviors": "พฤติกรรม",
   "dataDirectory": "ไดเรกทอรีข้อมูล",
-  "dataDirectoryMoveFailed": "Could not move the data directory. The current path is unchanged.",
-  "warning": "Warning",
-  "platformExperimentalWarning": "Warning: This setting is experimental and can have problems on this platform.",
-  "changeDataDirectoryWarningContent": "Are you sure you want to change the data folder? You should make a backup of your data before proceeding.",
+  "dataDirectoryMoveFailed": "ย้ายโฟลเดอร์ข้อมูลไม่สำเร็จ เส้นทางยังคงเดิม",
+  "warning": "คำเตือน",
+  "platformExperimentalWarning": "การตั้งค่านี้อยู่ระหว่างทดลองและอาจทำงานผิดพลาดบนแพลตฟอร์มนี้",
+  "changeDataDirectoryWarningContent": "ต้องการเปลี่ยนโฟลเดอร์ข้อมูลใช่ไหม ควรสำรองข้อมูลก่อนดำเนินการต่อ",
   "defaultPath": "เส้นทางเริ่มต้น",
   "dateFormat": "รูปแบบวันที่",
   "updatedAt": "อัปเดตเมื่อ: {dateTime}",
@@ -306,7 +306,7 @@
     }
   },
   "rename": "เปลี่ยนชื่อ",
-  "duplicate": "ทำซ้ำ",
+  "duplicate": "สร้างสำเนา",
   "hand": "มือ",
   "@hand": {
     "description": "Hand tool"
@@ -320,7 +320,7 @@
     "description": "Move action"
   },
   "copy": "คัดลอก",
-  "openContextMenu": "Open context menu",
+  "openContextMenu": "เปิดเมนูตามบริบท",
   "@copy": {
     "description": "Copy action"
   },
@@ -328,7 +328,7 @@
   "@back": {
     "description": "Back action"
   },
-  "forward": "Forward",
+  "forward": "ไปข้างหน้า",
   "@forward": {
     "description": "Forward action"
   },
@@ -349,15 +349,15 @@
   },
   "notSet": "ไม่ได้ตั้งค่า",
   "enterLayer": "ป้อนชื่อเลเยอร์",
-  "eraseShapes": "Erase shapes",
-  "eraseShapeModeNone": "Don't erase shapes",
-  "eraseShapeModeTouchEdges": "Erase when touching edges",
-  "eraseShapeModeTouchAnywhere": "Erase when touching anywhere",
-  "selectElementModeTouchEdges": "Select when touching edges",
-  "selectElementModeTouchAnywhere": "Select when touching anywhere",
+  "eraseShapes": "ลบรูปร่าง",
+  "eraseShapeModeNone": "ไม่ลบรูปร่าง",
+  "eraseShapeModeTouchEdges": "ลบเมื่อแตะขอบ",
+  "eraseShapeModeTouchAnywhere": "ลบเมื่อแตะส่วนใดก็ได้",
+  "selectElementModeTouchEdges": "เลือกเมื่อแตะขอบ",
+  "selectElementModeTouchAnywhere": "เลือกเมื่อแตะส่วนใดก็ได้",
   "selectElements": "เลือกองค์ประกอบ",
   "deleteElements": "ลบองค์ประกอบ",
-  "eraseAllElements": "Erase all elements",
+  "eraseAllElements": "ลบองค์ประกอบทั้งหมด",
   "deleteElementsConfirm": "คุณต้องการลบองค์ประกอบที่เลือกจริงๆ หรือไม่?",
   "selectCustomCollection": "เลือกคอลเล็กชันที่กำหนดเอง",
   "svg": "SVG",
@@ -365,29 +365,29 @@
     "description": "SVG format"
   },
   "sensitivity": "ความไว",
-  "selectionTolerance": "Selection tolerance",
-  "selectionToleranceDescription": "How close a pointer must be to an element or area to select it. Higher values make selection easier.",
-  "selectionHandleSensitivity": "Selection handle hit area",
-  "selectionHandleSensitivityDescription": "Size of the hit area around selection and area handles for all pointer types.",
-  "panGestureSensitivity": "Pan gesture sensitivity",
-  "panGestureSensitivityDescription": "Canvas movement from touch or trackpad gestures. Higher values move the canvas farther.",
-  "zoomGestureSensitivity": "Continuous zoom sensitivity",
-  "zoomGestureSensitivityDescription": "Zoom from pinching, trackpad gestures, and Ctrl+scroll. Higher values zoom farther.",
-  "rotationGestureSensitivity": "Rotation gesture sensitivity",
-  "rotationGestureSensitivityDescription": "Canvas rotation from gestures. Higher values rotate farther.",
-  "touchRotationDeadzone": "Touch rotation deadzone",
-  "touchRotationDeadzoneDescription": "How far to twist your fingers, in degrees, before the canvas starts rotating. Set to 0 for immediate rotation.",
-  "appFont": "App font",
-  "scrollPanSensitivity": "Scroll pan sensitivity",
-  "scrollPanSensitivityDescription": "Canvas movement from mouse wheel and trackpad scrolling. Higher values pan farther.",
+  "selectionTolerance": "ระยะเผื่อในการเลือก",
+  "selectionToleranceDescription": "กำหนดว่าตัวชี้ต้องอยู่ใกล้องค์ประกอบหรือพื้นที่เพียงใดจึงจะเลือกได้ ค่าที่สูงขึ้นช่วยให้เลือกง่ายขึ้น",
+  "selectionHandleSensitivity": "ขนาดพื้นที่จับจุดควบคุม",
+  "selectionHandleSensitivityDescription": "ขนาดพื้นที่รอบจุดควบคุมของส่วนที่เลือกและพื้นที่สำหรับตัวชี้ทุกประเภท",
+  "panGestureSensitivity": "ความไวของท่าทางเลื่อน",
+  "panGestureSensitivityDescription": "ค่ายิ่งสูง ผืนผ้าใบยิ่งเลื่อนไกลขึ้นเมื่อใช้ท่าทางบนหน้าจอหรือแทร็กแพด",
+  "zoomGestureSensitivity": "ความไวในการซูมต่อเนื่อง",
+  "zoomGestureSensitivityDescription": "ค่ายิ่งสูง ยิ่งซูมได้มากขึ้นเมื่อใช้สองนิ้ว ใช้ท่าทางบนแทร็กแพด หรือกด Ctrl พร้อมเลื่อน",
+  "rotationGestureSensitivity": "ความไวของท่าทางหมุน",
+  "rotationGestureSensitivityDescription": "ค่ายิ่งสูง ผืนผ้าใบยิ่งหมุนมากขึ้นเมื่อใช้ท่าทางเดียวกัน",
+  "touchRotationDeadzone": "มุมเริ่มหมุนด้วยการสัมผัส",
+  "touchRotationDeadzoneDescription": "กำหนดจำนวนองศาที่ต้องหมุนนิ้วก่อนที่ผืนผ้าใบจะเริ่มหมุน ตั้งเป็น 0 เพื่อหมุนทันที",
+  "appFont": "แบบอักษรของแอป",
+  "scrollPanSensitivity": "ความไวในการเลื่อนผืนผ้าใบ",
+  "scrollPanSensitivityDescription": "ค่ายิ่งสูง ผืนผ้าใบยิ่งเลื่อนไกลขึ้นเมื่อใช้ล้อเมาส์หรือแทร็กแพด",
   "horizontal": "แนวนอน",
   "vertical": "แนวตั้ง",
   "plain": "ไม่มีเส้น",
   "@plain": {
     "description": "Background pattern"
   },
-  "light": "เส้นจาง",
-  "ruled": "มีเส้น",
+  "light": "สว่าง",
+  "ruled": "เส้นบรรทัด",
   "@ruled": {
     "description": "Background pattern"
   },
@@ -399,20 +399,20 @@
   "@music": {
     "description": "Background pattern"
   },
-  "dark": "มืด",
-  "plainDark": "Plain dark",
-  "ruledDark": "มีเส้น (มืด)",
-  "quadDark": "ตาราง (มืด)",
-  "musicDark": "โน้ตเพลง (มืด)",
+  "dark": "เข้ม",
+  "plainDark": "พื้นเรียบ (สีเข้ม)",
+  "ruledDark": "เส้นบรรทัด (สีเข้ม)",
+  "quadDark": "ตาราง (สีเข้ม)",
+  "musicDark": "โน้ตเพลง (สีเข้ม)",
   "templates": "แม่แบบ",
   "untitled": "ไม่มีชื่อ",
   "createTemplate": "สร้างแม่แบบ",
   "createTemplateContent": "คุณต้องการสร้างแม่แบบจากเอกสารนี้จริงๆ หรือไม่ เอกสารต้นฉบับจะถูกลบ",
-  "fileName": "File name",
-  "noteTitle": "Note title",
-  "fileNameHint": "Characters that cannot be used in file names are replaced with underscores.",
-  "defaultFileName": "Default file name",
-  "templateFileNameDescription": "Documents opened from the template picker are saved automatically with this name. Templates without a name use the default configured in Data settings. Combine your own text with {dateExample} and {timeExample}. Characters that are not allowed in file names will be rejected.",
+  "fileName": "ชื่อไฟล์",
+  "noteTitle": "ชื่อบันทึก",
+  "fileNameHint": "อักขระที่ใช้ในชื่อไฟล์ไม่ได้จะแทนที่ด้วยขีดล่าง",
+  "defaultFileName": "ชื่อไฟล์เริ่มต้น",
+  "templateFileNameDescription": "เอกสารที่เปิดจากตัวเลือกแม่แบบจะบันทึกด้วยชื่อนี้โดยอัตโนมัติ แม่แบบที่ไม่มีชื่อจะใช้ชื่อเริ่มต้นในการตั้งค่าข้อมูล ผสมข้อความของคุณกับ {dateExample} และ {timeExample} ได้ ระบบจะปฏิเสธอักขระที่ห้ามใช้ในชื่อไฟล์",
   "@templateFileNameDescription": {
     "placeholders": {
       "dateExample": {
@@ -425,7 +425,7 @@
       }
     }
   },
-  "preview": "Preview",
+  "preview": "ตัวอย่าง",
   "replace": "แทนที่",
   "@replace": {
     "description": "Replace action"
@@ -437,16 +437,16 @@
     "description": "Insert action"
   },
   "document": "เอกสาร",
-  "documentStates": "Document states",
+  "documentStates": "สถานะเอกสาร",
   "camera": "กล้อง",
   "@camera": {
     "description": "Camera tool"
   },
-  "printout": "สำเนาที่ปริ้นต์ออก",
+  "printout": "เอกสารที่พิมพ์",
   "selectCamera": "เลือกกล้อง",
   "changeDocumentPath": "เปลี่ยนเส้นทางเอกสาร",
-  "deleteWholeStroke": "ลบเส้นทั้งหมด",
-  "alpha": "แอลฟา",
+  "deleteWholeStroke": "ลบทั้งเส้น",
+  "alpha": "ความทึบแสง",
   "@alpha": {
     "description": "Alpha channel"
   },
@@ -457,8 +457,8 @@
   "selectArea": "เลือกพื้นที่",
   "aspectRatio": "อัตราส่วน",
   "presets": "ค่าที่ตั้งล่วงหน้า",
-  "pagePortrait": "หน้าตั้ง",
-  "pageLandscape": "หน้ากว้าง",
+  "pagePortrait": "หน้าแนวตั้ง",
+  "pageLandscape": "หน้าแนวนอน",
   "square": "จัตุรัส",
   "@square": {
     "description": "Square shape"
@@ -467,10 +467,10 @@
   "@areas": {
     "description": "Areas list"
   },
-  "enterArea": "ป้อนพื้นที่",
+  "enterArea": "เข้าสู่พื้นที่",
   "exitArea": "ออกจากพื้นที่",
   "currentArea": "พื้นที่ปัจจุบัน",
-  "design": "ออกแบบ",
+  "design": "รูปแบบ",
   "@design": {
     "description": "Design mode"
   },
@@ -508,8 +508,8 @@
     "description": "None value"
   },
   "includeArea": "รวมพื้นที่",
-  "verticalAlignment": "การจัดแนวแนวตั้ง",
-  "horizontalAlignment": "การจัดแนวแนวนอน",
+  "verticalAlignment": "จัดแนวตั้ง",
+  "horizontalAlignment": "จัดแนวนอน",
   "top": "บน",
   "@top": {
     "description": "Alignment"
@@ -530,7 +530,7 @@
   "@right": {
     "description": "Alignment"
   },
-  "justify": "จัดชิด",
+  "justify": "จัดเต็มแนว",
   "@justify": {
     "description": "Alignment"
   },
@@ -544,8 +544,8 @@
   "@pdf": {
     "description": "PDF format"
   },
-  "importPdf": "Import PDF",
-  "pdfImportSelectionCount": "{total, plural, =1{{selected} of 1 page selected} other{{selected} of {total} pages selected}}",
+  "importPdf": "นำเข้า PDF",
+  "pdfImportSelectionCount": "{total, plural, =1{เลือก {selected} จาก 1 หน้า} other{เลือก {selected} จาก {total} หน้า}}",
   "@pdfImportSelectionCount": {
     "description": "Number of selected pages out of the total in the PDF import dialog",
     "placeholders": {
@@ -557,7 +557,7 @@
       }
     }
   },
-  "pdfImportCreateExportPreset": "Create export preset",
+  "pdfImportCreateExportPreset": "สร้างค่าที่ตั้งไว้สำหรับส่งออก",
   "selectPages": "เลือกหน้า",
   "recentFiles": "ไฟล์ล่าสุด",
   "start": "เริ่ม",
@@ -591,6 +591,15 @@
   "invertSelection": "กลับการเลือก",
   "errorWhileImporting": "เกิดข้อผิดพลาดขณะนำเข้า",
   "errorWhileImportingContent": "เกิดข้อผิดพลาดขณะนำเข้าไฟล์",
+  "noteNotFound": "ไม่พบบันทึก “{path}”",
+  "@noteNotFound": {
+    "placeholders": {
+      "path": {
+        "type": "String",
+        "example": "Notes/Meeting.bfly"
+      }
+    }
+  },
   "showDetails": "แสดงรายละเอียด",
   "hideDetails": "ซ่อนรายละเอียด",
   "error": "ข้อผิดพลาด",
@@ -613,12 +622,12 @@
   "@url": {
     "description": "URL field"
   },
-  "webDavUrlDescription": "Copy the full WebDAV address from your storage provider. For Nextcloud, open Files settings and copy the WebDAV URL.\n\nExample: https://cloud.example.com/remote.php/dav/files/USERNAME/",
-  "connectionUsernameDescription": "Enter the login name for your WebDAV account. For a Nextcloud URL ending in /files/USERNAME/, use the value shown in place of USERNAME.",
-  "connectionPasswordDescription": "Use your WebDAV password or an app password from your provider. For Nextcloud, open Personal settings → Security, create an app password named Butterfly, and paste it here.",
-  "connectionSyncRootDescription": "Keep the entire documents directory available offline, including its subfolders. For example, enable this to access all your notes without an internet connection.",
-  "deleteConnection": "Delete connection",
-  "deleteConnectionDescription": "Remove the connection \"{name}\" from Butterfly? Files stored in this connection will not be deleted.",
+  "webDavUrlDescription": "คัดลอกที่อยู่ WebDAV แบบเต็มจากผู้ให้บริการพื้นที่เก็บข้อมูล สำหรับ Nextcloud ให้เปิดการตั้งค่าไฟล์แล้วคัดลอก URL ของ WebDAV\n\nhttps://cloud.example.com/remote.php/dav/files/USERNAME/",
+  "connectionUsernameDescription": "ป้อนชื่อผู้ใช้ WebDAV หาก URL ของ Nextcloud ลงท้ายด้วย /files/USERNAME/ ให้ใช้ค่าที่ปรากฏแทน USERNAME",
+  "connectionPasswordDescription": "ใช้รหัสผ่าน WebDAV หรือรหัสผ่านแอปจากผู้ให้บริการ สำหรับ Nextcloud ให้เปิดการตั้งค่าส่วนตัว → ความปลอดภัย สร้างรหัสผ่านแอปชื่อ Butterfly แล้ววางที่นี่",
+  "connectionSyncRootDescription": "เก็บโฟลเดอร์เอกสารและโฟลเดอร์ย่อยทั้งหมดไว้ใช้งานแบบออฟไลน์ เปิดเพื่อเข้าถึงบันทึกทั้งหมดโดยไม่ต้องเชื่อมต่ออินเทอร์เน็ต",
+  "deleteConnection": "ลบการเชื่อมต่อ",
+  "deleteConnectionDescription": "ลบการเชื่อมต่อ “{name}” ออกจาก Butterfly ใช่ไหม ไฟล์ที่เก็บไว้จะไม่ถูกลบ",
   "@deleteConnectionDescription": {
     "placeholders": {
       "name": {
@@ -628,25 +637,28 @@
   },
   "connect": "เชื่อมต่อ",
   "username": "ชื่อผู้ใช้",
+  "encryptedArchive": "ไฟล์ ZIP ที่เข้ารหัส",
+  "incorrectPassword": "รหัสผ่านไม่ถูกต้อง โปรดลองอีกครั้ง",
+  "incorrectArchivePassword": "รหัสผ่านไฟล์ ZIP ไม่ถูกต้อง โปรดลองอีกครั้ง",
   "password": "รหัสผ่าน",
-  "authenticationPassword": "Authentication password",
-  "documentEncryptionPassword": "Document encryption password",
-  "documentEncryptionPasswordDescription": "Choose a separate password to encrypt documents created in this connection. Use the same password on your other devices to open them. Leave empty to keep new documents unencrypted.\n\nExample: use a passphrase you can keep in your password manager.",
-  "documentEncryptionEnabled": "Document encryption enabled",
-  "reauthenticate": "Reauthenticate",
-  "addDocumentEncryptionPassword": "Add document encryption password",
-  "changeDocumentEncryptionPassword": "Change document encryption password",
-  "webNotSupported": "ไม่รองรับเว็บ",
+  "authenticationPassword": "รหัสผ่านยืนยันตัวตน",
+  "documentEncryptionPassword": "รหัสผ่านเข้ารหัสเอกสาร",
+  "documentEncryptionPasswordDescription": "ตั้งรหัสผ่านแยกเพื่อเข้ารหัสเอกสารที่สร้างในการเชื่อมต่อนี้ ใช้รหัสผ่านเดียวกันเพื่อเปิดเอกสารบนอุปกรณ์อื่น เว้นว่างไว้หากไม่ต้องการเข้ารหัสเอกสารใหม่\n\nตัวอย่างเช่น ใช้วลีรหัสผ่านที่เก็บไว้ในตัวจัดการรหัสผ่านได้",
+  "documentEncryptionEnabled": "เปิดใช้การเข้ารหัสเอกสารแล้ว",
+  "reauthenticate": "ยืนยันตัวตนอีกครั้ง",
+  "addDocumentEncryptionPassword": "เพิ่มรหัสผ่านเข้ารหัสเอกสาร",
+  "changeDocumentEncryptionPassword": "เปลี่ยนรหัสผ่านเข้ารหัสเอกสาร",
+  "webNotSupported": "ไม่รองรับในเว็บแอป",
   "advanced": "ขั้นสูง",
-  "symmetric": "Symmetric",
-  "perSide": "Per side",
+  "symmetric": "สมมาตร",
+  "perSide": "แยกแต่ละด้าน",
   "directory": "ไดเรกทอรี",
-  "connectionNameDescription": "Choose a name to recognize this connection in Butterfly. It does not rename any folders on your device or server.\n\nExample: Nextcloud.",
-  "connectionDirectoryDescription": "Choose a base folder inside your WebDAV storage, for example Butterfly. Notes are stored in its Documents subfolder by default. Change the subfolder names under Advanced.",
-  "localConnectionDirectoryDescription": "Choose a base folder on this device with the folder button, or enter its full path, for example /path/to/folder or C:\\path\\to\\folder. Notes are stored in its Documents subfolder by default. Change the subfolder names under Advanced.",
-  "connectionPathDescription": "Choose where to store this type of content. For example, Documents uses a subfolder of the base folder, . uses the base folder itself, and an empty value disables this type. You can also enter a full path. For a local connection without a base folder, each enabled type needs a full path.",
-  "connectionPathRequired": "Choose an absolute base folder, or use absolute paths for the enabled directory types",
-  "connectionAlreadyExists": "A connection with this name already exists. Choose another name",
+  "connectionNameDescription": "ตั้งชื่อการเชื่อมต่อให้จำได้ง่ายใน Butterfly เช่น Nextcloud ชื่อโฟลเดอร์ในอุปกรณ์หรือเซิร์ฟเวอร์จะไม่เปลี่ยน",
+  "connectionDirectoryDescription": "เลือกโฟลเดอร์หลักในพื้นที่เก็บข้อมูล WebDAV เช่น Butterfly โดยปกติบันทึกจะอยู่ในโฟลเดอร์ย่อย Documents เปลี่ยนชื่อโฟลเดอร์ย่อยได้ในส่วนขั้นสูง",
+  "localConnectionDirectoryDescription": "ใช้ปุ่มโฟลเดอร์เพื่อเลือกโฟลเดอร์หลักบนอุปกรณ์นี้ หรือป้อนเส้นทางเต็ม เช่น /path/to/folder หรือ C:\\path\\to\\folder โดยปกติบันทึกจะอยู่ในโฟลเดอร์ย่อย Documents เปลี่ยนชื่อโฟลเดอร์ย่อยได้ในส่วนขั้นสูง",
+  "connectionPathDescription": "เลือกที่จัดเก็บเนื้อหาประเภทนี้ เช่น Documents หมายถึงโฟลเดอร์ย่อย จุด (.) หมายถึงโฟลเดอร์หลัก เว้นว่างเพื่อปิดใช้ประเภทนี้ หรือป้อนเส้นทางเต็ม หากเป็นการเชื่อมต่อในเครื่องที่ไม่มีโฟลเดอร์หลัก ต้องป้อนเส้นทางเต็มของทุกประเภทที่เปิดใช้",
+  "connectionPathRequired": "ระบุเส้นทางสัมบูรณ์ของโฟลเดอร์หลักหรือของโฟลเดอร์แต่ละประเภทที่เปิดใช้",
+  "connectionAlreadyExists": "มีการเชื่อมต่อชื่อนี้แล้ว โปรดเลือกชื่ออื่น",
   "documentsDirectory": "ไดเรกทอรีเอกสาร",
   "templatesDirectory": "ไดเรกทอรีแม่แบบ",
   "errorWhileCreatingConnection": "เกิดข้อผิดพลาดขณะสร้างการเชื่อมต่อ",
@@ -656,9 +668,9 @@
   "@icon": {
     "description": "Icon property"
   },
-  "connectionIconDescription": "Optional URL of an image to use as the connection icon",
-  "chooseConnectionIcon": "Choose image",
-  "invalidConnectionIcon": "Choose a valid image file",
+  "connectionIconDescription": "URL ของรูปภาพที่จะใช้เป็นไอคอนการเชื่อมต่อ (ไม่บังคับ)",
+  "chooseConnectionIcon": "เลือกรูปภาพ",
+  "invalidConnectionIcon": "โปรดเลือกไฟล์รูปภาพที่ถูกต้อง",
   "update": "อัปเดต",
   "@update": {
     "description": "Update action"
@@ -676,39 +688,39 @@
   "checkForUpdatesWarning": "การตรวจสอบการอัปเดตจะเชื่อมต่อกับเว็บไซต์ Butterfly เพื่อดึงข้อมูล",
   "usingLatestStable": "คุณกำลังใช้เวอร์ชันเสถียรล่าสุด",
   "usingLatestNightly": "คุณกำลังใช้รุ่นรายคืนล่าสุด",
-  "copySystemInfo": "Copy system information",
-  "reportBug": "Report a bug",
-  "bugReportPreview": "Review these details and remove private information from the logs. Included details will be sent in the URL to Linwood and GitHub.",
-  "withoutSystemInfo": "Open without details",
-  "includeSystemInfo": "Include details",
+  "copySystemInfo": "คัดลอกข้อมูลระบบ",
+  "reportBug": "รายงานข้อผิดพลาด",
+  "bugReportPreview": "ตรวจสอบรายละเอียดและลบข้อมูลส่วนตัวออกจากบันทึกเหตุการณ์ รายละเอียดที่แนบจะส่งผ่าน URL ไปยัง Linwood และ GitHub",
+  "withoutSystemInfo": "เปิดโดยไม่แนบรายละเอียด",
+  "includeSystemInfo": "แนบรายละเอียด",
   "currentVersion": "เวอร์ชันปัจจุบัน",
   "updateNow": "อัปเดตตอนนี้",
   "shape": "รูปร่าง",
   "@shape": {
     "description": "Shape tool"
   },
-  "table": "Table",
+  "table": "ตาราง",
   "@table": {
     "description": "Table tool and element"
   },
-  "rows": "Rows",
-  "columns": "Columns",
-  "row": "Row",
-  "column": "Column",
-  "insertRowBefore": "Insert row before",
-  "insertRowAfter": "Insert row after",
-  "insertColumnBefore": "Insert column before",
-  "insertColumnAfter": "Insert column after",
-  "deleteRow": "Delete row",
-  "deleteColumn": "Delete column",
-  "cellColor": "Cell color",
-  "cellBorders": "Cell borders",
-  "cellBorder": "Cell border",
-  "horizontalBorder": "Horizontal border",
-  "verticalBorder": "Vertical border",
-  "rowHeight": "Row height",
-  "columnWidth": "Column width",
-  "border": "Border",
+  "rows": "แถว",
+  "columns": "คอลัมน์",
+  "row": "แถว",
+  "column": "คอลัมน์",
+  "insertRowBefore": "แทรกแถวด้านบน",
+  "insertRowAfter": "แทรกแถวด้านล่าง",
+  "insertColumnBefore": "แทรกคอลัมน์ด้านซ้าย",
+  "insertColumnAfter": "แทรกคอลัมน์ด้านขวา",
+  "deleteRow": "ลบแถว",
+  "deleteColumn": "ลบคอลัมน์",
+  "cellColor": "สีเซลล์",
+  "cellBorders": "เส้นขอบเซลล์",
+  "cellBorder": "ขอบเซลล์",
+  "horizontalBorder": "เส้นขอบแนวนอน",
+  "verticalBorder": "เส้นขอบแนวตั้ง",
+  "rowHeight": "ความสูงแถว",
+  "columnWidth": "ความกว้างคอลัมน์",
+  "border": "เส้นขอบ",
   "circle": "วงกลม",
   "@circle": {
     "description": "Shape type"
@@ -730,7 +742,7 @@
   "topRight": "บนขวา",
   "bottomLeft": "ล่างซ้าย",
   "bottomRight": "ล่างขวา",
-  "zoomPosition": "Camera controls position",
+  "zoomPosition": "ตำแหน่งตัวควบคุมมุมมอง",
   "@zoomPosition": {
     "description": "Choose where the zoom controls appear"
   },
@@ -749,10 +761,10 @@
   "@conflict": {
     "description": "Conflict status"
   },
-  "keepLocal": "เก็บในเครื่อง",
-  "keepConnection": "เก็บจากการเชื่อมต่อ",
-  "keepBoth": "เก็บทั้งสอง",
-  "forAll": "สำหรับทั้งหมด",
+  "keepLocal": "เก็บเวอร์ชันในเครื่อง",
+  "keepConnection": "เก็บเวอร์ชันจากการเชื่อมต่อ",
+  "keepBoth": "เก็บทั้งสองเวอร์ชัน",
+  "forAll": "ใช้กับทุกรายการ",
   "fileConflict": "{file} ใน {connection} มีความขัดแย้ง",
   "@fileConflict": {
     "placeholders": {
@@ -770,54 +782,54 @@
   "@offline": {
     "description": "Offline status"
   },
-  "localLatest": "ล่าสุดในเครื่อง",
-  "connectionLatest": "ล่าสุดจากการเชื่อมต่อ",
+  "localLatest": "เวอร์ชันในเครื่องใหม่กว่า",
+  "connectionLatest": "เวอร์ชันจากการเชื่อมต่อใหม่กว่า",
   "path": "เส้นทาง",
   "@path": {
     "description": "Path property"
   },
   "folderSynced": "ซิงค์โฟลเดอร์แล้ว",
-  "syncRootDirectory": "ไดเรกทอรีหลักสำหรับซิงค์",
-  "stylus": "Stylus",
-  "penOnlyInput": "Stylus only input",
+  "syncRootDirectory": "ซิงค์ไดเรกทอรีหลัก",
+  "stylus": "ปากกาสไตลัส",
+  "penOnlyInput": "ใช้เฉพาะปากกาสไตลัส",
   "@penOnlyInput": {
     "description": "Setting to enable stylus only input mode"
   },
-  "penOnlyInputAutoDescription": "Automatically enables stylus-only mode when a stylus is detected. This setting only lasts for the current session.",
-  "penOnlyInputOnDescription": "Always reject touch and mouse input, only accept stylus input.",
-  "penOnlyInputOffDescription": "Accept all input types including touch, mouse, and stylus.",
-  "automatic": "Automatic",
-  "alwaysOn": "Always on",
-  "alwaysOff": "Always off",
-  "showPenOnlyToggle": "Show stylus only toggle",
+  "penOnlyInputAutoDescription": "เปิดโหมดใช้เฉพาะปากกาสไตลัสเมื่อตรวจพบปากกา มีผลเฉพาะเซสชันนี้",
+  "penOnlyInputOnDescription": "รับเฉพาะการป้อนด้วยปากกาสไตลัส ไม่รับการสัมผัสหรือเมาส์",
+  "penOnlyInputOffDescription": "รับการป้อนข้อมูลทุกแบบ ทั้งการสัมผัส เมาส์ และปากกาสไตลัส",
+  "automatic": "อัตโนมัติ",
+  "alwaysOn": "เปิดเสมอ",
+  "alwaysOff": "ปิดเสมอ",
+  "showPenOnlyToggle": "แสดงสวิตช์ใช้เฉพาะปากกาสไตลัส",
   "@showPenOnlyToggle": {
     "description": "Setting to show stylus only toggle button when stylus is detected"
   },
-  "inputGestures": "การทำท่าทางอินพุต",
-  "inputGesturesDescription": "Lets you move and zoom the canvas with touch gestures, even while a drawing tool is selected.",
-  "nativeTitleBar": "แถบหัวเรื่องเริ่มต้น",
-  "mode": "Mode",
+  "inputGestures": "ท่าทางสัมผัส",
+  "inputGesturesDescription": "เลื่อนและซูมผืนผ้าใบด้วยท่าทางสัมผัสได้แม้เลือกเครื่องมือวาดอยู่",
+  "nativeTitleBar": "แถบชื่อหน้าต่างของระบบ",
+  "mode": "โหมด",
   "syncMode": "โหมดซิงค์",
   "connection": "การเชื่อมต่อ",
   "always": "เสมอ",
   "@always": {
     "description": "Frequency"
   },
-  "noMobile": "ไม่ใช้งานบนมือถือ",
-  "syncModeAlwaysDescription": "Syncs remote files automatically whenever they change.",
-  "syncModeNoMobileDescription": "Syncs automatically except on mobile devices, which can reduce mobile data usage.",
+  "noMobile": "ไม่ใช้เน็ตมือถือ",
+  "syncModeAlwaysDescription": "ซิงค์ไฟล์ระยะไกลโดยอัตโนมัติเมื่อมีการเปลี่ยนแปลง",
+  "syncModeNoMobileDescription": "ซิงค์อัตโนมัติ ยกเว้นเมื่อใช้ข้อมูลมือถือ",
   "manual": "ด้วยตนเอง",
   "@manual": {
     "description": "Manual mode"
   },
-  "syncModeManualDescription": "Only syncs when you start it yourself.",
+  "syncModeManualDescription": "ซิงค์เมื่อคุณสั่งเท่านั้น",
   "search": "ค้นหา",
-  "searchDocument": "Search this document",
-  "searchDocumentHelp": "Find pages, text, areas, waypoints, and tools.",
-  "searchNoResults": "No results found",
-  "searchNoResultsHelp": "Try a different word or phrase.",
-  "searchFailed": "Search couldn't be completed",
-  "searchFailedHelp": "Try searching again.",
+  "searchDocument": "ค้นหาในเอกสารนี้",
+  "searchDocumentHelp": "ค้นหาหน้า ข้อความ พื้นที่ จุดทางผ่าน และเครื่องมือ",
+  "searchNoResults": "ไม่พบผลลัพธ์",
+  "searchNoResultsHelp": "ลองใช้คำหรือวลีอื่น",
+  "searchFailed": "ค้นหาไม่สำเร็จ",
+  "searchFailedHelp": "ลองค้นหาอีกครั้ง",
   "@search": {
     "description": "Search action"
   },
@@ -837,7 +849,7 @@
   "@element": {
     "description": "Element object"
   },
-  "painter": "นักวาด",
+  "painter": "เครื่องมือวาด",
   "@painter": {
     "description": "Painter object"
   },
@@ -850,8 +862,8 @@
     "description": "Note object"
   },
   "packs": "แพ็ก",
-  "textures": "Textures",
-  "fonts": "Fonts",
+  "textures": "พื้นผิว",
+  "fonts": "แบบอักษร",
   "@packs": {
     "description": "Asset pack"
   },
@@ -891,8 +903,8 @@
     "description": "Input device"
   },
   "shortcuts": "คีย์ลัด",
-  "repeatedTapShortcuts": "Double and triple taps",
-  "repeatedTapShortcutsDescription": "Assigning any shortcut in this section can delay normal taps and the start of drawing for its matching input while Butterfly checks for more taps. Moving far enough resumes normal input without waiting for the tap timeout. Set both double- and triple-tap shortcuts for that input to None to remove this delay.",
+  "repeatedTapShortcuts": "แตะสองครั้งและสามครั้ง",
+  "repeatedTapShortcutsDescription": "เมื่อตั้งทางลัด Butterfly จะรอการแตะเพิ่มสำหรับวิธีป้อนนั้น จึงอาจตอบสนองต่อการแตะปกติหรือเริ่มวาดช้าลง เมื่อเลื่อนไปไกลพอจะกลับมาทำงานทันที หากไม่ต้องการให้รอ ให้เลือกไม่มีสำหรับทั้งการแตะสองครั้งและสามครั้ง",
   "middle": "กลาง",
   "@middle": {
     "description": "Mouse button"
@@ -907,10 +919,10 @@
   },
   "activeTool": "เครื่องมือที่ใช้งาน",
   "activeToolDescription": "ใช้เครื่องมือที่เลือกบนแถบเครื่องมือ",
-  "handTool": "เครื่องมือมือ",
+  "handTool": "เครื่องมือรูปมือ",
   "handToolDescription": "ลากเพื่อเลื่อนผืนผ้าใบ",
   "toolOnToolbar": "เครื่องมือเฉพาะบนแถบเครื่องมือ",
-  "toolOnToolbarDescription": "ใช้เครื่องมือที่ตำแหน่งระบุบนแถบเครื่องมือ นับจากซ้าย",
+  "toolOnToolbarDescription": "ใช้เครื่องมือ ณ ตำแหน่งที่ระบุบนแถบเครื่องมือ โดยนับจากซ้าย",
   "toolOnToolbarShort": "ตำแหน่งแถบเครื่องมือ: {display_position}",
   "@toolOnToolbarShort": {
     "placeholders": {
@@ -968,10 +980,10 @@
     "description": "Scope property"
   },
   "noPacks": "ขณะนี้ไม่มีแพ็กที่ใช้งานได้",
-  "components": "คอมโพเนนต์",
+  "components": "ส่วนประกอบ",
   "waypoint": "จุดทางผ่าน",
   "actions": "การกระทำ",
-  "painters": "นักวาด",
+  "painters": "เครื่องมือวาด",
   "breakingChangesTitle": "การเปลี่ยนแปลงที่ไม่เข้ากัน",
   "breakingChangesMessage": "มีการเปลี่ยนแปลงที่ไม่เข้ากันในเวอร์ชันนี้ โปรดอ่านบันทึกการเปลี่ยนแปลงก่อนอัปเดต เวอร์ชันไฟล์ปัจจุบันคือ {version} และเวอร์ชันใหม่คือ {newVersion}",
   "@breakingChangesMessage": {
@@ -993,16 +1005,16 @@
   "paragraph": "ย่อหน้า",
   "fontFamily": "ฟอนต์",
   "smoothing": "ความเรียบ",
-  "streamline": "เส้นเรียว",
+  "streamline": "การรักษาเสถียรภาพของเส้น",
   "presentation": "การนำเสนอ",
-  "simple": "Simple",
-  "createPresentation": "Create presentation",
-  "addSlide": "Add new slide",
-  "updateSlide": "Update slide",
-  "deleteSlide": "Delete slide",
-  "transitionDuration": "Transition duration",
-  "transitionDurationDescription": "How long the camera takes to move to the next slide. On the last slide, this is used when you add a new one.",
-  "transitionDurationValue": "{seconds}s transition",
+  "simple": "แบบเรียบง่าย",
+  "createPresentation": "สร้างงานนำเสนอ",
+  "addSlide": "เพิ่มสไลด์ใหม่",
+  "updateSlide": "อัปเดตสไลด์",
+  "deleteSlide": "ลบสไลด์",
+  "transitionDuration": "ระยะเวลาเปลี่ยนสไลด์",
+  "transitionDurationDescription": "เวลาที่ใช้เลื่อนมุมมองไปยังสไลด์ถัดไป สำหรับสไลด์สุดท้ายจะใช้เมื่อเพิ่มสไลด์ใหม่",
+  "transitionDurationValue": "เปลี่ยนใน {seconds} วินาที",
   "@transitionDurationValue": {
     "placeholders": {
       "seconds": {
@@ -1010,13 +1022,13 @@
       }
     }
   },
-  "configureKeyframe": "Configure keyframe",
-  "addKeyframe": "Add keyframe here",
-  "updateKeyframe": "Update from current camera",
-  "deleteKeyframe": "Delete keyframe",
-  "markAsSlide": "Mark as slide",
-  "removeSlideMarker": "Remove slide marker",
-  "frameValue": "Frame {frame}",
+  "configureKeyframe": "ตั้งค่าคีย์เฟรม",
+  "addKeyframe": "เพิ่มคีย์เฟรมที่นี่",
+  "updateKeyframe": "อัปเดตจากมุมมองปัจจุบัน",
+  "deleteKeyframe": "ลบคีย์เฟรม",
+  "markAsSlide": "ทำเครื่องหมายเป็นสไลด์",
+  "removeSlideMarker": "นำเครื่องหมายสไลด์ออก",
+  "frameValue": "เฟรม {frame}",
   "@frameValue": {
     "placeholders": {
       "frame": {
@@ -1024,7 +1036,7 @@
       }
     }
   },
-  "keyframeAtFrame": "Keyframe · Frame {frame}",
+  "keyframeAtFrame": "คีย์เฟรม · เฟรม {frame}",
   "@keyframeAtFrame": {
     "placeholders": {
       "frame": {
@@ -1032,7 +1044,7 @@
       }
     }
   },
-  "slideAtFrame": "Slide {slide} · Frame {frame}",
+  "slideAtFrame": "สไลด์ {slide} · เฟรม {frame}",
   "@slideAtFrame": {
     "placeholders": {
       "slide": {
@@ -1043,7 +1055,7 @@
       }
     }
   },
-  "slideOf": "Slide {current} of {total}",
+  "slideOf": "สไลด์ {current} จาก {total}",
   "@slideOf": {
     "placeholders": {
       "current": {
@@ -1058,7 +1070,7 @@
   "clearStyle": "ล้างสไตล์",
   "unknownImportType": "ประเภทการนำเข้าไม่รู้จัก",
   "sureImportTemplate": "คุณแน่ใจว่าต้องการนำเข้าแม่แบบหรือไม่?",
-  "frame": "กรอบ",
+  "frame": "เฟรม",
   "@frame": {
     "description": "Frame object"
   },
@@ -1070,7 +1082,7 @@
   "@video": {
     "description": "Video object"
   },
-  "fps": "FPS",
+  "fps": "เฟรมต่อวินาที",
   "@fps": {
     "description": "Frames per second"
   },
@@ -1079,10 +1091,10 @@
   "nextSlide": "สไลด์ถัดไป",
   "nextSlideDescription": "ปัดไปทางขวาหรือกดปุ่มลูกศรขวาเพื่อไปยังสไลด์ถัดไป",
   "previousSlide": "สไลด์ก่อนหน้า",
-  "previousSlideDescription": "ปัดไปทางซ้ายหรือลูกศรซ้ายเพื่อกลับไปยังสไลด์ก่อนหน้า",
+  "previousSlideDescription": "ปัดไปทางซ้ายหรือกดปุ่มลูกศรซ้ายเพื่อกลับไปยังสไลด์ก่อนหน้า",
   "exitPresentation": "ออกจากการนำเสนอ",
   "exitPresentationDescription": "กดปุ่ม Escape หรือปัดลงเพื่อออกจากการนำเสนอ",
-  "pausePresentation": "หยุดชั่วคราวการนำเสนอ",
+  "pausePresentation": "หยุดการนำเสนอชั่วคราว",
   "pausePresentationDescription": "แตะที่หน้าจอหรือกด Space เพื่อหยุดหรือดำเนินการนำเสนอต่อ",
   "keyframe": "คีย์เฟรม",
   "endOfPresentation": "คุณได้ไปถึงจุดสิ้นสุดของการนำเสนอ",
@@ -1110,8 +1122,8 @@
     "description": "Link object"
   },
   "checkbox": "ช่องเลือก",
-  "deleted": "ถูกลบ",
-  "emphasis": "เน้น",
+  "deleted": "ขีดฆ่า",
+  "emphasis": "ตัวเอียง",
   "listBullet": "รายการหัวข้อย่อย",
   "strong": "ตัวหนา",
   "@strong": {
@@ -1127,11 +1139,12 @@
     "description": "Files list"
   },
   "sortBy": "จัดเรียงตาม",
-  "location": "ตำแหน่ง",
+  "sortByName": "เรียงตามชื่อ",
+  "location": "เส้นทาง",
   "whatsNew": "มีอะไรใหม่?",
   "unstar": "ยกเลิกติดดาว",
   "star": "ติดดาว",
-  "goUp": "เลื่อนขึ้น",
+  "goUp": "ขึ้นหนึ่งระดับ",
   "created": "สร้างเมื่อ",
   "@created": {
     "description": "Date property"
@@ -1144,18 +1157,18 @@
   "noTemplates": "ขณะนี้ไม่มีแม่แบบใดๆ",
   "importCorePack": "นำเข้าแพ็กหลัก",
   "importCorePackDescription": "นำเข้าแพ็กหลักที่มีแอสเซ็ตพื้นฐานทั้งหมดเพื่อเริ่มต้น การดำเนินการนี้จะเขียนทับแพ็กหลักปัจจุบัน",
-  "never": "ไม่เคย",
+  "never": "ไม่เลย",
   "@never": {
     "description": "Frequency"
   },
   "onlyOnUpdates": "เฉพาะเมื่ออัปเดต",
   "visibility": "การมองเห็น",
   "captureThumbnail": "จับภาพย่อ",
-  "autoThumbnail": "Update thumbnail on close",
-  "autoThumbnailDescription": "Capture the last active page when you close this document. Manually capturing a thumbnail turns this off.",
-  "automaticThumbnailFraming": "Automatic thumbnail framing",
-  "wholePageContent": "Whole page content",
-  "lastViewport": "Last viewport",
+  "autoThumbnail": "อัปเดตภาพย่อเมื่อปิด",
+  "autoThumbnailDescription": "สร้างภาพย่อจากหน้าที่ใช้งานล่าสุดเมื่อปิดเอกสาร หากจับภาพย่อเองจะปิดตัวเลือกนี้",
+  "automaticThumbnailFraming": "ขอบเขตภาพย่ออัตโนมัติ",
+  "wholePageContent": "เนื้อหาทั้งหน้า",
+  "lastViewport": "มุมมองล่าสุด",
   "capturedThumbnail": "จับภาพย่อสำเร็จ",
   "chooseLabelMode": "เลือกโหมดป้าย",
   "foreground": "พื้นหน้า",
@@ -1173,15 +1186,15 @@
   "@arrange": {
     "description": "Arrange menu"
   },
-  "bringToFront": "นำไปข้างหน้า",
-  "sendToBack": "ส่งไปข้างหลัง",
-  "bringForward": "นำขึ้นข้างหน้า",
-  "sendBackward": "ส่งถอยหลัง",
+  "bringToFront": "นำมาไว้หน้าสุด",
+  "sendToBack": "ส่งไปไว้หลังสุด",
+  "bringForward": "เลื่อนมาข้างหน้าหนึ่งระดับ",
+  "sendBackward": "เลื่อนไปข้างหลังหนึ่งระดับ",
   "rotation": "การหมุน",
-  "rotationStep": "Rotation step",
-  "zoomStep": "Zoom step",
-  "zoomStepDescription": "Amount used by the zoom in and zoom out keyboard shortcuts. Continuous zoom gestures use their own sensitivity setting.",
-  "direction": "Direction",
+  "rotationStep": "ขั้นการหมุน",
+  "zoomStep": "ขั้นการซูม",
+  "zoomStepDescription": "ระดับการซูมเข้าหรือออกด้วยแป้นพิมพ์ลัด ท่าทางซูมต่อเนื่องใช้การตั้งค่าความไวแยกต่างหาก",
+  "direction": "ทิศทาง",
   "onlyAvailableLargerScreen": "ใช้ได้เฉพาะบนหน้าจอขนาดใหญ่",
   "toolbarPosition": "ตำแหน่งแถบเครื่องมือ",
   "@toolbarPosition": {
@@ -1191,13 +1204,13 @@
   "@rotate": {
     "description": "Rotate action"
   },
-  "rotateLeft": "Rotate left",
-  "rotateRight": "Rotate right",
+  "rotateLeft": "หมุนซ้าย",
+  "rotateRight": "หมุนขวา",
   "spacer": "ตัวเว้นวรรค",
   "@spacer": {
     "description": "Spacer element"
   },
-  "navigationRail": "รางนำทาง",
+  "navigationRail": "แถบนำทาง",
   "@navigationRail": {
     "description": "Show a navigation rail on wider screens"
   },
@@ -1215,11 +1228,11 @@
   },
   "ascending": "เรียงจากน้อยไปมาก",
   "descending": "เรียงจากมากไปน้อย",
-  "imageScale": "สเกลรูปภาพ",
-  "pdfScale": "PDF scale",
-  "svgScale": "SVG scale",
-  "noImageSelected": "No image selected",
-  "noSvgSelected": "No SVG selected",
+  "imageScale": "มาตราส่วนรูปภาพ",
+  "pdfScale": "มาตราส่วน PDF",
+  "svgScale": "มาตราส่วน SVG",
+  "noImageSelected": "ยังไม่ได้เลือกรูปภาพ",
+  "noSvgSelected": "ยังไม่ได้เลือก SVG",
   "select": "เลือก",
   "@select": {
     "description": "Select action"
@@ -1232,7 +1245,7 @@
   "@texture": {
     "description": "Texture property"
   },
-  "platformTheme": "ธีมแพลตฟอร์ม",
+  "platformTheme": "เค้าโครงส่วนติดต่อ",
   "@platformTheme": {
     "description": "Choose whether the app follows the system, desktop, or mobile layout"
   },
@@ -1240,7 +1253,7 @@
   "@desktop": {
     "description": "Platform"
   },
-  "mobile": "มือถือ",
+  "mobile": "อุปกรณ์เคลื่อนที่",
   "@mobile": {
     "description": "Platform"
   },
@@ -1248,7 +1261,7 @@
   "@surface": {
     "description": "Surface tool"
   },
-  "pattern": "รูปแบบ",
+  "pattern": "ลวดลาย",
   "@pattern": {
     "description": "Pattern property"
   },
@@ -1263,22 +1276,22 @@
   "@collaboration": {
     "description": "Allow multiple people to edit the same note together"
   },
-  "collaborationOptions": "Collaboration options",
-  "collaborationOptionsDescription": "Choose the default options for new collaboration sessions.",
-  "saveForCurrentSession": "Save for this session",
-  "saveAsDefault": "Save as default",
-  "syncToolbar": "Sync toolbar",
-  "syncToolbarDescription": "Keep the toolbar in sync with other collaborators.",
-  "syncCurrentPage": "Sync current page",
-  "syncCurrentPageDescription": "Switch pages together so everyone stays on the same page.",
-  "syncCurrentArea": "Sync current area",
-  "syncCurrentAreaDescription": "Switch areas together so everyone stays in the same area. Requires syncing the current page.",
-  "showCursor": "Show collaborator cursors",
-  "showCursorDescription": "See where other collaborators are pointing on the canvas.",
-  "showTemporary": "Show live previews",
-  "showTemporaryDescription": "See other collaborators' strokes and edits as they work, before they finish. Can impact performance on slower devices or connections.",
-  "webRtc": "Web RTC",
-  "webSocket": "Web Socket",
+  "collaborationOptions": "ตัวเลือกการทำงานร่วมกัน",
+  "collaborationOptionsDescription": "เลือกค่าเริ่มต้นสำหรับเซสชันการทำงานร่วมกันใหม่",
+  "saveForCurrentSession": "บันทึกสำหรับเซสชันนี้",
+  "saveAsDefault": "บันทึกเป็นค่าเริ่มต้น",
+  "syncToolbar": "ซิงค์แถบเครื่องมือ",
+  "syncToolbarDescription": "ทำให้แถบเครื่องมือของทุกคนตรงกัน",
+  "syncCurrentPage": "ซิงค์หน้าปัจจุบัน",
+  "syncCurrentPageDescription": "เมื่อเปลี่ยนหน้า ทุกคนจะไปที่หน้าเดียวกัน",
+  "syncCurrentArea": "ซิงค์พื้นที่ปัจจุบัน",
+  "syncCurrentAreaDescription": "ทุกคนจะเปลี่ยนไปยังพื้นที่เดียวกัน ต้องเปิดการซิงค์หน้าปัจจุบัน",
+  "showCursor": "แสดงตัวชี้ของผู้ร่วมงาน",
+  "showCursorDescription": "ดูว่าผู้ร่วมงานชี้ที่ใดบนผืนผ้าใบ",
+  "showTemporary": "แสดงตัวอย่างแบบเรียลไทม์",
+  "showTemporaryDescription": "ดูเส้นและการแก้ไขของผู้อื่นขณะทำงานก่อนเสร็จ อาจกระทบประสิทธิภาพหากอุปกรณ์หรือการเชื่อมต่อช้า",
+  "webRtc": "WebRTC",
+  "webSocket": "WebSocket",
   "iceServer": "เซิร์ฟเวอร์ ICE",
   "port": "พอร์ต",
   "@port": {
@@ -1305,7 +1318,7 @@
   "@lasso": {
     "description": "Lasso tool"
   },
-  "hideUI": "ซ่อน UI",
+  "hideUI": "ซ่อนส่วนติดต่อผู้ใช้",
   "density": "ความหนาแน่น",
   "@density": {
     "description": "Choose how compact the interface should be"
@@ -1354,22 +1367,22 @@
   "@dav": {
     "description": "WebDAV"
   },
-  "eyeDropper": "หยดสี",
+  "eyeDropper": "ตัวดูดสี",
   "users": "ผู้ใช้",
   "@users": {
     "description": "Users list"
   },
   "experiments": "ทดลอง",
-  "experimentsWarning": "คุณสมบัติเหล่านี้เป็นการทดลองและอาจเปลี่ยนแปลงเสียหายหายไปได้ตลอดเวลา การเปิดใช้งานอาจทำให้เกิดความไม่เสถียรหรือสูญหายของข้อมูล โปรดระมัดระวัง และแจ้งบั๊กที่พบ",
+  "experimentsWarning": "ฟีเจอร์เหล่านี้อยู่ระหว่างทดลองและอาจเปลี่ยนแปลง หยุดทำงาน หรือถูกนำออกได้ทุกเมื่อ การเปิดใช้อาจทำให้แอปไม่เสถียรหรือข้อมูลสูญหาย โปรดใช้อย่างระมัดระวังและรายงานข้อผิดพลาดที่พบ",
   "address": "ที่อยู่",
   "@address": {
     "description": "Address property"
   },
-  "spreadToPages": "กระจายไปยังหลายหน้า",
+  "spreadToPages": "แยกเป็นหลายหน้า",
   "rootDirectorySpecifiedDescription": "ได้กำหนดไดเรกทอรีหลักแล้ว เส้นทางไดเรกทอรีขั้นสูงทั้งหมดจะสัมพันธ์กับไดเรกทอรีนี้ หากต้องการปิดประเภทไดเรกทอรีนี้ ให้ปล่อยว่างไว้",
   "rootDirectoryNotSpecifiedDescription": "ยังไม่ได้กำหนดไดเรกทอรีหลัก จึงต้องกำหนดชื่อ เส้นทางไดเรกทอรีขั้นสูงทั้งหมดจะเป็นเส้นทางสมบูรณ์ หากต้องการปิดประเภทไดเรกทอรีนี้ ให้ปล่อยว่างไว้",
   "unsecureConnectionTitle": "การเชื่อมต่อไม่ปลอดภัย",
-  "unsecureConnectionMessage": "การเชื่อมต่อไม่ปลอดภัย ซึ่งอาจเป็นความเสี่ยงด้านความปลอดภัย โปรดดำเนินการต่อก็ต่อเมื่อคุณไว้วางใจการเชื่อมต่อ รหัสลายนิ้วมือ sha1 คือ {fingerprint}",
+  "unsecureConnectionMessage": "การเชื่อมต่อไม่ปลอดภัย โปรดดำเนินการต่อเมื่อเชื่อถือการเชื่อมต่อนี้เท่านั้น ลายนิ้วมือ SHA-1 คือ {fingerprint}",
   "@unsecureConnectionMessage": {
     "placeholders": {
       "fingerprint": {
@@ -1378,20 +1391,20 @@
       }
     }
   },
-  "continueAnyway": "ดำเนินการต่ออย่างไรก็ตาม",
-  "zoomControl": "Camera controls",
+  "continueAnyway": "ยังคงดำเนินการต่อ",
+  "zoomControl": "ตัวควบคุมมุมมอง",
   "@zoomControl": {
     "description": "Show zoom controls in the canvas view"
   },
-  "showThumbnails": "Show thumbnails",
+  "showThumbnails": "แสดงภาพย่อ",
   "@showThumbnails": {
     "description": "Show thumbnails for notes in the file list"
   },
-  "showNavigatorPreviews": "Show navigator previews",
+  "showNavigatorPreviews": "แสดงตัวอย่างในตัวนำทาง",
   "@showNavigatorPreviews": {
     "description": "Show cached preview thumbnails in the areas and pages navigators"
   },
-  "showNavigatorPreviewsDescription": "Show cached preview thumbnails in the areas and pages navigators",
+  "showNavigatorPreviewsDescription": "แสดงภาพย่อที่เก็บในแคชในตัวนำทางพื้นที่และหน้า",
   "highContrast": "คอนทราสต์สูง",
   "@highContrast": {
     "description": "Use stronger contrast in the app theme"
@@ -1421,15 +1434,15 @@
   },
   "addAll": "เพิ่มทั้งหมด",
   "onlyCurrentPage": "เฉพาะหน้าปัจจุบัน",
-  "smoothNavigation": "การนำทางเรียบ",
+  "smoothNavigation": "การนำทางที่ลื่นไหล",
   "@smoothNavigation": {
     "description": "Reduce the amount of rendering work while navigating"
   },
-  "edgePanAreaSwitching": "Edge pan area switching",
+  "edgePanAreaSwitching": "เปลี่ยนพื้นที่เมื่อเลื่อนถึงขอบ",
   "@edgePanAreaSwitching": {
     "description": "Switch areas when you pan near the edge of the canvas"
   },
-  "useAndroidSaf": "Use Android SAF",
+  "useAndroidSaf": "ใช้ Android SAF",
   "exact": "แม่นยำ",
   "@exact": {
     "description": "Exact match"
@@ -1443,7 +1456,7 @@
     "description": "Set how many rows the toolbar can use"
   },
   "pointerTest": "ทดสอบตัวชี้",
-  "pressure": "ความดัน",
+  "pressure": "แรงกด",
   "small": "เล็ก",
   "@small": {
     "description": "Size value"
@@ -1480,8 +1493,8 @@
   "homeScreen": "หน้าจอหลัก",
   "lastNote": "บันทึกล่าสุด",
   "newNote": "บันทึกใหม่",
-  "moveToLayer": "Move to layer",
-  "createLayer": "Create layer",
+  "moveToLayer": "ย้ายไปยังเลเยอร์",
+  "createLayer": "สร้างเลเยอร์",
   "merge": "รวม",
   "@merge": {
     "description": "Merge action"
@@ -1510,16 +1523,16 @@
   "colorToolbar": "แถบเครื่องมือสี",
   "yesButShowButtons": "ใช่ แต่แสดงปุ่ม",
   "optionsPanelPosition": "ตำแหน่งแผงตัวเลือก",
-  "hideDuration": "ซ่อนระยะเวลา",
+  "hideDuration": "ระยะเวลาที่ใช้ในการจางหาย",
   "animation": "แอนิเมชัน",
   "performance": "ประสิทธิภาพ",
   "performanceDescription": "ปรับแต่งเพื่อความเร็วและการใช้งานหน่วยความจำ ส่วนที่มองเห็นได้ของบันทึกเท่านั้นที่จะถูกแปลงเป็นภาพ",
   "normalDescription": "สร้างสมดุลระหว่างคุณภาพและประสิทธิภาพ โดยแปลงเป็นภาพครอบคลุมพื้นที่ที่มองเห็นได้ 1.5 เท่า ช่วยให้การเลื่อนมีความเรียบเนียนมากขึ้น",
   "high": "สูง",
-  "highDescription": "Maximizes quality at the cost of performance. Bakes an image covering 2 times the visible area, ensuring seamless rendering even during rapid scrolling or zooming.",
-  "extendedSliderRange": "Extended range",
-  "imageCacheSize": "Image cache size",
-  "imageCacheSizeDescription": "Limits the memory used to cache images per document. A larger cache can make scrolling smoother. Automatic uses the device’s RAM to choose a limit.",
+  "highDescription": "เน้นคุณภาพสูงสุดโดยแลกกับประสิทธิภาพ เก็บภาพขนาดสองเท่าของพื้นที่ที่มองเห็นเพื่อให้เลื่อนหรือซูมได้ลื่นไหลแม้เคลื่อนไหวเร็ว",
+  "extendedSliderRange": "ช่วงที่ขยาย",
+  "imageCacheSize": "ขนาดแคชรูปภาพ",
+  "imageCacheSizeDescription": "จำกัดหน่วยความจำที่ใช้เก็บแคชรูปภาพต่อเอกสาร แคชที่ใหญ่ขึ้นอาจช่วยให้เลื่อนลื่นไหลขึ้น โหมดอัตโนมัติจะกำหนดขีดจำกัดตาม RAM ของอุปกรณ์",
   "renderResolution": "ความละเอียดการเรนเดอร์",
   "translate": "แปล",
   "@translate": {
@@ -1532,7 +1545,7 @@
   "unencrypt": "ถอดรหัส",
   "encrypt": "เข้ารหัส",
   "encryptWarning": "สิ่งนี้จะเข้ารหัสเอกสาร คุณจะต้องจำรหัสผ่านเพื่อถอดรหัส",
-  "unencryptWarning": "สิ่งนี้จะถอดรหัสเอกสาร รหัสผ่านจะถูกลบและทุกคนที่เข้าถึงจะสามารถเปิดได้",
+  "unencryptWarning": "ระบบจะถอดรหัสเอกสารและนำรหัสผ่านออก ทุกคนที่มีสิทธิ์เข้าถึงไฟล์จะเปิดเอกสารได้",
   "confirmPassword": "ยืนยันรหัสผ่าน",
   "passwordMismatch": "รหัสผ่านไม่ตรงกัน",
   "action": "การกระทำ",
@@ -1544,22 +1557,22 @@
   "@offset": {
     "description": "Offset property"
   },
-  "end": "End",
-  "radius": "Radius",
-  "focalPoint": "Focal point",
-  "useOffCenterStartPoint": "Use an off-center start point",
-  "focal": "Focal",
-  "focalRadius": "Focal radius",
-  "colorStops": "Color stops",
-  "addStop": "Add stop",
+  "end": "สิ้นสุด",
+  "radius": "รัศมี",
+  "focalPoint": "จุดโฟกัส",
+  "useOffCenterStartPoint": "ใช้จุดเริ่มต้นที่ไม่อยู่กึ่งกลาง",
+  "focal": "ตำแหน่งจุดโฟกัส",
+  "focalRadius": "รัศมีจุดโฟกัส",
+  "colorStops": "จุดสี",
+  "addStop": "เพิ่มจุดสี",
   "positionDependent": "ขึ้นกับตำแหน่ง",
   "flipHorizontal": "พลิกแนวนอน",
   "flipVertical": "พลิกแนวตั้ง",
-  "grayscale": "ขาวดำ",
+  "grayscale": "ระดับสีเทา",
   "moveOnGesture": "เลื่อนด้วยท่าทาง",
   "exportAllFiles": "ส่งออกทุกไฟล์",
   "restoreSettingsFromFile": "กู้คืนการตั้งค่าจากไฟล์",
-  "resetAllSettings": "Reset all settings",
+  "resetAllSettings": "รีเซ็ตการตั้งค่าทั้งหมด",
   "exportSettingsToFile": "ส่งออกการตั้งค่าเป็นไฟล์",
   "barcode": "บาร์โค้ด",
   "@barcode": {
@@ -1580,108 +1593,108 @@
   },
   "moveLeft": "เลื่อนไปซ้าย",
   "moveRight": "เลื่อนไปขวา",
-  "bundledPacks": "แพ็กที่รวมมา",
-  "component": "Component",
+  "bundledPacks": "แพ็กที่ฝังไว้",
+  "component": "ส่วนประกอบ",
   "@component": {
     "description": "Component object"
   },
-  "selectComponent": "เลือกคอมโพเนนต์",
+  "selectComponent": "เลือกส่วนประกอบ",
   "bundlePackInDocument": "ฝังแพ็กในเอกสาร",
-  "bundledPacksDescription": "แพ็กที่รวมไว้จะถูกฝังในเอกสารและใช้เพื่อแชร์ไปพร้อมกับเอกสารเท่านั้น แอสเซ็ตจะใช้ได้ในเอกสารก็ต่อเมื่อแพ็กถูกติดตั้ง สามารถติดตั้งแพ็กได้โดยคลิกที่แพ็ก",
-  "fillAlpha": "แอลฟาการเติม",
+  "bundledPacksDescription": "แพ็กที่ฝังไว้จะแชร์ไปพร้อมกับเอกสาร หากต้องการใช้แอสเซ็ตในเอกสาร ให้คลิกแพ็กเพื่อติดตั้งก่อน",
+  "fillAlpha": "ความทึบแสงของสีเติม",
   "packagedFile": "ไฟล์ที่แพ็กมา",
-  "rawFile": "ไฟล์ดิบ",
-  "webSocketDescription": "อุปกรณ์ของคุณเป็นโฮสต์เซิร์ฟเวอร์ จึงให้ผู้ร่วมงานเข้าร่วมได้เฉพาะในเครือข่ายเดียวกัน หรือต้องเปิดพอร์ตบนเราเตอร์เพื่อเข้าจากที่อื่น",
-  "swampDescription": "ข้อความของคุณจะถูกส่งผ่านเซิร์ฟเวอร์รีเลย์ที่ปลอดภัยและเข้ารหัสตั้งแต่ต้นทางถึงปลายทาง ต้องระบุที่อยู่เซิร์ฟเวอร์ swamp เพื่อสร้างเซสชัน",
-  "swampAccessToken": "Swamp access token",
-  "swampTokenRequired": "Swamp access token required",
-  "swampRememberToken": "Remember token for this server",
-  "swampTokenStorageFailed": "Could not update the saved Swamp access token.",
-  "createRawNote": "สร้างบันทึกดิบ",
+  "rawFile": "ไฟล์แบบข้อความ",
+  "webSocketDescription": "อุปกรณ์ของคุณทำหน้าที่เป็นเซิร์ฟเวอร์ ผู้ร่วมงานจึงเข้าร่วมได้จากเครือข่ายเดียวกัน หากตั้งค่าการส่งต่อพอร์ตบนเราเตอร์ จะเข้าร่วมจากเครือข่ายอื่นได้ด้วย",
+  "swampDescription": "ข้อความที่เข้ารหัสจากต้นทางถึงปลายทางจะส่งผ่านเซิร์ฟเวอร์รีเลย์ที่ปลอดภัย ต้องระบุที่อยู่เซิร์ฟเวอร์ Swamp เพื่อสร้างเซสชัน",
+  "swampAccessToken": "โทเค็นการเข้าถึง Swamp",
+  "swampTokenRequired": "ต้องใช้โทเค็นการเข้าถึง Swamp",
+  "swampRememberToken": "จำโทเค็นสำหรับเซิร์ฟเวอร์นี้",
+  "swampTokenStorageFailed": "อัปเดตโทเค็นการเข้าถึง Swamp ที่บันทึกไว้ไม่สำเร็จ",
+  "createRawNote": "สร้างบันทึกแบบข้อความ",
   "polygon": "รูปหลายเหลี่ยม",
   "@polygon": {
     "description": "Polygon shape"
   },
-  "finishShape": "เสร็จสิ้นรูปทรง",
-  "submit": "ส่ง",
+  "finishShape": "ปิดรูปทรง",
+  "submit": "ยืนยันโดยไม่ปิดรูปทรง",
   "@submit": {
     "description": "Submit action"
   },
-  "math": "Math",
+  "math": "คณิตศาสตร์",
   "@math": {
     "description": "Math tool"
   },
-  "ignorePressure": "Ignore pressure",
+  "ignorePressure": "ไม่สนใจแรงกด",
   "@ignorePressure": {
     "description": "Choose how stylus pressure is handled"
   },
-  "ignoreFirstPressureDescription": "Ignores the first pressure reading, which can be inaccurate on some styluses.",
-  "ignorePressureNeverDescription": "Uses every pressure reading from the stylus.",
-  "ignorePressureAlwaysDescription": "Ignores pressure and treats the stylus as fully pressed.",
-  "temporary": "Temporary",
-  "simpleToolbarVisibility": "Simple toolbar visibility",
+  "ignoreFirstPressureDescription": "ไม่ใช้ค่าแรงกดแรกเพราะปากกาบางรุ่นอาจวัดค่าได้ไม่แม่นยำ",
+  "ignorePressureNeverDescription": "ใช้ค่าแรงกดทุกค่าจากปากกาสไตลัส",
+  "ignorePressureAlwaysDescription": "ไม่สนใจแรงกดจริงและใช้ค่าแรงกดสูงสุดเสมอ",
+  "temporary": "ชั่วคราว",
+  "simpleToolbarVisibility": "การแสดงแถบเครื่องมือแบบย่อ",
   "@simpleToolbarVisibility": {
     "description": "Choose when the simplified toolbar is shown"
   },
-  "autosaveDelay": "Autosave delay",
+  "autosaveDelay": "ระยะหน่วงก่อนบันทึกอัตโนมัติ",
   "@autosaveDelay": {
     "description": "Wait time before delayed autosave runs"
   },
-  "saved": "Saved",
+  "saved": "บันทึกแล้ว",
   "@saved": {
     "description": "Save status"
   },
-  "saving": "Saving...",
+  "saving": "กำลังบันทึก…",
   "@saving": {
     "description": "Save status"
   },
-  "readOnly": "Read only",
-  "saveDelayed": "Save delayed",
-  "unsaved": "Unsaved",
+  "readOnly": "อ่านอย่างเดียว",
+  "saveDelayed": "เลื่อนการบันทึกออกไป",
+  "unsaved": "ยังไม่ได้บันทึก",
   "@unsaved": {
     "description": "Save status"
   },
-  "pdfEmptyDescription": "There are currently no areas to export. Please select at least one area using the plus button in the top right corner or add all areas from the current page or from the whole document below.",
-  "densityMaximize": "Maximize",
+  "pdfEmptyDescription": "ยังไม่มีพื้นที่สำหรับส่งออก ใช้ปุ่มบวกที่มุมขวาบนเพื่อเลือกอย่างน้อยหนึ่งพื้นที่ หรือเพิ่มพื้นที่ทั้งหมดจากหน้าปัจจุบันหรือทั้งเอกสารด้วยตัวเลือกด้านล่าง",
+  "densityMaximize": "สูงสุด",
   "@densityMaximize": {
     "description": "Density value"
   },
-  "customizeShortcuts": "Customize shortcuts",
-  "clickToSave": "Click to save",
-  "toolbars": "Toolbars",
-  "logs": "Logs",
-  "ruledSimple": "Ruled simple",
-  "ruledSimpleDark": "Ruled simple dark",
-  "quadSimple": "Quad simple",
-  "quadSimpleDark": "Quad simple dark",
-  "redLinedRuled": "Red lined ruled",
-  "redLinedRuledDark": "Red lined ruled dark",
-  "redLinedQuad": "Red lined quad",
-  "redLinedQuadDark": "Red lined quad dark",
-  "noItemSelected": "No item selected",
-  "areaAsInitial": "Open area as initial view",
-  "swap": "Swap",
+  "customizeShortcuts": "ปรับแต่งคีย์ลัด",
+  "clickToSave": "คลิกเพื่อบันทึก",
+  "toolbars": "แถบเครื่องมือ",
+  "logs": "บันทึกเหตุการณ์",
+  "ruledSimple": "เส้นบรรทัดแบบเรียบ",
+  "ruledSimpleDark": "เส้นบรรทัดแบบเรียบ (สีเข้ม)",
+  "quadSimple": "ตารางแบบเรียบ",
+  "quadSimpleDark": "ตารางแบบเรียบ (สีเข้ม)",
+  "redLinedRuled": "เส้นบรรทัดมีเส้นขอบแดง",
+  "redLinedRuledDark": "เส้นบรรทัดมีเส้นขอบแดง (สีเข้ม)",
+  "redLinedQuad": "ตารางมีเส้นขอบแดง",
+  "redLinedQuadDark": "ตารางมีเส้นขอบแดง (สีเข้ม)",
+  "noItemSelected": "ยังไม่ได้เลือกรายการ",
+  "areaAsInitial": "เปิดพื้นที่นี้เป็นมุมมองเริ่มต้น",
+  "swap": "สลับ",
   "@swap": {
     "description": "Two elements swap their positions"
   },
-  "hideFileExtension": "Hide file extension",
-  "aspectRatioHint": "eg. 16:9 or 1.5",
+  "hideFileExtension": "ซ่อนนามสกุลไฟล์",
+  "aspectRatioHint": "เช่น 16:9 หรือ 1.5",
   "@aspectRatioHint": {
     "description": "Hint text for aspect ratio input"
   },
-  "newFromTemplateShortcut": "New from template",
-  "exportAsTextShortcut": "Export as text",
-  "exportAsImageShortcut": "Export as image",
-  "exportAsPdfShortcut": "Export as PDF",
-  "exportAsSvgShortcut": "Export as SVG",
-  "changePathShortcut": "Change path",
+  "newFromTemplateShortcut": "สร้างจากแม่แบบ",
+  "exportAsTextShortcut": "ส่งออกเป็นข้อความ",
+  "exportAsImageShortcut": "ส่งออกเป็นรูปภาพ",
+  "exportAsPdfShortcut": "ส่งออกเป็น PDF",
+  "exportAsSvgShortcut": "ส่งออกเป็น SVG",
+  "changePathShortcut": "เปลี่ยนเส้นทาง",
   "fullScreenShortcut": "เต็มหน้าจอ",
-  "doublePressAction": "Double press action",
-  "triplePressAction": "Triple press action",
-  "twoFingerTap": "Two-finger tap",
-  "threeFingerTap": "Three-finger tap",
-  "longPress": "Long press",
-  "toolNumber": "Tool {number}",
+  "doublePressAction": "การทำงานเมื่อกดสองครั้ง",
+  "triplePressAction": "การทำงานเมื่อกดสามครั้ง",
+  "twoFingerTap": "แตะด้วยสองนิ้ว",
+  "threeFingerTap": "แตะด้วยสามนิ้ว",
+  "longPress": "กดค้าง",
+  "toolNumber": "เครื่องมือ {number}",
   "@toolNumber": {
     "placeholders": {
       "number": {
@@ -1689,26 +1702,26 @@
       }
     }
   },
-  "holdShortcuts": "Hold Shortcuts",
-  "holdShortcutsDescription": "Hold a key to temporarily switch to another tool. Releasing the key switches back to the previous tool.",
-  "key": "Key",
-  "bringMovedElementsToFront": "Bring moved elements to front",
-  "addTool": "Add tool",
-  "nextPage": "Next page",
-  "previousPage": "Previous page",
-  "persistenceDocumentStates": "Persistent document states",
-  "persistentStatesEnabled": "Enable persistent document states",
-  "persistentStateCurrentPage": "Current page",
-  "persistentStateViewport": "Viewport position and zoom",
-  "persistentStateSelectedTool": "Selected tool",
-  "persistentStateMaxRecords": "Maximum stored records",
-  "persistentStateDeleteOlderThanDays": "Delete records older than days",
-  "persistentStateCleanup": "Clean up stored states",
-  "persistentStateCleanupDescription": "Delete records older than the limits above",
-  "persistentStateCleanupInProgress": "Cleaning up...",
-  "persistentStateDefaultLocks": "Default locks",
-  "persistentStateDefaultLocksDescription": "Apply these locks when a document has no saved state",
-  "persistentStateCleanupFeedback": "{locations, plural, =1{Cleaned up 1 storage location} other{Cleaned up {locations} storage locations}}; {records, plural, =1{removed 1 record} other{removed {records} records}}.",
+  "holdShortcuts": "คีย์ลัดแบบกดค้าง",
+  "holdShortcutsDescription": "กดปุ่มค้างเพื่อสลับไปยังเครื่องมืออื่นชั่วคราว ปล่อยปุ่มเพื่อกลับไปใช้เครื่องมือเดิม",
+  "key": "ปุ่ม",
+  "bringMovedElementsToFront": "นำองค์ประกอบที่ย้ายมาไว้หน้าสุด",
+  "addTool": "เพิ่มเครื่องมือ",
+  "nextPage": "หน้าถัดไป",
+  "previousPage": "หน้าก่อนหน้า",
+  "persistenceDocumentStates": "สถานะเอกสารที่บันทึกไว้",
+  "persistentStatesEnabled": "บันทึกสถานะเอกสาร",
+  "persistentStateCurrentPage": "หน้าปัจจุบัน",
+  "persistentStateViewport": "ตำแหน่งมุมมองและระดับซูม",
+  "persistentStateSelectedTool": "เครื่องมือที่เลือก",
+  "persistentStateMaxRecords": "จำนวนรายการสูงสุดที่เก็บไว้",
+  "persistentStateDeleteOlderThanDays": "จำนวนวันก่อนลบรายการ",
+  "persistentStateCleanup": "ล้างสถานะที่บันทึกไว้",
+  "persistentStateCleanupDescription": "ลบรายการที่เกินขีดจำกัดด้านบน",
+  "persistentStateCleanupInProgress": "กำลังล้าง…",
+  "persistentStateDefaultLocks": "การล็อกเริ่มต้น",
+  "persistentStateDefaultLocksDescription": "ใช้การล็อกนี้เมื่อเอกสารไม่มีสถานะที่บันทึกไว้",
+  "persistentStateCleanupFeedback": "{locations, plural, =1{ล้างที่เก็บข้อมูล 1 แห่ง} other{ล้างที่เก็บข้อมูล {locations} แห่ง}} {records, plural, =1{ลบ 1 รายการแล้ว} other{ลบ {records} รายการแล้ว}}",
   "@persistentStateCleanupFeedback": {
     "placeholders": {
       "locations": {
@@ -1719,102 +1732,103 @@
       }
     }
   },
-  "autosaveEnabledDescription": "Saves changes automatically as you work.",
-  "autosaveDelayedDescription": "Saves changes automatically after the selected delay.",
-  "autosaveShowButtonDescription": "Saves automatically and also keeps the save button visible.",
-  "autosaveDisabledDescription": "Only saves when you use the save command.",
-  "hideCursorWhileDrawingDescription": "Hides the mouse pointer while you draw, so it does not cover your stroke.",
-  "onStartupHomeScreenDescription": "Opens the home screen when Butterfly starts.",
-  "onStartupLastNoteDescription": "Reopens your most recently used note when Butterfly starts.",
-  "onStartupNewNoteDescription": "Creates a new note when Butterfly starts.",
-  "floatingEditor": "Floating editor",
-  "floatingEditorDescription": "Floats the editor controls over the canvas on wide screens.",
-  "smoothNavigationDescription": "Makes panning and zooming feel smoother by simplifying the canvas while it is moving.",
-  "edgePanAreaSwitchingDescription": "Switches to a neighboring area when you pan near the edge of the canvas.",
-  "collaborationDescription": "Allows multiple people to edit the same note together in real time.",
-  "verbose": "Verbose",
-  "showVerboseLogsDescription": "Includes detailed diagnostic messages in the log view and console. These messages can help when troubleshooting a problem.",
-  "bringMovedElementsToFrontDescription": "Places an element above overlapping elements after you move it.",
-  "persistenceDocumentStatesDescription": "Controls which parts of your workspace Butterfly remembers for each note, such as the current page, zoom, and selected tool.",
-  "persistentStatesEnabledDescription": "Store document state information between app sessions",
-  "persistentStateCurrentPageDescription": "Remember the current page when reopening a file",
-  "persistentStateViewportDescription": "Remember the viewport position, zoom and rotation for each page",
-  "persistentStateSelectedToolDescription": "Remember the selected tool when reopening a file",
-  "persistentStateLocksDescription": "Remember lock settings when reopening a file",
-  "persistentStateNavigatorDescription": "Remember the navigator state when reopening a file",
-  "persistentStateLayersDescription": "Remember the layer panel state when reopening a file",
-  "persistentStateAreasDescription": "Remember the area panel state when reopening a file",
-  "persistentStateAutoThumbnail": "Automatic thumbnails",
-  "persistentStateAutoThumbnailDescription": "Show the per-document switch and allow thumbnails to update when documents close",
-  "persistentStateMaxRecordsDescription": "Keep at most this many stored states per file",
-  "persistentStateDeleteOlderThanDaysDescription": "Delete stored states older than this many days",
-  "contentViewportDescription": "Limits how far you can pan away from the content of your note.",
-  "limitViewportPositiveDescription": "Keeps the canvas within the area to the right and below its starting point.",
-  "startInFullScreenDescription": "Opens Butterfly in full-screen mode when supported.",
-  "designDescription": "Changes the overall visual style of Butterfly without changing whether the app uses light or dark colors.",
-  "platformThemeDescription": "Lets you use the desktop or mobile layout instead of the layout Butterfly normally chooses for your device.",
-  "densityDescription": "Changes the spacing and size of interface elements. It does not change the size of your note content.",
-  "highContrastDescription": "Uses stronger color differences to make controls and text easier to distinguish.",
-  "nativeTitleBarDescription": "Uses your operating system's standard window title bar instead of Butterfly's custom title bar.",
-  "propertiesDescription": "Chooses where the panel for editing the selected tool or element appears.",
-  "navigationRailDescription": "Shows a permanent navigation bar on wide screens for quicker access to app sections.",
-  "optionsPanelPositionDescription": "Chooses whether tool options appear above or below the canvas.",
-  "simpleToolbarVisibilityDescription": "Controls when the smaller, simplified toolbar appears while editing a note.",
-  "penOnlyInputDescription": "Prevents accidental marks from your hand or mouse by choosing when only stylus input can draw.",
-  "showPenOnlyToggleDescription": "Shows a quick stylus-only switch in the editor after Butterfly detects a stylus.",
-  "ignorePressureDescription": "Controls whether stylus pressure changes the stroke and works around inaccurate pressure readings from some styluses.",
-  "moveOnGestureDescription": "Lets multi-touch gestures move the canvas instead of interacting with note content.",
-  "spreadPagesDescription": "Splits multi-page imports across separate note pages instead of placing everything on one page.",
-  "shear": "Shear",
-  "resetRotation": "Reset rotation",
-  "temporaryOnMobile": "Temporary on mobile",
-  "cameraControlsVisibilityDescription": "Show zoom and rotation controls temporarily on mobile, hide them, show them temporarily on all devices, or always show them. Temporary controls fade out after 5 seconds without zooming, rotating or interacting with the controls.",
-  "zoomPanelControls": "Camera controls layout",
-  "zoomPanelControlsDescription": "Show sliders, text fields and buttons independently for zoom and rotation. Deselect all options to keep only the reset buttons.",
-  "zoomPanelFull": "Full (slider, text field and buttons)",
-  "zoomPanelSliderInput": "Slider and text field",
-  "zoomPanelSlider": "Slider",
-  "zoomPanelInputButtons": "Text field and buttons",
-  "zoomPanelInput": "ฟิลด์ข้อความ",
-  "zoomPanelButtons": "Buttons",
-  "zoomPanelResetOnly": "Reset only",
-  "rotationDisplay": "Rotation display",
-  "rotationDisplayDescription": "Choose when the rotation row appears above zoom. This does not change rotation gestures or shortcuts.",
-  "whenRotated": "When rotated",
-  "hidden": "Hidden",
-  "rotateCanvasByDragging": "Rotate canvas by dragging",
-  "proportionalResizing": "Proportional resizing",
-  "keepAspectRatio": "Keep aspect ratio",
-  "scaleStrokeWidths": "Scale stroke widths",
-  "currentView": "Current view",
-  "images": "Images",
-  "exportAs": "Export as",
-  "moreOptions": "More options",
-  "saveExportSelection": "Save current selection…",
-  "managePresets": "Manage presets…",
-  "addExport": "Add export",
-  "noExportItems": "Add pages or areas to export.",
-  "collapsePreview": "Collapse preview",
-  "expandPreview": "Expand preview",
-  "exportRegion": "Region",
-  "exportItems": "Export items",
-  "vectorAndPdf": "Vector & PDF",
-  "otherImages": "Other images",
-  "exportEncodingOptions": "Encoding options",
-  "pngCompression": "Compression",
-  "pngFastCompression": "Fastest",
-  "pngMaximumCompression": "Maximum",
-  "webpLossless": "Lossless compression",
-  "webpEncodingEffort": "Encoding effort",
-  "webpEncodingEffortDescription": "Higher effort takes longer and can produce smaller files.",
-  "webpTransparencyQuality": "Transparency quality",
-  "applySettingsToAll": "Apply settings to all",
-  "allPagesInNote": "All pages in note",
-  "allAreasOnPage": "All areas on current page",
-  "allAreasInNote": "All areas in note",
-  "iconExportSize": "ICO and CUR require a pixel width and height of at most 256. Reduce the size or render resolution.",
-  "pvrExportSize": "PVR requires a square image with power-of-two pixel dimensions, at least 8 × 8.",
-  "pdfExportSummary": "{count, plural, =1{1 page · One PDF} other{{count} pages · One PDF}}",
+  "webManualSaveDescription": "ในเว็บแอป โปรดบันทึกโน้ตในเครื่องด้วยตนเอง ระบบปิดการบันทึกอัตโนมัติไว้ เพราะการบันทึกอาจทำให้การแก้ไขหยุดชั่วขณะ",
+  "autosaveEnabledDescription": "บันทึกการเปลี่ยนแปลงอัตโนมัติขณะทำงาน",
+  "autosaveDelayedDescription": "บันทึกการเปลี่ยนแปลงอัตโนมัติหลังเวลาที่กำหนด",
+  "autosaveShowButtonDescription": "บันทึกอัตโนมัติและยังคงแสดงปุ่มบันทึก",
+  "autosaveDisabledDescription": "บันทึกเมื่อใช้คำสั่งบันทึกเท่านั้น",
+  "hideCursorWhileDrawingDescription": "ซ่อนตัวชี้เมาส์ขณะวาดเพื่อไม่ให้บังเส้น",
+  "onStartupHomeScreenDescription": "เปิดหน้าหลักเมื่อเริ่ม Butterfly",
+  "onStartupLastNoteDescription": "เปิดบันทึกที่ใช้ล่าสุดอีกครั้งเมื่อเริ่ม Butterfly",
+  "onStartupNewNoteDescription": "สร้างบันทึกใหม่เมื่อเริ่ม Butterfly",
+  "floatingEditor": "ตัวแก้ไขแบบลอย",
+  "floatingEditorDescription": "แสดงตัวควบคุมการแก้ไขลอยเหนือผืนผ้าใบบนหน้าจอกว้าง",
+  "smoothNavigationDescription": "ลดรายละเอียดการแสดงผืนผ้าใบขณะเลื่อนและซูมเพื่อให้เคลื่อนไหวลื่นไหลขึ้น",
+  "edgePanAreaSwitchingDescription": "เปลี่ยนไปยังพื้นที่ข้างเคียงเมื่อเลื่อนใกล้ขอบผืนผ้าใบ",
+  "collaborationDescription": "ให้หลายคนแก้ไขบันทึกเดียวกันร่วมกันแบบเรียลไทม์",
+  "verbose": "แบบละเอียด",
+  "showVerboseLogsDescription": "แสดงข้อความวินิจฉัยโดยละเอียดในบันทึกเหตุการณ์และคอนโซลเพื่อช่วยแก้ปัญหา",
+  "bringMovedElementsToFrontDescription": "วางองค์ประกอบที่ย้ายไว้เหนือองค์ประกอบอื่นที่ซ้อนกัน",
+  "persistenceDocumentStatesDescription": "กำหนดสิ่งที่ Butterfly จดจำสำหรับแต่ละบันทึก เช่น หน้าปัจจุบัน ระดับซูม และเครื่องมือที่เลือก",
+  "persistentStatesEnabledDescription": "เก็บสถานะเอกสารไว้เมื่อเปิดแอปครั้งถัดไป",
+  "persistentStateCurrentPageDescription": "กลับไปยังหน้าปัจจุบันเมื่อเปิดไฟล์อีกครั้ง",
+  "persistentStateViewportDescription": "จำตำแหน่งมุมมอง ระดับซูม และการหมุนของแต่ละหน้า",
+  "persistentStateSelectedToolDescription": "จำเครื่องมือที่เลือกเมื่อเปิดไฟล์อีกครั้ง",
+  "persistentStateLocksDescription": "จำการตั้งค่าการล็อกเมื่อเปิดไฟล์อีกครั้ง",
+  "persistentStateNavigatorDescription": "คืนสถานะตัวนำทางเมื่อเปิดไฟล์อีกครั้ง",
+  "persistentStateLayersDescription": "คืนสถานะแผงเลเยอร์เมื่อเปิดไฟล์อีกครั้ง",
+  "persistentStateAreasDescription": "คืนสถานะแผงพื้นที่เมื่อเปิดไฟล์อีกครั้ง",
+  "persistentStateAutoThumbnail": "ภาพย่ออัตโนมัติ",
+  "persistentStateAutoThumbnailDescription": "แสดงสวิตช์สำหรับแต่ละเอกสารเพื่อให้อัปเดตภาพย่อเมื่อปิดได้",
+  "persistentStateMaxRecordsDescription": "จำกัดจำนวนสถานะที่เก็บไว้ต่อไฟล์",
+  "persistentStateDeleteOlderThanDaysDescription": "ลบสถานะที่เก็บไว้นานเกินจำนวนวันนี้",
+  "contentViewportDescription": "จำกัดระยะที่เลื่อนมุมมองออกจากเนื้อหาบันทึกได้",
+  "limitViewportPositiveDescription": "จำกัดผืนผ้าใบไว้ทางขวาและด้านล่างของจุดเริ่มต้น",
+  "startInFullScreenDescription": "เปิด Butterfly แบบเต็มหน้าจอหากรองรับ",
+  "designDescription": "เปลี่ยนรูปลักษณ์ของ Butterfly โดยคงโหมดสว่างหรือมืดไว้",
+  "platformThemeDescription": "เลือกเค้าโครงเดสก์ท็อปหรือมือถือแทนเค้าโครงที่ Butterfly เลือกให้อัตโนมัติ",
+  "densityDescription": "เปลี่ยนระยะห่างและขนาดของส่วนติดต่อโดยไม่เปลี่ยนขนาดเนื้อหาในบันทึก",
+  "highContrastDescription": "เพิ่มความต่างของสีเพื่อให้แยกตัวควบคุมและข้อความได้ง่ายขึ้น",
+  "nativeTitleBarDescription": "ใช้แถบชื่อหน้าต่างมาตรฐานของระบบแทนแถบชื่อของ Butterfly",
+  "propertiesDescription": "เลือกตำแหน่งแผงแก้ไขเครื่องมือหรือองค์ประกอบที่เลือก",
+  "navigationRailDescription": "แสดงแถบนำทางถาวรบนหน้าจอกว้างเพื่อเข้าถึงส่วนต่าง ๆ ของแอปได้เร็วขึ้น",
+  "optionsPanelPositionDescription": "เลือกแสดงตัวเลือกเครื่องมือด้านบนหรือด้านล่างผืนผ้าใบ",
+  "simpleToolbarVisibilityDescription": "กำหนดเวลาแสดงแถบเครื่องมือแบบย่อขณะแก้ไขบันทึก",
+  "penOnlyInputDescription": "เลือกว่าจะให้วาดด้วยปากกาสไตลัสเท่านั้นเมื่อใด เพื่อป้องกันรอยจากมือหรือเมาส์โดยไม่ตั้งใจ",
+  "showPenOnlyToggleDescription": "แสดงสวิตช์โหมดใช้เฉพาะปากกาในตัวแก้ไขเมื่อ Butterfly ตรวจพบปากกาสไตลัส",
+  "ignorePressureDescription": "กำหนดว่าแรงกดของปากกาจะมีผลต่อเส้นหรือไม่ เพื่อแก้ปัญหาค่าแรงกดที่คลาดเคลื่อนของปากกาบางรุ่น",
+  "moveOnGestureDescription": "ใช้ท่าทางหลายนิ้วเพื่อเลื่อนผืนผ้าใบแทนการโต้ตอบกับเนื้อหาบันทึก",
+  "spreadPagesDescription": "เมื่อนำเข้าเอกสารหลายหน้า ให้แยกแต่ละหน้าเป็นหน้าของบันทึก",
+  "shear": "มุมเอียง",
+  "resetRotation": "รีเซ็ตการหมุน",
+  "temporaryOnMobile": "ชั่วคราวบนมือถือ",
+  "cameraControlsVisibilityDescription": "เลือกซ่อน แสดงเสมอ หรือแสดงตัวควบคุมการซูมและหมุนชั่วคราวบนทุกอุปกรณ์หรือเฉพาะมือถือ เมื่อแสดงชั่วคราว ตัวควบคุมจะหายไปหลังจากไม่ได้ซูม หมุน หรือใช้ตัวควบคุมเป็นเวลา 5 วินาที",
+  "zoomPanelControls": "เค้าโครงตัวควบคุมมุมมอง",
+  "zoomPanelControlsDescription": "เลือกแสดงแถบเลื่อน ช่องข้อความ และปุ่มสำหรับซูมและหมุนได้อย่างอิสระ ยกเลิกทุกตัวเลือกเพื่อให้เหลือเฉพาะปุ่มรีเซ็ต",
+  "zoomPanelFull": "ทั้งหมด (แถบเลื่อน ช่องข้อความ และปุ่ม)",
+  "zoomPanelSliderInput": "แถบเลื่อนและช่องข้อความ",
+  "zoomPanelSlider": "แถบเลื่อน",
+  "zoomPanelInputButtons": "ช่องข้อความและปุ่ม",
+  "zoomPanelInput": "ช่องข้อความ",
+  "zoomPanelButtons": "ปุ่ม",
+  "zoomPanelResetOnly": "รีเซ็ตเท่านั้น",
+  "rotationDisplay": "การแสดงตัวควบคุมการหมุน",
+  "rotationDisplayDescription": "เลือกเวลาแสดงแถวควบคุมการหมุนเหนือการซูม การตั้งค่านี้ไม่เปลี่ยนท่าทางหรือทางลัดในการหมุน",
+  "whenRotated": "เมื่อหมุนผืนผ้าใบ",
+  "hidden": "ซ่อน",
+  "rotateCanvasByDragging": "ลากเพื่อหมุนผืนผ้าใบ",
+  "proportionalResizing": "ปรับขนาดตามสัดส่วน",
+  "keepAspectRatio": "คงอัตราส่วนภาพ",
+  "scaleStrokeWidths": "ปรับความหนาเส้นตามสัดส่วน",
+  "currentView": "มุมมองปัจจุบัน",
+  "images": "รูปภาพ",
+  "exportAs": "ส่งออกเป็น",
+  "moreOptions": "ตัวเลือกเพิ่มเติม",
+  "saveExportSelection": "บันทึกสิ่งที่เลือกอยู่…",
+  "managePresets": "จัดการค่าที่ตั้งล่วงหน้า…",
+  "addExport": "เพิ่มรายการส่งออก",
+  "noExportItems": "เพิ่มหน้าหรือพื้นที่ที่จะส่งออก",
+  "collapsePreview": "ย่อตัวอย่าง",
+  "expandPreview": "ขยายตัวอย่าง",
+  "exportRegion": "ขอบเขต",
+  "exportItems": "รายการส่งออก",
+  "vectorAndPdf": "เวกเตอร์และ PDF",
+  "otherImages": "รูปภาพอื่น ๆ",
+  "exportEncodingOptions": "ตัวเลือกการเข้ารหัส",
+  "pngCompression": "การบีบอัด",
+  "pngFastCompression": "เร็วที่สุด",
+  "pngMaximumCompression": "สูงสุด",
+  "webpLossless": "บีบอัดแบบไม่สูญเสียข้อมูล",
+  "webpEncodingEffort": "ระดับการประมวลผลในการเข้ารหัส",
+  "webpEncodingEffortDescription": "ระดับที่สูงขึ้นใช้เวลานานกว่า แต่อาจทำให้ไฟล์เล็กลง",
+  "webpTransparencyQuality": "คุณภาพความโปร่งใส",
+  "applySettingsToAll": "ใช้การตั้งค่ากับทุกรายการ",
+  "allPagesInNote": "ทุกหน้าในบันทึก",
+  "allAreasOnPage": "ทุกพื้นที่ในหน้าปัจจุบัน",
+  "allAreasInNote": "ทุกพื้นที่ในบันทึก",
+  "iconExportSize": "ภาพ ICO และ CUR ต้องกว้างและสูงไม่เกิน 256 พิกเซล โปรดลดขนาดหรือความละเอียดในการเรนเดอร์",
+  "pvrExportSize": "PVR ต้องใช้ภาพจัตุรัสอย่างน้อย 8 × 8 พิกเซล และความยาวด้านเป็นพิกเซลต้องเป็นจำนวนในรูปกำลังของ 2",
+  "pdfExportSummary": "{count, plural, =1{1 หน้า · PDF หนึ่งไฟล์} other{{count} หน้า · PDF หนึ่งไฟล์}}",
   "@pdfExportSummary": {
     "placeholders": {
       "count": {
@@ -1822,7 +1836,7 @@
       }
     }
   },
-  "imageExportSummary": "{count, plural, =1{1 {format} image} other{{count} {format} images}}",
+  "imageExportSummary": "{count, plural, =1{รูปภาพ {format} 1 รูป} other{รูปภาพ {format} {count} รูป}}",
   "@imageExportSummary": {
     "placeholders": {
       "count": {

@@ -2,58 +2,58 @@
 title: 설정
 ---
 
-Open **Settings** with the gear button on the Home view or from the Butterfly menu in a document. Use the search field to find a setting by name. Many settings pages also have a reset action for returning that section to its defaults.
+홈 화면의 톱니바퀴 버튼이나 문서의 Butterfly 메뉴에서 **설정**을 여세요. 검색란에 설정 이름을 입력하여 찾으세요. 여러 설정 페이지에서는 초기화 동작으로 해당 섹션의 기본값을 복원할 수 있습니다.
 
-## General and Personalization
+## 일반 및 개인화
 
-**General** shows the current version and links to release notes, support, source code, and project information. **Personalization** controls the app's theme, design, language, interface density, high contrast mode, and the native title bar where available.
+**일반**에는 현재 버전과 릴리스 노트, 지원, 소스 코드, 프로젝트 정보 링크가 표시됩니다. **개인화**에서는 앱 테마, 디자인, 언어, 인터페이스 밀도, 고대비 모드 및 지원되는 경우 운영체제 기본 제목 표시줄을 설정합니다.
 
-Use **Copy system information** to copy the Butterfly version, available device and operating system details, and reported RAM. **Report a bug** lets you review these details and choose whether to include them in the GitHub form. The **Relevant log output** field includes system details, the current error and stack trace when available, and up to three warnings or errors from the last five minutes. Long entries are shortened. Remove private details from the preview before opening GitHub. The link sends the included details to Linwood and GitHub.
+**시스템 정보 복사**를 사용하면 Butterfly 버전, 확인 가능한 기기 및 운영체제 정보, 기기가 보고한 RAM 용량을 복사할 수 있습니다. **버그 신고**에서 이 정보를 검토하고 GitHub 양식에 포함할지 선택할 수 있습니다. **관련 로그 출력** 입력란에는 시스템 정보, 확인 가능한 경우 현재 오류 및 스택 추적, 지난 5분 동안의 경고 또는 오류 최대 3개가 포함됩니다. 긴 항목은 줄여서 표시합니다. GitHub를 열기 전에 미리보기에서 개인 정보를 제거하세요. 링크를 열면 포함된 정보가 Linwood와 GitHub에 전송됩니다.
 
 ## 동작
 
-Choose whether Butterfly saves automatically, saves after a delay, keeps a visible Save button, or requires manual saving. If you choose delayed autosave, set the delay here too. You can also choose what opens at startup and whether the app starts in full screen.
+Butterfly에서 즉시 자동 저장할지, 일정 시간 후에 저장할지, 저장 버튼을 계속 표시할지, 수동으로만 저장할지 선택하세요. 지연 자동 저장을 선택하면 여기에서 지연 시간도 설정하세요. 시작 시 열 항목과 전체 화면으로 시작할지도 선택할 수 있습니다.
 
-The **Document states** page under Behaviors controls which editor state Butterfly remembers between sessions. It can remember the current page, camera position, locks, selected tool, navigator, layers, and areas. These are view and editing preferences; they are separate from the document content itself.
+동작의 **문서 상태** 페이지에서 Butterfly가 다음 세션까지 기억할 편집기 상태를 지정합니다. 현재 페이지, 카메라 위치, 잠금 설정, 선택한 도구, 탐색기, 레이어 및 영역을 기억할 수 있습니다. 이는 보기 및 편집 환경설정으로 문서 내용과 별개입니다.
 
-**Automatic thumbnail framing** chooses how **Update thumbnail on close** captures the last active page. **Whole page content** is the default and fits all visible content into the thumbnail. Choose **Last viewport** to capture the view you left on screen. Automatic updates start enabled for newly created documents; manually capturing a thumbnail disables them for that document.
+**자동 미리보기 범위**는 **닫을 때 미리보기 갱신**에서 마지막으로 사용한 페이지를 캡처하는 방식을 지정합니다. 기본값은 **페이지 전체 내용**이며 보이는 모든 내용을 미리보기에 맞춥니다. 마지막으로 화면에 표시된 부분을 캡처하려면 **마지막 표시 영역**을 선택하세요. 새 문서에서는 자동 갱신이 기본적으로 켜져 있습니다. 미리보기를 직접 캡처하면 해당 문서의 자동 갱신이 꺼집니다.
 
-**Collaboration options** sets the default toolbar, page, area, cursor, and live preview behavior for new [collaboration sessions](../collaboration/#collaboration-options).
+**협업 옵션**은 새 [협업 세션](../collaboration/#collaboration-options)에서 도구 모음, 페이지, 영역, 커서 및 실시간 미리보기의 기본 동작을 지정합니다.
 
-Other Behavior settings control canvas navigation, rendering, and how imported material is placed. For example, **Spread to pages** affects page based imports, while **Image scale** changes the size used for imported images.
+그 밖의 동작 설정에서는 캔버스 탐색, 렌더링 및 가져온 자료의 배치 방식을 조정합니다. 예를 들어 **페이지에 펼치기**는 페이지 단위로 가져오는 자료에 적용되며 **이미지 배율**은 가져오는 이미지의 크기를 변경합니다.
 
-### Image cache size
+### 이미지 캐시 크기
 
-**Settings → Behaviors → Image cache size** limits how much memory Butterfly uses to cache images **per open document**. A larger cache can make scrolling through image-heavy notes smoother.
+**설정 → 동작 → 이미지 캐시 크기**는 Butterfly가 이미지를 캐시하는 데 사용하는 메모리를 **열려 있는 문서별로** 제한합니다. 캐시를 늘리면 이미지가 많은 노트를 더 부드럽게 스크롤할 수 있습니다.
 
-By default, **Automatic** chooses a limit based on the RAM your device reports. This can be slightly less than the advertised capacity.
+기본 설정인 **자동**은 기기가 보고하는 RAM 용량에 따라 한도를 지정합니다. 이 용량은 제품에 표시된 용량보다 약간 작을 수 있습니다.
 
-| Typical device RAM | Reported RAM       | Automatic limit per document |
-| ------------------ | ------------------ | ---------------------------: |
-| 4 GB or less       | Below 5 GiB        |                      128 MiB |
-| 6 GB               | 5 to under 7 GiB   |                      192 MiB |
-| 8 GB               | 7 to under 10 GiB  |                      256 MiB |
-| 12 GB              | 10 to under 14 GiB |                      384 MiB |
-| 16 GB or more      | 14 GiB or more     |                      512 MiB |
+| 일반적인 기기 RAM 용량 | 감지된 RAM             | 문서별 자동 한도 |
+| -------------- | ------------------- | --------: |
+| 4 GB 이하        | 5 GiB 미만            |   128 MiB |
+| 6 GB           | 5 GiB 이상 7 GiB 미만   |   192 MiB |
+| 8 GB           | 7 GiB 이상 10 GiB 미만  |   256 MiB |
+| 12 GB          | 10 GiB 이상 14 GiB 미만 |   384 MiB |
+| 16 GB 이상       | 14 GiB 이상           |   512 MiB |
 
-If Butterfly can't detect the device's RAM, it uses 128 MiB.
+기기의 RAM을 감지할 수 없으면 Butterfly는 128MiB를 사용합니다.
 
-To set your own limit, drag the slider or enter an exact value in MiB. **Extended range** lets you drag to higher values without changing the current selection. Choose **Automatic** to restore the recommended limit, then select **Save**.
+한도를 직접 지정하려면 슬라이더를 드래그하거나 MiB 단위로 정확한 값을 입력하세요. **확장 범위**를 켜면 현재 선택값을 바꾸지 않고도 슬라이더로 더 큰 값까지 지정할 수 있습니다. 권장 한도를 복원하려면 **자동**을 선택한 후 **저장**을 선택하세요.
 
-## Inputs and View {#inputs-and-view}
+## 입력 및 보기 {#inputs-and-view}
 
-**Inputs** has separate Mouse, Touch, Keyboard, and Stylus pages. Assign tool activators and document actions, adjust input sensitivity, and use the pointer test to inspect input events. See [Shortcuts](../shortcuts/) and [Stylus support](../stylus-support/) for detailed controls.
+**입력**에는 마우스, 터치, 키보드, 스타일러스 페이지가 따로 있습니다. 도구 활성화와 문서 동작을 할당하고 입력 감도를 조절하거나 포인터 테스트로 입력 이벤트를 확인하세요. 자세한 조작 방법은 [단축키](../shortcuts/)와 [스타일러스 지원](../stylus-support/)을 참고하세요.
 
-**View** changes the layout of the editor: zoom controls, properties panel, toolbar position and size, navigation rail, and navigator previews. Its Home section controls file thumbnails and whether file extensions are shown. These settings affect the interface across documents; the [Utilities camera tab](../utilities/#camera) changes the view of the current document.
+**보기**에서 확대/축소 컨트롤, 속성 패널, 도구 모음 위치와 크기, 탐색 레일, 탐색기 미리보기 등 편집기 레이아웃을 변경합니다. 홈 섹션에서는 파일 미리보기와 파일 확장자 표시 여부를 설정합니다. 이 설정은 모든 문서의 인터페이스에 적용됩니다. [유틸리티의 카메라 탭](../utilities/#camera)에서는 현재 문서의 보기를 변경합니다.
 
-**Camera controls** can be **Temporary on mobile** (the default), **Hidden**, **Temporary**, or **Always**. Temporary controls appear when you zoom or rotate and fade out after five seconds of inactivity. They stay visible while you interact with the controls or edit a value. Temporary on mobile keeps the controls always visible on larger screens. Choose their position, layout, and rotation display separately in View.
+**카메라 컨트롤**은 **모바일에서 일시 표시**(기본값), **숨김**, **일시적**, **항상** 중에서 선택할 수 있습니다. 일시적으로 표시되는 컨트롤은 확대하거나 축소하거나 회전할 때 나타나며 5초 동안 조작하지 않으면 서서히 사라집니다. 컨트롤을 조작하거나 값을 편집하는 동안에는 계속 표시됩니다. 모바일에서 일시 표시를 선택하면 큰 화면에서는 컨트롤이 항상 표시됩니다. 보기에서 위치, 레이아웃 및 회전 표시를 각각 선택하세요.
 
-## Data and Connections {#data-and-connections}
+## 데이터 및 연결 {#data-and-connections}
 
-**Data** contains backup and data directory options, template and pack management, file export, and settings import, export, or reset. Before changing the data directory, see [Storage](../storage/#data-directory) for where Butterfly keeps documents and reusable assets.
+**데이터**에서는 백업과 데이터 디렉터리 설정, 템플릿 및 팩 관리, 파일 내보내기, 설정 가져오기와 내보내기 및 초기화를 할 수 있습니다. 데이터 디렉터리를 변경하기 전에 [저장소](../storage/#data-directory)에서 Butterfly가 문서와 재사용 가능한 에셋을 보관하는 위치를 확인하세요.
 
-**Connections** manages external storage on supported native platforms. Add a connection, choose the default connection, or open one to manage it. See [Remote storage](../storage/#remote) for the WebDAV setup steps and offline sync behavior. Connections are unavailable in the web app.
+**연결**에서는 지원되는 네이티브 플랫폼의 외부 저장소를 관리합니다. 연결을 추가하거나 기본 연결을 선택하거나 기존 연결을 열어 관리하세요. WebDAV 설정 단계와 오프라인 동기화 동작은 [원격 저장소](../storage/#remote)를 참고하세요. 웹 앱에서는 연결 기능을 사용할 수 없습니다.
 
-## Experiments and Logs
+## 실험 기능 및 로그
 
-**Experiments** contains optional features that may change, including [Collaboration](../collaboration/). **Logs** provides diagnostic information when you need to investigate a problem or report a bug.
+**실험 기능**에서는 [협업](../collaboration/)을 비롯해 변경될 수 있는 기능을 선택적으로 사용할 수 있습니다. **로그**는 문제를 조사하거나 버그를 신고할 때 필요한 진단 정보를 제공합니다.

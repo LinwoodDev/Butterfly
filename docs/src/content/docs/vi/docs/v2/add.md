@@ -2,22 +2,22 @@
 title: Thêm
 ---
 
-The **Add** button in the document toolbar opens a searchable catalog of tools and imports. Search by name, use the category sections, or filter by pack to find an item. You can mark tools as favorites so they appear together at the top of the catalog.
+Nút **Thêm** trên thanh công cụ tài liệu mở danh mục công cụ và tùy chọn nhập có hỗ trợ tìm kiếm. Tìm theo tên, xem theo danh mục hoặc lọc theo gói để tìm một mục. Bạn có thể đánh dấu công cụ yêu thích để chúng xuất hiện cùng nhau ở đầu danh mục.
 
-## Add a tool
+## Thêm công cụ
 
-Choose a tool to place it on the toolbar. Most tools become active immediately. Select the active tool again to open its properties. Drag tools on the toolbar to reorder them. See the [tool overview](../tools/) for how tools work and the individual tool guides for their settings.
+Chọn một công cụ để đưa lên thanh công cụ. Hầu hết công cụ được kích hoạt ngay. Chọn lại công cụ đang dùng để mở thuộc tính. Kéo các công cụ trên thanh để sắp xếp lại. Xem [tổng quan về công cụ](../tools/) để biết cách hoạt động và xem hướng dẫn từng công cụ để biết cách cài đặt.
 
-The catalog groups tools by what they do:
+Danh mục nhóm các công cụ theo chức năng.
 
-- **Normal tools** draw or edit content on the canvas.
-- **Surface tools** create shapes, textures, [tables](../tools/table/), and other rectangular content.
-- **View tools** change how you interact with the canvas.
-- **Import tools** bring content into the document. See [Importing](../importing/).
-- **Action tools** run when selected, such as Undo or Redo. Use the play button on a catalog item to run it once without adding it to the toolbar.
+- **Công cụ thông thường** dùng để vẽ hoặc chỉnh sửa nội dung trên vùng vẽ.
+- **Công cụ bề mặt** tạo hình dạng, kết cấu, [bảng](../tools/table/) và nội dung hình chữ nhật khác.
+- **Công cụ hiển thị** thay đổi cách bạn tương tác với vùng vẽ.
+- **Công cụ nhập** đưa nội dung vào tài liệu. Xem [Nhập dữ liệu](../importing/).
+- **Công cụ thao tác** chạy ngay khi được chọn, chẳng hạn như Hoàn tác hoặc Làm lại. Dùng nút phát trên một mục trong danh mục để chạy một lần mà không thêm vào thanh công cụ.
 
-Tools can also come from [packs](../pack/), so the available presets can differ between documents and installations.
+Công cụ cũng có thể đến từ các [gói](../pack/) nên các thiết lập sẵn có thể khác nhau giữa các tài liệu và các bản cài đặt.
 
-## Import content
+## Nhập nội dung
 
-The Import section offers file, OneNote, and camera entries when available on your device. Select an entry to import once, or use its pin button to add a reusable import tool to the toolbar. Available file formats and what happens after import are covered in [Importing](../importing/).
+Mục Nhập cung cấp tùy chọn tệp, OneNote và máy ảnh nếu thiết bị hỗ trợ. Chọn một mục để nhập một lần hoặc dùng nút ghim để thêm công cụ nhập có thể dùng lại vào thanh công cụ. Xem [Nhập dữ liệu](../importing/) để biết các định dạng tệp được hỗ trợ và những gì diễn ra sau khi nhập.

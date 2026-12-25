@@ -1,13 +1,13 @@
 ---
-title: Undo tool
+title: เครื่องมือ «เลิกทำ»
 ---
 
-:::note[⚡ Action tool]
+:::note[⚡ เครื่องมือดำเนินการ]
 
-This is a special action tool.
-It can't be selected and will run the action immediately when you click on it.
+นี่เป็นเครื่องมือพิเศษสำหรับสั่งให้ดำเนินการ
+เลือกเครื่องมือนี้ค้างไว้ไม่ได้ เมื่อคลิกจะทำงานทันที
 
 :::
 
-When clicking on this tool you can undo your last action.
-See the [redo tool](../redo) for redoing your last action.
+คลิกเครื่องมือนี้เพื่อเลิกทำการเปลี่ยนแปลงล่าสุด
+หากต้องการทำซ้ำสิ่งที่เลิกทำไป โปรดดู[เครื่องมือทำซ้ำ](../redo)

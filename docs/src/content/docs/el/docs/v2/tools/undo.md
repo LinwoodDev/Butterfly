@@ -1,13 +1,13 @@
 ---
-title: Undo tool
+title: Εργαλείο «Αναίρεση»
 ---
 
-:::note[⚡ Action tool]
+:::note[⚡ Εργαλείο ενέργειας]
 
-This is a special action tool.
-It can't be selected and will run the action immediately when you click on it.
+Είναι ειδικό εργαλείο ενέργειας.
+Δεν παραμένει επιλεγμένο. Εκτελεί την ενέργεια αμέσως μόλις το πατήσετε.
 
 :::
 
-When clicking on this tool you can undo your last action.
-See the [redo tool](../redo) for redoing your last action.
+Κάντε κλικ στο εργαλείο για να αναιρέσετε την τελευταία σας ενέργεια.
+Για να επαναλάβετε την ενέργεια που αναιρέσατε, δείτε την [Επανάληψη](../redo).

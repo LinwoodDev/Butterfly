@@ -8,15 +8,15 @@ title: Спільнота
 
 Особлива подяка:
 
-- [Flutter](https://github.com/flutter/flutter) for providing this useful crossplatform ui framework
-- [window_manager](https://github.com/leanflutter/window_manager) for all this useful desktop window features
-- [Starlight](https://github.com/withastro/starlight) for an easy-to-use static react documentation framework
-- [Phosphor Icons](https://phosphoricons.com/) for the beautiful icons
+- [Flutter](https://github.com/flutter/flutter) — за зручний кросплатформний фреймворк для створення інтерфейсів
+- [window_manager](https://github.com/leanflutter/window_manager) — за всі корисні функції керування вікнами на комп’ютері
+- [Starlight](https://github.com/withastro/starlight) — за простий у використанні фреймворк для статичної документації на React
+- [Phosphor Icons](https://phosphoricons.com/) — за чудові піктограми
 
 Усі інші ліцензії ви можете знайти в налаштуваннях.
 
 ## Корисні посилання
 
 - [GitHub](https://github.com/LinwoodDev/Butterfly)
-- [Matrix](https://go.linwood.dev/matrix) (Recommended)
+- [Matrix](https://go.linwood.dev/matrix) (рекомендовано)
 - [Discord](https://go.linwood.dev/discord)

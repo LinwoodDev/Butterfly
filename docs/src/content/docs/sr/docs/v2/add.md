@@ -2,22 +2,22 @@
 title: Dodaj
 ---
 
-The **Add** button in the document toolbar opens a searchable catalog of tools and imports. Search by name, use the category sections, or filter by pack to find an item. You can mark tools as favorites so they appear together at the top of the catalog.
+Dugme **Dodaj** na traci sa alatima dokumenta otvara katalog alata i opcija uvoza koji možete pretraživati. Pronađite stavku pretragom po nazivu, pregledom kategorija ili filtriranjem po paketu. Alate možete označiti kao omiljene da bi se zajedno prikazivali na vrhu kataloga.
 
-## Add a tool
+## Dodaj alat
 
-Choose a tool to place it on the toolbar. Most tools become active immediately. Select the active tool again to open its properties. Drag tools on the toolbar to reorder them. See the [tool overview](../tools/) for how tools work and the individual tool guides for their settings.
+Izaberite alat da biste ga postavili na traku sa alatima. Većina alata se odmah aktivira. Ponovo izaberite aktivni alat da biste otvorili njegova svojstva. Prevlačite alate po traci da biste im promenili redosled. U [pregledu alata](../tools/) saznajte kako alati rade, a u pojedinačnim vodičima kako se podešavaju.
 
-The catalog groups tools by what they do:
+Katalog grupiše alate prema njihovoj nameni:
 
-- **Normal tools** draw or edit content on the canvas.
-- **Surface tools** create shapes, textures, [tables](../tools/table/), and other rectangular content.
-- **View tools** change how you interact with the canvas.
-- **Import tools** bring content into the document. See [Importing](../importing/).
-- **Action tools** run when selected, such as Undo or Redo. Use the play button on a catalog item to run it once without adding it to the toolbar.
+- **Obični alati** služe za crtanje ili uređivanje sadržaja na platnu.
+- **Alati za površine** prave oblike, teksture, [tabele](../tools/table/) i drugi pravougaoni sadržaj.
+- **Alati za prikaz** menjaju način rada sa platnom.
+- **Alati za uvoz** unose sadržaj u dokument. Pogledajte [uvoz](../importing/).
+- **Alati za radnje**, kao što su Opozovi i Ponovi, pokreću se čim ih izaberete. Dugmetom za pokretanje na stavci kataloga možete je pokrenuti jednom bez dodavanja na traku sa alatima.
 
-Tools can also come from [packs](../pack/), so the available presets can differ between documents and installations.
+Alati mogu poticati i iz [paketa](../pack/), pa se dostupne unapred podešene postavke mogu razlikovati između dokumenata i instalacija.
 
-## Import content
+## Uvoz sadržaja
 
-The Import section offers file, OneNote, and camera entries when available on your device. Select an entry to import once, or use its pin button to add a reusable import tool to the toolbar. Available file formats and what happens after import are covered in [Importing](../importing/).
+Odeljak za uvoz nudi stavke za datoteke, OneNote i kameru kada su dostupne na uređaju. Izaberite stavku za jednokratan uvoz ili je zakačite dugmetom za kačenje da biste na traku dodali alat za višekratni uvoz. Dostupni formati datoteka i koraci nakon uvoza opisani su u odeljku [Uvoz](../importing/).

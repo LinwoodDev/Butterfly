@@ -1,17 +1,17 @@
 ---
-title: Waypoints
+title: Points de repère
 ---
 
-With waypoints, you can save important locations in your notes and quickly navigate between them.
+Les points de repère permettent de mémoriser les endroits importants de vos notes et de passer rapidement de l’un à l’autre.
 
-Open the Waypoints dialog by clicking on the Butterfly button and selecting Waypoints, or by selecting the Waypoints icon in the Navigation Rail if it is enabled.
+Cliquez sur le bouton Butterfly et sélectionnez Points de repère, ou utilisez l’icône correspondante dans la barre de navigation si elle est visible.
 
-For a precise camera position or zoom before saving a waypoint, use [Utilities → Camera](../utilities/#camera).
+Pour régler précisément la position de la caméra ou le zoom avant d’enregistrer un point de passage, utilisez [Utilitaires → Caméra](../utilities/#camera).
 
-To create a waypoint, move to the position on the canvas where you would like to place the waypoint, open the Waypoints dialog, and select Create. If Scale is checked, the canvas's current zoom amount will be saved in the waypoint, and the canvas will return to that same zoom amount whenever you navigate to the waypoint.
+Placez-vous à l’endroit souhaité sur le canevas, ouvrez la fenêtre Points de repère et sélectionnez Créer. Si vous cochez Échelle, le point de repère mémorise le zoom du canevas et le rétablit à chaque visite.
 
-To replace/overwrite an existing waypoint, move to a new position on the canvas, open the Waypoints dialog, and select Replace.
+Pour remplacer un point de repère, déplacez-vous jusqu’au nouvel emplacement, ouvrez la fenêtre Points de repère et sélectionnez Remplacer.
 
-## The Origin waypoint
+## Le point de repère d’origine
 
-The Origin waypoint is a special waypoint that defines the default position and scale when a document is opened. To change the default position or zoom, simply select Replace on the Origin waypoint.
+Le point de repère Origine définit la position et l’échelle par défaut à l’ouverture du document. Pour modifier la position ou le zoom par défaut, sélectionnez Remplacer sur le point Origine.

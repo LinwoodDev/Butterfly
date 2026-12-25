@@ -1,15 +1,15 @@
 ---
-title: Arguments
+title: ארגומנטים
 ---
 
-You can start the app with arguments.
+ניתן להפעיל את היישום עם ארגומנטים בשורת הפקודה.
 
 `butterfly.exe <Path>`
 
-Path is the path to the file you want to open.
+`Path` הוא הנתיב לקובץ שברצונך לפתוח.
 
-## Options
+## אפשרויות
 
-|         Option | תיאור                                                                            |
-| -------------: | :------------------------------------------------------------------------------- |
-| `--path`, `-p` | Choose the data directory where all data of Butterfly is stored. |
+|         אפשרות | תיאור                                                                   |
+| -------------: | :---------------------------------------------------------------------- |
+| `--path`, `-p` | יש לבחור את התיקייה שבה יישמרו כל הנתונים של Butterfly. |

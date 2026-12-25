@@ -1,13 +1,12 @@
 ---
-title: Full screen tool
+title: Fuld skærm
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 Værktøj, der kan slås til og fra]
 
-This is a special tool.
-It can't be selected and will run the action immediately when you click on it.
+Dette er et særligt værktøj.
+Værktøjet kan ikke vælges. Handlingen udføres, så snart du klikker på det.
 
 :::
 
-Clicking this tool toggles full-screen mode. In full-screen mode, the sidebar and app bar are hidden
-to make more room for the canvas. A second click restores the previous state.
+Klik på værktøjet for at slå fuldskærmstilstand til eller fra. I fuldskærmstilstand skjules sidepanelet og applinjen, så der er mere plads til lærredet. Klik igen for at gendanne den forrige visning.

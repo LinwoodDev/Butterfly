@@ -1,42 +1,42 @@
 ---
-title: Підтримка Stylus
+title: Підтримка стилуса
 ---
 
-This page collects the current stylus-input behavior in Butterfly.
+На цій сторінці описано, як зараз працює введення стилусом у Butterfly.
 
-## Supported platforms
+## Підтримувані платформи
 
-- **Android / mobile:** Stylus input works best and is the main supported path today.
-- **Desktop (Linux):** Stylus input is currently limited by Flutter input support.
-- **Web:** Often a good fallback when desktop stylus behavior is inconsistent.
+- **Android / мобільні пристрої:** тут стилус працює найкраще, і саме цей варіант наразі має основну підтримку.
+- **Комп’ютер (Linux):** можливості стилуса наразі обмежені підтримкою введення у Flutter.
+- **Вебверсія:** часто є вдалою альтернативою, коли в настільному застосунку стилус працює нестабільно.
 
-## Stylus-related settings
+## Налаштування стилуса
 
-You can find stylus-related options in **Settings → Input → Stylus**:
+Параметри стилуса розташовано в розділі **Налаштування → Введення → Стилус**:
 
-See [Settings](../settings/#inputs-and-view) for the other input and view controls.
+Інші параметри введення й перегляду описано в розділі [Налаштування](../settings/#inputs-and-view).
 
-- **Stylus-only input** (changed in 2.5): helps avoid accidental finger/touch drawing when using a stylus.
-- **Stylus-only toggle on stylus detection:** when a stylus is detected, a quick Stylus-only toggle is activated; you can still disable it in **Settings → Input → Stylus**.
-- **Ignore pressure:** useful when pressure data is unreliable. This is set to help with cases where Firefox reports incorrect pressure on first input.
-- **Input test:** lets you verify what pointer/stylus events your device is currently reporting.
+- **Введення лише стилусом** (змінено у версії 2.5): допомагає уникнути випадкового малювання пальцями під час роботи зі стилусом.
+- **Перемикач режиму «Лише стилус» після виявлення стилуса:** коли застосунок виявляє стилус, активується швидкий перемикач цього режиму. Його можна вимкнути в розділі **Налаштування → Введення → Стилус**.
+- **Ігнорувати натиск:** корисно, якщо дані про силу натиску ненадійні. Це допомагає, коли Firefox неправильно визначає силу натиску під час першого дотику.
+- **Перевірка введення:** дає змогу з’ясувати, які події вказівника чи стилуса зараз передає пристрій.
 
-## Stylus shortcuts and pointer test
+## Швидкі дії стилуса й перевірка вказівника
 
-Butterfly supports stylus shortcuts (button mappings can vary by device/OS). If shortcuts do not behave as expected, open **Input test** first and check button values:
+Butterfly підтримує швидкі дії стилуса. Призначення кнопок можуть різнитися залежно від пристрою й ОС. Якщо швидкі дії працюють не так, як очікується, спершу відкрийте **Перевірку введення** й перевірте значення кнопок:
 
-You can assign the buttons to [tool activators and document actions](../shortcuts/#tool-activators).
+Кнопкам можна призначати [активатори інструментів і дії з документом](../shortcuts/#tool-activators).
 
-- **Primary button** commonly appears as `10` (`2`)
-- **Secondary button** commonly appears as `100` (`4`) or `100000` (`32`)
+- **Основна кнопка** зазвичай відображається як `10` (`2`)
+- **Друга кнопка** зазвичай відображається як `100` (`4`) або `100000` (`32`)
 
-These values are bit mappings from pointer button flags.
+Ці значення відповідають бітовим прапорцям кнопок вказівника.
 
-## Known framework limitations
+## Відомі обмеження фреймворку
 
-Some stylus issues come from Flutter input handling rather than Butterfly directly.
+Деякі проблеми зі стилусом пов’язані з обробкою введення у Flutter, а не безпосередньо з Butterfly.
 
-- Android S-Pen tracking issue: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846)
-- Linux stylus issue: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
+- Проблема з відстеженням S Pen на Android: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846)
+- Проблема зі стилусом у Linux: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
 
-If your setup is affected, please still report it in Butterfly issues with your platform, device model, and app version.
+Якщо ця проблема виникає й у вас, усе одно повідомте про неї в системі відстеження помилок Butterfly, зазначивши платформу, модель пристрою й версію застосунку.

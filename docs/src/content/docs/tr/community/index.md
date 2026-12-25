@@ -8,15 +8,15 @@ Topluluk bölümüne hoş geldiniz.
 
 Özel teşekkürler:
 
-- [Flutter](https://github.com/flutter/flutter) for providing this useful crossplatform ui framework
-- [window_manager](https://github.com/leanflutter/window_manager) for all this useful desktop window features
-- [Starlight](https://github.com/withastro/starlight) for an easy-to-use static react documentation framework
-- [Phosphor Icons](https://phosphoricons.com/) for the beautiful icons
+- Farklı platformlarda çalışan bu kullanışlı arayüz çatısı için [Flutter](https://github.com/flutter/flutter) ekibine
+- Masaüstü pencere yönetimi özellikleri için [window_manager](https://github.com/leanflutter/window_manager) ekibine
+- React ile statik belge siteleri oluşturmayı kolaylaştıran [Starlight](https://github.com/withastro/starlight) ekibine
+- Güzel simgeler için [Phosphor Icons](https://phosphoricons.com/) ekibine
 
 Diğer tüm lisansları ayarlar bölümünde bulabilirsiniz.
 
 ## Faydalı bağlantılar
 
 - [GitHub](https://github.com/LinwoodDev/Butterfly)
-- [Matrix](https://go.linwood.dev/matrix) (Recommended)
+- [Matrix](https://go.linwood.dev/matrix) (önerilir)
 - [Discord](https://go.linwood.dev/discord)

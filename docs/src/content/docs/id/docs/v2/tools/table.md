@@ -1,35 +1,35 @@
 ---
-title: Table tool
+title: Tabel
 ---
 
-Use the Table tool to add a grid of cells to the canvas. Add it from **Add → Surfaces**, select it, then tap or click an empty spot to create a table. The default table has three rows and three columns. Its initial size follows the row and column count unless you set a fixed width or height in the tool properties.
+Gunakan alat Tabel untuk menambahkan kisi sel ke kanvas. Tambahkan melalui **Tambah → Permukaan**, pilih alatnya, lalu ketuk atau klik tempat kosong untuk membuat tabel. Tabel bawaan memiliki tiga baris dan tiga kolom. Ukuran awalnya mengikuti jumlah baris dan kolom, kecuali Anda menetapkan lebar atau tinggi tetap di properti alat.
 
-## Configure the tool
+## Atur alat
 
-Select the Table tool again to open its properties. You can set the number of rows and columns, width and height, border color, stroke width and style, fill color, and whether its appearance depends on zoom. Use the [color picker](../../colors/) for border and fill colors. These settings apply to tables you create with that tool.
+Pilih kembali alat Tabel untuk membuka propertinya. Anda dapat mengatur jumlah baris dan kolom, lebar dan tinggi, warna garis tepi, lebar dan gaya goresan, warna isi, serta apakah tampilannya mengikuti tingkat zum. Gunakan [pemilih warna](../../colors/) untuk mengatur warna garis tepi dan isi. Pengaturan ini berlaku untuk tabel yang dibuat dengan alat tersebut.
 
-## Edit an existing table
+## Mengedit tabel yang ada
 
-- Select a cell with the Table tool. Drag across cells to select a range.
-- Open a cell's context menu to insert a row above or below it, insert a column before or after it, or delete its row or column. A table must retain at least one row and one column.
-- Open **Properties** from the context menu to change the selected cell's fill, borders, row height, or column width. Changes to row height and column width affect the corresponding row or column.
-- Select a border line to edit the full line. Select the same line again to target one border segment. Open **Properties** to change its color, width, or stroke style.
-- Drag an internal border to resize adjacent rows or columns.
+- Pilih sel dengan alat Tabel. Seret melintasi beberapa sel untuk memilih rentang.
+- Buka menu konteks sel untuk menyisipkan baris di atas atau di bawahnya, menyisipkan kolom di kiri atau di kanannya, atau menghapus baris atau kolomnya. Tabel harus memiliki setidaknya satu baris dan satu kolom.
+- Buka **Properti** dari menu konteks untuk mengubah isi, garis tepi, tinggi baris, atau lebar kolom sel terpilih. Perubahan tinggi baris dan lebar kolom memengaruhi seluruh baris atau kolom terkait.
+- Pilih garis tepi untuk menyunting seluruh garis. Pilih kembali garis yang sama untuk menyunting satu ruas saja. Buka **Properti** untuk mengubah warna, lebar, atau gaya goresannya.
+- Seret garis tepi bagian dalam untuk mengubah ukuran baris atau kolom yang bersebelahan.
 
-To change the whole table, select the table element and use its properties to change the row and column counts, border, and fill. Use the [Select tool](../select/) for moving or arranging the table with other canvas elements.
+Untuk mengubah seluruh tabel, pilih elemen tabel dan gunakan propertinya untuk mengubah jumlah baris dan kolom, garis tepi, serta isi. Gunakan [alat Pilih](../select/) untuk memindahkan atau menata tabel bersama elemen lain di kanvas.
 
-The Table tool creates a visual grid. It does not provide spreadsheet formulas or text editing inside cells; add [labels](../label/) separately if you need text over a table.
+Alat Tabel membuat kisi visual. Alat ini tidak menyediakan rumus lembar kerja atau penyuntingan teks dalam sel. Tambahkan [label](../label/) terpisah jika Anda memerlukan teks di atas tabel.
 
-## Configuration
+## Pengaturan
 
-These settings apply to new tables. Select an existing table to edit that element's properties.
+Pengaturan ini berlaku untuk tabel baru. Pilih tabel yang sudah ada untuk menyunting properti elemen tersebut.
 
-| Property             | Default               | Deskripsi                                                                                                                           |
-| -------------------- | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Rows                 | 3                     | Initial number of rows.                                                                                             |
-| Columns              | 3                     | Initial number of columns.                                                                                          |
-| Lebar                | 0                     | Fixed table width; `0` uses the default width based on the columns.                                                 |
-| Tinggi               | 0                     | Fixed table height; `0` uses the default height based on the rows.                                                  |
-| Border               | Black, solid, width 1 | Color, width, and stroke style of table borders. Non-solid styles also expose dash and gap lengths. |
-| Isi                  | Transparent           | Table background color and alpha.                                                                                   |
-| Bergantung pada zoom | Mati                  | Changes table creation size based on the zoom level.                                                                |
+| Properti            | Bawaan                     | Deskripsi                                                                                                                                                          |
+| ------------------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Baris               | 3                          | Jumlah baris awal.                                                                                                                                 |
+| Kolom               | 3                          | Jumlah kolom awal.                                                                                                                                 |
+| Lebar               | 0                          | Lebar tabel tetap. Nilai `0` menggunakan lebar bawaan berdasarkan jumlah kolom.                                                    |
+| Tinggi              | 0                          | Tinggi tabel tetap. Nilai `0` menggunakan tinggi bawaan berdasarkan jumlah baris.                                                  |
+| Garis tepi          | Hitam, garis utuh, lebar 1 | Warna, lebar, dan gaya goresan garis tepi tabel. Gaya selain garis utuh juga menyediakan pengaturan panjang garis putus dan celah. |
+| Isi                 | Transparan                 | Warna dan alfa latar belakang tabel.                                                                                                               |
+| Bergantung pada zum | Mati                       | Mengubah ukuran tabel saat dibuat berdasarkan tingkat zum.                                                                                         |

@@ -1,33 +1,33 @@
 ---
-title: Exporting
+title: Exportieren
 ---
 
-Use **Export** in the Butterfly menu while a document is open. Pick a Butterfly note format when you want to preserve the note for later editing, or choose an output format to share its appearance with another app.
+Öffnen Sie ein Dokument und wählen Sie im Butterfly-Menü **Exportieren**. Wählen Sie ein Butterfly-Notizformat, wenn Sie die Notiz später weiterbearbeiten möchten, oder ein Ausgabeformat, um sie in einer anderen App mit demselben Erscheinungsbild anzuzeigen.
 
-| Format                                     | Use it for                                                                                   |
-| ------------------------------------------ | -------------------------------------------------------------------------------------------- |
-| Packaged file (`.bfly`) | A compact, editable Butterfly note.                                          |
-| Raw file (`.tbfly`)     | An editable, text based Butterfly note that works well with version control. |
-| Bild                                       | A raster picture of the selected view or page.                               |
-| SVG                                        | A vector export of the selected view or page.                                |
-| PDF                                        | One or more pages or areas for printing or sharing.                          |
-| Xournal++                                  | Moving a copy of the note to Xournal++.                                      |
+| Format                                           | Verwendungszweck                                                                                                 |
+| ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| Gepackte Datei (`.bfly`)      | Eine kompakte, bearbeitbare Butterfly-Notiz.                                                     |
+| Textbasierte Datei (`.tbfly`) | Eine bearbeitbare Butterfly-Notiz im Textformat, die sich gut für die Versionsverwaltung eignet. |
+| Bild                                             | Ein Rasterbild der ausgewählten Ansicht oder Seite.                                              |
+| SVG                                              | Eine Vektorgrafik der ausgewählten Ansicht oder Seite.                                           |
+| PDF                                              | Eine oder mehrere Seiten oder Bereiche zum Drucken oder Teilen.                                  |
+| Xournal++                                        | Eine Kopie der Notiz nach Xournal++ übertragen.                                                  |
 
-See [Storage](../storage/#supported-file-types) for more about Butterfly note files. Image, SVG, PDF, and Xournal++ exports should be treated as output copies rather than substitutes for your editable Butterfly note.
+Näheres zu den Dateiformaten für Butterfly-Notizen finden Sie unter [Speicher](../storage/#supported-file-types). Behalten Sie Ihre bearbeitbare Butterfly-Notiz und verwenden Sie Bilder, SVG-, PDF- und Xournal++-Exporte als Ausgabekopien.
 
-## Export an image or SVG {#export-an-image-or-svg}
+## Bild oder SVG exportieren {#export-an-image-or-svg}
 
-1. Open the Butterfly menu and choose **Export → Image** or **Export → SVG**.
-2. In the preview dialog, select **View** to use the current viewport or **Page** to fit the page content.
-3. Adjust the position, size, scale, rotation, or padding if needed. Image exports also have image specific options.
-4. Choose **Export** to save the file. **Share** is offered on supported platforms.
+1. Öffnen Sie das Butterfly-Menü und wählen Sie **Exportieren → Bild** oder **Exportieren → SVG**.
+2. Wählen Sie im Vorschaudialog **Ansicht**, um den aktuellen Ansichtsbereich zu übernehmen, oder **Seite**, um den gesamten Seiteninhalt einzupassen.
+3. Passen Sie bei Bedarf Position, Größe, Skalierung, Drehung oder Innenabstand an. Beim Bildexport stehen zusätzliche Einstellungen für das jeweilige Bildformat zur Verfügung.
+4. Wählen Sie **Exportieren**, um die Datei zu speichern. Auf unterstützten Plattformen können Sie auch **Teilen** wählen.
 
-The pin button in this dialog adds an Export action to the document toolbar using the current settings. Selecting that action opens the export dialog again, so you can review it before saving.
+Mit der Schaltfläche zum Anheften fügen Sie der Werkzeugleiste des Dokuments eine Exportaktion mit den aktuellen Einstellungen hinzu. Diese Aktion öffnet erneut den Exportdialog, damit Sie die Einstellungen vor dem Speichern prüfen können.
 
-You can also use an [area](../areas/) to define a particular region of the canvas for export.
+Über einen [Bereich](../areas/) können Sie auch einen bestimmten Ausschnitt der Leinwand für den Export festlegen.
 
-## Export a PDF {#export-a-pdf}
+## PDF exportieren {#export-a-pdf}
 
-Choose **Export → PDF**. The PDF dialog contains a list of areas to export. Add areas from the document, adjust their order and settings, and export the result. You can save the area list as a preset and reuse an existing preset later.
+Wählen Sie **Exportieren → PDF**. Der PDF-Dialog zeigt die Liste der zu exportierenden Bereiche. Fügen Sie Bereiche aus dem Dokument hinzu, passen Sie Reihenfolge und Einstellungen an und exportieren Sie das Ergebnis. Sie können die Bereichsliste als Voreinstellung speichern und später wiederverwenden.
 
-PDF export is useful when you need fixed pages from Butterfly's infinite canvas. Set up [areas](../areas/) around the content you want on each output page before exporting.
+Mit dem PDF-Export teilen Sie die endlose Leinwand von Butterfly in feste Seiten auf. Legen Sie vor dem Export für jede Ausgabeseite einen [Bereich](../areas/) um den gewünschten Inhalt fest.

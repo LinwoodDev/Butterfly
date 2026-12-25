@@ -1,9 +1,9 @@
 ---
-title: Embed
+title: Inbedding
 ---
 
-Embedding is a simple way to include the app in your website.
-Add the following code to your website:
+Jy kan die toepassing maklik by jou webwerf insluit deur dit in te bed.
+Voeg die volgende kode by jou webwerf:
 
 ```html
 <iframe
@@ -15,40 +15,47 @@ Add the following code to your website:
 ></iframe>
 ```
 
-## Options
+## Opsies
 
-| Option     | Tipe                                                                                          | Default | Beskrywing                                                                                                                                                                  |
-| ---------- | --------------------------------------------------------------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| save       | Boolean (true, false)                                                      | true    | Enable save. If disabled, only an exit button will be shown                                                                                                 |
-| editable   | Boolean (true, false)                                                      | true    | Enable editing. If disabled, the document will be read-only                                                                                                 |
-| fullScreen | String (enabled, layoutOnly, startInLayout, forced, disabled)              | enabled | Configure full-screen behavior. Embeds never enter browser or system full screen automatically                                                              |
-| language   | String (..., system, user) | user    | Language of the document. If system, the language will be detected from the browser. If user, the language will set to the users preference |
-| fileName   | String                                                                                        |         | Display this file name in the embed title. It is visual only and does not change the document metadata                                                      |
+| Opsie      | Tipe                                                                                          | Verstek | Beskrywing                                                                                                                                                                 |
+| ---------- | --------------------------------------------------------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| save       | Boolean (true, false)                                                      | true    | Laat toe dat die dokument gestoor word. As dit af is, verskyn slegs ’n knoppie om die toepassing te verlaat                                                |
+| editable   | Boolean (true, false)                                                      | true    | Laat redigering toe. As dit af is, kan die dokument net gelees word                                                                                        |
+| fullScreen | String (enabled, layoutOnly, startInLayout, forced, disabled)              | enabled | Stel die werking van volskermmodus op. Ingebedde toepassings skakel nooit outomaties oor na die blaaier of stelsel se volskermmodus nie                    |
+| language   | String (..., system, user) | user    | Die dokument se taal. Met system word die taal uit die blaaier se instellings afgelei. Met user word die gebruiker se voorkeurtaal gebruik |
+| fileName   | String                                                                                        |         | Wys hierdie lêernaam in die titel van die ingebedde toepassing. Dit verander net die vertoning en raak nie die dokument se metadata nie                    |
 
-### Full-screen modes
+### Volskermmodusse
 
-| Value         | Initial layout | Toggle | Browser/system full screen |
-| ------------- | -------------- | ------ | -------------------------- |
-| enabled       | Normaal        | Ja     | When enabled by the user   |
-| layoutOnly    | Normaal        | Ja     | Nooit                      |
-| startInLayout | Full screen    | Ja     | Nooit                      |
-| forced        | Full screen    | Nee    | Nooit                      |
-| disabled      | Normaal        | Nee    | Nooit                      |
+| Waarde        | Aanvanklike uitleg | Skakel aan of af | Volskermmodus van die blaaier of stelsel |
+| ------------- | ------------------ | ---------------- | ---------------------------------------- |
+| enabled       | Normaal            | Ja               | Wanneer die gebruiker dit aanskakel      |
+| layoutOnly    | Normaal            | Ja               | Nooit                                    |
+| startInLayout | Volskerm           | Ja               | Nooit                                    |
+| forced        | Volskerm           | Nee              | Nooit                                    |
+| disabled      | Normaal            | Nee              | Nooit                                    |
 
-## Messaging
+## Boodskappe
 
-The embed uses browser `postMessage` events. Only the direct parent window can
-send commands. Butterfly pins the parent's HTTP(S) origin from the referrer or,
-when the referrer is unavailable, the first parent message. With no referrer,
-send a command such as `getViewState` before expecting automatic notifications.
-Messages from other windows, changed parent origins, and opaque origins are
-ignored. Send messages to the iframe with
-`iframe.contentWindow.postMessage({ type, message }, origin)`. Butterfly sends
-messages back to the parent window with the same shape:
+Die ingebedde toepassing gebruik die blaaier se `postMessage`-gebeure. Slegs die direkte ouervenster kan
+opdragte stuur. Butterfly lê die ouervenster se HTTP(S)-oorsprong uit die verwyser vas of,
+as daar geen HTTP(S)-verwyser is nie, uit die eerste herkende opdrag van die ouervenster.
+Boodskappe van ander vensters of veranderde oorspronge word geïgnoreer.
+
+As die blaaier die verwyser weglaat, stuur ’n opdrag soos `getViewState`
+sodra die redigeerder gelaai het om kennisgewings te aktiveer. ’n Lêergebaseerde Joplin-paneel
+kan ook ’n ondeursigtige oorsprong hê wat as `"null"` aangedui word. Butterfly aanvaar
+dié oorsprong net as geen HTTP(S)-oorsprong vasgelê is nie. In dié geval gaan antwoorde,
+insluitend dokumentdata, na die direkte ouervenster met `*` as teikenoorsprong
+omdat die blaaier nie ’n ondeursigtige oorsprong by die naam kan teiken nie.
+
+Stuur boodskappe na die iframe met
+`iframe.contentWindow.postMessage({ type, message }, origin)`. Butterfly stuur
+boodskappe in dieselfde formaat na die ouervenster terug:
 `{ type: string, message?: unknown }`.
 
-See the [embedding example](/community/embed-example/) for a live page that sends
-messages to the iframe and listens for messages from it.
+Sien die [voorbeeld van inbedding](/community/embed-example/) vir ’n werkende blad wat boodskappe
+na die iframe stuur en vir boodskappe daarvan luister.
 
 ```html
 <iframe
@@ -135,15 +142,15 @@ messages to the iframe and listens for messages from it.
 </script>
 ```
 
-To load document bytes into the embed, send an array of byte values:
+Om dokumentgrepe in die ingebedde toepassing te laai, stuur ’n skikking van greepwaardes:
 
 ```javascript
 sendToButterfly('setData', documentBytes);
 ```
 
-The view is separate from the document bytes. To save and restore the same
-camera view, request `getViewState` and store its response with the bytes. Pass
-both to `setData` when loading the document:
+Die aansig is apart van die dokumentgrepe. Om dieselfde kamera-aansig te stoor en te herstel,
+versoek `getViewState` en stoor die antwoord saam met die grepe. Gee
+albei aan `setData` deur wanneer jy die dokument laai:
 
 ```javascript
 // Use the message from the getViewState response, or a stored viewChange event.
@@ -153,12 +160,12 @@ sendToButterfly('setData', {
 });
 ```
 
-Sending both in one `setData` message applies the view after the replacement
-document loads. To move the current embed without replacing its document, use
-`setViewState` instead.
+Wanneer jy albei in een `setData`-boodskap stuur, word die aansig toegepas nadat
+die vervangende dokument gelaai het. Om die huidige ingebedde aansig te skuif sonder om die dokument te vervang,
+gebruik eerder `setViewState`.
 
-To replace the current document with a new blank document without reloading the
-iframe, send either of these messages:
+Om die huidige dokument met ’n nuwe leë dokument te vervang sonder om die
+iframe te herlaai, stuur een van dié boodskappe:
 
 ```javascript
 sendToButterfly('reset');
@@ -166,143 +173,148 @@ sendToButterfly('reset');
 sendToButterfly('setData', null);
 ```
 
-## Events
+## Gebeurtenisse
 
-Listen for events with `window.addEventListener('message', ...)`.
+Luister vir gebeure met `window.addEventListener('message', ...)`.
 
 ### save
 
-> The `save` event is emitted when the user clicks the save button.
+> Die `save`-gebeurtenis vind plaas wanneer die gebruiker op die stoorknoppie klik.
 
 Parameters:
 
-- `message` (Type `List<int>`): The data of the document.
+- `message` (tipe `List<int>`): Die dokument se data.
 
 ### exit
 
-> The `exit` event is emitted when the user clicks the exit button.
+> Die `exit`-gebeurtenis vind plaas wanneer die gebruiker op die knoppie klik om die toepassing te verlaat.
 
 Parameters:
 
-- `message` (Type `List<int>`): The data of the document.
+- `message` (tipe `List<int>`): Die dokument se data.
 
 ### change
 
-> The `change` event is emitted when the user changes the document.
+> Die `change`-gebeurtenis vind plaas wanneer die gebruiker die dokument verander.
 
 Parameters:
 
-- `message` (Type `List<int>`): The data of the document.
+- `message` (tipe `List<int>`): Die dokument se data.
 
 ### viewChange
 
-> The `viewChange` event is emitted after the camera position, zoom, or rotation changes. Events are debounced while the view is moving.
+> Die `viewChange`-gebeurtenis vind plaas nadat die kameraposisie, zoemvlak of rotasie verander het. Terwyl die aansig beweeg, word vinnig opeenvolgende gebeure saamgevoeg.
 
 Parameters:
 
-- `message` (Type `Object`): `{ x, y, zoom, rotation }` for the current view.
+- `message` (tipe `Object`): `{ x, y, zoom, rotation }` vir die huidige aansig.
 
-## Methods
+## Metodes
 
-Call methods with `iframe.contentWindow.postMessage(...)`. Methods that return
-data send another message back with the same `type`.
+Roep metodes met `iframe.contentWindow.postMessage(...)` aan. Metodes wat data teruggee,
+stuur nog ’n boodskap met dieselfde `type` terug.
 
 ### getData
 
-> The `getData` method returns the data of the document.
+> Die `getData`-metode gee die dokument se data terug.
 
-No parameters.
-Returns: `List<int>`
+Geen parameters nie.
+Gee terug: `List<int>`
 
 ### getViewState
 
-> The `getViewState` method returns the current camera view.
+> Die `getViewState`-metode gee die huidige kamera-aansig terug.
 
-No parameters.
-Returns: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
-`x` and `y` are document coordinates of the view origin, `zoom` is a scale
-between `0.1` and `10`, and `rotation` is in radians.
+Geen parameters nie.
+Gee terug: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
+`x` en `y` is die dokumentkoördinate van die aansig se oorsprong, `zoom` is ’n skaal
+tussen `0.1` en `10`, en `rotation` is in radiale.
 
 ### setViewState
 
-> The `setViewState` method moves the current camera without changing the document.
+> Die `setViewState`-metode skuif die huidige kamera sonder om die dokument te verander.
 
 Parameters:
 
-- `viewState` (Type `Object`): `{ x, y, zoom, rotation }`. All fields are required and must be finite numbers. Zoom must be between `0.1` and `10`.
+- `viewState` (tipe `Object`): `{ x, y, zoom, rotation }`. Alle velde is verpligtend en moet eindige getalle wees. Die zoemvlak moet tussen `0.1` en `10` wees.
 
 ### getThumbnail
 
-> The `getThumbnail` method returns the document's captured thumbnail without rendering the canvas.
+> Die `getThumbnail`-metode gee die dokument se vasgelegde kleinkiekie terug sonder om die doek te verwerk.
 
-Pass `"png"` or `{ format: "png" }` to receive a Base64 encoded PNG. Pass
-`"svg"` or `{ format: "svg" }` to receive an SVG containing the captured PNG.
-The SVG is a raster image wrapper, not a vector rendering. If the document has
-no captured thumbnail, the response is `null`. Use `render` or `renderSVG` to
-export the current canvas view instead.
+Gee `"png"` of `{ format: "png" }` deur om ’n Base64-gekodeerde PNG te ontvang. Gee
+`"svg"` of `{ format: "svg" }` deur om ’n SVG met die vasgelegde PNG daarin te ontvang.
+Die SVG is ’n omhulsel vir ’n rasterprent en bevat geen vektorweergawe nie. As die dokument geen
+vasgelegde kleinkiekie het nie, is die antwoord `null`. Gebruik `render` of `renderSVG` om
+eerder die huidige doekaansig uit te voer.
 
-Returns: `String | null`
+Gee terug: `String | null`
 
 ### setData
 
-> The `setData` method replaces the document, or creates a new blank document when passed `null`.
+> Die `setData`-metode vervang die dokument of skep ’n nuwe leë dokument as jy `null` deurgee.
 
 Parameters:
 
-- `data` (Type `List<int> | { data: List<int>, viewState?: Object } | null`): The document bytes, an object containing the bytes and an optional camera view, or `null` to reset it. Invalid view states return an `error` message and leave the current document in place.
+- `data` (tipe `List<int> | { data: List<int>, viewState?: Object } | null`): Die dokumentgrepe, ’n objek met die grepe en ’n opsionele kamera-aansig, of `null` om dit terug te stel. ’n Ongeldige aansigtoestand lewer ’n `error`-boodskap en die huidige dokument bly onveranderd.
 
 ### reset
 
-> The `reset` method replaces the current document with a new blank document.
+> Die `reset`-metode vervang die huidige dokument met ’n nuwe leë dokument.
 
-No parameters.
+Geen parameters nie.
 
 ### render
 
-> The `render` method renders the document to a png image.
+> Die `render`-metode gee die dokument as ’n PNG-prent weer.
 
-All parameters are optional. With no camera or size parameters, Butterfly
-exports the current visible canvas view. To export from the document origin,
-set `x: 0`, `y: 0`, `scale: 1`, and `rotation: 0` together with the desired
-output size.
+Alle parameters is opsioneel. Sonder kamera- of grootteparameters voer Butterfly
+die huidige sigbare doekaansig uit. Om vanaf die dokument se oorsprong uit te voer,
+stel `x: 0`, `y: 0`, `scale: 1` en `rotation: 0` saam met die verlangde
+uitvoergrootte in.
 
-Padding expands the output dimensions: the final width is `width + left + right`
-and the final height is `height + top + bottom`.
+Binnemarges vergroot die uitvoer se afmetings. Die finale wydte is `width + left + right`
+en die finale hoogte is `height + top + bottom`.
+
+Gee vir sowel `render` as `renderSVG` eindige getalle deur vir die kamera-instellings,
+afmetings en binnemarges. Wydte, hoogte en skaal moet groter as nul wees.
+Ongeldige opsies of ’n mislukte weergawe lewer ’n `error`-gebeurtenis. Die `message.method` daarvan
+identifiseer die opdrag en `message.message` beskryf die probleem.
 
 Parameters:
 
-| Parameter          | Tipe      | Default                 | Beskrywing                                                                                  |
-| ------------------ | --------- | ----------------------- | ------------------------------------------------------------------------------------------- |
-| `x`                | `Number`  | Current view x          | Document x position of the exported view.                                   |
-| `y`                | `Number`  | Current view y          | Document y position of the exported view.                                   |
-| `width`            | `Number`  | Current viewport width  | Output width in pixels.                                                     |
-| `height`           | `Number`  | Current viewport height | Output height in pixels.                                                    |
-| `scale`            | `Number`  | Current zoom            | Camera zoom used for the export.                                            |
-| `rotation`         | `Number`  | Current rotation        | Camera rotation in radians.                                                 |
-| `padding`          | `Object`  | All sides `0`           | Extra output pixels added with `top`, `right`, `bottom`, and `left` fields. |
-| `renderBackground` | `Boolean` | `true`                  | Whether to include the document background.                                 |
+| Parameter          | Tipe      | Verstek                               | Beskrywing                                                                                                        |
+| ------------------ | --------- | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `x`                | `Number`  | Huidige aansig se x                   | Die x-posisie van die uitgevoerde aansig in die dokument.                                         |
+| `y`                | `Number`  | Huidige aansig se y                   | Die y-posisie van die uitgevoerde aansig in die dokument.                                         |
+| `width`            | `Number`  | Wydte van die huidige sigbare gebied  | Uitvoerwydte in pixels.                                                                           |
+| `height`           | `Number`  | Hoogte van die huidige sigbare gebied | Uitvoerhoogte in pixels.                                                                          |
+| `scale`            | `Number`  | Huidige zoemvlak                      | Die kamerazoem wat vir die uitvoer gebruik word.                                                  |
+| `rotation`         | `Number`  | Huidige rotasie                       | Kamerarotasie in radiale.                                                                         |
+| `padding`          | `Object`  | Alle kante `0`                        | Bykomende pixels wat met die velde `top`, `right`, `bottom` en `left` by die uitvoer gevoeg word. |
+| `renderBackground` | `Boolean` | `true`                                | Of die dokument se agtergrond ingesluit moet word.                                                |
 
-Returns: `String` (Base64 encoded image)
+Gee terug: `String` (prent met Base64-kodering)
 
 ### renderSVG
 
-> The `renderSVG` method renders the document to a svg image.
+> Die `renderSVG`-metode gee die dokument as ’n SVG-prent weer.
 
-It accepts the same optional view parameters as `render`. Omitting them exports
-the current visible canvas view; explicitly setting an identity camera exports
-from the document origin.
+Dit aanvaar dieselfde opsionele aansigparameters as `render`. As jy hulle weglaat, word die huidige sigbare doekaansig uitgevoer.
+As jy die kamera uitdruklik op die identiteitstransformasie stel, begin die uitvoer
+by die dokument se oorsprong.
 
 Parameters:
 
-| Parameter          | Tipe      | Default                 | Beskrywing                                                                                  |
-| ------------------ | --------- | ----------------------- | ------------------------------------------------------------------------------------------- |
-| `x`                | `Number`  | Current view x          | Document x position of the exported view.                                   |
-| `y`                | `Number`  | Current view y          | Document y position of the exported view.                                   |
-| `width`            | `Number`  | Current viewport width  | Output width in pixels.                                                     |
-| `height`           | `Number`  | Current viewport height | Output height in pixels.                                                    |
-| `scale`            | `Number`  | Current zoom            | Camera zoom used for the export.                                            |
-| `rotation`         | `Number`  | Current rotation        | Camera rotation in radians.                                                 |
-| `padding`          | `Object`  | All sides `0`           | Extra output pixels added with `top`, `right`, `bottom`, and `left` fields. |
-| `renderBackground` | `Boolean` | `true`                  | Whether to include the document background.                                 |
+| Parameter          | Tipe      | Verstek                               | Beskrywing                                                                                                        |
+| ------------------ | --------- | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `x`                | `Number`  | Huidige aansig se x                   | Die x-posisie van die uitgevoerde aansig in die dokument.                                         |
+| `y`                | `Number`  | Huidige aansig se y                   | Die y-posisie van die uitgevoerde aansig in die dokument.                                         |
+| `width`            | `Number`  | Wydte van die huidige sigbare gebied  | Uitvoerwydte in pixels.                                                                           |
+| `height`           | `Number`  | Hoogte van die huidige sigbare gebied | Uitvoerhoogte in pixels.                                                                          |
+| `scale`            | `Number`  | Huidige zoemvlak                      | Die kamerazoem wat vir die uitvoer gebruik word.                                                  |
+| `rotation`         | `Number`  | Huidige rotasie                       | Kamerarotasie in radiale.                                                                         |
+| `padding`          | `Object`  | Alle kante `0`                        | Bykomende pixels wat met die velde `top`, `right`, `bottom` en `left` by die uitvoer gevoeg word. |
+| `renderBackground` | `Boolean` | `true`                                | Of die dokument se agtergrond ingesluit moet word.                                                |
 
-Returns: `String` (SVG)
+Gee terug: `String` (SVG)

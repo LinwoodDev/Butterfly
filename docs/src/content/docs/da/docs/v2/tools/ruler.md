@@ -1,23 +1,23 @@
 ---
-title: Ruler tool
+title: Lineal
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 Værktøj, der kan slås til og fra]
 
-This is a special tool.
-You can't select it and it gets toggled if you click on it.
+Dette er et særligt værktøj.
+Du kan ikke vælge det. Klik på det for at slå det til eller fra.
 
 :::
 
-Click the Ruler tool to show a ruler over the canvas; click it again to hide it. When the pointer is over the ruler, drawing input snaps to the nearer ruler edge. This makes it easier to draw a straight line with another drawing tool.
+Klik på linealen for at vise den over lærredet. Klik igen for at skjule den. Når markøren er over linealen, følger stregen den nærmeste kant. Det gør det nemmere at tegne en ret linje med et andet tegneværktøj.
 
-Drag the ruler to move it. Rotate it with a touch gesture or with the secondary mouse button while dragging. The angle control in the ruler's properties lets you enter an exact rotation. Rotation snaps near quarter turns to help align the ruler horizontally or vertically.
+Træk i linealen for at flytte den. Drej den med en berøringsbevægelse eller ved at trække med den sekundære museknap. Angiv en præcis vinkel i linealens egenskaber. Ved hver kvart omgang falder linealen på plads, så den er nem at justere vandret eller lodret.
 
 ## Konfiguration
 
-| Egenskab  | Standard     | Varebeskrivelse                                                           |
-| --------- | ------------ | ------------------------------------------------------------------------- |
-| Størrelse | 100          | The ruler's height.                                       |
-| Baggrund  | Ikke angivet | Fill color of the ruler; uses the theme when unset.       |
-| Forgrund  | Ikke angivet | Color of the ruler marks; chosen for contrast when unset. |
-| Vinkel    | 0°           | Runtime angle control shown while the ruler is active.    |
+| Egenskab  | Standard     | Beskrivelse                                                                                            |
+| --------- | ------------ | ------------------------------------------------------------------------------------------------------ |
+| Størrelse | 100          | Linealens højde.                                                                       |
+| Baggrund  | Ikke angivet | Linealens fyldfarve. Som standard bruges temaets farve.                |
+| Forgrund  | Ikke angivet | Farven på linealens markeringer. Som standard vælges en kontrastfarve. |
+| Vinkel    | 0°           | Vinkelkontrollen vises, mens linealen er aktiv.                                        |

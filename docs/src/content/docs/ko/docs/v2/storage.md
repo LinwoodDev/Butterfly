@@ -1,186 +1,186 @@
 ---
-title: Storage
+title: 저장소
 sidebar_position: 2
 ---
 
-There are multiple ways of storing notes in Butterfly.
-Either by using your device storage, or by using the cloud storage (WebDAV).
+Butterfly에서는 여러 방법으로 노트를 저장할 수 있습니다.
+기기 저장소 또는 클라우드 저장소(WebDAV)를 사용합니다.
 
-## Data directory {#data-directory}
+## 데이터 디렉터리 {#data-directory}
 
-The data directory is the directory where documents, templates, and packs are stored.
-On desktop you can find it in `~/Documents/Linwood/Butterfly`.
-On mobile it's in `getExternalFilesDir(null)/Linwood/Butterfly`.
-You can also change it under [Settings → Data](../settings/#data-and-connections).
+데이터 디렉터리는 문서, 템플릿, 팩이 저장되는 디렉터리입니다.
+데스크톱에서는 `~/Documents/Linwood/Butterfly`에 있습니다.
+모바일에서는 `getExternalFilesDir(null)/Linwood/Butterfly`에 있습니다.
+[설정 → 데이터](../settings/#data-and-connections)에서도 변경할 수 있습니다.
 
-In this directory you will find a folder `Documents`, `Templates` and `Packs`.
+이 디렉터리에는 `Documents`, `Templates`, `Packs` 폴더가 있습니다.
 
-Changing **Settings → Data → Data directory** moves the existing application data
-to the new directory. To browse additional folders while keeping this directory,
-add local connections instead.
+**설정 → 데이터 → 데이터 디렉터리**를 변경하면 기존 앱 데이터가
+새 디렉터리로 이동합니다. 현재 디렉터리를 유지하면서 다른 폴더도 탐색하려면
+로컬 연결을 추가하세요.
 
-## Local connections {#local}
+## 로컬 연결 {#local}
 
-On native platforms, open **Settings → Connections → Add connection → Local**.
-Choose a name and a base directory, then select **Create**. Add a connection for
-each storage location you want to browse. Use **Sources** in the file view to
-switch between the default storage and your connections. You can also choose a
-default connection in Settings.
+네이티브 앱에서는 **설정 → 연결 → 연결 추가 → 로컬**을 여세요.
+이름과 기본 디렉터리를 지정한 다음 **만들기**를 선택하세요. 탐색하려는 저장 위치마다
+연결을 추가하세요. 파일 보기의 **소스**에서
+기본 저장소와 다른 연결 간에 전환할 수 있습니다. 설정에서
+기본 연결을 선택할 수도 있습니다.
 
-By default, a connection with base directory `/mnt/data/notes` stores notes in
-`/mnt/data/notes/Documents`, templates in `/mnt/data/notes/Templates`, and packs
-in `/mnt/data/notes/Packs`. Open **Advanced** to change these directories:
+기본 디렉터리가 `/mnt/data/notes`인 연결은 기본적으로 노트를
+`/mnt/data/notes/Documents`에, 템플릿을 `/mnt/data/notes/Templates`에, 팩을
+`/mnt/data/notes/Packs`에 저장합니다. 디렉터리를 변경하려면 **고급**을 여세요.
 
-| 문서 디렉터리                                               | Where notes are stored                 |
-| ----------------------------------------------------- | -------------------------------------- |
-| Empty                                                 | Documents disabled for this connection |
-| `Documents` (default)              | `/mnt/data/notes/Documents`            |
-| `myfolder`                                            | `/mnt/data/notes/myfolder`             |
-| `.`                                                   | `/mnt/data/notes` directly             |
-| `/mnt/other/notes` (absolute path) | `/mnt/other/notes`                     |
+| 문서 디렉터리                                      | 노트 저장 위치                    |
+| -------------------------------------------- | --------------------------- |
+| 비어 있음                                        | 이 연결에서는 문서가 비활성화됨           |
+| `Documents` (기본값)         | `/mnt/data/notes/Documents` |
+| `myfolder`                                   | `/mnt/data/notes/myfolder`  |
+| `.`                                          | `/mnt/data/notes`에 직접 저장    |
+| `/mnt/other/notes`(절대 경로) | `/mnt/other/notes`          |
 
-The same rules apply to the Templates and Packs directory fields. An empty field
-disables that directory type for this connection, without creating a replacement
-folder. Use `.` to store files directly in the base folder.
-If you leave the base directory empty, every enabled directory must be an absolute path.
-Choosing a directory adds access to that folder; it does not import or move its
-existing files. Existing connections keep their configured directory layout.
+템플릿 및 팩 디렉터리 입력란에도 같은 규칙이 적용됩니다. 입력란을 비워 두면
+해당 연결에서 그 디렉터리 유형이 비활성화되며 대체 폴더는
+만들어지지 않습니다. 기본 폴더에 직접 저장하려면 `.`을 사용하세요.
+기본 디렉터리를 비워 두면 활성화된 모든 디렉터리에 절대 경로를 사용해야 합니다.
+디렉터리를 선택하면 해당 폴더에 대한 접근 권한이 추가되며 기존 파일을
+가져오거나 옮기지는 않습니다. 기존 연결의 디렉터리 구성은 유지됩니다.
 
-Paths **inside the file view** are relative to the selected source's Documents
-directory. For example, `/myfolder/note.bfly` inside a connection whose Documents
-directory is `/mnt/data/notes` means `/mnt/data/notes/myfolder/note.bfly` on disk.
-Do not enter the full device path in the file view or a template's note directory.
-Enter device paths in the connection's directory settings instead.
+**파일 보기 안의** 경로는 선택한 소스의 Documents
+디렉터리를 기준으로 지정합니다. 예를 들어 연결 안의 경로가 `/myfolder/note.bfly`이고 Documents
+디렉터리가 `/mnt/data/notes`이면 디스크상의 경로는 `/mnt/data/notes/myfolder/note.bfly`입니다.
+파일 보기나 템플릿의 노트 디렉터리에는 기기의 전체 경로를 입력하지 마세요.
+기기 경로는 연결의 디렉터리 설정에 입력하세요.
 
-### Opening and removing connections
+### 연결 열기 및 삭제
 
-A note opened from a connection displays `@connection_name` after its path to
-identify the source. A `.bfly` or `.tbfly` note opened from your device's file
-manager uses its device path and saves back to that file. It does not need a
-connection name. Importing other formats creates a new Butterfly note when saved.
+연결에서 연 노트는 출처를 구분할 수 있도록
+경로 뒤에 `@connection_name`이 표시됩니다. 기기의 파일 관리자에서 연 `.bfly` 또는 `.tbfly` 노트는
+기기 경로를 사용하며 원래 파일에 다시 저장됩니다. 이 경우에는
+연결 이름이 필요하지 않습니다. 다른 형식을 가져온 후 저장하면 새 Butterfly 노트가 만들어집니다.
 
-Removing a connection only removes its configuration from Butterfly. It does not
-delete or move notes, templates, or packs in the connected directories. Add the
-connection again to browse them. An open document whose connection was removed
-cannot save to that connection; reconnect it or export the note to another folder.
+연결을 제거하면 Butterfly에서 해당 연결의 설정만 삭제됩니다. 연결된 디렉터리의 노트, 템플릿 또는 팩은
+삭제되거나 이동하지 않습니다. 다시 탐색하려면
+연결을 다시 추가하세요. 열려 있는 문서의 연결을 제거하면
+그 연결에 저장할 수 없습니다. 다시 연결하거나 노트를 다른 폴더로 내보내세요.
 
 ## Web {#web}
 
-The application data is stored in your browser. It is stored in a local storage.
-Open the developer tools in your browser and you will see the data.
+애플리케이션 데이터는 브라우저에 저장됩니다. 브라우저의 로컬 저장소를 사용합니다.
+브라우저에서 개발자 도구를 열면 데이터를 확인할 수 있습니다.
 
-## Native platforms
+## 네이티브 플랫폼
 
-By default, the application saves the data in your documents folder in a subfolder called "Linwood/Butterfly". This folder is created when you save data for the first time. This folder can be changed in the settings.
+기본적으로 앱은 문서 폴더의 ‘Linwood/Butterfly’ 하위 폴더에 데이터를 저장합니다. 이 폴더는 데이터를 처음 저장할 때 만들어집니다. 설정에서 이 폴더를 변경할 수 있습니다.
 
-## Remote storage {#remote}
+## 원격 저장소 {#remote}
 
 :::note
 
-This feature is not available on the web.
+웹에서는 이 기능을 사용할 수 없습니다.
 
 :::
 
-The application data can be stored on a remote server. This is useful if you want to share the data with other people or if you have multiple computers. Currently only the `WebDAV` protocol is supported.
+앱 데이터를 원격 서버에 저장할 수 있습니다. 다른 사람과 데이터를 공유하거나 여러 대의 컴퓨터를 사용할 때 유용합니다. 현재는 `WebDAV` 프로토콜만 지원합니다.
 
-To add a remote server, open [Settings → Connections](../settings/#data-and-connections) and add a connection.
-Add the URL of the remote server and the username and password. After that you can specify the folder where the data is stored.
+원격 서버를 추가하려면 [설정 → 연결](../settings/#data-and-connections)을 열고 연결을 추가하세요.
+원격 서버 URL과 사용자 이름, 비밀번호를 입력하세요. 그런 다음 데이터를 저장할 폴더를 지정할 수 있습니다.
 
-To get the WebDAV URL, please visit the documentation:
+WebDAV URL을 확인하려면 다음 문서를 참고하세요.
 
-[Nextcloud](https://docs.nextcloud.com/server/latest/user_manual/en/files/access_webdav.html) (it should look like this: `https://nextcloud.example.com/remote.php/dav/files/username/`, replace `username` and `nextcloud.example.com` with the correct values)
+[Nextcloud](https://docs.nextcloud.com/server/latest/user_manual/en/files/access_webdav.html) (URL 형식은 `https://nextcloud.example.com/remote.php/dav/files/username/`입니다. `username`과 `nextcloud.example.com`을 실제 값으로 바꾸세요.)
 
-### Instructions for NextCloud
+### Nextcloud 사용 안내
 
-#### How to get the URL
+#### URL 확인 방법
 
-1. Go to `Files`
-   ![](@assets/img/webDAV/URLstep1.png)
-2. Press the button on the bottom of the sidebar `Files settings`
-   ![](@assets/img/webDAV/URLstep2.png)
-3. Scroll down to the `WebDAV` section, then copy the full URL shown inside
-   ![](@assets/img/webDAV/URLstep3and4.png)
-4. Switch to Butterfly, and paste the URL in the URL input box in Butterfly
-   ![](@assets/img/webDAV/URLstep5.png)
+1. 파일(`Files`)로 이동하세요.
+  ![](@assets/img/webDAV/URLstep1.png)
+2. 사이드바 아래의 파일 설정(`Files settings`) 버튼을 누르세요.
+  ![](@assets/img/webDAV/URLstep2.png)
+3. `WebDAV` 섹션까지 아래로 스크롤한 다음 표시된 URL 전체를 복사하세요.
+  ![](@assets/img/webDAV/URLstep3and4.png)
+4. Butterfly로 전환하여 URL 입력란에 주소를 붙여넣으세요.
+  ![](@assets/img/webDAV/URLstep5.png)
 
-#### How to get the password and username
+#### 비밀번호와 사용자 이름 확인 방법
 
-1. Go to your Nextcloud account info by pressing the profile picture on the corner
-2. Then, press `Settings`
-   ![](@assets/img/webDAV/Name1.png)
-3. In the Security tab, scroll down to `Devices & sessions`
-4. Enter any name for the app name input box
-   - "Butterfly Connection" is a good name to use, as it is identifiable and clear.
-5. Press the button called `Create new app password`
-   ![](@assets/img/webDAV/Name2.png)
-6. After authenticating, copy the app password username shown on the page, and paste it in the username input box in Butterfly
-   ![](@assets/img/webDAV/Name3.png)
-7. Finally, copy the password and paste it in the password input box in Butterfly
-   ![](@assets/img/webDAV/Name4.png)
+1. 화면 모서리의 프로필 사진을 눌러 Nextcloud 계정 정보로 이동하세요.
+2. 그런 다음 설정(`Settings`)을 누르세요.
+  ![](@assets/img/webDAV/Name1.png)
+3. 보안 탭에서 기기 및 세션(`Devices & sessions`)까지 아래로 스크롤하세요.
+4. 앱 이름 입력란에 원하는 이름을 입력하세요.
+   - ‘Butterfly Connection’처럼 쉽게 구분할 수 있는 명확한 이름이 좋습니다.
+5. 새 앱 비밀번호 만들기(`Create new app password`) 버튼을 누르세요.
+  ![](@assets/img/webDAV/Name2.png)
+6. 인증 후 페이지에 표시되는 앱 비밀번호용 사용자 이름을 복사하여 Butterfly의 사용자 이름 입력란에 붙여넣으세요.
+  ![](@assets/img/webDAV/Name3.png)
+7. 마지막으로 비밀번호를 복사하여 Butterfly의 비밀번호 입력란에 붙여넣으세요.
+  ![](@assets/img/webDAV/Name4.png)
 
-#### Finalizing the connection setup
+#### 연결 설정 마무리
 
-After doing the above, press the `Connect` button.
+위 단계를 완료한 다음 연결(`Connect`) 버튼을 누르세요.
 
-If you have done everything correctly, there will be some new stuff down the popup.
-![2 new input boxes appear down the list in the popup](@assets/img/webDAV/Directory1.jpg)
+모두 올바르게 입력했다면 팝업 아래쪽에 새 항목이 표시됩니다.
+![팝업 목록 아래에 새 입력란 두 개가 표시된 모습](@assets/img/webDAV/Directory1.jpg)
 
-Type the name of this connection in the `Name` inputbox, you can name it anything.
+이름(`Name`) 입력란에 이 연결의 이름을 입력하세요. 원하는 이름을 사용할 수 있습니다.
 
-Then, for the `Directory` inputbox, you need to type where should Butterfly store stuff inside this cloud storage.
+그런 다음 디렉터리(`Directory`) 입력란에 Butterfly가 이 클라우드 저장소에서 사용할 저장 위치를 입력하세요.
 
-For example:
-if you type `ButterflyDocs` for `Directory`, Butterfly will store all your files inside the `ButterflyDocs` folder in your cloud storage.
+예를 들어
+`ButterflyDocs`를 디렉터리(`Directory`)에 입력하면 Butterfly는 클라우드 저장소의 `ButterflyDocs` 폴더에 모든 파일을 저장합니다.
 
 :::note
 
-- Avoid symbols in folder names (to be safe)
-- Butterfly will create the folder if it doesnt exist
-  :::
+- 문제를 방지하려면 폴더 이름에 특수 문자를 사용하지 마세요.
+- 폴더가 없으면 Butterfly가 새로 만듭니다.
+:::
 
-Lastly, after typing the name of the folder you want Butterfly to store your notes in, press `Create`.
+마지막으로 Butterfly 노트를 저장할 폴더 이름을 입력한 후 만들기(`Create`)를 누르세요.
 
-That's it. Syncing to the cloud should work now. 🎉
+설정이 끝났습니다. 이제 클라우드 동기화가 작동할 것입니다. 🎉
 
-### Offline sync {#offline}
+### 오프라인 동기화 {#offline}
 
-This feature allows you to edit your files on remote servers while you are offline.
-Open the popup menu on a file or folder and click on `Sync`. This will download the file or folder and save it locally. To sync the whole root directory, click on the checkmark in the create dialog or click on the remote in the setting and click on the checkmark in the manage section.
+이 기능으로 오프라인에서도 원격 서버의 파일을 편집할 수 있습니다.
+파일이나 폴더의 팝업 메뉴를 열고 동기화(`Sync`)를 클릭하세요. 해당 파일이나 폴더를 다운로드하여 로컬에 저장합니다. 루트 디렉터리 전체를 동기화하려면 만들기 대화 상자에서 체크 표시를 클릭하거나 설정에서 원격 저장소를 클릭한 뒤 관리 섹션의 체크 표시를 클릭하세요.
 
-There are a few limitations:
+다음과 같은 제한 사항이 있습니다.
 
-- You cannot delete a file or folder while you are offline.
-- You cannot add, edit or delete templates while you are offline.
+- 오프라인에서는 파일이나 폴더를 삭제할 수 없습니다.
+- 오프라인에서는 템플릿을 추가하거나 편집하거나 삭제할 수 없습니다.
 
-## Other storage methods
+## 다른 저장 방식
 
-If you are on a native device you can also sync the application directory with your favorite platform.
-Google Drive has [an official app](https://www.google.com/drive/download/) on Windows and there are unofficial ones on the Play Store.
-On Linux you can also use the native remote storage system and change your data directory to this or add a new external storage if you click on the add connection button.
+기기에 설치한 네이티브 앱에서는 즐겨 쓰는 플랫폼과 애플리케이션 디렉터리를 동기화할 수도 있습니다.
+Google Drive는 Windows용 [공식 앱](https://www.google.com/drive/download/)을 제공하며 Play 스토어에는 비공식 앱도 있습니다.
+Linux에서는 운영체제의 원격 저장소 기능을 사용하고 데이터 디렉터리를 해당 위치로 변경하거나 연결 추가 버튼을 클릭하여 새 외부 저장소를 추가할 수도 있습니다.
 
-## Supported file types {#supported-file-types}
+## 지원하는 파일 형식 {#supported-file-types}
 
-Butterfly supports importing SVG, Butterfly Note (.bfly), Butterfly Raw Note (.tbfly).
+Butterfly는 SVG, Butterfly 노트(.bfly), Butterfly 원시 노트(.tbfly)를 가져올 수 있습니다.
 
-For the steps to bring files into a document or create output files, see [Importing](../importing/) and [Exporting](../exporting/).
+문서에 파일을 가져오거나 출력 파일을 만드는 방법은 [가져오기](../importing/)와 [내보내기](../exporting/)를 참고하세요.
 
-### Butterfly Note (.bfly)
+### Butterfly 노트 (.bfly)
 
-This file type is the recommended format for saving notes.
+노트를 저장할 때 권장하는 파일 형식입니다.
 
-It is a zip archive containing the information (mostly in JSON files) about the note.
-These included JSON files aren't optimized to be readable by a human in its raw form.
+노트 정보가 주로 JSON 파일에 담겨 있는 ZIP 압축 파일입니다.
+이 안의 JSON 파일은 사람이 원본을 쉽게 읽을 수 있는 형식으로 작성되지 않았습니다.
 
-### Butterfly Raw Note (.tbfly)
+### Butterfly 원본 노트 (.tbfly)
 
-This file is recommended for use with version control software like git.
+Git과 같은 버전 관리 소프트웨어를 사용할 때 권장하는 파일입니다.
 
-This file is **not** a zip archive; instead it is a _JSON_ file.
-It contains all the information about the note in a single JSON file that is optimized for being readable and nicely formatted. It is slower to load than the normal Butterfly Note.
+이 파일은 ZIP 압축 파일이 **아니라** _JSON_ 파일입니다.
+노트의 모든 정보가 읽기 좋게 서식을 갖춘 하나의 JSON 파일에 담겨 있습니다. 일반 Butterfly 노트보다 불러오는 데 시간이 더 걸립니다.
 
 ### SVG
 
-This file type doesn't save information about the note!
-When this file is imported into Butterfly, it is treated as a single image.
+이 파일 형식은 노트 정보를 저장하지 않습니다!
+Butterfly에서 이 파일을 가져오면 이미지 하나로 처리됩니다.
 
-Use this _ONLY_ when the note shouldn't be modified by Butterfly.
+Butterfly로 노트를 수정하지 _않을 때만_ 사용하세요.

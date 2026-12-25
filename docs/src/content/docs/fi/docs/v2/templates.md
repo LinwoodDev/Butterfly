@@ -2,31 +2,31 @@
 title: Mallit
 ---
 
-In Butterfly, templates are a helpful way to make a document a starting point for quick use.
+Butterflyn mallien avulla voit nopeasti luoda uusia asiakirjoja aiemman asiakirjan pohjalta.
 
-For example, if you like having a [highlighter](../tools/pen/) and a dotted [background](../background/) when taking notes, you can use templates to quickly apply the tools you need and the specific background you like.
+Jos käytät esimerkiksi [korostuskynää](../tools/pen/) ja pisteellistä [taustaa](../background/) muistiinpanoissasi, mallin avulla saat molemmat nopeasti käyttöösi.
 
-## What do templates store?
+## Mitä malleihin tallennetaan?
 
-Templates are basically documents that you use as a starting point.
+Malli on asiakirja, jota käytät lähtökohtana.
 
-They store everything a normal document does, including:
+Malleihin tallentuvat samat tiedot kuin tavallisiin asiakirjoihin, kuten seuraavat kohteet.
 
-- [Tools](../tools/)
-- Document Content like pictures, drawings, strokes, etc.
-- The settings for each tool
-- [Layers](../layers/)
-- [Areas](../areas/)
-- [Pages](../pages/)
+- [Työkalut](../tools/)
+- Asiakirjan sisältö, kuten kuvat, piirrokset ja kynänvedot
+- Kunkin työkalun asetukset
+- [Tasot](../layers/)
+- [Alueet](../areas/)
+- [Sivut](../pages/)
 
-## How to make a template?
+## Miten luon mallin?
 
-Make a note with the content, tools, pages, and background you want to reuse. Open the Butterfly menu, choose **Templates**, then select **Create** in the template dialog. Enter a name. The file name and directory fields are optional; use them if you want to control how the template is stored.
+Luo muistiinpano, jossa on haluamasi sisältö, työkalut, sivut ja tausta myöhempää käyttöä varten. Avaa Butterfly-valikko ja valitse **Mallit**. Valitse sitten malli-ikkunassa **Luo**. Anna nimi. Tiedostonimi ja hakemisto ovat valinnaisia. Täytä kentät, jos haluat valita tallennuspaikan ja nimen.
 
-When creating another note, select a template from the Home view's Quickstart section or choose **Templates** from the Butterfly menu in an open document. Creating a note from a template makes a separate document, so later edits to that note do not change the template.
+Kun luot uuden muistiinpanon, valitse malli aloitusnäkymän Pika-aloitus-osiosta tai valitse avoimen asiakirjan Butterfly-valikosta **Mallit**. Mallista luotu muistiinpano on erillinen asiakirja. Sen myöhempi muokkaaminen ei muuta mallia.
 
-The template dialog can switch storage connections and export templates as packaged or raw Butterfly files. You can also select multiple user templates to export or delete them.
+Malli-ikkunassa voit vaihtaa tallennusyhteyttä ja viedä malleja pakattuina tai pakkaamattomina Butterfly-tiedostoina. Voit myös valita useita omia malleja vietäväksi tai poistettavaksi.
 
-## Where can I find more templates?
+## Mistä löydän lisää malleja?
 
-Export a template from the template dialog to share it as a Butterfly file. You can also share templates with the community through [Matrix or Discord](/community/).
+Vie malli malli-ikkunasta, jos haluat jakaa sen Butterfly-tiedostona. Voit myös jakaa malleja yhteisölle [Matrixissa tai Discordissa](/community/).

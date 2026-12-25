@@ -1,30 +1,30 @@
 ---
-title: Barcode tool
+title: رمز شريطي
 ---
 
-The barcode tool allows you to add machine-readable codes to the canvas.
-You can use it to create QR codes, Data Matrix codes, and Code 128 barcodes.
+تتيح لك أداة الرمز الشريطي إضافة رموز قابلة للقراءة آليًا إلى اللوحة.
+يمكنك استخدامها لإنشاء رموز QR ورموز Data Matrix ورموز Code 128 الشريطية.
 
-## Usage
+## الاستخدام
 
-1. Select the barcode tool.
-2. Choose the barcode type in the tool configuration.
-3. Enter or paste the content that should be encoded.
-4. Click or drag on the canvas to place the barcode.
+1. حدّد أداة الرمز الشريطي.
+2. اختر نوع الرمز الشريطي في إعدادات الأداة.
+3. أدخل المحتوى المراد ترميزه أو الصقه.
+4. انقر أو اسحب على اللوحة لوضع الرمز الشريطي.
 
-The generated barcode is added as an element on the canvas. Use the [Select tool](../select/) to move or resize it, and the [context menu](../../context_menu/) to arrange or delete it.
+يُضاف الرمز الشريطي الناتج كعنصر على اللوحة. استخدم [أداة التحديد](../select/) لتحريكه أو تغيير حجمه، و[قائمة السياق](../../context_menu/) لترتيبه أو حذفه.
 
-## Barcode types
+## أنواع الرموز الشريطية
 
-|                   نوع | الوصف                                                                                                  |
-| --------------------: | :----------------------------------------------------------------------------------------------------- |
-| رمز الاستجابة السريعة | A square 2D code that is commonly used for links, short text, and contact information. |
-|       مصفوفة البيانات | A compact 2D code that is useful when the barcode should stay small.                   |
-|               رمز 128 | A 1D barcode for alphanumeric data.                                                    |
+|         نوع | الوصف                                                                                           |
+| ----------: | :---------------------------------------------------------------------------------------------- |
+|      رمز QR | رمز مربّع ثنائي الأبعاد يُستخدم عادةً للروابط والنصوص القصيرة ومعلومات الاتصال. |
+| Data Matrix | رمز مدمج ثنائي الأبعاد يفيد عندما يتطلّب الأمر رمزًا صغير الحجم.                |
+|     رمز 128 | رمز شريطي أحادي البعد للبيانات الأبجدية الرقمية.                                |
 
 ## الإعدادات
 
-|                                       الممتلكات |       الافتراضي       | الوصف                                                     |
-| ----------------------------------------------: | :-------------------: | :-------------------------------------------------------- |
-| نوع الرمز الشريطي (الباركود) | رمز الاستجابة السريعة | The type of barcode that will be created. |
-|                                           اللون |          أسود         | The color of the generated barcode.       |
+|                                         الخاصية | الافتراضي | الوصف                                            |
+| ----------------------------------------------: | :-------: | :----------------------------------------------- |
+| نوع الرمز الشريطي (الباركود) |   رمز QR  | نوع الرمز الشريطي المراد إنشاؤه. |
+|                                           اللون |    أسود   | لون الرمز الشريطي الناتج.        |

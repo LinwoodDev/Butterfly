@@ -2,210 +2,205 @@
 title: Snelkoppelingen
 ---
 
-Shortcuts are a way to map specific inputs to an action that influences the editor.
+Met sneltoetsen en gebaren koppel je specifieke invoer aan acties in de editor.
 
-## Configure shortcuts {#configure}
+## Sneltoetsen instellen {#configure}
 
-To begin, go to `Settings` → `Inputs` and then select the input method you want to configure, such
-as `Mouse`, `Touch`, `Keyboard` or `Stylus`. You will be presented with a list of configurable inputs
-and the actions they are currently mapped to.
+Ga naar `Instellingen` → `Invoer` en kies een invoermethode, zoals `Muis`, `Aanraking`, `Toetsenbord` of `Stylus`. Je ziet alle instelbare invoeracties en de acties die eraan zijn gekoppeld.
 
-These actions are divided into [tool activators](#tool-activators)
-and [document actions](#document-actions).
+Deze acties zijn verdeeld in [gereedschap activeren](#tool-activators) en [documentacties](#document-actions).
 
-**Note:** Assigning a double- or triple-tap shortcut buffers normal pointer input
-for the corresponding mouse button, touch input, or stylus input. A short single
-tap is released after a 500 ms wait following release. Moving more than 18 logical
-pixels from the initial position releases the buffered input immediately, so
-drawing does not have to wait for the tap timeout. Set both shortcuts for that
-input to `None` to remove this buffering. Keyboard hold shortcuts and two- or
-three-finger tap shortcuts do not enable it.
+**Opmerking:** bij een snelkoppeling voor dubbel of driemaal tikken wordt de gewone invoer van de betreffende muisknop, aanraking of stylus tijdelijk gebufferd. Een korte enkele tik wordt 500 ms na het loslaten verwerkt. Zodra je meer dan 18 logische pixels van het beginpunt beweegt, wordt de invoer direct verwerkt. Je kunt dus meteen tekenen. Stel beide snelkoppelingen voor die invoer in op `Geen` om de vertraging uit te schakelen. Snelkoppelingen voor het ingedrukt houden van toetsen of tikken met twee of drie vingers veroorzaken geen vertraging.
 
-## Tool activators {#tool-activators}
+## Gereedschap activeren {#tool-activators}
 
-You can customize your controls by changing which tools your inputs map to.
+Pas de bediening aan door andere gereedschappen aan je invoeracties toe te wijzen.
 
-**Note:** Tool activators will be ignored while certain tools are selected, such as the Select tool,
-the Label tool, and the Area tool.
+**Opmerking:** bij sommige gereedschappen, zoals Selecteren, Label en Gebied, werken sneltoetsen voor het activeren van gereedschappen niet.
 
-- `None`: Nothing will happen when using this input.
-- `Active Tool`: The input will act as the currently selected tool on the toolbar.
-- `Hand Tool`: The input will use the hand tool as a [temporary tool](../tools#temporary-tools),
-  allowing you to move around the canvas.
-- `Presets`: Choose a tool preset from a core or user pack to use as a
-  [temporary tool](../tools#temporary-tools), independently of the toolbar. Shortcut labels show the tool name followed by the pack name. Settings
-  store only the pack and preset path, so updates to the preset also apply to the input.
-- `Specific Tool on Toolbar`: The input will use the specified tool on the toolbar as
-  a [temporary tool](../tools#temporary-tools), based on the position you specify. Positions are
-  counted
-  starting from the left, so if you specify position `1`, the first tool on the left will be
-  selected. See the screenshot below for an example of how position numbers are counted. For
-  information about how to reorder your tools,
-  see [Customizing the Toolbar](../intro/#customizing-the-toolbar).
+- `Geen`: er gebeurt niets.
+- `Actief gereedschap`: de invoer gebruikt het geselecteerde gereedschap op de werkbalk.
+- `Handje`: gebruikt het handje als [tijdelijk gereedschap](../tools#temporary-tools) om over het canvas te bewegen.
+- `Voorinstellingen`: kies een voorinstelling uit een ingebouwd of eigen pakket als [tijdelijk gereedschap](../tools#temporary-tools), los van de werkbalk. De snelkoppeling toont de naam van het gereedschap, gevolgd door de pakketnaam. De instellingen bewaren alleen het pad naar pakket en voorinstelling. Wijzigingen gelden daardoor ook voor de invoer.
+- `Specifiek gereedschap op de werkbalk`: gebruikt het gereedschap op de opgegeven werkbalkpositie als [tijdelijk gereedschap](../tools#temporary-tools). De posities tellen vanaf links. Positie `1` kiest dus het meest linkse gereedschap. De schermafbeelding hieronder laat zien hoe de posities worden geteld. Lees hoe je de volgorde wijzigt in [De werkbalk aanpassen](../intro/#customizing-the-toolbar).
 
 ![werkbalk nummerd](toolbar_numbered.png)
 
-## Document actions {#document-actions}
+## Documentacties {#document-actions}
 
-- `None`: Nothing happens
-- `Long press`: Opens the [Context menu](../context_menu)
-- `Search`: Searches the document for pages and tools
-- `Undo`: Triggers the [Undo tool](../tools/undo)
-- `Redo`: Triggers the [Redo tool](../tools/redo)
-- `Background`: Opens the [Background dialog](../background)
-- `Save`: Saves the document state
-- `Change path`: Changes where the document is stored relative to the `Documents` folder
-  in [Data directory](../storage/#data-directory).
-- `Zoom in`: Zooms into the canvas at the current position. See [Camera](../utilities/#camera).
-- `Zoom out`: Zooms out of the canvas at the current position. See [Camera](../utilities/#camera).
-- `Rotate left`: Rotates the canvas counter-clockwise. See [Camera](../utilities/#camera).
-- `Rotate right`: Rotates the canvas clockwise. See [Camera](../utilities/#camera).
-- `Full screen`: Toggles [Full screen](../tools/full_screen)
-- `Hide UI`: Hides everything except the canvas. To leave this view, click the `Exit` button on the
-  bottom right.
-- `Next page`: Navigates to the next [page](../pages)
-- `Previous page`: Navigates to the previous [page](../pages)
-- `Select all`: Selects all elements on the canvas
-- `Paste`: Pastes the clipboard
-- `Tool 1-10`: Switches the active tool to the specified toolbar position
+- `Geen`: er gebeurt niets.
+- `Lang indrukken`: opent het [contextmenu](../context_menu).
+- `Zoeken`: zoekt pagina’s en gereedschappen in het document.
+- `Ongedaan maken`: activeert [Ongedaan maken](../tools/undo).
+- `Opnieuw`: activeert [Opnieuw](../tools/redo).
+- `Achtergrond`: opent het venster [Achtergrond](../background).
+- `Opslaan`: bewaart de huidige staat van het document.
+- `Pad wijzigen`: wijzigt de opslaglocatie ten opzichte van de map `Documents` in de [gegevensmap](../storage/#data-directory).
+- `Inzoomen`: zoomt in op de huidige plek op het canvas. Zie [Camera](../utilities/#camera).
+- `Uitzoomen`: zoomt uit op de huidige plek op het canvas. Zie [Camera](../utilities/#camera).
+- `Linksom draaien`: draait het canvas tegen de klok in. Zie [Camera](../utilities/#camera).
+- `Rechtsom draaien`: draait het canvas met de klok mee. Zie [Camera](../utilities/#camera).
+- `Volledig scherm`: schakelt [volledig scherm](../tools/full_screen) in of uit.
+- `Interface verbergen`: verbergt alles behalve het canvas. Klik rechtsonder op `Afsluiten` om deze weergave te verlaten.
+- `Volgende pagina`: gaat naar de volgende [pagina](../pages).
+- `Vorige pagina`: gaat naar de vorige [pagina](../pages).
+- `Alles selecteren`: selecteert alle elementen op het canvas.
+- `Plakken`: plakt de inhoud van het klembord.
+- `Gereedschap 1–10`: activeert het gereedschap op de gekozen werkbalkpositie.
 
-The canvas rotation and zoom step can be changed in `Settings` → `Behaviours`.
+Stel de draaihoek en zoomstap van het canvas in via `Instellingen` → `Gedrag`.
 
 ---
 
 ## Muis
 
-### Mouse configurations
+### Muisinstellingen
 
-|                     Eigenschap | Standaard | Beschrijving                                                                                 |
-| -----------------------------: | :-------: | :------------------------------------------------------------------------------------------- |
-| Verberg cursor tijdens tekenen |    true   | Verbergt de muisaanwijzer terwijl je tekent, dus dekt deze niet je beroerte. |
+|                     Eigenschap | Standaard | Beschrijving                                                                                    |
+| -----------------------------: | :-------: | :---------------------------------------------------------------------------------------------- |
+| Verberg cursor tijdens tekenen |    true   | Verbergt de muisaanwijzer tijdens het tekenen, zodat je de lijn goed kunt zien. |
 
-### Mouse shortcuts
+### Muissnelkoppelingen
 
-**Tool activators**:
+**Gereedschap activeren**:
 
-- `Left`: When holding the left mouse button. Defaults to `Active Tool`
-- `Middle`: When holding the mouse wheel. Defaults to `Hand Tool`
-- `Right`: When holding the right mouse button. Defaults to `Toolbar Position 2`
-- `Back`: When clicking 4th mouse button at the side of some mice.
-- `Forward`: When clicking 5th mouse button at the side of some mice.
+- `Links`: linkermuisknop ingedrukt houden. Standaard `Actief gereedschap`
+- `Midden`: muiswiel ingedrukt houden. Standaard `Handje`
+- `Rechts`: rechtermuisknop ingedrukt houden. Standaard `Werkbalkpositie 2`
+- `Terug`: klikken op de vierde knop aan de zijkant van sommige muizen.
+- `Vooruit`: klikken op de vijfde knop aan de zijkant van sommige muizen.
 
-**Document actions**:
+**Documentacties**:
 
-_By default, the mouse document actions are all set to `None`._
+_Alle documentacties voor de muis staan standaard op `Geen`._
 
-- `Double Left`: A double click on the left mouse button
-- `Triple Left`: A triple click on the left mouse button
-- `Double Middle`: A double click on the mouse wheel
-- `Triple Middle`: A triple click on the mouse wheel
-- `Double Right`: A double click on the right mouse button
-- `Triple Right`: A triple click on the right mouse button
-- `Double Back`: A double click on the 4th mouse button at the side of some mice
-- `Triple Back`: A triple click on the 4th mouse button at the side of some mice
-- `Double Forward`: A double click on the 5th mouse button at the side of some mice
-- `Triple Forward`: A triple click on the 5th mouse button at the side of some mice
+- `Dubbel links`: dubbelklikken op de linkermuisknop
+- `Driemaal links`: driemaal klikken op de linkermuisknop
+- `Dubbel midden`: dubbelklikken op het muiswiel
+- `Driemaal midden`: driemaal klikken op het muiswiel
+- `Dubbel rechts`: dubbelklikken op de rechtermuisknop
+- `Driemaal rechts`: driemaal klikken op de rechtermuisknop
+- `Dubbel terug`: dubbelklikken op de vierde muisknop aan de zijkant
+- `Driemaal terug`: driemaal klikken op de vierde muisknop aan de zijkant
+- `Dubbel vooruit`: dubbelklikken op de vijfde muisknop aan de zijkant
+- `Driemaal vooruit`: driemaal klikken op de vijfde muisknop aan de zijkant
 
 ## Aanraking
 
-### Touch configurations
+### Aanraakinstellingen
 
-|            Eigenschap | Standaard | Beschrijving                                                                                                 |
-| --------------------: | :-------: | :----------------------------------------------------------------------------------------------------------- |
-|        Input gestures |    true   | Lets you move and zoom the canvas with touch gestures, even while drawing tool is selected.  |
-| Verplaats naar gebaar |    true   | Laat multi-touch gebaren het canvas verplaatsen in plaats van interactie met notitie-inhoud. |
+|            Eigenschap | Standaard | Beschrijving                                                                                                        |
+| --------------------: | :-------: | :------------------------------------------------------------------------------------------------------------------ |
+|         Invoergebaren |    true   | Verplaats het canvas en zoom met aanraakgebaren, ook als je een tekengereedschap hebt geselecteerd. |
+| Verplaats naar gebaar |    true   | Laat multi-touch gebaren het canvas verplaatsen in plaats van interactie met notitie-inhoud.        |
 
-### Touch shortcuts
+### Snelkoppelingen voor aanraking
 
-**Tool activators**:
+**Gereedschap activeren**:
 
-- `Touch`: When touching the screen. Defaults to `Active Tool`
+- `Aanraking`: het scherm aanraken. Standaard `Actief gereedschap`
 
-**Document actions**:
+**Documentacties**:
 
-_By default, the touch document actions are all set to `None`._
+_Alle documentacties voor aanraking staan standaard op `Geen`._
 
-- `Double press action`: A double-tap
-- `Triple press action`: A triple-tap
-- `Two finger tap`: A simultaneous two-finger tap
-- `Three finger tap`: A simultaneous three-finger tap
+- `Actie bij dubbeltik`: tweemaal tikken
+- `Actie bij driemaal tikken`: driemaal tikken
+- `Tikken met twee vingers`: tegelijk met twee vingers tikken
+- `Tikken met drie vingers`: tegelijk met drie vingers tikken
 
-## Keyboard {#keyboard}
+## Toetsenbord {#keyboard}
 
-Keyboard actions are divided into the categories hold shortcuts
-for **tool activators**, general and project
-for **document actions**.
+Ga naar **Instellingen → Invoer → Toetsenbord**. Gebruik **Ingedrukt houden** voor gereedschappen, **Algemeen** en **Project** voor documentacties en **Label** voor [labelopmaak](#editing-a-label).
 
-### Hold shortcuts
+Kies een actie en druk op de nieuwe toetsencombinatie. Gebruikt een andere actie die combinatie al, wijzig dan eerst die koppeling. Herstel de standaardinstelling met de resetknop.
+Botst na een update een nieuwe standaardsneltoets met je eigen sneltoets, dan blijft je eigen sneltoets werken. De toetsenbordinstellingen tonen beide conflicterende acties.
 
-_There is no default configuration. You may add any key mappings
-to **tool activators**._
+### Sneltoetsen bij ingedrukt houden
+
+_Er is geen standaardconfiguratie. Je kunt zelf toetsen koppelen aan **gereedschappen activeren**._
 
 ### Algemeen
 
 - `Ctrl` + `N`: Nieuw bestand
 - `Ctrl` + `Shift` + `N`: Nieuw bestand van template
-- `Ctrl` + `E`: Bestand exporteren
-- `Ctrl` + `Shift` + `E`: Export file (text based)
-- `Ctrl` + `Alt` + `Shift` + `E`: Export file as image
-- `Ctrl` + `Shift` + `P`: Export file as PDF
-- `Ctrl` + `Alt` + `E`: Export file as SVG
+- `Ctrl` + `Shift` + `S`: Exporteren
+- `Ctrl` + `Shift` + `E`: Exporteer als tekst
+- `Ctrl` + `Alt` + `Shift` + `E`: Exporteren als afbeelding
+- `Ctrl` + `Shift` + `P`: Exporteren als PDF
+- `Ctrl` + `Alt` + `E`: Exporteren als SVG
+- `Ctrl` + `Alt` + `P`: Pakketten openen
 - `Ctrl` + `Alt` + `S`: Instellingen openen
-- `Ctrl` + `Alt` + `P`: Open pakketjes
-- `Escape`: Escape
+- `Escape`: annuleren
 
 ### Project
 
-- `Ctrl` + `K`: Open search
+- `Ctrl` + `K`: zoeken openen
 - `Ctrl` + `Z`: Herstel
 - `Ctrl` + `Y`: Opnieuw
-- `Ctrl` + `B`: Open achtergrondvenster
+- `Ctrl` + `Shift` + `B`: achtergrondvenster openen
 - `Ctrl` + `S`: Opslaan
 - `Alt` + `S`: verander pad
-- `Ctrl` + `+`: Zoom in
-- `Ctrl` + `-`: Zoom uit
-- `Ctrl` + `Shift` + `Left`: Rotate canvas left
-- `Ctrl` + `Shift` + `Right`: Rotate canvas right
-- Hold `Shift` + `Space` and drag with a mouse or stylus: Rotate around the center of the canvas (configurable under Settings → Inputs → Keyboard → Project)
-- `F11`: Full screen
-- `F12`: Hide UI
-- `Arrow Right`: Next slide in presentation
-- `Arrow Left`: Previous slide in presentation
-- `Page Down`: Next page
-- `Page Up`: Previous page
-- `Ctrl` + `Space`: Pause presentation
-- `Ctrl` + `A`: Select all
-- `Ctrl` + `V`: Pastes the clipboard
+- `Ctrl` + `+`: Inzoomen
+- `Ctrl` + `-`: Uitzoomen
+- `Ctrl` + `Shift` + `Left`: Linksom draaien
+- `Ctrl` + `Shift` + `Right`: Rechts draaien
+- Houd `Shift` + `Spatie` ingedrukt en sleep met de muis of stylus om rond het midden van het canvas te draaien (instelbaar via Instellingen → Invoer → Toetsenbord → Project).
+- `F11`: Volledig scherm
+- `F12`: Verberg UI
+- `Arrow Right`: Volgende slide
+- `Arrow Left`: Vorige slide
+- `Page Down`: Volgende pagina
+- `Page Up`: Vorige pagina
+- `Ctrl` + `Space`: Presentatie pauzeren
+- `Ctrl` + `A`: Alles selecteren
+- `Ctrl` + `V`: Plakken
 - `Ctrl` + (`1` - `0`): Wissel naar tool
+
+### Een label bewerken
+
+Deze sneltoetsen werken tijdens het bewerken van een label. Op macOS en iOS kun je bij de standaardsneltoetsen voor labels ook `Command` gebruiken in plaats van `Ctrl`.
+
+| Sneltoets              | Opgemaakte tekst | Markdown         |
+| ---------------------- | ---------------- | ---------------- |
+| `Ctrl` + `B`           | Vet              | Vet              |
+| `Ctrl` + `I`           | Cursief          | Cursief          |
+| `Ctrl` + `U`           | Onderstrepen     | —                |
+| `Ctrl` + `Shift` + `X` | Doorhalen        | Doorhalen        |
+| `Ctrl` + accent grave  | —                | Code in de tekst |
+| `Ctrl` + `L`           | Links uitlijnen  | —                |
+| `Ctrl` + `E`           | Gecentreerd      | —                |
+| `Ctrl` + `R`           | Rechts uitlijnen | —                |
+| `Ctrl` + `J`           | Uitlijnen        | —                |
+
+Selecteer tekst om die op te maken of gebruik een sneltoets voordat je typt. In Markdown omsluit de sneltoets de selectie met markeringen of zet de cursor ertussen.
 
 ## Stylus
 
-### Stylus configurations
+### Stylusinstellingen
 
-|                   Eigenschap |              Values              | Beschrijving                                                                                                                            |
-| ---------------------------: | :------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
-|            Stylus only input | Automatic, Always on, Always off | Prevents accidental marks from your hand or mouse when only stylus input can draw.                                      |
-| Laat stylus alleen schakelen |            true, false           | Toont een snelle stylus-only schakelaar in de editor nadat Butterfly een stijl detecteert.                              |
-|                  Negeer druk |       Never, First, Always       | Controls whether a stylus pressure changes the stroke and works around inaccurate pressure readings from some styluses. |
+|                          Eigenschap |                    Waarden                    | Beschrijving                                                                                                       |
+| ----------------------------------: | :-------------------------------------------: | :----------------------------------------------------------------------------------------------------------------- |
+|                    Alleen peninvoer | Automatisch, Altijd aan, Altijd uitgeschakeld | Voorkomt onbedoelde strepen met je hand of muis door alleen tekenen met de stylus toe te staan.    |
+| Schakelaar ‘Alleen peninvoer’ tonen |                  true, false                  | Toont de schakelaar ‘Alleen peninvoer’ in de editor zodra Butterfly een stylus detecteert.         |
+|                         Negeer druk |             Nooit, Eerste, altijd             | Bepaalt of pendruk de lijn beïnvloedt en omzeilt onnauwkeurige drukmetingen van sommige stylussen. |
 
-### Stylus shortcuts
+### Snelkoppelingen voor de stylus
 
-By default, the stylus is configured to function with the
-following **tool activators**:
+De stylus gebruikt standaard de volgende **activeringen van gereedschappen**:
 
-- `Stylus`: Using the stylus normally. Defaults to `Active Tool`
-- `Inverted Stylus`: Using the stylus in inverted mode. Defaults to the core path eraser preset (existing saved mappings are preserved)
-- `First`: While holding its primary button, if supported. Defaults to  `Toolbar Position 3` (often
-  path-eraser)
-- `Second`: While holding its secondary button, if supported. Defaults to `Toolbar Position 2`
+- `Stylus`: de stylus normaal gebruiken. Standaard `Actief gereedschap`
+- `Omgekeerde stylus`: de stylus omgekeerd gebruiken. Standaard de ingebouwde voorinstelling voor de padgum. Bestaande koppelingen blijven behouden.
+- `Eerste`: de primaire knop ingedrukt houden, indien ondersteund. Standaard `Werkbalkpositie 3` (vaak de padgum)
+- `Tweede`: de secundaire knop ingedrukt houden, indien ondersteund. Standaard `Werkbalkpositie 2`
 
-_By default, the stylus **document actions** are all set to `None`._
+_Alle **documentacties** voor de stylus staan standaard op `Geen`._
 
-- `Double Stylus`: Double-tapping using a stylus
-- `Triple Stylus`: Triple-tapping using a stylus
-- `Double Inverted Stylus`: Double-tapping using a stylus in inverted mode
-- `Triple Inverted Stylus`: Triple-tapping using a stylus in inverted mode
-- `Double First`: Double-tapping using a stylus while holding its primary button
-- `Triple First`: Triple-tapping using a stylus while holding its primary button
-- `Double Second`: Double-tapping using a stylus while holding its secondary button
-- `Triple Second`: Triple-tapping using a stylus while holding its secondary button
+- `Dubbel – stylus`: dubbeltikken met de stylus
+- `Driemaal – stylus`: driemaal tikken met de stylus
+- `Dubbel – omgekeerde stylus`: dubbeltikken met de omgekeerde stylus
+- `Driemaal – omgekeerde stylus`: driemaal tikken met de omgekeerde stylus
+- `Dubbel – eerste knop`: dubbeltikken met de stylus terwijl je de primaire knop ingedrukt houdt
+- `Driemaal – eerste knop`: driemaal tikken met de stylus terwijl je de primaire knop ingedrukt houdt
+- `Dubbel – tweede knop`: dubbeltikken met de stylus terwijl je de secundaire knop ingedrukt houdt
+- `Driemaal – tweede knop`: driemaal tikken met de stylus terwijl je de secundaire knop ingedrukt houdt

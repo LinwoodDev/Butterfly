@@ -11,7 +11,7 @@ Voici quelques questions fréquemment posées.
 Vous pouvez installer la version web en cliquant sur le bouton d'installation dans la barre de titre.
 Après cela, vous pouvez utiliser cette application hors ligne.
 
-### Le papillon ne se charge pas sur Brave
+### Butterfly ne se charge pas dans Brave
 
 Les utilisateurs courageux qui ont défini le paramètre de bouclier « Bloc Empreinte digitale » sur « Agressive », doivent le changer en « Standard » ou simplement « Bloc Empreinte digitale ».
 Cliquez sur l'icône du bouclier dans la barre d'adresse pour modifier le paramètre.
@@ -19,40 +19,40 @@ Essayez de mettre à jour votre navigateur vers la dernière version.
 
 ## Téléphone mobile
 
-### S-Pen won't be recognized
+### Le S Pen n’est pas reconnu
 
 > [#270](https://github.com/LinwoodDev/Butterfly/issues/270)
 
-See [Stylus support](/docs/v2/stylus-support/) for current behavior and workarounds.
+Consultez [Prise en charge du stylet](/docs/v2/stylus-support/) pour connaître le fonctionnement actuel et les solutions de contournement.
 
 J'utilise l'entrée fournie par le cadre flutter.
-This is the issue to track it: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846).
+Suivez la résolution de ce problème dans [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846).
 
-### Butterfly is slow
+### Butterfly est lent
 
-Butterfly is optimized every update, but sometimes the problem could be from your device.
+Chaque mise à jour optimise Butterfly, mais le problème peut parfois venir de votre appareil.
 
-1. First, turn off your device's power saver mode.
-2. Then, set your screen refresh rate to its highest available (if supported by your device)
+1. Commencez par désactiver le mode économie d’énergie de votre appareil.
+2. Si votre appareil le permet, réglez ensuite la fréquence de rafraîchissement de l’écran au maximum.
 
-This allows Butterfly to refresh faster and feel more responsive.
+Butterfly peut alors actualiser l’affichage plus vite et réagir plus rapidement.
 
-If these steps dont help, please dont hesitate to complain in Matrix (recommended), Discord, or in Github.
+Si le problème persiste, signalez-le sur Matrix (recommandé), Discord ou GitHub.
 
-### Butterfly restarts in the background
+### Butterfly redémarre en arrière-plan
 
-Disable battery optimization for Butterfly.  
-Battery optimizations prevent apps from running normally in the background to save power.
+Désactivez l’optimisation de la batterie pour Butterfly.
+Pour économiser l’énergie, ces optimisations limitent l’activité des applications en arrière-plan.
 
-Samsung, among other brands, usually put heavy battery restrictions on apps that crash frequently or overheat the device.
+Samsung et d’autres fabricants imposent souvent des limites strictes aux applications qui plantent fréquemment ou font surchauffer l’appareil.
 
-If you dont know how to disable battery optimization for Butterfly, this website may help: [Dont kill my app!](https://dontkillmyapp.com/)
+Pour savoir comment désactiver l’optimisation de la batterie pour Butterfly, consultez [Don’t Kill My App!](https://dontkillmyapp.com/).
 
-### iOS support
+### Prise en charge d’iOS
 
 > [#244](https://github.com/LinwoodDev/Butterfly/issues/244)
 
-Butterfly is available on iOS as preview. Click [here](https://butterfly.linwood.dev/downloads/ios) to download it. See [here](https://github.com/LinwoodDev/Butterfly/issues/244#issuecomment-1935460878) why it's not available on the App Store.
+Une version préliminaire de Butterfly est disponible sur iOS. Cliquez [ici](https://butterfly.linwood.dev/downloads/ios) pour la télécharger. Découvrez [ici](https://github.com/LinwoodDev/Butterfly/issues/244#issuecomment-1935460878) pourquoi l’application n’est pas disponible sur l’App Store.
 
 ## Bureau
 
@@ -60,10 +60,10 @@ Butterfly is available on iOS as preview. Click [here](https://butterfly.linwood
 
 > [#238](https://github.com/LinwoodDev/Butterfly/issues/238)
 
-See [Stylus support](/docs/v2/stylus-support/) for current behavior, settings, and issue links.
+Consultez [Prise en charge du stylet](/docs/v2/stylus-support/) pour connaître le fonctionnement actuel, les réglages et les problèmes signalés.
 
 J'utilise l'entrée fournie par le cadre flutter.
-There are already issues to track it:
-Linux: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
+Vous pouvez suivre ce problème sous Linux ici :
+[flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
 
 Ces questions sont un peu plus anciennes. La version web devrait fonctionner correctement pour le moment.

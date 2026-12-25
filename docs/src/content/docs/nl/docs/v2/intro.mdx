@@ -26,163 +26,163 @@ import logo from "/public/img/logo.svg";
 
 ---
 
-> Welcome to Butterfly, the open-source note app.
+> Welkom bij Butterfly, de opensource-app voor notities.
 
-Butterfly is a note-taking app that aims for a unified experience across all platforms. It provides a simple UI with powerful customization.
+Met Butterfly maak je op elk platform op dezelfde manier notities. De eenvoudige interface kun je helemaal naar wens aanpassen.
 
 ## Aan de slag
 
-> You can use the sidebar to navigate quickly through this wiki.
+> Via de zijbalk vind je snel je weg in deze wiki.
 
-To start working on the app, you have two options:
+Je kunt op twee manieren aan de slag met de app.
 
-1. [Download](/downloads) the app version that is appropriate for your platform. Butterfly can run on most mobile, desktop, and web platforms.
-2. Use the [web version](https://web.butterfly.linwood.dev) if you cannot find your platform or if you don't want to install the app. See [here](../storage#web) for information about file storage on the web version.
+1. [Download](/downloads) de versie van de app voor jouw platform. Butterfly werkt op de meeste mobiele apparaten en computers en ook in de browser.
+2. Staat je platform er niet bij of wil je de app niet installeren? Gebruik dan de [webversie](https://web.butterfly.linwood.dev). Lees [hier](../storage#web) hoe de webversie bestanden opslaat.
 
-> Once you open the app, continue reading.
+> Lees verder zodra je de app hebt geopend.
 
-## The Home View
+## Het startscherm
 
-<Tabs syncKey="platform">
-  <TabItem label="Startscherm">
+<Tabs syncKey="Platform">
+  <TabItem label="Desktop">
 
-    ![Welcome screen](@assets/img/main.png)
-    The top of the screen holds the update banner, a link to this documentation, and the <Gear className="inline-icon" /> Settings button. Finally, to the right of the <Gear className="inline-icon" /> Settings button, you have a drop-down menu for controlling when the update banner will appear (always/never/on updates).
+    ![Welkomstscherm](@assets/img/main.png)
+    Bovenaan het scherm staan de updatebanner, een link naar deze documentatie en de knop <Gear className="inline-icon" /> Instellingen. Rechts van de knop <Gear className="inline-icon" /> Instellingen kies je in een keuzemenu wanneer de updatebanner verschijnt (altijd, nooit of alleen bij updates).
 
-    The Files section is the main area to the left. Here, you can do the following operations:
-    * Select the display type (<GridFour className="inline-icon" /> Grid or <List className="inline-icon" /> List)
-    * Select the [source storage](../storage) of the files
-    * Sort the display order of the files
-    * Add a folder, file, template, or import files by clicking the <Plus className="inline-icon" /> plus sign
-    * Switch to a different directory by typing in the <Folder className="inline-icon" /> Location field
-    * Search for files
+    Het gedeelte Bestanden neemt het grootste deel van de linkerkant in. Hier kun je het volgende doen.
+    * Kies de weergave (<GridFour className="inline-icon" /> Raster of <List className="inline-icon" /> Lijst)
+    * Kies de [opslaglocatie](../storage) van de bestanden
+    * De bestanden sorteren
+    * Klik op het plusteken <Plus className="inline-icon" /> om een map, bestand of sjabloon toe te voegen of bestanden te importeren
+    * Ga naar een andere map door het pad in te vullen in het veld <Folder className="inline-icon" /> Locatie
+    * Bestanden zoeken
 
-    Finally, to the right, you have Quickstart. It shows your favorite templates, or the built-in Light and Dark templates when you have not chosen favorites. Use its wrench button to browse and manage templates.
+    Helemaal rechts vind je Snelstart. Hier staan je favoriete sjablonen. Heb je nog geen favorieten gekozen, dan zie je de standaardsjablonen Licht en Donker. Met de moersleutelknop kun je sjablonen bekijken en beheren.
 
   </TabItem>
   <TabItem label="Mobiel">
 
-    When opening Butterfly on a mobile device, you will be presented with a screen like this:
-    ![Welcome screen first part](welcome_screen_mobile_1.png)
-    At the top of the screen you will see the release name and a link to the release notes and documentation.
+    Als je Butterfly opent op een mobiel apparaat, zie je een scherm zoals dit.
+    ![Eerste deel van het welkomstscherm](welcome_screen_mobile_1.png)
+    Bovenaan staan de versienaam en een link naar de uitgaveopmerkingen en de documentatie.
 
-    Below those, you can find Quickstart with your favorite templates, or the built-in Light and Dark templates when you have not chosen favorites. Below the templates, you will see your recent files.
+    Daaronder vind je Snelstart met je favoriete sjablonen. Heb je nog geen favorieten gekozen, dan zie je de standaardsjablonen Licht en Donker. Onder de sjablonen staan je recente bestanden.
 
-    Clicking on the files tab at the bottom will bring you to the file list:
+    Tik onderaan op het tabblad Bestanden om de bestandenlijst te openen.
     \
-    ![Welcome screen second part](welcome_screen_mobile_2.png)
-    Here, you can do the following operations:
-    * Select the display type (<GridFour className="inline-icon" /> Grid or <List className="inline-icon" /> List)
-    * Reload the file list
-    * Select the [source storage](../storage) of the files
-    * Sort the display order of the files
-    * Add a folder, file, template, or import files by clicking the <Plus className="inline-icon" /> plus sign
-    * Switch to a different directory by typing in the <Folder className="inline-icon" /> Location field
-    * Search for files
+    ![Tweede deel van het welkomstscherm](welcome_screen_mobile_2.png)
+    Hier kun je het volgende doen.
+    * Kies de weergave (<GridFour className="inline-icon" /> Raster of <List className="inline-icon" /> Lijst)
+    * De bestandslijst opnieuw laden
+    * Kies de [opslaglocatie](../storage) van de bestanden
+    * De bestanden sorteren
+    * Klik op het plusteken <Plus className="inline-icon" /> om een map, bestand of sjabloon toe te voegen of bestanden te importeren
+    * Ga naar een andere map door het pad in te vullen in het veld <Folder className="inline-icon" /> Locatie
+    * Bestanden zoeken
 
   </TabItem>
 </Tabs>
 
-Once you open a document by selecting a template or an existing file, you will get to the **Document View**.
+Zodra je een sjabloon of een bestaand bestand kiest, opent het document in de **documentweergave**.
 
-## The Document View
+## De documentweergave
 
-![Document View](@assets/img/main.png)
+![De documentweergave](@assets/img/main.png)
 
-You can return from the document view to the document list with the back action of your device. As with the home view, the document display changes based on your device.
+Met de terugknop van je apparaat ga je van de documentweergave terug naar de documentenlijst. Net als het beginscherm ziet de documentweergave er op elk type apparaat anders uit.
 
-<Tabs syncKey="platform">
-  <TabItem label="Startscherm">
+<Tabs syncKey="Platform">
+  <TabItem label="Desktop">
 
-    In the top-left of the screen, you have the file bar:\
-    ![file_bar](document_view_file_bar.png)
+    Linksboven in het scherm staat de bestandsbalk.\
+    ![Bestandsbalk](document_view_file_bar.png)
 
-    This holds, from left to right:
+    Van links naar rechts zie je de volgende onderdelen.
 
-    * The <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly button, which opens the menu.
-    * The Name field, which displays the name of the note. You can rename the note by typing a new name into the field and saving the note.
-    * The <FloppyDisk className="inline-icon" /> Save button. You can enable auto-saving and optionally disable this button by going to Settings → Behaviors → Autosave.
-    * The <MagnifyingGlass className="inline-icon" /> Search button, which allows you to search for elements within the note.
+    * De knop <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly opent het menu.
+    * In het veld Naam staat de naam van de notitie. Je kunt de notitie een andere naam geven door een nieuwe naam in te voeren en de notitie op te slaan.
+    * De knop <FloppyDisk className="inline-icon" /> Opslaan. Via Instellingen → Gedrag → Automatisch opslaan kun je automatisch opslaan inschakelen en deze knop desgewenst uitschakelen.
+    * Met de knop <MagnifyingGlass className="inline-icon" /> Zoeken zoek je naar elementen in de notitie.
 
   </TabItem>
   <TabItem label="Mobiel">
 
-    At the top of the screen, you have the file bar:\
-    ![file_bar](document_view_file_bar.png)
+    Bovenaan het scherm staat de bestandsbalk.\
+    ![Bestandsbalk](document_view_file_bar.png)
 
-    This holds, from left to right:
+    Van links naar rechts zie je de volgende onderdelen.
 
-    * The <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly button, which opens the menu.
-    * The Name field, which displays the name of the note. You can rename the note by typing a new name into the field and saving the note.
-    * The <FloppyDisk className="inline-icon" /> Save button. You can enable auto-saving and optionally disable this button by going to Settings → Behaviors → Autosave.
-    * The <MagnifyingGlass className="inline-icon" /> Search button, which allows you to search for elements within the note.
+    * De knop <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly opent het menu.
+    * In het veld Naam staat de naam van de notitie. Je kunt de notitie een andere naam geven door een nieuwe naam in te voeren en de notitie op te slaan.
+    * De knop <FloppyDisk className="inline-icon" /> Opslaan. Via Instellingen → Gedrag → Automatisch opslaan kun je automatisch opslaan inschakelen en deze knop desgewenst uitschakelen.
+    * Met de knop <MagnifyingGlass className="inline-icon" /> Zoeken zoek je naar elementen in de notitie.
 
   </TabItem>
 </Tabs>
 
-### The Toolbar
+### De werkbalk
 
-<Tabs syncKey="platform">
-  <TabItem label="Startscherm">
+<Tabs syncKey="Platform">
+  <TabItem label="Desktop">
 
-    In the top-right of the screen, you have the toolbar:\
-    ![toolbar](document_view_toolbar.png)
+    Rechtsboven in het scherm staat de werkbalk.\
+    ![Werkbalk](document_view_toolbar.png)
 
-    By default, this bar has:
+    Standaard bevat deze balk de volgende onderdelen.
 
-    * The [<ScribbleLoop className="inline-icon" /> Lasso Select tool](../tools/select)
-    * The [<Pen className="inline-icon" /> Pen tool](../tools/pen)
-    * The [<Path className="inline-icon" /> Path Erase tool](../tools/eraser)
-    * The [<ArrowCounterClockwise className="inline-icon" /> Undo](../tools/undo) and [<ArrowClockwise className="inline-icon" /> Redo](../tools/redo) buttons
-    * The [<Hand className="inline-icon" /> Hand tool](../tools/hand).
+    * Het gereedschap [<ScribbleLoop className="inline-icon" /> Lasso](../tools/select)
+    * Het gereedschap [<Pen className="inline-icon" /> Pen](../tools/pen)
+    * Het gereedschap [<Path className="inline-icon" /> Paden wissen](../tools/eraser)
+    * De knoppen [<ArrowCounterClockwise className="inline-icon" /> Ongedaan maken](../tools/undo) en [<ArrowClockwise className="inline-icon" /> Opnieuw](../tools/redo)
+    * Het gereedschap [<Hand className="inline-icon" /> Hand](../tools/hand).
 
-    Then you have the <Plus className="inline-icon" /> button to add elements to the tool bar, the <Wrench className="inline-icon" /> button to configure the document, and finally the <Lock className="inline-icon" /> tool to lock the zoom and/or the position of the screen. If some of the elements on the toolbar are not visible to you, click and drag (or swipe) left or right to reveal further tools.
+    Daarna komen de knop <Plus className="inline-icon" /> om onderdelen aan de werkbalk toe te voegen, de knop <Wrench className="inline-icon" /> voor de documentinstellingen en het gereedschap <Lock className="inline-icon" /> om het zoomniveau, de schermpositie of beide te vergrendelen. Zie je niet alle gereedschappen op de werkbalk? Sleep of veeg dan naar links of rechts om de overige te zien.
 
   </TabItem>
   <TabItem label="Mobiel">
 
-    At the bottom of the screen, you have the toolbar:\
-    ![toolbar](document_view_toolbar.png)
+    Onderaan het scherm staat de werkbalk.\
+    ![Werkbalk](document_view_toolbar.png)
 
-    By default, this bar has:
+    Standaard bevat deze balk de volgende onderdelen.
 
-    * The [<ScribbleLoop className="inline-icon" /> Lasso Select tool](../tools/select)
-    * The [<Pen className="inline-icon" /> Pen tool](../tools/pen)
-    * The [<Path className="inline-icon" /> Path Erase tool](../tools/eraser)
-    * The [<ArrowCounterClockwise className="inline-icon" /> Undo](../tools/undo) and [<ArrowClockwise className="inline-icon" /> Redo](../tools/redo) buttons
-    * The [<Hand className="inline-icon" /> Hand tool](../tools/hand).
+    * Het gereedschap [<ScribbleLoop className="inline-icon" /> Lasso](../tools/select)
+    * Het gereedschap [<Pen className="inline-icon" /> Pen](../tools/pen)
+    * Het gereedschap [<Path className="inline-icon" /> Paden wissen](../tools/eraser)
+    * De knoppen [<ArrowCounterClockwise className="inline-icon" /> Ongedaan maken](../tools/undo) en [<ArrowClockwise className="inline-icon" /> Opnieuw](../tools/redo)
+    * Het gereedschap [<Hand className="inline-icon" /> Hand](../tools/hand).
 
-    Then you have the <Plus className="inline-icon" /> button to add elements to the tool bar, the <Wrench className="inline-icon" /> button to configure the document, and finally the <Lock className="inline-icon" /> tool to lock the zoom and/or the position of the screen. If some of the elements on the toolbar are not visible to you, swipe left or right to reveal further tools.
+    Daarna komen de knop <Plus className="inline-icon" /> om onderdelen aan de werkbalk toe te voegen, de knop <Wrench className="inline-icon" /> voor de documentinstellingen en het gereedschap <Lock className="inline-icon" /> om het zoomniveau, de schermpositie of beide te vergrendelen. Zie je niet alle gereedschappen op de werkbalk? Veeg dan naar links of rechts om de overige te zien.
 
   </TabItem>
 </Tabs>
 
-#### Customizing the Toolbar \{#customizing-the-toolbar}
+#### De werkbalk aanpassen \{#customizing-the-toolbar\}
 
-<Tabs syncKey="platform">
-  <TabItem label="Startscherm">
+<Tabs syncKey="Platform">
+  <TabItem label="Desktop">
 
-    To add more tools to the toolbar, click the <Plus className="inline-icon" /> Add button. In the Add menu, you can use the search bar or filters to find the tool you are looking for. For more information, see [Add](../add).
+    Klik op <Plus className="inline-icon" /> Toevoegen om meer gereedschappen aan de werkbalk toe te voegen. In het menu Toevoegen vind je het gewenste gereedschap met de zoekbalk of de filters. Zie [Toevoegen](../add) voor meer informatie.
 
-    To reorder the tools on your toolbar, first select a tool and then click-and-drag it to a new position. Some input methods have shortcuts to quickly switch to tools based on their position on the toolbar, which can be [configured](../shortcuts#tool-activators).
+    Wil je de volgorde op de werkbalk wijzigen? Selecteer een gereedschap en sleep het naar de gewenste plek. Bij sommige invoermethoden kun je [snelkoppelingen instellen](../shortcuts#tool-activators) om gereedschappen op basis van hun plek op de werkbalk te kiezen.
 
-    Many tools have a configuration menu, which allows you to change settings about how the tool behaves. To open this menu, first select a tool in the toolbar and then click it again.
+    Veel gereedschappen hebben een instellingenmenu waarin je kunt aanpassen hoe ze werken. Selecteer een gereedschap op de werkbalk en klik er nogmaals op om dit menu te openen.
 
   </TabItem>
   <TabItem label="Mobiel">
 
-    To add more tools to the toolbar, tap the <Plus className="inline-icon" /> Add button. In the Add menu, you can use the search bar or filters to find the tool you are looking for. For more information, see [Add](../add).
+    Tik op <Plus className="inline-icon" /> Toevoegen om meer gereedschappen aan de werkbalk toe te voegen. In het menu Toevoegen vind je het gewenste gereedschap met de zoekbalk of de filters. Zie [Toevoegen](../add) voor meer informatie.
 
-    To reorder the tools on your toolbar, first select a tool and then long-tap and drag it to a new position. Some input methods have shortcuts to quickly switch to tools based on their position on the toolbar, which can be [configured](../shortcuts#tool-activators).
+    Wil je de volgorde op de werkbalk wijzigen? Selecteer een gereedschap, houd het ingedrukt en sleep het naar de gewenste plek. Bij sommige invoermethoden kun je [snelkoppelingen instellen](../shortcuts#tool-activators) om gereedschappen op basis van hun plek op de werkbalk te kiezen.
 
-    Many tools have a configuration menu, which allows you to change settings about how the tool behaves. To open this menu, first select a tool in the toolbar and then tap it again.
+    Veel gereedschappen hebben een instellingenmenu waarin je kunt aanpassen hoe ze werken. Selecteer een gereedschap op de werkbalk en tik er nogmaals op om dit menu te openen.
 
   </TabItem>
 </Tabs>
 
-## What to do next
+## Volgende stappen
 
-* [Add tools and imports](../add/) to customize the toolbar.
-* [Import a document or image](../importing/) into your note.
-* [Organize pages](../pages/) or create [areas](../areas/) within a page.
-* [Export your work](../exporting/) as a Butterfly file, image, SVG, PDF, or Xournal++ file.
+* Pas de werkbalk aan door [gereedschappen en importopties toe te voegen](../add/).
+* [Importeer een document of afbeelding](../importing/) in je notitie.
+* [Orden pagina’s](../pages/) of maak [gebieden](../areas/) op een pagina.
+* [Exporteer je werk](../exporting/) als Butterfly-bestand, afbeelding, SVG, PDF of Xournal++-bestand.

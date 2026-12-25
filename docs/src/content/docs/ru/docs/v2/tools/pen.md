@@ -1,69 +1,66 @@
 ---
-title: Pen tool
+title: Инструмент «Перо»
 ---
 
-With this tool you can draw strokes on the infinite canvas!
+С помощью этого инструмента можно рисовать штрихи на бесконечном холсте.
 
-Strokes are the lines that you draw using the pen.
+Штрихи — это линии, которые вы рисуете пером.
 
-Choose a solid color, gradient, image, or SVG for the stroke and fill in the tool properties. See [Paints](../../paints/) for the settings of each type.
+В свойствах инструмента выберите сплошной цвет, градиент, изображение или SVG для обводки и заливки. Настройки каждого типа описаны в разделе [Обводка и заливка](../../paints/).
 
-This tool has many properties, as you can make a highlighter using the pen tool!
+У пера много настроек. С их помощью можно даже превратить его в маркер для выделения текста.
 
-## How to ~~Pen~~ Highlighter
+## Как пользоваться ~~пером~~ маркером
 
-The pen tool can be used as a highlighter if you want!
+При желании перо можно использовать как маркер.
 
-### Follow these steps or the video below
+### Выполните эти действия или посмотрите видео ниже
 
-First, add a new pen tool into the toolbar
+Для начала добавьте на панель инструментов новое перо.
 
-1. Press the + button in the toolbar!
-2. Add a pen
-3. Hold the new pen icon to move it
-   - Note: when moving any tool, make sure to modify the settings in the behaviors tab to make sure
-     the correct tool is activated for each input
+1. Нажмите кнопку «+» на панели инструментов.
+2. Добавьте перо.
+3. Нажмите и удерживайте значок нового пера, чтобы переместить его.
+   - Примечание: после перемещения инструмента проверьте настройки на вкладке «Поведение», чтобы при каждом способе ввода активировался нужный инструмент.
 
-Then, modify the new pen
+Затем настройте новое перо.
 
-1. Open the properties panel of the new pen by pressing it again
-2. Rename the pen by double tapping the tool's name.
-3. After renaming the pen to highlighter, change the icon to match the highlighter look by pressing
-   the icon
+1. Нажмите на новое перо ещё раз, чтобы открыть панель его свойств.
+2. Дважды коснитесь названия инструмента, чтобы переименовать перо.
+3. Переименовав перо в маркер, нажмите на значок и выберите изображение маркера.
 
-Finally, after modifying the tool's appearance. It's time to modify the properties!
+Теперь, когда вы изменили внешний вид инструмента, пора настроить его свойства!
 
-1. Change the stroke width to a big number, for example, 50.
-   Highlighters have big strokes after all
-2. Set thinning to 0.  
-   Highlighters don't have variable stroke width.
-3. Also set the smoothing to 0.  
-   Smoothing is something that highlighters never make.
-4. Set the streamline to MAX (1)  
-   to make the highlighter's strokes look more like lines :]
-5. Change the [paint alpha](../../paints/#solid-color) to 50 or similar.
-   this makes sure the strokes under the highlighting are visible.
+1. Задайте большую толщину штриха, например 50.
+   У маркера должны быть широкие штрихи.
+2. Установите значение утончения 0.
+   Толщина штриха маркера должна оставаться постоянной.
+3. Для сглаживания также задайте значение 0.
+   Маркеру не нужно сглаживание.
+4. Установите максимальное значение стабилизации (1), чтобы штрихи маркера получались более прямыми :]
+5. Задайте для [альфа-канала окраски](../../paints/#solid-color) значение около 50.
+   Так штрихи под выделением останутся видимыми.
 
-### This video demonstrates how to apply the guide above
+### В этом видео показаны описанные выше действия
 
 <video controls width="600">
   <source src="/vid/How2Highlighter.mp4" type="video/mp4" />
-  
-  Your browser does not support the video tag.
+
+  Ваш браузер не поддерживает воспроизведение видео.
 </video>
 
-**Congratulations, you now have a highlighter!**
+**Готово! Теперь у вас есть маркер.**
 
 ## Конфигурация
 
-|                Свойства |                              По умолчанию                              | Описание                                                                                                                                |
-| ----------------------: | :--------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
-| Зависимость от масштаба |                                  ложь                                  | Это изменит ширину штриха в зависимости от масштаба масштаба.                                                           |
-|      Комбинировать пути |                                  ложь                                  | This will merge all strokes it touches into one path                                                                                    |
-|       Обнаружение фигур | false (Delay: 0.5s) | This will try to detect shapes while drawing. If a shape is detected, it will be replaced by the shape. |
-|           Ширина штриха |                                    5                                   | Толщина линии                                                                                                                           |
-|               Утончение |                           0.4                          | This effect of pressure on the stroke size                                                                                              |
-|             Сглаживание |                           0.5                          | This will smooth the edges of the stroke.                                                                               |
-|              Трансляция |                           0.3                          | How much the pen will follow the movement of the mouse.                                                                 |
-|                   Штрих |                 Solid Color (Black)                 | [Paint](../../paints/) used along the pen path.                                                                         |
-|               Заполнить |              Solid Color (Transparent)              | [Paint](../../paints/) used inside an enclosed path.                                                                    |
+|                Свойства |                          По умолчанию                          | Описание                                                                                                                                                            |
+| ----------------------: | :------------------------------------------------------------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Зависимость от масштаба |                              false                             | Толщина линии меняется в зависимости от масштаба.                                                                                                   |
+|      Комбинировать пути |                              false                             | Объединяет все затронутые штрихи в один контур.                                                                                                     |
+|       Обнаружение фигур | Выключено (задержка: 0,5 с) | Включает распознавание фигур во время рисования. Если фигура распознана, рисунок заменяется соответствующей геометрической фигурой. |
+|           Ширина штриха |                                5                               | Толщина линии                                                                                                                                                       |
+|               Утончение |                       0.4                      | Влияние силы нажатия на толщину штриха                                                                                                                              |
+|             Сглаживание |                       0.5                      | Сглаживает края штриха.                                                                                                                             |
+|     Стабилизация штриха |                       0.3                      | Насколько точно перо следует за движением мыши.                                                                                                     |
+|                   Штрих |            Сплошной цвет (чёрный)           | [Окраска](../../paints/) штриха пера.                                                                                                               |
+|               Заполнить |          Сплошной цвет (прозрачный)         | [Окраска](../../paints/) внутренней части замкнутого контура.                                                                                       |

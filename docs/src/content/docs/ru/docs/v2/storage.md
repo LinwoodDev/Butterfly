@@ -3,66 +3,49 @@ title: Хранилище
 sidebar_position: 2
 ---
 
-There are multiple ways of storing notes in Butterfly.
-Either by using your device storage, or by using the cloud storage (WebDAV).
+В Butterfly есть несколько способов хранения заметок.
+Их можно хранить на устройстве или в облаке через WebDAV.
 
-## Data directory {#data-directory}
+## Каталог данных {#data-directory}
 
-The data directory is the directory where documents, templates, and packs are stored.
-On desktop you can find it in `~/Documents/Linwood/Butterfly`.
+В папке данных хранятся документы, шаблоны и пакеты.
+На компьютере она находится по пути `
+/Documents/Linwood/Butterfly`.
 На мобильном устройстве находится `getExternalFilesDir(null)/Linwood/Butterfly`.
-You can also change it under [Settings → Data](../settings/#data-and-connections).
+Изменить её также можно в разделе [Настройки → Данные](../settings/#data-and-connections).
 
 В этом каталоге вы найдете папку `Documents`, `Templates` и `Packs`.
 
-Changing **Settings → Data → Data directory** moves the existing application data
-to the new directory. To browse additional folders while keeping this directory,
-add local connections instead.
+При изменении параметра **Настройки → Данные → Папка данных** существующие данные приложения перемещаются в новую папку. Если нужно просматривать дополнительные папки, не меняя папку данных, добавьте локальные подключения.
 
-## Local connections {#local}
+## Локальные подключения {#local}
 
-On native platforms, open **Settings → Connections → Add connection → Local**.
-Choose a name and a base directory, then select **Create**. Add a connection for
-each storage location you want to browse. Use **Sources** in the file view to
-switch between the default storage and your connections. You can also choose a
-default connection in Settings.
+В приложении для вашей платформы откройте **Настройки → Подключения → Добавить подключение → Локальное**.
+Укажите название и базовую папку, затем нажмите **Создать**. Добавьте подключение для каждого хранилища, которое хотите просматривать. Чтобы переключаться между хранилищем по умолчанию и подключениями, используйте **Источники** в окне файлов. Подключение по умолчанию также можно выбрать в настройках.
 
-By default, a connection with base directory `/mnt/data/notes` stores notes in
-`/mnt/data/notes/Documents`, templates in `/mnt/data/notes/Templates`, and packs
-in `/mnt/data/notes/Packs`. Open **Advanced** to change these directories:
+По умолчанию при подключении с базовой папкой `/mnt/data/notes` заметки хранятся в `/mnt/data/notes/Documents`, шаблоны — в `/mnt/data/notes/Templates`, а пакеты — в `/mnt/data/notes/Packs`. Чтобы изменить эти папки, откройте раздел **Дополнительно**:
 
-| Каталог документов                                    | Where notes are stored                 |
-| ----------------------------------------------------- | -------------------------------------- |
-| Empty                                                 | Documents disabled for this connection |
-| `Documents` (default)              | `/mnt/data/notes/Documents`            |
-| `myfolder`                                            | `/mnt/data/notes/myfolder`             |
-| `.`                                                   | `/mnt/data/notes` directly             |
-| `/mnt/other/notes` (absolute path) | `/mnt/other/notes`                     |
+| Каталог документов                                      | Где хранятся заметки                      |
+| ------------------------------------------------------- | ----------------------------------------- |
+| Пусто                                                   | Документы отключены для этого подключения |
+| `Documents` (По умолчанию)           | `/mnt/data/notes/Documents`               |
+| `myfolder`                                              | `/mnt/data/notes/myfolder`                |
+| `.`                                                     | Непосредственно в `/mnt/data/notes`       |
+| `/mnt/other/notes` (абсолютный путь) | `/mnt/other/notes`                        |
 
-The same rules apply to the Templates and Packs directory fields. An empty field
-disables that directory type for this connection, without creating a replacement
-folder. Use `.` to store files directly in the base folder.
-If you leave the base directory empty, every enabled directory must be an absolute path.
-Choosing a directory adds access to that folder; it does not import or move its
-existing files. Existing connections keep their configured directory layout.
+Те же правила действуют для полей папок шаблонов и пакетов. Если оставить поле пустым, соответствующий тип папки будет отключён для этого подключения, а новая папка взамен создана не будет. Укажите `.`, чтобы хранить файлы непосредственно в базовой папке.
+Если базовая папка не указана, для каждой включённой папки нужен абсолютный путь.
+При выборе папки открывается доступ к ней. Существующие файлы не импортируются и не перемещаются. У существующих подключений сохраняется настроенная структура папок.
 
-Paths **inside the file view** are relative to the selected source's Documents
-directory. For example, `/myfolder/note.bfly` inside a connection whose Documents
-directory is `/mnt/data/notes` means `/mnt/data/notes/myfolder/note.bfly` on disk.
-Do not enter the full device path in the file view or a template's note directory.
-Enter device paths in the connection's directory settings instead.
+Пути **в окне файлов** задаются относительно папки документов выбранного источника. Например, путь `/myfolder/note.bfly` в подключении с папкой документов `/mnt/data/notes` соответствует пути `/mnt/data/notes/myfolder/note.bfly` на диске.
+Не указывайте полный путь на устройстве в окне файлов или в поле папки заметок шаблона.
+Пути на устройстве следует указывать в настройках папок подключения.
 
-### Opening and removing connections
+### Открытие и удаление подключений
 
-A note opened from a connection displays `@connection_name` after its path to
-identify the source. A `.bfly` or `.tbfly` note opened from your device's file
-manager uses its device path and saves back to that file. It does not need a
-connection name. Importing other formats creates a new Butterfly note when saved.
+Если заметка открыта через подключение, после её пути отображается `@connection_name`, чтобы можно было определить источник. Если открыть заметку `.bfly` или `.tbfly` через файловый менеджер устройства, будет использоваться её путь на устройстве, а изменения сохранятся в тот же файл. Имя подключения в этом случае не требуется. При импорте других форматов после сохранения создаётся новая заметка Butterfly.
 
-Removing a connection only removes its configuration from Butterfly. It does not
-delete or move notes, templates, or packs in the connected directories. Add the
-connection again to browse them. An open document whose connection was removed
-cannot save to that connection; reconnect it or export the note to another folder.
+При удалении подключения из Butterfly удаляются только его настройки. Заметки, шаблоны и пакеты в подключённых папках не удаляются и не перемещаются. Чтобы снова просмотреть их, добавьте подключение заново. После удаления подключения открытый документ нельзя сохранить через него. Восстановите подключение или экспортируйте заметку в другую папку.
 
 ## Web {#web}
 
@@ -71,7 +54,7 @@ cannot save to that connection; reconnect it or export the note to another folde
 
 ## Родной платформы
 
-By default, the application saves the data in your documents folder in a subfolder called "Linwood/Butterfly". This folder is created when you save data for the first time. Эта папка может быть изменена в настройках.
+По умолчанию приложение сохраняет данные в подпапке «Linwood/Butterfly» вашей папки документов. Эта папка создаётся при первом сохранении данных. Эта папка может быть изменена в настройках.
 
 ## Удаленное хранилище {#remote}
 
@@ -81,66 +64,65 @@ By default, the application saves the data in your documents folder in a subfold
 
 :::
 
-The application data can be stored on a remote server. Это полезно, если вы хотите поделиться данными с другими людьми или у вас есть несколько компьютеров. В настоящее время поддерживается только протокол `WebDAV`.
+Данные приложения можно хранить на удалённом сервере. Это полезно, если вы хотите поделиться данными с другими людьми или у вас есть несколько компьютеров. В настоящее время поддерживается только протокол `WebDAV`.
 
-To add a remote server, open [Settings → Connections](../settings/#data-and-connections) and add a connection.
+Чтобы добавить удалённый сервер, откройте [Настройки → Подключения](../settings/#data-and-connections) и добавьте подключение.
 Добавьте URL удаленного сервера и имя пользователя и пароль. После этого можно указать папку, в которой хранятся данные.
 
-To get the WebDAV URL, please visit the documentation:
+Чтобы узнать адрес WebDAV, обратитесь к документации:
 
-[Nextcloud](https://docs.nextcloud.com/server/latest/user_manual/en/files/access_webdav.html) (it should look like this: `https://nextcloud.example.com/remote.php/dav/files/username/`, replace `username` and `nextcloud.example.com` with the correct values)
+[Nextcloud](https://docs.nextcloud.com/server/latest/user_manual/en/files/access_webdav.html) (адрес должен иметь вид `https://nextcloud.example.com/remote.php/dav/files/username/`. Замените `username` и `nextcloud.example.com` на нужные значения.)
 
-### Instructions for NextCloud
+### Инструкции для Nextcloud
 
-#### How to get the URL
+#### Как узнать URL
 
-1. Go to `Files`
-   ![](@assets/img/webDAV/URLstep1.png)
-2. Press the button on the bottom of the sidebar `Files settings`
-   ![](@assets/img/webDAV/URLstep2.png)
-3. Scroll down to the `WebDAV` section, then copy the full URL shown inside
-   ![](@assets/img/webDAV/URLstep3and4.png)
-4. Switch to Butterfly, and paste the URL in the URL input box in Butterfly
-   ![](@assets/img/webDAV/URLstep5.png)
+1. Перейдите в раздел `Файлы`.
+  ![](@assets/img/webDAV/URLstep1.png)
+2. Внизу боковой панели нажмите кнопку `Настройки файлов`.
+  ![](@assets/img/webDAV/URLstep2.png)
+3. Прокрутите страницу до раздела `WebDAV` и скопируйте указанный там адрес целиком.
+  ![](@assets/img/webDAV/URLstep3and4.png)
+4. Переключитесь в Butterfly и вставьте адрес в поле URL.
+  ![](@assets/img/webDAV/URLstep5.png)
 
-#### How to get the password and username
+#### Как получить пароль и имя пользователя
 
-1. Go to your Nextcloud account info by pressing the profile picture on the corner
-2. Then, press `Settings`
-   ![](@assets/img/webDAV/Name1.png)
-3. In the Security tab, scroll down to `Devices & sessions`
-4. Enter any name for the app name input box
-   - "Butterfly Connection" is a good name to use, as it is identifiable and clear.
-5. Press the button called `Create new app password`
-   ![](@assets/img/webDAV/Name2.png)
-6. After authenticating, copy the app password username shown on the page, and paste it in the username input box in Butterfly
-   ![](@assets/img/webDAV/Name3.png)
-7. Finally, copy the password and paste it in the password input box in Butterfly
-   ![](@assets/img/webDAV/Name4.png)
+1. Нажмите на фото профиля в углу экрана, чтобы открыть сведения об учётной записи Nextcloud.
+2. Затем нажмите `Настройки`.
+  ![](@assets/img/webDAV/Name1.png)
+3. На вкладке «Безопасность» прокрутите страницу до раздела `Устройства и сеансы`.
+4. В поле имени приложения введите любое название.
+   - Например, название «Подключение Butterfly» легко узнать в списке.
+5. Нажмите кнопку `Создать новый пароль приложения`.
+  ![](@assets/img/webDAV/Name2.png)
+6. После подтверждения личности скопируйте показанное на странице имя пользователя для пароля приложения и вставьте его в поле имени пользователя в Butterfly.
+  ![](@assets/img/webDAV/Name3.png)
+7. Скопируйте пароль и вставьте его в поле пароля в Butterfly.
+  ![](@assets/img/webDAV/Name4.png)
 
-#### Finalizing the connection setup
+#### Завершение настройки подключения
 
-After doing the above, press the `Connect` button.
+Затем нажмите кнопку `Подключиться`.
 
-If you have done everything correctly, there will be some new stuff down the popup.
-![2 new input boxes appear down the list in the popup](@assets/img/webDAV/Directory1.jpg)
+Если всё сделано правильно, внизу окна появятся дополнительные поля.
+![Внизу всплывающего окна появляются два новых поля ввода](@assets/img/webDAV/Directory1.jpg)
 
-Type the name of this connection in the `Name` inputbox, you can name it anything.
+В поле `Название` введите любое название этого подключения.
 
-Then, for the `Directory` inputbox, you need to type where should Butterfly store stuff inside this cloud storage.
+В поле `Папка` укажите, где в облачном хранилище Butterfly должен сохранять данные.
 
-For example:
-if you type `ButterflyDocs` for `Directory`, Butterfly will store all your files inside the `ButterflyDocs` folder in your cloud storage.
+Например, если в поле `Папка` ввести `ButterflyDocs`, Butterfly будет хранить все файлы в папке `ButterflyDocs` вашего облачного хранилища.
 
 :::note
 
-- Avoid symbols in folder names (to be safe)
-- Butterfly will create the folder if it doesnt exist
-  :::
+- Чтобы избежать проблем, не используйте специальные символы в названиях папок.
+- Если папки нет, Butterfly создаст её.
+:::
 
-Lastly, after typing the name of the folder you want Butterfly to store your notes in, press `Create`.
+Указав папку для хранения заметок Butterfly, нажмите `Создать`.
 
-That's it. Syncing to the cloud should work now. 🎉
+Готово. Теперь синхронизация с облаком должна работать. 🎉
 
 ### Автономная синхронизация {#offline}
 
@@ -155,32 +137,32 @@ That's it. Syncing to the cloud should work now. 🎉
 ## Другие методы хранения
 
 Если вы находитесь на родном устройстве, вы также можете синхронизировать папку приложения с вашей любимой платформой.
-Google Drive has [an official app](https://www.google.com/drive/download/) on Windows and there are unofficial ones on the Play Store.
-On Linux you can also use the native remote storage system and change your data directory to this or add a new external storage if you click on the add connection button.
+Для Google Диска есть [официальное приложение](https://www.google.com/drive/download/) для Windows, а в Google Play доступны неофициальные приложения.
+В Linux можно также использовать встроенную поддержку удалённых хранилищ. Укажите такое хранилище в качестве папки данных или нажмите кнопку добавления подключения, чтобы добавить внешнее хранилище.
 
-## Supported file types {#supported-file-types}
+## Поддерживаемые типы файлов {#supported-file-types}
 
-Butterfly supports importing SVG, Butterfly Note (.bfly), Butterfly Raw Note (.tbfly).
+Butterfly поддерживает импорт SVG, заметок Butterfly (.bfly) и текстовых заметок Butterfly (.tbfly).
 
-For the steps to bring files into a document or create output files, see [Importing](../importing/) and [Exporting](../exporting/).
+О том, как добавить файлы в документ или сохранить результат в другом формате, читайте в разделах [Импорт](../importing/) и [Экспорт](../exporting/).
 
-### Butterfly Note (.bfly)
+### Заметка Butterfly (.bfly)
 
-This file type is the recommended format for saving notes.
+Это рекомендуемый формат для сохранения заметок.
 
-It is a zip archive containing the information (mostly in JSON files) about the note.
-These included JSON files aren't optimized to be readable by a human in its raw form.
+Он представляет собой ZIP-архив с данными заметки, в основном в файлах JSON.
+Содержащиеся в архиве файлы JSON в исходном виде неудобны для чтения человеком.
 
-### Butterfly Raw Note (.tbfly)
+### Заметка Butterfly без упаковки (.tbfly)
 
-This file is recommended for use with version control software like git.
+Этот формат рекомендуется для работы с системами контроля версий, такими как Git.
 
-This file is **not** a zip archive; instead it is a _JSON_ file.
-It contains all the information about the note in a single JSON file that is optimized for being readable and nicely formatted. It is slower to load than the normal Butterfly Note.
+Это **не** ZIP-архив, а файл _JSON_.
+Все данные заметки хранятся в одном файле JSON с удобным для чтения форматированием. Такой файл загружается медленнее стандартной заметки Butterfly.
 
 ### SVG
 
-This file type doesn't save information about the note!
-When this file is imported into Butterfly, it is treated as a single image.
+В этом формате не сохраняются данные о структуре заметки!
+При импорте в Butterfly такой файл обрабатывается как одно изображение.
 
-Use this _ONLY_ when the note shouldn't be modified by Butterfly.
+Используйте его, _только_ если заметку не нужно редактировать в Butterfly.

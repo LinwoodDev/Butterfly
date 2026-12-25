@@ -2,22 +2,22 @@
 title: Legg til
 ---
 
-The **Add** button in the document toolbar opens a searchable catalog of tools and imports. Search by name, use the category sections, or filter by pack to find an item. You can mark tools as favorites so they appear together at the top of the catalog.
+Knappen **Legg til** på dokumentets verktøylinje åpner en søkbar katalog over verktøy og importmuligheter. Søk etter navn, bla gjennom kategoriene eller filtrer etter pakke for å finne det du leter etter. Du kan merke verktøy som favoritter slik at de vises samlet øverst i katalogen.
 
-## Add a tool
+## Legg til verktøy
 
-Choose a tool to place it on the toolbar. Most tools become active immediately. Select the active tool again to open its properties. Drag tools on the toolbar to reorder them. See the [tool overview](../tools/) for how tools work and the individual tool guides for their settings.
+Velg et verktøy for å plassere det på verktøylinjen. De fleste verktøy aktiveres med én gang. Velg det aktive verktøyet på nytt for å åpne egenskapene. Dra verktøy på verktøylinjen for å endre rekkefølgen. Se [verktøyoversikten](../tools/) for å lære hvordan verktøyene fungerer, og veiledningen for hvert verktøy for å lese om innstillingene.
 
-The catalog groups tools by what they do:
+Katalogen grupperer verktøy etter funksjon:
 
-- **Normal tools** draw or edit content on the canvas.
-- **Surface tools** create shapes, textures, [tables](../tools/table/), and other rectangular content.
-- **View tools** change how you interact with the canvas.
-- **Import tools** bring content into the document. See [Importing](../importing/).
-- **Action tools** run when selected, such as Undo or Redo. Use the play button on a catalog item to run it once without adding it to the toolbar.
+- **Vanlige verktøy** tegner eller redigerer innhold på lerretet.
+- **Flateverktøy** lager former, teksturer, [tabeller](../tools/table/) og annet rektangulært innhold.
+- **Visningsverktøy** endrer hvordan du arbeider med lerretet.
+- **Importverktøy** henter innhold inn i dokumentet. Se [Import](../importing/).
+- **Handlingsverktøy** som Angre og Gjenta kjøres når du velger dem. Bruk avspillingsknappen på en oppføring i katalogen for å kjøre verktøyet én gang uten å legge det til på verktøylinjen.
 
-Tools can also come from [packs](../pack/), so the available presets can differ between documents and installations.
+Verktøy kan også komme fra [pakker](../pack/), så tilgjengelige forhåndsinnstillinger kan variere mellom dokumenter og installasjoner.
 
-## Import content
+## Importer innhold
 
-The Import section offers file, OneNote, and camera entries when available on your device. Select an entry to import once, or use its pin button to add a reusable import tool to the toolbar. Available file formats and what happens after import are covered in [Importing](../importing/).
+Under Import finner du valg for filer, OneNote og kamera hvis enheten støtter dem. Velg en oppføring for å importere én gang, eller bruk festeknappen for å legge til et gjenbrukbart importverktøy på verktøylinjen. [Import](../importing/) beskriver hvilke filformater som støttes og hva som skjer etter importen.

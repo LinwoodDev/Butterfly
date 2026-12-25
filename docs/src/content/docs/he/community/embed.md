@@ -1,9 +1,9 @@
 ---
-title: Embed
+title: הטמעה
 ---
 
-Embedding is a simple way to include the app in your website.
-Add the following code to your website:
+הטמעה היא דרך פשוטה לשלב את היישום באתר שלכם.
+הוסיפו לאתר את הקוד הבא:
 
 ```html
 <iframe
@@ -15,40 +15,47 @@ Add the following code to your website:
 ></iframe>
 ```
 
-## Options
+## אפשרויות
 
-| Option     | סוג                                                                                           | Default | תיאור                                                                                                                                                                       |
-| ---------- | --------------------------------------------------------------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| save       | Boolean (true, false)                                                      | true    | Enable save. If disabled, only an exit button will be shown                                                                                                 |
-| editable   | Boolean (true, false)                                                      | true    | Enable editing. If disabled, the document will be read-only                                                                                                 |
-| fullScreen | String (enabled, layoutOnly, startInLayout, forced, disabled)              | enabled | Configure full-screen behavior. Embeds never enter browser or system full screen automatically                                                              |
-| language   | String (..., system, user) | user    | Language of the document. If system, the language will be detected from the browser. If user, the language will set to the users preference |
-| fileName   | String                                                                                        |         | Display this file name in the embed title. It is visual only and does not change the document metadata                                                      |
+| אפשרות     | סוג                                                                                           | ברירת מחדל | תיאור                                                                                                                       |
+| ---------- | --------------------------------------------------------------------------------------------- | ---------- | --------------------------------------------------------------------------------------------------------------------------- |
+| save       | Boolean (true, false)                                                      | true       | הפעלת השמירה. אם אפשרות זו כבויה, יוצג רק כפתור יציאה                                                       |
+| editable   | Boolean (true, false)                                                      | true       | הפעלת העריכה. אם אפשרות זו כבויה, המסמך ייפתח לקריאה בלבד                                                   |
+| fullScreen | String (enabled, layoutOnly, startInLayout, forced, disabled)              | enabled    | הגדרת אופן הפעולה של מצב מסך מלא. היישום המוטמע לעולם לא עובר אוטומטית למסך מלא בדפדפן או במערכת            |
+| language   | String (..., system, user) | user       | שפת המסמך. בערך system השפה מזוהה לפי הגדרות הדפדפן. בערך user השפה נקבעת לפי העדפות המשתמש |
+| fileName   | String                                                                                        |            | הצגת שם הקובץ הזה בכותרת היישום המוטמע. השם משמש לתצוגה בלבד ואינו משנה את נתוני העל של המסמך               |
 
-### Full-screen modes
+### מצבי מסך מלא
 
-| Value         | Initial layout | Toggle | Browser/system full screen |
-| ------------- | -------------- | ------ | -------------------------- |
-| enabled       | רגיל           | כן     | When enabled by the user   |
-| layoutOnly    | רגיל           | כן     | אף פעם                     |
-| startInLayout | Full screen    | כן     | אף פעם                     |
-| forced        | Full screen    | לא     | אף פעם                     |
-| disabled      | רגיל           | לא     | אף פעם                     |
+| ערך           | פריסה התחלתית | מעבר בין מצבים | מסך מלא בדפדפן או במערכת  |
+| ------------- | ------------- | -------------- | ------------------------- |
+| enabled       | רגיל          | כן             | כשהמשתמש מפעיל את האפשרות |
+| layoutOnly    | רגיל          | כן             | אף פעם                    |
+| startInLayout | מסך מלא       | כן             | אף פעם                    |
+| forced        | מסך מלא       | לא             | אף פעם                    |
+| disabled      | רגיל          | לא             | אף פעם                    |
 
-## Messaging
+## העברת הודעות
 
-The embed uses browser `postMessage` events. Only the direct parent window can
-send commands. Butterfly pins the parent's HTTP(S) origin from the referrer or,
-when the referrer is unavailable, the first parent message. With no referrer,
-send a command such as `getViewState` before expecting automatic notifications.
-Messages from other windows, changed parent origins, and opaque origins are
-ignored. Send messages to the iframe with
-`iframe.contentWindow.postMessage({ type, message }, origin)`. Butterfly sends
-messages back to the parent window with the same shape:
+היישום המוטמע משתמש באירועי `postMessage` של הדפדפן. רק חלון ההורה הישיר יכול
+לשלוח פקודות. Butterfly מקבע את מקור ה־HTTP(S) של חלון ההורה לפי הכתובת המפנה או,
+בהיעדר כתובת HTTP(S) מפנה, לפי הפקודה המזוהה הראשונה מחלון ההורה.
+היישום מתעלם מהודעות מחלונות אחרים או ממקורות שהשתנו.
+
+אם הדפדפן משמיט את הכתובת המפנה, שלחו פקודה כמו `getViewState`
+לאחר טעינת העורך כדי להפעיל התראות. גם לחלונית של Joplin המבוססת על קובץ
+עשוי להיות מקור אטום שמדווח כ־`"null"`. Butterfly מקבל
+מקור כזה רק אם לא קובע מקור HTTP(S). במקרה זה התשובות,
+כולל נתוני המסמך, נשלחות לחלון ההורה הישיר עם מקור היעד `*`
+כי הדפדפן אינו יכול לפנות למקור אטום לפי שמו.
+
+כדי לשלוח הודעות ל־iframe השתמשו בקריאה
+`iframe.contentWindow.postMessage({ type, message }, origin)`. Butterfly שולח
+הודעות בחזרה לחלון ההורה באותו מבנה:
 `{ type: string, message?: unknown }`.
 
-See the [embedding example](/community/embed-example/) for a live page that sends
-messages to the iframe and listens for messages from it.
+[דוגמת ההטמעה](/community/embed-example/) מציגה דף פעיל ששולח
+הודעות ל־iframe ומאזין להודעות ממנו.
 
 ```html
 <iframe
@@ -135,15 +142,15 @@ messages to the iframe and listens for messages from it.
 </script>
 ```
 
-To load document bytes into the embed, send an array of byte values:
+כדי לטעון את הבתים של המסמך ביישום המוטמע, שלחו מערך של ערכי בתים:
 
 ```javascript
 sendToButterfly('setData', documentBytes);
 ```
 
-The view is separate from the document bytes. To save and restore the same
-camera view, request `getViewState` and store its response with the bytes. Pass
-both to `setData` when loading the document:
+התצוגה נשמרת בנפרד מהבתים של המסמך. כדי לשמור ולשחזר את אותה
+תצוגת מצלמה, קראו ל־`getViewState` ושמרו את התשובה לצד הבתים. בעת טעינת המסמך
+העבירו את שניהם ל־`setData`:
 
 ```javascript
 // Use the message from the getViewState response, or a stored viewChange event.
@@ -153,12 +160,12 @@ sendToButterfly('setData', {
 });
 ```
 
-Sending both in one `setData` message applies the view after the replacement
-document loads. To move the current embed without replacing its document, use
-`setViewState` instead.
+שליחת שניהם בהודעת `setData` אחת מחילה את התצוגה לאחר טעינת
+המסמך החלופי. כדי להזיז את התצוגה ביישום המוטמע בלי להחליף את המסמך, השתמשו
+ב־`setViewState` במקום זאת.
 
-To replace the current document with a new blank document without reloading the
-iframe, send either of these messages:
+כדי להחליף את המסמך הנוכחי במסמך ריק חדש בלי לטעון מחדש את
+ה־iframe, שלחו אחת מההודעות הבאות:
 
 ```javascript
 sendToButterfly('reset');
@@ -166,143 +173,148 @@ sendToButterfly('reset');
 sendToButterfly('setData', null);
 ```
 
-## Events
+## אירועים
 
-Listen for events with `window.addEventListener('message', ...)`.
+כדי להאזין לאירועים השתמשו ב־`window.addEventListener('message', ...)`.
 
 ### save
 
-> The `save` event is emitted when the user clicks the save button.
+> האירוע `save` נשלח כשהמשתמש לוחץ על כפתור השמירה.
 
-Parameters:
+פרמטרים:
 
-- `message` (Type `List<int>`): The data of the document.
+- `message` (מסוג `List<int>`): נתוני המסמך.
 
 ### exit
 
-> The `exit` event is emitted when the user clicks the exit button.
+> האירוע `exit` נשלח כשהמשתמש לוחץ על כפתור היציאה.
 
-Parameters:
+פרמטרים:
 
-- `message` (Type `List<int>`): The data of the document.
+- `message` (מסוג `List<int>`): נתוני המסמך.
 
 ### change
 
-> The `change` event is emitted when the user changes the document.
+> האירוע `change` נשלח כשהמשתמש משנה את המסמך.
 
-Parameters:
+פרמטרים:
 
-- `message` (Type `List<int>`): The data of the document.
+- `message` (מסוג `List<int>`): נתוני המסמך.
 
 ### viewChange
 
-> The `viewChange` event is emitted after the camera position, zoom, or rotation changes. Events are debounced while the view is moving.
+> האירוע `viewChange` נשלח לאחר שינוי במיקום המצלמה, ברמת הזום או בזווית הסיבוב. בזמן הזזת התצוגה, שליחת האירועים מושהית עד להפסקה בתנועה.
 
-Parameters:
+פרמטרים:
 
-- `message` (Type `Object`): `{ x, y, zoom, rotation }` for the current view.
+- `message` (מסוג `Object`): `{ x, y, zoom, rotation }` עבור התצוגה הנוכחית.
 
-## Methods
+## מתודות
 
-Call methods with `iframe.contentWindow.postMessage(...)`. Methods that return
-data send another message back with the same `type`.
+כדי לקרוא למתודות השתמשו ב־`iframe.contentWindow.postMessage(...)`. מתודות שמחזירות
+נתונים שולחות בחזרה הודעה נוספת עם אותו ערך `type`.
 
 ### getData
 
-> The `getData` method returns the data of the document.
+> המתודה `getData` מחזירה את נתוני המסמך.
 
-No parameters.
-Returns: `List<int>`
+אין פרמטרים.
+ערך מוחזר: `List<int>`
 
 ### getViewState
 
-> The `getViewState` method returns the current camera view.
+> המתודה `getViewState` מחזירה את תצוגת המצלמה הנוכחית.
 
-No parameters.
-Returns: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
-`x` and `y` are document coordinates of the view origin, `zoom` is a scale
-between `0.1` and `10`, and `rotation` is in radians.
+אין פרמטרים.
+ערך מוחזר: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
+`x` ו־`y` הם הקואורדינטות של ראשית התצוגה במסמך, `zoom` הוא מקדם הגדלה
+בין `0.1` ל־`10` ו־`rotation` נמדד ברדיאנים.
 
 ### setViewState
 
-> The `setViewState` method moves the current camera without changing the document.
+> המתודה `setViewState` מזיזה את המצלמה הנוכחית בלי לשנות את המסמך.
 
-Parameters:
+פרמטרים:
 
-- `viewState` (Type `Object`): `{ x, y, zoom, rotation }`. All fields are required and must be finite numbers. Zoom must be between `0.1` and `10`.
+- `viewState` (מסוג `Object`): `{ x, y, zoom, rotation }`. כל השדות הם חובה וצריכים להכיל מספרים סופיים. רמת הזום חייבת להיות בין `0.1` ל־`10`.
 
 ### getThumbnail
 
-> The `getThumbnail` method returns the document's captured thumbnail without rendering the canvas.
+> המתודה `getThumbnail` מחזירה את התמונה הממוזערת שנשמרה עבור המסמך בלי לרנדר את משטח הציור.
 
-Pass `"png"` or `{ format: "png" }` to receive a Base64 encoded PNG. Pass
-`"svg"` or `{ format: "svg" }` to receive an SVG containing the captured PNG.
-The SVG is a raster image wrapper, not a vector rendering. If the document has
-no captured thumbnail, the response is `null`. Use `render` or `renderSVG` to
-export the current canvas view instead.
+העבירו `"png"` או `{ format: "png" }` כדי לקבל קובץ PNG בקידוד Base64. העבירו
+`"svg"` או `{ format: "svg" }` כדי לקבל קובץ SVG שמכיל את תמונת ה־PNG שנשמרה.
+קובץ ה־SVG עוטף תמונת מפת סיביות ואינו מכיל גרסה וקטורית שלה. אם לא נשמרה למסמך
+תמונה ממוזערת, התשובה היא `null`. אפשר להשתמש ב־`render` או ב־`renderSVG` כדי
+לייצא במקומה את התצוגה הנוכחית של משטח הציור.
 
-Returns: `String | null`
+ערך מוחזר: `String | null`
 
 ### setData
 
-> The `setData` method replaces the document, or creates a new blank document when passed `null`.
+> המתודה `setData` מחליפה את המסמך או יוצרת מסמך ריק חדש אם מעבירים לה `null`.
 
-Parameters:
+פרמטרים:
 
-- `data` (Type `List<int> | { data: List<int>, viewState?: Object } | null`): The document bytes, an object containing the bytes and an optional camera view, or `null` to reset it. Invalid view states return an `error` message and leave the current document in place.
+- `data` (מסוג `List<int> | { data: List<int>, viewState?: Object } | null`): הבתים של המסמך, אובייקט עם הבתים ותצוגת מצלמה אופציונלית, או `null` לאיפוס המסמך. מצב תצוגה לא תקין מחזיר הודעת `error` ומשאיר את המסמך הנוכחי ללא שינוי.
 
 ### reset
 
-> The `reset` method replaces the current document with a new blank document.
+> המתודה `reset` מחליפה את המסמך הנוכחי במסמך ריק חדש.
 
-No parameters.
+אין פרמטרים.
 
 ### render
 
-> The `render` method renders the document to a png image.
+> המתודה `render` יוצרת מהמסמך תמונת PNG.
 
-All parameters are optional. With no camera or size parameters, Butterfly
-exports the current visible canvas view. To export from the document origin,
-set `x: 0`, `y: 0`, `scale: 1`, and `rotation: 0` together with the desired
-output size.
+כל הפרמטרים הם רשות. ללא פרמטרים של מצלמה או גודל, Butterfly
+מייצא את החלק הגלוי כעת במשטח הציור. כדי לייצא מראשית הצירים של המסמך,
+הגדירו `x: 0`, `y: 0`, `scale: 1` ו־`rotation: 0` לצד גודל
+הפלט הרצוי.
 
-Padding expands the output dimensions: the final width is `width + left + right`
-and the final height is `height + top + bottom`.
+הריווח הפנימי מגדיל את ממדי הפלט. הרוחב הסופי הוא `width + left + right`
+והגובה הסופי הוא `height + top + bottom`.
 
-Parameters:
+גם ב־`render` וגם ב־`renderSVG` יש להעביר מספרים סופיים להגדרות המצלמה,
+לממדים ולריווח הפנימי. הרוחב, הגובה ומקדם ההגדלה חייבים להיות גדולים מאפס.
+אפשרויות לא תקינות או כשל ביצירת התמונה מחזירים אירוע `error`. השדה `message.method` שלו
+מזהה את הפקודה והשדה `message.message` מתאר את הבעיה.
 
-| Parameter          | סוג       | Default                 | תיאור                                                                                       |
-| ------------------ | --------- | ----------------------- | ------------------------------------------------------------------------------------------- |
-| `x`                | `Number`  | Current view x          | Document x position of the exported view.                                   |
-| `y`                | `Number`  | Current view y          | Document y position of the exported view.                                   |
-| `width`            | `Number`  | Current viewport width  | Output width in pixels.                                                     |
-| `height`           | `Number`  | Current viewport height | Output height in pixels.                                                    |
-| `scale`            | `Number`  | Current zoom            | Camera zoom used for the export.                                            |
-| `rotation`         | `Number`  | Current rotation        | Camera rotation in radians.                                                 |
-| `padding`          | `Object`  | All sides `0`           | Extra output pixels added with `top`, `right`, `bottom`, and `left` fields. |
-| `renderBackground` | `Boolean` | `true`                  | Whether to include the document background.                                 |
+פרמטרים:
 
-Returns: `String` (Base64 encoded image)
+| פרמטר              | סוג       | ברירת מחדל              | תיאור                                                                            |
+| ------------------ | --------- | ----------------------- | -------------------------------------------------------------------------------- |
+| `x`                | `Number`  | ערך x של התצוגה הנוכחית | מיקום התצוגה המיוצאת במסמך בציר x.                               |
+| `y`                | `Number`  | ערך y של התצוגה הנוכחית | מיקום התצוגה המיוצאת במסמך בציר y.                               |
+| `width`            | `Number`  | רוחב חלון התצוגה הנוכחי | רוחב הפלט בפיקסלים.                                              |
+| `height`           | `Number`  | גובה חלון התצוגה הנוכחי | גובה הפלט בפיקסלים.                                              |
+| `scale`            | `Number`  | רמת הזום הנוכחית        | רמת הזום של המצלמה לייצוא.                                       |
+| `rotation`         | `Number`  | הסיבוב הנוכחי           | זווית הסיבוב של המצלמה ברדיאנים.                                 |
+| `padding`          | `Object`  | `0` מכל הצדדים          | פיקסלים נוספים בפלט לפי השדות `top`, `right`, `bottom` ו־`left`. |
+| `renderBackground` | `Boolean` | `true`                  | האם לכלול את רקע המסמך.                                          |
+
+ערך מוחזר: `String` (תמונה בקידוד Base64)
 
 ### renderSVG
 
-> The `renderSVG` method renders the document to a svg image.
+> המתודה `renderSVG` יוצרת מהמסמך תמונת SVG.
 
-It accepts the same optional view parameters as `render`. Omitting them exports
-the current visible canvas view; explicitly setting an identity camera exports
-from the document origin.
+היא מקבלת את אותם פרמטרי תצוגה אופציונליים כמו `render`. השמטתם מייצאת
+את החלק הגלוי כעת במשטח הציור. הגדרה מפורשת של מצלמה ללא התמרה מייצאת
+מראשית הצירים של המסמך.
 
-Parameters:
+פרמטרים:
 
-| Parameter          | סוג       | Default                 | תיאור                                                                                       |
-| ------------------ | --------- | ----------------------- | ------------------------------------------------------------------------------------------- |
-| `x`                | `Number`  | Current view x          | Document x position of the exported view.                                   |
-| `y`                | `Number`  | Current view y          | Document y position of the exported view.                                   |
-| `width`            | `Number`  | Current viewport width  | Output width in pixels.                                                     |
-| `height`           | `Number`  | Current viewport height | Output height in pixels.                                                    |
-| `scale`            | `Number`  | Current zoom            | Camera zoom used for the export.                                            |
-| `rotation`         | `Number`  | Current rotation        | Camera rotation in radians.                                                 |
-| `padding`          | `Object`  | All sides `0`           | Extra output pixels added with `top`, `right`, `bottom`, and `left` fields. |
-| `renderBackground` | `Boolean` | `true`                  | Whether to include the document background.                                 |
+| פרמטר              | סוג       | ברירת מחדל              | תיאור                                                                            |
+| ------------------ | --------- | ----------------------- | -------------------------------------------------------------------------------- |
+| `x`                | `Number`  | ערך x של התצוגה הנוכחית | מיקום התצוגה המיוצאת במסמך בציר x.                               |
+| `y`                | `Number`  | ערך y של התצוגה הנוכחית | מיקום התצוגה המיוצאת במסמך בציר y.                               |
+| `width`            | `Number`  | רוחב חלון התצוגה הנוכחי | רוחב הפלט בפיקסלים.                                              |
+| `height`           | `Number`  | גובה חלון התצוגה הנוכחי | גובה הפלט בפיקסלים.                                              |
+| `scale`            | `Number`  | רמת הזום הנוכחית        | רמת הזום של המצלמה לייצוא.                                       |
+| `rotation`         | `Number`  | הסיבוב הנוכחי           | זווית הסיבוב של המצלמה ברדיאנים.                                 |
+| `padding`          | `Object`  | `0` מכל הצדדים          | פיקסלים נוספים בפלט לפי השדות `top`, `right`, `bottom` ו־`left`. |
+| `renderBackground` | `Boolean` | `true`                  | האם לכלול את רקע המסמך.                                          |
 
-Returns: `String` (SVG)
+ערך מוחזר: `String` (SVG)

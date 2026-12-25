@@ -2,16 +2,16 @@
 title: Útvonalpontok
 ---
 
-With waypoints, you can save important locations in your notes and quickly navigate between them.
+Az útvonalpontokkal elmentheti a jegyzetei fontos helyeit, és gyorsan válthat közöttük.
 
-Open the Waypoints dialog by clicking on the Butterfly button and selecting Waypoints, or by selecting the Waypoints icon in the Navigation Rail if it is enabled.
+Az Útvonalpontok párbeszédpanel megnyitásához válassza a Butterfly gomb Útvonalpontok menüpontját, vagy kattintson a navigációs sáv Útvonalpontok ikonjára, ha a sáv engedélyezve van.
 
-For a precise camera position or zoom before saving a waypoint, use [Utilities → Camera](../utilities/#camera).
+A kamerahelyzet vagy a nagyítás pontos beállításához az útvonalpont mentése előtt válassza a [Segédeszközök → Kamera](../utilities/#camera) menüpontot.
 
-To create a waypoint, move to the position on the canvas where you would like to place the waypoint, open the Waypoints dialog, and select Create. If Scale is checked, the canvas's current zoom amount will be saved in the waypoint, and the canvas will return to that same zoom amount whenever you navigate to the waypoint.
+Útvonalpont létrehozásához lépjen a vásznon a kívánt helyre, nyissa meg az Útvonalpontok párbeszédpanelt, és válassza a Létrehozás lehetőséget. Ha bejelöli a Méretarány lehetőséget, az útvonalpont a vászon aktuális nagyítását is tárolja. Amikor az útvonalponthoz lép, a vászon visszaáll erre a nagyításra.
 
-To replace/overwrite an existing waypoint, move to a new position on the canvas, open the Waypoints dialog, and select Replace.
+Meglévő útvonalpont felülírásához lépjen a vászon egy új helyére, nyissa meg az Útvonalpontok párbeszédpanelt, és válassza a Csere lehetőséget.
 
-## The Origin waypoint
+## A kezdőpont mint útvonalpont
 
-The Origin waypoint is a special waypoint that defines the default position and scale when a document is opened. To change the default position or zoom, simply select Replace on the Origin waypoint.
+Az Origó különleges útvonalpont, amely meghatározza a dokumentum megnyitásakor használt alapértelmezett helyzetet és méretarányt. Az alapértelmezett helyzet vagy nagyítás módosításához válassza az Origó útvonalpont Csere lehetőségét.

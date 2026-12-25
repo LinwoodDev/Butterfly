@@ -2,210 +2,205 @@
 title: Genveje
 ---
 
-Shortcuts are a way to map specific inputs to an action that influences the editor.
+Med genveje kan du knytte bestemte input til handlinger i editoren.
 
-## Configure shortcuts {#configure}
+## Konfigurer genveje {#configure}
 
-To begin, go to `Settings` → `Inputs` and then select the input method you want to configure, such
-as `Mouse`, `Touch`, `Keyboard` or `Stylus`. You will be presented with a list of configurable inputs
-and the actions they are currently mapped to.
+Gå til `Indstillinger` → `Input`, og vælg, hvad du vil indstille, f.eks. `Mus`, `Berøring`, `Tastatur` eller `Pen`. Du får en liste over de input, du kan indstille, og deres nuværende handlinger.
 
-These actions are divided into [tool activators](#tool-activators)
-and [document actions](#document-actions).
+Handlingerne er opdelt i [værktøjsaktivering](#tool-activators) og [dokumenthandlinger](#document-actions).
 
-**Note:** Assigning a double- or triple-tap shortcut buffers normal pointer input
-for the corresponding mouse button, touch input, or stylus input. A short single
-tap is released after a 500 ms wait following release. Moving more than 18 logical
-pixels from the initial position releases the buffered input immediately, so
-drawing does not have to wait for the tap timeout. Set both shortcuts for that
-input to `None` to remove this buffering. Keyboard hold shortcuts and two- or
-three-finger tap shortcuts do not enable it.
+**Bemærk:** En genvej til dobbelt- eller tredobbelttryk forsinker almindelige input fra den pågældende museknap, berøring eller pen. Et enkelt kort tryk behandles 500 ms efter, at du slipper. Bevæger du dig mere end 18 logiske pixels fra startpunktet, frigives input straks, så du kan tegne uden ventetid. Sæt begge genveje for det input til `Ingen` for at fjerne forsinkelsen. Genveje med tastetryk, der holdes nede, og tryk med to eller tre fingre giver ingen forsinkelse.
 
-## Tool activators {#tool-activators}
+## Aktivering af værktøjer {#tool-activators}
 
-You can customize your controls by changing which tools your inputs map to.
+Tilpas betjeningen ved at vælge, hvilke værktøjer dine input aktiverer.
 
-**Note:** Tool activators will be ignored while certain tools are selected, such as the Select tool,
-the Label tool, and the Area tool.
+**Bemærk:** Værktøjsaktivering ignoreres, når visse værktøjer er valgt, f.eks. Vælg, Etiket eller Område.
 
-- `None`: Nothing will happen when using this input.
-- `Active Tool`: The input will act as the currently selected tool on the toolbar.
-- `Hand Tool`: The input will use the hand tool as a [temporary tool](../tools#temporary-tools),
-  allowing you to move around the canvas.
-- `Presets`: Choose a tool preset from a core or user pack to use as a
-  [temporary tool](../tools#temporary-tools), independently of the toolbar. Shortcut labels show the tool name followed by the pack name. Settings
-  store only the pack and preset path, so updates to the preset also apply to the input.
-- `Specific Tool on Toolbar`: The input will use the specified tool on the toolbar as
-  a [temporary tool](../tools#temporary-tools), based on the position you specify. Positions are
-  counted
-  starting from the left, so if you specify position `1`, the first tool on the left will be
-  selected. See the screenshot below for an example of how position numbers are counted. For
-  information about how to reorder your tools,
-  see [Customizing the Toolbar](../intro/#customizing-the-toolbar).
+- `Ingen`: der sker ingenting.
+- `Aktivt værktøj`: bruger det værktøj, der er valgt på værktøjslinjen.
+- `Hånd`: bruger hånden som [midlertidigt værktøj](../tools#temporary-tools) til at bevæge dig rundt på lærredet.
+- `Forudindstillinger`: vælg en indstilling fra en indbygget eller egen pakke som [midlertidigt værktøj](../tools#temporary-tools) uafhængigt af værktøjslinjen. Genveje viser værktøjets navn efterfulgt af pakkens navn. Kun stien til pakken og forudindstillingen gemmes, så ændringer gælder også for det tilknyttede input.
+- `Bestemt værktøj på værktøjslinjen`: bruger værktøjet på den angivne plads som [midlertidigt værktøj](../tools#temporary-tools). Pladser tælles fra venstre, så plads `1` vælger det første værktøj til venstre. Skærmbilledet nedenfor viser, hvordan positionerne tælles. Se [Tilpas værktøjslinjen](../intro/#customizing-the-toolbar) for at ændre rækkefølgen.
 
 ![værktøjslinje nummereret](toolbar_numbered.png)
 
-## Document actions {#document-actions}
+## Dokumenthandlinger {#document-actions}
 
-- `None`: Nothing happens
-- `Long press`: Opens the [Context menu](../context_menu)
-- `Search`: Searches the document for pages and tools
-- `Undo`: Triggers the [Undo tool](../tools/undo)
-- `Redo`: Triggers the [Redo tool](../tools/redo)
-- `Background`: Opens the [Background dialog](../background)
-- `Save`: Saves the document state
-- `Change path`: Changes where the document is stored relative to the `Documents` folder
-  in [Data directory](../storage/#data-directory).
-- `Zoom in`: Zooms into the canvas at the current position. See [Camera](../utilities/#camera).
-- `Zoom out`: Zooms out of the canvas at the current position. See [Camera](../utilities/#camera).
-- `Rotate left`: Rotates the canvas counter-clockwise. See [Camera](../utilities/#camera).
-- `Rotate right`: Rotates the canvas clockwise. See [Camera](../utilities/#camera).
-- `Full screen`: Toggles [Full screen](../tools/full_screen)
-- `Hide UI`: Hides everything except the canvas. To leave this view, click the `Exit` button on the
-  bottom right.
-- `Next page`: Navigates to the next [page](../pages)
-- `Previous page`: Navigates to the previous [page](../pages)
-- `Select all`: Selects all elements on the canvas
-- `Paste`: Pastes the clipboard
-- `Tool 1-10`: Switches the active tool to the specified toolbar position
+- `Ingen`: der sker ingenting.
+- `Langt tryk`: åbner [genvejsmenuen](../context_menu).
+- `Søg`: søger efter sider og værktøjer i dokumentet.
+- `Fortryd`: aktiverer [Fortryd](../tools/undo).
+- `Annuller fortryd`: aktiverer [Annuller fortryd](../tools/redo).
+- `Baggrund`: åbner [baggrundsdialogen](../background).
+- `Gem`: gemmer dokumentets tilstand.
+- `Skift sti`: ændrer dokumentets placering i forhold til mappen `Documents` i [datamappen](../storage/#data-directory).
+- `Zoom ind`: zoomer ind på den aktuelle position på lærredet. Se [Kamera](../utilities/#camera).
+- `Zoom ud`: zoomer ud fra den aktuelle position på lærredet. Se [Kamera](../utilities/#camera).
+- `Drej til venstre`: drejer lærredet mod uret. Se [Kamera](../utilities/#camera).
+- `Drej til højre`: drejer lærredet med uret. Se [Kamera](../utilities/#camera).
+- `Fuld skærm`: slår [fuld skærm](../tools/full_screen) til eller fra.
+- `Skjul brugerfladen`: skjuler alt undtagen lærredet. Klik på `Afslut` nederst til højre for at forlade visningen.
+- `Næste side`: går til næste [side](../pages).
+- `Forrige side`: går til forrige [side](../pages).
+- `Markér alt`: markerer alle elementer på lærredet.
+- `Sæt ind`: indsætter indholdet af udklipsholderen.
+- `Værktøj 1–10`: aktiverer værktøjet på den angivne plads.
 
-The canvas rotation and zoom step can be changed in `Settings` → `Behaviours`.
+Tilpas trinstørrelsen for rotation og zoom under `Indstillinger` → `Adfærd`.
 
 ---
 
 ## Mus
 
-### Mouse configurations
+### Museindstillinger
 
 |                   Egenskab | Standard | Varebeskrivelse                                                                   |
 | -------------------------: | :------: | :-------------------------------------------------------------------------------- |
-| Skjul markør under tegning |   true   | Skjuler musemarkøren mens du tegner, så det ikke dækker dit slag. |
+| Skjul markør under tegning |   true   | Skjuler musemarkøren, mens du tegner, så den ikke dækker stregen. |
 
-### Mouse shortcuts
+### Musegenveje
 
-**Tool activators**:
+**Aktivering af værktøjer**:
 
-- `Left`: When holding the left mouse button. Defaults to `Active Tool`
-- `Middle`: When holding the mouse wheel. Defaults to `Hand Tool`
-- `Right`: When holding the right mouse button. Defaults to `Toolbar Position 2`
-- `Back`: When clicking 4th mouse button at the side of some mice.
-- `Forward`: When clicking 5th mouse button at the side of some mice.
+- `Venstre`: når du holder venstre museknap nede. Standard: `Aktivt værktøj`
+- `Midterste`: når du holder musehjulet nede. Standard: `Hånd`
+- `Højre`: når du holder højre museknap nede. Standard: `Plads 2 på værktøjslinjen`
+- `Tilbage`: klik på den fjerde knap på siden af visse mus.
+- `Frem`: klik på den femte knap på siden af visse mus.
 
-**Document actions**:
+**Dokumenthandlinger**:
 
-_By default, the mouse document actions are all set to `None`._
+_Alle dokumenthandlinger med musen er som standard sat til `Ingen`._
 
-- `Double Left`: A double click on the left mouse button
-- `Triple Left`: A triple click on the left mouse button
-- `Double Middle`: A double click on the mouse wheel
-- `Triple Middle`: A triple click on the mouse wheel
-- `Double Right`: A double click on the right mouse button
-- `Triple Right`: A triple click on the right mouse button
-- `Double Back`: A double click on the 4th mouse button at the side of some mice
-- `Triple Back`: A triple click on the 4th mouse button at the side of some mice
-- `Double Forward`: A double click on the 5th mouse button at the side of some mice
-- `Triple Forward`: A triple click on the 5th mouse button at the side of some mice
+- `Dobbeltklik – venstre`: klik to gange på venstre museknap
+- `Tredobbeltklik – venstre`: klik tre gange på venstre museknap
+- `Dobbeltklik – midterste`: klik to gange på musehjulet
+- `Tredobbeltklik – midterste`: klik tre gange på musehjulet
+- `Dobbeltklik – højre`: klik to gange på højre museknap
+- `Tredobbeltklik – højre`: klik tre gange på højre museknap
+- `Dobbeltklik – tilbage`: klik to gange på den fjerde knap på siden af musen
+- `Tredobbeltklik – tilbage`: klik tre gange på den fjerde knap på siden af musen
+- `Dobbeltklik – frem`: klik to gange på den femte knap på siden af musen
+- `Tredobbeltklik – frem`: klik tre gange på den femte knap på siden af musen
 
 ## Berøring
 
-### Touch configurations
+### Berøringsindstillinger
 
-|          Egenskab | Standard | Varebeskrivelse                                                                                             |
-| ----------------: | :------: | :---------------------------------------------------------------------------------------------------------- |
-|    Input gestures |   true   | Lets you move and zoom the canvas with touch gestures, even while drawing tool is selected. |
-| Flyt på bevægelse |   true   | Lader multi-touch fagter flytte lærred i stedet for at interagere med nodeindhold.          |
+|          Egenskab | Standard | Varebeskrivelse                                                                                    |
+| ----------------: | :------: | :------------------------------------------------------------------------------------------------- |
+|        Bevægelser |   true   | Flyt og zoom lærredet med berøringsbevægelser, også når et tegneværktøj er valgt.  |
+| Flyt på bevægelse |   true   | Lader multi-touch fagter flytte lærred i stedet for at interagere med nodeindhold. |
 
-### Touch shortcuts
+### Berøringsgenveje
 
-**Tool activators**:
+**Aktivering af værktøjer**:
 
-- `Touch`: When touching the screen. Defaults to `Active Tool`
+- `Berøring`: når du rører skærmen. Standard: `Aktivt værktøj`
 
-**Document actions**:
+**Dokumenthandlinger**:
 
-_By default, the touch document actions are all set to `None`._
+_Alle dokumenthandlinger ved berøring er som standard sat til `Ingen`._
 
-- `Double press action`: A double-tap
-- `Triple press action`: A triple-tap
-- `Two finger tap`: A simultaneous two-finger tap
-- `Three finger tap`: A simultaneous three-finger tap
+- `Handling ved dobbelttryk`: to tryk
+- `Handling ved tredobbelt tryk`: tre tryk
+- `Tryk med to fingre`: tryk med to fingre samtidig
+- `Tryk med tre fingre`: tryk med tre fingre samtidig
 
-## Keyboard {#keyboard}
+## Tastatur {#keyboard}
 
-Keyboard actions are divided into the categories hold shortcuts
-for **tool activators**, general and project
-for **document actions**.
+Under **Indstillinger → Input → Tastatur** bruges **Genveje ved langt tryk** til værktøjsaktivering, **Generelt** og **Projekt** til dokumenthandlinger og **Etiket** til [etiketformatering](#editing-a-label).
 
-### Hold shortcuts
+Vælg en handling, og tryk på den nye tastekombination. Bruger en anden handling allerede kombinationen, skal du ændre den genvej først. Brug nulstillingsknappen til at gendanne standardgenvejen.
+Hvis en ny standardgenvej efter en opdatering er i konflikt med din egen gemte genvej, virker din egen fortsat. Tastaturindstillingerne viser begge modstridende handlinger.
 
-_There is no default configuration. You may add any key mappings
-to **tool activators**._
+### Genveje, der holdes nede
+
+_Der er ingen standardopsætning. Du kan knytte vilkårlige taster til **værktøjsaktivering**._
 
 ### Generelt
 
 - `Ctrl` + `N`: Ny fil
 - `Ctrl` + `Shift` + `N`: Ny fil fra skabelon
-- `Ctrl` + `E`: Eksporter fil
-- `Ctrl` + `Shift` + `E`: Export file (text based)
-- `Ctrl` + `Alt` + `Shift` + `E`: Export file as image
-- `Ctrl` + `Shift` + `P`: Export file as PDF
-- `Ctrl` + `Alt` + `E`: Export file as SVG
+- `Ctrl` + `Shift` + `S`: Eksporter
+- `Ctrl` + `Shift` + `E`: Eksporter som tekst
+- `Ctrl` + `Alt` + `Shift` + `E`: Eksporter som billede
+- `Ctrl` + `Shift` + `P`: Eksporter som PDF
+- `Ctrl` + `Alt` + `E`: Eksporter som SVG
+- `Ctrl` + `Alt` + `P`: Åbn pakker
 - `Ctrl` + `Alt` + `S`: Åbn indstillinger
-- `Ctrl` + `Alt` + `S`: Åbn indstillinger
-- `Escape`: Escape
+- `Escape`: annullér
 
 ### Projekt
 
-- `Ctrl` + `K`: Open search
+- `Ctrl` + `K`: Åbn søgning
 - `Ctrl` + `Z`: Fortryd
 - `Ctrl` + `Y`: Fortryd
-- `Ctrl` + `B`: Åbn baggrundsdialog
+- `Ctrl` + `Shift` + `B`: Åbn dialogboksen Baggrund
 - `Ctrl` + `S`: Gem
 - `Alt` + `S`: Skift sti
 - `Ctrl` + `+`: Zoom ind
 - `Ctrl` + `-`: Zoom ud
-- `Ctrl` + `Shift` + `Left`: Rotate canvas left
-- `Ctrl` + `Shift` + `Right`: Rotate canvas right
-- Hold `Shift` + `Space` and drag with a mouse or stylus: Rotate around the center of the canvas (configurable under Settings → Inputs → Keyboard → Project)
-- `F11`: Full screen
-- `F12`: Hide UI
-- `Arrow Right`: Next slide in presentation
-- `Arrow Left`: Previous slide in presentation
-- `Page Down`: Next page
-- `Page Up`: Previous page
-- `Ctrl` + `Space`: Pause presentation
-- `Ctrl` + `A`: Select all
-- `Ctrl` + `V`: Pastes the clipboard
+- `Ctrl` + `Shift` + `Left`: Rotér til venstre
+- `Ctrl` + `Shift` + `Right`: Roter til højre
+- Hold `Shift` + `Mellemrum` nede, og træk med mus eller pen for at dreje om lærredets midte (Indstillinger → Input → Tastatur → Projekt).
+- `F11`: Fuld skærm
+- `F12`: Skjul Brugerflade
+- `Arrow Right`: Næste dias
+- `Arrow Left`: Forrige dias
+- `Page Down`: Næste side
+- `Page Up`: Forrige side
+- `Ctrl` + `Space`: Pause præsentation
+- `Ctrl` + `A`: Vælg alle
+- `Ctrl` + `V`: Indsæt
 - `Ctrl` + (`1` - `0`): Skift til værktøj
 
-## Stylus
+### Rediger en etiket
 
-### Stylus configurations
+Disse genveje virker, mens du redigerer en etiket. På macOS og iOS kan du også bruge `Command` i stedet for `Ctrl` til etiketternes standardgenveje.
 
-|              Egenskab |              Values              | Varebeskrivelse                                                                                                                         |
-| --------------------: | :------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
-|     Stylus only input | Automatic, Always on, Always off | Prevents accidental marks from your hand or mouse when only stylus input can draw.                                      |
-| Vis kun stylus skifte |            true, false           | Viser en hurtig stylus-only switch i editoren efter Butterfly registrerer en stylus.                                    |
-|          Ignorér tryk |       Never, First, Always       | Controls whether a stylus pressure changes the stroke and works around inaccurate pressure readings from some styluses. |
+| Genvej                 | Formateret tekst | Markdown       |
+| ---------------------- | ---------------- | -------------- |
+| `Ctrl` + `B`           | Fed              | Fed            |
+| `Ctrl` + `I`           | Kursiv           | Kursiv         |
+| `Ctrl` + `U`           | Understreget     | —              |
+| `Ctrl` + `Shift` + `X` | Gennemstreget    | Gennemstreget  |
+| `Ctrl` + accent grave  | —                | Kode i teksten |
+| `Ctrl` + `L`           | Venstrejustér    | —              |
+| `Ctrl` + `E`           | Centreret        | —              |
+| `Ctrl` + `R`           | Højrejustér      | —              |
+| `Ctrl` + `J`           | Lige margener    | —              |
 
-### Stylus shortcuts
+Markér tekst for at formatere den, eller brug en genvej, før du skriver. I Markdown sætter genvejen markører om den valgte tekst eller placerer markøren mellem dem.
 
-By default, the stylus is configured to function with the
-following **tool activators**:
+## Digital pen
 
-- `Stylus`: Using the stylus normally. Defaults to `Active Tool`
-- `Inverted Stylus`: Using the stylus in inverted mode. Defaults to the core path eraser preset (existing saved mappings are preserved)
-- `First`: While holding its primary button, if supported. Defaults to  `Toolbar Position 3` (often
-  path-eraser)
-- `Second`: While holding its secondary button, if supported. Defaults to `Toolbar Position 2`
+### Indstillinger for pen
 
-_By default, the stylus **document actions** are all set to `None`._
+|                            Egenskab |                 Værdier                | Varebeskrivelse                                                                                            |
+| ----------------------------------: | :------------------------------------: | :--------------------------------------------------------------------------------------------------------- |
+|                      Kun penneinput | Automatisk, Altid tændt, Altid slukket | Forebygger utilsigtede streger med hånden eller musen ved kun at tillade tegning med pen.  |
+| Vis knappen til kun at bruge pennen |               true, false              | Viser en hurtig stylus-only switch i editoren efter Butterfly registrerer en stylus.       |
+|                        Ignorér tryk |          Aldrig, Første, Altid         | Styrer, om pennetryk ændrer stregen, og afhjælper unøjagtige trykmålinger fra visse penne. |
 
-- `Double Stylus`: Double-tapping using a stylus
-- `Triple Stylus`: Triple-tapping using a stylus
-- `Double Inverted Stylus`: Double-tapping using a stylus in inverted mode
-- `Triple Inverted Stylus`: Triple-tapping using a stylus in inverted mode
-- `Double First`: Double-tapping using a stylus while holding its primary button
-- `Triple First`: Triple-tapping using a stylus while holding its primary button
-- `Double Second`: Double-tapping using a stylus while holding its secondary button
-- `Triple Second`: Triple-tapping using a stylus while holding its secondary button
+### Genveje til pen
+
+Pennen bruger som standard følgende former for **værktøjsaktivering**:
+
+- `Pen`: almindelig brug af pennen. Standard: `Aktivt værktøj`
+- `Omvendt pen`: brug af pennen på hovedet. Standard er det indbyggede baneviskelæder. Gemte tilknytninger bevares.
+- `Første`: når du holder den primære knap nede, hvis den understøttes. Standard: `Plads 3 på værktøjslinjen` (ofte baneviskelæderet)
+- `Anden`: når du holder den sekundære knap nede, hvis den understøttes. Standard: `Plads 2 på værktøjslinjen`
+
+_Alle **dokumenthandlinger** med pennen er som standard sat til `Ingen`._
+
+- `Dobbelttryk – pen`: tryk to gange med pennen
+- `Tredobbelt tryk – pen`: tryk tre gange med pennen
+- `Dobbelttryk – omvendt pen`: tryk to gange med pennen vendt om
+- `Tredobbelt tryk – omvendt pen`: tryk tre gange med pennen vendt om
+- `Dobbelttryk – første knap`: tryk to gange med pennen, mens du holder den primære knap nede
+- `Tredobbelt tryk – første knap`: tryk tre gange med pennen, mens du holder den primære knap nede
+- `Dobbelttryk – anden knap`: tryk to gange med pennen, mens du holder den sekundære knap nede
+- `Tredobbelt tryk – anden knap`: tryk tre gange med pennen, mens du holder den sekundære knap nede

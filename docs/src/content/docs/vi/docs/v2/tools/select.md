@@ -1,37 +1,36 @@
 ---
-title: Select tool
+title: Công cụ «Chọn»
 ---
 
-Use the Select tool to choose one or more canvas elements, then move, resize, or open their [Context menu](../../context_menu). Choose **Rectangle** mode to drag a rectangular selection region or **Lasso** mode to draw around irregular content.
+Dùng công cụ Chọn để chọn một hoặc nhiều phần tử trên vùng vẽ rồi di chuyển, đổi kích thước hoặc mở [menu ngữ cảnh](../../context_menu) của chúng. Chọn chế độ **Hình chữ nhật** để kéo một vùng chọn hình chữ nhật hoặc **Thòng lọng** để vẽ quanh nội dung có hình dạng bất quy tắc.
 
-After selecting an element, open its properties to edit values such as position and rotation. The context menu offers clipboard, arranging, layer, collection, and export actions. If you long press an empty part of the canvas, you can paste clipboard content at that position.
+Sau khi chọn phần tử, mở thuộc tính để chỉnh sửa các giá trị như vị trí và góc xoay. Menu ngữ cảnh cung cấp các thao tác với bộ nhớ tạm, thứ tự sắp xếp, lớp, bộ sưu tập và xuất dữ liệu. Nhấn giữ một chỗ trống trên vùng vẽ để dán nội dung từ bộ nhớ tạm vào đó.
 
-## Configuration
+## Cài đặt
 
-| Property              |     Default    | Mô tả                                                                                                       |
-| --------------------- | :------------: | ----------------------------------------------------------------------------------------------------------- |
-| Mode                  |  Hình chữ nhật | Mode of selection. Valid are Rectangle and Lasso                                            |
-| Hit mode              | Touch anywhere | [Hit shapes mode](#hit-mode)                                                                                |
-| Proportional resizing |        —       | Expand this section to choose which parts of selected elements should scale proportionally. |
+| Thuộc tính                 |         Mặc định         | Mô tả                                                                                           |
+| -------------------------- | :----------------------: | ----------------------------------------------------------------------------------------------- |
+| Chế độ                     |       Hình chữ nhật      | Chế độ chọn. Có thể chọn Hình chữ nhật hoặc Thòng lọng                          |
+| Chế độ nhận diện điểm chạm | Chạm vào bất kỳ phần nào | [Chế độ chạm vào hình](#hit-mode)                                                               |
+| Đổi kích thước theo tỷ lệ  |             —            | Mở rộng phần này để chọn những phần của phần tử đã chọn cần co giãn theo tỉ lệ. |
 
-The **Proportional resizing** section contains two independent options:
+Mục **Đổi kích thước theo tỉ lệ** có hai tùy chọn độc lập.
 
-| Option              | Default | Mô tả                                                                                                                        |
-| ------------------- | :-----: | ---------------------------------------------------------------------------------------------------------------------------- |
-| Keep aspect ratio   |   Off   | Preserve the selected elements' proportions when resizing. Hold Shift to constrain when off. |
-| Scale stroke widths |   Off   | Scale the width of element strokes proportionally when resizing.                                             |
+| Tùy chọn             | Mặc định | Mô tả                                                                                                                                          |
+| -------------------- | :------: | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Giữ tỷ lệ khung hình |    Tắt   | Giữ nguyên tỉ lệ của các phần tử đã chọn khi đổi kích thước. Khi tùy chọn này tắt, giữ Shift để cố định tỉ lệ. |
+| Co giãn độ rộng nét  |    Tắt   | Điều chỉnh chiều rộng nét của phần tử theo tỉ lệ khi đổi kích thước.                                                           |
 
-The lock control in the selection outline constrains movement only. It does not affect aspect-ratio preservation.
+Nút khóa trên đường viền vùng chọn chỉ giới hạn di chuyển. Nút này không ảnh hưởng đến việc giữ tỉ lệ khung hình.
 
-### Hit mode {#hit-mode}
+### Chế độ nhận diện điểm chạm {#hit-mode}
 
-Defines which part of an element needs to be touched for it to be selected.
+Xác định phần bạn cần chạm vào để chọn phần tử.
 
-Note that Touch edges and Touch anywhere are only relevant for [shapes](../shape)
-and [polygons](../polygon).
+Lưu ý rằng Chạm vào cạnh và Chạm vào bất kỳ phần nào chỉ áp dụng cho [hình](../shape) và [đa giác](../polygon).
 
-|                          Mode | Mô tả                                                                                       |
-| ----------------------------: | :------------------------------------------------------------------------------------------ |
-|                Full Selection | The selected area needs to fully enclose the element.                       |
-|    Select when touching edges | The shape will be selected when the selected area intersects any edge.      |
-| Select when touching anywhere | The shape will be selected when any part of it is inside the selected area. |
+|                            Chế độ | Mô tả                                                                                   |
+| --------------------------------: | :-------------------------------------------------------------------------------------- |
+|                      Chọn toàn bộ | Vùng chọn phải bao trọn phần tử.                                        |
+|            Chọn khi chạm vào cạnh | Ứng dụng chọn hình khi vùng chọn cắt bất kỳ cạnh nào của hình.          |
+| Chọn khi chạm vào bất kỳ phần nào | Ứng dụng chọn hình khi có bất kỳ phần nào của hình nằm trong vùng chọn. |

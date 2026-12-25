@@ -2,78 +2,78 @@
 title: Samewerking
 ---
 
-:::caution[🧪 Experiment]
+:::caution[🧪 Eksperiment]
 
-This feature is behind an experiment flag. Read more [here](/community/nightly#experiments).
-Everything in this section is subject to change.
+Hierdie funksie moet as ’n eksperiment geaktiveer word. Lees [hier](/community/nightly#experiments) meer.
+Alles in hierdie afdeling kan nog verander.
 
 :::
 
-## Introduction
+## Inleiding
 
-Since the 2.0 beta version, Butterfly supports collaboration. This means that you can edit the same file with multiple people at the same time. This is useful if you want to work together on a document.
+Butterfly ondersteun samewerking sedert die betaweergawe van 2.0. Dit beteken dat verskeie mense dieselfde lêer gelyktydig kan redigeer. Dit is nuttig as julle saam aan ’n dokument wil werk.
 
-## Collaboration options
+## Samewerkingsopsies
 
-Open **Collaboration options** from **Settings → Behaviors**, or use the gear button when starting, joining, or viewing a collaboration session. Choose **Save as default** to use your choices in future sessions, or **Save for this session** to override them for the current connection.
+Maak **Samewerkingsopsies** onder **Instellings → Gedrag** oop of gebruik die ratknoppie wanneer jy ’n samewerkingsessie begin, daarby aansluit of dit bekyk. Kies **Stoor as verstek** om jou keuses in toekomstige sessies te gebruik of **Stoor vir hierdie sessie** om hulle net vir die huidige verbinding te verander.
 
-- **Sync toolbar** shares toolbar changes. It is off by default.
-- **Sync current page** follows page navigation. It is off by default, so participants can work on different pages. Edits still update the page on which they were made.
-- **Sync current area** follows area navigation when **Sync current page** is enabled. It is off by default.
-- **Show collaborator cursors** and **Show live previews** control the presence you see on your current page. Both are on by default. Hiding live previews can improve performance on slower devices.
+- **Sinkroniseer nutsbalk** deel veranderings aan die nutsbalk. Dit is by verstek af.
+- **Sinkroniseer huidige bladsy** volg die navigasie tussen bladsye. Dit is by verstek af sodat deelnemers op verskillende bladsye kan werk. Redigerings word steeds toegepas op die bladsy waar hulle gemaak is.
+- **Sinkroniseer huidige gebied** volg die navigasie tussen gebiede wanneer **Sinkroniseer huidige bladsy** aan is. Dit is by verstek af.
+- **Wys medewerkers se wysers** en **Wys regstreekse voorskoue** bepaal hoeveel jy van ander se aktiwiteit op die huidige bladsy sien. Albei is by verstek aan. Op stadiger toestelle kan dit werkverrigting verbeter as jy regstreekse voorskoue versteek.
 
-Toolbar, page, and area synchronization require both the sender and receiver to enable the corresponding option. Session overrides end when you stop the connection.
+Om die nutsbalk, bladsy of gebied te sinkroniseer, moet die sender en die ontvanger albei die betrokke opsie aanskakel. Sessiespesifieke instellings verval wanneer jy die verbinding beëindig.
 
 ## Swamp
 
-Swamp is a protocol that allows you to share your document with other people by using a remote server. This is useful if the other person is not in the same network as you. The server will just be a proxy for the connection and cannot read the data since it is all end-to-end encrypted.
+Swamp is ’n protokol waarmee jy jou dokument via ’n afgeleë bediener met ander kan deel. Dit is nuttig as die ander persoon nie op dieselfde netwerk as jy is nie. Die bediener dien net as tussenganger vir die verbinding en kan nie die data lees nie omdat alles van end tot end geënkripteer is.
 
-### Setup Swamp
+### Stel Swamp op
 
-Create a swamp server by visiting the [swamp website](https://swamp.linwood.dev).
-Now enter the URL of the server in the collaboration view. The URL should look like this: `wss://example.com` or `ws://example.com`. Please note that only secure connections are allowed on the web. Please also make sure that the server is reachable from the internet.
+Besoek die [Swamp-webwerf](https://swamp.linwood.dev) om ’n Swamp-bediener te skep.
+Voer nou die bediener se URL in die samewerkingsaansig in. Die URL behoort só te lyk: `wss://example.com` of `ws://example.com`. Let daarop dat slegs veilige verbindings op die web toegelaat word. Maak ook seker dat die bediener oor die internet bereikbaar is.
 
-Now you can just click on `Start` to start the server. With the given link you can share the document with other people. They can just enter the link in the connect dialog and click on `Connect`. This will connect them to the server and they will be able to edit the document.
+Nou kan jy op `Start` klik om die bediener te begin. Gebruik die gegewe skakel om die dokument met ander te deel. Hulle hoef net die skakel in die verbindingsdialoog in te voer en op `Connect` te klik. Dit koppel hulle aan die bediener sodat hulle die dokument kan redigeer.
 
-Butterfly tries to join as a guest when you click **Connect** or open an invite link. If the server requires authentication, Butterfly opens a dialog for your access token.
+Butterfly probeer as ’n gas aansluit wanneer jy op **Verbind** klik of ’n uitnodigingskakel oopmaak. As die bediener stawing vereis, maak Butterfly ’n dialoog vir jou toegangsteken oop.
 
-Hosting can require a token with permission to create rooms. To require a token for hosting and allow guests to join, configure an authentication source and set `SWAMP_AUTH_REQUIRE_CONNECTION=false` and `SWAMP_AUTH_REQUIRE_CREATE=true`. See the [Swamp authentication settings](https://swamp.linwood.dev/docs/v1/setup/#authentication).
+Om ’n sessie aan te bied, het jy dalk ’n teken nodig met toestemming om kamers te skep. Om ’n teken vir die gasheer te vereis en gaste te laat aansluit, stel ’n stawingsbron op en stel `SWAMP_AUTH_REQUIRE_CONNECTION=false` en `SWAMP_AUTH_REQUIRE_CREATE=true` in. Sien die [Swamp-stawingsinstellings](https://swamp.linwood.dev/docs/v1/setup/#authentication).
 
-Use **Remember token for this server** to keep a token in secure storage after a successful connection. Butterfly remembers hosting and joining tokens separately. To forget a token, clear the checkbox the next time you connect with it. Invite links do not include access tokens.
+Gebruik **Onthou teken vir hierdie bediener** om die teken veilig te stoor nadat jy suksesvol gekoppel het. Butterfly onthou die tekens vir die aanbied van en aansluiting by sessies afsonderlik. Om ’n teken te vergeet, ontmerk die blokkie die volgende keer wat jy daarmee koppel. Uitnodigingskakels bevat geen toegangstekens nie.
 
 ## WebSocket
 
-Butterfly uses a WebSocket server that will be hosted on your computer. This server needs to be accessible from the internet or your local network. The client will connect to this server. The server syncs all changes and events with all clients.
+Butterfly gebruik ’n WebSocket-bediener wat op jou rekenaar loop. Die bediener moet oor die internet of jou plaaslike netwerk bereikbaar wees. Die kliënt sal aan dié bediener koppel. Die bediener sinkroniseer alle veranderings en gebeure met al die kliënte.
 
-### Setup the server
+### Stel die bediener op
 
 :::note
 
-This server feature is not available on the web.
+Hierdie bedienerfunksie is nie op die web beskikbaar nie.
 
 :::
 
-Firstly, enable the collaboration experiment in the settings. After that, open the document you want to share. Then click on the share button in the top-left corner, to the right of the title. This will open a dialog. Click on `Start server`.
+Skakel eers die samewerkingseksperiment in die instellings aan. Maak daarna die dokument oop wat jy wil deel. Klik dan links bo op die deelknoppie regs van die titel. ’n Dialoogvenster sal oopmaak. Klik op `Start server`.
 
-By default, the server will be hosted on all interfaces on port `28005`. You can change this in the dialog. You need to make sure that this server is accessible to the client.
-In the local network this should work out of the box. If you want to access the server from the internet, you need to forward the port in your router. You can find more information about this [here](https://en.wikipedia.org/wiki/Port_forwarding/).
+Die bediener luister by verstek op alle koppelvlakke op poort `28005`. Jy kan dit in die dialoogvenster verander. Maak seker dat die kliënt die bediener kan bereik.
+Op die plaaslike netwerk behoort dit sonder verdere opstelling te werk. Om die bediener oor die internet te bereik, moet jy die poort op jou roeteerder aanstuur. Lees [hier](https://en.wikipedia.org/wiki/Port_forwarding/) meer hieroor.
 
-If you cannot forward the port, you can use a service like [ngrok](https://ngrok.com/). This will create a tunnel to your local server. This is useful if you want to share the document with other people.
+As jy nie die poort kan aanstuur nie, kan jy ’n diens soos [ngrok](https://ngrok.com/) gebruik. Dit skep ’n tonnel na jou plaaslike bediener. Dit is nuttig as jy die dokument met ander wil deel.
 
-For ngrok the command would look like this:
+Vir ngrok lyk die opdrag só:
 
 ```bash
 ngrok http 28005
 ```
 
-### Connect to the server
+### Koppel aan die bediener
 
-Now you need to connect to the server. To do this, go to the home page and click on the plus button like you would create a new document. There you will see a new menu item called `Connect`.
+Nou moet jy aan die bediener koppel. Gaan na die tuisblad en klik op die plusknoppie asof jy ’n nuwe dokument wil skep. Daar sal jy ’n nuwe kieslysitem genaamd `Connect` sien.
 
-Click on this and you will see a dialog. Enter the connection URL here.
-If you are in the same network, you can use the local IP address of the computer where the server is running.
-The URL should look like this: `ws://{ip}:28005`. Replace `{ip}` with the IP address of the computer. You can find the IP address with the command `ipconfig` on Windows or `ifconfig` on Linux. On Android you can find the IP address in the Wi‑Fi settings.
+Klik daarop om ’n dialoogvenster oop te maak. Voer die verbindings-URL hier in.
+As julle op dieselfde netwerk is, kan jy die plaaslike IP-adres gebruik van die rekenaar waarop die bediener loop.
+Die URL behoort só te lyk: `ws://{ip}:28005`. Vervang `{ip}` met die rekenaar se IP-adres. Gebruik die opdrag `ipconfig` op Windows of `ifconfig` op Linux om die IP-adres te kry. Op Android is die IP-adres in die Wi-Fi-instellings beskikbaar.
 
-If you are not in the same network, you need to use the public IP address of the computer. You can find this by searching for `what is my IP` in your favorite search engine. The URL should look like the one above, but with the public IP address.
+As julle nie op dieselfde netwerk is nie, moet jy die rekenaar se openbare IP-adres gebruik. Soek na `what is my IP` in jou gunstelingsoekenjin om dit te kry. Die URL behoort soos die een hier bo te lyk, maar met die openbare IP-adres.
 
-If you use ngrok, the setup is a bit different. Replace the `https` with `wss` and add the port `:28005` at the end. The URL should look like this: `wss://{random}:28005`. Replace the random part with the part that ngrok gives you.
+Die opstelling is effens anders as jy ngrok gebruik. Vervang `https` met `wss` en voeg die poort `:28005` aan die einde by. Die URL behoort só te lyk: `wss://{random}:28005`. Vervang die ewekansige deel met die deel wat ngrok vir jou gee.

@@ -2,78 +2,78 @@
 title: 협업
 ---
 
-:::caution[🧪 Experiment]
+:::caution[🧪 실험 기능]
 
-This feature is behind an experiment flag. Read more [here](/community/nightly#experiments).
-Everything in this section is subject to change.
+이 기능은 실험 기능 설정에서 켜야 사용할 수 있습니다. 자세한 내용은 [여기](/community/nightly#experiments)에서 확인하세요.
+이 섹션의 모든 내용은 변경될 수 있습니다.
 
 :::
 
-## Introduction
+## 소개
 
-Since the 2.0 beta version, Butterfly supports collaboration. This means that you can edit the same file with multiple people at the same time. This is useful if you want to work together on a document.
+Butterfly는 2.0 베타 버전부터 협업을 지원합니다. 여러 사람이 같은 파일을 동시에 편집할 수 있다는 뜻입니다. 한 문서에서 함께 작업할 때 유용합니다.
 
-## Collaboration options
+## 협업 옵션
 
-Open **Collaboration options** from **Settings → Behaviors**, or use the gear button when starting, joining, or viewing a collaboration session. Choose **Save as default** to use your choices in future sessions, or **Save for this session** to override them for the current connection.
+**설정 → 동작**에서 **협업 옵션**을 열거나 협업 세션을 시작하거나 참여하거나 보는 중에 톱니바퀴 버튼을 누르세요. 앞으로도 같은 설정을 사용하려면 **기본값으로 저장**을 선택하고, 현재 연결에만 적용하려면 **이 세션에 저장**을 선택하세요.
 
-- **Sync toolbar** shares toolbar changes. It is off by default.
-- **Sync current page** follows page navigation. It is off by default, so participants can work on different pages. Edits still update the page on which they were made.
-- **Sync current area** follows area navigation when **Sync current page** is enabled. It is off by default.
-- **Show collaborator cursors** and **Show live previews** control the presence you see on your current page. Both are on by default. Hiding live previews can improve performance on slower devices.
+- **도구 모음 동기화**는 도구 모음의 변경 사항을 공유합니다. 기본적으로 꺼져 있습니다.
+- **현재 페이지 동기화**는 다른 참여자의 페이지 이동을 따라갑니다. 참여자가 서로 다른 페이지에서 작업할 수 있도록 기본적으로 꺼져 있습니다. 이 경우에도 편집 내용은 해당 작업을 수행한 페이지에 반영됩니다.
+- **현재 페이지 동기화**가 켜져 있을 때 **현재 영역 동기화**를 사용하면 다른 참여자의 영역 이동을 따라갑니다. 기본적으로 꺼져 있습니다.
+- **협업자 커서 표시**와 **실시간 미리 보기 표시**로 현재 페이지에 다른 참여자의 활동을 표시할지 설정합니다. 두 옵션 모두 기본적으로 켜져 있습니다. 느린 기기에서는 실시간 미리 보기를 숨기면 성능이 개선될 수 있습니다.
 
-Toolbar, page, and area synchronization require both the sender and receiver to enable the corresponding option. Session overrides end when you stop the connection.
+도구 모음, 페이지, 영역을 동기화하려면 보내는 사람과 받는 사람 모두 해당 옵션을 켜야 합니다. 현재 세션에만 적용한 설정은 연결을 끊으면 해제됩니다.
 
 ## Swamp
 
-Swamp is a protocol that allows you to share your document with other people by using a remote server. This is useful if the other person is not in the same network as you. The server will just be a proxy for the connection and cannot read the data since it is all end-to-end encrypted.
+Swamp는 원격 서버를 통해 다른 사람과 문서를 공유할 수 있는 프로토콜입니다. 상대방이 다른 네트워크를 사용할 때 유용합니다. 서버는 연결을 중계하는 역할만 하며 모든 데이터가 종단 간 암호화되므로 내용을 읽을 수 없습니다.
 
-### Setup Swamp
+### Swamp 설정
 
-Create a swamp server by visiting the [swamp website](https://swamp.linwood.dev).
-Now enter the URL of the server in the collaboration view. The URL should look like this: `wss://example.com` or `ws://example.com`. Please note that only secure connections are allowed on the web. Please also make sure that the server is reachable from the internet.
+[Swamp 웹사이트](https://swamp.linwood.dev)를 방문하여 Swamp 서버를 만드세요.
+이제 협업 화면에 서버 URL을 입력하세요. URL 형식은 `wss://example.com` 또는 `ws://example.com`입니다. 웹에서는 보안 연결만 허용됩니다. 인터넷에서 서버에 접근할 수 있는지도 확인하세요.
 
-Now you can just click on `Start` to start the server. With the given link you can share the document with other people. They can just enter the link in the connect dialog and click on `Connect`. This will connect them to the server and they will be able to edit the document.
+이제 시작(`Start`)을 클릭하면 서버가 시작됩니다. 제공된 링크로 다른 사람과 문서를 공유할 수 있습니다. 상대방은 연결 대화 상자에 링크를 입력하고 연결(`Connect`)을 클릭하면 됩니다. 서버에 연결되면 상대방도 문서를 편집할 수 있습니다.
 
-Butterfly tries to join as a guest when you click **Connect** or open an invite link. If the server requires authentication, Butterfly opens a dialog for your access token.
+**연결**을 클릭하거나 초대 링크를 열면 Butterfly가 게스트로 참여를 시도합니다. 서버에서 인증을 요구하면 Butterfly가 액세스 토큰 입력 대화 상자를 엽니다.
 
-Hosting can require a token with permission to create rooms. To require a token for hosting and allow guests to join, configure an authentication source and set `SWAMP_AUTH_REQUIRE_CONNECTION=false` and `SWAMP_AUTH_REQUIRE_CREATE=true`. See the [Swamp authentication settings](https://swamp.linwood.dev/docs/v1/setup/#authentication).
+세션을 호스팅하려면 방을 만들 권한이 있는 토큰이 필요할 수 있습니다. 호스팅할 때만 토큰을 요구하고 게스트의 참여를 허용하려면 인증 소스를 구성하고 `SWAMP_AUTH_REQUIRE_CONNECTION=false` 및 `SWAMP_AUTH_REQUIRE_CREATE=true`로 설정하세요. [Swamp 인증 설정](https://swamp.linwood.dev/docs/v1/setup/#authentication)을 참고하세요.
 
-Use **Remember token for this server** to keep a token in secure storage after a successful connection. Butterfly remembers hosting and joining tokens separately. To forget a token, clear the checkbox the next time you connect with it. Invite links do not include access tokens.
+연결에 성공한 후 토큰을 보안 저장소에 보관하려면 **이 서버의 토큰 저장**을 선택하세요. Butterfly는 호스팅용 토큰과 참여용 토큰을 별도로 저장합니다. 저장한 토큰을 삭제하려면 다음에 해당 토큰으로 연결할 때 체크박스를 해제하세요. 초대 링크에는 액세스 토큰이 포함되지 않습니다.
 
 ## WebSocket
 
-Butterfly uses a WebSocket server that will be hosted on your computer. This server needs to be accessible from the internet or your local network. The client will connect to this server. The server syncs all changes and events with all clients.
+Butterfly는 사용자 컴퓨터에서 실행되는 WebSocket 서버를 사용합니다. 인터넷이나 로컬 네트워크에서 이 서버에 접근할 수 있어야 합니다. 클라이언트는 이 서버에 연결합니다. 서버는 모든 변경 사항과 이벤트를 모든 클라이언트와 동기화합니다.
 
-### Setup the server
+### 서버 설정
 
 :::note
 
-This server feature is not available on the web.
+웹에서는 이 서버 기능을 사용할 수 없습니다.
 
 :::
 
-Firstly, enable the collaboration experiment in the settings. After that, open the document you want to share. Then click on the share button in the top-left corner, to the right of the title. This will open a dialog. Click on `Start server`.
+먼저 설정에서 협업 실험 기능을 켜세요. 그런 다음 공유하려는 문서를 여세요. 왼쪽 위에서 제목 오른쪽에 있는 공유 버튼을 클릭하세요. 대화 상자가 열립니다. 서버 시작(`Start server`)을 클릭하세요.
 
-By default, the server will be hosted on all interfaces on port `28005`. You can change this in the dialog. You need to make sure that this server is accessible to the client.
-In the local network this should work out of the box. If you want to access the server from the internet, you need to forward the port in your router. You can find more information about this [here](https://en.wikipedia.org/wiki/Port_forwarding/).
+기본적으로 서버는 모든 네트워크 인터페이스에서 `28005` 포트를 사용합니다. 대화 상자에서 이 설정을 변경할 수 있습니다. 클라이언트에서 서버에 접근할 수 있는지 확인하세요.
+로컬 네트워크에서는 별도 설정 없이 작동합니다. 인터넷에서 서버에 접근하려면 라우터에서 포트 포워딩을 설정해야 합니다. 자세한 내용은 [여기](https://en.wikipedia.org/wiki/Port_forwarding/)에서 확인하세요.
 
-If you cannot forward the port, you can use a service like [ngrok](https://ngrok.com/). This will create a tunnel to your local server. This is useful if you want to share the document with other people.
+포트 포워딩을 설정할 수 없다면 [ngrok](https://ngrok.com/) 같은 서비스를 사용할 수 있습니다. 그러면 로컬 서버로 연결되는 터널이 만들어집니다. 다른 사람과 문서를 공유할 때 유용합니다.
 
-For ngrok the command would look like this:
+ngrok의 경우 다음 명령을 사용합니다.
 
 ```bash
 ngrok http 28005
 ```
 
-### Connect to the server
+### 서버 연결
 
-Now you need to connect to the server. To do this, go to the home page and click on the plus button like you would create a new document. There you will see a new menu item called `Connect`.
+이제 서버에 연결해야 합니다. 홈으로 이동한 다음 새 문서를 만들 때처럼 더하기 버튼을 클릭하세요. 연결(`Connect`)이라는 새 메뉴 항목이 표시됩니다.
 
-Click on this and you will see a dialog. Enter the connection URL here.
-If you are in the same network, you can use the local IP address of the computer where the server is running.
-The URL should look like this: `ws://{ip}:28005`. Replace `{ip}` with the IP address of the computer. You can find the IP address with the command `ipconfig` on Windows or `ifconfig` on Linux. On Android you can find the IP address in the Wi‑Fi settings.
+이 항목을 클릭하면 대화 상자가 열립니다. 여기에 연결 URL을 입력하세요.
+같은 네트워크에 있다면 서버가 실행 중인 컴퓨터의 로컬 IP 주소를 사용할 수 있습니다.
+URL 형식은 `ws://{ip}:28005`입니다. `{ip}`를 컴퓨터의 IP 주소로 바꾸세요. Windows에서는 `ipconfig` 명령으로, Linux에서는 `ifconfig` 명령으로 IP 주소를 확인할 수 있습니다. Android에서는 Wi-Fi 설정에서 IP 주소를 확인할 수 있습니다.
 
-If you are not in the same network, you need to use the public IP address of the computer. You can find this by searching for `what is my IP` in your favorite search engine. The URL should look like the one above, but with the public IP address.
+다른 네트워크에 있다면 컴퓨터의 공인 IP 주소를 사용해야 합니다. 즐겨 쓰는 검색 엔진에서 `what is my IP`를 검색하면 확인할 수 있습니다. 위와 같은 형식의 URL에 공인 IP 주소를 사용하세요.
 
-If you use ngrok, the setup is a bit different. Replace the `https` with `wss` and add the port `:28005` at the end. The URL should look like this: `wss://{random}:28005`. Replace the random part with the part that ngrok gives you.
+ngrok을 사용하면 설정 방법이 조금 다릅니다. `https`를 `wss`로 바꾸고 끝에 포트 번호 `:28005`를 추가하세요. URL 형식은 `wss://{random}:28005`입니다. 임의 문자열 부분을 ngrok에서 제공한 문자열로 바꾸세요.

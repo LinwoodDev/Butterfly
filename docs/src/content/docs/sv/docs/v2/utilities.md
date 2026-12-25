@@ -1,29 +1,29 @@
 ---
-title: Utilities
+title: Hjälpmedel
 ---
 
-Open the document settings with the wrench button beside the toolbar. The Utilities panel contains **File**, **Toolbars**, and **Camera** tabs.
+Öppna dokumentinställningarna med skiftnyckelknappen bredvid verktygsfältet. Panelen Hjälpmedel har flikarna **Fil**, **Verktygsfält** och **Kamera**.
 
 :::note
 
-Canvas controls are documented separately:
+Kontrollerna för ritytan beskrivs separat:
 
-- [Background](/docs/v2/background)
-- [Grid](/docs/v2/tools/grid)
-- [Ruler](/docs/v2/tools/ruler)
+- [Bakgrund](/docs/v2/background)
+- [Rutnät](/docs/v2/tools/grid)
+- [Linjal](/docs/v2/tools/ruler)
 
 :::
 
 ## Fil
 
-Use **Description** to add a short summary of the document. The **Capture thumbnail** row takes a preview from the current viewport for the file browser. Its crop button opens a dialog for choosing the thumbnail region more precisely.
+Använd **Beskrivning** för att lägga till en kort sammanfattning av dokumentet. På raden **Fånga miniatyrbild** kan du skapa en förhandsvisning av den aktuella vyn för filhanteraren. Beskärningsknappen öppnar en dialogruta där du kan välja miniatyrbildens område mer exakt.
 
-The encryption row shows whether the document is encrypted. Select **Encrypt** to set a password, or **Unencrypt** to remove encryption after confirming the action. Keep the password available when you need to open the encrypted file again.
+Krypteringsraden visar om dokumentet är krypterat. Välj **Kryptera** för att ange ett lösenord eller **Ta bort kryptering** för att ta bort krypteringen efter att ha bekräftat åtgärden. Ha lösenordet till hands när du behöver öppna den krypterade filen igen.
 
-## Toolbars {#toolbars}
+## Verktygsfält {#toolbars}
 
-This tab lists toolbar layouts stored in your packs. Search or filter by pack, then select a layout to replace the document's current tools. If the current toolbar differs from every saved layout, it appears as **Custom**. Select **Custom** to save that arrangement into a pack for reuse. You can also [add and reorder individual tools](../intro/#customizing-the-toolbar) without saving a layout.
+På den här fliken listas layouter för verktygsfält som sparats i dina paket. Sök eller filtrera efter paket och välj sedan en layout för att ersätta dokumentets aktuella verktyg. Om det aktuella verktygsfältet skiljer sig från alla sparade layouter visas det som **Anpassad**. Välj **Anpassad** för att spara layouten i ett paket för senare användning. Du kan också [lägga till och ordna enskilda verktyg](../intro/#customizing-the-toolbar) utan att spara en layout.
 
-## Camera {#camera}
+## Kamera {#camera}
 
-Use **Position** to jump to canvas coordinates, **Zoom** to set the view scale, and **Rotation** to turn the view by a precise angle. These change the camera view, not the position or rotation of the elements on the canvas. Save a view you want to revisit as a [waypoint](../waypoints/).
+Använd **Position** för att hoppa till koordinater på ritytan, **Zoom** för att ställa in vyns skala och **Rotation** för att vrida vyn i en exakt vinkel. Detta ändrar kameravyn. Elementens position och rotation på ritytan förblir oförändrade. Spara en vy du vill återvända till som en [vägpunkt](../waypoints/).

@@ -1,26 +1,26 @@
 ---
-title: Laser tool
+title: เครื่องมือ «เลเซอร์»
 ---
 
-With this tool you can draw on this paper temporarily. After a while, the drawing fades away.
-Add a new drawing to the paper to cancel the previous laser stroke.
+เครื่องมือนี้ใช้วาดบนกระดาษชั่วคราว ภาพที่วาดจะค่อย ๆ จางหายไปหลังผ่านไประยะหนึ่ง
+วาดใหม่บนกระดาษเพื่อยกเลิกเส้นเลเซอร์ก่อนหน้า
 
-For marks that should remain in the document, use the [Pen tool](../pen/) instead.
+หากต้องการให้รอยวาดคงอยู่ในเอกสาร ให้ใช้[เครื่องมือปากกา](../pen/)แทน
 
-## Configuration
+## การตั้งค่า
 
-|            Property |       Default       | คำอธิบาย                                                                                                              |
-| ------------------: | :-----------------: | :-------------------------------------------------------------------------------------------------------------------- |
-|                  สี |        สีแดง        | The color that will be drawn.                                                                         |
-| ความกว้างของเส้นขีด |          5          | The width of the stroke.                                                                              |
-|        การลดความหนา | 0.4 | The effect of pressure on the stroke size. Set it to `0` for a constant stroke width. |
-|            ระยะเวลา |          5          | The duration in seconds that the drawing will stay visible.                                           |
-|        ซ่อนระยะเวลา | 0.5 | How long the laser stroke takes to disappear.                                                         |
-|           แอนิเมชัน |         Fade        | The animation used when the laser stroke disappears.                                                  |
+|                 คุณสมบัติ |     ค่าเริ่มต้น     | คำอธิบาย                                                  |
+| ------------------------: | :-----------------: | :-------------------------------------------------------- |
+|                        สี |        สีแดง        | สีที่ใช้วาด                                               |
+|       ความกว้างของเส้นขีด |          5          | ความกว้างของเส้น.                         |
+|              การลดความหนา | 0.4 | ผลของแรงกดต่อขนาดเส้น ตั้งเป็น `0` เพื่อให้เส้นกว้างคงที่ |
+|                  ระยะเวลา |          5          | ระยะเวลาที่ภาพจะปรากฏ หน่วยเป็นวินาที                     |
+| ระยะเวลาที่ใช้ในการจางหาย | 0.5 | เวลาที่เส้นเลเซอร์ใช้ในการจางหาย                          |
+|                 แอนิเมชัน |        จางลง        | ภาพเคลื่อนไหวเมื่อเส้นเลเซอร์หายไป                        |
 
-## Animation modes
+## โหมดภาพเคลื่อนไหว
 
-|    Mode | คำอธิบาย                                                            |
-| ------: | :------------------------------------------------------------------ |
-|    Fade | The stroke fades out after the duration has passed. |
-| เส้นทาง | The stroke disappears along the drawn path.         |
+|    โหมด | คำอธิบาย                               |
+| ------: | :------------------------------------- |
+|   จางลง | เส้นจะค่อย ๆ จางลงเมื่อครบเวลาที่กำหนด |
+| เส้นทาง | เส้นจะหายไปตามแนวที่วาด                |

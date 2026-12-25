@@ -1,5 +1,5 @@
 ---
-title: Context Menu
+title: Kontextmenü
 ---
 
 import {Scissors,
@@ -19,25 +19,25 @@ import {Scissors,
 
 } from "@phosphor-icons/react";
 
-To access the Context menu, right-click a selection or use a [long press](../shortcuts#document-actions).
+Klicken Sie mit der rechten Maustaste auf eine Auswahl oder [halten Sie sie gedrückt](../shortcuts#document-actions), um das Kontextmenü zu öffnen.
 
 ## Aktionen
 
-The Context menu contains actions that can be executed on the selected elements. Selections with only one element may have special actions specific to that element.
+Das Kontextmenü enthält Aktionen für die ausgewählten Elemente. Wenn nur ein Element ausgewählt ist, stehen je nach Element weitere Aktionen zur Verfügung.
 
-* <Scissors className="inline-icon" /> `Cut` - Deletes the selection and adds it to the clipboard.
-* <Copy className="inline-icon" /> `Copy` - Adds the selection to the clipboard.
-* <CopySimple className="inline-icon" /> `Duplicate` - Creates a duplicate version of the selection to place on the canvas.
-* <Trash className="inline-icon" /> `Delete` - Deletes the selection.
-* <Layout className="inline-icon" /> `Arrange` - [Arrange](../layers#arrange) the order in which the selection is rendered relative to the other elements in its [Layer](../layers).
-* <Wrench className="inline-icon" /> `Operations` - Flips the selection vertically or horizontally and provides renderer-specific operations when available.
-* <Faders className="inline-icon" /> `Properties` - Opens the properties view of the selection. Default properties are position, rotation and shear
-* <Folder className="inline-icon" /> `Change collection` - Changes the [Collection](../tools/collection) this selection belongs to. Here you need to enter the name of the (maybe nonexistent) collection.
-* <Stack className="inline-icon" /> `Move to layer` - Changes the [Layer](../layers) this selection belongs to.
-* <Export className="inline-icon" /> `Export` - Exports the selection as an Image, SVG or PDF.
-* <PlusCircle className="inline-icon" /> `Add to pack` - Adds the selection as an asset to a [Pack](../pack/#adding-a-component-into-a-pack)
+* <Scissors className="inline-icon" /> `Ausschneiden` – Entfernt die Auswahl und legt sie in der Zwischenablage ab.
+* <Copy className="inline-icon" /> `Kopieren` – Kopiert die Auswahl in die Zwischenablage.
+* <CopySimple className="inline-icon" /> `Duplizieren` – Erstellt eine Kopie der Auswahl, die Sie auf der Leinwand platzieren können.
+* <Trash className="inline-icon" /> `Löschen` – Löscht die Auswahl.
+* <Layout className="inline-icon" /> `Anordnen` – Ändert die [Reihenfolge](../layers#arrange), in der die Auswahl und andere Elemente derselben [Ebene](../layers) übereinanderliegen.
+* <Wrench className="inline-icon" /> `Aktionen` – Spiegelt die Auswahl vertikal oder horizontal und bietet je nach Renderer weitere Aktionen an.
+* <Faders className="inline-icon" /> `Eigenschaften` – Öffnet die Eigenschaften der Auswahl. Zu den Standardeigenschaften zählen Position, Drehung und Scherwinkel.
+* <Folder className="inline-icon" /> `Sammlung ändern` – Ordnet die Auswahl einer anderen [Sammlung](../tools/collection) zu. Geben Sie den Namen einer vorhandenen oder neuen Sammlung ein.
+* <Stack className="inline-icon" /> `In Ebene verschieben` – Verschiebt die Auswahl auf eine andere [Ebene](../layers).
+* <Export className="inline-icon" /> `Exportieren` – Exportiert die Auswahl als Bild, SVG oder PDF.
+* <PlusCircle className="inline-icon" /> `Zum Paket hinzufügen` – Fügt die Auswahl als Ressource zu einem [Paket](../pack/#adding-a-component-into-a-pack) hinzu.
 
-Special actions:
+Besondere Aktionen
 
-* <Clipboard className="inline-icon" /> `Paste` - Using long press with the [Select tool](../tools/select) on an empty canvas position pastes the clipboard at that point.
-* <Polygon className="inline-icon" /> `Edit` - Enters edit mode for this specific [Polygon](../tools/polygon)
+* <Clipboard className="inline-icon" /> `Einfügen` – Halten Sie mit dem [Auswahlwerkzeug](../tools/select) eine freie Stelle auf der Leinwand gedrückt, um dort den Inhalt der Zwischenablage einzufügen.
+* <Polygon className="inline-icon" /> `Bearbeiten` – Öffnet den Bearbeitungsmodus für dieses [Polygon](../tools/polygon).

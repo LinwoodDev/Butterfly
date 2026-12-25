@@ -1,26 +1,26 @@
 ---
-title: Importing
+title: インポート
 ---
 
-Butterfly can bring documents and media into an open note. Open **Add** in the document toolbar and choose an item in the **Import** section. The available entries depend on your device; the file picker can offer more formats than the quick entries shown in the catalog.
+Butterfly では、開いているノートにドキュメントやメディアを取り込めます。ドキュメントのツールバーから **追加** を開き、**インポート** セクションの項目を選択します。利用できる項目は端末によって異なります。ファイル選択画面では、カタログのクイック項目にない形式も選べる場合があります。
 
-## Choose a source
+## 取り込み元を選ぶ
 
-- **File** opens the file picker for supported documents and media. You can select multiple images and import them together.
-- **OneNote** selects a `.one` section or `.onepkg` notebook package. See the [OneNote guide](../onenote/) for export steps and conversion limits.
-- **Camera** captures an image on devices that provide a camera.
+- **ファイル** を選ぶと、対応するドキュメントやメディアのファイル選択画面が開きます。複数の画像を選んでまとめてインポートできます。
+- **OneNote** では、`.one` セクションまたは `.onepkg` ノートブックパッケージを選択します。エクスポートの手順と変換の制限については、[OneNote ガイド](../onenote/)をご覧ください。
+- **カメラ** を選ぶと、カメラを搭載した端末で写真を撮影できます。
 
-The import workflow also supports Butterfly notes (`.bfly` and `.tbfly`), Xournal++ (`.xopp`), Markdown, images, SVG, and PDF. The [storage guide](../storage/#supported-file-types) explains the two Butterfly note formats.
+Butterfly ノート（`.bfly` と `.tbfly`）、Xournal++（`.xopp`）、Markdown、画像、SVG、PDF のインポートにも対応しています。 Butterfly の 2 つのノート形式については、[ストレージガイド](../storage/#supported-file-types)をご覧ください。
 
-## Place content on the canvas
+## コンテンツをキャンバスに配置する
 
-1. Open the note where you want the content.
-2. Choose **Add → Import**, then select a source and file.
-3. Follow the import dialog. Some formats have additional options before you confirm.
-4. Place or adjust the imported content on the canvas as needed.
+1. コンテンツを追加するノートを開きます。
+2. **追加 → インポート** を選択し、取り込み元とファイルを選びます。
+3. インポートダイアログの案内に従います。形式によっては、確定前に追加のオプションを設定できます。
+4. 必要に応じて、インポートしたコンテンツをキャンバスに配置したり調整したりします。
 
-For repeated imports of the same type, use the pin button beside an import entry in **Add**. The resulting toolbar tool starts that import when used on the canvas, at the position you choose. You can change its import type from the tool properties.
+同じ種類のインポートを繰り返す場合は、**追加** で該当するインポート項目の横にあるピン留めボタンを使います。ツールバーに追加されたツールをキャンバス上で使うと、指定した位置でそのインポートが始まります。インポートの種類はツールのプロパティで変更できます。
 
-When selecting multiple images through **File** or an image import tool, Butterfly arranges them vertically in selection order. Place the group on the canvas in one step; each image remains separately editable afterward.
+**ファイル** または画像インポートツールで複数の画像を選択すると、Butterfly は選択した順に画像を縦に並べます。まとめてキャンバスに配置した後も、各画像を個別に編集できます。
 
-An imported SVG is placed as an image rather than being converted into separate editable Butterfly shapes. If you need to keep editing the original Butterfly note, import or open a `.bfly` or `.tbfly` file instead. To produce files for another app, see [Exporting](../exporting/).
+インポートした SVG は 1 枚の画像として配置されます。個別に編集できる Butterfly の図形には分割されません。元の Butterfly ノートを引き続き編集する場合は、`.bfly` または `.tbfly` ファイルをインポートするか開いてください。ほかのアプリ用にファイルを作成するには、[エクスポート](../exporting/)をご覧ください。

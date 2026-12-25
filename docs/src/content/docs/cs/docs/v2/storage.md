@@ -3,66 +3,49 @@ title: Úložiště
 sidebar_position: 2
 ---
 
-There are multiple ways of storing notes in Butterfly.
-Either by using your device storage, or by using the cloud storage (WebDAV).
+V Butterfly můžete ukládat poznámky několika způsoby.
+Použijte úložiště zařízení nebo cloudové úložiště (WebDAV).
 
-## Data directory {#data-directory}
+## Datový adresář {#data-directory}
 
-The data directory is the directory where documents, templates, and packs are stored.
-On desktop you can find it in `~/Documents/Linwood/Butterfly`.
+Datový adresář obsahuje dokumenty, šablony a balíčky.
+Na počítači ho najdete v `
+/Documents/Linwood/Butterfly`.
 Na mobilu je v `getExternalFilesDir(null)/Linwood/Butterfly`.
-You can also change it under [Settings → Data](../settings/#data-and-connections).
+Změnit ho můžete také v části [Nastavení → Data](../settings/#data-and-connections).
 
 V tomto adresáři najdete složku `Documents`, `Templates` a `Packs`.
 
-Changing **Settings → Data → Data directory** moves the existing application data
-to the new directory. To browse additional folders while keeping this directory,
-add local connections instead.
+Změna **Nastavení → Data → Datový adresář** přesune stávající data aplikace do nového adresáře. Pro přístup k dalším složkám bez změny adresáře přidejte místní připojení.
 
-## Local connections {#local}
+## Místní připojení {#local}
 
-On native platforms, open **Settings → Connections → Add connection → Local**.
-Choose a name and a base directory, then select **Create**. Add a connection for
-each storage location you want to browse. Use **Sources** in the file view to
-switch between the default storage and your connections. You can also choose a
-default connection in Settings.
+V nativní aplikaci otevřete **Nastavení → Připojení → Přidat připojení → Místní**.
+Zvolte název a základní adresář a vyberte **Vytvořit**. Pro každé úložiště, které chcete procházet, přidejte připojení. Mezi výchozím úložištěm a připojeními přepínejte přes **Zdroje** v zobrazení souborů. V nastavení můžete také vybrat výchozí připojení.
 
-By default, a connection with base directory `/mnt/data/notes` stores notes in
-`/mnt/data/notes/Documents`, templates in `/mnt/data/notes/Templates`, and packs
-in `/mnt/data/notes/Packs`. Open **Advanced** to change these directories:
+Připojení se základním adresářem `/mnt/data/notes` standardně ukládá poznámky do `/mnt/data/notes/Documents`, šablony do `/mnt/data/notes/Templates` a balíčky do `/mnt/data/notes/Packs`. Adresáře změníte v části **Pokročilé**:
 
-| Adresář dokumentů                                     | Where notes are stored                 |
-| ----------------------------------------------------- | -------------------------------------- |
-| Empty                                                 | Documents disabled for this connection |
-| `Documents` (default)              | `/mnt/data/notes/Documents`            |
-| `myfolder`                                            | `/mnt/data/notes/myfolder`             |
-| `.`                                                   | `/mnt/data/notes` directly             |
-| `/mnt/other/notes` (absolute path) | `/mnt/other/notes`                     |
+| Adresář dokumentů                                       | Umístění poznámek                         |
+| ------------------------------------------------------- | ----------------------------------------- |
+| Prázdné                                                 | Dokumenty jsou pro toto připojení vypnuté |
+| `Documents` (Výchozí hodnota)        | `/mnt/data/notes/Documents`               |
+| `myfolder`                                              | `/mnt/data/notes/myfolder`                |
+| `.`                                                     | Přímo v `/mnt/data/notes`                 |
+| `/mnt/other/notes` (absolutní cesta) | `/mnt/other/notes`                        |
 
-The same rules apply to the Templates and Packs directory fields. An empty field
-disables that directory type for this connection, without creating a replacement
-folder. Use `.` to store files directly in the base folder.
-If you leave the base directory empty, every enabled directory must be an absolute path.
-Choosing a directory adds access to that folder; it does not import or move its
-existing files. Existing connections keep their configured directory layout.
+Stejná pravidla platí pro pole adresářů šablon a balíčků. Prázdné pole vypne tento typ adresáře pro připojení bez vytvoření náhradní složky. Hodnotou `.` uložíte soubory přímo do základní složky.
+Pokud základní adresář nevyplníte, musí mít každý povolený adresář absolutní cestu.
+Výběr adresáře zpřístupní složku, aniž by importoval či přesunul její soubory. Stávající připojení si zachovají nastavenou strukturu adresářů.
 
-Paths **inside the file view** are relative to the selected source's Documents
-directory. For example, `/myfolder/note.bfly` inside a connection whose Documents
-directory is `/mnt/data/notes` means `/mnt/data/notes/myfolder/note.bfly` on disk.
-Do not enter the full device path in the file view or a template's note directory.
-Enter device paths in the connection's directory settings instead.
+Cesty **v zobrazení souborů** jsou relativní vůči adresáři Documents vybraného zdroje. Například `/myfolder/note.bfly` v připojení s adresářem Documents nastaveným na `/mnt/data/notes` odpovídá na disku cestě `/mnt/data/notes/myfolder/note.bfly`.
+V zobrazení souborů ani v adresáři poznámek šablony nezadávejte celou cestu v zařízení.
+Cesty v zařízení zadávejte v nastavení adresářů připojení.
 
-### Opening and removing connections
+### Otevírání a odstraňování připojení
 
-A note opened from a connection displays `@connection_name` after its path to
-identify the source. A `.bfly` or `.tbfly` note opened from your device's file
-manager uses its device path and saves back to that file. It does not need a
-connection name. Importing other formats creates a new Butterfly note when saved.
+Poznámka otevřená přes připojení uvádí za cestou `@connection_name` pro rozpoznání zdroje. Poznámka `.bfly` nebo `.tbfly` otevřená ze správce souborů používá cestu zařízení a ukládá se do stejného souboru. Název připojení nepotřebuje. Při importu jiných formátů vznikne uložením nová poznámka Butterfly.
 
-Removing a connection only removes its configuration from Butterfly. It does not
-delete or move notes, templates, or packs in the connected directories. Add the
-connection again to browse them. An open document whose connection was removed
-cannot save to that connection; reconnect it or export the note to another folder.
+Odebráním připojení odstraníte z Butterfly pouze jeho nastavení. Poznámky, šablony a balíčky v připojených složkách se nesmažou ani nepřesunou. Pro přístup k nim přidejte připojení znovu. Po odebrání připojení do něj nelze uložit otevřený dokument. Obnovte připojení nebo poznámku exportujte do jiné složky.
 
 ## Web {#web}
 
@@ -71,7 +54,7 @@ Otevřete nástroje vývojáře ve vašem prohlížeči a uvidíte data.
 
 ## Domácí nástupiště
 
-By default, the application saves the data in your documents folder in a subfolder called "Linwood/Butterfly". This folder is created when you save data for the first time. Tuto složku lze změnit v nastavení.
+Aplikace standardně ukládá data do podsložky „Linwood/Butterfly“ ve složce dokumentů. Složka se vytvoří při prvním uložení dat. Tuto složku lze změnit v nastavení.
 
 ## Vzdálené úložiště {#remote}
 
@@ -81,66 +64,65 @@ Tato funkce není dostupná na webu.
 
 :::
 
-The application data can be stored on a remote server. To je užitečné, pokud chcete sdílet data s ostatními lidmi nebo pokud máte více počítačů. V současné době je podporován pouze protokol `WebDAV`.
+Data aplikace můžete ukládat na vzdálený server. To je užitečné, pokud chcete sdílet data s ostatními lidmi nebo pokud máte více počítačů. V současné době je podporován pouze protokol `WebDAV`.
 
-To add a remote server, open [Settings → Connections](../settings/#data-and-connections) and add a connection.
+Vzdálený server přidáte vytvořením připojení v části [Nastavení → Připojení](../settings/#data-and-connections).
 Přidejte URL vzdáleného serveru a uživatelské jméno a heslo. Poté můžete specifikovat složku, kde jsou data uložena.
 
-To get the WebDAV URL, please visit the documentation:
+Adresu WebDAV najdete v dokumentaci:
 
-[Nextcloud](https://docs.nextcloud.com/server/latest/user_manual/en/files/access_webdav.html) (it should look like this: `https://nextcloud.example.com/remote.php/dav/files/username/`, replace `username` and `nextcloud.example.com` with the correct values)
+[Nextcloud](https://docs.nextcloud.com/server/latest/user_manual/en/files/access_webdav.html) (např. `https://nextcloud.example.com/remote.php/dav/files/username/`, nahraďte `username` a `nextcloud.example.com` správnými hodnotami)
 
-### Instructions for NextCloud
+### Pokyny pro Nextcloud
 
-#### How to get the URL
+#### Jak získat adresu URL
 
-1. Go to `Files`
-   ![](@assets/img/webDAV/URLstep1.png)
-2. Press the button on the bottom of the sidebar `Files settings`
-   ![](@assets/img/webDAV/URLstep2.png)
-3. Scroll down to the `WebDAV` section, then copy the full URL shown inside
-   ![](@assets/img/webDAV/URLstep3and4.png)
-4. Switch to Butterfly, and paste the URL in the URL input box in Butterfly
-   ![](@assets/img/webDAV/URLstep5.png)
+1. Přejděte do části `Soubory`
+  ![](@assets/img/webDAV/URLstep1.png)
+2. Dole na postranním panelu klikněte na `Nastavení souborů`
+  ![](@assets/img/webDAV/URLstep2.png)
+3. Přejděte dolů do části `WebDAV` a zkopírujte celou zobrazenou adresu URL
+  ![](@assets/img/webDAV/URLstep3and4.png)
+4. Přejděte do Butterfly a vložte adresu do pole URL
+  ![](@assets/img/webDAV/URLstep5.png)
 
-#### How to get the password and username
+#### Jak získat heslo a uživatelské jméno
 
-1. Go to your Nextcloud account info by pressing the profile picture on the corner
-2. Then, press `Settings`
-   ![](@assets/img/webDAV/Name1.png)
-3. In the Security tab, scroll down to `Devices & sessions`
-4. Enter any name for the app name input box
-   - "Butterfly Connection" is a good name to use, as it is identifiable and clear.
-5. Press the button called `Create new app password`
-   ![](@assets/img/webDAV/Name2.png)
-6. After authenticating, copy the app password username shown on the page, and paste it in the username input box in Butterfly
-   ![](@assets/img/webDAV/Name3.png)
-7. Finally, copy the password and paste it in the password input box in Butterfly
-   ![](@assets/img/webDAV/Name4.png)
+1. Kliknutím na profilovou fotku v rohu otevřete údaje účtu Nextcloud.
+2. Pak klikněte na `Nastavení`
+  ![](@assets/img/webDAV/Name1.png)
+3. Na kartě Zabezpečení přejděte k části `Zařízení a relace`.
+4. Zadejte libovolný název aplikace.
+   - Například „Připojení Butterfly“ je jasné a snadno rozpoznatelné.
+5. Klikněte na `Vytvořit nové heslo aplikace`
+  ![](@assets/img/webDAV/Name2.png)
+6. Po ověření zkopírujte uživatelské jméno u hesla aplikace a vložte ho do pole uživatelského jména v Butterfly
+  ![](@assets/img/webDAV/Name3.png)
+7. Nakonec zkopírujte heslo a vložte ho do pole hesla v Butterfly
+  ![](@assets/img/webDAV/Name4.png)
 
-#### Finalizing the connection setup
+#### Dokončení nastavení připojení
 
-After doing the above, press the `Connect` button.
+Poté klikněte na `Připojit`.
 
-If you have done everything correctly, there will be some new stuff down the popup.
-![2 new input boxes appear down the list in the popup](@assets/img/webDAV/Directory1.jpg)
+Pokud je vše správně, ve spodní části okna se objeví nová pole.
+![Dole v okně se objeví dvě nová pole](@assets/img/webDAV/Directory1.jpg)
 
-Type the name of this connection in the `Name` inputbox, you can name it anything.
+Do pole `Název` zadejte libovolný název připojení.
 
-Then, for the `Directory` inputbox, you need to type where should Butterfly store stuff inside this cloud storage.
+Do pole `Adresář` zadejte, kam má Butterfly ukládat data v cloudu.
 
-For example:
-if you type `ButterflyDocs` for `Directory`, Butterfly will store all your files inside the `ButterflyDocs` folder in your cloud storage.
+Pokud do pole `Adresář` zadáte `ButterflyDocs`, Butterfly uloží všechny soubory do složky `ButterflyDocs` v cloudu.
 
 :::note
 
-- Avoid symbols in folder names (to be safe)
-- Butterfly will create the folder if it doesnt exist
-  :::
+- Pro jistotu v názvech složek nepoužívejte zvláštní znaky.
+- Pokud složka neexistuje, Butterfly ji vytvoří.
+:::
 
-Lastly, after typing the name of the folder you want Butterfly to store your notes in, press `Create`.
+Po zadání názvu složky pro poznámky Butterfly klikněte na `Vytvořit`.
 
-That's it. Syncing to the cloud should work now. 🎉
+Hotovo. Synchronizace s cloudem by teď měla fungovat. 🎉
 
 ### Offline synchronizace {#offline}
 
@@ -155,32 +137,32 @@ Existuje několik omezení:
 ## Jiné metody skladování
 
 Pokud jste na nativním zařízení, můžete také synchronizovat adresář aplikace s vaší oblíbenou platformou.
-Google Drive has [an official app](https://www.google.com/drive/download/) on Windows and there are unofficial ones on the Play Store.
-On Linux you can also use the native remote storage system and change your data directory to this or add a new external storage if you click on the add connection button.
+Disk Google má pro Windows [oficiální aplikaci](https://www.google.com/drive/download/), v Obchodě Play najdete i neoficiální aplikace.
+V Linuxu můžete také použít vestavěnou podporu vzdáleného úložiště. Nastavte ho jako datový adresář nebo přidejte externí úložiště přes Přidat připojení.
 
-## Supported file types {#supported-file-types}
+## Podporované typy souborů {#supported-file-types}
 
-Butterfly supports importing SVG, Butterfly Note (.bfly), Butterfly Raw Note (.tbfly).
+Butterfly podporuje import SVG, poznámek Butterfly (.bfly) a nezpracovaných poznámek Butterfly (.tbfly).
 
-For the steps to bring files into a document or create output files, see [Importing](../importing/) and [Exporting](../exporting/).
+Vkládání souborů do dokumentu a vytváření výstupních souborů popisují části [Import](../importing/) a [Export](../exporting/).
 
-### Butterfly Note (.bfly)
+### Poznámka Butterfly (.bfly)
 
-This file type is the recommended format for saving notes.
+Tento formát doporučujeme k ukládání poznámek.
 
-It is a zip archive containing the information (mostly in JSON files) about the note.
-These included JSON files aren't optimized to be readable by a human in its raw form.
+Jde o archiv ZIP s údaji o poznámce, převážně v souborech JSON.
+Obsažené soubory JSON nejsou v původní podobě upravené pro snadné čtení.
 
-### Butterfly Raw Note (.tbfly)
+### Nezabalená poznámka Butterfly (.tbfly)
 
-This file is recommended for use with version control software like git.
+Soubor doporučujeme pro systémy správy verzí, jako je Git.
 
-This file is **not** a zip archive; instead it is a _JSON_ file.
-It contains all the information about the note in a single JSON file that is optimized for being readable and nicely formatted. It is slower to load than the normal Butterfly Note.
+Tento soubor **není** archiv ZIP. Má formát _JSON_.
+Veškeré údaje o poznámce obsahuje jediný přehledně formátovaný soubor JSON. Načítá se pomaleji než běžná poznámka Butterfly.
 
 ### SVG
 
-This file type doesn't save information about the note!
-When this file is imported into Butterfly, it is treated as a single image.
+Tento formát neukládá informace o poznámce!
+Butterfly importuje soubor jako jediný obrázek.
 
-Use this _ONLY_ when the note shouldn't be modified by Butterfly.
+Použijte ho _POUZE_ v případě, že se poznámka nemá upravovat v Butterfly.

@@ -1,25 +1,25 @@
 ---
-title: Eraser tool
+title: Pyyhekumi
 ---
 
-With this tool you can erase the elements on the paper.
+Tällä työkalulla voit pyyhkiä paperilla olevia elementtejä.
 
 ## Asetukset
 
-|              Ominaisuus |     Oletus     | Kuvaus                                                                                                                                                                      |
-| ----------------------: | :------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|                    Mode |   Aivohalvaus  | `Stroke` cuts touched portions out of strokes and keeps the remaining fragments. `Path` removes the complete touched path or element.       |
-|          Aivojen leveys |        5       | Aivohalvauksen leveys                                                                                                                                                       |
-|            Pyyhi muodot | Touch anywhere | [Erase shapes mode](#erase-shapes-mode)                                                                                                                                     |
-| Poista kaikki elementit |     epätosi    | Enables erasure for all elements (e.g. images and barcodes), except for those discussed in Erase shapes. |
+|              Ominaisuus |            Oletus           | Kuvaus                                                                                                                                                                          |
+| ----------------------: | :-------------------------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+|                    Tila |            Viiva            | `Viiva` poistaa viivoista kosketetut osat ja säilyttää muut osat. `Polku` poistaa kosketetun polun tai elementin kokonaan.                      |
+|           Viivan leveys |              5              | Viivan leveys                                                                                                                                                                   |
+|            Pyyhi muodot | Kosketa mitä tahansa kohtaa | [Muotojen pyyhkimistila](#erase-shapes-mode)                                                                                                                                    |
+| Poista kaikki elementit |            false            | Sallii kaikkien elementtien (esimerkiksi kuvien ja viivakoodien) pyyhkimisen lukuun ottamatta kohdassa Pyyhi muodot käsiteltyjä elementtejä. |
 
-### Erase shapes mode {#erase-shapes-mode}
+### Muotojen pyyhintätila {#erase-shapes-mode}
 
-Defines which part of a [shape](../shape) or [polygon](../polygon) needs to be touched for it to be
-erased.
+Määrittää, mitä [muodon](../shape) tai [monikulmion](../polygon) osaa on kosketettava, jotta se
+pyyhkiytyy.
 
-|                             Mode | Kuvaus                                                                                      |
-| -------------------------------: | :------------------------------------------------------------------------------------------ |
-|               Älä poista muotoja | The eraser will not interact with shapes.                                   |
-|      Pyyhi kun koskettaa reunoja | The shape will be erased when the eraser touches any edge.                  |
-| Pyyhi koskettaessa minne tahansa | The shape will be erased when the eraser is used anywhere inside the shape. |
+|                                    Tila | Kuvaus                                                                                |
+| --------------------------------------: | :------------------------------------------------------------------------------------ |
+|                      Älä poista muotoja | Pyyhekumi ei vaikuta muotoihin.                                       |
+|              Pyyhi, kun kosketat reunaa | Muoto pyyhkiytyy, kun pyyhekumi koskettaa mitä tahansa reunaa.        |
+| Pyyhi, kun kosketat mitä tahansa kohtaa | Muoto pyyhkiytyy, kun pyyhekumia käytetään missä tahansa sen sisällä. |

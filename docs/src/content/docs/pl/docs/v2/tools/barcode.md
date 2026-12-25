@@ -1,30 +1,30 @@
 ---
-title: Barcode tool
+title: Kod kreskowy
 ---
 
-The barcode tool allows you to add machine-readable codes to the canvas.
-You can use it to create QR codes, Data Matrix codes, and Code 128 barcodes.
+Narzędzie Kod kreskowy pozwala dodawać do płótna kody odczytywane przez skanery.
+Możesz tworzyć kody QR, Data Matrix i Code 128.
 
-## Usage
+## Sposób użycia
 
-1. Select the barcode tool.
-2. Choose the barcode type in the tool configuration.
-3. Enter or paste the content that should be encoded.
-4. Click or drag on the canvas to place the barcode.
+1. Wybierz narzędzie Kod kreskowy.
+2. W ustawieniach narzędzia wybierz rodzaj kodu.
+3. Wpisz lub wklej treść do zakodowania.
+4. Kliknij lub przeciągnij po płótnie, aby umieścić kod.
 
-The generated barcode is added as an element on the canvas. Use the [Select tool](../select/) to move or resize it, and the [context menu](../../context_menu/) to arrange or delete it.
+Wygenerowany kod staje się elementem płótna. Użyj [narzędzia zaznaczania](../select/), aby przenieść kod lub zmienić jego rozmiar, a [menu kontekstowego](../../context_menu/), aby ustawić jego kolejność lub go usunąć.
 
-## Barcode types
+## Rodzaje kodów kreskowych
 
-|            Typ | Opis                                                                                                   |
-| -------------: | :----------------------------------------------------------------------------------------------------- |
-|        QR Code | A square 2D code that is commonly used for links, short text, and contact information. |
-| Matryca danych | A compact 2D code that is useful when the barcode should stay small.                   |
-|        Kod 128 | A 1D barcode for alphanumeric data.                                                    |
+|         Typ | Opis                                                                                                                       |
+| ----------: | :------------------------------------------------------------------------------------------------------------------------- |
+|      Kod QR | Kwadratowy kod dwuwymiarowy, często używany do zapisywania linków, krótkich tekstów i danych kontaktowych. |
+| Data Matrix | Kompaktowy kod dwuwymiarowy przydatny tam, gdzie jest mało miejsca.                                        |
+|     Kod 128 | Jednowymiarowy kod kreskowy do danych alfanumerycznych.                                                    |
 
 ## Konfiguracja
 
-|            Własność | Domyślny | Opis                                                      |
-| ------------------: | :------: | :-------------------------------------------------------- |
-| Typ kodu kreskowego |  QR Code | The type of barcode that will be created. |
-|               Kolor |  Czarny  | The color of the generated barcode.       |
+|            Własność | Domyślny | Opis                                                  |
+| ------------------: | :------: | :---------------------------------------------------- |
+| Typ kodu kreskowego |  Kod QR  | Rodzaj tworzonego kodu kreskowego.    |
+|               Kolor |  Czarny  | Kolor wygenerowanego kodu kreskowego. |

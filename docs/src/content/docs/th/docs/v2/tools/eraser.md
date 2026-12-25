@@ -1,25 +1,24 @@
 ---
-title: Eraser tool
+title: เครื่องมือ «ยางลบ»
 ---
 
-With this tool you can erase the elements on the paper.
+เครื่องมือนี้ใช้ลบองค์ประกอบบนกระดาษ
 
-## Configuration
+## การตั้งค่า
 
-|            Property |     Default    | คำอธิบาย                                                                                                                                                                    |
-| ------------------: | :------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|                Mode |     Stroke     | `Stroke` cuts touched portions out of strokes and keeps the remaining fragments. `Path` removes the complete touched path or element.       |
-| ความกว้างของเส้นขีด |        5       | The width of the stroke                                                                                                                                                     |
-|        Erase shapes | Touch anywhere | [Erase shapes mode](#erase-shapes-mode)                                                                                                                                     |
-|  Erase all elements |     ไม่จริง    | Enables erasure for all elements (e.g. images and barcodes), except for those discussed in Erase shapes. |
+|           คุณสมบัติ |  ค่าเริ่มต้น  | คำอธิบาย                                                                                                 |
+| ------------------: | :-----------: | :------------------------------------------------------------------------------------------------------- |
+|                โหมด |      เส้น     | `เส้น` ตัดส่วนของเส้นที่สัมผัสออกและเก็บส่วนที่เหลือไว้ `เส้นทาง` ลบทั้งเส้นทางหรือองค์ประกอบที่สัมผัส   |
+| ความกว้างของเส้นขีด |       5       | ความกว้างของเส้น                                                                                         |
+|           ลบรูปร่าง | แตะที่ใดก็ได้ | [โหมดลบรูปร่าง](#erase-shapes-mode)                                                                      |
+| ลบองค์ประกอบทั้งหมด |     false     | เปิดให้ลบองค์ประกอบทุกชนิด (เช่น รูปภาพและบาร์โค้ด) ยกเว้นที่ระบุไว้ในหัวข้อลบรูปร่าง |
 
-### Erase shapes mode {#erase-shapes-mode}
+### โหมดลบรูปร่าง {#erase-shapes-mode}
 
-Defines which part of a [shape](../shape) or [polygon](../polygon) needs to be touched for it to be
-erased.
+กำหนดว่าต้องแตะส่วนใดของ[รูปร่าง](../shape)หรือ[รูปหลายเหลี่ยม](../polygon)จึงจะลบได้
 
-|                         Mode | คำอธิบาย                                                                                    |
-| ---------------------------: | :------------------------------------------------------------------------------------------ |
-|           Don't erase shapes | The eraser will not interact with shapes.                                   |
-|    Erase when touching edges | The shape will be erased when the eraser touches any edge.                  |
-| Erase when touching anywhere | The shape will be erased when the eraser is used anywhere inside the shape. |
+|                  โหมด | คำอธิบาย                                          |
+| --------------------: | :------------------------------------------------ |
+|          ไม่ลบรูปร่าง | ยางลบจะไม่มีผลต่อรูปร่าง                          |
+|         ลบเมื่อแตะขอบ | รูปร่างจะถูกลบเมื่อยางลบแตะขอบด้านใดก็ได้         |
+| ลบเมื่อแตะส่วนใดก็ได้ | รูปร่างจะถูกลบเมื่อใช้ยางลบที่ใดก็ได้ภายในรูปร่าง |

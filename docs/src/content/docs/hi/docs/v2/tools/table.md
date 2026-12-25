@@ -1,35 +1,35 @@
 ---
-title: Table tool
+title: तालिका
 ---
 
-Use the Table tool to add a grid of cells to the canvas. Add it from **Add → Surfaces**, select it, then tap or click an empty spot to create a table. The default table has three rows and three columns. Its initial size follows the row and column count unless you set a fixed width or height in the tool properties.
+कैनवस पर सेल का ग्रिड जोड़ने के लिए तालिका टूल इस्तेमाल करें। इसे **जोड़ें → सतहें** से जोड़ें और चुनें। फिर तालिका बनाने के लिए खाली जगह पर टैप या क्लिक करें। डिफ़ॉल्ट तालिका में तीन पंक्तियाँ और तीन कॉलम होते हैं। अगर आप टूल के गुणों में चौड़ाई या ऊँचाई तय नहीं करते, तो इसका शुरुआती आकार पंक्तियों और कॉलम की संख्या से तय होता है।
 
-## Configure the tool
+## टूल सेट करें
 
-Select the Table tool again to open its properties. You can set the number of rows and columns, width and height, border color, stroke width and style, fill color, and whether its appearance depends on zoom. Use the [color picker](../../colors/) for border and fill colors. These settings apply to tables you create with that tool.
+तालिका टूल के गुण खोलने के लिए उसे फिर से चुनें। आप पंक्तियों और कॉलम की संख्या, चौड़ाई और ऊँचाई, सीमा का रंग, स्ट्रोक की चौड़ाई और शैली, भराव का रंग और ज़ूम के अनुसार रूप बदलेगा या नहीं, यह तय कर सकते हैं। सीमा और भराव के रंगों के लिए [रंग चयन पैनल](../../colors/) इस्तेमाल करें। ये सेटिंग्स उस टूल से बनाई जाने वाली तालिकाओं पर लागू होती हैं।
 
-## Edit an existing table
+## मौजूदा तालिका संपादित करें
 
-- Select a cell with the Table tool. Drag across cells to select a range.
-- Open a cell's context menu to insert a row above or below it, insert a column before or after it, or delete its row or column. A table must retain at least one row and one column.
-- Open **Properties** from the context menu to change the selected cell's fill, borders, row height, or column width. Changes to row height and column width affect the corresponding row or column.
-- Select a border line to edit the full line. Select the same line again to target one border segment. Open **Properties** to change its color, width, or stroke style.
-- Drag an internal border to resize adjacent rows or columns.
+- तालिका टूल से एक सेल चुनें। कई सेल एक साथ चुनने के लिए उन पर खींचें।
+- सेल के ऊपर या नीचे पंक्ति जोड़ने, उसके पहले या बाद में कॉलम जोड़ने या उसकी पंक्ति या कॉलम हटाने के लिए सेल का संदर्भ मेन्यू खोलें। तालिका में कम से कम एक पंक्ति और एक कॉलम होना ज़रूरी है।
+- चुने हुए सेल का भराव, सीमाएँ, पंक्ति की ऊँचाई या कॉलम की चौड़ाई बदलने के लिए संदर्भ मेन्यू से **गुण** खोलें। पंक्ति की ऊँचाई या कॉलम की चौड़ाई में बदलाव पूरी संबंधित पंक्ति या कॉलम पर लागू होता है।
+- पूरी सीमा रेखा संपादित करने के लिए उसे चुनें। सिर्फ़ एक खंड पर काम करने के लिए वही रेखा फिर से चुनें। उसका रंग, चौड़ाई या स्ट्रोक शैली बदलने के लिए **गुण** खोलें।
+- सटी हुई पंक्तियों या कॉलम का आकार बदलने के लिए अंदर की सीमा खींचें।
 
-To change the whole table, select the table element and use its properties to change the row and column counts, border, and fill. Use the [Select tool](../select/) for moving or arranging the table with other canvas elements.
+पूरी तालिका बदलने के लिए तालिका एलिमेंट चुनें और उसके गुणों में पंक्तियों और कॉलम की संख्या, सीमा और भराव बदलें। तालिका को खिसकाने या कैनवस के दूसरे एलिमेंट के साथ व्यवस्थित करने के लिए [चयन टूल](../select/) इस्तेमाल करें।
 
-The Table tool creates a visual grid. It does not provide spreadsheet formulas or text editing inside cells; add [labels](../label/) separately if you need text over a table.
+तालिका टूल देखने के लिए एक ग्रिड बनाता है। इसमें स्प्रेडशीट के सूत्र या सेल में टेक्स्ट संपादित करने की सुविधा नहीं है। तालिका पर टेक्स्ट चाहिए तो अलग से [लेबल](../label/) जोड़ें।
 
-## Configuration
+## सेटिंग्स
 
-These settings apply to new tables. Select an existing table to edit that element's properties.
+ये सेटिंग्स नई तालिकाओं पर लागू होती हैं। मौजूदा तालिका के गुण बदलने के लिए उस तालिका को चुनें।
 
-| Property       | Default               | विवरण                                                                                                                               |
-| -------------- | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Rows           | 3                     | Initial number of rows.                                                                                             |
-| Columns        | 3                     | Initial number of columns.                                                                                          |
-| चौड़ाई         | 0                     | Fixed table width; `0` uses the default width based on the columns.                                                 |
-| ऊंचाई          | 0                     | Fixed table height; `0` uses the default height based on the rows.                                                  |
-| Border         | Black, solid, width 1 | Color, width, and stroke style of table borders. Non-solid styles also expose dash and gap lengths. |
-| भरें           | Transparent           | Table background color and alpha.                                                                                   |
-| ज़ूम पर निर्भर | Off                   | Changes table creation size based on the zoom level.                                                                |
+| गुण            | डिफ़ॉल्ट            | विवरण                                                                                                                    |
+| -------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| पंक्तियाँ      | 3                   | पंक्तियों की शुरुआती संख्या।                                                                                             |
+| कॉलम           | 3                   | कॉलम की शुरुआती संख्या।                                                                                                  |
+| चौड़ाई         | 0                   | तालिका की तय चौड़ाई। `0` पर कॉलम के आधार पर डिफ़ॉल्ट चौड़ाई इस्तेमाल होती है।                                            |
+| ऊंचाई          | 0                   | तालिका की तय ऊँचाई। `0` पर पंक्तियों के आधार पर डिफ़ॉल्ट ऊँचाई इस्तेमाल होती है।                                         |
+| सीमा           | काला, ठोस, चौड़ाई 1 | तालिका की सीमाओं का रंग, चौड़ाई और स्ट्रोक शैली। ठोस के अलावा अन्य शैलियों में डैश और अंतराल की लंबाई भी तय कर सकते हैं। |
+| भराव           | पारदर्शी            | तालिका की पृष्ठभूमि का रंग और अल्फ़ा।                                                                                    |
+| ज़ूम पर निर्भर | बंद                 | ज़ूम के स्तर के अनुसार नई तालिका का आकार बदलता है।                                                                       |

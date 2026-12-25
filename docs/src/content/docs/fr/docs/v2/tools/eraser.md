@@ -6,20 +6,19 @@ Avec cet outil vous pouvez effacer des éléments du document.
 
 ## Configuration
 
-|                 Propriété |   Par défaut   | Libellé                                                                                                                                                                     |
-| ------------------------: | :------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|                      Mode |      Trait     | `Stroke` cuts touched portions out of strokes and keeps the remaining fragments. `Path` removes the complete touched path or element.       |
-|          Largeur du trait |        5       | La largeur du trait                                                                                                                                                         |
-|        Effacer les formes | Touch anywhere | [Erase shapes mode](#erase-shapes-mode)                                                                                                                                     |
-| Effacer tous les éléments |    Désactivé   | Enables erasure for all elements (e.g. images and barcodes), except for those discussed in Erase shapes. |
+|                 Propriété |      Par défaut      | Description                                                                                                                                                          |
+| ------------------------: | :------------------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|                      Mode |         Trait        | `Trait` efface les parties touchées des traits et conserve les autres fragments. `Tracé` supprime tout le tracé ou l’élément touché. |
+|          Largeur du trait |           5          | La largeur du trait                                                                                                                                                  |
+|        Effacer les formes | Toucher n’importe où | [Mode d’effacement des formes](#erase-shapes-mode)                                                                                                                   |
+| Effacer tous les éléments |         false        | Permet d’effacer tous les éléments, notamment les images et les codes-barres, sauf ceux gérés par l’option Effacer les formes.                       |
 
-### Erase shapes mode {#erase-shapes-mode}
+### Mode d’effacement des formes {#erase-shapes-mode}
 
-Defines which part of a [shape](../shape) or [polygon](../polygon) needs to be touched for it to be
-erased.
+Définit quelle partie d’une [forme](../shape) ou d’un [polygone](../polygon) il faut toucher pour l’effacer.
 
-|                                      Mode | Libellé                                                                                     |
-| ----------------------------------------: | :------------------------------------------------------------------------------------------ |
-|                 Ne pas effacer les formes | The eraser will not interact with shapes.                                   |
-|    Effacer lorsque vous touchez les bords | The shape will be erased when the eraser touches any edge.                  |
-| Effacer lorsque vous touchez n'importe où | The shape will be erased when the eraser is used anywhere inside the shape. |
+|                                      Mode | Description                                                                         |
+| ----------------------------------------: | :---------------------------------------------------------------------------------- |
+|                 Ne pas effacer les formes | La gomme laisse les formes intactes.                                |
+|    Effacer lorsque vous touchez les bords | La gomme efface la forme dès qu’elle touche un bord.                |
+| Effacer lorsque vous touchez n'importe où | La gomme efface la forme dès qu’elle touche un point à l’intérieur. |

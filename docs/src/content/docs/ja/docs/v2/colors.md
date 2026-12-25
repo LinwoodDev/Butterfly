@@ -2,48 +2,36 @@
 title: カラーピッカー
 ---
 
-Colors can be selected by using two methods: The color toolbar and the color picker overlay.
+色を選ぶ方法は、カラーツールバーとカラーピッカーのオーバーレイの 2 通りです。
 
-To update the color palette, read the [pack documentation](/docs/v2/pack).
+カラーパレットの更新方法については、[パックの説明](/docs/v2/pack)をご覧ください。
 
-The Pen, Shape, and Polygon tools also offer solid, gradient, image, and SVG paint for strokes and fills. See [Paints](../paints/) for when to use each type and how its controls work.
+ペン、図形、多角形の各ツールでは、線や塗りつぶしに単色、グラデーション、画像、SVG も使えます。種類ごとの使い分けと操作方法については、[ペイント](../paints/)をご覧ください。
 
 ## カラーツールバー
 
-![Color toolbar](color_toolbar.png)
+![カラーツールバー](color_toolbar.png)
 
-If this is enabled in the settings, a color toolbar will be shown when a colorable tool is selected.
-This toolbar allows you to quickly select a color from a predefined set of colors. Click on the plus
-icon to select a custom color.
+設定でこの機能を有効にすると、色を変更できるツールを選んだときにカラーツールバーが表示されます。あらかじめ登録された色をすばやく選択できます。独自の色を選ぶには、プラスアイコンをクリックします。
 
-## Color picker overlay
+## カラーピッカーのオーバーレイ
 
-![Color picker overlay](color_picker_overlay.png)
+![カラーピッカーのオーバーレイ](color_picker_overlay.png)
 
-This overlay can be opened by clicking on a property tile that is colorable, for example inside the
-properties panel of the pen tool. Click on a color to select it. Click on the custom button to open
-the custom color picker.
+ペンツールのプロパティパネルなどで、色を設定できる項目をクリックすると、このオーバーレイが開きます。使いたい色をクリックして選択します。「カスタム」ボタンをクリックすると、カスタムカラーピッカーが開きます。
 
-If you want to delete a color from the palette, right click on it (or long press on touch devices)
-and select delete.
+パレットから色を削除するには、色を右クリックし（タッチ端末では長押し）、「削除」を選択します。
 
-### Custom color picker
+### カスタムカラーピッカー
 
-![Custom color picker](color_picker.png)
+![カスタムカラーピッカー](color_picker.png)
 
-Here you can select any color you want. On the left you can see a color wheel. Under it you can
-select the brightness of the color.
-Note: if you choose a darker color on the bottom, the wheel selection gets less precise.
+ここでは好きな色を自由に選べます。左側には色相環が表示されます。その下で色の明るさを調整できます。注意：下のスライダーで色を暗くするほど、色相環での選択精度が下がります。
 
-Under the brightness slider you can see a preview of the selected color. You can also enter a hex
-code to select a color. It is specified as `#RRGGBB`, where `RR` is the red value, `GG` is the green
-value, and `BB` is the blue value in hexadecimal notation.
+明るさのスライダーの下に、選択した色のプレビューが表示されます。 16 進数のカラーコードを入力して色を選ぶこともできます。 `#RRGGBB` の形式で指定します。`RR` は赤、`GG` は緑、`BB` は青の値をそれぞれ 16 進数で表します。
 
-On the right you can see the red, green and blue values that make up the color. These values can be
-changed by dragging the sliders or by entering a value between 0 and 255. Pin the color to add it to
-the color palette.
+右側には、選択した色を構成する赤、緑、青の値が表示されます。スライダーをドラッグするか、0 ～ 255 の値を入力して調整できます。色をピン留めすると、カラーパレットに追加されます。
 
-You can use the buttons above to toggle between RGB, HSV, and HSL views.
+上部のボタンで RGB、HSV、HSL の表示を切り替えられます。
 
-Clicking the Eye dropper button adds the [Eye dropper tool](../tools/eye_dropper) as
-a [temporary tool](../tools#temporary-tools).
+スポイトボタンをクリックすると、[スポイトツール](../tools/eye_dropper)が[一時ツール](../tools#temporary-tools)として追加されます。

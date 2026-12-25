@@ -3,7 +3,7 @@
   "@open": {
     "description": "Open a file or dialog"
   },
-  "revealInFileExplorer": "Reveal in file explorer",
+  "revealInFileExplorer": "在檔案總管中顯示",
   "@revealInFileExplorer": {
     "description": "Reveal a file or folder in the operating system's file explorer"
   },
@@ -14,17 +14,17 @@
   "lightTheme": "淺色主題",
   "systemTheme": "使用系統預設主題",
   "view": "查看",
-  "contentViewport": "Content Viewport",
+  "contentViewport": "依內容限制檢視範圍",
   "@contentViewport": {
     "description": "Limit how far the viewport can move beyond the content"
   },
-  "limitViewportToPositiveCoordinates": "Limit Viewport to positive coordinates",
+  "limitViewportToPositiveCoordinates": "將檢視範圍限制在正座標",
   "@limitViewportToPositiveCoordinates": {
     "description": "Prevent the viewport from moving into negative coordinates"
   },
-  "off": "Off",
-  "canvas": "Canvas",
-  "interface": "Interface",
+  "off": "關閉",
+  "canvas": "畫布",
+  "interface": "介面",
   "@view": {
     "description": "View mode or menu"
   },
@@ -44,38 +44,38 @@
   "zoomIn": "放大",
   "zoomOut": "縮小",
   "resetZoom": "重設縮放",
-  "calibratedZoom": "Calibrated zoom",
-  "calibratedZoomDescription": "Use your display calibration so 100% zoom matches the document’s printed size.",
-  "calibrateDisplay": "Calibrate display",
-  "displayCalibrationDescription": "Measure the line between the two end marks with a ruler and enter its length in millimeters to calibrate this display. Calibrate again after changing the display or its scaling.",
-  "measuredLength": "Measured length",
-  "displayCalibrationInvalid": "Enter a positive length within the supported zoom range.",
-  "displayCalibrationQuestion": "How would you like to calibrate your display?",
-  "matchKnownLength": "Match a known length",
-  "measureReference": "Measure the line",
-  "enterDisplayData": "Enter display data",
-  "displayCalibrationAdjustDescription": "Set a known length, then adjust the line until the distance between its end marks matches your ruler or reference object. Use a shorter length if it does not fit on screen.",
-  "knownLength": "Known length",
-  "displayCalibrationDataDescription": "Enter your display’s physical pixel density. The current view’s device pixel ratio is detected automatically.",
-  "physicalPixelDensity": "Physical pixel density",
-  "devicePixelRatio": "Device pixel ratio",
-  "displayCalibrationSettingsDescription": "Match a known length, measure a reference or enter PPI. Saved for this display and scaling. Recalibrate after changing displays.",
-  "strokeWidth": "筆劃寬度",
-  "strokeStyle": "Stroke style",
-  "dashLength": "Dash length",
-  "gapLength": "Gap length",
+  "calibratedZoom": "校正縮放比例",
+  "calibratedZoomDescription": "依螢幕校正結果調整，讓 100% 縮放時的文件大小與列印尺寸相同。",
+  "calibrateDisplay": "校正螢幕",
+  "displayCalibrationDescription": "用尺量出線段兩端標記之間的距離，再輸入長度（毫米）。更換螢幕或調整顯示比例後，請重新校正。",
+  "measuredLength": "測量長度",
+  "displayCalibrationInvalid": "請輸入大於零且在支援縮放範圍內的長度。",
+  "displayCalibrationQuestion": "您想如何校正螢幕？",
+  "matchKnownLength": "比對已知長度",
+  "measureReference": "測量線段",
+  "enterDisplayData": "輸入螢幕資料",
+  "displayCalibrationAdjustDescription": "輸入已知長度，調整線段兩端標記的距離，直到與尺或參照物相符。若螢幕放不下，請改用較短的長度。",
+  "knownLength": "已知長度",
+  "displayCalibrationDataDescription": "請輸入螢幕的實體像素密度。系統會自動偵測目前檢視畫面的裝置像素比。",
+  "physicalPixelDensity": "實體像素密度",
+  "devicePixelRatio": "裝置像素比",
+  "displayCalibrationSettingsDescription": "比對已知長度、測量參考線或輸入 PPI。設定會依螢幕和顯示比例儲存。更換螢幕後請重新校正。",
+  "strokeWidth": "筆畫寬度",
+  "strokeStyle": "筆畫樣式",
+  "dashLength": "虛線長度",
+  "gapLength": "間隔長度",
   "includeEraser": "包含橡皮擦？",
-  "thinning": "稀薄化",
+  "thinning": "筆畫變細",
   "pen": "筆",
   "@pen": {
     "description": "Pen tool"
   },
-  "invertedPen": "Inverted Stylus",
+  "invertedPen": "觸控筆尾端",
   "eraser": "橡皮擦",
   "@eraser": {
     "description": "Eraser tool"
   },
-  "stroke": "Stroke",
+  "stroke": "筆畫",
   "label": "標記",
   "@label": {
     "description": "Label tool"
@@ -88,11 +88,11 @@
   "reallyDelete": "確定要刪除此項目嗎？",
   "no": "否",
   "yes": "是",
-  "undo": "還原",
+  "undo": "復原",
   "@undo": {
     "description": "Undo action"
   },
-  "redo": "復原",
+  "redo": "重做",
   "@redo": {
     "description": "Redo action"
   },
@@ -124,19 +124,19 @@
     "description": "Spacing property"
   },
   "background": "背景",
-  "applyBackground": "Apply background",
-  "applyAreas": "Apply areas",
-  "currentPage": "Current page",
-  "allPages": "All pages",
+  "applyBackground": "套用背景",
+  "applyAreas": "套用分區",
+  "currentPage": "目前頁面",
+  "allPages": "所有頁面",
   "box": "盒子",
   "@box": {
     "description": "Box shape"
   },
-  "locale": "區域",
+  "locale": "語言",
   "systemLocale": "系統語言",
   "information": "資訊",
   "license": "授權",
-  "imprint": "發行頁面",
+  "imprint": "法律資訊",
   "privacypolicy": "隱私政策",
   "sourceCode": "原始碼",
   "documentation": "文件",
@@ -150,7 +150,7 @@
   },
   "defaultPalette": "預設調色板",
   "highlighter": "螢光筆",
-  "combinePaths": "Combine paths",
+  "combinePaths": "合併路徑",
   "add": "新增",
   "@add": {
     "description": "Add action"
@@ -165,8 +165,8 @@
   "@custom": {
     "description": "Custom value"
   },
-  "decoration": "彩飾",
-  "underline": "下劃線",
+  "decoration": "文字裝飾",
+  "underline": "底線",
   "overline": "上劃線",
   "strikethrough": "刪除線",
   "thickness": "寬度",
@@ -175,16 +175,16 @@
     "description": "Style property"
   },
   "solid": "實線",
-  "solidColor": "Solid color",
-  "gradient": "Gradient",
-  "gradientType": "Gradient type",
-  "linear": "Linear",
-  "radial": "Radial",
-  "tint": "Tint",
-  "blur": "Blur",
+  "solidColor": "純色",
+  "gradient": "漸層",
+  "gradientType": "漸層類型",
+  "linear": "線性",
+  "radial": "放射狀",
+  "tint": "色調",
+  "blur": "模糊",
   "double": "雙線",
   "dotted": "點線",
-  "dottedDark": "Dotted dark",
+  "dottedDark": "點陣（深色）",
   "dashed": "虛線",
   "wavy": "波浪線",
   "fontWeight": "字重",
@@ -205,7 +205,7 @@
     "description": "Share action"
   },
   "spacing": "間距",
-  "padding": "Padding",
+  "padding": "內距",
   "@padding": {
     "description": "Padding around an exported image"
   },
@@ -232,19 +232,19 @@
   "@backup": {
     "description": "Backup action"
   },
-  "backupConnection": "Backup connection",
-  "automaticBackups": "Automatic backups",
-  "automaticBackupsDescription": "Creates backups while Butterfly is running.",
-  "backupInterval": "Backup interval",
-  "backupNow": "Back up now",
-  "lastBackup": "Last backup",
-  "backupCreated": "Backup created",
-  "hour": "hour",
-  "hours": "hours",
-  "day": "day",
-  "days": "days",
-  "week": "week",
-  "weeks": "weeks",
+  "backupConnection": "備份連線",
+  "automaticBackups": "自動備份",
+  "automaticBackupsDescription": "在 Butterfly 執行期間建立備份。",
+  "backupInterval": "備份間隔",
+  "backupNow": "立即備份",
+  "lastBackup": "上次備份",
+  "backupCreated": "已建立備份",
+  "hour": "小時",
+  "hours": "小時",
+  "day": "天",
+  "days": "天",
+  "week": "週",
+  "weeks": "週",
   "createdInNewerVersion": "「{fileName}」是在第 {fileVersion} 版（較新的版本）中建立的。要如何處理這份檔案？",
   "@createdInNewerVersion": {
     "placeholders": {
@@ -277,12 +277,12 @@
   "@input": {
     "description": "Input settings"
   },
-  "behaviors": "行爲",
-  "dataDirectory": "資料夾",
-  "dataDirectoryMoveFailed": "Could not move the data directory. The current path is unchanged.",
-  "warning": "Warning",
-  "platformExperimentalWarning": "Warning: This setting is experimental and can have problems on this platform.",
-  "changeDataDirectoryWarningContent": "Are you sure you want to change the data folder? You should make a backup of your data before proceeding.",
+  "behaviors": "行為",
+  "dataDirectory": "資料儲存目錄",
+  "dataDirectoryMoveFailed": "無法移動資料儲存目錄。原路徑未變更。",
+  "warning": "警告",
+  "platformExperimentalWarning": "這項設定仍在實驗階段，在此平台上可能會出現問題。",
+  "changeDataDirectoryWarningContent": "確定要變更資料儲存目錄嗎？建議您先備份資料再繼續。",
   "defaultPath": "預設路徑",
   "dateFormat": "日期格式",
   "updatedAt": "更新於：{dateTime}",
@@ -305,8 +305,8 @@
       }
     }
   },
-  "rename": "改名",
-  "duplicate": "再製",
+  "rename": "重新命名",
+  "duplicate": "建立副本",
   "hand": "手",
   "@hand": {
     "description": "Hand tool"
@@ -320,7 +320,7 @@
     "description": "Move action"
   },
   "copy": "複製",
-  "openContextMenu": "Open context menu",
+  "openContextMenu": "開啟快顯選單",
   "@copy": {
     "description": "Copy action"
   },
@@ -328,11 +328,11 @@
   "@back": {
     "description": "Back action"
   },
-  "forward": "Forward",
+  "forward": "向前",
   "@forward": {
     "description": "Forward action"
   },
-  "zoomDependent": "隨應縮放",
+  "zoomDependent": "隨縮放比例調整",
   "shapeDetection": "形狀偵測",
   "delay": "延遲",
   "@delay": {
@@ -349,15 +349,15 @@
   },
   "notSet": "未設",
   "enterLayer": "輸入圖層名稱",
-  "eraseShapes": "Erase shapes",
-  "eraseShapeModeNone": "Don't erase shapes",
-  "eraseShapeModeTouchEdges": "Erase when touching edges",
-  "eraseShapeModeTouchAnywhere": "Erase when touching anywhere",
-  "selectElementModeTouchEdges": "Select when touching edges",
-  "selectElementModeTouchAnywhere": "Select when touching anywhere",
+  "eraseShapes": "擦除形狀",
+  "eraseShapeModeNone": "不擦除形狀",
+  "eraseShapeModeTouchEdges": "碰到邊緣時擦除",
+  "eraseShapeModeTouchAnywhere": "碰到任一處時擦除",
+  "selectElementModeTouchEdges": "碰到邊緣時選取",
+  "selectElementModeTouchAnywhere": "碰到任一處時選取",
   "selectElements": "選取元素",
   "deleteElements": "刪除元素",
-  "eraseAllElements": "Erase all elements",
+  "eraseAllElements": "擦除所有元素",
   "deleteElementsConfirm": "確定要刪除所選元素嗎？",
   "selectCustomCollection": "選擇自訂集合",
   "svg": "SVG",
@@ -365,29 +365,29 @@
     "description": "SVG format"
   },
   "sensitivity": "靈敏度",
-  "selectionTolerance": "Selection tolerance",
-  "selectionToleranceDescription": "How close a pointer must be to an element or area to select it. Higher values make selection easier.",
-  "selectionHandleSensitivity": "Selection handle hit area",
-  "selectionHandleSensitivityDescription": "Size of the hit area around selection and area handles for all pointer types.",
-  "panGestureSensitivity": "Pan gesture sensitivity",
-  "panGestureSensitivityDescription": "Canvas movement from touch or trackpad gestures. Higher values move the canvas farther.",
-  "zoomGestureSensitivity": "Continuous zoom sensitivity",
-  "zoomGestureSensitivityDescription": "Zoom from pinching, trackpad gestures, and Ctrl+scroll. Higher values zoom farther.",
-  "rotationGestureSensitivity": "Rotation gesture sensitivity",
-  "rotationGestureSensitivityDescription": "Canvas rotation from gestures. Higher values rotate farther.",
-  "touchRotationDeadzone": "Touch rotation deadzone",
-  "touchRotationDeadzoneDescription": "How far to twist your fingers, in degrees, before the canvas starts rotating. Set to 0 for immediate rotation.",
-  "appFont": "App font",
-  "scrollPanSensitivity": "Scroll pan sensitivity",
-  "scrollPanSensitivityDescription": "Canvas movement from mouse wheel and trackpad scrolling. Higher values pan farther.",
+  "selectionTolerance": "選取容許距離",
+  "selectionToleranceDescription": "設定指標要多靠近元素或分區才能選取。數值越大越容易選取。",
+  "selectionHandleSensitivity": "選取控點感應範圍",
+  "selectionHandleSensitivityDescription": "設定選取範圍和分區控點周圍的感應範圍，適用於所有指標類型。",
+  "panGestureSensitivity": "平移手勢靈敏度",
+  "panGestureSensitivityDescription": "數值越大，在螢幕或觸控板上使用手勢時，畫布移動得越遠。",
+  "zoomGestureSensitivity": "連續縮放靈敏度",
+  "zoomGestureSensitivityDescription": "數值越大，雙指縮放、觸控板手勢及按住 Ctrl 捲動時的縮放幅度越大。",
+  "rotationGestureSensitivity": "旋轉手勢靈敏度",
+  "rotationGestureSensitivityDescription": "數值越大，相同手勢旋轉畫布的角度越大。",
+  "touchRotationDeadzone": "觸控旋轉起始角度",
+  "touchRotationDeadzoneDescription": "手指旋轉多少度後畫布才開始旋轉。設為 0 即可立即旋轉。",
+  "appFont": "應用程式字型",
+  "scrollPanSensitivity": "捲動平移靈敏度",
+  "scrollPanSensitivityDescription": "數值越大，用滑鼠滾輪或觸控板捲動時，畫布移動得越遠。",
   "horizontal": "水平",
   "vertical": "垂直",
-  "plain": "素色",
+  "plain": "空白",
   "@plain": {
     "description": "Background pattern"
   },
-  "light": "亮",
-  "ruled": "直紋",
+  "light": "淺色",
+  "ruled": "橫線",
   "@ruled": {
     "description": "Background pattern"
   },
@@ -399,20 +399,20 @@
   "@music": {
     "description": "Background pattern"
   },
-  "dark": "暗",
-  "plainDark": "Plain dark",
-  "ruledDark": "直紋 - 暗",
-  "quadDark": "方格 - 暗",
-  "musicDark": "樂譜 - 暗",
+  "dark": "深色",
+  "plainDark": "空白（深色）",
+  "ruledDark": "橫線（深色）",
+  "quadDark": "方格（深色）",
+  "musicDark": "樂譜（深色）",
   "templates": "模板",
   "untitled": "無標題",
   "createTemplate": "建立模板",
-  "createTemplateContent": "Do you really want to create a template from this document? The original document will get deleted.",
-  "fileName": "File name",
-  "noteTitle": "Note title",
-  "fileNameHint": "Characters that cannot be used in file names are replaced with underscores.",
-  "defaultFileName": "Default file name",
-  "templateFileNameDescription": "Documents opened from the template picker are saved automatically with this name. Templates without a name use the default configured in Data settings. Combine your own text with {dateExample} and {timeExample}. Characters that are not allowed in file names will be rejected.",
+  "createTemplateContent": "確定要用這份文件建立模板嗎？原始文件將會被刪除。",
+  "fileName": "檔案名稱",
+  "noteTitle": "筆記標題",
+  "fileNameHint": "檔名中不允許的字元會以底線取代。",
+  "defaultFileName": "預設檔名",
+  "templateFileNameDescription": "從模板選擇器開啟的文件會自動以此名稱儲存。沒有名稱的模板會使用資料設定中的預設檔名。您可以將文字與 {dateExample} 及 {timeExample} 組合。檔名不得包含無效字元。",
   "@templateFileNameDescription": {
     "placeholders": {
       "dateExample": {
@@ -425,28 +425,28 @@
       }
     }
   },
-  "preview": "Preview",
+  "preview": "預覽",
   "replace": "取代",
   "@replace": {
     "description": "Replace action"
   },
-  "reallyReplace": "確定要取代模板嗎？這無法復原喔！",
+  "reallyReplace": "確定要取代模板嗎？此操作無法復原。",
   "defaultTemplate": "預設模板",
   "insert": "插入",
   "@insert": {
     "description": "Insert action"
   },
   "document": "文件",
-  "documentStates": "Document states",
+  "documentStates": "文件狀態",
   "camera": "鏡頭",
   "@camera": {
     "description": "Camera tool"
   },
-  "printout": "印出",
+  "printout": "列印成品",
   "selectCamera": "選擇鏡頭",
   "changeDocumentPath": "修改文件路徑",
-  "deleteWholeStroke": "刪除整條筆劃",
-  "alpha": "不透明",
+  "deleteWholeStroke": "刪除整個筆畫",
+  "alpha": "不透明度",
   "@alpha": {
     "description": "Alpha channel"
   },
@@ -456,7 +456,7 @@
   },
   "selectArea": "選擇分區",
   "aspectRatio": "長寬比",
-  "presets": "預設",
+  "presets": "預設組",
   "pagePortrait": "直式紙張",
   "pageLandscape": "橫式紙張",
   "square": "正方形",
@@ -470,7 +470,7 @@
   "enterArea": "進入分區",
   "exitArea": "退出分區",
   "currentArea": "目前分區",
-  "design": "配色",
+  "design": "外觀設計",
   "@design": {
     "description": "Design mode"
   },
@@ -487,7 +487,7 @@
       }
     }
   },
-  "welcomeContent": "是一塊自由且開源的繪圖空間！",
+  "welcomeContent": "自由且開放原始碼的繪圖空間！",
   "updated": "App 版本已更新至 {version}",
   "@updated": {
     "placeholders": {
@@ -544,8 +544,8 @@
   "@pdf": {
     "description": "PDF format"
   },
-  "importPdf": "Import PDF",
-  "pdfImportSelectionCount": "{total, plural, =1{{selected} of 1 page selected} other{{selected} of {total} pages selected}}",
+  "importPdf": "匯入 PDF",
+  "pdfImportSelectionCount": "{total, plural, =1{已選取 {selected} 頁，共 1 頁} other{已選取 {selected} 頁，共 {total} 頁}}",
   "@pdfImportSelectionCount": {
     "description": "Number of selected pages out of the total in the PDF import dialog",
     "placeholders": {
@@ -557,7 +557,7 @@
       }
     }
   },
-  "pdfImportCreateExportPreset": "Create export preset",
+  "pdfImportCreateExportPreset": "建立匯出預設組",
   "selectPages": "選取頁面",
   "recentFiles": "最近使用的檔案",
   "start": "開始",
@@ -591,6 +591,15 @@
   "invertSelection": "反向選取",
   "errorWhileImporting": "匯入時發生錯誤",
   "errorWhileImportingContent": "匯入檔案時發生錯誤",
+  "noteNotFound": "找不到筆記「{path}」。",
+  "@noteNotFound": {
+    "placeholders": {
+      "path": {
+        "type": "String",
+        "example": "Notes/Meeting.bfly"
+      }
+    }
+  },
   "showDetails": "顯示細節",
   "hideDetails": "隱藏細節",
   "error": "錯誤",
@@ -599,7 +608,7 @@
   "@laser": {
     "description": "Laser tool"
   },
-  "duration": "存續時間",
+  "duration": "持續時間",
   "quality": "品質",
   "exportPdf": "匯出 PDF",
   "local": "本機",
@@ -613,12 +622,12 @@
   "@url": {
     "description": "URL field"
   },
-  "webDavUrlDescription": "Copy the full WebDAV address from your storage provider. For Nextcloud, open Files settings and copy the WebDAV URL.\n\nExample: https://cloud.example.com/remote.php/dav/files/USERNAME/",
-  "connectionUsernameDescription": "Enter the login name for your WebDAV account. For a Nextcloud URL ending in /files/USERNAME/, use the value shown in place of USERNAME.",
-  "connectionPasswordDescription": "Use your WebDAV password or an app password from your provider. For Nextcloud, open Personal settings → Security, create an app password named Butterfly, and paste it here.",
-  "connectionSyncRootDescription": "Keep the entire documents directory available offline, including its subfolders. For example, enable this to access all your notes without an internet connection.",
-  "deleteConnection": "Delete connection",
-  "deleteConnectionDescription": "Remove the connection \"{name}\" from Butterfly? Files stored in this connection will not be deleted.",
+  "webDavUrlDescription": "請複製儲存服務提供的完整 WebDAV 網址。若使用 Nextcloud，請開啟檔案設定並複製 WebDAV 網址。\n\nhttps://cloud.example.com/remote.php/dav/files/USERNAME/",
+  "connectionUsernameDescription": "輸入 WebDAV 帳號的登入名稱。若 Nextcloud 網址結尾為 /files/USERNAME/，請使用 USERNAME 位置顯示的值。",
+  "connectionPasswordDescription": "使用 WebDAV 密碼或服務提供者的應用程式密碼。在 Nextcloud 中，開啟「個人設定」→「安全性」，建立名為 Butterfly 的應用程式密碼並貼到這裡。",
+  "connectionSyncRootDescription": "讓整個文件目錄及其子目錄可供離線使用。開啟後，沒有網路也能存取所有筆記。",
+  "deleteConnection": "移除連線",
+  "deleteConnectionDescription": "要從 Butterfly 移除「{name}」連線嗎？儲存在此連線中的檔案不會被刪除。",
   "@deleteConnectionDescription": {
     "placeholders": {
       "name": {
@@ -628,25 +637,28 @@
   },
   "connect": "連線",
   "username": "使用者名稱",
+  "encryptedArchive": "已加密的 ZIP 壓縮檔",
+  "incorrectPassword": "密碼錯誤，請再試一次。",
+  "incorrectArchivePassword": "ZIP 壓縮檔密碼錯誤，請再試一次。",
   "password": "密碼",
-  "authenticationPassword": "Authentication password",
-  "documentEncryptionPassword": "Document encryption password",
-  "documentEncryptionPasswordDescription": "Choose a separate password to encrypt documents created in this connection. Use the same password on your other devices to open them. Leave empty to keep new documents unencrypted.\n\nExample: use a passphrase you can keep in your password manager.",
-  "documentEncryptionEnabled": "Document encryption enabled",
-  "reauthenticate": "Reauthenticate",
-  "addDocumentEncryptionPassword": "Add document encryption password",
-  "changeDocumentEncryptionPassword": "Change document encryption password",
-  "webNotSupported": "不支援的網路",
+  "authenticationPassword": "驗證密碼",
+  "documentEncryptionPassword": "文件加密密碼",
+  "documentEncryptionPasswordDescription": "另外設定一組密碼，為此連線中新建的文件加密。在其他裝置上請使用相同密碼開啟。留空則不加密新文件。\n\n例如，您可以使用一組通關片語並儲存在密碼管理員中。",
+  "documentEncryptionEnabled": "已啟用文件加密",
+  "reauthenticate": "重新驗證",
+  "addDocumentEncryptionPassword": "新增文件加密密碼",
+  "changeDocumentEncryptionPassword": "變更文件加密密碼",
+  "webNotSupported": "網頁版不支援",
   "advanced": "進階",
-  "symmetric": "Symmetric",
-  "perSide": "Per side",
+  "symmetric": "對稱",
+  "perSide": "分別設定各邊",
   "directory": "目錄",
-  "connectionNameDescription": "Choose a name to recognize this connection in Butterfly. It does not rename any folders on your device or server.\n\nExample: Nextcloud.",
-  "connectionDirectoryDescription": "Choose a base folder inside your WebDAV storage, for example Butterfly. Notes are stored in its Documents subfolder by default. Change the subfolder names under Advanced.",
-  "localConnectionDirectoryDescription": "Choose a base folder on this device with the folder button, or enter its full path, for example /path/to/folder or C:\\path\\to\\folder. Notes are stored in its Documents subfolder by default. Change the subfolder names under Advanced.",
-  "connectionPathDescription": "Choose where to store this type of content. For example, Documents uses a subfolder of the base folder, . uses the base folder itself, and an empty value disables this type. You can also enter a full path. For a local connection without a base folder, each enabled type needs a full path.",
-  "connectionPathRequired": "Choose an absolute base folder, or use absolute paths for the enabled directory types",
-  "connectionAlreadyExists": "A connection with this name already exists. Choose another name",
+  "connectionNameDescription": "為連線取一個在 Butterfly 中容易辨識的名稱，例如 Nextcloud。裝置或伺服器上的資料夾名稱不會變更。",
+  "connectionDirectoryDescription": "選擇 WebDAV 儲存空間中的基底資料夾，例如 Butterfly。筆記預設儲存在 Documents 子資料夾中。您可在「進階」變更子資料夾名稱。",
+  "localConnectionDirectoryDescription": "按資料夾按鈕選擇此裝置上的基底資料夾，或輸入完整路徑，例如 /path/to/folder 或 C:\\path\\to\\folder。筆記預設儲存在 Documents 子資料夾中。您可在「進階」變更子資料夾名稱。",
+  "connectionPathDescription": "選擇這類內容的儲存位置。Documents 代表子資料夾，句點 (.) 代表基底資料夾本身，留空則停用此類型。您也可以輸入完整路徑。若本機連線未設定基底資料夾，每個啟用的類型都必須指定完整路徑。",
+  "connectionPathRequired": "請為基底資料夾或各個已啟用的目錄類型指定絕對路徑",
+  "connectionAlreadyExists": "同名連線已存在，請改用其他名稱。",
   "documentsDirectory": "文件目錄",
   "templatesDirectory": "模板目錄",
   "errorWhileCreatingConnection": "建立連線時發生錯誤",
@@ -656,9 +668,9 @@
   "@icon": {
     "description": "Icon property"
   },
-  "connectionIconDescription": "Optional URL of an image to use as the connection icon",
-  "chooseConnectionIcon": "Choose image",
-  "invalidConnectionIcon": "Choose a valid image file",
+  "connectionIconDescription": "作為連線圖示的圖片網址（選填）",
+  "chooseConnectionIcon": "選擇圖片",
+  "invalidConnectionIcon": "請選擇有效的圖片檔",
   "update": "更新",
   "@update": {
     "description": "Update action"
@@ -668,47 +680,47 @@
   "@stable": {
     "description": "Release channel"
   },
-  "nightly": "預覽版",
+  "nightly": "每日測試版",
   "@nightly": {
     "description": "Release channel"
   },
   "checkForUpdates": "檢查更新",
   "checkForUpdatesWarning": "執行更新檢查將連接到 Butterfly 網站以獲取資訊。",
-  "usingLatestStable": "現在的是最新穩定版",
-  "usingLatestNightly": "現在的是最新夜間版",
-  "copySystemInfo": "Copy system information",
-  "reportBug": "Report a bug",
-  "bugReportPreview": "Review these details and remove private information from the logs. Included details will be sent in the URL to Linwood and GitHub.",
-  "withoutSystemInfo": "Open without details",
-  "includeSystemInfo": "Include details",
+  "usingLatestStable": "您正在使用最新的穩定版",
+  "usingLatestNightly": "您正在使用最新的每日測試版",
+  "copySystemInfo": "複製系統資訊",
+  "reportBug": "回報錯誤",
+  "bugReportPreview": "請檢查這些詳細資料並移除記錄中的私人資訊。附加的詳細資料將透過網址傳送給 Linwood 和 GitHub。",
+  "withoutSystemInfo": "開啟但不附加詳細資料",
+  "includeSystemInfo": "附加詳細資料",
   "currentVersion": "目前版本",
   "updateNow": "立即更新",
   "shape": "形狀",
   "@shape": {
     "description": "Shape tool"
   },
-  "table": "Table",
+  "table": "表格",
   "@table": {
     "description": "Table tool and element"
   },
-  "rows": "Rows",
-  "columns": "Columns",
-  "row": "Row",
-  "column": "Column",
-  "insertRowBefore": "Insert row before",
-  "insertRowAfter": "Insert row after",
-  "insertColumnBefore": "Insert column before",
-  "insertColumnAfter": "Insert column after",
-  "deleteRow": "Delete row",
-  "deleteColumn": "Delete column",
-  "cellColor": "Cell color",
-  "cellBorders": "Cell borders",
-  "cellBorder": "Cell border",
-  "horizontalBorder": "Horizontal border",
-  "verticalBorder": "Vertical border",
-  "rowHeight": "Row height",
-  "columnWidth": "Column width",
-  "border": "Border",
+  "rows": "列",
+  "columns": "欄",
+  "row": "列",
+  "column": "欄",
+  "insertRowBefore": "在上方插入列",
+  "insertRowAfter": "在下方插入列",
+  "insertColumnBefore": "在左側插入欄",
+  "insertColumnAfter": "在右側插入欄",
+  "deleteRow": "刪除列",
+  "deleteColumn": "刪除欄",
+  "cellColor": "儲存格顏色",
+  "cellBorders": "儲存格框線",
+  "cellBorder": "儲存格邊框",
+  "horizontalBorder": "水平框線",
+  "verticalBorder": "垂直框線",
+  "rowHeight": "列高",
+  "columnWidth": "欄寬",
+  "border": "框線",
   "circle": "圓形",
   "@circle": {
     "description": "Shape type"
@@ -730,7 +742,7 @@
   "topRight": "右上角",
   "bottomLeft": "左下角",
   "bottomRight": "右下角",
-  "zoomPosition": "Camera controls position",
+  "zoomPosition": "檢視控制項位置",
   "@zoomPosition": {
     "description": "Choose where the zoom controls appear"
   },
@@ -749,10 +761,10 @@
   "@conflict": {
     "description": "Conflict status"
   },
-  "keepLocal": "保留在本機",
-  "keepConnection": "保持連線",
+  "keepLocal": "保留本機版本",
+  "keepConnection": "保留連線端版本",
   "keepBoth": "兩者皆保留",
-  "forAll": "都保留",
+  "forAll": "套用至全部",
   "fileConflict": "「{connection}」中的「{file}」有衝突",
   "@fileConflict": {
     "placeholders": {
@@ -770,54 +782,54 @@
   "@offline": {
     "description": "Offline status"
   },
-  "localLatest": "本機最新",
-  "connectionLatest": "連線最新",
+  "localLatest": "本機版本較新",
+  "connectionLatest": "連線端版本較新",
   "path": "路徑",
   "@path": {
     "description": "Path property"
   },
   "folderSynced": "已同步資料夾",
   "syncRootDirectory": "同步根目錄",
-  "stylus": "Stylus",
-  "penOnlyInput": "Stylus only input",
+  "stylus": "觸控筆",
+  "penOnlyInput": "僅限觸控筆",
   "@penOnlyInput": {
     "description": "Setting to enable stylus only input mode"
   },
-  "penOnlyInputAutoDescription": "Automatically enables stylus-only mode when a stylus is detected. This setting only lasts for the current session.",
-  "penOnlyInputOnDescription": "Always reject touch and mouse input, only accept stylus input.",
-  "penOnlyInputOffDescription": "Accept all input types including touch, mouse, and stylus.",
-  "automatic": "Automatic",
-  "alwaysOn": "Always on",
-  "alwaysOff": "Always off",
-  "showPenOnlyToggle": "Show stylus only toggle",
+  "penOnlyInputAutoDescription": "偵測到觸控筆時，自動啟用僅限觸控筆模式。此設定僅適用於本次工作階段。",
+  "penOnlyInputOnDescription": "只接受觸控筆輸入，忽略手指觸控和滑鼠輸入。",
+  "penOnlyInputOffDescription": "接受所有輸入方式，包括手指觸控、滑鼠和觸控筆。",
+  "automatic": "自動",
+  "alwaysOn": "一律開啟",
+  "alwaysOff": "一律關閉",
+  "showPenOnlyToggle": "顯示「僅限觸控筆」開關",
   "@showPenOnlyToggle": {
     "description": "Setting to show stylus only toggle button when stylus is detected"
   },
   "inputGestures": "手勢輸入",
-  "inputGesturesDescription": "Lets you move and zoom the canvas with touch gestures, even while a drawing tool is selected.",
+  "inputGesturesDescription": "即使選用了繪圖工具，仍可使用觸控手勢移動和縮放畫布。",
   "nativeTitleBar": "原生標題列",
-  "mode": "Mode",
+  "mode": "模式",
   "syncMode": "同步模式",
   "connection": "連線",
   "always": "一律",
   "@always": {
     "description": "Frequency"
   },
-  "noMobile": "沒有行動裝置",
-  "syncModeAlwaysDescription": "Syncs remote files automatically whenever they change.",
-  "syncModeNoMobileDescription": "Syncs automatically except on mobile devices, which can reduce mobile data usage.",
+  "noMobile": "不使用行動數據",
+  "syncModeAlwaysDescription": "遠端檔案變更時自動同步。",
+  "syncModeNoMobileDescription": "使用行動數據時暫停自動同步，其他時候則自動同步。",
   "manual": "手動",
   "@manual": {
     "description": "Manual mode"
   },
-  "syncModeManualDescription": "Only syncs when you start it yourself.",
+  "syncModeManualDescription": "僅在您手動啟動時同步。",
   "search": "搜尋",
-  "searchDocument": "Search this document",
-  "searchDocumentHelp": "Find pages, text, areas, waypoints, and tools.",
-  "searchNoResults": "No results found",
-  "searchNoResultsHelp": "Try a different word or phrase.",
-  "searchFailed": "Search couldn't be completed",
-  "searchFailedHelp": "Try searching again.",
+  "searchDocument": "搜尋此文件",
+  "searchDocumentHelp": "搜尋頁面、文字、分區、定位點和工具。",
+  "searchNoResults": "找不到結果",
+  "searchNoResultsHelp": "請試試其他關鍵字或詞組。",
+  "searchFailed": "無法完成搜尋",
+  "searchFailedHelp": "請重新搜尋。",
   "@search": {
     "description": "Search action"
   },
@@ -850,8 +862,8 @@
     "description": "Note object"
   },
   "packs": "素材包",
-  "textures": "Textures",
-  "fonts": "Fonts",
+  "textures": "紋理",
+  "fonts": "字型",
   "@packs": {
     "description": "Asset pack"
   },
@@ -863,7 +875,7 @@
   "@more": {
     "description": "More options"
   },
-  "askForName": "討取名稱",
+  "askForName": "詢問名稱",
   "areaIndex": "分區 {index}",
   "@areaIndex": {
     "placeholders": {
@@ -891,8 +903,8 @@
     "description": "Input device"
   },
   "shortcuts": "快速鍵",
-  "repeatedTapShortcuts": "Double and triple taps",
-  "repeatedTapShortcutsDescription": "Assigning any shortcut in this section can delay normal taps and the start of drawing for its matching input while Butterfly checks for more taps. Moving far enough resumes normal input without waiting for the tap timeout. Set both double- and triple-tap shortcuts for that input to None to remove this delay.",
+  "repeatedTapShortcuts": "點兩下與點三下",
+  "repeatedTapShortcutsDescription": "設定快速鍵後，Butterfly 會等待該輸入方式的後續點按，可能延遲一般點按和開始繪圖的時間。移動足夠距離後就會立即恢復輸入。若要取消延遲，請將點兩下和點三下的快速鍵都設為「無」。",
   "middle": "中",
   "@middle": {
     "description": "Mouse button"
@@ -941,7 +953,7 @@
   "@report": {
     "description": "Report action"
   },
-  "newFolder": "建新資料夾",
+  "newFolder": "新增資料夾",
   "createPack": "建立素材包",
   "editPack": "編輯素材包",
   "packsDirectory": "素材包目錄",
@@ -972,8 +984,8 @@
   "waypoint": "定位點",
   "actions": "動作",
   "painters": "畫具",
-  "breakingChangesTitle": "重大更新",
-  "breakingChangesMessage": "此版本有重大更新。請在更新前閱讀更新紀錄。目前的檔案是第 {version} 版，新版本爲第 {newVersion} 版。",
+  "breakingChangesTitle": "不相容的變更",
+  "breakingChangesMessage": "此版本包含不相容的變更。請在更新前閱讀更新紀錄。目前的檔案版本為 {version}，新版本為 {newVersion}。",
   "@breakingChangesMessage": {
     "placeholders": {
       "version": {
@@ -993,16 +1005,16 @@
   "paragraph": "段落",
   "fontFamily": "字族",
   "smoothing": "平滑化",
-  "streamline": "流線化",
+  "streamline": "筆畫穩定",
   "presentation": "簡報",
-  "simple": "Simple",
-  "createPresentation": "Create presentation",
-  "addSlide": "Add new slide",
-  "updateSlide": "Update slide",
-  "deleteSlide": "Delete slide",
-  "transitionDuration": "Transition duration",
-  "transitionDurationDescription": "How long the camera takes to move to the next slide. On the last slide, this is used when you add a new one.",
-  "transitionDurationValue": "{seconds}s transition",
+  "simple": "簡易",
+  "createPresentation": "建立簡報",
+  "addSlide": "新增投影片",
+  "updateSlide": "更新投影片",
+  "deleteSlide": "刪除投影片",
+  "transitionDuration": "轉場時間",
+  "transitionDurationDescription": "鏡頭移至下一張投影片所需的時間。最後一張的設定會在新增投影片時套用。",
+  "transitionDurationValue": "轉場 {seconds} 秒",
   "@transitionDurationValue": {
     "placeholders": {
       "seconds": {
@@ -1010,13 +1022,13 @@
       }
     }
   },
-  "configureKeyframe": "Configure keyframe",
-  "addKeyframe": "Add keyframe here",
-  "updateKeyframe": "Update from current camera",
-  "deleteKeyframe": "Delete keyframe",
-  "markAsSlide": "Mark as slide",
-  "removeSlideMarker": "Remove slide marker",
-  "frameValue": "Frame {frame}",
+  "configureKeyframe": "設定關鍵影格",
+  "addKeyframe": "在此新增關鍵影格",
+  "updateKeyframe": "以目前鏡頭設定更新",
+  "deleteKeyframe": "刪除關鍵影格",
+  "markAsSlide": "標記為投影片",
+  "removeSlideMarker": "移除投影片標記",
+  "frameValue": "第 {frame} 影格",
   "@frameValue": {
     "placeholders": {
       "frame": {
@@ -1024,7 +1036,7 @@
       }
     }
   },
-  "keyframeAtFrame": "Keyframe · Frame {frame}",
+  "keyframeAtFrame": "關鍵影格 · 第 {frame} 影格",
   "@keyframeAtFrame": {
     "placeholders": {
       "frame": {
@@ -1032,7 +1044,7 @@
       }
     }
   },
-  "slideAtFrame": "Slide {slide} · Frame {frame}",
+  "slideAtFrame": "投影片 {slide} · 第 {frame} 影格",
   "@slideAtFrame": {
     "placeholders": {
       "slide": {
@@ -1043,7 +1055,7 @@
       }
     }
   },
-  "slideOf": "Slide {current} of {total}",
+  "slideOf": "投影片 {current}/{total}",
   "@slideOf": {
     "placeholders": {
       "current": {
@@ -1057,7 +1069,7 @@
   "selectAsset": "選擇素材",
   "clearStyle": "清除樣式",
   "unknownImportType": "未知的匯入類型",
-  "sureImportTemplate": "確定要刪除此模板嗎？",
+  "sureImportTemplate": "確定要匯入此模板嗎？",
   "frame": "影格",
   "@frame": {
     "description": "Frame object"
@@ -1070,21 +1082,21 @@
   "@video": {
     "description": "Video object"
   },
-  "fps": "FPS",
+  "fps": "每秒影格數",
   "@fps": {
     "description": "Frames per second"
   },
   "breakpoint": "暫停點",
-  "presentationControls": "操控簡報",
+  "presentationControls": "簡報控制項",
   "nextSlide": "下一張投影片",
-  "nextSlideDescription": "向右滑動或按箭頭右鍵可以移至下一張投影片",
+  "nextSlideDescription": "向右滑動或按向右鍵，前往下一張投影片。",
   "previousSlide": "上一張投影片",
-  "previousSlideDescription": "向左滑動或按箭頭左鍵可以移至上一張投影片",
+  "previousSlideDescription": "向左滑動或按向左鍵，回到上一張投影片。",
   "exitPresentation": "退出簡報",
-  "exitPresentationDescription": "按逸出鍵（ESC 鍵）或向下滑動可以退出簡報",
+  "exitPresentationDescription": "按 Esc 鍵或向下滑動即可結束簡報。",
   "pausePresentation": "暫停簡報",
   "pausePresentationDescription": "點選螢幕或按空格鍵可以暫停或繼續簡報",
-  "keyframe": "關鍵畫面",
+  "keyframe": "關鍵影格",
   "endOfPresentation": "已到達簡報結尾",
   "startOfPresentation": "已到達簡報開頭",
   "palettes": "調色板",
@@ -1110,10 +1122,10 @@
     "description": "Link object"
   },
   "checkbox": "核取方塊",
-  "deleted": "已刪除",
-  "emphasis": "強調",
+  "deleted": "刪除線",
+  "emphasis": "斜體",
   "listBullet": "項目符號",
-  "strong": "Strong",
+  "strong": "粗體",
   "@strong": {
     "description": "Strong emphasis"
   },
@@ -1127,21 +1139,22 @@
     "description": "Files list"
   },
   "sortBy": "排序方式",
-  "location": "位置",
-  "whatsNew": "有什麼新鮮事？",
+  "sortByName": "依名稱排序",
+  "location": "路徑",
+  "whatsNew": "最新消息",
   "unstar": "取消星號",
-  "star": "星號",
+  "star": "加上星號",
   "goUp": "回上一層",
-  "created": "建立之時",
+  "created": "建立時間",
   "@created": {
     "description": "Date property"
   },
-  "modified": "修改之時",
+  "modified": "修改時間",
   "@modified": {
     "description": "Date property"
   },
   "quickstart": "快速開始",
-  "noTemplates": "目前沒有模板能用",
+  "noTemplates": "目前沒有可用的模板",
   "importCorePack": "匯入核心素材包",
   "importCorePackDescription": "匯入包含所有基本素材的核心素材包，以便開始使用。這會覆寫目前的核心素材包。",
   "never": "永不",
@@ -1150,13 +1163,13 @@
   },
   "onlyOnUpdates": "更新後",
   "visibility": "顯示條件",
-  "captureThumbnail": "擷爲縮圖",
-  "autoThumbnail": "Update thumbnail on close",
-  "autoThumbnailDescription": "Capture the last active page when you close this document. Manually capturing a thumbnail turns this off.",
-  "automaticThumbnailFraming": "Automatic thumbnail framing",
-  "wholePageContent": "Whole page content",
-  "lastViewport": "Last viewport",
-  "capturedThumbnail": "已擷爲縮圖",
+  "captureThumbnail": "擷取縮圖",
+  "autoThumbnail": "關閉時更新縮圖",
+  "autoThumbnailDescription": "關閉文件時擷取最後使用的頁面。手動擷取縮圖會關閉此功能。",
+  "automaticThumbnailFraming": "自動縮圖取景範圍",
+  "wholePageContent": "整頁內容",
+  "lastViewport": "上次檢視範圍",
+  "capturedThumbnail": "已擷取縮圖",
   "chooseLabelMode": "選擇標記模式",
   "foreground": "前景",
   "version": "版本",
@@ -1173,15 +1186,15 @@
   "@arrange": {
     "description": "Arrange menu"
   },
-  "bringToFront": "提至頂層",
-  "sendToBack": "推至底層",
-  "bringForward": "上提一層",
-  "sendBackward": "下推一層",
+  "bringToFront": "移至最上層",
+  "sendToBack": "移至最下層",
+  "bringForward": "上移一層",
+  "sendBackward": "下移一層",
   "rotation": "旋轉",
-  "rotationStep": "Rotation step",
-  "zoomStep": "Zoom step",
-  "zoomStepDescription": "Amount used by the zoom in and zoom out keyboard shortcuts. Continuous zoom gestures use their own sensitivity setting.",
-  "direction": "Direction",
+  "rotationStep": "旋轉幅度",
+  "zoomStep": "縮放幅度",
+  "zoomStepDescription": "使用快速鍵放大或縮小的幅度。連續縮放手勢的靈敏度可另行設定。",
+  "direction": "方向",
   "onlyAvailableLargerScreen": "僅適用於大螢幕設備",
   "toolbarPosition": "工具列位置",
   "@toolbarPosition": {
@@ -1191,8 +1204,8 @@
   "@rotate": {
     "description": "Rotate action"
   },
-  "rotateLeft": "Rotate left",
-  "rotateRight": "Rotate right",
+  "rotateLeft": "向左旋轉",
+  "rotateRight": "向右旋轉",
   "spacer": "間隔",
   "@spacer": {
     "description": "Spacer element"
@@ -1205,21 +1218,21 @@
   "@cut": {
     "description": "Clipboard action"
   },
-  "insertBefore": "之前插入",
-  "insertAfter": "之後插入",
-  "insertFirst": "插入最前",
-  "insertLast": "插入最後",
+  "insertBefore": "在前方插入",
+  "insertAfter": "在後方插入",
+  "insertFirst": "插入最前方",
+  "insertLast": "插入最後方",
   "paste": "貼上",
   "@paste": {
     "description": "Clipboard action"
   },
   "ascending": "遞增",
   "descending": "遞減",
-  "imageScale": "圖片縮放",
-  "pdfScale": "PDF scale",
-  "svgScale": "SVG scale",
-  "noImageSelected": "No image selected",
-  "noSvgSelected": "No SVG selected",
+  "imageScale": "圖片縮放比例",
+  "pdfScale": "PDF 縮放比例",
+  "svgScale": "SVG 縮放比例",
+  "noImageSelected": "尚未選取圖片",
+  "noSvgSelected": "尚未選取 SVG",
   "select": "選擇",
   "@select": {
     "description": "Select action"
@@ -1232,7 +1245,7 @@
   "@texture": {
     "description": "Texture property"
   },
-  "platformTheme": "平台主題",
+  "platformTheme": "介面配置",
   "@platformTheme": {
     "description": "Choose whether the app follows the system, desktop, or mobile layout"
   },
@@ -1240,7 +1253,7 @@
   "@desktop": {
     "description": "Platform"
   },
-  "mobile": "手機",
+  "mobile": "行動裝置",
   "@mobile": {
     "description": "Platform"
   },
@@ -1263,21 +1276,21 @@
   "@collaboration": {
     "description": "Allow multiple people to edit the same note together"
   },
-  "collaborationOptions": "Collaboration options",
-  "collaborationOptionsDescription": "Choose the default options for new collaboration sessions.",
-  "saveForCurrentSession": "Save for this session",
-  "saveAsDefault": "Save as default",
-  "syncToolbar": "Sync toolbar",
-  "syncToolbarDescription": "Keep the toolbar in sync with other collaborators.",
-  "syncCurrentPage": "Sync current page",
-  "syncCurrentPageDescription": "Switch pages together so everyone stays on the same page.",
-  "syncCurrentArea": "Sync current area",
-  "syncCurrentAreaDescription": "Switch areas together so everyone stays in the same area. Requires syncing the current page.",
-  "showCursor": "Show collaborator cursors",
-  "showCursorDescription": "See where other collaborators are pointing on the canvas.",
-  "showTemporary": "Show live previews",
-  "showTemporaryDescription": "See other collaborators' strokes and edits as they work, before they finish. Can impact performance on slower devices or connections.",
-  "webRtc": "",
+  "collaborationOptions": "協作選項",
+  "collaborationOptionsDescription": "選擇新協作工作階段的預設選項。",
+  "saveForCurrentSession": "儲存於本次工作階段",
+  "saveAsDefault": "儲存為預設值",
+  "syncToolbar": "同步工具列",
+  "syncToolbarDescription": "與其他協作者同步工具列。",
+  "syncCurrentPage": "同步目前頁面",
+  "syncCurrentPageDescription": "切換頁面時，所有人都會移到同一頁。",
+  "syncCurrentArea": "同步目前分區",
+  "syncCurrentAreaDescription": "讓所有人一起切換到同一分區。必須先同步目前頁面。",
+  "showCursor": "顯示協作者游標",
+  "showCursorDescription": "查看其他協作者在畫布上指向的位置。",
+  "showTemporary": "顯示即時預覽",
+  "showTemporaryDescription": "在其他人完成操作前即時顯示筆畫和編輯內容。裝置或網路較慢時可能影響效能。",
+  "webRtc": "WebRTC",
   "webSocket": "WebSocket",
   "iceServer": "ICE 伺服器",
   "port": "連接埠",
@@ -1365,11 +1378,11 @@
   "@address": {
     "description": "Address property"
   },
-  "spreadToPages": "跨頁延伸",
+  "spreadToPages": "分配到不同頁面",
   "rootDirectorySpecifiedDescription": "已指定根目錄。所有進階目錄路徑將相對於此目錄。保持為空以停用此目錄類型。",
   "rootDirectoryNotSpecifiedDescription": "尚未指定根目錄。必須提供名稱。所有進階目錄路徑將為絕對路徑。保持為空以停用此目錄類型。",
   "unsecureConnectionTitle": "不安全的連線",
-  "unsecureConnectionMessage": "連線並不安全。這可能造成安全風險。僅在您信任該連線時繼續。SHA1 指紋為 {fingerprint}。",
+  "unsecureConnectionMessage": "連線不安全。請僅在信任此連線時繼續。SHA-1 指紋為 {fingerprint}。",
   "@unsecureConnectionMessage": {
     "placeholders": {
       "fingerprint": {
@@ -1379,19 +1392,19 @@
     }
   },
   "continueAnyway": "仍然繼續",
-  "zoomControl": "Camera controls",
+  "zoomControl": "檢視控制項",
   "@zoomControl": {
     "description": "Show zoom controls in the canvas view"
   },
-  "showThumbnails": "Show thumbnails",
+  "showThumbnails": "顯示縮圖",
   "@showThumbnails": {
     "description": "Show thumbnails for notes in the file list"
   },
-  "showNavigatorPreviews": "Show navigator previews",
+  "showNavigatorPreviews": "顯示導覽預覽",
   "@showNavigatorPreviews": {
     "description": "Show cached preview thumbnails in the areas and pages navigators"
   },
-  "showNavigatorPreviewsDescription": "Show cached preview thumbnails in the areas and pages navigators",
+  "showNavigatorPreviewsDescription": "在分區和頁面導覽中顯示快取的縮圖。",
   "highContrast": "高對比",
   "@highContrast": {
     "description": "Use stronger contrast in the app theme"
@@ -1425,11 +1438,11 @@
   "@smoothNavigation": {
     "description": "Reduce the amount of rendering work while navigating"
   },
-  "edgePanAreaSwitching": "Edge pan area switching",
+  "edgePanAreaSwitching": "平移至邊緣時切換分區",
   "@edgePanAreaSwitching": {
     "description": "Switch areas when you pan near the edge of the canvas"
   },
-  "useAndroidSaf": "Use Android SAF",
+  "useAndroidSaf": "使用 Android SAF",
   "exact": "精確",
   "@exact": {
     "description": "Exact match"
@@ -1443,7 +1456,7 @@
     "description": "Set how many rows the toolbar can use"
   },
   "pointerTest": "指標測試",
-  "pressure": "壓力",
+  "pressure": "筆壓",
   "small": "小",
   "@small": {
     "description": "Size value"
@@ -1480,8 +1493,8 @@
   "homeScreen": "主畫面",
   "lastNote": "上一則筆記",
   "newNote": "新筆記",
-  "moveToLayer": "Move to layer",
-  "createLayer": "Create layer",
+  "moveToLayer": "移至圖層",
+  "createLayer": "建立圖層",
   "merge": "合併",
   "@merge": {
     "description": "Merge action"
@@ -1510,17 +1523,17 @@
   "colorToolbar": "顏色工具列",
   "yesButShowButtons": "是，但顯示按鈕",
   "optionsPanelPosition": "選項面板位置",
-  "hideDuration": "隱藏持續時間",
+  "hideDuration": "淡出時間",
   "animation": "動畫",
   "performance": "效能",
-  "performanceDescription": "已針對速度和記憶體使用進行最佳化。僅將可見區域烘焙成影像。",
-  "normalDescription": "平衡品質和效能。烘焙相當於 1.5 倍可見區域的影像，提供更順暢的捲動過渡。",
+  "performanceDescription": "為提升速度並節省記憶體，只將筆記的可見部分快取為圖片。",
+  "normalDescription": "兼顧品質與效能。快取可見範圍 1.5 倍的圖片，讓捲動更順暢。",
   "high": "高",
-  "highDescription": "Maximizes quality at the cost of performance. Bakes an image covering 2 times the visible area, ensuring seamless rendering even during rapid scrolling or zooming.",
-  "extendedSliderRange": "Extended range",
-  "imageCacheSize": "Image cache size",
-  "imageCacheSizeDescription": "Limits the memory used to cache images per document. A larger cache can make scrolling smoother. Automatic uses the device’s RAM to choose a limit.",
-  "renderResolution": "渲染解析度",
+  "highDescription": "以部分效能換取最高品質。快取可見範圍 2 倍的圖片，即使快速捲動或縮放也能保持流暢。",
+  "extendedSliderRange": "擴充範圍",
+  "imageCacheSize": "圖片快取大小",
+  "imageCacheSizeDescription": "限制每份文件的圖片快取記憶體用量。較大的快取可讓捲動更順暢。選擇「自動」時會依裝置的記憶體容量設定上限。",
+  "renderResolution": "算繪解析度",
   "translate": "翻譯",
   "@translate": {
     "description": "Translate action"
@@ -1532,7 +1545,7 @@
   "unencrypt": "取消加密",
   "encrypt": "加密",
   "encryptWarning": "此操作將加密文件。您需要記住密碼以進行解密。",
-  "unencryptWarning": "此操作將取消文件加密。密碼將被移除，任何有訪問權限的人都能打開它。",
+  "unencryptWarning": "此操作會移除文件加密和密碼，任何有權存取檔案的人都能開啟文件。",
   "confirmPassword": "確認密碼",
   "passwordMismatch": "密碼不符",
   "action": "動作",
@@ -1544,22 +1557,22 @@
   "@offset": {
     "description": "Offset property"
   },
-  "end": "End",
-  "radius": "Radius",
-  "focalPoint": "Focal point",
-  "useOffCenterStartPoint": "Use an off-center start point",
-  "focal": "Focal",
-  "focalRadius": "Focal radius",
-  "colorStops": "Color stops",
-  "addStop": "Add stop",
+  "end": "結束",
+  "radius": "半徑",
+  "focalPoint": "焦點",
+  "useOffCenterStartPoint": "使用偏離中心的起點",
+  "focal": "焦點位置",
+  "focalRadius": "焦點半徑",
+  "colorStops": "漸層色標",
+  "addStop": "新增色標",
   "positionDependent": "依位置而定",
   "flipHorizontal": "水平翻轉",
   "flipVertical": "垂直翻轉",
-  "grayscale": "灰度",
-  "moveOnGesture": "手勢移動",
+  "grayscale": "灰階",
+  "moveOnGesture": "使用手勢移動",
   "exportAllFiles": "匯出所有檔案",
   "restoreSettingsFromFile": "從檔案還原設定",
-  "resetAllSettings": "Reset all settings",
+  "resetAllSettings": "重設所有設定",
   "exportSettingsToFile": "匯出設定到檔案",
   "barcode": "條碼",
   "@barcode": {
@@ -1567,7 +1580,7 @@
   },
   "barcodeType": "條碼類型",
   "qrCode": "QR 碼",
-  "dataMatrix": "資料矩陣碼",
+  "dataMatrix": "Data Matrix",
   "code128": "Code 128",
   "defaultUserName": "使用者 {index}",
   "@defaultUserName": {
@@ -1580,108 +1593,108 @@
   },
   "moveLeft": "向左移動",
   "moveRight": "向右移動",
-  "bundledPacks": "捆綁素材包",
-  "component": "Component",
+  "bundledPacks": "內嵌素材包",
+  "component": "元件",
   "@component": {
     "description": "Component object"
   },
   "selectComponent": "選擇元件",
-  "bundlePackInDocument": "將素材包捆綁到文件",
-  "bundledPacksDescription": "捆綁素材包包含在文件中，僅能隨該文件一起分享。只有安裝了該素材包，資源才能在文件中使用。您可以點擊素材包來安裝它們。",
-  "fillAlpha": "填充透明度",
+  "bundlePackInDocument": "將素材包嵌入文件",
+  "bundledPacksDescription": "內嵌素材包可隨文件一同分享。若要在文件中使用其中的素材，請先按一下素材包進行安裝。",
+  "fillAlpha": "填滿不透明度",
   "packagedFile": "封裝檔案",
-  "rawFile": "原始檔案",
-  "webSocketDescription": "您的裝置會自行架設伺服器，因此協作者只能在同一網路中加入，或是在您於路由器上轉發連接埠後，才能從任何位置加入。",
-  "swampDescription": "您的訊息會通過具備端對端加密的安全中繼伺服器路由。建立會議需要提供 Swamp 伺服器位址。",
-  "swampAccessToken": "Swamp access token",
-  "swampTokenRequired": "Swamp access token required",
-  "swampRememberToken": "Remember token for this server",
-  "swampTokenStorageFailed": "Could not update the saved Swamp access token.",
-  "createRawNote": "建立原始筆記",
+  "rawFile": "文字格式檔案",
+  "webSocketDescription": "您的裝置會架設伺服器，協作者可從同一網路加入。若在路由器上設定連接埠轉送，也能從其他網路加入。",
+  "swampDescription": "訊息會經過端對端加密，並透過安全的中繼伺服器傳送。建立工作階段需要 Swamp 伺服器位址。",
+  "swampAccessToken": "Swamp 存取權杖",
+  "swampTokenRequired": "需要 Swamp 存取權杖",
+  "swampRememberToken": "記住此伺服器的權杖",
+  "swampTokenStorageFailed": "無法更新已儲存的 Swamp 存取權杖。",
+  "createRawNote": "建立文字格式筆記",
   "polygon": "多邊形",
   "@polygon": {
     "description": "Polygon shape"
   },
-  "finishShape": "完成形狀",
-  "submit": "提交",
+  "finishShape": "閉合圖形",
+  "submit": "不閉合直接確認",
   "@submit": {
     "description": "Submit action"
   },
-  "math": "Math",
+  "math": "數學",
   "@math": {
     "description": "Math tool"
   },
-  "ignorePressure": "Ignore pressure",
+  "ignorePressure": "忽略筆壓",
   "@ignorePressure": {
     "description": "Choose how stylus pressure is handled"
   },
-  "ignoreFirstPressureDescription": "Ignores the first pressure reading, which can be inaccurate on some styluses.",
-  "ignorePressureNeverDescription": "Uses every pressure reading from the stylus.",
-  "ignorePressureAlwaysDescription": "Ignores pressure and treats the stylus as fully pressed.",
-  "temporary": "Temporary",
-  "simpleToolbarVisibility": "Simple toolbar visibility",
+  "ignoreFirstPressureDescription": "忽略第一次筆壓讀值，因為部分觸控筆的首次讀值可能不準確。",
+  "ignorePressureNeverDescription": "使用觸控筆的每一次筆壓讀值。",
+  "ignorePressureAlwaysDescription": "忽略實際筆壓，一律使用最大筆壓。",
+  "temporary": "暫時",
+  "simpleToolbarVisibility": "簡易工具列顯示方式",
   "@simpleToolbarVisibility": {
     "description": "Choose when the simplified toolbar is shown"
   },
-  "autosaveDelay": "Autosave delay",
+  "autosaveDelay": "自動儲存延遲時間",
   "@autosaveDelay": {
     "description": "Wait time before delayed autosave runs"
   },
-  "saved": "Saved",
+  "saved": "已儲存",
   "@saved": {
     "description": "Save status"
   },
-  "saving": "Saving...",
+  "saving": "正在儲存…",
   "@saving": {
     "description": "Save status"
   },
-  "readOnly": "Read only",
-  "saveDelayed": "Save delayed",
-  "unsaved": "Unsaved",
+  "readOnly": "唯讀",
+  "saveDelayed": "已延後儲存",
+  "unsaved": "尚未儲存",
   "@unsaved": {
     "description": "Save status"
   },
-  "pdfEmptyDescription": "There are currently no areas to export. Please select at least one area using the plus button in the top right corner or add all areas from the current page or from the whole document below.",
+  "pdfEmptyDescription": "目前沒有可匯出的分區。請按右上角的加號選取至少一個分區，或在下方加入目前頁面或整份文件的所有分區。",
   "densityMaximize": "最大化",
   "@densityMaximize": {
     "description": "Density value"
   },
-  "customizeShortcuts": "Customize shortcuts",
-  "clickToSave": "Click to save",
-  "toolbars": "Toolbars",
-  "logs": "Logs",
-  "ruledSimple": "Ruled simple",
-  "ruledSimpleDark": "Ruled simple dark",
-  "quadSimple": "Quad simple",
-  "quadSimpleDark": "Quad simple dark",
-  "redLinedRuled": "Red lined ruled",
-  "redLinedRuledDark": "Red lined ruled dark",
-  "redLinedQuad": "Red lined quad",
-  "redLinedQuadDark": "Red lined quad dark",
-  "noItemSelected": "No item selected",
-  "areaAsInitial": "Open area as initial view",
-  "swap": "Swap",
+  "customizeShortcuts": "自訂快速鍵",
+  "clickToSave": "按一下以儲存",
+  "toolbars": "工具列",
+  "logs": "記錄",
+  "ruledSimple": "簡易橫線",
+  "ruledSimpleDark": "簡易橫線（深色）",
+  "quadSimple": "簡易方格",
+  "quadSimpleDark": "簡易方格（深色）",
+  "redLinedRuled": "紅色邊線橫線紙",
+  "redLinedRuledDark": "紅色邊線橫線紙（深色）",
+  "redLinedQuad": "紅色邊線方格紙",
+  "redLinedQuadDark": "紅色邊線方格紙（深色）",
+  "noItemSelected": "尚未選取項目",
+  "areaAsInitial": "將分區設為初始檢視範圍",
+  "swap": "交換",
   "@swap": {
     "description": "Two elements swap their positions"
   },
-  "hideFileExtension": "Hide file extension",
-  "aspectRatioHint": "eg. 16:9 or 1.5",
+  "hideFileExtension": "隱藏副檔名",
+  "aspectRatioHint": "例如 16:9 或 1.5",
   "@aspectRatioHint": {
     "description": "Hint text for aspect ratio input"
   },
-  "newFromTemplateShortcut": "New from template",
-  "exportAsTextShortcut": "Export as text",
-  "exportAsImageShortcut": "Export as image",
-  "exportAsPdfShortcut": "Export as PDF",
-  "exportAsSvgShortcut": "Export as SVG",
-  "changePathShortcut": "Change path",
+  "newFromTemplateShortcut": "從模板新增",
+  "exportAsTextShortcut": "匯出為文字",
+  "exportAsImageShortcut": "匯出為圖片",
+  "exportAsPdfShortcut": "匯出為 PDF",
+  "exportAsSvgShortcut": "匯出為 SVG",
+  "changePathShortcut": "變更路徑",
   "fullScreenShortcut": "全螢幕",
-  "doublePressAction": "Double press action",
-  "triplePressAction": "Triple press action",
-  "twoFingerTap": "Two-finger tap",
-  "threeFingerTap": "Three-finger tap",
-  "longPress": "Long press",
-  "toolNumber": "Tool {number}",
+  "doublePressAction": "按兩下的動作",
+  "triplePressAction": "按三下的動作",
+  "twoFingerTap": "雙指點按",
+  "threeFingerTap": "三指點按",
+  "longPress": "長按",
+  "toolNumber": "工具 {number}",
   "@toolNumber": {
     "placeholders": {
       "number": {
@@ -1689,26 +1702,26 @@
       }
     }
   },
-  "holdShortcuts": "Hold Shortcuts",
-  "holdShortcutsDescription": "Hold a key to temporarily switch to another tool. Releasing the key switches back to the previous tool.",
-  "key": "Key",
-  "bringMovedElementsToFront": "Bring moved elements to front",
-  "addTool": "Add tool",
-  "nextPage": "Next page",
-  "previousPage": "Previous page",
-  "persistenceDocumentStates": "Persistent document states",
-  "persistentStatesEnabled": "Enable persistent document states",
-  "persistentStateCurrentPage": "Current page",
-  "persistentStateViewport": "Viewport position and zoom",
-  "persistentStateSelectedTool": "Selected tool",
-  "persistentStateMaxRecords": "Maximum stored records",
-  "persistentStateDeleteOlderThanDays": "Delete records older than days",
-  "persistentStateCleanup": "Clean up stored states",
-  "persistentStateCleanupDescription": "Delete records older than the limits above",
-  "persistentStateCleanupInProgress": "Cleaning up...",
-  "persistentStateDefaultLocks": "Default locks",
-  "persistentStateDefaultLocksDescription": "Apply these locks when a document has no saved state",
-  "persistentStateCleanupFeedback": "{locations, plural, =1{Cleaned up 1 storage location} other{Cleaned up {locations} storage locations}}; {records, plural, =1{removed 1 record} other{removed {records} records}}.",
+  "holdShortcuts": "按住快速鍵",
+  "holdShortcutsDescription": "按住按鍵可暫時切換到其他工具，放開後即會切回原本的工具。",
+  "key": "按鍵",
+  "bringMovedElementsToFront": "將移動過的元素移至最上層",
+  "addTool": "新增工具",
+  "nextPage": "下一頁",
+  "previousPage": "上一頁",
+  "persistenceDocumentStates": "已儲存的文件狀態",
+  "persistentStatesEnabled": "儲存文件狀態",
+  "persistentStateCurrentPage": "目前頁面",
+  "persistentStateViewport": "檢視位置與縮放比例",
+  "persistentStateSelectedTool": "選取的工具",
+  "persistentStateMaxRecords": "儲存筆數上限",
+  "persistentStateDeleteOlderThanDays": "記錄保留天數",
+  "persistentStateCleanup": "清理已儲存的狀態",
+  "persistentStateCleanupDescription": "刪除超過上述限制的記錄",
+  "persistentStateCleanupInProgress": "正在清理…",
+  "persistentStateDefaultLocks": "預設鎖定",
+  "persistentStateDefaultLocksDescription": "文件尚未儲存狀態時套用這些鎖定設定",
+  "persistentStateCleanupFeedback": "{locations, plural, =1{已清理 1 個儲存位置} other{已清理 {locations} 個儲存位置}}，{records, plural, =1{移除 1 筆記錄} other{移除 {records} 筆記錄}}。",
   "@persistentStateCleanupFeedback": {
     "placeholders": {
       "locations": {
@@ -1719,102 +1732,103 @@
       }
     }
   },
-  "autosaveEnabledDescription": "Saves changes automatically as you work.",
-  "autosaveDelayedDescription": "Saves changes automatically after the selected delay.",
-  "autosaveShowButtonDescription": "Saves automatically and also keeps the save button visible.",
-  "autosaveDisabledDescription": "Only saves when you use the save command.",
-  "hideCursorWhileDrawingDescription": "Hides the mouse pointer while you draw, so it does not cover your stroke.",
-  "onStartupHomeScreenDescription": "Opens the home screen when Butterfly starts.",
-  "onStartupLastNoteDescription": "Reopens your most recently used note when Butterfly starts.",
-  "onStartupNewNoteDescription": "Creates a new note when Butterfly starts.",
-  "floatingEditor": "Floating editor",
-  "floatingEditorDescription": "Floats the editor controls over the canvas on wide screens.",
-  "smoothNavigationDescription": "Makes panning and zooming feel smoother by simplifying the canvas while it is moving.",
-  "edgePanAreaSwitchingDescription": "Switches to a neighboring area when you pan near the edge of the canvas.",
-  "collaborationDescription": "Allows multiple people to edit the same note together in real time.",
-  "verbose": "Verbose",
-  "showVerboseLogsDescription": "Includes detailed diagnostic messages in the log view and console. These messages can help when troubleshooting a problem.",
-  "bringMovedElementsToFrontDescription": "Places an element above overlapping elements after you move it.",
-  "persistenceDocumentStatesDescription": "Controls which parts of your workspace Butterfly remembers for each note, such as the current page, zoom, and selected tool.",
-  "persistentStatesEnabledDescription": "Store document state information between app sessions",
-  "persistentStateCurrentPageDescription": "Remember the current page when reopening a file",
-  "persistentStateViewportDescription": "Remember the viewport position, zoom and rotation for each page",
-  "persistentStateSelectedToolDescription": "Remember the selected tool when reopening a file",
-  "persistentStateLocksDescription": "Remember lock settings when reopening a file",
-  "persistentStateNavigatorDescription": "Remember the navigator state when reopening a file",
-  "persistentStateLayersDescription": "Remember the layer panel state when reopening a file",
-  "persistentStateAreasDescription": "Remember the area panel state when reopening a file",
-  "persistentStateAutoThumbnail": "Automatic thumbnails",
-  "persistentStateAutoThumbnailDescription": "Show the per-document switch and allow thumbnails to update when documents close",
-  "persistentStateMaxRecordsDescription": "Keep at most this many stored states per file",
-  "persistentStateDeleteOlderThanDaysDescription": "Delete stored states older than this many days",
-  "contentViewportDescription": "Limits how far you can pan away from the content of your note.",
-  "limitViewportPositiveDescription": "Keeps the canvas within the area to the right and below its starting point.",
-  "startInFullScreenDescription": "Opens Butterfly in full-screen mode when supported.",
-  "designDescription": "Changes the overall visual style of Butterfly without changing whether the app uses light or dark colors.",
-  "platformThemeDescription": "Lets you use the desktop or mobile layout instead of the layout Butterfly normally chooses for your device.",
-  "densityDescription": "Changes the spacing and size of interface elements. It does not change the size of your note content.",
-  "highContrastDescription": "Uses stronger color differences to make controls and text easier to distinguish.",
-  "nativeTitleBarDescription": "Uses your operating system's standard window title bar instead of Butterfly's custom title bar.",
-  "propertiesDescription": "Chooses where the panel for editing the selected tool or element appears.",
-  "navigationRailDescription": "Shows a permanent navigation bar on wide screens for quicker access to app sections.",
-  "optionsPanelPositionDescription": "Chooses whether tool options appear above or below the canvas.",
-  "simpleToolbarVisibilityDescription": "Controls when the smaller, simplified toolbar appears while editing a note.",
-  "penOnlyInputDescription": "Prevents accidental marks from your hand or mouse by choosing when only stylus input can draw.",
-  "showPenOnlyToggleDescription": "Shows a quick stylus-only switch in the editor after Butterfly detects a stylus.",
-  "ignorePressureDescription": "Controls whether stylus pressure changes the stroke and works around inaccurate pressure readings from some styluses.",
-  "moveOnGestureDescription": "Lets multi-touch gestures move the canvas instead of interacting with note content.",
-  "spreadPagesDescription": "Splits multi-page imports across separate note pages instead of placing everything on one page.",
-  "shear": "Shear",
-  "resetRotation": "Reset rotation",
-  "temporaryOnMobile": "Temporary on mobile",
-  "cameraControlsVisibilityDescription": "Show zoom and rotation controls temporarily on mobile, hide them, show them temporarily on all devices, or always show them. Temporary controls fade out after 5 seconds without zooming, rotating or interacting with the controls.",
-  "zoomPanelControls": "Camera controls layout",
-  "zoomPanelControlsDescription": "Show sliders, text fields and buttons independently for zoom and rotation. Deselect all options to keep only the reset buttons.",
-  "zoomPanelFull": "Full (slider, text field and buttons)",
-  "zoomPanelSliderInput": "Slider and text field",
-  "zoomPanelSlider": "Slider",
-  "zoomPanelInputButtons": "Text field and buttons",
-  "zoomPanelInput": "Text field",
-  "zoomPanelButtons": "Buttons",
-  "zoomPanelResetOnly": "Reset only",
-  "rotationDisplay": "Rotation display",
-  "rotationDisplayDescription": "Choose when the rotation row appears above zoom. This does not change rotation gestures or shortcuts.",
-  "whenRotated": "When rotated",
-  "hidden": "Hidden",
-  "rotateCanvasByDragging": "Rotate canvas by dragging",
-  "proportionalResizing": "Proportional resizing",
-  "keepAspectRatio": "Keep aspect ratio",
-  "scaleStrokeWidths": "Scale stroke widths",
-  "currentView": "Current view",
-  "images": "Images",
-  "exportAs": "Export as",
-  "moreOptions": "More options",
-  "saveExportSelection": "Save current selection…",
-  "managePresets": "Manage presets…",
-  "addExport": "Add export",
-  "noExportItems": "Add pages or areas to export.",
-  "collapsePreview": "Collapse preview",
-  "expandPreview": "Expand preview",
-  "exportRegion": "Region",
-  "exportItems": "Export items",
-  "vectorAndPdf": "Vector & PDF",
-  "otherImages": "Other images",
-  "exportEncodingOptions": "Encoding options",
-  "pngCompression": "Compression",
-  "pngFastCompression": "Fastest",
-  "pngMaximumCompression": "Maximum",
-  "webpLossless": "Lossless compression",
-  "webpEncodingEffort": "Encoding effort",
-  "webpEncodingEffortDescription": "Higher effort takes longer and can produce smaller files.",
-  "webpTransparencyQuality": "Transparency quality",
-  "applySettingsToAll": "Apply settings to all",
-  "allPagesInNote": "All pages in note",
-  "allAreasOnPage": "All areas on current page",
-  "allAreasInNote": "All areas in note",
-  "iconExportSize": "ICO and CUR require a pixel width and height of at most 256. Reduce the size or render resolution.",
-  "pvrExportSize": "PVR requires a square image with power-of-two pixel dimensions, at least 8 × 8.",
-  "pdfExportSummary": "{count, plural, =1{1 page · One PDF} other{{count} pages · One PDF}}",
+  "webManualSaveDescription": "在網頁版中，請手動儲存本機筆記。由於儲存時可能會短暫中斷編輯，自動儲存功能已關閉。",
+  "autosaveEnabledDescription": "工作時自動儲存變更。",
+  "autosaveDelayedDescription": "經過指定的延遲時間後自動儲存變更。",
+  "autosaveShowButtonDescription": "自動儲存並保留儲存按鈕。",
+  "autosaveDisabledDescription": "僅在您使用儲存指令時儲存。",
+  "hideCursorWhileDrawingDescription": "繪圖時隱藏滑鼠游標，避免遮住筆畫。",
+  "onStartupHomeScreenDescription": "啟動 Butterfly 時開啟首頁。",
+  "onStartupLastNoteDescription": "啟動 Butterfly 時重新開啟最近使用的筆記。",
+  "onStartupNewNoteDescription": "啟動 Butterfly 時建立新筆記。",
+  "floatingEditor": "浮動編輯器",
+  "floatingEditorDescription": "在寬螢幕上讓編輯器控制項浮於畫布上方。",
+  "smoothNavigationDescription": "移動時簡化畫布顯示，讓平移和縮放更順暢。",
+  "edgePanAreaSwitchingDescription": "平移到畫布邊緣附近時切換到相鄰分區。",
+  "collaborationDescription": "允許多人即時共同編輯同一份筆記。",
+  "verbose": "詳細",
+  "showVerboseLogsDescription": "在記錄和主控台顯示詳細的診斷訊息，協助排除問題。",
+  "bringMovedElementsToFrontDescription": "移動元素後，將它移到其他重疊元素的上方。",
+  "persistenceDocumentStatesDescription": "選擇 Butterfly 為每份筆記記住的工作區設定，例如目前頁面、縮放比例和選取的工具。",
+  "persistentStatesEnabledDescription": "在不同工作階段之間保留文件狀態",
+  "persistentStateCurrentPageDescription": "重新開啟檔案時回到目前頁面",
+  "persistentStateViewportDescription": "記住各頁面的檢視位置、縮放比例和旋轉角度",
+  "persistentStateSelectedToolDescription": "重新開啟檔案時還原選取的工具",
+  "persistentStateLocksDescription": "重新開啟檔案時還原鎖定設定",
+  "persistentStateNavigatorDescription": "重新開啟檔案時還原導覽狀態",
+  "persistentStateLayersDescription": "重新開啟檔案時還原圖層面板狀態",
+  "persistentStateAreasDescription": "重新開啟檔案時還原分區面板狀態",
+  "persistentStateAutoThumbnail": "自動縮圖",
+  "persistentStateAutoThumbnailDescription": "在各文件顯示開關，允許關閉文件時更新縮圖",
+  "persistentStateMaxRecordsDescription": "限制每個檔案可儲存的狀態數量",
+  "persistentStateDeleteOlderThanDaysDescription": "刪除超過指定天數的狀態",
+  "contentViewportDescription": "限制檢視範圍可移離筆記內容的距離。",
+  "limitViewportPositiveDescription": "將畫布限制在起點右側及下方的範圍內。",
+  "startInFullScreenDescription": "裝置支援時，以全螢幕模式開啟 Butterfly。",
+  "designDescription": "變更 Butterfly 的整體外觀，保留目前的淺色或深色模式。",
+  "platformThemeDescription": "自行選擇電腦或行動裝置版面，取代 Butterfly 自動選擇的版面。",
+  "densityDescription": "調整介面元素的間距和大小，不會改變筆記內容的大小。",
+  "highContrastDescription": "提高色彩對比，讓控制項和文字更易辨識。",
+  "nativeTitleBarDescription": "使用作業系統的標準視窗標題列，取代 Butterfly 的自訂標題列。",
+  "propertiesDescription": "設定所選工具或元素的編輯面板顯示位置。",
+  "navigationRailDescription": "在寬螢幕上固定顯示導覽列，方便快速切換應用程式的各個區段。",
+  "optionsPanelPositionDescription": "選擇在畫布上方或下方顯示工具選項。",
+  "simpleToolbarVisibilityDescription": "選擇編輯筆記時何時顯示較小的簡易工具列。",
+  "penOnlyInputDescription": "選擇何時只允許使用觸控筆繪圖，避免手掌或滑鼠誤畫。",
+  "showPenOnlyToggleDescription": "Butterfly 偵測到觸控筆後，在編輯器中顯示「僅限觸控筆」快速開關。",
+  "ignorePressureDescription": "設定筆壓是否影響筆畫，以避免部分觸控筆讀值不準的問題。",
+  "moveOnGestureDescription": "使用多點觸控手勢移動畫布，而不操作筆記內容。",
+  "spreadPagesDescription": "匯入多頁文件時，將每一頁分別放在不同的筆記頁面。",
+  "shear": "傾斜角度",
+  "resetRotation": "重設旋轉角度",
+  "temporaryOnMobile": "在行動裝置上暫時顯示",
+  "cameraControlsVisibilityDescription": "縮放和旋轉控制項可設為隱藏、永遠顯示，或在所有裝置或僅在行動裝置上暫時顯示。暫時顯示時，若 5 秒內未縮放、旋轉或操作控制項，控制項就會淡出。",
+  "zoomPanelControls": "檢視控制項配置",
+  "zoomPanelControlsDescription": "可分別選擇顯示縮放與旋轉用的滑桿、文字欄位和按鈕。取消選取所有選項即可只保留重設按鈕。",
+  "zoomPanelFull": "全部（滑桿、文字欄位和按鈕）",
+  "zoomPanelSliderInput": "滑桿和文字欄位",
+  "zoomPanelSlider": "滑桿",
+  "zoomPanelInputButtons": "文字欄位和按鈕",
+  "zoomPanelInput": "文字欄位",
+  "zoomPanelButtons": "按鈕",
+  "zoomPanelResetOnly": "僅重設",
+  "rotationDisplay": "旋轉顯示方式",
+  "rotationDisplayDescription": "選擇何時在縮放控制項上方顯示旋轉控制列。此設定不影響旋轉手勢或快速鍵。",
+  "whenRotated": "畫布已旋轉時",
+  "hidden": "隱藏",
+  "rotateCanvasByDragging": "拖曳以旋轉畫布",
+  "proportionalResizing": "等比例調整大小",
+  "keepAspectRatio": "維持長寬比",
+  "scaleStrokeWidths": "等比例縮放筆畫寬度",
+  "currentView": "目前畫面",
+  "images": "圖片",
+  "exportAs": "匯出為",
+  "moreOptions": "更多選項",
+  "saveExportSelection": "儲存目前選取項目…",
+  "managePresets": "管理預設組…",
+  "addExport": "新增匯出項目",
+  "noExportItems": "請加入要匯出的頁面或分區。",
+  "collapsePreview": "收合預覽",
+  "expandPreview": "展開預覽",
+  "exportRegion": "範圍",
+  "exportItems": "匯出項目",
+  "vectorAndPdf": "向量圖與 PDF",
+  "otherImages": "其他圖片",
+  "exportEncodingOptions": "編碼選項",
+  "pngCompression": "壓縮",
+  "pngFastCompression": "最快",
+  "pngMaximumCompression": "最大",
+  "webpLossless": "無損壓縮",
+  "webpEncodingEffort": "編碼運算量",
+  "webpEncodingEffortDescription": "增加運算量會花更多時間，但可能縮小檔案。",
+  "webpTransparencyQuality": "透明度品質",
+  "applySettingsToAll": "將設定套用至全部",
+  "allPagesInNote": "筆記中的所有頁面",
+  "allAreasOnPage": "目前頁面的所有分區",
+  "allAreasInNote": "筆記中的所有分區",
+  "iconExportSize": "ICO 和 CUR 的寬度及高度都不得超過 256 像素。請縮小圖片或降低算繪解析度。",
+  "pvrExportSize": "PVR 需要至少 8 × 8 像素的正方形圖片，每邊的像素數必須是 2 的次方。",
+  "pdfExportSummary": "{count, plural, =1{1 頁 · 單一 PDF} other{{count} 頁 · 單一 PDF}}",
   "@pdfExportSummary": {
     "placeholders": {
       "count": {
@@ -1822,7 +1836,7 @@
       }
     }
   },
-  "imageExportSummary": "{count, plural, =1{1 {format} image} other{{count} {format} images}}",
+  "imageExportSummary": "{count, plural, =1{1 張 {format} 圖片} other{{count} 張 {format} 圖片}}",
   "@imageExportSummary": {
     "placeholders": {
       "count": {

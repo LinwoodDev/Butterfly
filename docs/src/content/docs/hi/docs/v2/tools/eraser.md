@@ -1,25 +1,25 @@
 ---
-title: Eraser tool
+title: इरेज़र टूल
 ---
 
-With this tool you can erase the elements on the paper.
+इस टूल से आप कागज़ पर मौजूद एलिमेंट मिटा सकते हैं।
 
-## Configuration
+## सेटिंग्स
 
-|           Property |     Default    | विवरण                                                                                                                                                                       |
-| -----------------: | :------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|               Mode |     Stroke     | `Stroke` cuts touched portions out of strokes and keeps the remaining fragments. `Path` removes the complete touched path or element.       |
-|  स्ट्रोक की चौड़ाई |        5       | The width of the stroke                                                                                                                                                     |
-|       Erase shapes | Touch anywhere | [Erase shapes mode](#erase-shapes-mode)                                                                                                                                     |
-| Erase all elements |      false     | Enables erasure for all elements (e.g. images and barcodes), except for those discussed in Erase shapes. |
+|                गुण |   डिफ़ॉल्ट   | विवरण                                                                                                                             |
+| -----------------: | :----------: | :-------------------------------------------------------------------------------------------------------------------------------- |
+|                मोड |    स्ट्रोक   | `Stroke` स्ट्रोक के छुए हुए हिस्से काटता है और बाकी टुकड़े रखता है। `Path` छूने पर पूरा पथ या एलिमेंट हटा देता है।                |
+|  स्ट्रोक की चौड़ाई |       5      | स्ट्रोक की चौड़ाई                                                                                                                 |
+|    आकृतियाँ मिटाएँ | कहीं भी छुएँ | [आकृतियाँ मिटाने का मोड](#erase-shapes-mode)                                                                                      |
+| सभी एलिमेंट मिटाएँ |     false    | आकृतियाँ मिटाएँ में बताए गए एलिमेंट को छोड़कर बाकी सभी एलिमेंट (जैसे इमेज और बारकोड) मिटाने की सुविधा देता है। |
 
-### Erase shapes mode {#erase-shapes-mode}
+### आकृतियाँ मिटाने का मोड {#erase-shapes-mode}
 
-Defines which part of a [shape](../shape) or [polygon](../polygon) needs to be touched for it to be
-erased.
+तय करता है कि किसी [आकृति](../shape) या [बहुभुज](../polygon) को मिटाने के लिए उसका कौन-सा हिस्सा
+छूना होगा।
 
-|                         Mode | विवरण                                                                                       |
-| ---------------------------: | :------------------------------------------------------------------------------------------ |
-|           Don't erase shapes | The eraser will not interact with shapes.                                   |
-|    Erase when touching edges | The shape will be erased when the eraser touches any edge.                  |
-| Erase when touching anywhere | The shape will be erased when the eraser is used anywhere inside the shape. |
+|                    मोड | विवरण                                                          |
+| ---------------------: | :------------------------------------------------------------- |
+|      आकृतियाँ न मिटाएँ | इरेज़र का आकृतियों पर कोई असर नहीं होगा।                       |
+|  किनारा छूने पर मिटाएँ | इरेज़र से कोई भी किनारा छूने पर आकृति मिट जाएगी।               |
+| कहीं भी छूने पर मिटाएँ | आकृति के अंदर कहीं भी इरेज़र इस्तेमाल करने पर आकृति मिट जाएगी। |

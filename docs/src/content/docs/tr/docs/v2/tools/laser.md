@@ -1,26 +1,26 @@
 ---
-title: Laser tool
+title: Lazer
 ---
 
-With this tool you can draw on this paper temporarily. Bir süre sonra çizim kaybolur.
-Add a new drawing to the paper to cancel the previous laser stroke.
+Bu araçla sayfaya geçici çizimler yapabilirsiniz. Bir süre sonra çizim kaybolur.
+Önceki lazer çizgisini kaldırmak için sayfaya yeni bir çizim ekleyin.
 
-For marks that should remain in the document, use the [Pen tool](../pen/) instead.
+Belgede kalmasını istediğiniz çizimler için [Kalem aracını](../pen/) kullanın.
 
 ## Yapılandırma
 
-|          Özellik |      Varsayılan     | Tanım                                                                                                                 |
-| ---------------: | :-----------------: | :-------------------------------------------------------------------------------------------------------------------- |
-|             Renk |       Kırmızı       | The color that will be drawn.                                                                         |
-| Kontur genişliği |          5          | The width of the stroke.                                                                              |
-|         Kalınlık | 0.4 | The effect of pressure on the stroke size. Set it to `0` for a constant stroke width. |
-|             Süre |          5          | The duration in seconds that the drawing will stay visible.                                           |
-|   Gizleme süresi | 0.5 | How long the laser stroke takes to disappear.                                                         |
-|        Animasyon |         Fade        | The animation used when the laser stroke disappears.                                                  |
+|          Özellik |      Varsayılan     | Tanım                                                                                                                      |
+| ---------------: | :-----------------: | :------------------------------------------------------------------------------------------------------------------------- |
+|             Renk |       Kırmızı       | Çizimde kullanılacak renk.                                                                                 |
+| Kontur genişliği |          5          | Kontur genişliği.                                                                                          |
+|         Kalınlık | 0.4 | Basıncın çizgi kalınlığına etkisi. Sabit çizgi kalınlığı için değeri `0` olarak ayarlayın. |
+|             Süre |          5          | Çizimin görünür kalacağı süre (saniye).                                                 |
+|   Gizleme süresi | 0.5 | Lazer çizgisinin kaybolması için geçen süre.                                                               |
+|        Animasyon |        Solma        | Lazer çizgisi kaybolurken kullanılan animasyon.                                                            |
 
-## Animation modes
+## Animasyon modları
 
-| Mode | Tanım                                                               |
-| ---: | :------------------------------------------------------------------ |
-| Fade | The stroke fades out after the duration has passed. |
-|  Yol | The stroke disappears along the drawn path.         |
+|   Mod | Tanım                                                  |
+| ----: | :----------------------------------------------------- |
+| Solma | Süre dolunca çizgi solarak kaybolur.   |
+|   Yol | Çizgi, çizildiği yol boyunca kaybolur. |

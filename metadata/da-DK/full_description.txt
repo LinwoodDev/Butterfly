@@ -1,11 +1,11 @@
-Butterfly is an open-source app for people who think better with space around their ideas. Instead of writing everything from top to bottom on a fixed page, you get an endless workspace where you can place notes, sketches, diagrams, images, and documents wherever they make sense.
+Butterfly er en app med åben kildekode til dig, der tænker bedst med plads omkring idéerne. På en uendelig arbejdsflade kan du placere noter, skitser, diagrammer, billeder og dokumenter dér, hvor de hører sammen, uden at være bundet af sidens kanter.
 
-Use it for class notes, meeting notes, research, math, worksheets, planning, whiteboarding, storyboards, product sketches, or any project that starts messy and needs room to grow. Write by hand with a stylus, touch, or mouse, type text and Markdown, add shapes and lines, place images and photos, import PDFs, SVGs, and image files, then export your work as PDF, SVG, images, or portable Butterfly files.
+Brug den til undervisning, mødenoter, forskning, matematik, opgaveark, planlægning, tavlearbejde, storyboards, produktskitser og projekter, der begynder som løse idéer og skal have plads til at vokse. Skriv i hånden med pen, finger eller mus, tast tekst og Markdown, tilføj figurer, streger og fotos, importér PDF-, SVG- og billedfiler, og eksportér arbejdet som PDF, SVG, billeder eller flytbare Butterfly-filer.
 
-Butterfly tries to stay out of your way while you work. Recent files, quick-start templates, search, folders, imports, page navigation, and tool settings are close when you need them, but the document stays at the center. You can begin with a plain page, ruled paper, a grid, dotted paper, music paper, or your own template.
+Butterfly giver dig ro til at arbejde. Seneste filer, skabeloner til hurtig start, søgning, mapper, import, sidenavigation og værktøjsindstillinger er lige ved hånden, mens dokumentet er i fokus. Start med en blank, linjeret, ternet eller prikket side, nodepapir eller din egen skabelon.
 
-As your document grows, Butterfly gives you ways to keep it understandable. Split work into pages and page folders, use layers, mark important places with areas and waypoints, save reusable parts in packs, and keep palettes and text styles ready for the next document. Almost everything you add remains editable, so you can move, resize, recolor, reorder, and refine your work later instead of starting over.
+Butterfly hjælper dig med at bevare overblikket, når dokumentet vokser. Saml sider i mapper, brug lag, markér vigtige steder med områder og vejpunkter, gem genbrugelige dele i pakker, og hav paletter og teksttypografier klar til næste dokument. Du kan senere flytte, skalere, omfarve, omarrangere og finpudse næsten alt, hvad du tilføjer, uden at begynde forfra.
 
-Your files stay under your control. Work offline, store documents on your device, choose a different data directory, or connect WebDAV and Nextcloud if you want your own sync setup. There is no required account, no required subscription, and no required proprietary cloud.
+Du har selv styr på dine filer. Arbejd offline, gem dokumenter på enheden, vælg en anden datamappe, eller sæt din egen synkronisering op med WebDAV og Nextcloud. Du behøver hverken en konto, et abonnement eller en bestemt cloudtjeneste.
 
-Butterfly is free, community translated, available on phones, tablets, desktops, and the web, and developed in public under the AGPL-3.0 license.
+Butterfly er gratis på telefoner, tablets, computere og nettet, oversættes af fællesskabet og udvikles åbent under AGPL-3.0-licensen.

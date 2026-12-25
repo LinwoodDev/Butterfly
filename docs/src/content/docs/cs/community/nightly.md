@@ -1,22 +1,23 @@
 ---
-title: Nightly verze
+title: Noční sestavení
 ---
 
 :::warning
 
-Nightly verze Butterfly neslouží k běžnému používaní.
+Noční verzi aplikace Butterfly nepoužívejte k běžné práci.
 
 :::
 
-Nightly verze slouží k tomu, vám dát možnost otestovat nejnovější verzi a získat nejnovější funkce a poskytnout zpětnou vazbu.
+V nočních sestaveních si můžete vyzkoušet nejnovější verzi i nové funkce
+a poskytnout nám zpětnou vazbu.
 
-## Získat sestavení
+## Stažení sestavení
 
-Přejděte na stránky pro stahování vaší platformy.
-Všechny nightly verze jsou také publikovány jako předběžná vydání na githubu.
+Přejděte na stránku se soubory ke stažení pro svou platformu.
+Všechna noční sestavení zveřejňujeme také na GitHubu jako předběžná vydání.
 
 ## Experimenty
 
-Experimenty jsou funkce, které ještě nejsou připraveny k výrobě.
-Ve výchozím nastavení jsou zakázány. You can enable them in the settings under `Experiments`.
-Tato záložka je viditelná pouze v nightly verzi.
+Experimenty jsou funkce, které ještě nejsou připravené k běžnému používání.
+Ve výchozím nastavení jsou vypnuté. Zapnete je v nastavení v části `Experimenty`.
+Tato karta je viditelná pouze v noční verzi.

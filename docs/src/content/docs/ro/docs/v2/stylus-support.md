@@ -1,42 +1,42 @@
 ---
-title: Suport Stylus
+title: Suport pentru creionul digital
 ---
 
-This page collects the current stylus-input behavior in Butterfly.
+Această pagină descrie cum funcționează în prezent creionul digital în Butterfly.
 
-## Supported platforms
+## Platforme acceptate
 
-- **Android / mobile:** Stylus input works best and is the main supported path today.
-- **Desktop (Linux):** Stylus input is currently limited by Flutter input support.
-- **Web:** Often a good fallback when desktop stylus behavior is inconsistent.
+- **Android / mobil:** Creionul digital funcționează cel mai bine aici și beneficiază în prezent de cel mai bun suport.
+- **Desktop (Linux):** Funcționarea creionului digital este limitată în prezent de modul în care Flutter gestionează intrările.
+- **Web:** Adesea o alternativă bună când creionul digital are un comportament imprevizibil pe desktop.
 
-## Stylus-related settings
+## Setări pentru creionul digital
 
-You can find stylus-related options in **Settings → Input → Stylus**:
+Găsești opțiunile pentru creionul digital în **Setări → Intrare → Creion digital**:
 
-See [Settings](../settings/#inputs-and-view) for the other input and view controls.
+Consultă [Setări](../settings/#inputs-and-view) pentru celelalte comenzi de intrare și vizualizare.
 
-- **Stylus-only input** (changed in 2.5): helps avoid accidental finger/touch drawing when using a stylus.
-- **Stylus-only toggle on stylus detection:** when a stylus is detected, a quick Stylus-only toggle is activated; you can still disable it in **Settings → Input → Stylus**.
-- **Ignore pressure:** useful when pressure data is unreliable. This is set to help with cases where Firefox reports incorrect pressure on first input.
-- **Input test:** lets you verify what pointer/stylus events your device is currently reporting.
+- **Doar creion digital** (modificată în 2.5): ajută la evitarea desenării accidentale cu degetul când folosești creionul digital.
+- **Comutator pentru modul Doar creion digital la detectarea creionului:** când aplicația detectează un creion digital, activează un comutator rapid pentru acest mod. Îl poți dezactiva din **Setări → Intrare → Creion digital**.
+- **Ignoră presiunea:** utilă când datele despre presiune sunt imprecise. Această setare ajută când Firefox raportează o presiune incorectă la prima atingere.
+- **Test de intrare:** îți permite să verifici ce evenimente ale indicatorului sau creionului digital raportează în prezent dispozitivul.
 
-## Stylus shortcuts and pointer test
+## Scurtături pentru creionul digital și testarea indicatorului
 
-Butterfly supports stylus shortcuts (button mappings can vary by device/OS). If shortcuts do not behave as expected, open **Input test** first and check button values:
+Butterfly acceptă scurtături pentru creionul digital. Asocierile butoanelor pot varia în funcție de dispozitiv și de sistemul de operare. Dacă scurtăturile nu funcționează cum te aștepți, deschide mai întâi **Test de intrare** și verifică valorile butoanelor:
 
-You can assign the buttons to [tool activators and document actions](../shortcuts/#tool-activators).
+Poți asocia butoanele cu [comenzi de activare a uneltelor și acțiuni asupra documentului](../shortcuts/#tool-activators).
 
-- **Primary button** commonly appears as `10` (`2`)
-- **Secondary button** commonly appears as `100` (`4`) or `100000` (`32`)
+- **Butonul principal** apare de obicei ca `10` (`2`)
+- **Butonul secundar** apare de obicei ca `100` (`4`) sau `100000` (`32`)
 
-These values are bit mappings from pointer button flags.
+Aceste valori reprezintă biții corespunzători marcajelor butoanelor indicatorului.
 
-## Known framework limitations
+## Limitări cunoscute ale cadrului de dezvoltare
 
-Some stylus issues come from Flutter input handling rather than Butterfly directly.
+Unele probleme ale creionului digital provin din modul în care Flutter gestionează intrările, independent de Butterfly.
 
-- Android S-Pen tracking issue: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846)
-- Linux stylus issue: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
+- Problema de urmărire a S Pen pe Android: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846)
+- Problema creionului digital pe Linux: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
 
-If your setup is affected, please still report it in Butterfly issues with your platform, device model, and app version.
+Dacă întâmpini această problemă, te rugăm să o raportezi și în lista de probleme Butterfly, indicând platforma, modelul dispozitivului și versiunea aplicației.

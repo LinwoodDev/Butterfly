@@ -2,14 +2,14 @@
 title: "Værktøjer"
 ---
 
-Tools draw, edit, import, or arrange content on the canvas. View tools control how you work with it, while action tools run a command immediately.
+Med værktøjerne kan du tegne, redigere, importere og arrangere indhold på lærredet. Visningsværktøjer styrer, hvordan du arbejder med lærredet. Handlingsværktøjer udfører straks en kommando.
 
-Use the sidebar to learn more about individual tools. For file workflows, see [Importing](../importing/) and [Exporting](../exporting/).
+Læs mere om hvert værktøj i sidepanelet. Læs om filhåndtering under [Import](../importing/) og [Eksport](../exporting/).
 
-Add a tool with the plus button. Drag toolbar tools to reorder them, and select one to use it. Select a configurable tool again to open its properties. Action tools run immediately when selected.
+Tilføj et værktøj med plusknappen. Træk i værktøjerne for at ændre rækkefølgen, og vælg et for at bruge det. Vælg et justerbart værktøj igen for at åbne dets egenskaber. Handlingsværktøjer udføres straks, når du vælger dem.
 
-The name of the tool will be displayed as tooltip on hover on the tool.
+Hold markøren over værktøjet for at se navnet i et værktøjstip.
 
-## Temporary tools {#temporary-tools}
+## Midlertidige værktøjer {#temporary-tools}
 
-There can be only one temporary tool at a time. It appears on the left of the toolbar and will disappear when another tool is selected.
+Kun ét midlertidigt værktøj kan være aktivt ad gangen. Det vises til venstre på værktøjslinjen og forsvinder, når du vælger et andet værktøj.

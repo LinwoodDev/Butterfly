@@ -1,42 +1,42 @@
 ---
-title: Polygon tool
+title: 다각형
 ---
 
 import {Check, Trash, Polygon} from "@phosphor-icons/react";
 
-With this tool you can create custom shapes.
+이 도구로 원하는 모양의 도형을 만들 수 있습니다.
 
-## Usage
+## 사용 방법
 
-1. Click on the canvas to add the first point of the polygon.
-2. Click again to add subsequent points.
-3. Now you have three options to finish the polygon:
-   1. Click in the toolbar on the <Check className="inline-icon" /> `Finish` button. This will connect the last point to the first
-      point.
-   2. Click in the toolbar on the <Polygon className="inline-icon" /> `Submit` button. This will create the polygon without connecting
-      the last point to the first.
-   3. Change the tool. This will also create the polygon without connecting the last point to the
-      first.
-4. If you want to remove the selected point, click on the <Trash className="inline-icon" /> `Delete` button in the toolbar.
-5. To edit a point, click on it and drag it to round it off. To return to edit mode, open its [Context menu](../../context_menu) and click <Polygon className="inline-icon" /> `Edit`.
+1. 캔버스를 클릭하여 다각형의 첫 번째 점을 추가하세요.
+2. 다시 클릭하여 다음 점을 추가하세요.
+3. 이제 다음 세 가지 방법 중 하나로 다각형을 완성할 수 있습니다.
+   1. 도구 모음의 <Polygon className="inline-icon" /> `도형 닫기` 버튼을 클릭하세요. 마지막 점이 첫 번째 점과
+      연결됩니다.
+   2. 도구 모음의 <Check className="inline-icon" /> `닫지 않고 확정` 버튼을 클릭하세요. 마지막 점과 첫 번째 점을 연결하지 않고
+      다각형을 만듭니다.
+   3. 도구를 바꾸세요. 이 경우에도 마지막 점과 첫 번째 점을 연결하지 않고
+      다각형을 만듭니다.
+4. 선택한 점을 제거하려면 도구 모음의 <Trash className="inline-icon" /> 삭제(`Delete`) 버튼을 클릭하세요.
+5. 점을 편집하려면 점을 클릭하고 드래그하여 모서리를 둥글게 만드세요. 편집 모드로 돌아가려면 [상황에 맞는 메뉴](../../context_menu)를 열고 <Polygon className="inline-icon" /> 편집(`Edit`)을 클릭하세요.
 
-## Bézier Curves
+## 베지에 곡선
 
-You can use this tool to create Bézier Curves which gives your shape a smooth curvature.
-To adjust the curvature around a selected point, drag on the paper until a tangent line appears.
+이 도구로 베지어 곡선을 만들어 도형에 부드러운 곡률을 줄 수 있습니다.
+선택한 점 주변의 곡률을 조절하려면 접선이 나타날 때까지 종이 위에서 드래그하세요.
 
-## Toolbar
+## 도구 모음
 
-While in Polygon edit mode the toolbar contains the following buttons:
+다각형 편집 모드에서는 도구 모음에 다음 버튼이 표시됩니다.
 
-* <Trash className="inline-icon" /> `Delete` - Allows you to delete the selected point of the polygon.
-* <Check className="inline-icon" /> `Finish` - Connects the last point to the first point, completing the polygon.
-* <Polygon className="inline-icon" /> `Submit` - Completes the polygon without connecting the last point to the first.
+* <Trash className="inline-icon" /> 삭제(`Delete`) - 다각형에서 선택한 점을 삭제합니다.
+* <Polygon className="inline-icon" /> `도형 닫기` - 마지막 점과 첫 번째 점을 연결하여 다각형을 완성합니다.
+* <Check className="inline-icon" /> `닫지 않고 확정` - 마지막 점과 첫 번째 점을 연결하지 않고 다각형을 완성합니다.
 
-## Configuration
+## 설정
 
-| Property |          Default          | 설명                                                   |
-| -------: | :-----------------------: | :--------------------------------------------------- |
-|     선 굵기 |             5             | The width of the stroke                              |
-|    Color |    Solid Color (Black)    | [Paint](../../paints/) used for the polygon outline. |
-|      채우기 | Solid Color (Transparent) | [Paint](../../paints/) used inside the polygon.      |
+|   속성 |   기본값   | 설명                                    |
+| ---: | :-----: | :------------------------------------ |
+| 선 굵기 |    5    | 선 굵기                                  |
+|   색상 | 단색(검은색) | 다각형 윤곽선에 사용할 [페인트](../../paints/)입니다. |
+|  채우기 |  단색(투명) | 다각형 안쪽에 사용할 [페인트](../../paints/)입니다.  |

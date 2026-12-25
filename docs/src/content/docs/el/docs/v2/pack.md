@@ -2,9 +2,9 @@
 title: Πακέτο
 ---
 
-A pack holds reusable content for documents. Open the Butterfly menu and select **Packs** to create, import, or manage one. Packs can contain components for the Stamp tool, color palettes, text styles, textures, tool presets, and toolbar layouts.
+Ένα πακέτο περιέχει υλικό που μπορείτε να επαναχρησιμοποιείτε σε έγγραφα. Ανοίξτε το μενού Butterfly και επιλέξτε **Πακέτα** για να δημιουργήσετε, να εισαγάγετε ή να διαχειριστείτε ένα πακέτο. Τα πακέτα μπορούν να περιέχουν συστατικά για τη σφραγίδα, παλέτες χρωμάτων, στυλ κειμένου, υφές, προρυθμίσεις εργαλείων και διατάξεις γραμμής εργαλείων.
 
-Packs are saved globally, so you can use them in any document. If you want to share the pack in a document, you can bundle it with the document. The Packs dialog also lets you switch storage connections and export a pack as a packaged or raw Butterfly file.
+Τα πακέτα αποθηκεύονται σε επίπεδο εφαρμογής, ώστε να μπορείτε να τα χρησιμοποιείτε σε οποιοδήποτε έγγραφο. Αν θέλετε να μοιραστείτε ένα πακέτο μαζί με ένα έγγραφο, μπορείτε να το ενσωματώσετε σε αυτό. Στο παράθυρο «Πακέτα» μπορείτε επίσης να αλλάζετε σύνδεση αποθήκευσης και να εξάγετε ένα πακέτο ως συσκευασμένο ή ακατέργαστο αρχείο Butterfly.
 
 ## Ιδιότητες
 
@@ -12,35 +12,35 @@ Packs are saved globally, so you can use them in any document. If you want to sh
 | ---------: | :----------------------- |
 |      Όνομα | Το όνομα του πακέτου     |
 | Συγγραφέας | Ο συγγραφέας του πακέτου |
-|     Έκδοση | The version of the pack  |
+|     Έκδοση | Η έκδοση του πακέτου     |
 |  Περιγραφή | Περιγραφή του πακέτου    |
 
-## Components {#components}
+## Συστατικά {#components}
 
-Components are a way to save elements that you use often. You can create your own components or import an existing one using packs.
+Τα συστατικά σάς επιτρέπουν να αποθηκεύετε στοιχεία που χρησιμοποιείτε συχνά. Μπορείτε να δημιουργήσετε δικά σας συστατικά ή να εισαγάγετε ένα υπάρχον από κάποιο πακέτο.
 
-Use the components navigator page to paste components into your notes.
+Χρησιμοποιήστε τη σελίδα συστατικών στο πλαίσιο περιήγησης για να επικολλήσετε συστατικά στις σημειώσεις σας.
 
-### Adding a component into a pack {#adding-a-component-into-a-pack}
+### Προσθήκη συστατικού σε πακέτο {#adding-a-component-into-a-pack}
 
-To add a component:
+Για να προσθέσετε ένα συστατικό:
 
-1. Select the elements on the infinite canvas
-2. Double tap or right click to summon the context menu
-3. Press the plus icon (Add to pack)
-4. Choose the pack
-5. Give a name to the new component, it can be anything.
+1. Επιλέξτε τα στοιχεία στον απέραντο καμβά
+2. Πατήστε δύο φορές ή κάντε δεξί κλικ για να εμφανιστεί το μενού περιβάλλοντος
+3. Πατήστε το εικονίδιο συν (Προσθήκη σε πακέτο)
+4. Επιλέξτε το πακέτο
+5. Δώστε στο νέο συστατικό όποιο όνομα θέλετε.
 
-You can use these components with the [stamp tool](../tools/stamp).
+Μπορείτε να χρησιμοποιήσετε αυτά τα συστατικά με το [εργαλείο σφραγίδας](../tools/stamp).
 
-## Styles
+## Στυλ
 
-Styles are used to customize the appearance of the text. The paragraph styles can be used to format a whole paragraph (like a heading), while the text styles can be used to format only a part of the text (like a bold word).
+Τα στυλ προσαρμόζουν την εμφάνιση του κειμένου. Τα στυλ παραγράφου μορφοποιούν μια ολόκληρη παράγραφο, όπως μια επικεφαλίδα, ενώ τα στυλ κειμένου μορφοποιούν μόνο ένα τμήμα του κειμένου, όπως μια λέξη με έντονη γραφή.
 
-## Palettes
+## Παλέτες
 
-The color palettes can be used to quickly select colors for the colorable tools. You will see a color picker overlay (as mentioned in the [color picker documentation](../colors)) when you edit a color.
+Οι παλέτες χρωμάτων σάς επιτρέπουν να επιλέγετε γρήγορα χρώματα για τα εργαλεία που υποστηρίζουν χρωματισμό. Όταν επεξεργάζεστε ένα χρώμα, εμφανίζεται το αναδυόμενο πλαίσιο επιλογής χρώματος που περιγράφεται στον [οδηγό επιλογής χρώματος](../colors).
 
-## Tools and toolbars
+## Εργαλεία και γραμμές εργαλείων
 
-Tool presets from packs appear in the [Add catalog](../add/). Save a configured tool as a preset from its properties view to use those settings again. In [Utilities → Toolbars](../utilities/#toolbars), you can save the current toolbar arrangement into a pack and select a saved layout for the document.
+Οι προρυθμίσεις εργαλείων από πακέτα εμφανίζονται στον [κατάλογο προσθήκης](../add/). Αφού ρυθμίσετε ένα εργαλείο, αποθηκεύστε το ως προρύθμιση από την προβολή ιδιοτήτων του για να χρησιμοποιήσετε ξανά αυτές τις ρυθμίσεις. Στα [Βοηθήματα → Γραμμές εργαλείων](../utilities/#toolbars) μπορείτε να αποθηκεύσετε την τρέχουσα διάταξη της γραμμής εργαλείων σε ένα πακέτο και να επιλέξετε μια αποθηκευμένη διάταξη για το έγγραφο.

@@ -2,43 +2,43 @@
 title: Capes
 ---
 
-Layers allow you to separate elements from each other and choose which layers are rendered on top of
-others.
+Les capes et permeten separar els elements i triar quines capes es dibuixen per sobre de
+les altres.
 
-Layers are drawn from bottom to top, so the top layer will be shown above all other layers.
+Les capes es dibuixen de baix a dalt, de manera que la capa superior queda per sobre de totes les altres.
 
-:::note\[Note]
+:::note
 
-Be aware that [Collections](../tools/collection) are not the same as layers. Collections are a
-lightweight way to group elements, but do not affect the order in which they are rendered.
+Tingues en compte que les [col·leccions](../tools/collection) i les capes són coses diferents. Les col·leccions són una manera
+senzilla d’agrupar elements sense alterar l’ordre en què es dibuixen.
 
 :::
 
-## The Layers dialog
+## El diàleg de capes
 
-Open the layer dialog by clicking on the Butterfly button and selecting Layers, or by selecting the
-Layers icon in the Navigation Rail if it is enabled.
+Per obrir el diàleg de capes, prem el botó Butterfly i tria Capes o selecciona la icona
+Capes a la barra lateral de navegació si està activada.
 
-Here you can see all the layers in the project. To create a new layer, use the Create button. To
-show or hide a layer, use the eye button. To reorder the layers, click and drag the handle on the
-right. You can also delete, rename, or duplicate a layer by right-clicking the layer or selecting
-the three dots.
+Aquí pots veure totes les capes del projecte. Per crear una capa, prem el botó Crea. Per
+mostrar o amagar una capa, prem el botó de l’ull. Per canviar l’ordre de les capes, fes clic a la nansa de la
+dreta i arrossega-la. També pots suprimir una capa, canviar-ne el nom o duplicar-la fent-hi clic amb el botó dret o seleccionant
+els tres punts.
 
-## Arrange {#arrange}
+## Organitza {#arrange}
 
-Within a layer you can set the rendering order by arranging the elements using
-the [context menu](../context_menu).
+Dins d’una capa, pots establir l’ordre de dibuix dels elements mitjançant
+el [menú contextual](../context_menu).
 
-|          Option | Descripció                                                                        |
-| --------------: | --------------------------------------------------------------------------------- |
-|  Porta endavant | Renders the selection on top of the first element in front of it. |
-|    Envia enrere | Renders the selection under the first element behind it.          |
-| Porta al davant | Renders the selection in front of everything else.                |
-|    Envia enrere | Renders the selection behind everything else.                     |
+|                  Opció | Descripció                                                                       |
+| ---------------------: | -------------------------------------------------------------------------------- |
+|       Avança un nivell | Situa la selecció per sobre del primer element que té al davant. |
+|  Retrocedeix un nivell | Situa la selecció per sota del primer element que té al darrere. |
+| Porta al davant de tot | Situa la selecció davant de la resta d’elements.                 |
+|          Envia al fons | Situa la selecció darrere de la resta d’elements.                |
 
-By default, elements within the same layer that were placed later are put in front of elements that
-were placed before them.
-This order stays consistent except when changed via the context menu.
+Per defecte, dins d’una mateixa capa, els elements que s’hi col·loquen més tard queden davant dels que
+s’hi han col·locat abans.
+Aquest ordre es manté tret que el canviïs des del menú contextual.
 
-For moved elements to be placed on top, enable `Bring moved elements to front` in the behaviors
-settings.
+Per situar al davant els elements que moguis, activa `Bring moved elements to front` a la configuració
+del comportament.

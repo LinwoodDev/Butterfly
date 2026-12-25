@@ -3,69 +3,69 @@ title: Політика конфіденційності
 tableOfContents: false
 ---
 
-This is the privacy policy of the app. Please read it carefully.
-Click [here](https://go.linwood.dev/privacypolicy) to read the privacy policy of the website.
+Це політика конфіденційності застосунку. Уважно прочитайте її.
+Натисніть [тут](https://go.linwood.dev/privacypolicy), щоб прочитати політику конфіденційності сайту.
 
-CodeDoctor built the Butterfly app as an Open Source app. This SERVICE is provided by CodeDoctor at no cost and is intended for use as is.
+CodeDoctor створив Butterfly як застосунок із відкритим кодом. CodeDoctor надає цей СЕРВІС безкоштовно для використання в наявному вигляді.
 
-Ця сторінка використовується для відправки інформації відвідувачам про мої політики з колекцією, Користуйтесь та розголошуйте особистою інформацією, якщо хто-небудь вирішив використовувати мою Службу.
+На цій сторінці я пояснюю відвідувачам, як збираю, використовую й розкриваю персональні дані тих, хто вирішив користуватися моїм Сервісом.
 
-If you choose to use my Service, then you agree to the collection and use of information in relation to this policy. The Personal Information that I collect is used for providing and improving the
-Service. I will not use or share your information with anyone except as described in this Privacy Policy.
+Якщо ви вирішите користуватися моїм Сервісом, ви погоджуєтеся на збирання й використання інформації відповідно до цієї політики. Я використовую зібрані персональні дані для надання й удосконалення
+Сервісу. Я не використовуватиму ваші дані й не передаватиму їх нікому, крім випадків, описаних у цій Політиці конфіденційності.
 
-Терміни, що використовуються в цій Політиці конфіденційності, мають ті самі значення, що і в наших Загальних умовах, що доступне на Butterfly якщо інше не визначено в цій Політиці конфіденційності.
+Якщо в цій Політиці конфіденційності не зазначено інше, вжиті в ній терміни мають ті самі значення, що й у наших Умовах використання, доступних у Butterfly.
 
-**Колекція та використання інформації**
+**Збирання й використання інформації**
 
-For a better experience, while using our Service, I may require you to provide us with certain personally identifiable information. The information that I request will be retained on your device and
-is not collected by me in any way.
+Щоб вам було зручніше користуватися нашим Сервісом, я можу попросити вас надати нам певну інформацію, за якою можна вас ідентифікувати. Запитувана інформація залишатиметься на вашому пристрої,
+і я жодним чином її не збиратиму.
 
-Додаток використовує сторонні послуги, які можуть збирати інформацію для ідентифікації вас.
+Застосунок використовує сторонні сервіси, які можуть збирати відомості для вашої ідентифікації.
 
-Посилання на політику конфіденційності сторонніх постачальників послуг, що використовують додаток
+Посилання на політику конфіденційності сторонніх постачальників послуг, якими користується застосунок
 
 - [Google Play Services](https://www.google.com/policies/privacy/)
 
-**Cookies**
+**Файли cookie**
 
-Cookies are files with a small amount of data that are commonly used as anonymous unique identifiers. These are sent to your browser from the websites that you visit and are stored on your device's
-internal memory.
+Файли cookie містять невеликі обсяги даних і часто використовуються як унікальні анонімні ідентифікатори. Сайти, які ви відвідуєте, надсилають їх вашому браузеру, і вони зберігаються у
+внутрішній пам’яті пристрою.
 
-This Service does not use these “cookies” explicitly. However, the app may use third party code and libraries that use “cookies” to collect information and improve their services. You have the option
-to either accept or refuse these cookies and know when a cookie is being sent to your device. If you choose to refuse our cookies, you may not be able to use some portions of this Service.
+Цей Сервіс не використовує файли cookie безпосередньо. Однак застосунок може містити сторонній код і бібліотеки, які використовують файли cookie для збирання інформації та вдосконалення своїх сервісів. Ви можете
+прийняти чи відхилити ці файли cookie й дізнаватися, коли їх надсилають на ваш пристрій. Якщо ви відхилите наші файли cookie, деякі частини Сервісу можуть стати недоступними.
 
 **Постачальники послуг**
 
-Я можу використовувати сторонні компанії та особи з наступних причин:
+Я можу залучати сторонні компанії та окремих осіб із таких причин:
 
-- Щоб полегшити наш сервіс;
-- Щоб забезпечити послугу від нашого імені;
-- Для виконання служб, пов'язаних з сервісом; або
-- Щоб допомогти нам аналізувати, як використовується наша служба.
+- Щоб сприяти роботі нашого Сервісу,
+- Щоб надавати Сервіс від нашого імені,
+- Щоб надавати пов’язані із Сервісом послуги або
+- Щоб допомагати нам аналізувати використання нашого Сервісу.
 
-I want to inform users of this Service that these third parties have access to your Personal Information. The reason is to perform the tasks assigned to them on our behalf. However, they are obligated
-not to disclose or use the information for any other purpose.
+Хочу повідомити користувачів Сервісу, що ці треті сторони мають доступ до ваших персональних даних. Їм потрібен цей доступ для виконання доручених завдань від нашого імені. Однак вони зобов’язані
+не розголошувати інформацію й не використовувати її з іншою метою.
 
-**Security**
+**Безпека**
 
-I value your trust in providing us your Personal Information, thus we are striving to use commercially acceptable means of protecting it. But remember that no method of transmission over the internet,
-or method of electronic storage is 100% secure and reliable, and I cannot guarantee its absolute security.
+Я ціную вашу довіру, коли ви надаєте нам персональні дані, тож ми прагнемо захищати їх комерційно прийнятними засобами. Проте пам’ятайте, що жоден спосіб передавання даних через інтернет
+або їх електронного зберігання не є на 100 % безпечним і надійним. Я не можу гарантувати абсолютну безпеку.
 
 **Посилання на інші сайти**
 
-This Service may contain links to other sites. If you click on a third-party link, you will be directed to that site. Note that these external sites are not operated by me. Therefore, I strongly
-advise you to review the Privacy Policy of these websites. I have no control over and assume no responsibility for the content, privacy policies, or practices of any third-party sites or services.
+Цей Сервіс може містити посилання на інші сайти. Якщо ви натиснете стороннє посилання, то перейдете на відповідний сайт. Зверніть увагу, що я не керую цими зовнішніми сайтами. Тому я наполегливо
+рекомендую ознайомитися з політиками конфіденційності цих сайтів. Я не контролюю вміст, політики конфіденційності чи практики сторонніх сайтів або сервісів і не несу за них відповідальності.
 
 **Зміни в політиці конфіденційності**
 
-I may update our Privacy Policy from time to time. Thus, you are advised to review this page periodically for any changes. I will notify you of any changes by posting the new Privacy Policy on this
-page.
+Час від часу я можу оновлювати нашу Політику конфіденційності. Тому радимо періодично перевіряти цю сторінку на наявність змін. Я повідомлятиму вас про зміни, публікуючи нову Політику конфіденційності на цій
+сторінці.
 
-Ця політика ефективна при 2021-02-07
+Ця політика діє з 7 лютого 2021 року.
 
-**Contact Us**
+**Зв’язатися з нами**
 
-Якщо у вас є які-небудь питання або пропозиції про мою політику конфіденційності, зв’яжіться зі мною по контакту@linwood.dev.
+Якщо у вас є запитання чи пропозиції щодо моєї Політики конфіденційності, напишіть мені на contact@linwood.dev.
 
-This privacy policy page was created at [privacypolicytemplate.net](https://privacypolicytemplate.net) and modified/generated
-by [App Privacy Policy Generator](https://app-privacy-policy-generator.nisrulz.com/)
+Цю сторінку політики конфіденційності створено на [privacypolicytemplate.net](https://privacypolicytemplate.net) і змінено або згенеровано
+за допомогою [App Privacy Policy Generator](https://app-privacy-policy-generator.nisrulz.com/)

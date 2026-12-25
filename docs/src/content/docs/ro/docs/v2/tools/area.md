@@ -1,10 +1,10 @@
 ---
-title: Area tool
+title: Zonă
 ---
 
-The area tool allows you to create, edit and remove areas.
+Cu instrumentul Zonă puteți crea, modifica și șterge zone.
 
-For an overview of how areas work, see [Areas](../../areas).
+Pentru o prezentare generală, consultați [Zone](../../areas).
 
 ## Acțiuni
 
@@ -14,19 +14,19 @@ For an overview of how areas work, see [Areas](../../areas).
 |         Clic mijlociu         |     Două degete     |      Mută pânză     |
 |          Clic dreapta         |    Atingere lungă   |     Editare zonă    |
 
-## Configuration {#configuration}
+## Setări {#configuration}
 
-|      Proprietate |    Implicit   | Descriere                                                                                                                                                                                                                                                                                                                                                                                                        |
-| ---------------: | :-----------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|        Cere nume |      fals     | Whether a name prompt will appear before creation.                                                                                                                                                                                                                                                                                                                                               |
-|          Culoare | Nu este setat | Optional color used to display the area.                                                                                                                                                                                                                                                                                                                                                         |
-|        Presetări |      none     | Size and aspect ratio presets in the area size controls.                                                                                                                                                                                                                                                                                                                                         |
-|            Width |      `0`      | The fixed width for new areas. If set to `0`, this setting will be ignored.                                                                                                                                                                                                                                                                                                      |
-|         Înălțime |      `0`      | The fixed height for new areas. If set to `0`, this setting will be ignored.                                                                                                                                                                                                                                                                                                     |
-| Raport de aspect |      `0`      | The fixed aspect ratio for new areas. Select a preset from the segmented control or enter a custom value in the input field. An aspect ratio is defined as width / height, so values less than `1` will be taller than they are wide, and values greater than `1` will be wider than they are tall. If set to `0`, this setting will be ignored. |
+|      Proprietate |    Implicit   | Descriere                                                                                                                                                                                                                                                                                                                                                                                             |
+| ---------------: | :-----------: | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|        Cere nume |     false     | Stabilește dacă trebuie să introduceți un nume înainte de creare.                                                                                                                                                                                                                                                                                                                     |
+|          Culoare | Nu este setat | Culoare opțională pentru afișarea zonei.                                                                                                                                                                                                                                                                                                                                              |
+|        Presetări |    niciunul   | Presetări de dimensiune și raport de aspect în comenzile de dimensionare a zonei.                                                                                                                                                                                                                                                                                                     |
+|           Lățime |      `0`      | Lățimea fixă a zonelor noi. Dacă valoarea este `0`, această setare este ignorată.                                                                                                                                                                                                                                                                                     |
+|         Înălțime |      `0`      | Înălțimea fixă a zonelor noi. Dacă valoarea este `0`, această setare este ignorată.                                                                                                                                                                                                                                                                                   |
+| Raport de aspect |      `0`      | Raportul de aspect fix al zonelor noi. Alegeți o presetare din opțiunile afișate sau introduceți o valoare proprie în câmp. Raportul de aspect este lățimea împărțită la înălțime. Valorile sub `1` dau un format portret, iar cele peste `1` un format peisaj. Dacă valoarea este `0`, această setare este ignorată. |
 
 Există trei presetări ale raportului de aspect:
 
 - Patrat (1:1)
-- Page portrait (1/sqrt(2)) - This is the default aspect ratio of an A4 page in portrait mode.
-- Page landscape (sqrt(2)) - This is the default aspect ratio of an A4 page in landscape mode.
+- Pagină portret (1/sqrt(2)) – raportul de aspect implicit al unei pagini A4 în orientare portret.
+- Pagină peisaj (sqrt(2)) – raportul de aspect implicit al unei pagini A4 în orientare peisaj.

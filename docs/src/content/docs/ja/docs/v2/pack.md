@@ -2,45 +2,45 @@
 title: パック
 ---
 
-A pack holds reusable content for documents. Open the Butterfly menu and select **Packs** to create, import, or manage one. Packs can contain components for the Stamp tool, color palettes, text styles, textures, tool presets, and toolbar layouts.
+パックはドキュメントで再利用できる素材や設定をまとめたものです。 Butterfly メニューから**パック**を選ぶと、パックの作成、インポート、管理ができます。パックにはスタンプツール用のコンポーネント、カラーパレット、テキストスタイル、テクスチャ、ツールのプリセット、ツールバーのレイアウトを含められます。
 
-Packs are saved globally, so you can use them in any document. If you want to share the pack in a document, you can bundle it with the document. The Packs dialog also lets you switch storage connections and export a pack as a packaged or raw Butterfly file.
+パックはアプリ全体で共有され、どのドキュメントでも使用できます。ドキュメントと一緒にパックを共有したい場合は、ドキュメントに同梱できます。パックのダイアログでは、接続先のストレージを切り替えたり、パックをパッケージ形式または未加工の Butterfly ファイルとしてエクスポートしたりできます。
 
 ## プロパティー
 
-|    名前 | 説明                      |
-| ----: | :---------------------- |
-|    名前 | パックの名前                  |
-|   作成者 | パックの著者                  |
-| バージョン | The version of the pack |
-|    説明 | パックの説明                  |
+|    名前 | 説明        |
+| ----: | :-------- |
+|    名前 | パックの名前    |
+|   作成者 | パックの著者    |
+| バージョン | パックのバージョン |
+|    説明 | パックの説明    |
 
-## Components {#components}
+## コンポーネント {#components}
 
-Components are a way to save elements that you use often. You can create your own components or import an existing one using packs.
+よく使う要素をコンポーネントとして保存できます。自分でコンポーネントを作成したり、既存のコンポーネントをパックからインポートしたりできます。
 
-Use the components navigator page to paste components into your notes.
+ナビゲーターのコンポーネント画面からノートにコンポーネントを貼り付けられます。
 
-### Adding a component into a pack {#adding-a-component-into-a-pack}
+### パックにコンポーネントを追加する {#adding-a-component-into-a-pack}
 
-To add a component:
+次の手順でコンポーネントを追加します。
 
-1. Select the elements on the infinite canvas
-2. Double tap or right click to summon the context menu
-3. Press the plus icon (Add to pack)
-4. Choose the pack
-5. Give a name to the new component, it can be anything.
+1. 無限キャンバス上で要素を選びます。
+2. ダブルタップまたは右クリックしてコンテキストメニューを開きます。
+3. プラスアイコン（パックに追加）を押します。
+4. パックを選びます。
+5. 新しいコンポーネントに好きな名前を付けます。
 
-You can use these components with the [stamp tool](../tools/stamp).
+これらのコンポーネントは[スタンプツール](../tools/stamp)で使用できます。
 
-## Styles
+## スタイル
 
-Styles are used to customize the appearance of the text. The paragraph styles can be used to format a whole paragraph (like a heading), while the text styles can be used to format only a part of the text (like a bold word).
+スタイルでテキストの見た目をカスタマイズできます。段落スタイルは見出しのように段落全体の書式を設定します。テキストスタイルは単語を太字にするなど、テキストの一部分だけに書式を適用できます。
 
-## Palettes
+## パレット
 
-The color palettes can be used to quickly select colors for the colorable tools. You will see a color picker overlay (as mentioned in the [color picker documentation](../colors)) when you edit a color.
+カラーパレットを使うと、色を設定できるツールで目的の色をすばやく選べます。色を編集すると、[カラーピッカーの説明](../colors)にあるように、カラーピッカーが画面に重ねて表示されます。
 
-## Tools and toolbars
+## ツールとツールバー
 
-Tool presets from packs appear in the [Add catalog](../add/). Save a configured tool as a preset from its properties view to use those settings again. In [Utilities → Toolbars](../utilities/#toolbars), you can save the current toolbar arrangement into a pack and select a saved layout for the document.
+パック内のツールプリセットは[追加カタログ](../add/)に表示されます。調整したツールの設定を再利用するには、プロパティ画面でプリセットとして保存します。[ユーティリティ → ツールバー](../utilities/#toolbars)では、現在のツールバーの配置をパックに保存したり、保存済みのレイアウトをドキュメントに適用したりできます。

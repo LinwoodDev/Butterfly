@@ -1,48 +1,55 @@
 ---
-title: Selfhosting
+title: Egen drift
 ---
 
-![Stable release version](https://img.shields.io/badge/dynamic/yaml?color=c4840d&label=Stable&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fstable%2Fapp%2Fpubspec.yaml&style=for-the-badge)
-![Nightly release version](https://img.shields.io/badge/dynamic/yaml?color=f7d28c&label=Nightly&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fnightly%2Fapp%2Fpubspec.yaml&style=for-the-badge)
+![Stabil versjon](https://img.shields.io/badge/dynamic/yaml?color=c4840d&label=Stable&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fstable%2Fapp%2Fpubspec.yaml&style=for-the-badge)
+![Nattlig versjon](https://img.shields.io/badge/dynamic/yaml?color=f7d28c&label=Nightly&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fnightly%2Fapp%2Fpubspec.yaml&style=for-the-badge)
 
-Det er veldig lett å arrangere din egen sommerfugl server.
+Det er enkelt å kjøre en egen webserver for Butterfly.
 
 ## Enkel server
 
-Installer flutter og bygg appen ved hjelp av
+Installer Flutter og [Rust med rustup](https://rustup.rs). Klargjør verktøyene for
+nett én gang, og bygg deretter fra rotmappen i kodelageret. Flutter kopierer den genererte
+OneNote-parseren fra `app/web/pkg` til utgivelsen.
 
 ```bash
+rustup target add wasm32-unknown-unknown
+cargo install wasm-pack --version 0.15.0 --locked
+dart pub get -C tools
 cd app
 flutter pub get
-flutter build web
+dart ../tools/build_onenote_web.dart
+flutter build web --no-pub --wasm --no-deprecated-js-interop --release --no-web-resources-cdn
+dart ../tools/build_web_service_worker.dart
 ```
 
-Serve files from `app/build/web` and fall back to `index.html` when no file
-matches the URL. This lets users open and reload direct links such as `/embed`
-and `/local/...`. For Wasm builds, serve `.mjs` as `application/javascript` and
-`.wasm` as `application/wasm`.
+Server filer fra `app/build/web` og bruk `index.html` når ingen fil
+samsvarer med URL-en. Da kan brukere åpne og laste inn direktelenker som `/embed`
+og `/local/...` på nytt. For Wasm-bygg skal `.mjs` serveres som `application/javascript` og
+`.wasm` som `application/wasm`.
 
 ## Docker
 
-### Dockerhub
+### Docker Hub
 
-You can pull the latest version of the image from Dockerhub using:
+Du kan hente nyeste versjon av Docker-avbildningen fra Docker Hub med:
 
 ```bash
 docker pull linwooddev/butterfly
 ```
 
-The tags are:
+Følgende tagger er tilgjengelige:
 
-- `:latest` is the current main branch
-- `:dev` is the current develop branch
-- `:stable` is the latest stable release (like the git tag)
-- `:nightly` is the latest nightly release (like the git tag)
-- Tags starting with `:v` are releases
+- `:latest` er gjeldende main-gren
+- `:dev` er gjeldende develop-gren
+- `:stable` er nyeste stabile utgave (som Git-taggen)
+- `:nightly` er nyeste nattlige utgave (som Git-taggen)
+- Tagger som starter med `:v`, er utgivelser
 
-Start the server using: `docker run -p 8080:80 -d linwooddev/butterfly`.
+Start serveren med `docker run -p 8080:80 -d linwooddev/butterfly`.
 
-### Selfbuilding
+### Bygg selv
 
-Clone the repository and run `docker build -t linwood-butterfly .` from its root.
-Start the server using: `docker run -p 8080:80 -d linwood-butterfly`.
+Klon kodelageret og kjør `docker build -t linwood-butterfly .` fra rotmappen.
+Start serveren med `docker run -p 8080:80 -d linwood-butterfly`.

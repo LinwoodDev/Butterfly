@@ -1,11 +1,11 @@
 ---
-title: Spacer tool
+title: Eina «Separador»
 ---
 
-With this tool you can add space between elements by dragging where you want to add space. Note that [Areas](../../areas) are not affected by this tool. Only their content is.
+Amb aquesta eina pots afegir espai entre els elements arrossegant allà on vulguis obrir espai. Tingues present que l’eina no afecta les [àrees](../../areas). Només n’afecta el contingut.
 
-## Configuration
+## Configuració
 
-| Property  | Default     | Descripció                                                                     |
-| --------- | ----------- | ------------------------------------------------------------------------------ |
-| Direction | Horitzontal | Choose whether the tool adds space horizontally or vertically. |
+| Propietat | Per defecte | Descripció                                                                 |
+| --------- | ----------- | -------------------------------------------------------------------------- |
+| Direcció  | Horitzontal | Tria si l’eina afegeix espai en horitzontal o en vertical. |

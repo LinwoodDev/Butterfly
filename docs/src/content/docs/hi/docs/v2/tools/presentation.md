@@ -2,29 +2,29 @@
 title: प्रस्तुति
 ---
 
-The Presentation tool animates the camera across a page. You can move and zoom the view between keyframes, pause at breakpoints, and play the result as a presentation. Add the tool from **Add**, then select it to open the presentation toolbar.
+प्रस्तुति टूल पेज पर कैमरे की गति का एनिमेशन बनाता है। आप कीफ़्रेम के बीच दृश्य खिसका और ज़ूम कर सकते हैं, ब्रेकपॉइंट पर रुक सकते हैं और नतीजे को प्रस्तुति के रूप में चला सकते हैं। **जोड़ें** से टूल जोड़ें, फिर प्रस्तुति टूलबार खोलने के लिए उसे चुनें।
 
-## Create an animation
+## एनिमेशन बनाएँ
 
-1. Open the animation menu in the presentation toolbar and choose **Create**. Give the animation a name.
-2. Move to a frame on the timeline. Position and zoom the canvas where you want the camera to be at that point.
-3. Open the **Keyframe** menu. Add a camera keyframe to record the current position and zoom. Add more keyframes at later frames to create movement between them.
-4. Use **Play** to preview the animation and **Stop** to return to its start. The timeline and frame field let you jump to a specific frame.
+1. प्रस्तुति टूलबार में एनिमेशन मेन्यू खोलें और **बनाएँ** चुनें। एनिमेशन को एक नाम दें।
+2. टाइमलाइन में किसी फ़्रेम पर जाएँ। कैनवस की स्थिति और ज़ूम ऐसे सेट करें जैसे आप उस समय कैमरे से देखना चाहते हैं।
+3. **कीफ़्रेम** मेन्यू खोलें। मौजूदा स्थिति और ज़ूम दर्ज करने के लिए कैमरा कीफ़्रेम जोड़ें। गति पैदा करने के लिए आगे के फ़्रेम पर और कीफ़्रेम जोड़ें।
+4. एनिमेशन का प्रीव्यू देखने के लिए **चलाएँ** और उसकी शुरुआत पर लौटने के लिए **रुकें** इस्तेमाल करें। टाइमलाइन और फ़्रेम फ़ील्ड से आप सीधे किसी खास फ़्रेम पर जा सकते हैं।
 
-The Keyframe menu can also record only **Position** or **Zoom**. A **Breakpoint** pauses playback at that frame. Remove an unwanted key from the same menu after selecting its frame.
+कीफ़्रेम मेन्यू में आप सिर्फ़ **स्थिति** या **ज़ूम** भी दर्ज कर सकते हैं। **ब्रेकपॉइंट** उस फ़्रेम पर प्लेबैक रोक देता है। कोई कीफ़्रेम हटाने के लिए उसका फ़्रेम चुनें और उसी मेन्यू से उसे हटाएँ।
 
-## Adjust and present
+## समायोजित करें और प्रस्तुत करें
 
-Use the animation menu to duplicate, rename, or delete an animation. The settings menu controls **FPS** (frames per second), the current frame, and the animation's duration. A longer duration gives you more frames to work with; FPS controls playback speed.
+एनिमेशन की कॉपी बनाने, नाम बदलने या हटाने के लिए एनिमेशन मेन्यू इस्तेमाल करें। सेटिंग्स मेन्यू में **FPS** (फ़्रेम प्रति सेकंड), मौजूदा फ़्रेम और एनिमेशन की अवधि तय करें। लंबी अवधि से काम करने के लिए ज़्यादा फ़्रेम मिलते हैं। FPS से प्लेबैक की गति तय होती है।
 
-Open the presentation menu and choose **Play** to enter presentation mode. Butterfly shows the available controls before starting and offers a full-screen option. The same menu can export the animation to PDF using its camera positions and breakpoints. For other output formats, see [Exporting](../../exporting/).
+प्रस्तुति मोड में जाने के लिए प्रस्तुति मेन्यू खोलें और **चलाएँ** चुनें। Butterfly शुरू करने से पहले उपलब्ध नियंत्रण दिखाता है और फ़ुल स्क्रीन का विकल्प देता है। इसी मेन्यू से कैमरे की स्थितियों और ब्रेकपॉइंट का उपयोग करके एनिमेशन को PDF में निर्यात किया जा सकता है। अन्य आउटपुट प्रारूपों के लिए [निर्यात करना](../../exporting/) देखें।
 
-## Animation settings
+## एनिमेशन सेटिंग्स
 
-Animation settings are available after you select the tool:
+टूल चुनने के बाद एनिमेशन की ये सेटिंग्स मिलती हैं:
 
-| Setting   | Default    | विवरण                                                                               |
-| --------- | ---------- | ----------------------------------------------------------------------------------- |
-| FPS       | 24         | Frames played each second.                                          |
-| अवधि      | 250 frames | Total length of the animation timeline.                             |
-| Keyframes | कोई नहीं   | Camera position, zoom, and breakpoints recorded at selected frames. |
+| सेटिंग   | डिफ़ॉल्ट   | विवरण                                                        |
+| -------- | ---------- | ------------------------------------------------------------ |
+| FPS      | 24         | हर सेकंड चलने वाले फ़्रेम की संख्या।                         |
+| अवधि     | 250 फ़्रेम | एनिमेशन टाइमलाइन की कुल लंबाई।                               |
+| कीफ़्रेम | कोई नहीं   | चुने हुए फ़्रेम पर दर्ज कैमरे की स्थिति, ज़ूम और ब्रेकपॉइंट। |

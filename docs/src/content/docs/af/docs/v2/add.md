@@ -2,22 +2,22 @@
 title: Voeg by
 ---
 
-The **Add** button in the document toolbar opens a searchable catalog of tools and imports. Search by name, use the category sections, or filter by pack to find an item. You can mark tools as favorites so they appear together at the top of the catalog.
+Die **Voeg by**-knoppie op die dokument se nutsbalk maak ’n deursoekbare katalogus van gereedskap en invoeropsies oop. Soek ’n item op naam, blaai deur die kategorieë of filtreer volgens pak. Merk gereedskap as gunstelinge om dit boaan die katalogus saam te groepeer.
 
-## Add a tool
+## Voeg gereedskap by
 
-Choose a tool to place it on the toolbar. Most tools become active immediately. Select the active tool again to open its properties. Drag tools on the toolbar to reorder them. See the [tool overview](../tools/) for how tools work and the individual tool guides for their settings.
+Kies die gereedskap wat jy op die nutsbalk wil plaas. Die meeste gereedskap word onmiddellik geaktiveer. Kies die aktiewe gereedskap weer om sy eienskappe oop te maak. Sleep gereedskap op die nutsbalk om die volgorde te verander. Sien die [oorsig van gereedskap](../tools/) vir die werking daarvan en die afsonderlike gidse vir die instellings van elkeen.
 
-The catalog groups tools by what they do:
+Die katalogus groepeer gereedskap volgens funksie:
 
-- **Normal tools** draw or edit content on the canvas.
-- **Surface tools** create shapes, textures, [tables](../tools/table/), and other rectangular content.
-- **View tools** change how you interact with the canvas.
-- **Import tools** bring content into the document. See [Importing](../importing/).
-- **Action tools** run when selected, such as Undo or Redo. Use the play button on a catalog item to run it once without adding it to the toolbar.
+- **Gewone gereedskap** teken of redigeer inhoud op die doek.
+- **Oppervlakgereedskap** skep vorms, teksture, [tabelle](../tools/table/) en ander reghoekige inhoud.
+- **Aansiggereedskap** verander hoe jy met die doek werk.
+- **Invoergereedskap** bring inhoud in die dokument in. Sien [Invoer](../importing/).
+- **Aksiegereedskap**, soos Ontdoen en Herdoen, voer die aksie uit sodra jy dit kies. Gebruik ’n katalogusitem se speelknoppie om dit een keer uit te voer sonder om dit by die nutsbalk te voeg.
 
-Tools can also come from [packs](../pack/), so the available presets can differ between documents and installations.
+Gereedskap kan ook uit [pakke](../pack/) kom. Die beskikbare voorafinstellings kan dus tussen dokumente en installasies verskil.
 
-## Import content
+## Voer inhoud in
 
-The Import section offers file, OneNote, and camera entries when available on your device. Select an entry to import once, or use its pin button to add a reusable import tool to the toolbar. Available file formats and what happens after import are covered in [Importing](../importing/).
+Die invoerafdeling bied opsies vir lêers, OneNote en die kamera waar dit op jou toestel beskikbaar is. Kies ’n opsie vir eenmalige invoer of gebruik sy speldknoppie om herbruikbare invoergereedskap by die nutsbalk te voeg. [Invoer](../importing/) bespreek die beskikbare lêerformate en wat ná invoer gebeur.

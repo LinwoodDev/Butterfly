@@ -1,17 +1,17 @@
 ---
-title: ପଥବିଂଦୁ
+title: ପଥବିନ୍ଦୁ
 ---
 
-With waypoints, you can save important locations in your notes and quickly navigate between them.
+ପଥବିନ୍ଦୁ ଦ୍ୱାରା ଟିପ୍ପଣୀରେ ଗୁରୁତ୍ୱପୂର୍ଣ୍ଣ ସ୍ଥାନ ସଞ୍ଚୟ କରି ଗୋଟିକରୁ ଅନ୍ୟଟିକୁ ଶୀଘ୍ର ଯାଇପାରିବେ।
 
-Open the Waypoints dialog by clicking on the Butterfly button and selecting Waypoints, or by selecting the Waypoints icon in the Navigation Rail if it is enabled.
+Butterfly ବଟନ୍ କ୍ଲିକ୍ କରି ପଥବିନ୍ଦୁ ବାଛି ବା ନାଭିଗେସନ୍ ପଟି ସକ୍ରିୟ ଥିଲେ ସେଥିରେ ପଥବିନ୍ଦୁ ଆଇକନ୍ ବାଛି ପଥବିନ୍ଦୁ ସଂଳାପ ବାକ୍ସ ଖୋଲନ୍ତୁ।
 
-For a precise camera position or zoom before saving a waypoint, use [Utilities → Camera](../utilities/#camera).
+ପଥବିନ୍ଦୁ ସଞ୍ଚୟ ପୂର୍ବରୁ କ୍ୟାମେରାର ସଠିକ୍ ଅବସ୍ଥାନ ବା ଜୁମ୍ ପାଇଁ [ସହାୟକ ଉପକରଣ → କ୍ୟାମେରା](../utilities/#camera) ବ୍ୟବହାର କରନ୍ତୁ।
 
-To create a waypoint, move to the position on the canvas where you would like to place the waypoint, open the Waypoints dialog, and select Create. If Scale is checked, the canvas's current zoom amount will be saved in the waypoint, and the canvas will return to that same zoom amount whenever you navigate to the waypoint.
+ପଥବିନ୍ଦୁ ତିଆରି କରିବାକୁ କ୍ୟାନଭାସ୍ରେ ଯେଉଁଠି ପଥବିନ୍ଦୁ ରଖିବେ ସେଠାକୁ ଯାଇ ପଥବିନ୍ଦୁ ସଂଳାପ ବାକ୍ସ ଖୋଲନ୍ତୁ ଓ ତିଆରି କରନ୍ତୁ ବିକଳ୍ପ ବାଛନ୍ତୁ। ସ୍କେଲ୍ ଚିହ୍ନିତ ଥିଲେ କ୍ୟାନଭାସ୍ର ବର୍ତ୍ତମାନର ଜୁମ୍ ପଥବିନ୍ଦୁରେ ସଞ୍ଚୟ ହେବ ଓ ସେହି ପଥବିନ୍ଦୁକୁ ଗଲେ ପ୍ରତିଥର କ୍ୟାନଭାସ୍ ସେହି ଜୁମ୍‌କୁ ଫେରିବ।
 
-To replace/overwrite an existing waypoint, move to a new position on the canvas, open the Waypoints dialog, and select Replace.
+ପୂର୍ବ ପଥବିନ୍ଦୁ ବଦଳାଇବାକୁ କ୍ୟାନଭାସ୍ରେ ନୂଆ ସ୍ଥାନକୁ ଯାଇ ପଥବିନ୍ଦୁ ସଂଳାପ ବାକ୍ସ ଖୋଲନ୍ତୁ ଓ ବଦଳାନ୍ତୁ ବିକଳ୍ପ ବାଛନ୍ତୁ।
 
-## The Origin waypoint
+## ମୂଳ ପଥବିନ୍ଦୁ
 
-The Origin waypoint is a special waypoint that defines the default position and scale when a document is opened. To change the default position or zoom, simply select Replace on the Origin waypoint.
+ମୂଳବିନ୍ଦୁ ଏକ ବିଶେଷ ପଥବିନ୍ଦୁ ଯାହା ଦସ୍ତାବିଜ ଖୋଲିବାବେଳେ ଡିଫଲ୍ଟ ଅବସ୍ଥାନ ଓ ସ୍କେଲ୍ ନିର୍ଦ୍ଧାରଣ କରେ। ଡିଫଲ୍ଟ ଅବସ୍ଥାନ ବା ଜୁମ୍ ବଦଳାଇବାକୁ ମୂଳବିନ୍ଦୁ ପଥବିନ୍ଦୁରେ ବଦଳାନ୍ତୁ ବିକଳ୍ପ ବାଛନ୍ତୁ।

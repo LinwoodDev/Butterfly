@@ -2,31 +2,31 @@
 title: 템플릿
 ---
 
-In Butterfly, templates are a helpful way to make a document a starting point for quick use.
+Butterfly에서는 문서를 템플릿으로 만들어 새 작업을 빠르게 시작할 수 있습니다.
 
-For example, if you like having a [highlighter](../tools/pen/) and a dotted [background](../background/) when taking notes, you can use templates to quickly apply the tools you need and the specific background you like.
+예를 들어 필기할 때 [형광펜](../tools/pen/)과 점무늬 [배경](../background/)을 즐겨 쓴다면 템플릿으로 필요한 도구와 원하는 배경을 빠르게 적용할 수 있습니다.
 
-## What do templates store?
+## 템플릿에 저장되는 내용
 
-Templates are basically documents that you use as a starting point.
+템플릿은 기본적으로 새 작업의 출발점으로 사용하는 문서입니다.
 
-They store everything a normal document does, including:
+일반 문서와 마찬가지로 다음 항목을 비롯한 모든 정보를 저장합니다.
 
-- [Tools](../tools/)
-- Document Content like pictures, drawings, strokes, etc.
-- The settings for each tool
-- [Layers](../layers/)
-- [Areas](../areas/)
-- [Pages](../pages/)
+- [도구](../tools/)
+- 사진, 그림, 획 등 문서 내용
+- 각 도구의 설정
+- [레이어](../layers/)
+- [영역](../areas/)
+- [페이지](../pages/)
 
-## How to make a template?
+## 템플릿 만드는 방법
 
-Make a note with the content, tools, pages, and background you want to reuse. Open the Butterfly menu, choose **Templates**, then select **Create** in the template dialog. Enter a name. The file name and directory fields are optional; use them if you want to control how the template is stored.
+재사용할 내용, 도구, 페이지, 배경이 담긴 노트를 만드세요. Butterfly 메뉴에서 **템플릿**을 선택한 후 템플릿 대화 상자에서 **만들기**를 선택하세요. 이름을 입력하세요. 파일 이름과 디렉터리는 선택 사항입니다. 템플릿 저장 방식을 지정하고 싶을 때 입력하세요.
 
-When creating another note, select a template from the Home view's Quickstart section or choose **Templates** from the Butterfly menu in an open document. Creating a note from a template makes a separate document, so later edits to that note do not change the template.
+다른 노트를 만들려면 홈 화면의 빠른 시작 섹션에서 템플릿을 선택하거나 열려 있는 문서의 Butterfly 메뉴에서 **템플릿**을 선택하세요. 템플릿으로 노트를 만들면 별도의 문서가 생성되므로 나중에 노트를 편집해도 템플릿은 바뀌지 않습니다.
 
-The template dialog can switch storage connections and export templates as packaged or raw Butterfly files. You can also select multiple user templates to export or delete them.
+템플릿 대화 상자에서 저장소 연결을 전환하거나 템플릿을 패키지 또는 원시 Butterfly 파일로 내보낼 수 있습니다. 여러 사용자 템플릿을 선택하여 한꺼번에 내보내거나 삭제할 수도 있습니다.
 
-## Where can I find more templates?
+## 다른 템플릿은 어디에서 찾을 수 있나요?
 
-Export a template from the template dialog to share it as a Butterfly file. You can also share templates with the community through [Matrix or Discord](/community/).
+템플릿을 Butterfly 파일로 공유하려면 템플릿 대화 상자에서 내보내세요. [Matrix 또는 Discord](/community/)를 통해 커뮤니티와 템플릿을 공유할 수도 있습니다.

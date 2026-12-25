@@ -1,32 +1,32 @@
 ---
-title: Area tool
+title: ଅଞ୍ଚଳ ଉପକରଣ
 ---
 
-The area tool allows you to create, edit and remove areas.
+ଅଞ୍ଚଳ ଉପକରଣରେ ଅଞ୍ଚଳ ତିଆରି, ସମ୍ପାଦନା ଓ ହଟାଇବା କାମ କରିପାରିବେ।
 
-For an overview of how areas work, see [Areas](../../areas).
+ଅଞ୍ଚଳ କିପରି କାମ କରେ ଜାଣିବାକୁ [ଅଞ୍ଚଳ](../../areas) ଦେଖନ୍ତୁ।
 
 ## କାର୍ଯ୍ୟ
 
-|        ମାଉସ୍        |      ଟଚ୍     |       Action      |
-| :-----------------: | :----------: | :---------------: |
-| Left click and drag | Tap and drag | Create a new area |
-|     Middle click    |  Two fingers |    Move canvas    |
-|     Right click     |   Long tap   |     Edit area     |
+|          ମାଉସ୍         |         ଟଚ୍        |          କାର୍ୟ         |
+| :--------------------: | :----------------: | :--------------------: |
+| ବାମ କ୍ଲିକ୍ କରି ଟାଣନ୍ତୁ | ଟ୍ୟାପ୍ କରି ଟାଣନ୍ତୁ | ନୂଆ ଅଞ୍ଚଳ ତିଆରି କରନ୍ତୁ |
+|     ମଝି ବଟନ୍ କ୍ଲିକ୍    |     ଦୁଇ ଆଙ୍ଗୁଠି    |    କ୍ୟାନଭାସ୍ ସରାନ୍ତୁ   |
+|      ଡାହାଣ କ୍ଲିକ୍      |     ଦବାଇ ଧରନ୍ତୁ    |  ଅଞ୍ଚଳ ସମ୍ପାଦନା କରନ୍ତୁ |
 
-## Configuration {#configuration}
+## ସେଟିଂସ୍ {#configuration}
 
-|     Property |   Default  | ଵର୍ଣ୍ଣନା                                                                                                                                                                                                                                                                                                                                                                                                         |
-| -----------: | :--------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ନାମ ପଚାରନ୍ତୁ |    false   | Whether a name prompt will appear before creation.                                                                                                                                                                                                                                                                                                                                               |
-|         ରଙ୍ଗ | ସଜିତ ନୁହେଁ | Optional color used to display the area.                                                                                                                                                                                                                                                                                                                                                         |
-|     ପ୍ରିସେଟ୍ |    none    | Size and aspect ratio presets in the area size controls.                                                                                                                                                                                                                                                                                                                                         |
-|       ପ୍ରସ୍ଥ |     `0`    | The fixed width for new areas. If set to `0`, this setting will be ignored.                                                                                                                                                                                                                                                                                                      |
-|       ଉଚ୍ଚତା |     `0`    | The fixed height for new areas. If set to `0`, this setting will be ignored.                                                                                                                                                                                                                                                                                                     |
-|   ପ୍ରମାଣୁପାତ |     `0`    | The fixed aspect ratio for new areas. Select a preset from the segmented control or enter a custom value in the input field. An aspect ratio is defined as width / height, so values less than `1` will be taller than they are wide, and values greater than `1` will be wider than they are tall. If set to `0`, this setting will be ignored. |
+|          ଗୁଣ |   ଡିଫଲ୍ଟ   | ଵର୍ଣ୍ଣନା                                                                                                                                                                                                                                                     |
+| -----------: | :--------: | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ନାମ ପଚାରନ୍ତୁ |    false   | ତିଆରି ପୂର୍ବରୁ ନାମ ମଗାଯିବ କି ନାହିଁ।                                                                                                                                                                                                                           |
+|         ରଙ୍ଗ | ସଜିତ ନୁହେଁ | ଅଞ୍ଚଳ ଦେଖାଇବା ପାଇଁ ଇଚ୍ଛାଧୀନ ରଙ୍ଗ।                                                                                                                                                                                                                            |
+|     ପ୍ରିସେଟ୍ | କିଛି ନାହିଁ | ଅଞ୍ଚଳ ଆକାର ନିୟନ୍ତ୍ରକରେ ଆକାର ଓ ପ୍ରସ୍ଥ ଓ ଉଚ୍ଚତା ଅନୁପାତର ପ୍ରିସେଟ୍।                                                                                                                                                                                              |
+|       ପ୍ରସ୍ଥ |     `0`    | ନୂଆ ଅଞ୍ଚଳର ସ୍ଥିର ପ୍ରସ୍ଥ। `0` ରଖିଲେ ଏହି ସେଟିଂ ଅଣଦେଖା ହେବ।                                                                                                                                                                                                     |
+|       ଉଚ୍ଚତା |     `0`    | ନୂଆ ଅଞ୍ଚଳର ସ୍ଥିର ଉଚ୍ଚତା। `0` ରଖିଲେ ଏହି ସେଟିଂ ଅଣଦେଖା ହେବ।                                                                                                                                                                                                     |
+|   ପ୍ରମାଣୁପାତ |     `0`    | ନୂଆ ଅଞ୍ଚଳର ସ୍ଥିର ପ୍ରସ୍ଥ ଓ ଉଚ୍ଚତା ଅନୁପାତ। ଖଣ୍ଡରେ ବିଭକ୍ତ ନିୟନ୍ତ୍ରକରୁ ପ୍ରିସେଟ୍ ବାଛନ୍ତୁ ବା ଇନପୁଟ୍ ଫିଲ୍ଡରେ ନିଜ ମାନ ଦିଅନ୍ତୁ। ଅନୁପାତ ହେଉଛି ପ୍ରସ୍ଥ / ଉଚ୍ଚତା। ମାନ `1` ଠାରୁ କମ୍ ହେଲେ ଉଚ୍ଚତା ଅଧିକ ଓ `1` ଠାରୁ ବେଶି ହେଲେ ପ୍ରସ୍ଥ ଅଧିକ ହେବ। `0` ରଖିଲେ ଏହି ସେଟିଂ ଅଣଦେଖା ହେବ। |
 
-There are three aspect ratio presets:
+ପ୍ରସ୍ଥ ଓ ଉଚ୍ଚତା ଅନୁପାତର ତିନିଟି ପ୍ରିସେଟ୍ ଅଛି:
 
-- Square (1:1)
-- Page portrait (1/sqrt(2)) - This is the default aspect ratio of an A4 page in portrait mode.
-- Page landscape (sqrt(2)) - This is the default aspect ratio of an A4 page in landscape mode.
+- ବର୍ଗ (1:1)
+- ପୃଷ୍ଠା ପୋର୍ଟ୍ରେଟ୍ (1/sqrt(2)) - ପୋର୍ଟ୍ରେଟ୍ ମୋଡ୍ରେ A4 ପୃଷ୍ଠାର ଡିଫଲ୍ଟ ପ୍ରସ୍ଥ ଓ ଉଚ୍ଚତା ଅନୁପାତ।
+- ପୃଷ୍ଠା ଲ୍ୟାଣ୍ଡସ୍କେପ୍ (sqrt(2)) - ଲ୍ୟାଣ୍ଡସ୍କେପ୍ ମୋଡ୍ରେ A4 ପୃଷ୍ଠାର ଡିଫଲ୍ଟ ପ୍ରସ୍ଥ ଓ ଉଚ୍ଚତା ଅନୁପାତ।

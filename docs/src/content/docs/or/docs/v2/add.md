@@ -2,22 +2,22 @@
 title: ଯୋଗ କରନ୍ତୁ
 ---
 
-The **Add** button in the document toolbar opens a searchable catalog of tools and imports. Search by name, use the category sections, or filter by pack to find an item. You can mark tools as favorites so they appear together at the top of the catalog.
+ଦସ୍ତାବିଜର ଟୁଲ୍‌ବାର୍ରେ **ଯୋଗ କରନ୍ତୁ** ବଟନ୍ ଦବାଇଲେ ଉପକରଣ ଓ ଆମଦାନି ବିକଳ୍ପ ଖୋଜିବା ପାଇଁ ତାଲିକା ଖୋଲେ। ନାମ ଅନୁସାରେ ଖୋଜନ୍ତୁ, ବର୍ଗ ବିଭାଗ ବ୍ୟବହାର କରନ୍ତୁ ବା ପ୍ୟାକ୍ ଅନୁସାରେ ଛାଣନ୍ତୁ। ଉପକରଣଗୁଡ଼ିକୁ ପସନ୍ଦର ବୋଲି ଚିହ୍ନିତ କଲେ ତାଲିକା ଉପରେ ଏକାଠି ଦିଶିବ।
 
-## Add a tool
+## ଉପକରଣ ଯୋଡ଼ନ୍ତୁ
 
-Choose a tool to place it on the toolbar. Most tools become active immediately. Select the active tool again to open its properties. Drag tools on the toolbar to reorder them. See the [tool overview](../tools/) for how tools work and the individual tool guides for their settings.
+ଟୁଲ୍‌ବାର୍ରେ ରଖିବାକୁ ଉପକରଣ ବାଛନ୍ତୁ। ଅଧିକାଂଶ ଉପକରଣ ତୁରନ୍ତ ସକ୍ରିୟ ହୁଏ। ଗୁଣଧର୍ମ ଖୋଲିବାକୁ ସକ୍ରିୟ ଉପକରଣକୁ ପୁଣି ବାଛନ୍ତୁ। କ୍ରମ ବଦଳାଇବାକୁ ଟୁଲ୍‌ବାର୍ରେ ଉପକରଣ ଟାଣନ୍ତୁ। ଉପକରଣ କିପରି କାମ କରେ ଜାଣିବାକୁ [ଉପକରଣ ପରିଚୟ](../tools/) ଓ ସେଟିଂସ୍ ପାଇଁ ପ୍ରତି ଉପକରଣର ମାର୍ଗଦର୍ଶିକା ଦେଖନ୍ତୁ।
 
-The catalog groups tools by what they do:
+ତାଲିକାରେ କାମ ଅନୁସାରେ ଉପକରଣକୁ ଗୋଷ୍ଠୀଭୁକ୍ତ କରାଯାଇଛି:
 
-- **Normal tools** draw or edit content on the canvas.
-- **Surface tools** create shapes, textures, [tables](../tools/table/), and other rectangular content.
-- **View tools** change how you interact with the canvas.
-- **Import tools** bring content into the document. See [Importing](../importing/).
-- **Action tools** run when selected, such as Undo or Redo. Use the play button on a catalog item to run it once without adding it to the toolbar.
+- **ସାଧାରଣ ଉପକରଣ** କ୍ୟାନଭାସ୍ରେ ଆଙ୍କିବା ବା ବିଷୟବସ୍ତୁ ସମ୍ପାଦନା ପାଇଁ।
+- **ପୃଷ୍ଠ ଉପକରଣ** ଆକୃତି, ଟେକ୍ସଚର୍, [ସାରଣୀ](../tools/table/) ଓ ଅନ୍ୟ ଆୟତାକାର ବିଷୟବସ୍ତୁ ତିଆରି କରେ।
+- **ଦୃଶ୍ୟ ଉପକରଣ** କ୍ୟାନଭାସ୍ ସହ କାମ କରିବା ଢଙ୍ଗ ବଦଳାଏ।
+- **ଆମଦାନି ଉପକରଣ** ଦସ୍ତାବିଜକୁ ବିଷୟବସ୍ତୁ ଆଣେ। [ଆମଦାନି](../importing/) ଦେଖନ୍ତୁ।
+- **କାର୍ଯ୍ୟ ଉପକରଣ** ବାଛିବା ମାତ୍ରେ ଚାଲେ, ଯେପରିକି ପୂର୍ବ କାମକୁ ଫେରନ୍ତୁ ବା ପୁଣି କରନ୍ତୁ। ଟୁଲ୍‌ବାର୍ରେ ନ ଯୋଡ଼ି ଥରେ ଚଲାଇବାକୁ ତାଲିକାରେ ଥିବା ଆଇଟମ୍‌ର ପ୍ଲେ ବଟନ୍ ଦବାନ୍ତୁ।
 
-Tools can also come from [packs](../pack/), so the available presets can differ between documents and installations.
+ଉପକରଣ [ପ୍ୟାକ୍](../pack/)ରୁ ମଧ୍ୟ ଆସିପାରେ, ତେଣୁ ଦସ୍ତାବିଜ ଓ ଇନଷ୍ଟଲେସନ୍ ଅନୁସାରେ ଉପଲବ୍ଧ ପ୍ରିସେଟ୍ ଭିନ୍ନ ଟ୍ୟାପ୍ କରନ୍ତୁ।
 
-## Import content
+## ବିଷୟବସ୍ତୁ ଆମଦାନି
 
-The Import section offers file, OneNote, and camera entries when available on your device. Select an entry to import once, or use its pin button to add a reusable import tool to the toolbar. Available file formats and what happens after import are covered in [Importing](../importing/).
+ଡିଭାଇସ୍‌ରେ ଉପଲବ୍ଧ ଥିଲେ ଆମଦାନି ବିଭାଗରେ ଫାଇଲ୍, OneNote ଓ କ୍ୟାମେରା ବିକଳ୍ପ ରହେ। ଥରେ ଆମଦାନି କରିବାକୁ ଏକ ବିକଳ୍ପ ବାଛନ୍ତୁ ବା ଏହାର ପିନ୍ ବଟନ୍ ଦ୍ୱାରା ଟୁଲ୍‌ବାର୍ରେ ପୁଣି ବ୍ୟବହାର କରିହେବା ଆମଦାନି ଉପକରଣ ଯୋଗ କରନ୍ତୁ। ଉପଲବ୍ଧ ଫାଇଲ୍ ଫର୍ମାଟ୍ ଓ ଆମଦାନି ପରେ କ’ଣ ହୁଏ ଜାଣିବାକୁ [ଆମଦାନି](../importing/) ଦେଖନ୍ତୁ।

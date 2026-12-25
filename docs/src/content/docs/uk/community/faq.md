@@ -1,69 +1,69 @@
 ---
-title: Найчастіші питання
+title: Поширені запитання
 ---
 
-Ось кілька питань, що часто ставляться.
+Ось кілька поширених запитань.
 
 ## Веб
 
-### Як встановити веб-версію?
+### Як установити вебверсію?
 
-You can install the web version by clicking on the install button in the title bar.
-After that you can use this app offline.
+Щоб установити вебверсію, натисніть кнопку встановлення на панелі заголовка.
+Після цього ви зможете користуватися застосунком без інтернету.
 
-### Метелик не завантажується Хоробрий
+### Butterfly не завантажується в Brave
 
-Brave Users who have set the 'Block Fingerprinting' Shield setting to Aggressive, need to change it to 'Standard' or just plain 'Block Fingerprinting'.
-Click on the shield icon in the address bar to change the setting.
-Try updating your browser to the latest version.
+Якщо в Brave для параметра «Block Fingerprinting» у Shields вибрано «Aggressive», змініть його на «Standard» або просто «Block Fingerprinting».
+Щоб змінити налаштування, натисніть піктограму щита в адресному рядку.
+Спробуйте оновити браузер до останньої версії.
 
-## Мобільний
+## Мобільні пристрої
 
-### S-Pen won't be recognized
+### Стилус S Pen не розпізнається
 
 > [#270](https://github.com/LinwoodDev/Butterfly/issues/270)
 
-See [Stylus support](/docs/v2/stylus-support/) for current behavior and workarounds.
+Поточну поведінку й обхідні рішення описано в розділі [Підтримка стилуса](/docs/v2/stylus-support/).
 
-I'm using the input provided by the flutter framework.
-This is the issue to track it: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846).
+Я використовую засоби введення фреймворку Flutter.
+Стежити за розв’язанням проблеми можна тут: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846).
 
-### Butterfly is slow
+### Butterfly працює повільно
 
-Butterfly is optimized every update, but sometimes the problem could be from your device.
+Ми оптимізуємо Butterfly з кожним оновленням, але іноді причина проблеми може бути у вашому пристрої.
 
-1. First, turn off your device's power saver mode.
-2. Then, set your screen refresh rate to its highest available (if supported by your device)
+1. Спершу вимкніть на пристрої режим енергозбереження.
+2. Потім виберіть найвищу доступну частоту оновлення екрана (якщо пристрій це підтримує)
 
-This allows Butterfly to refresh faster and feel more responsive.
+Тоді Butterfly зможе швидше оновлювати зображення й реагувати на ваші дії.
 
-If these steps dont help, please dont hesitate to complain in Matrix (recommended), Discord, or in Github.
+Якщо ці кроки не допомогли, повідомте про проблему в Matrix (рекомендовано), Discord або на GitHub.
 
-### Butterfly restarts in the background
+### Butterfly перезапускається у фоновому режимі
 
-Disable battery optimization for Butterfly.  
-Battery optimizations prevent apps from running normally in the background to save power.
+Вимкніть оптимізацію батареї для Butterfly.
+Для заощадження заряду оптимізація батареї обмежує звичайну роботу застосунків у фоновому режимі.
 
-Samsung, among other brands, usually put heavy battery restrictions on apps that crash frequently or overheat the device.
+Samsung та інші виробники зазвичай суворо обмежують енергоспоживання застосунків, які часто аварійно завершують роботу або перегрівають пристрій.
 
-If you dont know how to disable battery optimization for Butterfly, this website may help: [Dont kill my app!](https://dontkillmyapp.com/)
+Якщо не знаєте, як вимкнути оптимізацію батареї для Butterfly, вам може допомогти сайт [Dont kill my app!](https://dontkillmyapp.com/)
 
-### iOS support
+### Підтримка iOS
 
 > [#244](https://github.com/LinwoodDev/Butterfly/issues/244)
 
-Butterfly is available on iOS as preview. Click [here](https://butterfly.linwood.dev/downloads/ios) to download it. See [here](https://github.com/LinwoodDev/Butterfly/issues/244#issuecomment-1935460878) why it's not available on the App Store.
+Для iOS доступна попередня версія Butterfly. Натисніть [тут](https://butterfly.linwood.dev/downloads/ios), щоб завантажити її. Дізнатися, чому її немає в App Store, можна [тут](https://github.com/LinwoodDev/Butterfly/issues/244#issuecomment-1935460878).
 
-## Стільниця
+## Комп’ютер
 
-### Стильське введення не розпізнано
+### Введення стилусом не розпізнається
 
 > [#238](https://github.com/LinwoodDev/Butterfly/issues/238)
 
-See [Stylus support](/docs/v2/stylus-support/) for current behavior, settings, and issue links.
+Поточну поведінку, налаштування й посилання на проблеми наведено в розділі [Підтримка стилуса](/docs/v2/stylus-support/).
 
-I'm using the input provided by the flutter framework.
-There are already issues to track it:
+Я використовую засоби введення фреймворку Flutter.
+За цими проблемами вже можна стежити:
 Linux: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
 
-These issues are a bit older. The web version should work fine for now.
+Ці проблеми виникли дещо раніше. Поки що вебверсія має працювати добре.

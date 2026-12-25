@@ -1,11 +1,11 @@
 ---
-title: Spacer tool
+title: Narzędzie «Odstęp»
 ---
 
-With this tool you can add space between elements by dragging where you want to add space. Note that [Areas](../../areas) are not affected by this tool. Only their content is.
+Przeciągnij w miejscu, w którym chcesz dodać odstęp między elementami. To narzędzie nie zmienia samych [obszarów](../../areas). Zmienia tylko ich zawartość.
 
 ## Konfiguracja
 
-| Własność | Domyślny | Opis                                                                           |
-| -------- | -------- | ------------------------------------------------------------------------------ |
-| Kierunek | Poziomy  | Choose whether the tool adds space horizontally or vertically. |
+| Własność | Domyślny | Opis                                                                              |
+| -------- | -------- | --------------------------------------------------------------------------------- |
+| Kierunek | Poziomy  | Wybierz, czy narzędzie ma dodawać odstęp w poziomie czy w pionie. |

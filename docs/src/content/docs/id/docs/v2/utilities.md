@@ -1,29 +1,29 @@
 ---
-title: Utilities
+title: Utilitas
 ---
 
-Open the document settings with the wrench button beside the toolbar. The Utilities panel contains **File**, **Toolbars**, and **Camera** tabs.
+Buka pengaturan dokumen dengan tombol kunci pas di sebelah bilah alat. Panel Utilitas berisi tab **Berkas**, **Bilah alat**, dan **Kamera**.
 
 :::note
 
-Canvas controls are documented separately:
+Kontrol kanvas dijelaskan secara terpisah di sini.
 
-- [Background](/docs/v2/background)
-- [Grid](/docs/v2/tools/grid)
-- [Ruler](/docs/v2/tools/ruler)
+- [Latar belakang](/docs/v2/background)
+- [Kisi](/docs/v2/tools/grid)
+- [Penggaris](/docs/v2/tools/ruler)
 
 :::
 
 ## Berkas
 
-Use **Description** to add a short summary of the document. The **Capture thumbnail** row takes a preview from the current viewport for the file browser. Its crop button opens a dialog for choosing the thumbnail region more precisely.
+Gunakan **Deskripsi** untuk menambahkan ringkasan singkat dokumen. Baris **Ambil gambar mini** mengambil pratinjau dari area tampilan saat ini untuk penjelajah berkas. Tombol pangkasnya membuka dialog untuk memilih wilayah gambar mini dengan lebih tepat.
 
-The encryption row shows whether the document is encrypted. Select **Encrypt** to set a password, or **Unencrypt** to remove encryption after confirming the action. Keep the password available when you need to open the encrypted file again.
+Baris enkripsi menunjukkan apakah dokumen dienkripsi. Pilih **Enkripsi** untuk menetapkan kata sandi, atau **Dekripsi** untuk menghapus enkripsi setelah mengonfirmasi tindakan. Simpan kata sandi agar dapat membuka kembali berkas terenkripsi.
 
-## Toolbars {#toolbars}
+## Bilah alat {#toolbars}
 
-This tab lists toolbar layouts stored in your packs. Search or filter by pack, then select a layout to replace the document's current tools. If the current toolbar differs from every saved layout, it appears as **Custom**. Select **Custom** to save that arrangement into a pack for reuse. You can also [add and reorder individual tools](../intro/#customizing-the-toolbar) without saving a layout.
+Tab ini mencantumkan tata letak bilah alat yang disimpan di paket Anda. Cari atau filter berdasarkan paket, lalu pilih tata letak untuk mengganti alat yang digunakan dokumen saat ini. Jika bilah alat saat ini berbeda dari semua tata letak tersimpan, bilah tersebut ditampilkan sebagai **Kustom**. Pilih **Kustom** untuk menyimpan susunan itu ke paket agar dapat digunakan kembali. Anda juga dapat [menambahkan dan mengubah urutan masing-masing alat](../intro/#customizing-the-toolbar) tanpa menyimpan tata letak.
 
-## Camera {#camera}
+## Kamera {#camera}
 
-Use **Position** to jump to canvas coordinates, **Zoom** to set the view scale, and **Rotation** to turn the view by a precise angle. These change the camera view, not the position or rotation of the elements on the canvas. Save a view you want to revisit as a [waypoint](../waypoints/).
+Gunakan **Posisi** untuk beralih ke koordinat kanvas, **Zum** untuk mengatur skala tampilan, dan **Rotasi** untuk memutar tampilan dengan sudut yang tepat. Pengaturan ini mengubah tampilan kamera tanpa memengaruhi posisi atau rotasi elemen pada kanvas. Simpan tampilan yang ingin Anda kunjungi kembali sebagai [titik arah](../waypoints/).

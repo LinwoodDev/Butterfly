@@ -2,29 +2,29 @@
 title: Prezentacja
 ---
 
-The Presentation tool animates the camera across a page. You can move and zoom the view between keyframes, pause at breakpoints, and play the result as a presentation. Add the tool from **Add**, then select it to open the presentation toolbar.
+Narzędzie Prezentacja animuje ruch kamery po stronie. Przesuwaj i powiększaj widok między klatkami kluczowymi, zatrzymuj odtwarzanie w punktach przerwania i wyświetl wynik jako prezentację. Dodaj narzędzie przez **Dodaj** i wybierz je, aby otworzyć pasek prezentacji.
 
-## Create an animation
+## Tworzenie animacji
 
-1. Open the animation menu in the presentation toolbar and choose **Create**. Give the animation a name.
-2. Move to a frame on the timeline. Position and zoom the canvas where you want the camera to be at that point.
-3. Open the **Keyframe** menu. Add a camera keyframe to record the current position and zoom. Add more keyframes at later frames to create movement between them.
-4. Use **Play** to preview the animation and **Stop** to return to its start. The timeline and frame field let you jump to a specific frame.
+1. Otwórz menu animacji na pasku prezentacji i wybierz **Utwórz**. Nadaj animacji nazwę.
+2. Przejdź do klatki na osi czasu. Ustaw pozycję i powiększenie płótna odpowiednio do położenia kamery w tej chwili.
+3. Otwórz menu **Klatka kluczowa**. Dodaj klatkę kluczową kamery, aby zapisać bieżącą pozycję i powiększenie. Dodaj kolejne klatki kluczowe dalej na osi czasu, aby uzyskać ruch między nimi.
+4. Wybierz **Odtwórz**, aby obejrzeć animację, lub **Zatrzymaj**, aby wrócić na początek. Przejdź do konkretnej klatki za pomocą osi czasu lub pola numeru klatki.
 
-The Keyframe menu can also record only **Position** or **Zoom**. A **Breakpoint** pauses playback at that frame. Remove an unwanted key from the same menu after selecting its frame.
+W menu Klatka kluczowa możesz też zapisać tylko **Pozycję** lub **Powiększenie**. **Punkt przerwania** wstrzymuje odtwarzanie na danej klatce. Aby usunąć zbędny klucz, wybierz jego klatkę i użyj tego samego menu.
 
-## Adjust and present
+## Dostosowanie i prezentacja
 
-Use the animation menu to duplicate, rename, or delete an animation. The settings menu controls **FPS** (frames per second), the current frame, and the animation's duration. A longer duration gives you more frames to work with; FPS controls playback speed.
+W menu animacji możesz powielić animację, zmienić jej nazwę lub ją usunąć. W menu ustawień zmienisz **FPS** (klatki na sekundę), bieżącą klatkę i czas trwania animacji. Dłuższy czas trwania daje więcej klatek. FPS określa prędkość odtwarzania.
 
-Open the presentation menu and choose **Play** to enter presentation mode. Butterfly shows the available controls before starting and offers a full-screen option. The same menu can export the animation to PDF using its camera positions and breakpoints. For other output formats, see [Exporting](../../exporting/).
+Otwórz menu prezentacji i wybierz **Odtwórz**, aby przejść do trybu prezentacji. Przed rozpoczęciem Butterfly wyświetla dostępne elementy sterujące i opcję pełnego ekranu. W tym samym menu wyeksportujesz animację do PDF na podstawie pozycji kamery i punktów przerwania. Inne formaty wynikowe opisano w sekcji [Eksportowanie](../../exporting/).
 
-## Animation settings
+## Ustawienia animacji
 
-Animation settings are available after you select the tool:
+Po wybraniu narzędzia dostępne są ustawienia animacji:
 
-| Setting      | Domyślny   | Opis                                                                                |
-| ------------ | ---------- | ----------------------------------------------------------------------------------- |
-| FPS          | 24         | Frames played each second.                                          |
-| Czas trwania | 250 frames | Total length of the animation timeline.                             |
-| Keyframes    | Brak       | Camera position, zoom, and breakpoints recorded at selected frames. |
+| Ustawienie      | Domyślny   | Opis                                                                                            |
+| --------------- | ---------- | ----------------------------------------------------------------------------------------------- |
+| FPS             | 24         | Liczba klatek odtwarzanych na sekundę.                                          |
+| Czas trwania    | 250 klatek | Całkowita długość osi czasu animacji.                                           |
+| Klatki kluczowe | Brak       | Pozycja kamery, powiększenie i punkty przerwania zapisane w wybranych klatkach. |

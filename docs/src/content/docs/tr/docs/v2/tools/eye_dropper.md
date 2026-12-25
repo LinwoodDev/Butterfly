@@ -1,14 +1,14 @@
 ---
-title: Eye dropper tool
+title: Damlalık
 ---
 
-:::note[⚡ Action tool]
+:::note[⚡ Eylem aracı]
 
-This is a special action tool.
-It can't be selected permanently and will run the action immediately when you click on it.
+Bu, belirli bir eylemi gerçekleştiren özel bir araçtır.
+Sürekli seçili tutulamaz. Tıkladığınız anda ilgili işlemi gerçekleştirir.
 
 :::
 
-When clicking on this tool you can find the color of the part you clicked on. The color will be copied to the clipboard. You can also choose colors directly with the [color picker](../../colors/).
+Tuvalde bir noktaya bu araçla tıklayarak o noktanın rengini öğrenebilirsiniz. Renk panoya kopyalanır. Renkleri doğrudan [renk seçiciyle](../../colors/) de seçebilirsiniz.
 
-If used as a [temporary tool](../#temporary-tools), the color will be applied to the primary selected tool.
+[Geçici araç](../#temporary-tools) olarak kullanıldığında renk, seçili ana araca uygulanır.

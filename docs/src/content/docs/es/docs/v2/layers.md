@@ -2,43 +2,34 @@
 title: Capas
 ---
 
-Layers allow you to separate elements from each other and choose which layers are rendered on top of
-others.
+Las capas permiten separar elementos y elegir qué capas se dibujan encima de otras.
 
-Layers are drawn from bottom to top, so the top layer will be shown above all other layers.
+Las capas se dibujan de abajo arriba. La capa superior aparece por encima de todas las demás.
 
-:::note\[Note]
+:::note
 
-Be aware that [Collections](../tools/collection) are not the same as layers. Collections are a
-lightweight way to group elements, but do not affect the order in which they are rendered.
+Las [colecciones](../tools/collection) y las capas cumplen funciones distintas. Las colecciones agrupan elementos sin modificar su orden de visualización.
 
 :::
 
-## The Layers dialog
+## Cuadro de diálogo Capas
 
-Open the layer dialog by clicking on the Butterfly button and selecting Layers, or by selecting the
-Layers icon in the Navigation Rail if it is enabled.
+Pulsa el botón Butterfly y selecciona Capas, o usa el icono Capas de la barra de navegación si está visible.
 
-Aquí puedes ver todas las capas del proyecto. To create a new layer, use the Create button. To
-show or hide a layer, use the eye button. To reorder the layers, click and drag the handle on the
-right. You can also delete, rename, or duplicate a layer by right-clicking the layer or selecting
-the three dots.
+Aquí puedes ver todas las capas del proyecto. Usa el botón Crear para añadir una capa. Usa el icono del ojo para mostrar u ocultar una capa. Arrastra el tirador de la derecha para reordenar las capas. Haz clic derecho en una capa o selecciona los tres puntos para eliminarla, cambiarle el nombre o duplicarla.
 
-## Arrange {#arrange}
+## Ordenar {#arrange}
 
-Within a layer you can set the rendering order by arranging the elements using
-the [context menu](../context_menu).
+En una capa, modifica el orden de los elementos desde el [menú contextual](../context_menu).
 
-|            Opción | Descripción                                                                       |
-| ----------------: | --------------------------------------------------------------------------------- |
-|           Avanzar | Renders the selection on top of the first element in front of it. |
-|      Enviar atrás | Renders the selection under the first element behind it.          |
-|   Traer al frente | Renders the selection in front of everything else.                |
-| Enviar al reverso | Renders the selection behind everything else.                     |
+|            Opción | Descripción                                                               |
+| ----------------: | ------------------------------------------------------------------------- |
+|           Avanzar | Adelanta la selección una posición.                       |
+|      Enviar atrás | Retrasa la selección una posición.                        |
+|   Traer al frente | Coloca la selección delante de todos los demás elementos. |
+| Enviar al reverso | Coloca la selección detrás de todos los demás elementos.  |
 
-By default, elements within the same layer that were placed later are put in front of elements that
-were placed before them.
-This order stays consistent except when changed via the context menu.
+Por defecto, en una misma capa, los elementos más recientes aparecen delante de los anteriores.
+El orden se conserva hasta que lo cambies en el menú contextual.
 
-For moved elements to be placed on top, enable `Bring moved elements to front` in the behaviors
-settings.
+Para situar delante los elementos movidos, activa `Traer al frente los elementos movidos` en los ajustes de comportamiento.

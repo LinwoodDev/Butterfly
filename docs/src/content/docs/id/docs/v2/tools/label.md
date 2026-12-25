@@ -1,74 +1,80 @@
 ---
-title: Label tool
+title: Alat «Label»
 ---
 
-With this tool you can add text, Markdown, or mathematical formulas into the infinite canvas.
+Alat ini memungkinkan Anda menambahkan teks, Markdown, atau rumus matematika ke kanvas tanpa batas.
 
-## Modes
+## Mode
 
-The label tool can be used in different modes:
+Alat Label dapat digunakan dalam beberapa mode berikut.
 
-|     Mode | Deskripsi                                       |
-| -------: | :---------------------------------------------- |
-|     Teks | Adds plain text labels.         |
-| Markdown | Adds formatted Markdown labels. |
+|     Mode | Deskripsi                                             |
+| -------: | :---------------------------------------------------- |
+|     Teks | Menambahkan label teks berformat.     |
+| Markdown | Menambahkan label Markdown berformat. |
 
-## Mathematics
+## Pintasan
 
-You can write mathematical formulas instead of drawing them by using the text label tool.
+Gunakan `Ctrl+B` untuk cetak tebal, `Ctrl+I` untuk cetak miring, dan `Ctrl+Shift+X` untuk mencoret teks.
+Di mode Teks, gunakan `Ctrl+U` untuk menggarisbawahi teks. Lihat [pintasan label](../../shortcuts/#editing-a-label)
+untuk perataan, Markdown, dan cara mengubah kombinasi tombol.
 
-The text label tool supports **LaTeX** for defining mathematical formulas.
+## Matematika
 
-## What is LaTeX?
+Anda dapat mengetik rumus matematika dengan alat label teks tanpa perlu menggambarnya.
 
-LaTeX is a markup language that has many features. You can use it to **write** mathematical formulas in Butterfly.
+Alat label teks mendukung **LaTeX** untuk menuliskan rumus matematika.
 
-### Why should I write math equations when I can draw them?
+## Apa itu LaTeX?
 
-It is up to you, but sometimes a properly formatted mathematical expression is preferred over handwriting.
+LaTeX adalah bahasa markah dengan beragam fitur. Anda dapat menggunakannya untuk **menulis** rumus matematika di Butterfly.
 
-## How do I apply LaTeX?
+### Mengapa mengetik persamaan jika saya bisa menggambarnya?
 
-To apply LaTeX to the text you have written, select the text and then press the math symbol in the toolbar.
+Pilihan ada di tangan Anda, tetapi terkadang ekspresi matematika dengan format rapi lebih sesuai daripada tulisan tangan.
 
-You need to follow LaTeX syntax for this to work.
+## Bagaimana cara menerapkan LaTeX?
 
-## LaTeX syntax
+Untuk menerapkan LaTeX pada teks yang Anda tulis, pilih teks lalu tekan simbol matematika di bilah alat.
 
-To start using LaTeX, you need to know its syntax.
+Agar berfungsi, penulisannya harus mengikuti sintaksis LaTeX.
 
-A backslash (`\`) must precede any LaTeX command to indicate it is a command.
+## Sintaks LaTeX
 
-An example command is `\int_{7}^{6}`, which is used to show the integral symbol:
+Untuk mulai menggunakan LaTeX, Anda perlu mengenal sintaksisnya.
+
+Awali setiap perintah LaTeX dengan garis miring terbalik (`\`) untuk menandainya sebagai perintah.
+
+Contohnya adalah perintah `\int_{7}^{6}` untuk menampilkan simbol integral berikut.
 
 $$
 \int_{7}^{6}
 $$
 
-### Useful commands
+### Perintah berguna
 
-| Command                                      | Deskripsi                                                                        | Example                                                             | Example command                           |
-| -------------------------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ----------------------------------------- |
-| `\sqrt[n]{arg}`                             | Square root symbol, or nth root                                                  | $\sqrt[3]{x+1}$ | `\sqrt[3]{x+1}`                          |
-| `\frac{num}{den}`                           | Fraction with numerator and denominator                                          | $\frac{a+1}{b-1}$                                                   | `\frac{a+1}{b-1}`                        |
-| `\stackrel{a}{b}`                           | Places something (`a`) above another (`b`) | $\stackrel{!}{=}$                                                   | `\stackrel{!}{=}`                        |
-| `\left<delimiter>` and `\right<delimiter>` | Scaling delimiters. `\left` must be paired with a `\right`     | $\left( \frac{x}{2} \right)$                     | `\left( \frac{x}{2} \right)`           |
-| `\sum_{lower}^{upper}`                      | Summation symbol with limits                                                     | $\sum_{i=1}^{n} i$                             | `\sum_{i=1}^{n} i`                       |
-| `\mid`                                      | Vertical bar as relation, such as “divides” or conditional                       | $a\mid b$                                                           | `a\mid b`                                |
-| `\prod_{lower}^{upper}`                     | Product symbol with limits                                                       | $\prod_{k=1}^{m} k$                            | `\prod_{k=1}^{m} k`                      |
-| `\int_{a}^{b}`                              | Integral with limits                                                             | $\int_{0}^{1} x^2\,dx$                        | `\int_{0}^{1} x^2\,dx`                  |
-| `\langle` and `\rangle`                    | Angle brackets for inner products or tuples                                      | $\langle v,w\rangle$                                                | `\langle v,w\rangle`                    |
-| `\in` and `\notin`                         | Set membership or not membership                                                 | $x\in A$, $y\notin B$                                               | `x\in A`, `y\notin B`                   |
-| `\forall` and `\exists`                    | Universal or existential quantifiers                                             | $\forall x\in\mathbb{R},\ \exists y$                                | `\forall x\in\mathbb{R},\ \exists y` |
-| `\to`                                       | Right arrow for functions or limits                                              | $f:A\to B$, $x_n\to x$         | `f:A\to B`, `x_n\to x`                  |
+| Perintah                                     | Deskripsi                                                                                             | Contoh                                                              | Contoh perintah                           |
+| -------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ----------------------------------------- |
+| `\sqrt[n]{arg}`                             | Simbol akar kuadrat atau akar pangkat ke-n                                                            | $\sqrt[3]{x+1}$ | `\sqrt[3]{x+1}`                          |
+| `\frac{num}{den}`                           | Pecahan dengan pembilang dan penyebut                                                                 | $\frac{a+1}{b-1}$                                                   | `\frac{a+1}{b-1}`                        |
+| `\stackrel{a}{b}`                           | Menempatkan satu unsur (`a`) di atas unsur lain (`b`)           | $\stackrel{!}{=}$                                                   | `\stackrel{!}{=}`                        |
+| `\left<delimiter>` dan `\right<delimiter>` | Pembatas yang ukurannya menyesuaikan isi. `\left` harus berpasangan dengan `\right` | $\left( \frac{x}{2} \right)$                     | `\left( \frac{x}{2} \right)`           |
+| `\sum_{lower}^{upper}`                      | Simbol penjumlahan dengan batas                                                                       | $\sum_{i=1}^{n} i$                             | `\sum_{i=1}^{n} i`                       |
+| `\mid`                                      | Garis vertikal sebagai relasi, misalnya “membagi habis” atau syarat                                   | $a\mid b$                                                           | `a\mid b`                                |
+| `\prod_{lower}^{upper}`                     | Simbol perkalian dengan batas                                                                         | $\prod_{k=1}^{m} k$                            | `\prod_{k=1}^{m} k`                      |
+| `\int_{a}^{b}`                              | Integral dengan batas                                                                                 | $\int_{0}^{1} x^2\,dx$                        | `\int_{0}^{1} x^2\,dx`                  |
+| `\langle` dan `\rangle`                    | Kurung sudut untuk hasil kali dalam atau tupel                                                        | $\langle v,w\rangle$                                                | `\langle v,w\rangle`                    |
+| `\in` dan `\notin`                         | Keanggotaan atau bukan keanggotaan dalam himpunan                                                     | $x\in A$, $y\notin B$                                               | `x\in A`, `y\notin B`                   |
+| `\forall` dan `\exists`                    | Kuantor universal atau eksistensial                                                                   | $\forall x\in\mathbb{R},\ \exists y$                                | `\forall x\in\mathbb{R},\ \exists y` |
+| `\to`                                       | Panah kanan untuk fungsi atau limit                                                                   | $f:A\to B$, $x_n\to x$         | `f:A\to B`, `x_n\to x`                  |
 
-## Configuration
+## Pengaturan
 
-|             Property |  Default  | Deskripsi                                                                              |
-| -------------------: | :-------: | :------------------------------------------------------------------------------------- |
-|                 Mode |    Teks   | The label mode. Available modes are Text and Markdown. |
-|          Latar depan |   Black   | The text color.                                                        |
-|                 Alfa |    255    | Opacity of the foreground color.                                       |
-|                Skala |     2     | The scale of the label.                                                |
-| Bergantung pada zoom |   false   | Changes the label size based on the zoom level.                        |
-|          Style sheet | Tidak ada | The style sheet used for the label.                                    |
+|            Properti |   Bawaan  | Deskripsi                                                                                |
+| ------------------: | :-------: | :--------------------------------------------------------------------------------------- |
+|                Mode |    Teks   | Mode label. Mode yang tersedia adalah Teks dan Markdown. |
+|         Latar depan |   Hitam   | Warna teks.                                                              |
+|                Alfa |    255    | Opasitas warna latar depan.                                              |
+|               Skala |     2     | Skala label.                                                             |
+| Bergantung pada zum |   false   | Mengubah ukuran label berdasarkan tingkat zum.                           |
+|         Lembar gaya | Tidak ada | Lembar gaya yang digunakan untuk label.                                  |

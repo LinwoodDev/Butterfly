@@ -1,48 +1,55 @@
 ---
-title: Selfhosting
+title: Sopstveni server
 ---
 
-![Stable release version](https://img.shields.io/badge/dynamic/yaml?color=c4840d&label=Stable&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fstable%2Fapp%2Fpubspec.yaml&style=for-the-badge)
-![Nightly release version](https://img.shields.io/badge/dynamic/yaml?color=f7d28c&label=Nightly&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fnightly%2Fapp%2Fpubspec.yaml&style=for-the-badge)
+![Stabilna verzija](https://img.shields.io/badge/dynamic/yaml?color=c4840d&label=Stable&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fstable%2Fapp%2Fpubspec.yaml&style=for-the-badge)
+![Noćna verzija](https://img.shields.io/badge/dynamic/yaml?color=f7d28c&label=Nightly&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fnightly%2Fapp%2Fpubspec.yaml&style=for-the-badge)
 
-It is very easy to host your own butterfly web server.
+Veoma je lako postaviti sopstveni veb-server za Butterfly.
 
-## Simple server
+## Jednostavan server
 
-Install flutter and build the app using:
+Instalirajte Flutter i [Rust pomoću alata rustup](https://rustup.rs). Jednom pripremite alate
+za veb, a zatim pokrenite izgradnju iz korena repozitorijuma. Flutter kopira generisani
+OneNote parser iz `app/web/pkg` u izdanje.
 
 ```bash
+rustup target add wasm32-unknown-unknown
+cargo install wasm-pack --version 0.15.0 --locked
+dart pub get -C tools
 cd app
 flutter pub get
-flutter build web
+dart ../tools/build_onenote_web.dart
+flutter build web --no-pub --wasm --no-deprecated-js-interop --release --no-web-resources-cdn
+dart ../tools/build_web_service_worker.dart
 ```
 
-Serve files from `app/build/web` and fall back to `index.html` when no file
-matches the URL. This lets users open and reload direct links such as `/embed`
-and `/local/...`. For Wasm builds, serve `.mjs` as `application/javascript` and
-`.wasm` as `application/wasm`.
+Poslužujte datoteke iz `app/build/web` i vratite `index.html` ako nijedna datoteka
+ne odgovara URL-u. Tako korisnici mogu otvarati i ponovo učitavati direktne veze kao što su `/embed`
+i `/local/...`. Za Wasm izdanja poslužujte `.mjs` kao `application/javascript`, a
+`.wasm` kao `application/wasm`.
 
 ## Docker
 
-### Dockerhub
+### Docker Hub
 
-You can pull the latest version of the image from Dockerhub using:
+Najnoviju verziju slike možete preuzeti sa Docker Hub-a pomoću sledeće komande:
 
 ```bash
 docker pull linwooddev/butterfly
 ```
 
-The tags are:
+Oznake su:
 
-- `:latest` is the current main branch
-- `:dev` is the current develop branch
-- `:stable` is the latest stable release (like the git tag)
-- `:nightly` is the latest nightly release (like the git tag)
-- Tags starting with `:v` are releases
+- `:latest` predstavlja trenutno stanje grane main
+- `:dev` predstavlja trenutno stanje grane develop
+- `:stable` je najnovije stabilno izdanje (kao istoimena Git oznaka)
+- `:nightly` je najnovije noćno izdanje (kao istoimena Git oznaka)
+- Oznake koje počinju sa `:v` predstavljaju izdanja
 
-Start the server using: `docker run -p 8080:80 -d linwooddev/butterfly`.
+Pokrenite server pomoću komande `docker run -p 8080:80 -d linwooddev/butterfly`.
 
-### Selfbuilding
+### Samostalno kompajliranje
 
-Clone the repository and run `docker build -t linwood-butterfly .` from its root.
-Start the server using: `docker run -p 8080:80 -d linwood-butterfly`.
+Klonirajte repozitorijum i pokrenite `docker build -t linwood-butterfly .` iz njegovog korena.
+Pokrenite server pomoću komande `docker run -p 8080:80 -d linwood-butterfly`.

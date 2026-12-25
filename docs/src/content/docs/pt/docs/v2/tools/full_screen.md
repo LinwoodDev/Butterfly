@@ -1,13 +1,12 @@
 ---
-title: Full screen tool
+title: Ferramenta «Ecrã inteiro»
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 Ferramenta que pode ser ativada e desativada]
 
-This is a special tool.
-It can't be selected and will run the action immediately when you click on it.
+Esta é uma ferramenta especial.
+Ao clicar, a ação é executada de imediato sem selecionar a ferramenta.
 
 :::
 
-Clicking this tool toggles full-screen mode. In full-screen mode, the sidebar and app bar are hidden
-to make more room for the canvas. A second click restores the previous state.
+Clique nesta ferramenta para alternar o modo de ecrã inteiro. O modo de ecrã inteiro oculta a barra lateral e a barra da aplicação para dar mais espaço à tela. Um segundo clique restaura o estado anterior.

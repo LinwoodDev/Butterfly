@@ -1,32 +1,32 @@
 ---
-title: Area tool
+title: 영역 도구
 ---
 
-The area tool allows you to create, edit and remove areas.
+영역 도구로 영역을 만들고 편집하거나 제거할 수 있습니다.
 
-For an overview of how areas work, see [Areas](../../areas).
+영역의 작동 방식은 [영역](../../areas)을 참고하세요.
 
 ## 작업
 
-|         마우스         |      터치      |       Action      |
-| :-----------------: | :----------: | :---------------: |
-| Left click and drag | Tap and drag | Create a new area |
-|     Middle click    |  Two fingers |    Move canvas    |
-|     Right click     |   Long tap   |     Edit area     |
+|     마우스     |    터치   |    동작    |
+| :---------: | :-----: | :------: |
+| 왼쪽 클릭 후 드래그 | 탭 후 드래그 | 새 영역 만들기 |
+|    가운데 클릭   |  두 손가락  |  캔버스 이동  |
+|    오른쪽 클릭   |  길게 누르기 |   영역 편집  |
 
-## Configuration {#configuration}
+## 설정 {#configuration}
 
-| Property | Default | 설명                                                                                                                                                                                                                                                                                                                                                                                                               |
-| -------: | :-----: | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|    이름 요청 |  false  | Whether a name prompt will appear before creation.                                                                                                                                                                                                                                                                                                                                               |
-|    Color |  설정 안 됨 | Optional color used to display the area.                                                                                                                                                                                                                                                                                                                                                         |
-|      프리셋 |   none  | Size and aspect ratio presets in the area size controls.                                                                                                                                                                                                                                                                                                                                         |
-|       너비 |   `0`   | The fixed width for new areas. If set to `0`, this setting will be ignored.                                                                                                                                                                                                                                                                                                      |
-|       높이 |   `0`   | The fixed height for new areas. If set to `0`, this setting will be ignored.                                                                                                                                                                                                                                                                                                     |
-|      종횡비 |   `0`   | The fixed aspect ratio for new areas. Select a preset from the segmented control or enter a custom value in the input field. An aspect ratio is defined as width / height, so values less than `1` will be taller than they are wide, and values greater than `1` will be wider than they are tall. If set to `0`, this setting will be ignored. |
+|    속성 |   기본값  | 설명                                                                                                                                                                                                                                  |
+| ----: | :----: | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 이름 요청 |  false | 만들기 전에 이름을 입력하라는 메시지를 표시할지 지정합니다.                                                                                                                                                                                   |
+|    색상 | 설정 안 됨 | 영역을 표시할 색상을 선택할 수 있습니다.                                                                                                                                                                                             |
+|   프리셋 |   없음   | 영역 크기 설정에서 사용할 크기 및 가로세로 비율 프리셋입니다.                                                                                                                                                                                 |
+|    너비 |   `0`  | 새 영역에 적용할 고정 너비입니다. `0`으로 설정하면 이 설정을 무시합니다.                                                                                                                                                         |
+|    높이 |   `0`  | 새 영역에 적용할 고정 높이입니다. `0`으로 설정하면 이 설정을 무시합니다.                                                                                                                                                         |
+|   종횡비 |   `0`  | 새 영역에 적용할 고정 가로세로 비율입니다. 분할 버튼에서 프리셋을 선택하거나 입력란에 원하는 값을 입력하세요. 가로세로 비율은 너비를 높이로 나눈 값입니다. `1`보다 작으면 세로로 길고 `1`보다 크면 가로로 깁니다. `0`으로 설정하면 이 설정을 무시합니다. |
 
-There are three aspect ratio presets:
+가로세로 비율 프리셋은 세 가지입니다.
 
-- Square (1:1)
-- Page portrait (1/sqrt(2)) - This is the default aspect ratio of an A4 page in portrait mode.
-- Page landscape (sqrt(2)) - This is the default aspect ratio of an A4 page in landscape mode.
+- 정사각형 (1:1)
+- 세로 페이지(1/sqrt(2)) - 세로 방향 A4 용지의 기본 가로세로 비율입니다.
+- 가로 페이지(sqrt(2)) - 가로 방향 A4 용지의 기본 가로세로 비율입니다.

@@ -2,26 +2,26 @@
 title: Strony
 ---
 
-Pages are a way to organize your notes by allowing separate infinite canvases to be contained in a single document.
+Strony pomagają uporządkować notatki na osobnych nieskończonych płótnach w jednym dokumencie.
 
 :::note
 
-Pages are **not** used to create regions on the infinite canvas. To create canvas regions, use [Areas](../areas).
+Strony **nie** służą do wyznaczania obszarów na nieskończonym płótnie. Do tego służą [obszary](../areas).
 
 :::
 
-## Open and create pages
+## Otwieranie i tworzenie stron
 
-Open **Pages** from the Butterfly menu or the navigator. Select a page in the list to open it. The create bar offers four positions for a new page: before or after the current page, first, or last.
+Otwórz **Strony** w menu Butterfly lub w nawigatorze. Wybierz stronę z listy, aby ją otworzyć. Pasek tworzenia pozwala dodać stronę przed bieżącą, po niej, na początku lub na końcu.
 
-Each page has its own canvas. Switch between pages to keep separate parts of a note together in one Butterfly document. To mark a location _within_ a page, use a [waypoint](../waypoints/) instead.
+Każda strona ma własne płótno. Przełączaj strony, aby przechowywać różne części notatki w jednym dokumencie Butterfly. Aby oznaczyć miejsce _na_ stronie, użyj [punktu nawigacyjnego](../waypoints/).
 
-## Organize pages
+## Porządkowanie stron
 
-Drag a page in the list to change its order. Open a page's menu to duplicate it, select it, or delete it. You can also edit its name directly in the list. The current page cannot be deleted from its own menu.
+Przeciągnij stronę na liście, aby zmienić jej pozycję. W menu strony możesz ją powielić, zaznaczyć lub usunąć. Nazwę możesz też zmienić bezpośrednio na liście. Nie można usunąć bieżącej strony z jej własnego menu.
 
-To create folders of pages, add a `/` in the name of a page, such as `Chapter 1/Notes`. The Pages navigator shows **Chapter 1** as a folder. Open that folder to reach **Notes**, and use the location field or up button to move between folders. Renaming a page with another slash path moves it within the page list.
+Aby utworzyć foldery stron, użyj `/` w nazwie strony, np. `Rozdział 1/Notatki`. Nawigator stron pokaże **Rozdział 1** jako folder. Otwórz folder, aby przejść do **Notatek**. Użyj pola lokalizacji lub przycisku w górę, aby przełączać foldery. Zmiana ścieżki z ukośnikami w nazwie przenosi stronę na liście.
 
-For bulk operations, select a page from its menu or long press it to enter selection mode. You can then select more pages and delete the selection. The page number toggle shows internal page numbers and enables the range field for selecting pages by number.
+Aby pracować na wielu stronach, zaznacz stronę w jej menu lub przytrzymaj ją, aby włączyć tryb zaznaczania. Następnie możesz zaznaczyć więcej stron i usunąć zaznaczenie. Włącz numery stron, aby wyświetlić numery wewnętrzne i uaktywnić pole wyboru zakresu stron według numeru.
 
-If you need fixed regions for [PDF export](../exporting/#export-a-pdf) or want to restrict edits to part of a canvas, use [areas](../areas/) within a page.
+Aby ustalić granice [eksportu PDF](../exporting/#export-a-pdf) lub ograniczyć edycję do części płótna, użyj [obszarów](../areas/) na stronie.

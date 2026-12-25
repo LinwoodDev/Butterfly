@@ -1,12 +1,12 @@
 ---
-title: Stamp tool
+title: כלי «חותמת»
 ---
 
-The stamp tool allows you to add components to your canvas.
-Use an existing [pack](../../pack/) or create one with a reusable [component](../../pack/#components).
+כלי החותמת מאפשר להוסיף רכיבים למשטח הציור.
+השתמשו ב[חבילה](../../pack/) קיימת או צרו חבילה עם [רכיב](../../pack/#components) לשימוש חוזר.
 
-## Configuration
+## הגדרות
 
-| Property  | Default | תיאור                                                                                                                                           |
-| --------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Component | ללא     | The selected component from a pack to place on the canvas. You can clear the selection in the properties panel. |
+| מאפיין | ברירת מחדל | תיאור                                                                                                              |
+| ------ | ---------- | ------------------------------------------------------------------------------------------------------------------ |
+| רכיב   | ללא        | הרכיב שנבחר מתוך חבילה למיקום במשטח הציור. אפשר לנקות את הבחירה בחלונית המאפיינים. |

@@ -1,13 +1,13 @@
 ---
-title: Undo tool
+title: Nástroj «Zpět»
 ---
 
-:::note[⚡ Action tool]
+:::note[⚡ Nástroj akce]
 
-This is a special action tool.
-It can't be selected and will run the action immediately when you click on it.
+Jde o speciální nástroj pro provedení akce.
+Tento nástroj nelze vybrat. Kliknutím na něj se akce ihned provede.
 
 :::
 
-When clicking on this tool you can undo your last action.
-See the [redo tool](../redo) for redoing your last action.
+Kliknutím na tento nástroj vrátíte poslední akci.
+Vrácenou akci obnovíte nástrojem [Znovu](../redo).

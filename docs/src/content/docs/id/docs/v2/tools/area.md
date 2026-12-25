@@ -1,32 +1,32 @@
 ---
-title: Area tool
+title: Alat «Area»
 ---
 
-The area tool allows you to create, edit and remove areas.
+Alat Area memungkinkan Anda membuat, menyunting, dan menghapus area.
 
-For an overview of how areas work, see [Areas](../../areas).
+Untuk memahami cara kerja area, lihat [Area](../../areas).
 
 ## Tindakan
 
-|        Mouse        |    Sentuh    |       Action      |
-| :-----------------: | :----------: | :---------------: |
-| Left click and drag | Tap and drag | Create a new area |
-|     Middle click    |  Two fingers |    Move canvas    |
-|     Right click     |   Long tap   |     Edit area     |
+|       Tetikus       |      Sentuh     |    Tindakan    |
+| :-----------------: | :-------------: | :------------: |
+| Klik kiri dan seret | Ketuk dan seret | Buat area baru |
+|     Klik tengah     |     Dua jari    |  Geser kanvas  |
+|      Klik kanan     | Ketuk dan tahan |  Sunting area  |
 
-## Configuration {#configuration}
+## Pengaturan {#configuration}
 
-|    Property |    Default   | Deskripsi                                                                                                                                                                                                                                                                                                                                                                                                        |
-| ----------: | :----------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|  Minta nama |     false    | Whether a name prompt will appear before creation.                                                                                                                                                                                                                                                                                                                                               |
-|       Color | Belum diatur | Optional color used to display the area.                                                                                                                                                                                                                                                                                                                                                         |
-|      Preset |     none     | Size and aspect ratio presets in the area size controls.                                                                                                                                                                                                                                                                                                                                         |
-|       Lebar |      `0`     | The fixed width for new areas. If set to `0`, this setting will be ignored.                                                                                                                                                                                                                                                                                                      |
-|      Tinggi |      `0`     | The fixed height for new areas. If set to `0`, this setting will be ignored.                                                                                                                                                                                                                                                                                                     |
-| Rasio aspek |      `0`     | The fixed aspect ratio for new areas. Select a preset from the segmented control or enter a custom value in the input field. An aspect ratio is defined as width / height, so values less than `1` will be taller than they are wide, and values greater than `1` will be wider than they are tall. If set to `0`, this setting will be ignored. |
+|    Properti |    Bawaan    | Deskripsi                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| ----------: | :----------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+|  Minta nama |     false    | Menentukan apakah Anda akan diminta memasukkan nama sebelum area dibuat.                                                                                                                                                                                                                                                                                                                                              |
+|       Warna | Belum diatur | Warna opsional untuk menampilkan area.                                                                                                                                                                                                                                                                                                                                                                                |
+|    Prasetel |   tidak ada  | Prasetel ukuran dan rasio aspek di kontrol ukuran area.                                                                                                                                                                                                                                                                                                                                                               |
+|       Lebar |      `0`     | Lebar tetap untuk area baru. Jika nilainya `0`, pengaturan ini diabaikan.                                                                                                                                                                                                                                                                                                                             |
+|      Tinggi |      `0`     | Tinggi tetap untuk area baru. Jika nilainya `0`, pengaturan ini diabaikan.                                                                                                                                                                                                                                                                                                                            |
+| Rasio aspek |      `0`     | Rasio aspek tetap untuk area baru. Pilih prasetel dari deretan tombol atau masukkan nilai kustom di kolom masukan. Rasio aspek adalah lebar dibagi tinggi. Jika nilainya kurang dari `1`, area lebih tinggi daripada lebarnya. Jika lebih dari `1`, area lebih lebar daripada tingginya. Jika nilainya `0`, pengaturan ini diabaikan. |
 
-There are three aspect ratio presets:
+Ada tiga prasetel rasio aspek.
 
-- Square (1:1)
-- Page portrait (1/sqrt(2)) - This is the default aspect ratio of an A4 page in portrait mode.
-- Page landscape (sqrt(2)) - This is the default aspect ratio of an A4 page in landscape mode.
+- Persegi (1:1)
+- Halaman potret (1/sqrt(2)) – Rasio aspek bawaan halaman A4 dalam orientasi potret.
+- Halaman lanskap (sqrt(2)) – Rasio aspek bawaan halaman A4 dalam orientasi lanskap.

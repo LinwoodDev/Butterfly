@@ -1,12 +1,12 @@
 ---
-title: Stamp tool
+title: Bélyegző
 ---
 
-The stamp tool allows you to add components to your canvas.
-Use an existing [pack](../../pack/) or create one with a reusable [component](../../pack/#components).
+A Bélyegző eszközzel komponenseket adhat a vászonhoz.
+Használjon meglévő [csomagot](../../pack/), vagy hozzon létre egyet egy újra felhasználható [komponenssel](../../pack/#components).
 
-## Configuration
+## Beállítások
 
-| Property  | Default | Leírás                                                                                                                                          |
-| --------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Component | Nincs   | The selected component from a pack to place on the canvas. You can clear the selection in the properties panel. |
+| Tulajdonság | Alapértelmezett | Leírás                                                                                                                                |
+| ----------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Összetevő   | Nincs           | A csomagból kiválasztott, vászonra helyezendő komponens. A kijelölést a tulajdonságpanelen törölheti. |

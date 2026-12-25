@@ -1,30 +1,29 @@
 ---
-title: Barcode tool
+title: 条形码
 ---
 
-The barcode tool allows you to add machine-readable codes to the canvas.
-You can use it to create QR codes, Data Matrix codes, and Code 128 barcodes.
+使用条形码工具可以在画布上添加机器可读的条码。可以创建 QR 码、Data Matrix 码和 Code 128 条形码。
 
-## Usage
+## 用法
 
-1. Select the barcode tool.
-2. Choose the barcode type in the tool configuration.
-3. Enter or paste the content that should be encoded.
-4. Click or drag on the canvas to place the barcode.
+1. 选择条形码工具。
+2. 在工具设置中选择条形码类型。
+3. 输入或粘贴要编码的内容。
+4. 在画布上单击或拖动以放置条形码。
 
-The generated barcode is added as an element on the canvas. Use the [Select tool](../select/) to move or resize it, and the [context menu](../../context_menu/) to arrange or delete it.
+生成的条形码会作为一个元素添加到画布上。使用[选择工具](../select/)移动或调整其大小，使用[上下文菜单](../../context_menu/)排列或删除。
 
-## Barcode types
+## 条形码类型
 
-|     类型 | 描述                                                                                                     |
-| -----: | :----------------------------------------------------------------------------------------------------- |
-|    二维码 | A square 2D code that is commonly used for links, short text, and contact information. |
-|  数据矩阵表 | A compact 2D code that is useful when the barcode should stay small.                   |
-| 代码 128 | A 1D barcode for alphanumeric data.                                                    |
+|          类型 | 描述                      |
+| ----------: | :---------------------- |
+|         二维码 | 方形二维码，常用于存储链接、短文本和联系信息。 |
+| Data Matrix | 结构紧凑的二维码，适用于条码尺寸受限的场合。  |
+|      代码 128 | 用于编码字母和数字的一维条形码。        |
 
 ## 配置
 
-|    属性 | 默认设置 | 描述                                                        |
-| ----: | :--: | :-------------------------------------------------------- |
-| 条形码类型 |  二维码 | The type of barcode that will be created. |
-|    颜色 |  黑色  | The color of the generated barcode.       |
+|    属性 | 默认设置 | 描述         |
+| ----: | :--: | :--------- |
+| 条形码类型 |  二维码 | 要创建的条形码类型。 |
+|    颜色 |  黑色  | 生成的条形码的颜色。 |

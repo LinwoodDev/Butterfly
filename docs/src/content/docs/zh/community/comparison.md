@@ -1,217 +1,217 @@
 ---
-title: Comparison
+title: 对比
 ---
 
-Butterfly is a note-taking app that aims for a unified experience across all platforms. It combines a simple UI with powerful customization. This page compares Butterfly to other popular note-taking and drawing applications to highlight what makes Butterfly unique.
+Butterfly 致力于在各个平台上提供一致的笔记体验。它将简洁的界面与丰富的自定义选项相结合。本页将 Butterfly 与其他热门笔记和绘图应用进行比较，介绍 Butterfly 的独特之处。
 
-This comparison reflects Butterfly 2.6.0 and later. See the [changelog](/changelog/) for changes in newer releases.
+本对比适用于 Butterfly 2.6.0 及更高版本。新版中的变化请参阅[更新日志](/changelog/)。
 
-## Quick Comparison Table
+## 快速对比表
 
-| Feature             | Butterfly                                           | OneNote                | Obsidian                           | Excalidraw                     | Xournal++                                          | Samsung Notes                                        |
-| ------------------- | --------------------------------------------------- | ---------------------- | ---------------------------------- | ------------------------------ | -------------------------------------------------- | ---------------------------------------------------- |
-| **Open Source**     | ✅ Yes (AGPL-3.0) | ❌ No                   | ❌ No                               | ✅ Yes (MIT) | ✅ Yes (GPL-2.0) | ❌ No                                                 |
-| **Cost**            | Free                                                | Free                   | Free (personal) | Free + Paid tiers              | Free                                               | Free                                                 |
-| **Android**         | ✅                                                   | ✅                      | ✅                                  | ❌                              | ❌                                                  | ✅                                                    |
-| **Windows**         | ✅                                                   | ✅                      | ✅                                  | ❌                              | ✅ (Windows 10)                  | 🟧 Limited (Samsung devices ONLY) |
-| **Linux**           | ✅                                                   | ❌                      | ✅                                  | ❌                              | ✅                                                  | ❌                                                    |
-| **macOS**           | ✅                                                   | ✅                      | ✅                                  | ❌                              | ✅                                                  | ❌                                                    |
-| **Web**             | ✅                                                   | ✅                      | ❌                                  | ✅                              | ❌                                                  | ❌                                                    |
-| **Infinite Canvas** | ✅ Full                                              | ✅ Positive coords only | ✅                                  | ✅                              | ❌ Fixed pages                                      | ❌ Fixed pages                                        |
-| **Handwriting**     | ✅                                                   | ✅                      | 🟧 Limited                         | ✅ Drawing                      | ✅                                                  | ✅                                                    |
-| **Custom Colors**   | ✅ Full palette                                      | ✅                      | ✅ Themes                           | ✅                              | ✅                                                  | ✅                                                    |
-| **PDF Import**      | ✅                                                   | ✅                      | 🟧 Limited                         | ❌                              | ✅                                                  | ✅                                                    |
-| **PDF Export**      | ✅                                                   | ✅                      | ✅                                  | ✅                              | ✅                                                  | ✅                                                    |
-| **SVG Support**     | ✅                                                   | ❌                      | ❌                                  | ✅                              | ❌                                                  | ❌                                                    |
-| **Offline Use**     | ✅                                                   | ✅                      | ✅                                  | ✅ Basic                        | ✅                                                  | ✅                                                    |
-| **Cloud Sync**      | WebDAV                                              | OneDrive/SharePoint    | Paid sync                          | Paid collab                    | 手动模式                                               | OneDrive/Samsung Cloud                               |
+| 功能          | Butterfly                                         | OneNote             | Obsidian | Excalidraw                   | Xournal++                                        | Samsung Notes          |
+| ----------- | ------------------------------------------------- | ------------------- | -------- | ---------------------------- | ------------------------------------------------ | ---------------------- |
+| **开源**      | ✅ 是 (AGPL-3.0) | ❌ 否                 | ❌ 否      | ✅ 是 (MIT) | ✅ 是 (GPL-2.0) | ❌ 否                    |
+| **费用**      | 免费                                                | 免费                  | 个人使用免费   | 免费和付费方案                      | 免费                                               | 免费                     |
+| **Android** | ✅                                                 | ✅                   | ✅        | ❌                            | ❌                                                | ✅                      |
+| **Windows** | ✅                                                 | ✅                   | ✅        | ❌                            | ✅ (Windows 10)                | 🟧 有限支持（仅限 Samsung 设备） |
+| **Linux**   | ✅                                                 | ❌                   | ✅        | ❌                            | ✅                                                | ❌                      |
+| **macOS**   | ✅                                                 | ✅                   | ✅        | ❌                            | ✅                                                | ❌                      |
+| **网页版**     | ✅                                                 | ✅                   | ❌        | ✅                            | ❌                                                | ❌                      |
+| **无限画布**    | ✅ 完整支持                                            | ✅ 仅限正坐标             | ✅        | ✅                            | ❌ 固定页面                                           | ❌ 固定页面                 |
+| **手写**      | ✅                                                 | ✅                   | 🟧 有限支持  | ✅ 绘图                         | ✅                                                | ✅                      |
+| **自定义颜色**   | ✅ 完整调色板                                           | ✅                   | ✅ 主题     | ✅                            | ✅                                                | ✅                      |
+| **导入 PDF**  | ✅                                                 | ✅                   | 🟧 有限支持  | ❌                            | ✅                                                | ✅                      |
+| **导出 PDF**  | ✅                                                 | ✅                   | ✅        | ✅                            | ✅                                                | ✅                      |
+| **支持 SVG**  | ✅                                                 | ❌                   | ❌        | ✅                            | ❌                                                | ❌                      |
+| **离线使用**    | ✅                                                 | ✅                   | ✅        | ✅ 基础功能                       | ✅                                                | ✅                      |
+| **云同步**     | WebDAV                                            | OneDrive/SharePoint | 付费同步     | 付费协作                         | 手动模式                                             | OneDrive/Samsung Cloud |
 
-## Detailed Comparisons
+## 详细对比
 
-### Butterfly vs Microsoft OneNote
+### Butterfly 与 Microsoft OneNote 对比
 
-**Similarities:**
+**共同点：**
 
-- Infinite canvas for freeform note-taking
-- Strong handwriting and drawing support
-- Support for images and multimedia content
-- Cross-platform availability
+- 可自由记录笔记的无限画布
+- 强大的手写和绘图功能
+- 支持图片和多媒体内容
+- 可在多种平台上使用
 
-**Butterfly Advantages:**
+**Butterfly 的优势：**
 
-- **Open source** – You can inspect, modify, and contribute to the code
-- **True infinite canvas** – No coordinate limitations
-- **Better privacy** – Store data locally or choose your own WebDAV provider
-- **Lighter weight** – Faster startup and lower resource usage
-- **SVG support** – Vector graphics import and export
-- **No vendor lock-in** – Your data stays under your control
-- **OneNote import** – Convert `.one` sections and `.onepkg` notebooks into Butterfly documents. See the [OneNote import guide](/docs/v2/onenote/) for supported content and conversion limits
+- **开源** – 可以查看、修改代码并为项目贡献代码
+- **真正的无限画布** – 坐标不受限制
+- **更好的隐私保护** – 将数据保存在本地，或自行选择 WebDAV 服务商
+- **更轻量** – 启动更快，占用资源更少
+- **支持 SVG** – 导入和导出矢量图形
+- **不受单一厂商限制** – 数据始终由您掌控
+- **从 OneNote 导入** – 将 `.one` 分区和 `.onepkg` 笔记本转换为 Butterfly 文档。有关支持的内容和转换限制，请参阅 [OneNote 导入指南](/docs/v2/onenote/)
 
-**OneNote Advantages:**
+**OneNote 的优势：**
 
-- **Deep Microsoft ecosystem integration** – Works seamlessly with Office 365
-- **Advanced OCR** – Text recognition from handwritten notes and images
-- **Enterprise features** – Advanced sharing and permission management
+- **深度集成微软生态系统** – 与 Office 365 无缝协作
+- **高级 OCR** – 识别手写笔记和图片中的文字
+- **企业功能** – 高级共享和权限管理
 
-**Best for:**
+**最适合：**
 
-- **Butterfly**: Privacy-conscious users, Linux users, those wanting lightweight open-source solutions
-- **OneNote**: Microsoft ecosystem users, teams needing collaboration, macOS users
+- **Butterfly** 适合注重隐私的用户、Linux 用户以及需要轻量级开源应用的人
+- **OneNote** 适合微软生态系统用户、有协作需求的团队和 macOS 用户
 
-### Butterfly vs Obsidian
+### Butterfly 与 Obsidian 对比
 
-**Similarities:**
+**共同点：**
 
-- Cross-platform support
-- Customizable interface and themes
-- Local data storage with sync options
-- Markdown support, including [formatted labels on the canvas](/docs/v2/tools/label/)
+- 跨平台支持
+- 可自定义界面和主题
+- 数据存储在本地，可选择同步
+- 支持 Markdown，包括[画布上的格式化文本标签](/docs/v2/tools/label/)
 
-**Butterfly Advantages:**
+**Butterfly 的优势：**
 
-- **Canvas-based interface** – Freeform drawing and note placement
-- **Built-in drawing tools** – No plugins required for handwriting
-- **Simpler learning curve** – Ready to use out of the box
-- **Better for visual thinkers** – Infinite canvas for mind mapping
-- **Web version available** – No installation required
+- **基于画布的界面** – 自由绘图和放置笔记
+- **内置绘图工具** – 手写无需安装插件
+- **更易上手** – 安装后即可使用
+- **更适合视觉思考者** – 用无限画布绘制思维导图
+- **提供 Web 版** – 无需安装
 
-**Obsidian Advantages:**
+**Obsidian 的优势：**
 
-- **Powerful linking system** – Bidirectional links between notes
-- **Markdown-based** – Future-proof plain text format
-- **Advanced search** – Complex queries and filtering
-- **Graph view** – Visualize connections between notes
-- **Better for text-heavy notes** – Structured note organization
-- **Plugin/extension support** – For enhanced functionality
+- **强大的链接功能** – 在笔记之间建立双向链接
+- **基于 Markdown** – 采用便于长期使用的纯文本格式
+- **高级搜索** – 支持复杂查询和筛选
+- **关系图视图** – 直观展示笔记之间的关联
+- **更适合大段文字笔记** – 按结构组织笔记
+- **支持插件和扩展** – 可添加更多功能
 
-**Best for:**
+**最适合：**
 
-- **Butterfly**: Visual note-takers, sketching, casual note-taking, students
-- **Obsidian**: Knowledge workers, researchers, those building personal knowledge bases
+- **Butterfly** 适合学生，以及喜欢图文笔记、速写或随手记录的人
+- **Obsidian** 适合知识工作者、研究人员和构建个人知识库的人
 
-### Butterfly vs Excalidraw
+### Butterfly 与 Excalidraw 对比
 
-**Similarities:**
+**共同点：**
 
-- Excellent drawing and diagramming capabilities
-- Clean, intuitive interface
-- Web-based accessibility
-- Open-source foundation
-- Hand-drawn aesthetic for diagrams
-- Reusable components through [Butterfly packs](/docs/v2/pack/#components)
+- 出色的绘图和图表制作功能
+- 简洁直观的界面
+- 可通过浏览器访问
+- 基于开源代码
+- 手绘风格的图表
+- 通过 [Butterfly 资源包](/docs/v2/pack/#components)复用组件
 
-**Butterfly Advantages:**
+**Butterfly 的优势：**
 
-- **Mobile apps** – iOS and Android support
-- **Desktop applications** – Windows and Linux apps available
-- **Text editing** – Rich text, Markdown, mathematical formulas, and [tables](/docs/v2/tools/table/)
-- **File management** – Organize notes with pages and structure
-- **PDF import** – Annotate existing documents
-- **Offline-first** – Works without an internet connection
+- **移动应用** – 支持 iOS 和 Android
+- **桌面应用** – 提供 Windows 和 Linux 版本
+- **文本编辑** – 支持富文本、Markdown、数学公式和[表格](/docs/v2/tools/table/)
+- **文件管理** – 使用页面为笔记划分结构
+- **导入 PDF** – 在已有文档上添加批注
+- **离线优先** – 无需联网即可使用
 
-**Excalidraw Advantages:**
+**Excalidraw 的优势：**
 
-- **Collaboration focus** – Real-time collaborative drawing; Butterfly's [collaboration](/docs/v2/collaboration/) is experimental and requires enabling an experiment
-- **Excalidraw Plus features** – Professional collaboration tools
-- **Integration friendly** – Embeds well in other applications
-- **Specialized for diagrams** – Purpose-built for technical drawings
+- **注重协作** – 支持实时协同绘图。Butterfly 的[协作](/docs/v2/collaboration/)仍为实验性功能，需要先在实验设置中启用
+- **Excalidraw Plus 功能** – 提供专业协作工具
+- **易于集成** – 可轻松嵌入其他应用
+- **专注于图表** – 专为技术绘图设计
 
-**Best for:**
+**最适合：**
 
-- **Butterfly**: General note-taking with drawing, mobile users, offline work
-- **Excalidraw**: Team diagramming, technical documentation, collaborative sketching
+- **Butterfly** 适合图文笔记、移动端使用和离线工作
+- **Excalidraw** 适合团队制作图表、编写技术文档和协作绘制草图
 
-### Butterfly vs Xournal++
+### Butterfly 与 Xournal++ 对比
 
-**Similarities:**
+**共同点：**
 
-- Excellent handwriting support
-- PDF annotation capabilities
-- Open-source and free
-- Cross-platform (Windows, Linux)
-- Stylus/pen input optimization
+- 出色的手写支持
+- 可为 PDF 添加批注
+- 免费且开源
+- 支持多个平台（Windows、Linux）
+- 针对触控笔输入进行优化
 
-**Butterfly Advantages:**
+**Butterfly 的优势：**
 
-- **Mobile support** – iOS and Android support
-- **Web version** – Browser-based access
-- **Modern interface** – Contemporary design and UX
-- **Infinite canvas** – Not limited to page boundaries
-- **Cloud sync** – WebDAV integration built-in
-- **Multiple export formats** – SVG, PNG, PDF support
-- **Xournal++ compatibility** – Import and export `.xopp` files alongside PDF workflows
+- **支持移动设备** – 可在 iOS 和 Android 上使用
+- **Web 版** – 可通过浏览器访问
+- **现代界面** – 设计风格和操作体验符合当下使用习惯
+- **无限画布** – 不受页面边界限制
+- **云同步** – 内置 WebDAV 支持
+- **多种导出格式** – 支持 SVG、PNG 和 PDF
+- **兼容 Xournal++** – 除处理 PDF 外，还可导入和导出 `.xopp` 文件
 
-**Xournal++ Advantages:**
+**Xournal++ 的优势：**
 
-- **Built with GTK** – Natively integrated in the GNOME interface
-- **Audio recording** – Link audio notes to written content
+- **使用 GTK 构建** – 原生集成到 GNOME 界面
+- **录音** – 将语音笔记关联到书写内容
 
-**Best for:**
+**最适合：**
 
-- **Butterfly**: Mobile note-taking, modern UI preferences, cloud sync needs
-- **Xournal++**: Academic users, PDF-heavy workflows
+- **Butterfly** 适合在移动设备上记笔记、偏好现代界面或需要云同步的人
+- **Xournal++** 适合学术用户以及经常处理 PDF 的人
 
-### Butterfly vs Samsung Notes
+### Butterfly 与 Samsung Notes 对比
 
-**Similarities:**
+**共同点：**
 
-- Excellent handwriting support
-- PDF annotation capabilities
-- Free
-- Stylus/pen input optimization
+- 出色的手写支持
+- 可为 PDF 添加批注
+- 免费
+- 针对触控笔输入进行优化
 - 模板
 
-**Butterfly Advantages:**
+**Butterfly 的优势：**
 
-- **Mobile support** – iOS and Android support
-- **Web version** – Browser-based access
-- **Infinite canvas** – Not limited to page boundaries
-- **Cloud sync** – WebDAV integration built-in
-- **Multiple export formats** – SVG, PNG, PDF support
-- **Cross-platform** – Windows, Android, iOS, and Linux
+- **支持移动设备** – 可在 iOS 和 Android 上使用
+- **Web 版** – 可通过浏览器访问
+- **无限画布** – 不受页面边界限制
+- **云同步** – 内置 WebDAV 支持
+- **多种导出格式** – 支持 SVG、PNG 和 PDF
+- **跨平台** – 支持 Windows、Android、iOS 和 Linux
 
-**Samsung Notes Advantages:**
+**Samsung Notes 的优势：**
 
-- **Native OneUI** – OneUI’s interface design
-- **Audio recording** – Link audio notes to written content
-- **Optimized for Samsung devices** – Works best on Samsung devices running OneUI, Samsung’s operating system
+- **原生 One UI** – 采用 One UI 的界面设计
+- **录音** – 将语音笔记关联到书写内容
+- **针对三星设备优化** – 在运行三星 One UI 系统的三星设备上表现最佳
 
-**Best for:**
+**最适合：**
 
-- **Butterfly**: Mobile note-taking, cloud sync needs, infinite canvas, cross-platform usage
-- **Samsung Notes**: PDF-heavy workflows, Samsung devices
+- **Butterfly** 适合需要在移动设备上记笔记、云同步、无限画布或跨平台使用的人
+- **Samsung Notes** 适合经常处理 PDF 的人和三星设备用户
 
-## Migration and Compatibility
+## 迁移与兼容性
 
-**From OneNote:**
+**从 OneNote 迁移：**
 
-- Export a section as `.one` or a notebook as `.onepkg`, then choose **Add → Import → OneNote** in Butterfly. Native OneNote import is available from 2.6.0-beta.1 onward
-- Follow the [OneNote import guide](/docs/v2/onenote/) for export instructions, supported content, import limitations, and XPS printout conversion
-- Review the imported pages and keep the original notebook: unsupported objects may be omitted, and formatting can differ
-- Use PDF export and import when a rendered copy is sufficient
-- Consider using WebDAV sync to replace OneDrive synchronization
+- 将分区导出为 `.one`，或将笔记本导出为 `.onepkg`，然后在 Butterfly 中选择**添加 → 导入 → OneNote**。从 2.6.0-beta.1 版开始，可以直接导入 OneNote 文件
+- 有关导出步骤、支持的内容、导入限制和 XPS 打印输出转换，请参阅 [OneNote 导入指南](/docs/v2/onenote/)
+- 请检查导入的页面并保留原始笔记本。不支持的对象可能会被忽略，格式也可能有差异
+- 如果只需保留原有显示效果，可以导出为 PDF 后再导入
+- 可考虑改用 WebDAV 代替 OneDrive 同步
 
-**From Obsidian:**
+**从 Obsidian 迁移：**
 
-- Import Markdown files using **Add → Import → File**, or add formatted text with the [Label tool](/docs/v2/tools/label/)
-- Convert Markdown files to PDF for import if needed
-- Review links and formatting after import; Obsidian's vault structure and plugins are not converted into Butterfly features
-- Use Butterfly's infinite canvas for mind maps instead of the graph view
+- 通过**添加 → 导入 → 文件**导入 Markdown 文件，或使用[文本标签工具](/docs/v2/tools/label/)添加带格式的文本
+- 如有需要，可先将 Markdown 文件转换为 PDF 再导入
+- 导入后请检查链接和格式。Obsidian 的仓库结构和插件不会转换为 Butterfly 功能
+- 使用 Butterfly 的无限画布绘制思维导图，代替关系图视图
 
-**From Excalidraw:**
+**从 Excalidraw 迁移：**
 
-- Export drawings as SVG and import them into Butterfly. The SVG is placed as an image rather than converted into editable Butterfly shapes; see [Importing](/docs/v2/importing/)
-- For shared editing, see Butterfly's experimental [collaboration](/docs/v2/collaboration/). WebDAV sync keeps files synchronized between devices
-- Transition from pure diagramming to mixed note-taking
+- 将绘图导出为 SVG，再导入 Butterfly。 SVG 会以图片形式插入，不会转换为可编辑的 Butterfly 形状。请参阅[导入](/docs/v2/importing/)
+- 如需共同编辑，请参阅 Butterfly 的实验性[协作功能](/docs/v2/collaboration/)。使用 WebDAV 可让不同设备上的文件保持同步
+- 从单纯绘制图表过渡到图文混合笔记
 
-**From Xournal++:**
+**从 Xournal++ 迁移：**
 
-- Import `.xopp` files directly using **Add → Import → File**, or export annotated PDFs from Xournal++ and import them into Butterfly
-- Review imported handwriting, images, and page layout. Butterfly can also [export to Xournal++](/docs/v2/exporting/) when you need to move a copy back
-- Adapt from a page-based to an infinite canvas workflow
+- 通过**添加 → 导入 → 文件**直接导入 `.xopp` 文件，或从 Xournal++ 导出带批注的 PDF，再导入 Butterfly
+- 导入后请检查手写内容、图片和页面布局。如需将副本传回 Xournal++，Butterfly 也支持[导出到 Xournal++](/docs/v2/exporting/)
+- 从分页笔记过渡到在无限画布上记录
 
-**From Samsung Notes:**
+**从 Samsung Notes 迁移：**
 
-- Export notes as PDFs and import them into Butterfly
-- Handwritten annotations should be redrawn in Butterfly for the best experience
-- Adapt from a page-based to an infinite canvas workflow
+- 将笔记导出为 PDF，再导入 Butterfly
+- 为获得最佳效果，建议在 Butterfly 中重新书写手写批注
+- 从分页笔记过渡到在无限画布上记录

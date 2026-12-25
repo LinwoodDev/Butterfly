@@ -2,22 +2,22 @@
 title: Adicionar
 ---
 
-The **Add** button in the document toolbar opens a searchable catalog of tools and imports. Search by name, use the category sections, or filter by pack to find an item. You can mark tools as favorites so they appear together at the top of the catalog.
+O botão **Adicionar** na barra de ferramentas do documento abre um catálogo pesquisável de ferramentas e opções de importação. Pesquise por nome, explore as categorias ou filtre por pacote. Marque ferramentas como favoritas para agrupá-las no topo do catálogo.
 
-## Add a tool
+## Adicionar ferramenta
 
-Choose a tool to place it on the toolbar. Most tools become active immediately. Select the active tool again to open its properties. Drag tools on the toolbar to reorder them. See the [tool overview](../tools/) for how tools work and the individual tool guides for their settings.
+Selecione uma ferramenta para adicioná-la à barra de ferramentas. A maioria das ferramentas fica ativa imediatamente. Selecione novamente a ferramenta ativa para abrir as propriedades. Arraste as ferramentas na barra para reordená-las. Consulte a [visão geral das ferramentas](../tools/) para conhecer o funcionamento e os guias individuais para as configurações.
 
-The catalog groups tools by what they do:
+O catálogo agrupa as ferramentas por função:
 
-- **Normal tools** draw or edit content on the canvas.
-- **Surface tools** create shapes, textures, [tables](../tools/table/), and other rectangular content.
-- **View tools** change how you interact with the canvas.
-- **Import tools** bring content into the document. See [Importing](../importing/).
-- **Action tools** run when selected, such as Undo or Redo. Use the play button on a catalog item to run it once without adding it to the toolbar.
+- As **ferramentas normais** desenham ou editam conteúdo na tela.
+- As **ferramentas de superfície** criam formas, texturas, [tabelas](../tools/table/) e outros elementos retangulares.
+- As **ferramentas de visualização** alteram a forma de interagir com a tela.
+- As **ferramentas de importação** inserem conteúdo no documento. Consulte [Importação](../importing/).
+- As **ferramentas de ação**, como Desfazer e Refazer, são executadas ao serem selecionadas. Use o botão de reprodução de um item para executá-lo uma vez sem adicioná-lo à barra.
 
-Tools can also come from [packs](../pack/), so the available presets can differ between documents and installations.
+As ferramentas também podem vir de [pacotes](../pack/), pelo que as predefinições podem variar entre documentos e instalações.
 
-## Import content
+## Importar conteúdo
 
-The Import section offers file, OneNote, and camera entries when available on your device. Select an entry to import once, or use its pin button to add a reusable import tool to the toolbar. Available file formats and what happens after import are covered in [Importing](../importing/).
+A seção Importar inclui arquivos, OneNote e câmera quando disponíveis no dispositivo. Selecione uma opção para importar uma vez ou use o botão de fixar para adicionar uma ferramenta de importação reutilizável à barra. Consulte [Importação](../importing/) para conhecer os formatos de arquivo disponíveis e o resultado da importação.

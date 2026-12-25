@@ -1,35 +1,35 @@
 ---
-title: Table tool
+title: Таблиця
 ---
 
-Use the Table tool to add a grid of cells to the canvas. Add it from **Add → Surfaces**, select it, then tap or click an empty spot to create a table. The default table has three rows and three columns. Its initial size follows the row and column count unless you set a fixed width or height in the tool properties.
+Інструмент «Таблиця» додає на полотно сітку з клітинок. Додайте його через **Додати → Поверхні**, виберіть, потім торкніться або клацніть порожнє місце, щоб створити таблицю. Типова таблиця має три рядки й три стовпці. Її початковий розмір залежить від кількості рядків і стовпців, якщо у властивостях інструмента не задано фіксовану ширину чи висоту.
 
-## Configure the tool
+## Налаштування інструмента
 
-Select the Table tool again to open its properties. You can set the number of rows and columns, width and height, border color, stroke width and style, fill color, and whether its appearance depends on zoom. Use the [color picker](../../colors/) for border and fill colors. These settings apply to tables you create with that tool.
+Повторно виберіть інструмент «Таблиця», щоб відкрити його властивості. Можна задати кількість рядків і стовпців, ширину й висоту, колір меж, ширину та стиль штриха, колір заливки й залежність вигляду від масштабу. Для кольорів меж і заливки скористайтеся [палітрою кольорів](../../colors/). Ці налаштування застосовуються до таблиць, створених цим інструментом.
 
-## Edit an existing table
+## Редагування наявної таблиці
 
-- Select a cell with the Table tool. Drag across cells to select a range.
-- Open a cell's context menu to insert a row above or below it, insert a column before or after it, or delete its row or column. A table must retain at least one row and one column.
-- Open **Properties** from the context menu to change the selected cell's fill, borders, row height, or column width. Changes to row height and column width affect the corresponding row or column.
-- Select a border line to edit the full line. Select the same line again to target one border segment. Open **Properties** to change its color, width, or stroke style.
-- Drag an internal border to resize adjacent rows or columns.
+- Виберіть клітинку інструментом «Таблиця». Протягніть вказівник по клітинках, щоб вибрати діапазон.
+- Відкрийте контекстне меню клітинки, щоб вставити рядок над або під нею, стовпець перед нею або після неї чи видалити її рядок або стовпець. У таблиці має залишитися щонайменше один рядок і один стовпець.
+- Виберіть **Властивості** в контекстному меню, щоб змінити заливку, межі, висоту рядка або ширину стовпця вибраної клітинки. Зміни висоти рядка й ширини стовпця застосовуються до всього відповідного рядка або стовпця.
+- Виберіть лінію межі, щоб редагувати її цілком. Виберіть ту саму лінію ще раз, щоб змінити один відрізок межі. Відкрийте **Властивості**, щоб змінити її колір, ширину або стиль штриха.
+- Перетягніть внутрішню межу, щоб змінити розміри сусідніх рядків чи стовпців.
 
-To change the whole table, select the table element and use its properties to change the row and column counts, border, and fill. Use the [Select tool](../select/) for moving or arranging the table with other canvas elements.
+Щоб змінити всю таблицю, виберіть її як елемент і налаштуйте кількість рядків і стовпців, межі й заливку у властивостях. Скористайтеся [інструментом «Вибрати»](../select/), щоб перемістити таблицю чи впорядкувати її відносно інших елементів полотна.
 
-The Table tool creates a visual grid. It does not provide spreadsheet formulas or text editing inside cells; add [labels](../label/) separately if you need text over a table.
+Інструмент «Таблиця» створює візуальну сітку. Він не підтримує формул електронних таблиць чи редагування тексту в клітинках. Якщо потрібен текст поверх таблиці, додайте [мітки](../label/) окремо.
 
 ## Конфігурація
 
-These settings apply to new tables. Select an existing table to edit that element's properties.
+Ці налаштування стосуються нових таблиць. Щоб змінити властивості наявної таблиці, виберіть її.
 
-| Властивість         | Типово                | Опис                                                                                                                                |
-| ------------------- | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Рядки               | 3                     | Initial number of rows.                                                                                             |
-| Стовпці             | 3                     | Initial number of columns.                                                                                          |
-| Width               | 0                     | Fixed table width; `0` uses the default width based on the columns.                                                 |
-| Висота              | 0                     | Fixed table height; `0` uses the default height based on the rows.                                                  |
-| Border              | Black, solid, width 1 | Color, width, and stroke style of table borders. Non-solid styles also expose dash and gap lengths. |
-| Заливка рядка       | Прозорий              | Table background color and alpha.                                                                                   |
-| Залежність масштабу | Вимкнено              | Changes table creation size based on the zoom level.                                                                |
+| Властивість           | Типово                                 | Опис                                                                                                                                          |
+| --------------------- | -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Рядки                 | 3                                      | Початкова кількість рядків.                                                                                                   |
+| Стовпці               | 3                                      | Початкова кількість стовпців.                                                                                                 |
+| Ширина                | 0                                      | Фіксована ширина таблиці. Значення `0` задає типову ширину за кількістю стовпців.                             |
+| Висота                | 0                                      | Фіксована висота таблиці. Значення `0` задає типову висоту за кількістю рядків.                               |
+| Межа                  | Чорний колір, суцільна лінія, ширина 1 | Колір, ширина й стиль штриха меж таблиці. Для несуцільних ліній також можна задати довжину рисок і проміжків. |
+| Заливка               | Прозорий                               | Колір і альфа-канал фону таблиці.                                                                                             |
+| Залежить від масштабу | Вимкнено                               | Змінює початковий розмір таблиці залежно від масштабу.                                                                        |

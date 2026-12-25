@@ -2,14 +2,14 @@
 title: "工具"
 ---
 
-Tools draw, edit, import, or arrange content on the canvas. View tools control how you work with it, while action tools run a command immediately.
+工具可用來在畫布上繪製、編輯、匯入或排列內容。檢視工具控制畫布的互動方式，動作工具則立即執行指令。
 
-Use the sidebar to learn more about individual tools. For file workflows, see [Importing](../importing/) and [Exporting](../exporting/).
+在側邊欄查看各工具的詳細說明。檔案操作流程請參閱[匯入](../importing/)和[匯出](../exporting/)。
 
-Add a tool with the plus button. Drag toolbar tools to reorder them, and select one to use it. Select a configurable tool again to open its properties. Action tools run immediately when selected.
+按一下加號按鈕新增工具。拖曳工具列上的工具可調整順序，選取工具即可使用。再次選取可設定的工具即可開啟其屬性。動作工具選取後會立即執行。
 
-The name of the tool will be displayed as tooltip on hover on the tool.
+將游標停在工具上即可看到顯示工具名稱的提示。
 
-## Temporary tools {#temporary-tools}
+## 臨時工具 {#temporary-tools}
 
-There can be only one temporary tool at a time. It appears on the left of the toolbar and will disappear when another tool is selected.
+一次只能使用一個暫時工具。暫時工具會顯示在工具列左側，選取其他工具後就會消失。

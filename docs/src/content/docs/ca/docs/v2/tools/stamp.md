@@ -1,12 +1,12 @@
 ---
-title: Stamp tool
+title: Eina «Segell»
 ---
 
-The stamp tool allows you to add components to your canvas.
-Use an existing [pack](../../pack/) or create one with a reusable [component](../../pack/#components).
+L’eina Segell permet afegir components al llenç.
+Fes servir un [paquet](../../pack/) existent o crea’n un amb un [component](../../pack/#components) reutilitzable.
 
-## Configuration
+## Configuració
 
-| Property  | Default | Descripció                                                                                                                                      |
-| --------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Component | Cap     | The selected component from a pack to place on the canvas. You can clear the selection in the properties panel. |
+| Propietat | Per defecte | Descripció                                                                                                                                                 |
+| --------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Component | Cap         | El component d’un paquet que has seleccionat per col·locar-lo al llenç. Pots esborrar la selecció al tauler de propietats. |

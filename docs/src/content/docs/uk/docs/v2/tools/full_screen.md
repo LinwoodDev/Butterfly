@@ -1,13 +1,12 @@
 ---
-title: Full screen tool
+title: Інструмент «На весь екран»
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 Інструмент, який можна вмикати й вимикати]
 
-This is a special tool.
-It can't be selected and will run the action immediately when you click on it.
+Це спеціальний інструмент.
+Його не можна вибрати, дія виконується відразу після натискання.
 
 :::
 
-Clicking this tool toggles full-screen mode. In full-screen mode, the sidebar and app bar are hidden
-to make more room for the canvas. A second click restores the previous state.
+Натисніть цей інструмент, щоб увімкнути або вимкнути повноекранний режим. У повноекранному режимі бічна панель і панель застосунку приховані, тож для полотна залишається більше місця. Натисніть ще раз, щоб повернутися до попереднього вигляду.

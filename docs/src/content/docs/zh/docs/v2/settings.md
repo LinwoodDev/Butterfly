@@ -2,58 +2,58 @@
 title: 设置
 ---
 
-Open **Settings** with the gear button on the Home view or from the Butterfly menu in a document. Use the search field to find a setting by name. Many settings pages also have a reset action for returning that section to its defaults.
+点击主页上的齿轮按钮，或在文档的 Butterfly 菜单中打开**设置**。使用搜索框按名称查找设置。许多设置页面还提供重置功能，可将该部分恢复为默认设置。
 
-## General and Personalization
+## 常规和个性化
 
-**General** shows the current version and links to release notes, support, source code, and project information. **Personalization** controls the app's theme, design, language, interface density, high contrast mode, and the native title bar where available.
+**常规**中显示当前版本，并提供发行说明、支持、源代码和项目信息的链接。**个性化**可设置应用主题、设计、语言、界面密度、高对比度模式，以及受支持平台上的原生标题栏。
 
-Use **Copy system information** to copy the Butterfly version, available device and operating system details, and reported RAM. **Report a bug** lets you review these details and choose whether to include them in the GitHub form. The **Relevant log output** field includes system details, the current error and stack trace when available, and up to three warnings or errors from the last five minutes. Long entries are shortened. Remove private details from the preview before opening GitHub. The link sends the included details to Linwood and GitHub.
+使用**复制系统信息**可复制 Butterfly 版本、可获取的设备和操作系统详情，以及系统报告的内存容量。选择**报告错误**可查看这些信息，并决定是否将其添加到 GitHub 表单中。**相关日志输出**字段包含系统详情、当前错误和堆栈跟踪（如有），以及过去五分钟内最多三条警告或错误。较长的条目会缩短显示。打开 GitHub 前，请从预览中删除隐私信息。此链接会将包含的信息发送给 Linwood 和 GitHub。
 
 ## 行为
 
-Choose whether Butterfly saves automatically, saves after a delay, keeps a visible Save button, or requires manual saving. If you choose delayed autosave, set the delay here too. You can also choose what opens at startup and whether the app starts in full screen.
+可以让 Butterfly 自动保存、延迟保存、始终显示保存按钮，或仅允许手动保存。如果选择延迟自动保存，也请在此设置延迟时间。还可以选择启动时打开的内容，以及是否以全屏模式启动。
 
-The **Document states** page under Behaviors controls which editor state Butterfly remembers between sessions. It can remember the current page, camera position, locks, selected tool, navigator, layers, and areas. These are view and editing preferences; they are separate from the document content itself.
+“行为”下的**文档状态**页面用于设置 Butterfly 在下次打开时要恢复的编辑器状态。可以记住当前页面、相机位置、锁定状态、所选工具、导航器、图层和区域。这些是查看和编辑偏好设置，与文档内容分开保存。
 
-**Automatic thumbnail framing** chooses how **Update thumbnail on close** captures the last active page. **Whole page content** is the default and fits all visible content into the thumbnail. Choose **Last viewport** to capture the view you left on screen. Automatic updates start enabled for newly created documents; manually capturing a thumbnail disables them for that document.
+**缩略图自动取景**决定**关闭时更新缩略图**如何截取最后使用的页面。默认选项**整页内容**会将所有可见内容缩放到缩略图中。选择**最后的视口**可截取离开时屏幕上显示的内容。新建文档默认启用自动更新。手动截取缩略图后，该文档将停用自动更新。
 
-**Collaboration options** sets the default toolbar, page, area, cursor, and live preview behavior for new [collaboration sessions](../collaboration/#collaboration-options).
+**协作选项**用于设置新[协作会话](../collaboration/#collaboration-options)中工具栏、页面、区域、光标和实时预览的默认行为。
 
-Other Behavior settings control canvas navigation, rendering, and how imported material is placed. For example, **Spread to pages** affects page based imports, while **Image scale** changes the size used for imported images.
+“行为”中的其他设置可控制画布导航、渲染和导入内容的放置方式。例如，**分散到各页**会影响按页导入的方式，**图片缩放比例**则会改变导入图片的大小。
 
 ### 图像缓存大小
 
-**Settings → Behaviors → Image cache size** limits how much memory Butterfly uses to cache images **per open document**. A larger cache can make scrolling through image-heavy notes smoother.
+**设置 → 行为 → 图片缓存大小**可限制 Butterfly 为**每个打开的文档**缓存图片时使用的内存。增大缓存可让包含大量图片的笔记滚动得更流畅。
 
-By default, **Automatic** chooses a limit based on the RAM your device reports. This can be slightly less than the advertised capacity.
+默认选择**自动**，根据设备报告的内存容量设置上限。该数值可能略低于标称容量。
 
-| Typical device RAM | Reported RAM       | Automatic limit per document |
-| ------------------ | ------------------ | ---------------------------: |
-| 4 GB or less       | Below 5 GiB        |                      128 MiB |
-| 6 GB               | 5 to under 7 GiB   |                      192 MiB |
-| 8 GB               | 7 to under 10 GiB  |                      256 MiB |
-| 12 GB              | 10 to under 14 GiB |                      384 MiB |
-| 16 GB or more      | 14 GiB or more     |                      512 MiB |
+| 设备常见内存容量  | 系统报告的内存容量         | 每个文档的自动上限 |
+| --------- | ----------------- | --------: |
+| 4 GB 或更少  | 低于 5 GiB          |   128 MiB |
+| 6 GB      | 5 GiB 至不足 7 GiB   |   192 MiB |
+| 8 GB      | 7 GiB 至不足 10 GiB  |   256 MiB |
+| 12 GB     | 10 GiB 至不足 14 GiB |   384 MiB |
+| 16 GB 或更多 | 14 GiB 或更多        |   512 MiB |
 
-If Butterfly can't detect the device's RAM, it uses 128 MiB.
+如果 Butterfly 无法检测设备内存，则使用 128 MiB。
 
-To set your own limit, drag the slider or enter an exact value in MiB. **Extended range** lets you drag to higher values without changing the current selection. Choose **Automatic** to restore the recommended limit, then select **Save**.
+要自定义上限，请拖动滑块或输入以 MiB 为单位的精确值。启用**扩展范围**可将滑块拖到更高的数值，启用时不会改变当前所选值。选择**自动**恢复建议的上限，然后选择**保存**。
 
-## Inputs and View {#inputs-and-view}
+## 输入和视图 {#inputs-and-view}
 
-**Inputs** has separate Mouse, Touch, Keyboard, and Stylus pages. Assign tool activators and document actions, adjust input sensitivity, and use the pointer test to inspect input events. See [Shortcuts](../shortcuts/) and [Stylus support](../stylus-support/) for detailed controls.
+**输入**中分别提供了鼠标、触摸、键盘和手写笔的设置页面。可以分配工具激活方式和文档操作，调整输入灵敏度，并使用指针测试检查输入事件。详细的操作说明请参阅[快捷操作](../shortcuts/)和[手写笔支持](../stylus-support/)。
 
-**View** changes the layout of the editor: zoom controls, properties panel, toolbar position and size, navigation rail, and navigator previews. Its Home section controls file thumbnails and whether file extensions are shown. These settings affect the interface across documents; the [Utilities camera tab](../utilities/#camera) changes the view of the current document.
+**视图**可调整编辑器布局，包括缩放控件、属性面板、工具栏位置和大小、导航栏以及导航器预览。其中的“主页”部分可设置文件缩略图以及是否显示文件扩展名。这些设置会影响所有文档的界面。[实用工具中的相机选项卡](../utilities/#camera)则用于更改当前文档的视图。
 
-**Camera controls** can be **Temporary on mobile** (the default), **Hidden**, **Temporary**, or **Always**. Temporary controls appear when you zoom or rotate and fade out after five seconds of inactivity. They stay visible while you interact with the controls or edit a value. Temporary on mobile keeps the controls always visible on larger screens. Choose their position, layout, and rotation display separately in View.
+**相机控件**可设为**移动设备上临时显示**（默认）、**隐藏**、**临时显示**或**始终显示**。临时控件会在缩放或旋转时出现，停止操作五秒后逐渐消失。操作控件或编辑数值时，控件会保持可见。选择“移动设备上临时显示”后，控件在大屏幕上会始终显示。可在“视图”中分别设置控件位置、布局和旋转角度的显示方式。
 
-## Data and Connections {#data-and-connections}
+## 数据和连接 {#data-and-connections}
 
-**Data** contains backup and data directory options, template and pack management, file export, and settings import, export, or reset. Before changing the data directory, see [Storage](../storage/#data-directory) for where Butterfly keeps documents and reusable assets.
+**数据**中提供备份和数据目录选项，还可以管理模板和资源包、导出文件，以及导入、导出或重置设置。更改数据目录前，请参阅[存储](../storage/#data-directory)，了解 Butterfly 在何处保存文档和可重复使用的资源。
 
-**Connections** manages external storage on supported native platforms. Add a connection, choose the default connection, or open one to manage it. See [Remote storage](../storage/#remote) for the WebDAV setup steps and offline sync behavior. Connections are unavailable in the web app.
+在支持的平台上，可以通过原生应用中的**连接**管理外部存储。可以添加连接、选择默认连接，或打开已有连接进行管理。有关 WebDAV 设置步骤和离线同步方式，请参阅[远程存储](../storage/#remote)。网页版不支持连接功能。
 
-## Experiments and Logs
+## 实验性功能和日志
 
-**Experiments** contains optional features that may change, including [Collaboration](../collaboration/). **Logs** provides diagnostic information when you need to investigate a problem or report a bug.
+**实验性功能**中包含一些可能会变更的可选功能，例如[协作](../collaboration/)。**日志**提供排查问题或报告错误时所需的诊断信息。

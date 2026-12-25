@@ -1,42 +1,42 @@
 ---
-title: Stylus support
+title: Kalem desteği
 ---
 
-This page collects the current stylus-input behavior in Butterfly.
+Bu sayfa, Butterfly’da kalemle girişin şu anda nasıl çalıştığını açıklar.
 
-## Supported platforms
+## Desteklenen platformlar
 
-- **Android / mobile:** Stylus input works best and is the main supported path today.
-- **Desktop (Linux):** Stylus input is currently limited by Flutter input support.
-- **Web:** Often a good fallback when desktop stylus behavior is inconsistent.
+- **Android / mobil:** Kalemle giriş en iyi bu platformlarda çalışır ve şu anda öncelikli olarak desteklenir.
+- **Masaüstü (Linux):** Kalemle giriş şu anda Flutter’ın giriş desteğiyle sınırlıdır.
+- **Web:** Masaüstü sürümünde kalem tutarsız çalışıyorsa web sürümü genellikle iyi bir alternatiftir.
 
-## Stylus-related settings
+## Kalem ayarları
 
-You can find stylus-related options in **Settings → Input → Stylus**:
+Kalemle ilgili seçenekleri **Ayarlar → Giriş → Kalem** altında bulabilirsiniz:
 
-See [Settings](../settings/#inputs-and-view) for the other input and view controls.
+Diğer giriş ve görünüm denetimleri için [Ayarlar](../settings/#inputs-and-view) bölümüne bakın.
 
-- **Stylus-only input** (changed in 2.5): helps avoid accidental finger/touch drawing when using a stylus.
-- **Stylus-only toggle on stylus detection:** when a stylus is detected, a quick Stylus-only toggle is activated; you can still disable it in **Settings → Input → Stylus**.
-- **Ignore pressure:** useful when pressure data is unreliable. This is set to help with cases where Firefox reports incorrect pressure on first input.
-- **Input test:** lets you verify what pointer/stylus events your device is currently reporting.
+- **Yalnızca kalemle giriş** (2.5 sürümünde değişti): Kalem kullanırken parmağınızın ekrana değmesiyle yanlışlıkla çizim yapmanızı önlemeye yardımcı olur.
+- **Kalem algılandığında “Yalnızca kalem” anahtarı:** Kalem algılandığında “Yalnızca kalem” moduna hızlı geçiş anahtarı etkinleşir. Bunu **Ayarlar → Giriş → Kalem** bölümünden devre dışı bırakabilirsiniz.
+- **Basıncı yok say:** Basınç verileri güvenilir olmadığında yararlıdır. Bu seçenek, Firefox’un ilk temasta yanlış basınç değeri bildirdiği durumlarda yardımcı olur.
+- **Giriş testi:** Cihazınızın hangi işaretçi veya kalem olaylarını bildirdiğini kontrol etmenizi sağlar.
 
-## Stylus shortcuts and pointer test
+## Kalem kısayolları ve işaretçi testi
 
-Butterfly supports stylus shortcuts (button mappings can vary by device/OS). If shortcuts do not behave as expected, open **Input test** first and check button values:
+Butterfly kalem kısayollarını destekler. Düğme atamaları cihaza ve işletim sistemine göre değişebilir. Kısayollar beklediğiniz gibi çalışmıyorsa önce **Giriş testi** ekranını açıp düğme değerlerini kontrol edin:
 
-You can assign the buttons to [tool activators and document actions](../shortcuts/#tool-activators).
+Düğmelere [araç etkinleştirme ve belge eylemleri](../shortcuts/#tool-activators) atayabilirsiniz.
 
-- **Primary button** commonly appears as `10` (`2`)
-- **Secondary button** commonly appears as `100` (`4`) or `100000` (`32`)
+- **Birincil düğme** genellikle `10` (`2`) olarak görünür.
+- **İkincil düğme** genellikle `100` (`4`) veya `100000` (`32`) olarak görünür.
 
-These values are bit mappings from pointer button flags.
+Bu değerler işaretçi düğmesi bayraklarındaki bitlere karşılık gelir.
 
-## Known framework limitations
+## Uygulama çatısının bilinen sınırlamaları
 
-Some stylus issues come from Flutter input handling rather than Butterfly directly.
+Bazı kalem sorunları doğrudan Butterfly’dan değil, Flutter’ın girişleri işleme biçiminden kaynaklanır.
 
-- Android S-Pen tracking issue: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846)
-- Linux stylus issue: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
+- Android’de S Pen izleme sorunu: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846)
+- Linux’ta kalem sorunu: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
 
-If your setup is affected, please still report it in Butterfly issues with your platform, device model, and app version.
+Bu sorunlar sizi de etkiliyorsa lütfen yine de platformunuzu, cihaz modelinizi ve uygulama sürümünüzü belirterek Butterfly’ın sorun takip sayfasında bildirimde bulunun.

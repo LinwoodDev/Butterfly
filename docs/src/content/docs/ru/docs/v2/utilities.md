@@ -1,29 +1,29 @@
 ---
-title: Utilities
+title: Вспомогательные инструменты
 ---
 
-Open the document settings with the wrench button beside the toolbar. The Utilities panel contains **File**, **Toolbars**, and **Camera** tabs.
+Чтобы открыть настройки документа, нажмите кнопку с гаечным ключом рядом с панелью инструментов. Панель «Утилиты» содержит вкладки **Файл**, **Панели инструментов** и **Камера**.
 
 :::note
 
-Canvas controls are documented separately:
+Управление холстом описано отдельно:
 
-- [Background](/docs/v2/background)
-- [Grid](/docs/v2/tools/grid)
-- [Ruler](/docs/v2/tools/ruler)
+- [Фон](/docs/v2/background)
+- [Сетка](/docs/v2/tools/grid)
+- [Линейка](/docs/v2/tools/ruler)
 
 :::
 
 ## Файл
 
-Use **Description** to add a short summary of the document. The **Capture thumbnail** row takes a preview from the current viewport for the file browser. Its crop button opens a dialog for choosing the thumbnail region more precisely.
+В поле **Описание** можно кратко изложить содержание документа. Команда **Создать миниатюру** сохраняет текущую видимую часть холста для предпросмотра в окне файлов. Кнопка обрезки в этой строке открывает окно, в котором можно точнее выбрать область миниатюры.
 
-The encryption row shows whether the document is encrypted. Select **Encrypt** to set a password, or **Unencrypt** to remove encryption after confirming the action. Keep the password available when you need to open the encrypted file again.
+В строке шифрования указано, зашифрован ли документ. Выберите **Зашифровать**, чтобы установить пароль, или **Снять шифрование**, чтобы отключить шифрование после подтверждения действия. Сохраните пароль: он понадобится, чтобы снова открыть зашифрованный файл.
 
-## Toolbars {#toolbars}
+## Панели инструментов {#toolbars}
 
-This tab lists toolbar layouts stored in your packs. Search or filter by pack, then select a layout to replace the document's current tools. If the current toolbar differs from every saved layout, it appears as **Custom**. Select **Custom** to save that arrangement into a pack for reuse. You can also [add and reorder individual tools](../intro/#customizing-the-toolbar) without saving a layout.
+На этой вкладке перечислены варианты расположения инструментов на панели, сохранённые в ваших пакетах. Воспользуйтесь поиском или фильтром по пакету, затем выберите вариант, чтобы заменить текущий набор инструментов документа. Если текущая панель не совпадает ни с одним сохранённым вариантом, она отображается как **Пользовательская**. Выберите **Пользовательская**, чтобы сохранить текущее расположение в пакет для повторного использования. Можно также [добавлять отдельные инструменты и менять их порядок](../intro/#customizing-the-toolbar), не сохраняя расположение панели.
 
-## Camera {#camera}
+## Камера {#camera}
 
-Use **Position** to jump to canvas coordinates, **Zoom** to set the view scale, and **Rotation** to turn the view by a precise angle. These change the camera view, not the position or rotation of the elements on the canvas. Save a view you want to revisit as a [waypoint](../waypoints/).
+Параметр **Положение** позволяет перейти к заданным координатам холста, **Масштаб** — задать масштаб вида, а **Поворот** — повернуть вид на точный угол. Эти параметры меняют вид камеры. Положение и угол поворота элементов на холсте сохраняются. Чтобы вернуться к текущему виду позже, сохраните его как [путевую точку](../waypoints/).

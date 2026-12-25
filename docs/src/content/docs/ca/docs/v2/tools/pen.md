@@ -1,69 +1,69 @@
 ---
-title: Pen tool
+title: Eina «Bolígraf»
 ---
 
-With this tool you can draw strokes on the infinite canvas!
+Amb aquesta eina pots dibuixar traços al llenç infinit!
 
-Strokes are the lines that you draw using the pen.
+Els traços són les línies que dibuixes amb el bolígraf.
 
-Choose a solid color, gradient, image, or SVG for the stroke and fill in the tool properties. See [Paints](../../paints/) for the settings of each type.
+A les propietats de l’eina, tria un color llis, un degradat, una imatge o un SVG per al traç i el farciment. Consulta [Pintures](../../paints/) per conèixer els ajustos de cada tipus.
 
-This tool has many properties, as you can make a highlighter using the pen tool!
+L’eina Bolígraf té moltes propietats. Fins i tot la pots convertir en un retolador fluorescent!
 
-## How to ~~Pen~~ Highlighter
+## Com fer servir el ~~bolígraf~~ ressaltador
 
-The pen tool can be used as a highlighter if you want!
+Si vols, pots fer servir l’eina Bolígraf com a retolador fluorescent.
 
-### Follow these steps or the video below
+### Segueix aquests passos o mira el vídeo de sota
 
-First, add a new pen tool into the toolbar
+Primer, afegeix un bolígraf nou a la barra d’eines
 
-1. Press the + button in the toolbar!
-2. Add a pen
-3. Hold the new pen icon to move it
-   - Note: when moving any tool, make sure to modify the settings in the behaviors tab to make sure
-     the correct tool is activated for each input
+1. Prem el botó + de la barra d’eines.
+2. Afegeix un bolígraf
+3. Mantén premuda la icona del bolígraf nou per moure’l
+   - Nota: quan moguis qualsevol eina, revisa els ajustos de la pestanya de comportament per assegurar-te
+     que cada entrada activa l’eina correcta
 
-Then, modify the new pen
+A continuació, modifica el bolígraf nou
 
-1. Open the properties panel of the new pen by pressing it again
-2. Rename the pen by double tapping the tool's name.
-3. After renaming the pen to highlighter, change the icon to match the highlighter look by pressing
-   the icon
+1. Torna a prémer el bolígraf nou per obrir-ne el tauler de propietats
+2. Fes un doble toc al nom de l’eina per canviar el nom del bolígraf.
+3. Després de canviar el nom del bolígraf a «Retolador fluorescent», prem la icona
+   per triar-ne una amb l’aspecte d’un retolador
 
-Finally, after modifying the tool's appearance. It's time to modify the properties!
+Un cop hagis canviat l’aspecte de l’eina, ja només queda l’últim pas. És hora d’ajustar les propietats!
 
-1. Change the stroke width to a big number, for example, 50.
-   Highlighters have big strokes after all
-2. Set thinning to 0.  
-   Highlighters don't have variable stroke width.
-3. Also set the smoothing to 0.  
-   Smoothing is something that highlighters never make.
-4. Set the streamline to MAX (1)  
-   to make the highlighter's strokes look more like lines :]
-5. Change the [paint alpha](../../paints/#solid-color) to 50 or similar.
-   this makes sure the strokes under the highlighting are visible.
+1. Tria una amplada de traç gran, per exemple, 50.
+   Al capdavall, els retoladors fluorescents fan traços gruixuts
+2. Estableix l’aprimament a 0.
+   Els retoladors fluorescents fan traços de gruix constant.
+3. Estableix també el suavitzat a 0.
+   Els retoladors fluorescents no suavitzen els traços.
+4. Ajusta l’estabilització al màxim (1)
+   perquè els traços del retolador siguin més rectes :]
+5. Canvia el [valor alfa de la pintura](../../paints/#solid-color) a 50 o un valor semblant.
+   Així es veuran els traços que hi ha sota el ressaltat.
 
-### This video demonstrates how to apply the guide above
+### Aquest vídeo mostra els passos anteriors
 
 <video controls width="600">
   <source src="/vid/How2Highlighter.mp4" type="video/mp4" />
-  
-  Your browser does not support the video tag.
+
+  El navegador no admet l’etiqueta de vídeo.
 </video>
 
-**Congratulations, you now have a highlighter!**
+**Enhorabona, ja tens un retolador fluorescent!**
 
-## Configuration
+## Configuració
 
-|           Property |                                 Default                                | Descripció                                                                                                                              |
-| -----------------: | :--------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
-|  Depenent del zoom |                                  false                                 | This will change the stroke width based on the zoom level.                                                              |
-|      Combine paths |                                  false                                 | This will merge all strokes it touches into one path                                                                                    |
-| Detecció de formes | false (Delay: 0.5s) | This will try to detect shapes while drawing. If a shape is detected, it will be replaced by the shape. |
-|   Amplada del traç |                                    5                                   | The width of the stroke                                                                                                                 |
-|          Afinament |                           0.4                          | This effect of pressure on the stroke size                                                                                              |
-|        Suavització |                           0.5                          | This will smooth the edges of the stroke.                                                                               |
-|          Suavitzat |                           0.3                          | How much the pen will follow the movement of the mouse.                                                                 |
-|             Stroke |                 Solid Color (Black)                 | [Paint](../../paints/) used along the pen path.                                                                         |
-|             Omplir |              Solid Color (Transparent)              | [Paint](../../paints/) used inside an enclosed path.                                                                    |
+|               Propietat |                        Per defecte                       | Descripció                                                                                                                                         |
+| ----------------------: | :------------------------------------------------------: | :------------------------------------------------------------------------------------------------------------------------------------------------- |
+|       Depenent del zoom |                           false                          | Canvia l’amplada del traç en funció del zoom.                                                                                      |
+|      Combina els camins |                           false                          | Fusiona tots els traços que toca en un sol traçat                                                                                                  |
+|      Detecció de formes | false (retard: 0,5 s) | Intenta detectar formes mentre dibuixes. Si es detecta una forma, substitueix el dibuix per la forma corresponent. |
+|        Amplada del traç |                             5                            | Amplada del traç                                                                                                                                   |
+|               Afinament |                    0.4                   | L’efecte de la pressió sobre el gruix del traç                                                                                                     |
+|             Suavització |                    0.5                   | Suavitza les vores del traç.                                                                                                       |
+| Estabilització del traç |                    0.3                   | Fins a quin punt el bolígraf segueix el moviment del ratolí.                                                                       |
+|                    Traç |           Color llis (negre)          | [Pintura](../../paints/) que s’aplica al llarg del traçat del bolígraf.                                                            |
+|               Farciment |        Color llis (transparent)       | [Pintura](../../paints/) que s’aplica dins d’un traçat tancat.                                                                     |

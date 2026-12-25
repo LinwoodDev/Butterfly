@@ -1,5 +1,5 @@
 ---
-title: Hand tool
+title: Alat «Tangan»
 ---
 
-With this tool you can move on the page.
+Gunakan alat ini untuk menggeser tampilan halaman.

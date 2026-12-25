@@ -24,7 +24,7 @@
   },
   "off": "关闭",
   "canvas": "画布",
-  "interface": "接口",
+  "interface": "界面",
   "@view": {
     "description": "View mode or menu"
   },
@@ -70,7 +70,7 @@
   "@pen": {
     "description": "Pen tool"
   },
-  "invertedPen": "反转样式",
+  "invertedPen": "触控笔尾端",
   "eraser": "橡皮擦",
   "@eraser": {
     "description": "Eraser tool"
@@ -88,7 +88,7 @@
   "reallyDelete": "您真的想要删除这个项目吗？",
   "no": "否",
   "yes": "是",
-  "undo": "撤消",
+  "undo": "撤销",
   "@undo": {
     "description": "Undo action"
   },
@@ -136,7 +136,7 @@
   "systemLocale": "系统区域设置",
   "information": "信息",
   "license": "许可协议",
-  "imprint": "图形",
+  "imprint": "法律信息",
   "privacypolicy": "隐私政策",
   "sourceCode": "源代码",
   "documentation": "文件",
@@ -160,7 +160,7 @@
     "description": "Remove action"
   },
   "removeConfirm": "您真的想要删除这个吗？",
-  "resetPalette": "重设调色板",
+  "resetPalette": "重置调色板",
   "custom": "自定义",
   "@custom": {
     "description": "Custom value"
@@ -174,14 +174,14 @@
   "@style": {
     "description": "Style property"
   },
-  "solid": "实线",
-  "solidColor": "实心颜色",
+  "solid": "纯色",
+  "solidColor": "纯色",
   "gradient": "渐变",
   "gradientType": "渐变类型",
   "linear": "线性",
-  "radial": "Radial",
-  "tint": "Tint",
-  "blur": "Blur",
+  "radial": "径向",
+  "tint": "色调",
+  "blur": "模糊",
   "double": "双划线",
   "dotted": "虚线",
   "dottedDark": "暗虚线",
@@ -205,7 +205,7 @@
     "description": "Share action"
   },
   "spacing": "间距",
-  "padding": "Padding",
+  "padding": "内边距",
   "@padding": {
     "description": "Padding around an exported image"
   },
@@ -234,7 +234,7 @@
   },
   "backupConnection": "备份连接",
   "automaticBackups": "自动备份",
-  "automaticBackupsDescription": "在 Butterfight 运行时创建备份。",
+  "automaticBackupsDescription": "在 Butterfly 运行时创建备份。",
   "backupInterval": "备份间隔",
   "backupNow": "立即备份",
   "lastBackup": "上次备份",
@@ -259,7 +259,7 @@
     }
   },
   "waypoints": "航点",
-  "origin": "始发地",
+  "origin": "原点",
   "@origin": {
     "description": "Origin point"
   },
@@ -273,7 +273,7 @@
   "shiftKey": "Shift",
   "altKey": "Alt",
   "copyVersion": "复制版本",
-  "input": "Input",
+  "input": "输入",
   "@input": {
     "description": "Input settings"
   },
@@ -328,7 +328,7 @@
   "@back": {
     "description": "Back action"
   },
-  "forward": "转发方式",
+  "forward": "前进",
   "@forward": {
     "description": "Forward action"
   },
@@ -412,7 +412,7 @@
   "noteTitle": "注释标题",
   "fileNameHint": "无法在文件名中使用的字符被下划线替换。",
   "defaultFileName": "默认文件名",
-  "templateFileNameDescription": "Documents opened from the template picker are saved automatically with this name. Templates without a name use the default configured in Data settings. Combine your own text with {dateExample} and {timeExample}. Characters that are not allowed in file names will be rejected.",
+  "templateFileNameDescription": "从模板选择器打开的文档会自动以此名称保存。未命名的模板使用“数据”设置中的默认名称。可将自定义文本与 {dateExample} 和 {timeExample} 组合使用。请勿使用文件名中不允许的字符。",
   "@templateFileNameDescription": {
     "placeholders": {
       "dateExample": {
@@ -432,7 +432,7 @@
   },
   "reallyReplace": "您真的想要替换模板吗？此操作不能撤消！",
   "defaultTemplate": "默认模板",
-  "insert": "Insert",
+  "insert": "插入",
   "@insert": {
     "description": "Insert action"
   },
@@ -445,7 +445,7 @@
   "printout": "打印输出",
   "selectCamera": "选择相机",
   "changeDocumentPath": "更改文档路径",
-  "deleteWholeStroke": "删除整个笔记",
+  "deleteWholeStroke": "擦除整条笔画",
   "alpha": "不透明度",
   "@alpha": {
     "description": "Alpha channel"
@@ -463,7 +463,7 @@
   "@square": {
     "description": "Square shape"
   },
-  "areas": "地区",
+  "areas": "区域",
   "@areas": {
     "description": "Areas list"
   },
@@ -478,7 +478,7 @@
   "@text": {
     "description": "Text tool"
   },
-  "welcome": "",
+  "welcome": "欢迎使用 Linwood Butterfly {codeName}！",
   "@welcome": {
     "placeholders": {
       "codeName": {
@@ -545,7 +545,7 @@
     "description": "PDF format"
   },
   "importPdf": "导入 PDF",
-  "pdfImportSelectionCount": "{total, plural, =1{{selected}} other{{selected} {total}}}",
+  "pdfImportSelectionCount": "{total, plural, =1{已选择 {selected} 页，共 1 页} other{已选择 {selected} 页，共 {total} 页}}",
   "@pdfImportSelectionCount": {
     "description": "Number of selected pages out of the total in the PDF import dialog",
     "placeholders": {
@@ -591,6 +591,15 @@
   "invertSelection": "反转选择",
   "errorWhileImporting": "导入时出错",
   "errorWhileImportingContent": "导入文件时出错",
+  "noteNotFound": "找不到笔记“{path}”。",
+  "@noteNotFound": {
+    "placeholders": {
+      "path": {
+        "type": "String",
+        "example": "Notes/Meeting.bfly"
+      }
+    }
+  },
   "showDetails": "显示详细信息",
   "hideDetails": "隐藏详细信息",
   "error": "错误",
@@ -613,12 +622,12 @@
   "@url": {
     "description": "URL field"
   },
-  "webDavUrlDescription": "Copy the full WebDAV address from your storage provider. For Nextcloud, open Files settings and copy the WebDAV URL.\n\nExample: https://cloud.example.com/remote.php/dav/files/USERNAME/",
+  "webDavUrlDescription": "复制存储服务商提供的完整 WebDAV 地址。如果使用 Nextcloud，请打开“文件”设置并复制 WebDAV 网址。\n\n示例：https://cloud.example.com/remote.php/dav/files/USERNAME/",
   "connectionUsernameDescription": "输入您的 WebDAV 帐户的登录名。对于以 /files/USERNAME/结尾的下一个云端URL，请使用替代USERNAME 显示的值。",
   "connectionPasswordDescription": "使用您的 WebDAV 密码或您的提供商的应用密码。 对于下一个云端，打开个人设置 -> 安全，创建一个名为Butterfly的应用程序密码并将其粘贴到这里。",
   "connectionSyncRootDescription": "保持整个文档目录的离线可用，包括其子文件夹。例如，启用此选项可以在没有互联网连接的情况下访问您的所有便笺。",
   "deleteConnection": "删除连接",
-  "deleteConnectionDescription": "Remove the connection \"{name}\" from Butterfly? Files stored in this connection will not be deleted.",
+  "deleteConnectionDescription": "要从 Butterfly 移除连接“{name}”吗？此连接中存储的文件将予以保留。",
   "@deleteConnectionDescription": {
     "placeholders": {
       "name": {
@@ -628,12 +637,15 @@
   },
   "connect": "连接",
   "username": "用户名",
+  "encryptedArchive": "加密的 ZIP 压缩包",
+  "incorrectPassword": "密码错误，请重试。",
+  "incorrectArchivePassword": "ZIP 压缩包密码错误，请重试。",
   "password": "密码",
   "authenticationPassword": "验证密码",
   "documentEncryptionPassword": "文档加密密码",
-  "documentEncryptionPasswordDescription": "Choose a separate password to encrypt documents created in this connection. Use the same password on your other devices to open them. Leave empty to keep new documents unencrypted.\n\nExample: use a passphrase you can keep in your password manager.",
+  "documentEncryptionPasswordDescription": "请单独设置一个密码，用于加密在此连接中新建的文档。在其他设备上打开这些文档时，请使用相同的密码。将此项留空即可不加密新文档。\n\n例如，可以使用一串便于保存在密码管理器中的口令。",
   "documentEncryptionEnabled": "文档加密已启用",
-  "reauthenticate": "Reauthenticate",
+  "reauthenticate": "重新验证身份",
   "addDocumentEncryptionPassword": "添加文档加密密码",
   "changeDocumentEncryptionPassword": "更改文档加密密码",
   "webNotSupported": "网络不支持",
@@ -641,7 +653,7 @@
   "symmetric": "对齐",
   "perSide": "每面",
   "directory": "目录",
-  "connectionNameDescription": "Choose a name to recognize this connection in Butterfly. It does not rename any folders on your device or server.\n\nExample: Nextcloud.",
+  "connectionNameDescription": "设置一个方便您在 Butterfly 中识别此连接的名称。这不会更改设备或服务器上的文件夹名称。\n\n示例：Nextcloud。",
   "connectionDirectoryDescription": "在您的 WebDAV 存储库中选择一个基础文件夹，例如Butterfly。 注释默认情况下存储在其文档子文件夹中。更改高级下的子文件夹名称。",
   "localConnectionDirectoryDescription": "使用文件夹按钮选择此设备上的基本文件夹，或输入其完整路径，例如/path/to/folder或 C:\\path\\to\\folder。 注释默认情况下存储在其文档子文件夹中。更改高级下的子文件夹名称。",
   "connectionPathDescription": "选择存储此类型内容的地点。例如，文档使用基本文件夹的子文件夹。 使用基本文件夹本身，空值禁用此类型。 您也可以输入一个完整路径。对于没有基础文件夹的本地连接，每个启用类型需要一个完整路径。",
@@ -673,7 +685,7 @@
     "description": "Release channel"
   },
   "checkForUpdates": "检查更新",
-  "checkForUpdatesWarning": "检查更新将连接到Butterfair网站获取信息。",
+  "checkForUpdatesWarning": "检查更新时会连接到 Butterfly 网站以获取版本信息。",
   "usingLatestStable": "您正在使用最新的稳定版本",
   "usingLatestNightly": "您正在使用最新的稳定版本",
   "copySystemInfo": "复制系统信息",
@@ -687,7 +699,7 @@
   "@shape": {
     "description": "Shape tool"
   },
-  "table": "表",
+  "table": "表格",
   "@table": {
     "description": "Table tool and element"
   },
@@ -708,7 +720,7 @@
   "verticalBorder": "垂直边框",
   "rowHeight": "行高度",
   "columnWidth": "列宽度",
-  "border": "Border",
+  "border": "边框",
   "circle": "圆圈",
   "@circle": {
     "description": "Shape type"
@@ -778,8 +790,8 @@
   },
   "folderSynced": "文件夹已同步",
   "syncRootDirectory": "同步根目录",
-  "stylus": "Stylus",
-  "penOnlyInput": "Stylus only input",
+  "stylus": "触控笔",
+  "penOnlyInput": "仅限触控笔输入",
   "@penOnlyInput": {
     "description": "Setting to enable stylus only input mode"
   },
@@ -789,23 +801,23 @@
   "automatic": "自动的",
   "alwaysOn": "总是开启",
   "alwaysOff": "总是关闭",
-  "showPenOnlyToggle": "只显示触摸条",
+  "showPenOnlyToggle": "显示“仅限触控笔输入”开关",
   "@showPenOnlyToggle": {
     "description": "Setting to show stylus only toggle button when stylus is detected"
   },
   "inputGestures": "输入手势",
   "inputGesturesDescription": "让您用触摸手势移动和缩放画布，即使选择绘图工具。",
   "nativeTitleBar": "原生标题栏",
-  "mode": "Mode",
+  "mode": "模式",
   "syncMode": "同步模式",
   "connection": "连接",
   "always": "总是显示",
   "@always": {
     "description": "Frequency"
   },
-  "noMobile": "无手机",
+  "noMobile": "不使用移动数据",
   "syncModeAlwaysDescription": "当远程文件改变时自动同步它们。",
-  "syncModeNoMobileDescription": "自动同步，但移动设备除外，它可以减少移动数据的使用。",
+  "syncModeNoMobileDescription": "除使用移动数据时外，均自动同步。",
   "manual": "手动模式",
   "@manual": {
     "description": "Manual mode"
@@ -837,7 +849,7 @@
   "@element": {
     "description": "Element object"
   },
-  "painter": "涂料",
+  "painter": "绘图工具",
   "@painter": {
     "description": "Painter object"
   },
@@ -845,7 +857,7 @@
   "@position": {
     "description": "Position property"
   },
-  "note": "说明",
+  "note": "笔记",
   "@note": {
     "description": "Note object"
   },
@@ -874,7 +886,7 @@
     }
   },
   "startInFullScreen": "全屏启动",
-  "inputs": "输入",
+  "inputs": "输入设备",
   "@inputs": {
     "description": "Input settings"
   },
@@ -892,16 +904,16 @@
   },
   "shortcuts": "快捷键",
   "repeatedTapShortcuts": "双和三次点击次数",
-  "repeatedTapShortcutsDescription": "分配本节中的任何快捷键可能会延迟正常点击和开始绘制匹配输入的时间，同时需要检查是否需要更多的点击。 移动足够的恢复正常输入而不等待点击超时。 设置该输入的双击和三击快捷键为无以移除此延迟。",
+  "repeatedTapShortcutsDescription": "在此设置快捷操作后，Butterfly 会等待后续点击，因此相应输入方式的单击和起笔可能会稍有延迟。移动超过一定距离即可立即恢复正常输入。要消除延迟，请将该输入方式的双击和三击快捷操作都设为“无”。",
   "middle": "中",
   "@middle": {
     "description": "Mouse button"
   },
-  "first": "第一页",
+  "first": "第一",
   "@first": {
     "description": "Mouse button"
   },
-  "second": "第二页",
+  "second": "第二",
   "@second": {
     "description": "Mouse button"
   },
@@ -971,7 +983,7 @@
   "components": "组件",
   "waypoint": "航点",
   "actions": "行动",
-  "painters": "绘画",
+  "painters": "绘图工具",
   "breakingChangesTitle": "破坏性变更",
   "breakingChangesMessage": "此版本的更改正在中断。请在更新前阅读更新日志。 当前文件版本是 {version}，新版本是 {newVersion}。",
   "@breakingChangesMessage": {
@@ -986,23 +998,23 @@
       }
     }
   },
-  "styles": "Styles",
+  "styles": "样式",
   "@styles": {
     "description": "Styles list"
   },
   "paragraph": "段落",
   "fontFamily": "字体类",
   "smoothing": "平滑化",
-  "streamline": "流线化",
+  "streamline": "笔画稳定",
   "presentation": "列报内容",
   "simple": "简单的",
-  "createPresentation": "Create presentation",
+  "createPresentation": "创建演示文稿",
   "addSlide": "添加新幻灯片",
   "updateSlide": "更新幻灯片",
   "deleteSlide": "删除幻灯片",
   "transitionDuration": "过渡持续时间",
   "transitionDurationDescription": "相机移动到下一个幻灯片需要多长时间。在最后一个幻灯片上，当您添加一个新的幻灯片时会使用它。",
-  "transitionDurationValue": "{seconds}s transition",
+  "transitionDurationValue": "过渡时长：{seconds} 秒",
   "@transitionDurationValue": {
     "placeholders": {
       "seconds": {
@@ -1010,13 +1022,13 @@
       }
     }
   },
-  "configureKeyframe": "Configure keyframe",
+  "configureKeyframe": "配置关键帧",
   "addKeyframe": "在此处添加关键帧",
   "updateKeyframe": "从当前摄像头更新",
   "deleteKeyframe": "删除关键帧",
   "markAsSlide": "标记为幻灯片",
   "removeSlideMarker": "删除幻灯片标记",
-  "frameValue": "Frame {frame}",
+  "frameValue": "第 {frame} 帧",
   "@frameValue": {
     "placeholders": {
       "frame": {
@@ -1024,7 +1036,7 @@
       }
     }
   },
-  "keyframeAtFrame": "Keyframe · Frame {frame}",
+  "keyframeAtFrame": "关键帧 · 第 {frame} 帧",
   "@keyframeAtFrame": {
     "placeholders": {
       "frame": {
@@ -1032,7 +1044,7 @@
       }
     }
   },
-  "slideAtFrame": "Slide {slide} · Frame {frame}",
+  "slideAtFrame": "幻灯片 {slide} · 第 {frame} 帧",
   "@slideAtFrame": {
     "placeholders": {
       "slide": {
@@ -1043,7 +1055,7 @@
       }
     }
   },
-  "slideOf": "Slide {current} of {total}",
+  "slideOf": "第 {current} 张幻灯片，共 {total} 张",
   "@slideOf": {
     "placeholders": {
       "current": {
@@ -1058,7 +1070,7 @@
   "clearStyle": "清除样式",
   "unknownImportType": "未知导入类型",
   "sureImportTemplate": "您确定要导入模板吗？",
-  "frame": "Frame",
+  "frame": "帧",
   "@frame": {
     "description": "Frame object"
   },
@@ -1084,10 +1096,10 @@
   "exitPresentationDescription": "按下转义键或向下滑动退出演示文稿",
   "pausePresentation": "暂停演示记录",
   "pausePresentationDescription": "点击屏幕或按空格键暂停或继续演示文稿",
-  "keyframe": "Keyframe",
+  "keyframe": "关键帧",
   "endOfPresentation": "您已经到了演示文稿的末尾。",
   "startOfPresentation": "您已经到了演示文稿的开始",
-  "palettes": "Palettes",
+  "palettes": "调色板",
   "headline": "标题 {index}",
   "@headline": {
     "placeholders": {
@@ -1127,6 +1139,7 @@
     "description": "Files list"
   },
   "sortBy": "排序方式",
+  "sortByName": "按名称排序",
   "location": "地点",
   "whatsNew": "有什么新鲜事？",
   "unstar": "取消星标",
@@ -1208,7 +1221,7 @@
   "insertBefore": "在之前插入",
   "insertAfter": "在之后插入",
   "insertFirst": "插入最前",
-  "insertLast": "插入最后",
+  "insertLast": "插入上一项",
   "paste": "粘贴",
   "@paste": {
     "description": "Clipboard action"
@@ -1254,7 +1267,7 @@
   },
   "sureClose": "您确定要关闭文档吗？",
   "thereAreUnsavedChanges": "有未保存的更改",
-  "page": "纸张",
+  "page": "页面",
   "@page": {
     "description": "Page object"
   },
@@ -1276,9 +1289,9 @@
   "showCursor": "显示协作者光标",
   "showCursorDescription": "查看其他合作者在画布上的位置。",
   "showTemporary": "显示实时预览",
-  "showTemporaryDescription": "查看其他合作者的笔记和编辑，然后才能完成。可以影响设备或连接的性能。",
-  "webRtc": "Web RTC",
-  "webSocket": "Web 套接字",
+  "showTemporaryDescription": "实时查看其他参与者正在绘制的笔画和编辑的内容。设备或网络较慢时，启用此选项可能会影响性能。",
+  "webRtc": "WebRTC",
+  "webSocket": "WebSocket",
   "iceServer": "ICE 服务器",
   "port": "端口",
   "@port": {
@@ -1383,7 +1396,7 @@
   "@zoomControl": {
     "description": "Show zoom controls in the canvas view"
   },
-  "showThumbnails": "Show thumbnails",
+  "showThumbnails": "显示缩略图",
   "@showThumbnails": {
     "description": "Show thumbnails for notes in the file list"
   },
@@ -1402,7 +1415,7 @@
   "@autosave": {
     "description": "Choose how changes are saved"
   },
-  "invert": "反转",
+  "invert": "反色",
   "@invert": {
     "description": "Invert action"
   },
@@ -1467,7 +1480,7 @@
   "changeCollection": "更改收藏",
   "collections": "合集",
   "fullSelection": "全选",
-  "collection": "收藏",
+  "collection": "集合",
   "defaultCollection": "默认收藏",
   "scroll": "滚动",
   "@scroll": {
@@ -1548,8 +1561,8 @@
   "radius": "Radius",
   "focalPoint": "协调中心",
   "useOffCenterStartPoint": "使用中心以外的起始点",
-  "focal": "Focal",
-  "focalRadius": "Focal radius",
+  "focal": "焦点",
+  "focalRadius": "焦点半径",
   "colorStops": "颜色停止",
   "addStop": "添加停止",
   "positionDependent": "位置依赖关系",
@@ -1567,7 +1580,7 @@
   },
   "barcodeType": "条形码类型",
   "qrCode": "二维码",
-  "dataMatrix": "数据矩阵表",
+  "dataMatrix": "Data Matrix",
   "code128": "代码 128",
   "defaultUserName": "用户 {index}",
   "@defaultUserName": {
@@ -1590,9 +1603,9 @@
   "bundledPacksDescription": "捆绑包包含在文档中，仅用于与文档共享。 资源只有在包安装后才能在文档中使用。可以通过单击它们来安装包。",
   "fillAlpha": "填充不透明度",
   "packagedFile": "封装文件",
-  "rawFile": "原始文件",
+  "rawFile": "文本格式文件",
   "webSocketDescription": "您的设备是服务器的主机，所以合作者只能在同一网络上或在任何地方加入，如果您转发您的路由器上的端口。",
-  "swampDescription": "您的消息通过带有端到端加密的安全中继服务器路由。创建会话需要一个swamp服务器地址。",
+  "swampDescription": "消息经过端到端加密，通过安全的中继服务器传输。创建会话需要提供 Swamp 服务器地址。",
   "swampAccessToken": "Swamp 访问令牌",
   "swampTokenRequired": "需要 Swamp 访问令牌",
   "swampRememberToken": "记住此服务器的令牌",
@@ -1602,8 +1615,8 @@
   "@polygon": {
     "description": "Polygon shape"
   },
-  "finishShape": "完成形状",
-  "submit": "提交",
+  "finishShape": "闭合形状",
+  "submit": "保留开口并确认",
   "@submit": {
     "description": "Submit action"
   },
@@ -1611,7 +1624,7 @@
   "@math": {
     "description": "Math tool"
   },
-  "ignorePressure": "忽略压力",
+  "ignorePressure": "忽略笔压",
   "@ignorePressure": {
     "description": "Choose how stylus pressure is handled"
   },
@@ -1665,7 +1678,7 @@
     "description": "Two elements swap their positions"
   },
   "hideFileExtension": "隐藏文件扩展名",
-  "aspectRatioHint": "eg. 16:9 or 1.5",
+  "aspectRatioHint": "例如 16:9 或 1.5",
   "@aspectRatioHint": {
     "description": "Hint text for aspect ratio input"
   },
@@ -1708,7 +1721,7 @@
   "persistentStateCleanupInProgress": "清理中...",
   "persistentStateDefaultLocks": "默认锁定",
   "persistentStateDefaultLocksDescription": "当文档没有保存状态时应用这些锁",
-  "persistentStateCleanupFeedback": "{locations, plural, =1{清理1个存储位置} other{清理 {locations} 存储位置}}; {records, plural, =1{删除1个记录} other{删除 {records} 记录}}",
+  "persistentStateCleanupFeedback": "{locations, plural, =1{已清理 1 个存储位置，} other{已清理 {locations} 个存储位置，}}{records, plural, =1{删除了 1 条记录。} other{删除了 {records} 条记录。}}",
   "@persistentStateCleanupFeedback": {
     "placeholders": {
       "locations": {
@@ -1719,23 +1732,24 @@
       }
     }
   },
+  "webManualSaveDescription": "在网页版中，请手动保存本地笔记。由于保存时可能会短暂中断编辑，自动保存功能已关闭。",
   "autosaveEnabledDescription": "在您工作时自动保存更改。",
   "autosaveDelayedDescription": "在选定的延迟后自动保存更改。",
   "autosaveShowButtonDescription": "自动保存并保持保存按钮可见性。",
   "autosaveDisabledDescription": "仅当您使用保存命令时保存。",
-  "hideCursorWhileDrawingDescription": "当您绘制时隐藏鼠标指针，所以它不覆盖您的笔划。",
-  "onStartupHomeScreenDescription": "Butter调用时打开主屏幕。",
-  "onStartupLastNoteDescription": "Butterfight 开始时重新打开您最近使用过的笔记。",
-  "onStartupNewNoteDescription": "启动时创建一个新笔记。",
+  "hideCursorWhileDrawingDescription": "绘图时隐藏鼠标指针，以免遮挡笔画。",
+  "onStartupHomeScreenDescription": "启动 Butterfly 时显示主页。",
+  "onStartupLastNoteDescription": "启动 Butterfly 时重新打开上次使用的笔记。",
+  "onStartupNewNoteDescription": "启动 Butterfly 时新建笔记。",
   "floatingEditor": "浮动编辑器",
   "floatingEditorDescription": "在宽屏幕上浮动编辑器对画布的控制。",
   "smoothNavigationDescription": "在移动时通过简化画布使得画布变得更加舒适。",
   "edgePanAreaSwitchingDescription": "当你在画布边缘靠近画布时，切换到邻居地区。",
   "collaborationDescription": "允许多人实时编辑同一笔记。",
-  "verbose": "Verbose",
+  "verbose": "详细",
   "showVerboseLogsDescription": "在日志视图和控制台中包含详细的诊断消息。当出现问题时，这些消息可以帮助解答问题。",
   "bringMovedElementsToFrontDescription": "移动后将一个元素放在重叠元素上面。",
-  "persistenceDocumentStatesDescription": "控制每个笔记的工作区的哪些部件，例如当前页面、缩放和选定的工具。",
+  "persistenceDocumentStatesDescription": "选择 Butterfly 为每篇笔记记住哪些信息，例如当前页面、缩放比例和所选工具。",
   "persistentStatesEnabledDescription": "在应用会话之间存储文档状态信息",
   "persistentStateCurrentPageDescription": "重新打开文件时记住当前页面",
   "persistentStateViewportDescription": "记住每个页面的视图位置，缩放和旋转",
@@ -1750,9 +1764,9 @@
   "persistentStateDeleteOlderThanDaysDescription": "删除多天前存储的状态",
   "contentViewportDescription": "限制你能够远离你笔记的内容。",
   "limitViewportPositiveDescription": "使该区域内的画布保持在右边并低于起始点。",
-  "startInFullScreenDescription": "支持时在全屏模式中打开蝴蝶",
-  "designDescription": "更改Butterfirst的整体视觉风格，而不改变应用程序使用亮色或深色颜色。",
-  "platformThemeDescription": "让您使用桌面或移动版布局，而不是通常为您的设备选择布局。",
+  "startInFullScreenDescription": "如果设备支持，启动 Butterfly 时进入全屏模式。",
+  "designDescription": "更改 Butterfly 的整体外观，保留当前的浅色或深色模式。",
+  "platformThemeDescription": "手动选择桌面或移动布局，替代 Butterfly 根据设备自动选择的布局。",
   "densityDescription": "更改接口元素的间隔和大小。它不改变您的笔记内容的大小。",
   "highContrastDescription": "使用更强的颜色差异使控制和文本更容易区分。",
   "nativeTitleBarDescription": "使用操作系统的标准窗口标题栏而不是Butterfly的自定义标题栏。",
@@ -1761,8 +1775,8 @@
   "optionsPanelPositionDescription": "选择工具选项出现在画布上方还是在画布以下。",
   "simpleToolbarVisibilityDescription": "编辑注释时出现较小的简化工具栏时进行控制。",
   "penOnlyInputDescription": "当您只能绘制手势或鼠标时选择笔记。",
-  "showPenOnlyToggleDescription": "Butterfight 检测到样式后，在编辑器中显示一个只显示样式的快速开关。",
-  "ignorePressureDescription": "控制样式表压力是否改变笔划，并围绕某些样式表的不准确压力读数工作。",
+  "showPenOnlyToggleDescription": "检测到触控笔后，Butterfly 会在编辑器中显示“仅限触控笔输入”快捷开关。",
+  "ignorePressureDescription": "设置触控笔的压力是否影响笔画，可避免部分触控笔压力读数不准造成的问题。",
   "moveOnGestureDescription": "让多点触摸手势移动画布，而不是与笔记内容交互。",
   "spreadPagesDescription": "将多页导入分开单独的便笺页面，而不是将所有内容放在一个页面上。",
   "shear": "剪辑",
@@ -1781,16 +1795,16 @@
   "rotationDisplay": "旋转显示",
   "rotationDisplayDescription": "选择旋转行出现在缩放上方的时间。这不会改变旋转手势或快捷方式。",
   "whenRotated": "旋转时",
-  "hidden": "Hidden",
+  "hidden": "隐藏",
   "rotateCanvasByDragging": "拖动画面旋转画布",
   "proportionalResizing": "比例调整大小",
   "keepAspectRatio": "保持宽高比",
   "scaleStrokeWidths": "缩放笔画宽度",
   "currentView": "当前视图",
-  "images": "Images",
+  "images": "图片",
   "exportAs": "导出为",
   "moreOptions": "更多选项",
-  "saveExportSelection": "Save current selection…",
+  "saveExportSelection": "保存当前选区…",
   "managePresets": "管理预设…",
   "addExport": "添加导出",
   "noExportItems": "添加页面或区域到导出。",
@@ -1822,7 +1836,7 @@
       }
     }
   },
-  "imageExportSummary": "{count, plural, =1{1 {format} image} other{{count} {format} images}}",
+  "imageExportSummary": "{count, plural, =1{1 张 {format} 图片} other{{count} 张 {format} 图片}}",
   "@imageExportSummary": {
     "placeholders": {
       "count": {

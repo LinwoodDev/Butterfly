@@ -2,41 +2,41 @@
 title: Suporte à caneta
 ---
 
-This page collects the current stylus-input behavior in Butterfly.
+Esta página descreve o funcionamento atual da caneta digital no Butterfly.
 
-## Supported platforms
+## Plataformas compatíveis
 
-- **Android / mobile:** Stylus input works best and is the main supported path today.
-- **Desktop (Linux):** Stylus input is currently limited by Flutter input support.
-- **Web:** Often a good fallback when desktop stylus behavior is inconsistent.
+- **Android e dispositivos móveis** – A caneta digital funciona melhor nestas plataformas, que atualmente oferecem o suporte mais completo.
+- **Computador (Linux)** – O processamento de entradas do Flutter limita o suporte à caneta.
+- **Web** – A versão web é uma boa alternativa se a caneta funcionar de forma irregular no computador.
 
-## Stylus-related settings
+## Configurações da caneta digital
 
-You can find stylus-related options in **Settings → Input → Stylus**:
+Encontra as opções em **Configurações → Dispositivos de entrada → Caneta digital**.
 
-See [Settings](../settings/#inputs-and-view) for the other input and view controls.
+Consulte [Configurações](../settings/#inputs-and-view) para conhecer as restantes opções de entrada e visualização.
 
-- **Stylus-only input** (changed in 2.5): helps avoid accidental finger/touch drawing when using a stylus.
-- **Stylus-only toggle on stylus detection:** when a stylus is detected, a quick Stylus-only toggle is activated; you can still disable it in **Settings → Input → Stylus**.
-- **Ignore pressure:** useful when pressure data is unreliable. This is set to help with cases where Firefox reports incorrect pressure on first input.
-- **Input test:** lets you verify what pointer/stylus events your device is currently reporting.
+- **Somente caneta digital** (alterado na versão 2.5) ajuda a evitar traços acidentais com os dedos ao usar a caneta.
+- **Mostrar o interruptor do modo Somente caneta digital** – Quando o Butterfly detecta uma caneta, exibe um interruptor para ativar rapidamente este modo. Pode desativá-lo em **Configurações → Dispositivos de entrada → Caneta digital**.
+- **Ignorar pressão** é útil quando as leituras de pressão são pouco confiáveis. Esta opção ajuda, por exemplo, quando o Firefox indica uma pressão incorreta no primeiro contato.
+- O **teste de ponteiro** mostra os eventos do ponteiro e da caneta comunicados pelo dispositivo.
 
-## Stylus shortcuts and pointer test
+## Atalhos da caneta e teste de ponteiro
 
-Butterfly supports stylus shortcuts (button mappings can vary by device/OS). If shortcuts do not behave as expected, open **Input test** first and check button values:
+O Butterfly aceita atalhos da caneta. A atribuição dos botões varia de acordo com o dispositivo e o sistema operacional. Se os atalhos não funcionarem como esperado, abra primeiro o **teste de ponteiro** e verifique os valores dos botões.
 
-You can assign the buttons to [tool activators and document actions](../shortcuts/#tool-activators).
+Pode atribuir aos botões [a ativação de ferramentas e as ações do documento](../shortcuts/#tool-activators).
 
-- **Primary button** commonly appears as `10` (`2`)
-- **Secondary button** commonly appears as `100` (`4`) or `100000` (`32`)
+- O **botão principal** costuma aparecer como `10` (`2`).
+- O **botão secundário** costuma aparecer como `100` (`4`) ou `100000` (`32`).
 
-These values are bit mappings from pointer button flags.
+Estes valores representam os bits associados aos botões do dispositivo apontador.
 
-## Known framework limitations
+## Limitações conhecidas do Flutter
 
-Some stylus issues come from Flutter input handling rather than Butterfly directly.
+Alguns problemas da caneta resultam da forma como o Flutter processa os dados de entrada.
 
-- Android S-Pen tracking issue: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846)
-- Linux stylus issue: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
+- Problema de seguimento da S Pen no Android – [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846)
+- Problema com a caneta no Linux – [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
 
-If your setup is affected, please still report it in Butterfly issues with your platform, device model, and app version.
+Se tiver estes problemas, informe também no rastreador de problemas do Butterfly e indique a plataforma, o modelo do dispositivo e a versão do aplicativo.

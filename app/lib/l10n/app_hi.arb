@@ -3,7 +3,7 @@
   "@open": {
     "description": "Open a file or dialog"
   },
-  "revealInFileExplorer": "Reveal in file explorer",
+  "revealInFileExplorer": "फ़ाइल एक्सप्लोरर में दिखाएँ",
   "@revealInFileExplorer": {
     "description": "Reveal a file or folder in the operating system's file explorer"
   },
@@ -14,17 +14,17 @@
   "lightTheme": "लाइट थीम",
   "systemTheme": "सिस्टम की डिफ़ॉल्ट थीम का उपयोग करें",
   "view": "देखें",
-  "contentViewport": "Content Viewport",
+  "contentViewport": "दृश्य क्षेत्र सीमित करें",
   "@contentViewport": {
     "description": "Limit how far the viewport can move beyond the content"
   },
-  "limitViewportToPositiveCoordinates": "Limit Viewport to positive coordinates",
+  "limitViewportToPositiveCoordinates": "दृश्य को धनात्मक निर्देशांकों तक सीमित रखें",
   "@limitViewportToPositiveCoordinates": {
     "description": "Prevent the viewport from moving into negative coordinates"
   },
-  "off": "Off",
-  "canvas": "Canvas",
-  "interface": "Interface",
+  "off": "बंद",
+  "canvas": "कैनवस",
+  "interface": "इंटरफ़ेस",
   "@view": {
     "description": "View mode or menu"
   },
@@ -44,38 +44,38 @@
   "zoomIn": "ज़ूम इन करें",
   "zoomOut": "ज़ूम आउट करें",
   "resetZoom": "ज़ूम रीसेट करें",
-  "calibratedZoom": "Calibrated zoom",
-  "calibratedZoomDescription": "Use your display calibration so 100% zoom matches the document’s printed size.",
-  "calibrateDisplay": "Calibrate display",
-  "displayCalibrationDescription": "Measure the line between the two end marks with a ruler and enter its length in millimeters to calibrate this display. Calibrate again after changing the display or its scaling.",
-  "measuredLength": "Measured length",
-  "displayCalibrationInvalid": "Enter a positive length within the supported zoom range.",
-  "displayCalibrationQuestion": "How would you like to calibrate your display?",
-  "matchKnownLength": "Match a known length",
-  "measureReference": "Measure the line",
-  "enterDisplayData": "Enter display data",
-  "displayCalibrationAdjustDescription": "Set a known length, then adjust the line until the distance between its end marks matches your ruler or reference object. Use a shorter length if it does not fit on screen.",
-  "knownLength": "Known length",
-  "displayCalibrationDataDescription": "Enter your display’s physical pixel density. The current view’s device pixel ratio is detected automatically.",
-  "physicalPixelDensity": "Physical pixel density",
-  "devicePixelRatio": "Device pixel ratio",
-  "displayCalibrationSettingsDescription": "Match a known length, measure a reference or enter PPI. Saved for this display and scaling. Recalibrate after changing displays.",
+  "calibratedZoom": "कैलिब्रेट किया गया ज़ूम",
+  "calibratedZoomDescription": "स्क्रीन के कैलिब्रेशन से 100% ज़ूम पर दस्तावेज़ का आकार प्रिंट के बराबर दिखता है।",
+  "calibrateDisplay": "स्क्रीन कैलिब्रेट करें",
+  "displayCalibrationDescription": "स्केल से दोनों निशानों के बीच की दूरी मापकर मिलीमीटर में दर्ज करें। स्क्रीन या उसका स्केल बदलने पर दोबारा कैलिब्रेट करें।",
+  "measuredLength": "मापी गई लंबाई",
+  "displayCalibrationInvalid": "समर्थित ज़ूम सीमा में शून्य से अधिक लंबाई दर्ज करें।",
+  "displayCalibrationQuestion": "आप स्क्रीन कैसे कैलिब्रेट करना चाहते हैं?",
+  "matchKnownLength": "ज्ञात लंबाई से मिलाएँ",
+  "measureReference": "रेखा मापें",
+  "enterDisplayData": "स्क्रीन की जानकारी दर्ज करें",
+  "displayCalibrationAdjustDescription": "कोई ज्ञात लंबाई दर्ज करें। रेखा को ऐसे समायोजित करें कि उसके निशानों की दूरी स्केल या चुनी हुई वस्तु की लंबाई से मेल खाए। अगर रेखा स्क्रीन से बाहर जाती है, तो कम लंबाई चुनें।",
+  "knownLength": "ज्ञात लंबाई",
+  "displayCalibrationDataDescription": "स्क्रीन की भौतिक पिक्सेल सघनता दर्ज करें। मौजूदा दृश्य के लिए डिवाइस के पिक्सेल अनुपात का पता अपने आप लगता है।",
+  "physicalPixelDensity": "भौतिक पिक्सेल सघनता",
+  "devicePixelRatio": "डिवाइस का पिक्सेल अनुपात",
+  "displayCalibrationSettingsDescription": "रेखा को ज्ञात लंबाई से मिलाएँ, मापें या PPI दर्ज करें। कैलिब्रेशन इस स्क्रीन और स्केल के लिए सहेजा जाता है। स्क्रीन बदलने पर दोबारा कैलिब्रेट करें।",
   "strokeWidth": "स्ट्रोक की चौड़ाई",
-  "strokeStyle": "Stroke style",
-  "dashLength": "Dash length",
-  "gapLength": "Gap length",
+  "strokeStyle": "स्ट्रोक की शैली",
+  "dashLength": "डैश की लंबाई",
+  "gapLength": "अंतराल की लंबाई",
   "includeEraser": "इरेज़र शामिल करें?",
   "thinning": "पतलापन",
   "pen": "पेन",
   "@pen": {
     "description": "Pen tool"
   },
-  "invertedPen": "Inverted Stylus",
+  "invertedPen": "उलटा स्टाइलस",
   "eraser": "इरेज़र",
   "@eraser": {
     "description": "Eraser tool"
   },
-  "stroke": "Stroke",
+  "stroke": "स्ट्रोक",
   "label": "लेबल",
   "@label": {
     "description": "Label tool"
@@ -101,7 +101,7 @@
     "description": "General settings"
   },
   "copyTitle": "क्लिपबोर्ड पर कॉपी किया गया",
-  "loading": "लोड हो रहा है...",
+  "loading": "लोड हो रहा है…",
   "enterText": "टेक्स्ट दर्ज करें",
   "size": "आकार",
   "@size": {
@@ -119,43 +119,43 @@
   "@count": {
     "description": "Count property"
   },
-  "space": "जगह",
+  "space": "अंतराल",
   "@space": {
     "description": "Spacing property"
   },
   "background": "पृष्ठभूमि",
-  "applyBackground": "Apply background",
-  "applyAreas": "Apply areas",
-  "currentPage": "Current page",
-  "allPages": "All pages",
+  "applyBackground": "पृष्ठभूमि लागू करें",
+  "applyAreas": "क्षेत्र लागू करें",
+  "currentPage": "मौजूदा पेज",
+  "allPages": "सभी पेज",
   "box": "बॉक्स",
   "@box": {
     "description": "Box shape"
   },
-  "locale": "लोकेल",
-  "systemLocale": "सिस्टम लोकेल",
+  "locale": "भाषा",
+  "systemLocale": "सिस्टम की भाषा",
   "information": "जानकारी",
   "license": "लाइसेंस",
-  "imprint": "इंप्रिंट",
+  "imprint": "प्रकाशक की जानकारी",
   "privacypolicy": "गोपनीयता नीति",
   "sourceCode": "सोर्स कोड",
   "documentation": "प्रलेखन",
   "changelog": "चेंजलॉग",
   "source": "स्रोत",
-  "existOverride": "यह तत्व पहले से मौजूद है। ओवरराइट करें?",
+  "existOverride": "यह एलिमेंट पहले से मौजूद है। ओवरराइट करें?",
   "description": "विवरण",
-  "fill": "भरें",
+  "fill": "भराव",
   "@fill": {
     "description": "Fill property"
   },
   "defaultPalette": "डिफ़ॉल्ट पैलेट",
   "highlighter": "हाइलाइटर",
-  "combinePaths": "Combine paths",
+  "combinePaths": "पथ जोड़ें",
   "add": "जोड़ें",
   "@add": {
     "description": "Add action"
   },
-  "remove": "हटाएं",
+  "remove": "हटाएँ",
   "@remove": {
     "description": "Remove action"
   },
@@ -175,19 +175,19 @@
     "description": "Style property"
   },
   "solid": "ठोस",
-  "solidColor": "Solid color",
-  "gradient": "Gradient",
-  "gradientType": "Gradient type",
-  "linear": "Linear",
-  "radial": "Radial",
-  "tint": "Tint",
-  "blur": "Blur",
+  "solidColor": "एक रंग",
+  "gradient": "ग्रेडिएंट",
+  "gradientType": "ग्रेडिएंट का प्रकार",
+  "linear": "रैखिक",
+  "radial": "त्रिज्यीय",
+  "tint": "रंगत",
+  "blur": "धुंधलापन",
   "double": "दोहरा",
   "dotted": "बिंदीदार",
-  "dottedDark": "Dotted dark",
+  "dottedDark": "बिंदुओं वाला (डार्क)",
   "dashed": "डैशयुक्त",
   "wavy": "लहरदार",
-  "fontWeight": "फ़ॉन्ट का वज़न",
+  "fontWeight": "फ़ॉन्ट की मोटाई",
   "normal": "सामान्य",
   "bold": "बोल्ड",
   "italic": "इटैलिक",
@@ -205,11 +205,11 @@
     "description": "Share action"
   },
   "spacing": "स्पेसिंग",
-  "padding": "Padding",
+  "padding": "अंदर का खाली स्थान",
   "@padding": {
     "description": "Padding around an exported image"
   },
-  "image": "छवि",
+  "image": "इमेज",
   "@image": {
     "description": "Image object or tool"
   },
@@ -232,19 +232,19 @@
   "@backup": {
     "description": "Backup action"
   },
-  "backupConnection": "Backup connection",
-  "automaticBackups": "Automatic backups",
-  "automaticBackupsDescription": "Creates backups while Butterfly is running.",
-  "backupInterval": "Backup interval",
-  "backupNow": "Back up now",
-  "lastBackup": "Last backup",
-  "backupCreated": "Backup created",
-  "hour": "hour",
-  "hours": "hours",
-  "day": "day",
-  "days": "days",
-  "week": "week",
-  "weeks": "weeks",
+  "backupConnection": "बैकअप के लिए कनेक्शन",
+  "automaticBackups": "अपने आप बैकअप लें",
+  "automaticBackupsDescription": "Butterfly चलने के दौरान बैकअप बनते हैं।",
+  "backupInterval": "बैकअप के बीच का अंतराल",
+  "backupNow": "अभी बैकअप लें",
+  "lastBackup": "पिछला बैकअप",
+  "backupCreated": "बैकअप बन गया",
+  "hour": "घंटा",
+  "hours": "घंटे",
+  "day": "दिन",
+  "days": "दिन",
+  "week": "हफ़्ता",
+  "weeks": "हफ़्ते",
   "createdInNewerVersion": "फ़ाइल {fileName} एक नए संस्करण ({fileVersion}) में बनाई गई थी। इस फ़ाइल के साथ क्या किया जाना चाहिए?",
   "@createdInNewerVersion": {
     "placeholders": {
@@ -259,7 +259,7 @@
     }
   },
   "waypoints": "वेपॉइंट्स",
-  "origin": "मूल",
+  "origin": "मूल बिंदु",
   "@origin": {
     "description": "Origin point"
   },
@@ -268,7 +268,7 @@
     "description": "Import action"
   },
   "newContent": "नया",
-  "selectElement": "तत्व चुनें",
+  "selectElement": "एलिमेंट चुनें",
   "ctrlKey": "Ctrl",
   "shiftKey": "Shift",
   "altKey": "Alt",
@@ -279,13 +279,13 @@
   },
   "behaviors": "व्यवहार",
   "dataDirectory": "डेटा डायरेक्टरी",
-  "dataDirectoryMoveFailed": "Could not move the data directory. The current path is unchanged.",
-  "warning": "Warning",
-  "platformExperimentalWarning": "Warning: This setting is experimental and can have problems on this platform.",
-  "changeDataDirectoryWarningContent": "Are you sure you want to change the data folder? You should make a backup of your data before proceeding.",
+  "dataDirectoryMoveFailed": "डेटा डायरेक्टरी नहीं ले जा सके। मौजूदा पथ नहीं बदला है।",
+  "warning": "चेतावनी",
+  "platformExperimentalWarning": "यह सेटिंग प्रायोगिक है और इस प्लेटफ़ॉर्म पर समस्याएँ पैदा कर सकती है।",
+  "changeDataDirectoryWarningContent": "क्या आप वाकई डेटा फ़ोल्डर बदलना चाहते हैं? आगे बढ़ने से पहले डेटा का बैकअप ले लें।",
   "defaultPath": "डिफ़ॉल्ट पथ",
   "dateFormat": "दिनांक प्रारूप",
-  "updatedAt": "इस पर अपडेट किया गया: {dateTime}",
+  "updatedAt": "अपडेट का समय: {dateTime}",
   "@updatedAt": {
     "placeholders": {
       "dateTime": {
@@ -295,7 +295,7 @@
       }
     }
   },
-  "createdAt": "इस पर बनाया गया: {dateTime}",
+  "createdAt": "बनाने का समय: {dateTime}",
   "@createdAt": {
     "placeholders": {
       "dateTime": {
@@ -320,7 +320,7 @@
     "description": "Move action"
   },
   "copy": "कॉपी करें",
-  "openContextMenu": "Open context menu",
+  "openContextMenu": "संदर्भ मेन्यू खोलें",
   "@copy": {
     "description": "Copy action"
   },
@@ -328,7 +328,7 @@
   "@back": {
     "description": "Back action"
   },
-  "forward": "Forward",
+  "forward": "आगे",
   "@forward": {
     "description": "Forward action"
   },
@@ -349,37 +349,37 @@
   },
   "notSet": "सेट नहीं है",
   "enterLayer": "लेयर का नाम दर्ज करें",
-  "eraseShapes": "Erase shapes",
-  "eraseShapeModeNone": "Don't erase shapes",
-  "eraseShapeModeTouchEdges": "Erase when touching edges",
-  "eraseShapeModeTouchAnywhere": "Erase when touching anywhere",
-  "selectElementModeTouchEdges": "Select when touching edges",
-  "selectElementModeTouchAnywhere": "Select when touching anywhere",
-  "selectElements": "तत्व चुनें",
-  "deleteElements": "तत्व हटाएं",
-  "eraseAllElements": "Erase all elements",
-  "deleteElementsConfirm": "क्या आप वाकई चयनित तत्वों को हटाना चाहते हैं?",
+  "eraseShapes": "आकृतियाँ मिटाएँ",
+  "eraseShapeModeNone": "आकृतियाँ न मिटाएँ",
+  "eraseShapeModeTouchEdges": "किनारा छूने पर मिटाएँ",
+  "eraseShapeModeTouchAnywhere": "कहीं भी छूने पर मिटाएँ",
+  "selectElementModeTouchEdges": "किनारा छूने पर चुनें",
+  "selectElementModeTouchAnywhere": "कहीं भी छूने पर चुनें",
+  "selectElements": "एलिमेंट चुनें",
+  "deleteElements": "एलिमेंट हटाएँ",
+  "eraseAllElements": "सभी एलिमेंट मिटाएँ",
+  "deleteElementsConfirm": "क्या आप वाकई चुने हुए एलिमेंट हटाना चाहते हैं?",
   "selectCustomCollection": "एक कस्टम संग्रह चुनें",
   "svg": "SVG",
   "@svg": {
     "description": "SVG format"
   },
   "sensitivity": "संवेदनशीलता",
-  "selectionTolerance": "Selection tolerance",
-  "selectionToleranceDescription": "How close a pointer must be to an element or area to select it. Higher values make selection easier.",
-  "selectionHandleSensitivity": "Selection handle hit area",
-  "selectionHandleSensitivityDescription": "Size of the hit area around selection and area handles for all pointer types.",
-  "panGestureSensitivity": "Pan gesture sensitivity",
-  "panGestureSensitivityDescription": "Canvas movement from touch or trackpad gestures. Higher values move the canvas farther.",
-  "zoomGestureSensitivity": "Continuous zoom sensitivity",
-  "zoomGestureSensitivityDescription": "Zoom from pinching, trackpad gestures, and Ctrl+scroll. Higher values zoom farther.",
-  "rotationGestureSensitivity": "Rotation gesture sensitivity",
-  "rotationGestureSensitivityDescription": "Canvas rotation from gestures. Higher values rotate farther.",
-  "touchRotationDeadzone": "Touch rotation deadzone",
-  "touchRotationDeadzoneDescription": "How far to twist your fingers, in degrees, before the canvas starts rotating. Set to 0 for immediate rotation.",
-  "appFont": "App font",
-  "scrollPanSensitivity": "Scroll pan sensitivity",
-  "scrollPanSensitivityDescription": "Canvas movement from mouse wheel and trackpad scrolling. Higher values pan farther.",
+  "selectionTolerance": "चयन की सीमा",
+  "selectionToleranceDescription": "किसी एलिमेंट या क्षेत्र को चुनने के लिए पॉइंटर उससे कितनी दूर हो सकता है। मान बढ़ाने से चुनना आसान होता है।",
+  "selectionHandleSensitivity": "चयन हैंडल का सक्रिय क्षेत्र",
+  "selectionHandleSensitivityDescription": "सभी प्रकार के पॉइंटर के लिए चयन और क्षेत्र के हैंडल के आसपास के सक्रिय हिस्से का आकार।",
+  "panGestureSensitivity": "खिसकाने के जेस्चर की संवेदनशीलता",
+  "panGestureSensitivityDescription": "मान बढ़ाने पर टचस्क्रीन या ट्रैकपैड पर एक ही जेस्चर से कैनवस ज़्यादा दूर खिसकता है।",
+  "zoomGestureSensitivity": "लगातार ज़ूम की संवेदनशीलता",
+  "zoomGestureSensitivityDescription": "मान बढ़ाने पर पिंच करने, ट्रैकपैड जेस्चर या Ctrl दबाकर स्क्रोल करने से ज़्यादा ज़ूम होता है।",
+  "rotationGestureSensitivity": "घुमाने के जेस्चर की संवेदनशीलता",
+  "rotationGestureSensitivityDescription": "मान बढ़ाने पर एक ही जेस्चर से कैनवस ज़्यादा घूमता है।",
+  "touchRotationDeadzone": "स्पर्श से घुमाने का न्यूनतम कोण",
+  "touchRotationDeadzoneDescription": "कैनवस घूमने से पहले उँगलियों को कितनी डिग्री घुमाना होगा। तुरंत घुमाने के लिए 0 चुनें।",
+  "appFont": "ऐप का फ़ॉन्ट",
+  "scrollPanSensitivity": "स्क्रोल से खिसकाने की संवेदनशीलता",
+  "scrollPanSensitivityDescription": "मान बढ़ाने पर माउस व्हील या ट्रैकपैड से स्क्रोल करने पर कैनवस ज़्यादा दूर खिसकता है।",
   "horizontal": "क्षैतिज",
   "vertical": "लंबवत",
   "plain": "सादा",
@@ -391,28 +391,28 @@
   "@ruled": {
     "description": "Background pattern"
   },
-  "quad": "क्वाड",
+  "quad": "ग्रिड",
   "@quad": {
     "description": "Background pattern"
   },
-  "music": "संगीत",
+  "music": "स्वरलिपि की रेखाएँ",
   "@music": {
     "description": "Background pattern"
   },
   "dark": "डार्क",
-  "plainDark": "Plain dark",
-  "ruledDark": "रेखित डार्क",
-  "quadDark": "क्वाड डार्क",
-  "musicDark": "संगीत डार्क",
+  "plainDark": "सादा (डार्क)",
+  "ruledDark": "रेखित (डार्क)",
+  "quadDark": "ग्रिड (डार्क)",
+  "musicDark": "स्वरलिपि की रेखाएँ (डार्क)",
   "templates": "टेम्पलेट्स",
   "untitled": "शीर्षकहीन",
-  "createTemplate": "टेम्पलेट बनाएं",
+  "createTemplate": "टेम्पलेट बनाएँ",
   "createTemplateContent": "क्या आप वाकई इस दस्तावेज़ से एक टेम्पलेट बनाना चाहते हैं? मूल दस्तावेज़ हटा दिया जाएगा।",
-  "fileName": "File name",
-  "noteTitle": "Note title",
-  "fileNameHint": "Characters that cannot be used in file names are replaced with underscores.",
-  "defaultFileName": "Default file name",
-  "templateFileNameDescription": "Documents opened from the template picker are saved automatically with this name. Templates without a name use the default configured in Data settings. Combine your own text with {dateExample} and {timeExample}. Characters that are not allowed in file names will be rejected.",
+  "fileName": "फ़ाइल का नाम",
+  "noteTitle": "नोट का शीर्षक",
+  "fileNameHint": "फ़ाइल के नाम में अमान्य वर्णों की जगह अंडरस्कोर लगेंगे।",
+  "defaultFileName": "डिफ़ॉल्ट फ़ाइल नाम",
+  "templateFileNameDescription": "टेम्पलेट चुनकर खोले गए दस्तावेज़ इस नाम से अपने आप सहेजे जाते हैं। नाम न होने पर डेटा सेटिंग्स में तय डिफ़ॉल्ट नाम इस्तेमाल होता है। अपने टेक्स्ट के साथ {dateExample} और {timeExample} जोड़ सकते हैं। फ़ाइल के नाम में अमान्य वर्ण स्वीकार नहीं होंगे।",
   "@templateFileNameDescription": {
     "placeholders": {
       "dateExample": {
@@ -425,19 +425,19 @@
       }
     }
   },
-  "preview": "Preview",
+  "preview": "प्रीव्यू",
   "replace": "बदलें",
   "@replace": {
     "description": "Replace action"
   },
-  "reallyReplace": "क्या आप वाकई टेम्पलेट को बदलना चाहते हैं? इस ऑपरेशन को पूर्ववत् नहीं किया जा सकता है!",
+  "reallyReplace": "क्या आप वाकई टेम्पलेट बदलना चाहते हैं? यह बदलाव वापस नहीं लिया जा सकता।",
   "defaultTemplate": "डिफ़ॉल्ट टेम्पलेट",
   "insert": "डालें",
   "@insert": {
     "description": "Insert action"
   },
   "document": "दस्तावेज़",
-  "documentStates": "Document states",
+  "documentStates": "दस्तावेज़ों की स्थिति",
   "camera": "कैमरा",
   "@camera": {
     "description": "Camera tool"
@@ -455,10 +455,10 @@
     "description": "Area object"
   },
   "selectArea": "एक क्षेत्र चुनें",
-  "aspectRatio": "पहलू अनुपात",
+  "aspectRatio": "पक्षानुपात",
   "presets": "प्रीसेट",
-  "pagePortrait": "पेज पोर्ट्रेट",
-  "pageLandscape": "पेज लैंडस्केप",
+  "pagePortrait": "पोर्ट्रेट",
+  "pageLandscape": "लैंडस्केप",
   "square": "वर्ग",
   "@square": {
     "description": "Square shape"
@@ -467,7 +467,7 @@
   "@areas": {
     "description": "Areas list"
   },
-  "enterArea": "क्षेत्र दर्ज करें",
+  "enterArea": "क्षेत्र में जाएँ",
   "exitArea": "क्षेत्र से बाहर निकलें",
   "currentArea": "वर्तमान क्षेत्र",
   "design": "डिज़ाइन",
@@ -478,7 +478,7 @@
   "@text": {
     "description": "Text tool"
   },
-  "welcome": "हे, यह लिनवुड बटरफ्लाई {codeName} है",
+  "welcome": "Linwood Butterfly {codeName} में आपका स्वागत है!",
   "@welcome": {
     "placeholders": {
       "codeName": {
@@ -487,7 +487,7 @@
       }
     }
   },
-  "welcomeContent": "एक मुफ़्त और ओपन-सोर्स ड्राइंग स्पेस!",
+  "welcomeContent": "ड्रॉइंग के लिए एक मुफ़्त, ओपन-सोर्स ऐप!",
   "updated": "ऐप संस्करण {version} में अपडेट किया गया",
   "@updated": {
     "placeholders": {
@@ -544,8 +544,8 @@
   "@pdf": {
     "description": "PDF format"
   },
-  "importPdf": "Import PDF",
-  "pdfImportSelectionCount": "{total, plural, =1{{selected} of 1 page selected} other{{selected} of {total} pages selected}}",
+  "importPdf": "PDF आयात करें",
+  "pdfImportSelectionCount": "{total, plural, =1{1 पेज में से {selected} चुने गए} other{{total} पेजों में से {selected} चुने गए}}",
   "@pdfImportSelectionCount": {
     "description": "Number of selected pages out of the total in the PDF import dialog",
     "placeholders": {
@@ -557,7 +557,7 @@
       }
     }
   },
-  "pdfImportCreateExportPreset": "Create export preset",
+  "pdfImportCreateExportPreset": "निर्यात का प्रीसेट बनाएँ",
   "selectPages": "पेज चुनें",
   "recentFiles": "हाल की फ़ाइलें",
   "start": "शुरू करें",
@@ -587,10 +587,19 @@
   "@exit": {
     "description": "Exit action"
   },
-  "noElements": "कोई तत्व नहीं",
+  "noElements": "कोई एलिमेंट नहीं",
   "invertSelection": "चयन को उलट दें",
   "errorWhileImporting": "आयात करते समय त्रुटि",
   "errorWhileImportingContent": "फ़ाइल आयात करते समय एक त्रुटि हुई",
+  "noteNotFound": "“{path}” नोट नहीं मिला।",
+  "@noteNotFound": {
+    "placeholders": {
+      "path": {
+        "type": "String",
+        "example": "Notes/Meeting.bfly"
+      }
+    }
+  },
   "showDetails": "विवरण दिखाएं",
   "hideDetails": "विवरण छिपाएं",
   "error": "त्रुटि",
@@ -613,12 +622,12 @@
   "@url": {
     "description": "URL field"
   },
-  "webDavUrlDescription": "Copy the full WebDAV address from your storage provider. For Nextcloud, open Files settings and copy the WebDAV URL.\n\nExample: https://cloud.example.com/remote.php/dav/files/USERNAME/",
-  "connectionUsernameDescription": "Enter the login name for your WebDAV account. For a Nextcloud URL ending in /files/USERNAME/, use the value shown in place of USERNAME.",
-  "connectionPasswordDescription": "Use your WebDAV password or an app password from your provider. For Nextcloud, open Personal settings → Security, create an app password named Butterfly, and paste it here.",
-  "connectionSyncRootDescription": "Keep the entire documents directory available offline, including its subfolders. For example, enable this to access all your notes without an internet connection.",
-  "deleteConnection": "Delete connection",
-  "deleteConnectionDescription": "Remove the connection \"{name}\" from Butterfly? Files stored in this connection will not be deleted.",
+  "webDavUrlDescription": "अपने स्टोरेज प्रदाता का पूरा WebDAV पता कॉपी करें। Nextcloud में फ़ाइलों की सेटिंग्स खोलकर WebDAV URL कॉपी करें।\n\nउदाहरण: https://cloud.example.com/remote.php/dav/files/USERNAME/",
+  "connectionUsernameDescription": "अपने WebDAV खाते का लॉगिन नाम दर्ज करें। अगर Nextcloud URL के अंत में /files/USERNAME/ है, तो USERNAME की जगह दिख रहा मान इस्तेमाल करें।",
+  "connectionPasswordDescription": "WebDAV का पासवर्ड या प्रदाता का ऐप पासवर्ड इस्तेमाल करें। Nextcloud में निजी सेटिंग्स → सुरक्षा खोलें, Butterfly नाम से ऐप पासवर्ड बनाएँ और यहाँ चिपकाएँ।",
+  "connectionSyncRootDescription": "दस्तावेज़ों की पूरी डायरेक्टरी और उसके सबफ़ोल्डर ऑफ़लाइन उपलब्ध रखें। इससे आप बिना इंटरनेट के भी सभी नोट खोल सकेंगे।",
+  "deleteConnection": "कनेक्शन हटाएँ",
+  "deleteConnectionDescription": "Butterfly से “{name}” कनेक्शन हटाएँ? इस कनेक्शन में सहेजी गई फ़ाइलें नहीं हटेंगी।",
   "@deleteConnectionDescription": {
     "placeholders": {
       "name": {
@@ -628,25 +637,28 @@
   },
   "connect": "कनेक्ट करें",
   "username": "उपयोगकर्ता नाम",
+  "encryptedArchive": "एन्क्रिप्ट की गई ZIP फ़ाइल",
+  "incorrectPassword": "पासवर्ड गलत है। फिर कोशिश करें।",
+  "incorrectArchivePassword": "ZIP फ़ाइल का पासवर्ड गलत है। फिर कोशिश करें।",
   "password": "पासवर्ड",
-  "authenticationPassword": "Authentication password",
-  "documentEncryptionPassword": "Document encryption password",
-  "documentEncryptionPasswordDescription": "Choose a separate password to encrypt documents created in this connection. Use the same password on your other devices to open them. Leave empty to keep new documents unencrypted.\n\nExample: use a passphrase you can keep in your password manager.",
-  "documentEncryptionEnabled": "Document encryption enabled",
-  "reauthenticate": "Reauthenticate",
-  "addDocumentEncryptionPassword": "Add document encryption password",
-  "changeDocumentEncryptionPassword": "Change document encryption password",
-  "webNotSupported": "वेब समर्थित नहीं है",
+  "authenticationPassword": "प्रमाणीकरण का पासवर्ड",
+  "documentEncryptionPassword": "दस्तावेज़ एन्क्रिप्ट करने का पासवर्ड",
+  "documentEncryptionPasswordDescription": "इस कनेक्शन में बने दस्तावेज़ एन्क्रिप्ट करने के लिए अलग पासवर्ड चुनें। उन्हें दूसरे डिवाइस पर खोलने के लिए भी यही पासवर्ड इस्तेमाल करें। नए दस्तावेज़ बिना एन्क्रिप्शन के रखने के लिए इसे खाली छोड़ें।\n\nउदाहरण के लिए, ऐसा पासफ़्रेज़ चुनें जिसे अपने पासवर्ड मैनेजर में सहेज सकें।",
+  "documentEncryptionEnabled": "दस्तावेज़ एन्क्रिप्शन चालू है",
+  "reauthenticate": "फिर से प्रमाणित करें",
+  "addDocumentEncryptionPassword": "दस्तावेज़ एन्क्रिप्शन का पासवर्ड जोड़ें",
+  "changeDocumentEncryptionPassword": "दस्तावेज़ एन्क्रिप्शन का पासवर्ड बदलें",
+  "webNotSupported": "वेब पर उपलब्ध नहीं है",
   "advanced": "उन्नत",
-  "symmetric": "Symmetric",
-  "perSide": "Per side",
+  "symmetric": "सममित",
+  "perSide": "हर ओर अलग",
   "directory": "डायरेक्टरी",
-  "connectionNameDescription": "Choose a name to recognize this connection in Butterfly. It does not rename any folders on your device or server.\n\nExample: Nextcloud.",
-  "connectionDirectoryDescription": "Choose a base folder inside your WebDAV storage, for example Butterfly. Notes are stored in its Documents subfolder by default. Change the subfolder names under Advanced.",
-  "localConnectionDirectoryDescription": "Choose a base folder on this device with the folder button, or enter its full path, for example /path/to/folder or C:\\path\\to\\folder. Notes are stored in its Documents subfolder by default. Change the subfolder names under Advanced.",
-  "connectionPathDescription": "Choose where to store this type of content. For example, Documents uses a subfolder of the base folder, . uses the base folder itself, and an empty value disables this type. You can also enter a full path. For a local connection without a base folder, each enabled type needs a full path.",
-  "connectionPathRequired": "Choose an absolute base folder, or use absolute paths for the enabled directory types",
-  "connectionAlreadyExists": "A connection with this name already exists. Choose another name",
+  "connectionNameDescription": "Butterfly में कनेक्शन पहचानने के लिए नाम चुनें। इससे डिवाइस या सर्वर के फ़ोल्डरों के नाम नहीं बदलेंगे।\n\nउदाहरण: Nextcloud.",
+  "connectionDirectoryDescription": "WebDAV स्टोरेज में मूल फ़ोल्डर चुनें, जैसे Butterfly। डिफ़ॉल्ट रूप से नोट उसके Documents सबफ़ोल्डर में सहेजे जाते हैं। सबफ़ोल्डर के नाम उन्नत सेटिंग्स में बदलें।",
+  "localConnectionDirectoryDescription": "फ़ोल्डर बटन से इस डिवाइस पर मूल फ़ोल्डर चुनें या पूरा पथ दर्ज करें, जैसे /path/to/folder या C:\\path\\to\\folder। डिफ़ॉल्ट रूप से नोट उसके Documents सबफ़ोल्डर में सहेजे जाते हैं। सबफ़ोल्डर के नाम उन्नत सेटिंग्स में बदलें।",
+  "connectionPathDescription": "इस तरह की सामग्री कहाँ सहेजनी है, यह चुनें। उदाहरण के लिए, Documents से सबफ़ोल्डर और बिंदु (.) से मूल फ़ोल्डर चुना जाता है। खाली छोड़ने पर यह प्रकार बंद हो जाता है। पूरा पथ भी दर्ज कर सकते हैं। बिना मूल फ़ोल्डर वाले स्थानीय कनेक्शन में हर सक्रिय प्रकार के लिए पूरा पथ ज़रूरी है।",
+  "connectionPathRequired": "मूल फ़ोल्डर या हर सक्रिय डायरेक्टरी प्रकार का पूरा पथ दें",
+  "connectionAlreadyExists": "इस नाम का कनेक्शन पहले से है। दूसरा नाम चुनें।",
   "documentsDirectory": "दस्तावेज़ डायरेक्टरी",
   "templatesDirectory": "टेम्पलेट्स डायरेक्टरी",
   "errorWhileCreatingConnection": "कनेक्शन बनाते समय त्रुटि",
@@ -656,9 +668,9 @@
   "@icon": {
     "description": "Icon property"
   },
-  "connectionIconDescription": "Optional URL of an image to use as the connection icon",
-  "chooseConnectionIcon": "Choose image",
-  "invalidConnectionIcon": "Choose a valid image file",
+  "connectionIconDescription": "कनेक्शन के आइकन के लिए इमेज का URL (वैकल्पिक)",
+  "chooseConnectionIcon": "इमेज चुनें",
+  "invalidConnectionIcon": "मान्य इमेज फ़ाइल चुनें",
   "update": "अपडेट",
   "@update": {
     "description": "Update action"
@@ -672,43 +684,43 @@
   "@nightly": {
     "description": "Release channel"
   },
-  "checkForUpdates": "अपडेट्स के लिए जांचें",
-  "checkForUpdatesWarning": "अपडेट्स के लिए जांच करने से जानकारी प्राप्त करने के लिए बटरफ्लाई वेबसाइट से कनेक्शन होगा।",
+  "checkForUpdates": "अपडेट देखें",
+  "checkForUpdatesWarning": "अपडेट देखने के लिए ऐप Butterfly की वेबसाइट से कनेक्ट होगा।",
   "usingLatestStable": "आप नवीनतम स्थिर संस्करण का उपयोग कर रहे हैं",
   "usingLatestNightly": "आप नवीनतम नाइटली संस्करण का उपयोग कर रहे हैं",
-  "copySystemInfo": "Copy system information",
-  "reportBug": "Report a bug",
-  "bugReportPreview": "Review these details and remove private information from the logs. Included details will be sent in the URL to Linwood and GitHub.",
-  "withoutSystemInfo": "Open without details",
-  "includeSystemInfo": "Include details",
+  "copySystemInfo": "सिस्टम की जानकारी कॉपी करें",
+  "reportBug": "बग की रिपोर्ट करें",
+  "bugReportPreview": "विवरण जाँचें और लॉग से निजी जानकारी हटा दें। शामिल विवरण URL में Linwood और GitHub को भेजे जाएँगे।",
+  "withoutSystemInfo": "विवरण के बिना खोलें",
+  "includeSystemInfo": "विवरण शामिल करें",
   "currentVersion": "वर्तमान संस्करण",
   "updateNow": "अभी अपडेट करें",
   "shape": "आकृति",
   "@shape": {
     "description": "Shape tool"
   },
-  "table": "Table",
+  "table": "तालिका",
   "@table": {
     "description": "Table tool and element"
   },
-  "rows": "Rows",
-  "columns": "Columns",
-  "row": "Row",
-  "column": "Column",
-  "insertRowBefore": "Insert row before",
-  "insertRowAfter": "Insert row after",
-  "insertColumnBefore": "Insert column before",
-  "insertColumnAfter": "Insert column after",
-  "deleteRow": "Delete row",
-  "deleteColumn": "Delete column",
-  "cellColor": "Cell color",
-  "cellBorders": "Cell borders",
-  "cellBorder": "Cell border",
-  "horizontalBorder": "Horizontal border",
-  "verticalBorder": "Vertical border",
-  "rowHeight": "Row height",
-  "columnWidth": "Column width",
-  "border": "Border",
+  "rows": "पंक्तियाँ",
+  "columns": "कॉलम",
+  "row": "पंक्ति",
+  "column": "कॉलम",
+  "insertRowBefore": "ऊपर पंक्ति जोड़ें",
+  "insertRowAfter": "नीचे पंक्ति जोड़ें",
+  "insertColumnBefore": "पहले कॉलम जोड़ें",
+  "insertColumnAfter": "बाद में कॉलम जोड़ें",
+  "deleteRow": "पंक्ति हटाएँ",
+  "deleteColumn": "कॉलम हटाएँ",
+  "cellColor": "सेल का रंग",
+  "cellBorders": "सेल की सीमाएँ",
+  "cellBorder": "सेल की सीमा",
+  "horizontalBorder": "क्षैतिज सीमा",
+  "verticalBorder": "लंबवत सीमा",
+  "rowHeight": "पंक्ति की ऊँचाई",
+  "columnWidth": "कॉलम की चौड़ाई",
+  "border": "सीमा",
   "circle": "वृत्त",
   "@circle": {
     "description": "Shape type"
@@ -730,7 +742,7 @@
   "topRight": "ऊपर दाएँ",
   "bottomLeft": "नीचे बाएँ",
   "bottomRight": "नीचे दाएँ",
-  "zoomPosition": "Camera controls position",
+  "zoomPosition": "कैमरा नियंत्रणों की जगह",
   "@zoomPosition": {
     "description": "Choose where the zoom controls appear"
   },
@@ -749,11 +761,11 @@
   "@conflict": {
     "description": "Conflict status"
   },
-  "keepLocal": "स्थानीय रखें",
-  "keepConnection": "कनेक्शन रखें",
-  "keepBoth": "दोनों रखें",
+  "keepLocal": "स्थानीय संस्करण रखें",
+  "keepConnection": "रिमोट संस्करण रखें",
+  "keepBoth": "दोनों संस्करण रखें",
   "forAll": "सभी के लिए",
-  "fileConflict": "{connection} में {file} में एक टकराव है",
+  "fileConflict": "{connection} में {file} के संस्करणों में टकराव है।",
   "@fileConflict": {
     "placeholders": {
       "file": {
@@ -770,54 +782,54 @@
   "@offline": {
     "description": "Offline status"
   },
-  "localLatest": "नवीनतम स्थानीय",
-  "connectionLatest": "नवीनतम कनेक्शन",
+  "localLatest": "स्थानीय संस्करण नया है",
+  "connectionLatest": "रिमोट संस्करण नया है",
   "path": "पथ",
   "@path": {
     "description": "Path property"
   },
   "folderSynced": "फ़ोल्डर सिंक हो गया",
   "syncRootDirectory": "रूट डायरेक्टरी सिंक करें",
-  "stylus": "Stylus",
-  "penOnlyInput": "Stylus only input",
+  "stylus": "स्टाइलस",
+  "penOnlyInput": "सिर्फ़ स्टाइलस से इनपुट",
   "@penOnlyInput": {
     "description": "Setting to enable stylus only input mode"
   },
-  "penOnlyInputAutoDescription": "Automatically enables stylus-only mode when a stylus is detected. This setting only lasts for the current session.",
-  "penOnlyInputOnDescription": "Always reject touch and mouse input, only accept stylus input.",
-  "penOnlyInputOffDescription": "Accept all input types including touch, mouse, and stylus.",
-  "automatic": "Automatic",
-  "alwaysOn": "Always on",
-  "alwaysOff": "Always off",
-  "showPenOnlyToggle": "Show stylus only toggle",
+  "penOnlyInputAutoDescription": "स्टाइलस का पता चलने पर सिर्फ़ स्टाइलस मोड अपने आप चालू हो जाता है। यह सिर्फ़ इस सत्र के लिए है।",
+  "penOnlyInputOnDescription": "हमेशा केवल स्टाइलस से इनपुट लें। स्पर्श और माउस को अनदेखा करें।",
+  "penOnlyInputOffDescription": "स्पर्श, माउस और स्टाइलस सहित सभी तरह के इनपुट लें।",
+  "automatic": "अपने आप",
+  "alwaysOn": "हमेशा चालू",
+  "alwaysOff": "हमेशा बंद",
+  "showPenOnlyToggle": "सिर्फ़ स्टाइलस मोड का स्विच दिखाएँ",
   "@showPenOnlyToggle": {
     "description": "Setting to show stylus only toggle button when stylus is detected"
   },
   "inputGestures": "इनपुट जेस्चर",
-  "inputGesturesDescription": "Lets you move and zoom the canvas with touch gestures, even while a drawing tool is selected.",
-  "nativeTitleBar": "नेटिव टाइटल बार",
-  "mode": "Mode",
+  "inputGesturesDescription": "ड्रॉइंग टूल चुना होने पर भी स्पर्श के जेस्चर से कैनवस खिसका और ज़ूम कर सकते हैं।",
+  "nativeTitleBar": "सिस्टम का टाइटल बार",
+  "mode": "मोड",
   "syncMode": "सिंक मोड",
   "connection": "कनेक्शन",
   "always": "हमेशा",
   "@always": {
     "description": "Frequency"
   },
-  "noMobile": "कोई मोबाइल नहीं",
-  "syncModeAlwaysDescription": "Syncs remote files automatically whenever they change.",
-  "syncModeNoMobileDescription": "Syncs automatically except on mobile devices, which can reduce mobile data usage.",
+  "noMobile": "मोबाइल डेटा पर नहीं",
+  "syncModeAlwaysDescription": "रिमोट फ़ाइलों में बदलाव होते ही वे अपने आप सिंक हो जाती हैं।",
+  "syncModeNoMobileDescription": "मोबाइल डेटा का इस्तेमाल करते समय अपने आप सिंक नहीं होता। बाकी कनेक्शन पर अपने आप सिंक होता है।",
   "manual": "मैनुअल",
   "@manual": {
     "description": "Manual mode"
   },
-  "syncModeManualDescription": "Only syncs when you start it yourself.",
+  "syncModeManualDescription": "सिंक तभी होता है जब आप इसे शुरू करते हैं।",
   "search": "खोजें",
-  "searchDocument": "Search this document",
-  "searchDocumentHelp": "Find pages, text, areas, waypoints, and tools.",
-  "searchNoResults": "No results found",
-  "searchNoResultsHelp": "Try a different word or phrase.",
-  "searchFailed": "Search couldn't be completed",
-  "searchFailedHelp": "Try searching again.",
+  "searchDocument": "इस दस्तावेज़ में खोजें",
+  "searchDocumentHelp": "पेज, टेक्स्ट, क्षेत्र, वेपॉइंट और टूल खोजें।",
+  "searchNoResults": "कोई नतीजा नहीं मिला",
+  "searchNoResultsHelp": "कोई दूसरा शब्द या वाक्यांश आज़माएँ।",
+  "searchFailed": "खोज पूरी नहीं हो सकी",
+  "searchFailedHelp": "फिर से खोजें।",
   "@search": {
     "description": "Search action"
   },
@@ -833,11 +845,11 @@
   "@unpin": {
     "description": "Pin action"
   },
-  "element": "तत्व",
+  "element": "एलिमेंट",
   "@element": {
     "description": "Element object"
   },
-  "painter": "पेंटर",
+  "painter": "ड्रॉइंग टूल",
   "@painter": {
     "description": "Painter object"
   },
@@ -850,8 +862,8 @@
     "description": "Note object"
   },
   "packs": "पैक",
-  "textures": "Textures",
-  "fonts": "Fonts",
+  "textures": "बनावटें",
+  "fonts": "फ़ॉन्ट",
   "@packs": {
     "description": "Asset pack"
   },
@@ -891,8 +903,8 @@
     "description": "Input device"
   },
   "shortcuts": "शॉर्टकट",
-  "repeatedTapShortcuts": "Double and triple taps",
-  "repeatedTapShortcutsDescription": "Assigning any shortcut in this section can delay normal taps and the start of drawing for its matching input while Butterfly checks for more taps. Moving far enough resumes normal input without waiting for the tap timeout. Set both double- and triple-tap shortcuts for that input to None to remove this delay.",
+  "repeatedTapShortcuts": "दो और तीन बार टैप करना",
+  "repeatedTapShortcutsDescription": "यहाँ शॉर्टकट सेट करने पर Butterfly और टैप का इंतज़ार करता है। इससे उस इनपुट के साधारण टैप या ड्रॉइंग शुरू होने में देरी हो सकती है। पर्याप्त दूरी तक खिसकाने पर इनपुट तुरंत बहाल हो जाता है। देरी हटाने के लिए उस इनपुट के दो और तीन टैप वाले दोनों शॉर्टकट में “कोई नहीं” चुनें।",
   "middle": "मध्य",
   "@middle": {
     "description": "Mouse button"
@@ -908,10 +920,10 @@
   "activeTool": "सक्रिय टूल",
   "activeToolDescription": "टूलबार पर वर्तमान में चयनित टूल का उपयोग करें",
   "handTool": "हैंड टूल",
-  "handToolDescription": "कैनवास पर घूमने के लिए खींचें",
+  "handToolDescription": "कैनवस पर जाने के लिए खींचें",
   "toolOnToolbar": "टूलबार पर विशिष्ट टूल",
-  "toolOnToolbarDescription": "टूलबार पर निर्दिष्ट स्थिति पर टूल का उपयोग करें, बाईं ओर से शुरू करते हुए",
-  "toolOnToolbarShort": "टूलबार स्थिति: {display_position}",
+  "toolOnToolbarDescription": "टूलबार में बाईं ओर से गिनकर तय स्थान का टूल इस्तेमाल करें।",
+  "toolOnToolbarShort": "टूलबार में जगह: {display_position}",
   "@toolOnToolbarShort": {
     "placeholders": {
       "display_position": {
@@ -971,9 +983,9 @@
   "components": "घटक",
   "waypoint": "वेपॉइंट",
   "actions": "क्रियाएँ",
-  "painters": "पेंटर्स",
-  "breakingChangesTitle": "ब्रेकिंग परिवर्तन",
-  "breakingChangesMessage": "इस संस्करण में ब्रेकिंग परिवर्तन हैं। कृपया अपडेट करने से पहले चेंजलॉग पढ़ें। वर्तमान फ़ाइल संस्करण {version} है, नया संस्करण {newVersion} है।",
+  "painters": "ड्रॉइंग टूल",
+  "breakingChangesTitle": "पुराने संस्करणों के साथ असंगत बदलाव",
+  "breakingChangesMessage": "इस संस्करण के कुछ बदलाव पुराने संस्करणों के साथ काम नहीं करेंगे। अपडेट करने से पहले चेंजलॉग पढ़ें। फ़ाइल का मौजूदा संस्करण {version} है और नया संस्करण {newVersion} है।",
   "@breakingChangesMessage": {
     "placeholders": {
       "version": {
@@ -993,16 +1005,16 @@
   "paragraph": "पैराग्राफ",
   "fontFamily": "फ़ॉन्ट परिवार",
   "smoothing": "स्मूथिंग",
-  "streamline": "स्ट्रीमलाइन",
+  "streamline": "स्ट्रोक स्थिरीकरण",
   "presentation": "प्रस्तुति",
-  "simple": "Simple",
-  "createPresentation": "Create presentation",
-  "addSlide": "Add new slide",
-  "updateSlide": "Update slide",
-  "deleteSlide": "Delete slide",
-  "transitionDuration": "Transition duration",
-  "transitionDurationDescription": "How long the camera takes to move to the next slide. On the last slide, this is used when you add a new one.",
-  "transitionDurationValue": "{seconds}s transition",
+  "simple": "सरल",
+  "createPresentation": "प्रस्तुति बनाएँ",
+  "addSlide": "नई स्लाइड जोड़ें",
+  "updateSlide": "स्लाइड अपडेट करें",
+  "deleteSlide": "स्लाइड हटाएँ",
+  "transitionDuration": "ट्रांज़िशन की अवधि",
+  "transitionDurationDescription": "कैमरे को अगली स्लाइड पर जाने में लगने वाला समय। आखिरी स्लाइड पर यह नई स्लाइड जोड़ते समय लागू होता है।",
+  "transitionDurationValue": "{seconds} सेकंड का ट्रांज़िशन",
   "@transitionDurationValue": {
     "placeholders": {
       "seconds": {
@@ -1010,13 +1022,13 @@
       }
     }
   },
-  "configureKeyframe": "Configure keyframe",
-  "addKeyframe": "Add keyframe here",
-  "updateKeyframe": "Update from current camera",
-  "deleteKeyframe": "Delete keyframe",
-  "markAsSlide": "Mark as slide",
-  "removeSlideMarker": "Remove slide marker",
-  "frameValue": "Frame {frame}",
+  "configureKeyframe": "कीफ़्रेम सेट करें",
+  "addKeyframe": "यहाँ कीफ़्रेम जोड़ें",
+  "updateKeyframe": "कैमरे की मौजूदा स्थिति से अपडेट करें",
+  "deleteKeyframe": "कीफ़्रेम हटाएँ",
+  "markAsSlide": "स्लाइड के रूप में चिह्नित करें",
+  "removeSlideMarker": "स्लाइड का निशान हटाएँ",
+  "frameValue": "फ़्रेम {frame}",
   "@frameValue": {
     "placeholders": {
       "frame": {
@@ -1024,7 +1036,7 @@
       }
     }
   },
-  "keyframeAtFrame": "Keyframe · Frame {frame}",
+  "keyframeAtFrame": "कीफ़्रेम · फ़्रेम {frame}",
   "@keyframeAtFrame": {
     "placeholders": {
       "frame": {
@@ -1032,7 +1044,7 @@
       }
     }
   },
-  "slideAtFrame": "Slide {slide} · Frame {frame}",
+  "slideAtFrame": "स्लाइड {slide} · फ़्रेम {frame}",
   "@slideAtFrame": {
     "placeholders": {
       "slide": {
@@ -1043,7 +1055,7 @@
       }
     }
   },
-  "slideOf": "Slide {current} of {total}",
+  "slideOf": "स्लाइड {current} / {total}",
   "@slideOf": {
     "placeholders": {
       "current": {
@@ -1058,7 +1070,7 @@
   "clearStyle": "शैली साफ़ करें",
   "unknownImportType": "अज्ञात आयात प्रकार",
   "sureImportTemplate": "क्या आप वाकई टेम्पलेट आयात करना चाहते हैं?",
-  "frame": "फ्रेम",
+  "frame": "फ़्रेम",
   "@frame": {
     "description": "Frame object"
   },
@@ -1077,9 +1089,9 @@
   "breakpoint": "ब्रेकपॉइंट",
   "presentationControls": "प्रस्तुति नियंत्रण",
   "nextSlide": "अगली स्लाइड",
-  "nextSlideDescription": "अगली स्लाइड पर जाने के लिए दाईं ओर स्वाइप करें या दायाँ तीर कुंजी दबाएं",
+  "nextSlideDescription": "अगली स्लाइड पर जाने के लिए दाईं ओर स्वाइप करें या दाएँ तीर की कुंजी दबाएँ।",
   "previousSlide": "पिछली स्लाइड",
-  "previousSlideDescription": "पिछली स्लाइड पर जाने के लिए बाईं ओर स्वाइप करें या बायाँ तीर कुंजी दबाएं",
+  "previousSlideDescription": "पिछली स्लाइड पर जाने के लिए बाईं ओर स्वाइप करें या बाएँ तीर की कुंजी दबाएँ।",
   "exitPresentation": "प्रस्तुति से बाहर निकलें",
   "exitPresentationDescription": "प्रस्तुति से बाहर निकलने के लिए एस्केप कुंजी दबाएं या नीचे स्वाइप करें",
   "pausePresentation": "प्रस्तुति रोकें",
@@ -1112,8 +1124,8 @@
   "checkbox": "चेकबॉक्स",
   "deleted": "हटाया गया",
   "emphasis": "ज़ोर",
-  "listBullet": "सूची बुलेट",
-  "strong": "मज़बूत",
+  "listBullet": "बुलेट सूची",
+  "strong": "विशेष ज़ोर",
   "@strong": {
     "description": "Strong emphasis"
   },
@@ -1127,10 +1139,11 @@
     "description": "Files list"
   },
   "sortBy": "इसके अनुसार छाँटें",
+  "sortByName": "नाम के अनुसार क्रम में लगाएँ",
   "location": "स्थान",
   "whatsNew": "नया क्या है?",
-  "unstar": "स्टार हटाएं",
-  "star": "स्टार",
+  "unstar": "स्टार हटाएँ",
+  "star": "स्टार लगाएँ",
   "goUp": "ऊपर जाएं",
   "created": "बनाया गया",
   "@created": {
@@ -1143,19 +1156,19 @@
   "quickstart": "त्वरित आरंभ",
   "noTemplates": "वर्तमान में कोई टेम्पलेट उपलब्ध नहीं हैं",
   "importCorePack": "कोर पैक आयात करें",
-  "importCorePackDescription": "शुरू करने के लिए सभी बुनियादी एसेट वाले कोर पैक को आयात करें। यह वर्तमान कोर पैक को ओवरराइड कर देगा।",
-  "never": "कभी नहीँ",
+  "importCorePackDescription": "शुरू करने के लिए सभी बुनियादी एसेट वाला कोर पैक आयात करें। इससे मौजूदा कोर पैक बदल जाएगा।",
+  "never": "कभी नहीं",
   "@never": {
     "description": "Frequency"
   },
   "onlyOnUpdates": "केवल अपडेट पर",
   "visibility": "दृश्यता",
   "captureThumbnail": "थंबनेल कैप्चर करें",
-  "autoThumbnail": "Update thumbnail on close",
-  "autoThumbnailDescription": "Capture the last active page when you close this document. Manually capturing a thumbnail turns this off.",
-  "automaticThumbnailFraming": "Automatic thumbnail framing",
-  "wholePageContent": "Whole page content",
-  "lastViewport": "Last viewport",
+  "autoThumbnail": "बंद करते समय थंबनेल अपडेट करें",
+  "autoThumbnailDescription": "दस्तावेज़ बंद करते समय आखिरी सक्रिय पेज की तस्वीर लें। खुद थंबनेल बनाने पर यह विकल्प बंद हो जाता है।",
+  "automaticThumbnailFraming": "थंबनेल का फ़्रेम अपने आप तय करें",
+  "wholePageContent": "पेज की पूरी सामग्री",
+  "lastViewport": "पिछला दृश्य",
   "capturedThumbnail": "थंबनेल सफलतापूर्वक कैप्चर किया गया",
   "chooseLabelMode": "लेबल मोड चुनें",
   "foreground": "अग्रभूमि",
@@ -1173,15 +1186,15 @@
   "@arrange": {
     "description": "Arrange menu"
   },
-  "bringToFront": "सामने लाएं",
-  "sendToBack": "पीछे भेजें",
-  "bringForward": "आगे लाएं",
-  "sendBackward": "पीछे भेजें",
-  "rotation": "घूर्णन",
-  "rotationStep": "Rotation step",
-  "zoomStep": "Zoom step",
-  "zoomStepDescription": "Amount used by the zoom in and zoom out keyboard shortcuts. Continuous zoom gestures use their own sensitivity setting.",
-  "direction": "Direction",
+  "bringToFront": "सबसे आगे लाएँ",
+  "sendToBack": "सबसे पीछे भेजें",
+  "bringForward": "एक स्तर आगे लाएँ",
+  "sendBackward": "एक स्तर पीछे भेजें",
+  "rotation": "घुमाव",
+  "rotationStep": "हर बार घुमाने का कोण",
+  "zoomStep": "हर बार ज़ूम की मात्रा",
+  "zoomStepDescription": "कीबोर्ड शॉर्टकट से ज़ूम कितना बढ़े या घटे। लगातार ज़ूम के जेस्चर के लिए संवेदनशीलता की अलग सेटिंग है।",
+  "direction": "दिशा",
   "onlyAvailableLargerScreen": "केवल बड़ी स्क्रीन पर उपलब्ध है",
   "toolbarPosition": "टूलबार की स्थिति",
   "@toolbarPosition": {
@@ -1191,13 +1204,13 @@
   "@rotate": {
     "description": "Rotate action"
   },
-  "rotateLeft": "Rotate left",
-  "rotateRight": "Rotate right",
+  "rotateLeft": "बाएँ घुमाएँ",
+  "rotateRight": "दाएँ घुमाएँ",
   "spacer": "स्पेसर",
   "@spacer": {
     "description": "Spacer element"
   },
-  "navigationRail": "नेविगेशन रेल",
+  "navigationRail": "नेविगेशन बार",
   "@navigationRail": {
     "description": "Show a navigation rail on wider screens"
   },
@@ -1215,11 +1228,11 @@
   },
   "ascending": "आरोही",
   "descending": "अवरोही",
-  "imageScale": "छवि स्केल",
-  "pdfScale": "PDF scale",
-  "svgScale": "SVG scale",
-  "noImageSelected": "No image selected",
-  "noSvgSelected": "No SVG selected",
+  "imageScale": "इमेज का स्केल",
+  "pdfScale": "PDF का स्केल",
+  "svgScale": "SVG का स्केल",
+  "noImageSelected": "कोई इमेज नहीं चुनी गई",
+  "noSvgSelected": "कोई SVG नहीं चुना गया",
   "select": "चुनें",
   "@select": {
     "description": "Select action"
@@ -1232,7 +1245,7 @@
   "@texture": {
     "description": "Texture property"
   },
-  "platformTheme": "प्लेटफ़ॉर्म थीम",
+  "platformTheme": "इंटरफ़ेस का लेआउट",
   "@platformTheme": {
     "description": "Choose whether the app follows the system, desktop, or mobile layout"
   },
@@ -1263,22 +1276,22 @@
   "@collaboration": {
     "description": "Allow multiple people to edit the same note together"
   },
-  "collaborationOptions": "Collaboration options",
-  "collaborationOptionsDescription": "Choose the default options for new collaboration sessions.",
-  "saveForCurrentSession": "Save for this session",
-  "saveAsDefault": "Save as default",
-  "syncToolbar": "Sync toolbar",
-  "syncToolbarDescription": "Keep the toolbar in sync with other collaborators.",
-  "syncCurrentPage": "Sync current page",
-  "syncCurrentPageDescription": "Switch pages together so everyone stays on the same page.",
-  "syncCurrentArea": "Sync current area",
-  "syncCurrentAreaDescription": "Switch areas together so everyone stays in the same area. Requires syncing the current page.",
-  "showCursor": "Show collaborator cursors",
-  "showCursorDescription": "See where other collaborators are pointing on the canvas.",
-  "showTemporary": "Show live previews",
-  "showTemporaryDescription": "See other collaborators' strokes and edits as they work, before they finish. Can impact performance on slower devices or connections.",
-  "webRtc": "Web RTC",
-  "webSocket": "Web Socket",
+  "collaborationOptions": "सहयोग के विकल्प",
+  "collaborationOptionsDescription": "नए सहयोग सत्रों के डिफ़ॉल्ट विकल्प चुनें।",
+  "saveForCurrentSession": "इस सत्र के लिए सहेजें",
+  "saveAsDefault": "डिफ़ॉल्ट के रूप में सहेजें",
+  "syncToolbar": "टूलबार सिंक करें",
+  "syncToolbarDescription": "टूलबार को बाकी सहयोगियों के साथ सिंक रखें।",
+  "syncCurrentPage": "मौजूदा पेज सिंक करें",
+  "syncCurrentPageDescription": "एक साथ पेज बदलें ताकि सभी एक ही पेज पर रहें।",
+  "syncCurrentArea": "मौजूदा क्षेत्र सिंक करें",
+  "syncCurrentAreaDescription": "एक साथ क्षेत्र बदलें ताकि सभी एक ही क्षेत्र में रहें। इसके लिए मौजूदा पेज का सिंक चालू होना चाहिए।",
+  "showCursor": "सहयोगियों के कर्सर दिखाएँ",
+  "showCursorDescription": "देखें कि बाकी सहयोगी कैनवस पर कहाँ इशारा कर रहे हैं।",
+  "showTemporary": "लाइव प्रीव्यू दिखाएँ",
+  "showTemporaryDescription": "बाकी सहयोगियों के स्ट्रोक और बदलाव काम पूरा होने से पहले ही देखें। धीमे डिवाइस या कनेक्शन पर इससे काम की गति घट सकती है।",
+  "webRtc": "WebRTC",
+  "webSocket": "WebSocket",
   "iceServer": "ICE सर्वर",
   "port": "पोर्ट",
   "@port": {
@@ -1305,7 +1318,7 @@
   "@lasso": {
     "description": "Lasso tool"
   },
-  "hideUI": "UI छिपाएं",
+  "hideUI": "इंटरफ़ेस छिपाएँ",
   "density": "घनत्व",
   "@density": {
     "description": "Choose how compact the interface should be"
@@ -1323,7 +1336,7 @@
   "@lock": {
     "description": "Lock action"
   },
-  "addElement": "तत्व जोड़ें",
+  "addElement": "एलिमेंट जोड़ें",
   "notDefaultConnection": "डिफ़ॉल्ट कनेक्शन नहीं",
   "defaultConnection": "डिफ़ॉल्ट कनेक्शन",
   "hide": "छिपाएं",
@@ -1334,7 +1347,7 @@
   "@show": {
     "description": "Visibility action"
   },
-  "pause": "रोकें",
+  "pause": "थोड़ी देर रोकें",
   "@pause": {
     "description": "Media action"
   },
@@ -1365,11 +1378,11 @@
   "@address": {
     "description": "Address property"
   },
-  "spreadToPages": "पेजों पर फैलाएं",
+  "spreadToPages": "अलग-अलग पेज पर बाँटें",
   "rootDirectorySpecifiedDescription": "रूट डायरेक्टरी निर्दिष्ट है। सभी उन्नत डायरेक्टरी पथ इस डायरेक्टरी के सापेक्ष होंगे। इस डायरेक्टरी प्रकार को अक्षम करने के लिए इसे खाली रखें।",
   "rootDirectoryNotSpecifiedDescription": "रूट डायरेक्टरी निर्दिष्ट नहीं है। एक नाम आवश्यक है। सभी उन्नत डायरेक्टरी पथ पूर्ण होंगे। इस डायरेक्टरी प्रकार को अक्षम करने के लिए इसे खाली रखें।",
   "unsecureConnectionTitle": "असुरक्षित कनेक्शन",
-  "unsecureConnectionMessage": "कनेक्शन सुरक्षित नहीं है। यह एक सुरक्षा जोखिम हो सकता है। कृपया तभी जारी रखें जब आप कनेक्शन पर भरोसा करते हैं। sha1 फिंगरप्रिंट {fingerprint} है।",
+  "unsecureConnectionMessage": "यह कनेक्शन सुरक्षित नहीं है और इससे सुरक्षा को जोखिम हो सकता है। कनेक्शन पर भरोसा हो तभी आगे बढ़ें। SHA-1 फ़िंगरप्रिंट {fingerprint} है।",
   "@unsecureConnectionMessage": {
     "placeholders": {
       "fingerprint": {
@@ -1379,24 +1392,24 @@
     }
   },
   "continueAnyway": "फिर भी जारी रखें",
-  "zoomControl": "Camera controls",
+  "zoomControl": "कैमरा नियंत्रण",
   "@zoomControl": {
     "description": "Show zoom controls in the canvas view"
   },
-  "showThumbnails": "Show thumbnails",
+  "showThumbnails": "थंबनेल दिखाएँ",
   "@showThumbnails": {
     "description": "Show thumbnails for notes in the file list"
   },
-  "showNavigatorPreviews": "Show navigator previews",
+  "showNavigatorPreviews": "नेविगेटर में प्रीव्यू दिखाएँ",
   "@showNavigatorPreviews": {
     "description": "Show cached preview thumbnails in the areas and pages navigators"
   },
-  "showNavigatorPreviewsDescription": "Show cached preview thumbnails in the areas and pages navigators",
+  "showNavigatorPreviewsDescription": "क्षेत्र और पेज के नेविगेटर में कैश किए गए थंबनेल दिखाएँ",
   "highContrast": "उच्च कंट्रास्ट",
   "@highContrast": {
     "description": "Use stronger contrast in the app theme"
   },
-  "shouldANumber": "यह मान एक मान्य संख्या होनी चाहिए",
+  "shouldANumber": "मान्य संख्या दर्ज करें।",
   "createAreas": "क्षेत्र बनाएं",
   "autosave": "ऑटोसेव",
   "@autosave": {
@@ -1425,11 +1438,11 @@
   "@smoothNavigation": {
     "description": "Reduce the amount of rendering work while navigating"
   },
-  "edgePanAreaSwitching": "Edge pan area switching",
+  "edgePanAreaSwitching": "किनारे तक खिसकाने पर क्षेत्र बदलें",
   "@edgePanAreaSwitching": {
     "description": "Switch areas when you pan near the edge of the canvas"
   },
-  "useAndroidSaf": "Use Android SAF",
+  "useAndroidSaf": "Android SAF इस्तेमाल करें",
   "exact": "सटीक",
   "@exact": {
     "description": "Exact match"
@@ -1480,8 +1493,8 @@
   "homeScreen": "होम स्क्रीन",
   "lastNote": "अंतिम नोट",
   "newNote": "नया नोट",
-  "moveToLayer": "Move to layer",
-  "createLayer": "Create layer",
+  "moveToLayer": "लेयर में ले जाएँ",
+  "createLayer": "लेयर बनाएँ",
   "merge": "विलय करें",
   "@merge": {
     "description": "Merge action"
@@ -1498,7 +1511,7 @@
   "@other": {
     "description": "Other category"
   },
-  "countElements": "{count,plural, =0{कोई तत्व नहीं} =1{1 तत्व} other{{count} तत्व}}",
+  "countElements": "{count,plural, =0{कोई एलिमेंट नहीं} =1{1 एलिमेंट} other{{count} एलिमेंट}}",
   "@countElements": {
     "placeholders": {
       "count": {
@@ -1510,29 +1523,29 @@
   "colorToolbar": "रंग टूलबार",
   "yesButShowButtons": "हाँ, लेकिन बटन दिखाएं",
   "optionsPanelPosition": "विकल्प पैनल की स्थिति",
-  "hideDuration": "अवधि छिपाएं",
+  "hideDuration": "धीरे-धीरे गायब होने की अवधि",
   "animation": "एनिमेशन",
   "performance": "प्रदर्शन",
-  "performanceDescription": "गति और मेमोरी उपयोग के लिए अनुकूलित। नोट का केवल दृश्यमान हिस्सा ही छवि में बेक किया जाता है।",
-  "normalDescription": "गुणवत्ता और प्रदर्शन को संतुलित करता है। दृश्यमान क्षेत्र का 1.5 गुना कवर करने वाली एक छवि बेक करता है, जो स्क्रॉल करते समय सहज संक्रमण प्रदान करती है।",
+  "performanceDescription": "गति बढ़ाने और मेमोरी बचाने के लिए नोट के सिर्फ़ दिखाई देने वाले हिस्से की इमेज पहले तैयार होती है।",
+  "normalDescription": "गुणवत्ता और गति में संतुलन रखता है। स्क्रोल सहज बनाने के लिए दिखाई देने वाले हिस्से से 1.5 गुने क्षेत्र की इमेज पहले तैयार होती है।",
   "high": "उच्च",
-  "highDescription": "Maximizes quality at the cost of performance. Bakes an image covering 2 times the visible area, ensuring seamless rendering even during rapid scrolling or zooming.",
-  "extendedSliderRange": "Extended range",
-  "imageCacheSize": "Image cache size",
-  "imageCacheSizeDescription": "Limits the memory used to cache images per document. A larger cache can make scrolling smoother. Automatic uses the device’s RAM to choose a limit.",
+  "highDescription": "बेहतरीन गुणवत्ता के लिए गति कुछ घट सकती है। दिखाई देने वाले हिस्से से दोगुने क्षेत्र की इमेज पहले तैयार होती है ताकि तेज़ी से स्क्रोल या ज़ूम करने पर भी दृश्य सहज रहे।",
+  "extendedSliderRange": "विस्तृत सीमा",
+  "imageCacheSize": "इमेज कैश का आकार",
+  "imageCacheSizeDescription": "हर दस्तावेज़ में इमेज कैश की मेमोरी सीमित करता है। बड़ा कैश स्क्रोल को सहज बना सकता है। अपने आप चुनी गई सीमा डिवाइस की RAM पर निर्भर करती है।",
   "renderResolution": "रेंडर रिज़ॉल्यूशन",
   "translate": "अनुवाद करें",
   "@translate": {
     "description": "Translate action"
   },
-  "unencrypted": "अनएन्क्रिप्टेड",
+  "unencrypted": "बिना एन्क्रिप्शन के",
   "encrypted": "एन्क्रिप्टेड",
   "encryptDocumentMessage": "दस्तावेज़ को एन्क्रिप्ट करने के लिए क्लिक करें",
-  "unencryptDocumentMessage": "दस्तावेज़ को अनएन्क्रिप्ट करने के लिए क्लिक करें",
-  "unencrypt": "अनएन्क्रिप्ट करें",
+  "unencryptDocumentMessage": "दस्तावेज़ का एन्क्रिप्शन हटाने के लिए क्लिक करें",
+  "unencrypt": "एन्क्रिप्शन हटाएँ",
   "encrypt": "एन्क्रिप्ट करें",
   "encryptWarning": "यह दस्तावेज़ को एन्क्रिप्ट करेगा। इसे डिक्रिप्ट करने के लिए आपको पासवर्ड याद रखना होगा।",
-  "unencryptWarning": "यह दस्तावेज़ को अनएन्क्रिप्ट करेगा। पासवर्ड हटा दिया जाएगा और एक्सेस वाला हर कोई इसे खोल सकेगा।",
+  "unencryptWarning": "दस्तावेज़ का एन्क्रिप्शन और पासवर्ड हट जाएगा। जिसके पास दस्तावेज़ का ऐक्सेस है, वह इसे खोल सकेगा।",
   "confirmPassword": "पासवर्ड की पुष्टि करें",
   "passwordMismatch": "पासवर्ड मेल नहीं खाते",
   "action": "कार्रवाई",
@@ -1544,22 +1557,22 @@
   "@offset": {
     "description": "Offset property"
   },
-  "end": "End",
-  "radius": "Radius",
-  "focalPoint": "Focal point",
-  "useOffCenterStartPoint": "Use an off-center start point",
-  "focal": "Focal",
-  "focalRadius": "Focal radius",
-  "colorStops": "Color stops",
-  "addStop": "Add stop",
+  "end": "अंत",
+  "radius": "त्रिज्या",
+  "focalPoint": "फ़ोकस बिंदु",
+  "useOffCenterStartPoint": "केंद्र से हटकर शुरू करें",
+  "focal": "फ़ोकस",
+  "focalRadius": "फ़ोकस की त्रिज्या",
+  "colorStops": "रंग बिंदु",
+  "addStop": "रंग बिंदु जोड़ें",
   "positionDependent": "स्थिति पर निर्भर",
   "flipHorizontal": "क्षैतिज रूप से पलटें",
   "flipVertical": "लंबवत रूप से पलटें",
   "grayscale": "ग्रेस्केल",
-  "moveOnGesture": "जेस्चर पर ले जाएं",
+  "moveOnGesture": "जेस्चर से कैनवस खिसकाएँ",
   "exportAllFiles": "सभी फाइलें निर्यात करें",
   "restoreSettingsFromFile": "फ़ाइल से सेटिंग्स पुनर्स्थापित करें",
-  "resetAllSettings": "Reset all settings",
+  "resetAllSettings": "सभी सेटिंग्स रीसेट करें",
   "exportSettingsToFile": "सेटिंग्स को फ़ाइल में निर्यात करें",
   "barcode": "बारकोड",
   "@barcode": {
@@ -1567,7 +1580,7 @@
   },
   "barcodeType": "बारकोड प्रकार",
   "qrCode": "QR कोड",
-  "dataMatrix": "डेटा मैट्रिक्स",
+  "dataMatrix": "Data Matrix",
   "code128": "कोड 128",
   "defaultUserName": "उपयोगकर्ता {index}",
   "@defaultUserName": {
@@ -1581,107 +1594,107 @@
   "moveLeft": "बाएं ले जाएं",
   "moveRight": "दाएं ले जाएं",
   "bundledPacks": "बंडल किए गए पैक",
-  "component": "Component",
+  "component": "घटक",
   "@component": {
     "description": "Component object"
   },
   "selectComponent": "घटक चुनें",
   "bundlePackInDocument": "दस्तावेज़ में पैक बंडल करें",
-  "bundledPacksDescription": "बंडल किए गए पैक दस्तावेज़ में शामिल होते हैं और केवल दस्तावेज़ के साथ साझा करने के लिए उपयोग किए जाते हैं। एसेट का उपयोग दस्तावेज़ में तभी किया जा सकता है जब पैक इंस्टॉल हो। पैक पर क्लिक करके उन्हें इंस्टॉल किया जा सकता है।",
-  "fillAlpha": "अल्फ़ा भरें",
+  "bundledPacksDescription": "पैक दस्तावेज़ में सिर्फ़ उसके साथ साझा करने के लिए जोड़े जाते हैं। किसी पैक के एसेट इस्तेमाल करने के लिए पहले उसे इंस्टॉल करें। इसके लिए पैक पर क्लिक करें।",
+  "fillAlpha": "भराव की अपारदर्शिता",
   "packagedFile": "पैकेज की गई फ़ाइल",
   "rawFile": "रॉ फ़ाइल",
-  "webSocketDescription": "आपका डिवाइस सर्वर को होस्ट करता है, इसलिए सहयोगी केवल उसी नेटवर्क पर शामिल हो सकते हैं या कहीं से भी यदि आप अपने राउटर पर पोर्ट फॉरवर्ड करते हैं।",
-  "swampDescription": "आपके संदेश एंड-टू-एंड एन्क्रिप्शन के साथ एक सुरक्षित रिले सर्वर के माध्यम से रूट किए जाते हैं। सत्र बनाने के लिए एक स्वैम्प सर्वर पते की आवश्यकता होती है।",
-  "swampAccessToken": "Swamp access token",
-  "swampTokenRequired": "Swamp access token required",
-  "swampRememberToken": "Remember token for this server",
-  "swampTokenStorageFailed": "Could not update the saved Swamp access token.",
+  "webSocketDescription": "सर्वर आपके डिवाइस पर चलता है। सहयोगी उसी नेटवर्क से जुड़ सकते हैं। राउटर पर पोर्ट फ़ॉरवर्डिंग चालू करने पर वे कहीं से भी जुड़ सकते हैं।",
+  "swampDescription": "आपके संदेश एंड-टू-एंड एन्क्रिप्शन के साथ सुरक्षित रिले सर्वर से भेजे जाते हैं। सत्र बनाने के लिए Swamp सर्वर का पता ज़रूरी है।",
+  "swampAccessToken": "Swamp ऐक्सेस टोकन",
+  "swampTokenRequired": "Swamp ऐक्सेस टोकन ज़रूरी है",
+  "swampRememberToken": "इस सर्वर का टोकन याद रखें",
+  "swampTokenStorageFailed": "सहेजा गया Swamp ऐक्सेस टोकन अपडेट नहीं हो सका।",
   "createRawNote": "रॉ नोट बनाएं",
   "polygon": "बहुभुज",
   "@polygon": {
     "description": "Polygon shape"
   },
-  "finishShape": "आकृति समाप्त करें",
-  "submit": "सबमिट करें",
+  "finishShape": "आकृति बंद करें",
+  "submit": "बंद किए बिना पुष्टि करें",
   "@submit": {
     "description": "Submit action"
   },
-  "math": "Math",
+  "math": "गणित",
   "@math": {
     "description": "Math tool"
   },
-  "ignorePressure": "Ignore pressure",
+  "ignorePressure": "दबाव अनदेखा करें",
   "@ignorePressure": {
     "description": "Choose how stylus pressure is handled"
   },
-  "ignoreFirstPressureDescription": "Ignores the first pressure reading, which can be inaccurate on some styluses.",
-  "ignorePressureNeverDescription": "Uses every pressure reading from the stylus.",
-  "ignorePressureAlwaysDescription": "Ignores pressure and treats the stylus as fully pressed.",
-  "temporary": "Temporary",
-  "simpleToolbarVisibility": "Simple toolbar visibility",
+  "ignoreFirstPressureDescription": "दबाव का पहला माप अनदेखा करता है क्योंकि कुछ स्टाइलस में वह गलत हो सकता है।",
+  "ignorePressureNeverDescription": "स्टाइलस के दबाव का हर माप इस्तेमाल होता है।",
+  "ignorePressureAlwaysDescription": "मापा हुआ दबाव अनदेखा करके स्टाइलस का दबाव हमेशा अधिकतम माना जाता है।",
+  "temporary": "अस्थायी",
+  "simpleToolbarVisibility": "सरल टूलबार कब दिखे",
   "@simpleToolbarVisibility": {
     "description": "Choose when the simplified toolbar is shown"
   },
-  "autosaveDelay": "Autosave delay",
+  "autosaveDelay": "अपने आप सहेजने से पहले का विलंब",
   "@autosaveDelay": {
     "description": "Wait time before delayed autosave runs"
   },
-  "saved": "Saved",
+  "saved": "सहेजा गया",
   "@saved": {
     "description": "Save status"
   },
-  "saving": "Saving...",
+  "saving": "सहेजा जा रहा है…",
   "@saving": {
     "description": "Save status"
   },
-  "readOnly": "Read only",
-  "saveDelayed": "Save delayed",
-  "unsaved": "Unsaved",
+  "readOnly": "सिर्फ़ पढ़ने के लिए",
+  "saveDelayed": "सहेजना टाल दिया गया",
+  "unsaved": "सहेजा नहीं गया",
   "@unsaved": {
     "description": "Save status"
   },
-  "pdfEmptyDescription": "There are currently no areas to export. Please select at least one area using the plus button in the top right corner or add all areas from the current page or from the whole document below.",
-  "densityMaximize": "Maximize",
+  "pdfEmptyDescription": "अभी निर्यात के लिए कोई क्षेत्र नहीं है। ऊपर दाईं ओर प्लस बटन से कम से कम एक क्षेत्र चुनें या नीचे मौजूदा पेज या पूरे दस्तावेज़ के सभी क्षेत्र जोड़ें।",
+  "densityMaximize": "अधिकतम करें",
   "@densityMaximize": {
     "description": "Density value"
   },
-  "customizeShortcuts": "Customize shortcuts",
-  "clickToSave": "Click to save",
-  "toolbars": "Toolbars",
-  "logs": "Logs",
-  "ruledSimple": "Ruled simple",
-  "ruledSimpleDark": "Ruled simple dark",
-  "quadSimple": "Quad simple",
-  "quadSimpleDark": "Quad simple dark",
-  "redLinedRuled": "Red lined ruled",
-  "redLinedRuledDark": "Red lined ruled dark",
-  "redLinedQuad": "Red lined quad",
-  "redLinedQuadDark": "Red lined quad dark",
-  "noItemSelected": "No item selected",
-  "areaAsInitial": "Open area as initial view",
-  "swap": "Swap",
+  "customizeShortcuts": "शॉर्टकट बदलें",
+  "clickToSave": "सहेजने के लिए क्लिक करें",
+  "toolbars": "टूलबार",
+  "logs": "लॉग",
+  "ruledSimple": "सादी रेखाएँ",
+  "ruledSimpleDark": "सादी रेखाएँ (डार्क)",
+  "quadSimple": "सादा ग्रिड",
+  "quadSimpleDark": "सादा ग्रिड (डार्क)",
+  "redLinedRuled": "लाल रेखा वाला रेखित पेज",
+  "redLinedRuledDark": "लाल रेखा वाला रेखित पेज (डार्क)",
+  "redLinedQuad": "लाल रेखा वाला ग्रिड",
+  "redLinedQuadDark": "लाल रेखा वाला ग्रिड (डार्क)",
+  "noItemSelected": "कोई आइटम नहीं चुना गया",
+  "areaAsInitial": "क्षेत्र को शुरुआती दृश्य में खोलें",
+  "swap": "आपस में बदलें",
   "@swap": {
     "description": "Two elements swap their positions"
   },
-  "hideFileExtension": "Hide file extension",
-  "aspectRatioHint": "eg. 16:9 or 1.5",
+  "hideFileExtension": "फ़ाइल एक्सटेंशन छिपाएँ",
+  "aspectRatioHint": "जैसे 16:9 या 1.5",
   "@aspectRatioHint": {
     "description": "Hint text for aspect ratio input"
   },
-  "newFromTemplateShortcut": "New from template",
-  "exportAsTextShortcut": "Export as text",
-  "exportAsImageShortcut": "Export as image",
-  "exportAsPdfShortcut": "Export as PDF",
-  "exportAsSvgShortcut": "Export as SVG",
-  "changePathShortcut": "Change path",
-  "fullScreenShortcut": "Full screen",
-  "doublePressAction": "Double press action",
-  "triplePressAction": "Triple press action",
-  "twoFingerTap": "Two-finger tap",
-  "threeFingerTap": "Three-finger tap",
-  "longPress": "Long press",
-  "toolNumber": "Tool {number}",
+  "newFromTemplateShortcut": "टेम्पलेट से नया बनाएँ",
+  "exportAsTextShortcut": "टेक्स्ट के रूप में निर्यात करें",
+  "exportAsImageShortcut": "इमेज के रूप में निर्यात करें",
+  "exportAsPdfShortcut": "PDF के रूप में निर्यात करें",
+  "exportAsSvgShortcut": "SVG के रूप में निर्यात करें",
+  "changePathShortcut": "पथ बदलें",
+  "fullScreenShortcut": "फ़ुल स्क्रीन",
+  "doublePressAction": "दो बार दबाने पर कार्रवाई",
+  "triplePressAction": "तीन बार दबाने पर कार्रवाई",
+  "twoFingerTap": "दो उँगलियों से टैप",
+  "threeFingerTap": "तीन उँगलियों से टैप",
+  "longPress": "दबाकर रखें",
+  "toolNumber": "टूल {number}",
   "@toolNumber": {
     "placeholders": {
       "number": {
@@ -1689,26 +1702,26 @@
       }
     }
   },
-  "holdShortcuts": "Hold Shortcuts",
-  "holdShortcutsDescription": "Hold a key to temporarily switch to another tool. Releasing the key switches back to the previous tool.",
-  "key": "Key",
-  "bringMovedElementsToFront": "Bring moved elements to front",
-  "addTool": "Add tool",
-  "nextPage": "Next page",
-  "previousPage": "Previous page",
-  "persistenceDocumentStates": "Persistent document states",
-  "persistentStatesEnabled": "Enable persistent document states",
-  "persistentStateCurrentPage": "Current page",
-  "persistentStateViewport": "Viewport position and zoom",
-  "persistentStateSelectedTool": "Selected tool",
-  "persistentStateMaxRecords": "Maximum stored records",
-  "persistentStateDeleteOlderThanDays": "Delete records older than days",
-  "persistentStateCleanup": "Clean up stored states",
-  "persistentStateCleanupDescription": "Delete records older than the limits above",
-  "persistentStateCleanupInProgress": "Cleaning up...",
-  "persistentStateDefaultLocks": "Default locks",
-  "persistentStateDefaultLocksDescription": "Apply these locks when a document has no saved state",
-  "persistentStateCleanupFeedback": "{locations, plural, =1{Cleaned up 1 storage location} other{Cleaned up {locations} storage locations}}; {records, plural, =1{removed 1 record} other{removed {records} records}}.",
+  "holdShortcuts": "कुंजी दबाए रखने के शॉर्टकट",
+  "holdShortcutsDescription": "कुछ समय के लिए दूसरे टूल पर जाने के लिए कुंजी दबाए रखें। छोड़ते ही पिछला टूल फिर चालू हो जाएगा।",
+  "key": "कुंजी",
+  "bringMovedElementsToFront": "खिसकाए गए एलिमेंट सबसे आगे लाएँ",
+  "addTool": "टूल जोड़ें",
+  "nextPage": "अगला पेज",
+  "previousPage": "पिछला पेज",
+  "persistenceDocumentStates": "दस्तावेज़ की सहेजी गई स्थिति",
+  "persistentStatesEnabled": "दस्तावेज़ की स्थिति याद रखें",
+  "persistentStateCurrentPage": "मौजूदा पेज",
+  "persistentStateViewport": "दृश्य की स्थिति और ज़ूम",
+  "persistentStateSelectedTool": "चुना हुआ टूल",
+  "persistentStateMaxRecords": "सहेजे जाने वाले रिकॉर्ड की अधिकतम संख्या",
+  "persistentStateDeleteOlderThanDays": "इतने दिनों से पुराने रिकॉर्ड हटाएँ",
+  "persistentStateCleanup": "सहेजी गई स्थितियाँ साफ़ करें",
+  "persistentStateCleanupDescription": "ऊपर तय सीमा से पुराने रिकॉर्ड हटाएँ",
+  "persistentStateCleanupInProgress": "सफ़ाई जारी है…",
+  "persistentStateDefaultLocks": "डिफ़ॉल्ट लॉक",
+  "persistentStateDefaultLocksDescription": "दस्तावेज़ की स्थिति सहेजी न होने पर ये लॉक लागू करें",
+  "persistentStateCleanupFeedback": "{locations, plural, =1{1 स्टोरेज स्थान साफ़ हुआ} other{{locations} स्टोरेज स्थान साफ़ हुए}}। {records, plural, =1{1 रिकॉर्ड हटा} other{{records} रिकॉर्ड हटे}}।",
   "@persistentStateCleanupFeedback": {
     "placeholders": {
       "locations": {
@@ -1719,102 +1732,103 @@
       }
     }
   },
-  "autosaveEnabledDescription": "Saves changes automatically as you work.",
-  "autosaveDelayedDescription": "Saves changes automatically after the selected delay.",
-  "autosaveShowButtonDescription": "Saves automatically and also keeps the save button visible.",
-  "autosaveDisabledDescription": "Only saves when you use the save command.",
-  "hideCursorWhileDrawingDescription": "Hides the mouse pointer while you draw, so it does not cover your stroke.",
-  "onStartupHomeScreenDescription": "Opens the home screen when Butterfly starts.",
-  "onStartupLastNoteDescription": "Reopens your most recently used note when Butterfly starts.",
-  "onStartupNewNoteDescription": "Creates a new note when Butterfly starts.",
-  "floatingEditor": "Floating editor",
-  "floatingEditorDescription": "Floats the editor controls over the canvas on wide screens.",
-  "smoothNavigationDescription": "Makes panning and zooming feel smoother by simplifying the canvas while it is moving.",
-  "edgePanAreaSwitchingDescription": "Switches to a neighboring area when you pan near the edge of the canvas.",
-  "collaborationDescription": "Allows multiple people to edit the same note together in real time.",
-  "verbose": "Verbose",
-  "showVerboseLogsDescription": "Includes detailed diagnostic messages in the log view and console. These messages can help when troubleshooting a problem.",
-  "bringMovedElementsToFrontDescription": "Places an element above overlapping elements after you move it.",
-  "persistenceDocumentStatesDescription": "Controls which parts of your workspace Butterfly remembers for each note, such as the current page, zoom, and selected tool.",
-  "persistentStatesEnabledDescription": "Store document state information between app sessions",
-  "persistentStateCurrentPageDescription": "Remember the current page when reopening a file",
-  "persistentStateViewportDescription": "Remember the viewport position, zoom and rotation for each page",
-  "persistentStateSelectedToolDescription": "Remember the selected tool when reopening a file",
-  "persistentStateLocksDescription": "Remember lock settings when reopening a file",
-  "persistentStateNavigatorDescription": "Remember the navigator state when reopening a file",
-  "persistentStateLayersDescription": "Remember the layer panel state when reopening a file",
-  "persistentStateAreasDescription": "Remember the area panel state when reopening a file",
-  "persistentStateAutoThumbnail": "Automatic thumbnails",
-  "persistentStateAutoThumbnailDescription": "Show the per-document switch and allow thumbnails to update when documents close",
-  "persistentStateMaxRecordsDescription": "Keep at most this many stored states per file",
-  "persistentStateDeleteOlderThanDaysDescription": "Delete stored states older than this many days",
-  "contentViewportDescription": "Limits how far you can pan away from the content of your note.",
-  "limitViewportPositiveDescription": "Keeps the canvas within the area to the right and below its starting point.",
-  "startInFullScreenDescription": "Opens Butterfly in full-screen mode when supported.",
-  "designDescription": "Changes the overall visual style of Butterfly without changing whether the app uses light or dark colors.",
-  "platformThemeDescription": "Lets you use the desktop or mobile layout instead of the layout Butterfly normally chooses for your device.",
-  "densityDescription": "Changes the spacing and size of interface elements. It does not change the size of your note content.",
-  "highContrastDescription": "Uses stronger color differences to make controls and text easier to distinguish.",
-  "nativeTitleBarDescription": "Uses your operating system's standard window title bar instead of Butterfly's custom title bar.",
-  "propertiesDescription": "Chooses where the panel for editing the selected tool or element appears.",
-  "navigationRailDescription": "Shows a permanent navigation bar on wide screens for quicker access to app sections.",
-  "optionsPanelPositionDescription": "Chooses whether tool options appear above or below the canvas.",
-  "simpleToolbarVisibilityDescription": "Controls when the smaller, simplified toolbar appears while editing a note.",
-  "penOnlyInputDescription": "Prevents accidental marks from your hand or mouse by choosing when only stylus input can draw.",
-  "showPenOnlyToggleDescription": "Shows a quick stylus-only switch in the editor after Butterfly detects a stylus.",
-  "ignorePressureDescription": "Controls whether stylus pressure changes the stroke and works around inaccurate pressure readings from some styluses.",
-  "moveOnGestureDescription": "Lets multi-touch gestures move the canvas instead of interacting with note content.",
-  "spreadPagesDescription": "Splits multi-page imports across separate note pages instead of placing everything on one page.",
-  "shear": "Shear",
-  "resetRotation": "Reset rotation",
-  "temporaryOnMobile": "Temporary on mobile",
-  "cameraControlsVisibilityDescription": "Show zoom and rotation controls temporarily on mobile, hide them, show them temporarily on all devices, or always show them. Temporary controls fade out after 5 seconds without zooming, rotating or interacting with the controls.",
-  "zoomPanelControls": "Camera controls layout",
-  "zoomPanelControlsDescription": "Show sliders, text fields and buttons independently for zoom and rotation. Deselect all options to keep only the reset buttons.",
-  "zoomPanelFull": "Full (slider, text field and buttons)",
-  "zoomPanelSliderInput": "Slider and text field",
-  "zoomPanelSlider": "Slider",
-  "zoomPanelInputButtons": "Text field and buttons",
-  "zoomPanelInput": "Text field",
-  "zoomPanelButtons": "Buttons",
-  "zoomPanelResetOnly": "Reset only",
-  "rotationDisplay": "Rotation display",
-  "rotationDisplayDescription": "Choose when the rotation row appears above zoom. This does not change rotation gestures or shortcuts.",
-  "whenRotated": "When rotated",
-  "hidden": "Hidden",
-  "rotateCanvasByDragging": "Rotate canvas by dragging",
-  "proportionalResizing": "Proportional resizing",
-  "keepAspectRatio": "Keep aspect ratio",
-  "scaleStrokeWidths": "Scale stroke widths",
-  "currentView": "Current view",
-  "images": "Images",
-  "exportAs": "Export as",
-  "moreOptions": "More options",
-  "saveExportSelection": "Save current selection…",
-  "managePresets": "Manage presets…",
-  "addExport": "Add export",
-  "noExportItems": "Add pages or areas to export.",
-  "collapsePreview": "Collapse preview",
-  "expandPreview": "Expand preview",
-  "exportRegion": "Region",
-  "exportItems": "Export items",
-  "vectorAndPdf": "Vector & PDF",
-  "otherImages": "Other images",
-  "exportEncodingOptions": "Encoding options",
-  "pngCompression": "Compression",
-  "pngFastCompression": "Fastest",
-  "pngMaximumCompression": "Maximum",
-  "webpLossless": "Lossless compression",
-  "webpEncodingEffort": "Encoding effort",
-  "webpEncodingEffortDescription": "Higher effort takes longer and can produce smaller files.",
-  "webpTransparencyQuality": "Transparency quality",
-  "applySettingsToAll": "Apply settings to all",
-  "allPagesInNote": "All pages in note",
-  "allAreasOnPage": "All areas on current page",
-  "allAreasInNote": "All areas in note",
-  "iconExportSize": "ICO and CUR require a pixel width and height of at most 256. Reduce the size or render resolution.",
-  "pvrExportSize": "PVR requires a square image with power-of-two pixel dimensions, at least 8 × 8.",
-  "pdfExportSummary": "{count, plural, =1{1 page · One PDF} other{{count} pages · One PDF}}",
+  "webManualSaveDescription": "वेब ऐप में स्थानीय नोट खुद सहेजें। अपने आप सहेजने की सुविधा बंद है क्योंकि सहेजते समय संपादन कुछ पल के लिए रुक सकता है।",
+  "autosaveEnabledDescription": "काम के दौरान बदलाव अपने आप सहेजे जाते हैं।",
+  "autosaveDelayedDescription": "तय समय के बाद बदलाव अपने आप सहेजे जाते हैं।",
+  "autosaveShowButtonDescription": "अपने आप सहेजने के साथ सहेजने का बटन भी दिखता रहता है।",
+  "autosaveDisabledDescription": "सिर्फ़ सहेजने का आदेश देने पर ही बदलाव सहेजे जाते हैं।",
+  "hideCursorWhileDrawingDescription": "ड्रॉइंग के दौरान माउस पॉइंटर छिप जाता है ताकि स्ट्रोक दिखता रहे।",
+  "onStartupHomeScreenDescription": "Butterfly शुरू होने पर होम स्क्रीन खुलती है।",
+  "onStartupLastNoteDescription": "Butterfly शुरू होने पर पिछली बार इस्तेमाल किया गया नोट फिर खुलता है।",
+  "onStartupNewNoteDescription": "Butterfly शुरू होने पर नया नोट बनता है।",
+  "floatingEditor": "फ़्लोटिंग एडिटर",
+  "floatingEditorDescription": "चौड़ी स्क्रीन पर एडिटर के नियंत्रण कैनवस के ऊपर तैरते हैं।",
+  "smoothNavigationDescription": "खिसकाने और ज़ूम को सहज बनाने के लिए गति के दौरान कैनवस का दृश्य सरल हो जाता है।",
+  "edgePanAreaSwitchingDescription": "कैनवस के किनारे के पास खिसकाने पर बगल का क्षेत्र खुलता है।",
+  "collaborationDescription": "एक ही नोट को कई लोग एक साथ रीयल टाइम में बदल सकते हैं।",
+  "verbose": "विस्तृत",
+  "showVerboseLogsDescription": "लॉग और कंसोल में निदान के विस्तृत संदेश दिखते हैं। इनसे समस्याएँ सुलझाने में मदद मिल सकती है।",
+  "bringMovedElementsToFrontDescription": "एलिमेंट खिसकाने के बाद वह उसके साथ ओवरलैप करने वाले एलिमेंट के ऊपर दिखता है।",
+  "persistenceDocumentStatesDescription": "चुनें कि Butterfly हर नोट के लिए काम की कौन सी जानकारी याद रखे, जैसे मौजूदा पेज, ज़ूम और चुना हुआ टूल।",
+  "persistentStatesEnabledDescription": "ऐप के सत्रों के बीच दस्तावेज़ की स्थिति सहेजें",
+  "persistentStateCurrentPageDescription": "फ़ाइल दोबारा खोलने पर मौजूदा पेज याद रखें",
+  "persistentStateViewportDescription": "हर पेज के दृश्य की स्थिति, ज़ूम और घुमाव याद रखें",
+  "persistentStateSelectedToolDescription": "फ़ाइल दोबारा खोलने पर चुना हुआ टूल याद रखें",
+  "persistentStateLocksDescription": "फ़ाइल दोबारा खोलने पर लॉक की सेटिंग्स याद रखें",
+  "persistentStateNavigatorDescription": "फ़ाइल दोबारा खोलने पर नेविगेटर की स्थिति याद रखें",
+  "persistentStateLayersDescription": "फ़ाइल दोबारा खोलने पर लेयर पैनल की स्थिति याद रखें",
+  "persistentStateAreasDescription": "फ़ाइल दोबारा खोलने पर क्षेत्र पैनल की स्थिति याद रखें",
+  "persistentStateAutoThumbnail": "अपने आप थंबनेल बनाएँ",
+  "persistentStateAutoThumbnailDescription": "हर दस्तावेज़ का स्विच दिखाएँ और बंद करते समय थंबनेल अपडेट करने दें",
+  "persistentStateMaxRecordsDescription": "हर फ़ाइल में ज़्यादा से ज़्यादा इतनी स्थितियाँ सहेजें",
+  "persistentStateDeleteOlderThanDaysDescription": "इतने दिनों से पुरानी सहेजी गई स्थितियाँ हटाएँ",
+  "contentViewportDescription": "नोट की सामग्री से आप कितनी दूर तक जा सकते हैं, इसकी सीमा तय होती है।",
+  "limitViewportPositiveDescription": "कैनवस उसके शुरुआती बिंदु के दाईं ओर और नीचे रहता है।",
+  "startInFullScreenDescription": "सुविधा उपलब्ध होने पर Butterfly फ़ुल स्क्रीन में खुलता है।",
+  "designDescription": "लाइट या डार्क मोड बदले बिना Butterfly का रूप बदलता है।",
+  "platformThemeDescription": "Butterfly के अपने आप चुने गए लेआउट की जगह डेस्कटॉप या मोबाइल लेआउट चुनें।",
+  "densityDescription": "इंटरफ़ेस के हिस्सों का आकार और उनके बीच की दूरी बदलती है। नोट की सामग्री का आकार वही रहता है।",
+  "highContrastDescription": "रंगों का अंतर बढ़ता है ताकि नियंत्रण और टेक्स्ट आसानी से पहचाने जा सकें।",
+  "nativeTitleBarDescription": "Butterfly के टाइटल बार की जगह ऑपरेटिंग सिस्टम का मानक टाइटल बार इस्तेमाल होता है।",
+  "propertiesDescription": "चुनें कि चुने हुए टूल या एलिमेंट में बदलाव का पैनल कहाँ दिखे।",
+  "navigationRailDescription": "चौड़ी स्क्रीन पर ऐप के हिस्सों तक जल्दी पहुँचने के लिए नेविगेशन बार हमेशा दिखता है।",
+  "optionsPanelPositionDescription": "चुनें कि टूल के विकल्प कैनवस के ऊपर दिखें या नीचे।",
+  "simpleToolbarVisibilityDescription": "चुनें कि नोट में बदलाव करते समय छोटा, सरल टूलबार कब दिखे।",
+  "penOnlyInputDescription": "हाथ या माउस से अनचाहे निशान रोकने के लिए चुनें कि कब सिर्फ़ स्टाइलस से ड्रॉ किया जा सके।",
+  "showPenOnlyToggleDescription": "स्टाइलस मिलते ही Butterfly एडिटर में सिर्फ़ स्टाइलस मोड का स्विच दिखाता है।",
+  "ignorePressureDescription": "चुनें कि स्टाइलस का दबाव स्ट्रोक बदले या नहीं। इससे कुछ स्टाइलस में दबाव के गलत माप की समस्या दूर होती है।",
+  "moveOnGestureDescription": "कई उँगलियों वाले जेस्चर से नोट की सामग्री पर काम करने के बजाय कैनवस खिसकता है।",
+  "spreadPagesDescription": "कई पेज आयात करने पर उन्हें एक ही पेज पर रखने की जगह नोट के अलग-अलग पेज पर रखा जाता है।",
+  "shear": "तिरछा करें",
+  "resetRotation": "घुमाव रीसेट करें",
+  "temporaryOnMobile": "मोबाइल पर अस्थायी",
+  "cameraControlsVisibilityDescription": "ज़ूम और घुमाव के नियंत्रण मोबाइल या सभी डिवाइस पर कुछ समय के लिए दिखाएँ, हमेशा दिखाएँ या छिपाएँ। 5 सेकंड तक ज़ूम, घुमाव या नियंत्रणों का इस्तेमाल न करने पर अस्थायी नियंत्रण धीरे-धीरे गायब हो जाते हैं।",
+  "zoomPanelControls": "कैमरा नियंत्रणों का लेआउट",
+  "zoomPanelControlsDescription": "ज़ूम और घुमाव के लिए स्लाइडर, टेक्स्ट फ़ील्ड और बटन अलग-अलग चुनें। केवल रीसेट बटन रखने के लिए सभी विकल्पों का चयन हटाएँ।",
+  "zoomPanelFull": "सभी (स्लाइडर, टेक्स्ट फ़ील्ड और बटन)",
+  "zoomPanelSliderInput": "स्लाइडर और टेक्स्ट फ़ील्ड",
+  "zoomPanelSlider": "स्लाइडर",
+  "zoomPanelInputButtons": "टेक्स्ट फ़ील्ड और बटन",
+  "zoomPanelInput": "टेक्स्ट फ़ील्ड",
+  "zoomPanelButtons": "बटन",
+  "zoomPanelResetOnly": "सिर्फ़ रीसेट",
+  "rotationDisplay": "घुमाव का प्रदर्शन",
+  "rotationDisplayDescription": "चुनें कि ज़ूम के ऊपर घुमाव की पंक्ति कब दिखे। इससे घुमाने के जेस्चर या शॉर्टकट नहीं बदलते।",
+  "whenRotated": "घुमाने पर",
+  "hidden": "छिपा हुआ",
+  "rotateCanvasByDragging": "खींचकर कैनवस घुमाएँ",
+  "proportionalResizing": "अनुपात में आकार बदलें",
+  "keepAspectRatio": "पक्षानुपात बनाए रखें",
+  "scaleStrokeWidths": "स्केल के साथ स्ट्रोक की चौड़ाई बदलें",
+  "currentView": "मौजूदा दृश्य",
+  "images": "इमेज",
+  "exportAs": "इस रूप में निर्यात करें",
+  "moreOptions": "और विकल्प",
+  "saveExportSelection": "मौजूदा चयन सहेजें…",
+  "managePresets": "प्रीसेट प्रबंधित करें…",
+  "addExport": "निर्यात जोड़ें",
+  "noExportItems": "निर्यात के लिए पेज या क्षेत्र जोड़ें।",
+  "collapsePreview": "प्रीव्यू समेटें",
+  "expandPreview": "प्रीव्यू फैलाएँ",
+  "exportRegion": "क्षेत्र",
+  "exportItems": "निर्यात के आइटम",
+  "vectorAndPdf": "वेक्टर और PDF",
+  "otherImages": "अन्य इमेज",
+  "exportEncodingOptions": "एन्कोडिंग के विकल्प",
+  "pngCompression": "कंप्रेशन",
+  "pngFastCompression": "सबसे तेज़",
+  "pngMaximumCompression": "अधिकतम",
+  "webpLossless": "गुणवत्ता घटाए बिना कंप्रेशन",
+  "webpEncodingEffort": "एन्कोडिंग का प्रयास",
+  "webpEncodingEffortDescription": "ज़्यादा प्रयास में अधिक समय लगता है और फ़ाइलें छोटी हो सकती हैं।",
+  "webpTransparencyQuality": "पारदर्शिता की गुणवत्ता",
+  "applySettingsToAll": "सभी पर सेटिंग्स लागू करें",
+  "allPagesInNote": "नोट के सभी पेज",
+  "allAreasOnPage": "मौजूदा पेज के सभी क्षेत्र",
+  "allAreasInNote": "नोट के सभी क्षेत्र",
+  "iconExportSize": "ICO और CUR की चौड़ाई और ऊँचाई 256 पिक्सेल से ज़्यादा नहीं हो सकती। आकार या रेंडर रिज़ॉल्यूशन घटाएँ।",
+  "pvrExportSize": "PVR के लिए कम से कम 8 × 8 पिक्सेल की वर्गाकार इमेज चाहिए। हर भुजा की लंबाई पिक्सेल में 2 की घात होनी चाहिए।",
+  "pdfExportSummary": "{count, plural, =1{1 पेज · एक PDF} other{{count} पेज · एक PDF}}",
   "@pdfExportSummary": {
     "placeholders": {
       "count": {
@@ -1822,7 +1836,7 @@
       }
     }
   },
-  "imageExportSummary": "{count, plural, =1{1 {format} image} other{{count} {format} images}}",
+  "imageExportSummary": "{count, plural, =1{1 {format} इमेज} other{{count} {format} इमेज}}",
   "@imageExportSummary": {
     "placeholders": {
       "count": {

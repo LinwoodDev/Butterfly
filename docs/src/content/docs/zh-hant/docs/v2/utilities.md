@@ -1,29 +1,29 @@
 ---
-title: Utilities
+title: 實用工具
 ---
 
-Open the document settings with the wrench button beside the toolbar. The Utilities panel contains **File**, **Toolbars**, and **Camera** tabs.
+按一下工具列旁的扳手按鈕開啟文件設定。公用程式面板包含**檔案**、**工具列**和**相機**分頁。
 
 :::note
 
-Canvas controls are documented separately:
+畫布控制項另有說明：
 
-- [Background](/docs/v2/background)
-- [Grid](/docs/v2/tools/grid)
-- [Ruler](/docs/v2/tools/ruler)
+- [背景](/docs/v2/background)
+- [格線](/docs/v2/tools/grid)
+- [標尺](/docs/v2/tools/ruler)
 
 :::
 
 ## 檔案
 
-Use **Description** to add a short summary of the document. The **Capture thumbnail** row takes a preview from the current viewport for the file browser. Its crop button opens a dialog for choosing the thumbnail region more precisely.
+使用**說明**加入簡短的文件摘要。**擷取縮圖**會擷取目前可見的範圍，供檔案瀏覽器預覽。按一下裁剪按鈕會開啟對話方塊，方便更精確地選取縮圖範圍。
 
-The encryption row shows whether the document is encrypted. Select **Encrypt** to set a password, or **Unencrypt** to remove encryption after confirming the action. Keep the password available when you need to open the encrypted file again.
+加密欄位會顯示文件是否已加密。選取**加密**設定密碼，或選取**解密**並確認以移除加密。請妥善保管密碼，再次開啟加密檔案時會用到。
 
-## Toolbars {#toolbars}
+## 工具列 {#toolbars}
 
-This tab lists toolbar layouts stored in your packs. Search or filter by pack, then select a layout to replace the document's current tools. If the current toolbar differs from every saved layout, it appears as **Custom**. Select **Custom** to save that arrangement into a pack for reuse. You can also [add and reorder individual tools](../intro/#customizing-the-toolbar) without saving a layout.
+這個分頁列出資源包中儲存的工具列配置。搜尋或依資源包篩選，再選取一個配置來取代文件目前的工具。若目前的工具列與所有已儲存的配置都不同，則顯示為**自訂**。選取**自訂**可將此配置儲存至資源包，方便日後重複使用。也可直接[新增個別工具並調整順序](../intro/#customizing-the-toolbar)，無須儲存配置。
 
-## Camera {#camera}
+## 視圖控制 {#camera}
 
-Use **Position** to jump to canvas coordinates, **Zoom** to set the view scale, and **Rotation** to turn the view by a precise angle. These change the camera view, not the position or rotation of the elements on the canvas. Save a view you want to revisit as a [waypoint](../waypoints/).
+透過**位置**跳至畫布座標，透過**縮放**設定檢視比例，透過**旋轉**將畫面旋轉指定角度。這些設定只改變相機畫面，畫布上的元素位置和旋轉角度保持不變。將日後想再次查看的畫面儲存為[航點](../waypoints/)。

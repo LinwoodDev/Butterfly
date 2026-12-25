@@ -1,37 +1,37 @@
 ---
-title: Select tool
+title: Kies
 ---
 
-Use the Select tool to choose one or more canvas elements, then move, resize, or open their [Context menu](../../context_menu). Choose **Rectangle** mode to drag a rectangular selection region or **Lasso** mode to draw around irregular content.
+Gebruik die kiesgereedskap om een of meer elemente op die doek te kies. Skuif hulle dan, verander hul grootte of maak hul [kontekskieslys](../../context_menu) oop. Kies **Reghoek** om ’n reghoekige seleksie te sleep of **Lasso** om rondom onreëlmatige inhoud te teken.
 
-After selecting an element, open its properties to edit values such as position and rotation. The context menu offers clipboard, arranging, layer, collection, and export actions. If you long press an empty part of the canvas, you can paste clipboard content at that position.
+Nadat jy ’n element gekies het, maak sy eienskappe oop om waardes soos posisie en rotasie te verander. Die kontekskieslys bied aksies vir die knipbord, rangskikking, lae, versamelings en uitvoer. Druk lank op ’n leë deel van die doek om die knipbordinhoud daar te plak.
 
-## Configuration
+## Instellings
 
-| Property              |     Default    | Beskrywing                                                                                                  |
-| --------------------- | :------------: | ----------------------------------------------------------------------------------------------------------- |
-| Mode                  |     Reghoek    | Mode of selection. Valid are Rectangle and Lasso                                            |
-| Hit mode              | Touch anywhere | [Hit shapes mode](#hit-mode)                                                                                |
-| Proportional resizing |        —       | Expand this section to choose which parts of selected elements should scale proportionally. |
+| Eienskap                         |     Verstek     | Beskrywing                                                                                                   |
+| -------------------------------- | :-------------: | ------------------------------------------------------------------------------------------------------------ |
+| Modus                            |     Reghoek     | Seleksiemodus. Die geldige keuses is Reghoek en Lasso                                        |
+| Trefmodus                        | Raak enige plek | [Modus vir die kies van vorms](#hit-mode)                                                                    |
+| Proporsionele grootteverandering |        —        | Vou hierdie afdeling oop om te kies watter dele van die gekose elemente eweredig moet skaal. |
 
-The **Proportional resizing** section contains two independent options:
+Die afdeling **Verander grootte eweredig** bevat twee onafhanklike opsies:
 
-| Option              | Default | Beskrywing                                                                                                                   |
-| ------------------- | :-----: | ---------------------------------------------------------------------------------------------------------------------------- |
-| Keep aspect ratio   |   Off   | Preserve the selected elements' proportions when resizing. Hold Shift to constrain when off. |
-| Scale stroke widths |   Off   | Scale the width of element strokes proportionally when resizing.                                             |
+| Opsie                 | Verstek | Beskrywing                                                                                                                                                                  |
+| --------------------- | :-----: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Behou aspekverhouding |    Af   | Behou die gekose elemente se verhoudings wanneer jy hul grootte verander. Hou Shift in om die verhoudings te behou wanneer die opsie af is. |
+| Skaal lynwydtes       |    Af   | Skaal die elemente se lynwydtes eweredig wanneer jy hul grootte verander.                                                                                   |
 
-The lock control in the selection outline constrains movement only. It does not affect aspect-ratio preservation.
+Die slot op die seleksieraam beperk net beweging. Dit het geen invloed op die behoud van die aspekverhouding nie.
 
-### Hit mode {#hit-mode}
+### Trefmodus {#hit-mode}
 
-Defines which part of an element needs to be touched for it to be selected.
+Bepaal watter deel van ’n element jy moet aanraak om dit te kies.
 
-Note that Touch edges and Touch anywhere are only relevant for [shapes](../shape)
-and [polygons](../polygon).
+Let daarop dat Raak aan rande en Raak enige plek net op [vorms](../shape)
+en [poligone](../polygon) van toepassing is.
 
-|                          Mode | Beskrywing                                                                                  |
-| ----------------------------: | :------------------------------------------------------------------------------------------ |
-|                Full Selection | The selected area needs to fully enclose the element.                       |
-|    Select when touching edges | The shape will be selected when the selected area intersects any edge.      |
-| Select when touching anywhere | The shape will be selected when any part of it is inside the selected area. |
+|                          Modus | Beskrywing                                                                                  |
+| -----------------------------: | :------------------------------------------------------------------------------------------ |
+|             Volledige seleksie | Die gekose gebied moet die element heeltemal omsluit.                       |
+| Kies by aanraking van die rand | Die vorm word gekies wanneer die gekose gebied enige rand sny.              |
+|        Kies by enige aanraking | Die vorm word gekies wanneer enige deel daarvan binne die gekose gebied is. |

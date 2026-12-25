@@ -1,26 +1,26 @@
 ---
-title: Laser tool
+title: Laser
 ---
 
-With this tool you can draw on this paper temporarily. Etter en stund unngår tegningen seg vekk.
-Add a new drawing to the paper to cancel the previous laser stroke.
+Med dette verktøyet kan du tegne midlertidig på arket. Etter en stund tones tegningen ut.
+Tegn på arket igjen for å fjerne den forrige laserstreken.
 
-For marks that should remain in the document, use the [Pen tool](../pen/) instead.
+Bruk [pennverktøyet](../pen/) for streker som skal bli værende i dokumentet.
 
 ## Konfigurasjon
 
-|             Egenskap |       Standard      | Beskrivelse                                                                                                           |
-| -------------------: | :-----------------: | :-------------------------------------------------------------------------------------------------------------------- |
-|                Farge |         Rød         | The color that will be drawn.                                                                         |
-| Bredde på slagbredde |          5          | The width of the stroke.                                                                              |
-|                 Tynn | 0.4 | The effect of pressure on the stroke size. Set it to `0` for a constant stroke width. |
-|             Varighet |          5          | The duration in seconds that the drawing will stay visible.                                           |
-|       Skjul varighet | 0.5 | How long the laser stroke takes to disappear.                                                         |
-|            Animasjon |         Fade        | The animation used when the laser stroke disappears.                                                  |
+|       Egenskap |       Standard      | Beskrivelse                                                                                                        |
+| -------------: | :-----------------: | :----------------------------------------------------------------------------------------------------------------- |
+|          Farge |         Rød         | Fargen du tegner med.                                                                              |
+|    Strekbredde |          5          | Bredden på streken.                                                                                |
+|     Fortynning | 0.4 | Hvor mye trykket påvirker strekbredden. Sett verdien til `0` for fast strekbredde. |
+|       Varighet |          5          | Hvor mange sekunder tegningen skal være synlig.                                                    |
+| Skjul varighet | 0.5 | Hvor lang tid laserstreken bruker på å forsvinne.                                                  |
+|      Animasjon |        Ton ut       | Animasjonen som vises når laserstreken forsvinner.                                                 |
 
-## Animation modes
+## Animasjonsmoduser
 
-| Mode | Beskrivelse                                                         |
-| ---: | :------------------------------------------------------------------ |
-| Fade | The stroke fades out after the duration has passed. |
-|  Sti | The stroke disappears along the drawn path.         |
+|  Modus | Beskrivelse                                               |
+| -----: | :-------------------------------------------------------- |
+| Ton ut | Streken tones ut når tiden er ute.        |
+|   Bane | Streken forsvinner langs banen du tegnet. |

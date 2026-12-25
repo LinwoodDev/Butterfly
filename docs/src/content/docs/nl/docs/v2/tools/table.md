@@ -1,35 +1,35 @@
 ---
-title: Table tool
+title: Tabel
 ---
 
-Use the Table tool to add a grid of cells to the canvas. Add it from **Add → Surfaces**, select it, then tap or click an empty spot to create a table. The default table has three rows and three columns. Its initial size follows the row and column count unless you set a fixed width or height in the tool properties.
+Met het gereedschap Tabel voegt u een raster van cellen aan het canvas toe. Voeg het gereedschap toe via **Toevoegen → Oppervlak**, selecteer het en tik of klik op een lege plek om een tabel te maken. De standaardtabel telt drie rijen en drie kolommen. De begingrootte hangt af van het aantal rijen en kolommen, tenzij u in de gereedschapseigenschappen een vaste breedte of hoogte instelt.
 
-## Configure the tool
+## Het gereedschap instellen
 
-Select the Table tool again to open its properties. You can set the number of rows and columns, width and height, border color, stroke width and style, fill color, and whether its appearance depends on zoom. Use the [color picker](../../colors/) for border and fill colors. These settings apply to tables you create with that tool.
+Selecteer het tabelgereedschap opnieuw om de eigenschappen te openen. U kunt het aantal rijen en kolommen, de breedte en hoogte, de randkleur, de lijndikte en -stijl, de vulkleur en de invloed van het zoomniveau op de weergave instellen. Kies de kleuren van de rand en de vulling met de [kleurkiezer](../../colors/). Deze instellingen gelden voor tabellen die u met dit gereedschap maakt.
 
-## Edit an existing table
+## Een bestaande tabel bewerken
 
-- Select a cell with the Table tool. Drag across cells to select a range.
-- Open a cell's context menu to insert a row above or below it, insert a column before or after it, or delete its row or column. A table must retain at least one row and one column.
-- Open **Properties** from the context menu to change the selected cell's fill, borders, row height, or column width. Changes to row height and column width affect the corresponding row or column.
-- Select a border line to edit the full line. Select the same line again to target one border segment. Open **Properties** to change its color, width, or stroke style.
-- Drag an internal border to resize adjacent rows or columns.
+- Selecteer een cel met het tabelgereedschap. Sleep over meerdere cellen om een bereik te selecteren.
+- Via het contextmenu van een cel kunt u erboven of eronder een rij invoegen, ervoor of erna een kolom invoegen of de rij of kolom van de cel verwijderen. Een tabel moet minstens één rij en één kolom behouden.
+- Open **Eigenschappen** in het contextmenu om de vulling, randen, rijhoogte of kolombreedte van de geselecteerde cel te wijzigen. Wijzigingen van de rijhoogte en kolombreedte gelden voor de hele rij of kolom.
+- Selecteer een randlijn om de volledige lijn te bewerken. Selecteer dezelfde lijn nogmaals om één segment te bewerken. Open **Eigenschappen** om de kleur, dikte of lijnstijl te wijzigen.
+- Versleep een binnenrand om de grootte van de aangrenzende rijen of kolommen te wijzigen.
 
-To change the whole table, select the table element and use its properties to change the row and column counts, border, and fill. Use the [Select tool](../select/) for moving or arranging the table with other canvas elements.
+Als u de hele tabel wilt wijzigen, selecteert u de tabel en past u in de eigenschappen het aantal rijen en kolommen, de rand en de vulling aan. Gebruik het [selectiegereedschap](../select/) om de tabel te verplaatsen of te ordenen ten opzichte van andere canvaselementen.
 
-The Table tool creates a visual grid. It does not provide spreadsheet formulas or text editing inside cells; add [labels](../label/) separately if you need text over a table.
+Het tabelgereedschap maakt een visueel raster. Formules en tekstbewerking in cellen worden niet ondersteund. Voeg aparte [labels](../label/) toe om tekst boven op de tabel te plaatsen.
 
 ## Configuratie
 
-These settings apply to new tables. Select an existing table to edit that element's properties.
+Deze instellingen gelden voor nieuwe tabellen. Selecteer een bestaande tabel om de eigenschappen ervan te bewerken.
 
-| Eigenschap         | Standaard             | Beschrijving                                                                                                                        |
-| ------------------ | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Rijen              | 3                     | Initial number of rows.                                                                                             |
-| Kolommen           | 3                     | Initial number of columns.                                                                                          |
-| Width              | 0                     | Fixed table width; `0` uses the default width based on the columns.                                                 |
-| Højde              | 0                     | Fixed table height; `0` uses the default height based on the rows.                                                  |
-| Border             | Black, solid, width 1 | Color, width, and stroke style of table borders. Non-solid styles also expose dash and gap lengths. |
-| Invullen           | Transparent           | Table background color and alpha.                                                                                   |
-| Afhankelijk zoomen | UIT                   | Changes table creation size based on the zoom level.                                                                |
+| Eigenschap                 | Standaard                  | Beschrijving                                                                                                                                                              |
+| -------------------------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Rijen                      | 3                          | Aanvankelijk aantal rijen.                                                                                                                                |
+| Kolommen                   | 3                          | Aanvankelijk aantal kolommen.                                                                                                                             |
+| Breedte                    | 0                          | Vaste tabelbreedte. Bij `0` bepaalt het aantal kolommen de standaardbreedte.                                                              |
+| Hoogte                     | 0                          | Vaste tabelhoogte. Bij `0` bepaalt het aantal rijen de standaardhoogte.                                                                   |
+| Rand                       | Zwart, doorlopend, dikte 1 | Kleur, dikte en lijnstijl van de tabelranden. Bij onderbroken lijnen kunt u ook de lengte van de streepjes en de tussenruimten instellen. |
+| Vulling                    | Transparant                | Achtergrondkleur en alfawaarde van de tabel.                                                                                                              |
+| Afhankelijk van zoomniveau | Uit                        | Past de begingrootte van de tabel aan het zoomniveau aan.                                                                                                 |

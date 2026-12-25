@@ -2,13 +2,13 @@
 title: Μετεγκατάσταση
 ---
 
-This page lists breaking changes that may affect you when updating to newer versions.
+Αυτή η σελίδα παραθέτει αλλαγές που επηρεάζουν τη συμβατότητα κατά την αναβάθμιση σε νεότερες εκδόσεις.
 
-## Version 2.0 (File Version 7) {#7}
+## Έκδοση 2.0 (έκδοση αρχείου 7) {#7}
 
-The eraser layer has been removed. Upon updating to version 2.0, the eraser layer will be removed automatically.
+Το επίπεδο γόμας καταργήθηκε. Κατά την αναβάθμιση στην έκδοση 2.0, το επίπεδο γόμας αφαιρείται αυτόματα.
 
 ## Παλαιότερες εκδόσεις
 
-All migrations for earlier versions will be done automatically.
-The migration code can be found [here](https://github.com/LinwoodDev/Butterfly/blob/95825da4ebbf9ded392c863da577666dbcdda45c/app/lib/models/converter.dart#L17).
+Όλες οι μετατροπές από παλαιότερες εκδόσεις γίνονται αυτόματα.
+Θα βρείτε τον κώδικα μετατροπής [εδώ](https://github.com/LinwoodDev/Butterfly/blob/95825da4ebbf9ded392c863da577666dbcdda45c/app/lib/models/converter.dart#L17).

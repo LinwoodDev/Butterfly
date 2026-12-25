@@ -1,30 +1,30 @@
 ---
-title: Barcode tool
+title: ברקוד
 ---
 
-The barcode tool allows you to add machine-readable codes to the canvas.
-You can use it to create QR codes, Data Matrix codes, and Code 128 barcodes.
+כלי הברקוד מאפשר להוסיף למשטח הציור קודים הניתנים לקריאה במכונה.
+אפשר ליצור באמצעותו קודי QR, קודי Data Matrix וברקודים מסוג Code 128.
 
-## Usage
+## שימוש
 
-1. Select the barcode tool.
-2. Choose the barcode type in the tool configuration.
-3. Enter or paste the content that should be encoded.
-4. Click or drag on the canvas to place the barcode.
+1. בחרו בכלי הברקוד.
+2. בחרו את סוג הברקוד בהגדרות הכלי.
+3. הזינו או הדביקו את התוכן שברצונכם לקודד.
+4. לחצו או גררו במשטח הציור כדי למקם את הברקוד.
 
-The generated barcode is added as an element on the canvas. Use the [Select tool](../select/) to move or resize it, and the [context menu](../../context_menu/) to arrange or delete it.
+הברקוד שנוצר יתווסף כרכיב במשטח הציור. השתמשו ב[כלי הבחירה](../select/) כדי להזיז אותו או לשנות את גודלו וב[תפריט ההקשר](../../context_menu/) כדי לסדר או למחוק אותו.
 
-## Barcode types
+## סוגי ברקודים
 
-|         סוג | תיאור                                                                                                  |
-| ----------: | :----------------------------------------------------------------------------------------------------- |
-|      קוד QR | A square 2D code that is commonly used for links, short text, and contact information. |
-| Data Matrix | A compact 2D code that is useful when the barcode should stay small.                   |
-|    Code 128 | A 1D barcode for alphanumeric data.                                                    |
+|         סוג | תיאור                                                                          |
+| ----------: | :----------------------------------------------------------------------------- |
+|      קוד QR | קוד דו־ממדי מרובע הנפוץ בקישורים, בטקסט קצר ובפרטי קשר.        |
+| Data Matrix | קוד דו־ממדי קומפקטי שמתאים למקרים שבהם הברקוד צריך להישאר קטן. |
+|    Code 128 | ברקוד חד־ממדי לנתונים המורכבים מאותיות ומספרים.                |
 
-## Configuration
+## הגדרות
 
-|  Property | Default | תיאור                                                     |
-| --------: | :-----: | :-------------------------------------------------------- |
-| סוג ברקוד |  קוד QR | The type of barcode that will be created. |
-|     Color |  Black  | The color of the generated barcode.       |
+|    מאפיין | ברירת מחדל | תיאור                               |
+| --------: | :--------: | :---------------------------------- |
+| סוג ברקוד |   קוד QR   | סוג הברקוד שייווצר. |
+|       צבע |    שחור    | צבע הברקוד שנוצר.   |

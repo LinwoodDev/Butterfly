@@ -2,16 +2,16 @@
 title: 定位點
 ---
 
-With waypoints, you can save important locations in your notes and quickly navigate between them.
+使用航點可儲存筆記中的重要位置，並在這些位置間快速切換。
 
-Open the Waypoints dialog by clicking on the Butterfly button and selecting Waypoints, or by selecting the Waypoints icon in the Navigation Rail if it is enabled.
+按一下 Butterfly 按鈕並選取「航點」，或按一下已啟用的導覽列上的航點圖示，即可開啟航點對話方塊。
 
-For a precise camera position or zoom before saving a waypoint, use [Utilities → Camera](../utilities/#camera).
+儲存航點前，可在[公用程式 → 相機](../utilities/#camera)中精確調整相機位置或縮放比例。
 
-To create a waypoint, move to the position on the canvas where you would like to place the waypoint, open the Waypoints dialog, and select Create. If Scale is checked, the canvas's current zoom amount will be saved in the waypoint, and the canvas will return to that same zoom amount whenever you navigate to the waypoint.
+移至畫布上的目標位置，開啟航點對話方塊，選取「建立」即可新增航點。勾選「縮放」後，航點會儲存畫布目前的縮放比例，每次跳至此航點時都會還原該比例。
 
-To replace/overwrite an existing waypoint, move to a new position on the canvas, open the Waypoints dialog, and select Replace.
+若要取代現有航點，請移至畫布上的新位置，開啟航點對話方塊並選取「取代」。
 
-## The Origin waypoint
+## 原點路徑點
 
-The Origin waypoint is a special waypoint that defines the default position and scale when a document is opened. To change the default position or zoom, simply select Replace on the Origin waypoint.
+「原點」是特殊航點，決定開啟文件時的預設位置和縮放比例。在「原點」航點選取「取代」，即可變更預設位置或縮放比例。

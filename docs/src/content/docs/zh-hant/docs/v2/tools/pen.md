@@ -1,69 +1,64 @@
 ---
-title: Pen tool
+title: 筆工具
 ---
 
-With this tool you can draw strokes on the infinite canvas!
+使用此工具即可在無限畫布上繪製筆畫！
 
-Strokes are the lines that you draw using the pen.
+筆畫就是用筆畫出的線條。
 
-Choose a solid color, gradient, image, or SVG for the stroke and fill in the tool properties. See [Paints](../../paints/) for the settings of each type.
+在工具屬性中，為筆畫和填滿效果選擇純色、漸層、圖片或 SVG。各類型的設定請參閱[繪製樣式](../../paints/)。
 
-This tool has many properties, as you can make a highlighter using the pen tool!
+畫筆工具有許多可調屬性，甚至可以把它變成螢光筆！
 
-## How to ~~Pen~~ Highlighter
+## 如何使用~~畫筆~~螢光筆
 
-The pen tool can be used as a highlighter if you want!
+您也可以把畫筆工具當作螢光筆使用！
 
-### Follow these steps or the video below
+### 請依照以下步驟操作，或觀看下方影片
 
-First, add a new pen tool into the toolbar
+首先，在工具列中新增一支筆。
 
-1. Press the + button in the toolbar!
-2. Add a pen
-3. Hold the new pen icon to move it
-   - Note: when moving any tool, make sure to modify the settings in the behaviors tab to make sure
-     the correct tool is activated for each input
+1. 按一下工具列上的 + 按鈕。
+2. 新增一支筆。
+3. 長按新筆的圖示即可移動它。
+   - 注意：移動工具後，請調整「行為」分頁中的設定，確保每種輸入方式都能啟用正確的工具。
 
-Then, modify the new pen
+接著調整新筆的設定。
 
-1. Open the properties panel of the new pen by pressing it again
-2. Rename the pen by double tapping the tool's name.
-3. After renaming the pen to highlighter, change the icon to match the highlighter look by pressing
-   the icon
+1. 再次點選新筆，開啟屬性面板。
+2. 點兩下工具名稱即可為筆重新命名。
+3. 將畫筆重新命名為「螢光筆」後，點選圖示並換成螢光筆圖示。
 
-Finally, after modifying the tool's appearance. It's time to modify the properties!
+現在，工具的外觀已調整好。接下來修改屬性！
 
-1. Change the stroke width to a big number, for example, 50.
-   Highlighters have big strokes after all
-2. Set thinning to 0.  
-   Highlighters don't have variable stroke width.
-3. Also set the smoothing to 0.  
-   Smoothing is something that highlighters never make.
-4. Set the streamline to MAX (1)  
-   to make the highlighter's strokes look more like lines :]
-5. Change the [paint alpha](../../paints/#solid-color) to 50 or similar.
-   this makes sure the strokes under the highlighting are visible.
+1. 將筆畫寬度設為較大的值，例如 50。畢竟，螢光筆的筆畫通常都很寬。
+2. 將變細程度設為 0。
+   螢光筆的筆畫寬度是固定的。
+3. 將平滑度也設為 0。
+   螢光筆不會對筆畫進行平滑處理。
+4. 將線條穩定度調至最大值（1），讓螢光筆畫出的線條更直 :]
+5. 將[繪製樣式的 Alpha 值](../../paints/#solid-color)設為 50 左右。這樣就能看清螢光筆標記下方的筆跡。
 
-### This video demonstrates how to apply the guide above
+### 這部影片示範上述步驟
 
 <video controls width="600">
   <source src="/vid/How2Highlighter.mp4" type="video/mp4" />
-  
-  Your browser does not support the video tag.
+
+  您的瀏覽器不支援影片標籤。
 </video>
 
-**Congratulations, you now have a highlighter!**
+**恭喜，您的螢光筆設定好了！**
 
-## Configuration
+## 設定
 
-|      Property |                                 Default                                | 說明                                                                                                                                      |
-| ------------: | :--------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
-|          隨應縮放 |                                  false                                 | This will change the stroke width based on the zoom level.                                                              |
-| Combine paths |                                  false                                 | This will merge all strokes it touches into one path                                                                                    |
-|          形狀偵測 | false (Delay: 0.5s) | This will try to detect shapes while drawing. If a shape is detected, it will be replaced by the shape. |
-|          筆劃寬度 |                                    5                                   | The width of the stroke                                                                                                                 |
-|           稀薄化 |                           0.4                          | This effect of pressure on the stroke size                                                                                              |
-|           平滑化 |                           0.5                          | This will smooth the edges of the stroke.                                                                               |
-|           流線化 |                           0.3                          | How much the pen will follow the movement of the mouse.                                                                 |
-|        Stroke |                 Solid Color (Black)                 | [Paint](../../paints/) used along the pen path.                                                                         |
-|            填滿 |              Solid Color (Transparent)              | [Paint](../../paints/) used inside an enclosed path.                                                                    |
+|      屬性 |               預設值               | 說明                             |
+| ------: | :-----------------------------: | :----------------------------- |
+| 隨縮放比例調整 |              false              | 筆畫寬度會隨縮放比例而變化。                 |
+|    合併路徑 |              false              | 這會將碰到的所有筆畫合併為一條路徑。             |
+|    形狀偵測 | false（延遲 0.5 秒） | 繪製時嘗試辨識形狀。辨識成功後，會以對應的形狀取代手繪筆跡。 |
+|    筆畫寬度 |                5                | 筆畫寬度                           |
+|    筆畫變細 |       0.4       | 壓力對筆畫粗細的影響。                    |
+|     平滑化 |       0.5       | 讓筆畫邊緣更平滑。                      |
+|    筆畫穩定 |       0.3       | 筆跟隨滑鼠移動的程度。                    |
+|      筆畫 |              純色（黑色）             | 沿筆跡路徑使用的[繪製樣式](../../paints/)。 |
+|      填滿 |              純色（透明）             | 封閉路徑內使用的[繪製樣式](../../paints/)。 |

@@ -9,22 +9,22 @@
   },
   "settings": "Einstellungen",
   "personalization": "Personalisierung",
-  "theme": "Thema",
-  "darkTheme": "Dunkles Design",
-  "lightTheme": "Helles Design",
-  "systemTheme": "Systemdesign verwenden",
+  "theme": "Farbmodus",
+  "darkTheme": "Dunkel",
+  "lightTheme": "Hell",
+  "systemTheme": "Systemeinstellung übernehmen",
   "view": "Ansicht",
-  "contentViewport": "Inhalts-Viewport",
+  "contentViewport": "Ansichtsbereich begrenzen",
   "@contentViewport": {
     "description": "Limit how far the viewport can move beyond the content"
   },
-  "limitViewportToPositiveCoordinates": "Viewport auf positive Koordinaten beschränken",
+  "limitViewportToPositiveCoordinates": "Ansichtsbereich auf positive Koordinaten beschränken",
   "@limitViewportToPositiveCoordinates": {
     "description": "Prevent the viewport from moving into negative coordinates"
   },
   "off": "Aus",
   "canvas": "Leinwand",
-  "interface": "Schnittstelle",
+  "interface": "Benutzeroberfläche",
   "@view": {
     "description": "View mode or menu"
   },
@@ -45,21 +45,21 @@
   "zoomOut": "Verkleinern",
   "resetZoom": "Zoom zurücksetzen",
   "calibratedZoom": "Kalibrierter Zoom",
-  "calibratedZoomDescription": "Verwenden Sie Ihre Display-Kalibrierung, so dass 100% Zoom mit der gedruckten Größe des Dokuments übereinstimmt.",
-  "calibrateDisplay": "Anzeige kalibrieren",
-  "displayCalibrationDescription": "Messen Sie die Linie zwischen den beiden Endmarken mit einem Lineal und geben Sie ihre Länge in Millimetern ein, um diese Anzeige zu kalibrieren. Kalibrieren, nachdem das Display oder seine Skalierung geändert wurden.",
+  "calibratedZoomDescription": "Mit der Bildschirmkalibrierung entspricht die Anzeige bei 100 % Zoom der Druckgröße des Dokuments.",
+  "calibrateDisplay": "Bildschirm kalibrieren",
+  "displayCalibrationDescription": "Messen Sie mit einem Lineal den Abstand zwischen den beiden Markierungen und geben Sie ihn in Millimetern ein. Wiederholen Sie die Kalibrierung, wenn Sie den Bildschirm wechseln oder die Skalierung ändern.",
   "measuredLength": "Gemessene Länge",
-  "displayCalibrationInvalid": "Geben Sie eine positive Länge im unterstützten Zoombereich ein.",
-  "displayCalibrationQuestion": "Wie möchten Sie Ihre Anzeige kalibrieren?",
-  "matchKnownLength": "Gebe eine bekannte Länge ab",
+  "displayCalibrationInvalid": "Geben Sie eine Länge größer als null ein, die im unterstützten Zoombereich liegt.",
+  "displayCalibrationQuestion": "Wie möchten Sie Ihren Bildschirm kalibrieren?",
+  "matchKnownLength": "Linie an bekannte Länge anpassen",
   "measureReference": "Linie messen",
-  "enterDisplayData": "Anzeigedaten eingeben",
-  "displayCalibrationAdjustDescription": "Legen Sie eine bekannte Länge fest und passen Sie dann die Linie an, bis der Abstand zwischen den Endmarken mit dem Lineal oder dem Referenzobjekt übereinstimmt. Verwenden Sie eine kürzere Länge, wenn sie nicht auf den Bildschirm passt.",
+  "enterDisplayData": "Bildschirmdaten eingeben",
+  "displayCalibrationAdjustDescription": "Geben Sie eine bekannte Länge ein. Passen Sie die Linie so an, dass der Abstand zwischen den Markierungen dieser Länge auf dem Lineal oder am Referenzobjekt entspricht. Wählen Sie eine kürzere Länge, falls die Linie nicht auf den Bildschirm passt.",
   "knownLength": "Bekannte Länge",
-  "displayCalibrationDataDescription": "Geben Sie die physikalische Pixeldichte Ihres Displays ein. Das Pixelverhältnis des aktuellen Displays wird automatisch erkannt.",
-  "physicalPixelDensity": "Körperliche Pixeldichte",
-  "devicePixelRatio": "Pixel-Verhältnis des Geräts",
-  "displayCalibrationSettingsDescription": "Kennt eine bekannte Länge, misst eine Referenz oder gib PPI ein. Gespeichert für diese Anzeige und Skalierung. Neukalibrieren nach dem Wechseln der Anzeige.",
+  "displayCalibrationDataDescription": "Geben Sie die physische Pixeldichte Ihres Bildschirms ein. Das Verhältnis von physischen zu logischen Pixeln wird automatisch erkannt.",
+  "physicalPixelDensity": "Physische Pixeldichte",
+  "devicePixelRatio": "Pixelverhältnis des Geräts",
+  "displayCalibrationSettingsDescription": "Gleichen Sie die Linie mit einer bekannten Länge ab, messen Sie die Linie oder geben Sie die Pixeldichte (PPI) ein. Die Kalibrierung gilt für diesen Bildschirm und die aktuelle Skalierung. Kalibrieren Sie den Bildschirm nach einem Wechsel erneut.",
   "strokeWidth": "Strichbreite",
   "strokeStyle": "Strichstil",
   "dashLength": "Strichlänge",
@@ -70,7 +70,7 @@
   "@pen": {
     "description": "Pen tool"
   },
-  "invertedPen": "Invertierte Stylus",
+  "invertedPen": "Umgedrehter Eingabestift",
   "eraser": "Radierer",
   "@eraser": {
     "description": "Eraser tool"
@@ -92,7 +92,7 @@
   "@undo": {
     "description": "Undo action"
   },
-  "redo": "Wiederholen",
+  "redo": "Wiederherstellen",
   "@redo": {
     "description": "Redo action"
   },
@@ -100,8 +100,8 @@
   "@general": {
     "description": "General settings"
   },
-  "copyTitle": "In Zwischenablage kopiert",
-  "loading": "Wird geladen...",
+  "copyTitle": "In die Zwischenablage kopiert",
+  "loading": "Wird geladen…",
   "enterText": "Text eingeben",
   "size": "Größe",
   "@size": {
@@ -119,7 +119,7 @@
   "@count": {
     "description": "Count property"
   },
-  "space": "Raum",
+  "space": "Abstand",
   "@space": {
     "description": "Spacing property"
   },
@@ -142,16 +142,16 @@
   "documentation": "Dokumentation",
   "changelog": "Änderungsverlauf",
   "source": "Quelle",
-  "existOverride": "Dieses Element existiert bereits. Überschreiben?",
+  "existOverride": "Dieses Element ist bereits vorhanden. Möchten Sie es überschreiben?",
   "description": "Beschreibung",
-  "fill": "Füllen",
+  "fill": "Füllung",
   "@fill": {
     "description": "Fill property"
   },
   "defaultPalette": "Standardpalette",
-  "highlighter": "Hervorhebung",
+  "highlighter": "Textmarker",
   "combinePaths": "Pfade kombinieren",
-  "add": "Neu",
+  "add": "Hinzufügen",
   "@add": {
     "description": "Add action"
   },
@@ -159,35 +159,35 @@
   "@remove": {
     "description": "Remove action"
   },
-  "removeConfirm": "Wollen Sie das wirklich entfernen?",
+  "removeConfirm": "Möchten Sie das wirklich entfernen?",
   "resetPalette": "Palette zurücksetzen",
-  "custom": "Eigene",
+  "custom": "Benutzerdefiniert",
   "@custom": {
     "description": "Custom value"
   },
-  "decoration": "Dekoration",
+  "decoration": "Textverzierung",
   "underline": "Unterstrichen",
-  "overline": "Überzeile",
-  "strikethrough": "Durchstreichen",
+  "overline": "Überstrichen",
+  "strikethrough": "Durchgestrichen",
   "thickness": "Dicke",
   "style": "Stil",
   "@style": {
     "description": "Style property"
   },
   "solid": "Durchgehend",
-  "solidColor": "Solide Farbe",
+  "solidColor": "Einfarbig",
   "gradient": "Farbverlauf",
   "gradientType": "Verlaufstyp",
   "linear": "Linear",
   "radial": "Radial",
-  "tint": "Tint",
-  "blur": "Blur",
+  "tint": "Tönung",
+  "blur": "Weichzeichnung",
   "double": "Doppelt",
   "dotted": "Gepunktet",
-  "dottedDark": "Gepunktet dunkel",
+  "dottedDark": "Gepunktet (dunkel)",
   "dashed": "Gestrichelt",
   "wavy": "Gewellt",
-  "fontWeight": "Schriftgewicht",
+  "fontWeight": "Schriftstärke",
   "normal": "Normal",
   "bold": "Fett",
   "italic": "Kursiv",
@@ -205,7 +205,7 @@
     "description": "Share action"
   },
   "spacing": "Abstand",
-  "padding": "Padding",
+  "padding": "Innenabstand",
   "@padding": {
     "description": "Padding around an exported image"
   },
@@ -214,7 +214,7 @@
     "description": "Image object or tool"
   },
   "enterUrl": "URL eingeben",
-  "scale": "Maßstab",
+  "scale": "Skalierung",
   "@scale": {
     "description": "Scale property"
   },
@@ -222,30 +222,30 @@
   "@help": {
     "description": "Help action"
   },
-  "reallyReset": "Wollen Sie wirklich zurücksetzen?",
+  "reallyReset": "Möchten Sie das wirklich zurücksetzen?",
   "whatToDo": "Was möchten Sie tun?",
   "ignore": "Ignorieren",
   "@ignore": {
     "description": "Ignore action"
   },
-  "backup": "Sichern",
+  "backup": "Datensicherung",
   "@backup": {
     "description": "Backup action"
   },
-  "backupConnection": "Verbindung sichern",
+  "backupConnection": "Verbindung für Sicherungen",
   "automaticBackups": "Automatische Sicherungen",
-  "automaticBackupsDescription": "Erstellt Backups, während Butterfly läuft.",
+  "automaticBackupsDescription": "Erstellt regelmäßig Sicherungen, solange Butterfly läuft.",
   "backupInterval": "Sicherungsintervall",
   "backupNow": "Jetzt sichern",
   "lastBackup": "Letzte Sicherung",
-  "backupCreated": "Backup erstellt",
-  "hour": "std",
-  "hours": "std",
-  "day": "tag",
-  "days": "tage",
-  "week": "woche",
-  "weeks": "wochen",
-  "createdInNewerVersion": "Die Datei {fileName} wurde in einer neueren Version ({fileVersion}) erstellt. Was soll mit dieser Datei gemacht werden?",
+  "backupCreated": "Sicherung erstellt",
+  "hour": "Stunde",
+  "hours": "Stunden",
+  "day": "Tag",
+  "days": "Tage",
+  "week": "Woche",
+  "weeks": "Wochen",
+  "createdInNewerVersion": "Die Datei „{fileName}“ wurde mit einer neueren Version ({fileVersion}) erstellt. Wie möchten Sie mit der Datei verfahren?",
   "@createdInNewerVersion": {
     "placeholders": {
       "fileName": {
@@ -282,10 +282,10 @@
   "dataDirectoryMoveFailed": "Das Datenverzeichnis konnte nicht verschoben werden. Der aktuelle Pfad ist unverändert.",
   "warning": "Warnung",
   "platformExperimentalWarning": "Warnung: Diese Einstellung ist experimentell und kann auf dieser Plattform Probleme verursachen.",
-  "changeDataDirectoryWarningContent": "Sind Sie sicher, dass Sie den Datenordner ändern möchten? Sie sollten ein Backup Ihrer Daten erstellen, bevor Sie fortfahren.",
+  "changeDataDirectoryWarningContent": "Möchten Sie das Datenverzeichnis wirklich ändern? Sichern Sie Ihre Daten, bevor Sie fortfahren.",
   "defaultPath": "Standardpfad",
   "dateFormat": "Datumsformat",
-  "updatedAt": "Aktualisiert am: {dateTime}",
+  "updatedAt": "Aktualisiert am {dateTime}",
   "@updatedAt": {
     "placeholders": {
       "dateTime": {
@@ -295,7 +295,7 @@
       }
     }
   },
-  "createdAt": "Erstellt am: {dateTime}",
+  "createdAt": "Erstellt am {dateTime}",
   "@createdAt": {
     "placeholders": {
       "dateTime": {
@@ -315,7 +315,7 @@
   "@folder": {
     "description": "Folder object"
   },
-  "move": "Bewegen",
+  "move": "Verschieben",
   "@move": {
     "description": "Move action"
   },
@@ -347,42 +347,42 @@
   "@layers": {
     "description": "Layers list"
   },
-  "notSet": "Nicht gesetzt",
+  "notSet": "Nicht festgelegt",
   "enterLayer": "Ebenenname eingeben",
   "eraseShapes": "Formen löschen",
   "eraseShapeModeNone": "Formen nicht löschen",
-  "eraseShapeModeTouchEdges": "Beim Berühren von Kanten löschen",
-  "eraseShapeModeTouchAnywhere": "Beim Berühren irgendwo löschen",
-  "selectElementModeTouchEdges": "Beim Berühren von Kanten auswählen",
-  "selectElementModeTouchAnywhere": "Beim Berühren irgendwo auswählen",
+  "eraseShapeModeTouchEdges": "Nur bei Berührung des Rands löschen",
+  "eraseShapeModeTouchAnywhere": "Bei Berührung an beliebiger Stelle löschen",
+  "selectElementModeTouchEdges": "Nur bei Berührung des Rands auswählen",
+  "selectElementModeTouchAnywhere": "Bei Berührung an beliebiger Stelle auswählen",
   "selectElements": "Elemente auswählen",
   "deleteElements": "Elemente löschen",
   "eraseAllElements": "Alle Elemente löschen",
   "deleteElementsConfirm": "Möchten Sie die ausgewählten Elemente wirklich löschen?",
-  "selectCustomCollection": "Wählen Sie eine eigene Sammlung",
+  "selectCustomCollection": "Eigene Sammlung auswählen",
   "svg": "SVG",
   "@svg": {
     "description": "SVG format"
   },
   "sensitivity": "Empfindlichkeit",
-  "selectionTolerance": "Auswahl-Toleranz",
-  "selectionToleranceDescription": "Wie nah ein Zeiger auf ein Element oder eine Fläche sein muss, um es auszuwählen. Höhere Werte erleichtern die Auswahl.",
-  "selectionHandleSensitivity": "Auswahl-Handle Trefferbereich",
-  "selectionHandleSensitivityDescription": "Größe des Trefferbereichs um Auswahl und Flächenhandles für alle Zeigertypen.",
-  "panGestureSensitivity": "Geste Empfindlichkeit",
-  "panGestureSensitivityDescription": "Leinenbewegung von Berührungs- oder Trackpadgesten. Höhere Werte bewegen die Leinwand weiter.",
-  "zoomGestureSensitivity": "Kontinuierliche Zoomempfindlichkeit",
-  "zoomGestureSensitivityDescription": "Zoom von Pinching, Trackpad Gesten und Strg+Scroll. Höhere Werte zoomen.",
-  "rotationGestureSensitivity": "Rotation Geste Empfindlichkeit",
-  "rotationGestureSensitivityDescription": "Leinenrotation von Gesten. Höhere Werte rotieren weiter weiter.",
-  "touchRotationDeadzone": "Rotation Deadzone berühren",
-  "touchRotationDeadzoneDescription": "Wie weit die Finger in Grad verdrehen sollen, bevor die Leinwand rotiert wird. Setzen Sie auf 0 für eine sofortige Rotation.",
+  "selectionTolerance": "Auswahltoleranz",
+  "selectionToleranceDescription": "Legt fest, wie weit der Zeiger beim Auswählen von einem Element oder Bereich entfernt sein darf. Höhere Werte erleichtern die Auswahl.",
+  "selectionHandleSensitivity": "Trefferbereich der Auswahlgriffe",
+  "selectionHandleSensitivityDescription": "Legt für alle Eingabegeräte die Größe des Trefferbereichs um die Auswahl- und Bereichsgriffe fest.",
+  "panGestureSensitivity": "Empfindlichkeit bei Verschiebegesten",
+  "panGestureSensitivityDescription": "Je höher der Wert, desto weiter verschieben Sie die Leinwand mit einer Geste auf dem Touchscreen oder Trackpad.",
+  "zoomGestureSensitivity": "Empfindlichkeit beim stufenlosen Zoomen",
+  "zoomGestureSensitivityDescription": "Höhere Werte verstärken den Zoom bei Zweifingergesten auf dem Touchscreen oder Trackpad sowie beim Scrollen mit gedrückter Strg-Taste.",
+  "rotationGestureSensitivity": "Empfindlichkeit bei Drehgesten",
+  "rotationGestureSensitivityDescription": "Je höher der Wert, desto weiter dreht sich die Leinwand bei einer Drehgeste.",
+  "touchRotationDeadzone": "Mindestwinkel für Drehgesten",
+  "touchRotationDeadzoneDescription": "Legt fest, um wie viele Grad Sie die Finger drehen müssen, bevor sich die Leinwand mitdreht. Bei 0° reagiert die Leinwand sofort.",
   "appFont": "App-Schriftart",
-  "scrollPanSensitivity": "Scrolle Pan Empfindlichkeit",
-  "scrollPanSensitivityDescription": "Leinenbewegung von Mausrad und Trackpad scrollen. Höhere Werte schieben weiter her.",
+  "scrollPanSensitivity": "Empfindlichkeit beim Scrollen",
+  "scrollPanSensitivityDescription": "Je höher der Wert, desto weiter verschiebt sich die Leinwand beim Scrollen mit dem Mausrad oder Trackpad.",
   "horizontal": "Horizontal",
   "vertical": "Vertikal",
-  "plain": "Schlicht",
+  "plain": "Blanko",
   "@plain": {
     "description": "Background pattern"
   },
@@ -395,24 +395,24 @@
   "@quad": {
     "description": "Background pattern"
   },
-  "music": "Musik",
+  "music": "Notenlinien",
   "@music": {
     "description": "Background pattern"
   },
   "dark": "Dunkel",
-  "plainDark": "Schlicht dunkel",
-  "ruledDark": "Liniert dunkel",
-  "quadDark": "Kariert dunkel",
-  "musicDark": "Musik dunkel",
+  "plainDark": "Blanko (dunkel)",
+  "ruledDark": "Liniert (dunkel)",
+  "quadDark": "Kariert (dunkel)",
+  "musicDark": "Notenlinien (dunkel)",
   "templates": "Vorlagen",
   "untitled": "Ohne Titel",
   "createTemplate": "Vorlage erstellen",
   "createTemplateContent": "Möchten Sie wirklich eine Vorlage aus diesem Dokument erstellen? Das Originaldokument wird gelöscht.",
   "fileName": "Dateiname",
   "noteTitle": "Notiztitel",
-  "fileNameHint": "Zeichen, die in Dateinamen nicht verwendet werden können, werden durch Unterstriche ersetzt.",
-  "defaultFileName": "Standard-Dateiname",
-  "templateFileNameDescription": "Dokumente, die aus dem Template-Picker geöffnet werden, werden automatisch mit diesem Namen gespeichert. Vorlagen ohne Namen verwenden die Standardeinstellung in den Dateneinstellungen. Kombinieren Sie Ihren eigenen Text mit {dateExample} und {timeExample}. Zeichen, die in Dateinamen nicht erlaubt sind, werden abgelehnt.",
+  "fileNameHint": "Unzulässige Zeichen im Dateinamen werden durch Unterstriche ersetzt.",
+  "defaultFileName": "Standarddateiname",
+  "templateFileNameDescription": "Dokumente, die Sie über die Vorlagenauswahl öffnen, werden automatisch unter diesem Namen gespeichert. Ohne Namensvorgabe gilt der Standard aus den Dateneinstellungen. Sie können eigenen Text mit {dateExample} und {timeExample} kombinieren. Unzulässige Zeichen im Dateinamen werden abgelehnt.",
   "@templateFileNameDescription": {
     "placeholders": {
       "dateExample": {
@@ -430,14 +430,14 @@
   "@replace": {
     "description": "Replace action"
   },
-  "reallyReplace": "Wollen Sie wirklich die Vorlage ersetzen? Dieser Vorgang kann nicht rückgängig gemacht werden!",
+  "reallyReplace": "Möchten Sie die Vorlage wirklich ersetzen? Dieser Vorgang lässt sich nicht rückgängig machen.",
   "defaultTemplate": "Standardvorlage",
   "insert": "Einfügen",
   "@insert": {
     "description": "Insert action"
   },
   "document": "Dokument",
-  "documentStates": "Dokumentstatus",
+  "documentStates": "Dokumentzustände",
   "camera": "Kamera",
   "@camera": {
     "description": "Camera tool"
@@ -445,30 +445,30 @@
   "printout": "Ausdruck",
   "selectCamera": "Kamera auswählen",
   "changeDocumentPath": "Dokumentpfad ändern",
-  "deleteWholeStroke": "Den ganzen Strich löschen",
+  "deleteWholeStroke": "Ganzen Strich löschen",
   "alpha": "Alpha",
   "@alpha": {
     "description": "Alpha channel"
   },
-  "area": "Fläche",
+  "area": "Bereich",
   "@area": {
     "description": "Area object"
   },
-  "selectArea": "Wählen Sie einen Bereich aus",
+  "selectArea": "Bereich auswählen",
   "aspectRatio": "Seitenverhältnis",
-  "presets": "Vorlagen",
+  "presets": "Voreinstellungen",
   "pagePortrait": "Hochformat",
   "pageLandscape": "Querformat",
   "square": "Quadrat",
   "@square": {
     "description": "Square shape"
   },
-  "areas": "Flächen",
+  "areas": "Bereiche",
   "@areas": {
     "description": "Areas list"
   },
-  "enterArea": "Geben Sie den Bereich ein",
-  "exitArea": "Beende das Gebiet",
+  "enterArea": "Bereich betreten",
+  "exitArea": "Bereich verlassen",
   "currentArea": "Aktueller Bereich",
   "design": "Design",
   "@design": {
@@ -478,7 +478,7 @@
   "@text": {
     "description": "Text tool"
   },
-  "welcome": "Hey, das ist Linwood Butterfly {codeName}",
+  "welcome": "Willkommen bei Linwood Butterfly {codeName}!",
   "@welcome": {
     "placeholders": {
       "codeName": {
@@ -487,8 +487,8 @@
       }
     }
   },
-  "welcomeContent": "Ein freier und Open-Source-Zeichnungsraum!",
-  "updated": "App aktualisiert auf Version {version}",
+  "welcomeContent": "Die kostenlose Open-Source-App für Zeichnungen und Notizen.",
+  "updated": "Die App wurde auf Version {version} aktualisiert.",
   "@updated": {
     "placeholders": {
       "version": {
@@ -501,7 +501,7 @@
   "releaseNotes": "Versionshinweise",
   "constraints": "Einschränkungen",
   "scaled": "Skaliert",
-  "fixed": "Fixiert",
+  "fixed": "Fest",
   "dynamicContent": "Dynamisch",
   "none": "Keine",
   "@none": {
@@ -557,14 +557,14 @@
       }
     }
   },
-  "pdfImportCreateExportPreset": "Exportvorlage erstellen",
+  "pdfImportCreateExportPreset": "Exportvoreinstellung erstellen",
   "selectPages": "Seiten auswählen",
-  "recentFiles": "Letzte Dateien",
+  "recentFiles": "Zuletzt geöffnete Dateien",
   "start": "Start",
   "@start": {
     "description": "Start action"
   },
-  "noRecentFiles": "Keine aktuellen Dateien",
+  "noRecentFiles": "Sie haben zuletzt keine Dateien geöffnet.",
   "countPages": "{count,plural, =0{Keine Seiten} =1{1 Seite} other{{count} Seiten}}",
   "@countPages": {
     "placeholders": {
@@ -590,7 +590,16 @@
   "noElements": "Keine Elemente",
   "invertSelection": "Auswahl umkehren",
   "errorWhileImporting": "Fehler beim Importieren",
-  "errorWhileImportingContent": "Fehler beim Importieren der Datei",
+  "errorWhileImportingContent": "Beim Importieren der Datei ist ein Fehler aufgetreten.",
+  "noteNotFound": "Die Notiz „{path}“ wurde nicht gefunden.",
+  "@noteNotFound": {
+    "placeholders": {
+      "path": {
+        "type": "String",
+        "example": "Notes/Meeting.bfly"
+      }
+    }
+  },
   "showDetails": "Details anzeigen",
   "hideDetails": "Details ausblenden",
   "error": "Fehler",
@@ -613,12 +622,12 @@
   "@url": {
     "description": "URL field"
   },
-  "webDavUrlDescription": "Kopieren Sie die vollständige WebDAV-Adresse von Ihrem Speicheranbieter. Für Nextcloud öffnen Sie die Datei-Einstellungen und kopieren Sie die WebDAV-URL.\n\nBeispiel: https://cloud.example.com/remote.php/dav/files/USERNAME/",
-  "connectionUsernameDescription": "Geben Sie den Benutzernamen für Ihr WebDAV-Konto ein. Für eine Nextcloud URL, die in /files/USERNAME/ endet, verwenden Sie den angegebenen Wert anstelle von NUTZERNAME.",
-  "connectionPasswordDescription": "Verwenden Sie Ihr WebDAV-Passwort oder ein App-Passwort von Ihrem Provider. Öffnen Sie für Nextcloud die persönlichen Einstellungen → Sicherheit, erstellen Sie ein App-Passwort namens Butterfly und fügen Sie es hier ein.",
-  "connectionSyncRootDescription": "Halten Sie das gesamte Dokumentenverzeichnis offline, einschließlich dessen Unterordner. Zum Beispiel aktivieren Sie dies den Zugriff auf alle Notizen ohne Internetverbindung.",
+  "webDavUrlDescription": "Kopieren Sie die vollständige WebDAV-Adresse Ihres Speicheranbieters. In Nextcloud finden Sie die WebDAV-URL in den Einstellungen der Dateien-App.\n\nBeispiel für eine Nextcloud-Adresse\nhttps://cloud.example.com/remote.php/dav/files/USERNAME/",
+  "connectionUsernameDescription": "Geben Sie den Benutzernamen Ihres WebDAV-Kontos ein. Endet Ihre Nextcloud-URL auf /files/USERNAME/, geben Sie den Wert ein, der dort anstelle von USERNAME steht.",
+  "connectionPasswordDescription": "Verwenden Sie Ihr WebDAV-Passwort oder ein App-Passwort Ihres Anbieters. In Nextcloud können Sie unter „Persönliche Einstellungen“ → „Sicherheit“ ein App-Passwort namens „Butterfly“ erstellen. Fügen Sie es hier ein.",
+  "connectionSyncRootDescription": "Speichern Sie das gesamte Dokumentenverzeichnis einschließlich aller Unterordner auch auf diesem Gerät. So können Sie ohne Internetverbindung auf alle Ihre Notizen zugreifen.",
   "deleteConnection": "Verbindung löschen",
-  "deleteConnectionDescription": "Die Verbindung \"{name}\" von Butterfly entfernen? Die in dieser Verbindung gespeicherten Dateien werden nicht gelöscht.",
+  "deleteConnectionDescription": "Möchten Sie die Verbindung „{name}“ aus Butterfly entfernen? Alle dort gespeicherten Dateien bleiben erhalten.",
   "@deleteConnectionDescription": {
     "placeholders": {
       "name": {
@@ -628,25 +637,28 @@
   },
   "connect": "Verbinden",
   "username": "Benutzername",
+  "encryptedArchive": "Verschlüsseltes ZIP-Archiv",
+  "incorrectPassword": "Falsches Passwort. Versuchen Sie es erneut.",
+  "incorrectArchivePassword": "Falsches ZIP-Passwort. Versuchen Sie es erneut.",
   "password": "Passwort",
-  "authenticationPassword": "Authentifizierungspasswort",
-  "documentEncryptionPassword": "Verschlüsselungspasswort",
-  "documentEncryptionPasswordDescription": "Wählen Sie ein separates Passwort, um Dokumente zu verschlüsseln, die in dieser Verbindung erstellt wurden. Benutzen Sie dasselbe Passwort auf Ihren anderen Geräten, um sie zu öffnen. Lassen Sie leer, um neue Dokumente unverschlüsselt zu halten.\n\nBeispiel: Verwenden Sie eine Passphrase, die Sie im Passwort-Manager behalten können.",
-  "documentEncryptionEnabled": "Dokumentenverschlüsselung aktiviert",
-  "reauthenticate": "Reauthenticate",
-  "addDocumentEncryptionPassword": "Dokumentverschlüsselungspasswort hinzufügen",
-  "changeDocumentEncryptionPassword": "Passwort für Dokumentverschlüsselung ändern",
-  "webNotSupported": "Web nicht unterstützt",
+  "authenticationPassword": "Anmeldepasswort",
+  "documentEncryptionPassword": "Passwort für die Dokumentverschlüsselung",
+  "documentEncryptionPasswordDescription": "Wählen Sie ein separates Passwort, um neue Dokumente in dieser Verbindung zu verschlüsseln. Zum Öffnen auf anderen Geräten benötigen Sie dasselbe Passwort. Lassen Sie das Feld leer, wenn neue Dokumente unverschlüsselt bleiben sollen.\n\nSie können zum Beispiel eine Passphrase verwenden und sie in Ihrem Passwortmanager speichern.",
+  "documentEncryptionEnabled": "Dokumentverschlüsselung aktiviert",
+  "reauthenticate": "Erneut anmelden",
+  "addDocumentEncryptionPassword": "Passwort für die Dokumentverschlüsselung hinzufügen",
+  "changeDocumentEncryptionPassword": "Passwort für die Dokumentverschlüsselung ändern",
+  "webNotSupported": "In der Webversion nicht verfügbar",
   "advanced": "Erweitert",
   "symmetric": "Symmetrisch",
   "perSide": "Pro Seite",
   "directory": "Verzeichnis",
-  "connectionNameDescription": "Wählen Sie einen Namen, um diese Verbindung in Butterfly zu erkennen. Es benennt keine Ordner auf Ihrem Gerät oder Server um.\n\nBeispiel: Nextcloud.",
-  "connectionDirectoryDescription": "Wählen Sie einen Basisordner in Ihrem WebDAV-Speicher, zum Beispiel Butterfly. Notizen werden standardmäßig im Unterordner Dokumente gespeichert. Ändern Sie die Unterordnernamen unter Erweitert.",
-  "localConnectionDirectoryDescription": "Wählen Sie einen Basisordner auf diesem Gerät mit der Ordner-Taste oder geben Sie den vollständigen Pfad ein, zum Beispiel /path/to/folder oder C:\\path\\to\\folder. Notizen werden standardmäßig im Unterordner Dokumente gespeichert. Ändern Sie die Unterordnernamen unter Erweitert.",
-  "connectionPathDescription": "Wählen Sie aus, wo dieser Inhaltstyp gespeichert werden soll. Zum Beispiel verwendet Documents einen Unterordner des Basisordners . verwendet den Basisordner selbst, und ein leerer Wert deaktiviert diesen Typ. Sie können auch einen vollständigen Pfad eingeben. Für eine lokale Verbindung ohne Basisordner benötigt jeder aktivierte Typ einen vollständigen Pfad.",
-  "connectionPathRequired": "Wählen Sie einen absoluten Basisordner oder verwenden Sie absolute Pfade für die aktivierten Verzeichnistypen",
-  "connectionAlreadyExists": "Eine Verbindung mit diesem Namen existiert bereits. Wählen Sie einen anderen Namen",
+  "connectionNameDescription": "Geben Sie der Verbindung einen Namen, an dem Sie sie in Butterfly erkennen, zum Beispiel „Nextcloud“. Die Ordnernamen auf Ihrem Gerät und auf dem Server bleiben unverändert.",
+  "connectionDirectoryDescription": "Wählen Sie einen Basisordner in Ihrem WebDAV-Speicher, zum Beispiel „Butterfly“. Standardmäßig speichert Butterfly Ihre Notizen im Unterordner „Documents“. Die Namen der Unterordner können Sie unter „Erweitert“ ändern.",
+  "localConnectionDirectoryDescription": "Wählen Sie über das Ordnersymbol einen Basisordner auf diesem Gerät oder geben Sie den vollständigen Pfad ein, zum Beispiel /pfad/zum/ordner oder C:\\Pfad\\zum\\Ordner. Standardmäßig speichert Butterfly Ihre Notizen im Unterordner „Documents“. Die Namen der Unterordner können Sie unter „Erweitert“ ändern.",
+  "connectionPathDescription": "Legen Sie fest, wo Butterfly Inhalte dieses Typs speichert. Geben Sie etwa „Documents“ für den gleichnamigen Unterordner oder einen Punkt (.) für den Basisordner selbst ein. Lassen Sie das Feld leer, um diesen Inhaltstyp zu deaktivieren. Sie können auch einen vollständigen Pfad angeben. Bei lokalen Verbindungen ohne Basisordner ist für jeden aktivierten Inhaltstyp ein vollständiger Pfad erforderlich.",
+  "connectionPathRequired": "Geben Sie einen absoluten Pfad für den Basisordner oder für jedes aktivierte Verzeichnis an.",
+  "connectionAlreadyExists": "Eine Verbindung mit diesem Namen existiert bereits. Wählen Sie einen anderen Namen.",
   "documentsDirectory": "Dokumentenverzeichnis",
   "templatesDirectory": "Vorlagenverzeichnis",
   "errorWhileCreatingConnection": "Fehler beim Erstellen der Verbindung",
@@ -656,7 +668,7 @@
   "@icon": {
     "description": "Icon property"
   },
-  "connectionIconDescription": "Optionale URL eines Bildes als Verbindungssymbol zu verwenden",
+  "connectionIconDescription": "Optional können Sie die URL eines Bildes angeben, das als Symbol für die Verbindung dienen soll.",
   "chooseConnectionIcon": "Bild auswählen",
   "invalidConnectionIcon": "Wählen Sie eine gültige Bilddatei",
   "update": "Aktualisieren",
@@ -673,12 +685,12 @@
     "description": "Release channel"
   },
   "checkForUpdates": "Nach Updates suchen",
-  "checkForUpdatesWarning": "Wenn Sie nach Updates suchen, werden Sie sich mit der Butterfly-Website verbinden, um die Informationen zu erhalten.",
+  "checkForUpdatesWarning": "Bei der Suche nach Updates verbindet sich die App mit der Butterfly-Website.",
   "usingLatestStable": "Sie verwenden die neueste stabile Version",
   "usingLatestNightly": "Sie verwenden die neueste Nightly-Version",
   "copySystemInfo": "Systeminformationen kopieren",
   "reportBug": "Fehler melden",
-  "bugReportPreview": "Prüfe die Angaben und entferne private Informationen aus dem Protokoll. Übernommene Angaben werden in der URL an Linwood und GitHub gesendet.",
+  "bugReportPreview": "Prüfen Sie die Angaben und entfernen Sie persönliche Informationen aus dem Protokoll. Wenn Sie die Angaben übernehmen, sendet Butterfly sie als Teil der URL an Linwood und GitHub.",
   "withoutSystemInfo": "Ohne Angaben öffnen",
   "includeSystemInfo": "Angaben übernehmen",
   "currentVersion": "Aktuelle Version",
@@ -687,7 +699,7 @@
   "@shape": {
     "description": "Shape tool"
   },
-  "table": "Tisch",
+  "table": "Tabelle",
   "@table": {
     "description": "Table tool and element"
   },
@@ -695,20 +707,20 @@
   "columns": "Spalten",
   "row": "Zeile",
   "column": "Spalte",
-  "insertRowBefore": "Zeile vorher einfügen",
-  "insertRowAfter": "Zeile einfügen nach",
-  "insertColumnBefore": "Spalte einfügen vor",
-  "insertColumnAfter": "Spalte einfügen nach",
+  "insertRowBefore": "Zeile darüber einfügen",
+  "insertRowAfter": "Zeile darunter einfügen",
+  "insertColumnBefore": "Spalte links einfügen",
+  "insertColumnAfter": "Spalte rechts einfügen",
   "deleteRow": "Zeile löschen",
   "deleteColumn": "Spalte löschen",
-  "cellColor": "Zellenfarbe",
-  "cellBorders": "Zellengrenzen",
-  "cellBorder": "Zellenrand",
-  "horizontalBorder": "Horizontaler Rand",
-  "verticalBorder": "Vertikaler Rand",
+  "cellColor": "Zellfarbe",
+  "cellBorders": "Zellrahmen",
+  "cellBorder": "Zellrahmen",
+  "horizontalBorder": "Horizontale Rahmenlinie",
+  "verticalBorder": "Vertikale Rahmenlinie",
   "rowHeight": "Zeilenhöhe",
   "columnWidth": "Spaltenbreite",
-  "border": "Border",
+  "border": "Rahmen",
   "circle": "Kreis",
   "@circle": {
     "description": "Shape type"
@@ -730,7 +742,7 @@
   "topRight": "Oben rechts",
   "bottomLeft": "Unten links",
   "bottomRight": "Unten rechts",
-  "zoomPosition": "Position der Kamera",
+  "zoomPosition": "Position der Zoom- und Drehsteuerung",
   "@zoomPosition": {
     "description": "Choose where the zoom controls appear"
   },
@@ -741,8 +753,8 @@
   },
   "clearCaches": "Caches löschen",
   "createCache": "Cache erstellen",
-  "thirdPartyLicenses": "Drittlizenzen",
-  "syncing": "Synchronisieren...",
+  "thirdPartyLicenses": "Lizenzen von Drittanbietern",
+  "syncing": "Wird synchronisiert…",
   "synced": "Synchronisiert",
   "notSynced": "Nicht synchronisiert",
   "conflict": "Konflikt",
@@ -750,10 +762,10 @@
     "description": "Conflict status"
   },
   "keepLocal": "Lokal behalten",
-  "keepConnection": "Verbindung behalten",
-  "keepBoth": "Beides behalten",
+  "keepConnection": "Serverversion behalten",
+  "keepBoth": "Beide behalten",
   "forAll": "Für alle",
-  "fileConflict": "{file} in {connection} hat einen Konflikt",
+  "fileConflict": "Konflikt bei „{file}“ in „{connection}“",
   "@fileConflict": {
     "placeholders": {
       "file": {
@@ -770,54 +782,54 @@
   "@offline": {
     "description": "Offline status"
   },
-  "localLatest": "Lokale neueste",
-  "connectionLatest": "Neueste Verbindung",
+  "localLatest": "Lokale Version ist neuer",
+  "connectionLatest": "Serverversion ist neuer",
   "path": "Pfad",
   "@path": {
     "description": "Path property"
   },
   "folderSynced": "Ordner synchronisiert",
-  "syncRootDirectory": "Sync-Stammverzeichnis",
-  "stylus": "Stylus",
-  "penOnlyInput": "Stylus only input",
+  "syncRootDirectory": "Basisordner synchronisieren",
+  "stylus": "Eingabestift",
+  "penOnlyInput": "Nur Stifteingabe",
   "@penOnlyInput": {
     "description": "Setting to enable stylus only input mode"
   },
-  "penOnlyInputAutoDescription": "Aktiviert automatisch den Stil-Nur-Modus, wenn ein Stift erkannt wird. Diese Einstellung dauert nur für die aktuelle Sitzung.",
-  "penOnlyInputOnDescription": "Tipp- und Mauseingabe immer ablehnen, nur Stift-Eingaben akzeptieren.",
-  "penOnlyInputOffDescription": "Akzeptieren Sie alle Eingabetypen, einschließlich Berührung, Maus und Stil.",
+  "penOnlyInputAutoDescription": "Sobald Butterfly einen Eingabestift erkennt, wird „Nur Stifteingabe“ für den Rest der Sitzung aktiviert.",
+  "penOnlyInputOnDescription": "Nur Eingaben mit dem Stift zulassen und Berührungen sowie Mauseingaben ignorieren.",
+  "penOnlyInputOffDescription": "Alle Eingaben zulassen, auch per Berührung, Maus und Eingabestift.",
   "automatic": "Automatisch",
   "alwaysOn": "Immer an",
   "alwaysOff": "Immer aus",
-  "showPenOnlyToggle": "Nur Stylus umschalten",
+  "showPenOnlyToggle": "Schalter für „Nur Stifteingabe“ anzeigen",
   "@showPenOnlyToggle": {
     "description": "Setting to show stylus only toggle button when stylus is detected"
   },
   "inputGestures": "Eingabegesten",
-  "inputGesturesDescription": "Lässt Sie die Leinwand mit Berührungsgesten bewegen und zoomen, auch wenn ein Zeichenwerkzeug ausgewählt ist.",
+  "inputGesturesDescription": "Mit Touchgesten können Sie die Leinwand verschieben, vergrößern und verkleinern, auch wenn ein Zeichenwerkzeug ausgewählt ist.",
   "nativeTitleBar": "Native Titelleiste",
   "mode": "Modus",
-  "syncMode": "Sync-Modus",
+  "syncMode": "Synchronisierungsmodus",
   "connection": "Verbindung",
   "always": "Immer",
   "@always": {
     "description": "Frequency"
   },
-  "noMobile": "Nicht mobil",
-  "syncModeAlwaysDescription": "Synchronisiert entfernte Dateien automatisch, wenn sie sich ändern.",
-  "syncModeNoMobileDescription": "Automatische Synchronisation mit Ausnahme von mobilen Geräten, was den mobilen Datenverbrauch reduzieren kann.",
+  "noMobile": "Nicht über mobile Daten",
+  "syncModeAlwaysDescription": "Synchronisiert Dateien automatisch, sobald sie sich auf dem Server ändern.",
+  "syncModeNoMobileDescription": "Synchronisiert automatisch, außer wenn Sie mobile Daten nutzen. So sparen Sie Datenvolumen.",
   "manual": "Manuell",
   "@manual": {
     "description": "Manual mode"
   },
-  "syncModeManualDescription": "Synchronisiert nur, wenn Sie es selbst starten.",
+  "syncModeManualDescription": "Sie starten die Synchronisierung bei Bedarf selbst.",
   "search": "Suchen",
   "searchDocument": "Dieses Dokument durchsuchen",
-  "searchDocumentHelp": "Suchen Sie Seiten, Texte, Bereiche, Wegpunkte und Werkzeuge.",
+  "searchDocumentHelp": "Suchen Sie nach Seiten, Texten, Bereichen, Wegpunkten und Werkzeugen.",
   "searchNoResults": "Keine Ergebnisse gefunden",
-  "searchNoResultsHelp": "Versuchen Sie ein anderes Wort oder eine andere Phrase.",
+  "searchNoResultsHelp": "Versuchen Sie es mit einem anderen Suchbegriff.",
   "searchFailed": "Suche konnte nicht abgeschlossen werden",
-  "searchFailedHelp": "Suche erneut.",
+  "searchFailedHelp": "Starten Sie die Suche erneut.",
   "@search": {
     "description": "Search action"
   },
@@ -829,7 +841,7 @@
   "@pin": {
     "description": "Pin action"
   },
-  "unpin": "Loslösen",
+  "unpin": "Lösen",
   "@unpin": {
     "description": "Pin action"
   },
@@ -837,7 +849,7 @@
   "@element": {
     "description": "Element object"
   },
-  "painter": "Maler",
+  "painter": "Zeichenwerkzeug",
   "@painter": {
     "description": "Painter object"
   },
@@ -882,7 +894,7 @@
   "@mouse": {
     "description": "Input device"
   },
-  "touch": "Berühren",
+  "touch": "Touchscreen",
   "@touch": {
     "description": "Input device"
   },
@@ -890,28 +902,28 @@
   "@keyboard": {
     "description": "Input device"
   },
-  "shortcuts": "Verknüpfungen",
-  "repeatedTapShortcuts": "Doppel- und Dreifach-Tippen",
-  "repeatedTapShortcutsDescription": "Die Zuweisung von Tastenkombinationen in diesem Abschnitt kann normale Tippen und den Beginn der Zeichnung verzögern, während Butterfly auf weitere Tippen überprüft. Das Verschieben weit genug setzt die normale Eingabe fort, ohne auf das Timeout des Tippen zu warten. Um diese Verzögerung zu entfernen, setzen Sie sowohl doppelte als auch dreifache Tastenkürzel für diese Eingabe auf Keine.",
+  "shortcuts": "Kurzbefehle",
+  "repeatedTapShortcuts": "Doppeltes und dreifaches Tippen",
+  "repeatedTapShortcutsDescription": "Wenn Sie hier einen Kurzbefehl zuweisen, wartet Butterfly bei dieser Eingabe kurz auf weiteres Tippen. Dadurch können sich einzelne Tippaktionen und der Zeichenbeginn verzögern. Sobald Sie weit genug ziehen, reagiert Butterfly sofort. Um die Wartezeit ganz zu vermeiden, wählen Sie für diese Eingabe sowohl beim doppelten als auch beim dreifachen Tippen „Keine“.",
   "middle": "Mitte",
   "@middle": {
     "description": "Mouse button"
   },
-  "first": "Erster",
+  "first": "Erste",
   "@first": {
     "description": "Mouse button"
   },
-  "second": "Zweiter",
+  "second": "Zweite",
   "@second": {
     "description": "Mouse button"
   },
   "activeTool": "Aktives Werkzeug",
-  "activeToolDescription": "Aktuell ausgewähltes Werkzeug in der Symbolleiste verwenden",
+  "activeToolDescription": "Das aktuell ausgewählte Werkzeug in der Werkzeugleiste verwenden",
   "handTool": "Handwerkzeug",
-  "handToolDescription": "Ziehen, um die Leinwand zu bewegen",
-  "toolOnToolbar": "Spezifisches Werkzeug in der Symbolleiste",
-  "toolOnToolbarDescription": "Verwende das Werkzeug an der angegebenen Position in der Werkzeugleiste, beginnend von links",
-  "toolOnToolbarShort": "Symbolleistenposition: {display_position}",
+  "handToolDescription": "Ziehen, um die Leinwand zu verschieben",
+  "toolOnToolbar": "Werkzeug nach Position auswählen",
+  "toolOnToolbarDescription": "Das Werkzeug an der angegebenen Position in der Werkzeugleiste verwenden, von links gezählt",
+  "toolOnToolbarShort": "Position {display_position} in der Werkzeugleiste",
   "@toolOnToolbarShort": {
     "placeholders": {
       "display_position": {
@@ -950,7 +962,7 @@
     "description": "Stamp tool"
   },
   "addToPack": "Zum Paket hinzufügen",
-  "sureImportPack": "Sind Sie sicher, dass Sie das Paket importieren möchten?",
+  "sureImportPack": "Möchten Sie das Paket wirklich importieren?",
   "byAuthor": "von {author}",
   "@byAuthor": {
     "placeholders": {
@@ -971,9 +983,9 @@
   "components": "Komponenten",
   "waypoint": "Wegpunkt",
   "actions": "Aktionen",
-  "painters": "Maler",
-  "breakingChangesTitle": "Wichtige Änderungen",
-  "breakingChangesMessage": "Es gibt gravierende Änderungen in dieser Version. Bitte lesen Sie das Changelog vor der Aktualisierung. Die aktuelle Dateiversion ist {version}, die neue Version ist {newVersion}.",
+  "painters": "Zeichenwerkzeuge",
+  "breakingChangesTitle": "Inkompatible Änderungen",
+  "breakingChangesMessage": "Diese Version enthält Änderungen, die nicht abwärtskompatibel sind. Lesen Sie vor dem Update das Änderungsprotokoll. Die Dateiversion ändert sich von {version} auf {newVersion}.",
   "@breakingChangesMessage": {
     "placeholders": {
       "version": {
@@ -993,16 +1005,16 @@
   "paragraph": "Absatz",
   "fontFamily": "Schriftfamilie",
   "smoothing": "Glättung",
-  "streamline": "Glätten",
+  "streamline": "Strichstabilisierung",
   "presentation": "Präsentation",
   "simple": "Einfach",
-  "createPresentation": "Create presentation",
-  "addSlide": "Neue Folie hinzufügen",
-  "updateSlide": "Slide aktualisieren",
+  "createPresentation": "Präsentation erstellen",
+  "addSlide": "Folie hinzufügen",
+  "updateSlide": "Folie aktualisieren",
   "deleteSlide": "Folie löschen",
   "transitionDuration": "Übergangsdauer",
-  "transitionDurationDescription": "Wie lange die Kamera auf die nächste Folie zieht, wird diese beim Hinzufügen einer neuen Folie verwendet.",
-  "transitionDurationValue": "{seconds}s Übergang",
+  "transitionDurationDescription": "Legt fest, wie lange der Wechsel zur nächsten Folie dauert. Bei der letzten Folie gilt diese Dauer für den Übergang zu einer neu hinzugefügten Folie.",
+  "transitionDurationValue": "Übergang in {seconds} s",
   "@transitionDurationValue": {
     "placeholders": {
       "seconds": {
@@ -1010,12 +1022,12 @@
       }
     }
   },
-  "configureKeyframe": "Configure keyframe",
-  "addKeyframe": "Keyframe hier hinzufügen",
-  "updateKeyframe": "Aktualisiere von der aktuellen Kamera",
+  "configureKeyframe": "Keyframe bearbeiten",
+  "addKeyframe": "Hier einen Keyframe hinzufügen",
+  "updateKeyframe": "Aktuelle Kameraeinstellungen übernehmen",
   "deleteKeyframe": "Keyframe löschen",
   "markAsSlide": "Als Folie markieren",
-  "removeSlideMarker": "Folienmarker entfernen",
+  "removeSlideMarker": "Folienmarkierung entfernen",
   "frameValue": "Frame {frame}",
   "@frameValue": {
     "placeholders": {
@@ -1032,7 +1044,7 @@
       }
     }
   },
-  "slideAtFrame": "Slide {slide} · Frame {frame}",
+  "slideAtFrame": "Folie {slide} · Frame {frame}",
   "@slideAtFrame": {
     "placeholders": {
       "slide": {
@@ -1043,7 +1055,7 @@
       }
     }
   },
-  "slideOf": "{current} von {total}",
+  "slideOf": "Folie {current} von {total}",
   "@slideOf": {
     "placeholders": {
       "current": {
@@ -1055,9 +1067,9 @@
     }
   },
   "selectAsset": "Asset auswählen",
-  "clearStyle": "Stil löschen",
+  "clearStyle": "Formatierung entfernen",
   "unknownImportType": "Unbekannter Importtyp",
-  "sureImportTemplate": "Sind Sie sicher, dass Sie die Vorlage importieren möchten?",
+  "sureImportTemplate": "Möchten Sie die Vorlage wirklich importieren?",
   "frame": "Frame",
   "@frame": {
     "description": "Frame object"
@@ -1075,18 +1087,18 @@
     "description": "Frames per second"
   },
   "breakpoint": "Haltepunkt",
-  "presentationControls": "Präsentations-Steuerelemente",
+  "presentationControls": "Präsentationssteuerung",
   "nextSlide": "Nächste Folie",
-  "nextSlideDescription": "Nach rechts wischen oder die rechte Pfeiltaste drücken, um zur nächsten Folie zu gehen",
+  "nextSlideDescription": "Wischen Sie nach rechts oder drücken Sie die rechte Pfeiltaste, um zur nächsten Folie zu wechseln.",
   "previousSlide": "Vorherige Folie",
-  "previousSlideDescription": "Wischen Sie nach links oder drücken Sie die linke Pfeiltaste, um zur vorherigen Folie zu gehen",
+  "previousSlideDescription": "Wischen Sie nach links oder drücken Sie die linke Pfeiltaste, um zur vorherigen Folie zu wechseln.",
   "exitPresentation": "Präsentation beenden",
-  "exitPresentationDescription": "Drücken Sie die Esc-Taste oder wischen Sie nach unten, um die Präsentation zu beenden",
+  "exitPresentationDescription": "Drücken Sie die Esc-Taste oder wischen Sie nach unten, um die Präsentation zu beenden.",
   "pausePresentation": "Präsentation pausieren",
-  "pausePresentationDescription": "Tippen Sie auf den Bildschirm oder drücken Sie die Leertaste um die Präsentation zu pausieren oder fortsetzen",
-  "keyframe": "Schlüsselbild",
+  "pausePresentationDescription": "Tippen Sie auf den Bildschirm oder drücken Sie die Leertaste, um die Präsentation zu pausieren oder fortzusetzen.",
+  "keyframe": "Keyframe",
   "endOfPresentation": "Sie haben das Ende der Präsentation erreicht",
-  "startOfPresentation": "Sie haben den Beginn der Präsentation erreicht",
+  "startOfPresentation": "Sie haben den Anfang der Präsentation erreicht",
   "palettes": "Paletten",
   "headline": "Überschrift {index}",
   "@headline": {
@@ -1110,10 +1122,10 @@
     "description": "Link object"
   },
   "checkbox": "Kontrollkästchen",
-  "deleted": "Gelöscht",
-  "emphasis": "Hervorhebung",
-  "listBullet": "Auflistungskugel",
-  "strong": "Stark",
+  "deleted": "Durchgestrichen",
+  "emphasis": "Kursiv",
+  "listBullet": "Aufzählungszeichen",
+  "strong": "Fett",
   "@strong": {
     "description": "Strong emphasis"
   },
@@ -1127,11 +1139,12 @@
     "description": "Files list"
   },
   "sortBy": "Sortieren nach",
-  "location": "Standort",
+  "sortByName": "Nach Namen sortieren",
+  "location": "Pfad",
   "whatsNew": "Was ist neu?",
-  "unstar": "Defavorisieren",
-  "star": "Favorisieren",
-  "goUp": "Nach oben",
+  "unstar": "Aus Favoriten entfernen",
+  "star": "Zu Favoriten hinzufügen",
+  "goUp": "Eine Ebene nach oben",
   "created": "Erstellt",
   "@created": {
     "description": "Date property"
@@ -1142,21 +1155,21 @@
   },
   "quickstart": "Schnellstart",
   "noTemplates": "Derzeit sind keine Vorlagen verfügbar",
-  "importCorePack": "Kernpaket importieren",
-  "importCorePackDescription": "Importiere das Core Pack, das alle grundlegenden Assets enthält, die gestartet werden sollen. Dies wird das aktuelle Core Pack überschreiben.",
+  "importCorePack": "Basispaket importieren",
+  "importCorePackDescription": "Importiert das Basispaket mit allen wichtigen Assets für den Einstieg. Dabei wird das vorhandene Basispaket überschrieben.",
   "never": "Nie",
   "@never": {
     "description": "Frequency"
   },
   "onlyOnUpdates": "Nur bei Updates",
   "visibility": "Sichtbarkeit",
-  "captureThumbnail": "Thumbnail aufnehmen",
-  "autoThumbnail": "Miniaturansicht beim Schließen aktualisieren",
-  "autoThumbnailDescription": "Erfassen Sie die letzte aktive Seite, wenn Sie dieses Dokument schließen. Manuell erfassen schaltet dies aus.",
-  "automaticThumbnailFraming": "Automatisches Vorschaubild",
-  "wholePageContent": "Ganzer Seiteninhalt",
-  "lastViewport": "Letzter Viewport",
-  "capturedThumbnail": "Thumbnail erfolgreich erfasst",
+  "captureThumbnail": "Vorschaubild aufnehmen",
+  "autoThumbnail": "Vorschaubild beim Schließen aktualisieren",
+  "autoThumbnailDescription": "Beim Schließen des Dokuments wird die zuletzt aktive Seite als Vorschaubild gespeichert. Wenn Sie ein Vorschaubild manuell aufnehmen, wird diese Funktion deaktiviert.",
+  "automaticThumbnailFraming": "Bildausschnitt für automatische Vorschaubilder",
+  "wholePageContent": "Gesamter Seiteninhalt",
+  "lastViewport": "Letzter Ansichtsbereich",
+  "capturedThumbnail": "Vorschaubild aufgenommen",
   "chooseLabelMode": "Beschriftungsmodus wählen",
   "foreground": "Vordergrund",
   "version": "Version",
@@ -1173,14 +1186,14 @@
   "@arrange": {
     "description": "Arrange menu"
   },
-  "bringToFront": "Nach vorne bringen",
-  "sendToBack": "An zurück senden",
-  "bringForward": "Vorwärts bringen",
-  "sendBackward": "Rückwärts senden",
+  "bringToFront": "In den Vordergrund",
+  "sendToBack": "In den Hintergrund",
+  "bringForward": "Eine Position nach vorne",
+  "sendBackward": "Eine Position nach hinten",
   "rotation": "Drehung",
   "rotationStep": "Drehschritt",
-  "zoomStep": "Zoom-Schritt",
-  "zoomStepDescription": "Die von der Zoom-In und Vergrößerung der Tastaturkürzeln verwendete Betrag. Kontinuierliche Zoom-Gesten verwenden ihre eigene Empfindlichkeitseinstellung.",
+  "zoomStep": "Zoomschritt",
+  "zoomStepDescription": "Legt fest, wie stark die Tastenkürzel zum Vergrößern und Verkleinern den Zoom ändern. Die Empfindlichkeit für stufenlose Zoomgesten lässt sich separat einstellen.",
   "direction": "Richtung",
   "onlyAvailableLargerScreen": "Nur auf größeren Bildschirmen verfügbar",
   "toolbarPosition": "Position der Werkzeugleiste",
@@ -1192,12 +1205,12 @@
     "description": "Rotate action"
   },
   "rotateLeft": "Nach links drehen",
-  "rotateRight": "Rechts drehen",
+  "rotateRight": "Nach rechts drehen",
   "spacer": "Abstandhalter",
   "@spacer": {
     "description": "Spacer element"
   },
-  "navigationRail": "Navigationsschiene",
+  "navigationRail": "Navigationsleiste",
   "@navigationRail": {
     "description": "Show a navigation rail on wider screens"
   },
@@ -1215,11 +1228,11 @@
   },
   "ascending": "Aufsteigend",
   "descending": "Absteigend",
-  "imageScale": "Bildskala",
-  "pdfScale": "PDF-Skala",
-  "svgScale": "SVG-Skala",
+  "imageScale": "Bildskalierung",
+  "pdfScale": "PDF-Skalierung",
+  "svgScale": "SVG-Skalierung",
   "noImageSelected": "Kein Bild ausgewählt",
-  "noSvgSelected": "Keine SVG ausgewählt",
+  "noSvgSelected": "Keine SVG-Datei ausgewählt",
   "select": "Auswählen",
   "@select": {
     "description": "Select action"
@@ -1232,7 +1245,7 @@
   "@texture": {
     "description": "Texture property"
   },
-  "platformTheme": "Plattformdesign",
+  "platformTheme": "Oberflächenlayout",
   "@platformTheme": {
     "description": "Choose whether the app follows the system, desktop, or mobile layout"
   },
@@ -1252,8 +1265,8 @@
   "@pattern": {
     "description": "Pattern property"
   },
-  "sureClose": "Sind Sie sicher, dass Sie das Dokument schließen möchten?",
-  "thereAreUnsavedChanges": "Es gibt ungespeicherte Änderungen",
+  "sureClose": "Möchten Sie das Dokument wirklich schließen?",
+  "thereAreUnsavedChanges": "Es gibt noch nicht gespeicherte Änderungen",
   "page": "Seite",
   "@page": {
     "description": "Page object"
@@ -1263,22 +1276,22 @@
   "@collaboration": {
     "description": "Allow multiple people to edit the same note together"
   },
-  "collaborationOptions": "Kooperationsoptionen",
-  "collaborationOptionsDescription": "Wählen Sie die Standardoptionen für neue Kollaborationssitzungen.",
+  "collaborationOptions": "Optionen für die Zusammenarbeit",
+  "collaborationOptionsDescription": "Wählen Sie die Standardeinstellungen für neue gemeinsame Sitzungen.",
   "saveForCurrentSession": "Für diese Sitzung speichern",
   "saveAsDefault": "Als Standard speichern",
-  "syncToolbar": "Sync-Symbolleiste",
-  "syncToolbarDescription": "Halten Sie die Symbolleiste mit anderen Mitarbeitern synchron.",
+  "syncToolbar": "Werkzeugleiste synchronisieren",
+  "syncToolbarDescription": "Änderungen an der Werkzeugleiste gelten für alle Teilnehmenden.",
   "syncCurrentPage": "Aktuelle Seite synchronisieren",
-  "syncCurrentPageDescription": "Wechseln Sie die Seiten zusammen, so dass jeder auf der gleichen Seite bleibt.",
-  "syncCurrentArea": "Aktueller Bereich synchronisieren",
-  "syncCurrentAreaDescription": "Schalte Flächen zusammen, damit alle im selben Bereich bleiben. Erfordert Synchronisierung der aktuellen Seite.",
-  "showCursor": "Zeige Mitarbeiter Cursors",
-  "showCursorDescription": "Sehen Sie, wo andere Mitarbeiter auf die Leinwand zeigen.",
+  "syncCurrentPageDescription": "Wenn jemand die Seite wechselt, folgen alle Teilnehmenden.",
+  "syncCurrentArea": "Aktuellen Bereich synchronisieren",
+  "syncCurrentAreaDescription": "Wenn jemand den Bereich wechselt, folgen alle Teilnehmenden. Dafür muss die aktuelle Seite synchronisiert werden.",
+  "showCursor": "Zeiger anderer Teilnehmender anzeigen",
+  "showCursorDescription": "Macht die Zeiger anderer Teilnehmender auf der Leinwand sichtbar.",
   "showTemporary": "Live-Vorschau anzeigen",
-  "showTemporaryDescription": "Sehen Sie die Striche und Bearbeitungen anderer Mitarbeiter an, während sie arbeiten, bevor sie fertig sind. Kann die Leistung auf langsameren Geräten oder Verbindungen beeinflussen.",
+  "showTemporaryDescription": "Zeigt Striche und Änderungen anderer Teilnehmender schon während der Bearbeitung. Das kann bei langsamen Geräten oder Verbindungen die Leistung beeinträchtigen.",
   "webRtc": "WebRTC",
-  "webSocket": "Web-Socket",
+  "webSocket": "WebSocket",
   "iceServer": "ICE-Server",
   "port": "Port",
   "@port": {
@@ -1305,7 +1318,7 @@
   "@lasso": {
     "description": "Lasso tool"
   },
-  "hideUI": "UI ausblenden",
+  "hideUI": "Bedienoberfläche ausblenden",
   "density": "Dichte",
   "@density": {
     "description": "Choose how compact the interface should be"
@@ -1314,7 +1327,7 @@
   "@compact": {
     "description": "Density value"
   },
-  "comfortable": "Bequemer",
+  "comfortable": "Komfortabel",
   "standard": "Standard",
   "@standard": {
     "description": "Density value"
@@ -1326,11 +1339,11 @@
   "addElement": "Element hinzufügen",
   "notDefaultConnection": "Keine Standardverbindung",
   "defaultConnection": "Standardverbindung",
-  "hide": "Verstecken",
+  "hide": "Ausblenden",
   "@hide": {
     "description": "Visibility action"
   },
-  "show": "Zeigen",
+  "show": "Anzeigen",
   "@show": {
     "description": "Visibility action"
   },
@@ -1360,16 +1373,16 @@
     "description": "Users list"
   },
   "experiments": "Experimente",
-  "experimentsWarning": "Diese Funktionen sind experimentell und können sich ändern, abbrechen oder verschwinden. Das Aktivieren kann zu Instabilität oder Datenverlust führen. Fahren Sie mit Vorsicht fort. Bitte melden Sie alle Fehler.",
+  "experimentsWarning": "Diese experimentellen Funktionen können sich jederzeit ändern, ausfallen oder entfallen. Sie können die App instabil machen oder zu Datenverlust führen. Verwenden Sie sie mit Vorsicht und melden Sie bitte alle Fehler.",
   "address": "Adresse",
   "@address": {
     "description": "Address property"
   },
   "spreadToPages": "Auf Seiten verteilen",
-  "rootDirectorySpecifiedDescription": "Das Wurzelverzeichnis ist spezifiziert. Alle erweiterten Verzeichnispfade sind relativ zu diesem Verzeichnis. Leer lassen um diesen Verzeichnistyp zu deaktivieren.",
-  "rootDirectoryNotSpecifiedDescription": "Das Wurzelverzeichnis ist nicht spezifiziert. Ein Name ist erforderlich. Alle erweiterten Verzeichnispfade sind absolut. Lassen Sie es leer, um diesen Verzeichnistyp zu deaktivieren.",
+  "rootDirectorySpecifiedDescription": "Ein Basisordner ist festgelegt. Alle Pfade in den erweiterten Einstellungen beziehen sich auf diesen Ordner. Lassen Sie ein Feld leer, um den jeweiligen Ordnertyp zu deaktivieren.",
+  "rootDirectoryNotSpecifiedDescription": "Es ist kein Basisordner festgelegt. Geben Sie einen Namen an und verwenden Sie in den erweiterten Einstellungen absolute Pfade. Lassen Sie ein Feld leer, um den jeweiligen Ordnertyp zu deaktivieren.",
   "unsecureConnectionTitle": "Unsichere Verbindung",
-  "unsecureConnectionMessage": "Die Verbindung ist nicht sicher. Dies kann ein Sicherheitsrisiko sein. Bitte fahren Sie nur fort, wenn Sie der Verbindung vertrauen. Der sha1-Fingerabdruck ist {fingerprint}.",
+  "unsecureConnectionMessage": "Die Verbindung ist unsicher. Fahren Sie nur fort, wenn Sie ihr vertrauen. Der SHA-1-Fingerabdruck lautet {fingerprint}.",
   "@unsecureConnectionMessage": {
     "placeholders": {
       "fingerprint": {
@@ -1379,24 +1392,24 @@
     }
   },
   "continueAnyway": "Trotzdem fortfahren",
-  "zoomControl": "Kamera-Steuerung",
+  "zoomControl": "Zoom- und Drehsteuerung",
   "@zoomControl": {
     "description": "Show zoom controls in the canvas view"
   },
-  "showThumbnails": "Thumbnails anzeigen",
+  "showThumbnails": "Vorschaubilder anzeigen",
   "@showThumbnails": {
     "description": "Show thumbnails for notes in the file list"
   },
-  "showNavigatorPreviews": "Navigator-Vorschau anzeigen",
+  "showNavigatorPreviews": "Vorschaubilder im Navigator anzeigen",
   "@showNavigatorPreviews": {
     "description": "Show cached preview thumbnails in the areas and pages navigators"
   },
-  "showNavigatorPreviewsDescription": "Zeige zwischengespeicherte Vorschaubilder in den Bereichen und Seitennavigatoren",
+  "showNavigatorPreviewsDescription": "Zeigt zwischengespeicherte Vorschaubilder für Bereiche und Seiten im Navigator.",
   "highContrast": "Hoher Kontrast",
   "@highContrast": {
     "description": "Use stronger contrast in the app theme"
   },
-  "shouldANumber": "Dieser Wert sollte eine gültige Zahl sein",
+  "shouldANumber": "Geben Sie eine gültige Zahl ein",
   "createAreas": "Bereiche erstellen",
   "autosave": "Automatisches Speichern",
   "@autosave": {
@@ -1406,7 +1419,7 @@
   "@invert": {
     "description": "Invert action"
   },
-  "operations": "Operationen",
+  "operations": "Aktionen",
   "medium": "Mittel",
   "@medium": {
     "description": "Size value"
@@ -1421,11 +1434,11 @@
   },
   "addAll": "Alle hinzufügen",
   "onlyCurrentPage": "Nur aktuelle Seite",
-  "smoothNavigation": "Glatte Navigation",
+  "smoothNavigation": "Flüssige Navigation",
   "@smoothNavigation": {
     "description": "Reduce the amount of rendering work while navigating"
   },
-  "edgePanAreaSwitching": "Kantenschaltfläche umschalten",
+  "edgePanAreaSwitching": "Bereich am Rand der Leinwand wechseln",
   "@edgePanAreaSwitching": {
     "description": "Switch areas when you pan near the edge of the canvas"
   },
@@ -1438,7 +1451,7 @@
   "@inline": {
     "description": "Inline position"
   },
-  "toolbarRows": "Zeilen der Symbolleiste",
+  "toolbarRows": "Zeilen der Werkzeugleiste",
   "@toolbarRows": {
     "description": "Set how many rows the toolbar can use"
   },
@@ -1454,7 +1467,7 @@
   },
   "selectAll": "Alles auswählen",
   "overrideTools": "Werkzeuge überschreiben",
-  "hideCursorWhileDrawing": "Cursor während Zeichnung ausblenden",
+  "hideCursorWhileDrawing": "Mauszeiger beim Zeichnen ausblenden",
   "@hideCursorWhileDrawing": {
     "description": "Hide the mouse cursor while drawing"
   },
@@ -1463,7 +1476,7 @@
   "@install": {
     "description": "Install action"
   },
-  "deselect": "Abwählen",
+  "deselect": "Auswahl aufheben",
   "changeCollection": "Sammlung ändern",
   "collections": "Sammlungen",
   "fullSelection": "Vollständige Auswahl",
@@ -1486,11 +1499,11 @@
   "@merge": {
     "description": "Merge action"
   },
-  "up": "Hoch",
+  "up": "Nach oben",
   "@up": {
     "description": "Direction"
   },
-  "down": "Runter",
+  "down": "Nach unten",
   "@down": {
     "description": "Direction"
   },
@@ -1507,34 +1520,34 @@
       }
     }
   },
-  "colorToolbar": "Farb-Werkzeugleiste",
+  "colorToolbar": "Farbleiste",
   "yesButShowButtons": "Ja, aber Schaltflächen anzeigen",
-  "optionsPanelPosition": "Position des Optionen-Panels",
-  "hideDuration": "Dauer ausblenden",
+  "optionsPanelPosition": "Position der Werkzeugoptionen",
+  "hideDuration": "Ausblenddauer",
   "animation": "Animation",
   "performance": "Leistung",
-  "performanceDescription": "Optimiert für Geschwindigkeit und Speicherauslastung. Nur der sichtbare Teil der Notiz wird in das Bild gebacken.",
-  "normalDescription": "Balanciert Qualität und Performance. Bietet ein Bild, das das 1,5 Mal so viel wie der sichtbare Bereich abdeckt, und sorgt beim Scrollen für glattere Übergänge.",
+  "performanceDescription": "Für schnelles Arbeiten bei geringem Speicherverbrauch wird nur der sichtbare Teil der Notiz als Bild zwischengespeichert.",
+  "normalDescription": "Kompromiss zwischen Qualität und Leistung. Für flüssigeres Scrollen wird das 1,5-Fache des sichtbaren Bereichs als Bild zwischengespeichert.",
   "high": "Hoch",
-  "highDescription": "Maximiert die Qualität auf Kosten der Leistung. Fügt ein Bild ein, das das 2fache des sichtbaren Bereichs abdeckt, wodurch auch beim schnellen Scrollen oder Zoomen eine nahtlose Darstellung gewährleistet wird.",
+  "highDescription": "Höchste Qualität auf Kosten der Leistung. Für eine flüssige Darstellung auch beim schnellen Scrollen oder Zoomen wird das Doppelte des sichtbaren Bereichs als Bild zwischengespeichert.",
   "extendedSliderRange": "Erweiterter Bereich",
-  "imageCacheSize": "Bildcache Größe",
-  "imageCacheSizeDescription": "Begrenzt den Arbeitsspeicher, der verwendet wird, um Bilder pro Dokument zu cachen. Ein größerer Cache kann das Scrollen flüssiger machen. Automatisch verwendet den RAM des Geräts, um ein Limit festzulegen.",
-  "renderResolution": "Render-Auflösung",
+  "imageCacheSize": "Größe des Bildcaches",
+  "imageCacheSizeDescription": "Begrenzt den Arbeitsspeicher für zwischengespeicherte Bilder pro Dokument. Ein größerer Cache kann das Scrollen flüssiger machen. Bei „Automatisch“ richtet sich die Grenze nach dem Arbeitsspeicher Ihres Geräts.",
+  "renderResolution": "Renderauflösung",
   "translate": "Übersetzen",
   "@translate": {
     "description": "Translate action"
   },
   "unencrypted": "Unverschlüsselt",
   "encrypted": "Verschlüsselt",
-  "encryptDocumentMessage": "Klicken, um das Dokument zu verschlüsseln",
+  "encryptDocumentMessage": "Zum Verschlüsseln des Dokuments klicken",
   "unencryptDocumentMessage": "Zum Entschlüsseln des Dokuments klicken",
-  "unencrypt": "Unverschlüsseln",
+  "unencrypt": "Entschlüsseln",
   "encrypt": "Verschlüsseln",
-  "encryptWarning": "Dies verschlüsselt das Dokument. Sie müssen das Passwort speichern, um es zu entschlüsseln.",
-  "unencryptWarning": "Dies wird das Dokument unverschlüsseln. Das Passwort wird entfernt und jeder mit Zugriff kann es öffnen.",
+  "encryptWarning": "Das Dokument wird verschlüsselt. Merken Sie sich das Passwort. Sie benötigen es zum Entschlüsseln.",
+  "unencryptWarning": "Das Dokument wird entschlüsselt und das Passwort entfernt. Danach können alle, die Zugriff auf die Datei haben, das Dokument öffnen.",
   "confirmPassword": "Passwort bestätigen",
-  "passwordMismatch": "Passwörter stimmen nicht überein",
+  "passwordMismatch": "Die Passwörter stimmen nicht überein",
   "action": "Aktion",
   "@action": {
     "description": "Action property"
@@ -1547,16 +1560,16 @@
   "end": "Ende",
   "radius": "Radius",
   "focalPoint": "Brennpunkt",
-  "useOffCenterStartPoint": "Off-Center-Startpunkt verwenden",
-  "focal": "Focal",
-  "focalRadius": "Focal radius",
+  "useOffCenterStartPoint": "Startpunkt außerhalb der Mitte verwenden",
+  "focal": "Position des Brennpunkts",
+  "focalRadius": "Brennpunktradius",
   "colorStops": "Farbstopps",
-  "addStop": "Stopp hinzufügen",
+  "addStop": "Farbstopp hinzufügen",
   "positionDependent": "Positionsabhängig",
   "flipHorizontal": "Horizontal spiegeln",
   "flipVertical": "Vertikal spiegeln",
   "grayscale": "Graustufen",
-  "moveOnGesture": "Verschieben bei Geste",
+  "moveOnGesture": "Mit Gesten verschieben",
   "exportAllFiles": "Alle Dateien exportieren",
   "restoreSettingsFromFile": "Einstellungen aus Datei wiederherstellen",
   "resetAllSettings": "Alle Einstellungen zurücksetzen",
@@ -1565,9 +1578,9 @@
   "@barcode": {
     "description": "Barcode object"
   },
-  "barcodeType": "Barcode-Typ",
+  "barcodeType": "Barcodetyp",
   "qrCode": "QR-Code",
-  "dataMatrix": "Datenmatrix",
+  "dataMatrix": "Data Matrix",
   "code128": "Code 128",
   "defaultUserName": "Benutzer {index}",
   "@defaultUserName": {
@@ -1578,52 +1591,52 @@
       }
     }
   },
-  "moveLeft": "Nach links",
-  "moveRight": "Nach rechts",
-  "bundledPacks": "Gebündelte Pakete",
+  "moveLeft": "Nach links verschieben",
+  "moveRight": "Nach rechts verschieben",
+  "bundledPacks": "Eingebettete Pakete",
   "component": "Komponente",
   "@component": {
     "description": "Component object"
   },
   "selectComponent": "Komponente auswählen",
-  "bundlePackInDocument": "Paket in Dokument bündeln",
-  "bundledPacksDescription": "Gebündelte Pakete sind im Dokument enthalten und werden nur verwendet, um sie mit dem Dokument zu teilen. Assets können nur im Dokument verwendet werden, wenn das Paket installiert ist. Pakete können mit einem Klick installiert werden.",
-  "fillAlpha": "Alpha füllen",
+  "bundlePackInDocument": "Paket ins Dokument einbetten",
+  "bundledPacksDescription": "Eingebettete Pakete werden zusammen mit dem Dokument weitergegeben. Um die enthaltenen Assets im Dokument zu verwenden, installieren Sie das jeweilige Paket mit einem Klick darauf.",
+  "fillAlpha": "Deckkraft der Füllung",
   "packagedFile": "Gepackte Datei",
-  "rawFile": "Rohdatei",
-  "webSocketDescription": "Ihr Gerät beherbergt den Server, so dass Mitarbeiter nur über dasselbe Netzwerk oder von überall aus beitreten können, wenn Sie den Port auf Ihrem Router weiterleiten.",
-  "swampDescription": "Ihre Nachrichten werden über einen sicheren Server mit Ende-zu-Ende-Verschlüsselung weitergeleitet. Eine Sump-Server-Adresse wird benötigt, um eine Sitzung zu erstellen.",
-  "swampAccessToken": "Sumpf-Zugriffstoken",
-  "swampTokenRequired": "Sumpf-Zugriffstoken erforderlich",
+  "rawFile": "Textbasierte Datei",
+  "webSocketDescription": "Der Server läuft auf Ihrem Gerät. Andere können im selben Netzwerk beitreten. Wenn Sie am Router eine Portweiterleitung einrichten, ist der Beitritt auch von außerhalb möglich.",
+  "swampDescription": "Ihre Nachrichten werden Ende-zu-Ende-verschlüsselt über einen sicheren Relay-Server weitergeleitet. Zum Erstellen einer Sitzung benötigen Sie die Adresse eines Swamp-Servers.",
+  "swampAccessToken": "Swamp-Zugriffstoken",
+  "swampTokenRequired": "Swamp-Zugriffstoken erforderlich",
   "swampRememberToken": "Token für diesen Server merken",
-  "swampTokenStorageFailed": "Das gespeicherte Sumpf-Zugriffstoken konnte nicht aktualisiert werden.",
-  "createRawNote": "Erstellen Sie Rohnotiz",
+  "swampTokenStorageFailed": "Das gespeicherte Swamp-Zugriffstoken konnte nicht aktualisiert werden.",
+  "createRawNote": "Textbasierte Notiz erstellen",
   "polygon": "Polygon",
   "@polygon": {
     "description": "Polygon shape"
   },
-  "finishShape": "Form beenden",
-  "submit": "Absenden",
+  "finishShape": "Form schließen",
+  "submit": "Offen übernehmen",
   "@submit": {
     "description": "Submit action"
   },
-  "math": "Mathe",
+  "math": "Mathematik",
   "@math": {
     "description": "Math tool"
   },
-  "ignorePressure": "Ignoriere Druck",
+  "ignorePressure": "Stiftdruck ignorieren",
   "@ignorePressure": {
     "description": "Choose how stylus pressure is handled"
   },
-  "ignoreFirstPressureDescription": "Ignoriert die erste Drucklesung, die auf einigen Stilen ungenau sein kann.",
-  "ignorePressureNeverDescription": "Verwendet jeden Druckausdruck aus dem Stil.",
-  "ignorePressureAlwaysDescription": "Ignoriert Druck und behandelt die Stylus als vollpresst.",
+  "ignoreFirstPressureDescription": "Ignoriert den ersten Druckwert, da dieser bei manchen Eingabestiften ungenau sein kann.",
+  "ignorePressureNeverDescription": "Verwendet alle Druckwerte des Eingabestifts.",
+  "ignorePressureAlwaysDescription": "Ignoriert den gemessenen Stiftdruck und verwendet immer den maximalen Druckwert.",
   "temporary": "Temporär",
-  "simpleToolbarVisibility": "Einfache Symbolleiste Sichtbarkeit",
+  "simpleToolbarVisibility": "Sichtbarkeit der vereinfachten Werkzeugleiste",
   "@simpleToolbarVisibility": {
     "description": "Choose when the simplified toolbar is shown"
   },
-  "autosaveDelay": "Verzögerung für automatisches Speichern",
+  "autosaveDelay": "Verzögerung beim automatischen Speichern",
   "@autosaveDelay": {
     "description": "Wait time before delayed autosave runs"
   },
@@ -1631,36 +1644,36 @@
   "@saved": {
     "description": "Save status"
   },
-  "saving": "Speichern...",
+  "saving": "Wird gespeichert …",
   "@saving": {
     "description": "Save status"
   },
-  "readOnly": "Nur lesen",
+  "readOnly": "Schreibgeschützt",
   "saveDelayed": "Speichern verzögert",
   "unsaved": "Nicht gespeichert",
   "@unsaved": {
     "description": "Save status"
   },
-  "pdfEmptyDescription": "Derzeit gibt es keine Bereiche zu exportieren. Bitte wählen Sie mindestens einen Bereich mit der Plus-Taste in der oberen rechten Ecke aus oder fügen Sie alle Bereiche von der aktuellen Seite oder vom gesamten unten stehenden Dokument hinzu.",
+  "pdfEmptyDescription": "Es sind noch keine Bereiche für den Export ausgewählt. Wählen Sie über das Pluszeichen oben rechts mindestens einen Bereich aus oder fügen Sie unten alle Bereiche der aktuellen Seite oder des gesamten Dokuments hinzu.",
   "densityMaximize": "Maximieren",
   "@densityMaximize": {
     "description": "Density value"
   },
-  "customizeShortcuts": "Verknüpfungen anpassen",
+  "customizeShortcuts": "Kurzbefehle anpassen",
   "clickToSave": "Zum Speichern klicken",
   "toolbars": "Werkzeugleisten",
   "logs": "Protokolle",
-  "ruledSimple": "Einfaches Rudern",
-  "ruledSimpleDark": "Beherrschtes einfaches Dunkel",
-  "quadSimple": "Einfach quad",
-  "quadSimpleDark": "Vierfache Dunkelheit",
-  "redLinedRuled": "Rot gesäumt",
-  "redLinedRuledDark": "Rot gestreift beherrscht dunkel",
-  "redLinedQuad": "Rot gesäumtes Quadrat",
-  "redLinedQuadDark": "Rot gesäumtes Viertel dunkel",
+  "ruledSimple": "Einfach liniert",
+  "ruledSimpleDark": "Einfach liniert (dunkel)",
+  "quadSimple": "Einfach kariert",
+  "quadSimpleDark": "Einfach kariert (dunkel)",
+  "redLinedRuled": "Liniert mit rotem Rand",
+  "redLinedRuledDark": "Liniert mit rotem Rand (dunkel)",
+  "redLinedQuad": "Kariert mit rotem Rand",
+  "redLinedQuadDark": "Kariert mit rotem Rand (dunkel)",
   "noItemSelected": "Kein Element ausgewählt",
   "areaAsInitial": "Bereich als Ausgangsansicht öffnen",
-  "swap": "Tausch",
+  "swap": "Tauschen",
   "@swap": {
     "description": "Two elements swap their positions"
   },
@@ -1676,12 +1689,12 @@
   "exportAsSvgShortcut": "Als SVG exportieren",
   "changePathShortcut": "Pfad ändern",
   "fullScreenShortcut": "Vollbild",
-  "doublePressAction": "Doppeltes Drücken",
-  "triplePressAction": "Dreifach Drücken Aktion",
-  "twoFingerTap": "Zwei-Finger-Tippen",
-  "threeFingerTap": "Dreifinger tippen",
-  "longPress": "Lange drücken",
-  "toolNumber": "{number}",
+  "doublePressAction": "Aktion bei zweimaligem Drücken",
+  "triplePressAction": "Aktion bei dreimaligem Drücken",
+  "twoFingerTap": "Mit zwei Fingern tippen",
+  "threeFingerTap": "Mit drei Fingern tippen",
+  "longPress": "Gedrückt halten",
+  "toolNumber": "Werkzeug {number}",
   "@toolNumber": {
     "placeholders": {
       "number": {
@@ -1689,26 +1702,26 @@
       }
     }
   },
-  "holdShortcuts": "Tastenkürzel halten",
-  "holdShortcutsDescription": "Halte eine Taste um vorübergehend zu einem anderen Werkzeug zu wechseln. Wenn die Taste losgelassen wird, schaltet er zurück zum vorherigen Werkzeug.",
-  "key": "Schlüssel",
-  "bringMovedElementsToFront": "Bewege Elemente nach vorne",
+  "holdShortcuts": "Kurzbefehle durch Gedrückthalten",
+  "holdShortcutsDescription": "Halten Sie eine Taste gedrückt, um vorübergehend zu einem anderen Werkzeug zu wechseln. Beim Loslassen ist wieder das vorherige Werkzeug aktiv.",
+  "key": "Taste",
+  "bringMovedElementsToFront": "Verschobene Elemente in den Vordergrund holen",
   "addTool": "Werkzeug hinzufügen",
   "nextPage": "Nächste Seite",
   "previousPage": "Vorherige Seite",
-  "persistenceDocumentStates": "Persistente Dokumentstatus",
-  "persistentStatesEnabled": "Aktiviere persistente Dokumentstatus",
+  "persistenceDocumentStates": "Gespeicherte Dokumentzustände",
+  "persistentStatesEnabled": "Dokumentzustände speichern",
   "persistentStateCurrentPage": "Aktuelle Seite",
-  "persistentStateViewport": "Ansichtsposition und Zoom",
+  "persistentStateViewport": "Position und Zoom des Ansichtsbereichs",
   "persistentStateSelectedTool": "Ausgewähltes Werkzeug",
-  "persistentStateMaxRecords": "Maximal gespeicherte Datensätze",
-  "persistentStateDeleteOlderThanDays": "Datensätze löschen älter als Tage",
+  "persistentStateMaxRecords": "Maximale Anzahl gespeicherter Datensätze",
+  "persistentStateDeleteOlderThanDays": "Aufbewahrungsdauer in Tagen",
   "persistentStateCleanup": "Gespeicherte Zustände bereinigen",
-  "persistentStateCleanupDescription": "Lösche Datensätze, die älter als die oben genannten Grenzen sind",
-  "persistentStateCleanupInProgress": "Bereinigen...",
+  "persistentStateCleanupDescription": "Löscht Datensätze, die die oben festgelegten Grenzwerte überschreiten.",
+  "persistentStateCleanupInProgress": "Wird bereinigt …",
   "persistentStateDefaultLocks": "Standardsperren",
-  "persistentStateDefaultLocksDescription": "Diese Sperren anwenden, wenn ein Dokument keinen gespeicherten Status hat",
-  "persistentStateCleanupFeedback": "{locations, plural, =1{Bereinigt 1 Speicherort} other{Bereinigt {locations} Speicherstandorte}}; {records, plural, =1{entfernte 1 Datensatz} other{entfernt! {records} Datensätze}}.",
+  "persistentStateDefaultLocksDescription": "Wendet diese Sperren an, wenn für das Dokument kein Zustand gespeichert ist.",
+  "persistentStateCleanupFeedback": "{locations, plural, =1{1 Speicherort bereinigt} other{{locations} Speicherorte bereinigt}}. {records, plural, =1{1 Datensatz entfernt} other{{records} Datensätze entfernt}}.",
   "@persistentStateCleanupFeedback": {
     "placeholders": {
       "locations": {
@@ -1719,102 +1732,103 @@
       }
     }
   },
-  "autosaveEnabledDescription": "Speichert die Änderungen automatisch, während Sie arbeiten.",
-  "autosaveDelayedDescription": "Ändert sich automatisch nach der ausgewählten Verzögerung.",
-  "autosaveShowButtonDescription": "Speichert automatisch und hält auch den Speicherknopf sichtbar.",
-  "autosaveDisabledDescription": "Speichert nur, wenn Sie den Speicherbefehl verwenden.",
-  "hideCursorWhileDrawingDescription": "Versteckt den Mauszeiger während des Zeichnens, so dass er den Strich nicht überdeckt.",
-  "onStartupHomeScreenDescription": "Öffnet den Startbildschirm beim Start von Butterfly.",
-  "onStartupLastNoteDescription": "Öffnet die zuletzt verwendete Notiz beim Start von Schmetterling.",
-  "onStartupNewNoteDescription": "Erstellt eine neue Notiz, wenn Butterfly beginnt.",
+  "webManualSaveDescription": "Speichern Sie lokale Notizen in der Web-App von Hand. Das automatische Speichern ist deaktiviert, weil der Speichervorgang die Bearbeitung kurz unterbrechen kann.",
+  "autosaveEnabledDescription": "Speichert Änderungen während der Arbeit automatisch.",
+  "autosaveDelayedDescription": "Speichert Änderungen nach der eingestellten Verzögerung automatisch.",
+  "autosaveShowButtonDescription": "Speichert automatisch und lässt die Schaltfläche zum Speichern sichtbar.",
+  "autosaveDisabledDescription": "Speichert nur, wenn Sie den Speicherbefehl ausführen.",
+  "hideCursorWhileDrawingDescription": "Blendet den Mauszeiger beim Zeichnen aus, damit er den Strich nicht verdeckt.",
+  "onStartupHomeScreenDescription": "Zeigt beim Start von Butterfly den Startbildschirm an.",
+  "onStartupLastNoteDescription": "Öffnet beim Start von Butterfly die zuletzt verwendete Notiz erneut.",
+  "onStartupNewNoteDescription": "Erstellt beim Start von Butterfly eine neue Notiz.",
   "floatingEditor": "Schwebender Editor",
-  "floatingEditorDescription": "Schwimmt den Editor über die Leinwand auf großen Bildschirmen.",
-  "smoothNavigationDescription": "Durch die Vereinfachung der Leinwand während der Bewegung fühlt sich das Vergrößern glatter an.",
-  "edgePanAreaSwitchingDescription": "Wechselt zu einem benachbarten Gebiet, wenn Sie am Rand der Leinwand schwenken.",
-  "collaborationDescription": "Erlaubt mehreren Personen die gleiche Notiz in Echtzeit zu bearbeiten.",
-  "verbose": "Verbose",
-  "showVerboseLogsDescription": "Enthält detaillierte Diagnosemeldungen in der Protokollansicht und Konsole. Diese Nachrichten können helfen, wenn ein Problem behoben wird.",
-  "bringMovedElementsToFrontDescription": "Platziert ein Element über sich überlappende Elemente, nachdem Sie es verschoben haben.",
-  "persistenceDocumentStatesDescription": "Legt fest, welche Teile Ihres Arbeitsbereiches sich für jede Notiz wie die aktuelle Seite, den Zoom und das ausgewählte Werkzeug merkt.",
-  "persistentStatesEnabledDescription": "Dokumenten-Statusinformationen zwischen App-Sitzungen speichern",
-  "persistentStateCurrentPageDescription": "Die aktuelle Seite beim erneuten Öffnen einer Datei merken",
-  "persistentStateViewportDescription": "Speichere die Position, den Zoomfaktor und die Drehung des Ansichtsfensters für jede Seite",
-  "persistentStateSelectedToolDescription": "Ausgewähltes Werkzeug beim Wiederöffnen einer Datei merken",
-  "persistentStateLocksDescription": "Sperreinstellungen beim erneuten Öffnen einer Datei merken",
-  "persistentStateNavigatorDescription": "Navigator-Status beim Wiederöffnen einer Datei merken",
-  "persistentStateLayersDescription": "Beim erneuten Öffnen einer Datei den Layer-Panel-Status merken",
-  "persistentStateAreasDescription": "Beim erneuten Öffnen einer Datei den Status des Bereichs merken",
+  "floatingEditorDescription": "Zeigt die Bedienelemente des Editors auf breiten Bildschirmen schwebend über der Leinwand an.",
+  "smoothNavigationDescription": "Vereinfacht die Darstellung der Leinwand beim Verschieben und Zoomen, damit die Bewegung flüssiger wirkt.",
+  "edgePanAreaSwitchingDescription": "Wechselt zum benachbarten Bereich, wenn Sie die Ansicht am Rand der Leinwand verschieben.",
+  "collaborationDescription": "Mehrere Personen können dieselbe Notiz gemeinsam in Echtzeit bearbeiten.",
+  "verbose": "Ausführlich",
+  "showVerboseLogsDescription": "Zeigt in der Protokollansicht und der Konsole ausführliche Diagnosemeldungen an, die bei der Fehlersuche helfen können.",
+  "bringMovedElementsToFrontDescription": "Legt verschobene Elemente vor alle anderen Elemente, mit denen sie sich überlappen.",
+  "persistenceDocumentStatesDescription": "Legt fest, was sich Butterfly für jede Notiz merkt, etwa die aktuelle Seite, den Zoom und das ausgewählte Werkzeug.",
+  "persistentStatesEnabledDescription": "Speichert den Dokumentzustand über das Schließen der App hinaus.",
+  "persistentStateCurrentPageDescription": "Öffnet die Datei wieder auf der zuletzt angezeigten Seite.",
+  "persistentStateViewportDescription": "Speichert Position, Zoom und Drehung des Ansichtsbereichs für jede Seite.",
+  "persistentStateSelectedToolDescription": "Aktiviert beim erneuten Öffnen der Datei das zuletzt ausgewählte Werkzeug.",
+  "persistentStateLocksDescription": "Stellt beim erneuten Öffnen der Datei die Sperreinstellungen wieder her.",
+  "persistentStateNavigatorDescription": "Stellt beim erneuten Öffnen der Datei den Zustand des Navigators wieder her.",
+  "persistentStateLayersDescription": "Stellt beim erneuten Öffnen der Datei den Zustand der Ebenenübersicht wieder her.",
+  "persistentStateAreasDescription": "Stellt beim erneuten Öffnen der Datei den Zustand der Bereichsübersicht wieder her.",
   "persistentStateAutoThumbnail": "Automatische Vorschaubilder",
-  "persistentStateAutoThumbnailDescription": "Zeige den Umschalter pro Dokument und erlaube Thumbnails beim Schließen von Dokumenten zu aktualisieren",
-  "persistentStateMaxRecordsDescription": "Maximal so viele gespeicherte Zustände pro Datei behalten",
-  "persistentStateDeleteOlderThanDaysDescription": "Gespeicherte Status löschen älter als diese Tage",
-  "contentViewportDescription": "Begrenzt, wie weit Sie vom Inhalt Ihrer Notiz abweichen können.",
-  "limitViewportPositiveDescription": "Haltet die Leinwand rechts und unter ihrem Ausgangspunkt.",
-  "startInFullScreenDescription": "Öffnet Butterfly im Vollbildmodus wenn unterstützt.",
-  "designDescription": "Ändert den gesamten visuellen Stil von Butterfly ohne zu ändern, ob die App helle oder dunkle Farben verwendet.",
-  "platformThemeDescription": "Lässt Sie das Desktop- oder mobile Layout anstelle des Layouts Butterfly normalerweise für Ihr Gerät wählen.",
-  "densityDescription": "Ändert den Abstand und die Größe der Interface-Elemente. Es ändert nicht die Größe Ihres Notizinhalts.",
-  "highContrastDescription": "Verwendet stärkere Farbunterschiede, um Steuerelemente und Text leichter zu unterscheiden.",
-  "nativeTitleBarDescription": "Verwendet die Standard-Titelleiste Ihres Betriebssystems anstelle der benutzerdefinierten Titelleiste von Butterfly.",
-  "propertiesDescription": "Wählt, wo das Panel für die Bearbeitung des ausgewählten Werkzeugs oder Elements erscheint.",
-  "navigationRailDescription": "Zeigt eine permanente Navigationsleiste auf großen Bildschirmen für einen schnelleren Zugriff auf App-Sektionen.",
+  "persistentStateAutoThumbnailDescription": "Fügt jedem Dokument einen Schalter hinzu, um das Vorschaubild beim Schließen automatisch zu aktualisieren.",
+  "persistentStateMaxRecordsDescription": "Begrenzt die Anzahl der gespeicherten Zustände pro Datei.",
+  "persistentStateDeleteOlderThanDaysDescription": "Löscht gespeicherte Zustände nach Ablauf der Aufbewahrungsdauer.",
+  "contentViewportDescription": "Begrenzt, wie weit Sie die Ansicht über den Inhalt Ihrer Notiz hinaus verschieben können.",
+  "limitViewportPositiveDescription": "Beschränkt die Leinwand auf den Bereich rechts und unterhalb des Ausgangspunkts.",
+  "startInFullScreenDescription": "Öffnet Butterfly im Vollbildmodus, sofern Ihr Gerät dies unterstützt.",
+  "designDescription": "Ändert das Erscheinungsbild von Butterfly. Der helle oder dunkle Farbmodus bleibt erhalten.",
+  "platformThemeDescription": "Wählen Sie das Desktop- oder Mobillayout anstelle des automatisch für Ihr Gerät gewählten Layouts.",
+  "densityDescription": "Ändert die Größe und die Abstände der Bedienelemente. Die Größe des Notizinhalts bleibt gleich.",
+  "highContrastDescription": "Verstärkt den Farbkontrast, damit Texte und Bedienelemente leichter zu erkennen sind.",
+  "nativeTitleBarDescription": "Verwendet die Standardtitelleiste Ihres Betriebssystems anstelle der Titelleiste von Butterfly.",
+  "propertiesDescription": "Legt fest, wo Sie die Eigenschaften des ausgewählten Werkzeugs oder Elements bearbeiten können.",
+  "navigationRailDescription": "Zeigt auf breiten Bildschirmen dauerhaft eine Navigationsleiste für den schnellen Wechsel zwischen den Bereichen der App an.",
   "optionsPanelPositionDescription": "Legt fest, ob Werkzeugoptionen über oder unter der Leinwand erscheinen.",
-  "simpleToolbarVisibilityDescription": "Legt fest, wenn die kleinere, vereinfachte Symbolleiste beim Bearbeiten einer Notiz erscheint.",
-  "penOnlyInputDescription": "Vermeiden Sie versehentliche Markierungen von Hand oder Maus, indem Sie auswählen, wann nur Stift-Eingaben gezogen werden können.",
-  "showPenOnlyToggleDescription": "Zeigt einen schnellen Stil-Nur-Schalter im Editor, nachdem Butterfly einen Stylus erkennt.",
-  "ignorePressureDescription": "Steuert, ob Stift Druck den Haken ändert und arbeitet um ungenaue Druckmessungen von einigen Stieflächen herum.",
-  "moveOnGestureDescription": "Lassen Sie uns Multi-Touch-Gesten die Leinwand bewegen, anstatt mit Notizinhalt zu interagieren.",
-  "spreadPagesDescription": "Splits mehrseitige Importe über separate Notizseiten statt alles auf einer Seite zu platzieren.",
-  "shear": "Scherz",
-  "resetRotation": "Rotation zurücksetzen",
-  "temporaryOnMobile": "Temporär auf dem Handy",
-  "cameraControlsVisibilityDescription": "Zoom- und Rotationssteuerung temporär auf dem Handy anzeigen, ausblenden, vorübergehend auf allen Geräten anzeigen oder immer anzeigen. Temporäre Steuerelemente verblassen nach 5 Sekunden ohne Zoomen, Drehen oder Interaktion mit den Steuerelementen.",
-  "zoomPanelControls": "Kamera steuert Layout",
-  "zoomPanelControlsDescription": "Zeige Schieberegler, Textfelder und Schaltflächen unabhängig für Zoomen und Drehen. Deselektieren Sie alle Optionen, um nur die Reset-Buttons zu behalten.",
-  "zoomPanelFull": "Komplett (Schieberegler, Textfeld und Schaltfläche)",
-  "zoomPanelSliderInput": "Slider und Textfeld",
-  "zoomPanelSlider": "Slider",
+  "simpleToolbarVisibilityDescription": "Legt fest, wann die kleinere, vereinfachte Werkzeugleiste beim Bearbeiten einer Notiz erscheint.",
+  "penOnlyInputDescription": "Legen Sie fest, wann Sie nur mit dem Eingabestift zeichnen können. So vermeiden Sie versehentliche Striche mit der Hand oder der Maus.",
+  "showPenOnlyToggleDescription": "Zeigt im Editor einen Schalter für „Nur Stifteingabe“ an, sobald Butterfly einen Eingabestift erkennt.",
+  "ignorePressureDescription": "Legt fest, ob der Stiftdruck den Strich beeinflusst. So lassen sich ungenaue Druckwerte mancher Eingabestifte ausgleichen.",
+  "moveOnGestureDescription": "Mit mehreren Fingern verschieben Sie die Leinwand, ohne den Inhalt der Notiz zu bearbeiten.",
+  "spreadPagesDescription": "Verteilt beim Import die Seiten eines mehrseitigen Dokuments auf einzelne Seiten der Notiz.",
+  "shear": "Scherwinkel",
+  "resetRotation": "Drehung zurücksetzen",
+  "temporaryOnMobile": "Vorübergehend auf Mobilgeräten",
+  "cameraControlsVisibilityDescription": "Die Zoom- und Drehsteuerung lässt sich dauerhaft ein- oder ausblenden. Sie können sie auch vorübergehend anzeigen lassen, entweder auf allen Geräten oder nur auf Mobilgeräten. Dann verschwindet sie nach 5 Sekunden, wenn Sie weder zoomen noch drehen oder die Steuerung bedienen.",
+  "zoomPanelControls": "Bedienelemente für Zoom und Drehung",
+  "zoomPanelControlsDescription": "Wählen Sie für Zoom und Drehung beliebige Kombinationen aus Schiebereglern, Textfeldern und Schaltflächen. Ohne Auswahl bleiben nur die Schaltflächen zum Zurücksetzen sichtbar.",
+  "zoomPanelFull": "Alle (Schieberegler, Textfeld und Schaltflächen)",
+  "zoomPanelSliderInput": "Schieberegler und Textfeld",
+  "zoomPanelSlider": "Schieberegler",
   "zoomPanelInputButtons": "Textfeld und Schaltflächen",
   "zoomPanelInput": "Textfeld",
-  "zoomPanelButtons": "Tasten",
+  "zoomPanelButtons": "Schaltflächen",
   "zoomPanelResetOnly": "Nur zurücksetzen",
-  "rotationDisplay": "Drehanzeige",
-  "rotationDisplayDescription": "Wählen Sie, wann die Rotationszeile oberhalb des Zooms erscheint. Dies ändert keine Rotationsgesten oder Verknüpfungen.",
-  "whenRotated": "Wenn gedreht",
-  "hidden": "Hidden",
+  "rotationDisplay": "Anzeige des Drehwinkels",
+  "rotationDisplayDescription": "Wählen Sie, wann die Steuerung für die Drehung über der Zoomsteuerung erscheint. Gesten und Kurzbefehle zum Drehen bleiben unverändert.",
+  "whenRotated": "Bei gedrehter Leinwand",
+  "hidden": "Ausgeblendet",
   "rotateCanvasByDragging": "Leinwand durch Ziehen drehen",
   "proportionalResizing": "Proportionale Größenänderung",
   "keepAspectRatio": "Seitenverhältnis beibehalten",
-  "scaleStrokeWidths": "Strike Breite skalieren",
+  "scaleStrokeWidths": "Strichbreiten skalieren",
   "currentView": "Aktuelle Ansicht",
-  "images": "Images",
+  "images": "Bilder",
   "exportAs": "Exportieren als",
   "moreOptions": "Weitere Optionen",
-  "saveExportSelection": "Aktuelle Auswahl speichern…",
-  "managePresets": "Voreinstellungen verwalten…",
+  "saveExportSelection": "Aktuelle Auswahl speichern …",
+  "managePresets": "Voreinstellungen verwalten …",
   "addExport": "Export hinzufügen",
-  "noExportItems": "Seiten oder Bereiche zum Exportieren hinzufügen.",
+  "noExportItems": "Fügen Sie Seiten oder Bereiche zum Exportieren hinzu.",
   "collapsePreview": "Vorschau einklappen",
-  "expandPreview": "Vorschau erweitern",
-  "exportRegion": "Region",
-  "exportItems": "Artikel exportieren",
+  "expandPreview": "Vorschau ausklappen",
+  "exportRegion": "Ausschnitt",
+  "exportItems": "Auswahl für den Export",
   "vectorAndPdf": "Vektor & PDF",
   "otherImages": "Andere Bilder",
   "exportEncodingOptions": "Kodierungsoptionen",
   "pngCompression": "Komprimierung",
-  "pngFastCompression": "Schnellste",
+  "pngFastCompression": "Am schnellsten",
   "pngMaximumCompression": "Maximal",
-  "webpLossless": "Verlustfreie Kompression",
+  "webpLossless": "Verlustfreie Komprimierung",
   "webpEncodingEffort": "Kodierungsaufwand",
-  "webpEncodingEffortDescription": "Höhere Anstrengungen dauern länger und können kleinere Dateien produzieren.",
+  "webpEncodingEffortDescription": "Ein höherer Kodierungsaufwand kostet mehr Zeit, kann aber die Dateigröße verringern.",
   "webpTransparencyQuality": "Transparenzqualität",
   "applySettingsToAll": "Einstellungen auf alle anwenden",
-  "allPagesInNote": "Alle Seiten in Notiz",
+  "allPagesInNote": "Alle Seiten der Notiz",
   "allAreasOnPage": "Alle Bereiche auf der aktuellen Seite",
-  "allAreasInNote": "Alle Bereiche in Notiz",
-  "iconExportSize": "ICO und CUR benötigen eine Pixelbreite und -höhe von höchstens 256. Verkleinern Sie die Größe oder Renderauflösung.",
-  "pvrExportSize": "PVR erfordert ein quadratisches Bild mit Leistung von zwei Pixel Dimensionen, mindestens 8 × 8.",
-  "pdfExportSummary": "{count, plural, =1{1 Seite · Ein PDF} other{{count} Seiten · Ein PDF}}",
+  "allAreasInNote": "Alle Bereiche der Notiz",
+  "iconExportSize": "ICO- und CUR-Bilder dürfen höchstens 256 Pixel breit und hoch sein. Verringern Sie die Bildgröße oder die Renderauflösung.",
+  "pvrExportSize": "PVR erfordert ein quadratisches Bild. Die Seitenlänge in Pixeln muss eine Zweierpotenz sein und mindestens 8 betragen.",
+  "pdfExportSummary": "{count, plural, =1{1 Seite · Eine PDF-Datei} other{{count} Seiten · Eine PDF-Datei}}",
   "@pdfExportSummary": {
     "placeholders": {
       "count": {
@@ -1822,7 +1836,7 @@
       }
     }
   },
-  "imageExportSummary": "{count, plural, =1{1 {format} image} other{{count} {format} images}}",
+  "imageExportSummary": "{count, plural, =1{1 {format}-Bild} other{{count} {format}-Bilder}}",
   "@imageExportSummary": {
     "placeholders": {
       "count": {

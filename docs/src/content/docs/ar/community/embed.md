@@ -1,5 +1,5 @@
 ---
-title: Embed
+title: التضمين
 ---
 
 التضمين طريقة بسيطة لإدراج التطبيق في موقع الويب الخاص بك.
@@ -17,38 +17,45 @@ title: Embed
 
 ## خيارات
 
-| خيار       | نوع                                                                                              | الافتراضي | الوصف                                                                                                                                                                    |
-| ---------- | ------------------------------------------------------------------------------------------------ | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| حفظ        | Boolean (true, false)                                                         | true      | تمكين الحفظ. في حالة التعطيل، سيتم عرض زر الخروج فقط                                                                                                     |
-| editable   | Boolean (true, false)                                                         | true      | تمكين التحرير. في حالة التعطيل، سيكون المستند للقراءة فقط                                                                                                |
-| fullScreen | String (enabled, layoutOnly, startInLayout, forced, disabled)                 | enabled   | Configure full-screen behavior. Embeds never enter browser or system full screen automatically                                                           |
-| اللغة      | سلسلة (...، النظام، المستخدم) | user      | () لغة الوثيقة. إذا كان النظام، سيتم اكتشاف اللغة من المتصفح. إذا كان المستخدم، سيتم تعيين اللغة إلى تفضيل المستخدمين |
-| fileName   | String                                                                                           |           | Display this file name in the embed title. It is visual only and does not change the document metadata                                                   |
+| خيار       | نوع                                                                                           | الافتراضي | الوصف                                                                                                                                                            |
+| ---------- | --------------------------------------------------------------------------------------------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| save       | Boolean (true, false)                                                      | true      | تمكين الحفظ. في حالة التعطيل، سيتم عرض زر الخروج فقط                                                                                             |
+| editable   | Boolean (true, false)                                                      | true      | تمكين التحرير. في حالة التعطيل، سيكون المستند للقراءة فقط                                                                                        |
+| fullScreen | String (enabled, layoutOnly, startInLayout, forced, disabled)              | enabled   | اضبط سلوك وضع ملء الشاشة. لا يدخل المحرر المضمّن تلقائيًا في وضع ملء الشاشة للمتصفح أو النظام                                                    |
+| language   | String (..., system, user) | user      | لغة المستند. إذا كانت القيمة system، تُحدَّد اللغة من إعدادات المتصفح. إذا كانت القيمة user، تُستخدم اللغة التي يفضّلها المستخدم |
+| fileName   | String                                                                                        |           | اعرض اسم الملف هذا في عنوان المحرر المضمّن. يقتصر أثره على العرض ولا يغيّر البيانات الوصفية للمستند                                              |
 
-### Full-screen modes
+### أوضاع ملء الشاشة
 
-| القيمة        | Initial layout | Toggle | Browser/system full screen |
-| ------------- | -------------- | ------ | -------------------------- |
-| enabled       | عادي           | نعم    | When enabled by the user   |
-| layoutOnly    | عادي           | نعم    | مطلقًا                     |
-| startInLayout | ملء الشاشة     | نعم    | مطلقًا                     |
-| forced        | ملء الشاشة     | لا     | مطلقًا                     |
-| disabled      | عادي           | لا     | مطلقًا                     |
+| القيمة        | التخطيط الأولي | تبديل | ملء شاشة المتصفح أو النظام  |
+| ------------- | -------------- | ----- | --------------------------- |
+| enabled       | عادي           | نعم   | عند تفعيله من قِبل المستخدم |
+| layoutOnly    | عادي           | نعم   | مطلقًا                      |
+| startInLayout | ملء الشاشة     | نعم   | مطلقًا                      |
+| forced        | ملء الشاشة     | لا    | مطلقًا                      |
+| disabled      | عادي           | لا    | مطلقًا                      |
 
-## Messaging
+## تبادل الرسائل
 
-The embed uses browser `postMessage` events. Only the direct parent window can
-send commands. Butterfly pins the parent's HTTP(S) origin from the referrer or,
-when the referrer is unavailable, the first parent message. With no referrer,
-send a command such as `getViewState` before expecting automatic notifications.
-Messages from other windows, changed parent origins, and opaque origins are
-ignored. Send messages to the iframe with
-`iframe.contentWindow.postMessage({ type, message }, origin)`. Butterfly sends
-messages back to the parent window with the same shape:
+يستخدم المحرر المضمّن أحداث `postMessage` في المتصفح. وحدها النافذة الأم المباشرة تستطيع
+إرسال الأوامر. يثبّت Butterfly أصل HTTP(S) للنافذة الأم استنادًا إلى المُحيل أو،
+عند غياب مُحيل HTTP(S)، إلى أول أمر يتعرّف عليه من النافذة الأم.
+يتجاهل الرسائل الواردة من نوافذ أخرى أو من أصول تغيّرت.
+
+إذا أغفل المتصفح المُحيل، فأرسل أمرًا مثل `getViewState`
+فور تحميل المحرر لتفعيل الإشعارات. قد يكون للوحة Joplin المستندة إلى ملف
+أصل مبهم أيضًا، يُبلَّغ عنه بالقيمة `"null"`. لا يقبل Butterfly
+هذا الأصل إلا في غياب أصل HTTP(S) مثبّت. في هذه الحالة، تُرسل الردود،
+بما فيها بيانات المستند، إلى النافذة الأم المباشرة مع تحديد `*` أصلًا مستهدفًا
+لأن المتصفح لا يستطيع استهداف أصل مبهم بالاسم.
+
+أرسل الرسائل إلى الإطار المضمّن (iframe) باستخدام
+`iframe.contentWindow.postMessage({ type, message }, origin)`. يرسل Butterfly رسائل إلى النافذة الأم
+بالبنية نفسها:
 `{ type: string, message?: unknown }`.
 
-See the [embedding example](/community/embed-example/) for a live page that sends
-messages to the iframe and listens for messages from it.
+راجع [مثال التضمين](/community/embed-example/) لتجربة صفحة ترسل رسائل
+إلى الإطار المضمّن وتستمع إلى رسائله.
 
 ```html
 <iframe
@@ -135,15 +142,15 @@ messages to the iframe and listens for messages from it.
 </script>
 ```
 
-To load document bytes into the embed, send an array of byte values:
+لتحميل بايتات المستند في المحرر المضمّن، أرسل مصفوفة بقيم البايتات:
 
 ```javascript
 sendToButterfly('setData', documentBytes);
 ```
 
-The view is separate from the document bytes. To save and restore the same
-camera view, request `getViewState` and store its response with the bytes. Pass
-both to `setData` when loading the document:
+حالة العرض منفصلة عن بايتات المستند. لحفظ عرض الكاميرا نفسه واستعادته،
+استدعِ `getViewState` واحفظ الاستجابة مع البايتات. مرّر
+كليهما إلى `setData` عند تحميل المستند:
 
 ```javascript
 // Use the message from the getViewState response, or a stored viewChange event.
@@ -153,12 +160,12 @@ sendToButterfly('setData', {
 });
 ```
 
-Sending both in one `setData` message applies the view after the replacement
-document loads. To move the current embed without replacing its document, use
-`setViewState` instead.
+عند إرسال كليهما في رسالة `setData` واحدة، يُطبَّق العرض بعد تحميل
+المستند البديل. لتحريك العرض المضمّن الحالي دون استبدال مستنده، استخدم
+`setViewState` بدلًا من ذلك.
 
-To replace the current document with a new blank document without reloading the
-iframe, send either of these messages:
+لاستبدال المستند الحالي بمستند فارغ جديد دون إعادة تحميل
+الإطار المضمّن، أرسل إحدى هاتين الرسالتين:
 
 ```javascript
 sendToButterfly('reset');
@@ -168,141 +175,145 @@ sendToButterfly('setData', null);
 
 ## الأحداث
 
-Listen for events with `window.addEventListener('message', ...)`.
+استمع إلى الأحداث باستخدام `window.addEventListener('message', ...)`.
 
-### حفظ
+### save
 
-> The `save` event is emitted when the user clicks the save button.
+> يصدر الحدث `save` عندما ينقر المستخدم على زر الحفظ.
 
-البارامترات:
+المعاملات:
 
-- `message` (Type `List<int>`): The data of the document.
+- `message` (النوع `List<int>`): بيانات المستند.
 
-### الخروج
+### exit
 
-> The `exit` event is emitted when the user clicks the exit button.
+> يصدر الحدث `exit` عندما ينقر المستخدم على زر الخروج.
 
-البارامترات:
+المعاملات:
 
-- `message` (Type `List<int>`): The data of the document.
+- `message` (النوع `List<int>`): بيانات المستند.
 
 ### change
 
-> The `change` event is emitted when the user changes the document.
+> يصدر الحدث `change` عندما يغيّر المستخدم المستند.
 
-البارامترات:
+المعاملات:
 
-- `message` (Type `List<int>`): The data of the document.
+- `message` (النوع `List<int>`): بيانات المستند.
 
 ### viewChange
 
-> The `viewChange` event is emitted after the camera position, zoom, or rotation changes. Events are debounced while the view is moving.
+> يصدر الحدث `viewChange` بعد تغيّر موضع الكاميرا أو مستوى التكبير أو زاوية الدوران. أثناء تحرّك العرض، يُؤجَّل إرسال الأحداث المتتالية حتى تهدأ الحركة.
 
-البارامترات:
+المعاملات:
 
-- `message` (Type `Object`): `{ x, y, zoom, rotation }` for the current view.
+- `message` (النوع `Object`): `{ x, y, zoom, rotation }` للعرض الحالي.
 
-## الأساليب
+## الدوال
 
-Call methods with `iframe.contentWindow.postMessage(...)`. Methods that return
-data send another message back with the same `type`.
+استدعِ الدوال باستخدام `iframe.contentWindow.postMessage(...)`. ترسل الدوال التي تُرجع بيانات
+رسالة أخرى بالقيمة نفسها للحقل `type`.
 
 ### getData
 
-> The `getData` method returns the data of the document.
+> تُرجع الدالة `getData` بيانات المستند.
 
-لا توجد معلمات.
-Returns: `List<int>`
+لا توجد معاملات.
+القيمة المُعادة: `List<int>`
 
 ### getViewState
 
-> The `getViewState` method returns the current camera view.
+> تُرجع الدالة `getViewState` عرض الكاميرا الحالي.
 
-لا توجد معلمات.
-Returns: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
-`x` and `y` are document coordinates of the view origin, `zoom` is a scale
-between `0.1` and `10`, and `rotation` is in radians.
+لا توجد معاملات.
+القيمة المُعادة: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
+يمثّل `x` و`y` إحداثيَي نقطة أصل العرض في المستند، ويمثّل `zoom` معامل تكبير
+بين `0.1` و`10`، ويمثّل `rotation` زاوية الدوران بالراديان.
 
 ### setViewState
 
-> The `setViewState` method moves the current camera without changing the document.
+> تحرّك الدالة `setViewState` الكاميرا الحالية دون تغيير المستند.
 
-البارامترات:
+المعاملات:
 
-- `viewState` (Type `Object`): `{ x, y, zoom, rotation }`. All fields are required and must be finite numbers. Zoom must be between `0.1` and `10`.
+- `viewState` (النوع `Object`): `{ x, y, zoom, rotation }`. جميع الحقول مطلوبة ويجب أن تكون قيمها أعدادًا منتهية. يجب أن يكون مستوى التكبير بين `0.1` و`10`.
 
 ### getThumbnail
 
-> The `getThumbnail` method returns the document's captured thumbnail without rendering the canvas.
+> تُرجع الدالة `getThumbnail` الصورة المصغّرة الملتقطة للمستند دون تصيير اللوحة.
 
-Pass `"png"` or `{ format: "png" }` to receive a Base64 encoded PNG. Pass
-`"svg"` or `{ format: "svg" }` to receive an SVG containing the captured PNG.
-The SVG is a raster image wrapper, not a vector rendering. If the document has
-no captured thumbnail, the response is `null`. Use `render` or `renderSVG` to
-export the current canvas view instead.
+مرّر `"png"` أو `{ format: "png" }` لتلقّي صورة PNG بترميز Base64. مرّر
+`"svg"` أو `{ format: "svg" }` لتلقّي ملف SVG يحتوي على صورة PNG الملتقطة.
+يغلّف ملف SVG صورة نقطية ولا يحوّلها إلى رسم متجهي. إذا لم تُلتقط للمستند
+صورة مصغّرة، تكون الاستجابة `null`. استخدم `render` أو `renderSVG`
+لتصدير العرض الحالي للوحة بدلًا من ذلك.
 
-Returns: `String | null`
+القيمة المُعادة: `String | null`
 
 ### setData
 
-> The `setData` method replaces the document, or creates a new blank document when passed `null`.
+> تستبدل الدالة `setData` المستند، أو تنشئ مستندًا فارغًا جديدًا إذا مرّرت إليها `null`.
 
-البارامترات:
+المعاملات:
 
-- `data` (Type `List<int> | { data: List<int>, viewState?: Object } | null`): The document bytes, an object containing the bytes and an optional camera view, or `null` to reset it. Invalid view states return an `error` message and leave the current document in place.
+- `data` (النوع `List<int> | { data: List<int>, viewState?: Object } | null`): بايتات المستند، أو كائن يحتوي على البايتات وعلى عرض اختياري للكاميرا، أو `null` لإعادة الضبط. إذا كانت حالة العرض غير صالحة، تُعاد رسالة `error` ويبقى المستند الحالي كما هو.
 
 ### reset
 
-> The `reset` method replaces the current document with a new blank document.
+> تستبدل الدالة `reset` المستند الحالي بمستند فارغ جديد.
 
-لا توجد معلمات.
+لا توجد معاملات.
 
 ### render
 
-> The `render` method renders the document to a png image.
+> تُصيّر الدالة `render` المستند إلى صورة PNG.
 
-All parameters are optional. With no camera or size parameters, Butterfly
-exports the current visible canvas view. To export from the document origin,
-set `x: 0`, `y: 0`, `scale: 1`, and `rotation: 0` together with the desired
-output size.
+جميع المعاملات اختيارية. إذا لم تحدّد معاملات الكاميرا أو الحجم، يصدّر Butterfly
+الجزء الظاهر حاليًا من اللوحة. للتصدير من نقطة أصل المستند،
+اضبط القيم `x: 0` و`y: 0` و`scale: 1` و`rotation: 0` وحدّد
+حجم الصورة المطلوب.
 
-Padding expands the output dimensions: the final width is `width + left + right`
-and the final height is `height + top + bottom`.
+تزيد الحشوة أبعاد الصورة الناتجة، فيصبح العرض النهائي `width + left + right`
+والارتفاع النهائي `height + top + bottom`.
 
-البارامترات:
+مع كلّ من `render` و`renderSVG`، مرّر أعدادًا منتهية لإعدادات الكاميرا
+والأبعاد والحشوة. يجب أن يكون كلّ من العرض والارتفاع والمقياس أكبر من صفر.
+تُعاد عند إدخال خيارات غير صالحة أو فشل التصيير رسالة حدث `error`. يحدّد الحقل `message.method`
+الأمر ويصف الحقل `message.message` المشكلة.
 
-| Parameter          | نوع       | الافتراضي               | الوصف                                                                                       |
-| ------------------ | --------- | ----------------------- | ------------------------------------------------------------------------------------------- |
-| `x`                | `Number`  | Current view x          | Document x position of the exported view.                                   |
-| `y`                | `Number`  | Current view y          | Document y position of the exported view.                                   |
-| `width`            | `Number`  | Current viewport width  | Output width in pixels.                                                     |
-| `height`           | `Number`  | Current viewport height | Output height in pixels.                                                    |
-| `scale`            | `Number`  | Current zoom            | Camera zoom used for the export.                                            |
-| `rotation`         | `Number`  | Current rotation        | Camera rotation in radians.                                                 |
-| `padding`          | `Object`  | All sides `0`           | Extra output pixels added with `top`, `right`, `bottom`, and `left` fields. |
-| `renderBackground` | `Boolean` | `true`                  | Whether to include the document background.                                 |
+المعاملات:
 
-Returns: `String` (Base64 encoded image)
+| المعامل            | نوع       | الافتراضي                  | الوصف                                                                                                    |
+| ------------------ | --------- | -------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `x`                | `Number`  | الإحداثي x للعرض الحالي    | موضع العرض المُصدّر على المحور x في المستند.                                             |
+| `y`                | `Number`  | الإحداثي y للعرض الحالي    | موضع العرض المُصدّر على المحور y في المستند.                                             |
+| `width`            | `Number`  | عرض نافذة العرض الحالية    | عرض الصورة الناتجة بالبكسل.                                                              |
+| `height`           | `Number`  | ارتفاع نافذة العرض الحالية | ارتفاع الصورة الناتجة بالبكسل.                                                           |
+| `scale`            | `Number`  | مستوى التكبير الحالي       | مستوى تكبير الكاميرا المستخدم في التصدير.                                                |
+| `rotation`         | `Number`  | الدوران الحالي             | زاوية دوران الكاميرا بالراديان.                                                          |
+| `padding`          | `Object`  | `0` من كل جانب             | بكسلات إضافية تُضاف إلى الصورة الناتجة باستخدام الحقول `top` و`right` و`bottom` و`left`. |
+| `renderBackground` | `Boolean` | `true`                     | ما إذا كان التصدير يشمل خلفية المستند.                                                   |
+
+القيمة المُعادة هي `String` (صورة بترميز Base64)
 
 ### renderSVG
 
-> The `renderSVG` method renders the document to a svg image.
+> تُصيّر الدالة `renderSVG` المستند إلى صورة SVG.
 
-It accepts the same optional view parameters as `render`. Omitting them exports
-the current visible canvas view; explicitly setting an identity camera exports
-from the document origin.
+تقبل معاملات العرض الاختيارية نفسها التي تقبلها `render`. إذا أغفلتها، يُصدَّر الجزء الظاهر حاليًا من اللوحة. أما إذا ضبطت الكاميرا
+صراحةً على التحويل المحايد، فيبدأ التصدير من نقطة أصل المستند.
 
-البارامترات:
+المعاملات:
 
-| Parameter          | نوع       | الافتراضي               | الوصف                                                                                       |
-| ------------------ | --------- | ----------------------- | ------------------------------------------------------------------------------------------- |
-| `x`                | `Number`  | Current view x          | Document x position of the exported view.                                   |
-| `y`                | `Number`  | Current view y          | Document y position of the exported view.                                   |
-| `width`            | `Number`  | Current viewport width  | Output width in pixels.                                                     |
-| `height`           | `Number`  | Current viewport height | Output height in pixels.                                                    |
-| `scale`            | `Number`  | Current zoom            | Camera zoom used for the export.                                            |
-| `rotation`         | `Number`  | Current rotation        | Camera rotation in radians.                                                 |
-| `padding`          | `Object`  | All sides `0`           | Extra output pixels added with `top`, `right`, `bottom`, and `left` fields. |
-| `renderBackground` | `Boolean` | `true`                  | Whether to include the document background.                                 |
+| المعامل            | نوع       | الافتراضي                  | الوصف                                                                                                    |
+| ------------------ | --------- | -------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `x`                | `Number`  | الإحداثي x للعرض الحالي    | موضع العرض المُصدّر على المحور x في المستند.                                             |
+| `y`                | `Number`  | الإحداثي y للعرض الحالي    | موضع العرض المُصدّر على المحور y في المستند.                                             |
+| `width`            | `Number`  | عرض نافذة العرض الحالية    | عرض الصورة الناتجة بالبكسل.                                                              |
+| `height`           | `Number`  | ارتفاع نافذة العرض الحالية | ارتفاع الصورة الناتجة بالبكسل.                                                           |
+| `scale`            | `Number`  | مستوى التكبير الحالي       | مستوى تكبير الكاميرا المستخدم في التصدير.                                                |
+| `rotation`         | `Number`  | الدوران الحالي             | زاوية دوران الكاميرا بالراديان.                                                          |
+| `padding`          | `Object`  | `0` من كل جانب             | بكسلات إضافية تُضاف إلى الصورة الناتجة باستخدام الحقول `top` و`right` و`bottom` و`left`. |
+| `renderBackground` | `Boolean` | `true`                     | ما إذا كان التصدير يشمل خلفية المستند.                                                   |
 
-Returns: `String` (SVG)
+القيمة المُعادة: `String` (SVG)

@@ -2,16 +2,16 @@
 title: נקודות ציון
 ---
 
-With waypoints, you can save important locations in your notes and quickly navigate between them.
+נקודות ציון מאפשרות לשמור מיקומים חשובים בהערות ולנווט ביניהם במהירות.
 
-Open the Waypoints dialog by clicking on the Butterfly button and selecting Waypoints, or by selecting the Waypoints icon in the Navigation Rail if it is enabled.
+פתחו את תיבת הדו־שיח של נקודות הציון בלחיצה על כפתור Butterfly ובחירה בנקודות ציון, או בבחירת סמל נקודות הציון בסרגל הניווט אם הוא מופעל.
 
-For a precise camera position or zoom before saving a waypoint, use [Utilities → Camera](../utilities/#camera).
+לקביעת מיקום מצלמה או זום מדויקים לפני שמירת נקודת ציון, השתמשו ב[כלי עזר ← מצלמה](../utilities/#camera).
 
-To create a waypoint, move to the position on the canvas where you would like to place the waypoint, open the Waypoints dialog, and select Create. If Scale is checked, the canvas's current zoom amount will be saved in the waypoint, and the canvas will return to that same zoom amount whenever you navigate to the waypoint.
+כדי ליצור נקודת ציון, עברו למיקום הרצוי במשטח הציור, פתחו את תיבת הדו־שיח של נקודות הציון ובחרו יצירה. אם האפשרות ״קנה מידה״ מסומנת, רמת הזום הנוכחית של משטח הציור תישמר בנקודת הציון ותשוחזר בכל פעם שתנווטו אליה.
 
-To replace/overwrite an existing waypoint, move to a new position on the canvas, open the Waypoints dialog, and select Replace.
+כדי להחליף נקודת ציון קיימת, עברו למיקום חדש במשטח הציור, פתחו את תיבת הדו־שיח של נקודות הציון ובחרו החלפה.
 
-## The Origin waypoint
+## נקודת הציון של הראשית
 
-The Origin waypoint is a special waypoint that defines the default position and scale when a document is opened. To change the default position or zoom, simply select Replace on the Origin waypoint.
+נקודת הציון ״ראשית״ היא נקודה מיוחדת שמגדירה את מיקום ברירת המחדל וקנה המידה בעת פתיחת מסמך. כדי לשנות את מיקום ברירת המחדל או את הזום, פשוט בחרו החלפה בנקודת הציון ״ראשית״.

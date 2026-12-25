@@ -1,42 +1,42 @@
 ---
-title: Stylus support
+title: การรองรับปากกาสไตลัส
 ---
 
-This page collects the current stylus-input behavior in Butterfly.
+หน้านี้รวบรวมข้อมูลการทำงานปัจจุบันของปากกาสไตลัสใน Butterfly
 
-## Supported platforms
+## แพลตฟอร์มที่รองรับ
 
-- **Android / mobile:** Stylus input works best and is the main supported path today.
-- **Desktop (Linux):** Stylus input is currently limited by Flutter input support.
-- **Web:** Often a good fallback when desktop stylus behavior is inconsistent.
+- **Android / มือถือ** ปากกาสไตลัสทำงานได้ดีที่สุดบนแพลตฟอร์มนี้และเป็นช่องทางหลักที่รองรับในปัจจุบัน
+- **เดสก์ท็อป (Linux)** ปัจจุบันการใช้ปากกาสไตลัสมีข้อจำกัดตามการรองรับอินพุตของ Flutter
+- **เว็บ** มักเป็นทางเลือกที่ดีเมื่อปากกาสไตลัสทำงานไม่สม่ำเสมอบนเดสก์ท็อป
 
-## Stylus-related settings
+## การตั้งค่าเกี่ยวกับปากกาสไตลัส
 
-You can find stylus-related options in **Settings → Input → Stylus**:
+ดูตัวเลือกเกี่ยวกับปากกาสไตลัสได้ที่ **การตั้งค่า → อินพุต → ปากกาสไตลัส**
 
-See [Settings](../settings/#inputs-and-view) for the other input and view controls.
+ดูตัวควบคุมอินพุตและมุมมองอื่นที่[การตั้งค่า](../settings/#inputs-and-view)
 
-- **Stylus-only input** (changed in 2.5): helps avoid accidental finger/touch drawing when using a stylus.
-- **Stylus-only toggle on stylus detection:** when a stylus is detected, a quick Stylus-only toggle is activated; you can still disable it in **Settings → Input → Stylus**.
-- **Ignore pressure:** useful when pressure data is unreliable. This is set to help with cases where Firefox reports incorrect pressure on first input.
-- **Input test:** lets you verify what pointer/stylus events your device is currently reporting.
+- **รับอินพุตจากปากกาสไตลัสเท่านั้น** (เปลี่ยนในรุ่น 2.5) ช่วยป้องกันการวาดโดยไม่ได้ตั้งใจจากนิ้วหรือการสัมผัสขณะใช้ปากกา
+- **เปิดสวิตช์ใช้เฉพาะปากกาเมื่อตรวจพบปากกา** เมื่อตรวจพบปากกาสไตลัส แอปจะเปิดสวิตช์ลัดให้ใช้เฉพาะปากกา คุณยังปิดได้ที่ **การตั้งค่า → อินพุต → ปากกาสไตลัส**
+- **ละเว้นแรงกด** เหมาะเมื่อข้อมูลแรงกดไม่น่าเชื่อถือ ตั้งค่านี้เพื่อช่วยในกรณีที่ Firefox รายงานแรงกดครั้งแรกผิดพลาด
+- **ทดสอบอินพุต** ใช้ตรวจสอบเหตุการณ์ของตัวชี้หรือปากกาสไตลัสที่อุปกรณ์กำลังรายงาน
 
-## Stylus shortcuts and pointer test
+## ทางลัดปากกาสไตลัสและการทดสอบตัวชี้
 
-Butterfly supports stylus shortcuts (button mappings can vary by device/OS). If shortcuts do not behave as expected, open **Input test** first and check button values:
+Butterfly รองรับทางลัดปากกาสไตลัส (การจับคู่ปุ่มอาจต่างกันตามอุปกรณ์หรือระบบปฏิบัติการ) หากทางลัดทำงานไม่ตรงตามที่คาด ให้เปิด **ทดสอบอินพุต** ก่อนแล้วตรวจสอบค่าปุ่มดังนี้
 
-You can assign the buttons to [tool activators and document actions](../shortcuts/#tool-activators).
+คุณกำหนดให้ปุ่มใช้[ตัวเรียกใช้เครื่องมือและการกระทำในเอกสาร](../shortcuts/#tool-activators)ได้
 
-- **Primary button** commonly appears as `10` (`2`)
-- **Secondary button** commonly appears as `100` (`4`) or `100000` (`32`)
+- **ปุ่มหลัก** มักแสดงเป็น `10` (`2`)
+- **ปุ่มรอง** มักแสดงเป็น `100` (`4`) หรือ `100000` (`32`)
 
-These values are bit mappings from pointer button flags.
+ค่าเหล่านี้คือการจับคู่บิตจากแฟล็กปุ่มของตัวชี้
 
-## Known framework limitations
+## ข้อจำกัดของเฟรมเวิร์กที่ทราบ
 
-Some stylus issues come from Flutter input handling rather than Butterfly directly.
+ปัญหาปากกาสไตลัสบางอย่างเกิดจากการจัดการอินพุตของ Flutter ไม่ได้เกิดจาก Butterfly โดยตรง
 
-- Android S-Pen tracking issue: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846)
-- Linux stylus issue: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
+- ติดตามปัญหา S Pen บน Android ได้ที่ [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846)
+- ปัญหาปากกาสไตลัสบน Linux ดูที่ [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
 
-If your setup is affected, please still report it in Butterfly issues with your platform, device model, and app version.
+หากคุณพบปัญหานี้ โปรดรายงานในหน้าปัญหาของ Butterfly ด้วย โดยระบุแพลตฟอร์ม รุ่นอุปกรณ์ และเวอร์ชันแอป

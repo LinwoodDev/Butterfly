@@ -2,22 +2,22 @@
 title: Adăugare
 ---
 
-The **Add** button in the document toolbar opens a searchable catalog of tools and imports. Search by name, use the category sections, or filter by pack to find an item. You can mark tools as favorites so they appear together at the top of the catalog.
+Butonul **Adăugare** din bara de instrumente a documentului deschide un catalog de unelte și opțiuni de import cu funcție de căutare. Pentru a găsi un element, caută după nume, răsfoiește categoriile sau filtrează după pachet. Poți marca uneltele ca favorite pentru a le grupa la începutul catalogului.
 
-## Add a tool
+## Adăugare unealtă
 
-Choose a tool to place it on the toolbar. Most tools become active immediately. Select the active tool again to open its properties. Drag tools on the toolbar to reorder them. See the [tool overview](../tools/) for how tools work and the individual tool guides for their settings.
+Alege o unealtă pentru a o pune în bara de instrumente. Majoritatea uneltelor se activează imediat. Selectează din nou unealta activă pentru a-i deschide proprietățile. Trage uneltele în bara de instrumente pentru a le schimba ordinea. Consultă [prezentarea generală a uneltelor](../tools/) pentru a afla cum funcționează și ghidurile individuale pentru setările fiecăreia.
 
-The catalog groups tools by what they do:
+Catalogul grupează uneltele după funcție:
 
-- **Normal tools** draw or edit content on the canvas.
-- **Surface tools** create shapes, textures, [tables](../tools/table/), and other rectangular content.
-- **View tools** change how you interact with the canvas.
-- **Import tools** bring content into the document. See [Importing](../importing/).
-- **Action tools** run when selected, such as Undo or Redo. Use the play button on a catalog item to run it once without adding it to the toolbar.
+- **Uneltele obișnuite** desenează sau editează conținut pe pânză.
+- **Uneltele pentru suprafețe** creează forme, texturi, [tabele](../tools/table/) și alte elemente dreptunghiulare.
+- **Uneltele de vizualizare** schimbă modul în care interacționezi cu pânza.
+- **Uneltele de import** aduc conținut în document. Consultă [Importul](../importing/).
+- **Uneltele de acțiune**, precum Anulează sau Refă, se execută la selectare. Apasă butonul de redare al unei unelte din catalog pentru a o folosi o singură dată, fără a o adăuga în bara de instrumente.
 
-Tools can also come from [packs](../pack/), so the available presets can differ between documents and installations.
+Uneltele pot proveni și din [pachete](../pack/), așa că presetările disponibile pot varia de la un document sau de la o instalare la alta.
 
-## Import content
+## Importarea conținutului
 
-The Import section offers file, OneNote, and camera entries when available on your device. Select an entry to import once, or use its pin button to add a reusable import tool to the toolbar. Available file formats and what happens after import are covered in [Importing](../importing/).
+Secțiunea Import oferă opțiuni pentru fișiere, OneNote și cameră, în funcție de disponibilitatea lor pe dispozitiv. Selectează o opțiune pentru un singur import sau apasă butonul de fixare pentru a adăuga o unealtă de import reutilizabilă în bara de instrumente. Consultă [Importul](../importing/) pentru formatele de fișier disponibile și ce se întâmplă după import.

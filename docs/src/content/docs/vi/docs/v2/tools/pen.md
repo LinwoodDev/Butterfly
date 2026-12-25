@@ -1,69 +1,67 @@
 ---
-title: Pen tool
+title: Công cụ «Bút vẽ»
 ---
 
-With this tool you can draw strokes on the infinite canvas!
+Công cụ này cho phép bạn vẽ nét trên vùng vẽ vô hạn!
 
-Strokes are the lines that you draw using the pen.
+Nét vẽ là các đường bạn tạo ra bằng bút.
 
-Choose a solid color, gradient, image, or SVG for the stroke and fill in the tool properties. See [Paints](../../paints/) for the settings of each type.
+Trong thuộc tính công cụ, chọn màu đơn, chuyển sắc, hình ảnh hoặc SVG cho nét vẽ và phần tô. Xem [Cách tô](../../paints/) để biết cài đặt của từng loại.
 
-This tool has many properties, as you can make a highlighter using the pen tool!
+Công cụ Bút vẽ có nhiều thuộc tính đến mức bạn có thể biến nó thành bút đánh dấu!
 
-## How to ~~Pen~~ Highlighter
+## Cách dùng ~~bút~~ bút đánh dấu
 
-The pen tool can be used as a highlighter if you want!
+Bạn có thể dùng công cụ Bút vẽ làm bút đánh dấu nếu muốn!
 
-### Follow these steps or the video below
+### Làm theo các bước sau hoặc xem video bên dưới
 
-First, add a new pen tool into the toolbar
+Trước hết, thêm một bút mới vào thanh công cụ
 
-1. Press the + button in the toolbar!
-2. Add a pen
-3. Hold the new pen icon to move it
-   - Note: when moving any tool, make sure to modify the settings in the behaviors tab to make sure
-     the correct tool is activated for each input
+1. Nhấn nút + trên thanh công cụ!
+2. Thêm bút
+3. Nhấn giữ biểu tượng bút mới để di chuyển
+   - Lưu ý khi di chuyển công cụ, hãy điều chỉnh cài đặt trong thẻ Hành vi để từng đầu vào kích hoạt đúng công cụ.
 
-Then, modify the new pen
+Sau đó, điều chỉnh bút mới
 
-1. Open the properties panel of the new pen by pressing it again
-2. Rename the pen by double tapping the tool's name.
-3. After renaming the pen to highlighter, change the icon to match the highlighter look by pressing
-   the icon
+1. Nhấn lại bút mới để mở bảng thuộc tính
+2. Nhấn đúp vào tên công cụ để đổi tên bút.
+3. Sau khi đổi tên bút thành bút đánh dấu, nhấn biểu tượng để đổi sang hình bút đánh dấu.
 
-Finally, after modifying the tool's appearance. It's time to modify the properties!
+Cuối cùng, sau khi chỉnh sửa hình thức của công cụ, đã đến lúc điều chỉnh các thuộc tính!
 
-1. Change the stroke width to a big number, for example, 50.
-   Highlighters have big strokes after all
-2. Set thinning to 0.  
-   Highlighters don't have variable stroke width.
-3. Also set the smoothing to 0.  
-   Smoothing is something that highlighters never make.
-4. Set the streamline to MAX (1)  
-   to make the highlighter's strokes look more like lines :]
-5. Change the [paint alpha](../../paints/#solid-color) to 50 or similar.
-   this makes sure the strokes under the highlighting are visible.
+1. Đặt chiều rộng nét thành một giá trị lớn, chẳng hạn như 50.
+   Bút đánh dấu vốn có nét to
+2. Đặt độ thu nhỏ nét thành 0.
+   Nét bút đánh dấu có chiều rộng cố định.
+3. Đặt độ làm mịn thành 0.
+   Bút đánh dấu không cần làm mịn nét.
+4. Đặt độ ổn định nét ở mức tối đa (1)
+   để nét bút đánh dấu trông thẳng hơn :]
+5. Đặt [độ mờ đục của màu tô](../../paints/#solid-color) thành 50 hoặc gần mức đó.
+   Nhờ vậy, các nét bên dưới phần đánh dấu vẫn hiện rõ.
 
-### This video demonstrates how to apply the guide above
+### Video này minh họa các bước ở trên
 
 <video controls width="600">
   <source src="/vid/How2Highlighter.mp4" type="video/mp4" />
-  
-  Your browser does not support the video tag.
+
+  Trình duyệt của bạn không hỗ trợ thẻ video.
 </video>
 
-**Congratulations, you now have a highlighter!**
+**Chúc mừng, bạn đã có bút đánh dấu!**
 
-## Configuration
+## Cài đặt
 
-|            Property |                                 Default                                | Mô tả                                                                                                                                   |
-| ------------------: | :--------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
-| Phụ thuộc thu phóng |                                  false                                 | This will change the stroke width based on the zoom level.                                                              |
-|       Combine paths |                                  false                                 | This will merge all strokes it touches into one path                                                                                    |
-| Phát hiện hình dạng | false (Delay: 0.5s) | This will try to detect shapes while drawing. If a shape is detected, it will be replaced by the shape. |
-|          Độ dày nét |                                    5                                   | The width of the stroke                                                                                                                 |
-|            Làm mảnh |                           0.4                          | This effect of pressure on the stroke size                                                                                              |
-|            Làm mượt |                           0.5                          | This will smooth the edges of the stroke.                                                                               |
-|           Làm thẳng |                           0.3                          | How much the pen will follow the movement of the mouse.                                                                 |
-|              Stroke |                 Solid Color (Black)                 | [Paint](../../paints/) used along the pen path.                                                                         |
-|                  Tô |              Solid Color (Transparent)              | [Paint](../../paints/) used inside an enclosed path.                                                                    |
+|          Thuộc tính |                 Mặc định                 | Mô tả                                                                                                                                  |
+| ------------------: | :--------------------------------------: | :------------------------------------------------------------------------------------------------------------------------------------- |
+| Phụ thuộc thu phóng |                   false                  | Thay đổi chiều rộng nét theo mức thu phóng.                                                                            |
+|       Gộp đường dẫn |                   false                  | Gộp mọi nét chạm vào thành một đường dẫn duy nhất                                                                                      |
+| Phát hiện hình dạng | Tắt (độ trễ 0,5 giây) | Ứng dụng sẽ cố gắng nhận dạng hình khi bạn vẽ. Nếu nhận ra hình, ứng dụng sẽ thay nét vẽ bằng hình đó. |
+|          Độ dày nét |                     5                    | Độ dày nét                                                                                                                             |
+|            Làm mảnh |            0.4           | Ảnh hưởng của lực nhấn lên kích thước nét vẽ                                                                                           |
+|            Làm mượt |            0.5           | Làm mịn các cạnh của nét vẽ.                                                                                           |
+|      Ổn định nét vẽ |            0.3           | Mức độ bút bám theo chuyển động của chuột.                                                                             |
+|              Nét vẽ |     Màu đơn (đen)     | [Cách tô](../../paints/) dọc theo đường đi của bút.                                                                    |
+|                  Tô |  Màu đơn (trong suốt) | [Cách tô](../../paints/) bên trong đường khép kín.                                                                     |

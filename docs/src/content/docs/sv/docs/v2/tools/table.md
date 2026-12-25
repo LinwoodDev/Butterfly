@@ -1,35 +1,35 @@
 ---
-title: Table tool
+title: Tabell
 ---
 
-Use the Table tool to add a grid of cells to the canvas. Add it from **Add → Surfaces**, select it, then tap or click an empty spot to create a table. The default table has three rows and three columns. Its initial size follows the row and column count unless you set a fixed width or height in the tool properties.
+Använd tabellverktyget för att lägga till ett rutnät av celler på ritytan. Lägg till verktyget via **Lägg till → Ytor**, välj det och tryck eller klicka på en tom plats för att skapa en tabell. Standardtabellen har tre rader och tre kolumner. Den ursprungliga storleken bestäms av antalet rader och kolumner om du inte anger en fast bredd eller höjd i verktygets egenskaper.
 
-## Configure the tool
+## Konfigurera verktyget
 
-Select the Table tool again to open its properties. You can set the number of rows and columns, width and height, border color, stroke width and style, fill color, and whether its appearance depends on zoom. Use the [color picker](../../colors/) for border and fill colors. These settings apply to tables you create with that tool.
+Välj tabellverktyget igen för att öppna dess egenskaper. Du kan ställa in antalet rader och kolumner, bredd och höjd, kantlinjernas färg, streckbredd och stil, fyllningsfärg och om utseendet ska bero på zoomnivån. Använd [färgväljaren](../../colors/) för kantlinjer och fyllningar. Inställningarna gäller tabeller som du skapar med verktyget.
 
-## Edit an existing table
+## Redigera en befintlig tabell
 
-- Select a cell with the Table tool. Drag across cells to select a range.
-- Open a cell's context menu to insert a row above or below it, insert a column before or after it, or delete its row or column. A table must retain at least one row and one column.
-- Open **Properties** from the context menu to change the selected cell's fill, borders, row height, or column width. Changes to row height and column width affect the corresponding row or column.
-- Select a border line to edit the full line. Select the same line again to target one border segment. Open **Properties** to change its color, width, or stroke style.
-- Drag an internal border to resize adjacent rows or columns.
+- Välj en cell med tabellverktyget. Dra över celler för att markera ett intervall.
+- Öppna cellens kontextmeny för att infoga en rad ovanför eller nedanför, infoga en kolumn före eller efter eller ta bort cellens rad eller kolumn. En tabell måste ha minst en rad och en kolumn kvar.
+- Öppna **Egenskaper** i kontextmenyn för att ändra den valda cellens fyllning, kantlinjer, radhöjd eller kolumnbredd. Ändringar av radhöjd och kolumnbredd påverkar hela den berörda raden eller kolumnen.
+- Välj en kantlinje för att redigera hela linjen. Välj samma linje igen för att redigera ett enskilt segment. Öppna **Egenskaper** för att ändra färg, bredd eller streckstil.
+- Dra i en inre kantlinje för att ändra storleken på angränsande rader eller kolumner.
 
-To change the whole table, select the table element and use its properties to change the row and column counts, border, and fill. Use the [Select tool](../select/) for moving or arranging the table with other canvas elements.
+Om du vill ändra hela tabellen markerar du tabellelementet och ändrar antalet rader och kolumner, kantlinjerna och fyllningen i dess egenskaper. Använd [markeringsverktyget](../select/) för att flytta eller ordna tabellen tillsammans med andra element på ritytan.
 
-The Table tool creates a visual grid. It does not provide spreadsheet formulas or text editing inside cells; add [labels](../label/) separately if you need text over a table.
+Tabellverktyget skapar ett visuellt rutnät. Det stöder varken kalkylbladsformler eller textredigering i celler. Lägg till [etiketter](../label/) separat om du behöver text ovanpå en tabell.
 
 ## Konfiguration
 
-These settings apply to new tables. Select an existing table to edit that element's properties.
+Inställningarna gäller nya tabeller. Markera en befintlig tabell för att redigera dess egenskaper.
 
-| Egenskap       | Standard              | Beskrivning                                                                                                                         |
-| -------------- | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Rader          | 3                     | Initial number of rows.                                                                                             |
-| Kolumner       | 3                     | Initial number of columns.                                                                                          |
-| Width          | 0                     | Fixed table width; `0` uses the default width based on the columns.                                                 |
-| Höjd           | 0                     | Fixed table height; `0` uses the default height based on the rows.                                                  |
-| Border         | Black, solid, width 1 | Color, width, and stroke style of table borders. Non-solid styles also expose dash and gap lengths. |
-| Fyll           | Genomskinlig          | Table background color and alpha.                                                                                   |
-| Zooma beroende | Av                    | Changes table creation size based on the zoom level.                                                                |
+| Egenskap     | Standard                  | Beskrivning                                                                                                                                                                  |
+| ------------ | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Rader        | 3                         | Ursprungligt antal rader.                                                                                                                                    |
+| Kolumner     | 3                         | Ursprungligt antal kolumner.                                                                                                                                 |
+| Bredd        | 0                         | Fast tabellbredd. Med `0` används standardbredden baserad på kolumnerna.                                                                     |
+| Höjd         | 0                         | Fast tabellhöjd. Med `0` används standardhöjden baserad på raderna.                                                                          |
+| Kantlinje    | Svart, heldragen, bredd 1 | Färg, bredd och streckstil för tabellens kantlinjer. För linjer som inte är heldragna kan du även ställa in längden på streck och mellanrum. |
+| Fyll         | Genomskinlig              | Tabellens bakgrundsfärg och alfavärde.                                                                                                                       |
+| Zoomberoende | Av                        | Ändrar storleken på tabellen när den skapas utifrån zoomnivån.                                                                                               |

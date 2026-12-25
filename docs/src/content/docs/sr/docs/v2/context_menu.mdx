@@ -1,5 +1,5 @@
 ---
-title: Context Menu
+title: Kontekstni meni
 ---
 
 import {Scissors,
@@ -19,25 +19,25 @@ import {Scissors,
 
 } from "@phosphor-icons/react";
 
-To access the Context menu, right-click a selection or use a [long press](../shortcuts#document-actions).
+Da biste otvorili kontekstni meni, kliknite desnim tasterom miša na izbor ili ga [dugo pritisnite](../shortcuts#document-actions).
 
 ## Akcije
 
-The Context menu contains actions that can be executed on the selected elements. Selections with only one element may have special actions specific to that element.
+Kontekstni meni sadrži radnje koje možete izvršiti nad izabranim elementima. Ako izaberete samo jedan element, mogu biti dostupne radnje specifične za njega.
 
-* <Scissors className="inline-icon" /> `Cut` - Deletes the selection and adds it to the clipboard.
-* <Copy className="inline-icon" /> `Copy` - Adds the selection to the clipboard.
-* <CopySimple className="inline-icon" /> `Duplicate` - Creates a duplicate version of the selection to place on the canvas.
-* <Trash className="inline-icon" /> `Delete` - Deletes the selection.
-* <Layout className="inline-icon" /> `Arrange` - [Arrange](../layers#arrange) the order in which the selection is rendered relative to the other elements in its [Layer](../layers).
-* <Wrench className="inline-icon" /> `Operations` - Flips the selection vertically or horizontally and provides renderer-specific operations when available.
-* <Faders className="inline-icon" /> `Properties` - Opens the properties view of the selection. Default properties are position, rotation and shear
-* <Folder className="inline-icon" /> `Change collection` - Changes the [Collection](../tools/collection) this selection belongs to. Here you need to enter the name of the (maybe nonexistent) collection.
-* <Stack className="inline-icon" /> `Move to layer` - Changes the [Layer](../layers) this selection belongs to.
-* <Export className="inline-icon" /> `Export` - Exports the selection as an Image, SVG or PDF.
-* <PlusCircle className="inline-icon" /> `Add to pack` - Adds the selection as an asset to a [Pack](../pack/#adding-a-component-into-a-pack)
+* <Scissors className="inline-icon" /> `Cut` – Briše izbor i dodaje ga u ostavu.
+* <Copy className="inline-icon" /> `Copy` – Dodaje izbor u ostavu.
+* <CopySimple className="inline-icon" /> `Duplicate` – Pravi kopiju izbora koju možete postaviti na platno.
+* <Trash className="inline-icon" /> `Delete` – Briše izbor.
+* <Layout className="inline-icon" /> `Arrange` – [Podešava redosled](../layers#arrange) iscrtavanja izbora u odnosu na ostale elemente na istom [sloju](../layers).
+* <Wrench className="inline-icon" /> `Operations` – Prevrće izbor uspravno ili vodoravno i nudi posebne radnje mehanizma za iscrtavanje kada su dostupne.
+* <Faders className="inline-icon" /> `Properties` – Otvara prikaz svojstava izbora. Podrazumevana svojstva su položaj, rotacija i smicanje
+* <Folder className="inline-icon" /> `Change collection` – Menja [kolekciju](../tools/collection) kojoj izbor pripada. Ovde treba da unesete naziv kolekcije, čak i ako ona još ne postoji.
+* <Stack className="inline-icon" /> `Move to layer` – Menja [sloj](../layers) kome izbor pripada.
+* <Export className="inline-icon" /> `Export` – Izvozi izbor kao sliku, SVG ili PDF.
+* <PlusCircle className="inline-icon" /> `Add to pack` – Dodaje izbor kao resurs u [paket](../pack/#adding-a-component-into-a-pack)
 
-Special actions:
+Posebne radnje:
 
-* <Clipboard className="inline-icon" /> `Paste` - Using long press with the [Select tool](../tools/select) on an empty canvas position pastes the clipboard at that point.
-* <Polygon className="inline-icon" /> `Edit` - Enters edit mode for this specific [Polygon](../tools/polygon)
+* <Clipboard className="inline-icon" /> `Paste` – Dugim pritiskom [alatom Izaberi](../tools/select) na prazno mesto na platnu lepite sadržaj ostave na to mesto.
+* <Polygon className="inline-icon" /> `Edit` – Prelazi u režim uređivanja ovog [mnogougla](../tools/polygon)

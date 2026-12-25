@@ -1,33 +1,33 @@
 ---
-title: Exporting
+title: Export
 ---
 
-Use **Export** in the Butterfly menu while a document is open. Pick a Butterfly note format when you want to preserve the note for later editing, or choose an output format to share its appearance with another app.
+Cu un document deschis, folosește **Exportă** din meniul Butterfly. Alege un format de notă Butterfly pentru a putea continua editarea mai târziu sau un format de export pentru a partaja aspectul notei cu altă aplicație.
 
-| Format                                     | Use it for                                                                                   |
-| ------------------------------------------ | -------------------------------------------------------------------------------------------- |
-| Packaged file (`.bfly`) | A compact, editable Butterfly note.                                          |
-| Raw file (`.tbfly`)     | An editable, text based Butterfly note that works well with version control. |
-| Imagine                                    | A raster picture of the selected view or page.                               |
-| VSG                                        | A vector export of the selected view or page.                                |
-| PDF                                        | One or more pages or areas for printing or sharing.                          |
-| Xournal++                                  | Moving a copy of the note to Xournal++.                                      |
+| Format de fișier                               | Utilizare                                                                                           |
+| ---------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| Fișier împachetat (`.bfly`) | O notă Butterfly compactă și editabilă.                                             |
+| Fișier brut (`.tbfly`)      | O notă Butterfly editabilă, în format text, potrivită pentru controlul versiunilor. |
+| Imagine                                        | O imagine raster a vizualizării sau paginii selectate.                              |
+| SVG                                            | Un export vectorial al vizualizării sau paginii selectate.                          |
+| PDF                                            | Una sau mai multe pagini ori zone pentru tipărire sau partajare.                    |
+| Xournal++                                      | Transferul unei copii a notei în Xournal++.                                         |
 
-See [Storage](../storage/#supported-file-types) for more about Butterfly note files. Image, SVG, PDF, and Xournal++ exports should be treated as output copies rather than substitutes for your editable Butterfly note.
+Pentru detalii despre fișierele de note Butterfly, consultă [Stocare](../storage/#supported-file-types). Tratează exporturile ca imagine, SVG, PDF sau Xournal++ drept copii pentru distribuire și păstrează nota Butterfly editabilă.
 
-## Export an image or SVG {#export-an-image-or-svg}
+## Exportă o imagine sau un SVG {#export-an-image-or-svg}
 
-1. Open the Butterfly menu and choose **Export → Image** or **Export → SVG**.
-2. In the preview dialog, select **View** to use the current viewport or **Page** to fit the page content.
-3. Adjust the position, size, scale, rotation, or padding if needed. Image exports also have image specific options.
-4. Choose **Export** to save the file. **Share** is offered on supported platforms.
+1. Deschide meniul Butterfly și alege **Exportă → Imagine** sau **Exportă → SVG**.
+2. În caseta de previzualizare, selectează **Vizualizare** pentru porțiunea vizibilă curentă sau **Pagină** pentru a încadra conținutul paginii.
+3. Ajustează poziția, dimensiunea, scara, rotația sau marginile după nevoie. Exportul imaginilor oferă și opțiuni specifice acestora.
+4. Alege **Exportă** pentru a salva fișierul. Opțiunea **Distribuie** este disponibilă pe platformele compatibile.
 
-The pin button in this dialog adds an Export action to the document toolbar using the current settings. Selecting that action opens the export dialog again, so you can review it before saving.
+Butonul de fixare din această casetă adaugă în bara de instrumente a documentului o acțiune de export cu setările curente. Când selectezi această acțiune, caseta de export se redeschide pentru a putea verifica setările înainte de salvare.
 
-You can also use an [area](../areas/) to define a particular region of the canvas for export.
+Poți folosi și o [zonă](../areas/) pentru a delimita o anumită regiune a pânzei pentru export.
 
-## Export a PDF {#export-a-pdf}
+## Exportă ca PDF {#export-a-pdf}
 
-Choose **Export → PDF**. The PDF dialog contains a list of areas to export. Add areas from the document, adjust their order and settings, and export the result. You can save the area list as a preset and reuse an existing preset later.
+Selectați **Exportă → PDF**. Caseta de dialog PDF conține lista zonelor de exportat. Adaugă zone din document, ajustează-le ordinea și setările, apoi exportă rezultatul. Poți salva lista de zone ca presetare și poți refolosi ulterior o presetare existentă.
 
-PDF export is useful when you need fixed pages from Butterfly's infinite canvas. Set up [areas](../areas/) around the content you want on each output page before exporting.
+Exportul PDF este util când ai nevoie de pagini fixe din pânza infinită a Butterfly. Înainte de export, delimitează [zone](../areas/) în jurul conținutului dorit pe fiecare pagină finală.

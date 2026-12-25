@@ -2,31 +2,31 @@
 title: תבניות
 ---
 
-In Butterfly, templates are a helpful way to make a document a starting point for quick use.
+תבניות ב־Butterfly מאפשרות להפוך מסמך בקלות לנקודת מוצא לעבודה מהירה.
 
-For example, if you like having a [highlighter](../tools/pen/) and a dotted [background](../background/) when taking notes, you can use templates to quickly apply the tools you need and the specific background you like.
+לדוגמה, אם אתם אוהבים להשתמש ב[מדגש](../tools/pen/) וב[רקע](../background/) מנוקד בעת רישום הערות, תבניות מאפשרות להחיל במהירות את הכלים הדרושים ואת הרקע המועדף עליכם.
 
-## What do templates store?
+## מה נשמר בתבניות?
 
-Templates are basically documents that you use as a starting point.
+תבניות הן למעשה מסמכים שמשמשים נקודת מוצא.
 
-They store everything a normal document does, including:
+הן שומרות את כל מה שנשמר במסמך רגיל, כולל:
 
-- [Tools](../tools/)
-- Document Content like pictures, drawings, strokes, etc.
-- The settings for each tool
-- [Layers](../layers/)
-- [Areas](../areas/)
-- [Pages](../pages/)
+- [כלים](../tools/)
+- תוכן המסמך כגון תמונות, ציורים, קווים ועוד.
+- ההגדרות של כל כלי
+- [שכבות](../layers/)
+- [אזורים](../areas/)
+- [עמודים](../pages/)
 
-## How to make a template?
+## איך יוצרים תבנית?
 
-Make a note with the content, tools, pages, and background you want to reuse. Open the Butterfly menu, choose **Templates**, then select **Create** in the template dialog. Enter a name. The file name and directory fields are optional; use them if you want to control how the template is stored.
+צרו הערה עם התוכן, הכלים, העמודים והרקע שתרצו להשתמש בהם שוב. פתחו את תפריט Butterfly, בחרו **תבניות** ואז בחרו **יצירה** בתיבת הדו־שיח של התבניות. יש להזין שם. שדות שם הקובץ והתיקייה הם רשות. השתמשו בהם אם תרצו לקבוע איך התבנית תישמר.
 
-When creating another note, select a template from the Home view's Quickstart section or choose **Templates** from the Butterfly menu in an open document. Creating a note from a template makes a separate document, so later edits to that note do not change the template.
+כשתיצרו הערה נוספת, בחרו תבנית במדור ההתחלה המהירה בתצוגת הבית או בחרו **תבניות** בתפריט Butterfly במסמך פתוח. יצירת הערה מתבנית יוצרת מסמך נפרד, כך שעריכות מאוחרות יותר בהערה לא ישנו את התבנית.
 
-The template dialog can switch storage connections and export templates as packaged or raw Butterfly files. You can also select multiple user templates to export or delete them.
+בתיבת הדו־שיח של התבניות אפשר לעבור בין חיבורי אחסון ולייצא תבניות כקובצי Butterfly ארוזים או גולמיים. אפשר גם לבחור כמה תבניות משתמש כדי לייצא או למחוק אותן.
 
-## Where can I find more templates?
+## איפה אפשר למצוא עוד תבניות?
 
-Export a template from the template dialog to share it as a Butterfly file. You can also share templates with the community through [Matrix or Discord](/community/).
+ייצאו תבנית מתיבת הדו־שיח של התבניות כדי לשתף אותה כקובץ Butterfly. אפשר גם לשתף תבניות עם הקהילה דרך [Matrix או Discord](/community/).

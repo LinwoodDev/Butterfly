@@ -1,11 +1,11 @@
 ---
-title: Spacer tool
+title: Công cụ «Khoảng trống»
 ---
 
-With this tool you can add space between elements by dragging where you want to add space. Note that [Areas](../../areas) are not affected by this tool. Only their content is.
+Dùng công cụ này để thêm khoảng trống giữa các phần tử bằng cách kéo tại vị trí cần chèn. Lưu ý rằng công cụ này không ảnh hưởng đến các [khu vực](../../areas). Chỉ nội dung bên trong chịu tác động.
 
-## Configuration
+## Cài đặt
 
-| Property  | Default | Mô tả                                                                          |
-| --------- | ------- | ------------------------------------------------------------------------------ |
-| Direction | Ngang   | Choose whether the tool adds space horizontally or vertically. |
+| Thuộc tính | Mặc định | Mô tả                                                                  |
+| ---------- | -------- | ---------------------------------------------------------------------- |
+| Hướng      | Ngang    | Chọn thêm khoảng trống theo chiều ngang hay chiều dọc. |

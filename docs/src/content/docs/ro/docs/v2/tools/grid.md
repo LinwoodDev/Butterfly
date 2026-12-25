@@ -1,27 +1,27 @@
 ---
-title: Grid tool
+title: Grilă
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 Instrument care poate fi activat și dezactivat]
 
-This is a special tool.
-It can't be selected and will run the action immediately when you click on it.
+Este un instrument special.
+Nu poate fi selectată. Acțiunea se execută imediat ce apeși pe ea.
 
 :::
 
-With this tool you can show a grid over the canvas.
-Inputs get snapped to the grid.
+Acest instrument afișează o grilă peste pânză.
+Pozițiile se aliniază la grilă.
 
-The grid is a canvas aid. To draw straight lines at a chosen angle, use the [Ruler tool](../ruler/). To make a grid part of the page itself, configure a [pattern background](../../background/#pattern-layers).
+Grila ajută la desenarea pe pânză. Folosește [rigla](../ruler/) pentru linii drepte la un unghi ales. Ca să incluzi grila în pagină, configurează un [fundal cu model](../../background/#pattern-layers).
 
 ## Configurare
 
-|        Proprietate |           Implicit          | Descriere                                                                                              |
-| -----------------: | :-------------------------: | :----------------------------------------------------------------------------------------------------- |
-|         Dimensiune | (20, 20) | The size of the grid cells on the x and y axis.                                        |
-|             Offset |  (0, 0)  | The offset of the grid on the x and y axis.                                            |
-|            Culoare |            Negru            | The color of the grid.                                                                 |
-|               Alfa |             255             | The opacity of the grid lines.                                                         |
-| Lățimea conturului |              1              | The width of the grid lines.                                                           |
-|    Depinde de zoom |             fals            | Changes the grid cell spacing and snapping behavior relative to the zoom level.        |
-| Depinde de poziție |             fals            | Makes the grid depend on the canvas position instead of staying fixed on the viewport. |
+|        Proprietate |           Implicit          | Descriere                                                                                                     |
+| -----------------: | :-------------------------: | :------------------------------------------------------------------------------------------------------------ |
+|         Dimensiune | (20, 20) | Dimensiunea celulelor grilei pe axele X și Y.                                                 |
+|            Decalaj |  (0, 0)  | Decalajul grilei pe axele X și Y.                                                             |
+|            Culoare |            Negru            | Culoarea grilei.                                                                              |
+|               Alfa |             255             | Opacitatea liniilor grilei.                                                                   |
+| Lățimea conturului |              1              | Grosimea liniilor grilei.                                                                     |
+|    Depinde de zoom |            false            | Ajustează distanța dintre liniile grilei și alinierea la grilă în funcție de nivelul de zoom. |
+| Depinde de poziție |            false            | Grila se deplasează odată cu pânza în loc să rămână fixă în zona vizibilă.                    |

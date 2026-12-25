@@ -1,11 +1,11 @@
 ---
-title: Spacer tool
+title: Helykitöltő
 ---
 
-With this tool you can add space between elements by dragging where you want to add space. Note that [Areas](../../areas) are not affected by this tool. Only their content is.
+Ezzel az eszközzel húzással növelheti meg az elemek közötti helyet ott, ahol szüksége van rá. Ez az eszköz magukra a [területekre](../../areas) nem hat. Csak a tartalmuk változik.
 
-## Configuration
+## Beállítások
 
-| Property  | Default    | Leírás                                                                         |
-| --------- | ---------- | ------------------------------------------------------------------------------ |
-| Direction | Vízszintes | Choose whether the tool adds space horizontally or vertically. |
+| Tulajdonság | Alapértelmezett | Leírás                                                                                         |
+| ----------- | --------------- | ---------------------------------------------------------------------------------------------- |
+| Irány       | Vízszintes      | Válassza ki, hogy az eszköz vízszintesen vagy függőlegesen adjon hozzá helyet. |

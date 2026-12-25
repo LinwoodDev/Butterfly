@@ -1,14 +1,14 @@
 ---
-title: Eye dropper tool
+title: Kapaljka
 ---
 
-:::note[⚡ Action tool]
+:::note[⚡ Alat za radnje]
 
-This is a special action tool.
-It can't be selected permanently and will run the action immediately when you click on it.
+Ovo je poseban alat za izvršavanje radnje.
+Ne može da ostane izabran. Radnja se izvršava čim kliknete na njega.
 
 :::
 
-When clicking on this tool you can find the color of the part you clicked on. The color will be copied to the clipboard. You can also choose colors directly with the [color picker](../../colors/).
+Kliknite ovim alatom na deo platna da biste saznali njegovu boju. Boja će biti kopirana u klipbord. Boje možete da birate i direktno pomoću [birača boja](../../colors/).
 
-If used as a [temporary tool](../#temporary-tools), the color will be applied to the primary selected tool.
+Ako ga koristite kao [privremeni alat](../#temporary-tools), boja se primenjuje na glavni izabrani alat.

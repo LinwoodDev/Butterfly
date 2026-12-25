@@ -1,297 +1,297 @@
 ---
-title: Importing from Microsoft OneNote
+title: Uvoz iz programa Microsoft OneNote
 ---
 
 :::note
-This feature is only available in Butterfly 2.6.0-beta.1 and later.
+Ova funkcija je dostupna samo u aplikaciji Butterfly od verzije 2.6.0-beta.1.
 :::
 
-Butterfly can convert Microsoft OneNote sections and packaged notebooks into
-Butterfly documents.
+Butterfly može pretvoriti odeljke i upakovane beležnice programa Microsoft OneNote u
+Butterfly dokumente.
 
-## Supported file types
+## Podržani tipovi datoteka
 
-Butterfly supports these OneNote formats:
+Butterfly podržava sledeće OneNote formate:
 
-- `.one` — a single OneNote section
-- `.onepkg` — a packaged OneNote notebook containing multiple sections and
-  section groups
+- `.one` – jedan OneNote odeljak
+- `.onepkg` – upakovana OneNote beležnica koja sadrži više odeljaka i
+  grupa odeljaka
 
-For transferring an entire notebook, `.onepkg` is usually the most convenient
-format. Use `.one` when you only want to transfer one section.
+Za prenos cele beležnice `.onepkg` je obično najpogodniji
+format. Koristite `.one` kada želite da prenesete samo jedan odeljak.
 
-Butterfly does not currently import loose `.onetoc2` files or a ZIP file
-downloaded from OneNote for the web directly.
+Butterfly trenutno ne uvozi direktno zasebne `.onetoc2` datoteke ni ZIP datoteku
+preuzetu iz programa OneNote za veb.
 
 :::note
-Keep the original OneNote files until you have reviewed the imported document.
-Importing is a conversion, and some OneNote features cannot be represented
-exactly in Butterfly.
+Sačuvajte izvorne OneNote datoteke dok ne pregledate uvezeni dokument.
+Uvoz podrazumeva konverziju i neke funkcije programa OneNote nije moguće
+precizno prikazati u aplikaciji Butterfly.
 :::
 
-## Exporting from the OneNote desktop app
+## Izvoz iz programa OneNote za računare
 
-The instructions below apply to the OneNote desktop application on Windows,
-as included with Microsoft 365 and recent desktop versions of Microsoft
-Office.
+Uputstva u nastavku važe za OneNote za Windows računare,
+koji dolazi uz Microsoft 365 i novije verzije paketa Microsoft
+Office za računare.
 
-Before exporting, allow OneNote to finish synchronizing the notebook. This is
-especially important for notebooks stored in OneDrive or SharePoint.
+Pre izvoza sačekajte da OneNote završi sinhronizaciju beležnice. To je
+posebno važno za beležnice sačuvane na servisima OneDrive ili SharePoint.
 
-### Exporting an entire notebook
+### Izvoz cele beležnice
 
-1. Open the notebook in the OneNote desktop application.
-2. Select **File** in the upper-left corner.
-3. Select **Export**.
-4. Under **Export Current**, select **Notebook**.
-5. Under **Select Format**, select **OneNote Package (`*.onepkg`)**.
-6. Select **Export**.
-7. Choose a local folder and enter a name for the exported file.
-8. Select **Save**.
+1. Otvorite beležnicu u programu OneNote za računare.
+2. Izaberite **Datoteka** u gornjem levom uglu.
+3. Izaberite **Izvezi**.
+4. U odeljku **Izvezi trenutno** izaberite **Beležnica**.
+5. U odeljku **Izaberite format** izaberite **OneNote paket (`*.onepkg`)**.
+6. Izaberite **Izvezi**.
+7. Izaberite lokalnu fasciklu i unesite naziv izvezene datoteke.
+8. Izaberite **Sačuvaj**.
 
-You can now import the resulting `.onepkg` file into Butterfly.
+Sada možete uvesti dobijenu `.onepkg` datoteku u Butterfly.
 
-The package contains the notebook's sections and section groups. Butterfly
-uses this structure when naming and organizing the imported pages.
+Paket sadrži odeljke i grupe odeljaka beležnice. Butterfly
+koristi ovu strukturu pri imenovanju i organizovanju uvezenih stranica.
 
 :::note
-The available formats can differ between OneNote versions. If **OneNote
-Package (`*.onepkg`)** is not shown, export the sections separately as `.one`
-files using the instructions below.
+Dostupni formati mogu se razlikovati među verzijama programa OneNote. Ako se opcija **OneNote
+paket (`*.onepkg`)** ne prikazuje, izvezite odeljke zasebno kao `.one`
+datoteke prema uputstvima u nastavku.
 :::
 
-### Exporting a single section
+### Izvoz pojedinačnog odeljka
 
-1. Open the notebook in the OneNote desktop application.
+1. Otvorite beležnicu u programu OneNote za računare.
 
-2. Select the section that you want to export.
+2. Izaberite odeljak koji želite da izvezete.
 
-3. Select **File**.
+3. Izaberite **Datoteka**.
 
-4. Select **Export**.
+4. Izaberite **Izvezi**.
 
-5. Under **Export Current**, select **Section**.
+5. U odeljku **Izvezi trenutno** izaberite **Odeljak**.
 
-6. Under **Select Format**, select **OneNote Section (`*.one`)**.
+6. U odeljku **Izaberite format** izaberite **OneNote odeljak (`*.one`)**.
 
-   Depending on your OneNote version, this option may be named
-   **OneNote 2010–2016 Section (`*.one`)**.
+   U zavisnosti od verzije programa OneNote, ova opcija može se zvati
+   **OneNote 2010–2016 odeljak (`*.one`)**.
 
-7. Select **Export**.
+7. Izaberite **Izvezi**.
 
-8. Choose a local folder and enter a name for the section.
+8. Izaberite lokalnu fasciklu i unesite naziv odeljka.
 
-9. Select **Save**.
+9. Izaberite **Sačuvaj**.
 
-Repeat these steps for every section that you want to move to Butterfly.
+Ponovite ove korake za svaki odeljak koji želite da prenesete u Butterfly.
 
-Exporting sections individually does not preserve the complete notebook
-hierarchy in one file. Each `.one` file is imported separately.
+Pojedinačni izvoz odeljaka ne čuva celu hijerarhiju beležnice
+u jednoj datoteci. Svaka `.one` datoteka uvozi se zasebno.
 
-### Do not export as PDF for a OneNote import
+### Za uvoz iz programa OneNote nemojte izvoziti u PDF
 
-The OneNote export screen also offers formats such as PDF and XPS. These
-formats contain a rendered copy of the pages rather than their original
-OneNote structure.
+Ekran za izvoz u programu OneNote nudi i formate kao što su PDF i XPS. Ovi
+formati sadrže kopiju prikaza stranica bez njihove izvorne
+OneNote strukture.
 
-Choose `.one` or `.onepkg` when you want Butterfly to convert editable content
-such as text, handwriting, images, tables, and attachments.
+Izaberite `.one` ili `.onepkg` kada želite da Butterfly konvertuje sadržaj koji se može uređivati,
+kao što su tekst, rukopis, slike, tabele i prilozi.
 
-Use PDF import only when a visual, non-editable representation of the OneNote
-pages is sufficient.
+Koristite uvoz PDF-a samo kada je dovoljan vizuelni prikaz OneNote
+stranica koji se ne može uređivati.
 
-## Alternative: downloading a notebook from OneNote for the web
+## Druga mogućnost – preuzimanje beležnice iz programa OneNote za veb
 
-Microsoft also provides a notebook download through OneNote for the web.
+Microsoft omogućava i preuzimanje beležnice preko programa OneNote za veb.
 
-This method is currently limited to notebooks stored in a personal OneDrive
-account. It is not available for notebooks stored in a work or school
-OneDrive account or in SharePoint.
+Ovaj način je trenutno ograničen na beležnice sačuvane na ličnom OneDrive
+nalogu. Nije dostupan za beležnice sačuvane na poslovnom ili školskom
+OneDrive nalogu ili na servisu SharePoint.
 
-1. Open OneNote for the web in a browser.
-2. Find the notebook in the notebook list.
-3. Right-click the notebook.
-4. Select **Export notebook**.
-5. Confirm the export.
-6. Wait for the notebook to be downloaded.
-7. Extract the downloaded ZIP archive.
+1. Otvorite OneNote za veb u pregledaču.
+2. Pronađite beležnicu na spisku beležnica.
+3. Kliknite desnim tasterom miša na beležnicu.
+4. Izaberite **Izvezi beležnicu**.
+5. Potvrdite izvoz.
+6. Sačekajte da se beležnica preuzme.
+7. Raspakujte preuzetu ZIP arhivu.
 
-The extracted notebook usually contains individual `.one` section files and
-an `.onetoc2` table-of-contents file.
+Raspakovana beležnica obično sadrži zasebne `.one` datoteke odeljaka i
+`.onetoc2` datoteku sa sadržajem beležnice.
 
-Butterfly cannot currently import the downloaded ZIP archive or the
-`.onetoc2` file directly. Import the contained `.one` section files one at a
-time.
+Butterfly trenutno ne može direktno uvesti preuzetu ZIP arhivu ni
+`.onetoc2` datoteku. Uvozite sadržane `.one` datoteke odeljaka jednu po
+jednu.
 
-For a complete notebook import that preserves more of its hierarchy, prefer a
-`.onepkg` export from the Windows desktop application when that option is
-available.
+Za uvoz cele beležnice uz očuvanje većeg dela hijerarhije, dajte prednost
+izvozu u `.onepkg` iz aplikacije za Windows računare kada je ta opcija
+dostupna.
 
-## Importing the file into Butterfly
+## Uvoz datoteke u Butterfly
 
-1. Open Butterfly.
-2. Open an existing Butterfly document or create a new one.
-3. Open the **Add** dialog.
-4. Select **OneNote**.
-5. Choose the exported `.one` or `.onepkg` file.
-6. Wait while Butterfly reads and converts the file.
-7. Complete any dialogs concerning embedded XPS printouts.
-8. Review the imported pages.
+1. Otvorite Butterfly.
+2. Otvorite postojeći Butterfly dokument ili napravite novi.
+3. Otvorite dijalog **Dodaj**.
+4. Izaberite **OneNote**.
+5. Izaberite izvezenu `.one` ili `.onepkg` datoteku.
+6. Sačekajte da Butterfly pročita i konvertuje datoteku.
+7. Prođite kroz sve dijaloge koji se odnose na ugrađene XPS otiske.
+8. Pregledajte uvezene stranice.
 
-A `.one` file imports one section. A `.onepkg` file can contain multiple
-sections and section groups.
+Datotekom `.one` uvozite jedan odeljak. Datoteka `.onepkg` može sadržati više
+odeljaka i grupa odeljaka.
 
-Butterfly creates a page for each supported OneNote page and attempts to
-preserve supported content, including:
+Butterfly pravi stranicu za svaku podržanu OneNote stranicu i pokušava da
+sačuva podržani sadržaj, uključujući:
 
-- Text and basic rich-text formatting
-- Handwriting and ink strokes
-- Images
-- Tables
-- Attached files
-- Printed document pages, when their XPS data can be converted to PDF
+- Tekst i osnovno oblikovanje obogaćenog teksta
+- Rukopis i poteze mastilom
+- Slike
+- Tabele
+- Priložene datoteke
+- Stranice odštampanih dokumenata kada se njihovi XPS podaci mogu pretvoriti u PDF
 
-Section and section-group names are used as part of the imported Butterfly
-page paths.
+Nazivi odeljaka i grupa odeljaka koriste se kao deo putanja uvezenih stranica
+u aplikaciji Butterfly.
 
-## Import limitations
+## Ograničenja uvoza
 
-OneNote and Butterfly use different document models. The importer therefore
-cannot guarantee a pixel-perfect or fully editable copy of every page.
+OneNote i Butterfly koriste različite modele dokumenata. Zato alat za uvoz
+ne može garantovati da će kopija svake stranice biti tačna do piksela ili u potpunosti izmenljiva.
 
-After importing, check in particular:
+Posle uvoza posebno proverite:
 
-- Text positioning and wrapping
-- Fonts that are not installed on the current device
-- Complex formatting
-- Tables and nested content
-- Equations and uncommon OneNote objects
-- Embedded files
-- Page backgrounds
-- Printed documents
-- Internal links between OneNote pages
-- Password-protected or encrypted sections
+- Položaj i prelamanje teksta
+- Fontove koji nisu instalirani na trenutnom uređaju
+- Složeno oblikovanje
+- Tabele i ugnežđeni sadržaj
+- Jednačine i neuobičajene OneNote objekte
+- Ugrađene datoteke
+- Pozadine stranica
+- Odštampani dokumenti
+- Unutrašnje veze između OneNote stranica
+- Odeljke zaštićene lozinkom ili šifrovane odeljke
 
-Unsupported or unknown OneNote objects may be omitted. Parser warnings may
-also be stored with the imported document or page.
+Nepodržani ili nepoznati OneNote objekti mogu biti izostavljeni. Upozorenja parsera mogu se
+sačuvati uz uvezeni dokument ili stranicu.
 
-For large notebooks, importing can take some time. Notebooks containing many
-images, attachments, or printed documents also require more memory and disk
-space.
+Uvoz velikih beležnica može potrajati. Beležnice sa mnogo
+slika, priloga ili odštampanih dokumenata zahtevaju i više memorije i prostora
+na disku.
 
-## Printed documents and XPS files
+## Odštampani dokumenti i XPS datoteke
 
-OneNote may store inserted file printouts as XPS files. Butterfly displays
-these printouts as PDF elements, so the XPS data must first be converted to
+OneNote može čuvati umetnute otiske datoteka kao XPS datoteke. Butterfly prikazuje
+ove otiske kao PDF elemente, pa XPS podatke prvo treba pretvoriti u
 PDF.
 
-### Automatic conversion
+### Automatska konverzija
 
-On native desktop platforms, Butterfly first tries to run the following
-command:
+U aplikaciji instaliranoj na računaru Butterfly prvo pokušava da pokrene sledeću
+komandu:
 
 ```text
 xpstopdf
 ```
 
-Automatic conversion only works when `xpstopdf` is installed and available
-through the system's `PATH`.
+Automatska konverzija radi samo ako je `xpstopdf` instaliran i dostupan
+preko sistemske promenljive `PATH`.
 
-When the command is missing or conversion fails, Butterfly opens the manual
-conversion workflow.
+Ako komanda nedostaje ili konverzija ne uspe, Butterfly pokreće postupak ručne
+konverzije.
 
-Automatic XPS conversion is unavailable in the web version of Butterfly.
+Automatska XPS konverzija nije dostupna u veb-verziji aplikacije Butterfly.
 
-### Manual conversion
+### Ručna konverzija
 
-When Butterfly asks you to convert an XPS printout manually:
+Kada Butterfly zatraži da ručno konvertujete XPS otisak:
 
-1. Select **Convert manually**.
-2. Select **Export XPS**.
-3. Save the exported `.xps` file somewhere you can find it.
-4. Convert the XPS file to PDF using an external application.
-5. Return to Butterfly.
-6. Select **Select converted PDF**.
-7. Select the corresponding PDF file.
+1. Izaberite **Konvertuj ručno**.
+2. Izaberite **Izvezi XPS**.
+3. Sačuvajte izvezenu `.xps` datoteku na mestu gde ćete je lako pronaći.
+4. Pretvorite XPS datoteku u PDF pomoću spoljne aplikacije.
+5. Vratite se u Butterfly.
+6. Izaberite **Izaberi konvertovani PDF**.
+7. Izaberite odgovarajuću PDF datoteku.
 
-Butterfly verifies that the selected file appears to be a valid PDF before
-continuing the import.
+Butterfly proverava da li izabrana datoteka izgleda kao ispravan PDF pre
+nastavka uvoza.
 
-Canceling the file picker returns to the conversion dialog and does not cancel
-the complete OneNote import.
+Otkazivanjem izbora datoteke vraćate se u dijalog za konverziju bez otkazivanja
+celog uvoza iz programa OneNote.
 
-You can also choose:
+Možete izabrati i:
 
-- **Skip this file** — omit only the current printout
-- **Skip all XPS files** — omit all remaining XPS printouts while importing
-  the rest of the notebook
-- **Export XPS again** — save another copy of the current XPS file
+- **Preskoči ovu datoteku** – izostavlja samo trenutni otisak
+- **Preskoči sve XPS datoteke** – izostavlja sve preostale XPS otiske tokom uvoza
+  ostatka beležnice
+- **Ponovo izvezi XPS** – čuva još jednu kopiju trenutne XPS datoteke
 
-Skipping an XPS printout does not skip the OneNote page or cancel the remaining
-notebook import. Only the affected printed document is omitted.
+Preskakanjem XPS otiska ne preskačete OneNote stranicu niti otkazujete preostali
+uvoz beležnice. Izostavlja se samo odgovarajući odštampani dokument.
 
-:::caution[MuPDF and OneNote XPS files]
-MuPDF cannot handle the XPS files produced or embedded by OneNote correctly.
+:::caution[MuPDF i OneNote XPS datoteke]
+MuPDF ne može pravilno obraditi XPS datoteke koje OneNote pravi ili ugrađuje.
 
-Do not use MuPDF-based tools, including `mutool`, to convert these files.
-Use a different XPS-to-PDF converter.
+Za konverziju ovih datoteka nemojte koristiti alate zasnovane na MuPDF-u, uključujući `mutool`.
+Koristite drugi alat za pretvaranje XPS-a u PDF.
 :::
 
-When several OneNote printout pages refer to the same XPS document, Butterfly
-reuses the converted PDF instead of asking for the same conversion repeatedly.
+Kada više stranica otiska u programu OneNote upućuje na isti XPS dokument, Butterfly
+ponovo koristi konvertovani PDF kako ne bi više puta tražio istu konverziju.
 
-## Troubleshooting
+## Rešavanje problema
 
-### The OneNote option is missing in Butterfly
+### U aplikaciji Butterfly nedostaje opcija OneNote
 
-Make sure you are using a Butterfly version that includes OneNote import
-support. The importer accepts files ending in `.one` and `.onepkg`.
+Proverite da li koristite verziju aplikacije Butterfly koja podržava uvoz
+iz programa OneNote. Alat za uvoz prihvata datoteke sa nastavcima `.one` i `.onepkg`.
 
-### OneNote does not offer a `.onepkg` format
+### OneNote ne nudi format `.onepkg`
 
-The available export formats depend on the OneNote edition and account
-configuration.
+Dostupni formati izvoza zavise od izdanja programa OneNote i podešavanja
+naloga.
 
-Export each section as a `.one` file instead. For personal OneDrive notebooks,
-you can also download the notebook through OneNote for the web, extract the
-archive, and import its `.one` files separately.
+Umesto toga izvezite svaki odeljak kao `.one` datoteku. Za beležnice na ličnom OneDrive nalogu
+možete i preuzeti beležnicu preko programa OneNote za veb, raspakovati
+arhivu i zasebno uvesti njene `.one` datoteke.
 
-### Butterfly asks for `xpstopdf`
+### Butterfly traži `xpstopdf`
 
-The notebook contains one or more printed documents stored as XPS.
+Beležnica sadrži jedan ili više odštampanih dokumenata sačuvanih u formatu XPS.
 
-Install `xpstopdf` and ensure that it is available through `PATH`, or use the
-manual conversion workflow.
+Instalirajte `xpstopdf` i proverite da li je dostupan preko promenljive `PATH` ili koristite
+postupak ručne konverzije.
 
-### The converted PDF is rejected
+### Konvertovani PDF je odbijen
 
-Make sure you selected the actual converted PDF rather than the original XPS
-file or a renamed file.
+Proverite da li ste izabrali PDF koji je zaista dobijen konverzijom, a ne izvornu XPS
+datoteku ili preimenovanu datoteku.
 
-Changing a filename from `.xps` to `.pdf` does not convert the document.
+Promena nastavka datoteke iz `.xps` u `.pdf` ne konvertuje dokument.
 
-### A printout is missing after import
+### Posle uvoza nedostaje otisak
 
-The XPS conversion may have failed or the file may have been skipped. Import
-the notebook again and provide a converted PDF when Butterfly displays the
-conversion dialog.
+Možda XPS konverzija nije uspela ili je datoteka preskočena. Ponovo uvezite
+beležnicu i dostavite konvertovani PDF kada Butterfly prikaže
+dijalog za konverziju.
 
-### Some content is missing or formatted differently
+### Deo sadržaja nedostaje ili je drugačije oblikovan
 
-The object may not yet be supported by the OneNote parser or by Butterfly's
-document model. Keep the original OneNote notebook and compare it with the
-imported result.
+Možda OneNote parser ili model dokumenata aplikacije Butterfly
+još ne podržava taj objekat. Sačuvajte izvornu OneNote beležnicu i uporedite je sa
+rezultatom uvoza.
 
-## Acknowledgements
+## Zahvalnice
 
-Butterfly's OneNote import uses Dart and Flutter bindings based on
-[onenote.rs](https://github.com/msiemens/onenote.rs), an open-source Microsoft
-OneNote file parser implemented in Rust.
+Za uvoz iz programa OneNote aplikacija Butterfly koristi veze za Dart i Flutter zasnovane na
+projektu [onenote.rs](https://github.com/msiemens/onenote.rs), parseru otvorenog koda za Microsoft
+OneNote datoteke napisanom u jeziku Rust.
 
-Special thanks to Matthias Siemens and all contributors to `onenote.rs` for
-their work on understanding and implementing the OneNote file formats.
-Without their project, native OneNote file import in Butterfly would not be
-possible.
+Posebno zahvaljujemo Matijasu Simensu (Matthias Siemens) i svim saradnicima na projektu `onenote.rs` za
+rad na razumevanju i primeni formata datoteka programa OneNote.
+Bez njihovog projekta ugrađeni uvoz OneNote datoteka u Butterfly ne bi bio
+moguć.
 
-`onenote.rs` is an independent open-source project and is not affiliated with
-or endorsed by Microsoft.
+`onenote.rs` je nezavisan projekat otvorenog koda koji nije povezan sa kompanijom Microsoft
+niti ga ona zvanično podržava.

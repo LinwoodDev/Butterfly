@@ -1,59 +1,59 @@
 ---
-title: Paints
+title: Tratti e riempimenti
 ---
 
-Paint controls how a stroke or fill appears. The [Pen](../tools/pen/), [Shape](../tools/shape/), and [Polygon](../tools/polygon/) tools offer paint settings for their stroke and, where applicable, their fill. Open the tool's properties and choose Solid color, Gradient, Image, or SVG in the paint control.
+Le impostazioni di pittura determinano l’aspetto di un tratto o di un riempimento. Gli strumenti [Penna](../tools/pen/), [Forma](../tools/shape/) e [Poligono](../tools/polygon/) offrono impostazioni di pittura per il tratto e, quando previsto, per il riempimento. Apri le proprietà dello strumento e scegli Colore uniforme, Sfumatura, Immagine o SVG nel controllo di pittura.
 
-## Solid color {#solid-color}
+## Colore uniforme {#solid-color}
 
-Use one color throughout the stroke or fill. Select it with the [color picker](../colors/). A transparent solid color is the initial fill for tools that can enclose an area.
+Usa un solo colore per l’intero tratto o riempimento. Sceglilo con il [selettore dei colori](../colors/). Per gli strumenti che possono racchiudere un’area, il riempimento iniziale è un colore uniforme trasparente.
 
-| Proprietà | Predefinito                              | Descrizione                                                                                             |
-| --------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| Colore    | Black for strokes; transparent for fills | Color of the painted region.                                                            |
-| Alfa      | 255 for strokes; 0 for fills             | Opacity from transparent (`0`) to opaque (`255`). |
-| Blur      | 0                                        | Softens the edge of the painted region.                                                 |
+| Proprietà | Predefinito                                      | Descrizione                                                                                         |
+| --------- | ------------------------------------------------ | --------------------------------------------------------------------------------------------------- |
+| Colore    | Nero per i tratti, trasparente per i riempimenti | Colore della zona dipinta.                                                          |
+| Alfa      | 255 per i tratti, 0 per i riempimenti            | Opacità da trasparente (`0`) a opaco (`255`). |
+| Sfocatura | 0                                                | Ammorbidisce il bordo della zona dipinta.                                           |
 
 ## Gradiente
 
-Blend between color stops using a linear or radial layout. When you switch an existing paint to a gradient, its first stop uses the current color and alpha. The overall **Alpha** slider changes the alpha of every stop; you can also edit stops individually.
+Sfuma i colori tra i punti di arresto con una disposizione lineare o radiale. Quando passi a una sfumatura, il primo punto di arresto eredita il colore e il valore alfa correnti. Il cursore generale **Alfa** cambia il valore alfa di tutti i punti di arresto. Puoi regolarli anche singolarmente.
 
-| Proprietà      | Predefinito                                                           | Descrizione                                                                                                                     |
-| -------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Arresto colore | Black at `0`; white at `1`                                            | Each stop has an offset, color, and alpha value. The offset determines where the color appears. |
-| Alfa           | 255 for a new opaque stroke; 0 when converted from a transparent fill | Changes the opacity of all stops, from `0` to `255`.                                                            |
-| Blur           | `0`                                                                   | Softens the painted edge.                                                                                       |
+| Proprietà      | Predefinito                                                                        | Descrizione                                                                                                                                         |
+| -------------- | ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Arresto colore | Nero a `0`, bianco a `1`                                                           | Ogni punto di arresto ha una posizione, un colore e un valore alfa. La posizione stabilisce dove compare il colore. |
+| Alfa           | 255 per un nuovo tratto opaco, 0 dopo la conversione di un riempimento trasparente | Modifica l’opacità di tutti i punti di arresto da `0` a `255`.                                                                      |
+| Sfocatura      | `0`                                                                                | Ammorbidisce il bordo dipinto.                                                                                                      |
 
-### Linear gradient
+### Sfumatura lineare
 
-The start and end positions define the gradient axis. Coordinates are relative to the painted element: `(0, 0)` is its top left and `(1, 1)` its bottom right.
+Le posizioni iniziale e finale definiscono l’asse della sfumatura. Le coordinate sono relative all’elemento dipinto. `(0, 0)` indica l’angolo superiore sinistro e `(1, 1)` quello inferiore destro.
 
-| Proprietà | Predefinito | Descrizione                                 |
-| --------- | ----------- | ------------------------------------------- |
-| Inizia    | `(0, 0)`    | Start of the gradient axis. |
-| Fine      | `(1, 0)`    | End of the gradient axis.   |
+| Proprietà | Predefinito | Descrizione                                       |
+| --------- | ----------- | ------------------------------------------------- |
+| Inizia    | `(0, 0)`    | Inizio dell’asse della sfumatura. |
+| Fine      | `(1, 0)`    | Fine dell’asse della sfumatura.   |
 
-### Radial gradient
+### Sfumatura radiale
 
-A radial gradient spreads from an inner point toward an outer circle. Positions are relative to the painted element; radii are relative to half the diagonal of its bounds.
+Una sfumatura radiale si estende da un punto interno verso un cerchio esterno. Le posizioni sono relative all’elemento dipinto e i raggi a metà della diagonale del suo riquadro di delimitazione.
 
-| Proprietà    | Predefinito          | Descrizione                                                                   |
-| ------------ | -------------------- | ----------------------------------------------------------------------------- |
-| Centro       | `(0.5, 0.5)`         | Center of the outer circle, relative to the element bounds.   |
-| Radius       | `0.5`                | Radius of the outer circle.                                   |
-| Punto focale | Off; uses the center | Enable to move the inner starting point away from the center. |
-| Focal radius | `0`                  | Radius of the inner circle when the focal point is enabled.   |
+| Proprietà     | Predefinito                   | Descrizione                                                                                         |
+| ------------- | ----------------------------- | --------------------------------------------------------------------------------------------------- |
+| Centro        | `(0.5, 0.5)`                  | Centro del cerchio esterno rispetto ai limiti dell’elemento.                        |
+| Radius        | `0.5`                         | Raggio del cerchio esterno.                                                         |
+| Punto focale  | Disattivato, si usa il centro | Attiva questa opzione per spostare il punto di partenza interno rispetto al centro. |
+| Raggio focale | `0`                           | Raggio del cerchio interno quando il punto focale è attivo.                         |
 
-## Image and SVG paint
+## Immagini e SVG come sorgenti di pittura
 
-Use an imported raster image or SVG as the paint source. Select **Image** or **SVG**, then use **Import** in the paint controls to choose a file. The source is stored with the document.
+Usa un’immagine raster o un SVG importato come sorgente di pittura. Scegli **Immagine** o **SVG**, quindi usa **Importa** nei controlli di pittura per selezionare un file. La sorgente viene salvata insieme al documento.
 
-| Proprietà | Predefinito | Descrizione                                                                                    |
-| --------- | ----------- | ---------------------------------------------------------------------------------------------- |
-| Fonte     | Nessuno     | Image or SVG to use in the painted region.                                     |
-| Tint      | White       | Color filter. White at full alpha preserves the source colors. |
-| Alfa      | 255         | Opacity of the tinted source, from `0` to `255`.                               |
-| Scala     | `0.25`      | Size of the source pattern in the painted region.                              |
-| Blur      | `0`         | Softens the painted edge.                                                      |
+| Proprietà | Predefinito | Descrizione                                                                                                   |
+| --------- | ----------- | ------------------------------------------------------------------------------------------------------------- |
+| Fonte     | Nessuno     | Immagine o SVG da usare nella zona dipinta.                                                   |
+| Tinta     | Bianco      | Filtro colore. Il bianco con valore alfa massimo conserva i colori originali. |
+| Alfa      | 255         | Opacità della sorgente colorata, da `0` a `255`.                                              |
+| Scala     | `0.25`      | Dimensioni del motivo di origine nella zona dipinta.                                          |
+| Sfocatura | `0`         | Ammorbidisce il bordo dipinto.                                                                |
 
-To place an image or SVG as a separate canvas element, see [Importing](../importing/). To cover a rectangular area with a ruled or dotted pattern, use the [Texture tool](../tools/texture/). Page-wide patterns are configured under [Background](../background/).
+Per posizionare un’immagine o un SVG come elemento separato sulla tela, consulta [Importazione](../importing/). Per coprire un’area rettangolare con righe o punti, usa lo [strumento Texture](../tools/texture/). I motivi che coprono l’intera pagina si configurano in [Sfondo](../background/).

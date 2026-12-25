@@ -1,59 +1,59 @@
 ---
-title: Paints
+title: ألوان الخطوط والتعبئة
 ---
 
-Paint controls how a stroke or fill appears. The [Pen](../tools/pen/), [Shape](../tools/shape/), and [Polygon](../tools/polygon/) tools offer paint settings for their stroke and, where applicable, their fill. Open the tool's properties and choose Solid color, Gradient, Image, or SVG in the paint control.
+يتحكّم الطلاء في مظهر الجرّة أو التعبئة. توفّر أدوات [القلم](../tools/pen/) و[الشكل](../tools/shape/) و[المضلّع](../tools/polygon/) إعدادات طلاء للجرّات وللتعبئة حيثما أمكن. افتح خصائص الأداة واختر لونًا خالصًا أو تدرّجًا أو صورة أو SVG من عنصر التحكم في الطلاء.
 
-## Solid color {#solid-color}
+## لون موحّد {#solid-color}
 
-Use one color throughout the stroke or fill. Select it with the [color picker](../colors/). A transparent solid color is the initial fill for tools that can enclose an area.
+استخدم لونًا واحدًا للجرّة أو التعبئة بأكملها. اختره باستخدام [منتقي الألوان](../colors/). التعبئة الأولية للأدوات التي يمكنها إحاطة منطقة هي لون خالص شفاف.
 
-| الممتلكات | الافتراضي                                | الوصف                                                                                                   |
-| --------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| اللون     | Black for strokes; transparent for fills | Color of the painted region.                                                            |
-| الشفافية  | 255 for strokes; 0 for fills             | Opacity from transparent (`0`) to opaque (`255`). |
-| تمويه     | 0                                        | Softens the edge of the painted region.                                                 |
+| الخاصية  | الافتراضي                   | الوصف                                                                                         |
+| -------- | --------------------------- | --------------------------------------------------------------------------------------------- |
+| اللون    | أسود للجرّات، وشفاف للتعبئة | لون المنطقة المطلية.                                                          |
+| الشفافية | 255 للجرّات، و0 للتعبئة     | العتامة من شفاف (`0`) إلى معتم (`255`). |
+| تمويه    | 0                           | يُنعّم حافة المنطقة المطلية.                                                  |
 
-## متدرج
+## تدرّج لوني
 
-Blend between color stops using a linear or radial layout. When you switch an existing paint to a gradient, its first stop uses the current color and alpha. The overall **Alpha** slider changes the alpha of every stop; you can also edit stops individually.
+امزج الألوان بين نقاط التدرّج بتخطيط خطي أو شعاعي. عند تحويل طلاء موجود إلى تدرّج، تستخدم نقطته الأولى اللون وقيمة ألفا الحاليين. يغيّر شريط تمرير **ألفا** العام قيمة ألفا لكل النقاط، ويمكنك أيضًا تحرير كل نقطة على حدة.
 
-| الممتلكات    | الافتراضي                                                             | الوصف                                                                                                                           |
-| ------------ | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| نقاط الألوان | Black at `0`; white at `1`                                            | Each stop has an offset, color, and alpha value. The offset determines where the color appears. |
-| الشفافية     | 255 for a new opaque stroke; 0 when converted from a transparent fill | Changes the opacity of all stops, from `0` to `255`.                                                            |
-| تمويه        | `0`                                                                   | Softens the painted edge.                                                                                       |
+| الخاصية      | الافتراضي                                            | الوصف                                                                                          |
+| ------------ | ---------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| نقاط الألوان | أسود عند `0` وأبيض عند `1`                           | لكل نقطة إزاحة ولون وقيمة ألفا. تحدّد الإزاحة مكان ظهور اللون. |
+| الشفافية     | 255 لجرّة معتمة جديدة، و0 عند التحويل من تعبئة شفافة | يغيّر عتامة جميع النقاط من `0` إلى `255`.                                      |
+| تمويه        | `0`                                                  | يُنعّم الحافة المطلية.                                                         |
 
-### Linear gradient
+### تدرّج خطي
 
-The start and end positions define the gradient axis. Coordinates are relative to the painted element: `(0, 0)` is its top left and `(1, 1)` its bottom right.
+يحدّد موضعا البداية والنهاية محور التدرّج. تُحدَّد الإحداثيات نسبةً إلى العنصر المطلي: `(0, 0)` زاويته العلوية اليسرى و`(1, 1)` زاويته السفلية اليمنى.
 
-| الممتلكات | الافتراضي | الوصف                                       |
-| --------- | --------- | ------------------------------------------- |
-| ابدأ      | `(0, 0)`  | Start of the gradient axis. |
-| نهاية     | `(1, 0)`  | End of the gradient axis.   |
+| الخاصية | الافتراضي | الوصف                               |
+| ------- | --------- | ----------------------------------- |
+| ابدأ    | `(0, 0)`  | بداية محور التدرّج. |
+| نهاية   | `(1, 0)`  | نهاية محور التدرّج. |
 
-### Radial gradient
+### تدرّج شعاعي
 
-A radial gradient spreads from an inner point toward an outer circle. Positions are relative to the painted element; radii are relative to half the diagonal of its bounds.
+ينتشر التدرّج الشعاعي من نقطة داخلية نحو دائرة خارجية. تُحدَّد المواضع نسبةً إلى العنصر المطلي، وأنصاف الأقطار نسبةً إلى نصف طول قطر مستطيله المحيط.
 
-| الممتلكات        | الافتراضي            | الوصف                                                                         |
-| ---------------- | -------------------- | ----------------------------------------------------------------------------- |
-| الوسط            | `(0.5, 0.5)`         | Center of the outer circle, relative to the element bounds.   |
-| نصف القطر        | `0.5`                | Radius of the outer circle.                                   |
-| نقطة التركيز     | Off; uses the center | Enable to move the inner starting point away from the center. |
-| نصف القطر البؤري | `0`                  | Radius of the inner circle when the focal point is enabled.   |
+| الخاصية          | الافتراضي             | الوصف                                                                   |
+| ---------------- | --------------------- | ----------------------------------------------------------------------- |
+| الوسط            | `(0.5, 0.5)`          | مركز الدائرة الخارجية نسبةً إلى حدود العنصر.            |
+| نصف القطر        | `0.5`                 | نصف قطر الدائرة الخارجية.                               |
+| نقطة التركيز     | معطّل، يُستخدم المركز | فعّل هذا الخيار لإبعاد نقطة البداية الداخلية عن المركز. |
+| نصف القطر البؤري | `0`                   | نصف قطر الدائرة الداخلية عند تفعيل نقطة التركيز.        |
 
-## Image and SVG paint
+## الطلاء بالصور وملفات SVG
 
-Use an imported raster image or SVG as the paint source. Select **Image** or **SVG**, then use **Import** in the paint controls to choose a file. The source is stored with the document.
+استخدم صورة نقطية مستوردة أو ملف SVG مستوردًا كمصدر للطلاء. اختر **صورة** أو **SVG** ثم استخدم **استيراد** في عناصر التحكم في الطلاء لاختيار ملف. يُخزَّن المصدر مع المستند.
 
-| الممتلكات | الافتراضي | الوصف                                                                                          |
-| --------- | --------- | ---------------------------------------------------------------------------------------------- |
-| المصدر    | لا شَيْء  | Image or SVG to use in the painted region.                                     |
-| تلوين     | White     | Color filter. White at full alpha preserves the source colors. |
-| الشفافية  | 255       | Opacity of the tinted source, from `0` to `255`.                               |
-| مقاس      | `0.25`    | Size of the source pattern in the painted region.                              |
-| تمويه     | `0`       | Softens the painted edge.                                                      |
+| الخاصية  | الافتراضي | الوصف                                                                                                |
+| -------- | --------- | ---------------------------------------------------------------------------------------------------- |
+| المصدر   | لا شَيْء  | الصورة أو ملف SVG المراد استخدامه في المنطقة المطلية.                                |
+| تلوين    | أبيض      | مرشّح الألوان. يحافظ اللون الأبيض بأقصى قيمة لألفا على ألوان المصدر. |
+| الشفافية | 255       | عتامة المصدر الملوّن، من `0` إلى `255`.                                              |
+| مقاس     | `0.25`    | حجم نمط المصدر في المنطقة المطلية.                                                   |
+| تمويه    | `0`       | يُنعّم الحافة المطلية.                                                               |
 
-To place an image or SVG as a separate canvas element, see [Importing](../importing/). To cover a rectangular area with a ruled or dotted pattern, use the [Texture tool](../tools/texture/). Page-wide patterns are configured under [Background](../background/).
+لوضع صورة أو ملف SVG كعنصر منفصل على اللوحة، راجع [الاستيراد](../importing/). لتغطية مساحة مستطيلة بنمط مسطّر أو منقّط، استخدم [أداة النسيج](../tools/texture/). تُضبط الأنماط التي تغطّي الصفحة بأكملها ضمن [الخلفية](../background/).

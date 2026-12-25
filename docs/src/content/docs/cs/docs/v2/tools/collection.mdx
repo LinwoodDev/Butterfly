@@ -1,24 +1,24 @@
 ---
-title: Collection tool
+title: Sbírka
 ---
 
 import {Cursor, Selection, TextT, Trash, Stack} from "@phosphor-icons/react";
 
-:::note[⚡ Action tool]
+:::note[⚡ Akce]
 
-This is a special action tool.
-It can't be selected and will run the action immediately when you click on it.
+Jde o speciální nástroj pro provedení akce.
+Tento nástroj nelze vybrat. Kliknutím na něj se akce ihned provede.
 
 :::
 
-With this tool group multiple elements together. For more complex grouping see [layers](../../layers).
+Tímto nástrojem můžete seskupit více prvků. Složitější možnosti seskupování najdete v části [Vrstvy](../../layers).
 
-When you create an object, its collection will be set to the active collection set in the configuration. To change the collection of an existing object click "Change collection" and then proceed to type the name of the collection (which may or may not already exist). Leaving the collection field empty will set the collection to the default collection.
+Nový objekt se zařadí do sbírky nastavené jako aktivní. Chcete-li změnit sbírku existujícího objektu, klikněte na „Změnit sbírku“ a zadejte název stávající nebo nové sbírky. Pokud pole ponecháte prázdné, použije se výchozí sbírka.
 
-To select the active collection click on its name in the collection tool menu. There can only be one empty collection at once, and it will vanish as soon as another collection is selected.
+Sbírku aktivujete kliknutím na její název v nabídce nástroje Sbírka. Najednou může existovat jen jedna prázdná sbírka. Jakmile vyberete jinou, prázdná sbírka zmizí.
 
-* <Cursor className="inline-icon" /> `Select a custom collection` - Selects an existing named collection or creates a new empty collection, then makes it active.
-* <Selection className="inline-icon" /> `Select` - Selects all elements of the active collection.
-* <TextT className="inline-icon" /> `Rename` - Changes the name of the active collection. Renaming the default collection moves its elements into the entered collection name.
-* <Trash className="inline-icon" /> `Delete elements` - Deletes the active collection along with all of its elements.
-* <Stack className="inline-icon" /> `Move to Layer` - Moves all elements in the active collection to a specific layer.
+* <Cursor className="inline-icon" /> `Vybrat vlastní sbírku` – vybere existující pojmenovanou sbírku nebo vytvoří novou prázdnou sbírku a aktivuje ji.
+* <Selection className="inline-icon" /> `Vybrat` – vybere všechny prvky aktivní sbírky.
+* <TextT className="inline-icon" /> `Přejmenovat` – změní název aktivní sbírky. Přejmenováním výchozí sbírky přesunete její prvky do sbírky se zadaným názvem.
+* <Trash className="inline-icon" /> `Odstranit prvky` – odstraní aktivní sbírku i se všemi prvky.
+* <Stack className="inline-icon" /> `Přesunout do vrstvy` – přesune všechny prvky aktivní sbírky do určené vrstvy.

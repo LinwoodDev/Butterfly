@@ -2,26 +2,26 @@
 title: Sayfalar
 ---
 
-Pages are a way to organize your notes by allowing separate infinite canvases to be contained in a single document.
+Sayfalar, tek bir belgede birbirinden bağımsız sonsuz tuvaller kullanarak notlarınızı düzenlemenizi sağlar.
 
 :::note
 
-Pages are **not** used to create regions on the infinite canvas. To create canvas regions, use [Areas](../areas).
+Sayfalar, sonsuz tuvalde bölgeler oluşturmak için **kullanılmaz**. Tuvalde bölgeler oluşturmak için [Alanlar](../areas) özelliğini kullanın.
 
 :::
 
-## Open and create pages
+## Sayfa açma ve oluşturma
 
-Open **Pages** from the Butterfly menu or the navigator. Select a page in the list to open it. The create bar offers four positions for a new page: before or after the current page, first, or last.
+Butterfly menüsünden veya gezginden **Sayfalar** bölümünü açın. Bir sayfayı açmak için listeden seçin. Oluşturma çubuğunda yeni sayfa için dört konum bulunur: geçerli sayfanın öncesi veya sonrası, listenin başı veya sonu.
 
-Each page has its own canvas. Switch between pages to keep separate parts of a note together in one Butterfly document. To mark a location _within_ a page, use a [waypoint](../waypoints/) instead.
+Her sayfanın kendi tuvali vardır. Bir notun farklı bölümlerini aynı Butterfly belgesinde tutmak için sayfalar arasında geçiş yapın. Bir sayfanın _içindeki_ bir konumu işaretlemek için [yol noktası](../waypoints/) kullanın.
 
-## Organize pages
+## Sayfaları düzenleme
 
-Drag a page in the list to change its order. Open a page's menu to duplicate it, select it, or delete it. You can also edit its name directly in the list. The current page cannot be deleted from its own menu.
+Sayfanın sırasını değiştirmek için listede sürükleyin. Bir sayfayı çoğaltmak, seçmek veya silmek için menüsünü açın. Adını doğrudan listede de düzenleyebilirsiniz. Geçerli sayfa kendi menüsünden silinemez.
 
-To create folders of pages, add a `/` in the name of a page, such as `Chapter 1/Notes`. The Pages navigator shows **Chapter 1** as a folder. Open that folder to reach **Notes**, and use the location field or up button to move between folders. Renaming a page with another slash path moves it within the page list.
+Sayfaları klasörlerde gruplamak için sayfa adına `/` ekleyin. Örneğin `Bölüm 1/Notlar` yazın. Sayfalar gezgini **Bölüm 1** adını bir klasör olarak gösterir. **Notlar** sayfasına ulaşmak için bu klasörü açın. Klasörler arasında gezinmek için konum alanını veya yukarı düğmesini kullanın. Sayfayı eğik çizgiyle ayrılmış başka bir yol kullanarak yeniden adlandırırsanız sayfanın listedeki konumu değişir.
 
-For bulk operations, select a page from its menu or long press it to enter selection mode. You can then select more pages and delete the selection. The page number toggle shows internal page numbers and enables the range field for selecting pages by number.
+Toplu işlemler için sayfayı menüsünden seçin veya seçim moduna geçmek için sayfaya uzun basın. Ardından başka sayfalar da seçebilir ve seçilen sayfaları silebilirsiniz. Sayfa numarası anahtarı dahili sayfa numaralarını gösterir ve numaraya göre sayfa seçmek için aralık alanını etkinleştirir.
 
-If you need fixed regions for [PDF export](../exporting/#export-a-pdf) or want to restrict edits to part of a canvas, use [areas](../areas/) within a page.
+[PDF olarak dışa aktarmak](../exporting/#export-a-pdf) için sabit bölgelere ihtiyacınız varsa veya düzenlemeleri tuvalin bir kısmıyla sınırlamak istiyorsanız sayfa içinde [alanlar](../areas/) kullanın.

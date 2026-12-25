@@ -1,24 +1,24 @@
 ---
-title: Collection tool
+title: Bộ sưu tập
 ---
 
 import {Cursor, Selection, TextT, Trash, Stack} from "@phosphor-icons/react";
 
-:::note[⚡ Action tool]
+:::note[⚡ Thao tác]
 
-This is a special action tool.
-It can't be selected and will run the action immediately when you click on it.
+Đây là công cụ đặc biệt để thực hiện một thao tác.
+Bạn không thể chọn công cụ này để dùng liên tục. Khi nhấp vào, công cụ thực hiện thao tác ngay.
 
 :::
 
-With this tool group multiple elements together. For more complex grouping see [layers](../../layers).
+Dùng công cụ này để nhóm nhiều phần tử lại với nhau. Để tạo nhóm phức tạp hơn, xem [các lớp](../../layers).
 
-When you create an object, its collection will be set to the active collection set in the configuration. To change the collection of an existing object click "Change collection" and then proceed to type the name of the collection (which may or may not already exist). Leaving the collection field empty will set the collection to the default collection.
+Khi bạn tạo một đối tượng, ứng dụng đưa đối tượng đó vào bộ sưu tập đang dùng theo cấu hình. Để đổi bộ sưu tập cho đối tượng hiện có, nhấp “Đổi bộ sưu tập” rồi nhập tên bộ sưu tập đã có hoặc tên mới. Để trống trường bộ sưu tập sẽ chọn bộ sưu tập mặc định.
 
-To select the active collection click on its name in the collection tool menu. There can only be one empty collection at once, and it will vanish as soon as another collection is selected.
+Để chọn bộ sưu tập đang dùng, nhấp vào tên bộ sưu tập trong menu công cụ Bộ sưu tập. Mỗi lúc chỉ có thể có một bộ sưu tập trống. Bộ sưu tập này biến mất ngay khi bạn chọn bộ sưu tập khác.
 
-* <Cursor className="inline-icon" /> `Select a custom collection` - Selects an existing named collection or creates a new empty collection, then makes it active.
-* <Selection className="inline-icon" /> `Select` - Selects all elements of the active collection.
-* <TextT className="inline-icon" /> `Rename` - Changes the name of the active collection. Renaming the default collection moves its elements into the entered collection name.
-* <Trash className="inline-icon" /> `Delete elements` - Deletes the active collection along with all of its elements.
-* <Stack className="inline-icon" /> `Move to Layer` - Moves all elements in the active collection to a specific layer.
+* <Cursor className="inline-icon" /> `Chọn bộ sưu tập tùy chỉnh` - Chọn bộ sưu tập theo tên có sẵn hoặc tạo một bộ sưu tập trống mới rồi chuyển sang dùng bộ sưu tập đó.
+* <Selection className="inline-icon" /> `Chọn` - Chọn mọi phần tử của bộ sưu tập đang dùng.
+* <TextT className="inline-icon" /> `Đổi tên` - Thay đổi tên bộ sưu tập đang dùng. Đổi tên bộ sưu tập mặc định sẽ chuyển các phần tử của nó vào bộ sưu tập mang tên vừa nhập.
+* <Trash className="inline-icon" /> `Xóa phần tử` - Xóa bộ sưu tập đang dùng cùng tất cả phần tử bên trong.
+* <Stack className="inline-icon" /> `Chuyển sang lớp` - Chuyển tất cả phần tử trong bộ sưu tập đang dùng sang một lớp cụ thể.

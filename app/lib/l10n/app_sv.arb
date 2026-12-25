@@ -3,7 +3,7 @@
   "@open": {
     "description": "Open a file or dialog"
   },
-  "revealInFileExplorer": "Avslöja i filutforskaren",
+  "revealInFileExplorer": "Visa i filutforskaren",
   "@revealInFileExplorer": {
     "description": "Reveal a file or folder in the operating system's file explorer"
   },
@@ -12,19 +12,19 @@
   "theme": "Tema",
   "darkTheme": "Mörkt tema",
   "lightTheme": "Ljust tema",
-  "systemTheme": "Använd standard systemtema",
+  "systemTheme": "Använd systemets standardtema",
   "view": "Visa",
-  "contentViewport": "Visningsport för innehåll",
+  "contentViewport": "Innehållsvy",
   "@contentViewport": {
     "description": "Limit how far the viewport can move beyond the content"
   },
-  "limitViewportToPositiveCoordinates": "Begränsa Viewport till positiva koordinater",
+  "limitViewportToPositiveCoordinates": "Begränsa vyn till positiva koordinater",
   "@limitViewportToPositiveCoordinates": {
     "description": "Prevent the viewport from moving into negative coordinates"
   },
   "off": "Av",
-  "canvas": "Täcke",
-  "interface": "Gränsgränssnitt",
+  "canvas": "Rityta",
+  "interface": "Gränssnitt",
   "@view": {
     "description": "View mode or menu"
   },
@@ -43,39 +43,39 @@
   },
   "zoomIn": "Zooma in",
   "zoomOut": "Zooma ut",
-  "resetZoom": "Reset zoom",
+  "resetZoom": "Återställ zoom",
   "calibratedZoom": "Kalibrerad zoom",
-  "calibratedZoomDescription": "Använd din displaykalibrering så att 100% zoom matchar dokumentets tryckta storlek.",
-  "calibrateDisplay": "Kalibrera visning",
+  "calibratedZoomDescription": "Använd skärmkalibreringen så att dokumentet visas i utskriftsstorlek vid 100 % zoom.",
+  "calibrateDisplay": "Kalibrera skärmen",
   "displayCalibrationDescription": "Mät linjen mellan de två ändmärkena med en linjal och ange dess längd i millimeter för att kalibrera denna skärm. Kalibrera igen efter att du ändrat skärmen eller dess skalning.",
   "measuredLength": "Uppmätt längd",
   "displayCalibrationInvalid": "Ange en positiv längd inom det stödda zoomintervallet.",
-  "displayCalibrationQuestion": "Hur vill du kalibrera din bild?",
+  "displayCalibrationQuestion": "Hur vill du kalibrera skärmen?",
   "matchKnownLength": "Matcha en känd längd",
   "measureReference": "Mät linjen",
-  "enterDisplayData": "Ange visningsdata",
-  "displayCalibrationAdjustDescription": "Ange en känd längd, justera sedan linjen tills avståndet mellan dess slutmärken matchar din linjal eller referensobjekt. Använd en kortare längd om den inte passar på skärmen.",
+  "enterDisplayData": "Ange skärmuppgifter",
+  "displayCalibrationAdjustDescription": "Ange en känd längd. Justera linjen tills avståndet mellan ändmarkeringarna motsvarar måttet på linjalen eller längden på ditt referensföremål. Välj en kortare längd om linjen inte får plats på skärmen.",
   "knownLength": "Känd längd",
-  "displayCalibrationDataDescription": "Ange displayens fysiska pixeldensitet. Den aktuella vyns pixelförhållande detekteras automatiskt.",
-  "physicalPixelDensity": "Fysisk pixeldensitet",
+  "displayCalibrationDataDescription": "Ange skärmens fysiska pixeltäthet. Appen identifierar automatiskt pixelförhållandet för den aktuella vyn.",
+  "physicalPixelDensity": "Fysisk pixeltäthet",
   "devicePixelRatio": "Enhetens pixelförhållande",
-  "displayCalibrationSettingsDescription": "Matcha en känd längd, mäta en referens eller ange PPI. Sparad för denna display och skalning. Omkalibrera efter byte av skärmar.",
-  "strokeWidth": "Stroke bredd",
-  "strokeStyle": "Stroke stil",
-  "dashLength": "Dash längd",
-  "gapLength": "Längd på gapet",
+  "displayCalibrationSettingsDescription": "Matcha en känd längd, mät en referenslinje eller ange PPI. Inställningen sparas för den här skärmen och skalningen. Kalibrera om när du byter skärm.",
+  "strokeWidth": "Streckbredd",
+  "strokeStyle": "Streckstil",
+  "dashLength": "Strecklängd",
+  "gapLength": "Mellanrummets längd",
   "includeEraser": "Inkludera suddgummi?",
-  "thinning": "Gallring",
+  "thinning": "Avsmalning",
   "pen": "Penna",
   "@pen": {
     "description": "Pen tool"
   },
-  "invertedPen": "Inverterad Stylus",
-  "eraser": "Eraser",
+  "invertedPen": "Omvänd digital penna",
+  "eraser": "Suddgummi",
   "@eraser": {
     "description": "Eraser tool"
   },
-  "stroke": "Stroke",
+  "stroke": "Streck",
   "label": "Etikett",
   "@label": {
     "description": "Label tool"
@@ -107,7 +107,7 @@
   "@size": {
     "description": "Size property"
   },
-  "width": "Width",
+  "width": "Bredd",
   "@width": {
     "description": "Width property"
   },
@@ -132,11 +132,11 @@
   "@box": {
     "description": "Box shape"
   },
-  "locale": "Lokalt",
+  "locale": "Språk",
   "systemLocale": "Systemets språk",
   "information": "Information",
   "license": "Licens",
-  "imprint": "Avtryck",
+  "imprint": "Utgivaruppgifter",
   "privacypolicy": "Integritetspolicy",
   "sourceCode": "Källkod",
   "documentation": "Dokumentation",
@@ -148,9 +148,9 @@
   "@fill": {
     "description": "Fill property"
   },
-  "defaultPalette": "Standard palett",
-  "highlighter": "Highlighter",
-  "combinePaths": "Kombinera sökvägar",
+  "defaultPalette": "Standardpalett",
+  "highlighter": "Överstrykningspenna",
+  "combinePaths": "Kombinera banor",
   "add": "Lägg till",
   "@add": {
     "description": "Add action"
@@ -160,37 +160,37 @@
     "description": "Remove action"
   },
   "removeConfirm": "Vill du verkligen ta bort detta?",
-  "resetPalette": "Reset palette",
+  "resetPalette": "Återställ palett",
   "custom": "Anpassad",
   "@custom": {
     "description": "Custom value"
   },
   "decoration": "Dekoration",
   "underline": "Understruken",
-  "overline": "Overline",
+  "overline": "Överstreck",
   "strikethrough": "Genomstruken",
   "thickness": "Tjocklek",
   "style": "Stil",
   "@style": {
     "description": "Style property"
   },
-  "solid": "Solid",
-  "solidColor": "Solid färg",
-  "gradient": "Gradient",
-  "gradientType": "Typ av lutning",
+  "solid": "Heldragen",
+  "solidColor": "Enfärgad",
+  "gradient": "Övertoning",
+  "gradientType": "Övertoningstyp",
   "linear": "Linjär",
   "radial": "Radial",
-  "tint": "Tint",
-  "blur": "Blur",
+  "tint": "Färgton",
+  "blur": "Oskärpa",
   "double": "Dubbel",
   "dotted": "Prickad",
-  "dottedDark": "Prickad mörk",
+  "dottedDark": "Mörk prickig",
   "dashed": "Streckad",
   "wavy": "Vågig",
-  "fontWeight": "Teckensnittets vikt",
+  "fontWeight": "Teckengrovlek",
   "normal": "Normal",
-  "bold": "Bold",
-  "italic": "Italic",
+  "bold": "Fet",
+  "italic": "Kursiv",
   "clipboard": "Urklipp",
   "file": "Fil",
   "@file": {
@@ -205,7 +205,7 @@
     "description": "Share action"
   },
   "spacing": "Avstånd",
-  "padding": "Padding",
+  "padding": "Inre marginal",
   "@padding": {
     "description": "Padding around an exported image"
   },
@@ -234,8 +234,8 @@
   },
   "backupConnection": "Säkerhetskopiera anslutning",
   "automaticBackups": "Automatiska säkerhetskopior",
-  "automaticBackupsDescription": "Skapar säkerhetskopior medan fjärilen körs.",
-  "backupInterval": "Säkerhetskopiera intervall",
+  "automaticBackupsDescription": "Skapar säkerhetskopior medan Butterfly körs.",
+  "backupInterval": "Intervall för säkerhetskopiering",
   "backupNow": "Säkerhetskopiera nu",
   "lastBackup": "Senaste säkerhetskopian",
   "backupCreated": "Säkerhetskopia skapad",
@@ -259,7 +259,7 @@
     }
   },
   "waypoints": "Vägpunkter",
-  "origin": "Ursprung",
+  "origin": "Origo",
   "@origin": {
     "description": "Origin point"
   },
@@ -273,7 +273,7 @@
   "shiftKey": "Skift",
   "altKey": "Alt",
   "copyVersion": "Kopiera version",
-  "input": "Input",
+  "input": "Inmatning",
   "@input": {
     "description": "Input settings"
   },
@@ -283,7 +283,7 @@
   "warning": "Varning",
   "platformExperimentalWarning": "Varning: Denna inställning är experimentell och kan ha problem på denna plattform.",
   "changeDataDirectoryWarningContent": "Är du säker på att du vill ändra datamappen? Du bör göra en säkerhetskopia av dina data innan du fortsätter.",
-  "defaultPath": "Standard sökväg",
+  "defaultPath": "Standardsökväg",
   "dateFormat": "Datumformat",
   "updatedAt": "Uppdaterad den: {dateTime}",
   "@updatedAt": {
@@ -306,7 +306,7 @@
     }
   },
   "rename": "Döp om",
-  "duplicate": "Duplicate",
+  "duplicate": "Duplicera",
   "hand": "Hand",
   "@hand": {
     "description": "Hand tool"
@@ -332,8 +332,8 @@
   "@forward": {
     "description": "Forward action"
   },
-  "zoomDependent": "Zooma beroende",
-  "shapeDetection": "Form detektion",
+  "zoomDependent": "Zoomberoende",
+  "shapeDetection": "Formigenkänning",
   "delay": "Fördröjning",
   "@delay": {
     "description": "Delay property"
@@ -351,10 +351,10 @@
   "enterLayer": "Ange lagrets namn",
   "eraseShapes": "Radera former",
   "eraseShapeModeNone": "Radera inte former",
-  "eraseShapeModeTouchEdges": "Radera när kanterna vidrör",
-  "eraseShapeModeTouchAnywhere": "Radera när du vidrör var som helst",
-  "selectElementModeTouchEdges": "Välj när kanter vidrör",
-  "selectElementModeTouchAnywhere": "Välj när du rör var som helst",
+  "eraseShapeModeTouchEdges": "Radera vid beröring av kanten",
+  "eraseShapeModeTouchAnywhere": "Radera vid beröring var som helst",
+  "selectElementModeTouchEdges": "Välj vid beröring av kanten",
+  "selectElementModeTouchAnywhere": "Välj vid beröring var som helst",
   "selectElements": "Välj element",
   "deleteElements": "Ta bort element",
   "eraseAllElements": "Radera alla element",
@@ -366,52 +366,52 @@
   },
   "sensitivity": "Känslighet",
   "selectionTolerance": "Tolerans för urval",
-  "selectionToleranceDescription": "Hur nära en pekare måste vara ett element eller ett område för att välja det. Högre värden gör valet enklare.",
-  "selectionHandleSensitivity": "Val handtag träff område",
-  "selectionHandleSensitivityDescription": "Storlek på träffområdet runt urval och area handtag för alla pekartyper.",
-  "panGestureSensitivity": "Pan gestkänslighet",
-  "panGestureSensitivityDescription": "Canvas rörelse från beröring eller styrplatta gester. Högre värden flytta duken längre.",
+  "selectionToleranceDescription": "Anger hur nära ett element eller område pekaren måste vara för att du ska kunna markera det. Högre värden gör det lättare att markera.",
+  "selectionHandleSensitivity": "Träffyta för markeringshandtag",
+  "selectionHandleSensitivityDescription": "Storleken på träffytan runt markerings- och områdeshandtag för alla pekartyper.",
+  "panGestureSensitivity": "Känslighet för panoreringsgester",
+  "panGestureSensitivityDescription": "Anger hur långt ritytan flyttas med gester på pekskärmen eller styrplattan. Högre värden ger längre förflyttningar.",
   "zoomGestureSensitivity": "Kontinuerlig zoomkänslighet",
-  "zoomGestureSensitivityDescription": "Zooma från nypning, styrplattsgester och Ctrl+rulle. Högre värden zooma längre.",
-  "rotationGestureSensitivity": "Känslighet för rotationsrörelse",
-  "rotationGestureSensitivityDescription": "Canvas rotation från gester. Högre värden roterar längre.",
-  "touchRotationDeadzone": "Tryck på rotationsdeadzone",
-  "touchRotationDeadzoneDescription": "Hur långt att vrida fingrarna, i grader, innan duken börjar rotera. Ställ in på 0 för omedelbar rotation.",
-  "appFont": "App typsnitt",
-  "scrollPanSensitivity": "Rulla pan känslighet",
-  "scrollPanSensitivityDescription": "Canvas rörelse från mushjul och styrplatta rullning. Högre värden panorera längre.",
+  "zoomGestureSensitivityDescription": "Styr hur mycket du zoomar med nypgester, gester på styrplattan och Ctrl+rullning. Högre värden ger större zoomsteg.",
+  "rotationGestureSensitivity": "Känslighet för rotationsgester",
+  "rotationGestureSensitivityDescription": "Anger hur mycket gester roterar ritytan. Högre värden ger större rotation.",
+  "touchRotationDeadzone": "Tröskel för rotation med fingrarna",
+  "touchRotationDeadzoneDescription": "Hur många grader du måste vrida fingrarna innan ritytan börjar rotera. Välj 0 för omedelbar rotation.",
+  "appFont": "Appens typsnitt",
+  "scrollPanSensitivity": "Panoreringskänslighet vid rullning",
+  "scrollPanSensitivityDescription": "Anger hur långt ritytan flyttas när du rullar med mushjulet eller styrplattan. Högre värden ger längre förflyttningar.",
   "horizontal": "Horisontell",
   "vertical": "Vertikal",
-  "plain": "Oformaterad",
+  "plain": "Tom",
   "@plain": {
     "description": "Background pattern"
   },
   "light": "Ljus",
-  "ruled": "Reglerad",
+  "ruled": "Linjerad",
   "@ruled": {
     "description": "Background pattern"
   },
-  "quad": "Fyrtal",
+  "quad": "Rutig",
   "@quad": {
     "description": "Background pattern"
   },
-  "music": "Musik",
+  "music": "Notlinjer",
   "@music": {
     "description": "Background pattern"
   },
   "dark": "Mörk",
-  "plainDark": "Oklanderligt mörkt",
-  "ruledDark": "Reglerat mörkt",
-  "quadDark": "Fyrtal mörkt",
-  "musicDark": "Mörk musik",
+  "plainDark": "Tom, mörk",
+  "ruledDark": "Linjerad, mörk",
+  "quadDark": "Rutig, mörk",
+  "musicDark": "Notlinjer, mörk",
   "templates": "Mallar",
   "untitled": "Namnlös",
   "createTemplate": "Skapa mall",
   "createTemplateContent": "Vill du verkligen skapa en mall från detta dokument? Det ursprungliga dokumentet kommer att raderas.",
   "fileName": "Filnamn",
-  "noteTitle": "Titel på anteckningar",
+  "noteTitle": "Anteckningens titel",
   "fileNameHint": "Tecken som inte kan användas i filnamn ersätts med understreck.",
-  "defaultFileName": "Standard filnamn",
+  "defaultFileName": "Standardfilnamn",
   "templateFileNameDescription": "Dokument som öppnas från mallväljaren sparas automatiskt med detta namn. Mallar utan ett namn använder standardinställningarna i datainställningarna. Kombinera din egen text med {dateExample} och {timeExample}. Tecken som inte är tillåtna i filnamn kommer att avvisas.",
   "@templateFileNameDescription": {
     "placeholders": {
@@ -431,13 +431,13 @@
     "description": "Replace action"
   },
   "reallyReplace": "Vill du verkligen ersätta mallen? Den här åtgärden kan inte ångras!",
-  "defaultTemplate": "Standard mall",
-  "insert": "Insert",
+  "defaultTemplate": "Standardmall",
+  "insert": "Infoga",
   "@insert": {
     "description": "Insert action"
   },
   "document": "Dokument",
-  "documentStates": "Dokumentet stater",
+  "documentStates": "Dokumenttillstånd",
   "camera": "Kamera",
   "@camera": {
     "description": "Camera tool"
@@ -445,7 +445,7 @@
   "printout": "Utskrift",
   "selectCamera": "Välj en kamera",
   "changeDocumentPath": "Ändra dokumentets sökväg",
-  "deleteWholeStroke": "Ta bort hela slaget",
+  "deleteWholeStroke": "Ta bort hela strecket",
   "alpha": "Alfa",
   "@alpha": {
     "description": "Alpha channel"
@@ -457,8 +457,8 @@
   "selectArea": "Välj ett område",
   "aspectRatio": "Bildförhållande",
   "presets": "Förval",
-  "pagePortrait": "Porträtt av sida",
-  "pageLandscape": "Sidans landskap",
+  "pagePortrait": "Stående sida",
+  "pageLandscape": "Liggande sida",
   "square": "Kvadrat",
   "@square": {
     "description": "Square shape"
@@ -467,8 +467,8 @@
   "@areas": {
     "description": "Areas list"
   },
-  "enterArea": "Ange området",
-  "exitArea": "Avsluta området",
+  "enterArea": "Gå in i området",
+  "exitArea": "Lämna området",
   "currentArea": "Nuvarande område",
   "design": "Design",
   "@design": {
@@ -478,7 +478,7 @@
   "@text": {
     "description": "Text tool"
   },
-  "welcome": "Hej, detta är Linwood fjäril {codeName}",
+  "welcome": "Välkommen till Linwood Butterfly {codeName}!",
   "@welcome": {
     "placeholders": {
       "codeName": {
@@ -487,7 +487,7 @@
       }
     }
   },
-  "welcomeContent": "En fri och öppen källkodsritningsyta!",
+  "welcomeContent": "En fri rityta med öppen källkod!",
   "updated": "Appen uppdaterad till version {version}",
   "@updated": {
     "placeholders": {
@@ -498,7 +498,7 @@
     },
     "description": "This message is shown when the app is updated"
   },
-  "releaseNotes": "Släpp anteckningar",
+  "releaseNotes": "Versionsinformation",
   "constraints": "Begränsningar",
   "scaled": "Skalad",
   "fixed": "Fast",
@@ -534,7 +534,7 @@
   "@justify": {
     "description": "Alignment"
   },
-  "constraint": "Begränsa",
+  "constraint": "Begränsning",
   "length": "Längd",
   "@length": {
     "description": "Length property"
@@ -545,7 +545,7 @@
     "description": "PDF format"
   },
   "importPdf": "Importera PDF",
-  "pdfImportSelectionCount": "{total, plural, =1{{selected} of 1 page selected} other{{selected} of {total} pages selected}}",
+  "pdfImportSelectionCount": "{total, plural, =1{Valda sidor: {selected} av 1} other{Valda sidor: {selected} av {total}}}",
   "@pdfImportSelectionCount": {
     "description": "Number of selected pages out of the total in the PDF import dialog",
     "placeholders": {
@@ -564,7 +564,7 @@
   "@start": {
     "description": "Start action"
   },
-  "noRecentFiles": "Inga nya filer",
+  "noRecentFiles": "Inga senast använda filer",
   "countPages": "{count,plural, =0{Inga sidor} =1{1 sida} other{{count} sidor}}",
   "@countPages": {
     "placeholders": {
@@ -591,10 +591,19 @@
   "invertSelection": "Invertera markering",
   "errorWhileImporting": "Fel vid import",
   "errorWhileImportingContent": "Ett fel inträffade när filen skulle importeras",
+  "noteNotFound": "Det gick inte att hitta anteckningen ”{path}”.",
+  "@noteNotFound": {
+    "placeholders": {
+      "path": {
+        "type": "String",
+        "example": "Notes/Meeting.bfly"
+      }
+    }
+  },
   "showDetails": "Visa detaljer",
   "hideDetails": "Dölj detaljer",
   "error": "Fel",
-  "stackTrace": "Stack spår",
+  "stackTrace": "Stackspårning",
   "laser": "Laser",
   "@laser": {
     "description": "Laser tool"
@@ -606,19 +615,19 @@
   "@local": {
     "description": "Local storage"
   },
-  "addConnection": "Lägg till kontakt",
+  "addConnection": "Lägg till anslutning",
   "connections": "Anslutningar",
-  "noConnections": "Inga kontakter",
+  "noConnections": "Inga anslutningar",
   "url": "URL",
   "@url": {
     "description": "URL field"
   },
-  "webDavUrlDescription": "Kopiera den fullständiga WebDAV-adressen från din lagringsleverantör. För Nextcloud, öppna Filer inställningar och kopiera WebDAV URL.\n\nExempel: https://cloud.example.com/remote.php/dav/files/USERNAME/",
+  "webDavUrlDescription": "Kopiera hela WebDAV-adressen från din lagringstjänst. Om du använder Nextcloud öppnar du inställningarna för Filer och kopierar WebDAV-adressen.\n\nExempel: https://cloud.example.com/remote.php/dav/files/USERNAME/",
   "connectionUsernameDescription": "Ange inloggningsnamnet för ditt WebDAV-konto. För en Nextcloud-URL som slutar i /files/USERNAME/, använd det värde som visas i stället för USERNAME.",
   "connectionPasswordDescription": "Använd ditt WebDAV-lösenord eller ett applösenord från din leverantör. För Nextcloud, öppna Personliga inställningar → Säkerhet, skapa ett applösenord som heter Butterfly, och klistra in det här.",
   "connectionSyncRootDescription": "Håll hela dokumentkatalogen tillgänglig offline, inklusive dess undermappar. Aktivera till exempel detta för att komma åt alla dina anteckningar utan internetanslutning.",
-  "deleteConnection": "Ta bort kontakt",
-  "deleteConnectionDescription": "Ta bort anslutningen \"{name}\" från fjärilen? Filer som lagras i denna anslutning kommer inte att raderas.",
+  "deleteConnection": "Ta bort anslutning",
+  "deleteConnectionDescription": "Vill du ta bort anslutningen ”{name}” från Butterfly? Filer som sparats där finns kvar.",
   "@deleteConnectionDescription": {
     "placeholders": {
       "name": {
@@ -628,12 +637,15 @@
   },
   "connect": "Anslut",
   "username": "Användarnamn",
+  "encryptedArchive": "Krypterat ZIP-arkiv",
+  "incorrectPassword": "Fel lösenord. Försök igen.",
+  "incorrectArchivePassword": "Fel lösenord för ZIP-arkivet. Försök igen.",
   "password": "Lösenord",
   "authenticationPassword": "Lösenord för autentisering",
   "documentEncryptionPassword": "Lösenord för dokumentkryptering",
   "documentEncryptionPasswordDescription": "Välj ett separat lösenord för att kryptera dokument som skapats i den här anslutningen. Använd samma lösenord på dina andra enheter för att öppna dem. Lämna tomt för att behålla nya dokument okrypterade.\n\nExempel: använd ett lösenord som du kan behålla i din lösenordshanterare.",
   "documentEncryptionEnabled": "Dokumentkryptering aktiverad",
-  "reauthenticate": "Reauthenticate",
+  "reauthenticate": "Logga in igen",
   "addDocumentEncryptionPassword": "Lägg till lösenord för dokumentkryptering",
   "changeDocumentEncryptionPassword": "Ändra krypteringslösenord för dokument",
   "webNotSupported": "Webben stöds inte",
@@ -642,13 +654,13 @@
   "perSide": "Per sida",
   "directory": "Katalog",
   "connectionNameDescription": "Välj ett namn att känna igen denna anslutning i Butterfly. Den döper inte om några mappar på din enhet eller server.\n\nExempel: Nextcloud.",
-  "connectionDirectoryDescription": "Välj en basmapp i din WebDAV-lagring, till exempel Butterfly. Anteckningar lagras i dess dokument undermapp som standard. Ändra undermappsnamn under Avancerat.",
-  "localConnectionDirectoryDescription": "Välj en basmapp på den här enheten med mappknappen, eller ange dess fullständiga sökväg, till exempel /path/to/folder eller C:\\path\\to\\folder. Anteckningar lagras i dess dokument undermapp som standard. Ändra undermappsnamn under Avancerat.",
-  "connectionPathDescription": "Välj var du vill lagra den här typen av innehåll. Till exempel, Dokument använder en undermapp till basmappen, . använder själva grundmappen och ett tomt värde inaktiverar den här typen. Du kan också ange en fullständig sökväg. För en lokal anslutning utan en basmapp behöver varje aktiverad typ en fullständig sökväg.",
+  "connectionDirectoryDescription": "Välj en basmapp i din WebDAV-lagring, till exempel Butterfly. Anteckningar sparas som standard i undermappen Documents. Du kan ändra undermapparnas namn under Avancerat.",
+  "localConnectionDirectoryDescription": "Välj en basmapp på enheten med mappknappen eller ange dess fullständiga sökväg, till exempel /path/to/folder eller C:\\path\\to\\folder. Anteckningar sparas som standard i undermappen Documents. Du kan ändra undermapparnas namn under Avancerat.",
+  "connectionPathDescription": "Välj var innehåll av den här typen ska sparas. Exempelvis anger Documents en undermapp i basmappen och en punkt (.) själva basmappen. Ett tomt värde inaktiverar typen. Du kan också ange en fullständig sökväg. För en lokal anslutning utan basmapp behöver varje aktiverad typ en fullständig sökväg.",
   "connectionPathRequired": "Välj en absolut basmapp eller använd absoluta sökvägar för de aktiverade katalogtyperna",
-  "connectionAlreadyExists": "En kontakt med detta namn finns redan. Välj ett annat namn",
+  "connectionAlreadyExists": "Det finns redan en anslutning med det här namnet. Välj ett annat namn",
   "documentsDirectory": "Katalog för dokument",
-  "templatesDirectory": "Mall katalog",
+  "templatesDirectory": "Mallkatalog",
   "errorWhileCreatingConnection": "Fel vid skapande av anslutning",
   "cannotConnect": "Kan inte ansluta",
   "urlNotValid": "URL är inte giltig",
@@ -668,14 +680,14 @@
   "@stable": {
     "description": "Release channel"
   },
-  "nightly": "Nattlig",
+  "nightly": "Nattversion",
   "@nightly": {
     "description": "Release channel"
   },
   "checkForUpdates": "Sök efter uppdateringar",
-  "checkForUpdatesWarning": "Utföra en sökning efter uppdateringar kommer att ansluta till fjärilens webbplats för att få informationen.",
+  "checkForUpdatesWarning": "Appen ansluter till Butterflys webbplats för att söka efter uppdateringar.",
   "usingLatestStable": "Du använder den senaste stabila versionen",
-  "usingLatestNightly": "Du använder den senaste nattliga versionen",
+  "usingLatestNightly": "Du använder den senaste nattversionen",
   "copySystemInfo": "Kopiera systeminformation",
   "reportBug": "Rapportera en bugg",
   "bugReportPreview": "Granska dessa detaljer och ta bort privat information från loggar. Inkluderade detaljer kommer att skickas i URL:en till Linwood och GitHub.",
@@ -702,13 +714,13 @@
   "deleteRow": "Ta bort rad",
   "deleteColumn": "Ta bort kolumn",
   "cellColor": "Cellens färg",
-  "cellBorders": "Cellens gränser",
-  "cellBorder": "Cellens gräns",
+  "cellBorders": "Cellens kantlinjer",
+  "cellBorder": "Cellens kantlinje",
   "horizontalBorder": "Horisontell kant",
   "verticalBorder": "Vertikal kant",
-  "rowHeight": "Rad höjd",
+  "rowHeight": "Radhöjd",
   "columnWidth": "Kolumnens bredd",
-  "border": "Border",
+  "border": "Kantlinje",
   "circle": "Cirkel",
   "@circle": {
     "description": "Shape type"
@@ -725,7 +737,7 @@
   "@line": {
     "description": "Shape type"
   },
-  "cornerRadius": "Corner radius",
+  "cornerRadius": "Hörnradie",
   "topLeft": "Överst till vänster",
   "topRight": "Överst till höger",
   "bottomLeft": "Nere till vänster",
@@ -734,12 +746,12 @@
   "@zoomPosition": {
     "description": "Choose where the zoom controls appear"
   },
-  "caches": "Cacher",
+  "caches": "Cacheminnen",
   "manage": "Hantera",
   "@manage": {
     "description": "Manage action"
   },
-  "clearCaches": "Rensa cacher",
+  "clearCaches": "Töm cacheminnen",
   "createCache": "Skapa cache",
   "thirdPartyLicenses": "Tredje parts licenser",
   "syncing": "Synkroniserar...",
@@ -750,7 +762,7 @@
     "description": "Conflict status"
   },
   "keepLocal": "Behåll lokal",
-  "keepConnection": "Behåll kontakt",
+  "keepConnection": "Behåll anslutningens version",
   "keepBoth": "Behåll båda",
   "forAll": "För alla",
   "fileConflict": "{file} i {connection} har en konflikt",
@@ -770,42 +782,42 @@
   "@offline": {
     "description": "Offline status"
   },
-  "localLatest": "Lokalt senaste",
-  "connectionLatest": "Anslutning senaste",
+  "localLatest": "Den lokala versionen är den senaste",
+  "connectionLatest": "Versionen på anslutningen är den senaste",
   "path": "Sökväg",
   "@path": {
     "description": "Path property"
   },
   "folderSynced": "Mappen synkroniserad",
   "syncRootDirectory": "Synkronisera rotkatalog",
-  "stylus": "Stylus",
-  "penOnlyInput": "Stylus only input",
+  "stylus": "Digital penna",
+  "penOnlyInput": "Endast penninmatning",
   "@penOnlyInput": {
     "description": "Setting to enable stylus only input mode"
   },
-  "penOnlyInputAutoDescription": "Aktivera automatiskt stylus-only mode när en stylus upptäcks. Denna inställning varar bara för den aktuella sessionen.",
-  "penOnlyInputOnDescription": "Avvisa alltid beröring och musinmatning, acceptera bara stylus ingång.",
-  "penOnlyInputOffDescription": "Acceptera alla inmatningstyper inklusive touch, mus och penna.",
+  "penOnlyInputAutoDescription": "Aktivera läget för enbart penninmatning automatiskt när en digital penna upptäcks. Inställningen gäller bara under den aktuella sessionen.",
+  "penOnlyInputOnDescription": "Ignorera alltid pekskärmen och musen. Ta bara emot inmatning från en digital penna.",
+  "penOnlyInputOffDescription": "Tillåt all inmatning, även från pekskärm, mus och digital penna.",
   "automatic": "Automatisk",
   "alwaysOn": "Alltid på",
   "alwaysOff": "Alltid av",
-  "showPenOnlyToggle": "Visa endast pennan",
+  "showPenOnlyToggle": "Visa reglaget för enbart penninmatning",
   "@showPenOnlyToggle": {
     "description": "Setting to show stylus only toggle button when stylus is detected"
   },
-  "inputGestures": "Input gestures",
-  "inputGesturesDescription": "Kan du flytta och zooma duken med touch-gester, även när ett ritverktyg är valt.",
-  "nativeTitleBar": "Namnfält med ursprungsbeteckning",
-  "mode": "Mode",
-  "syncMode": "Synkronisera läge",
+  "inputGestures": "Inmatningsgester",
+  "inputGesturesDescription": "Låter dig flytta och zooma ritytan med pekgester även när du har valt ett ritverktyg.",
+  "nativeTitleBar": "Systemets namnlist",
+  "mode": "Läge",
+  "syncMode": "Synkroniseringsläge",
   "connection": "Anslutning",
   "always": "Alltid",
   "@always": {
     "description": "Frequency"
   },
-  "noMobile": "Ingen mobil",
+  "noMobile": "Utan mobildata",
   "syncModeAlwaysDescription": "Synkroniserar fjärrfiler automatiskt när de ändras.",
-  "syncModeNoMobileDescription": "Synkar automatiskt utom på mobila enheter, vilket kan minska användningen av mobildata.",
+  "syncModeNoMobileDescription": "Synkroniserar automatiskt, utom när du använder mobildata.",
   "manual": "Manuell",
   "@manual": {
     "description": "Manual mode"
@@ -813,7 +825,7 @@
   "syncModeManualDescription": "Synkroniserar bara när du startar det själv.",
   "search": "Sök",
   "searchDocument": "Sök i detta dokument",
-  "searchDocumentHelp": "Hitta sidor, text, områden, waypoints och verktyg.",
+  "searchDocumentHelp": "Sök efter sidor, text, områden, vägpunkter och verktyg.",
   "searchNoResults": "Inga resultat hittades",
   "searchNoResultsHelp": "Prova ett annat ord eller fras.",
   "searchFailed": "Sökningen kunde inte slutföras",
@@ -829,7 +841,7 @@
   "@pin": {
     "description": "Pin action"
   },
-  "unpin": "Unpin",
+  "unpin": "Lossa",
   "@unpin": {
     "description": "Pin action"
   },
@@ -837,11 +849,11 @@
   "@element": {
     "description": "Element object"
   },
-  "painter": "Målare",
+  "painter": "Ritverktyg",
   "@painter": {
     "description": "Painter object"
   },
-  "position": "Befattning",
+  "position": "Position",
   "@position": {
     "description": "Position property"
   },
@@ -874,7 +886,7 @@
     }
   },
   "startInFullScreen": "Starta i helskärm",
-  "inputs": "Inputs",
+  "inputs": "Inmatningsenheter",
   "@inputs": {
     "description": "Input settings"
   },
@@ -882,17 +894,17 @@
   "@mouse": {
     "description": "Input device"
   },
-  "touch": "Tryck",
+  "touch": "Pekskärm",
   "@touch": {
     "description": "Input device"
   },
-  "keyboard": "Keyboard",
+  "keyboard": "Tangentbord",
   "@keyboard": {
     "description": "Input device"
   },
   "shortcuts": "Genvägar",
-  "repeatedTapShortcuts": "Dubbla och tredubbla kranar",
-  "repeatedTapShortcutsDescription": "Tilldela en genväg i detta avsnitt kan fördröja normala kranar och början på ritningen för dess matchande ingång medan fjärilen kontrollerar efter fler kranar. Flyttar tillräckligt långt återupptar normal inmatning utan att vänta på tryck-timeout. Ställ in både två- och trekantsknapp genvägar för den inmatningen till Ingen för att ta bort denna fördröjning.",
+  "repeatedTapShortcuts": "Dubbel- och trippeltryck",
+  "repeatedTapShortcutsDescription": "Om du tilldelar en genväg här väntar Butterfly på fler tryck. Det kan fördröja ett enkelt tryck eller början på ett streck för den aktuella inmatningsmetoden. När du rör pekaren tillräckligt långt upphör väntan. Välj ”Ingen” för både dubbeltryck och trippeltryck för att ta bort fördröjningen.",
   "middle": "Mitten",
   "@middle": {
     "description": "Mouse button"
@@ -901,17 +913,17 @@
   "@first": {
     "description": "Mouse button"
   },
-  "second": "Sekund",
+  "second": "Andra",
   "@second": {
     "description": "Mouse button"
   },
   "activeTool": "Aktivt verktyg",
   "activeToolDescription": "Använd det valda verktyget i verktygsfältet",
   "handTool": "Handverktyg",
-  "handToolDescription": "Dra för att flytta runt i duken",
+  "handToolDescription": "Dra för att förflytta dig på ritytan",
   "toolOnToolbar": "Specifikt verktyg i verktygsfältet",
   "toolOnToolbarDescription": "Använd verktyget på den angivna positionen i verktygsfältet, med början från vänster",
-  "toolOnToolbarShort": "Verktygsfältets position: {display_position}",
+  "toolOnToolbarShort": "Plats i verktygsfältet: {display_position}",
   "@toolOnToolbarShort": {
     "placeholders": {
       "display_position": {
@@ -961,19 +973,19 @@
     }
   },
   "author": "Författare",
-  "addAsset": "Lägg till tillgång",
-  "editAsset": "Redigera tillgång",
+  "addAsset": "Lägg till resurs",
+  "editAsset": "Redigera resurs",
   "scope": "Omfattning",
   "@scope": {
     "description": "Scope property"
   },
   "noPacks": "Det finns för närvarande inga paket tillgängliga",
   "components": "Komponenter",
-  "waypoint": "Waypoint",
+  "waypoint": "Vägpunkt",
   "actions": "Åtgärder",
-  "painters": "Målare",
-  "breakingChangesTitle": "Bryta ändringar",
-  "breakingChangesMessage": "Det bryter ändringar i denna version. Läs ändringsloggen innan du uppdaterar. Den aktuella filversionen är {version}, den nya versionen är {newVersion}.",
+  "painters": "Ritverktyg",
+  "breakingChangesTitle": "Ändringar som bryter kompatibiliteten",
+  "breakingChangesMessage": "Den här versionen innehåller ändringar som bryter kompatibiliteten. Läs ändringsloggen innan du uppdaterar. Den aktuella filversionen är {version} och den nya är {newVersion}.",
   "@breakingChangesMessage": {
     "placeholders": {
       "version": {
@@ -986,23 +998,23 @@
       }
     }
   },
-  "styles": "Styles",
+  "styles": "Stilar",
   "@styles": {
     "description": "Styles list"
   },
-  "paragraph": "Punkt",
-  "fontFamily": "Typsnitt familj",
+  "paragraph": "Stycke",
+  "fontFamily": "Typsnittsfamilj",
   "smoothing": "Utjämning",
-  "streamline": "Effektivisera",
+  "streamline": "Streckutjämning",
   "presentation": "Presentation",
   "simple": "Enkel",
-  "createPresentation": "Create presentation",
+  "createPresentation": "Skapa presentation",
   "addSlide": "Lägg till ny bild",
-  "updateSlide": "Uppdatera diabild",
+  "updateSlide": "Uppdatera bild",
   "deleteSlide": "Ta bort bild",
-  "transitionDuration": "Övergång varaktighet",
+  "transitionDuration": "Övergångens längd",
   "transitionDurationDescription": "Hur lång tid kameran tar för att flytta till nästa bild. På den sista bilden används detta när du lägger till en ny.",
-  "transitionDurationValue": "{seconds}s övergång",
+  "transitionDurationValue": "Övergång på {seconds} s",
   "@transitionDurationValue": {
     "placeholders": {
       "seconds": {
@@ -1010,13 +1022,13 @@
       }
     }
   },
-  "configureKeyframe": "Configure keyframe",
-  "addKeyframe": "Lägg till nyckelram här",
+  "configureKeyframe": "Konfigurera nyckelbild",
+  "addKeyframe": "Lägg till nyckelbild här",
   "updateKeyframe": "Uppdatera från aktuell kamera",
-  "deleteKeyframe": "Ta bort nyckelram",
+  "deleteKeyframe": "Ta bort nyckelbild",
   "markAsSlide": "Markera som bild",
-  "removeSlideMarker": "Ta bort slide-markör",
-  "frameValue": "Frame {frame}",
+  "removeSlideMarker": "Ta bort bildmarkör",
+  "frameValue": "Bildruta {frame}",
   "@frameValue": {
     "placeholders": {
       "frame": {
@@ -1024,7 +1036,7 @@
       }
     }
   },
-  "keyframeAtFrame": "Keyframe · Frame {frame}",
+  "keyframeAtFrame": "Nyckelbild · Bildruta {frame}",
   "@keyframeAtFrame": {
     "placeholders": {
       "frame": {
@@ -1032,7 +1044,7 @@
       }
     }
   },
-  "slideAtFrame": "Dra {slide} · Frame {frame}",
+  "slideAtFrame": "Bild {slide} · Bildruta {frame}",
   "@slideAtFrame": {
     "placeholders": {
       "slide": {
@@ -1043,7 +1055,7 @@
       }
     }
   },
-  "slideOf": "Dra {current} i {total}",
+  "slideOf": "Bild {current} av {total}",
   "@slideOf": {
     "placeholders": {
       "current": {
@@ -1054,11 +1066,11 @@
       }
     }
   },
-  "selectAsset": "Välj tillgång",
+  "selectAsset": "Välj resurs",
   "clearStyle": "Rensa stil",
   "unknownImportType": "Okänd importtyp",
   "sureImportTemplate": "Är du säker på att du vill importera mallen?",
-  "frame": "Frame",
+  "frame": "Bildruta",
   "@frame": {
     "description": "Frame object"
   },
@@ -1084,10 +1096,10 @@
   "exitPresentationDescription": "Tryck på escape-knappen eller svep nedåt för att avsluta presentationen",
   "pausePresentation": "Pausa presentation",
   "pausePresentationDescription": "Tryck på skärmen eller tryck på mellanslagstangenten för att pausa eller återuppta presentationen",
-  "keyframe": "Keyframe",
+  "keyframe": "Nyckelbild",
   "endOfPresentation": "Du har nått slutet av presentationen",
   "startOfPresentation": "Du har nått början av presentationen",
-  "palettes": "Palettes",
+  "palettes": "Paletter",
   "headline": "Rubrik {index}",
   "@headline": {
     "placeholders": {
@@ -1101,7 +1113,7 @@
   "@code": {
     "description": "Code block"
   },
-  "quote": "Offert",
+  "quote": "Citat",
   "@quote": {
     "description": "Quote block"
   },
@@ -1112,7 +1124,7 @@
   "checkbox": "Kryssruta",
   "deleted": "Borttagen",
   "emphasis": "Tonvikt",
-  "listBullet": "Lista punkt",
+  "listBullet": "Punkttecken",
   "strong": "Stark",
   "@strong": {
     "description": "Strong emphasis"
@@ -1127,10 +1139,11 @@
     "description": "Files list"
   },
   "sortBy": "Sortera efter",
+  "sortByName": "Sortera efter namn",
   "location": "Plats",
   "whatsNew": "Vad är nytt?",
-  "unstar": "Avmarkera",
-  "star": "Stjärna",
+  "unstar": "Ta bort stjärnmarkering",
+  "star": "Stjärnmarkera",
   "goUp": "Gå upp",
   "created": "Skapad",
   "@created": {
@@ -1143,7 +1156,7 @@
   "quickstart": "Snabbstart",
   "noTemplates": "Det finns för närvarande inga tillgängliga mallar",
   "importCorePack": "Importera kärnpaket",
-  "importCorePackDescription": "Importera kärnpaketet som innehåller alla grundläggande tillgångar för att komma igång. Detta åsidosätter det aktuella kärnpaketet.",
+  "importCorePackDescription": "Importera kärnpaketet med alla grundresurser du behöver för att komma igång. Det ersätter det befintliga kärnpaketet.",
   "never": "Aldrig",
   "@never": {
     "description": "Frequency"
@@ -1153,17 +1166,17 @@
   "captureThumbnail": "Fånga miniatyrbild",
   "autoThumbnail": "Uppdatera miniatyrbild vid stängning",
   "autoThumbnailDescription": "Fånga den sista aktiva sidan när du stänger detta dokument. Att manuellt fånga en miniatyrbild stänger av detta.",
-  "automaticThumbnailFraming": "Automatisk miniatyrbildruta",
+  "automaticThumbnailFraming": "Automatisk beskärning av miniatyrbild",
   "wholePageContent": "Hela sidans innehåll",
   "lastViewport": "Senast visad",
-  "capturedThumbnail": "Framgångsrikt fångad miniatyrbild",
+  "capturedThumbnail": "Miniatyrbilden har sparats",
   "chooseLabelMode": "Välj etikettläge",
   "foreground": "Förgrund",
   "version": "Version",
   "@version": {
     "description": "Version property"
   },
-  "repository": "Utveckling",
+  "repository": "Kodarkiv",
   "pages": "Sidor",
   "@pages": {
     "description": "Pages list"
@@ -1173,14 +1186,14 @@
   "@arrange": {
     "description": "Arrange menu"
   },
-  "bringToFront": "Ta fram",
-  "sendToBack": "Skicka till baksidan",
+  "bringToFront": "Placera längst fram",
+  "sendToBack": "Placera längst bak",
   "bringForward": "Ta fram",
   "sendBackward": "Skicka bakåt",
   "rotation": "Rotation",
-  "rotationStep": "Steg för rotation",
-  "zoomStep": "Zooma steg",
-  "zoomStepDescription": "Belopp som används av zoomen i och zooma ut kortkommandon. Kontinuerliga zoomgester använder sina egna känslighetsinställningar.",
+  "rotationStep": "Rotationssteg",
+  "zoomStep": "Zoomsteg",
+  "zoomStepDescription": "Anger hur mycket kortkommandona zoomar in och ut. Kontinuerliga zoomgester har en egen känslighetsinställning.",
   "direction": "Riktning",
   "onlyAvailableLargerScreen": "Finns endast på större skärmar",
   "toolbarPosition": "Verktygsfältets position",
@@ -1193,11 +1206,11 @@
   },
   "rotateLeft": "Rotera vänster",
   "rotateRight": "Rotera höger",
-  "spacer": "Mellanslag",
+  "spacer": "Avståndsverktyg",
   "@spacer": {
     "description": "Spacer element"
   },
-  "navigationRail": "Navigeringsräls",
+  "navigationRail": "Navigeringsfält",
   "@navigationRail": {
     "description": "Show a navigation rail on wider screens"
   },
@@ -1208,7 +1221,7 @@
   "insertBefore": "Infoga före",
   "insertAfter": "Infoga efter",
   "insertFirst": "Infoga först",
-  "insertLast": "Insert last",
+  "insertLast": "Infoga sist",
   "paste": "Klistra in",
   "@paste": {
     "description": "Clipboard action"
@@ -1216,8 +1229,8 @@
   "ascending": "Stigande",
   "descending": "Fallande",
   "imageScale": "Skala bild",
-  "pdfScale": "PDF skala",
-  "svgScale": "SVG skala",
+  "pdfScale": "PDF-skala",
+  "svgScale": "SVG-skala",
   "noImageSelected": "Ingen bild vald",
   "noSvgSelected": "Ingen SVG vald",
   "select": "Välj",
@@ -1258,7 +1271,7 @@
   "@page": {
     "description": "Page object"
   },
-  "iceServers": "ICE servrar",
+  "iceServers": "ICE-servrar",
   "collaboration": "Samarbete",
   "@collaboration": {
     "description": "Allow multiple people to edit the same note together"
@@ -1273,13 +1286,13 @@
   "syncCurrentPageDescription": "Växla sidor tillsammans så att alla stannar på samma sida.",
   "syncCurrentArea": "Synkronisera nuvarande område",
   "syncCurrentAreaDescription": "Växla områden tillsammans så att alla stannar i samma område. Kräver synkronisering av den aktuella sidan.",
-  "showCursor": "Visa kollaboratörs markörer",
-  "showCursorDescription": "Se var andra medarbetare pekar på duken.",
+  "showCursor": "Visa andra deltagares pekare",
+  "showCursorDescription": "Se var andra deltagare pekar på ritytan.",
   "showTemporary": "Visa förhandsvisningar live",
-  "showTemporaryDescription": "Se andra samarbetspartners stroke och redigeringar när de arbetar, innan de slutar. Kan påverka prestanda på långsammare enheter eller anslutningar.",
-  "webRtc": "Web RTC",
-  "webSocket": "Webb Socket",
-  "iceServer": "ICE Server",
+  "showTemporaryDescription": "Se andra deltagares streck och ändringar medan de arbetar, redan innan de är klara. Det kan påverka prestandan på långsammare enheter eller anslutningar.",
+  "webRtc": "WebRTC",
+  "webSocket": "WebSocket",
+  "iceServer": "ICE-server",
   "port": "Port",
   "@port": {
     "description": "Port number"
@@ -1325,7 +1338,7 @@
   },
   "addElement": "Lägg till element",
   "notDefaultConnection": "Inte standardanslutning",
-  "defaultConnection": "Förvald kontakt",
+  "defaultConnection": "Standardanslutning",
   "hide": "Dölj",
   "@hide": {
     "description": "Visibility action"
@@ -1354,20 +1367,20 @@
   "@dav": {
     "description": "WebDAV"
   },
-  "eyeDropper": "Ögondroppare",
+  "eyeDropper": "Färgpipett",
   "users": "Användare",
   "@users": {
     "description": "Users list"
   },
   "experiments": "Experiment",
-  "experimentsWarning": "Dessa funktioner är experimentella och kan ändra, bryta eller försvinna när som helst. Att aktivera dem kan orsaka instabilitet eller dataförlust. Fortsätt med försiktighet. Rapportera eventuella buggar.",
+  "experimentsWarning": "De här funktionerna är experimentella och kan när som helst ändras, sluta fungera eller försvinna. Om du aktiverar dem kan appen bli instabil eller data gå förlorade. Fortsätt med försiktighet och rapportera eventuella fel.",
   "address": "Adress",
   "@address": {
     "description": "Address property"
   },
   "spreadToPages": "Sprid till sidor",
-  "rootDirectorySpecifiedDescription": "Rotkatalogen är angiven. Alla avancerade katalogvägar kommer att vara relativa till denna katalog. Håll den tom för att inaktivera denna katalogtyp.",
-  "rootDirectoryNotSpecifiedDescription": "Rotkatalogen är inte angiven. Ett namn krävs. Alla avancerade katalogsökvägar kommer att vara absolut. Håll den tom för att inaktivera denna katalogtyp.",
+  "rootDirectorySpecifiedDescription": "Rotkatalogen är angiven. Alla katalogsökvägar under Avancerat är relativa till den katalogen. Lämna fältet tomt för att inaktivera katalogtypen.",
+  "rootDirectoryNotSpecifiedDescription": "Ingen rotkatalog har angetts. Ett namn krävs. Alla katalogsökvägar under Avancerat är absoluta. Lämna fältet tomt för att inaktivera katalogtypen.",
   "unsecureConnectionTitle": "Osäker anslutning",
   "unsecureConnectionMessage": "Anslutningen är inte säker. Detta kan vara en säkerhetsrisk. Fortsätt bara om du litar på anslutningen. Fingeravtrycket sha1 är {fingerprint}.",
   "@unsecureConnectionMessage": {
@@ -1383,7 +1396,7 @@
   "@zoomControl": {
     "description": "Show zoom controls in the canvas view"
   },
-  "showThumbnails": "Show thumbnails",
+  "showThumbnails": "Visa miniatyrer",
   "@showThumbnails": {
     "description": "Show thumbnails for notes in the file list"
   },
@@ -1391,18 +1404,18 @@
   "@showNavigatorPreviews": {
     "description": "Show cached preview thumbnails in the areas and pages navigators"
   },
-  "showNavigatorPreviewsDescription": "Visa cachelagrade miniatyrer i områden och sidor navigatorer",
+  "showNavigatorPreviewsDescription": "Visa cachelagrade miniatyrbilder i områdes- och sidnavigatorerna",
   "highContrast": "Hög kontrast",
   "@highContrast": {
     "description": "Use stronger contrast in the app theme"
   },
-  "shouldANumber": "Detta värde bör vara giltigt nummer",
+  "shouldANumber": "Värdet måste vara ett giltigt tal",
   "createAreas": "Skapa områden",
-  "autosave": "Autosave",
+  "autosave": "Spara automatiskt",
   "@autosave": {
     "description": "Choose how changes are saved"
   },
-  "invert": "Invert",
+  "invert": "Invertera",
   "@invert": {
     "description": "Invert action"
   },
@@ -1425,11 +1438,11 @@
   "@smoothNavigation": {
     "description": "Reduce the amount of rendering work while navigating"
   },
-  "edgePanAreaSwitching": "Kanten panorering område växla",
+  "edgePanAreaSwitching": "Byt område vid panorering mot kanten",
   "@edgePanAreaSwitching": {
     "description": "Switch areas when you pan near the edge of the canvas"
   },
-  "useAndroidSaf": "Använd Android SAF",
+  "useAndroidSaf": "Använd Androids SAF",
   "exact": "Exakt",
   "@exact": {
     "description": "Exact match"
@@ -1438,17 +1451,17 @@
   "@inline": {
     "description": "Inline position"
   },
-  "toolbarRows": "Verktygsfält rader",
+  "toolbarRows": "Rader i verktygsfältet",
   "@toolbarRows": {
     "description": "Set how many rows the toolbar can use"
   },
-  "pointerTest": "Pekare test",
+  "pointerTest": "Pekartest",
   "pressure": "Tryck",
   "small": "Liten",
   "@small": {
     "description": "Size value"
   },
-  "tiny": "Liten",
+  "tiny": "Mycket liten",
   "@tiny": {
     "description": "Size value"
   },
@@ -1507,20 +1520,20 @@
       }
     }
   },
-  "colorToolbar": "Färg verktygsfält",
+  "colorToolbar": "Färgverktygsfält",
   "yesButShowButtons": "Ja, men visa knappar",
-  "optionsPanelPosition": "Alternativ panel position",
+  "optionsPanelPosition": "Alternativpanelens placering",
   "hideDuration": "Dölj varaktighet",
   "animation": "Animering",
-  "performance": "Prestation",
-  "performanceDescription": "Optimerad för hastighet och minnesanvändning. Endast den synliga delen av noten bakas in i bilden.",
-  "normalDescription": "Balanserar kvalitet och prestanda. Bakar en bild som täcker 1,5 gånger det synliga området, vilket ger jämnare övergångar vid rullning.",
+  "performance": "Prestanda",
+  "performanceDescription": "Optimerat för hastighet och minnesanvändning. Bara den synliga delen av anteckningen ritas upp i bilden.",
+  "normalDescription": "Balanserar kvalitet och prestanda. Bilden ritas upp över en yta som är 1,5 gånger så stor som den synliga ytan, vilket ger jämnare rullning.",
   "high": "Hög",
-  "highDescription": "Maximerar kvaliteten till priset av prestanda. Bakar en bild som täcker 2 gånger det synliga området, vilket garanterar sömlös rendering även under snabb rullning eller zoomning.",
+  "highDescription": "Maximerar kvaliteten på bekostnad av prestandan. Bilden ritas upp över en dubbelt så stor yta som den synliga ytan för att ge jämn visning även vid snabb rullning och zoomning.",
   "extendedSliderRange": "Utökat intervall",
-  "imageCacheSize": "Bild cache storlek",
+  "imageCacheSize": "Bildcachens storlek",
   "imageCacheSizeDescription": "Begränsar minnet som används för att cacha bilder per dokument. En större cache kan göra rullningen smidigare. Automatiskt använder enhetens RAM för att välja en gräns.",
-  "renderResolution": "Rendera upplösning",
+  "renderResolution": "Renderingsupplösning",
   "translate": "Översätt",
   "@translate": {
     "description": "Translate action"
@@ -1528,47 +1541,47 @@
   "unencrypted": "Okrypterad",
   "encrypted": "Krypterad",
   "encryptDocumentMessage": "Klicka för att kryptera dokumentet",
-  "unencryptDocumentMessage": "Klicka för att okryptera dokumentet",
-  "unencrypt": "Okryptera",
+  "unencryptDocumentMessage": "Klicka för att ta bort dokumentets kryptering",
+  "unencrypt": "Ta bort kryptering",
   "encrypt": "Kryptera",
   "encryptWarning": "Detta krypterar dokumentet. Du måste komma ihåg lösenordet för att dekryptera det.",
-  "unencryptWarning": "Detta kommer att okryptera dokumentet. Lösenordet kommer att tas bort och alla med åtkomst kommer att kunna öppna det.",
+  "unencryptWarning": "Det här tar bort dokumentets kryptering och lösenord. Alla som har tillgång till dokumentet kan öppna det.",
   "confirmPassword": "Bekräfta lösenord",
   "passwordMismatch": "Lösenorden matchar inte",
   "action": "Åtgärd",
   "@action": {
     "description": "Action property"
   },
-  "svgText": "SVG Text",
+  "svgText": "SVG-text",
   "offset": "Förskjutning",
   "@offset": {
     "description": "Offset property"
   },
   "end": "Slut",
-  "radius": "Radius",
+  "radius": "Radie",
   "focalPoint": "Fokuspunkt",
-  "useOffCenterStartPoint": "Använd en off-center startpunkt",
-  "focal": "Focal",
-  "focalRadius": "Focal radius",
-  "colorStops": "Färg stannar",
+  "useOffCenterStartPoint": "Använd en startpunkt utanför mitten",
+  "focal": "Brännpunkt",
+  "focalRadius": "Brännpunktsradie",
+  "colorStops": "Färgstopp",
   "addStop": "Lägg till stopp",
   "positionDependent": "Beroende på position",
-  "flipHorizontal": "Vänd horisontell",
+  "flipHorizontal": "Vänd horisontellt",
   "flipVertical": "Vänd vertikalt",
-  "grayscale": "Grayscale",
-  "moveOnGesture": "Flytta på gest",
+  "grayscale": "Gråskala",
+  "moveOnGesture": "Flytta med gester",
   "exportAllFiles": "Exportera alla filer",
   "restoreSettingsFromFile": "Återställ inställningar från fil",
   "resetAllSettings": "Återställ alla inställningar",
   "exportSettingsToFile": "Exportera inställningar till fil",
-  "barcode": "Barcode",
+  "barcode": "Streckkod",
   "@barcode": {
     "description": "Barcode object"
   },
   "barcodeType": "Streckkodstyp",
-  "qrCode": "QR Code",
-  "dataMatrix": "Data matris",
-  "code128": "Kod 128",
+  "qrCode": "QR-kod",
+  "dataMatrix": "Data Matrix",
+  "code128": "Code 128",
   "defaultUserName": "Användare {index}",
   "@defaultUserName": {
     "placeholders": {
@@ -1580,30 +1593,30 @@
   },
   "moveLeft": "Flytta åt vänster",
   "moveRight": "Flytta åt höger",
-  "bundledPacks": "Paketpaket med paket",
+  "bundledPacks": "Medföljande paket",
   "component": "Komponent",
   "@component": {
     "description": "Component object"
   },
   "selectComponent": "Välj komponent",
-  "bundlePackInDocument": "Paketpaket i dokument",
-  "bundledPacksDescription": "Paket ingår i dokumentet och används endast för att dela med dokumentet. Tillgångar kan endast användas i dokumentet om paketet är installerat. Paket kan installeras med att klicka på dem.",
-  "fillAlpha": "Fyll alfa",
+  "bundlePackInDocument": "Bifoga paket i dokumentet",
+  "bundledPacksDescription": "Medföljande paket delas tillsammans med dokumentet. För att använda resurserna i dokumentet måste du installera paketet. Klicka på ett paket för att installera det.",
+  "fillAlpha": "Fyllningens alfavärde",
   "packagedFile": "Paketerad fil",
-  "rawFile": "Rå fil",
-  "webSocketDescription": "Din enhet är värd för servern, så medarbetare kan bara gå med över samma nätverk eller från någonstans om du vidarebefordrar porten på din router.",
-  "swampDescription": "Dina meddelanden dirigeras via en säker reläserver med end-to-end-kryptering. En träskserveradress krävs för att skapa en session.",
-  "swampAccessToken": "Träsk åtkomst-token",
-  "swampTokenRequired": "Gräv åtkomsttoken krävs",
+  "rawFile": "Textfil",
+  "webSocketDescription": "Din enhet fungerar som server, så andra kan bara ansluta från samma nätverk. Om du ställer in portvidarebefordran i routern kan de ansluta varifrån som helst.",
+  "swampDescription": "Meddelandena skickas via en säker reläserver med totalsträckskryptering. Du behöver adressen till en Swamp-server för att skapa en session.",
+  "swampAccessToken": "Åtkomsttoken för Swamp",
+  "swampTokenRequired": "En åtkomsttoken för Swamp krävs",
   "swampRememberToken": "Kom ihåg token för den här servern",
-  "swampTokenStorageFailed": "Kunde inte uppdatera det sparade träsket.",
-  "createRawNote": "Skapa rå anteckning",
+  "swampTokenStorageFailed": "Det gick inte att uppdatera den sparade åtkomsttoken för Swamp.",
+  "createRawNote": "Skapa anteckning i råformat",
   "polygon": "Polygon",
   "@polygon": {
     "description": "Polygon shape"
   },
-  "finishShape": "Slutför form",
-  "submit": "Skicka",
+  "finishShape": "Slut formen",
+  "submit": "Bekräfta utan att sluta formen",
   "@submit": {
     "description": "Submit action"
   },
@@ -1615,11 +1628,11 @@
   "@ignorePressure": {
     "description": "Choose how stylus pressure is handled"
   },
-  "ignoreFirstPressureDescription": "Ignorerar den första tryckläsningen, som kan vara felaktig på vissa stilar.",
+  "ignoreFirstPressureDescription": "Ignorerar det första tryckvärdet, som kan vara felaktigt för vissa digitala pennor.",
   "ignorePressureNeverDescription": "Använder varje tryckavläsning från pennan.",
-  "ignorePressureAlwaysDescription": "Ignorerar tryck och behandlar pennan som heltryckt.",
+  "ignorePressureAlwaysDescription": "Ignorerar tryckvärdena och använder alltid maximalt penntryck.",
   "temporary": "Tillfällig",
-  "simpleToolbarVisibility": "Enkel synlighet i verktygsfältet",
+  "simpleToolbarVisibility": "Synlighet för det förenklade verktygsfältet",
   "@simpleToolbarVisibility": {
     "description": "Choose when the simplified toolbar is shown"
   },
@@ -1636,13 +1649,13 @@
     "description": "Save status"
   },
   "readOnly": "Endast läsning",
-  "saveDelayed": "Spara försenad",
+  "saveDelayed": "Fördröjd sparning",
   "unsaved": "Osparad",
   "@unsaved": {
     "description": "Save status"
   },
   "pdfEmptyDescription": "Det finns för närvarande inga exportområden. Välj minst ett område med plusknappen i det övre högra hörnet eller lägg till alla områden från den aktuella sidan eller från hela dokumentet nedan.",
-  "densityMaximize": "Maximize",
+  "densityMaximize": "Maximera",
   "@densityMaximize": {
     "description": "Density value"
   },
@@ -1650,22 +1663,22 @@
   "clickToSave": "Klicka för att spara",
   "toolbars": "Verktygsfält",
   "logs": "Loggar",
-  "ruledSimple": "Reglerad enkel",
-  "ruledSimpleDark": "Reglerad enkel mörk",
-  "quadSimple": "Fyrfaldig enkel",
-  "quadSimpleDark": "Fyrfaldig enkel mörk",
-  "redLinedRuled": "Röd linjerad styrd",
-  "redLinedRuledDark": "Röd fodrad styrd mörk",
-  "redLinedQuad": "Röd fodrad quad",
-  "redLinedQuadDark": "Röd fodrad quad mörk",
+  "ruledSimple": "Enkel linjering",
+  "ruledSimpleDark": "Enkel linjering, mörk",
+  "quadSimple": "Enkelt rutnät",
+  "quadSimpleDark": "Enkelt rutnät, mörkt",
+  "redLinedRuled": "Linjerad med röd marginallinje",
+  "redLinedRuledDark": "Linjerad med röd marginallinje, mörk",
+  "redLinedQuad": "Rutig med röd marginallinje",
+  "redLinedQuadDark": "Rutig med röd marginallinje, mörk",
   "noItemSelected": "Inget objekt valt",
-  "areaAsInitial": "Öppet område som första vy",
+  "areaAsInitial": "Öppna området som startvy",
   "swap": "Byt",
   "@swap": {
     "description": "Two elements swap their positions"
   },
   "hideFileExtension": "Dölj filtillägg",
-  "aspectRatioHint": "eg. 16:9 or 1.5",
+  "aspectRatioHint": "T.ex. 16:9 eller 1,5",
   "@aspectRatioHint": {
     "description": "Hint text for aspect ratio input"
   },
@@ -1677,9 +1690,9 @@
   "changePathShortcut": "Ändra sökväg",
   "fullScreenShortcut": "Helskärm",
   "doublePressAction": "Åtgärd vid dubbeltryck",
-  "triplePressAction": "Trippel tryck åtgärd",
-  "twoFingerTap": "Tvåfinger-tryck",
-  "threeFingerTap": "Tre-finger tryck",
+  "triplePressAction": "Åtgärd vid trippeltryck",
+  "twoFingerTap": "Tryck med två fingrar",
+  "threeFingerTap": "Tryck med tre fingrar",
   "longPress": "Långtryck",
   "toolNumber": "Verktyg {number}",
   "@toolNumber": {
@@ -1689,24 +1702,24 @@
       }
     }
   },
-  "holdShortcuts": "Håll inne genvägar",
-  "holdShortcutsDescription": "Håll en nyckel för att tillfälligt växla till ett annat verktyg. Släppa knapparna tillbaka till föregående verktyg.",
-  "key": "Nyckel",
-  "bringMovedElementsToFront": "Ta med flyttade element framtill",
+  "holdShortcuts": "Kortkommandon som hålls ned",
+  "holdShortcutsDescription": "Håll ned en tangent för att tillfälligt byta verktyg. När du släpper tangenten återgår du till föregående verktyg.",
+  "key": "Tangent",
+  "bringMovedElementsToFront": "Placera flyttade element längst fram",
   "addTool": "Lägg till verktyg",
   "nextPage": "Nästa sida",
   "previousPage": "Föregående sida",
   "persistenceDocumentStates": "Beständiga dokumenttillstånd",
   "persistentStatesEnabled": "Aktivera beständiga dokumenttillstånd",
   "persistentStateCurrentPage": "Nuvarande sida",
-  "persistentStateViewport": "Visningsportens position och zoom",
-  "persistentStateSelectedTool": "Valda verktyg",
+  "persistentStateViewport": "Vyns position och zoom",
+  "persistentStateSelectedTool": "Valt verktyg",
   "persistentStateMaxRecords": "Maximalt antal sparade poster",
-  "persistentStateDeleteOlderThanDays": "Ta bort poster äldre än dagar",
+  "persistentStateDeleteOlderThanDays": "Åldersgräns för borttagning i dagar",
   "persistentStateCleanup": "Rensa upp lagrade tillstånd",
   "persistentStateCleanupDescription": "Ta bort poster äldre än gränserna ovan",
   "persistentStateCleanupInProgress": "Rensar upp...",
-  "persistentStateDefaultLocks": "Standard lås",
+  "persistentStateDefaultLocks": "Standardlås",
   "persistentStateDefaultLocksDescription": "Tillämpa dessa lås när ett dokument inte har något sparat tillstånd",
   "persistentStateCleanupFeedback": "{locations, plural, =1{Rensade 1 lagringsplats} other{Rensade upp {locations} lagringsplatser}}; {records, plural, =1{tog bort 1 post} other{tog bort {records} poster}}.",
   "@persistentStateCleanupFeedback": {
@@ -1719,20 +1732,21 @@
       }
     }
   },
+  "webManualSaveDescription": "Spara lokala anteckningar manuellt i webbappen. Automatiskt sparande är avstängt eftersom redigeringen kan avbrytas en kort stund när du sparar.",
   "autosaveEnabledDescription": "Sparar ändringar automatiskt när du arbetar.",
   "autosaveDelayedDescription": "Sparar ändringar automatiskt efter vald fördröjning.",
   "autosaveShowButtonDescription": "Sparar automatiskt och håller även spara-knappen synlig.",
   "autosaveDisabledDescription": "Sparar bara när du använder kommandot spara.",
-  "hideCursorWhileDrawingDescription": "Döljer muspekaren medan du ritar, så det täcker inte din stroke.",
-  "onStartupHomeScreenDescription": "Öppnar startskärmen när Butterfly startar.",
-  "onStartupLastNoteDescription": "Återöppnar din senast använda anteckning när Butterfly startar.",
-  "onStartupNewNoteDescription": "Skapar en ny ton när fjärilen startar.",
+  "hideCursorWhileDrawingDescription": "Döljer muspekaren medan du ritar så att den inte skymmer strecket.",
+  "onStartupHomeScreenDescription": "Visar startskärmen när Butterfly startar.",
+  "onStartupLastNoteDescription": "Öppnar den senast använda anteckningen när Butterfly startar.",
+  "onStartupNewNoteDescription": "Skapar en ny anteckning när Butterfly startar.",
   "floatingEditor": "Flytande redigerare",
-  "floatingEditorDescription": "Flyttar redaktören över duken på breda skärmar.",
+  "floatingEditorDescription": "Visar redigerarens kontroller ovanpå ritytan på breda skärmar.",
   "smoothNavigationDescription": "Gör att panorering och zoomning känns smidigare genom att förenkla duken medan den rör sig.",
   "edgePanAreaSwitchingDescription": "Byter till ett angränsande område när du panorerar nära kanten av duken.",
   "collaborationDescription": "Tillåter flera personer att redigera samma anteckning tillsammans i realtid.",
-  "verbose": "Verbose",
+  "verbose": "Utförlig",
   "showVerboseLogsDescription": "Inkluderar detaljerade diagnostiska meddelanden i loggvyn och konsolen. Dessa meddelanden kan hjälpa vid felsökning av ett problem.",
   "bringMovedElementsToFrontDescription": "Placerar ett element ovanför överlappande element när du flyttar det.",
   "persistenceDocumentStatesDescription": "Kontrollerar vilka delar av din arbetsyta Butterfly kommer ihåg för varje anteckning, såsom den aktuella sidan, zoom och valt verktyg.",
@@ -1745,49 +1759,49 @@
   "persistentStateLayersDescription": "Kom ihåg lagerfältet när en fil öppnas på nytt",
   "persistentStateAreasDescription": "Kom ihåg områdespanelens läge när en fil öppnas på nytt",
   "persistentStateAutoThumbnail": "Automatiska miniatyrer",
-  "persistentStateAutoThumbnailDescription": "Visa per-dokument switch och tillåt miniatyrer att uppdatera när dokument stänger",
-  "persistentStateMaxRecordsDescription": "Håll som mest så här många lagrade stater per fil",
-  "persistentStateDeleteOlderThanDaysDescription": "Ta bort sparade stater som är äldre än så här många dagar",
+  "persistentStateAutoThumbnailDescription": "Visa ett reglage för varje dokument och tillåt uppdatering av miniatyrbilder när dokumentet stängs",
+  "persistentStateMaxRecordsDescription": "Spara högst så här många tillstånd per fil",
+  "persistentStateDeleteOlderThanDaysDescription": "Ta bort sparade tillstånd som är äldre än så här många dagar",
   "contentViewportDescription": "Begränsar hur långt du kan panorera bort från innehållet i din anteckning.",
   "limitViewportPositiveDescription": "Håller duken inom området till höger och under dess utgångspunkt.",
-  "startInFullScreenDescription": "Öppnar fjärilen i helskärmsläge när den stöds.",
-  "designDescription": "Ändrar den övergripande visuella stilen på fjärilen utan att ändra om appen använder ljus eller mörka färger.",
-  "platformThemeDescription": "Kan du använda skrivbordet eller den mobila layouten istället för layouten Fjärilen väljer normalt för din enhet.",
+  "startInFullScreenDescription": "Öppnar Butterfly i helskärmsläge om enheten stöder det.",
+  "designDescription": "Ändrar utseendet på Butterfly utan att växla mellan ljust och mörkt läge.",
+  "platformThemeDescription": "Låter dig välja dator- eller mobillayout i stället för den layout som Butterfly väljer för enheten.",
   "densityDescription": "Ändrar avståndet och storleken på gränssnittselement. Det ändrar inte storleken på ditt anteckningsinnehåll.",
   "highContrastDescription": "Använder starkare färgskillnader för att göra kontroller och text lättare att urskilja.",
-  "nativeTitleBarDescription": "Använder ditt operativsystems standard fönster titel bar istället för Butterfly's egna titel bar.",
+  "nativeTitleBarDescription": "Använder operativsystemets namnlist i stället för Butterflys egen.",
   "propertiesDescription": "Väljer var panelen för redigering av det valda verktyget eller elementet visas.",
   "navigationRailDescription": "Visar ett permanent navigeringsfält på breda skärmar för snabbare åtkomst till appsektioner.",
   "optionsPanelPositionDescription": "Väljer om verktygsalternativ visas ovanför eller under duken.",
   "simpleToolbarVisibilityDescription": "Styr när det mindre, förenklade verktygsfältet visas medan du redigerar en anteckning.",
-  "penOnlyInputDescription": "Förhindrar oavsiktliga märken från din hand eller mus genom att välja när endast stylus ingång kan rita.",
-  "showPenOnlyToggleDescription": "Visar en snabb stylus-endast växla i redigeraren efter att Butterfly upptäcker en penna.",
-  "ignorePressureDescription": "Bestämmer om penntrycket ändrar slaget och fungerar runt felaktiga tryckvärden från vissa pennor.",
-  "moveOnGestureDescription": "Låter multi-touch gester flytta duken istället för att interagera med anteckningsinnehåll.",
+  "penOnlyInputDescription": "Förhindra oavsiktliga märken från handen eller musen genom att välja när det bara ska gå att rita med digital penna.",
+  "showPenOnlyToggleDescription": "Visar ett snabbreglage för enbart penninmatning i redigeraren när Butterfly upptäcker en digital penna.",
+  "ignorePressureDescription": "Styr om penntrycket påverkar strecket och kan kompensera för felaktiga tryckvärden från vissa pennor.",
+  "moveOnGestureDescription": "Låter gester med flera fingrar flytta ritytan i stället för att påverka innehållet i anteckningen.",
   "spreadPagesDescription": "Delar upp importen av flera sidor på separata anteckningssidor istället för att placera allt på en sida.",
-  "shear": "Hör",
+  "shear": "Skevning",
   "resetRotation": "Återställ rotation",
   "temporaryOnMobile": "Tillfälligt i mobilen",
-  "cameraControlsVisibilityDescription": "Visa zoom- och rotationskontroller tillfälligt på mobilen, dölj dem, visa dem tillfälligt på alla enheter, eller alltid visa dem. Tillfälliga kontroller bleknar ut efter 5 sekunder utan att zooma, rotera eller interagera med kontrollerna.",
-  "zoomPanelControls": "Kamerakontroller layout",
+  "cameraControlsVisibilityDescription": "Välj om zoom- och rotationskontrollerna ska visas tillfälligt på mobila enheter, döljas, visas tillfälligt på alla enheter eller alltid visas. Tillfälliga kontroller tonas ut efter 5 sekunder utan zoomning, rotation eller användning av kontrollerna.",
+  "zoomPanelControls": "Kamerakontrollernas layout",
   "zoomPanelControlsDescription": "Visa reglage, textfält och knappar självständigt för zoom och rotation. Avmarkera alla alternativ för att behålla endast återställningsknapparna.",
   "zoomPanelFull": "Fullt (reglage, textfält och knappar)",
-  "zoomPanelSliderInput": "Fält för matare och text",
+  "zoomPanelSliderInput": "Reglage och textfält",
   "zoomPanelSlider": "Reglage",
   "zoomPanelInputButtons": "Textfält och knappar",
-  "zoomPanelInput": "Text fält",
+  "zoomPanelInput": "Textfält",
   "zoomPanelButtons": "Knappar",
-  "zoomPanelResetOnly": "Återställ endast",
+  "zoomPanelResetOnly": "Endast återställning",
   "rotationDisplay": "Rotationsvisning",
   "rotationDisplayDescription": "Välj när rotationsraden visas ovanför zoom. Detta ändrar inte rotationsgester eller genvägar.",
   "whenRotated": "Vid rotering",
-  "hidden": "Hidden",
-  "rotateCanvasByDragging": "Rotera duk genom att dra",
+  "hidden": "Dold",
+  "rotateCanvasByDragging": "Rotera ritytan genom att dra",
   "proportionalResizing": "Proportionell storleksändring",
   "keepAspectRatio": "Behåll bildförhållande",
-  "scaleStrokeWidths": "Skala stroke bredder",
+  "scaleStrokeWidths": "Skala streckbredder",
   "currentView": "Nuvarande vy",
-  "images": "Images",
+  "images": "Bilder",
   "exportAs": "Exportera som",
   "moreOptions": "Fler alternativ",
   "saveExportSelection": "Spara aktuellt val…",
@@ -1796,24 +1810,24 @@
   "noExportItems": "Lägg till sidor eller områden att exportera.",
   "collapsePreview": "Komprimera förhandsgranskning",
   "expandPreview": "Expandera förhandsgranskning",
-  "exportRegion": "Region",
+  "exportRegion": "Område",
   "exportItems": "Exportera objekt",
   "vectorAndPdf": "Vektor & PDF",
   "otherImages": "Andra bilder",
-  "exportEncodingOptions": "Kodning alternativ",
+  "exportEncodingOptions": "Kodningsalternativ",
   "pngCompression": "Komprimering",
   "pngFastCompression": "Snabbaste",
   "pngMaximumCompression": "Maximal",
   "webpLossless": "Förlustfri komprimering",
-  "webpEncodingEffort": "Kodning ansträngning",
-  "webpEncodingEffortDescription": "Högre ansträngning tar längre tid och kan producera mindre filer.",
-  "webpTransparencyQuality": "Transparens kvalitet",
+  "webpEncodingEffort": "Kodningsinsats",
+  "webpEncodingEffortDescription": "En större kodningsinsats tar längre tid och kan ge mindre filer.",
+  "webpTransparencyQuality": "Kvalitet på genomskinlighet",
   "applySettingsToAll": "Tillämpa inställningar för alla",
-  "allPagesInNote": "Alla sidor i not",
+  "allPagesInNote": "Alla sidor i anteckningen",
   "allAreasOnPage": "Alla områden på aktuell sida",
-  "allAreasInNote": "Alla områden i anteckning",
+  "allAreasInNote": "Alla områden i anteckningen",
   "iconExportSize": "ICO och CUR kräver en pixelbredd och höjd på högst 256. Minska storleken eller renderingsupplösningen.",
-  "pvrExportSize": "PVR kräver en fyrkantig bild med effekt-av-två pixeldimensioner, minst 8 × 8.",
+  "pvrExportSize": "PVR kräver en kvadratisk bild där sidlängden i pixlar är en tvåpotens. Minsta storlek är 8 × 8 pixlar.",
   "pdfExportSummary": "{count, plural, =1{1 sida · En PDF} other{{count} sidor · En PDF}}",
   "@pdfExportSummary": {
     "placeholders": {
@@ -1822,7 +1836,7 @@
       }
     }
   },
-  "imageExportSummary": "{count, plural, =1{1 {format} image} other{{count} {format} images}}",
+  "imageExportSummary": "{count, plural, =1{1 {format}-bild} other{{count} {format}-bilder}}",
   "@imageExportSummary": {
     "placeholders": {
       "count": {

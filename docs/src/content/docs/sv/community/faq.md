@@ -8,62 +8,62 @@ Här är några vanliga frågor.
 
 ### Hur installerar jag webbversionen?
 
-You can install the web version by clicking on the install button in the title bar.
-After that you can use this app offline.
+Du kan installera webbversionen genom att klicka på installationsknappen i namnlisten.
+Sedan kan du använda appen offline.
 
-### Fjäril inte ladda på modig
+### Butterfly laddas inte i Brave
 
-Brave Users who have set the 'Block Fingerprinting' Shield setting to Aggressive, need to change it to 'Standard' or just plain 'Block Fingerprinting'.
-Click on the shield icon in the address bar to change the setting.
-Try updating your browser to the latest version.
+Om du använder Brave och har valt ”Aggressive” för ”Block Fingerprinting” i Shields behöver du byta till ”Standard” eller enbart ”Block Fingerprinting”.
+Klicka på sköldikonen i adressfältet för att ändra inställningen.
+Prova att uppdatera webbläsaren till den senaste versionen.
 
 ## Mobil
 
-### S-Pen won't be recognized
+### S Pen känns inte igen
 
 > [#270](https://github.com/LinwoodDev/Butterfly/issues/270)
 
-See [Stylus support](/docs/v2/stylus-support/) for current behavior and workarounds.
+Se [Stöd för digital penna](/docs/v2/stylus-support/) för aktuell funktion och tillfälliga lösningar.
 
-I'm using the input provided by the flutter framework.
-This is the issue to track it: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846).
+Jag använder inmatningshanteringen i ramverket Flutter.
+Följ ärendet här: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846).
 
-### Butterfly is slow
+### Butterfly är långsamt
 
-Butterfly is optimized every update, but sometimes the problem could be from your device.
+Butterfly optimeras vid varje uppdatering, men ibland kan problemet bero på enheten.
 
-1. First, turn off your device's power saver mode.
-2. Then, set your screen refresh rate to its highest available (if supported by your device)
+1. Stäng först av enhetens strömsparläge.
+2. Ställ sedan in skärmens högsta tillgängliga uppdateringsfrekvens om enheten stöder det
 
-This allows Butterfly to refresh faster and feel more responsive.
+Då kan Butterfly uppdatera skärmbilden snabbare och reagera direkt på det du gör.
 
-If these steps dont help, please dont hesitate to complain in Matrix (recommended), Discord, or in Github.
+Om stegen inte hjälper får du gärna berätta om problemet på Matrix (rekommenderas), Discord eller GitHub.
 
-### Butterfly restarts in the background
+### Butterfly startar om i bakgrunden
 
-Disable battery optimization for Butterfly.  
-Battery optimizations prevent apps from running normally in the background to save power.
+Stäng av batterioptimering för Butterfly.
+För att spara ström hindrar batterioptimeringen appar från att fungera som vanligt i bakgrunden.
 
-Samsung, among other brands, usually put heavy battery restrictions on apps that crash frequently or overheat the device.
+Bland annat Samsung brukar begränsa batterianvändningen kraftigt för appar som ofta kraschar eller får enheten att överhettas.
 
-If you dont know how to disable battery optimization for Butterfly, this website may help: [Dont kill my app!](https://dontkillmyapp.com/)
+Om du är osäker på hur du stänger av batterioptimering för Butterfly kan den här webbplatsen hjälpa dig: [Dont kill my app!](https://dontkillmyapp.com/)
 
-### iOS support
+### Stöd för iOS
 
 > [#244](https://github.com/LinwoodDev/Butterfly/issues/244)
 
-Butterfly is available on iOS as preview. Click [here](https://butterfly.linwood.dev/downloads/ios) to download it. See [here](https://github.com/LinwoodDev/Butterfly/issues/244#issuecomment-1935460878) why it's not available on the App Store.
+Butterfly finns som förhandsversion för iOS. Hämta den [här](https://butterfly.linwood.dev/downloads/ios). [Läs här](https://github.com/LinwoodDev/Butterfly/issues/244#issuecomment-1935460878) varför den inte finns i App Store.
 
 ## Skrivbord
 
-### Stylus-indata känns inte igen
+### Inmatning med digital penna känns inte igen
 
 > [#238](https://github.com/LinwoodDev/Butterfly/issues/238)
 
-See [Stylus support](/docs/v2/stylus-support/) for current behavior, settings, and issue links.
+Se [Stöd för digital penna](/docs/v2/stylus-support/) för aktuell funktion, inställningar och länkar till ärenden.
 
-I'm using the input provided by the flutter framework.
-There are already issues to track it:
+Jag använder inmatningshanteringen i ramverket Flutter.
+Det finns redan ärenden där du kan följa problemet:
 Linux: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
 
-These issues are a bit older. The web version should work fine for now.
+De här ärendena är lite äldre. Webbversionen bör fungera bra tills vidare.

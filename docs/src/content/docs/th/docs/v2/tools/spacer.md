@@ -1,11 +1,11 @@
 ---
-title: Spacer tool
+title: เครื่องมือ «ตัวเว้นวรรค»
 ---
 
-With this tool you can add space between elements by dragging where you want to add space. Note that [Areas](../../areas) are not affected by this tool. Only their content is.
+ใช้เครื่องมือนี้เพิ่มช่องว่างระหว่างองค์ประกอบโดยลากตรงตำแหน่งที่ต้องการเพิ่มช่องว่าง โปรดทราบว่าเครื่องมือนี้ไม่มีผลต่อ[พื้นที่](../../areas) มีผลเฉพาะกับเนื้อหาภายในเท่านั้น
 
-## Configuration
+## การตั้งค่า
 
-| Property  | Default | คำอธิบาย                                                                       |
-| --------- | ------- | ------------------------------------------------------------------------------ |
-| Direction | แนวนอน  | Choose whether the tool adds space horizontally or vertically. |
+| คุณสมบัติ | ค่าเริ่มต้น | คำอธิบาย                                   |
+| --------- | ----------- | ------------------------------------------ |
+| ทิศทาง    | แนวนอน      | เลือกว่าจะเพิ่มช่องว่างในแนวนอนหรือแนวตั้ง |

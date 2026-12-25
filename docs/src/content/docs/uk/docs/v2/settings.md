@@ -2,58 +2,58 @@
 title: Налаштування
 ---
 
-Open **Settings** with the gear button on the Home view or from the Butterfly menu in a document. Use the search field to find a setting by name. Many settings pages also have a reset action for returning that section to its defaults.
+Відкрийте **Налаштування** кнопкою із шестернею на домашньому екрані або з меню Butterfly в документі. Щоб знайти налаштування за назвою, скористайтеся полем пошуку. На багатьох сторінках налаштувань також є дія скидання, яка відновлює типові значення для відповідного розділу.
 
-## General and Personalization
+## Загальні налаштування й персоналізація
 
-**General** shows the current version and links to release notes, support, source code, and project information. **Personalization** controls the app's theme, design, language, interface density, high contrast mode, and the native title bar where available.
+У розділі **Загальні** показано поточну версію та посилання на примітки до випуску, підтримку, вихідний код і відомості про проєкт. **Персоналізація** дає змогу змінювати тему, оформлення, мову, щільність інтерфейсу, режим високої контрастності й системний рядок заголовка, якщо він доступний.
 
-Use **Copy system information** to copy the Butterfly version, available device and operating system details, and reported RAM. **Report a bug** lets you review these details and choose whether to include them in the GitHub form. The **Relevant log output** field includes system details, the current error and stack trace when available, and up to three warnings or errors from the last five minutes. Long entries are shortened. Remove private details from the preview before opening GitHub. The link sends the included details to Linwood and GitHub.
+Натисніть **Скопіювати відомості про систему**, щоб скопіювати версію Butterfly, доступні відомості про пристрій і операційну систему та вказаний пристроєм обсяг оперативної пам’яті. Дія **Повідомити про помилку** дає змогу переглянути ці дані й вирішити, чи додавати їх до форми GitHub. Поле **Відповідні записи журналу** містить відомості про систему, поточну помилку й трасування стека за наявності, а також до трьох попереджень або помилок за останні п’ять хвилин. Довгі записи скорочуються. Вилучіть приватні дані з попереднього перегляду перед відкриттям GitHub. Посилання передає включені дані Linwood і GitHub.
 
 ## Поведінка
 
-Choose whether Butterfly saves automatically, saves after a delay, keeps a visible Save button, or requires manual saving. If you choose delayed autosave, set the delay here too. You can also choose what opens at startup and whether the app starts in full screen.
+Виберіть, чи зберігатиме Butterfly автоматично, із затримкою або лише вручну й чи залишатиметься кнопка збереження видимою. Якщо вибрали відкладене автозбереження, тут також задайте затримку. Ви також можете вибрати, що відкриватиметься під час запуску й чи запускати застосунок у повноекранному режимі.
 
-The **Document states** page under Behaviors controls which editor state Butterfly remembers between sessions. It can remember the current page, camera position, locks, selected tool, navigator, layers, and areas. These are view and editing preferences; they are separate from the document content itself.
+Сторінка **Стани документів** у розділі «Поведінка» визначає, які параметри стану редактора Butterfly запам’ятовує між сеансами. Можна зберігати поточну сторінку, положення камери, блокування, вибраний інструмент, панель навігації, шари й області. Ці налаштування перегляду й редагування зберігаються окремо від вмісту документа.
 
-**Automatic thumbnail framing** chooses how **Update thumbnail on close** captures the last active page. **Whole page content** is the default and fits all visible content into the thumbnail. Choose **Last viewport** to capture the view you left on screen. Automatic updates start enabled for newly created documents; manually capturing a thumbnail disables them for that document.
+**Автоматичне кадрування мініатюри** визначає, яку частину останньої активної сторінки зберігає функція **Оновлювати мініатюру під час закриття**. Типовий варіант **Увесь вміст сторінки** уміщує в мініатюру весь видимий вміст. Виберіть **Остання область перегляду**, щоб зберегти останній вигляд на екрані. У нових документах автоматичне оновлення ввімкнено. Створення мініатюри вручну вимикає його для цього документа.
 
-**Collaboration options** sets the default toolbar, page, area, cursor, and live preview behavior for new [collaboration sessions](../collaboration/#collaboration-options).
+**Параметри співпраці** визначають типову поведінку панелі інструментів, сторінки, області, курсорів і попереднього перегляду в реальному часі для нових [сеансів співпраці](../collaboration/#collaboration-options).
 
-Other Behavior settings control canvas navigation, rendering, and how imported material is placed. For example, **Spread to pages** affects page based imports, while **Image scale** changes the size used for imported images.
+Інші налаштування поведінки керують навігацією полотном, відтворенням і розміщенням імпортованих матеріалів. Наприклад, **Розподілити по сторінках** впливає на посторінковий імпорт, а **Масштаб зображень** змінює розмір імпортованих зображень.
 
 ### Розмір кешу зображень
 
-**Settings → Behaviors → Image cache size** limits how much memory Butterfly uses to cache images **per open document**. A larger cache can make scrolling through image-heavy notes smoother.
+**Налаштування → Поведінка → Розмір кешу зображень** обмежує обсяг пам’яті, яку Butterfly використовує для кешування зображень **на кожен відкритий документ**. Більший кеш може зробити прокручування нотаток із багатьма зображеннями плавнішим.
 
-By default, **Automatic** chooses a limit based on the RAM your device reports. This can be slightly less than the advertised capacity.
+Типово режим **Автоматично** вибирає обмеження за обсягом оперативної пам’яті, який повідомляє пристрій. Цей обсяг може бути дещо меншим за заявлений.
 
-| Typical device RAM | Reported RAM       | Automatic limit per document |
-| ------------------ | ------------------ | ---------------------------: |
-| 4 GB or less       | Below 5 GiB        |                      128 MiB |
-| 6 GB               | 5 to under 7 GiB   |                      192 MiB |
-| 8 GB               | 7 to under 10 GiB  |                      256 MiB |
-| 12 GB              | 10 to under 14 GiB |                      384 MiB |
-| 16 GB or more      | 14 GiB or more     |                      512 MiB |
+| Типовий обсяг оперативної пам’яті пристрою | Обсяг пам’яті за даними системи            | Автоматичне обмеження для кожного документа |
+| ------------------------------------------ | ------------------------------------------ | ------------------------------------------: |
+| 4 ГБ або менше                             | Менше ніж 5 ГіБ                            |                                     128 МіБ |
+| 6 ГБ                                       | Від 5 до 7 ГіБ, не включаючи верхню межу   |                                     192 МіБ |
+| 8 ГБ                                       | Від 7 до 10 ГіБ, не включаючи верхню межу  |                                     256 МіБ |
+| 12 ГБ                                      | Від 10 до 14 ГіБ, не включаючи верхню межу |                                     384 МіБ |
+| 16 ГБ або більше                           | 14 ГіБ або більше                          |                                     512 МіБ |
 
-If Butterfly can't detect the device's RAM, it uses 128 MiB.
+Якщо Butterfly не може визначити обсяг оперативної пам’яті пристрою, використовується 128 МіБ.
 
-To set your own limit, drag the slider or enter an exact value in MiB. **Extended range** lets you drag to higher values without changing the current selection. Choose **Automatic** to restore the recommended limit, then select **Save**.
+Щоб задати власне обмеження, пересуньте повзунок або введіть точне значення в МіБ. **Розширений діапазон** дає змогу вибирати повзунком більші значення без зміни поточного вибору. Виберіть **Автоматично**, щоб відновити рекомендоване обмеження, а потім натисніть **Зберегти**.
 
-## Inputs and View {#inputs-and-view}
+## Пристрої введення й вигляд {#inputs-and-view}
 
-**Inputs** has separate Mouse, Touch, Keyboard, and Stylus pages. Assign tool activators and document actions, adjust input sensitivity, and use the pointer test to inspect input events. See [Shortcuts](../shortcuts/) and [Stylus support](../stylus-support/) for detailed controls.
+У розділі **Пристрої введення** є окремі сторінки для миші, дотиків, клавіатури й стилуса. Призначайте активатори інструментів і дії з документом, регулюйте чутливість введення та перевіряйте події введення за допомогою тесту вказівника. Докладніше див. [Гарячі клавіші](../shortcuts/) і [Підтримка стилуса](../stylus-support/).
 
-**View** changes the layout of the editor: zoom controls, properties panel, toolbar position and size, navigation rail, and navigator previews. Its Home section controls file thumbnails and whether file extensions are shown. These settings affect the interface across documents; the [Utilities camera tab](../utilities/#camera) changes the view of the current document.
+**Вигляд** змінює компонування редактора: елементи керування масштабом, панель властивостей, положення й розмір панелі інструментів, навігаційну смугу та попередній перегляд на панелі навігації. Підрозділ «Домашній екран» керує показом мініатюр і розширень файлів. Ці налаштування впливають на інтерфейс усіх документів, а [вкладка «Камера» в допоміжних інструментах](../utilities/#camera) змінює вигляд поточного документа.
 
-**Camera controls** can be **Temporary on mobile** (the default), **Hidden**, **Temporary**, or **Always**. Temporary controls appear when you zoom or rotate and fade out after five seconds of inactivity. They stay visible while you interact with the controls or edit a value. Temporary on mobile keeps the controls always visible on larger screens. Choose their position, layout, and rotation display separately in View.
+Для параметра **Керування камерою** доступні варіанти **Тимчасово на мобільних пристроях** (типово), **Приховано**, **Тимчасово** або **Завжди**. Тимчасові елементи керування з’являються під час масштабування чи повороту й поступово зникають після п’яти секунд бездіяльності. Вони залишаються видимими, поки ви ними користуєтеся або редагуєте значення. У режимі «Тимчасово на мобільних пристроях» елементи керування завжди видимі на великих екранах. У розділі «Вигляд» можна окремо вибрати їхнє положення, компонування й відображення кута повороту.
 
-## Data and Connections {#data-and-connections}
+## Дані й підключення {#data-and-connections}
 
-**Data** contains backup and data directory options, template and pack management, file export, and settings import, export, or reset. Before changing the data directory, see [Storage](../storage/#data-directory) for where Butterfly keeps documents and reusable assets.
+**Дані** містять параметри резервного копіювання й каталогу даних, засоби керування шаблонами й наборами, експорту файлів, імпорту, експорту та скидання налаштувань. Перш ніж змінити каталог даних, перегляньте розділ [Зберігання](../storage/#data-directory), щоб дізнатися, де Butterfly зберігає документи й ресурси для повторного використання.
 
-**Connections** manages external storage on supported native platforms. Add a connection, choose the default connection, or open one to manage it. See [Remote storage](../storage/#remote) for the WebDAV setup steps and offline sync behavior. Connections are unavailable in the web app.
+У розділі **Підключення** можна керувати зовнішніми сховищами у встановленому застосунку на підтримуваних платформах. Додайте підключення, виберіть типове або відкрийте наявне для керування ним. У розділі [Віддалене сховище](../storage/#remote) описано налаштування WebDAV і поведінку синхронізації без інтернету. У вебзастосунку підключення недоступні.
 
-## Experiments and Logs
+## Експерименти й журнали
 
-**Experiments** contains optional features that may change, including [Collaboration](../collaboration/). **Logs** provides diagnostic information when you need to investigate a problem or report a bug.
+**Експерименти** містять додаткові функції, які можуть змінюватися, зокрема [співпрацю](../collaboration/). **Журнали** надають діагностичні дані для пошуку причин проблеми або повідомлення про помилку.

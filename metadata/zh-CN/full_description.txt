@@ -1,11 +1,11 @@
-Butterfly 是一款开源应用，让您的想法拥有充分的发挥空间。您可以记笔记、画草图、制作图表，并在可随工作不断延展的工作空间中自由放置图片和文档。 Instead of writing everything from top to bottom on a fixed page, you get an endless workspace where you can place notes, sketches, diagrams, images, and documents wherever they make sense.
+Butterfly 是一款开源应用，给你充足的空间展开思路。在无限延伸的工作区里，你可以按内容之间的联系自由摆放笔记、草图、图表、图片和文档，无需从上往下写满固定大小的页面。
 
-Use it for class notes, meeting notes, research, math, worksheets, planning, whiteboarding, storyboards, product sketches, or any project that starts messy and needs room to grow. Write by hand with a stylus, touch, or mouse, type text and Markdown, add shapes and lines, place images and photos, import PDFs, SVGs, and image files, then export your work as PDF, SVG, images, or portable Butterfly files.
+不论是课堂笔记、会议记录、研究、数学演算、练习题、项目规划、白板讨论、分镜脚本还是产品草图，零散的想法都能在这里逐渐成形。你可以用手写笔、手指或鼠标书写，键入文本和 Markdown，添加形状、线条和照片，导入 PDF、SVG 和图片，再将作品导出为 PDF、SVG、图片或方便携带的 Butterfly 文件。
 
-Butterfly tries to stay out of your way while you work. Recent files, quick-start templates, search, folders, imports, page navigation, and tool settings are close when you need them, but the document stays at the center. You can begin with a plain page, ruled paper, a grid, dotted paper, music paper, or your own template.
+Butterfly 让你专心创作。最近使用的文件、快速入门模板、搜索、文件夹、导入、页面导航和工具设置都触手可及，文档始终是焦点。可以从白纸、横线纸、方格纸、点阵纸、五线谱纸或自己的模板开始。
 
-As your document grows, Butterfly gives you ways to keep it understandable. Split work into pages and page folders, use layers, mark important places with areas and waypoints, save reusable parts in packs, and keep palettes and text styles ready for the next document. Almost everything you add remains editable, so you can move, resize, recolor, reorder, and refine your work later instead of starting over.
+随着文档内容增多，Butterfly 也能帮你理清脉络。将页面分组放入文件夹，使用图层，通过区域和定位点标记重要位置，将可复用的内容存入资源包，并为下一份文档保留调色板和文本样式。几乎所有添加的内容都能随时移动、缩放、更改颜色、调整顺序和完善细节，无需从头开始。
 
-Your files stay under your control. 您的文件由您掌控。离线工作、在设备上存储文档、选择不同的数据目录，或者如果您想要自己的同步设置，则连接 WebDAV 和 Nextcloud。不需要帐户，不需要订阅，也不需要专有云。 There is no required account, no required subscription, and no required proprietary cloud.
+文件始终由你掌管。你可以离线工作，将文档保存在设备上，选择其他数据目录，或通过 WebDAV 和 Nextcloud 自行配置同步。无需注册账号、购买订阅或使用指定的云服务。
 
-Butterfly 是免费的，经过社区翻译，可在手机、平板电脑、台式机和网络上使用，并根据 AGPL-3.0 许可证公开开发。
+Butterfly 免费提供手机、平板电脑、桌面和网页版，由社区翻译，采用 AGPL-3.0 许可证公开开发。

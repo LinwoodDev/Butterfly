@@ -1,5 +1,5 @@
 ---
-title: Розділи
+title: Області
 ---
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
@@ -8,49 +8,49 @@ import logo from '/public/img/logo.svg';
 
 ## Вступ
 
-![Area](area.png)
+![Область](area.png)
 
-Areas are a way to create sections of the canvas. Areas have many useful features, such as the ability to export only the contents of an area, as if it was a separate page. You can also "enter" an area, which restricts editing tools to the area, allowing you to safely work in the area without affecting anything outside of it.
+Області дають змогу поділити полотно на частини. Області мають багато корисних функцій. Наприклад, можна експортувати лише вміст певної області, наче окрему сторінку. Ви також можете «увійти» в область. Тоді інструменти редагування діятимуть лише в її межах, і ви зможете працювати, не зачіпаючи нічого ззовні.
 
-## Creating Areas
+## Створення областей
 
-With the [<Monitor className="inline-icon"/> Area tool](../tools/area) selected, draw a rectangle anywhere on the canvas to define a new area. If you do not have the Area tool on your toolbar, see [Customizing the Toolbar](../intro#customizing-the-toolbar).
+Виберіть [<Monitor className="inline-icon"/> інструмент «Область»](../tools/area) і накресліть прямокутник будь-де на полотні, щоб визначити нову область. Якщо інструмента «Область» немає на панелі, див. [Налаштування панелі інструментів](../intro#customizing-the-toolbar).
 
-After creating an area, you can activate its features using the [Context Menu](#the-context-menu).
+Після створення області можна скористатися її функціями через [контекстне меню](#the-context-menu).
 
-## The Context Menu \{#the-context-menu\}
+## Контекстне меню \{#the-context-menu\}
 
 <Tabs syncKey="platform">
-    <TabItem label="Desktop">
-    You can open the context menu by either right-clicking an area or using the <Monitor className="inline-icon"/> Area section of the Navigator on the left side of the screen.
+    <TabItem label="Комп’ютер">
+    Щоб відкрити контекстне меню, клацніть область правою кнопкою миші або перейдіть до розділу <Monitor className="inline-icon"/> «Області» на панелі навігації ліворуч на екрані.
     </TabItem>
-    <TabItem label="Tablet">
-    You can open the context menu by either long-tapping an area or using the <Monitor className="inline-icon"/> Area section of the Navigator on the left side of the screen.
+    <TabItem label="Планшет">
+    Щоб відкрити контекстне меню, торкніться області й утримуйте палець або перейдіть до розділу <Monitor className="inline-icon"/> «Області» на панелі навігації ліворуч на екрані.
     </TabItem>
-    <TabItem label="Mobile">
-    You can open the context menu by either long-tapping an area or using the <Monitor className="inline-icon"/> Area section in the <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly menu.
+    <TabItem label="Телефон">
+    Щоб відкрити контекстне меню, торкніться області й утримуйте палець або перейдіть до розділу <Monitor className="inline-icon"/> «Області» на панелі навігації в меню <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly.
     </TabItem>
 </Tabs>
 
-The context menu has the following options:
+У контекстному меню є такі пункти:
 
-- <TextT className="inline-icon"/> `Rename` - Change the name of the area.
-- <SignIn className="inline-icon"/> `Enter the area` - Activate the area, restricting edits to only the contents contained in the area. After entering an area, select this option again to exit it.
-- <Trash className="inline-icon"/> `Delete` - Delete the area. This does **not** delete the content within the area.
-- <Faders className="inline-icon"/> `Properties` - Change the dimensions of the area.
-- <Folder className="inline-icon"/> `Change collection` - Change which [collection](../tools/collection) the area belongs to.
-- <Stack className="inline-icon"/> `Convert to layer` - Move the contents of the area to a new [layer](../layers).
-- <Export className="inline-icon"/> `Export` - Export the content of the selected area. See [Exporting](../exporting/) for other output formats.
-- <PlusCircle className="inline-icon"/> `Add to pack` - Add the area to a [pack](../pack).
+- <TextT className="inline-icon"/> `Rename` — змінити назву області.
+- <SignIn className="inline-icon"/> `Enter the area` — активувати область, щоб можна було редагувати лише її вміст. Щоб вийти з області, виберіть цей пункт ще раз.
+- <Trash className="inline-icon"/> `Delete` — видалити область. Вміст області при цьому **не** видаляється.
+- <Faders className="inline-icon"/> `Properties` — змінити розміри області.
+- <Folder className="inline-icon"/> `Change collection` — змінити [колекцію](../tools/collection), до якої належить область.
+- <Stack className="inline-icon"/> `Convert to layer` — перемістити вміст області на новий [шар](../layers).
+- <Export className="inline-icon"/> `Export` — експортувати вміст вибраної області. Інші вихідні формати наведено в розділі [Експорт](../exporting/).
+- <PlusCircle className="inline-icon"/> `Add to pack` — додати область до [набору](../pack).
 
-## Exiting an Area
+## Вихід з області
 
-After entering an area, you can leave it by doing any of the following:
+Після входу в область можна вийти з неї одним із таких способів:
 
-- Tap the <SignOut className="inline-icon"/> button in the app bar.
-- Tap the <SignOut className="inline-icon"/> button in the <Monitor className="inline-icon"/> Area section of the Navigator.
-- Select the <Monitor className="inline-icon"/> Area tool, open the context menu, and then tap <SignOut className="inline-icon"/> Exit the Area.
+- Натисніть кнопку <SignOut className="inline-icon"/> на панелі застосунку.
+- Натисніть кнопку <SignOut className="inline-icon"/> в розділі <Monitor className="inline-icon"/> «Області» на панелі навігації.
+- Виберіть інструмент <Monitor className="inline-icon"/> «Область», відкрийте контекстне меню й натисніть <SignOut className="inline-icon"/> «Вийти з області».
 
-## Configuring the Area Tool
+## Налаштування інструмента «Область»
 
-You can configure the Area tool by selecting the <Monitor className="inline-icon"/> Area tool in the toolbar and then clicking it again. See [Area Tool: Configuration](../tools/area#configuration) for more information.
+Щоб налаштувати інструмент <Monitor className="inline-icon"/> «Область», виберіть його на панелі інструментів і натисніть ще раз. Докладніше див. [Налаштування інструмента «Область»](../tools/area#configuration).

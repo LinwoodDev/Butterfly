@@ -1,5 +1,5 @@
 ---
-title: Hand tool
+title: Alat «Ruka»
 ---
 
-With this tool you can move on the page.
+Ovom alatkom možete da se krećete po stranici.

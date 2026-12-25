@@ -2,8 +2,8 @@
 title: Ενσωμάτωση
 ---
 
-Embedding is a simple way to include the app in your website.
-Add the following code to your website:
+Η ενσωμάτωση είναι ένας απλός τρόπος να προσθέσετε την εφαρμογή στον ιστότοπό σας.
+Προσθέστε τον ακόλουθο κώδικα στον ιστότοπό σας:
 
 ```html
 <iframe
@@ -17,38 +17,45 @@ Add the following code to your website:
 
 ## Επιλογές
 
-| Επιλογή    | Τύπος                                                                                                   | Προεπιλογή | Περιγραφή                                                                                                                                                                   |
-| ---------- | ------------------------------------------------------------------------------------------------------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| αποθήκευση | Boolean (true, false)                                                                | true       | Enable save. If disabled, only an exit button will be shown                                                                                                 |
-| editable   | Boolean (true, false)                                                                | true       | Enable editing. If disabled, the document will be read-only                                                                                                 |
-| fullScreen | String (enabled, layoutOnly, startInLayout, forced, disabled)                        | enabled    | Configure full-screen behavior. Embeds never enter browser or system full screen automatically                                                              |
-| γλώσσα     | Συμβολοσειρά (..., σύστημα, χρήστης) | user       | Language of the document. If system, the language will be detected from the browser. If user, the language will set to the users preference |
-| fileName   | String                                                                                                  |            | Display this file name in the embed title. It is visual only and does not change the document metadata                                                      |
+| Επιλογή    | Τύπος                                                                                         | Προεπιλογή | Περιγραφή                                                                                                                                                                              |
+| ---------- | --------------------------------------------------------------------------------------------- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| save       | Boolean (true, false)                                                      | true       | Ενεργοποιεί την αποθήκευση. Αν απενεργοποιηθεί, εμφανίζεται μόνο το κουμπί εξόδου                                                                                      |
+| editable   | Boolean (true, false)                                                      | true       | Ενεργοποιεί την επεξεργασία. Αν απενεργοποιηθεί, το έγγραφο θα είναι μόνο για ανάγνωση                                                                                 |
+| fullScreen | String (enabled, layoutOnly, startInLayout, forced, disabled)              | enabled    | Ρυθμίζει τη συμπεριφορά πλήρους οθόνης. Η ενσωματωμένη εφαρμογή δεν ενεργοποιεί ποτέ αυτόματα την πλήρη οθόνη του προγράμματος περιήγησης ή του συστήματος             |
+| language   | String (..., system, user) | user       | Η γλώσσα του εγγράφου. Με την τιμή system, η γλώσσα εντοπίζεται από το πρόγραμμα περιήγησης. Με την τιμή user, ορίζεται η γλώσσα που προτιμά ο χρήστης |
+| fileName   | String                                                                                        |            | Εμφανίζει αυτό το όνομα αρχείου στον τίτλο της ενσωματωμένης εφαρμογής. Επηρεάζει μόνο την εμφάνιση και δεν αλλάζει τα μεταδεδομένα του εγγράφου                       |
 
-### Full-screen modes
+### Λειτουργίες πλήρους οθόνης
 
-| Τιμή          | Initial layout | Toggle | Browser/system full screen |
-| ------------- | -------------- | ------ | -------------------------- |
-| enabled       | Κανονικό       | Ναι    | When enabled by the user   |
-| layoutOnly    | Κανονικό       | Ναι    | Ποτέ                       |
-| startInLayout | Πλήρης οθόνη   | Ναι    | Ποτέ                       |
-| forced        | Πλήρης οθόνη   | Όχι    | Ποτέ                       |
-| disabled      | Κανονικό       | Όχι    | Ποτέ                       |
+| Τιμή          | Αρχική διάταξη | Εναλλαγή | Πλήρης οθόνη προγράμματος περιήγησης ή συστήματος |
+| ------------- | -------------- | -------- | ------------------------------------------------- |
+| enabled       | Κανονικό       | Ναι      | Όταν την ενεργοποιήσει ο χρήστης                  |
+| layoutOnly    | Κανονικό       | Ναι      | Ποτέ                                              |
+| startInLayout | Πλήρης οθόνη   | Ναι      | Ποτέ                                              |
+| forced        | Πλήρης οθόνη   | Όχι      | Ποτέ                                              |
+| disabled      | Κανονικό       | Όχι      | Ποτέ                                              |
 
-## Messaging
+## Ανταλλαγή μηνυμάτων
 
-The embed uses browser `postMessage` events. Only the direct parent window can
-send commands. Butterfly pins the parent's HTTP(S) origin from the referrer or,
-when the referrer is unavailable, the first parent message. With no referrer,
-send a command such as `getViewState` before expecting automatic notifications.
-Messages from other windows, changed parent origins, and opaque origins are
-ignored. Send messages to the iframe with
-`iframe.contentWindow.postMessage({ type, message }, origin)`. Butterfly sends
-messages back to the parent window with the same shape:
+Η ενσωματωμένη εφαρμογή χρησιμοποιεί τα συμβάντα `postMessage` του προγράμματος περιήγησης. Μόνο το άμεσο γονικό παράθυρο μπορεί να
+στείλει εντολές. Το Butterfly δεσμεύει την προέλευση HTTP(S) του γονικού παραθύρου από το πεδίο παραπομπής ή,
+αν δεν υπάρχει παραπομπή HTTP(S), από την πρώτη αναγνωρισμένη εντολή του γονικού παραθύρου.
+Τα μηνύματα από άλλα παράθυρα ή από προελεύσεις που έχουν αλλάξει αγνοούνται.
+
+Αν το πρόγραμμα περιήγησης παραλείπει την παραπομπή, στείλτε μια εντολή όπως η `getViewState`
+μόλις φορτωθεί το πρόγραμμα επεξεργασίας για να ενεργοποιήσετε τις ειδοποιήσεις. Ένα πλαίσιο του Joplin που βασίζεται σε αρχείο
+μπορεί επίσης να έχει αδιαφανή προέλευση, η οποία αναφέρεται ως `"null"`. Το Butterfly δέχεται
+αυτή την προέλευση μόνο αν δεν έχει δεσμευτεί προέλευση HTTP(S). Σε αυτή την περίπτωση οι απαντήσεις,
+μαζί με τα δεδομένα του εγγράφου, στέλνονται στο άμεσο γονικό παράθυρο με προέλευση προορισμού `*`,
+επειδή το πρόγραμμα περιήγησης δεν μπορεί να στοχεύσει μια αδιαφανή προέλευση ονομαστικά.
+
+Στείλτε μηνύματα στο iframe με την εντολή
+`iframe.contentWindow.postMessage({ type, message }, origin)`. Το Butterfly απαντά
+στο γονικό παράθυρο με μηνύματα της ίδιας μορφής:
 `{ type: string, message?: unknown }`.
 
-See the [embedding example](/community/embed-example/) for a live page that sends
-messages to the iframe and listens for messages from it.
+Δείτε στο [παράδειγμα ενσωμάτωσης](/community/embed-example/) μια σελίδα σε λειτουργία που στέλνει
+μηνύματα στο iframe και ακούει τα μηνύματα που λαμβάνει από αυτό.
 
 ```html
 <iframe
@@ -135,15 +142,15 @@ messages to the iframe and listens for messages from it.
 </script>
 ```
 
-To load document bytes into the embed, send an array of byte values:
+Για να φορτώσετε τα byte του εγγράφου στην ενσωματωμένη εφαρμογή, στείλτε έναν πίνακα τιμών byte:
 
 ```javascript
 sendToButterfly('setData', documentBytes);
 ```
 
-The view is separate from the document bytes. To save and restore the same
-camera view, request `getViewState` and store its response with the bytes. Pass
-both to `setData` when loading the document:
+Η προβολή είναι ανεξάρτητη από τα byte του εγγράφου. Για να αποθηκεύσετε και να επαναφέρετε την ίδια
+προβολή κάμερας, καλέστε τη `getViewState` και αποθηκεύστε την απάντηση μαζί με τα byte. Δώστε
+και τα δύο στη `setData` κατά τη φόρτωση του εγγράφου:
 
 ```javascript
 // Use the message from the getViewState response, or a stored viewChange event.
@@ -153,12 +160,12 @@ sendToButterfly('setData', {
 });
 ```
 
-Sending both in one `setData` message applies the view after the replacement
-document loads. To move the current embed without replacing its document, use
-`setViewState` instead.
+Αν στείλετε και τα δύο σε ένα μήνυμα `setData`, η προβολή εφαρμόζεται μόλις φορτωθεί
+το νέο έγγραφο. Για να μετακινήσετε την τρέχουσα ενσωματωμένη προβολή χωρίς να αντικαταστήσετε το έγγραφο, χρησιμοποιήστε
+τη `setViewState`.
 
-To replace the current document with a new blank document without reloading the
-iframe, send either of these messages:
+Για να αντικαταστήσετε το τρέχον έγγραφο με ένα νέο κενό έγγραφο χωρίς να φορτώσετε ξανά το
+iframe, στείλτε ένα από τα εξής μηνύματα:
 
 ```javascript
 sendToButterfly('reset');
@@ -168,141 +175,146 @@ sendToButterfly('setData', null);
 
 ## Συμβάντα
 
-Listen for events with `window.addEventListener('message', ...)`.
+Χρησιμοποιήστε το `window.addEventListener('message', ...)` για ακρόαση συμβάντων.
 
-### αποθήκευση
+### save
 
-> The `save` event is emitted when the user clicks the save button.
-
-Παράμετροι:
-
-- `message` (Type `List<int>`): The data of the document.
-
-### έξοδος
-
-> The `exit` event is emitted when the user clicks the exit button.
+> Το συμβάν `save` εκπέμπεται όταν ο χρήστης πατά το κουμπί αποθήκευσης.
 
 Παράμετροι:
 
-- `message` (Type `List<int>`): The data of the document.
+- `message` (τύπος `List<int>`): Τα δεδομένα του εγγράφου.
+
+### exit
+
+> Το συμβάν `exit` εκπέμπεται όταν ο χρήστης πατά το κουμπί εξόδου.
+
+Παράμετροι:
+
+- `message` (τύπος `List<int>`): Τα δεδομένα του εγγράφου.
 
 ### change
 
-> The `change` event is emitted when the user changes the document.
+> Το συμβάν `change` εκπέμπεται όταν ο χρήστης τροποποιεί το έγγραφο.
 
 Παράμετροι:
 
-- `message` (Type `List<int>`): The data of the document.
+- `message` (τύπος `List<int>`): Τα δεδομένα του εγγράφου.
 
 ### viewChange
 
-> The `viewChange` event is emitted after the camera position, zoom, or rotation changes. Events are debounced while the view is moving.
+> Το συμβάν `viewChange` εκπέμπεται μετά από αλλαγή της θέσης, του ζουμ ή της περιστροφής της κάμερας. Όσο μετακινείται η προβολή, η αποστολή διαδοχικών συμβάντων αναβάλλεται μέχρι να σταματήσει η κίνηση.
 
 Παράμετροι:
 
-- `message` (Type `Object`): `{ x, y, zoom, rotation }` for the current view.
+- `message` (τύπος `Object`): `{ x, y, zoom, rotation }` για την τρέχουσα προβολή.
 
 ## Μέθοδοι
 
-Call methods with `iframe.contentWindow.postMessage(...)`. Methods that return
-data send another message back with the same `type`.
+Καλέστε μεθόδους με το `iframe.contentWindow.postMessage(...)`. Οι μέθοδοι που επιστρέφουν
+δεδομένα απαντούν με νέο μήνυμα με την ίδια τιμή `type`.
 
 ### getData
 
-> The `getData` method returns the data of the document.
+> Η μέθοδος `getData` επιστρέφει τα δεδομένα του εγγράφου.
 
-No parameters.
-Returns: `List<int>`
+Χωρίς παραμέτρους.
+Επιστρέφει: `List<int>`
 
 ### getViewState
 
-> The `getViewState` method returns the current camera view.
+> Η μέθοδος `getViewState` επιστρέφει την τρέχουσα προβολή της κάμερας.
 
-No parameters.
-Returns: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
-`x` and `y` are document coordinates of the view origin, `zoom` is a scale
-between `0.1` and `10`, and `rotation` is in radians.
+Χωρίς παραμέτρους.
+Επιστρέφει: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
+Τα `x` και `y` είναι οι συντεταγμένες της αρχής της προβολής στο έγγραφο, το `zoom` είναι συντελεστής κλίμακας
+μεταξύ `0.1` και `10` και το `rotation` δίνεται σε ακτίνια.
 
 ### setViewState
 
-> The `setViewState` method moves the current camera without changing the document.
+> Η μέθοδος `setViewState` μετακινεί την τρέχουσα κάμερα χωρίς να τροποποιεί το έγγραφο.
 
 Παράμετροι:
 
-- `viewState` (Type `Object`): `{ x, y, zoom, rotation }`. All fields are required and must be finite numbers. Zoom must be between `0.1` and `10`.
+- `viewState` (τύπος `Object`): `{ x, y, zoom, rotation }`. Όλα τα πεδία είναι υποχρεωτικά και οι τιμές τους πρέπει να είναι πεπερασμένοι αριθμοί. Το ζουμ πρέπει να είναι μεταξύ `0.1` και `10`.
 
 ### getThumbnail
 
-> The `getThumbnail` method returns the document's captured thumbnail without rendering the canvas.
+> Η μέθοδος `getThumbnail` επιστρέφει την αποθηκευμένη μικρογραφία του εγγράφου χωρίς να αποδώσει τον καμβά.
 
-Pass `"png"` or `{ format: "png" }` to receive a Base64 encoded PNG. Pass
-`"svg"` or `{ format: "svg" }` to receive an SVG containing the captured PNG.
-The SVG is a raster image wrapper, not a vector rendering. If the document has
-no captured thumbnail, the response is `null`. Use `render` or `renderSVG` to
-export the current canvas view instead.
+Δώστε `"png"` ή `{ format: "png" }` για να λάβετε εικόνα PNG με κωδικοποίηση Base64. Δώστε
+`"svg"` ή `{ format: "svg" }` για να λάβετε ένα SVG που περιέχει την εικόνα PNG της μικρογραφίας.
+Το SVG περικλείει μια εικόνα bitmap και δεν αποτελεί διανυσματική απόδοση. Αν το έγγραφο δεν έχει
+αποθηκευμένη μικρογραφία, η απάντηση είναι `null`. Χρησιμοποιήστε τη μέθοδο `render` ή `renderSVG` για
+εξαγωγή της τρέχουσας προβολής του καμβά.
 
-Returns: `String | null`
+Επιστρέφει: `String | null`
 
 ### setData
 
-> The `setData` method replaces the document, or creates a new blank document when passed `null`.
+> Η μέθοδος `setData` αντικαθιστά το έγγραφο ή δημιουργεί ένα νέο κενό έγγραφο όταν της δώσετε την τιμή `null`.
 
 Παράμετροι:
 
-- `data` (Type `List<int> | { data: List<int>, viewState?: Object } | null`): The document bytes, an object containing the bytes and an optional camera view, or `null` to reset it. Invalid view states return an `error` message and leave the current document in place.
+- `data` (τύπος `List<int> | { data: List<int>, viewState?: Object } | null`): Τα byte του εγγράφου, ένα αντικείμενο που περιέχει τα byte και προαιρετικά μια προβολή κάμερας ή `null` για επαναφορά. Αν η κατάσταση προβολής δεν είναι έγκυρη, επιστρέφεται μήνυμα `error` και το τρέχον έγγραφο παραμένει ως έχει.
 
 ### reset
 
-> The `reset` method replaces the current document with a new blank document.
+> Η μέθοδος `reset` αντικαθιστά το τρέχον έγγραφο με ένα νέο κενό έγγραφο.
 
-No parameters.
+Χωρίς παραμέτρους.
 
 ### render
 
-> The `render` method renders the document to a png image.
+> Η μέθοδος `render` αποδίδει το έγγραφο ως εικόνα PNG.
 
-All parameters are optional. With no camera or size parameters, Butterfly
-exports the current visible canvas view. To export from the document origin,
-set `x: 0`, `y: 0`, `scale: 1`, and `rotation: 0` together with the desired
-output size.
+Όλες οι παράμετροι είναι προαιρετικές. Αν δεν ορίσετε παραμέτρους κάμερας ή μεγέθους, το Butterfly
+εξάγει το τμήμα του καμβά που βλέπετε εκείνη τη στιγμή. Για εξαγωγή από την αρχή των αξόνων του εγγράφου,
+ορίστε `x: 0`, `y: 0`, `scale: 1` και `rotation: 0` μαζί με το επιθυμητό
+μέγεθος εξόδου.
 
-Padding expands the output dimensions: the final width is `width + left + right`
-and the final height is `height + top + bottom`.
+Τα περιθώρια αυξάνουν τις διαστάσεις εξόδου. Το τελικό πλάτος είναι `width + left + right`
+και το τελικό ύψος είναι `height + top + bottom`.
+
+Τόσο για τη `render` όσο και για τη `renderSVG`, δώστε πεπερασμένους αριθμούς για τις ρυθμίσεις κάμερας,
+τις διαστάσεις και τα περιθώρια. Το πλάτος, το ύψος και η κλίμακα πρέπει να είναι μεγαλύτερα από το μηδέν.
+Αν οι επιλογές δεν είναι έγκυρες ή αποτύχει η απόδοση, επιστρέφεται ένα συμβάν `error`. Το πεδίο `message.method`
+προσδιορίζει την εντολή και το `message.message` περιγράφει το πρόβλημα.
 
 Παράμετροι:
 
-| Parameter          | Τύπος     | Προεπιλογή              | Περιγραφή                                                                                   |
-| ------------------ | --------- | ----------------------- | ------------------------------------------------------------------------------------------- |
-| `x`                | `Number`  | Current view x          | Document x position of the exported view.                                   |
-| `y`                | `Number`  | Current view y          | Document y position of the exported view.                                   |
-| `width`            | `Number`  | Current viewport width  | Output width in pixels.                                                     |
-| `height`           | `Number`  | Current viewport height | Output height in pixels.                                                    |
-| `scale`            | `Number`  | Current zoom            | Camera zoom used for the export.                                            |
-| `rotation`         | `Number`  | Current rotation        | Camera rotation in radians.                                                 |
-| `padding`          | `Object`  | All sides `0`           | Extra output pixels added with `top`, `right`, `bottom`, and `left` fields. |
-| `renderBackground` | `Boolean` | `true`                  | Whether to include the document background.                                 |
+| Παράμετρος         | Τύπος     | Προεπιλογή                            | Περιγραφή                                                                                                   |
+| ------------------ | --------- | ------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `x`                | `Number`  | Συντεταγμένη x της τρέχουσας προβολής | Η θέση x της εξαγόμενης προβολής στο έγγραφο.                                               |
+| `y`                | `Number`  | Συντεταγμένη y της τρέχουσας προβολής | Η θέση y της εξαγόμενης προβολής στο έγγραφο.                                               |
+| `width`            | `Number`  | Τρέχον πλάτος της περιοχής προβολής   | Πλάτος εξόδου σε pixel.                                                                     |
+| `height`           | `Number`  | Τρέχον ύψος της περιοχής προβολής     | Ύψος εξόδου σε pixel.                                                                       |
+| `scale`            | `Number`  | Τρέχον ζουμ                           | Το ζουμ της κάμερας που χρησιμοποιείται για την εξαγωγή.                                    |
+| `rotation`         | `Number`  | Τρέχουσα περιστροφή                   | Περιστροφή της κάμερας σε ακτίνια.                                                          |
+| `padding`          | `Object`  | `0` σε όλες τις πλευρές               | Επιπλέον pixel που προστίθενται στην έξοδο με τα πεδία `top`, `right`, `bottom` και `left`. |
+| `renderBackground` | `Boolean` | `true`                                | Αν θα συμπεριληφθεί το φόντο του εγγράφου.                                                  |
 
-Returns: `String` (Base64 encoded image)
+Επιστρέφει `String` (εικόνα με κωδικοποίηση Base64)
 
 ### renderSVG
 
-> The `renderSVG` method renders the document to a svg image.
+> Η μέθοδος `renderSVG` αποδίδει το έγγραφο ως εικόνα SVG.
 
-It accepts the same optional view parameters as `render`. Omitting them exports
-the current visible canvas view; explicitly setting an identity camera exports
-from the document origin.
+Δέχεται τις ίδιες προαιρετικές παραμέτρους προβολής με τη μέθοδο `render`. Αν τις παραλείψετε, εξάγεται
+το ορατό τμήμα του καμβά. Αν ορίσετε ρητά ταυτοτικό μετασχηματισμό κάμερας, η εξαγωγή
+ξεκινά από την αρχή των αξόνων του εγγράφου.
 
 Παράμετροι:
 
-| Parameter          | Τύπος     | Προεπιλογή              | Περιγραφή                                                                                   |
-| ------------------ | --------- | ----------------------- | ------------------------------------------------------------------------------------------- |
-| `x`                | `Number`  | Current view x          | Document x position of the exported view.                                   |
-| `y`                | `Number`  | Current view y          | Document y position of the exported view.                                   |
-| `width`            | `Number`  | Current viewport width  | Output width in pixels.                                                     |
-| `height`           | `Number`  | Current viewport height | Output height in pixels.                                                    |
-| `scale`            | `Number`  | Current zoom            | Camera zoom used for the export.                                            |
-| `rotation`         | `Number`  | Current rotation        | Camera rotation in radians.                                                 |
-| `padding`          | `Object`  | All sides `0`           | Extra output pixels added with `top`, `right`, `bottom`, and `left` fields. |
-| `renderBackground` | `Boolean` | `true`                  | Whether to include the document background.                                 |
+| Παράμετρος         | Τύπος     | Προεπιλογή                            | Περιγραφή                                                                                                   |
+| ------------------ | --------- | ------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `x`                | `Number`  | Συντεταγμένη x της τρέχουσας προβολής | Η θέση x της εξαγόμενης προβολής στο έγγραφο.                                               |
+| `y`                | `Number`  | Συντεταγμένη y της τρέχουσας προβολής | Η θέση y της εξαγόμενης προβολής στο έγγραφο.                                               |
+| `width`            | `Number`  | Τρέχον πλάτος της περιοχής προβολής   | Πλάτος εξόδου σε pixel.                                                                     |
+| `height`           | `Number`  | Τρέχον ύψος της περιοχής προβολής     | Ύψος εξόδου σε pixel.                                                                       |
+| `scale`            | `Number`  | Τρέχον ζουμ                           | Το ζουμ της κάμερας που χρησιμοποιείται για την εξαγωγή.                                    |
+| `rotation`         | `Number`  | Τρέχουσα περιστροφή                   | Περιστροφή της κάμερας σε ακτίνια.                                                          |
+| `padding`          | `Object`  | `0` σε όλες τις πλευρές               | Επιπλέον pixel που προστίθενται στην έξοδο με τα πεδία `top`, `right`, `bottom` και `left`. |
+| `renderBackground` | `Boolean` | `true`                                | Αν θα συμπεριληφθεί το φόντο του εγγράφου.                                                  |
 
-Returns: `String` (SVG)
+Επιστρέφει: `String` (SVG)

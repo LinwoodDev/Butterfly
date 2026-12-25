@@ -2,210 +2,235 @@
 title: Billentyűparancsok
 ---
 
-Shortcuts are a way to map specific inputs to an action that influences the editor.
+A gyorsparancsokkal adott beviteli eseményekhez rendelhet műveleteket a szerkesztőben.
 
-## Configure shortcuts {#configure}
+## Gyorsparancsok beállítása {#configure}
 
-To begin, go to `Settings` → `Inputs` and then select the input method you want to configure, such
-as `Mouse`, `Touch`, `Keyboard` or `Stylus`. You will be presented with a list of configurable inputs
-and the actions they are currently mapped to.
+Kezdésként nyissa meg a `Settings` → `Inputs` menüt, majd válassza ki a beállítandó beviteli módot,
+például `Mouse`, `Touch`, `Keyboard` vagy `Stylus`. Megjelenik a beállítható beviteli események listája
+a jelenleg hozzájuk rendelt műveletekkel együtt.
 
-These actions are divided into [tool activators](#tool-activators)
-and [document actions](#document-actions).
+Ezek két csoportra oszthatók: [eszközaktiválók](#tool-activators)
+és [dokumentumműveletek](#document-actions).
 
-**Note:** Assigning a double- or triple-tap shortcut buffers normal pointer input
-for the corresponding mouse button, touch input, or stylus input. A short single
-tap is released after a 500 ms wait following release. Moving more than 18 logical
-pixels from the initial position releases the buffered input immediately, so
-drawing does not have to wait for the tap timeout. Set both shortcuts for that
-input to `None` to remove this buffering. Keyboard hold shortcuts and two- or
-three-finger tap shortcuts do not enable it.
+**Megjegyzés:** Dupla vagy tripla koppintáshoz rendelt gyorsparancs esetén a Butterfly átmenetileg tárolja
+az adott egérgomb, érintés vagy érintőtoll szokásos beviteli eseményeit. Az egyszeri rövid
+koppintást a felengedést követő 500 ms várakozás után továbbítja. Ha a mutató több mint 18 logikai
+képponttal elmozdul a kezdeti helyétől, a tárolt bevitelt azonnal továbbítja, így
+rajzoláskor nem kell megvárni a koppintási időkorlát lejártát. A késleltetés megszüntetéséhez állítsa az adott
+bevitel mindkét gyorsparancsát `None` értékre. A nyomva tartott billentyűkhöz és a két- vagy
+háromujjas koppintásokhoz rendelt gyorsparancsok nem kapcsolják be a késleltetést.
 
-## Tool activators {#tool-activators}
+## Eszközök aktiválása {#tool-activators}
 
-You can customize your controls by changing which tools your inputs map to.
+A vezérlés testreszabásához módosítsa, hogy az egyes beviteli módokhoz milyen eszközök tartoznak.
 
-**Note:** Tool activators will be ignored while certain tools are selected, such as the Select tool,
-the Label tool, and the Area tool.
+**Megjegyzés:** Bizonyos eszközök, például a Kijelölés,
+a Címke és a Terület használatakor az eszközaktiválók nem működnek.
 
-- `None`: Nothing will happen when using this input.
-- `Active Tool`: The input will act as the currently selected tool on the toolbar.
-- `Hand Tool`: The input will use the hand tool as a [temporary tool](../tools#temporary-tools),
-  allowing you to move around the canvas.
-- `Presets`: Choose a tool preset from a core or user pack to use as a
-  [temporary tool](../tools#temporary-tools), independently of the toolbar. Shortcut labels show the tool name followed by the pack name. Settings
-  store only the pack and preset path, so updates to the preset also apply to the input.
-- `Specific Tool on Toolbar`: The input will use the specified tool on the toolbar as
-  a [temporary tool](../tools#temporary-tools), based on the position you specify. Positions are
-  counted
-  starting from the left, so if you specify position `1`, the first tool on the left will be
-  selected. See the screenshot below for an example of how position numbers are counted. For
-  information about how to reorder your tools,
-  see [Customizing the Toolbar](../intro/#customizing-the-toolbar).
+- `None` – Ennél a bevitelnél semmi sem történik.
+- `Active Tool` – A bevitel az eszköztáron éppen kiválasztott eszközt használja.
+- `Hand Tool` – A Kéz eszközt használja [ideiglenes eszközként](../tools#temporary-tools),
+  így mozoghat a vásznon.
+- `Presets` – Válasszon eszközbeállítást az alapcsomagból vagy egy felhasználói csomagból, és használja
+  [ideiglenes eszközként](../tools#temporary-tools) az eszköztártól függetlenül. A gyorsparancsok felirata az eszköz nevét, majd a csomag nevét mutatja. A beállítások
+  csak a csomag és a beállításkészlet útvonalát tárolják, így a készlet frissítései a bevitelre is érvényesek.
+- `Specific Tool on Toolbar` – Az eszköztár megadott helyén lévő eszközt használja
+  [ideiglenes eszközként](../tools#temporary-tools). A pozíciók
+  számozása
+  balról kezdődik, így az `1` érték megadásakor a bal szélső eszköz lesz
+  kiválasztva. Az alábbi képernyőkép példát mutat a pozíciók számozására. Az eszközök
+  átrendezéséről
+  [Az eszköztár testreszabása](../intro/#customizing-the-toolbar) című részben olvashat.
 
-![toolbar numbered](toolbar_numbered.png)
+![Számozott eszköztár](toolbar_numbered.png)
 
-## Document actions {#document-actions}
+## Dokumentumműveletek {#document-actions}
 
-- `None`: Nothing happens
-- `Long press`: Opens the [Context menu](../context_menu)
-- `Search`: Searches the document for pages and tools
-- `Undo`: Triggers the [Undo tool](../tools/undo)
-- `Redo`: Triggers the [Redo tool](../tools/redo)
-- `Background`: Opens the [Background dialog](../background)
-- `Save`: Saves the document state
-- `Change path`: Changes where the document is stored relative to the `Documents` folder
-  in [Data directory](../storage/#data-directory).
-- `Zoom in`: Zooms into the canvas at the current position. See [Camera](../utilities/#camera).
-- `Zoom out`: Zooms out of the canvas at the current position. See [Camera](../utilities/#camera).
-- `Rotate left`: Rotates the canvas counter-clockwise. See [Camera](../utilities/#camera).
-- `Rotate right`: Rotates the canvas clockwise. See [Camera](../utilities/#camera).
-- `Full screen`: Toggles [Full screen](../tools/full_screen)
-- `Hide UI`: Hides everything except the canvas. To leave this view, click the `Exit` button on the
-  bottom right.
-- `Next page`: Navigates to the next [page](../pages)
-- `Previous page`: Navigates to the previous [page](../pages)
-- `Select all`: Selects all elements on the canvas
-- `Paste`: Pastes the clipboard
-- `Tool 1-10`: Switches the active tool to the specified toolbar position
+- `None` – Semmi sem történik
+- `Long press` – Megnyitja a [helyi menüt](../context_menu)
+- `Search` – Oldalakat és eszközöket keres a dokumentumban
+- `Undo` – Aktiválja a [Visszavonás eszközt](../tools/undo)
+- `Redo` – Aktiválja az [Újra eszközt](../tools/redo)
+- `Background` – Megnyitja a [Háttér párbeszédpanelt](../background)
+- `Save` – Menti a dokumentum állapotát
+- `Change path` – Módosítja a dokumentum helyét az [adatmappában](../storage/#data-directory) található
+  `Documents` mappához képest.
+- `Zoom in` – Nagyítja a vásznat az aktuális helyen. Lásd a [Kamera](../utilities/#camera) részt.
+- `Zoom out` – Kicsinyíti a vásznat az aktuális helyen. Lásd a [Kamera](../utilities/#camera) részt.
+- `Rotate left` – Az óramutató járásával ellentétes irányba forgatja a vásznat. Lásd a [Kamera](../utilities/#camera) részt.
+- `Rotate right` – Az óramutató járásával megegyező irányba forgatja a vásznat. Lásd a [Kamera](../utilities/#camera) részt.
+- `Full screen` – Be- vagy kikapcsolja a [teljes képernyős módot](../tools/full_screen)
+- `Hide UI` – A vásznon kívül mindent elrejt. A nézetből a jobb alsó sarokban lévő
+  `Exit` gombbal léphet ki.
+- `Next page` – A következő [oldalra](../pages) lép
+- `Previous page` – Az előző [oldalra](../pages) lép
+- `Select all` – Kijelöli a vászon összes elemét
+- `Paste` – Beilleszti a vágólap tartalmát
+- `Tool 1-10` – Aktiválja az eszköztár megadott helyén lévő eszközt
 
-The canvas rotation and zoom step can be changed in `Settings` → `Behaviours`.
+A vászon elforgatásának és nagyításának lépésköze a `Settings` → `Behaviours` menüben módosítható.
 
 ---
 
 ## Egér
 
-### Mouse configurations
+### Egérbeállítások
 
-|                           Property | Default | Leírás                                                                                    |
-| ---------------------------------: | :-----: | :---------------------------------------------------------------------------------------- |
-| Rajzolás közben a kurzor elrejtése |   true  | Hides the mouse pointer while you draw, so it does not cover your stroke. |
+|                        Tulajdonság | Alapértelmezett | Leírás                                                                                |
+| ---------------------------------: | :-------------: | :------------------------------------------------------------------------------------ |
+| Rajzolás közben a kurzor elrejtése |       true      | Rajzolás közben elrejti az egérmutatót, hogy ne takarja el a vonalat. |
 
-### Mouse shortcuts
+### Egérparancsok
 
-**Tool activators**:
+**Eszközök aktiválása**:
 
-- `Left`: When holding the left mouse button. Defaults to `Active Tool`
-- `Middle`: When holding the mouse wheel. Defaults to `Hand Tool`
-- `Right`: When holding the right mouse button. Defaults to `Toolbar Position 2`
-- `Back`: When clicking 4th mouse button at the side of some mice.
-- `Forward`: When clicking 5th mouse button at the side of some mice.
+- `Left` – A bal egérgomb nyomva tartásakor. Alapértelmezés: `Active Tool`
+- `Middle` – Az egérgörgő nyomva tartásakor. Alapértelmezés: `Hand Tool`
+- `Right` – A jobb egérgomb nyomva tartásakor. Alapértelmezés: `Toolbar Position 2`
+- `Back` – Az egyes egerek oldalán található negyedik gomb megnyomásakor.
+- `Forward` – Az egyes egerek oldalán található ötödik gomb megnyomásakor.
 
-**Document actions**:
+**Dokumentumműveletek**:
 
-_By default, the mouse document actions are all set to `None`._
+_Alapértelmezés szerint az egér összes dokumentumműveletének beállítása `None`._
 
-- `Double Left`: A double click on the left mouse button
-- `Triple Left`: A triple click on the left mouse button
-- `Double Middle`: A double click on the mouse wheel
-- `Triple Middle`: A triple click on the mouse wheel
-- `Double Right`: A double click on the right mouse button
-- `Triple Right`: A triple click on the right mouse button
-- `Double Back`: A double click on the 4th mouse button at the side of some mice
-- `Triple Back`: A triple click on the 4th mouse button at the side of some mice
-- `Double Forward`: A double click on the 5th mouse button at the side of some mice
-- `Triple Forward`: A triple click on the 5th mouse button at the side of some mice
+- `2× Bal`: Kattintson kétszer a bal egérgombbal
+- `3× Bal`: Kattintson háromszor a bal egérgombbal
+- `2× Középső`: Kattintson kétszer az egérgörgővel
+- `3× Középső`: Kattintson háromszor az egérgörgővel
+- `2× Jobb`: Kattintson kétszer a jobb egérgombbal
+- `3× Jobb`: Kattintson háromszor a jobb egérgombbal
+- `2× Vissza`: Kattintson kétszer az egér oldalán lévő negyedik gombbal, ha van ilyen
+- `3× Vissza`: Kattintson háromszor az egér oldalán lévő negyedik gombbal, ha van ilyen
+- `2× Előre`: Kattintson kétszer az egér oldalán lévő ötödik gombbal, ha van ilyen
+- `3× Előre`: Kattintson háromszor az egér oldalán lévő ötödik gombbal, ha van ilyen
 
 ## Érintés
 
-### Touch configurations
+### Érintési beállítások
 
-|            Property | Default | Leírás                                                                                                      |
-| ------------------: | :-----: | :---------------------------------------------------------------------------------------------------------- |
-|  Beviteli gesztusok |   true  | Lets you move and zoom the canvas with touch gestures, even while drawing tool is selected. |
-| Mozgatás gesztussal |   true  | Lets multi-touch gestures move the canvas instead of interacting with note content.         |
+|         Tulajdonság | Alapértelmezett | Leírás                                                                                                               |
+| ------------------: | :-------------: | :------------------------------------------------------------------------------------------------------------------- |
+|  Beviteli gesztusok |       true      | Érintéses gesztusokkal akkor is mozgathatja és nagyíthatja a vásznat, ha rajzeszköz van kiválasztva. |
+| Mozgatás gesztussal |       true      | A többujjas gesztusok a jegyzet tartalma helyett a vásznat mozgatják.                                |
 
-### Touch shortcuts
+### Érintési gyorsparancsok
 
-**Tool activators**:
+**Eszközök aktiválása**:
 
-- `Touch`: When touching the screen. Defaults to `Active Tool`
+- `Touch` – A képernyő megérintésekor. Alapértelmezés: `Active Tool`
 
-**Document actions**:
+**Dokumentumműveletek**:
 
-_By default, the touch document actions are all set to `None`._
+_Alapértelmezés szerint az összes érintéses dokumentumművelet beállítása `None`._
 
-- `Double press action`: A double-tap
-- `Triple press action`: A triple-tap
-- `Two finger tap`: A simultaneous two-finger tap
-- `Three finger tap`: A simultaneous three-finger tap
+- `Művelet kétszeri megnyomáskor`: Koppintson kétszer
+- `Művelet háromszori megnyomáskor`: Koppintson háromszor
+- `Kétujjas koppintás`: Koppintson egyszerre két ujjal
+- `Háromujjas koppintás`: Koppintson egyszerre három ujjal
 
-## Keyboard {#keyboard}
+## Billentyűzet {#keyboard}
 
-Keyboard actions are divided into the categories hold shortcuts
-for **tool activators**, general and project
-for **document actions**.
+A **Beállítások → Bemenetek → Billentyűzet** részen a **Nyomva tartás** az eszközaktiválók,
+az **Általános** és a **Projekt** a dokumentumműveletek, a **Címke** pedig a
+[címkeformázás](#editing-a-label) beállítására szolgál.
 
-### Hold shortcuts
+Válasszon ki egy műveletet, és nyomja meg az új billentyűkombinációt. Ha egy másik művelet már
+használja, előbb módosítsa azt a hozzárendelést. Az alapértelmezést a visszaállítás gombbal állíthatja vissza.
+Ha frissítés után egy új alapértelmezés ütközik egy mentett egyéni gyorsparanccsal,
+az egyéni gyorsparancs továbbra is működik. A billentyűzet beállításaiban mindkét ütköző művelet megjelenik.
 
-_There is no default configuration. You may add any key mappings
-to **tool activators**._
+### Nyomva tartásos gyorsbillentyűk
+
+_Nincs alapértelmezett beállítás. Tetszőleges billentyűket rendelhet
+az **eszközaktiválókhoz**._
 
 ### Általános
 
-- `Ctrl` + `N`: New file
-- `Ctrl` + `Shift` + `N`: New file from template
-- `Ctrl` + `E`: Export file
-- `Ctrl` + `Shift` + `E`: Export file (text based)
-- `Ctrl` + `Alt` + `Shift` + `E`: Export file as image
-- `Ctrl` + `Shift` + `P`: Export file as PDF
-- `Ctrl` + `Alt` + `E`: Export file as SVG
-- `Ctrl` + `Alt` + `P`: Open packs
-- `Ctrl` + `Alt` + `S`: Open settings
-- `Escape`: Escape
+- `Ctrl` + `N`: Új fájl
+- `Ctrl` + `Shift` + `N`: Új sablonból
+- `Ctrl` + `Shift` + `S`: Exportálás
+- `Ctrl` + `Shift` + `E`: Exportálás szövegként
+- `Ctrl` + `Alt` + `Shift` + `E`: Exportálás képként
+- `Ctrl` + `Shift` + `P`: Exportálás PDF-ként
+- `Ctrl` + `Alt` + `E`: Exportálás SVG-ként
+- `Ctrl` + `Alt` + `P`: Csomagok megnyitása
+- `Ctrl` + `Alt` + `S`: Beállítások megnyitása
+- `Escape` – Kilépés
 
 ### Projekt
 
-- `Ctrl` + `K`: Open search
-- `Ctrl` + `Z`: Undo
-- `Ctrl` + `Y`: Redo
-- `Ctrl` + `B`: Open background dialog
-- `Ctrl` + `S`: Save
-- `Alt` + `S`: Change path
-- `Ctrl` + `+`: Zoom in
-- `Ctrl` + `-`: Zoom out
-- `Ctrl` + `Shift` + `Left`: Rotate canvas left
-- `Ctrl` + `Shift` + `Right`: Rotate canvas right
-- Hold `Shift` + `Space` and drag with a mouse or stylus: Rotate around the center of the canvas (configurable under Settings → Inputs → Keyboard → Project)
-- `F11`: Full screen
-- `F12`: Hide UI
-- `Arrow Right`: Next slide in presentation
-- `Arrow Left`: Previous slide in presentation
-- `Page Down`: Next page
-- `Page Up`: Previous page
-- `Ctrl` + `Space`: Pause presentation
-- `Ctrl` + `A`: Select all
-- `Ctrl` + `V`: Pastes the clipboard
-- `Ctrl` + (`1` - `0`): Switch to tool
+- `Ctrl` + `K`: Keresés megnyitása
+- `Ctrl` + `Z`: Visszavonás
+- `Ctrl` + `Y`: Újra
+- `Ctrl` + `Shift` + `B`: A háttér párbeszédpaneljének megnyitása
+- `Ctrl` + `S`: Mentés
+- `Alt` + `S`: Elérési út módosítása
+- `Ctrl` + `+`: Nagyítás
+- `Ctrl` + `-`: Kicsinyítés
+- `Ctrl` + `Shift` + `Left`: Forgatás balra
+- `Ctrl` + `Shift` + `Right`: Forgatás jobbra
+- Tartsa lenyomva a `Shift` + `Space` billentyűket, és húzza az egeret vagy az érintőtollat a vászon középpontja körüli forgatáshoz (beállítás: Beállítások → Bemenetek → Billentyűzet → Projekt)
+- `F11`: Teljes képernyő
+- `F12`: Felület elrejtése
+- `Arrow Right`: Következő dia
+- `Arrow Left`: Előző dia
+- `Page Down`: Következő oldal
+- `Page Up`: Előző oldal
+- `Ctrl` + `Space`: Prezentáció szüneteltetése
+- `Ctrl` + `A`: Mindet kijelöl
+- `Ctrl` + `V`: Beillesztés
+- `Ctrl` + (`1` - `0`): Váltás eszközre
 
-## Stylus
+### Címke szerkesztése
 
-### Stylus configurations
+Ezeket a gyorsparancsokat címke szerkesztése közben használhatja. macOS-en és iOS-en a címkék alapértelmezett billentyűparancsainál
+a `Command` billentyűt is használhatja a `Ctrl` helyett.
 
-|                Property |              Values              | Leírás                                                                                                                                  |
-| ----------------------: | :------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
-|       Stylus only input | Automatic, Always on, Always off | Prevents accidental marks from your hand or mouse when only stylus input can draw.                                      |
-| Show stylus only toggle |            true, false           | Shows a quick stylus-only switch in the editor after Butterfly detects a stylus.                                        |
-|         Ignore pressure |       Never, First, Always       | Controls whether a stylus pressure changes the stroke and works around inaccurate pressure readings from some styluses. |
+| Billentyűparancs          | Formázott szöveg | Markdown         |
+| ------------------------- | ---------------- | ---------------- |
+| `Ctrl` + `B`              | Félkövér         | Félkövér         |
+| `Ctrl` + `I`              | Dőlt             | Dőlt             |
+| `Ctrl` + `U`              | Aláhúzás         | —                |
+| `Ctrl` + `Shift` + `X`    | Áthúzás          | Áthúzás          |
+| `Ctrl` + fordított ékezet | —                | Soron belüli kód |
+| `Ctrl` + `L`              | Balra igazítás   | —                |
+| `Ctrl` + `E`              | Közép            | —                |
+| `Ctrl` + `R`              | Jobbra igazítás  | —                |
+| `Ctrl` + `J`              | Sorkizárt        | —                |
 
-### Stylus shortcuts
+A formázáshoz jelölje ki a szöveget, vagy gépelés előtt használjon billentyűparancsot. Markdownban a
+billentyűparancs jelölők közé foglalja a kijelölést, vagy közéjük helyezi a kurzort.
 
-By default, the stylus is configured to function with the
-following **tool activators**:
+## Érintőtoll
 
-- `Stylus`: Using the stylus normally. Defaults to `Active Tool`
-- `Inverted Stylus`: Using the stylus in inverted mode. Defaults to the core path eraser preset (existing saved mappings are preserved)
-- `First`: While holding its primary button, if supported. Defaults to  `Toolbar Position 3` (often
-  path-eraser)
-- `Second`: While holding its secondary button, if supported. Defaults to `Toolbar Position 2`
+### Érintőtoll beállításai
 
-_By default, the stylus **document actions** are all set to `None`._
+|                                Tulajdonság |              Értékek              | Leírás                                                                                                                                      |
+| -----------------------------------------: | :-------------------------------: | :------------------------------------------------------------------------------------------------------------------------------------------ |
+|                            Csak érintőtoll | Automatikus, Mindig be, Mindig ki | Ha csak az érintőtollal lehet rajzolni, elkerülhetők a kéz vagy az egér véletlen nyomai.                                    |
+| A „Csak érintőtoll” kapcsoló megjelenítése |            true, false            | Érintőtoll észlelése után megjeleníti a „Csak érintőtoll” kapcsolót a szerkesztőben.                                        |
+|             Nyomás figyelmen kívül hagyása |         Soha, Első, Mindig        | Meghatározza, hogy az érintőtoll nyomása módosítja-e a vonást, és segít kiküszöbölni egyes tollak pontatlan nyomásértékeit. |
 
-- `Double Stylus`: Double-tapping using a stylus
-- `Triple Stylus`: Triple-tapping using a stylus
-- `Double Inverted Stylus`: Double-tapping using a stylus in inverted mode
-- `Triple Inverted Stylus`: Triple-tapping using a stylus in inverted mode
-- `Double First`: Double-tapping using a stylus while holding its primary button
-- `Triple First`: Triple-tapping using a stylus while holding its primary button
-- `Double Second`: Double-tapping using a stylus while holding its secondary button
-- `Triple Second`: Triple-tapping using a stylus while holding its secondary button
+### Érintőtoll gyorsparancsai
+
+Az érintőtoll alapértelmezés szerint a
+következő **eszközaktiválókkal** működik:
+
+- `Stylus` – Az érintőtoll szokásos használatakor. Alapértelmezés: `Active Tool`
+- `Inverted Stylus` – Az érintőtoll fordított használatakor. Alapértelmezés szerint az alapcsomag vonalradírját használja (a mentett hozzárendelések megmaradnak)
+- `First` – Az elsődleges gomb nyomva tartásakor, ha támogatott. Alapértelmezés: `Toolbar Position 3` (gyakran
+  a vonalradír)
+- `Second` – A másodlagos gomb nyomva tartásakor, ha támogatott. Alapértelmezés: `Toolbar Position 2`
+
+_Alapértelmezés szerint az érintőtoll összes **dokumentumműveletének** beállítása `None`._
+
+- `2× Érintőtoll`: Koppintson kétszer az érintőtollal
+- `3× Érintőtoll`: Koppintson háromszor az érintőtollal
+- `2× Megfordított érintőtoll`: Koppintson kétszer a megfordított érintőtollal
+- `3× Megfordított érintőtoll`: Koppintson háromszor a megfordított érintőtollal
+- `2× Első`: Koppintson kétszer az érintőtollal az első gomb nyomva tartása közben
+- `3× Első`: Koppintson háromszor az érintőtollal az első gomb nyomva tartása közben
+- `2× Második`: Koppintson kétszer az érintőtollal a második gomb nyomva tartása közben
+- `3× Második`: Koppintson háromszor az érintőtollal a második gomb nyomva tartása közben

@@ -1,23 +1,23 @@
 ---
-title: Ruler tool
+title: Cetvel
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 Açılıp kapatılabilen araç]
 
-This is a special tool.
-You can't select it and it gets toggled if you click on it.
+Bu özel bir araçtır.
+Bu araç seçilemez. Her tıklamada açılıp kapanır.
 
 :::
 
-Click the Ruler tool to show a ruler over the canvas; click it again to hide it. When the pointer is over the ruler, drawing input snaps to the nearer ruler edge. This makes it easier to draw a straight line with another drawing tool.
+Tuvalde bir cetvel göstermek için Cetvel aracına tıklayın. Gizlemek için tekrar tıklayın. İşaretçi cetvelin üzerindeyken çizgiler cetvelin en yakın kenarına hizalanır. Böylece başka bir çizim aracıyla düz çizgi çizmek kolaylaşır.
 
-Drag the ruler to move it. Rotate it with a touch gesture or with the secondary mouse button while dragging. The angle control in the ruler's properties lets you enter an exact rotation. Rotation snaps near quarter turns to help align the ruler horizontally or vertically.
+Cetveli taşımak için sürükleyin. Dokunma hareketiyle veya farenin ikincil düğmesini basılı tutup sürükleyerek cetveli döndürün. Cetvel özelliklerindeki açı alanına istediğiniz dönüş açısını tam olarak girebilirsiniz. Cetvel, yatay veya dikey hizalamayı kolaylaştırmak için 90° ve katlarına yaklaştığında bu açılara oturur.
 
 ## Yapılandırma
 
-| Özellik   | Varsayılan   | Tanım                                                                     |
-| --------- | ------------ | ------------------------------------------------------------------------- |
-| Boyut     | 100          | The ruler's height.                                       |
-| Arka plan | Ayarlanmamış | Fill color of the ruler; uses the theme when unset.       |
-| Ön plan   | Ayarlanmamış | Color of the ruler marks; chosen for contrast when unset. |
-| Açı       | 0°           | Runtime angle control shown while the ruler is active.    |
+| Özellik   | Varsayılan   | Tanım                                                                                                            |
+| --------- | ------------ | ---------------------------------------------------------------------------------------------------------------- |
+| Boyut     | 100          | Cetvelin yüksekliği.                                                                             |
+| Arka plan | Ayarlanmamış | Cetvelin dolgu rengi. Ayarlanmazsa tema rengi kullanılır.                        |
+| Ön plan   | Ayarlanmamış | Cetvel çizgilerinin rengi. Ayarlanmazsa kolay ayırt edilebilen bir renk seçilir. |
+| Açı       | 0°           | Cetvel etkinken gösterilen açı ayarı.                                                            |

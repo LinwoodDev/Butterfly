@@ -2,26 +2,26 @@
 title: 页面
 ---
 
-Pages are a way to organize your notes by allowing separate infinite canvases to be contained in a single document.
+使用页面可在同一文档中建立多个独立的无限画布，方便整理笔记。
 
 :::note
 
-Pages are **not** used to create regions on the infinite canvas. To create canvas regions, use [Areas](../areas).
+页面**不用于**在无限画布上划分区域。要在画布上划分范围，请使用[区域](../areas)。
 
 :::
 
-## Open and create pages
+## 打开和创建页面
 
-Open **Pages** from the Butterfly menu or the navigator. Select a page in the list to open it. The create bar offers four positions for a new page: before or after the current page, first, or last.
+从 Butterfly 菜单或导航器打开**页面**。在列表中选择页面即可打开。新建栏提供四个插入位置：当前页之前、当前页之后、开头或末尾。
 
-Each page has its own canvas. Switch between pages to keep separate parts of a note together in one Butterfly document. To mark a location _within_ a page, use a [waypoint](../waypoints/) instead.
+每一页都有独立的画布。切换页面即可在同一份 Butterfly 文档中分别管理笔记的不同部分。要标记页&#x9762;_&#x5185;&#x90E8;_&#x7684;位置，请使用[航点](../waypoints/)。
 
-## Organize pages
+## 整理页面
 
-Drag a page in the list to change its order. Open a page's menu to duplicate it, select it, or delete it. You can also edit its name directly in the list. The current page cannot be deleted from its own menu.
+在列表中拖动页面可调整顺序。打开页面菜单可复制、选中或删除页面。也可以直接在列表中编辑页面名称。不能从当前页面自身的菜单中删除该页。
 
-To create folders of pages, add a `/` in the name of a page, such as `Chapter 1/Notes`. The Pages navigator shows **Chapter 1** as a folder. Open that folder to reach **Notes**, and use the location field or up button to move between folders. Renaming a page with another slash path moves it within the page list.
+在页面名称中加入 `/` 即可创建页面文件夹，例如 `第一章/笔记`。页面导航器会将**第一章**显示为文件夹。打开该文件夹即可访问**笔记**。可通过位置栏或向上按钮在文件夹之间切换。更改页面名称中用斜杠分隔的路径，即可在页面列表中移动该页。
 
-For bulk operations, select a page from its menu or long press it to enter selection mode. You can then select more pages and delete the selection. The page number toggle shows internal page numbers and enables the range field for selecting pages by number.
+如需批量操作，请在页面菜单中选中该页，或长按页面进入选择模式。随后可以选择更多页面并删除所选页面。打开页码开关可显示内部页码，并启用范围输入框，方便按页码选择页面。
 
-If you need fixed regions for [PDF export](../exporting/#export-a-pdf) or want to restrict edits to part of a canvas, use [areas](../areas/) within a page.
+如果需要固定[导出 PDF](../exporting/#export-a-pdf) 的范围，或只允许编辑画布的一部分，请在页面中使用[区域](../areas/)。

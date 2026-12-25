@@ -2,26 +2,24 @@
 title: พื้นผิว
 ---
 
-The texture tool allows you to add a background texture to a small area of the canvas.
-Use it when only a part of the canvas should have a background pattern. To change the background of
-the whole page, use the [background settings](../../background) instead.
+เครื่องมือพื้นผิวใช้เพิ่มพื้นผิวให้พื้นหลังเฉพาะส่วนเล็ก ๆ ของผืนผ้าใบ
+ใช้เมื่อต้องการให้พื้นหลังมีลวดลายเพียงบางส่วนของผืนผ้าใบ หากต้องการเปลี่ยนพื้นหลังทั้งหน้า ให้ใช้[การตั้งค่าพื้นหลัง](../../background)แทน
 
-## Usage
+## วิธีใช้
 
-1. Select the texture tool.
-2. Choose the texture in the tool configuration.
-3. Drag on the canvas to create the textured area.
+1. เลือกเครื่องมือพื้นผิว
+2. เลือกพื้นผิวในการตั้งค่าเครื่องมือ
+3. ลากบนผืนผ้าใบเพื่อสร้างพื้นที่ที่มีพื้นผิว
 
-The created texture behaves like a surface element. You can move, resize, arrange, or delete it like
-other elements.
+พื้นผิวที่สร้างขึ้นทำงานเหมือนองค์ประกอบพื้นผิว ย้าย ปรับขนาด จัดเรียง หรือลบได้เหมือนองค์ประกอบอื่น
 
-## Configuration
+## การตั้งค่า
 
-| Property                   | Default           | คำอธิบาย                                                                          |
-| -------------------------- | ----------------- | --------------------------------------------------------------------------------- |
-| Texture preset             | Blank pattern     | Choose a built-in light or dark pattern, then customize it.       |
-| Background color and alpha | White, 255        | Color and opacity behind the pattern lines.                       |
-| Vertical lines             | Width 0, count 1  | Adjust line color, alpha, spacing, group count, and stroke width. |
-| Horizontal lines           | Height 0, count 1 | Adjust line color, alpha, spacing, group count, and stroke width. |
+| คุณสมบัติ                 | ค่าเริ่มต้น         | คำอธิบาย                                                        |
+| ------------------------- | ------------------- | --------------------------------------------------------------- |
+| พื้นผิวที่ตั้งไว้ล่วงหน้า | ลวดลายว่าง          | เลือกลวดลายสีอ่อนหรือสีเข้มที่มีให้แล้วปรับแต่ง                 |
+| สีพื้นหลังและค่าอัลฟา     | สีขาว 255           | สีและความทึบด้านหลังเส้นลวดลาย                                  |
+| เส้นแนวตั้ง               | ความกว้าง 0 จำนวน 1 | ปรับสีเส้น ค่าอัลฟา ระยะห่าง จำนวนเส้นต่อกลุ่ม และความกว้างเส้น |
+| เส้นแนวนอน                | ความสูง 0 จำนวน 1   | ปรับสีเส้น ค่าอัลฟา ระยะห่าง จำนวนเส้นต่อกลุ่ม และความกว้างเส้น |
 
-These are the same pattern controls used for a [page background](../../background/#pattern-layers). The Texture tool creates a separate canvas element; [paint](../../paints/) controls strokes and fills on drawing tools.
+ตัวควบคุมลวดลายเหล่านี้เหมือนกับที่ใช้กับ[พื้นหลังของหน้า](../../background/#pattern-layers) เครื่องมือพื้นผิวสร้างองค์ประกอบแยกบนผืนผ้าใบ ส่วน[การลงสี](../../paints/)ควบคุมเส้นและสีเติมของเครื่องมือวาด

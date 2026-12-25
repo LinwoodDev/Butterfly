@@ -1,5 +1,5 @@
 ---
-title: Introduction
+title: Inleiding
 ---
 
 import {
@@ -22,167 +22,167 @@ import {
 import { Tabs, TabItem } from "@astrojs/starlight/components";
 import logo from "/public/img/logo.svg";
 
-![Banner](/img/banner.png)
+![Banier](/img/banner.png)
 
 ---
 
-> Welcome to Butterfly, the open-source note app.
+> Welkom by Butterfly, die oopbrontoepassing vir notas.
 
-Butterfly is a note-taking app that aims for a unified experience across all platforms. It provides a simple UI with powerful customization.
+Butterfly is ’n toepassing vir notas wat ’n eenvormige ervaring op alle platforms wil bied. Die eenvoudige koppelvlak bied uitgebreide aanpassingsmoontlikhede.
 
-## Getting started
+## Aan die gang
 
-> You can use the sidebar to navigate quickly through this wiki.
+> Gebruik die sybalk om vinnig deur hierdie wiki te beweeg.
 
-To start working on the app, you have two options:
+Om met die toepassing te begin werk, het jy twee opsies:
 
-1. [Download](/downloads) the app version that is appropriate for your platform. Butterfly can run on most mobile, desktop, and web platforms.
-2. Use the [web version](https://web.butterfly.linwood.dev) if you cannot find your platform or if you don't want to install the app. See [here](../storage#web) for information about file storage on the web version.
+1. [Laai die weergawe van die toepassing af](/downloads) wat by jou platform pas. Butterfly werk op die meeste mobiele, werkskerm- en webplatforms.
+2. Gebruik die [webweergawe](https://web.butterfly.linwood.dev) as jy nie jou platform kry nie of nie die toepassing wil installeer nie. Kyk [hier](../storage#web) vir meer inligting oor lêerberging in die webweergawe.
 
-> Once you open the app, continue reading.
+> Lees verder nadat jy die toepassing oopgemaak het.
 
-## The Home View
+## Tuisskerm
 
-<Tabs syncKey="platform">
+<Tabs syncKey="Platform">
   <TabItem label="Werkskerm">
 
-    ![Welcome screen](@assets/img/main.png)
-    The top of the screen holds the update banner, a link to this documentation, and the <Gear className="inline-icon" /> Settings button. Finally, to the right of the <Gear className="inline-icon" /> Settings button, you have a drop-down menu for controlling when the update banner will appear (always/never/on updates).
+    ![Verwelkomingskerm](@assets/img/main.png)
+    Boaan die skerm is die opdateringsbanier, ’n skakel na hierdie dokumentasie en die <Gear className="inline-icon" /> Instellings-knoppie. Heel regs langs die <Gear className="inline-icon" /> Instellings-knoppie is ’n aftrekkieslys waarmee jy bepaal wanneer die opdateringsbanier verskyn (altyd/nooit/by opdaterings).
 
-    The Files section is the main area to the left. Here, you can do the following operations:
-    * Select the display type (<GridFour className="inline-icon" /> Grid or <List className="inline-icon" /> List)
-    * Select the [source storage](../storage) of the files
-    * Sort the display order of the files
-    * Add a folder, file, template, or import files by clicking the <Plus className="inline-icon" /> plus sign
-    * Switch to a different directory by typing in the <Folder className="inline-icon" /> Location field
-    * Search for files
+    Die Lêers-afdeling is die hoofgedeelte links. Hier kan jy die volgende doen:
+    * Kies die vertoonwyse (<GridFour className="inline-icon" /> Rooster of <List className="inline-icon" /> Lys)
+    * Kies die [bergingsbron](../storage) van die lêers
+    * Sorteer die lêers
+    * Klik op die <Plus className="inline-icon" /> plusteken om ’n gids, lêer of sjabloon by te voeg of lêers in te voer
+    * Tik ’n pad in die <Folder className="inline-icon" /> Ligging-veld om na ’n ander gids te gaan
+    * Soek lêers
 
-    Finally, to the right, you have Quickstart. It shows your favorite templates, or the built-in Light and Dark templates when you have not chosen favorites. Use its wrench button to browse and manage templates.
+    Heel regs is Snelbegin. Dit wys jou gunstelingsjablone of die ingeboude Lig- en Donker-sjablone as jy nog nie gunstelinge gekies het nie. Gebruik die moersleutelknoppie om deur sjablone te blaai en hulle te bestuur.
 
   </TabItem>
   <TabItem label="Mobiel">
 
-    When opening Butterfly on a mobile device, you will be presented with a screen like this:
-    ![Welcome screen first part](welcome_screen_mobile_1.png)
-    At the top of the screen you will see the release name and a link to the release notes and documentation.
+    Wanneer jy Butterfly op ’n mobiele toestel oopmaak, sien jy ’n skerm soos dié:
+    ![Eerste deel van die verwelkomingskerm](welcome_screen_mobile_1.png)
+    Boaan die skerm sien jy die vrystelling se naam en ’n skakel na die vrystellingnotas en dokumentasie.
 
-    Below those, you can find Quickstart with your favorite templates, or the built-in Light and Dark templates when you have not chosen favorites. Below the templates, you will see your recent files.
+    Hieronder kry jy Snelbegin met jou gunstelingsjablone of die ingeboude Lig- en Donker-sjablone as jy nog nie gunstelinge gekies het nie. Onder die sjablone sien jy jou onlangse lêers.
 
-    Clicking on the files tab at the bottom will bring you to the file list:
+    Klik onderaan op die Lêers-oortjie om die lêerlys oop te maak:
     \
-    ![Welcome screen second part](welcome_screen_mobile_2.png)
-    Here, you can do the following operations:
-    * Select the display type (<GridFour className="inline-icon" /> Grid or <List className="inline-icon" /> List)
-    * Reload the file list
-    * Select the [source storage](../storage) of the files
-    * Sort the display order of the files
-    * Add a folder, file, template, or import files by clicking the <Plus className="inline-icon" /> plus sign
-    * Switch to a different directory by typing in the <Folder className="inline-icon" /> Location field
-    * Search for files
+    ![Tweede deel van die verwelkomingskerm](welcome_screen_mobile_2.png)
+    Hier kan jy die volgende doen:
+    * Kies die vertoonwyse (<GridFour className="inline-icon" /> Rooster of <List className="inline-icon" /> Lys)
+    * Herlaai die lêerlys
+    * Kies die [bergingsbron](../storage) van die lêers
+    * Sorteer die lêers
+    * Klik op die <Plus className="inline-icon" /> plusteken om ’n gids, lêer of sjabloon by te voeg of lêers in te voer
+    * Tik ’n pad in die <Folder className="inline-icon" /> Ligging-veld om na ’n ander gids te gaan
+    * Soek lêers
 
   </TabItem>
 </Tabs>
 
-Once you open a document by selecting a template or an existing file, you will get to the **Document View**.
+Wanneer jy ’n dokument oopmaak deur ’n sjabloon of bestaande lêer te kies, verskyn die **dokumentaansig**.
 
-## The Document View
+## Dokumentaansig
 
-![Document View](@assets/img/main.png)
+![Dokumentaansig](@assets/img/main.png)
 
-You can return from the document view to the document list with the back action of your device. As with the home view, the document display changes based on your device.
+Gebruik jou toestel se terugaksie om van die dokumentaansig na die dokumentlys terug te keer. Soos die tuisaansig hang die dokument se vertoning van jou toestel af.
 
-<Tabs syncKey="platform">
+<Tabs syncKey="Platform">
   <TabItem label="Werkskerm">
 
-    In the top-left of the screen, you have the file bar:\
-    ![file_bar](document_view_file_bar.png)
+    Links bo op die skerm is die lêerbalk:\
+    ![Lêerbalk](document_view_file_bar.png)
 
-    This holds, from left to right:
+    Van links na regs bevat dit:
 
-    * The <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly button, which opens the menu.
-    * The Name field, which displays the name of the note. You can rename the note by typing a new name into the field and saving the note.
-    * The <FloppyDisk className="inline-icon" /> Save button. You can enable auto-saving and optionally disable this button by going to Settings → Behaviors → Autosave.
-    * The <MagnifyingGlass className="inline-icon" /> Search button, which allows you to search for elements within the note.
+    * Die <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly-knoppie, wat die kieslys oopmaak.
+    * Die Naam-veld, wat die nota se naam wys. Hernoem die nota deur ’n nuwe naam in die veld te tik en die nota te stoor.
+    * Die <FloppyDisk className="inline-icon" /> Stoor-knoppie. Onder Instellings → Gedrag → Outostoor kan jy outomatiese stoor aanskakel en dié knoppie afskakel as jy wil.
+    * Die <MagnifyingGlass className="inline-icon" /> Soek-knoppie waarmee jy na elemente in die nota kan soek.
 
   </TabItem>
   <TabItem label="Mobiel">
 
-    At the top of the screen, you have the file bar:\
-    ![file_bar](document_view_file_bar.png)
+    Boaan die skerm is die lêerbalk:\
+    ![Lêerbalk](document_view_file_bar.png)
 
-    This holds, from left to right:
+    Van links na regs bevat dit:
 
-    * The <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly button, which opens the menu.
-    * The Name field, which displays the name of the note. You can rename the note by typing a new name into the field and saving the note.
-    * The <FloppyDisk className="inline-icon" /> Save button. You can enable auto-saving and optionally disable this button by going to Settings → Behaviors → Autosave.
-    * The <MagnifyingGlass className="inline-icon" /> Search button, which allows you to search for elements within the note.
+    * Die <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly-knoppie, wat die kieslys oopmaak.
+    * Die Naam-veld, wat die nota se naam wys. Hernoem die nota deur ’n nuwe naam in die veld te tik en die nota te stoor.
+    * Die <FloppyDisk className="inline-icon" /> Stoor-knoppie. Onder Instellings → Gedrag → Outostoor kan jy outomatiese stoor aanskakel en dié knoppie afskakel as jy wil.
+    * Die <MagnifyingGlass className="inline-icon" /> Soek-knoppie waarmee jy na elemente in die nota kan soek.
 
   </TabItem>
 </Tabs>
 
-### The Toolbar
+### Nutsbalk
 
-<Tabs syncKey="platform">
+<Tabs syncKey="Platform">
   <TabItem label="Werkskerm">
 
-    In the top-right of the screen, you have the toolbar:\
-    ![toolbar](document_view_toolbar.png)
+    Regs bo op die skerm is die nutsbalk:\
+    ![Nutsbalk](document_view_toolbar.png)
 
-    By default, this bar has:
+    Die balk bevat by verstek:
 
-    * The [<ScribbleLoop className="inline-icon" /> Lasso Select tool](../tools/select)
-    * The [<Pen className="inline-icon" /> Pen tool](../tools/pen)
-    * The [<Path className="inline-icon" /> Path Erase tool](../tools/eraser)
-    * The [<ArrowCounterClockwise className="inline-icon" /> Undo](../tools/undo) and [<ArrowClockwise className="inline-icon" /> Redo](../tools/redo) buttons
-    * The [<Hand className="inline-icon" /> Hand tool](../tools/hand).
+    * Die [<ScribbleLoop className="inline-icon" /> lassoseleksie](../tools/select)
+    * Die [<Pen className="inline-icon" /> pen](../tools/pen)
+    * Die [<Path className="inline-icon" /> paduitveër](../tools/eraser)
+    * Die [<ArrowCounterClockwise className="inline-icon" /> Ontdoen](../tools/undo)- en [<ArrowClockwise className="inline-icon" /> Herdoen](../tools/redo)-knoppies
+    * Die [<Hand className="inline-icon" /> handgereedskap](../tools/hand).
 
-    Then you have the <Plus className="inline-icon" /> button to add elements to the tool bar, the <Wrench className="inline-icon" /> button to configure the document, and finally the <Lock className="inline-icon" /> tool to lock the zoom and/or the position of the screen. If some of the elements on the toolbar are not visible to you, click and drag (or swipe) left or right to reveal further tools.
+    Daarna volg die <Plus className="inline-icon" />-knoppie om elemente by die nutsbalk te voeg, die <Wrench className="inline-icon" />-knoppie om die dokument op te stel en laastens die <Lock className="inline-icon" />-gereedskap om die skerm se zoemvlak, posisie of albei te sluit. As jy van die elemente op die nutsbalk nie kan sien nie, klik en sleep of vee na links of regs om meer gereedskap te sien.
 
   </TabItem>
   <TabItem label="Mobiel">
 
-    At the bottom of the screen, you have the toolbar:\
-    ![toolbar](document_view_toolbar.png)
+    Onderaan die skerm is die nutsbalk:\
+    ![Nutsbalk](document_view_toolbar.png)
 
-    By default, this bar has:
+    Die balk bevat by verstek:
 
-    * The [<ScribbleLoop className="inline-icon" /> Lasso Select tool](../tools/select)
-    * The [<Pen className="inline-icon" /> Pen tool](../tools/pen)
-    * The [<Path className="inline-icon" /> Path Erase tool](../tools/eraser)
-    * The [<ArrowCounterClockwise className="inline-icon" /> Undo](../tools/undo) and [<ArrowClockwise className="inline-icon" /> Redo](../tools/redo) buttons
-    * The [<Hand className="inline-icon" /> Hand tool](../tools/hand).
+    * Die [<ScribbleLoop className="inline-icon" /> lassoseleksie](../tools/select)
+    * Die [<Pen className="inline-icon" /> pen](../tools/pen)
+    * Die [<Path className="inline-icon" /> paduitveër](../tools/eraser)
+    * Die [<ArrowCounterClockwise className="inline-icon" /> Ontdoen](../tools/undo)- en [<ArrowClockwise className="inline-icon" /> Herdoen](../tools/redo)-knoppies
+    * Die [<Hand className="inline-icon" /> handgereedskap](../tools/hand).
 
-    Then you have the <Plus className="inline-icon" /> button to add elements to the tool bar, the <Wrench className="inline-icon" /> button to configure the document, and finally the <Lock className="inline-icon" /> tool to lock the zoom and/or the position of the screen. If some of the elements on the toolbar are not visible to you, swipe left or right to reveal further tools.
+    Daarna volg die <Plus className="inline-icon" />-knoppie om elemente by die nutsbalk te voeg, die <Wrench className="inline-icon" />-knoppie om die dokument op te stel en laastens die <Lock className="inline-icon" />-gereedskap om die skerm se zoemvlak, posisie of albei te sluit. As jy van die elemente op die nutsbalk nie kan sien nie, vee na links of regs om meer gereedskap te sien.
 
   </TabItem>
 </Tabs>
 
-#### Customizing the Toolbar \{#customizing-the-toolbar}
+#### Pas die nutsbalk aan \{#customizing-the-toolbar\}
 
-<Tabs syncKey="platform">
+<Tabs syncKey="Platform">
   <TabItem label="Werkskerm">
 
-    To add more tools to the toolbar, click the <Plus className="inline-icon" /> Add button. In the Add menu, you can use the search bar or filters to find the tool you are looking for. For more information, see [Add](../add).
+    Klik op die <Plus className="inline-icon" /> Voeg by-knoppie om meer gereedskap by die nutsbalk te voeg. Gebruik die soekbalk of filters in die Voeg by-kieslys om die gereedskap te kry wat jy soek. Sien [Voeg by](../add) vir meer inligting.
 
-    To reorder the tools on your toolbar, first select a tool and then click-and-drag it to a new position. Some input methods have shortcuts to quickly switch to tools based on their position on the toolbar, which can be [configured](../shortcuts#tool-activators).
+    Om die volgorde van die gereedskap op jou nutsbalk te verander, kies eers ’n stuk gereedskap en klik en sleep dit na ’n nuwe posisie. Sommige invoermetodes het [verstelbare kortpaaie](../shortcuts#tool-activators) waarmee jy vinnig gereedskap volgens hul posisie op die nutsbalk kan kies.
 
-    Many tools have a configuration menu, which allows you to change settings about how the tool behaves. To open this menu, first select a tool in the toolbar and then click it again.
+    Baie soorte gereedskap het ’n kieslys waarmee jy die werking van die gereedskap kan aanpas. Om hierdie kieslys oop te maak, kies eers die gereedskap op die nutsbalk en klik dan weer daarop.
 
   </TabItem>
   <TabItem label="Mobiel">
 
-    To add more tools to the toolbar, tap the <Plus className="inline-icon" /> Add button. In the Add menu, you can use the search bar or filters to find the tool you are looking for. For more information, see [Add](../add).
+    Tik op die <Plus className="inline-icon" /> Voeg by-knoppie om meer gereedskap by die nutsbalk te voeg. Gebruik die soekbalk of filters in die Voeg by-kieslys om die gereedskap te kry wat jy soek. Sien [Voeg by](../add) vir meer inligting.
 
-    To reorder the tools on your toolbar, first select a tool and then long-tap and drag it to a new position. Some input methods have shortcuts to quickly switch to tools based on their position on the toolbar, which can be [configured](../shortcuts#tool-activators).
+    Om die volgorde van die gereedskap op jou nutsbalk te verander, kies eers ’n stuk gereedskap, hou dit ingedruk en sleep dit na ’n nuwe posisie. Sommige invoermetodes het [verstelbare kortpaaie](../shortcuts#tool-activators) waarmee jy vinnig gereedskap volgens hul posisie op die nutsbalk kan kies.
 
-    Many tools have a configuration menu, which allows you to change settings about how the tool behaves. To open this menu, first select a tool in the toolbar and then tap it again.
+    Baie soorte gereedskap het ’n kieslys waarmee jy die werking van die gereedskap kan aanpas. Om hierdie kieslys oop te maak, kies eers die gereedskap op die nutsbalk en tik dan weer daarop.
 
   </TabItem>
 </Tabs>
 
-## What to do next
+## Volgende stappe
 
-* [Add tools and imports](../add/) to customize the toolbar.
-* [Import a document or image](../importing/) into your note.
-* [Organize pages](../pages/) or create [areas](../areas/) within a page.
-* [Export your work](../exporting/) as a Butterfly file, image, SVG, PDF, or Xournal++ file.
+* [Voeg gereedskap en invoeropsies by](../add/) om die nutsbalk aan te pas.
+* [Voer ’n dokument of prent in](../importing/) jou nota in.
+* [Orden bladsye](../pages/) of skep [gebiede](../areas/) binne ’n bladsy.
+* [Voer jou werk uit](../exporting/) as ’n Butterfly-lêer, prent, SVG, PDF of Xournal++-lêer.

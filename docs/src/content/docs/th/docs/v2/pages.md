@@ -2,26 +2,26 @@
 title: หน้า
 ---
 
-Pages are a way to organize your notes by allowing separate infinite canvases to be contained in a single document.
+หน้าช่วยจัดระเบียบบันทึกโดยแยกผืนผ้าใบไร้ขอบเขตหลายผืนไว้ในเอกสารเดียว
 
 :::note
 
-Pages are **not** used to create regions on the infinite canvas. To create canvas regions, use [Areas](../areas).
+หน้า**ไม่ได้**ใช้แบ่งส่วนบนผืนผ้าใบไร้ขอบเขต หากต้องการแบ่งส่วนผืนผ้าใบ ให้ใช้[พื้นที่](../areas)
 
 :::
 
-## Open and create pages
+## เปิดและสร้างหน้า
 
-Open **Pages** from the Butterfly menu or the navigator. Select a page in the list to open it. The create bar offers four positions for a new page: before or after the current page, first, or last.
+เปิด **หน้า** จากเมนู Butterfly หรือตัวนำทาง เลือกหน้าจากรายการเพื่อเปิด แถบสร้างมีตำแหน่งให้แทรกหน้าใหม่สี่ตำแหน่ง คือ ก่อนหรือหลังหน้าปัจจุบัน หน้าแรก หรือหน้าสุดท้าย
 
-Each page has its own canvas. Switch between pages to keep separate parts of a note together in one Butterfly document. To mark a location _within_ a page, use a [waypoint](../waypoints/) instead.
+แต่ละหน้ามีผืนผ้าใบของตัวเอง สลับหน้าเพื่อจัดเก็บบันทึกแต่ละส่วนแยกกันในเอกสาร Butterfly เดียว หากต้องการทำเครื่องหมายตำแหน่&#xE07;_&#xE20;ายใ&#xE19;_&#xE2B;น้า ให้ใช้[จุดทางผ่าน](../waypoints/)แทน
 
-## Organize pages
+## จัดระเบียบหน้า
 
-Drag a page in the list to change its order. Open a page's menu to duplicate it, select it, or delete it. You can also edit its name directly in the list. The current page cannot be deleted from its own menu.
+ลากหน้าในรายการเพื่อเปลี่ยนลำดับ เปิดเมนูของหน้าเพื่อทำสำเนา เลือก หรือลบหน้า คุณยังแก้ไขชื่อได้โดยตรงในรายการ ลบหน้าปัจจุบันจากเมนูของหน้านั้นเองไม่ได้
 
-To create folders of pages, add a `/` in the name of a page, such as `Chapter 1/Notes`. The Pages navigator shows **Chapter 1** as a folder. Open that folder to reach **Notes**, and use the location field or up button to move between folders. Renaming a page with another slash path moves it within the page list.
+หากต้องการจัดหน้าเป็นโฟลเดอร์ ให้ใส่ `/` ในชื่อหน้า เช่น `Chapter 1/Notes` ตัวนำทางหน้าจะแสดง **Chapter 1** เป็นโฟลเดอร์ เปิดโฟลเดอร์นั้นเพื่อเข้า **Notes** แล้วใช้ช่องตำแหน่งหรือปุ่มขึ้นเพื่อย้ายระหว่างโฟลเดอร์ การเปลี่ยนชื่อหน้าเป็นเส้นทางอื่นที่ใช้เครื่องหมายทับจะย้ายหน้าภายในรายการ
 
-For bulk operations, select a page from its menu or long press it to enter selection mode. You can then select more pages and delete the selection. The page number toggle shows internal page numbers and enables the range field for selecting pages by number.
+หากต้องการจัดการหลายหน้าพร้อมกัน ให้เลือกหน้าผ่านเมนูของหน้านั้นหรือกดหน้าค้างไว้เพื่อเข้าโหมดเลือก จากนั้นเลือกหน้าเพิ่มเติมและลบหน้าที่เลือกได้ ตัวเลือกแสดงเลขหน้าจะแสดงเลขหน้าภายในและเปิดใช้ช่องช่วงหน้าสำหรับเลือกหน้าตามเลข
 
-If you need fixed regions for [PDF export](../exporting/#export-a-pdf) or want to restrict edits to part of a canvas, use [areas](../areas/) within a page.
+หากต้องการกำหนดขอบเขตตายตัวสำหรับ[ส่งออก PDF](../exporting/#export-a-pdf) หรือจำกัดการแก้ไขเฉพาะส่วนของผืนผ้าใบ ให้ใช้[พื้นที่](../areas/)ภายในหน้า

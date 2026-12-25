@@ -2,26 +2,26 @@
 title: Trang
 ---
 
-Pages are a way to organize your notes by allowing separate infinite canvases to be contained in a single document.
+Trang giúp bạn sắp xếp ghi chú bằng cách chứa nhiều vùng vẽ vô hạn riêng biệt trong cùng một tài liệu.
 
 :::note
 
-Pages are **not** used to create regions on the infinite canvas. To create canvas regions, use [Areas](../areas).
+Trang **không** dùng để chia vùng vẽ vô hạn thành các phần. Để chia vùng vẽ, hãy dùng [Khu vực](../areas).
 
 :::
 
-## Open and create pages
+## Mở và tạo trang
 
-Open **Pages** from the Butterfly menu or the navigator. Select a page in the list to open it. The create bar offers four positions for a new page: before or after the current page, first, or last.
+Mở **Trang** từ menu Butterfly hoặc trình điều hướng. Chọn một trang trong danh sách để mở. Thanh tạo trang có bốn vị trí cho trang mới, gồm trước hoặc sau trang hiện tại, đầu hoặc cuối danh sách.
 
-Each page has its own canvas. Switch between pages to keep separate parts of a note together in one Butterfly document. To mark a location _within_ a page, use a [waypoint](../waypoints/) instead.
+Mỗi trang có vùng vẽ riêng. Chuyển giữa các trang để lưu từng phần riêng biệt của ghi chú trong cùng một tài liệu Butterfly. Để đánh dấu vị trí _bên trong_ một trang, hãy dùng [điểm dừng](../waypoints/).
 
-## Organize pages
+## Sắp xếp trang
 
-Drag a page in the list to change its order. Open a page's menu to duplicate it, select it, or delete it. You can also edit its name directly in the list. The current page cannot be deleted from its own menu.
+Kéo trang trong danh sách để thay đổi thứ tự. Mở menu của trang để nhân đôi, chọn hoặc xóa trang. Bạn cũng có thể sửa tên trực tiếp trong danh sách. Không thể xóa trang hiện tại từ menu của chính trang đó.
 
-To create folders of pages, add a `/` in the name of a page, such as `Chapter 1/Notes`. The Pages navigator shows **Chapter 1** as a folder. Open that folder to reach **Notes**, and use the location field or up button to move between folders. Renaming a page with another slash path moves it within the page list.
+Để tạo thư mục chứa các trang, thêm dấu `/` vào tên trang, chẳng hạn như `Chapter 1/Notes`. Trình điều hướng Trang hiển thị **Chapter 1** dưới dạng thư mục. Mở thư mục đó để đến **Notes**, rồi dùng trường vị trí hoặc nút lên để di chuyển giữa các thư mục. Đổi tên trang thành đường dẫn khác có dấu gạch chéo để di chuyển trang trong danh sách.
 
-For bulk operations, select a page from its menu or long press it to enter selection mode. You can then select more pages and delete the selection. The page number toggle shows internal page numbers and enables the range field for selecting pages by number.
+Để thao tác hàng loạt, chọn một trang qua menu của trang đó hoặc nhấn giữ trang để vào chế độ chọn. Sau đó, bạn có thể chọn thêm trang và xóa các trang đã chọn. Nút bật/tắt số trang hiển thị số trang nội bộ và cho phép nhập khoảng trang để chọn theo số.
 
-If you need fixed regions for [PDF export](../exporting/#export-a-pdf) or want to restrict edits to part of a canvas, use [areas](../areas/) within a page.
+Nếu cần vùng cố định để [xuất PDF](../exporting/#export-a-pdf) hoặc muốn giới hạn chỉnh sửa trong một phần vùng vẽ, hãy dùng [khu vực](../areas/) trong trang.

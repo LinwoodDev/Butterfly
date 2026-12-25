@@ -71,11 +71,11 @@
     "description": "Pen tool"
   },
   "invertedPen": "قلم معكوس",
-  "eraser": "الممحاة",
+  "eraser": "ممحاة",
   "@eraser": {
     "description": "Eraser tool"
   },
-  "stroke": "جرة",
+  "stroke": "خط",
   "label": "التسمية",
   "@label": {
     "description": "Label tool"
@@ -136,7 +136,7 @@
   "systemLocale": "لغة النظام",
   "information": "معلومات",
   "license": "الترخيص",
-  "imprint": "علامة الناشر",
+  "imprint": "معلومات الناشر",
   "privacypolicy": "سياسة الخصوصية",
   "sourceCode": "الكود المصدري",
   "documentation": "إرشادات الإستخدام",
@@ -175,11 +175,11 @@
     "description": "Style property"
   },
   "solid": "صلب",
-  "solidColor": "لون معتم",
-  "gradient": "متدرج",
+  "solidColor": "لون موحّد",
+  "gradient": "تدرّج لوني",
   "gradientType": "نوع التدرج",
   "linear": "خطي",
-  "radial": "تدرّج شعاعي",
+  "radial": "شعاعي",
   "tint": "تلوين",
   "blur": "تمويه",
   "double": "مزدوج",
@@ -258,8 +258,8 @@
       }
     }
   },
-  "waypoints": "نُقَط مرجعيه",
-  "origin": "الأصل",
+  "waypoints": "نقاط مرجعية",
+  "origin": "نقطة الأصل",
   "@origin": {
     "description": "Origin point"
   },
@@ -469,7 +469,7 @@
   },
   "enterArea": "أدخل المنطقة",
   "exitArea": "الخروج من المنطقة",
-  "currentArea": "المنطقة الحالي",
+  "currentArea": "المنطقة الحالية",
   "design": "تصميم",
   "@design": {
     "description": "Design mode"
@@ -478,7 +478,7 @@
   "@text": {
     "description": "Text tool"
   },
-  "welcome": "مرحباً، هذه Linwood Butterfly {codeName}",
+  "welcome": "مرحبًا بك في Linwood Butterfly {codeName}!",
   "@welcome": {
     "placeholders": {
       "codeName": {
@@ -545,7 +545,7 @@
     "description": "PDF format"
   },
   "importPdf": "استيراد PDF",
-  "pdfImportSelectionCount": "{total, plural, =1{{selected} من صفحة واحدة تم اختيارها} other{{selected} من {total} تم تحديد صفحات}}",
+  "pdfImportSelectionCount": "{total, plural, =1{الصفحات المحددة: {selected} من 1} other{الصفحات المحددة: {selected} من {total}}}",
   "@pdfImportSelectionCount": {
     "description": "Number of selected pages out of the total in the PDF import dialog",
     "placeholders": {
@@ -591,6 +591,15 @@
   "invertSelection": "إعكس التحديد",
   "errorWhileImporting": "حدث خطأ أثناء الاستيراد",
   "errorWhileImportingContent": "حدث خطأ أثناء استيراد الملف",
+  "noteNotFound": "تعذر العثور على الملاحظة «{path}».",
+  "@noteNotFound": {
+    "placeholders": {
+      "path": {
+        "type": "String",
+        "example": "Notes/Meeting.bfly"
+      }
+    }
+  },
   "showDetails": "إظهار التفاصيل",
   "hideDetails": "إخفاء التفاصيل",
   "error": "خطأ",
@@ -615,10 +624,10 @@
   },
   "webDavUrlDescription": "نسخ عنوان WebDAV الكامل من مزود التخزين الخاص بك. من أجل Nextcloud، افتح إعدادات الملفات ونسخ عنوان WebDAV.\n\nمثال: https://cloud.example.com/remote.php/dav/files/USERNAME/",
   "connectionUsernameDescription": "أدخل اسم تسجيل الدخول لحساب WebDAV الخاص بك. للحصول على رابط Nextcloud ينتهي في /files/USERNAME/، استخدم القيمة المعروضة بدلا من USERNAME.",
-  "connectionPasswordDescription": "استخدم كلمة مرور WebDAV أو كلمة مرور التطبيق من مزود الخدمة الخاص بك. من أجل السحابة التالية، افتح الإعدادات الشخصية → Security، قم بإنشاء كلمة مرور تطبيق تسمى باتريفلي، ولصقها هنا.",
+  "connectionPasswordDescription": "استخدم كلمة مرور WebDAV أو كلمة مرور خاصة بالتطبيق من مزوّد الخدمة. في Nextcloud، افتح الإعدادات الشخصية ← الأمان، وأنشئ كلمة مرور لتطبيق باسم Butterfly، ثم الصقها هنا.",
   "connectionSyncRootDescription": "ابقاء دليل المستندات بأكمله متاح دون اتصال، بما في ذلك مجلداته الفرعية. على سبيل المثال، تمكين هذا الخيار للوصول إلى جميع الملاحظات الخاصة بك بدون اتصال بالإنترنت.",
   "deleteConnection": "حذف الاتصال",
-  "deleteConnectionDescription": "إزالة الإتصال \"{name}\" من الفراشة؟ الملفات المخزنة في هذا الإتصال لن يتم حذفها.",
+  "deleteConnectionDescription": "هل تريد إزالة الاتصال «{name}» من Butterfly؟ ستبقى الملفات المحفوظة عبر هذا الاتصال.",
   "@deleteConnectionDescription": {
     "placeholders": {
       "name": {
@@ -628,10 +637,13 @@
   },
   "connect": "توصيل",
   "username": "اسم المستخدم",
+  "encryptedArchive": "أرشيف ZIP مشفّر",
+  "incorrectPassword": "كلمة المرور غير صحيحة. حاول مرة أخرى.",
+  "incorrectArchivePassword": "كلمة مرور أرشيف ZIP غير صحيحة. حاول مرة أخرى.",
   "password": "كلمة المرور",
   "authenticationPassword": "كلمة مرور المصادقة",
   "documentEncryptionPassword": "كلمة مرور تشفير المستند",
-  "documentEncryptionPasswordDescription": "Choose a separate password to encrypt documents created in this connection. Use the same password on your other devices to open them. Leave empty to keep new documents unencrypted.\n\nExample: use a passphrase you can keep in your password manager.",
+  "documentEncryptionPasswordDescription": "اختر كلمة مرور منفصلة لتشفير المستندات التي تنشئها عبر هذا الاتصال. استخدم كلمة المرور نفسها لفتحها على أجهزتك الأخرى. اترك الحقل فارغًا إذا كنت لا تريد تشفير المستندات الجديدة.\n\nمثال: استخدم عبارة مرور يمكنك حفظها في مدير كلمات المرور.",
   "documentEncryptionEnabled": "تم تمكين تشفير المستند",
   "reauthenticate": "إعادة التوثيق",
   "addDocumentEncryptionPassword": "إضافة كلمة مرور تشفير المستند",
@@ -641,8 +653,8 @@
   "symmetric": "متماثل",
   "perSide": "لكل جانب",
   "directory": "المُجلد",
-  "connectionNameDescription": "Choose a name to recognize this connection in Butterfly. It does not rename any folders on your device or server.\n\nExample: Nextcloud.",
-  "connectionDirectoryDescription": "اختر مجلد قاعدة داخل وحدة تخزين WebDAV الخاصة بك، على سبيل المثال الفراشة. يتم تخزين الملاحظات في مجلد الوثائق الفرعي بشكل افتراضي. قم بتغيير أسماء المجلد الفرعي تحت المتقدم.",
+  "connectionNameDescription": "اختر اسمًا يسهّل تمييز هذا الاتصال في Butterfly. لن تتغير أسماء المجلدات على جهازك أو خادمك.\n\nمثال: Nextcloud.",
+  "connectionDirectoryDescription": "اختر مجلدًا أساسيًا في مساحة تخزين WebDAV، مثل Butterfly. تُحفَظ الملاحظات افتراضيًا في المجلد الفرعي Documents. يمكنك تغيير أسماء المجلدات الفرعية ضمن الإعدادات المتقدمة.",
   "localConnectionDirectoryDescription": "اختر مجلد أساسي على هذا الجهاز مع زر المجلد، أو أدخل المسار الكامل، على سبيل المثال /path/to/volder أو C:\\path\\to\\folder. يتم تخزين الملاحظات في مجلد الوثائق الفرعي بشكل افتراضي. قم بتغيير أسماء المجلد الفرعي تحت المتقدم.",
   "connectionPathDescription": "اختر مكان تخزين هذا النوع من المحتوى. على سبيل المثال، الوثائق تستخدم مجلد فرعي من المجلد القاعدة. يستخدم المجلد الأساسي نفسه، وتعطل قيمة فارغة هذا النوع. يمكنك أيضًا إدخال المسار الكامل. لاتصال محلي بدون مجلد قاعد، كل نوع ممكن يحتاج إلى مسار كامل.",
   "connectionPathRequired": "اختر مجلد قاعدة مطلقة، أو استخدم مسارات مطلقة لأنواع الدليل المفعلة",
@@ -673,7 +685,7 @@
     "description": "Release channel"
   },
   "checkForUpdates": "تحقق من التحديثات",
-  "checkForUpdatesWarning": "للتحقق من التحديثات، سيتصل التطبيق بموقع المطور للحصول على المعلومات.",
+  "checkForUpdatesWarning": "سيتصل التطبيق بموقع Butterfly للتحقق من التحديثات.",
   "usingLatestStable": "أنت تستخدم أحدث إصدار مستقر",
   "usingLatestNightly": "أنت تستخدم أحدث إصدار تجريبي",
   "copySystemInfo": "نسخ معلومات النظام",
@@ -778,7 +790,7 @@
   },
   "folderSynced": "تمت مزامنة المجلد",
   "syncRootDirectory": "مزامنة مجلد الجذر",
-  "stylus": "قلم الشاشه",
+  "stylus": "قلم رقمي",
   "penOnlyInput": "وضع \"القلم فقط\"",
   "@penOnlyInput": {
     "description": "Setting to enable stylus only input mode"
@@ -789,23 +801,23 @@
   "automatic": "تلقائي",
   "alwaysOn": "مفعل",
   "alwaysOff": "معطل",
-  "showPenOnlyToggle": "إظهار زر الإدخال بالقلم فقط",
+  "showPenOnlyToggle": "إظهار مفتاح وضع «القلم فقط»",
   "@showPenOnlyToggle": {
     "description": "Setting to show stylus only toggle button when stylus is detected"
   },
   "inputGestures": "إيماءات الإدخال",
-  "inputGesturesDescription": "يتيح لك تحريك وتكبيير القماش بإيماءات اللمس، حتى عندما يتم اختيار أداة الرسم.",
+  "inputGesturesDescription": "يتيح لك تحريك اللوحة وتكبيرها وتصغيرها بإيماءات اللمس، حتى عند تحديد أداة رسم.",
   "nativeTitleBar": "استخدم شريط عنوان النظام",
-  "mode": "Mode",
+  "mode": "الوضع",
   "syncMode": "وضع المزامنة",
   "connection": "اتصال",
   "always": "دائما",
   "@always": {
     "description": "Frequency"
   },
-  "noMobile": "لا تستخدم الاتصال الخلوي",
+  "noMobile": "بدون بيانات الجوال",
   "syncModeAlwaysDescription": "مزامنة الملفات البعيدة تلقائياً كلما تغيرت.",
-  "syncModeNoMobileDescription": "المزامنة تلقائياً باستثناء الأجهزة المحمولة، التي يمكن أن تقلل من استخدام بيانات الجوال.",
+  "syncModeNoMobileDescription": "تتم المزامنة تلقائيًا إلا عند استخدام بيانات الجوال.",
   "manual": "يدوي",
   "@manual": {
     "description": "Manual mode"
@@ -837,7 +849,7 @@
   "@element": {
     "description": "Element object"
   },
-  "painter": "رسام",
+  "painter": "أداة رسم",
   "@painter": {
     "description": "Painter object"
   },
@@ -892,7 +904,7 @@
   },
   "shortcuts": "الاختصارات",
   "repeatedTapShortcuts": "ضغطات مزدوجة وثلاثية",
-  "repeatedTapShortcutsDescription": "تعيين أي اختصار في هذا القسم يمكن أن يؤخر النقرات العادية وبدء السحب لمدخلات المطابقة أثناء التحقق من الفراشة للمزيد من النقرات. تحريك ما يكفي من يستأنف الإدخال العادي دون انتظار مهلة النقر. تعيين اختصارات النقر المزدوج و الثلاثي لهذا الإدخال لا شيء لإزالة هذا التأخير.",
+  "repeatedTapShortcutsDescription": "عند تعيين اختصار هنا، ينتظر Butterfly نقرات إضافية، مما قد يؤخر النقرة العادية وبدء الرسم باستخدام وسيلة الإدخال المعنية. إذا حرّكت المؤشر مسافة كافية، يُستأنف الإدخال فورًا. لإلغاء التأخير، اختر «لا شيء» لكل من اختصاري النقر المزدوج والثلاثي لوسيلة الإدخال هذه.",
   "middle": "وسط",
   "@middle": {
     "description": "Mouse button"
@@ -969,9 +981,9 @@
   },
   "noPacks": "لا توجد حُزم متوفرة حاليا",
   "components": "المكونات",
-  "waypoint": "نقطة مرجعيه",
+  "waypoint": "نقطة مرجعية",
   "actions": "الإجراءات",
-  "painters": "المؤمنون",
+  "painters": "أدوات الرسم",
   "breakingChangesTitle": "تغييرات مخالفه",
   "breakingChangesMessage": "هناك تغييرات في هذا الإصدار. الرجاء قراءة سجل التغييرات قبل التحديث. الإصدار الحالي للملف هو {version}، الإصدار الجديد هو {newVersion}.",
   "@breakingChangesMessage": {
@@ -993,10 +1005,10 @@
   "paragraph": "الفقرة",
   "fontFamily": "عائلة الخط",
   "smoothing": "التنعيم",
-  "streamline": "التبسيط",
+  "streamline": "تثبيت الخط",
   "presentation": "عرض تقديمي",
   "simple": "بسيط",
-  "createPresentation": "Create presentation",
+  "createPresentation": "إنشاء عرض تقديمي",
   "addSlide": "إضافة شريحة جديدة",
   "updateSlide": "تحديث الشريحة",
   "deleteSlide": "حذف الشريحة",
@@ -1010,13 +1022,13 @@
       }
     }
   },
-  "configureKeyframe": "Configure keyframe",
+  "configureKeyframe": "إعداد الإطار الرئيسي",
   "addKeyframe": "أضف الإطار المفاتيح هنا",
   "updateKeyframe": "تحديث من الكاميرا الحالية",
   "deleteKeyframe": "حذف إطار المفاتيح",
   "markAsSlide": "وضع علامة الشريحة",
   "removeSlideMarker": "إزالة علامة الشريحة",
-  "frameValue": "Frame {frame}",
+  "frameValue": "الإطار {frame}",
   "@frameValue": {
     "placeholders": {
       "frame": {
@@ -1024,7 +1036,7 @@
       }
     }
   },
-  "keyframeAtFrame": "Keyframe · Frame {frame}",
+  "keyframeAtFrame": "إطار رئيسي · الإطار {frame}",
   "@keyframeAtFrame": {
     "placeholders": {
       "frame": {
@@ -1084,7 +1096,7 @@
   "exitPresentationDescription": "اضغط على المفتاح Escape أو مرر لأسفل للخروج من العرض",
   "pausePresentation": "الإيقاف المؤقت للعرض",
   "pausePresentationDescription": "اضغط على الشاشة أو اضغط على زر المسافة لإيقاف أو استئناف العرض التقديمي",
-  "keyframe": "مفتاح الإطار",
+  "keyframe": "إطار رئيسي",
   "endOfPresentation": "لقد وصلت إلى نهاية العرض التقديمي",
   "startOfPresentation": "لقد وصلت إلى بداية العرض التقديمي",
   "palettes": "ألواح الألوان",
@@ -1118,7 +1130,7 @@
     "description": "Strong emphasis"
   },
   "markdown": "Markdown",
-  "home": "المنزل",
+  "home": "الرئيسية",
   "@home": {
     "description": "Home screen"
   },
@@ -1127,6 +1139,7 @@
     "description": "Files list"
   },
   "sortBy": "الترتيب حسب",
+  "sortByName": "ترتيب حسب الاسم",
   "location": "الموقع",
   "whatsNew": "ما الجديد؟",
   "unstar": "إلغاء التمييز",
@@ -1152,7 +1165,7 @@
   "visibility": "الظهور",
   "captureThumbnail": "التقط صورة مصغرة",
   "autoThumbnail": "تحديث الصورة المصغرة عند الإغلاق",
-  "autoThumbnailDescription": "التقاط آخر صفحة نشطة عند إغلاق هذا المستند. التقاط صورة مصغرة يدوياً يتم إيقافها.",
+  "autoThumbnailDescription": "التقط صورة لآخر صفحة نشطة عند إغلاق هذا المستند. يؤدي التقاط صورة مصغّرة يدويًا إلى تعطيل هذا الخيار.",
   "automaticThumbnailFraming": "الإطار المصغر التلقائي",
   "wholePageContent": "محتوى الصفحة بأكملها",
   "lastViewport": "آخر مشاهدة",
@@ -1276,9 +1289,9 @@
   "showCursor": "إظهار مؤشرات المتعاونين",
   "showCursorDescription": "انظر أين يشير المتعاونون الآخرون على الكانفاس.",
   "showTemporary": "إظهار المعاينات المباشرة",
-  "showTemporaryDescription": "انظر إلى جمات وتحريرات المتعاونين الآخرين وهي تعمل قبل أن تنتهي. يمكن أن يؤثر الأداء على أجهزة أو وصلات أبطأ.",
-  "webRtc": "Web RTC",
-  "webSocket": "مقبس الويب",
+  "showTemporaryDescription": "شاهد خطوط المتعاونين الآخرين وتعديلاتهم أثناء العمل وقبل اكتمالها. قد يتأثر الأداء على الأجهزة أو الاتصالات الأبطأ.",
+  "webRtc": "WebRTC",
+  "webSocket": "WebSocket",
   "iceServer": "خادم ICE",
   "port": "المنفذ",
   "@port": {
@@ -1507,7 +1520,7 @@
       }
     }
   },
-  "colorToolbar": "لون شريط الأدوات",
+  "colorToolbar": "شريط الألوان",
   "yesButShowButtons": "نعم، لكن أظهر الأزرار",
   "optionsPanelPosition": "موضع لوحة الخيارات",
   "hideDuration": "مدة الإخفاء",
@@ -1561,13 +1574,13 @@
   "restoreSettingsFromFile": "استعادة الإعدادات من ملف",
   "resetAllSettings": "إعادة تعيين جميع الإعدادات",
   "exportSettingsToFile": "تصدير الإعدادات إلى ملف",
-  "barcode": "الرمز الشريطي (الباركود)",
+  "barcode": "رمز شريطي",
   "@barcode": {
     "description": "Barcode object"
   },
   "barcodeType": "نوع الرمز الشريطي (الباركود)",
-  "qrCode": "رمز الاستجابة السريعة",
-  "dataMatrix": "مصفوفة البيانات",
+  "qrCode": "رمز QR",
+  "dataMatrix": "Data Matrix",
   "code128": "رمز 128",
   "defaultUserName": "المستخدم {index}",
   "@defaultUserName": {
@@ -1588,22 +1601,22 @@
   "selectComponent": "حدد المكون",
   "bundlePackInDocument": "اجمع الحُزْمَة في المستند",
   "bundledPacksDescription": "يتم تضمين الحُزم في المستند ولا يمكن استخدامها إلا للمشاركة مع المستند. لا يمكن استخدام الموارد في المستند إلا إذا تم تثبيت الحُزْمَة. يمكن تثبيت الحُزم بالنقر عليها.",
-  "fillAlpha": "شفافية التعبئة",
+  "fillAlpha": "عتامة التعبئة",
   "packagedFile": "ملف مضغوط",
   "rawFile": "ملف خام",
   "webSocketDescription": "يقوم جهازك باستضافة الخادم، لذا لا يمكن للمتعاونين الانضمام إلا من الشبكة نفسها أو من أيّ مكان آخر إذا قمت بتوجيه المنفذ على جهاز التوجيه الخاص بك.",
-  "swampDescription": "يتم توجيه رسائلك عبر خادم ترحيل آمن مع تشفير من طرف إلى طرف. يلزم وجود عنوان خادم swamp لإنشاء جلسة.",
-  "swampAccessToken": "الرمز المميز للوصول إلى المستنقعات",
-  "swampTokenRequired": "الرمز المميز للوصول إلى المستنقعات مطلوب",
+  "swampDescription": "تمرّ رسائلك عبر خادم ترحيل آمن مع تشفير من طرف إلى طرف. لإنشاء جلسة، يلزم إدخال عنوان خادم Swamp.",
+  "swampAccessToken": "رمز الوصول إلى Swamp",
+  "swampTokenRequired": "يلزم إدخال رمز الوصول إلى Swamp",
   "swampRememberToken": "تذكر الرمز المميز لهذا الخادم",
-  "swampTokenStorageFailed": "تعذر تحديث رمز الوصول إلى المستنقعات المحفوظ.",
+  "swampTokenStorageFailed": "تعذّر تحديث رمز الوصول المحفوظ إلى Swamp.",
   "createRawNote": "إنشاء ملاحظة خامّة",
   "polygon": "مضلع",
   "@polygon": {
     "description": "Polygon shape"
   },
-  "finishShape": "إنهاء الشكل",
-  "submit": "إرسال",
+  "finishShape": "إغلاق الشكل",
+  "submit": "تأكيد دون إغلاق الشكل",
   "@submit": {
     "description": "Submit action"
   },
@@ -1648,7 +1661,7 @@
   },
   "customizeShortcuts": "تغيير الاختصارات",
   "clickToSave": "اضغط للحفظ",
-  "toolbars": "شرائط الأدوات",
+  "toolbars": "أشرطة الأدوات",
   "logs": "السجلات",
   "ruledSimple": "مخطط عادي",
   "ruledSimpleDark": "مخطط عادي داكن",
@@ -1708,7 +1721,7 @@
   "persistentStateCleanupInProgress": "تنظيف...",
   "persistentStateDefaultLocks": "الأقفال الافتراضية",
   "persistentStateDefaultLocksDescription": "طبق هذه الأقفال عندما لا يحتوي المستند أي حاله محفوظه",
-  "persistentStateCleanupFeedback": "{locations, plural, =1{تم تنظيف موقع تخزين واحد} other{تم تنظيف {locations} مواقع تخزين}}; {records, plural, =1{حُذف سجل واحد} other{حُذفت {records} سجلات}}.",
+  "persistentStateCleanupFeedback": "{locations, plural, =1{مواقع التخزين التي تم تنظيفها: 1} other{مواقع التخزين التي تم تنظيفها: {locations}}}. {records, plural, =1{السجلات المحذوفة: 1} other{السجلات المحذوفة: {records}}}.",
   "@persistentStateCleanupFeedback": {
     "placeholders": {
       "locations": {
@@ -1719,14 +1732,15 @@
       }
     }
   },
+  "webManualSaveDescription": "احفظ الملاحظات المحلية يدويًا في تطبيق الويب. الحفظ التلقائي معطّل لأن الحفظ قد يوقف التحرير للحظات.",
   "autosaveEnabledDescription": "حفظ التغييرات تلقائيًا أثناء عملك.",
   "autosaveDelayedDescription": "حفظ التغييرات تلقائياً بعد التأخير المحدد.",
   "autosaveShowButtonDescription": "يحفظ تلقائيًا ويبقي زر الحفظ مرئيًا.",
   "autosaveDisabledDescription": "يحفظ فقط عند استخدام أمر الحفظ.",
-  "hideCursorWhileDrawingDescription": "يخفي مؤشر الفأرة أثناء الرسم، لذلك فإنه لا يغطي جرة القلم الخاصة بك.",
-  "onStartupHomeScreenDescription": "يفتح الشاشة الرئيسية عند بدء الفراشة.",
-  "onStartupLastNoteDescription": "إعادة فتح ملاحظتك المستخدمة مؤخرا عند بدء تشغيل الفراشة.",
-  "onStartupNewNoteDescription": "ينشئ ملاحظة جديدة عند بدء تشغيل الفراشة.",
+  "hideCursorWhileDrawingDescription": "يخفي مؤشر الفأرة أثناء الرسم كي لا يحجب الخط.",
+  "onStartupHomeScreenDescription": "يعرض الشاشة الرئيسية عند بدء Butterfly.",
+  "onStartupLastNoteDescription": "يعيد فتح آخر ملاحظة استخدمتها عند بدء Butterfly.",
+  "onStartupNewNoteDescription": "ينشئ ملاحظة جديدة عند بدء Butterfly.",
   "floatingEditor": "محرر عائم",
   "floatingEditorDescription": "يعبئ ضوابط المحرر على القماش على الشاشات العريضة.",
   "smoothNavigationDescription": "يجعل الإنحناء والتصوير يشعران بالسلاسة من خلال تبسيط الكانفا أثناء تحركه.",
@@ -1735,7 +1749,7 @@
   "verbose": "مُفصّل",
   "showVerboseLogsDescription": "يتضمن رسائل تشخيصية مفصلة في طريقة عرض السجل و وحدة التحكم. يمكن أن تساعد هذه الرسائل عند اكتشاف مشكلة ما.",
   "bringMovedElementsToFrontDescription": "يضع عنصرا فوق العناصر المتداخلة بعد نقله.",
-  "persistenceDocumentStatesDescription": "يتحكم في أجزاء من مساحة العمل الخاصة بك تتذكر الفراشة لكل ملاحظة، مثل الصفحة الحالية، وتكبير، والأداة المحددة.",
+  "persistenceDocumentStatesDescription": "اختر ما يتذكّره Butterfly لكل ملاحظة، مثل الصفحة الحالية ومستوى التكبير والأداة المحددة.",
   "persistentStatesEnabledDescription": "تخزين معلومات حالة المستند بين جلسات التطبيق",
   "persistentStateCurrentPageDescription": "تذكر الصفحة الحالية عند إعادة فتح ملف",
   "persistentStateViewportDescription": "تذكر موضع إطار العرض ومستوى التكبير والدوران لكل صفحة",
@@ -1762,7 +1776,7 @@
   "simpleToolbarVisibilityDescription": "يحدد متى يظهر شريط الأدوات الأصغر حجمًا والمبسط أثناء تحرير الملاحظة.",
   "penOnlyInputDescription": "يمنع ظهور علامات غير مقصودة ناتجة عن يدك أو الفأرة من خلال تحديد متى يمّكن وضع \"القلم فقط\".",
   "showPenOnlyToggleDescription": "يعرض تبديلاً سريعاً إلى وضع  ”القلم فقط“ في المحرر عندما يكتشف Butterfly وجود قلم.",
-  "ignorePressureDescription": "يحدد ما إذا كان لضغط القلم تأثير على شكل الخط، كما يقلل من تأثير قراءات الضغط الغير الدقيقة التي تنتج من بعض الأقلام.",
+  "ignorePressureDescription": "يحدد ما إذا كان ضغط القلم يؤثر في الخط، ويساعد على تجاوز مشكلة قراءات الضغط غير الدقيقة في بعض الأقلام.",
   "moveOnGestureDescription": "يتيح لإيماءات اللمس تحريك اللوحة بدلاً من التفاعل مع محتوى الملاحظة.",
   "spreadPagesDescription": "يقوم بتقسيم عمليات الاستيراد المكونة من عدة صفحات إلى صفحات منفصلة بدلاً من وضع كل شيء في صفحة واحدة.",
   "shear": "قَصه",
@@ -1781,13 +1795,13 @@
   "rotationDisplay": "عرض التدوير",
   "rotationDisplayDescription": "اختر عندما يظهر صف الدوران فوق التصغير. هذا لا يغير إيماءات الدوران أو الاختصار.",
   "whenRotated": "عند الدوران",
-  "hidden": "Hidden",
+  "hidden": "مخفي",
   "rotateCanvasByDragging": "تدوير القماش عن طريق السحب",
   "proportionalResizing": "تغيير الحجم التناسبي",
   "keepAspectRatio": "الحفاظ على نسبة العرض",
-  "scaleStrokeWidths": "عرض جرة القلم",
+  "scaleStrokeWidths": "تحجيم عرض الخطوط",
   "currentView": "العرض الحالي",
-  "images": "Images",
+  "images": "صور",
   "exportAs": "تصدير كـ",
   "moreOptions": "المزيد من الخيارات",
   "saveExportSelection": "حفظ التحديد الحالي…",
@@ -1798,7 +1812,7 @@
   "expandPreview": "توسيع المعاينة",
   "exportRegion": "المنطقة",
   "exportItems": "تصدير العناصر",
-  "vectorAndPdf": "Vector & PDF",
+  "vectorAndPdf": "رسومات متجهة وPDF",
   "otherImages": "صور أخرى",
   "exportEncodingOptions": "خيارات الترميز",
   "pngCompression": "ضغط",
@@ -1810,8 +1824,8 @@
   "webpTransparencyQuality": "جودة الشفافية",
   "applySettingsToAll": "تطبيق الإعدادات على الجميع",
   "allPagesInNote": "جميع الصفحات في الملاحظة",
-  "allAreasOnPage": "جميع المجالات في الصفحة الحالية",
-  "allAreasInNote": "جميع المجالات المشار إليها",
+  "allAreasOnPage": "جميع المناطق في الصفحة الحالية",
+  "allAreasInNote": "جميع المناطق في الملاحظة",
   "iconExportSize": "يتطلب ICO و CUR عرض بكسل وارتفاعه 256 كحد أقصى. تقليل الحجم أو تقديم الاستبانة.",
   "pvrExportSize": "يتطلب PVR صورة مربعة ذات بعدين بقوة بكسل، على الأقل 8 × 8.",
   "pdfExportSummary": "{count, plural, =1{صفحة 1 · ملف PDF واحد} other{{count} صفحات · ملف PDF واحد !}}",
@@ -1822,7 +1836,7 @@
       }
     }
   },
-  "imageExportSummary": "{count, plural, =1{1 {format} image} other{{count} {format} images}}",
+  "imageExportSummary": "{count, plural, =1{صورة واحدة بتنسيق {format}} =2{صورتان بتنسيق {format}} few{{count} صور بتنسيق {format}} other{{count} صورة بتنسيق {format}}}",
   "@imageExportSummary": {
     "placeholders": {
       "count": {

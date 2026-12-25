@@ -2,31 +2,31 @@
 title: Sjablonen
 ---
 
-In Butterfly, templates are a helpful way to make a document a starting point for quick use.
+Met sjablonen in Butterfly gebruik je een bestaand document snel als basis voor een nieuw document.
 
-For example, if you like having a [highlighter](../tools/pen/) and a dotted [background](../background/) when taking notes, you can use templates to quickly apply the tools you need and the specific background you like.
+Gebruik je bijvoorbeeld graag een [markeerstift](../tools/pen/) en een gestippelde [achtergrond](../background/) voor je notities? Met een sjabloon heb je beide meteen bij de hand.
 
-## What do templates store?
+## Wat wordt in sjablonen opgeslagen?
 
-Templates are basically documents that you use as a starting point.
+Een sjabloon is een document dat je als uitgangspunt gebruikt.
 
-They store everything a normal document does, including:
+Sjablonen bevatten alles wat een gewoon document ook bevat, waaronder
 
-- [Tools](../tools/)
-- Document Content like pictures, drawings, strokes, etc.
-- The settings for each tool
-- [Layers](../layers/)
-- [Areas](../areas/)
-- [Pages](../pages/)
+- [Hulpmiddelen](../tools/)
+- Documentinhoud zoals afbeeldingen, tekeningen en streken
+- De instellingen van elk hulpmiddel
+- [Lagen](../layers/)
+- [Gebieden](../areas/)
+- [Pagina's](../pages/)
 
-## How to make a template?
+## Hoe maak ik een sjabloon?
 
-Make a note with the content, tools, pages, and background you want to reuse. Open the Butterfly menu, choose **Templates**, then select **Create** in the template dialog. Enter a name. The file name and directory fields are optional; use them if you want to control how the template is stored.
+Maak een notitie met de inhoud, gereedschappen, pagina’s en achtergrond die je opnieuw wilt gebruiken. Open het Butterfly-menu, kies **Sjablonen** en selecteer **Maken** in het dialoogvenster. Voer een naam in. De velden voor de bestandsnaam en de map zijn optioneel. Vul ze in als je zelf wilt bepalen onder welke naam en waar het sjabloon wordt opgeslagen.
 
-When creating another note, select a template from the Home view's Quickstart section or choose **Templates** from the Butterfly menu in an open document. Creating a note from a template makes a separate document, so later edits to that note do not change the template.
+Kies voor een nieuwe notitie een sjabloon in Snelstart op het beginscherm of kies **Sjablonen** in het Butterfly-menu van een geopend document. Een notitie die je met een sjabloon maakt, is een afzonderlijk document. Latere wijzigingen in de notitie hebben geen invloed op het sjabloon.
 
-The template dialog can switch storage connections and export templates as packaged or raw Butterfly files. You can also select multiple user templates to export or delete them.
+In het dialoogvenster voor sjablonen kun je van opslagverbinding wisselen en sjablonen exporteren als verpakte of onverpakte Butterfly-bestanden. Je kunt ook meerdere eigen sjablonen selecteren om ze te exporteren of te verwijderen.
 
-## Where can I find more templates?
+## Waar vind ik meer sjablonen?
 
-Export a template from the template dialog to share it as a Butterfly file. You can also share templates with the community through [Matrix or Discord](/community/).
+Exporteer een sjabloon via het dialoogvenster voor sjablonen om het als Butterfly-bestand te delen. Je kunt sjablonen ook met de community delen via [Matrix of Discord](/community/).

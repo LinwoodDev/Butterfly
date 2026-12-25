@@ -1,30 +1,30 @@
 ---
-title: عرض
+title: عرض تقديمي
 ---
 
-The Presentation tool animates the camera across a page. You can move and zoom the view between keyframes, pause at breakpoints, and play the result as a presentation. Add the tool from **Add**, then select it to open the presentation toolbar.
+تحرّك أداة العرض التقديمي الكاميرا عبر الصفحة. يمكنك تحريك العرض وتكبيره وتصغيره بين الإطارات الرئيسية، والتوقّف عند نقاط التوقّف، وتشغيل النتيجة كعرض تقديمي. أضف الأداة من **إضافة**، ثم حدّدها لفتح شريط أدوات العرض التقديمي.
 
-## Create an animation
+## إنشاء حركة
 
-1. Open the animation menu in the presentation toolbar and choose **Create**. Give the animation a name.
-2. Move to a frame on the timeline. Position and zoom the canvas where you want the camera to be at that point.
-3. Open the **Keyframe** menu. Add a camera keyframe to record the current position and zoom. Add more keyframes at later frames to create movement between them.
-4. Use **Play** to preview the animation and **Stop** to return to its start. The timeline and frame field let you jump to a specific frame.
+1. افتح قائمة التحريك في شريط أدوات العرض التقديمي واختر **إنشاء**. أعطِ الحركة اسمًا.
+2. انتقل إلى إطار على الخط الزمني. حرّك اللوحة واضبط مستوى التكبير لتضع الكاميرا حيث تريد عند تلك اللحظة.
+3. افتح قائمة **الإطار الرئيسي**. أضف إطارًا رئيسيًا للكاميرا لتسجيل الموضع ومستوى التكبير الحاليين. أضف إطارات رئيسية أخرى عند إطارات لاحقة لإنشاء حركة بينها.
+4. استخدم **تشغيل** لمعاينة الحركة و**إيقاف** للعودة إلى بدايتها. يتيح لك الخط الزمني وحقل الإطار الانتقال إلى إطار معيّن.
 
-The Keyframe menu can also record only **Position** or **Zoom**. A **Breakpoint** pauses playback at that frame. Remove an unwanted key from the same menu after selecting its frame.
+تتيح قائمة الإطار الرئيسي أيضًا تسجيل **الموضع** أو **التكبير** فقط. توقف **نقطة التوقّف** التشغيل مؤقتًا عند ذلك الإطار. لإزالة مفتاح لم تعد تريده، حدّد إطاره ثم أزله من القائمة نفسها.
 
-## Adjust and present
+## التعديل والعرض
 
-Use the animation menu to duplicate, rename, or delete an animation. The settings menu controls **FPS** (frames per second), the current frame, and the animation's duration. A longer duration gives you more frames to work with; FPS controls playback speed.
+استخدم قائمة التحريك لتكرار حركة أو إعادة تسميتها أو حذفها. تتحكّم قائمة الإعدادات في **معدل الإطارات** (عدد الإطارات في الثانية) والإطار الحالي ومدة الحركة. تتيح لك المدة الأطول العمل على إطارات أكثر، ويتحكّم معدل الإطارات في سرعة التشغيل.
 
-Open the presentation menu and choose **Play** to enter presentation mode. Butterfly shows the available controls before starting and offers a full-screen option. The same menu can export the animation to PDF using its camera positions and breakpoints. For other output formats, see [Exporting](../../exporting/).
+افتح قائمة العرض التقديمي واختر **تشغيل** للدخول في وضع العرض التقديمي. يعرض Butterfly عناصر التحكم المتاحة قبل البدء ويتيح خيار ملء الشاشة. يمكنك من القائمة نفسها تصدير الحركة إلى PDF باستخدام مواضع الكاميرا ونقاط التوقّف الخاصة بها. لصيغ الإخراج الأخرى، راجع [التصدير](../../exporting/).
 
-## Animation settings
+## إعدادات الحركة
 
-Animation settings are available after you select the tool:
+تتوفّر إعدادات الحركة بعد تحديد الأداة:
 
-| Setting         | الافتراضي  | الوصف                                                                               |
-| --------------- | ---------- | ----------------------------------------------------------------------------------- |
-| إطار في الثانية | 24         | Frames played each second.                                          |
-| المدة           | 250 frames | Total length of the animation timeline.                             |
-| Keyframes       | لا شَيْء   | Camera position, zoom, and breakpoints recorded at selected frames. |
+| الإعداد           | الافتراضي  | الوصف                                                                                 |
+| ----------------- | ---------- | ------------------------------------------------------------------------------------- |
+| إطار في الثانية   | 24         | عدد الإطارات المعروضة كل ثانية.                                       |
+| المدة             | 250 إطارًا | الطول الإجمالي للخط الزمني للحركة.                                    |
+| الإطارات الرئيسية | لا شَيْء   | موضع الكاميرا ومستوى التكبير ونقاط التوقّف المسجّلة عند إطارات محددة. |

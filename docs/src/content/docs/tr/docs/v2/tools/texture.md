@@ -2,26 +2,24 @@
 title: Doku
 ---
 
-The texture tool allows you to add a background texture to a small area of the canvas.
-Use it when only a part of the canvas should have a background pattern. To change the background of
-the whole page, use the [background settings](../../background) instead.
+Doku aracı, tuvalin küçük bir bölümüne arka plan dokusu ekler.
+Tuvalin yalnızca bir bölümüne desen eklemek istediğinizde bu aracı kullanın. Tüm sayfanın arka planını değiştirmek için [arka plan ayarlarını](../../background) kullanın.
 
-## Usage
+## Kullanım
 
-1. Select the texture tool.
-2. Choose the texture in the tool configuration.
-3. Drag on the canvas to create the textured area.
+1. Doku aracını seçin.
+2. Araç ayarlarından dokuyu seçin.
+3. Dokulu alanı oluşturmak için tuval üzerinde sürükleyin.
 
-The created texture behaves like a surface element. You can move, resize, arrange, or delete it like
-other elements.
+Oluşturulan doku bir yüzey öğesi gibi davranır. Diğer öğeler gibi taşıyabilir, yeniden boyutlandırabilir, sıralayabilir veya silebilirsiniz.
 
 ## Yapılandırma
 
-| Özellik                    | Varsayılan        | Tanım                                                                             |
-| -------------------------- | ----------------- | --------------------------------------------------------------------------------- |
-| Texture preset             | Blank pattern     | Choose a built-in light or dark pattern, then customize it.       |
-| Background color and alpha | White, 255        | Color and opacity behind the pattern lines.                       |
-| Vertical lines             | Width 0, count 1  | Adjust line color, alpha, spacing, group count, and stroke width. |
-| Horizontal lines           | Height 0, count 1 | Adjust line color, alpha, spacing, group count, and stroke width. |
+| Özellik                        | Varsayılan          | Tanım                                                                                                |
+| ------------------------------ | ------------------- | ---------------------------------------------------------------------------------------------------- |
+| Doku ön ayarı                  | Boş desen           | Yerleşik açık veya koyu bir desen seçip özelleştirin.                                |
+| Arka plan rengi ve alfa değeri | Beyaz, 255          | Desen çizgilerinin arkasındaki renk ve opaklık.                                      |
+| Dikey çizgiler                 | Genişlik 0, sayı 1  | Çizgi rengini, alfa değerini, aralığı, grup sayısını ve çizgi kalınlığını ayarlayın. |
+| Yatay çizgiler                 | Yükseklik 0, sayı 1 | Çizgi rengini, alfa değerini, aralığı, grup sayısını ve çizgi kalınlığını ayarlayın. |
 
-These are the same pattern controls used for a [page background](../../background/#pattern-layers). The Texture tool creates a separate canvas element; [paint](../../paints/) controls strokes and fills on drawing tools.
+Bunlar [sayfa arka planında](../../background/#pattern-layers) kullanılan desen denetimleriyle aynıdır. Doku aracı tuvalde ayrı bir öğe oluşturur. [Boya](../../paints/) ise çizim araçlarının çizgilerini ve dolgularını belirler.

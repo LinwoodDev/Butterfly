@@ -1,9 +1,9 @@
 ---
-title: Embed
+title: एम्बेड करना
 ---
 
-Embedding is a simple way to include the app in your website.
-Add the following code to your website:
+एम्बेड करके आप अपनी वेबसाइट में आसानी से ऐप जोड़ सकते हैं।
+अपनी वेबसाइट में नीचे दिया गया कोड जोड़ें।
 
 ```html
 <iframe
@@ -15,40 +15,47 @@ Add the following code to your website:
 ></iframe>
 ```
 
-## Options
+## विकल्प
 
-| Option     | प्रकार                                                                                        | Default | विवरण                                                                                                                                                                       |
-| ---------- | --------------------------------------------------------------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| save       | Boolean (true, false)                                                      | true    | Enable save. If disabled, only an exit button will be shown                                                                                                 |
-| editable   | Boolean (true, false)                                                      | true    | Enable editing. If disabled, the document will be read-only                                                                                                 |
-| fullScreen | String (enabled, layoutOnly, startInLayout, forced, disabled)              | enabled | Configure full-screen behavior. Embeds never enter browser or system full screen automatically                                                              |
-| language   | String (..., system, user) | user    | Language of the document. If system, the language will be detected from the browser. If user, the language will set to the users preference |
-| fileName   | String                                                                                        |         | Display this file name in the embed title. It is visual only and does not change the document metadata                                                      |
+| विकल्प     | प्रकार                                                                                        | डिफ़ॉल्ट | विवरण                                                                                                                                   |
+| ---------- | --------------------------------------------------------------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| save       | Boolean (true, false)                                                      | true     | सहेजने की सुविधा चालू करें। इसे बंद करने पर सिर्फ़ बाहर निकलने का बटन दिखेगा।                                                           |
+| editable   | Boolean (true, false)                                                      | true     | संपादन की सुविधा चालू करें। इसे बंद करने पर दस्तावेज़ सिर्फ़ पढ़ा जा सकेगा।                                                             |
+| fullScreen | String (enabled, layoutOnly, startInLayout, forced, disabled)              | enabled  | फ़ुल स्क्रीन मोड का व्यवहार तय करें। एम्बेड किया गया ऐप कभी भी अपने आप ब्राउज़र या सिस्टम के फ़ुल स्क्रीन मोड में नहीं जाता             |
+| language   | String (..., system, user) | user     | दस्तावेज़ की भाषा। system चुनने पर ब्राउज़र की भाषा का पता अपने आप लगाया जाएगा। user चुनने पर उपयोगकर्ता की पसंद की भाषा इस्तेमाल होगी। |
+| fileName   | String                                                                                        |          | एम्बेड किए गए ऐप के शीर्षक में यह फ़ाइल नाम दिखाएँ। यह सिर्फ़ दिखने के लिए है। दस्तावेज़ का मेटाडेटा नहीं बदलता।                        |
 
-### Full-screen modes
+### फ़ुल स्क्रीन मोड
 
-| Value         | Initial layout | Toggle | Browser/system full screen |
-| ------------- | -------------- | ------ | -------------------------- |
-| enabled       | सामान्य        | हाँ    | When enabled by the user   |
-| layoutOnly    | सामान्य        | हाँ    | कभी नहीँ                   |
-| startInLayout | Full screen    | हाँ    | कभी नहीँ                   |
-| forced        | Full screen    | नहीं   | कभी नहीँ                   |
-| disabled      | सामान्य        | नहीं   | कभी नहीँ                   |
+| मान           | शुरुआती लेआउट | चालू या बंद करें | ब्राउज़र या सिस्टम का फ़ुल स्क्रीन मोड |
+| ------------- | ------------- | ---------------- | -------------------------------------- |
+| enabled       | सामान्य       | हाँ              | उपयोगकर्ता के चालू करने पर             |
+| layoutOnly    | सामान्य       | हाँ              | कभी नहीं                               |
+| startInLayout | फ़ुल स्क्रीन  | हाँ              | कभी नहीं                               |
+| forced        | फ़ुल स्क्रीन  | नहीं             | कभी नहीं                               |
+| disabled      | सामान्य       | नहीं             | कभी नहीं                               |
 
-## Messaging
+## संदेश भेजना
 
-The embed uses browser `postMessage` events. Only the direct parent window can
-send commands. Butterfly pins the parent's HTTP(S) origin from the referrer or,
-when the referrer is unavailable, the first parent message. With no referrer,
-send a command such as `getViewState` before expecting automatic notifications.
-Messages from other windows, changed parent origins, and opaque origins are
-ignored. Send messages to the iframe with
-`iframe.contentWindow.postMessage({ type, message }, origin)`. Butterfly sends
-messages back to the parent window with the same shape:
-`{ type: string, message?: unknown }`.
+एम्बेड किया गया ऐप ब्राउज़र के `postMessage` इवेंट इस्तेमाल करता है। सिर्फ़ ठीक ऊपर की पैरेंट विंडो ही
+कमांड भेज सकती है। Butterfly रेफ़रर से पैरेंट का HTTP(S) ओरिजिन तय कर लेता है।
+HTTP(S) रेफ़रर न मिलने पर वह पैरेंट से मिले पहले पहचाने गए कमांड का ओरिजिन इस्तेमाल करता है।
+दूसरी विंडो या बदले हुए ओरिजिन से आए संदेश अनदेखे किए जाते हैं।
 
-See the [embedding example](/community/embed-example/) for a live page that sends
-messages to the iframe and listens for messages from it.
+अगर ब्राउज़र रेफ़रर नहीं भेजता, तो सूचनाएँ चालू करने के लिए
+एडिटर लोड होते ही `getViewState` जैसा कमांड भेजें। फ़ाइल पर आधारित Joplin पैनल का ओरिजिन
+अपारदर्शी भी हो सकता है, जो `"null"` के रूप में दिखता है। Butterfly इस ओरिजिन को तभी स्वीकार करता है
+जब कोई HTTP(S) ओरिजिन तय न हो। इस स्थिति में दस्तावेज़ के डेटा सहित जवाब
+`*` को लक्ष्य ओरिजिन बनाकर सीधे पैरेंट को भेजे जाते हैं,
+क्योंकि ब्राउज़र किसी अपारदर्शी ओरिजिन को नाम से लक्ष्य नहीं बना सकता।
+
+iframe को संदेश भेजने के लिए इसका इस्तेमाल करें:
+`iframe.contentWindow.postMessage({ type, message }, origin)`। Butterfly मूल विंडो को इसी प्रारूप में
+संदेश वापस भेजता है:
+`{ type: string, message?: unknown }`।
+
+iframe को संदेश भेजने और उससे संदेश पाने वाला पेज
+देखने के लिए [एम्बेड करने का उदाहरण](/community/embed-example/) खोलें।
 
 ```html
 <iframe
@@ -135,15 +142,15 @@ messages to the iframe and listens for messages from it.
 </script>
 ```
 
-To load document bytes into the embed, send an array of byte values:
+एम्बेड किए गए ऐप में दस्तावेज़ के बाइट लोड करने के लिए बाइट मानों की एक ऐरे भेजें:
 
 ```javascript
 sendToButterfly('setData', documentBytes);
 ```
 
-The view is separate from the document bytes. To save and restore the same
-camera view, request `getViewState` and store its response with the bytes. Pass
-both to `setData` when loading the document:
+दृश्य दस्तावेज़ के बाइट से अलग होता है। कैमरे का वही दृश्य सहेजने और वापस लाने के लिए
+`getViewState` का अनुरोध करें और उसका जवाब बाइट के साथ सहेजें। दस्तावेज़ लोड करते समय
+दोनों को `setData` में दें:
 
 ```javascript
 // Use the message from the getViewState response, or a stored viewChange event.
@@ -153,12 +160,12 @@ sendToButterfly('setData', {
 });
 ```
 
-Sending both in one `setData` message applies the view after the replacement
-document loads. To move the current embed without replacing its document, use
-`setViewState` instead.
+दोनों को एक ही `setData` संदेश में भेजने पर नया दस्तावेज़ लोड होने के बाद
+दृश्य लागू होता है। दस्तावेज़ बदले बिना एम्बेड किए गए ऐप का मौजूदा दृश्य खिसकाने के लिए
+`setViewState` इस्तेमाल करें।
 
-To replace the current document with a new blank document without reloading the
-iframe, send either of these messages:
+iframe दोबारा लोड किए बिना मौजूदा दस्तावेज़ की जगह नया खाली दस्तावेज़ खोलने के लिए
+इनमें से कोई एक संदेश भेजें:
 
 ```javascript
 sendToButterfly('reset');
@@ -166,143 +173,148 @@ sendToButterfly('reset');
 sendToButterfly('setData', null);
 ```
 
-## Events
+## इवेंट
 
-Listen for events with `window.addEventListener('message', ...)`.
+इवेंट सुनने के लिए `window.addEventListener('message', ...)` इस्तेमाल करें।
 
 ### save
 
-> The `save` event is emitted when the user clicks the save button.
+> उपयोगकर्ता के सहेजें बटन पर क्लिक करने पर `save` इवेंट भेजा जाता है।
 
-Parameters:
+पैरामीटर:
 
-- `message` (Type `List<int>`): The data of the document.
+- `message` (प्रकार `List<int>`): दस्तावेज़ का डेटा।
 
 ### exit
 
-> The `exit` event is emitted when the user clicks the exit button.
+> उपयोगकर्ता के बाहर निकलें बटन पर क्लिक करने पर `exit` इवेंट भेजा जाता है।
 
-Parameters:
+पैरामीटर:
 
-- `message` (Type `List<int>`): The data of the document.
+- `message` (प्रकार `List<int>`): दस्तावेज़ का डेटा।
 
 ### change
 
-> The `change` event is emitted when the user changes the document.
+> उपयोगकर्ता के दस्तावेज़ में बदलाव करने पर `change` इवेंट भेजा जाता है।
 
-Parameters:
+पैरामीटर:
 
-- `message` (Type `List<int>`): The data of the document.
+- `message` (प्रकार `List<int>`): दस्तावेज़ का डेटा।
 
 ### viewChange
 
-> The `viewChange` event is emitted after the camera position, zoom, or rotation changes. Events are debounced while the view is moving.
+> कैमरे की स्थिति, ज़ूम या घुमाव बदलने के बाद `viewChange` इवेंट भेजा जाता है। दृश्य बदलते समय बार-बार आने वाले इवेंट को डिबाउंस किया जाता है।
 
-Parameters:
+पैरामीटर:
 
-- `message` (Type `Object`): `{ x, y, zoom, rotation }` for the current view.
+- `message` (प्रकार `Object`): मौजूदा दृश्य के लिए `{ x, y, zoom, rotation }`।
 
-## Methods
+## मेथड
 
-Call methods with `iframe.contentWindow.postMessage(...)`. Methods that return
-data send another message back with the same `type`.
+मेथड कॉल करने के लिए `iframe.contentWindow.postMessage(...)` इस्तेमाल करें। डेटा लौटाने वाले मेथड
+उसी `type` के साथ एक और संदेश भेजते हैं।
 
 ### getData
 
-> The `getData` method returns the data of the document.
+> `getData` मेथड दस्तावेज़ का डेटा लौटाता है।
 
-No parameters.
-Returns: `List<int>`
+कोई पैरामीटर नहीं।
+लौटाता है: `List<int>`
 
 ### getViewState
 
-> The `getViewState` method returns the current camera view.
+> `getViewState` मेथड कैमरे का मौजूदा दृश्य लौटाता है।
 
-No parameters.
-Returns: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
-`x` and `y` are document coordinates of the view origin, `zoom` is a scale
-between `0.1` and `10`, and `rotation` is in radians.
+कोई पैरामीटर नहीं।
+लौटाता है: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
+`x` और `y` दस्तावेज़ में दृश्य के मूल बिंदु के निर्देशांक हैं, `zoom` का स्केल
+`0.1` और `10` के बीच है और `rotation` रेडियन में है।
 
 ### setViewState
 
-> The `setViewState` method moves the current camera without changing the document.
+> `setViewState` मेथड दस्तावेज़ बदले बिना मौजूदा कैमरा खिसकाता है।
 
-Parameters:
+पैरामीटर:
 
-- `viewState` (Type `Object`): `{ x, y, zoom, rotation }`. All fields are required and must be finite numbers. Zoom must be between `0.1` and `10`.
+- `viewState` (प्रकार `Object`): `{ x, y, zoom, rotation }`। सभी फ़ील्ड ज़रूरी हैं और उनके मान परिमित संख्याएँ होने चाहिए। ज़ूम `0.1` और `10` के बीच होना चाहिए।
 
 ### getThumbnail
 
-> The `getThumbnail` method returns the document's captured thumbnail without rendering the canvas.
+> `getThumbnail` मेथड कैनवस को रेंडर किए बिना दस्तावेज़ का कैप्चर किया गया थंबनेल लौटाता है।
 
-Pass `"png"` or `{ format: "png" }` to receive a Base64 encoded PNG. Pass
-`"svg"` or `{ format: "svg" }` to receive an SVG containing the captured PNG.
-The SVG is a raster image wrapper, not a vector rendering. If the document has
-no captured thumbnail, the response is `null`. Use `render` or `renderSVG` to
-export the current canvas view instead.
+Base64 में एन्कोड की गई PNG पाने के लिए `"png"` या `{ format: "png" }` दें। कैप्चर की गई PNG वाली SVG पाने के लिए
+`"svg"` या `{ format: "svg" }` दें।
+यह SVG रास्टर इमेज का आवरण है। इसमें वेक्टर रेंडरिंग नहीं होती। अगर दस्तावेज़ में कैप्चर किया गया थंबनेल
+नहीं है, तो जवाब `null` होगा। इसके बजाय कैनवस का मौजूदा दृश्य निर्यात करने के लिए
+`render` या `renderSVG` इस्तेमाल करें।
 
-Returns: `String | null`
+लौटाता है: `String | null`
 
 ### setData
 
-> The `setData` method replaces the document, or creates a new blank document when passed `null`.
+> `setData` मेथड दस्तावेज़ बदलता है और `null` देने पर नया खाली दस्तावेज़ बनाता है।
 
-Parameters:
+पैरामीटर:
 
-- `data` (Type `List<int> | { data: List<int>, viewState?: Object } | null`): The document bytes, an object containing the bytes and an optional camera view, or `null` to reset it. Invalid view states return an `error` message and leave the current document in place.
+- `data` (प्रकार `List<int> | { data: List<int>, viewState?: Object } | null`): दस्तावेज़ के बाइट, बाइट और वैकल्पिक कैमरा दृश्य वाला ऑब्जेक्ट या रीसेट करने के लिए `null`। दृश्य की अमान्य स्थिति पर `error` संदेश लौटता है और मौजूदा दस्तावेज़ वैसा ही रहता है।
 
 ### reset
 
-> The `reset` method replaces the current document with a new blank document.
+> `reset` मेथड मौजूदा दस्तावेज़ की जगह नया खाली दस्तावेज़ बनाता है।
 
-No parameters.
+कोई पैरामीटर नहीं।
 
 ### render
 
-> The `render` method renders the document to a png image.
+> `render` मेथड दस्तावेज़ को PNG इमेज के रूप में रेंडर करता है।
 
-All parameters are optional. With no camera or size parameters, Butterfly
-exports the current visible canvas view. To export from the document origin,
-set `x: 0`, `y: 0`, `scale: 1`, and `rotation: 0` together with the desired
-output size.
+सभी पैरामीटर वैकल्पिक हैं। कैमरे या आकार के पैरामीटर न देने पर Butterfly
+कैनवस का अभी दिख रहा दृश्य निर्यात करता है। दस्तावेज़ के मूल बिंदु से निर्यात करने के लिए
+आउटपुट के मनचाहे आकार के साथ `x: 0`, `y: 0`, `scale: 1` और `rotation: 0`
+सेट करें।
 
-Padding expands the output dimensions: the final width is `width + left + right`
-and the final height is `height + top + bottom`.
+पैडिंग से आउटपुट का आकार बढ़ता है। अंतिम चौड़ाई `width + left + right`
+और अंतिम ऊँचाई `height + top + bottom` होती है।
 
-Parameters:
+`render` और `renderSVG` दोनों में कैमरा सेटिंग्स,
+आयामों और पैडिंग के लिए परिमित संख्याएँ दें। चौड़ाई, ऊँचाई और स्केल शून्य से बड़े होने चाहिए।
+विकल्प अमान्य होने या रेंडर विफल होने पर `error` इवेंट लौटता है। इसका `message.method`
+कमांड की पहचान बताता है और `message.message` समस्या का वर्णन करता है।
 
-| Parameter          | प्रकार    | Default                 | विवरण                                                                                       |
-| ------------------ | --------- | ----------------------- | ------------------------------------------------------------------------------------------- |
-| `x`                | `Number`  | Current view x          | Document x position of the exported view.                                   |
-| `y`                | `Number`  | Current view y          | Document y position of the exported view.                                   |
-| `width`            | `Number`  | Current viewport width  | Output width in pixels.                                                     |
-| `height`           | `Number`  | Current viewport height | Output height in pixels.                                                    |
-| `scale`            | `Number`  | Current zoom            | Camera zoom used for the export.                                            |
-| `rotation`         | `Number`  | Current rotation        | Camera rotation in radians.                                                 |
-| `padding`          | `Object`  | All sides `0`           | Extra output pixels added with `top`, `right`, `bottom`, and `left` fields. |
-| `renderBackground` | `Boolean` | `true`                  | Whether to include the document background.                                 |
+पैरामीटर:
 
-Returns: `String` (Base64 encoded image)
+| पैरामीटर           | प्रकार    | डिफ़ॉल्ट                   | विवरण                                                                              |
+| ------------------ | --------- | -------------------------- | ---------------------------------------------------------------------------------- |
+| `x`                | `Number`  | मौजूदा दृश्य का x          | दस्तावेज़ में निर्यात किए गए दृश्य की x स्थिति।                                    |
+| `y`                | `Number`  | मौजूदा दृश्य का y          | दस्तावेज़ में निर्यात किए गए दृश्य की y स्थिति।                                    |
+| `width`            | `Number`  | मौजूदा व्यूपोर्ट की चौड़ाई | पिक्सेल में आउटपुट की चौड़ाई।                                                      |
+| `height`           | `Number`  | मौजूदा व्यूपोर्ट की ऊँचाई  | पिक्सेल में आउटपुट की ऊँचाई।                                                       |
+| `scale`            | `Number`  | मौजूदा ज़ूम                | निर्यात के लिए इस्तेमाल होने वाला कैमरे का ज़ूम।                                   |
+| `rotation`         | `Number`  | मौजूदा घुमाव               | रेडियन में कैमरे का घुमाव।                                                         |
+| `padding`          | `Object`  | सभी ओर `0`                 | `top`, `right`, `bottom` और `left` फ़ील्ड से आउटपुट में जोड़े गए अतिरिक्त पिक्सेल। |
+| `renderBackground` | `Boolean` | `true`                     | दस्तावेज़ की पृष्ठभूमि शामिल करनी है या नहीं।                                      |
+
+लौटाया गया मान: `String` (Base64 में एन्कोड की गई इमेज)
 
 ### renderSVG
 
-> The `renderSVG` method renders the document to a svg image.
+> `renderSVG` मेथड दस्तावेज़ को SVG इमेज के रूप में रेंडर करता है।
 
-It accepts the same optional view parameters as `render`. Omitting them exports
-the current visible canvas view; explicitly setting an identity camera exports
-from the document origin.
+इसमें भी `render` वाले वैकल्पिक दृश्य पैरामीटर इस्तेमाल होते हैं। इन्हें छोड़ने पर कैनवस का मौजूदा दृश्य निर्यात होता है।
+कैमरे को स्पष्ट रूप से इकाई रूपांतरण पर सेट करने से निर्यात
+दस्तावेज़ के मूल बिंदु से शुरू होता है।
 
-Parameters:
+पैरामीटर:
 
-| Parameter          | प्रकार    | Default                 | विवरण                                                                                       |
-| ------------------ | --------- | ----------------------- | ------------------------------------------------------------------------------------------- |
-| `x`                | `Number`  | Current view x          | Document x position of the exported view.                                   |
-| `y`                | `Number`  | Current view y          | Document y position of the exported view.                                   |
-| `width`            | `Number`  | Current viewport width  | Output width in pixels.                                                     |
-| `height`           | `Number`  | Current viewport height | Output height in pixels.                                                    |
-| `scale`            | `Number`  | Current zoom            | Camera zoom used for the export.                                            |
-| `rotation`         | `Number`  | Current rotation        | Camera rotation in radians.                                                 |
-| `padding`          | `Object`  | All sides `0`           | Extra output pixels added with `top`, `right`, `bottom`, and `left` fields. |
-| `renderBackground` | `Boolean` | `true`                  | Whether to include the document background.                                 |
+| पैरामीटर           | प्रकार    | डिफ़ॉल्ट                   | विवरण                                                                              |
+| ------------------ | --------- | -------------------------- | ---------------------------------------------------------------------------------- |
+| `x`                | `Number`  | मौजूदा दृश्य का x          | दस्तावेज़ में निर्यात किए गए दृश्य की x स्थिति।                                    |
+| `y`                | `Number`  | मौजूदा दृश्य का y          | दस्तावेज़ में निर्यात किए गए दृश्य की y स्थिति।                                    |
+| `width`            | `Number`  | मौजूदा व्यूपोर्ट की चौड़ाई | पिक्सेल में आउटपुट की चौड़ाई।                                                      |
+| `height`           | `Number`  | मौजूदा व्यूपोर्ट की ऊँचाई  | पिक्सेल में आउटपुट की ऊँचाई।                                                       |
+| `scale`            | `Number`  | मौजूदा ज़ूम                | निर्यात के लिए इस्तेमाल होने वाला कैमरे का ज़ूम।                                   |
+| `rotation`         | `Number`  | मौजूदा घुमाव               | रेडियन में कैमरे का घुमाव।                                                         |
+| `padding`          | `Object`  | सभी ओर `0`                 | `top`, `right`, `bottom` और `left` फ़ील्ड से आउटपुट में जोड़े गए अतिरिक्त पिक्सेल। |
+| `renderBackground` | `Boolean` | `true`                     | दस्तावेज़ की पृष्ठभूमि शामिल करनी है या नहीं।                                      |
 
-Returns: `String` (SVG)
+लौटाता है: `String` (SVG)

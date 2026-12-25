@@ -1,26 +1,26 @@
 ---
-title: Laser tool
+title: Nástroj «Laser»
 ---
 
-With this tool you can draw on this paper temporarily. Po nějaké době se rýsuje pryč.
-Add a new drawing to the paper to cancel the previous laser stroke.
+Tímto nástrojem můžete na papír kreslit dočasné tahy. Po nějaké době se rýsuje pryč.
+Novým tahem na papíře zrušíte předchozí laserový tah.
 
-For marks that should remain in the document, use the [Pen tool](../pen/) instead.
+Pro trvalé tahy v dokumentu použijte [tužku](../pen/).
 
 ## Konfigurace
 
-|            Majetek |       Výchozí       | Popis                                                                                                                 |
-| -----------------: | :-----------------: | :-------------------------------------------------------------------------------------------------------------------- |
-|              Barva |       Červená       | The color that will be drawn.                                                                         |
-|              Šířka |          5          | The width of the stroke.                                                                              |
-|         Ztenčování | 0.4 | The effect of pressure on the stroke size. Set it to `0` for a constant stroke width. |
-|        Doba trvání |          5          | The duration in seconds that the drawing will stay visible.                                           |
-| Doba trvání skrytí | 0.5 | How long the laser stroke takes to disappear.                                                         |
-|            Animace |         Fade        | The animation used when the laser stroke disappears.                                                  |
+|            Majetek |        Výchozí       | Popis                                                                                                  |
+| -----------------: | :------------------: | :----------------------------------------------------------------------------------------------------- |
+|              Barva |        Červená       | Barva kreslení.                                                                        |
+|         Šířka tahu |           5          | Šířka.                                                                                 |
+|         Ztenčování |  0.4 | Vliv přítlaku na šířku tahu. Hodnotou `0` nastavíte stálou šířku tahu. |
+|        Doba trvání |           5          | Doba viditelnosti kresby v sekundách.                                                  |
+| Doba trvání skrytí |  0.5 | Za jak dlouho laserový tah zmizí.                                                      |
+|            Animace | Prolnutí do ztracena | Animace při zmizení laserového tahu.                                                   |
 
-## Animation modes
+## Režimy animace
 
-|  Mode | Popis                                                               |
-| ----: | :------------------------------------------------------------------ |
-|  Fade | The stroke fades out after the duration has passed. |
-| Cesta | The stroke disappears along the drawn path.         |
+|                Režim | Popis                                                             |
+| -------------------: | :---------------------------------------------------------------- |
+| Prolnutí do ztracena | Po uplynutí nastavené doby tah postupně vybledne. |
+|                Cesta | Tah mizí podél nakreslené cesty.                  |

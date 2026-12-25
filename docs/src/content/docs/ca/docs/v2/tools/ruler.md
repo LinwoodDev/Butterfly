@@ -1,23 +1,23 @@
 ---
-title: Ruler tool
+title: Regle
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 Eina activable]
 
-This is a special tool.
-You can't select it and it gets toggled if you click on it.
+És una eina especial.
+No es pot seleccionar. Feu-hi clic per activar-la o desactivar-la.
 
 :::
 
-Click the Ruler tool to show a ruler over the canvas; click it again to hide it. When the pointer is over the ruler, drawing input snaps to the nearer ruler edge. This makes it easier to draw a straight line with another drawing tool.
+Feu clic al regle per mostrar-lo sobre el llenç i torneu-hi a fer clic per amagar-lo. Quan el punter és sobre el regle, el traç s’ajusta a la vora més propera. Això facilita traçar rectes amb una altra eina de dibuix.
 
-Drag the ruler to move it. Rotate it with a touch gesture or with the secondary mouse button while dragging. The angle control in the ruler's properties lets you enter an exact rotation. Rotation snaps near quarter turns to help align the ruler horizontally or vertically.
+Arrossegueu el regle per moure’l. Gireu-lo amb un gest tàctil o arrossegant-lo amb el botó secundari del ratolí. A les propietats del regle podeu introduir un angle de rotació exacte. El regle s’ajusta a cada quart de volta per facilitar l’alineació horitzontal o vertical.
 
-## Configuration
+## Configuració
 
-| Property   | Default      | Descripció                                                                |
-| ---------- | ------------ | ------------------------------------------------------------------------- |
-| Mida       | 100          | The ruler's height.                                       |
-| Fons       | No establert | Fill color of the ruler; uses the theme when unset.       |
-| Primer pla | No establert | Color of the ruler marks; chosen for contrast when unset. |
-| Angle      | 0°           | Runtime angle control shown while the ruler is active.    |
+| Propietat  | Valor per defecte | Descripció                                                                                                  |
+| ---------- | ----------------- | ----------------------------------------------------------------------------------------------------------- |
+| Mida       | 100               | L’alçada del regle.                                                                         |
+| Fons       | No establert      | Color de farciment del regle. Per defecte s’utilitza el del tema.           |
+| Primer pla | No establert      | Color de les marques del regle. Per defecte es tria un color que contrasti. |
+| Angle      | 0°                | Control de l’angle que apareix mentre el regle està actiu.                                  |

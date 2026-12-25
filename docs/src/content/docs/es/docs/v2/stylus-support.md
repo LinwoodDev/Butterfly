@@ -1,42 +1,42 @@
 ---
-title: Soporte de Stylus
+title: Compatibilidad con lápices ópticos
 ---
 
-This page collects the current stylus-input behavior in Butterfly.
+Esta página describe el funcionamiento actual del lápiz óptico en Butterfly.
 
-## Supported platforms
+## Plataformas compatibles
 
-- **Android / mobile:** Stylus input works best and is the main supported path today.
-- **Desktop (Linux):** Stylus input is currently limited by Flutter input support.
-- **Web:** Often a good fallback when desktop stylus behavior is inconsistent.
+- **Android y dispositivos móviles** – El lápiz óptico funciona mejor en estas plataformas, que cuentan con la compatibilidad más completa.
+- **Escritorio (Linux)** – La gestión de entradas de Flutter limita por ahora el uso del lápiz óptico.
+- **Web** – La versión web suele ser una buena alternativa si el lápiz óptico falla en el escritorio.
 
-## Stylus-related settings
+## Ajustes del lápiz óptico
 
-You can find stylus-related options in **Settings → Input → Stylus**:
+Encontrarás las opciones en **Ajustes → Dispositivos de entrada → Lápiz óptico**.
 
-See [Settings](../settings/#inputs-and-view) for the other input and view controls.
+Consulta [Ajustes](../settings/#inputs-and-view) para conocer las demás opciones de entrada y visualización.
 
-- **Stylus-only input** (changed in 2.5): helps avoid accidental finger/touch drawing when using a stylus.
-- **Stylus-only toggle on stylus detection:** when a stylus is detected, a quick Stylus-only toggle is activated; you can still disable it in **Settings → Input → Stylus**.
-- **Ignore pressure:** useful when pressure data is unreliable. This is set to help with cases where Firefox reports incorrect pressure on first input.
-- **Input test:** lets you verify what pointer/stylus events your device is currently reporting.
+- **Solo lápiz óptico** (modificado en la versión 2.5) evita los trazos involuntarios con los dedos mientras usas el lápiz.
+- **Mostrar el interruptor de solo lápiz óptico** – Al detectar el lápiz aparece un interruptor para activar este modo rápidamente. Puedes desactivarlo en **Ajustes → Dispositivos de entrada → Lápiz óptico**.
+- **Ignorar presión** es útil cuando las lecturas de presión son poco fiables. Por ejemplo, este ajuste ayuda cuando Firefox indica una presión incorrecta en el primer contacto.
+- La **prueba de puntero** permite ver qué eventos del puntero o del lápiz comunica tu dispositivo.
 
-## Stylus shortcuts and pointer test
+## Atajos del lápiz óptico y prueba de puntero
 
-Butterfly supports stylus shortcuts (button mappings can vary by device/OS). If shortcuts do not behave as expected, open **Input test** first and check button values:
+Butterfly admite atajos del lápiz óptico. La asignación de botones depende del dispositivo y del sistema operativo. Si los atajos no funcionan como esperas, abre primero la **prueba de puntero** y comprueba los valores de los botones.
 
-You can assign the buttons to [tool activators and document actions](../shortcuts/#tool-activators).
+Puedes asignar los botones a la [activación de herramientas y las acciones del documento](../shortcuts/#tool-activators).
 
-- **Primary button** commonly appears as `10` (`2`)
-- **Secondary button** commonly appears as `100` (`4`) or `100000` (`32`)
+- El **botón principal** suele aparecer como `10` (`2`).
+- El **botón secundario** suele aparecer como `100` (`4`) o `100000` (`32`).
 
-These values are bit mappings from pointer button flags.
+Estos valores representan los bits asignados a cada botón del dispositivo apuntador.
 
-## Known framework limitations
+## Limitaciones conocidas de Flutter
 
-Some stylus issues come from Flutter input handling rather than Butterfly directly.
+Algunos problemas con el lápiz óptico se deben al modo en que Flutter procesa las entradas.
 
-- Android S-Pen tracking issue: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846)
-- Linux stylus issue: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
+- Problema de seguimiento del S Pen en Android – [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846)
+- Problema con el lápiz óptico en Linux – [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
 
-If your setup is affected, please still report it in Butterfly issues with your platform, device model, and app version.
+Si te afecta, informa también del problema en el registro de incidencias de Butterfly e indica la plataforma, el modelo de dispositivo y la versión de la aplicación.

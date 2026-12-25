@@ -37,13 +37,13 @@
   "@save": {
     "description": "Save action"
   },
-  "zoom": "Εστίαση",
+  "zoom": "Ζουμ",
   "@zoom": {
     "description": "Zoom action or level"
   },
   "zoomIn": "Μεγέθυνση",
   "zoomOut": "Σμίκρυνση",
-  "resetZoom": "Reset zoom",
+  "resetZoom": "Επαναφορά ζουμ",
   "calibratedZoom": "Βαθμονομημένη μεγέθυνση",
   "calibratedZoomDescription": "Χρησιμοποιήστε τη βαθμονόμηση οθόνης έτσι ώστε το 100% ζουμ να ταιριάζει με το τυπωμένο μέγεθος του εγγράφου.",
   "calibrateDisplay": "Βαθμονόμηση οθόνης",
@@ -60,7 +60,7 @@
   "physicalPixelDensity": "Φυσική πυκνότητα εικονοστοιχείων",
   "devicePixelRatio": "Αναλογία εικονοστοιχείων συσκευής",
   "displayCalibrationSettingsDescription": "Ταιριάξτε ένα γνωστό μήκος, μετρήστε μια αναφορά ή εισάγετε PPI. Αποθηκεύτηκε για αυτή την οθόνη και κλιμάκωση. Αναβαθμίστε μετά την αλλαγή οθόνης.",
-  "strokeWidth": "Πλάτος περιγράμματος",
+  "strokeWidth": "Πλάτος πινελιάς",
   "strokeStyle": "Στυλ πινελιάς",
   "dashLength": "Μήκος παύλας",
   "gapLength": "Μήκος κενού",
@@ -70,12 +70,12 @@
   "@pen": {
     "description": "Pen tool"
   },
-  "invertedPen": "Ανεστραμμένη Γραφίδα",
-  "eraser": "Eraser",
+  "invertedPen": "Ανεστραμμένη γραφίδα",
+  "eraser": "Γόμα",
   "@eraser": {
     "description": "Eraser tool"
   },
-  "stroke": "Εγκεφαλικό",
+  "stroke": "Πινελιά",
   "label": "Ετικέτα",
   "@label": {
     "description": "Label tool"
@@ -107,7 +107,7 @@
   "@size": {
     "description": "Size property"
   },
-  "width": "Width",
+  "width": "Πλάτος",
   "@width": {
     "description": "Width property"
   },
@@ -136,7 +136,7 @@
   "systemLocale": "Τοπική ρύθμιση συστήματος",
   "information": "Πληροφορίες",
   "license": "Άδεια",
-  "imprint": "Αποτύπωμα",
+  "imprint": "Στοιχεία εκδότη",
   "privacypolicy": "Πολιτική απορρήτου",
   "sourceCode": "Πηγαίος κώδικας",
   "documentation": "Τεκμηρίωση",
@@ -160,7 +160,7 @@
     "description": "Remove action"
   },
   "removeConfirm": "Θέλετε πραγματικά να το αφαιρέσετε αυτό?",
-  "resetPalette": "Reset palette",
+  "resetPalette": "Επαναφορά παλέτας",
   "custom": "Προσαρμοσμένο",
   "@custom": {
     "description": "Custom value"
@@ -174,14 +174,14 @@
   "@style": {
     "description": "Style property"
   },
-  "solid": "Solid",
+  "solid": "Συμπαγές",
   "solidColor": "Συμπαγές χρώμα",
   "gradient": "Διαβάθμιση",
   "gradientType": "Τύπος διαβάθμισης",
   "linear": "Γραμμικό",
-  "radial": "Radial",
-  "tint": "Tint",
-  "blur": "Blur",
+  "radial": "Ακτινικό",
+  "tint": "Απόχρωση",
+  "blur": "Θόλωση",
   "double": "Διπλό",
   "dotted": "Διακεκομμένη",
   "dottedDark": "Διακεκομμένο σκούρο",
@@ -189,8 +189,8 @@
   "wavy": "Κυματιστό",
   "fontWeight": "Βάρος γραμματοσειράς",
   "normal": "Κανονικό",
-  "bold": "Bold",
-  "italic": "Italic",
+  "bold": "Έντονα",
+  "italic": "Πλάγια",
   "clipboard": "Πρόχειρο",
   "file": "Αρχείο",
   "@file": {
@@ -205,7 +205,7 @@
     "description": "Share action"
   },
   "spacing": "Απόσταση",
-  "padding": "Padding",
+  "padding": "Εσωτερικό περιθώριο",
   "@padding": {
     "description": "Padding around an exported image"
   },
@@ -259,7 +259,7 @@
     }
   },
   "waypoints": "Σημεία",
-  "origin": "Καταγωγή",
+  "origin": "Αρχή των αξόνων",
   "@origin": {
     "description": "Origin point"
   },
@@ -273,7 +273,7 @@
   "shiftKey": "Shift",
   "altKey": "Alt",
   "copyVersion": "Αντιγραφή έκδοσης",
-  "input": "Input",
+  "input": "Εισαγωγή",
   "@input": {
     "description": "Input settings"
   },
@@ -306,7 +306,7 @@
     }
   },
   "rename": "Μετονομασία",
-  "duplicate": "Duplicate",
+  "duplicate": "Δημιουργία αντιγράφου",
   "hand": "Χέρι",
   "@hand": {
     "description": "Hand tool"
@@ -339,7 +339,7 @@
     "description": "Delay property"
   },
   "defaultLayer": "Προεπιλεγμένο επίπεδο",
-  "layer": "Στρώμα",
+  "layer": "Επίπεδο",
   "@layer": {
     "description": "Layer object"
   },
@@ -432,7 +432,7 @@
   },
   "reallyReplace": "Θέλετε πραγματικά να αντικαταστήσετε το πρότυπο? Αυτή η λειτουργία δεν μπορεί να αναιρεθεί!",
   "defaultTemplate": "Προεπιλεγμένο πρότυπο",
-  "insert": "Insert",
+  "insert": "Εισαγωγή",
   "@insert": {
     "description": "Insert action"
   },
@@ -445,12 +445,12 @@
   "printout": "Εκτύπωση",
   "selectCamera": "Επιλογή κάμερας",
   "changeDocumentPath": "Αλλαγή διαδρομής εγγράφου",
-  "deleteWholeStroke": "Διαγραφή ολόκληρου του κτυπήματος",
+  "deleteWholeStroke": "Διαγραφή ολόκληρης της πινελιάς",
   "alpha": "Άλφα",
   "@alpha": {
     "description": "Alpha channel"
   },
-  "area": "Ζώνη",
+  "area": "Περιοχή",
   "@area": {
     "description": "Area object"
   },
@@ -478,7 +478,7 @@
   "@text": {
     "description": "Text tool"
   },
-  "welcome": "Hey, this is Linwood Butterfly {codeName}",
+  "welcome": "Καλώς ήρθατε στο Linwood Butterfly {codeName}!",
   "@welcome": {
     "placeholders": {
       "codeName": {
@@ -545,7 +545,7 @@
     "description": "PDF format"
   },
   "importPdf": "Εισαγωγή PDF",
-  "pdfImportSelectionCount": "{total, plural, =1{{selected} από 1 σελίδα επέλεξε} other{{selected} από {total} Οι σελίδες επέλεξαν}}",
+  "pdfImportSelectionCount": "{total, plural, =1{Επιλεγμένες σελίδες: {selected} από 1} other{Επιλεγμένες σελίδες: {selected} από {total}}}",
   "@pdfImportSelectionCount": {
     "description": "Number of selected pages out of the total in the PDF import dialog",
     "placeholders": {
@@ -591,6 +591,15 @@
   "invertSelection": "Αντιστροφή επιλογής",
   "errorWhileImporting": "Σφάλμα κατά την εισαγωγή",
   "errorWhileImportingContent": "Παρουσιάστηκε σφάλμα κατά την εισαγωγή του αρχείου",
+  "noteNotFound": "Δεν βρέθηκε η σημείωση «{path}».",
+  "@noteNotFound": {
+    "placeholders": {
+      "path": {
+        "type": "String",
+        "example": "Notes/Meeting.bfly"
+      }
+    }
+  },
   "showDetails": "Εμφάνιση λεπτομερειών",
   "hideDetails": "Απόκρυψη λεπτομερειών",
   "error": "Σφάλμα",
@@ -618,7 +627,7 @@
   "connectionPasswordDescription": "Χρησιμοποιήστε τον κωδικό πρόσβασης WebDAV ή έναν κωδικό εφαρμογής από τον πάροχό σας. Για το Nextcloud, ανοίξτε τις Προσωπικές ρυθμίσεις → Ασφάλεια, δημιουργήστε έναν κωδικό πρόσβασης εφαρμογής που ονομάζεται Butterfly, και επικολλήστε τον εδώ.",
   "connectionSyncRootDescription": "Κρατήστε ολόκληρο τον κατάλογο εγγράφων εκτός σύνδεσης, συμπεριλαμβανομένων των υποφακέλων του. Για παράδειγμα, ενεργοποιήστε αυτό για να έχετε πρόσβαση σε όλες τις σημειώσεις σας χωρίς σύνδεση στο διαδίκτυο.",
   "deleteConnection": "Διαγραφή σύνδεσης",
-  "deleteConnectionDescription": "Αφαιρέστε τη σύνδεση \"{name}\" από το Butterfly? Τα αρχεία που είναι αποθηκευμένα σε αυτή τη σύνδεση δεν θα διαγραφούν.",
+  "deleteConnectionDescription": "Να αφαιρεθεί η σύνδεση «{name}» από το Butterfly; Τα αρχεία που έχουν αποθηκευτεί εκεί δεν θα διαγραφούν.",
   "@deleteConnectionDescription": {
     "placeholders": {
       "name": {
@@ -628,12 +637,15 @@
   },
   "connect": "Σύνδεση",
   "username": "Όνομα Χρήστη",
+  "encryptedArchive": "Κρυπτογραφημένο αρχείο ZIP",
+  "incorrectPassword": "Λάθος κωδικός πρόσβασης. Δοκιμάστε ξανά.",
+  "incorrectArchivePassword": "Λάθος κωδικός πρόσβασης για το αρχείο ZIP. Δοκιμάστε ξανά.",
   "password": "Κωδικός",
   "authenticationPassword": "Κωδικός ταυτοποίησης",
   "documentEncryptionPassword": "Κωδικός πρόσβασης κρυπτογράφησης εγγράφου",
-  "documentEncryptionPasswordDescription": "Choose a separate password to encrypt documents created in this connection. Use the same password on your other devices to open them. Leave empty to keep new documents unencrypted.\n\nExample: use a passphrase you can keep in your password manager.",
+  "documentEncryptionPasswordDescription": "Επιλέξτε ξεχωριστό κωδικό πρόσβασης για την κρυπτογράφηση των εγγράφων που δημιουργείτε σε αυτή τη σύνδεση. Για να τα ανοίξετε σε άλλες συσκευές, χρησιμοποιήστε τον ίδιο κωδικό. Αφήστε το πεδίο κενό αν δεν θέλετε να κρυπτογραφούνται τα νέα έγγραφα.\n\nΠαράδειγμα: χρησιμοποιήστε μια συνθηματική φράση που μπορείτε να αποθηκεύσετε στη διαχείριση κωδικών πρόσβασης.",
   "documentEncryptionEnabled": "Ενεργοποίηση κρυπτογράφησης εγγράφου",
-  "reauthenticate": "Reauthenticate",
+  "reauthenticate": "Νέα σύνδεση",
   "addDocumentEncryptionPassword": "Προσθήκη κωδικού πρόσβασης κρυπτογράφησης εγγράφου",
   "changeDocumentEncryptionPassword": "Αλλαγή κωδικού πρόσβασης κρυπτογράφησης εγγράφου",
   "webNotSupported": "Το Web δεν υποστηρίζεται",
@@ -668,7 +680,7 @@
   "@stable": {
     "description": "Release channel"
   },
-  "nightly": "Νυχτερινή",
+  "nightly": "Νυχτερινή έκδοση",
   "@nightly": {
     "description": "Release channel"
   },
@@ -708,7 +720,7 @@
   "verticalBorder": "Κάθετο όριο",
   "rowHeight": "Ύψος γραμμής",
   "columnWidth": "Πλάτος στήλης",
-  "border": "Border",
+  "border": "Περίγραμμα",
   "circle": "Κύκλος",
   "@circle": {
     "description": "Shape type"
@@ -725,7 +737,7 @@
   "@line": {
     "description": "Shape type"
   },
-  "cornerRadius": "Corner radius",
+  "cornerRadius": "Ακτίνα γωνίας",
   "topLeft": "Πάνω αριστερά",
   "topRight": "Πάνω δεξιά",
   "bottomLeft": "Κάτω αριστερά",
@@ -778,8 +790,8 @@
   },
   "folderSynced": "Ο φάκελος συγχρονίστηκε",
   "syncRootDirectory": "Συγχρονισμός ριζικού καταλόγου",
-  "stylus": "Stylus",
-  "penOnlyInput": "Stylus only input",
+  "stylus": "Γραφίδα",
+  "penOnlyInput": "Εισαγωγή μόνο με γραφίδα",
   "@penOnlyInput": {
     "description": "Setting to enable stylus only input mode"
   },
@@ -789,23 +801,23 @@
   "automatic": "Αυτόματο",
   "alwaysOn": "Πάντα ενεργό",
   "alwaysOff": "Πάντα ανενεργό",
-  "showPenOnlyToggle": "Εμφάνιση εναλλαγής μόνο γραφίδας",
+  "showPenOnlyToggle": "Εμφάνιση διακόπτη «Μόνο γραφίδα»",
   "@showPenOnlyToggle": {
     "description": "Setting to show stylus only toggle button when stylus is detected"
   },
-  "inputGestures": "Input gestures",
+  "inputGestures": "Χειρονομίες",
   "inputGesturesDescription": "Σας επιτρέπει να μετακινήσετε και να μεγεθύνετε τον καμβά με χειρονομίες αφής, ακόμα και όταν ένα εργαλείο σχεδίασης είναι επιλεγμένο.",
   "nativeTitleBar": "Εγγενής γραμμή τίτλου",
-  "mode": "Mode",
+  "mode": "Λειτουργία",
   "syncMode": "Λειτουργία συγχρονισμού",
   "connection": "Σύνδεση",
   "always": "Πάντα",
   "@always": {
     "description": "Frequency"
   },
-  "noMobile": "Χωρίς κινητό",
+  "noMobile": "Χωρίς δεδομένα κινητής τηλεφωνίας",
   "syncModeAlwaysDescription": "Συγχρονισμός απομακρυσμένων αρχείων αυτόματα κάθε φορά που αλλάζουν.",
-  "syncModeNoMobileDescription": "Αυτόματος συγχρονισμός εκτός από τις κινητές συσκευές, οι οποίες μπορούν να μειώσουν τη χρήση δεδομένων κινητής τηλεφωνίας.",
+  "syncModeNoMobileDescription": "Συγχρονίζει αυτόματα, εκτός αν χρησιμοποιείτε δεδομένα κινητής τηλεφωνίας.",
   "manual": "Χειροκίνητα",
   "@manual": {
     "description": "Manual mode"
@@ -829,7 +841,7 @@
   "@pin": {
     "description": "Pin action"
   },
-  "unpin": "Unpin",
+  "unpin": "Ξεκαρφίτσωμα",
   "@unpin": {
     "description": "Pin action"
   },
@@ -837,7 +849,7 @@
   "@element": {
     "description": "Element object"
   },
-  "painter": "Ζωγράφος",
+  "painter": "Εργαλείο σχεδίασης",
   "@painter": {
     "description": "Painter object"
   },
@@ -874,7 +886,7 @@
     }
   },
   "startInFullScreen": "Έναρξη σε πλήρη οθόνη",
-  "inputs": "Inputs",
+  "inputs": "Μέθοδοι εισαγωγής",
   "@inputs": {
     "description": "Input settings"
   },
@@ -886,13 +898,13 @@
   "@touch": {
     "description": "Input device"
   },
-  "keyboard": "Keyboard",
+  "keyboard": "Πληκτρολόγιο",
   "@keyboard": {
     "description": "Input device"
   },
   "shortcuts": "Συντομεύσεις",
   "repeatedTapShortcuts": "Διπλές και τριπλές βρύσες",
-  "repeatedTapShortcutsDescription": "Η ανάθεση οποιασδήποτε συντόμευσης σε αυτή την ενότητα μπορεί να καθυστερήσει τις κανονικές βρύσες και την έναρξη σχεδίασης για την αντίστοιχη είσοδό της, ενώ η πεταλούδα ελέγχει για περισσότερες βρύσες. Η μετακίνηση αρκετά μακριά συνεχίζει την κανονική είσοδο χωρίς αναμονή για το χρονικό όριο λήψης. Ορίστε και τις δύο διπλές και τριπλές πατήσεις συντομεύσεις για αυτή την είσοδο σε Καμία για να καταργήσετε αυτή την καθυστέρηση.",
+  "repeatedTapShortcutsDescription": "Αν ορίσετε μια συντόμευση εδώ, το Butterfly περιμένει επιπλέον πατήματα. Έτσι μπορεί να καθυστερήσει το απλό πάτημα ή η έναρξη της σχεδίασης με το συγκεκριμένο μέσο εισαγωγής. Με αρκετή κίνηση η αναμονή σταματά. Για να καταργήσετε την καθυστέρηση, επιλέξτε «Κανένα» για το διπλό και το τριπλό πάτημα.",
   "middle": "Μεσαία",
   "@middle": {
     "description": "Mouse button"
@@ -901,7 +913,7 @@
   "@first": {
     "description": "Mouse button"
   },
-  "second": "Δευτερόλεπτο",
+  "second": "Δεύτερη",
   "@second": {
     "description": "Mouse button"
   },
@@ -911,7 +923,7 @@
   "handToolDescription": "Σύρετε για να μετακινηθείτε στον καμβά",
   "toolOnToolbar": "Συγκεκριμένο εργαλείο στη γραμμή εργαλείων",
   "toolOnToolbarDescription": "Χρησιμοποιήστε το εργαλείο στην καθορισμένη θέση στη γραμμή εργαλείων, ξεκινώντας από τα αριστερά",
-  "toolOnToolbarShort": "Toolbar Position: {display_position}",
+  "toolOnToolbarShort": "Θέση στη γραμμή εργαλείων: {display_position}",
   "@toolOnToolbarShort": {
     "placeholders": {
       "display_position": {
@@ -929,7 +941,7 @@
   "@grid": {
     "description": "Helper tool"
   },
-  "ruler": "Κανόνας",
+  "ruler": "Χάρακας",
   "@ruler": {
     "description": "Helper tool"
   },
@@ -971,7 +983,7 @@
   "components": "Συστατικά",
   "waypoint": "Σημείο Πορείας",
   "actions": "Ενέργειες",
-  "painters": "Ζωγράφοι",
+  "painters": "Εργαλεία σχεδίασης",
   "breakingChangesTitle": "Σπάζοντας τις αλλαγές",
   "breakingChangesMessage": "Υπάρχουν αλλαγές σε αυτήν την έκδοση. Παρακαλώ διαβάστε το αρχείο αλλαγών πριν από την ενημέρωση. Η τρέχουσα έκδοση του αρχείου είναι {version}, η νέα έκδοση είναι {newVersion}.",
   "@breakingChangesMessage": {
@@ -986,17 +998,17 @@
       }
     }
   },
-  "styles": "Styles",
+  "styles": "Στυλ",
   "@styles": {
     "description": "Styles list"
   },
   "paragraph": "Παράγραφος",
   "fontFamily": "Οικογένεια γραμματοσειρών",
   "smoothing": "Εξομάλυνση",
-  "streamline": "Ροή",
+  "streamline": "Σταθεροποίηση πινελιάς",
   "presentation": "Παρουσίαση",
   "simple": "Απλό",
-  "createPresentation": "Create presentation",
+  "createPresentation": "Δημιουργία παρουσίασης",
   "addSlide": "Προσθήκη νέου σλάιντ",
   "updateSlide": "Ενημέρωση διαφάνειας",
   "deleteSlide": "Διαγραφή διαφάνειας",
@@ -1010,13 +1022,13 @@
       }
     }
   },
-  "configureKeyframe": "Configure keyframe",
+  "configureKeyframe": "Ρύθμιση καρέ-κλειδιού",
   "addKeyframe": "Προσθήκη πλαισίου κλειδιού εδώ",
   "updateKeyframe": "Ενημέρωση από την τρέχουσα κάμερα",
   "deleteKeyframe": "Διαγραφή πλαισίου κλειδιού",
   "markAsSlide": "Σήμανση ως σλάιντ",
   "removeSlideMarker": "Αφαίρεση δείκτη σλάιντ",
-  "frameValue": "Frame {frame}",
+  "frameValue": "Καρέ {frame}",
   "@frameValue": {
     "placeholders": {
       "frame": {
@@ -1024,7 +1036,7 @@
       }
     }
   },
-  "keyframeAtFrame": "Keyframe · Frame {frame}",
+  "keyframeAtFrame": "Καρέ-κλειδί · Καρέ {frame}",
   "@keyframeAtFrame": {
     "placeholders": {
       "frame": {
@@ -1058,7 +1070,7 @@
   "clearStyle": "Καθαρισμός στυλ",
   "unknownImportType": "Άγνωστος τύπος εισαγωγής",
   "sureImportTemplate": "Είστε βέβαιοι ότι θέλετε να εισαγάγετε το πρότυπο?",
-  "frame": "Frame",
+  "frame": "Καρέ",
   "@frame": {
     "description": "Frame object"
   },
@@ -1084,10 +1096,10 @@
   "exitPresentationDescription": "Πατήστε το πλήκτρο διαφυγής ή σαρώστε προς τα κάτω για να βγείτε από την παρουσίαση",
   "pausePresentation": "Παύση παρουσίασης",
   "pausePresentationDescription": "Πατήστε την οθόνη ή πατήστε το πλήκτρο διαστήματος για παύση ή συνέχιση της παρουσίασης",
-  "keyframe": "Keyframe",
+  "keyframe": "Καρέ-κλειδί",
   "endOfPresentation": "Έχετε φτάσει στο τέλος της παρουσίασης",
   "startOfPresentation": "Έχετε φτάσει στην αρχή της παρουσίασης",
-  "palettes": "Palettes",
+  "palettes": "Παλέτες",
   "headline": "Επικεφαλίδα {index}",
   "@headline": {
     "placeholders": {
@@ -1127,9 +1139,10 @@
     "description": "Files list"
   },
   "sortBy": "Ταξινόμηση κατά",
+  "sortByName": "Ταξινόμηση κατά όνομα",
   "location": "Τοποθεσία",
   "whatsNew": "Τι νέο υπάρχει?",
-  "unstar": "Unstar",
+  "unstar": "Αφαίρεση από τα αγαπημένα",
   "star": "Αστέρι",
   "goUp": "Μετάβαση πάνω",
   "created": "Δημιουργήθηκε",
@@ -1208,7 +1221,7 @@
   "insertBefore": "Εισαγωγή πριν",
   "insertAfter": "Εισαγωγή μετά",
   "insertFirst": "Εισαγωγή πρώτα",
-  "insertLast": "Insert last",
+  "insertLast": "Εισαγωγή τελευταίου",
   "paste": "Επικόλληση",
   "@paste": {
     "description": "Clipboard action"
@@ -1276,9 +1289,9 @@
   "showCursor": "Εμφάνιση δρομέων συνεργατών",
   "showCursorDescription": "Δείτε πού δείχνουν άλλοι συνεργάτες στον καμβά.",
   "showTemporary": "Εμφάνιση ζωντανών προεπισκοπήσεων",
-  "showTemporaryDescription": "Δείτε τα εγκεφαλικά επεισόδια και τις αλλαγές των άλλων συνεργατών καθώς εργάζονται, πριν τελειώσουν. Μπορεί να επηρεάσει την απόδοση σε πιο αργές συσκευές ή συνδέσεις.",
-  "webRtc": "Web RTC",
-  "webSocket": "Υποδοχή Ιστού",
+  "showTemporaryDescription": "Δείτε τις πινελιές και τις αλλαγές των άλλων συνεργατών καθώς εργάζονται, πριν τις ολοκληρώσουν. Ενδέχεται να επηρεαστούν οι επιδόσεις σε πιο αργές συσκευές ή συνδέσεις.",
+  "webRtc": "WebRTC",
+  "webSocket": "WebSocket",
   "iceServer": "Εξυπηρετητής ICE",
   "port": "Θύρα",
   "@port": {
@@ -1354,7 +1367,7 @@
   "@dav": {
     "description": "WebDAV"
   },
-  "eyeDropper": "Σταγονόμετρο ματιών",
+  "eyeDropper": "Σταγονόμετρο χρώματος",
   "users": "Χρήστες",
   "@users": {
     "description": "Users list"
@@ -1369,7 +1382,7 @@
   "rootDirectorySpecifiedDescription": "Ο ριζικός κατάλογος έχει καθοριστεί. Όλες οι προχωρημένες διαδρομές καταλόγου θα είναι σχετικές με αυτόν τον κατάλογο. Κρατήστε τον κενό για να απενεργοποιήσετε αυτόν τον τύπο καταλόγου.",
   "rootDirectoryNotSpecifiedDescription": "Ο ριζικός κατάλογος δεν έχει καθοριστεί. Απαιτείται ένα όνομα. Όλες οι προχωρημένες διαδρομές καταλόγου θα είναι απόλυτες. Κρατήστε το κενό για να απενεργοποιήσετε αυτόν τον τύπο καταλόγου.",
   "unsecureConnectionTitle": "Μη ασφαλής σύνδεση",
-  "unsecureConnectionMessage": "The connection is not secure. This can be a security risk. Please only continue if you trust the connection. The sha1 fingerprint is {fingerprint}.",
+  "unsecureConnectionMessage": "Η σύνδεση δεν είναι ασφαλής. Συνεχίστε μόνο αν εμπιστεύεστε τη σύνδεση. Το αποτύπωμα SHA-1 είναι {fingerprint}.",
   "@unsecureConnectionMessage": {
     "placeholders": {
       "fingerprint": {
@@ -1383,7 +1396,7 @@
   "@zoomControl": {
     "description": "Show zoom controls in the canvas view"
   },
-  "showThumbnails": "Show thumbnails",
+  "showThumbnails": "Εμφάνιση μικρογραφιών",
   "@showThumbnails": {
     "description": "Show thumbnails for notes in the file list"
   },
@@ -1398,11 +1411,11 @@
   },
   "shouldANumber": "Αυτή η τιμή πρέπει να είναι έγκυρος αριθμός",
   "createAreas": "Δημιουργία περιοχών",
-  "autosave": "Autosave",
+  "autosave": "Αυτόματη αποθήκευση",
   "@autosave": {
     "description": "Choose how changes are saved"
   },
-  "invert": "Invert",
+  "invert": "Αντιστροφή",
   "@invert": {
     "description": "Invert action"
   },
@@ -1548,28 +1561,28 @@
   "radius": "Radius",
   "focalPoint": "Εστιακό σημείο",
   "useOffCenterStartPoint": "Χρήση ενός εκτός κέντρου σημείου εκκίνησης",
-  "focal": "Focal",
-  "focalRadius": "Focal radius",
+  "focal": "Εστία",
+  "focalRadius": "Ακτίνα εστίας",
   "colorStops": "Σταμάτημα χρώματος",
   "addStop": "Προσθήκη στάσης",
   "positionDependent": "Εξάρτηση από τη θέση",
   "flipHorizontal": "Οριζόντια αναστροφή",
   "flipVertical": "Κάθετη αναστροφή",
-  "grayscale": "Grayscale",
+  "grayscale": "Κλίμακα του γκρι",
   "moveOnGesture": "Μετακίνηση στη χειρονομία",
   "exportAllFiles": "Εξαγωγή όλων των αρχείων",
   "restoreSettingsFromFile": "Επαναφορά ρυθμίσεων από αρχείο",
   "resetAllSettings": "Επαναφορά όλων των ρυθμίσεων",
   "exportSettingsToFile": "Εξαγωγή ρυθμίσεων σε αρχείο",
-  "barcode": "Barcode",
+  "barcode": "Γραμμωτός κώδικας",
   "@barcode": {
     "description": "Barcode object"
   },
   "barcodeType": "Τύπος γραμμωτού κώδικα",
-  "qrCode": "QR Code",
-  "dataMatrix": "Πίνακας Δεδομένων",
+  "qrCode": "Κωδικός QR",
+  "dataMatrix": "Data Matrix",
   "code128": "Κωδικός 128",
-  "defaultUserName": "User {index}",
+  "defaultUserName": "Χρήστης {index}",
   "@defaultUserName": {
     "placeholders": {
       "index": {
@@ -1588,13 +1601,13 @@
   "selectComponent": "Επιλογή στοιχείου",
   "bundlePackInDocument": "Πακέτο πακέτου σε έγγραφο",
   "bundledPacksDescription": "Τα ομαδοποιημένα πακέτα περιλαμβάνονται στο έγγραφο και χρησιμοποιούνται μόνο για να μοιραστούν με το έγγραφο. Τα περιουσιακά στοιχεία μπορούν να χρησιμοποιηθούν στο έγγραφο μόνο αν είναι εγκατεστημένο το πακέτο. Τα πακέτα μπορούν να εγκατασταθούν κάνοντας κλικ πάνω τους.",
-  "fillAlpha": "Γέμισμα άλφα",
+  "fillAlpha": "Αδιαφάνεια γεμίσματος",
   "packagedFile": "Πακεταρισμένο αρχείο",
-  "rawFile": "Αρχείο Raw",
+  "rawFile": "Αρχείο κειμένου",
   "webSocketDescription": "Η συσκευή σας φιλοξενεί το διακομιστή, έτσι ώστε οι συνεργάτες να μπορούν να συμμετέχουν στο ίδιο δίκτυο ή οπουδήποτε αν προωθείτε τη θύρα στον δρομολογητή σας.",
-  "swampDescription": "Τα μηνύματά σας δρομολογούνται μέσω ενός ασφαλούς διακομιστή ρελέ με κρυπτογράφηση από άκρο σε άκρο. Απαιτείται μια διεύθυνση διακομιστή swamp για τη δημιουργία μιας συνεδρίας.",
-  "swampAccessToken": "Διακριτικό πρόσβασης βάλτου",
-  "swampTokenRequired": "Απαιτείται διακριτικό πρόσβασης swamp",
+  "swampDescription": "Τα μηνύματά σας μεταδίδονται μέσω ασφαλούς διακομιστή αναμετάδοσης με κρυπτογράφηση από άκρο σε άκρο. Για να δημιουργήσετε μια συνεδρία, χρειάζεστε τη διεύθυνση ενός διακομιστή Swamp.",
+  "swampAccessToken": "Διακριτικό πρόσβασης στο Swamp",
+  "swampTokenRequired": "Απαιτείται διακριτικό πρόσβασης στο Swamp",
   "swampRememberToken": "Απομνημόνευση διακριτικού για αυτόν τον διακομιστή",
   "swampTokenStorageFailed": "Δεν ήταν δυνατή η ενημέρωση του αποθηκευμένου διακριτικού πρόσβασης του Swamp",
   "createRawNote": "Δημιουργία ακατέργαστης σημείωσης",
@@ -1602,8 +1615,8 @@
   "@polygon": {
     "description": "Polygon shape"
   },
-  "finishShape": "Ολοκλήρωση σχήματος",
-  "submit": "Υποβολή",
+  "finishShape": "Κλείσιμο σχήματος",
+  "submit": "Επιβεβαίωση χωρίς κλείσιμο",
   "@submit": {
     "description": "Submit action"
   },
@@ -1642,7 +1655,7 @@
     "description": "Save status"
   },
   "pdfEmptyDescription": "Προς το παρόν δεν υπάρχουν περιοχές για εξαγωγή. Παρακαλώ επιλέξτε τουλάχιστον μία περιοχή χρησιμοποιώντας το κουμπί συν στην επάνω δεξιά γωνία ή προσθέστε όλες τις περιοχές από την τρέχουσα σελίδα ή από ολόκληρο το κείμενο παρακάτω.",
-  "densityMaximize": "Maximize",
+  "densityMaximize": "Μεγιστοποίηση",
   "@densityMaximize": {
     "description": "Density value"
   },
@@ -1665,7 +1678,7 @@
     "description": "Two elements swap their positions"
   },
   "hideFileExtension": "Απόκρυψη επέκτασης αρχείου",
-  "aspectRatioHint": "eg. 16:9 or 1.5",
+  "aspectRatioHint": "π.χ. 16:9 ή 1,5",
   "@aspectRatioHint": {
     "description": "Hint text for aspect ratio input"
   },
@@ -1678,10 +1691,10 @@
   "fullScreenShortcut": "Πλήρης οθόνη",
   "doublePressAction": "Ενέργεια διπλού πατήματος",
   "triplePressAction": "Ενέργεια τριπλού πατήματος",
-  "twoFingerTap": "Διπλό χτύπημα",
+  "twoFingerTap": "Πάτημα με δύο δάχτυλα",
   "threeFingerTap": "Πάτημα τριών δακτύλων",
   "longPress": "Παρατεταμένο πάτημα",
-  "toolNumber": "Tool {number}",
+  "toolNumber": "Εργαλείο {number}",
   "@toolNumber": {
     "placeholders": {
       "number": {
@@ -1708,7 +1721,7 @@
   "persistentStateCleanupInProgress": "Εκκαθάριση ...",
   "persistentStateDefaultLocks": "Προεπιλεγμένες κλειδαριές",
   "persistentStateDefaultLocksDescription": "Εφαρμογή αυτών των κλειδαριών όταν ένα έγγραφο δεν έχει αποθηκευμένη κατάσταση",
-  "persistentStateCleanupFeedback": "{locations, plural, =1{Καθαρίστηκε 1 θέση αποθήκευσης} other{Καθαρίστηκε {locations} θέσεις αποθήκευσης}}; {records, plural, =1{αφαιρέθηκε 1 εγγραφή} other{αφαιρέθηκε } other{ αφαιρέθηκε {records} καταγράφει}}.",
+  "persistentStateCleanupFeedback": "{locations, plural, =1{Εκκαθαρίστηκε 1 θέση αποθήκευσης} other{Εκκαθαρίστηκαν {locations} θέσεις αποθήκευσης}}. {records, plural, =1{Αφαιρέθηκε 1 εγγραφή} other{Αφαιρέθηκαν {records} εγγραφές}}.",
   "@persistentStateCleanupFeedback": {
     "placeholders": {
       "locations": {
@@ -1719,20 +1732,21 @@
       }
     }
   },
+  "webManualSaveDescription": "Στην εφαρμογή ιστού, αποθηκεύστε τις τοπικές σημειώσεις χειροκίνητα. Η αυτόματη αποθήκευση είναι απενεργοποιημένη επειδή η αποθήκευση μπορεί να διακόψει για λίγο την επεξεργασία.",
   "autosaveEnabledDescription": "Αποθηκεύει τις αλλαγές αυτόματα καθώς εργάζεστε.",
   "autosaveDelayedDescription": "Αποθηκεύει τις αλλαγές αυτόματα μετά την επιλεγμένη καθυστέρηση.",
   "autosaveShowButtonDescription": "Αποθηκεύει αυτόματα και κρατά το κουμπί αποθήκευσης ορατό.",
   "autosaveDisabledDescription": "Αποθηκεύει μόνο όταν χρησιμοποιείτε την εντολή αποθήκευσης.",
-  "hideCursorWhileDrawingDescription": "Κρύβει το δείκτη του ποντικιού ενώ σχεδιάζετε, έτσι ώστε να μην καλύπτει το εγκεφαλικό επεισόδιο σας.",
-  "onStartupHomeScreenDescription": "Ανοίγει την αρχική οθόνη όταν ξεκινά η πεταλούδα.",
-  "onStartupLastNoteDescription": "Ανοίγει ξανά την πιο πρόσφατα χρησιμοποιημένη σημείωση σας όταν ξεκινά η πεταλούδα.",
-  "onStartupNewNoteDescription": "Δημιουργεί μια νέα σημείωση όταν ξεκινά η πεταλούδα.",
+  "hideCursorWhileDrawingDescription": "Κρύβει τον δείκτη του ποντικιού όταν σχεδιάζετε, ώστε να μην καλύπτει την πινελιά σας.",
+  "onStartupHomeScreenDescription": "Εμφανίζει την αρχική οθόνη κατά την εκκίνηση του Butterfly.",
+  "onStartupLastNoteDescription": "Ανοίγει ξανά την τελευταία σημείωση που χρησιμοποιήσατε κατά την εκκίνηση του Butterfly.",
+  "onStartupNewNoteDescription": "Δημιουργεί μια νέα σημείωση κατά την εκκίνηση του Butterfly.",
   "floatingEditor": "Αιωρούμενος επεξεργαστής",
   "floatingEditorDescription": "Επιπλέει στον επεξεργαστή ελέγχου πάνω από τον καμβά σε μεγάλες οθόνες.",
   "smoothNavigationDescription": "Κάνει το panning και το zooming αισθάνονται ομαλότερο απλοποιώντας τον καμβά ενώ κινείται.",
   "edgePanAreaSwitchingDescription": "Μετάβαση σε μια γειτονική περιοχή, όταν τηγανίζετε κοντά στην άκρη του καμβά.",
   "collaborationDescription": "Επιτρέπει σε πολλά άτομα να επεξεργάζονται την ίδια σημείωση μαζί σε πραγματικό χρόνο.",
-  "verbose": "Verbose",
+  "verbose": "Αναλυτικά",
   "showVerboseLogsDescription": "Περιλαμβάνει λεπτομερή διαγνωστικά μηνύματα στην προβολή αρχείου καταγραφής και στην κονσόλα. Αυτά τα μηνύματα μπορούν να βοηθήσουν στην αντιμετώπιση προβλημάτων.",
   "bringMovedElementsToFrontDescription": "Τοποθετεί ένα στοιχείο πάνω από επικαλυπτόμενα στοιχεία αφού το μετακινήσετε.",
   "persistenceDocumentStatesDescription": "Ελέγχει ποια μέρη του χώρου εργασίας σας Butterfly θυμάται για κάθε σημείωση, όπως η τρέχουσα σελίδα, ζουμ και επιλεγμένο εργαλείο.",
@@ -1751,8 +1765,8 @@
   "contentViewportDescription": "Περιορίζει πόσο μακριά μπορείτε να μετακινήσετε μακριά από το περιεχόμενο της σημείωσης σας.",
   "limitViewportPositiveDescription": "Διατηρεί τον καμβά εντός της περιοχής δεξιά και κάτω από το σημείο εκκίνησης.",
   "startInFullScreenDescription": "Ανοίγει το Butterfly σε λειτουργία πλήρους οθόνης όταν υποστηρίζεται.",
-  "designDescription": "Αλλάζει το γενικό οπτικό στυλ της πεταλούδας χωρίς να αλλάζει αν η εφαρμογή χρησιμοποιεί φωτεινά ή σκούρα χρώματα.",
-  "platformThemeDescription": "Σας επιτρέπει να χρησιμοποιήσετε την επιφάνεια εργασίας ή το κινητό διάταξη αντί της διάταξης Butterfly κανονικά επιλέγει για τη συσκευή σας.",
+  "designDescription": "Αλλάζει την εμφάνιση του Butterfly χωρίς να επηρεάζει την επιλογή φωτεινής ή σκοτεινής λειτουργίας.",
+  "platformThemeDescription": "Σας επιτρέπει να επιλέξετε διάταξη υπολογιστή ή κινητού αντί για τη διάταξη που επιλέγει αυτόματα το Butterfly για τη συσκευή σας.",
   "densityDescription": "Αλλάζει το κενό και το μέγεθος των στοιχείων διεπαφής. Δεν αλλάζει το μέγεθος του περιεχομένου σας σημειώσεων.",
   "highContrastDescription": "Χρησιμοποιεί ισχυρότερες διαφορές χρωμάτων για να κάνει τους ελέγχους και το κείμενο ευκολότερο να διακρίνουν.",
   "nativeTitleBarDescription": "Χρησιμοποιεί την τυπική γραμμή τίτλου παραθύρου του λειτουργικού σας συστήματος αντί της προσαρμοσμένης γραμμής τίτλου της Butterfly.",
@@ -1761,8 +1775,8 @@
   "optionsPanelPositionDescription": "Επιλέγει αν οι επιλογές εργαλείων εμφανίζονται πάνω ή κάτω από τον καμβά.",
   "simpleToolbarVisibilityDescription": "Ελέγχει όταν εμφανίζεται η μικρότερη, απλοποιημένη γραμμή εργαλείων κατά την επεξεργασία μιας σημείωσης.",
   "penOnlyInputDescription": "Αποτρέπει τυχαία σημάδια από το χέρι ή το ποντίκι σας, επιλέγοντας όταν μόνο γραφίδα εισόδου μπορεί να σχεδιάσει.",
-  "showPenOnlyToggleDescription": "Εμφανίζει ένα γρήγορο διακόπτη μόνο γραφίδας-στο πρόγραμμα επεξεργασίας μετά Butterfly ανιχνεύει μια γραφίδα.",
-  "ignorePressureDescription": "Ελέγχει αν η πίεση γραφίδας αλλάζει το εγκεφαλικό επεισόδιο και λειτουργεί γύρω από ανακριβείς αναγνώσεις πίεσης από μερικές μορφές.",
+  "showPenOnlyToggleDescription": "Όταν το Butterfly εντοπίσει γραφίδα, εμφανίζει στο πρόγραμμα επεξεργασίας έναν διακόπτη για τη λειτουργία «Μόνο γραφίδα».",
+  "ignorePressureDescription": "Ελέγχει αν η πίεση της γραφίδας επηρεάζει την πινελιά και αντιμετωπίζει τις ανακριβείς ενδείξεις πίεσης ορισμένων γραφίδων.",
   "moveOnGestureDescription": "Αφήνει τις χειρονομίες πολλαπλών αφής να μετακινήσετε τον καμβά αντί να αλληλεπιδράσετε με το περιεχόμενο σημειώσεων.",
   "spreadPagesDescription": "Διαχωρίζει τις πολυσέλιδες εισαγωγές σε ξεχωριστές σελίδες σημειώσεων αντί να τα τοποθετεί όλα σε μία σελίδα.",
   "shear": "Διάτμηση",
@@ -1781,17 +1795,17 @@
   "rotationDisplay": "Οθόνη περιστροφής",
   "rotationDisplayDescription": "Επιλέξτε όταν η γραμμή περιστροφής εμφανίζεται πάνω από τη μεγέθυνση. Αυτό δεν αλλάζει χειρονομίες περιστροφής ή συντομεύσεις.",
   "whenRotated": "Κατά την περιστροφή",
-  "hidden": "Hidden",
+  "hidden": "Κρυφό",
   "rotateCanvasByDragging": "Περιστροφή καμβά σύροντας",
   "proportionalResizing": "Αναλογική αλλαγή μεγέθους",
   "keepAspectRatio": "Διατήρηση αναλογίας διαστάσεων",
-  "scaleStrokeWidths": "Κλιμάκωση πλάτους εγκεφαλικού επεισοδίου",
+  "scaleStrokeWidths": "Κλιμάκωση του πλάτους των πινελιών",
   "currentView": "Τρέχουσα προβολή",
-  "images": "Images",
+  "images": "Εικόνες",
   "exportAs": "Εξαγωγή ως",
   "moreOptions": "Περισσότερες επιλογές",
   "saveExportSelection": "Αποθήκευση τρέχουσας επιλογής…",
-  "managePresets": "Manage presets…",
+  "managePresets": "Διαχείριση προεπιλογών…",
   "addExport": "Προσθήκη εξαγωγής",
   "noExportItems": "Προσθήκη σελίδων ή περιοχών στην εξαγωγή.",
   "collapsePreview": "Σύμπτυξη προεπισκόπησης",
@@ -1822,7 +1836,7 @@
       }
     }
   },
-  "imageExportSummary": "{count, plural, =1{1 {format} image} other{{count} {format} images}}",
+  "imageExportSummary": "{count, plural, =1{1 εικόνα {format}} other{{count} εικόνες {format}}}",
   "@imageExportSummary": {
     "placeholders": {
       "count": {

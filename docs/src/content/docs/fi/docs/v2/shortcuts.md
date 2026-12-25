@@ -2,210 +2,235 @@
 title: Pikanäppäimet
 ---
 
-Shortcuts are a way to map specific inputs to an action that influences the editor.
+Pikatoiminnoilla voit yhdistää tietyn syötteen muokkaimeen vaikuttavaan toimintoon.
 
-## Configure shortcuts {#configure}
+## Pikanäppäinten määritys {#configure}
 
-To begin, go to `Settings` → `Inputs` and then select the input method you want to configure, such
-as `Mouse`, `Touch`, `Keyboard` or `Stylus`. You will be presented with a list of configurable inputs
-and the actions they are currently mapped to.
+Siirry ensin kohtaan `Asetukset` → `Syötteet` ja valitse määritettävä syöttötapa,
+esimerkiksi `Hiiri`, `Kosketus`, `Näppäimistö` tai `Kosketuskynä`. Näet luettelon määritettävistä syötteistä
+ja niihin tällä hetkellä liitetyistä toiminnoista.
 
-These actions are divided into [tool activators](#tool-activators)
-and [document actions](#document-actions).
+Toiminnot jaetaan [työkalujen aktivointeihin](#tool-activators)
+ja [asiakirjatoimintoihin](#document-actions).
 
-**Note:** Assigning a double- or triple-tap shortcut buffers normal pointer input
-for the corresponding mouse button, touch input, or stylus input. A short single
-tap is released after a 500 ms wait following release. Moving more than 18 logical
-pixels from the initial position releases the buffered input immediately, so
-drawing does not have to wait for the tap timeout. Set both shortcuts for that
-input to `None` to remove this buffering. Keyboard hold shortcuts and two- or
-three-finger tap shortcuts do not enable it.
+**Huomaa:** Jos määrität kaksois- tai kolmoisnapautukselle pikatoiminnon, Butterfly puskuroi kyseisen hiiripainikkeen,
+kosketuksen tai kosketuskynän tavallisen osoitinsyötteen. Lyhyt yksittäinen napautus
+välitetään 500 ms vapauttamisen jälkeen. Jos osoitin liikkuu alkukohdasta yli 18 loogista pikseliä,
+puskuroitu syöte välitetään heti, joten piirtämisen
+ei tarvitse odottaa napautuksen aikarajan umpeutumista. Poista puskurointi valitsemalla kyseisen syötteen
+kummankin pikatoiminnon asetukseksi `Ei mitään`. Pohjassa pidettävät pikanäppäimet sekä kahden ja kolmen sormen
+napautukset eivät ota puskurointia käyttöön.
 
-## Tool activators {#tool-activators}
+## Työkalujen aktivointi {#tool-activators}
 
-You can customize your controls by changing which tools your inputs map to.
+Voit mukauttaa ohjausta valitsemalla, mitä työkaluja eri syötteet käyttävät.
 
-**Note:** Tool activators will be ignored while certain tools are selected, such as the Select tool,
-the Label tool, and the Area tool.
+**Huomaa:** Työkalujen aktivoinnit ohitetaan, kun valittuna on tietty työkalu, kuten Valitse,
+Tunniste tai Alue.
 
-- `None`: Nothing will happen when using this input.
-- `Active Tool`: The input will act as the currently selected tool on the toolbar.
-- `Hand Tool`: The input will use the hand tool as a [temporary tool](../tools#temporary-tools),
-  allowing you to move around the canvas.
-- `Presets`: Choose a tool preset from a core or user pack to use as a
-  [temporary tool](../tools#temporary-tools), independently of the toolbar. Shortcut labels show the tool name followed by the pack name. Settings
-  store only the pack and preset path, so updates to the preset also apply to the input.
-- `Specific Tool on Toolbar`: The input will use the specified tool on the toolbar as
-  a [temporary tool](../tools#temporary-tools), based on the position you specify. Positions are
-  counted
-  starting from the left, so if you specify position `1`, the first tool on the left will be
-  selected. See the screenshot below for an example of how position numbers are counted. For
-  information about how to reorder your tools,
-  see [Customizing the Toolbar](../intro/#customizing-the-toolbar).
+- `Ei mitään`: Tällä syötteellä ei tapahdu mitään.
+- `Aktiivinen työkalu`: Syöte käyttää työkalupalkista valittua työkalua.
+- `Käsityökalu`: Syöte ottaa käsityökalun käyttöön [tilapäisenä työkaluna](../tools#temporary-tools),
+  jolloin voit liikkua piirtoalueella.
+- `Esiasetukset`: Valitse ydinpaketin tai käyttäjän paketin työkaluesiasetus
+  [tilapäiseksi työkaluksi](../tools#temporary-tools) työkalupalkista riippumatta. Pikatoiminnon nimessä näkyy ensin työkalu ja sitten paketti. Asetuksiin tallennetaan
+  vain paketti ja esiasetuksen polku, joten esiasetuksen päivitykset vaikuttavat myös syötteeseen.
+- `Tietty työkalupalkin työkalu`: Syöte käyttää määrittämässäsi kohdassa olevaa työkalupalkin työkalua
+  [tilapäisenä työkaluna](../tools#temporary-tools). Paikat
+  lasketaan
+  vasemmalta, joten kohta `1` valitsee ensimmäisen työkalun
+  vasemmalta. Alla oleva kuvakaappaus näyttää, miten paikat numeroidaan. Ohjeet
+  työkalujen järjestyksen muuttamiseen
+  ovat kohdassa [Työkalupalkin mukauttaminen](../intro/#customizing-the-toolbar).
 
-![toolbar numbered](toolbar_numbered.png)
+![Numeroitu työkalupalkki](toolbar_numbered.png)
 
-## Document actions {#document-actions}
+## Asiakirjan toiminnot {#document-actions}
 
-- `None`: Nothing happens
-- `Long press`: Opens the [Context menu](../context_menu)
-- `Search`: Searches the document for pages and tools
-- `Undo`: Triggers the [Undo tool](../tools/undo)
-- `Redo`: Triggers the [Redo tool](../tools/redo)
-- `Background`: Opens the [Background dialog](../background)
-- `Save`: Saves the document state
-- `Change path`: Changes where the document is stored relative to the `Documents` folder
-  in [Data directory](../storage/#data-directory).
-- `Zoom in`: Zooms into the canvas at the current position. See [Camera](../utilities/#camera).
-- `Zoom out`: Zooms out of the canvas at the current position. See [Camera](../utilities/#camera).
-- `Rotate left`: Rotates the canvas counter-clockwise. See [Camera](../utilities/#camera).
-- `Rotate right`: Rotates the canvas clockwise. See [Camera](../utilities/#camera).
-- `Full screen`: Toggles [Full screen](../tools/full_screen)
-- `Hide UI`: Hides everything except the canvas. To leave this view, click the `Exit` button on the
-  bottom right.
-- `Next page`: Navigates to the next [page](../pages)
-- `Previous page`: Navigates to the previous [page](../pages)
-- `Select all`: Selects all elements on the canvas
-- `Paste`: Pastes the clipboard
-- `Tool 1-10`: Switches the active tool to the specified toolbar position
+- `Ei mitään`: Mitään ei tapahdu
+- `Pitkä painallus`: Avaa [kontekstivalikon](../context_menu)
+- `Etsi`: Etsii asiakirjasta sivuja ja työkaluja
+- `Kumoa`: Käyttää [Kumoa-työkalua](../tools/undo)
+- `Tee uudelleen`: Käyttää [Tee uudelleen -työkalua](../tools/redo)
+- `Tausta`: Avaa [taustaikkunan](../background)
+- `Tallenna`: Tallentaa asiakirjan tilan
+- `Muuta polkua`: Muuttaa asiakirjan tallennuspaikkaa suhteessa `Documents`-kansioon,
+  joka sijaitsee [datakansiossa](../storage/#data-directory).
+- `Lähennä`: Lähentää piirtoaluetta nykyisessä kohdassa. Katso [Kamera](../utilities/#camera).
+- `Loitonna`: Loitontaa piirtoaluetta nykyisessä kohdassa. Katso [Kamera](../utilities/#camera).
+- `Kierrä vasemmalle`: Kiertää piirtoaluetta vastapäivään. Katso [Kamera](../utilities/#camera).
+- `Kierrä oikealle`: Kiertää piirtoaluetta myötäpäivään. Katso [Kamera](../utilities/#camera).
+- `Koko näyttö`: Ottaa [koko näytön tilan](../tools/full_screen) käyttöön tai poistaa sen käytöstä
+- `Piilota käyttöliittymä`: Piilottaa kaiken paitsi piirtoalueen. Poistu tästä näkymästä napsauttamalla oikean alakulman
+  `Poistu`-painiketta.
+- `Seuraava sivu`: Siirtyy seuraavalle [sivulle](../pages)
+- `Edellinen sivu`: Siirtyy edelliselle [sivulle](../pages)
+- `Valitse kaikki`: Valitsee kaikki piirtoalueen elementit
+- `Liitä`: Liittää leikepöydän sisällön
+- `Työkalu 1–10`: Aktivoi työkalupalkin määritetyssä kohdassa olevan työkalun
 
-The canvas rotation and zoom step can be changed in `Settings` → `Behaviours`.
+Voit muuttaa piirtoalueen kierto- ja zoomausaskelta kohdassa `Asetukset` → `Toiminta`.
 
 ---
 
 ## Hiiri
 
-### Mouse configurations
+### Hiiren asetukset
 
-|                          Ominaisuus | Oletus | Kuvaus                                                                                   |
-| ----------------------------------: | :----: | :--------------------------------------------------------------------------------------- |
-| Piilota kohdistin piirroksen aikana |  true  | Piilottaa hiiren osoitin piirtäessäsi, joten se ei kata aivohalvaustasi. |
+|                 Ominaisuus | Oletus | Kuvaus                                                                              |
+| -------------------------: | :----: | :---------------------------------------------------------------------------------- |
+| Piilota osoitin piirtäessä |  true  | Piilottaa hiiren osoittimen piirtäessäsi, jotta se ei peitä viivaa. |
 
-### Mouse shortcuts
+### Hiiren pikatoiminnot
 
-**Tool activators**:
+**Työkalujen aktivointi**:
 
-- `Left`: When holding the left mouse button. Defaults to `Active Tool`
-- `Middle`: When holding the mouse wheel. Defaults to `Hand Tool`
-- `Right`: When holding the right mouse button. Defaults to `Toolbar Position 2`
-- `Back`: When clicking 4th mouse button at the side of some mice.
-- `Forward`: When clicking 5th mouse button at the side of some mice.
+- `Vasen`: Kun pidät hiiren vasenta painiketta painettuna. Oletus on `Aktiivinen työkalu`
+- `Keskellä`: Kun pidät hiiren rullaa painettuna. Oletus on `Käsityökalu`
+- `Oikea`: Kun pidät hiiren oikeaa painiketta painettuna. Oletus on `Kohta työkalupalkissa: 2`
+- `Takaisin`: Kun napsautat joidenkin hiirten kyljessä olevaa neljättä painiketta.
+- `Eteenpäin`: Kun napsautat joidenkin hiirten kyljessä olevaa viidettä painiketta.
 
-**Document actions**:
+**Asiakirjan toiminnot**:
 
-_By default, the mouse document actions are all set to `None`._
+_Hiiren kaikkien asiakirjatoimintojen oletusasetus on `Ei mitään`._
 
-- `Double Left`: A double click on the left mouse button
-- `Triple Left`: A triple click on the left mouse button
-- `Double Middle`: A double click on the mouse wheel
-- `Triple Middle`: A triple click on the mouse wheel
-- `Double Right`: A double click on the right mouse button
-- `Triple Right`: A triple click on the right mouse button
-- `Double Back`: A double click on the 4th mouse button at the side of some mice
-- `Triple Back`: A triple click on the 4th mouse button at the side of some mice
-- `Double Forward`: A double click on the 5th mouse button at the side of some mice
-- `Triple Forward`: A triple click on the 5th mouse button at the side of some mice
+- `2× Vasen`: Hiiren vasemman painikkeen kaksoisnapsautus
+- `3× Vasen`: Hiiren vasemman painikkeen kolmoisnapsautus
+- `2× Keskellä`: Hiiren rullan kaksoisnapsautus
+- `3× Keskellä`: Hiiren rullan kolmoisnapsautus
+- `2× Oikea`: Hiiren oikean painikkeen kaksoisnapsautus
+- `3× Oikea`: Hiiren oikean painikkeen kolmoisnapsautus
+- `2× Takaisin`: Joidenkin hiirten kyljessä olevan neljännen painikkeen kaksoisnapsautus
+- `3× Takaisin`: Joidenkin hiirten kyljessä olevan neljännen painikkeen kolmoisnapsautus
+- `2× Eteenpäin`: Joidenkin hiirten kyljessä olevan viidennen painikkeen kaksoisnapsautus
+- `3× Eteenpäin`: Joidenkin hiirten kyljessä olevan viidennen painikkeen kolmoisnapsautus
 
-## Kosketa
+## Kosketus
 
-### Touch configurations
+### Kosketusasetukset
 
-|     Ominaisuus | Oletus | Kuvaus                                                                                                                     |
-| -------------: | :----: | :------------------------------------------------------------------------------------------------------------------------- |
-| Input gestures |  true  | Lets you move and zoom the canvas with touch gestures, even while drawing tool is selected.                |
-|     Siirrä ele |  true  | Lets multi-touch eleet siirtää kankaalle sen sijaan, että vuorovaikutuksessa huomautuksen sisällön kanssa. |
+|     Ominaisuus | Oletus | Kuvaus                                                                                                       |
+| -------------: | :----: | :----------------------------------------------------------------------------------------------------------- |
+|    Syöttöeleet |  true  | Voit siirtää ja zoomata piirtoaluetta kosketuseleillä myös piirtotyökalun ollessa valittuna. |
+| Siirrä eleellä |  true  | Usean sormen eleet siirtävät piirtoaluetta muistiinpanon sisällön muokkaamisen sijaan.       |
 
-### Touch shortcuts
+### Kosketuksen pikatoiminnot
 
-**Tool activators**:
+**Työkalujen aktivointi**:
 
-- `Touch`: When touching the screen. Defaults to `Active Tool`
+- `Kosketus`: Kun kosketat näyttöä. Oletus on `Aktiivinen työkalu`
 
-**Document actions**:
+**Asiakirjan toiminnot**:
 
-_By default, the touch document actions are all set to `None`._
+_Kosketuksen kaikkien asiakirjatoimintojen oletusasetus on `Ei mitään`._
 
-- `Double press action`: A double-tap
-- `Triple press action`: A triple-tap
-- `Two finger tap`: A simultaneous two-finger tap
-- `Three finger tap`: A simultaneous three-finger tap
+- `Kaksoispainalluksen tehtävä`: Kaksoisnapautus
+- `Kolmoispainalluksen toiminto`: Kolmoisnapautus
+- `Kahden sormen napautus`: Napautus kahdella sormella yhtä aikaa
+- `Kolmen sormen napautus`: Napautus kolmella sormella yhtä aikaa
 
-## Keyboard {#keyboard}
+## Näppäimistö {#keyboard}
 
-Keyboard actions are divided into the categories hold shortcuts
-for **tool activators**, general and project
-for **document actions**.
+Kohdassa **Asetukset → Syötteet → Näppäimistö** voit määrittää työkalujen aktivoinnit osiossa **Pohjassa pidettävät pikanäppäimet**,
+asiakirjatoiminnot osioissa **Yleiset** ja **Projekti** sekä [tunnisteen muotoilun](#editing-a-label)
+osiossa **Tunniste**.
 
-### Hold shortcuts
+Valitse toiminto ja paina uutta näppäinyhdistelmää. Jos yhdistelmä on jo käytössä toisella toiminnolla,
+muuta ensin kyseistä määritystä. Palauta oletusarvo palautuspainikkeella.
+Jos uusi oletusasetus on päivityksen jälkeen ristiriidassa tallentamasi pikanäppäimen kanssa,
+oma pikanäppäimesi toimii edelleen. Näppäimistöasetuksissa näkyvät molemmat ristiriidassa olevat toiminnot.
 
-_There is no default configuration. You may add any key mappings
-to **tool activators**._
+### Pohjassa pidettävät pikanäppäimet
+
+_Oletusasetuksia ei ole. Voit liittää haluamasi näppäimet
+**työkalujen aktivointeihin**._
 
 ### Yleiset
 
 - `Ctrl` + `N`: Uusi tiedosto
 - `Ctrl` + `Shift` + `N`: Uusi tiedosto mallista
-- `Ctrl` + `E`: Vie tiedosto
-- `Ctrl` + `Shift` + `E`: Export file (text based)
-- `Ctrl` + `Alt` + `Shift` + `E`: Export file as image
-- `Ctrl` + `Shift` + `P`: Export file as PDF
-- `Ctrl` + `Alt` + `E`: Export file as SVG
+- `Ctrl` + `Shift` + `S`: Vie
+- `Ctrl` + `Shift` + `E`: Vie tekstinä
+- `Ctrl` + `Alt` + `Shift` + `E`: Vie kuvana
+- `Ctrl` + `Shift` + `P`: Vie PDF:nä
+- `Ctrl` + `Alt` + `E`: Vie SVG:nä
+- `Ctrl` + `Alt` + `P`: Avaa paketit
 - `Ctrl` + `Alt` + `S`: Avaa asetukset
-- `Ctrl` + `Alt` + `S`: Avaa asetukset
-- `Escape`: Escape
+- `Escape`: Esc
 
 ### Projekti
 
-- `Ctrl` + `K`: Open search
+- `Ctrl` + `K`: Avaa haku
 - `Ctrl` + `Z`: Kumoa
-- `Ctrl` + `Y`: Redo
-- `Ctrl` + `B`: Avaa taustaikkuna
+- `Ctrl` + `Y`: Tee uudelleen
+- `Ctrl` + `Shift` + `B`: Avaa taustan asetukset
 - `Ctrl` + `S`: Tallenna
 - `Alt` + `S`: Muuta polkua
 - `Ctrl` + `+`: Lähennä
-- `Ctrl` + `-`: Lähennä
-- `Ctrl` + `Shift` + `Left`: Rotate canvas left
-- `Ctrl` + `Shift` + `Right`: Rotate canvas right
-- Hold `Shift` + `Space` and drag with a mouse or stylus: Rotate around the center of the canvas (configurable under Settings → Inputs → Keyboard → Project)
-- `F11`: Full screen
-- `F12`: Hide UI
-- `Arrow Right`: Next slide in presentation
-- `Arrow Left`: Previous slide in presentation
-- `Page Down`: Next page
-- `Page Up`: Previous page
-- `Ctrl` + `Space`: Pause presentation
-- `Ctrl` + `A`: Select all
-- `Ctrl` + `V`: Pastes the clipboard
+- `Ctrl` + `-`: Loitonna
+- `Ctrl` + `Shift` + `Left`: Kierrä vasemmalle
+- `Ctrl` + `Shift` + `Right`: Kierrä oikealle
+- Pidä `Shift` + `Space` painettuina ja vedä hiirellä tai kosketuskynällä kiertääksesi piirtoaluetta sen keskipisteen ympäri (määritettävissä kohdassa Asetukset → Syötteet → Näppäimistö → Projekti)
+- `F11`: Koko näyttö
+- `F12`: Piilota Käyttöliittymä
+- `Arrow Right`: Seuraava dia
+- `Arrow Left`: Edellinen dia
+- `Page Down`: Seuraava sivu
+- `Page Up`: Edellinen sivu
+- `Ctrl` + `Space`: Keskeytä esitystapa
+- `Ctrl` + `A`: Valitse kaikki
+- `Ctrl` + `V`: Liitä
 - `Ctrl` + (`1` - `0`): Vaihda työkaluun
 
-## Stylus
+### Tunnisteen muokkaaminen
 
-### Stylus configurations
+Nämä pikanäppäimet toimivat tunnistetta muokattaessa. macOS:ssä ja iOS:ssä voit myös käyttää tunnisteiden oletuspikanäppäimissä
+`Command`-näppäintä `Ctrl`-näppäimen sijaan.
 
-|        Ominaisuus |              Values              | Kuvaus                                                                                                                                  |
-| ----------------: | :------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
-| Stylus only input | Automatic, Always on, Always off | Prevents accidental marks from your hand or mouse when only stylus input can draw.                                      |
-|  Näytä vain tylus |            true, false           | Näyttää nopean vain stylus-kytkimen editorissa, kun Butterfly tunnistaa stylus.                                         |
-|       Ohita paine |       Never, First, Always       | Controls whether a stylus pressure changes the stroke and works around inaccurate pressure readings from some styluses. |
+| Pikanäppäin            | Muotoiltu teksti | Markdown              |
+| ---------------------- | ---------------- | --------------------- |
+| `Ctrl` + `B`           | Lihavointi       | Lihavointi            |
+| `Ctrl` + `I`           | Kursivointi      | Kursivointi           |
+| `Ctrl` + `U`           | Alleviivaa       | —                     |
+| `Ctrl` + `Shift` + `X` | Yliviivaus       | Yliviivaus            |
+| `Ctrl` + gravis        | —                | Tekstinsisäinen koodi |
+| `Ctrl` + `L`           | Tasaa vasemmalle | —                     |
+| `Ctrl` + `E`           | Keskitetty       | —                     |
+| `Ctrl` + `R`           | Tasaa oikealle   | —                     |
+| `Ctrl` + `J`           | Tasaa            | —                     |
 
-### Stylus shortcuts
+Valitse muotoiltava teksti tai käytä pikanäppäintä ennen kirjoittamista. Markdownissa pikanäppäin ympäröi valinnan muotoilumerkeillä
+tai sijoittaa kohdistimen niiden väliin.
 
-By default, the stylus is configured to function with the
-following **tool activators**:
+## Kosketuskynä
 
-- `Stylus`: Using the stylus normally. Defaults to `Active Tool`
-- `Inverted Stylus`: Using the stylus in inverted mode. Defaults to the core path eraser preset (existing saved mappings are preserved)
-- `First`: While holding its primary button, if supported. Defaults to  `Toolbar Position 3` (often
-  path-eraser)
-- `Second`: While holding its secondary button, if supported. Defaults to `Toolbar Position 2`
+### Kosketuskynän asetukset
 
-_By default, the stylus **document actions** are all set to `None`._
+|                   Ominaisuus |                 Arvot                 | Kuvaus                                                                                                                                                               |
+| ---------------------------: | :-----------------------------------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|               Vain kynäsyöte | Automaattinen, Aina päällä, Aina pois | Kun vain kosketuskynällä voi piirtää, käsi tai hiiri ei jätä tahattomia jälkiä.                                                                      |
+| Näytä Vain kynäsyöte -kytkin |              true, false              | Näyttää muokkaimessa Vain kynäsyöte -pikakytkimen, kun Butterfly tunnistaa kosketuskynän.                                                            |
+|                  Ohita paine |     Ei koskaan, Ensimmäinen, Aina     | Määrittää, vaikuttaako kosketuskynän paine viivaan. Asetuksella voi välttää joidenkin kynien epätarkkojen painelukemien vaikutukset. |
 
-- `Double Stylus`: Double-tapping using a stylus
-- `Triple Stylus`: Triple-tapping using a stylus
-- `Double Inverted Stylus`: Double-tapping using a stylus in inverted mode
-- `Triple Inverted Stylus`: Triple-tapping using a stylus in inverted mode
-- `Double First`: Double-tapping using a stylus while holding its primary button
-- `Triple First`: Triple-tapping using a stylus while holding its primary button
-- `Double Second`: Double-tapping using a stylus while holding its secondary button
-- `Triple Second`: Triple-tapping using a stylus while holding its secondary button
+### Kosketuskynän pikatoiminnot
+
+Kosketuskynälle on oletuksena määritetty
+seuraavat **työkalujen aktivoinnit**:
+
+- `Kosketuskynä`: Kynän normaali käyttö. Oletus on `Aktiivinen työkalu`
+- `Käännetty kosketuskynä`: Kynän käyttö käännettynä. Oletuksena on ydinpaketin polkupyyhekumin esiasetus (aiemmin tallennetut määritykset säilyvät)
+- `Ensimmäinen`: Kun pidät kynän ensisijaista painiketta painettuna, jos kynä tukee sitä. Oletus on `Kohta työkalupalkissa: 3` (usein
+  polkupyyhekumi)
+- `Toinen`: Kun pidät kynän toissijaista painiketta painettuna, jos kynä tukee sitä. Oletus on `Kohta työkalupalkissa: 2`
+
+_Kosketuskynän kaikkien **asiakirjatoimintojen** oletusasetus on `Ei mitään`._
+
+- `2× Kosketuskynä`: Kaksoisnapautus kosketuskynällä
+- `3× Kosketuskynä`: Kolmoisnapautus kosketuskynällä
+- `2× Käännetty kosketuskynä`: Kaksoisnapautus käännetyllä kosketuskynällä
+- `3× Käännetty kosketuskynä`: Kolmoisnapautus käännetyllä kosketuskynällä
+- `2× Ensimmäinen`: Kaksoisnapautus kosketuskynällä sen ensisijainen painike painettuna
+- `3× Ensimmäinen`: Kolmoisnapautus kosketuskynällä sen ensisijainen painike painettuna
+- `2× Toinen`: Kaksoisnapautus kosketuskynällä sen toissijainen painike painettuna
+- `3× Toinen`: Kolmoisnapautus kosketuskynällä sen toissijainen painike painettuna

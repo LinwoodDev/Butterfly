@@ -1,5 +1,5 @@
 ---
-title: Hand tool
+title: 手ツール
 ---
 
-With this tool you can move on the page.
+このツールでページ内を移動できます。

@@ -1,5 +1,5 @@
 ---
-title: Context Menu
+title: Trình đơn ngữ cảnh
 ---
 
 import {Scissors,
@@ -19,25 +19,25 @@ import {Scissors,
 
 } from "@phosphor-icons/react";
 
-To access the Context menu, right-click a selection or use a [long press](../shortcuts#document-actions).
+Để mở menu ngữ cảnh, nhấp chuột phải vào phần đã chọn hoặc [nhấn giữ](../shortcuts#document-actions).
 
 ## Hành động
 
-The Context menu contains actions that can be executed on the selected elements. Selections with only one element may have special actions specific to that element.
+Menu ngữ cảnh chứa các thao tác có thể thực hiện trên các phần tử đã chọn. Khi chỉ chọn một phần tử, bạn có thể thấy các thao tác đặc biệt dành riêng cho phần tử đó.
 
-* <Scissors className="inline-icon" /> `Cut` - Deletes the selection and adds it to the clipboard.
-* <Copy className="inline-icon" /> `Copy` - Adds the selection to the clipboard.
-* <CopySimple className="inline-icon" /> `Duplicate` - Creates a duplicate version of the selection to place on the canvas.
-* <Trash className="inline-icon" /> `Delete` - Deletes the selection.
-* <Layout className="inline-icon" /> `Arrange` - [Arrange](../layers#arrange) the order in which the selection is rendered relative to the other elements in its [Layer](../layers).
-* <Wrench className="inline-icon" /> `Operations` - Flips the selection vertically or horizontally and provides renderer-specific operations when available.
-* <Faders className="inline-icon" /> `Properties` - Opens the properties view of the selection. Default properties are position, rotation and shear
-* <Folder className="inline-icon" /> `Change collection` - Changes the [Collection](../tools/collection) this selection belongs to. Here you need to enter the name of the (maybe nonexistent) collection.
-* <Stack className="inline-icon" /> `Move to layer` - Changes the [Layer](../layers) this selection belongs to.
-* <Export className="inline-icon" /> `Export` - Exports the selection as an Image, SVG or PDF.
-* <PlusCircle className="inline-icon" /> `Add to pack` - Adds the selection as an asset to a [Pack](../pack/#adding-a-component-into-a-pack)
+* <Scissors className="inline-icon" /> `Cắt` - Xóa phần đã chọn và đưa vào bộ nhớ tạm.
+* <Copy className="inline-icon" /> `Sao chép` - Đưa phần đã chọn vào bộ nhớ tạm.
+* <CopySimple className="inline-icon" /> `Nhân đôi` - Tạo bản sao của phần đã chọn để đặt trên vùng vẽ.
+* <Trash className="inline-icon" /> `Xóa` - Xóa phần đã chọn.
+* <Layout className="inline-icon" /> `Sắp xếp` - [Sắp xếp](../layers#arrange) thứ tự hiển thị của phần đã chọn so với các phần tử khác trong cùng [lớp](../layers).
+* <Wrench className="inline-icon" /> `Thao tác` - Lật phần đã chọn theo chiều dọc hoặc ngang và cung cấp các thao tác riêng của trình kết xuất nếu có.
+* <Faders className="inline-icon" /> `Thuộc tính` - Mở màn hình thuộc tính của phần đã chọn. Các thuộc tính mặc định gồm vị trí, góc xoay và độ xiên
+* <Folder className="inline-icon" /> `Đổi bộ sưu tập` - Thay đổi [bộ sưu tập](../tools/collection) chứa phần đã chọn. Tại đây, bạn cần nhập tên bộ sưu tập, kể cả khi bộ sưu tập đó chưa tồn tại.
+* <Stack className="inline-icon" /> `Chuyển sang lớp` - Thay đổi [lớp](../layers) chứa phần đã chọn.
+* <Export className="inline-icon" /> `Xuất dữ liệu` - Xuất phần đã chọn thành hình ảnh, SVG hoặc PDF.
+* <PlusCircle className="inline-icon" /> `Thêm vào gói` - Thêm phần đã chọn dưới dạng tài nguyên vào một [gói](../pack/#adding-a-component-into-a-pack)
 
-Special actions:
+Thao tác đặc biệt
 
-* <Clipboard className="inline-icon" /> `Paste` - Using long press with the [Select tool](../tools/select) on an empty canvas position pastes the clipboard at that point.
-* <Polygon className="inline-icon" /> `Edit` - Enters edit mode for this specific [Polygon](../tools/polygon)
+* <Clipboard className="inline-icon" /> `Dán` - Dùng [công cụ Chọn](../tools/select) nhấn giữ một chỗ trống trên vùng vẽ để dán nội dung từ bộ nhớ tạm vào đó.
+* <Polygon className="inline-icon" /> `Chỉnh sửa` - Vào chế độ chỉnh sửa [đa giác](../tools/polygon) này

@@ -1,13 +1,13 @@
 ---
-title: Undo tool
+title: כלי «ביטול»
 ---
 
-:::note[⚡ Action tool]
+:::note[⚡ כלי פעולה]
 
-This is a special action tool.
-It can't be selected and will run the action immediately when you click on it.
+זהו כלי מיוחד לביצוע פעולה.
+אי אפשר לבחור בו. הפעולה מתבצעת מיד בלחיצה עליו.
 
 :::
 
-When clicking on this tool you can undo your last action.
-See the [redo tool](../redo) for redoing your last action.
+לחיצה על הכלי תבטל את הפעולה האחרונה.
+לביצוע חוזר של הפעולה שבוטלה ראו [כלי הביצוע החוזר](../redo).

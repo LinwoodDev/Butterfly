@@ -2,31 +2,31 @@
 title: Sablonok
 ---
 
-In Butterfly, templates are a helpful way to make a document a starting point for quick use.
+A Butterflyban a sablonok segítségével egy dokumentumot gyorsan újra felhasználható kiindulóponttá alakíthat.
 
-For example, if you like having a [highlighter](../tools/pen/) and a dotted [background](../background/) when taking notes, you can use templates to quickly apply the tools you need and the specific background you like.
+Ha például jegyzeteléshez [szövegkiemelőt](../tools/pen/) és pontozott [hátteret](../background/) szeret használni, egy sablonnal gyorsan beállíthatja a szükséges eszközöket és a kívánt hátteret.
 
-## What do templates store?
+## Mit tárolnak a sablonok?
 
-Templates are basically documents that you use as a starting point.
+A sablonok lényegében kiindulópontként használt dokumentumok.
 
-They store everything a normal document does, including:
+Mindent tárolnak, amit egy szokásos dokumentum, többek között:
 
-- [Tools](../tools/)
-- Document Content like pictures, drawings, strokes, etc.
-- The settings for each tool
-- [Layers](../layers/)
-- [Areas](../areas/)
-- [Pages](../pages/)
+- [Eszközök](../tools/)
+- A dokumentum tartalmát, például képeket, rajzokat, tollvonásokat stb.
+- Az egyes eszközök beállításai
+- [Rétegek](../layers/)
+- [Területek](../areas/)
+- [Oldalak](../pages/)
 
-## How to make a template?
+## Hogyan készíthetek sablont?
 
-Make a note with the content, tools, pages, and background you want to reuse. Open the Butterfly menu, choose **Templates**, then select **Create** in the template dialog. Enter a name. The file name and directory fields are optional; use them if you want to control how the template is stored.
+Készítsen jegyzetet az újra felhasználni kívánt tartalommal, eszközökkel, oldalakkal és háttérrel. Nyissa meg a Butterfly menüt, válassza a **Sablonok** lehetőséget, majd a párbeszédpanelen a **Létrehozás** gombot. Adjon meg egy nevet. A fájlnév és a könyvtár megadása nem kötelező. Akkor töltse ki ezeket a mezőket, ha szabályozni szeretné a sablon tárolását.
 
-When creating another note, select a template from the Home view's Quickstart section or choose **Templates** from the Butterfly menu in an open document. Creating a note from a template makes a separate document, so later edits to that note do not change the template.
+Új jegyzet létrehozásakor válasszon sablont a kezdőképernyő Gyors kezdés részében, vagy nyisson meg egy dokumentumot, és válassza a Butterfly menü **Sablonok** pontját. A sablonból külön dokumentum jön létre, így a jegyzet későbbi szerkesztése nem módosítja a sablont.
 
-The template dialog can switch storage connections and export templates as packaged or raw Butterfly files. You can also select multiple user templates to export or delete them.
+A sablonok párbeszédpaneljén tárhelykapcsolatot válthat, illetve csomagolt vagy nyers Butterfly-fájlként exportálhat sablonokat. Egyszerre több felhasználói sablont is kijelölhet exportáláshoz vagy törléshez.
 
-## Where can I find more templates?
+## Hol találok további sablonokat?
 
-Export a template from the template dialog to share it as a Butterfly file. You can also share templates with the community through [Matrix or Discord](/community/).
+Ha egy sablont Butterfly-fájlként szeretne megosztani, exportálja a sablonok párbeszédpaneljéről. A közösséggel is megoszthatja sablonjait [Matrixon vagy Discordon](/community/).

@@ -2,78 +2,78 @@
 title: ସହଯୋଗ
 ---
 
-:::caution[🧪 Experiment]
+:::caution[🧪 ପରୀକ୍ଷାମୂଳକ]
 
-This feature is behind an experiment flag. Read more [here](/community/nightly#experiments).
-Everything in this section is subject to change.
+ଏହି ସୁବିଧା ପାଇଁ ପରୀକ୍ଷାମୂଳକ ବିକଳ୍ପ ଚାଲୁ କରିବାକୁ ପଡ଼େ। [ଏଠାରେ](/community/nightly#experiments) ଅଧିକ ପଢ଼ନ୍ତୁ।
+ଏହି ବିଭାଗର ସବୁକିଛି ବଦଳିପାରେ।
 
 :::
 
-## Introduction
+## ପରିଚୟ
 
-Since the 2.0 beta version, Butterfly supports collaboration. This means that you can edit the same file with multiple people at the same time. This is useful if you want to work together on a document.
+2.0 ବିଟା ସଂସ୍କରଣରୁ Butterfly ରେ ସହଯୋଗ ସୁବିଧା ଅଛି। ଅର୍ଥାତ୍ ଏକାବେଳେ ଅନେକ ଲୋକଙ୍କ ସହ ସମାନ ଫାଇଲ୍ ସମ୍ପାଦନା କରିପାରିବେ। ଗୋଟିଏ ଦସ୍ତାବିଜରେ ମିଶି କାମ କରିବାକୁ ଚାହିଁଲେ ଏହା ଉପଯୋଗୀ।
 
-## Collaboration options
+## ସହଯୋଗ ବିକଳ୍ପ
 
-Open **Collaboration options** from **Settings → Behaviors**, or use the gear button when starting, joining, or viewing a collaboration session. Choose **Save as default** to use your choices in future sessions, or **Save for this session** to override them for the current connection.
+**ସେଟିଂସ୍ → ଆଚରଣ** ରୁ **ସହଯୋଗ ବିକଳ୍ପ** ଖୋଲନ୍ତୁ ବା ସହଯୋଗ ସେସନ୍ ଆରମ୍ଭ କଲାବେଳେ, ଯୋଗଦେବାବେଳେ ବା ଦେଖିବାବେଳେ ଗିଅର୍ ବଟନ୍ ବ୍ୟବହାର କରନ୍ତୁ। ଆଗାମୀ ସେସନ୍ରେ ନିଜ ପସନ୍ଦ ବ୍ୟବହାର କରିବାକୁ **ଡିଫଲ୍ଟ ଭାବେ ସଞ୍ଚୟ କରନ୍ତୁ** ବା କେବଳ ବର୍ତ୍ତମାନର ସଂଯୋଗ ପାଇଁ ବଦଳାଇବାକୁ **ଏହି ସେସନ୍ ପାଇଁ ସଞ୍ଚୟ କରନ୍ତୁ** ବାଛନ୍ତୁ।
 
-- **Sync toolbar** shares toolbar changes. It is off by default.
-- **Sync current page** follows page navigation. It is off by default, so participants can work on different pages. Edits still update the page on which they were made.
-- **Sync current area** follows area navigation when **Sync current page** is enabled. It is off by default.
-- **Show collaborator cursors** and **Show live previews** control the presence you see on your current page. Both are on by default. Hiding live previews can improve performance on slower devices.
+- **ଟୁଲ୍‌ବାର୍ ସିଙ୍କ୍ କରନ୍ତୁ** ଟୁଲ୍‌ବାର୍ର ବଦଳ ଅଂଶୀଦାର କରେ। ଏହା ଡିଫଲ୍ଟ ଭାବେ ବନ୍ଦ ଥାଏ।
+- **ବର୍ତ୍ତମାନର ପୃଷ୍ଠା ସିଙ୍କ୍ କରନ୍ତୁ** ପୃଷ୍ଠା ବଦଳ ଅନୁସରଣ କରେ। ଅଂଶଗ୍ରହଣକାରୀମାନେ ଭିନ୍ନ ପୃଷ୍ଠାରେ କାମ କରିପାରିବା ପାଇଁ ଏହା ଡିଫଲ୍ଟ ଭାବେ ବନ୍ଦ ଥାଏ। ତଥାପି ସମ୍ପାଦନା ଯେଉଁ ପୃଷ୍ଠାରେ ହୁଏ ସେହି ପୃଷ୍ଠା ଅପଡେଟ୍ ହୁଏ।
+- **ବର୍ତ୍ତମାନର ପୃଷ୍ଠା ସିଙ୍କ୍ କରନ୍ତୁ** ସକ୍ରିୟ ଥିଲେ **ବର୍ତ୍ତମାନର ଅଞ୍ଚଳ ସିଙ୍କ୍ କରନ୍ତୁ** ଅଞ୍ଚଳ ବଦଳ ଅନୁସରଣ କରେ। ଏହା ଡିଫଲ୍ଟ ଭାବେ ବନ୍ଦ ଥାଏ।
+- **ସହଯୋଗୀଙ୍କ କର୍ସର୍ ଦେଖାନ୍ତୁ** ଓ **ସିଧା ପୂର୍ବାବଲୋକନ ଦେଖାନ୍ତୁ** ବର୍ତ୍ତମାନର ପୃଷ୍ଠାରେ ଅନ୍ୟମାନଙ୍କ ଉପସ୍ଥିତି କିପରି ଦିଶିବ ନିୟନ୍ତ୍ରଣ କରେ। ଉଭୟ ଡିଫଲ୍ଟ ଭାବେ ଚାଲୁ ଥାଏ। ଧୀର ଡିଭାଇସ୍‌ରେ ସିଧା ପୂର୍ବାବଲୋକନ ଲୁଚାଇଲେ କାର୍ଯ୍ୟଦକ୍ଷତା ବଢ଼ିପାରେ।
 
-Toolbar, page, and area synchronization require both the sender and receiver to enable the corresponding option. Session overrides end when you stop the connection.
+ଟୁଲ୍‌ବାର୍, ପୃଷ୍ଠା ଓ ଅଞ୍ଚଳ ସିଙ୍କ୍ କରିବାକୁ ପ୍ରେରକ ଓ ଗ୍ରହୀତା ଉଭୟଙ୍କୁ ସମ୍ପୃକ୍ତ ବିକଳ୍ପ ସକ୍ରିୟ କରିବାକୁ ପଡ଼ିବ। ସଂଯୋଗ ବନ୍ଦ କଲେ ସେସନ୍ ପାଇଁ କରିଥିବା ବଦଳ ଶେଷ ହୁଏ।
 
 ## Swamp
 
-Swamp is a protocol that allows you to share your document with other people by using a remote server. This is useful if the other person is not in the same network as you. The server will just be a proxy for the connection and cannot read the data since it is all end-to-end encrypted.
+Swamp ଏକ ପ୍ରୋଟୋକଲ୍ ଯାହା ଦ୍ୱାରା ଦୂର ସର୍ଭର୍ ବ୍ୟବହାର କରି ଅନ୍ୟମାନଙ୍କ ସହ ଦସ୍ତାବିଜ ଅଂଶୀଦାର କରିପାରିବେ। ଅନ୍ୟ ଜଣକ ଆପଣଙ୍କ ନେଟୱର୍କରେ ନ ଥିଲେ ଏହା ଉପଯୋଗୀ। ସର୍ଭର୍ କେବଳ ସଂଯୋଗର ପ୍ରକ୍ସି ଭାବେ କାମ କରିବ। ସବୁ ତଥ୍ୟ ଏଣ୍ଡ୍-ଟୁ-ଏଣ୍ଡ୍ ଏନକ୍ରିପ୍ଟ ହୋଇଥିବାରୁ ତାହା ପଢ଼ିପାରିବ ନାହିଁ।
 
-### Setup Swamp
+### Swamp ସେଟ୍ ଅପ୍ କରନ୍ତୁ
 
-Create a swamp server by visiting the [swamp website](https://swamp.linwood.dev).
-Now enter the URL of the server in the collaboration view. The URL should look like this: `wss://example.com` or `ws://example.com`. Please note that only secure connections are allowed on the web. Please also make sure that the server is reachable from the internet.
+[Swamp ୱେବସାଇଟ୍](https://swamp.linwood.dev)କୁ ଯାଇ Swamp ସର୍ଭର୍ ତିଆରି କରନ୍ତୁ।
+ଏବେ ସହଯୋଗ ଦୃଶ୍ୟରେ ସର୍ଭର୍ର URL ଦିଅନ୍ତୁ। URL ଏପରି ହେବ: `wss://example.com` ବା `ws://example.com`। ମନେ ରଖନ୍ତୁ, ୱେବ୍‌ରେ କେବଳ ସୁରକ୍ଷିତ ସଂଯୋଗ ଅନୁମୋଦିତ। ଇଣ୍ଟରନେଟ୍‌ରୁ ସର୍ଭର୍କୁ ସଂଯୋଗ କରିହେଉଛି ବୋଲି ମଧ୍ୟ ନିଶ୍ଚିତ କରନ୍ତୁ।
 
-Now you can just click on `Start` to start the server. With the given link you can share the document with other people. They can just enter the link in the connect dialog and click on `Connect`. This will connect them to the server and they will be able to edit the document.
+ଏବେ ସର୍ଭର୍ ଚଲାଇବାକୁ କେବଳ `Start` କ୍ଲିକ୍ କରନ୍ତୁ। ଦିଆଯାଇଥିବା ଲିଙ୍କ୍ ଦ୍ୱାରା ଅନ୍ୟମାନଙ୍କ ସହ ଦସ୍ତାବିଜ ଅଂଶୀଦାର କରିପାରିବେ। ସେମାନେ ସଂଯୋଗ ବାକ୍ସରେ ଲିଙ୍କ୍ ଦେଇ `Connect` କ୍ଲିକ୍ କଲେ ହେବ। ଏହା ସେମାନଙ୍କୁ ସର୍ଭର୍ ସହ ଯୋଡ଼ିବ ଓ ସେମାନେ ଦସ୍ତାବିଜ ସମ୍ପାଦନା କରିପାରିବେ।
 
-Butterfly tries to join as a guest when you click **Connect** or open an invite link. If the server requires authentication, Butterfly opens a dialog for your access token.
+**ସଂଯୋଗ କରନ୍ତୁ** କ୍ଲିକ୍ କଲେ ବା ନିମନ୍ତ୍ରଣ ଲିଙ୍କ୍ ଖୋଲିଲେ Butterfly ଅତିଥି ଭାବେ ଯୋଗଦେବାକୁ ଚେଷ୍ଟା କରେ। ସର୍ଭର୍ରେ ପ୍ରମାଣୀକରଣ ଦରକାର ହେଲେ Butterfly ଆକ୍ସେସ୍ ଟୋକେନ୍ ପାଇଁ ସଂଳାପ ବାକ୍ସ ଖୋଲେ।
 
-Hosting can require a token with permission to create rooms. To require a token for hosting and allow guests to join, configure an authentication source and set `SWAMP_AUTH_REQUIRE_CONNECTION=false` and `SWAMP_AUTH_REQUIRE_CREATE=true`. See the [Swamp authentication settings](https://swamp.linwood.dev/docs/v1/setup/#authentication).
+ହୋଷ୍ଟ କରିବାକୁ କକ୍ଷ ତିଆରି ଅନୁମତି ଥିବା ଟୋକେନ୍ ଆବଶ୍ୟକ ଟ୍ୟାପ୍ କରନ୍ତୁ। ହୋଷ୍ଟ କରିବା ପାଇଁ ଟୋକେନ୍ ବାଧ୍ୟତାମୂଳକ କରିବାକୁ ଓ ଅତିଥିଙ୍କୁ ଯୋଗଦେବାକୁ ଦେବା ପାଇଁ ପ୍ରମାଣୀକରଣ ଉତ୍ସ ବାଛି `SWAMP_AUTH_REQUIRE_CONNECTION=false` ଓ `SWAMP_AUTH_REQUIRE_CREATE=true` ସେଟ୍ କରନ୍ତୁ। [Swamp ପ୍ରମାଣୀକରଣ ସେଟିଂସ୍](https://swamp.linwood.dev/docs/v1/setup/#authentication) ଦେଖନ୍ତୁ।
 
-Use **Remember token for this server** to keep a token in secure storage after a successful connection. Butterfly remembers hosting and joining tokens separately. To forget a token, clear the checkbox the next time you connect with it. Invite links do not include access tokens.
+ସଫଳ ସଂଯୋଗ ପରେ ଟୋକେନ୍ ସୁରକ୍ଷିତ ଭଣ୍ଡାରରେ ରଖିବାକୁ **ଏହି ସର୍ଭର୍ ପାଇଁ ଟୋକେନ୍ ମନେ ରଖନ୍ତୁ** ବ୍ୟବହାର କରନ୍ତୁ। Butterfly ହୋଷ୍ଟ କରିବା ଓ ଯୋଗଦେବା ଟୋକେନ୍ ଅଲଗା ମନେ ରଖେ। ଟୋକେନ୍ ଭୁଲିବାକୁ ପରବର୍ତ୍ତୀ ଥର ତାହା ଦ୍ୱାରା ସଂଯୋଗ କଲାବେଳେ ଚେକ୍‌ବକ୍ସରୁ ଚିହ୍ନ ହଟାନ୍ତୁ। ନିମନ୍ତ୍ରଣ ଲିଙ୍କ୍ରେ ଆକ୍ସେସ୍ ଟୋକେନ୍ ନ ଥାଏ।
 
 ## WebSocket
 
-Butterfly uses a WebSocket server that will be hosted on your computer. This server needs to be accessible from the internet or your local network. The client will connect to this server. The server syncs all changes and events with all clients.
+Butterfly ଆପଣଙ୍କ କମ୍ପ୍ୟୁଟରରେ ହୋଷ୍ଟ ହେବାକୁ ଥିବା WebSocket ସର୍ଭର୍ ବ୍ୟବହାର କରେ। ଇଣ୍ଟରନେଟ୍ ବା ଆପଣଙ୍କ ସ୍ଥାନୀୟ ନେଟୱର୍କରୁ ଏହି ସର୍ଭର୍କୁ ସଂଯୋଗ କରିହେବା ଦରକାର। କ୍ଲାଏଣ୍ଟ ଏହି ସର୍ଭର୍ ସହ ଯୋଡ଼ିହେବ। ସର୍ଭର୍ ସବୁ କ୍ଲାଏଣ୍ଟ ସହ ସମସ୍ତ ବଦଳ ଓ ଇଭେଣ୍ଟ ସିଙ୍କ୍ କରେ।
 
-### Setup the server
+### ସର୍ଭର୍ ସେଟ୍ ଅପ୍ କରନ୍ତୁ
 
 :::note
 
-This server feature is not available on the web.
+ୱେବ୍‌ରେ ଏହି ସର୍ଭର୍ ସୁବିଧା ଉପଲବ୍ଧ ନୁହେଁ।
 
 :::
 
-Firstly, enable the collaboration experiment in the settings. After that, open the document you want to share. Then click on the share button in the top-left corner, to the right of the title. This will open a dialog. Click on `Start server`.
+ପ୍ରଥମେ ସେଟିଂସ୍‌ରେ ସହଯୋଗ ପରୀକ୍ଷା ସକ୍ରିୟ କରନ୍ତୁ। ତା’ପରେ ଅଂଶୀଦାର କରିବାକୁ ଚାହୁଁଥିବା ଦସ୍ତାବିଜ ଖୋଲନ୍ତୁ। ତା’ପରେ ଉପର ବାମ କୋଣରେ ଶୀର୍ଷକର ଡାହାଣରେ ଅଂଶୀଦାର ବଟନ୍ କ୍ଲିକ୍ କରନ୍ତୁ। ଏକ ସଂଳାପ ବାକ୍ସ ଖୋଲିବ। `Start server` କ୍ଲିକ୍ କରନ୍ତୁ।
 
-By default, the server will be hosted on all interfaces on port `28005`. You can change this in the dialog. You need to make sure that this server is accessible to the client.
-In the local network this should work out of the box. If you want to access the server from the internet, you need to forward the port in your router. You can find more information about this [here](https://en.wikipedia.org/wiki/Port_forwarding/).
+ଡିଫଲ୍ଟ ଭାବେ ସର୍ଭର୍ ସବୁ ଇଣ୍ଟରଫେସ୍‌ରେ ପୋର୍ଟ `28005` ରେ ହୋଷ୍ଟ ହେବ। ସଂଳାପ ବାକ୍ସରେ ଏହା ବଦଳାଇପାରିବେ। କ୍ଲାଏଣ୍ଟ ଏହି ସର୍ଭର୍କୁ ସଂଯୋଗ କରିପାରୁଛି ବୋଲି ନିଶ୍ଚିତ କରନ୍ତୁ।
+ସ୍ଥାନୀୟ ନେଟୱର୍କରେ ଅଲଗା ସେଟିଂସ୍ ବିନା ଏହା କାମ କରିବା କଥା। ଇଣ୍ଟରନେଟ୍‌ରୁ ସର୍ଭର୍କୁ ସଂଯୋଗ କରିବାକୁ ରାଉଟର୍‌ରେ ପୋର୍ଟ ଫରୱାର୍ଡ କରିବାକୁ ପଡ଼ିବ। ଏ ବିଷୟରେ ଅଧିକ ତଥ୍ୟ [ଏଠାରେ](https://en.wikipedia.org/wiki/Port_forwarding/) ମିଳିବ।
 
-If you cannot forward the port, you can use a service like [ngrok](https://ngrok.com/). This will create a tunnel to your local server. This is useful if you want to share the document with other people.
+ପୋର୍ଟ ଫରୱାର୍ଡ କରି ନ ପାରିଲେ [ngrok](https://ngrok.com/) ପରି ସେବା ବ୍ୟବହାର କରିପାରିବେ। ଏହା ଆପଣଙ୍କ ସ୍ଥାନୀୟ ସର୍ଭର୍କୁ ଏକ ଟନେଲ୍ ତିଆରି କରିବ। ଅନ୍ୟମାନଙ୍କ ସହ ଦସ୍ତାବିଜ ଅଂଶୀଦାର କରିବାକୁ ଚାହିଁଲେ ଏହା ଉପଯୋଗୀ।
 
-For ngrok the command would look like this:
+ngrok ପାଇଁ କମାଣ୍ଡ ଏପରି ହେବ:
 
 ```bash
 ngrok http 28005
 ```
 
-### Connect to the server
+### ସର୍ଭର୍‌କୁ ସଂଯୋଗ କରନ୍ତୁ
 
-Now you need to connect to the server. To do this, go to the home page and click on the plus button like you would create a new document. There you will see a new menu item called `Connect`.
+ଏବେ ସର୍ଭର୍କୁ ସଂଯୋଗ କରନ୍ତୁ। ଏଥିପାଇଁ ମୂଳ ପୃଷ୍ଠାକୁ ଯାଇ ନୂଆ ଦସ୍ତାବିଜ ତିଆରି କଲା ପରି ଯୋଗ ଚିହ୍ନ ବଟନ୍ କ୍ଲିକ୍ କରନ୍ତୁ। ସେଠାରେ `Connect` ନାମରେ ନୂଆ ମେନୁ ବିକଳ୍ପ ଦିଶିବ।
 
-Click on this and you will see a dialog. Enter the connection URL here.
-If you are in the same network, you can use the local IP address of the computer where the server is running.
-The URL should look like this: `ws://{ip}:28005`. Replace `{ip}` with the IP address of the computer. You can find the IP address with the command `ipconfig` on Windows or `ifconfig` on Linux. On Android you can find the IP address in the Wi‑Fi settings.
+ଏହାକୁ କ୍ଲିକ୍ କଲେ ସଂଳାପ ବାକ୍ସ ଦିଶିବ। ଏଠାରେ ସଂଯୋଗ URL ଦିଅନ୍ତୁ।
+ସମାନ ନେଟୱର୍କରେ ଥିଲେ ସର୍ଭର୍ ଚାଲୁଥିବା କମ୍ପ୍ୟୁଟରର ସ୍ଥାନୀୟ IP ଠିକଣା ବ୍ୟବହାର କରିପାରିବେ।
+URL ଏପରି ହେବ: `ws://{ip}:28005`। `{ip}` ବଦଳରେ କମ୍ପ୍ୟୁଟରର IP ଠିକଣା ଦିଅନ୍ତୁ। Windows ରେ `ipconfig` ବା Linux ରେ `ifconfig` କମାଣ୍ଡ ଦ୍ୱାରା IP ଠିକଣା ପାଇପାରିବେ। Android ରେ Wi‑Fi ସେଟିଂସ୍‌ରେ IP ଠିକଣା ମିଳିବ।
 
-If you are not in the same network, you need to use the public IP address of the computer. You can find this by searching for `what is my IP` in your favorite search engine. The URL should look like the one above, but with the public IP address.
+ସମାନ ନେଟୱର୍କରେ ନ ଥିଲେ କମ୍ପ୍ୟୁଟରର ସାର୍ବଜନୀନ IP ଠିକଣା ବ୍ୟବହାର କରିବାକୁ ପଡ଼ିବ। ପସନ୍ଦର ସର୍ଚ୍ଚ ଇଞ୍ଜିନ୍‌ରେ `what is my IP` ଖୋଜି ଏହା ପାଇପାରିବେ। URL ଉପର ପରି ହେବ, ତେବେ ସାର୍ବଜନୀନ IP ଠିକଣା ରହିବ।
 
-If you use ngrok, the setup is a bit different. Replace the `https` with `wss` and add the port `:28005` at the end. The URL should look like this: `wss://{random}:28005`. Replace the random part with the part that ngrok gives you.
+ngrok ବ୍ୟବହାର କଲେ ସେଟ୍‌ଅପ୍ ଟିକେ ଭିନ୍ନ। `https` ବଦଳରେ `wss` ଲେଖନ୍ତୁ ଓ ଶେଷରେ ପୋର୍ଟ `:28005` ଯୋଡ଼ନ୍ତୁ। URL ଏପରି ହେବ: `wss://{random}:28005`। ଅନିୟମିତ ଅଂଶ ବଦଳରେ ngrok ଦେଇଥିବା ଅଂଶ ରଖନ୍ତୁ।

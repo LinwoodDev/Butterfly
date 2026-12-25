@@ -3,66 +3,66 @@ title: Depozitare
 sidebar_position: 2
 ---
 
-There are multiple ways of storing notes in Butterfly.
-Either by using your device storage, or by using the cloud storage (WebDAV).
+Există mai multe moduri de a stoca notele în Butterfly.
+Poți folosi spațiul de stocare al dispozitivului sau stocarea în cloud (WebDAV).
 
-## Data directory {#data-directory}
+## Director de date {#data-directory}
 
-The data directory is the directory where documents, templates, and packs are stored.
-On desktop you can find it in `~/Documents/Linwood/Butterfly`.
+În directorul de date se păstrează documentele, șabloanele și pachetele.
+Pe desktop îl găsești la `~/Documents/Linwood/Butterfly`.
 Pe mobil este în `getExternalFilesDir(null)/Linwood/Butterfly`.
-You can also change it under [Settings → Data](../settings/#data-and-connections).
+Îl poți schimba și din [Setări → Date](../settings/#data-and-connections).
 
 În acest director veţi găsi un folder `Documents`, `Templates` şi `Packs`.
 
-Changing **Settings → Data → Data directory** moves the existing application data
-to the new directory. To browse additional folders while keeping this directory,
-add local connections instead.
+Dacă schimbi **Setări → Date → Director de date**, datele existente ale aplicației se mută
+în noul director. Pentru a răsfoi alte dosare păstrând acest director,
+adaugă conexiuni locale.
 
-## Local connections {#local}
+## Conexiuni locale {#local}
 
-On native platforms, open **Settings → Connections → Add connection → Local**.
-Choose a name and a base directory, then select **Create**. Add a connection for
-each storage location you want to browse. Use **Sources** in the file view to
-switch between the default storage and your connections. You can also choose a
-default connection in Settings.
+În aplicațiile native, deschide **Setări → Conexiuni → Adaugă o conexiune → Local**.
+Alege un nume și un director de bază, apoi selectează **Creează**. Adaugă o conexiune pentru
+fiecare spațiu de stocare pe care vrei să îl răsfoiești. Folosește **Surse** în vizualizarea fișierelor pentru a
+comuta între spațiul de stocare implicit și conexiunile tale. Poți alege și o
+conexiune implicită în Setări.
 
-By default, a connection with base directory `/mnt/data/notes` stores notes in
-`/mnt/data/notes/Documents`, templates in `/mnt/data/notes/Templates`, and packs
-in `/mnt/data/notes/Packs`. Open **Advanced** to change these directories:
+Implicit, o conexiune cu directorul de bază `/mnt/data/notes` stochează notele în
+`/mnt/data/notes/Documents`, șabloanele în `/mnt/data/notes/Templates`, iar pachetele
+în `/mnt/data/notes/Packs`. Deschide **Avansat** pentru a schimba aceste directoare:
 
-| Dosar documente                                       | Where notes are stored                 |
-| ----------------------------------------------------- | -------------------------------------- |
-| Empty                                                 | Documents disabled for this connection |
-| `Documents` (default)              | `/mnt/data/notes/Documents`            |
-| `myfolder`                                            | `/mnt/data/notes/myfolder`             |
-| `.`                                                   | `/mnt/data/notes` directly             |
-| `/mnt/other/notes` (absolute path) | `/mnt/other/notes`                     |
+| Dosar documente                                       | Unde se stochează notele                       |
+| ----------------------------------------------------- | ---------------------------------------------- |
+| Gol                                                   | Documente dezactivate pentru această conexiune |
+| `Documents` (Implicit)             | `/mnt/data/notes/Documents`                    |
+| `myfolder`                                            | `/mnt/data/notes/myfolder`                     |
+| `.`                                                   | Direct în `/mnt/data/notes`                    |
+| `/mnt/other/notes` (cale absolută) | `/mnt/other/notes`                             |
 
-The same rules apply to the Templates and Packs directory fields. An empty field
-disables that directory type for this connection, without creating a replacement
-folder. Use `.` to store files directly in the base folder.
-If you leave the base directory empty, every enabled directory must be an absolute path.
-Choosing a directory adds access to that folder; it does not import or move its
-existing files. Existing connections keep their configured directory layout.
+Aceleași reguli se aplică și câmpurilor pentru directoarele de șabloane și pachete. Un câmp gol
+dezactivează acel tip de director pentru conexiunea curentă fără a crea alt
+dosar în locul lui. Folosește `.` pentru a stoca fișierele direct în dosarul de bază.
+Dacă lași necompletat directorul de bază, trebuie să indici o cale absolută pentru fiecare director activat.
+Alegerea unui director oferă acces la dosarul respectiv fără a importa sau muta
+fișierele existente. Conexiunile existente își păstrează structura de directoare configurată.
 
-Paths **inside the file view** are relative to the selected source's Documents
-directory. For example, `/myfolder/note.bfly` inside a connection whose Documents
-directory is `/mnt/data/notes` means `/mnt/data/notes/myfolder/note.bfly` on disk.
-Do not enter the full device path in the file view or a template's note directory.
-Enter device paths in the connection's directory settings instead.
+Căile **din vizualizarea fișierelor** sunt relative la directorul Documents
+al sursei selectate. De exemplu, `/myfolder/note.bfly` într-o conexiune în care directorul Documents
+este `/mnt/data/notes` corespunde căii `/mnt/data/notes/myfolder/note.bfly` de pe disc.
+Nu introduce calea completă de pe dispozitiv în vizualizarea fișierelor sau în directorul de note al unui șablon.
+Introdu căile de pe dispozitiv în setările directoarelor conexiunii.
 
-### Opening and removing connections
+### Deschiderea și eliminarea conexiunilor
 
-A note opened from a connection displays `@connection_name` after its path to
-identify the source. A `.bfly` or `.tbfly` note opened from your device's file
-manager uses its device path and saves back to that file. It does not need a
-connection name. Importing other formats creates a new Butterfly note when saved.
+La o notă deschisă printr-o conexiune, după cale apare `@connection_name` pentru
+identificarea sursei. O notă `.bfly` sau `.tbfly` deschisă din managerul de
+fișiere al dispozitivului folosește calea de pe dispozitiv și se salvează în același fișier. Nu are nevoie de un
+nume de conexiune. Dacă imporți alte formate, la salvare se creează o notă Butterfly nouă.
 
-Removing a connection only removes its configuration from Butterfly. It does not
-delete or move notes, templates, or packs in the connected directories. Add the
-connection again to browse them. An open document whose connection was removed
-cannot save to that connection; reconnect it or export the note to another folder.
+Eliminarea unei conexiuni șterge doar configurația ei din Butterfly. Această acțiune nu
+șterge și nu mută notele, șabloanele sau pachetele din directoarele conectate. Adaugă din nou
+conexiunea pentru a le răsfoi. Un document deschis a cărui conexiune a fost eliminată
+nu mai poate fi salvat prin acea conexiune. Restabilește conexiunea sau exportă nota în alt dosar.
 
 ## Web {#web}
 
@@ -71,7 +71,7 @@ Deschideți instrumentele de dezvoltare din browser și veți vedea datele.
 
 ## Platforme native
 
-By default, the application saves the data in your documents folder in a subfolder called "Linwood/Butterfly". This folder is created when you save data for the first time. Acest dosar poate fi modificat în setări.
+Implicit, aplicația salvează datele în subdosarul „Linwood/Butterfly” din dosarul tău de documente. Dosarul se creează când salvezi date pentru prima dată. Acest dosar poate fi modificat în setări.
 
 ## Stocare la distanță {#remote}
 
@@ -81,66 +81,66 @@ Această caracteristică nu este disponibilă pe web.
 
 :::
 
-The application data can be stored on a remote server. Acest lucru este util dacă doriți să partajați datele cu alte persoane sau dacă aveți mai multe computere. În prezent, numai protocolul `WebDAV` este suportat.
+Datele aplicației pot fi stocate pe un server la distanță. Acest lucru este util dacă doriți să partajați datele cu alte persoane sau dacă aveți mai multe computere. În prezent, numai protocolul `WebDAV` este suportat.
 
-To add a remote server, open [Settings → Connections](../settings/#data-and-connections) and add a connection.
+Pentru a adăuga un server la distanță, deschide [Setări → Conexiuni](../settings/#data-and-connections) și adaugă o conexiune.
 Adăugați adresa URL a serverului remote și numele de utilizator și parola. După aceasta, puteți specifica folderul în care sunt stocate datele.
 
-To get the WebDAV URL, please visit the documentation:
+Pentru a obține adresa URL WebDAV, consultă documentația:
 
-[Nextcloud](https://docs.nextcloud.com/server/latest/user_manual/en/files/access_webdav.html) (it should look like this: `https://nextcloud.example.com/remote.php/dav/files/username/`, replace `username` and `nextcloud.example.com` with the correct values)
+[Nextcloud](https://docs.nextcloud.com/server/latest/user_manual/en/files/access_webdav.html) (adresa ar trebui să arate astfel: `https://nextcloud.example.com/remote.php/dav/files/username/`. Înlocuiește `username` și `nextcloud.example.com` cu valorile corecte)
 
-### Instructions for NextCloud
+### Instrucțiuni pentru Nextcloud
 
-#### How to get the URL
+#### Cum obții adresa URL
 
-1. Go to `Files`
-   ![](@assets/img/webDAV/URLstep1.png)
-2. Press the button on the bottom of the sidebar `Files settings`
-   ![](@assets/img/webDAV/URLstep2.png)
-3. Scroll down to the `WebDAV` section, then copy the full URL shown inside
-   ![](@assets/img/webDAV/URLstep3and4.png)
-4. Switch to Butterfly, and paste the URL in the URL input box in Butterfly
-   ![](@assets/img/webDAV/URLstep5.png)
+1. Mergi la `Files`
+  ![](@assets/img/webDAV/URLstep1.png)
+2. Apasă butonul `Files settings` din partea de jos a barei laterale
+  ![](@assets/img/webDAV/URLstep2.png)
+3. Derulează până la secțiunea `WebDAV` și copiază adresa URL completă afișată acolo
+  ![](@assets/img/webDAV/URLstep3and4.png)
+4. Treci la Butterfly și lipește adresa în câmpul URL
+  ![](@assets/img/webDAV/URLstep5.png)
 
-#### How to get the password and username
+#### Cum obții parola și numele de utilizator
 
-1. Go to your Nextcloud account info by pressing the profile picture on the corner
-2. Then, press `Settings`
-   ![](@assets/img/webDAV/Name1.png)
-3. In the Security tab, scroll down to `Devices & sessions`
-4. Enter any name for the app name input box
-   - "Butterfly Connection" is a good name to use, as it is identifiable and clear.
-5. Press the button called `Create new app password`
-   ![](@assets/img/webDAV/Name2.png)
-6. After authenticating, copy the app password username shown on the page, and paste it in the username input box in Butterfly
-   ![](@assets/img/webDAV/Name3.png)
-7. Finally, copy the password and paste it in the password input box in Butterfly
-   ![](@assets/img/webDAV/Name4.png)
+1. Apasă fotografia de profil din colț pentru a deschide informațiile contului Nextcloud
+2. Apoi apasă `Settings`
+  ![](@assets/img/webDAV/Name1.png)
+3. În fila Securitate, derulează până la `Devices & sessions`
+4. Introdu orice nume în câmpul pentru numele aplicației
+   - „Conexiune Butterfly” este un nume potrivit, clar și ușor de recunoscut.
+5. Apasă butonul `Create new app password`
+  ![](@assets/img/webDAV/Name2.png)
+6. După autentificare, copiază numele de utilizator afișat pe pagină pentru parola aplicației și lipește-l în câmpul pentru numele de utilizator din Butterfly
+  ![](@assets/img/webDAV/Name3.png)
+7. La final, copiază parola și lipește-o în câmpul pentru parolă din Butterfly
+  ![](@assets/img/webDAV/Name4.png)
 
-#### Finalizing the connection setup
+#### Finalizarea configurării conexiunii
 
-After doing the above, press the `Connect` button.
+După ce ai urmat pașii de mai sus, apasă butonul `Connect`.
 
-If you have done everything correctly, there will be some new stuff down the popup.
-![2 new input boxes appear down the list in the popup](@assets/img/webDAV/Directory1.jpg)
+Dacă ai făcut totul corect, în partea de jos a ferestrei vor apărea câmpuri noi.
+![În partea de jos a listei din fereastră apar două câmpuri noi](@assets/img/webDAV/Directory1.jpg)
 
-Type the name of this connection in the `Name` inputbox, you can name it anything.
+Introdu în câmpul `Name` numele acestei conexiuni. Poți alege orice nume.
 
-Then, for the `Directory` inputbox, you need to type where should Butterfly store stuff inside this cloud storage.
+Apoi, în câmpul `Directory`, indică unde să stocheze Butterfly datele în acest spațiu din cloud.
 
-For example:
-if you type `ButterflyDocs` for `Directory`, Butterfly will store all your files inside the `ButterflyDocs` folder in your cloud storage.
+De exemplu,
+dacă introduci `ButterflyDocs` în câmpul `Directory`, Butterfly va stoca toate fișierele tale în dosarul `ButterflyDocs` din cloud.
 
 :::note
 
-- Avoid symbols in folder names (to be safe)
-- Butterfly will create the folder if it doesnt exist
-  :::
+- Pentru siguranță, evită simbolurile în numele dosarelor
+- Butterfly va crea dosarul dacă acesta nu există
+:::
 
-Lastly, after typing the name of the folder you want Butterfly to store your notes in, press `Create`.
+La final, după ce ai introdus numele dosarului în care vrei să păstrezi notele Butterfly, apasă `Create`.
 
-That's it. Syncing to the cloud should work now. 🎉
+Gata! Sincronizarea cu spațiul din cloud ar trebui să funcționeze acum. 🎉
 
 ### Sincronizare offline {#offline}
 
@@ -155,32 +155,32 @@ Există câteva limitări:
 ## Alte metode de depozitare
 
 Dacă ești pe un dispozitiv nativ, poți sincroniza și directorul aplicației cu platforma ta preferată.
-Google Drive has [an official app](https://www.google.com/drive/download/) on Windows and there are unofficial ones on the Play Store.
-On Linux you can also use the native remote storage system and change your data directory to this or add a new external storage if you click on the add connection button.
+Google Drive are [o aplicație oficială](https://www.google.com/drive/download/) pentru Windows, iar în Magazinul Play găsești aplicații neoficiale.
+Pe Linux poți folosi și sistemul nativ de stocare la distanță. Alege acest spațiu ca director de date sau adaugă un spațiu de stocare extern apăsând butonul de adăugare a unei conexiuni.
 
-## Supported file types {#supported-file-types}
+## Tipuri de fișiere acceptate {#supported-file-types}
 
-Butterfly supports importing SVG, Butterfly Note (.bfly), Butterfly Raw Note (.tbfly).
+Butterfly poate importa fișiere SVG, note Butterfly (.bfly) și note Butterfly brute (.tbfly).
 
-For the steps to bring files into a document or create output files, see [Importing](../importing/) and [Exporting](../exporting/).
+Pentru a afla cum să aduci fișiere într-un document sau să generezi fișiere de ieșire, consultă [Importul](../importing/) și [Exportul](../exporting/).
 
-### Butterfly Note (.bfly)
+### Notă Butterfly (.bfly)
 
-This file type is the recommended format for saving notes.
+Acesta este formatul recomandat pentru salvarea notelor.
 
-It is a zip archive containing the information (mostly in JSON files) about the note.
-These included JSON files aren't optimized to be readable by a human in its raw form.
+Este o arhivă ZIP care conține informațiile despre notă, în principal în fișiere JSON.
+Fișierele JSON incluse nu sunt optimizate pentru citire directă în forma lor brută.
 
-### Butterfly Raw Note (.tbfly)
+### Notă Butterfly brută (.tbfly)
 
-This file is recommended for use with version control software like git.
+Acest fișier este recomandat dacă folosești un sistem de control al versiunilor precum Git.
 
-This file is **not** a zip archive; instead it is a _JSON_ file.
-It contains all the information about the note in a single JSON file that is optimized for being readable and nicely formatted. It is slower to load than the normal Butterfly Note.
+Acest fișier **nu** este o arhivă ZIP, ci un fișier _JSON_.
+Conține toate informațiile despre notă într-un singur fișier JSON, formatat pentru a fi ușor de citit. Se încarcă mai lent decât o notă Butterfly obișnuită.
 
-### VSG
+### SVG
 
-This file type doesn't save information about the note!
-When this file is imported into Butterfly, it is treated as a single image.
+Acest tip de fișier nu salvează informații despre notă!
+La importul în Butterfly, fișierul este tratat ca o singură imagine.
 
-Use this _ONLY_ when the note shouldn't be modified by Butterfly.
+Folosește acest format _DOAR_ dacă nota nu trebuie modificată în Butterfly.

@@ -2,29 +2,29 @@
 title: Presentazione
 ---
 
-The Presentation tool animates the camera across a page. You can move and zoom the view between keyframes, pause at breakpoints, and play the result as a presentation. Add the tool from **Add**, then select it to open the presentation toolbar.
+Lo strumento Presentazione anima i movimenti della fotocamera sulla pagina. Puoi spostare la vista e regolare lo zoom tra i fotogrammi chiave, fare pause nei punti di interruzione e riprodurre il risultato come presentazione. Inserisci lo strumento da **Aggiungi**, quindi selezionalo per aprire la barra di presentazione.
 
-## Create an animation
+## Creare un’animazione
 
-1. Open the animation menu in the presentation toolbar and choose **Create**. Give the animation a name.
-2. Move to a frame on the timeline. Position and zoom the canvas where you want the camera to be at that point.
-3. Open the **Keyframe** menu. Add a camera keyframe to record the current position and zoom. Add more keyframes at later frames to create movement between them.
-4. Use **Play** to preview the animation and **Stop** to return to its start. The timeline and frame field let you jump to a specific frame.
+1. Apri il menu di animazione nella barra di presentazione e scegli **Crea**. Dai un nome all’animazione.
+2. Vai a un fotogramma sulla linea temporale. Sposta la tela e regola lo zoom per ottenere l’inquadratura desiderata in quel momento.
+3. Apri il menu **Fotogramma chiave**. Aggiungi un fotogramma chiave della fotocamera per registrare posizione e zoom attuali. Aggiungi altri fotogrammi chiave più avanti per creare movimento tra di essi.
+4. Usa **Riproduci** per vedere l’anteprima e **Ferma** per tornare all’inizio. La linea temporale e il campo del fotogramma permettono di passare a un fotogramma preciso.
 
-The Keyframe menu can also record only **Position** or **Zoom**. A **Breakpoint** pauses playback at that frame. Remove an unwanted key from the same menu after selecting its frame.
+Il menu Fotogramma chiave può anche registrare solo la **Posizione** o lo **Zoom**. Un **punto di interruzione** mette in pausa la riproduzione in quel fotogramma. Per rimuovere un fotogramma chiave, selezionalo e usa lo stesso menu.
 
-## Adjust and present
+## Regolare e presentare
 
-Use the animation menu to duplicate, rename, or delete an animation. The settings menu controls **FPS** (frames per second), the current frame, and the animation's duration. A longer duration gives you more frames to work with; FPS controls playback speed.
+Usa il menu di animazione per duplicare, rinominare o eliminare un’animazione. Nel menu delle impostazioni puoi regolare gli **FPS** (fotogrammi al secondo), il fotogramma corrente e la durata dell’animazione. Una durata maggiore offre più fotogrammi. Gli FPS determinano la velocità di riproduzione.
 
-Open the presentation menu and choose **Play** to enter presentation mode. Butterfly shows the available controls before starting and offers a full-screen option. The same menu can export the animation to PDF using its camera positions and breakpoints. For other output formats, see [Exporting](../../exporting/).
+Apri il menu di presentazione e scegli **Riproduci** per entrare in modalità presentazione. Prima di iniziare, Butterfly mostra i comandi disponibili e propone lo schermo intero. Lo stesso menu consente di esportare l’animazione in PDF usando le posizioni della fotocamera e i punti di interruzione. Per altri formati di uscita, consulta [Esportazione](../../exporting/).
 
-## Animation settings
+## Impostazioni dell’animazione
 
-Animation settings are available after you select the tool:
+Le impostazioni dell’animazione appaiono dopo la selezione dello strumento.
 
-| Setting   | Predefinito | Descrizione                                                                         |
-| --------- | ----------- | ----------------------------------------------------------------------------------- |
-| FPS       | 24          | Frames played each second.                                          |
-| Durata    | 250 frames  | Total length of the animation timeline.                             |
-| Keyframes | Nessuno     | Camera position, zoom, and breakpoints recorded at selected frames. |
+| Impostazione      | Predefinito    | Descrizione                                                                                                |
+| ----------------- | -------------- | ---------------------------------------------------------------------------------------------------------- |
+| FPS               | 24             | Fotogrammi riprodotti al secondo.                                                          |
+| Durata            | 250 fotogrammi | Durata totale della linea temporale dell’animazione.                                       |
+| Fotogrammi chiave | Nessuno        | Posizione della fotocamera, zoom e punti di interruzione registrati nei fotogrammi scelti. |

@@ -1,26 +1,26 @@
 ---
-title: Importing
+title: Invoer
 ---
 
-Butterfly can bring documents and media into an open note. Open **Add** in the document toolbar and choose an item in the **Import** section. The available entries depend on your device; the file picker can offer more formats than the quick entries shown in the catalog.
+Met Butterfly kan jy dokumente en media in ’n oop nota invoeg. Maak **Voeg by** op die dokument se nutsbalk oop en kies ’n item in die **Voer in**-afdeling. Die beskikbare inskrywings hang van jou toestel af. Die lêerkieser kan meer formate bied as die vinnige keuses in die katalogus.
 
-## Choose a source
+## Kies ’n bron
 
-- **File** opens the file picker for supported documents and media. You can select multiple images and import them together.
-- **OneNote** selects a `.one` section or `.onepkg` notebook package. See the [OneNote guide](../onenote/) for export steps and conversion limits.
-- **Camera** captures an image on devices that provide a camera.
+- **Lêer** maak die lêerkieser vir ondersteunde dokumente en media oop. Jy kan verskeie prente kies en saam invoer.
+- **OneNote** kies ’n `.one`-afdeling of ’n `.onepkg`-notaboekpakket. Sien die [OneNote-gids](../onenote/) vir die uitvoerstappe en beperkings van die omskakeling.
+- **Kamera** neem ’n foto op toestelle met ’n kamera.
 
-The import workflow also supports Butterfly notes (`.bfly` and `.tbfly`), Xournal++ (`.xopp`), Markdown, images, SVG, and PDF. The [storage guide](../storage/#supported-file-types) explains the two Butterfly note formats.
+Jy kan ook Butterfly-notas (`.bfly` en `.tbfly`), Xournal++ (`.xopp`), Markdown, prente, SVG en PDF invoer. Die [bergingsgids](../storage/#supported-file-types) verduidelik die twee Butterfly-notaformate.
 
-## Place content on the canvas
+## Plaas inhoud op die doek
 
-1. Open the note where you want the content.
-2. Choose **Add → Import**, then select a source and file.
-3. Follow the import dialog. Some formats have additional options before you confirm.
-4. Place or adjust the imported content on the canvas as needed.
+1. Maak die nota oop waarin jy die inhoud wil plaas.
+2. Kies **Voeg by → Voer in** en kies dan ’n bron en lêer.
+3. Volg die aanwysings in die invoerdialoog. Vir sommige formate is daar ekstra opsies voordat jy bevestig.
+4. Plaas die ingevoerde inhoud op die doek of pas dit aan soos nodig.
 
-For repeated imports of the same type, use the pin button beside an import entry in **Add**. The resulting toolbar tool starts that import when used on the canvas, at the position you choose. You can change its import type from the tool properties.
+Om dieselfde soort inhoud herhaaldelik in te voer, gebruik die speldknoppie langs ’n invoeropsie onder **Voeg by**. Die nuwe gereedskap op die nutsbalk begin daardie invoer op die posisie wat jy op die doek kies. Jy kan die invoertipe in die gereedskap se eienskappe verander.
 
-When selecting multiple images through **File** or an image import tool, Butterfly arranges them vertically in selection order. Place the group on the canvas in one step; each image remains separately editable afterward.
+Wanneer jy verskeie prente via **Lêer** of die prentinvoergereedskap kies, rangskik Butterfly hulle vertikaal in die volgorde waarin jy hulle gekies het. Plaas die groep in een stap op die doek. Jy kan elke prent daarna steeds afsonderlik redigeer.
 
-An imported SVG is placed as an image rather than being converted into separate editable Butterfly shapes. If you need to keep editing the original Butterfly note, import or open a `.bfly` or `.tbfly` file instead. To produce files for another app, see [Exporting](../exporting/).
+’n Ingevoerde SVG word as ’n prent geplaas en word nie in afsonderlike redigeerbare Butterfly-vorms omgeskakel nie. As jy die oorspronklike Butterfly-nota verder wil redigeer, voer eerder ’n `.bfly`- of `.tbfly`-lêer in of maak dit oop. Sien [Uitvoer](../exporting/) om lêers vir ’n ander toepassing te skep.

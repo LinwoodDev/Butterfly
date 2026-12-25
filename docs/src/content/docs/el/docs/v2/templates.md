@@ -2,31 +2,31 @@
 title: Πρότυπα
 ---
 
-In Butterfly, templates are a helpful way to make a document a starting point for quick use.
+Στο Butterfly, τα πρότυπα σάς επιτρέπουν να χρησιμοποιείτε ένα έγγραφο ως αφετηρία για γρήγορη εκκίνηση.
 
-For example, if you like having a [highlighter](../tools/pen/) and a dotted [background](../background/) when taking notes, you can use templates to quickly apply the tools you need and the specific background you like.
+Για παράδειγμα, αν προτιμάτε [μαρκαδόρο επισήμανσης](../tools/pen/) και [φόντο](../background/) με κουκκίδες όταν κρατάτε σημειώσεις, με τα πρότυπα μπορείτε να εφαρμόζετε γρήγορα τα εργαλεία και το φόντο της προτίμησής σας.
 
-## What do templates store?
+## Τι αποθηκεύουν τα πρότυπα;
 
-Templates are basically documents that you use as a starting point.
+Τα πρότυπα είναι ουσιαστικά έγγραφα που χρησιμοποιείτε ως αφετηρία.
 
-They store everything a normal document does, including:
+Αποθηκεύουν ό,τι και ένα κανονικό έγγραφο, όπως:
 
-- [Tools](../tools/)
-- Document Content like pictures, drawings, strokes, etc.
-- The settings for each tool
-- [Layers](../layers/)
-- [Areas](../areas/)
-- [Pages](../pages/)
+- [Εργαλεία](../tools/)
+- Περιεχόμενο εγγράφου όπως εικόνες, σχέδια, πινελιές κ.λπ.
+- Οι ρυθμίσεις κάθε εργαλείου
+- [Επίπεδα](../layers/)
+- [Περιοχές](../areas/)
+- [Σελίδες](../pages/)
 
-## How to make a template?
+## Πώς δημιουργώ ένα πρότυπο;
 
-Make a note with the content, tools, pages, and background you want to reuse. Open the Butterfly menu, choose **Templates**, then select **Create** in the template dialog. Enter a name. The file name and directory fields are optional; use them if you want to control how the template is stored.
+Δημιουργήστε μια σημείωση με το περιεχόμενο, τα εργαλεία, τις σελίδες και το φόντο που θέλετε να χρησιμοποιήσετε ξανά. Ανοίξτε το μενού Butterfly, επιλέξτε **Πρότυπα** και έπειτα **Δημιουργία** στο παράθυρο προτύπων. Εισαγάγετε ένα όνομα. Τα πεδία ονόματος αρχείου και καταλόγου είναι προαιρετικά. Συμπληρώστε τα αν θέλετε να καθορίσετε πώς θα αποθηκευτεί το πρότυπο.
 
-When creating another note, select a template from the Home view's Quickstart section or choose **Templates** from the Butterfly menu in an open document. Creating a note from a template makes a separate document, so later edits to that note do not change the template.
+Όταν δημιουργείτε άλλη σημείωση, επιλέξτε πρότυπο από τη Γρήγορη εκκίνηση της αρχικής οθόνης ή επιλέξτε **Πρότυπα** από το μενού Butterfly σε ανοιχτό έγγραφο. Μια σημείωση από πρότυπο δημιουργείται ως ξεχωριστό έγγραφο, οπότε οι μεταγενέστερες αλλαγές στη σημείωση δεν επηρεάζουν το πρότυπο.
 
-The template dialog can switch storage connections and export templates as packaged or raw Butterfly files. You can also select multiple user templates to export or delete them.
+Από το παράθυρο προτύπων μπορείτε να αλλάζετε σύνδεση αποθήκευσης και να εξάγετε πρότυπα ως συσκευασμένα ή ακατέργαστα αρχεία Butterfly. Μπορείτε επίσης να επιλέξετε πολλά πρότυπα χρήστη για εξαγωγή ή διαγραφή.
 
-## Where can I find more templates?
+## Πού θα βρω περισσότερα πρότυπα;
 
-Export a template from the template dialog to share it as a Butterfly file. You can also share templates with the community through [Matrix or Discord](/community/).
+Εξαγάγετε ένα πρότυπο από το παράθυρο προτύπων για να το μοιραστείτε ως αρχείο Butterfly. Μπορείτε επίσης να μοιραστείτε πρότυπα με την κοινότητα μέσω [Matrix ή Discord](/community/).

@@ -1,5 +1,5 @@
 ---
-title: Hand tool
+title: Công cụ «Tay»
 ---
 
-With this tool you can move on the page.
+Dùng công cụ này để di chuyển trên trang.

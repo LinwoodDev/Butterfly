@@ -1,27 +1,27 @@
 ---
-title: Grid tool
+title: Mřížka
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 Přepínatelný nástroj]
 
-This is a special tool.
-It can't be selected and will run the action immediately when you click on it.
+Jde o speciální nástroj.
+Tento nástroj nelze vybrat. Kliknutím na něj se akce ihned provede.
 
 :::
 
-With this tool you can show a grid over the canvas.
-Inputs get snapped to the grid.
+Tímto nástrojem zobrazíte nad plátnem mřížku.
+Vstupy se přichytí k mřížce.
 
-The grid is a canvas aid. To draw straight lines at a chosen angle, use the [Ruler tool](../ruler/). To make a grid part of the page itself, configure a [pattern background](../../background/#pattern-layers).
+Mřížka je pomůcka pro kreslení na plátně. Kreslete rovné čáry pod zvoleným úhlem pomocí [pravítka](../ruler/). Aby byla mřížka součástí stránky, nastavte [pozadí se vzorem](../../background/#pattern-layers).
 
 ## Konfigurace
 
-|             Majetek |           Výchozí           | L 343, 22.12.2009, s. 1).              |
-| ------------------: | :-------------------------: | :----------------------------------------------------------------------------------------------------- |
-|            Velikost | (20, 20) | The size of the grid cells on the x and y axis.                                        |
-|              Offset |  (0, 0)  | The offset of the grid on the x and y axis.                                            |
-|               Barva |            Černý            | The color of the grid.                                                                 |
-|                Alfa |             255             | The opacity of the grid lines.                                                         |
-|               Šířka |              1              | The width of the grid lines.                                                           |
-|  Přiblížení závislé |           nepravda          | Changes the grid cell spacing and snapping behavior relative to the zoom level.        |
-| Závislost na poloze |           nepravda          | Makes the grid depend on the canvas position instead of staying fixed on the viewport. |
+|             Majetek |           Výchozí           | L 343, 22.12.2009, s. 1).       |
+| ------------------: | :-------------------------: | :---------------------------------------------------------------------------------------------- |
+|            Velikost | (20, 20) | Velikost buněk mřížky v osách X a Y.                                            |
+|            Odsazení |  (0, 0)  | Posun mřížky v osách X a Y.                                                     |
+|               Barva |            Černý            | Barva mřížky.                                                                   |
+|                Alfa |             255             | Krytí čar mřížky.                                                               |
+|          Šířka tahu |              1              | Šířka čar mřížky.                                                               |
+|  Přiblížení závislé |            false            | Mění rozestupy buněk a přichytávání k mřížce podle úrovně přiblížení.           |
+| Závislost na poloze |            false            | Mřížka se pohybuje s plátnem místo toho, aby zůstala na pevném místě ve výřezu. |

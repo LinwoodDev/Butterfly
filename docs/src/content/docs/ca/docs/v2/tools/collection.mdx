@@ -1,24 +1,24 @@
 ---
-title: Collection tool
+title: Col·lecció
 ---
 
 import {Cursor, Selection, TextT, Trash, Stack} from "@phosphor-icons/react";
 
-:::note[⚡ Action tool]
+:::note[⚡ Acció]
 
-This is a special action tool.
-It can't be selected and will run the action immediately when you click on it.
+És una eina d’acció especial.
+No es pot seleccionar. L’acció s’executa tan bon punt hi fas clic.
 
 :::
 
-With this tool group multiple elements together. For more complex grouping see [layers](../../layers).
+Amb aquesta eina pots agrupar diversos elements. Per a agrupacions més complexes, consulta [Capes](../../layers).
 
-When you create an object, its collection will be set to the active collection set in the configuration. To change the collection of an existing object click "Change collection" and then proceed to type the name of the collection (which may or may not already exist). Leaving the collection field empty will set the collection to the default collection.
+Quan crees un objecte, s’afegeix a la col·lecció activa que hagis establert a la configuració. Per canviar la col·lecció d’un objecte existent, fes clic a «Canvia la col·lecció» i escriu el nom de la col·lecció, tant si ja existeix com si no. Si deixes el camp de col·lecció buit, es farà servir la col·lecció predeterminada.
 
-To select the active collection click on its name in the collection tool menu. There can only be one empty collection at once, and it will vanish as soon as another collection is selected.
+Per activar una col·lecció, fes clic al seu nom al menú de l’eina Col·lecció. Només hi pot haver una col·lecció buida alhora i desapareixerà tan bon punt en seleccionis una altra.
 
-* <Cursor className="inline-icon" /> `Select a custom collection` - Selects an existing named collection or creates a new empty collection, then makes it active.
-* <Selection className="inline-icon" /> `Select` - Selects all elements of the active collection.
-* <TextT className="inline-icon" /> `Rename` - Changes the name of the active collection. Renaming the default collection moves its elements into the entered collection name.
-* <Trash className="inline-icon" /> `Delete elements` - Deletes the active collection along with all of its elements.
-* <Stack className="inline-icon" /> `Move to Layer` - Moves all elements in the active collection to a specific layer.
+* <Cursor className="inline-icon" /> `Select a custom collection` - Selecciona una col·lecció existent amb nom o en crea una de nova i buida i l’activa.
+* <Selection className="inline-icon" /> `Select` - Selecciona tots els elements de la col·lecció activa.
+* <TextT className="inline-icon" /> `Rename` - Canvia el nom de la col·lecció activa. Si canvies el nom de la col·lecció predeterminada, els elements passen a la col·lecció amb el nom que hagis escrit.
+* <Trash className="inline-icon" /> `Delete elements` - Suprimeix la col·lecció activa i tots els elements que conté.
+* <Stack className="inline-icon" /> `Move to Layer` - Mou tots els elements de la col·lecció activa a una capa concreta.

@@ -1,37 +1,37 @@
 ---
-title: Select tool
+title: 선택 도구
 ---
 
-Use the Select tool to choose one or more canvas elements, then move, resize, or open their [Context menu](../../context_menu). Choose **Rectangle** mode to drag a rectangular selection region or **Lasso** mode to draw around irregular content.
+선택 도구로 캔버스의 요소를 하나 이상 선택한 후 이동하거나 크기를 조절하거나 [상황에 맞는 메뉴](../../context_menu)를 여세요. 드래그하여 사각형 범위를 선택하려면 **사각형** 모드를, 불규칙한 모양의 내용을 둘러 그리려면 **올가미** 모드를 선택하세요.
 
-After selecting an element, open its properties to edit values such as position and rotation. The context menu offers clipboard, arranging, layer, collection, and export actions. If you long press an empty part of the canvas, you can paste clipboard content at that position.
+요소를 선택한 후 속성을 열어 위치와 회전 각도 등의 값을 편집하세요. 상황에 맞는 메뉴에서는 클립보드, 정렬, 레이어, 컬렉션, 내보내기 관련 동작을 사용할 수 있습니다. 캔버스의 빈 곳을 길게 누르면 해당 위치에 클립보드 내용을 붙여넣을 수 있습니다.
 
-## Configuration
+## 설정
 
-| Property              |     Default    | 설명                                                                                                          |
-| --------------------- | :------------: | ----------------------------------------------------------------------------------------------------------- |
-| Mode                  |       사각형      | Mode of selection. Valid are Rectangle and Lasso                                            |
-| Hit mode              | Touch anywhere | [Hit shapes mode](#hit-mode)                                                                                |
-| Proportional resizing |        —       | Expand this section to choose which parts of selected elements should scale proportionally. |
+| 속성           |      기본값     | 설명                                                                 |
+| ------------ | :----------: | ------------------------------------------------------------------ |
+| 모드           |     직사각형     | 선택 모드입니다. 사각형과 올가미 중에서 선택할 수 있습니다. |
+| 접촉 감지 모드     | 어디든 터치하면 지우기 | [도형 감지 모드](#hit-mode)                                              |
+| 비율에 맞춰 크기 조절 |       —      | 이 섹션을 펼쳐 선택한 요소의 어느 부분을 비율에 맞춰 조절할지 선택하세요.         |
 
-The **Proportional resizing** section contains two independent options:
+**비율에 맞춰 크기 조절** 섹션에는 서로 독립적인 두 가지 옵션이 있습니다.
 
-| Option              | Default | 설명                                                                                                                           |
-| ------------------- | :-----: | ---------------------------------------------------------------------------------------------------------------------------- |
-| Keep aspect ratio   |   Off   | Preserve the selected elements' proportions when resizing. Hold Shift to constrain when off. |
-| Scale stroke widths |   Off   | Scale the width of element strokes proportionally when resizing.                                             |
+| 옵션         | 기본값 | 설명                                                                                                |
+| ---------- | :-: | ------------------------------------------------------------------------------------------------- |
+| 가로세로 비율 유지 |  끄기 | 크기를 조절할 때 선택한 요소의 비율을 유지합니다. 꺼져 있을 때는 Shift 키를 누르고 있으면 비율이 유지됩니다. |
+| 획 굵기도 조절   |  끄기 | 크기를 조절할 때 요소의 선 굵기도 비율에 맞춰 조절합니다.                                                 |
 
-The lock control in the selection outline constrains movement only. It does not affect aspect-ratio preservation.
+선택 윤곽선의 잠금 기능은 이동만 제한합니다. 가로세로 비율 유지에는 영향을 주지 않습니다.
 
-### Hit mode {#hit-mode}
+### 접촉 감지 모드 {#hit-mode}
 
-Defines which part of an element needs to be touched for it to be selected.
+요소의 어느 부분에 닿아야 선택되는지 지정합니다.
 
-Note that Touch edges and Touch anywhere are only relevant for [shapes](../shape)
-and [polygons](../polygon).
+가장자리를 터치하면 선택과 어디든 터치하면 선택은 [도형](../shape)과
+[다각형](../polygon)에만 적용됩니다.
 
-|                          Mode | 설명                                                                                          |
-| ----------------------------: | :------------------------------------------------------------------------------------------ |
-|                Full Selection | The selected area needs to fully enclose the element.                       |
-|    Select when touching edges | The shape will be selected when the selected area intersects any edge.      |
-| Select when touching anywhere | The shape will be selected when any part of it is inside the selected area. |
+|            모드 | 설명                                                   |
+| ------------: | :--------------------------------------------------- |
+|         전체 선택 | 선택 영역이 요소 전체를 둘러싸야 합니다.              |
+| 가장자리를 터치하면 선택 | 선택 영역이 어느 한 가장자리와 교차하면 도형이 선택됩니다.    |
+|   어디든 터치하면 선택 | 도형의 어느 부분이든 선택 영역 안에 포함되면 도형이 선택됩니다. |

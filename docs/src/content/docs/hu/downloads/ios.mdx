@@ -2,23 +2,23 @@
 title: iOS
 ---
 
-![Stable release version](https://img.shields.io/badge/dynamic/yaml?color=c4840d&label=Stable&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fstable%2Fapp%2Fpubspec.yaml&style=for-the-badge)
-![Nightly release version](https://img.shields.io/badge/dynamic/yaml?color=f7d28c&label=Nightly&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fnightly%2Fapp%2Fpubspec.yaml&style=for-the-badge)
+![Stabil verzió](https://img.shields.io/badge/dynamic/yaml?color=c4840d&label=Stable&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fstable%2Fapp%2Fpubspec.yaml&style=for-the-badge)
+![Éjszakai verzió](https://img.shields.io/badge/dynamic/yaml?color=f7d28c&label=Nightly&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fnightly%2Fapp%2Fpubspec.yaml&style=for-the-badge)
 
 import {CardGrid, TabItem, Tabs} from '@astrojs/starlight/components';
 import DownloadButton from '/src/components/DownloadButton.astro';
 
 :::warning
 
-The iOS version of Butterfly is in preview and may not work as expected.
-Click [here](https://github.com/LinwoodDev/Butterfly/issues/244) to visit the issue on GitHub to find current known bugs and updates. Please report any issues there.
+A Butterfly iOS-verziója még előzetes kiadás, így előfordulhat, hogy nem az elvárásoknak megfelelően működik.
+Az aktuálisan ismert hibákat és a fejleményeket a GitHubon, [ebben a hibajegyben](https://github.com/LinwoodDev/Butterfly/issues/244) találja. Kérjük, ott jelezze az esetleges problémákat.
 
 :::
 
-## Links
+## Hivatkozások
 
 <Tabs>
-<TabItem label="Stable">
+<TabItem label="Stabil">
   <CardGrid>
     <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/stable/linwood-butterfly-ios.ipa" title="IPA"/>
   </CardGrid>
@@ -30,26 +30,26 @@ Click [here](https://github.com/LinwoodDev/Butterfly/issues/244) to visit the is
 </TabItem>
 </Tabs>
 
-Read more about the nightly version of Butterfly [here](/community/nightly).
+A Butterfly éjszakai verziójáról [itt](/community/nightly) olvashat bővebben.
 
-## Installing
+## Telepítés
 
-The IPA file we distribute is unsigned. This means you'll have to sign it yourself before being able to install it onto your iOS device. \
-Fortunately, there are projects like [AltStore](https://altstore.io) (open source) or [sideloadly](https://sideloadly.io) (closed source). \
+Az általunk terjesztett IPA-fájl nincs aláírva. Ezért Önnek kell aláírnia, mielőtt telepíthetné iOS-eszközére. \
+Szerencsére léteznek olyan projektek, mint a nyílt forráskódú [AltStore](https://altstore.io) vagy a zárt forráskódú [Sideloadly](https://sideloadly.io). \
 \
-You do need an Apple ID for sideloading Butterfly. We recommend creating a new one especially for this purpose. Please log into [Apple Developer](https://developer.apple.com) at least once and accept their terms.
+A Butterfly áruházon kívüli telepítéséhez Apple ID szükséges. Javasoljuk, hogy külön erre a célra hozzon létre újat. Legalább egyszer jelentkezzen be az [Apple Developer](https://developer.apple.com) webhelyére, és fogadja el a feltételeket.
 \
-If your device is running iOS 16.0 or newer, enable developer mode in Settings/Privacy/Developer Mode.
+Ha az eszközén iOS 16.0 vagy újabb rendszer fut, kapcsolja be a fejlesztői módot a Beállítások/Adatvédelem/Fejlesztői mód menüben.
 
-## Installing (AltStore)
+## Telepítés (AltStore)
 
-1. Set up AltStore using the instructions provided on the AltStore website.
-2. Get a copy of the IPA file onto your device. The best way is to download it using a web browser or sending a zip file containing the IPA to yourself. Do not use Airdrop. Also, do not send the file directly to yourself. You might not be able to open it.
-3. Open the IPA file, use the "share" menu and tap "AltStore". If your device is connected to your PC running AltServer (wired or wirelessly) it'll install automatically.
+1. Állítsa be az AltStore-t a webhelyén található útmutató alapján.
+2. Másolja az IPA-fájlt az eszközére. A legegyszerűbb, ha böngészővel letölti, vagy elküldi magának az IPA-t tartalmazó ZIP-fájlt. Ne használja az AirDropot. Magát az IPA-fájlt se küldje el közvetlenül magának. Előfordulhat, hogy nem tudja megnyitni.
+3. Nyissa meg az IPA-fájlt, majd a megosztás menüben koppintson az „AltStore” lehetőségre. Ha eszköze kábellel vagy vezeték nélkül csatlakozik az AltServert futtató számítógéphez, a telepítés automatikusan megtörténik.
 
-## Installing (Sideloadly)
+## Telepítés (Sideloadly)
 
-1. Set up Sideloadly using the guides provided on sideloadly.io.
-2. Open sideloadly on your PC.
-3. Add the IPA in the top right corner, select your device and Apple ID. Click Start. The app will be installed onto your device.
-   If you get a popup saying a developer isn't trusted go to Settings/General/VPN and Device Management and change that.
+1. Állítsa be a Sideloadly alkalmazást a sideloadly.io útmutatói alapján.
+2. Nyissa meg a Sideloadly alkalmazást a számítógépén.
+3. A jobb felső sarokban adja hozzá az IPA-fájlt, majd válassza ki az eszközét és az Apple ID-ját. Kattintson a Start gombra. Az alkalmazás települ az eszközére.
+   Ha a rendszer nem megbízható fejlesztőre figyelmezteti, a Beállítások/Általános/VPN és eszközfelügyelet menüben jelölje a fejlesztőt megbízhatónak.

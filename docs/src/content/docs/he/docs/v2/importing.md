@@ -1,26 +1,26 @@
 ---
-title: Importing
+title: ייבוא
 ---
 
-Butterfly can bring documents and media into an open note. Open **Add** in the document toolbar and choose an item in the **Import** section. The available entries depend on your device; the file picker can offer more formats than the quick entries shown in the catalog.
+Butterfly מאפשר להכניס מסמכים ומדיה להערה פתוחה. פתחו את **הוספה** בסרגל הכלים של המסמך ובחרו פריט במדור **ייבוא**. האפשרויות הזמינות תלויות במכשיר שלכם. בורר הקבצים עשוי להציע יותר פורמטים מאפשרויות הגישה המהירה בקטלוג.
 
-## Choose a source
+## בחירת מקור
 
-- **File** opens the file picker for supported documents and media. You can select multiple images and import them together.
-- **OneNote** selects a `.one` section or `.onepkg` notebook package. See the [OneNote guide](../onenote/) for export steps and conversion limits.
-- **Camera** captures an image on devices that provide a camera.
+- **קובץ** פותח את בורר הקבצים למסמכים ולקובצי מדיה נתמכים. אפשר לבחור כמה תמונות ולייבא אותן יחד.
+- **OneNote** מאפשר לבחור מקטע `.one` או חבילת מחברת `.onepkg`. לשלבי הייצוא ולמגבלות ההמרה ראו את [מדריך OneNote](../onenote/).
+- **מצלמה** מצלמת תמונה במכשירים עם מצלמה.
 
-The import workflow also supports Butterfly notes (`.bfly` and `.tbfly`), Xournal++ (`.xopp`), Markdown, images, SVG, and PDF. The [storage guide](../storage/#supported-file-types) explains the two Butterfly note formats.
+תהליך הייבוא תומך גם בהערות Butterfly ‏(`.bfly` ו־`.tbfly`), ב־Xournal++ ‏(`.xopp`), ב־Markdown, בתמונות, ב־SVG וב־PDF. ב[מדריך האחסון](../storage/#supported-file-types) מוסבר על שני הפורמטים להערות Butterfly.
 
-## Place content on the canvas
+## מיקום תוכן במשטח הציור
 
-1. Open the note where you want the content.
-2. Choose **Add → Import**, then select a source and file.
-3. Follow the import dialog. Some formats have additional options before you confirm.
-4. Place or adjust the imported content on the canvas as needed.
+1. פתחו את ההערה שאליה תרצו להוסיף את התוכן.
+2. בחרו **הוספה ← ייבוא** ולאחר מכן בחרו מקור וקובץ.
+3. פעלו לפי ההוראות בתיבת הדו־שיח של הייבוא. בפורמטים מסוימים יוצגו אפשרויות נוספות לפני האישור.
+4. מקמו את התוכן שיובא במשטח הציור או התאימו אותו לפי הצורך.
 
-For repeated imports of the same type, use the pin button beside an import entry in **Add**. The resulting toolbar tool starts that import when used on the canvas, at the position you choose. You can change its import type from the tool properties.
+לייבוא חוזר מאותו סוג, לחצו על כפתור הנעיצה שליד אפשרות ייבוא ב**הוספה**. שימוש בכלי שנוסף לסרגל הכלים במשטח הציור מפעיל את הייבוא במיקום שתבחרו. אפשר לשנות את סוג הייבוא במאפייני הכלי.
 
-When selecting multiple images through **File** or an image import tool, Butterfly arranges them vertically in selection order. Place the group on the canvas in one step; each image remains separately editable afterward.
+כשבוחרים כמה תמונות דרך **קובץ** או כלי לייבוא תמונות, Butterfly מסדר אותן זו מתחת לזו לפי סדר הבחירה. מקמו את הקבוצה במשטח הציור בפעולה אחת. כל תמונה נשארת ניתנת לעריכה בנפרד גם לאחר מכן.
 
-An imported SVG is placed as an image rather than being converted into separate editable Butterfly shapes. If you need to keep editing the original Butterfly note, import or open a `.bfly` or `.tbfly` file instead. To produce files for another app, see [Exporting](../exporting/).
+קובץ SVG שיובא ממוקם כתמונה ואינו מומר לצורות Butterfly נפרדות שניתנות לעריכה. אם תרצו להמשיך לערוך את הערת Butterfly המקורית, ייבאו או פתחו קובץ `.bfly` או `.tbfly`. ליצירת קבצים ליישום אחר ראו [ייצוא](../exporting/).

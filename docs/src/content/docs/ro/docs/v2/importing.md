@@ -1,26 +1,26 @@
 ---
-title: Importing
+title: Import
 ---
 
-Butterfly can bring documents and media into an open note. Open **Add** in the document toolbar and choose an item in the **Import** section. The available entries depend on your device; the file picker can offer more formats than the quick entries shown in the catalog.
+Butterfly poate aduce documente și fișiere media într-o notă deschisă. Deschide **Adăugare** din bara de instrumente a documentului și alege o opțiune din secțiunea **Import**. Opțiunile disponibile depind de dispozitiv. Selectorul de fișiere poate oferi mai multe formate decât opțiunile rapide din catalog.
 
-## Choose a source
+## Alege o sursă
 
-- **File** opens the file picker for supported documents and media. You can select multiple images and import them together.
-- **OneNote** selects a `.one` section or `.onepkg` notebook package. See the [OneNote guide](../onenote/) for export steps and conversion limits.
-- **Camera** captures an image on devices that provide a camera.
+- **Fișier** deschide selectorul de fișiere pentru documentele și fișierele media acceptate. Poți selecta mai multe imagini și le poți importa împreună.
+- **OneNote** permite selectarea unei secțiuni `.one` sau a unui blocnotes împachetat `.onepkg`. Consultă [ghidul OneNote](../onenote/) pentru pașii de export și limitele conversiei.
+- **Cameră** capturează o imagine pe dispozitivele dotate cu o cameră.
 
-The import workflow also supports Butterfly notes (`.bfly` and `.tbfly`), Xournal++ (`.xopp`), Markdown, images, SVG, and PDF. The [storage guide](../storage/#supported-file-types) explains the two Butterfly note formats.
+Poți importa și note Butterfly (`.bfly` și `.tbfly`), fișiere Xournal++ (`.xopp`), Markdown, imagini, SVG și PDF. [Ghidul de stocare](../storage/#supported-file-types) explică cele două formate de note Butterfly.
 
-## Place content on the canvas
+## Plasarea conținutului pe pânză
 
-1. Open the note where you want the content.
-2. Choose **Add → Import**, then select a source and file.
-3. Follow the import dialog. Some formats have additional options before you confirm.
-4. Place or adjust the imported content on the canvas as needed.
+1. Deschide nota în care vrei să adaugi conținutul.
+2. Alege **Adăugare → Import**, apoi selectează o sursă și un fișier.
+3. Urmează instrucțiunile din caseta de import. Unele formate oferă opțiuni suplimentare înainte de confirmare.
+4. Plasează sau ajustează pe pânză conținutul importat, după nevoie.
 
-For repeated imports of the same type, use the pin button beside an import entry in **Add**. The resulting toolbar tool starts that import when used on the canvas, at the position you choose. You can change its import type from the tool properties.
+Pentru importuri repetate de același tip, folosește butonul de fixare de lângă o opțiune de import din **Adăugare**. Unealta adăugată în bară pornește acel import când o folosești pe pânză, în poziția aleasă. Poți modifica tipul importului din proprietățile uneltei.
 
-When selecting multiple images through **File** or an image import tool, Butterfly arranges them vertically in selection order. Place the group on the canvas in one step; each image remains separately editable afterward.
+Când selectezi mai multe imagini prin **Fișier** sau cu o unealtă de import de imagini, Butterfly le aranjează vertical, în ordinea selectării. Plasează întregul grup pe pânză într-un singur pas. Vei putea edita apoi fiecare imagine separat.
 
-An imported SVG is placed as an image rather than being converted into separate editable Butterfly shapes. If you need to keep editing the original Butterfly note, import or open a `.bfly` or `.tbfly` file instead. To produce files for another app, see [Exporting](../exporting/).
+Un SVG importat este plasat ca imagine, fără a fi convertit în forme Butterfly editabile separat. Pentru a continua editarea notei Butterfly originale, importă sau deschide un fișier `.bfly` sau `.tbfly`. Pentru a genera fișiere pentru altă aplicație, consultă [Exportul](../exporting/).

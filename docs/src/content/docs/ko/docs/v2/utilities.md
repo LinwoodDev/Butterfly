@@ -1,29 +1,29 @@
 ---
-title: Utilities
+title: 유틸리티
 ---
 
-Open the document settings with the wrench button beside the toolbar. The Utilities panel contains **File**, **Toolbars**, and **Camera** tabs.
+도구 모음 옆의 렌치 버튼으로 문서 설정을 여세요. 유틸리티 패널에는 **파일**, **도구 모음**, **카메라** 탭이 있습니다.
 
 :::note
 
-Canvas controls are documented separately:
+캔버스 조작 방법은 다음 문서에서 별도로 설명합니다.
 
-- [Background](/docs/v2/background)
-- [Grid](/docs/v2/tools/grid)
-- [Ruler](/docs/v2/tools/ruler)
+- [배경](/docs/v2/background)
+- [격자](/docs/v2/tools/grid)
+- [자](/docs/v2/tools/ruler)
 
 :::
 
 ## 파일
 
-Use **Description** to add a short summary of the document. The **Capture thumbnail** row takes a preview from the current viewport for the file browser. Its crop button opens a dialog for choosing the thumbnail region more precisely.
+**설명**에 문서의 간략한 요약을 추가하세요. **미리보기 이미지 캡처** 항목에서 현재 표시 영역을 캡처하여 파일 탐색기에 표시할 미리보기를 만듭니다. 자르기 버튼을 누르면 미리보기 영역을 더 정확하게 선택할 수 있는 대화 상자가 열립니다.
 
-The encryption row shows whether the document is encrypted. Select **Encrypt** to set a password, or **Unencrypt** to remove encryption after confirming the action. Keep the password available when you need to open the encrypted file again.
+암호화 항목에 문서의 암호화 여부가 표시됩니다. **암호화**를 선택하여 비밀번호를 설정하거나 **암호화 해제**를 선택한 후 확인하여 암호화를 제거하세요. 암호화된 파일을 다시 열 때 필요하므로 비밀번호를 잘 보관하세요.
 
-## Toolbars {#toolbars}
+## 도구 모음 {#toolbars}
 
-This tab lists toolbar layouts stored in your packs. Search or filter by pack, then select a layout to replace the document's current tools. If the current toolbar differs from every saved layout, it appears as **Custom**. Select **Custom** to save that arrangement into a pack for reuse. You can also [add and reorder individual tools](../intro/#customizing-the-toolbar) without saving a layout.
+이 탭에는 팩에 저장된 도구 모음 레이아웃이 나열됩니다. 검색하거나 팩별로 필터링한 다음 레이아웃을 선택하여 문서의 현재 도구를 교체하세요. 현재 도구 모음이 저장된 어떤 레이아웃과도 일치하지 않으면 **사용자 지정**으로 표시됩니다. **사용자 지정**을 선택하면 이 배치를 팩에 저장하여 다시 사용할 수 있습니다. 레이아웃을 저장하지 않고도 [개별 도구를 추가하고 순서를 변경](../intro/#customizing-the-toolbar)할 수 있습니다.
 
-## Camera {#camera}
+## 카메라 {#camera}
 
-Use **Position** to jump to canvas coordinates, **Zoom** to set the view scale, and **Rotation** to turn the view by a precise angle. These change the camera view, not the position or rotation of the elements on the canvas. Save a view you want to revisit as a [waypoint](../waypoints/).
+**위치**로 캔버스의 특정 좌표로 이동하고, **확대/축소**로 화면 배율을 설정하며, **회전**으로 화면을 정확한 각도만큼 돌릴 수 있습니다. 이 설정은 카메라 보기를 변경하며 캔버스에 있는 요소의 위치나 회전 각도에는 영향을 주지 않습니다. 다시 보고 싶은 화면을 [경유지](../waypoints/)로 저장하세요.

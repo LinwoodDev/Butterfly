@@ -2,16 +2,16 @@
 title: Điểm dừng
 ---
 
-With waypoints, you can save important locations in your notes and quickly navigate between them.
+Điểm dừng giúp bạn lưu các vị trí quan trọng trong ghi chú và nhanh chóng di chuyển giữa chúng.
 
-Open the Waypoints dialog by clicking on the Butterfly button and selecting Waypoints, or by selecting the Waypoints icon in the Navigation Rail if it is enabled.
+Mở hộp thoại Điểm dừng bằng cách nhấp nút Butterfly rồi chọn Điểm dừng, hoặc chọn biểu tượng Điểm dừng trên thanh điều hướng bên nếu đã bật.
 
-For a precise camera position or zoom before saving a waypoint, use [Utilities → Camera](../utilities/#camera).
+Dùng [Tiện ích → Máy ảnh](../utilities/#camera) để đặt chính xác vị trí máy ảnh hoặc mức thu phóng trước khi lưu điểm dừng.
 
-To create a waypoint, move to the position on the canvas where you would like to place the waypoint, open the Waypoints dialog, and select Create. If Scale is checked, the canvas's current zoom amount will be saved in the waypoint, and the canvas will return to that same zoom amount whenever you navigate to the waypoint.
+Để tạo điểm dừng, di chuyển đến vị trí mong muốn trên vùng vẽ, mở hộp thoại Điểm dừng rồi chọn Tạo. Nếu chọn Tỉ lệ, điểm dừng sẽ lưu mức thu phóng hiện tại của vùng vẽ và khôi phục mức đó mỗi khi bạn chuyển đến điểm dừng này.
 
-To replace/overwrite an existing waypoint, move to a new position on the canvas, open the Waypoints dialog, and select Replace.
+Để thay thế hoặc ghi đè điểm dừng hiện có, di chuyển đến vị trí mới trên vùng vẽ, mở hộp thoại Điểm dừng rồi chọn Thay thế.
 
-## The Origin waypoint
+## Điểm dừng Gốc
 
-The Origin waypoint is a special waypoint that defines the default position and scale when a document is opened. To change the default position or zoom, simply select Replace on the Origin waypoint.
+Điểm dừng Gốc là điểm đặc biệt xác định vị trí và tỉ lệ mặc định khi mở tài liệu. Để đổi vị trí hoặc mức thu phóng mặc định, chỉ cần chọn Thay thế tại điểm dừng Gốc.

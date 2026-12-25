@@ -1,42 +1,42 @@
 ---
-title: Stylus support
+title: ଷ୍ଟାଇଲସ୍ ସମର୍ଥନ
 ---
 
-This page collects the current stylus-input behavior in Butterfly.
+ଏହି ପୃଷ୍ଠାରେ Butterfly ରେ ଷ୍ଟାଇଲସ୍ ଇନ୍ପୁଟ୍ ବର୍ତ୍ତମାନ କିପରି କାମ କରେ ତାହା ବର୍ଣ୍ଣନା କରାଯାଇଛି।
 
-## Supported platforms
+## ସମର୍ଥିତ ପ୍ଲାଟଫର୍ମ
 
-- **Android / mobile:** Stylus input works best and is the main supported path today.
-- **Desktop (Linux):** Stylus input is currently limited by Flutter input support.
-- **Web:** Often a good fallback when desktop stylus behavior is inconsistent.
+- **Android / ମୋବାଇଲ୍:** ଏଠାରେ ଷ୍ଟାଇଲସ୍ ଇନ୍ପୁଟ୍ ସବୁଠାରୁ ଭଲ କାମ କରେ ଏବଂ ବର୍ତ୍ତମାନ ଏହାକୁ ସର୍ବାଧିକ ସମର୍ଥନ ମିଳେ।
+- **ଡେସ୍କଟପ୍ (Linux):** Flutter ର ଇନ୍ପୁଟ୍ ସମର୍ଥନ ସୀମିତ ଥିବାରୁ ଏବେ ଷ୍ଟାଇଲସ୍ ବ୍ୟବହାରରେ କିଛି ସୀମାବଦ୍ଧତା ଅଛି।
+- **ୱେବ୍:** ଡେସ୍କଟପ୍‌ରେ ଷ୍ଟାଇଲସ୍ ସବୁବେଳେ ଠିକ୍ ଭାବେ କାମ ନ କଲେ ଏହା ପ୍ରାୟତଃ ଏକ ଭଲ ବିକଳ୍ପ।
 
-## Stylus-related settings
+## ଷ୍ଟାଇଲସ୍ ସମ୍ବନ୍ଧୀୟ ସେଟିଂସ୍
 
-You can find stylus-related options in **Settings → Input → Stylus**:
+**ସେଟିଂସ୍ → ଇନ୍ପୁଟ୍ → ଷ୍ଟାଇଲସ୍** ରେ ଏହି ବିକଳ୍ପଗୁଡ଼ିକ ମିଳିବ।
 
-See [Settings](../settings/#inputs-and-view) for the other input and view controls.
+ଅନ୍ୟ ଇନ୍ପୁଟ୍ ଓ ଦୃଶ୍ୟ ନିୟନ୍ତ୍ରଣ ପାଇଁ [ସେଟିଂସ୍](../settings/#inputs-and-view) ଦେଖନ୍ତୁ।
 
-- **Stylus-only input** (changed in 2.5): helps avoid accidental finger/touch drawing when using a stylus.
-- **Stylus-only toggle on stylus detection:** when a stylus is detected, a quick Stylus-only toggle is activated; you can still disable it in **Settings → Input → Stylus**.
-- **Ignore pressure:** useful when pressure data is unreliable. This is set to help with cases where Firefox reports incorrect pressure on first input.
-- **Input test:** lets you verify what pointer/stylus events your device is currently reporting.
+- **କେବଳ ଷ୍ଟାଇଲସ୍** (2.5 ରେ ପରିବର୍ତ୍ତିତ) – ଷ୍ଟାଇଲସ୍ ବ୍ୟବହାର କରିବାବେଳେ ଭୁଲରେ ଆଙ୍ଗୁଠି ଲାଗି ଗାର ପଡ଼ିବାକୁ ରୋକେ।
+- **ଷ୍ଟାଇଲସ୍ ଚିହ୍ନଟ ହେଲେ କେବଳ ଷ୍ଟାଇଲସ୍ ସୁଇଚ୍:** ଷ୍ଟାଇଲସ୍ ଚିହ୍ନଟ ହେଲେ କେବଳ ଷ୍ଟାଇଲସ୍ ମୋଡ୍ ତୁରନ୍ତ ବଦଳାଇବା ପାଇଁ ଏକ ସୁଇଚ୍ ସକ୍ରିୟ ହୁଏ। **ସେଟିଂସ୍ → ଇନ୍ପୁଟ୍ → ଷ୍ଟାଇଲସ୍** ରେ ଏହାକୁ ବନ୍ଦ କରିପାରିବେ।
+- **ଚାପ ଅଣଦେଖା କରନ୍ତୁ:** ଚାପ ମାପ ନିର୍ଭରଯୋଗ୍ୟ ନ ହେଲେ ଏହା ଉପଯୋଗୀ। ପ୍ରଥମ ଇନ୍ପୁଟ୍‌ରେ Firefox ଭୁଲ୍ ଚାପ ମାପ ଦେଲେ ଏହି ସେଟିଂ ସାହାଯ୍ୟ କରେ।
+- **ଇନ୍ପୁଟ୍ ପରୀକ୍ଷା:** ଆପଣଙ୍କ ଡିଭାଇସ୍ ବର୍ତ୍ତମାନ କେଉଁ ପଏଣ୍ଟର୍ କିମ୍ବା ଷ୍ଟାଇଲସ୍ ଇଭେଣ୍ଟ ପଠାଉଛି ଯାଞ୍ଚ କରିପାରିବେ।
 
-## Stylus shortcuts and pointer test
+## ଷ୍ଟାଇଲସ୍ ସର୍ଟକଟ୍ ଓ ପଏଣ୍ଟର୍ ପରୀକ୍ଷା
 
-Butterfly supports stylus shortcuts (button mappings can vary by device/OS). If shortcuts do not behave as expected, open **Input test** first and check button values:
+Butterfly ଷ୍ଟାଇଲସ୍ ସର୍ଟକଟ୍ ସମର୍ଥନ କରେ। ଡିଭାଇସ୍ ବା ଅପରେଟିଂ ସିଷ୍ଟମ୍ ଅନୁସାରେ ବଟନ୍‌ଗୁଡ଼ିକର କାମ ଭିନ୍ନ ହୋଇପାରେ। ସର୍ଟକଟ୍ ଆଶା ଅନୁସାରେ କାମ ନ କଲେ ପ୍ରଥମେ **ଇନ୍ପୁଟ୍ ପରୀକ୍ଷା** ଖୋଲି ବଟନ୍‌ଗୁଡ଼ିକର ମାନ ଯାଞ୍ଚ କରନ୍ତୁ।
 
-You can assign the buttons to [tool activators and document actions](../shortcuts/#tool-activators).
+[ଉପକରଣ ସକ୍ରିୟ କରିବା ଓ ଦଲିଲରେ କାମ କରିବା](../shortcuts/#tool-activators) ପାଇଁ ବଟନ୍‌ଗୁଡ଼ିକୁ ନିର୍ଦ୍ଦିଷ୍ଟ କରିପାରିବେ।
 
-- **Primary button** commonly appears as `10` (`2`)
-- **Secondary button** commonly appears as `100` (`4`) or `100000` (`32`)
+- **ମୁଖ୍ୟ ବଟନ୍** ସାଧାରଣତଃ `10` (`2`) ଭାବେ ଦେଖାଯାଏ।
+- **ଦ୍ୱିତୀୟ ବଟନ୍** ସାଧାରଣତଃ `100` (`4`) କିମ୍ବା `100000` (`32`) ଭାବେ ଦେଖାଯାଏ।
 
-These values are bit mappings from pointer button flags.
+ଏହି ମାନଗୁଡ଼ିକ ପଏଣ୍ଟର୍ ବଟନ୍ ଫ୍ଲାଗ୍‌ର ବିଟ୍ ବିନ୍ୟାସ ଦର୍ଶାଏ।
 
-## Known framework limitations
+## ଫ୍ରେମୱର୍କର ଜଣାଶୁଣା ସୀମାବଦ୍ଧତା
 
-Some stylus issues come from Flutter input handling rather than Butterfly directly.
+ଷ୍ଟାଇଲସ୍‌ର କିଛି ସମସ୍ୟା ସିଧାସଳଖ Butterfly ଯୋଗୁଁ ନ ହୋଇ Flutter ର ଇନ୍ପୁଟ୍ ପରିଚାଳନା ଯୋଗୁଁ ହୁଏ।
 
-- Android S-Pen tracking issue: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846)
-- Linux stylus issue: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
+- Android ରେ S Pen ସମସ୍ୟାର ସ୍ଥିତି: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846)
+- Linux ରେ ଷ୍ଟାଇଲସ୍ ସମସ୍ୟା: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
 
-If your setup is affected, please still report it in Butterfly issues with your platform, device model, and app version.
+ଆପଣଙ୍କର ମଧ୍ୟ ଏହି ସମସ୍ୟା ହେଲେ ପ୍ଲାଟଫର୍ମ, ଡିଭାଇସ୍ ମଡେଲ୍ ଓ ଆପ୍ ସଂସ୍କରଣ ସହ Butterfly ର ସମସ୍ୟା ତାଲିକାରେ ଜଣାନ୍ତୁ।

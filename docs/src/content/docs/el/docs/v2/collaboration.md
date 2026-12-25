@@ -2,78 +2,78 @@
 title: Συνεργασία
 ---
 
-:::caution[🧪 Experiment]
+:::caution[🧪 Πείραμα]
 
-This feature is behind an experiment flag. Read more [here](/community/nightly#experiments).
-Everything in this section is subject to change.
+Η λειτουργία αυτή απαιτεί την ενεργοποίηση μιας πειραματικής επιλογής. Διαβάστε περισσότερα [εδώ](/community/nightly#experiments).
+Όλα όσα περιγράφονται σε αυτή την ενότητα ενδέχεται να αλλάξουν.
 
 :::
 
 ## Εισαγωγή
 
-Since the 2.0 beta version, Butterfly supports collaboration. This means that you can edit the same file with multiple people at the same time. This is useful if you want to work together on a document.
+Το Butterfly υποστηρίζει τη συνεργασία από την έκδοση 2.0 beta. Αυτό σημαίνει ότι μπορείτε να επεξεργάζεστε το ίδιο αρχείο με πολλά άτομα ταυτόχρονα. Είναι χρήσιμο αν θέλετε να συνεργαστείτε σε ένα έγγραφο.
 
 ## Επιλογές συνεργασίας
 
-Open **Collaboration options** from **Settings → Behaviors**, or use the gear button when starting, joining, or viewing a collaboration session. Choose **Save as default** to use your choices in future sessions, or **Save for this session** to override them for the current connection.
+Ανοίξτε τις **Επιλογές συνεργασίας** από τις **Ρυθμίσεις → Συμπεριφορές** ή πατήστε το γρανάζι όταν ξεκινάτε, παρακολουθείτε ή συμμετέχετε σε μια συνεδρία συνεργασίας. Επιλέξτε **Αποθήκευση ως προεπιλογή** για χρήση των επιλογών σας σε μελλοντικές συνεδρίες ή **Αποθήκευση για αυτήν τη συνεδρία** για να τις παρακάμψετε στην τρέχουσα σύνδεση.
 
-- **Sync toolbar** shares toolbar changes. It is off by default.
-- **Sync current page** follows page navigation. It is off by default, so participants can work on different pages. Edits still update the page on which they were made.
-- **Sync current area** follows area navigation when **Sync current page** is enabled. It is off by default.
-- **Show collaborator cursors** and **Show live previews** control the presence you see on your current page. Both are on by default. Hiding live previews can improve performance on slower devices.
+- Ο **Συγχρονισμός γραμμής εργαλείων** κοινοποιεί τις αλλαγές στη γραμμή εργαλείων. Είναι απενεργοποιημένος από προεπιλογή.
+- Ο **Συγχρονισμός τρέχουσας σελίδας** ακολουθεί την πλοήγηση μεταξύ σελίδων. Είναι απενεργοποιημένος από προεπιλογή, ώστε οι συμμετέχοντες να μπορούν να εργάζονται σε διαφορετικές σελίδες. Οι αλλαγές εξακολουθούν να ενημερώνουν τη σελίδα στην οποία έγιναν.
+- Ο **Συγχρονισμός τρέχουσας περιοχής** ακολουθεί την πλοήγηση μεταξύ περιοχών όταν είναι ενεργός ο **Συγχρονισμός τρέχουσας σελίδας**. Είναι απενεργοποιημένος από προεπιλογή.
+- Οι επιλογές **Εμφάνιση δρομέων συνεργατών** και **Εμφάνιση ζωντανών προεπισκοπήσεων** ελέγχουν ποια δραστηριότητα άλλων χρηστών βλέπετε στην τρέχουσα σελίδα. Και οι δύο είναι ενεργές από προεπιλογή. Η απόκρυψη των ζωντανών προεπισκοπήσεων μπορεί να βελτιώσει τις επιδόσεις σε πιο αργές συσκευές.
 
-Toolbar, page, and area synchronization require both the sender and receiver to enable the corresponding option. Session overrides end when you stop the connection.
+Για τον συγχρονισμό της γραμμής εργαλείων, της σελίδας ή της περιοχής, τόσο ο αποστολέας όσο και ο παραλήπτης πρέπει να ενεργοποιήσουν την αντίστοιχη επιλογή. Οι ειδικές ρυθμίσεις της συνεδρίας παύουν να ισχύουν όταν τερματίσετε τη σύνδεση.
 
 ## Swamp
 
-Swamp is a protocol that allows you to share your document with other people by using a remote server. This is useful if the other person is not in the same network as you. The server will just be a proxy for the connection and cannot read the data since it is all end-to-end encrypted.
+Το Swamp είναι ένα πρωτόκολλο που σας επιτρέπει να μοιράζεστε το έγγραφό σας με άλλα άτομα μέσω απομακρυσμένου διακομιστή. Είναι χρήσιμο αν το άλλο άτομο δεν βρίσκεται στο ίδιο δίκτυο με εσάς. Ο διακομιστής λειτουργεί μόνο ως μεσολαβητής της σύνδεσης και δεν μπορεί να διαβάσει τα δεδομένα, καθώς όλα κρυπτογραφούνται από άκρο σε άκρο.
 
-### Setup Swamp
+### Ρύθμιση του Swamp
 
-Create a swamp server by visiting the [swamp website](https://swamp.linwood.dev).
-Now enter the URL of the server in the collaboration view. The URL should look like this: `wss://example.com` or `ws://example.com`. Please note that only secure connections are allowed on the web. Please also make sure that the server is reachable from the internet.
+Δημιουργήστε έναν διακομιστή Swamp από τον [ιστότοπο του Swamp](https://swamp.linwood.dev).
+Εισαγάγετε τώρα τη διεύθυνση URL του διακομιστή στην προβολή συνεργασίας. Η διεύθυνση URL πρέπει να έχει τη μορφή `wss://example.com` ή `ws://example.com`. Στην έκδοση ιστού επιτρέπονται μόνο ασφαλείς συνδέσεις. Βεβαιωθείτε επίσης ότι ο διακομιστής είναι προσβάσιμος από το διαδίκτυο.
 
-Now you can just click on `Start` to start the server. With the given link you can share the document with other people. They can just enter the link in the connect dialog and click on `Connect`. This will connect them to the server and they will be able to edit the document.
+Τώρα αρκεί να πατήσετε `Start` για να ξεκινήσει ο διακομιστής. Με τον σύνδεσμο που θα λάβετε μπορείτε να μοιραστείτε το έγγραφο με άλλα άτομα. Αρκεί να πληκτρολογήσουν τον σύνδεσμο στο παράθυρο διαλόγου σύνδεσης και να πατήσουν `Connect`. Έτσι θα συνδεθούν στον διακομιστή και θα μπορούν να επεξεργάζονται το έγγραφο.
 
-Butterfly tries to join as a guest when you click **Connect** or open an invite link. If the server requires authentication, Butterfly opens a dialog for your access token.
+Το Butterfly δοκιμάζει να συνδεθεί ως επισκέπτης όταν πατάτε **Σύνδεση** ή ανοίγετε έναν σύνδεσμο πρόσκλησης. Αν ο διακομιστής απαιτεί έλεγχο ταυτότητας, το Butterfly ανοίγει ένα παράθυρο διαλόγου για το διακριτικό πρόσβασής σας.
 
-Hosting can require a token with permission to create rooms. To require a token for hosting and allow guests to join, configure an authentication source and set `SWAMP_AUTH_REQUIRE_CONNECTION=false` and `SWAMP_AUTH_REQUIRE_CREATE=true`. See the [Swamp authentication settings](https://swamp.linwood.dev/docs/v1/setup/#authentication).
+Η φιλοξενία ενδέχεται να απαιτεί διακριτικό με δικαίωμα δημιουργίας δωματίων. Για να απαιτείται διακριτικό για τη φιλοξενία και να επιτρέπεται η συμμετοχή επισκεπτών, ρυθμίστε μια πηγή ελέγχου ταυτότητας και ορίστε `SWAMP_AUTH_REQUIRE_CONNECTION=false` και `SWAMP_AUTH_REQUIRE_CREATE=true`. Δείτε τις [ρυθμίσεις ελέγχου ταυτότητας του Swamp](https://swamp.linwood.dev/docs/v1/setup/#authentication).
 
-Use **Remember token for this server** to keep a token in secure storage after a successful connection. Butterfly remembers hosting and joining tokens separately. To forget a token, clear the checkbox the next time you connect with it. Invite links do not include access tokens.
+Χρησιμοποιήστε την επιλογή **Απομνημόνευση διακριτικού για αυτόν τον διακομιστή** για να φυλάξετε το διακριτικό σε ασφαλή χώρο αποθήκευσης μετά από επιτυχή σύνδεση. Το Butterfly απομνημονεύει χωριστά τα διακριτικά φιλοξενίας και συμμετοχής. Για να διαγράψετε ένα αποθηκευμένο διακριτικό, αποεπιλέξτε το πλαίσιο την επόμενη φορά που θα συνδεθείτε με αυτό. Οι σύνδεσμοι πρόσκλησης δεν περιλαμβάνουν διακριτικά πρόσβασης.
 
 ## WebSocket
 
-Butterfly uses a WebSocket server that will be hosted on your computer. This server needs to be accessible from the internet or your local network. The client will connect to this server. The server syncs all changes and events with all clients.
+Το Butterfly χρησιμοποιεί έναν διακομιστή WebSocket που θα φιλοξενείται στον υπολογιστή σας. Ο διακομιστής πρέπει να είναι προσβάσιμος από το διαδίκτυο ή το τοπικό σας δίκτυο. Η εφαρμογή πελάτη θα συνδεθεί σε αυτόν τον διακομιστή. Ο διακομιστής συγχρονίζει όλες τις αλλαγές και τα συμβάντα με όλους τους πελάτες.
 
-### Setup the server
+### Ρύθμιση διακομιστή
 
 :::note
 
-This server feature is not available on the web.
+Η λειτουργία διακομιστή δεν διατίθεται στην έκδοση ιστού.
 
 :::
 
-Firstly, enable the collaboration experiment in the settings. After that, open the document you want to share. Then click on the share button in the top-left corner, to the right of the title. This will open a dialog. Click on `Start server`.
+Αρχικά, ενεργοποιήστε την πειραματική λειτουργία συνεργασίας στις ρυθμίσεις. Έπειτα ανοίξτε το έγγραφο που θέλετε να μοιραστείτε. Στη συνέχεια, πατήστε το κουμπί κοινής χρήσης στην επάνω αριστερή γωνία, δεξιά από τον τίτλο. Θα ανοίξει ένα παράθυρο διαλόγου. Πατήστε `Start server`.
 
-By default, the server will be hosted on all interfaces on port `28005`. You can change this in the dialog. You need to make sure that this server is accessible to the client.
-In the local network this should work out of the box. If you want to access the server from the internet, you need to forward the port in your router. You can find more information about this [here](https://en.wikipedia.org/wiki/Port_forwarding/).
+Από προεπιλογή, ο διακομιστής ακούει σε όλες τις διεπαφές δικτύου στη θύρα `28005`. Μπορείτε να το αλλάξετε στο παράθυρο διαλόγου. Βεβαιωθείτε ότι η εφαρμογή πελάτη μπορεί να συνδεθεί στον διακομιστή.
+Στο τοπικό δίκτυο αυτό κανονικά λειτουργεί χωρίς πρόσθετες ρυθμίσεις. Για πρόσβαση στον διακομιστή από το διαδίκτυο, πρέπει να ρυθμίσετε την προώθηση της θύρας στον δρομολογητή σας. Μπορείτε να βρείτε περισσότερες πληροφορίες [εδώ](https://en.wikipedia.org/wiki/Port_forwarding/).
 
-If you cannot forward the port, you can use a service like [ngrok](https://ngrok.com/). This will create a tunnel to your local server. This is useful if you want to share the document with other people.
+Αν δεν μπορείτε να προωθήσετε τη θύρα, χρησιμοποιήστε μια υπηρεσία όπως το [ngrok](https://ngrok.com/). Έτσι δημιουργείται μια σήραγγα προς τον τοπικό σας διακομιστή. Αυτό είναι χρήσιμο αν θέλετε να μοιραστείτε το έγγραφο με άλλα άτομα.
 
-For ngrok the command would look like this:
+Για το ngrok η εντολή είναι της εξής μορφής:
 
 ```bash
 ngrok http 28005
 ```
 
-### Connect to the server
+### Σύνδεση στον διακομιστή
 
-Now you need to connect to the server. To do this, go to the home page and click on the plus button like you would create a new document. There you will see a new menu item called `Connect`.
+Τώρα πρέπει να συνδεθείτε στον διακομιστή. Μεταβείτε στην αρχική σελίδα και πατήστε το κουμπί με το σύμβολο συν, όπως όταν δημιουργείτε νέο έγγραφο. Εκεί θα δείτε μια νέα επιλογή μενού με το όνομα `Connect`.
 
-Click on this and you will see a dialog. Enter the connection URL here.
-If you are in the same network, you can use the local IP address of the computer where the server is running.
-The URL should look like this: `ws://{ip}:28005`. Replace `{ip}` with the IP address of the computer. You can find the IP address with the command `ipconfig` on Windows or `ifconfig` on Linux. On Android you can find the IP address in the Wi‑Fi settings.
+Πατήστε τη για να ανοίξει ένα παράθυρο διαλόγου. Εισαγάγετε εδώ τη διεύθυνση URL σύνδεσης.
+Αν βρίσκεστε στο ίδιο δίκτυο, χρησιμοποιήστε την τοπική διεύθυνση IP του υπολογιστή στον οποίο εκτελείται ο διακομιστής.
+Η διεύθυνση URL πρέπει να έχει τη μορφή `ws://{ip}:28005`. Αντικαταστήστε το `{ip}` με τη διεύθυνση IP του υπολογιστή. Βρείτε τη διεύθυνση IP με την εντολή `ipconfig` στα Windows ή `ifconfig` στο Linux. Στο Android θα βρείτε τη διεύθυνση IP στις ρυθμίσεις Wi-Fi.
 
-If you are not in the same network, you need to use the public IP address of the computer. You can find this by searching for `what is my IP` in your favorite search engine. The URL should look like the one above, but with the public IP address.
+Αν βρίσκεστε σε διαφορετικό δίκτυο, πρέπει να χρησιμοποιήσετε τη δημόσια διεύθυνση IP του υπολογιστή. Για να τη βρείτε, αναζητήστε `what is my IP` στη μηχανή αναζήτησης της προτίμησής σας. Η διεύθυνση URL πρέπει να έχει την παραπάνω μορφή, αλλά με τη δημόσια διεύθυνση IP.
 
-If you use ngrok, the setup is a bit different. Replace the `https` with `wss` and add the port `:28005` at the end. The URL should look like this: `wss://{random}:28005`. Replace the random part with the part that ngrok gives you.
+Αν χρησιμοποιείτε ngrok, η διαδικασία ρύθμισης διαφέρει λίγο. Αντικαταστήστε το `https` με `wss` και προσθέστε τη θύρα `:28005` στο τέλος. Η διεύθυνση URL πρέπει να έχει τη μορφή `wss://{random}:28005`. Αντικαταστήστε το τυχαίο τμήμα με αυτό που σας δίνει το ngrok.

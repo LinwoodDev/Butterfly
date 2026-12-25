@@ -2,45 +2,45 @@
 title: Набор
 ---
 
-A pack holds reusable content for documents. Open the Butterfly menu and select **Packs** to create, import, or manage one. Packs can contain components for the Stamp tool, color palettes, text styles, textures, tool presets, and toolbar layouts.
+Пакет содержит материалы, которые можно многократно использовать в документах. Чтобы создать или импортировать пакет либо управлять пакетами, откройте меню Butterfly и выберите **Пакеты**. В пакетах могут храниться компоненты для инструмента «Штамп», цветовые палитры, стили текста, текстуры, наборы настроек инструментов и варианты расположения инструментов на панели.
 
-Packs are saved globally, so you can use them in any document. If you want to share the pack in a document, you can bundle it with the document. The Packs dialog also lets you switch storage connections and export a pack as a packaged or raw Butterfly file.
+Пакеты сохраняются для всего приложения, поэтому их можно использовать в любом документе. Чтобы поделиться пакетом вместе с документом, включите его в документ. В окне «Пакеты» также можно переключаться между подключёнными хранилищами и экспортировать пакет в упакованный или текстовый файл Butterfly.
 
 ## Свойства
 
-|          Имя | Описание                |
-| -----------: | :---------------------- |
-| Наименование | Имя пакета              |
-|        Автор | Автор пакета            |
-|       Версии | The version of the pack |
-|     Описание | Описание пакета         |
+|          Имя | Описание        |
+| -----------: | :-------------- |
+| Наименование | Название набора |
+|        Автор | Автор набора    |
+|       Версии | Версия пакета   |
+|     Описание | Описание пакета |
 
-## Components {#components}
+## Компоненты {#components}
 
-Components are a way to save elements that you use often. You can create your own components or import an existing one using packs.
+Компоненты позволяют сохранить часто используемые элементы. Создавайте собственные компоненты или импортируйте готовые из пакетов.
 
-Use the components navigator page to paste components into your notes.
+Вставлять компоненты в заметки можно на вкладке компонентов в навигаторе.
 
-### Adding a component into a pack {#adding-a-component-into-a-pack}
+### Добавление компонента в пакет {#adding-a-component-into-a-pack}
 
-To add a component:
+Чтобы добавить компонент:
 
-1. Select the elements on the infinite canvas
-2. Double tap or right click to summon the context menu
-3. Press the plus icon (Add to pack)
-4. Choose the pack
-5. Give a name to the new component, it can be anything.
+1. Выделите элементы на бесконечном холсте.
+2. Дважды коснитесь выделения или щёлкните его правой кнопкой мыши, чтобы открыть контекстное меню.
+3. Нажмите значок плюса («Добавить в пакет»).
+4. Выберите пакет.
+5. Дайте новому компоненту любое имя.
 
-You can use these components with the [stamp tool](../tools/stamp).
+Эти компоненты можно использовать с [инструментом «Штамп»](../tools/stamp).
 
-## Styles
+## Стили
 
-Styles are used to customize the appearance of the text. The paragraph styles can be used to format a whole paragraph (like a heading), while the text styles can be used to format only a part of the text (like a bold word).
+Стили служат для настройки внешнего вида текста. Стили абзацев применяются ко всему абзацу, например к заголовку. Стили текста позволяют изменить лишь его часть, например выделить одно слово полужирным.
 
-## Palettes
+## Палитры
 
-The color palettes can be used to quickly select colors for the colorable tools. You will see a color picker overlay (as mentioned in the [color picker documentation](../colors)) when you edit a color.
+Палитры позволяют быстро выбирать цвета для инструментов, у которых можно менять цвет. При изменении цвета появится всплывающее окно выбора цвета, описанное в [руководстве по выбору цвета](../colors).
 
-## Tools and toolbars
+## Инструменты и панели инструментов
 
-Tool presets from packs appear in the [Add catalog](../add/). Save a configured tool as a preset from its properties view to use those settings again. In [Utilities → Toolbars](../utilities/#toolbars), you can save the current toolbar arrangement into a pack and select a saved layout for the document.
+Наборы настроек инструментов из пакетов появляются в [каталоге «Добавить»](../add/). Чтобы использовать настройки повторно, сохраните настроенный инструмент как набор настроек в окне его свойств. В разделе [Утилиты → Панели инструментов](../utilities/#toolbars) можно сохранить расположение инструментов на текущей панели в пакет и выбрать для документа сохранённый вариант.

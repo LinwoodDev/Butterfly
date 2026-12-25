@@ -1,22 +1,23 @@
 ---
-title: Yölliset Rakennukset
+title: Öisin julkaistavat kehitysversiot
 ---
 
 :::warning
 
-Älä käytä yöllistä versiota Butterfly tuotantoa varten.
+Älä käytä Butterflyn yöversiota tuotantokäytössä.
 
 :::
 
-Nightly builds on suunniteltu antamaan sinulle mahdollisuuden testata uusinta versiota ja saada uusimmat ominaisuudet ja antaa palautetta.
+Yöversioissa voit kokeilla uusinta versiota ja sen uusia ominaisuuksia
+sekä antaa palautetta.
 
-## Hanki rakennukset
+## Lataa yöversiot
 
-Mene alustasi lataussivujen luo.
-Kaikki yölliset rakennukset julkaistaan myös githubin esijulkaisuna.
+Siirry alustasi lataussivuille.
+Kaikki yöversiot julkaistaan myös esiversioina GitHubissa.
 
 ## Kokeet
 
 Kokeet ovat ominaisuuksia, jotka eivät ole vielä valmiita tuotantoon.
-Oletus ne on poistettu käytöstä. You can enable them in the settings under `Experiments`.
-Tämä välilehti näkyy vain yöllisessä versiossa.
+Ne ovat oletuksena pois käytöstä. Voit ottaa ne käyttöön asetusten kohdassa `Kokeet`.
+Tämä välilehti näkyy vain yöversiossa.

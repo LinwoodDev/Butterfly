@@ -2,48 +2,38 @@
 title: Bảng chọn màu
 ---
 
-Colors can be selected by using two methods: The color toolbar and the color picker overlay.
+Bạn có thể chọn màu bằng hai cách, qua thanh công cụ màu hoặc bảng chọn màu nổi.
 
-To update the color palette, read the [pack documentation](/docs/v2/pack).
+Để cập nhật bảng màu, hãy đọc [tài liệu về gói](/docs/v2/pack).
 
-The Pen, Shape, and Polygon tools also offer solid, gradient, image, and SVG paint for strokes and fills. See [Paints](../paints/) for when to use each type and how its controls work.
+Các công cụ Bút vẽ, Hình dạng và Đa giác cũng hỗ trợ dùng màu đơn, chuyển sắc, hình ảnh và SVG cho nét vẽ và phần tô. Xem [Cách tô](../paints/) để biết khi nào nên dùng từng loại và cách điều chỉnh.
 
 ## Thanh công cụ màu
 
-![Color toolbar](color_toolbar.png)
+![Thanh công cụ màu](color_toolbar.png)
 
-If this is enabled in the settings, a color toolbar will be shown when a colorable tool is selected.
-This toolbar allows you to quickly select a color from a predefined set of colors. Click on the plus
-icon to select a custom color.
+Nếu bật tùy chọn này trong phần cài đặt, thanh công cụ màu sẽ xuất hiện khi bạn chọn công cụ hỗ trợ đổi màu.
+Thanh này giúp bạn chọn nhanh một màu trong bộ màu định sẵn. Nhấp biểu tượng dấu cộng để chọn màu tùy chỉnh.
 
-## Color picker overlay
+## Bảng chọn màu nổi
 
-![Color picker overlay](color_picker_overlay.png)
+![Bảng chọn màu nổi](color_picker_overlay.png)
 
-This overlay can be opened by clicking on a property tile that is colorable, for example inside the
-properties panel of the pen tool. Click on a color to select it. Click on the custom button to open
-the custom color picker.
+Bạn có thể mở bảng này bằng cách nhấp vào một ô thuộc tính hỗ trợ đổi màu, chẳng hạn trong bảng thuộc tính của công cụ Bút vẽ. Nhấp vào một màu để chọn. Nhấp nút Tùy chỉnh để mở bộ chọn màu tùy chỉnh.
 
-If you want to delete a color from the palette, right click on it (or long press on touch devices)
-and select delete.
+Để xóa một màu khỏi bảng màu, hãy nhấp chuột phải vào màu đó (hoặc nhấn giữ trên thiết bị cảm ứng) rồi chọn Xóa.
 
-### Custom color picker
+### Bộ chọn màu tùy chỉnh
 
-![Custom color picker](color_picker.png)
+![Bộ chọn màu tùy chỉnh](color_picker.png)
 
-Here you can select any color you want. On the left you can see a color wheel. Under it you can
-select the brightness of the color.
-Note: if you choose a darker color on the bottom, the wheel selection gets less precise.
+Tại đây, bạn có thể chọn bất kỳ màu nào mình muốn. Bên trái là một vòng màu. Bạn có thể chọn độ sáng của màu ngay bên dưới vòng màu.
+Lưu ý rằng nếu chọn màu tối hơn ở phía dưới, độ chính xác khi chọn trên vòng màu sẽ giảm.
 
-Under the brightness slider you can see a preview of the selected color. You can also enter a hex
-code to select a color. It is specified as `#RRGGBB`, where `RR` is the red value, `GG` is the green
-value, and `BB` is the blue value in hexadecimal notation.
+Bên dưới thanh trượt độ sáng là bản xem trước của màu đã chọn. Bạn cũng có thể nhập mã thập lục phân để chọn màu. Mã có dạng `#RRGGBB`, trong đó `RR` là giá trị đỏ, `GG` là giá trị lục và `BB` là giá trị lam, tất cả đều ở hệ thập lục phân.
 
-On the right you can see the red, green and blue values that make up the color. These values can be
-changed by dragging the sliders or by entering a value between 0 and 255. Pin the color to add it to
-the color palette.
+Bên phải hiển thị các giá trị đỏ, lục và lam tạo nên màu đó. Kéo thanh trượt hoặc nhập giá trị từ 0 đến 255 để thay đổi các giá trị này. Ghim màu để thêm vào bảng màu.
 
-You can use the buttons above to toggle between RGB, HSV, and HSL views.
+Dùng các nút phía trên để chuyển giữa các chế độ hiển thị RGB, HSV và HSL.
 
-Clicking the Eye dropper button adds the [Eye dropper tool](../tools/eye_dropper) as
-a [temporary tool](../tools#temporary-tools).
+Nhấp nút Ống hút màu để thêm [công cụ Ống hút màu](../tools/eye_dropper) làm [công cụ tạm thời](../tools#temporary-tools).

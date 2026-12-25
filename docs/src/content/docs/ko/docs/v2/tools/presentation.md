@@ -2,29 +2,29 @@
 title: 프레젠테이션
 ---
 
-The Presentation tool animates the camera across a page. You can move and zoom the view between keyframes, pause at breakpoints, and play the result as a presentation. Add the tool from **Add**, then select it to open the presentation toolbar.
+프레젠테이션 도구는 페이지 곳곳을 이동하는 카메라 애니메이션을 만듭니다. 키프레임 사이에서 화면을 이동하고 확대하거나 축소할 수 있으며 중단점에서 일시 정지하고 결과를 프레젠테이션으로 재생할 수 있습니다. **추가**에서 도구를 추가한 후 선택하여 프레젠테이션 도구 모음을 여세요.
 
-## Create an animation
+## 애니메이션 만들기
 
-1. Open the animation menu in the presentation toolbar and choose **Create**. Give the animation a name.
-2. Move to a frame on the timeline. Position and zoom the canvas where you want the camera to be at that point.
-3. Open the **Keyframe** menu. Add a camera keyframe to record the current position and zoom. Add more keyframes at later frames to create movement between them.
-4. Use **Play** to preview the animation and **Stop** to return to its start. The timeline and frame field let you jump to a specific frame.
+1. 프레젠테이션 도구 모음에서 애니메이션 메뉴를 열고 **만들기**를 선택하세요. 애니메이션에 이름을 지정하세요.
+2. 타임라인에서 프레임으로 이동하세요. 이 시점에 원하는 카메라 구도가 되도록 캔버스 위치와 배율을 조정하세요.
+3. **키프레임** 메뉴를 여세요. 카메라 키프레임을 추가하여 현재 위치와 배율을 기록하세요. 이후 프레임에 키프레임을 더 추가하면 키프레임 사이에 움직임이 만들어집니다.
+4. **재생**으로 애니메이션을 미리 보고 **중지**로 시작 지점에 돌아가세요. 타임라인과 프레임 입력란을 사용하면 특정 프레임으로 바로 이동할 수 있습니다.
 
-The Keyframe menu can also record only **Position** or **Zoom**. A **Breakpoint** pauses playback at that frame. Remove an unwanted key from the same menu after selecting its frame.
+키프레임 메뉴에서 **위치** 또는 **확대/축소**만 기록할 수도 있습니다. **중단점**을 지정하면 해당 프레임에서 재생이 일시 정지됩니다. 불필요한 키프레임은 해당 프레임을 선택한 후 같은 메뉴에서 제거하세요.
 
-## Adjust and present
+## 조정 및 발표
 
-Use the animation menu to duplicate, rename, or delete an animation. The settings menu controls **FPS** (frames per second), the current frame, and the animation's duration. A longer duration gives you more frames to work with; FPS controls playback speed.
+애니메이션 메뉴에서 애니메이션을 복제하거나 이름을 바꾸거나 삭제할 수 있습니다. 설정 메뉴에서 **FPS**(초당 프레임 수), 현재 프레임 및 애니메이션 길이를 조정합니다. 길이를 늘리면 작업할 프레임이 많아집니다. FPS로 재생 속도를 조절합니다.
 
-Open the presentation menu and choose **Play** to enter presentation mode. Butterfly shows the available controls before starting and offers a full-screen option. The same menu can export the animation to PDF using its camera positions and breakpoints. For other output formats, see [Exporting](../../exporting/).
+프레젠테이션 메뉴를 열고 **재생**을 선택하면 프레젠테이션 모드로 들어갑니다. 시작하기 전에 Butterfly가 사용 가능한 조작 방법을 보여 주며 전체 화면 옵션도 제공합니다. 같은 메뉴에서 카메라 위치와 중단점을 기준으로 애니메이션을 PDF로 내보낼 수 있습니다. 다른 출력 형식은 [내보내기](../../exporting/)를 참고하세요.
 
-## Animation settings
+## 애니메이션 설정
 
-Animation settings are available after you select the tool:
+도구를 선택한 후 다음 애니메이션 설정을 사용할 수 있습니다.
 
-| Setting   | Default    | 설명                                                                                  |
-| --------- | ---------- | ----------------------------------------------------------------------------------- |
-| FPS       | 24         | Frames played each second.                                          |
-| 지속 시간     | 250 frames | Total length of the animation timeline.                             |
-| Keyframes | 없음         | Camera position, zoom, and breakpoints recorded at selected frames. |
+| 설정    | 기본값    | 설명                                                |
+| ----- | ------ | ------------------------------------------------- |
+| FPS   | 24     | 초당 재생되는 프레임 수입니다.                 |
+| 지속 시간 | 250프레임 | 애니메이션 타임라인의 전체 길이입니다.             |
+| 키프레임  | 없음     | 선택한 프레임에 기록된 카메라 위치, 배율 및 중단점입니다. |

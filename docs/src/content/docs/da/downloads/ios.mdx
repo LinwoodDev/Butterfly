@@ -2,23 +2,23 @@
 title: iOS
 ---
 
-![Stable release version](https://img.shields.io/badge/dynamic/yaml?color=c4840d&label=Stable&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fstable%2Fapp%2Fpubspec.yaml&style=for-the-badge)
-![Nightly release version](https://img.shields.io/badge/dynamic/yaml?color=f7d28c&label=Nightly&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fnightly%2Fapp%2Fpubspec.yaml&style=for-the-badge)
+![Stabil version](https://img.shields.io/badge/dynamic/yaml?color=c4840d&label=Stable&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fstable%2Fapp%2Fpubspec.yaml&style=for-the-badge)
+![Natlig version](https://img.shields.io/badge/dynamic/yaml?color=f7d28c&label=Nightly&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fnightly%2Fapp%2Fpubspec.yaml&style=for-the-badge)
 
 import {CardGrid, TabItem, Tabs} from '@astrojs/starlight/components';
 import DownloadButton from '/src/components/DownloadButton.astro';
 
 :::warning
 
-The iOS version of Butterfly is in preview and may not work as expected.
-Click [here](https://github.com/LinwoodDev/Butterfly/issues/244) to visit the issue on GitHub to find current known bugs and updates. Please report any issues there.
+Butterfly til iOS er en prøveversion og fungerer muligvis ikke som forventet.
+Se [sagen på GitHub](https://github.com/LinwoodDev/Butterfly/issues/244) for kendte fejl og opdateringer. Meld også eventuelle problemer dér.
 
 :::
 
 ## Links
 
 <Tabs>
-<TabItem label="Stable">
+<TabItem label="Stabil">
   <CardGrid>
     <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/stable/linwood-butterfly-ios.ipa" title="IPA"/>
   </CardGrid>
@@ -30,26 +30,26 @@ Click [here](https://github.com/LinwoodDev/Butterfly/issues/244) to visit the is
 </TabItem>
 </Tabs>
 
-Read more about the nightly version of Butterfly [here](/community/nightly).
+Læs mere om [de natlige udgaver af Butterfly](/community/nightly).
 
-## Installing
+## Installation
 
-The IPA file we distribute is unsigned. This means you'll have to sign it yourself before being able to install it onto your iOS device. \
-Fortunately, there are projects like [AltStore](https://altstore.io) (open source) or [sideloadly](https://sideloadly.io) (closed source). \
+Den IPA-fil, vi distribuerer, er ikke signeret. Du skal derfor selv signere filen, før du kan installere den på din iOS-enhed. \
+Du kan bruge f.eks. [AltStore](https://altstore.io) med åben kildekode eller [Sideloadly](https://sideloadly.io) med lukket kildekode. \
 \
-You do need an Apple ID for sideloading Butterfly. We recommend creating a new one especially for this purpose. Please log into [Apple Developer](https://developer.apple.com) at least once and accept their terms.
+Du skal bruge et Apple-id for at installere Butterfly uden om App Store. Vi anbefaler, at du opretter et separat Apple-id til formålet. Log ind på [Apple Developer](https://developer.apple.com) mindst én gang, og acceptér vilkårene.
 \
-If your device is running iOS 16.0 or newer, enable developer mode in Settings/Privacy/Developer Mode.
+Hvis din enhed bruger iOS 16.0 eller nyere, skal du slå udviklerfunktion til under Indstillinger → Anonymitet → Udviklerfunktion.
 
-## Installing (AltStore)
+## Installation (AltStore)
 
-1. Set up AltStore using the instructions provided on the AltStore website.
-2. Get a copy of the IPA file onto your device. The best way is to download it using a web browser or sending a zip file containing the IPA to yourself. Do not use Airdrop. Also, do not send the file directly to yourself. You might not be able to open it.
-3. Open the IPA file, use the "share" menu and tap "AltStore". If your device is connected to your PC running AltServer (wired or wirelessly) it'll install automatically.
+1. Konfigurér AltStore efter vejledningen på AltStores hjemmeside.
+2. Kopiér IPA-filen til din enhed. Det er bedst at hente den i en browser eller sende dig selv en ZIP-fil med IPA-filen i. Brug ikke AirDrop. Send heller ikke filen direkte til dig selv. Ellers kan du muligvis ikke åbne den.
+3. Åbn IPA-filen, og tryk på »AltStore« i menuen Del. Hvis enheden er forbundet til din pc med AltServer via kabel eller trådløst, installeres appen automatisk.
 
-## Installing (Sideloadly)
+## Installation (Sideloadly)
 
-1. Set up Sideloadly using the guides provided on sideloadly.io.
-2. Open sideloadly on your PC.
-3. Add the IPA in the top right corner, select your device and Apple ID. Click Start. The app will be installed onto your device.
-   If you get a popup saying a developer isn't trusted go to Settings/General/VPN and Device Management and change that.
+1. Konfigurér Sideloadly efter vejledningerne på sideloadly.io.
+2. Åbn Sideloadly på din pc.
+3. Tilføj IPA-filen øverst til højre, og vælg din enhed og dit Apple-id. Klik på »Start«. Appen installeres på din enhed.
+   Hvis der vises en advarsel om en udvikler, du ikke har godkendt, kan du ændre det under Indstillinger → Generelt → VPN og administration af enhed.

@@ -1,37 +1,36 @@
 ---
-title: Select tool
+title: 選択ツール
 ---
 
-Use the Select tool to choose one or more canvas elements, then move, resize, or open their [Context menu](../../context_menu). Choose **Rectangle** mode to drag a rectangular selection region or **Lasso** mode to draw around irregular content.
+選択ツールでキャンバス上の要素を 1 つ以上選び、移動やサイズ変更を行ったり、[コンテキストメニュー](../../context_menu)を開いたりできます。長方形の範囲をドラッグして選ぶには**長方形**モードを、不規則な形の対象を囲むには**なげなわ**モードを選びます。
 
-After selecting an element, open its properties to edit values such as position and rotation. The context menu offers clipboard, arranging, layer, collection, and export actions. If you long press an empty part of the canvas, you can paste clipboard content at that position.
+要素を選択したらプロパティを開き、位置や回転角度などを編集します。コンテキストメニューから、クリップボード、配置、レイヤー、コレクション、エクスポートの操作ができます。キャンバス上の何もないところを長押しすると、その位置にクリップボードの内容を貼り付けられます。
 
 ## 設定
 
-| 属性       |      デフォルト     | 説明                                                                                                          |
-| -------- | :------------: | ----------------------------------------------------------------------------------------------------------- |
-| Mode     |       矩形       | Mode of selection. Valid are Rectangle and Lasso                                            |
-| Hit mode | Touch anywhere | [Hit shapes mode](#hit-mode)                                                                                |
-| 比例サイズの変更 |        —       | Expand this section to choose which parts of selected elements should scale proportionally. |
+| 属性       |  デフォルト  | 説明                                             |
+| -------- | :-----: | ---------------------------------------------- |
+| モード      |    矩形   | 選択の方法です。「長方形」と「なげなわ」から選べます。                    |
+| 当たり判定モード | どこかに触れる | [図形の選択判定モード](#hit-mode)                        |
+| 比例サイズの変更 |    —    | このセクションを展開すると、選択した要素のどの部分を比率に合わせて拡大縮小するかを選べます。 |
 
-The **Proportional resizing** section contains two independent options:
+**比率を保ってサイズ変更**には、個別に設定できる 2 つのオプションがあります。
 
-| Option      | デフォルト | 説明                                                                                                                           |
-| ----------- | :---: | ---------------------------------------------------------------------------------------------------------------------------- |
-| アスペクト比を維持   |   オフ  | Preserve the selected elements' proportions when resizing. Hold Shift to constrain when off. |
-| スケールストロークの幅 |   オフ  | Scale the width of element strokes proportionally when resizing.                                             |
+| オプション           | デフォルト | 説明                                                           |
+| --------------- | :---: | ------------------------------------------------------------ |
+| アスペクト比を維持       |   オフ  | サイズ変更時に選択した要素の縦横比を維持します。オフの場合も Shift キーを押しながら操作すると比率を固定できます。 |
+| 拡大・縮小に合わせて線幅を調整 |   オフ  | サイズ変更時に要素の線幅も同じ比率で拡大縮小します。                                   |
 
-The lock control in the selection outline constrains movement only. It does not affect aspect-ratio preservation.
+選択枠にあるロックボタンは移動だけを制限します。縦横比の維持には影響しません。
 
-### Hit mode {#hit-mode}
+### 当たり判定モード {#hit-mode}
 
-Defines which part of an element needs to be touched for it to be selected.
+要素のどこに触れると選択するかを指定します。
 
-Note that Touch edges and Touch anywhere are only relevant for [shapes](../shape)
-and [polygons](../polygon).
+「辺に触れる」と「どこかに触れる」は、[図形](../shape)と[多角形](../polygon)にのみ適用されます。
 
-|              Mode | 説明                                                                                          |
-| ----------------: | :------------------------------------------------------------------------------------------ |
-|    Full Selection | The selected area needs to fully enclose the element.                       |
-|    エッジに触れたときに選択する | The shape will be selected when the selected area intersects any edge.      |
-| 任意の場所に触れたときに選択します | The shape will be selected when any part of it is inside the selected area. |
+|               モード | 説明                         |
+| ----------------: | :------------------------- |
+|             完全な選択 | 選択範囲に要素全体が収まっている必要があります。   |
+|    エッジに触れたときに選択する | 選択範囲がいずれかの辺と交わると図形が選択されます。 |
+| 任意の場所に触れたときに選択します | 図形の一部でも選択範囲に入っていれば選択されます。  |

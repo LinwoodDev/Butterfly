@@ -2,41 +2,41 @@
 title: 手写笔支持
 ---
 
-This page collects the current stylus-input behavior in Butterfly.
+本页介绍 Butterfly 目前对手写笔输入的支持情况。
 
-## Supported platforms
+## 支持的平台
 
-- **Android / mobile:** Stylus input works best and is the main supported path today.
-- **Desktop (Linux):** Stylus input is currently limited by Flutter input support.
-- **Web:** Often a good fallback when desktop stylus behavior is inconsistent.
+- \*\*Android / 移动设备：\*\*手写笔输入在这些平台上效果最好，也是目前重点支持的方式。
+- \*\*桌面端（Linux）：\*\*手写笔输入目前受 Flutter 输入支持的限制。
+- \*\*网页版：\*\*如果桌面端的手写笔表现不稳定，通常可以改用网页版。
 
-## Stylus-related settings
+## 手写笔相关设置
 
-You can find stylus-related options in **Settings → Input → Stylus**:
+在**设置 → 输入 → 手写笔**中可以找到以下选项：
 
-See [Settings](../settings/#inputs-and-view) for the other input and view controls.
+其他输入和视图选项请参阅[设置](../settings/#inputs-and-view)。
 
-- **Stylus-only input** (changed in 2.5): helps avoid accidental finger/touch drawing when using a stylus.
-- **Stylus-only toggle on stylus detection:** when a stylus is detected, a quick Stylus-only toggle is activated; you can still disable it in **Settings → Input → Stylus**.
-- **Ignore pressure:** useful when pressure data is unreliable. This is set to help with cases where Firefox reports incorrect pressure on first input.
-- **Input test:** lets you verify what pointer/stylus events your device is currently reporting.
+- **仅限手写笔输入**（在 2.5 版中有调整）：使用手写笔时，避免因手指误触而画出多余的笔迹。
+- **检测到手写笔时启用“仅限手写笔”开关：**检测到手写笔时会启用此快捷开关。你仍可在**设置 → 输入 → 手写笔**中关闭它。
+- \*\*忽略压力：\*\*适用于压力数据不准确的情况。此设置可缓解 Firefox 在首次输入时报告错误压力值的问题。
+- \*\*输入测试：\*\*检查设备当前报告了哪些指针或手写笔事件。
 
-## Stylus shortcuts and pointer test
+## 手写笔快捷操作和指针测试
 
-Butterfly supports stylus shortcuts (button mappings can vary by device/OS). If shortcuts do not behave as expected, open **Input test** first and check button values:
+Butterfly 支持手写笔快捷操作（按键映射可能因设备和操作系统而异）。如果快捷操作未按预期生效，请先打开**输入测试**并检查按键值：
 
-You can assign the buttons to [tool activators and document actions](../shortcuts/#tool-activators).
+可以为按键分配[工具激活方式和文档操作](../shortcuts/#tool-activators)。
 
-- **Primary button** commonly appears as `10` (`2`)
-- **Secondary button** commonly appears as `100` (`4`) or `100000` (`32`)
+- **主按键**通常显示为 `10`（`2`）
+- **次按键**通常显示为 `100`（`4`）或 `100000`（`32`）
 
-These values are bit mappings from pointer button flags.
+这些值对应指针按键标志中的各个位。
 
-## Known framework limitations
+## 已知的框架限制
 
-Some stylus issues come from Flutter input handling rather than Butterfly directly.
+部分手写笔问题源于 Flutter 处理输入的方式，并非 Butterfly 本身所致。
 
-- Android S-Pen tracking issue: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846)
-- Linux stylus issue: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
+- Android S Pen 跟踪问题：[flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846)
+- Linux 手写笔问题：[flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
 
-If your setup is affected, please still report it in Butterfly issues with your platform, device model, and app version.
+如果你也遇到了这些问题，请仍在 Butterfly 的问题跟踪页面提交报告，并注明平台、设备型号和应用版本。

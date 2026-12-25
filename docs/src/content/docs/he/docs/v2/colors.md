@@ -1,49 +1,49 @@
 ---
-title: Color picker
+title: בורר צבעים
 ---
 
-Colors can be selected by using two methods: The color toolbar and the color picker overlay.
+אפשר לבחור צבעים בשתי דרכים – בסרגל הצבעים או בחלונית בורר הצבעים.
 
-To update the color palette, read the [pack documentation](/docs/v2/pack).
+לעדכון לוח הצבעים עיינו ב[תיעוד החבילות](/docs/v2/pack).
 
-The Pen, Shape, and Polygon tools also offer solid, gradient, image, and SVG paint for strokes and fills. See [Paints](../paints/) for when to use each type and how its controls work.
+כלי העט, הצורה והמצולע מציעים גם צבע אחיד, מעבר צבעים, תמונה ו־SVG לקווים ולמילויים. למידע על התאמת כל סוג לשימוש ועל אופן פעולת הפקדים שלו ראו [צבעים](../paints/).
 
-## סרגל כלים צבע
+## סרגל הצבעים
 
-![Color toolbar](color_toolbar.png)
+![סרגל הצבעים](color_toolbar.png)
 
-If this is enabled in the settings, a color toolbar will be shown when a colorable tool is selected.
-This toolbar allows you to quickly select a color from a predefined set of colors. Click on the plus
-icon to select a custom color.
+אם האפשרות מופעלת בהגדרות, סרגל צבעים יופיע כשבוחרים כלי שתומך בצבע.
+בסרגל זה אפשר לבחור במהירות צבע מתוך קבוצת צבעים שהוגדרה מראש. לחצו על סמל הפלוס
+כדי לבחור צבע מותאם אישית.
 
-## Color picker overlay
+## חלונית בורר הצבעים
 
-![Color picker overlay](color_picker_overlay.png)
+![חלונית בורר הצבעים](color_picker_overlay.png)
 
-This overlay can be opened by clicking on a property tile that is colorable, for example inside the
-properties panel of the pen tool. Click on a color to select it. Click on the custom button to open
-the custom color picker.
+אפשר לפתוח את החלונית בלחיצה על אריח של מאפיין שתומך בצבע, למשל בתוך
+חלונית המאפיינים של כלי העט. לחצו על צבע כדי לבחור בו. לחצו על כפתור ההתאמה האישית כדי לפתוח
+את בורר הצבעים המותאם אישית.
 
-If you want to delete a color from the palette, right click on it (or long press on touch devices)
-and select delete.
+כדי למחוק צבע מלוח הצבעים, לחצו עליו לחיצה ימנית (או לחיצה ממושכת במסך מגע)
+ובחרו מחיקה.
 
-### Custom color picker
+### בורר צבעים מותאם אישית
 
-![Custom color picker](color_picker.png)
+![בורר צבעים מותאם אישית](color_picker.png)
 
-Here you can select any color you want. On the left you can see a color wheel. Under it you can
-select the brightness of the color.
-Note: if you choose a darker color on the bottom, the wheel selection gets less precise.
+כאן אפשר לבחור כל צבע שתרצו. בצד שמאל מופיע גלגל צבעים. מתחתיו תוכלו
+לבחור את בהירות הצבע.
+שימו לב: ככל שתבחרו למטה צבע כהה יותר, כך הבחירה בגלגל תהיה מדויקת פחות.
 
-Under the brightness slider you can see a preview of the selected color. You can also enter a hex
-code to select a color. It is specified as `#RRGGBB`, where `RR` is the red value, `GG` is the green
-value, and `BB` is the blue value in hexadecimal notation.
+מתחת למחוון הבהירות מופיעה תצוגה מקדימה של הצבע הנבחר. אפשר גם להזין קוד
+הקסדצימלי כדי לבחור צבע. הקוד נכתב בתבנית `#RRGGBB`, כאשר `RR` הוא ערך האדום, `GG` הוא ערך
+הירוק ו־`BB` הוא ערך הכחול בבסיס הקסדצימלי.
 
-On the right you can see the red, green and blue values that make up the color. These values can be
-changed by dragging the sliders or by entering a value between 0 and 255. Pin the color to add it to
-the color palette.
+בצד ימין תוכלו לראות את ערכי האדום, הירוק והכחול שמהם מורכב הצבע. את הערכים האלה אפשר
+לשנות בגרירת המחוונים או בהזנת ערך בין 0 ל־255. נעצו את הצבע כדי להוסיף אותו
+ללוח הצבעים.
 
-You can use the buttons above to toggle between RGB, HSV, and HSL views.
+בעזרת הכפתורים למעלה אפשר לעבור בין התצוגות RGB, ‏HSV ו־HSL.
 
-Clicking the Eye dropper button adds the [Eye dropper tool](../tools/eye_dropper) as
-a [temporary tool](../tools#temporary-tools).
+לחיצה על כפתור הטפטפת מוסיפה את [כלי הטפטפת](../tools/eye_dropper)
+כ[כלי זמני](../tools#temporary-tools).

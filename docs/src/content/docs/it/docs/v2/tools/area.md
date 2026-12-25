@@ -1,10 +1,10 @@
 ---
-title: Area tool
+title: Strumento «Area»
 ---
 
-The area tool allows you to create, edit and remove areas.
+Lo strumento Area consente di creare, modificare e rimuovere aree.
 
-For an overview of how areas work, see [Areas](../../areas).
+Per una panoramica del funzionamento delle aree, consulta [Aree](../../areas).
 
 ## Azioni
 
@@ -14,19 +14,19 @@ For an overview of how areas work, see [Areas](../../areas).
 |         Clic centrale         |     Due dita     |  Sposta superficie  |
 |          Clic destro          |    Tocco lungo   |    Modifica area    |
 
-## Configuration {#configuration}
+## Impostazioni {#configuration}
 
-|           Proprietà |  Predefinito  | Descrizione                                                                                                                                                                                                                                                                                                                                                                                                      |
-| ------------------: | :-----------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|         Chiedi nome |     falso     | Whether a name prompt will appear before creation.                                                                                                                                                                                                                                                                                                                                               |
-|              Colore | Non impostato | Optional color used to display the area.                                                                                                                                                                                                                                                                                                                                                         |
-|         Predefiniti |      none     | Size and aspect ratio presets in the area size controls.                                                                                                                                                                                                                                                                                                                                         |
-|           Larghezza |      `0`      | The fixed width for new areas. If set to `0`, this setting will be ignored.                                                                                                                                                                                                                                                                                                      |
-|             Altezza |      `0`      | The fixed height for new areas. If set to `0`, this setting will be ignored.                                                                                                                                                                                                                                                                                                     |
-| Rapporto dimensioni |      `0`      | The fixed aspect ratio for new areas. Select a preset from the segmented control or enter a custom value in the input field. An aspect ratio is defined as width / height, so values less than `1` will be taller than they are wide, and values greater than `1` will be wider than they are tall. If set to `0`, this setting will be ignored. |
+|           Proprietà |  Predefinito  | Descrizione                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| ------------------: | :-----------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|         Chiedi nome |     false     | Indica se viene richiesto un nome prima della creazione.                                                                                                                                                                                                                                                                                                                                                         |
+|              Colore | Non impostato | Colore facoltativo dell’area.                                                                                                                                                                                                                                                                                                                                                                                    |
+|         Predefiniti |    Nessuno    | Preimpostazioni di dimensioni e proporzioni nei controlli dell’area.                                                                                                                                                                                                                                                                                                                                             |
+|           Larghezza |      `0`      | Larghezza fissa delle nuove aree. Con il valore `0` l’impostazione viene ignorata.                                                                                                                                                                                                                                                                                                               |
+|             Altezza |      `0`      | Altezza fissa delle nuove aree. Con il valore `0` l’impostazione viene ignorata.                                                                                                                                                                                                                                                                                                                 |
+| Rapporto dimensioni |      `0`      | Proporzioni fisse delle nuove aree. Scegli una preimpostazione nel selettore o inserisci un valore personalizzato. Il rapporto tra larghezza e altezza determina le proporzioni. Con un valore inferiore a `1` l’area è più alta che larga, con un valore superiore a `1` è più larga che alta. Con il valore `0` l’impostazione viene ignorata. |
 
 Ci sono tre preimpostazioni del rapporto di aspetto:
 
 - Quadrato (1:1)
-- Page portrait (1/sqrt(2)) - This is the default aspect ratio of an A4 page in portrait mode.
-- Page landscape (sqrt(2)) - This is the default aspect ratio of an A4 page in landscape mode.
+- Verticale (1/sqrt(2)) corrisponde alle proporzioni di un foglio A4 verticale.
+- Orizzontale (sqrt(2)) corrisponde alle proporzioni di un foglio A4 orizzontale.

@@ -2,43 +2,34 @@
 title: Warstwa
 ---
 
-Layers allow you to separate elements from each other and choose which layers are rendered on top of
-others.
+Warstwy pozwalają rozdzielić elementy i określić, które warstwy są wyświetlane nad innymi.
 
-Layers are drawn from bottom to top, so the top layer will be shown above all other layers.
+Warstwy są rysowane od dołu do góry, więc najwyższa warstwa przykrywa pozostałe.
 
-:::note\[Note]
+:::note
 
-Be aware that [Collections](../tools/collection) are not the same as layers. Collections are a
-lightweight way to group elements, but do not affect the order in which they are rendered.
+Pamiętaj, że [kolekcje](../tools/collection) i warstwy to różne rzeczy. Kolekcje ułatwiają grupowanie elementów bez zmiany kolejności wyświetlania.
 
 :::
 
-## The Layers dialog
+## Okno Warstwy
 
-Open the layer dialog by clicking on the Butterfly button and selecting Layers, or by selecting the
-Layers icon in the Navigation Rail if it is enabled.
+Kliknij Butterfly i wybierz Warstwy lub kliknij ikonę warstw na pasku nawigacji, jeśli jest włączony.
 
-Tutaj możesz zobaczyć wszystkie warstwy w projekcie. To create a new layer, use the Create button. To
-show or hide a layer, use the eye button. To reorder the layers, click and drag the handle on the
-right. You can also delete, rename, or duplicate a layer by right-clicking the layer or selecting
-the three dots.
+Tutaj możesz zobaczyć wszystkie warstwy w projekcie. Aby dodać warstwę, kliknij Utwórz. Kliknij ikonę oka, aby pokazać lub ukryć warstwę. Przeciągnij uchwyt z prawej strony, aby zmienić kolejność warstw. Kliknij warstwę prawym przyciskiem myszy lub wybierz trzy kropki, aby ją usunąć, zmienić jej nazwę lub ją powielić.
 
-## Arrange {#arrange}
+## Rozmieść {#arrange}
 
-Within a layer you can set the rendering order by arranging the elements using
-the [context menu](../context_menu).
+Kolejność wyświetlania elementów na warstwie ustawisz w [menu kontekstowym](../context_menu).
 
-|              Opcja | Opis                                                                              |
-| -----------------: | --------------------------------------------------------------------------------- |
-| Przenieś do przodu | Renders the selection on top of the first element in front of it. |
-|     Wyślij do tyłu | Renders the selection under the first element behind it.          |
-|  Przenieś na przód | Renders the selection in front of everything else.                |
-|  Wyślij do powrotu | Renders the selection behind everything else.                     |
+|              Opcja | Opis                                                               |
+| -----------------: | ------------------------------------------------------------------ |
+| Przenieś do przodu | Przesuwa zaznaczenie o jedną pozycję do przodu.    |
+|     Wyślij do tyłu | Przesuwa zaznaczenie o jedną pozycję do tyłu.      |
+|  Przenieś na przód | Umieszcza zaznaczenie przed wszystkimi elementami. |
+|  Wyślij do powrotu | Umieszcza zaznaczenie za wszystkimi elementami.    |
 
-By default, elements within the same layer that were placed later are put in front of elements that
-were placed before them.
-This order stays consistent except when changed via the context menu.
+Na tej samej warstwie nowsze elementy domyślnie pojawiają się przed starszymi.
+Ta kolejność zmieni się tylko po zmianie w menu kontekstowym.
 
-For moved elements to be placed on top, enable `Bring moved elements to front` in the behaviors
-settings.
+Aby przenoszone elementy trafiały na wierzch, w ustawieniach zachowania włącz `Przesuń przeniesione elementy na wierzch`.

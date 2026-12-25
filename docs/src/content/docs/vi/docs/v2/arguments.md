@@ -1,15 +1,15 @@
 ---
-title: Arguments
+title: Đối số
 ---
 
-You can start the app with arguments.
+Bạn có thể khởi động ứng dụng với các đối số dòng lệnh.
 
 `butterfly.exe <Path>`
 
-Path is the path to the file you want to open.
+`Path` là đường dẫn đến tệp bạn muốn mở.
 
-## Options
+## Tùy chọn
 
-|         Option | Mô tả                                                                            |
-| -------------: | :------------------------------------------------------------------------------- |
-| `--path`, `-p` | Choose the data directory where all data of Butterfly is stored. |
+|       Tùy chọn | Mô tả                                                              |
+| -------------: | :----------------------------------------------------------------- |
+| `--path`, `-p` | Chọn thư mục để lưu toàn bộ dữ liệu của Butterfly. |

@@ -1,33 +1,33 @@
 ---
-title: Exporting
+title: Xuất dữ liệu
 ---
 
-Use **Export** in the Butterfly menu while a document is open. Pick a Butterfly note format when you want to preserve the note for later editing, or choose an output format to share its appearance with another app.
+Chọn **Xuất dữ liệu** trong menu Butterfly khi đang mở tài liệu. Chọn định dạng ghi chú Butterfly nếu bạn muốn chỉnh sửa sau này, hoặc chọn định dạng đầu ra để chia sẻ hình thức của ghi chú với ứng dụng khác.
 
-| Format                                     | Use it for                                                                                   |
-| ------------------------------------------ | -------------------------------------------------------------------------------------------- |
-| Packaged file (`.bfly`) | A compact, editable Butterfly note.                                          |
-| Raw file (`.tbfly`)     | An editable, text based Butterfly note that works well with version control. |
-| Hình ảnh                                   | A raster picture of the selected view or page.                               |
-| SVG                                        | A vector export of the selected view or page.                                |
-| PDF                                        | One or more pages or areas for printing or sharing.                          |
-| Xournal++                                  | Moving a copy of the note to Xournal++.                                      |
+| Định dạng                                      | Mục đích sử dụng                                                                                         |
+| ---------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Tệp đóng gói (`.bfly`)      | Ghi chú Butterfly gọn nhẹ, có thể chỉnh sửa.                                             |
+| Tệp dạng văn bản (`.tbfly`) | Ghi chú Butterfly dạng văn bản có thể chỉnh sửa, phù hợp với hệ thống quản lý phiên bản. |
+| Hình ảnh                                       | Ảnh raster của khung nhìn hoặc trang đã chọn.                                            |
+| SVG                                            | Bản xuất véc-tơ của khung nhìn hoặc trang đã chọn.                                       |
+| PDF                                            | Một hoặc nhiều trang hay khu vực để in hoặc chia sẻ.                                     |
+| Xournal++                                      | Chuyển bản sao ghi chú sang Xournal++.                                                   |
 
-See [Storage](../storage/#supported-file-types) for more about Butterfly note files. Image, SVG, PDF, and Xournal++ exports should be treated as output copies rather than substitutes for your editable Butterfly note.
+Xem thêm về tệp ghi chú Butterfly trong [Lưu trữ](../storage/#supported-file-types). Hãy coi các tệp xuất dạng hình ảnh, SVG, PDF và Xournal++ là bản sao đầu ra và giữ lại ghi chú Butterfly có thể chỉnh sửa.
 
-## Export an image or SVG {#export-an-image-or-svg}
+## Xuất hình ảnh hoặc SVG {#export-an-image-or-svg}
 
-1. Open the Butterfly menu and choose **Export → Image** or **Export → SVG**.
-2. In the preview dialog, select **View** to use the current viewport or **Page** to fit the page content.
-3. Adjust the position, size, scale, rotation, or padding if needed. Image exports also have image specific options.
-4. Choose **Export** to save the file. **Share** is offered on supported platforms.
+1. Mở menu Butterfly rồi chọn **Xuất dữ liệu → Hình ảnh** hoặc **Xuất dữ liệu → SVG**.
+2. Trong hộp thoại xem trước, chọn **Hiển thị** để dùng khung nhìn hiện tại hoặc **Trang** để vừa với nội dung trang.
+3. Điều chỉnh vị trí, kích thước, tỉ lệ, góc xoay hoặc phần đệm nếu cần. Khi xuất hình ảnh, bạn còn có các tùy chọn riêng cho ảnh.
+4. Chọn **Xuất dữ liệu** để lưu tệp. Các nền tảng hỗ trợ còn có tùy chọn **Chia sẻ**.
 
-The pin button in this dialog adds an Export action to the document toolbar using the current settings. Selecting that action opens the export dialog again, so you can review it before saving.
+Nút ghim trong hộp thoại này thêm thao tác Xuất dữ liệu với cài đặt hiện tại vào thanh công cụ tài liệu. Khi bạn chọn thao tác đó, hộp thoại xuất sẽ mở lại để bạn kiểm tra trước khi lưu.
 
-You can also use an [area](../areas/) to define a particular region of the canvas for export.
+Bạn cũng có thể dùng một [khu vực](../areas/) để xác định phần cụ thể của vùng vẽ cần xuất.
 
-## Export a PDF {#export-a-pdf}
+## Xuất dưới dạng PDF {#export-a-pdf}
 
-Choose **Export → PDF**. The PDF dialog contains a list of areas to export. Add areas from the document, adjust their order and settings, and export the result. You can save the area list as a preset and reuse an existing preset later.
+Chọn **Xuất dữ liệu → PDF**. Hộp thoại PDF chứa danh sách khu vực cần xuất. Thêm các khu vực từ tài liệu, điều chỉnh thứ tự và cài đặt rồi xuất kết quả. Bạn có thể lưu danh sách khu vực thành thiết lập sẵn và dùng lại thiết lập đã lưu sau này.
 
-PDF export is useful when you need fixed pages from Butterfly's infinite canvas. Set up [areas](../areas/) around the content you want on each output page before exporting.
+Xuất PDF hữu ích khi bạn cần các trang có kích thước cố định từ vùng vẽ vô hạn của Butterfly. Trước khi xuất, hãy tạo [các khu vực](../areas/) bao quanh nội dung bạn muốn có trên từng trang đầu ra.

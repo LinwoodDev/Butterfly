@@ -1,23 +1,23 @@
 ---
-title: Ruler tool
+title: 자 도구
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 켜고 끌 수 있는 도구]
 
-This is a special tool.
-You can't select it and it gets toggled if you click on it.
+특수 도구입니다.
+선택할 수 없으며 클릭할 때마다 켜지거나 꺼집니다.
 
 :::
 
-Click the Ruler tool to show a ruler over the canvas; click it again to hide it. When the pointer is over the ruler, drawing input snaps to the nearer ruler edge. This makes it easier to draw a straight line with another drawing tool.
+자 도구를 클릭하면 캔버스 위에 자가 표시됩니다. 다시 클릭하면 숨겨집니다. 포인터가 자 위에 있으면 가장 가까운 모서리에 맞춰 선이 그어집니다. 다른 그리기 도구를 사용해도 직선을 쉽게 그릴 수 있습니다.
 
-Drag the ruler to move it. Rotate it with a touch gesture or with the secondary mouse button while dragging. The angle control in the ruler's properties lets you enter an exact rotation. Rotation snaps near quarter turns to help align the ruler horizontally or vertically.
+자를 드래그하여 이동하세요. 터치 제스처를 사용하거나 마우스 보조 버튼을 누른 채 드래그하여 회전하세요. 자 속성에서 회전 각도를 정확히 입력할 수 있습니다. 90도 간격으로 회전 각도가 맞춰져 자를 수평 또는 수직으로 놓기 쉽습니다.
 
-## Configuration
+## 설정
 
-| Property | Default | 설명                                                                        |
-| -------- | ------- | ------------------------------------------------------------------------- |
-| 크기       | 100     | The ruler's height.                                       |
-| 배경       | 설정 안 됨  | Fill color of the ruler; uses the theme when unset.       |
-| 전경       | 설정 안 됨  | Color of the ruler marks; chosen for contrast when unset. |
-| 각도       | 0°      | Runtime angle control shown while the ruler is active.    |
+| 속성 | 기본값    | 설명                                                                    |
+| -- | ------ | --------------------------------------------------------------------- |
+| 크기 | 100    | 자의 높이입니다.                                             |
+| 배경 | 설정 안 됨 | 자의 채우기 색상입니다. 지정하지 않으면 테마 색상을 사용합니다.  |
+| 전경 | 설정 안 됨 | 눈금 색상입니다. 지정하지 않으면 대비가 뚜렷한 색상을 선택합니다. |
+| 각도 | 0°     | 자를 사용하는 동안 각도 조절기가 표시됩니다.                             |

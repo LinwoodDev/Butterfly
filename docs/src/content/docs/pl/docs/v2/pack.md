@@ -2,45 +2,45 @@
 title: Paczka
 ---
 
-A pack holds reusable content for documents. Open the Butterfly menu and select **Packs** to create, import, or manage one. Packs can contain components for the Stamp tool, color palettes, text styles, textures, tool presets, and toolbar layouts.
+Pakiet zawiera elementy wielokrotnego użytku w dokumentach. Otwórz menu Butterfly i wybierz **Pakiety**, aby tworzyć, importować lub organizować pakiety. Pakiety mogą zawierać komponenty stempla, palety kolorów, style tekstu, tekstury, ustawienia narzędzi i układy paska narzędzi.
 
-Packs are saved globally, so you can use them in any document. If you want to share the pack in a document, you can bundle it with the document. The Packs dialog also lets you switch storage connections and export a pack as a packaged or raw Butterfly file.
+Pakiety są zapisywane globalnie i można ich używać w każdym dokumencie. Aby udostępnić pakiet razem z dokumentem, dołącz go do dokumentu. W oknie Pakiety możesz też przełączać połączenia z magazynami i eksportować pakiet jako spakowany lub surowy plik Butterfly.
 
 ## Właściwości
 
-|  Nazwa | Opis                    |
-| -----: | :---------------------- |
-|  Nazwa | Nazwa opakowania        |
-|  Autor | Autor pakietu           |
-| Wersja | The version of the pack |
-|   Opis | Opis opakowania         |
+|  Nazwa | Opis            |
+| -----: | :-------------- |
+|  Nazwa | Nazwa pakietu   |
+|  Autor | Autor pakietu   |
+| Wersja | Wersja pakietu  |
+|   Opis | Opis opakowania |
 
-## Components {#components}
+## Składniki {#components}
 
-Components are a way to save elements that you use often. You can create your own components or import an existing one using packs.
+Komponenty służą do zapisywania często używanych elementów. Twórz własne komponenty lub importuj istniejące z pakietów.
 
-Use the components navigator page to paste components into your notes.
+Wklejaj komponenty do notatek ze strony Komponenty w nawigatorze.
 
-### Adding a component into a pack {#adding-a-component-into-a-pack}
+### Dodawanie składnika do pakietu {#adding-a-component-into-a-pack}
 
-To add a component:
+Aby dodać komponent:
 
-1. Select the elements on the infinite canvas
-2. Double tap or right click to summon the context menu
-3. Press the plus icon (Add to pack)
-4. Choose the pack
-5. Give a name to the new component, it can be anything.
+1. Zaznacz elementy na nieskończonym płótnie.
+2. Stuknij dwukrotnie lub kliknij prawym przyciskiem myszy, aby otworzyć menu kontekstowe.
+3. Naciśnij ikonę plusa (Dodaj do pakietu).
+4. Wybierz pakiet.
+5. Nadaj nowemu komponentowi dowolną nazwę.
 
-You can use these components with the [stamp tool](../tools/stamp).
+Używaj tych komponentów za pomocą [stempla](../tools/stamp).
 
-## Styles
+## Style
 
-Styles are used to customize the appearance of the text. The paragraph styles can be used to format a whole paragraph (like a heading), while the text styles can be used to format only a part of the text (like a bold word).
+Style pozwalają dostosować wygląd tekstu. Style akapitu formatują cały akapit, np. nagłówek. Style tekstu dotyczą jego fragmentu, np. pogrubionego słowa.
 
-## Palettes
+## Palety
 
-The color palettes can be used to quickly select colors for the colorable tools. You will see a color picker overlay (as mentioned in the [color picker documentation](../colors)) when you edit a color.
+Palety kolorów ułatwiają szybki wybór koloru w narzędziach, które go obsługują. Podczas edycji koloru pojawi się panel opisany w [dokumentacji próbnika kolorów](../colors).
 
-## Tools and toolbars
+## Narzędzia i paski narzędzi
 
-Tool presets from packs appear in the [Add catalog](../add/). Save a configured tool as a preset from its properties view to use those settings again. In [Utilities → Toolbars](../utilities/#toolbars), you can save the current toolbar arrangement into a pack and select a saved layout for the document.
+Ustawienia narzędzi z pakietów pojawiają się w [katalogu Dodaj](../add/). We właściwościach narzędzia zapisz jego konfigurację jako ustawienie wstępne do ponownego użycia. W sekcji [Narzędzia pomocnicze → Paski narzędzi](../utilities/#toolbars) zapiszesz bieżący układ paska w pakiecie i wybierzesz zapisany układ dla dokumentu.

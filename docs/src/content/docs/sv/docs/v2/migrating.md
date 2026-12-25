@@ -1,14 +1,14 @@
 ---
-title: Migrerar
+title: Migrering
 ---
 
-This page lists breaking changes that may affect you when updating to newer versions.
+På den här sidan listas ändringar som bryter kompatibiliteten och kan påverka dig när du uppdaterar.
 
-## Version 2.0 (File Version 7) {#7}
+## Version 2.0 (filversion 7) {#7}
 
-The eraser layer has been removed. Upon updating to version 2.0, the eraser layer will be removed automatically.
+Suddgummilagret har tagits bort. När du uppdaterar till version 2.0 tas suddgummilagret bort automatiskt.
 
 ## Äldre versioner
 
-All migrations for earlier versions will be done automatically.
-The migration code can be found [here](https://github.com/LinwoodDev/Butterfly/blob/95825da4ebbf9ded392c863da577666dbcdda45c/app/lib/models/converter.dart#L17).
+Alla migreringar från tidigare versioner görs automatiskt.
+Koden för migreringen finns [här](https://github.com/LinwoodDev/Butterfly/blob/95825da4ebbf9ded392c863da577666dbcdda45c/app/lib/models/converter.dart#L17).

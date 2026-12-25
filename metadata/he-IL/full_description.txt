@@ -1,11 +1,11 @@
-Butterfly is an open-source app for people who think better with space around their ideas. Instead of writing everything from top to bottom on a fixed page, you get an endless workspace where you can place notes, sketches, diagrams, images, and documents wherever they make sense.
+Butterfly הוא יישום קוד פתוח למי שחושב טוב יותר כשיש לרעיונות מקום להתפתח. במרחב עבודה אינסופי אפשר למקם פתקים, סקיצות, תרשימים, תמונות ומסמכים לפי הקשרים ביניהם, בלי להיצמד לגבולות העמוד.
 
-Use it for class notes, meeting notes, research, math, worksheets, planning, whiteboarding, storyboards, product sketches, or any project that starts messy and needs room to grow. Write by hand with a stylus, touch, or mouse, type text and Markdown, add shapes and lines, place images and photos, import PDFs, SVGs, and image files, then export your work as PDF, SVG, images, or portable Butterfly files.
+אפשר להשתמש בו לסיכומי שיעורים ופגישות, למחקר, למתמטיקה, לדפי עבודה, לתכנון, לעבודה על לוח, לתסריטים חזותיים, לסקיצות של מוצרים ולכל מיזם שמתחיל באוסף רעיונות וצריך מקום לצמוח. אפשר לכתוב ביד בעזרת עט דיגיטלי, אצבע או עכבר, להקליד טקסט ו־Markdown, להוסיף צורות, קווים ותצלומים, לייבא קובצי PDF, SVG ותמונות ולייצא את העבודה כקובצי PDF, SVG, תמונות או קובצי Butterfly ניידים.
 
-Butterfly tries to stay out of your way while you work. Recent files, quick-start templates, search, folders, imports, page navigation, and tool settings are close when you need them, but the document stays at the center. You can begin with a plain page, ruled paper, a grid, dotted paper, music paper, or your own template.
+Butterfly מאפשר לעבוד בלי הסחות דעת. הקבצים האחרונים, תבניות להתחלה מהירה, החיפוש, התיקיות, הייבוא, הניווט בין העמודים והגדרות הכלים זמינים בהישג יד והמסמך נשאר במוקד. אפשר להתחיל בדף חלק, בדף עם שורות, משבצות, נקודות או חמשות, או בתבנית משלכם.
 
-As your document grows, Butterfly gives you ways to keep it understandable. Split work into pages and page folders, use layers, mark important places with areas and waypoints, save reusable parts in packs, and keep palettes and text styles ready for the next document. Almost everything you add remains editable, so you can move, resize, recolor, reorder, and refine your work later instead of starting over.
+Butterfly עוזר לשמור על הסדר גם כשהמסמך גדל. אפשר לארגן עמודים בתיקיות, לעבוד בשכבות, לסמן מקומות חשובים באמצעות אזורים ונקודות ציון, לשמור חלקים לשימוש חוזר בחבילות ולהכין לוחות צבעים וסגנונות טקסט למסמך הבא. כמעט כל מה שמוסיפים ניתן להזזה, לשינוי גודל, צבע וסדר ולליטוש נוסף בלי להתחיל מחדש.
 
-Your files stay under your control. Work offline, store documents on your device, choose a different data directory, or connect WebDAV and Nextcloud if you want your own sync setup. There is no required account, no required subscription, and no required proprietary cloud.
+הקבצים נשארים בשליטתכם. אפשר לעבוד ללא חיבור לרשת, לשמור מסמכים במכשיר, לבחור תיקיית נתונים אחרת או להגדיר סנכרון משלכם בעזרת WebDAV ו־Nextcloud. אין צורך בחשבון, במינוי או בשירות ענן מסוים.
 
-Butterfly is free, community translated, available on phones, tablets, desktops, and the web, and developed in public under the AGPL-3.0 license.
+Butterfly זמין בחינם בטלפונים, בטאבלטים, במחשבים ובדפדפן, מתורגם בידי הקהילה ומפותח בגלוי ברישיון AGPL-3.0.

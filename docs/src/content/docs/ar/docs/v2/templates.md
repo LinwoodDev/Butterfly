@@ -2,31 +2,31 @@
 title: قوالب
 ---
 
-In Butterfly, templates are a helpful way to make a document a starting point for quick use.
+في Butterfly، تتيح لك القوالب استخدام مستند كنقطة انطلاق سريعة.
 
-For example, if you like having a [highlighter](../tools/pen/) and a dotted [background](../background/) when taking notes, you can use templates to quickly apply the tools you need and the specific background you like.
+مثلًا، إذا كنت تفضّل [قلم تمييز](../tools/pen/) و[خلفية](../background/) منقّطة عند تدوين الملاحظات، فيمكنك استخدام القوالب لتطبيق الأدوات التي تحتاجها والخلفية التي تفضّلها بسرعة.
 
-## What do templates store?
+## ما الذي تحفظه القوالب؟
 
-Templates are basically documents that you use as a starting point.
+القوالب في الأساس مستندات تستخدمها نقطة انطلاق.
 
-They store everything a normal document does, including:
+تخزّن كل ما يخزّنه المستند العادي، بما في ذلك:
 
-- [Tools](../tools/)
-- Document Content like pictures, drawings, strokes, etc.
-- The settings for each tool
-- [Layers](../layers/)
-- [Areas](../areas/)
-- [Pages](../pages/)
+- [أدوات](../tools/)
+- محتوى المستند مثل الصور والرسومات والجرّات وغيرها.
+- إعدادات كل أداة
+- [طبقات](../layers/)
+- [المناطق](../areas/)
+- [الصفحات](../pages/)
 
-## How to make a template?
+## كيف أنشئ قالبًا؟
 
-Make a note with the content, tools, pages, and background you want to reuse. Open the Butterfly menu, choose **Templates**, then select **Create** in the template dialog. Enter a name. The file name and directory fields are optional; use them if you want to control how the template is stored.
+أنشئ ملاحظة بالمحتوى والأدوات والصفحات والخلفية التي تريد إعادة استخدامها. افتح قائمة Butterfly واختر **القوالب**، ثم حدّد **إنشاء** في مربع حوار القوالب. أدخل اسمًا. حقلا اسم الملف والدليل اختياريان. استخدمهما إذا أردت التحكم في كيفية تخزين القالب.
 
-When creating another note, select a template from the Home view's Quickstart section or choose **Templates** from the Butterfly menu in an open document. Creating a note from a template makes a separate document, so later edits to that note do not change the template.
+عند إنشاء ملاحظة أخرى، حدّد قالبًا من قسم البداية السريعة في الشاشة الرئيسية أو اختر **القوالب** من قائمة Butterfly في مستند مفتوح. يؤدي إنشاء ملاحظة من قالب إلى إنشاء مستند منفصل، لذا لا تغيّر التعديلات اللاحقة على تلك الملاحظة القالب.
 
-The template dialog can switch storage connections and export templates as packaged or raw Butterfly files. You can also select multiple user templates to export or delete them.
+يتيح لك مربع حوار القوالب التبديل بين اتصالات التخزين وتصدير القوالب كملفات Butterfly محزّمة أو خام. يمكنك أيضًا تحديد عدة قوالب مستخدم لتصديرها أو حذفها.
 
-## Where can I find more templates?
+## أين أجد المزيد من القوالب؟
 
-Export a template from the template dialog to share it as a Butterfly file. You can also share templates with the community through [Matrix or Discord](/community/).
+صدّر قالبًا من مربع حوار القوالب لمشاركته كملف Butterfly. يمكنك أيضًا مشاركة القوالب مع المجتمع عبر [Matrix أو Discord](/community/).

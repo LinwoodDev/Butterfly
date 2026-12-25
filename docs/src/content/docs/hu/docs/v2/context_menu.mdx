@@ -1,5 +1,5 @@
 ---
-title: Context Menu
+title: Helyi menü
 ---
 
 import {Scissors,
@@ -19,25 +19,25 @@ import {Scissors,
 
 } from "@phosphor-icons/react";
 
-To access the Context menu, right-click a selection or use a [long press](../shortcuts#document-actions).
+A helyi menü megnyitásához kattintson a jobb gombbal egy kijelölésre, vagy [érintse meg hosszan](../shortcuts#document-actions).
 
 ## Műveletek
 
-The Context menu contains actions that can be executed on the selected elements. Selections with only one element may have special actions specific to that element.
+A helyi menü a kijelölt elemeken végrehajtható műveleteket tartalmazza. Egyetlen elem kijelölésekor az adott elemre jellemző különleges műveletek is megjelenhetnek.
 
-* <Scissors className="inline-icon" /> `Cut` - Deletes the selection and adds it to the clipboard.
-* <Copy className="inline-icon" /> `Copy` - Adds the selection to the clipboard.
-* <CopySimple className="inline-icon" /> `Duplicate` - Creates a duplicate version of the selection to place on the canvas.
-* <Trash className="inline-icon" /> `Delete` - Deletes the selection.
-* <Layout className="inline-icon" /> `Arrange` - [Arrange](../layers#arrange) the order in which the selection is rendered relative to the other elements in its [Layer](../layers).
-* <Wrench className="inline-icon" /> `Operations` - Flips the selection vertically or horizontally and provides renderer-specific operations when available.
-* <Faders className="inline-icon" /> `Properties` - Opens the properties view of the selection. Default properties are position, rotation and shear
-* <Folder className="inline-icon" /> `Change collection` - Changes the [Collection](../tools/collection) this selection belongs to. Here you need to enter the name of the (maybe nonexistent) collection.
-* <Stack className="inline-icon" /> `Move to layer` - Changes the [Layer](../layers) this selection belongs to.
-* <Export className="inline-icon" /> `Export` - Exports the selection as an Image, SVG or PDF.
-* <PlusCircle className="inline-icon" /> `Add to pack` - Adds the selection as an asset to a [Pack](../pack/#adding-a-component-into-a-pack)
+* <Scissors className="inline-icon" /> `Cut` – Törli a kijelölt elemeket, és a vágólapra helyezi őket.
+* <Copy className="inline-icon" /> `Copy` – A vágólapra másolja a kijelölt elemeket.
+* <CopySimple className="inline-icon" /> `Duplicate` – A kijelölésről a vásznon elhelyezhető másolatot készít.
+* <Trash className="inline-icon" /> `Delete` – Törli a kijelölt elemeket.
+* <Layout className="inline-icon" /> `Arrange` – [Átrendezi](../layers#arrange) a kijelölés megjelenítési sorrendjét a [réteg](../layers) többi eleméhez képest.
+* <Wrench className="inline-icon" /> `Operations` – Függőlegesen vagy vízszintesen tükrözi a kijelölést, és felkínálja a megjelenítő saját műveleteit, ha vannak.
+* <Faders className="inline-icon" /> `Properties` – Megnyitja a kijelölés tulajdonságait. Az alapértelmezett tulajdonságok a pozíció, az elforgatás és a nyírás
+* <Folder className="inline-icon" /> `Change collection` – Módosítja, hogy a kijelölés melyik [gyűjteményhez](../tools/collection) tartozik. Itt kell megadnia a gyűjtemény nevét. A gyűjteménynek még nem kell léteznie.
+* <Stack className="inline-icon" /> `Move to layer` – Módosítja, hogy a kijelölés melyik [réteghez](../layers) tartozik.
+* <Export className="inline-icon" /> `Export` – Képként, SVG-ként vagy PDF-ként exportálja a kijelölést.
+* <PlusCircle className="inline-icon" /> `Add to pack` – Erőforrásként hozzáadja a kijelölést egy [csomaghoz](../pack/#adding-a-component-into-a-pack)
 
-Special actions:
+Különleges műveletek:
 
-* <Clipboard className="inline-icon" /> `Paste` - Using long press with the [Select tool](../tools/select) on an empty canvas position pastes the clipboard at that point.
-* <Polygon className="inline-icon" /> `Edit` - Enters edit mode for this specific [Polygon](../tools/polygon)
+* <Clipboard className="inline-icon" /> `Paste` – A [Kijelölés eszközzel](../tools/select) a vászon egy üres pontját hosszan megérintve oda illesztheti be a vágólap tartalmát.
+* <Polygon className="inline-icon" /> `Edit` – Bekapcsolja az adott [sokszög](../tools/polygon) szerkesztési módját

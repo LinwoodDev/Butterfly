@@ -1,24 +1,22 @@
 ---
-title: Privat Politik
+title: Privatlivspolitik
 tableOfContents: false
 ---
 
-This is the privacy policy of the app. Please read it carefully.
-Click [here](https://go.linwood.dev/privacypolicy) to read the privacy policy of the website.
+Dette er appens privatlivspolitik. Læs den omhyggeligt.
+Læs webstedets privatlivspolitik [her](https://go.linwood.dev/privacypolicy).
 
-CodeDoctor built the Butterfly app as an Open Source app. This SERVICE is provided by CodeDoctor at no cost and is intended for use as is.
+CodeDoctor har udviklet Butterfly som en app med åben kildekode. CodeDoctor stiller denne tjeneste gratis til rådighed til brug, som den er.
 
-Denne side bruges til at informere besøgende om mine politikker med samlingen, brug og videregivelse af personlige oplysninger, hvis nogen besluttede at bruge min tjeneste.
+På denne side oplyser jeg besøgende om, hvordan jeg indsamler, bruger og videregiver personoplysninger, når nogen vælger at bruge min tjeneste.
 
-If you choose to use my Service, then you agree to the collection and use of information in relation to this policy. The Personal Information that I collect is used for providing and improving the
-Service. I will not use or share your information with anyone except as described in this Privacy Policy.
+Hvis du vælger at bruge min tjeneste, accepterer du indsamling og brug af oplysninger i henhold til denne politik. Jeg bruger de personoplysninger, jeg indsamler, til at levere og forbedre tjenesten. Jeg bruger eller deler kun dine oplysninger som beskrevet i denne privatlivspolitik.
 
-De vilkår, der anvendes i denne privatlivspolitik har samme betydning som i vores Vilkår og Betingelser, som er tilgængelig på Butterfly medmindre andet er fastsat i denne privatlivspolitik.
+Begreberne i denne privatlivspolitik har samme betydning som i vores brugsvilkår, som du finder i Butterfly, medmindre andet er angivet i denne privatlivspolitik.
 
 **Indsamling og anvendelse af oplysninger**
 
-For a better experience, while using our Service, I may require you to provide us with certain personally identifiable information. The information that I request will be retained on your device and
-is not collected by me in any way.
+For at give dig en bedre oplevelse kan jeg bede dig om at give os visse personhenførbare oplysninger, når du bruger tjenesten. De oplysninger, jeg beder om, bliver på din enhed, og jeg indsamler dem ikke på nogen måde.
 
 Appen bruger tredjepartstjenester, der kan indsamle oplysninger, der bruges til at identificere dig.
 
@@ -28,44 +26,37 @@ Link til privatlivspolitik for tredjepartstjenesteudbydere, der bruges af appen
 
 **Cookies**
 
-Cookies are files with a small amount of data that are commonly used as anonymous unique identifiers. These are sent to your browser from the websites that you visit and are stored on your device's
-internal memory.
+Cookies er filer med en lille mængde data, der ofte bruges som anonyme, entydige identifikatorer. De websteder, du besøger, sender dem til din browser, og de gemmes i enhedens interne hukommelse.
 
-This Service does not use these “cookies” explicitly. However, the app may use third party code and libraries that use “cookies” to collect information and improve their services. You have the option
-to either accept or refuse these cookies and know when a cookie is being sent to your device. If you choose to refuse our cookies, you may not be able to use some portions of this Service.
+Tjenesten bruger ikke selv disse cookies direkte. Appen kan dog bruge kode og biblioteker fra tredjeparter, der bruger cookies til at indsamle oplysninger og forbedre deres tjenester. Du kan acceptere eller afvise cookies og få besked, når en cookie sendes til din enhed. Hvis du afviser vores cookies, kan du muligvis ikke bruge dele af tjenesten.
 
 **Tjenesteudbydere**
 
-Jeg kan ansætte tredjepartsvirksomheder og enkeltpersoner på grund af følgende årsager:
+Jeg kan benytte eksterne virksomheder og enkeltpersoner til følgende opgaver:
 
-- For at lette vores service
-- At levere tjenesten på vores vegne;
-- Udførelse af tjenesterelaterede tjenester, eller
-- For at hjælpe os med at analysere, hvordan vores Service anvendes.
+- At lette driften af vores tjeneste
+- At levere tjenesten på vores vegne
+- At udføre opgaver i forbindelse med tjenesten eller
+- At hjælpe os med at analysere, hvordan vores tjeneste bruges.
 
-I want to inform users of this Service that these third parties have access to your Personal Information. The reason is to perform the tasks assigned to them on our behalf. However, they are obligated
-not to disclose or use the information for any other purpose.
+Som bruger af tjenesten skal du vide, at disse tredjeparter har adgang til dine personoplysninger. Det er nødvendigt for at udføre de opgaver, vi har betroet dem, på vores vegne. De er dog forpligtet til hverken at videregive oplysningerne eller bruge dem til andre formål.
 
-**Security**
+**Sikkerhed**
 
-I value your trust in providing us your Personal Information, thus we are striving to use commercially acceptable means of protecting it. But remember that no method of transmission over the internet,
-or method of electronic storage is 100% secure and reliable, and I cannot guarantee its absolute security.
+Jeg værdsætter den tillid, du viser os ved at give os dine personoplysninger. Derfor bestræber vi os på at beskytte dem med kommercielt acceptable metoder. Ingen metode til overførsel via internettet eller elektronisk lagring er dog helt sikker og pålidelig. Jeg kan derfor ikke garantere fuldstændig sikkerhed.
 
 **Links til andre websteder**
 
-This Service may contain links to other sites. If you click on a third-party link, you will be directed to that site. Note that these external sites are not operated by me. Therefore, I strongly
-advise you to review the Privacy Policy of these websites. I have no control over and assume no responsibility for the content, privacy policies, or practices of any third-party sites or services.
+Tjenesten kan indeholde links til andre websteder. Klikker du på et link til en tredjepart, føres du til dennes websted. Bemærk, at jeg ikke driver disse eksterne websteder. Derfor anbefaler jeg på det kraftigste, at du læser disse websteders privatlivspolitikker. Jeg har ingen kontrol over og påtager mig intet ansvar for indhold, privatlivspolitikker eller praksis på tredjepartswebsteder eller i tredjepartstjenester.
 
 **Ændringer til denne privatlivspolitik**
 
-I may update our Privacy Policy from time to time. Thus, you are advised to review this page periodically for any changes. I will notify you of any changes by posting the new Privacy Policy on this
-page.
+Jeg kan fra tid til anden opdatere vores privatlivspolitik. Se derfor jævnligt efter ændringer på denne side. Jeg giver dig besked om ændringer ved at offentliggøre den nye privatlivspolitik på denne side.
 
-Denne politik er effektiv fra 2021-02-07
+Denne politik gælder fra den 7. februar 2021.
 
-**Contact Us**
+**Kontakt os**
 
 Hvis du har spørgsmål eller forslag til min privatlivspolitik, tøv ikke med at kontakte mig på contact@linwood.dev.
 
-This privacy policy page was created at [privacypolicytemplate.net](https://privacypolicytemplate.net) and modified/generated
-by [App Privacy Policy Generator](https://app-privacy-policy-generator.nisrulz.com/)
+Denne privatlivspolitik er oprettet på [privacypolicytemplate.net](https://privacypolicytemplate.net) og tilpasset med [App Privacy Policy Generator](https://app-privacy-policy-generator.nisrulz.com/).

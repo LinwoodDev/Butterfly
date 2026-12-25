@@ -1,26 +1,26 @@
 ---
-title: Importing
+title: Importálás
 ---
 
-Butterfly can bring documents and media into an open note. Open **Add** in the document toolbar and choose an item in the **Import** section. The available entries depend on your device; the file picker can offer more formats than the quick entries shown in the catalog.
+A Butterflyban megnyitott jegyzetbe dokumentumokat és médiafájlokat illeszthet. Nyissa meg a dokumentum eszköztárán a **Hozzáadás** menüt, majd válasszon egy elemet az **Importálás** részből. Az elérhető lehetőségek az eszköztől függnek. A fájlválasztó több formátumot kínálhat, mint a katalógus gyorsan elérhető elemei.
 
-## Choose a source
+## Forrás kiválasztása
 
-- **File** opens the file picker for supported documents and media. You can select multiple images and import them together.
-- **OneNote** selects a `.one` section or `.onepkg` notebook package. See the [OneNote guide](../onenote/) for export steps and conversion limits.
-- **Camera** captures an image on devices that provide a camera.
+- A **Fájl** megnyitja a támogatott dokumentumok és médiafájlok fájlválasztóját. Egyszerre több képet is kiválaszthat és importálhat.
+- A **OneNote** lehetőséggel `.one` szakaszt vagy `.onepkg` jegyzetfüzetcsomagot választhat. Az exportálás lépéseit és az átalakítás korlátait a [OneNote útmutatója](../onenote/) ismerteti.
+- A **Kamera** fényképet készít a kamerával rendelkező eszközökön.
 
-The import workflow also supports Butterfly notes (`.bfly` and `.tbfly`), Xournal++ (`.xopp`), Markdown, images, SVG, and PDF. The [storage guide](../storage/#supported-file-types) explains the two Butterfly note formats.
+Butterfly-jegyzeteket (`.bfly` és `.tbfly`), Xournal++-fájlokat (`.xopp`), Markdownt, képeket, SVG-ket és PDF-eket is importálhat. A [tárolási útmutató](../storage/#supported-file-types) ismerteti a Butterfly két jegyzetformátumát.
 
-## Place content on the canvas
+## Tartalom elhelyezése a vásznon
 
-1. Open the note where you want the content.
-2. Choose **Add → Import**, then select a source and file.
-3. Follow the import dialog. Some formats have additional options before you confirm.
-4. Place or adjust the imported content on the canvas as needed.
+1. Nyissa meg azt a jegyzetet, amelybe a tartalmat be szeretné illeszteni.
+2. Válassza a **Hozzáadás → Importálás** menüpontot, majd a forrást és a fájlt.
+3. Kövesse az importálási ablak utasításait. Bizonyos formátumoknál megerősítés előtt további beállítások érhetők el.
+4. Helyezze el vagy igazítsa a vásznon az importált tartalmat igény szerint.
 
-For repeated imports of the same type, use the pin button beside an import entry in **Add**. The resulting toolbar tool starts that import when used on the canvas, at the position you choose. You can change its import type from the tool properties.
+Azonos típusú tartalom ismételt importálásához használja a **Hozzáadás** menü megfelelő importálási lehetősége melletti rögzítés gombot. Az eszköztárra kerülő eszköz a vásznon kiválasztott helyen indítja el az adott importálást. Az importálás típusát az eszköz tulajdonságainál módosíthatja.
 
-When selecting multiple images through **File** or an image import tool, Butterfly arranges them vertically in selection order. Place the group on the canvas in one step; each image remains separately editable afterward.
+Ha a **Fájl** lehetőséggel vagy képimportáló eszközzel több képet választ ki, a Butterfly függőlegesen, a kiválasztás sorrendjében rendezi el őket. A csoportot egyetlen lépésben helyezheti el a vásznon, majd minden képet külön szerkeszthet.
 
-An imported SVG is placed as an image rather than being converted into separate editable Butterfly shapes. If you need to keep editing the original Butterfly note, import or open a `.bfly` or `.tbfly` file instead. To produce files for another app, see [Exporting](../exporting/).
+Az importált SVG képként kerül a vászonra, és nem alakul át külön szerkeszthető Butterfly-alakzatokká. Ha az eredeti Butterfly-jegyzetet szeretné tovább szerkeszteni, importáljon vagy nyisson meg egy `.bfly` vagy `.tbfly` fájlt. Más alkalmazásoknak szánt fájlok készítéséről az [Exportálás](../exporting/) részben olvashat.

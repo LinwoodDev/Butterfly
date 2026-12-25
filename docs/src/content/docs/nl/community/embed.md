@@ -17,38 +17,34 @@ Voeg de volgende code toe aan je website:
 
 ## Instellingen
 
-| Optie      | Type                                                                                                | Standaard | Beschrijving                                                                                                                                                                           |
-| ---------- | --------------------------------------------------------------------------------------------------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| opslaan    | Boolean (true, false)                                                            | true      | Schakel opslaan in. Indien uitgeschakeld wordt alleen een afsluitknop weergegeven                                                                                      |
-| editable   | Boolean (true, false)                                                            | true      | Bewerken inschakelen. Indien uitgeschakeld zal het document alleen-lezen zijn                                                                                          |
-| fullScreen | String (enabled, layoutOnly, startInLayout, forced, disabled)                    | enabled   | Configure full-screen behavior. Embeds never enter browser or system full screen automatically                                                                         |
-| taal       | String (..., systeem, gebruiker) | user      | Taal van het document. Indien systeem wordt de taal van de browser gedetecteerd. Als gebruiker wordt de taal ingesteld op de voorkeur van de gebruiker |
-| fileName   | String                                                                                              |           | Display this file name in the embed title. It is visual only and does not change the document metadata                                                                 |
+| Optie      | Type                                                                                          | Standaard | Beschrijving                                                                                                                                                                                    |
+| ---------- | --------------------------------------------------------------------------------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| save       | Booleaanse waarde (true, false)                                            | true      | Schakel opslaan in. Indien uitgeschakeld wordt alleen een afsluitknop weergegeven                                                                                               |
+| editable   | Booleaanse waarde (true, false)                                            | true      | Bewerken inschakelen. Indien uitgeschakeld zal het document alleen-lezen zijn                                                                                                   |
+| fullScreen | Tekenreeks (enabled, layoutOnly, startInLayout, forced, disabled)          | enabled   | Stel het gedrag van de schermvullende modus in. Ingesloten editors schakelen nooit automatisch over naar volledig scherm in de browser of het systeem.          |
+| language   | String (..., system, user) | user      | Taal van het document. Indien systeem wordt de taal van de browser gedetecteerd. Als gebruiker wordt de taal ingesteld op de voorkeur van de gebruiker          |
+| fileName   | Tekenreeks                                                                                    |           | Toon deze bestandsnaam in de titel van de ingesloten editor. Dit verandert alleen de weergave. De metagegevens van het document blijven gelijk. |
 
-### Full-screen modes
+### Modi voor volledig scherm
 
-| Value         | Initial layout  | Toggle | Browser/system full screen |
-| ------------- | --------------- | ------ | -------------------------- |
-| enabled       | normaal         | ja     | When enabled by the user   |
-| layoutOnly    | normaal         | ja     | Nooit                      |
-| startInLayout | Volledig scherm | ja     | Nooit                      |
-| forced        | Volledig scherm | Neen   | Nooit                      |
-| disabled      | normaal         | Neen   | Nooit                      |
+| Waarde        | Beginindeling   | Schakelaar | Volledig scherm van browser of systeem |
+| ------------- | --------------- | ---------- | -------------------------------------- |
+| enabled       | normaal         | Ja         | Als de gebruiker dit inschakelt        |
+| layoutOnly    | normaal         | Ja         | Nooit                                  |
+| startInLayout | Volledig scherm | Ja         | Nooit                                  |
+| forced        | Volledig scherm | Nee        | Nooit                                  |
+| disabled      | normaal         | Nee        | Nooit                                  |
 
-## Messaging
+## Berichtenverkeer
 
-The embed uses browser `postMessage` events. Only the direct parent window can
-send commands. Butterfly pins the parent's HTTP(S) origin from the referrer or,
-when the referrer is unavailable, the first parent message. With no referrer,
-send a command such as `getViewState` before expecting automatic notifications.
-Messages from other windows, changed parent origins, and opaque origins are
-ignored. Send messages to the iframe with
-`iframe.contentWindow.postMessage({ type, message }, origin)`. Butterfly sends
-messages back to the parent window with the same shape:
-`{ type: string, message?: unknown }`.
+De ingesloten editor gebruikt `postMessage`-gebeurtenissen van de browser. Alleen het directe bovenliggende venster kan opdrachten sturen. Butterfly legt de HTTP(S)-oorsprong van het bovenliggende venster vast via de verwijzer of, bij gebrek aan een HTTP(S)-verwijzer, via de eerste herkende opdracht van dat venster.
+Berichten van andere vensters of met een gewijzigde oorsprong worden genegeerd.
 
-See the [embedding example](/community/embed-example/) for a live page that sends
-messages to the iframe and listens for messages from it.
+Geeft de browser geen verwijzer door, stuur dan na het laden van de editor een opdracht zoals `getViewState` om meldingen in te schakelen. Een uit een bestand geladen Joplin-paneel kan ook een ondoorzichtige oorsprong hebben, aangeduid met `"null"`. Butterfly accepteert die oorsprong alleen als er geen HTTP(S)-oorsprong is vastgelegd. Antwoorden, inclusief documentgegevens, gaan dan naar het directe bovenliggende venster met `*` als doeloorsprong. De browser kan een ondoorzichtige oorsprong niet op naam bereiken.
+
+Stuur berichten naar het iframe met `iframe.contentWindow.postMessage({ type, message }, origin)`. Butterfly stuurt berichten in dezelfde vorm terug naar het bovenliggende venster: `{ type: string, message?: unknown }`.
+
+Bekijk het [insluitvoorbeeld](/community/embed-example/) voor een werkende pagina die berichten naar het iframe stuurt en ontvangt.
 
 ```html
 <iframe
@@ -135,15 +131,13 @@ messages to the iframe and listens for messages from it.
 </script>
 ```
 
-To load document bytes into the embed, send an array of byte values:
+Stuur een array met bytewaarden om de documentbytes in de ingesloten editor te laden:
 
 ```javascript
 sendToButterfly('setData', documentBytes);
 ```
 
-The view is separate from the document bytes. To save and restore the same
-camera view, request `getViewState` and store its response with the bytes. Pass
-both to `setData` when loading the document:
+De weergave staat los van de documentbytes. Roep `getViewState` aan en bewaar het antwoord samen met de bytes om dezelfde cameraweergave te kunnen herstellen. Geef bij het laden beide door aan `setData`:
 
 ```javascript
 // Use the message from the getViewState response, or a stored viewChange event.
@@ -153,12 +147,9 @@ sendToButterfly('setData', {
 });
 ```
 
-Sending both in one `setData` message applies the view after the replacement
-document loads. To move the current embed without replacing its document, use
-`setViewState` instead.
+Stuur beide in één `setData`-bericht om de weergave toe te passen nadat het nieuwe document is geladen. Gebruik `setViewState` om de ingesloten weergave te verplaatsen zonder het document te vervangen.
 
-To replace the current document with a new blank document without reloading the
-iframe, send either of these messages:
+Stuur een van deze berichten om het huidige document door een leeg document te vervangen zonder het iframe te herladen:
 
 ```javascript
 sendToButterfly('reset');
@@ -168,141 +159,133 @@ sendToButterfly('setData', null);
 
 ## Evenementen
 
-Listen for events with `window.addEventListener('message', ...)`.
+Luister naar gebeurtenissen met `window.addEventListener('message', ...)`.
 
-### opslaan
+### save
 
-> The `save` event is emitted when the user clicks the save button.
-
-Parameters:
-
-- `message` (Type `List<int>`): The data of the document.
-
-### afsluiten
-
-> The `exit` event is emitted when the user clicks the exit button.
+> De gebeurtenis `save` treedt op wanneer de gebruiker op de opslagknop klikt.
 
 Parameters:
 
-- `message` (Type `List<int>`): The data of the document.
+- `message` (type `List<int>`): de documentgegevens.
+
+### exit
+
+> De gebeurtenis `exit` treedt op wanneer de gebruiker op de afsluitknop klikt.
+
+Parameters:
+
+- `message` (type `List<int>`): de documentgegevens.
 
 ### change
 
-> The `change` event is emitted when the user changes the document.
+> De gebeurtenis `change` treedt op wanneer de gebruiker het document wijzigt.
 
 Parameters:
 
-- `message` (Type `List<int>`): The data of the document.
+- `message` (type `List<int>`): de documentgegevens.
 
 ### viewChange
 
-> The `viewChange` event is emitted after the camera position, zoom, or rotation changes. Events are debounced while the view is moving.
+> De gebeurtenis `viewChange` treedt op na een wijziging in camerapositie, zoomniveau of draaihoek. Tijdens het bewegen worden gebeurtenissen gebundeld en na een korte pauze verzonden.
 
 Parameters:
 
-- `message` (Type `Object`): `{ x, y, zoom, rotation }` for the current view.
+- `message` (type `Object`): `{ x, y, zoom, rotation }` voor de huidige weergave.
 
 ## Methoden
 
-Call methods with `iframe.contentWindow.postMessage(...)`. Methods that return
-data send another message back with the same `type`.
+Roep methoden aan met `iframe.contentWindow.postMessage(...)`. Methoden die gegevens teruggeven, sturen een nieuw bericht met dezelfde `type`.
 
 ### getData
 
-> The `getData` method returns the data of the document.
+> De methode `getData` geeft de documentgegevens terug.
 
 Geen parameters.
-Returns: `List<int>`
+Retourneert: `List<int>`
 
 ### getViewState
 
-> The `getViewState` method returns the current camera view.
+> De methode `getViewState` geeft de huidige cameraweergave terug.
 
 Geen parameters.
-Returns: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
-`x` and `y` are document coordinates of the view origin, `zoom` is a scale
-between `0.1` and `10`, and `rotation` is in radians.
+Retourneert: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
+`x` en `y` zijn de documentcoördinaten van de weergaveoorsprong. `zoom` is een schaal tussen `0.1` en `10`. `rotation` is in radialen.
 
 ### setViewState
 
-> The `setViewState` method moves the current camera without changing the document.
+> De methode `setViewState` verplaatst de camera zonder het document te wijzigen.
 
 Parameters:
 
-- `viewState` (Type `Object`): `{ x, y, zoom, rotation }`. All fields are required and must be finite numbers. Zoom must be between `0.1` and `10`.
+- `viewState` (type `Object`): `{ x, y, zoom, rotation }`. Alle velden zijn verplicht en moeten eindige getallen bevatten. Het zoomniveau moet tussen `0.1` en `10` liggen.
 
 ### getThumbnail
 
-> The `getThumbnail` method returns the document's captured thumbnail without rendering the canvas.
+> De methode `getThumbnail` geeft de vastgelegde documentminiatuur terug zonder het canvas te renderen.
 
-Pass `"png"` or `{ format: "png" }` to receive a Base64 encoded PNG. Pass
-`"svg"` or `{ format: "svg" }` to receive an SVG containing the captured PNG.
-The SVG is a raster image wrapper, not a vector rendering. If the document has
-no captured thumbnail, the response is `null`. Use `render` or `renderSVG` to
-export the current canvas view instead.
+Geef `"png"` of `{ format: "png" }` mee voor een PNG in Base64. Geef `"svg"` of `{ format: "svg" }` mee voor een SVG met de vastgelegde PNG.
+De SVG bevat een rasterafbeelding zonder omzetting naar vectoren. Zonder vastgelegde miniatuur is het antwoord `null`. Gebruik `render` of `renderSVG` om de huidige canvasweergave te exporteren.
 
-Returns: `String | null`
+Retourneert: `String | null`
 
 ### setData
 
-> The `setData` method replaces the document, or creates a new blank document when passed `null`.
+> De methode `setData` vervangt het document of maakt bij `null` een nieuw leeg document.
 
 Parameters:
 
-- `data` (Type `List<int> | { data: List<int>, viewState?: Object } | null`): The document bytes, an object containing the bytes and an optional camera view, or `null` to reset it. Invalid view states return an `error` message and leave the current document in place.
+- `data` (type `List<int> | { data: List<int>, viewState?: Object } | null`): de documentbytes, een object met de bytes en een optionele cameraweergave of `null` om het document te herstellen naar de beginstaat. Een ongeldige weergavestatus levert een `error`-bericht op en behoudt het huidige document.
 
 ### reset
 
-> The `reset` method replaces the current document with a new blank document.
+> De methode `reset` vervangt het huidige document door een nieuw leeg document.
 
 Geen parameters.
 
 ### render
 
-> The `render` method renders the document to a png image.
+> De methode `render` zet het document om in een PNG-afbeelding.
 
-All parameters are optional. With no camera or size parameters, Butterfly
-exports the current visible canvas view. To export from the document origin,
-set `x: 0`, `y: 0`, `scale: 1`, and `rotation: 0` together with the desired
-output size.
+Alle parameters zijn optioneel. Zonder camera- of grootteparameters exporteert Butterfly het zichtbare deel van het canvas. Gebruik `x: 0`, `y: 0`, `scale: 1` en `rotation: 0` met de gewenste uitvoergrootte om vanaf de oorsprong te exporteren.
 
-Padding expands the output dimensions: the final width is `width + left + right`
-and the final height is `height + top + bottom`.
+Extra marges vergroten de uitvoer. De uiteindelijke breedte is `width + left + right` en de hoogte `height + top + bottom`.
+
+Gebruik bij `render` en `renderSVG` eindige getallen voor camera-instellingen, afmetingen en marges. Breedte, hoogte en schaal moeten groter zijn dan nul.
+Ongeldige opties of een mislukte weergave leveren een `error`-gebeurtenis op. `message.method` geeft de opdracht aan en `message.message` beschrijft het probleem.
 
 Parameters:
 
-| Parameter          | Type      | Standaard               | Beschrijving                                                                                |
-| ------------------ | --------- | ----------------------- | ------------------------------------------------------------------------------------------- |
-| `x`                | `Number`  | Current view x          | Document x position of the exported view.                                   |
-| `y`                | `Number`  | Current view y          | Document y position of the exported view.                                   |
-| `width`            | `Number`  | Current viewport width  | Output width in pixels.                                                     |
-| `height`           | `Number`  | Current viewport height | Output height in pixels.                                                    |
-| `scale`            | `Number`  | Current zoom            | Camera zoom used for the export.                                            |
-| `rotation`         | `Number`  | Current rotation        | Camera rotation in radians.                                                 |
-| `padding`          | `Object`  | All sides `0`           | Extra output pixels added with `top`, `right`, `bottom`, and `left` fields. |
-| `renderBackground` | `Boolean` | `true`                  | Whether to include the document background.                                 |
+| Parameter          | Type      | Standaard                              | Beschrijving                                                                          |
+| ------------------ | --------- | -------------------------------------- | ------------------------------------------------------------------------------------- |
+| `x`                | `Number`  | Huidige x-coördinaat                   | X-positie van de geëxporteerde weergave in het document.              |
+| `y`                | `Number`  | Huidige y-coördinaat                   | Y-positie van de geëxporteerde weergave in het document.              |
+| `width`            | `Number`  | Huidige breedte van het weergavegebied | Uitvoerbreedte in pixels.                                             |
+| `height`           | `Number`  | Huidige hoogte van het weergavegebied  | Uitvoerhoogte in pixels.                                              |
+| `scale`            | `Number`  | Huidig zoomniveau                      | Zoomniveau van de camera voor de export.                              |
+| `rotation`         | `Number`  | Huidige draaihoek                      | Draaihoek van de camera in radialen.                                  |
+| `padding`          | `Object`  | Alle zijden `0`                        | Extra uitvoerpixels via de velden `top`, `right`, `bottom` en `left`. |
+| `renderBackground` | `Boolean` | `true`                                 | Of de documentachtergrond wordt meegenomen.                           |
 
-Returns: `String` (Base64 encoded image)
+Resultaat: `String` (afbeelding in Base64)
 
 ### renderSVG
 
-> The `renderSVG` method renders the document to a svg image.
+> De methode `renderSVG` zet het document om in een SVG-afbeelding.
 
-It accepts the same optional view parameters as `render`. Omitting them exports
-the current visible canvas view; explicitly setting an identity camera exports
-from the document origin.
+Ondersteunt dezelfde optionele weergaveparameters als `render`. Laat ze weg om de huidige weergave te exporteren. Stel de camera expliciet in op de identiteitstransformatie om vanaf de oorsprong te exporteren.
 
 Parameters:
 
-| Parameter          | Type      | Standaard               | Beschrijving                                                                                |
-| ------------------ | --------- | ----------------------- | ------------------------------------------------------------------------------------------- |
-| `x`                | `Number`  | Current view x          | Document x position of the exported view.                                   |
-| `y`                | `Number`  | Current view y          | Document y position of the exported view.                                   |
-| `width`            | `Number`  | Current viewport width  | Output width in pixels.                                                     |
-| `height`           | `Number`  | Current viewport height | Output height in pixels.                                                    |
-| `scale`            | `Number`  | Current zoom            | Camera zoom used for the export.                                            |
-| `rotation`         | `Number`  | Current rotation        | Camera rotation in radians.                                                 |
-| `padding`          | `Object`  | All sides `0`           | Extra output pixels added with `top`, `right`, `bottom`, and `left` fields. |
-| `renderBackground` | `Boolean` | `true`                  | Whether to include the document background.                                 |
+| Parameter          | Type      | Standaard                              | Beschrijving                                                                          |
+| ------------------ | --------- | -------------------------------------- | ------------------------------------------------------------------------------------- |
+| `x`                | `Number`  | Huidige x-coördinaat                   | X-positie van de geëxporteerde weergave in het document.              |
+| `y`                | `Number`  | Huidige y-coördinaat                   | Y-positie van de geëxporteerde weergave in het document.              |
+| `width`            | `Number`  | Huidige breedte van het weergavegebied | Uitvoerbreedte in pixels.                                             |
+| `height`           | `Number`  | Huidige hoogte van het weergavegebied  | Uitvoerhoogte in pixels.                                              |
+| `scale`            | `Number`  | Huidig zoomniveau                      | Zoomniveau van de camera voor de export.                              |
+| `rotation`         | `Number`  | Huidige draaihoek                      | Draaihoek van de camera in radialen.                                  |
+| `padding`          | `Object`  | Alle zijden `0`                        | Extra uitvoerpixels via de velden `top`, `right`, `bottom` en `left`. |
+| `renderBackground` | `Boolean` | `true`                                 | Of de documentachtergrond wordt meegenomen.                           |
 
-Returns: `String` (SVG)
+Retourneert: `String` (SVG)

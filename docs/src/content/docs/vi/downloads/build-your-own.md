@@ -1,39 +1,34 @@
 ---
-title: "Build your own"
+title: "Tự biên dịch"
 ---
 
-1. Install git and the Flutter version specified in `app/pubspec.yaml`
-2. Clone the repository
-3. Navigate to the app directory
-4. Use the flutter tool to compile the application
+1. Cài Git và phiên bản Flutter được chỉ định trong `app/pubspec.yaml`
+2. Sao chép kho mã
+3. Chuyển đến thư mục ứng dụng
+4. Dùng công cụ Flutter để biên dịch ứng dụng
    - `flutter build apk`
    - `flutter build appbundle`
-   - `flutter build web --wasm --no-deprecated-js-interop --release --no-web-resources-cdn`, then
-     `dart pub get -C ../tools` and `dart run ../tools/build_web_service_worker.dart` to enable offline loading
+   - [Dựng bản web hỗ trợ OneNote và sử dụng ngoại tuyến](/downloads/selfhosting#simple-server)
    - `flutter build linux`
    - `flutter build windows`
    - `flutter build ios --release --no-codesign`\
-     after that, create a folder named "Payload", copy Runner.app into it and zip the payload folder. Then rename ".zip" to ".ipa".
-5. The compiled files are in the build directory
+   Sau đó, tạo thư mục tên “Payload”, sao chép Runner.app vào đó rồi nén thư mục Payload thành tệp ZIP. Đổi đuôi “.zip” thành “.ipa”.
+5. Các tệp đã biên dịch nằm trong thư mục build
 
-## Offline builds
+## Biên dịch ngoại tuyến
 
-The packaging helper separates preparing dependencies online from building with
-local dependencies. It supports Android, Linux, Windows, macOS, iOS, and web from
-one Dart command. Install the Flutter version specified in `app/pubspec.yaml` and
-[rustup](https://rustup.rs), plus the tools for your target:
+Công cụ hỗ trợ đóng gói tách bước chuẩn bị các thành phần phụ thuộc trực tuyến khỏi bước dựng ứng dụng bằng các thành phần có sẵn trên máy. Một lệnh Dart duy nhất hỗ trợ Android, Linux, Windows, macOS, iOS và web. Cài phiên bản Flutter chỉ định trong `app/pubspec.yaml` và [rustup](https://rustup.rs), cùng các công cụ cho nền tảng đích.
 
-| `--platform` | Build host               | Additional prerequisites                                                          | Output under `app/build/`                                             |
-| ------------ | ------------------------ | --------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| `android`    | Linux, Windows, or macOS | Java and Android SDK with accepted licenses                                       | `app/outputs/flutter-apk/app-<flavor>-release.apk`                    |
-| `linux`      | Linux                    | Flutter's Linux development libraries, CMake, Ninja, Clang, and libsecret headers | `linux/<arch>/<flavor>/release/bundle/`                               |
-| `windows`    | Windows                  | Visual Studio's Flutter desktop build tools                                       | `windows/<arch>/<flavor>/runner/Release/`                             |
-| `macos`      | macOS                    | Xcode and the project's Apple dependency tooling                                  | `macos/Build/Products/Release/butterfly.app`                          |
-| `ios`        | macOS                    | Xcode and the project's Apple dependency tooling                                  | `ios/iphoneos/Runner.app` (unsigned)               |
-| `web`        | Linux, Windows, or macOS | `wasm-pack` on PATH                                                               | `web/`, including the OneNote Wasm library and offline service worker |
+| `--platform` | Máy dựng ứng dụng         | Yêu cầu bổ sung                                                                     | Đầu ra trong `app/build/`                                       |
+| ------------ | ------------------------- | ----------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| `android`    | Linux, Windows hoặc macOS | Java và Android SDK đã chấp nhận giấy phép                                          | `app/outputs/flutter-apk/app-<flavor>-release.apk`              |
+| `linux`      | Linux                     | Thư viện phát triển Flutter cho Linux, CMake, Ninja, Clang và tệp tiêu đề libsecret | `linux/<arch>/<flavor>/release/bundle/`                         |
+| `windows`    | Windows                   | Bộ công cụ dựng ứng dụng Flutter cho máy tính của Visual Studio                     | `windows/<arch>/<flavor>/runner/Release/`                       |
+| `macos`      | macOS                     | Xcode và công cụ quản lý thành phần phụ thuộc của dự án trên nền tảng Apple         | `macos/Build/Products/Release/butterfly.app`                    |
+| `ios`        | macOS                     | Xcode và công cụ quản lý thành phần phụ thuộc của dự án trên nền tảng Apple         | `ios/iphoneos/Runner.app` (chưa ký)          |
+| `web`        | Linux, Windows hoặc macOS | `wasm-pack` phiên bản 0.15.0 trong PATH             | `web/`, gồm thư viện OneNote Wasm và service worker ngoại tuyến |
 
-Run these commands from the repository root, choosing the same platform for both
-steps. If omitted, `--platform` defaults to the host OS:
+Chạy các lệnh sau từ thư mục gốc của kho mã và chọn cùng nền tảng cho cả hai bước. Nếu bỏ qua `--platform`, giá trị mặc định là hệ điều hành của máy đang dùng.
 
 ```sh
 # Network access is needed for this step, including an initial release build.
@@ -44,56 +39,28 @@ dart tools/build_offline.dart prepare --platform android --flavor production
 dart tools/build_offline.dart build --platform android
 ```
 
-For example, use `--platform linux` for a Linux desktop bundle or `--platform web`
-for the web app. Use `--flavor nightly` for the nightly app; production is the
-default. The build command remembers the prepared flavor and architectures;
-changing them requires preparing again.
+Ví dụ, dùng `--platform linux` cho gói ứng dụng máy tính Linux hoặc `--platform web` cho ứng dụng web. Dùng `--flavor nightly` cho bản dựng hằng đêm. Mặc định là bản chính thức. Lệnh dựng ghi nhớ biến thể và kiến trúc đã chuẩn bị. Nếu thay đổi, bạn phải chuẩn bị lại.
 
-Additional `--dart-define=KEY=VALUE` options are remembered too. The build command
-also accepts `--analyze-size` and `--code-size-directory` for size reports.
+Các tùy chọn `--dart-define=KEY=VALUE` bổ sung cũng được ghi nhớ. Lệnh dựng còn nhận `--analyze-size` và `--code-size-directory` để lập báo cáo kích thước.
 
-Android includes ARMv7, ARM64, and x86_64 by default. Pass
-`--target-platform android-arm64` to prepare a smaller APK. Linux and Windows
-default to the host architecture. Linux also accepts an explicit matching target,
-such as `--target-platform linux-arm64` on an ARM64 host. Windows uses the host
-architecture selected by Flutter. macOS prepares both Intel and Apple Silicon
-libraries, and iOS builds for ARM64 devices without code signing. The web build
-also prepares Rust nightly with `rust-src` for the OneNote Wasm compilation.
+Theo mặc định, bản Android gồm ARMv7, ARM64 và x86_64. Truyền `--target-platform android-arm64` để chuẩn bị APK nhỏ hơn. Linux và Windows mặc định dùng kiến trúc của máy đang chạy lệnh. Trên Linux, bạn cũng có thể chỉ định đích tương ứng, chẳng hạn như `--target-platform linux-arm64` trên máy ARM64. Windows dùng kiến trúc máy do Flutter chọn. macOS chuẩn bị thư viện cho cả Intel và Apple Silicon, còn iOS tạo bản dựng cho thiết bị ARM64 mà không ký mã. Bản dựng web dùng bộ công cụ Rust được trình phân tích cú pháp cố định phiên bản với đích `wasm32-unknown-unknown`.
 
-Dependencies are stored in `.offline-build/<platform>`, including a private Pub
-cache, Cargo cache, PDFium archives where used, and Android's Gradle cache.
-Use `--cache-dir /path/to/cache` on both commands to choose another location.
-Flutter and native SDK components, installed Rust toolchains, and native build
-tool caches remain in their installed locations. Keep these, the prepared cache,
-checkout, and platform build directories on the same machine between the two
-steps. Apple builds also need their prepared CocoaPods/Swift package dependencies;
-web builds need the prepared `wasm-pack` tools and their cache.
-Keep `tools/.dart_tool` and the helper's installed Pub dependencies available too.
-Invoke the script directly as shown above so Dart does not resolve dependencies
-automatically during the offline step.
+Các thành phần phụ thuộc được lưu trong `.offline-build/<platform>`, gồm bộ nhớ đệm Pub riêng, bộ nhớ đệm Cargo, các tệp nén PDFium nếu có dùng và bộ nhớ đệm Gradle của Android.
+Dùng `--cache-dir /path/to/cache` trong cả hai lệnh để chọn vị trí khác.
+Flutter, các thành phần SDK gốc, bộ công cụ Rust đã cài và bộ nhớ đệm của công cụ dựng gốc vẫn ở vị trí cài đặt ban đầu. Giữ tất cả các thành phần trên, bộ nhớ đệm đã chuẩn bị, bản sao mã nguồn và các thư mục dựng của nền tảng trên cùng một máy giữa hai bước. Bản dựng cho Apple cần thêm các gói phụ thuộc CocoaPods/Swift đã chuẩn bị. Bản dựng web cần công cụ `wasm-pack` đã chuẩn bị và bộ nhớ đệm tương ứng.
+Giữ lại cả `tools/.dart_tool` và các gói Pub đã cài cho công cụ hỗ trợ.
+Gọi trực tiếp tập lệnh như trên để Dart không tự động phân giải các thành phần phụ thuộc trong bước ngoại tuyến.
 
-The helper replaces the PDFium download hook only in its private Pub cache. It
-supports the Android, Linux, Windows, and macOS archive layouts; iOS retains its
-existing Core Graphics implementation, and web uses its packaged Wasm assets.
-During the offline build, Pub uses `--offline --enforce-lockfile`, Android's Gradle
-uses offline dependency resolution, and Cargo uses offline mode and a locked
-dependency graph.
-Changed lockfiles, build configuration, or PDFium archives require preparing again.
-Missing dependencies cause the build to fail. To verify that SDKs and other build
-tools also make no unexpected network requests, run the build with networking
-disabled while allowing loopback for local build tool processes.
+Công cụ hỗ trợ chỉ thay thế hook tải PDFium trong bộ nhớ đệm Pub riêng. Công cụ hỗ trợ cấu trúc tệp nén cho Android, Linux, Windows và macOS. iOS vẫn dùng Core Graphics như trước, còn web dùng tài nguyên Wasm đã đóng gói.
+Khi dựng ngoại tuyến, Pub dùng `--offline --enforce-lockfile`, Gradle của Android phân giải các thành phần phụ thuộc ngoại tuyến, còn Cargo dùng chế độ ngoại tuyến với đồ thị phụ thuộc đã khóa.
+Nếu thay đổi tệp khóa, cấu hình dựng hoặc tệp nén PDFium, bạn phải chuẩn bị lại.
+Thiếu thành phần phụ thuộc sẽ khiến quá trình dựng thất bại. Để kiểm tra xem SDK và các công cụ dựng khác có gửi yêu cầu mạng ngoài dự kiến hay không, hãy tắt mạng khi dựng nhưng vẫn cho phép kết nối vòng lặp nội bộ giữa các tiến trình dựng trên máy.
 
-The existing Android, Linux, Windows, macOS, iOS, and web CI jobs run the helper's
-prepare and build steps. Android reuses its legacy-packaging build for the offline
-check, and the x86_64 desktop jobs reuse their size-analysis builds. Other targets
-perform an incremental offline rebuild in the same job. Android, Linux, and web
-checks run with only loopback networking; Windows and Apple builds use the helper's
-offline dependency resolution with their prepared native tool caches.
+Các tác vụ CI hiện có cho Android, Linux, Windows, macOS, iOS và web chạy các bước chuẩn bị và dựng của công cụ hỗ trợ. Android dùng lại bản dựng đóng gói kiểu cũ để kiểm tra ngoại tuyến, còn các tác vụ máy tính x86_64 dùng lại bản dựng phân tích kích thước. Các đích khác dựng lại ngoại tuyến theo kiểu tăng dần trong cùng tác vụ. Quá trình kiểm tra Android, Linux và web chỉ cho phép kết nối vòng lặp nội bộ. Bản dựng Windows và Apple dùng cơ chế phân giải phụ thuộc ngoại tuyến của công cụ hỗ trợ cùng bộ nhớ đệm công cụ gốc đã chuẩn bị.
 
-### Locally built PDFium
+### PDFium biên dịch cục bộ
 
-Packagers can supply their own PDFium archives instead of downloading upstream
-binaries:
+Người đóng gói có thể tự cung cấp tệp nén PDFium thay vì tải tệp nhị phân từ dự án gốc.
 
 ```sh
 dart tools/build_offline.dart prepare --platform android \
@@ -101,26 +68,18 @@ dart tools/build_offline.dart prepare --platform android \
 dart tools/build_offline.dart build --platform android
 ```
 
-`PDFIUM_ARCHIVE_DIR` is an alternative to `--pdfium-dir`. The directory must contain
-the selected target's gzip-compressed tar archives:
+Bạn có thể dùng `PDFIUM_ARCHIVE_DIR` thay cho `--pdfium-dir`. Thư mục phải chứa các tệp tar nén bằng gzip cho đích đã chọn.
 
-| Platform | Archive names                        | Library inside each archive |
-| -------- | ------------------------------------ | --------------------------- |
-| Android  | `pdfium-android-{arm,arm64,x64}.tgz` | `lib/libpdfium.so`          |
-| Linux    | `pdfium-linux-{arm64,x64}.tgz`       | `lib/libpdfium.so`          |
-| Windows  | `pdfium-win-{arm64,x64}.tgz`         | `bin/pdfium.dll`            |
-| macOS    | `pdfium-mac-{arm64,x64}.tgz`         | `lib/libpdfium.dylib`       |
+| Nền tảng | Tên tệp nén                          | Thư viện trong mỗi tệp nén |
+| -------- | ------------------------------------ | -------------------------- |
+| Android  | `pdfium-android-{arm,arm64,x64}.tgz` | `lib/libpdfium.so`         |
+| Linux    | `pdfium-linux-{arm64,x64}.tgz`       | `lib/libpdfium.so`         |
+| Windows  | `pdfium-win-{arm64,x64}.tgz`         | `bin/pdfium.dll`           |
+| macOS    | `pdfium-mac-{arm64,x64}.tgz`         | `lib/libpdfium.dylib`      |
 
-Only selected architectures are required. Each library must be a regular file
-for the corresponding ABI. iOS and web do not need these native archives. Build
-PDFium from the Chromium branch specified by `_pdfiumRelease` in the locked
-`pdfium_dart` package's `hook/build.dart`; currently this is `chromium/7811`.
+Chỉ cần các kiến trúc đã chọn. Mỗi thư viện phải là tệp thông thường dành cho ABI tương ứng. iOS và web không cần các tệp nén thư viện gốc này. Dựng PDFium từ nhánh Chromium mà `_pdfiumRelease` chỉ định trong tệp `hook/build.dart` của gói `pdfium_dart` đã khóa phiên bản. Hiện tại, nhánh đó là `chromium/7811`.
 
-The helper checks archive contents and records SHA-256 hashes during preparation.
-These hashes detect changes between the two steps; they do not establish the
-provenance of supplied binaries. F-Droid's separate steps for building PDFium from
-source still apply. The helper expects those archives to exist during preparation.
+Công cụ hỗ trợ kiểm tra nội dung tệp nén và ghi lại giá trị băm SHA-256 trong bước chuẩn bị.
+Các giá trị băm này giúp phát hiện thay đổi giữa hai bước nhưng không xác nhận nguồn gốc của tệp nhị phân được cung cấp. Các bước riêng của F-Droid để dựng PDFium từ mã nguồn vẫn được áp dụng. Các tệp nén này phải có sẵn khi công cụ hỗ trợ chạy bước chuẩn bị.
 
-After using the helper, running `flutter pub get` in `app` restores the normal
-dependency configuration for development. Run the helper's build command again to
-select its private cache.
+Sau khi dùng công cụ hỗ trợ, chạy `flutter pub get` trong `app` để khôi phục cấu hình phụ thuộc thông thường dành cho phát triển. Chạy lại lệnh dựng của công cụ hỗ trợ để chọn bộ nhớ đệm riêng.

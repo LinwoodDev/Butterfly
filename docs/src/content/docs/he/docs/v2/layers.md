@@ -2,43 +2,43 @@
 title: שכבות
 ---
 
-Layers allow you to separate elements from each other and choose which layers are rendered on top of
-others.
+שכבות מאפשרות להפריד בין רכיבים ולבחור אילו שכבות יוצגו מעל
+האחרות.
 
-Layers are drawn from bottom to top, so the top layer will be shown above all other layers.
+השכבות מצוירות מלמטה למעלה, כך שהשכבה העליונה תוצג מעל כל שאר השכבות.
 
-:::note\[Note]
+:::note
 
-Be aware that [Collections](../tools/collection) are not the same as layers. Collections are a
-lightweight way to group elements, but do not affect the order in which they are rendered.
+שימו לב להבדל בין [אוספים](../tools/collection) לשכבות. אוספים הם דרך
+פשוטה לקבץ רכיבים בלי להשפיע על סדר הצגתם.
 
 :::
 
-## The Layers dialog
+## תיבת הדו־שיח שכבות
 
-Open the layer dialog by clicking on the Butterfly button and selecting Layers, or by selecting the
-Layers icon in the Navigation Rail if it is enabled.
+פתחו את תיבת הדו־שיח של השכבות בלחיצה על כפתור Butterfly ובחירה בשכבות, או בבחירת
+סמל השכבות בסרגל הניווט אם הוא מופעל.
 
-Here you can see all the layers in the project. To create a new layer, use the Create button. To
-show or hide a layer, use the eye button. To reorder the layers, click and drag the handle on the
-right. You can also delete, rename, or duplicate a layer by right-clicking the layer or selecting
-the three dots.
+כאן תוכלו לראות את כל השכבות במיזם. כדי ליצור שכבה חדשה לחצו על כפתור היצירה. כדי
+להציג או להסתיר שכבה השתמשו בכפתור העין. כדי לשנות את סדר השכבות לחצו על ידית האחיזה שבצד
+ימין וגררו אותה. אפשר גם למחוק שכבה, לשנות את שמה או לשכפל אותה בלחיצה ימנית עליה או בבחירת
+שלוש הנקודות.
 
-## Arrange {#arrange}
+## סדר {#arrange}
 
-Within a layer you can set the rendering order by arranging the elements using
-the [context menu](../context_menu).
+בתוך שכבה אפשר לקבוע את סדר הצגת הרכיבים באמצעות
+[תפריט ההקשר](../context_menu).
 
-|    Option | תיאור                                                                             |
-| --------: | --------------------------------------------------------------------------------- |
-| הבא קדימה | Renders the selection on top of the first element in front of it. |
-| שלח אחורה | Renders the selection under the first element behind it.          |
-| הבא לקדמה | Renders the selection in front of everything else.                |
-| העבר לרקע | Renders the selection behind everything else.                     |
+|              אפשרות | תיאור                                                      |
+| ------------------: | ---------------------------------------------------------- |
+|      קידום ברמה אחת | מציג את הבחירה מעל לרכיב הראשון שלפניה.    |
+|  הזזה רמה אחת לאחור | מציג את הבחירה מתחת לרכיב הראשון שמאחוריה. |
+|         העברה לחזית | מציג את הבחירה לפני כל שאר הרכיבים.        |
+| העברה לאחור עד הסוף | מציג את הבחירה מאחורי כל שאר הרכיבים.      |
 
-By default, elements within the same layer that were placed later are put in front of elements that
-were placed before them.
-This order stays consistent except when changed via the context menu.
+כברירת מחדל, רכיבים שנוספו מאוחר יותר באותה שכבה מוצגים לפני רכיבים
+שנוספו קודם לכן.
+הסדר הזה נשמר כל עוד לא שיניתם אותו בתפריט ההקשר.
 
-For moved elements to be placed on top, enable `Bring moved elements to front` in the behaviors
-settings.
+כדי להעביר לחזית רכיבים שהזזתם, הפעילו את `Bring moved elements to front` בהגדרות
+ההתנהגות.

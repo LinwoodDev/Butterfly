@@ -1,29 +1,29 @@
 ---
-title: Utilities
+title: Tiện ích
 ---
 
-Open the document settings with the wrench button beside the toolbar. The Utilities panel contains **File**, **Toolbars**, and **Camera** tabs.
+Mở cài đặt tài liệu bằng nút cờ lê cạnh thanh công cụ. Bảng Tiện ích có các thẻ **Tệp tin**, **Thanh công cụ** và **Máy ảnh**.
 
 :::note
 
-Canvas controls are documented separately:
+Các nút điều khiển vùng vẽ được giải thích riêng như sau.
 
-- [Background](/docs/v2/background)
-- [Grid](/docs/v2/tools/grid)
-- [Ruler](/docs/v2/tools/ruler)
+- [Nền](/docs/v2/background)
+- [Lưới](/docs/v2/tools/grid)
+- [Thước kẻ](/docs/v2/tools/ruler)
 
 :::
 
 ## Tệp tin
 
-Use **Description** to add a short summary of the document. The **Capture thumbnail** row takes a preview from the current viewport for the file browser. Its crop button opens a dialog for choosing the thumbnail region more precisely.
+Dùng **Mô tả** để thêm bản tóm tắt ngắn cho tài liệu. Hàng **Chụp hình thu nhỏ** lấy ảnh xem trước từ khung nhìn hiện tại cho trình duyệt tệp. Nút cắt ảnh mở hộp thoại để bạn chọn vùng làm hình thu nhỏ chính xác hơn.
 
-The encryption row shows whether the document is encrypted. Select **Encrypt** to set a password, or **Unencrypt** to remove encryption after confirming the action. Keep the password available when you need to open the encrypted file again.
+Hàng mã hóa cho biết tài liệu có được mã hóa hay không. Chọn **Mã hóa** để đặt mật khẩu hoặc **Bỏ mã hóa** để loại bỏ mã hóa sau khi xác nhận. Hãy giữ mật khẩu để có thể mở lại tệp đã mã hóa.
 
-## Toolbars {#toolbars}
+## Thanh công cụ {#toolbars}
 
-This tab lists toolbar layouts stored in your packs. Search or filter by pack, then select a layout to replace the document's current tools. If the current toolbar differs from every saved layout, it appears as **Custom**. Select **Custom** to save that arrangement into a pack for reuse. You can also [add and reorder individual tools](../intro/#customizing-the-toolbar) without saving a layout.
+Thẻ này liệt kê bố cục thanh công cụ trong các gói của bạn. Tìm kiếm hoặc lọc theo gói rồi chọn bố cục để thay thế các công cụ hiện tại của tài liệu. Nếu thanh công cụ hiện tại khác mọi bố cục đã lưu, nó sẽ hiển thị dưới tên **Tùy chỉnh**. Chọn **Tùy chỉnh** để lưu cách sắp xếp đó vào một gói và dùng lại sau. Bạn cũng có thể [thêm và sắp xếp lại từng công cụ](../intro/#customizing-the-toolbar) mà không cần lưu bố cục.
 
-## Camera {#camera}
+## Máy ảnh {#camera}
 
-Use **Position** to jump to canvas coordinates, **Zoom** to set the view scale, and **Rotation** to turn the view by a precise angle. These change the camera view, not the position or rotation of the elements on the canvas. Save a view you want to revisit as a [waypoint](../waypoints/).
+Dùng **Vị trí** để nhảy đến tọa độ trên vùng vẽ, **Thu phóng** để đặt tỉ lệ hiển thị và **Góc xoay** để xoay khung nhìn theo góc chính xác. Các tùy chọn này chỉ thay đổi góc máy, không ảnh hưởng đến vị trí hay góc xoay của phần tử trên vùng vẽ. Lưu khung nhìn bạn muốn quay lại dưới dạng [điểm dừng](../waypoints/).

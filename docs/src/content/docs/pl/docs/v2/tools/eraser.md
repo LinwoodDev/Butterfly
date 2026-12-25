@@ -1,25 +1,24 @@
 ---
-title: Eraser tool
+title: Narzędzie «Gumka»
 ---
 
-With this tool you can erase the elements on the paper.
+Tym narzędziem wymażesz elementy z papieru.
 
 ## Konfiguracja
 
-|                   Własność |    Domyślny    | Opis                                                                                                                                                                        |
-| -------------------------: | :------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|                       Mode |      Udar      | `Stroke` cuts touched portions out of strokes and keeps the remaining fragments. `Path` removes the complete touched path or element.       |
-|            Szerokość skoku |        5       | Szerokość obrysu                                                                                                                                                            |
-|           Wyczyść kształty | Touch anywhere | [Erase shapes mode](#erase-shapes-mode)                                                                                                                                     |
-| Wyczyść wszystkie elementy |    fałszywy    | Enables erasure for all elements (e.g. images and barcodes), except for those discussed in Erase shapes. |
+|                   Własność |          Domyślny         | Opis                                                                                                                                                              |
+| -------------------------: | :-----------------------: | :---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|                       Tryb |           Kreska          | `Kreska` wycina dotknięte fragmenty kresek, zachowując pozostałe części. `Ścieżka` usuwa całą dotkniętą ścieżkę lub cały element. |
+|            Szerokość skoku |             5             | Grubość kreski                                                                                                                                                    |
+|           Wyczyść kształty | Dotknij dowolnego miejsca | [Tryb wymazywania kształtów](#erase-shapes-mode)                                                                                                                  |
+| Wyczyść wszystkie elementy |           false           | Pozwala usuwać wszystkie elementy (np. obrazy i kody kreskowe) poza opisanymi w sekcji Wymazywanie kształtów.  |
 
-### Erase shapes mode {#erase-shapes-mode}
+### Tryb wymazywania kształtów {#erase-shapes-mode}
 
-Defines which part of a [shape](../shape) or [polygon](../polygon) needs to be touched for it to be
-erased.
+Określa, której części [kształtu](../shape) lub [wielokąta](../polygon) trzeba dotknąć, aby go wymazać.
 
-|                                   Mode | Opis                                                                                        |
-| -------------------------------------: | :------------------------------------------------------------------------------------------ |
-|                   Nie usuwaj kształtów | The eraser will not interact with shapes.                                   |
-|     Wyczyść podczas dotykania krawędzi | The shape will be erased when the eraser touches any edge.                  |
-| Wyczyść podczas dotykania gdziekolwiek | The shape will be erased when the eraser is used anywhere inside the shape. |
+|                                   Tryb | Opis                                                                                   |
+| -------------------------------------: | :------------------------------------------------------------------------------------- |
+|                   Nie usuwaj kształtów | Gumka pomija kształty.                                                 |
+|     Wyczyść podczas dotykania krawędzi | Gumka wymazuje kształt po dotknięciu dowolnej krawędzi.                |
+| Wyczyść podczas dotykania gdziekolwiek | Gumka wymazuje kształt po dotknięciu dowolnego miejsca wewnątrz niego. |

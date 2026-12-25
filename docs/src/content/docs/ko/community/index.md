@@ -1,22 +1,22 @@
 ---
-title: Community
+title: 커뮤니티
 ---
 
-Welcome to the community section.
+커뮤니티에 오신 것을 환영합니다.
 
-## Acknowledgements
+## 감사의 글
 
-A special thanks goes to:
+다음 분들께 특별히 감사드립니다.
 
-- [Flutter](https://github.com/flutter/flutter) for providing this useful crossplatform ui framework
-- [window_manager](https://github.com/leanflutter/window_manager) for all this useful desktop window features
-- [Starlight](https://github.com/withastro/starlight) for an easy-to-use static react documentation framework
-- [Phosphor Icons](https://phosphoricons.com/) for the beautiful icons
+- 유용한 크로스 플랫폼 UI 프레임워크를 제공하는 [Flutter](https://github.com/flutter/flutter)
+- 다양한 데스크톱 창 기능을 제공하는 [window_manager](https://github.com/leanflutter/window_manager)
+- 사용하기 쉬운 React 기반 정적 문서 프레임워크를 제공하는 [Starlight](https://github.com/withastro/starlight)
+- 아름다운 아이콘을 제공하는 [Phosphor Icons](https://phosphoricons.com/)
 
-All other licenses can you found in the settings.
+그 밖의 모든 라이선스는 설정에서 확인할 수 있습니다.
 
-## Useful links
+## 유용한 링크
 
 - [GitHub](https://github.com/LinwoodDev/Butterfly)
-- [Matrix](https://go.linwood.dev/matrix) (Recommended)
+- [Matrix](https://go.linwood.dev/matrix) (권장)
 - [Discord](https://go.linwood.dev/discord)

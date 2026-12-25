@@ -2,16 +2,16 @@
 title: 경유지
 ---
 
-With waypoints, you can save important locations in your notes and quickly navigate between them.
+경유지를 사용하면 노트에서 중요한 위치를 저장하고 그 사이를 빠르게 이동할 수 있습니다.
 
-Open the Waypoints dialog by clicking on the Butterfly button and selecting Waypoints, or by selecting the Waypoints icon in the Navigation Rail if it is enabled.
+Butterfly 버튼을 클릭하고 경유지를 선택하거나 탐색 레일이 활성화되어 있다면 경유지 아이콘을 선택하여 경유지 대화 상자를 여세요.
 
-For a precise camera position or zoom before saving a waypoint, use [Utilities → Camera](../utilities/#camera).
+경유지를 저장하기 전에 카메라 위치나 배율을 정밀하게 조정하려면 [유틸리티 → 카메라](../utilities/#camera)를 사용하세요.
 
-To create a waypoint, move to the position on the canvas where you would like to place the waypoint, open the Waypoints dialog, and select Create. If Scale is checked, the canvas's current zoom amount will be saved in the waypoint, and the canvas will return to that same zoom amount whenever you navigate to the waypoint.
+경유지를 만들려면 캔버스에서 원하는 위치로 이동한 뒤 경유지 대화 상자를 열고 만들기를 선택하세요. 배율을 선택하면 캔버스의 현재 배율이 경유지에 저장되어 해당 경유지로 이동할 때마다 같은 배율로 돌아갑니다.
 
-To replace/overwrite an existing waypoint, move to a new position on the canvas, open the Waypoints dialog, and select Replace.
+기존 경유지를 덮어쓰려면 캔버스에서 새 위치로 이동하고 경유지 대화 상자를 연 다음 바꾸기를 선택하세요.
 
-## The Origin waypoint
+## 원점 경유지
 
-The Origin waypoint is a special waypoint that defines the default position and scale when a document is opened. To change the default position or zoom, simply select Replace on the Origin waypoint.
+원점(원본)은 문서를 열 때의 기본 위치와 배율을 정의하는 특별한 경유지입니다. 기본 위치나 배율을 변경하려면 원점 경유지에서 바꾸기를 선택하세요.

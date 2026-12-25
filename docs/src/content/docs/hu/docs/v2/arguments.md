@@ -1,15 +1,15 @@
 ---
-title: Arguments
+title: Argumentumok
 ---
 
-You can start the app with arguments.
+Az alkalmazás parancssori argumentumokkal is elindítható.
 
 `butterfly.exe <Path>`
 
-Path is the path to the file you want to open.
+A `Path` a megnyitni kívánt fájl elérési útja.
 
-## Options
+## Beállítások
 
-|         Option | Leírás                                                                           |
-| -------------: | :------------------------------------------------------------------------------- |
-| `--path`, `-p` | Choose the data directory where all data of Butterfly is stored. |
+|      Beállítás | Leírás                                                                          |
+| -------------: | :------------------------------------------------------------------------------ |
+| `--path`, `-p` | Válassza ki a mappát, ahová a Butterfly az összes adatát menti. |

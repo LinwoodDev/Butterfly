@@ -1,11 +1,11 @@
 ---
-title: Spacer tool
+title: Spasieerder
 ---
 
-With this tool you can add space between elements by dragging where you want to add space. Note that [Areas](../../areas) are not affected by this tool. Only their content is.
+Hiermee kan jy spasie tussen elemente invoeg deur te sleep waar jy die spasie wil hê. Let daarop dat hierdie gereedskap nie [gebiede](../../areas) beïnvloed nie. Net hul inhoud word beïnvloed.
 
-## Configuration
+## Instellings
 
-| Property  | Default     | Beskrywing                                                                     |
-| --------- | ----------- | ------------------------------------------------------------------------------ |
-| Direction | Horisontaal | Choose whether the tool adds space horizontally or vertically. |
+| Eienskap | Verstek     | Beskrywing                                                                     |
+| -------- | ----------- | ------------------------------------------------------------------------------ |
+| Rigting  | Horisontaal | Kies of die gereedskap horisontale of vertikale spasie byvoeg. |

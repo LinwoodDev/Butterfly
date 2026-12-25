@@ -1,30 +1,30 @@
 ---
-title: Barcode tool
+title: Čárový kód
 ---
 
-The barcode tool allows you to add machine-readable codes to the canvas.
-You can use it to create QR codes, Data Matrix codes, and Code 128 barcodes.
+Nástroj Čárový kód umožňuje přidávat na plátno strojově čitelné kódy.
+Můžete s ním vytvářet QR kódy, kódy Data Matrix a čárové kódy Code 128.
 
-## Usage
+## Použití
 
-1. Select the barcode tool.
-2. Choose the barcode type in the tool configuration.
-3. Enter or paste the content that should be encoded.
-4. Click or drag on the canvas to place the barcode.
+1. Vyberte nástroj Čárový kód.
+2. V nastavení nástroje zvolte typ čárového kódu.
+3. Zadejte nebo vložte obsah, který chcete zakódovat.
+4. Kliknutím nebo tažením po plátně umístěte čárový kód.
 
-The generated barcode is added as an element on the canvas. Use the [Select tool](../select/) to move or resize it, and the [context menu](../../context_menu/) to arrange or delete it.
+Vygenerovaný čárový kód se na plátno přidá jako samostatný prvek. K přesunu nebo změně velikosti použijte [nástroj Výběr](../select/), k uspořádání nebo odstranění [kontextové menu](../../context_menu/).
 
-## Barcode types
+## Typy čárových kódů
 
-|           Typ | Popis                                                                                                  |
-| ------------: | :----------------------------------------------------------------------------------------------------- |
-|        QR kód | A square 2D code that is commonly used for links, short text, and contact information. |
-| Datová matice | A compact 2D code that is useful when the barcode should stay small.                   |
-|       Kód 128 | A 1D barcode for alphanumeric data.                                                    |
+|         Typ | Popis                                                                                                  |
+| ----------: | :----------------------------------------------------------------------------------------------------- |
+|      QR kód | Čtvercový dvourozměrný kód často používaný pro odkazy, krátké texty a kontaktní údaje. |
+| Data Matrix | Kompaktní dvourozměrný kód vhodný tam, kde je málo místa.                              |
+|     Kód 128 | Jednorozměrný čárový kód pro písmena a číslice.                                        |
 
 ## Konfigurace
 
-|           Majetek | Výchozí | Popis                                                     |
-| ----------------: | :-----: | :-------------------------------------------------------- |
-| Typ čárového kódu |  QR kód | The type of barcode that will be created. |
-|             Barva |  Černý  | The color of the generated barcode.       |
+|           Majetek | Výchozí | Popis                                               |
+| ----------------: | :-----: | :-------------------------------------------------- |
+| Typ čárového kódu |  QR kód | Typ vytvářeného čárového kódu.      |
+|             Barva |  Černý  | Barva vygenerovaného čárového kódu. |

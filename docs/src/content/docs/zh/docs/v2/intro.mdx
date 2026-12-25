@@ -26,163 +26,163 @@ import logo from "/public/img/logo.svg";
 
 ---
 
-> Welcome to Butterfly, the open-source note app.
+> 欢迎使用开源笔记应用 Butterfly。
 
-Butterfly is a note-taking app that aims for a unified experience across all platforms. It provides a simple UI with powerful customization.
+Butterfly 致力于在各个平台上提供一致的笔记体验。界面简洁，支持丰富的自定义选项。
 
 ## 入门开始
 
-> You can use the sidebar to navigate quickly through this wiki.
+> 可通过侧边栏快速浏览本指南。
 
-To start working on the app, you have two options:
+您可以通过以下两种方式开始使用 Butterfly。
 
-1. [Download](/downloads) the app version that is appropriate for your platform. Butterfly can run on most mobile, desktop, and web platforms.
-2. Use the [web version](https://web.butterfly.linwood.dev) if you cannot find your platform or if you don't want to install the app. See [here](../storage#web) for information about file storage on the web version.
+1. [下载](/downloads)适用于您所在平台的应用版本。 Butterfly 可在大多数移动设备、电脑和浏览器中运行。
+2. 如果找不到对应的平台，或不想安装应用，可以使用 [Web 版](https://web.butterfly.linwood.dev)。有关 Web 版文件存储方式的说明，请参阅[此处](../storage#web)。
 
-> Once you open the app, continue reading.
+> 打开应用后，请继续阅读。
 
-## The Home View
+## 主界面
 
-<Tabs syncKey="platform">
+<Tabs syncKey="平台">
   <TabItem label="桌面">
 
-    ![Welcome screen](@assets/img/main.png)
-    The top of the screen holds the update banner, a link to this documentation, and the <Gear className="inline-icon" /> Settings button. Finally, to the right of the <Gear className="inline-icon" /> Settings button, you have a drop-down menu for controlling when the update banner will appear (always/never/on updates).
+    ![欢迎界面](@assets/img/main.png)
+    屏幕顶部显示更新横幅、本文档的链接和 <Gear className="inline-icon" /> 设置按钮。在 <Gear className="inline-icon" /> 设置按钮右侧的下拉菜单中，可以选择何时显示更新横幅（始终、从不或仅在有更新时）。
 
-    The Files section is the main area to the left. Here, you can do the following operations:
-    * Select the display type (<GridFour className="inline-icon" /> Grid or <List className="inline-icon" /> List)
-    * Select the [source storage](../storage) of the files
-    * Sort the display order of the files
-    * Add a folder, file, template, or import files by clicking the <Plus className="inline-icon" /> plus sign
-    * Switch to a different directory by typing in the <Folder className="inline-icon" /> Location field
-    * Search for files
+    左侧的主要区域是“文件”部分。您可以在这里执行以下操作。
+    * 选择显示方式（<GridFour className="inline-icon" /> 网格或 <List className="inline-icon" /> 列表）
+    * 选择文件所在的[存储位置](../storage)
+    * 调整文件排序
+    * 点击加号 <Plus className="inline-icon" /> 添加文件夹、文件或模板，也可以导入文件
+    * 在 <Folder className="inline-icon" /> 位置字段中输入路径即可切换目录
+    * 搜索文件
 
-    Finally, to the right, you have Quickstart. It shows your favorite templates, or the built-in Light and Dark templates when you have not chosen favorites. Use its wrench button to browse and manage templates.
+    最右侧是“快速开始”区域。这里会显示您收藏的模板。尚未收藏模板时，会显示内置的浅色和深色模板。使用扳手按钮浏览和管理模板。
 
   </TabItem>
   <TabItem label="移动设备">
 
-    When opening Butterfly on a mobile device, you will be presented with a screen like this:
-    ![Welcome screen first part](welcome_screen_mobile_1.png)
-    At the top of the screen you will see the release name and a link to the release notes and documentation.
+    在移动设备上打开 Butterfly 时，您会看到与下图类似的界面。
+    ![欢迎界面的第一部分](welcome_screen_mobile_1.png)
+    屏幕顶部显示版本名称以及指向发行说明和文档的链接。
 
-    Below those, you can find Quickstart with your favorite templates, or the built-in Light and Dark templates when you have not chosen favorites. Below the templates, you will see your recent files.
+    下方的“快速开始”区域会显示您收藏的模板。如果尚未收藏模板，则显示内置的浅色和深色模板。模板下方是最近使用的文件。
 
-    Clicking on the files tab at the bottom will bring you to the file list:
+    轻点底部的“文件”选项卡，打开文件列表。
     \
-    ![Welcome screen second part](welcome_screen_mobile_2.png)
-    Here, you can do the following operations:
-    * Select the display type (<GridFour className="inline-icon" /> Grid or <List className="inline-icon" /> List)
-    * Reload the file list
-    * Select the [source storage](../storage) of the files
-    * Sort the display order of the files
-    * Add a folder, file, template, or import files by clicking the <Plus className="inline-icon" /> plus sign
-    * Switch to a different directory by typing in the <Folder className="inline-icon" /> Location field
-    * Search for files
+    ![欢迎界面的第二部分](welcome_screen_mobile_2.png)
+    您可以在这里执行以下操作。
+    * 选择显示方式（<GridFour className="inline-icon" /> 网格或 <List className="inline-icon" /> 列表）
+    * 重新加载文件列表
+    * 选择文件所在的[存储位置](../storage)
+    * 调整文件排序
+    * 点击加号 <Plus className="inline-icon" /> 添加文件夹、文件或模板，也可以导入文件
+    * 在 <Folder className="inline-icon" /> 位置字段中输入路径即可切换目录
+    * 搜索文件
 
   </TabItem>
 </Tabs>
 
-Once you open a document by selecting a template or an existing file, you will get to the **Document View**.
+选择模板或现有文件打开文档后，就会进入**文档视图**。
 
-## The Document View
+## 文档视图
 
-![Document View](@assets/img/main.png)
+![文档视图](@assets/img/main.png)
 
-You can return from the document view to the document list with the back action of your device. As with the home view, the document display changes based on your device.
+使用设备的返回功能即可从文档视图返回文档列表。和主界面一样，文档视图的布局也会因设备而异。
 
-<Tabs syncKey="platform">
+<Tabs syncKey="平台">
   <TabItem label="桌面">
 
-    In the top-left of the screen, you have the file bar:\
-    ![file_bar](document_view_file_bar.png)
+    文件栏位于屏幕左上角。\
+    ![文件栏](document_view_file_bar.png)
 
-    This holds, from left to right:
+    从左到右依次为以下项目。
 
-    * The <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly button, which opens the menu.
-    * The Name field, which displays the name of the note. You can rename the note by typing a new name into the field and saving the note.
-    * The <FloppyDisk className="inline-icon" /> Save button. You can enable auto-saving and optionally disable this button by going to Settings → Behaviors → Autosave.
-    * The <MagnifyingGlass className="inline-icon" /> Search button, which allows you to search for elements within the note.
+    * <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly 按钮，用于打开菜单。
+    * “名称”字段，显示笔记名称。在此字段中输入新名称并保存笔记，即可重命名。
+    * <FloppyDisk className="inline-icon" /> 保存按钮。在“设置 → 行为 → 自动保存”中，您可以启用自动保存，并按需禁用此按钮。
+    * <MagnifyingGlass className="inline-icon" /> 搜索按钮，用于查找笔记中的元素。
 
   </TabItem>
   <TabItem label="移动设备">
 
-    At the top of the screen, you have the file bar:\
-    ![file_bar](document_view_file_bar.png)
+    文件栏位于屏幕顶部。\
+    ![文件栏](document_view_file_bar.png)
 
-    This holds, from left to right:
+    从左到右依次为以下项目。
 
-    * The <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly button, which opens the menu.
-    * The Name field, which displays the name of the note. You can rename the note by typing a new name into the field and saving the note.
-    * The <FloppyDisk className="inline-icon" /> Save button. You can enable auto-saving and optionally disable this button by going to Settings → Behaviors → Autosave.
-    * The <MagnifyingGlass className="inline-icon" /> Search button, which allows you to search for elements within the note.
+    * <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly 按钮，用于打开菜单。
+    * “名称”字段，显示笔记名称。在此字段中输入新名称并保存笔记，即可重命名。
+    * <FloppyDisk className="inline-icon" /> 保存按钮。在“设置 → 行为 → 自动保存”中，您可以启用自动保存，并按需禁用此按钮。
+    * <MagnifyingGlass className="inline-icon" /> 搜索按钮，用于查找笔记中的元素。
 
   </TabItem>
 </Tabs>
 
-### The Toolbar
+### 工具栏
 
-<Tabs syncKey="platform">
+<Tabs syncKey="平台">
   <TabItem label="桌面">
 
-    In the top-right of the screen, you have the toolbar:\
-    ![toolbar](document_view_toolbar.png)
+    工具栏位于屏幕右上角。\
+    ![工具栏](document_view_toolbar.png)
 
-    By default, this bar has:
+    默认情况下，工具栏包含以下项目。
 
-    * The [<ScribbleLoop className="inline-icon" /> Lasso Select tool](../tools/select)
-    * The [<Pen className="inline-icon" /> Pen tool](../tools/pen)
-    * The [<Path className="inline-icon" /> Path Erase tool](../tools/eraser)
-    * The [<ArrowCounterClockwise className="inline-icon" /> Undo](../tools/undo) and [<ArrowClockwise className="inline-icon" /> Redo](../tools/redo) buttons
-    * The [<Hand className="inline-icon" /> Hand tool](../tools/hand).
+    * [<ScribbleLoop className="inline-icon" /> 套索选择工具](../tools/select)
+    * [<Pen className="inline-icon" /> 画笔工具](../tools/pen)
+    * [<Path className="inline-icon" /> 路径橡皮擦工具](../tools/eraser)
+    * [<ArrowCounterClockwise className="inline-icon" /> 撤销](../tools/undo)和[<ArrowClockwise className="inline-icon" /> 重做](../tools/redo)按钮
+    * [<Hand className="inline-icon" /> 抓手工具](../tools/hand)。
 
-    Then you have the <Plus className="inline-icon" /> button to add elements to the tool bar, the <Wrench className="inline-icon" /> button to configure the document, and finally the <Lock className="inline-icon" /> tool to lock the zoom and/or the position of the screen. If some of the elements on the toolbar are not visible to you, click and drag (or swipe) left or right to reveal further tools.
+    接下来是用于向工具栏添加项目的 <Plus className="inline-icon" /> 按钮、用于配置文档的 <Wrench className="inline-icon" /> 按钮，以及可锁定缩放比例、屏幕位置或两者的 <Lock className="inline-icon" /> 工具。如果工具栏中的部分项目不可见，请向左或向右拖动或滑动，查看更多工具。
 
   </TabItem>
   <TabItem label="移动设备">
 
-    At the bottom of the screen, you have the toolbar:\
-    ![toolbar](document_view_toolbar.png)
+    工具栏位于屏幕底部。\
+    ![工具栏](document_view_toolbar.png)
 
-    By default, this bar has:
+    默认情况下，工具栏包含以下项目。
 
-    * The [<ScribbleLoop className="inline-icon" /> Lasso Select tool](../tools/select)
-    * The [<Pen className="inline-icon" /> Pen tool](../tools/pen)
-    * The [<Path className="inline-icon" /> Path Erase tool](../tools/eraser)
-    * The [<ArrowCounterClockwise className="inline-icon" /> Undo](../tools/undo) and [<ArrowClockwise className="inline-icon" /> Redo](../tools/redo) buttons
-    * The [<Hand className="inline-icon" /> Hand tool](../tools/hand).
+    * [<ScribbleLoop className="inline-icon" /> 套索选择工具](../tools/select)
+    * [<Pen className="inline-icon" /> 画笔工具](../tools/pen)
+    * [<Path className="inline-icon" /> 路径橡皮擦工具](../tools/eraser)
+    * [<ArrowCounterClockwise className="inline-icon" /> 撤销](../tools/undo)和[<ArrowClockwise className="inline-icon" /> 重做](../tools/redo)按钮
+    * [<Hand className="inline-icon" /> 抓手工具](../tools/hand)。
 
-    Then you have the <Plus className="inline-icon" /> button to add elements to the tool bar, the <Wrench className="inline-icon" /> button to configure the document, and finally the <Lock className="inline-icon" /> tool to lock the zoom and/or the position of the screen. If some of the elements on the toolbar are not visible to you, swipe left or right to reveal further tools.
+    接下来是用于向工具栏添加项目的 <Plus className="inline-icon" /> 按钮、用于配置文档的 <Wrench className="inline-icon" /> 按钮，以及可锁定缩放比例、屏幕位置或两者的 <Lock className="inline-icon" /> 工具。如果工具栏中的部分项目不可见，请向左或向右滑动，查看更多工具。
 
   </TabItem>
 </Tabs>
 
-#### Customizing the Toolbar \{#customizing-the-toolbar}
+#### 自定义工具栏 \{#customizing-the-toolbar\}
 
-<Tabs syncKey="platform">
+<Tabs syncKey="平台">
   <TabItem label="桌面">
 
-    To add more tools to the toolbar, click the <Plus className="inline-icon" /> Add button. In the Add menu, you can use the search bar or filters to find the tool you are looking for. For more information, see [Add](../add).
+    点击 <Plus className="inline-icon" /> 添加按钮，即可向工具栏添加更多工具。在“添加”菜单中，可使用搜索栏或筛选器查找所需工具。详情请参阅[添加](../add)。
 
-    To reorder the tools on your toolbar, first select a tool and then click-and-drag it to a new position. Some input methods have shortcuts to quickly switch to tools based on their position on the toolbar, which can be [configured](../shortcuts#tool-activators).
+    要调整工具顺序，请先选中工具，再按住鼠标将其拖到新位置。某些输入方式支持[配置快捷操作](../shortcuts#tool-activators)，让您根据工具在工具栏中的位置快速切换工具。
 
-    Many tools have a configuration menu, which allows you to change settings about how the tool behaves. To open this menu, first select a tool in the toolbar and then click it again.
+    许多工具都有配置菜单，可在其中调整工具的工作方式。要打开此菜单，请在工具栏中选中工具，然后再次点击它。
 
   </TabItem>
   <TabItem label="移动设备">
 
-    To add more tools to the toolbar, tap the <Plus className="inline-icon" /> Add button. In the Add menu, you can use the search bar or filters to find the tool you are looking for. For more information, see [Add](../add).
+    轻点 <Plus className="inline-icon" /> 添加按钮，即可向工具栏添加更多工具。在“添加”菜单中，可使用搜索栏或筛选器查找所需工具。详情请参阅[添加](../add)。
 
-    To reorder the tools on your toolbar, first select a tool and then long-tap and drag it to a new position. Some input methods have shortcuts to quickly switch to tools based on their position on the toolbar, which can be [configured](../shortcuts#tool-activators).
+    要调整工具顺序，请先选中工具，再长按并拖到新位置。某些输入方式支持[配置快捷操作](../shortcuts#tool-activators)，让您根据工具在工具栏中的位置快速切换工具。
 
-    Many tools have a configuration menu, which allows you to change settings about how the tool behaves. To open this menu, first select a tool in the toolbar and then tap it again.
+    许多工具都有配置菜单，可在其中调整工具的工作方式。要打开此菜单，请在工具栏中选中工具，然后再次轻点它。
 
   </TabItem>
 </Tabs>
 
-## What to do next
+## 后续步骤
 
-* [Add tools and imports](../add/) to customize the toolbar.
-* [Import a document or image](../importing/) into your note.
-* [Organize pages](../pages/) or create [areas](../areas/) within a page.
-* [Export your work](../exporting/) as a Butterfly file, image, SVG, PDF, or Xournal++ file.
+* [添加工具和导入选项](../add/)，自定义工具栏。
+* 将[文档或图片导入](../importing/)笔记。
+* [整理页面](../pages/)或在页面内创建[区域](../areas/)。
+* 将作品[导出](../exporting/)为 Butterfly 文件、图片、SVG、PDF 或 Xournal++ 文件。

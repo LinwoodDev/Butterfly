@@ -1,10 +1,10 @@
 ---
-title: Area tool
+title: Инструмент «Область»
 ---
 
-The area tool allows you to create, edit and remove areas.
+Инструмент «Область» позволяет создавать, изменять и удалять области.
 
-For an overview of how areas work, see [Areas](../../areas).
+Принципы работы с областями описаны в разделе [Области](../../areas).
 
 ## Действия
 
@@ -14,19 +14,19 @@ For an overview of how areas work, see [Areas](../../areas).
 |               Средний клик               |      Два пальца      |   Переместить холст   |
 |                Правый клик               |    Долгое нажатие    | Редактировать область |
 
-## Configuration {#configuration}
+## Настройки {#configuration}
 
 |           Свойства | По умолчанию | Описание                                                                                                                                                                                                                                                                                                                                                                                                         |
 | -----------------: | :----------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|    Запрашивать имя |     ложь     | Whether a name prompt will appear before creation.                                                                                                                                                                                                                                                                                                                                               |
-|               Цвет |   Не задано  | Optional color used to display the area.                                                                                                                                                                                                                                                                                                                                                         |
-|            Пресеты |     none     | Size and aspect ratio presets in the area size controls.                                                                                                                                                                                                                                                                                                                                         |
-|             Ширина |      `0`     | The fixed width for new areas. If set to `0`, this setting will be ignored.                                                                                                                                                                                                                                                                                                      |
-|             Высота |      `0`     | The fixed height for new areas. If set to `0`, this setting will be ignored.                                                                                                                                                                                                                                                                                                     |
-| Соотношение сторон |      `0`     | The fixed aspect ratio for new areas. Select a preset from the segmented control or enter a custom value in the input field. An aspect ratio is defined as width / height, so values less than `1` will be taller than they are wide, and values greater than `1` will be wider than they are tall. If set to `0`, this setting will be ignored. |
+|    Запрашивать имя |     false    | Запрашивать ли название перед созданием области.                                                                                                                                                                                                                                                                                                                                                 |
+|               Цвет |   Не задано  | Необязательный цвет для отображения области.                                                                                                                                                                                                                                                                                                                                                     |
+|            Пресеты |      нет     | Готовые значения размера и соотношения сторон в настройках размеров области.                                                                                                                                                                                                                                                                                                                     |
+|             Ширина |      `0`     | Фиксированная ширина новых областей. При значении `0` этот параметр игнорируется.                                                                                                                                                                                                                                                                                                |
+|             Высота |      `0`     | Фиксированная высота новых областей. При значении `0` этот параметр игнорируется.                                                                                                                                                                                                                                                                                                |
+| Соотношение сторон |      `0`     | Фиксированное соотношение сторон новых областей. Выберите готовое значение с помощью переключателя или введите своё в поле ввода. Соотношение сторон — это ширина, делённая на высоту. Если значение меньше `1`, область вытянута по вертикали, а если больше `1` — по горизонтали. При значении `0` этот параметр игнорируется. |
 
 Предустановки о соотношении трех частей:
 
 - Квадрат (1:1)
-- Page portrait (1/sqrt(2)) - This is the default aspect ratio of an A4 page in portrait mode.
-- Page landscape (sqrt(2)) - This is the default aspect ratio of an A4 page in landscape mode.
+- Книжная ориентация (1/sqrt(2)) — стандартное соотношение сторон страницы A4 в книжной ориентации.
+- Альбомная ориентация (sqrt(2)) — стандартное соотношение сторон страницы A4 в альбомной ориентации.

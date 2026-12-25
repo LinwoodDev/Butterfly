@@ -2,22 +2,22 @@
 title: Añadir
 ---
 
-The **Add** button in the document toolbar opens a searchable catalog of tools and imports. Search by name, use the category sections, or filter by pack to find an item. You can mark tools as favorites so they appear together at the top of the catalog.
+El botón **Añadir** de la barra del documento abre un catálogo de herramientas y opciones de importación con buscador. Busca por nombre, explora las categorías o filtra por paquete. Marca herramientas como favoritas para agruparlas al principio del catálogo.
 
-## Add a tool
+## Añadir herramienta
 
-Choose a tool to place it on the toolbar. Most tools become active immediately. Select the active tool again to open its properties. Drag tools on the toolbar to reorder them. See the [tool overview](../tools/) for how tools work and the individual tool guides for their settings.
+Elige una herramienta para añadirla a la barra. La mayoría de las herramientas se activan al instante. Vuelve a elegir la herramienta activa para abrir sus propiedades. Arrastra las herramientas en la barra para reordenarlas. Consulta el [resumen de herramientas](../tools/) para conocer su funcionamiento y la guía de cada una para ver sus ajustes.
 
-The catalog groups tools by what they do:
+El catálogo agrupa las herramientas por función.
 
-- **Normal tools** draw or edit content on the canvas.
-- **Surface tools** create shapes, textures, [tables](../tools/table/), and other rectangular content.
-- **View tools** change how you interact with the canvas.
-- **Import tools** bring content into the document. See [Importing](../importing/).
-- **Action tools** run when selected, such as Undo or Redo. Use the play button on a catalog item to run it once without adding it to the toolbar.
+- Las **herramientas normales** dibujan o editan contenido en el lienzo.
+- Las **herramientas de superficie** crean formas, texturas, [tablas](../tools/table/) y otros elementos rectangulares.
+- Las **herramientas de vista** cambian la forma de interactuar con el lienzo.
+- Las **herramientas de importación** incorporan contenido al documento. Consulta [Importar](../importing/).
+- Las **herramientas de acción**, como Deshacer o Rehacer, se ejecutan al seleccionarlas. Pulsa el botón de reproducción de un elemento del catálogo para ejecutarlo una vez sin añadirlo a la barra.
 
-Tools can also come from [packs](../pack/), so the available presets can differ between documents and installations.
+Las herramientas también pueden proceder de [paquetes](../pack/), por lo que los ajustes predefinidos varían según el documento y la instalación.
 
-## Import content
+## Importar contenido
 
-The Import section offers file, OneNote, and camera entries when available on your device. Select an entry to import once, or use its pin button to add a reusable import tool to the toolbar. Available file formats and what happens after import are covered in [Importing](../importing/).
+Según el dispositivo, la sección Importar ofrece opciones para archivos, OneNote y cámara. Elige una opción para importar una vez o fíjala para añadir a la barra una herramienta de importación reutilizable. En [Importar](../importing/) se explican los formatos admitidos y lo que ocurre después de importar.

@@ -11,53 +11,53 @@ import {Wrench,
 	Trash,
 	ArrowLeft,
 	ArrowRight
-	
+
 } from "@phosphor-icons/react";
 import logo from '/public/img/logo.svg';
 
-To edit the background of a page, click on the <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly button and then select <Image className="inline-icon"/> Background. On a computer, you can also use the shortcut `Ctrl+B`.
+按一下 <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly 按鈕，再選取 <Image className="inline-icon"/> 背景，即可編輯頁面背景。在電腦上，也可使用快速鍵 `Ctrl+Shift+B`。
 
-Backgrounds can be composed of multiple background layers, which are drawn on top of each other.
+背景可由多個相互堆疊的背景圖層組成。
 
-For a pattern limited to a rectangular part of the canvas, use the [Texture tool](../tools/texture/). For patterns inside pen or shape strokes and fills, see [Paints](../paints/).
+若要將圖案限制在畫布的矩形範圍內，請使用[紋理工具](../tools/texture/)。如需瞭解筆跡或形狀的筆畫與填滿圖案，請參閱[繪製樣式](../paints/)。
 
-## Configuring Background Layers
+## 設定背景圖層
 
-On the Background screen, the first set of tabs shows the layers of the background.
+背景畫面上的第一組分頁顯示所有背景圖層。
 
-To add a new layer, use the <Plus className="inline-icon"/> button.
+按一下 <Plus className="inline-icon"/> 按鈕新增圖層。
 
-To delete the selected layer, use the <Trash className="inline-icon"/> button.
+按一下 <Trash className="inline-icon"/> 按鈕刪除所選圖層。
 
-To reorder the layers, use the <ArrowLeft className="inline-icon"/> and <ArrowRight className="inline-icon"/> buttons. Layers are drawn from left to right, so layers on the right will appear on top of layers on the left.
+使用 <ArrowLeft className="inline-icon"/> 和 <ArrowRight className="inline-icon"/> 按鈕調整圖層順序。圖層由左至右依序繪製，因此右側圖層會覆蓋左側圖層。
 
-## Background Layer Types
+## 背景圖層類型
 
-There are two types of background layers: Patterns and Images/SVGs.
+背景圖層分為圖案和圖片/SVG 兩類。
 
-### Pattern Layers \{#pattern-layers\}
+### 圖樣圖層 \{#pattern-layers\}
 
-There are many different pattern templates available that you can choose from. After selecting a pattern template, you can configure the following:
+有多種圖案範本可供選擇。選取圖案範本後，可設定下列選項：
 
 #### 背景
 
-- Color - The color of the background of the pattern.
-- Alpha - The alpha/opacity of the background of the pattern.
+- 顏色：圖案的背景色。
+- Alpha：圖案背景的不透明度。
 
-#### Horizontal / Vertical
+#### 水平 / 垂直
 
-These sections allow you to configure the appearance of grid lines.
+可在這些區段設定格線的外觀。
 
-- Color - The color of the grid lines.
-- Alpha - The alpha/opacity of the grid lines.
-- Width - The distance between grid lines.
-- Count - The number of grid lines in a group. To prevent grouping, use `1`.
-- Space - The distance between each group of grid lines.
-- Stroke Width - The thickness/weight of the grid lines.
+- 顏色：格線的顏色。
+- Alpha：格線的不透明度。
+- 寬度：格線之間的距離。
+- 數量：每組格線的條數。設為 `1` 可取消分組。
+- 間距：各組格線之間的距離。
+- 筆畫寬度：格線的粗細。
 
-For example, to create sheet music staffs, you can use the following configuration:
-`Width: 40`, `Count: 5`, `Space: 80`
+例如，要繪製五線譜，可使用下列設定：
+`寬度：40`、`數量：5`、`間距：80`
 
-### Image & SVG Layers
+### 圖片和 SVG 圖層
 
-These background layer types allow you to upload an image and use it as background for the page. Images will be tiled on the canvas, and you can configure the scale of the image to make the tiles larger or smaller. To place an image as a movable canvas element instead, see [Importing](../importing/).
+這些背景圖層支援上傳圖片作為頁面背景。圖片會在畫布上並排重複顯示。調整縮放比例即可改變每張圖片的大小。若要將圖片當作可移動的元素放到畫布上，請參閱[匯入](../importing/)。

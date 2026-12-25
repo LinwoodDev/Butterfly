@@ -2,16 +2,16 @@
 title: वेपॉइंट्स
 ---
 
-With waypoints, you can save important locations in your notes and quickly navigate between them.
+वेपॉइंट की मदद से आप नोट में ज़रूरी जगहें सहेज सकते हैं और तुरंत एक जगह से दूसरी जगह जा सकते हैं।
 
-Open the Waypoints dialog by clicking on the Butterfly button and selecting Waypoints, or by selecting the Waypoints icon in the Navigation Rail if it is enabled.
+वेपॉइंट डायलॉग खोलने के लिए Butterfly बटन पर क्लिक करके वेपॉइंट्स चुनें। अगर नेविगेशन बार चालू है, तो उसमें वेपॉइंट्स आइकन भी चुन सकते हैं।
 
-For a precise camera position or zoom before saving a waypoint, use [Utilities → Camera](../utilities/#camera).
+वेपॉइंट सहेजने से पहले कैमरे की स्थिति या ज़ूम सटीक रूप से तय करने के लिए [उपयोगिताएँ → कैमरा](../utilities/#camera) इस्तेमाल करें।
 
-To create a waypoint, move to the position on the canvas where you would like to place the waypoint, open the Waypoints dialog, and select Create. If Scale is checked, the canvas's current zoom amount will be saved in the waypoint, and the canvas will return to that same zoom amount whenever you navigate to the waypoint.
+वेपॉइंट बनाने के लिए कैनवस पर मनचाही जगह जाएँ, वेपॉइंट डायलॉग खोलें और बनाएँ चुनें। स्केल पर सही का निशान लगा होने पर कैनवस का मौजूदा ज़ूम स्तर वेपॉइंट में सहेजा जाएगा। हर बार उस वेपॉइंट पर जाने पर कैनवस उसी ज़ूम स्तर पर लौट आएगा।
 
-To replace/overwrite an existing waypoint, move to a new position on the canvas, open the Waypoints dialog, and select Replace.
+मौजूदा वेपॉइंट की जगह बदलने के लिए कैनवस पर नई जगह जाएँ, वेपॉइंट डायलॉग खोलें और बदलें चुनें।
 
-## The Origin waypoint
+## मूल बिंदु का वेपॉइंट
 
-The Origin waypoint is a special waypoint that defines the default position and scale when a document is opened. To change the default position or zoom, simply select Replace on the Origin waypoint.
+मूल बिंदु एक खास वेपॉइंट है जो दस्तावेज़ खुलने पर उसकी डिफ़ॉल्ट स्थिति और स्केल तय करता है। डिफ़ॉल्ट स्थिति या ज़ूम बदलने के लिए मूल बिंदु वेपॉइंट पर बदलें चुनें।

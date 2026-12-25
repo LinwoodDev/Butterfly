@@ -2,14 +2,14 @@
 title: "Työkalut"
 ---
 
-Tools draw, edit, import, or arrange content on the canvas. View tools control how you work with it, while action tools run a command immediately.
+Työkaluilla piirretään, muokataan, tuodaan ja järjestetään piirtoalueen sisältöä. Näkymätyökalut ohjaavat työskentelytapaa, ja toimintotyökalut suorittavat komennon heti.
 
-Use the sidebar to learn more about individual tools. For file workflows, see [Importing](../importing/) and [Exporting](../exporting/).
+Sivupalkista löydät lisätietoja yksittäisistä työkaluista. Tiedostojen käsittelyä kuvataan sivuilla [Tuonti](../importing/) ja [Vienti](../exporting/).
 
-Add a tool with the plus button. Drag toolbar tools to reorder them, and select one to use it. Select a configurable tool again to open its properties. Action tools run immediately when selected.
+Lisää työkalu pluspainikkeella. Järjestä työkalupalkin työkaluja vetämällä ja ota työkalu käyttöön valitsemalla se. Jos työkalulla on asetuksia, avaa sen ominaisuudet valitsemalla se uudelleen. Toimintotyökalut suorittavat toiminnon heti valittaessa.
 
-The name of the tool will be displayed as tooltip on hover on the tool.
+Työkalun nimi näkyy vihjetekstinä, kun viet osoittimen työkalun päälle.
 
-## Temporary tools {#temporary-tools}
+## Tilapäiset työkalut {#temporary-tools}
 
-There can be only one temporary tool at a time. It appears on the left of the toolbar and will disappear when another tool is selected.
+Kerralla voi olla käytössä vain yksi tilapäinen työkalu. Se näkyy työkalupalkin vasemmassa reunassa ja katoaa, kun valitset toisen työkalun.

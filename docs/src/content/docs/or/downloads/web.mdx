@@ -1,30 +1,30 @@
 ---
-title: Web
+title: ୱେବ୍
 ---
 
-![Stable release version](https://img.shields.io/badge/dynamic/yaml?color=c4840d&label=Stable&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fstable%2Fapp%2Fpubspec.yaml&style=for-the-badge)
-![Nightly release version](https://img.shields.io/badge/dynamic/yaml?color=f7d28c&label=Nightly&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fnightly%2Fapp%2Fpubspec.yaml&style=for-the-badge)
+![ସ୍ଥିର ସଂସ୍କରଣ](https://img.shields.io/badge/dynamic/yaml?color=c4840d&label=Stable&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fstable%2Fapp%2Fpubspec.yaml&style=for-the-badge)
+![ନାଇଟ୍‌ଲି ସଂସ୍କରଣ](https://img.shields.io/badge/dynamic/yaml?color=f7d28c&label=Nightly&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fnightly%2Fapp%2Fpubspec.yaml&style=for-the-badge)
 
 import { CardGrid } from '@astrojs/starlight/components';
 import DownloadButton from '/src/components/DownloadButton.astro';
 
 :::note
 
-This is a progressive web application. You can install it on your browser and use it offline.
-All data is stored in your browser.
+ଏହା ଏକ ପ୍ରଗତିଶୀଳ ୱେବ୍ ଆପ୍। ନିଜ ବ୍ରାଉଜରରେ ଇନଷ୍ଟଲ୍ କରି ଅଫଲାଇନ୍‌ରେ ବ୍ୟବହାର କରିପାରିବେ।
+ସବୁ ତଥ୍ୟ ଆପଣଙ୍କ ବ୍ରାଉଜରରେ ସଞ୍ଚୟ ହୁଏ।
 
-The web version works on all modern browsers, but is more performant on Chromium-based browsers due to their support for WebAssembly (Wasm). Firefox and Safari currently do not support the specific Wasm features required. See [Flutter's browser compatibility documentation](https://docs.flutter.dev/platform-integration/web/wasm#learn-more-about-browser-compatibility) for more details.
+ୱେବ୍ ସଂସ୍କରଣ ସବୁ ଆଧୁନିକ ବ୍ରାଉଜରରେ କାମ କରେ। WebAssembly (Wasm) ସମର୍ଥନ ଯୋଗୁଁ Chromium ଆଧାରିତ ବ୍ରାଉଜରରେ ଅଧିକ ଦ୍ରୁତ ଚାଲେ। Firefox ଓ Safari ଏବେ ଆବଶ୍ୟକ ନିର୍ଦ୍ଦିଷ୍ଟ Wasm ସୁବିଧାଗୁଡ଼ିକ ସମର୍ଥନ କରନ୍ତି ନାହିଁ। ଅଧିକ ତଥ୍ୟ ପାଇଁ [Flutter ର ବ୍ରାଉଜର ସୁସଙ୍ଗତତା ମାର୍ଗଦର୍ଶିକା](https://docs.flutter.dev/platform-integration/web/wasm#learn-more-about-browser-compatibility) ଦେଖନ୍ତୁ।
 
 :::
 
-## Links
+## ଲିଙ୍କ୍
 
 <CardGrid>
-  <DownloadButton download={false} href="https://web.butterfly.linwood.dev" title="Main" />
-  <DownloadButton download={false} href="https://preview.butterfly.linwood.dev" title="Preview" />
+  <DownloadButton download={false} href="https://web.butterfly.linwood.dev" title="ମୁଖ୍ୟ" />
+  <DownloadButton download={false} href="https://preview.butterfly.linwood.dev" title="ପୂର୍ବାବଲୋକନ" />
 </CardGrid>
 
-## Versions
+## ସଂସ୍କରଣ
 
-The main and the preview (develop) versions of Butterfly are not the same as the stable and nightly versions.
-They are not directly associated with a release. They are updated as soon as a new commit is pushed to the repository.
+Butterfly ର ମୁଖ୍ୟ (main) ଓ ପୂର୍ବାବଲୋକନ (develop) ସଂସ୍କରଣ ସ୍ଥିର ଓ ନାଇଟ୍‌ଲି ସଂସ୍କରଣଠାରୁ ଭିନ୍ନ।
+ସେଗୁଡ଼ିକ କୌଣସି ରିଲିଜ୍ ସହ ସିଧାସଳଖ ଯୋଡ଼ା ନାହିଁ। ରିପୋଜିଟୋରିକୁ ନୂଆ କମିଟ୍ ପୁଶ୍ ହେବା ମାତ୍ରେ ସେଗୁଡ଼ିକ ଅପଡେଟ୍ ହୁଏ।

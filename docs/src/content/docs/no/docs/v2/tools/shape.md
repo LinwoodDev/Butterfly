@@ -1,27 +1,27 @@
 ---
-title: Shape tool
+title: Form
 ---
 
-Use this tool to draw shapes on the paper.
-You can draw rectangles, triangles, circles, lines, and other shapes.
+Bruk dette verktøyet for å tegne former på papiret.
+Du kan tegne rektangler, trekanter, sirkler, linjer og andre former.
 
-Use `ctrl` to have the same height and width and `shift` to draw from the center.
+Hold inne `ctrl` for å få lik høyde og bredde og `shift` for å tegne fra midten.
 
 ## Konfigurasjon
 
-|                Egenskap |                   Standard                   | Beskrivelse                                                                                                                                                                                         |
-| ----------------------: | :------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|               Midtstilt |                     usann                    | Draws the shape from the center instead of from the corner.                                                                                                                         |
-|             Begrunnelse |                     usann                    | Applies the shape's size or aspect ratio constraint while drawing.                                                                                                                  |
-|                   Width |                       0                      | Den faste bredden på området. Hvis satt til 0, vil bredden bli beregnet automatisk.                                                                                 |
-|                   Høyde |                       0                      | Den faste høyden av området. Hvis satt til 0, vil høyden bli beregnet automatisk.                                                                                   |
-| Høyde- og breddeforhold |                       0                      | The fixed aspect ratio of the area. Hvis satt til 0, vil størrelsesforholdet bli beregnet automatisk. An aspect ratio is defined as width / height. |
-|    Bredde på slagbredde |                       5                      | Bredden på slaglengden                                                                                                                                                                              |
-|         Stil for stripe |                     Solid                    | The style of the stroke. Other styles can use dash and gap lengths.                                                                                                 |
-|            Punkt lengde |                       1                      | The length of the dash when using a non-solid stroke style                                                                                                                                          |
-|              Gap lengde |                       1                      | The length of the gap when using a non-solid stroke style                                                                                                                                           |
-|                   Farge |    Solid Color (Black)    | [Paint](../../paints/) used for the shape outline.                                                                                                                                  |
-|                    Form |                   Rektangel                  | The shape that will be drawn. Available shapes are Rectangle, Triangle, Circle and Line                                                                                             |
-|           Corner radius |                  0, 0, 0, 0                  | The radius of the corners when shape is Rectangle                                                                                                                                                   |
-|                    Fyll | Solid Color (Transparent) | [Paint](../../paints/) used inside the shape. Not available for Line shapes.                                                                                        |
-|           Zoom avhengig |                     usann                    | Dette vil endre slagbredden basert på zoom-nivå.                                                                                                                                    |
+|             Egenskap |                   Standard                   | Beskrivelse                                                                                                                                                                                                |
+| -------------------: | :------------------------------------------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|            Midtstilt |                     false                    | Tegner formen fra midten i stedet for fra hjørnet.                                                                                                                                         |
+|          Begrensning |                     false                    | Bruker begrensningen på størrelse eller størrelsesforhold mens du tegner formen.                                                                                                           |
+|               Bredde |                       0                      | Fast bredde på området. Hvis verdien er 0, beregnes bredden automatisk.                                                                                                    |
+|                Høyde |                       0                      | Fast høyde på området. Hvis verdien er 0, beregnes høyden automatisk.                                                                                                      |
+|    Størrelsesforhold |                       0                      | Det faste sideforholdet for området. Hvis verdien er 0, beregnes størrelsesforholdet automatisk. Størrelsesforholdet er definert som bredde delt på høyde. |
+|          Strekbredde |                       5                      | Bredden på streken                                                                                                                                                                                         |
+|            Strekstil |                   Ensfarget                  | Stilen på streken. For andre stiler kan du angi lengden på streker og mellomrom.                                                                                           |
+|      Strekens lengde |                       1                      | Lengden på hver strek i en stiplet linje                                                                                                                                                                   |
+|  Lengde på mellomrom |                       1                      | Lengden på mellomrommet i en stiplet linje                                                                                                                                                                 |
+|                Farge |     Ensfarget (svart)     | [Fargen eller mønsteret](../../paints/) til omrisset av formen.                                                                                                                            |
+|                 Form |                   Rektangel                  | Formen som skal tegnes. Du kan velge mellom rektangel, trekant, sirkel og linje                                                                                                            |
+|         Hjørneradius |                  0, 0, 0, 0                  | Hjørneradiusen når formen er et rektangel                                                                                                                                                                  |
+|                 Fyll | Ensfarget (gjennomsiktig) | [Fargen eller mønsteret](../../paints/) inni formen. Ikke tilgjengelig for linjer.                                                                                         |
+| Avhengig av zoomnivå |                     false                    | Endrer strekbredden etter zoomnivået.                                                                                                                                                      |

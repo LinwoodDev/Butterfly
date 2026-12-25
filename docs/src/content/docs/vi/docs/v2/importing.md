@@ -1,26 +1,26 @@
 ---
-title: Importing
+title: Nhập dữ liệu
 ---
 
-Butterfly can bring documents and media into an open note. Open **Add** in the document toolbar and choose an item in the **Import** section. The available entries depend on your device; the file picker can offer more formats than the quick entries shown in the catalog.
+Butterfly có thể đưa tài liệu và nội dung đa phương tiện vào ghi chú đang mở. Mở **Thêm** trên thanh công cụ tài liệu rồi chọn một mục trong phần **Nhập**. Các mục có sẵn tùy thuộc vào thiết bị của bạn. Bộ chọn tệp có thể hỗ trợ nhiều định dạng hơn các mục chọn nhanh trong danh mục.
 
-## Choose a source
+## Chọn nguồn
 
-- **File** opens the file picker for supported documents and media. You can select multiple images and import them together.
-- **OneNote** selects a `.one` section or `.onepkg` notebook package. See the [OneNote guide](../onenote/) for export steps and conversion limits.
-- **Camera** captures an image on devices that provide a camera.
+- **Tệp tin** mở bộ chọn tệp cho tài liệu và nội dung đa phương tiện được hỗ trợ. Bạn có thể chọn nhiều ảnh rồi nhập cùng lúc.
+- **OneNote** cho phép chọn một phần `.one` hoặc gói sổ tay `.onepkg`. Xem [hướng dẫn OneNote](../onenote/) để biết các bước xuất và giới hạn chuyển đổi.
+- **Máy ảnh** dùng để chụp ảnh trên thiết bị có máy ảnh.
 
-The import workflow also supports Butterfly notes (`.bfly` and `.tbfly`), Xournal++ (`.xopp`), Markdown, images, SVG, and PDF. The [storage guide](../storage/#supported-file-types) explains the two Butterfly note formats.
+Quy trình nhập cũng hỗ trợ ghi chú Butterfly (`.bfly` và `.tbfly`), Xournal++ (`.xopp`), Markdown, hình ảnh, SVG và PDF. [Hướng dẫn lưu trữ](../storage/#supported-file-types) giải thích hai định dạng ghi chú Butterfly.
 
-## Place content on the canvas
+## Đặt nội dung lên vùng vẽ
 
-1. Open the note where you want the content.
-2. Choose **Add → Import**, then select a source and file.
-3. Follow the import dialog. Some formats have additional options before you confirm.
-4. Place or adjust the imported content on the canvas as needed.
+1. Mở ghi chú bạn muốn thêm nội dung.
+2. Chọn **Thêm → Nhập** rồi chọn nguồn và tệp.
+3. Làm theo hướng dẫn trong hộp thoại nhập. Một số định dạng có các tùy chọn bổ sung trước khi bạn xác nhận.
+4. Đặt hoặc điều chỉnh nội dung đã nhập trên vùng vẽ theo ý muốn.
 
-For repeated imports of the same type, use the pin button beside an import entry in **Add**. The resulting toolbar tool starts that import when used on the canvas, at the position you choose. You can change its import type from the tool properties.
+Nếu thường xuyên nhập cùng một loại tệp, hãy dùng nút ghim cạnh mục nhập trong **Thêm**. Khi bạn dùng công cụ vừa thêm vào thanh trên vùng vẽ, quá trình nhập sẽ bắt đầu tại vị trí bạn chọn. Bạn có thể thay đổi loại dữ liệu nhập trong thuộc tính công cụ.
 
-When selecting multiple images through **File** or an image import tool, Butterfly arranges them vertically in selection order. Place the group on the canvas in one step; each image remains separately editable afterward.
+Khi bạn chọn nhiều ảnh qua **Tệp tin** hoặc công cụ nhập ảnh, Butterfly sắp xếp chúng theo chiều dọc theo thứ tự đã chọn. Đặt toàn bộ nhóm lên vùng vẽ trong một bước. Sau đó, bạn vẫn có thể chỉnh sửa riêng từng ảnh.
 
-An imported SVG is placed as an image rather than being converted into separate editable Butterfly shapes. If you need to keep editing the original Butterfly note, import or open a `.bfly` or `.tbfly` file instead. To produce files for another app, see [Exporting](../exporting/).
+SVG được nhập dưới dạng hình ảnh, không chuyển thành các hình riêng biệt có thể chỉnh sửa trong Butterfly. Nếu cần tiếp tục chỉnh sửa ghi chú Butterfly gốc, hãy nhập hoặc mở tệp `.bfly` hoặc `.tbfly`. Để tạo tệp cho ứng dụng khác, xem [Xuất dữ liệu](../exporting/).

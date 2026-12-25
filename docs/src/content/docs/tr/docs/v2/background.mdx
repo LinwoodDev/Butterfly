@@ -11,53 +11,52 @@ import {Wrench,
 	Trash,
 	ArrowLeft,
 	ArrowRight
-	
+
 } from "@phosphor-icons/react";
 import logo from '/public/img/logo.svg';
 
-To edit the background of a page, click on the <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly button and then select <Image className="inline-icon"/> Background. On a computer, you can also use the shortcut `Ctrl+B`.
+Sayfanın arka planını düzenlemek için <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly düğmesine tıklayıp <Image className="inline-icon"/> Arka plan seçeneğini belirleyin. Bilgisayarda `Ctrl+Shift+B` kısayolunu da kullanabilirsiniz.
 
-Backgrounds can be composed of multiple background layers, which are drawn on top of each other.
+Arka plan, üst üste çizilen birden fazla katmandan oluşabilir.
 
-For a pattern limited to a rectangular part of the canvas, use the [Texture tool](../tools/texture/). For patterns inside pen or shape strokes and fills, see [Paints](../paints/).
+Deseni tuvalde dikdörtgen bir bölgeyle sınırlamak için [Doku aracını](../tools/texture/) kullanın. Kalem ve şekil çizgilerinin veya dolgularının içindeki desenler için [Boyalar](../paints/) bölümüne bakın.
 
-## Configuring Background Layers
+## Arka plan katmanlarını ayarlama
 
-On the Background screen, the first set of tabs shows the layers of the background.
+Arka plan ekranındaki ilk sekme grubu arka plan katmanlarını gösterir.
 
-To add a new layer, use the <Plus className="inline-icon"/> button.
+Yeni katman eklemek için <Plus className="inline-icon"/> düğmesini kullanın.
 
-To delete the selected layer, use the <Trash className="inline-icon"/> button.
+Seçili katmanı silmek için <Trash className="inline-icon"/> düğmesini kullanın.
 
-To reorder the layers, use the <ArrowLeft className="inline-icon"/> and <ArrowRight className="inline-icon"/> buttons. Layers are drawn from left to right, so layers on the right will appear on top of layers on the left.
+Katmanları yeniden sıralamak için <ArrowLeft className="inline-icon"/> ve <ArrowRight className="inline-icon"/> düğmelerini kullanın. Katmanlar soldan sağa çizildiğinden sağdaki katmanlar soldakilerin üstünde görünür.
 
-## Background Layer Types
+## Arka plan katmanı türleri
 
-There are two types of background layers: Patterns and Images/SVGs.
+İki tür arka plan katmanı vardır. Bunlar desenler ve resimler/SVG’lerdir.
 
-### Pattern Layers \{#pattern-layers\}
+### Desen katmanları \{#pattern-layers\}
 
-There are many different pattern templates available that you can choose from. After selecting a pattern template, you can configure the following:
+Birçok farklı desen şablonu arasından seçim yapabilirsiniz. Bir desen şablonu seçtikten sonra aşağıdaki ayarları yapabilirsiniz.
 
 #### Arka plan
 
-- Color - The color of the background of the pattern.
-- Alpha - The alpha/opacity of the background of the pattern.
+- Renk – Desenin arka plan rengi.
+- Alfa – Desen arka planının opaklığı.
 
-#### Horizontal / Vertical
+#### Yatay / Dikey
 
-These sections allow you to configure the appearance of grid lines.
+Bu bölümlerde ızgara çizgilerinin görünümünü ayarlayabilirsiniz.
 
-- Color - The color of the grid lines.
-- Alpha - The alpha/opacity of the grid lines.
-- Width - The distance between grid lines.
-- Count - The number of grid lines in a group. To prevent grouping, use `1`.
-- Space - The distance between each group of grid lines.
-- Stroke Width - The thickness/weight of the grid lines.
+- Renk – Izgara çizgilerinin rengi.
+- Alfa – Izgara çizgilerinin opaklığı.
+- Genişlik – Izgara çizgileri arasındaki uzaklık.
+- Sayı – Bir gruptaki ızgara çizgisi sayısı. Gruplamayı önlemek için `1` kullanın.
+- Boşluk – Izgara çizgisi grupları arasındaki uzaklık.
+- Çizgi kalınlığı – Izgara çizgilerinin kalınlığı.
 
-For example, to create sheet music staffs, you can use the following configuration:
-`Width: 40`, `Count: 5`, `Space: 80`
+Örneğin nota portesi oluşturmak için `Genişlik: 40`, `Sayı: 5` ve `Boşluk: 80` değerlerini kullanabilirsiniz.
 
-### Image & SVG Layers
+### Görüntü ve SVG katmanları
 
-These background layer types allow you to upload an image and use it as background for the page. Images will be tiled on the canvas, and you can configure the scale of the image to make the tiles larger or smaller. To place an image as a movable canvas element instead, see [Importing](../importing/).
+Bu katman türleriyle bir resim yükleyip sayfanın arka planı olarak kullanabilirsiniz. Resim tuvalde döşeme şeklinde tekrarlanır. Döşemeleri büyütmek veya küçültmek için resmin ölçeğini değiştirebilirsiniz. Resmi tuvale taşınabilir bir öğe olarak eklemek için [İçe aktarma](../importing/) bölümüne bakın.

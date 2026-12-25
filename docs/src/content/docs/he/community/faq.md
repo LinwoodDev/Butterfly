@@ -1,69 +1,69 @@
 ---
-title: Frequently Asked Questions
+title: שאלות נפוצות
 ---
 
-Here are some frequently asked questions.
+הנה כמה שאלות נפוצות.
 
 ## Web
 
-### How do I install the web version?
+### איך מתקינים את גרסת הדפדפן?
 
-You can install the web version by clicking on the install button in the title bar.
-After that you can use this app offline.
+אפשר להתקין את גרסת האינטרנט בלחיצה על כפתור ההתקנה בשורת הכותרת.
+לאחר מכן תוכלו להשתמש ביישום גם ללא חיבור לאינטרנט.
 
-### Butterfly does not load on Brave
+### Butterfly לא נטען בדפדפן Brave
 
-Brave Users who have set the 'Block Fingerprinting' Shield setting to Aggressive, need to change it to 'Standard' or just plain 'Block Fingerprinting'.
-Click on the shield icon in the address bar to change the setting.
-Try updating your browser to the latest version.
+משתמשי Brave שהגדירו את ההגנה מפני זיהוי לפי טביעת אצבע (Block Fingerprinting) לרמה המחמירה (Aggressive) צריכים לעבור לרמה הרגילה (Standard) או לבחור פשוט ב־Block Fingerprinting.
+כדי לשנות את ההגדרה לחצו על סמל המגן בשורת הכתובת.
+נסו לעדכן את הדפדפן לגרסה האחרונה.
 
 ## נייד
 
-### S-Pen won't be recognized
+### עט S Pen אינו מזוהה
 
 > [#270](https://github.com/LinwoodDev/Butterfly/issues/270)
 
-See [Stylus support](/docs/v2/stylus-support/) for current behavior and workarounds.
+למידע על המצב הנוכחי ופתרונות זמניים ראו [תמיכה בעט דיגיטלי](/docs/v2/stylus-support/).
 
-I'm using the input provided by the flutter framework.
-This is the issue to track it: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846).
+אני משתמש במנגנון הקלט של Flutter.
+אפשר לעקוב אחר הבעיה כאן: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846).
 
-### Butterfly is slow
+### Butterfly פועל לאט
 
-Butterfly is optimized every update, but sometimes the problem could be from your device.
+הביצועים של Butterfly משתפרים בכל עדכון, אבל לפעמים מקור הבעיה במכשיר שלכם.
 
-1. First, turn off your device's power saver mode.
-2. Then, set your screen refresh rate to its highest available (if supported by your device)
+1. תחילה כבו את מצב החיסכון בחשמל במכשיר.
+2. לאחר מכן הגדירו את קצב הרענון של המסך לערך הגבוה ביותר הזמין (אם המכשיר תומך בכך)
 
-This allows Butterfly to refresh faster and feel more responsive.
+כך Butterfly יכול לרענן את התצוגה מהר יותר ולהגיב מהר יותר לפעולות.
 
-If these steps dont help, please dont hesitate to complain in Matrix (recommended), Discord, or in Github.
+אם הצעדים האלה לא עזרו, נשמח שתדווחו על הבעיה ב־Matrix (מומלץ), ב־Discord או ב־GitHub.
 
-### Butterfly restarts in the background
+### Butterfly מופעל מחדש ברקע
 
-Disable battery optimization for Butterfly.  
-Battery optimizations prevent apps from running normally in the background to save power.
+בטלו את מיטוב הסוללה עבור Butterfly.
+כדי לחסוך בחשמל, מיטוב הסוללה מגביל את הפעילות השוטפת של יישומים ברקע.
 
-Samsung, among other brands, usually put heavy battery restrictions on apps that crash frequently or overheat the device.
+Samsung ויצרניות נוספות נוהגות להגביל מאוד את צריכת הסוללה של יישומים שקורסים לעיתים קרובות או גורמים להתחממות יתר של המכשיר.
 
-If you dont know how to disable battery optimization for Butterfly, this website may help: [Dont kill my app!](https://dontkillmyapp.com/)
+אם לא ברור לכם איך לבטל את מיטוב הסוללה עבור Butterfly, האתר הזה עשוי לעזור: [Dont kill my app!](https://dontkillmyapp.com/)
 
-### iOS support
+### תמיכה ב־iOS
 
 > [#244](https://github.com/LinwoodDev/Butterfly/issues/244)
 
-Butterfly is available on iOS as preview. Click [here](https://butterfly.linwood.dev/downloads/ios) to download it. See [here](https://github.com/LinwoodDev/Butterfly/issues/244#issuecomment-1935460878) why it's not available on the App Store.
+ל־Butterfly יש גרסת תצוגה מקדימה ל־iOS. לחצו [כאן](https://butterfly.linwood.dev/downloads/ios) כדי להוריד אותה. [כאן](https://github.com/LinwoodDev/Butterfly/issues/244#issuecomment-1935460878) מוסבר למה היא אינה זמינה ב־App Store.
 
 ## שולחן עבודה
 
-### Stylus input are not recognized
+### העט הדיגיטלי אינו מזוהה
 
 > [#238](https://github.com/LinwoodDev/Butterfly/issues/238)
 
-See [Stylus support](/docs/v2/stylus-support/) for current behavior, settings, and issue links.
+למידע על המצב הנוכחי, הגדרות וקישורים לדיווחי תקלות ראו [תמיכה בעט דיגיטלי](/docs/v2/stylus-support/).
 
-I'm using the input provided by the flutter framework.
-There are already issues to track it:
+אני משתמש במנגנון הקלט של Flutter.
+כבר נפתחו דיווחים למעקב אחר הבעיה:
 Linux: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
 
-These issues are a bit older. The web version should work fine for now.
+הבעיות האלה מוכרות כבר זמן מה. בינתיים גרסת האינטרנט אמורה לעבוד היטב.

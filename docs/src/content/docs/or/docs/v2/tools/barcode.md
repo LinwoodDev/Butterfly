@@ -1,30 +1,30 @@
 ---
-title: Barcode tool
+title: ବାର୍କୋଡ୍
 ---
 
-The barcode tool allows you to add machine-readable codes to the canvas.
-You can use it to create QR codes, Data Matrix codes, and Code 128 barcodes.
+ବାର୍କୋଡ୍ ଉପକରଣରେ ଆପଣ କ୍ୟାନଭାସ୍‌ରେ ମେସିନ୍ ପଢ଼ିପାରୁଥିବା କୋଡ୍ ଯୋଡ଼ିପାରିବେ।
+ଏଥିରେ QR କୋଡ୍, ଡାଟା ମ୍ୟାଟ୍ରିକ୍ସ କୋଡ୍ ଓ କୋଡ୍ 128 ବାର୍କୋଡ୍ ତିଆରି କରିପାରିବେ।
 
-## Usage
+## ବ୍ୟବହାର
 
-1. Select the barcode tool.
-2. Choose the barcode type in the tool configuration.
-3. Enter or paste the content that should be encoded.
-4. Click or drag on the canvas to place the barcode.
+1. ବାର୍କୋଡ୍ ଉପକରଣ ବାଛନ୍ତୁ।
+2. ଉପକରଣର ସେଟିଂସ୍‌ରେ ବାର୍କୋଡ୍ ପ୍ରକାର ବାଛନ୍ତୁ।
+3. କୋଡ୍‌ରେ ରଖିବାକୁ ଚାହୁଁଥିବା ତଥ୍ୟ ଲେଖନ୍ତୁ କିମ୍ବା ପେଷ୍ଟ୍ କରନ୍ତୁ।
+4. ବାର୍କୋଡ୍ ରଖିବାକୁ କ୍ୟାନଭାସ୍‌ରେ କ୍ଲିକ୍ କରନ୍ତୁ କିମ୍ବା ଟାଣନ୍ତୁ।
 
-The generated barcode is added as an element on the canvas. Use the [Select tool](../select/) to move or resize it, and the [context menu](../../context_menu/) to arrange or delete it.
+ତିଆରି ହୋଇଥିବା ବାର୍କୋଡ୍ କ୍ୟାନଭାସ୍‌ରେ ଏକ ଉପାଦାନ ଭାବେ ଯୋଡ଼ାଯାଏ। ଏହାକୁ ସରାଇବା କିମ୍ବା ଆକାର ବଦଳାଇବା ପାଇଁ [ଚୟନ ଉପକରଣ](../select/) ଏବଂ ସଜାଇବା କିମ୍ବା ହଟାଇବା ପାଇଁ [ପ୍ରସଙ୍ଗ ମେନୁ](../../context_menu/) ବ୍ୟବହାର କରନ୍ତୁ।
 
-## Barcode types
+## ବାରକୋଡ୍ ପ୍ରକାର
 
-|           ପ୍ରକାର | ବିବରଣୀ                                                                                                 |
-| ---------------: | :----------------------------------------------------------------------------------------------------- |
-|          QR କୋଡ୍ | A square 2D code that is commonly used for links, short text, and contact information. |
-| ଡାଟା ମ୍ୟାଟ୍ରିକ୍ସ | A compact 2D code that is useful when the barcode should stay small.                   |
-|         କୋଡ୍ 128 | A 1D barcode for alphanumeric data.                                                    |
+|      ପ୍ରକାର | ବିବରଣୀ                                                                                 |
+| ----------: | :------------------------------------------------------------------------------------- |
+|     QR କୋଡ୍ | ଲିଙ୍କ୍, ସଂକ୍ଷିପ୍ତ ଲେଖା ଓ ଯୋଗାଯୋଗ ତଥ୍ୟ ପାଇଁ ସାଧାରଣତଃ ବ୍ୟବହୃତ ବର୍ଗାକାର ଦ୍ୱିମାତ୍ରିକ କୋଡ୍। |
+| Data Matrix | ବାର୍କୋଡ୍‌ର ଆକାର ଛୋଟ ରଖିବାକୁ ପଡ଼ିଲେ ଏହି ସଂକ୍ଷିପ୍ତ ଦ୍ୱିମାତ୍ରିକ କୋଡ୍ ଉପଯୋଗୀ।              |
+|    କୋଡ୍ 128 | ଅକ୍ଷର ଓ ସଂଖ୍ୟା ଥିବା ତଥ୍ୟ ପାଇଁ ଏକମାତ୍ରିକ ବାର୍କୋଡ୍।                                      |
 
-## Configuration
+## ସେଟିଂସ୍
 
-|        Property | Default | ବିବରଣୀ                                                    |
-| --------------: | :-----: | :-------------------------------------------------------- |
-| ବାର୍କୋଡ୍ ପ୍ରକାର | QR କୋଡ୍ | The type of barcode that will be created. |
-|            ରଙ୍ଗ |  Black  | The color of the generated barcode.       |
+|             ଗୁଣ |  ଡିଫଲ୍ଟ | ବିବରଣୀ                               |
+| --------------: | :-----: | :----------------------------------- |
+| ବାର୍କୋଡ୍ ପ୍ରକାର | QR କୋଡ୍ | ତିଆରି ହେବାକୁ ଥିବା ବାର୍କୋଡ୍‌ର ପ୍ରକାର। |
+|            ରଙ୍ଗ |   କଳା   | ତିଆରି ହୋଇଥିବା ବାର୍କୋଡ୍‌ର ରଙ୍ଗ।       |

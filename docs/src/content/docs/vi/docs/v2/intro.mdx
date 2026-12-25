@@ -1,5 +1,5 @@
 ---
-title: Introduction
+title: Giới thiệu
 ---
 
 import {
@@ -22,167 +22,167 @@ import {
 import { Tabs, TabItem } from "@astrojs/starlight/components";
 import logo from "/public/img/logo.svg";
 
-![Banner](/img/banner.png)
+![Biểu ngữ](/img/banner.png)
 
 ---
 
-> Welcome to Butterfly, the open-source note app.
+> Chào mừng bạn đến với Butterfly, ứng dụng ghi chú mã nguồn mở.
 
-Butterfly is a note-taking app that aims for a unified experience across all platforms. It provides a simple UI with powerful customization.
+Butterfly là ứng dụng ghi chú hướng đến trải nghiệm nhất quán trên mọi nền tảng. Ứng dụng có giao diện đơn giản với nhiều khả năng tùy chỉnh.
 
-## Getting started
+## Bắt đầu
 
-> You can use the sidebar to navigate quickly through this wiki.
+> Bạn có thể dùng thanh bên để di chuyển nhanh giữa các mục trong wiki này.
 
-To start working on the app, you have two options:
+Có hai cách để bắt đầu dùng ứng dụng.
 
-1. [Download](/downloads) the app version that is appropriate for your platform. Butterfly can run on most mobile, desktop, and web platforms.
-2. Use the [web version](https://web.butterfly.linwood.dev) if you cannot find your platform or if you don't want to install the app. See [here](../storage#web) for information about file storage on the web version.
+1. [Tải xuống](/downloads) phiên bản ứng dụng phù hợp với nền tảng của bạn. Butterfly chạy được trên hầu hết các nền tảng di động, máy tính và web.
+2. Dùng [bản web](https://web.butterfly.linwood.dev) nếu bạn không tìm thấy nền tảng của mình hoặc không muốn cài ứng dụng. Xem thông tin về lưu trữ tệp trên bản web [tại đây](../storage#web).
 
-> Once you open the app, continue reading.
+> Sau khi mở ứng dụng, hãy đọc tiếp.
 
-## The Home View
+## Màn hình chính
 
-<Tabs syncKey="platform">
+<Tabs syncKey="Nền tảng">
   <TabItem label="Máy tính">
 
-    ![Welcome screen](@assets/img/main.png)
-    The top of the screen holds the update banner, a link to this documentation, and the <Gear className="inline-icon" /> Settings button. Finally, to the right of the <Gear className="inline-icon" /> Settings button, you have a drop-down menu for controlling when the update banner will appear (always/never/on updates).
+    ![Màn hình chào mừng](@assets/img/main.png)
+    Đầu màn hình có thông báo cập nhật, liên kết đến tài liệu này và nút <Gear className="inline-icon" /> Cài đặt. Cuối cùng, bên phải nút <Gear className="inline-icon" /> Cài đặt là menu thả xuống để chọn thời điểm hiển thị thông báo cập nhật (luôn luôn/không bao giờ/khi có bản cập nhật).
 
-    The Files section is the main area to the left. Here, you can do the following operations:
-    * Select the display type (<GridFour className="inline-icon" /> Grid or <List className="inline-icon" /> List)
-    * Select the [source storage](../storage) of the files
-    * Sort the display order of the files
-    * Add a folder, file, template, or import files by clicking the <Plus className="inline-icon" /> plus sign
-    * Switch to a different directory by typing in the <Folder className="inline-icon" /> Location field
-    * Search for files
+    Mục Tệp tin chiếm phần chính ở bên trái. Tại đây, bạn có thể thực hiện các thao tác sau.
+    * Chọn kiểu hiển thị (<GridFour className="inline-icon" /> Lưới hoặc <List className="inline-icon" /> Danh sách)
+    * Chọn [nguồn lưu trữ](../storage) của các tệp
+    * Sắp xếp tệp
+    * Thêm thư mục, tệp, mẫu hoặc nhập tệp bằng cách nhấp dấu cộng <Plus className="inline-icon" />
+    * Chuyển sang thư mục khác bằng cách nhập vào trường <Folder className="inline-icon" /> Vị trí
+    * Tìm tệp
 
-    Finally, to the right, you have Quickstart. It shows your favorite templates, or the built-in Light and Dark templates when you have not chosen favorites. Use its wrench button to browse and manage templates.
+    Cuối cùng, bên phải là mục Bắt đầu nhanh. Mục này hiển thị các mẫu yêu thích của bạn hoặc mẫu Sáng và Tối có sẵn nếu bạn chưa chọn mẫu yêu thích. Dùng nút cờ lê trong mục này để duyệt và quản lý mẫu.
 
   </TabItem>
   <TabItem label="Di động">
 
-    When opening Butterfly on a mobile device, you will be presented with a screen like this:
-    ![Welcome screen first part](welcome_screen_mobile_1.png)
-    At the top of the screen you will see the release name and a link to the release notes and documentation.
+    Khi mở Butterfly trên thiết bị di động, bạn sẽ thấy màn hình như sau.
+    ![Phần đầu của màn hình chào mừng](welcome_screen_mobile_1.png)
+    Đầu màn hình hiển thị tên bản phát hành và liên kết đến ghi chú phát hành cùng tài liệu hướng dẫn.
 
-    Below those, you can find Quickstart with your favorite templates, or the built-in Light and Dark templates when you have not chosen favorites. Below the templates, you will see your recent files.
+    Bên dưới là mục Bắt đầu nhanh với các mẫu yêu thích của bạn hoặc hai mẫu Sáng và Tối có sẵn nếu bạn chưa chọn mẫu yêu thích. Bên dưới các mẫu là những tệp bạn dùng gần đây.
 
-    Clicking on the files tab at the bottom will bring you to the file list:
+    Nhấn thẻ Tệp tin ở dưới cùng để mở danh sách tệp.
     \
-    ![Welcome screen second part](welcome_screen_mobile_2.png)
-    Here, you can do the following operations:
-    * Select the display type (<GridFour className="inline-icon" /> Grid or <List className="inline-icon" /> List)
-    * Reload the file list
-    * Select the [source storage](../storage) of the files
-    * Sort the display order of the files
-    * Add a folder, file, template, or import files by clicking the <Plus className="inline-icon" /> plus sign
-    * Switch to a different directory by typing in the <Folder className="inline-icon" /> Location field
-    * Search for files
+    ![Phần thứ hai của màn hình chào mừng](welcome_screen_mobile_2.png)
+    Tại đây, bạn có thể thực hiện các thao tác sau.
+    * Chọn kiểu hiển thị (<GridFour className="inline-icon" /> Lưới hoặc <List className="inline-icon" /> Danh sách)
+    * Tải lại danh sách tệp
+    * Chọn [nguồn lưu trữ](../storage) của các tệp
+    * Sắp xếp tệp
+    * Thêm thư mục, tệp, mẫu hoặc nhập tệp bằng cách nhấp dấu cộng <Plus className="inline-icon" />
+    * Chuyển sang thư mục khác bằng cách nhập vào trường <Folder className="inline-icon" /> Vị trí
+    * Tìm tệp
 
   </TabItem>
 </Tabs>
 
-Once you open a document by selecting a template or an existing file, you will get to the **Document View**.
+Khi mở tài liệu bằng cách chọn mẫu hoặc tệp có sẵn, bạn sẽ đến **Màn hình tài liệu**.
 
-## The Document View
+## Chế độ xem tài liệu
 
-![Document View](@assets/img/main.png)
+![Chế độ xem tài liệu](@assets/img/main.png)
 
-You can return from the document view to the document list with the back action of your device. As with the home view, the document display changes based on your device.
+Dùng thao tác quay lại của thiết bị để trở về danh sách tài liệu từ màn hình tài liệu. Tương tự trang chủ, cách hiển thị tài liệu thay đổi tùy theo thiết bị.
 
-<Tabs syncKey="platform">
+<Tabs syncKey="Nền tảng">
   <TabItem label="Máy tính">
 
-    In the top-left of the screen, you have the file bar:\
-    ![file_bar](document_view_file_bar.png)
+    Thanh tệp nằm ở góc trên bên trái màn hình.\
+    ![Thanh tệp](document_view_file_bar.png)
 
-    This holds, from left to right:
+    Từ trái sang phải, thanh này có các mục sau.
 
-    * The <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly button, which opens the menu.
-    * The Name field, which displays the name of the note. You can rename the note by typing a new name into the field and saving the note.
-    * The <FloppyDisk className="inline-icon" /> Save button. You can enable auto-saving and optionally disable this button by going to Settings → Behaviors → Autosave.
-    * The <MagnifyingGlass className="inline-icon" /> Search button, which allows you to search for elements within the note.
+    * Nút <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly dùng để mở menu.
+    * Trường Tên hiển thị tên ghi chú. Đổi tên ghi chú bằng cách nhập tên mới vào trường này rồi lưu ghi chú.
+    * Nút <FloppyDisk className="inline-icon" /> Lưu. Bạn có thể bật tự động lưu và tùy ý tắt nút này trong Cài đặt → Hành vi → Tự động lưu.
+    * Nút <MagnifyingGlass className="inline-icon" /> Tìm kiếm cho phép tìm các phần tử trong ghi chú.
 
   </TabItem>
   <TabItem label="Di động">
 
-    At the top of the screen, you have the file bar:\
-    ![file_bar](document_view_file_bar.png)
+    Thanh tệp nằm ở đầu màn hình.\
+    ![Thanh tệp](document_view_file_bar.png)
 
-    This holds, from left to right:
+    Từ trái sang phải, thanh này có các mục sau.
 
-    * The <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly button, which opens the menu.
-    * The Name field, which displays the name of the note. You can rename the note by typing a new name into the field and saving the note.
-    * The <FloppyDisk className="inline-icon" /> Save button. You can enable auto-saving and optionally disable this button by going to Settings → Behaviors → Autosave.
-    * The <MagnifyingGlass className="inline-icon" /> Search button, which allows you to search for elements within the note.
+    * Nút <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly dùng để mở menu.
+    * Trường Tên hiển thị tên ghi chú. Đổi tên ghi chú bằng cách nhập tên mới vào trường này rồi lưu ghi chú.
+    * Nút <FloppyDisk className="inline-icon" /> Lưu. Bạn có thể bật tự động lưu và tùy ý tắt nút này trong Cài đặt → Hành vi → Tự động lưu.
+    * Nút <MagnifyingGlass className="inline-icon" /> Tìm kiếm cho phép tìm các phần tử trong ghi chú.
 
   </TabItem>
 </Tabs>
 
-### The Toolbar
+### Thanh công cụ
 
-<Tabs syncKey="platform">
+<Tabs syncKey="Nền tảng">
   <TabItem label="Máy tính">
 
-    In the top-right of the screen, you have the toolbar:\
-    ![toolbar](document_view_toolbar.png)
+    Thanh công cụ nằm ở góc trên bên phải màn hình.\
+    ![Thanh công cụ](document_view_toolbar.png)
 
-    By default, this bar has:
+    Theo mặc định, thanh này có các mục sau.
 
-    * The [<ScribbleLoop className="inline-icon" /> Lasso Select tool](../tools/select)
-    * The [<Pen className="inline-icon" /> Pen tool](../tools/pen)
-    * The [<Path className="inline-icon" /> Path Erase tool](../tools/eraser)
-    * The [<ArrowCounterClockwise className="inline-icon" /> Undo](../tools/undo) and [<ArrowClockwise className="inline-icon" /> Redo](../tools/redo) buttons
-    * The [<Hand className="inline-icon" /> Hand tool](../tools/hand).
+    * [<ScribbleLoop className="inline-icon" /> Công cụ chọn bằng thòng lọng](../tools/select)
+    * [<Pen className="inline-icon" /> Công cụ Bút vẽ](../tools/pen)
+    * [<Path className="inline-icon" /> Công cụ tẩy đường dẫn](../tools/eraser)
+    * Các nút [<ArrowCounterClockwise className="inline-icon" /> Hoàn tác](../tools/undo) và [<ArrowClockwise className="inline-icon" /> Làm lại](../tools/redo)
+    * [<Hand className="inline-icon" /> Công cụ Tay](../tools/hand).
 
-    Then you have the <Plus className="inline-icon" /> button to add elements to the tool bar, the <Wrench className="inline-icon" /> button to configure the document, and finally the <Lock className="inline-icon" /> tool to lock the zoom and/or the position of the screen. If some of the elements on the toolbar are not visible to you, click and drag (or swipe) left or right to reveal further tools.
+    Tiếp theo là nút <Plus className="inline-icon" /> để thêm mục vào thanh công cụ, nút <Wrench className="inline-icon" /> để cấu hình tài liệu và cuối cùng là công cụ <Lock className="inline-icon" /> để khóa mức thu phóng, vị trí màn hình hoặc cả hai. Nếu không thấy đủ các mục trên thanh công cụ, hãy nhấp và kéo (hoặc vuốt) sang trái hay phải để xem thêm công cụ.
 
   </TabItem>
   <TabItem label="Di động">
 
-    At the bottom of the screen, you have the toolbar:\
-    ![toolbar](document_view_toolbar.png)
+    Thanh công cụ nằm ở cuối màn hình.\
+    ![Thanh công cụ](document_view_toolbar.png)
 
-    By default, this bar has:
+    Theo mặc định, thanh này có các mục sau.
 
-    * The [<ScribbleLoop className="inline-icon" /> Lasso Select tool](../tools/select)
-    * The [<Pen className="inline-icon" /> Pen tool](../tools/pen)
-    * The [<Path className="inline-icon" /> Path Erase tool](../tools/eraser)
-    * The [<ArrowCounterClockwise className="inline-icon" /> Undo](../tools/undo) and [<ArrowClockwise className="inline-icon" /> Redo](../tools/redo) buttons
-    * The [<Hand className="inline-icon" /> Hand tool](../tools/hand).
+    * [<ScribbleLoop className="inline-icon" /> Công cụ chọn bằng thòng lọng](../tools/select)
+    * [<Pen className="inline-icon" /> Công cụ Bút vẽ](../tools/pen)
+    * [<Path className="inline-icon" /> Công cụ tẩy đường dẫn](../tools/eraser)
+    * Các nút [<ArrowCounterClockwise className="inline-icon" /> Hoàn tác](../tools/undo) và [<ArrowClockwise className="inline-icon" /> Làm lại](../tools/redo)
+    * [<Hand className="inline-icon" /> Công cụ Tay](../tools/hand).
 
-    Then you have the <Plus className="inline-icon" /> button to add elements to the tool bar, the <Wrench className="inline-icon" /> button to configure the document, and finally the <Lock className="inline-icon" /> tool to lock the zoom and/or the position of the screen. If some of the elements on the toolbar are not visible to you, swipe left or right to reveal further tools.
+    Tiếp theo là nút <Plus className="inline-icon" /> để thêm mục vào thanh công cụ, nút <Wrench className="inline-icon" /> để cấu hình tài liệu và cuối cùng là công cụ <Lock className="inline-icon" /> để khóa mức thu phóng, vị trí màn hình hoặc cả hai. Nếu không thấy đủ các mục trên thanh công cụ, hãy vuốt sang trái hay phải để xem thêm công cụ.
 
   </TabItem>
 </Tabs>
 
-#### Customizing the Toolbar \{#customizing-the-toolbar}
+#### Tùy chỉnh thanh công cụ \{#customizing-the-toolbar\}
 
-<Tabs syncKey="platform">
+<Tabs syncKey="Nền tảng">
   <TabItem label="Máy tính">
 
-    To add more tools to the toolbar, click the <Plus className="inline-icon" /> Add button. In the Add menu, you can use the search bar or filters to find the tool you are looking for. For more information, see [Add](../add).
+    Để thêm công cụ vào thanh, nhấp nút <Plus className="inline-icon" /> Thêm. Trong menu Thêm, bạn có thể dùng thanh tìm kiếm hoặc bộ lọc để tìm công cụ cần dùng. Xem thêm trong mục [Thêm](../add).
 
-    To reorder the tools on your toolbar, first select a tool and then click-and-drag it to a new position. Some input methods have shortcuts to quickly switch to tools based on their position on the toolbar, which can be [configured](../shortcuts#tool-activators).
+    Để sắp xếp lại các công cụ trên thanh, hãy chọn một công cụ rồi nhấp và kéo đến vị trí mới. Một số phương thức nhập có phím tắt để chuyển nhanh sang công cụ theo vị trí trên thanh. Bạn có thể [cấu hình các phím tắt này](../shortcuts#tool-activators).
 
-    Many tools have a configuration menu, which allows you to change settings about how the tool behaves. To open this menu, first select a tool in the toolbar and then click it again.
+    Nhiều công cụ có menu cấu hình để bạn điều chỉnh cách hoạt động. Để mở menu này, chọn một công cụ trên thanh rồi nhấp lại vào công cụ đó.
 
   </TabItem>
   <TabItem label="Di động">
 
-    To add more tools to the toolbar, tap the <Plus className="inline-icon" /> Add button. In the Add menu, you can use the search bar or filters to find the tool you are looking for. For more information, see [Add](../add).
+    Để thêm công cụ vào thanh, nhấn nút <Plus className="inline-icon" /> Thêm. Trong menu Thêm, bạn có thể dùng thanh tìm kiếm hoặc bộ lọc để tìm công cụ cần dùng. Xem thêm trong mục [Thêm](../add).
 
-    To reorder the tools on your toolbar, first select a tool and then long-tap and drag it to a new position. Some input methods have shortcuts to quickly switch to tools based on their position on the toolbar, which can be [configured](../shortcuts#tool-activators).
+    Để sắp xếp lại các công cụ trên thanh, hãy chọn một công cụ rồi nhấn giữ và kéo đến vị trí mới. Một số phương thức nhập có phím tắt để chuyển nhanh sang công cụ theo vị trí trên thanh. Bạn có thể [cấu hình các phím tắt này](../shortcuts#tool-activators).
 
-    Many tools have a configuration menu, which allows you to change settings about how the tool behaves. To open this menu, first select a tool in the toolbar and then tap it again.
+    Nhiều công cụ có menu cấu hình để bạn điều chỉnh cách hoạt động. Để mở menu này, chọn một công cụ trên thanh rồi nhấn lại vào công cụ đó.
 
   </TabItem>
 </Tabs>
 
-## What to do next
+## Các bước tiếp theo
 
-* [Add tools and imports](../add/) to customize the toolbar.
-* [Import a document or image](../importing/) into your note.
-* [Organize pages](../pages/) or create [areas](../areas/) within a page.
-* [Export your work](../exporting/) as a Butterfly file, image, SVG, PDF, or Xournal++ file.
+* [Thêm công cụ và tùy chọn nhập](../add/) để tùy chỉnh thanh công cụ.
+* [Nhập tài liệu hoặc hình ảnh](../importing/) vào ghi chú.
+* [Sắp xếp trang](../pages/) hoặc tạo [khu vực](../areas/) trong trang.
+* [Xuất tác phẩm của bạn](../exporting/) thành tệp Butterfly, hình ảnh, SVG, PDF hoặc tệp Xournal++.

@@ -3,7 +3,7 @@
   "@open": {
     "description": "Open a file or dialog"
   },
-  "revealInFileExplorer": "Paljasta tiedostonetsintä",
+  "revealInFileExplorer": "Näytä tiedostonhallinnassa",
   "@revealInFileExplorer": {
     "description": "Reveal a file or folder in the operating system's file explorer"
   },
@@ -14,7 +14,7 @@
   "lightTheme": "Vaalea teema",
   "systemTheme": "Käytä järjestelmän oletusteemaa",
   "view": "Näytä",
-  "contentViewport": "Sisällön Näyttöportti",
+  "contentViewport": "Sisältönäkymä",
   "@contentViewport": {
     "description": "Limit how far the viewport can move beyond the content"
   },
@@ -23,7 +23,7 @@
     "description": "Prevent the viewport from moving into negative coordinates"
   },
   "off": "Pois",
-  "canvas": "Kanava",
+  "canvas": "Piirtoalue",
   "interface": "Käyttöliittymä",
   "@view": {
     "description": "View mode or menu"
@@ -43,39 +43,39 @@
   },
   "zoomIn": "Zoomaa sisään",
   "zoomOut": "Zoomaa ulos",
-  "resetZoom": "Reset zoom",
+  "resetZoom": "Palauta zoomaus",
   "calibratedZoom": "Kalibroitu zoomaus",
-  "calibratedZoomDescription": "Käytä näytön kalibrointia, joten 100 % zoomaus vastaa asiakirjan tulostettua kokoa.",
+  "calibratedZoomDescription": "Käytä näytön kalibrointia, jotta asiakirja näkyy 100 %:n zoomauksella tulostuskoossa.",
   "calibrateDisplay": "Kalibroi näyttö",
-  "displayCalibrationDescription": "Mitataan kahden päämerkin välinen viiva hallitsijalla ja syötetään sen pituus millimetreinä tämän näytön kalibroimiseksi. Kalibroi uudelleen näytön tai sen skaalauksen muuttamisen jälkeen.",
+  "displayCalibrationDescription": "Kalibroi näyttö mittaamalla viivan päätemerkkien väli viivaimella ja antamalla pituus millimetreinä. Kalibroi uudelleen, jos vaihdat näyttöä tai muutat sen skaalausta.",
   "measuredLength": "Mitattu pituus",
   "displayCalibrationInvalid": "Anna positiivinen pituus tuetun zoomausalueen sisällä.",
   "displayCalibrationQuestion": "Miten haluat kalibroida näyttösi?",
-  "matchKnownLength": "Yhdistä tunnettuun pituuteen",
+  "matchKnownLength": "Sovita tunnettuun pituuteen",
   "measureReference": "Mittaa viiva",
   "enterDisplayData": "Syötä näytön tiedot",
-  "displayCalibrationAdjustDescription": "Aseta tunnettu pituus, säädä sitten riviä kunnes sen loppumerkkien välinen etäisyys vastaa hallitsijaasi tai referenssiobjektiasi. Käytä lyhyempää pituutta, jos se ei sovi näytölle.",
+  "displayCalibrationAdjustDescription": "Anna tunnettu pituus. Säädä viivaa, kunnes sen päätemerkkien väli vastaa viivaimella mitattua pituutta tai vertailuesineen kokoa. Valitse lyhyempi pituus, jos viiva ei mahdu näytölle.",
   "knownLength": "Tunnettu pituus",
-  "displayCalibrationDataDescription": "Syötä näyttösi fyysinen pikselin tiheys. Näyttölaitteen pikselisuhde havaitaan automaattisesti.",
-  "physicalPixelDensity": "Fyysisen pikselin tiheys",
-  "devicePixelRatio": "Laitteen pikselin suhde",
-  "displayCalibrationSettingsDescription": "Yhdistä tunnettuun pituuteen, mittaa viitteen tai kirjoita PPI. Tallennettu tälle näytölle ja skaalaukselle. Uudelleen näyttöjen vaihtamisen jälkeen.",
-  "strokeWidth": "Aivojen leveys",
-  "strokeStyle": "Stroke tyyli",
-  "dashLength": "Dash pituus",
-  "gapLength": "Vaaran pituus",
-  "includeEraser": "Sisällytä tyhjennys?",
-  "thinning": "Hehkuminen",
+  "displayCalibrationDataDescription": "Anna näytön fyysinen pikselitiheys. Sovellus tunnistaa nykyisen näkymän pikselisuhteen automaattisesti.",
+  "physicalPixelDensity": "Fyysinen pikselitiheys",
+  "devicePixelRatio": "Laitteen pikselisuhde",
+  "displayCalibrationSettingsDescription": "Sovita tunnettuun pituuteen, mittaa vertailuviiva tai anna PPI-arvo. Asetus tallennetaan tälle näytölle ja skaalaukselle. Kalibroi uudelleen, kun vaihdat näyttöä.",
+  "strokeWidth": "Viivan leveys",
+  "strokeStyle": "Viivan tyyli",
+  "dashLength": "Viivan osan pituus",
+  "gapLength": "Välin pituus",
+  "includeEraser": "Sisällytetäänkö pyyhekumi?",
+  "thinning": "Ohennus",
   "pen": "Kynä",
   "@pen": {
     "description": "Pen tool"
   },
-  "invertedPen": "Käänteinen Stylus",
-  "eraser": "Eraser",
+  "invertedPen": "Käännetty kosketuskynä",
+  "eraser": "Pyyhekumi",
   "@eraser": {
     "description": "Eraser tool"
   },
-  "stroke": "Aivohalvaus",
+  "stroke": "Viiva",
   "label": "Tunniste",
   "@label": {
     "description": "Label tool"
@@ -92,7 +92,7 @@
   "@undo": {
     "description": "Undo action"
   },
-  "redo": "Toista",
+  "redo": "Tee uudelleen",
   "@redo": {
     "description": "Redo action"
   },
@@ -107,7 +107,7 @@
   "@size": {
     "description": "Size property"
   },
-  "width": "Width",
+  "width": "Leveys",
   "@width": {
     "description": "Width property"
   },
@@ -124,7 +124,7 @@
     "description": "Spacing property"
   },
   "background": "Tausta",
-  "applyBackground": "Käytä taustakuvaa",
+  "applyBackground": "Käytä taustaa",
   "applyAreas": "Käytä alueita",
   "currentPage": "Nykyinen sivu",
   "allPages": "Kaikki sivut",
@@ -132,12 +132,12 @@
   "@box": {
     "description": "Box shape"
   },
-  "locale": "Lokaatio",
+  "locale": "Kieli",
   "systemLocale": "Järjestelmän kieli",
   "information": "Tiedot",
   "license": "Lisenssi",
-  "imprint": "Jälki",
-  "privacypolicy": "Yksityisyyden suoja",
+  "imprint": "Julkaisijan tiedot",
+  "privacypolicy": "Tietosuojakäytäntö",
   "sourceCode": "Lähdekoodi",
   "documentation": "Dokumentaatio",
   "changelog": "Muutosloki",
@@ -148,8 +148,8 @@
   "@fill": {
     "description": "Fill property"
   },
-  "defaultPalette": "Oletus paletti",
-  "highlighter": "Korostus",
+  "defaultPalette": "Oletuspaletti",
+  "highlighter": "Korostuskynä",
   "combinePaths": "Yhdistä polut",
   "add": "Lisää",
   "@add": {
@@ -160,7 +160,7 @@
     "description": "Remove action"
   },
   "removeConfirm": "Haluatko todella poistaa tämän?",
-  "resetPalette": "Reset palette",
+  "resetPalette": "Palauta paletti",
   "custom": "Mukautettu",
   "@custom": {
     "description": "Custom value"
@@ -174,23 +174,23 @@
   "@style": {
     "description": "Style property"
   },
-  "solid": "Solid",
-  "solidColor": "Kiinteä väri",
-  "gradient": "Gradientti",
-  "gradientType": "Gradientti tyyppi",
+  "solid": "Yhtenäinen",
+  "solidColor": "Tasainen väri",
+  "gradient": "Liukuväri",
+  "gradientType": "Liukuvärin tyyppi",
   "linear": "Lineaarinen",
-  "radial": "Radial",
-  "tint": "Tint",
-  "blur": "Blur",
+  "radial": "Säteittäinen",
+  "tint": "Sävy",
+  "blur": "Sumennus",
   "double": "Kaksinkertainen",
-  "dotted": "Pisteytetty",
-  "dottedDark": "Pilkullinen tumma",
+  "dotted": "Pisteviiva",
+  "dottedDark": "Tumma pistekuvio",
   "dashed": "Katkoviiva",
-  "wavy": "Wavy",
-  "fontWeight": "Kirjasimen paino",
+  "wavy": "Aaltoileva",
+  "fontWeight": "Fontin vahvuus",
   "normal": "Normaali",
-  "bold": "Bold",
-  "italic": "Italic",
+  "bold": "Lihavointi",
+  "italic": "Kursivointi",
   "clipboard": "Leikepöytä",
   "file": "Tiedosto",
   "@file": {
@@ -205,7 +205,7 @@
     "description": "Share action"
   },
   "spacing": "Väli",
-  "padding": "Padding",
+  "padding": "Sisämarginaali",
   "@padding": {
     "description": "Padding around an exported image"
   },
@@ -234,8 +234,8 @@
   },
   "backupConnection": "Varmuuskopioi yhteys",
   "automaticBackups": "Automaattiset varmuuskopiot",
-  "automaticBackupsDescription": "Luo varmuuskopiot Butterfyn ollessa käynnissä.",
-  "backupInterval": "Varmuuskopioinnin aikaväli",
+  "automaticBackupsDescription": "Luo varmuuskopioita, kun Butterfly on käynnissä.",
+  "backupInterval": "Varmuuskopiointiväli",
   "backupNow": "Varmuuskopioi nyt",
   "lastBackup": "Viimeisin varmuuskopiointi",
   "backupCreated": "Varmuuskopio luotu",
@@ -245,7 +245,7 @@
   "days": "päivää",
   "week": "viikko",
   "weeks": "viikkoa",
-  "createdInNewerVersion": "Tiedosto {fileName} on luotu uudempaan versioon ({fileVersion}). Mitä pitäisi tehdä tällä tiedostolla?",
+  "createdInNewerVersion": "Tiedosto {fileName} luotiin uudemmalla versiolla ({fileVersion}). Mitä haluat tehdä tiedostolle?",
   "@createdInNewerVersion": {
     "placeholders": {
       "fileName": {
@@ -259,7 +259,7 @@
     }
   },
   "waypoints": "Reittipisteet",
-  "origin": "Alkuperä",
+  "origin": "Origo",
   "@origin": {
     "description": "Origin point"
   },
@@ -273,17 +273,17 @@
   "shiftKey": "Vaihto",
   "altKey": "Alt",
   "copyVersion": "Kopioi versio",
-  "input": "Input",
+  "input": "Syöte",
   "@input": {
     "description": "Input settings"
   },
-  "behaviors": "Käyttäytymiset",
+  "behaviors": "Toiminta",
   "dataDirectory": "Datakansio",
   "dataDirectoryMoveFailed": "Datahakemistoa ei voitu siirtää. Nykyinen polku on muuttumaton.",
   "warning": "Varoitus",
-  "platformExperimentalWarning": "Varoitus: Tämä asetus on kokeellinen ja voi olla ongelmia tällä alustalla.",
+  "platformExperimentalWarning": "Varoitus! Tämä asetus on kokeellinen ja voi aiheuttaa ongelmia tällä alustalla.",
   "changeDataDirectoryWarningContent": "Oletko varma, että haluat muuttaa tietokansiota? Sinun pitäisi tehdä varmuuskopio tiedoistasi ennen jatkamista.",
-  "defaultPath": "Oletus polku",
+  "defaultPath": "Oletuspolku",
   "dateFormat": "Päivämäärän muoto",
   "updatedAt": "Päivitetty: {dateTime}",
   "@updatedAt": {
@@ -305,8 +305,8 @@
       }
     }
   },
-  "rename": "Uudelleennimeä",
-  "duplicate": "Duplicate",
+  "rename": "Nimeä uudelleen",
+  "duplicate": "Monista",
   "hand": "Käsi",
   "@hand": {
     "description": "Hand tool"
@@ -332,29 +332,29 @@
   "@forward": {
     "description": "Forward action"
   },
-  "zoomDependent": "Lähennys riippuvainen",
-  "shapeDetection": "Muodon Tunnistaminen",
+  "zoomDependent": "Riippuu zoomauksesta",
+  "shapeDetection": "Muotojen tunnistus",
   "delay": "Viive",
   "@delay": {
     "description": "Delay property"
   },
-  "defaultLayer": "Oletus taso",
+  "defaultLayer": "Oletustaso",
   "layer": "Taso",
   "@layer": {
     "description": "Layer object"
   },
-  "layers": "Kerrokset",
+  "layers": "Tasot",
   "@layers": {
     "description": "Layers list"
   },
   "notSet": "Ei asetettu",
-  "enterLayer": "Syötä kerroksen nimi",
+  "enterLayer": "Anna tason nimi",
   "eraseShapes": "Pyyhi muodot",
   "eraseShapeModeNone": "Älä poista muotoja",
-  "eraseShapeModeTouchEdges": "Pyyhi kun koskettaa reunoja",
-  "eraseShapeModeTouchAnywhere": "Pyyhi koskettaessa minne tahansa",
-  "selectElementModeTouchEdges": "Valitse kun koskettaa reunoja",
-  "selectElementModeTouchAnywhere": "Valitse koskettaessasi mihin tahansa",
+  "eraseShapeModeTouchEdges": "Pyyhi, kun kosketat reunaa",
+  "eraseShapeModeTouchAnywhere": "Pyyhi, kun kosketat mitä tahansa kohtaa",
+  "selectElementModeTouchEdges": "Valitse, kun kosketat reunaa",
+  "selectElementModeTouchAnywhere": "Valitse, kun kosketat mitä tahansa kohtaa",
   "selectElements": "Valitse elementit",
   "deleteElements": "Poista elementit",
   "eraseAllElements": "Poista kaikki elementit",
@@ -366,53 +366,53 @@
   },
   "sensitivity": "Herkkyys",
   "selectionTolerance": "Valinnan toleranssi",
-  "selectionToleranceDescription": "Osoittimen sulkemisen tulee olla elementti tai alue, jotta se voidaan valita. Korkeammat arvot helpottavat valintaa.",
-  "selectionHandleSensitivity": "Valintakahvan osuma alue",
-  "selectionHandleSensitivityDescription": "Kokoluokka osuma alueen ympärillä valinta ja alue kahvat kaikille osoitin tyyppejä.",
-  "panGestureSensitivity": "Pan eleen herkkyys",
-  "panGestureSensitivityDescription": "Canvas liike kosketuksesta tai ohjauspaneelin eleistä. Korkeammat arvot liikuttavat kanavaa pidemmälle.",
+  "selectionToleranceDescription": "Määrittää, kuinka lähellä elementtiä tai aluetta osoittimen on oltava, jotta voit valita sen. Suuremmat arvot helpottavat valintaa.",
+  "selectionHandleSensitivity": "Valintakahvan osuma-alue",
+  "selectionHandleSensitivityDescription": "Valinta- ja aluekahvojen ympärillä olevan osuma-alueen koko kaikille osoitintyypeille.",
+  "panGestureSensitivity": "Siirtoeleen herkkyys",
+  "panGestureSensitivityDescription": "Määrittää, miten paljon kosketusnäytön tai kosketuslevyn eleet siirtävät piirtoaluetta. Suurempi arvo pidentää siirtymää.",
   "zoomGestureSensitivity": "Jatkuva zoomausherkkyys",
-  "zoomGestureSensitivityDescription": "Zoomaa nipistämisestä, ohjauslevyn eleistä ja Ctrl+scrollista. Korkeammat arvot zoomaavat pidemmälle.",
-  "rotationGestureSensitivity": "Kierto eleen herkkyys",
-  "rotationGestureSensitivityDescription": "Canvas kierto eleistä. Korkeammat arvot kiertävät pidemmälle.",
-  "touchRotationDeadzone": "Kosketa kierto deadzone",
-  "touchRotationDeadzoneDescription": "Kuinka pitkälle sormien kiertäminen asteittain, ennen kuin kangas alkaa pyörimä. Aseta 0 välittömään kiertämiseen.",
+  "zoomGestureSensitivityDescription": "Määrittää zoomauksen voimakkuuden nipistyseleillä, kosketuslevyllä ja vieritettäessä Ctrl-näppäin painettuna. Suurempi arvo voimistaa zoomausta.",
+  "rotationGestureSensitivity": "Kiertoeleen herkkyys",
+  "rotationGestureSensitivityDescription": "Määrittää, kuinka paljon eleet kiertävät piirtoaluetta. Suurempi arvo kasvattaa kiertokulmaa.",
+  "touchRotationDeadzone": "Kosketuskierron kynnys",
+  "touchRotationDeadzoneDescription": "Kuinka monta astetta sormia on kierrettävä, ennen kuin piirtoalue alkaa kiertyä. Arvolla 0 kierto alkaa heti.",
   "appFont": "Sovelluksen kirjasin",
-  "scrollPanSensitivity": "Vieritä pannuherkkyyttä",
-  "scrollPanSensitivityDescription": "Canvas liike hiiren pyörä ja ohjauslevy vieritys. Korkeampi arvot kauemmin.",
+  "scrollPanSensitivity": "Vierityksen siirtoherkkyys",
+  "scrollPanSensitivityDescription": "Määrittää, kuinka paljon hiiren rulla tai kosketuslevyn vieritys siirtää piirtoaluetta. Suurempi arvo pidentää siirtymää.",
   "horizontal": "Vaakasuora",
   "vertical": "Pystysuora",
-  "plain": "Tavallinen",
+  "plain": "Tyhjä",
   "@plain": {
     "description": "Background pattern"
   },
   "light": "Vaalea",
-  "ruled": "Kielletty",
+  "ruled": "Viivoitettu",
   "@ruled": {
     "description": "Background pattern"
   },
-  "quad": "Quad",
+  "quad": "Ruudutettu",
   "@quad": {
     "description": "Background pattern"
   },
-  "music": "Musiikki",
+  "music": "Nuottiviivasto",
   "@music": {
     "description": "Background pattern"
   },
   "dark": "Tumma",
-  "plainDark": "Tavallinen tumma",
-  "ruledDark": "Vedetty tumma",
-  "quadDark": "Quad tumma",
-  "musicDark": "Musiikki tumma",
+  "plainDark": "Tumma tyhjä",
+  "ruledDark": "Tumma viivoitettu",
+  "quadDark": "Tumma ruudutettu",
+  "musicDark": "Tumma nuottiviivasto",
   "templates": "Mallit",
   "untitled": "Nimetön",
   "createTemplate": "Luo malli",
   "createTemplateContent": "Haluatko varmasti luoda mallin tästä asiakirjasta? Alkuperäinen asiakirja poistetaan.",
   "fileName": "Tiedoston nimi",
-  "noteTitle": "Huomautuksen otsikko",
-  "fileNameHint": "Merkkejä, joita ei voida käyttää tiedostonimissä, korvataan alaviivoilla.",
-  "defaultFileName": "Oletustiedoston nimi",
-  "templateFileNameDescription": "Sivupohjan poimijalta avatut asiakirjat tallennetaan automaattisesti tällä nimellä. Mallit ilman nimeä käyttävät oletusasetuksia, jotka on määritetty Data asetuksissa. Yhdistä oma tekstisi {dateExample} ja {timeExample}. Merkkejä, jotka eivät ole sallittuja tiedostojen nimissä, hylätään.",
+  "noteTitle": "Muistiinpanon otsikko",
+  "fileNameHint": "Tiedostonimissä kielletyt merkit korvataan alaviivoilla.",
+  "defaultFileName": "Oletustiedostonimi",
+  "templateFileNameDescription": "Mallivalitsimesta avatut asiakirjat tallennetaan automaattisesti tällä nimellä. Jos nimeä ei ole määritetty, käytetään tietoasetusten oletusnimeä. Voit yhdistää omaan tekstiisi merkinnät {dateExample} ja {timeExample}. Tiedostonimissä kiellettyjä merkkejä ei hyväksytä.",
   "@templateFileNameDescription": {
     "placeholders": {
       "dateExample": {
@@ -431,13 +431,13 @@
     "description": "Replace action"
   },
   "reallyReplace": "Haluatko varmasti korvata mallin? Tätä toimintoa ei voi kumota!",
-  "defaultTemplate": "Oletus malli",
-  "insert": "Insert",
+  "defaultTemplate": "Oletusmalli",
+  "insert": "Lisää",
   "@insert": {
     "description": "Insert action"
   },
   "document": "Asiakirja",
-  "documentStates": "Asiakirjan tila",
+  "documentStates": "Asiakirjojen tilat",
   "camera": "Kamera",
   "@camera": {
     "description": "Camera tool"
@@ -445,7 +445,7 @@
   "printout": "Tuloste",
   "selectCamera": "Valitse kamera",
   "changeDocumentPath": "Muuta asiakirjan polkua",
-  "deleteWholeStroke": "Poista koko aivohalvaus",
+  "deleteWholeStroke": "Poista koko viiva",
   "alpha": "Alfa",
   "@alpha": {
     "description": "Alpha channel"
@@ -457,8 +457,8 @@
   "selectArea": "Valitse alue",
   "aspectRatio": "Kuvasuhde",
   "presets": "Esiasetukset",
-  "pagePortrait": "Sivun muotokuva",
-  "pageLandscape": "Sivun vaakakuva",
+  "pagePortrait": "Pystysivu",
+  "pageLandscape": "Vaakasivu",
   "square": "Neliö",
   "@square": {
     "description": "Square shape"
@@ -467,8 +467,8 @@
   "@areas": {
     "description": "Areas list"
   },
-  "enterArea": "Syötä alue",
-  "exitArea": "Poistu alueesta",
+  "enterArea": "Siirry alueelle",
+  "exitArea": "Poistu alueelta",
   "currentArea": "Nykyinen alue",
   "design": "Ulkoasu",
   "@design": {
@@ -478,7 +478,7 @@
   "@text": {
     "description": "Text tool"
   },
-  "welcome": "Hei, tämä on Linwood Butterfly {codeName}",
+  "welcome": "Tervetuloa käyttämään Linwood Butterfly -sovellusta {codeName}!",
   "@welcome": {
     "placeholders": {
       "codeName": {
@@ -487,7 +487,7 @@
       }
     }
   },
-  "welcomeContent": "Vapaa ja avoimen lähdekoodin piirtotila!",
+  "welcomeContent": "Vapaa, avoimen lähdekoodin piirtoalue!",
   "updated": "Sovellus päivitetty versioon {version}",
   "@updated": {
     "placeholders": {
@@ -498,18 +498,18 @@
     },
     "description": "This message is shown when the app is updated"
   },
-  "releaseNotes": "Vapauta muistiinpanot",
+  "releaseNotes": "Julkaisutiedot",
   "constraints": "Rajoitukset",
   "scaled": "Skaalattu",
   "fixed": "Kiinteä",
   "dynamicContent": "Dynaaminen",
-  "none": "Ei Mitään",
+  "none": "Ei mitään",
   "@none": {
     "description": "None value"
   },
   "includeArea": "Sisällytä alue",
-  "verticalAlignment": "Pystysuuntainen suuntaus",
-  "horizontalAlignment": "Vaakasuora suuntaus",
+  "verticalAlignment": "Pystytasaus",
+  "horizontalAlignment": "Vaakatasaus",
   "top": "Ylhäällä",
   "@top": {
     "description": "Alignment"
@@ -545,7 +545,7 @@
     "description": "PDF format"
   },
   "importPdf": "Tuo PDF",
-  "pdfImportSelectionCount": "{total, plural, =1{{selected} yhden sivun valittu} other{{selected} / {total} sivua valittu}}",
+  "pdfImportSelectionCount": "{total, plural, =1{Valittu {selected}/1 sivua} other{Valittu {selected}/{total} sivua}}",
   "@pdfImportSelectionCount": {
     "description": "Number of selected pages out of the total in the PDF import dialog",
     "placeholders": {
@@ -591,10 +591,19 @@
   "invertSelection": "Käännä valinta",
   "errorWhileImporting": "Virhe tuotaessa",
   "errorWhileImportingContent": "Tiedoston tuonnin yhteydessä tapahtui virhe",
+  "noteNotFound": "Muistiinpanoa ”{path}” ei löytynyt.",
+  "@noteNotFound": {
+    "placeholders": {
+      "path": {
+        "type": "String",
+        "example": "Notes/Meeting.bfly"
+      }
+    }
+  },
   "showDetails": "Näytä tiedot",
   "hideDetails": "Piilota tiedot",
   "error": "Virhe",
-  "stackTrace": "Pino jälki",
+  "stackTrace": "Pinon jäljitys",
   "laser": "Laser",
   "@laser": {
     "description": "Laser tool"
@@ -613,12 +622,12 @@
   "@url": {
     "description": "URL field"
   },
-  "webDavUrlDescription": "Kopioi koko WebDAV-osoite tallennuspalveluntarjoajastasi. Avata tiedostot asetukset ja kopioi WebDAV URL.\n\nEsimerkki: https://cloud.example.com/remote.php/dav/files/USERNAME/",
-  "connectionUsernameDescription": "Anna käyttäjätunnuksen WebDAV tilillesi. For a Nextcloud URL end in /files/USERNAME/, use the value shown place of USERNAME.",
-  "connectionPasswordDescription": "Käytä WebDAV salasanaa tai sovelluksen salasanaa palveluntarjoajalta. For Nextcloud, open Personal settings → Security, luoda sovelluksen salasana nimeltä Butterfly, ja liitä se täällä.",
-  "connectionSyncRootDescription": "Pidä koko asiakirjahakemisto käytettävissä offline-tilassa, mukaan lukien sen alikansiot. Ota tämä käyttöön esimerkiksi ottamalla käyttöön kaikki muistiinpanosi ilman internetyhteyttä.",
+  "webDavUrlDescription": "Kopioi tallennuspalvelusi koko WebDAV-osoite. Jos käytät Nextcloudia, avaa Tiedostot-sovelluksen asetukset ja kopioi WebDAV-osoite.\n\nEsimerkki: https://cloud.example.com/remote.php/dav/files/USERNAME/",
+  "connectionUsernameDescription": "Anna WebDAV-tilisi käyttäjätunnus. Jos Nextcloud-osoite päättyy polkuun /files/USERNAME/, käytä USERNAME-kohdassa näkyvää arvoa.",
+  "connectionPasswordDescription": "Käytä WebDAV-salasanaasi tai palveluntarjoajasi sovellussalasanaa. Avaa Nextcloudissa Omat asetukset → Suojaus, luo sovellussalasana nimellä Butterfly ja liitä se tähän.",
+  "connectionSyncRootDescription": "Pidä koko asiakirjahakemisto alikansioineen käytettävissä offline-tilassa. Ota asetus käyttöön esimerkiksi silloin, kun haluat käyttää kaikkia muistiinpanojasi ilman internetyhteyttä.",
   "deleteConnection": "Poista yhteys",
-  "deleteConnectionDescription": "Poista yhteys \"{name}\" Butterfly? Tähän yhteyteen tallennettuja tiedostoja ei poisteta.",
+  "deleteConnectionDescription": "Poistetaanko yhteys ”{name}” Butterfly-sovelluksesta? Yhteyden kautta tallennetut tiedostot säilyvät.",
   "@deleteConnectionDescription": {
     "placeholders": {
       "name": {
@@ -628,12 +637,15 @@
   },
   "connect": "Yhdistä",
   "username": "Käyttäjätunnus",
+  "encryptedArchive": "Salattu ZIP-arkisto",
+  "incorrectPassword": "Väärä salasana. Yritä uudelleen.",
+  "incorrectArchivePassword": "ZIP-arkiston salasana on väärä. Yritä uudelleen.",
   "password": "Salasana",
   "authenticationPassword": "Todennuksen salasana",
   "documentEncryptionPassword": "Asiakirjan salauksen salasana",
-  "documentEncryptionPasswordDescription": "Valitse erillinen salasana salataksesi tässä yhteydessä luodut asiakirjat. Avaa ne käyttämällä samaa salasanaa muilla laitteillasi. Jätä tyhjäksi pitääksesi uudet asiakirjat salaamattomina.\n\nEsimerkki: käytä salasanalausetta, jonka voit pitää salasanojen hallinnassa.",
+  "documentEncryptionPasswordDescription": "Valitse erillinen salasana tässä yhteydessä luotavien asiakirjojen salaamiseen. Käytä samaa salasanaa muilla laitteillasi, kun avaat asiakirjoja. Jätä kenttä tyhjäksi, jos haluat säilyttää uudet asiakirjat salaamattomina.\n\nEsimerkki: käytä salalausetta, jonka voit tallentaa salasanojen hallintaohjelmaan.",
   "documentEncryptionEnabled": "Asiakirjan salaus käytössä",
-  "reauthenticate": "Reauthenticate",
+  "reauthenticate": "Tunnistaudu uudelleen",
   "addDocumentEncryptionPassword": "Lisää asiakirjan salauksen salasana",
   "changeDocumentEncryptionPassword": "Vaihda asiakirjan salauksen salasana",
   "webNotSupported": "Verkkoa ei tueta",
@@ -641,12 +653,12 @@
   "symmetric": "Symmetrinen",
   "perSide": "Per puoli",
   "directory": "Hakemisto",
-  "connectionNameDescription": "Valitse nimi tunnistaaksesi tämän yhteyden Butterflessa. Se ei nimeä uudelleen mitään kansioita laitteessasi tai palvelimella.\n\nEsimerkki: Nextcloud.",
-  "connectionDirectoryDescription": "Valitse kansio WebDAV tallennustilan sisällä, esimerkiksi Butterfly. Muistiinpanot tallennetaan oletuksena sen Asiakirjojen alikansioon. Vaihda alikansion nimet lisäasetuksissa.",
-  "localConnectionDirectoryDescription": "Valitse tämän laitteen peruskansio kansion painikkeella tai kirjoita sen koko polku, esimerkiksi /path/to/folder tai C:\\path\\to\\folder. Muistiinpanot tallennetaan oletuksena sen Asiakirjojen alikansioon. Vaihda alikansion nimet lisäasetuksissa.",
-  "connectionPathDescription": "Valitse mihin tallentaa tämän tyyppinen sisältö. Esimerkiksi, Asiakirjat käyttävät alikansio peruskansioon, . käyttää itse peruskansiota ja tyhjä arvo poistaa tämän tyypin. Voit myös syöttää täyden polun. Paikalliseen yhteyteen ilman peruskansiota, jokainen käytössä oleva tyyppi tarvitsee täyden polun.",
+  "connectionNameDescription": "Valitse nimi, josta tunnistat yhteyden Butterfly-sovelluksessa. Laitteen tai palvelimen kansioiden nimet eivät muutu.\n\nEsimerkki: Nextcloud.",
+  "connectionDirectoryDescription": "Valitse WebDAV-tallennustilasta peruskansio, esimerkiksi Butterfly. Muistiinpanot tallennetaan oletuksena sen Documents-alikansioon. Voit vaihtaa alikansioiden nimet lisäasetuksissa.",
+  "localConnectionDirectoryDescription": "Valitse tämän laitteen peruskansio kansiopainikkeella tai anna sen koko polku, esimerkiksi /path/to/folder tai C:\\path\\to\\folder. Muistiinpanot tallennetaan oletuksena sen Documents-alikansioon. Voit vaihtaa alikansioiden nimet lisäasetuksissa.",
+  "connectionPathDescription": "Valitse tämän sisältötyypin tallennuspaikka. Esimerkiksi Documents viittaa peruskansion alikansioon ja piste (.) itse peruskansioon. Tyhjä arvo poistaa tyypin käytöstä. Voit myös antaa koko polun. Jos paikallisella yhteydellä ei ole peruskansiota, jokaiselle käytössä olevalle tyypille on annettava koko polku.",
   "connectionPathRequired": "Valitse absoluuttinen peruskansio tai käytä absoluuttisia polkuja sallituille hakemistotyypeille",
-  "connectionAlreadyExists": "Yhteys tähän nimeen on jo olemassa. Valitse toinen nimi",
+  "connectionAlreadyExists": "Samanniminen yhteys on jo olemassa. Valitse toinen nimi",
   "documentsDirectory": "Asiakirjojen hakemisto",
   "templatesDirectory": "Mallien hakemisto",
   "errorWhileCreatingConnection": "Virhe yhteyttä luotaessa",
@@ -668,17 +680,17 @@
   "@stable": {
     "description": "Release channel"
   },
-  "nightly": "Yöllä",
+  "nightly": "Kehitysversio",
   "@nightly": {
     "description": "Release channel"
   },
   "checkForUpdates": "Tarkista päivitykset",
-  "checkForUpdatesWarning": "Tarkistamalla päivityksiä voit ottaa yhteyttä Butterflen verkkosivuihin saadaksesi tiedot.",
+  "checkForUpdatesWarning": "Sovellus ottaa yhteyden Butterfly-verkkosivustoon tarkistaakseen päivitykset.",
   "usingLatestStable": "Käytät viimeisintä vakaata versiota",
-  "usingLatestNightly": "Olet käyttämässä uusinta yöllä versiota",
+  "usingLatestNightly": "Käytät uusinta kehitysversiota",
   "copySystemInfo": "Kopioi järjestelmän tiedot",
   "reportBug": "Ilmoita virheestä",
-  "bugReportPreview": "Tarkista nämä tiedot ja poista yksityiset tiedot lokeista. Sisällytetyt tiedot lähetetään osoitteeseen Linwood ja GitHub.",
+  "bugReportPreview": "Tarkista nämä tiedot ja poista lokeista yksityiset tiedot. Mukaan valitut tiedot lähetetään URL-osoitteessa Linwoodille ja GitHubille.",
   "withoutSystemInfo": "Avaa ilman yksityiskohtia",
   "includeSystemInfo": "Sisällytä yksityiskohdat",
   "currentVersion": "Nykyinen versio",
@@ -702,13 +714,13 @@
   "deleteRow": "Poista rivi",
   "deleteColumn": "Poista sarake",
   "cellColor": "Solun väri",
-  "cellBorders": "Solun rajat",
-  "cellBorder": "Solun raja",
+  "cellBorders": "Solun reunat",
+  "cellBorder": "Solun reuna",
   "horizontalBorder": "Vaakasuora raja",
   "verticalBorder": "Pystysuora raja",
   "rowHeight": "Rivin korkeus",
   "columnWidth": "Sarakkeen leveys",
-  "border": "Border",
+  "border": "Reunus",
   "circle": "Ympyrä",
   "@circle": {
     "description": "Shape type"
@@ -725,7 +737,7 @@
   "@line": {
     "description": "Shape type"
   },
-  "cornerRadius": "Corner radius",
+  "cornerRadius": "Kulman säde",
   "topLeft": "Vasen yläreuna",
   "topRight": "Oikea yläreuna",
   "bottomLeft": "Vasen alareuna",
@@ -734,12 +746,12 @@
   "@zoomPosition": {
     "description": "Choose where the zoom controls appear"
   },
-  "caches": "Kätköt",
+  "caches": "Välimuistit",
   "manage": "Hallitse",
   "@manage": {
     "description": "Manage action"
   },
-  "clearCaches": "Tyhjennä kätköt",
+  "clearCaches": "Tyhjennä välimuistit",
   "createCache": "Luo välimuisti",
   "thirdPartyLicenses": "Kolmansien osapuolten lisenssit",
   "syncing": "Synkronoi...",
@@ -750,7 +762,7 @@
     "description": "Conflict status"
   },
   "keepLocal": "Säilytä paikallinen",
-  "keepConnection": "Pidä yhteys",
+  "keepConnection": "Säilytä yhteyden versio",
   "keepBoth": "Pidä molemmat",
   "forAll": "Kaikille",
   "fileConflict": "{file} kohteessa {connection} on ristiriita",
@@ -770,42 +782,42 @@
   "@offline": {
     "description": "Offline status"
   },
-  "localLatest": "Paikallinen viimeisin",
-  "connectionLatest": "Yhteys viimeisin",
+  "localLatest": "Paikallinen versio on uusin",
+  "connectionLatest": "Yhteyden versio on uusin",
   "path": "Polku",
   "@path": {
     "description": "Path property"
   },
   "folderSynced": "Kansio synkronoitu",
   "syncRootDirectory": "Synkronoi juurikansio",
-  "stylus": "Stylus",
-  "penOnlyInput": "Stylus only input",
+  "stylus": "Kosketuskynä",
+  "penOnlyInput": "Vain kynäsyöte",
   "@penOnlyInput": {
     "description": "Setting to enable stylus only input mode"
   },
-  "penOnlyInputAutoDescription": "Ota tyyli käyttöön automaattisesti, kun stylus havaitaan. Tämä asetus kestää vain nykyisen istunnon.",
-  "penOnlyInputOnDescription": "Hylkää aina kosketus ja hiiren syöte, vain hyväksy stylus syöte.",
-  "penOnlyInputOffDescription": "Hyväksy kaikki syöttötyypit, mukaan lukien kosketus, hiiri ja tyyli.",
+  "penOnlyInputAutoDescription": "Ota pelkkä kynäsyöte automaattisesti käyttöön, kun kosketuskynä havaitaan. Asetus on voimassa vain tämän istunnon ajan.",
+  "penOnlyInputOnDescription": "Ohita aina kosketus- ja hiirisyöte. Hyväksy vain kosketuskynän syöte.",
+  "penOnlyInputOffDescription": "Hyväksy kaikki syöttötavat, myös kosketus, hiiri ja kosketuskynä.",
   "automatic": "Automaattinen",
   "alwaysOn": "Aina päällä",
   "alwaysOff": "Aina pois",
-  "showPenOnlyToggle": "Näytä vain tylus",
+  "showPenOnlyToggle": "Näytä Vain kynäsyöte -kytkin",
   "@showPenOnlyToggle": {
     "description": "Setting to show stylus only toggle button when stylus is detected"
   },
-  "inputGestures": "Input gestures",
-  "inputGesturesDescription": "Antaa sinun siirtää ja zoomata kankaalle kosketuseleitä, vaikka piirustustyökalu on valittu.",
-  "nativeTitleBar": "Alkuperäinen otsikkopalkki",
-  "mode": "Mode",
-  "syncMode": "Synkronoinnin tila",
+  "inputGestures": "Syöttöeleet",
+  "inputGesturesDescription": "Voit siirtää ja zoomata piirtoaluetta kosketuseleillä myös piirtotyökalun ollessa valittuna.",
+  "nativeTitleBar": "Järjestelmän otsikkopalkki",
+  "mode": "Tila",
+  "syncMode": "Synkronointitila",
   "connection": "Yhteys",
   "always": "Aina",
   "@always": {
     "description": "Frequency"
   },
-  "noMobile": "Ei matkapuhelinta",
+  "noMobile": "Ei mobiilidatalla",
   "syncModeAlwaysDescription": "Synkronoi etätiedostot automaattisesti aina kun ne muuttuvat.",
-  "syncModeNoMobileDescription": "Synkronoi automaattisesti paitsi mobiililaitteissa, mikä voi vähentää mobiilidatan käyttöä.",
+  "syncModeNoMobileDescription": "Synkronoi automaattisesti, paitsi kun käytät mobiilidataa.",
   "manual": "Manuaalinen",
   "@manual": {
     "description": "Manual mode"
@@ -829,7 +841,7 @@
   "@pin": {
     "description": "Pin action"
   },
-  "unpin": "Unpin",
+  "unpin": "Irrota",
   "@unpin": {
     "description": "Pin action"
   },
@@ -837,7 +849,7 @@
   "@element": {
     "description": "Element object"
   },
-  "painter": "Maalari",
+  "painter": "Piirtotyökalu",
   "@painter": {
     "description": "Painter object"
   },
@@ -845,7 +857,7 @@
   "@position": {
     "description": "Position property"
   },
-  "note": "Huomautus",
+  "note": "Muistiinpano",
   "@note": {
     "description": "Note object"
   },
@@ -874,7 +886,7 @@
     }
   },
   "startInFullScreen": "Aloita koko näytöllä",
-  "inputs": "Inputs",
+  "inputs": "Syötteet",
   "@inputs": {
     "description": "Input settings"
   },
@@ -882,17 +894,17 @@
   "@mouse": {
     "description": "Input device"
   },
-  "touch": "Kosketa",
+  "touch": "Kosketus",
   "@touch": {
     "description": "Input device"
   },
-  "keyboard": "Keyboard",
+  "keyboard": "Näppäimistö",
   "@keyboard": {
     "description": "Input device"
   },
   "shortcuts": "Pikanäppäimet",
-  "repeatedTapShortcuts": "Kaksois- ja kolminkertaiset hanat",
-  "repeatedTapShortcutsDescription": "Määrittämällä minkä tahansa pikakuvakkeen tässä osiossa voi viivästyttää normaaleja napautuksia ja piirustuksen alkua sopivaa syöttöä varten kun Butterfly tarkistaa lisää nauhoja. Siirtyminen tarpeeksi pitkälle jatkaa normaalia syötettä odottamatta napautuksen aikakatkaisemista. Aseta sekä kaksois- että kolminkertainen pikakuvakkeet tälle syötteelle Ei Mitään tämän viiveen poistamiseksi.",
+  "repeatedTapShortcuts": "Kaksois- ja kolmoisnapautukset",
+  "repeatedTapShortcutsDescription": "Kun määrität tähän pikanäppäimen, Butterfly odottaa lisänapautuksia. Tämä voi viivästyttää yksittäisiä napautuksia ja piirtämisen aloitusta kyseisellä syöttötavalla. Riittävän pitkä liike lopettaa odotuksen. Poista viive poistamalla sekä kaksois- että kolmoisnapautuksen pikatoiminnot kyseiseltä syöttötavalta.",
   "middle": "Keskellä",
   "@middle": {
     "description": "Mouse button"
@@ -901,17 +913,17 @@
   "@first": {
     "description": "Mouse button"
   },
-  "second": "Sekunti",
+  "second": "Toinen",
   "@second": {
     "description": "Mouse button"
   },
-  "activeTool": "Aktiivinen Työkalu",
-  "activeToolDescription": "Käytä tällä hetkellä valittua työkalua työkalurivillä",
-  "handTool": "Käsin Työkalu",
-  "handToolDescription": "Vedä liikkuaksesi kankaan ympärillä",
-  "toolOnToolbar": "Työkalurivin erityinen työkalu",
-  "toolOnToolbarDescription": "Käytä työkalua määritellyssä kohdassa työkalurivin kohdalla, vasemmalta alkaen",
-  "toolOnToolbarShort": "Työkalupalkin Asema: {display_position}",
+  "activeTool": "Aktiivinen työkalu",
+  "activeToolDescription": "Käytä työkalupalkista valittua työkalua",
+  "handTool": "Käsityökalu",
+  "handToolDescription": "Liiku piirtoalueella vetämällä",
+  "toolOnToolbar": "Tietty työkalupalkin työkalu",
+  "toolOnToolbarDescription": "Käytä työkalupalkin työkalua, joka on annetussa kohdassa vasemmalta laskettuna",
+  "toolOnToolbarShort": "Kohta työkalupalkissa: {display_position}",
   "@toolOnToolbarShort": {
     "placeholders": {
       "display_position": {
@@ -929,7 +941,7 @@
   "@grid": {
     "description": "Helper tool"
   },
-  "ruler": "Viiva",
+  "ruler": "Viivain",
   "@ruler": {
     "description": "Helper tool"
   },
@@ -944,14 +956,14 @@
   "newFolder": "Uusi kansio",
   "createPack": "Luo paketti",
   "editPack": "Muokkaa pakettia",
-  "packsDirectory": "Paketti hakemisto",
+  "packsDirectory": "Pakettihakemisto",
   "stamp": "Leima",
   "@stamp": {
     "description": "Stamp tool"
   },
   "addToPack": "Lisää pakettiin",
   "sureImportPack": "Oletko varma, että haluat tuoda paketin?",
-  "byAuthor": "esittäjä {author}",
+  "byAuthor": "tekijä {author}",
   "@byAuthor": {
     "placeholders": {
       "author": {
@@ -961,8 +973,8 @@
     }
   },
   "author": "Tekijä",
-  "addAsset": "Lisää assetti",
-  "editAsset": "Muokkaa assettia",
+  "addAsset": "Lisää resurssi",
+  "editAsset": "Muokkaa resurssia",
   "scope": "Soveltamisala",
   "@scope": {
     "description": "Scope property"
@@ -971,9 +983,9 @@
   "components": "Komponentit",
   "waypoint": "Reittipiste",
   "actions": "Toiminnot",
-  "painters": "Maalarit",
-  "breakingChangesTitle": "Muutosten murtaminen",
-  "breakingChangesMessage": "Tässä versiossa on murrettu muutoksia. Lue muutosloki ennen päivitystä. Nykyinen tiedosto on {version}, uusi versio on {newVersion}.",
+  "painters": "Piirtotyökalut",
+  "breakingChangesTitle": "Yhteensopivuutta rikkovat muutokset",
+  "breakingChangesMessage": "Tässä versiossa on yhteensopivuutta rikkovia muutoksia. Lue muutosloki ennen päivitystä. Nykyinen tiedostoversio on {version} ja uusi versio on {newVersion}.",
   "@breakingChangesMessage": {
     "placeholders": {
       "version": {
@@ -986,23 +998,23 @@
       }
     }
   },
-  "styles": "Styles",
+  "styles": "Tyylit",
   "@styles": {
     "description": "Styles list"
   },
   "paragraph": "Kappale",
   "fontFamily": "Kirjasinperhe",
   "smoothing": "Pehmennys",
-  "streamline": "Streamline",
+  "streamline": "Viivan vakautus",
   "presentation": "Esitys",
   "simple": "Yksinkertainen",
-  "createPresentation": "Create presentation",
+  "createPresentation": "Luo esitys",
   "addSlide": "Lisää uusi dia",
   "updateSlide": "Päivitä dia",
   "deleteSlide": "Poista dia",
   "transitionDuration": "Siirtymän kesto",
-  "transitionDurationDescription": "Kuinka kauan kamera kestää siirtyä seuraavalle dialle. Viimeisellä dialla tätä käytetään, kun lisäät uuden dian.",
-  "transitionDurationValue": "{seconds}s siirtymä",
+  "transitionDurationDescription": "Aika, jonka kamera käyttää seuraavaan diaan siirtymiseen. Viimeisen dian asetusta käytetään, kun lisäät uuden dian.",
+  "transitionDurationValue": "Siirtymä {seconds} s",
   "@transitionDurationValue": {
     "placeholders": {
       "seconds": {
@@ -1010,13 +1022,13 @@
       }
     }
   },
-  "configureKeyframe": "Configure keyframe",
-  "addKeyframe": "Lisää avainkehys tähän",
+  "configureKeyframe": "Määritä avainruutu",
+  "addKeyframe": "Lisää avainruutu tähän",
   "updateKeyframe": "Päivitä nykyisestä kamerasta",
-  "deleteKeyframe": "Poista avainkehys",
+  "deleteKeyframe": "Poista avainruutu",
   "markAsSlide": "Merkitse diaksi",
   "removeSlideMarker": "Poista diamerkki",
-  "frameValue": "Frame {frame}",
+  "frameValue": "Ruutu {frame}",
   "@frameValue": {
     "placeholders": {
       "frame": {
@@ -1024,7 +1036,7 @@
       }
     }
   },
-  "keyframeAtFrame": "Keyframe · Frame {frame}",
+  "keyframeAtFrame": "Avainruutu · Ruutu {frame}",
   "@keyframeAtFrame": {
     "placeholders": {
       "frame": {
@@ -1032,7 +1044,7 @@
       }
     }
   },
-  "slideAtFrame": "Slide {slide} · Frame {frame}",
+  "slideAtFrame": "Dia {slide} · Ruutu {frame}",
   "@slideAtFrame": {
     "placeholders": {
       "slide": {
@@ -1043,7 +1055,7 @@
       }
     }
   },
-  "slideOf": "Slide {current} of {total}",
+  "slideOf": "Dia {current}/{total}",
   "@slideOf": {
     "placeholders": {
       "current": {
@@ -1054,11 +1066,11 @@
       }
     }
   },
-  "selectAsset": "Valitse assetti",
+  "selectAsset": "Valitse resurssi",
   "clearStyle": "Tyhjennä tyyli",
   "unknownImportType": "Tuntematon tuontityyppi",
-  "sureImportTemplate": "Oletko varma, että haluat tuoda sivupohjan?",
-  "frame": "Frame",
+  "sureImportTemplate": "Haluatko varmasti tuoda mallin?",
+  "frame": "Ruutu",
   "@frame": {
     "description": "Frame object"
   },
@@ -1075,7 +1087,7 @@
     "description": "Frames per second"
   },
   "breakpoint": "Keskeytyspiste",
-  "presentationControls": "Esityksen valvonta",
+  "presentationControls": "Esityksen ohjaimet",
   "nextSlide": "Seuraava dia",
   "nextSlideDescription": "Pyyhkäise oikealle tai paina oikeaa nuolinäppäintä mennäksesi seuraavaan diaan",
   "previousSlide": "Edellinen dia",
@@ -1084,10 +1096,10 @@
   "exitPresentationDescription": "Paina poistumisnäppäintä tai pyyhkäise alas poistuaksesi esityksestä",
   "pausePresentation": "Keskeytä esitystapa",
   "pausePresentationDescription": "Napauta näyttöä tai paina välilyöntiä pysäyttääksesi tai jatkaaksesi esitystä",
-  "keyframe": "Keyframe",
-  "endOfPresentation": "Olet saavuttanut esityksen loppuun asti",
-  "startOfPresentation": "Olet jo saavuttanut esityksen alun",
-  "palettes": "Palettes",
+  "keyframe": "Avainruutu",
+  "endOfPresentation": "Olet esityksen lopussa",
+  "startOfPresentation": "Olet esityksen alussa",
+  "palettes": "Paletit",
   "headline": "Otsikko {index}",
   "@headline": {
     "placeholders": {
@@ -1101,7 +1113,7 @@
   "@code": {
     "description": "Code block"
   },
-  "quote": "Tarjous",
+  "quote": "Lainaus",
   "@quote": {
     "description": "Quote block"
   },
@@ -1112,7 +1124,7 @@
   "checkbox": "Valintaruutu",
   "deleted": "Poistettu",
   "emphasis": "Korostus",
-  "listBullet": "Listaa luettelomerkki",
+  "listBullet": "Luettelomerkki",
   "strong": "Vahva",
   "@strong": {
     "description": "Strong emphasis"
@@ -1127,10 +1139,11 @@
     "description": "Files list"
   },
   "sortBy": "Järjestä",
+  "sortByName": "Järjestä nimen mukaan",
   "location": "Sijainti",
   "whatsNew": "Mitä uutta?",
-  "unstar": "Poista",
-  "star": "Tähti",
+  "unstar": "Poista tähti",
+  "star": "Merkitse tähdellä",
   "goUp": "Mene ylös",
   "created": "Luotu",
   "@created": {
@@ -1140,11 +1153,11 @@
   "@modified": {
     "description": "Date property"
   },
-  "quickstart": "Quickstart",
-  "noTemplates": "Tällä hetkellä pohjia ei ole saatavilla",
+  "quickstart": "Pika-aloitus",
+  "noTemplates": "Malleja ei ole tällä hetkellä saatavilla",
   "importCorePack": "Tuo ydinpaketti",
-  "importCorePackDescription": "Tuo ydin, joka sisältää kaikki perusassetit päästäksesi alkuun. Tämä ohittaa nykyisen ydinpaketin.",
-  "never": "Ei Koskaan",
+  "importCorePackDescription": "Tuo ydinpaketti, jossa on kaikki alkuun tarvittavat perusresurssit. Nykyinen ydinpaketti korvataan.",
+  "never": "Ei koskaan",
   "@never": {
     "description": "Frequency"
   },
@@ -1153,10 +1166,10 @@
   "captureThumbnail": "Tallenna pikkukuva",
   "autoThumbnail": "Päivitä pikkukuva suljettaessa",
   "autoThumbnailDescription": "Kaappaa viimeinen aktiivinen sivu, kun suljet tämän asiakirjan. Pienoiskuvan manuaalinen kuvaaminen poistaa tämän käytöstä.",
-  "automaticThumbnailFraming": "Automaattinen pikkukuvan kehystys",
+  "automaticThumbnailFraming": "Pikkukuvan automaattinen rajaus",
   "wholePageContent": "Koko sivun sisältö",
   "lastViewport": "Viimeisin näkymä",
-  "capturedThumbnail": "Pienoiskuvan talteenotto onnistui",
+  "capturedThumbnail": "Pikkukuva tallennettu",
   "chooseLabelMode": "Valitse tunnistetila",
   "foreground": "Etuala",
   "version": "Versio",
@@ -1168,19 +1181,19 @@
   "@pages": {
     "description": "Pages list"
   },
-  "navigator": "Navigator",
+  "navigator": "Navigaattori",
   "arrange": "Järjestä",
   "@arrange": {
     "description": "Arrange menu"
   },
-  "bringToFront": "Tuo eteen",
-  "sendToBack": "Lähetä takaisin",
+  "bringToFront": "Tuo päällimmäiseksi",
+  "sendToBack": "Vie alimmaiseksi",
   "bringForward": "Tuo eteenpäin",
   "sendBackward": "Lähetä taaksepäin",
   "rotation": "Kierto",
-  "rotationStep": "Kierron vaihe",
-  "zoomStep": "Zoomauksen vaihe",
-  "zoomStepDescription": "Lähennyksen ja zoomauksen käyttämä määrä näppäimistön pikakuvakkeissa. Jatkuva zoomaus eleet käyttävät omaa herkkyysasetustaan.",
+  "rotationStep": "Kiertoaskel",
+  "zoomStep": "Zoomausaskel",
+  "zoomStepDescription": "Määrittää, kuinka paljon lähennys- ja loitonnusnäppäimet muuttavat zoomausta. Jatkuvilla zoomauseleillä on oma herkkyysasetuksensa.",
   "direction": "Suunta",
   "onlyAvailableLargerScreen": "Saatavilla vain suuremmilla näytöillä",
   "toolbarPosition": "Työkalupalkin sijainti",
@@ -1193,11 +1206,11 @@
   },
   "rotateLeft": "Kierrä vasemmalle",
   "rotateRight": "Kierrä oikealle",
-  "spacer": "Välilyönti",
+  "spacer": "Välike",
   "@spacer": {
     "description": "Spacer element"
   },
-  "navigationRail": "Navigointi rautatie",
+  "navigationRail": "Navigointipalkki",
   "@navigationRail": {
     "description": "Show a navigation rail on wider screens"
   },
@@ -1208,7 +1221,7 @@
   "insertBefore": "Lisää ennen",
   "insertAfter": "Lisää jälkeen",
   "insertFirst": "Lisää ensin",
-  "insertLast": "Insert last",
+  "insertLast": "Lisää viimeiseksi",
   "paste": "Liitä",
   "@paste": {
     "description": "Clipboard action"
@@ -1216,8 +1229,8 @@
   "ascending": "Nouseva",
   "descending": "Laskeva",
   "imageScale": "Kuvan mittakaava",
-  "pdfScale": "PDF mittakaava",
-  "svgScale": "SVG mittakaava",
+  "pdfScale": "PDF-tiedoston mittakaava",
+  "svgScale": "SVG-tiedoston mittakaava",
   "noImageSelected": "Kuvaa ei ole valittu",
   "noSvgSelected": "SVG:tä ei ole valittu",
   "select": "Valitse",
@@ -1258,7 +1271,7 @@
   "@page": {
     "description": "Page object"
   },
-  "iceServers": "Ice- Palvelimet",
+  "iceServers": "ICE-palvelimet",
   "collaboration": "Yhteistyö",
   "@collaboration": {
     "description": "Allow multiple people to edit the same note together"
@@ -1270,16 +1283,16 @@
   "syncToolbar": "Synkronoi työkalupalkki",
   "syncToolbarDescription": "Pidä työkalupalkki synkronoituna muiden yhteistyökumppaneiden kanssa.",
   "syncCurrentPage": "Synkronoi nykyinen sivu",
-  "syncCurrentPageDescription": "Vaihda sivuja yhteen, jotta kaikki pysyvät samalla sivulla.",
+  "syncCurrentPageDescription": "Vaihda sivua kaikilla osallistujilla, jotta kaikki pysyvät samalla sivulla.",
   "syncCurrentArea": "Synkronoi nykyinen alue",
-  "syncCurrentAreaDescription": "Vaihda alueet yhteen, jotta kaikki pysyvät samalla alueella. Vaatii nykyisen sivun synkronoinnin.",
-  "showCursor": "Näytä yhteistyökumppanin osoittimet",
-  "showCursorDescription": "Katso, missä muut yhteistyökumppanit osoittavat kangasta.",
-  "showTemporary": "Näytä live esikatselu",
-  "showTemporaryDescription": "Katso muiden yhteistyökumppanien aivohalvaukset ja muokkaukset toimiessaan ennen kuin ne valmistuvat. Voi vaikuttaa suorituskykyyn hitaissa laitteissa tai yhteyksissä.",
-  "webRtc": "Web RTC",
-  "webSocket": "Web- Socket",
-  "iceServer": "Ice- Palvelin",
+  "syncCurrentAreaDescription": "Vaihda aluetta kaikilla osallistujilla, jotta kaikki pysyvät samalla alueella. Edellyttää nykyisen sivun synkronointia.",
+  "showCursor": "Näytä muiden osallistujien osoittimet",
+  "showCursorDescription": "Näe, mihin muut osallistujat osoittavat piirtoalueella.",
+  "showTemporary": "Näytä reaaliaikaiset esikatselut",
+  "showTemporaryDescription": "Näe muiden osallistujien viivat ja muutokset jo työskentelyn aikana. Tämä voi vaikuttaa suorituskykyyn hitailla laitteilla tai yhteyksillä.",
+  "webRtc": "WebRTC",
+  "webSocket": "WebSocket",
+  "iceServer": "ICE-palvelin",
   "port": "Portti",
   "@port": {
     "description": "Port number"
@@ -1300,12 +1313,12 @@
   "@server": {
     "description": "Role"
   },
-  "switchView": "Vaihda Näkymää",
+  "switchView": "Vaihda näkymää",
   "lasso": "Lasso",
   "@lasso": {
     "description": "Lasso tool"
   },
-  "hideUI": "Piilota Käyttöliittymä",
+  "hideUI": "Piilota käyttöliittymä",
   "density": "Tiheys",
   "@density": {
     "description": "Choose how compact the interface should be"
@@ -1324,8 +1337,8 @@
     "description": "Lock action"
   },
   "addElement": "Lisää elementti",
-  "notDefaultConnection": "Ei oletusyhteyttä",
-  "defaultConnection": "Oletus yhteys",
+  "notDefaultConnection": "Ei oletusyhteys",
+  "defaultConnection": "Oletusyhteys",
   "hide": "Piilota",
   "@hide": {
     "description": "Visibility action"
@@ -1354,20 +1367,20 @@
   "@dav": {
     "description": "WebDAV"
   },
-  "eyeDropper": "Silmien pipetillä",
+  "eyeDropper": "Väripipetti",
   "users": "Käyttäjät",
   "@users": {
     "description": "Users list"
   },
   "experiments": "Kokeet",
-  "experimentsWarning": "Nämä ominaisuudet ovat kokeellisia ja voivat muuttua, katkaista tai kadota milloin tahansa. Niiden käyttöönotto voi aiheuttaa epävakautta tai tietojen menetystä. Jatka varovaisesti. Ilmoita kaikista vioista.",
+  "experimentsWarning": "Nämä ominaisuudet ovat kokeellisia ja voivat muuttua, lakata toimimasta tai kadota milloin tahansa. Niiden käyttöönotto voi aiheuttaa epävakautta tai tietojen menetystä. Jatka varoen ja ilmoita havaitsemistasi virheistä.",
   "address": "Osoite",
   "@address": {
     "description": "Address property"
   },
   "spreadToPages": "Levitä sivuille",
-  "rootDirectorySpecifiedDescription": "Juurihakemisto on määritetty. Kaikki kehittyneet hakemistopolut ovat suhteellisia tähän hakemistoon. Pidä se tyhjänä, jos haluat poistaa tämän hakemiston tyypin.",
-  "rootDirectoryNotSpecifiedDescription": "Juurihakemistoa ei ole määritelty. Nimi vaaditaan. Kaikki kehittyneet hakemistopolut ovat absoluuttisia. Pidä se tyhjänä, jos haluat poistaa tämän hakemistotyypin.",
+  "rootDirectorySpecifiedDescription": "Juurihakemisto on määritetty. Kaikki lisäasetusten hakemistopolut ovat suhteessa tähän hakemistoon. Jätä kenttä tyhjäksi, jos haluat poistaa tämän hakemistotyypin käytöstä.",
+  "rootDirectoryNotSpecifiedDescription": "Juurihakemistoa ei ole määritetty. Nimi vaaditaan. Kaikki lisäasetusten hakemistopolut ovat absoluuttisia. Jätä kenttä tyhjäksi, jos haluat poistaa tämän hakemistotyypin käytöstä.",
   "unsecureConnectionTitle": "Epäturvallinen yhteys",
   "unsecureConnectionMessage": "Yhteys ei ole suojattu. Tämä voi olla turvallisuusriski. Jatka vain, jos luotat yhteyteen. Sha1 sormenjälki on {fingerprint}.",
   "@unsecureConnectionMessage": {
@@ -1383,7 +1396,7 @@
   "@zoomControl": {
     "description": "Show zoom controls in the canvas view"
   },
-  "showThumbnails": "Show thumbnails",
+  "showThumbnails": "Näytä pienoiskuvat",
   "@showThumbnails": {
     "description": "Show thumbnails for notes in the file list"
   },
@@ -1391,18 +1404,18 @@
   "@showNavigatorPreviews": {
     "description": "Show cached preview thumbnails in the areas and pages navigators"
   },
-  "showNavigatorPreviewsDescription": "Näytä välimuistissa olevat esikatselukuvat alueilla ja sivuilla navigointilaitteissa",
+  "showNavigatorPreviewsDescription": "Näytä välimuistiin tallennetut pikkukuvat alue- ja sivunavigaattoreissa",
   "highContrast": "Korkea kontrasti",
   "@highContrast": {
     "description": "Use stronger contrast in the app theme"
   },
-  "shouldANumber": "Tämän arvon on oltava kelvollinen numero",
+  "shouldANumber": "Arvon on oltava kelvollinen luku",
   "createAreas": "Luo alueita",
-  "autosave": "Autosave",
+  "autosave": "Automaattinen tallennus",
   "@autosave": {
     "description": "Choose how changes are saved"
   },
-  "invert": "Invert",
+  "invert": "Käännä värit",
   "@invert": {
     "description": "Invert action"
   },
@@ -1425,16 +1438,16 @@
   "@smoothNavigation": {
     "description": "Reduce the amount of rendering work while navigating"
   },
-  "edgePanAreaSwitching": "Alueen reuna-alueen vaihtaminen",
+  "edgePanAreaSwitching": "Alueen vaihto reunaan siirryttäessä",
   "@edgePanAreaSwitching": {
     "description": "Switch areas when you pan near the edge of the canvas"
   },
-  "useAndroidSaf": "Käytä Android SAF",
+  "useAndroidSaf": "Käytä Androidin SAF-kehystä",
   "exact": "Tarkka",
   "@exact": {
     "description": "Exact match"
   },
-  "inline": "Inline",
+  "inline": "Rivillä",
   "@inline": {
     "description": "Inline position"
   },
@@ -1448,13 +1461,13 @@
   "@small": {
     "description": "Size value"
   },
-  "tiny": "Pieni",
+  "tiny": "Hyvin pieni",
   "@tiny": {
     "description": "Size value"
   },
   "selectAll": "Valitse kaikki",
   "overrideTools": "Ohita työkalut",
-  "hideCursorWhileDrawing": "Piilota kohdistin piirroksen aikana",
+  "hideCursorWhileDrawing": "Piilota osoitin piirtäessä",
   "@hideCursorWhileDrawing": {
     "description": "Hide the mouse cursor while drawing"
   },
@@ -1463,12 +1476,12 @@
   "@install": {
     "description": "Install action"
   },
-  "deselect": "Poista Valinta",
+  "deselect": "Poista valinta",
   "changeCollection": "Vaihda kokoelmaa",
   "collections": "Kokoelmat",
   "fullSelection": "Täysi valinta",
   "collection": "Kokoelma",
-  "defaultCollection": "Oletus kokoelma",
+  "defaultCollection": "Oletuskokoelma",
   "scroll": "Vieritä",
   "@scroll": {
     "description": "Scroll action"
@@ -1478,7 +1491,7 @@
     "description": "Choose what opens when the app starts"
   },
   "homeScreen": "Kotinäyttö",
-  "lastNote": "Viimeisin merkintä",
+  "lastNote": "Viimeisin muistiinpano",
   "newNote": "Uusi muistiinpano",
   "moveToLayer": "Siirrä tasoon",
   "createLayer": "Luo taso",
@@ -1498,7 +1511,7 @@
   "@other": {
     "description": "Other category"
   },
-  "countElements": "{count,plural, =0{Ei elementtejä} =1{1 elementti} other{{count} elementtejä}}",
+  "countElements": "{count,plural, =0{Ei elementtejä} =1{1 elementti} other{{count} elementtiä}}",
   "@countElements": {
     "placeholders": {
       "count": {
@@ -1507,20 +1520,20 @@
       }
     }
   },
-  "colorToolbar": "Värin työkalupalkki",
+  "colorToolbar": "Väripalkki",
   "yesButShowButtons": "Kyllä, mutta näytä painikkeet",
   "optionsPanelPosition": "Valintapaneelin sijainti",
   "hideDuration": "Piilota kesto",
   "animation": "Animaatio",
   "performance": "Suorituskyky",
-  "performanceDescription": "Optimoitu nopeuden ja muistin käyttöä varten. Kuvaan paistetaan vain muistin näkyvä osa.",
-  "normalDescription": "Tasapainojen laatu ja suorituskyky. Bakes kuvan, joka kattaa 1,5 kertaa näkyvän alueen, tarjoaa sujuvampia siirtymiä vierittäessä.",
+  "performanceDescription": "Optimoitu nopeutta ja muistinkäyttöä varten. Kuvaan piirretään vain muistiinpanon näkyvä osa.",
+  "normalDescription": "Tasapaino laadun ja suorituskyvyn välillä. Kuvasta piirretään 1,5 kertaa näkyvän alueen kokoinen osa, jotta vieritys on sujuvampaa.",
   "high": "Korkea",
-  "highDescription": "Maksimoi laatua suorituskyvyn kustannuksella. Bakes kuvan, joka kattaa 2 kertaa näkyvän alueen, varmistaen saumattoman renderöinnin myös nopean vierityksen tai zoomauksen.",
+  "highDescription": "Paras laatu suorituskyvyn kustannuksella. Kuvasta piirretään kaksi kertaa näkyvän alueen kokoinen osa, jotta myös nopea vieritys ja zoomaus sujuvat saumattomasti.",
   "extendedSliderRange": "Laajennettu alue",
-  "imageCacheSize": "Kuvan kätkön koko",
-  "imageCacheSizeDescription": "Rajoittaa muistia jota käytetään välimuistikuviin asiakirjaa kohden. Suurempi välimuisti voi tehdä vierittämisen sujuvammaksi. Automaattinen käyttää laitteen RAM-muistia valitaksesi rajan.",
-  "renderResolution": "Renderöi resoluutio",
+  "imageCacheSize": "Kuvavälimuistin koko",
+  "imageCacheSizeDescription": "Rajoittaa kuvavälimuistin muistinkäyttöä asiakirjaa kohti. Suurempi välimuisti voi sujuvoittaa vieritystä. Automaattitilassa raja valitaan laitteen RAM-muistin mukaan.",
+  "renderResolution": "Renderöintitarkkuus",
   "translate": "Käännä",
   "@translate": {
     "description": "Translate action"
@@ -1528,47 +1541,47 @@
   "unencrypted": "Salaamaton",
   "encrypted": "Salattu",
   "encryptDocumentMessage": "Klikkaa salataksesi asiakirjan",
-  "unencryptDocumentMessage": "Klikkaa poistaaksesi asiakirjan salauksen",
-  "unencrypt": "Salaamaton",
+  "unencryptDocumentMessage": "Poista asiakirjan salaus napsauttamalla",
+  "unencrypt": "Poista salaus",
   "encrypt": "Salaa",
   "encryptWarning": "Tämä salaa asiakirjan. Sinun tulee muistaa salasana, jotta voit purkaa sen salauksen.",
-  "unencryptWarning": "Tämä poistaa asiakirjan salauksen. Salasana poistetaan ja kaikki ne, joilla on pääsy siihen.",
+  "unencryptWarning": "Tämä poistaa asiakirjan salauksen ja salasanan. Kaikki, joilla on pääsy asiakirjaan, voivat avata sen.",
   "confirmPassword": "Vahvista salasana",
   "passwordMismatch": "Salasanat eivät täsmää",
   "action": "Toiminto",
   "@action": {
     "description": "Action property"
   },
-  "svgText": "Svg- Teksti",
+  "svgText": "SVG-teksti",
   "offset": "Siirtymä",
   "@offset": {
     "description": "Offset property"
   },
   "end": "Loppu",
-  "radius": "Radius",
+  "radius": "Säde",
   "focalPoint": "Keskipiste",
-  "useOffCenterStartPoint": "Käytä keskeneräistä aloituspistettä",
-  "focal": "Focal",
-  "focalRadius": "Focal radius",
-  "colorStops": "Värien pysäytykset",
-  "addStop": "Lisää pysähdys",
-  "positionDependent": "Asema riippuu",
-  "flipHorizontal": "Käännä vaakasuora",
-  "flipVertical": "Käännä pystysuuntainen",
-  "grayscale": "Grayscale",
-  "moveOnGesture": "Siirrä ele",
+  "useOffCenterStartPoint": "Käytä keskipisteestä poikkeavaa aloituspistettä",
+  "focal": "Polttopiste",
+  "focalRadius": "Polttopisteen säde",
+  "colorStops": "Väripisteet",
+  "addStop": "Lisää väripiste",
+  "positionDependent": "Riippuu sijainnista",
+  "flipHorizontal": "Peilaa vaakasuunnassa",
+  "flipVertical": "Peilaa pystysuunnassa",
+  "grayscale": "Harmaasävy",
+  "moveOnGesture": "Siirrä eleellä",
   "exportAllFiles": "Vie kaikki tiedostot",
   "restoreSettingsFromFile": "Palauta asetukset tiedostosta",
   "resetAllSettings": "Nollaa kaikki asetukset",
   "exportSettingsToFile": "Vie asetukset tiedostoon",
-  "barcode": "Barcode",
+  "barcode": "Viivakoodi",
   "@barcode": {
     "description": "Barcode object"
   },
   "barcodeType": "Viivakoodin tyyppi",
-  "qrCode": "QR Code",
-  "dataMatrix": "Data Matriisi",
-  "code128": "Koodi 128",
+  "qrCode": "QR-koodi",
+  "dataMatrix": "Data Matrix",
+  "code128": "Code 128",
   "defaultUserName": "Käyttäjä {index}",
   "@defaultUserName": {
     "placeholders": {
@@ -1580,30 +1593,30 @@
   },
   "moveLeft": "Siirrä vasemmalle",
   "moveRight": "Siirrä oikealle",
-  "bundledPacks": "Yhdistetyt paketit",
+  "bundledPacks": "Sisällytetyt paketit",
   "component": "Komponentti",
   "@component": {
     "description": "Component object"
   },
   "selectComponent": "Valitse komponentti",
-  "bundlePackInDocument": "Paketti asiakirjassa",
-  "bundledPacksDescription": "Dokumentissa on mukana useita pakkauksia, ja niitä voidaan käyttää vain asiakirjan jakamiseen. Assetteja voidaan käyttää dokumentissa vain, jos paketti on asennettu. Paketteja voidaan asentaa klikkaamalla niitä.",
-  "fillAlpha": "Täytä alfa",
+  "bundlePackInDocument": "Sisällytä paketti asiakirjaan",
+  "bundledPacksDescription": "Asiakirjaan sisällytetyt paketit kulkevat mukana, kun jaat asiakirjan. Paketin resursseja voi käyttää asiakirjassa vasta paketin asentamisen jälkeen. Asenna paketti napsauttamalla sitä.",
+  "fillAlpha": "Täytön peittävyys",
   "packagedFile": "Pakattu tiedosto",
-  "rawFile": "Raaka tiedosto",
-  "webSocketDescription": "Laitteesi isännöi palvelinta, joten yhteistyökumppanit voivat liittyä samaan verkkoon tai mistä tahansa vain, jos jatkat porttia reitittimessäsi.",
-  "swampDescription": "Viestisi reititetään turvallisen relepalvelimen kautta, jossa on end-to-end salaus. Ison palvelimen osoite tarvitaan istunnon luomiseksi.",
-  "swampAccessToken": "Suon käyttötunnus",
-  "swampTokenRequired": "Suon pääsytunnus vaaditaan",
+  "rawFile": "Tekstitiedosto",
+  "webSocketDescription": "Laitteesi toimii palvelimena, joten muut voivat liittyä vain samasta verkosta. Jos määrität reitittimeen portinohjauksen, liittyminen onnistuu mistä tahansa.",
+  "swampDescription": "Viestit kulkevat suojatun välityspalvelimen kautta päästä päähän salattuina. Istunnon luomiseen tarvitaan Swamp-palvelimen osoite.",
+  "swampAccessToken": "Swamp-käyttöoikeustunnus",
+  "swampTokenRequired": "Swamp-käyttöoikeustunnus vaaditaan",
   "swampRememberToken": "Muista tämän palvelimen tunnus",
-  "swampTokenStorageFailed": "Ei voitu päivittää tallennettua Swamp pääsytunnusta.",
-  "createRawNote": "Luo raaka merkintä",
+  "swampTokenStorageFailed": "Tallennetun Swamp-käyttöoikeustunnuksen päivittäminen epäonnistui.",
+  "createRawNote": "Luo muistiinpano raakamuodossa",
   "polygon": "Monikulmio",
   "@polygon": {
     "description": "Polygon shape"
   },
-  "finishShape": "Viimeistele muoto",
-  "submit": "Lähetä",
+  "finishShape": "Sulje muoto",
+  "submit": "Vahvista sulkematta",
   "@submit": {
     "description": "Submit action"
   },
@@ -1615,11 +1628,11 @@
   "@ignorePressure": {
     "description": "Choose how stylus pressure is handled"
   },
-  "ignoreFirstPressureDescription": "Jätä huomiotta ensimmäinen paineenkäsittely, joka voi olla epätarkka joissakin tyyliin.",
-  "ignorePressureNeverDescription": "Käyttää jokaista tyyliin kohdistuvaa painetta.",
-  "ignorePressureAlwaysDescription": "Älä huomioi painetta ja kohtelee tyylejä täysin painettuna.",
+  "ignoreFirstPressureDescription": "Ohittaa ensimmäisen painelukeman, joka voi olla epätarkka joillakin kosketuskynillä.",
+  "ignorePressureNeverDescription": "Käyttää kaikkia kosketuskynän painelukemia.",
+  "ignorePressureAlwaysDescription": "Ohittaa painelukemat ja käyttää aina suurinta painetta.",
   "temporary": "Väliaikainen",
-  "simpleToolbarVisibility": "Yksinkertainen työkalupalkin näkyvyys",
+  "simpleToolbarVisibility": "Yksinkertaistetun työkalupalkin näkyvyys",
   "@simpleToolbarVisibility": {
     "description": "Choose when the simplified toolbar is shown"
   },
@@ -1642,30 +1655,30 @@
     "description": "Save status"
   },
   "pdfEmptyDescription": "Tällä hetkellä ei ole vientialueita. Valitse ainakin yksi alue käyttämällä oikeassa yläkulmassa olevaa plus -painiketta tai lisää kaikki alueet nykyiseltä sivulta tai koko asiakirjasta.",
-  "densityMaximize": "Maximize",
+  "densityMaximize": "Suurenna",
   "@densityMaximize": {
     "description": "Density value"
   },
-  "customizeShortcuts": "Muokkaa pikakuvakkeita",
+  "customizeShortcuts": "Mukauta pikanäppäimiä",
   "clickToSave": "Tallenna napsauttamalla",
   "toolbars": "Työkalupalkit",
   "logs": "Lokit",
-  "ruledSimple": "Merkitty yksinkertaiseksi",
-  "ruledSimpleDark": "Riisu yksinkertainen tumma",
-  "quadSimple": "Yksinkertainen Quad",
-  "quadSimpleDark": "Quad yksinkertainen tumma",
-  "redLinedRuled": "Punainen vuorattu",
-  "redLinedRuledDark": "Punainen vuorattu hallittu tumma",
-  "redLinedQuad": "Punainen vuorattu quad",
-  "redLinedQuadDark": "Punainen vuorattu quad tumma",
+  "ruledSimple": "Yksinkertainen viivoitus",
+  "ruledSimpleDark": "Tumma yksinkertainen viivoitus",
+  "quadSimple": "Yksinkertainen ruudukko",
+  "quadSimpleDark": "Tumma yksinkertainen ruudukko",
+  "redLinedRuled": "Viivoitettu punaisella marginaaliviivalla",
+  "redLinedRuledDark": "Tumma viivoitettu punaisella marginaaliviivalla",
+  "redLinedQuad": "Ruudutettu punaisella marginaaliviivalla",
+  "redLinedQuadDark": "Tumma ruudutettu punaisella marginaaliviivalla",
   "noItemSelected": "Kohdetta ei ole valittu",
-  "areaAsInitial": "Avaa alue alustavana näkymänä",
+  "areaAsInitial": "Avaa alue aloitusnäkymänä",
   "swap": "Vaihda",
   "@swap": {
     "description": "Two elements swap their positions"
   },
   "hideFileExtension": "Piilota tiedostopääte",
-  "aspectRatioHint": "eg. 16:9 or 1.5",
+  "aspectRatioHint": "Esim. 16:9 tai 1,5",
   "@aspectRatioHint": {
     "description": "Hint text for aspect ratio input"
   },
@@ -1677,8 +1690,8 @@
   "changePathShortcut": "Muuta polkua",
   "fullScreenShortcut": "Koko näyttö",
   "doublePressAction": "Kaksoispainalluksen tehtävä",
-  "triplePressAction": "Kolmen painalluksen tehtävä",
-  "twoFingerTap": "Kaksisormen napautus",
+  "triplePressAction": "Kolmoispainalluksen toiminto",
+  "twoFingerTap": "Kahden sormen napautus",
   "threeFingerTap": "Kolmen sormen napautus",
   "longPress": "Pitkä painallus",
   "toolNumber": "Työkalu {number}",
@@ -1689,26 +1702,26 @@
       }
     }
   },
-  "holdShortcuts": "Pitele Pikakuvakkeita",
-  "holdShortcutsDescription": "Pidä näppäintä pohjassa vaihtaaksesi väliaikaisesti toiseen työkaluun. Avaimen vapauttaminen siirtyy takaisin edelliseen työkaluun.",
-  "key": "Avain",
+  "holdShortcuts": "Pohjassa pidettävät pikanäppäimet",
+  "holdShortcutsDescription": "Vaihda tilapäisesti toiseen työkaluun pitämällä näppäintä painettuna. Kun vapautat näppäimen, edellinen työkalu otetaan taas käyttöön.",
+  "key": "Näppäin",
   "bringMovedElementsToFront": "Tuo siirretyt elementit eteen",
   "addTool": "Lisää työkalu",
   "nextPage": "Seuraava sivu",
   "previousPage": "Edellinen sivu",
-  "persistenceDocumentStates": "Pysyvän asiakirjan tila",
-  "persistentStatesEnabled": "Ota pysyvä dokumentin tila käyttöön",
+  "persistenceDocumentStates": "Asiakirjojen tilan säilytys",
+  "persistentStatesEnabled": "Säilytä asiakirjan tila",
   "persistentStateCurrentPage": "Nykyinen sivu",
-  "persistentStateViewport": "Viewport sijainti ja zoomaus",
+  "persistentStateViewport": "Näkymän sijainti ja zoomaus",
   "persistentStateSelectedTool": "Valittu työkalu",
   "persistentStateMaxRecords": "Tallennettujen tietueiden enimmäismäärä",
-  "persistentStateDeleteOlderThanDays": "Poista tietueet yli päivien",
-  "persistentStateCleanup": "Tallennetut tilat puhdistetaan",
+  "persistentStateDeleteOlderThanDays": "Poistettavien tietueiden ikäraja päivinä",
+  "persistentStateCleanup": "Siivoa tallennetut tilat",
   "persistentStateCleanupDescription": "Poista yllä olevia rajoja vanhemmat tietueet",
   "persistentStateCleanupInProgress": "Siivotaan...",
-  "persistentStateDefaultLocks": "Oletusarvoiset lukot",
+  "persistentStateDefaultLocks": "Oletuslukitukset",
   "persistentStateDefaultLocksDescription": "Käytä näitä lukituksia, kun dokumentissa ei ole tallennettua tilaa",
-  "persistentStateCleanupFeedback": "{locations, plural, =1{Siivottu 1 tallennuspaikka} other{Siivottu {locations} tallennuspaikat}}; {records, plural, =1{poistettiin 1 tietueen} other{poistettiin {records} tietueet}}.",
+  "persistentStateCleanupFeedback": "{locations, plural, =1{Siivottiin 1 tallennussijainti} other{Siivottiin {locations} tallennussijaintia}}. {records, plural, =1{Poistettiin 1 tietue} other{Poistettiin {records} tietuetta}}.",
   "@persistentStateCleanupFeedback": {
     "placeholders": {
       "locations": {
@@ -1719,23 +1732,24 @@
       }
     }
   },
+  "webManualSaveDescription": "Tallenna paikalliset muistiinpanot verkkosovelluksessa käsin. Automaattinen tallennus on pois käytöstä, koska tallennus voi keskeyttää muokkaamisen hetkeksi.",
   "autosaveEnabledDescription": "Tallentaa muutokset automaattisesti, kun työskentelet.",
   "autosaveDelayedDescription": "Tallentaa muutokset automaattisesti valitun viiveen jälkeen.",
   "autosaveShowButtonDescription": "Tallentaa automaattisesti ja pitää myös tallennuspainikkeen näkyvissä.",
   "autosaveDisabledDescription": "Tallentaa vain kun käytät tallennuskomentoa.",
-  "hideCursorWhileDrawingDescription": "Piilottaa hiiren osoitin piirtäessäsi, joten se ei kata aivohalvaustasi.",
-  "onStartupHomeScreenDescription": "Avaa aloitusnäytön kun Butterfly alkaa.",
-  "onStartupLastNoteDescription": "Avaa viimeksi käytetyn merkinnän kun Butterfly alkaa.",
-  "onStartupNewNoteDescription": "Luo uuden muistion, kun Butterfly alkaa.",
+  "hideCursorWhileDrawingDescription": "Piilottaa hiiren osoittimen piirtäessäsi, jotta se ei peitä viivaa.",
+  "onStartupHomeScreenDescription": "Näyttää aloitusnäytön, kun Butterfly käynnistyy.",
+  "onStartupLastNoteDescription": "Avaa viimeksi käytetyn muistiinpanon, kun Butterfly käynnistyy.",
+  "onStartupNewNoteDescription": "Luo uuden muistiinpanon, kun Butterfly käynnistyy.",
   "floatingEditor": "Kelluva muokkain",
-  "floatingEditorDescription": "Kelluu editorin ohjaimia kankaalle leveillä näytöillä.",
-  "smoothNavigationDescription": "Tekee panorointi ja zoomaus tuntuu sujuvammalta yksinkertaistamalla kankaalle kun se liikkuu.",
-  "edgePanAreaSwitchingDescription": "Vaihtaa naapurialueelle, kun panet lähelle kankaan reunaa.",
-  "collaborationDescription": "Mahdollistaa useamman henkilön muokata samaa merkintää reaaliajassa.",
-  "verbose": "Verbose",
+  "floatingEditorDescription": "Näyttää muokkaimen ohjaimet piirtoalueen päällä leveillä näytöillä.",
+  "smoothNavigationDescription": "Sujuvoittaa siirtämistä ja zoomausta yksinkertaistamalla piirtoalueen esitystä liikkeen aikana.",
+  "edgePanAreaSwitchingDescription": "Vaihtaa viereiselle alueelle, kun siirryt lähelle piirtoalueen reunaa.",
+  "collaborationDescription": "Useat käyttäjät voivat muokata samaa muistiinpanoa reaaliajassa.",
+  "verbose": "Yksityiskohtainen",
   "showVerboseLogsDescription": "Sisältää yksityiskohtaiset diagnostiset viestit lokinäkymään ja konsoliin. Nämä viestit voivat auttaa vianetsinnässä.",
   "bringMovedElementsToFrontDescription": "Asettaa elementin päällekkäisten elementtien yläpuolelle sen siirtämisen jälkeen.",
-  "persistenceDocumentStatesDescription": "Määrittää mitkä työtilan osat Butterfly muistaa kunkin muistiinpanon, kuten nykyinen sivu, zoomaus ja valittu työkalu.",
+  "persistenceDocumentStatesDescription": "Määrittää, mitä työtilan tietoja Butterfly muistaa kustakin muistiinpanosta, kuten nykyisen sivun, zoomauksen ja valitun työkalun.",
   "persistentStatesEnabledDescription": "Tallenna asiakirjan tilan tiedot sovellusistuntojen välillä",
   "persistentStateCurrentPageDescription": "Muista nykyinen sivu avattaessa tiedostoa uudelleen",
   "persistentStateViewportDescription": "Muista näkymän sijainti, zoomaus ja kierto jokaiselle sivulle",
@@ -1745,49 +1759,49 @@
   "persistentStateLayersDescription": "Muista tasopaneelin tila avattaessa tiedostoa uudelleen",
   "persistentStateAreasDescription": "Muista aluepaneelin tila avattaessa tiedostoa uudelleen",
   "persistentStateAutoThumbnail": "Automaattiset pikkukuvat",
-  "persistentStateAutoThumbnailDescription": "Näytä asiakirjakohtainen kytkin ja salli pikkukuvien päivitys, kun asiakirjat sulkevat",
-  "persistentStateMaxRecordsDescription": "Säilytä korkeintaan tämä monta tallennettua tilaa tiedostoa kohti",
-  "persistentStateDeleteOlderThanDaysDescription": "Poista tallennetut tilat, jotka ovat vanhempia kuin tämä monta päivää",
-  "contentViewportDescription": "Rajoitetaan sitä, kuinka pitkälle voit ottaa pois huomautuksesi sisällöstä.",
-  "limitViewportPositiveDescription": "Pitää kangas alueen sisällä oikealle ja alapuolelle sen lähtöpisteen.",
+  "persistentStateAutoThumbnailDescription": "Näytä asiakirjakohtainen kytkin ja salli pikkukuvien päivittäminen, kun asiakirja suljetaan",
+  "persistentStateMaxRecordsDescription": "Tallennettujen tilojen enimmäismäärä tiedostoa kohti",
+  "persistentStateDeleteOlderThanDaysDescription": "Poista tallennetut tilat, joiden ikä päivinä ylittää tämän rajan",
+  "contentViewportDescription": "Rajoittaa sitä, kuinka kauas voit siirtyä muistiinpanon sisällöstä.",
+  "limitViewportPositiveDescription": "Rajaa näkymän piirtoalueen origon oikealle ja alapuolelle.",
   "startInFullScreenDescription": "Avaa Butterfly koko näytön tilassa, kun sitä tuetaan.",
-  "designDescription": "Muuttaa Butterfly yleistä visuaalista tyyliä muuttamatta sitä, käyttääkö sovellus vaaleita vai tummia värejä.",
-  "platformThemeDescription": "Voit käyttää työpöydän tai mobiili asettelu sijasta asettelu Butterfly yleensä valitsee laitteellesi.",
+  "designDescription": "Muuttaa Butterflyn ulkoasua vaikuttamatta vaalean tai tumman tilan valintaan.",
+  "platformThemeDescription": "Voit valita työpöytä- tai mobiiliasettelun Butterflyn laitteellesi valitseman oletusasettelun sijaan.",
   "densityDescription": "Muuttaa käyttöliittymäelementtien välistystä ja kokoa. Se ei muuta muistiinpanosi sisällön kokoa.",
   "highContrastDescription": "Käyttää voimakkaampia värieroja, jotta kontrollit ja teksti on helpompi erottaa toisistaan.",
   "nativeTitleBarDescription": "Käyttää käyttöjärjestelmäsi standardia ikkunan otsikkopalkkia Butterflyn mukautetun otsikkopalkin sijaan.",
-  "propertiesDescription": "Valitsee missä paneeli valitun työkalun tai elementin muokkaamista varten.",
+  "propertiesDescription": "Määrittää, missä valitun työkalun tai elementin muokkauspaneeli näkyy.",
   "navigationRailDescription": "Näyttää vakituisen navigointipalkin leveillä näytöillä, jotta sovellusosioita voidaan käyttää nopeammin.",
   "optionsPanelPositionDescription": "Valitsee, näkyvätkö työkaluvaihtoehdot kankaan ylä- tai alapuolella.",
-  "simpleToolbarVisibilityDescription": "Ohjaa, kun pienempi, yksinkertaistettu työkalupalkki näkyy muokattaessa muistiinpanoa.",
-  "penOnlyInputDescription": "Estää vahingossa merkkejä kädestä tai hiirestä valitsemalla kun vain stylus syöte voi piirtää.",
-  "showPenOnlyToggleDescription": "Näyttää nopean vain stylus-kytkimen editorissa, kun Butterfly tunnistaa stylus.",
-  "ignorePressureDescription": "Määrittää onko stylus paine muuttaa aivohalvauksen ja toimii joidenkin tyylien epätarkkojen painelujen.",
-  "moveOnGestureDescription": "Lets multi-touch eleet siirtää kankaalle sen sijaan, että vuorovaikutuksessa huomautuksen sisällön kanssa.",
+  "simpleToolbarVisibilityDescription": "Määrittää, milloin pienempi, yksinkertaistettu työkalupalkki näkyy muistiinpanoa muokattaessa.",
+  "penOnlyInputDescription": "Voit estää käden tai hiiren aiheuttamat tahattomat jäljet valitsemalla, milloin piirtäminen on sallittu vain kosketuskynällä.",
+  "showPenOnlyToggleDescription": "Näyttää muokkaimessa Vain kynäsyöte -pikakytkimen, kun Butterfly tunnistaa kosketuskynän.",
+  "ignorePressureDescription": "Määrittää, vaikuttaako kosketuskynän paine viivaan. Asetuksella voi välttää joidenkin kynien epätarkkojen painelukemien vaikutukset.",
+  "moveOnGestureDescription": "Usean sormen eleet siirtävät piirtoaluetta muistiinpanon sisällön muokkaamisen sijaan.",
   "spreadPagesDescription": "Jakaa usean sivun tuonnin eri muistiinpanon sivuille sen sijaan, että kaikki asetettaisiin yhdelle sivulle.",
-  "shear": "Viistoa",
+  "shear": "Vinouta",
   "resetRotation": "Nollaa kierto",
   "temporaryOnMobile": "Väliaikainen matkapuhelimessa",
-  "cameraControlsVisibilityDescription": "Näytä zoomaus ja kierto väliaikaisesti mobiililaitteissa, piilota ne, näytä ne väliaikaisesti kaikilla laitteilla tai näytä ne aina. Väliaikaiset hallintalaitteet häipyvät 5 sekunnin kuluttua zoomaamatta tai pyörimättä tai vuorovaikutuksessa hallintalaitteiden kanssa.",
-  "zoomPanelControls": "Kameran hallinta-asettelu",
-  "zoomPanelControlsDescription": "Näytä liukusäätimiä, tekstikenttiä ja painikkeita erikseen zoomausta ja kiertoa varten. Poista valinnat pitääksesi vain nollapainikkeet.",
-  "zoomPanelFull": "Täysi (liukusäädintä, tekstikenttä ja painikkeet)",
+  "cameraControlsVisibilityDescription": "Valitse, näkyvätkö zoomaus- ja kiertosäätimet tilapäisesti mobiililaitteilla, eivät koskaan, tilapäisesti kaikilla laitteilla vai aina. Tilapäiset säätimet häviävät, kun et ole zoomannut, kiertänyt tai käyttänyt säätimiä 5 sekuntiin.",
+  "zoomPanelControls": "Kamerasäädinten asettelu",
+  "zoomPanelControlsDescription": "Valitse erikseen zoomauksen ja kierron liukusäätimet, tekstikentät ja painikkeet. Jos poistat kaikki valinnat, vain palautuspainikkeet näkyvät.",
+  "zoomPanelFull": "Kaikki (liukusäädin, tekstikenttä ja painikkeet)",
   "zoomPanelSliderInput": "Liukusäädin ja tekstikenttä",
   "zoomPanelSlider": "Liukusäädin",
   "zoomPanelInputButtons": "Tekstikenttä ja painikkeet",
-  "zoomPanelInput": "Tekstin kenttä",
+  "zoomPanelInput": "Tekstikenttä",
   "zoomPanelButtons": "Painikkeet",
-  "zoomPanelResetOnly": "Nollaa vain",
-  "rotationDisplay": "Näytön kierto",
-  "rotationDisplayDescription": "Valitse kun kiertorivi näkyy zoomin yläpuolella. Tämä ei muuta pyörimiseleitä tai pikanäppäimiä.",
+  "zoomPanelResetOnly": "Vain palautus",
+  "rotationDisplay": "Kierron näyttäminen",
+  "rotationDisplayDescription": "Valitse, milloin kiertorivi näkyy zoomauksen yläpuolella. Tämä ei vaikuta kiertoeleisiin tai pikanäppäimiin.",
   "whenRotated": "Kun kierretään",
-  "hidden": "Hidden",
-  "rotateCanvasByDragging": "Kierrä kangas vetämällä",
+  "hidden": "Piilotettu",
+  "rotateCanvasByDragging": "Kierrä piirtoaluetta vetämällä",
   "proportionalResizing": "Suhteellinen koon muuttaminen",
   "keepAspectRatio": "Säilytä kuvasuhde",
-  "scaleStrokeWidths": "Skaalaa halvauksen leveydet",
+  "scaleStrokeWidths": "Skaalaa viivojen leveydet",
   "currentView": "Nykyinen näkymä",
-  "images": "Images",
+  "images": "Kuvat",
   "exportAs": "Vie nimellä",
   "moreOptions": "Lisää vaihtoehtoja",
   "saveExportSelection": "Tallenna nykyinen valinta…",
@@ -1804,17 +1818,17 @@
   "pngCompression": "Pakkaus",
   "pngFastCompression": "Nopein",
   "pngMaximumCompression": "Maksimi",
-  "webpLossless": "Häviötön puristus",
-  "webpEncodingEffort": "Koodauksen ponnistus",
-  "webpEncodingEffortDescription": "Suuremmat ponnistukset vievät pidempään ja voivat tuottaa pienempiä tiedostoja.",
-  "webpTransparencyQuality": "Avoimuuden laatu",
-  "applySettingsToAll": "Aseta asetukset kaikkiin",
-  "allPagesInNote": "Kaikki sivut muistiossa",
+  "webpLossless": "Häviötön pakkaus",
+  "webpEncodingEffort": "Koodauksen työmäärä",
+  "webpEncodingEffortDescription": "Suurempi työmäärä pidentää koodausaikaa ja voi pienentää tiedostokokoa.",
+  "webpTransparencyQuality": "Läpinäkyvyyden laatu",
+  "applySettingsToAll": "Käytä asetuksia kaikkiin",
+  "allPagesInNote": "Kaikki muistiinpanon sivut",
   "allAreasOnPage": "Kaikki alueet nykyisellä sivulla",
-  "allAreasInNote": "Kaikki huomautuksessa mainitut alueet",
-  "iconExportSize": "ICO ja CUR vaativat pikselin leveyden ja korkeuden enintään 256. Pienennä kokoa tai renderöintiä.",
-  "pvrExportSize": "PVR vaatii neliön kuvan, jossa on kaksi pikselin mitaa, vähintään 8 × 8.",
-  "pdfExportSummary": "{count, plural, =1{1 sivu · Yksi PDF} other{{count} sivut · Yksi PDF}}",
+  "allAreasInNote": "Kaikki muistiinpanon alueet",
+  "iconExportSize": "ICO- ja CUR-kuvien leveys ja korkeus saavat olla enintään 256 pikseliä. Pienennä kokoa tai renderöintitarkkuutta.",
+  "pvrExportSize": "PVR-kuvan on oltava neliö, jonka sivun pituus pikseleinä on kahden potenssi. Vähimmäiskoko on 8 × 8 pikseliä.",
+  "pdfExportSummary": "{count, plural, =1{1 sivu · Yksi PDF} other{{count} sivua · Yksi PDF}}",
   "@pdfExportSummary": {
     "placeholders": {
       "count": {
@@ -1822,7 +1836,7 @@
       }
     }
   },
-  "imageExportSummary": "{count, plural, =1{1 {format} image} other{{count} {format} images}}",
+  "imageExportSummary": "{count, plural, =1{1 {format}-kuva} other{{count} {format}-kuvaa}}",
   "@imageExportSummary": {
     "placeholders": {
       "count": {

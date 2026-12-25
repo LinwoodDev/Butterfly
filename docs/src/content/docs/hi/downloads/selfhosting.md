@@ -1,48 +1,55 @@
 ---
-title: Selfhosting
+title: खुद होस्ट करें
 ---
 
-![Stable release version](https://img.shields.io/badge/dynamic/yaml?color=c4840d&label=Stable&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fstable%2Fapp%2Fpubspec.yaml&style=for-the-badge)
-![Nightly release version](https://img.shields.io/badge/dynamic/yaml?color=f7d28c&label=Nightly&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fnightly%2Fapp%2Fpubspec.yaml&style=for-the-badge)
+![स्थिर संस्करण](https://img.shields.io/badge/dynamic/yaml?color=c4840d&label=Stable&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fstable%2Fapp%2Fpubspec.yaml&style=for-the-badge)
+![नाइटली संस्करण](https://img.shields.io/badge/dynamic/yaml?color=f7d28c&label=Nightly&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fnightly%2Fapp%2Fpubspec.yaml&style=for-the-badge)
 
-It is very easy to host your own butterfly web server.
+अपना Butterfly वेब सर्वर होस्ट करना बहुत आसान है।
 
-## Simple server
+## साधारण सर्वर
 
-Install flutter and build the app using:
+Flutter और [rustup से Rust](https://rustup.rs) इंस्टॉल करें। वेब टूल एक बार तैयार करें,
+फिर रिपॉज़िटरी की रूट डायरेक्टरी से बिल्ड बनाएँ। Flutter तैयार हुआ OneNote पार्सर
+`app/web/pkg` से रिलीज़ में कॉपी करता है।
 
 ```bash
+rustup target add wasm32-unknown-unknown
+cargo install wasm-pack --version 0.15.0 --locked
+dart pub get -C tools
 cd app
 flutter pub get
-flutter build web
+dart ../tools/build_onenote_web.dart
+flutter build web --no-pub --wasm --no-deprecated-js-interop --release --no-web-resources-cdn
+dart ../tools/build_web_service_worker.dart
 ```
 
-Serve files from `app/build/web` and fall back to `index.html` when no file
-matches the URL. This lets users open and reload direct links such as `/embed`
-and `/local/...`. For Wasm builds, serve `.mjs` as `application/javascript` and
-`.wasm` as `application/wasm`.
+फ़ाइलें `app/build/web` से उपलब्ध कराएँ। URL से मेल खाती फ़ाइल
+न मिलने पर `index.html` इस्तेमाल करें। इससे उपयोगकर्ता `/embed` और `/local/...` जैसे सीधे लिंक
+खोल सकते हैं और दोबारा लोड कर सकते हैं। Wasm बिल्ड के लिए `.mjs` को `application/javascript` के रूप में और
+`.wasm` को `application/wasm` के रूप में उपलब्ध कराएँ।
 
 ## Docker
 
-### Dockerhub
+### Docker Hub
 
-You can pull the latest version of the image from Dockerhub using:
+Docker Hub से इमेज का नवीनतम संस्करण पाने के लिए यह कमांड चलाएँ:
 
 ```bash
 docker pull linwooddev/butterfly
 ```
 
-The tags are:
+उपलब्ध टैग हैं:
 
-- `:latest` is the current main branch
-- `:dev` is the current develop branch
-- `:stable` is the latest stable release (like the git tag)
-- `:nightly` is the latest nightly release (like the git tag)
-- Tags starting with `:v` are releases
+- `:latest` मौजूदा main ब्रांच है
+- `:dev` मौजूदा develop ब्रांच है
+- `:stable` नवीनतम स्थिर रिलीज़ है (Git टैग की तरह)
+- `:nightly` नवीनतम नाइटली रिलीज़ है (Git टैग की तरह)
+- `:v` से शुरू होने वाले टैग रिलीज़ दर्शाते हैं
 
-Start the server using: `docker run -p 8080:80 -d linwooddev/butterfly`.
+सर्वर शुरू करने के लिए यह कमांड चलाएँ: `docker run -p 8080:80 -d linwooddev/butterfly`।
 
-### Selfbuilding
+### सोर्स कोड से बिल्ड करें
 
-Clone the repository and run `docker build -t linwood-butterfly .` from its root.
-Start the server using: `docker run -p 8080:80 -d linwood-butterfly`.
+रिपॉज़िटरी क्लोन करें और उसकी रूट डायरेक्टरी से `docker build -t linwood-butterfly .` चलाएँ।
+सर्वर शुरू करने के लिए यह कमांड चलाएँ: `docker run -p 8080:80 -d linwood-butterfly`।

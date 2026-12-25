@@ -1,26 +1,26 @@
 ---
-title: Importing
+title: Импорт
 ---
 
-Butterfly can bring documents and media into an open note. Open **Add** in the document toolbar and choose an item in the **Import** section. The available entries depend on your device; the file picker can offer more formats than the quick entries shown in the catalog.
+В открытую заметку Butterfly можно добавлять документы и медиафайлы. На панели инструментов документа нажмите **Добавить** и выберите нужный пункт в разделе **Импорт**. Доступные варианты зависят от устройства. В окне выбора файла может быть больше форматов, чем в списке быстрых действий каталога.
 
-## Choose a source
+## Выбор источника
 
-- **File** opens the file picker for supported documents and media. You can select multiple images and import them together.
-- **OneNote** selects a `.one` section or `.onepkg` notebook package. See the [OneNote guide](../onenote/) for export steps and conversion limits.
-- **Camera** captures an image on devices that provide a camera.
+- Команда **Файл** открывает окно выбора поддерживаемых документов и медиафайлов. Можно выбрать сразу несколько изображений и импортировать их вместе.
+- **OneNote** позволяет выбрать раздел `.one` или пакет записной книжки `.onepkg`. Порядок экспорта и ограничения преобразования описаны в [руководстве по OneNote](../onenote/).
+- **Камера** позволяет сделать снимок на устройствах с камерой.
 
-The import workflow also supports Butterfly notes (`.bfly` and `.tbfly`), Xournal++ (`.xopp`), Markdown, images, SVG, and PDF. The [storage guide](../storage/#supported-file-types) explains the two Butterfly note formats.
+Также поддерживается импорт заметок Butterfly (`.bfly` и `.tbfly`), файлов Xournal++ (`.xopp`), Markdown, изображений, SVG и PDF. Оба формата заметок Butterfly описаны в [руководстве по хранилищу](../storage/#supported-file-types).
 
-## Place content on the canvas
+## Размещение содержимого на холсте
 
-1. Open the note where you want the content.
-2. Choose **Add → Import**, then select a source and file.
-3. Follow the import dialog. Some formats have additional options before you confirm.
-4. Place or adjust the imported content on the canvas as needed.
+1. Откройте заметку, в которую хотите добавить содержимое.
+2. Выберите **Добавить → Импорт**, затем укажите источник и файл.
+3. Следуйте указаниям в окне импорта. Для некоторых форматов перед подтверждением можно задать дополнительные параметры.
+4. Разместите импортированное содержимое на холсте и при необходимости скорректируйте его.
 
-For repeated imports of the same type, use the pin button beside an import entry in **Add**. The resulting toolbar tool starts that import when used on the canvas, at the position you choose. You can change its import type from the tool properties.
+Если часто импортируете данные одного типа, нажмите кнопку закрепления рядом с нужным пунктом импорта в меню **Добавить**. На панели появится инструмент, который запускает импорт в выбранной точке холста. Тип импорта можно изменить в свойствах инструмента.
 
-When selecting multiple images through **File** or an image import tool, Butterfly arranges them vertically in selection order. Place the group on the canvas in one step; each image remains separately editable afterward.
+Если выбрать несколько изображений через **Файл** или инструмент импорта изображений, Butterfly расположит их друг под другом в порядке выбора. Разместите всю группу на холсте за один раз. После этого каждое изображение можно будет редактировать отдельно.
 
-An imported SVG is placed as an image rather than being converted into separate editable Butterfly shapes. If you need to keep editing the original Butterfly note, import or open a `.bfly` or `.tbfly` file instead. To produce files for another app, see [Exporting](../exporting/).
+Импортированный SVG размещается как единое изображение и не разбивается на отдельные редактируемые фигуры Butterfly. Чтобы продолжить редактирование исходной заметки Butterfly, импортируйте или откройте файл `.bfly` или `.tbfly`. О создании файлов для других приложений читайте в разделе [Экспорт](../exporting/).

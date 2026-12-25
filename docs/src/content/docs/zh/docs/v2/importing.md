@@ -1,26 +1,26 @@
 ---
-title: Importing
+title: 导入
 ---
 
-Butterfly can bring documents and media into an open note. Open **Add** in the document toolbar and choose an item in the **Import** section. The available entries depend on your device; the file picker can offer more formats than the quick entries shown in the catalog.
+Butterfly 可以将文档和媒体导入已打开的笔记。在文档工具栏中打开**添加**，然后选择**导入**下的一项。可用选项因设备而异。文件选择器支持的格式可能比目录中列出的快捷选项更多。
 
-## Choose a source
+## 选择来源
 
-- **File** opens the file picker for supported documents and media. You can select multiple images and import them together.
-- **OneNote** selects a `.one` section or `.onepkg` notebook package. See the [OneNote guide](../onenote/) for export steps and conversion limits.
-- **Camera** captures an image on devices that provide a camera.
+- 选择**文件**可打开文件选择器，选取支持的文档和媒体。可以选择多张图片一起导入。
+- 选择 **OneNote** 可选取 `.one` 分区文件或 `.onepkg` 笔记本包。有关导出步骤和转换限制，请参阅 [OneNote 指南](../onenote/)。
+- 选择**相机**可在配有摄像头的设备上拍照。
 
-The import workflow also supports Butterfly notes (`.bfly` and `.tbfly`), Xournal++ (`.xopp`), Markdown, images, SVG, and PDF. The [storage guide](../storage/#supported-file-types) explains the two Butterfly note formats.
+还支持导入 Butterfly 笔记（`.bfly` 和 `.tbfly`）、Xournal++（`.xopp`）、Markdown、图片、SVG 和 PDF。[存储指南](../storage/#supported-file-types)介绍了两种 Butterfly 笔记格式。
 
-## Place content on the canvas
+## 在画布上放置内容
 
-1. Open the note where you want the content.
-2. Choose **Add → Import**, then select a source and file.
-3. Follow the import dialog. Some formats have additional options before you confirm.
-4. Place or adjust the imported content on the canvas as needed.
+1. 打开要添加内容的笔记。
+2. 选择**添加 → 导入**，然后选择来源和文件。
+3. 按照导入对话框中的提示操作。对于某些格式，可以在确认前设置更多选项。
+4. 根据需要在画布上放置或调整导入的内容。
 
-For repeated imports of the same type, use the pin button beside an import entry in **Add**. The resulting toolbar tool starts that import when used on the canvas, at the position you choose. You can change its import type from the tool properties.
+如果经常导入同一类型的内容，可以点击**添加**中相应导入选项旁的固定按钮。在画布上使用新增的工具栏工具，即可从指定位置开始导入。可以在工具属性中更改导入类型。
 
-When selecting multiple images through **File** or an image import tool, Butterfly arranges them vertically in selection order. Place the group on the canvas in one step; each image remains separately editable afterward.
+通过**文件**或图片导入工具选择多张图片时，Butterfly 会按选择顺序将图片纵向排列。可以一次将整组图片放置在画布上，之后仍能单独编辑每张图片。
 
-An imported SVG is placed as an image rather than being converted into separate editable Butterfly shapes. If you need to keep editing the original Butterfly note, import or open a `.bfly` or `.tbfly` file instead. To produce files for another app, see [Exporting](../exporting/).
+导入的 SVG 会作为一张图片放置在画布上，不会拆分为多个可单独编辑的 Butterfly 形状。如果需要继续编辑原始 Butterfly 笔记，请导入或打开 `.bfly` 或 `.tbfly` 文件。如需生成供其他应用使用的文件，请参阅[导出](../exporting/)。

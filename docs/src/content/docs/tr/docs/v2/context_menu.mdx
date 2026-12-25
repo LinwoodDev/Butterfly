@@ -1,5 +1,5 @@
 ---
-title: Context Menu
+title: Bağlam menüsü
 ---
 
 import {Scissors,
@@ -19,25 +19,25 @@ import {Scissors,
 
 } from "@phosphor-icons/react";
 
-To access the Context menu, right-click a selection or use a [long press](../shortcuts#document-actions).
+Bağlam menüsünü açmak için seçime sağ tıklayın veya [uzun basın](../shortcuts#document-actions).
 
 ## Eylemler
 
-The Context menu contains actions that can be executed on the selected elements. Selections with only one element may have special actions specific to that element.
+Bağlam menüsünde seçili öğeler üzerinde gerçekleştirebileceğiniz işlemler bulunur. Yalnızca bir öğe seçtiğinizde o öğeye özgü işlemler de görünebilir.
 
-* <Scissors className="inline-icon" /> `Cut` - Deletes the selection and adds it to the clipboard.
-* <Copy className="inline-icon" /> `Copy` - Adds the selection to the clipboard.
-* <CopySimple className="inline-icon" /> `Duplicate` - Creates a duplicate version of the selection to place on the canvas.
-* <Trash className="inline-icon" /> `Delete` - Deletes the selection.
-* <Layout className="inline-icon" /> `Arrange` - [Arrange](../layers#arrange) the order in which the selection is rendered relative to the other elements in its [Layer](../layers).
-* <Wrench className="inline-icon" /> `Operations` - Flips the selection vertically or horizontally and provides renderer-specific operations when available.
-* <Faders className="inline-icon" /> `Properties` - Opens the properties view of the selection. Default properties are position, rotation and shear
-* <Folder className="inline-icon" /> `Change collection` - Changes the [Collection](../tools/collection) this selection belongs to. Here you need to enter the name of the (maybe nonexistent) collection.
-* <Stack className="inline-icon" /> `Move to layer` - Changes the [Layer](../layers) this selection belongs to.
-* <Export className="inline-icon" /> `Export` - Exports the selection as an Image, SVG or PDF.
-* <PlusCircle className="inline-icon" /> `Add to pack` - Adds the selection as an asset to a [Pack](../pack/#adding-a-component-into-a-pack)
+* <Scissors className="inline-icon" /> `Kes` — Seçimi siler ve panoya ekler.
+* <Copy className="inline-icon" /> `Kopyala` — Seçimi panoya ekler.
+* <CopySimple className="inline-icon" /> `Çoğalt` — Tuvale yerleştirmek üzere seçimin bir kopyasını oluşturur.
+* <Trash className="inline-icon" /> `Sil` — Seçimi siler.
+* <Layout className="inline-icon" /> `Sırala` — Seçimin aynı [katmandaki](../layers) diğer öğelere göre çizim sırasını [düzenler](../layers#arrange).
+* <Wrench className="inline-icon" /> `İşlemler` — Seçimi dikey veya yatay olarak çevirir ve varsa görüntüleyiciye özgü işlemleri sunar.
+* <Faders className="inline-icon" /> `Özellikler` — Seçimin özelliklerini açar. Varsayılan özellikler konum, döndürme ve eğmedir.
+* <Folder className="inline-icon" /> `Koleksiyonu değiştir` — Seçimin ait olduğu [koleksiyonu](../tools/collection) değiştirir. Buraya bir koleksiyon adı girin. Henüz oluşturulmamış bir koleksiyonun adını da kullanabilirsiniz.
+* <Stack className="inline-icon" /> `Katmana taşı` — Seçimin bulunduğu [katmanı](../layers) değiştirir.
+* <Export className="inline-icon" /> `Dışa aktar` — Seçimi görsel, SVG veya PDF olarak dışa aktarır.
+* <PlusCircle className="inline-icon" /> `Pakete ekle` — Seçimi bir [pakete](../pack/#adding-a-component-into-a-pack) kaynak olarak ekler.
 
-Special actions:
+Özel işlemler:
 
-* <Clipboard className="inline-icon" /> `Paste` - Using long press with the [Select tool](../tools/select) on an empty canvas position pastes the clipboard at that point.
-* <Polygon className="inline-icon" /> `Edit` - Enters edit mode for this specific [Polygon](../tools/polygon)
+* <Clipboard className="inline-icon" /> `Yapıştır` — [Seçim aracıyla](../tools/select) tuvalde boş bir noktaya uzun bastığınızda pano içeriği o noktaya yapıştırılır.
+* <Polygon className="inline-icon" /> `Düzenle` — Bu [çokgen](../tools/polygon) için düzenleme modunu açar.

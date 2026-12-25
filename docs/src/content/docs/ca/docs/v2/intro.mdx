@@ -1,5 +1,5 @@
 ---
-title: Introduction
+title: Introducció
 ---
 
 import {
@@ -22,167 +22,167 @@ import {
 import { Tabs, TabItem } from "@astrojs/starlight/components";
 import logo from "/public/img/logo.svg";
 
-![Banner](/img/banner.png)
+![Bàner](/img/banner.png)
 
 ---
 
-> Welcome to Butterfly, the open-source note app.
+> Et donem la benvinguda a Butterfly, l’aplicació de notes de codi obert.
 
-Butterfly is a note-taking app that aims for a unified experience across all platforms. It provides a simple UI with powerful customization.
+Butterfly és una aplicació per prendre notes que vol oferir una experiència coherent a totes les plataformes. Té una interfície senzilla amb moltes opcions de personalització.
 
-## Getting started
+## Primers passos
 
-> You can use the sidebar to navigate quickly through this wiki.
+> Fes servir la barra lateral per moure’t ràpidament per aquest wiki.
 
-To start working on the app, you have two options:
+Per començar a treballar amb l’aplicació, tens dues opcions:
 
-1. [Download](/downloads) the app version that is appropriate for your platform. Butterfly can run on most mobile, desktop, and web platforms.
-2. Use the [web version](https://web.butterfly.linwood.dev) if you cannot find your platform or if you don't want to install the app. See [here](../storage#web) for information about file storage on the web version.
+1. [Baixa](/downloads) la versió de l’aplicació adequada per a la teva plataforma. Butterfly funciona a la majoria de plataformes mòbils, d’escriptori i web.
+2. Fes servir la [versió web](https://web.butterfly.linwood.dev) si no trobes la teva plataforma o si no vols instal·lar l’aplicació. Consulta [aquí](../storage#web) com es desen els fitxers a la versió web.
 
-> Once you open the app, continue reading.
+> Un cop oberta l’aplicació, continua llegint.
 
-## The Home View
+## Pantalla d’inici
 
-<Tabs syncKey="platform">
+<Tabs syncKey="Plataforma">
   <TabItem label="Escriptori">
 
-    ![Welcome screen](@assets/img/main.png)
-    The top of the screen holds the update banner, a link to this documentation, and the <Gear className="inline-icon" /> Settings button. Finally, to the right of the <Gear className="inline-icon" /> Settings button, you have a drop-down menu for controlling when the update banner will appear (always/never/on updates).
+    ![Pantalla de benvinguda](@assets/img/main.png)
+    A la part superior de la pantalla tens l’avís d’actualització, un enllaç a aquesta documentació i el botó <Gear className="inline-icon" /> Configuració. Finalment, a la dreta del botó <Gear className="inline-icon" /> Configuració tens un menú desplegable per triar quan es mostra l’avís d’actualització (sempre, mai o quan hi hagi actualitzacions).
 
-    The Files section is the main area to the left. Here, you can do the following operations:
-    * Select the display type (<GridFour className="inline-icon" /> Grid or <List className="inline-icon" /> List)
-    * Select the [source storage](../storage) of the files
-    * Sort the display order of the files
-    * Add a folder, file, template, or import files by clicking the <Plus className="inline-icon" /> plus sign
-    * Switch to a different directory by typing in the <Folder className="inline-icon" /> Location field
-    * Search for files
+    La secció Fitxers ocupa l’espai principal de l’esquerra. Aquí pots fer les operacions següents:
+    * Tria el tipus de vista (<GridFour className="inline-icon" /> Quadrícula o <List className="inline-icon" /> Llista)
+    * Tria la [font d’emmagatzematge](../storage) dels fitxers
+    * Ordena els fitxers
+    * Afegeix una carpeta, un fitxer o una plantilla, o importa fitxers fent clic al signe més <Plus className="inline-icon" />
+    * Canvia de directori escrivint al camp <Folder className="inline-icon" /> Ubicació
+    * Cerca fitxers
 
-    Finally, to the right, you have Quickstart. It shows your favorite templates, or the built-in Light and Dark templates when you have not chosen favorites. Use its wrench button to browse and manage templates.
+    Finalment, a la dreta tens l’inici ràpid. Hi veuràs les plantilles preferides o, si no n’has triat cap, les plantilles clara i fosca que s’inclouen amb l’aplicació. Prem el botó de la clau anglesa per explorar i gestionar les plantilles.
 
   </TabItem>
   <TabItem label="Mòbil">
 
-    When opening Butterfly on a mobile device, you will be presented with a screen like this:
-    ![Welcome screen first part](welcome_screen_mobile_1.png)
-    At the top of the screen you will see the release name and a link to the release notes and documentation.
+    Quan obris Butterfly en un dispositiu mòbil, veuràs una pantalla com aquesta:
+    ![Primera part de la pantalla de benvinguda](welcome_screen_mobile_1.png)
+    A la part superior de la pantalla veuràs el nom de la versió i un enllaç a les notes de la versió i a la documentació.
 
-    Below those, you can find Quickstart with your favorite templates, or the built-in Light and Dark templates when you have not chosen favorites. Below the templates, you will see your recent files.
+    A sota trobaràs l’inici ràpid amb les plantilles preferides o, si no n’has triat cap, amb les plantilles clara i fosca que s’inclouen amb l’aplicació. Sota les plantilles veuràs els fitxers recents.
 
-    Clicking on the files tab at the bottom will bring you to the file list:
+    Si prems la pestanya de fitxers de la part inferior, veuràs la llista de fitxers:
     \
-    ![Welcome screen second part](welcome_screen_mobile_2.png)
-    Here, you can do the following operations:
-    * Select the display type (<GridFour className="inline-icon" /> Grid or <List className="inline-icon" /> List)
-    * Reload the file list
-    * Select the [source storage](../storage) of the files
-    * Sort the display order of the files
-    * Add a folder, file, template, or import files by clicking the <Plus className="inline-icon" /> plus sign
-    * Switch to a different directory by typing in the <Folder className="inline-icon" /> Location field
-    * Search for files
+    ![Segona part de la pantalla de benvinguda](welcome_screen_mobile_2.png)
+    Aquí pots fer les operacions següents:
+    * Tria el tipus de vista (<GridFour className="inline-icon" /> Quadrícula o <List className="inline-icon" /> Llista)
+    * Torna a carregar la llista de fitxers
+    * Tria la [font d’emmagatzematge](../storage) dels fitxers
+    * Ordena els fitxers
+    * Afegeix una carpeta, un fitxer o una plantilla, o importa fitxers fent clic al signe més <Plus className="inline-icon" />
+    * Canvia de directori escrivint al camp <Folder className="inline-icon" /> Ubicació
+    * Cerca fitxers
 
   </TabItem>
 </Tabs>
 
-Once you open a document by selecting a template or an existing file, you will get to the **Document View**.
+Quan obris un document seleccionant una plantilla o un fitxer existent, arribaràs a la **vista del document**.
 
-## The Document View
+## Vista del document
 
-![Document View](@assets/img/main.png)
+![Vista del document](@assets/img/main.png)
 
-You can return from the document view to the document list with the back action of your device. As with the home view, the document display changes based on your device.
+Amb l’acció de tornar enrere del dispositiu pots tornar de la vista del document a la llista de documents. Com a la vista d’inici, la presentació del document varia segons el dispositiu.
 
-<Tabs syncKey="platform">
+<Tabs syncKey="Plataforma">
   <TabItem label="Escriptori">
 
-    In the top-left of the screen, you have the file bar:\
-    ![file_bar](document_view_file_bar.png)
+    A la part superior esquerra de la pantalla tens la barra del fitxer:\
+    ![Barra del fitxer](document_view_file_bar.png)
 
-    This holds, from left to right:
+    D’esquerra a dreta, hi trobaràs:
 
-    * The <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly button, which opens the menu.
-    * The Name field, which displays the name of the note. You can rename the note by typing a new name into the field and saving the note.
-    * The <FloppyDisk className="inline-icon" /> Save button. You can enable auto-saving and optionally disable this button by going to Settings → Behaviors → Autosave.
-    * The <MagnifyingGlass className="inline-icon" /> Search button, which allows you to search for elements within the note.
+    * El botó <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly, que obre el menú.
+    * El camp Nom, que mostra el nom de la nota. Per canviar el nom de la nota, escriu el nom nou al camp i desa la nota.
+    * El botó <FloppyDisk className="inline-icon" /> Desa. Pots activar el desament automàtic i, si vols, desactivar aquest botó a Configuració → Comportament → Desament automàtic.
+    * El botó <MagnifyingGlass className="inline-icon" /> Cerca, que et permet cercar elements dins de la nota.
 
   </TabItem>
   <TabItem label="Mòbil">
 
-    At the top of the screen, you have the file bar:\
-    ![file_bar](document_view_file_bar.png)
+    A la part superior de la pantalla tens la barra del fitxer:\
+    ![Barra del fitxer](document_view_file_bar.png)
 
-    This holds, from left to right:
+    D’esquerra a dreta, hi trobaràs:
 
-    * The <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly button, which opens the menu.
-    * The Name field, which displays the name of the note. You can rename the note by typing a new name into the field and saving the note.
-    * The <FloppyDisk className="inline-icon" /> Save button. You can enable auto-saving and optionally disable this button by going to Settings → Behaviors → Autosave.
-    * The <MagnifyingGlass className="inline-icon" /> Search button, which allows you to search for elements within the note.
+    * El botó <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly, que obre el menú.
+    * El camp Nom, que mostra el nom de la nota. Per canviar el nom de la nota, escriu el nom nou al camp i desa la nota.
+    * El botó <FloppyDisk className="inline-icon" /> Desa. Pots activar el desament automàtic i, si vols, desactivar aquest botó a Configuració → Comportament → Desament automàtic.
+    * El botó <MagnifyingGlass className="inline-icon" /> Cerca, que et permet cercar elements dins de la nota.
 
   </TabItem>
 </Tabs>
 
-### The Toolbar
+### Barra d’eines
 
-<Tabs syncKey="platform">
+<Tabs syncKey="Plataforma">
   <TabItem label="Escriptori">
 
-    In the top-right of the screen, you have the toolbar:\
-    ![toolbar](document_view_toolbar.png)
+    A la part superior dreta de la pantalla tens la barra d’eines:\
+    ![Barra d’eines](document_view_toolbar.png)
 
-    By default, this bar has:
+    Per defecte, aquesta barra conté:
 
-    * The [<ScribbleLoop className="inline-icon" /> Lasso Select tool](../tools/select)
-    * The [<Pen className="inline-icon" /> Pen tool](../tools/pen)
-    * The [<Path className="inline-icon" /> Path Erase tool](../tools/eraser)
-    * The [<ArrowCounterClockwise className="inline-icon" /> Undo](../tools/undo) and [<ArrowClockwise className="inline-icon" /> Redo](../tools/redo) buttons
-    * The [<Hand className="inline-icon" /> Hand tool](../tools/hand).
+    * L’[eina <ScribbleLoop className="inline-icon" /> Selecció amb llaç](../tools/select)
+    * L’[eina <Pen className="inline-icon" /> Bolígraf](../tools/pen)
+    * L’[eina <Path className="inline-icon" /> Esborrador de traçats](../tools/eraser)
+    * Els botons [<ArrowCounterClockwise className="inline-icon" /> Desfés](../tools/undo) i [<ArrowClockwise className="inline-icon" /> Refés](../tools/redo)
+    * L’[eina <Hand className="inline-icon" /> Mà](../tools/hand).
 
-    Then you have the <Plus className="inline-icon" /> button to add elements to the tool bar, the <Wrench className="inline-icon" /> button to configure the document, and finally the <Lock className="inline-icon" /> tool to lock the zoom and/or the position of the screen. If some of the elements on the toolbar are not visible to you, click and drag (or swipe) left or right to reveal further tools.
+    Després tens el botó <Plus className="inline-icon" /> per afegir elements a la barra d’eines, el botó <Wrench className="inline-icon" /> per configurar el document i, finalment, l’eina <Lock className="inline-icon" /> per bloquejar el zoom, la posició de la pantalla o totes dues coses. Si no veus tots els elements de la barra d’eines, fes clic i arrossega cap a l’esquerra o la dreta, o llisca el dit en una d’aquestes direccions per veure més eines.
 
   </TabItem>
   <TabItem label="Mòbil">
 
-    At the bottom of the screen, you have the toolbar:\
-    ![toolbar](document_view_toolbar.png)
+    A la part inferior de la pantalla tens la barra d’eines:\
+    ![Barra d’eines](document_view_toolbar.png)
 
-    By default, this bar has:
+    Per defecte, aquesta barra conté:
 
-    * The [<ScribbleLoop className="inline-icon" /> Lasso Select tool](../tools/select)
-    * The [<Pen className="inline-icon" /> Pen tool](../tools/pen)
-    * The [<Path className="inline-icon" /> Path Erase tool](../tools/eraser)
-    * The [<ArrowCounterClockwise className="inline-icon" /> Undo](../tools/undo) and [<ArrowClockwise className="inline-icon" /> Redo](../tools/redo) buttons
-    * The [<Hand className="inline-icon" /> Hand tool](../tools/hand).
+    * L’[eina <ScribbleLoop className="inline-icon" /> Selecció amb llaç](../tools/select)
+    * L’[eina <Pen className="inline-icon" /> Bolígraf](../tools/pen)
+    * L’[eina <Path className="inline-icon" /> Esborrador de traçats](../tools/eraser)
+    * Els botons [<ArrowCounterClockwise className="inline-icon" /> Desfés](../tools/undo) i [<ArrowClockwise className="inline-icon" /> Refés](../tools/redo)
+    * L’[eina <Hand className="inline-icon" /> Mà](../tools/hand).
 
-    Then you have the <Plus className="inline-icon" /> button to add elements to the tool bar, the <Wrench className="inline-icon" /> button to configure the document, and finally the <Lock className="inline-icon" /> tool to lock the zoom and/or the position of the screen. If some of the elements on the toolbar are not visible to you, swipe left or right to reveal further tools.
+    Després tens el botó <Plus className="inline-icon" /> per afegir elements a la barra d’eines, el botó <Wrench className="inline-icon" /> per configurar el document i, finalment, l’eina <Lock className="inline-icon" /> per bloquejar el zoom, la posició de la pantalla o totes dues coses. Si no veus tots els elements de la barra d’eines, llisca el dit cap a l’esquerra o la dreta per veure més eines.
 
   </TabItem>
 </Tabs>
 
-#### Customizing the Toolbar \{#customizing-the-toolbar}
+#### Personalització de la barra d’eines \{#customizing-the-toolbar\}
 
-<Tabs syncKey="platform">
+<Tabs syncKey="Plataforma">
   <TabItem label="Escriptori">
 
-    To add more tools to the toolbar, click the <Plus className="inline-icon" /> Add button. In the Add menu, you can use the search bar or filters to find the tool you are looking for. For more information, see [Add](../add).
+    Per afegir més eines a la barra, fes clic al botó <Plus className="inline-icon" /> Afegeix. Al menú Afegeix, pots fer servir la barra de cerca o els filtres per trobar l’eina que busques. Per a més informació, consulta [Afegeix](../add).
 
-    To reorder the tools on your toolbar, first select a tool and then click-and-drag it to a new position. Some input methods have shortcuts to quickly switch to tools based on their position on the toolbar, which can be [configured](../shortcuts#tool-activators).
+    Per canviar l’ordre de les eines a la barra, selecciona una eina, fes-hi clic i arrossega-la fins a la posició nova. Alguns mètodes d’entrada tenen dreceres [configurables](../shortcuts#tool-activators) per canviar ràpidament d’eina segons la posició que ocupa a la barra.
 
-    Many tools have a configuration menu, which allows you to change settings about how the tool behaves. To open this menu, first select a tool in the toolbar and then click it again.
+    Moltes eines tenen un menú de configuració que permet canviar-ne el comportament. Per obrir aquest menú, selecciona una eina a la barra i torna-hi a fer clic.
 
   </TabItem>
   <TabItem label="Mòbil">
 
-    To add more tools to the toolbar, tap the <Plus className="inline-icon" /> Add button. In the Add menu, you can use the search bar or filters to find the tool you are looking for. For more information, see [Add](../add).
+    Per afegir més eines a la barra, toca el botó <Plus className="inline-icon" /> Afegeix. Al menú Afegeix, pots fer servir la barra de cerca o els filtres per trobar l’eina que busques. Per a més informació, consulta [Afegeix](../add).
 
-    To reorder the tools on your toolbar, first select a tool and then long-tap and drag it to a new position. Some input methods have shortcuts to quickly switch to tools based on their position on the toolbar, which can be [configured](../shortcuts#tool-activators).
+    Per canviar l’ordre de les eines a la barra, selecciona una eina, mantén-la premuda i arrossega-la fins a la posició nova. Alguns mètodes d’entrada tenen dreceres [configurables](../shortcuts#tool-activators) per canviar ràpidament d’eina segons la posició que ocupa a la barra.
 
-    Many tools have a configuration menu, which allows you to change settings about how the tool behaves. To open this menu, first select a tool in the toolbar and then tap it again.
+    Moltes eines tenen un menú de configuració que permet canviar-ne el comportament. Per obrir aquest menú, selecciona una eina a la barra i torna-la a tocar.
 
   </TabItem>
 </Tabs>
 
-## What to do next
+## Passos següents
 
-* [Add tools and imports](../add/) to customize the toolbar.
-* [Import a document or image](../importing/) into your note.
-* [Organize pages](../pages/) or create [areas](../areas/) within a page.
-* [Export your work](../exporting/) as a Butterfly file, image, SVG, PDF, or Xournal++ file.
+* [Afegeix eines i opcions d’importació](../add/) per personalitzar la barra d’eines.
+* [Importa un document o una imatge](../importing/) a la nota.
+* [Organitza les pàgines](../pages/) o crea [àrees](../areas/) dins d’una pàgina.
+* [Exporta la feina](../exporting/) com a fitxer de Butterfly, imatge, SVG, PDF o fitxer de Xournal++.

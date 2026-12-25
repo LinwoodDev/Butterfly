@@ -1,26 +1,25 @@
 ---
-title: Laser tool
+title: 激光笔工具
 ---
 
-With this tool you can draw on this paper temporarily. 一段时间后，抽取消失了。
-Add a new drawing to the paper to cancel the previous laser stroke.
+使用此工具可以在纸上临时绘制。一段时间后，抽取消失了。在纸上重新绘制即可清除上一次的激光笔迹。
 
-For marks that should remain in the document, use the [Pen tool](../pen/) instead.
+要在文档中保留笔迹，请使用[笔工具](../pen/)。
 
 ## 配置
 
-|     属性 |         默认设置        | 描述                                                                                                                    |
-| -----: | :-----------------: | :-------------------------------------------------------------------------------------------------------------------- |
-|     颜色 |         红色的         | The color that will be drawn.                                                                         |
-|   笔画宽度 |          5          | The width of the stroke.                                                                              |
-|     细化 | 0.4 | The effect of pressure on the stroke size. Set it to `0` for a constant stroke width. |
-|     期限 |          5          | The duration in seconds that the drawing will stay visible.                                           |
-| 隐藏持续时间 | 0.5 | How long the laser stroke takes to disappear.                                                         |
-|     动画 |         Fade        | The animation used when the laser stroke disappears.                                                  |
+|     属性 |         默认设置        | 描述                           |
+| -----: | :-----------------: | :--------------------------- |
+|     颜色 |         红色的         | 绘制时使用的颜色。                    |
+|   笔画宽度 |          5          | 笔画宽度.        |
+|     细化 | 0.4 | 压力对笔画粗细的影响。设为 `0` 可保持笔画宽度不变。 |
+|     期限 |          5          | 笔迹保持可见的时长，单位为秒。              |
+| 隐藏持续时间 | 0.5 | 激光笔迹消失所需的时间。                 |
+|     动画 |          淡出         | 激光笔迹消失时的动画。                  |
 
-## Animation modes
+## 动画模式
 
-| Mode | 描述                                                                  |
-| ---: | :------------------------------------------------------------------ |
-| Fade | The stroke fades out after the duration has passed. |
-|   路径 | The stroke disappears along the drawn path.         |
+| 模式 | 描述              |
+| -: | :-------------- |
+| 淡出 | 达到指定时长后，笔迹逐渐淡出。 |
+| 路径 | 笔迹沿绘制路径逐渐消失。    |

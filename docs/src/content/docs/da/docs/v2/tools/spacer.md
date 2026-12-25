@@ -1,11 +1,11 @@
 ---
-title: Spacer tool
+title: Mellemrum
 ---
 
-With this tool you can add space between elements by dragging where you want to add space. Note that [Areas](../../areas) are not affected by this tool. Only their content is.
+Træk dér, hvor du vil indsætte mellemrum mellem elementer. Værktøjet påvirker ikke selve [områderne](../../areas). Kun indholdet ændres.
 
 ## Konfiguration
 
-| Egenskab | Standard   | Varebeskrivelse                                                                |
-| -------- | ---------- | ------------------------------------------------------------------------------ |
-| Retning  | Horisontal | Choose whether the tool adds space horizontally or vertically. |
+| Egenskab | Standard   | Varebeskrivelse                                                              |
+| -------- | ---------- | ---------------------------------------------------------------------------- |
+| Retning  | Horisontal | Vælg, om værktøjet indsætter mellemrum vandret eller lodret. |

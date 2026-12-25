@@ -10,6 +10,6 @@ Możesz uruchomić aplikację argumentami.
 
 ## Opcje
 
-|          Opcja | Opis                                                                                     |
-| -------------: | :--------------------------------------------------------------------------------------- |
-| `--path`, `-p` | Wybierz katalog danych, w którym przechowywane są wszystkie dane Motyla. |
+|          Opcja | Opis                                                                                             |
+| -------------: | :----------------------------------------------------------------------------------------------- |
+| `--path`, `-p` | Wybierz katalog, w którym będą przechowywane wszystkie dane aplikacji Butterfly. |

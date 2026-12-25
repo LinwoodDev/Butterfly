@@ -1,37 +1,36 @@
 ---
-title: Select tool
+title: Selecteren
 ---
 
-Use the Select tool to choose one or more canvas elements, then move, resize, or open their [Context menu](../../context_menu). Choose **Rectangle** mode to drag a rectangular selection region or **Lasso** mode to draw around irregular content.
+Kies met Selecteren een of meer elementen. Verplaats ze, pas hun grootte aan of open het [contextmenu](../../context_menu). Sleep in de modus **Rechthoek** om een rechthoekig gebied te selecteren of teken met **Lasso** om onregelmatige vormen heen.
 
-After selecting an element, open its properties to edit values such as position and rotation. The context menu offers clipboard, arranging, layer, collection, and export actions. If you long press an empty part of the canvas, you can paste clipboard content at that position.
+Open de eigenschappen van een geselecteerd element om bijvoorbeeld de positie of draaihoek te wijzigen. Het contextmenu biedt acties voor het klembord, de volgorde, lagen, verzamelingen en export. Houd een lege plek op het canvas ingedrukt om de inhoud van het klembord daar te plakken.
 
 ## Configuratie
 
-| Eigenschap            |    Standaard   | Beschrijving                                                                                                |
-| --------------------- | :------------: | ----------------------------------------------------------------------------------------------------------- |
-| Mode                  |    Rechthoek   | Mode of selection. Valid are Rectangle and Lasso                                            |
-| Hit mode              | Touch anywhere | [Hit shapes mode](#hit-mode)                                                                                |
-| Proportioneel formaat |        —       | Expand this section to choose which parts of selected elements should scale proportionally. |
+| Eigenschap            |    Standaard    | Beschrijving                                                                                                       |
+| --------------------- | :-------------: | ------------------------------------------------------------------------------------------------------------------ |
+| Modus                 |    Rechthoek    | Selectiemodus. Kies Rechthoek of Lasso                                                             |
+| Aanraakdetectie       | Ergens aanraken | [Selectiestand voor vormen](#hit-mode)                                                                             |
+| Proportioneel formaat |        —        | Klap dit gedeelte uit om te kiezen welke onderdelen van geselecteerde elementen evenredig schalen. |
 
-The **Proportional resizing** section contains two independent options:
+**Evenredig schalen** bevat twee onafhankelijke opties:
 
-| Optie                             | Standaard | Beschrijving                                                                                                                 |
-| --------------------------------- | :-------: | ---------------------------------------------------------------------------------------------------------------------------- |
-| Hoogte-breedteverhouding behouden |    UIT    | Preserve the selected elements' proportions when resizing. Hold Shift to constrain when off. |
-| Schaal lijndikte                  |    UIT    | Scale the width of element strokes proportionally when resizing.                                             |
+| Optie                             | Standaard | Beschrijving                                                                                                                                                                      |
+| --------------------------------- | :-------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Hoogte-breedteverhouding behouden |    Uit    | Behoud de verhoudingen van geselecteerde elementen tijdens het schalen. Als dit uitstaat, houd je Shift ingedrukt om de verhoudingen te behouden. |
+| Lijndiktes meeschalen             |    Uit    | Schaal de lijndikte evenredig met de elementen.                                                                                                                   |
 
-The lock control in the selection outline constrains movement only. It does not affect aspect-ratio preservation.
+Het slot op het selectiekader beperkt alleen de verplaatsing. Het heeft geen invloed op het behouden van verhoudingen.
 
-### Hit mode {#hit-mode}
+### Aanraakdetectie {#hit-mode}
 
-Defines which part of an element needs to be touched for it to be selected.
+Bepaalt welk deel van een element je moet aanraken om het te selecteren.
 
-Note that Touch edges and Touch anywhere are only relevant for [shapes](../shape)
-and [polygons](../polygon).
+Randen aanraken en Ergens aanraken gelden alleen voor [vormen](../shape) en [veelhoeken](../polygon).
 
-|                                  Mode | Beschrijving                                                                                |
-| ------------------------------------: | :------------------------------------------------------------------------------------------ |
-|                        Full Selection | The selected area needs to fully enclose the element.                       |
-| Selecteer bij het aanraken van randen | The shape will be selected when the selected area intersects any edge.      |
-|         Selecteer bij aanraken overal | The shape will be selected when any part of it is inside the selected area. |
+|                                 Modus | Beschrijving                                                                                    |
+| ------------------------------------: | :---------------------------------------------------------------------------------------------- |
+|                    Volledige selectie | Het element moet volledig binnen de selectie vallen.                            |
+| Selecteer bij het aanraken van randen | De vorm wordt geselecteerd zodra het selectiegebied een rand raakt.             |
+|         Selecteer bij aanraken overal | De vorm wordt geselecteerd zodra een deel ervan binnen het selectiegebied valt. |

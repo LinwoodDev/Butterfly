@@ -1,22 +1,23 @@
 ---
-title: Nightly Builds
+title: Noćna izdanja
 ---
 
 :::warning
 
-Do not use the nightly version of Butterfly for production.
+Ne koristite noćnu verziju aplikacije Butterfly u produkciji.
 
 :::
 
-Nightly builds are designed to give you the option to test the latest version and get the newest features and give feedback.
+Noćna izdanja omogućavaju vam da isprobate najnoviju verziju i njene nove funkcije
+i podelite utiske.
 
-## Get the builds
+## Preuzmite izdanja
 
-Go to the download pages of your platform.
-All nightly builds get also published as pre-release on github.
+Otvorite stranicu za preuzimanje za svoju platformu.
+Sve noćne verzije objavljuju se i kao preliminarna izdanja na GitHub-u.
 
 ## Eksperimenti
 
-Experiments are features that are not ready for production yet.
-Default they are disabled. You can enable them in the settings under `Experiments`.
-This tab is only visible in the nightly version.
+Eksperimenti su funkcije koje još nisu spremne za produkciju.
+Podrazumevano su isključene. Možete ih uključiti u podešavanjima na kartici `Eksperimenti`.
+Ova kartica je vidljiva samo u noćnoj verziji.

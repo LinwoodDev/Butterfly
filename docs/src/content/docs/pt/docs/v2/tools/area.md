@@ -1,10 +1,10 @@
 ---
-title: Area tool
+title: Ferramenta «Área»
 ---
 
-The area tool allows you to create, edit and remove areas.
+A ferramenta Área permite criar, editar e remover áreas.
 
-For an overview of how areas work, see [Areas](../../areas).
+Para entender como funcionam as áreas, consulte [Áreas](../../areas).
 
 ## Ações
 
@@ -14,19 +14,19 @@ For an overview of how areas work, see [Areas](../../areas).
 |             Clique do meio            |    Dois dedos   |      Mover tela     |
 |             Clique direito            |   Toque longo   |     Editar área     |
 
-## Configuration {#configuration}
+## Configurações {#configuration}
 
-|         Propriedade |    Padrão    | Descrição                                                                                                                                                                                                                                                                                                                                                                                                        |
-| ------------------: | :----------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|     Pergunte o nome |     Falso    | Whether a name prompt will appear before creation.                                                                                                                                                                                                                                                                                                                                               |
-|                 Cor | Não definido | Optional color used to display the area.                                                                                                                                                                                                                                                                                                                                                         |
-|       Predefinições |     none     | Size and aspect ratio presets in the area size controls.                                                                                                                                                                                                                                                                                                                                         |
-|             Largura |      `0`     | The fixed width for new areas. If set to `0`, this setting will be ignored.                                                                                                                                                                                                                                                                                                      |
-|              Altura |      `0`     | The fixed height for new areas. If set to `0`, this setting will be ignored.                                                                                                                                                                                                                                                                                                     |
-| Proporção da imagem |      `0`     | The fixed aspect ratio for new areas. Select a preset from the segmented control or enter a custom value in the input field. An aspect ratio is defined as width / height, so values less than `1` will be taller than they are wide, and values greater than `1` will be wider than they are tall. If set to `0`, this setting will be ignored. |
+|         Propriedade |    Padrão    | Descrição                                                                                                                                                                                                                                                                                                                                                                                            |
+| ------------------: | :----------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|     Pergunte o nome |     false    | Indica se é pedido um nome antes da criação.                                                                                                                                                                                                                                                                                                                                         |
+|                 Cor | Não definido | Cor opcional para mostrar a área.                                                                                                                                                                                                                                                                                                                                                    |
+|       Predefinições |    nenhum    | Predefinições de tamanho e proporção nos controlos de tamanho da área.                                                                                                                                                                                                                                                                                                               |
+|             Largura |      `0`     | Largura fixa das novas áreas. O valor `0` desativa esta opção.                                                                                                                                                                                                                                                                                                       |
+|              Altura |      `0`     | Altura fixa das novas áreas. O valor `0` desativa esta opção.                                                                                                                                                                                                                                                                                                        |
+| Proporção da imagem |      `0`     | Proporção fixa das novas áreas. Escolha uma predefinição no controlo segmentado ou introduza um valor personalizado no campo. A proporção é a largura dividida pela altura. Abaixo de `1`, a área é mais alta do que larga. Acima de `1`, é mais larga do que alta. O valor `0` desativa esta opção. |
 
 Existem três predefinições da relação de aspectos:
 
 - Quadrado (1:1)
-- Page portrait (1/sqrt(2)) - This is the default aspect ratio of an A4 page in portrait mode.
-- Page landscape (sqrt(2)) - This is the default aspect ratio of an A4 page in landscape mode.
+- Página vertical (1/sqrt(2)) – proporção predefinida de uma página A4 na vertical.
+- Página horizontal (sqrt(2)) – proporção predefinida de uma página A4 na horizontal.

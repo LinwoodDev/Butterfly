@@ -1,27 +1,21 @@
 ---
-title: Embedding example
+title: Ví dụ về cách nhúng
 tableOfContents: false
 ---
 
 import EmbedMessagingExample from "@components/EmbedMessagingExample.astro";
 
-This page demonstrates the Butterfly embed message bridge. Use the buttons to
-send `postMessage` requests to the iframe, then watch the replies from Butterfly
-appear in the message log. Document byte responses are offered as `.bfly`
-downloads instead of being printed into the page. The render panel can export
-the current canvas view, start at the document origin, or use a custom camera
-position. PNG and SVG share the same size, scale, rotation, padding, and
-background controls.
+Trang này minh họa cách trao đổi thông điệp với Butterfly được nhúng. Dùng các nút để gửi yêu cầu `postMessage` đến iframe rồi xem phản hồi từ Butterfly trong nhật ký thông điệp. Khi phản hồi chứa dữ liệu byte của tài liệu, bạn có thể tải xuống dưới dạng tệp `.bfly` thay vì xem dữ liệu in trên trang. Bảng kết xuất cho phép xuất khung nhìn vùng vẽ hiện tại, bắt đầu từ gốc tọa độ của tài liệu hoặc dùng vị trí máy ảnh tùy chỉnh. PNG và SVG dùng chung các tùy chọn về kích thước, tỉ lệ, góc xoay, phần đệm và nền.
 
 <EmbedMessagingExample />
 
-The parent page sends messages with this shape:
+Trang cha gửi thông điệp theo cấu trúc sau.
 
 ```javascript
 iframe.contentWindow.postMessage({ type, message }, butterflyOrigin);
 ```
 
-Butterfly sends responses and events back with the same shape:
+Butterfly gửi lại phản hồi và sự kiện theo cùng cấu trúc.
 
 ```javascript
 window.addEventListener('message', (event) => {

@@ -1,5 +1,5 @@
 ---
-title: Hand tool
+title: Ferramenta «Mão»
 ---
 
-With this tool you can move on the page.
+Esta ferramenta permite deslocar a vista pela página.

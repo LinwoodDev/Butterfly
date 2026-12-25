@@ -1,13 +1,13 @@
 ---
-title: Redo tool
+title: Gjenta
 ---
 
-:::note[⚡ Action tool]
+:::note[⚡ Handlingsverktøy]
 
-This is a special action tool.
-It can't be selected and will run the action immediately when you click on it.
+Dette er et spesielt handlingsverktøy.
+Det kan ikke velges og utfører handlingen med én gang du klikker på det.
 
 :::
 
-When clicking on this tool you can redo your last action.
-See the [undo tool](../undo) for undoing your last action.
+Klikk på verktøyet for å gjenta handlingen du sist angret.
+Se [Angre](../undo) for å angre den siste handlingen.

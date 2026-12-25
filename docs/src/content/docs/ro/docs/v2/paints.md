@@ -1,59 +1,59 @@
 ---
-title: Paints
+title: Contururi și umpleri
 ---
 
-Paint controls how a stroke or fill appears. The [Pen](../tools/pen/), [Shape](../tools/shape/), and [Polygon](../tools/polygon/) tools offer paint settings for their stroke and, where applicable, their fill. Open the tool's properties and choose Solid color, Gradient, Image, or SVG in the paint control.
+Stilul de colorare stabilește aspectul unui contur sau al unei umpluturi. Uneltele [Stilou](../tools/pen/), [Formă](../tools/shape/) și [Poligon](../tools/polygon/) oferă setări de colorare pentru contur și, după caz, pentru umplutură. Deschide proprietățile uneltei și alege Culoare uniformă, Gradient, Imagine sau SVG din selectorul stilului de colorare.
 
-## Solid color {#solid-color}
+## Culoare solidă {#solid-color}
 
-Use one color throughout the stroke or fill. Select it with the [color picker](../colors/). A transparent solid color is the initial fill for tools that can enclose an area.
+Folosește o singură culoare pentru întregul contur sau pentru întreaga umplutură. Alege-o cu [selectorul de culori](../colors/). Uneltele care pot închide o zonă folosesc inițial o umplutură de culoare uniformă transparentă.
 
-| Proprietate | Implicit                                 | Descriere                                                                                               |
-| ----------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| Culoare     | Black for strokes; transparent for fills | Color of the painted region.                                                            |
-| Alfa        | 255 for strokes; 0 for fills             | Opacity from transparent (`0`) to opaque (`255`). |
-| Blur        | 0                                        | Softens the edge of the painted region.                                                 |
+| Proprietate | Implicit                                             | Descriere                                                                                                  |
+| ----------- | ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Culoare     | Negru pentru contururi, transparent pentru umpluturi | Culoarea regiunii colorate.                                                                |
+| Alfa        | 255 pentru contururi, 0 pentru umpluturi             | Opacitatea, de la transparent (`0`) la opac (`255`). |
+| Estompare   | 0                                                    | Estompează marginea regiunii colorate.                                                     |
 
 ## Gradient
 
-Blend between color stops using a linear or radial layout. When you switch an existing paint to a gradient, its first stop uses the current color and alpha. The overall **Alpha** slider changes the alpha of every stop; you can also edit stops individually.
+Creează o tranziție între punctele de culoare pe o axă liniară sau radială. Când treci de la un stil existent la un gradient, primul punct preia culoarea și valoarea alfa curente. Glisorul general **Alfa** schimbă valoarea alfa a tuturor punctelor. Poți edita și fiecare punct separat.
 
-| Proprietate    | Implicit                                                              | Descriere                                                                                                                       |
-| -------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Oprire culoare | Black at `0`; white at `1`                                            | Each stop has an offset, color, and alpha value. The offset determines where the color appears. |
-| Alfa           | 255 for a new opaque stroke; 0 when converted from a transparent fill | Changes the opacity of all stops, from `0` to `255`.                                                            |
-| Blur           | `0`                                                                   | Softens the painted edge.                                                                                       |
+| Proprietate       | Implicit                                                                  | Descriere                                                                                                                            |
+| ----------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Puncte de culoare | Negru la `0`, alb la `1`                                                  | Fiecare punct are un decalaj, o culoare și o valoare alfa. Decalajul stabilește unde apare culoarea. |
+| Alfa              | 255 pentru un contur opac nou, 0 la conversia unei umpluturi transparente | Modifică opacitatea tuturor punctelor, de la `0` la `255`.                                                           |
+| Estompare         | `0`                                                                       | Estompează marginea colorată.                                                                                        |
 
-### Linear gradient
+### Gradient liniar
 
-The start and end positions define the gradient axis. Coordinates are relative to the painted element: `(0, 0)` is its top left and `(1, 1)` its bottom right.
+Pozițiile inițială și finală definesc axa gradientului. Coordonatele sunt relative la elementul colorat. `(0, 0)` este colțul din stânga sus, iar `(1, 1)` cel din dreapta jos.
 
-| Proprietate | Implicit | Descriere                                   |
-| ----------- | -------- | ------------------------------------------- |
-| Pornire     | `(0, 0)` | Start of the gradient axis. |
-| Sfârșit     | `(1, 0)` | End of the gradient axis.   |
+| Proprietate | Implicit | Descriere                                    |
+| ----------- | -------- | -------------------------------------------- |
+| Pornire     | `(0, 0)` | Începutul axei gradientului. |
+| Sfârșit     | `(1, 0)` | Sfârșitul axei gradientului. |
 
-### Radial gradient
+### Gradient radial
 
-A radial gradient spreads from an inner point toward an outer circle. Positions are relative to the painted element; radii are relative to half the diagonal of its bounds.
+Un gradient radial se extinde de la un punct interior spre un cerc exterior. Pozițiile sunt relative la elementul colorat, iar razele la jumătate din diagonala dreptunghiului care îl delimitează.
 
-| Proprietate  | Implicit             | Descriere                                                                     |
-| ------------ | -------------------- | ----------------------------------------------------------------------------- |
-| Centru       | `(0.5, 0.5)`         | Center of the outer circle, relative to the element bounds.   |
-| Radius       | `0.5`                | Radius of the outer circle.                                   |
-| Punct focal  | Off; uses the center | Enable to move the inner starting point away from the center. |
-| Focal radius | `0`                  | Radius of the inner circle when the focal point is enabled.   |
+| Proprietate | Implicit                         | Descriere                                                                                    |
+| ----------- | -------------------------------- | -------------------------------------------------------------------------------------------- |
+| Centru      | `(0.5, 0.5)`                     | Centrul cercului exterior, în raport cu limitele elementului.                |
+| Rază        | `0.5`                            | Raza cercului exterior.                                                      |
+| Punct focal | Dezactivat, se folosește centrul | Activează opțiunea pentru a îndepărta punctul interior de pornire de centru. |
+| Rază focală | `0`                              | Raza cercului interior când punctul focal este activat.                      |
 
-## Image and SVG paint
+## Colorare cu o imagine sau un SVG
 
-Use an imported raster image or SVG as the paint source. Select **Image** or **SVG**, then use **Import** in the paint controls to choose a file. The source is stored with the document.
+Folosește ca sursă de colorare o imagine raster sau un fișier SVG importat. Selectează **Imagine** sau **SVG**, apoi folosește **Importă** din comenzile de colorare pentru a alege un fișier. Sursa se stochează împreună cu documentul.
 
-| Proprietate | Implicit | Descriere                                                                                      |
-| ----------- | -------- | ---------------------------------------------------------------------------------------------- |
-| Sursa       | Niciunul | Image or SVG to use in the painted region.                                     |
-| Tint        | White    | Color filter. White at full alpha preserves the source colors. |
-| Alfa        | 255      | Opacity of the tinted source, from `0` to `255`.                               |
-| Scala       | `0.25`   | Size of the source pattern in the painted region.                              |
-| Blur        | `0`      | Softens the painted edge.                                                      |
+| Proprietate | Implicit | Descriere                                                                                               |
+| ----------- | -------- | ------------------------------------------------------------------------------------------------------- |
+| Sursa       | Niciunul | Imaginea sau fișierul SVG de folosit în regiunea colorată.                              |
+| Nuanță      | Alb      | Filtru de culoare. Albul la opacitate maximă păstrează culorile sursei. |
+| Alfa        | 255      | Opacitatea sursei nuanțate, de la `0` la `255`.                                         |
+| Scară       | `0.25`   | Dimensiunea modelului sursă în regiunea colorată.                                       |
+| Estompare   | `0`      | Estompează marginea colorată.                                                           |
 
-To place an image or SVG as a separate canvas element, see [Importing](../importing/). To cover a rectangular area with a ruled or dotted pattern, use the [Texture tool](../tools/texture/). Page-wide patterns are configured under [Background](../background/).
+Pentru a plasa o imagine sau un SVG ca element separat pe pânză, consultă [Importul](../importing/). Pentru a acoperi o zonă dreptunghiulară cu un model de linii sau puncte, folosește [unealta Textură](../tools/texture/). Modelele pentru întreaga pagină se configurează în [Fundal](../background/).

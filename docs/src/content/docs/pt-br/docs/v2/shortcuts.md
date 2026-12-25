@@ -2,210 +2,205 @@
 title: Atalhos
 ---
 
-Shortcuts are a way to map specific inputs to an action that influences the editor.
+Os atalhos associam entradas específicas a ações no editor.
 
-## Configure shortcuts {#configure}
+## Configurar atalhos {#configure}
 
-To begin, go to `Settings` → `Inputs` and then select the input method you want to configure, such
-as `Mouse`, `Touch`, `Keyboard` or `Stylus`. You will be presented with a list of configurable inputs
-and the actions they are currently mapped to.
+Abra `Configurações` → `Entradas` e escolha o método a configurar, como `Mouse`, `Toque`, `Teclado` ou `Caneta digital`. A lista mostra as entradas configuráveis e as ações atualmente associadas.
 
-These actions are divided into [tool activators](#tool-activators)
-and [document actions](#document-actions).
+Essas ações se dividem em [ativadores de ferramentas](#tool-activators) e [ações do documento](#document-actions).
 
-**Note:** Assigning a double- or triple-tap shortcut buffers normal pointer input
-for the corresponding mouse button, touch input, or stylus input. A short single
-tap is released after a 500 ms wait following release. Moving more than 18 logical
-pixels from the initial position releases the buffered input immediately, so
-drawing does not have to wait for the tap timeout. Set both shortcuts for that
-input to `None` to remove this buffering. Keyboard hold shortcuts and two- or
-three-finger tap shortcuts do not enable it.
+**Nota:** atribuir um atalho ao toque duplo ou triplo retém temporariamente a entrada normal do botão do mouse, do toque ou da caneta correspondente. Um único toque curto é processado 500 ms depois de soltar. Um movimento superior a 18 pixels lógicos desde a posição inicial libera a entrada de imediato, sem atrasar o desenho. Defina ambos os atalhos dessa entrada como `Nenhum` para eliminar a espera. Os atalhos de pressão prolongada de teclas e de toque com dois ou três dedos não ativam esta espera.
 
-## Tool activators {#tool-activators}
+## Ativação de ferramentas {#tool-activators}
 
-You can customize your controls by changing which tools your inputs map to.
+Personalize os controles atribuindo ferramentas a cada entrada.
 
-**Note:** Tool activators will be ignored while certain tools are selected, such as the Select tool,
-the Label tool, and the Area tool.
+**Nota:** os ativadores são ignorados quando certas ferramentas estão selecionadas, como Seleção, Rótulo e Área.
 
-- `None`: Nothing will happen when using this input.
-- `Active Tool`: The input will act as the currently selected tool on the toolbar.
-- `Hand Tool`: The input will use the hand tool as a [temporary tool](../tools#temporary-tools),
-  allowing you to move around the canvas.
-- `Presets`: Choose a tool preset from a core or user pack to use as a
-  [temporary tool](../tools#temporary-tools), independently of the toolbar. Shortcut labels show the tool name followed by the pack name. Settings
-  store only the pack and preset path, so updates to the preset also apply to the input.
-- `Specific Tool on Toolbar`: The input will use the specified tool on the toolbar as
-  a [temporary tool](../tools#temporary-tools), based on the position you specify. Positions are
-  counted
-  starting from the left, so if you specify position `1`, the first tool on the left will be
-  selected. See the screenshot below for an example of how position numbers are counted. For
-  information about how to reorder your tools,
-  see [Customizing the Toolbar](../intro/#customizing-the-toolbar).
+- `Nenhum`: nada acontece.
+- `Ferramenta ativa`: a entrada usa a ferramenta selecionada na barra de ferramentas.
+- `Mão`: usa a mão como [ferramenta temporária](../tools#temporary-tools) para navegar pela tela.
+- `Predefinições`: escolha uma predefinição de um pacote integrado ou do usuário como [ferramenta temporária](../tools#temporary-tools), independentemente da barra. Os atalhos mostram o nome da ferramenta seguido do nome do pacote. As configurações salvam apenas o caminho do pacote e da predefinição, por isso as alterações também se aplicam à entrada.
+- `Ferramenta específica da barra`: usa a ferramenta na posição indicada da barra como [ferramenta temporária](../tools#temporary-tools). As posições são contadas da esquerda para a direita. A posição `1` seleciona a primeira ferramenta à esquerda. A captura de tela abaixo mostra como as posições são numeradas. Para reordenar as ferramentas, consulte [Personalizar a barra de ferramentas](../intro/#customizing-the-toolbar).
 
-![toolbar numbered](toolbar_numbered.png)
+![Barra de ferramentas numerada](toolbar_numbered.png)
 
-## Document actions {#document-actions}
+## Ações do documento {#document-actions}
 
-- `None`: Nothing happens
-- `Long press`: Opens the [Context menu](../context_menu)
-- `Search`: Searches the document for pages and tools
-- `Undo`: Triggers the [Undo tool](../tools/undo)
-- `Redo`: Triggers the [Redo tool](../tools/redo)
-- `Background`: Opens the [Background dialog](../background)
-- `Save`: Saves the document state
-- `Change path`: Changes where the document is stored relative to the `Documents` folder
-  in [Data directory](../storage/#data-directory).
-- `Zoom in`: Zooms into the canvas at the current position. See [Camera](../utilities/#camera).
-- `Zoom out`: Zooms out of the canvas at the current position. See [Camera](../utilities/#camera).
-- `Rotate left`: Rotates the canvas counter-clockwise. See [Camera](../utilities/#camera).
-- `Rotate right`: Rotates the canvas clockwise. See [Camera](../utilities/#camera).
-- `Full screen`: Toggles [Full screen](../tools/full_screen)
-- `Hide UI`: Hides everything except the canvas. To leave this view, click the `Exit` button on the
-  bottom right.
-- `Next page`: Navigates to the next [page](../pages)
-- `Previous page`: Navigates to the previous [page](../pages)
-- `Select all`: Selects all elements on the canvas
-- `Paste`: Pastes the clipboard
-- `Tool 1-10`: Switches the active tool to the specified toolbar position
+- `Nenhum`: nada acontece.
+- `Toque longo`: abre o [menu de contexto](../context_menu).
+- `Pesquisar`: procura páginas e ferramentas no documento.
+- `Desfazer`: ativa a ferramenta [Desfazer](../tools/undo).
+- `Refazer`: ativa a ferramenta [Refazer](../tools/redo).
+- `Fundo`: abre a [caixa de diálogo do fundo](../background).
+- `Salvar`: salva o estado atual do documento.
+- `Alterar caminho`: altera o local do documento em relação à pasta `Documents` na [pasta de dados](../storage/#data-directory).
+- `Ampliar`: aumenta o zoom da tela na posição atual. Consulte [Câmera](../utilities/#camera).
+- `Reduzir`: diminui o zoom da tela na posição atual. Consulte [Câmera](../utilities/#camera).
+- `Girar à esquerda`: gira a tela no sentido anti-horário. Consulte [Câmera](../utilities/#camera).
+- `Girar à direita`: gira a tela no sentido horário. Consulte [Câmera](../utilities/#camera).
+- `Tela cheia`: alterna o modo de [tela cheia](../tools/full_screen).
+- `Ocultar interface`: oculta tudo exceto a tela. Para sair desta vista, clique em `Sair` no canto inferior direito.
+- `Próxima página`: abre a próxima [página](../pages).
+- `Página anterior`: abre a [página](../pages) anterior.
+- `Selecionar tudo`: seleciona todos os elementos da tela.
+- `Colar`: cola o conteúdo da área de transferência.
+- `Ferramenta 1–10`: ativa a ferramenta na posição indicada da barra.
 
-The canvas rotation and zoom step can be changed in `Settings` → `Behaviours`.
+Ajuste os incrementos de rotação e zoom da tela em `Configurações` → `Comportamentos`.
 
 ---
 
 ## Mouse
 
-### Mouse configurations
+### Configurações do mouse
 
-|                      Propriedade | Padrão | Descrição                                                                                          |
-| -------------------------------: | :----: | :------------------------------------------------------------------------------------------------- |
-| Ocultar cursor durante o desenho |  true  | Oculta o ponteiro do mouse enquanto você desenha, então ele não cobre seu traçado. |
+|                      Propriedade | Padrão | Descrição                                                                                        |
+| -------------------------------: | :----: | :----------------------------------------------------------------------------------------------- |
+| Ocultar cursor durante o desenho |  true  | Oculta o ponteiro do mouse enquanto você desenha para que ele não cubra o traço. |
 
-### Mouse shortcuts
+### Atalhos do mouse
 
-**Tool activators**:
+**Ativação de ferramentas**:
 
-- `Left`: When holding the left mouse button. Defaults to `Active Tool`
-- `Middle`: When holding the mouse wheel. Defaults to `Hand Tool`
-- `Right`: When holding the right mouse button. Defaults to `Toolbar Position 2`
-- `Back`: When clicking 4th mouse button at the side of some mice.
-- `Forward`: When clicking 5th mouse button at the side of some mice.
+- `Esquerdo`: manter o botão esquerdo do mouse pressionado. Padrão: `Ferramenta ativa`
+- `Central`: manter a roda do mouse pressionada. Padrão: `Mão`
+- `Direito`: manter o botão direito do mouse pressionado. Padrão: `Posição 2 na barra`
+- `Voltar`: clique no quarto botão, na lateral de alguns mouses.
+- `Avançar`: clique no quinto botão, na lateral de alguns mouses.
 
-**Document actions**:
+**Ações do documento**:
 
-_By default, the mouse document actions are all set to `None`._
+_Por padrão, todas as ações do documento com o mouse estão definidas como `Nenhum`._
 
-- `Double Left`: A double click on the left mouse button
-- `Triple Left`: A triple click on the left mouse button
-- `Double Middle`: A double click on the mouse wheel
-- `Triple Middle`: A triple click on the mouse wheel
-- `Double Right`: A double click on the right mouse button
-- `Triple Right`: A triple click on the right mouse button
-- `Double Back`: A double click on the 4th mouse button at the side of some mice
-- `Triple Back`: A triple click on the 4th mouse button at the side of some mice
-- `Double Forward`: A double click on the 5th mouse button at the side of some mice
-- `Triple Forward`: A triple click on the 5th mouse button at the side of some mice
+- `Duplo esquerdo`: clique duplo no botão esquerdo do mouse
+- `Triplo esquerdo`: clique triplo no botão esquerdo do mouse
+- `Duplo central`: clique duplo na roda do mouse
+- `Triplo central`: clique triplo na roda do mouse
+- `Duplo direito`: clique duplo no botão direito do mouse
+- `Triplo direito`: clique triplo no botão direito do mouse
+- `Duplo voltar`: clique duplo no quarto botão lateral do mouse
+- `Triplo voltar`: clique triplo no quarto botão lateral do mouse
+- `Duplo avançar`: clique duplo no quinto botão lateral do mouse
+- `Triplo avançar`: clique triplo no quinto botão lateral do mouse
 
 ## Toque
 
-### Touch configurations
+### Configurações de toque
 
-|       Propriedade | Padrão | Descrição                                                                                                       |
-| ----------------: | :----: | :-------------------------------------------------------------------------------------------------------------- |
-| Gestos de entrada |  true  | Lets you move and zoom the canvas with touch gestures, even while drawing tool is selected.     |
-|  Mover para gesto |  true  | Permite que os gestos de vários toque movam a tela em vez de interagir com o conteúdo de notas. |
+|       Propriedade | Padrão | Descrição                                                                                                                   |
+| ----------------: | :----: | :-------------------------------------------------------------------------------------------------------------------------- |
+| Gestos de entrada |  true  | Permite mover a tela e ajustar o zoom com gestos de toque, mesmo com uma ferramenta de desenho selecionada. |
+|  Mover para gesto |  true  | Permite que os gestos de vários toque movam a tela em vez de interagir com o conteúdo de notas.             |
 
-### Touch shortcuts
+### Atalhos de toque
 
-**Tool activators**:
+**Ativação de ferramentas**:
 
-- `Touch`: When touching the screen. Defaults to `Active Tool`
+- `Toque`: ao tocar na tela. Padrão: `Ferramenta ativa`
 
-**Document actions**:
+**Ações do documento**:
 
-_By default, the touch document actions are all set to `None`._
+_Por padrão, todas as ações do documento por toque estão definidas como `Nenhum`._
 
-- `Double press action`: A double-tap
-- `Triple press action`: A triple-tap
-- `Two finger tap`: A simultaneous two-finger tap
-- `Three finger tap`: A simultaneous three-finger tap
+- `Ação de toque duplo`: dois toques
+- `Ação de toque triplo`: três toques
+- `Toque com dois dedos`: toque simultâneo com dois dedos
+- `Toque com três dedos`: toque simultâneo com três dedos
 
-## Keyboard {#keyboard}
+## Teclado {#keyboard}
 
-Keyboard actions are divided into the categories hold shortcuts
-for **tool activators**, general and project
-for **document actions**.
+Em **Configurações → Entradas → Teclado**, use **Atalhos de pressão prolongada** para ativar ferramentas, **Geral** e **Projeto** para ações do documento e **Rótulo** para [formatar rótulos](#editing-a-label).
 
-### Hold shortcuts
+Selecione uma ação e pressione a nova combinação de teclas. Se outra ação já usar essa combinação, altere primeiro o atalho dela. Use o botão de redefinição para restaurar o atalho padrão.
+Se após uma atualização um novo atalho padrão entrar em conflito com um atalho personalizado salvo, o personalizado continua funcionando. As configurações do teclado mostram as duas ações em conflito.
 
-_There is no default configuration. You may add any key mappings
-to **tool activators**._
+### Atalhos ao manter uma tecla pressionada
+
+_Não há configuração padrão. Você pode atribuir qualquer tecla aos **ativadores de ferramentas**._
 
 ### Gerais
 
 - `Ctrl` + `N`: Novo arquivo
 - `Ctrl` + `Shift` + `N`: Novo arquivo do template
-- `Ctrl` + `E`: Exportar arquivo
-- `Ctrl` + `Shift` + `E`: Export file (text based)
-- `Ctrl` + `Alt` + `Shift` + `E`: Export file as image
-- `Ctrl` + `Shift` + `P`: Export file as PDF
-- `Ctrl` + `Alt` + `E`: Export file as SVG
-- `Ctrl` + `Alt` + `S`: Abra as configurações
+- `Ctrl` + `Shift` + `S`: Exportar
+- `Ctrl` + `Shift` + `E`: Exportar como texto
+- `Ctrl` + `Alt` + `Shift` + `E`: Exportar como imagem
+- `Ctrl` + `Shift` + `P`: Exportar como PDF
+- `Ctrl` + `Alt` + `E`: Exportar como SVG
 - `Ctrl` + `Alt` + `P`: Abrir pacotes
-- `Escape`: Escape
+- `Ctrl` + `Alt` + `S`: Abrir configurações
+- `Escape`: cancelar
 
 ### Projecto
 
-- `Ctrl` + `K`: Open search
+- `Ctrl` + `K`: abrir a pesquisa
 - `Ctrl` + `Z`: Desfazer
 - `Ctrl` + `Y`: Refazer
-- `Ctrl` + `B`: Abrir diálogo em segundo plano
+- `Ctrl` + `Shift` + `B`: abrir a caixa de diálogo do fundo
 - `Ctrl` + `S`: Salvar
 - `Alt` + `S`: Mudar caminho
-- `Ctrl` + `+`: Zoom para
-- `Ctrl` + `-`: Zoom para fora
-- `Ctrl` + `Shift` + `Left`: Rotate canvas left
-- `Ctrl` + `Shift` + `Right`: Rotate canvas right
-- Hold `Shift` + `Space` and drag with a mouse or stylus: Rotate around the center of the canvas (configurable under Settings → Inputs → Keyboard → Project)
-- `F11`: Full screen
-- `F12`: Hide UI
-- `Arrow Right`: Next slide in presentation
-- `Arrow Left`: Previous slide in presentation
-- `Page Down`: Next page
-- `Page Up`: Previous page
-- `Ctrl` + `Space`: Pause presentation
-- `Ctrl` + `A`: Select all
-- `Ctrl` + `V`: Pastes the clipboard
+- `Ctrl` + `+`: Ampliar
+- `Ctrl` + `-`: Reduzir
+- `Ctrl` + `Shift` + `Left`: Girar à esquerda
+- `Ctrl` + `Shift` + `Right`: Girar à direita
+- Mantenha pressionadas `Shift` + `Espaço` e arraste com o mouse ou a caneta para girar em torno do centro da tela (configurável em Configurações → Entradas → Teclado → Projeto).
+- `F11`: Tela cheia
+- `F12`: Ocultar interface
+- `Arrow Right`: Próximo slide
+- `Arrow Left`: Slide anterior
+- `Page Down`: Página seguinte
+- `Page Up`: Página anterior
+- `Ctrl` + `Space`: Pausar apresentação
+- `Ctrl` + `A`: Selecionar todos
+- `Ctrl` + `V`: Colar
 - `Ctrl` + (`1` - `0`): Mude para a ferramenta
 
-## Stylus
+### Editar um rótulo
 
-### Stylus configurations
+Estes atalhos funcionam ao editar um rótulo. No macOS e no iOS, você também pode usar `Command` em vez de `Ctrl` nos atalhos padrão das rótulos.
 
-|                          Propriedade |              Values              | Descrição                                                                                                                               |
-| -----------------------------------: | :------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
-|                    Stylus only input | Automatic, Always on, Always off | Prevents accidental marks from your hand or mouse when only stylus input can draw.                                      |
-| Mostrar alternância apenas da caneta |            true, false           | Exibe uma troca de estilo rápida no editor depois que a Borterfly detectar um estilo.                                   |
-|                      Ignorar pressão |       Never, First, Always       | Controls whether a stylus pressure changes the stroke and works around inaccurate pressure readings from some styluses. |
+| Atalho                 | Texto formatado    | Markdown        |
+| ---------------------- | ------------------ | --------------- |
+| `Ctrl` + `B`           | Negrito            | Negrito         |
+| `Ctrl` + `I`           | Itálico            | Itálico         |
+| `Ctrl` + `U`           | Sublinhar          | —               |
+| `Ctrl` + `Shift` + `X` | Riscado            | Riscado         |
+| `Ctrl` + acento grave  | —                  | Código em linha |
+| `Ctrl` + `L`           | Alinhar à esquerda | —               |
+| `Ctrl` + `E`           | Centralizar        | —               |
+| `Ctrl` + `R`           | Alinhar à direita  | —               |
+| `Ctrl` + `J`           | Justificar         | —               |
 
-### Stylus shortcuts
+Selecione o texto a formatar ou use um atalho antes de digitar. Em Markdown, o atalho envolve a seleção em marcadores ou coloca o cursor entre eles.
 
-By default, the stylus is configured to function with the
-following **tool activators**:
+## Caneta digital
 
-- `Stylus`: Using the stylus normally. Defaults to `Active Tool`
-- `Inverted Stylus`: Using the stylus in inverted mode. Defaults to the core path eraser preset (existing saved mappings are preserved)
-- `First`: While holding its primary button, if supported. Defaults to  `Toolbar Position 3` (often
-  path-eraser)
-- `Second`: While holding its secondary button, if supported. Defaults to `Toolbar Position 2`
+### Configurações da caneta digital
 
-_By default, the stylus **document actions** are all set to `None`._
+|                              Propriedade |                   Valores                   | Descrição                                                                                                                                 |
+| ---------------------------------------: | :-----------------------------------------: | :---------------------------------------------------------------------------------------------------------------------------------------- |
+|                   Somente caneta digital | Automático, Sempre Ligado, Sempre desligado | Evita marcas acidentais da mão ou do mouse ao permitir desenhar apenas com a caneta digital.                              |
+| Mostrar o botão “Somente caneta digital” |                 true, false                 | Quando o Butterfly detecta uma caneta digital, exibe um botão no editor para ativar o modo de entrada somente com caneta. |
+|                          Ignorar pressão |           nunca, Primeiro, Sempre           | Controla se a pressão da caneta altera o traço e contorna leituras de pressão imprecisas de algumas canetas.              |
 
-- `Double Stylus`: Double-tapping using a stylus
-- `Triple Stylus`: Triple-tapping using a stylus
-- `Double Inverted Stylus`: Double-tapping using a stylus in inverted mode
-- `Triple Inverted Stylus`: Triple-tapping using a stylus in inverted mode
-- `Double First`: Double-tapping using a stylus while holding its primary button
-- `Triple First`: Triple-tapping using a stylus while holding its primary button
-- `Double Second`: Double-tapping using a stylus while holding its secondary button
-- `Triple Second`: Triple-tapping using a stylus while holding its secondary button
+### Atalhos da caneta digital
+
+Por padrão, a caneta digital usa os seguintes **ativadores de ferramentas**:
+
+- `Caneta digital`: utilização normal da caneta. Padrão: `Ferramenta ativa`
+- `Caneta invertida`: uso da caneta em modo invertido. Por padrão, usa a borracha de caminhos integrada e mantém as associações salvas.
+- `Primeiro`: ao manter o botão principal pressionado, se disponível. Padrão: `Posição 3 na barra` (geralmente a borracha de caminhos)
+- `Segundo`: ao manter o botão secundário pressionado, se disponível. Padrão: `Posição 2 na barra`
+
+_Por padrão, todas as **ações do documento** com a caneta estão definidas como `Nenhum`._
+
+- `Toque duplo – caneta`: dois toques com a caneta
+- `Toque triplo – caneta`: três toques com a caneta
+- `Toque duplo – caneta invertida`: dois toques com a caneta invertida
+- `Toque triplo – caneta invertida`: três toques com a caneta invertida
+- `Toque duplo – primeiro botão`: dois toques com a caneta e o botão principal pressionado
+- `Toque triplo – primeiro botão`: três toques com a caneta e o botão principal pressionado
+- `Toque duplo – segundo botão`: dois toques com a caneta e o botão secundário pressionado
+- `Toque triplo – segundo botão`: três toques com a caneta e o botão secundário pressionado

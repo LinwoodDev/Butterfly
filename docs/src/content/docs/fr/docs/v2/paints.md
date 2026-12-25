@@ -1,59 +1,59 @@
 ---
-title: Paints
+title: Traits et remplissages
 ---
 
-Paint controls how a stroke or fill appears. The [Pen](../tools/pen/), [Shape](../tools/shape/), and [Polygon](../tools/polygon/) tools offer paint settings for their stroke and, where applicable, their fill. Open the tool's properties and choose Solid color, Gradient, Image, or SVG in the paint control.
+Les réglages de peinture déterminent l’aspect d’un trait ou d’un remplissage. Les outils [Stylo](../tools/pen/), [Forme](../tools/shape/) et [Polygone](../tools/polygon/) permettent de régler la peinture du trait et, le cas échéant, du remplissage. Ouvrez les propriétés de l’outil et choisissez Couleur unie, Dégradé, Image ou SVG dans les réglages de peinture.
 
-## Solid color {#solid-color}
+## Couleur unie {#solid-color}
 
-Use one color throughout the stroke or fill. Select it with the [color picker](../colors/). A transparent solid color is the initial fill for tools that can enclose an area.
+Utilisez une seule couleur pour tout le trait ou tout le remplissage. Choisissez-la avec le [sélecteur de couleurs](../colors/). Les outils permettant de fermer une surface utilisent au départ une couleur de remplissage unie et transparente.
 
-| Propriété       | Par défaut                               | Libellé                                                                                                 |
-| --------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| Couleur         | Black for strokes; transparent for fills | Color of the painted region.                                                            |
-| Alphabétisation | 255 for strokes; 0 for fills             | Opacity from transparent (`0`) to opaque (`255`). |
-| Blur            | 0                                        | Softens the edge of the painted region.                                                 |
+| Propriété | Par défaut                                              | Description                                                                                            |
+| --------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Couleur   | Noir pour les traits, transparent pour les remplissages | Couleur de la zone peinte.                                                             |
+| Alpha     | 255 pour les traits, 0 pour les remplissages            | Opacité du transparent (`0`) à l’opaque (`255`). |
+| Flou      | 0                                                       | Adoucit le bord de la zone peinte.                                                     |
 
 ## Dégradé
 
-Blend between color stops using a linear or radial layout. When you switch an existing paint to a gradient, its first stop uses the current color and alpha. The overall **Alpha** slider changes the alpha of every stop; you can also edit stops individually.
+Faites varier les couleurs entre les points d’arrêt selon un dégradé linéaire ou radial. Quand vous passez au dégradé, le premier point d’arrêt reprend la couleur et la valeur alpha actuelles. Le curseur **Alpha** modifie la valeur alpha de tous les points d’arrêt. Vous pouvez aussi régler chacun séparément.
 
-| Propriété         | Par défaut                                                            | Libellé                                                                                                                         |
-| ----------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Arrêts de couleur | Black at `0`; white at `1`                                            | Each stop has an offset, color, and alpha value. The offset determines where the color appears. |
-| Alphabétisation   | 255 for a new opaque stroke; 0 when converted from a transparent fill | Changes the opacity of all stops, from `0` to `255`.                                                            |
-| Blur              | '0'                                                                   | Softens the painted edge.                                                                                       |
+| Propriété         | Par défaut                                                                        | Description                                                                                                                                               |
+| ----------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Arrêts de couleur | Noir à `0`, blanc à `1`                                                           | Chaque point d’arrêt possède une position, une couleur et une valeur alpha. La position détermine où apparaît la couleur. |
+| Alpha             | 255 pour un nouveau trait opaque, 0 après conversion d’un remplissage transparent | Modifie l’opacité de tous les points d’arrêt de `0` à `255`.                                                                              |
+| Flou              | `0`                                                                               | Adoucit le bord peint.                                                                                                                    |
 
-### Linear gradient
+### Dégradé linéaire
 
-The start and end positions define the gradient axis. Coordinates are relative to the painted element: `(0, 0)` is its top left and `(1, 1)` its bottom right.
+Les positions de départ et d’arrivée définissent l’axe du dégradé. Les coordonnées sont relatives à l’élément peint. `(0, 0)` est son coin supérieur gauche et `(1, 1)` son coin inférieur droit.
 
-| Propriété | Par défaut | Libellé                                     |
-| --------- | ---------- | ------------------------------------------- |
-| Début     | `(0, 0)`   | Start of the gradient axis. |
-| Fin       | `(1, 0)`   | End of the gradient axis.   |
+| Propriété | Par défaut | Description                                |
+| --------- | ---------- | ------------------------------------------ |
+| Début     | `(0, 0)`   | Début de l’axe du dégradé. |
+| Fin       | `(1, 0)`   | Fin de l’axe du dégradé.   |
 
-### Radial gradient
+### Dégradé radial
 
-A radial gradient spreads from an inner point toward an outer circle. Positions are relative to the painted element; radii are relative to half the diagonal of its bounds.
+Un dégradé radial s’étend depuis un point intérieur vers un cercle extérieur. Les positions sont relatives à l’élément peint et les rayons à la moitié de la diagonale de son cadre englobant.
 
-| Propriété    | Par défaut           | Libellé                                                                       |
-| ------------ | -------------------- | ----------------------------------------------------------------------------- |
-| Centrer      | `(0.5, 0.5)`         | Center of the outer circle, relative to the element bounds.   |
-| Radius       | `0.5`                | Radius of the outer circle.                                   |
-| Point focal  | Off; uses the center | Enable to move the inner starting point away from the center. |
-| Focal radius | '0'                  | Radius of the inner circle when the focal point is enabled.   |
+| Propriété   | Par défaut                  | Description                                                                       |
+| ----------- | --------------------------- | --------------------------------------------------------------------------------- |
+| Centrer     | `(0.5, 0.5)`                | Centre du cercle extérieur par rapport aux limites de l’élément.  |
+| Rayon       | `0.5`                       | Rayon du cercle extérieur.                                        |
+| Point focal | Désactivé, départ au centre | Activez cette option pour décentrer le point de départ intérieur. |
+| Rayon focal | `0`                         | Rayon du cercle intérieur lorsque le point focal est activé.      |
 
-## Image and SVG paint
+## Peinture à partir d’une image ou d’un SVG
 
-Use an imported raster image or SVG as the paint source. Select **Image** or **SVG**, then use **Import** in the paint controls to choose a file. The source is stored with the document.
+Utilisez une image matricielle ou un SVG importé comme source de peinture. Sélectionnez **Image** ou **SVG**, puis **Importer** dans les réglages de peinture pour choisir un fichier. La source est enregistrée avec le document.
 
-| Propriété       | Par défaut | Libellé                                                                                        |
-| --------------- | ---------- | ---------------------------------------------------------------------------------------------- |
-| Source          | Aucun      | Image or SVG to use in the painted region.                                     |
-| Tint            | White      | Color filter. White at full alpha preserves the source colors. |
-| Alphabétisation | 255        | Opacity of the tinted source, from `0` to `255`.                               |
-| Échelle         | `0.25`     | Size of the source pattern in the painted region.                              |
-| Blur            | '0'        | Softens the painted edge.                                                      |
+| Propriété | Par défaut | Description                                                                                                                 |
+| --------- | ---------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Source    | Aucun      | Image ou SVG à utiliser dans la zone peinte.                                                                |
+| Teinte    | Blanc      | Filtre de couleur. Le blanc avec une valeur alpha maximale préserve les couleurs d’origine. |
+| Alpha     | 255        | Opacité de la source teintée, de `0` à `255`.                                                               |
+| Échelle   | `0.25`     | Taille du motif source dans la zone peinte.                                                                 |
+| Flou      | `0`        | Adoucit le bord peint.                                                                                      |
 
-To place an image or SVG as a separate canvas element, see [Importing](../importing/). To cover a rectangular area with a ruled or dotted pattern, use the [Texture tool](../tools/texture/). Page-wide patterns are configured under [Background](../background/).
+Pour placer une image ou un SVG comme élément indépendant de la toile, consultez [Importation](../importing/). Pour couvrir une zone rectangulaire de lignes ou de points, utilisez l’[outil Texture](../tools/texture/). Les motifs couvrant toute la page se règlent dans [Arrière-plan](../background/).

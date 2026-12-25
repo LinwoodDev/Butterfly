@@ -2,14 +2,14 @@
 title: "Εργαλεία"
 ---
 
-Tools draw, edit, import, or arrange content on the canvas. View tools control how you work with it, while action tools run a command immediately.
+Τα εργαλεία σχεδιάζουν, επεξεργάζονται, εισάγουν ή τακτοποιούν περιεχόμενο στον καμβά. Τα εργαλεία προβολής ελέγχουν πώς εργάζεστε με αυτό, ενώ τα εργαλεία ενεργειών εκτελούν αμέσως μια εντολή.
 
-Use the sidebar to learn more about individual tools. For file workflows, see [Importing](../importing/) and [Exporting](../exporting/).
+Χρησιμοποιήστε την πλευρική γραμμή για να μάθετε περισσότερα για κάθε εργαλείο. Για εργασίες με αρχεία, δείτε την [Εισαγωγή](../importing/) και την [Εξαγωγή](../exporting/).
 
-Add a tool with the plus button. Drag toolbar tools to reorder them, and select one to use it. Select a configurable tool again to open its properties. Action tools run immediately when selected.
+Προσθέστε ένα εργαλείο με το κουμπί συν. Σύρετε τα εργαλεία στη γραμμή εργαλείων για να αλλάξετε τη σειρά τους και επιλέξτε ένα για να το χρησιμοποιήσετε. Επιλέξτε ξανά ένα εργαλείο με δυνατότητα ρύθμισης για να ανοίξετε τις ιδιότητές του. Τα εργαλεία ενεργειών εκτελούνται αμέσως μόλις τα επιλέξετε.
 
-The name of the tool will be displayed as tooltip on hover on the tool.
+Το όνομα του εργαλείου εμφανίζεται ως συμβουλή όταν περνάτε τον δείκτη πάνω από το εργαλείο.
 
-## Temporary tools {#temporary-tools}
+## Προσωρινά εργαλεία {#temporary-tools}
 
-There can be only one temporary tool at a time. It appears on the left of the toolbar and will disappear when another tool is selected.
+Μόνο ένα προσωρινό εργαλείο μπορεί να υπάρχει κάθε φορά. Εμφανίζεται στα αριστερά της γραμμής εργαλείων και εξαφανίζεται όταν επιλέξετε άλλο εργαλείο.

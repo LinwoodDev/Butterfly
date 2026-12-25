@@ -1,22 +1,22 @@
 ---
-title: Costruzioni Notturne
+title: Build nightly
 ---
 
 :::warning
 
-Non utilizzare la versione nightly di Butterfly per la produzione.
+Non usare la versione nightly di Butterfly in produzione.
 
 :::
 
-Le build nightly sono progettate per darti la possibilità di testare l'ultima versione e ottenere le funzionalità più recenti e dare feedback.
+Le build nightly ti permettono di provare la versione più recente, esplorare le nuove funzionalità e inviare commenti.
 
-## Ottieni le build
+## Scarica le build
 
-Vai alla pagine di download della tua piattaforma.
-Tutte le costruzioni notturne vengono pubblicate anche come pre-release su github.
+Vai alla pagina di download per la tua piattaforma.
+Tutte le build nightly vengono pubblicate anche su GitHub come versioni preliminari.
 
 ## Esperimenti
 
-Gli esperimenti sono caratteristiche che non sono ancora pronte per la produzione.
-Predefinito sono disabilitati. You can enable them in the settings under `Experiments`.
-Questa scheda è visibile solo nella versione notturna.
+Gli esperimenti sono funzionalità non ancora pronte per l’uso in produzione.
+Per impostazione predefinita gli esperimenti sono disattivati. Puoi attivarli nelle impostazioni, alla voce `Esperimenti`.
+Questa scheda è visibile solo nella versione nightly.

@@ -1,69 +1,69 @@
 ---
-title: Frequently Asked Questions
+title: คำถามที่พบบ่อย
 ---
 
-Here are some frequently asked questions.
+คำถามที่พบบ่อยมีดังนี้
 
 ## Web
 
-### How do I install the web version?
+### จะติดตั้งเวอร์ชันเว็บได้อย่างไร
 
-You can install the web version by clicking on the install button in the title bar.
-After that you can use this app offline.
+ติดตั้งเวอร์ชันเว็บได้โดยคลิกปุ่มติดตั้งบนแถบชื่อเรื่อง
+จากนั้นจะใช้แอปนี้แบบออฟไลน์ได้
 
-### Butterfly does not load on Brave
+### Butterfly ไม่โหลดใน Brave
 
-Brave Users who have set the 'Block Fingerprinting' Shield setting to Aggressive, need to change it to 'Standard' or just plain 'Block Fingerprinting'.
-Click on the shield icon in the address bar to change the setting.
-Try updating your browser to the latest version.
+ผู้ใช้ Brave ที่ตั้งค่า ‘Block Fingerprinting’ ใน Shields เป็น ‘Aggressive’ ต้องเปลี่ยนเป็น ‘Standard’ หรือเลือกเพียง ‘Block Fingerprinting’
+คลิกไอคอนโล่ในแถบที่อยู่เพื่อเปลี่ยนการตั้งค่า
+ลองอัปเดตเบราว์เซอร์เป็นเวอร์ชันล่าสุด
 
-## มือถือ
+## อุปกรณ์เคลื่อนที่
 
-### S-Pen won't be recognized
+### ระบบไม่รู้จัก S Pen
 
 > [#270](https://github.com/LinwoodDev/Butterfly/issues/270)
 
-See [Stylus support](/docs/v2/stylus-support/) for current behavior and workarounds.
+ดูการทำงานปัจจุบันและวิธีแก้ปัญหาเฉพาะหน้าได้ที่[การรองรับปากกาสไตลัส](/docs/v2/stylus-support/)
 
-I'm using the input provided by the flutter framework.
-This is the issue to track it: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846).
+ผมใช้ระบบรับอินพุตของเฟรมเวิร์ก Flutter
+ติดตามปัญหานี้ได้ที่ [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846)
 
-### Butterfly is slow
+### Butterfly ทำงานช้า
 
-Butterfly is optimized every update, but sometimes the problem could be from your device.
+เราปรับปรุงประสิทธิภาพของ Butterfly ทุกครั้งที่อัปเดต แต่บางครั้งปัญหาอาจเกิดจากอุปกรณ์ของคุณ
 
-1. First, turn off your device's power saver mode.
-2. Then, set your screen refresh rate to its highest available (if supported by your device)
+1. ก่อนอื่น ให้ปิดโหมดประหยัดพลังงานของอุปกรณ์
+2. จากนั้นตั้งอัตรารีเฟรชหน้าจอเป็นค่าสูงสุด (หากอุปกรณ์รองรับ)
 
-This allows Butterfly to refresh faster and feel more responsive.
+วิธีนี้ช่วยให้ Butterfly รีเฟรชได้เร็วขึ้นและตอบสนองดีขึ้น
 
-If these steps dont help, please dont hesitate to complain in Matrix (recommended), Discord, or in Github.
+หากวิธีเหล่านี้ไม่ได้ผล โปรดแจ้งปัญหาผ่าน Matrix (แนะนำ), Discord หรือ GitHub
 
-### Butterfly restarts in the background
+### Butterfly เริ่มใหม่ในเบื้องหลัง
 
-Disable battery optimization for Butterfly.  
-Battery optimizations prevent apps from running normally in the background to save power.
+ปิดการเพิ่มประสิทธิภาพแบตเตอรี่สำหรับ Butterfly
+การเพิ่มประสิทธิภาพแบตเตอรี่จำกัดการทำงานเบื้องหลังตามปกติของแอปเพื่อประหยัดพลังงาน
 
-Samsung, among other brands, usually put heavy battery restrictions on apps that crash frequently or overheat the device.
+Samsung และผู้ผลิตรายอื่นมักจำกัดการใช้แบตเตอรี่อย่างเข้มงวดสำหรับแอปที่หยุดทำงานบ่อยหรือทำให้อุปกรณ์ร้อนเกินไป
 
-If you dont know how to disable battery optimization for Butterfly, this website may help: [Dont kill my app!](https://dontkillmyapp.com/)
+หากไม่ทราบวิธีปิดการเพิ่มประสิทธิภาพแบตเตอรี่สำหรับ Butterfly ลองดูคำแนะนำที่ [Dont kill my app!](https://dontkillmyapp.com/)
 
-### iOS support
+### การรองรับ iOS
 
 > [#244](https://github.com/LinwoodDev/Butterfly/issues/244)
 
-Butterfly is available on iOS as preview. Click [here](https://butterfly.linwood.dev/downloads/ios) to download it. See [here](https://github.com/LinwoodDev/Butterfly/issues/244#issuecomment-1935460878) why it's not available on the App Store.
+Butterfly มีเวอร์ชันตัวอย่างสำหรับ iOS คลิก[ที่นี่](https://butterfly.linwood.dev/downloads/ios)เพื่อดาวน์โหลด ดูเหตุผลที่ไม่มีแอปบน App Store ได้[ที่นี่](https://github.com/LinwoodDev/Butterfly/issues/244#issuecomment-1935460878)
 
 ## เดสก์ท็อป
 
-### Stylus input are not recognized
+### ระบบไม่ตรวจพบการป้อนข้อมูลด้วยปากกา
 
 > [#238](https://github.com/LinwoodDev/Butterfly/issues/238)
 
-See [Stylus support](/docs/v2/stylus-support/) for current behavior, settings, and issue links.
+ดูการทำงานปัจจุบัน การตั้งค่า และลิงก์ไปยังรายงานปัญหาที่[การรองรับปากกาสไตลัส](/docs/v2/stylus-support/)
 
-I'm using the input provided by the flutter framework.
-There are already issues to track it:
+ผมใช้ระบบรับอินพุตของเฟรมเวิร์ก Flutter
+มีรายงานปัญหาให้ติดตามแล้วที่
 Linux: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
 
-These issues are a bit older. The web version should work fine for now.
+ปัญหาเหล่านี้มีมาสักพักแล้ว ตอนนี้เวอร์ชันเว็บน่าจะใช้งานได้ตามปกติ

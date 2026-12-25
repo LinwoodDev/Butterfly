@@ -1,11 +1,11 @@
 ---
-title: Spacer tool
+title: 간격 도구
 ---
 
-With this tool you can add space between elements by dragging where you want to add space. Note that [Areas](../../areas) are not affected by this tool. Only their content is.
+이 도구로 공간을 추가할 위치에서 드래그하면 요소 사이에 여백을 만들 수 있습니다. 이 도구는 [영역](../../areas) 자체에 영향을 주지 않습니다. 영역 안의 내용에만 영향을 줍니다.
 
-## Configuration
+## 설정
 
-| Property  | Default | 설명                                                                             |
-| --------- | ------- | ------------------------------------------------------------------------------ |
-| Direction | 가로      | Choose whether the tool adds space horizontally or vertically. |
+| 속성 | 기본값 | 설명                                            |
+| -- | --- | --------------------------------------------- |
+| 방향 | 가로  | 가로 또는 세로 중 공간을 추가할 방향을 선택하세요. |

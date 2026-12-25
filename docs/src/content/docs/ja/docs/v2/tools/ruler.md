@@ -1,23 +1,22 @@
 ---
-title: Ruler tool
+title: 定規ツール
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 オンとオフを切り替えるツール]
 
-This is a special tool.
-You can't select it and it gets toggled if you click on it.
+これは特殊なツールです。選択はできません。クリックするたびにオンとオフが切り替わります。
 
 :::
 
-Click the Ruler tool to show a ruler over the canvas; click it again to hide it. When the pointer is over the ruler, drawing input snaps to the nearer ruler edge. This makes it easier to draw a straight line with another drawing tool.
+定規ツールをクリックするとキャンバスに定規が表示されます。もう一度クリックすると非表示になります。ポインターが定規の上にあると、近い方の縁に沿って線が引かれます。別の描画ツールでも直線を簡単に引けます。
 
-Drag the ruler to move it. Rotate it with a touch gesture or with the secondary mouse button while dragging. The angle control in the ruler's properties lets you enter an exact rotation. Rotation snaps near quarter turns to help align the ruler horizontally or vertically.
+定規をドラッグして移動します。タッチジェスチャーか、マウスの副ボタンを押しながらのドラッグで回転できます。定規のプロパティで回転角度を正確に入力できます。 90 度ごとにスナップするため、定規を水平または垂直に合わせやすくなります。
 
 ## 設定
 
-| 属性           | デフォルト | 説明                                                                        |
-| ------------ | ----- | ------------------------------------------------------------------------- |
-| サイズ          | 100   | The ruler's height.                                       |
-| 背景           | 未設定   | Fill color of the ruler; uses the theme when unset.       |
-| フォアグラウンド（前面） | 未設定   | Color of the ruler marks; chosen for contrast when unset. |
-| 角度           | 0°    | Runtime angle control shown while the ruler is active.    |
+| 属性           | デフォルト | 説明                           |
+| ------------ | ----- | ---------------------------- |
+| サイズ          | 100   | 定規の高さ。                       |
+| 背景           | 未設定   | 定規の塗りつぶし色。未設定の場合はテーマの色を使います。 |
+| フォアグラウンド（前面） | 未設定   | 定規の目盛りの色。未設定の場合は見やすい色が選ばれます。 |
+| 角度           | 0°    | 定規の使用中に表示される角度調整用のコントロールです。  |

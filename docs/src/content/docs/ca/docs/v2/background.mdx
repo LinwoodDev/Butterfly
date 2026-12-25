@@ -11,53 +11,53 @@ import {Wrench,
 	Trash,
 	ArrowLeft,
 	ArrowRight
-	
+
 } from "@phosphor-icons/react";
 import logo from '/public/img/logo.svg';
 
-To edit the background of a page, click on the <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly button and then select <Image className="inline-icon"/> Background. On a computer, you can also use the shortcut `Ctrl+B`.
+Per editar el fons d’una pàgina, fes clic al botó <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly i selecciona <Image className="inline-icon"/> Fons. A l’ordinador també pots fer servir la drecera `Ctrl+Shift+B`.
 
-Backgrounds can be composed of multiple background layers, which are drawn on top of each other.
+El fons pot tenir diverses capes que es dibuixen les unes sobre les altres.
 
-For a pattern limited to a rectangular part of the canvas, use the [Texture tool](../tools/texture/). For patterns inside pen or shape strokes and fills, see [Paints](../paints/).
+Per limitar un patró a una part rectangular del llenç, fes servir l’[eina Textura](../tools/texture/). Per aplicar patrons als traços i farciments del bolígraf i de les formes, consulta [Pintures](../paints/).
 
-## Configuring Background Layers
+## Configuració de les capes de fons
 
-On the Background screen, the first set of tabs shows the layers of the background.
+A la pantalla Fons, el primer grup de pestanyes mostra les capes del fons.
 
-To add a new layer, use the <Plus className="inline-icon"/> button.
+Per afegir una capa, prem el botó <Plus className="inline-icon"/>.
 
-To delete the selected layer, use the <Trash className="inline-icon"/> button.
+Per suprimir la capa seleccionada, prem el botó <Trash className="inline-icon"/>.
 
-To reorder the layers, use the <ArrowLeft className="inline-icon"/> and <ArrowRight className="inline-icon"/> buttons. Layers are drawn from left to right, so layers on the right will appear on top of layers on the left.
+Per canviar l’ordre de les capes, fes servir els botons <ArrowLeft className="inline-icon"/> i <ArrowRight className="inline-icon"/>. Les capes es dibuixen d’esquerra a dreta, de manera que les de la dreta queden per sobre de les de l’esquerra.
 
-## Background Layer Types
+## Tipus de capes de fons
 
-There are two types of background layers: Patterns and Images/SVGs.
+Hi ha dos tipus de capes de fons: patrons i imatges o SVG.
 
-### Pattern Layers \{#pattern-layers\}
+### Capes de patrons \{#pattern-layers\}
 
-There are many different pattern templates available that you can choose from. After selecting a pattern template, you can configure the following:
+Pots triar entre moltes plantilles de patrons. Un cop triada una plantilla de patró, pots configurar els aspectes següents:
 
 #### Fons
 
-- Color - The color of the background of the pattern.
-- Alpha - The alpha/opacity of the background of the pattern.
+- Color - El color de fons del patró.
+- Alfa - L’opacitat del fons del patró.
 
-#### Horizontal / Vertical
+#### Horitzontal / Vertical
 
-These sections allow you to configure the appearance of grid lines.
+Aquestes seccions permeten configurar l’aspecte de les línies de la quadrícula.
 
-- Color - The color of the grid lines.
-- Alpha - The alpha/opacity of the grid lines.
-- Width - The distance between grid lines.
-- Count - The number of grid lines in a group. To prevent grouping, use `1`.
-- Space - The distance between each group of grid lines.
-- Stroke Width - The thickness/weight of the grid lines.
+- Color - El color de les línies de la quadrícula.
+- Alfa - L’opacitat de les línies de la quadrícula.
+- Amplada - La distància entre les línies de la quadrícula.
+- Quantitat - El nombre de línies de la quadrícula en cada grup. Per evitar que s’agrupin, indica `1`.
+- Espai - La distància entre grups de línies de la quadrícula.
+- Amplada del traç - El gruix de les línies de la quadrícula.
 
-For example, to create sheet music staffs, you can use the following configuration:
+Per exemple, per crear pentagrames, pots fer servir aquesta configuració:
 `Width: 40`, `Count: 5`, `Space: 80`
 
-### Image & SVG Layers
+### Capes d’imatge i SVG
 
-These background layer types allow you to upload an image and use it as background for the page. Images will be tiled on the canvas, and you can configure the scale of the image to make the tiles larger or smaller. To place an image as a movable canvas element instead, see [Importing](../importing/).
+Aquests tipus de capa permeten pujar una imatge i fer-la servir com a fons de la pàgina. La imatge es repeteix en mosaic al llenç i en pots ajustar l’escala per fer les peces més grans o més petites. Per col·locar una imatge al llenç com a element que puguis moure, consulta [Importació](../importing/).

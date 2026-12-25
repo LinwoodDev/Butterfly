@@ -1,24 +1,24 @@
 ---
-title: Collection tool
+title: Samling
 ---
 
 import {Cursor, Selection, TextT, Trash, Stack} from "@phosphor-icons/react";
 
-:::note[⚡ Action tool]
+:::note[⚡ Åtgärd]
 
-This is a special action tool.
-It can't be selected and will run the action immediately when you click on it.
+Det här är ett särskilt åtgärdsverktyg.
+Det kan inte väljas som aktivt verktyg. Åtgärden körs direkt när du klickar på det.
 
 :::
 
-With this tool group multiple elements together. For more complex grouping see [layers](../../layers).
+Med det här verktyget kan du gruppera flera element. För mer avancerad gruppering, se [lager](../../layers).
 
-When you create an object, its collection will be set to the active collection set in the configuration. To change the collection of an existing object click "Change collection" and then proceed to type the name of the collection (which may or may not already exist). Leaving the collection field empty will set the collection to the default collection.
+När du skapar ett objekt tillhör det den samling som har angetts som aktiv i inställningarna. Om du vill byta samling för ett befintligt objekt klickar du på ”Ändra samling” och skriver namnet på en ny eller befintlig samling. Lämna samlingsfältet tomt för att använda den förvalda samlingen.
 
-To select the active collection click on its name in the collection tool menu. There can only be one empty collection at once, and it will vanish as soon as another collection is selected.
+Aktivera en samling genom att klicka på dess namn i samlingsverktygets meny. Det kan bara finnas en tom samling åt gången och den försvinner så snart du väljer en annan samling.
 
-* <Cursor className="inline-icon" /> `Select a custom collection` - Selects an existing named collection or creates a new empty collection, then makes it active.
-* <Selection className="inline-icon" /> `Select` - Selects all elements of the active collection.
-* <TextT className="inline-icon" /> `Rename` - Changes the name of the active collection. Renaming the default collection moves its elements into the entered collection name.
-* <Trash className="inline-icon" /> `Delete elements` - Deletes the active collection along with all of its elements.
-* <Stack className="inline-icon" /> `Move to Layer` - Moves all elements in the active collection to a specific layer.
+* <Cursor className="inline-icon" /> `Välj en anpassad samling` – Väljer en befintlig namngiven samling eller skapar en ny tom samling och aktiverar den.
+* <Selection className="inline-icon" /> `Välj` – Markerar alla element i den aktiva samlingen.
+* <TextT className="inline-icon" /> `Döp om` – Ändrar namnet på den aktiva samlingen. När du byter namn på den förvalda samlingen flyttas dess element till samlingen med det angivna namnet.
+* <Trash className="inline-icon" /> `Ta bort element` – Tar bort den aktiva samlingen och alla dess element.
+* <Stack className="inline-icon" /> `Flytta till lager` – Flyttar alla element i den aktiva samlingen till ett visst lager.

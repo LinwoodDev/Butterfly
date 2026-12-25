@@ -1,23 +1,23 @@
 ---
-title: Ruler tool
+title: Viivain
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 Päälle ja pois kytkettävä työkalu]
 
-This is a special tool.
-You can't select it and it gets toggled if you click on it.
+Tämä on erikoistyökalu.
+Työkalua ei voi valita. Napsautus kytkee sen päälle tai pois.
 
 :::
 
-Click the Ruler tool to show a ruler over the canvas; click it again to hide it. When the pointer is over the ruler, drawing input snaps to the nearer ruler edge. This makes it easier to draw a straight line with another drawing tool.
+Näytä viivain piirtoalueen päällä napsauttamalla viivaintyökalua. Piilota se napsauttamalla uudelleen. Kun osoitin on viivaimen päällä, viiva kohdistuu sen lähimpään reunaan. Näin voit helposti piirtää suoran viivan toisella piirtotyökalulla.
 
-Drag the ruler to move it. Rotate it with a touch gesture or with the secondary mouse button while dragging. The angle control in the ruler's properties lets you enter an exact rotation. Rotation snaps near quarter turns to help align the ruler horizontally or vertically.
+Siirrä viivainta vetämällä. Kierrä sitä kosketuseleellä tai vetämällä hiiren toissijaisella painikkeella. Syötä tarkka kiertokulma viivaimen ominaisuuksiin. Viivain napsahtaa lähellä neljänneskierrosta vaaka- tai pystyasentoon.
 
 ## Asetukset
 
-| Ominaisuus | Oletus      | Kuvaus                                                                    |
-| ---------- | ----------- | ------------------------------------------------------------------------- |
-| Koko       | 100         | The ruler's height.                                       |
-| Tausta     | Ei asetettu | Fill color of the ruler; uses the theme when unset.       |
-| Etuala     | Ei asetettu | Color of the ruler marks; chosen for contrast when unset. |
-| Kulma      | 0°          | Runtime angle control shown while the ruler is active.    |
+| Ominaisuus | Oletus      | Kuvaus                                                                                               |
+| ---------- | ----------- | ---------------------------------------------------------------------------------------------------- |
+| Koko       | 100         | Viivaimen korkeus.                                                                   |
+| Tausta     | Ei asetettu | Viivaimen täyttöväri. Oletusarvo saadaan teemasta.                   |
+| Etuala     | Ei asetettu | Viivaimen merkkien väri. Oletusväri valitaan kontrastin perusteella. |
+| Kulma      | 0°          | Kulman säädin näkyy viivaimen ollessa käytössä.                                      |

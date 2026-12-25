@@ -1,13 +1,13 @@
 ---
-title: Undo tool
+title: Outil «Annuler»
 ---
 
-:::note[⚡ Action tool]
+:::note[⚡ Outil d’action]
 
-This is a special action tool.
-It can't be selected and will run the action immediately when you click on it.
+Cet outil spécial déclenche une action.
+Un clic déclenche aussitôt l’action sans sélectionner l’outil.
 
 :::
 
-When clicking on this tool you can undo your last action.
+Cliquez sur cet outil pour annuler votre dernière action.
 Voir [l'outil refaire](../redo) pour refaire la dernière action.

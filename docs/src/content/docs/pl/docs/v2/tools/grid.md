@@ -5,7 +5,7 @@ title: Narzędzie siatki
 :::note[🔘 Narzędzie przełączalne]
 
 To jest specjalne narzędzie.
-It can't be selected and will run the action immediately when you click on it.
+Kliknięcie natychmiast wykonuje działanie bez wybierania narzędzia.
 
 :::
 
@@ -22,6 +22,6 @@ Siatka jest pomocą dla kanwy. Aby narysować linie proste pod wybranym kątem, 
 |                  Offset |  (0, 0)  | Przesunięcie siatki na osi x i y.                                                       |
 |                   Kolor |            Czarny           | Kolor siatki.                                                                           |
 |                    Alfa |             255             | Przezroczystość linii.                                                                  |
-|        Szerokość obrysu |              1              | Szerokość linii.                                                                        |
-| Zależny od powiększenia |           fałszywy          | Zmienia rozstaw komórek siatki i zachowanie przyciągania względem poziomu powiększenia. |
-|         Pozycja zależna |           fałszywy          | Sprawia, że siatka przemieszcza się wraz z płótnem, zamiast zostawać na stałe w widoku. |
+|          Grubość kreski |              1              | Szerokość linii.                                                                        |
+| Zależny od powiększenia |            false            | Zmienia rozstaw komórek siatki i zachowanie przyciągania względem poziomu powiększenia. |
+|         Pozycja zależna |            false            | Sprawia, że siatka przemieszcza się wraz z płótnem, zamiast zostawać na stałe w widoku. |

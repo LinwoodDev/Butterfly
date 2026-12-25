@@ -1,35 +1,35 @@
 ---
-title: Table tool
+title: Tabellenwerkzeug
 ---
 
-Use the Table tool to add a grid of cells to the canvas. Add it from **Add → Surfaces**, select it, then tap or click an empty spot to create a table. The default table has three rows and three columns. Its initial size follows the row and column count unless you set a fixed width or height in the tool properties.
+Mit dem Tabellenwerkzeug fügen Sie der Leinwand ein Raster aus Zellen hinzu. Fügen Sie das Werkzeug über **Hinzufügen → Oberfläche** hinzu, wählen Sie es aus und tippen oder klicken Sie auf eine freie Stelle, um eine Tabelle zu erstellen. Eine neue Tabelle hat standardmäßig drei Zeilen und drei Spalten. Ihre Größe richtet sich zunächst nach der Anzahl der Zeilen und Spalten, sofern Sie in den Werkzeugeigenschaften keine feste Breite oder Höhe vorgeben.
 
-## Configure the tool
+## Werkzeug einrichten
 
-Select the Table tool again to open its properties. You can set the number of rows and columns, width and height, border color, stroke width and style, fill color, and whether its appearance depends on zoom. Use the [color picker](../../colors/) for border and fill colors. These settings apply to tables you create with that tool.
+Wählen Sie das Tabellenwerkzeug erneut aus, um seine Eigenschaften zu öffnen. Hier legen Sie die Anzahl der Zeilen und Spalten, Breite und Höhe, Rahmenfarbe, Strichbreite, Strichstil und Füllfarbe fest. Außerdem können Sie die Darstellung vom Zoom abhängig machen. Legen Sie die Rahmen- und Füllfarben über die [Farbauswahl](../../colors/) fest. Diese Einstellungen gelten für Tabellen, die Sie mit diesem Werkzeug erstellen.
 
-## Edit an existing table
+## Vorhandene Tabelle bearbeiten
 
-- Select a cell with the Table tool. Drag across cells to select a range.
-- Open a cell's context menu to insert a row above or below it, insert a column before or after it, or delete its row or column. A table must retain at least one row and one column.
-- Open **Properties** from the context menu to change the selected cell's fill, borders, row height, or column width. Changes to row height and column width affect the corresponding row or column.
-- Select a border line to edit the full line. Select the same line again to target one border segment. Open **Properties** to change its color, width, or stroke style.
-- Drag an internal border to resize adjacent rows or columns.
+- Wählen Sie mit dem Tabellenwerkzeug eine Zelle aus. Ziehen Sie über mehrere Zellen, um einen Zellbereich auszuwählen.
+- Im Kontextmenü einer Zelle können Sie darüber oder darunter eine Zeile und davor oder danach eine Spalte einfügen sowie die zugehörige Zeile oder Spalte löschen. Eine Tabelle muss mindestens eine Zeile und eine Spalte behalten.
+- Öffnen Sie im Kontextmenü **Eigenschaften**, um Füllung, Rahmen, Zeilenhöhe oder Spaltenbreite der ausgewählten Zelle zu ändern. Änderungen der Zeilenhöhe oder Spaltenbreite gelten für die gesamte Zeile oder Spalte.
+- Wählen Sie eine Rahmenlinie aus, um die gesamte Linie zu bearbeiten. Wählen Sie dieselbe Linie erneut aus, um nur einen Abschnitt zu bearbeiten. Öffnen Sie **Eigenschaften**, um Farbe, Breite oder Strichstil der Linie zu ändern.
+- Ziehen Sie an einer inneren Rahmenlinie, um die Größe angrenzender Zeilen oder Spalten zu ändern.
 
-To change the whole table, select the table element and use its properties to change the row and column counts, border, and fill. Use the [Select tool](../select/) for moving or arranging the table with other canvas elements.
+Wählen Sie die gesamte Tabelle aus, um in ihren Eigenschaften die Zeilen- und Spaltenzahl, den Rahmen und die Füllung zu ändern. Mit dem [Auswahlwerkzeug](../select/) verschieben Sie die Tabelle oder ordnen sie zusammen mit anderen Elementen auf der Leinwand an.
 
-The Table tool creates a visual grid. It does not provide spreadsheet formulas or text editing inside cells; add [labels](../label/) separately if you need text over a table.
+Das Tabellenwerkzeug erstellt ein sichtbares Raster. Formeln und Texteingaben in Zellen werden nicht unterstützt. Für Text über der Tabelle fügen Sie separate [Beschriftungen](../label/) hinzu.
 
 ## Konfiguration
 
-These settings apply to new tables. Select an existing table to edit that element's properties.
+Diese Einstellungen gelten für neue Tabellen. Wählen Sie eine vorhandene Tabelle aus, um deren Eigenschaften zu bearbeiten.
 
-| Objekt       | Standard              | Beschreibung                                                                                                                        |
-| ------------ | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Zeilen       | 3                     | Initial number of rows.                                                                                             |
-| Spalten      | 3                     | Initial number of columns.                                                                                          |
-| Breite       | 0                     | Fixed table width; `0` uses the default width based on the columns.                                                 |
-| Höhe         | 0                     | Fixed table height; `0` uses the default height based on the rows.                                                  |
-| Border       | Black, solid, width 1 | Color, width, and stroke style of table borders. Non-solid styles also expose dash and gap lengths. |
-| Füllen       | Transparent           | Table background color and alpha.                                                                                   |
-| Zoomabhängig | Aus                   | Changes table creation size based on the zoom level.                                                                |
+| Objekt       | Standard                       | Beschreibung                                                                                                                                                           |
+| ------------ | ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Zeilen       | 3                              | Anfängliche Anzahl der Zeilen.                                                                                                                         |
+| Spalten      | 3                              | Anfängliche Anzahl der Spalten.                                                                                                                        |
+| Breite       | 0                              | Feste Tabellenbreite. Bei `0` richtet sich die Breite nach der Spaltenzahl.                                                            |
+| Höhe         | 0                              | Feste Tabellenhöhe. Bei `0` richtet sich die Höhe nach der Zeilenzahl.                                                                 |
+| Rahmen       | Schwarz, durchgehend, Breite 1 | Farbe, Breite und Strichstil der Tabellenrahmen. Bei unterbrochenen Linien können Sie auch die Länge der Striche und Lücken festlegen. |
+| Füllung      | Transparent                    | Hintergrundfarbe und Alphawert der Tabelle.                                                                                                            |
+| Zoomabhängig | Aus                            | Passt die Größe der Tabelle beim Erstellen an die Zoomstufe an.                                                                                        |

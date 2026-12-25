@@ -1,14 +1,14 @@
 ---
-title: Eye dropper tool
+title: قطّارة الألوان
 ---
 
-:::note[⚡ Action tool]
+:::note[⚡ أداة إجراء]
 
-This is a special action tool.
-It can't be selected permanently and will run the action immediately when you click on it.
+هذه أداة خاصة لتنفيذ إجراء.
+لا يمكن تحديدها بشكل دائم، إذ تنفّذ الإجراء فور النقر عليها.
 
 :::
 
-When clicking on this tool you can find the color of the part you clicked on. The color will be copied to the clipboard. You can also choose colors directly with the [color picker](../../colors/).
+انقر بهذه الأداة على أي موضع لمعرفة لونه. سيُنسخ اللون إلى الحافظة. يمكنك أيضًا اختيار الألوان مباشرةً من [منتقي الألوان](../../colors/).
 
-If used as a [temporary tool](../#temporary-tools), the color will be applied to the primary selected tool.
+عند استخدامها [كأداة مؤقتة](../#temporary-tools)، يُطبّق اللون على الأداة الأساسية المحددة.

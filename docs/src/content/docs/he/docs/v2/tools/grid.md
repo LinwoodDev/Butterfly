@@ -1,27 +1,27 @@
 ---
-title: Grid tool
+title: רשת
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 כלי שניתן להפעיל ולכבות]
 
-This is a special tool.
-It can't be selected and will run the action immediately when you click on it.
+זהו כלי מיוחד.
+אי אפשר לבחור בו. הפעולה מתבצעת מיד בלחיצה עליו.
 
 :::
 
-With this tool you can show a grid over the canvas.
-Inputs get snapped to the grid.
+הכלי מציג רשת מעל משטח הציור.
+הקלט נצמד לרשת.
 
-The grid is a canvas aid. To draw straight lines at a chosen angle, use the [Ruler tool](../ruler/). To make a grid part of the page itself, configure a [pattern background](../../background/#pattern-layers).
+הרשת מסייעת בציור על המשטח. לציור קווים ישרים בזווית מסוימת, השתמשו ב[סרגל](../ruler/). כדי להוסיף את הרשת לעמוד עצמו, הגדירו [רקע עם דוגמה](../../background/#pattern-layers).
 
-## Configuration
+## הגדרות
 
-|   Property |           Default           | תיאור                                                                                                  |
-| ---------: | :-------------------------: | :----------------------------------------------------------------------------------------------------- |
-|       גודל | (20, 20) | The size of the grid cells on the x and y axis.                                        |
-|     Offset |  (0, 0)  | The offset of the grid on the x and y axis.                                            |
-|      Color |            Black            | The color of the grid.                                                                 |
-|       אלפא |             255             | The opacity of the grid lines.                                                         |
-|    עובי קו |              1              | The width of the grid lines.                                                           |
-|   תלוי זום |            false            | Changes the grid cell spacing and snapping behavior relative to the zoom level.        |
-| תלוי מיקום |            false            | Makes the grid depend on the canvas position instead of staying fixed on the viewport. |
+|     מאפיין |          ברירת מחדל         | תיאור                                                                  |
+| ---------: | :-------------------------: | :--------------------------------------------------------------------- |
+|       גודל | (20, 20) | גודל תאי הרשת בצירים X ו־Y.                            |
+|       היסט |  (0, 0)  | היסט הרשת בצירים X ו־Y.                                |
+|        צבע |             שחור            | צבע הרשת.                                              |
+|       אלפא |             255             | אטימות קווי הרשת.                                      |
+|    עובי קו |              1              | עובי קווי הרשת.                                        |
+|   תלוי זום |            false            | התאמת המרחק בין קווי הרשת וההיצמדות אליהם לרמת ההגדלה. |
+| תלוי מיקום |            false            | הרשת נעה עם משטח הציור במקום להישאר קבועה בתצוגה.      |

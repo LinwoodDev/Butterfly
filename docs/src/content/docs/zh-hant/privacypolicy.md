@@ -1,71 +1,61 @@
 ---
-title: Privacy Policy
+title: 隱私政策
 tableOfContents: false
 ---
 
-This is the privacy policy of the app. Please read it carefully.
-Click [here](https://go.linwood.dev/privacypolicy) to read the privacy policy of the website.
+這是本應用程式的隱私權政策。請仔細閱讀。按[這裡](https://go.linwood.dev/privacypolicy)閱讀網站的隱私權政策。
 
-CodeDoctor built the Butterfly app as an Open Source app. This SERVICE is provided by CodeDoctor at no cost and is intended for use as is.
+CodeDoctor 開發的 Butterfly 是一款開放原始碼應用程式。 CodeDoctor 免費提供本服務，請依服務現況使用。
 
-This page is used to inform visitors regarding my policies with the collection, use, and disclosure of Personal Information if anyone decided to use my Service.
+本頁旨在告知訪客，若您決定使用我的服務，我對於蒐集、使用及揭露個人資料的政策為何。
 
-If you choose to use my Service, then you agree to the collection and use of information in relation to this policy. The Personal Information that I collect is used for providing and improving the
-Service. I will not use or share your information with anyone except as described in this Privacy Policy.
+若您選擇使用我的服務，即表示您同意我依本政策蒐集及使用資訊。我蒐集的個人資料用於提供及改善本服務。除本隱私權政策所述情況外，我不會使用您的資訊或與任何人分享。
 
-The terms used in this Privacy Policy have the same meanings as in our Terms and Conditions, which is accessible at Butterfly unless otherwise defined in this Privacy Policy.
+除非本隱私權政策另有定義，否則本政策所用詞彙的意義與 Butterfly 中可查閱的服務條款相同。
 
-**Information Collection and Use**
+**資訊的蒐集與使用**
 
-For a better experience, while using our Service, I may require you to provide us with certain personally identifiable information. The information that I request will be retained on your device and
-is not collected by me in any way.
+為提供更好的體驗，您使用本服務時，我可能會要求您提供某些可識別個人身分的資訊。我要求您提供的資訊會留在您的裝置上，我不會以任何方式蒐集這些資訊。
 
-The app does use third party services that may collect information used to identify you.
+本應用程式確實使用第三方服務，這些服務可能會蒐集能識別您身分的資訊。
 
-Link to privacy policy of third party service providers used by the app
+本應用程式使用的第三方服務供應商隱私權政策連結
 
-- [Google Play Services](https://www.google.com/policies/privacy/)
+- [Google Play 服務](https://www.google.com/policies/privacy/)
 
-**Cookies**
+**Cookie**
 
-Cookies are files with a small amount of data that are commonly used as anonymous unique identifiers. These are sent to your browser from the websites that you visit and are stored on your device's
-internal memory.
+Cookie 是含有少量資料的檔案，通常用作匿名的唯一識別碼。您造訪的網站會將這些檔案傳送至瀏覽器，並儲存在裝置的內部儲存空間。
 
-This Service does not use these “cookies” explicitly. However, the app may use third party code and libraries that use “cookies” to collect information and improve their services. You have the option
-to either accept or refuse these cookies and know when a cookie is being sent to your device. If you choose to refuse our cookies, you may not be able to use some portions of this Service.
+本服務不會直接使用這些 Cookie。不過，本應用程式可能使用第三方程式碼和程式庫，而這些程式碼和程式庫會使用 Cookie 蒐集資訊並改善服務。您可以選擇接受或拒絕這些 Cookie，也可以得知何時有 Cookie 傳送到您的裝置。若您拒絕我們的 Cookie，可能無法使用本服務的部分功能。
 
-**Service Providers**
+**服務供應商**
 
-I may employ third-party companies and individuals due to the following reasons:
+我可能基於下列原因委託第三方公司和個人：
 
-- To facilitate our Service;
-- To provide the Service on our behalf;
-- To perform Service-related services; or
-- To assist us in analyzing how our Service is used.
+- 協助本服務運作、
+- 代表我們提供本服務、
+- 執行與本服務相關的工作，或
+- 協助我們分析本服務的使用情形。
 
-I want to inform users of this Service that these third parties have access to your Personal Information. The reason is to perform the tasks assigned to them on our behalf. However, they are obligated
-not to disclose or use the information for any other purpose.
+請本服務使用者注意，這些第三方有權存取您的個人資料。這是為了讓他們代表我們執行受委託的工作。他們有義務不得為其他目的揭露或使用這些資訊。
 
-**Security**
+**安全性**
 
-I value your trust in providing us your Personal Information, thus we are striving to use commercially acceptable means of protecting it. But remember that no method of transmission over the internet,
-or method of electronic storage is 100% secure and reliable, and I cannot guarantee its absolute security.
+我重視您提供個人資料時給予我們的信任，因此我們力求採用商業上可接受的方式保護這些資料。但請記得，網際網路傳輸和電子儲存方式都無法保證百分之百安全可靠，我也無法保證資料絕對安全。
 
-**Links to Other Sites**
+**其他網站的連結**
 
-This Service may contain links to other sites. If you click on a third-party link, you will be directed to that site. Note that these external sites are not operated by me. Therefore, I strongly
-advise you to review the Privacy Policy of these websites. I have no control over and assume no responsibility for the content, privacy policies, or practices of any third-party sites or services.
+本服務可能包含其他網站的連結。按一下第三方連結後，您會前往該網站。請注意，這些外部網站並非由我經營。因此，我強烈建議您詳閱這些網站的隱私權政策。我無法控制任何第三方網站或服務的內容、隱私權政策或做法，也不對此負責。
 
-**Changes to This Privacy Policy**
+**隱私權政策的變更**
 
-I may update our Privacy Policy from time to time. Thus, you are advised to review this page periodically for any changes. I will notify you of any changes by posting the new Privacy Policy on this
-page.
+我可能不時更新本隱私權政策。建議您定期查閱本頁，瞭解是否有變更。如有變更，我會在本頁公布新的隱私權政策以通知您。
 
-This policy is effective as of 2021-02-07
+本政策自 2021 年 2 月 7 日起生效。
 
-**Contact Us**
+**聯絡我們**
 
-If you have any questions or suggestions about my Privacy Policy, do not hesitate to contact me at contact@linwood.dev.
+若您對我的隱私權政策有任何疑問或建議，歡迎來信 contact@linwood.dev。
 
-This privacy policy page was created at [privacypolicytemplate.net](https://privacypolicytemplate.net) and modified/generated
-by [App Privacy Policy Generator](https://app-privacy-policy-generator.nisrulz.com/)
+本隱私權政策頁面建立於 [privacypolicytemplate.net](https://privacypolicytemplate.net)，並使用 [App Privacy Policy Generator](https://app-privacy-policy-generator.nisrulz.com/) 修改及產生。

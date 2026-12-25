@@ -2,14 +2,14 @@
 title: "Narzędzia"
 ---
 
-Tools draw, edit, import, or arrange content on the canvas. View tools control how you work with it, while action tools run a command immediately.
+Narzędzia służą do rysowania, edytowania, importowania i rozmieszczania zawartości na płótnie. Narzędzia widoku określają sposób pracy z płótnem, a narzędzia działań natychmiast wykonują polecenia.
 
-Use the sidebar to learn more about individual tools. For file workflows, see [Importing](../importing/) and [Exporting](../exporting/).
+Więcej informacji o narzędziach znajdziesz na pasku bocznym. Informacje o pracy z plikami znajdziesz w sekcjach [Importowanie](../importing/) i [Eksportowanie](../exporting/).
 
-Add a tool with the plus button. Drag toolbar tools to reorder them, and select one to use it. Select a configurable tool again to open its properties. Action tools run immediately when selected.
+Dodaj narzędzie przyciskiem z plusem. Przeciągaj narzędzia na pasku, aby zmienić kolejność, i wybierz jedno, aby go użyć. Wybierz ponownie konfigurowalne narzędzie, aby otworzyć jego właściwości. Narzędzia działań uruchamiają się od razu po wybraniu.
 
-The name of the tool will be displayed as tooltip on hover on the tool.
+Po najechaniu na narzędzie pojawi się dymek z jego nazwą.
 
-## Temporary tools {#temporary-tools}
+## Narzędzia tymczasowe {#temporary-tools}
 
-There can be only one temporary tool at a time. It appears on the left of the toolbar and will disappear when another tool is selected.
+Jednocześnie może być aktywne tylko jedno narzędzie tymczasowe. Pojawia się po lewej stronie paska narzędzi i znika po wybraniu innego narzędzia.

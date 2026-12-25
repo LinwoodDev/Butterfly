@@ -1,5 +1,5 @@
 ---
-title: Hand tool
+title: Strumento «Mano»
 ---
 
-With this tool you can move on the page.
+Questo strumento consente di spostarsi nella pagina.

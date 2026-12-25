@@ -1,59 +1,59 @@
 ---
-title: Paints
+title: Festékek
 ---
 
-Paint controls how a stroke or fill appears. The [Pen](../tools/pen/), [Shape](../tools/shape/), and [Polygon](../tools/polygon/) tools offer paint settings for their stroke and, where applicable, their fill. Open the tool's properties and choose Solid color, Gradient, Image, or SVG in the paint control.
+A festés határozza meg a vonás vagy a kitöltés megjelenését. A [Toll](../tools/pen/), az [Alakzat](../tools/shape/) és a [Sokszög](../tools/polygon/) eszköznél a körvonal, illetve ahol értelmezhető, a kitöltés festését is beállíthatja. Nyissa meg az eszköz tulajdonságait, és válassza az Egyszínű, Színátmenet, Kép vagy SVG lehetőséget a festés vezérlőjén.
 
-## Solid color {#solid-color}
+## Egyszínű {#solid-color}
 
-Use one color throughout the stroke or fill. Select it with the [color picker](../colors/). A transparent solid color is the initial fill for tools that can enclose an area.
+Egyetlen színt használ a teljes vonáshoz vagy kitöltéshez. Válassza ki a [színválasztóval](../colors/). Azoknál az eszközöknél, amelyekkel zárt területet rajzolhat, a kezdeti kitöltés átlátszó, egyszínű festés.
 
-| Property    | Default                                  | Leírás                                                                                                  |
-| ----------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| Szín        | Black for strokes; transparent for fills | Color of the painted region.                                                            |
-| Áttetszőség | 255 for strokes; 0 for fills             | Opacity from transparent (`0`) to opaque (`255`). |
-| Blur        | 0                                        | Softens the edge of the painted region.                                                 |
+| Tulajdonság | Alapértelmezett                           | Leírás                                                                                                                          |
+| ----------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Szín        | Vonásoknál fekete, kitöltéseknél átlátszó | A festett terület színe.                                                                                        |
+| Alfa        | Vonásoknál 255, kitöltéseknél 0           | Fedettség a teljesen átlátszótól (`0`) a teljesen átlátszatlanig (`255`). |
+| Elmosás     | 0                                         | Lágyítja a festett terület szélét.                                                                              |
 
-## Gradient
+## Színátmenet
 
-Blend between color stops using a linear or radial layout. When you switch an existing paint to a gradient, its first stop uses the current color and alpha. The overall **Alpha** slider changes the alpha of every stop; you can also edit stops individually.
+Egyenes vonal mentén vagy sugárirányban képez átmenetet a színpontok között. Ha egy meglévő festést színátmenetre vált, az első színpont átveszi az aktuális színt és alfaértéket. A közös **Alfa** csúszka az összes színpont alfaértékét módosítja, de a pontok külön is szerkeszthetők.
 
-| Property    | Default                                                               | Leírás                                                                                                                          |
-| ----------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Color stops | Black at `0`; white at `1`                                            | Each stop has an offset, color, and alpha value. The offset determines where the color appears. |
-| Áttetszőség | 255 for a new opaque stroke; 0 when converted from a transparent fill | Changes the opacity of all stops, from `0` to `255`.                                                            |
-| Blur        | `0`                                                                   | Softens the painted edge.                                                                                       |
+| Tulajdonság              | Alapértelmezett                                                  | Leírás                                                                                                                                  |
+| ------------------------ | ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Színátmenet csomópontjai | A `0` helyen fekete, az `1` helyen fehér                         | Minden színpontnak van eltolása, színe és alfaértéke. Az eltolás határozza meg, hol jelenik meg a szín. |
+| Alfa                     | Új, átlátszatlan vonásnál 255, átlátszó kitöltésből átalakítva 0 | Az összes színpont fedettségét módosítja `0` és `255` között.                                                           |
+| Elmosás                  | `0`                                                              | Lágyítja a festett szélt.                                                                                               |
 
-### Linear gradient
+### Lineáris színátmenet
 
-The start and end positions define the gradient axis. Coordinates are relative to the painted element: `(0, 0)` is its top left and `(1, 1)` its bottom right.
+A kezdő- és végpont határozza meg a színátmenet tengelyét. A koordináták a festett elemhez viszonyítandók. A `(0, 0)` a bal felső, az `(1, 1)` a jobb alsó sarok.
 
-| Property | Default  | Leírás                                      |
-| -------- | -------- | ------------------------------------------- |
-| Indítás  | `(0, 0)` | Start of the gradient axis. |
-| End      | `(1, 0)` | End of the gradient axis.   |
+| Tulajdonság | Alapértelmezett | Leírás                                             |
+| ----------- | --------------- | -------------------------------------------------- |
+| Indítás     | `(0, 0)`        | A színátmenet tengelyének kezdete. |
+| Vége        | `(1, 0)`        | A színátmenet tengelyének vége.    |
 
-### Radial gradient
+### Sugárirányú színátmenet
 
-A radial gradient spreads from an inner point toward an outer circle. Positions are relative to the painted element; radii are relative to half the diagonal of its bounds.
+A sugárirányú színátmenet egy belső pontból egy külső kör felé terjed. A helyzetek a festett elemhez, a sugarak pedig a befoglaló téglalap átlójának feléhez viszonyítandók.
 
-| Property     | Default              | Leírás                                                                        |
-| ------------ | -------------------- | ----------------------------------------------------------------------------- |
-| Közép        | `(0.5, 0.5)`         | Center of the outer circle, relative to the element bounds.   |
-| Radius       | `0.5`                | Radius of the outer circle.                                   |
-| Focal point  | Off; uses the center | Enable to move the inner starting point away from the center. |
-| Focal radius | `0`                  | Radius of the inner circle when the focal point is enabled.   |
+| Tulajdonság | Alapértelmezett                      | Leírás                                                                                     |
+| ----------- | ------------------------------------ | ------------------------------------------------------------------------------------------ |
+| Közép       | `(0.5, 0.5)`                         | A külső kör középpontja az elem határaihoz képest.                         |
+| Sugár       | `0.5`                                | A külső kör sugara.                                                        |
+| Fókuszpont  | Kikapcsolva, a középpontot használja | Kapcsolja be, ha a belső kezdőpontot el szeretné mozdítani a középpontból. |
+| Fókuszsugár | `0`                                  | A belső kör sugara, ha a fókuszpont engedélyezve van.                      |
 
-## Image and SVG paint
+## Festés képpel vagy SVG-vel
 
-Use an imported raster image or SVG as the paint source. Select **Image** or **SVG**, then use **Import** in the paint controls to choose a file. The source is stored with the document.
+A festés forrásaként importált raszterképet vagy SVG-t használhat. Válassza a **Kép** vagy az **SVG** lehetőséget, majd a festés vezérlőinél az **Importálás** gombbal válasszon fájlt. A forrást az alkalmazás a dokumentummal együtt tárolja.
 
-| Property    | Default | Leírás                                                                                         |
-| ----------- | ------- | ---------------------------------------------------------------------------------------------- |
-| Forráskód   | Nincs   | Image or SVG to use in the painted region.                                     |
-| Tint        | White   | Color filter. White at full alpha preserves the source colors. |
-| Áttetszőség | 255     | Opacity of the tinted source, from `0` to `255`.                               |
-| Skálázás    | `0.25`  | Size of the source pattern in the painted region.                              |
-| Blur        | `0`     | Softens the painted edge.                                                      |
+| Tulajdonság | Alapértelmezett | Leírás                                                                                     |
+| ----------- | --------------- | ------------------------------------------------------------------------------------------ |
+| Forráskód   | Nincs           | A festett területen használandó kép vagy SVG.                              |
+| Színezés    | Fehér           | Színszűrő. A teljesen fedő fehér megőrzi a forrás színeit. |
+| Alfa        | 255             | A színezett forrás fedettsége `0` és `255` között.                         |
+| Skálázás    | `0.25`          | A forrásminta mérete a festett területen.                                  |
+| Elmosás     | `0`             | Lágyítja a festett szélt.                                                  |
 
-To place an image or SVG as a separate canvas element, see [Importing](../importing/). To cover a rectangular area with a ruled or dotted pattern, use the [Texture tool](../tools/texture/). Page-wide patterns are configured under [Background](../background/).
+Kép vagy SVG önálló vászonelemként való elhelyezéséhez lásd az [Importálás](../importing/) részt. Ha egy téglalap alakú területet vonalas vagy pontozott mintával fedne le, használja a [Textúra eszközt](../tools/texture/). Az egész oldalra kiterjedő mintákat a [Háttér](../background/) részen állíthatja be.

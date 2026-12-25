@@ -2,38 +2,33 @@
 title: "Rakenna oma"
 ---
 
-1. Install git and the Flutter version specified in `app/pubspec.yaml`
+1. Asenna Git ja tiedostossa `app/pubspec.yaml` määritetty Flutter-versio.
 2. Monista tietovarasto
 3. Siirry sovelluksen hakemistoon
-4. Käytä leikkuri työkalua sovelluksen kokoamiseen
+4. Käännä sovellus Flutter-työkalulla
    - `flutter build apk`
    - `flutter build appbundle`
-   - `flutter build web --wasm --no-deprecated-js-interop --release --no-web-resources-cdn`, then
-     `dart pub get -C ../tools` and `dart run ../tools/build_web_service_worker.dart` to enable offline loading
+   - [Käännä verkkoversio OneNote- ja offline-tuella](/downloads/selfhosting#simple-server)
    - `flutter build linux`
    - `flutter build windows`
    - `flutter build ios --release --no-codesign`\
-     after that, create a folder named "Payload", copy Runner.app into it and zip the payload folder. Then rename ".zip" to ".ipa".
+   Luo sitten kansio nimeltä Payload, kopioi Runner.app siihen ja pakkaa Payload-kansio ZIP-tiedostoksi. Vaihda lopuksi tiedostopääte .zip päätteeksi .ipa.
 5. Käännetyt tiedostot ovat koostamishakemistossa
 
-## Offline builds
+## Kääntäminen ilman verkkoyhteyttä
 
-The packaging helper separates preparing dependencies online from building with
-local dependencies. It supports Android, Linux, Windows, macOS, iOS, and web from
-one Dart command. Install the Flutter version specified in `app/pubspec.yaml` and
-[rustup](https://rustup.rs), plus the tools for your target:
+Paketointityökalu erottaa verkossa tehtävän riippuvuuksien valmistelun ja paikallisia riippuvuuksia käyttävän käännösvaiheen toisistaan. Samalla Dart-komennolla voi kääntää sovelluksen Androidille, Linuxille, Windowsille, macOS:lle, iOS:lle ja verkkoon. Asenna tiedostossa `app/pubspec.yaml` määritetty Flutter-versio, [rustup](https://rustup.rs) ja kohdealustan työkalut.
 
-| `--platform` | Build host               | Additional prerequisites                                                          | Output under `app/build/`                                             |
-| ------------ | ------------------------ | --------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| `android`    | Linux, Windows, or macOS | Java and Android SDK with accepted licenses                                       | `app/outputs/flutter-apk/app-<flavor>-release.apk`                    |
-| `linux`      | Linux                    | Flutter's Linux development libraries, CMake, Ninja, Clang, and libsecret headers | `linux/<arch>/<flavor>/release/bundle/`                               |
-| `windows`    | Ikkunat                  | Visual Studio's Flutter desktop build tools                                       | `windows/<arch>/<flavor>/runner/Release/`                             |
-| `macos`      | macOS                    | Xcode and the project's Apple dependency tooling                                  | `macos/Build/Products/Release/butterfly.app`                          |
-| `ios`        | macOS                    | Xcode and the project's Apple dependency tooling                                  | `ios/iphoneos/Runner.app` (unsigned)               |
-| `web`        | Linux, Windows, or macOS | `wasm-pack` on PATH                                                               | `web/`, including the OneNote Wasm library and offline service worker |
+| `--platform` | Käännösympäristö         | Muut vaatimukset                                                                      | Tuloste hakemistossa `app/build/`                                                    |
+| ------------ | ------------------------ | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| `android`    | Linux, Windows tai macOS | Java ja Android SDK, joiden käyttöoikeusehdot on hyväksytty                           | `app/outputs/flutter-apk/app-<flavor>-release.apk`                                   |
+| `linux`      | Linux                    | Flutterin Linux-kehityskirjastot, CMake, Ninja, Clang ja libsecretin otsikkotiedostot | `linux/<arch>/<flavor>/release/bundle/`                                              |
+| `windows`    | Windows                  | Visual Studion työkalut Flutter-työpöytäsovellusten kääntämiseen                      | `windows/<arch>/<flavor>/runner/Release/`                                            |
+| `macos`      | macOS                    | Xcode ja projektin riippuvuustyökalut Applen alustoille                               | `macos/Build/Products/Release/butterfly.app`                                         |
+| `ios`        | macOS                    | Xcode ja projektin riippuvuustyökalut Applen alustoille                               | `ios/iphoneos/Runner.app` (allekirjoittamaton)                    |
+| `web`        | Linux, Windows tai macOS | `wasm-pack` 0.15.0 PATH-hakupolussa                   | `web/`, mukana OneNoten Wasm-kirjasto ja offline-käytön mahdollistava service worker |
 
-Run these commands from the repository root, choosing the same platform for both
-steps. If omitted, `--platform` defaults to the host OS:
+Suorita nämä komennot koodivaraston juuresta. Valitse sama alusta molemmissa vaiheissa. Jos jätät valitsimen `--platform` pois, käytetään isäntäkoneen käyttöjärjestelmää.
 
 ```sh
 # Network access is needed for this step, including an initial release build.
@@ -44,56 +39,28 @@ dart tools/build_offline.dart prepare --platform android --flavor production
 dart tools/build_offline.dart build --platform android
 ```
 
-For example, use `--platform linux` for a Linux desktop bundle or `--platform web`
-for the web app. Use `--flavor nightly` for the nightly app; production is the
-default. The build command remembers the prepared flavor and architectures;
-changing them requires preparing again.
+Käytä esimerkiksi Linuxin työpöytäpaketille valitsinta `--platform linux` ja verkkosovellukselle valitsinta `--platform web`. Valitse yöversio valitsimella `--flavor nightly`. Oletuksena on tuotantoversio. Käännöskomento muistaa valmistellun version ja arkkitehtuurit. Jos muutat niitä, tee valmistelu uudelleen.
 
-Additional `--dart-define=KEY=VALUE` options are remembered too. The build command
-also accepts `--analyze-size` and `--code-size-directory` for size reports.
+Myös ylimääräiset `--dart-define=KEY=VALUE`-valitsimet tallennetaan. Kokoraportteja varten käännöskomento hyväksyy myös valitsimet `--analyze-size` ja `--code-size-directory`.
 
-Android includes ARMv7, ARM64, and x86_64 by default. Pass
-`--target-platform android-arm64` to prepare a smaller APK. Linux and Windows
-default to the host architecture. Linux also accepts an explicit matching target,
-such as `--target-platform linux-arm64` on an ARM64 host. Windows uses the host
-architecture selected by Flutter. macOS prepares both Intel and Apple Silicon
-libraries, and iOS builds for ARM64 devices without code signing. The web build
-also prepares Rust nightly with `rust-src` for the OneNote Wasm compilation.
+Android-versio sisältää oletuksena ARMv7-, ARM64- ja x86_64-arkkitehtuurit. Saat pienemmän APK:n valitsimella `--target-platform android-arm64`. Linux ja Windows käyttävät oletuksena isäntäkoneen arkkitehtuuria. Linuxissa voit myös määrittää isäntäkoneen arkkitehtuuria vastaavan kohteen erikseen, esimerkiksi `--target-platform linux-arm64` ARM64-koneella. Windows käyttää Flutterin valitsemaa isäntäkoneen arkkitehtuuria. macOS:lle valmistellaan sekä Intelin että Applen piirien kirjastot. iOS-versio käännetään ARM64-laitteille ilman koodin allekirjoitusta. Verkkoversio käyttää jäsentimelle kiinnitettyä Rust-työkaluketjua ja kohdetta `wasm32-unknown-unknown`.
 
-Dependencies are stored in `.offline-build/<platform>`, including a private Pub
-cache, Cargo cache, PDFium archives where used, and Android's Gradle cache.
-Use `--cache-dir /path/to/cache` on both commands to choose another location.
-Flutter and native SDK components, installed Rust toolchains, and native build
-tool caches remain in their installed locations. Keep these, the prepared cache,
-checkout, and platform build directories on the same machine between the two
-steps. Apple builds also need their prepared CocoaPods/Swift package dependencies;
-web builds need the prepared `wasm-pack` tools and their cache.
-Keep `tools/.dart_tool` and the helper's installed Pub dependencies available too.
-Invoke the script directly as shown above so Dart does not resolve dependencies
-automatically during the offline step.
+Riippuvuudet tallennetaan hakemistoon `.offline-build/<platform>`. Näitä ovat erillinen Pub-välimuisti, Cargo-välimuisti, mahdolliset PDFium-arkistot ja Androidin Gradle-välimuisti.
+Voit valita toisen sijainnin lisäämällä `--cache-dir /path/to/cache` molempiin komentoihin.
+Flutterin ja alustakohtaisten SDK:iden osat, asennetut Rust-työkaluketjut sekä alustakohtaisten käännöstyökalujen välimuistit pysyvät alkuperäisissä sijainneissaan. Pidä nämä, valmisteltu välimuisti, koodin työkopio ja alustakohtaiset käännöshakemistot samalla koneella vaiheiden välillä. Applen alustat tarvitsevat myös valmistellut CocoaPods- ja Swift-pakettien riippuvuudet. Verkkoversio tarvitsee valmistellut `wasm-pack`-työkalut ja niiden välimuistin.
+Säilytä myös `tools/.dart_tool` ja apuohjelman asennetut Pub-riippuvuudet.
+Kutsu komentosarjaa suoraan yllä olevan esimerkin mukaisesti, jotta Dart ei selvitä riippuvuuksia automaattisesti offline-vaiheessa.
 
-The helper replaces the PDFium download hook only in its private Pub cache. It
-supports the Android, Linux, Windows, and macOS archive layouts; iOS retains its
-existing Core Graphics implementation, and web uses its packaged Wasm assets.
-During the offline build, Pub uses `--offline --enforce-lockfile`, Android's Gradle
-uses offline dependency resolution, and Cargo uses offline mode and a locked
-dependency graph.
-Changed lockfiles, build configuration, or PDFium archives require preparing again.
-Missing dependencies cause the build to fail. To verify that SDKs and other build
-tools also make no unexpected network requests, run the build with networking
-disabled while allowing loopback for local build tool processes.
+Apuohjelma korvaa PDFiumin latauskoodin vain omassa Pub-välimuistissaan. Se tukee Androidin, Linuxin, Windowsin ja macOS:n arkistorakenteita. iOS käyttää edelleen Core Graphicsia ja verkkoversio mukana toimitettuja Wasm-resursseja.
+Offline-käännöksessä Pub käyttää valitsimia `--offline --enforce-lockfile`, Androidin Gradle selvittää riippuvuudet ilman verkkoyhteyttä ja Cargo käyttää offline-tilaa ja lukittua riippuvuusgraafia.
+Jos lukkotiedostot, käännösasetukset tai PDFium-arkistot muuttuvat, valmistelu on tehtävä uudelleen.
+Jos riippuvuuksia puuttuu, käännös epäonnistuu. Voit tarkistaa, etteivät SDK:t tai muut käännöstyökalut tee odottamattomia verkkopyyntöjä, suorittamalla käännöksen ilman verkkoyhteyttä. Salli kuitenkin paikallisten käännösprosessien liikenne loopback-liitännän kautta.
 
-The existing Android, Linux, Windows, macOS, iOS, and web CI jobs run the helper's
-prepare and build steps. Android reuses its legacy-packaging build for the offline
-check, and the x86_64 desktop jobs reuse their size-analysis builds. Other targets
-perform an incremental offline rebuild in the same job. Android, Linux, and web
-checks run with only loopback networking; Windows and Apple builds use the helper's
-offline dependency resolution with their prepared native tool caches.
+Nykyiset Androidin, Linuxin, Windowsin, macOS:n, iOS:n ja verkkoversion CI-tehtävät suorittavat apuohjelman valmistelu- ja käännösvaiheet. Androidin offline-tarkistuksessa käytetään uudelleen vanhalla tavalla pakattua versiota. Työpöydän x86_64-tehtävät käyttävät kokoanalyysia varten käännettyjä versioita. Muille kohteille tehdään samassa tehtävässä uusi, vain muutokset huomioiva offline-käännös. Androidin, Linuxin ja verkkoversion tarkistukset sallivat vain loopback-liikenteen. Windowsissa ja Applen alustoilla apuohjelma selvittää riippuvuudet offline-tilassa alustakohtaisten työkalujen valmistelluista välimuisteista.
 
-### Locally built PDFium
+### Paikallisesti käännetty PDFium
 
-Packagers can supply their own PDFium archives instead of downloading upstream
-binaries:
+Pakettien ylläpitäjät voivat toimittaa omat PDFium-arkistonsa sen sijaan, että lataisivat alkuperäisen projektin valmiit binaarit.
 
 ```sh
 dart tools/build_offline.dart prepare --platform android \
@@ -101,26 +68,18 @@ dart tools/build_offline.dart prepare --platform android \
 dart tools/build_offline.dart build --platform android
 ```
 
-`PDFIUM_ARCHIVE_DIR` is an alternative to `--pdfium-dir`. The directory must contain
-the selected target's gzip-compressed tar archives:
+`PDFIUM_ARCHIVE_DIR` on vaihtoehto valitsimelle `--pdfium-dir`. Hakemiston on sisällettävä valitun kohteen gzip-pakatut tar-arkistot.
 
-| Platform | Archive names                        | Library inside each archive |
-| -------- | ------------------------------------ | --------------------------- |
-| Android  | `pdfium-android-{arm,arm64,x64}.tgz` | `lib/libpdfium.so`          |
-| Linux    | `pdfium-linux-{arm64,x64}.tgz`       | `lib/libpdfium.so`          |
-| Ikkunat  | `pdfium-win-{arm64,x64}.tgz`         | `bin/pdfium.dll`            |
-| macOS    | `pdfium-mac-{arm64,x64}.tgz`         | `lib/libpdfium.dylib`       |
+| Alusta  | Arkistojen nimet                     | Kunkin arkiston sisältämä kirjasto |
+| ------- | ------------------------------------ | ---------------------------------- |
+| Android | `pdfium-android-{arm,arm64,x64}.tgz` | `lib/libpdfium.so`                 |
+| Linux   | `pdfium-linux-{arm64,x64}.tgz`       | `lib/libpdfium.so`                 |
+| Windows | `pdfium-win-{arm64,x64}.tgz`         | `bin/pdfium.dll`                   |
+| macOS   | `pdfium-mac-{arm64,x64}.tgz`         | `lib/libpdfium.dylib`              |
 
-Only selected architectures are required. Each library must be a regular file
-for the corresponding ABI. iOS and web do not need these native archives. Build
-PDFium from the Chromium branch specified by `_pdfiumRelease` in the locked
-`pdfium_dart` package's `hook/build.dart`; currently this is `chromium/7811`.
+Vain valitut arkkitehtuurit tarvitaan. Jokaisen kirjaston on oltava kyseisen ABI:n mukainen tavallinen tiedosto. iOS ja verkkoversio eivät tarvitse näitä alustakohtaisia arkistoja. Käännä PDFium arvon `_pdfiumRelease` määrittämästä Chromium-haarasta. Arvo löytyy lukitun `pdfium_dart`-paketin tiedostosta `hook/build.dart` ja on tällä hetkellä `chromium/7811`.
 
-The helper checks archive contents and records SHA-256 hashes during preparation.
-These hashes detect changes between the two steps; they do not establish the
-provenance of supplied binaries. F-Droid's separate steps for building PDFium from
-source still apply. The helper expects those archives to exist during preparation.
+Valmistelun aikana apuohjelma tarkistaa arkistojen sisällön ja tallentaa SHA-256-tiivisteet.
+Tiivisteet paljastavat vaiheiden välillä tapahtuneet muutokset, mutta eivät todista toimitettujen binaarien alkuperää. F-Droidissa PDFium on edelleen käännettävä erikseen lähdekoodista. Apuohjelma tarvitsee arkistot jo valmisteluvaiheessa.
 
-After using the helper, running `flutter pub get` in `app` restores the normal
-dependency configuration for development. Run the helper's build command again to
-select its private cache.
+Kun olet käyttänyt apuohjelmaa, palauta kehityksen tavalliset riippuvuusasetukset suorittamalla `flutter pub get` hakemistossa `app`. Valitse apuohjelman oma välimuisti suorittamalla sen käännöskomento uudelleen.

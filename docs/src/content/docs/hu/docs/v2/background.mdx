@@ -11,53 +11,53 @@ import {Wrench,
 	Trash,
 	ArrowLeft,
 	ArrowRight
-	
+
 } from "@phosphor-icons/react";
 import logo from '/public/img/logo.svg';
 
-To edit the background of a page, click on the <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly button and then select <Image className="inline-icon"/> Background. On a computer, you can also use the shortcut `Ctrl+B`.
+Az oldal hátterének szerkesztéséhez kattintson a <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly gombra, majd válassza a <Image className="inline-icon"/> Háttér lehetőséget. Számítógépen a `Ctrl+Shift+B` billentyűparancsot is használhatja.
 
-Backgrounds can be composed of multiple background layers, which are drawn on top of each other.
+A háttér több, egymásra rajzolt háttérrétegből is állhat.
 
-For a pattern limited to a rectangular part of the canvas, use the [Texture tool](../tools/texture/). For patterns inside pen or shape strokes and fills, see [Paints](../paints/).
+Ha csak a vászon egy téglalap alakú részén szeretne mintát, használja a [Textúra eszközt](../tools/texture/). A tollvonások és alakzatok körvonalának vagy kitöltésének mintáiról lásd a [Festés](../paints/) részt.
 
-## Configuring Background Layers
+## Háttérrétegek beállítása
 
-On the Background screen, the first set of tabs shows the layers of the background.
+A Háttér képernyőn az első fülcsoport mutatja a háttér rétegeit.
 
-To add a new layer, use the <Plus className="inline-icon"/> button.
+Új réteg hozzáadásához használja a <Plus className="inline-icon"/> gombot.
 
-To delete the selected layer, use the <Trash className="inline-icon"/> button.
+A kijelölt réteg törléséhez használja a <Trash className="inline-icon"/> gombot.
 
-To reorder the layers, use the <ArrowLeft className="inline-icon"/> and <ArrowRight className="inline-icon"/> buttons. Layers are drawn from left to right, so layers on the right will appear on top of layers on the left.
+A rétegek sorrendjét a <ArrowLeft className="inline-icon"/> és <ArrowRight className="inline-icon"/> gombokkal módosíthatja. A rétegek balról jobbra rajzolódnak ki, így a jobb oldali rétegek a bal oldaliak fölött jelennek meg.
 
-## Background Layer Types
+## Háttérrétegek típusai
 
-There are two types of background layers: Patterns and Images/SVGs.
+Kétféle háttérréteg létezik: minták, illetve képek és SVG-k.
 
-### Pattern Layers \{#pattern-layers\}
+### Mintarétegek \{#pattern-layers\}
 
-There are many different pattern templates available that you can choose from. After selecting a pattern template, you can configure the following:
+Számos különböző mintasablon közül választhat. A mintasablon kiválasztása után a következőket állíthatja be:
 
 #### Háttér
 
-- Color - The color of the background of the pattern.
-- Alpha - The alpha/opacity of the background of the pattern.
+- Szín – A minta hátterének színe.
+- Alfa – A minta hátterének fedettsége.
 
-#### Horizontal / Vertical
+#### Vízszintes / Függőleges
 
-These sections allow you to configure the appearance of grid lines.
+Ezekben a szakaszokban állíthatja be a rácsvonalak megjelenését.
 
-- Color - The color of the grid lines.
-- Alpha - The alpha/opacity of the grid lines.
-- Width - The distance between grid lines.
-- Count - The number of grid lines in a group. To prevent grouping, use `1`.
-- Space - The distance between each group of grid lines.
-- Stroke Width - The thickness/weight of the grid lines.
+- Szín – A rácsvonalak színe.
+- Alfa – A rácsvonalak fedettsége.
+- Szélesség – A rácsvonalak távolsága.
+- Darabszám – Az egy csoportba tartozó rácsvonalak száma. Ha nem szeretne csoportosítást, használja az `1` értéket.
+- Térköz – Az egyes vonalcsoportok közötti távolság.
+- Vonalvastagság – A rácsvonalak vastagsága.
 
-For example, to create sheet music staffs, you can use the following configuration:
+Kottavonalak létrehozásához például a következő beállításokat használhatja:
 `Width: 40`, `Count: 5`, `Space: 80`
 
-### Image & SVG Layers
+### Kép- és SVG-rétegek
 
-These background layer types allow you to upload an image and use it as background for the page. Images will be tiled on the canvas, and you can configure the scale of the image to make the tiles larger or smaller. To place an image as a movable canvas element instead, see [Importing](../importing/).
+Ezeknél a háttérrétegeknél feltölthet egy képet, és beállíthatja az oldal háttereként. A kép csempeszerűen ismétlődik a vásznon. A kép méretarányával növelheti vagy csökkentheti a csempék méretét. Ha a képet mozgatható elemként szeretné a vászonra helyezni, lásd az [Importálás](../importing/) részt.

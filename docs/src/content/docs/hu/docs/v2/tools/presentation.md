@@ -2,29 +2,29 @@
 title: Prezentáció
 ---
 
-The Presentation tool animates the camera across a page. You can move and zoom the view between keyframes, pause at breakpoints, and play the result as a presentation. Add the tool from **Add**, then select it to open the presentation toolbar.
+A Prezentáció eszközzel animálhatja a kamera mozgását az oldalon. A kulcsképkockák között mozgathatja és nagyíthatja a nézetet, a töréspontoknál szünetet tarthat, az eredményt pedig prezentációként játszhatja le. A **Hozzáadás** menüben adja hozzá az eszközt, majd válassza ki a prezentációs eszköztár megnyitásához.
 
-## Create an animation
+## Animáció létrehozása
 
-1. Open the animation menu in the presentation toolbar and choose **Create**. Give the animation a name.
-2. Move to a frame on the timeline. Position and zoom the canvas where you want the camera to be at that point.
-3. Open the **Keyframe** menu. Add a camera keyframe to record the current position and zoom. Add more keyframes at later frames to create movement between them.
-4. Use **Play** to preview the animation and **Stop** to return to its start. The timeline and frame field let you jump to a specific frame.
+1. Nyissa meg a prezentációs eszköztár animációs menüjét, és válassza a **Létrehozás** lehetőséget. Adjon nevet az animációnak.
+2. Lépjen egy képkockára az idővonalon. Mozgassa és nagyítsa a vásznat úgy, ahogy az adott pillanatban látni szeretné a kamerán keresztül.
+3. Nyissa meg a **Kulcsképkocka** menüt. A jelenlegi helyzet és nagyítás rögzítéséhez adjon hozzá egy kamera-kulcsképkockát. Későbbi képkockákhoz is adjon hozzá kulcsképkockákat, hogy mozgás jöjjön létre közöttük.
+4. A **Lejátszás** gombbal megtekintheti az animációt, a **Leállítás** gombbal pedig visszatérhet az elejére. Az idővonalon és a képkockamezőben egy adott képkockára ugorhat.
 
-The Keyframe menu can also record only **Position** or **Zoom**. A **Breakpoint** pauses playback at that frame. Remove an unwanted key from the same menu after selecting its frame.
+A Kulcsképkocka menüben csak a **Pozíció** vagy csak a **Nagyítás** is rögzíthető. A **Töréspont** az adott képkockánál szünetelteti a lejátszást. A felesleges kulcsképkockát az adott képkocka kiválasztása után ugyanebben a menüben távolíthatja el.
 
-## Adjust and present
+## Beállítás és bemutatás
 
-Use the animation menu to duplicate, rename, or delete an animation. The settings menu controls **FPS** (frames per second), the current frame, and the animation's duration. A longer duration gives you more frames to work with; FPS controls playback speed.
+Az animációs menüben lemásolhatja, átnevezheti vagy törölheti az animációt. A beállítások menüben adhatja meg az **FPS** értékét (képkocka/másodperc), az aktuális képkockát és az animáció időtartamát. Hosszabb időtartam esetén több képkockával dolgozhat. Az FPS a lejátszás sebességét szabályozza.
 
-Open the presentation menu and choose **Play** to enter presentation mode. Butterfly shows the available controls before starting and offers a full-screen option. The same menu can export the animation to PDF using its camera positions and breakpoints. For other output formats, see [Exporting](../../exporting/).
+A prezentációs mód elindításához nyissa meg a prezentáció menüjét, majd válassza a **Lejátszás** lehetőséget. A Butterfly indítás előtt megmutatja az elérhető vezérlőket, és teljes képernyős módot is kínál. Ugyanebből a menüből a kamerahelyzetek és a töréspontok alapján PDF-be exportálhatja az animációt. További kimeneti formátumokért lásd az [Exportálás](../../exporting/) részt.
 
-## Animation settings
+## Animációs beállítások
 
-Animation settings are available after you select the tool:
+Az animáció beállításai az eszköz kiválasztása után érhetők el:
 
-| Setting   | Default    | Leírás                                                                              |
-| --------- | ---------- | ----------------------------------------------------------------------------------- |
-| FPS       | 24         | Frames played each second.                                          |
-| Időtartam | 250 frames | Total length of the animation timeline.                             |
-| Keyframes | Nincs      | Camera position, zoom, and breakpoints recorded at selected frames. |
+| Beállítás      | Alapértelmezett | Leírás                                                                                       |
+| -------------- | --------------- | -------------------------------------------------------------------------------------------- |
+| FPS            | 24              | A másodpercenként lejátszott képkockák száma.                                |
+| Időtartam      | 250 képkocka    | Az animáció idővonalának teljes hossza.                                      |
+| Kulcsképkockák | Nincs           | A kiválasztott képkockákon rögzített kamerahelyzet, nagyítás és töréspontok. |

@@ -1,17 +1,17 @@
 ---
-title: إحداثيات
+title: النقاط المرجعية
 ---
 
-With waypoints, you can save important locations in your notes and quickly navigate between them.
+تتيح لك النقاط المرجعية حفظ المواقع المهمة في ملاحظاتك والتنقل بينها بسرعة.
 
-Open the Waypoints dialog by clicking on the Butterfly button and selecting Waypoints, or by selecting the Waypoints icon in the Navigation Rail if it is enabled.
+افتح مربع حوار النقاط المرجعية بالنقر على زر Butterfly واختيار «النقاط المرجعية»، أو باختيار أيقونة النقاط المرجعية في شريط التنقل الجانبي إذا كان مفعّلًا.
 
-For a precise camera position or zoom before saving a waypoint, use [Utilities → Camera](../utilities/#camera).
+لضبط موضع الكاميرا أو مستوى التكبير بدقة قبل حفظ نقطة مرجعية، استخدم [الأدوات المساعدة ← الكاميرا](../utilities/#camera).
 
-To create a waypoint, move to the position on the canvas where you would like to place the waypoint, open the Waypoints dialog, and select Create. If Scale is checked, the canvas's current zoom amount will be saved in the waypoint, and the canvas will return to that same zoom amount whenever you navigate to the waypoint.
+لإنشاء نقطة مرجعية، انتقل إلى الموضع الذي تريد وضعها فيه على اللوحة، ثم افتح مربع حوار النقاط المرجعية واختر «إنشاء». إذا حدّدت خيار المقياس، يُحفظ مستوى التكبير الحالي للوحة في النقطة المرجعية وتعود اللوحة إلى مستوى التكبير نفسه كلما انتقلت إلى تلك النقطة.
 
-To replace/overwrite an existing waypoint, move to a new position on the canvas, open the Waypoints dialog, and select Replace.
+لاستبدال نقطة مرجعية موجودة، انتقل إلى موضع جديد على اللوحة، ثم افتح مربع حوار النقاط المرجعية واختر «استبدال».
 
-## The Origin waypoint
+## نقطة الأصل المرجعية
 
-The Origin waypoint is a special waypoint that defines the default position and scale when a document is opened. To change the default position or zoom, simply select Replace on the Origin waypoint.
+نقطة الأصل نقطة مرجعية خاصة تحدّد الموضع والمقياس الافتراضيين عند فتح المستند. لتغيير الموضع أو مستوى التكبير الافتراضي، اختر «استبدال» لنقطة الأصل.

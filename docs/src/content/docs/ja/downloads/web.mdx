@@ -2,8 +2,8 @@
 title: ウェブ
 ---
 
-![Stable release version](https://img.shields.io/badge/dynamic/yaml?color=c4840d&label=Stable&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fstable%2Fapp%2Fpubspec.yaml&style=for-the-badge)
-![Nightly release version](https://img.shields.io/badge/dynamic/yaml?color=f7d28c&label=Nightly&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fnightly%2Fapp%2Fpubspec.yaml&style=for-the-badge)
+![安定版のバージョン](https://img.shields.io/badge/dynamic/yaml?color=c4840d&label=Stable&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fstable%2Fapp%2Fpubspec.yaml&style=for-the-badge)
+![ナイトリー版のバージョン](https://img.shields.io/badge/dynamic/yaml?color=f7d28c&label=Nightly&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fnightly%2Fapp%2Fpubspec.yaml&style=for-the-badge)
 
 import { CardGrid } from '@astrojs/starlight/components';
 import DownloadButton from '/src/components/DownloadButton.astro';
@@ -12,17 +12,17 @@ import DownloadButton from '/src/components/DownloadButton.astro';
 
 これはプログレッシブウェブアプリケーションです。ブラウザにインストールしてオフラインで使用できます。すべてのデータはブラウザに保存されます。
 
-The web version works on all modern browsers, but is more performant on Chromium-based browsers due to their support for WebAssembly (Wasm). Firefox and Safari currently do not support the specific Wasm features required. See [Flutter's browser compatibility documentation](https://docs.flutter.dev/platform-integration/web/wasm#learn-more-about-browser-compatibility) for more details.
+ウェブ版は主要な最新ブラウザで動作します。Chromium ベースのブラウザでは WebAssembly（Wasm）に対応しているため、より高速に動作します。 Firefox と Safari は現在、必要な Wasm の一部の機能に対応していません。詳しくは [Flutter のブラウザ互換性に関するドキュメント](https://docs.flutter.dev/platform-integration/web/wasm#learn-more-about-browser-compatibility)をご覧ください。
 
 :::
 
 ## リンク
 
 <CardGrid>
-  <DownloadButton download={false} href="https://web.butterfly.linwood.dev" title="Main" />
-  <DownloadButton download={false} href="https://preview.butterfly.linwood.dev" title="Preview" />
+  <DownloadButton download={false} href="https://web.butterfly.linwood.dev" title="メイン版" />
+  <DownloadButton download={false} href="https://preview.butterfly.linwood.dev" title="プレビュー版" />
 </CardGrid>
 
 ## バージョン
 
-バタフライのメインバージョンとプレビュー版(開発版)は、安定版と夜版と同じではありません。これらはリリースと直接関連付けられていません。新しいコミットがリポジトリにプッシュされるとすぐに更新されます。
+Butterfly のメイン版とプレビュー版（開発版）は、安定版およびナイトリー版とは異なります。これらはリリースと直接関連付けられていません。新しいコミットがリポジトリにプッシュされるとすぐに更新されます。

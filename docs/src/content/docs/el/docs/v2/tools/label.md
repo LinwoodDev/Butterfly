@@ -1,74 +1,80 @@
 ---
-title: Label tool
+title: Εργαλείο «Ετικέτα»
 ---
 
-With this tool you can add text, Markdown, or mathematical formulas into the infinite canvas.
+Με αυτό το εργαλείο προσθέτετε κείμενο, Markdown ή μαθηματικούς τύπους στον απέραντο καμβά.
 
-## Modes
+## Λειτουργίες
 
-The label tool can be used in different modes:
+Το εργαλείο ετικέτας διαθέτει διάφορους τρόπους λειτουργίας:
 
-|     Mode | Περιγραφή                                       |
-| -------: | :---------------------------------------------- |
-|  Κείμενο | Adds plain text labels.         |
-| Markdown | Adds formatted Markdown labels. |
+| Λειτουργία | Περιγραφή                                                   |
+| ---------: | :---------------------------------------------------------- |
+|    Κείμενο | Προσθέτει ετικέτες εμπλουτισμένου κειμένου. |
+|   Markdown | Προσθέτει μορφοποιημένες ετικέτες Markdown. |
 
-## Mathematics
+## Συντομεύσεις πληκτρολογίου
 
-You can write mathematical formulas instead of drawing them by using the text label tool.
+Χρησιμοποιήστε `Ctrl+B` για έντονη γραφή, `Ctrl+I` για πλάγια γραφή και `Ctrl+Shift+X` για διακριτή διαγραφή.
+Στη λειτουργία κειμένου, χρησιμοποιήστε `Ctrl+U` για υπογράμμιση. Δείτε τις [συντομεύσεις ετικετών](../../shortcuts/#editing-a-label)
+για τη στοίχιση, το Markdown και την αλλαγή των αντιστοιχίσεων.
 
-The text label tool supports **LaTeX** for defining mathematical formulas.
+## Μαθηματικά
 
-## What is LaTeX?
+Με το εργαλείο ετικέτας κειμένου μπορείτε να πληκτρολογείτε μαθηματικούς τύπους αντί να τους σχεδιάζετε.
 
-LaTeX is a markup language that has many features. You can use it to **write** mathematical formulas in Butterfly.
+Το εργαλείο ετικέτας κειμένου υποστηρίζει **LaTeX** για τον ορισμό μαθηματικών τύπων.
 
-### Why should I write math equations when I can draw them?
+## Τι είναι το LaTeX;
 
-It is up to you, but sometimes a properly formatted mathematical expression is preferred over handwriting.
+Η LaTeX είναι μια γλώσσα σήμανσης με πολλές δυνατότητες. Μπορείτε να τη χρησιμοποιήσετε για να **γράψετε** μαθηματικούς τύπους στο Butterfly.
 
-## How do I apply LaTeX?
+### Γιατί να πληκτρολογώ εξισώσεις αντί να τις σχεδιάζω;
 
-To apply LaTeX to the text you have written, select the text and then press the math symbol in the toolbar.
+Η επιλογή είναι δική σας, αλλά ορισμένες φορές μια σωστά μορφοποιημένη μαθηματική παράσταση είναι προτιμότερη από μια χειρόγραφη.
 
-You need to follow LaTeX syntax for this to work.
+## Πώς εφαρμόζω το LaTeX;
 
-## LaTeX syntax
+Για να εφαρμόσετε τη LaTeX στο κείμενο που γράψατε, επιλέξτε το και πατήστε το μαθηματικό σύμβολο στη γραμμή εργαλείων.
 
-To start using LaTeX, you need to know its syntax.
+Για να λειτουργήσει, πρέπει να ακολουθήσετε τη σύνταξη της LaTeX.
 
-A backslash (`\`) must precede any LaTeX command to indicate it is a command.
+## Σύνταξη LaTeX
 
-An example command is `\int_{7}^{6}`, which is used to show the integral symbol:
+Για να ξεκινήσετε με τη LaTeX, χρειάζεται να γνωρίζετε τη σύνταξή της.
+
+Πριν από κάθε εντολή LaTeX πρέπει να υπάρχει μια ανάστροφη κάθετος (`\`) για να δηλώνει ότι πρόκειται για εντολή.
+
+Ένα παράδειγμα είναι η εντολή `\int_{7}^{6}`, που εμφανίζει το σύμβολο του ολοκληρώματος:
 
 $$
 \int_{7}^{6}
 $$
 
-### Useful commands
+### Χρήσιμες εντολές
 
-| Command                                      | Περιγραφή                                                                        | Example                                                             | Example command                           |
-| -------------------------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ----------------------------------------- |
-| `\sqrt[n]{arg}`                             | Square root symbol, or nth root                                                  | $\sqrt[3]{x+1}$ | `\sqrt[3]{x+1}`                          |
-| `\frac{num}{den}`                           | Fraction with numerator and denominator                                          | $\frac{a+1}{b-1}$                                                   | `\frac{a+1}{b-1}`                        |
-| `\stackrel{a}{b}`                           | Places something (`a`) above another (`b`) | $\stackrel{!}{=}$                                                   | `\stackrel{!}{=}`                        |
-| `\left<delimiter>` and `\right<delimiter>` | Scaling delimiters. `\left` must be paired with a `\right`     | $\left( \frac{x}{2} \right)$                     | `\left( \frac{x}{2} \right)`           |
-| `\sum_{lower}^{upper}`                      | Summation symbol with limits                                                     | $\sum_{i=1}^{n} i$                             | `\sum_{i=1}^{n} i`                       |
-| `\mid`                                      | Vertical bar as relation, such as “divides” or conditional                       | $a\mid b$                                                           | `a\mid b`                                |
-| `\prod_{lower}^{upper}`                     | Product symbol with limits                                                       | $\prod_{k=1}^{m} k$                            | `\prod_{k=1}^{m} k`                      |
-| `\int_{a}^{b}`                              | Integral with limits                                                             | $\int_{0}^{1} x^2\,dx$                        | `\int_{0}^{1} x^2\,dx`                  |
-| `\langle` and `\rangle`                    | Angle brackets for inner products or tuples                                      | $\langle v,w\rangle$                                                | `\langle v,w\rangle`                    |
-| `\in` and `\notin`                         | Set membership or not membership                                                 | $x\in A$, $y\notin B$                                               | `x\in A`, `y\notin B`                   |
-| `\forall` and `\exists`                    | Universal or existential quantifiers                                             | $\forall x\in\mathbb{R},\ \exists y$                                | `\forall x\in\mathbb{R},\ \exists y` |
-| `\to`                                       | Right arrow for functions or limits                                              | $f:A\to B$, $x_n\to x$         | `f:A\to B`, `x_n\to x`                  |
+| Εντολή                                       | Περιγραφή                                                                                          | Παράδειγμα                                                          | Παράδειγμα εντολής                        |
+| -------------------------------------------- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ----------------------------------------- |
+| `\sqrt[n]{arg}`                             | Σύμβολο τετραγωνικής ρίζας ή ρίζας νιοστής τάξης                                                   | $\sqrt[3]{x+1}$ | `\sqrt[3]{x+1}`                          |
+| `\frac{num}{den}`                           | Κλάσμα με αριθμητή και παρονομαστή                                                                 | $\frac{a+1}{b-1}$                                                   | `\frac{a+1}{b-1}`                        |
+| `\stackrel{a}{b}`                           | Τοποθετεί ένα στοιχείο (`a`) πάνω από ένα άλλο (`b`)         | $\stackrel{!}{=}$                                                   | `\stackrel{!}{=}`                        |
+| `\left<delimiter>` και `\right<delimiter>` | Προσαρμογή μεγέθους οριοθετών. Το `\left` πρέπει να συνοδεύεται από ένα `\right` | $\left( \frac{x}{2} \right)$                     | `\left( \frac{x}{2} \right)`           |
+| `\sum_{lower}^{upper}`                      | Σύμβολο αθροίσματος με όρια                                                                        | $\sum_{i=1}^{n} i$                             | `\sum_{i=1}^{n} i`                       |
+| `\mid`                                      | Κατακόρυφη γραμμή για σχέσεις όπως η διαιρετότητα ή για συνθήκες                                   | $a\mid b$                                                           | `a\mid b`                                |
+| `\prod_{lower}^{upper}`                     | Σύμβολο γινομένου με όρια                                                                          | $\prod_{k=1}^{m} k$                            | `\prod_{k=1}^{m} k`                      |
+| `\int_{a}^{b}`                              | Ολοκλήρωμα με όρια                                                                                 | $\int_{0}^{1} x^2\,dx$                        | `\int_{0}^{1} x^2\,dx`                  |
+| `\langle` και `\rangle`                    | Γωνιώδεις αγκύλες για εσωτερικά γινόμενα ή πλειάδες                                                | $\langle v,w\rangle$                                                | `\langle v,w\rangle`                    |
+| `\in` και `\notin`                         | Σχέσεις «ανήκει» και «δεν ανήκει» σε σύνολο                                                        | $x\in A$, $y\notin B$                                               | `x\in A`, `y\notin B`                   |
+| `\forall` και `\exists`                    | Καθολικοί ή υπαρξιακοί ποσοδείκτες                                                                 | $\forall x\in\mathbb{R},\ \exists y$                                | `\forall x\in\mathbb{R},\ \exists y` |
+| `\to`                                       | Δεξί βέλος για συναρτήσεις ή όρια                                                                  | $f:A\to B$, $x_n\to x$         | `f:A\to B`, `x_n\to x`                  |
 
 ## Διαμόρφωση
 
-|            Ιδιότητα | Προεπιλογή | Περιγραφή                                                                              |
-| ------------------: | :--------: | :------------------------------------------------------------------------------------- |
-|                Mode |   Κείμενο  | The label mode. Available modes are Text and Markdown. |
-|           Προσκήνιο |    Μαύρο   | The text color.                                                        |
-|                Άλφα |     255    | Opacity of the foreground color.                                       |
-|             Κλίμακα |      2     | The scale of the label.                                                |
-| Εξαρτώμενο από ζουμ |   ψευδές   | Changes the label size based on the zoom level.                        |
-|         Style sheet |   Κανένα   | The style sheet used for the label.                                    |
+|            Ιδιότητα | Προεπιλογή | Περιγραφή                                                                                                                    |
+| ------------------: | :--------: | :--------------------------------------------------------------------------------------------------------------------------- |
+|          Λειτουργία |   Κείμενο  | Ο τρόπος λειτουργίας της ετικέτας. Οι διαθέσιμες λειτουργίες είναι «Κείμενο» και «Markdown». |
+|           Προσκήνιο |    Μαύρο   | Το χρώμα του κειμένου.                                                                                       |
+|                Άλφα |     255    | Αδιαφάνεια του χρώματος προσκηνίου.                                                                          |
+|             Κλίμακα |      2     | Η κλίμακα της ετικέτας.                                                                                      |
+| Εξαρτώμενο από ζουμ |    false   | Αλλάζει το μέγεθος της ετικέτας ανάλογα με το ζουμ.                                                          |
+|          Φύλλο στυλ |   Κανένα   | Το φύλλο στυλ που χρησιμοποιεί η ετικέτα.                                                                    |

@@ -1,37 +1,37 @@
 ---
-title: Select tool
+title: चुनें टूल
 ---
 
-Use the Select tool to choose one or more canvas elements, then move, resize, or open their [Context menu](../../context_menu). Choose **Rectangle** mode to drag a rectangular selection region or **Lasso** mode to draw around irregular content.
+चयन टूल से कैनवस के एक या अधिक एलिमेंट चुनें, फिर उन्हें खिसकाएँ, आकार बदलें या उनका [संदर्भ मेन्यू](../../context_menu) खोलें। आयताकार चयन क्षेत्र खींचने के लिए **आयत** मोड और अनियमित आकार की सामग्री के चारों ओर रेखा बनाने के लिए **लासो** मोड चुनें।
 
-After selecting an element, open its properties to edit values such as position and rotation. The context menu offers clipboard, arranging, layer, collection, and export actions. If you long press an empty part of the canvas, you can paste clipboard content at that position.
+एलिमेंट चुनने के बाद स्थिति और घुमाव जैसे मान बदलने के लिए उसके गुण खोलें। संदर्भ मेन्यू में क्लिपबोर्ड, व्यवस्था, लेयर, संग्रह और निर्यात से जुड़ी कार्रवाइयाँ हैं। कैनवस पर खाली जगह दबाकर रखने से आप वहाँ क्लिपबोर्ड की सामग्री चिपका सकते हैं।
 
-## Configuration
+## सेटिंग्स
 
-| Property              |     Default    | विवरण                                                                                                       |
-| --------------------- | :------------: | ----------------------------------------------------------------------------------------------------------- |
-| Mode                  |       आयत      | Mode of selection. Valid are Rectangle and Lasso                                            |
-| Hit mode              | Touch anywhere | [Hit shapes mode](#hit-mode)                                                                                |
-| Proportional resizing |        —       | Expand this section to choose which parts of selected elements should scale proportionally. |
+| गुण                   |   डिफ़ॉल्ट   | विवरण                                                                                              |
+| --------------------- | :----------: | -------------------------------------------------------------------------------------------------- |
+| मोड                   |      आयत     | चयन का मोड। आयत और लासो में से कोई एक चुनें                                                        |
+| स्पर्श पहचान मोड      | कहीं भी छुएँ | [आकृति चयन का मोड](#hit-mode)                                                                      |
+| अनुपात में आकार बदलें |       —      | चुने गए एलिमेंट के किन हिस्सों का आकार समान अनुपात में बदलेगा, यह तय करने के लिए यह अनुभाग फैलाएँ। |
 
-The **Proportional resizing** section contains two independent options:
+**समान अनुपात में आकार बदलें** अनुभाग में दो स्वतंत्र विकल्प हैं:
 
-| Option              | Default | विवरण                                                                                                                        |
-| ------------------- | :-----: | ---------------------------------------------------------------------------------------------------------------------------- |
-| Keep aspect ratio   |   Off   | Preserve the selected elements' proportions when resizing. Hold Shift to constrain when off. |
-| Scale stroke widths |   Off   | Scale the width of element strokes proportionally when resizing.                                             |
+| विकल्प                               | डिफ़ॉल्ट | विवरण                                                                                                         |
+| ------------------------------------ | :------: | ------------------------------------------------------------------------------------------------------------- |
+| पक्षानुपात बनाए रखें                 |    बंद   | आकार बदलते समय चुने गए एलिमेंट का अनुपात बनाए रखें। विकल्प बंद हो तो अनुपात बनाए रखने के लिए Shift दबाए रखें। |
+| स्केल के साथ स्ट्रोक की चौड़ाई बदलें |    बंद   | आकार बदलते समय एलिमेंट के स्ट्रोक की चौड़ाई उसी अनुपात में बदलें।                                             |
 
-The lock control in the selection outline constrains movement only. It does not affect aspect-ratio preservation.
+चयन की रूपरेखा में लॉक से सिर्फ़ खिसकाने पर रोक लगती है। इससे पक्षानुपात बनाए रखने पर कोई असर नहीं पड़ता।
 
-### Hit mode {#hit-mode}
+### स्पर्श पहचान मोड {#hit-mode}
 
-Defines which part of an element needs to be touched for it to be selected.
+तय करता है कि किसी एलिमेंट को चुनने के लिए उसका कौन-सा हिस्सा छूना होगा।
 
-Note that Touch edges and Touch anywhere are only relevant for [shapes](../shape)
-and [polygons](../polygon).
+ध्यान दें कि किनारे छुएँ और कहीं भी छुएँ सिर्फ़ [आकृतियों](../shape)
+और [बहुभुजों](../polygon) पर लागू होते हैं।
 
-|                          Mode | विवरण                                                                                       |
-| ----------------------------: | :------------------------------------------------------------------------------------------ |
-|                Full Selection | The selected area needs to fully enclose the element.                       |
-|    Select when touching edges | The shape will be selected when the selected area intersects any edge.      |
-| Select when touching anywhere | The shape will be selected when any part of it is inside the selected area. |
+|                   मोड | विवरण                                                                  |
+| --------------------: | :--------------------------------------------------------------------- |
+|             पूर्ण चयन | एलिमेंट पूरी तरह चुने हुए क्षेत्र के अंदर होना चाहिए।                  |
+|  किनारा छूने पर चुनें | चुना हुआ क्षेत्र किसी भी किनारे को काटता है तो आकृति चुन ली जाएगी।     |
+| कहीं भी छूने पर चुनें | आकृति का कोई भी हिस्सा चुने हुए क्षेत्र में आने पर आकृति चुन ली जाएगी। |

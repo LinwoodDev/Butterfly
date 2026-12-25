@@ -1,35 +1,35 @@
 ---
-title: Table tool
+title: Outil Tableau
 ---
 
-Use the Table tool to add a grid of cells to the canvas. Add it from **Add → Surfaces**, select it, then tap or click an empty spot to create a table. The default table has three rows and three columns. Its initial size follows the row and column count unless you set a fixed width or height in the tool properties.
+L’outil Tableau ajoute une grille de cellules à la toile. Ajoutez-le via **Ajouter → Surface**, sélectionnez-le, puis touchez un emplacement vide ou cliquez dessus pour créer un tableau. Un tableau comporte par défaut trois lignes et trois colonnes. Ses dimensions initiales dépendent du nombre de lignes et de colonnes, sauf si vous fixez une largeur ou une hauteur dans les propriétés de l’outil.
 
-## Configure the tool
+## Configurer l’outil
 
-Select the Table tool again to open its properties. You can set the number of rows and columns, width and height, border color, stroke width and style, fill color, and whether its appearance depends on zoom. Use the [color picker](../../colors/) for border and fill colors. These settings apply to tables you create with that tool.
+Sélectionnez de nouveau l’outil Tableau pour ouvrir ses propriétés. Réglez le nombre de lignes et de colonnes, les dimensions, la couleur des bordures, l’épaisseur et le style des traits, la couleur de remplissage et l’effet du zoom sur l’apparence. Utilisez le [sélecteur de couleurs](../../colors/) pour les bordures et le remplissage. Ces réglages s’appliquent aux tableaux créés avec cet outil.
 
-## Edit an existing table
+## Modifier un tableau existant
 
-- Select a cell with the Table tool. Drag across cells to select a range.
-- Open a cell's context menu to insert a row above or below it, insert a column before or after it, or delete its row or column. A table must retain at least one row and one column.
-- Open **Properties** from the context menu to change the selected cell's fill, borders, row height, or column width. Changes to row height and column width affect the corresponding row or column.
-- Select a border line to edit the full line. Select the same line again to target one border segment. Open **Properties** to change its color, width, or stroke style.
-- Drag an internal border to resize adjacent rows or columns.
+- Sélectionnez une cellule avec l’outil Tableau. Faites glisser le pointeur sur plusieurs cellules pour sélectionner une plage.
+- Le menu contextuel d’une cellule permet d’insérer une ligne au-dessus ou au-dessous, une colonne avant ou après, ou de supprimer la ligne ou la colonne de la cellule. Le tableau doit garder au moins une ligne et une colonne.
+- Ouvrez **Propriétés** dans le menu contextuel pour régler le remplissage et les bordures de la cellule, la hauteur de sa ligne ou la largeur de sa colonne. Les modifications de hauteur et de largeur s’appliquent à toute la ligne ou colonne concernée.
+- Sélectionnez une ligne de bordure pour la modifier sur toute sa longueur. Sélectionnez-la une seconde fois pour cibler un seul segment. Ouvrez **Propriétés** pour modifier sa couleur, son épaisseur ou son style de trait.
+- Faites glisser une bordure intérieure pour redimensionner les lignes ou colonnes adjacentes.
 
-To change the whole table, select the table element and use its properties to change the row and column counts, border, and fill. Use the [Select tool](../select/) for moving or arranging the table with other canvas elements.
+Pour modifier l’ensemble du tableau, sélectionnez-le et utilisez ses propriétés pour régler le nombre de lignes et de colonnes, la bordure et le remplissage. L’[outil de sélection](../select/) permet de déplacer le tableau ou de l’ordonner par rapport aux autres éléments de la toile.
 
-The Table tool creates a visual grid. It does not provide spreadsheet formulas or text editing inside cells; add [labels](../label/) separately if you need text over a table.
+L’outil Tableau crée une grille visuelle. Il ne gère ni les formules de tableur ni la saisie de texte dans les cellules. Ajoutez des [étiquettes](../label/) pour placer du texte sur le tableau.
 
 ## Configuration
 
-These settings apply to new tables. Select an existing table to edit that element's properties.
+Ces réglages s’appliquent aux nouveaux tableaux. Sélectionnez un tableau existant pour modifier ses propriétés.
 
-| Propriété         | Par défaut            | Libellé                                                                                                                             |
-| ----------------- | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Lignes            | 3                     | Initial number of rows.                                                                                             |
-| Colonnes          | 3                     | Initial number of columns.                                                                                          |
-| Largeur           | 0                     | Fixed table width; `0` uses the default width based on the columns.                                                 |
-| Hauteur           | 0                     | Fixed table height; `0` uses the default height based on the rows.                                                  |
-| Border            | Black, solid, width 1 | Color, width, and stroke style of table borders. Non-solid styles also expose dash and gap lengths. |
-| Remplir           | Transparence          | Table background color and alpha.                                                                                   |
-| Dépendant du zoom | Désactivé             | Changes table creation size based on the zoom level.                                                                |
+| Propriété         | Par défaut                       | Description                                                                                                                                                                                |
+| ----------------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Lignes            | 3                                | Nombre initial de lignes.                                                                                                                                                  |
+| Colonnes          | 3                                | Nombre initial de colonnes.                                                                                                                                                |
+| Largeur           | 0                                | Largeur fixe du tableau. La valeur `0` calcule la largeur par défaut d’après les colonnes.                                                                 |
+| Hauteur           | 0                                | Hauteur fixe du tableau. La valeur `0` calcule la hauteur par défaut d’après les lignes.                                                                   |
+| Bordure           | Noir, trait continu, épaisseur 1 | Couleur, épaisseur et style de trait des bordures du tableau. Pour les traits discontinus, vous pouvez aussi régler la longueur des tirets et des espaces. |
+| Remplissage       | Transparence                     | Couleur de fond et valeur alpha du tableau.                                                                                                                                |
+| Dépendant du zoom | Désactivé                        | Adapte les dimensions du tableau au niveau de zoom lors de sa création.                                                                                                    |

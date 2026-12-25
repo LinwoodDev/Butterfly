@@ -1,12 +1,12 @@
 ---
-title: Stamp tool
+title: 스탬프 도구
 ---
 
-The stamp tool allows you to add components to your canvas.
-Use an existing [pack](../../pack/) or create one with a reusable [component](../../pack/#components).
+스탬프 도구로 캔버스에 구성 요소를 추가할 수 있습니다.
+기존 [팩](../../pack/)을 사용하거나 재사용할 수 있는 [구성 요소](../../pack/#components)가 포함된 팩을 만드세요.
 
-## Configuration
+## 설정
 
-| Property  | Default | 설명                                                                                                                                              |
-| --------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Component | 없음      | The selected component from a pack to place on the canvas. You can clear the selection in the properties panel. |
+| 속성    | 기본값 | 설명                                                                                     |
+| ----- | --- | -------------------------------------------------------------------------------------- |
+| 구성 요소 | 없음  | 캔버스에 배치하기 위해 팩에서 선택한 구성 요소입니다. 속성 패널에서 선택을 해제할 수 있습니다. |

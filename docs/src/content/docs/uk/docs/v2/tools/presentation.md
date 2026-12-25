@@ -2,29 +2,29 @@
 title: Презентація
 ---
 
-The Presentation tool animates the camera across a page. You can move and zoom the view between keyframes, pause at breakpoints, and play the result as a presentation. Add the tool from **Add**, then select it to open the presentation toolbar.
+Інструмент «Презентація» анімує рух камери сторінкою. Можна переміщувати й масштабувати зображення між ключовими кадрами, робити паузи в точках зупинки та відтворювати результат як презентацію. Додайте інструмент через **Додати**, а потім виберіть його, щоб відкрити панель презентації.
 
-## Create an animation
+## Створення анімації
 
-1. Open the animation menu in the presentation toolbar and choose **Create**. Give the animation a name.
-2. Move to a frame on the timeline. Position and zoom the canvas where you want the camera to be at that point.
-3. Open the **Keyframe** menu. Add a camera keyframe to record the current position and zoom. Add more keyframes at later frames to create movement between them.
-4. Use **Play** to preview the animation and **Stop** to return to its start. The timeline and frame field let you jump to a specific frame.
+1. Відкрийте меню анімації на панелі презентації й виберіть **Створити**. Дайте анімації назву.
+2. Перейдіть до кадру на часовій шкалі. Перемістіть і масштабуйте полотно так, щоб камера показувала потрібну ділянку в цей момент.
+3. Відкрийте меню **Ключовий кадр**. Додайте ключовий кадр камери, щоб записати поточне положення й масштаб. Додайте ключові кадри далі на часовій шкалі, щоб створити рух між ними.
+4. Натисніть **Відтворити** для попереднього перегляду анімації та **Зупинити**, щоб повернутися на початок. Часова шкала й поле номера кадру дають змогу перейти до певного кадру.
 
-The Keyframe menu can also record only **Position** or **Zoom**. A **Breakpoint** pauses playback at that frame. Remove an unwanted key from the same menu after selecting its frame.
+У меню ключового кадру також можна записати тільки **Положення** або **Масштаб**. **Точка зупинки** призупиняє відтворення на цьому кадрі. Щоб вилучити непотрібний ключ, виберіть його кадр і скористайтеся тим самим меню.
 
-## Adjust and present
+## Налаштування й показ
 
-Use the animation menu to duplicate, rename, or delete an animation. The settings menu controls **FPS** (frames per second), the current frame, and the animation's duration. A longer duration gives you more frames to work with; FPS controls playback speed.
+Меню анімації дає змогу дублювати, перейменовувати або видаляти анімацію. У меню налаштувань можна змінювати **FPS** (кількість кадрів за секунду), поточний кадр і тривалість анімації. Більша тривалість дає більше кадрів для роботи, а FPS визначає швидкість відтворення.
 
-Open the presentation menu and choose **Play** to enter presentation mode. Butterfly shows the available controls before starting and offers a full-screen option. The same menu can export the animation to PDF using its camera positions and breakpoints. For other output formats, see [Exporting](../../exporting/).
+Відкрийте меню презентації й виберіть **Відтворити**, щоб перейти в режим презентації. Перед початком Butterfly показує доступні елементи керування й пропонує повноекранний режим. У цьому ж меню можна експортувати анімацію в PDF за положеннями камери й точками зупинки. Інші вихідні формати наведено в розділі [Експорт](../../exporting/).
 
-## Animation settings
+## Налаштування анімації
 
-Animation settings are available after you select the tool:
+Після вибору інструмента доступні такі налаштування анімації:
 
-| Setting          | Типово     | Опис                                                                                |
-| ---------------- | ---------- | ----------------------------------------------------------------------------------- |
-| Кадрів в секунду | 24         | Frames played each second.                                          |
-| Тривалість       | 250 frames | Total length of the animation timeline.                             |
-| Keyframes        | Без ефекту | Camera position, zoom, and breakpoints recorded at selected frames. |
+| Налаштування      | Типово     | Опис                                                                                     |
+| ----------------- | ---------- | ---------------------------------------------------------------------------------------- |
+| Кадрів за секунду | 24         | Кількість кадрів, що відтворюються щосекунди.                            |
+| Тривалість        | 250 кадрів | Загальна довжина часової шкали анімації.                                 |
+| Ключові кадри     | Немає      | Положення камери, масштаб і точки зупинки, записані для вибраних кадрів. |

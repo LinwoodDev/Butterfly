@@ -1,13 +1,13 @@
 ---
-title: Redo tool
+title: Opnieuw
 ---
 
-:::note[⚡ Action tool]
+:::note[⚡ Actiegereedschap]
 
-This is a special action tool.
-It can't be selected and will run the action immediately when you click on it.
+Dit is een speciaal hulpmiddel dat een actie uitvoert.
+Eén klik voert de actie meteen uit zonder het gereedschap te selecteren.
 
 :::
 
-When clicking on this tool you can redo your last action.
-See the [undo tool](../undo) for undoing your last action.
+Klik op dit gereedschap om je laatste actie opnieuw uit te voeren.
+Zie [Ongedaan maken](../undo) om je laatste actie terug te draaien.

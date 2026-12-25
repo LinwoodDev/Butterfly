@@ -1,27 +1,26 @@
 ---
-title: Shape tool
+title: 形狀工具
 ---
 
-Use this tool to draw shapes on the paper.
-You can draw rectangles, triangles, circles, lines, and other shapes.
+使用此工具在紙上繪製形狀。可以繪製矩形、三角形、圓形、直線等形狀。
 
-Use `ctrl` to have the same height and width and `shift` to draw from the center.
+按住 `ctrl` 讓寬高相等，按住 `shift` 從中心開始繪製。
 
-## Configuration
+## 設定
 
-|     Property |                    Default                   | 說明                                                                                                                                                                                                |
-| -----------: | :------------------------------------------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-|            中 |                     false                    | Draws the shape from the center instead of from the corner.                                                                                                                       |
-|           限制 |                     false                    | Applies the shape's size or aspect ratio constraint while drawing.                                                                                                                |
-|           寬度 |                       0                      | The fixed width of the area. If set to 0, the width will be calculated automatically.                                                                             |
-|           高度 |                       0                      | The fixed height of the area. If set to 0, the height will be calculated automatically.                                                                           |
-|          長寬比 |                       0                      | The fixed aspect ratio of the area. If set to 0, the aspect ratio will be calculated automatically. An aspect ratio is defined as width / height. |
-|         筆劃寬度 |                       5                      | The width of the stroke                                                                                                                                                                           |
-| Stroke style |                      實線                      | The style of the stroke. Other styles can use dash and gap lengths.                                                                                               |
-|  Dash length |                       1                      | The length of the dash when using a non-solid stroke style                                                                                                                                        |
-|   Gap length |                       1                      | The length of the gap when using a non-solid stroke style                                                                                                                                         |
-|           顏色 |    Solid Color (Black)    | [Paint](../../paints/) used for the shape outline.                                                                                                                                |
-|           形狀 |                      矩形                      | The shape that will be drawn. Available shapes are Rectangle, Triangle, Circle and Line                                                                                           |
-|         圓角大小 |                  0, 0, 0, 0                  | The radius of the corners when shape is Rectangle                                                                                                                                                 |
-|           填滿 | Solid Color (Transparent) | [Paint](../../paints/) used inside the shape. Not available for Line shapes.                                                                                      |
-|         隨應縮放 |                     false                    | This will change the stroke width based on the zoom level.                                                                                                                        |
+|      屬性 |     預設值    | 說明                                    |
+| ------: | :--------: | :------------------------------------ |
+|       中 |    false   | 從中心而非角落開始繪製形狀。                        |
+|      限制 |    false   | 繪製時套用形狀的尺寸或長寬比限制。                     |
+|      寬度 |      0     | 區域的固定寬度。設為 0 時會自動計算寬度。                |
+|      高度 |      0     | 區域的固定高度。設為 0 時會自動計算高度。                |
+|     長寬比 |      0     | 區域的固定長寬比。設為 0 時會自動計算長寬比。長寬比以寬度除以高度計算。 |
+|    筆畫寬度 |      5     | 筆畫寬度                                  |
+|    筆畫樣式 |     實線     | 筆畫樣式。其他樣式可設定虛線的線段長度和間隔。               |
+|    虛線長度 |      1     | 非實線樣式中每段線條的長度                         |
+|    間隔長度 |      1     | 非實線樣式中線段之間的間隔                         |
+|      顏色 |   純色（黑色）   | 形狀外框使用的[繪製樣式](../../paints/)。         |
+|      形狀 |     矩形     | 要繪製的形狀。可選形狀包括矩形、三角形、圓形和直線。            |
+|    圓角大小 | 0, 0, 0, 0 | 繪製矩形時的圓角半徑。                           |
+|      填滿 |   純色（透明）   | 形狀內部使用的[繪製樣式](../../paints/)。不適用於直線。  |
+| 隨縮放比例調整 |    false   | 筆畫寬度會隨縮放比例而變化。                        |

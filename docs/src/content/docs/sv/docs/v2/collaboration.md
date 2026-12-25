@@ -4,76 +4,76 @@ title: Samarbete
 
 :::caution[🧪 Experiment]
 
-This feature is behind an experiment flag. Read more [here](/community/nightly#experiments).
-Everything in this section is subject to change.
+Du behöver aktivera ett experiment för att använda den här funktionen. Läs mer [här](/community/nightly#experiments).
+Allt som beskrivs i det här avsnittet kan ändras.
 
 :::
 
 ## Introduktion
 
-Since the 2.0 beta version, Butterfly supports collaboration. This means that you can edit the same file with multiple people at the same time. This is useful if you want to work together on a document.
+Butterfly stöder samarbete sedan betaversionen av 2.0. Det innebär att flera personer kan redigera samma fil samtidigt. Det är användbart när ni vill arbeta tillsammans i ett dokument.
 
 ## Alternativ för samarbete
 
-Open **Collaboration options** from **Settings → Behaviors**, or use the gear button when starting, joining, or viewing a collaboration session. Choose **Save as default** to use your choices in future sessions, or **Save for this session** to override them for the current connection.
+Öppna **Alternativ för samarbete** under **Inställningar → Beteenden** eller använd kugghjulsknappen när du startar, går med i eller visar en samarbetssession. Välj **Spara som standard** för att använda inställningarna i kommande sessioner eller **Spara för denna session** för att åsidosätta dem för den aktuella anslutningen.
 
-- **Sync toolbar** shares toolbar changes. It is off by default.
-- **Sync current page** follows page navigation. It is off by default, so participants can work on different pages. Edits still update the page on which they were made.
-- **Sync current area** follows area navigation when **Sync current page** is enabled. It is off by default.
-- **Show collaborator cursors** and **Show live previews** control the presence you see on your current page. Both are on by default. Hiding live previews can improve performance on slower devices.
+- **Synkronisera verktygsfältet** delar ändringar i verktygsfältet. Alternativet är avstängt som standard.
+- **Synkronisera aktuell sida** följer sidbyten. Alternativet är avstängt som standard så att deltagarna kan arbeta på olika sidor. Ändringar uppdateras fortfarande på sidan där de gjordes.
+- **Synkronisera nuvarande område** följer områdesbyten när **Synkronisera aktuell sida** är aktiverat. Alternativet är avstängt som standard.
+- **Visa andra deltagares pekare** och **Visa förhandsvisningar live** styr hur du ser andras aktivitet på den aktuella sidan. Båda alternativen är aktiverade som standard. På långsammare enheter kan prestandan förbättras om du döljer liveförhandsvisningar.
 
-Toolbar, page, and area synchronization require both the sender and receiver to enable the corresponding option. Session overrides end when you stop the connection.
+För att verktygsfält, sidor och områden ska synkroniseras måste både avsändaren och mottagaren aktivera motsvarande alternativ. Sessionsspecifika inställningar upphör att gälla när du kopplar från.
 
 ## Swamp
 
-Swamp is a protocol that allows you to share your document with other people by using a remote server. This is useful if the other person is not in the same network as you. The server will just be a proxy for the connection and cannot read the data since it is all end-to-end encrypted.
+Swamp är ett protokoll som låter dig dela dokument med andra via en fjärrserver. Det är praktiskt om den andra personen är ansluten till ett annat nätverk. Servern fungerar bara som mellanhand och kan inte läsa informationen eftersom all överföring är krypterad från ände till ände.
 
-### Setup Swamp
+### Konfigurera Swamp
 
-Create a swamp server by visiting the [swamp website](https://swamp.linwood.dev).
-Now enter the URL of the server in the collaboration view. The URL should look like this: `wss://example.com` or `ws://example.com`. Please note that only secure connections are allowed on the web. Please also make sure that the server is reachable from the internet.
+Skapa en Swamp-server på [Swamps webbplats](https://swamp.linwood.dev).
+Ange nu serverns adress i samarbetsvyn. Adressen ska ha formatet `wss://example.com` eller `ws://example.com`. Observera att bara säkra anslutningar tillåts i webbversionen. Kontrollera också att servern går att nå från internet.
 
-Now you can just click on `Start` to start the server. With the given link you can share the document with other people. They can just enter the link in the connect dialog and click on `Connect`. This will connect them to the server and they will be able to edit the document.
+Klicka nu på `Starta` för att starta servern. Med länken du får kan du dela dokumentet med andra. De behöver bara ange länken i anslutningsdialogen och klicka på `Anslut`. Då ansluts de till servern och kan redigera dokumentet.
 
-Butterfly tries to join as a guest when you click **Connect** or open an invite link. If the server requires authentication, Butterfly opens a dialog for your access token.
+Butterfly försöker ansluta som gäst när du klickar på **Anslut** eller öppnar en inbjudningslänk. Om servern kräver autentisering öppnar Butterfly en dialogruta där du kan ange din åtkomsttoken.
 
-Hosting can require a token with permission to create rooms. To require a token for hosting and allow guests to join, configure an authentication source and set `SWAMP_AUTH_REQUIRE_CONNECTION=false` and `SWAMP_AUTH_REQUIRE_CREATE=true`. See the [Swamp authentication settings](https://swamp.linwood.dev/docs/v1/setup/#authentication).
+För att vara värd kan du behöva en token med behörighet att skapa rum. För att kräva en token av värden och låta gäster ansluta konfigurerar du en autentiseringskälla och anger `SWAMP_AUTH_REQUIRE_CONNECTION=false` och `SWAMP_AUTH_REQUIRE_CREATE=true`. Se [Swamps autentiseringsinställningar](https://swamp.linwood.dev/docs/v1/setup/#authentication).
 
-Use **Remember token for this server** to keep a token in secure storage after a successful connection. Butterfly remembers hosting and joining tokens separately. To forget a token, clear the checkbox the next time you connect with it. Invite links do not include access tokens.
+Använd **Kom ihåg token för den här servern** för att spara en token i säker lagring efter en lyckad anslutning. Butterfly sparar separata token för att vara värd och för att ansluta. Avmarkera kryssrutan nästa gång du ansluter med en token om du vill att Butterfly ska glömma den. Inbjudningslänkar innehåller inga åtkomsttoken.
 
 ## WebSocket
 
-Butterfly uses a WebSocket server that will be hosted on your computer. This server needs to be accessible from the internet or your local network. The client will connect to this server. The server syncs all changes and events with all clients.
+Butterfly använder en WebSocket-server som körs på din dator. Servern måste gå att nå via internet eller ditt lokala nätverk. Klienten ansluter till den här servern. Servern synkroniserar alla ändringar och händelser med samtliga klienter.
 
-### Setup the server
+### Konfigurera servern
 
 :::note
 
-This server feature is not available on the web.
+Serverfunktionen är inte tillgänglig i webbversionen.
 
 :::
 
-Firstly, enable the collaboration experiment in the settings. After that, open the document you want to share. Then click on the share button in the top-left corner, to the right of the title. This will open a dialog. Click on `Start server`.
+Aktivera först experimentet för samarbete i inställningarna. Öppna sedan dokumentet du vill dela. Klicka på delningsknappen uppe till vänster, till höger om titeln. En dialogruta öppnas. Klicka på `Starta server`.
 
-By default, the server will be hosted on all interfaces on port `28005`. You can change this in the dialog. You need to make sure that this server is accessible to the client.
-In the local network this should work out of the box. If you want to access the server from the internet, you need to forward the port in your router. You can find more information about this [here](https://en.wikipedia.org/wiki/Port_forwarding/).
+Som standard lyssnar servern på port `28005` på alla nätverksgränssnitt. Du kan ändra detta i dialogrutan. Kontrollera att klienten kan nå servern.
+I ett lokalt nätverk bör det fungera direkt. För att nå servern från internet måste du vidarebefordra porten i routern. Läs mer [här](https://en.wikipedia.org/wiki/Port_forwarding/).
 
-If you cannot forward the port, you can use a service like [ngrok](https://ngrok.com/). This will create a tunnel to your local server. This is useful if you want to share the document with other people.
+Om du inte kan vidarebefordra porten kan du använda en tjänst som [ngrok](https://ngrok.com/). Då skapas en tunnel till din lokala server. Det är användbart om du vill dela dokumentet med andra.
 
-For ngrok the command would look like this:
+För ngrok ser kommandot ut så här:
 
 ```bash
 ngrok http 28005
 ```
 
-### Connect to the server
+### Anslut till servern
 
-Now you need to connect to the server. To do this, go to the home page and click on the plus button like you would create a new document. There you will see a new menu item called `Connect`.
+Nu behöver du ansluta till servern. Gå till startsidan och klicka på plusknappen som när du skapar ett nytt dokument. Där finns ett nytt menyalternativ som heter `Anslut`.
 
-Click on this and you will see a dialog. Enter the connection URL here.
-If you are in the same network, you can use the local IP address of the computer where the server is running.
-The URL should look like this: `ws://{ip}:28005`. Replace `{ip}` with the IP address of the computer. You can find the IP address with the command `ipconfig` on Windows or `ifconfig` on Linux. On Android you can find the IP address in the Wi‑Fi settings.
+Klicka på det för att öppna en dialogruta. Ange anslutningsadressen här.
+Om ni är i samma nätverk kan du använda den lokala IP-adressen till datorn som kör servern.
+Adressen ska ha formatet `ws://{ip}:28005`. Ersätt `{ip}` med datorns IP-adress. Du kan ta reda på IP-adressen med kommandot `ipconfig` i Windows eller `ifconfig` i Linux. I Android hittar du IP-adressen i wifi-inställningarna.
 
-If you are not in the same network, you need to use the public IP address of the computer. You can find this by searching for `what is my IP` in your favorite search engine. The URL should look like the one above, but with the public IP address.
+Om ni är i olika nätverk måste du använda datorns publika IP-adress. Du hittar den genom att söka efter `what is my IP` i valfri sökmotor. Adressen ska se ut som ovan men innehålla den publika IP-adressen.
 
-If you use ngrok, the setup is a bit different. Replace the `https` with `wss` and add the port `:28005` at the end. The URL should look like this: `wss://{random}:28005`. Replace the random part with the part that ngrok gives you.
+Om du använder ngrok ser inställningarna lite annorlunda ut. Ersätt `https` med `wss` och lägg till porten `:28005` i slutet. Adressen ska ha formatet `wss://{random}:28005`. Ersätt den slumpmässiga delen med värdet du får från ngrok.

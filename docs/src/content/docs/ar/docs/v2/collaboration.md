@@ -2,78 +2,78 @@
 title: التعاون
 ---
 
-:::caution[🧪 Experiment]
+:::caution[🧪 تجربة]
 
-This feature is behind an experiment flag. Read more [here](/community/nightly#experiments).
-Everything in this section is subject to change.
+يتطلّب استخدام هذه الميزة تفعيل خيار تجريبي. اقرأ المزيد [هنا](/community/nightly#experiments).
+كل ما يرد في هذا القسم عرضة للتغيير.
 
 :::
 
 ## مقدمة
 
-Since the 2.0 beta version, Butterfly supports collaboration. This means that you can edit the same file with multiple people at the same time. This is useful if you want to work together on a document.
+يدعم Butterfly التعاون منذ الإصدار التجريبي 2.0. هذا يعني أنه يمكنك تحرير الملف نفسه مع عدة أشخاص في آنٍ واحد. يفيدك ذلك إذا أردت العمل على مستند مع الآخرين.
 
 ## خيارات التعاون
 
-Open **Collaboration options** from **Settings → Behaviors**, or use the gear button when starting, joining, or viewing a collaboration session. Choose **Save as default** to use your choices in future sessions, or **Save for this session** to override them for the current connection.
+افتح **خيارات التعاون** من **الإعدادات ← السلوكيات**، أو استخدم زر الترس عند بدء جلسة تعاون أو الانضمام إليها أو عرضها. اختر **حفظ بشكل افتراضي** لاستخدام اختياراتك في الجلسات المقبلة، أو **حفظ لهذه الجلسة** لتطبيقها على الاتصال الحالي فقط.
 
-- **Sync toolbar** shares toolbar changes. It is off by default.
-- **Sync current page** follows page navigation. It is off by default, so participants can work on different pages. Edits still update the page on which they were made.
-- **Sync current area** follows area navigation when **Sync current page** is enabled. It is off by default.
-- **Show collaborator cursors** and **Show live previews** control the presence you see on your current page. Both are on by default. Hiding live previews can improve performance on slower devices.
+- يشارك خيار **مزامنة شريط الأدوات** تغييرات شريط الأدوات. هذا الخيار معطّل افتراضيًا.
+- يتيح خيار **مزامنة الصفحة الحالية** متابعة التنقل بين الصفحات. وهو معطّل افتراضيًا ليتمكن المشاركون من العمل على صفحات مختلفة. تظل التعديلات تُطبَّق على الصفحة التي أُجريت فيها.
+- يتيح خيار **مزامنة المنطقة الحالية** متابعة التنقل بين المناطق عند تفعيل **مزامنة الصفحة الحالية**. هذا الخيار معطّل افتراضيًا.
+- يتحكّم خيارا **إظهار مؤشرات المتعاونين** و**إظهار المعاينات المباشرة** في ما تراه من نشاط الآخرين على صفحتك الحالية. كلا الخيارين مفعّل افتراضيًا. قد يؤدي إخفاء المعاينات المباشرة إلى تحسين الأداء على الأجهزة الأبطأ.
 
-Toolbar, page, and area synchronization require both the sender and receiver to enable the corresponding option. Session overrides end when you stop the connection.
+لمزامنة شريط الأدوات أو الصفحة أو المنطقة، يجب على المرسِل والمستقبِل معًا تفعيل الخيار المقابل. ينتهي مفعول الإعدادات الخاصة بالجلسة عند قطع الاتصال.
 
 ## Swamp
 
-Swamp is a protocol that allows you to share your document with other people by using a remote server. This is useful if the other person is not in the same network as you. The server will just be a proxy for the connection and cannot read the data since it is all end-to-end encrypted.
+Swamp بروتوكول يتيح لك مشاركة مستندك مع الآخرين باستخدام خادم بعيد. يفيدك ذلك إذا كان الشخص الآخر على شبكة مختلفة. يعمل الخادم وسيطًا للاتصال فقط، ولا يستطيع قراءة البيانات لأنها مشفّرة بالكامل من طرف إلى طرف.
 
-### Setup Swamp
+### إعداد Swamp
 
-Create a swamp server by visiting the [swamp website](https://swamp.linwood.dev).
-Now enter the URL of the server in the collaboration view. The URL should look like this: `wss://example.com` or `ws://example.com`. Please note that only secure connections are allowed on the web. Please also make sure that the server is reachable from the internet.
+أنشئ خادم Swamp بزيارة [موقع Swamp](https://swamp.linwood.dev).
+أدخل الآن عنوان URL للخادم في شاشة التعاون. يجب أن يكون العنوان على النحو التالي: `wss://example.com` أو `ws://example.com`. يُرجى العلم بأن إصدار الويب يسمح بالاتصالات الآمنة فقط. تأكّد أيضًا من إمكانية الوصول إلى الخادم عبر الإنترنت.
 
-Now you can just click on `Start` to start the server. With the given link you can share the document with other people. They can just enter the link in the connect dialog and click on `Connect`. This will connect them to the server and they will be able to edit the document.
+يمكنك الآن النقر على `Start` لتشغيل الخادم. يمكنك مشاركة المستند مع الآخرين باستخدام الرابط الذي تحصل عليه. يكفي أن يدخلوا الرابط في مربع حوار الاتصال وينقروا على `Connect`. سيتصلون عندئذٍ بالخادم ويصبح بإمكانهم تحرير المستند.
 
-Butterfly tries to join as a guest when you click **Connect** or open an invite link. If the server requires authentication, Butterfly opens a dialog for your access token.
+يحاول Butterfly الانضمام بصفة ضيف عند النقر على **توصيل** أو فتح رابط دعوة. إذا كان الخادم يتطلّب المصادقة، يفتح Butterfly مربع حوار لإدخال رمز الوصول.
 
-Hosting can require a token with permission to create rooms. To require a token for hosting and allow guests to join, configure an authentication source and set `SWAMP_AUTH_REQUIRE_CONNECTION=false` and `SWAMP_AUTH_REQUIRE_CREATE=true`. See the [Swamp authentication settings](https://swamp.linwood.dev/docs/v1/setup/#authentication).
+قد تتطلّب الاستضافة رمزًا يسمح بإنشاء الغرف. لاشتراط رمز للاستضافة والسماح للضيوف بالانضمام، اضبط مصدرًا للمصادقة وعيّن `SWAMP_AUTH_REQUIRE_CONNECTION=false` و`SWAMP_AUTH_REQUIRE_CREATE=true`. راجع [إعدادات المصادقة في Swamp](https://swamp.linwood.dev/docs/v1/setup/#authentication).
 
-Use **Remember token for this server** to keep a token in secure storage after a successful connection. Butterfly remembers hosting and joining tokens separately. To forget a token, clear the checkbox the next time you connect with it. Invite links do not include access tokens.
+استخدم خيار **تذكّر الرمز المميز لهذا الخادم** للاحتفاظ بالرمز في مساحة تخزين آمنة بعد نجاح الاتصال. يحفظ Butterfly رموز الاستضافة والانضمام كلًّا على حدة. لنسيان رمز، أزل علامة الاختيار في المرة المقبلة التي تتصل فيها باستخدامه. لا تتضمن روابط الدعوة رموز وصول.
 
 ## WebSocket
 
-Butterfly uses a WebSocket server that will be hosted on your computer. This server needs to be accessible from the internet or your local network. The client will connect to this server. The server syncs all changes and events with all clients.
+يستخدم Butterfly خادم WebSocket يستضيفه حاسوبك. يجب أن يكون الخادم متاحًا عبر الإنترنت أو شبكتك المحلية. سيتصل العميل بهذا الخادم. يزامن الخادم جميع التغييرات والأحداث مع جميع العملاء.
 
-### Setup the server
+### إعداد الخادم
 
 :::note
 
-This server feature is not available on the web.
+ميزة استضافة الخادم غير متاحة على الويب.
 
 :::
 
-Firstly, enable the collaboration experiment in the settings. After that, open the document you want to share. Then click on the share button in the top-left corner, to the right of the title. This will open a dialog. Click on `Start server`.
+أولًا، فعّل ميزة التعاون التجريبية في الإعدادات. بعد ذلك، افتح المستند الذي تريد مشاركته. ثم انقر على زر المشاركة في الزاوية العلوية اليسرى، إلى يمين العنوان. سيفتح ذلك مربع حوار. انقر على `Start server` لتشغيل الخادم.
 
-By default, the server will be hosted on all interfaces on port `28005`. You can change this in the dialog. You need to make sure that this server is accessible to the client.
-In the local network this should work out of the box. If you want to access the server from the internet, you need to forward the port in your router. You can find more information about this [here](https://en.wikipedia.org/wiki/Port_forwarding/).
+يعمل الخادم افتراضيًا على جميع واجهات الشبكة عبر المنفذ `28005`. يمكنك تغيير ذلك في مربع الحوار. تأكّد من أن العميل يستطيع الوصول إلى هذا الخادم.
+على الشبكة المحلية، يُفترض أن يعمل ذلك دون إعداد إضافي. للوصول إلى الخادم عبر الإنترنت، عليك إعداد إعادة توجيه المنفذ في جهاز التوجيه. يمكنك الاطّلاع على مزيد من المعلومات [هنا](https://en.wikipedia.org/wiki/Port_forwarding/).
 
-If you cannot forward the port, you can use a service like [ngrok](https://ngrok.com/). This will create a tunnel to your local server. This is useful if you want to share the document with other people.
+إذا تعذّر عليك إعادة توجيه المنفذ، فيمكنك استخدام خدمة مثل [ngrok](https://ngrok.com/). سينشئ ذلك نفقًا إلى خادمك المحلي. يفيدك ذلك إذا أردت مشاركة المستند مع أشخاص آخرين.
 
-For ngrok the command would look like this:
+عند استخدام ngrok، سيكون الأمر كما يلي:
 
 ```bash
 ngrok http 28005
 ```
 
-### Connect to the server
+### الاتصال بالخادم
 
-Now you need to connect to the server. To do this, go to the home page and click on the plus button like you would create a new document. There you will see a new menu item called `Connect`.
+عليك الآن الاتصال بالخادم. للقيام بذلك، انتقل إلى الصفحة الرئيسية وانقر على زر الجمع كما لو كنت تنشئ مستندًا جديدًا. سترى خيارًا جديدًا في القائمة باسم `Connect` للاتصال.
 
-Click on this and you will see a dialog. Enter the connection URL here.
-If you are in the same network, you can use the local IP address of the computer where the server is running.
-The URL should look like this: `ws://{ip}:28005`. Replace `{ip}` with the IP address of the computer. You can find the IP address with the command `ipconfig` on Windows or `ifconfig` on Linux. On Android you can find the IP address in the Wi‑Fi settings.
+انقر عليه ليظهر مربع حوار. أدخل عنوان URL للاتصال هنا.
+إذا كنت على الشبكة نفسها، فيمكنك استخدام عنوان IP المحلي للحاسوب الذي يعمل عليه الخادم.
+يجب أن يكون العنوان على النحو التالي: `ws://{ip}:28005`. استبدل `{ip}` بعنوان IP للحاسوب. يمكنك معرفة عنوان IP باستخدام الأمر `ipconfig` على Windows أو `ifconfig` على Linux. على Android، يمكنك العثور على عنوان IP في إعدادات Wi-Fi.
 
-If you are not in the same network, you need to use the public IP address of the computer. You can find this by searching for `what is my IP` in your favorite search engine. The URL should look like the one above, but with the public IP address.
+إذا كنت على شبكة مختلفة، فعليك استخدام عنوان IP العام للحاسوب. يمكنك معرفته بالبحث عن `what is my IP` في محرك البحث المفضّل لديك. يجب أن يكون العنوان كما في المثال أعلاه، مع استخدام عنوان IP العام.
 
-If you use ngrok, the setup is a bit different. Replace the `https` with `wss` and add the port `:28005` at the end. The URL should look like this: `wss://{random}:28005`. Replace the random part with the part that ngrok gives you.
+إذا كنت تستخدم ngrok، فالإعداد مختلف قليلًا. استبدل `https` بـ `wss` وأضف المنفذ `:28005` في النهاية. يجب أن يكون العنوان على النحو التالي: `wss://{random}:28005`. استبدل الجزء العشوائي بالجزء الذي يزوّدك به ngrok.

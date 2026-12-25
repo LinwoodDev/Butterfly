@@ -1,14 +1,14 @@
 ---
-title: Migrating
+title: Migració
 ---
 
-This page lists breaking changes that may affect you when updating to newer versions.
+Aquesta pàgina recull els canvis incompatibles amb versions anteriors que et poden afectar quan actualitzis l’aplicació.
 
-## Version 2.0 (File Version 7) {#7}
+## Versió 2.0 (versió del fitxer 7) {#7}
 
-The eraser layer has been removed. Upon updating to version 2.0, the eraser layer will be removed automatically.
+S’ha eliminat la capa de l’esborrador. Quan actualitzis a la versió 2.0, s’eliminarà automàticament la capa de l’esborrador.
 
-## Older versions
+## Versions anteriors
 
-All migrations for earlier versions will be done automatically.
-The migration code can be found [here](https://github.com/LinwoodDev/Butterfly/blob/95825da4ebbf9ded392c863da577666dbcdda45c/app/lib/models/converter.dart#L17).
+Totes les migracions de versions anteriors es faran automàticament.
+Trobaràs el codi de migració [aquí](https://github.com/LinwoodDev/Butterfly/blob/95825da4ebbf9ded392c863da577666dbcdda45c/app/lib/models/converter.dart#L17).

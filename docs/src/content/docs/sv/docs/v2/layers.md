@@ -2,43 +2,43 @@
 title: Lager
 ---
 
-Layers allow you to separate elements from each other and choose which layers are rendered on top of
-others.
+Med lager kan du skilja element åt och välja vilka lager som ritas ovanpå
+andra.
 
-Layers are drawn from bottom to top, so the top layer will be shown above all other layers.
+Lagren ritas nedifrån och upp så att det översta lagret visas ovanpå alla andra lager.
 
-:::note\[Note]
+:::note
 
-Be aware that [Collections](../tools/collection) are not the same as layers. Collections are a
-lightweight way to group elements, but do not affect the order in which they are rendered.
+Observera att [samlingar](../tools/collection) och lager fungerar olika. Samlingar är ett smidigt sätt att gruppera element
+utan att påverka ordningen de ritas i.
 
 :::
 
-## The Layers dialog
+## Dialogrutan Lager
 
-Open the layer dialog by clicking on the Butterfly button and selecting Layers, or by selecting the
-Layers icon in the Navigation Rail if it is enabled.
+Öppna lagerdialogen genom att klicka på Butterfly-knappen och välja Lager eller genom att välja
+lagerikonen i navigeringsfältet om det är aktiverat.
 
-Här kan du se alla lager i projektet. To create a new layer, use the Create button. To
-show or hide a layer, use the eye button. To reorder the layers, click and drag the handle on the
-right. You can also delete, rename, or duplicate a layer by right-clicking the layer or selecting
-the three dots.
+Här kan du se alla lager i projektet. Skapa ett nytt lager med knappen Skapa. Använd ögonknappen för att
+visa eller dölja ett lager. Ändra ordningen på lagren genom att dra i handtaget
+till höger. Du kan också ta bort, byta namn på eller duplicera ett lager genom att högerklicka på det eller välja
+de tre punkterna.
 
-## Arrange {#arrange}
+## Ordna {#arrange}
 
-Within a layer you can set the rendering order by arranging the elements using
-the [context menu](../context_menu).
+Inom ett lager kan du bestämma ritordningen genom att ordna elementen via
+[kontextmenyn](../context_menu).
 
-|           Alternativ | Beskrivning                                                                       |
-| -------------------: | --------------------------------------------------------------------------------- |
-|              Ta fram | Renders the selection on top of the first element in front of it. |
-|         Skicka bakåt | Renders the selection under the first element behind it.          |
-|              Ta fram | Renders the selection in front of everything else.                |
-| Skicka till baksidan | Renders the selection behind everything else.                     |
+|          Alternativ | Beskrivning                                                                   |
+| ------------------: | ----------------------------------------------------------------------------- |
+|             Ta fram | Placerar markeringen ovanpå det första elementet framför den. |
+|        Skicka bakåt | Placerar markeringen under det första elementet bakom den.    |
+| Placera längst fram | Placerar markeringen framför allt annat.                      |
+|  Placera längst bak | Placerar markeringen bakom allt annat.                        |
 
-By default, elements within the same layer that were placed later are put in front of elements that
-were placed before them.
-This order stays consistent except when changed via the context menu.
+Som standard hamnar element som läggs till senare i samma lager framför element som
+lades till tidigare.
+Ordningen förblir densamma tills du ändrar den i kontextmenyn.
 
-For moved elements to be placed on top, enable `Bring moved elements to front` in the behaviors
-settings.
+Aktivera `Placera flyttade element längst fram` i inställningarna för beteenden om du vill
+att flyttade element ska hamna överst.

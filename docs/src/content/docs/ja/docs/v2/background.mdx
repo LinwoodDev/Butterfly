@@ -11,53 +11,53 @@ import {Wrench,
 	Trash,
 	ArrowLeft,
 	ArrowRight
-	
+
 } from "@phosphor-icons/react";
 import logo from '/public/img/logo.svg';
 
-To edit the background of a page, click on the <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly button and then select <Image className="inline-icon"/> Background. On a computer, you can also use the shortcut `Ctrl+B`.
+ページの背景を編集するには、<img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly ボタンをクリックして <Image className="inline-icon"/>「背景」を選びます。パソコンではショートカット `Ctrl+Shift+B` も使えます。
 
-Backgrounds can be composed of multiple background layers, which are drawn on top of each other.
+複数の背景レイヤーを重ねて 1 つの背景を作ることができます。
 
-For a pattern limited to a rectangular part of the canvas, use the [Texture tool](../tools/texture/). For patterns inside pen or shape strokes and fills, see [Paints](../paints/).
+キャンバス上の長方形の範囲だけに模様を付けたい場合は、[テクスチャツール](../tools/texture/)を使います。ペンや図形の線と塗りつぶしに使う模様については、[線と塗りつぶし](../paints/)をご覧ください。
 
-## Configuring Background Layers
+## 背景レイヤーの設定
 
-On the Background screen, the first set of tabs shows the layers of the background.
+背景画面の最初のタブグループには背景レイヤーが表示されます。
 
-To add a new layer, use the <Plus className="inline-icon"/> button.
+新しいレイヤーを追加するには <Plus className="inline-icon"/> ボタンを使います。
 
-To delete the selected layer, use the <Trash className="inline-icon"/> button.
+選択したレイヤーを削除するには <Trash className="inline-icon"/> ボタンを使います。
 
-To reorder the layers, use the <ArrowLeft className="inline-icon"/> and <ArrowRight className="inline-icon"/> buttons. Layers are drawn from left to right, so layers on the right will appear on top of layers on the left.
+レイヤーの順序を変えるには <ArrowLeft className="inline-icon"/> ボタンと <ArrowRight className="inline-icon"/> ボタンを使います。レイヤーは左から右の順に描画されるため、右側のレイヤーが左側のレイヤーの上に表示されます。
 
-## Background Layer Types
+## 背景レイヤーの種類
 
-There are two types of background layers: Patterns and Images/SVGs.
+背景レイヤーには、パターンと画像または SVG の 2 種類があります。
 
-### Pattern Layers \{#pattern-layers\}
+### パターンレイヤー \{#pattern-layers\}
 
-There are many different pattern templates available that you can choose from. After selecting a pattern template, you can configure the following:
+さまざまなパターンのテンプレートから選べます。パターンのテンプレートを選ぶと、次の項目を設定できます。
 
 #### 背景
 
-- Color - The color of the background of the pattern.
-- Alpha - The alpha/opacity of the background of the pattern.
+- 色 – パターンの背景色です。
+- アルファ値 – パターンの背景の不透明度です。
 
-#### Horizontal / Vertical
+#### 水平 / 垂直
 
-These sections allow you to configure the appearance of grid lines.
+これらのセクションでグリッド線の見た目を調整できます。
 
-- Color - The color of the grid lines.
-- Alpha - The alpha/opacity of the grid lines.
-- Width - The distance between grid lines.
-- Count - The number of grid lines in a group. To prevent grouping, use `1`.
-- Space - The distance between each group of grid lines.
-- Stroke Width - The thickness/weight of the grid lines.
+- 色 – グリッド線の色です。
+- アルファ値 – グリッド線の不透明度です。
+- 幅 – グリッド線の間隔です。
+- 本数 – 1 グループに含まれるグリッド線の本数です。グループ化しない場合は `1` に設定します。
+- グループ間隔 – グリッド線のグループ同士の間隔です。
+- 線幅 – グリッド線の太さです。
 
-For example, to create sheet music staffs, you can use the following configuration:
-`Width: 40`, `Count: 5`, `Space: 80`
+たとえば五線譜を作るには、次のように設定します。
+`Width: 40`、`Count: 5`、`Space: 80`
 
-### Image & SVG Layers
+### 画像と SVG のレイヤー
 
-These background layer types allow you to upload an image and use it as background for the page. Images will be tiled on the canvas, and you can configure the scale of the image to make the tiles larger or smaller. To place an image as a movable canvas element instead, see [Importing](../importing/).
+この種類の背景レイヤーでは、画像をアップロードしてページの背景に設定できます。画像はキャンバス全体にタイル状に並びます。画像の倍率を変更すると、タイルの大きさを調整できます。画像をキャンバス上で移動できる要素として配置するには、[インポート](../importing/)をご覧ください。

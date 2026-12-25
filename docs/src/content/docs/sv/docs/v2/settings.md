@@ -2,58 +2,58 @@
 title: Inställningar
 ---
 
-Open **Settings** with the gear button on the Home view or from the Butterfly menu in a document. Use the search field to find a setting by name. Many settings pages also have a reset action for returning that section to its defaults.
+Öppna **Inställningar** med kugghjulsknappen på startskärmen eller via Butterfly-menyn i ett dokument. Använd sökfältet för att hitta en inställning efter namn. Många inställningssidor har också en återställningsfunktion som återställer avsnittets standardvärden.
 
-## General and Personalization
+## Allmänt och personalisering
 
-**General** shows the current version and links to release notes, support, source code, and project information. **Personalization** controls the app's theme, design, language, interface density, high contrast mode, and the native title bar where available.
+**Allmänt** visar aktuell version och länkar till versionsinformation, support, källkod och projektinformation. **Personalisering** styr appens tema, design, språk, gränssnittstäthet, högkontrastläge och systemets namnlist där den är tillgänglig.
 
-Use **Copy system information** to copy the Butterfly version, available device and operating system details, and reported RAM. **Report a bug** lets you review these details and choose whether to include them in the GitHub form. The **Relevant log output** field includes system details, the current error and stack trace when available, and up to three warnings or errors from the last five minutes. Long entries are shortened. Remove private details from the preview before opening GitHub. The link sends the included details to Linwood and GitHub.
+Använd **Kopiera systeminformation** för att kopiera Butterfly-versionen, tillgängliga uppgifter om enhet och operativsystem samt rapporterat RAM-minne. Med **Rapportera en bugg** kan du granska uppgifterna och välja om de ska tas med i GitHub-formuläret. Fältet **Relevant log output** innehåller systemuppgifter, aktuellt fel och stackspårning när de finns tillgängliga samt upp till tre varningar eller fel från de senaste fem minuterna. Långa poster förkortas. Ta bort privata uppgifter från förhandsvisningen innan du öppnar GitHub. Länken skickar de inkluderade uppgifterna till Linwood och GitHub.
 
 ## Beteenden
 
-Choose whether Butterfly saves automatically, saves after a delay, keeps a visible Save button, or requires manual saving. If you choose delayed autosave, set the delay here too. You can also choose what opens at startup and whether the app starts in full screen.
+Välj om Butterfly ska spara automatiskt, spara efter en fördröjning, visa en sparknapp eller kräva manuell sparning. Om du väljer fördröjd automatisk sparning anger du även fördröjningen här. Du kan också välja vad som öppnas vid start och om appen ska starta i helskärmsläge.
 
-The **Document states** page under Behaviors controls which editor state Butterfly remembers between sessions. It can remember the current page, camera position, locks, selected tool, navigator, layers, and areas. These are view and editing preferences; they are separate from the document content itself.
+Sidan **Dokumenttillstånd** under Beteenden styr vad Butterfly kommer ihåg från redigeraren mellan sessioner. Appen kan komma ihåg aktuell sida, kameraposition, lås, valt verktyg, navigator, lager och områden. Dessa visnings- och redigeringsinställningar är skilda från själva dokumentinnehållet.
 
-**Automatic thumbnail framing** chooses how **Update thumbnail on close** captures the last active page. **Whole page content** is the default and fits all visible content into the thumbnail. Choose **Last viewport** to capture the view you left on screen. Automatic updates start enabled for newly created documents; manually capturing a thumbnail disables them for that document.
+**Automatisk beskärning av miniatyrbild** avgör hur **Uppdatera miniatyrbild vid stängning** fångar den senast aktiva sidan. **Hela sidans innehåll** är standard och anpassar allt synligt innehåll till miniatyrbilden. Välj **Senast visad** för att fånga vyn som du lämnade den på skärmen. Automatiska uppdateringar är aktiverade från början för nya dokument. Om du tar en miniatyrbild manuellt inaktiveras de för det dokumentet.
 
-**Collaboration options** sets the default toolbar, page, area, cursor, and live preview behavior for new [collaboration sessions](../collaboration/#collaboration-options).
+**Alternativ för samarbete** anger standardbeteendet för verktygsfält, sida, område, pekare och liveförhandsvisning i nya [samarbetssessioner](../collaboration/#collaboration-options).
 
-Other Behavior settings control canvas navigation, rendering, and how imported material is placed. For example, **Spread to pages** affects page based imports, while **Image scale** changes the size used for imported images.
+Övriga inställningar under Beteenden styr navigering på ritytan, rendering och placering av importerat material. Exempelvis påverkar **Sprid till sidor** sidbaserad import medan **Skala bild** ändrar storleken på importerade bilder.
 
-### Bild cache storlek
+### Bildcachens storlek
 
-**Settings → Behaviors → Image cache size** limits how much memory Butterfly uses to cache images **per open document**. A larger cache can make scrolling through image-heavy notes smoother.
+**Inställningar → Beteenden → Bildcachens storlek** begränsar hur mycket minne Butterfly använder för att cachelagra bilder **per öppet dokument**. En större cache kan göra det smidigare att bläddra i anteckningar med många bilder.
 
-By default, **Automatic** chooses a limit based on the RAM your device reports. This can be slightly less than the advertised capacity.
+Som standard väljer **Automatisk** en gräns utifrån mängden RAM-minne som enheten rapporterar. Den kan vara något lägre än den angivna kapaciteten.
 
-| Typical device RAM | Reported RAM       | Automatic limit per document |
-| ------------------ | ------------------ | ---------------------------: |
-| 4 GB or less       | Below 5 GiB        |                      128 MiB |
-| 6 GB               | 5 to under 7 GiB   |                      192 MiB |
-| 8 GB               | 7 to under 10 GiB  |                      256 MiB |
-| 12 GB              | 10 to under 14 GiB |                      384 MiB |
-| 16 GB or more      | 14 GiB or more     |                      512 MiB |
+| Vanlig mängd RAM i enheten | Rapporterat RAM           | Automatisk gräns per dokument |
+| -------------------------- | ------------------------- | ----------------------------: |
+| 4 GB eller mindre          | Under 5 GiB               |                       128 MiB |
+| 6 GB                       | Från 5 till under 7 GiB   |                       192 MiB |
+| 8 GB                       | Från 7 till under 10 GiB  |                       256 MiB |
+| 12 GB                      | Från 10 till under 14 GiB |                       384 MiB |
+| 16 GB eller mer            | 14 GiB eller mer          |                       512 MiB |
 
-If Butterfly can't detect the device's RAM, it uses 128 MiB.
+Om Butterfly inte kan avgöra mängden RAM-minne används 128 MiB.
 
-To set your own limit, drag the slider or enter an exact value in MiB. **Extended range** lets you drag to higher values without changing the current selection. Choose **Automatic** to restore the recommended limit, then select **Save**.
+Ange en egen gräns genom att dra i reglaget eller skriva ett exakt värde i MiB. Med **Utökat intervall** kan du dra reglaget till högre värden utan att ändra det aktuella valet. Välj **Automatisk** för att återställa den rekommenderade gränsen och välj sedan **Spara**.
 
-## Inputs and View {#inputs-and-view}
+## Inmatningsenheter och vy {#inputs-and-view}
 
-**Inputs** has separate Mouse, Touch, Keyboard, and Stylus pages. Assign tool activators and document actions, adjust input sensitivity, and use the pointer test to inspect input events. See [Shortcuts](../shortcuts/) and [Stylus support](../stylus-support/) for detailed controls.
+Under **Inmatningsenheter** finns separata sidor för mus, pekskärm, tangentbord och digital penna. Tilldela verktygsaktiveringar och dokumentåtgärder, justera inmatningskänsligheten och granska inmatningshändelser med pekartestet. Se [Genvägar](../shortcuts/) och [Stöd för digital penna](../stylus-support/) för detaljerade inställningar.
 
-**View** changes the layout of the editor: zoom controls, properties panel, toolbar position and size, navigation rail, and navigator previews. Its Home section controls file thumbnails and whether file extensions are shown. These settings affect the interface across documents; the [Utilities camera tab](../utilities/#camera) changes the view of the current document.
+**Visa** ändrar redigerarens layout, till exempel zoomkontrollerna, egenskapspanelen, verktygsfältets placering och storlek, navigeringsfältet och navigatorns förhandsvisningar. Avsnittet Hem styr miniatyrbilder för filer och om filändelser visas. Inställningarna påverkar gränssnittet för alla dokument. [Kamerafliken i Hjälpmedel](../utilities/#camera) ändrar vyn för det aktuella dokumentet.
 
-**Camera controls** can be **Temporary on mobile** (the default), **Hidden**, **Temporary**, or **Always**. Temporary controls appear when you zoom or rotate and fade out after five seconds of inactivity. They stay visible while you interact with the controls or edit a value. Temporary on mobile keeps the controls always visible on larger screens. Choose their position, layout, and rotation display separately in View.
+**Kamerakontroller** kan ställas in på **Tillfälligt i mobilen** (standard), **Dold**, **Tillfällig** eller **Alltid**. Tillfälliga kontroller visas när du zoomar eller roterar och tonas ut efter fem sekunders inaktivitet. De förblir synliga medan du använder kontrollerna eller redigerar ett värde. Tillfälligt i mobilen gör att kontrollerna alltid visas på större skärmar. Under Visa väljer du placering, layout och rotationsvisning var för sig.
 
-## Data and Connections {#data-and-connections}
+## Data och anslutningar {#data-and-connections}
 
-**Data** contains backup and data directory options, template and pack management, file export, and settings import, export, or reset. Before changing the data directory, see [Storage](../storage/#data-directory) for where Butterfly keeps documents and reusable assets.
+**Data** innehåller inställningar för säkerhetskopiering och datakatalog, hantering av mallar och paket, filexport samt import, export och återställning av inställningar. Innan du ändrar datakatalogen kan du läsa under [Lagring](../storage/#data-directory) var Butterfly sparar dokument och återanvändbara resurser.
 
-**Connections** manages external storage on supported native platforms. Add a connection, choose the default connection, or open one to manage it. See [Remote storage](../storage/#remote) for the WebDAV setup steps and offline sync behavior. Connections are unavailable in the web app.
+**Anslutningar** hanterar extern lagring i den installerade appen på plattformar som stöds. Lägg till en anslutning, välj standardanslutning eller öppna en anslutning för att hantera den. Se [Fjärrlagring](../storage/#remote) för hur du ställer in WebDAV och hur synkronisering fungerar offline. Anslutningar är inte tillgängliga i webbappen.
 
-## Experiments and Logs
+## Experiment och loggar
 
-**Experiments** contains optional features that may change, including [Collaboration](../collaboration/). **Logs** provides diagnostic information when you need to investigate a problem or report a bug.
+**Experiment** innehåller valfria funktioner som kan ändras, bland annat [Samarbete](../collaboration/). **Loggar** ger diagnostisk information när du behöver undersöka ett problem eller rapportera ett fel.

@@ -2,16 +2,16 @@
 title: ウェイポイント
 ---
 
-With waypoints, you can save important locations in your notes and quickly navigate between them.
+ウェイポイントを使うと、ノート内の重要な場所を保存し、すばやく移動できます。
 
-Open the Waypoints dialog by clicking on the Butterfly button and selecting Waypoints, or by selecting the Waypoints icon in the Navigation Rail if it is enabled.
+Butterfly ボタンをクリックして「ウェイポイント」を選ぶと、ウェイポイントのダイアログが開きます。ナビゲーションレールを表示している場合は、そこにあるウェイポイントアイコンからも開けます。
 
-For a precise camera position or zoom before saving a waypoint, use [Utilities → Camera](../utilities/#camera).
+ウェイポイントを保存する前にカメラの位置や倍率を細かく設定するには、[ユーティリティ → カメラ](../utilities/#camera)を使います。
 
-To create a waypoint, move to the position on the canvas where you would like to place the waypoint, open the Waypoints dialog, and select Create. If Scale is checked, the canvas's current zoom amount will be saved in the waypoint, and the canvas will return to that same zoom amount whenever you navigate to the waypoint.
+ウェイポイントを作成するには、キャンバス上の登録したい位置に移動してウェイポイントのダイアログを開き、「作成」を選びます。「倍率」にチェックを入れると、現在のキャンバスのズーム倍率も保存されます。そのウェイポイントに移動するたびに、保存した倍率に戻ります。
 
-To replace/overwrite an existing waypoint, move to a new position on the canvas, open the Waypoints dialog, and select Replace.
+既存のウェイポイントを上書きするには、キャンバス上の新しい位置に移動してウェイポイントのダイアログを開き、「置き換え」を選びます。
 
-## The Origin waypoint
+## 原点のウェイポイント
 
-The Origin waypoint is a special waypoint that defines the default position and scale when a document is opened. To change the default position or zoom, simply select Replace on the Origin waypoint.
+「原点」は、ドキュメントを開いたときの初期位置と倍率を決める特別なウェイポイントです。初期位置や倍率を変更するには、「原点」のウェイポイントで「置き換え」を選びます。

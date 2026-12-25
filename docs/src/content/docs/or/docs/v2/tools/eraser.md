@@ -1,25 +1,25 @@
 ---
-title: Eraser tool
+title: ଇରେଜର୍ ଉପକରଣ
 ---
 
-With this tool you can erase the elements on the paper.
+ଏହି ଉପକରଣରେ କାଗଜର ଉପାଦାନ ଲିଭାଇପାରିବେ।
 
-## Configuration
+## ସେଟିଂସ୍
 
-|           Property |     Default    | ବିବରଣୀ                                                                                                                                                                      |
-| -----------------: | :------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|               Mode |     Stroke     | `Stroke` cuts touched portions out of strokes and keeps the remaining fragments. `Path` removes the complete touched path or element.       |
-|       ଲାଇନ୍ ପ୍ରସ୍ଥ |        5       | The width of the stroke                                                                                                                                                     |
-|       Erase shapes | Touch anywhere | [Erase shapes mode](#erase-shapes-mode)                                                                                                                                     |
-| Erase all elements |      false     | Enables erasure for all elements (e.g. images and barcodes), except for those discussed in Erase shapes. |
+|                 ଗୁଣ |             ଡିଫଲ୍ଟ            | ବିବରଣୀ                                                                                                     |
+| ------------------: | :---------------------------: | :--------------------------------------------------------------------------------------------------------- |
+|                ମୋଡ୍ |            କଲମ ଗାର            | `Stroke` ଗାରର ସ୍ପର୍ଶ କରାଯାଇଥିବା ଅଂଶ କାଟି ବାକି ଖଣ୍ଡ ରଖେ। `Path` ସ୍ପର୍ଶ କରାଯାଇଥିବା ପୂରା ପଥ ବା ଉପାଦାନ ହଟାଏ।   |
+|        ଲାଇନ୍ ପ୍ରସ୍ଥ |               5               | ଲାଇନ୍ ପ୍ରସ୍ଥ                                                                                               |
+|      ଆକୃତି ଲିଭାନ୍ତୁ | ଯେକୌଣସି ସ୍ଥାନରେ ସ୍ପର୍ଶ କରନ୍ତୁ | [ଆକୃତି ଲିଭାଇବା ମୋଡ୍](#erase-shapes-mode)                                                                   |
+| ସବୁ ଉପାଦାନ ଲିଭାନ୍ତୁ |             false             | ଆକୃତି ଲିଭାଇବାରେ ଆଲୋଚିତ ଉପାଦାନ ଛଡ଼ା ସବୁ ଉପାଦାନ (ଯେପରି ଛବି ଓ ବାରକୋଡ୍) ଲିଭାଇବା ସକ୍ରିୟ କରେ। |
 
-### Erase shapes mode {#erase-shapes-mode}
+### ଆକୃତି ଲିଭାଇବା ମୋଡ୍ {#erase-shapes-mode}
 
-Defines which part of a [shape](../shape) or [polygon](../polygon) needs to be touched for it to be
-erased.
+[ଆକୃତି](../shape) ବା [ବହୁଭୁଜ](../polygon) ଲିଭାଇବାକୁ କେଉଁ ଅଂଶ
+ସ୍ପର୍ଶ କରିବାକୁ ହେବ ନିର୍ଦ୍ଧାରଣ କରେ।
 
-|                         Mode | ବିବରଣୀ                                                                                      |
-| ---------------------------: | :------------------------------------------------------------------------------------------ |
-|           Don't erase shapes | The eraser will not interact with shapes.                                   |
-|    Erase when touching edges | The shape will be erased when the eraser touches any edge.                  |
-| Erase when touching anywhere | The shape will be erased when the eraser is used anywhere inside the shape. |
+|                          ମୋଡ୍ | ବିବରଣୀ                                                      |
+| ----------------------------: | :---------------------------------------------------------- |
+|          ଆକୃତି ଲିଭାନ୍ତୁ ନାହିଁ | ଇରେଜର୍ ଆକୃତି ଉପରେ କାମ କରିବ ନାହିଁ।                           |
+|           ଧାର ଛୁଇଁଲେ ଲିଭାନ୍ତୁ | ଇରେଜର୍ କୌଣସି ଧାର ଛୁଇଁଲେ ଆକୃତି ଲିଭିବ।                        |
+| ଯେକୌଣସି ସ୍ଥାନ ଛୁଇଁଲେ ଲିଭାନ୍ତୁ | ଆକୃତି ଭିତରେ ଯେକୌଣସି ସ୍ଥାନରେ ଇରେଜର୍ ବ୍ୟବହାର କଲେ ଆକୃତି ଲିଭିବ। |

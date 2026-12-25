@@ -1,49 +1,39 @@
 ---
-title: Color picker
+title: ตัวเลือกสี
 ---
 
-Colors can be selected by using two methods: The color toolbar and the color picker overlay.
+เลือกสีได้สองวิธี คือใช้แถบเครื่องมือสีหรือแผงตัวเลือกสีแบบซ้อน
 
-To update the color palette, read the [pack documentation](/docs/v2/pack).
+ดูวิธีอัปเดตพาเลตสีได้ที่[คู่มือแพ็ก](/docs/v2/pack)
 
-The Pen, Shape, and Polygon tools also offer solid, gradient, image, and SVG paint for strokes and fills. See [Paints](../paints/) for when to use each type and how its controls work.
+เครื่องมือปากกา รูปร่าง และรูปหลายเหลี่ยมยังใช้สีพื้น การไล่สี รูปภาพ และ SVG กับเส้นและสีเติมได้ด้วย ดูวิธีเลือกใช้แต่ละประเภทและวิธีปรับค่าได้ที่[การลงสี](../paints/)
 
 ## แถบเครื่องมือสี
 
-![Color toolbar](color_toolbar.png)
+![แถบเครื่องมือสี](color_toolbar.png)
 
-If this is enabled in the settings, a color toolbar will be shown when a colorable tool is selected.
-This toolbar allows you to quickly select a color from a predefined set of colors. Click on the plus
-icon to select a custom color.
+หากเปิดตัวเลือกนี้ในการตั้งค่า แถบเครื่องมือสีจะแสดงเมื่อเลือกเครื่องมือที่เปลี่ยนสีได้
+แถบนี้ช่วยให้เลือกสีจากชุดสีที่กำหนดไว้ล่วงหน้าได้รวดเร็ว คลิกไอคอนบวกเพื่อเลือกสีเอง
 
-## Color picker overlay
+## แผงตัวเลือกสีแบบซ้อน
 
-![Color picker overlay](color_picker_overlay.png)
+![แผงตัวเลือกสีแบบซ้อน](color_picker_overlay.png)
 
-This overlay can be opened by clicking on a property tile that is colorable, for example inside the
-properties panel of the pen tool. Click on a color to select it. Click on the custom button to open
-the custom color picker.
+เปิดแผงนี้ได้โดยคลิกรายการคุณสมบัติที่เปลี่ยนสีได้ เช่น ในแผงคุณสมบัติของเครื่องมือปากกา คลิกสีที่ต้องการเพื่อเลือก คลิกปุ่มกำหนดเองเพื่อเปิดตัวเลือกสีแบบกำหนดเอง
 
-If you want to delete a color from the palette, right click on it (or long press on touch devices)
-and select delete.
+หากต้องการลบสีจากพาเลต ให้คลิกขวาที่สี (หรือกดค้างบนอุปกรณ์สัมผัส) แล้วเลือกลบ
 
-### Custom color picker
+### ตัวเลือกสีแบบกำหนดเอง
 
-![Custom color picker](color_picker.png)
+![ตัวเลือกสีแบบกำหนดเอง](color_picker.png)
 
-Here you can select any color you want. On the left you can see a color wheel. Under it you can
-select the brightness of the color.
-Note: if you choose a darker color on the bottom, the wheel selection gets less precise.
+คุณเลือกสีใดก็ได้ตามต้องการที่นี่ ด้านซ้ายมีวงล้อสี ใต้วงล้อใช้เลือกความสว่างของสีได้
+หมายเหตุ หากเลือกสีเข้มขึ้นจากแถบด้านล่าง การเลือกจากวงล้อจะแม่นยำน้อยลง
 
-Under the brightness slider you can see a preview of the selected color. You can also enter a hex
-code to select a color. It is specified as `#RRGGBB`, where `RR` is the red value, `GG` is the green
-value, and `BB` is the blue value in hexadecimal notation.
+ใต้แถบเลื่อนความสว่างมีตัวอย่างสีที่เลือก คุณยังป้อนรหัสฐานสิบหกเพื่อเลือกสีได้ ใช้รูปแบบ `#RRGGBB` โดย `RR` คือค่าสีแดง `GG` คือค่าสีเขียว และ `BB` คือค่าสีน้ำเงินในรูปเลขฐานสิบหก
 
-On the right you can see the red, green and blue values that make up the color. These values can be
-changed by dragging the sliders or by entering a value between 0 and 255. Pin the color to add it to
-the color palette.
+ด้านขวาแสดงค่าสีแดง เขียว และน้ำเงินที่ผสมเป็นสีนั้น ปรับค่าได้โดยลากแถบเลื่อนหรือป้อนค่าตั้งแต่ 0 ถึง 255 ปักหมุดสีเพื่อเพิ่มลงในพาเลตสี
 
-You can use the buttons above to toggle between RGB, HSV, and HSL views.
+ใช้ปุ่มด้านบนเพื่อสลับมุมมอง RGB, HSV และ HSL
 
-Clicking the Eye dropper button adds the [Eye dropper tool](../tools/eye_dropper) as
-a [temporary tool](../tools#temporary-tools).
+คลิกปุ่มหลอดดูดสีเพื่อเพิ่ม[เครื่องมือหลอดดูดสี](../tools/eye_dropper)เป็น[เครื่องมือชั่วคราว](../tools#temporary-tools)

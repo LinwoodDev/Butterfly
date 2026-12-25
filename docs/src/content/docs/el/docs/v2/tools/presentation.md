@@ -2,29 +2,29 @@
 title: Παρουσίαση
 ---
 
-The Presentation tool animates the camera across a page. You can move and zoom the view between keyframes, pause at breakpoints, and play the result as a presentation. Add the tool from **Add**, then select it to open the presentation toolbar.
+Το εργαλείο παρουσίασης κινεί την κάμερα πάνω στη σελίδα. Μπορείτε να μετακινείτε την προβολή και να αλλάζετε το ζουμ μεταξύ βασικών καρέ, να κάνετε παύση σε σημεία διακοπής και να αναπαράγετε το αποτέλεσμα ως παρουσίαση. Προσθέστε το εργαλείο από την **Προσθήκη** και επιλέξτε το για να ανοίξετε τη γραμμή εργαλείων παρουσίασης.
 
-## Create an animation
+## Δημιουργία κίνησης
 
-1. Open the animation menu in the presentation toolbar and choose **Create**. Give the animation a name.
-2. Move to a frame on the timeline. Position and zoom the canvas where you want the camera to be at that point.
-3. Open the **Keyframe** menu. Add a camera keyframe to record the current position and zoom. Add more keyframes at later frames to create movement between them.
-4. Use **Play** to preview the animation and **Stop** to return to its start. The timeline and frame field let you jump to a specific frame.
+1. Ανοίξτε το μενού κίνησης στη γραμμή εργαλείων παρουσίασης και επιλέξτε **Δημιουργία**. Δώστε όνομα στην κίνηση.
+2. Μεταβείτε σε ένα καρέ στη γραμμή χρόνου. Μετακινήστε τον καμβά και ρυθμίστε το ζουμ ώστε η κάμερα να βρίσκεται εκεί που θέλετε τη συγκεκριμένη στιγμή.
+3. Ανοίξτε το μενού **Βασικό καρέ**. Προσθέστε ένα βασικό καρέ κάμερας για να καταγράψετε την τρέχουσα θέση και το ζουμ. Προσθέστε και άλλα βασικά καρέ σε επόμενα σημεία της γραμμής χρόνου για να δημιουργήσετε κίνηση μεταξύ τους.
+4. Πατήστε **Αναπαραγωγή** για προεπισκόπηση της κίνησης και **Διακοπή** για επιστροφή στην αρχή της. Η γραμμή χρόνου και το πεδίο καρέ επιτρέπουν την άμεση μετάβαση σε συγκεκριμένο καρέ.
 
-The Keyframe menu can also record only **Position** or **Zoom**. A **Breakpoint** pauses playback at that frame. Remove an unwanted key from the same menu after selecting its frame.
+Το μενού βασικού καρέ μπορεί επίσης να καταγράψει μόνο τη **Θέση** ή μόνο το **Ζουμ**. Το **Σημείο διακοπής** διακόπτει προσωρινά την αναπαραγωγή στο συγκεκριμένο καρέ. Για να αφαιρέσετε ένα κλειδί που δεν χρειάζεστε, επιλέξτε το καρέ του και χρησιμοποιήστε το ίδιο μενού.
 
-## Adjust and present
+## Προσαρμογή και παρουσίαση
 
-Use the animation menu to duplicate, rename, or delete an animation. The settings menu controls **FPS** (frames per second), the current frame, and the animation's duration. A longer duration gives you more frames to work with; FPS controls playback speed.
+Από το μενού κίνησης μπορείτε να δημιουργήσετε αντίγραφο μιας κίνησης, να τη μετονομάσετε ή να τη διαγράψετε. Το μενού ρυθμίσεων ελέγχει τα **FPS** (καρέ ανά δευτερόλεπτο), το τρέχον καρέ και τη διάρκεια της κίνησης. Η μεγαλύτερη διάρκεια παρέχει περισσότερα καρέ για επεξεργασία. Τα FPS ελέγχουν την ταχύτητα αναπαραγωγής.
 
-Open the presentation menu and choose **Play** to enter presentation mode. Butterfly shows the available controls before starting and offers a full-screen option. The same menu can export the animation to PDF using its camera positions and breakpoints. For other output formats, see [Exporting](../../exporting/).
+Ανοίξτε το μενού παρουσίασης και επιλέξτε **Αναπαραγωγή** για να μπείτε σε λειτουργία παρουσίασης. Το Butterfly εμφανίζει τα διαθέσιμα χειριστήρια πριν από την έναρξη και προσφέρει επιλογή πλήρους οθόνης. Από το ίδιο μενού μπορείτε να εξαγάγετε την κίνηση σε PDF με βάση τις θέσεις της κάμερας και τα σημεία διακοπής. Για άλλες μορφές εξόδου, δείτε την [Εξαγωγή](../../exporting/).
 
-## Animation settings
+## Ρυθμίσεις κίνησης
 
-Animation settings are available after you select the tool:
+Οι ρυθμίσεις κίνησης είναι διαθέσιμες αφού επιλέξετε το εργαλείο:
 
-| Setting   | Προεπιλογή | Περιγραφή                                                                           |
-| --------- | ---------- | ----------------------------------------------------------------------------------- |
-| FPS       | 24         | Frames played each second.                                          |
-| Διάρκεια  | 250 frames | Total length of the animation timeline.                             |
-| Keyframes | Κανένα     | Camera position, zoom, and breakpoints recorded at selected frames. |
+| Ρύθμιση     | Προεπιλογή | Περιγραφή                                                                                     |
+| ----------- | ---------- | --------------------------------------------------------------------------------------------- |
+| FPS         | 24         | Καρέ που αναπαράγονται ανά δευτερόλεπτο.                                      |
+| Διάρκεια    | 250 καρέ   | Συνολικό μήκος της γραμμής χρόνου της κίνησης.                                |
+| Βασικά καρέ | Κανένα     | Θέση κάμερας, ζουμ και σημεία διακοπής που καταγράφονται στα επιλεγμένα καρέ. |

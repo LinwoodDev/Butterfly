@@ -1,5 +1,5 @@
 ---
-title: Hand tool
+title: Інструмент «Рука»
 ---
 
-With this tool you can move on the page.
+За допомогою цього інструмента можна переміщатися сторінкою.

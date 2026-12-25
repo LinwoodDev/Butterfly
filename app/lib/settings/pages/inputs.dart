@@ -226,8 +226,7 @@ final _mouseSettingsPage = SettingsLeapPage<ButterflySettings>(
         _repeatedTapShortcutsNote,
         _inputShortcutSetting(
           id: 'doubleLeftMouseShortcut',
-          displayName: (context) =>
-              _getDoubleName(context, AppLocalizations.of(context).left),
+          displayName: (context) => '2× ${AppLocalizations.of(context).left}',
           icon: PhosphorIconsLight.mouseLeftClick,
           read: (config) => config.doubleLeftMouseShortcut,
           write: (config, value) =>
@@ -235,8 +234,7 @@ final _mouseSettingsPage = SettingsLeapPage<ButterflySettings>(
         ),
         _inputShortcutSetting(
           id: 'tripleLeftMouseShortcut',
-          displayName: (context) =>
-              _getTripleName(AppLocalizations.of(context).left),
+          displayName: (context) => '3× ${AppLocalizations.of(context).left}',
           icon: PhosphorIconsLight.mouseLeftClick,
           read: (config) => config.tripleLeftMouseShortcut,
           write: (config, value) =>
@@ -244,8 +242,7 @@ final _mouseSettingsPage = SettingsLeapPage<ButterflySettings>(
         ),
         _inputShortcutSetting(
           id: 'doubleMiddleMouseShortcut',
-          displayName: (context) =>
-              _getDoubleName(context, AppLocalizations.of(context).middle),
+          displayName: (context) => '2× ${AppLocalizations.of(context).middle}',
           icon: PhosphorIconsLight.mouseMiddleClick,
           read: (config) => config.doubleMiddleMouseShortcut,
           write: (config, value) =>
@@ -253,8 +250,7 @@ final _mouseSettingsPage = SettingsLeapPage<ButterflySettings>(
         ),
         _inputShortcutSetting(
           id: 'tripleMiddleMouseShortcut',
-          displayName: (context) =>
-              _getTripleName(AppLocalizations.of(context).middle),
+          displayName: (context) => '3× ${AppLocalizations.of(context).middle}',
           icon: PhosphorIconsLight.mouseMiddleClick,
           read: (config) => config.tripleMiddleMouseShortcut,
           write: (config, value) =>
@@ -262,8 +258,7 @@ final _mouseSettingsPage = SettingsLeapPage<ButterflySettings>(
         ),
         _inputShortcutSetting(
           id: 'doubleRightMouseShortcut',
-          displayName: (context) =>
-              _getDoubleName(context, AppLocalizations.of(context).right),
+          displayName: (context) => '2× ${AppLocalizations.of(context).right}',
           icon: PhosphorIconsLight.mouseRightClick,
           read: (config) => config.doubleRightMouseShortcut,
           write: (config, value) =>
@@ -271,8 +266,7 @@ final _mouseSettingsPage = SettingsLeapPage<ButterflySettings>(
         ),
         _inputShortcutSetting(
           id: 'tripleRightMouseShortcut',
-          displayName: (context) =>
-              _getTripleName(AppLocalizations.of(context).right),
+          displayName: (context) => '3× ${AppLocalizations.of(context).right}',
           icon: PhosphorIconsLight.mouseRightClick,
           read: (config) => config.tripleRightMouseShortcut,
           write: (config, value) =>
@@ -280,8 +274,7 @@ final _mouseSettingsPage = SettingsLeapPage<ButterflySettings>(
         ),
         _inputShortcutSetting(
           id: 'doubleBackMouseShortcut',
-          displayName: (context) =>
-              _getDoubleName(context, AppLocalizations.of(context).back),
+          displayName: (context) => '2× ${AppLocalizations.of(context).back}',
           icon: PhosphorIconsLight.mouse,
           read: (config) => config.doubleBackMouseShortcut,
           write: (config, value) =>
@@ -289,8 +282,7 @@ final _mouseSettingsPage = SettingsLeapPage<ButterflySettings>(
         ),
         _inputShortcutSetting(
           id: 'tripleBackMouseShortcut',
-          displayName: (context) =>
-              _getTripleName(AppLocalizations.of(context).back),
+          displayName: (context) => '3× ${AppLocalizations.of(context).back}',
           icon: PhosphorIconsLight.mouse,
           read: (config) => config.tripleBackMouseShortcut,
           write: (config, value) =>
@@ -299,7 +291,7 @@ final _mouseSettingsPage = SettingsLeapPage<ButterflySettings>(
         _inputShortcutSetting(
           id: 'doubleForwardMouseShortcut',
           displayName: (context) =>
-              _getDoubleName(context, AppLocalizations.of(context).forward),
+              '2× ${AppLocalizations.of(context).forward}',
           icon: PhosphorIconsLight.mouse,
           read: (config) => config.doubleForwardMouseShortcut,
           write: (config, value) =>
@@ -308,7 +300,7 @@ final _mouseSettingsPage = SettingsLeapPage<ButterflySettings>(
         _inputShortcutSetting(
           id: 'tripleForwardMouseShortcut',
           displayName: (context) =>
-              _getTripleName(AppLocalizations.of(context).forward),
+              '3× ${AppLocalizations.of(context).forward}',
           icon: PhosphorIconsLight.mouse,
           read: (config) => config.tripleForwardMouseShortcut,
           write: (config, value) =>
@@ -686,16 +678,14 @@ final _stylusSettingsPage = SettingsLeapPage<ButterflySettings>(
         _repeatedTapShortcutsNote,
         _inputShortcutSetting(
           id: 'doublePenShortcut',
-          displayName: (context) =>
-              _getDoubleName(context, AppLocalizations.of(context).stylus),
+          displayName: (context) => '2× ${AppLocalizations.of(context).stylus}',
           icon: PhosphorIconsLight.pen,
           read: (config) => config.doublePenShortcut,
           write: (config, value) => config.copyWith(doublePenShortcut: value),
         ),
         _inputShortcutSetting(
           id: 'triplePenShortcut',
-          displayName: (context) =>
-              _getTripleName(AppLocalizations.of(context).stylus),
+          displayName: (context) => '3× ${AppLocalizations.of(context).stylus}',
           icon: PhosphorIconsLight.pen,
           read: (config) => config.triplePenShortcut,
           write: (config, value) => config.copyWith(triplePenShortcut: value),
@@ -703,7 +693,7 @@ final _stylusSettingsPage = SettingsLeapPage<ButterflySettings>(
         _inputShortcutSetting(
           id: 'doubleInvertedPenShortcut',
           displayName: (context) =>
-              _getDoubleName(context, AppLocalizations.of(context).invertedPen),
+              '2× ${AppLocalizations.of(context).invertedPen}',
           icon: PhosphorIconsLight.pen,
           read: (config) => config.doubleInvertedPenShortcut,
           write: (config, value) =>
@@ -712,7 +702,7 @@ final _stylusSettingsPage = SettingsLeapPage<ButterflySettings>(
         _inputShortcutSetting(
           id: 'tripleInvertedPenShortcut',
           displayName: (context) =>
-              _getTripleName(AppLocalizations.of(context).invertedPen),
+              '3× ${AppLocalizations.of(context).invertedPen}',
           icon: PhosphorIconsLight.pen,
           read: (config) => config.tripleInvertedPenShortcut,
           write: (config, value) =>
@@ -720,8 +710,7 @@ final _stylusSettingsPage = SettingsLeapPage<ButterflySettings>(
         ),
         _inputShortcutSetting(
           id: 'doubleFirstPenButtonShortcut',
-          displayName: (context) =>
-              _getDoubleName(context, AppLocalizations.of(context).first),
+          displayName: (context) => '2× ${AppLocalizations.of(context).first}',
           icon: PhosphorIconsLight.numberCircleOne,
           read: (config) => config.doubleFirstPenButtonShortcut,
           write: (config, value) =>
@@ -729,8 +718,7 @@ final _stylusSettingsPage = SettingsLeapPage<ButterflySettings>(
         ),
         _inputShortcutSetting(
           id: 'tripleFirstPenButtonShortcut',
-          displayName: (context) =>
-              _getTripleName(AppLocalizations.of(context).first),
+          displayName: (context) => '3× ${AppLocalizations.of(context).first}',
           icon: PhosphorIconsLight.numberCircleOne,
           read: (config) => config.tripleFirstPenButtonShortcut,
           write: (config, value) =>
@@ -738,8 +726,7 @@ final _stylusSettingsPage = SettingsLeapPage<ButterflySettings>(
         ),
         _inputShortcutSetting(
           id: 'doubleSecondPenButtonShortcut',
-          displayName: (context) =>
-              _getDoubleName(context, AppLocalizations.of(context).second),
+          displayName: (context) => '2× ${AppLocalizations.of(context).second}',
           icon: PhosphorIconsLight.numberCircleTwo,
           read: (config) => config.doubleSecondPenButtonShortcut,
           write: (config, value) =>
@@ -747,8 +734,7 @@ final _stylusSettingsPage = SettingsLeapPage<ButterflySettings>(
         ),
         _inputShortcutSetting(
           id: 'tripleSecondPenButtonShortcut',
-          displayName: (context) =>
-              _getTripleName(AppLocalizations.of(context).second),
+          displayName: (context) => '3× ${AppLocalizations.of(context).second}',
           icon: PhosphorIconsLight.numberCircleTwo,
           read: (config) => config.tripleSecondPenButtonShortcut,
           write: (config, value) =>
@@ -778,11 +764,6 @@ Widget _shortcutsHelpHeader(BuildContext context, ButterflySettings state) {
     onPressed: () => openHelp(['shortcuts'], 'configure'),
   );
 }
-
-String _getDoubleName(BuildContext context, String inputName) =>
-    '${AppLocalizations.of(context).double} $inputName';
-
-String _getTripleName(String inputName) => 'Triple $inputName';
 
 String _getIgnorePressureName(
   IgnorePressure ignorePressure,

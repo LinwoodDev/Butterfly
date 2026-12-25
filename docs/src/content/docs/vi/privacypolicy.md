@@ -1,71 +1,62 @@
 ---
-title: Chính sách bảo mật
+title: Chính sách quyền riêng tư
 tableOfContents: false
 ---
 
-This is the privacy policy of the app. Please read it carefully.
-Click [here](https://go.linwood.dev/privacypolicy) to read the privacy policy of the website.
+Đây là chính sách quyền riêng tư của ứng dụng. Vui lòng đọc kỹ.
+Nhấp [vào đây](https://go.linwood.dev/privacypolicy) để đọc chính sách quyền riêng tư của trang web.
 
-CodeDoctor built the Butterfly app as an Open Source app. This SERVICE is provided by CodeDoctor at no cost and is intended for use as is.
+CodeDoctor phát triển Butterfly dưới dạng ứng dụng mã nguồn mở. CodeDoctor cung cấp miễn phí Dịch vụ này để sử dụng theo hiện trạng.
 
-This page is used to inform visitors regarding my policies with the collection, use, and disclosure of Personal Information if anyone decided to use my Service.
+Trang này thông báo cho khách truy cập về chính sách của tôi đối với việc thu thập, sử dụng và tiết lộ thông tin cá nhân khi có người quyết định sử dụng Dịch vụ của tôi.
 
-If you choose to use my Service, then you agree to the collection and use of information in relation to this policy. The Personal Information that I collect is used for providing and improving the
-Service. I will not use or share your information with anyone except as described in this Privacy Policy.
+Khi chọn sử dụng Dịch vụ của tôi, bạn đồng ý với việc thu thập và sử dụng thông tin theo chính sách này. Tôi dùng thông tin cá nhân thu thập được để cung cấp và cải thiện Dịch vụ. Tôi sẽ không sử dụng hoặc chia sẻ thông tin của bạn với bất kỳ ai ngoài các trường hợp nêu trong Chính sách quyền riêng tư này.
 
-The terms used in this Privacy Policy have the same meanings as in our Terms and Conditions, which is accessible at Butterfly unless otherwise defined in this Privacy Policy.
+Trừ khi Chính sách quyền riêng tư này có quy định khác, các thuật ngữ trong chính sách có cùng nghĩa với các thuật ngữ trong Điều khoản và điều kiện của chúng tôi trên Butterfly.
 
-**Information Collection and Use**
+**Thu thập và sử dụng thông tin**
 
-For a better experience, while using our Service, I may require you to provide us with certain personally identifiable information. The information that I request will be retained on your device and
-is not collected by me in any way.
+Để cải thiện trải nghiệm khi bạn sử dụng Dịch vụ, tôi có thể yêu cầu bạn cung cấp cho chúng tôi một số thông tin có thể nhận dạng cá nhân. Thông tin tôi yêu cầu sẽ được lưu trên thiết bị của bạn và tôi không thu thập thông tin này dưới bất kỳ hình thức nào.
 
-The app does use third party services that may collect information used to identify you.
+Ứng dụng có sử dụng dịch vụ của bên thứ ba có thể thu thập thông tin dùng để nhận dạng bạn.
 
-Link to privacy policy of third party service providers used by the app
+Liên kết đến chính sách quyền riêng tư của các bên thứ ba cung cấp dịch vụ mà ứng dụng sử dụng
 
 - [Google Play Services](https://www.google.com/policies/privacy/)
 
-**Cookies**
+**Tệp cookie**
 
-Cookies are files with a small amount of data that are commonly used as anonymous unique identifiers. These are sent to your browser from the websites that you visit and are stored on your device's
-internal memory.
+Cookie là các tệp chứa một lượng nhỏ dữ liệu, thường được dùng làm mã định danh duy nhất và ẩn danh. Các trang web bạn truy cập gửi những tệp này tới trình duyệt và lưu chúng trong bộ nhớ trong của thiết bị.
 
-This Service does not use these “cookies” explicitly. However, the app may use third party code and libraries that use “cookies” to collect information and improve their services. You have the option
-to either accept or refuse these cookies and know when a cookie is being sent to your device. If you choose to refuse our cookies, you may not be able to use some portions of this Service.
+Dịch vụ này không trực tiếp sử dụng các “cookie” đó. Tuy nhiên, ứng dụng có thể dùng mã và thư viện của bên thứ ba có sử dụng “cookie” để thu thập thông tin và cải thiện dịch vụ của họ. Bạn có thể chọn chấp nhận hoặc từ chối các cookie này và biết khi nào cookie được gửi đến thiết bị. Nếu từ chối cookie của chúng tôi, bạn có thể không dùng được một số phần của Dịch vụ này.
 
-**Service Providers**
+**Nhà cung cấp dịch vụ**
 
-I may employ third-party companies and individuals due to the following reasons:
+Tôi có thể thuê các công ty và cá nhân bên ngoài vì những lý do sau.
 
-- To facilitate our Service;
-- To provide the Service on our behalf;
-- To perform Service-related services; or
-- To assist us in analyzing how our Service is used.
+- Hỗ trợ vận hành Dịch vụ của chúng tôi
+- Thay mặt chúng tôi cung cấp Dịch vụ
+- Thực hiện các công việc liên quan đến Dịch vụ hoặc
+- Hỗ trợ chúng tôi phân tích cách người dùng sử dụng Dịch vụ.
 
-I want to inform users of this Service that these third parties have access to your Personal Information. The reason is to perform the tasks assigned to them on our behalf. However, they are obligated
-not to disclose or use the information for any other purpose.
+Tôi xin thông báo với người dùng Dịch vụ này rằng các bên thứ ba nói trên có quyền truy cập thông tin cá nhân của bạn. Mục đích là để thay mặt chúng tôi thực hiện các nhiệm vụ được giao. Tuy nhiên, họ có nghĩa vụ không tiết lộ hoặc sử dụng thông tin cho bất kỳ mục đích nào khác.
 
-**Security**
+**Bảo mật**
 
-I value your trust in providing us your Personal Information, thus we are striving to use commercially acceptable means of protecting it. But remember that no method of transmission over the internet,
-or method of electronic storage is 100% secure and reliable, and I cannot guarantee its absolute security.
+Tôi trân trọng sự tin tưởng của bạn khi cung cấp thông tin cá nhân cho chúng tôi. Vì vậy, chúng tôi nỗ lực sử dụng các biện pháp được chấp nhận trong thương mại để bảo vệ thông tin đó. Tuy vậy, xin lưu ý rằng không có phương thức truyền dữ liệu qua Internet hay lưu trữ điện tử nào an toàn và đáng tin cậy 100%, nên tôi không thể bảo đảm an toàn tuyệt đối.
 
-**Links to Other Sites**
+**Liên kết đến các trang web khác**
 
-This Service may contain links to other sites. If you click on a third-party link, you will be directed to that site. Note that these external sites are not operated by me. Therefore, I strongly
-advise you to review the Privacy Policy of these websites. I have no control over and assume no responsibility for the content, privacy policies, or practices of any third-party sites or services.
+Dịch vụ này có thể chứa liên kết đến các trang web khác. Khi nhấp vào liên kết của bên thứ ba, bạn sẽ được chuyển đến trang web đó. Xin lưu ý rằng tôi không vận hành các trang web bên ngoài này. Vì vậy, tôi thực sự khuyên bạn nên xem chính sách quyền riêng tư của các trang web đó. Tôi không kiểm soát và không chịu trách nhiệm về nội dung, chính sách quyền riêng tư hoặc cách thức hoạt động của bất kỳ trang web hay dịch vụ bên thứ ba nào.
 
-**Changes to This Privacy Policy**
+**Thay đổi đối với Chính sách quyền riêng tư này**
 
-I may update our Privacy Policy from time to time. Thus, you are advised to review this page periodically for any changes. I will notify you of any changes by posting the new Privacy Policy on this
-page.
+Đôi khi tôi có thể cập nhật Chính sách quyền riêng tư của chúng tôi. Vì vậy, bạn nên kiểm tra trang này định kỳ để biết các thay đổi. Tôi sẽ thông báo mọi thay đổi bằng cách đăng Chính sách quyền riêng tư mới trên trang này.
 
-This policy is effective as of 2021-02-07
+Chính sách này có hiệu lực từ ngày 07/02/2021.
 
-**Contact Us**
+**Liên hệ với chúng tôi**
 
-If you have any questions or suggestions about my Privacy Policy, do not hesitate to contact me at contact@linwood.dev.
+Nếu có câu hỏi hoặc đề xuất về Chính sách quyền riêng tư của tôi, hãy liên hệ với tôi qua contact@linwood.dev.
 
-This privacy policy page was created at [privacypolicytemplate.net](https://privacypolicytemplate.net) and modified/generated
-by [App Privacy Policy Generator](https://app-privacy-policy-generator.nisrulz.com/)
+Trang chính sách quyền riêng tư này được tạo tại [privacypolicytemplate.net](https://privacypolicytemplate.net) và được chỉnh sửa/tạo bằng [App Privacy Policy Generator](https://app-privacy-policy-generator.nisrulz.com/).

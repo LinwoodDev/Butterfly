@@ -1,5 +1,5 @@
 ---
-title: Hand tool
+title: Kéz
 ---
 
-With this tool you can move on the page.
+Ezzel az eszközzel mozoghat az oldalon.

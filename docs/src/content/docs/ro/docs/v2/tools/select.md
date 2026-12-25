@@ -1,37 +1,37 @@
 ---
-title: Select tool
+title: Selectare
 ---
 
-Use the Select tool to choose one or more canvas elements, then move, resize, or open their [Context menu](../../context_menu). Choose **Rectangle** mode to drag a rectangular selection region or **Lasso** mode to draw around irregular content.
+Folosește unealta Selectare pentru a alege unul sau mai multe elemente de pe pânză, apoi mută-le, redimensionează-le sau deschide [meniul lor contextual](../../context_menu). Alege modul **Dreptunghi** pentru a trasa o selecție dreptunghiulară sau modul **Lasou** pentru a desena în jurul elementelor cu contur neregulat.
 
-After selecting an element, open its properties to edit values such as position and rotation. The context menu offers clipboard, arranging, layer, collection, and export actions. If you long press an empty part of the canvas, you can paste clipboard content at that position.
+După ce selectezi un element, deschide-i proprietățile pentru a edita valori precum poziția și rotația. Meniul contextual oferă acțiuni pentru clipboard, aranjare, straturi, colecții și export. Dacă ții apăsat pe o porțiune goală a pânzei, poți lipi acolo conținutul din clipboard.
 
 ## Configurare
 
-| Proprietate                  |    Implicit    | Descriere                                                                                                   |
-| ---------------------------- | :------------: | ----------------------------------------------------------------------------------------------------------- |
-| Mode                         |   Dreptunghi   | Mode of selection. Valid are Rectangle and Lasso                                            |
-| Hit mode                     | Touch anywhere | [Hit shapes mode](#hit-mode)                                                                                |
-| Redimensionare proporțională |        —       | Expand this section to choose which parts of selected elements should scale proportionally. |
+| Proprietate                  |     Implicit     | Descriere                                                                                                                   |
+| ---------------------------- | :--------------: | --------------------------------------------------------------------------------------------------------------------------- |
+| Mod                          |    Dreptunghi    | Modul de selecție. Poți alege Dreptunghi sau Lasou                                                          |
+| Mod de detectare a atingerii | Atingeți oriunde | [Modul de selectare a formelor prin atingere](#hit-mode)                                                                    |
+| Redimensionare proporțională |         —        | Extinde această secțiune pentru a alege ce părți ale elementelor selectate se redimensionează proporțional. |
 
-The **Proportional resizing** section contains two independent options:
+Secțiunea **Redimensionare proporțională** conține două opțiuni independente:
 
-| Opţiune                        |  Implicit  | Descriere                                                                                                                    |
-| ------------------------------ | :--------: | ---------------------------------------------------------------------------------------------------------------------------- |
-| Păstrați raportul de aspect    | Dezactivat | Preserve the selected elements' proportions when resizing. Hold Shift to constrain when off. |
-| Grosimea conturului de scalare | Dezactivat | Scale the width of element strokes proportionally when resizing.                                             |
+| Opţiune                               |  Implicit  | Descriere                                                                                                                                                                            |
+| ------------------------------------- | :--------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Păstrați raportul de aspect           | Dezactivat | Păstrează proporțiile elementelor selectate la redimensionare. Când opțiunea este dezactivată, ține apăsată tasta Shift pentru a păstra proporțiile. |
+| Redimensionează grosimea contururilor | Dezactivat | Ajustează proporțional grosimea trăsăturilor elementelor la redimensionare.                                                                                          |
 
-The lock control in the selection outline constrains movement only. It does not affect aspect-ratio preservation.
+Butonul de blocare de pe conturul selecției limitează doar deplasarea. Nu influențează păstrarea raportului de aspect.
 
-### Hit mode {#hit-mode}
+### Mod de detectare a atingerii {#hit-mode}
 
-Defines which part of an element needs to be touched for it to be selected.
+Stabilește ce parte a unui element trebuie atinsă pentru a-l selecta.
 
-Note that Touch edges and Touch anywhere are only relevant for [shapes](../shape)
-and [polygons](../polygon).
+Opțiunile Atinge marginile și Atinge oriunde se aplică doar [formelor](../shape)
+și [poligoanelor](../polygon).
 
-|                              Mode | Descriere                                                                                   |
-| --------------------------------: | :------------------------------------------------------------------------------------------ |
-|                    Full Selection | The selected area needs to fully enclose the element.                       |
-| Selectați când atingeți marginile | The shape will be selected when the selected area intersects any edge.      |
-|   Selectați când atingeți oriunde | The shape will be selected when any part of it is inside the selected area. |
+|                                    Mod | Descriere                                                                                             |
+| -------------------------------------: | :---------------------------------------------------------------------------------------------------- |
+|                      Selecţie completă | Zona selectată trebuie să cuprindă complet elementul.                                 |
+|     Selectează la atingerea marginilor | Forma este selectată când zona de selecție intersectează oricare dintre marginile ei. |
+| Selectează la atingerea oricărei părți | Forma este selectată dacă orice parte a ei se află în zona de selecție.               |

@@ -26,163 +26,163 @@ import logo from "/public/img/logo.svg";
 
 ---
 
-> Welcome to Butterfly, the open-source note app.
+> Witaj w Butterfly, aplikacji do robienia notatek z otwartym kodem źródłowym.
 
-Butterfly is a note-taking app that aims for a unified experience across all platforms. It provides a simple UI with powerful customization.
+W Butterfly możesz robić notatki w ten sam sposób na każdej platformie. Prosty interfejs możesz dostosować do swoich potrzeb na wiele sposobów.
 
 ## Pierwsze kroki
 
-> You can use the sidebar to navigate quickly through this wiki.
+> Za pomocą paska bocznego możesz szybko przechodzić między stronami tej wiki.
 
-To start working on the app, you have two options:
+Możesz zacząć korzystać z aplikacji na dwa sposoby.
 
-1. [Download](/downloads) the app version that is appropriate for your platform. Butterfly can run on most mobile, desktop, and web platforms.
-2. Use the [web version](https://web.butterfly.linwood.dev) if you cannot find your platform or if you don't want to install the app. See [here](../storage#web) for information about file storage on the web version.
+1. [Pobierz](/downloads) wersję aplikacji na swoją platformę. Butterfly działa na większości urządzeń mobilnych i komputerów oraz w przeglądarce.
+2. Jeśli nie widzisz swojej platformy na liście lub nie chcesz instalować aplikacji, skorzystaj z [wersji internetowej](https://web.butterfly.linwood.dev). [Tutaj](../storage#web) znajdziesz informacje o przechowywaniu plików w wersji internetowej.
 
-> Once you open the app, continue reading.
+> Po otwarciu aplikacji czytaj dalej.
 
-## The Home View
+## Ekran główny
 
-<Tabs syncKey="platform">
+<Tabs syncKey="Platforma">
   <TabItem label="Pulpit">
 
-    ![Welcome screen](@assets/img/main.png)
-    The top of the screen holds the update banner, a link to this documentation, and the <Gear className="inline-icon" /> Settings button. Finally, to the right of the <Gear className="inline-icon" /> Settings button, you have a drop-down menu for controlling when the update banner will appear (always/never/on updates).
+    ![Ekran powitalny](@assets/img/main.png)
+    U góry ekranu znajdują się baner aktualizacji, odnośnik do tej dokumentacji oraz przycisk <Gear className="inline-icon" /> Ustawienia. W rozwijanym menu po prawej stronie przycisku <Gear className="inline-icon" /> Ustawienia wybierzesz, kiedy ma się pojawiać baner aktualizacji (zawsze, nigdy lub tylko wtedy, gdy jest dostępna aktualizacja).
 
-    The Files section is the main area to the left. Here, you can do the following operations:
-    * Select the display type (<GridFour className="inline-icon" /> Grid or <List className="inline-icon" /> List)
-    * Select the [source storage](../storage) of the files
-    * Sort the display order of the files
-    * Add a folder, file, template, or import files by clicking the <Plus className="inline-icon" /> plus sign
-    * Switch to a different directory by typing in the <Folder className="inline-icon" /> Location field
-    * Search for files
+    Po lewej stronie najwięcej miejsca zajmuje sekcja Pliki. Dostępne są tu następujące czynności.
+    * Wybierz widok (<GridFour className="inline-icon" /> Siatka lub <List className="inline-icon" /> Lista)
+    * Wybierz [miejsce przechowywania](../storage) plików
+    * Sortuj pliki
+    * Kliknij znak plusa <Plus className="inline-icon" />, aby dodać folder, plik lub szablon albo zaimportować pliki
+    * Aby przejść do innego katalogu, wpisz jego ścieżkę w polu <Folder className="inline-icon" /> Lokalizacja
+    * Wyszukaj pliki
 
-    Finally, to the right, you have Quickstart. It shows your favorite templates, or the built-in Light and Dark templates when you have not chosen favorites. Use its wrench button to browse and manage templates.
+    Po prawej stronie znajdziesz sekcję Szybki start. Zobaczysz w niej swoje ulubione szablony. Jeśli nie masz jeszcze ulubionych, pojawią się wbudowane szablony Jasny i Ciemny. Za pomocą przycisku z ikoną klucza możesz przeglądać szablony i nimi zarządzać.
 
   </TabItem>
   <TabItem label="Komórka">
 
-    When opening Butterfly on a mobile device, you will be presented with a screen like this:
-    ![Welcome screen first part](welcome_screen_mobile_1.png)
-    At the top of the screen you will see the release name and a link to the release notes and documentation.
+    Po otwarciu Butterfly na urządzeniu mobilnym zobaczysz podobny ekran.
+    ![Pierwsza część ekranu powitalnego](welcome_screen_mobile_1.png)
+    U góry ekranu znajdziesz nazwę wersji oraz odnośnik do informacji o wydaniu i dokumentacji.
 
-    Below those, you can find Quickstart with your favorite templates, or the built-in Light and Dark templates when you have not chosen favorites. Below the templates, you will see your recent files.
+    Poniżej znajdziesz sekcję Szybki start z ulubionymi szablonami. Jeśli nie masz jeszcze ulubionych, pojawią się wbudowane szablony Jasny i Ciemny. Pod szablonami zobaczysz ostatnio używane pliki.
 
-    Clicking on the files tab at the bottom will bring you to the file list:
+    Dotknij karty Pliki u dołu ekranu, aby otworzyć listę plików.
     \
-    ![Welcome screen second part](welcome_screen_mobile_2.png)
-    Here, you can do the following operations:
-    * Select the display type (<GridFour className="inline-icon" /> Grid or <List className="inline-icon" /> List)
-    * Reload the file list
-    * Select the [source storage](../storage) of the files
-    * Sort the display order of the files
-    * Add a folder, file, template, or import files by clicking the <Plus className="inline-icon" /> plus sign
-    * Switch to a different directory by typing in the <Folder className="inline-icon" /> Location field
-    * Search for files
+    ![Druga część ekranu powitalnego](welcome_screen_mobile_2.png)
+    Dostępne są tu następujące czynności.
+    * Wybierz widok (<GridFour className="inline-icon" /> Siatka lub <List className="inline-icon" /> Lista)
+    * Odśwież listę plików
+    * Wybierz [miejsce przechowywania](../storage) plików
+    * Sortuj pliki
+    * Kliknij znak plusa <Plus className="inline-icon" />, aby dodać folder, plik lub szablon albo zaimportować pliki
+    * Aby przejść do innego katalogu, wpisz jego ścieżkę w polu <Folder className="inline-icon" /> Lokalizacja
+    * Wyszukaj pliki
 
   </TabItem>
 </Tabs>
 
-Once you open a document by selecting a template or an existing file, you will get to the **Document View**.
+Gdy wybierzesz szablon lub istniejący plik, otworzy się **widok dokumentu**.
 
-## The Document View
+## Widok dokumentu
 
-![Document View](@assets/img/main.png)
+![Widok dokumentu](@assets/img/main.png)
 
-You can return from the document view to the document list with the back action of your device. As with the home view, the document display changes based on your device.
+Aby z widoku dokumentu wrócić do listy dokumentów, użyj funkcji Wstecz na swoim urządzeniu. Podobnie jak ekran główny, widok dokumentu zależy od urządzenia.
 
-<Tabs syncKey="platform">
+<Tabs syncKey="Platforma">
   <TabItem label="Pulpit">
 
-    In the top-left of the screen, you have the file bar:\
-    ![file_bar](document_view_file_bar.png)
+    W lewym górnym rogu ekranu znajduje się pasek pliku.\
+    ![Pasek pliku](document_view_file_bar.png)
 
-    This holds, from left to right:
+    Od lewej do prawej znajdziesz na nim następujące elementy.
 
-    * The <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly button, which opens the menu.
-    * The Name field, which displays the name of the note. You can rename the note by typing a new name into the field and saving the note.
-    * The <FloppyDisk className="inline-icon" /> Save button. You can enable auto-saving and optionally disable this button by going to Settings → Behaviors → Autosave.
-    * The <MagnifyingGlass className="inline-icon" /> Search button, which allows you to search for elements within the note.
+    * Przycisk <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly, który otwiera menu.
+    * Pole Nazwa, w którym widać nazwę notatki. Aby zmienić nazwę notatki, wpisz nową nazwę w tym polu i zapisz notatkę.
+    * Przycisk <FloppyDisk className="inline-icon" /> Zapisz. W menu Ustawienia → Zachowania → Automatyczny zapis możesz włączyć automatyczne zapisywanie i w razie potrzeby wyłączyć ten przycisk.
+    * Przycisk <MagnifyingGlass className="inline-icon" /> Szukaj, który pozwala znaleźć elementy w notatce.
 
   </TabItem>
   <TabItem label="Komórka">
 
-    At the top of the screen, you have the file bar:\
-    ![file_bar](document_view_file_bar.png)
+    U góry ekranu znajduje się pasek pliku.\
+    ![Pasek pliku](document_view_file_bar.png)
 
-    This holds, from left to right:
+    Od lewej do prawej znajdziesz na nim następujące elementy.
 
-    * The <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly button, which opens the menu.
-    * The Name field, which displays the name of the note. You can rename the note by typing a new name into the field and saving the note.
-    * The <FloppyDisk className="inline-icon" /> Save button. You can enable auto-saving and optionally disable this button by going to Settings → Behaviors → Autosave.
-    * The <MagnifyingGlass className="inline-icon" /> Search button, which allows you to search for elements within the note.
+    * Przycisk <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly, który otwiera menu.
+    * Pole Nazwa, w którym widać nazwę notatki. Aby zmienić nazwę notatki, wpisz nową nazwę w tym polu i zapisz notatkę.
+    * Przycisk <FloppyDisk className="inline-icon" /> Zapisz. W menu Ustawienia → Zachowania → Automatyczny zapis możesz włączyć automatyczne zapisywanie i w razie potrzeby wyłączyć ten przycisk.
+    * Przycisk <MagnifyingGlass className="inline-icon" /> Szukaj, który pozwala znaleźć elementy w notatce.
 
   </TabItem>
 </Tabs>
 
-### The Toolbar
+### Pasek narzędzi
 
-<Tabs syncKey="platform">
+<Tabs syncKey="Platforma">
   <TabItem label="Pulpit">
 
-    In the top-right of the screen, you have the toolbar:\
-    ![toolbar](document_view_toolbar.png)
+    W prawym górnym rogu ekranu znajduje się pasek narzędzi.\
+    ![Pasek narzędzi](document_view_toolbar.png)
 
-    By default, this bar has:
+    Domyślnie pasek zawiera następujące elementy.
 
-    * The [<ScribbleLoop className="inline-icon" /> Lasso Select tool](../tools/select)
-    * The [<Pen className="inline-icon" /> Pen tool](../tools/pen)
-    * The [<Path className="inline-icon" /> Path Erase tool](../tools/eraser)
-    * The [<ArrowCounterClockwise className="inline-icon" /> Undo](../tools/undo) and [<ArrowClockwise className="inline-icon" /> Redo](../tools/redo) buttons
-    * The [<Hand className="inline-icon" /> Hand tool](../tools/hand).
+    * Narzędzie [<ScribbleLoop className="inline-icon" /> Zaznaczanie lassem](../tools/select)
+    * Narzędzie [<Pen className="inline-icon" /> Długopis](../tools/pen)
+    * Narzędzie [<Path className="inline-icon" /> Wymazywanie ścieżek](../tools/eraser)
+    * Przyciski [<ArrowCounterClockwise className="inline-icon" /> Cofnij](../tools/undo) i [<ArrowClockwise className="inline-icon" /> Ponów](../tools/redo)
+    * Narzędzie [<Hand className="inline-icon" /> Dłoń](../tools/hand).
 
-    Then you have the <Plus className="inline-icon" /> button to add elements to the tool bar, the <Wrench className="inline-icon" /> button to configure the document, and finally the <Lock className="inline-icon" /> tool to lock the zoom and/or the position of the screen. If some of the elements on the toolbar are not visible to you, click and drag (or swipe) left or right to reveal further tools.
+    Dalej znajdziesz przycisk <Plus className="inline-icon" /> do dodawania elementów do paska narzędzi, przycisk <Wrench className="inline-icon" /> do konfigurowania dokumentu i narzędzie <Lock className="inline-icon" /> do blokowania powiększenia, położenia widoku lub obu tych ustawień. Jeśli na pasku nie widać wszystkich narzędzi, przeciągnij go myszą lub przesuń palcem w lewo albo w prawo, aby zobaczyć pozostałe.
 
   </TabItem>
   <TabItem label="Komórka">
 
-    At the bottom of the screen, you have the toolbar:\
-    ![toolbar](document_view_toolbar.png)
+    U dołu ekranu znajduje się pasek narzędzi.\
+    ![Pasek narzędzi](document_view_toolbar.png)
 
-    By default, this bar has:
+    Domyślnie pasek zawiera następujące elementy.
 
-    * The [<ScribbleLoop className="inline-icon" /> Lasso Select tool](../tools/select)
-    * The [<Pen className="inline-icon" /> Pen tool](../tools/pen)
-    * The [<Path className="inline-icon" /> Path Erase tool](../tools/eraser)
-    * The [<ArrowCounterClockwise className="inline-icon" /> Undo](../tools/undo) and [<ArrowClockwise className="inline-icon" /> Redo](../tools/redo) buttons
-    * The [<Hand className="inline-icon" /> Hand tool](../tools/hand).
+    * Narzędzie [<ScribbleLoop className="inline-icon" /> Zaznaczanie lassem](../tools/select)
+    * Narzędzie [<Pen className="inline-icon" /> Długopis](../tools/pen)
+    * Narzędzie [<Path className="inline-icon" /> Wymazywanie ścieżek](../tools/eraser)
+    * Przyciski [<ArrowCounterClockwise className="inline-icon" /> Cofnij](../tools/undo) i [<ArrowClockwise className="inline-icon" /> Ponów](../tools/redo)
+    * Narzędzie [<Hand className="inline-icon" /> Dłoń](../tools/hand).
 
-    Then you have the <Plus className="inline-icon" /> button to add elements to the tool bar, the <Wrench className="inline-icon" /> button to configure the document, and finally the <Lock className="inline-icon" /> tool to lock the zoom and/or the position of the screen. If some of the elements on the toolbar are not visible to you, swipe left or right to reveal further tools.
+    Dalej znajdziesz przycisk <Plus className="inline-icon" /> do dodawania elementów do paska narzędzi, przycisk <Wrench className="inline-icon" /> do konfigurowania dokumentu i narzędzie <Lock className="inline-icon" /> do blokowania powiększenia, położenia widoku lub obu tych ustawień. Jeśli na pasku nie widać wszystkich narzędzi, przesuń palcem w lewo lub w prawo, aby zobaczyć pozostałe.
 
   </TabItem>
 </Tabs>
 
-#### Customizing the Toolbar \{#customizing-the-toolbar}
+#### Dostosowywanie paska narzędzi \{#customizing-the-toolbar\}
 
-<Tabs syncKey="platform">
+<Tabs syncKey="Platforma">
   <TabItem label="Pulpit">
 
-    To add more tools to the toolbar, click the <Plus className="inline-icon" /> Add button. In the Add menu, you can use the search bar or filters to find the tool you are looking for. For more information, see [Add](../add).
+    Aby dodać więcej narzędzi do paska, kliknij przycisk <Plus className="inline-icon" /> Dodaj. W menu Dodaj możesz znaleźć potrzebne narzędzie za pomocą paska wyszukiwania lub filtrów. Więcej informacji znajdziesz na stronie [Dodawanie](../add).
 
-    To reorder the tools on your toolbar, first select a tool and then click-and-drag it to a new position. Some input methods have shortcuts to quickly switch to tools based on their position on the toolbar, which can be [configured](../shortcuts#tool-activators).
+    Aby zmienić kolejność narzędzi na pasku, wybierz narzędzie, a następnie przeciągnij je w nowe miejsce. Dla niektórych metod wprowadzania możesz [skonfigurować skróty](../shortcuts#tool-activators), które pozwalają szybko przełączać narzędzia według ich położenia na pasku.
 
-    Many tools have a configuration menu, which allows you to change settings about how the tool behaves. To open this menu, first select a tool in the toolbar and then click it again.
+    Wiele narzędzi ma menu ustawień, w którym możesz zmienić sposób ich działania. Aby otworzyć to menu, wybierz narzędzie na pasku, a następnie kliknij je ponownie.
 
   </TabItem>
   <TabItem label="Komórka">
 
-    To add more tools to the toolbar, tap the <Plus className="inline-icon" /> Add button. In the Add menu, you can use the search bar or filters to find the tool you are looking for. For more information, see [Add](../add).
+    Aby dodać więcej narzędzi do paska, dotknij przycisku <Plus className="inline-icon" /> Dodaj. W menu Dodaj możesz znaleźć potrzebne narzędzie za pomocą paska wyszukiwania lub filtrów. Więcej informacji znajdziesz na stronie [Dodawanie](../add).
 
-    To reorder the tools on your toolbar, first select a tool and then long-tap and drag it to a new position. Some input methods have shortcuts to quickly switch to tools based on their position on the toolbar, which can be [configured](../shortcuts#tool-activators).
+    Aby zmienić kolejność narzędzi na pasku, wybierz narzędzie, a następnie przytrzymaj je i przeciągnij w nowe miejsce. Dla niektórych metod wprowadzania możesz [skonfigurować skróty](../shortcuts#tool-activators), które pozwalają szybko przełączać narzędzia według ich położenia na pasku.
 
-    Many tools have a configuration menu, which allows you to change settings about how the tool behaves. To open this menu, first select a tool in the toolbar and then tap it again.
+    Wiele narzędzi ma menu ustawień, w którym możesz zmienić sposób ich działania. Aby otworzyć to menu, wybierz narzędzie na pasku, a następnie dotknij go ponownie.
 
   </TabItem>
 </Tabs>
 
-## What to do next
+## Następne kroki
 
-* [Add tools and imports](../add/) to customize the toolbar.
-* [Import a document or image](../importing/) into your note.
-* [Organize pages](../pages/) or create [areas](../areas/) within a page.
-* [Export your work](../exporting/) as a Butterfly file, image, SVG, PDF, or Xournal++ file.
+* [Dodaj narzędzia i opcje importu](../add/), aby dostosować pasek narzędzi.
+* [Zaimportuj dokument lub obraz](../importing/) do notatki.
+* [Uporządkuj strony](../pages/) lub utwórz [obszary](../areas/) na stronie.
+* [Wyeksportuj swoją pracę](../exporting/) jako plik Butterfly, obraz, SVG, PDF lub plik Xournal++.

@@ -1,30 +1,29 @@
 ---
-title: Barcode tool
+title: 條碼
 ---
 
-The barcode tool allows you to add machine-readable codes to the canvas.
-You can use it to create QR codes, Data Matrix codes, and Code 128 barcodes.
+使用條碼工具可在畫布上加入機器可讀取的條碼。可建立 QR 碼、Data Matrix 碼和 Code 128 條碼。
 
-## Usage
+## 使用方式
 
-1. Select the barcode tool.
-2. Choose the barcode type in the tool configuration.
-3. Enter or paste the content that should be encoded.
-4. Click or drag on the canvas to place the barcode.
+1. 選取條碼工具。
+2. 在工具設定中選取條碼類型。
+3. 輸入或貼上要編碼的內容。
+4. 在畫布上按一下或拖曳以放置條碼。
 
-The generated barcode is added as an element on the canvas. Use the [Select tool](../select/) to move or resize it, and the [context menu](../../context_menu/) to arrange or delete it.
+產生的條碼會以元素的形式加入畫布。使用[選取工具](../select/)移動或調整大小，使用[快顯選單](../../context_menu/)排列或刪除。
 
-## Barcode types
+## 條碼類型
 
-|       類型 | 說明                                                                                                     |
-| -------: | :----------------------------------------------------------------------------------------------------- |
-|     QR 碼 | A square 2D code that is commonly used for links, short text, and contact information. |
-|    資料矩陣碼 | A compact 2D code that is useful when the barcode should stay small.                   |
-| Code 128 | A 1D barcode for alphanumeric data.                                                    |
+|          類型 | 說明                        |
+| ----------: | :------------------------ |
+|        QR 碼 | 正方形的二維條碼，常用於儲存連結、短文和聯絡資訊。 |
+| Data Matrix | 結構緊密的二維條碼，適合需要小尺寸條碼的場合。   |
+|    Code 128 | 用於編碼英文字母和數字的一維條碼。         |
 
-## Configuration
+## 設定
 
-| Property | Default | 說明                                                        |
-| -------: | :-----: | :-------------------------------------------------------- |
-|     條碼類型 |   QR 碼  | The type of barcode that will be created. |
-|       顏色 |  Black  | The color of the generated barcode.       |
+|   屬性 |  預設值 | 說明        |
+| ---: | :--: | :-------- |
+| 條碼類型 | QR 碼 | 要建立的條碼類型。 |
+|   顏色 |  黑色  | 產生的條碼顏色。  |

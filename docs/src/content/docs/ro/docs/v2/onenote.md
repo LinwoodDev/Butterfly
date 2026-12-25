@@ -1,297 +1,297 @@
 ---
-title: Importing from Microsoft OneNote
+title: Import din Microsoft OneNote
 ---
 
 :::note
-This feature is only available in Butterfly 2.6.0-beta.1 and later.
+Această funcție este disponibilă doar în Butterfly 2.6.0-beta.1 și versiunile ulterioare.
 :::
 
-Butterfly can convert Microsoft OneNote sections and packaged notebooks into
-Butterfly documents.
+Butterfly poate converti secțiuni și blocnotesuri împachetate Microsoft OneNote în
+documente Butterfly.
 
-## Supported file types
+## Tipuri de fișiere acceptate
 
-Butterfly supports these OneNote formats:
+Butterfly acceptă următoarele formate OneNote:
 
-- `.one` — a single OneNote section
-- `.onepkg` — a packaged OneNote notebook containing multiple sections and
-  section groups
+- `.one` — o singură secțiune OneNote
+- `.onepkg` — un blocnotes OneNote împachetat care conține mai multe secțiuni și
+  grupuri de secțiuni
 
-For transferring an entire notebook, `.onepkg` is usually the most convenient
-format. Use `.one` when you only want to transfer one section.
+Pentru transferul unui blocnotes întreg, `.onepkg` este de obicei formatul cel mai
+convenabil. Folosește `.one` când vrei să transferi o singură secțiune.
 
-Butterfly does not currently import loose `.onetoc2` files or a ZIP file
-downloaded from OneNote for the web directly.
+Momentan, Butterfly nu poate importa direct fișiere `.onetoc2` separate sau o arhivă ZIP
+descărcată din OneNote pentru web.
 
 :::note
-Keep the original OneNote files until you have reviewed the imported document.
-Importing is a conversion, and some OneNote features cannot be represented
-exactly in Butterfly.
+Păstrează fișierele OneNote originale până când verifici documentul importat.
+Importul presupune o conversie, iar unele funcții OneNote nu pot fi reproduse
+exact în Butterfly.
 :::
 
-## Exporting from the OneNote desktop app
+## Exportul din aplicația desktop OneNote
 
-The instructions below apply to the OneNote desktop application on Windows,
-as included with Microsoft 365 and recent desktop versions of Microsoft
+Instrucțiunile de mai jos se aplică versiunii desktop OneNote pentru Windows,
+inclusă în Microsoft 365 și în versiunile desktop recente ale Microsoft
 Office.
 
-Before exporting, allow OneNote to finish synchronizing the notebook. This is
-especially important for notebooks stored in OneDrive or SharePoint.
+Înainte de export, așteaptă ca OneNote să termine sincronizarea blocnotesului. Acest lucru este
+deosebit de important pentru blocnotesurile stocate în OneDrive sau SharePoint.
 
-### Exporting an entire notebook
+### Exportul unui blocnotes întreg
 
-1. Open the notebook in the OneNote desktop application.
-2. Select **File** in the upper-left corner.
-3. Select **Export**.
-4. Under **Export Current**, select **Notebook**.
-5. Under **Select Format**, select **OneNote Package (`*.onepkg`)**.
-6. Select **Export**.
-7. Choose a local folder and enter a name for the exported file.
-8. Select **Save**.
+1. Deschide blocnotesul în aplicația desktop OneNote.
+2. Selectează **Fișier** în colțul din stânga sus.
+3. Selectați **Exportă**.
+4. În secțiunea **Export element curent**, selectează **Blocnotes**.
+5. În secțiunea **Selectare format**, alege **Pachet OneNote (`*.onepkg`)**.
+6. Selectați **Exportă**.
+7. Alege un dosar local și introdu un nume pentru fișierul exportat.
+8. Selectați **Salvează**.
 
-You can now import the resulting `.onepkg` file into Butterfly.
+Acum poți importa fișierul `.onepkg` rezultat în Butterfly.
 
-The package contains the notebook's sections and section groups. Butterfly
-uses this structure when naming and organizing the imported pages.
+Pachetul conține secțiunile și grupurile de secțiuni ale blocnotesului. Butterfly
+folosește această structură pentru a denumi și organiza paginile importate.
 
 :::note
-The available formats can differ between OneNote versions. If **OneNote
-Package (`*.onepkg`)** is not shown, export the sections separately as `.one`
-files using the instructions below.
+Formatele disponibile pot varia în funcție de versiunea OneNote. Dacă **Pachet
+OneNote (`*.onepkg`)** nu apare, exportă secțiunile separat ca fișiere `.one`,
+urmând instrucțiunile de mai jos.
 :::
 
-### Exporting a single section
+### Exportul unei singure secțiuni
 
-1. Open the notebook in the OneNote desktop application.
+1. Deschide blocnotesul în aplicația desktop OneNote.
 
-2. Select the section that you want to export.
+2. Selectează secțiunea pe care vrei să o exporți.
 
-3. Select **File**.
+3. Selectați **Fișier**.
 
-4. Select **Export**.
+4. Selectați **Exportă**.
 
-5. Under **Export Current**, select **Section**.
+5. În secțiunea **Export element curent**, selectează **Secțiune**.
 
-6. Under **Select Format**, select **OneNote Section (`*.one`)**.
+6. În secțiunea **Selectare format**, alege **Secțiune OneNote (`*.one`)**.
 
-   Depending on your OneNote version, this option may be named
-   **OneNote 2010–2016 Section (`*.one`)**.
+   În funcție de versiunea OneNote, opțiunea se poate numi
+   **Secțiune OneNote 2010–2016 (`*.one`)**.
 
-7. Select **Export**.
+7. Selectați **Exportă**.
 
-8. Choose a local folder and enter a name for the section.
+8. Alege un dosar local și introdu un nume pentru secțiune.
 
-9. Select **Save**.
+9. Selectați **Salvează**.
 
-Repeat these steps for every section that you want to move to Butterfly.
+Repetă acești pași pentru fiecare secțiune pe care vrei să o muți în Butterfly.
 
-Exporting sections individually does not preserve the complete notebook
-hierarchy in one file. Each `.one` file is imported separately.
+Când exporți secțiuni individuale, ierarhia completă a blocnotesului nu se păstrează
+într-un singur fișier. Fiecare fișier `.one` se importă separat.
 
-### Do not export as PDF for a OneNote import
+### Evită exportul în PDF pentru importul OneNote
 
-The OneNote export screen also offers formats such as PDF and XPS. These
-formats contain a rendered copy of the pages rather than their original
-OneNote structure.
+Ecranul de export OneNote oferă și formate precum PDF și XPS. Aceste
+formate conțin o copie vizuală a paginilor, fără structura lor
+OneNote originală.
 
-Choose `.one` or `.onepkg` when you want Butterfly to convert editable content
-such as text, handwriting, images, tables, and attachments.
+Alege `.one` sau `.onepkg` dacă vrei ca Butterfly să convertească elemente editabile
+precum textul, scrisul de mână, imaginile, tabelele și atașamentele.
 
-Use PDF import only when a visual, non-editable representation of the OneNote
-pages is sufficient.
+Folosește importul PDF doar când este suficientă o reprezentare vizuală needitabilă a paginilor
+OneNote.
 
-## Alternative: downloading a notebook from OneNote for the web
+## Alternativă – Descărcarea unui blocnotes din OneNote pentru web
 
-Microsoft also provides a notebook download through OneNote for the web.
+Microsoft oferă și posibilitatea de a descărca un blocnotes din OneNote pentru web.
 
-This method is currently limited to notebooks stored in a personal OneDrive
-account. It is not available for notebooks stored in a work or school
-OneDrive account or in SharePoint.
+Deocamdată, această metodă funcționează doar pentru blocnotesurile stocate într-un cont
+OneDrive personal. Nu este disponibilă pentru blocnotesurile stocate într-un cont
+OneDrive de serviciu sau școlar ori în SharePoint.
 
-1. Open OneNote for the web in a browser.
-2. Find the notebook in the notebook list.
-3. Right-click the notebook.
-4. Select **Export notebook**.
-5. Confirm the export.
-6. Wait for the notebook to be downloaded.
-7. Extract the downloaded ZIP archive.
+1. Deschide OneNote pentru web într-un browser.
+2. Găsește blocnotesul în lista de blocnotesuri.
+3. Fă clic dreapta pe blocnotes.
+4. Selectează **Export blocnotes**.
+5. Confirmă exportul.
+6. Așteaptă descărcarea blocnotesului.
+7. Dezarhivează arhiva ZIP descărcată.
 
-The extracted notebook usually contains individual `.one` section files and
-an `.onetoc2` table-of-contents file.
+Blocnotesul extras conține de obicei fișiere `.one` pentru fiecare secțiune și
+un fișier `.onetoc2` cu structura blocnotesului.
 
-Butterfly cannot currently import the downloaded ZIP archive or the
-`.onetoc2` file directly. Import the contained `.one` section files one at a
-time.
+Momentan, Butterfly nu poate importa direct arhiva ZIP descărcată sau
+fișierul `.onetoc2`. Importă pe rând fișierele `.one` ale secțiunilor din
+arhivă.
 
-For a complete notebook import that preserves more of its hierarchy, prefer a
-`.onepkg` export from the Windows desktop application when that option is
-available.
+Pentru a importa un blocnotes întreg și a păstra cât mai mult din ierarhia lui, alege
+exportul `.onepkg` din aplicația desktop pentru Windows, dacă această opțiune este
+disponibilă.
 
-## Importing the file into Butterfly
+## Importul fișierului în Butterfly
 
-1. Open Butterfly.
-2. Open an existing Butterfly document or create a new one.
-3. Open the **Add** dialog.
-4. Select **OneNote**.
-5. Choose the exported `.one` or `.onepkg` file.
-6. Wait while Butterfly reads and converts the file.
-7. Complete any dialogs concerning embedded XPS printouts.
-8. Review the imported pages.
+1. Deschideți Butterfly.
+2. Deschide un document Butterfly existent sau creează unul nou.
+3. Deschide caseta de dialog **Adăugare**.
+4. Selectați **OneNote**.
+5. Alege fișierul `.one` sau `.onepkg` exportat.
+6. Așteaptă ca Butterfly să citească și să convertească fișierul.
+7. Parcurge toate casetele de dialog referitoare la paginile imprimate XPS încorporate.
+8. Verifică paginile importate.
 
-A `.one` file imports one section. A `.onepkg` file can contain multiple
-sections and section groups.
+Dintr-un fișier `.one` se importă o singură secțiune. Un fișier `.onepkg` poate conține mai multe
+secțiuni și grupuri de secțiuni.
 
-Butterfly creates a page for each supported OneNote page and attempts to
-preserve supported content, including:
+Butterfly creează câte o pagină pentru fiecare pagină OneNote acceptată și încearcă să
+păstreze conținutul compatibil, inclusiv:
 
-- Text and basic rich-text formatting
-- Handwriting and ink strokes
-- Images
-- Tables
-- Attached files
-- Printed document pages, when their XPS data can be converted to PDF
+- Text și formatare de bază a textului
+- Scris de mână și trăsături de cerneală
+- Imagini
+- Tabele
+- Fișiere atașate
+- Pagini de document imprimate, când datele XPS pot fi convertite în PDF
 
-Section and section-group names are used as part of the imported Butterfly
-page paths.
+Numele secțiunilor și grupurilor de secțiuni fac parte din căile paginilor
+importate în Butterfly.
 
-## Import limitations
+## Limitări la import
 
-OneNote and Butterfly use different document models. The importer therefore
-cannot guarantee a pixel-perfect or fully editable copy of every page.
+OneNote și Butterfly folosesc modele de document diferite. Prin urmare, importul
+nu garantează o copie identică până la ultimul pixel sau complet editabilă a fiecărei pagini.
 
-After importing, check in particular:
+După import, verifică în special:
 
-- Text positioning and wrapping
-- Fonts that are not installed on the current device
-- Complex formatting
-- Tables and nested content
-- Equations and uncommon OneNote objects
-- Embedded files
-- Page backgrounds
-- Printed documents
-- Internal links between OneNote pages
-- Password-protected or encrypted sections
+- Poziționarea textului și trecerea la rând nou
+- Fonturile care nu sunt instalate pe dispozitivul curent
+- Formatarea complexă
+- Tabelele și conținutul imbricat
+- Ecuațiile și obiectele OneNote mai puțin obișnuite
+- Fișiere încorporate
+- Fundalurile paginilor
+- Documente tipărite
+- Linkurile interne dintre paginile OneNote
+- Secțiunile protejate prin parolă sau criptate
 
-Unsupported or unknown OneNote objects may be omitted. Parser warnings may
-also be stored with the imported document or page.
+Obiectele OneNote neacceptate sau necunoscute pot fi omise. Avertismentele analizorului pot
+fi salvate și împreună cu documentul sau pagina importată.
 
-For large notebooks, importing can take some time. Notebooks containing many
-images, attachments, or printed documents also require more memory and disk
-space.
+Importul blocnotesurilor mari poate dura. Blocnotesurile cu multe
+imagini, atașamente sau documente imprimate necesită și mai multă memorie și mai mult spațiu
+pe disc.
 
-## Printed documents and XPS files
+## Documente imprimate și fișiere XPS
 
-OneNote may store inserted file printouts as XPS files. Butterfly displays
-these printouts as PDF elements, so the XPS data must first be converted to
+OneNote poate stoca imaginile imprimate ale fișierelor inserate ca fișiere XPS. Butterfly afișează
+aceste pagini imprimate ca elemente PDF, de aceea datele XPS trebuie convertite mai întâi în
 PDF.
 
-### Automatic conversion
+### Conversie automată
 
-On native desktop platforms, Butterfly first tries to run the following
-command:
+În aplicațiile desktop native, Butterfly încearcă mai întâi să execute următoarea
+comandă:
 
 ```text
 xpstopdf
 ```
 
-Automatic conversion only works when `xpstopdf` is installed and available
-through the system's `PATH`.
+Conversia automată funcționează doar dacă `xpstopdf` este instalat și poate fi găsit
+prin variabila de sistem `PATH`.
 
-When the command is missing or conversion fails, Butterfly opens the manual
-conversion workflow.
+Dacă lipsește comanda sau conversia eșuează, Butterfly deschide procedura de
+conversie manuală.
 
-Automatic XPS conversion is unavailable in the web version of Butterfly.
+Conversia automată XPS nu este disponibilă în versiunea web a Butterfly.
 
-### Manual conversion
+### Conversie manuală
 
-When Butterfly asks you to convert an XPS printout manually:
+Când Butterfly îți cere să convertești manual o pagină imprimată XPS:
 
-1. Select **Convert manually**.
-2. Select **Export XPS**.
-3. Save the exported `.xps` file somewhere you can find it.
-4. Convert the XPS file to PDF using an external application.
-5. Return to Butterfly.
-6. Select **Select converted PDF**.
-7. Select the corresponding PDF file.
+1. Selectează **Convertește manual**.
+2. Selectează **Exportă XPS**.
+3. Salvează fișierul `.xps` exportat într-un loc ușor de găsit.
+4. Convertește fișierul XPS în PDF cu o aplicație externă.
+5. Revino în Butterfly.
+6. Alege **Selectează PDF-ul convertit**.
+7. Selectează fișierul PDF corespunzător.
 
-Butterfly verifies that the selected file appears to be a valid PDF before
-continuing the import.
+Înainte de a continua
+importul, Butterfly verifică dacă fișierul selectat pare să fie un PDF valid.
 
-Canceling the file picker returns to the conversion dialog and does not cancel
-the complete OneNote import.
+Dacă anulezi selecția fișierului, revii la caseta de conversie fără a anula
+întregul import OneNote.
 
-You can also choose:
+Mai poți alege:
 
-- **Skip this file** — omit only the current printout
-- **Skip all XPS files** — omit all remaining XPS printouts while importing
-  the rest of the notebook
-- **Export XPS again** — save another copy of the current XPS file
+- **Omite acest fișier** — omite doar documentul imprimat curent
+- **Omite toate fișierele XPS** — omite toate documentele imprimate XPS rămase și importă
+  restul blocnotesului
+- **Exportă din nou XPS** — salvează încă o copie a fișierului XPS curent
 
-Skipping an XPS printout does not skip the OneNote page or cancel the remaining
-notebook import. Only the affected printed document is omitted.
+Omiterea unui document imprimat XPS nu omite pagina OneNote și nu anulează importul
+restului blocnotesului. Se omite doar documentul imprimat respectiv.
 
-:::caution[MuPDF and OneNote XPS files]
-MuPDF cannot handle the XPS files produced or embedded by OneNote correctly.
+:::caution[MuPDF și fișierele XPS din OneNote]
+MuPDF nu poate procesa corect fișierele XPS generate sau încorporate de OneNote.
 
-Do not use MuPDF-based tools, including `mutool`, to convert these files.
-Use a different XPS-to-PDF converter.
+Nu folosi unelte bazate pe MuPDF, inclusiv `mutool`, pentru a converti aceste fișiere.
+Folosește alt convertor din XPS în PDF.
 :::
 
-When several OneNote printout pages refer to the same XPS document, Butterfly
-reuses the converted PDF instead of asking for the same conversion repeatedly.
+Când mai multe pagini imprimate din OneNote trimit la același document XPS, Butterfly
+refolosește PDF-ul convertit fără a solicita în mod repetat aceeași conversie.
 
-## Troubleshooting
+## Depanare
 
-### The OneNote option is missing in Butterfly
+### Opțiunea OneNote lipsește din Butterfly
 
-Make sure you are using a Butterfly version that includes OneNote import
-support. The importer accepts files ending in `.one` and `.onepkg`.
+Verifică dacă folosești o versiune Butterfly care permite
+importul OneNote. La import sunt acceptate fișiere cu extensiile `.one` și `.onepkg`.
 
-### OneNote does not offer a `.onepkg` format
+### OneNote nu oferă formatul `.onepkg`
 
-The available export formats depend on the OneNote edition and account
-configuration.
+Formatele de export disponibile depind de ediția OneNote și de configurația
+contului.
 
-Export each section as a `.one` file instead. For personal OneDrive notebooks,
-you can also download the notebook through OneNote for the web, extract the
-archive, and import its `.one` files separately.
+În acest caz, exportă fiecare secțiune ca fișier `.one`. Pentru blocnotesurile dintr-un cont personal OneDrive,
+poți și să descarci blocnotesul din OneNote pentru web, să extragi
+arhiva și să imporți separat fișierele `.one`.
 
-### Butterfly asks for `xpstopdf`
+### Butterfly solicită `xpstopdf`
 
-The notebook contains one or more printed documents stored as XPS.
+Blocnotesul conține unul sau mai multe documente imprimate stocate ca XPS.
 
-Install `xpstopdf` and ensure that it is available through `PATH`, or use the
-manual conversion workflow.
+Instalează `xpstopdf` și asigură-te că este accesibil prin `PATH` sau folosește
+conversia manuală.
 
-### The converted PDF is rejected
+### PDF-ul convertit este respins
 
-Make sure you selected the actual converted PDF rather than the original XPS
-file or a renamed file.
+Verifică dacă ai selectat PDF-ul rezultat din conversie. Este posibil să fi ales fișierul XPS
+original sau un fișier redenumit.
 
-Changing a filename from `.xps` to `.pdf` does not convert the document.
+Schimbarea extensiei din `.xps` în `.pdf` nu convertește documentul.
 
-### A printout is missing after import
+### După import lipsește un document imprimat
 
-The XPS conversion may have failed or the file may have been skipped. Import
-the notebook again and provide a converted PDF when Butterfly displays the
-conversion dialog.
+Este posibil ca procesul de conversie XPS să fi eșuat sau fișierul să fi fost omis. Importă
+din nou blocnotesul și furnizează un PDF convertit când Butterfly afișează
+caseta de dialog pentru conversie.
 
-### Some content is missing or formatted differently
+### O parte din conținut lipsește sau are altă formatare
 
-The object may not yet be supported by the OneNote parser or by Butterfly's
-document model. Keep the original OneNote notebook and compare it with the
-imported result.
+Este posibil ca analizorul OneNote sau modelul de documente
+Butterfly să nu accepte încă obiectul. Păstrează blocnotesul OneNote original și compară-l cu
+rezultatul importului.
 
 ## Mulţumiri
 
-Butterfly's OneNote import uses Dart and Flutter bindings based on
-[onenote.rs](https://github.com/msiemens/onenote.rs), an open-source Microsoft
-OneNote file parser implemented in Rust.
+Pentru importul OneNote, Butterfly folosește interfețe Dart și Flutter bazate pe
+[onenote.rs](https://github.com/msiemens/onenote.rs), un analizor cu sursă deschisă pentru fișiere Microsoft
+OneNote, scris în Rust.
 
-Special thanks to Matthias Siemens and all contributors to `onenote.rs` for
-their work on understanding and implementing the OneNote file formats.
-Without their project, native OneNote file import in Butterfly would not be
-possible.
+Mulțumiri speciale lui Matthias Siemens și tuturor colaboratorilor proiectului `onenote.rs` pentru
+eforturile de înțelegere și implementare a formatelor de fișier OneNote.
+Fără proiectul lor, importul nativ al fișierelor OneNote în Butterfly nu ar fi
+posibil.
 
-`onenote.rs` is an independent open-source project and is not affiliated with
-or endorsed by Microsoft.
+`onenote.rs` este un proiect independent cu sursă deschisă, fără afiliere la
+Microsoft sau susținere din partea companiei.

@@ -2,43 +2,34 @@
 title: Ebenen
 ---
 
-Layers allow you to separate elements from each other and choose which layers are rendered on top of
-others.
+Mit Ebenen können Sie Elemente voneinander trennen und festlegen, welche Ebenen über anderen liegen.
 
 Die Ebenen werden von unten nach oben gezeichnet, so dass die obere Ebene vor allen anderen Ebenen angezeigt wird.
 
-:::note\[Note]
+:::note
 
-[Collections](../tools/collection) ist nicht dasselbe wie Ebenen. Collections are a
-lightweight way to group elements, but do not affect the order in which they are rendered.
+[Collections](../tools/collection) ist nicht dasselbe wie Ebenen. Sammlungen bieten eine einfache Möglichkeit, Elemente zu gruppieren. Ihre Reihenfolge bleibt dabei unverändert.
 
 :::
 
 ## Der Ebenendialog
 
-Open the layer dialog by clicking on the Butterfly button and selecting Layers, or by selecting the
-Layers icon in the Navigation Rail if it is enabled.
+Klicken Sie auf die Butterfly-Schaltfläche und wählen Sie „Ebenen“. Ist die Navigationsleiste eingeblendet, können Sie auch dort auf das Ebenensymbol klicken.
 
-Hier sehen Sie alle Ebenen im Projekt. Um eine neue Ebene zu erstellen, benutzen Sie die Schaltfläche Erstellen. To
-show or hide a layer, use the eye button. To reorder the layers, click and drag the handle on the
-right. You can also delete, rename, or duplicate a layer by right-clicking the layer or selecting
-the three dots.
+Hier sehen Sie alle Ebenen im Projekt. Um eine neue Ebene zu erstellen, benutzen Sie die Schaltfläche Erstellen. Über das Augensymbol blenden Sie eine Ebene ein oder aus. Ziehen Sie eine Ebene am Griff rechts an die gewünschte Position. Klicken Sie mit der rechten Maustaste auf eine Ebene oder wählen Sie die drei Punkte, um die Ebene zu löschen, umzubenennen oder zu duplizieren.
 
-## Arrange {#arrange}
+## Anordnen {#arrange}
 
-Within a layer you can set the rendering order by arranging the elements using
-the [context menu](../context_menu).
+Innerhalb einer Ebene können Sie die Reihenfolge der Elemente über das [Kontextmenü](../context_menu) festlegen.
 
-|             Option | Beschreibung                                                                      |
-| -----------------: | --------------------------------------------------------------------------------- |
-|   Vorwärts bringen | Renders the selection on top of the first element in front of it. |
-|   Rückwärts senden | Renders the selection under the first element behind it.          |
-| Nach vorne bringen | Renders the selection in front of everything else.                |
-|   An zurück senden | Renders the selection behind everything else.                     |
+|                    Option | Beschreibung                                                                       |
+| ------------------------: | ---------------------------------------------------------------------------------- |
+|  Eine Position nach vorne | Legt die Auswahl direkt vor das nächste Element im Vordergrund.    |
+| Eine Position nach hinten | Legt die Auswahl direkt hinter das nächste Element im Hintergrund. |
+|        In den Vordergrund | Bringt die Auswahl ganz nach vorn.                                 |
+|        In den Hintergrund | Verschiebt die Auswahl ganz nach hinten.                           |
 
-By default, elements within the same layer that were placed later are put in front of elements that
-were placed before them.
-This order stays consistent except when changed via the context menu.
+Innerhalb einer Ebene liegen neuere Elemente standardmäßig vor älteren.
+Diese Reihenfolge bleibt erhalten, bis Sie sie im Kontextmenü ändern.
 
-For moved elements to be placed on top, enable `Bring moved elements to front` in the behaviors
-settings.
+Sollen verschobene Elemente automatisch ganz vorn liegen, aktivieren Sie unter „Verhalten“ die Option `Verschobene Elemente in den Vordergrund bringen`.

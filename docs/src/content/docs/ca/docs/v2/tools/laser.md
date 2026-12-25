@@ -1,26 +1,26 @@
 ---
-title: Laser tool
+title: Eina «Làser»
 ---
 
-With this tool you can draw on this paper temporarily. After a while, the drawing fades away.
-Add a new drawing to the paper to cancel the previous laser stroke.
+Amb aquesta eina pots dibuixar temporalment al paper. Al cap d’una estona, el dibuix s’esvaeix.
+Fes un dibuix nou al paper per cancel·lar el traç làser anterior.
 
-For marks that should remain in the document, use the [Pen tool](../pen/) instead.
+Per fer marques que es conservin al document, fes servir l’[eina Bolígraf](../pen/).
 
-## Configuration
+## Configuració
 
-|           Property |       Default       | Descripció                                                                                                            |
-| -----------------: | :-----------------: | :-------------------------------------------------------------------------------------------------------------------- |
-|              Color |         Red         | The color that will be drawn.                                                                         |
-|   Amplada del traç |          5          | The width of the stroke.                                                                              |
-|          Afinament | 0.4 | The effect of pressure on the stroke size. Set it to `0` for a constant stroke width. |
-|             Durada |          5          | The duration in seconds that the drawing will stay visible.                                           |
-| Durada d'ocultació | 0.5 | How long the laser stroke takes to disappear.                                                         |
-|           Animació |         Fade        | The animation used when the laser stroke disappears.                                                  |
+|             Propietat |     Per defecte     | Descripció                                                                                                                                       |
+| --------------------: | :-----------------: | :----------------------------------------------------------------------------------------------------------------------------------------------- |
+|                 Color |       Vermell       | El color amb què es dibuixa.                                                                                                     |
+|      Amplada del traç |          5          | Amplada del traç.                                                                                                                |
+|             Afinament | 0.4 | L’efecte de la pressió sobre el gruix del traç. Assigna-hi el valor `0` perquè el gruix del traç sigui constant. |
+|                Durada |          5          | El temps en segons durant el qual el dibuix es manté visible.                                                                    |
+| Durada de l’esvaïment | 0.5 | El temps que triga a desaparèixer el traç làser.                                                                                 |
+|              Animació |      Esvaïment      | L’animació que es mostra quan desapareix el traç làser.                                                                          |
 
-## Animation modes
+## Modes d’animació
 
-| Mode | Descripció                                                          |
-| ---: | :------------------------------------------------------------------ |
-| Fade | The stroke fades out after the duration has passed. |
-| Ruta | The stroke disappears along the drawn path.         |
+|      Mode | Descripció                                                           |
+| --------: | :------------------------------------------------------------------- |
+| Esvaïment | El traç s’esvaeix quan s’acaba el temps establert.   |
+|      Camí | El traç desapareix seguint el recorregut del dibuix. |

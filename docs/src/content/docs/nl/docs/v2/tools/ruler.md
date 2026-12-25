@@ -1,23 +1,23 @@
 ---
-title: Ruler tool
+title: Liniaal
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 In- en uitschakelbaar hulpmiddel]
 
-This is a special tool.
-You can't select it and it gets toggled if you click on it.
+Dit is een speciaal hulpmiddel.
+Je kunt het niet selecteren. Klik erop om het in of uit te schakelen.
 
 :::
 
-Click the Ruler tool to show a ruler over the canvas; click it again to hide it. When the pointer is over the ruler, drawing input snaps to the nearer ruler edge. This makes it easier to draw a straight line with another drawing tool.
+Klik op de liniaal om deze op het canvas weer te geven. Klik nogmaals om deze te verbergen. Als de aanwijzer boven de liniaal staat, klikt de lijn vast aan de dichtstbijzijnde rand. Zo kun je gemakkelijk met een ander tekenhulpmiddel een rechte lijn trekken.
 
-Drag the ruler to move it. Rotate it with a touch gesture or with the secondary mouse button while dragging. The angle control in the ruler's properties lets you enter an exact rotation. Rotation snaps near quarter turns to help align the ruler horizontally or vertically.
+Sleep de liniaal om deze te verplaatsen. Draai de liniaal met een aanraakgebaar of sleep deze met de secundaire muisknop. Voer in de eigenschappen van de liniaal de precieze draaihoek in. Bij elke kwartslag klikt de liniaal vast, zodat je deze gemakkelijk horizontaal of verticaal kunt uitlijnen.
 
 ## Configuratie
 
-| Eigenschap  | Standaard      | Beschrijving                                                              |
-| ----------- | -------------- | ------------------------------------------------------------------------- |
-| Grootte     | 100            | The ruler's height.                                       |
-| Achtergrond | Niet ingesteld | Fill color of the ruler; uses the theme when unset.       |
-| Voorgrond   | Niet ingesteld | Color of the ruler marks; chosen for contrast when unset. |
-| Hoek        | 0°             | Runtime angle control shown while the ruler is active.    |
+| Eigenschap  | Standaard      | Beschrijving                                                                                                     |
+| ----------- | -------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Grootte     | 100            | De hoogte van de liniaal.                                                                        |
+| Achtergrond | Niet ingesteld | De vulkleur van de liniaal. Standaard wordt de themakleur gebruikt.              |
+| Voorgrond   | Niet ingesteld | De kleur van de maatstreepjes. Standaard wordt een contrasterende kleur gekozen. |
+| Hoek        | 0°             | De hoekinstelling verschijnt zolang de liniaal actief is.                                        |

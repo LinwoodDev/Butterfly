@@ -1,69 +1,66 @@
 ---
-title: Pen tool
+title: Kalem
 ---
 
-With this tool you can draw strokes on the infinite canvas!
+Bu araçla sonsuz tuvalde çizim yapabilirsiniz.
 
-Strokes are the lines that you draw using the pen.
+Kalemle çizdiğiniz her çizgi bir kalem darbesidir.
 
-Choose a solid color, gradient, image, or SVG for the stroke and fill in the tool properties. See [Paints](../../paints/) for the settings of each type.
+Aracın özelliklerinde çizgi ve dolgu için düz renk, renk geçişi, resim veya SVG seçin. Her türün ayarları için [Boyalar](../../paints/) bölümüne bakın.
 
-This tool has many properties, as you can make a highlighter using the pen tool!
+Kalemin birçok özelliği vardır. Kalemi fosforlu kaleme bile dönüştürebilirsiniz.
 
-## How to ~~Pen~~ Highlighter
+## ~~Kalem~~ fosforlu kalem nasıl kullanılır?
 
-The pen tool can be used as a highlighter if you want!
+Dilerseniz kalem aracını fosforlu kalem olarak kullanabilirsiniz.
 
-### Follow these steps or the video below
+### Bu adımları izleyin veya aşağıdaki videoyu seyredin
 
-First, add a new pen tool into the toolbar
+Önce araç çubuğuna yeni bir kalem ekleyin.
 
-1. Press the + button in the toolbar!
-2. Add a pen
-3. Hold the new pen icon to move it
-   - Note: when moving any tool, make sure to modify the settings in the behaviors tab to make sure
-     the correct tool is activated for each input
+1. Araç çubuğundaki + düğmesine basın.
+2. Bir kalem ekleyin.
+3. Taşımak için yeni kalem simgesini basılı tutun.
+   - Bir aracı taşıdıktan sonra her girişin doğru aracı etkinleştirmesi için Davranışlar sekmesindeki ayarları gözden geçirin.
 
-Then, modify the new pen
+Ardından yeni kalemi düzenleyin.
 
-1. Open the properties panel of the new pen by pressing it again
-2. Rename the pen by double tapping the tool's name.
-3. After renaming the pen to highlighter, change the icon to match the highlighter look by pressing
-   the icon
+1. Kaleme tekrar basarak özellikler panelini açın.
+2. Aracın adına iki kez dokunarak kalemi yeniden adlandırın.
+3. Kalemin adını Fosforlu kalem olarak değiştirdikten sonra simgeye basıp fosforlu kalem simgesini seçin.
 
-Finally, after modifying the tool's appearance. It's time to modify the properties!
+Böylece aracın görünümünü değiştirdiniz. Şimdi de özelliklerini ayarlayın.
 
-1. Change the stroke width to a big number, for example, 50.
-   Highlighters have big strokes after all
-2. Set thinning to 0.  
-   Highlighters don't have variable stroke width.
-3. Also set the smoothing to 0.  
-   Smoothing is something that highlighters never make.
-4. Set the streamline to MAX (1)  
-   to make the highlighter's strokes look more like lines :]
-5. Change the [paint alpha](../../paints/#solid-color) to 50 or similar.
-   this makes sure the strokes under the highlighting are visible.
+1. Çizgi kalınlığını yüksek bir değere, örneğin 50’ye ayarlayın.
+   Fosforlu kalemler kalın çizgiler çizer.
+2. İnceltmeyi 0 olarak ayarlayın.
+   Fosforlu kalemlerin çizgi kalınlığı değişmez.
+3. Yumuşatmayı da 0 olarak ayarlayın.
+   Fosforlu kalemler çizgileri yumuşatmaz.
+4. Fosforlu kalemin daha düzgün çizgiler çizmesi için çizgi düzeltmeyi en yüksek değere (1) getirin.
+5. [Boyanın alfa değerini](../../paints/#solid-color) 50 veya buna yakın bir değere ayarlayın.
+   Böylece vurgulanan bölümün altındaki çizgiler görünür kalır.
 
-### This video demonstrates how to apply the guide above
+### Bu video yukarıdaki adımları gösterir
 
 <video controls width="600">
   <source src="/vid/How2Highlighter.mp4" type="video/mp4" />
-  
-  Your browser does not support the video tag.
+
+  Tarayıcınız video etiketini desteklemiyor.
 </video>
 
-**Congratulations, you now have a highlighter!**
+**Tebrikler, artık bir fosforlu kaleminiz var!**
 
 ## Yapılandırma
 
-|               Özellik |                               Varsayılan                               | Tanım                                                                                                                                   |
-| --------------------: | :--------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
-| Bağımlı yakınlaştırma |                                  false                                 | Bu, yakınlaştırma düzeyine bağlı olarak kontur genişliğini değiştirecektir.                                             |
-|         Combine paths |                                  false                                 | This will merge all strokes it touches into one path                                                                                    |
-|        Şekil Algılama | false (Delay: 0.5s) | This will try to detect shapes while drawing. If a shape is detected, it will be replaced by the shape. |
-|      Kontur genişliği |                                    5                                   | Kontur genişliği                                                                                                                        |
-|              Kalınlık |                           0.4                          | This effect of pressure on the stroke size                                                                                              |
-|             Yumuşatma |                           0.5                          | This will smooth the edges of the stroke.                                                                               |
-|        Kolaylaştırmak |                           0.3                          | How much the pen will follow the movement of the mouse.                                                                 |
-|                Stroke |                 Solid Color (Black)                 | [Paint](../../paints/) used along the pen path.                                                                         |
-|                 Dolgu |              Solid Color (Transparent)              | [Paint](../../paints/) used inside an enclosed path.                                                                    |
+|               Özellik |                         Varsayılan                         | Tanım                                                                                                                                 |
+| --------------------: | :--------------------------------------------------------: | :------------------------------------------------------------------------------------------------------------------------------------ |
+| Bağımlı yakınlaştırma |                            false                           | Kontur genişliği yakınlaştırma düzeyine göre değişir.                                                                 |
+|     Yolları birleştir |                            false                           | Dokunduğu tüm çizgileri tek bir yolda birleştirir.                                                                    |
+|        Şekil Algılama | false (Gecikme: 0,5 sn) | Çizim sırasında şekilleri algılamaya çalışır. Bir şekil algılanırsa el çiziminin yerini o şekil alır. |
+|      Kontur genişliği |                              5                             | Kontur genişliği                                                                                                                      |
+|              Kalınlık |                     0.4                    | Basıncın çizgi kalınlığına etkisi                                                                                                     |
+|             Yumuşatma |                     0.5                    | Çizginin kenarlarını yumuşatır.                                                                                       |
+|       Çizgi sabitleme |                     0.3                    | Kalemin fare hareketini ne kadar yakından izleyeceğini belirler.                                                      |
+|                 Çizgi |             Düz renk (siyah)            | Kalem yolu boyunca kullanılan [boya](../../paints/).                                                                  |
+|                 Dolgu |            Düz renk (şeffaf)            | Kapalı bir yolun içinde kullanılan [boya](../../paints/).                                                             |

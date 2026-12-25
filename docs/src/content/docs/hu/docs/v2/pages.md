@@ -2,26 +2,26 @@
 title: Oldalak
 ---
 
-Pages are a way to organize your notes by allowing separate infinite canvases to be contained in a single document.
+Az oldalakkal úgy rendszerezheti a jegyzeteit, hogy egyetlen dokumentumban több különálló, végtelen vásznat használ.
 
 :::note
 
-Pages are **not** used to create regions on the infinite canvas. To create canvas regions, use [Areas](../areas).
+Az oldalak **nem** a végtelen vászon részeinek körülhatárolására szolgálnak. A vászon felosztásához használjon [területeket](../areas).
 
 :::
 
-## Open and create pages
+## Oldalak megnyitása és létrehozása
 
-Open **Pages** from the Butterfly menu or the navigator. Select a page in the list to open it. The create bar offers four positions for a new page: before or after the current page, first, or last.
+Nyissa meg az **Oldalak** részt a Butterfly menüből vagy a Navigátorból. Egy oldal megnyitásához válassza ki a listából. A létrehozási sávon négy hely közül választhat. Az új oldal kerülhet az aktuális oldal elé vagy mögé, a lista elejére vagy a végére.
 
-Each page has its own canvas. Switch between pages to keep separate parts of a note together in one Butterfly document. To mark a location _within_ a page, use a [waypoint](../waypoints/) instead.
+Minden oldalhoz saját vászon tartozik. Az oldalak közötti váltással egy jegyzet különálló részeit egyetlen Butterfly-dokumentumban tarthatja. Ha egy oldalon _belüli_ helyet szeretne megjelölni, használjon [útvonalpontot](../waypoints/).
 
-## Organize pages
+## Oldalak rendezése
 
-Drag a page in the list to change its order. Open a page's menu to duplicate it, select it, or delete it. You can also edit its name directly in the list. The current page cannot be deleted from its own menu.
+Húzza az oldalt a lista kívánt helyére a sorrend módosításához. Az oldal menüjéből lemásolhatja, kijelölheti vagy törölheti az oldalt. A nevét közvetlenül a listában is szerkesztheti. Az aktuális oldal a saját menüjéből nem törölhető.
 
-To create folders of pages, add a `/` in the name of a page, such as `Chapter 1/Notes`. The Pages navigator shows **Chapter 1** as a folder. Open that folder to reach **Notes**, and use the location field or up button to move between folders. Renaming a page with another slash path moves it within the page list.
+Az oldalak mappákba rendezéséhez írjon `/` jelet az oldal nevébe, például így: `Chapter 1/Notes`. Az Oldalak navigátor a **Chapter 1** nevet mappaként jeleníti meg. A **Notes** oldal eléréséhez nyissa meg a mappát. A mappák között a helymezővel vagy a fel gombbal válthat. Ha átnevezéskor másik, perjelekkel tagolt útvonalat ad meg, az oldal máshová kerül az oldallistában.
 
-For bulk operations, select a page from its menu or long press it to enter selection mode. You can then select more pages and delete the selection. The page number toggle shows internal page numbers and enables the range field for selecting pages by number.
+Csoportos műveletekhez a kijelölési módot az oldal menüjéből vagy az oldal hosszú megérintésével kapcsolhatja be. Ezután további oldalakat jelölhet ki, majd törölheti a kijelölésben szereplő oldalakat. Az oldalszámkapcsoló megjeleníti a belső oldalszámokat, és engedélyezi a tartománymezőt az oldalak szám szerinti kijelöléséhez.
 
-If you need fixed regions for [PDF export](../exporting/#export-a-pdf) or want to restrict edits to part of a canvas, use [areas](../areas/) within a page.
+Ha a [PDF-exportáláshoz](../exporting/#export-a-pdf) rögzített részekre van szüksége, vagy a szerkesztést a vászon egy részére korlátozná, használjon [területeket](../areas/) az oldalon belül.

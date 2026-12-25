@@ -2,12 +2,11 @@
 title: Vollbildwerkzeug
 ---
 
-:::note[🔘 Toggleable Werkzeug]
+:::note[🔘 Umschaltbares Werkzeug]
 
 Dies ist ein spezielles Werkzeug.
-It can't be selected and will run the action immediately when you click on it.
+Ein Klick löst die Aktion sofort aus, ohne das Werkzeug auszuwählen.
 
 :::
 
-Clicking this tool toggles full-screen mode. In full-screen mode, the sidebar and app bar are hidden
-to make more room for the canvas. A second click restores the previous state.
+Ein Klick auf dieses Werkzeug schaltet den Vollbildmodus ein oder aus. Im Vollbildmodus werden die Seitenleiste und die App-Leiste ausgeblendet, damit mehr Platz für die Leinwand bleibt. Ein zweiter Klick stellt die vorherige Ansicht wieder her.

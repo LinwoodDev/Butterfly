@@ -1,30 +1,28 @@
 ---
-title: Web
+title: 網頁版
 ---
 
-![Stable release version](https://img.shields.io/badge/dynamic/yaml?color=c4840d&label=Stable&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fstable%2Fapp%2Fpubspec.yaml&style=for-the-badge)
-![Nightly release version](https://img.shields.io/badge/dynamic/yaml?color=f7d28c&label=Nightly&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fnightly%2Fapp%2Fpubspec.yaml&style=for-the-badge)
+![穩定版版本號](https://img.shields.io/badge/dynamic/yaml?color=c4840d&label=Stable&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fstable%2Fapp%2Fpubspec.yaml&style=for-the-badge)
+![每夜版版本號](https://img.shields.io/badge/dynamic/yaml?color=f7d28c&label=Nightly&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fnightly%2Fapp%2Fpubspec.yaml&style=for-the-badge)
 
 import { CardGrid } from '@astrojs/starlight/components';
 import DownloadButton from '/src/components/DownloadButton.astro';
 
 :::note
 
-This is a progressive web application. You can install it on your browser and use it offline.
-All data is stored in your browser.
+這是一款漸進式網頁應用程式。您可以透過瀏覽器安裝，並在離線時使用。所有資料都儲存在瀏覽器中。
 
-The web version works on all modern browsers, but is more performant on Chromium-based browsers due to their support for WebAssembly (Wasm). Firefox and Safari currently do not support the specific Wasm features required. See [Flutter's browser compatibility documentation](https://docs.flutter.dev/platform-integration/web/wasm#learn-more-about-browser-compatibility) for more details.
+網頁版適用於所有現代瀏覽器。以 Chromium 為基礎的瀏覽器支援 WebAssembly（Wasm），因此效能更好。 Firefox 和 Safari 目前尚未支援所需的特定 Wasm 功能。詳情請參閱 [Flutter 瀏覽器相容性說明文件](https://docs.flutter.dev/platform-integration/web/wasm#learn-more-about-browser-compatibility)。
 
 :::
 
-## Links
+## 連結
 
 <CardGrid>
-  <DownloadButton download={false} href="https://web.butterfly.linwood.dev" title="Main" />
-  <DownloadButton download={false} href="https://preview.butterfly.linwood.dev" title="Preview" />
+  <DownloadButton download={false} href="https://web.butterfly.linwood.dev" title="主要版本" />
+  <DownloadButton download={false} href="https://preview.butterfly.linwood.dev" title="預覽版" />
 </CardGrid>
 
-## Versions
+## 版本
 
-The main and the preview (develop) versions of Butterfly are not the same as the stable and nightly versions.
-They are not directly associated with a release. They are updated as soon as a new commit is pushed to the repository.
+Butterfly 的主要版本和預覽版（develop）與穩定版及每夜版不同。這兩個版本不直接對應特定的發行版本。只要有新的提交推送到存放庫，這兩個版本就會隨即更新。

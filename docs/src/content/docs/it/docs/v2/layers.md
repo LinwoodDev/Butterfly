@@ -1,44 +1,35 @@
 ---
-title: Layers
+title: Livelli
 ---
 
-Layers allow you to separate elements from each other and choose which layers are rendered on top of
-others.
+I livelli consentono di separare gli elementi e scegliere quali livelli appaiono sopra gli altri.
 
-Layers are drawn from bottom to top, so the top layer will be shown above all other layers.
+I livelli vengono disegnati dal basso verso l’alto. Il livello superiore appare sopra tutti gli altri.
 
-:::note\[Note]
+:::note
 
-Be aware that [Collections](../tools/collection) are not the same as layers. Collections are a
-lightweight way to group elements, but do not affect the order in which they are rendered.
+Le [raccolte](../tools/collection) e i livelli hanno funzioni diverse. Le raccolte raggruppano gli elementi senza modificarne l’ordine di visualizzazione.
 
 :::
 
-## The Layers dialog
+## Finestra Livelli
 
-Open the layer dialog by clicking on the Butterfly button and selecting Layers, or by selecting the
-Layers icon in the Navigation Rail if it is enabled.
+Premi il pulsante Butterfly e seleziona Livelli oppure usa l’icona Livelli nella barra di navigazione, se visibile.
 
-Qui puoi vedere tutti i livelli nel progetto. To create a new layer, use the Create button. To
-show or hide a layer, use the eye button. To reorder the layers, click and drag the handle on the
-right. You can also delete, rename, or duplicate a layer by right-clicking the layer or selecting
-the three dots.
+Qui puoi vedere tutti i livelli nel progetto. Usa il pulsante Crea per aggiungere un livello. Usa l’icona dell’occhio per mostrare o nascondere un livello. Trascina la maniglia a destra per riordinare i livelli. Fai clic con il tasto destro su un livello o seleziona i tre puntini per eliminarlo, rinominarlo o duplicarlo.
 
-## Arrange {#arrange}
+## Disporre {#arrange}
 
-Within a layer you can set the rendering order by arranging the elements using
-the [context menu](../context_menu).
+All’interno di un livello puoi ordinare gli elementi tramite il [menu contestuale](../context_menu).
 
-|        Opzione | Descrizione                                                                       |
-| -------------: | --------------------------------------------------------------------------------- |
-|         Avanti | Renders the selection on top of the first element in front of it. |
-| Invia indietro | Renders the selection under the first element behind it.          |
-|   Porta avanti | Renders the selection in front of everything else.                |
-| Invia al retro | Renders the selection behind everything else.                     |
+|        Opzione | Descrizione                                                            |
+| -------------: | ---------------------------------------------------------------------- |
+|         Avanti | Sposta la selezione avanti di una posizione.           |
+| Invia indietro | Sposta la selezione indietro di una posizione.         |
+|   Porta avanti | Porta la selezione davanti a tutti gli altri elementi. |
+| Invia al retro | Porta la selezione dietro tutti gli altri elementi.    |
 
-By default, elements within the same layer that were placed later are put in front of elements that
-were placed before them.
-This order stays consistent except when changed via the context menu.
+Per impostazione predefinita, nello stesso livello gli elementi più recenti appaiono davanti a quelli precedenti.
+L’ordine resta invariato finché non lo modifichi dal menu contestuale.
 
-For moved elements to be placed on top, enable `Bring moved elements to front` in the behaviors
-settings.
+Per portare in primo piano gli elementi spostati, attiva `Porta in primo piano gli elementi spostati` nelle impostazioni di comportamento.

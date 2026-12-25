@@ -1,27 +1,27 @@
 ---
-title: Grid tool
+title: Griglia
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 Strumento attivabile e disattivabile]
 
-This is a special tool.
-It can't be selected and will run the action immediately when you click on it.
+È uno strumento speciale.
+Un clic esegue subito l’azione senza selezionare lo strumento.
 
 :::
 
-With this tool you can show a grid over the canvas.
-Inputs get snapped to the grid.
+Questo strumento mostra una griglia sulla tela.
+L’input si allinea alla griglia.
 
-The grid is a canvas aid. To draw straight lines at a chosen angle, use the [Ruler tool](../ruler/). To make a grid part of the page itself, configure a [pattern background](../../background/#pattern-layers).
+La griglia aiuta a disegnare sulla tela. Per tracciare rette con un’angolazione precisa, usa il [righello](../ruler/). Per incorporare la griglia nella pagina, imposta uno [sfondo a motivo](../../background/#pattern-layers).
 
 ## Configurazione
 
-|                  Proprietà |         Predefinito         | Descrizione                                                                                            |
-| -------------------------: | :-------------------------: | :----------------------------------------------------------------------------------------------------- |
-|                 Dimensione | (20, 20) | The size of the grid cells on the x and y axis.                                        |
-|                     Offset |  (0, 0)  | The offset of the grid on the x and y axis.                                            |
-|                     Colore |             Nero            | The color of the grid.                                                                 |
-|                       Alfa |             255             | The opacity of the grid lines.                                                         |
-|            Spessore tratto |              1              | The width of the grid lines.                                                           |
-|      Dipendente dallo zoom |            falso            | Changes the grid cell spacing and snapping behavior relative to the zoom level.        |
-| Dipendente dalla posizione |            falso            | Makes the grid depend on the canvas position instead of staying fixed on the viewport. |
+|                  Proprietà |         Predefinito         | Descrizione                                                                                     |
+| -------------------------: | :-------------------------: | :---------------------------------------------------------------------------------------------- |
+|                 Dimensione | (20, 20) | Dimensione delle celle lungo gli assi X e Y.                                    |
+|                Scostamento |  (0, 0)  | Scostamento della griglia lungo gli assi X e Y.                                 |
+|                     Colore |             Nero            | Il colore della griglia.                                                        |
+|                       Alfa |             255             | L’opacità delle linee della griglia.                                            |
+|        Spessore del tratto |              1              | Lo spessore delle linee della griglia.                                          |
+|      Dipendente dallo zoom |            false            | Modifica la spaziatura delle celle e l’aggancio alla griglia in base allo zoom. |
+| Dipendente dalla posizione |            false            | La griglia si sposta con la tela invece di rimanere fissa nella vista.          |

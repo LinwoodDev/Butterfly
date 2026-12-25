@@ -2,43 +2,34 @@
 title: Couches
 ---
 
-Layers allow you to separate elements from each other and choose which layers are rendered on top of
-others.
+Les calques permettent de séparer les éléments et de définir quels calques recouvrent les autres.
 
-Layers are drawn from bottom to top, so the top layer will be shown above all other layers.
+Les calques sont dessinés de bas en haut. Le premier de la liste apparaît donc au-dessus des autres.
 
-:::note\[Note]
+:::note
 
-Be aware that [Collections](../tools/collection) are not the same as layers. Collections are a
-lightweight way to group elements, but do not affect the order in which they are rendered.
+Les [collections](../tools/collection) et les calques ont des fonctions différentes. Les collections permettent de regrouper les éléments sans modifier leur ordre d’affichage.
 
 :::
 
-## The Layers dialog
+## Boîte de dialogue Calques
 
-Open the layer dialog by clicking on the Butterfly button and selecting Layers, or by selecting the
-Layers icon in the Navigation Rail if it is enabled.
+Cliquez sur le bouton Butterfly et choisissez Calques, ou utilisez l’icône Calques de la barre de navigation si elle est visible.
 
-Ici vous pouvez voir toutes les couches du projet. To create a new layer, use the Create button. To
-show or hide a layer, use the eye button. To reorder the layers, click and drag the handle on the
-right. You can also delete, rename, or duplicate a layer by right-clicking the layer or selecting
-the three dots.
+Ici vous pouvez voir toutes les couches du projet. Cliquez sur Créer pour ajouter un calque. Utilisez l’icône en forme d’œil pour afficher ou masquer un calque. Pour changer l’ordre des calques, faites glisser la poignée à droite. Faites un clic droit sur un calque ou sélectionnez les trois points pour le supprimer, le renommer ou le dupliquer.
 
-## Arrange {#arrange}
+## Arranger {#arrange}
 
-Within a layer you can set the rendering order by arranging the elements using
-the [context menu](../context_menu).
+Dans un calque, modifiez l’ordre d’affichage des éléments via le [menu contextuel](../context_menu).
 
-|                 Option | Libellé                                                                           |
-| ---------------------: | --------------------------------------------------------------------------------- |
-|                Avancer | Renders the selection on top of the first element in front of it. |
-| Envoyer vers l'arrière | Renders the selection under the first element behind it.          |
-| Amener au premier plan | Renders the selection in front of everything else.                |
-|    Envoyer à l'arrière | Renders the selection behind everything else.                     |
+|                 Option | Description                                                           |
+| ---------------------: | --------------------------------------------------------------------- |
+|                Avancer | Avance la sélection d’un rang.                        |
+| Envoyer vers l'arrière | Recule la sélection d’un rang.                        |
+| Amener au premier plan | Place la sélection devant tous les autres éléments.   |
+|    Envoyer à l'arrière | Place la sélection derrière tous les autres éléments. |
 
-By default, elements within the same layer that were placed later are put in front of elements that
-were placed before them.
-This order stays consistent except when changed via the context menu.
+Par défaut, dans un même calque, les éléments les plus récents recouvrent les plus anciens.
+Cet ordre reste inchangé tant que vous ne le modifiez pas dans le menu contextuel.
 
-For moved elements to be placed on top, enable `Bring moved elements to front` in the behaviors
-settings.
+Pour placer les éléments déplacés au premier plan, activez `Placer les éléments déplacés au premier plan` dans les paramètres de comportement.

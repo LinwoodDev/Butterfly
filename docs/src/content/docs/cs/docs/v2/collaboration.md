@@ -4,76 +4,76 @@ title: Spolupráce
 
 :::caution[🧪 Experiment]
 
-This feature is behind an experiment flag. Read more [here](/community/nightly#experiments).
-Everything in this section is subject to change.
+Funkci je třeba zapnout v experimentálních nastaveních. Více se dozvíte [zde](/community/nightly#experiments).
+Vše v této části se může změnit.
 
 :::
 
 ## Úvod
 
-Since the 2.0 beta version, Butterfly supports collaboration. This means that you can edit the same file with multiple people at the same time. This is useful if you want to work together on a document.
+Od verze 2.0 beta podporuje Butterfly spolupráci. Stejný soubor tak může upravovat několik lidí současně. To se hodí při společné práci na dokumentu.
 
 ## Možnosti spolupráce
 
-Open **Collaboration options** from **Settings → Behaviors**, or use the gear button when starting, joining, or viewing a collaboration session. Choose **Save as default** to use your choices in future sessions, or **Save for this session** to override them for the current connection.
+Otevřete **Možnosti spolupráce** v **Nastavení → Chování** nebo použijte ozubené kolo při zahájení, připojení či zobrazení relace. Volbou **Uložit jako výchozí** použijete nastavení i příště, volbou **Uložit pro tuto relaci** jen pro aktuální připojení.
 
-- **Sync toolbar** shares toolbar changes. It is off by default.
-- **Sync current page** follows page navigation. It is off by default, so participants can work on different pages. Edits still update the page on which they were made.
-- **Sync current area** follows area navigation when **Sync current page** is enabled. It is off by default.
-- **Show collaborator cursors** and **Show live previews** control the presence you see on your current page. Both are on by default. Hiding live previews can improve performance on slower devices.
+- **Synchronizovat lištu nástrojů** sdílí změny lišty. Ve výchozím stavu je volba vypnutá.
+- **Synchronizovat aktuální stránku** sleduje přechody mezi stránkami. Volba je standardně vypnutá, aby účastníci mohli pracovat na různých stránkách. Změny se vždy projeví na stránce, kde byly provedeny.
+- **Synchronizovat aktuální oblast** sleduje změny oblasti při zapnuté volbě **Synchronizovat aktuální stránku**. Ve výchozím stavu je volba vypnutá.
+- **Zobrazit kurzory spolupracovníků** a **Zobrazit živé náhledy** určují, jakou aktivitu ostatních uvidíte na aktuální stránce. Obě volby jsou standardně zapnuté. Skrytí živých náhledů může zlepšit výkon pomalejších zařízení.
 
-Toolbar, page, and area synchronization require both the sender and receiver to enable the corresponding option. Session overrides end when you stop the connection.
+Synchronizaci lišty, stránky či oblasti musí zapnout odesílatel i příjemce. Nastavení relace přestane platit po odpojení.
 
 ## Swamp
 
-Swamp is a protocol that allows you to share your document with other people by using a remote server. This is useful if the other person is not in the same network as you. The server will just be a proxy for the connection and cannot read the data since it is all end-to-end encrypted.
+Swamp je protokol pro sdílení dokumentu s ostatními přes vzdálený server. To se hodí, pokud druhá osoba není ve stejné síti. Server pouze zprostředkovává spojení. Díky koncovému šifrování všech dat je nemůže číst.
 
-### Setup Swamp
+### Nastavení Swamp
 
-Create a swamp server by visiting the [swamp website](https://swamp.linwood.dev).
-Now enter the URL of the server in the collaboration view. The URL should look like this: `wss://example.com` or `ws://example.com`. Please note that only secure connections are allowed on the web. Please also make sure that the server is reachable from the internet.
+Vytvořte server Swamp na [webu Swamp](https://swamp.linwood.dev).
+V zobrazení spolupráce zadejte adresu URL serveru. Adresa má mít tvar `wss://example.com` nebo `ws://example.com`. Webová verze povoluje pouze zabezpečená připojení. Ověřte také dostupnost serveru z internetu.
 
-Now you can just click on `Start` to start the server. With the given link you can share the document with other people. They can just enter the link in the connect dialog and click on `Connect`. This will connect them to the server and they will be able to edit the document.
+Server spustíte kliknutím na `Spustit`. Pomocí získaného odkazu sdílejte dokument s ostatními. Stačí, když odkaz zadají v okně připojení a kliknou na `Připojit`. Připojí se k serveru a budou moci upravovat dokument.
 
-Butterfly tries to join as a guest when you click **Connect** or open an invite link. If the server requires authentication, Butterfly opens a dialog for your access token.
+Po kliknutí na **Připojit** nebo otevření pozvánky se Butterfly zkusí připojit jako host. Pokud server vyžaduje ověření, Butterfly otevře okno pro zadání přístupového tokenu.
 
-Hosting can require a token with permission to create rooms. To require a token for hosting and allow guests to join, configure an authentication source and set `SWAMP_AUTH_REQUIRE_CONNECTION=false` and `SWAMP_AUTH_REQUIRE_CREATE=true`. See the [Swamp authentication settings](https://swamp.linwood.dev/docs/v1/setup/#authentication).
+Hostování může vyžadovat token s oprávněním vytvářet místnosti. Chcete-li vyžadovat token od pořadatele a umožnit přístup hostům, nastavte zdroj ověřování a hodnoty `SWAMP_AUTH_REQUIRE_CONNECTION=false` a `SWAMP_AUTH_REQUIRE_CREATE=true`. Viz [nastavení ověřování Swamp](https://swamp.linwood.dev/docs/v1/setup/#authentication).
 
-Use **Remember token for this server** to keep a token in secure storage after a successful connection. Butterfly remembers hosting and joining tokens separately. To forget a token, clear the checkbox the next time you connect with it. Invite links do not include access tokens.
+Volbou **Zapamatovat token pro tento server** uložíte token po úspěšném připojení do bezpečného úložiště. Butterfly ukládá tokeny pro hostování a připojení zvlášť. Token zapomenete zrušením zaškrtnutí při příštím připojení s tímto tokenem. Zvací odkazy neobsahují přístupové tokeny.
 
 ## WebSocket
 
-Butterfly uses a WebSocket server that will be hosted on your computer. This server needs to be accessible from the internet or your local network. The client will connect to this server. The server syncs all changes and events with all clients.
+Butterfly používá server WebSocket spuštěný na vašem počítači. Server musí být dostupný z internetu nebo z místní sítě. Klient se připojí k tomuto serveru. Server synchronizuje všechny změny a události se všemi klienty.
 
-### Setup the server
+### Nastavení serveru
 
 :::note
 
-This server feature is not available on the web.
+Ve webové verzi není funkce serveru dostupná.
 
 :::
 
-Firstly, enable the collaboration experiment in the settings. After that, open the document you want to share. Then click on the share button in the top-left corner, to the right of the title. This will open a dialog. Click on `Start server`.
+Nejprve v nastavení zapněte experimentální funkci spolupráce. Pak otevřete dokument, který chcete sdílet. V levém horním rohu klikněte na tlačítko sdílení vpravo od názvu. Otevře se dialogové okno. Klikněte na `Spustit server`.
 
-By default, the server will be hosted on all interfaces on port `28005`. You can change this in the dialog. You need to make sure that this server is accessible to the client.
-In the local network this should work out of the box. If you want to access the server from the internet, you need to forward the port in your router. You can find more information about this [here](https://en.wikipedia.org/wiki/Port_forwarding/).
+Ve výchozím nastavení server naslouchá na portu `28005` na všech rozhraních. V dialogovém okně to můžete změnit. Ověřte, že se klient může k serveru připojit.
+V místní síti by to mělo fungovat bez dalšího nastavení. Pro přístup z internetu nastavte na směrovači přesměrování portu. Více se dozvíte [zde](https://en.wikipedia.org/wiki/Port_forwarding/).
 
-If you cannot forward the port, you can use a service like [ngrok](https://ngrok.com/). This will create a tunnel to your local server. This is useful if you want to share the document with other people.
+Pokud port nelze přesměrovat, můžete využít službu jako [ngrok](https://ngrok.com/). Tím vytvoříte tunel k místnímu serveru. To usnadní sdílení dokumentu s ostatními.
 
-For ngrok the command would look like this:
+Pro ngrok by příkaz vypadal takto:
 
 ```bash
 ngrok http 28005
 ```
 
-### Connect to the server
+### Připojení k serveru
 
-Now you need to connect to the server. To do this, go to the home page and click on the plus button like you would create a new document. There you will see a new menu item called `Connect`.
+Nyní se připojte k serveru. Na úvodní stránce klikněte na tlačítko plus jako při vytváření dokumentu. V nabídce uvidíte novou položku `Připojit`.
 
-Click on this and you will see a dialog. Enter the connection URL here.
-If you are in the same network, you can use the local IP address of the computer where the server is running.
-The URL should look like this: `ws://{ip}:28005`. Replace `{ip}` with the IP address of the computer. You can find the IP address with the command `ipconfig` on Windows or `ifconfig` on Linux. On Android you can find the IP address in the Wi‑Fi settings.
+Kliknutím na ni otevřete dialogové okno. Sem zadejte adresu URL připojení.
+Jste-li ve stejné síti, použijte místní IP adresu počítače se serverem.
+Adresa má mít tvar `ws://{ip}:28005`. Místo `{ip}` zadejte IP adresu počítače. IP adresu zjistíte příkazem `ipconfig` ve Windows nebo `ifconfig` v Linuxu. V Androidu najdete IP adresu v nastavení Wi-Fi.
 
-If you are not in the same network, you need to use the public IP address of the computer. You can find this by searching for `what is my IP` in your favorite search engine. The URL should look like the one above, but with the public IP address.
+Pokud nejste ve stejné síti, použijte veřejnou IP adresu počítače. Ve svém vyhledávači zadejte `jaká je moje IP adresa`. Použijte výše uvedený formát adresy s veřejnou IP adresou.
 
-If you use ngrok, the setup is a bit different. Replace the `https` with `wss` and add the port `:28005` at the end. The URL should look like this: `wss://{random}:28005`. Replace the random part with the part that ngrok gives you.
+Při použití ngrok se nastavení trochu liší. Nahraďte `https` za `wss` a na konec přidejte port `:28005`. Adresa má mít tvar `wss://{random}:28005`. Náhodnou část nahraďte hodnotou od ngrok.

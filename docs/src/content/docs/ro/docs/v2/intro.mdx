@@ -26,163 +26,163 @@ import logo from "/public/img/logo.svg";
 
 ---
 
-> Welcome to Butterfly, the open-source note app.
+> Bun venit în Butterfly, aplicația de notițe cu sursă deschisă.
 
-Butterfly is a note-taking app that aims for a unified experience across all platforms. It provides a simple UI with powerful customization.
+Butterfly este o aplicație de notițe care urmărește să ofere aceeași experiență pe toate platformele. Oferă o interfață simplă, cu numeroase opțiuni de personalizare.
 
 ## Noțiuni de bază
 
-> You can use the sidebar to navigate quickly through this wiki.
+> Poți folosi bara laterală pentru a naviga rapid prin această documentație.
 
-To start working on the app, you have two options:
+Pentru a începe să folosești aplicația, ai două variante:
 
-1. [Download](/downloads) the app version that is appropriate for your platform. Butterfly can run on most mobile, desktop, and web platforms.
-2. Use the [web version](https://web.butterfly.linwood.dev) if you cannot find your platform or if you don't want to install the app. See [here](../storage#web) for information about file storage on the web version.
+1. [Descarcă](/downloads) versiunea aplicației potrivită pentru platforma ta. Butterfly rulează pe majoritatea platformelor mobile, desktop și web.
+2. Folosește [versiunea web](https://web.butterfly.linwood.dev) dacă nu îți găsești platforma sau dacă nu vrei să instalezi aplicația. Găsești [aici](../storage#web) informații despre stocarea fișierelor în versiunea web.
 
-> Once you open the app, continue reading.
+> După ce deschizi aplicația, continuă să citești.
 
-## The Home View
+## Ecranul principal
 
-<Tabs syncKey="platform">
-  <TabItem label="Birou">
+<Tabs syncKey="Platformă">
+  <TabItem label="Desktop">
 
-    ![Welcome screen](@assets/img/main.png)
-    The top of the screen holds the update banner, a link to this documentation, and the <Gear className="inline-icon" /> Settings button. Finally, to the right of the <Gear className="inline-icon" /> Settings button, you have a drop-down menu for controlling when the update banner will appear (always/never/on updates).
+    ![Ecran de întâmpinare](@assets/img/main.png)
+    În partea de sus a ecranului se află bannerul de actualizare, un link către această documentație și butonul <Gear className="inline-icon" /> Setări. În dreapta butonului <Gear className="inline-icon" /> Setări se află un meniu derulant din care alegi când apare bannerul de actualizare (întotdeauna, niciodată sau la actualizări).
 
-    The Files section is the main area to the left. Here, you can do the following operations:
-    * Select the display type (<GridFour className="inline-icon" /> Grid or <List className="inline-icon" /> List)
-    * Select the [source storage](../storage) of the files
-    * Sort the display order of the files
-    * Add a folder, file, template, or import files by clicking the <Plus className="inline-icon" /> plus sign
-    * Switch to a different directory by typing in the <Folder className="inline-icon" /> Location field
-    * Search for files
+    Secțiunea Fișiere ocupă zona principală din stânga. Aici poți efectua următoarele operații:
+    * Alege modul de afișare (<GridFour className="inline-icon" /> Grilă sau <List className="inline-icon" /> Listă)
+    * Alege [sursa de stocare](../storage) a fișierelor
+    * Sortează fișierele
+    * Adaugă un dosar, un fișier sau un șablon ori importă fișiere apăsând semnul plus <Plus className="inline-icon" />
+    * Treci la alt director introducând calea în câmpul <Folder className="inline-icon" /> Locație
+    * Caută fișiere
 
-    Finally, to the right, you have Quickstart. It shows your favorite templates, or the built-in Light and Dark templates when you have not chosen favorites. Use its wrench button to browse and manage templates.
+    La final, în dreapta, găsești secțiunea Pornire rapidă. Aceasta afișează șabloanele tale favorite sau, dacă nu ai ales favorite, șabloanele încorporate Deschis și Întunecat. Folosește butonul cu cheie fixă pentru a răsfoi și gestiona șabloanele.
 
   </TabItem>
   <TabItem label="Mobil">
 
-    When opening Butterfly on a mobile device, you will be presented with a screen like this:
-    ![Welcome screen first part](welcome_screen_mobile_1.png)
-    At the top of the screen you will see the release name and a link to the release notes and documentation.
+    Când deschizi Butterfly pe un dispozitiv mobil, vei vedea un ecran asemănător:
+    ![Ecran de întâmpinare, prima parte](welcome_screen_mobile_1.png)
+    În partea de sus vei vedea numele versiunii și un link către notele de lansare și documentație.
 
-    Below those, you can find Quickstart with your favorite templates, or the built-in Light and Dark templates when you have not chosen favorites. Below the templates, you will see your recent files.
+    Mai jos găsești secțiunea Pornire rapidă cu șabloanele tale favorite sau, dacă nu ai ales favorite, cu șabloanele încorporate Deschis și Întunecat. Sub șabloane vei vedea fișierele recente.
 
-    Clicking on the files tab at the bottom will bring you to the file list:
+    Apasă fila Fișiere din partea de jos pentru a deschide lista fișierelor:
     \
-    ![Welcome screen second part](welcome_screen_mobile_2.png)
-    Here, you can do the following operations:
-    * Select the display type (<GridFour className="inline-icon" /> Grid or <List className="inline-icon" /> List)
-    * Reload the file list
-    * Select the [source storage](../storage) of the files
-    * Sort the display order of the files
-    * Add a folder, file, template, or import files by clicking the <Plus className="inline-icon" /> plus sign
-    * Switch to a different directory by typing in the <Folder className="inline-icon" /> Location field
-    * Search for files
+    ![Ecran de întâmpinare, partea a doua](welcome_screen_mobile_2.png)
+    Aici poți efectua următoarele operații:
+    * Alege modul de afișare (<GridFour className="inline-icon" /> Grilă sau <List className="inline-icon" /> Listă)
+    * Reîncarcă lista de fișiere
+    * Alege [sursa de stocare](../storage) a fișierelor
+    * Sortează fișierele
+    * Adaugă un dosar, un fișier sau un șablon ori importă fișiere apăsând semnul plus <Plus className="inline-icon" />
+    * Treci la alt director introducând calea în câmpul <Folder className="inline-icon" /> Locație
+    * Caută fișiere
 
   </TabItem>
 </Tabs>
 
-Once you open a document by selecting a template or an existing file, you will get to the **Document View**.
+După ce deschizi un document alegând un șablon sau un fișier existent, ajungi în **vizualizarea documentului**.
 
-## The Document View
+## Vizualizarea documentului
 
-![Document View](@assets/img/main.png)
+![Vizualizarea documentului](@assets/img/main.png)
 
-You can return from the document view to the document list with the back action of your device. As with the home view, the document display changes based on your device.
+Poți reveni la lista de documente folosind comanda Înapoi a dispozitivului. La fel ca pe ecranul principal, afișarea documentului depinde de dispozitivul tău.
 
-<Tabs syncKey="platform">
-  <TabItem label="Birou">
+<Tabs syncKey="Platformă">
+  <TabItem label="Desktop">
 
-    In the top-left of the screen, you have the file bar:\
-    ![file_bar](document_view_file_bar.png)
+    În stânga sus se află bara de fișiere:\
+    ![Bara de fișiere](document_view_file_bar.png)
 
-    This holds, from left to right:
+    De la stânga la dreapta, aceasta conține:
 
-    * The <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly button, which opens the menu.
-    * The Name field, which displays the name of the note. You can rename the note by typing a new name into the field and saving the note.
-    * The <FloppyDisk className="inline-icon" /> Save button. You can enable auto-saving and optionally disable this button by going to Settings → Behaviors → Autosave.
-    * The <MagnifyingGlass className="inline-icon" /> Search button, which allows you to search for elements within the note.
+    * Butonul <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly, care deschide meniul.
+    * Câmpul Nume, care afișează numele notei. Poți redenumi nota introducând un nume nou în câmp și salvând nota.
+    * Butonul <FloppyDisk className="inline-icon" /> Salvează. Poți activa salvarea automată și, opțional, dezactiva acest buton din Setări → Comportamente → Salvare automată.
+    * Butonul <MagnifyingGlass className="inline-icon" /> Caută, cu care poți găsi elemente în notă.
 
   </TabItem>
   <TabItem label="Mobil">
 
-    At the top of the screen, you have the file bar:\
-    ![file_bar](document_view_file_bar.png)
+    În partea de sus a ecranului se află bara de fișiere:\
+    ![Bara de fișiere](document_view_file_bar.png)
 
-    This holds, from left to right:
+    De la stânga la dreapta, aceasta conține:
 
-    * The <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly button, which opens the menu.
-    * The Name field, which displays the name of the note. You can rename the note by typing a new name into the field and saving the note.
-    * The <FloppyDisk className="inline-icon" /> Save button. You can enable auto-saving and optionally disable this button by going to Settings → Behaviors → Autosave.
-    * The <MagnifyingGlass className="inline-icon" /> Search button, which allows you to search for elements within the note.
+    * Butonul <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly, care deschide meniul.
+    * Câmpul Nume, care afișează numele notei. Poți redenumi nota introducând un nume nou în câmp și salvând nota.
+    * Butonul <FloppyDisk className="inline-icon" /> Salvează. Poți activa salvarea automată și, opțional, dezactiva acest buton din Setări → Comportamente → Salvare automată.
+    * Butonul <MagnifyingGlass className="inline-icon" /> Caută, cu care poți găsi elemente în notă.
 
   </TabItem>
 </Tabs>
 
-### The Toolbar
+### Bara de instrumente
 
-<Tabs syncKey="platform">
-  <TabItem label="Birou">
+<Tabs syncKey="Platformă">
+  <TabItem label="Desktop">
 
-    In the top-right of the screen, you have the toolbar:\
-    ![toolbar](document_view_toolbar.png)
+    În dreapta sus se află bara de instrumente:\
+    ![Bara de instrumente](document_view_toolbar.png)
 
-    By default, this bar has:
+    Implicit, această bară conține:
 
-    * The [<ScribbleLoop className="inline-icon" /> Lasso Select tool](../tools/select)
-    * The [<Pen className="inline-icon" /> Pen tool](../tools/pen)
-    * The [<Path className="inline-icon" /> Path Erase tool](../tools/eraser)
-    * The [<ArrowCounterClockwise className="inline-icon" /> Undo](../tools/undo) and [<ArrowClockwise className="inline-icon" /> Redo](../tools/redo) buttons
-    * The [<Hand className="inline-icon" /> Hand tool](../tools/hand).
+    * [Unealta <ScribbleLoop className="inline-icon" /> Selectare cu lasoul](../tools/select)
+    * [Unealta <Pen className="inline-icon" /> Stilou](../tools/pen)
+    * [Unealta <Path className="inline-icon" /> Radieră de trasee](../tools/eraser)
+    * Butoanele [<ArrowCounterClockwise className="inline-icon" /> Anulează](../tools/undo) și [<ArrowClockwise className="inline-icon" /> Refă](../tools/redo)
+    * [Unealta <Hand className="inline-icon" /> Mână](../tools/hand).
 
-    Then you have the <Plus className="inline-icon" /> button to add elements to the tool bar, the <Wrench className="inline-icon" /> button to configure the document, and finally the <Lock className="inline-icon" /> tool to lock the zoom and/or the position of the screen. If some of the elements on the toolbar are not visible to you, click and drag (or swipe) left or right to reveal further tools.
+    Urmează butonul <Plus className="inline-icon" /> pentru a adăuga elemente în bara de instrumente, butonul <Wrench className="inline-icon" /> pentru configurarea documentului și, la final, unealta <Lock className="inline-icon" /> pentru blocarea zoomului și/sau a poziției ecranului. Dacă nu vezi toate elementele din bara de instrumente, apasă și trage (sau glisează) spre stânga ori spre dreapta pentru a afișa mai multe unelte.
 
   </TabItem>
   <TabItem label="Mobil">
 
-    At the bottom of the screen, you have the toolbar:\
-    ![toolbar](document_view_toolbar.png)
+    În partea de jos a ecranului se află bara de instrumente:\
+    ![Bara de instrumente](document_view_toolbar.png)
 
-    By default, this bar has:
+    Implicit, această bară conține:
 
-    * The [<ScribbleLoop className="inline-icon" /> Lasso Select tool](../tools/select)
-    * The [<Pen className="inline-icon" /> Pen tool](../tools/pen)
-    * The [<Path className="inline-icon" /> Path Erase tool](../tools/eraser)
-    * The [<ArrowCounterClockwise className="inline-icon" /> Undo](../tools/undo) and [<ArrowClockwise className="inline-icon" /> Redo](../tools/redo) buttons
-    * The [<Hand className="inline-icon" /> Hand tool](../tools/hand).
+    * [Unealta <ScribbleLoop className="inline-icon" /> Selectare cu lasoul](../tools/select)
+    * [Unealta <Pen className="inline-icon" /> Stilou](../tools/pen)
+    * [Unealta <Path className="inline-icon" /> Radieră de trasee](../tools/eraser)
+    * Butoanele [<ArrowCounterClockwise className="inline-icon" /> Anulează](../tools/undo) și [<ArrowClockwise className="inline-icon" /> Refă](../tools/redo)
+    * [Unealta <Hand className="inline-icon" /> Mână](../tools/hand).
 
-    Then you have the <Plus className="inline-icon" /> button to add elements to the tool bar, the <Wrench className="inline-icon" /> button to configure the document, and finally the <Lock className="inline-icon" /> tool to lock the zoom and/or the position of the screen. If some of the elements on the toolbar are not visible to you, swipe left or right to reveal further tools.
+    Urmează butonul <Plus className="inline-icon" /> pentru a adăuga elemente în bara de instrumente, butonul <Wrench className="inline-icon" /> pentru configurarea documentului și, la final, unealta <Lock className="inline-icon" /> pentru blocarea zoomului și/sau a poziției ecranului. Dacă nu vezi toate elementele din bara de instrumente, glisează spre stânga sau spre dreapta pentru a afișa mai multe unelte.
 
   </TabItem>
 </Tabs>
 
-#### Customizing the Toolbar \{#customizing-the-toolbar}
+#### Personalizarea barei de instrumente \{#customizing-the-toolbar\}
 
-<Tabs syncKey="platform">
-  <TabItem label="Birou">
+<Tabs syncKey="Platformă">
+  <TabItem label="Desktop">
 
-    To add more tools to the toolbar, click the <Plus className="inline-icon" /> Add button. In the Add menu, you can use the search bar or filters to find the tool you are looking for. For more information, see [Add](../add).
+    Pentru a adăuga unelte în bara de instrumente, fă clic pe butonul <Plus className="inline-icon" /> Adăugare. În meniul Adăugare poți folosi bara de căutare sau filtrele pentru a găsi unealta dorită. Pentru mai multe informații, consultă [Adăugare](../add).
 
-    To reorder the tools on your toolbar, first select a tool and then click-and-drag it to a new position. Some input methods have shortcuts to quickly switch to tools based on their position on the toolbar, which can be [configured](../shortcuts#tool-activators).
+    Pentru a schimba ordinea uneltelor din bară, selectează o unealtă, apoi apasă și trage-o în poziția dorită. Pentru unele metode de introducere poți [configura](../shortcuts#tool-activators) scurtături care activează rapid uneltele în funcție de poziția lor în bară.
 
-    Many tools have a configuration menu, which allows you to change settings about how the tool behaves. To open this menu, first select a tool in the toolbar and then click it again.
+    Multe unelte au un meniu de configurare din care le poți schimba comportamentul. Pentru a deschide meniul, selectează o unealtă din bară, apoi fă clic din nou pe ea.
 
   </TabItem>
   <TabItem label="Mobil">
 
-    To add more tools to the toolbar, tap the <Plus className="inline-icon" /> Add button. In the Add menu, you can use the search bar or filters to find the tool you are looking for. For more information, see [Add](../add).
+    Pentru a adăuga unelte în bara de instrumente, atinge butonul <Plus className="inline-icon" /> Adăugare. În meniul Adăugare poți folosi bara de căutare sau filtrele pentru a găsi unealta dorită. Pentru mai multe informații, consultă [Adăugare](../add).
 
-    To reorder the tools on your toolbar, first select a tool and then long-tap and drag it to a new position. Some input methods have shortcuts to quickly switch to tools based on their position on the toolbar, which can be [configured](../shortcuts#tool-activators).
+    Pentru a schimba ordinea uneltelor din bară, selectează o unealtă, apoi ține apăsat pe ea și trage-o în poziția dorită. Pentru unele metode de introducere poți [configura](../shortcuts#tool-activators) scurtături care activează rapid uneltele în funcție de poziția lor în bară.
 
-    Many tools have a configuration menu, which allows you to change settings about how the tool behaves. To open this menu, first select a tool in the toolbar and then tap it again.
+    Multe unelte au un meniu de configurare din care le poți schimba comportamentul. Pentru a deschide meniul, selectează o unealtă din bară, apoi atinge-o din nou.
 
   </TabItem>
 </Tabs>
 
-## What to do next
+## Pașii următori
 
-* [Add tools and imports](../add/) to customize the toolbar.
-* [Import a document or image](../importing/) into your note.
-* [Organize pages](../pages/) or create [areas](../areas/) within a page.
-* [Export your work](../exporting/) as a Butterfly file, image, SVG, PDF, or Xournal++ file.
+* [Adaugă unelte și opțiuni de import](../add/) pentru a personaliza bara de instrumente.
+* [Importă un document sau o imagine](../importing/) în notă.
+* [Organizează paginile](../pages/) sau creează [zone](../areas/) în cadrul unei pagini.
+* [Exportă ce ai lucrat](../exporting/) ca fișier Butterfly, imagine, SVG, PDF sau fișier Xournal++.

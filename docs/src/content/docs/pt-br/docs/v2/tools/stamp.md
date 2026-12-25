@@ -1,12 +1,12 @@
 ---
-title: Stamp tool
+title: Ferramenta «Carimbo»
 ---
 
-The stamp tool allows you to add components to your canvas.
-Use an existing [pack](../../pack/) or create one with a reusable [component](../../pack/#components).
+A ferramenta Carimbo permite adicionar componentes à tela.
+Use um [pacote](../../pack/) existente ou crie um com um [componente](../../pack/#components) reutilizável.
 
 ## Configuração
 
-| Propriedade | Padrão  | Descrição                                                                                                                                       |
-| ----------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Componente  | Nenhuma | The selected component from a pack to place on the canvas. You can clear the selection in the properties panel. |
+| Propriedade | Padrão  | Descrição                                                                                                                         |
+| ----------- | ------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Componente  | Nenhuma | Componente do pacote selecionado para colocar na tela. Limpe a seleção no painel de propriedades. |

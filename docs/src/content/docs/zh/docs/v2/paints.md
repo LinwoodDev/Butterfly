@@ -1,59 +1,59 @@
 ---
-title: Paints
+title: 描边和填充
 ---
 
-Paint controls how a stroke or fill appears. The [Pen](../tools/pen/), [Shape](../tools/shape/), and [Polygon](../tools/polygon/) tools offer paint settings for their stroke and, where applicable, their fill. Open the tool's properties and choose Solid color, Gradient, Image, or SVG in the paint control.
+绘制设置决定描边或填充的外观。[钢笔](../tools/pen/)、[形状](../tools/shape/)和[多边形](../tools/polygon/)工具均可设置描边的绘制方式，支持填充的工具还可设置填充方式。打开工具属性，在绘制控件中选择纯色、渐变、图片或 SVG。
 
-## Solid color {#solid-color}
+## 纯色 {#solid-color}
 
-Use one color throughout the stroke or fill. Select it with the [color picker](../colors/). A transparent solid color is the initial fill for tools that can enclose an area.
+整条描边或整个填充区域使用同一种颜色。使用[颜色选择器](../colors/)选取颜色。能围出封闭区域的工具默认使用透明纯色填充。
 
-| 属性   | 默认设置                                     | 描述                                                                                                      |
-| ---- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| 颜色   | Black for strokes; transparent for fills | Color of the painted region.                                                            |
-| 不透明度 | 255 for strokes; 0 for fills             | Opacity from transparent (`0`) to opaque (`255`). |
-| Blur | 0                                        | Softens the edge of the painted region.                                                 |
+| 属性   | 默认设置          | 描述                              |
+| ---- | ------------- | ------------------------------- |
+| 颜色   | 描边为黑色，填充为透明   | 绘制区域的颜色。                        |
+| 不透明度 | 描边为 255，填充为 0 | 不透明度，范围从完全透明（`0`）到完全不透明（`255`）。 |
+| 模糊   | 0             | 柔化绘制区域的边缘。                      |
 
 ## 渐变
 
-Blend between color stops using a linear or radial layout. When you switch an existing paint to a gradient, its first stop uses the current color and alpha. The overall **Alpha** slider changes the alpha of every stop; you can also edit stops individually.
+以线性或径向方式在各色标之间渐变。切换到渐变时，第一个色标会沿用当前颜色和 Alpha 值。全局 **Alpha** 滑块可同时调整所有色标的 Alpha 值。也可以单独编辑各个色标。
 
-| 属性   | 默认设置                                                                  | 描述                                                                                                                              |
-| ---- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| 颜色停止 | Black at `0`; white at `1`                                            | Each stop has an offset, color, and alpha value. The offset determines where the color appears. |
-| 不透明度 | 255 for a new opaque stroke; 0 when converted from a transparent fill | Changes the opacity of all stops, from `0` to `255`.                                                            |
-| Blur | `0`                                                                   | Softens the painted edge.                                                                                       |
+| 属性   | 默认设置                      | 描述                                  |
+| ---- | ------------------------- | ----------------------------------- |
+| 颜色停止 | `0` 处为黑色，`1` 处为白色         | 每个色标都有偏移量、颜色和 Alpha 值。偏移量决定颜色出现的位置。 |
+| 不透明度 | 新建不透明描边时为 255，从透明填充转换时为 0 | 调整所有色标的不透明度，范围为 `0` 到 `255`。        |
+| 模糊   | `0`                       | 柔化绘制边缘。                             |
 
-### Linear gradient
+### 线性渐变
 
-The start and end positions define the gradient axis. Coordinates are relative to the painted element: `(0, 0)` is its top left and `(1, 1)` its bottom right.
+起点和终点的位置决定渐变轴。坐标以绘制的元素为参照：左上角为 `(0, 0)`，右下角为 `(1, 1)`。
 
-| 属性 | 默认设置     | 描述                                          |
-| -- | -------- | ------------------------------------------- |
-| 开始 | `(0, 0)` | Start of the gradient axis. |
-| 结束 | `(1, 0)` | End of the gradient axis.   |
+| 属性 | 默认设置     | 描述      |
+| -- | -------- | ------- |
+| 开始 | `(0, 0)` | 渐变轴的起点。 |
+| 结束 | `(1, 0)` | 渐变轴的终点。 |
 
-### Radial gradient
+### 径向渐变
 
-A radial gradient spreads from an inner point toward an outer circle. Positions are relative to the painted element; radii are relative to half the diagonal of its bounds.
+径向渐变从内部的一个点向外圆扩散。位置以绘制的元素为参照，半径以元素边界框对角线长度的一半为基准。
 
-| 属性           | 默认设置                 | 描述                                                                            |
-| ------------ | -------------------- | ----------------------------------------------------------------------------- |
-| 居中           | `(0.5, 0.5)`         | Center of the outer circle, relative to the element bounds.   |
-| Radius       | `0.5`                | Radius of the outer circle.                                   |
-| 协调中心         | Off; uses the center | Enable to move the inner starting point away from the center. |
-| Focal radius | `0`                  | Radius of the inner circle when the focal point is enabled.   |
+| 属性     | 默认设置         | 描述               |
+| ------ | ------------ | ---------------- |
+| 居中     | `(0.5, 0.5)` | 外圆圆心相对于元素边界框的位置。 |
+| Radius | `0.5`        | 外圆半径。            |
+| 协调中心   | 关闭，使用圆心      | 启用后可以将内部起点移出圆心。  |
+| 焦点半径   | `0`          | 启用焦点时的内圆半径。      |
 
-## Image and SVG paint
+## 使用图片和 SVG 绘制
 
-Use an imported raster image or SVG as the paint source. Select **Image** or **SVG**, then use **Import** in the paint controls to choose a file. The source is stored with the document.
+使用导入的位图或 SVG 作为绘制来源。选择**图片**或 **SVG**，然后点击绘制控件中的**导入**来选择文件。源文件会随文档一起保存。
 
-| 属性   | 默认设置   | 描述                                                                                             |
-| ---- | ------ | ---------------------------------------------------------------------------------------------- |
-| 源代码  | 无      | Image or SVG to use in the painted region.                                     |
-| Tint | White  | Color filter. White at full alpha preserves the source colors. |
-| 不透明度 | 255    | Opacity of the tinted source, from `0` to `255`.                               |
-| 缩放   | `0.25` | Size of the source pattern in the painted region.                              |
-| Blur | `0`    | Softens the painted edge.                                                      |
+| 属性   | 默认设置   | 描述                                   |
+| ---- | ------ | ------------------------------------ |
+| 源代码  | 无      | 绘制区域使用的图片或 SVG。                      |
+| 色调   | 白色     | 颜色滤镜。将颜色设为白色并将 Alpha 值调至最大，即可保留原始颜色。 |
+| 不透明度 | 255    | 着色后的图像不透明度，范围为 `0` 到 `255`。          |
+| 缩放   | `0.25` | 源图案在绘制区域中的大小。                        |
+| 模糊   | `0`    | 柔化绘制边缘。                              |
 
-To place an image or SVG as a separate canvas element, see [Importing](../importing/). To cover a rectangular area with a ruled or dotted pattern, use the [Texture tool](../tools/texture/). Page-wide patterns are configured under [Background](../background/).
+要将图片或 SVG 作为单独的元素放置在画布上，请参阅[导入](../importing/)。要在矩形区域铺满横线或点阵图案，请使用[纹理工具](../tools/texture/)。整页图案可在[背景](../background/)中设置。

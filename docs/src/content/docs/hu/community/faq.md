@@ -1,69 +1,69 @@
 ---
-title: Frequently Asked Questions
+title: Gyakori kérdések
 ---
 
-Here are some frequently asked questions.
+Íme néhány gyakran ismételt kérdés.
 
 ## Web
 
-### How do I install the web version?
+### Hogyan telepíthetem a webes verziót?
 
-You can install the web version by clicking on the install button in the title bar.
-After that you can use this app offline.
+A webes verziót a címsorban lévő telepítés gombra kattintva telepítheti.
+Ezután internetkapcsolat nélkül is használhatja az alkalmazást.
 
-### Butterfly does not load on Brave
+### A Butterfly nem töltődik be a Brave böngészőben
 
-Brave Users who have set the 'Block Fingerprinting' Shield setting to Aggressive, need to change it to 'Standard' or just plain 'Block Fingerprinting'.
-Click on the shield icon in the address bar to change the setting.
-Try updating your browser to the latest version.
+Ha a Brave Shields „Block Fingerprinting” beállításánál az „Aggressive” lehetőséget választotta, váltson „Standard” vagy egyszerűen „Block Fingerprinting” módra.
+A beállítás módosításához kattintson a címsorban lévő pajzs ikonra.
+Próbálja meg frissíteni a böngészőt a legújabb verzióra.
 
 ## Mobil
 
-### S-Pen won't be recognized
+### A rendszer nem ismeri fel az S Pent
 
 > [#270](https://github.com/LinwoodDev/Butterfly/issues/270)
 
-See [Stylus support](/docs/v2/stylus-support/) for current behavior and workarounds.
+A jelenlegi működésről és az áthidaló megoldásokról az [Érintőtoll támogatása](/docs/v2/stylus-support/) oldalon olvashat.
 
-I'm using the input provided by the flutter framework.
-This is the issue to track it: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846).
+A Flutter keretrendszer beviteli megoldását használom.
+A probléma itt követhető nyomon: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846).
 
-### Butterfly is slow
+### A Butterfly lassú
 
-Butterfly is optimized every update, but sometimes the problem could be from your device.
+A Butterfly működését minden frissítéssel javítjuk, de néha maga az eszköz okozhatja a problémát.
 
-1. First, turn off your device's power saver mode.
-2. Then, set your screen refresh rate to its highest available (if supported by your device)
+1. Először kapcsolja ki az eszköz energiatakarékos módját.
+2. Ezután állítsa a képernyő frissítési gyakoriságát a legmagasabb elérhető értékre, ha az eszköz támogatja.
 
-This allows Butterfly to refresh faster and feel more responsive.
+Így a Butterfly gyakrabban frissíti a képet, és gyorsabban reagál.
 
-If these steps dont help, please dont hesitate to complain in Matrix (recommended), Discord, or in Github.
+Ha ezek a lépések nem segítenek, jelezze a problémát a Matrixon (ajánlott), a Discordon vagy a GitHubon.
 
-### Butterfly restarts in the background
+### A Butterfly újraindul a háttérben
 
-Disable battery optimization for Butterfly.  
-Battery optimizations prevent apps from running normally in the background to save power.
+Kapcsolja ki a Butterfly akkumulátorhasználatának optimalizálását.
+Az akkumulátor kímélése érdekében az optimalizálás korlátozza az alkalmazások háttérbeli működését.
 
-Samsung, among other brands, usually put heavy battery restrictions on apps that crash frequently or overheat the device.
+Több gyártó, köztük a Samsung, általában szigorúan korlátozza a gyakran összeomló vagy az eszközt túlmelegítő alkalmazások energiafogyasztását.
 
-If you dont know how to disable battery optimization for Butterfly, this website may help: [Dont kill my app!](https://dontkillmyapp.com/)
+Ha nem tudja, hogyan kapcsolja ki a Butterfly akkumulátorhasználatának optimalizálását, ez a webhely segíthet: [Don’t kill my app!](https://dontkillmyapp.com/)
 
-### iOS support
+### iOS-támogatás
 
 > [#244](https://github.com/LinwoodDev/Butterfly/issues/244)
 
-Butterfly is available on iOS as preview. Click [here](https://butterfly.linwood.dev/downloads/ios) to download it. See [here](https://github.com/LinwoodDev/Butterfly/issues/244#issuecomment-1935460878) why it's not available on the App Store.
+A Butterfly előzetes verziója iOS-en is elérhető. A letöltéshez kattintson [ide](https://butterfly.linwood.dev/downloads/ios). [Innen](https://github.com/LinwoodDev/Butterfly/issues/244#issuecomment-1935460878) megtudhatja, miért nem érhető el az App Store-ban.
 
 ## Asztali
 
-### Stylus input are not recognized
+### A rendszer nem érzékeli az érintőtollat
 
 > [#238](https://github.com/LinwoodDev/Butterfly/issues/238)
 
-See [Stylus support](/docs/v2/stylus-support/) for current behavior, settings, and issue links.
+A jelenlegi működést, a beállításokat és a hibajegyek hivatkozásait az [Érintőtoll támogatása](/docs/v2/stylus-support/) oldalon találja.
 
-I'm using the input provided by the flutter framework.
-There are already issues to track it:
+A Flutter keretrendszer beviteli megoldását használom.
+A probléma már követhető a következő hibajegyekben:
 Linux: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
 
-These issues are a bit older. The web version should work fine for now.
+Ezek a problémák valamivel régebbiek. A webes verziónak jelenleg megfelelően kell működnie.

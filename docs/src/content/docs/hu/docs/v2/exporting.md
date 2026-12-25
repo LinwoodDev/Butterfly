@@ -1,33 +1,33 @@
 ---
-title: Exporting
+title: Exportálás
 ---
 
-Use **Export** in the Butterfly menu while a document is open. Pick a Butterfly note format when you want to preserve the note for later editing, or choose an output format to share its appearance with another app.
+Megnyitott dokumentum mellett válassza a Butterfly menü **Exportálás** pontját. Ha később szerkesztené a jegyzetet, válasszon Butterfly-jegyzetformátumot. Ha a megjelenését osztaná meg más alkalmazással, válasszon kimeneti formátumot.
 
-| Format                                     | Use it for                                                                                   |
-| ------------------------------------------ | -------------------------------------------------------------------------------------------- |
-| Packaged file (`.bfly`) | A compact, editable Butterfly note.                                          |
-| Raw file (`.tbfly`)     | An editable, text based Butterfly note that works well with version control. |
-| Kép                                        | A raster picture of the selected view or page.                               |
-| SVG                                        | A vector export of the selected view or page.                                |
-| PDF                                        | One or more pages or areas for printing or sharing.                          |
-| Xournal++                                  | Moving a copy of the note to Xournal++.                                      |
+| Formátum                                    | Felhasználás                                                                                       |
+| ------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| Csomagolt fájl (`.bfly`) | Kis méretű, szerkeszthető Butterfly-jegyzet.                                       |
+| Nyers fájl (`.tbfly`)    | Verziókezeléshez is jól használható, szerkeszthető, szövegalapú Butterfly-jegyzet. |
+| Kép                                         | A kiválasztott nézet vagy oldal raszterképe.                                       |
+| SVG                                         | A kiválasztott nézet vagy oldal vektorgrafikus változata.                          |
+| PDF                                         | Egy vagy több oldal vagy terület nyomtatáshoz vagy megosztáshoz.                   |
+| Xournal++                                   | A jegyzet egy példányának átvitele a Xournal++ alkalmazásba.                       |
 
-See [Storage](../storage/#supported-file-types) for more about Butterfly note files. Image, SVG, PDF, and Xournal++ exports should be treated as output copies rather than substitutes for your editable Butterfly note.
+A Butterfly jegyzetfájljairól a [Tárolás](../storage/#supported-file-types) részben olvashat bővebben. A kép-, SVG-, PDF- és Xournal++-exportokat kimeneti másolatként kezelje, és őrizze meg a szerkeszthető Butterfly-jegyzetet.
 
-## Export an image or SVG {#export-an-image-or-svg}
+## Kép vagy SVG exportálása {#export-an-image-or-svg}
 
-1. Open the Butterfly menu and choose **Export → Image** or **Export → SVG**.
-2. In the preview dialog, select **View** to use the current viewport or **Page** to fit the page content.
-3. Adjust the position, size, scale, rotation, or padding if needed. Image exports also have image specific options.
-4. Choose **Export** to save the file. **Share** is offered on supported platforms.
+1. A Butterfly menüben válassza az **Exportálás → Kép** vagy az **Exportálás → SVG** lehetőséget.
+2. Az előnézeti ablakban a **Nézet** az éppen látható területet használja, az **Oldal** pedig az oldal teljes tartalmát a képbe illeszti.
+3. Szükség szerint módosítsa a helyzetet, méretet, méretarányt, elforgatást vagy belső margókat. Képek exportálásakor képspecifikus beállítások is elérhetők.
+4. A fájl mentéséhez válassza az **Exportálás** lehetőséget. A támogatott platformokon a **Megosztás** is elérhető.
 
-The pin button in this dialog adds an Export action to the document toolbar using the current settings. Selecting that action opens the export dialog again, so you can review it before saving.
+Az ablak rögzítés gombja az aktuális beállításokkal adja hozzá az Exportálás műveletet a dokumentum eszköztárához. A művelet kiválasztásakor ismét megnyílik az exportálási ablak, így mentés előtt ellenőrizheti a beállításokat.
 
-You can also use an [area](../areas/) to define a particular region of the canvas for export.
+Egy [területtel](../areas/) is kijelölheti a vászon exportálandó részét.
 
-## Export a PDF {#export-a-pdf}
+## Exportálás PDF-ként {#export-a-pdf}
 
-Choose **Export → PDF**. The PDF dialog contains a list of areas to export. Add areas from the document, adjust their order and settings, and export the result. You can save the area list as a preset and reuse an existing preset later.
+Válassza ezt: **Exportálás → PDF**. A PDF párbeszédpanel az exportálandó területek listáját tartalmazza. Adjon hozzá területeket a dokumentumból, módosítsa a sorrendjüket és beállításaikat, majd exportálja az eredményt. A területlistát beállításkészletként mentheti, később pedig újra felhasználhatja a mentett készleteket.
 
-PDF export is useful when you need fixed pages from Butterfly's infinite canvas. Set up [areas](../areas/) around the content you want on each output page before exporting.
+A PDF-exportálás akkor hasznos, ha a Butterfly végtelen vásznából rögzített oldalakat szeretne készíteni. Exportálás előtt hozzon létre [területeket](../areas/) az egyes kimeneti oldalakra szánt tartalmak körül.

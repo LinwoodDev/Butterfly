@@ -1,25 +1,25 @@
 ---
-title: Eraser tool
+title: Eina «Esborrador»
 ---
 
-With this tool you can erase the elements on the paper.
+Amb aquesta eina pots esborrar els elements del paper.
 
-## Configuration
+## Configuració
 
-|           Property |     Default    | Descripció                                                                                                                                                                  |
-| -----------------: | :------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|               Mode |     Stroke     | `Stroke` cuts touched portions out of strokes and keeps the remaining fragments. `Path` removes the complete touched path or element.       |
-|   Amplada del traç |        5       | The width of the stroke                                                                                                                                                     |
-|       Erase shapes | Touch anywhere | [Erase shapes mode](#erase-shapes-mode)                                                                                                                                     |
-| Erase all elements |      false     | Enables erasure for all elements (e.g. images and barcodes), except for those discussed in Erase shapes. |
+|                 Propietat |     Per defecte     | Descripció                                                                                                                                                                 |
+| ------------------------: | :-----------------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|                      Mode |         Traç        | `Stroke` retalla les parts dels traços que toques i en conserva els fragments restants. `Path` elimina tot el traçat o element que toques. |
+|          Amplada del traç |          5          | Amplada del traç                                                                                                                                                           |
+|        Esborra les formes | Toca qualsevol punt | [Mode d’esborrament de formes](#erase-shapes-mode)                                                                                                                         |
+| Esborra tots els elements |        false        | Permet esborrar tots els elements, com ara imatges i codis de barres, llevat dels que es descriuen a l’apartat d’esborrament de formes.                    |
 
-### Erase shapes mode {#erase-shapes-mode}
+### Mode d’esborrament de formes {#erase-shapes-mode}
 
-Defines which part of a [shape](../shape) or [polygon](../polygon) needs to be touched for it to be
-erased.
+Determina quina part d’una [forma](../shape) o d’un [polígon](../polygon) cal tocar per
+esborrar-lo.
 
-|                         Mode | Descripció                                                                                  |
-| ---------------------------: | :------------------------------------------------------------------------------------------ |
-|           Don't erase shapes | The eraser will not interact with shapes.                                   |
-|    Erase when touching edges | The shape will be erased when the eraser touches any edge.                  |
-| Erase when touching anywhere | The shape will be erased when the eraser is used anywhere inside the shape. |
+|                            Mode | Descripció                                                                                       |
+| ------------------------------: | :----------------------------------------------------------------------------------------------- |
+|          No esborris les formes | L’esborrador no afecta les formes.                                               |
+|        Esborra en tocar la vora | La forma s’esborra quan l’esborrador en toca qualsevol vora.                     |
+| Esborra en tocar qualsevol punt | La forma s’esborra quan fas servir l’esborrador en qualsevol punt de l’interior. |

@@ -2,58 +2,58 @@
 title: 設定
 ---
 
-Open **Settings** with the gear button on the Home view or from the Butterfly menu in a document. Use the search field to find a setting by name. Many settings pages also have a reset action for returning that section to its defaults.
+ホーム画面の歯車ボタン、またはドキュメント内の Butterfly メニューから **設定** を開きます。検索欄で設定を名前から探せます。多くの設定ページには、そのセクションを初期設定に戻すリセット機能もあります。
 
-## General and Personalization
+## 一般と個人設定
 
-**General** shows the current version and links to release notes, support, source code, and project information. **Personalization** controls the app's theme, design, language, interface density, high contrast mode, and the native title bar where available.
+**一般** には、現在のバージョンと、リリースノート、サポート、ソースコード、プロジェクト情報へのリンクが表示されます。**個人設定** では、アプリのテーマ、デザイン、言語、画面の表示密度、ハイコントラストモード、対応環境でのネイティブタイトルバーを設定できます。
 
-Use **Copy system information** to copy the Butterfly version, available device and operating system details, and reported RAM. **Report a bug** lets you review these details and choose whether to include them in the GitHub form. The **Relevant log output** field includes system details, the current error and stack trace when available, and up to three warnings or errors from the last five minutes. Long entries are shortened. Remove private details from the preview before opening GitHub. The link sends the included details to Linwood and GitHub.
+**システム情報をコピー** を使うと、Butterfly のバージョン、取得できた端末と OS の情報、報告された RAM 容量をコピーできます。**不具合を報告** では、これらの情報を確認し、GitHub のフォームに含めるかどうかを選択できます。**関連するログ出力** 欄には、システム情報、取得できた場合は現在のエラーとスタックトレース、および直近 5 分間の警告またはエラーが最大 3 件含まれます。長い項目は省略して表示されます。 GitHub を開く前に、プレビューから個人情報を削除してください。このリンクを開くと、含めた情報が Linwood と GitHub に送信されます。
 
 ## ビヘイビア
 
-Choose whether Butterfly saves automatically, saves after a delay, keeps a visible Save button, or requires manual saving. If you choose delayed autosave, set the delay here too. You can also choose what opens at startup and whether the app starts in full screen.
+自動保存、一定時間後の保存、保存ボタンの常時表示、手動保存のみのいずれかを選べます。一定時間後に自動保存する場合は、ここで待ち時間も設定します。起動時に開く内容や、全画面で起動するかどうかも選択できます。
 
-The **Document states** page under Behaviors controls which editor state Butterfly remembers between sessions. It can remember the current page, camera position, locks, selected tool, navigator, layers, and areas. These are view and editing preferences; they are separate from the document content itself.
+「動作」の **ドキュメントの状態** ページでは、次回まで保持するエディターの状態を設定できます。現在のページ、カメラ位置、ロック、選択中のツール、ナビゲーター、レイヤー、エリアを記憶できます。これらは表示と編集の設定で、ドキュメントの内容とは別に管理されます。
 
-**Automatic thumbnail framing** chooses how **Update thumbnail on close** captures the last active page. **Whole page content** is the default and fits all visible content into the thumbnail. Choose **Last viewport** to capture the view you left on screen. Automatic updates start enabled for newly created documents; manually capturing a thumbnail disables them for that document.
+**サムネイルの自動フレーミング** では、**閉じるときにサムネイルを更新** で最後に開いていたページをどの範囲まで取り込むかを設定します。既定の **ページの内容全体** では、表示可能な内容がすべてサムネイルに収まります。**最後の表示範囲** を選択すると、閉じたときに画面に表示されていた範囲を取り込みます。新しいドキュメントでは自動更新が有効です。手動でサムネイルを作成すると、そのドキュメントの自動更新は無効になります。
 
-**Collaboration options** sets the default toolbar, page, area, cursor, and live preview behavior for new [collaboration sessions](../collaboration/#collaboration-options).
+**共同作業のオプション** では、新しい[共同作業セッション](../collaboration/#collaboration-options)でのツールバー、ページ、エリア、カーソル、ライブプレビューの既定の動作を設定します。
 
-Other Behavior settings control canvas navigation, rendering, and how imported material is placed. For example, **Spread to pages** affects page based imports, while **Image scale** changes the size used for imported images.
+「動作」のほかの設定では、キャンバスの移動、描画、インポートした素材の配置方法を変更できます。たとえば、**ページに分割** はページ単位のインポートに影響し、**画像の倍率** はインポートする画像のサイズを変更します。
 
 ### 画像キャッシュのサイズ
 
-**Settings → Behaviors → Image cache size** limits how much memory Butterfly uses to cache images **per open document**. A larger cache can make scrolling through image-heavy notes smoother.
+**設定 → 動作 → 画像キャッシュのサイズ** では、Butterfly が **開いているドキュメントごと** に画像のキャッシュに使うメモリ量を制限します。キャッシュを大きくすると、画像の多いノートをより滑らかにスクロールできる場合があります。
 
-By default, **Automatic** chooses a limit based on the RAM your device reports. This can be slightly less than the advertised capacity.
+既定の **自動** では、端末が報告する RAM 容量に応じて上限が決まります。この容量は公称値より少し小さいことがあります。
 
-| Typical device RAM | Reported RAM       | Automatic limit per document |
-| ------------------ | ------------------ | ---------------------------: |
-| 4 GB or less       | Below 5 GiB        |                      128 MiB |
-| 6 GB               | 5 to under 7 GiB   |                      192 MiB |
-| 8 GB               | 7 to under 10 GiB  |                      256 MiB |
-| 12 GB              | 10 to under 14 GiB |                      384 MiB |
-| 16 GB or more      | 14 GiB or more     |                      512 MiB |
+| 端末の一般的な RAM 容量 | 検出された RAM 容量        | ドキュメントごとの自動上限 |
+| -------------- | ------------------- | ------------: |
+| 4 GB 以下        | 5 GiB 未満            |       128 MiB |
+| 6 GB           | 5 GiB 以上 7 GiB 未満   |       192 MiB |
+| 8 GB           | 7 GiB 以上 10 GiB 未満  |       256 MiB |
+| 12 GB          | 10 GiB 以上 14 GiB 未満 |       384 MiB |
+| 16 GB 以上       | 14 GiB 以上           |       512 MiB |
 
-If Butterfly can't detect the device's RAM, it uses 128 MiB.
+端末の RAM 容量を検出できない場合、Butterfly は 128 MiB を使用します。
 
-To set your own limit, drag the slider or enter an exact value in MiB. **Extended range** lets you drag to higher values without changing the current selection. Choose **Automatic** to restore the recommended limit, then select **Save**.
+上限を自分で設定するには、スライダーをドラッグするか、正確な値を MiB 単位で入力します。**範囲を拡張** を有効にすると、現在の選択値を変えずにスライダーの上限を引き上げられます。推奨の上限に戻すには、**自動** を選んでから **保存** を選択します。
 
-## Inputs and View {#inputs-and-view}
+## 入力と表示 {#inputs-and-view}
 
-**Inputs** has separate Mouse, Touch, Keyboard, and Stylus pages. Assign tool activators and document actions, adjust input sensitivity, and use the pointer test to inspect input events. See [Shortcuts](../shortcuts/) and [Stylus support](../stylus-support/) for detailed controls.
+**入力** にはマウス、タッチ、キーボード、スタイラスの各設定ページがあります。ツールを有効にする操作やドキュメント操作を割り当てたり、入力感度を調整したり、ポインターテストで入力イベントを確認したりできます。詳しい操作方法は[ショートカット](../shortcuts/)と[スタイラスのサポート](../stylus-support/)をご覧ください。
 
-**View** changes the layout of the editor: zoom controls, properties panel, toolbar position and size, navigation rail, and navigator previews. Its Home section controls file thumbnails and whether file extensions are shown. These settings affect the interface across documents; the [Utilities camera tab](../utilities/#camera) changes the view of the current document.
+**表示** ではズームコントロール、プロパティパネル、ツールバーの位置とサイズ、ナビゲーションレール、ナビゲーターのプレビューなど、エディターのレイアウトを変更できます。「ホーム」セクションでは、ファイルのサムネイルと拡張子の表示を設定します。これらの設定はすべてのドキュメントの画面に適用されます。現在のドキュメントの表示は[ユーティリティのカメラタブ](../utilities/#camera)で変更できます。
 
-**Camera controls** can be **Temporary on mobile** (the default), **Hidden**, **Temporary**, or **Always**. Temporary controls appear when you zoom or rotate and fade out after five seconds of inactivity. They stay visible while you interact with the controls or edit a value. Temporary on mobile keeps the controls always visible on larger screens. Choose their position, layout, and rotation display separately in View.
+**カメラコントロール** は **モバイルでは一時表示**（既定）、**非表示**、**一時表示**、**常に表示** から選べます。一時表示の場合は、ズームや回転を行うと表示され、操作しない状態が 5 秒続くとフェードアウトします。コントロールの操作中や値の編集中は表示されたままになります。「モバイルでは一時表示」を選択すると、大きな画面ではコントロールが常に表示されます。「表示」では、位置、レイアウト、回転の表示方法を個別に選択できます。
 
-## Data and Connections {#data-and-connections}
+## データと接続 {#data-and-connections}
 
-**Data** contains backup and data directory options, template and pack management, file export, and settings import, export, or reset. Before changing the data directory, see [Storage](../storage/#data-directory) for where Butterfly keeps documents and reusable assets.
+**データ** では、バックアップとデータディレクトリの設定、テンプレートとパックの管理、ファイルのエクスポート、設定のインポート、エクスポート、リセットができます。データディレクトリを変更する前に、[ストレージ](../storage/#data-directory)でドキュメントと再利用可能な素材の保存場所を確認してください。
 
-**Connections** manages external storage on supported native platforms. Add a connection, choose the default connection, or open one to manage it. See [Remote storage](../storage/#remote) for the WebDAV setup steps and offline sync behavior. Connections are unavailable in the web app.
+対応するネイティブアプリでは、**接続** から外部ストレージを管理できます。接続を追加したり、既定の接続を選んだり、既存の接続を開いて管理したりできます。 WebDAV の設定手順とオフライン同期の動作については、[リモートストレージ](../storage/#remote)をご覧ください。ウェブアプリでは接続機能を利用できません。
 
-## Experiments and Logs
+## 試験的機能とログ
 
-**Experiments** contains optional features that may change, including [Collaboration](../collaboration/). **Logs** provides diagnostic information when you need to investigate a problem or report a bug.
+**試験的機能** には、[共同作業](../collaboration/)など、今後変更される可能性のある機能があり、必要に応じて有効にできます。**ログ** では、問題の調査や不具合の報告に役立つ診断情報を確認できます。

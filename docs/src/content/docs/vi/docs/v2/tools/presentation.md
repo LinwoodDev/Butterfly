@@ -2,29 +2,29 @@
 title: Trình chiếu
 ---
 
-The Presentation tool animates the camera across a page. You can move and zoom the view between keyframes, pause at breakpoints, and play the result as a presentation. Add the tool from **Add**, then select it to open the presentation toolbar.
+Công cụ Trình chiếu tạo chuyển động máy ảnh trên trang. Bạn có thể di chuyển và thu phóng khung nhìn giữa các khung hình chính, tạm dừng tại điểm ngắt và phát kết quả dưới dạng bài trình chiếu. Đưa công cụ vào từ mục **Thêm** rồi chọn công cụ để mở thanh công cụ trình chiếu.
 
-## Create an animation
+## Tạo hoạt ảnh
 
-1. Open the animation menu in the presentation toolbar and choose **Create**. Give the animation a name.
-2. Move to a frame on the timeline. Position and zoom the canvas where you want the camera to be at that point.
-3. Open the **Keyframe** menu. Add a camera keyframe to record the current position and zoom. Add more keyframes at later frames to create movement between them.
-4. Use **Play** to preview the animation and **Stop** to return to its start. The timeline and frame field let you jump to a specific frame.
+1. Mở menu hoạt ảnh trên thanh công cụ trình chiếu rồi chọn **Tạo**. Đặt tên cho hoạt ảnh.
+2. Chuyển đến một khung hình trên dòng thời gian. Di chuyển và thu phóng vùng vẽ để đặt máy ảnh vào vị trí mong muốn tại thời điểm đó.
+3. Mở menu **Khung hình chính**. Thêm khung hình chính của máy ảnh để ghi lại vị trí và mức thu phóng hiện tại. Đặt thêm các khung hình chính ở những khung hình sau để tạo chuyển động giữa chúng.
+4. Dùng **Phát** để xem trước hoạt ảnh và **Dừng** để quay về đầu. Dùng dòng thời gian và ô khung hình để chuyển đến một khung hình cụ thể.
 
-The Keyframe menu can also record only **Position** or **Zoom**. A **Breakpoint** pauses playback at that frame. Remove an unwanted key from the same menu after selecting its frame.
+Menu Khung hình chính cũng cho phép chỉ ghi **Vị trí** hoặc **Thu phóng**. **Điểm ngắt** sẽ tạm dừng phát tại khung hình đó. Để xóa một khóa không cần dùng, chọn khung hình tương ứng rồi xóa khóa từ cùng menu.
 
-## Adjust and present
+## Điều chỉnh và trình chiếu
 
-Use the animation menu to duplicate, rename, or delete an animation. The settings menu controls **FPS** (frames per second), the current frame, and the animation's duration. A longer duration gives you more frames to work with; FPS controls playback speed.
+Dùng menu hoạt ảnh để nhân đôi, đổi tên hoặc xóa hoạt ảnh. Menu cài đặt điều chỉnh **FPS** (số khung hình mỗi giây), khung hình hiện tại và thời lượng hoạt ảnh. Thời lượng càng dài, bạn càng có nhiều khung hình để làm việc. FPS quyết định tốc độ phát.
 
-Open the presentation menu and choose **Play** to enter presentation mode. Butterfly shows the available controls before starting and offers a full-screen option. The same menu can export the animation to PDF using its camera positions and breakpoints. For other output formats, see [Exporting](../../exporting/).
+Mở menu trình chiếu và chọn **Phát** để vào chế độ trình chiếu. Butterfly hiển thị các nút điều khiển trước khi bắt đầu và có tùy chọn toàn màn hình. Menu này còn có thể xuất hoạt ảnh thành PDF dựa trên vị trí máy ảnh và điểm ngắt. Xem các định dạng đầu ra khác trong [Xuất dữ liệu](../../exporting/).
 
-## Animation settings
+## Cài đặt hoạt ảnh
 
-Animation settings are available after you select the tool:
+Sau khi chọn công cụ, bạn có thể điều chỉnh các cài đặt hoạt ảnh sau.
 
-| Setting    | Default    | Mô tả                                                                               |
-| ---------- | ---------- | ----------------------------------------------------------------------------------- |
-| Khung/giây | 24         | Frames played each second.                                          |
-| Thời lượng | 250 frames | Total length of the animation timeline.                             |
-| Keyframes  | Không có   | Camera position, zoom, and breakpoints recorded at selected frames. |
+| Cài đặt          | Mặc định       | Mô tả                                                                                                |
+| ---------------- | -------------- | ---------------------------------------------------------------------------------------------------- |
+| Khung/giây       | 24             | Số khung hình phát mỗi giây.                                                         |
+| Thời lượng       | 250 khung hình | Tổng độ dài dòng thời gian của hoạt ảnh.                                             |
+| Khung hình chính | Không có       | Vị trí máy ảnh, mức thu phóng và các điểm ngắt ghi lại tại những khung hình đã chọn. |

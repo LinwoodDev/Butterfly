@@ -2,29 +2,29 @@
 title: Apresentação
 ---
 
-The Presentation tool animates the camera across a page. You can move and zoom the view between keyframes, pause at breakpoints, and play the result as a presentation. Add the tool from **Add**, then select it to open the presentation toolbar.
+A ferramenta Apresentação anima o movimento da câmara pela página. Mova a vista e ajuste o zoom entre fotogramas-chave, faça pausas nos pontos de interrupção e reproduza o resultado como apresentação. Use **Adicionar** para incluir a ferramenta e selecione-a para abrir a barra da apresentação.
 
-## Create an animation
+## Criar uma animação
 
-1. Open the animation menu in the presentation toolbar and choose **Create**. Give the animation a name.
-2. Move to a frame on the timeline. Position and zoom the canvas where you want the camera to be at that point.
-3. Open the **Keyframe** menu. Add a camera keyframe to record the current position and zoom. Add more keyframes at later frames to create movement between them.
-4. Use **Play** to preview the animation and **Stop** to return to its start. The timeline and frame field let you jump to a specific frame.
+1. Abra o menu de animação na barra da apresentação e escolha **Criar**. Dê um nome à animação.
+2. Vá para um fotograma na linha do tempo. Ajuste a posição e o zoom da tela para enquadrar a vista desejada nesse momento.
+3. Abra o menu **Fotograma-chave**. Adicione um fotograma-chave da câmara para registar a posição e o zoom atuais. Adicione mais fotogramas-chave adiante na linha do tempo para criar movimento entre eles.
+4. Use **Reproduzir** para pré-visualizar a animação e **Parar** para voltar ao início. Use a linha do tempo ou o campo de fotograma para ir até um fotograma específico.
 
-The Keyframe menu can also record only **Position** or **Zoom**. A **Breakpoint** pauses playback at that frame. Remove an unwanted key from the same menu after selecting its frame.
+O menu Fotograma-chave permite registar apenas a **Posição** ou o **Zoom**. Um **Ponto de interrupção** pausa a reprodução nesse fotograma. Selecione o fotograma e remova a chave indesejada no mesmo menu.
 
-## Adjust and present
+## Ajustar e apresentar
 
-Use the animation menu to duplicate, rename, or delete an animation. The settings menu controls **FPS** (frames per second), the current frame, and the animation's duration. A longer duration gives you more frames to work with; FPS controls playback speed.
+No menu de animação, pode duplicar, mudar o nome ou eliminar uma animação. O menu de definições controla os **FPS** (fotogramas por segundo), o fotograma atual e a duração da animação. Uma duração maior permite usar mais fotogramas. Os FPS controlam a velocidade de reprodução.
 
-Open the presentation menu and choose **Play** to enter presentation mode. Butterfly shows the available controls before starting and offers a full-screen option. The same menu can export the animation to PDF using its camera positions and breakpoints. For other output formats, see [Exporting](../../exporting/).
+Abra o menu da apresentação e escolha **Reproduzir** para entrar no modo de apresentação. Antes de começar, o Butterfly mostra os controlos disponíveis e oferece a opção de ecrã inteiro. O mesmo menu permite exportar a animação para PDF com as posições da câmara e os pontos de interrupção. Para outros formatos de saída, consulte [Exportação](../../exporting/).
 
-## Animation settings
+## Definições da animação
 
-Animation settings are available after you select the tool:
+Ao selecionar a ferramenta, ficam disponíveis as definições de animação:
 
-| Setting   | Padrão     | Descrição                                                                           |
-| --------- | ---------- | ----------------------------------------------------------------------------------- |
-| FPS       | 24         | Frames played each second.                                          |
-| Duração   | 250 frames | Total length of the animation timeline.                             |
-| Keyframes | Nenhuma    | Camera position, zoom, and breakpoints recorded at selected frames. |
+| Definição        | Padrão         | Descrição                                                                                               |
+| ---------------- | -------------- | ------------------------------------------------------------------------------------------------------- |
+| FPS              | 24             | Fotogramas reproduzidos por segundo.                                                    |
+| Duração          | 250 fotogramas | Duração total da linha do tempo da animação.                                            |
+| Fotogramas-chave | Nenhuma        | Posição da câmara, zoom e pontos de interrupção registados nos fotogramas selecionados. |

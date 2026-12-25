@@ -1,59 +1,59 @@
 ---
-title: Paints
+title: 페인트
 ---
 
-Paint controls how a stroke or fill appears. The [Pen](../tools/pen/), [Shape](../tools/shape/), and [Polygon](../tools/polygon/) tools offer paint settings for their stroke and, where applicable, their fill. Open the tool's properties and choose Solid color, Gradient, Image, or SVG in the paint control.
+페인트로 획이나 채우기의 모양을 지정합니다. [펜](../tools/pen/), [도형](../tools/shape/), [다각형](../tools/polygon/) 도구에는 획의 페인트 설정이 있으며, 채우기를 지원하는 경우 채우기 페인트도 설정할 수 있습니다. 도구 속성을 열고 페인트 설정에서 단색, 그라데이션, 이미지 또는 SVG를 선택하세요.
 
-## Solid color {#solid-color}
+## 단색 {#solid-color}
 
-Use one color throughout the stroke or fill. Select it with the [color picker](../colors/). A transparent solid color is the initial fill for tools that can enclose an area.
+획이나 채우기 전체에 한 가지 색상을 사용합니다. [색상 선택기](../colors/)로 색상을 선택하세요. 영역을 둘러쌀 수 있는 도구의 초기 채우기는 투명한 단색입니다.
 
-| Property | Default                                  | 설명                                                                                                      |
-| -------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| Color    | Black for strokes; transparent for fills | Color of the painted region.                                                            |
-| 알파       | 255 for strokes; 0 for fills             | Opacity from transparent (`0`) to opaque (`255`). |
-| Blur     | 0                                        | Softens the edge of the painted region.                                                 |
+| 속성 | 기본값             | 설명                                                                                     |
+| -- | --------------- | -------------------------------------------------------------------------------------- |
+| 색상 | 획은 검은색, 채우기는 투명 | 칠한 영역의 색상입니다.                                                          |
+| 알파 | 획은 255, 채우기는 0  | 투명(`0`)부터 불투명(`255`)까지의 불투명도입니다. |
+| 흐림 | 0               | 칠한 영역의 가장자리를 부드럽게 합니다.                                                 |
 
-## Gradient
+## 그라디언트
 
-Blend between color stops using a linear or radial layout. When you switch an existing paint to a gradient, its first stop uses the current color and alpha. The overall **Alpha** slider changes the alpha of every stop; you can also edit stops individually.
+선형 또는 방사형 배치로 색상 기준점 사이의 색을 혼합합니다. 기존 페인트를 그라데이션으로 전환하면 첫 번째 기준점에 현재 색상과 알파값이 적용됩니다. 전체 **알파** 슬라이더로 모든 기준점의 알파값을 변경할 수 있으며 기준점마다 개별적으로 편집할 수도 있습니다.
 
-| Property    | Default                                                               | 설명                                                                                                                              |
-| ----------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Color stops | Black at `0`; white at `1`                                            | Each stop has an offset, color, and alpha value. The offset determines where the color appears. |
-| 알파          | 255 for a new opaque stroke; 0 when converted from a transparent fill | Changes the opacity of all stops, from `0` to `255`.                                                            |
-| Blur        | `0`                                                                   | Softens the painted edge.                                                                                       |
+| 속성     | 기본값                               | 설명                                                                                     |
+| ------ | --------------------------------- | -------------------------------------------------------------------------------------- |
+| 색상 기준점 | `0`에서 검은색, `1`에서 흰색               | 각 기준점에는 오프셋, 색상, 알파값이 있습니다. 오프셋은 해당 색상이 나타날 위치를 결정합니다. |
+| 알파     | 새 불투명 획은 255, 투명한 채우기에서 변환한 경우는 0 | 모든 기준점의 불투명도를 `0`부터 `255`까지 변경합니다.                                     |
+| 흐림     | `0`                               | 칠한 가장자리를 부드럽게 합니다.                                                     |
 
-### Linear gradient
+### 선형 그라디언트
 
-The start and end positions define the gradient axis. Coordinates are relative to the painted element: `(0, 0)` is its top left and `(1, 1)` its bottom right.
+시작 위치와 끝 위치가 그라데이션 축을 정의합니다. 좌표는 칠한 요소를 기준으로 합니다. `(0, 0)`은 왼쪽 위, `(1, 1)`은 오른쪽 아래입니다.
 
-| Property | Default  | 설명                                          |
-| -------- | -------- | ------------------------------------------- |
-| 시작       | `(0, 0)` | Start of the gradient axis. |
-| End      | `(1, 0)` | End of the gradient axis.   |
+| 속성 | 기본값      | 설명                               |
+| -- | -------- | -------------------------------- |
+| 시작 | `(0, 0)` | 그라데이션 축의 시작점입니다. |
+| 끝  | `(1, 0)` | 그라데이션 축의 끝점입니다.  |
 
-### Radial gradient
+### 방사형 그라디언트
 
-A radial gradient spreads from an inner point toward an outer circle. Positions are relative to the painted element; radii are relative to half the diagonal of its bounds.
+방사형 그라데이션은 안쪽 점에서 바깥 원을 향해 퍼집니다. 위치는 칠한 요소를 기준으로 하고 반지름은 요소 경계 상자의 대각선 길이의 절반을 기준으로 합니다.
 
-| Property     | Default              | 설명                                                                            |
-| ------------ | -------------------- | ----------------------------------------------------------------------------- |
-| 가운데          | `(0.5, 0.5)`         | Center of the outer circle, relative to the element bounds.   |
-| Radius       | `0.5`                | Radius of the outer circle.                                   |
-| Focal point  | Off; uses the center | Enable to move the inner starting point away from the center. |
-| Focal radius | `0`                  | Radius of the inner circle when the focal point is enabled.   |
+| 속성     | 기본값          | 설명                                                      |
+| ------ | ------------ | ------------------------------------------------------- |
+| 가운데    | `(0.5, 0.5)` | 요소 경계를 기준으로 한 바깥 원의 중심입니다.              |
+| 반지름    | `0.5`        | 바깥 원의 반지름입니다.                           |
+| 초점     | 끄기, 중심 사용    | 이 옵션을 켜면 안쪽 시작점을 중심에서 다른 위치로 옮길 수 있습니다. |
+| 초점 반지름 | `0`          | 초점을 활성화했을 때의 안쪽 원 반지름입니다.               |
 
-## Image and SVG paint
+## 이미지 및 SVG 페인트
 
-Use an imported raster image or SVG as the paint source. Select **Image** or **SVG**, then use **Import** in the paint controls to choose a file. The source is stored with the document.
+가져온 래스터 이미지나 SVG를 페인트 소스로 사용합니다. **이미지** 또는 **SVG**를 선택한 후 페인트 설정의 **가져오기**에서 파일을 선택하세요. 소스는 문서와 함께 저장됩니다.
 
-| Property | Default | 설명                                                                                             |
-| -------- | ------- | ---------------------------------------------------------------------------------------------- |
-| 소스       | 없음      | Image or SVG to use in the painted region.                                     |
-| Tint     | White   | Color filter. White at full alpha preserves the source colors. |
-| 알파       | 255     | Opacity of the tinted source, from `0` to `255`.                               |
-| 배율       | `0.25`  | Size of the source pattern in the painted region.                              |
-| Blur     | `0`     | Softens the painted edge.                                                      |
+| 속성 | 기본값    | 설명                                                                       |
+| -- | ------ | ------------------------------------------------------------------------ |
+| 소스 | 없음     | 칠한 영역에 사용할 이미지 또는 SVG입니다.                                |
+| 색조 | 흰색     | 색상 필터입니다. 흰색과 최대 알파값을 사용하면 원본 색상이 유지됩니다. |
+| 알파 | 255    | 색조를 적용한 소스의 불투명도로, `0`부터 `255`까지 지정합니다.                  |
+| 배율 | `0.25` | 칠한 영역에서 원본 패턴의 크기입니다.                                    |
+| 흐림 | `0`    | 칠한 가장자리를 부드럽게 합니다.                                       |
 
-To place an image or SVG as a separate canvas element, see [Importing](../importing/). To cover a rectangular area with a ruled or dotted pattern, use the [Texture tool](../tools/texture/). Page-wide patterns are configured under [Background](../background/).
+이미지나 SVG를 별도의 캔버스 요소로 배치하는 방법은 [가져오기](../importing/)를 참고하세요. 사각형 영역을 줄무늬나 점무늬 패턴으로 채우려면 [질감 도구](../tools/texture/)를 사용하세요. 페이지 전체의 패턴은 [배경](../background/)에서 설정합니다.

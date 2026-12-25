@@ -1,11 +1,11 @@
 ---
-title: Spacer tool
+title: Nástroj «Mezera»
 ---
 
-With this tool you can add space between elements by dragging where you want to add space. Note that [Areas](../../areas) are not affected by this tool. Only their content is.
+Přetažením v požadovaném místě vložíte mezeru mezi prvky. Nástroj nemění samotné [oblasti](../../areas). Ovlivní jen jejich obsah.
 
 ## Konfigurace
 
-| Majetek | Výchozí      | Popis                                                                          |
-| ------- | ------------ | ------------------------------------------------------------------------------ |
-| Směr    | Horizontální | Choose whether the tool adds space horizontally or vertically. |
+| Majetek | Výchozí      | Popis                                                                     |
+| ------- | ------------ | ------------------------------------------------------------------------- |
+| Směr    | Horizontální | Vyberte, zda nástroj přidá mezeru vodorovně, nebo svisle. |

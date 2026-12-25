@@ -26,163 +26,163 @@ import logo from "/public/img/logo.svg";
 
 ---
 
-> Welcome to Butterfly, the open-source note app.
+> Вітаємо в Butterfly — застосунку для нотаток із відкритим кодом.
 
-Butterfly is a note-taking app that aims for a unified experience across all platforms. It provides a simple UI with powerful customization.
+Butterfly — застосунок для нотаток, створений для однаково зручної роботи на всіх платформах. Він має простий інтерфейс із широкими можливостями налаштування.
 
 ## Початок роботи
 
-> You can use the sidebar to navigate quickly through this wiki.
+> Бічна панель допоможе швидко знайти потрібне в цій вікі.
 
-To start working on the app, you have two options:
+Є два способи почати роботу із застосунком:
 
-1. [Download](/downloads) the app version that is appropriate for your platform. Butterfly can run on most mobile, desktop, and web platforms.
-2. Use the [web version](https://web.butterfly.linwood.dev) if you cannot find your platform or if you don't want to install the app. See [here](../storage#web) for information about file storage on the web version.
+1. [Завантажте](/downloads) версію застосунку для вашої платформи. Butterfly працює на більшості мобільних і настільних платформ та у браузерах.
+2. Скористайтеся [вебверсією](https://web.butterfly.linwood.dev), якщо не знайшли своєї платформи або не хочете встановлювати застосунок. Про зберігання файлів у вебверсії читайте [тут](../storage#web).
 
-> Once you open the app, continue reading.
+> Відкрийте застосунок і читайте далі.
 
-## The Home View
+## Головний екран
 
-<Tabs syncKey="platform">
+<Tabs syncKey="Платформа">
   <TabItem label="Стільниця">
 
-    ![Welcome screen](@assets/img/main.png)
-    The top of the screen holds the update banner, a link to this documentation, and the <Gear className="inline-icon" /> Settings button. Finally, to the right of the <Gear className="inline-icon" /> Settings button, you have a drop-down menu for controlling when the update banner will appear (always/never/on updates).
+    ![Екран привітання](@assets/img/main.png)
+    Угорі екрана є банер оновлення, посилання на цю документацію й кнопка <Gear className="inline-icon" /> «Налаштування». Праворуч від кнопки <Gear className="inline-icon" /> «Налаштування» є розкривне меню, де можна вибрати, коли показувати банер оновлення (завжди, ніколи чи за наявності оновлень).
 
-    The Files section is the main area to the left. Here, you can do the following operations:
-    * Select the display type (<GridFour className="inline-icon" /> Grid or <List className="inline-icon" /> List)
-    * Select the [source storage](../storage) of the files
-    * Sort the display order of the files
-    * Add a folder, file, template, or import files by clicking the <Plus className="inline-icon" /> plus sign
-    * Switch to a different directory by typing in the <Folder className="inline-icon" /> Location field
-    * Search for files
+    Основну ділянку ліворуч займає розділ «Файли». Тут можна виконати такі дії:
+    * Вибрати тип відображення (<GridFour className="inline-icon" /> сітка або <List className="inline-icon" /> список)
+    * Вибрати [сховище](../storage) файлів
+    * Упорядкувати файли
+    * Додати папку, файл чи шаблон або імпортувати файли, натиснувши <Plus className="inline-icon" /> плюс
+    * Перейти до іншого каталогу, увівши шлях у полі <Folder className="inline-icon" /> «Розташування»
+    * Знайти файли
 
-    Finally, to the right, you have Quickstart. It shows your favorite templates, or the built-in Light and Dark templates when you have not chosen favorites. Use its wrench button to browse and manage templates.
+    Нарешті, праворуч є розділ «Швидкий старт». У ньому показано улюблені шаблони, а якщо ви їх не вибрали — вбудовані шаблони «Світлий» і «Темний». Щоб переглядати шаблони й керувати ними, натисніть кнопку з гайковим ключем.
 
   </TabItem>
   <TabItem label="Мобільний">
 
-    When opening Butterfly on a mobile device, you will be presented with a screen like this:
-    ![Welcome screen first part](welcome_screen_mobile_1.png)
-    At the top of the screen you will see the release name and a link to the release notes and documentation.
+    Коли ви відкриєте Butterfly на мобільному пристрої, побачите такий екран:
+    ![Перша частина екрана привітання](welcome_screen_mobile_1.png)
+    Угорі екрана є назва випуску й посилання на примітки до нього та документацію.
 
-    Below those, you can find Quickstart with your favorite templates, or the built-in Light and Dark templates when you have not chosen favorites. Below the templates, you will see your recent files.
+    Нижче розташовано розділ «Швидкий старт» з улюбленими шаблонами або вбудованими шаблонами «Світлий» і «Темний», якщо улюблених немає. Під шаблонами ви побачите останні файли.
 
-    Clicking on the files tab at the bottom will bring you to the file list:
+    Натисніть вкладку файлів унизу, щоб перейти до списку файлів:
     \
-    ![Welcome screen second part](welcome_screen_mobile_2.png)
-    Here, you can do the following operations:
-    * Select the display type (<GridFour className="inline-icon" /> Grid or <List className="inline-icon" /> List)
-    * Reload the file list
-    * Select the [source storage](../storage) of the files
-    * Sort the display order of the files
-    * Add a folder, file, template, or import files by clicking the <Plus className="inline-icon" /> plus sign
-    * Switch to a different directory by typing in the <Folder className="inline-icon" /> Location field
-    * Search for files
+    ![Друга частина екрана привітання](welcome_screen_mobile_2.png)
+    Тут можна виконати такі дії:
+    * Вибрати тип відображення (<GridFour className="inline-icon" /> сітка або <List className="inline-icon" /> список)
+    * Оновити список файлів
+    * Вибрати [сховище](../storage) файлів
+    * Упорядкувати файли
+    * Додати папку, файл чи шаблон або імпортувати файли, натиснувши <Plus className="inline-icon" /> плюс
+    * Перейти до іншого каталогу, увівши шлях у полі <Folder className="inline-icon" /> «Розташування»
+    * Знайти файли
 
   </TabItem>
 </Tabs>
 
-Once you open a document by selecting a template or an existing file, you will get to the **Document View**.
+Коли ви відкриєте документ, вибравши шаблон або наявний файл, з’явиться **вікно документа**.
 
-## The Document View
+## Перегляд документа
 
-![Document View](@assets/img/main.png)
+![Перегляд документа](@assets/img/main.png)
 
-You can return from the document view to the document list with the back action of your device. As with the home view, the document display changes based on your device.
+З вікна документа можна повернутися до списку документів за допомогою дії «Назад» на пристрої. Як і домашній екран, вигляд документа залежить від вашого пристрою.
 
-<Tabs syncKey="platform">
+<Tabs syncKey="Платформа">
   <TabItem label="Стільниця">
 
-    In the top-left of the screen, you have the file bar:\
-    ![file_bar](document_view_file_bar.png)
+    У верхньому лівому куті екрана є панель файлу:\
+    ![Панель файлу](document_view_file_bar.png)
 
-    This holds, from left to right:
+    На ній зліва направо розташовано:
 
-    * The <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly button, which opens the menu.
-    * The Name field, which displays the name of the note. You can rename the note by typing a new name into the field and saving the note.
-    * The <FloppyDisk className="inline-icon" /> Save button. You can enable auto-saving and optionally disable this button by going to Settings → Behaviors → Autosave.
-    * The <MagnifyingGlass className="inline-icon" /> Search button, which allows you to search for elements within the note.
+    * Кнопку <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly, яка відкриває меню.
+    * Поле «Назва», що показує назву нотатки. Щоб перейменувати нотатку, введіть нову назву в полі й збережіть нотатку.
+    * Кнопку <FloppyDisk className="inline-icon" /> «Зберегти». У розділі Налаштування → Поведінка → Автозбереження можна ввімкнути автоматичне збереження й за бажанням вимкнути цю кнопку.
+    * Кнопку <MagnifyingGlass className="inline-icon" /> «Пошук», яка дає змогу шукати елементи в нотатці.
 
   </TabItem>
   <TabItem label="Мобільний">
 
-    At the top of the screen, you have the file bar:\
-    ![file_bar](document_view_file_bar.png)
+    Угорі екрана є панель файлу:\
+    ![Панель файлу](document_view_file_bar.png)
 
-    This holds, from left to right:
+    На ній зліва направо розташовано:
 
-    * The <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly button, which opens the menu.
-    * The Name field, which displays the name of the note. You can rename the note by typing a new name into the field and saving the note.
-    * The <FloppyDisk className="inline-icon" /> Save button. You can enable auto-saving and optionally disable this button by going to Settings → Behaviors → Autosave.
-    * The <MagnifyingGlass className="inline-icon" /> Search button, which allows you to search for elements within the note.
+    * Кнопку <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly, яка відкриває меню.
+    * Поле «Назва», що показує назву нотатки. Щоб перейменувати нотатку, введіть нову назву в полі й збережіть нотатку.
+    * Кнопку <FloppyDisk className="inline-icon" /> «Зберегти». У розділі Налаштування → Поведінка → Автозбереження можна ввімкнути автоматичне збереження й за бажанням вимкнути цю кнопку.
+    * Кнопку <MagnifyingGlass className="inline-icon" /> «Пошук», яка дає змогу шукати елементи в нотатці.
 
   </TabItem>
 </Tabs>
 
-### The Toolbar
+### Панель інструментів
 
-<Tabs syncKey="platform">
+<Tabs syncKey="Платформа">
   <TabItem label="Стільниця">
 
-    In the top-right of the screen, you have the toolbar:\
-    ![toolbar](document_view_toolbar.png)
+    У верхньому правому куті екрана є панель інструментів:\
+    ![Панель інструментів](document_view_toolbar.png)
 
-    By default, this bar has:
+    Типово на цій панелі є:
 
-    * The [<ScribbleLoop className="inline-icon" /> Lasso Select tool](../tools/select)
-    * The [<Pen className="inline-icon" /> Pen tool](../tools/pen)
-    * The [<Path className="inline-icon" /> Path Erase tool](../tools/eraser)
-    * The [<ArrowCounterClockwise className="inline-icon" /> Undo](../tools/undo) and [<ArrowClockwise className="inline-icon" /> Redo](../tools/redo) buttons
-    * The [<Hand className="inline-icon" /> Hand tool](../tools/hand).
+    * [<ScribbleLoop className="inline-icon" /> Інструмент виділення ласо](../tools/select)
+    * [<Pen className="inline-icon" /> Інструмент «Ручка»](../tools/pen)
+    * [<Path className="inline-icon" /> Гумка для цілих штрихів](../tools/eraser)
+    * Кнопки [<ArrowCounterClockwise className="inline-icon" /> «Скасувати»](../tools/undo) і [<ArrowClockwise className="inline-icon" /> «Повторити дію»](../tools/redo)
+    * [<Hand className="inline-icon" /> Інструмент «Рука»](../tools/hand).
 
-    Then you have the <Plus className="inline-icon" /> button to add elements to the tool bar, the <Wrench className="inline-icon" /> button to configure the document, and finally the <Lock className="inline-icon" /> tool to lock the zoom and/or the position of the screen. If some of the elements on the toolbar are not visible to you, click and drag (or swipe) left or right to reveal further tools.
+    Далі розташовано кнопку <Plus className="inline-icon" /> для додавання елементів на панель, кнопку <Wrench className="inline-icon" /> для налаштування документа й інструмент <Lock className="inline-icon" /> для блокування масштабу, положення екрана або обох параметрів. Якщо видно не всі елементи панелі, перетягніть її мишею або проведіть пальцем ліворуч чи праворуч, щоб побачити інші інструменти.
 
   </TabItem>
   <TabItem label="Мобільний">
 
-    At the bottom of the screen, you have the toolbar:\
-    ![toolbar](document_view_toolbar.png)
+    Внизу екрана є панель інструментів:\
+    ![Панель інструментів](document_view_toolbar.png)
 
-    By default, this bar has:
+    Типово на цій панелі є:
 
-    * The [<ScribbleLoop className="inline-icon" /> Lasso Select tool](../tools/select)
-    * The [<Pen className="inline-icon" /> Pen tool](../tools/pen)
-    * The [<Path className="inline-icon" /> Path Erase tool](../tools/eraser)
-    * The [<ArrowCounterClockwise className="inline-icon" /> Undo](../tools/undo) and [<ArrowClockwise className="inline-icon" /> Redo](../tools/redo) buttons
-    * The [<Hand className="inline-icon" /> Hand tool](../tools/hand).
+    * [<ScribbleLoop className="inline-icon" /> Інструмент виділення ласо](../tools/select)
+    * [<Pen className="inline-icon" /> Інструмент «Ручка»](../tools/pen)
+    * [<Path className="inline-icon" /> Гумка для цілих штрихів](../tools/eraser)
+    * Кнопки [<ArrowCounterClockwise className="inline-icon" /> «Скасувати»](../tools/undo) і [<ArrowClockwise className="inline-icon" /> «Повторити дію»](../tools/redo)
+    * [<Hand className="inline-icon" /> Інструмент «Рука»](../tools/hand).
 
-    Then you have the <Plus className="inline-icon" /> button to add elements to the tool bar, the <Wrench className="inline-icon" /> button to configure the document, and finally the <Lock className="inline-icon" /> tool to lock the zoom and/or the position of the screen. If some of the elements on the toolbar are not visible to you, swipe left or right to reveal further tools.
+    Далі розташовано кнопку <Plus className="inline-icon" /> для додавання елементів на панель, кнопку <Wrench className="inline-icon" /> для налаштування документа й інструмент <Lock className="inline-icon" /> для блокування масштабу, положення екрана або обох параметрів. Якщо видно не всі елементи панелі, проведіть пальцем ліворуч чи праворуч, щоб побачити інші інструменти.
 
   </TabItem>
 </Tabs>
 
-#### Customizing the Toolbar \{#customizing-the-toolbar}
+#### Налаштування панелі інструментів \{#customizing-the-toolbar\}
 
-<Tabs syncKey="platform">
+<Tabs syncKey="Платформа">
   <TabItem label="Стільниця">
 
-    To add more tools to the toolbar, click the <Plus className="inline-icon" /> Add button. In the Add menu, you can use the search bar or filters to find the tool you are looking for. For more information, see [Add](../add).
+    Щоб додати на панель інші інструменти, клацніть кнопку <Plus className="inline-icon" /> «Додати». У меню «Додати» можна знайти потрібний інструмент за допомогою поля пошуку чи фільтрів. Докладніше див. [Додати](../add).
 
-    To reorder the tools on your toolbar, first select a tool and then click-and-drag it to a new position. Some input methods have shortcuts to quickly switch to tools based on their position on the toolbar, which can be [configured](../shortcuts#tool-activators).
+    Щоб змінити порядок інструментів на панелі, спочатку виберіть інструмент, потім натисніть і перетягніть його на нове місце. Для деяких способів введення можна [налаштувати скорочення](../shortcuts#tool-activators), щоб швидко вибирати інструменти за їхнім розташуванням на панелі.
 
-    Many tools have a configuration menu, which allows you to change settings about how the tool behaves. To open this menu, first select a tool in the toolbar and then click it again.
+    У багатьох інструментів є меню налаштувань, яке дає змогу змінювати їхню поведінку. Щоб відкрити це меню, виберіть інструмент на панелі й клацніть його ще раз.
 
   </TabItem>
   <TabItem label="Мобільний">
 
-    To add more tools to the toolbar, tap the <Plus className="inline-icon" /> Add button. In the Add menu, you can use the search bar or filters to find the tool you are looking for. For more information, see [Add](../add).
+    Щоб додати на панель інші інструменти, торкніться кнопки <Plus className="inline-icon" /> «Додати». У меню «Додати» можна знайти потрібний інструмент за допомогою поля пошуку чи фільтрів. Докладніше див. [Додати](../add).
 
-    To reorder the tools on your toolbar, first select a tool and then long-tap and drag it to a new position. Some input methods have shortcuts to quickly switch to tools based on their position on the toolbar, which can be [configured](../shortcuts#tool-activators).
+    Щоб змінити порядок інструментів на панелі, спочатку виберіть інструмент, потім торкніться його й, утримуючи палець, перетягніть на нове місце. Для деяких способів введення можна [налаштувати скорочення](../shortcuts#tool-activators), щоб швидко вибирати інструменти за їхнім розташуванням на панелі.
 
-    Many tools have a configuration menu, which allows you to change settings about how the tool behaves. To open this menu, first select a tool in the toolbar and then tap it again.
+    У багатьох інструментів є меню налаштувань, яке дає змогу змінювати їхню поведінку. Щоб відкрити це меню, виберіть інструмент на панелі й торкніться його ще раз.
 
   </TabItem>
 </Tabs>
 
-## What to do next
+## Наступні кроки
 
-* [Add tools and imports](../add/) to customize the toolbar.
-* [Import a document or image](../importing/) into your note.
-* [Organize pages](../pages/) or create [areas](../areas/) within a page.
-* [Export your work](../exporting/) as a Butterfly file, image, SVG, PDF, or Xournal++ file.
+* [Додайте інструменти й способи імпорту](../add/), щоб налаштувати панель.
+* [Імпортуйте документ або зображення](../importing/) в нотатку.
+* [Упорядкуйте сторінки](../pages/) або створіть [області](../areas/) на сторінці.
+* [Експортуйте свою роботу](../exporting/) як файл Butterfly, зображення, SVG, PDF або файл Xournal++.

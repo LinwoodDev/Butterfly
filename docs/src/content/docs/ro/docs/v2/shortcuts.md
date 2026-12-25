@@ -2,210 +2,235 @@
 title: Scurtături
 ---
 
-Shortcuts are a way to map specific inputs to an action that influences the editor.
+Scurtăturile îți permit să asociezi unei comenzi de intrare o acțiune în editor.
 
-## Configure shortcuts {#configure}
+## Configurarea comenzilor rapide {#configure}
 
-To begin, go to `Settings` → `Inputs` and then select the input method you want to configure, such
-as `Mouse`, `Touch`, `Keyboard` or `Stylus`. You will be presented with a list of configurable inputs
-and the actions they are currently mapped to.
+Pentru început, mergi la `Settings` → `Inputs` și selectează metoda de introducere pe care vrei să o configurezi, de exemplu
+`Mouse`, `Touch`, `Keyboard` sau `Stylus`. Vei vedea lista comenzilor pe care le poți configura
+și acțiunile asociate în prezent fiecăreia.
 
-These actions are divided into [tool activators](#tool-activators)
-and [document actions](#document-actions).
+Acțiunile se împart în [comenzi de activare a uneltelor](#tool-activators)
+și [acțiuni asupra documentului](#document-actions).
 
-**Note:** Assigning a double- or triple-tap shortcut buffers normal pointer input
-for the corresponding mouse button, touch input, or stylus input. A short single
-tap is released after a 500 ms wait following release. Moving more than 18 logical
-pixels from the initial position releases the buffered input immediately, so
-drawing does not have to wait for the tap timeout. Set both shortcuts for that
-input to `None` to remove this buffering. Keyboard hold shortcuts and two- or
-three-finger tap shortcuts do not enable it.
+**Notă:** Dacă asociezi o scurtătură unei atingeri duble sau triple, aplicația reține temporar comenzile obișnuite
+ale butonului de mouse, ecranului tactil sau creionului digital corespunzător. O singură atingere
+scurtă este transmisă după 500 ms de la ridicarea degetului sau eliberarea butonului. Dacă te deplasezi cu peste 18 pixeli
+logici față de poziția inițială, comanda este transmisă imediat, așa că
+poți desena fără să aștepți expirarea intervalului. Setează ambele scurtături pentru acea
+comandă la `None` pentru a elimina întârzierea. Scurtăturile prin menținerea tastelor apăsate sau prin atingerea cu două ori
+trei degete nu activează această întârziere.
 
-## Tool activators {#tool-activators}
+## Activarea instrumentelor {#tool-activators}
 
-You can customize your controls by changing which tools your inputs map to.
+Poți personaliza comenzile schimbând uneltele asociate fiecărui tip de intrare.
 
-**Note:** Tool activators will be ignored while certain tools are selected, such as the Select tool,
-the Label tool, and the Area tool.
+**Notă:** Comenzile de activare a uneltelor sunt ignorate când sunt selectate anumite unelte, cum ar fi Selectare,
+Etichetă și Zonă.
 
-- `None`: Nothing will happen when using this input.
-- `Active Tool`: The input will act as the currently selected tool on the toolbar.
-- `Hand Tool`: The input will use the hand tool as a [temporary tool](../tools#temporary-tools),
-  allowing you to move around the canvas.
-- `Presets`: Choose a tool preset from a core or user pack to use as a
-  [temporary tool](../tools#temporary-tools), independently of the toolbar. Shortcut labels show the tool name followed by the pack name. Settings
-  store only the pack and preset path, so updates to the preset also apply to the input.
-- `Specific Tool on Toolbar`: The input will use the specified tool on the toolbar as
-  a [temporary tool](../tools#temporary-tools), based on the position you specify. Positions are
-  counted
-  starting from the left, so if you specify position `1`, the first tool on the left will be
-  selected. See the screenshot below for an example of how position numbers are counted. For
-  information about how to reorder your tools,
-  see [Customizing the Toolbar](../intro/#customizing-the-toolbar).
+- `None` – Comanda nu va avea niciun efect.
+- `Active Tool` – Folosește unealta selectată în bara de instrumente.
+- `Hand Tool` – Comanda va folosi unealta Mână ca [unealtă temporară](../tools#temporary-tools),
+  permițându-ți să te deplasezi pe pânză.
+- `Presets` – Alege o presetare dintr-un pachet de bază sau al utilizatorului pentru a o folosi ca
+  [unealtă temporară](../tools#temporary-tools), independent de bara de instrumente. Etichetele scurtăturilor afișează numele uneltei urmat de numele pachetului. În setări
+  se salvează doar calea către pachet și presetare, astfel încât actualizările presetării se aplică și comenzii asociate.
+- `Specific Tool on Toolbar` – Comanda va folosi ca
+  [unealtă temporară](../tools#temporary-tools) unealta din poziția indicată în bara de instrumente. Pozițiile se
+  numără
+  de la stânga, așa că dacă indici poziția `1`, va fi selectată
+  prima unealtă din stânga. Captura de ecran de mai jos arată cum se numără pozițiile. Pentru
+  detalii despre schimbarea ordinii uneltelor,
+  consultă [Personalizarea barei de instrumente](../intro/#customizing-the-toolbar).
 
 ![toolbar numerotat](toolbar_numbered.png)
 
-## Document actions {#document-actions}
+## Acțiuni pentru document {#document-actions}
 
-- `None`: Nothing happens
-- `Long press`: Opens the [Context menu](../context_menu)
-- `Search`: Searches the document for pages and tools
-- `Undo`: Triggers the [Undo tool](../tools/undo)
-- `Redo`: Triggers the [Redo tool](../tools/redo)
-- `Background`: Opens the [Background dialog](../background)
-- `Save`: Saves the document state
-- `Change path`: Changes where the document is stored relative to the `Documents` folder
-  in [Data directory](../storage/#data-directory).
-- `Zoom in`: Zooms into the canvas at the current position. See [Camera](../utilities/#camera).
-- `Zoom out`: Zooms out of the canvas at the current position. See [Camera](../utilities/#camera).
-- `Rotate left`: Rotates the canvas counter-clockwise. See [Camera](../utilities/#camera).
-- `Rotate right`: Rotates the canvas clockwise. See [Camera](../utilities/#camera).
-- `Full screen`: Toggles [Full screen](../tools/full_screen)
-- `Hide UI`: Hides everything except the canvas. To leave this view, click the `Exit` button on the
-  bottom right.
-- `Next page`: Navigates to the next [page](../pages)
-- `Previous page`: Navigates to the previous [page](../pages)
-- `Select all`: Selects all elements on the canvas
-- `Paste`: Pastes the clipboard
-- `Tool 1-10`: Switches the active tool to the specified toolbar position
+- `None` – Fără efect
+- `Long press` – Deschide [meniul contextual](../context_menu)
+- `Search` – Caută pagini și unelte în document
+- `Undo` – Activează [unealta Anulează](../tools/undo)
+- `Redo` – Activează [unealta Refă](../tools/redo)
+- `Background` – Deschide [caseta de dialog Fundal](../background)
+- `Save` – Salvează starea documentului
+- `Change path` – Schimbă locația documentului în raport cu dosarul `Documents`
+  din [directorul de date](../storage/#data-directory).
+- `Zoom in` – Mărește pânza în poziția curentă. Consultă [Camera](../utilities/#camera).
+- `Zoom out` – Micșorează pânza în poziția curentă. Consultă [Camera](../utilities/#camera).
+- `Rotate left` – Rotește pânza în sens invers acelor de ceasornic. Consultă [Camera](../utilities/#camera).
+- `Rotate right` – Rotește pânza în sensul acelor de ceasornic. Consultă [Camera](../utilities/#camera).
+- `Full screen` – Comută [modul ecran complet](../tools/full_screen)
+- `Hide UI` – Ascunde totul, în afară de pânză. Pentru a ieși din această vizualizare, apasă butonul `Exit` din
+  dreapta jos.
+- `Next page` – Trece la [pagina](../pages) următoare
+- `Previous page` – Trece la [pagina](../pages) precedentă
+- `Select all` – Selectează toate elementele de pe pânză
+- `Paste` – Lipește conținutul din clipboard
+- `Tool 1-10` – Activează unealta din poziția indicată în bara de instrumente
 
-The canvas rotation and zoom step can be changed in `Settings` → `Behaviours`.
+Poți schimba pasul de rotație și cel de zoom ale pânzei din `Settings` → `Behaviours`.
 
 ---
 
-## Șoricel
+## Mouse
 
-### Mouse configurations
+### Setările mouse-ului
 
-|                          Proprietate | Implicit | Descriere                                                                                              |
-| -----------------------------------: | :------: | :----------------------------------------------------------------------------------------------------- |
-| Ascunde cursorul în timpul desenării |   true   | Ascunde cursorul mouse-ului în timp ce desenezi, astfel încât să nu acopere șmecheria. |
+|                          Proprietate | Implicit | Descriere                                                                                      |
+| -----------------------------------: | :------: | :--------------------------------------------------------------------------------------------- |
+| Ascunde cursorul în timpul desenării |   true   | Ascunde cursorul mouse-ului în timp ce desenezi pentru a nu acoperi trăsătura. |
 
-### Mouse shortcuts
+### Comenzi rapide pentru mouse
 
-**Tool activators**:
+**Activarea instrumentelor**:
 
-- `Left`: When holding the left mouse button. Defaults to `Active Tool`
-- `Middle`: When holding the mouse wheel. Defaults to `Hand Tool`
-- `Right`: When holding the right mouse button. Defaults to `Toolbar Position 2`
-- `Back`: When clicking 4th mouse button at the side of some mice.
-- `Forward`: When clicking 5th mouse button at the side of some mice.
+- `Left` – Când ții apăsat butonul din stânga al mouse-ului. Implicit, `Active Tool`
+- `Middle` – Când ții apăsată rotița mouse-ului. Implicit, `Hand Tool`
+- `Right` – Când ții apăsat butonul din dreapta al mouse-ului. Implicit, `Toolbar Position 2`
+- `Back` – Când apeși al patrulea buton, aflat pe lateral la unele modele de mouse.
+- `Forward` – Când apeși al cincilea buton, aflat pe lateral la unele modele de mouse.
 
-**Document actions**:
+**Acțiuni pentru document**:
 
-_By default, the mouse document actions are all set to `None`._
+_Implicit, toate acțiunile asupra documentului efectuate cu mouse-ul sunt setate la `None`._
 
-- `Double Left`: A double click on the left mouse button
-- `Triple Left`: A triple click on the left mouse button
-- `Double Middle`: A double click on the mouse wheel
-- `Triple Middle`: A triple click on the mouse wheel
-- `Double Right`: A double click on the right mouse button
-- `Triple Right`: A triple click on the right mouse button
-- `Double Back`: A double click on the 4th mouse button at the side of some mice
-- `Triple Back`: A triple click on the 4th mouse button at the side of some mice
-- `Double Forward`: A double click on the 5th mouse button at the side of some mice
-- `Triple Forward`: A triple click on the 5th mouse button at the side of some mice
+- `2× Stânga`: Faceți clic de două ori pe butonul stâng al mouse-ului
+- `3× Stânga`: Faceți clic de trei ori pe butonul stâng al mouse-ului
+- `2× Mijloc`: Faceți clic de două ori pe rotița mouse-ului
+- `3× Mijloc`: Faceți clic de trei ori pe rotița mouse-ului
+- `2× Dreapta`: Faceți clic de două ori pe butonul drept al mouse-ului
+- `3× Dreapta`: Faceți clic de trei ori pe butonul drept al mouse-ului
+- `2× Înapoi`: Faceți clic de două ori pe al patrulea buton lateral, dacă mouse-ul îl are
+- `3× Înapoi`: Faceți clic de trei ori pe al patrulea buton lateral, dacă mouse-ul îl are
+- `2× Înainte`: Faceți clic de două ori pe al cincilea buton lateral, dacă mouse-ul îl are
+- `3× Înainte`: Faceți clic de trei ori pe al cincilea buton lateral, dacă mouse-ul îl are
 
 ## Atingere
 
-### Touch configurations
+### Setări tactile
 
-|    Proprietate | Implicit | Descriere                                                                                                   |
-| -------------: | :------: | :---------------------------------------------------------------------------------------------------------- |
-| Input gestures |   true   | Lets you move and zoom the canvas with touch gestures, even while drawing tool is selected. |
-|   Mută la gest |   true   | Lasă gesturi multi-touch să mute pânza în loc să interacționeze cu conținutul notei.        |
+|            Proprietate | Implicit | Descriere                                                                                                                                  |
+| ---------------------: | :------: | :----------------------------------------------------------------------------------------------------------------------------------------- |
+| Gesturi de introducere |   true   | Îți permite să deplasezi pânza și să schimbi zoomul prin gesturi tactile, chiar și când este selectată o unealtă de desen. |
+|           Mută la gest |   true   | Lasă gesturi multi-touch să mute pânza în loc să interacționeze cu conținutul notei.                                       |
 
-### Touch shortcuts
+### Comenzi rapide tactile
 
-**Tool activators**:
+**Activarea instrumentelor**:
 
-- `Touch`: When touching the screen. Defaults to `Active Tool`
+- `Touch` – Când atingi ecranul. Implicit, `Active Tool`
 
-**Document actions**:
+**Acțiuni pentru document**:
 
-_By default, the touch document actions are all set to `None`._
+_Implicit, toate acțiunile tactile asupra documentului sunt setate la `None`._
 
-- `Double press action`: A double-tap
-- `Triple press action`: A triple-tap
-- `Two finger tap`: A simultaneous two-finger tap
-- `Three finger tap`: A simultaneous three-finger tap
+- `Acțiune la apăsare dublă`: Atingeți de două ori
+- `Acțiune apăsare triplă`: Atingeți de trei ori
+- `Atingere în două degete`: Atingeți simultan cu două degete
+- `Atingere cu trei degete`: Atingeți simultan cu trei degete
 
-## Keyboard {#keyboard}
+## Tastatură {#keyboard}
 
-Keyboard actions are divided into the categories hold shortcuts
-for **tool activators**, general and project
-for **document actions**.
+În **Setări → Intrări → Tastatură**, folosește **Scurtături prin apăsare prelungită** pentru activarea uneltelor,
+**General** și **Proiect** pentru acțiuni asupra documentului și **Etichetă** pentru
+[formatarea etichetelor](#editing-a-label).
 
-### Hold shortcuts
+Selectează o acțiune și apasă noua combinație de taste. Dacă o altă acțiune o
+folosește deja, schimbă mai întâi asocierea respectivă. Folosește butonul de resetare pentru a restabili valoarea implicită.
+Dacă după o actualizare o nouă scurtătură implicită intră în conflict cu una personalizată salvată,
+scurtătura personalizată continuă să funcționeze. Setările tastaturii afișează ambele acțiuni aflate în conflict.
 
-_There is no default configuration. You may add any key mappings
-to **tool activators**._
+### Comenzi rapide prin apăsare lungă
+
+_Nu există o configurație implicită. Poți asocia orice taste
+cu **comenzile de activare a uneltelor**._
 
 ### Generalități
 
 - `Ctrl` + `N`: Fișier nou
 - `Ctrl` + `Shift` + `N`: Fișier nou din șablon
-- `Ctrl` + `E`: Export fişier
-- `Ctrl` + `Shift` + `E`: Export file (text based)
-- `Ctrl` + `Alt` + `Shift` + `E`: Export file as image
-- `Ctrl` + `Shift` + `P`: Export file as PDF
-- `Ctrl` + `Alt` + `E`: Export file as SVG
+- `Ctrl` + `Shift` + `S`: Exportă
+- `Ctrl` + `Shift` + `E`: Exportă ca text
+- `Ctrl` + `Alt` + `Shift` + `E`: Exportă ca imagine
+- `Ctrl` + `Shift` + `P`: Exportă ca PDF
+- `Ctrl` + `Alt` + `E`: Exportă ca SVG
+- `Ctrl` + `Alt` + `P`: Deschideți pachetele
 - `Ctrl` + `Alt` + `S`: Deschideți setările
-- `Ctrl` + `Alt` + `S`: Deschideți setările
-- `Escape`: Escape
+- `Escape` – Ieșire
 
 ### Proiect
 
-- `Ctrl` + `K`: Open search
-- `Ctrl` + `Z`: Undo
-- `Ctrl` + `Y`: Redo
-- `Ctrl` + `B`: Deschide dialogul de fundal
+- `Ctrl` + `K`: Deschideți căutarea
+- `Ctrl` + `Z`: Anulează
+- `Ctrl` + `Y`: Refă
+- `Ctrl` + `Shift` + `B`: Deschideți dialogul pentru fundal
 - `Ctrl` + `S`: Salvează
 - `Alt` + `S`: Schimbă calea
-- `Ctrl` + `+`: Zoom in
-- `Ctrl` + `-`: Zoom out
-- `Ctrl` + `Shift` + `Left`: Rotate canvas left
-- `Ctrl` + `Shift` + `Right`: Rotate canvas right
-- Hold `Shift` + `Space` and drag with a mouse or stylus: Rotate around the center of the canvas (configurable under Settings → Inputs → Keyboard → Project)
-- `F11`: Full screen
-- `F12`: Hide UI
-- `Arrow Right`: Next slide in presentation
-- `Arrow Left`: Previous slide in presentation
-- `Page Down`: Next page
-- `Page Up`: Previous page
-- `Ctrl` + `Space`: Pause presentation
-- `Ctrl` + `A`: Select all
-- `Ctrl` + `V`: Pastes the clipboard
+- `Ctrl` + `+`: Mărire
+- `Ctrl` + `-`: Micșorare
+- `Ctrl` + `Shift` + `Left`: Rotire la stânga
+- `Ctrl` + `Shift` + `Right`: Rotire la dreapta
+- Ține apăsate `Shift` + `Space` și trage cu mouse-ul sau cu creionul digital pentru a roti pânza în jurul centrului ei (configurabil din Setări → Intrări → Tastatură → Proiect)
+- `F11`: Ecran complet
+- `F12`: Ascunde UI
+- `Arrow Right`: Următorul diapozitiv
+- `Arrow Left`: Diapozitivul anterior
+- `Page Down`: Pagina următoare
+- `Page Up`: Pagina precedentă
+- `Ctrl` + `Space`: Întrerupeți prezentarea
+- `Ctrl` + `A`: Selectează tot
+- `Ctrl` + `V`: Lipește
 - `Ctrl` + (`1` - `0`): Comută la unealtă
 
-## Stylus
+### Editarea unei etichete
 
-### Stylus configurations
+Aceste scurtături funcționează în timpul editării unei etichete. Pe macOS și iOS poți
+folosi și `Command` în loc de `Ctrl` pentru scurtăturile implicite ale etichetelor.
 
-|                 Proprietate |              Values              | Descriere                                                                                                                               |
-| --------------------------: | :------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
-|           Stylus only input | Automatic, Always on, Always off | Prevents accidental marks from your hand or mouse when only stylus input can draw.                                      |
-| Arată doar comutator stylus |            true, false           | Arată un întrerupător rapid doar de stylus în editor după ce Butterfly detectează un stylus.                            |
-|            Ignoră presiunea |       Never, First, Always       | Controls whether a stylus pressure changes the stroke and works around inaccurate pressure readings from some styluses. |
+| Comandă rapidă         | Text formatat       | Markdown     |
+| ---------------------- | ------------------- | ------------ |
+| `Ctrl` + `B`           | Aldin               | Aldin        |
+| `Ctrl` + `I`           | Cursiv              | Cursiv       |
+| `Ctrl` + `U`           | Subliniere          | —            |
+| `Ctrl` + `Shift` + `X` | Tăiat               | Tăiat        |
+| `Ctrl` + accent grav   | —                   | Cod în linie |
+| `Ctrl` + `L`           | Aliniere la stânga  | —            |
+| `Ctrl` + `E`           | Centru              | —            |
+| `Ctrl` + `R`           | Aliniere la dreapta | —            |
+| `Ctrl` + `J`           | Aliniere            | —            |
 
-### Stylus shortcuts
+Selectează textul pentru a-l formata sau folosește o scurtătură înainte de a scrie. În Markdown,
+scurtătura încadrează selecția între marcaje sau plasează cursorul între ele.
 
-By default, the stylus is configured to function with the
-following **tool activators**:
+## Creion digital
 
-- `Stylus`: Using the stylus normally. Defaults to `Active Tool`
-- `Inverted Stylus`: Using the stylus in inverted mode. Defaults to the core path eraser preset (existing saved mappings are preserved)
-- `First`: While holding its primary button, if supported. Defaults to  `Toolbar Position 3` (often
-  path-eraser)
-- `Second`: While holding its secondary button, if supported. Defaults to `Toolbar Position 2`
+### Setările stiloului digital
 
-_By default, the stylus **document actions** are all set to `None`._
+|                             Proprietate |                  Valori                 | Descriere                                                                                                                                               |
+| --------------------------------------: | :-------------------------------------: | :------------------------------------------------------------------------------------------------------------------------------------------------------ |
+|                     Doar creion digital | Automat, Mereu activ, Întotdeauna oprit | Permițând desenarea doar cu creionul digital, eviți urmele accidentale lăsate de mână sau de mouse.                                     |
+| Arată comutatorul „Doar creion digital” |               true, false               | Afișează în editor un comutator rapid pentru modul „Doar creion digital” după ce Butterfly detectează un creion digital.                |
+|                        Ignoră presiunea |      Niciodată, Primul, Întotdeauna     | Stabilește dacă presiunea creionului digital modifică trăsătura și permite evitarea erorilor de măsurare a presiunii la unele creioane. |
 
-- `Double Stylus`: Double-tapping using a stylus
-- `Triple Stylus`: Triple-tapping using a stylus
-- `Double Inverted Stylus`: Double-tapping using a stylus in inverted mode
-- `Triple Inverted Stylus`: Triple-tapping using a stylus in inverted mode
-- `Double First`: Double-tapping using a stylus while holding its primary button
-- `Triple First`: Triple-tapping using a stylus while holding its primary button
-- `Double Second`: Double-tapping using a stylus while holding its secondary button
-- `Triple Second`: Triple-tapping using a stylus while holding its secondary button
+### Comenzi rapide pentru stiloul digital
+
+Implicit, creionul digital este configurat să folosească
+următoarele **comenzi de activare a uneltelor**:
+
+- `Stylus` – Când folosești creionul digital în mod obișnuit. Implicit, `Active Tool`
+- `Inverted Stylus` – Când folosești creionul digital întors. Implicit se folosește presetarea de bază a radierei de trasee (asocierile deja salvate se păstrează)
+- `First` – Când ții apăsat butonul principal, dacă este acceptat. Implicit, `Toolbar Position 3` (adesea
+  radiera de trasee)
+- `Second` – Când ții apăsat al doilea buton, dacă este acceptat. Implicit, `Toolbar Position 2`
+
+_Implicit, toate **acțiunile asupra documentului** efectuate cu creionul digital sunt setate la `None`._
+
+- `2× Creion digital`: Atingeți de două ori cu creionul digital
+- `3× Creion digital`: Atingeți de trei ori cu creionul digital
+- `2× Creion digital inversat`: Atingeți de două ori cu creionul digital întors
+- `3× Creion digital inversat`: Atingeți de trei ori cu creionul digital întors
+- `2× Primul`: Atingeți de două ori cu creionul digital ținând apăsat primul buton
+- `3× Primul`: Atingeți de trei ori cu creionul digital ținând apăsat primul buton
+- `2× Al doilea`: Atingeți de două ori cu creionul digital ținând apăsat al doilea buton
+- `3× Al doilea`: Atingeți de trei ori cu creionul digital ținând apăsat al doilea buton

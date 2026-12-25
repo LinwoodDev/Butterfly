@@ -1,13 +1,11 @@
 ---
-title: Undo tool
+title: 復原工具
 ---
 
-:::note[⚡ Action tool]
+:::note[⚡ 動作工具]
 
-This is a special action tool.
-It can't be selected and will run the action immediately when you click on it.
+這是用來執行特定動作的特殊工具。此工具無法選取，按一下就會立即執行動作。
 
 :::
 
-When clicking on this tool you can undo your last action.
-See the [redo tool](../redo) for redoing your last action.
+按一下此工具即可復原上一步操作。如需重做上一步操作，請參閱[重做工具](../redo)。

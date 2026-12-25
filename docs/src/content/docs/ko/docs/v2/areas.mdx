@@ -6,51 +6,51 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 import {Monitor, Plus, TextT, Faders, Folder, Stack, SignOut, SignIn, Trash, Export, PlusCircle, Door, DotsThreeVertical} from "@phosphor-icons/react";
 import logo from '/public/img/logo.svg';
 
-## Introduction
+## 소개
 
-![Area](area.png)
+![영역](area.png)
 
-Areas are a way to create sections of the canvas. Areas have many useful features, such as the ability to export only the contents of an area, as if it was a separate page. You can also "enter" an area, which restricts editing tools to the area, allowing you to safely work in the area without affecting anything outside of it.
+영역을 사용하면 캔버스를 여러 구역으로 나눌 수 있습니다. 영역에는 별도의 페이지처럼 해당 영역의 내용만 내보낼 수 있는 기능 등 여러 유용한 기능이 있습니다. 영역에 ‘들어가면’ 편집 도구의 작동 범위가 해당 영역으로 제한되므로 바깥의 내용에 영향을 주지 않고 작업할 수 있습니다.
 
-## Creating Areas
+## 영역 만들기
 
-With the [<Monitor className="inline-icon"/> Area tool](../tools/area) selected, draw a rectangle anywhere on the canvas to define a new area. If you do not have the Area tool on your toolbar, see [Customizing the Toolbar](../intro#customizing-the-toolbar).
+[<Monitor className="inline-icon"/> 영역 도구](../tools/area)를 선택한 상태에서 캔버스의 원하는 위치에 사각형을 그려 새 영역을 지정하세요. 도구 모음에 영역 도구가 없다면 [도구 모음 사용자 지정](../intro#customizing-the-toolbar)을 참고하세요.
 
-After creating an area, you can activate its features using the [Context Menu](#the-context-menu).
+영역을 만든 후에는 [상황에 맞는 메뉴](#the-context-menu)에서 영역 기능을 사용할 수 있습니다.
 
-## The Context Menu \{#the-context-menu\}
+## 상황에 맞는 메뉴 \{#the-context-menu\}
 
 <Tabs syncKey="platform">
-    <TabItem label="Desktop">
-    You can open the context menu by either right-clicking an area or using the <Monitor className="inline-icon"/> Area section of the Navigator on the left side of the screen.
+    <TabItem label="데스크톱">
+    영역을 마우스 오른쪽 버튼으로 클릭하거나 화면 왼쪽 탐색기의 <Monitor className="inline-icon"/> 영역 섹션에서 상황에 맞는 메뉴를 열 수 있습니다.
     </TabItem>
-    <TabItem label="Tablet">
-    You can open the context menu by either long-tapping an area or using the <Monitor className="inline-icon"/> Area section of the Navigator on the left side of the screen.
+    <TabItem label="태블릿">
+    영역을 길게 누르거나 화면 왼쪽 탐색기의 <Monitor className="inline-icon"/> 영역 섹션에서 상황에 맞는 메뉴를 열 수 있습니다.
     </TabItem>
-    <TabItem label="Mobile">
-    You can open the context menu by either long-tapping an area or using the <Monitor className="inline-icon"/> Area section in the <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly menu.
+    <TabItem label="모바일">
+    영역을 길게 누르거나 <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly 메뉴의 <Monitor className="inline-icon"/> 영역 섹션에서 상황에 맞는 메뉴를 열 수 있습니다.
     </TabItem>
 </Tabs>
 
-The context menu has the following options:
+상황에 맞는 메뉴에는 다음 옵션이 있습니다.
 
-- <TextT className="inline-icon"/> `Rename` - Change the name of the area.
-- <SignIn className="inline-icon"/> `Enter the area` - Activate the area, restricting edits to only the contents contained in the area. After entering an area, select this option again to exit it.
-- <Trash className="inline-icon"/> `Delete` - Delete the area. This does **not** delete the content within the area.
-- <Faders className="inline-icon"/> `Properties` - Change the dimensions of the area.
-- <Folder className="inline-icon"/> `Change collection` - Change which [collection](../tools/collection) the area belongs to.
-- <Stack className="inline-icon"/> `Convert to layer` - Move the contents of the area to a new [layer](../layers).
-- <Export className="inline-icon"/> `Export` - Export the content of the selected area. See [Exporting](../exporting/) for other output formats.
-- <PlusCircle className="inline-icon"/> `Add to pack` - Add the area to a [pack](../pack).
+- <TextT className="inline-icon"/> 이름 바꾸기(`Rename`) - 영역의 이름을 변경합니다.
+- <SignIn className="inline-icon"/> 영역 들어가기(`Enter the area`) - 영역을 활성화하여 해당 영역 안의 내용만 편집할 수 있도록 제한합니다. 영역에 들어간 후 이 옵션을 다시 선택하면 영역에서 나옵니다.
+- <Trash className="inline-icon"/> 삭제(`Delete`) - 영역을 삭제합니다. 영역 안의 내용은 삭제되지 **않습니다**.
+- <Faders className="inline-icon"/> 속성(`Properties`) - 영역의 크기를 변경합니다.
+- <Folder className="inline-icon"/> 컬렉션 변경(`Change collection`) - 영역이 속한 [컬렉션](../tools/collection)을 변경합니다.
+- <Stack className="inline-icon"/> 레이어로 변환(`Convert to layer`) - 영역의 내용을 새 [레이어](../layers)로 옮깁니다.
+- <Export className="inline-icon"/> 내보내기(`Export`) - 선택한 영역의 내용을 내보냅니다. 다른 출력 형식은 [내보내기](../exporting/)를 참고하세요.
+- <PlusCircle className="inline-icon"/> 팩에 추가(`Add to pack`) - 영역을 [팩](../pack)에 추가합니다.
 
-## Exiting an Area
+## 영역 나가기
 
-After entering an area, you can leave it by doing any of the following:
+영역에 들어간 후 다음 방법 중 하나로 나올 수 있습니다.
 
-- Tap the <SignOut className="inline-icon"/> button in the app bar.
-- Tap the <SignOut className="inline-icon"/> button in the <Monitor className="inline-icon"/> Area section of the Navigator.
-- Select the <Monitor className="inline-icon"/> Area tool, open the context menu, and then tap <SignOut className="inline-icon"/> Exit the Area.
+- 앱 바에서 <SignOut className="inline-icon"/> 버튼을 누르세요.
+- 탐색기의 <Monitor className="inline-icon"/> 영역 섹션에서 <SignOut className="inline-icon"/> 버튼을 누르세요.
+- <Monitor className="inline-icon"/> 영역 도구를 선택하고 상황에 맞는 메뉴를 연 다음 <SignOut className="inline-icon"/> 영역 나가기를 누르세요.
 
-## Configuring the Area Tool
+## 영역 도구 설정
 
-You can configure the Area tool by selecting the <Monitor className="inline-icon"/> Area tool in the toolbar and then clicking it again. See [Area Tool: Configuration](../tools/area#configuration) for more information.
+도구 모음에서 <Monitor className="inline-icon"/> 영역 도구를 선택한 뒤 다시 클릭하면 영역 도구를 설정할 수 있습니다. 자세한 내용은 [영역 도구 설정](../tools/area#configuration)을 참고하세요.

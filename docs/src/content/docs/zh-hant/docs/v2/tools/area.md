@@ -1,32 +1,32 @@
 ---
-title: Area tool
+title: 分區工具
 ---
 
-The area tool allows you to create, edit and remove areas.
+區域工具可用來建立、編輯和刪除區域。
 
-For an overview of how areas work, see [Areas](../../areas).
+如需瞭解區域的用法，請參閱[區域](../../areas)。
 
 ## 動作
 
-|          滑鼠         |      觸控      |       Action      |
-| :-----------------: | :----------: | :---------------: |
-| Left click and drag | Tap and drag | Create a new area |
-|     Middle click    |  Two fingers |    Move canvas    |
-|     Right click     |   Long tap   |     Edit area     |
+|    滑鼠    |   觸控  |   動作  |
+| :------: | :---: | :---: |
+| 按住滑鼠左鍵拖曳 | 輕觸並拖曳 | 建立新區域 |
+|  按一下滑鼠中鍵 |   兩指  |  移動畫布 |
+|  按一下滑鼠右鍵 |   長按  |  編輯區域 |
 
-## Configuration {#configuration}
+## 設定 {#configuration}
 
-| Property | Default | 說明                                                                                                                                                                                                                                                                                                                                                                                                               |
-| -------: | :-----: | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|     討取名稱 |  false  | Whether a name prompt will appear before creation.                                                                                                                                                                                                                                                                                                                                               |
-|       顏色 |    未設   | Optional color used to display the area.                                                                                                                                                                                                                                                                                                                                                         |
-|       預設 |   none  | Size and aspect ratio presets in the area size controls.                                                                                                                                                                                                                                                                                                                                         |
-|       寬度 |   `0`   | The fixed width for new areas. If set to `0`, this setting will be ignored.                                                                                                                                                                                                                                                                                                      |
-|       高度 |   `0`   | The fixed height for new areas. If set to `0`, this setting will be ignored.                                                                                                                                                                                                                                                                                                     |
-|      長寬比 |   `0`   | The fixed aspect ratio for new areas. Select a preset from the segmented control or enter a custom value in the input field. An aspect ratio is defined as width / height, so values less than `1` will be taller than they are wide, and values greater than `1` will be wider than they are tall. If set to `0`, this setting will be ignored. |
+|   屬性 |  預設值  | 說明                                                                                           |
+| ---: | :---: | :------------------------------------------------------------------------------------------- |
+| 詢問名稱 | false | 建立前是否提示輸入名稱。                                                                                 |
+|   顏色 |   未設  | 用來顯示區域的顏色，可選填。                                                                               |
+|  預設組 |   無   | 區域尺寸控制項中的大小和長寬比預設。                                                                           |
+|   寬度 |  `0`  | 新區域的固定寬度。設為 `0` 時會略過這項設定。                                                                    |
+|   高度 |  `0`  | 新區域的固定高度。設為 `0` 時會略過這項設定。                                                                    |
+|  長寬比 |  `0`  | 新區域的固定長寬比。從分段控制項選取預設值，或在欄位中輸入自訂值。長寬比以寬度除以高度計算。小於 `1` 時高度大於寬度，大於 `1` 時寬度大於高度。設為 `0` 時會略過這項設定。 |
 
-There are three aspect ratio presets:
+有三種預設長寬比：
 
-- Square (1:1)
-- Page portrait (1/sqrt(2)) - This is the default aspect ratio of an A4 page in portrait mode.
-- Page landscape (sqrt(2)) - This is the default aspect ratio of an A4 page in landscape mode.
+- 正方形 (1:1)
+- 直向頁面（1/sqrt(2)）：A4 直向頁面的預設長寬比。
+- 橫向頁面（sqrt(2)）：A4 橫向頁面的預設長寬比。

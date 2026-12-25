@@ -1,22 +1,22 @@
 ---
-title: Community
+title: Gemeenskap
 ---
 
-Welcome to the community section.
+Welkom by die gemeenskapsafdeling.
 
-## Acknowledgements
+## Erkennings
 
-A special thanks goes to:
+Besondere dank aan:
 
-- [Flutter](https://github.com/flutter/flutter) for providing this useful crossplatform ui framework
-- [window_manager](https://github.com/leanflutter/window_manager) for all this useful desktop window features
-- [Starlight](https://github.com/withastro/starlight) for an easy-to-use static react documentation framework
-- [Phosphor Icons](https://phosphoricons.com/) for the beautiful icons
+- [Flutter](https://github.com/flutter/flutter) vir hierdie nuttige raamwerk om gebruikerskoppelvlakke vir verskeie platforms te bou
+- [window_manager](https://github.com/leanflutter/window_manager) vir al die nuttige vensterfunksies op die werkskerm
+- [Starlight](https://github.com/withastro/starlight) vir ’n maklik bruikbare React-raamwerk vir statiese dokumentasie
+- [Phosphor Icons](https://phosphoricons.com/) vir die pragtige ikone
 
-All other licenses can you found in the settings.
+Al die ander lisensies is in die instellings beskikbaar.
 
-## Useful links
+## Nuttige skakels
 
 - [GitHub](https://github.com/LinwoodDev/Butterfly)
-- [Matrix](https://go.linwood.dev/matrix) (Recommended)
+- [Matrix](https://go.linwood.dev/matrix) (aanbeveel)
 - [Discord](https://go.linwood.dev/discord)

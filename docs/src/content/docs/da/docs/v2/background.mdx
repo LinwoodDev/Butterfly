@@ -11,53 +11,53 @@ import {Wrench,
 	Trash,
 	ArrowLeft,
 	ArrowRight
-	
+
 } from "@phosphor-icons/react";
 import logo from '/public/img/logo.svg';
 
-To edit the background of a page, click on the <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly button and then select <Image className="inline-icon"/> Background. On a computer, you can also use the shortcut `Ctrl+B`.
+Klik på knappen <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly, og vælg <Image className="inline-icon"/> Baggrund for at redigere sidens baggrund. På en computer kan du også bruge genvejen `Ctrl+Shift+B`.
 
-Backgrounds can be composed of multiple background layers, which are drawn on top of each other.
+En baggrund kan bestå af flere lag, der tegnes oven på hinanden.
 
-For a pattern limited to a rectangular part of the canvas, use the [Texture tool](../tools/texture/). For patterns inside pen or shape strokes and fills, see [Paints](../paints/).
+Brug [teksturværktøjet](../tools/texture/) til et mønster på en rektangulær del af lærredet. Se [Maling](../paints/) for mønstre i pennens og formers streger og fyld.
 
-## Configuring Background Layers
+## Konfigurer baggrundslag
 
-On the Background screen, the first set of tabs shows the layers of the background.
+Den første række faner på skærmen Baggrund viser baggrundens lag.
 
-To add a new layer, use the <Plus className="inline-icon"/> button.
+Brug knappen <Plus className="inline-icon"/> til at tilføje et lag.
 
-To delete the selected layer, use the <Trash className="inline-icon"/> button.
+Brug knappen <Trash className="inline-icon"/> til at slette det valgte lag.
 
-To reorder the layers, use the <ArrowLeft className="inline-icon"/> and <ArrowRight className="inline-icon"/> buttons. Layers are drawn from left to right, so layers on the right will appear on top of layers on the left.
+Skift rækkefølge med knapperne <ArrowLeft className="inline-icon"/> og <ArrowRight className="inline-icon"/>. Lagene tegnes fra venstre mod højre, så lagene til højre ligger oven på dem til venstre.
 
-## Background Layer Types
+## Typer af baggrundslag
 
-There are two types of background layers: Patterns and Images/SVGs.
+Der findes to typer baggrundslag: mønstre og billeder/SVG.
 
-### Pattern Layers \{#pattern-layers\}
+### Mønsterlag \{#pattern-layers\}
 
-There are many different pattern templates available that you can choose from. After selecting a pattern template, you can configure the following:
+Du kan vælge mellem mange mønsterskabeloner. Når du har valgt en mønsterskabelon, kan du indstille følgende:
 
 #### Baggrund
 
-- Color - The color of the background of the pattern.
-- Alpha - The alpha/opacity of the background of the pattern.
+- Farve – mønstrets baggrundsfarve.
+- Alfa – mønsterbaggrundens opacitet.
 
-#### Horizontal / Vertical
+#### Vandret / Lodret
 
-These sections allow you to configure the appearance of grid lines.
+Her kan du tilpasse gitterlinjernes udseende.
 
-- Color - The color of the grid lines.
-- Alpha - The alpha/opacity of the grid lines.
-- Width - The distance between grid lines.
-- Count - The number of grid lines in a group. To prevent grouping, use `1`.
-- Space - The distance between each group of grid lines.
-- Stroke Width - The thickness/weight of the grid lines.
+- Farve – gitterlinjernes farve.
+- Alfa – gitterlinjernes opacitet.
+- Bredde – afstand mellem gitterlinjer.
+- Antal – antal gitterlinjer i en gruppe. Brug `1` for at undgå gruppering.
+- Mellemrum – afstand mellem grupper af gitterlinjer.
+- Stregbredde – gitterlinjernes tykkelse.
 
-For example, to create sheet music staffs, you can use the following configuration:
-`Width: 40`, `Count: 5`, `Space: 80`
+Til nodelinjer kan du f.eks. bruge:
+`Bredde: 40`, `Antal: 5`, `Mellemrum: 80`
 
-### Image & SVG Layers
+### Billed- og SVG-lag
 
-These background layer types allow you to upload an image and use it as background for the page. Images will be tiled on the canvas, and you can configure the scale of the image to make the tiles larger or smaller. To place an image as a movable canvas element instead, see [Importing](../importing/).
+Med disse lag kan du uploade et billede og bruge det som sidebaggrund. Billedet gentages som fliser på lærredet. Skift skala for at gøre fliserne større eller mindre. Se [Import](../importing/) for at indsætte et billede som et flytbart element på lærredet.

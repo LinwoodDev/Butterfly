@@ -1,69 +1,66 @@
 ---
-title: Pen tool
+title: Pen
 ---
 
-With this tool you can draw strokes on the infinite canvas!
+Met dit gereedschap teken je lijnen op het oneindige canvas!
 
-Strokes are the lines that you draw using the pen.
+Pennenstreken zijn de lijnen die je met de pen tekent.
 
-Choose a solid color, gradient, image, or SVG for the stroke and fill in the tool properties. See [Paints](../../paints/) for the settings of each type.
+Kies in de gereedschapseigenschappen een effen kleur, verloop, afbeelding of SVG voor lijn en vulling. Zie [Verf](../../paints/) voor de instellingen per type.
 
-This tool has many properties, as you can make a highlighter using the pen tool!
+De pen heeft veel instellingen. Je kunt er zelfs een markeerstift van maken!
 
-## How to ~~Pen~~ Highlighter
+## De ~~pen~~ markeerstift gebruiken
 
-The pen tool can be used as a highlighter if you want!
+Je kunt de pen ook als markeerstift gebruiken!
 
-### Follow these steps or the video below
+### Volg deze stappen of bekijk de video hieronder
 
-First, add a new pen tool into the toolbar
+Voeg eerst een nieuwe pen toe aan de werkbalk.
 
-1. Press the + button in the toolbar!
-2. Add a pen
-3. Hold the new pen icon to move it
-   - Note: when moving any tool, make sure to modify the settings in the behaviors tab to make sure
-     the correct tool is activated for each input
+1. Klik op de knop + op de werkbalk.
+2. Voeg een pen toe.
+3. Houd het nieuwe penpictogram ingedrukt om het te verplaatsen.
+   - Let op: controleer na het verplaatsen van gereedschappen de instellingen onder Gedrag, zodat elke invoer het juiste gereedschap activeert.
 
-Then, modify the new pen
+Pas vervolgens de nieuwe pen aan.
 
-1. Open the properties panel of the new pen by pressing it again
-2. Rename the pen by double tapping the tool's name.
-3. After renaming the pen to highlighter, change the icon to match the highlighter look by pressing
-   the icon
+1. Tik nogmaals op de nieuwe pen om de eigenschappen te openen.
+2. Dubbeltik op de naam van het gereedschap om de pen te hernoemen.
+3. Hernoem de pen naar Markeerstift en tik op het pictogram om een passend markeerstiftpictogram te kiezen.
 
-Finally, after modifying the tool's appearance. It's time to modify the properties!
+Nu is het uiterlijk van het gereedschap aangepast. Tijd om de eigenschappen aan te passen!
 
-1. Change the stroke width to a big number, for example, 50.
-   Highlighters have big strokes after all
-2. Set thinning to 0.  
-   Highlighters don't have variable stroke width.
-3. Also set the smoothing to 0.  
-   Smoothing is something that highlighters never make.
-4. Set the streamline to MAX (1)  
-   to make the highlighter's strokes look more like lines :]
-5. Change the [paint alpha](../../paints/#solid-color) to 50 or similar.
-   this makes sure the strokes under the highlighting are visible.
+1. Kies een grote lijndikte, bijvoorbeeld 50.
+   Een markeerstift trekt immers brede lijnen.
+2. Stel de verdunning in op 0.
+   Een markeerstift heeft een vaste lijndikte.
+3. Stel ook de vloeiendheid in op 0.
+   Een markeerstift maakt de lijnranden nooit glad.
+4. Zet de lijnstabilisatie op het maximum (1) om rechtere markeerlijnen te trekken :]
+5. Stel de [alfawaarde van de verf](../../paints/#solid-color) in op ongeveer 50.
+   Zo blijven de lijnen onder de markering zichtbaar.
 
-### This video demonstrates how to apply the guide above
+### Deze video laat de bovenstaande stappen zien
 
 <video controls width="600">
   <source src="/vid/How2Highlighter.mp4" type="video/mp4" />
-  
-  Your browser does not support the video tag.
+
+ Je browser ondersteunt de videotag niet.
 </video>
 
-**Congratulations, you now have a highlighter!**
+**Gefeliciteerd, je hebt nu een markeerstift!**
 
 ## Configuratie
 
-|         Eigenschap |                                Standaard                               | Beschrijving                                                                                                                            |
-| -----------------: | :--------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
-| Afhankelijk zoomen |                                 Onjuist                                | Dit zal de breedte van de lijn aanpassen op basis van het zoomniveau.                                                   |
-|    Combineer paden |                                 Onjuist                                | This will merge all strokes it touches into one path                                                                                    |
-|      Vorm Detectie | false (Delay: 0.5s) | This will try to detect shapes while drawing. If a shape is detected, it will be replaced by the shape. |
-|     Stroke breedte |                                    5                                   | De breedte van de beroerte                                                                                                              |
-|             Duiken |                           0.4                          | This effect of pressure on the stroke size                                                                                              |
-|           Vloeiend |                           0.5                          | This will smooth the edges of the stroke.                                                                               |
-|         Stroomlijn |                           0.3                          | How much the pen will follow the movement of the mouse.                                                                 |
-|              Stijl |                 Solid Color (Black)                 | [Paint](../../paints/) used along the pen path.                                                                         |
-|           Invullen |              Solid Color (Transparent)              | [Paint](../../paints/) used inside an enclosed path.                                                                    |
+|         Eigenschap |                           Standaard                          | Beschrijving                                                                                                                    |
+| -----------------: | :----------------------------------------------------------: | :------------------------------------------------------------------------------------------------------------------------------ |
+| Afhankelijk zoomen |                             false                            | Dit zal de breedte van de lijn aanpassen op basis van het zoomniveau.                                           |
+|    Combineer paden |                             false                            | Dit voegt alle aangeraakte lijnen samen tot één pad.                                                            |
+|     Vormherkenning | false (vertraging: 0,5 s) | Probeert tijdens het tekenen vormen te herkennen. Een herkende vorm vervangt de getekende lijn. |
+|     Stroke breedte |                               5                              | De lijndikte                                                                                                                    |
+|         Verdunning |                      0.4                     | De invloed van de druk op de lijndikte.                                                                         |
+|           Vloeiend |                      0.5                     | Maakt de randen van de lijn vloeiender.                                                                         |
+|   Lijnstabilisatie |                      0.3                     | Hoe nauwkeurig de pen de muisbeweging volgt.                                                                    |
+|               Lijn |            Effen kleur (zwart)            | [Verf](../../paints/) langs de penstreek.                                                                       |
+|            Vulling |         Effen kleur (transparant)         | [Verf](../../paints/) binnen een gesloten pad.                                                                  |

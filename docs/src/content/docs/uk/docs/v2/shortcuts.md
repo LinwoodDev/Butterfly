@@ -2,210 +2,235 @@
 title: Гарячі клавіші
 ---
 
-Shortcuts are a way to map specific inputs to an action that influences the editor.
+За допомогою скорочень можна пов’язати певний спосіб введення з дією в редакторі.
 
-## Configure shortcuts {#configure}
+## Налаштування сполучень клавіш {#configure}
 
-To begin, go to `Settings` → `Inputs` and then select the input method you want to configure, such
-as `Mouse`, `Touch`, `Keyboard` or `Stylus`. You will be presented with a list of configurable inputs
-and the actions they are currently mapped to.
+Спершу перейдіть до `Settings` → `Inputs` і виберіть спосіб введення, який хочете налаштувати,
+наприклад `Mouse`, `Touch`, `Keyboard` або `Stylus`. Ви побачите список способів введення, які можна налаштувати,
+і призначених їм дій.
 
-These actions are divided into [tool activators](#tool-activators)
-and [document actions](#document-actions).
+Ці дії поділяються на [активатори інструментів](#tool-activators)
+і [дії з документом](#document-actions).
 
-**Note:** Assigning a double- or triple-tap shortcut buffers normal pointer input
-for the corresponding mouse button, touch input, or stylus input. A short single
-tap is released after a 500 ms wait following release. Moving more than 18 logical
-pixels from the initial position releases the buffered input immediately, so
-drawing does not have to wait for the tap timeout. Set both shortcuts for that
-input to `None` to remove this buffering. Keyboard hold shortcuts and two- or
-three-finger tap shortcuts do not enable it.
+**Примітка:** якщо призначити дію на подвійне чи потрійне натискання, звичайні події вказівника
+для відповідної кнопки миші, дотику чи стилуса тимчасово зберігатимуться в буфері. Коротке одиночне
+натискання передається через 500 мс після відпускання. Якщо зміститися більш ніж на 18 логічних
+пікселів від початкової позиції, подія передається негайно, тож
+малювання починається без очікування завершення відліку. Для обох скорочень цього
+способу введення задайте `None`, щоб вимкнути буферизацію. Утримання клавіш і дотики двома чи
+трьома пальцями не вмикають її.
 
-## Tool activators {#tool-activators}
+## Активація інструментів {#tool-activators}
 
-You can customize your controls by changing which tools your inputs map to.
+Ви можете налаштувати керування, змінивши прив’язку інструментів до способів введення.
 
-**Note:** Tool activators will be ignored while certain tools are selected, such as the Select tool,
-the Label tool, and the Area tool.
+**Примітка:** активатори інструментів ігноруються, коли вибрано деякі інструменти, зокрема «Вибрати»,
+«Мітка» та «Область».
 
-- `None`: Nothing will happen when using this input.
-- `Active Tool`: The input will act as the currently selected tool on the toolbar.
-- `Hand Tool`: The input will use the hand tool as a [temporary tool](../tools#temporary-tools),
-  allowing you to move around the canvas.
-- `Presets`: Choose a tool preset from a core or user pack to use as a
-  [temporary tool](../tools#temporary-tools), independently of the toolbar. Shortcut labels show the tool name followed by the pack name. Settings
-  store only the pack and preset path, so updates to the preset also apply to the input.
-- `Specific Tool on Toolbar`: The input will use the specified tool on the toolbar as
-  a [temporary tool](../tools#temporary-tools), based on the position you specify. Positions are
-  counted
-  starting from the left, so if you specify position `1`, the first tool on the left will be
-  selected. See the screenshot below for an example of how position numbers are counted. For
-  information about how to reorder your tools,
-  see [Customizing the Toolbar](../intro/#customizing-the-toolbar).
+- `None`: за такого введення нічого не відбувається.
+- `Active Tool`: використовується інструмент, вибраний зараз на панелі.
+- `Hand Tool`: інструмент «Рука» використовується як [тимчасовий інструмент](../tools#temporary-tools),
+  що дає змогу переміщатися полотном.
+- `Presets`: виберіть заготовку інструмента із вбудованого чи власного набору як
+  [тимчасовий інструмент](../tools#temporary-tools) незалежно від панелі інструментів. У підписах скорочень після назви інструмента вказано назву набору. У налаштуваннях
+  зберігаються лише набір і шлях до заготовки, тому її оновлення також застосовуються до цього способу введення.
+- `Specific Tool on Toolbar`: інструмент у вказаній позиції на панелі використовується як
+  [тимчасовий інструмент](../tools#temporary-tools). Позиції
+  нумеруються
+  зліва направо, тому для позиції `1` буде вибрано перший інструмент
+  ліворуч. Приклад нумерації позицій наведено на знімку екрана нижче. Щоб
+  дізнатися, як змінити порядок інструментів,
+  див. [Налаштування панелі інструментів](../intro/#customizing-the-toolbar).
 
-![кількість інструментів нумера](toolbar_numbered.png)
+![Пронумерована панель інструментів](toolbar_numbered.png)
 
-## Document actions {#document-actions}
+## Дії з документом {#document-actions}
 
-- `None`: Nothing happens
-- `Long press`: Opens the [Context menu](../context_menu)
-- `Search`: Searches the document for pages and tools
-- `Undo`: Triggers the [Undo tool](../tools/undo)
-- `Redo`: Triggers the [Redo tool](../tools/redo)
-- `Background`: Opens the [Background dialog](../background)
-- `Save`: Saves the document state
-- `Change path`: Changes where the document is stored relative to the `Documents` folder
-  in [Data directory](../storage/#data-directory).
-- `Zoom in`: Zooms into the canvas at the current position. See [Camera](../utilities/#camera).
-- `Zoom out`: Zooms out of the canvas at the current position. See [Camera](../utilities/#camera).
-- `Rotate left`: Rotates the canvas counter-clockwise. See [Camera](../utilities/#camera).
-- `Rotate right`: Rotates the canvas clockwise. See [Camera](../utilities/#camera).
-- `Full screen`: Toggles [Full screen](../tools/full_screen)
-- `Hide UI`: Hides everything except the canvas. To leave this view, click the `Exit` button on the
-  bottom right.
-- `Next page`: Navigates to the next [page](../pages)
-- `Previous page`: Navigates to the previous [page](../pages)
-- `Select all`: Selects all elements on the canvas
-- `Paste`: Pastes the clipboard
-- `Tool 1-10`: Switches the active tool to the specified toolbar position
+- `None`: нічого не відбувається
+- `Long press`: відкриває [контекстне меню](../context_menu)
+- `Search`: шукає сторінки й інструменти в документі
+- `Undo`: запускає [інструмент «Скасувати»](../tools/undo)
+- `Redo`: запускає [інструмент «Повторити дію»](../tools/redo)
+- `Background`: відкриває [вікно налаштування фону](../background)
+- `Save`: зберігає стан документа
+- `Change path`: змінює місце збереження документа відносно папки `Documents`
+  у [каталозі даних](../storage/#data-directory).
+- `Zoom in`: збільшує масштаб полотна в поточній позиції. Див. [Камера](../utilities/#camera).
+- `Zoom out`: зменшує масштаб полотна в поточній позиції. Див. [Камера](../utilities/#camera).
+- `Rotate left`: повертає полотно проти годинникової стрілки. Див. [Камера](../utilities/#camera).
+- `Rotate right`: повертає полотно за годинниковою стрілкою. Див. [Камера](../utilities/#camera).
+- `Full screen`: вмикає або вимикає [повноекранний режим](../tools/full_screen)
+- `Hide UI`: приховує все, крім полотна. Щоб вийти з цього режиму, натисніть кнопку `Exit`
+  внизу праворуч.
+- `Next page`: переходить до наступної [сторінки](../pages)
+- `Previous page`: переходить до попередньої [сторінки](../pages)
+- `Select all`: вибирає всі елементи на полотні
+- `Paste`: вставляє вміст буфера обміну
+- `Tool 1-10`: активує інструмент у вказаній позиції на панелі
 
-The canvas rotation and zoom step can be changed in `Settings` → `Behaviours`.
+Крок повороту й масштабування полотна можна змінити в розділі `Settings` → `Behaviours`.
 
 ---
 
 ## Миша
 
-### Mouse configurations
+### Налаштування миші
 
-|                      Властивість | Типово | Опис                                                                                     |
-| -------------------------------: | :----: | :--------------------------------------------------------------------------------------- |
-| Сховати курсор під час малювання |  true  | Приховує курсор миші, коли ви малюєте, тому він не покриває ваш інсульт. |
+|                      Властивість | Типово | Опис                                                                                  |
+| -------------------------------: | :----: | :------------------------------------------------------------------------------------ |
+| Сховати курсор під час малювання |  true  | Приховує вказівник миші під час малювання, щоб він не закривав штрих. |
 
-### Mouse shortcuts
+### Швидкі дії мишею
 
-**Tool activators**:
+**Активація інструментів**:
 
-- `Left`: When holding the left mouse button. Defaults to `Active Tool`
-- `Middle`: When holding the mouse wheel. Defaults to `Hand Tool`
-- `Right`: When holding the right mouse button. Defaults to `Toolbar Position 2`
-- `Back`: When clicking 4th mouse button at the side of some mice.
-- `Forward`: When clicking 5th mouse button at the side of some mice.
+- `Left`: коли утримуєте ліву кнопку миші. Типове значення — `Active Tool`
+- `Middle`: коли утримуєте коліщатко миші. Типове значення — `Hand Tool`
+- `Right`: коли утримуєте праву кнопку миші. Типове значення — `Toolbar Position 2`
+- `Back`: коли натискаєте четверту кнопку збоку на деяких мишах.
+- `Forward`: коли натискаєте п’яту кнопку збоку на деяких мишах.
 
-**Document actions**:
+**Дії з документом**:
 
-_By default, the mouse document actions are all set to `None`._
+_Типово для всіх дій із документом за допомогою миші встановлено `None`._
 
-- `Double Left`: A double click on the left mouse button
-- `Triple Left`: A triple click on the left mouse button
-- `Double Middle`: A double click on the mouse wheel
-- `Triple Middle`: A triple click on the mouse wheel
-- `Double Right`: A double click on the right mouse button
-- `Triple Right`: A triple click on the right mouse button
-- `Double Back`: A double click on the 4th mouse button at the side of some mice
-- `Triple Back`: A triple click on the 4th mouse button at the side of some mice
-- `Double Forward`: A double click on the 5th mouse button at the side of some mice
-- `Triple Forward`: A triple click on the 5th mouse button at the side of some mice
+- `2× Ліворуч`: Клацніть двічі лівою кнопкою миші
+- `3× Ліворуч`: Клацніть тричі лівою кнопкою миші
+- `2× По центру`: Клацніть двічі коліщатком миші
+- `3× По центру`: Клацніть тричі коліщатком миші
+- `2× Праворуч`: Клацніть двічі правою кнопкою миші
+- `3× Праворуч`: Клацніть тричі правою кнопкою миші
+- `2× Назад`: Клацніть двічі четвертою кнопкою збоку миші, якщо вона є
+- `3× Назад`: Клацніть тричі четвертою кнопкою збоку миші, якщо вона є
+- `2× Уперед`: Клацніть двічі п’ятою кнопкою збоку миші, якщо вона є
+- `3× Уперед`: Клацніть тричі п’ятою кнопкою збоку миші, якщо вона є
 
 ## Дотик
 
-### Touch configurations
+### Налаштування дотиків
 
-|      Властивість | Типово | Опис                                                                                                            |
-| ---------------: | :----: | :-------------------------------------------------------------------------------------------------------------- |
-|   Input gestures |  true  | Lets you move and zoom the canvas with touch gestures, even while drawing tool is selected.     |
-| Перемістити жест |  true  | Дозволяє жести мультисенсорного екрану перемістити полотно замість взаємодії з вмістом нотаток. |
+|        Властивість | Типово | Опис                                                                                                           |
+| -----------------: | :----: | :------------------------------------------------------------------------------------------------------------- |
+|     Жести введення |  true  | Дає змогу переміщати й масштабувати полотно жестами, навіть якщо вибрано інструмент малювання. |
+| Переміщати жестами |  true  | Дає змогу переміщати полотно кількома пальцями без взаємодії з вмістом нотатки.                |
 
-### Touch shortcuts
+### Швидкі дії дотиком
 
-**Tool activators**:
+**Активація інструментів**:
 
-- `Touch`: When touching the screen. Defaults to `Active Tool`
+- `Touch`: коли торкаєтеся екрана. Типове значення — `Active Tool`
 
-**Document actions**:
+**Дії з документом**:
 
-_By default, the touch document actions are all set to `None`._
+_Типово для всіх дій із документом за допомогою дотиків встановлено `None`._
 
-- `Double press action`: A double-tap
-- `Triple press action`: A triple-tap
-- `Two finger tap`: A simultaneous two-finger tap
-- `Three finger tap`: A simultaneous three-finger tap
+- `Дія подвійного натискання`: Торкніться двічі
+- `Дія потрійного натискання`: Торкніться тричі
+- `Дотик двома пальцями`: Торкніться двома пальцями одночасно
+- `Дотик трьома пальцями`: Торкніться трьома пальцями одночасно
 
-## Keyboard {#keyboard}
+## Клавіатура {#keyboard}
 
-Keyboard actions are divided into the categories hold shortcuts
-for **tool activators**, general and project
-for **document actions**.
+У розділі **Налаштування → Пристрої введення → Клавіатура** використовуйте **Утримання клавіш** для активаторів інструментів,
+**Загальні** і **Проєкт** для дій із документом, а **Мітка** — для
+[форматування міток](#editing-a-label).
 
-### Hold shortcuts
+Виберіть дію й натисніть нову комбінацію клавіш. Якщо її вже
+використовує інша дія, спочатку змініть ту прив’язку. Кнопка скидання відновлює типове значення.
+Якщо після оновлення нова типова комбінація конфліктує зі збереженою власною,
+власна комбінація продовжує працювати. У налаштуваннях клавіатури відображаються обидві конфліктні дії.
 
-_There is no default configuration. You may add any key mappings
-to **tool activators**._
+### Комбінації з утриманням клавіші
+
+_Типових налаштувань немає. Для **активаторів інструментів** можна призначати
+будь-які клавіші._
 
 ### Загальні налаштування
 
 - `Ctrl` + `N`: новий файл
 - `Ctrl` + `Shift` + `N`: новий файл з шаблону
-- `Ctrl` + `E`: Експорт файлу
-- `Ctrl` + `Shift` + `E`: Export file (text based)
-- `Ctrl` + `Alt` + `Shift` + `E`: Export file as image
-- `Ctrl` + `Shift` + `P`: Export file as PDF
-- `Ctrl` + `Alt` + `E`: Export file as SVG
-- `Ctrl` + `Alt` + `S`: Відкрити налаштування
+- `Ctrl` + `Shift` + `S`: Експорт
+- `Ctrl` + `Shift` + `E`: Експортувати як текст
+- `Ctrl` + `Alt` + `Shift` + `E`: Експортувати як зображення
+- `Ctrl` + `Shift` + `P`: Експорт в PDF
+- `Ctrl` + `Alt` + `E`: Експортувати як SVG
+- `Ctrl` + `Alt` + `P`: Відкрити набори
 - `Ctrl` + `Alt` + `S`: Відкрити налаштування
 - `Escape`: Escape
 
-### Проект
+### Проєкт
 
-- `Ctrl` + `K`: Open search
-- `Ctrl` + `Z`: Відмінити
-- `Ctrl` + `Y`: Повторити
-- `Ctrl` + `B`: Відкрити фонове вікно
+- `Ctrl` + `K`: Відкрити пошук
+- `Ctrl` + `Z`: Скасувати
+- `Ctrl` + `Y`: Повторити дію
+- `Ctrl` + `Shift` + `B`: Відкрити діалогове вікно тла
 - `Ctrl` + `S`: Зберегти
 - `Alt` + `S`: Змінити шлях
-- `Ctrl` + `+`: Збільшувати масштаб
-- `Ctrl` + `-`: Збільшити
-- `Ctrl` + `Shift` + `Left`: Rotate canvas left
-- `Ctrl` + `Shift` + `Right`: Rotate canvas right
-- Hold `Shift` + `Space` and drag with a mouse or stylus: Rotate around the center of the canvas (configurable under Settings → Inputs → Keyboard → Project)
-- `F11`: Full screen
-- `F12`: Hide UI
-- `Arrow Right`: Next slide in presentation
-- `Arrow Left`: Previous slide in presentation
-- `Page Down`: Next page
-- `Page Up`: Previous page
-- `Ctrl` + `Space`: Pause presentation
-- `Ctrl` + `A`: Select all
-- `Ctrl` + `V`: Pastes the clipboard
+- `Ctrl` + `+`: Збільшити масштаб
+- `Ctrl` + `-`: Зменшити масштаб
+- `Ctrl` + `Shift` + `Left`: Повернути ліворуч
+- `Ctrl` + `Shift` + `Right`: Повернути праворуч
+- Утримуйте `Shift` + `Space` і перетягуйте мишею або стилусом, щоб обертати полотно навколо його центра (налаштовується в розділі Налаштування → Пристрої введення → Клавіатура → Проєкт)
+- `F11`: На весь екран
+- `F12`: Приховати інтерфейс
+- `Arrow Right`: Наступний слайд презентації
+- `Arrow Left`: Попередній слайд презентації
+- `Page Down`: Наступна сторінка
+- `Page Up`: Попередня сторінка
+- `Ctrl` + `Space`: Призупинити презентацію
+- `Ctrl` + `A`: Виділити все
+- `Ctrl` + `V`: Вставити вміст буфера обміну
 - `Ctrl` + (`1` - `0`): Перемкнутися на інструмент
 
-## Stylus
+### Редагування мітки
 
-### Stylus configurations
+Ці комбінації діють під час редагування мітки. У macOS та iOS можна також
+використовувати `Command` замість `Ctrl` у типових комбінаціях для міток.
 
-|                     Властивість |              Values              | Опис                                                                                                                                    |
-| ------------------------------: | :------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
-|               Stylus only input | Automatic, Always on, Always off | Prevents accidental marks from your hand or mouse when only stylus input can draw.                                      |
-| Показати лише перемикач стилусу |            true, false           | Показує тільки перемикач стилю в редакторі після того, як Butterfly виявить стилюс.                                     |
-|                 Ігнорувати тиск |       Never, First, Always       | Controls whether a stylus pressure changes the stroke and works around inaccurate pressure readings from some styluses. |
+| Сполучення клавіш       | Форматований текст | Markdown    |
+| ----------------------- | ------------------ | ----------- |
+| `Ctrl` + `B`            | Жирний             | Жирний      |
+| `Ctrl` + `I`            | Курсив             | Курсив      |
+| `Ctrl` + `U`            | Підкреслений       | —           |
+| `Ctrl` + `Shift` + `X`  | Закреслений        | Закреслений |
+| `Ctrl` + зворотна лапка | —                  | Код у рядку |
+| `Ctrl` + `L`            | Вирівняти ліворуч  | —           |
+| `Ctrl` + `E`            | Центр              | —           |
+| `Ctrl` + `R`            | Вирівняти праворуч | —           |
+| `Ctrl` + `J`            | Вирівняти          | —           |
 
-### Stylus shortcuts
+Виділіть текст, щоб відформатувати його, або натисніть комбінацію перед введенням тексту. У Markdown
+комбінація оточує виділення маркерами або розміщує курсор між ними.
 
-By default, the stylus is configured to function with the
-following **tool activators**:
+## Стилус
 
-- `Stylus`: Using the stylus normally. Defaults to `Active Tool`
-- `Inverted Stylus`: Using the stylus in inverted mode. Defaults to the core path eraser preset (existing saved mappings are preserved)
-- `First`: While holding its primary button, if supported. Defaults to  `Toolbar Position 3` (often
-  path-eraser)
-- `Second`: While holding its secondary button, if supported. Defaults to `Toolbar Position 2`
+### Налаштування стилуса
 
-_By default, the stylus **document actions** are all set to `None`._
+|                                   Властивість |                    Значення                    | Опис                                                                                                                                         |
+| --------------------------------------------: | :--------------------------------------------: | :------------------------------------------------------------------------------------------------------------------------------------------- |
+|                        Введення лише стилусом | Автоматично, Завжди увімкнено, Завжди вимкнено | Запобігає випадковим слідам від руки чи миші, коли малювати можна лише стилусом.                                             |
+| Показувати перемикач «Введення лише стилусом» |                   true, false                  | Показує в редакторі перемикач режиму «Лише стилус», коли Butterfly виявляє стилус.                                           |
+|                             Ігнорувати натиск |             Ніколи, Перший, Завжди             | Визначає, чи впливає натиск стилуса на штрих, і допомагає уникнути проблем із неточними показниками натиску деяких стилусів. |
 
-- `Double Stylus`: Double-tapping using a stylus
-- `Triple Stylus`: Triple-tapping using a stylus
-- `Double Inverted Stylus`: Double-tapping using a stylus in inverted mode
-- `Triple Inverted Stylus`: Triple-tapping using a stylus in inverted mode
-- `Double First`: Double-tapping using a stylus while holding its primary button
-- `Triple First`: Triple-tapping using a stylus while holding its primary button
-- `Double Second`: Double-tapping using a stylus while holding its secondary button
-- `Triple Second`: Triple-tapping using a stylus while holding its secondary button
+### Швидкі дії стилусом
+
+Типово для стилуса налаштовано
+такі **активатори інструментів**:
+
+- `Stylus`: звичайне використання стилуса. Типове значення — `Active Tool`
+- `Inverted Stylus`: використання перевернутого стилуса. Типово використовується вбудована заготовка гумки для цілих штрихів (наявні прив’язки зберігаються)
+- `First`: коли утримуєте основну кнопку, якщо вона підтримується. Типове значення — `Toolbar Position 3` (часто
+  гумка для цілих штрихів)
+- `Second`: коли утримуєте другу кнопку, якщо вона підтримується. Типове значення — `Toolbar Position 2`
+
+_Типово для всіх **дій із документом** за допомогою стилуса встановлено `None`._
+
+- `2× Стилус`: Торкніться двічі стилусом
+- `3× Стилус`: Торкніться тричі стилусом
+- `2× Перевернутий стилус`: Торкніться двічі перевернутим стилусом
+- `3× Перевернутий стилус`: Торкніться тричі перевернутим стилусом
+- `2× Перший`: Торкніться двічі стилусом, утримуючи першу кнопку
+- `3× Перший`: Торкніться тричі стилусом, утримуючи першу кнопку
+- `2× Другий`: Торкніться двічі стилусом, утримуючи другу кнопку
+- `3× Другий`: Торкніться тричі стилусом, утримуючи другу кнопку

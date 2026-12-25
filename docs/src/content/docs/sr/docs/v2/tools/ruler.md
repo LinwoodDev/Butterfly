@@ -1,23 +1,23 @@
 ---
-title: Ruler tool
+title: Lenjir
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 Alat koji se uključuje i isključuje]
 
-This is a special tool.
-You can't select it and it gets toggled if you click on it.
+Ovo je poseban alat.
+Ne možete da ga izaberete. Klikom ga uključujete ili isključujete.
 
 :::
 
-Click the Ruler tool to show a ruler over the canvas; click it again to hide it. When the pointer is over the ruler, drawing input snaps to the nearer ruler edge. This makes it easier to draw a straight line with another drawing tool.
+Kliknite na alat Lenjir da biste prikazali lenjir preko platna. Kliknite ponovo da biste ga sakrili. Kada je pokazivač iznad lenjira, potez se poravnava sa bližom ivicom lenjira. Tako možete lakše da nacrtate pravu liniju drugim alatom za crtanje.
 
-Drag the ruler to move it. Rotate it with a touch gesture or with the secondary mouse button while dragging. The angle control in the ruler's properties lets you enter an exact rotation. Rotation snaps near quarter turns to help align the ruler horizontally or vertically.
+Prevucite lenjir da ga pomerite. Okrenite ga pokretom prstiju ili prevlačenjem uz pritisnut sekundarni taster miša. U svojstvima lenjira možete da unesete tačan ugao rotacije. Blizu uglova deljivih sa 90° lenjir se automatski poravnava vodoravno ili uspravno.
 
-## Configuration
+## Podešavanja
 
-| Property     | Default          | Opis                                                                      |
-| ------------ | ---------------- | ------------------------------------------------------------------------- |
-| Veličina     | 100              | The ruler's height.                                       |
-| Pozadina     | Nije postavljeno | Fill color of the ruler; uses the theme when unset.       |
-| Prednji plan | Nije postavljeno | Color of the ruler marks; chosen for contrast when unset. |
-| Ugao         | 0°               | Runtime angle control shown while the ruler is active.    |
+| Svojstvo     | Podrazumevana vrednost | Opis                                                                                                           |
+| ------------ | ---------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Veličina     | 100                    | Visina lenjira.                                                                                |
+| Pozadina     | Nije postavljeno       | Boja ispune lenjira. Ako nije podešena, koristi se boja teme.                  |
+| Prednji plan | Nije postavljeno       | Boja oznaka na lenjiru. Ako nije podešena, automatski se bira kontrastna boja. |
+| Ugao         | 0°                     | Kontrola ugla koja se prikazuje dok je lenjir aktivan.                                         |

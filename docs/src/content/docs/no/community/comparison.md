@@ -1,217 +1,217 @@
 ---
-title: Comparison
+title: Sammenligning
 ---
 
-Butterfly is a note-taking app that aims for a unified experience across all platforms. It combines a simple UI with powerful customization. This page compares Butterfly to other popular note-taking and drawing applications to highlight what makes Butterfly unique.
+Butterfly er en notatapp som skal gi deg den samme opplevelsen på alle plattformer. Den kombinerer et enkelt brukergrensesnitt med mange tilpasningsmuligheter. Her sammenligner vi Butterfly med andre populære notat- og tegneapper for å vise hva som gjør Butterfly unikt.
 
-This comparison reflects Butterfly 2.6.0 and later. See the [changelog](/changelog/) for changes in newer releases.
+Denne sammenligningen gjelder Butterfly 2.6.0 og nyere. Se [endringsloggen](/changelog/) for endringer i nyere utgaver.
 
-## Quick Comparison Table
+## Kort sammenligningstabell
 
-| Feature             | Butterfly                                           | OneNote                | Obsidian                           | Excalidraw                     | Xournal++                                          | Samsung Notes                                        |
-| ------------------- | --------------------------------------------------- | ---------------------- | ---------------------------------- | ------------------------------ | -------------------------------------------------- | ---------------------------------------------------- |
-| **Open Source**     | ✅ Yes (AGPL-3.0) | ❌ No                   | ❌ No                               | ✅ Yes (MIT) | ✅ Yes (GPL-2.0) | ❌ No                                                 |
-| **Cost**            | Free                                                | Free                   | Free (personal) | Free + Paid tiers              | Free                                               | Free                                                 |
-| **Android**         | ✅                                                   | ✅                      | ✅                                  | ❌                              | ❌                                                  | ✅                                                    |
-| **Windows**         | ✅                                                   | ✅                      | ✅                                  | ❌                              | ✅ (Windows 10)                  | 🟧 Limited (Samsung devices ONLY) |
-| **Linux**           | ✅                                                   | ❌                      | ✅                                  | ❌                              | ✅                                                  | ❌                                                    |
-| **macOS**           | ✅                                                   | ✅                      | ✅                                  | ❌                              | ✅                                                  | ❌                                                    |
-| **Web**             | ✅                                                   | ✅                      | ❌                                  | ✅                              | ❌                                                  | ❌                                                    |
-| **Infinite Canvas** | ✅ Full                                              | ✅ Positive coords only | ✅                                  | ✅                              | ❌ Fixed pages                                      | ❌ Fixed pages                                        |
-| **Handwriting**     | ✅                                                   | ✅                      | 🟧 Limited                         | ✅ Drawing                      | ✅                                                  | ✅                                                    |
-| **Custom Colors**   | ✅ Full palette                                      | ✅                      | ✅ Themes                           | ✅                              | ✅                                                  | ✅                                                    |
-| **PDF Import**      | ✅                                                   | ✅                      | 🟧 Limited                         | ❌                              | ✅                                                  | ✅                                                    |
-| **PDF Export**      | ✅                                                   | ✅                      | ✅                                  | ✅                              | ✅                                                  | ✅                                                    |
-| **SVG Support**     | ✅                                                   | ❌                      | ❌                                  | ✅                              | ❌                                                  | ❌                                                    |
-| **Offline Use**     | ✅                                                   | ✅                      | ✅                                  | ✅ Basic                        | ✅                                                  | ✅                                                    |
-| **Cloud Sync**      | WebDAV                                              | OneDrive/SharePoint    | Paid sync                          | Paid collab                    | Manuell                                            | OneDrive/Samsung Cloud                               |
+| Funksjon                 | Butterfly                                          | OneNote                     | Obsidian                  | Excalidraw                     | Xournal++                                         | Samsung Notes                                          |
+| ------------------------ | -------------------------------------------------- | --------------------------- | ------------------------- | ------------------------------ | ------------------------------------------------- | ------------------------------------------------------ |
+| **Åpen kildekode**       | ✅ Ja (AGPL-3.0) | ❌ Nei                       | ❌ Nei                     | ✅ Ja (MIT)  | ✅ Ja (GPL-2.0) | ❌ Nei                                                  |
+| **Pris**                 | Gratis                                             | Gratis                      | Gratis til personlig bruk | Gratis og betalte abonnementer | Gratis                                            | Gratis                                                 |
+| **Android**              | ✅                                                  | ✅                           | ✅                         | ❌                              | ❌                                                 | ✅                                                      |
+| **Windows**              | ✅                                                  | ✅                           | ✅                         | ❌                              | ✅ (Windows 10)                 | 🟧 Begrenset (bare Samsung-enheter) |
+| **Linux**                | ✅                                                  | ❌                           | ✅                         | ❌                              | ✅                                                 | ❌                                                      |
+| **macOS**                | ✅                                                  | ✅                           | ✅                         | ❌                              | ✅                                                 | ❌                                                      |
+| **Web**                  | ✅                                                  | ✅                           | ❌                         | ✅                              | ❌                                                 | ❌                                                      |
+| **Uendelig lerret**      | ✅ Full støtte                                      | ✅ Bare positive koordinater | ✅                         | ✅                              | ❌ Faste sider                                     | ❌ Faste sider                                          |
+| **Håndskrift**           | ✅                                                  | ✅                           | 🟧 Begrenset              | ✅ Tegning                      | ✅                                                 | ✅                                                      |
+| **Egendefinerte farger** | ✅ Full palett                                      | ✅                           | ✅ Temaer                  | ✅                              | ✅                                                 | ✅                                                      |
+| **PDF-import**           | ✅                                                  | ✅                           | 🟧 Begrenset              | ❌                              | ✅                                                 | ✅                                                      |
+| **PDF-eksport**          | ✅                                                  | ✅                           | ✅                         | ✅                              | ✅                                                 | ✅                                                      |
+| **SVG-støtte**           | ✅                                                  | ❌                           | ❌                         | ✅                              | ❌                                                 | ❌                                                      |
+| **Bruk uten nett**       | ✅                                                  | ✅                           | ✅                         | ✅ Grunnleggende                | ✅                                                 | ✅                                                      |
+| **Skysynkronisering**    | WebDAV                                             | OneDrive/SharePoint         | Betalt synkronisering     | Betalt samarbeid               | Manuell                                           | OneDrive/Samsung Cloud                                 |
 
-## Detailed Comparisons
+## Detaljerte sammenligninger
 
-### Butterfly vs Microsoft OneNote
+### Butterfly sammenlignet med Microsoft OneNote
 
-**Similarities:**
+**Likheter:**
 
-- Infinite canvas for freeform note-taking
-- Strong handwriting and drawing support
-- Support for images and multimedia content
-- Cross-platform availability
+- Uendelig lerret for fritt plasserte notater
+- God støtte for håndskrift og tegning
+- Støtte for bilder og multimedieinnhold
+- Tilgjengelig på flere plattformer
 
-**Butterfly Advantages:**
+**Fordeler med Butterfly:**
 
-- **Open source** – You can inspect, modify, and contribute to the code
-- **True infinite canvas** – No coordinate limitations
-- **Better privacy** – Store data locally or choose your own WebDAV provider
-- **Lighter weight** – Faster startup and lower resource usage
-- **SVG support** – Vector graphics import and export
-- **No vendor lock-in** – Your data stays under your control
-- **OneNote import** – Convert `.one` sections and `.onepkg` notebooks into Butterfly documents. See the [OneNote import guide](/docs/v2/onenote/) for supported content and conversion limits
+- **Åpen kildekode** – Du kan inspisere, endre og bidra til koden
+- **Virkelig uendelig lerret** – Ingen koordinatbegrensninger
+- **Bedre personvern** – Lagre data lokalt eller velg din egen WebDAV-leverandør
+- **Lavere ressursbruk** – Raskere oppstart og mindre belastning på enheten
+- **SVG-støtte** – Import og eksport av vektorgrafikk
+- **Ingen leverandørbinding** – Du beholder kontrollen over dataene dine
+- **OneNote-import** – Konverter `.one`-inndelinger og `.onepkg`-notatblokker til Butterfly-dokumenter. Se [veiledningen for OneNote-import](/docs/v2/onenote/) for støttet innhold og begrensninger ved konvertering
 
-**OneNote Advantages:**
+**Fordeler med OneNote:**
 
-- **Deep Microsoft ecosystem integration** – Works seamlessly with Office 365
-- **Advanced OCR** – Text recognition from handwritten notes and images
-- **Enterprise features** – Advanced sharing and permission management
+- **Tett integrasjon med Microsofts økosystem** – Fungerer sømløst med Office 365
+- **Avansert OCR** – Tekstgjenkjenning i håndskrevne notater og bilder
+- **Bedriftsfunksjoner** – Avansert deling og administrasjon av tillatelser
 
-**Best for:**
+**Passer best for:**
 
-- **Butterfly**: Privacy-conscious users, Linux users, those wanting lightweight open-source solutions
-- **OneNote**: Microsoft ecosystem users, teams needing collaboration, macOS users
+- **Butterfly**: Personvernbevisste brukere, Linux-brukere og de som ønsker lette løsninger med åpen kildekode
+- **OneNote**: Brukere i Microsoft-økosystemet, team med behov for samarbeid og macOS-brukere
 
-### Butterfly vs Obsidian
+### Butterfly sammenlignet med Obsidian
 
-**Similarities:**
+**Likheter:**
 
-- Cross-platform support
-- Customizable interface and themes
-- Local data storage with sync options
-- Markdown support, including [formatted labels on the canvas](/docs/v2/tools/label/)
+- Støtte for flere plattformer
+- Brukergrensesnitt og temaer som kan tilpasses
+- Lokal datalagring med mulighet for synkronisering
+- Markdown-støtte, inkludert [formaterte etiketter på lerretet](/docs/v2/tools/label/)
 
-**Butterfly Advantages:**
+**Fordeler med Butterfly:**
 
-- **Canvas-based interface** – Freeform drawing and note placement
-- **Built-in drawing tools** – No plugins required for handwriting
-- **Simpler learning curve** – Ready to use out of the box
-- **Better for visual thinkers** – Infinite canvas for mind mapping
-- **Web version available** – No installation required
+- **Lerretsbasert grensesnitt** – Tegn og plasser notater fritt
+- **Innebygde tegneverktøy** – Håndskrift krever ingen programtillegg
+- **Enkelt å lære** – Klar til bruk med én gang
+- **Bedre for deg som tenker visuelt** – Uendelig lerret for tankekart
+- **Nettversjon tilgjengelig** – Ingen installasjon nødvendig
 
-**Obsidian Advantages:**
+**Fordeler med Obsidian:**
 
-- **Powerful linking system** – Bidirectional links between notes
-- **Markdown-based** – Future-proof plain text format
-- **Advanced search** – Complex queries and filtering
-- **Graph view** – Visualize connections between notes
-- **Better for text-heavy notes** – Structured note organization
-- **Plugin/extension support** – For enhanced functionality
+- **Kraftig lenkesystem** – Toveislenker mellom notater
+- **Basert på Markdown** – Fremtidssikkert rent tekstformat
+- **Avansert søk** – Komplekse søk og filtrering
+- **Grafvisning** – Se sammenhenger mellom notater
+- **Bedre for notater med mye tekst** – Strukturert organisering av notater
+- **Støtte for tillegg og utvidelser** – Flere funksjonsmuligheter
 
-**Best for:**
+**Passer best for:**
 
-- **Butterfly**: Visual note-takers, sketching, casual note-taking, students
-- **Obsidian**: Knowledge workers, researchers, those building personal knowledge bases
+- **Butterfly**: Visuelle notater, skisser, hverdagsnotater og studenter
+- **Obsidian**: Kunnskapsarbeidere, forskere og de som bygger egne kunnskapsbaser
 
-### Butterfly vs Excalidraw
+### Butterfly sammenlignet med Excalidraw
 
-**Similarities:**
+**Likheter:**
 
-- Excellent drawing and diagramming capabilities
-- Clean, intuitive interface
-- Web-based accessibility
-- Open-source foundation
-- Hand-drawn aesthetic for diagrams
-- Reusable components through [Butterfly packs](/docs/v2/pack/#components)
+- Svært gode verktøy for tegning og diagrammer
+- Ryddig og intuitivt brukergrensesnitt
+- Tilgang via nettleser
+- Bygger på åpen kildekode
+- Diagrammer med håndtegnet preg
+- Gjenbrukbare komponenter via [Butterfly-pakker](/docs/v2/pack/#components)
 
-**Butterfly Advantages:**
+**Fordeler med Butterfly:**
 
-- **Mobile apps** – iOS and Android support
-- **Desktop applications** – Windows and Linux apps available
-- **Text editing** – Rich text, Markdown, mathematical formulas, and [tables](/docs/v2/tools/table/)
-- **File management** – Organize notes with pages and structure
-- **PDF import** – Annotate existing documents
-- **Offline-first** – Works without an internet connection
+- **Mobilapper** – Støtte for iOS og Android
+- **Skrivebordsapper** – Apper for Windows og Linux
+- **Tekstredigering** – Rik tekst, Markdown, matematiske formler og [tabeller](/docs/v2/tools/table/)
+- **Filbehandling** – Organiser notater med sider og struktur
+- **PDF-import** – Kommenter eksisterende dokumenter
+- **Laget for frakoblet bruk** – Fungerer uten internett
 
-**Excalidraw Advantages:**
+**Fordeler med Excalidraw:**
 
-- **Collaboration focus** – Real-time collaborative drawing; Butterfly's [collaboration](/docs/v2/collaboration/) is experimental and requires enabling an experiment
-- **Excalidraw Plus features** – Professional collaboration tools
-- **Integration friendly** – Embeds well in other applications
-- **Specialized for diagrams** – Purpose-built for technical drawings
+- **Vekt på samarbeid** – Tegn sammen i sanntid. [Samarbeid](/docs/v2/collaboration/) i Butterfly er eksperimentelt og må aktiveres under eksperimenter
+- **Excalidraw Plus-funksjoner** – Profesjonelle samarbeidsverktøy
+- **Enkel integrasjon** – Lett å bygge inn i andre apper
+- **Spesialisert på diagrammer** – Utviklet for tekniske tegninger
 
-**Best for:**
+**Passer best for:**
 
-- **Butterfly**: General note-taking with drawing, mobile users, offline work
-- **Excalidraw**: Team diagramming, technical documentation, collaborative sketching
+- **Butterfly**: Vanlige notater med tegninger, mobilbrukere og arbeid uten nettilgang
+- **Excalidraw**: Diagrammer i team, teknisk dokumentasjon og felles skissering
 
-### Butterfly vs Xournal++
+### Butterfly sammenlignet med Xournal++
 
-**Similarities:**
+**Likheter:**
 
-- Excellent handwriting support
-- PDF annotation capabilities
-- Open-source and free
-- Cross-platform (Windows, Linux)
-- Stylus/pen input optimization
+- Svært god støtte for håndskrift
+- Mulighet for å kommentere PDF-filer
+- Gratis og med åpen kildekode
+- Flere plattformer (Windows, Linux)
+- Optimalisert for digital penn
 
-**Butterfly Advantages:**
+**Fordeler med Butterfly:**
 
-- **Mobile support** – iOS and Android support
-- **Web version** – Browser-based access
-- **Modern interface** – Contemporary design and UX
-- **Infinite canvas** – Not limited to page boundaries
-- **Cloud sync** – WebDAV integration built-in
-- **Multiple export formats** – SVG, PNG, PDF support
-- **Xournal++ compatibility** – Import and export `.xopp` files alongside PDF workflows
+- **Mobilstøtte** – Støtte for iOS og Android
+- **Nettversjon** – Tilgang via nettleser
+- **Moderne grensesnitt** – Tidsriktig design og brukeropplevelse
+- **Uendelig lerret** – Ingen sidekanter som begrenser plassen
+- **Skysynkronisering** – Innebygd WebDAV-støtte
+- **Flere eksportformater** – Støtte for SVG, PNG og PDF
+- **Kompatibilitet med Xournal++** – Importer og eksporter `.xopp`-filer ved siden av arbeidet med PDF-filer
 
-**Xournal++ Advantages:**
+**Fordeler med Xournal++:**
 
-- **Built with GTK** – Natively integrated in the GNOME interface
-- **Audio recording** – Link audio notes to written content
+- **Bygd med GTK** – Integrert direkte i GNOME-grensesnittet
+- **Lydopptak** – Knytt lydnotater til skriftlig innhold
 
-**Best for:**
+**Passer best for:**
 
-- **Butterfly**: Mobile note-taking, modern UI preferences, cloud sync needs
-- **Xournal++**: Academic users, PDF-heavy workflows
+- **Butterfly**: Notater på mobilen, moderne brukergrensesnitt og synkronisering med skyen
+- **Xournal++**: Akademikere og de som jobber mye med PDF-filer
 
-### Butterfly vs Samsung Notes
+### Butterfly sammenlignet med Samsung Notes
 
-**Similarities:**
+**Likheter:**
 
-- Excellent handwriting support
-- PDF annotation capabilities
-- Free
-- Stylus/pen input optimization
+- Svært god støtte for håndskrift
+- Mulighet for å kommentere PDF-filer
+- Gratis
+- Optimalisert for digital penn
 - Maler
 
-**Butterfly Advantages:**
+**Fordeler med Butterfly:**
 
-- **Mobile support** – iOS and Android support
-- **Web version** – Browser-based access
-- **Infinite canvas** – Not limited to page boundaries
-- **Cloud sync** – WebDAV integration built-in
-- **Multiple export formats** – SVG, PNG, PDF support
-- **Cross-platform** – Windows, Android, iOS, and Linux
+- **Mobilstøtte** – Støtte for iOS og Android
+- **Nettversjon** – Tilgang via nettleser
+- **Uendelig lerret** – Ingen sidekanter som begrenser plassen
+- **Skysynkronisering** – Innebygd WebDAV-støtte
+- **Flere eksportformater** – Støtte for SVG, PNG og PDF
+- **Flere plattformer** – Windows, Android, iOS og Linux
 
-**Samsung Notes Advantages:**
+**Fordeler med Samsung Notes:**
 
-- **Native OneUI** – OneUI’s interface design
-- **Audio recording** – Link audio notes to written content
-- **Optimized for Samsung devices** – Works best on Samsung devices running OneUI, Samsung’s operating system
+- **Innebygd One UI** – Grensesnittet følger utformingen til One UI
+- **Lydopptak** – Knytt lydnotater til skriftlig innhold
+- **Optimalisert for Samsung-enheter** – Fungerer best på Samsung-enheter med Samsungs operativsystem One UI
 
-**Best for:**
+**Passer best for:**
 
-- **Butterfly**: Mobile note-taking, cloud sync needs, infinite canvas, cross-platform usage
-- **Samsung Notes**: PDF-heavy workflows, Samsung devices
+- **Butterfly**: Mobilnotater, skysynkronisering, uendelig lerret og bruk på tvers av plattformer
+- **Samsung Notes**: Omfattende bruk av PDF-filer og Samsung-enheter
 
-## Migration and Compatibility
+## Migrering og kompatibilitet
 
-**From OneNote:**
+**Fra OneNote:**
 
-- Export a section as `.one` or a notebook as `.onepkg`, then choose **Add → Import → OneNote** in Butterfly. Native OneNote import is available from 2.6.0-beta.1 onward
-- Follow the [OneNote import guide](/docs/v2/onenote/) for export instructions, supported content, import limitations, and XPS printout conversion
-- Review the imported pages and keep the original notebook: unsupported objects may be omitted, and formatting can differ
-- Use PDF export and import when a rendered copy is sufficient
-- Consider using WebDAV sync to replace OneDrive synchronization
+- Eksporter en inndeling som `.one` eller en notatblokk som `.onepkg`, og velg deretter **Legg til → Import → OneNote** i Butterfly. Innebygd OneNote-import er tilgjengelig fra versjon 2.6.0-beta.1
+- Se [veiledningen for OneNote-import](/docs/v2/onenote/) for eksportinstruksjoner, støttet innhold, importbegrensninger og konvertering av XPS-utskrifter
+- Gå gjennom de importerte sidene og behold den opprinnelige notatblokken. Objekter som ikke støttes, kan bli utelatt, og formateringen kan bli annerledes
+- Bruk PDF-eksport og -import når det holder med en gjengitt kopi
+- Vurder WebDAV i stedet for OneDrive til synkronisering
 
-**From Obsidian:**
+**Fra Obsidian:**
 
-- Import Markdown files using **Add → Import → File**, or add formatted text with the [Label tool](/docs/v2/tools/label/)
-- Convert Markdown files to PDF for import if needed
-- Review links and formatting after import; Obsidian's vault structure and plugins are not converted into Butterfly features
-- Use Butterfly's infinite canvas for mind maps instead of the graph view
+- Importer Markdown-filer med **Legg til → Import → Fil**, eller legg til formatert tekst med [etikettverktøyet](/docs/v2/tools/label/)
+- Konverter Markdown-filer til PDF før import ved behov
+- Sjekk lenker og formatering etter import. Mappestrukturen i Obsidian-hvelvet og programtilleggene konverteres ikke til Butterfly-funksjoner
+- Bruk det uendelige lerretet i Butterfly til tankekart i stedet for grafvisningen
 
-**From Excalidraw:**
+**Fra Excalidraw:**
 
-- Export drawings as SVG and import them into Butterfly. The SVG is placed as an image rather than converted into editable Butterfly shapes; see [Importing](/docs/v2/importing/)
-- For shared editing, see Butterfly's experimental [collaboration](/docs/v2/collaboration/). WebDAV sync keeps files synchronized between devices
-- Transition from pure diagramming to mixed note-taking
+- Eksporter tegninger som SVG og importer dem i Butterfly. SVG-filen settes inn som et bilde og konverteres ikke til redigerbare Butterfly-former. Se [Import](/docs/v2/importing/)
+- Se den eksperimentelle funksjonen for [samarbeid](/docs/v2/collaboration/) i Butterfly hvis dere vil redigere sammen. WebDAV-synkronisering holder filene oppdatert på tvers av enheter
+- Gå fra rene diagrammer til notater med blandet innhold
 
-**From Xournal++:**
+**Fra Xournal++:**
 
-- Import `.xopp` files directly using **Add → Import → File**, or export annotated PDFs from Xournal++ and import them into Butterfly
-- Review imported handwriting, images, and page layout. Butterfly can also [export to Xournal++](/docs/v2/exporting/) when you need to move a copy back
-- Adapt from a page-based to an infinite canvas workflow
+- Importer `.xopp`-filer direkte med **Legg til → Import → Fil**, eller eksporter kommenterte PDF-filer fra Xournal++ og importer dem i Butterfly
+- Sjekk importert håndskrift, bilder og sideoppsett. Butterfly kan også [eksportere til Xournal++](/docs/v2/exporting/) når du trenger å flytte en kopi tilbake
+- Gå fra sidebasert arbeid til et uendelig lerret
 
-**From Samsung Notes:**
+**Fra Samsung Notes:**
 
-- Export notes as PDFs and import them into Butterfly
-- Handwritten annotations should be redrawn in Butterfly for the best experience
-- Adapt from a page-based to an infinite canvas workflow
+- Eksporter notater som PDF-filer og importer dem i Butterfly
+- Tegn håndskrevne merknader på nytt i Butterfly for best mulig resultat
+- Gå fra sidebasert arbeid til et uendelig lerret

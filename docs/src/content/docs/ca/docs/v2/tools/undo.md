@@ -1,13 +1,13 @@
 ---
-title: Undo tool
+title: Eina «Desfer»
 ---
 
-:::note[⚡ Action tool]
+:::note[⚡ Eina d’acció]
 
-This is a special action tool.
-It can't be selected and will run the action immediately when you click on it.
+És una eina d’acció especial.
+No es pot seleccionar. L’acció s’executa tan bon punt hi fas clic.
 
 :::
 
-When clicking on this tool you can undo your last action.
-See the [redo tool](../redo) for redoing your last action.
+Feu clic en aquesta eina per desfer la darrera acció.
+Per refer la darrera acció desfeta, consulteu [Refés](../redo).

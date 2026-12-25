@@ -2,22 +2,22 @@
 title: เพิ่ม
 ---
 
-The **Add** button in the document toolbar opens a searchable catalog of tools and imports. Search by name, use the category sections, or filter by pack to find an item. You can mark tools as favorites so they appear together at the top of the catalog.
+ปุ่ม **เพิ่ม** บนแถบเครื่องมือเอกสารจะเปิดแค็ตตาล็อกเครื่องมือและตัวเลือกการนำเข้าที่ค้นหาได้ ค้นหารายการตามชื่อ ดูตามหมวดหมู่ หรือกรองตามแพ็ก ทำเครื่องหมายเครื่องมือเป็นรายการโปรดเพื่อรวมไว้ด้านบนของแค็ตตาล็อก
 
-## Add a tool
+## เพิ่มเครื่องมือ
 
-Choose a tool to place it on the toolbar. Most tools become active immediately. Select the active tool again to open its properties. Drag tools on the toolbar to reorder them. See the [tool overview](../tools/) for how tools work and the individual tool guides for their settings.
+เลือกเครื่องมือเพื่อวางบนแถบเครื่องมือ เครื่องมือส่วนใหญ่จะเริ่มทำงานทันที เลือกเครื่องมือที่ใช้งานอยู่อีกครั้งเพื่อเปิดคุณสมบัติ ลากเครื่องมือบนแถบเพื่อจัดเรียงใหม่ ดูวิธีใช้เครื่องมือได้ที่[ภาพรวมเครื่องมือ](../tools/) และดูการตั้งค่าในคู่มือของแต่ละเครื่องมือ
 
-The catalog groups tools by what they do:
+แค็ตตาล็อกจัดกลุ่มเครื่องมือตามหน้าที่ดังนี้
 
-- **Normal tools** draw or edit content on the canvas.
-- **Surface tools** create shapes, textures, [tables](../tools/table/), and other rectangular content.
-- **View tools** change how you interact with the canvas.
-- **Import tools** bring content into the document. See [Importing](../importing/).
-- **Action tools** run when selected, such as Undo or Redo. Use the play button on a catalog item to run it once without adding it to the toolbar.
+- **เครื่องมือทั่วไป** ใช้วาดหรือแก้ไขเนื้อหาบนผืนผ้าใบ
+- **เครื่องมือพื้นผิว** ใช้สร้างรูปร่าง พื้นผิว [ตาราง](../tools/table/) และเนื้อหาสี่เหลี่ยมผืนผ้าอื่น ๆ
+- **เครื่องมือมุมมอง** ใช้เปลี่ยนวิธีโต้ตอบกับผืนผ้าใบ
+- **เครื่องมือนำเข้า** ใช้เพิ่มเนื้อหาลงในเอกสาร ดู[การนำเข้า](../importing/)
+- **เครื่องมือการกระทำ** ทำงานเมื่อเลือก เช่น เลิกทำหรือทำซ้ำ กดปุ่มเล่นที่รายการในแค็ตตาล็อกเพื่อเรียกใช้ครั้งเดียวโดยไม่เพิ่มลงในแถบเครื่องมือ
 
-Tools can also come from [packs](../pack/), so the available presets can differ between documents and installations.
+เครื่องมืออาจมาจาก[แพ็ก](../pack/)ได้ด้วย ค่าที่ตั้งไว้ล่วงหน้าจึงอาจแตกต่างกันไปตามเอกสารและการติดตั้ง
 
-## Import content
+## นำเข้าเนื้อหา
 
-The Import section offers file, OneNote, and camera entries when available on your device. Select an entry to import once, or use its pin button to add a reusable import tool to the toolbar. Available file formats and what happens after import are covered in [Importing](../importing/).
+ส่วนนำเข้ามีตัวเลือกไฟล์ OneNote และกล้อง หากอุปกรณ์รองรับ เลือกรายการเพื่อนำเข้าครั้งเดียว หรือใช้ปุ่มปักหมุดเพื่อเพิ่มเครื่องมือนำเข้าที่ใช้ซ้ำได้ลงในแถบเครื่องมือ ดูรูปแบบไฟล์ที่รองรับและสิ่งที่จะเกิดขึ้นหลังนำเข้าได้ที่[การนำเข้า](../importing/)

@@ -1,59 +1,59 @@
 ---
-title: Paints
+title: Cat
 ---
 
-Paint controls how a stroke or fill appears. The [Pen](../tools/pen/), [Shape](../tools/shape/), and [Polygon](../tools/polygon/) tools offer paint settings for their stroke and, where applicable, their fill. Open the tool's properties and choose Solid color, Gradient, Image, or SVG in the paint control.
+Cat mengatur tampilan goresan atau isi. Alat [Pena](../tools/pen/), [Bentuk](../tools/shape/), dan [Poligon](../tools/polygon/) menyediakan pengaturan cat untuk goresan dan, jika didukung, untuk isi. Buka properti alat dan pilih Warna solid, Gradien, Gambar, atau SVG pada kontrol cat.
 
-## Solid color {#solid-color}
+## Warna solid {#solid-color}
 
-Use one color throughout the stroke or fill. Select it with the [color picker](../colors/). A transparent solid color is the initial fill for tools that can enclose an area.
+Gunakan satu warna di seluruh goresan atau isi. Pilih dengan [pemilih warna](../colors/). Warna solid transparan merupakan isi awal alat yang dapat membentuk bidang tertutup.
 
-| Property | Default                                  | Deskripsi                                                                                               |
-| -------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| Color    | Black for strokes; transparent for fills | Color of the painted region.                                                            |
-| Alfa     | 255 for strokes; 0 for fills             | Opacity from transparent (`0`) to opaque (`255`). |
-| Blur     | 0                                        | Softens the edge of the painted region.                                                 |
+| Properti | Bawaan                                    | Deskripsi                                                                                                             |
+| -------- | ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Warna    | Hitam untuk goresan, transparan untuk isi | Warna wilayah yang dicat.                                                                             |
+| Alfa     | 255 untuk goresan, 0 untuk isi            | Opasitas dari transparan (`0`) hingga sepenuhnya legap (`255`). |
+| Buram    | 0                                         | Menghaluskan tepi wilayah yang dicat.                                                                 |
 
-## Gradient
+## Gradien
 
-Blend between color stops using a linear or radial layout. When you switch an existing paint to a gradient, its first stop uses the current color and alpha. The overall **Alpha** slider changes the alpha of every stop; you can also edit stops individually.
+Campurkan warna di antara titik warna dengan susunan linier atau radial. Saat cat yang ada diubah menjadi gradien, titik pertamanya menggunakan warna dan alfa saat ini. Penggeser **Alfa** keseluruhan mengubah alfa semua titik warna. Anda juga dapat menyunting setiap titik secara terpisah.
 
-| Property    | Default                                                               | Deskripsi                                                                                                                       |
-| ----------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Color stops | Black at `0`; white at `1`                                            | Each stop has an offset, color, and alpha value. The offset determines where the color appears. |
-| Alfa        | 255 for a new opaque stroke; 0 when converted from a transparent fill | Changes the opacity of all stops, from `0` to `255`.                                                            |
-| Blur        | `0`                                                                   | Softens the painted edge.                                                                                       |
+| Properti    | Bawaan                                                                   | Deskripsi                                                                                                                   |
+| ----------- | ------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------- |
+| Titik warna | Hitam di `0` dan putih di `1`                                            | Setiap titik memiliki nilai pergeseran, warna, dan alfa. Pergeseran menentukan letak warna. |
+| Alfa        | 255 untuk goresan baru yang legap, 0 jika dikonversi dari isi transparan | Mengubah opasitas semua titik dari `0` hingga `255`.                                                        |
+| Buram       | `0`                                                                      | Menghaluskan tepi cat.                                                                                      |
 
-### Linear gradient
+### Gradien linier
 
-The start and end positions define the gradient axis. Coordinates are relative to the painted element: `(0, 0)` is its top left and `(1, 1)` its bottom right.
+Posisi awal dan akhir menentukan sumbu gradien. Koordinat relatif terhadap elemen yang dicat. `(0, 0)` adalah sudut kiri atas dan `(1, 1)` adalah sudut kanan bawah.
 
-| Property | Default  | Deskripsi                                   |
-| -------- | -------- | ------------------------------------------- |
-| Mulai    | `(0, 0)` | Start of the gradient axis. |
-| End      | `(1, 0)` | End of the gradient axis.   |
+| Properti | Bawaan   | Deskripsi                            |
+| -------- | -------- | ------------------------------------ |
+| Mulai    | `(0, 0)` | Awal sumbu gradien.  |
+| Akhir    | `(1, 0)` | Akhir sumbu gradien. |
 
-### Radial gradient
+### Gradien radial
 
-A radial gradient spreads from an inner point toward an outer circle. Positions are relative to the painted element; radii are relative to half the diagonal of its bounds.
+Gradien radial menyebar dari titik dalam menuju lingkaran luar. Posisi relatif terhadap elemen yang dicat, sedangkan jari-jari relatif terhadap setengah panjang diagonal kotak pembatasnya.
 
-| Property     | Default              | Deskripsi                                                                     |
-| ------------ | -------------------- | ----------------------------------------------------------------------------- |
-| Tengah       | `(0.5, 0.5)`         | Center of the outer circle, relative to the element bounds.   |
-| Radius       | `0.5`                | Radius of the outer circle.                                   |
-| Focal point  | Off; uses the center | Enable to move the inner starting point away from the center. |
-| Focal radius | `0`                  | Radius of the inner circle when the focal point is enabled.   |
+| Properti        | Bawaan                        | Deskripsi                                                                        |
+| --------------- | ----------------------------- | -------------------------------------------------------------------------------- |
+| Tengah          | `(0.5, 0.5)`                  | Pusat lingkaran luar relatif terhadap batas elemen.              |
+| Jari-jari       | `0.5`                         | Jari-jari lingkaran luar.                                        |
+| Titik fokus     | Mati, menggunakan titik pusat | Aktifkan untuk menggeser titik awal bagian dalam menjauhi pusat. |
+| Jari-jari fokus | `0`                           | Jari-jari lingkaran dalam saat titik fokus aktif.                |
 
-## Image and SVG paint
+## Cat gambar dan SVG
 
-Use an imported raster image or SVG as the paint source. Select **Image** or **SVG**, then use **Import** in the paint controls to choose a file. The source is stored with the document.
+Gunakan gambar raster atau SVG yang diimpor sebagai sumber cat. Pilih **Gambar** atau **SVG**, lalu gunakan **Impor** pada kontrol cat untuk memilih berkas. Sumber disimpan bersama dokumen.
 
-| Property | Default   | Deskripsi                                                                                      |
-| -------- | --------- | ---------------------------------------------------------------------------------------------- |
-| Sumber   | Tidak ada | Image or SVG to use in the painted region.                                     |
-| Tint     | White     | Color filter. White at full alpha preserves the source colors. |
-| Alfa     | 255       | Opacity of the tinted source, from `0` to `255`.                               |
-| Skala    | `0.25`    | Size of the source pattern in the painted region.                              |
-| Blur     | `0`       | Softens the painted edge.                                                      |
+| Properti | Bawaan    | Deskripsi                                                                                             |
+| -------- | --------- | ----------------------------------------------------------------------------------------------------- |
+| Sumber   | Tidak ada | Gambar atau SVG yang digunakan di wilayah yang dicat.                                 |
+| Rona     | Putih     | Filter warna. Putih dengan alfa maksimum mempertahankan warna sumber. |
+| Alfa     | 255       | Opasitas sumber yang diberi rona, dari `0` hingga `255`.                              |
+| Skala    | `0.25`    | Ukuran pola sumber di wilayah yang dicat.                                             |
+| Buram    | `0`       | Menghaluskan tepi cat.                                                                |
 
-To place an image or SVG as a separate canvas element, see [Importing](../importing/). To cover a rectangular area with a ruled or dotted pattern, use the [Texture tool](../tools/texture/). Page-wide patterns are configured under [Background](../background/).
+Untuk menempatkan gambar atau SVG sebagai elemen kanvas terpisah, lihat [Mengimpor](../importing/). Untuk menutupi bidang persegi panjang dengan pola bergaris atau bertitik, gunakan [alat Tekstur](../tools/texture/). Pola untuk seluruh halaman diatur di [Latar belakang](../background/).

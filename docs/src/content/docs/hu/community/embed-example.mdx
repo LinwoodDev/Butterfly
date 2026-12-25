@@ -1,27 +1,27 @@
 ---
-title: Embedding example
+title: Beágyazási példa
 tableOfContents: false
 ---
 
 import EmbedMessagingExample from "@components/EmbedMessagingExample.astro";
 
-This page demonstrates the Butterfly embed message bridge. Use the buttons to
-send `postMessage` requests to the iframe, then watch the replies from Butterfly
-appear in the message log. Document byte responses are offered as `.bfly`
-downloads instead of being printed into the page. The render panel can export
-the current canvas view, start at the document origin, or use a custom camera
-position. PNG and SVG share the same size, scale, rotation, padding, and
-background controls.
+Ez az oldal a beágyazott Butterfly üzenetküldési felületét mutatja be. A gombokkal
+küldjön `postMessage` kéréseket az iframe-nek, majd figyelje a Butterfly válaszait
+az üzenetnaplóban. A dokumentum bájtjait tartalmazó válaszokat az oldal megjelenítés helyett `.bfly`
+fájlként kínálja letöltésre. A kirajzolási panelen exportálhatja
+a vászon aktuális nézetét, indulhat a dokumentum origójából, vagy egyéni kamerahelyzetet
+is megadhat. A PNG és az SVG méretét, méretarányát, elforgatását, belső margóit és
+hátterét ugyanazokkal a vezérlőkkel állíthatja be.
 
 <EmbedMessagingExample />
 
-The parent page sends messages with this shape:
+A szülőoldal a következő formátumban küld üzeneteket:
 
 ```javascript
 iframe.contentWindow.postMessage({ type, message }, butterflyOrigin);
 ```
 
-Butterfly sends responses and events back with the same shape:
+A Butterfly ugyanilyen formátumban küldi vissza a válaszokat és eseményeket:
 
 ```javascript
 window.addEventListener('message', (event) => {

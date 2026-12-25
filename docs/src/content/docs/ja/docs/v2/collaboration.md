@@ -2,78 +2,74 @@
 title: コラボレーション
 ---
 
-:::caution[🧪 Experiment]
+:::caution[🧪 試験的機能]
 
-This feature is behind an experiment flag. Read more [here](/community/nightly#experiments).
-Everything in this section is subject to change.
+この機能を使うには実験的機能の設定を有効にする必要があります。詳しくは[こちら](/community/nightly#experiments)をご覧ください。このセクションの内容はすべて変更される可能性があります。
 
 :::
 
 ## はじめに
 
-Since the 2.0 beta version, Butterfly supports collaboration. This means that you can edit the same file with multiple people at the same time. This is useful if you want to work together on a document.
+Butterfly は 2.0 ベータ版から共同作業に対応しています。複数の人が同じファイルを同時に編集できます。 1 つのドキュメントを共同で編集したいときに便利です。
 
 ## コラボレーションオプション
 
-Open **Collaboration options** from **Settings → Behaviors**, or use the gear button when starting, joining, or viewing a collaboration session. Choose **Save as default** to use your choices in future sessions, or **Save for this session** to override them for the current connection.
+**設定 → 動作**から**共同作業のオプション**を開きます。共同作業セッションの開始時、参加時、表示中に歯車ボタンから開くこともできます。以降のセッションにも設定を適用するには**既定として保存**を、今回の接続だけに適用するには**このセッションに保存**を選びます。
 
-- **Sync toolbar** shares toolbar changes. It is off by default.
-- **Sync current page** follows page navigation. It is off by default, so participants can work on different pages. Edits still update the page on which they were made.
-- **Sync current area** follows area navigation when **Sync current page** is enabled. It is off by default.
-- **Show collaborator cursors** and **Show live previews** control the presence you see on your current page. Both are on by default. Hiding live previews can improve performance on slower devices.
+- **ツールバーを同期**するとツールバーの変更が共有されます。既定ではオフです。
+- **現在のページを同期**すると、他の参加者のページ移動に追従します。既定ではオフなので、参加者は別々のページで作業できます。その場合も編集内容は、編集したページに反映されます。
+- **現在の領域を同期**すると、**現在のページを同期**が有効な場合に領域の移動にも追従します。既定ではオフです。
+- **共同編集者のカーソルを表示**と**ライブプレビューを表示**で、現在のページに他の参加者の操作をどう表示するかを選べます。どちらも既定ではオンです。動作が遅いデバイスでは、ライブプレビューを非表示にするとパフォーマンスが向上する場合があります。
 
-Toolbar, page, and area synchronization require both the sender and receiver to enable the corresponding option. Session overrides end when you stop the connection.
+ツールバー、ページ、領域の同期には、送信側と受信側の両方で対応するオプションを有効にする必要があります。セッション専用の設定は、接続を終了すると解除されます。
 
 ## Swamp
 
-Swamp is a protocol that allows you to share your document with other people by using a remote server. This is useful if the other person is not in the same network as you. The server will just be a proxy for the connection and cannot read the data since it is all end-to-end encrypted.
+Swamp はリモートサーバーを介して他の人とドキュメントを共有できるプロトコルです。相手が別のネットワークにいる場合に便利です。サーバーは接続を中継するだけです。すべてのデータがエンドツーエンドで暗号化されるため、サーバーからは内容を読み取れません。
 
-### Setup Swamp
+### Swamp の設定
 
-Create a swamp server by visiting the [swamp website](https://swamp.linwood.dev).
-Now enter the URL of the server in the collaboration view. The URL should look like this: `wss://example.com` or `ws://example.com`. Please note that only secure connections are allowed on the web. Please also make sure that the server is reachable from the internet.
+[Swamp のウェブサイト](https://swamp.linwood.dev)にアクセスして Swamp サーバーを作成します。共同作業画面でサーバーの URL を入力します。 URL は `wss://example.com` または `ws://example.com` のような形式です。ウェブ版で使えるのは安全な接続だけです。インターネットからサーバーにアクセスできることも確認してください。
 
-Now you can just click on `Start` to start the server. With the given link you can share the document with other people. They can just enter the link in the connect dialog and click on `Connect`. This will connect them to the server and they will be able to edit the document.
+`Start` をクリックするとサーバーが起動します。表示されたリンクを使って、他の人とドキュメントを共有できます。参加者は接続ダイアログにリンクを入力し、`Connect` をクリックします。サーバーに接続し、ドキュメントを編集できるようになります。
 
-Butterfly tries to join as a guest when you click **Connect** or open an invite link. If the server requires authentication, Butterfly opens a dialog for your access token.
+**接続**をクリックするか招待リンクを開くと、Butterfly はまずゲストとして参加を試みます。サーバーが認証を求める場合は、アクセストークンの入力ダイアログが開きます。
 
-Hosting can require a token with permission to create rooms. To require a token for hosting and allow guests to join, configure an authentication source and set `SWAMP_AUTH_REQUIRE_CONNECTION=false` and `SWAMP_AUTH_REQUIRE_CREATE=true`. See the [Swamp authentication settings](https://swamp.linwood.dev/docs/v1/setup/#authentication).
+セッションの主催には、ルームを作成する権限のあるトークンが必要な場合があります。主催にはトークンを必須にし、ゲストの参加を許可するには、認証元を設定して `SWAMP_AUTH_REQUIRE_CONNECTION=false` と `SWAMP_AUTH_REQUIRE_CREATE=true` を指定します。 [Swamp の認証設定](https://swamp.linwood.dev/docs/v1/setup/#authentication)をご覧ください。
 
-Use **Remember token for this server** to keep a token in secure storage after a successful connection. Butterfly remembers hosting and joining tokens separately. To forget a token, clear the checkbox the next time you connect with it. Invite links do not include access tokens.
+**このサーバーのトークンを記憶する**を選ぶと、接続に成功した後でトークンを安全なストレージに保存できます。 Butterfly は主催用と参加用のトークンを別々に記憶します。保存したトークンを削除するには、次にそのトークンで接続するときにチェックを外してください。招待リンクにはアクセストークンは含まれません。
 
 ## WebSocket
 
-Butterfly uses a WebSocket server that will be hosted on your computer. This server needs to be accessible from the internet or your local network. The client will connect to this server. The server syncs all changes and events with all clients.
+Butterfly はお使いのコンピューター上で WebSocket サーバーを動かします。このサーバーにはインターネットまたはローカルネットワークからアクセスできる必要があります。クライアントはこのサーバーに接続します。サーバーはすべての変更とイベントを全クライアントと同期します。
 
-### Setup the server
+### サーバーの設定
 
 :::note
 
-This server feature is not available on the web.
+このサーバー機能はウェブ版では使えません。
 
 :::
 
-Firstly, enable the collaboration experiment in the settings. After that, open the document you want to share. Then click on the share button in the top-left corner, to the right of the title. This will open a dialog. Click on `Start server`.
+まず、設定で共同作業の実験的機能を有効にします。次に、共有したいドキュメントを開きます。画面左上のタイトルの右にある共有ボタンをクリックします。ダイアログが開きます。 `Start server` をクリックします。
 
-By default, the server will be hosted on all interfaces on port `28005`. You can change this in the dialog. You need to make sure that this server is accessible to the client.
-In the local network this should work out of the box. If you want to access the server from the internet, you need to forward the port in your router. You can find more information about this [here](https://en.wikipedia.org/wiki/Port_forwarding/).
+既定では、サーバーはすべてのネットワークインターフェースのポート `28005` で接続を待ち受けます。ダイアログで変更できます。クライアントからこのサーバーにアクセスできることを確認してください。同じローカルネットワーク内であれば、通常はそのまま接続できます。インターネット経由でサーバーにアクセスするには、ルーターでポート転送を設定する必要があります。詳しくは[こちら](https://en.wikipedia.org/wiki/Port_forwarding/)をご覧ください。
 
-If you cannot forward the port, you can use a service like [ngrok](https://ngrok.com/). This will create a tunnel to your local server. This is useful if you want to share the document with other people.
+ポート転送を設定できない場合は [ngrok](https://ngrok.com/) などのサービスを利用できます。これでローカルサーバーへのトンネルが作成されます。ドキュメントを他の人と共有したいときに便利です。
 
-For ngrok the command would look like this:
+ngrok の場合は次のようなコマンドを使います。
 
 ```bash
 ngrok http 28005
 ```
 
-### Connect to the server
+### サーバーへの接続
 
-Now you need to connect to the server. To do this, go to the home page and click on the plus button like you would create a new document. There you will see a new menu item called `Connect`.
+次に、サーバーに接続します。ホーム画面で、新しいドキュメントを作るときと同じようにプラスボタンをクリックします。メニューに `Connect` という新しい項目が表示されます。
 
-Click on this and you will see a dialog. Enter the connection URL here.
-If you are in the same network, you can use the local IP address of the computer where the server is running.
-The URL should look like this: `ws://{ip}:28005`. Replace `{ip}` with the IP address of the computer. You can find the IP address with the command `ipconfig` on Windows or `ifconfig` on Linux. On Android you can find the IP address in the Wi‑Fi settings.
+クリックするとダイアログが開きます。ここに接続先の URL を入力します。同じネットワークにいる場合は、サーバーが動いているコンピューターのローカル IP アドレスを使えます。
+URL は `ws://{ip}:28005` のような形式です。 `{ip}` をコンピューターの IP アドレスに置き換えます。 IP アドレスは Windows では `ipconfig`、Linux では `ifconfig` コマンドで確認できます。 Android では Wi-Fi 設定で IP アドレスを確認できます。
 
-If you are not in the same network, you need to use the public IP address of the computer. You can find this by searching for `what is my IP` in your favorite search engine. The URL should look like the one above, but with the public IP address.
+別のネットワークから接続する場合は、コンピューターのグローバル IP アドレスが必要です。お使いの検索エンジンで `what is my IP` と検索すると確認できます。 URL は上記と同じ形式で、グローバル IP アドレスを使います。
 
-If you use ngrok, the setup is a bit different. Replace the `https` with `wss` and add the port `:28005` at the end. The URL should look like this: `wss://{random}:28005`. Replace the random part with the part that ngrok gives you.
+ngrok を使う場合は設定が少し異なります。 `https` を `wss` に置き換え、末尾にポート番号 `:28005` を追加します。 URL は `wss://{random}:28005` のような形式です。ランダムな部分を ngrok から割り当てられた値に置き換えます。

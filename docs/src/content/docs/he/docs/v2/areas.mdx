@@ -6,51 +6,51 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 import {Monitor, Plus, TextT, Faders, Folder, Stack, SignOut, SignIn, Trash, Export, PlusCircle, Door, DotsThreeVertical} from "@phosphor-icons/react";
 import logo from '/public/img/logo.svg';
 
-## Introduction
+## מבוא
 
-![Area](area.png)
+![אזור](area.png)
 
-Areas are a way to create sections of the canvas. Areas have many useful features, such as the ability to export only the contents of an area, as if it was a separate page. You can also "enter" an area, which restricts editing tools to the area, allowing you to safely work in the area without affecting anything outside of it.
+אזורים מאפשרים לחלק את משטח הציור לחלקים. לאזורים יש תכונות שימושיות רבות. למשל, תוכלו לייצא רק את התוכן של אזור מסוים כאילו היה עמוד נפרד. אפשר גם ״להיכנס״ לאזור ולהגביל אליו את כלי העריכה, כך שתוכלו לעבוד בו בבטחה בלי להשפיע על מה שמחוצה לו.
 
-## Creating Areas
+## יצירת אזורים
 
-With the [<Monitor className="inline-icon"/> Area tool](../tools/area) selected, draw a rectangle anywhere on the canvas to define a new area. If you do not have the Area tool on your toolbar, see [Customizing the Toolbar](../intro#customizing-the-toolbar).
+בחרו ב[<Monitor className="inline-icon"/> כלי האזור](../tools/area) וציירו מלבן בכל מקום במשטח הציור כדי להגדיר אזור חדש. אם כלי האזור אינו מופיע בסרגל הכלים, ראו [התאמה אישית של סרגל הכלים](../intro#customizing-the-toolbar).
 
-After creating an area, you can activate its features using the [Context Menu](#the-context-menu).
+לאחר יצירת אזור תוכלו להפעיל את התכונות שלו דרך [תפריט ההקשר](#the-context-menu).
 
-## The Context Menu \{#the-context-menu\}
+## תפריט הקשר \{#the-context-menu\}
 
 <Tabs syncKey="platform">
     <TabItem label="Desktop">
-    You can open the context menu by either right-clicking an area or using the <Monitor className="inline-icon"/> Area section of the Navigator on the left side of the screen.
+    אפשר לפתוח את תפריט ההקשר בלחיצה ימנית על אזור או דרך מדור <Monitor className="inline-icon"/> האזורים בחלונית הניווט שבצד שמאל של המסך.
     </TabItem>
     <TabItem label="Tablet">
-    You can open the context menu by either long-tapping an area or using the <Monitor className="inline-icon"/> Area section of the Navigator on the left side of the screen.
+    אפשר לפתוח את תפריט ההקשר בלחיצה ממושכת על אזור או דרך מדור <Monitor className="inline-icon"/> האזורים בחלונית הניווט שבצד שמאל של המסך.
     </TabItem>
     <TabItem label="Mobile">
-    You can open the context menu by either long-tapping an area or using the <Monitor className="inline-icon"/> Area section in the <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly menu.
+    אפשר לפתוח את תפריט ההקשר בלחיצה ממושכת על אזור או דרך מדור <Monitor className="inline-icon"/> האזורים בתפריט <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly.
     </TabItem>
 </Tabs>
 
-The context menu has the following options:
+בתפריט ההקשר תוכלו לבחור מבין האפשרויות הבאות:
 
-- <TextT className="inline-icon"/> `Rename` - Change the name of the area.
-- <SignIn className="inline-icon"/> `Enter the area` - Activate the area, restricting edits to only the contents contained in the area. After entering an area, select this option again to exit it.
-- <Trash className="inline-icon"/> `Delete` - Delete the area. This does **not** delete the content within the area.
-- <Faders className="inline-icon"/> `Properties` - Change the dimensions of the area.
-- <Folder className="inline-icon"/> `Change collection` - Change which [collection](../tools/collection) the area belongs to.
-- <Stack className="inline-icon"/> `Convert to layer` - Move the contents of the area to a new [layer](../layers).
-- <Export className="inline-icon"/> `Export` - Export the content of the selected area. See [Exporting](../exporting/) for other output formats.
-- <PlusCircle className="inline-icon"/> `Add to pack` - Add the area to a [pack](../pack).
+- <TextT className="inline-icon"/> `Rename` – שינוי שם האזור.
+- <SignIn className="inline-icon"/> `Enter the area` – הפעלת האזור והגבלת העריכה לתוכן שבתוכו בלבד. לאחר הכניסה לאזור, בחרו שוב באפשרות זו כדי לצאת ממנו.
+- <Trash className="inline-icon"/> `Delete` – מחיקת האזור. פעולה זו **אינה** מוחקת את התוכן שבאזור.
+- <Faders className="inline-icon"/> `Properties` – שינוי ממדי האזור.
+- <Folder className="inline-icon"/> `Change collection` – שינוי ה[אוסף](../tools/collection) שהאזור שייך אליו.
+- <Stack className="inline-icon"/> `Convert to layer` – העברת תוכן האזור ל[שכבה](../layers) חדשה.
+- <Export className="inline-icon"/> `Export` – ייצוא תוכן האזור הנבחר. לפורמטים נוספים לפלט ראו [ייצוא](../exporting/).
+- <PlusCircle className="inline-icon"/> `Add to pack` – הוספת האזור ל[חבילה](../pack).
 
-## Exiting an Area
+## יציאה מאזור
 
-After entering an area, you can leave it by doing any of the following:
+לאחר הכניסה לאזור אפשר לצאת ממנו באחת הדרכים הבאות:
 
-- Tap the <SignOut className="inline-icon"/> button in the app bar.
-- Tap the <SignOut className="inline-icon"/> button in the <Monitor className="inline-icon"/> Area section of the Navigator.
-- Select the <Monitor className="inline-icon"/> Area tool, open the context menu, and then tap <SignOut className="inline-icon"/> Exit the Area.
+- הקישו על כפתור <SignOut className="inline-icon"/> בסרגל היישום.
+- הקישו על כפתור <SignOut className="inline-icon"/> במדור <Monitor className="inline-icon"/> האזורים בחלונית הניווט.
+- בחרו בכלי <Monitor className="inline-icon"/> האזור, פתחו את תפריט ההקשר והקישו על <SignOut className="inline-icon"/> יציאה מהאזור.
 
-## Configuring the Area Tool
+## הגדרת כלי האזור
 
-You can configure the Area tool by selecting the <Monitor className="inline-icon"/> Area tool in the toolbar and then clicking it again. See [Area Tool: Configuration](../tools/area#configuration) for more information.
+כדי להגדיר את כלי האזור בחרו בכלי <Monitor className="inline-icon"/> האזור בסרגל הכלים ולחצו עליו שוב. למידע נוסף ראו [כלי האזור – הגדרות](../tools/area#configuration).

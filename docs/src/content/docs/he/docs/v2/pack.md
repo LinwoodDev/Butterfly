@@ -2,45 +2,45 @@
 title: חבילה
 ---
 
-A pack holds reusable content for documents. Open the Butterfly menu and select **Packs** to create, import, or manage one. Packs can contain components for the Stamp tool, color palettes, text styles, textures, tool presets, and toolbar layouts.
+חבילה מכילה תוכן לשימוש חוזר במסמכים. פתחו את תפריט Butterfly ובחרו **חבילות** כדי ליצור, לייבא או לנהל חבילה. חבילות יכולות להכיל רכיבים לכלי החותמת, לוחות צבעים, סגנונות טקסט, מרקמים, הגדרות מוכנות לכלים ופריסות לסרגל הכלים.
 
-Packs are saved globally, so you can use them in any document. If you want to share the pack in a document, you can bundle it with the document. The Packs dialog also lets you switch storage connections and export a pack as a packaged or raw Butterfly file.
+חבילות נשמרות לכל היישום, כך שתוכלו להשתמש בהן בכל מסמך. כדי לשתף חבילה כחלק ממסמך, אפשר לצרף אותה אליו. בתיבת הדו־שיח של החבילות ניתן גם לעבור בין חיבורי אחסון ולייצא חבילה כקובץ Butterfly ארוז או גולמי.
 
 ## מאפיינים
 
-|  Name | תיאור                     |
-| ----: | :------------------------ |
-|  Name | The name of the pack      |
-|  יוצר | The author of the pack    |
-|  גרסה | The version of the pack   |
-| תיאור | A description of the pack |
+|    שם | תיאור        |
+| ----: | :----------- |
+|    שם | שם החבילה    |
+|  יוצר | יוצר החבילה  |
+|  גרסה | גרסת החבילה  |
+| תיאור | תיאור החבילה |
 
-## Components {#components}
+## רכיבים {#components}
 
-Components are a way to save elements that you use often. You can create your own components or import an existing one using packs.
+רכיבים לשימוש חוזר מאפשרים לשמור פריטים שאתם מרבים להשתמש בהם. תוכלו ליצור רכיבים משלכם או לייבא רכיב קיים באמצעות חבילות.
 
-Use the components navigator page to paste components into your notes.
+השתמשו בדף הרכיבים בחלונית הניווט כדי להדביק רכיבים בהערות שלכם.
 
-### Adding a component into a pack {#adding-a-component-into-a-pack}
+### הוספת רכיב לחבילה {#adding-a-component-into-a-pack}
 
-To add a component:
+כדי להוסיף רכיב:
 
-1. Select the elements on the infinite canvas
-2. Double tap or right click to summon the context menu
-3. Press the plus icon (Add to pack)
-4. Choose the pack
-5. Give a name to the new component, it can be anything.
+1. בחרו את הפריטים במשטח הציור האינסופי
+2. הקישו פעמיים או לחצו לחיצה ימנית כדי לפתוח את תפריט ההקשר
+3. לחצו על סמל הפלוס (הוספה לחבילה)
+4. בחרו את החבילה
+5. תנו לרכיב החדש כל שם שתרצו.
 
-You can use these components with the [stamp tool](../tools/stamp).
+אפשר להשתמש ברכיבים אלה עם [כלי החותמת](../tools/stamp).
 
 ## סגנונות
 
-Styles are used to customize the appearance of the text. The paragraph styles can be used to format a whole paragraph (like a heading), while the text styles can be used to format only a part of the text (like a bold word).
+סגנונות משמשים להתאמה אישית של מראה הטקסט. סגנונות פסקה מעצבים פסקה שלמה (למשל כותרת), ואילו סגנונות טקסט יכולים לעצב רק חלק מהטקסט (למשל מילה מודגשת).
 
 ## פלטות צבעים
 
-The color palettes can be used to quickly select colors for the colorable tools. You will see a color picker overlay (as mentioned in the [color picker documentation](../colors)) when you edit a color.
+לוחות הצבעים מאפשרים לבחור במהירות צבעים לכלים שתומכים בצבע. בזמן עריכת צבע ייפתח מעל התצוגה בורר צבעים (כמתואר ב[תיעוד בורר הצבעים](../colors)).
 
-## Tools and toolbars
+## כלים וסרגלי כלים
 
-Tool presets from packs appear in the [Add catalog](../add/). Save a configured tool as a preset from its properties view to use those settings again. In [Utilities → Toolbars](../utilities/#toolbars), you can save the current toolbar arrangement into a pack and select a saved layout for the document.
+הגדרות מוכנות לכלים מתוך חבילות מופיעות ב[קטלוג ההוספה](../add/). כדי להשתמש שוב בהגדרות של כלי, שמרו אותו כהגדרה מוכנה דרך תצוגת המאפיינים שלו. ב[כלי עזר ← סרגלי כלים](../utilities/#toolbars) אפשר לשמור בחבילה את הסידור הנוכחי של סרגל הכלים ולבחור פריסה שמורה למסמך.

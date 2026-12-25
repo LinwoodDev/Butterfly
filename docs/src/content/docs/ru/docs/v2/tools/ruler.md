@@ -1,23 +1,23 @@
 ---
-title: Ruler tool
+title: Линейка
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 Переключаемый инструмент]
 
-This is a special tool.
-You can't select it and it gets toggled if you click on it.
+Это специальный инструмент.
+Его нельзя выбрать. Щелчок включает или выключает инструмент.
 
 :::
 
-Click the Ruler tool to show a ruler over the canvas; click it again to hide it. When the pointer is over the ruler, drawing input snaps to the nearer ruler edge. This makes it easier to draw a straight line with another drawing tool.
+Щёлкните по линейке, чтобы показать её поверх холста. Повторный щелчок скроет её. Когда указатель находится над линейкой, штрих привязывается к ближайшему краю. Так проще провести прямую линию другим инструментом рисования.
 
-Drag the ruler to move it. Rotate it with a touch gesture or with the secondary mouse button while dragging. The angle control in the ruler's properties lets you enter an exact rotation. Rotation snaps near quarter turns to help align the ruler horizontally or vertically.
+Чтобы переместить линейку, перетащите её. Поворачивайте её жестом или перетаскивайте, удерживая дополнительную кнопку мыши. В свойствах линейки можно указать точный угол поворота. Вблизи каждого четвертьоборота линейка выравнивается по горизонтали или вертикали.
 
 ## Конфигурация
 
-| Свойства      | По умолчанию | Описание                                                                  |
-| ------------- | ------------ | ------------------------------------------------------------------------- |
-| Размер        | 100          | The ruler's height.                                       |
-| Фон           | Не задано    | Fill color of the ruler; uses the theme when unset.       |
-| Передний план | Не задано    | Color of the ruler marks; chosen for contrast when unset. |
-| Угол          | 0°           | Runtime angle control shown while the ruler is active.    |
+| Свойства      | По умолчанию | Описание                                                                                         |
+| ------------- | ------------ | ------------------------------------------------------------------------------------------------ |
+| Размер        | 100          | Высота линейки.                                                                  |
+| Фон           | Не задано    | Цвет заливки линейки. По умолчанию используется цвет темы.       |
+| Передний план | Не задано    | Цвет делений линейки. По умолчанию подбирается контрастный цвет. |
+| Угол          | 0°           | Регулятор угла отображается, пока линейка активна.                               |

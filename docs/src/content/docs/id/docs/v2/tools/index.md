@@ -2,14 +2,14 @@
 title: "Alat"
 ---
 
-Tools draw, edit, import, or arrange content on the canvas. View tools control how you work with it, while action tools run a command immediately.
+Gunakan alat untuk menggambar, menyunting, mengimpor, atau menata konten di kanvas. Alat tampilan mengatur cara Anda berinteraksi dengan kanvas, sedangkan alat tindakan langsung menjalankan perintah.
 
-Use the sidebar to learn more about individual tools. For file workflows, see [Importing](../importing/) and [Exporting](../exporting/).
+Gunakan bilah sisi untuk mempelajari setiap alat. Untuk bekerja dengan berkas, lihat [Mengimpor](../importing/) dan [Mengekspor](../exporting/).
 
-Add a tool with the plus button. Drag toolbar tools to reorder them, and select one to use it. Select a configurable tool again to open its properties. Action tools run immediately when selected.
+Tambahkan alat dengan tombol tambah. Seret alat di bilah alat untuk mengubah urutannya, lalu pilih alat yang ingin digunakan. Pilih kembali alat yang dapat dikonfigurasi untuk membuka propertinya. Alat tindakan langsung dijalankan saat dipilih.
 
-The name of the tool will be displayed as tooltip on hover on the tool.
+Nama alat akan ditampilkan sebagai petunjuk saat penunjuk diarahkan ke alat tersebut.
 
-## Temporary tools {#temporary-tools}
+## Alat sementara {#temporary-tools}
 
-There can be only one temporary tool at a time. It appears on the left of the toolbar and will disappear when another tool is selected.
+Hanya satu alat sementara yang dapat digunakan pada satu waktu. Alat ini muncul di kiri bilah alat dan menghilang saat alat lain dipilih.

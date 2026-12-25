@@ -2,43 +2,43 @@
 title: Lae
 ---
 
-Layers allow you to separate elements from each other and choose which layers are rendered on top of
-others.
+Met lae kan jy elemente skei en kies watter lae bo-op
+ander verskyn.
 
-Layers are drawn from bottom to top, so the top layer will be shown above all other layers.
+Lae word van onder na bo geteken, dus verskyn die boonste laag bo al die ander lae.
 
-:::note\[Note]
+:::note
 
-Be aware that [Collections](../tools/collection) are not the same as layers. Collections are a
-lightweight way to group elements, but do not affect the order in which they are rendered.
+Let daarop dat [versamelings](../tools/collection) van lae verskil. Versamelings bied ’n
+eenvoudige manier om elemente te groepeer sonder om hul vertoonvolgorde te verander.
 
 :::
 
-## The Layers dialog
+## Die Lae-dialoog
 
-Open the layer dialog by clicking on the Butterfly button and selecting Layers, or by selecting the
-Layers icon in the Navigation Rail if it is enabled.
+Klik op die Butterfly-knoppie en kies Lae om die laagdialoog oop te maak. As die navigasiebalk aan is,
+kan jy ook die Lae-ikoon daar kies.
 
-Here you can see all the layers in the project. To create a new layer, use the Create button. To
-show or hide a layer, use the eye button. To reorder the layers, click and drag the handle on the
-right. You can also delete, rename, or duplicate a layer by right-clicking the layer or selecting
-the three dots.
+Hier kan jy al die lae in die projek sien. Gebruik die Skep-knoppie om ’n nuwe laag te skep. Gebruik die oogknoppie
+om ’n laag te wys of te versteek. Klik en sleep die handvatsel
+regs om die volgorde van die lae te verander. Jy kan ook ’n laag skrap, hernoem of dupliseer deur daarop te regsklik of
+die drie kolletjies te kies.
 
-## Arrange {#arrange}
+## Rangskik {#arrange}
 
-Within a layer you can set the rendering order by arranging the elements using
-the [context menu](../context_menu).
+Binne ’n laag kan jy die vertoonvolgorde bepaal deur die elemente via
+die [kontekskieslys](../context_menu) te rangskik.
 
-|         Option | Beskrywing                                                                        |
-| -------------: | --------------------------------------------------------------------------------- |
-| Bring vorentoe | Renders the selection on top of the first element in front of it. |
-| Stuur agtertoe | Renders the selection under the first element behind it.          |
-|  Bring na voor | Renders the selection in front of everything else.                |
-| Stuur na agter | Renders the selection behind everything else.                     |
+|                   Opsie | Beskrywing                                                               |
+| ----------------------: | ------------------------------------------------------------------------ |
+| Bring een vlak vorentoe | Vertoon die seleksie bo-op die eerste element daarvoor.  |
+| Stuur een vlak agtertoe | Vertoon die seleksie onder die eerste element daaragter. |
+|         Bring heel voor | Vertoon die seleksie voor al die ander elemente.         |
+|        Stuur heel agter | Vertoon die seleksie agter al die ander elemente.        |
 
-By default, elements within the same layer that were placed later are put in front of elements that
-were placed before them.
-This order stays consistent except when changed via the context menu.
+Op dieselfde laag verskyn elemente wat later geplaas is by verstek voor elemente wat
+vroeër geplaas is.
+Die volgorde bly dieselfde tensy jy dit via die kontekskieslys verander.
 
-For moved elements to be placed on top, enable `Bring moved elements to front` in the behaviors
-settings.
+Skakel `Bring moved elements to front` in die gedragsinstellings aan
+om geskuifde elemente bo-op te plaas.

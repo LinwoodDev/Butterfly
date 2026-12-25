@@ -2,22 +2,22 @@
 title: Додати
 ---
 
-The **Add** button in the document toolbar opens a searchable catalog of tools and imports. Search by name, use the category sections, or filter by pack to find an item. You can mark tools as favorites so they appear together at the top of the catalog.
+Кнопка **Додати** на панелі інструментів документа відкриває каталог інструментів і способів імпорту з можливістю пошуку. Шукайте за назвою, переглядайте категорії або фільтруйте за набором. Ви можете позначити інструменти як улюблені, щоб вони відображалися разом угорі каталогу.
 
-## Add a tool
+## Додати інструмент
 
-Choose a tool to place it on the toolbar. Most tools become active immediately. Select the active tool again to open its properties. Drag tools on the toolbar to reorder them. See the [tool overview](../tools/) for how tools work and the individual tool guides for their settings.
+Виберіть інструмент, щоб розмістити його на панелі. Більшість інструментів активується відразу. Ще раз виберіть активний інструмент, щоб відкрити його властивості. Перетягуйте інструменти на панелі, щоб змінити їхній порядок. Про роботу інструментів читайте в [огляді інструментів](../tools/), а про налаштування — у посібниках до окремих інструментів.
 
-The catalog groups tools by what they do:
+Інструменти в каталозі згруповано за призначенням:
 
-- **Normal tools** draw or edit content on the canvas.
-- **Surface tools** create shapes, textures, [tables](../tools/table/), and other rectangular content.
-- **View tools** change how you interact with the canvas.
-- **Import tools** bring content into the document. See [Importing](../importing/).
-- **Action tools** run when selected, such as Undo or Redo. Use the play button on a catalog item to run it once without adding it to the toolbar.
+- **Звичайні інструменти** малюють або редагують вміст полотна.
+- **Інструменти поверхонь** створюють фігури, текстури, [таблиці](../tools/table/) та інші прямокутні об’єкти.
+- **Інструменти перегляду** змінюють спосіб взаємодії з полотном.
+- **Інструменти імпорту** додають вміст до документа. Див. [Імпорт](../importing/).
+- **Інструменти дій**, як-от «Скасувати» чи «Повторити дію», спрацьовують одразу після вибору. Кнопка відтворення біля елемента каталогу дає змогу запустити його один раз без додавання на панель.
 
-Tools can also come from [packs](../pack/), so the available presets can differ between documents and installations.
+Інструменти також можуть походити з [наборів](../pack/), тому доступні заготовки можуть різнитися залежно від документа й установленої версії.
 
-## Import content
+## Імпорт вмісту
 
-The Import section offers file, OneNote, and camera entries when available on your device. Select an entry to import once, or use its pin button to add a reusable import tool to the toolbar. Available file formats and what happens after import are covered in [Importing](../importing/).
+У розділі «Імпорт» є пункти для файлів, OneNote і камери, якщо пристрій їх підтримує. Виберіть пункт для одноразового імпорту або натисніть кнопку закріплення, щоб додати інструмент імпорту на панель для повторного використання. Про доступні формати файлів і подальші дії після імпорту читайте в розділі [Імпорт](../importing/).

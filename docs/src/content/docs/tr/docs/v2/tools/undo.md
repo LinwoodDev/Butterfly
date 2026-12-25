@@ -1,13 +1,13 @@
 ---
-title: Undo tool
+title: Geri al
 ---
 
-:::note[⚡ Action tool]
+:::note[⚡ Eylem aracı]
 
-This is a special action tool.
-It can't be selected and will run the action immediately when you click on it.
+Bu, belirli bir eylemi gerçekleştiren özel bir araçtır.
+Bu araç seçilemez. Tıkladığınızda eylem hemen gerçekleştirilir.
 
 :::
 
-When clicking on this tool you can undo your last action.
-See the [redo tool](../redo) for redoing your last action.
+Son işlemi geri almak için bu araca tıklayın.
+Geri aldığınız işlemi yinelemek için [Yinele](../redo) aracına bakın.

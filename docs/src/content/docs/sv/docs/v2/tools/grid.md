@@ -1,27 +1,27 @@
 ---
-title: Grid tool
+title: Rutnät
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 Verktyg som kan slås av och på]
 
-This is a special tool.
-It can't be selected and will run the action immediately when you click on it.
+Det här är ett specialverktyg.
+Det kan inte väljas som aktivt verktyg. Åtgärden körs direkt när du klickar på det.
 
 :::
 
-With this tool you can show a grid over the canvas.
-Inputs get snapped to the grid.
+Med det här verktyget kan du visa ett rutnät över arbetsytan.
+Inmatningen fäster vid rutnätet.
 
-The grid is a canvas aid. To draw straight lines at a chosen angle, use the [Ruler tool](../ruler/). To make a grid part of the page itself, configure a [pattern background](../../background/#pattern-layers).
+Rutnätet hjälper dig att rita på arbetsytan. Med [linjalen](../ruler/) kan du rita raka linjer i en vald vinkel. Om du vill att rutnätet ska ingå i själva sidan väljer du en [mönstrad bakgrund](../../background/#pattern-layers).
 
 ## Konfiguration
 
-|             Egenskap |           Standard          | Beskrivning                                                                                            |
-| -------------------: | :-------------------------: | :----------------------------------------------------------------------------------------------------- |
-|              Storlek | (20, 20) | The size of the grid cells on the x and y axis.                                        |
-|               Offset |  (0, 0)  | The offset of the grid on the x and y axis.                                            |
-|                 Färg |            Svart            | The color of the grid.                                                                 |
-|                 Alfa |             255             | The opacity of the grid lines.                                                         |
-|         Stroke bredd |              1              | The width of the grid lines.                                                           |
-|       Zooma beroende |            falskt           | Changes the grid cell spacing and snapping behavior relative to the zoom level.        |
-| Beroende på position |            falskt           | Makes the grid depend on the canvas position instead of staying fixed on the viewport. |
+|             Egenskap |           Standard          | Beskrivning                                                                                              |
+| -------------------: | :-------------------------: | :------------------------------------------------------------------------------------------------------- |
+|              Storlek | (20, 20) | Rutornas storlek längs x- och y-axeln.                                                   |
+|         Förskjutning |  (0, 0)  | Rutnätets förskjutning längs x- och y-axeln.                                             |
+|                 Färg |            Svart            | Rutnätets färg.                                                                          |
+|                 Alfa |             255             | Rutnätslinjernas opacitet.                                                               |
+|          Streckbredd |              1              | Rutnätslinjernas bredd.                                                                  |
+|         Zoomberoende |            false            | Anpassar avståndet mellan rutnätslinjerna och hur objekt fäster mot dem efter zoomnivån. |
+| Beroende på position |            false            | Låter rutnätet följa arbetsytan i stället för att ligga fast i visningsområdet.          |

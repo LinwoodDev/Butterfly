@@ -2,48 +2,38 @@
 title: Выбор цвета
 ---
 
-Colors can be selected by using two methods: The color toolbar and the color picker overlay.
+Выбрать цвет можно двумя способами: на панели цветов или во всплывающем окне выбора цвета.
 
-To update the color palette, read the [pack documentation](/docs/v2/pack).
+О том, как изменить палитру, читайте в [документации по пакетам](/docs/v2/pack).
 
-The Pen, Shape, and Polygon tools also offer solid, gradient, image, and SVG paint for strokes and fills. See [Paints](../paints/) for when to use each type and how its controls work.
+В инструментах «Перо», «Фигура» и «Многоугольник» для обводки и заливки также можно использовать сплошной цвет, градиент, изображение или SVG. О том, когда выбирать каждый тип и как его настроить, читайте в разделе [Обводка и заливка](../paints/).
 
 ## Инструменты цвета
 
-![Color toolbar](color_toolbar.png)
+![Инструменты цвета](color_toolbar.png)
 
-If this is enabled in the settings, a color toolbar will be shown when a colorable tool is selected.
-This toolbar allows you to quickly select a color from a predefined set of colors. Click on the plus
-icon to select a custom color.
+Если включить эту функцию в настройках, при выборе инструмента с настраиваемым цветом будет появляться панель цветов.
+На этой панели можно быстро выбрать цвет из готового набора. Чтобы выбрать свой цвет, нажмите значок плюса.
 
-## Color picker overlay
+## Всплывающее окно выбора цвета
 
-![Color picker overlay](color_picker_overlay.png)
+![Всплывающее окно выбора цвета](color_picker_overlay.png)
 
-This overlay can be opened by clicking on a property tile that is colorable, for example inside the
-properties panel of the pen tool. Click on a color to select it. Click on the custom button to open
-the custom color picker.
+Чтобы открыть это окно, нажмите на параметр с настраиваемым цветом, например на панели свойств пера. Нажмите на нужный цвет, чтобы выбрать его. Нажмите кнопку «Свой цвет», чтобы открыть расширенное окно выбора цвета.
 
-If you want to delete a color from the palette, right click on it (or long press on touch devices)
-and select delete.
+Чтобы удалить цвет из палитры, щёлкните его правой кнопкой мыши (на сенсорном экране нажмите и удерживайте) и выберите «Удалить».
 
-### Custom color picker
+### Выбор своего цвета
 
-![Custom color picker](color_picker.png)
+![Выбор своего цвета](color_picker.png)
 
-Here you can select any color you want. On the left you can see a color wheel. Under it you can
-select the brightness of the color.
-Note: if you choose a darker color on the bottom, the wheel selection gets less precise.
+Здесь можно выбрать любой цвет. Слева расположен цветовой круг. Под ним можно настроить яркость цвета.
+Примечание: чем темнее цвет, выбранный с помощью нижнего ползунка, тем ниже точность выбора на круге.
 
-Under the brightness slider you can see a preview of the selected color. You can also enter a hex
-code to select a color. It is specified as `#RRGGBB`, where `RR` is the red value, `GG` is the green
-value, and `BB` is the blue value in hexadecimal notation.
+Под ползунком яркости отображается образец выбранного цвета. Цвет также можно задать шестнадцатеричным кодом. Используйте формат `#RRGGBB`, где `RR`, `GG` и `BB` — шестнадцатеричные значения красной, зелёной и синей составляющих соответственно.
 
-On the right you can see the red, green and blue values that make up the color. These values can be
-changed by dragging the sliders or by entering a value between 0 and 255. Pin the color to add it to
-the color palette.
+Справа показаны значения красной, зелёной и синей составляющих цвета. Их можно изменить, перетаскивая ползунки или вводя значения от 0 до 255. Закрепите цвет, чтобы добавить его в палитру.
 
-You can use the buttons above to toggle between RGB, HSV, and HSL views.
+Кнопки вверху позволяют переключаться между цветовыми моделями RGB, HSV и HSL.
 
-Clicking the Eye dropper button adds the [Eye dropper tool](../tools/eye_dropper) as
-a [temporary tool](../tools#temporary-tools).
+Нажмите кнопку пипетки, чтобы добавить [пипетку](../tools/eye_dropper) как [временный инструмент](../tools#temporary-tools).

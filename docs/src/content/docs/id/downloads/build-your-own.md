@@ -1,39 +1,38 @@
 ---
-title: "Build your own"
+title: "Kompilasi sendiri"
 ---
 
-1. Install git and the Flutter version specified in `app/pubspec.yaml`
-2. Clone the repository
-3. Navigate to the app directory
-4. Use the flutter tool to compile the application
+1. Pasang Git dan versi Flutter yang ditentukan di `app/pubspec.yaml`.
+2. Klon repositori
+3. Buka direktori aplikasi
+4. Gunakan alat Flutter untuk mengompilasi aplikasi.
    - `flutter build apk`
    - `flutter build appbundle`
-   - `flutter build web --wasm --no-deprecated-js-interop --release --no-web-resources-cdn`, then
-     `dart pub get -C ../tools` and `dart run ../tools/build_web_service_worker.dart` to enable offline loading
+   - [Build untuk web dengan dukungan OneNote dan penggunaan luring](/downloads/selfhosting#simple-server)
    - `flutter build linux`
    - `flutter build windows`
    - `flutter build ios --release --no-codesign`\
-     after that, create a folder named "Payload", copy Runner.app into it and zip the payload folder. Then rename ".zip" to ".ipa".
-5. The compiled files are in the build directory
+   Setelah itu, buat folder bernama “Payload”, salin Runner.app ke dalamnya, lalu kompres folder Payload menjadi ZIP. Kemudian, ubah ekstensi “.zip” menjadi “.ipa”.
+5. Berkas hasil kompilasi ada di direktori build.
 
-## Offline builds
+## Kompilasi luring
 
-The packaging helper separates preparing dependencies online from building with
-local dependencies. It supports Android, Linux, Windows, macOS, iOS, and web from
-one Dart command. Install the Flutter version specified in `app/pubspec.yaml` and
-[rustup](https://rustup.rs), plus the tools for your target:
+Alat bantu pengemasan memisahkan persiapan dependensi secara daring dari proses build dengan
+dependensi lokal. Alat ini mendukung Android, Linux, Windows, macOS, iOS, dan web melalui
+satu perintah Dart. Pasang versi Flutter yang ditentukan di `app/pubspec.yaml` dan
+[rustup](https://rustup.rs), beserta alat berikut untuk platform target Anda.
 
-| `--platform` | Build host               | Additional prerequisites                                                          | Output under `app/build/`                                             |
-| ------------ | ------------------------ | --------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| `android`    | Linux, Windows, or macOS | Java and Android SDK with accepted licenses                                       | `app/outputs/flutter-apk/app-<flavor>-release.apk`                    |
-| `linux`      | Linux                    | Flutter's Linux development libraries, CMake, Ninja, Clang, and libsecret headers | `linux/<arch>/<flavor>/release/bundle/`                               |
-| `windows`    | Windows                  | Visual Studio's Flutter desktop build tools                                       | `windows/<arch>/<flavor>/runner/Release/`                             |
-| `macos`      | macOS                    | Xcode and the project's Apple dependency tooling                                  | `macos/Build/Products/Release/butterfly.app`                          |
-| `ios`        | macOS                    | Xcode and the project's Apple dependency tooling                                  | `ios/iphoneos/Runner.app` (unsigned)               |
-| `web`        | Linux, Windows, or macOS | `wasm-pack` on PATH                                                               | `web/`, including the OneNote Wasm library and offline service worker |
+| `--platform` | Sistem tempat build dijalankan | Prasyarat tambahan                                                                         | Keluaran di bawah `app/build/`                                    |
+| ------------ | ------------------------------ | ------------------------------------------------------------------------------------------ | ----------------------------------------------------------------- |
+| `android`    | Linux, Windows, atau macOS     | Java dan Android SDK yang lisensinya sudah disetujui                                       | `app/outputs/flutter-apk/app-<flavor>-release.apk`                |
+| `linux`      | Linux                          | Pustaka pengembangan Linux untuk Flutter, CMake, Ninja, Clang, dan berkas header libsecret | `linux/<arch>/<flavor>/release/bundle/`                           |
+| `windows`    | Windows                        | Alat build Flutter untuk desktop dari Visual Studio                                        | `windows/<arch>/<flavor>/runner/Release/`                         |
+| `macos`      | macOS                          | Xcode dan alat pengelolaan dependensi Apple yang digunakan proyek                          | `macos/Build/Products/Release/butterfly.app`                      |
+| `ios`        | macOS                          | Xcode dan alat pengelolaan dependensi Apple yang digunakan proyek                          | `ios/iphoneos/Runner.app` (tanpa tanda tangan) |
+| `web`        | Linux, Windows, atau macOS     | `wasm-pack` 0.15.0 tersedia di PATH                        | `web/`, termasuk pustaka Wasm OneNote dan service worker luring   |
 
-Run these commands from the repository root, choosing the same platform for both
-steps. If omitted, `--platform` defaults to the host OS:
+Jalankan perintah berikut dari direktori akar repositori dan pilih platform yang sama untuk kedua
+tahap. Jika `--platform` dihilangkan, sistem operasi komputer tempat build dijalankan akan digunakan.
 
 ```sh
 # Network access is needed for this step, including an initial release build.
@@ -44,56 +43,56 @@ dart tools/build_offline.dart prepare --platform android --flavor production
 dart tools/build_offline.dart build --platform android
 ```
 
-For example, use `--platform linux` for a Linux desktop bundle or `--platform web`
-for the web app. Use `--flavor nightly` for the nightly app; production is the
-default. The build command remembers the prepared flavor and architectures;
-changing them requires preparing again.
+Misalnya, gunakan `--platform linux` untuk paket desktop Linux atau `--platform web`
+untuk aplikasi web. Gunakan `--flavor nightly` untuk aplikasi nightly. Secara bawaan, versi
+produksi yang digunakan. Perintah build mengingat varian dan arsitektur yang disiapkan.
+Jika mengubahnya, Anda harus mengulangi persiapan.
 
-Additional `--dart-define=KEY=VALUE` options are remembered too. The build command
-also accepts `--analyze-size` and `--code-size-directory` for size reports.
+Opsi `--dart-define=KEY=VALUE` tambahan juga diingat. Perintah build
+juga menerima `--analyze-size` dan `--code-size-directory` untuk laporan ukuran.
 
-Android includes ARMv7, ARM64, and x86_64 by default. Pass
-`--target-platform android-arm64` to prepare a smaller APK. Linux and Windows
-default to the host architecture. Linux also accepts an explicit matching target,
-such as `--target-platform linux-arm64` on an ARM64 host. Windows uses the host
-architecture selected by Flutter. macOS prepares both Intel and Apple Silicon
-libraries, and iOS builds for ARM64 devices without code signing. The web build
-also prepares Rust nightly with `rust-src` for the OneNote Wasm compilation.
+Secara bawaan, Android mencakup ARMv7, ARM64, dan x86_64. Berikan opsi
+`--target-platform android-arm64` untuk menyiapkan APK yang lebih kecil. Linux dan Windows
+secara bawaan menggunakan arsitektur komputer tempat build dijalankan. Linux juga menerima target yang cocok secara eksplisit,
+misalnya `--target-platform linux-arm64` pada komputer ARM64. Windows menggunakan arsitektur
+komputer yang dipilih Flutter. macOS menyiapkan pustaka untuk Intel dan Apple Silicon,
+sedangkan iOS dibangun untuk perangkat ARM64 tanpa penandatanganan kode. Build web
+menggunakan rantai alat Rust yang versinya ditetapkan oleh pengurai dengan target `wasm32-unknown-unknown`.
 
-Dependencies are stored in `.offline-build/<platform>`, including a private Pub
-cache, Cargo cache, PDFium archives where used, and Android's Gradle cache.
-Use `--cache-dir /path/to/cache` on both commands to choose another location.
-Flutter and native SDK components, installed Rust toolchains, and native build
-tool caches remain in their installed locations. Keep these, the prepared cache,
-checkout, and platform build directories on the same machine between the two
-steps. Apple builds also need their prepared CocoaPods/Swift package dependencies;
-web builds need the prepared `wasm-pack` tools and their cache.
-Keep `tools/.dart_tool` and the helper's installed Pub dependencies available too.
-Invoke the script directly as shown above so Dart does not resolve dependencies
-automatically during the offline step.
+Dependensi disimpan di `.offline-build/<platform>`, termasuk tembolok Pub
+khusus, tembolok Cargo, arsip PDFium jika digunakan, dan tembolok Gradle Android.
+Gunakan `--cache-dir /path/to/cache` pada kedua perintah untuk memilih lokasi lain.
+Komponen Flutter dan SDK asli, rantai alat Rust yang terpasang, serta tembolok alat build
+asli tetap di lokasi pemasangan masing-masing. Pertahankan semua itu, tembolok yang sudah disiapkan,
+salinan repositori, dan direktori build platform di komputer yang sama selama kedua
+tahap. Build Apple juga membutuhkan dependensi paket CocoaPods/Swift yang sudah disiapkan.
+Build web memerlukan alat `wasm-pack` beserta temboloknya yang sudah disiapkan.
+Pastikan `tools/.dart_tool` dan dependensi Pub yang dipasang oleh alat bantu juga tetap tersedia.
+Jalankan skrip secara langsung seperti di atas agar Dart tidak otomatis menyelesaikan dependensi
+selama tahap luring.
 
-The helper replaces the PDFium download hook only in its private Pub cache. It
-supports the Android, Linux, Windows, and macOS archive layouts; iOS retains its
-existing Core Graphics implementation, and web uses its packaged Wasm assets.
-During the offline build, Pub uses `--offline --enforce-lockfile`, Android's Gradle
-uses offline dependency resolution, and Cargo uses offline mode and a locked
-dependency graph.
-Changed lockfiles, build configuration, or PDFium archives require preparing again.
-Missing dependencies cause the build to fail. To verify that SDKs and other build
-tools also make no unexpected network requests, run the build with networking
-disabled while allowing loopback for local build tool processes.
+Alat bantu hanya mengganti kait unduhan PDFium di tembolok Pub khusus miliknya. Alat ini
+mendukung tata letak arsip Android, Linux, Windows, dan macOS. iOS tetap menggunakan
+implementasi Core Graphics yang ada, sedangkan web menggunakan aset Wasm dalam paket.
+Saat build luring, Pub menggunakan `--offline --enforce-lockfile`, Gradle Android
+menyelesaikan dependensi secara luring, dan Cargo menggunakan mode luring serta graf
+dependensi terkunci.
+Jika berkas pengunci, konfigurasi build, atau arsip PDFium berubah, ulangi persiapan.
+Build gagal jika ada dependensi yang hilang. Untuk memastikan SDK dan alat build
+lain juga tidak mengirim permintaan jaringan tak terduga, jalankan build tanpa koneksi
+jaringan dan tetap izinkan loopback untuk proses alat build lokal.
 
-The existing Android, Linux, Windows, macOS, iOS, and web CI jobs run the helper's
-prepare and build steps. Android reuses its legacy-packaging build for the offline
-check, and the x86_64 desktop jobs reuse their size-analysis builds. Other targets
-perform an incremental offline rebuild in the same job. Android, Linux, and web
-checks run with only loopback networking; Windows and Apple builds use the helper's
-offline dependency resolution with their prepared native tool caches.
+Tugas CI Android, Linux, Windows, macOS, iOS, dan web yang ada menjalankan tahap
+persiapan dan build dari alat bantu. Android menggunakan kembali build dengan pengemasan lama untuk pemeriksaan
+luring, sedangkan tugas desktop x86_64 menggunakan kembali build analisis ukuran. Target lain
+menjalankan build ulang inkremental secara luring dalam tugas yang sama. Pemeriksaan Android, Linux, dan web
+hanya mengizinkan jaringan loopback. Build Windows dan Apple menggunakan penyelesaian
+dependensi luring dari alat bantu beserta tembolok alat asli yang sudah disiapkan.
 
-### Locally built PDFium
+### PDFium yang dikompilasi secara lokal
 
-Packagers can supply their own PDFium archives instead of downloading upstream
-binaries:
+Pembuat paket dapat menyediakan arsip PDFium sendiri sebagai pengganti unduhan
+biner dari proyek asal.
 
 ```sh
 dart tools/build_offline.dart prepare --platform android \
@@ -101,26 +100,26 @@ dart tools/build_offline.dart prepare --platform android \
 dart tools/build_offline.dart build --platform android
 ```
 
-`PDFIUM_ARCHIVE_DIR` is an alternative to `--pdfium-dir`. The directory must contain
-the selected target's gzip-compressed tar archives:
+`PDFIUM_ARCHIVE_DIR` dapat digunakan sebagai pengganti `--pdfium-dir`. Direktori harus memuat
+arsip tar yang dikompresi dengan gzip untuk target pilihan.
 
-| Platform | Archive names                        | Library inside each archive |
-| -------- | ------------------------------------ | --------------------------- |
-| Android  | `pdfium-android-{arm,arm64,x64}.tgz` | `lib/libpdfium.so`          |
-| Linux    | `pdfium-linux-{arm64,x64}.tgz`       | `lib/libpdfium.so`          |
-| Windows  | `pdfium-win-{arm64,x64}.tgz`         | `bin/pdfium.dll`            |
-| macOS    | `pdfium-mac-{arm64,x64}.tgz`         | `lib/libpdfium.dylib`       |
+| Platform | Nama arsip                           | Pustaka dalam setiap arsip |
+| -------- | ------------------------------------ | -------------------------- |
+| Android  | `pdfium-android-{arm,arm64,x64}.tgz` | `lib/libpdfium.so`         |
+| Linux    | `pdfium-linux-{arm64,x64}.tgz`       | `lib/libpdfium.so`         |
+| Windows  | `pdfium-win-{arm64,x64}.tgz`         | `bin/pdfium.dll`           |
+| macOS    | `pdfium-mac-{arm64,x64}.tgz`         | `lib/libpdfium.dylib`      |
 
-Only selected architectures are required. Each library must be a regular file
-for the corresponding ABI. iOS and web do not need these native archives. Build
-PDFium from the Chromium branch specified by `_pdfiumRelease` in the locked
-`pdfium_dart` package's `hook/build.dart`; currently this is `chromium/7811`.
+Hanya arsitektur yang dipilih yang diperlukan. Setiap pustaka harus berupa berkas biasa
+untuk ABI yang bersangkutan. iOS dan web tidak memerlukan arsip asli ini. Bangun
+PDFium dari cabang Chromium yang ditentukan oleh `_pdfiumRelease` dalam paket
+`pdfium_dart` yang versinya dikunci, di berkas `hook/build.dart`. Saat ini cabangnya adalah `chromium/7811`.
 
-The helper checks archive contents and records SHA-256 hashes during preparation.
-These hashes detect changes between the two steps; they do not establish the
-provenance of supplied binaries. F-Droid's separate steps for building PDFium from
-source still apply. The helper expects those archives to exist during preparation.
+Alat bantu memeriksa isi arsip dan mencatat hash SHA-256 selama persiapan.
+Hash ini mendeteksi perubahan di antara kedua tahap dan tidak membuktikan
+asal biner yang disediakan. Langkah terpisah F-Droid untuk membangun PDFium dari
+kode sumber tetap berlaku. Arsip tersebut harus sudah tersedia saat alat bantu menjalankan persiapan.
 
-After using the helper, running `flutter pub get` in `app` restores the normal
-dependency configuration for development. Run the helper's build command again to
-select its private cache.
+Setelah menggunakan alat bantu, jalankan `flutter pub get` di `app` untuk memulihkan konfigurasi
+dependensi normal untuk pengembangan. Jalankan kembali perintah build alat bantu untuk
+memilih tembolok khususnya.

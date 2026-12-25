@@ -2,48 +2,48 @@
 title: منتقي الألوان
 ---
 
-Colors can be selected by using two methods: The color toolbar and the color picker overlay.
+يمكن اختيار الألوان بطريقتين: شريط أدوات الألوان ونافذة منتقي الألوان العائمة.
 
-To update the color palette, read the [pack documentation](/docs/v2/pack).
+لتحديث لوحة الألوان، اقرأ [دليل الحزم](/docs/v2/pack).
 
-The Pen, Shape, and Polygon tools also offer solid, gradient, image, and SVG paint for strokes and fills. See [Paints](../paints/) for when to use each type and how its controls work.
+تتيح أدوات القلم والشكل والمضلّع أيضًا استخدام لون خالص أو تدرّج أو صورة أو ملف SVG لطلاء الجرّات والتعبئة. راجع [الطلاءات](../paints/) لمعرفة متى تستخدم كل نوع وكيف تعمل عناصر التحكم فيه.
 
-## لون شريط الأدوات
+## شريط الألوان
 
-![Color toolbar](color_toolbar.png)
+![شريط الألوان](color_toolbar.png)
 
-If this is enabled in the settings, a color toolbar will be shown when a colorable tool is selected.
-This toolbar allows you to quickly select a color from a predefined set of colors. Click on the plus
-icon to select a custom color.
+إذا فعّلت هذا الخيار في الإعدادات، فسيظهر شريط أدوات الألوان عند تحديد أداة تدعم التلوين.
+يتيح لك هذا الشريط اختيار لون بسرعة من مجموعة ألوان محددة مسبقًا. انقر على أيقونة الجمع
+لاختيار لون مخصّص.
 
-## Color picker overlay
+## نافذة منتقي الألوان العائمة
 
-![Color picker overlay](color_picker_overlay.png)
+![نافذة منتقي الألوان العائمة](color_picker_overlay.png)
 
-This overlay can be opened by clicking on a property tile that is colorable, for example inside the
-properties panel of the pen tool. Click on a color to select it. Click on the custom button to open
-the custom color picker.
+يمكنك فتح هذه النافذة بالنقر على مربع خاصية تدعم التلوين، مثلًا داخل
+لوحة خصائص أداة القلم. انقر على لون لاختياره. انقر على زر «مخصّص» لفتح
+منتقي الألوان المخصّصة.
 
-If you want to delete a color from the palette, right click on it (or long press on touch devices)
-and select delete.
+إذا أردت حذف لون من اللوحة، فانقر عليه بزر الفأرة الأيمن (أو اضغط مطوّلًا على أجهزة اللمس)
+واختر «حذف».
 
-### Custom color picker
+### منتقي الألوان المخصّصة
 
-![Custom color picker](color_picker.png)
+![منتقي الألوان المخصّصة](color_picker.png)
 
-Here you can select any color you want. On the left you can see a color wheel. Under it you can
-select the brightness of the color.
-Note: if you choose a darker color on the bottom, the wheel selection gets less precise.
+يمكنك هنا اختيار أي لون تريده. على اليسار، تجد عجلة الألوان. أسفلها يمكنك
+تحديد سطوع اللون.
+ملاحظة: إذا اخترت في الأسفل لونًا أغمق، فإن دقة الاختيار على العجلة تقلّ.
 
-Under the brightness slider you can see a preview of the selected color. You can also enter a hex
-code to select a color. It is specified as `#RRGGBB`, where `RR` is the red value, `GG` is the green
-value, and `BB` is the blue value in hexadecimal notation.
+أسفل شريط تمرير السطوع، تجد معاينة للّون المحدّد. يمكنك أيضًا إدخال رمز سداسي
+عشري لاختيار لون. يُكتب على الصورة `#RRGGBB`، حيث تمثّل `RR` قيمة الأحمر و`GG` قيمة الأخضر
+و`BB` قيمة الأزرق بالنظام السداسي العشري.
 
-On the right you can see the red, green and blue values that make up the color. These values can be
-changed by dragging the sliders or by entering a value between 0 and 255. Pin the color to add it to
-the color palette.
+على اليمين، تجد قيم الأحمر والأخضر والأزرق التي يتكوّن منها اللون. يمكنك تغيير هذه القيم
+بسحب أشرطة التمرير أو بإدخال قيمة بين 0 و255. ثبّت اللون لإضافته إلى
+لوحة الألوان.
 
-You can use the buttons above to toggle between RGB, HSV, and HSL views.
+يمكنك استخدام الأزرار في الأعلى للتبديل بين طرق العرض RGB وHSV وHSL.
 
-Clicking the Eye dropper button adds the [Eye dropper tool](../tools/eye_dropper) as
-a [temporary tool](../tools#temporary-tools).
+يؤدي النقر على زر القطّارة إلى إضافة [أداة القطّارة](../tools/eye_dropper)
+[كأداة مؤقتة](../tools#temporary-tools).

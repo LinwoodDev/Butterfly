@@ -8,49 +8,49 @@ import logo from '/public/img/logo.svg';
 
 ## Introducere
 
-![Area](area.png)
+![Zonă](area.png)
 
-Areas are a way to create sections of the canvas. Areas have many useful features, such as the ability to export only the contents of an area, as if it was a separate page. You can also "enter" an area, which restricts editing tools to the area, allowing you to safely work in the area without affecting anything outside of it.
+Zonele îți permit să împarți pânza în secțiuni. Zonele oferă numeroase funcții utile. De exemplu, poți exporta doar conținutul unei zone, ca și cum ar fi o pagină separată. Poți și să „intri” într-o zonă. Astfel, uneltele de editare acționează doar în interiorul ei, iar tu poți lucra fără a afecta nimic din exterior.
 
-## Creating Areas
+## Crearea zonelor
 
-With the [<Monitor className="inline-icon"/> Area tool](../tools/area) selected, draw a rectangle anywhere on the canvas to define a new area. If you do not have the Area tool on your toolbar, see [Customizing the Toolbar](../intro#customizing-the-toolbar).
+Selectează [unealta <Monitor className="inline-icon"/> Zonă](../tools/area) și trasează un dreptunghi oriunde pe pânză pentru a defini o zonă nouă. Dacă unealta Zonă lipsește din bara de instrumente, consultă [Personalizarea barei de instrumente](../intro#customizing-the-toolbar).
 
-After creating an area, you can activate its features using the [Context Menu](#the-context-menu).
+După ce creezi o zonă, îi poți activa funcțiile din [meniul contextual](#the-context-menu).
 
-## The Context Menu \{#the-context-menu\}
+## Meniu contextual \{#the-context-menu\}
 
 <Tabs syncKey="platform">
     <TabItem label="Desktop">
-    You can open the context menu by either right-clicking an area or using the <Monitor className="inline-icon"/> Area section of the Navigator on the left side of the screen.
+    Poți deschide meniul contextual cu clic dreapta pe o zonă sau din secțiunea <Monitor className="inline-icon"/> Zone a navigatorului din stânga ecranului.
     </TabItem>
-    <TabItem label="Tablet">
-    You can open the context menu by either long-tapping an area or using the <Monitor className="inline-icon"/> Area section of the Navigator on the left side of the screen.
+    <TabItem label="Tabletă">
+    Poți deschide meniul contextual printr-o apăsare lungă pe o zonă sau din secțiunea <Monitor className="inline-icon"/> Zone a navigatorului din stânga ecranului.
     </TabItem>
-    <TabItem label="Mobile">
-    You can open the context menu by either long-tapping an area or using the <Monitor className="inline-icon"/> Area section in the <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly menu.
+    <TabItem label="Mobil">
+    Poți deschide meniul contextual printr-o apăsare lungă pe o zonă sau din secțiunea <Monitor className="inline-icon"/> Zone a meniului <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly.
     </TabItem>
 </Tabs>
 
-The context menu has the following options:
+Meniul contextual oferă următoarele opțiuni:
 
-- <TextT className="inline-icon"/> `Rename` - Change the name of the area.
-- <SignIn className="inline-icon"/> `Enter the area` - Activate the area, restricting edits to only the contents contained in the area. After entering an area, select this option again to exit it.
-- <Trash className="inline-icon"/> `Delete` - Delete the area. This does **not** delete the content within the area.
-- <Faders className="inline-icon"/> `Properties` - Change the dimensions of the area.
-- <Folder className="inline-icon"/> `Change collection` - Change which [collection](../tools/collection) the area belongs to.
-- <Stack className="inline-icon"/> `Convert to layer` - Move the contents of the area to a new [layer](../layers).
-- <Export className="inline-icon"/> `Export` - Export the content of the selected area. See [Exporting](../exporting/) for other output formats.
-- <PlusCircle className="inline-icon"/> `Add to pack` - Add the area to a [pack](../pack).
+- <TextT className="inline-icon"/> `Rename` – Redenumește zona.
+- <SignIn className="inline-icon"/> `Enter the area` – Activează zona, astfel încât să poți edita doar conținutul acesteia. După ce intri într-o zonă, selectează din nou această opțiune pentru a ieși.
+- <Trash className="inline-icon"/> `Delete` – Șterge zona. Această acțiune **nu** șterge conținutul zonei.
+- <Faders className="inline-icon"/> `Properties` – Modifică dimensiunile zonei.
+- <Folder className="inline-icon"/> `Change collection` – Schimbă [colecția](../tools/collection) din care face parte zona.
+- <Stack className="inline-icon"/> `Convert to layer` – Mută conținutul zonei într-un [strat](../layers) nou.
+- <Export className="inline-icon"/> `Export` – Exportă conținutul zonei selectate. Pentru alte formate de ieșire, consultă [Exportul](../exporting/).
+- <PlusCircle className="inline-icon"/> `Add to pack` – Adaugă zona într-un [pachet](../pack).
 
-## Exiting an Area
+## Ieșirea dintr-o zonă
 
-After entering an area, you can leave it by doing any of the following:
+După ce intri într-o zonă, poți ieși în oricare dintre modurile următoare:
 
-- Tap the <SignOut className="inline-icon"/> button in the app bar.
-- Tap the <SignOut className="inline-icon"/> button in the <Monitor className="inline-icon"/> Area section of the Navigator.
-- Select the <Monitor className="inline-icon"/> Area tool, open the context menu, and then tap <SignOut className="inline-icon"/> Exit the Area.
+- Apasă butonul <SignOut className="inline-icon"/> din bara aplicației.
+- Apasă butonul <SignOut className="inline-icon"/> din secțiunea <Monitor className="inline-icon"/> Zone a navigatorului.
+- Selectează unealta <Monitor className="inline-icon"/> Zonă, deschide meniul contextual și apasă <SignOut className="inline-icon"/> Ieși din zonă.
 
-## Configuring the Area Tool
+## Configurarea instrumentului de zonă
 
-You can configure the Area tool by selecting the <Monitor className="inline-icon"/> Area tool in the toolbar and then clicking it again. See [Area Tool: Configuration](../tools/area#configuration) for more information.
+Pentru a configura unealta <Monitor className="inline-icon"/> Zonă, selecteaz-o în bara de instrumente și apoi apasă din nou pe ea. Pentru detalii, consultă [Unealta Zonă – Configurare](../tools/area#configuration).

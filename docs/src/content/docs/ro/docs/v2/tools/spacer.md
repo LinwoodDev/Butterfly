@@ -1,11 +1,11 @@
 ---
-title: Spacer tool
+title: Distanțier
 ---
 
-With this tool you can add space between elements by dragging where you want to add space. Note that [Areas](../../areas) are not affected by this tool. Only their content is.
+Cu această unealtă poți adăuga spațiu între elemente trăgând în locul unde vrei să creezi spațiu. Reține că unealta nu afectează [zonele](../../areas) în sine. Se modifică doar conținutul lor.
 
 ## Configurare
 
-| Proprietate | Implicit  | Descriere                                                                      |
-| ----------- | --------- | ------------------------------------------------------------------------------ |
-| Direcție    | Orizontal | Choose whether the tool adds space horizontally or vertically. |
+| Proprietate | Implicit  | Descriere                                                                        |
+| ----------- | --------- | -------------------------------------------------------------------------------- |
+| Direcție    | Orizontal | Alege dacă unealta adaugă spațiu pe orizontală sau pe verticală. |

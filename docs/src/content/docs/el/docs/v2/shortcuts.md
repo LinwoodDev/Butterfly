@@ -2,210 +2,235 @@
 title: Συντομεύσεις
 ---
 
-Shortcuts are a way to map specific inputs to an action that influences the editor.
+Οι συντομεύσεις αντιστοιχίζουν συγκεκριμένες εισόδους σε μια ενέργεια του προγράμματος επεξεργασίας.
 
-## Configure shortcuts {#configure}
+## Ρύθμιση συντομεύσεων {#configure}
 
-To begin, go to `Settings` → `Inputs` and then select the input method you want to configure, such
-as `Mouse`, `Touch`, `Keyboard` or `Stylus`. You will be presented with a list of configurable inputs
-and the actions they are currently mapped to.
+Για να ξεκινήσετε, μεταβείτε στις επιλογές `Settings` → `Inputs` και επιλέξτε τη μέθοδο εισαγωγής που θέλετε να ρυθμίσετε,
+όπως `Mouse`, `Touch`, `Keyboard` ή `Stylus`. Θα δείτε μια λίστα με τις εισόδους που μπορείτε να ρυθμίσετε
+και τις ενέργειες που τους αντιστοιχούν τώρα.
 
-These actions are divided into [tool activators](#tool-activators)
-and [document actions](#document-actions).
+Οι ενέργειες αυτές χωρίζονται σε [ενεργοποιήσεις εργαλείων](#tool-activators)
+και [ενέργειες εγγράφου](#document-actions).
 
-**Note:** Assigning a double- or triple-tap shortcut buffers normal pointer input
-for the corresponding mouse button, touch input, or stylus input. A short single
-tap is released after a 500 ms wait following release. Moving more than 18 logical
-pixels from the initial position releases the buffered input immediately, so
-drawing does not have to wait for the tap timeout. Set both shortcuts for that
-input to `None` to remove this buffering. Keyboard hold shortcuts and two- or
-three-finger tap shortcuts do not enable it.
+**Σημείωση:** Αν ορίσετε συντόμευση διπλού ή τριπλού πατήματος, η κανονική είσοδος του δείκτη αποθηκεύεται προσωρινά
+για το αντίστοιχο κουμπί ποντικιού, την αφή ή τη γραφίδα. Ένα σύντομο απλό
+πάτημα μεταβιβάζεται 500 ms αφού αφήσετε το κουμπί ή την οθόνη. Αν μετακινηθείτε πάνω από 18 λογικά
+pixel από την αρχική θέση, η είσοδος μεταβιβάζεται αμέσως, οπότε
+η σχεδίαση ξεκινά χωρίς αναμονή για τη λήξη του χρονικού ορίου. Ορίστε και τις δύο συντομεύσεις της συγκεκριμένης
+εισόδου σε `None` για να καταργήσετε αυτή την προσωρινή αποθήκευση. Οι συντομεύσεις παρατεταμένου πατήματος πλήκτρων και οι συντομεύσεις πατήματος με δύο ή
+τρία δάχτυλα δεν την ενεργοποιούν.
 
-## Tool activators {#tool-activators}
+## Ενεργοποίηση εργαλείων {#tool-activators}
 
-You can customize your controls by changing which tools your inputs map to.
+Μπορείτε να προσαρμόσετε τα χειριστήρια αλλάζοντας τα εργαλεία που αντιστοιχούν σε κάθε είσοδο.
 
-**Note:** Tool activators will be ignored while certain tools are selected, such as the Select tool,
-the Label tool, and the Area tool.
+**Σημείωση:** Οι ενεργοποιήσεις εργαλείων αγνοούνται όσο είναι επιλεγμένα ορισμένα εργαλεία, όπως η επιλογή,
+η ετικέτα και η περιοχή.
 
-- `None`: Nothing will happen when using this input.
-- `Active Tool`: The input will act as the currently selected tool on the toolbar.
-- `Hand Tool`: The input will use the hand tool as a [temporary tool](../tools#temporary-tools),
-  allowing you to move around the canvas.
-- `Presets`: Choose a tool preset from a core or user pack to use as a
-  [temporary tool](../tools#temporary-tools), independently of the toolbar. Shortcut labels show the tool name followed by the pack name. Settings
-  store only the pack and preset path, so updates to the preset also apply to the input.
-- `Specific Tool on Toolbar`: The input will use the specified tool on the toolbar as
-  a [temporary tool](../tools#temporary-tools), based on the position you specify. Positions are
-  counted
-  starting from the left, so if you specify position `1`, the first tool on the left will be
-  selected. See the screenshot below for an example of how position numbers are counted. For
-  information about how to reorder your tools,
-  see [Customizing the Toolbar](../intro/#customizing-the-toolbar).
+- `None`: Δεν συμβαίνει τίποτα όταν χρησιμοποιείτε αυτή την είσοδο.
+- `Active Tool`: Η είσοδος χρησιμοποιεί το εργαλείο που είναι επιλεγμένο στη γραμμή εργαλείων.
+- `Hand Tool`: Η είσοδος χρησιμοποιεί το χέρι ως [προσωρινό εργαλείο](../tools#temporary-tools),
+  ώστε να μετακινείστε στον καμβά.
+- `Presets`: Επιλέξτε μια προρύθμιση εργαλείου από βασικό πακέτο ή πακέτο χρήστη για χρήση ως
+  [προσωρινό εργαλείο](../tools#temporary-tools), ανεξάρτητα από τη γραμμή εργαλείων. Οι ετικέτες των συντομεύσεων εμφανίζουν το όνομα του εργαλείου και έπειτα το όνομα του πακέτου. Οι ρυθμίσεις
+  αποθηκεύουν μόνο το πακέτο και τη διαδρομή της προρύθμισης, οπότε οι ενημερώσεις της εφαρμόζονται και στην είσοδο.
+- `Specific Tool on Toolbar`: Η είσοδος χρησιμοποιεί το εργαλείο στη θέση που ορίζετε στη γραμμή εργαλείων ως
+  [προσωρινό εργαλείο](../tools#temporary-tools). Οι θέσεις
+  αριθμούνται
+  από τα αριστερά, οπότε αν ορίσετε τη θέση `1`, θα επιλεγεί
+  το πρώτο εργαλείο στα αριστερά. Δείτε στο παρακάτω στιγμιότυπο οθόνης ένα παράδειγμα αρίθμησης των θέσεων. Για
+  πληροφορίες σχετικά με την αλλαγή σειράς των εργαλείων σας,
+  δείτε την [Προσαρμογή της γραμμής εργαλείων](../intro/#customizing-the-toolbar).
 
 ![αριθμημένη γραμμή εργαλείων](toolbar_numbered.png)
 
-## Document actions {#document-actions}
+## Ενέργειες εγγράφου {#document-actions}
 
-- `None`: Nothing happens
-- `Long press`: Opens the [Context menu](../context_menu)
-- `Search`: Searches the document for pages and tools
-- `Undo`: Triggers the [Undo tool](../tools/undo)
-- `Redo`: Triggers the [Redo tool](../tools/redo)
-- `Background`: Opens the [Background dialog](../background)
-- `Save`: Saves the document state
-- `Change path`: Changes where the document is stored relative to the `Documents` folder
-  in [Data directory](../storage/#data-directory).
-- `Zoom in`: Zooms into the canvas at the current position. See [Camera](../utilities/#camera).
-- `Zoom out`: Zooms out of the canvas at the current position. See [Camera](../utilities/#camera).
-- `Rotate left`: Rotates the canvas counter-clockwise. See [Camera](../utilities/#camera).
-- `Rotate right`: Rotates the canvas clockwise. See [Camera](../utilities/#camera).
-- `Full screen`: Toggles [Full screen](../tools/full_screen)
-- `Hide UI`: Hides everything except the canvas. To leave this view, click the `Exit` button on the
-  bottom right.
-- `Next page`: Navigates to the next [page](../pages)
-- `Previous page`: Navigates to the previous [page](../pages)
-- `Select all`: Selects all elements on the canvas
-- `Paste`: Pastes the clipboard
-- `Tool 1-10`: Switches the active tool to the specified toolbar position
+- `None`: Δεν συμβαίνει τίποτα
+- `Long press`: Ανοίγει το [μενού περιβάλλοντος](../context_menu)
+- `Search`: Αναζητά σελίδες και εργαλεία στο έγγραφο
+- `Undo`: Ενεργοποιεί το [εργαλείο αναίρεσης](../tools/undo)
+- `Redo`: Ενεργοποιεί το [εργαλείο επανάληψης](../tools/redo)
+- `Background`: Ανοίγει το [παράθυρο φόντου](../background)
+- `Save`: Αποθηκεύει την κατάσταση του εγγράφου
+- `Change path`: Αλλάζει τη θέση αποθήκευσης του εγγράφου σε σχέση με τον φάκελο `Documents`
+  στον [κατάλογο δεδομένων](../storage/#data-directory).
+- `Zoom in`: Μεγεθύνει τον καμβά στην τρέχουσα θέση. Δείτε την [Κάμερα](../utilities/#camera).
+- `Zoom out`: Σμικρύνει τον καμβά στην τρέχουσα θέση. Δείτε την [Κάμερα](../utilities/#camera).
+- `Rotate left`: Περιστρέφει τον καμβά αριστερόστροφα. Δείτε την [Κάμερα](../utilities/#camera).
+- `Rotate right`: Περιστρέφει τον καμβά δεξιόστροφα. Δείτε την [Κάμερα](../utilities/#camera).
+- `Full screen`: Ενεργοποιεί ή απενεργοποιεί την [πλήρη οθόνη](../tools/full_screen)
+- `Hide UI`: Κρύβει τα πάντα εκτός από τον καμβά. Για να βγείτε από αυτή την προβολή, πατήστε το κουμπί `Exit`
+  κάτω δεξιά.
+- `Next page`: Μεταβαίνει στην επόμενη [σελίδα](../pages)
+- `Previous page`: Μεταβαίνει στην προηγούμενη [σελίδα](../pages)
+- `Select all`: Επιλέγει όλα τα στοιχεία στον καμβά
+- `Paste`: Επικολλά το περιεχόμενο του προχείρου
+- `Tool 1-10`: Ενεργοποιεί το εργαλείο στην καθορισμένη θέση της γραμμής εργαλείων
 
-The canvas rotation and zoom step can be changed in `Settings` → `Behaviours`.
+Μπορείτε να αλλάξετε το βήμα περιστροφής και ζουμ του καμβά από τις επιλογές `Settings` → `Behaviours`.
 
 ---
 
 ## Ποντίκι
 
-### Mouse configurations
+### Ρυθμίσεις ποντικιού
 
-|                       Ιδιότητα | Προεπιλογή | Περιγραφή                                                                                                             |
-| -----------------------------: | :--------: | :-------------------------------------------------------------------------------------------------------------------- |
-| Απόκρυψη δρομέα κατά το σχέδιο |    true    | Κρύβει το δείκτη του ποντικιού ενώ σχεδιάζετε, έτσι ώστε να μην καλύπτει το εγκεφαλικό επεισόδιο σας. |
+|                       Ιδιότητα | Προεπιλογή | Περιγραφή                                                                                              |
+| -----------------------------: | :--------: | :----------------------------------------------------------------------------------------------------- |
+| Απόκρυψη δρομέα κατά το σχέδιο |    true    | Κρύβει τον δείκτη του ποντικιού όταν σχεδιάζετε, ώστε να μην καλύπτει την πινελιά σας. |
 
-### Mouse shortcuts
+### Συντομεύσεις ποντικιού
 
-**Tool activators**:
+**Ενεργοποίηση εργαλείων**:
 
-- `Left`: When holding the left mouse button. Defaults to `Active Tool`
-- `Middle`: When holding the mouse wheel. Defaults to `Hand Tool`
-- `Right`: When holding the right mouse button. Defaults to `Toolbar Position 2`
-- `Back`: When clicking 4th mouse button at the side of some mice.
-- `Forward`: When clicking 5th mouse button at the side of some mice.
+- `Left`: Όταν κρατάτε πατημένο το αριστερό κουμπί του ποντικιού. Προεπιλογή: `Active Tool`
+- `Middle`: Όταν κρατάτε πατημένη τη ροδέλα του ποντικιού. Προεπιλογή: `Hand Tool`
+- `Right`: Όταν κρατάτε πατημένο το δεξί κουμπί του ποντικιού. Προεπιλογή: `Toolbar Position 2`
+- `Back`: Όταν πατάτε το τέταρτο κουμπί στο πλάι ορισμένων ποντικιών.
+- `Forward`: Όταν πατάτε το πέμπτο κουμπί στο πλάι ορισμένων ποντικιών.
 
-**Document actions**:
+**Ενέργειες εγγράφου**:
 
-_By default, the mouse document actions are all set to `None`._
+_Από προεπιλογή, όλες οι ενέργειες εγγράφου για το ποντίκι έχουν την τιμή `None`._
 
-- `Double Left`: A double click on the left mouse button
-- `Triple Left`: A triple click on the left mouse button
-- `Double Middle`: A double click on the mouse wheel
-- `Triple Middle`: A triple click on the mouse wheel
-- `Double Right`: A double click on the right mouse button
-- `Triple Right`: A triple click on the right mouse button
-- `Double Back`: A double click on the 4th mouse button at the side of some mice
-- `Triple Back`: A triple click on the 4th mouse button at the side of some mice
-- `Double Forward`: A double click on the 5th mouse button at the side of some mice
-- `Triple Forward`: A triple click on the 5th mouse button at the side of some mice
+- `2× Αριστερά`: Κάντε δύο κλικ με το αριστερό κουμπί του ποντικιού
+- `3× Αριστερά`: Κάντε τρία κλικ με το αριστερό κουμπί του ποντικιού
+- `2× Μεσαία`: Κάντε δύο κλικ με τη ροδέλα του ποντικιού
+- `3× Μεσαία`: Κάντε τρία κλικ με τη ροδέλα του ποντικιού
+- `2× Δεξιά`: Κάντε δύο κλικ με το δεξί κουμπί του ποντικιού
+- `3× Δεξιά`: Κάντε τρία κλικ με το δεξί κουμπί του ποντικιού
+- `2× Πίσω`: Κάντε δύο κλικ με το τέταρτο κουμπί στο πλάι του ποντικιού, αν υπάρχει
+- `3× Πίσω`: Κάντε τρία κλικ με το τέταρτο κουμπί στο πλάι του ποντικιού, αν υπάρχει
+- `2× Μπροστά`: Κάντε δύο κλικ με το πέμπτο κουμπί στο πλάι του ποντικιού, αν υπάρχει
+- `3× Μπροστά`: Κάντε τρία κλικ με το πέμπτο κουμπί στο πλάι του ποντικιού, αν υπάρχει
 
 ## Άγγιγμα
 
-### Touch configurations
+### Ρυθμίσεις αφής
 
-|                  Ιδιότητα | Προεπιλογή | Περιγραφή                                                                                                                             |
-| ------------------------: | :--------: | :------------------------------------------------------------------------------------------------------------------------------------ |
-|            Input gestures |    true    | Lets you move and zoom the canvas with touch gestures, even while drawing tool is selected.                           |
-| Μετακίνηση στη χειρονομία |    true    | Αφήνει τις χειρονομίες πολλαπλών αφής να μετακινήσετε τον καμβά αντί να αλληλεπιδράσετε με το περιεχόμενο σημειώσεων. |
+|                  Ιδιότητα | Προεπιλογή | Περιγραφή                                                                                                                                            |
+| ------------------------: | :--------: | :--------------------------------------------------------------------------------------------------------------------------------------------------- |
+|               Χειρονομίες |    true    | Σας επιτρέπει να μετακινείτε τον καμβά και να αλλάζετε το ζουμ με χειρονομίες αφής, ακόμη κι όταν έχετε επιλέξει εργαλείο σχεδίασης. |
+| Μετακίνηση στη χειρονομία |    true    | Αφήνει τις χειρονομίες πολλαπλών αφής να μετακινήσετε τον καμβά αντί να αλληλεπιδράσετε με το περιεχόμενο σημειώσεων.                |
 
-### Touch shortcuts
+### Συντομεύσεις αφής
 
-**Tool activators**:
+**Ενεργοποίηση εργαλείων**:
 
-- `Touch`: When touching the screen. Defaults to `Active Tool`
+- `Touch`: Όταν αγγίζετε την οθόνη. Προεπιλογή: `Active Tool`
 
-**Document actions**:
+**Ενέργειες εγγράφου**:
 
-_By default, the touch document actions are all set to `None`._
+_Από προεπιλογή, όλες οι ενέργειες εγγράφου για την αφή έχουν την τιμή `None`._
 
-- `Double press action`: A double-tap
-- `Triple press action`: A triple-tap
-- `Two finger tap`: A simultaneous two-finger tap
-- `Three finger tap`: A simultaneous three-finger tap
+- `Ενέργεια διπλού πατήματος`: Πατήστε δύο φορές
+- `Ενέργεια τριπλού πατήματος`: Πατήστε τρεις φορές
+- `Πάτημα με δύο δάχτυλα`: Πατήστε ταυτόχρονα με δύο δάχτυλα
+- `Πάτημα τριών δακτύλων`: Πατήστε ταυτόχρονα με τρία δάχτυλα
 
-## Keyboard {#keyboard}
+## Πληκτρολόγιο {#keyboard}
 
-Keyboard actions are divided into the categories hold shortcuts
-for **tool activators**, general and project
-for **document actions**.
+Στις **Ρυθμίσεις → Είσοδοι → Πληκτρολόγιο**, χρησιμοποιήστε τις **Συντομεύσεις παρατεταμένου πατήματος** για ενεργοποιήσεις εργαλείων,
+τις ενότητες **Γενικά** και **Έργο** για ενέργειες εγγράφου και την **Ετικέτα** για
+[μορφοποίηση ετικετών](#editing-a-label).
 
-### Hold shortcuts
+Επιλέξτε μια ενέργεια και πατήστε τον νέο συνδυασμό πλήκτρων. Αν μια άλλη ενέργεια τον
+χρησιμοποιεί ήδη, αλλάξτε πρώτα εκείνη την αντιστοίχιση. Πατήστε το κουμπί επαναφοράς για να επαναφέρετε μια προεπιλογή.
+Αν μετά από ενημέρωση μια νέα προεπιλογή συμπίπτει με αποθηκευμένη προσαρμοσμένη συντόμευση,
+η προσαρμοσμένη συντόμευση συνεχίζει να λειτουργεί. Οι ρυθμίσεις πληκτρολογίου εμφανίζουν και τις δύο ενέργειες που συγκρούονται.
 
-_There is no default configuration. You may add any key mappings
-to **tool activators**._
+### Συντομεύσεις με παρατεταμένο πάτημα
+
+_Δεν υπάρχει προεπιλεγμένη ρύθμιση. Μπορείτε να προσθέσετε όποιες αντιστοιχίσεις πλήκτρων θέλετε
+στις **ενεργοποιήσεις εργαλείων**._
 
 ### Γενικά
 
 - `Ctrl` + `N`: Νέο αρχείο
 - `Ctrl` + `Shift` + `N`: Νέο αρχείο από πρότυπο
-- `Ctrl` + `E`: Εξαγωγή αρχείου
-- `Ctrl` + `Shift` + `E`: Export file (text based)
-- `Ctrl` + `Alt` + `Shift` + `E`: Export file as image
-- `Ctrl` + `Shift` + `P`: Export file as PDF
-- `Ctrl` + `Alt` + `E`: Export file as SVG
+- `Ctrl` + `Shift` + `S`: Εξαγωγή
+- `Ctrl` + `Shift` + `E`: Εξαγωγή ως κείμενο
+- `Ctrl` + `Alt` + `Shift` + `E`: Εξαγωγή ως εικόνα
+- `Ctrl` + `Shift` + `P`: Εξαγωγή ως PDF
+- `Ctrl` + `Alt` + `E`: Εξαγωγή ως SVG
+- `Ctrl` + `Alt` + `P`: Άνοιγμα πακέτων
 - `Ctrl` + `Alt` + `S`: Άνοιγμα ρυθμίσεων
-- `Ctrl` + `Alt` + `S`: Άνοιγμα ρυθμίσεων
-- `Escape`: Escape
+- `Escape`: Πλήκτρο διαφυγής
 
 ### Έργο
 
-- `Ctrl` + `K`: Open search
+- `Ctrl` + `K`: Άνοιγμα αναζήτησης
 - `Ctrl` + `Z`: Αναίρεση
-- `Ctrl` + `Y`: Redo
-- `Ctrl` + `B`: Άνοιγμα διαλόγου φόντου
+- `Ctrl` + `Y`: Επανάληψη
+- `Ctrl` + `Shift` + `B`: Άνοιγμα διαλόγου φόντου
 - `Ctrl` + `S`: Αποθήκευση
 - `Alt` + `S`: Αλλαγή διαδρομής
 - `Ctrl` + `+`: Μεγέθυνση
-- `Ctrl` + `-`: Μεγέθυνση
-- `Ctrl` + `Shift` + `Left`: Rotate canvas left
-- `Ctrl` + `Shift` + `Right`: Rotate canvas right
-- Hold `Shift` + `Space` and drag with a mouse or stylus: Rotate around the center of the canvas (configurable under Settings → Inputs → Keyboard → Project)
-- `F11`: Full screen
-- `F12`: Hide UI
-- `Arrow Right`: Next slide in presentation
-- `Arrow Left`: Previous slide in presentation
-- `Page Down`: Next page
-- `Page Up`: Previous page
-- `Ctrl` + `Space`: Pause presentation
-- `Ctrl` + `A`: Select all
-- `Ctrl` + `V`: Pastes the clipboard
+- `Ctrl` + `-`: Σμίκρυνση
+- `Ctrl` + `Shift` + `Left`: Αριστερή περιστροφή
+- `Ctrl` + `Shift` + `Right`: Δεξιά περιστροφή
+- Κρατήστε πατημένα τα `Shift` + `Space` και σύρετε με ποντίκι ή γραφίδα για περιστροφή γύρω από το κέντρο του καμβά (ρυθμίζεται στις Ρυθμίσεις → Είσοδοι → Πληκτρολόγιο → Έργο)
+- `F11`: Πλήρης οθόνη
+- `F12`: Απόκρυψη UI
+- `Arrow Right`: Επόμενη διαφάνεια
+- `Arrow Left`: Προηγούμενη διαφάνεια
+- `Page Down`: Επόμενη σελίδα
+- `Page Up`: Προηγούμενη σελίδα
+- `Ctrl` + `Space`: Παύση παρουσίασης
+- `Ctrl` + `A`: Επιλογή όλων
+- `Ctrl` + `V`: Επικόλληση
 - `Ctrl` + (`1` - `0`): Εναλλαγή στο εργαλείο
 
-## Stylus
+### Επεξεργασία ετικέτας
 
-### Stylus configurations
+Αυτές οι συντομεύσεις λειτουργούν κατά την επεξεργασία μιας ετικέτας. Σε macOS και iOS μπορείτε επίσης
+να χρησιμοποιείτε το `Command` αντί του `Ctrl` στις προεπιλεγμένες συντομεύσεις ετικετών.
 
-|                         Ιδιότητα |              Values              | Περιγραφή                                                                                                                               |
-| -------------------------------: | :------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
-|                Stylus only input | Automatic, Always on, Always off | Prevents accidental marks from your hand or mouse when only stylus input can draw.                                      |
-| Εμφάνιση εναλλαγής μόνο γραφίδας |            true, false           | Εμφανίζει ένα γρήγορο διακόπτη μόνο γραφίδας-στο πρόγραμμα επεξεργασίας μετά Butterfly ανιχνεύει μια γραφίδα.           |
-|                 Παράβλεψη πίεσης |       Never, First, Always       | Controls whether a stylus pressure changes the stroke and works around inaccurate pressure readings from some styluses. |
+| Συντόμευση             | Εμπλουτισμένο κείμενο | Markdown              |
+| ---------------------- | --------------------- | --------------------- |
+| `Ctrl` + `B`           | Έντονα                | Έντονα                |
+| `Ctrl` + `I`           | Πλάγια                | Πλάγια                |
+| `Ctrl` + `U`           | Υπογράμμιση           | —                     |
+| `Ctrl` + `Shift` + `X` | Επιγράμμιση           | Επιγράμμιση           |
+| `Ctrl` + Βαρεία        | —                     | Ενσωματωμένος κώδικας |
+| `Ctrl` + `L`           | Στοίχιση αριστερά     | —                     |
+| `Ctrl` + `E`           | Κέντρο                | —                     |
+| `Ctrl` + `R`           | Στοίχιση δεξιά        | —                     |
+| `Ctrl` + `J`           | Στοίχιση              | —                     |
 
-### Stylus shortcuts
+Επιλέξτε κείμενο για να το μορφοποιήσετε ή χρησιμοποιήστε μια συντόμευση πριν πληκτρολογήσετε. Στο Markdown, η
+συντόμευση περικλείει την επιλογή σε σύμβολα σήμανσης ή τοποθετεί τον δρομέα ανάμεσά τους.
 
-By default, the stylus is configured to function with the
-following **tool activators**:
+## Γραφίδα
 
-- `Stylus`: Using the stylus normally. Defaults to `Active Tool`
-- `Inverted Stylus`: Using the stylus in inverted mode. Defaults to the core path eraser preset (existing saved mappings are preserved)
-- `First`: While holding its primary button, if supported. Defaults to  `Toolbar Position 3` (often
-  path-eraser)
-- `Second`: While holding its secondary button, if supported. Defaults to `Toolbar Position 2`
+### Ρυθμίσεις γραφίδας
 
-_By default, the stylus **document actions** are all set to `None`._
+|                         Ιδιότητα |                  Τιμές                 | Περιγραφή                                                                                                                                   |
+| -------------------------------: | :------------------------------------: | :------------------------------------------------------------------------------------------------------------------------------------------ |
+|         Εισαγωγή μόνο με γραφίδα | Αυτόματο, Πάντα ενεργό, Πάντα ανενεργό | Αποτρέπει τα ακούσια σημάδια από το χέρι ή το ποντίκι σας όταν μόνο η γραφίδα μπορεί να σχεδιάσει.                          |
+| Εμφάνιση διακόπτη «Μόνο γραφίδα» |               true, false              | Όταν το Butterfly εντοπίσει γραφίδα, εμφανίζει στο πρόγραμμα επεξεργασίας έναν διακόπτη για τη λειτουργία «Μόνο γραφίδα».   |
+|                 Παράβλεψη πίεσης |           Ποτέ, Πρώτη, Πάντα           | Ελέγχει αν η πίεση της γραφίδας επηρεάζει την πινελιά και αντιμετωπίζει τις ανακριβείς ενδείξεις πίεσης ορισμένων γραφίδων. |
 
-- `Double Stylus`: Double-tapping using a stylus
-- `Triple Stylus`: Triple-tapping using a stylus
-- `Double Inverted Stylus`: Double-tapping using a stylus in inverted mode
-- `Triple Inverted Stylus`: Triple-tapping using a stylus in inverted mode
-- `Double First`: Double-tapping using a stylus while holding its primary button
-- `Triple First`: Triple-tapping using a stylus while holding its primary button
-- `Double Second`: Double-tapping using a stylus while holding its secondary button
-- `Triple Second`: Triple-tapping using a stylus while holding its secondary button
+### Συντομεύσεις γραφίδας
+
+Από προεπιλογή, η γραφίδα έχει ρυθμιστεί ώστε να λειτουργεί με τις
+εξής **ενεργοποιήσεις εργαλείων**:
+
+- `Stylus`: Κανονική χρήση της γραφίδας. Προεπιλογή: `Active Tool`
+- `Inverted Stylus`: Χρήση της γραφίδας ανάποδα. Προεπιλογή είναι η βασική προρύθμιση της γόμας διαδρομής (διατηρούνται οι ήδη αποθηκευμένες αντιστοιχίσεις)
+- `First`: Όταν κρατάτε πατημένο το κύριο κουμπί της γραφίδας, αν υποστηρίζεται. Προεπιλογή: `Toolbar Position 3` (συχνά
+  η γόμα διαδρομής)
+- `Second`: Όταν κρατάτε πατημένο το δευτερεύον κουμπί της γραφίδας, αν υποστηρίζεται. Προεπιλογή: `Toolbar Position 2`
+
+_Από προεπιλογή, όλες οι **ενέργειες εγγράφου** για τη γραφίδα έχουν την τιμή `None`._
+
+- `2× Γραφίδα`: Πατήστε δύο φορές με τη γραφίδα
+- `3× Γραφίδα`: Πατήστε τρεις φορές με τη γραφίδα
+- `2× Ανεστραμμένη γραφίδα`: Πατήστε δύο φορές με τη γραφίδα ανάποδα
+- `3× Ανεστραμμένη γραφίδα`: Πατήστε τρεις φορές με τη γραφίδα ανάποδα
+- `2× Πρώτη`: Πατήστε δύο φορές με τη γραφίδα κρατώντας πατημένο το πρώτο κουμπί
+- `3× Πρώτη`: Πατήστε τρεις φορές με τη γραφίδα κρατώντας πατημένο το πρώτο κουμπί
+- `2× Δεύτερη`: Πατήστε δύο φορές με τη γραφίδα κρατώντας πατημένο το δεύτερο κουμπί
+- `3× Δεύτερη`: Πατήστε τρεις φορές με τη γραφίδα κρατώντας πατημένο το δεύτερο κουμπί

@@ -2,9 +2,9 @@
 title: Balení
 ---
 
-A pack holds reusable content for documents. Open the Butterfly menu and select **Packs** to create, import, or manage one. Packs can contain components for the Stamp tool, color palettes, text styles, textures, tool presets, and toolbar layouts.
+Balíček obsahuje opakovaně použitelný obsah pro dokumenty. V nabídce Butterfly vyberte **Balíčky**, kde je můžete vytvářet, importovat a spravovat. Balíčky mohou obsahovat komponenty razítka, barevné palety, styly textu, textury, předvolby nástrojů a rozložení lišty.
 
-Packs are saved globally, so you can use them in any document. If you want to share the pack in a document, you can bundle it with the document. The Packs dialog also lets you switch storage connections and export a pack as a packaged or raw Butterfly file.
+Balíčky se ukládají globálně a jsou dostupné v každém dokumentu. Chcete-li sdílet balíček spolu s dokumentem, přibalte ho k němu. V okně Balíčky můžete také přepínat připojená úložiště a exportovat balíček jako zabalený nebo nezpracovaný soubor Butterfly.
 
 ## Vlastnosti
 
@@ -12,35 +12,35 @@ Packs are saved globally, so you can use them in any document. If you want to sh
 | ----: | :---------------------------------------------------------------------------------------- |
 | Název | Název balíčku                                                                             |
 | Autor | Autor balíčku                                                                             |
-| Verze | The version of the pack                                                                   |
+| Verze | Verze balíčku                                                                             |
 | Popis | Popis balíčku                                                                             |
 
-## Components {#components}
+## Součásti {#components}
 
-Components are a way to save elements that you use often. You can create your own components or import an existing one using packs.
+Do komponent si můžete ukládat často používané prvky. Vytvořte vlastní komponenty nebo importujte existující z balíčků.
 
-Use the components navigator page to paste components into your notes.
+V navigátoru na stránce Komponenty vložíte komponenty do poznámek.
 
-### Adding a component into a pack {#adding-a-component-into-a-pack}
+### Přidání součásti do balíčku {#adding-a-component-into-a-pack}
 
-To add a component:
+Komponentu přidáte takto:
 
-1. Select the elements on the infinite canvas
-2. Double tap or right click to summon the context menu
-3. Press the plus icon (Add to pack)
-4. Choose the pack
-5. Give a name to the new component, it can be anything.
+1. Vyberte prvky na nekonečném plátně.
+2. Poklepáním nebo pravým tlačítkem otevřete místní nabídku.
+3. Stiskněte ikonu plus (Přidat do balíčku).
+4. Vyberte balíček.
+5. Nové komponentě dejte libovolný název.
 
-You can use these components with the [stamp tool](../tools/stamp).
+Tyto komponenty můžete použít s [razítkem](../tools/stamp).
 
 ## Styly
 
-Styles are used to customize the appearance of the text. The paragraph styles can be used to format a whole paragraph (like a heading), while the text styles can be used to format only a part of the text (like a bold word).
+Pomocí stylů přizpůsobíte vzhled textu. Styl odstavce formátuje celý odstavec, například nadpis. Styl textu upraví jen vybranou část, třeba jedno slovo tučně.
 
 ## Palety
 
-The color palettes can be used to quickly select colors for the colorable tools. You will see a color picker overlay (as mentioned in the [color picker documentation](../colors)) when you edit a color.
+Palety usnadňují rychlý výběr barev u nástrojů, které barvy podporují. Při úpravě barvy se zobrazí panel popsaný v [dokumentaci výběru barev](../colors).
 
-## Tools and toolbars
+## Nástroje a panely nástrojů
 
-Tool presets from packs appear in the [Add catalog](../add/). Save a configured tool as a preset from its properties view to use those settings again. In [Utilities → Toolbars](../utilities/#toolbars), you can save the current toolbar arrangement into a pack and select a saved layout for the document.
+Předvolby nástrojů z balíčků najdete v [katalogu Přidat](../add/). Ve vlastnostech uložte nastavený nástroj jako předvolbu pro příští použití. V části [Pomůcky → Lišty nástrojů](../utilities/#toolbars) uložíte aktuální rozložení lišty do balíčku a zvolíte uložené rozložení pro dokument.

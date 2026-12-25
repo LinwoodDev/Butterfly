@@ -1,30 +1,30 @@
 ---
-title: Barcode tool
+title: บาร์โค้ด
 ---
 
-The barcode tool allows you to add machine-readable codes to the canvas.
-You can use it to create QR codes, Data Matrix codes, and Code 128 barcodes.
+เครื่องมือบาร์โค้ดใช้เพิ่มรหัสที่เครื่องอ่านได้ลงบนผืนผ้าใบ
+ใช้สร้างคิวอาร์โค้ด รหัส Data Matrix และบาร์โค้ด Code 128 ได้
 
-## Usage
+## วิธีใช้
 
-1. Select the barcode tool.
-2. Choose the barcode type in the tool configuration.
-3. Enter or paste the content that should be encoded.
-4. Click or drag on the canvas to place the barcode.
+1. เลือกเครื่องมือบาร์โค้ด
+2. เลือกประเภทบาร์โค้ดในการตั้งค่าเครื่องมือ
+3. ป้อนหรือวางเนื้อหาที่ต้องการเข้ารหัส
+4. คลิกหรือลากบนผืนผ้าใบเพื่อวางบาร์โค้ด
 
-The generated barcode is added as an element on the canvas. Use the [Select tool](../select/) to move or resize it, and the [context menu](../../context_menu/) to arrange or delete it.
+แอปจะเพิ่มบาร์โค้ดที่สร้างขึ้นเป็นองค์ประกอบบนผืนผ้าใบ ใช้[เครื่องมือเลือก](../select/)เพื่อย้ายหรือปรับขนาด และใช้[เมนูบริบท](../../context_menu/)เพื่อจัดเรียงหรือลบ
 
-## Barcode types
+## ประเภทบาร์โค้ด
 
-|      ประเภท | คำอธิบาย                                                                                               |
-| ----------: | :----------------------------------------------------------------------------------------------------- |
-| คิวอาร์โค้ด | A square 2D code that is commonly used for links, short text, and contact information. |
-| Data Matrix | A compact 2D code that is useful when the barcode should stay small.                   |
-|    Code 128 | A 1D barcode for alphanumeric data.                                                    |
+|      ประเภท | คำอธิบาย                                                                      |
+| ----------: | :---------------------------------------------------------------------------- |
+| คิวอาร์โค้ด | รหัสสองมิติรูปสี่เหลี่ยมจัตุรัสที่นิยมใช้กับลิงก์ ข้อความสั้น และข้อมูลติดต่อ |
+| Data Matrix | รหัสสองมิติขนาดกะทัดรัด เหมาะเมื่อต้องการให้บาร์โค้ดมีขนาดเล็ก                |
+|    Code 128 | บาร์โค้ดหนึ่งมิติสำหรับข้อมูลตัวอักษรและตัวเลข                                |
 
-## Configuration
+## การตั้งค่า
 
-|       Property |   Default   | คำอธิบาย                                                  |
-| -------------: | :---------: | :-------------------------------------------------------- |
-| ประเภทบาร์โค้ด | คิวอาร์โค้ด | The type of barcode that will be created. |
-|             สี |    Black    | The color of the generated barcode.       |
+|      คุณสมบัติ | ค่าเริ่มต้น | คำอธิบาย                 |
+| -------------: | :---------: | :----------------------- |
+| ประเภทบาร์โค้ด | คิวอาร์โค้ด | ประเภทบาร์โค้ดที่จะสร้าง |
+|             สี |      ดำ     | สีของบาร์โค้ดที่สร้าง    |

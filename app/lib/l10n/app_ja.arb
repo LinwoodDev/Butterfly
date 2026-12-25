@@ -23,7 +23,7 @@
     "description": "Prevent the viewport from moving into negative coordinates"
   },
   "off": "オフ",
-  "canvas": "Canvas",
+  "canvas": "キャンバス",
   "interface": "インターフェイス",
   "@view": {
     "description": "View mode or menu"
@@ -43,7 +43,7 @@
   },
   "zoomIn": "拡大",
   "zoomOut": "ズームアウト",
-  "resetZoom": "Reset zoom",
+  "resetZoom": "ズームをリセット",
   "calibratedZoom": "ズーム調整",
   "calibratedZoomDescription": "ディスプレイのキャリブレーションを使用すると、100%ズームがドキュメントの印刷サイズと一致します。",
   "calibrateDisplay": "ディスプレイを調整する",
@@ -70,12 +70,12 @@
   "@pen": {
     "description": "Pen tool"
   },
-  "invertedPen": "反転したスタイル",
-  "eraser": "Eraser",
+  "invertedPen": "スタイラスペンの反対側",
+  "eraser": "消しゴム",
   "@eraser": {
     "description": "Eraser tool"
   },
-  "stroke": "ストロークformat@@0",
+  "stroke": "ストローク",
   "label": "ラベル",
   "@label": {
     "description": "Label tool"
@@ -92,7 +92,7 @@
   "@undo": {
     "description": "Undo action"
   },
-  "redo": "Redo",
+  "redo": "やり直す",
   "@redo": {
     "description": "Redo action"
   },
@@ -107,7 +107,7 @@
   "@size": {
     "description": "Size property"
   },
-  "width": "Width",
+  "width": "幅",
   "@width": {
     "description": "Width property"
   },
@@ -128,7 +128,7 @@
   "applyAreas": "エリアを適用",
   "currentPage": "現在のページ",
   "allPages": "すべてのページ",
-  "box": "Box",
+  "box": "ボックス",
   "@box": {
     "description": "Box shape"
   },
@@ -136,7 +136,7 @@
   "systemLocale": "システムロケール：",
   "information": "情報",
   "license": "ライセンス",
-  "imprint": "インプリント",
+  "imprint": "運営者情報",
   "privacypolicy": "プライバシーポリシー",
   "sourceCode": "ソース コード",
   "documentation": "ドキュメント",
@@ -160,7 +160,7 @@
     "description": "Remove action"
   },
   "removeConfirm": "本当に削除しますか？",
-  "resetPalette": "Reset palette",
+  "resetPalette": "パレットをリセット",
   "custom": "カスタム",
   "@custom": {
     "description": "Custom value"
@@ -174,24 +174,24 @@
   "@style": {
     "description": "Style property"
   },
-  "solid": "Solid",
+  "solid": "単色",
   "solidColor": "単色",
-  "gradient": "Gradient",
+  "gradient": "グラデーション",
   "gradientType": "グラデーションの種類",
-  "linear": "Linear",
-  "radial": "Radial",
-  "tint": "Tint",
-  "blur": "Blur",
+  "linear": "線形",
+  "radial": "放射状",
+  "tint": "色合い",
+  "blur": "ぼかし",
   "double": "倍精度",
   "dotted": "点線",
-  "dottedDark": "Dotted dark",
+  "dottedDark": "ドット方眼（ダーク）",
   "dashed": "破線",
-  "wavy": "Wavy",
+  "wavy": "波線",
   "fontWeight": "フォントの重量",
   "normal": "標準",
-  "bold": "Bold",
-  "italic": "Italic",
-  "clipboard": "Clipboard",
+  "bold": "太字",
+  "italic": "斜体",
+  "clipboard": "クリップボード",
   "file": "ファイル",
   "@file": {
     "description": "File menu or object"
@@ -205,7 +205,7 @@
     "description": "Share action"
   },
   "spacing": "間隔",
-  "padding": "Padding",
+  "padding": "内側の余白",
   "@padding": {
     "description": "Padding around an exported image"
   },
@@ -259,7 +259,7 @@
     }
   },
   "waypoints": "ウェイポイント",
-  "origin": "原点：",
+  "origin": "原点",
   "@origin": {
     "description": "Origin point"
   },
@@ -273,7 +273,7 @@
   "shiftKey": "Shift",
   "altKey": "Alt",
   "copyVersion": "バージョンをコピー",
-  "input": "Input",
+  "input": "入力",
   "@input": {
     "description": "Input settings"
   },
@@ -306,7 +306,7 @@
     }
   },
   "rename": "名前の変更",
-  "duplicate": "Duplicate",
+  "duplicate": "複製",
   "hand": "手",
   "@hand": {
     "description": "Hand tool"
@@ -328,7 +328,7 @@
   "@back": {
     "description": "Back action"
   },
-  "forward": "転送",
+  "forward": "進む",
   "@forward": {
     "description": "Forward action"
   },
@@ -382,7 +382,7 @@
   "scrollPanSensitivityDescription": "マウスホイールとトラックパッドのスクロールからキャンバスを移動します。値が大きいほど、さらに大きくなります。",
   "horizontal": "水平方向",
   "vertical": "垂直方向",
-  "plain": "Plain",
+  "plain": "無地",
   "@plain": {
     "description": "Background pattern"
   },
@@ -412,7 +412,7 @@
   "noteTitle": "ノートのタイトル",
   "fileNameHint": "ファイル名で使用できない文字はアンダースコアに置き換えられます。",
   "defaultFileName": "デフォルトのファイル名",
-  "templateFileNameDescription": "テンプレートピッカーから開かれたドキュメントは、この名前で自動的に保存されます。名前のないテンプレートは、format@@0で設定されたデフォルトを使用します。 独自のテキストを {dateExample} と {timeExample}と結合します。ファイル名に許可されていない文字は拒否されます。",
+  "templateFileNameDescription": "テンプレート選択画面から開いたドキュメントは、この名前で自動的に保存されます。名前のないテンプレートには「データ」設定の既定の名前が使われます。任意のテキストと {dateExample} や {timeExample} を組み合わせられます。ファイル名に使えない文字は入力できません。",
   "@templateFileNameDescription": {
     "placeholders": {
       "dateExample": {
@@ -432,7 +432,7 @@
   },
   "reallyReplace": "テンプレートを置き換えますか？この操作は元に戻せません！",
   "defaultTemplate": "デフォルトのテンプレート",
-  "insert": "Insert",
+  "insert": "挿入",
   "@insert": {
     "description": "Insert action"
   },
@@ -478,7 +478,7 @@
   "@text": {
     "description": "Text tool"
   },
-  "welcome": "これはLinwood Butterfly {codeName}",
+  "welcome": "Linwood Butterfly {codeName} へようこそ！",
   "@welcome": {
     "placeholders": {
       "codeName": {
@@ -545,7 +545,7 @@
     "description": "PDF format"
   },
   "importPdf": "PDFをインポート",
-  "pdfImportSelectionCount": "{total, plural, =1{{selected} の 1 ページ中} other{{total} ページ中{selected} が選択されました}}",
+  "pdfImportSelectionCount": "{total, plural, =1{全 1 ページ中 {selected} ページを選択} other{全 {total} ページ中 {selected} ページを選択}}",
   "@pdfImportSelectionCount": {
     "description": "Number of selected pages out of the total in the PDF import dialog",
     "placeholders": {
@@ -591,6 +591,15 @@
   "invertSelection": "選択を反転",
   "errorWhileImporting": "インポート中のエラー",
   "errorWhileImportingContent": "ファイルのインポート中にエラーが発生しました",
+  "noteNotFound": "ノート「{path}」が見つかりません。",
+  "@noteNotFound": {
+    "placeholders": {
+      "path": {
+        "type": "String",
+        "example": "Notes/Meeting.bfly"
+      }
+    }
+  },
   "showDetails": "詳細を表示",
   "hideDetails": "詳細を隠す",
   "error": "エラー",
@@ -615,10 +624,10 @@
   },
   "webDavUrlDescription": "ストレージプロバイダから完全なWebDAVアドレスをコピーします。Nextcloudの場合は、Filesの設定を開き、WebDAVのURLをコピーします。\n\n例: https://cloud.example.com/remote.php/dav/files/USERNAME/",
   "connectionUsernameDescription": "WebDAV アカウントのログイン名を入力してください。/files/USERNAME/ で終わるNextcloudURLの場合は、USERNAME の代わりに表示される値を使用してください。",
-  "connectionPasswordDescription": "プロバイダからのWebDAVパスワードまたはアプリパスワードを使用してください。 Nextcloudの場合は、format@@0 → format@@1 を開き、format@@2 という名前のアプリのパスワードを作成し、ここに貼り付けます。",
+  "connectionPasswordDescription": "WebDAV のパスワードか、プロバイダーが発行したアプリパスワードを使用してください。Nextcloud では「個人設定」→「セキュリティ」を開き、Butterfly という名前でアプリパスワードを作成して、ここに貼り付けてください。",
   "connectionSyncRootDescription": "ドキュメントディレクトリ全体をオフラインで利用できるようにします。サブフォルダを含めて、すべてのドキュメントディレクトリをオフラインで保持します。たとえば、インターネットに接続されていないすべてのノートにアクセスすることができます。",
   "deleteConnection": "接続を削除",
-  "deleteConnectionDescription": "Butterflyから接続「{name}」を削除しますか？この接続に保存されているファイルは削除されません。",
+  "deleteConnectionDescription": "Butterfly から接続「{name}」を削除しますか？接続先に保存されているファイルは削除されません。",
   "@deleteConnectionDescription": {
     "placeholders": {
       "name": {
@@ -628,22 +637,25 @@
   },
   "connect": "接続する",
   "username": "ユーザー名",
+  "encryptedArchive": "暗号化された ZIP ファイル",
+  "incorrectPassword": "パスワードが違います。もう一度入力してください。",
+  "incorrectArchivePassword": "ZIP ファイルのパスワードが違います。もう一度入力してください。",
   "password": "パスワード",
   "authenticationPassword": "認証パスワード",
   "documentEncryptionPassword": "ドキュメント暗号化パスワード",
   "documentEncryptionPasswordDescription": "この接続で作成されたドキュメントを暗号化するには、別のパスワードを選択してください。他のデバイスで同じパスワードを使用して開きます。 新しいドキュメントを暗号化しないようにするには、空白のままにしてください。\n\n例: パスワードマネージャーに保存できるパスフレーズを使用してください。",
   "documentEncryptionEnabled": "ドキュメントの暗号化が有効になっています",
-  "reauthenticate": "Reauthenticate",
+  "reauthenticate": "再認証",
   "addDocumentEncryptionPassword": "ドキュメント暗号化パスワードを追加",
   "changeDocumentEncryptionPassword": "ドキュメント暗号化パスワードの変更",
   "webNotSupported": "Webはサポートされていません",
   "advanced": "高度な設定",
-  "symmetric": "Symmetric",
+  "symmetric": "対称",
   "perSide": "1 辺あたり",
   "directory": "ディレクトリ",
   "connectionNameDescription": "Butterflyでこの接続を認識する名前を選択してください。デバイスまたはサーバー上のフォルダの名前を変更しません。\n\n例: Nextcloud。",
-  "connectionDirectoryDescription": "バタフライなど、WebDAV ストレージ内の基本フォルダを選択します。 ノートはデフォルトでドキュメントサブフォルダに保存されます。format@@0でサブフォルダ名を変更します。",
-  "localConnectionDirectoryDescription": "このデバイスのベースフォルダをフォルダボタンで選択するか、/path/to/folder、C:\\path\\to\\folderなどのフルパスを入力してください。 ノートはデフォルトでドキュメントサブフォルダに保存されます。format@@0でサブフォルダ名を変更します。",
+  "connectionDirectoryDescription": "WebDAV ストレージ内で、Butterfly などの基準フォルダーを選択してください。既定では、ノートはその中の Documents フォルダーに保存されます。サブフォルダー名は「詳細設定」で変更できます。",
+  "localConnectionDirectoryDescription": "フォルダーボタンでこの端末の基準フォルダーを選択するか、/path/to/folder や C:\\path\\to\\folder などのフルパスを入力してください。既定では、ノートはその中の Documents フォルダーに保存されます。サブフォルダー名は「詳細設定」で変更できます。",
   "connectionPathDescription": "この種類のコンテンツを保存する場所を選択します。たとえば、Documents はベースフォルダのサブフォルダを使用します。 はベースフォルダ自体を使用し、空の値はこのタイプを無効にします。 フルパスを入力することもできます。ベースフォルダがないローカル接続では、有効になっているタイプごとにフルパスが必要です。",
   "connectionPathRequired": "絶対ベースフォルダを選択するか、有効なディレクトリタイプに絶対パスを使用してください",
   "connectionAlreadyExists": "この名前の接続は既に存在します。別の名前を選択してください。",
@@ -708,7 +720,7 @@
   "verticalBorder": "垂直枠線",
   "rowHeight": "行の高さ",
   "columnWidth": "列の幅",
-  "border": "Border",
+  "border": "枠線",
   "circle": "円",
   "@circle": {
     "description": "Shape type"
@@ -717,7 +729,7 @@
   "@rectangle": {
     "description": "Shape type"
   },
-  "triangle": "Triangle",
+  "triangle": "三角形",
   "@triangle": {
     "description": "Shape type"
   },
@@ -725,7 +737,7 @@
   "@line": {
     "description": "Shape type"
   },
-  "cornerRadius": "Corner radius",
+  "cornerRadius": "角の半径",
   "topLeft": "左上",
   "topRight": "右上へ",
   "bottomLeft": "左下",
@@ -778,8 +790,8 @@
   },
   "folderSynced": "フォルダを同期しました",
   "syncRootDirectory": "ルートディレクトリを同期",
-  "stylus": "Stylus",
-  "penOnlyInput": "Stylus only input",
+  "stylus": "スタイラスペン",
+  "penOnlyInput": "ペン入力のみ",
   "@penOnlyInput": {
     "description": "Setting to enable stylus only input mode"
   },
@@ -789,23 +801,23 @@
   "automatic": "自動",
   "alwaysOn": "常にオン",
   "alwaysOff": "常にオフ",
-  "showPenOnlyToggle": "スタイラスのみを表示する",
+  "showPenOnlyToggle": "「ペン入力のみ」の切り替えボタンを表示",
   "@showPenOnlyToggle": {
     "description": "Setting to show stylus only toggle button when stylus is detected"
   },
-  "inputGestures": "Input gestures",
+  "inputGestures": "入力ジェスチャー",
   "inputGesturesDescription": "図形描画ツールが選択されている場合でも、タッチジェスチャーでキャンバスを移動およびズームできます。",
   "nativeTitleBar": "ネイティブのタイトルバー",
-  "mode": "Mode",
+  "mode": "モード",
   "syncMode": "同期モード",
   "connection": "接続",
   "always": "常に表示",
   "@always": {
     "description": "Frequency"
   },
-  "noMobile": "携帯電話がありません",
+  "noMobile": "モバイルデータ通信時は同期しない",
   "syncModeAlwaysDescription": "変更されるたびに自動的にリモートファイルを同期します。",
-  "syncModeNoMobileDescription": "モバイルデータ使用量を減らすことができるモバイルデバイスを除き、自動的に同期します。",
+  "syncModeNoMobileDescription": "モバイルデータ通信を使用していないときに自動で同期します。",
   "manual": "マニュアル",
   "@manual": {
     "description": "Manual mode"
@@ -829,7 +841,7 @@
   "@pin": {
     "description": "Pin action"
   },
-  "unpin": "Unpin",
+  "unpin": "ピン留めを解除",
   "@unpin": {
     "description": "Pin action"
   },
@@ -837,7 +849,7 @@
   "@element": {
     "description": "Element object"
   },
-  "painter": "Painter",
+  "painter": "描画ツール",
   "@painter": {
     "description": "Painter object"
   },
@@ -845,7 +857,7 @@
   "@position": {
     "description": "Position property"
   },
-  "note": "メモ",
+  "note": "ノート",
   "@note": {
     "description": "Note object"
   },
@@ -874,7 +886,7 @@
     }
   },
   "startInFullScreen": "全画面表示で開始",
-  "inputs": "Inputs",
+  "inputs": "入力デバイス",
   "@inputs": {
     "description": "Input settings"
   },
@@ -886,22 +898,22 @@
   "@touch": {
     "description": "Input device"
   },
-  "keyboard": "Keyboard",
+  "keyboard": "キーボード",
   "@keyboard": {
     "description": "Input device"
   },
   "shortcuts": "ショートカット",
   "repeatedTapShortcuts": "ダブルタップ、トリプルタップ数",
-  "repeatedTapShortcutsDescription": "このセクションでショートカットを割り当てると、通常のタップと一致する入力の描画の開始を遅らせることができ、Butterflyはさらにタップを確認します。 タップタイムアウトを待たずに、十分な距離を移動することで通常の入力を再開します。 この遅延を除去するには、入力のダブルタップとトリプルタップの両方のショートカットを「なし」に設定します。",
+  "repeatedTapShortcutsDescription": "ここでショートカットを設定すると、Butterfly が追加のタップを待つため、該当する入力方法での通常のタップや描き始めに遅れが生じることがあります。一定の距離を動かすと待機は終了します。遅れをなくすには、その入力方法のダブルタップとトリプルタップの両方を「なし」に設定してください。",
   "middle": "中央",
   "@middle": {
     "description": "Mouse button"
   },
-  "first": "最初の",
+  "first": "1 番目",
   "@first": {
     "description": "Mouse button"
   },
-  "second": "秒",
+  "second": "2 番目",
   "@second": {
     "description": "Mouse button"
   },
@@ -929,7 +941,7 @@
   "@grid": {
     "description": "Helper tool"
   },
-  "ruler": "ルーラー設定",
+  "ruler": "定規",
   "@ruler": {
     "description": "Helper tool"
   },
@@ -945,13 +957,13 @@
   "createPack": "パックを作成",
   "editPack": "パックを編集",
   "packsDirectory": "Packsディレクトリ",
-  "stamp": "切手（スタンプ）",
+  "stamp": "スタンプ",
   "@stamp": {
     "description": "Stamp tool"
   },
   "addToPack": "パックに追加",
   "sureImportPack": "パックをインポートしてもよろしいですか？",
-  "byAuthor": "by {author}",
+  "byAuthor": "作成者：{author}",
   "@byAuthor": {
     "placeholders": {
       "author": {
@@ -969,9 +981,9 @@
   },
   "noPacks": "現在利用可能なパックはありません",
   "components": "コンポーネント",
-  "waypoint": "通過点",
+  "waypoint": "ウェイポイント",
   "actions": "アクション",
-  "painters": "Painters",
+  "painters": "描画ツール",
   "breakingChangesTitle": "破壊的な変更",
   "breakingChangesMessage": "このバージョンには互換性のない変更があります。更新する前に更新履歴をお読みください。 現在のファイルバージョンは {version}で、新しいバージョンは {newVersion} です。",
   "@breakingChangesMessage": {
@@ -986,17 +998,17 @@
       }
     }
   },
-  "styles": "Styles",
+  "styles": "スタイル",
   "@styles": {
     "description": "Styles list"
   },
   "paragraph": "段落",
   "fontFamily": "フォントファミリー",
   "smoothing": "スムージング",
-  "streamline": "Streamline",
+  "streamline": "線の補正",
   "presentation": "プレゼンテーション",
   "simple": "単純な",
-  "createPresentation": "Create presentation",
+  "createPresentation": "プレゼンテーションを作成",
   "addSlide": "新しいスライドを追加",
   "updateSlide": "スライドを更新",
   "deleteSlide": "スライドを削除",
@@ -1010,13 +1022,13 @@
       }
     }
   },
-  "configureKeyframe": "Configure keyframe",
+  "configureKeyframe": "キーフレームを設定",
   "addKeyframe": "ここにキーフレームを追加",
   "updateKeyframe": "現在のカメラから更新",
   "deleteKeyframe": "キーフレームを削除",
   "markAsSlide": "スライドとしてマーク",
   "removeSlideMarker": "スライドマーカーを削除",
-  "frameValue": "Frame {frame}",
+  "frameValue": "フレーム {frame}",
   "@frameValue": {
     "placeholders": {
       "frame": {
@@ -1024,7 +1036,7 @@
       }
     }
   },
-  "keyframeAtFrame": "Keyframe · Frame {frame}",
+  "keyframeAtFrame": "キーフレーム · フレーム {frame}",
   "@keyframeAtFrame": {
     "placeholders": {
       "frame": {
@@ -1058,7 +1070,7 @@
   "clearStyle": "スタイルをクリア",
   "unknownImportType": "不明なインポートタイプ",
   "sureImportTemplate": "テンプレートをインポートしてもよろしいですか？",
-  "frame": "Frame",
+  "frame": "フレーム",
   "@frame": {
     "description": "Frame object"
   },
@@ -1084,10 +1096,10 @@
   "exitPresentationDescription": "エスケープキーまたは下にスワイプしてプレゼンテーションを終了します",
   "pausePresentation": "プレゼンテーションを一時停止",
   "pausePresentationDescription": "画面をタップするか、スペースバーを押してプレゼンテーションを一時停止または再開します",
-  "keyframe": "Keyframe",
+  "keyframe": "キーフレーム",
   "endOfPresentation": "プレゼンテーションの最後に達しました",
   "startOfPresentation": "プレゼンテーションの開始に達しました",
-  "palettes": "Palettes",
+  "palettes": "パレット",
   "headline": "見出し {index}",
   "@headline": {
     "placeholders": {
@@ -1109,7 +1121,7 @@
   "@link": {
     "description": "Link object"
   },
-  "checkbox": "Checkbox",
+  "checkbox": "チェックボックス",
   "deleted": "削除しました",
   "emphasis": "強調表示",
   "listBullet": "箇条書きリスト",
@@ -1127,6 +1139,7 @@
     "description": "Files list"
   },
   "sortBy": "並び替え",
+  "sortByName": "名前順に並べ替え",
   "location": "場所",
   "whatsNew": "新着情報",
   "unstar": "スターを外す",
@@ -1208,7 +1221,7 @@
   "insertBefore": "前に挿入",
   "insertAfter": "後に挿入",
   "insertFirst": "最初に挿入",
-  "insertLast": "Insert last",
+  "insertLast": "直前の項目を挿入",
   "paste": "貼り付け",
   "@paste": {
     "description": "Clipboard action"
@@ -1244,7 +1257,7 @@
   "@mobile": {
     "description": "Platform"
   },
-  "surface": "Surface",
+  "surface": "表面",
   "@surface": {
     "description": "Surface tool"
   },
@@ -1276,9 +1289,9 @@
   "showCursor": "コラボレーターのカーソルを表示",
   "showCursorDescription": "他のコラボレーターがキャンバス上でどこを指しているかを確認してください。",
   "showTemporary": "ライブプレビューを表示",
-  "showTemporaryDescription": "他のコラボレーターのストロークを確認し、作業を終了する前に編集します。遅いデバイスや接続でパフォーマンスに影響を与えることができます。",
-  "webRtc": "Web RTC",
-  "webSocket": "Web Socket",
+  "showTemporaryDescription": "他の参加者が描いている線や編集途中の内容をリアルタイムで表示します。端末や回線が遅い場合は、動作が重くなることがあります。",
+  "webRtc": "WebRTC",
+  "webSocket": "WebSocket",
   "iceServer": "ICE サーバー",
   "port": "ポート",
   "@port": {
@@ -1383,7 +1396,7 @@
   "@zoomControl": {
     "description": "Show zoom controls in the canvas view"
   },
-  "showThumbnails": "Show thumbnails",
+  "showThumbnails": "サムネイルを表示",
   "@showThumbnails": {
     "description": "Show thumbnails for notes in the file list"
   },
@@ -1392,17 +1405,17 @@
     "description": "Show cached preview thumbnails in the areas and pages navigators"
   },
   "showNavigatorPreviewsDescription": "キャッシュされたプレビューサムネイルをエリアとページナビゲーターに表示します",
-  "highContrast": "高コントラストformat@@0",
+  "highContrast": "ハイコントラスト",
   "@highContrast": {
     "description": "Use stronger contrast in the app theme"
   },
   "shouldANumber": "この値は有効な数字でなければなりません",
   "createAreas": "エリアを作成",
-  "autosave": "Autosave",
+  "autosave": "自動保存",
   "@autosave": {
     "description": "Choose how changes are saved"
   },
-  "invert": "Invert",
+  "invert": "反転",
   "@invert": {
     "description": "Invert action"
   },
@@ -1443,12 +1456,12 @@
     "description": "Set how many rows the toolbar can use"
   },
   "pointerTest": "ポインタテスト",
-  "pressure": "<unk>",
+  "pressure": "筆圧",
   "small": "小",
   "@small": {
     "description": "Size value"
   },
-  "tiny": "<unk>",
+  "tiny": "極小",
   "@tiny": {
     "description": "Size value"
   },
@@ -1548,26 +1561,26 @@
   "radius": "Radius",
   "focalPoint": "焦点点",
   "useOffCenterStartPoint": "中心外の開始点を使用する",
-  "focal": "Focal",
-  "focalRadius": "Focal radius",
+  "focal": "焦点",
+  "focalRadius": "焦点の半径",
   "colorStops": "色の停止",
   "addStop": "停止を追加",
   "positionDependent": "依存する位置",
   "flipHorizontal": "水平方向に反転",
   "flipVertical": "垂直方向に反転",
-  "grayscale": "Grayscale",
+  "grayscale": "グレースケール",
   "moveOnGesture": "ジェスチャー上に移動",
   "exportAllFiles": "すべてのファイルをエクスポート",
   "restoreSettingsFromFile": "設定をファイルから復元",
   "resetAllSettings": "すべての設定をリセット",
   "exportSettingsToFile": "設定をファイルにエクスポート",
-  "barcode": "Barcode",
+  "barcode": "バーコード",
   "@barcode": {
     "description": "Barcode object"
   },
   "barcodeType": "バーコードの種類",
-  "qrCode": "QR Code",
-  "dataMatrix": "データマトリクス",
+  "qrCode": "QR コード",
+  "dataMatrix": "Data Matrix",
   "code128": "コード 128",
   "defaultUserName": "ユーザー {index}",
   "@defaultUserName": {
@@ -1588,30 +1601,30 @@
   "selectComponent": "コンポーネントを選択",
   "bundlePackInDocument": "ドキュメント内のバンドルパック",
   "bundledPacksDescription": "バンドルされたパックは、ドキュメントに含まれており、ドキュメントと共有するためにのみ使用されます。 パックがインストールされている場合のみ、アセットをドキュメント内で使用できます。パックをクリックするとインストールできます。",
-  "fillAlpha": "アルファ値を入力",
+  "fillAlpha": "塗りつぶしの不透明度",
   "packagedFile": "パッケージされたファイル",
-  "rawFile": "Raw file",
+  "rawFile": "テキスト形式のファイル",
   "webSocketDescription": "デバイスはサーバーをホストしているため、コラボレーターは同じネットワーク上またはルーターのポートを転送する場合にのみ、どこからでも参加できます。",
-  "swampDescription": "メッセージは、エンドツーエンド暗号化されたセキュアなリレーサーバーを介してルーティングされます。セッションを作成するには、swampサーバーアドレスが必要です。",
+  "swampDescription": "メッセージはエンドツーエンドで暗号化され、安全な中継サーバーを経由して送信されます。セッションを作成するには、Swamp サーバーのアドレスが必要です。",
   "swampAccessToken": "Swampアクセストークン",
   "swampTokenRequired": "Swampアクセストークンが必要です",
   "swampRememberToken": "このサーバーのトークンを記憶する",
   "swampTokenStorageFailed": "保存された Swamp アクセストークンを更新できませんでした。",
   "createRawNote": "未加工のノートを作成",
-  "polygon": "多角形（多角形）",
+  "polygon": "多角形",
   "@polygon": {
     "description": "Polygon shape"
   },
-  "finishShape": "形状を終了する",
-  "submit": "送信",
+  "finishShape": "図形を閉じる",
+  "submit": "閉じずに確定",
   "@submit": {
     "description": "Submit action"
   },
-  "math": "Math",
+  "math": "数式",
   "@math": {
     "description": "Math tool"
   },
-  "ignorePressure": "プレッシャーを無視",
+  "ignorePressure": "筆圧を無視",
   "@ignorePressure": {
     "description": "Choose how stylus pressure is handled"
   },
@@ -1642,7 +1655,7 @@
     "description": "Save status"
   },
   "pdfEmptyDescription": "エクスポートするエリアがありません。 右上隅のプラスボタンを使用して少なくとも1つの領域を選択するか、現在のページから、または以下のドキュメント全体からすべての領域を追加してください。",
-  "densityMaximize": "Maximize",
+  "densityMaximize": "最大化",
   "@densityMaximize": {
     "description": "Density value"
   },
@@ -1665,7 +1678,7 @@
     "description": "Two elements swap their positions"
   },
   "hideFileExtension": "ファイル拡張子を非表示",
-  "aspectRatioHint": "eg. 16:9 or 1.5",
+  "aspectRatioHint": "例：16:9 または 1.5",
   "@aspectRatioHint": {
     "description": "Hint text for aspect ratio input"
   },
@@ -1676,7 +1689,7 @@
   "exportAsSvgShortcut": "SVGとしてエクスポート",
   "changePathShortcut": "パスの変更",
   "fullScreenShortcut": "全画面",
-  "doublePressAction": "Double press action",
+  "doublePressAction": "2 回押したときの動作",
   "triplePressAction": "トリプルプレスアクション",
   "twoFingerTap": "2本指タップ",
   "threeFingerTap": "3本指タップ",
@@ -1708,7 +1721,7 @@
   "persistentStateCleanupInProgress": "クリーンアップ中...",
   "persistentStateDefaultLocks": "デフォルトのロック",
   "persistentStateDefaultLocksDescription": "ドキュメントに保存された状態がない場合にこれらのロックを適用する",
-  "persistentStateCleanupFeedback": "{locations, plural, =1{1 つのストレージの場所} other{クリーンアップ {locations} ストレージ場所}}! {records, plural, =1{removed 1 レコード} other{removed {records} records}}",
+  "persistentStateCleanupFeedback": "{locations, plural, =1{1 か所の保存先を整理し、} other{{locations} か所の保存先を整理し、}}{records, plural, =1{1 件の記録を削除しました。} other{{records} 件の記録を削除しました。}}",
   "@persistentStateCleanupFeedback": {
     "placeholders": {
       "locations": {
@@ -1719,23 +1732,24 @@
       }
     }
   },
+  "webManualSaveDescription": "ウェブアプリでは、ローカルのノートは手動で保存してください。保存時に編集が一時的に中断されることがあるため、自動保存はオフになっています。",
   "autosaveEnabledDescription": "作業中に変更を自動的に保存します。",
   "autosaveDelayedDescription": "選択した遅延後に変更を自動的に保存します。",
   "autosaveShowButtonDescription": "自動的に保存され、保存ボタンも表示されます。",
   "autosaveDisabledDescription": "saveコマンドを使用する場合にのみ保存します。",
-  "hideCursorWhileDrawingDescription": "描画中にマウスポインタを隠すので、ストロークをカバーしません。",
-  "onStartupHomeScreenDescription": "バタフライが開始されたときにホーム画面を開きます。",
-  "onStartupLastNoteDescription": "Butterflyを起動したときに、最近使用したノートを再び開きます。",
-  "onStartupNewNoteDescription": "Butterflyの起動時に新しいノートを作成します。",
+  "hideCursorWhileDrawingDescription": "描画中は線が隠れないようにマウスポインターを非表示にします。",
+  "onStartupHomeScreenDescription": "Butterfly の起動時にホーム画面を表示します。",
+  "onStartupLastNoteDescription": "Butterfly の起動時に前回使用したノートを開きます。",
+  "onStartupNewNoteDescription": "Butterfly の起動時に新しいノートを作成します。",
   "floatingEditor": "フローティングエディター",
   "floatingEditorDescription": "幅広い画面のキャンバス上でエディタのコントロールを浮動させます。",
   "smoothNavigationDescription": "移動中のキャンバスを簡素化することで、パンニングとズームがスムーズになります。",
   "edgePanAreaSwitchingDescription": "キャンバスの端に近い位置にパンすると、隣のエリアに切り替わります。",
   "collaborationDescription": "複数の人が同じノートをリアルタイムで編集できます。",
-  "verbose": "Verbose",
+  "verbose": "詳細",
   "showVerboseLogsDescription": "詳細な診断メッセージがログビューとコンソールに含まれています。これらのメッセージは問題のトラブルシューティングに役立ちます。",
   "bringMovedElementsToFrontDescription": "要素を移動させた後に、要素をオーバーラップする上に配置します。",
-  "persistenceDocumentStatesDescription": "現在のページ、ズーム、選択したツールなど、各ノートのワークスペースのどの部分が記憶されるかを設定します。",
+  "persistenceDocumentStatesDescription": "現在のページ、ズーム倍率、選択中のツールなど、Butterfly がノートごとに記憶する項目を選べます。",
   "persistentStatesEnabledDescription": "ドキュメントの状態情報をアプリセッション間で保存する",
   "persistentStateCurrentPageDescription": "ファイルを再開したときに現在のページを記憶する",
   "persistentStateViewportDescription": "各ページのビューポートの位置、ズーム、回転を記憶する",
@@ -1750,7 +1764,7 @@
   "persistentStateDeleteOlderThanDaysDescription": "この日よりも古い保存状態を削除",
   "contentViewportDescription": "ノートの内容から離れてパンできる範囲を制限します。",
   "limitViewportPositiveDescription": "範囲内のキャンバスを開始地点の下に保持します。",
-  "startInFullScreenDescription": "サポートされている場合は、バタフライをフルスクリーンモードで開きます。",
+  "startInFullScreenDescription": "対応端末では Butterfly を全画面表示で起動します。",
   "designDescription": "Butterflyの全体的なビジュアルスタイルは、アプリが明るい色と暗い色を使用しているかどうかを変更せずに変更できます。",
   "platformThemeDescription": "Butterflyが通常お使いのデバイスで選択したレイアウトの代わりに、デスクトップまたはモバイルレイアウトを使用できます。",
   "densityDescription": "インターフェイス要素の間隔とサイズを変更します。ノートコンテンツのサイズは変更されません。",
@@ -1762,7 +1776,7 @@
   "simpleToolbarVisibilityDescription": "ノートを編集しているときに、小さく簡略化されたツールバーが表示されるタイミングをコントロールします。",
   "penOnlyInputDescription": "スタイラス入力のみが描けるときに選択することで、手やマウスからの偶発的なマークを防ぎます。",
   "showPenOnlyToggleDescription": "Butterflyがスタイラスを検出した後、エディタにクイックスタイラスのみのスイッチを表示します。",
-  "ignorePressureDescription": "スタイラスの圧力がストロークを変化させ、いくつかのスタイラスからの不正確な圧力測定値を回避するかどうかを制御します。",
+  "ignorePressureDescription": "筆圧を線に反映するかどうかを設定します。筆圧を正しく検出できないペンを使う場合に役立ちます。",
   "moveOnGestureDescription": "マルチタッチジェスチャーでノートコンテンツを操作する代わりにキャンバスを移動できます。",
   "spreadPagesDescription": "すべてを1ページに配置するのではなく、複数ページのインポートを別々のノートページに分割します。",
   "shear": "せん断（せん）",
@@ -1781,17 +1795,17 @@
   "rotationDisplay": "回転表示",
   "rotationDisplayDescription": "回転行がズームの上に表示されるときに選択します。これは回転ジェスチャーやショートカットを変更しません。",
   "whenRotated": "回転時",
-  "hidden": "Hidden",
+  "hidden": "非表示",
   "rotateCanvasByDragging": "ドラッグしてキャンバスを回転させる",
   "proportionalResizing": "比例サイズの変更",
   "keepAspectRatio": "アスペクト比を維持",
-  "scaleStrokeWidths": "スケールストロークの幅",
+  "scaleStrokeWidths": "拡大・縮小に合わせて線幅を調整",
   "currentView": "現在のビュー",
-  "images": "Images",
+  "images": "画像",
   "exportAs": "としてエクスポート",
   "moreOptions": "その他のオプション",
-  "saveExportSelection": "Save current selection…",
-  "managePresets": "Manage presets…",
+  "saveExportSelection": "現在の選択範囲を保存…",
+  "managePresets": "プリセットを管理…",
   "addExport": "エクスポートを追加",
   "noExportItems": "エクスポートするページまたはエリアを追加します。",
   "collapsePreview": "プレビューを閉じる",
@@ -1814,7 +1828,7 @@
   "allAreasInNote": "ノート内のすべてのエリア",
   "iconExportSize": "ICOとCURは、最大256ピクセル幅と高さを必要とします。サイズを小さくするか解像度をレンダリングします。",
   "pvrExportSize": "PVRは、少なくとも8×8の2ピクセルの次元の正方形の画像を必要とします。",
-  "pdfExportSummary": "{count, plural, =1{1 page · One PDF} other{{count} pages · One PDF}}",
+  "pdfExportSummary": "{count, plural, =1{1 ページ・PDF 1 件} other{{count} ページ・PDF 1 件}}",
   "@pdfExportSummary": {
     "placeholders": {
       "count": {
@@ -1822,7 +1836,7 @@
       }
     }
   },
-  "imageExportSummary": "{count, plural, =1{1 {format} image} other{{count} {format} images}}",
+  "imageExportSummary": "{count, plural, =1{{format} 画像 1 枚} other{{format} 画像 {count} 枚}}",
   "@imageExportSummary": {
     "placeholders": {
       "count": {

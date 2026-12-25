@@ -2,22 +2,22 @@
 title: Tilføj
 ---
 
-The **Add** button in the document toolbar opens a searchable catalog of tools and imports. Search by name, use the category sections, or filter by pack to find an item. You can mark tools as favorites so they appear together at the top of the catalog.
+Knappen **Tilføj** på dokumentets værktøjslinje åbner et søgbart katalog over værktøjer og importmuligheder. Søg efter navn, gennemse kategorierne, eller filtrér efter pakke. Markér værktøjer som favoritter for at samle dem øverst i kataloget.
 
-## Add a tool
+## Tilføj værktøj
 
-Choose a tool to place it on the toolbar. Most tools become active immediately. Select the active tool again to open its properties. Drag tools on the toolbar to reorder them. See the [tool overview](../tools/) for how tools work and the individual tool guides for their settings.
+Vælg et værktøj for at føje det til værktøjslinjen. De fleste værktøjer aktiveres straks. Vælg det aktive værktøj igen for at åbne dets egenskaber. Træk værktøjerne på værktøjslinjen for at ændre rækkefølgen. Se [værktøjsoversigten](../tools/) for funktionerne og de enkelte vejledninger for indstillingerne.
 
-The catalog groups tools by what they do:
+Kataloget grupperer værktøjerne efter funktion:
 
-- **Normal tools** draw or edit content on the canvas.
-- **Surface tools** create shapes, textures, [tables](../tools/table/), and other rectangular content.
-- **View tools** change how you interact with the canvas.
-- **Import tools** bring content into the document. See [Importing](../importing/).
-- **Action tools** run when selected, such as Undo or Redo. Use the play button on a catalog item to run it once without adding it to the toolbar.
+- **Almindelige værktøjer** tegner og redigerer indhold på lærredet.
+- **Fladeværktøjer** opretter former, teksturer, [tabeller](../tools/table/) og andet rektangulært indhold.
+- **Visningsværktøjer** ændrer, hvordan du arbejder med lærredet.
+- **Importværktøjer** henter indhold ind i dokumentet. Se [Import](../importing/).
+- **Handlingsværktøjer** som Fortryd og Annuller fortryd udføres, så snart du vælger dem. Tryk på afspilningsknappen ved et katalogpunkt for at køre det én gang uden at føje det til værktøjslinjen.
 
-Tools can also come from [packs](../pack/), so the available presets can differ between documents and installations.
+Værktøjer kan også komme fra [pakker](../pack/), så forudindstillinger kan variere mellem dokumenter og installationer.
 
-## Import content
+## Importér indhold
 
-The Import section offers file, OneNote, and camera entries when available on your device. Select an entry to import once, or use its pin button to add a reusable import tool to the toolbar. Available file formats and what happens after import are covered in [Importing](../importing/).
+Under Import kan du vælge fil, OneNote og kamera, hvis din enhed understøtter dem. Vælg et punkt for at importere én gang, eller brug knappenålen til at fastgøre et genanvendeligt importværktøj på værktøjslinjen. Se [Import](../importing/) for understøttede filformater og resultatet af importen.

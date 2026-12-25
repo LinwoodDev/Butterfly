@@ -1,5 +1,5 @@
 ---
-title: Context Menu
+title: Meniu contextual
 ---
 
 import {Scissors,
@@ -19,25 +19,25 @@ import {Scissors,
 
 } from "@phosphor-icons/react";
 
-To access the Context menu, right-click a selection or use a [long press](../shortcuts#document-actions).
+Pentru a deschide meniul contextual, fă clic dreapta pe o selecție sau folosește o [apăsare lungă](../shortcuts#document-actions).
 
 ## Acțiuni
 
-The Context menu contains actions that can be executed on the selected elements. Selections with only one element may have special actions specific to that element.
+Meniul contextual conține acțiunile pe care le poți aplica elementelor selectate. Dacă selectezi un singur element, pot apărea acțiuni specifice acestuia.
 
-* <Scissors className="inline-icon" /> `Cut` - Deletes the selection and adds it to the clipboard.
-* <Copy className="inline-icon" /> `Copy` - Adds the selection to the clipboard.
-* <CopySimple className="inline-icon" /> `Duplicate` - Creates a duplicate version of the selection to place on the canvas.
-* <Trash className="inline-icon" /> `Delete` - Deletes the selection.
-* <Layout className="inline-icon" /> `Arrange` - [Arrange](../layers#arrange) the order in which the selection is rendered relative to the other elements in its [Layer](../layers).
-* <Wrench className="inline-icon" /> `Operations` - Flips the selection vertically or horizontally and provides renderer-specific operations when available.
-* <Faders className="inline-icon" /> `Properties` - Opens the properties view of the selection. Default properties are position, rotation and shear
-* <Folder className="inline-icon" /> `Change collection` - Changes the [Collection](../tools/collection) this selection belongs to. Here you need to enter the name of the (maybe nonexistent) collection.
-* <Stack className="inline-icon" /> `Move to layer` - Changes the [Layer](../layers) this selection belongs to.
-* <Export className="inline-icon" /> `Export` - Exports the selection as an Image, SVG or PDF.
-* <PlusCircle className="inline-icon" /> `Add to pack` - Adds the selection as an asset to a [Pack](../pack/#adding-a-component-into-a-pack)
+* <Scissors className="inline-icon" /> `Cut` – Șterge selecția și o adaugă în clipboard.
+* <Copy className="inline-icon" /> `Copy` – Adaugă selecția în clipboard.
+* <CopySimple className="inline-icon" /> `Duplicate` – Creează o copie a selecției pe care o poți plasa pe pânză.
+* <Trash className="inline-icon" /> `Delete` – Șterge selecția.
+* <Layout className="inline-icon" /> `Arrange` – [Schimbă ordinea](../layers#arrange) de afișare a selecției față de celelalte elemente din [stratul](../layers) ei.
+* <Wrench className="inline-icon" /> `Operations` – Oglindește selecția pe verticală sau pe orizontală și oferă operații specifice motorului de redare, când sunt disponibile.
+* <Faders className="inline-icon" /> `Properties` – Deschide panoul de proprietăți al selecției. Proprietățile implicite sunt poziția, rotația și înclinarea
+* <Folder className="inline-icon" /> `Change collection` – Schimbă [colecția](../tools/collection) din care face parte selecția. Aici trebuie să introduci numele colecției, chiar dacă aceasta nu există încă.
+* <Stack className="inline-icon" /> `Move to layer` – Schimbă [stratul](../layers) din care face parte selecția.
+* <Export className="inline-icon" /> `Export` – Exportă selecția ca imagine, SVG sau PDF.
+* <PlusCircle className="inline-icon" /> `Add to pack` – Adaugă selecția ca resursă într-un [pachet](../pack/#adding-a-component-into-a-pack)
 
-Special actions:
+Acțiuni speciale:
 
-* <Clipboard className="inline-icon" /> `Paste` - Using long press with the [Select tool](../tools/select) on an empty canvas position pastes the clipboard at that point.
-* <Polygon className="inline-icon" /> `Edit` - Enters edit mode for this specific [Polygon](../tools/polygon)
+* <Clipboard className="inline-icon" /> `Paste` – Cu [unealta Selectare](../tools/select) activă, ține apăsat într-un loc gol de pe pânză pentru a lipi acolo conținutul din clipboard.
+* <Polygon className="inline-icon" /> `Edit` – Activează modul de editare pentru acest [poligon](../tools/polygon)

@@ -1,35 +1,35 @@
 ---
-title: Table tool
+title: Tabela
 ---
 
-Use the Table tool to add a grid of cells to the canvas. Add it from **Add → Surfaces**, select it, then tap or click an empty spot to create a table. The default table has three rows and three columns. Its initial size follows the row and column count unless you set a fixed width or height in the tool properties.
+Use a ferramenta Tabela para adicionar uma grelha de células à tela. Adicione a ferramenta em **Adicionar → Superfície**, selecione-a e toque ou clique num ponto vazio para criar uma tabela. Por predefinição, a tabela tem três linhas e três colunas. O tamanho inicial depende do número de linhas e colunas, a menos que defina uma largura ou altura fixa nas propriedades da ferramenta.
 
-## Configure the tool
+## Configurar a ferramenta
 
-Select the Table tool again to open its properties. You can set the number of rows and columns, width and height, border color, stroke width and style, fill color, and whether its appearance depends on zoom. Use the [color picker](../../colors/) for border and fill colors. These settings apply to tables you create with that tool.
+Selecione novamente a ferramenta Tabela para abrir as propriedades. Pode definir o número de linhas e colunas, a largura e a altura, a cor do contorno, a espessura e o estilo do traço, a cor de preenchimento e se a aparência varia com o zoom. Use o [seletor de cores](../../colors/) para os contornos e os preenchimentos. Estas definições aplicam-se às tabelas que criar com esta ferramenta.
 
-## Edit an existing table
+## Editar uma tabela existente
 
-- Select a cell with the Table tool. Drag across cells to select a range.
-- Open a cell's context menu to insert a row above or below it, insert a column before or after it, or delete its row or column. A table must retain at least one row and one column.
-- Open **Properties** from the context menu to change the selected cell's fill, borders, row height, or column width. Changes to row height and column width affect the corresponding row or column.
-- Select a border line to edit the full line. Select the same line again to target one border segment. Open **Properties** to change its color, width, or stroke style.
-- Drag an internal border to resize adjacent rows or columns.
+- Selecione uma célula com a ferramenta Tabela. Arraste sobre várias células para selecionar um intervalo.
+- O menu de contexto da célula permite inserir uma linha acima ou abaixo, inserir uma coluna antes ou depois ou apagar a linha ou coluna da célula. A tabela deve manter pelo menos uma linha e uma coluna.
+- Abra **Propriedades** no menu de contexto para alterar o preenchimento, os contornos, a altura da linha ou a largura da coluna da célula selecionada. As alterações de altura e largura afetam toda a linha ou coluna correspondente.
+- Selecione uma linha de contorno para a editar por inteiro. Selecione novamente a mesma linha para editar apenas um segmento. Abra **Propriedades** para mudar a cor, a espessura ou o estilo do traço.
+- Arraste um contorno interno para redimensionar linhas ou colunas adjacentes.
 
-To change the whole table, select the table element and use its properties to change the row and column counts, border, and fill. Use the [Select tool](../select/) for moving or arranging the table with other canvas elements.
+Para alterar a tabela inteira, selecione-a e use as propriedades para mudar o número de linhas e colunas, o contorno e o preenchimento. Use a [ferramenta de seleção](../select/) para mover a tabela ou a organizar em relação aos restantes elementos da tela.
 
-The Table tool creates a visual grid. It does not provide spreadsheet formulas or text editing inside cells; add [labels](../label/) separately if you need text over a table.
+A ferramenta Tabela cria uma grelha visual. Não inclui fórmulas de folha de cálculo nem edição de texto nas células. Adicione [etiquetas](../label/) separadamente para colocar texto sobre uma tabela.
 
 ## Configuração
 
-These settings apply to new tables. Select an existing table to edit that element's properties.
+Estas definições aplicam-se a novas tabelas. Selecione uma tabela existente para editar as suas propriedades.
 
-| Propriedade             | Padrão                | Descrição                                                                                                                           |
-| ----------------------- | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Linhas                  | 3                     | Initial number of rows.                                                                                             |
-| Colunas                 | 3                     | Initial number of columns.                                                                                          |
-| Largura                 | 0                     | Fixed table width; `0` uses the default width based on the columns.                                                 |
-| Altura                  | 0                     | Fixed table height; `0` uses the default height based on the rows.                                                  |
-| Border                  | Black, solid, width 1 | Color, width, and stroke style of table borders. Non-solid styles also expose dash and gap lengths. |
-| Preencher               | Transparente          | Table background color and alpha.                                                                                   |
-| Dependente da ampliação | Desligado             | Changes table creation size based on the zoom level.                                                                |
+| Propriedade             | Padrão                             | Descrição                                                                                                                                                                       |
+| ----------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Linhas                  | 3                                  | Número inicial de linhas.                                                                                                                                       |
+| Colunas                 | 3                                  | Número inicial de colunas.                                                                                                                                      |
+| Largura                 | 0                                  | Largura fixa da tabela. Com `0`, a largura predefinida depende das colunas.                                                                     |
+| Altura                  | 0                                  | Altura fixa da tabela. Com `0`, a altura predefinida depende das linhas.                                                                        |
+| Contorno                | Preto, traço contínuo, espessura 1 | Cor, espessura e estilo do traço dos contornos da tabela. Nos estilos descontínuos, pode também definir o comprimento dos traços e dos espaços. |
+| Preencher               | Transparente                       | Cor de fundo e valor alfa da tabela.                                                                                                                            |
+| Dependente da ampliação | Desligado                          | Ajusta o tamanho inicial da tabela ao nível de zoom.                                                                                                            |

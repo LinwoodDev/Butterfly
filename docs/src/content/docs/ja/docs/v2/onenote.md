@@ -1,297 +1,238 @@
 ---
-title: Importing from Microsoft OneNote
+title: Microsoft OneNote からのインポート
 ---
 
 :::note
-This feature is only available in Butterfly 2.6.0-beta.1 and later.
+この機能は Butterfly 2.6.0-beta.1 以降でのみ利用できます。
 :::
 
-Butterfly can convert Microsoft OneNote sections and packaged notebooks into
-Butterfly documents.
+Butterfly は、Microsoft OneNote のセクションやパッケージ化されたノートブックを Butterfly ドキュメントに変換できます。
 
-## Supported file types
+## 対応ファイル形式
 
-Butterfly supports these OneNote formats:
+Butterfly は次の OneNote 形式に対応しています。
 
-- `.one` — a single OneNote section
-- `.onepkg` — a packaged OneNote notebook containing multiple sections and
-  section groups
+- `.one` — OneNote のセクション 1 つ
+- `.onepkg` — 複数のセクションとセクショングループを含む OneNote ノートブックのパッケージ
 
-For transferring an entire notebook, `.onepkg` is usually the most convenient
-format. Use `.one` when you only want to transfer one section.
+ノートブック全体を移行する場合は、通常 `.onepkg` 形式が最も便利です。セクションを 1 つだけ移行する場合は `.one` を使います。
 
-Butterfly does not currently import loose `.onetoc2` files or a ZIP file
-downloaded from OneNote for the web directly.
+現在、Butterfly では単独の `.onetoc2` ファイルやウェブ版 OneNote からダウンロードした ZIP ファイルを直接インポートできません。
 
 :::note
-Keep the original OneNote files until you have reviewed the imported document.
-Importing is a conversion, and some OneNote features cannot be represented
-exactly in Butterfly.
+インポートしたドキュメントの確認が終わるまで、元の OneNote ファイルを保管してください。インポート時に形式を変換するため、OneNote の機能によっては Butterfly で正確に再現できないものがあります。
 :::
 
-## Exporting from the OneNote desktop app
+## OneNote デスクトップアプリからのエクスポート
 
-The instructions below apply to the OneNote desktop application on Windows,
-as included with Microsoft 365 and recent desktop versions of Microsoft
-Office.
+以下の手順は、Microsoft 365 および最近のデスクトップ版 Microsoft Office に含まれる Windows 用 OneNote デスクトップアプリを対象としています。
 
-Before exporting, allow OneNote to finish synchronizing the notebook. This is
-especially important for notebooks stored in OneDrive or SharePoint.
+エクスポートする前に、OneNote でノートブックの同期が完了するまで待ってください。特に OneDrive や SharePoint に保存したノートブックでは、この手順が重要です。
 
-### Exporting an entire notebook
+### ノートブック全体のエクスポート
 
-1. Open the notebook in the OneNote desktop application.
-2. Select **File** in the upper-left corner.
-3. Select **Export**.
-4. Under **Export Current**, select **Notebook**.
-5. Under **Select Format**, select **OneNote Package (`*.onepkg`)**.
-6. Select **Export**.
-7. Choose a local folder and enter a name for the exported file.
-8. Select **Save**.
+1. OneNote デスクトップアプリでノートブックを開きます。
+2. 左上の **ファイル** を選択します。
+3. **エクスポート** を選択します。
+4. **現在のアイテムのエクスポート** で **ノートブック** を選択します。
+5. **形式の選択** で **OneNote パッケージ (`*.onepkg`)** を選択します。
+6. **エクスポート** を選択します。
+7. ローカルフォルダーを選択し、エクスポートするファイルの名前を入力します。
+8. **保存** を選択します。
 
-You can now import the resulting `.onepkg` file into Butterfly.
+これで、作成された `.onepkg` ファイルを Butterfly にインポートできます。
 
-The package contains the notebook's sections and section groups. Butterfly
-uses this structure when naming and organizing the imported pages.
+パッケージには、ノートブックのセクションとセクショングループが含まれます。 Butterfly はこの構成に従って、インポートしたページに名前を付け、整理します。
 
 :::note
-The available formats can differ between OneNote versions. If **OneNote
-Package (`*.onepkg`)** is not shown, export the sections separately as `.one`
-files using the instructions below.
+選択できる形式は OneNote のバージョンによって異なります。 **OneNote パッケージ (`*.onepkg`)** が表示されない場合は、以下の手順で各セクションを個別に `.one` ファイルとしてエクスポートしてください。
 :::
 
-### Exporting a single section
+### セクションを個別にエクスポートする
 
-1. Open the notebook in the OneNote desktop application.
+1. OneNote デスクトップアプリでノートブックを開きます。
 
-2. Select the section that you want to export.
+2. エクスポートするセクションを選択します。
 
-3. Select **File**.
+3. **ファイル** を選択します。
 
-4. Select **Export**.
+4. **エクスポート** を選択します。
 
-5. Under **Export Current**, select **Section**.
+5. **現在のアイテムのエクスポート** で **セクション** を選択します。
 
-6. Under **Select Format**, select **OneNote Section (`*.one`)**.
+6. **形式の選択** で **OneNote セクション (`*.one`)** を選択します。
 
-   Depending on your OneNote version, this option may be named
-   **OneNote 2010–2016 Section (`*.one`)**.
+   OneNote のバージョンによっては、この項目は **OneNote 2010–2016 セクション (`*.one`)** と表示されます。
 
-7. Select **Export**.
+7. **エクスポート** を選択します。
 
-8. Choose a local folder and enter a name for the section.
+8. ローカルフォルダーを選択し、セクション名を入力します。
 
-9. Select **Save**.
+9. **保存** を選択します。
 
-Repeat these steps for every section that you want to move to Butterfly.
+Butterfly に移行するすべてのセクションで、この手順を繰り返します。
 
-Exporting sections individually does not preserve the complete notebook
-hierarchy in one file. Each `.one` file is imported separately.
+セクションを個別にエクスポートすると、ノートブックの階層構造全体を 1 つのファイルに保持することはできません。各 `.one` ファイルは個別にインポートされます。
 
-### Do not export as PDF for a OneNote import
+### OneNote からのインポートには PDF 形式を使わないでください
 
-The OneNote export screen also offers formats such as PDF and XPS. These
-formats contain a rendered copy of the pages rather than their original
-OneNote structure.
+OneNote のエクスポート画面では PDF や XPS などの形式も選択できます。これらの形式にはページの表示結果だけが保存され、元の OneNote の構造は保持されません。
 
-Choose `.one` or `.onepkg` when you want Butterfly to convert editable content
-such as text, handwriting, images, tables, and attachments.
+テキスト、手書き、画像、表、添付ファイルなどを編集可能な状態で Butterfly に取り込むには、`.one` または `.onepkg` を選択してください。
 
-Use PDF import only when a visual, non-editable representation of the OneNote
-pages is sufficient.
+OneNote ページの見た目だけが必要で、編集する必要がない場合に限り、PDF インポートを使ってください。
 
-## Alternative: downloading a notebook from OneNote for the web
+## 別の方法：ウェブ版 OneNote からノートブックをダウンロードする
 
-Microsoft also provides a notebook download through OneNote for the web.
+Microsoft は、ウェブ版 OneNote からノートブックをダウンロードする機能も提供しています。
 
-This method is currently limited to notebooks stored in a personal OneDrive
-account. It is not available for notebooks stored in a work or school
-OneDrive account or in SharePoint.
+現在、この方法は個人用 OneDrive アカウントに保存されたノートブックに限り利用できます。職場や学校の OneDrive アカウントまたは SharePoint に保存されたノートブックでは利用できません。
 
-1. Open OneNote for the web in a browser.
-2. Find the notebook in the notebook list.
-3. Right-click the notebook.
-4. Select **Export notebook**.
-5. Confirm the export.
-6. Wait for the notebook to be downloaded.
-7. Extract the downloaded ZIP archive.
+1. ブラウザーでウェブ版 OneNote を開きます。
+2. ノートブックの一覧から目的のノートブックを探します。
+3. ノートブックを右クリックします。
+4. **ノートブックのエクスポート** を選択します。
+5. エクスポートを確定します。
+6. ノートブックのダウンロードが完了するまで待ちます。
+7. ダウンロードした ZIP ファイルを展開します。
 
-The extracted notebook usually contains individual `.one` section files and
-an `.onetoc2` table-of-contents file.
+展開したノートブックには、通常、セクションごとの `.one` ファイルと目次ファイル `.onetoc2` が含まれます。
 
-Butterfly cannot currently import the downloaded ZIP archive or the
-`.onetoc2` file directly. Import the contained `.one` section files one at a
-time.
+現在、Butterfly ではダウンロードした ZIP ファイルや `.onetoc2` ファイルを直接インポートできません。中にある `.one` セクションファイルを 1 つずつインポートしてください。
 
-For a complete notebook import that preserves more of its hierarchy, prefer a
-`.onepkg` export from the Windows desktop application when that option is
-available.
+ノートブック全体をインポートして階層構造をできるだけ保持するには、Windows デスクトップアプリで `.onepkg` 形式のエクスポートが利用できる場合はそちらをおすすめします。
 
-## Importing the file into Butterfly
+## Butterfly にファイルをインポートする
 
-1. Open Butterfly.
-2. Open an existing Butterfly document or create a new one.
-3. Open the **Add** dialog.
-4. Select **OneNote**.
-5. Choose the exported `.one` or `.onepkg` file.
-6. Wait while Butterfly reads and converts the file.
-7. Complete any dialogs concerning embedded XPS printouts.
-8. Review the imported pages.
+1. Butterfly を開きます。
+2. 既存の Butterfly ドキュメントを開くか、新規作成します。
+3. **追加** ダイアログを開きます。
+4. **OneNote** を選択します。
+5. エクスポートした `.one` または `.onepkg` ファイルを選択します。
+6. Butterfly がファイルの読み込みと変換を終えるまで待ちます。
+7. 埋め込まれた XPS 印刷イメージに関するダイアログが表示されたら、指示に従って操作します。
+8. インポートしたページを確認します。
 
-A `.one` file imports one section. A `.onepkg` file can contain multiple
-sections and section groups.
+`.one` ファイルからは 1 つのセクションがインポートされます。 `.onepkg` ファイルには複数のセクションやセクショングループを含めることができます。
 
-Butterfly creates a page for each supported OneNote page and attempts to
-preserve supported content, including:
+Butterfly は対応する OneNote ページごとにページを作成し、次のような対応コンテンツをできるだけ保持します。
 
-- Text and basic rich-text formatting
-- Handwriting and ink strokes
-- Images
-- Tables
-- Attached files
-- Printed document pages, when their XPS data can be converted to PDF
+- テキストと基本的な文字書式
+- 手書き文字とインクのストローク
+- 画像
+- 表
+- 添付ファイル
+- XPS データを PDF に変換できる文書の印刷イメージ
 
-Section and section-group names are used as part of the imported Butterfly
-page paths.
+セクション名とセクショングループ名は、インポートした Butterfly ページのパスの一部として使われます。
 
-## Import limitations
+## インポート時の制限
 
-OneNote and Butterfly use different document models. The importer therefore
-cannot guarantee a pixel-perfect or fully editable copy of every page.
+OneNote と Butterfly ではドキュメントの構造が異なります。そのため、すべてのページの見た目を完全に再現できるとは限らず、編集できない箇所が残ることもあります。
 
-After importing, check in particular:
+インポート後は特に次の点を確認してください。
 
-- Text positioning and wrapping
-- Fonts that are not installed on the current device
-- Complex formatting
-- Tables and nested content
-- Equations and uncommon OneNote objects
-- Embedded files
-- Page backgrounds
-- Printed documents
-- Internal links between OneNote pages
-- Password-protected or encrypted sections
+- テキストの位置と折り返し
+- 使用中の端末にインストールされていないフォント
+- 複雑な書式
+- 表と入れ子になったコンテンツ
+- 数式や使用頻度の低い OneNote オブジェクト
+- 埋め込みファイル
+- ページの背景
+- 印刷された文書
+- OneNote ページ間の内部リンク
+- パスワードで保護されたセクションや暗号化されたセクション
 
-Unsupported or unknown OneNote objects may be omitted. Parser warnings may
-also be stored with the imported document or page.
+未対応または不明な OneNote オブジェクトは省略される場合があります。解析時の警告も、インポートしたドキュメントやページとともに保存される場合があります。
 
-For large notebooks, importing can take some time. Notebooks containing many
-images, attachments, or printed documents also require more memory and disk
-space.
+大きなノートブックのインポートには時間がかかることがあります。画像、添付ファイル、文書の印刷イメージが多いノートブックには、より多くのメモリとディスク容量も必要です。
 
-## Printed documents and XPS files
+## 文書の印刷イメージと XPS ファイル
 
-OneNote may store inserted file printouts as XPS files. Butterfly displays
-these printouts as PDF elements, so the XPS data must first be converted to
-PDF.
+OneNote では、挿入したファイルの印刷イメージが XPS ファイルとして保存されることがあります。 Butterfly は印刷イメージを PDF 要素として表示するため、事前に XPS データを PDF に変換する必要があります。
 
-### Automatic conversion
+### 自動変換
 
-On native desktop platforms, Butterfly first tries to run the following
-command:
+デスクトップ版のネイティブアプリでは、Butterfly はまず次のコマンドを実行しようとします。
 
 ```text
 xpstopdf
 ```
 
-Automatic conversion only works when `xpstopdf` is installed and available
-through the system's `PATH`.
+自動変換には `xpstopdf` がインストールされていて、システムの `PATH` から実行できる必要があります。
 
-When the command is missing or conversion fails, Butterfly opens the manual
-conversion workflow.
+コマンドが見つからない場合や変換に失敗した場合、Butterfly は手動変換の画面を開きます。
 
-Automatic XPS conversion is unavailable in the web version of Butterfly.
+ウェブ版 Butterfly では XPS の自動変換は利用できません。
 
-### Manual conversion
+### 手動変換
 
-When Butterfly asks you to convert an XPS printout manually:
+Butterfly から XPS 印刷イメージの手動変換を求められた場合は、以下の手順で操作します。
 
-1. Select **Convert manually**.
-2. Select **Export XPS**.
-3. Save the exported `.xps` file somewhere you can find it.
-4. Convert the XPS file to PDF using an external application.
-5. Return to Butterfly.
-6. Select **Select converted PDF**.
-7. Select the corresponding PDF file.
+1. **手動で変換** を選択します。
+2. **XPS をエクスポート** を選択します。
+3. エクスポートした `.xps` ファイルをわかりやすい場所に保存します。
+4. 外部アプリを使って XPS ファイルを PDF に変換します。
+5. Butterfly に戻ります。
+6. **変換済みの PDF を選択** を選択します。
+7. 対応する PDF ファイルを選択します。
 
-Butterfly verifies that the selected file appears to be a valid PDF before
-continuing the import.
+選択したファイルが有効な PDF かどうかを Butterfly が確認してから、インポートを続行します。
 
-Canceling the file picker returns to the conversion dialog and does not cancel
-the complete OneNote import.
+ファイル選択をキャンセルすると変換ダイアログに戻ります。OneNote のインポート全体がキャンセルされることはありません。
 
-You can also choose:
+次の操作も選べます。
 
-- **Skip this file** — omit only the current printout
-- **Skip all XPS files** — omit all remaining XPS printouts while importing
-  the rest of the notebook
-- **Export XPS again** — save another copy of the current XPS file
+- **このファイルをスキップ** — 現在の印刷イメージだけを省略します。
+- **すべての XPS ファイルをスキップ** — 残りの XPS 印刷イメージをすべて省略し、ノートブックのほかの内容をインポートします。
+- **XPS を再エクスポート** — 現在の XPS ファイルのコピーをもう 1 つ保存します。
 
-Skipping an XPS printout does not skip the OneNote page or cancel the remaining
-notebook import. Only the affected printed document is omitted.
+XPS 印刷イメージをスキップしても、OneNote ページはスキップされず、ノートブックの残りのインポートも続行されます。省略されるのは該当する文書の印刷イメージだけです。
 
-:::caution[MuPDF and OneNote XPS files]
-MuPDF cannot handle the XPS files produced or embedded by OneNote correctly.
+:::caution[MuPDF と OneNote の XPS ファイル]
+MuPDF は、OneNote で作成または埋め込まれた XPS ファイルを正しく処理できません。
 
-Do not use MuPDF-based tools, including `mutool`, to convert these files.
-Use a different XPS-to-PDF converter.
+これらのファイルを変換する際は、`mutool` などの MuPDF ベースのツールを使わないでください。別の XPS から PDF への変換ツールを使ってください。
 :::
 
-When several OneNote printout pages refer to the same XPS document, Butterfly
-reuses the converted PDF instead of asking for the same conversion repeatedly.
+複数の OneNote 印刷ページが同じ XPS 文書を参照している場合、Butterfly は変換済みの PDF を再利用するため、同じ変換を繰り返す必要はありません。
 
-## Troubleshooting
+## トラブルシューティング
 
-### The OneNote option is missing in Butterfly
+### Butterfly に OneNote の項目が表示されない
 
-Make sure you are using a Butterfly version that includes OneNote import
-support. The importer accepts files ending in `.one` and `.onepkg`.
+OneNote からのインポートに対応したバージョンの Butterfly を使っているか確認してください。インポートできるファイルの拡張子は `.one` と `.onepkg` です。
 
-### OneNote does not offer a `.onepkg` format
+### OneNote で `.onepkg` 形式を選択できない
 
-The available export formats depend on the OneNote edition and account
-configuration.
+利用できるエクスポート形式は OneNote のエディションやアカウント設定によって異なります。
 
-Export each section as a `.one` file instead. For personal OneDrive notebooks,
-you can also download the notebook through OneNote for the web, extract the
-archive, and import its `.one` files separately.
+代わりに各セクションを `.one` ファイルとしてエクスポートしてください。個人用 OneDrive のノートブックなら、ウェブ版 OneNote からダウンロードして展開し、中の `.one` ファイルを個別にインポートすることもできます。
 
-### Butterfly asks for `xpstopdf`
+### Butterfly から `xpstopdf` を求められる
 
-The notebook contains one or more printed documents stored as XPS.
+ノートブックに XPS 形式で保存された文書の印刷イメージが 1 つ以上含まれています。
 
-Install `xpstopdf` and ensure that it is available through `PATH`, or use the
-manual conversion workflow.
+`xpstopdf` をインストールして `PATH` から実行できるようにするか、手動で変換してください。
 
-### The converted PDF is rejected
+### 変換済みの PDF が受け付けられない
 
-Make sure you selected the actual converted PDF rather than the original XPS
-file or a renamed file.
+元の XPS ファイルや名前だけを変更したファイルではなく、実際に変換した PDF を選択したか確認してください。
 
-Changing a filename from `.xps` to `.pdf` does not convert the document.
+拡張子を `.xps` から `.pdf` に変更するだけでは文書は変換されません。
 
-### A printout is missing after import
+### インポート後に印刷イメージが見当たらない
 
-The XPS conversion may have failed or the file may have been skipped. Import
-the notebook again and provide a converted PDF when Butterfly displays the
-conversion dialog.
+XPS の変換に失敗したか、ファイルがスキップされた可能性があります。ノートブックを再度インポートし、Butterfly の変換ダイアログが表示されたら変換済みの PDF を指定してください。
 
-### Some content is missing or formatted differently
+### 一部の内容が欠けている、または書式が異なる
 
-The object may not yet be supported by the OneNote parser or by Butterfly's
-document model. Keep the original OneNote notebook and compare it with the
-imported result.
+OneNote パーサーまたは Butterfly のドキュメントモデルが、該当するオブジェクトにまだ対応していない可能性があります。元の OneNote ノートブックを保管し、インポート結果と比較してください。
 
 ## 謝辞
 
-Butterfly's OneNote import uses Dart and Flutter bindings based on
-[onenote.rs](https://github.com/msiemens/onenote.rs), an open-source Microsoft
-OneNote file parser implemented in Rust.
+Butterfly の OneNote インポート機能は、Rust で実装されたオープンソースの Microsoft OneNote ファイルパーサー [onenote.rs](https://github.com/msiemens/onenote.rs) を基にした Dart と Flutter のバインディングを使用しています。
 
-Special thanks to Matthias Siemens and all contributors to `onenote.rs` for
-their work on understanding and implementing the OneNote file formats.
-Without their project, native OneNote file import in Butterfly would not be
-possible.
+OneNote ファイル形式の解明と実装に取り組んだ Matthias Siemens 氏と `onenote.rs` のすべての貢献者に深く感謝します。このプロジェクトのおかげで、Butterfly から OneNote ファイルを直接インポートできるようになりました。
 
-`onenote.rs` is an independent open-source project and is not affiliated with
-or endorsed by Microsoft.
+`onenote.rs` は独立したオープンソースプロジェクトです。Microsoft との提携関係はなく、同社の公認も受けていません。

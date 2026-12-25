@@ -1,35 +1,35 @@
 ---
-title: Table tool
+title: Taulukko
 ---
 
-Use the Table tool to add a grid of cells to the canvas. Add it from **Add → Surfaces**, select it, then tap or click an empty spot to create a table. The default table has three rows and three columns. Its initial size follows the row and column count unless you set a fixed width or height in the tool properties.
+Lisää piirtoalueelle soluruudukko Taulukko-työkalulla. Lisää työkalu kohdasta **Lisää → Pinnat**, valitse se ja luo taulukko napauttamalla tai napsauttamalla tyhjää kohtaa. Oletustaulukossa on kolme riviä ja kolme saraketta. Taulukon alkukoko määräytyy rivien ja sarakkeiden määrän mukaan, ellet aseta työkalun ominaisuuksissa kiinteää leveyttä tai korkeutta.
 
-## Configure the tool
+## Työkalun asetukset
 
-Select the Table tool again to open its properties. You can set the number of rows and columns, width and height, border color, stroke width and style, fill color, and whether its appearance depends on zoom. Use the [color picker](../../colors/) for border and fill colors. These settings apply to tables you create with that tool.
+Avaa Taulukko-työkalun ominaisuudet valitsemalla työkalu uudelleen. Voit määrittää rivien ja sarakkeiden määrän, leveyden ja korkeuden, reunuksen värin, viivan leveyden ja tyylin, täyttövärin sekä sen, riippuuko ulkoasu zoomauksesta. Valitse reunus- ja täyttövärit [värivalitsimella](../../colors/). Asetukset koskevat tällä työkalulla luotavia taulukoita.
 
-## Edit an existing table
+## Muokkaa olemassa olevaa taulukkoa
 
-- Select a cell with the Table tool. Drag across cells to select a range.
-- Open a cell's context menu to insert a row above or below it, insert a column before or after it, or delete its row or column. A table must retain at least one row and one column.
-- Open **Properties** from the context menu to change the selected cell's fill, borders, row height, or column width. Changes to row height and column width affect the corresponding row or column.
-- Select a border line to edit the full line. Select the same line again to target one border segment. Open **Properties** to change its color, width, or stroke style.
-- Drag an internal border to resize adjacent rows or columns.
+- Valitse solu Taulukko-työkalulla. Valitse solualue vetämällä solujen yli.
+- Avaa solun kontekstivalikko, jos haluat lisätä rivin sen ylä- tai alapuolelle, lisätä sarakkeen sen eteen tai jälkeen tai poistaa sen rivin tai sarakkeen. Taulukkoon on jäätävä vähintään yksi rivi ja yksi sarake.
+- Avaa kontekstivalikosta **Ominaisuudet**, jos haluat muuttaa valitun solun täyttöä, reunoja, rivin korkeutta tai sarakkeen leveyttä. Rivin korkeuden ja sarakkeen leveyden muutokset vaikuttavat koko kyseiseen riviin tai sarakkeeseen.
+- Valitse reunaviiva muokataksesi koko viivaa. Kohdista muokkaus yhteen reunaviivan osaan valitsemalla sama viiva uudelleen. Avaa **Ominaisuudet** muuttaaksesi sen väriä, leveyttä tai viivan tyyliä.
+- Muuta vierekkäisten rivien tai sarakkeiden kokoa vetämällä sisäreunaa.
 
-To change the whole table, select the table element and use its properties to change the row and column counts, border, and fill. Use the [Select tool](../select/) for moving or arranging the table with other canvas elements.
+Muokkaa koko taulukkoa valitsemalla taulukkoelementti ja muuttamalla sen ominaisuuksissa rivien ja sarakkeiden määrää, reunusta ja täyttöä. Siirrä taulukkoa tai järjestä se muiden piirtoalueen elementtien kanssa [Valitse-työkalulla](../select/).
 
-The Table tool creates a visual grid. It does not provide spreadsheet formulas or text editing inside cells; add [labels](../label/) separately if you need text over a table.
+Taulukko-työkalu luo visuaalisen ruudukon. Se ei tue taulukkolaskentakaavoja eikä tekstin muokkausta soluissa. Jos tarvitset tekstiä taulukon päälle, lisää [tunnisteet](../label/) erikseen.
 
 ## Asetukset
 
-These settings apply to new tables. Select an existing table to edit that element's properties.
+Nämä asetukset koskevat uusia taulukoita. Valitse olemassa oleva taulukko muokataksesi sen ominaisuuksia.
 
-| Ominaisuus            | Oletus                | Kuvaus                                                                                                                              |
-| --------------------- | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Rivit                 | 3                     | Initial number of rows.                                                                                             |
-| Sarakkeet             | 3                     | Initial number of columns.                                                                                          |
-| Width                 | 0                     | Fixed table width; `0` uses the default width based on the columns.                                                 |
-| Korkeus               | 0                     | Fixed table height; `0` uses the default height based on the rows.                                                  |
-| Border                | Black, solid, width 1 | Color, width, and stroke style of table borders. Non-solid styles also expose dash and gap lengths. |
-| Täytä                 | Läpikuultava          | Table background color and alpha.                                                                                   |
-| Lähennys riippuvainen | Pois                  | Changes table creation size based on the zoom level.                                                                |
+| Ominaisuus           | Oletus                      | Kuvaus                                                                                                                                                             |
+| -------------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Rivit                | 3                           | Rivien määrä aluksi.                                                                                                                               |
+| Sarakkeet            | 3                           | Sarakkeiden määrä aluksi.                                                                                                                          |
+| Leveys               | 0                           | Taulukon kiinteä leveys. Arvolla `0` käytetään sarakkeisiin perustuvaa oletusleveyttä.                                             |
+| Korkeus              | 0                           | Taulukon kiinteä korkeus. Arvolla `0` käytetään riveihin perustuvaa oletuskorkeutta.                                               |
+| Reunus               | Musta, yhtenäinen, leveys 1 | Taulukon reunusten väri, leveys ja viivan tyyli. Kun viiva ei ole yhtenäinen, voit määrittää myös viivan osien ja välien pituudet. |
+| Täytä                | Läpinäkyvä                  | Taulukon taustaväri ja alfa-arvo.                                                                                                                  |
+| Riippuu zoomauksesta | Pois                        | Muuttaa luotavan taulukon kokoa zoomaustason mukaan.                                                                                               |

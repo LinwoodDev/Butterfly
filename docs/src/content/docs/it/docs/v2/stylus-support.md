@@ -1,42 +1,42 @@
 ---
-title: Supporto stylus
+title: Supporto per la penna digitale
 ---
 
-This page collects the current stylus-input behavior in Butterfly.
+Questa pagina descrive il funzionamento attuale della penna digitale in Butterfly.
 
-## Supported platforms
+## Piattaforme supportate
 
-- **Android / mobile:** Stylus input works best and is the main supported path today.
-- **Desktop (Linux):** Stylus input is currently limited by Flutter input support.
-- **Web:** Often a good fallback when desktop stylus behavior is inconsistent.
+- **Android e dispositivi mobili** – La penna digitale offre i risultati migliori su queste piattaforme, che oggi godono del supporto più completo.
+- **Desktop (Linux)** – La gestione degli input di Flutter limita per ora il supporto per la penna digitale.
+- **Web** – La versione web è spesso una buona alternativa quando la penna funziona in modo irregolare sul desktop.
 
-## Stylus-related settings
+## Impostazioni della penna digitale
 
-You can find stylus-related options in **Settings → Input → Stylus**:
+Trovi le opzioni in **Impostazioni → Dispositivi di input → Penna digitale**.
 
-See [Settings](../settings/#inputs-and-view) for the other input and view controls.
+Consulta [Impostazioni](../settings/#inputs-and-view) per le altre opzioni di input e visualizzazione.
 
-- **Stylus-only input** (changed in 2.5): helps avoid accidental finger/touch drawing when using a stylus.
-- **Stylus-only toggle on stylus detection:** when a stylus is detected, a quick Stylus-only toggle is activated; you can still disable it in **Settings → Input → Stylus**.
-- **Ignore pressure:** useful when pressure data is unreliable. This is set to help with cases where Firefox reports incorrect pressure on first input.
-- **Input test:** lets you verify what pointer/stylus events your device is currently reporting.
+- **Solo penna digitale** (modificata nella versione 2.5) evita i tratti involontari causati dal tocco delle dita mentre usi la penna.
+- **Mostra l’interruttore Solo penna digitale** – Quando Butterfly rileva una penna, compare un interruttore per passare rapidamente a questa modalità. Puoi disattivarlo in **Impostazioni → Dispositivi di input → Penna digitale**.
+- **Ignora pressione** è utile quando le misurazioni della pressione sono poco affidabili. Per esempio, questa opzione aiuta quando Firefox segnala una pressione errata al primo contatto.
+- Il **test del puntatore** mostra gli eventi del puntatore e della penna segnalati dal dispositivo.
 
-## Stylus shortcuts and pointer test
+## Scorciatoie della penna e test del puntatore
 
-Butterfly supports stylus shortcuts (button mappings can vary by device/OS). If shortcuts do not behave as expected, open **Input test** first and check button values:
+Butterfly supporta le scorciatoie della penna. L’assegnazione dei pulsanti varia in base al dispositivo e al sistema operativo. Se le scorciatoie non funzionano come previsto, apri prima il **test del puntatore** e controlla i valori dei pulsanti.
 
-You can assign the buttons to [tool activators and document actions](../shortcuts/#tool-activators).
+Puoi assegnare ai pulsanti [l’attivazione degli strumenti e le azioni del documento](../shortcuts/#tool-activators).
 
-- **Primary button** commonly appears as `10` (`2`)
-- **Secondary button** commonly appears as `100` (`4`) or `100000` (`32`)
+- Il **pulsante principale** di solito appare come `10` (`2`).
+- Il **pulsante secondario** di solito appare come `100` (`4`) o `100000` (`32`).
 
-These values are bit mappings from pointer button flags.
+Questi valori rappresentano i bit associati ai pulsanti del dispositivo di puntamento.
 
-## Known framework limitations
+## Limiti noti di Flutter
 
-Some stylus issues come from Flutter input handling rather than Butterfly directly.
+Alcuni problemi della penna dipendono dalla gestione degli input di Flutter.
 
-- Android S-Pen tracking issue: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846)
-- Linux stylus issue: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
+- Problema di tracciamento della S Pen su Android – [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846)
+- Problema con la penna digitale su Linux – [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
 
-If your setup is affected, please still report it in Butterfly issues with your platform, device model, and app version.
+Se il problema riguarda il tuo dispositivo, segnalalo anche nel registro dei problemi di Butterfly indicando piattaforma, modello e versione dell’app.

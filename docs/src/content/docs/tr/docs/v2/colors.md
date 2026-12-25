@@ -2,48 +2,38 @@
 title: Renk seçici
 ---
 
-Colors can be selected by using two methods: The color toolbar and the color picker overlay.
+Renk seçmenin iki yolu vardır: renk araç çubuğu ve açılır renk seçici.
 
-To update the color palette, read the [pack documentation](/docs/v2/pack).
+Renk paletini güncellemek için [paket belgelerine](/docs/v2/pack) bakın.
 
-The Pen, Shape, and Polygon tools also offer solid, gradient, image, and SVG paint for strokes and fills. See [Paints](../paints/) for when to use each type and how its controls work.
+Kalem, Şekil ve Çokgen araçlarında çizgiler ve dolgular için düz renk, renk geçişi, görsel ve SVG seçenekleri de bulunur. Her türün ne zaman kullanılacağı ve denetimlerinin nasıl çalıştığı hakkında bilgi için [Boyama](../paints/) bölümüne bakın.
 
 ## Renk araç çubuğu
 
-![Color toolbar](color_toolbar.png)
+![Renk araç çubuğu](color_toolbar.png)
 
-If this is enabled in the settings, a color toolbar will be shown when a colorable tool is selected.
-This toolbar allows you to quickly select a color from a predefined set of colors. Click on the plus
-icon to select a custom color.
+Bu özellik ayarlarda etkinleştirilmişse rengi değiştirilebilen bir araç seçtiğinizde renk araç çubuğu görünür.
+Bu araç çubuğu, önceden tanımlanmış renkler arasından hızlıca seçim yapmanızı sağlar. Özel bir renk seçmek için artı simgesine tıklayın.
 
-## Color picker overlay
+## Açılır renk seçici
 
-![Color picker overlay](color_picker_overlay.png)
+![Açılır renk seçici](color_picker_overlay.png)
 
-This overlay can be opened by clicking on a property tile that is colorable, for example inside the
-properties panel of the pen tool. Click on a color to select it. Click on the custom button to open
-the custom color picker.
+Bu pencereyi açmak için örneğin kalem aracının özellikler panelinde rengi değiştirilebilen bir özellik kutucuğuna tıklayın. Seçmek istediğiniz renge tıklayın. Özel renk seçiciyi açmak için Özel düğmesine tıklayın.
 
-If you want to delete a color from the palette, right click on it (or long press on touch devices)
-and select delete.
+Paletten bir rengi silmek için renge sağ tıklayın (dokunmatik cihazlarda basılı tutun) ve Sil’i seçin.
 
-### Custom color picker
+### Özel renk seçici
 
-![Custom color picker](color_picker.png)
+![Özel renk seçici](color_picker.png)
 
-Here you can select any color you want. On the left you can see a color wheel. Under it you can
-select the brightness of the color.
-Note: if you choose a darker color on the bottom, the wheel selection gets less precise.
+Burada istediğiniz rengi seçebilirsiniz. Sol tarafta bir renk çarkı bulunur. Çarkın altında rengin parlaklığını ayarlayabilirsiniz.
+Not: Alttaki kaydırıcıyla rengi koyulaştırdıkça çark üzerinden yapılan renk seçiminin hassasiyeti azalır.
 
-Under the brightness slider you can see a preview of the selected color. You can also enter a hex
-code to select a color. It is specified as `#RRGGBB`, where `RR` is the red value, `GG` is the green
-value, and `BB` is the blue value in hexadecimal notation.
+Parlaklık kaydırıcısının altında seçtiğiniz rengin önizlemesi görünür. Onaltılık renk kodu girerek de renk seçebilirsiniz. Kod `#RRGGBB` biçimindedir. `RR` kırmızı, `GG` yeşil, `BB` ise mavi bileşenin onaltılık değeridir.
 
-On the right you can see the red, green and blue values that make up the color. These values can be
-changed by dragging the sliders or by entering a value between 0 and 255. Pin the color to add it to
-the color palette.
+Sağ tarafta rengi oluşturan kırmızı, yeşil ve mavi bileşenlerin değerleri bulunur. Kaydırıcıları sürükleyerek veya 0 ile 255 arasında bir değer girerek bu değerleri değiştirebilirsiniz. Rengi palete eklemek için sabitleyin.
 
-You can use the buttons above to toggle between RGB, HSV, and HSL views.
+Üstteki düğmelerle RGB, HSV ve HSL görünümleri arasında geçiş yapabilirsiniz.
 
-Clicking the Eye dropper button adds the [Eye dropper tool](../tools/eye_dropper) as
-a [temporary tool](../tools#temporary-tools).
+Damlalık düğmesine tıkladığınızda [damlalık aracı](../tools/eye_dropper) [geçici araç](../tools#temporary-tools) olarak eklenir.

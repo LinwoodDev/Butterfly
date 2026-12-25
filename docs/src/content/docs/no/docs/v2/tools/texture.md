@@ -2,26 +2,26 @@
 title: Tekstur
 ---
 
-The texture tool allows you to add a background texture to a small area of the canvas.
-Use it when only a part of the canvas should have a background pattern. To change the background of
-the whole page, use the [background settings](../../background) instead.
+Med teksturverktøyet kan du legge til en bakgrunnstekstur på en liten del av lerretet.
+Bruk det når bare en del av lerretet skal ha et bakgrunnsmønster. For å endre bakgrunnen på
+hele siden bruker du [bakgrunnsinnstillingene](../../background) i stedet.
 
-## Usage
+## Bruk
 
-1. Select the texture tool.
-2. Choose the texture in the tool configuration.
-3. Drag on the canvas to create the textured area.
+1. Velg teksturverktøyet.
+2. Velg teksturen i verktøyinnstillingene.
+3. Dra på lerretet for å opprette området med tekstur.
 
-The created texture behaves like a surface element. You can move, resize, arrange, or delete it like
-other elements.
+Teksturen du lager, fungerer som et flateelement. Du kan flytte, skalere, omorganisere eller slette den som
+andre elementer.
 
 ## Konfigurasjon
 
-| Egenskap                   | Standard          | Beskrivelse                                                                       |
-| -------------------------- | ----------------- | --------------------------------------------------------------------------------- |
-| Texture preset             | Blank pattern     | Choose a built-in light or dark pattern, then customize it.       |
-| Background color and alpha | White, 255        | Color and opacity behind the pattern lines.                       |
-| Vertical lines             | Width 0, count 1  | Adjust line color, alpha, spacing, group count, and stroke width. |
-| Horizontal lines           | Height 0, count 1 | Adjust line color, alpha, spacing, group count, and stroke width. |
+| Egenskap                        | Standard           | Beskrivelse                                                                            |
+| ------------------------------- | ------------------ | -------------------------------------------------------------------------------------- |
+| Forhåndsinnstilling for tekstur | Tomt mønster       | Velg et innebygd lyst eller mørkt mønster og tilpass det.              |
+| Bakgrunnsfarge og alfa          | Hvit, 255          | Farge og ugjennomsiktighet bak mønsterlinjene.                         |
+| Loddrette linjer                | Bredde 0, antall 1 | Juster linjefarge, alfa, avstand, antall i hver gruppe og strekbredde. |
+| Vannrette linjer                | Høyde 0, antall 1  | Juster linjefarge, alfa, avstand, antall i hver gruppe og strekbredde. |
 
-These are the same pattern controls used for a [page background](../../background/#pattern-layers). The Texture tool creates a separate canvas element; [paint](../../paints/) controls strokes and fills on drawing tools.
+Dette er de samme mønsterinnstillingene som brukes for en [sidebakgrunn](../../background/#pattern-layers). Teksturverktøyet oppretter et eget element på lerretet. [Streker og fyll](../../paints/) styrer hvordan tegneverktøyene tegner streker og fyller former.

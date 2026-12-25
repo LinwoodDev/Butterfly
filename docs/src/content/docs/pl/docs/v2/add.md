@@ -2,22 +2,22 @@
 title: Dodaj
 ---
 
-The **Add** button in the document toolbar opens a searchable catalog of tools and imports. Search by name, use the category sections, or filter by pack to find an item. You can mark tools as favorites so they appear together at the top of the catalog.
+Przycisk **Dodaj** na pasku dokumentu otwiera przeszukiwalny katalog narzędzi i opcji importu. Szukaj według nazwy, przeglądaj kategorie lub filtruj według pakietu. Oznacz narzędzia jako ulubione, aby wyświetlić je razem u góry katalogu.
 
-## Add a tool
+## Dodaj narzędzie
 
-Choose a tool to place it on the toolbar. Most tools become active immediately. Select the active tool again to open its properties. Drag tools on the toolbar to reorder them. See the [tool overview](../tools/) for how tools work and the individual tool guides for their settings.
+Wybierz narzędzie, aby dodać je do paska. Większość narzędzi aktywuje się od razu. Wybierz ponownie aktywne narzędzie, aby otworzyć jego właściwości. Przeciągaj narzędzia na pasku, aby zmienić ich kolejność. Działanie narzędzi opisano w [przeglądzie narzędzi](../tools/), a ustawienia w instrukcjach poszczególnych narzędzi.
 
-The catalog groups tools by what they do:
+Katalog grupuje narzędzia według funkcji:
 
-- **Normal tools** draw or edit content on the canvas.
-- **Surface tools** create shapes, textures, [tables](../tools/table/), and other rectangular content.
-- **View tools** change how you interact with the canvas.
-- **Import tools** bring content into the document. See [Importing](../importing/).
-- **Action tools** run when selected, such as Undo or Redo. Use the play button on a catalog item to run it once without adding it to the toolbar.
+- **Zwykłe narzędzia** służą do rysowania i edycji zawartości płótna.
+- **Narzędzia powierzchni** tworzą kształty, tekstury, [tabele](../tools/table/) i inne prostokątne elementy.
+- **Narzędzia widoku** zmieniają sposób pracy z płótnem.
+- **Narzędzia importu** wstawiają zawartość do dokumentu. Zobacz [Importowanie](../importing/).
+- **Narzędzia działań**, takie jak Cofnij i Ponów, uruchamiają się po wybraniu. Kliknij przycisk odtwarzania przy pozycji katalogu, aby uruchomić ją raz bez dodawania do paska.
 
-Tools can also come from [packs](../pack/), so the available presets can differ between documents and installations.
+Narzędzia mogą też pochodzić z [pakietów](../pack/), więc dostępne ustawienia różnią się między dokumentami i instalacjami.
 
-## Import content
+## Import zawartości
 
-The Import section offers file, OneNote, and camera entries when available on your device. Select an entry to import once, or use its pin button to add a reusable import tool to the toolbar. Available file formats and what happens after import are covered in [Importing](../importing/).
+Sekcja Importowanie oferuje pliki, OneNote i aparat, jeśli urządzenie je obsługuje. Wybierz pozycję, aby zaimportować raz, lub kliknij pinezkę, aby dodać narzędzie importu do paska na stałe. Obsługiwane formaty plików i wynik importu opisano w sekcji [Importowanie](../importing/).

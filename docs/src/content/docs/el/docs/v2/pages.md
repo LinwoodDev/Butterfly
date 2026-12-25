@@ -2,26 +2,26 @@
 title: Σελίδες
 ---
 
-Pages are a way to organize your notes by allowing separate infinite canvases to be contained in a single document.
+Με τις σελίδες οργανώνετε τις σημειώσεις σας συγκεντρώνοντας ξεχωριστούς απέραντους καμβάδες στο ίδιο έγγραφο.
 
 :::note
 
-Pages are **not** used to create regions on the infinite canvas. To create canvas regions, use [Areas](../areas).
+Οι σελίδες **δεν** χρησιμοποιούνται για τη δημιουργία περιοχών στον απέραντο καμβά. Για να ορίσετε τμήματα του καμβά, χρησιμοποιήστε τις [Περιοχές](../areas).
 
 :::
 
-## Open and create pages
+## Άνοιγμα και δημιουργία σελίδων
 
-Open **Pages** from the Butterfly menu or the navigator. Select a page in the list to open it. The create bar offers four positions for a new page: before or after the current page, first, or last.
+Ανοίξτε τις **Σελίδες** από το μενού Butterfly ή το πλαίσιο περιήγησης. Επιλέξτε μια σελίδα στη λίστα για να την ανοίξετε. Η γραμμή δημιουργίας προσφέρει τέσσερις θέσεις για μια νέα σελίδα: πριν ή μετά την τρέχουσα σελίδα, στην αρχή ή στο τέλος.
 
-Each page has its own canvas. Switch between pages to keep separate parts of a note together in one Butterfly document. To mark a location _within_ a page, use a [waypoint](../waypoints/) instead.
+Κάθε σελίδα έχει τον δικό της καμβά. Μετακινηθείτε μεταξύ σελίδων για να διατηρήσετε διαφορετικά τμήματα μιας σημείωσης μαζί σε ένα έγγραφο Butterfly. Για να επισημάνετε μια θέση _μέσα_ σε μια σελίδα, χρησιμοποιήστε ένα [σημείο πορείας](../waypoints/).
 
-## Organize pages
+## Οργάνωση σελίδων
 
-Drag a page in the list to change its order. Open a page's menu to duplicate it, select it, or delete it. You can also edit its name directly in the list. The current page cannot be deleted from its own menu.
+Σύρετε μια σελίδα στη λίστα για να αλλάξετε τη θέση της. Ανοίξτε το μενού μιας σελίδας για να δημιουργήσετε αντίγραφό της, να την επιλέξετε ή να τη διαγράψετε. Μπορείτε επίσης να αλλάξετε το όνομά της απευθείας στη λίστα. Δεν μπορείτε να διαγράψετε την τρέχουσα σελίδα από το δικό της μενού.
 
-To create folders of pages, add a `/` in the name of a page, such as `Chapter 1/Notes`. The Pages navigator shows **Chapter 1** as a folder. Open that folder to reach **Notes**, and use the location field or up button to move between folders. Renaming a page with another slash path moves it within the page list.
+Για να δημιουργήσετε φακέλους σελίδων, προσθέστε μια κάθετο `/` στο όνομα μιας σελίδας, π.χ. `Chapter 1/Notes`. Το πλαίσιο περιήγησης στις σελίδες εμφανίζει το **Chapter 1** ως φάκελο. Ανοίξτε τον φάκελο για να βρείτε τη σελίδα **Notes** και χρησιμοποιήστε το πεδίο τοποθεσίας ή το κουμπί προς τα πάνω για να μετακινηθείτε μεταξύ φακέλων. Αν μετονομάσετε μια σελίδα δίνοντας άλλη διαδρομή με καθέτους, αλλάζει η θέση της στη λίστα σελίδων.
 
-For bulk operations, select a page from its menu or long press it to enter selection mode. You can then select more pages and delete the selection. The page number toggle shows internal page numbers and enables the range field for selecting pages by number.
+Για μαζικές ενέργειες, επιλέξτε μια σελίδα από το μενού της ή πατήστε την παρατεταμένα για να μπείτε σε λειτουργία επιλογής. Στη συνέχεια μπορείτε να επιλέξετε περισσότερες σελίδες και να διαγράψετε την επιλογή. Ο διακόπτης αρίθμησης εμφανίζει τους εσωτερικούς αριθμούς σελίδων και ενεργοποιεί το πεδίο εύρους για επιλογή σελίδων με βάση τον αριθμό τους.
 
-If you need fixed regions for [PDF export](../exporting/#export-a-pdf) or want to restrict edits to part of a canvas, use [areas](../areas/) within a page.
+Αν χρειάζεστε σταθερές περιοχές για [εξαγωγή PDF](../exporting/#export-a-pdf) ή θέλετε να περιορίσετε την επεξεργασία σε τμήμα του καμβά, χρησιμοποιήστε [περιοχές](../areas/) μέσα σε μια σελίδα.

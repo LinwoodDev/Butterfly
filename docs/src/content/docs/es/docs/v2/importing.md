@@ -1,26 +1,26 @@
 ---
-title: Importing
+title: Importación
 ---
 
-Butterfly can bring documents and media into an open note. Open **Add** in the document toolbar and choose an item in the **Import** section. The available entries depend on your device; the file picker can offer more formats than the quick entries shown in the catalog.
+Butterfly permite insertar documentos y archivos multimedia en una nota abierta. Abre **Añadir** en la barra de herramientas del documento y elige una opción de la sección **Importar**. Las opciones dependen del dispositivo. El selector de archivos puede ofrecer más formatos que los accesos rápidos del catálogo.
 
-## Choose a source
+## Elegir una fuente
 
-- **File** opens the file picker for supported documents and media. You can select multiple images and import them together.
-- **OneNote** selects a `.one` section or `.onepkg` notebook package. See the [OneNote guide](../onenote/) for export steps and conversion limits.
-- **Camera** captures an image on devices that provide a camera.
+- **Archivo** abre el selector de documentos y archivos multimedia compatibles. Puedes seleccionar varias imágenes e importarlas juntas.
+- **OneNote** permite seleccionar una sección `.one` o un paquete de bloc de notas `.onepkg`. La [guía de OneNote](../onenote/) explica cómo exportar y qué límites tiene la conversión.
+- **Cámara** permite tomar una foto en dispositivos con cámara.
 
-The import workflow also supports Butterfly notes (`.bfly` and `.tbfly`), Xournal++ (`.xopp`), Markdown, images, SVG, and PDF. The [storage guide](../storage/#supported-file-types) explains the two Butterfly note formats.
+También puedes importar notas de Butterfly (`.bfly` y `.tbfly`), archivos de Xournal++ (`.xopp`), Markdown, imágenes, SVG y PDF. La [guía de almacenamiento](../storage/#supported-file-types) explica los dos formatos de nota de Butterfly.
 
-## Place content on the canvas
+## Colocar contenido en el lienzo
 
-1. Open the note where you want the content.
-2. Choose **Add → Import**, then select a source and file.
-3. Follow the import dialog. Some formats have additional options before you confirm.
-4. Place or adjust the imported content on the canvas as needed.
+1. Abre la nota en la que quieras insertar el contenido.
+2. Elige **Añadir → Importar** y selecciona la fuente y el archivo.
+3. Sigue las instrucciones del diálogo de importación. Algunos formatos ofrecen opciones adicionales antes de confirmar.
+4. Coloca o ajusta el contenido importado en el lienzo según necesites.
 
-For repeated imports of the same type, use the pin button beside an import entry in **Add**. The resulting toolbar tool starts that import when used on the canvas, at the position you choose. You can change its import type from the tool properties.
+Para importar a menudo archivos del mismo tipo, usa el botón de fijar junto a la entrada correspondiente en **Añadir**. La nueva herramienta de la barra inicia la importación en el punto del lienzo que elijas. Puedes cambiar el tipo de importación en las propiedades de la herramienta.
 
-When selecting multiple images through **File** or an image import tool, Butterfly arranges them vertically in selection order. Place the group on the canvas in one step; each image remains separately editable afterward.
+Si eliges varias imágenes mediante **Archivo** o una herramienta de importación de imágenes, Butterfly las coloca en vertical según el orden de selección. Coloca el grupo en el lienzo en un solo paso. Después podrás editar cada imagen por separado.
 
-An imported SVG is placed as an image rather than being converted into separate editable Butterfly shapes. If you need to keep editing the original Butterfly note, import or open a `.bfly` or `.tbfly` file instead. To produce files for another app, see [Exporting](../exporting/).
+El SVG importado se coloca como una imagen única, sin convertir sus partes en formas editables por separado en Butterfly. Para seguir editando la nota original de Butterfly, importa o abre un archivo `.bfly` o `.tbfly`. Para crear archivos destinados a otra aplicación, consulta [Exportación](../exporting/).

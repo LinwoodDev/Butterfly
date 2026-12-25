@@ -1,49 +1,49 @@
 ---
-title: Farge velger
+title: Fargevelger
 ---
 
-Colors can be selected by using two methods: The color toolbar and the color picker overlay.
+Du kan velge farger på to måter: med fargeverktøylinjen eller i fargevelgeren som vises over innholdet.
 
-To update the color palette, read the [pack documentation](/docs/v2/pack).
+Les [dokumentasjonen for pakker](/docs/v2/pack) for å oppdatere fargepaletten.
 
-The Pen, Shape, and Polygon tools also offer solid, gradient, image, and SVG paint for strokes and fills. See [Paints](../paints/) for when to use each type and how its controls work.
+Verktøyene Penn, Form og Polygon tilbyr også ensfarget strek og fyll, fargeovergang, bilde eller SVG. Se [Streker og fyll](../paints/) for å lære når du bør bruke hver type og hvordan innstillingene fungerer.
 
-## Farge Verktøylinje
+## Fargeverktøylinje
 
-![Color toolbar](color_toolbar.png)
+![Fargeverktøylinje](color_toolbar.png)
 
-If this is enabled in the settings, a color toolbar will be shown when a colorable tool is selected.
-This toolbar allows you to quickly select a color from a predefined set of colors. Click on the plus
-icon to select a custom color.
+Hvis du har slått dette på i innstillingene, vises en fargeverktøylinje når du velger et verktøy som støtter fargevalg.
+På denne verktøylinjen kan du raskt velge blant forhåndsdefinerte farger. Klikk på
+plussikonet for å velge en egendefinert farge.
 
-## Color picker overlay
+## Flytende fargevelger
 
-![Color picker overlay](color_picker_overlay.png)
+![Flytende fargevelger](color_picker_overlay.png)
 
-This overlay can be opened by clicking on a property tile that is colorable, for example inside the
-properties panel of the pen tool. Click on a color to select it. Click on the custom button to open
-the custom color picker.
+Du kan åpne fargevelgeren ved å klikke på et egenskapsfelt med fargevalg, for eksempel i
+egenskapspanelet for pennverktøyet. Klikk på en farge for å velge den. Klikk på knappen Egendefinert for å åpne
+velgeren for egendefinerte farger.
 
-If you want to delete a color from the palette, right click on it (or long press on touch devices)
-and select delete.
+For å slette en farge fra paletten høyreklikker du på den (eller holder den inne på en berøringsskjerm)
+og velger Slett.
 
-### Custom color picker
+### Velger for egendefinerte farger
 
-![Custom color picker](color_picker.png)
+![Velger for egendefinerte farger](color_picker.png)
 
-Here you can select any color you want. On the left you can see a color wheel. Under it you can
-select the brightness of the color.
-Note: if you choose a darker color on the bottom, the wheel selection gets less precise.
+Her kan du velge akkurat den fargen du vil ha. Til venstre ser du et fargehjul. Under det kan du
+velge lysstyrken til fargen.
+Merk at valget på hjulet blir mindre presist hvis du velger en mørkere farge nederst.
 
-Under the brightness slider you can see a preview of the selected color. You can also enter a hex
-code to select a color. It is specified as `#RRGGBB`, where `RR` is the red value, `GG` is the green
-value, and `BB` is the blue value in hexadecimal notation.
+Under glidebryteren for lysstyrke ser du en forhåndsvisning av den valgte fargen. Du kan også skrive inn en
+heksadesimalkode for å velge farge. Den angis som `#RRGGBB`, der `RR` er rødverdien, `GG` er
+grønnverdien og `BB` er blåverdien, alle i heksadesimal form.
 
-On the right you can see the red, green and blue values that make up the color. These values can be
-changed by dragging the sliders or by entering a value between 0 and 255. Pin the color to add it to
-the color palette.
+Til høyre ser du rød-, grønn- og blåverdiene som utgjør fargen. Du kan
+endre verdiene ved å dra i glidebryterne eller skrive inn et tall mellom 0 og 255. Fest fargen for å legge den til i
+fargepaletten.
 
-You can use the buttons above to toggle between RGB, HSV, and HSL views.
+Med knappene ovenfor kan du bytte mellom RGB-, HSV- og HSL-visning.
 
-Clicking the Eye dropper button adds the [Eye dropper tool](../tools/eye_dropper) as
-a [temporary tool](../tools#temporary-tools).
+Når du klikker på fargepipetteknappen, legges [fargepipetten](../tools/eye_dropper) til som
+et [midlertidig verktøy](../tools#temporary-tools).

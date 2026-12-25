@@ -1,14 +1,14 @@
 ---
-title: Eye dropper tool
+title: Farvepipette
 ---
 
-:::note[⚡ Action tool]
+:::note[⚡ Handlingsværktøj]
 
-This is a special action tool.
-It can't be selected permanently and will run the action immediately when you click on it.
+Dette er et særligt handlingsværktøj.
+Du kan ikke vælge det permanent. Handlingen udføres straks, når du klikker på det.
 
 :::
 
-When clicking on this tool you can find the color of the part you clicked on. The color will be copied to the clipboard. You can also choose colors directly with the [color picker](../../colors/).
+Klik på et punkt med værktøjet for at finde dets farve. Farven kopieres til udklipsholderen. Du kan også vælge farver direkte med [farvevælgeren](../../colors/).
 
-If used as a [temporary tool](../#temporary-tools), the color will be applied to the primary selected tool.
+Som [midlertidigt værktøj](../#temporary-tools) anvender det farven på det valgte primære værktøj.

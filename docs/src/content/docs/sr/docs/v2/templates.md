@@ -2,31 +2,31 @@
 title: Šabloni
 ---
 
-In Butterfly, templates are a helpful way to make a document a starting point for quick use.
+Šabloni u aplikaciji Butterfly olakšavaju korišćenje dokumenta kao polazišta za brz početak rada.
 
-For example, if you like having a [highlighter](../tools/pen/) and a dotted [background](../background/) when taking notes, you can use templates to quickly apply the tools you need and the specific background you like.
+Na primer, ako pri vođenju beležaka volite da koristite [marker](../tools/pen/) i tačkastu [pozadinu](../background/), pomoću šablona možete brzo primeniti željene alate i pozadinu.
 
-## What do templates store?
+## Šta se čuva u šablonima?
 
-Templates are basically documents that you use as a starting point.
+Šabloni su u osnovi dokumenti koji služe kao polazište.
 
-They store everything a normal document does, including:
+Čuvaju sve što i običan dokument, uključujući:
 
-- [Tools](../tools/)
-- Document Content like pictures, drawings, strokes, etc.
-- The settings for each tool
-- [Layers](../layers/)
-- [Areas](../areas/)
-- [Pages](../pages/)
+- [Alati](../tools/)
+- Sadržaj dokumenta poput slika, crteža, poteza i sličnog.
+- Podešavanja svakog alata
+- [Slojevi](../layers/)
+- [Oblasti](../areas/)
+- [Stranice](../pages/)
 
-## How to make a template?
+## Kako da napravim šablon?
 
-Make a note with the content, tools, pages, and background you want to reuse. Open the Butterfly menu, choose **Templates**, then select **Create** in the template dialog. Enter a name. The file name and directory fields are optional; use them if you want to control how the template is stored.
+Napravite belešku sa sadržajem, alatima, stranicama i pozadinom koje želite ponovo da koristite. Otvorite meni Butterfly, izaberite **Šabloni** pa u dijalogu šablona izaberite **Napravi**. Unesite naziv. Polja za naziv datoteke i direktorijum nisu obavezna. Koristite ih ako želite da odredite kako će se šablon čuvati.
 
-When creating another note, select a template from the Home view's Quickstart section or choose **Templates** from the Butterfly menu in an open document. Creating a note from a template makes a separate document, so later edits to that note do not change the template.
+Pri pravljenju nove beleške izaberite šablon iz odeljka Brzi početak na početnom ekranu ili izaberite **Šabloni** iz menija Butterfly u otvorenom dokumentu. Pravljenjem beleške na osnovu šablona nastaje zaseban dokument, pa kasnije izmene beleške ne utiču na šablon.
 
-The template dialog can switch storage connections and export templates as packaged or raw Butterfly files. You can also select multiple user templates to export or delete them.
+U dijalogu šablona možete menjati veze sa skladištima i izvoziti šablone kao upakovane ili tekstualne Butterfly datoteke. Možete izabrati i više korisničkih šablona za izvoz ili brisanje.
 
-## Where can I find more templates?
+## Gde mogu da nađem još šablona?
 
-Export a template from the template dialog to share it as a Butterfly file. You can also share templates with the community through [Matrix or Discord](/community/).
+Izvezite šablon iz dijaloga šablona da biste ga delili kao Butterfly datoteku. Šablone možete deliti i sa zajednicom preko platformi [Matrix ili Discord](/community/).

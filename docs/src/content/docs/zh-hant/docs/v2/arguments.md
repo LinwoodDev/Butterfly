@@ -1,15 +1,15 @@
 ---
-title: Arguments
+title: 引數
 ---
 
-You can start the app with arguments.
+您可以在啟動應用程式時指定引數。
 
 `butterfly.exe <Path>`
 
-Path is the path to the file you want to open.
+Path 是您要開啟的檔案路徑。
 
-## Options
+## 選項
 
-|         Option | 說明                                                                               |
-| -------------: | :------------------------------------------------------------------------------- |
-| `--path`, `-p` | Choose the data directory where all data of Butterfly is stored. |
+|             選項 | 說明                           |
+| -------------: | :--------------------------- |
+| `--path`, `-p` | 請選擇用來存放所有 Butterfly 資料的資料目錄。 |

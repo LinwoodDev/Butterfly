@@ -1,9 +1,9 @@
 ---
-title: Embed
+title: Nhúng
 ---
 
-Embedding is a simple way to include the app in your website.
-Add the following code to your website:
+Bạn có thể dễ dàng tích hợp ứng dụng vào trang web bằng cách nhúng.
+Thêm đoạn mã sau vào trang web của bạn.
 
 ```html
 <iframe
@@ -15,40 +15,38 @@ Add the following code to your website:
 ></iframe>
 ```
 
-## Options
+## Tùy chọn
 
-| Option     | Loại                                                                                          | Default | Mô tả                                                                                                                                                                       |
-| ---------- | --------------------------------------------------------------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| lưu        | Boolean (true, false)                                                      | true    | Enable save. If disabled, only an exit button will be shown                                                                                                 |
-| editable   | Boolean (true, false)                                                      | true    | Enable editing. If disabled, the document will be read-only                                                                                                 |
-| fullScreen | String (enabled, layoutOnly, startInLayout, forced, disabled)              | enabled | Configure full-screen behavior. Embeds never enter browser or system full screen automatically                                                              |
-| language   | String (..., system, user) | user    | Language of the document. If system, the language will be detected from the browser. If user, the language will set to the users preference |
-| fileName   | String                                                                                        |         | Display this file name in the embed title. It is visual only and does not change the document metadata                                                      |
+| Tùy chọn   | Loại                                                                                          | Mặc định | Mô tả                                                                                                                                                                           |
+| ---------- | --------------------------------------------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| save       | Boolean (true, false)                                                      | true     | Cho phép lưu. Nếu tắt, chỉ nút thoát xuất hiện                                                                                                                  |
+| editable   | Boolean (true, false)                                                      | true     | Cho phép chỉnh sửa. Nếu tắt, bạn chỉ có thể đọc tài liệu                                                                                                        |
+| fullScreen | String (enabled, layoutOnly, startInLayout, forced, disabled)              | enabled  | Cấu hình chế độ toàn màn hình. Ứng dụng nhúng không bao giờ tự chuyển sang chế độ toàn màn hình của trình duyệt hoặc hệ thống                                   |
+| language   | String (..., system, user) | user     | Ngôn ngữ của tài liệu. Nếu chọn system, ứng dụng sẽ nhận diện ngôn ngữ từ trình duyệt. Nếu chọn user, ứng dụng dùng ngôn ngữ người dùng đã chọn |
+| fileName   | String                                                                                        |          | Hiển thị tên tệp này trong tiêu đề của ứng dụng nhúng. Tên này chỉ dùng để hiển thị và không thay đổi siêu dữ liệu của tài liệu                                 |
 
-### Full-screen modes
+### Chế độ toàn màn hình
 
-| Value         | Initial layout | Toggle | Browser/system full screen |
-| ------------- | -------------- | ------ | -------------------------- |
-| enabled       | Thường         | Có     | When enabled by the user   |
-| layoutOnly    | Thường         | Có     | Không bao giờ              |
-| startInLayout | Toàn màn hình  | Có     | Không bao giờ              |
-| forced        | Toàn màn hình  | Không  | Không bao giờ              |
-| disabled      | Thường         | Không  | Không bao giờ              |
+| Giá trị       | Bố cục ban đầu | Bật/tắt | Toàn màn hình trình duyệt/hệ thống |
+| ------------- | -------------- | ------- | ---------------------------------- |
+| enabled       | Thường         | Có      | Khi người dùng bật                 |
+| layoutOnly    | Thường         | Có      | Không bao giờ                      |
+| startInLayout | Toàn màn hình  | Có      | Không bao giờ                      |
+| forced        | Toàn màn hình  | Không   | Không bao giờ                      |
+| disabled      | Thường         | Không   | Không bao giờ                      |
 
-## Messaging
+## Trao đổi thông điệp
 
-The embed uses browser `postMessage` events. Only the direct parent window can
-send commands. Butterfly pins the parent's HTTP(S) origin from the referrer or,
-when the referrer is unavailable, the first parent message. With no referrer,
-send a command such as `getViewState` before expecting automatic notifications.
-Messages from other windows, changed parent origins, and opaque origins are
-ignored. Send messages to the iframe with
-`iframe.contentWindow.postMessage({ type, message }, origin)`. Butterfly sends
-messages back to the parent window with the same shape:
+Ứng dụng nhúng sử dụng sự kiện `postMessage` của trình duyệt. Chỉ cửa sổ cha trực tiếp mới có thể gửi lệnh. Butterfly cố định nguồn gốc HTTP(S) của cửa sổ cha dựa trên trang giới thiệu. Nếu không có trang giới thiệu HTTP(S), ứng dụng dùng lệnh đầu tiên nhận diện được từ cửa sổ cha.
+Ứng dụng bỏ qua thông điệp từ cửa sổ khác hoặc từ nguồn gốc đã thay đổi.
+
+Nếu trình duyệt bỏ qua thông tin trang giới thiệu, hãy gửi một lệnh như `getViewState` khi trình chỉnh sửa tải xong để bật thông báo. Bảng điều khiển Joplin chạy từ tệp cũng có thể có nguồn gốc không xác định, được báo là `"null"`. Butterfly chỉ chấp nhận nguồn gốc đó khi chưa cố định nguồn gốc HTTP(S) nào. Trong trường hợp này, các phản hồi, bao gồm cả dữ liệu tài liệu, được gửi tới cửa sổ cha trực tiếp với nguồn đích `*` vì trình duyệt không thể chỉ định nguồn gốc không xác định theo tên.
+
+Gửi thông điệp đến iframe bằng
+`iframe.contentWindow.postMessage({ type, message }, origin)`. Butterfly gửi thông điệp về cửa sổ cha theo cùng cấu trúc
 `{ type: string, message?: unknown }`.
 
-See the [embedding example](/community/embed-example/) for a live page that sends
-messages to the iframe and listens for messages from it.
+Xem [ví dụ nhúng](/community/embed-example/) để thử một trang gửi thông điệp tới iframe và lắng nghe thông điệp từ đó.
 
 ```html
 <iframe
@@ -135,15 +133,13 @@ messages to the iframe and listens for messages from it.
 </script>
 ```
 
-To load document bytes into the embed, send an array of byte values:
+Để nạp dữ liệu tài liệu vào ứng dụng nhúng, hãy gửi một mảng giá trị byte như sau.
 
 ```javascript
 sendToButterfly('setData', documentBytes);
 ```
 
-The view is separate from the document bytes. To save and restore the same
-camera view, request `getViewState` and store its response with the bytes. Pass
-both to `setData` when loading the document:
+Khung nhìn tách biệt với dữ liệu byte của tài liệu. Để lưu và khôi phục cùng một góc máy, hãy gọi `getViewState` rồi lưu phản hồi cùng các byte. Khi tải tài liệu, hãy truyền cả hai cho `setData` như sau.
 
 ```javascript
 // Use the message from the getViewState response, or a stored viewChange event.
@@ -153,12 +149,9 @@ sendToButterfly('setData', {
 });
 ```
 
-Sending both in one `setData` message applies the view after the replacement
-document loads. To move the current embed without replacing its document, use
-`setViewState` instead.
+Khi gửi cả hai trong cùng một thông điệp `setData`, ứng dụng sẽ áp dụng khung nhìn sau khi tải xong tài liệu thay thế. Để di chuyển khung nhìn của ứng dụng nhúng mà không thay tài liệu, hãy dùng `setViewState`.
 
-To replace the current document with a new blank document without reloading the
-iframe, send either of these messages:
+Để thay tài liệu hiện tại bằng tài liệu trống mới mà không tải lại iframe, hãy gửi một trong hai thông điệp sau.
 
 ```javascript
 sendToButterfly('reset');
@@ -166,143 +159,135 @@ sendToButterfly('reset');
 sendToButterfly('setData', null);
 ```
 
-## Events
+## Sự kiện
 
-Listen for events with `window.addEventListener('message', ...)`.
+Lắng nghe sự kiện bằng `window.addEventListener('message', ...)`.
 
-### lưu
+### save
 
-> The `save` event is emitted when the user clicks the save button.
+> Ứng dụng phát sự kiện `save` khi người dùng nhấp nút lưu.
 
-Parameters:
+Tham số:
 
-- `message` (Type `List<int>`): The data of the document.
+- `message` (kiểu `List<int>`) là dữ liệu tài liệu.
 
 ### exit
 
-> The `exit` event is emitted when the user clicks the exit button.
+> Ứng dụng phát sự kiện `exit` khi người dùng nhấp nút thoát.
 
-Parameters:
+Tham số:
 
-- `message` (Type `List<int>`): The data of the document.
+- `message` (kiểu `List<int>`) là dữ liệu tài liệu.
 
 ### change
 
-> The `change` event is emitted when the user changes the document.
+> Ứng dụng phát sự kiện `change` khi người dùng thay đổi tài liệu.
 
-Parameters:
+Tham số:
 
-- `message` (Type `List<int>`): The data of the document.
+- `message` (kiểu `List<int>`) là dữ liệu tài liệu.
 
 ### viewChange
 
-> The `viewChange` event is emitted after the camera position, zoom, or rotation changes. Events are debounced while the view is moving.
+> Ứng dụng phát sự kiện `viewChange` sau khi thay đổi vị trí, mức thu phóng hoặc góc xoay của máy ảnh. Khi khung nhìn di chuyển, ứng dụng trì hoãn việc phát sự kiện để tránh gửi liên tiếp.
 
-Parameters:
+Tham số:
 
-- `message` (Type `Object`): `{ x, y, zoom, rotation }` for the current view.
+- `message` (kiểu `Object`) là `{ x, y, zoom, rotation }` của khung nhìn hiện tại.
 
-## Methods
+## Phương thức
 
-Call methods with `iframe.contentWindow.postMessage(...)`. Methods that return
-data send another message back with the same `type`.
+Gọi phương thức bằng `iframe.contentWindow.postMessage(...)`. Các phương thức trả về dữ liệu sẽ gửi lại một thông điệp khác có cùng `type`.
 
 ### getData
 
-> The `getData` method returns the data of the document.
+> Phương thức `getData` trả về dữ liệu tài liệu.
 
-No parameters.
-Returns: `List<int>`
+Không có tham số.
+Trả về: `List<int>`
 
 ### getViewState
 
-> The `getViewState` method returns the current camera view.
+> Phương thức `getViewState` trả về góc máy hiện tại.
 
-No parameters.
-Returns: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
-`x` and `y` are document coordinates of the view origin, `zoom` is a scale
-between `0.1` and `10`, and `rotation` is in radians.
+Không có tham số.
+Trả về: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
+`x` và `y` là tọa độ gốc khung nhìn trong tài liệu, `zoom` là tỉ lệ từ `0.1` đến `10`, còn `rotation` tính bằng radian.
 
 ### setViewState
 
-> The `setViewState` method moves the current camera without changing the document.
+> Phương thức `setViewState` di chuyển máy ảnh hiện tại mà không thay đổi tài liệu.
 
-Parameters:
+Tham số:
 
-- `viewState` (Type `Object`): `{ x, y, zoom, rotation }`. All fields are required and must be finite numbers. Zoom must be between `0.1` and `10`.
+- `viewState` (kiểu `Object`) có cấu trúc `{ x, y, zoom, rotation }`. Mọi trường đều bắt buộc và phải là số hữu hạn. Mức thu phóng phải nằm trong khoảng từ `0.1` đến `10`.
 
 ### getThumbnail
 
-> The `getThumbnail` method returns the document's captured thumbnail without rendering the canvas.
+> Phương thức `getThumbnail` trả về hình thu nhỏ đã chụp của tài liệu mà không kết xuất vùng vẽ.
 
-Pass `"png"` or `{ format: "png" }` to receive a Base64 encoded PNG. Pass
-`"svg"` or `{ format: "svg" }` to receive an SVG containing the captured PNG.
-The SVG is a raster image wrapper, not a vector rendering. If the document has
-no captured thumbnail, the response is `null`. Use `render` or `renderSVG` to
-export the current canvas view instead.
+Truyền `"png"` hoặc `{ format: "png" }` để nhận ảnh PNG mã hóa Base64. Truyền `"svg"` hoặc `{ format: "svg" }` để nhận SVG chứa ảnh PNG đã chụp.
+SVG này chỉ bao bọc ảnh raster, không phải là bản kết xuất véc-tơ. Nếu tài liệu chưa có hình thu nhỏ, phản hồi là `null`. Để xuất khung nhìn vùng vẽ hiện tại, hãy dùng `render` hoặc `renderSVG`.
 
-Returns: `String | null`
+Trả về: `String | null`
 
 ### setData
 
-> The `setData` method replaces the document, or creates a new blank document when passed `null`.
+> Phương thức `setData` thay thế tài liệu hoặc tạo tài liệu trống mới nếu bạn truyền `null`.
 
-Parameters:
+Tham số:
 
-- `data` (Type `List<int> | { data: List<int>, viewState?: Object } | null`): The document bytes, an object containing the bytes and an optional camera view, or `null` to reset it. Invalid view states return an `error` message and leave the current document in place.
+- `data` (kiểu `List<int> | { data: List<int>, viewState?: Object } | null`) là các byte của tài liệu, một đối tượng chứa các byte và có thể kèm góc máy, hoặc `null` để đặt lại. Trạng thái khung nhìn không hợp lệ sẽ trả về thông điệp `error` và giữ nguyên tài liệu hiện tại.
 
 ### reset
 
-> The `reset` method replaces the current document with a new blank document.
+> Phương thức `reset` thay tài liệu hiện tại bằng tài liệu trống mới.
 
-No parameters.
+Không có tham số.
 
 ### render
 
-> The `render` method renders the document to a png image.
+> Phương thức `render` kết xuất tài liệu thành ảnh PNG.
 
-All parameters are optional. With no camera or size parameters, Butterfly
-exports the current visible canvas view. To export from the document origin,
-set `x: 0`, `y: 0`, `scale: 1`, and `rotation: 0` together with the desired
-output size.
+Tất cả tham số đều không bắt buộc. Nếu không có tham số về máy ảnh hay kích thước, Butterfly sẽ xuất phần vùng vẽ đang hiển thị. Để xuất từ gốc tọa độ của tài liệu, hãy đặt `x: 0`, `y: 0`, `scale: 1` và `rotation: 0` cùng kích thước đầu ra mong muốn.
 
-Padding expands the output dimensions: the final width is `width + left + right`
-and the final height is `height + top + bottom`.
+Phần đệm làm tăng kích thước đầu ra. Chiều rộng cuối cùng là `width + left + right` và chiều cao cuối cùng là `height + top + bottom`.
 
-Parameters:
+Với cả `render` và `renderSVG`, hãy truyền số hữu hạn cho cài đặt máy ảnh, kích thước và phần đệm. Chiều rộng, chiều cao và tỉ lệ phải lớn hơn 0.
+Tùy chọn không hợp lệ hoặc kết xuất thất bại sẽ trả về sự kiện `error`. Trường `message.method` xác định lệnh, còn `message.message` mô tả sự cố.
 
-| Parameter          | Loại      | Default                 | Mô tả                                                                                       |
-| ------------------ | --------- | ----------------------- | ------------------------------------------------------------------------------------------- |
-| `x`                | `Number`  | Current view x          | Document x position of the exported view.                                   |
-| `y`                | `Number`  | Current view y          | Document y position of the exported view.                                   |
-| `width`            | `Number`  | Current viewport width  | Output width in pixels.                                                     |
-| `height`           | `Number`  | Current viewport height | Output height in pixels.                                                    |
-| `scale`            | `Number`  | Current zoom            | Camera zoom used for the export.                                            |
-| `rotation`         | `Number`  | Current rotation        | Camera rotation in radians.                                                 |
-| `padding`          | `Object`  | All sides `0`           | Extra output pixels added with `top`, `right`, `bottom`, and `left` fields. |
-| `renderBackground` | `Boolean` | `true`                  | Whether to include the document background.                                 |
+Tham số:
 
-Returns: `String` (Base64 encoded image)
+| Tham số            | Loại      | Mặc định                         | Mô tả                                                                                         |
+| ------------------ | --------- | -------------------------------- | --------------------------------------------------------------------------------------------- |
+| `x`                | `Number`  | Tọa độ x hiện tại của khung nhìn | Tọa độ x trong tài liệu của khung nhìn được xuất.                             |
+| `y`                | `Number`  | Tọa độ y hiện tại của khung nhìn | Tọa độ y trong tài liệu của khung nhìn được xuất.                             |
+| `width`            | `Number`  | Chiều rộng khung nhìn hiện tại   | Chiều rộng đầu ra tính bằng pixel.                                            |
+| `height`           | `Number`  | Chiều cao khung nhìn hiện tại    | Chiều cao đầu ra tính bằng pixel.                                             |
+| `scale`            | `Number`  | Mức thu phóng hiện tại           | Mức thu phóng của máy ảnh dùng khi xuất.                                      |
+| `rotation`         | `Number`  | Góc xoay hiện tại                | Góc xoay của máy ảnh tính bằng radian.                                        |
+| `padding`          | `Object`  | Mọi cạnh đều bằng `0`            | Số pixel bổ sung ở đầu ra theo các trường `top`, `right`, `bottom` và `left`. |
+| `renderBackground` | `Boolean` | `true`                           | Có xuất cả nền tài liệu hay không.                                            |
+
+Giá trị trả về là `String` (ảnh mã hóa Base64)
 
 ### renderSVG
 
-> The `renderSVG` method renders the document to a svg image.
+> Phương thức `renderSVG` kết xuất tài liệu thành ảnh SVG.
 
-It accepts the same optional view parameters as `render`. Omitting them exports
-the current visible canvas view; explicitly setting an identity camera exports
-from the document origin.
+Phương thức này nhận các tham số khung nhìn tùy chọn giống `render`. Bỏ qua các tham số này để xuất phần vùng vẽ đang hiển thị. Đặt phép biến đổi máy ảnh thành đồng nhất để xuất từ gốc tọa độ của tài liệu.
 
-Parameters:
+Tham số:
 
-| Parameter          | Loại      | Default                 | Mô tả                                                                                       |
-| ------------------ | --------- | ----------------------- | ------------------------------------------------------------------------------------------- |
-| `x`                | `Number`  | Current view x          | Document x position of the exported view.                                   |
-| `y`                | `Number`  | Current view y          | Document y position of the exported view.                                   |
-| `width`            | `Number`  | Current viewport width  | Output width in pixels.                                                     |
-| `height`           | `Number`  | Current viewport height | Output height in pixels.                                                    |
-| `scale`            | `Number`  | Current zoom            | Camera zoom used for the export.                                            |
-| `rotation`         | `Number`  | Current rotation        | Camera rotation in radians.                                                 |
-| `padding`          | `Object`  | All sides `0`           | Extra output pixels added with `top`, `right`, `bottom`, and `left` fields. |
-| `renderBackground` | `Boolean` | `true`                  | Whether to include the document background.                                 |
+| Tham số            | Loại      | Mặc định                         | Mô tả                                                                                         |
+| ------------------ | --------- | -------------------------------- | --------------------------------------------------------------------------------------------- |
+| `x`                | `Number`  | Tọa độ x hiện tại của khung nhìn | Tọa độ x trong tài liệu của khung nhìn được xuất.                             |
+| `y`                | `Number`  | Tọa độ y hiện tại của khung nhìn | Tọa độ y trong tài liệu của khung nhìn được xuất.                             |
+| `width`            | `Number`  | Chiều rộng khung nhìn hiện tại   | Chiều rộng đầu ra tính bằng pixel.                                            |
+| `height`           | `Number`  | Chiều cao khung nhìn hiện tại    | Chiều cao đầu ra tính bằng pixel.                                             |
+| `scale`            | `Number`  | Mức thu phóng hiện tại           | Mức thu phóng của máy ảnh dùng khi xuất.                                      |
+| `rotation`         | `Number`  | Góc xoay hiện tại                | Góc xoay của máy ảnh tính bằng radian.                                        |
+| `padding`          | `Object`  | Mọi cạnh đều bằng `0`            | Số pixel bổ sung ở đầu ra theo các trường `top`, `right`, `bottom` và `left`. |
+| `renderBackground` | `Boolean` | `true`                           | Có xuất cả nền tài liệu hay không.                                            |
 
-Returns: `String` (SVG)
+Trả về: `String` (SVG)

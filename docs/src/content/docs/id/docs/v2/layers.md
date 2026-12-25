@@ -2,43 +2,43 @@
 title: Lapisan
 ---
 
-Layers allow you to separate elements from each other and choose which layers are rendered on top of
-others.
+Lapisan memungkinkan Anda memisahkan elemen dan memilih lapisan yang ditampilkan di atas
+lapisan lainnya.
 
-Layers are drawn from bottom to top, so the top layer will be shown above all other layers.
+Lapisan digambar dari bawah ke atas, sehingga lapisan teratas tampil di atas semua lapisan lain.
 
-:::note\[Note]
+:::note
 
-Be aware that [Collections](../tools/collection) are not the same as layers. Collections are a
-lightweight way to group elements, but do not affect the order in which they are rendered.
+Perlu diingat bahwa [koleksi](../tools/collection) berbeda dari lapisan. Koleksi adalah cara
+sederhana untuk mengelompokkan elemen tanpa memengaruhi urutan tampilannya.
 
 :::
 
-## The Layers dialog
+## Dialog Lapisan
 
-Open the layer dialog by clicking on the Butterfly button and selecting Layers, or by selecting the
-Layers icon in the Navigation Rail if it is enabled.
+Buka dialog lapisan dengan mengeklik tombol Butterfly dan memilih Lapisan, atau pilih
+ikon Lapisan pada rel navigasi jika aktif.
 
-Here you can see all the layers in the project. To create a new layer, use the Create button. To
-show or hide a layer, use the eye button. To reorder the layers, click and drag the handle on the
-right. You can also delete, rename, or duplicate a layer by right-clicking the layer or selecting
-the three dots.
+Di sini Anda dapat melihat semua lapisan proyek. Untuk membuat lapisan baru, gunakan tombol Buat. Untuk
+menampilkan atau menyembunyikan lapisan, gunakan tombol bergambar mata. Untuk mengubah urutan lapisan, klik dan seret gagang di
+sebelah kanan. Anda juga dapat menghapus, mengganti nama, atau menduplikasi lapisan dengan mengeklik kanan lapisan atau memilih
+ikon tiga titik.
 
-## Arrange {#arrange}
+## Atur {#arrange}
 
-Within a layer you can set the rendering order by arranging the elements using
-the [context menu](../context_menu).
+Dalam satu lapisan, Anda dapat mengatur urutan tampilan elemen melalui
+[menu konteks](../context_menu).
 
-|            Option | Deskripsi                                                                         |
-| ----------------: | --------------------------------------------------------------------------------- |
-|         Bawa maju | Renders the selection on top of the first element in front of it. |
-|      Kirim mundur | Renders the selection under the first element behind it.          |
-|     Bawa ke depan | Renders the selection in front of everything else.                |
-| Kirim ke belakang | Renders the selection behind everything else.                     |
+|              Opsi | Deskripsi                                                                   |
+| ----------------: | --------------------------------------------------------------------------- |
+|         Bawa maju | Menampilkan pilihan di atas elemen pertama di depannya.     |
+|      Kirim mundur | Menampilkan pilihan di bawah elemen pertama di belakangnya. |
+|     Bawa ke depan | Menampilkan pilihan paling depan.                           |
+| Kirim ke belakang | Menampilkan pilihan paling belakang.                        |
 
-By default, elements within the same layer that were placed later are put in front of elements that
-were placed before them.
-This order stays consistent except when changed via the context menu.
+Secara bawaan, dalam lapisan yang sama, elemen yang ditempatkan belakangan berada di depan elemen yang
+ditempatkan sebelumnya.
+Urutan ini tetap sama kecuali diubah melalui menu konteks.
 
-For moved elements to be placed on top, enable `Bring moved elements to front` in the behaviors
-settings.
+Agar elemen yang dipindah tampil paling depan, aktifkan `Bring moved elements to front` di pengaturan
+Perilaku.

@@ -2,58 +2,58 @@
 title: Настройки
 ---
 
-Open **Settings** with the gear button on the Home view or from the Butterfly menu in a document. Use the search field to find a setting by name. Many settings pages also have a reset action for returning that section to its defaults.
+Откройте **Настройки** с помощью кнопки с шестерёнкой на главном экране или через меню Butterfly в документе. Введите название параметра в поле поиска, чтобы найти его. На многих страницах настроек также можно восстановить значения по умолчанию для соответствующего раздела.
 
-## General and Personalization
+## Общие настройки и персонализация
 
-**General** shows the current version and links to release notes, support, source code, and project information. **Personalization** controls the app's theme, design, language, interface density, high contrast mode, and the native title bar where available.
+В разделе **Общие** указана текущая версия и приведены ссылки на список изменений, поддержку, исходный код и сведения о проекте. В разделе **Персонализация** можно настроить тему, дизайн, язык, плотность интерфейса, режим высокой контрастности и системную строку заголовка, если она поддерживается.
 
-Use **Copy system information** to copy the Butterfly version, available device and operating system details, and reported RAM. **Report a bug** lets you review these details and choose whether to include them in the GitHub form. The **Relevant log output** field includes system details, the current error and stack trace when available, and up to three warnings or errors from the last five minutes. Long entries are shortened. Remove private details from the preview before opening GitHub. The link sends the included details to Linwood and GitHub.
+Команда **Копировать сведения о системе** копирует версию Butterfly, доступные сведения об устройстве и операционной системе, а также объём оперативной памяти по данным системы. Команда **Сообщить об ошибке** позволяет просмотреть эти сведения и решить, включать ли их в форму на GitHub. Поле **Связанные записи журнала** содержит сведения о системе, текущую ошибку и трассировку стека (если доступны), а также до трёх предупреждений или ошибок за последние пять минут. Длинные записи сокращаются. Перед открытием GitHub удалите личные данные из окна предпросмотра. При переходе по ссылке включённые в отчёт данные передаются Linwood и GitHub.
 
 ## Поведение
 
-Choose whether Butterfly saves automatically, saves after a delay, keeps a visible Save button, or requires manual saving. If you choose delayed autosave, set the delay here too. You can also choose what opens at startup and whether the app starts in full screen.
+Выберите режим сохранения: автоматическое, с задержкой, с постоянно видимой кнопкой «Сохранить» или только вручную. При выборе автосохранения с задержкой здесь же задайте время ожидания. Также можно выбрать, что открывать при запуске и запускать ли приложение в полноэкранном режиме.
 
-The **Document states** page under Behaviors controls which editor state Butterfly remembers between sessions. It can remember the current page, camera position, locks, selected tool, navigator, layers, and areas. These are view and editing preferences; they are separate from the document content itself.
+На странице **Состояния документа** в разделе «Поведение» можно выбрать, какие параметры редактора Butterfly запоминает между сеансами. Можно сохранять текущую страницу, положение камеры, блокировки, выбранный инструмент, состояние навигатора, слоёв и областей. Эти параметры просмотра и редактирования хранятся отдельно от содержимого документа.
 
-**Automatic thumbnail framing** chooses how **Update thumbnail on close** captures the last active page. **Whole page content** is the default and fits all visible content into the thumbnail. Choose **Last viewport** to capture the view you left on screen. Automatic updates start enabled for newly created documents; manually capturing a thumbnail disables them for that document.
+Параметр **Автоматическое кадрирование миниатюры** определяет, какая часть последней активной страницы попадает на миниатюру при включённой функции **Обновлять миниатюру при закрытии**. По умолчанию выбрано **Всё содержимое страницы**. В этом режиме на миниатюре помещается всё видимое содержимое. Выберите **Последняя область просмотра**, чтобы сохранить на миниатюре то, что было на экране при закрытии. Для новых документов автоматическое обновление включено. Если создать миниатюру вручную, автоматическое обновление для этого документа отключится.
 
-**Collaboration options** sets the default toolbar, page, area, cursor, and live preview behavior for new [collaboration sessions](../collaboration/#collaboration-options).
+В разделе **Параметры совместной работы** задаётся стандартное поведение панели инструментов, страницы, области, курсора и предпросмотра в реальном времени для новых [сеансов совместной работы](../collaboration/#collaboration-options).
 
-Other Behavior settings control canvas navigation, rendering, and how imported material is placed. For example, **Spread to pages** affects page based imports, while **Image scale** changes the size used for imported images.
+Другие настройки раздела «Поведение» управляют перемещением по холсту, отрисовкой и размещением импортированных материалов. Например, параметр **Распределить по страницам** влияет на постраничный импорт, а **Масштаб изображений** задаёт размер импортируемых изображений.
 
 ### Размер кэша изображений
 
-**Settings → Behaviors → Image cache size** limits how much memory Butterfly uses to cache images **per open document**. A larger cache can make scrolling through image-heavy notes smoother.
+Параметр **Настройки → Поведение → Размер кеша изображений** ограничивает объём памяти, который Butterfly использует для кеширования изображений **в каждом открытом документе**. Увеличение кеша может сделать прокрутку заметок с большим количеством изображений более плавной.
 
-By default, **Automatic** chooses a limit based on the RAM your device reports. This can be slightly less than the advertised capacity.
+По умолчанию выбран режим **Автоматически**. В нём лимит определяется по объёму оперативной памяти, который сообщает устройство. Это значение может быть немного меньше заявленного объёма.
 
-| Typical device RAM | Reported RAM       | Automatic limit per document |
-| ------------------ | ------------------ | ---------------------------: |
-| 4 GB or less       | Below 5 GiB        |                      128 MiB |
-| 6 GB               | 5 to under 7 GiB   |                      192 MiB |
-| 8 GB               | 7 to under 10 GiB  |                      256 MiB |
-| 12 GB              | 10 to under 14 GiB |                      384 MiB |
-| 16 GB or more      | 14 GiB or more     |                      512 MiB |
+| Типичный объём ОЗУ устройства | Объём ОЗУ по данным системы                 | Автоматический лимит на документ |
+| ----------------------------- | ------------------------------------------- | -------------------------------: |
+| 4 ГБ или меньше               | Менее 5 ГиБ                                 |                          128 МиБ |
+| 6 ГБ                          | От 5 до 7 ГиБ, не включая верхнюю границу   |                          192 МиБ |
+| 8 ГБ                          | От 7 до 10 ГиБ, не включая верхнюю границу  |                          256 МиБ |
+| 12 ГБ                         | От 10 до 14 ГиБ, не включая верхнюю границу |                          384 МиБ |
+| 16 ГБ или больше              | 14 ГиБ или больше                           |                          512 МиБ |
 
-If Butterfly can't detect the device's RAM, it uses 128 MiB.
+Если Butterfly не удаётся определить объём оперативной памяти устройства, используется лимит 128 МиБ.
 
-To set your own limit, drag the slider or enter an exact value in MiB. **Extended range** lets you drag to higher values without changing the current selection. Choose **Automatic** to restore the recommended limit, then select **Save**.
+Чтобы задать свой лимит, перетащите ползунок или введите точное значение в МиБ. Режим **Расширенный диапазон** позволяет перемещать ползунок до более высоких значений. При включении режима текущее значение не меняется. Чтобы восстановить рекомендуемый лимит, выберите **Автоматически**, затем **Сохранить**.
 
-## Inputs and View {#inputs-and-view}
+## Ввод и вид {#inputs-and-view}
 
-**Inputs** has separate Mouse, Touch, Keyboard, and Stylus pages. Assign tool activators and document actions, adjust input sensitivity, and use the pointer test to inspect input events. See [Shortcuts](../shortcuts/) and [Stylus support](../stylus-support/) for detailed controls.
+В разделе **Ввод** есть отдельные страницы настроек мыши, сенсорного ввода, клавиатуры и стилуса. Назначайте способы активации инструментов и действия с документом, регулируйте чувствительность ввода и проверяйте события ввода с помощью теста указателя. Подробнее об управлении читайте в разделах [Быстрые действия](../shortcuts/) и [Поддержка стилуса](../stylus-support/).
 
-**View** changes the layout of the editor: zoom controls, properties panel, toolbar position and size, navigation rail, and navigator previews. Its Home section controls file thumbnails and whether file extensions are shown. These settings affect the interface across documents; the [Utilities camera tab](../utilities/#camera) changes the view of the current document.
+В разделе **Вид** можно настроить интерфейс редактора: элементы управления масштабом, панель свойств, положение и размер панели инструментов, боковую панель навигации и предпросмотр в навигаторе. В подразделе «Главный экран» настраивается отображение миниатюр и расширений файлов. Эти настройки изменяют интерфейс во всех документах. Для настройки вида текущего документа откройте [вкладку «Камера» в разделе «Утилиты»](../utilities/#camera).
 
-**Camera controls** can be **Temporary on mobile** (the default), **Hidden**, **Temporary**, or **Always**. Temporary controls appear when you zoom or rotate and fade out after five seconds of inactivity. They stay visible while you interact with the controls or edit a value. Temporary on mobile keeps the controls always visible on larger screens. Choose their position, layout, and rotation display separately in View.
+Для параметра **Управление камерой** доступны варианты **Временно на мобильных устройствах** (по умолчанию), **Скрывать**, **Временно** и **Всегда**. Временные элементы управления появляются при изменении масштаба или повороте и плавно исчезают через пять секунд бездействия. Пока вы используете эти элементы или редактируете значение, они остаются видимыми. В режиме «Временно на мобильных устройствах» элементы управления всегда видны на больших экранах. В разделе «Вид» можно отдельно выбрать их положение, компоновку и способ отображения угла поворота.
 
-## Data and Connections {#data-and-connections}
+## Данные и подключения {#data-and-connections}
 
-**Data** contains backup and data directory options, template and pack management, file export, and settings import, export, or reset. Before changing the data directory, see [Storage](../storage/#data-directory) for where Butterfly keeps documents and reusable assets.
+В разделе **Данные** можно настроить резервное копирование и папку данных, управлять шаблонами и пакетами, экспортировать файлы, а также импортировать, экспортировать или сбрасывать настройки. Прежде чем менять папку данных, узнайте в разделе [Хранилище](../storage/#data-directory), где Butterfly хранит документы и ресурсы для повторного использования.
 
-**Connections** manages external storage on supported native platforms. Add a connection, choose the default connection, or open one to manage it. See [Remote storage](../storage/#remote) for the WebDAV setup steps and offline sync behavior. Connections are unavailable in the web app.
+В разделе **Подключения** можно управлять внешними хранилищами в приложениях для поддерживаемых платформ. Добавьте подключение, выберите подключение по умолчанию или откройте существующее, чтобы изменить его параметры. Настройка WebDAV и синхронизация для автономной работы описаны в разделе [Удалённое хранилище](../storage/#remote). В веб-приложении подключения недоступны.
 
-## Experiments and Logs
+## Эксперименты и журналы
 
-**Experiments** contains optional features that may change, including [Collaboration](../collaboration/). **Logs** provides diagnostic information when you need to investigate a problem or report a bug.
+В разделе **Эксперименты** собраны дополнительные функции, которые могут измениться, в том числе [совместная работа](../collaboration/). В разделе **Журналы** доступны диагностические данные для поиска причин неполадок и отправки отчётов об ошибках.

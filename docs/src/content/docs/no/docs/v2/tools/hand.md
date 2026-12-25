@@ -1,5 +1,5 @@
 ---
-title: Hand tool
+title: Hånd
 ---
 
-With this tool you can move on the page.
+Bruk dette verktøyet til å flytte deg rundt på siden.

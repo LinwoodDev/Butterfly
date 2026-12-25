@@ -1,5 +1,5 @@
 ---
-title: Context Menu
+title: Menú contextual
 ---
 
 import {Scissors,
@@ -19,25 +19,25 @@ import {Scissors,
 
 } from "@phosphor-icons/react";
 
-To access the Context menu, right-click a selection or use a [long press](../shortcuts#document-actions).
+Para abrir el menú contextual, haz clic con el botón derecho en una selección o [mantenla pulsada](../shortcuts#document-actions).
 
 ## Acciones
 
-The Context menu contains actions that can be executed on the selected elements. Selections with only one element may have special actions specific to that element.
+Este menú reúne las acciones disponibles para los elementos seleccionados. Si solo seleccionas un elemento, pueden aparecer acciones específicas para él.
 
-* <Scissors className="inline-icon" /> `Cut` - Deletes the selection and adds it to the clipboard.
-* <Copy className="inline-icon" /> `Copy` - Adds the selection to the clipboard.
-* <CopySimple className="inline-icon" /> `Duplicate` - Creates a duplicate version of the selection to place on the canvas.
-* <Trash className="inline-icon" /> `Delete` - Deletes the selection.
-* <Layout className="inline-icon" /> `Arrange` - [Arrange](../layers#arrange) the order in which the selection is rendered relative to the other elements in its [Layer](../layers).
-* <Wrench className="inline-icon" /> `Operations` - Flips the selection vertically or horizontally and provides renderer-specific operations when available.
-* <Faders className="inline-icon" /> `Properties` - Opens the properties view of the selection. Default properties are position, rotation and shear
-* <Folder className="inline-icon" /> `Change collection` - Changes the [Collection](../tools/collection) this selection belongs to. Here you need to enter the name of the (maybe nonexistent) collection.
-* <Stack className="inline-icon" /> `Move to layer` - Changes the [Layer](../layers) this selection belongs to.
-* <Export className="inline-icon" /> `Export` - Exports the selection as an Image, SVG or PDF.
-* <PlusCircle className="inline-icon" /> `Add to pack` - Adds the selection as an asset to a [Pack](../pack/#adding-a-component-into-a-pack)
+* <Scissors className="inline-icon" /> `Cortar` – Quita la selección y la coloca en el portapapeles.
+* <Copy className="inline-icon" /> `Copiar` – Copia la selección al portapapeles.
+* <CopySimple className="inline-icon" /> `Duplicar` – Crea una copia de la selección para colocarla en el lienzo.
+* <Trash className="inline-icon" /> `Eliminar` – Elimina la selección.
+* <Layout className="inline-icon" /> `Ordenar` – Cambia el [orden de superposición](../layers#arrange) de la selección respecto a los demás elementos de su [capa](../layers).
+* <Wrench className="inline-icon" /> `Operaciones` – Voltea la selección vertical u horizontalmente y ofrece otras operaciones según el motor de renderizado.
+* <Faders className="inline-icon" /> `Propiedades` – Abre las propiedades de la selección. Las propiedades predeterminadas son la posición, la rotación y la inclinación.
+* <Folder className="inline-icon" /> `Cambiar colección` – Cambia la [colección](../tools/collection) a la que pertenece la selección. Escribe el nombre de una colección existente o nueva.
+* <Stack className="inline-icon" /> `Mover a la capa` – Mueve la selección a otra [capa](../layers).
+* <Export className="inline-icon" /> `Exportar` – Exporta la selección como imagen, SVG o PDF.
+* <PlusCircle className="inline-icon" /> `Añadir al paquete` – Añade la selección como recurso a un [paquete](../pack/#adding-a-component-into-a-pack).
 
-Special actions:
+Acciones especiales
 
-* <Clipboard className="inline-icon" /> `Paste` - Using long press with the [Select tool](../tools/select) on an empty canvas position pastes the clipboard at that point.
-* <Polygon className="inline-icon" /> `Edit` - Enters edit mode for this specific [Polygon](../tools/polygon)
+* <Clipboard className="inline-icon" /> `Pegar` – Con la [herramienta de selección](../tools/select), mantén pulsado un punto vacío del lienzo para pegar allí el contenido del portapapeles.
+* <Polygon className="inline-icon" /> `Editar` – Abre el modo de edición del [polígono](../tools/polygon) seleccionado.

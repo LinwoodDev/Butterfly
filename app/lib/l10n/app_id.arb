@@ -3,7 +3,7 @@
   "@open": {
     "description": "Open a file or dialog"
   },
-  "revealInFileExplorer": "Reveal in file explorer",
+  "revealInFileExplorer": "Tampilkan di pengelola berkas",
   "@revealInFileExplorer": {
     "description": "Reveal a file or folder in the operating system's file explorer"
   },
@@ -14,11 +14,11 @@
   "lightTheme": "Tema terang",
   "systemTheme": "Gunakan tema sistem bawaan",
   "view": "Tampilan",
-  "contentViewport": "Area pandang konten",
+  "contentViewport": "Area tampilan konten",
   "@contentViewport": {
     "description": "Limit how far the viewport can move beyond the content"
   },
-  "limitViewportToPositiveCoordinates": "Batasi area pandang ke koordinat positif",
+  "limitViewportToPositiveCoordinates": "Batasi tampilan ke koordinat positif",
   "@limitViewportToPositiveCoordinates": {
     "description": "Prevent the viewport from moving into negative coordinates"
   },
@@ -28,7 +28,7 @@
   "@view": {
     "description": "View mode or menu"
   },
-  "edit": "Edit",
+  "edit": "Sunting",
   "@edit": {
     "description": "Edit mode or menu"
   },
@@ -37,29 +37,29 @@
   "@save": {
     "description": "Save action"
   },
-  "zoom": "Perbesar ",
+  "zoom": "Zum",
   "@zoom": {
     "description": "Zoom action or level"
   },
   "zoomIn": "Perbesar",
   "zoomOut": "Perkecil",
-  "resetZoom": "Atur ulang zoom",
-  "calibratedZoom": "Calibrated zoom",
-  "calibratedZoomDescription": "Use your display calibration so 100% zoom matches the document’s printed size.",
-  "calibrateDisplay": "Calibrate display",
-  "displayCalibrationDescription": "Measure the line between the two end marks with a ruler and enter its length in millimeters to calibrate this display. Calibrate again after changing the display or its scaling.",
-  "measuredLength": "Measured length",
-  "displayCalibrationInvalid": "Enter a positive length within the supported zoom range.",
-  "displayCalibrationQuestion": "How would you like to calibrate your display?",
-  "matchKnownLength": "Match a known length",
-  "measureReference": "Measure the line",
-  "enterDisplayData": "Enter display data",
-  "displayCalibrationAdjustDescription": "Set a known length, then adjust the line until the distance between its end marks matches your ruler or reference object. Use a shorter length if it does not fit on screen.",
-  "knownLength": "Known length",
-  "displayCalibrationDataDescription": "Enter your display’s physical pixel density. The current view’s device pixel ratio is detected automatically.",
-  "physicalPixelDensity": "Physical pixel density",
-  "devicePixelRatio": "Device pixel ratio",
-  "displayCalibrationSettingsDescription": "Match a known length, measure a reference or enter PPI. Saved for this display and scaling. Recalibrate after changing displays.",
+  "resetZoom": "Atur ulang zum",
+  "calibratedZoom": "Zum terkalibrasi",
+  "calibratedZoomDescription": "Gunakan kalibrasi layar agar ukuran dokumen pada zum 100% sama dengan ukuran cetak.",
+  "calibrateDisplay": "Kalibrasi layar",
+  "displayCalibrationDescription": "Ukur garis di antara kedua tanda ujung dengan penggaris dan masukkan panjangnya dalam milimeter. Kalibrasi ulang setelah mengganti layar atau mengubah skalanya.",
+  "measuredLength": "Panjang terukur",
+  "displayCalibrationInvalid": "Masukkan panjang positif dalam rentang zum yang didukung.",
+  "displayCalibrationQuestion": "Bagaimana Anda ingin mengalibrasi layar?",
+  "matchKnownLength": "Sesuaikan dengan panjang yang diketahui",
+  "measureReference": "Ukur garis",
+  "enterDisplayData": "Masukkan data layar",
+  "displayCalibrationAdjustDescription": "Masukkan panjang yang diketahui, lalu sesuaikan garis hingga jarak kedua tanda ujung cocok dengan penggaris atau benda acuan. Gunakan panjang yang lebih pendek jika tidak muat di layar.",
+  "knownLength": "Panjang yang diketahui",
+  "displayCalibrationDataDescription": "Masukkan kerapatan piksel fisik layar. Rasio piksel perangkat untuk tampilan saat ini terdeteksi otomatis.",
+  "physicalPixelDensity": "Kerapatan piksel fisik",
+  "devicePixelRatio": "Rasio piksel perangkat",
+  "displayCalibrationSettingsDescription": "Cocokkan panjang yang diketahui, ukur garis acuan, atau masukkan PPI. Hasilnya disimpan untuk layar dan skala ini. Kalibrasi ulang setelah mengganti layar.",
   "strokeWidth": "Lebar goresan",
   "strokeStyle": "Gaya goresan",
   "dashLength": "Panjang garis putus",
@@ -70,12 +70,12 @@
   "@pen": {
     "description": "Pen tool"
   },
-  "invertedPen": "Inverted Stylus",
+  "invertedPen": "Pena digital terbalik",
   "eraser": "Penghapus",
   "@eraser": {
     "description": "Eraser tool"
   },
-  "stroke": "Stroke",
+  "stroke": "Goresan",
   "label": "Label",
   "@label": {
     "description": "Label tool"
@@ -124,19 +124,19 @@
     "description": "Spacing property"
   },
   "background": "Latar belakang",
-  "applyBackground": "Apply background",
-  "applyAreas": "Apply areas",
-  "currentPage": "Current page",
-  "allPages": "All pages",
+  "applyBackground": "Terapkan latar belakang",
+  "applyAreas": "Terapkan area",
+  "currentPage": "Halaman saat ini",
+  "allPages": "Semua halaman",
   "box": "Kotak",
   "@box": {
     "description": "Box shape"
   },
-  "locale": "Lokal",
-  "systemLocale": "Lokal sistem",
+  "locale": "Bahasa",
+  "systemLocale": "Bahasa sistem",
   "information": "Informasi",
   "license": "Lisensi",
-  "imprint": "Sekilas ",
+  "imprint": "Informasi penerbit",
   "privacypolicy": "Kebijakan privasi",
   "sourceCode": "Kode sumber",
   "documentation": "Dokumentasi",
@@ -150,7 +150,7 @@
   },
   "defaultPalette": "Palet bawaan",
   "highlighter": "Penyorot",
-  "combinePaths": "Combine paths",
+  "combinePaths": "Gabungkan jalur",
   "add": "Tambah",
   "@add": {
     "description": "Add action"
@@ -174,14 +174,14 @@
   "@style": {
     "description": "Style property"
   },
-  "solid": "Padat",
-  "solidColor": "Solid color",
-  "gradient": "Gradient",
-  "gradientType": "Gradient type",
-  "linear": "Linear",
+  "solid": "Garis utuh",
+  "solidColor": "Warna solid",
+  "gradient": "Gradien",
+  "gradientType": "Jenis gradien",
+  "linear": "Linier",
   "radial": "Radial",
-  "tint": "Tint",
-  "blur": "Blur",
+  "tint": "Rona",
+  "blur": "Buram",
   "double": "Ganda",
   "dotted": "Bertitik",
   "dottedDark": "Bertitik gelap",
@@ -205,7 +205,7 @@
     "description": "Share action"
   },
   "spacing": "Jarak",
-  "padding": "Padding",
+  "padding": "Jarak dalam",
   "@padding": {
     "description": "Padding around an exported image"
   },
@@ -232,19 +232,19 @@
   "@backup": {
     "description": "Backup action"
   },
-  "backupConnection": "Backup connection",
-  "automaticBackups": "Automatic backups",
-  "automaticBackupsDescription": "Creates backups while Butterfly is running.",
-  "backupInterval": "Backup interval",
-  "backupNow": "Back up now",
-  "lastBackup": "Last backup",
-  "backupCreated": "Backup created",
-  "hour": "hour",
-  "hours": "hours",
-  "day": "day",
-  "days": "days",
-  "week": "week",
-  "weeks": "weeks",
+  "backupConnection": "Koneksi pencadangan",
+  "automaticBackups": "Pencadangan otomatis",
+  "automaticBackupsDescription": "Membuat cadangan saat Butterfly berjalan.",
+  "backupInterval": "Interval pencadangan",
+  "backupNow": "Cadangkan sekarang",
+  "lastBackup": "Cadangan terakhir",
+  "backupCreated": "Cadangan dibuat",
+  "hour": "jam",
+  "hours": "jam",
+  "day": "hari",
+  "days": "hari",
+  "week": "minggu",
+  "weeks": "minggu",
   "createdInNewerVersion": "Berkas {fileName} dibuat dengan versi yang lebih baru ({fileVersion}). Apa yang harus dilakukan dengan berkas ini?",
   "@createdInNewerVersion": {
     "placeholders": {
@@ -259,7 +259,7 @@
     }
   },
   "waypoints": "Titik arah",
-  "origin": "Asal",
+  "origin": "Titik asal",
   "@origin": {
     "description": "Origin point"
   },
@@ -269,9 +269,9 @@
   },
   "newContent": "Baru",
   "selectElement": "Pilih elemen",
-  "ctrlKey": "Kontrol",
-  "shiftKey": "Geser",
-  "altKey": "Alternatif",
+  "ctrlKey": "Ctrl",
+  "shiftKey": "Shift",
+  "altKey": "Alt",
   "copyVersion": "Salin versi",
   "input": "Masukan",
   "@input": {
@@ -279,7 +279,7 @@
   },
   "behaviors": "Perilaku",
   "dataDirectory": "Direktori data",
-  "dataDirectoryMoveFailed": "Could not move the data directory. The current path is unchanged.",
+  "dataDirectoryMoveFailed": "Folder data tidak dapat dipindahkan. Lokasi saat ini tidak berubah.",
   "warning": "Peringatan",
   "platformExperimentalWarning": "Peringatan: Pengaturan ini bersifat eksperimental dan dapat bermasalah di platform ini.",
   "changeDataDirectoryWarningContent": "Apakah Anda yakin ingin mengubah folder data? Sebaiknya buat cadangan data Anda sebelum melanjutkan.",
@@ -320,7 +320,7 @@
     "description": "Move action"
   },
   "copy": "Salin",
-  "openContextMenu": "Open context menu",
+  "openContextMenu": "Buka menu konteks",
   "@copy": {
     "description": "Copy action"
   },
@@ -328,11 +328,11 @@
   "@back": {
     "description": "Back action"
   },
-  "forward": "Forward",
+  "forward": "Maju",
   "@forward": {
     "description": "Forward action"
   },
-  "zoomDependent": "Bergantung pada zoom",
+  "zoomDependent": "Bergantung pada zum",
   "shapeDetection": "Deteksi bentuk",
   "delay": "Penundaan",
   "@delay": {
@@ -349,15 +349,15 @@
   },
   "notSet": "Belum diatur",
   "enterLayer": "Masukkan nama lapisan",
-  "eraseShapes": "Erase shapes",
-  "eraseShapeModeNone": "Don't erase shapes",
-  "eraseShapeModeTouchEdges": "Erase when touching edges",
-  "eraseShapeModeTouchAnywhere": "Erase when touching anywhere",
-  "selectElementModeTouchEdges": "Select when touching edges",
-  "selectElementModeTouchAnywhere": "Select when touching anywhere",
+  "eraseShapes": "Hapus bentuk",
+  "eraseShapeModeNone": "Jangan hapus bentuk",
+  "eraseShapeModeTouchEdges": "Hapus saat tepi disentuh",
+  "eraseShapeModeTouchAnywhere": "Hapus saat bagian mana pun disentuh",
+  "selectElementModeTouchEdges": "Pilih saat tepi disentuh",
+  "selectElementModeTouchAnywhere": "Pilih saat bagian mana pun disentuh",
   "selectElements": "Pilih elemen",
   "deleteElements": "Hapus elemen",
-  "eraseAllElements": "Erase all elements",
+  "eraseAllElements": "Hapus semua elemen",
   "deleteElementsConfirm": "Apakah Anda benar-benar ingin menghapus elemen yang dipilih?",
   "selectCustomCollection": "Pilih koleksi kustom",
   "svg": "SVG",
@@ -365,22 +365,22 @@
     "description": "SVG format"
   },
   "sensitivity": "Sensitivitas",
-  "selectionTolerance": "Selection tolerance",
-  "selectionToleranceDescription": "How close a pointer must be to an element or area to select it. Higher values make selection easier.",
-  "selectionHandleSensitivity": "Selection handle hit area",
-  "selectionHandleSensitivityDescription": "Size of the hit area around selection and area handles for all pointer types.",
-  "panGestureSensitivity": "Pan gesture sensitivity",
-  "panGestureSensitivityDescription": "Canvas movement from touch or trackpad gestures. Higher values move the canvas farther.",
-  "zoomGestureSensitivity": "Continuous zoom sensitivity",
-  "zoomGestureSensitivityDescription": "Zoom from pinching, trackpad gestures, and Ctrl+scroll. Higher values zoom farther.",
-  "rotationGestureSensitivity": "Rotation gesture sensitivity",
-  "rotationGestureSensitivityDescription": "Canvas rotation from gestures. Higher values rotate farther.",
-  "touchRotationDeadzone": "Touch rotation deadzone",
-  "touchRotationDeadzoneDescription": "How far to twist your fingers, in degrees, before the canvas starts rotating. Set to 0 for immediate rotation.",
-  "appFont": "App font",
-  "scrollPanSensitivity": "Scroll pan sensitivity",
-  "scrollPanSensitivityDescription": "Canvas movement from mouse wheel and trackpad scrolling. Higher values pan farther.",
-  "horizontal": "Horizontal",
+  "selectionTolerance": "Toleransi pemilihan",
+  "selectionToleranceDescription": "Jarak maksimum penunjuk dari elemen atau area agar bisa dipilih. Nilai lebih tinggi memudahkan pemilihan.",
+  "selectionHandleSensitivity": "Area aktif gagang seleksi",
+  "selectionHandleSensitivityDescription": "Ukuran area aktif di sekitar gagang seleksi dan area untuk semua jenis penunjuk.",
+  "panGestureSensitivity": "Sensitivitas gestur geser",
+  "panGestureSensitivityDescription": "Atur pergeseran kanvas lewat gestur layar sentuh atau bidang sentuh. Makin tinggi nilainya, makin jauh kanvas bergeser.",
+  "zoomGestureSensitivity": "Sensitivitas zum kontinu",
+  "zoomGestureSensitivityDescription": "Atur zum dengan mencubit, gestur bidang sentuh, atau Ctrl+gulir. Makin tinggi nilainya, makin besar perubahan zum.",
+  "rotationGestureSensitivity": "Sensitivitas gestur putar",
+  "rotationGestureSensitivityDescription": "Atur rotasi kanvas melalui gestur. Makin tinggi nilainya, makin besar sudut putaran.",
+  "touchRotationDeadzone": "Sudut minimum putaran sentuh",
+  "touchRotationDeadzoneDescription": "Sudut putaran jari dalam derajat sebelum kanvas mulai berputar. Atur ke 0 agar langsung berputar.",
+  "appFont": "Fon aplikasi",
+  "scrollPanSensitivity": "Sensitivitas geser saat menggulir",
+  "scrollPanSensitivityDescription": "Atur pergeseran kanvas saat menggulir dengan roda tetikus atau bidang sentuh. Makin tinggi nilainya, makin jauh kanvas bergeser.",
+  "horizontal": "Mendatar",
   "vertical": "Vertikal",
   "plain": "Polos",
   "@plain": {
@@ -395,7 +395,7 @@
   "@quad": {
     "description": "Background pattern"
   },
-  "music": "Musik",
+  "music": "Kertas not balok",
   "@music": {
     "description": "Background pattern"
   },
@@ -403,16 +403,16 @@
   "plainDark": "Polos gelap",
   "ruledDark": "Bergaris gelap",
   "quadDark": "Kotak-kotak gelap",
-  "musicDark": "Musik gelap",
+  "musicDark": "Kertas not balok gelap",
   "templates": "Templat",
   "untitled": "Tanpa judul",
   "createTemplate": "Buat templat",
   "createTemplateContent": "Apakah Anda benar-benar ingin membuat templat dari dokumen ini? Dokumen asli akan dihapus.",
-  "fileName": "File name",
-  "noteTitle": "Note title",
-  "fileNameHint": "Characters that cannot be used in file names are replaced with underscores.",
-  "defaultFileName": "Default file name",
-  "templateFileNameDescription": "Documents opened from the template picker are saved automatically with this name. Templates without a name use the default configured in Data settings. Combine your own text with {dateExample} and {timeExample}. Characters that are not allowed in file names will be rejected.",
+  "fileName": "Nama berkas",
+  "noteTitle": "Judul catatan",
+  "fileNameHint": "Karakter yang dilarang dalam nama berkas diganti dengan garis bawah.",
+  "defaultFileName": "Nama berkas bawaan",
+  "templateFileNameDescription": "Dokumen yang dibuka dari pemilih templat otomatis disimpan dengan nama ini. Templat tanpa nama memakai nama bawaan dari pengaturan Data. Gabungkan teks Anda dengan {dateExample} dan {timeExample}. Karakter yang dilarang dalam nama berkas akan ditolak.",
   "@templateFileNameDescription": {
     "placeholders": {
       "dateExample": {
@@ -425,7 +425,7 @@
       }
     }
   },
-  "preview": "Preview",
+  "preview": "Pratinjau",
   "replace": "Ganti",
   "@replace": {
     "description": "Replace action"
@@ -437,7 +437,7 @@
     "description": "Insert action"
   },
   "document": "Dokumen",
-  "documentStates": "Document states",
+  "documentStates": "Status dokumen",
   "camera": "Kamera",
   "@camera": {
     "description": "Camera tool"
@@ -456,7 +456,7 @@
   },
   "selectArea": "Pilih area",
   "aspectRatio": "Rasio aspek",
-  "presets": "Preset",
+  "presets": "Prasetel",
   "pagePortrait": "Halaman potret",
   "pageLandscape": "Halaman lanskap",
   "square": "Persegi",
@@ -467,7 +467,7 @@
   "@areas": {
     "description": "Areas list"
   },
-  "enterArea": "Masukkan area",
+  "enterArea": "Masuk ke area",
   "exitArea": "Keluar dari area",
   "currentArea": "Area saat ini",
   "design": "Desain",
@@ -544,8 +544,8 @@
   "@pdf": {
     "description": "PDF format"
   },
-  "importPdf": "Import PDF",
-  "pdfImportSelectionCount": "{total, plural, =1{{selected} of 1 page selected} other{{selected} of {total} pages selected}}",
+  "importPdf": "Impor PDF",
+  "pdfImportSelectionCount": "{total, plural, =1{{selected} dari 1 halaman dipilih} other{{selected} dari {total} halaman dipilih}}",
   "@pdfImportSelectionCount": {
     "description": "Number of selected pages out of the total in the PDF import dialog",
     "placeholders": {
@@ -557,7 +557,7 @@
       }
     }
   },
-  "pdfImportCreateExportPreset": "Create export preset",
+  "pdfImportCreateExportPreset": "Buat prasetel ekspor",
   "selectPages": "Pilih halaman",
   "recentFiles": "Berkas terbaru",
   "start": "Mulai",
@@ -591,6 +591,15 @@
   "invertSelection": "Balik pilihan",
   "errorWhileImporting": "Kesalahan saat mengimpor",
   "errorWhileImportingContent": "Terjadi kesalahan saat mengimpor berkas",
+  "noteNotFound": "Catatan “{path}” tidak ditemukan.",
+  "@noteNotFound": {
+    "placeholders": {
+      "path": {
+        "type": "String",
+        "example": "Notes/Meeting.bfly"
+      }
+    }
+  },
   "showDetails": "Tampilkan detail",
   "hideDetails": "Sembunyikan detail",
   "error": "Kesalahan",
@@ -609,16 +618,16 @@
   "addConnection": "Tambah koneksi",
   "connections": "Koneksi",
   "noConnections": "Tidak ada koneksi",
-  "url": "Jaringan",
+  "url": "URL",
   "@url": {
     "description": "URL field"
   },
-  "webDavUrlDescription": "Copy the full WebDAV address from your storage provider. For Nextcloud, open Files settings and copy the WebDAV URL.\n\nExample: https://cloud.example.com/remote.php/dav/files/USERNAME/",
-  "connectionUsernameDescription": "Enter the login name for your WebDAV account. For a Nextcloud URL ending in /files/USERNAME/, use the value shown in place of USERNAME.",
-  "connectionPasswordDescription": "Use your WebDAV password or an app password from your provider. For Nextcloud, open Personal settings → Security, create an app password named Butterfly, and paste it here.",
-  "connectionSyncRootDescription": "Keep the entire documents directory available offline, including its subfolders. For example, enable this to access all your notes without an internet connection.",
-  "deleteConnection": "Delete connection",
-  "deleteConnectionDescription": "Remove the connection \"{name}\" from Butterfly? Files stored in this connection will not be deleted.",
+  "webDavUrlDescription": "Salin alamat WebDAV lengkap dari penyedia penyimpanan Anda. Di Nextcloud, buka pengaturan Berkas lalu salin URL WebDAV.\n\nContoh: https://cloud.example.com/remote.php/dav/files/USERNAME/",
+  "connectionUsernameDescription": "Masukkan nama pengguna akun WebDAV Anda. Jika URL Nextcloud diakhiri dengan /files/USERNAME/, gunakan nilai yang tertera di posisi USERNAME.",
+  "connectionPasswordDescription": "Gunakan kata sandi WebDAV atau kata sandi aplikasi dari penyedia Anda. Di Nextcloud, buka Pengaturan pribadi → Keamanan, buat kata sandi aplikasi bernama Butterfly, lalu tempelkan di sini.",
+  "connectionSyncRootDescription": "Sediakan seluruh direktori dokumen beserta subfoldernya secara luring agar semua catatan dapat diakses tanpa internet.",
+  "deleteConnection": "Hapus koneksi",
+  "deleteConnectionDescription": "Hapus koneksi “{name}” dari Butterfly? Berkas yang tersimpan di sana tidak akan dihapus.",
   "@deleteConnectionDescription": {
     "placeholders": {
       "name": {
@@ -628,25 +637,28 @@
   },
   "connect": "Hubungkan",
   "username": "Nama pengguna",
+  "encryptedArchive": "Arsip ZIP terenkripsi",
+  "incorrectPassword": "Kata sandi salah. Coba lagi.",
+  "incorrectArchivePassword": "Kata sandi ZIP salah. Coba lagi.",
   "password": "Kata sandi",
-  "authenticationPassword": "Authentication password",
-  "documentEncryptionPassword": "Document encryption password",
-  "documentEncryptionPasswordDescription": "Choose a separate password to encrypt documents created in this connection. Use the same password on your other devices to open them. Leave empty to keep new documents unencrypted.\n\nExample: use a passphrase you can keep in your password manager.",
-  "documentEncryptionEnabled": "Document encryption enabled",
-  "reauthenticate": "Reauthenticate",
-  "addDocumentEncryptionPassword": "Add document encryption password",
-  "changeDocumentEncryptionPassword": "Change document encryption password",
+  "authenticationPassword": "Kata sandi autentikasi",
+  "documentEncryptionPassword": "Kata sandi enkripsi dokumen",
+  "documentEncryptionPasswordDescription": "Pilih kata sandi terpisah untuk mengenkripsi dokumen yang dibuat di koneksi ini. Gunakan kata sandi yang sama untuk membukanya di perangkat lain. Kosongkan jika dokumen baru tidak perlu dienkripsi.\n\nMisalnya, gunakan frasa sandi yang dapat disimpan di pengelola kata sandi.",
+  "documentEncryptionEnabled": "Enkripsi dokumen aktif",
+  "reauthenticate": "Masuk kembali",
+  "addDocumentEncryptionPassword": "Tambahkan kata sandi enkripsi dokumen",
+  "changeDocumentEncryptionPassword": "Ubah kata sandi enkripsi dokumen",
   "webNotSupported": "Web tidak didukung",
   "advanced": "Lanjutan",
-  "symmetric": "Symmetric",
-  "perSide": "Per side",
+  "symmetric": "Simetris",
+  "perSide": "Per sisi",
   "directory": "Direktori",
-  "connectionNameDescription": "Choose a name to recognize this connection in Butterfly. It does not rename any folders on your device or server.\n\nExample: Nextcloud.",
-  "connectionDirectoryDescription": "Choose a base folder inside your WebDAV storage, for example Butterfly. Notes are stored in its Documents subfolder by default. Change the subfolder names under Advanced.",
-  "localConnectionDirectoryDescription": "Choose a base folder on this device with the folder button, or enter its full path, for example /path/to/folder or C:\\path\\to\\folder. Notes are stored in its Documents subfolder by default. Change the subfolder names under Advanced.",
-  "connectionPathDescription": "Choose where to store this type of content. For example, Documents uses a subfolder of the base folder, . uses the base folder itself, and an empty value disables this type. You can also enter a full path. For a local connection without a base folder, each enabled type needs a full path.",
-  "connectionPathRequired": "Choose an absolute base folder, or use absolute paths for the enabled directory types",
-  "connectionAlreadyExists": "A connection with this name already exists. Choose another name",
+  "connectionNameDescription": "Pilih nama untuk mengenali koneksi ini di Butterfly. Nama folder pada perangkat atau server Anda tidak akan berubah.\n\nContoh: Nextcloud.",
+  "connectionDirectoryDescription": "Pilih folder dasar di penyimpanan WebDAV, misalnya Butterfly. Secara bawaan, catatan disimpan di subfolder Documents. Nama subfolder bisa diubah di pengaturan lanjutan.",
+  "localConnectionDirectoryDescription": "Pilih folder dasar di perangkat ini lewat tombol folder atau masukkan jalur lengkapnya, misalnya /path/to/folder atau C:\\path\\to\\folder. Secara bawaan, catatan disimpan di subfolder Documents. Nama subfolder bisa diubah di pengaturan lanjutan.",
+  "connectionPathDescription": "Pilih lokasi penyimpanan jenis konten ini. Documents memakai subfolder bernama sama, titik (.) memakai folder dasar, dan kolom kosong menonaktifkan jenis ini. Anda juga dapat memasukkan jalur lengkap. Untuk koneksi lokal tanpa folder dasar, setiap jenis yang aktif memerlukan jalur lengkap.",
+  "connectionPathRequired": "Gunakan jalur absolut untuk folder dasar atau untuk setiap direktori yang diaktifkan.",
+  "connectionAlreadyExists": "Nama koneksi ini sudah dipakai. Pilih nama lain.",
   "documentsDirectory": "Direktori dokumen",
   "templatesDirectory": "Direktori templat",
   "errorWhileCreatingConnection": "Kesalahan saat membuat koneksi",
@@ -656,9 +668,9 @@
   "@icon": {
     "description": "Icon property"
   },
-  "connectionIconDescription": "Optional URL of an image to use as the connection icon",
-  "chooseConnectionIcon": "Choose image",
-  "invalidConnectionIcon": "Choose a valid image file",
+  "connectionIconDescription": "URL gambar untuk ikon koneksi (opsional)",
+  "chooseConnectionIcon": "Pilih gambar",
+  "invalidConnectionIcon": "Pilih berkas gambar yang valid.",
   "update": "Perbarui",
   "@update": {
     "description": "Update action"
@@ -668,7 +680,7 @@
   "@stable": {
     "description": "Release channel"
   },
-  "nightly": "Nightly",
+  "nightly": "Versi nightly",
   "@nightly": {
     "description": "Release channel"
   },
@@ -676,39 +688,39 @@
   "checkForUpdatesWarning": "Memeriksa pembaruan akan terhubung ke situs web Butterfly untuk mendapatkan informasi.",
   "usingLatestStable": "Anda menggunakan versi stabil terbaru",
   "usingLatestNightly": "Anda menggunakan versi nightly terbaru",
-  "copySystemInfo": "Copy system information",
-  "reportBug": "Report a bug",
-  "bugReportPreview": "Review these details and remove private information from the logs. Included details will be sent in the URL to Linwood and GitHub.",
-  "withoutSystemInfo": "Open without details",
-  "includeSystemInfo": "Include details",
+  "copySystemInfo": "Salin informasi sistem",
+  "reportBug": "Laporkan bug",
+  "bugReportPreview": "Periksa detail ini dan hapus informasi pribadi dari log. Detail yang disertakan akan dikirim dalam URL ke Linwood dan GitHub.",
+  "withoutSystemInfo": "Buka tanpa detail",
+  "includeSystemInfo": "Sertakan detail",
   "currentVersion": "Versi saat ini",
   "updateNow": "Perbarui sekarang",
   "shape": "Bentuk",
   "@shape": {
     "description": "Shape tool"
   },
-  "table": "Table",
+  "table": "Tabel",
   "@table": {
     "description": "Table tool and element"
   },
-  "rows": "Rows",
-  "columns": "Columns",
-  "row": "Row",
-  "column": "Column",
-  "insertRowBefore": "Insert row before",
-  "insertRowAfter": "Insert row after",
-  "insertColumnBefore": "Insert column before",
-  "insertColumnAfter": "Insert column after",
-  "deleteRow": "Delete row",
-  "deleteColumn": "Delete column",
-  "cellColor": "Cell color",
-  "cellBorders": "Cell borders",
-  "cellBorder": "Cell border",
-  "horizontalBorder": "Horizontal border",
-  "verticalBorder": "Vertical border",
-  "rowHeight": "Row height",
-  "columnWidth": "Column width",
-  "border": "Border",
+  "rows": "Baris",
+  "columns": "Kolom",
+  "row": "Baris",
+  "column": "Kolom",
+  "insertRowBefore": "Sisipkan baris di atas",
+  "insertRowAfter": "Sisipkan baris di bawah",
+  "insertColumnBefore": "Sisipkan kolom di kiri",
+  "insertColumnAfter": "Sisipkan kolom di kanan",
+  "deleteRow": "Hapus baris",
+  "deleteColumn": "Hapus kolom",
+  "cellColor": "Warna sel",
+  "cellBorders": "Garis tepi sel",
+  "cellBorder": "Garis tepi sel",
+  "horizontalBorder": "Garis tepi mendatar",
+  "verticalBorder": "Garis tepi vertikal",
+  "rowHeight": "Tinggi baris",
+  "columnWidth": "Lebar kolom",
+  "border": "Garis tepi",
   "circle": "Lingkaran",
   "@circle": {
     "description": "Shape type"
@@ -730,7 +742,7 @@
   "topRight": "Kanan atas",
   "bottomLeft": "Kiri bawah",
   "bottomRight": "Kanan bawah",
-  "zoomPosition": "Camera controls position",
+  "zoomPosition": "Posisi kontrol kamera",
   "@zoomPosition": {
     "description": "Choose where the zoom controls appear"
   },
@@ -750,7 +762,7 @@
     "description": "Conflict status"
   },
   "keepLocal": "Simpan lokal",
-  "keepConnection": "Simpan koneksi",
+  "keepConnection": "Simpan versi server",
   "keepBoth": "Simpan keduanya",
   "forAll": "Untuk semua",
   "fileConflict": "{file} di {connection} memiliki konflik",
@@ -766,35 +778,35 @@
       }
     }
   },
-  "offline": "Offline",
+  "offline": "Luring",
   "@offline": {
     "description": "Offline status"
   },
-  "localLatest": "Lokal terbaru",
-  "connectionLatest": "Koneksi terbaru",
+  "localLatest": "Versi lokal lebih baru",
+  "connectionLatest": "Versi server lebih baru",
   "path": "Jalur",
   "@path": {
     "description": "Path property"
   },
   "folderSynced": "Folder tersinkron",
-  "syncRootDirectory": "Direktori akar sinkronisasi",
-  "stylus": "Stylus",
-  "penOnlyInput": "Stylus only input",
+  "syncRootDirectory": "Sinkronkan direktori akar",
+  "stylus": "Pena digital",
+  "penOnlyInput": "Hanya pena digital",
   "@penOnlyInput": {
     "description": "Setting to enable stylus only input mode"
   },
-  "penOnlyInputAutoDescription": "Automatically enables stylus-only mode when a stylus is detected. This setting only lasts for the current session.",
-  "penOnlyInputOnDescription": "Selalu tolak masukan sentuh dan mouse, hanya terima masukan stylus.",
-  "penOnlyInputOffDescription": "Terima semua jenis masukan termasuk sentuh, mouse, dan stylus.",
+  "penOnlyInputAutoDescription": "Saat pena digital terdeteksi, hanya masukan pena yang diterima hingga sesi ini berakhir.",
+  "penOnlyInputOnDescription": "Hanya terima masukan pena digital dan abaikan sentuhan serta tetikus.",
+  "penOnlyInputOffDescription": "Terima semua masukan, termasuk sentuhan, tetikus, dan pena digital.",
   "automatic": "Otomatis",
   "alwaysOn": "Selalu aktif",
   "alwaysOff": "Selalu mati",
-  "showPenOnlyToggle": "Show stylus only toggle",
+  "showPenOnlyToggle": "Tampilkan sakelar “Hanya pena digital”",
   "@showPenOnlyToggle": {
     "description": "Setting to show stylus only toggle button when stylus is detected"
   },
   "inputGestures": "Gestur masukan",
-  "inputGesturesDescription": "Lets you move and zoom the canvas with touch gestures, even while a drawing tool is selected.",
+  "inputGesturesDescription": "Geser dan perbesar atau perkecil kanvas dengan gestur sentuh meski alat gambar dipilih.",
   "nativeTitleBar": "Bilah judul asli",
   "mode": "Mode",
   "syncMode": "Mode sinkronisasi",
@@ -803,21 +815,21 @@
   "@always": {
     "description": "Frequency"
   },
-  "noMobile": "Tanpa seluler",
-  "syncModeAlwaysDescription": "Syncs remote files automatically whenever they change.",
-  "syncModeNoMobileDescription": "Syncs automatically except on mobile devices, which can reduce mobile data usage.",
+  "noMobile": "Tanpa data seluler",
+  "syncModeAlwaysDescription": "Otomatis menyinkronkan berkas di server saat ada perubahan.",
+  "syncModeNoMobileDescription": "Menyinkronkan secara otomatis kecuali saat menggunakan data seluler.",
   "manual": "Manual",
   "@manual": {
     "description": "Manual mode"
   },
-  "syncModeManualDescription": "Only syncs when you start it yourself.",
+  "syncModeManualDescription": "Sinkronisasi hanya berjalan saat Anda memulainya.",
   "search": "Cari",
-  "searchDocument": "Search this document",
-  "searchDocumentHelp": "Find pages, text, areas, waypoints, and tools.",
-  "searchNoResults": "No results found",
-  "searchNoResultsHelp": "Try a different word or phrase.",
-  "searchFailed": "Search couldn't be completed",
-  "searchFailedHelp": "Try searching again.",
+  "searchDocument": "Cari di dokumen ini",
+  "searchDocumentHelp": "Cari halaman, teks, area, titik arah, dan alat.",
+  "searchNoResults": "Tidak ada hasil",
+  "searchNoResultsHelp": "Coba kata atau frasa lain.",
+  "searchFailed": "Pencarian gagal diselesaikan",
+  "searchFailedHelp": "Coba cari lagi.",
   "@search": {
     "description": "Search action"
   },
@@ -837,7 +849,7 @@
   "@element": {
     "description": "Element object"
   },
-  "painter": "Pelukis",
+  "painter": "Alat gambar",
   "@painter": {
     "description": "Painter object"
   },
@@ -850,8 +862,8 @@
     "description": "Note object"
   },
   "packs": "Paket",
-  "textures": "Textures",
-  "fonts": "Fonts",
+  "textures": "Tekstur",
+  "fonts": "Fon",
   "@packs": {
     "description": "Asset pack"
   },
@@ -878,7 +890,7 @@
   "@inputs": {
     "description": "Input settings"
   },
-  "mouse": "Mouse",
+  "mouse": "Tetikus",
   "@mouse": {
     "description": "Input device"
   },
@@ -886,13 +898,13 @@
   "@touch": {
     "description": "Input device"
   },
-  "keyboard": "Keyboard",
+  "keyboard": "Papan ketik",
   "@keyboard": {
     "description": "Input device"
   },
   "shortcuts": "Pintasan",
-  "repeatedTapShortcuts": "Double and triple taps",
-  "repeatedTapShortcutsDescription": "Assigning any shortcut in this section can delay normal taps and the start of drawing for its matching input while Butterfly checks for more taps. Moving far enough resumes normal input without waiting for the tap timeout. Set both double- and triple-tap shortcuts for that input to None to remove this delay.",
+  "repeatedTapShortcuts": "Ketuk dua dan tiga kali",
+  "repeatedTapShortcutsDescription": "Jika Anda menetapkan pintasan di sini, ketukan biasa dan awal menggambar pada masukan itu bisa tertunda saat Butterfly menunggu ketukan berikutnya. Gerakan yang cukup jauh langsung mengakhiri waktu tunggu. Agar tidak ada jeda, pilih “Tidak ada” untuk pintasan ketuk dua dan tiga kali pada masukan itu.",
   "middle": "Tengah",
   "@middle": {
     "description": "Mouse button"
@@ -971,7 +983,7 @@
   "components": "Komponen",
   "waypoint": "Titik arah",
   "actions": "Tindakan",
-  "painters": "Pelukis",
+  "painters": "Alat gambar",
   "breakingChangesTitle": "Perubahan yang merusak kompatibilitas",
   "breakingChangesMessage": "Ada perubahan yang merusak kompatibilitas dalam versi ini. Harap baca catatan perubahan sebelum memperbarui. Versi berkas saat ini adalah {version}, versi baru adalah {newVersion}.",
   "@breakingChangesMessage": {
@@ -993,16 +1005,16 @@
   "paragraph": "Paragraf",
   "fontFamily": "Keluarga font",
   "smoothing": "Penghalusan",
-  "streamline": "Streamline",
+  "streamline": "Stabilisasi goresan",
   "presentation": "Presentasi",
-  "simple": "Simple",
-  "createPresentation": "Create presentation",
-  "addSlide": "Add new slide",
-  "updateSlide": "Update slide",
-  "deleteSlide": "Delete slide",
-  "transitionDuration": "Transition duration",
-  "transitionDurationDescription": "How long the camera takes to move to the next slide. On the last slide, this is used when you add a new one.",
-  "transitionDurationValue": "{seconds}s transition",
+  "simple": "Sederhana",
+  "createPresentation": "Buat presentasi",
+  "addSlide": "Tambah salindia baru",
+  "updateSlide": "Perbarui salindia",
+  "deleteSlide": "Hapus salindia",
+  "transitionDuration": "Durasi transisi",
+  "transitionDurationDescription": "Waktu untuk beralih ke salindia berikutnya. Pada salindia terakhir, durasi ini digunakan saat Anda menambah salindia baru.",
+  "transitionDurationValue": "Transisi {seconds} dtk",
   "@transitionDurationValue": {
     "placeholders": {
       "seconds": {
@@ -1010,13 +1022,13 @@
       }
     }
   },
-  "configureKeyframe": "Configure keyframe",
-  "addKeyframe": "Add keyframe here",
-  "updateKeyframe": "Update from current camera",
-  "deleteKeyframe": "Delete keyframe",
-  "markAsSlide": "Mark as slide",
-  "removeSlideMarker": "Remove slide marker",
-  "frameValue": "Frame {frame}",
+  "configureKeyframe": "Atur bingkai kunci",
+  "addKeyframe": "Tambah bingkai kunci di sini",
+  "updateKeyframe": "Perbarui dari tampilan kamera saat ini",
+  "deleteKeyframe": "Hapus bingkai kunci",
+  "markAsSlide": "Tandai sebagai salindia",
+  "removeSlideMarker": "Hapus penanda salindia",
+  "frameValue": "Bingkai {frame}",
   "@frameValue": {
     "placeholders": {
       "frame": {
@@ -1024,7 +1036,7 @@
       }
     }
   },
-  "keyframeAtFrame": "Keyframe · Frame {frame}",
+  "keyframeAtFrame": "Bingkai kunci · Bingkai {frame}",
   "@keyframeAtFrame": {
     "placeholders": {
       "frame": {
@@ -1032,7 +1044,7 @@
       }
     }
   },
-  "slideAtFrame": "Slide {slide} · Frame {frame}",
+  "slideAtFrame": "Salindia {slide} · Bingkai {frame}",
   "@slideAtFrame": {
     "placeholders": {
       "slide": {
@@ -1043,7 +1055,7 @@
       }
     }
   },
-  "slideOf": "Slide {current} of {total}",
+  "slideOf": "Salindia {current} dari {total}",
   "@slideOf": {
     "placeholders": {
       "current": {
@@ -1074,17 +1086,17 @@
   "@fps": {
     "description": "Frames per second"
   },
-  "breakpoint": "Breakpoint",
+  "breakpoint": "Titik henti",
   "presentationControls": "Kontrol presentasi",
-  "nextSlide": "Slide berikutnya",
+  "nextSlide": "Salindia berikutnya",
   "nextSlideDescription": "Geser ke kanan atau tekan tombol panah kanan untuk membuka slide berikutnya",
-  "previousSlide": "Slide sebelumnya",
+  "previousSlide": "Salindia sebelumnya",
   "previousSlideDescription": "Geser ke kiri atau tekan tombol panah kiri untuk membuka slide sebelumnya",
   "exitPresentation": "Keluar dari presentasi",
   "exitPresentationDescription": "Tekan tombol escape atau geser ke bawah untuk keluar dari presentasi",
   "pausePresentation": "Jeda presentasi",
   "pausePresentationDescription": "Ketuk layar atau tekan bilah spasi untuk menjeda atau melanjutkan presentasi",
-  "keyframe": "Keyframe",
+  "keyframe": "Bingkai kunci",
   "endOfPresentation": "Anda telah mencapai akhir presentasi",
   "startOfPresentation": "Anda telah mencapai awal presentasi",
   "palettes": "Palet",
@@ -1113,7 +1125,7 @@
   "deleted": "Dihapus",
   "emphasis": "Penekanan",
   "listBullet": "Daftar berpoin",
-  "strong": "Kuat",
+  "strong": "Tebal",
   "@strong": {
     "description": "Strong emphasis"
   },
@@ -1127,6 +1139,7 @@
     "description": "Files list"
   },
   "sortBy": "Urutkan berdasarkan",
+  "sortByName": "Urutkan berdasarkan nama",
   "location": "Lokasi",
   "whatsNew": "Apa yang baru?",
   "unstar": "Hapus bintang",
@@ -1150,12 +1163,12 @@
   },
   "onlyOnUpdates": "Hanya saat pembaruan",
   "visibility": "Visibilitas",
-  "captureThumbnail": "Ambil thumbnail",
-  "autoThumbnail": "Update thumbnail on close",
-  "autoThumbnailDescription": "Capture the last active page when you close this document. Manually capturing a thumbnail turns this off.",
-  "automaticThumbnailFraming": "Automatic thumbnail framing",
-  "wholePageContent": "Whole page content",
-  "lastViewport": "Last viewport",
+  "captureThumbnail": "Ambil gambar mini",
+  "autoThumbnail": "Perbarui gambar mini saat ditutup",
+  "autoThumbnailDescription": "Ambil gambar halaman aktif terakhir saat dokumen ditutup. Membuat gambar mini secara manual menonaktifkan fitur ini.",
+  "automaticThumbnailFraming": "Pembingkaian gambar mini otomatis",
+  "wholePageContent": "Seluruh isi halaman",
+  "lastViewport": "Tampilan terakhir",
   "capturedThumbnail": "Thumbnail berhasil diambil",
   "chooseLabelMode": "Pilih mode label",
   "foreground": "Latar depan",
@@ -1178,10 +1191,10 @@
   "bringForward": "Bawa maju",
   "sendBackward": "Kirim mundur",
   "rotation": "Rotasi",
-  "rotationStep": "Rotation step",
-  "zoomStep": "Zoom step",
-  "zoomStepDescription": "Amount used by the zoom in and zoom out keyboard shortcuts. Continuous zoom gestures use their own sensitivity setting.",
-  "direction": "Direction",
+  "rotationStep": "Langkah rotasi",
+  "zoomStep": "Langkah zum",
+  "zoomStepDescription": "Perubahan zum tiap kali pintasan perbesar atau perkecil digunakan. Sensitivitas gestur zum kontinu diatur terpisah.",
+  "direction": "Arah",
   "onlyAvailableLargerScreen": "Hanya tersedia di layar yang lebih besar",
   "toolbarPosition": "Posisi bilah alat",
   "@toolbarPosition": {
@@ -1191,8 +1204,8 @@
   "@rotate": {
     "description": "Rotate action"
   },
-  "rotateLeft": "Rotate left",
-  "rotateRight": "Rotate right",
+  "rotateLeft": "Putar ke kiri",
+  "rotateRight": "Putar ke kanan",
   "spacer": "Spasi",
   "@spacer": {
     "description": "Spacer element"
@@ -1216,10 +1229,10 @@
   "ascending": "Naik",
   "descending": "Turun",
   "imageScale": "Skala gambar",
-  "pdfScale": "PDF scale",
-  "svgScale": "SVG scale",
-  "noImageSelected": "No image selected",
-  "noSvgSelected": "No SVG selected",
+  "pdfScale": "Skala PDF",
+  "svgScale": "Skala SVG",
+  "noImageSelected": "Belum ada gambar yang dipilih",
+  "noSvgSelected": "Belum ada SVG yang dipilih",
   "select": "Pilih",
   "@select": {
     "description": "Select action"
@@ -1263,20 +1276,20 @@
   "@collaboration": {
     "description": "Allow multiple people to edit the same note together"
   },
-  "collaborationOptions": "Collaboration options",
-  "collaborationOptionsDescription": "Choose the default options for new collaboration sessions.",
-  "saveForCurrentSession": "Save for this session",
-  "saveAsDefault": "Save as default",
-  "syncToolbar": "Sync toolbar",
-  "syncToolbarDescription": "Keep the toolbar in sync with other collaborators.",
-  "syncCurrentPage": "Sync current page",
-  "syncCurrentPageDescription": "Switch pages together so everyone stays on the same page.",
-  "syncCurrentArea": "Sync current area",
-  "syncCurrentAreaDescription": "Switch areas together so everyone stays in the same area. Requires syncing the current page.",
-  "showCursor": "Show collaborator cursors",
-  "showCursorDescription": "See where other collaborators are pointing on the canvas.",
-  "showTemporary": "Show live previews",
-  "showTemporaryDescription": "See other collaborators' strokes and edits as they work, before they finish. Can impact performance on slower devices or connections.",
+  "collaborationOptions": "Opsi kolaborasi",
+  "collaborationOptionsDescription": "Pilih opsi bawaan untuk sesi kolaborasi baru.",
+  "saveForCurrentSession": "Simpan untuk sesi ini",
+  "saveAsDefault": "Simpan sebagai bawaan",
+  "syncToolbar": "Sinkronkan bilah alat",
+  "syncToolbarDescription": "Selaraskan bilah alat dengan peserta lain.",
+  "syncCurrentPage": "Sinkronkan halaman saat ini",
+  "syncCurrentPageDescription": "Beralih halaman bersama agar semua peserta melihat halaman yang sama.",
+  "syncCurrentArea": "Sinkronkan area saat ini",
+  "syncCurrentAreaDescription": "Beralih area bersama agar semua peserta melihat area yang sama. Halaman saat ini harus disinkronkan.",
+  "showCursor": "Tampilkan kursor peserta lain",
+  "showCursorDescription": "Lihat posisi penunjuk peserta lain di kanvas.",
+  "showTemporary": "Tampilkan pratinjau langsung",
+  "showTemporaryDescription": "Lihat goresan dan suntingan peserta lain saat mereka bekerja. Kinerja dapat menurun pada perangkat atau koneksi yang lambat.",
   "webRtc": "WebRTC",
   "webSocket": "WebSocket",
   "iceServer": "Server ICE",
@@ -1379,19 +1392,19 @@
     }
   },
   "continueAnyway": "Tetap lanjutkan",
-  "zoomControl": "Camera controls",
+  "zoomControl": "Kontrol kamera",
   "@zoomControl": {
     "description": "Show zoom controls in the canvas view"
   },
-  "showThumbnails": "Tampilkan thumbnail",
+  "showThumbnails": "Tampilkan gambar mini",
   "@showThumbnails": {
     "description": "Show thumbnails for notes in the file list"
   },
-  "showNavigatorPreviews": "Show navigator previews",
+  "showNavigatorPreviews": "Tampilkan pratinjau di navigator",
   "@showNavigatorPreviews": {
     "description": "Show cached preview thumbnails in the areas and pages navigators"
   },
-  "showNavigatorPreviewsDescription": "Show cached preview thumbnails in the areas and pages navigators",
+  "showNavigatorPreviewsDescription": "Tampilkan gambar mini dari tembolok di navigator area dan halaman.",
   "highContrast": "Kontras tinggi",
   "@highContrast": {
     "description": "Use stronger contrast in the app theme"
@@ -1480,8 +1493,8 @@
   "homeScreen": "Layar beranda",
   "lastNote": "Catatan terakhir",
   "newNote": "Catatan baru",
-  "moveToLayer": "Move to layer",
-  "createLayer": "Create layer",
+  "moveToLayer": "Pindahkan ke lapisan",
+  "createLayer": "Buat lapisan",
   "merge": "Gabungkan",
   "@merge": {
     "description": "Merge action"
@@ -1517,9 +1530,9 @@
   "normalDescription": "Menyeimbangkan kualitas dan performa. Memanggang gambar yang mencakup 1,5 kali area yang terlihat, sehingga transisi saat menggulir menjadi lebih halus.",
   "high": "Tinggi",
   "highDescription": "Memaksimalkan kualitas dengan mengorbankan performa. Memanggang gambar yang mencakup 2 kali area yang terlihat, memastikan rendering mulus bahkan saat menggulir atau memperbesar dengan cepat.",
-  "extendedSliderRange": "Extended range",
-  "imageCacheSize": "Image cache size",
-  "imageCacheSizeDescription": "Limits the memory used to cache images per document. A larger cache can make scrolling smoother. Automatic uses the device’s RAM to choose a limit.",
+  "extendedSliderRange": "Rentang diperluas",
+  "imageCacheSize": "Ukuran tembolok gambar",
+  "imageCacheSizeDescription": "Batasi memori tembolok gambar tiap dokumen. Tembolok yang lebih besar dapat memperlancar pengguliran. Mode otomatis menentukan batas berdasarkan RAM perangkat.",
   "renderResolution": "Resolusi render",
   "translate": "Terjemahkan",
   "@translate": {
@@ -1540,18 +1553,18 @@
     "description": "Action property"
   },
   "svgText": "Teks SVG",
-  "offset": "Offset",
+  "offset": "Pergeseran",
   "@offset": {
     "description": "Offset property"
   },
-  "end": "End",
-  "radius": "Radius",
-  "focalPoint": "Focal point",
-  "useOffCenterStartPoint": "Use an off-center start point",
-  "focal": "Focal",
-  "focalRadius": "Focal radius",
-  "colorStops": "Color stops",
-  "addStop": "Add stop",
+  "end": "Akhir",
+  "radius": "Jari-jari",
+  "focalPoint": "Titik fokus",
+  "useOffCenterStartPoint": "Mulai di luar titik pusat",
+  "focal": "Fokus",
+  "focalRadius": "Jari-jari fokus",
+  "colorStops": "Titik warna",
+  "addStop": "Tambah titik warna",
   "positionDependent": "Bergantung pada posisi",
   "flipHorizontal": "Balik horizontal",
   "flipVertical": "Balik vertikal",
@@ -1559,7 +1572,7 @@
   "moveOnGesture": "Pindah saat gestur",
   "exportAllFiles": "Ekspor semua berkas",
   "restoreSettingsFromFile": "Pulihkan pengaturan dari berkas",
-  "resetAllSettings": "Reset all settings",
+  "resetAllSettings": "Atur ulang semua pengaturan",
   "exportSettingsToFile": "Ekspor pengaturan ke berkas",
   "barcode": "Kode batang",
   "@barcode": {
@@ -1581,7 +1594,7 @@
   "moveLeft": "Pindah ke kiri",
   "moveRight": "Pindah ke kanan",
   "bundledPacks": "Paket yang disertakan",
-  "component": "Component",
+  "component": "Komponen",
   "@component": {
     "description": "Component object"
   },
@@ -1592,18 +1605,18 @@
   "packagedFile": "Berkas terpaket",
   "rawFile": "Berkas mentah",
   "webSocketDescription": "Perangkat Anda menjadi host server, sehingga kolaborator hanya dapat bergabung melalui jaringan yang sama atau dari mana saja jika Anda meneruskan port di router.",
-  "swampDescription": "Pesan Anda dirutekan melalui server relai aman dengan enkripsi end-to-end. Alamat server swamp diperlukan untuk membuat sesi.",
-  "swampAccessToken": "Swamp access token",
-  "swampTokenRequired": "Swamp access token required",
-  "swampRememberToken": "Remember token for this server",
-  "swampTokenStorageFailed": "Could not update the saved Swamp access token.",
+  "swampDescription": "Pesan Anda dikirim melalui server relai yang aman dengan enkripsi ujung ke ujung. Untuk membuat sesi, Anda memerlukan alamat server Swamp.",
+  "swampAccessToken": "Token akses Swamp",
+  "swampTokenRequired": "Token akses Swamp diperlukan",
+  "swampRememberToken": "Ingat token untuk server ini",
+  "swampTokenStorageFailed": "Token akses Swamp yang tersimpan tidak dapat diperbarui.",
   "createRawNote": "Buat catatan mentah",
   "polygon": "Poligon",
   "@polygon": {
     "description": "Polygon shape"
   },
-  "finishShape": "Selesaikan bentuk",
-  "submit": "Kirim",
+  "finishShape": "Tutup bentuk",
+  "submit": "Konfirmasi tanpa menutup bentuk",
   "@submit": {
     "description": "Submit action"
   },
@@ -1615,9 +1628,9 @@
   "@ignorePressure": {
     "description": "Choose how stylus pressure is handled"
   },
-  "ignoreFirstPressureDescription": "Ignores the first pressure reading, which can be inaccurate on some styluses.",
-  "ignorePressureNeverDescription": "Uses every pressure reading from the stylus.",
-  "ignorePressureAlwaysDescription": "Ignores pressure and treats the stylus as fully pressed.",
+  "ignoreFirstPressureDescription": "Abaikan pembacaan tekanan pertama yang mungkin tidak akurat pada beberapa pena digital.",
+  "ignorePressureNeverDescription": "Gunakan semua pembacaan tekanan pena digital.",
+  "ignorePressureAlwaysDescription": "Abaikan tekanan terukur dan selalu gunakan tekanan penuh.",
   "temporary": "Sementara",
   "simpleToolbarVisibility": "Visibilitas bilah alat sederhana",
   "@simpleToolbarVisibility": {
@@ -1675,11 +1688,11 @@
   "exportAsPdfShortcut": "Ekspor sebagai PDF",
   "exportAsSvgShortcut": "Ekspor sebagai SVG",
   "changePathShortcut": "Ubah jalur",
-  "fullScreenShortcut": "Full screen",
+  "fullScreenShortcut": "Layar penuh",
   "doublePressAction": "Tindakan tekan dua kali",
   "triplePressAction": "Tindakan tekan tiga kali",
-  "twoFingerTap": "Two-finger tap",
-  "threeFingerTap": "Three-finger tap",
+  "twoFingerTap": "Ketuk dengan dua jari",
+  "threeFingerTap": "Ketuk dengan tiga jari",
   "longPress": "Tekan lama",
   "toolNumber": "Alat {number}",
   "@toolNumber": {
@@ -1692,23 +1705,23 @@
   "holdShortcuts": "Pintasan tahan",
   "holdShortcutsDescription": "Tahan tombol untuk sementara beralih ke alat lain. Melepas tombol akan kembali ke alat sebelumnya.",
   "key": "Tombol",
-  "bringMovedElementsToFront": "Bring moved elements to front",
-  "addTool": "Add tool",
-  "nextPage": "Next page",
-  "previousPage": "Previous page",
-  "persistenceDocumentStates": "Persistent document states",
-  "persistentStatesEnabled": "Enable persistent document states",
-  "persistentStateCurrentPage": "Current page",
-  "persistentStateViewport": "Viewport position and zoom",
-  "persistentStateSelectedTool": "Selected tool",
-  "persistentStateMaxRecords": "Maximum stored records",
-  "persistentStateDeleteOlderThanDays": "Delete records older than days",
-  "persistentStateCleanup": "Clean up stored states",
-  "persistentStateCleanupDescription": "Delete records older than the limits above",
-  "persistentStateCleanupInProgress": "Cleaning up...",
-  "persistentStateDefaultLocks": "Default locks",
-  "persistentStateDefaultLocksDescription": "Apply these locks when a document has no saved state",
-  "persistentStateCleanupFeedback": "{locations, plural, =1{Cleaned up 1 storage location} other{Cleaned up {locations} storage locations}}; {records, plural, =1{removed 1 record} other{removed {records} records}}.",
+  "bringMovedElementsToFront": "Bawa elemen yang dipindahkan ke depan",
+  "addTool": "Tambah alat",
+  "nextPage": "Halaman berikutnya",
+  "previousPage": "Halaman sebelumnya",
+  "persistenceDocumentStates": "Penyimpanan status dokumen",
+  "persistentStatesEnabled": "Aktifkan penyimpanan status dokumen",
+  "persistentStateCurrentPage": "Halaman saat ini",
+  "persistentStateViewport": "Posisi tampilan dan zum",
+  "persistentStateSelectedTool": "Alat terpilih",
+  "persistentStateMaxRecords": "Jumlah maksimum rekaman tersimpan",
+  "persistentStateDeleteOlderThanDays": "Hapus rekaman yang berusia lebih dari (hari)",
+  "persistentStateCleanup": "Bersihkan status tersimpan",
+  "persistentStateCleanupDescription": "Hapus rekaman yang melebihi batas di atas",
+  "persistentStateCleanupInProgress": "Membersihkan…",
+  "persistentStateDefaultLocks": "Kunci bawaan",
+  "persistentStateDefaultLocksDescription": "Terapkan kunci ini jika dokumen belum memiliki status tersimpan.",
+  "persistentStateCleanupFeedback": "{locations, plural, =1{1 lokasi penyimpanan dibersihkan} other{{locations} lokasi penyimpanan dibersihkan}} · {records, plural, =1{1 rekaman dihapus} other{{records} rekaman dihapus}}",
   "@persistentStateCleanupFeedback": {
     "placeholders": {
       "locations": {
@@ -1719,102 +1732,103 @@
       }
     }
   },
-  "autosaveEnabledDescription": "Saves changes automatically as you work.",
-  "autosaveDelayedDescription": "Saves changes automatically after the selected delay.",
-  "autosaveShowButtonDescription": "Saves automatically and also keeps the save button visible.",
-  "autosaveDisabledDescription": "Only saves when you use the save command.",
-  "hideCursorWhileDrawingDescription": "Hides the mouse pointer while you draw, so it does not cover your stroke.",
-  "onStartupHomeScreenDescription": "Opens the home screen when Butterfly starts.",
-  "onStartupLastNoteDescription": "Reopens your most recently used note when Butterfly starts.",
-  "onStartupNewNoteDescription": "Creates a new note when Butterfly starts.",
-  "floatingEditor": "Floating editor",
-  "floatingEditorDescription": "Floats the editor controls over the canvas on wide screens.",
-  "smoothNavigationDescription": "Makes panning and zooming feel smoother by simplifying the canvas while it is moving.",
-  "edgePanAreaSwitchingDescription": "Switches to a neighboring area when you pan near the edge of the canvas.",
-  "collaborationDescription": "Allows multiple people to edit the same note together in real time.",
-  "verbose": "Verbose",
-  "showVerboseLogsDescription": "Includes detailed diagnostic messages in the log view and console. These messages can help when troubleshooting a problem.",
-  "bringMovedElementsToFrontDescription": "Places an element above overlapping elements after you move it.",
-  "persistenceDocumentStatesDescription": "Controls which parts of your workspace Butterfly remembers for each note, such as the current page, zoom, and selected tool.",
-  "persistentStatesEnabledDescription": "Store document state information between app sessions",
-  "persistentStateCurrentPageDescription": "Remember the current page when reopening a file",
-  "persistentStateViewportDescription": "Remember the viewport position, zoom and rotation for each page",
-  "persistentStateSelectedToolDescription": "Remember the selected tool when reopening a file",
-  "persistentStateLocksDescription": "Remember lock settings when reopening a file",
-  "persistentStateNavigatorDescription": "Remember the navigator state when reopening a file",
-  "persistentStateLayersDescription": "Remember the layer panel state when reopening a file",
-  "persistentStateAreasDescription": "Remember the area panel state when reopening a file",
-  "persistentStateAutoThumbnail": "Automatic thumbnails",
-  "persistentStateAutoThumbnailDescription": "Show the per-document switch and allow thumbnails to update when documents close",
-  "persistentStateMaxRecordsDescription": "Keep at most this many stored states per file",
-  "persistentStateDeleteOlderThanDaysDescription": "Delete stored states older than this many days",
-  "contentViewportDescription": "Limits how far you can pan away from the content of your note.",
-  "limitViewportPositiveDescription": "Keeps the canvas within the area to the right and below its starting point.",
-  "startInFullScreenDescription": "Opens Butterfly in full-screen mode when supported.",
-  "designDescription": "Changes the overall visual style of Butterfly without changing whether the app uses light or dark colors.",
-  "platformThemeDescription": "Lets you use the desktop or mobile layout instead of the layout Butterfly normally chooses for your device.",
-  "densityDescription": "Changes the spacing and size of interface elements. It does not change the size of your note content.",
-  "highContrastDescription": "Uses stronger color differences to make controls and text easier to distinguish.",
-  "nativeTitleBarDescription": "Uses your operating system's standard window title bar instead of Butterfly's custom title bar.",
-  "propertiesDescription": "Chooses where the panel for editing the selected tool or element appears.",
-  "navigationRailDescription": "Shows a permanent navigation bar on wide screens for quicker access to app sections.",
-  "optionsPanelPositionDescription": "Chooses whether tool options appear above or below the canvas.",
-  "simpleToolbarVisibilityDescription": "Controls when the smaller, simplified toolbar appears while editing a note.",
-  "penOnlyInputDescription": "Prevents accidental marks from your hand or mouse by choosing when only stylus input can draw.",
-  "showPenOnlyToggleDescription": "Shows a quick stylus-only switch in the editor after Butterfly detects a stylus.",
-  "ignorePressureDescription": "Controls whether stylus pressure changes the stroke and works around inaccurate pressure readings from some styluses.",
-  "moveOnGestureDescription": "Lets multi-touch gestures move the canvas instead of interacting with note content.",
-  "spreadPagesDescription": "Splits multi-page imports across separate note pages instead of placing everything on one page.",
-  "shear": "Shear",
-  "resetRotation": "Reset rotation",
-  "temporaryOnMobile": "Temporary on mobile",
-  "cameraControlsVisibilityDescription": "Show zoom and rotation controls temporarily on mobile, hide them, show them temporarily on all devices, or always show them. Temporary controls fade out after 5 seconds without zooming, rotating or interacting with the controls.",
-  "zoomPanelControls": "Camera controls layout",
-  "zoomPanelControlsDescription": "Show sliders, text fields and buttons independently for zoom and rotation. Deselect all options to keep only the reset buttons.",
-  "zoomPanelFull": "Full (slider, text field and buttons)",
-  "zoomPanelSliderInput": "Slider and text field",
-  "zoomPanelSlider": "Slider",
-  "zoomPanelInputButtons": "Text field and buttons",
-  "zoomPanelInput": "Text field",
-  "zoomPanelButtons": "Buttons",
-  "zoomPanelResetOnly": "Reset only",
-  "rotationDisplay": "Rotation display",
-  "rotationDisplayDescription": "Choose when the rotation row appears above zoom. This does not change rotation gestures or shortcuts.",
-  "whenRotated": "When rotated",
-  "hidden": "Hidden",
-  "rotateCanvasByDragging": "Rotate canvas by dragging",
-  "proportionalResizing": "Proportional resizing",
-  "keepAspectRatio": "Keep aspect ratio",
-  "scaleStrokeWidths": "Scale stroke widths",
-  "currentView": "Current view",
-  "images": "Images",
-  "exportAs": "Export as",
-  "moreOptions": "More options",
-  "saveExportSelection": "Save current selection…",
-  "managePresets": "Manage presets…",
-  "addExport": "Add export",
-  "noExportItems": "Add pages or areas to export.",
-  "collapsePreview": "Collapse preview",
-  "expandPreview": "Expand preview",
-  "exportRegion": "Region",
-  "exportItems": "Export items",
-  "vectorAndPdf": "Vector & PDF",
-  "otherImages": "Other images",
-  "exportEncodingOptions": "Encoding options",
-  "pngCompression": "Compression",
-  "pngFastCompression": "Fastest",
-  "pngMaximumCompression": "Maximum",
-  "webpLossless": "Lossless compression",
-  "webpEncodingEffort": "Encoding effort",
-  "webpEncodingEffortDescription": "Higher effort takes longer and can produce smaller files.",
-  "webpTransparencyQuality": "Transparency quality",
-  "applySettingsToAll": "Apply settings to all",
-  "allPagesInNote": "All pages in note",
-  "allAreasOnPage": "All areas on current page",
-  "allAreasInNote": "All areas in note",
-  "iconExportSize": "ICO and CUR require a pixel width and height of at most 256. Reduce the size or render resolution.",
-  "pvrExportSize": "PVR requires a square image with power-of-two pixel dimensions, at least 8 × 8.",
-  "pdfExportSummary": "{count, plural, =1{1 page · One PDF} other{{count} pages · One PDF}}",
+  "webManualSaveDescription": "Simpan catatan lokal secara manual di aplikasi web. Penyimpanan otomatis dinonaktifkan karena proses penyimpanan dapat mengganggu penyuntingan sejenak.",
+  "autosaveEnabledDescription": "Otomatis menyimpan perubahan saat Anda bekerja.",
+  "autosaveDelayedDescription": "Otomatis menyimpan perubahan setelah jeda yang dipilih.",
+  "autosaveShowButtonDescription": "Menyimpan otomatis dan tetap menampilkan tombol simpan.",
+  "autosaveDisabledDescription": "Hanya menyimpan saat Anda menggunakan perintah simpan.",
+  "hideCursorWhileDrawingDescription": "Sembunyikan penunjuk tetikus saat menggambar agar tidak menutupi goresan.",
+  "onStartupHomeScreenDescription": "Buka beranda saat Butterfly dimulai.",
+  "onStartupLastNoteDescription": "Buka kembali catatan terakhir saat Butterfly dimulai.",
+  "onStartupNewNoteDescription": "Buat catatan baru saat Butterfly dimulai.",
+  "floatingEditor": "Penyunting mengambang",
+  "floatingEditorDescription": "Tampilkan kontrol penyunting mengambang di atas kanvas pada layar lebar.",
+  "smoothNavigationDescription": "Sederhanakan tampilan kanvas saat bergerak agar penggeseran dan zum lebih mulus.",
+  "edgePanAreaSwitchingDescription": "Beralih ke area sebelah saat Anda menggeser tampilan mendekati tepi kanvas.",
+  "collaborationDescription": "Beberapa orang dapat menyunting catatan yang sama secara bersamaan dan langsung melihat perubahannya.",
+  "verbose": "Terperinci",
+  "showVerboseLogsDescription": "Tampilkan pesan diagnostik terperinci di log dan konsol untuk membantu memecahkan masalah.",
+  "bringMovedElementsToFrontDescription": "Letakkan elemen yang baru dipindahkan di atas elemen yang tumpang tindih.",
+  "persistenceDocumentStatesDescription": "Pilih bagian ruang kerja yang diingat Butterfly untuk tiap catatan, seperti halaman saat ini, zum, dan alat terpilih.",
+  "persistentStatesEnabledDescription": "Simpan status dokumen antar sesi aplikasi",
+  "persistentStateCurrentPageDescription": "Ingat halaman saat ini ketika berkas dibuka kembali",
+  "persistentStateViewportDescription": "Ingat posisi tampilan, zum, dan rotasi tiap halaman",
+  "persistentStateSelectedToolDescription": "Ingat alat terpilih ketika berkas dibuka kembali",
+  "persistentStateLocksDescription": "Ingat pengaturan kunci ketika berkas dibuka kembali",
+  "persistentStateNavigatorDescription": "Ingat status navigator ketika berkas dibuka kembali",
+  "persistentStateLayersDescription": "Ingat status panel lapisan ketika berkas dibuka kembali",
+  "persistentStateAreasDescription": "Ingat status panel area ketika berkas dibuka kembali",
+  "persistentStateAutoThumbnail": "Gambar mini otomatis",
+  "persistentStateAutoThumbnailDescription": "Tampilkan sakelar di tiap dokumen dan izinkan pembaruan gambar mini saat dokumen ditutup",
+  "persistentStateMaxRecordsDescription": "Batasi jumlah status yang disimpan per berkas hingga nilai ini",
+  "persistentStateDeleteOlderThanDaysDescription": "Hapus status tersimpan yang usianya melebihi jumlah hari ini",
+  "contentViewportDescription": "Batasi seberapa jauh tampilan dapat digeser dari isi catatan.",
+  "limitViewportPositiveDescription": "Batasi kanvas pada area di sebelah kanan dan bawah titik awalnya.",
+  "startInFullScreenDescription": "Buka Butterfly dalam layar penuh jika didukung.",
+  "designDescription": "Ubah gaya tampilan Butterfly tanpa mengubah mode terang atau gelap.",
+  "platformThemeDescription": "Gunakan tata letak desktop atau seluler sebagai pengganti tata letak yang dipilih Butterfly untuk perangkat Anda.",
+  "densityDescription": "Ubah jarak dan ukuran elemen antarmuka tanpa mengubah ukuran isi catatan.",
+  "highContrastDescription": "Tingkatkan kontras warna agar kontrol dan teks lebih mudah dibedakan.",
+  "nativeTitleBarDescription": "Gunakan bilah judul standar sistem operasi sebagai pengganti bilah judul khusus Butterfly.",
+  "propertiesDescription": "Pilih letak panel penyuntingan alat atau elemen terpilih.",
+  "navigationRailDescription": "Tampilkan bilah navigasi permanen di layar lebar agar bagian aplikasi lebih cepat diakses.",
+  "optionsPanelPositionDescription": "Pilih apakah opsi alat muncul di atas atau di bawah kanvas.",
+  "simpleToolbarVisibilityDescription": "Atur kapan bilah alat ringkas muncul saat menyunting catatan.",
+  "penOnlyInputDescription": "Pilih kapan hanya pena digital yang dapat menggambar untuk mencegah goresan tak disengaja dari tangan atau tetikus.",
+  "showPenOnlyToggleDescription": "Tampilkan sakelar “Hanya pena digital” di penyunting setelah Butterfly mendeteksi pena digital.",
+  "ignorePressureDescription": "Atur apakah tekanan pena digital memengaruhi goresan dan atasi pembacaan tekanan yang tidak akurat pada beberapa pena.",
+  "moveOnGestureDescription": "Gunakan gestur multisentuh untuk menggeser kanvas alih-alih berinteraksi dengan isi catatan.",
+  "spreadPagesDescription": "Tempatkan setiap halaman yang diimpor pada halaman catatan terpisah, bukan semuanya pada satu halaman.",
+  "shear": "Kemiringan",
+  "resetRotation": "Atur ulang rotasi",
+  "temporaryOnMobile": "Sementara di perangkat seluler",
+  "cameraControlsVisibilityDescription": "Tampilkan kontrol zum dan rotasi sementara di perangkat seluler atau di semua perangkat, selalu tampilkan, atau sembunyikan. Kontrol sementara memudar setelah 5 detik tanpa perubahan zum, rotasi, atau interaksi dengan kontrol.",
+  "zoomPanelControls": "Tata letak kontrol kamera",
+  "zoomPanelControlsDescription": "Pilih penggeser, kolom teks, dan tombol secara terpisah untuk zum dan rotasi. Batalkan semua pilihan agar hanya tombol atur ulang yang tersisa.",
+  "zoomPanelFull": "Lengkap (penggeser, kolom teks, dan tombol)",
+  "zoomPanelSliderInput": "Penggeser dan kolom teks",
+  "zoomPanelSlider": "Penggeser",
+  "zoomPanelInputButtons": "Kolom teks dan tombol",
+  "zoomPanelInput": "Kolom teks",
+  "zoomPanelButtons": "Tombol",
+  "zoomPanelResetOnly": "Hanya atur ulang",
+  "rotationDisplay": "Tampilan rotasi",
+  "rotationDisplayDescription": "Pilih kapan baris rotasi muncul di atas zum. Gestur dan pintasan rotasi tidak berubah.",
+  "whenRotated": "Saat diputar",
+  "hidden": "Tersembunyi",
+  "rotateCanvasByDragging": "Seret untuk memutar kanvas",
+  "proportionalResizing": "Ubah ukuran secara proporsional",
+  "keepAspectRatio": "Pertahankan rasio aspek",
+  "scaleStrokeWidths": "Skalakan lebar goresan",
+  "currentView": "Tampilan saat ini",
+  "images": "Gambar",
+  "exportAs": "Ekspor sebagai",
+  "moreOptions": "Opsi lainnya",
+  "saveExportSelection": "Simpan pilihan saat ini…",
+  "managePresets": "Kelola prasetel…",
+  "addExport": "Tambah ekspor",
+  "noExportItems": "Tambahkan halaman atau area untuk diekspor.",
+  "collapsePreview": "Ciutkan pratinjau",
+  "expandPreview": "Perluas pratinjau",
+  "exportRegion": "Wilayah",
+  "exportItems": "Item ekspor",
+  "vectorAndPdf": "Vektor dan PDF",
+  "otherImages": "Gambar lainnya",
+  "exportEncodingOptions": "Opsi pengodean",
+  "pngCompression": "Kompresi",
+  "pngFastCompression": "Tercepat",
+  "pngMaximumCompression": "Maksimal",
+  "webpLossless": "Kompresi tanpa kehilangan kualitas",
+  "webpEncodingEffort": "Tingkat upaya pengodean",
+  "webpEncodingEffortDescription": "Upaya yang lebih tinggi memerlukan waktu lebih lama, tetapi ukuran berkas bisa lebih kecil.",
+  "webpTransparencyQuality": "Kualitas transparansi",
+  "applySettingsToAll": "Terapkan pengaturan ke semua",
+  "allPagesInNote": "Semua halaman dalam catatan",
+  "allAreasOnPage": "Semua area di halaman saat ini",
+  "allAreasInNote": "Semua area dalam catatan",
+  "iconExportSize": "Lebar dan tinggi ICO dan CUR tidak boleh melebihi 256 piksel. Kurangi ukuran atau resolusi render.",
+  "pvrExportSize": "PVR memerlukan gambar persegi berukuran minimal 8 × 8 piksel dengan panjang sisi berupa pangkat dua.",
+  "pdfExportSummary": "{count, plural, =1{1 halaman · Satu PDF} other{{count} halaman · Satu PDF}}",
   "@pdfExportSummary": {
     "placeholders": {
       "count": {
@@ -1822,7 +1836,7 @@
       }
     }
   },
-  "imageExportSummary": "{count, plural, =1{1 {format} image} other{{count} {format} images}}",
+  "imageExportSummary": "{count, plural, =1{1 gambar {format}} other{{count} gambar {format}}}",
   "@imageExportSummary": {
     "placeholders": {
       "count": {

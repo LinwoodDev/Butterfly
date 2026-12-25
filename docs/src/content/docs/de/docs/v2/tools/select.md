@@ -2,36 +2,35 @@
 title: Auswahlwerkzeug
 ---
 
-Use the Select tool to choose one or more canvas elements, then move, resize, or open their [Context menu](../../context_menu). Choose **Rectangle** mode to drag a rectangular selection region or **Lasso** mode to draw around irregular content.
+Markieren Sie mit dem Auswahlwerkzeug ein oder mehrere Elemente auf der Leinwand. Sie können die Auswahl anschließend verschieben, ihre Größe ändern oder ihr [Kontextmenü](../../context_menu) öffnen. Im Modus **Rechteck** ziehen Sie einen rechteckigen Auswahlrahmen auf. Mit dem **Lasso** umfahren Sie unregelmäßig geformte Inhalte.
 
-After selecting an element, open its properties to edit values such as position and rotation. The context menu offers clipboard, arranging, layer, collection, and export actions. If you long press an empty part of the canvas, you can paste clipboard content at that position.
+Öffnen Sie die Eigenschaften des ausgewählten Elements, um Werte wie Position und Drehung zu ändern. Das Kontextmenü bietet Aktionen für die Zwischenablage, die Anordnung, Ebenen, Sammlungen und den Export. Halten Sie eine leere Stelle auf der Leinwand gedrückt, um den Inhalt der Zwischenablage dort einzufügen.
 
 ## Konfiguration
 
-| Objekt                       |    Standard    | Beschreibung                                                                                                |
-| ---------------------------- | :------------: | ----------------------------------------------------------------------------------------------------------- |
-| Modus                        |    Rechteck    | Auswahlmodus. Erlaubt sind Rechteck und Lasso                                               |
-| Hit mode                     | Touch anywhere | [Hit shapes mode](#hit-mode)                                                                                |
-| Proportionale Größenänderung |        —       | Expand this section to choose which parts of selected elements should scale proportionally. |
+| Objekt                       |            Standard           | Beschreibung                                                                                                                           |
+| ---------------------------- | :---------------------------: | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Modus                        |            Rechteck           | Auswahlmodus. Erlaubt sind Rechteck und Lasso                                                                          |
+| Treffererkennung             | An beliebiger Stelle berühren | [Treffererkennung bei Formen](#hit-mode)                                                                                               |
+| Proportionale Größenänderung |               —               | Klappen Sie diesen Abschnitt auf, um festzulegen, welche Teile der ausgewählten Elemente proportional skaliert werden. |
 
-The **Proportional resizing** section contains two independent options:
+Unter **Proportionale Größenänderung** gibt es zwei voneinander unabhängige Optionen.
 
-| Option                       | Standard | Beschreibung                                                                                                                 |
-| ---------------------------- | :------: | ---------------------------------------------------------------------------------------------------------------------------- |
-| Seitenverhältnis beibehalten |    Aus   | Preserve the selected elements' proportions when resizing. Hold Shift to constrain when off. |
-| Strike Breite skalieren      |    Aus   | Scale the width of element strokes proportionally when resizing.                                             |
+| Option                       | Standard | Beschreibung                                                                                                                                                                                                             |
+| ---------------------------- | :------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Seitenverhältnis beibehalten |    Aus   | Behält beim Ändern der Größe die Proportionen der ausgewählten Elemente bei. Ist die Option deaktiviert, können Sie die Proportionen durch Gedrückthalten der Umschalttaste beibehalten. |
+| Strichbreiten skalieren      |    Aus   | Passt die Strichbreite beim Ändern der Größe proportional an.                                                                                                                                            |
 
-The lock control in the selection outline constrains movement only. It does not affect aspect-ratio preservation.
+Das Schloss am Auswahlrahmen beschränkt nur die Bewegung. Es hat keinen Einfluss auf das Seitenverhältnis.
 
-### Hit mode {#hit-mode}
+### Treffererkennung {#hit-mode}
 
-Defines which part of an element needs to be touched for it to be selected.
+Legt fest, welchen Teil eines Elements Sie berühren müssen, um es auszuwählen.
 
-Note that Touch edges and Touch anywhere are only relevant for [shapes](../shape)
-and [polygons](../polygon).
+Die Optionen „Ränder berühren“ und „An beliebiger Stelle berühren“ gelten nur für [Formen](../shape) und [Vielecke](../polygon).
 
-|                              Modus | Beschreibung                                                                                |
-| ---------------------------------: | :------------------------------------------------------------------------------------------ |
-|                     Full Selection | The selected area needs to fully enclose the element.                       |
-| Beim Berühren von Kanten auswählen | The shape will be selected when the selected area intersects any edge.      |
-|   Beim Berühren irgendwo auswählen | The shape will be selected when any part of it is inside the selected area. |
+|                                        Modus | Beschreibung                                                                                    |
+| -------------------------------------------: | :---------------------------------------------------------------------------------------------- |
+|                         Vollständige Auswahl | Der Auswahlrahmen muss das Element vollständig umschließen.                     |
+|        Nur bei Berührung des Rands auswählen | Die Form wird ausgewählt, sobald der Auswahlrahmen eine ihrer Kanten schneidet. |
+| Bei Berührung an beliebiger Stelle auswählen | Die Form wird ausgewählt, sobald sich ein Teil davon im Auswahlrahmen befindet. |

@@ -1,24 +1,23 @@
 ---
-title: Collection tool
+title: 集合
 ---
 
 import {Cursor, Selection, TextT, Trash, Stack} from "@phosphor-icons/react";
 
-:::note[⚡ Action tool]
+:::note[⚡ 動作]
 
-This is a special action tool.
-It can't be selected and will run the action immediately when you click on it.
+這是用來執行特定動作的特殊工具。此工具無法選取，按一下就會立即執行動作。
 
 :::
 
-With this tool group multiple elements together. For more complex grouping see [layers](../../layers).
+使用此工具可以將多個元素歸為一組。如需更複雜的分組方式，請參閱[圖層](../../layers)。
 
-When you create an object, its collection will be set to the active collection set in the configuration. To change the collection of an existing object click "Change collection" and then proceed to type the name of the collection (which may or may not already exist). Leaving the collection field empty will set the collection to the default collection.
+新建立的物件會自動加入設定中指定的使用中集合。若要變更現有物件所屬的集合，請按一下「變更集合」，然後輸入現有集合或新集合的名稱。將集合欄位留空即可使用預設集合。
 
-To select the active collection click on its name in the collection tool menu. There can only be one empty collection at once, and it will vanish as soon as another collection is selected.
+在集合工具選單中按一下集合名稱，即可切換至該集合。同一時間只能有一個空集合，切換至其他集合後，空集合就會消失。
 
-* <Cursor className="inline-icon" /> `Select a custom collection` - Selects an existing named collection or creates a new empty collection, then makes it active.
-* <Selection className="inline-icon" /> `Select` - Selects all elements of the active collection.
-* <TextT className="inline-icon" /> `Rename` - Changes the name of the active collection. Renaming the default collection moves its elements into the entered collection name.
-* <Trash className="inline-icon" /> `Delete elements` - Deletes the active collection along with all of its elements.
-* <Stack className="inline-icon" /> `Move to Layer` - Moves all elements in the active collection to a specific layer.
+* <Cursor className="inline-icon" /> `選取自訂集合` - 選取已有名稱的集合或建立空集合，然後切換至該集合。
+* <Selection className="inline-icon" /> `選取` - 選取使用中集合內的所有元素。
+* <TextT className="inline-icon" /> `重新命名` - 變更使用中集合的名稱。重新命名預設集合時，其中的元素會移至指定名稱的集合。
+* <Trash className="inline-icon" /> `刪除元素` - 刪除使用中的集合及其所有元素。
+* <Stack className="inline-icon" /> `移至圖層` - 將使用中集合的所有元素移至指定圖層。

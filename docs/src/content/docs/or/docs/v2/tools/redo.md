@@ -1,13 +1,13 @@
 ---
-title: Redo tool
+title: ପୁଣି କରନ୍ତୁ ଉପକରଣ
 ---
 
-:::note[⚡ Action tool]
+:::note[⚡ କାର୍ଯ୍ୟ ଉପକରଣ]
 
-This is a special action tool.
-It can't be selected and will run the action immediately when you click on it.
+ଏହା ଏକ ବିଶେଷ କାର୍ଯ୍ୟ ଉପକରଣ।
+ଏହାକୁ ଚୟନ କରିହେବ ନାହିଁ। କ୍ଲିକ୍ କଲେ ସଙ୍ଗେ ସଙ୍ଗେ କାମଟି ହୁଏ।
 
 :::
 
-When clicking on this tool you can redo your last action.
-See the [undo tool](../undo) for undoing your last action.
+ଶେଷରେ ବାତିଲ କରିଥିବା କାମଟି ପୁଣି କରିବାକୁ ଏହି ଉପକରଣରେ କ୍ଲିକ୍ କରନ୍ତୁ।
+ଶେଷ କାମଟି ବାତିଲ କରିବାକୁ [ପୂର୍ବାବସ୍ଥାକୁ ଫେରନ୍ତୁ](../undo) ଦେଖନ୍ତୁ।

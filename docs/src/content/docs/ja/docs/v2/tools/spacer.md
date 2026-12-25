@@ -1,11 +1,11 @@
 ---
-title: Spacer tool
+title: スペーサーツール
 ---
 
-With this tool you can add space between elements by dragging where you want to add space. Note that [Areas](../../areas) are not affected by this tool. Only their content is.
+このツールで余白を作りたい場所をドラッグすると、要素の間にスペースを追加できます。[領域](../../areas)自体には影響しません。移動するのは領域の中身だけです。
 
 ## 設定
 
-| 属性 | デフォルト | 説明                                                                             |
-| -- | ----- | ------------------------------------------------------------------------------ |
-| 方向 | 水平方向  | Choose whether the tool adds space horizontally or vertically. |
+| 属性 | デフォルト | 説明                           |
+| -- | ----- | ---------------------------- |
+| 方向 | 水平方向  | 横方向と縦方向のどちらにスペースを追加するかを選びます。 |

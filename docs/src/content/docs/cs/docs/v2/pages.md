@@ -2,26 +2,26 @@
 title: Stránky
 ---
 
-Pages are a way to organize your notes by allowing separate infinite canvases to be contained in a single document.
+Stránky umožňují uspořádat poznámky na několika samostatných nekonečných plátnech v jednom dokumentu.
 
 :::note
 
-Pages are **not** used to create regions on the infinite canvas. To create canvas regions, use [Areas](../areas).
+Stránky **neslouží** k vymezení oblastí na nekonečném plátně. K rozdělení plátna použijte [oblasti](../areas).
 
 :::
 
-## Open and create pages
+## Otevírání a vytváření stránek
 
-Open **Pages** from the Butterfly menu or the navigator. Select a page in the list to open it. The create bar offers four positions for a new page: before or after the current page, first, or last.
+V nabídce Butterfly nebo v navigátoru otevřete **Stránky**. Výběrem stránky v seznamu ji otevřete. Lišta pro vytvoření nabízí čtyři umístění stránky: před aktuální stránku, za ni, na začátek nebo na konec.
 
-Each page has its own canvas. Switch between pages to keep separate parts of a note together in one Butterfly document. To mark a location _within_ a page, use a [waypoint](../waypoints/) instead.
+Každá stránka má vlastní plátno. Přepínáním stránek udržíte různé části poznámky v jednom dokumentu Butterfly. Místo _uvnitř_ stránky označíte [orientačním bodem](../waypoints/).
 
-## Organize pages
+## Uspořádání stránek
 
-Drag a page in the list to change its order. Open a page's menu to duplicate it, select it, or delete it. You can also edit its name directly in the list. The current page cannot be deleted from its own menu.
+Přetažením stránky v seznamu změníte její pořadí. V nabídce stránky ji můžete duplikovat, vybrat nebo odstranit. Název lze upravit i přímo v seznamu. Aktuální stránku nelze odstranit z její vlastní nabídky.
 
-To create folders of pages, add a `/` in the name of a page, such as `Chapter 1/Notes`. The Pages navigator shows **Chapter 1** as a folder. Open that folder to reach **Notes**, and use the location field or up button to move between folders. Renaming a page with another slash path moves it within the page list.
+Složku stránek vytvoříte vložením `/` do názvu stránky, například `Kapitola 1/Poznámky`. Navigátor stránek zobrazí **Kapitolu 1** jako složku. Ve složce najdete **Poznámky**. Mezi složkami se pohybujte pomocí pole umístění nebo šipky nahoru. Změnou cesty s lomítky v názvu přesunete stránku v seznamu.
 
-For bulk operations, select a page from its menu or long press it to enter selection mode. You can then select more pages and delete the selection. The page number toggle shows internal page numbers and enables the range field for selecting pages by number.
+Pro hromadné akce vyberte stránku z její nabídky nebo ji podržte a přejděte do režimu výběru. Poté můžete vybrat další stránky a vybrané stránky odstranit. Přepínač čísel stránek zobrazí interní čísla a zpřístupní pole pro výběr rozsahu podle čísel.
 
-If you need fixed regions for [PDF export](../exporting/#export-a-pdf) or want to restrict edits to part of a canvas, use [areas](../areas/) within a page.
+Pro pevné výřezy při [exportu do PDF](../exporting/#export-a-pdf) nebo omezení úprav na část plátna použijte na stránce [oblasti](../areas/).

@@ -2,43 +2,43 @@
 title: ସ୍ତରଗୁଡିକ
 ---
 
-Layers allow you to separate elements from each other and choose which layers are rendered on top of
-others.
+ସ୍ତର ଦ୍ୱାରା ଉପାଦାନ ଅଲଗା ରଖିପାରିବେ ଓ କେଉଁ ସ୍ତର ଅନ୍ୟ ସ୍ତର
+ଉପରେ ଦିଶିବ ବାଛିପାରିବେ।
 
-Layers are drawn from bottom to top, so the top layer will be shown above all other layers.
+ସ୍ତର ତଳୁ ଉପରକୁ ଅଙ୍କାଯାଏ, ତେଣୁ ଉପର ସ୍ତର ଅନ୍ୟ ସବୁ ସ୍ତର ଉପରେ ଦିଶେ।
 
-:::note\[Note]
+:::note
 
-Be aware that [Collections](../tools/collection) are not the same as layers. Collections are a
-lightweight way to group elements, but do not affect the order in which they are rendered.
+ମନେ ରଖନ୍ତୁ, [ସଂଗ୍ରହ](../tools/collection) ଓ ସ୍ତର ଅଲଗା। ସଂଗ୍ରହ ଦ୍ୱାରା
+ଉପାଦାନ ସହଜରେ ଏକାଠି କରିହୁଏ, ଏଥିରେ ଦେଖାଇବା କ୍ରମ ବଦଳେ ନାହିଁ।
 
 :::
 
-## The Layers dialog
+## ସ୍ତର ଡାଏଲଗ୍
 
-Open the layer dialog by clicking on the Butterfly button and selecting Layers, or by selecting the
-Layers icon in the Navigation Rail if it is enabled.
+Butterfly ବଟନ୍ କ୍ଲିକ୍ କରି ସ୍ତର ବାଛି ବା ନାଭିଗେସନ୍ ପଟି ସକ୍ରିୟ ଥିଲେ ସେଥିରେ
+ସ୍ତର ଆଇକନ୍ ବାଛି ସ୍ତର ସଂଳାପ ବାକ୍ସ ଖୋଲନ୍ତୁ।
 
-Here you can see all the layers in the project. To create a new layer, use the Create button. To
-show or hide a layer, use the eye button. To reorder the layers, click and drag the handle on the
-right. You can also delete, rename, or duplicate a layer by right-clicking the layer or selecting
-the three dots.
+ଏଠାରେ ପ୍ରକଳ୍ପର ସବୁ ସ୍ତର ଦେଖିପାରିବେ। ନୂଆ ସ୍ତର ତିଆରି କରିବାକୁ ତିଆରି କରନ୍ତୁ ବଟନ୍ ବ୍ୟବହାର କରନ୍ତୁ। ସ୍ତର
+ଦେଖାଇବା ବା ଲୁଚାଇବାକୁ ଆଖି ବଟନ୍ ବ୍ୟବହାର କରନ୍ତୁ। ସ୍ତରର କ୍ରମ ବଦଳାଇବାକୁ ଡାହାଣ ପଟର
+ହ୍ୟାଣ୍ଡଲ୍ କ୍ଲିକ୍ କରି ଟାଣନ୍ତୁ। ସ୍ତରରେ ଡାହାଣ କ୍ଲିକ୍ କରି ବା ତିନି ବିନ୍ଦୁ ବାଛି
+ସ୍ତର ହଟାଇପାରିବେ, ନାମ ବଦଳାଇପାରିବେ ବା ନକଲ ତିଆରି କରିପାରିବେ।
 
-## Arrange {#arrange}
+## ସଜାନ୍ତୁ {#arrange}
 
-Within a layer you can set the rendering order by arranging the elements using
-the [context menu](../context_menu).
+ଗୋଟିଏ ସ୍ତର ଭିତରେ
+[ପ୍ରସଙ୍ଗ ମେନୁ](../context_menu) ଦ୍ୱାରା ଉପାଦାନ ସଜାଇ ଦେଖାଇବା କ୍ରମ ସେଟ୍ କରିପାରିବେ।
 
-|          Option | ବିବରଣୀ                                                                            |
-| --------------: | --------------------------------------------------------------------------------- |
-|     ଆଗକୁ ଆଣନ୍ତୁ | Renders the selection on top of the first element in front of it. |
-|    ପଛକୁ ପଠାନ୍ତୁ | Renders the selection under the first element behind it.          |
-| ସାମ୍ନାକୁ ଆଣନ୍ତୁ | Renders the selection in front of everything else.                |
-|    ପଛକୁ ପଠାନ୍ତୁ | Renders the selection behind everything else.                     |
+|          ବିକଳ୍ପ | ବିବରଣୀ                                            |
+| --------------: | ------------------------------------------------- |
+|     ଆଗକୁ ଆଣନ୍ତୁ | ବର୍ତ୍ତମାନର ଚୟନକୁ ତା’ ଆଗର ପ୍ରଥମ ଉପାଦାନ ଉପରେ ଦେଖାଏ। |
+|    ପଛକୁ ପଠାନ୍ତୁ | ବର୍ତ୍ତମାନର ଚୟନକୁ ତା’ ପଛର ପ୍ରଥମ ଉପାଦାନ ତଳେ ଦେଖାଏ।  |
+| ସାମ୍ନାକୁ ଆଣନ୍ତୁ | ବର୍ତ୍ତମାନର ଚୟନକୁ ଅନ୍ୟ ସବୁର ଆଗରେ ଦେଖାଏ।            |
+|    ପଛକୁ ପଠାନ୍ତୁ | ବର୍ତ୍ତମାନର ଚୟନକୁ ଅନ୍ୟ ସବୁର ପଛରେ ଦେଖାଏ।            |
 
-By default, elements within the same layer that were placed later are put in front of elements that
-were placed before them.
-This order stays consistent except when changed via the context menu.
+ଡିଫଲ୍ଟ ଭାବେ ସମାନ ସ୍ତରରେ ପରେ ରଖାଯାଇଥିବା ଉପାଦାନ
+ଆଗରୁ ରଖାଯାଇଥିବା ଉପାଦାନ ସାମ୍ନାରେ ରହେ।
+ପ୍ରସଙ୍ଗ ମେନୁରେ ନ ବଦଳାଇବା ଯାଏଁ ଏହି କ୍ରମ ସମାନ ରହେ।
 
-For moved elements to be placed on top, enable `Bring moved elements to front` in the behaviors
-settings.
+ଘୁଞ୍ଚାଇଥିବା ଉପାଦାନ ଉପରେ ରଖିବାକୁ ଆଚରଣ
+ସେଟିଂସ୍‌ରେ `Bring moved elements to front` ସକ୍ରିୟ କରନ୍ତୁ।

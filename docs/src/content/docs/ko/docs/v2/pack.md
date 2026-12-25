@@ -2,45 +2,45 @@
 title: 팩
 ---
 
-A pack holds reusable content for documents. Open the Butterfly menu and select **Packs** to create, import, or manage one. Packs can contain components for the Stamp tool, color palettes, text styles, textures, tool presets, and toolbar layouts.
+팩에는 문서에서 재사용할 수 있는 콘텐츠가 담겨 있습니다. Butterfly 메뉴에서 **팩**을 선택하여 팩을 만들거나 가져오거나 관리하세요. 팩에는 스탬프 도구용 구성 요소, 색상 팔레트, 텍스트 스타일, 질감, 도구 프리셋, 도구 모음 레이아웃을 넣을 수 있습니다.
 
-Packs are saved globally, so you can use them in any document. If you want to share the pack in a document, you can bundle it with the document. The Packs dialog also lets you switch storage connections and export a pack as a packaged or raw Butterfly file.
+팩은 전역으로 저장되므로 어떤 문서에서도 사용할 수 있습니다. 문서의 팩을 공유하려면 문서에 팩을 포함하여 배포할 수 있습니다. 팩 대화 상자에서는 저장소 연결을 전환하거나 팩을 패키지 또는 원시 Butterfly 파일로 내보낼 수도 있습니다.
 
 ## 속성
 
-| Name | 설명                        |
-| ---: | :------------------------ |
-| Name | The name of the pack      |
-|  작성자 | The author of the pack    |
-|   버전 | The version of the pack   |
-|   설명 | A description of the pack |
+|  이름 | 설명    |
+| --: | :---- |
+|  이름 | 팩 이름  |
+| 작성자 | 팩 작성자 |
+|  버전 | 팩 버전  |
+|  설명 | 팩 설명  |
 
-## Components {#components}
+## 구성 요소 {#components}
 
-Components are a way to save elements that you use often. You can create your own components or import an existing one using packs.
+구성 요소를 사용하면 자주 쓰는 요소를 저장할 수 있습니다. 직접 구성 요소를 만들거나 팩을 사용해 기존 구성 요소를 가져올 수 있습니다.
 
-Use the components navigator page to paste components into your notes.
+탐색기의 구성 요소 페이지에서 노트에 구성 요소를 붙여넣으세요.
 
-### Adding a component into a pack {#adding-a-component-into-a-pack}
+### 팩에 구성 요소 추가 {#adding-a-component-into-a-pack}
 
-To add a component:
+구성 요소를 추가하려면 다음 단계를 따르세요.
 
-1. Select the elements on the infinite canvas
-2. Double tap or right click to summon the context menu
-3. Press the plus icon (Add to pack)
-4. Choose the pack
-5. Give a name to the new component, it can be anything.
+1. 무한 캔버스에서 요소를 선택하세요.
+2. 두 번 누르거나 마우스 오른쪽 버튼으로 클릭하여 상황에 맞는 메뉴를 여세요.
+3. 더하기 아이콘(팩에 추가)을 누르세요.
+4. 팩을 선택하세요.
+5. 새 구성 요소에 원하는 이름을 지정하세요.
 
-You can use these components with the [stamp tool](../tools/stamp).
+이러한 구성 요소는 [스탬프 도구](../tools/stamp)에서 사용할 수 있습니다.
 
 ## 스타일
 
-Styles are used to customize the appearance of the text. The paragraph styles can be used to format a whole paragraph (like a heading), while the text styles can be used to format only a part of the text (like a bold word).
+스타일로 텍스트 모양을 사용자 지정할 수 있습니다. 단락 스타일은 제목처럼 단락 전체의 서식을 지정할 때 사용하고, 텍스트 스타일은 특정 단어만 굵게 표시하는 등 텍스트 일부분의 서식을 지정할 때 사용합니다.
 
 ## 팔레트
 
-The color palettes can be used to quickly select colors for the colorable tools. You will see a color picker overlay (as mentioned in the [color picker documentation](../colors)) when you edit a color.
+색상을 지정할 수 있는 도구에서는 색상 팔레트로 원하는 색상을 빠르게 선택할 수 있습니다. 색상을 편집하면 [색상 선택기 문서](../colors)에 설명된 대로 색상 선택기가 화면에 겹쳐 표시됩니다.
 
-## Tools and toolbars
+## 도구 및 도구 모음
 
-Tool presets from packs appear in the [Add catalog](../add/). Save a configured tool as a preset from its properties view to use those settings again. In [Utilities → Toolbars](../utilities/#toolbars), you can save the current toolbar arrangement into a pack and select a saved layout for the document.
+팩의 도구 프리셋은 [추가 목록](../add/)에 표시됩니다. 설정한 도구를 다시 사용하려면 속성 화면에서 프리셋으로 저장하세요. [유틸리티 → 도구 모음](../utilities/#toolbars)에서 현재 도구 모음 배치를 팩에 저장하거나 저장된 레이아웃을 문서에 적용할 수 있습니다.

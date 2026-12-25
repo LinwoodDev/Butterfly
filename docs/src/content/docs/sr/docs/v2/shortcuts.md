@@ -2,210 +2,235 @@
 title: Prečice
 ---
 
-Shortcuts are a way to map specific inputs to an action that influences the editor.
+Prečice povezuju određene unose sa radnjama u uređivaču.
 
-## Configure shortcuts {#configure}
+## Podešavanje prečica {#configure}
 
-To begin, go to `Settings` → `Inputs` and then select the input method you want to configure, such
-as `Mouse`, `Touch`, `Keyboard` or `Stylus`. You will be presented with a list of configurable inputs
-and the actions they are currently mapped to.
+Za početak idite na `Settings` → `Inputs` i izaberite način unosa koji želite da podesite, na
+primer `Mouse`, `Touch`, `Keyboard` ili `Stylus`. Prikazaće se spisak unosa koje možete podesiti
+i radnji koje su im trenutno dodeljene.
 
-These actions are divided into [tool activators](#tool-activators)
-and [document actions](#document-actions).
+Radnje se dele na [aktiviranje alata](#tool-activators)
+i [radnje u dokumentu](#document-actions).
 
-**Note:** Assigning a double- or triple-tap shortcut buffers normal pointer input
-for the corresponding mouse button, touch input, or stylus input. A short single
-tap is released after a 500 ms wait following release. Moving more than 18 logical
-pixels from the initial position releases the buffered input immediately, so
-drawing does not have to wait for the tap timeout. Set both shortcuts for that
-input to `None` to remove this buffering. Keyboard hold shortcuts and two- or
-three-finger tap shortcuts do not enable it.
+**Napomena:** Kada dodelite prečicu za dvostruki ili trostruki dodir, običan unos pokazivača privremeno se zadržava
+za odgovarajući taster miša, dodir ili digitalnu olovku. Jedan kratak
+dodir prosleđuje se 500 ms nakon otpuštanja. Pomeranje za više od 18 logičkih
+piksela od početnog položaja odmah prosleđuje zadržani unos, pa
+crtanje ne mora da čeka da istekne vreme za dodir. Podesite obe prečice za taj
+unos na `None` da biste uklonili ovo zadržavanje. Prečice držanjem tastera i prečice dodirom sa dva ili
+tri prsta ne uključuju zadržavanje.
 
-## Tool activators {#tool-activators}
+## Aktiviranje alata {#tool-activators}
 
-You can customize your controls by changing which tools your inputs map to.
+Kontrole možete prilagoditi promenom alata dodeljenih pojedinim unosima.
 
-**Note:** Tool activators will be ignored while certain tools are selected, such as the Select tool,
-the Label tool, and the Area tool.
+**Napomena:** Aktiviranje alata se zanemaruje dok su izabrani određeni alati, poput alata za izbor,
+oznake i oblasti.
 
-- `None`: Nothing will happen when using this input.
-- `Active Tool`: The input will act as the currently selected tool on the toolbar.
-- `Hand Tool`: The input will use the hand tool as a [temporary tool](../tools#temporary-tools),
-  allowing you to move around the canvas.
-- `Presets`: Choose a tool preset from a core or user pack to use as a
-  [temporary tool](../tools#temporary-tools), independently of the toolbar. Shortcut labels show the tool name followed by the pack name. Settings
-  store only the pack and preset path, so updates to the preset also apply to the input.
-- `Specific Tool on Toolbar`: The input will use the specified tool on the toolbar as
-  a [temporary tool](../tools#temporary-tools), based on the position you specify. Positions are
-  counted
-  starting from the left, so if you specify position `1`, the first tool on the left will be
-  selected. See the screenshot below for an example of how position numbers are counted. For
-  information about how to reorder your tools,
-  see [Customizing the Toolbar](../intro/#customizing-the-toolbar).
+- `None`: Ovaj unos neće pokrenuti nikakvu radnju.
+- `Active Tool`: Unos koristi trenutno izabrani alat na traci sa alatima.
+- `Hand Tool`: Unos koristi alat Ruka kao [privremeni alat](../tools#temporary-tools),
+  što vam omogućava kretanje po platnu.
+- `Presets`: Izaberite unapred podešeni alat iz osnovnog ili korisničkog paketa da biste ga koristili kao
+  [privremeni alat](../tools#temporary-tools), nezavisno od trake sa alatima. Oznake prečica prikazuju naziv alata, a zatim naziv paketa. Podešavanja
+  čuvaju samo paket i putanju postavke, pa se njene izmene primenjuju i na unos.
+- `Specific Tool on Toolbar`: Unos koristi alat sa navedenog položaja na traci kao
+  [privremeni alat](../tools#temporary-tools). Položaji se
+  broje
+  sleva, pa ako navedete položaj `1`, biće izabran
+  prvi alat sleva. Na snimku ekrana ispod prikazan je primer numerisanja položaja. Za
+  informacije o promeni redosleda alata
+  pogledajte [Prilagođavanje trake sa alatima](../intro/#customizing-the-toolbar).
 
-![toolbar numbered](toolbar_numbered.png)
+![Numerisana traka sa alatkama](toolbar_numbered.png)
 
-## Document actions {#document-actions}
+## Radnje dokumenta {#document-actions}
 
-- `None`: Nothing happens
-- `Long press`: Opens the [Context menu](../context_menu)
-- `Search`: Searches the document for pages and tools
-- `Undo`: Triggers the [Undo tool](../tools/undo)
-- `Redo`: Triggers the [Redo tool](../tools/redo)
-- `Background`: Opens the [Background dialog](../background)
-- `Save`: Saves the document state
-- `Change path`: Changes where the document is stored relative to the `Documents` folder
-  in [Data directory](../storage/#data-directory).
-- `Zoom in`: Zooms into the canvas at the current position. See [Camera](../utilities/#camera).
-- `Zoom out`: Zooms out of the canvas at the current position. See [Camera](../utilities/#camera).
-- `Rotate left`: Rotates the canvas counter-clockwise. See [Camera](../utilities/#camera).
-- `Rotate right`: Rotates the canvas clockwise. See [Camera](../utilities/#camera).
-- `Full screen`: Toggles [Full screen](../tools/full_screen)
-- `Hide UI`: Hides everything except the canvas. To leave this view, click the `Exit` button on the
-  bottom right.
-- `Next page`: Navigates to the next [page](../pages)
-- `Previous page`: Navigates to the previous [page](../pages)
-- `Select all`: Selects all elements on the canvas
-- `Paste`: Pastes the clipboard
-- `Tool 1-10`: Switches the active tool to the specified toolbar position
+- `None`: Ništa se ne dešava
+- `Long press`: Otvara [kontekstni meni](../context_menu)
+- `Search`: Traži stranice i alate u dokumentu
+- `Undo`: Pokreće [alat za opoziv](../tools/undo)
+- `Redo`: Pokreće [alat za ponavljanje](../tools/redo)
+- `Background`: Otvara [dijalog za pozadinu](../background)
+- `Save`: Čuva stanje dokumenta
+- `Change path`: Menja mesto čuvanja dokumenta u odnosu na fasciklu `Documents`
+  u [direktorijumu sa podacima](../storage/#data-directory).
+- `Zoom in`: Uvećava platno na trenutnom položaju. Pogledajte [Kamera](../utilities/#camera).
+- `Zoom out`: Umanjuje platno na trenutnom položaju. Pogledajte [Kamera](../utilities/#camera).
+- `Rotate left`: Rotira platno suprotno smeru kazaljke na satu. Pogledajte [Kamera](../utilities/#camera).
+- `Rotate right`: Rotira platno u smeru kazaljke na satu. Pogledajte [Kamera](../utilities/#camera).
+- `Full screen`: Uključuje ili isključuje [prikaz preko celog ekrana](../tools/full_screen)
+- `Hide UI`: Sakriva sve osim platna. Da biste izašli iz ovog prikaza, kliknite na dugme `Exit` u
+  donjem desnom uglu.
+- `Next page`: Prelazi na sledeću [stranicu](../pages)
+- `Previous page`: Prelazi na prethodnu [stranicu](../pages)
+- `Select all`: Bira sve elemente na platnu
+- `Paste`: Lepljenjem unosi sadržaj ostave
+- `Tool 1-10`: Aktivira alat na navedenom položaju trake sa alatima
 
-The canvas rotation and zoom step can be changed in `Settings` → `Behaviours`.
+Korak rotacije i zumiranja platna možete promeniti u odeljku `Settings` → `Behaviours`.
 
 ---
 
 ## Miš
 
-### Mouse configurations
+### Podešavanja miša
 
-|                    Property | Default | Opis                                                                                      |
-| --------------------------: | :-----: | :---------------------------------------------------------------------------------------- |
-| Sakrij kursor tokom crtanja |   true  | Hides the mouse pointer while you draw, so it does not cover your stroke. |
+|                    Svojstvo | Podrazumevano | Opis                                                                   |
+| --------------------------: | :-----------: | :--------------------------------------------------------------------- |
+| Sakrij kursor tokom crtanja |      true     | Skriva pokazivač miša dok crtate da ne zaklanja potez. |
 
-### Mouse shortcuts
+### Prečice miša
 
-**Tool activators**:
+**Aktiviranje alata**:
 
-- `Left`: When holding the left mouse button. Defaults to `Active Tool`
-- `Middle`: When holding the mouse wheel. Defaults to `Hand Tool`
-- `Right`: When holding the right mouse button. Defaults to `Toolbar Position 2`
-- `Back`: When clicking 4th mouse button at the side of some mice.
-- `Forward`: When clicking 5th mouse button at the side of some mice.
+- `Left`: Dok držite levi taster miša. Podrazumevano je `Active Tool`
+- `Middle`: Dok držite pritisnut točkić miša. Podrazumevano je `Hand Tool`
+- `Right`: Dok držite desni taster miša. Podrazumevano je `Toolbar Position 2`
+- `Back`: Pri kliku na četvrti taster koji neki miševi imaju sa strane.
+- `Forward`: Pri kliku na peti taster koji neki miševi imaju sa strane.
 
-**Document actions**:
+**Radnje dokumenta**:
 
-_By default, the mouse document actions are all set to `None`._
+_Sve radnje mišem u dokumentu podrazumevano su podešene na `None`._
 
-- `Double Left`: A double click on the left mouse button
-- `Triple Left`: A triple click on the left mouse button
-- `Double Middle`: A double click on the mouse wheel
-- `Triple Middle`: A triple click on the mouse wheel
-- `Double Right`: A double click on the right mouse button
-- `Triple Right`: A triple click on the right mouse button
-- `Double Back`: A double click on the 4th mouse button at the side of some mice
-- `Triple Back`: A triple click on the 4th mouse button at the side of some mice
-- `Double Forward`: A double click on the 5th mouse button at the side of some mice
-- `Triple Forward`: A triple click on the 5th mouse button at the side of some mice
+- `2× Levo`: Kliknite dvaput na levi taster miša
+- `3× Levo`: Kliknite triput na levi taster miša
+- `2× Srednji`: Kliknite dvaput na točkić miša
+- `3× Srednji`: Kliknite triput na točkić miša
+- `2× Desno`: Kliknite dvaput na desni taster miša
+- `3× Desno`: Kliknite triput na desni taster miša
+- `2× Nazad`: Kliknite dvaput na četvrti taster sa strane miša, ako postoji
+- `3× Nazad`: Kliknite triput na četvrti taster sa strane miša, ako postoji
+- `2× Napred`: Kliknite dvaput na peti taster sa strane miša, ako postoji
+- `3× Napred`: Kliknite triput na peti taster sa strane miša, ako postoji
 
 ## Dodir
 
-### Touch configurations
+### Podešavanja dodira
 
-|         Property | Default | Opis                                                                                                        |
-| ---------------: | :-----: | :---------------------------------------------------------------------------------------------------------- |
-|    Pokreti unosa |   true  | Lets you move and zoom the canvas with touch gestures, even while drawing tool is selected. |
-| Pomeri na pokret |   true  | Lets multi-touch gestures move the canvas instead of interacting with note content.         |
+|      Svojstvo | Podrazumevano | Opis                                                                                                            |
+| ------------: | :-----------: | :-------------------------------------------------------------------------------------------------------------- |
+|       Gestovi |      true     | Omogućava pomeranje i zumiranje platna pokretima prstiju čak i kada je izabran alat za crtanje. |
+| Pomeri gestom |      true     | Gestovi sa više prstiju pomeraju platno umesto da deluju na sadržaj beleške.                    |
 
-### Touch shortcuts
+### Prečice dodirom
 
-**Tool activators**:
+**Aktiviranje alata**:
 
-- `Touch`: When touching the screen. Defaults to `Active Tool`
+- `Touch`: Pri dodiru ekrana. Podrazumevano je `Active Tool`
 
-**Document actions**:
+**Radnje dokumenta**:
 
-_By default, the touch document actions are all set to `None`._
+_Sve radnje dodirom u dokumentu podrazumevano su podešene na `None`._
 
-- `Double press action`: A double-tap
-- `Triple press action`: A triple-tap
-- `Two finger tap`: A simultaneous two-finger tap
-- `Three finger tap`: A simultaneous three-finger tap
+- `Radnja pri dvostrukom pritisku`: Dodirnite ekran dvaput
+- `Radnja pri trostrukom pritisku`: Dodirnite ekran triput
+- `Dodir sa dva prsta`: Dodirnite ekran istovremeno sa dva prsta
+- `Dodir sa tri prsta`: Dodirnite ekran istovremeno sa tri prsta
 
-## Keyboard {#keyboard}
+## Tastatura {#keyboard}
 
-Keyboard actions are divided into the categories hold shortcuts
-for **tool activators**, general and project
-for **document actions**.
+U odeljku **Podešavanja → Unosi → Tastatura** koristite **Prečice držanjem tastera** za aktiviranje alata,
+**Opšte** i **Projekat** za radnje u dokumentu, a **Oznaka** za
+[oblikovanje oznake](#editing-a-label).
 
-### Hold shortcuts
+Izaberite radnju i pritisnite novu kombinaciju tastera. Ako je već koristi
+druga radnja, prvo promenite njenu prečicu. Dugmetom za resetovanje vratite podrazumevanu prečicu.
+Ako se posle ažuriranja nova podrazumevana prečica podudara sa sačuvanom prilagođenom prečicom,
+prilagođena prečica nastavlja da radi. Podešavanja tastature prikazuju obe sukobljene radnje.
 
-_There is no default configuration. You may add any key mappings
-to **tool activators**._
+### Prečice držanjem tastera
+
+_Nema podrazumevanih podešavanja. Možete dodeliti bilo koje tastere
+za **aktiviranje alata**._
 
 ### Opšte
 
-- `Ctrl` + `N`: New file
-- `Ctrl` + `Shift` + `N`: New file from template
-- `Ctrl` + `E`: Export file
-- `Ctrl` + `Shift` + `E`: Export file (text based)
-- `Ctrl` + `Alt` + `Shift` + `E`: Export file as image
-- `Ctrl` + `Shift` + `P`: Export file as PDF
-- `Ctrl` + `Alt` + `E`: Export file as SVG
-- `Ctrl` + `Alt` + `P`: Open packs
-- `Ctrl` + `Alt` + `S`: Open settings
-- `Escape`: Escape
+- `Ctrl` + `N`: Nova datoteka
+- `Ctrl` + `Shift` + `N`: Napravi iz šablona
+- `Ctrl` + `Shift` + `S`: Izvezi
+- `Ctrl` + `Shift` + `E`: Izvezi kao tekst
+- `Ctrl` + `Alt` + `Shift` + `E`: Izvezi kao sliku
+- `Ctrl` + `Shift` + `P`: Izvezi kao PDF
+- `Ctrl` + `Alt` + `E`: Izvezi kao SVG
+- `Ctrl` + `Alt` + `P`: Otvori pakete
+- `Ctrl` + `Alt` + `S`: Otvori podešavanja
+- `Escape`: Taster Escape
 
-### Project
+### Projekat
 
-- `Ctrl` + `K`: Open search
-- `Ctrl` + `Z`: Undo
-- `Ctrl` + `Y`: Redo
-- `Ctrl` + `B`: Open background dialog
-- `Ctrl` + `S`: Save
-- `Alt` + `S`: Change path
-- `Ctrl` + `+`: Zoom in
-- `Ctrl` + `-`: Zoom out
-- `Ctrl` + `Shift` + `Left`: Rotate canvas left
-- `Ctrl` + `Shift` + `Right`: Rotate canvas right
-- Hold `Shift` + `Space` and drag with a mouse or stylus: Rotate around the center of the canvas (configurable under Settings → Inputs → Keyboard → Project)
-- `F11`: Full screen
-- `F12`: Hide UI
-- `Arrow Right`: Next slide in presentation
-- `Arrow Left`: Previous slide in presentation
-- `Page Down`: Next page
-- `Page Up`: Previous page
-- `Ctrl` + `Space`: Pause presentation
-- `Ctrl` + `A`: Select all
-- `Ctrl` + `V`: Pastes the clipboard
-- `Ctrl` + (`1` - `0`): Switch to tool
+- `Ctrl` + `K`: Otvori pretragu
+- `Ctrl` + `Z`: Opozovi
+- `Ctrl` + `Y`: Ponovi
+- `Ctrl` + `Shift` + `B`: Otvori dijalog za pozadinu
+- `Ctrl` + `S`: Sačuvaj
+- `Alt` + `S`: Promeni putanju
+- `Ctrl` + `+`: Uvećaj
+- `Ctrl` + `-`: Umanji
+- `Ctrl` + `Shift` + `Left`: Rotiraj ulevo
+- `Ctrl` + `Shift` + `Right`: Rotiraj udesno
+- Držite `Shift` + `Space` i prevlačite mišem ili digitalnom olovkom za rotiranje oko centra platna (podesivo u odeljku Podešavanja → Unosi → Tastatura → Projekat)
+- `F11`: Ceo ekran
+- `F12`: Sakrij interfejs
+- `Arrow Right`: Sledeći slajd
+- `Arrow Left`: Prethodni slajd
+- `Page Down`: Sledeća stranica
+- `Page Up`: Prethodna stranica
+- `Ctrl` + `Space`: Pauziraj prezentaciju
+- `Ctrl` + `A`: Izaberi sve
+- `Ctrl` + `V`: Nalepi
+- `Ctrl` + (`1` - `0`): Pređi na alatku
 
-## Stylus
+### Uređivanje oznake
 
-### Stylus configurations
+Ove prečice rade dok uređujete oznaku. Na sistemima macOS i iOS možete
+koristiti i `Command` umesto `Ctrl` u podrazumevanim prečicama za oznake.
 
-|                Property |              Values              | Opis                                                                                                                                    |
-| ----------------------: | :------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
-|       Stylus only input | Automatic, Always on, Always off | Prevents accidental marks from your hand or mouse when only stylus input can draw.                                      |
-| Show stylus only toggle |            true, false           | Shows a quick stylus-only switch in the editor after Butterfly detects a stylus.                                        |
-|         Ignore pressure |       Never, First, Always       | Controls whether a stylus pressure changes the stroke and works around inaccurate pressure readings from some styluses. |
+| Prečica                   | Obogaćeni tekst | Markdown          |
+| ------------------------- | --------------- | ----------------- |
+| `Ctrl` + `B`              | Podebljano      | Podebljano        |
+| `Ctrl` + `I`              | Kurziv          | Kurziv            |
+| `Ctrl` + `U`              | Podvučeno       | —                 |
+| `Ctrl` + `Shift` + `X`    | Precrtano       | Precrtano         |
+| `Ctrl` + obrnuti apostrof | —               | Kôd u redu teksta |
+| `Ctrl` + `L`              | Poravnaj ulevo  | —                 |
+| `Ctrl` + `E`              | Centar          | —                 |
+| `Ctrl` + `R`              | Poravnaj udesno | —                 |
+| `Ctrl` + `J`              | Obostrano       | —                 |
 
-### Stylus shortcuts
+Izaberite tekst da biste ga oblikovali ili upotrebite prečicu pre kucanja. U formatu Markdown
+prečica okružuje izbor oznakama ili postavlja kursor između njih.
 
-By default, the stylus is configured to function with the
-following **tool activators**:
+## Digitalna olovka
 
-- `Stylus`: Using the stylus normally. Defaults to `Active Tool`
-- `Inverted Stylus`: Using the stylus in inverted mode. Defaults to the core path eraser preset (existing saved mappings are preserved)
-- `First`: While holding its primary button, if supported. Defaults to  `Toolbar Position 3` (often
-  path-eraser)
-- `Second`: While holding its secondary button, if supported. Defaults to `Toolbar Position 2`
+### Podešavanja digitalne olovke
 
-_By default, the stylus **document actions** are all set to `None`._
+|                              Svojstvo |                  Vrednosti                  | Opis                                                                                                                                            |
+| ------------------------------------: | :-----------------------------------------: | :---------------------------------------------------------------------------------------------------------------------------------------------- |
+|                 Samo digitalna olovka | Automatski, Uvek uključeno, Uvek isključeno | Sprečava slučajne tragove ruke ili miša tako što dozvoljava crtanje samo digitalnom olovkom.                                    |
+| Prikaži prekidač za unos samo olovkom |                 true, false                 | Kad Butterfly prepozna olovku, u uređivaču se pojavljuje prekidač za unos samo olovkom.                                         |
+|                     Zanemari pritisak |              Nikada, Prvi, Uvek             | Određuje da li pritisak digitalne olovke menja potez i zaobilazi problem nepreciznog očitavanja pritiska kod pojedinih olovaka. |
 
-- `Double Stylus`: Double-tapping using a stylus
-- `Triple Stylus`: Triple-tapping using a stylus
-- `Double Inverted Stylus`: Double-tapping using a stylus in inverted mode
-- `Triple Inverted Stylus`: Triple-tapping using a stylus in inverted mode
-- `Double First`: Double-tapping using a stylus while holding its primary button
-- `Triple First`: Triple-tapping using a stylus while holding its primary button
-- `Double Second`: Double-tapping using a stylus while holding its secondary button
-- `Triple Second`: Triple-tapping using a stylus while holding its secondary button
+### Prečice za digitalnu olovku
+
+Digitalna olovka je podrazumevano podešena za
+sledeće načine **aktiviranja alata**:
+
+- `Stylus`: Uobičajena upotreba digitalne olovke. Podrazumevano je `Active Tool`
+- `Inverted Stylus`: Upotreba okrenute digitalne olovke. Podrazumevano se koristi gumica za putanje iz osnovnog paketa (postojeće sačuvane dodele se zadržavaju)
+- `First`: Dok držite primarno dugme olovke, ako je podržano. Podrazumevano je `Toolbar Position 3` (često
+  gumica za putanje)
+- `Second`: Dok držite sekundarno dugme olovke, ako je podržano. Podrazumevano je `Toolbar Position 2`
+
+_Sve **radnje u dokumentu** za digitalnu olovku podrazumevano su podešene na `None`._
+
+- `2× Digitalna olovka`: Dodirnite ekran dvaput digitalnom olovkom
+- `3× Digitalna olovka`: Dodirnite ekran triput digitalnom olovkom
+- `2× Okrenuta digitalna olovka`: Dodirnite ekran dvaput okrenutom digitalnom olovkom
+- `3× Okrenuta digitalna olovka`: Dodirnite ekran triput okrenutom digitalnom olovkom
+- `2× Prvi`: Dodirnite ekran dvaput olovkom dok držite pritisnut prvi taster
+- `3× Prvi`: Dodirnite ekran triput olovkom dok držite pritisnut prvi taster
+- `2× Drugi`: Dodirnite ekran dvaput olovkom dok držite pritisnut drugi taster
+- `3× Drugi`: Dodirnite ekran triput olovkom dok držite pritisnut drugi taster

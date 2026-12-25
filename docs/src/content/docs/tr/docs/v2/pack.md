@@ -2,45 +2,45 @@
 title: Paket
 ---
 
-A pack holds reusable content for documents. Open the Butterfly menu and select **Packs** to create, import, or manage one. Packs can contain components for the Stamp tool, color palettes, text styles, textures, tool presets, and toolbar layouts.
+Paket, belgelerde yeniden kullanabileceğiniz içerikleri saklar. Paket oluşturmak, içe aktarmak veya yönetmek için Butterfly menüsünü açıp **Paketler** seçeneğini belirleyin. Paketler Damga aracı için bileşenler, renk paletleri, metin stilleri, dokular, araç ön ayarları ve araç çubuğu düzenleri içerebilir.
 
-Packs are saved globally, so you can use them in any document. If you want to share the pack in a document, you can bundle it with the document. The Packs dialog also lets you switch storage connections and export a pack as a packaged or raw Butterfly file.
+Paketler uygulama genelinde kaydedildiği için bunları tüm belgelerde kullanabilirsiniz. Bir paketi belgeyle birlikte paylaşmak istiyorsanız paketi belgeye dâhil edebilirsiniz. Paketler iletişim kutusunda depolama bağlantıları arasında geçiş yapabilir ve bir paketi paketlenmiş veya ham Butterfly dosyası olarak dışa aktarabilirsiniz.
 
 ## Özellikler
 
-|  İsim | Tanım                     |
-| ----: | :------------------------ |
-|    Ad | The name of the pack      |
-| Yazar | The author of the pack    |
-| Sürüm | The version of the pack   |
-| Tanım | A description of the pack |
+|  İsim | Tanım                  |
+| ----: | :--------------------- |
+|    Ad | Paketin adı            |
+| Yazar | Paketi hazırlayan kişi |
+| Sürüm | Paketin sürümü         |
+| Tanım | Paketin açıklaması     |
 
-## Components {#components}
+## Bileşenler {#components}
 
-Components are a way to save elements that you use often. You can create your own components or import an existing one using packs.
+Bileşenler, sık kullandığınız öğeleri kaydetmenizi sağlar. Kendi bileşenlerinizi oluşturabilir veya paketler aracılığıyla mevcut bileşenleri içe aktarabilirsiniz.
 
-Use the components navigator page to paste components into your notes.
+Notlarınıza bileşen yapıştırmak için gezgindeki Bileşenler sayfasını kullanın.
 
-### Adding a component into a pack {#adding-a-component-into-a-pack}
+### Pakete bileşen ekleme {#adding-a-component-into-a-pack}
 
-To add a component:
+Bileşen eklemek için şu adımları izleyin:
 
-1. Select the elements on the infinite canvas
-2. Double tap or right click to summon the context menu
-3. Press the plus icon (Add to pack)
-4. Choose the pack
-5. Give a name to the new component, it can be anything.
+1. Sonsuz tuvaldeki öğeleri seçin.
+2. Bağlam menüsünü açmak için çift dokunun veya sağ tıklayın.
+3. Artı simgesine (Pakete ekle) basın.
+4. Paketi seçin.
+5. Yeni bileşene istediğiniz adı verin.
 
-You can use these components with the [stamp tool](../tools/stamp).
+Bu bileşenleri [damga aracıyla](../tools/stamp) kullanabilirsiniz.
 
 ## Stiller
 
-Styles are used to customize the appearance of the text. The paragraph styles can be used to format a whole paragraph (like a heading), while the text styles can be used to format only a part of the text (like a bold word).
+Stiller, metnin görünümünü özelleştirmenizi sağlar. Paragraf stilleriyle başlık gibi bir paragrafın tamamını biçimlendirebilirsiniz. Metin stilleriyle ise metnin yalnızca bir bölümünü biçimlendirebilir, örneğin tek bir sözcüğü kalınlaştırabilirsiniz.
 
 ## Paletler
 
-The color palettes can be used to quickly select colors for the colorable tools. You will see a color picker overlay (as mentioned in the [color picker documentation](../colors)) when you edit a color.
+Renk paletleri, rengi değiştirilebilen araçlar için hızlıca renk seçmenizi sağlar. Bir rengi düzenlerken [renk seçici belgelerinde](../colors) anlatılan açılır renk seçiciyi görürsünüz.
 
-## Tools and toolbars
+## Araçlar ve araç çubukları
 
-Tool presets from packs appear in the [Add catalog](../add/). Save a configured tool as a preset from its properties view to use those settings again. In [Utilities → Toolbars](../utilities/#toolbars), you can save the current toolbar arrangement into a pack and select a saved layout for the document.
+Paketlerdeki araç ön ayarları [Ekle kataloğunda](../add/) görünür. Yapılandırdığınız bir aracın ayarlarını yeniden kullanmak için aracı özellikler ekranından ön ayar olarak kaydedin. [Yardımcı araçlar → Araç çubukları](../utilities/#toolbars) bölümünde mevcut araç çubuğu düzenini bir pakete kaydedebilir ve belge için kayıtlı bir düzen seçebilirsiniz.

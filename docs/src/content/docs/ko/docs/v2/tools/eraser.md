@@ -1,25 +1,25 @@
 ---
-title: Eraser tool
+title: 지우개 도구
 ---
 
-With this tool you can erase the elements on the paper.
+이 도구로 종이 위의 요소를 지울 수 있습니다.
 
-## Configuration
+## 설정
 
-|           Property |     Default    | 설명                                                                                                                                                                          |
-| -----------------: | :------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|               Mode |     Stroke     | `Stroke` cuts touched portions out of strokes and keeps the remaining fragments. `Path` removes the complete touched path or element.       |
-|               선 굵기 |        5       | The width of the stroke                                                                                                                                                     |
-|       Erase shapes | Touch anywhere | [Erase shapes mode](#erase-shapes-mode)                                                                                                                                     |
-| Erase all elements |      false     | Enables erasure for all elements (e.g. images and barcodes), except for those discussed in Erase shapes. |
+|        속성 |      기본값     | 설명                                                                                                                                                        |
+| --------: | :----------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|        모드 |       획      | 획(`Stroke`) 모드에서는 획에 닿은 부분만 잘라내고 나머지 조각은 남깁니다. 경로(`Path`) 모드에서는 닿은 경로나 요소 전체를 지웁니다. |
+|      선 굵기 |       5      | 선 굵기                                                                                                                                                      |
+|    도형 지우기 | 어디든 터치하면 지우기 | [도형 지우기 모드](#erase-shapes-mode)                                                                                                                           |
+| 모든 요소 지우기 |     false    | 도형 지우기에서 별도로 다루는 요소를 제외한 모든 요소(예: 이미지, 바코드)를 지울 수 있도록 합니다.                                             |
 
-### Erase shapes mode {#erase-shapes-mode}
+### 도형 지우기 모드 {#erase-shapes-mode}
 
-Defines which part of a [shape](../shape) or [polygon](../polygon) needs to be touched for it to be
-erased.
+[도형](../shape)이나 [다각형](../polygon)의 어느 부분에 닿아야
+지워지는지 지정합니다.
 
-|                         Mode | 설명                                                                                          |
-| ---------------------------: | :------------------------------------------------------------------------------------------ |
-|           Don't erase shapes | The eraser will not interact with shapes.                                   |
-|    Erase when touching edges | The shape will be erased when the eraser touches any edge.                  |
-| Erase when touching anywhere | The shape will be erased when the eraser is used anywhere inside the shape. |
+|             모드 | 설명                                                   |
+| -------------: | :--------------------------------------------------- |
+|          도형 유지 | 지우개가 도형에 영향을 주지 않습니다.                |
+| 가장자리를 터치하면 지우기 | 지우개가 어느 한 가장자리에 닿으면 도형이 지워집니다.       |
+|   어디든 터치하면 지우기 | 도형 안에서 지우개를 사용하면 위치에 관계없이 도형이 지워집니다. |

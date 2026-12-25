@@ -2,29 +2,29 @@
 title: Presentation
 ---
 
-The Presentation tool animates the camera across a page. You can move and zoom the view between keyframes, pause at breakpoints, and play the result as a presentation. Add the tool from **Add**, then select it to open the presentation toolbar.
+Presentationsverktyget animerar kamerans rörelse över en sida. Du kan flytta och zooma vyn mellan nyckelbilder, pausa vid brytpunkter och spela upp resultatet som en presentation. Lägg till verktyget via **Lägg till** och välj det för att öppna presentationens verktygsfält.
 
-## Create an animation
+## Skapa en animering
 
-1. Open the animation menu in the presentation toolbar and choose **Create**. Give the animation a name.
-2. Move to a frame on the timeline. Position and zoom the canvas where you want the camera to be at that point.
-3. Open the **Keyframe** menu. Add a camera keyframe to record the current position and zoom. Add more keyframes at later frames to create movement between them.
-4. Use **Play** to preview the animation and **Stop** to return to its start. The timeline and frame field let you jump to a specific frame.
+1. Öppna animeringsmenyn i presentationens verktygsfält och välj **Skapa**. Ge animeringen ett namn.
+2. Gå till en bildruta på tidslinjen. Flytta och zooma ritytan så att kameran är där du vill ha den vid den tidpunkten.
+3. Öppna menyn **Nyckelbild**. Lägg till en nyckelbild för kameran för att spara aktuell position och zoom. Lägg till fler nyckelbilder i senare bildrutor för att skapa rörelse mellan dem.
+4. Välj **Spela** för att förhandsgranska animeringen och **Stoppa** för att återgå till början. Med tidslinjen och bildrutefältet kan du hoppa till en viss bildruta.
 
-The Keyframe menu can also record only **Position** or **Zoom**. A **Breakpoint** pauses playback at that frame. Remove an unwanted key from the same menu after selecting its frame.
+I menyn Nyckelbild kan du också spara enbart **Position** eller **Zoom**. En **brytpunkt** pausar uppspelningen vid den bildrutan. Ta bort en oönskad nyckelbild via samma meny när du har valt dess bildruta.
 
-## Adjust and present
+## Justera och presentera
 
-Use the animation menu to duplicate, rename, or delete an animation. The settings menu controls **FPS** (frames per second), the current frame, and the animation's duration. A longer duration gives you more frames to work with; FPS controls playback speed.
+Använd animeringsmenyn för att duplicera, byta namn på eller ta bort en animering. I inställningsmenyn styr du **FPS** (bildrutor per sekund), aktuell bildruta och animeringens längd. En längre animering ger fler bildrutor att arbeta med. FPS styr uppspelningshastigheten.
 
-Open the presentation menu and choose **Play** to enter presentation mode. Butterfly shows the available controls before starting and offers a full-screen option. The same menu can export the animation to PDF using its camera positions and breakpoints. For other output formats, see [Exporting](../../exporting/).
+Öppna presentationsmenyn och välj **Spela** för att gå till presentationsläget. Butterfly visar tillgängliga kontroller före start och låter dig välja helskärmsläge. I samma meny kan du exportera animeringen till PDF utifrån kamerans positioner och brytpunkter. Se [Export](../../exporting/) för andra utdataformat.
 
-## Animation settings
+## Animeringsinställningar
 
-Animation settings are available after you select the tool:
+Animeringsinställningarna blir tillgängliga när du väljer verktyget:
 
-| Setting     | Standard   | Beskrivning                                                                         |
-| ----------- | ---------- | ----------------------------------------------------------------------------------- |
-| FPS         | 24         | Frames played each second.                                          |
-| Varaktighet | 250 frames | Total length of the animation timeline.                             |
-| Keyframes   | Ingen      | Camera position, zoom, and breakpoints recorded at selected frames. |
+| Inställning  | Standard      | Beskrivning                                                                         |
+| ------------ | ------------- | ----------------------------------------------------------------------------------- |
+| FPS          | 24            | Antal bildrutor som spelas upp per sekund.                          |
+| Varaktighet  | 250 bildrutor | Animeringens totala längd på tidslinjen.                            |
+| Nyckelbilder | Ingen         | Kameraposition, zoom och brytpunkter som sparats i valda bildrutor. |

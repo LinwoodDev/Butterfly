@@ -1,42 +1,42 @@
 ---
-title: Stylus tuki
+title: Kosketuskynän tuki
 ---
 
-This page collects the current stylus-input behavior in Butterfly.
+Tällä sivulla kerrotaan, miten kynäsyöte toimii Butterflyssa tällä hetkellä.
 
-## Supported platforms
+## Tuetut alustat
 
-- **Android / mobile:** Stylus input works best and is the main supported path today.
-- **Desktop (Linux):** Stylus input is currently limited by Flutter input support.
-- **Web:** Often a good fallback when desktop stylus behavior is inconsistent.
+- **Android ja mobiililaitteet:** Kynäsyöte toimii parhaiten näillä alustoilla, ja niiden tukea kehitetään ensisijaisesti.
+- **Työpöytä (Linux):** Flutterin syötetuki rajoittaa tällä hetkellä kynäsyötteen toimintaa.
+- **Verkko:** Verkkoversio on usein hyvä vaihtoehto, jos kynä toimii työpöytäsovelluksessa epäjohdonmukaisesti.
 
-## Stylus-related settings
+## Kynän asetukset
 
-You can find stylus-related options in **Settings → Input → Stylus**:
+Kynän asetukset löytyvät kohdasta **Asetukset → Syöte → Kynä**:
 
-See [Settings](../settings/#inputs-and-view) for the other input and view controls.
+Muut syötteen ja näkymän säätimet esitellään sivulla [Asetukset](../settings/#inputs-and-view).
 
-- **Stylus-only input** (changed in 2.5): helps avoid accidental finger/touch drawing when using a stylus.
-- **Stylus-only toggle on stylus detection:** when a stylus is detected, a quick Stylus-only toggle is activated; you can still disable it in **Settings → Input → Stylus**.
-- **Ignore pressure:** useful when pressure data is unreliable. This is set to help with cases where Firefox reports incorrect pressure on first input.
-- **Input test:** lets you verify what pointer/stylus events your device is currently reporting.
+- **Vain kynäsyöte** (muutettu versiossa 2.5): auttaa estämään tahattomat jäljet, kun kosketat näyttöä sormella kynää käyttäessäsi.
+- **Vain kynä -kytkin kynän tunnistuksen yhteydessä:** Kun kynä havaitaan, Vain kynä -tilan pikakytkin aktivoituu. Voit yhä poistaa sen käytöstä kohdassa **Asetukset → Syöte → Kynä**.
+- **Ohita paine:** hyödyllinen, jos painetiedot ovat epäluotettavia. Asetus auttaa, kun Firefox ilmoittaa virheellisen paineen ensimmäisellä kosketuksella.
+- **Syötetesti:** näyttää, mitä osoitin- tai kynätapahtumia laite parhaillaan ilmoittaa.
 
-## Stylus shortcuts and pointer test
+## Kynän pikatoiminnot ja osoitintesti
 
-Butterfly supports stylus shortcuts (button mappings can vary by device/OS). If shortcuts do not behave as expected, open **Input test** first and check button values:
+Butterfly tukee kynän pikatoimintoja. Painikemääritykset voivat vaihdella laitteen ja käyttöjärjestelmän mukaan. Jos pikatoiminnot eivät toimi odotetusti, avaa ensin **Syötetesti** ja tarkista painikkeiden arvot:
 
-You can assign the buttons to [tool activators and document actions](../shortcuts/#tool-activators).
+Voit liittää painikkeisiin [työkalujen aktivointeja ja asiakirjatoimintoja](../shortcuts/#tool-activators).
 
-- **Primary button** commonly appears as `10` (`2`)
-- **Secondary button** commonly appears as `100` (`4`) or `100000` (`32`)
+- **Ensisijainen painike** näkyy yleensä arvona `10` (`2`).
+- **Toissijainen painike** näkyy yleensä arvona `100` (`4`) tai `100000` (`32`).
 
-These values are bit mappings from pointer button flags.
+Arvot vastaavat osoittimen painikelippujen bittejä.
 
-## Known framework limitations
+## Sovelluskehyksen tunnetut rajoitukset
 
-Some stylus issues come from Flutter input handling rather than Butterfly directly.
+Osa kynän ongelmista johtuu siitä, miten Flutter käsittelee syötteitä, eikä suoraan Butterflysta.
 
-- Android S-Pen tracking issue: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846)
-- Linux stylus issue: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
+- S Pen -kynän seurantaongelma Androidissa: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846)
+- Kynäongelma Linuxissa: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
 
-If your setup is affected, please still report it in Butterfly issues with your platform, device model, and app version.
+Jos ongelma koskee sinua, ilmoita siitä myös Butterflyn ongelmanseurannassa. Mainitse alusta, laitemalli ja sovellusversio.

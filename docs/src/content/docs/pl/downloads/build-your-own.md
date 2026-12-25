@@ -5,11 +5,10 @@ title: "Zbuduj swój własny"
 1. Zainstaluj git i wersję Flutter określoną w `app/pubspec.yaml`
 2. Sklonuj repozytorium
 3. Przejdź do katalogu aplikacji
-4. Użyj narzędzia do kompilacji aplikacji
+4. Skompiluj aplikację za pomocą narzędzia Flutter
    - `flutter build apk`
    - `flutter build appbundle`
-   - `flutter build web --wasm --no-deprecated-js-interop --release --no-web-resources-cdn`, then
-     `dart pub get -C ../tools` and `dart run ../tools/build_web_service_worker.dart` by włączyć ładowanie offline
+   - [Kompilacja wersji internetowej z obsługą OneNote i trybu offline](/downloads/selfhosting#simple-server)
    - `flutter build linux`
    - `flutter build windows`
    - `flutter build ios --release --no-codesign`\
@@ -18,22 +17,18 @@ title: "Zbuduj swój własny"
 
 ## Kompilacje offline
 
-The packaging helper separates preparing dependencies online from building with
-local dependencies. It supports Android, Linux, Windows, macOS, iOS, and web from
-one Dart command. Install the Flutter version specified in `app/pubspec.yaml` and
-[rustup](https://rustup.rs), plus the tools for your target:
+Narzędzie do tworzenia pakietów oddziela przygotowanie zależności online od kompilacji z lokalnymi zależnościami. Jedno polecenie Dart obsługuje Androida, Linux, Windows, macOS, iOS i wersję internetową. Zainstaluj wersję Fluttera podaną w `app/pubspec.yaml`, [rustup](https://rustup.rs) i narzędzia dla platformy docelowej.
 
 | `--platform` | Zbuduj host              | Dodatkowe wymagania                                                         | Wyjście w pliku `app/build/`                                          |
 | ------------ | ------------------------ | --------------------------------------------------------------------------- | --------------------------------------------------------------------- |
 | `android`    | Linux, Windows lub macOS | SDK Java i Android z zaakceptowanymi licencjami                             | `app/outputs/flutter-apk/app-<flavor>-release.apk`                    |
 | `linux`      | Linux                    | Biblioteki programistyczne Flutter's Linux, CMake, Ninja, Clang i libsecret | `linux/<arch>/<flavor>/release/bundle/`                               |
-| `windows`    | Okna                     | Narzędzia do kompilacji Flutter Visual Studio                               | `windows/<arch>/<flavor>/runner/Release/`                             |
+| `windows`    | Windows                  | Narzędzia do kompilacji Flutter Visual Studio                               | `windows/<arch>/<flavor>/runner/Release/`                             |
 | `macos`      | macOS                    | Xcode i narzędzia zależności projektu Apple                                 | `macos/Build/Products/Release/butterfly.app`                          |
 | `ios`        | macOS                    | Xcode i narzędzia zależności projektu Apple                                 | `ios/iphoneos/Runner.app` (niepodpisany)           |
-| `web`        | Linux, Windows lub macOS | `wasm-pack` w PATH                                                          | `web/`, łącznie z biblioteką OneNote Wasm oraz offline service worker |
+| `web`        | Linux, Windows lub macOS | `wasm-pack` 0.15.0 w PATH                   | `web/`, łącznie z biblioteką OneNote Wasm oraz offline service worker |
 
-Run these commands from the repository root, choosing the same platform for both
-steps. If omitted, `--platform` defaults to the host OS:
+Uruchom te polecenia w katalogu głównym repozytorium i wybierz tę samą platformę w obu krokach. Jeśli pominiesz `--platform`, zostanie użyty system operacyjny komputera kompilującego.
 
 ```sh
 # Network access is needed for this step, including an initial release build.
@@ -44,56 +39,28 @@ dart tools/build_offline.dart prepare --platform android --flavor production
 dart tools/build_offline.dart build --platform android
 ```
 
-For example, use `--platform linux` for a Linux desktop bundle or `--platform web`
-for the web app. Use `--flavor nightly` for the nightly app; production is the
-default. The build command remembers the prepared flavor and architectures;
-changing them requires preparing again.
+Na przykład użyj `--platform linux` dla pakietu na Linux lub `--platform web` dla aplikacji internetowej. Użyj `--flavor nightly` do wersji nocnej. Domyślnie tworzona jest wersja produkcyjna. Polecenie kompilacji zapamiętuje przygotowany wariant i architektury. Po ich zmianie powtórz przygotowanie.
 
-Additional `--dart-define=KEY=VALUE` options are remembered too. The build command
-also accepts `--analyze-size` and `--code-size-directory` for size reports.
+Dodatkowe opcje `--dart-define=KEY=VALUE` są również zapamiętywane. Polecenie przyjmuje też `--analyze-size` i `--code-size-directory` do tworzenia raportów o rozmiarze.
 
-Android includes ARMv7, ARM64, and x86_64 by default. Pass
-`--target-platform android-arm64` to prepare a smaller APK. Linux and Windows
-default to the host architecture. Linux also accepts an explicit matching target,
-such as `--target-platform linux-arm64` on an ARM64 host. Windows uses the host
-architecture selected by Flutter. macOS prepares both Intel and Apple Silicon
-libraries, and iOS builds for ARM64 devices without code signing. The web build
-also prepares Rust nightly with `rust-src` for the OneNote Wasm compilation.
+Wersja na Androida domyślnie obejmuje ARMv7, ARM64 i x86_64. Użyj `--target-platform android-arm64`, aby przygotować mniejszy plik APK. Linux i Windows domyślnie używają architektury komputera kompilującego. W systemie Linux można też jawnie wskazać zgodną architekturę, np. `--target-platform linux-arm64` na komputerze ARM64. Windows używa architektury komputera wybranej przez Fluttera. macOS przygotowuje biblioteki dla Intel i Apple Silicon. Kompilacja iOS jest przeznaczona dla urządzeń ARM64 bez podpisywania kodu. Kompilacja internetowa używa zestawu narzędzi Rust wskazanego przez parser z platformą docelową `wasm32-unknown-unknown`.
 
-Dependencies are stored in `.offline-build/<platform>`, including a private Pub
-cache, Cargo cache, PDFium archives where used, and Android's Gradle cache.
-Use `--cache-dir /path/to/cache` on both commands to choose another location.
-Flutter and native SDK components, installed Rust toolchains, and native build
-tool caches remain in their installed locations. Keep these, the prepared cache,
-checkout, and platform build directories on the same machine between the two
-steps. Apple builds also need their prepared CocoaPods/Swift package dependencies;
-web builds need the prepared `wasm-pack` tools and their cache.
-Keep `tools/.dart_tool` and the helper's installed Pub dependencies available too.
-Invoke the script directly as shown above so Dart does not resolve dependencies
-automatically during the offline step.
+Zależności są przechowywane w `.offline-build/<platform>` wraz z prywatną pamięcią podręczną Pub, pamięcią Cargo, używanymi archiwami PDFium i pamięcią Gradle dla Androida.
+Aby wybrać inne miejsce, dodaj `--cache-dir /path/to/cache` do obu poleceń.
+Flutter, komponenty natywnych SDK, zainstalowane zestawy narzędzi Rust i pamięci podręczne natywnych narzędzi kompilacji pozostają w pierwotnych lokalizacjach. Między krokami pozostaw je, przygotowaną pamięć podręczną, kopię repozytorium i katalogi kompilacji platformy na tym samym komputerze. Kompilacje Apple wymagają przygotowanych zależności CocoaPods i pakietów Swift. Wersja internetowa wymaga przygotowanych narzędzi `wasm-pack` i ich pamięci podręcznej.
+Zachowaj też `tools/.dart_tool` oraz zależności Pub zainstalowane dla narzędzia.
+Wywołaj skrypt bezpośrednio, jak pokazano wyżej, aby Dart nie rozwiązywał automatycznie zależności podczas etapu offline.
 
-The helper replaces the PDFium download hook only in its private Pub cache. It
-supports the Android, Linux, Windows, and macOS archive layouts; iOS retains its
-existing Core Graphics implementation, and web uses its packaged Wasm assets.
-During the offline build, Pub uses `--offline --enforce-lockfile`, Android's Gradle
-uses offline dependency resolution, and Cargo uses offline mode and a locked
-dependency graph.
-Changed lockfiles, build configuration, or PDFium archives require preparing again.
-Missing dependencies cause the build to fail. To verify that SDKs and other build
-tools also make no unexpected network requests, run the build with networking
-disabled while allowing loopback for local build tool processes.
+Narzędzie zastępuje mechanizm pobierania PDFium tylko w swojej prywatnej pamięci podręcznej Pub. Obsługuje układy archiwów dla Androida, Linuksa, Windows i macOS. iOS zachowuje implementację Core Graphics, a wersja internetowa używa dołączonych zasobów Wasm.
+Podczas kompilacji offline Pub używa `--offline --enforce-lockfile`, Gradle rozwiązuje zależności Androida offline, a Cargo działa offline z zablokowanym grafem zależności.
+Zmiana plików blokad, konfiguracji kompilacji lub archiwów PDFium wymaga ponownego przygotowania.
+Brakujące zależności powodują błąd kompilacji. Aby sprawdzić, czy SDK i inne narzędzia nie wysyłają nieoczekiwanych żądań sieciowych, wyłącz sieć podczas kompilacji, pozostawiając lokalnym procesom dostęp do interfejsu zwrotnego.
 
-The existing Android, Linux, Windows, macOS, iOS, and web CI jobs run the helper's
-prepare and build steps. Android reuses its legacy-packaging build for the offline
-check, and the x86_64 desktop jobs reuse their size-analysis builds. Other targets
-perform an incremental offline rebuild in the same job. Android, Linux, and web
-checks run with only loopback networking; Windows and Apple builds use the helper's
-offline dependency resolution with their prepared native tool caches.
+Zadania CI dla Androida, Linuksa, Windows, macOS, iOS i wersji internetowej wykonują etapy przygotowania i kompilacji. Android wykorzystuje do kontroli offline kompilację ze starszym formatem pakietu, a zadania komputerowe x86_64 korzystają z kompilacji do analizy rozmiaru. Dla innych platform to samo zadanie ponownie kompiluje projekt przyrostowo w trybie offline. Kontrole Androida, Linuksa i wersji internetowej używają tylko interfejsu zwrotnego. Windows i Apple rozwiązują zależności offline za pomocą przygotowanych pamięci podręcznych narzędzi natywnych.
 
-### Locally built PDFium
+### Lokalnie skompilowany PDFium
 
-Packagers can supply their own PDFium archives instead of downloading upstream
-binaries:
+Twórcy pakietów mogą dostarczyć własne archiwa PDFium zamiast pobierać gotowe pliki binarne z projektu źródłowego.
 
 ```sh
 dart tools/build_offline.dart prepare --platform android \
@@ -101,26 +68,18 @@ dart tools/build_offline.dart prepare --platform android \
 dart tools/build_offline.dart build --platform android
 ```
 
-`PDFIUM_ARCHIVE_DIR` is an alternative to `--pdfium-dir`. The directory must contain
-the selected target's gzip-compressed tar archives:
+`PDFIUM_ARCHIVE_DIR` jest alternatywą dla `--pdfium-dir`. Katalog musi zawierać archiwa tar skompresowane za pomocą gzip dla wybranej platformy.
 
-| Platform | Archive names                        | Library inside each archive |
-| -------- | ------------------------------------ | --------------------------- |
-| Android  | `pdfium-android-{arm,arm64,x64}.tgz` | `lib/libpdfium.so`          |
-| Linux    | `pdfium-linux-{arm64,x64}.tgz`       | `lib/libpdfium.so`          |
-| Okna     | `pdfium-win-{arm64,x64}.tgz`         | `bin/pdfium.dll`            |
-| macOS    | `pdfium-mac-{arm64,x64}.tgz`         | `lib/libpdfium.dylib`       |
+| Platforma | Nazwy archiwów                       | Biblioteka w każdym archiwum |
+| --------- | ------------------------------------ | ---------------------------- |
+| Android   | `pdfium-android-{arm,arm64,x64}.tgz` | `lib/libpdfium.so`           |
+| Linux     | `pdfium-linux-{arm64,x64}.tgz`       | `lib/libpdfium.so`           |
+| Windows   | `pdfium-win-{arm64,x64}.tgz`         | `bin/pdfium.dll`             |
+| macOS     | `pdfium-mac-{arm64,x64}.tgz`         | `lib/libpdfium.dylib`        |
 
-Only selected architectures are required. Each library must be a regular file
-for the corresponding ABI. iOS and web do not need these native archives. Build
-PDFium from the Chromium branch specified by `_pdfiumRelease` in the locked
-`pdfium_dart` package's `hook/build.dart`; currently this is `chromium/7811`.
+Wymagane są tylko wybrane architektury. Każda biblioteka musi być zwykłym plikiem dla odpowiedniego ABI. iOS i wersja internetowa nie potrzebują tych natywnych archiwów. Skompiluj PDFium z gałęzi Chromium wskazanej przez `_pdfiumRelease` w `hook/build.dart` zablokowanej wersji pakietu `pdfium_dart`. Obecnie jest to `chromium/7811`.
 
-The helper checks archive contents and records SHA-256 hashes during preparation.
-These hashes detect changes between the two steps; they do not establish the
-provenance of supplied binaries. F-Droid's separate steps for building PDFium from
-source still apply. The helper expects those archives to exist during preparation.
+W trakcie przygotowania narzędzie sprawdza zawartość archiwów i zapisuje skróty SHA-256.
+Skróty wykrywają zmiany między etapami, ale nie potwierdzają pochodzenia dostarczonych plików binarnych. Nadal obowiązują osobne kroki F-Droida do kompilacji PDFium ze źródeł. Narzędzie wymaga tych archiwów już na etapie przygotowania.
 
-After using the helper, running `flutter pub get` in `app` restores the normal
-dependency configuration for development. Run the helper's build command again to
-select its private cache.
+Po użyciu narzędzia wykonaj `flutter pub get` w katalogu `app`, aby przywrócić standardową konfigurację zależności programistycznych. Ponownie uruchom polecenie kompilacji narzędzia, aby wybrać jego prywatną pamięć podręczną.

@@ -1,15 +1,15 @@
 ---
-title: Arguments
+title: อาร์กิวเมนต์
 ---
 
-You can start the app with arguments.
+คุณเริ่มแอปพร้อมอาร์กิวเมนต์บรรทัดคำสั่งได้
 
 `butterfly.exe <Path>`
 
-Path is the path to the file you want to open.
+`Path` คือเส้นทางไปยังไฟล์ที่คุณต้องการเปิด
 
-## Options
+## ตัวเลือก
 
-|         Option | คำอธิบาย                                                                         |
-| -------------: | :------------------------------------------------------------------------------- |
-| `--path`, `-p` | Choose the data directory where all data of Butterfly is stored. |
+|       ตัวเลือก | คำอธิบาย                                          |
+| -------------: | :------------------------------------------------ |
+| `--path`, `-p` | เลือกโฟลเดอร์ที่ Butterfly จะใช้เก็บข้อมูลทั้งหมด |

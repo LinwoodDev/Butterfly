@@ -2,58 +2,58 @@
 title: Ρυθμίσεις
 ---
 
-Open **Settings** with the gear button on the Home view or from the Butterfly menu in a document. Use the search field to find a setting by name. Many settings pages also have a reset action for returning that section to its defaults.
+Ανοίξτε τις **Ρυθμίσεις** πατώντας το γρανάζι στην αρχική οθόνη ή από το μενού Butterfly μέσα σε ένα έγγραφο. Χρησιμοποιήστε το πεδίο αναζήτησης για να βρείτε μια ρύθμιση με το όνομά της. Πολλές σελίδες ρυθμίσεων διαθέτουν επίσης επιλογή επαναφοράς της ενότητας στις προεπιλεγμένες τιμές της.
 
-## General and Personalization
+## Γενικά και εξατομίκευση
 
-**General** shows the current version and links to release notes, support, source code, and project information. **Personalization** controls the app's theme, design, language, interface density, high contrast mode, and the native title bar where available.
+Η ενότητα **Γενικά** εμφανίζει την τρέχουσα έκδοση και συνδέσμους προς τις σημειώσεις έκδοσης, την υποστήριξη, τον πηγαίο κώδικα και πληροφορίες για το έργο. Η **Εξατομίκευση** ελέγχει το θέμα, τον σχεδιασμό, τη γλώσσα, την πυκνότητα της διεπαφής, τη λειτουργία υψηλής αντίθεσης και την εγγενή γραμμή τίτλου, όπου διατίθεται.
 
-Use **Copy system information** to copy the Butterfly version, available device and operating system details, and reported RAM. **Report a bug** lets you review these details and choose whether to include them in the GitHub form. The **Relevant log output** field includes system details, the current error and stack trace when available, and up to three warnings or errors from the last five minutes. Long entries are shortened. Remove private details from the preview before opening GitHub. The link sends the included details to Linwood and GitHub.
+Χρησιμοποιήστε την **Αντιγραφή πληροφοριών συστήματος** για να αντιγράψετε την έκδοση του Butterfly, τα διαθέσιμα στοιχεία συσκευής και λειτουργικού συστήματος και την αναφερόμενη μνήμη RAM. Η **Αναφορά σφάλματος** σάς επιτρέπει να ελέγξετε αυτά τα στοιχεία και να επιλέξετε αν θα συμπεριληφθούν στη φόρμα του GitHub. Το πεδίο **Σχετική έξοδος καταγραφής** περιλαμβάνει στοιχεία συστήματος, το τρέχον σφάλμα και το ίχνος στοίβας όταν διατίθενται, καθώς και έως τρεις προειδοποιήσεις ή σφάλματα των τελευταίων πέντε λεπτών. Οι μεγάλες καταχωρίσεις συντομεύονται. Αφαιρέστε προσωπικά στοιχεία από την προεπισκόπηση πριν ανοίξετε το GitHub. Ο σύνδεσμος στέλνει τα στοιχεία που περιλαμβάνονται στη Linwood και στο GitHub.
 
 ## Συμπεριφορές
 
-Choose whether Butterfly saves automatically, saves after a delay, keeps a visible Save button, or requires manual saving. If you choose delayed autosave, set the delay here too. You can also choose what opens at startup and whether the app starts in full screen.
+Επιλέξτε αν το Butterfly αποθηκεύει αυτόματα, αποθηκεύει με καθυστέρηση, διατηρεί ορατό το κουμπί αποθήκευσης ή απαιτεί χειροκίνητη αποθήκευση. Αν επιλέξετε αυτόματη αποθήκευση με καθυστέρηση, ορίστε εδώ και τη διάρκεια της καθυστέρησης. Μπορείτε επίσης να επιλέξετε τι ανοίγει κατά την εκκίνηση και αν η εφαρμογή ξεκινά σε πλήρη οθόνη.
 
-The **Document states** page under Behaviors controls which editor state Butterfly remembers between sessions. It can remember the current page, camera position, locks, selected tool, navigator, layers, and areas. These are view and editing preferences; they are separate from the document content itself.
+Η σελίδα **Καταστάσεις εγγράφου** στις Συμπεριφορές καθορίζει ποια στοιχεία της κατάστασης του προγράμματος επεξεργασίας θυμάται το Butterfly μεταξύ συνεδριών. Μπορεί να θυμάται την τρέχουσα σελίδα, τη θέση της κάμερας, τα κλειδώματα, το επιλεγμένο εργαλείο, το πλαίσιο περιήγησης, τα επίπεδα και τις περιοχές. Αυτές οι προτιμήσεις προβολής και επεξεργασίας είναι ανεξάρτητες από το περιεχόμενο του εγγράφου.
 
-**Automatic thumbnail framing** chooses how **Update thumbnail on close** captures the last active page. **Whole page content** is the default and fits all visible content into the thumbnail. Choose **Last viewport** to capture the view you left on screen. Automatic updates start enabled for newly created documents; manually capturing a thumbnail disables them for that document.
+Η **Αυτόματη διαμόρφωση μικρογραφιών** καθορίζει πώς η **Ενημέρωση μικρογραφίας στο κλείσιμο** καταγράφει την τελευταία ενεργή σελίδα. Η προεπιλογή **Ολόκληρο το περιεχόμενο σελίδας** προσαρμόζει όλο το ορατό περιεχόμενο ώστε να χωρά στη μικρογραφία. Επιλέξτε **Τελευταία προβολή** για να καταγράψετε την προβολή που αφήσατε στην οθόνη. Οι αυτόματες ενημερώσεις είναι αρχικά ενεργές στα νέα έγγραφα. Η χειροκίνητη λήψη μικρογραφίας τις απενεργοποιεί για το συγκεκριμένο έγγραφο.
 
-**Collaboration options** sets the default toolbar, page, area, cursor, and live preview behavior for new [collaboration sessions](../collaboration/#collaboration-options).
+Οι **Επιλογές συνεργασίας** καθορίζουν την προεπιλεγμένη συμπεριφορά της γραμμής εργαλείων, της σελίδας, της περιοχής, του δρομέα και της ζωντανής προεπισκόπησης για νέες [συνεδρίες συνεργασίας](../collaboration/#collaboration-options).
 
-Other Behavior settings control canvas navigation, rendering, and how imported material is placed. For example, **Spread to pages** affects page based imports, while **Image scale** changes the size used for imported images.
+Άλλες ρυθμίσεις συμπεριφοράς ελέγχουν την πλοήγηση στον καμβά, την απόδοση και την τοποθέτηση του εισαγόμενου υλικού. Για παράδειγμα, η **Κατανομή σε σελίδες** επηρεάζει τις εισαγωγές που βασίζονται σε σελίδες, ενώ η **Κλίμακα εικόνας** αλλάζει το μέγεθος των εισαγόμενων εικόνων.
 
 ### Μέγεθος προσωρινής μνήμης εικόνας
 
-**Settings → Behaviors → Image cache size** limits how much memory Butterfly uses to cache images **per open document**. A larger cache can make scrolling through image-heavy notes smoother.
+Η επιλογή **Ρυθμίσεις → Συμπεριφορές → Μέγεθος προσωρινής μνήμης εικόνας** περιορίζει τη μνήμη που χρησιμοποιεί το Butterfly για την προσωρινή αποθήκευση εικόνων **ανά ανοιχτό έγγραφο**. Η μεγαλύτερη προσωρινή μνήμη μπορεί να κάνει την κύλιση ομαλότερη σε σημειώσεις με πολλές εικόνες.
 
-By default, **Automatic** chooses a limit based on the RAM your device reports. This can be slightly less than the advertised capacity.
+Από προεπιλογή, η επιλογή **Αυτόματο** ορίζει ένα όριο βάσει της μνήμης RAM που αναφέρει η συσκευή σας. Η τιμή αυτή μπορεί να είναι λίγο μικρότερη από την ονομαστική χωρητικότητα.
 
-| Typical device RAM | Reported RAM       | Automatic limit per document |
-| ------------------ | ------------------ | ---------------------------: |
-| 4 GB or less       | Below 5 GiB        |                      128 MiB |
-| 6 GB               | 5 to under 7 GiB   |                      192 MiB |
-| 8 GB               | 7 to under 10 GiB  |                      256 MiB |
-| 12 GB              | 10 to under 14 GiB |                      384 MiB |
-| 16 GB or more      | 14 GiB or more     |                      512 MiB |
+| Τυπική RAM συσκευής | Ανιχνευμένη RAM            | Αυτόματο όριο ανά έγγραφο |
+| ------------------- | -------------------------- | ------------------------: |
+| 4 GB ή λιγότερα     | Κάτω από 5 GiB             |                   128 MiB |
+| 6 GB                | Από 5 έως κάτω από 7 GiB   |                   192 MiB |
+| 8 GB                | Από 7 έως κάτω από 10 GiB  |                   256 MiB |
+| 12 GB               | Από 10 έως κάτω από 14 GiB |                   384 MiB |
+| 16 GB ή περισσότερα | 14 GiB ή περισσότερα       |                   512 MiB |
 
-If Butterfly can't detect the device's RAM, it uses 128 MiB.
+Αν το Butterfly δεν μπορεί να εντοπίσει τη μνήμη RAM της συσκευής, χρησιμοποιεί 128 MiB.
 
-To set your own limit, drag the slider or enter an exact value in MiB. **Extended range** lets you drag to higher values without changing the current selection. Choose **Automatic** to restore the recommended limit, then select **Save**.
+Για να ορίσετε δικό σας όριο, σύρετε το ρυθμιστικό ή εισαγάγετε μια ακριβή τιμή σε MiB. Το **Εκτεταμένο εύρος** επιτρέπει τη μετακίνηση του ρυθμιστικού σε υψηλότερες τιμές χωρίς να αλλάζει την τρέχουσα επιλογή. Επιλέξτε **Αυτόματο** για να επαναφέρετε το συνιστώμενο όριο και έπειτα **Αποθήκευση**.
 
-## Inputs and View {#inputs-and-view}
+## Μέθοδοι εισαγωγής και προβολή {#inputs-and-view}
 
-**Inputs** has separate Mouse, Touch, Keyboard, and Stylus pages. Assign tool activators and document actions, adjust input sensitivity, and use the pointer test to inspect input events. See [Shortcuts](../shortcuts/) and [Stylus support](../stylus-support/) for detailed controls.
+Οι **Μέθοδοι εισαγωγής** έχουν ξεχωριστές σελίδες για ποντίκι, αφή, πληκτρολόγιο και γραφίδα. Αντιστοιχίστε ενεργοποιήσεις εργαλείων και ενέργειες εγγράφου, ρυθμίστε την ευαισθησία εισόδου και χρησιμοποιήστε τη δοκιμή δείκτη για να ελέγξετε τα συμβάντα εισόδου. Δείτε τις [Συντομεύσεις](../shortcuts/) και την [Υποστήριξη γραφίδας](../stylus-support/) για λεπτομέρειες σχετικά με τα χειριστήρια.
 
-**View** changes the layout of the editor: zoom controls, properties panel, toolbar position and size, navigation rail, and navigator previews. Its Home section controls file thumbnails and whether file extensions are shown. These settings affect the interface across documents; the [Utilities camera tab](../utilities/#camera) changes the view of the current document.
+Η **Προβολή** αλλάζει τη διάταξη του προγράμματος επεξεργασίας: χειριστήρια ζουμ, πλαίσιο ιδιοτήτων, θέση και μέγεθος γραμμής εργαλείων, πλευρική γραμμή πλοήγησης και προεπισκοπήσεις περιήγησης. Η ενότητα της αρχικής οθόνης ελέγχει τις μικρογραφίες αρχείων και την εμφάνιση των επεκτάσεων αρχείων. Αυτές οι ρυθμίσεις επηρεάζουν τη διεπαφή σε όλα τα έγγραφα. Η [καρτέλα κάμερας στα βοηθήματα](../utilities/#camera) αλλάζει την προβολή του τρέχοντος εγγράφου.
 
-**Camera controls** can be **Temporary on mobile** (the default), **Hidden**, **Temporary**, or **Always**. Temporary controls appear when you zoom or rotate and fade out after five seconds of inactivity. They stay visible while you interact with the controls or edit a value. Temporary on mobile keeps the controls always visible on larger screens. Choose their position, layout, and rotation display separately in View.
+Για τα **Χειριστήρια κάμερας** μπορείτε να επιλέξετε **Προσωρινά σε κινητά** (προεπιλογή), **Κρυφά**, **Προσωρινά** ή **Πάντα**. Τα προσωρινά χειριστήρια εμφανίζονται όταν αλλάζετε το ζουμ ή την περιστροφή και σβήνουν σταδιακά μετά από πέντε δευτερόλεπτα αδράνειας. Παραμένουν ορατά όσο τα χρησιμοποιείτε ή επεξεργάζεστε μια τιμή. Με την επιλογή «Προσωρινά σε κινητά» τα χειριστήρια παραμένουν πάντα ορατά σε μεγαλύτερες οθόνες. Επιλέξτε χωριστά τη θέση, τη διάταξη και την ένδειξη περιστροφής στην Προβολή.
 
-## Data and Connections {#data-and-connections}
+## Δεδομένα και συνδέσεις {#data-and-connections}
 
-**Data** contains backup and data directory options, template and pack management, file export, and settings import, export, or reset. Before changing the data directory, see [Storage](../storage/#data-directory) for where Butterfly keeps documents and reusable assets.
+Η ενότητα **Δεδομένα** περιλαμβάνει επιλογές αντιγράφων ασφαλείας και καταλόγου δεδομένων, διαχείριση προτύπων και πακέτων, εξαγωγή αρχείων και εισαγωγή, εξαγωγή ή επαναφορά ρυθμίσεων. Πριν αλλάξετε τον κατάλογο δεδομένων, δείτε την [Αποθήκευση](../storage/#data-directory) για να μάθετε πού διατηρεί το Butterfly τα έγγραφα και τους επαναχρησιμοποιήσιμους πόρους.
 
-**Connections** manages external storage on supported native platforms. Add a connection, choose the default connection, or open one to manage it. See [Remote storage](../storage/#remote) for the WebDAV setup steps and offline sync behavior. Connections are unavailable in the web app.
+Από τις **Συνδέσεις** διαχειρίζεστε τον εξωτερικό χώρο αποθήκευσης στις υποστηριζόμενες εγγενείς πλατφόρμες. Προσθέστε μια σύνδεση, επιλέξτε την προεπιλεγμένη ή ανοίξτε μία για να τη διαχειριστείτε. Δείτε την [Απομακρυσμένη αποθήκευση](../storage/#remote) για τα βήματα ρύθμισης WebDAV και τη συμπεριφορά συγχρονισμού εκτός σύνδεσης. Οι συνδέσεις δεν είναι διαθέσιμες στην εφαρμογή ιστού.
 
-## Experiments and Logs
+## Πειράματα και αρχεία καταγραφής
 
-**Experiments** contains optional features that may change, including [Collaboration](../collaboration/). **Logs** provides diagnostic information when you need to investigate a problem or report a bug.
+Τα **Πειράματα** περιέχουν προαιρετικές λειτουργίες που ενδέχεται να αλλάξουν, όπως η [Συνεργασία](../collaboration/). Τα **Αρχεία καταγραφής** παρέχουν διαγνωστικές πληροφορίες για τη διερεύνηση προβλημάτων ή την αναφορά σφαλμάτων.

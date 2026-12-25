@@ -2,26 +2,26 @@
 title: Текстура
 ---
 
-The texture tool allows you to add a background texture to a small area of the canvas.
-Use it when only a part of the canvas should have a background pattern. To change the background of
-the whole page, use the [background settings](../../background) instead.
+Інструмент «Текстура» дає змогу додати фонову текстуру на невелику ділянку полотна.
+Використовуйте його, коли фоновий візерунок потрібен лише на частині полотна. Щоб змінити фон
+усієї сторінки, скористайтеся [налаштуваннями фону](../../background).
 
-## Usage
+## Використання
 
-1. Select the texture tool.
-2. Choose the texture in the tool configuration.
-3. Drag on the canvas to create the textured area.
+1. Виберіть інструмент «Текстура».
+2. Виберіть текстуру в налаштуваннях інструмента.
+3. Протягніть вказівник по полотну, щоб створити ділянку з текстурою.
 
-The created texture behaves like a surface element. You can move, resize, arrange, or delete it like
-other elements.
+Створена текстура поводиться як елемент поверхні. Її можна переміщувати, масштабувати, упорядковувати й видаляти, як
+інші елементи.
 
 ## Конфігурація
 
-| Властивість                | Типово            | Опис                                                                              |
-| -------------------------- | ----------------- | --------------------------------------------------------------------------------- |
-| Texture preset             | Blank pattern     | Choose a built-in light or dark pattern, then customize it.       |
-| Background color and alpha | White, 255        | Color and opacity behind the pattern lines.                       |
-| Vertical lines             | Width 0, count 1  | Adjust line color, alpha, spacing, group count, and stroke width. |
-| Horizontal lines           | Height 0, count 1 | Adjust line color, alpha, spacing, group count, and stroke width. |
+| Властивість              | Типово                | Опис                                                                                                    |
+| ------------------------ | --------------------- | ------------------------------------------------------------------------------------------------------- |
+| Заготовка текстури       | Порожній візерунок    | Виберіть вбудований світлий або темний візерунок і налаштуйте його.                     |
+| Колір і альфа-канал фону | Білий, 255            | Колір і непрозорість фону за лініями візерунка.                                         |
+| Вертикальні лінії        | Ширина 0, кількість 1 | Налаштуйте колір ліній, альфа-канал, інтервал, кількість ліній у групі й ширину штриха. |
+| Горизонтальні лінії      | Висота 0, кількість 1 | Налаштуйте колір ліній, альфа-канал, інтервал, кількість ліній у групі й ширину штриха. |
 
-These are the same pattern controls used for a [page background](../../background/#pattern-layers). The Texture tool creates a separate canvas element; [paint](../../paints/) controls strokes and fills on drawing tools.
+Такі самі параметри візерунка використовуються для [фону сторінки](../../background/#pattern-layers). Інструмент «Текстура» створює окремий елемент полотна. [Контури й заливки](../../paints/) визначають вигляд штрихів і заливок інструментів малювання.

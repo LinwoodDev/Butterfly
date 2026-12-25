@@ -1,25 +1,24 @@
 ---
-title: Eraser tool
+title: Nástroj «Guma»
 ---
 
-With this tool you can erase the elements on the paper.
+Tímto nástrojem vymažete prvky na papíře.
 
 ## Konfigurace
 
-|               Majetek |     Výchozí    | Popis                                                                                                                                                                       |
-| --------------------: | :------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|                  Mode |      Zdvih     | `Stroke` cuts touched portions out of strokes and keeps the remaining fragments. `Path` removes the complete touched path or element.       |
-|                 Šířka |        5       | Šířka zdvihu                                                                                                                                                                |
-|         Vymazat tvary | Touch anywhere | [Erase shapes mode](#erase-shapes-mode)                                                                                                                                     |
-| Vymazat všechny prvky |    nepravda    | Enables erasure for all elements (e.g. images and barcodes), except for those discussed in Erase shapes. |
+|               Majetek |    Výchozí    | Popis                                                                                                                                   |
+| --------------------: | :-----------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
+|                 Režim |      Tah      | `Tah` vymaže jen dotčené části tahů a zbytek zachová. `Cesta` odstraní celou dotčenou cestu nebo prvek. |
+|            Šířka tahu |       5       | Šířka tahu                                                                                                                              |
+|         Vymazat tvary | Dotyk kdekoli | [Režim mazání tvarů](#erase-shapes-mode)                                                                                                |
+| Vymazat všechny prvky |     false     | Povolí mazání všech prvků, například obrázků a čárových kódů, kromě těch popsaných v části Mazání tvarů.                |
 
-### Erase shapes mode {#erase-shapes-mode}
+### Režim mazání tvarů {#erase-shapes-mode}
 
-Defines which part of a [shape](../shape) or [polygon](../polygon) needs to be touched for it to be
-erased.
+Určí, které části [tvaru](../shape) nebo [mnohoúhelníku](../polygon) se musíte dotknout, aby se vymazal.
 
-|                        Mode | Popis                                                                                       |
-| --------------------------: | :------------------------------------------------------------------------------------------ |
-|              Nesmazat tvary | The eraser will not interact with shapes.                                   |
-| Vymazat při dotyku na hrany | The shape will be erased when the eraser touches any edge.                  |
-| Vymazat při dotyku kdekoliv | The shape will be erased when the eraser is used anywhere inside the shape. |
+|                       Režim | Popis                                                           |
+| --------------------------: | :-------------------------------------------------------------- |
+|              Nesmazat tvary | Guma tvary ignoruje.                            |
+| Vymazat při dotyku na hrany | Guma vymaže tvar při dotyku kteréhokoli okraje. |
+| Vymazat při dotyku kdekoliv | Guma vymaže tvar při dotyku kdekoli uvnitř.     |

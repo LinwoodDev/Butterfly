@@ -1,22 +1,23 @@
 ---
-title: Nattlig bygger
+title: Nattlige bygg
 ---
 
 :::warning
 
-Ikke bruk den nattlige versjonen av Butterfly til produksjon.
+Ikke bruk den nattlige versjonen av Butterfly i produksjon.
 
 :::
 
-Nattlige bygg er utformet for å gi deg muligheten til å teste den nyeste versjonen og få de nyeste funksjonene og gi tilbakemeldinger.
+Med nattlige bygg kan du teste den nyeste versjonen, prøve de nyeste funksjonene
+og gi tilbakemeldinger.
 
-## Få byggene
+## Last ned byggene
 
-Gå til nedlastingssidene i din plattform.
-Alle nattlige bygger også blir publisert som forhåndslansering på github.
+Gå til nedlastingssidene for plattformen din.
+Alle nattlige bygg publiseres også som forhåndsutgaver på GitHub.
 
 ## Eksperimenter
 
-Eksperimenter er egenskaper som ikke er klar til produksjon ennå.
-Standard at de er deaktivert. You can enable them in the settings under `Experiments`.
-Denne fanen er bare synlig i nattlig versjon.
+Eksperimenter er funksjoner som ennå ikke er klare for bruk i produksjon.
+De er slått av som standard. Du kan slå dem på under `Eksperimenter` i innstillingene.
+Denne fanen vises bare i den nattlige versjonen.

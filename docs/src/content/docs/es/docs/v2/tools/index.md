@@ -2,14 +2,14 @@
 title: "Herramientas"
 ---
 
-Tools draw, edit, import, or arrange content on the canvas. View tools control how you work with it, while action tools run a command immediately.
+Las herramientas permiten dibujar, editar, importar u organizar contenido en el lienzo. Las herramientas de vista controlan la interacción con el lienzo. Las de acción ejecutan un comando inmediatamente.
 
-Use the sidebar to learn more about individual tools. For file workflows, see [Importing](../importing/) and [Exporting](../exporting/).
+Consulta la barra lateral para saber más sobre cada herramienta. Para trabajar con archivos, consulta [Importar](../importing/) y [Exportar](../exporting/).
 
-Add a tool with the plus button. Drag toolbar tools to reorder them, and select one to use it. Select a configurable tool again to open its properties. Action tools run immediately when selected.
+Añade una herramienta con el botón más. Arrastra las herramientas para reordenarlas en la barra y elige una para usarla. Vuelve a seleccionar una herramienta configurable para abrir sus propiedades. Las herramientas de acción se ejecutan al seleccionarlas.
 
-The name of the tool will be displayed as tooltip on hover on the tool.
+Al pasar el puntero sobre la herramienta, aparecerá su nombre.
 
-## Temporary tools {#temporary-tools}
+## Herramientas temporales {#temporary-tools}
 
-There can be only one temporary tool at a time. It appears on the left of the toolbar and will disappear when another tool is selected.
+Solo puede haber una herramienta temporal activa a la vez. Aparece a la izquierda de la barra de herramientas y desaparece al elegir otra herramienta.

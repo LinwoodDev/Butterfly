@@ -1,22 +1,22 @@
 ---
-title: Community
+title: Komunitas
 ---
 
-Welcome to the community section.
+Selamat datang di bagian komunitas.
 
-## Acknowledgements
+## Ucapan terima kasih
 
-A special thanks goes to:
+Terima kasih khusus kami sampaikan kepada:
 
-- [Flutter](https://github.com/flutter/flutter) for providing this useful crossplatform ui framework
-- [window_manager](https://github.com/leanflutter/window_manager) for all this useful desktop window features
-- [Starlight](https://github.com/withastro/starlight) for an easy-to-use static react documentation framework
-- [Phosphor Icons](https://phosphoricons.com/) for the beautiful icons
+- [Flutter](https://github.com/flutter/flutter) atas kerangka kerja antarmuka lintas platform yang bermanfaat ini
+- [window_manager](https://github.com/leanflutter/window_manager) atas berbagai fitur jendela desktop yang berguna
+- [Starlight](https://github.com/withastro/starlight) atas kerangka kerja dokumentasi statis berbasis React yang mudah digunakan
+- [Phosphor Icons](https://phosphoricons.com/) atas ikon-ikon yang indah
 
-All other licenses can you found in the settings.
+Semua lisensi lainnya dapat Anda temukan di pengaturan.
 
-## Useful links
+## Tautan berguna
 
 - [GitHub](https://github.com/LinwoodDev/Butterfly)
-- [Matrix](https://go.linwood.dev/matrix) (Recommended)
+- [Matrix](https://go.linwood.dev/matrix) (disarankan)
 - [Discord](https://go.linwood.dev/discord)

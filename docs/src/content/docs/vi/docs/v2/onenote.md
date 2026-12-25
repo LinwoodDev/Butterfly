@@ -1,297 +1,241 @@
 ---
-title: Importing from Microsoft OneNote
+title: Nhập từ Microsoft OneNote
 ---
 
 :::note
-This feature is only available in Butterfly 2.6.0-beta.1 and later.
+Tính năng này chỉ có trong Butterfly 2.6.0-beta.1 trở lên.
 :::
 
-Butterfly can convert Microsoft OneNote sections and packaged notebooks into
-Butterfly documents.
+Butterfly có thể chuyển các phần và sổ tay đã đóng gói của Microsoft OneNote thành tài liệu Butterfly.
 
-## Supported file types
+## Các loại tệp được hỗ trợ
 
-Butterfly supports these OneNote formats:
+Butterfly hỗ trợ các định dạng OneNote sau.
 
-- `.one` — a single OneNote section
-- `.onepkg` — a packaged OneNote notebook containing multiple sections and
-  section groups
+- `.one` — một phần riêng của OneNote
+- `.onepkg` — sổ tay OneNote đã đóng gói chứa nhiều phần và nhóm phần
 
-For transferring an entire notebook, `.onepkg` is usually the most convenient
-format. Use `.one` when you only want to transfer one section.
+Để chuyển toàn bộ sổ tay, `.onepkg` thường là định dạng thuận tiện nhất. Dùng `.one` nếu bạn chỉ muốn chuyển một phần.
 
-Butterfly does not currently import loose `.onetoc2` files or a ZIP file
-downloaded from OneNote for the web directly.
+Hiện tại, Butterfly chưa thể nhập trực tiếp tệp `.onetoc2` riêng lẻ hoặc tệp ZIP tải từ OneNote trên web.
 
 :::note
-Keep the original OneNote files until you have reviewed the imported document.
-Importing is a conversion, and some OneNote features cannot be represented
-exactly in Butterfly.
+Giữ lại các tệp OneNote gốc cho đến khi bạn đã kiểm tra tài liệu nhập vào.
+Quá trình nhập bao gồm chuyển đổi dữ liệu và một số tính năng OneNote không thể được thể hiện chính xác trong Butterfly.
 :::
 
-## Exporting from the OneNote desktop app
+## Xuất từ ứng dụng OneNote trên máy tính
 
-The instructions below apply to the OneNote desktop application on Windows,
-as included with Microsoft 365 and recent desktop versions of Microsoft
-Office.
+Hướng dẫn dưới đây áp dụng cho ứng dụng OneNote trên Windows đi kèm Microsoft 365 và các phiên bản Microsoft Office gần đây dành cho máy tính.
 
-Before exporting, allow OneNote to finish synchronizing the notebook. This is
-especially important for notebooks stored in OneDrive or SharePoint.
+Trước khi xuất, hãy đợi OneNote đồng bộ xong sổ tay. Điều này đặc biệt quan trọng với sổ tay lưu trong OneDrive hoặc SharePoint.
 
-### Exporting an entire notebook
+### Xuất toàn bộ sổ tay
 
-1. Open the notebook in the OneNote desktop application.
-2. Select **File** in the upper-left corner.
-3. Select **Export**.
-4. Under **Export Current**, select **Notebook**.
-5. Under **Select Format**, select **OneNote Package (`*.onepkg`)**.
-6. Select **Export**.
-7. Choose a local folder and enter a name for the exported file.
-8. Select **Save**.
+1. Mở sổ tay trong ứng dụng OneNote trên máy tính.
+2. Chọn **Tệp** ở góc trên bên trái.
+3. Chọn **Xuất dữ liệu**.
+4. Trong **Xuất nội dung hiện tại**, chọn **Sổ tay**.
+5. Trong **Chọn định dạng**, chọn **Gói OneNote (`*.onepkg`)**.
+6. Chọn **Xuất dữ liệu**.
+7. Chọn thư mục trên máy rồi nhập tên cho tệp xuất.
+8. Chọn **Lưu**.
 
-You can now import the resulting `.onepkg` file into Butterfly.
+Bây giờ bạn có thể nhập tệp `.onepkg` vừa tạo vào Butterfly.
 
-The package contains the notebook's sections and section groups. Butterfly
-uses this structure when naming and organizing the imported pages.
+Gói này chứa các phần và nhóm phần của sổ tay. Butterfly dựa vào cấu trúc này để đặt tên và sắp xếp các trang đã nhập.
 
 :::note
-The available formats can differ between OneNote versions. If **OneNote
-Package (`*.onepkg`)** is not shown, export the sections separately as `.one`
-files using the instructions below.
+Các định dạng có sẵn có thể khác nhau giữa các phiên bản OneNote. Nếu không thấy **Gói OneNote (`*.onepkg`)**, hãy xuất riêng từng phần thành tệp `.one` theo hướng dẫn bên dưới.
 :::
 
-### Exporting a single section
+### Xuất một phần riêng lẻ
 
-1. Open the notebook in the OneNote desktop application.
+1. Mở sổ tay trong ứng dụng OneNote trên máy tính.
 
-2. Select the section that you want to export.
+2. Chọn phần bạn muốn xuất.
 
-3. Select **File**.
+3. Chọn **Tệp tin**.
 
-4. Select **Export**.
+4. Chọn **Xuất dữ liệu**.
 
-5. Under **Export Current**, select **Section**.
+5. Trong **Xuất nội dung hiện tại**, chọn **Phần**.
 
-6. Under **Select Format**, select **OneNote Section (`*.one`)**.
+6. Trong **Chọn định dạng**, chọn **Phần OneNote (`*.one`)**.
 
-   Depending on your OneNote version, this option may be named
-   **OneNote 2010–2016 Section (`*.one`)**.
+   Tùy phiên bản OneNote, tùy chọn này có thể tên là **Phần OneNote 2010–2016 (`*.one`)**.
 
-7. Select **Export**.
+7. Chọn **Xuất dữ liệu**.
 
-8. Choose a local folder and enter a name for the section.
+8. Chọn thư mục trên máy rồi nhập tên cho phần đó.
 
-9. Select **Save**.
+9. Chọn **Lưu**.
 
-Repeat these steps for every section that you want to move to Butterfly.
+Lặp lại các bước này cho từng phần bạn muốn chuyển sang Butterfly.
 
-Exporting sections individually does not preserve the complete notebook
-hierarchy in one file. Each `.one` file is imported separately.
+Khi xuất từng phần riêng lẻ, toàn bộ cấu trúc phân cấp của sổ tay không được giữ trong cùng một tệp. Mỗi tệp `.one` được nhập riêng.
 
-### Do not export as PDF for a OneNote import
+### Không xuất thành PDF nếu muốn nhập dưới dạng OneNote
 
-The OneNote export screen also offers formats such as PDF and XPS. These
-formats contain a rendered copy of the pages rather than their original
-OneNote structure.
+Màn hình xuất của OneNote cũng có các định dạng như PDF và XPS. Các định dạng này chứa bản sao đã kết xuất của các trang và không giữ cấu trúc OneNote gốc.
 
-Choose `.one` or `.onepkg` when you want Butterfly to convert editable content
-such as text, handwriting, images, tables, and attachments.
+Chọn `.one` hoặc `.onepkg` nếu bạn muốn Butterfly chuyển đổi nội dung có thể chỉnh sửa như văn bản, chữ viết tay, hình ảnh, bảng và tệp đính kèm.
 
-Use PDF import only when a visual, non-editable representation of the OneNote
-pages is sufficient.
+Chỉ dùng tính năng nhập PDF khi bạn chỉ cần bản hiển thị của các trang OneNote mà không cần chỉnh sửa.
 
-## Alternative: downloading a notebook from OneNote for the web
+## Cách khác là tải sổ tay từ OneNote trên web
 
-Microsoft also provides a notebook download through OneNote for the web.
+Microsoft cũng cho phép tải sổ tay xuống qua OneNote trên web.
 
-This method is currently limited to notebooks stored in a personal OneDrive
-account. It is not available for notebooks stored in a work or school
-OneDrive account or in SharePoint.
+Hiện tại, cách này chỉ áp dụng cho sổ tay lưu trong tài khoản OneDrive cá nhân. Bạn không thể dùng cách này cho sổ tay trong tài khoản OneDrive của cơ quan, trường học hoặc trong SharePoint.
 
-1. Open OneNote for the web in a browser.
-2. Find the notebook in the notebook list.
-3. Right-click the notebook.
-4. Select **Export notebook**.
-5. Confirm the export.
-6. Wait for the notebook to be downloaded.
-7. Extract the downloaded ZIP archive.
+1. Mở OneNote trên web bằng trình duyệt.
+2. Tìm sổ tay trong danh sách sổ tay.
+3. Nhấp chuột phải vào sổ tay.
+4. Chọn **Xuất sổ tay**.
+5. Xác nhận xuất.
+6. Đợi tải sổ tay xuống hoàn tất.
+7. Giải nén tệp ZIP đã tải.
 
-The extracted notebook usually contains individual `.one` section files and
-an `.onetoc2` table-of-contents file.
+Sổ tay sau khi giải nén thường chứa các tệp `.one` riêng cho từng phần và một tệp mục lục `.onetoc2`.
 
-Butterfly cannot currently import the downloaded ZIP archive or the
-`.onetoc2` file directly. Import the contained `.one` section files one at a
-time.
+Butterfly hiện chưa thể nhập trực tiếp tệp ZIP đã tải xuống hoặc tệp `.onetoc2`. Hãy nhập lần lượt từng tệp `.one` tương ứng với các phần bên trong.
 
-For a complete notebook import that preserves more of its hierarchy, prefer a
-`.onepkg` export from the Windows desktop application when that option is
-available.
+Để nhập toàn bộ sổ tay và giữ được nhiều hơn cấu trúc phân cấp, hãy ưu tiên xuất dạng `.onepkg` từ ứng dụng trên Windows nếu có tùy chọn này.
 
-## Importing the file into Butterfly
+## Nhập tệp vào Butterfly
 
-1. Open Butterfly.
-2. Open an existing Butterfly document or create a new one.
-3. Open the **Add** dialog.
-4. Select **OneNote**.
-5. Choose the exported `.one` or `.onepkg` file.
-6. Wait while Butterfly reads and converts the file.
-7. Complete any dialogs concerning embedded XPS printouts.
-8. Review the imported pages.
+1. Mở Butterfly.
+2. Mở tài liệu Butterfly hiện có hoặc tạo một tài liệu mới.
+3. Mở hộp thoại **Thêm**.
+4. Chọn **OneNote**.
+5. Chọn tệp `.one` hoặc `.onepkg` đã xuất.
+6. Đợi Butterfly đọc và chuyển đổi tệp.
+7. Hoàn tất các hộp thoại liên quan đến bản in XPS được nhúng.
+8. Kiểm tra các trang đã nhập.
 
-A `.one` file imports one section. A `.onepkg` file can contain multiple
-sections and section groups.
+Một tệp `.one` nhập một phần. Một tệp `.onepkg` có thể chứa nhiều phần và nhóm phần.
 
-Butterfly creates a page for each supported OneNote page and attempts to
-preserve supported content, including:
+Butterfly tạo một trang cho mỗi trang OneNote được hỗ trợ và cố gắng giữ lại nội dung được hỗ trợ, bao gồm
 
-- Text and basic rich-text formatting
-- Handwriting and ink strokes
-- Images
-- Tables
-- Attached files
-- Printed document pages, when their XPS data can be converted to PDF
+- Văn bản và các định dạng văn bản cơ bản
+- Chữ viết tay và nét mực
+- Hình ảnh
+- Bảng
+- Tệp đính kèm
+- Các trang tài liệu in nếu dữ liệu XPS có thể chuyển sang PDF
 
-Section and section-group names are used as part of the imported Butterfly
-page paths.
+Tên phần và nhóm phần được dùng trong đường dẫn đến các trang đã nhập vào Butterfly.
 
-## Import limitations
+## Giới hạn khi nhập
 
-OneNote and Butterfly use different document models. The importer therefore
-cannot guarantee a pixel-perfect or fully editable copy of every page.
+OneNote và Butterfly sử dụng các mô hình tài liệu khác nhau. Vì thế, trình nhập không thể bảo đảm mọi trang đều giống bản gốc đến từng pixel hoặc toàn bộ nội dung đều chỉnh sửa được.
 
-After importing, check in particular:
+Sau khi nhập, hãy đặc biệt kiểm tra các mục sau.
 
-- Text positioning and wrapping
-- Fonts that are not installed on the current device
-- Complex formatting
-- Tables and nested content
-- Equations and uncommon OneNote objects
-- Embedded files
-- Page backgrounds
-- Printed documents
-- Internal links between OneNote pages
-- Password-protected or encrypted sections
+- Vị trí văn bản và cách ngắt dòng
+- Phông chữ chưa được cài trên thiết bị hiện tại
+- Định dạng phức tạp
+- Bảng và nội dung lồng nhau
+- Phương trình và các đối tượng OneNote ít gặp
+- Tệp nhúng
+- Nền trang
+- Tài liệu đã in
+- Liên kết nội bộ giữa các trang OneNote
+- Các phần được bảo vệ bằng mật khẩu hoặc mã hóa
 
-Unsupported or unknown OneNote objects may be omitted. Parser warnings may
-also be stored with the imported document or page.
+Ứng dụng có thể bỏ qua những đối tượng OneNote không được hỗ trợ hoặc không nhận dạng được. Cảnh báo của trình phân tích cũng có thể được lưu cùng tài liệu hoặc trang đã nhập.
 
-For large notebooks, importing can take some time. Notebooks containing many
-images, attachments, or printed documents also require more memory and disk
-space.
+Việc nhập sổ tay lớn có thể mất một lúc. Sổ tay chứa nhiều hình ảnh, tệp đính kèm hoặc tài liệu in cũng cần thêm bộ nhớ và dung lượng đĩa.
 
-## Printed documents and XPS files
+## Tài liệu in và tệp XPS
 
-OneNote may store inserted file printouts as XPS files. Butterfly displays
-these printouts as PDF elements, so the XPS data must first be converted to
-PDF.
+OneNote có thể lưu bản in của tệp đã chèn dưới dạng tệp XPS. Butterfly hiển thị các bản in này dưới dạng phần tử PDF nên trước tiên cần chuyển dữ liệu XPS thành PDF.
 
-### Automatic conversion
+### Chuyển đổi tự động
 
-On native desktop platforms, Butterfly first tries to run the following
-command:
+Trên ứng dụng cài trực tiếp trên máy tính, Butterfly trước hết thử chạy lệnh sau.
 
 ```text
 xpstopdf
 ```
 
-Automatic conversion only works when `xpstopdf` is installed and available
-through the system's `PATH`.
+Chỉ có thể chuyển đổi tự động khi đã cài `xpstopdf` và có thể gọi lệnh qua `PATH` của hệ thống.
 
-When the command is missing or conversion fails, Butterfly opens the manual
-conversion workflow.
+Khi không tìm thấy lệnh hoặc chuyển đổi không thành công, Butterfly mở quy trình chuyển đổi thủ công.
 
-Automatic XPS conversion is unavailable in the web version of Butterfly.
+Bản web của Butterfly không hỗ trợ tự động chuyển đổi XPS.
 
-### Manual conversion
+### Chuyển đổi thủ công
 
-When Butterfly asks you to convert an XPS printout manually:
+Khi Butterfly yêu cầu bạn chuyển đổi bản in XPS theo cách thủ công, hãy làm như sau.
 
-1. Select **Convert manually**.
-2. Select **Export XPS**.
-3. Save the exported `.xps` file somewhere you can find it.
-4. Convert the XPS file to PDF using an external application.
-5. Return to Butterfly.
-6. Select **Select converted PDF**.
-7. Select the corresponding PDF file.
+1. Chọn **Chuyển đổi thủ công**.
+2. Chọn **Xuất XPS**.
+3. Lưu tệp `.xps` đã xuất ở nơi bạn dễ tìm.
+4. Dùng ứng dụng bên ngoài để chuyển tệp XPS thành PDF.
+5. Quay lại Butterfly.
+6. Chọn **Chọn PDF đã chuyển đổi**.
+7. Chọn tệp PDF tương ứng.
 
-Butterfly verifies that the selected file appears to be a valid PDF before
-continuing the import.
+Butterfly kiểm tra xem tệp đã chọn có vẻ là PDF hợp lệ hay không trước khi tiếp tục nhập.
 
-Canceling the file picker returns to the conversion dialog and does not cancel
-the complete OneNote import.
+Hủy chọn tệp sẽ đưa bạn về hộp thoại chuyển đổi mà không hủy toàn bộ quá trình nhập OneNote.
 
-You can also choose:
+Bạn cũng có thể chọn các tùy chọn sau.
 
-- **Skip this file** — omit only the current printout
-- **Skip all XPS files** — omit all remaining XPS printouts while importing
-  the rest of the notebook
-- **Export XPS again** — save another copy of the current XPS file
+- **Bỏ qua tệp này** — chỉ bỏ qua bản in hiện tại
+- **Bỏ qua mọi tệp XPS** — bỏ qua tất cả bản in XPS còn lại và tiếp tục nhập phần còn lại của sổ tay
+- **Xuất lại XPS** — lưu thêm một bản sao của tệp XPS hiện tại
 
-Skipping an XPS printout does not skip the OneNote page or cancel the remaining
-notebook import. Only the affected printed document is omitted.
+Bỏ qua bản in XPS không làm bỏ qua trang OneNote hoặc hủy việc nhập phần còn lại của sổ tay. Chỉ tài liệu in liên quan bị bỏ qua.
 
-:::caution[MuPDF and OneNote XPS files]
-MuPDF cannot handle the XPS files produced or embedded by OneNote correctly.
+:::caution[MuPDF và các tệp XPS của OneNote]
+MuPDF không xử lý đúng các tệp XPS do OneNote tạo hoặc nhúng.
 
-Do not use MuPDF-based tools, including `mutool`, to convert these files.
-Use a different XPS-to-PDF converter.
+Không dùng các công cụ dựa trên MuPDF, kể cả `mutool`, để chuyển đổi những tệp này.
+Hãy dùng công cụ chuyển XPS sang PDF khác.
 :::
 
-When several OneNote printout pages refer to the same XPS document, Butterfly
-reuses the converted PDF instead of asking for the same conversion repeatedly.
+Khi nhiều trang bản in OneNote cùng tham chiếu một tài liệu XPS, Butterfly dùng lại PDF đã chuyển đổi để bạn không phải chuyển đổi nhiều lần.
 
-## Troubleshooting
+## Khắc phục sự cố
 
-### The OneNote option is missing in Butterfly
+### Không có tùy chọn OneNote trong Butterfly
 
-Make sure you are using a Butterfly version that includes OneNote import
-support. The importer accepts files ending in `.one` and `.onepkg`.
+Hãy bảo đảm bạn đang dùng phiên bản Butterfly hỗ trợ nhập OneNote. Trình nhập chấp nhận tệp có đuôi `.one` và `.onepkg`.
 
-### OneNote does not offer a `.onepkg` format
+### OneNote không có định dạng `.onepkg`
 
-The available export formats depend on the OneNote edition and account
-configuration.
+Các định dạng xuất có sẵn phụ thuộc vào phiên bản OneNote và cấu hình tài khoản.
 
-Export each section as a `.one` file instead. For personal OneDrive notebooks,
-you can also download the notebook through OneNote for the web, extract the
-archive, and import its `.one` files separately.
+Thay vào đó, hãy xuất từng phần thành một tệp `.one`. Với sổ tay OneDrive cá nhân, bạn cũng có thể tải sổ tay qua OneNote trên web, giải nén rồi nhập riêng từng tệp `.one`.
 
-### Butterfly asks for `xpstopdf`
+### Butterfly yêu cầu `xpstopdf`
 
-The notebook contains one or more printed documents stored as XPS.
+Sổ tay chứa ít nhất một tài liệu in được lưu dưới dạng XPS.
 
-Install `xpstopdf` and ensure that it is available through `PATH`, or use the
-manual conversion workflow.
+Cài `xpstopdf` và bảo đảm có thể gọi lệnh qua `PATH`, hoặc dùng quy trình chuyển đổi thủ công.
 
-### The converted PDF is rejected
+### Tệp PDF đã chuyển đổi bị từ chối
 
-Make sure you selected the actual converted PDF rather than the original XPS
-file or a renamed file.
+Hãy bảo đảm bạn chọn đúng tệp PDF đã chuyển đổi, tránh chọn tệp XPS gốc hoặc tệp chỉ được đổi tên.
 
-Changing a filename from `.xps` to `.pdf` does not convert the document.
+Đổi đuôi tệp từ `.xps` thành `.pdf` không chuyển đổi tài liệu.
 
-### A printout is missing after import
+### Thiếu bản in sau khi nhập
 
-The XPS conversion may have failed or the file may have been skipped. Import
-the notebook again and provide a converted PDF when Butterfly displays the
-conversion dialog.
+Quá trình chuyển đổi XPS có thể đã thất bại hoặc tệp đã bị bỏ qua. Nhập lại sổ tay và cung cấp PDF đã chuyển đổi khi Butterfly hiển thị hộp thoại chuyển đổi.
 
-### Some content is missing or formatted differently
+### Một số nội dung bị thiếu hoặc có định dạng khác
 
-The object may not yet be supported by the OneNote parser or by Butterfly's
-document model. Keep the original OneNote notebook and compare it with the
-imported result.
+Trình phân tích OneNote hoặc mô hình tài liệu của Butterfly có thể chưa hỗ trợ đối tượng đó. Giữ sổ tay OneNote gốc để so sánh với kết quả nhập.
 
-## Acknowledgements
+## Lời cảm ơn
 
-Butterfly's OneNote import uses Dart and Flutter bindings based on
-[onenote.rs](https://github.com/msiemens/onenote.rs), an open-source Microsoft
-OneNote file parser implemented in Rust.
+Tính năng nhập OneNote của Butterfly dùng các giao diện liên kết Dart và Flutter dựa trên [onenote.rs](https://github.com/msiemens/onenote.rs), trình phân tích tệp Microsoft OneNote mã nguồn mở viết bằng Rust.
 
-Special thanks to Matthias Siemens and all contributors to `onenote.rs` for
-their work on understanding and implementing the OneNote file formats.
-Without their project, native OneNote file import in Butterfly would not be
-possible.
+Xin đặc biệt cảm ơn Matthias Siemens và tất cả những người đóng góp cho `onenote.rs` vì công sức tìm hiểu và triển khai các định dạng tệp OneNote.
+Nếu không có dự án này, Butterfly sẽ không thể nhập trực tiếp tệp OneNote.
 
-`onenote.rs` is an independent open-source project and is not affiliated with
-or endorsed by Microsoft.
+`onenote.rs` là dự án mã nguồn mở độc lập, không liên kết với Microsoft và không được Microsoft bảo trợ.

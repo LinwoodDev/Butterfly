@@ -1,48 +1,50 @@
 ---
-title: Selfhosting
+title: Oma palvelin
 ---
 
-![Stable release version](https://img.shields.io/badge/dynamic/yaml?color=c4840d&label=Stable&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fstable%2Fapp%2Fpubspec.yaml&style=for-the-badge)
-![Nightly release version](https://img.shields.io/badge/dynamic/yaml?color=f7d28c&label=Nightly&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fnightly%2Fapp%2Fpubspec.yaml&style=for-the-badge)
+![Vakaa versio](https://img.shields.io/badge/dynamic/yaml?color=c4840d&label=Stable&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fstable%2Fapp%2Fpubspec.yaml&style=for-the-badge)
+![Yöversio](https://img.shields.io/badge/dynamic/yaml?color=f7d28c&label=Nightly&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fnightly%2Fapp%2Fpubspec.yaml&style=for-the-badge)
 
-On erittäin helppo isännöidä oman perhonen web palvelin.
+Oman Butterfly-verkkopalvelimen ylläpito on helppoa.
 
 ## Yksinkertainen palvelin
 
-Asenna leikkuri ja rakenna sovellus käyttäen:
+Asenna Flutter ja [Rust rustupin avulla](https://rustup.rs). Valmistele verkkotyökalut kerran ja käynnistä sitten käännös koodivaraston juuresta. Flutter kopioi luodun OneNote-jäsentimen hakemistosta `app/web/pkg` julkaisuun.
 
 ```bash
+rustup target add wasm32-unknown-unknown
+cargo install wasm-pack --version 0.15.0 --locked
+dart pub get -C tools
 cd app
 flutter pub get
-flutter build web
+dart ../tools/build_onenote_web.dart
+flutter build web --no-pub --wasm --no-deprecated-js-interop --release --no-web-resources-cdn
+dart ../tools/build_web_service_worker.dart
 ```
 
-Serve files from `app/build/web` and fall back to `index.html` when no file
-matches the URL. This lets users open and reload direct links such as `/embed`
-and `/local/...`. For Wasm builds, serve `.mjs` as `application/javascript` and
-`.wasm` as `application/wasm`.
+Tarjoa tiedostot hakemistosta `app/build/web`. Jos URL-osoitetta vastaavaa tiedostoa ei löydy, palauta `index.html`. Näin käyttäjät voivat avata ja ladata uudelleen suoria linkkejä, kuten `/embed` ja `/local/...`. Tarjoa Wasm-versioissa `.mjs`-tiedostot tyypillä `application/javascript` ja `.wasm`-tiedostot tyypillä `application/wasm`.
 
-## Telakoitsija
+## Docker
 
-### Dockerhub
+### Docker Hub
 
-You can pull the latest version of the image from Dockerhub using:
+Voit ladata uusimman levykuvan Docker Hubista seuraavalla komennolla.
 
 ```bash
 docker pull linwooddev/butterfly
 ```
 
-The tags are:
+Käytettävissä ovat seuraavat tunnisteet.
 
-- `:latest` is the current main branch
-- `:dev` is the current develop branch
-- `:stable` is the latest stable release (like the git tag)
-- `:nightly` is the latest nightly release (like the git tag)
-- Tags starting with `:v` are releases
+- `:latest` on nykyinen main-haara
+- `:dev` on nykyinen develop-haara
+- `:stable` on uusin vakaa julkaisu (kuten vastaava Git-tunniste)
+- `:nightly` on uusin yöversio (kuten vastaava Git-tunniste)
+- Alulla `:v` merkityt tunnisteet ovat julkaistuja versioita
 
-Start the server using: `docker run -p 8080:80 -d linwooddev/butterfly`.
+Käynnistä palvelin komennolla `docker run -p 8080:80 -d linwooddev/butterfly`.
 
-### Selfbuilding
+### Kääntäminen itse
 
-Clone the repository and run `docker build -t linwood-butterfly .` from its root.
-Start the server using: `docker run -p 8080:80 -d linwood-butterfly`.
+Kloonaa koodivarasto ja suorita sen juurihakemistossa `docker build -t linwood-butterfly .`.
+Käynnistä palvelin komennolla `docker run -p 8080:80 -d linwood-butterfly`.

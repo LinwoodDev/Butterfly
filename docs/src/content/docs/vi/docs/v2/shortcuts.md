@@ -2,210 +2,205 @@
 title: Phím tắt
 ---
 
-Shortcuts are a way to map specific inputs to an action that influences the editor.
+Phím tắt cho phép gán một đầu vào cụ thể cho một thao tác trong trình chỉnh sửa.
 
-## Configure shortcuts {#configure}
+## Thiết lập phím tắt {#configure}
 
-To begin, go to `Settings` → `Inputs` and then select the input method you want to configure, such
-as `Mouse`, `Touch`, `Keyboard` or `Stylus`. You will be presented with a list of configurable inputs
-and the actions they are currently mapped to.
+Để bắt đầu, vào `Cài đặt` → `Đầu vào` rồi chọn phương thức bạn muốn cấu hình, chẳng hạn như `Chuột`, `Cảm ứng`, `Bàn phím` hoặc `Bút cảm ứng`. Bạn sẽ thấy danh sách các đầu vào có thể cấu hình và các thao tác hiện được gán cho chúng.
 
-These actions are divided into [tool activators](#tool-activators)
-and [document actions](#document-actions).
+Các thao tác này chia thành [kích hoạt công cụ](#tool-activators) và [thao tác trên tài liệu](#document-actions).
 
-**Note:** Assigning a double- or triple-tap shortcut buffers normal pointer input
-for the corresponding mouse button, touch input, or stylus input. A short single
-tap is released after a 500 ms wait following release. Moving more than 18 logical
-pixels from the initial position releases the buffered input immediately, so
-drawing does not have to wait for the tap timeout. Set both shortcuts for that
-input to `None` to remove this buffering. Keyboard hold shortcuts and two- or
-three-finger tap shortcuts do not enable it.
+**Lưu ý** Khi bạn gán phím tắt chạm hai hoặc ba lần, ứng dụng sẽ tạm giữ tín hiệu con trỏ thông thường từ nút chuột, màn hình cảm ứng hoặc bút tương ứng. Với một lần chạm ngắn, ứng dụng chờ 500 mili giây sau khi bạn thả tay rồi mới chuyển tín hiệu. Nếu di chuyển quá 18 pixel logic từ vị trí ban đầu, ứng dụng chuyển ngay tín hiệu đã giữ để bạn có thể vẽ mà không phải chờ hết thời gian nhận diện lần chạm. Đặt cả hai phím tắt của đầu vào đó thành `Không` để tắt cơ chế tạm giữ này. Phím tắt nhấn giữ trên bàn phím và thao tác chạm bằng hai hoặc ba ngón tay không kích hoạt cơ chế này.
 
-## Tool activators {#tool-activators}
+## Kích hoạt công cụ {#tool-activators}
 
-You can customize your controls by changing which tools your inputs map to.
+Bạn có thể tùy chỉnh cách điều khiển bằng cách thay đổi công cụ gán cho từng đầu vào.
 
-**Note:** Tool activators will be ignored while certain tools are selected, such as the Select tool,
-the Label tool, and the Area tool.
+**Lưu ý** Các lệnh kích hoạt công cụ sẽ không có hiệu lực khi bạn đang chọn một số công cụ như Chọn, Nhãn hay Khu vực.
 
-- `None`: Nothing will happen when using this input.
-- `Active Tool`: The input will act as the currently selected tool on the toolbar.
-- `Hand Tool`: The input will use the hand tool as a [temporary tool](../tools#temporary-tools),
-  allowing you to move around the canvas.
-- `Presets`: Choose a tool preset from a core or user pack to use as a
-  [temporary tool](../tools#temporary-tools), independently of the toolbar. Shortcut labels show the tool name followed by the pack name. Settings
-  store only the pack and preset path, so updates to the preset also apply to the input.
-- `Specific Tool on Toolbar`: The input will use the specified tool on the toolbar as
-  a [temporary tool](../tools#temporary-tools), based on the position you specify. Positions are
-  counted
-  starting from the left, so if you specify position `1`, the first tool on the left will be
-  selected. See the screenshot below for an example of how position numbers are counted. For
-  information about how to reorder your tools,
-  see [Customizing the Toolbar](../intro/#customizing-the-toolbar).
+- `Không` – Đầu vào này không thực hiện thao tác nào.
+- `Công cụ đang dùng` – Đầu vào hoạt động như công cụ đang chọn trên thanh công cụ.
+- `Công cụ Tay` – Dùng công cụ Tay làm [công cụ tạm thời](../tools#temporary-tools) để di chuyển trong vùng vẽ.
+- `Thiết lập sẵn` – Chọn một thiết lập công cụ từ gói cơ bản hoặc gói người dùng làm [công cụ tạm thời](../tools#temporary-tools), độc lập với thanh công cụ. Nhãn phím tắt hiển thị tên công cụ, tiếp theo là tên gói. Cài đặt chỉ lưu đường dẫn đến gói và thiết lập sẵn nên mọi cập nhật của thiết lập cũng áp dụng cho đầu vào.
+- `Công cụ tại vị trí trên thanh công cụ` – Dùng công cụ ở vị trí bạn chỉ định trên thanh công cụ làm [công cụ tạm thời](../tools#temporary-tools). Vị trí được đếm từ trái sang phải. Nếu chỉ định vị trí `1`, ứng dụng sẽ chọn công cụ đầu tiên bên trái. Xem ví dụ về cách đánh số vị trí trong ảnh chụp màn hình bên dưới. Xem cách sắp xếp lại các công cụ trong [Tùy chỉnh thanh công cụ](../intro/#customizing-the-toolbar).
 
-![toolbar numbered](toolbar_numbered.png)
+![Thanh công cụ đánh số](toolbar_numbered.png)
 
-## Document actions {#document-actions}
+## Thao tác tài liệu {#document-actions}
 
-- `None`: Nothing happens
-- `Long press`: Opens the [Context menu](../context_menu)
-- `Search`: Searches the document for pages and tools
-- `Undo`: Triggers the [Undo tool](../tools/undo)
-- `Redo`: Triggers the [Redo tool](../tools/redo)
-- `Background`: Opens the [Background dialog](../background)
-- `Save`: Saves the document state
-- `Change path`: Changes where the document is stored relative to the `Documents` folder
-  in [Data directory](../storage/#data-directory).
-- `Zoom in`: Zooms into the canvas at the current position. See [Camera](../utilities/#camera).
-- `Zoom out`: Zooms out of the canvas at the current position. See [Camera](../utilities/#camera).
-- `Rotate left`: Rotates the canvas counter-clockwise. See [Camera](../utilities/#camera).
-- `Rotate right`: Rotates the canvas clockwise. See [Camera](../utilities/#camera).
-- `Full screen`: Toggles [Full screen](../tools/full_screen)
-- `Hide UI`: Hides everything except the canvas. To leave this view, click the `Exit` button on the
-  bottom right.
-- `Next page`: Navigates to the next [page](../pages)
-- `Previous page`: Navigates to the previous [page](../pages)
-- `Select all`: Selects all elements on the canvas
-- `Paste`: Pastes the clipboard
-- `Tool 1-10`: Switches the active tool to the specified toolbar position
+- `Không` – Không có thao tác nào
+- `Nhấn giữ` – Mở [menu ngữ cảnh](../context_menu)
+- `Tìm kiếm` – Tìm trang và công cụ trong tài liệu
+- `Hoàn tác` – Kích hoạt [công cụ Hoàn tác](../tools/undo)
+- `Làm lại` – Kích hoạt [công cụ Làm lại](../tools/redo)
+- `Nền` – Mở [hộp thoại Nền](../background)
+- `Lưu` – Lưu trạng thái tài liệu
+- `Đổi đường dẫn` – Đổi vị trí lưu tài liệu so với thư mục `Documents` trong [Thư mục dữ liệu](../storage/#data-directory).
+- `Phóng to` – Phóng to vùng vẽ tại vị trí hiện tại. Xem [Máy ảnh](../utilities/#camera).
+- `Thu nhỏ` – Thu nhỏ vùng vẽ tại vị trí hiện tại. Xem [Máy ảnh](../utilities/#camera).
+- `Xoay trái` – Xoay vùng vẽ ngược chiều kim đồng hồ. Xem [Máy ảnh](../utilities/#camera).
+- `Xoay phải` – Xoay vùng vẽ theo chiều kim đồng hồ. Xem [Máy ảnh](../utilities/#camera).
+- `Toàn màn hình` – Bật hoặc tắt [chế độ toàn màn hình](../tools/full_screen)
+- `Ẩn giao diện` – Ẩn mọi thứ trừ vùng vẽ. Để thoát chế độ này, nhấp nút `Thoát` ở góc dưới bên phải.
+- `Trang tiếp theo` – Chuyển đến [trang](../pages) tiếp theo
+- `Trang trước` – Chuyển đến [trang](../pages) trước
+- `Chọn tất cả` – Chọn mọi phần tử trên vùng vẽ
+- `Dán` – Dán nội dung từ bộ nhớ tạm
+- `Công cụ 1–10` – Chuyển sang công cụ ở vị trí chỉ định trên thanh công cụ
 
-The canvas rotation and zoom step can be changed in `Settings` → `Behaviours`.
+Bạn có thể thay đổi bước xoay và thu phóng vùng vẽ trong `Cài đặt` → `Hành vi`.
 
 ---
 
 ## Chuột
 
-### Mouse configurations
+### Cài đặt chuột
 
-|          Property | Default | Mô tả                                                                                     |
-| ----------------: | :-----: | :---------------------------------------------------------------------------------------- |
-| Ẩn con trỏ khi vẽ |   true  | Hides the mouse pointer while you draw, so it does not cover your stroke. |
+|        Thuộc tính | Mặc định | Mô tả                                                        |
+| ----------------: | :------: | :----------------------------------------------------------- |
+| Ẩn con trỏ khi vẽ |   true   | Ẩn con trỏ chuột khi vẽ để không che nét vẽ. |
 
-### Mouse shortcuts
+### Phím tắt chuột
 
-**Tool activators**:
+**Kích hoạt công cụ**:
 
-- `Left`: When holding the left mouse button. Defaults to `Active Tool`
-- `Middle`: When holding the mouse wheel. Defaults to `Hand Tool`
-- `Right`: When holding the right mouse button. Defaults to `Toolbar Position 2`
-- `Back`: When clicking 4th mouse button at the side of some mice.
-- `Forward`: When clicking 5th mouse button at the side of some mice.
+- `Trái` – Khi giữ nút chuột trái. Mặc định là `Công cụ đang dùng`
+- `Giữa` – Khi nhấn giữ con lăn chuột. Mặc định là `Công cụ Tay`
+- `Phải` – Khi giữ nút chuột phải. Mặc định là `Vị trí thanh công cụ 2`
+- `Quay lại` – Khi nhấp nút thứ tư ở cạnh bên trên một số loại chuột.
+- `Tiến` – Khi nhấp nút thứ năm ở cạnh bên trên một số loại chuột.
 
-**Document actions**:
+**Thao tác tài liệu**:
 
-_By default, the mouse document actions are all set to `None`._
+_Theo mặc định, mọi thao tác trên tài liệu bằng chuột đều được đặt thành `Không`._
 
-- `Double Left`: A double click on the left mouse button
-- `Triple Left`: A triple click on the left mouse button
-- `Double Middle`: A double click on the mouse wheel
-- `Triple Middle`: A triple click on the mouse wheel
-- `Double Right`: A double click on the right mouse button
-- `Triple Right`: A triple click on the right mouse button
-- `Double Back`: A double click on the 4th mouse button at the side of some mice
-- `Triple Back`: A triple click on the 4th mouse button at the side of some mice
-- `Double Forward`: A double click on the 5th mouse button at the side of some mice
-- `Triple Forward`: A triple click on the 5th mouse button at the side of some mice
+- `2× Trái`: Nhấp hai lần vào nút chuột trái
+- `3× Trái`: Nhấp ba lần vào nút chuột trái
+- `2× Giữa`: Nhấp hai lần vào con lăn chuột
+- `3× Giữa`: Nhấp ba lần vào con lăn chuột
+- `2× Phải`: Nhấp hai lần vào nút chuột phải
+- `3× Phải`: Nhấp ba lần vào nút chuột phải
+- `2× Quay lại`: Nhấp hai lần vào nút thứ tư ở cạnh chuột, nếu có
+- `3× Quay lại`: Nhấp ba lần vào nút thứ tư ở cạnh chuột, nếu có
+- `2× Tiến`: Nhấp hai lần vào nút thứ năm ở cạnh chuột, nếu có
+- `3× Tiến`: Nhấp ba lần vào nút thứ năm ở cạnh chuột, nếu có
 
 ## Cảm ứng
 
-### Touch configurations
+### Cài đặt cảm ứng
 
-|             Property | Default | Mô tả                                                                                                       |
-| -------------------: | :-----: | :---------------------------------------------------------------------------------------------------------- |
-|       Cử chỉ đầu vào |   true  | Lets you move and zoom the canvas with touch gestures, even while drawing tool is selected. |
-| Di chuyển khi cử chỉ |   true  | Lets multi-touch gestures move the canvas instead of interacting with note content.         |
+|            Thuộc tính | Mặc định | Mô tả                                                                                                         |
+| --------------------: | :------: | :------------------------------------------------------------------------------------------------------------ |
+|        Cử chỉ cảm ứng |   true   | Cho phép di chuyển và thu phóng vùng vẽ bằng cử chỉ cảm ứng ngay cả khi đang chọn công cụ vẽ. |
+| Di chuyển bằng cử chỉ |   true   | Dùng cử chỉ nhiều ngón tay để di chuyển vùng vẽ thay vì tương tác với nội dung ghi chú.       |
 
-### Touch shortcuts
+### Thao tác nhanh bằng cảm ứng
 
-**Tool activators**:
+**Kích hoạt công cụ**:
 
-- `Touch`: When touching the screen. Defaults to `Active Tool`
+- `Cảm ứng` – Khi chạm vào màn hình. Mặc định là `Công cụ đang dùng`
 
-**Document actions**:
+**Thao tác tài liệu**:
 
-_By default, the touch document actions are all set to `None`._
+_Theo mặc định, mọi thao tác trên tài liệu bằng cảm ứng đều được đặt thành `Không`._
 
-- `Double press action`: A double-tap
-- `Triple press action`: A triple-tap
-- `Two finger tap`: A simultaneous two-finger tap
-- `Three finger tap`: A simultaneous three-finger tap
+- `Thao tác khi nhấn hai lần`: Chạm hai lần
+- `Thao tác khi nhấn ba lần`: Chạm ba lần
+- `Chạm bằng hai ngón tay`: Chạm đồng thời bằng hai ngón tay
+- `Chạm bằng ba ngón tay`: Chạm đồng thời bằng ba ngón tay
 
-## Keyboard {#keyboard}
+## Bàn phím {#keyboard}
 
-Keyboard actions are divided into the categories hold shortcuts
-for **tool activators**, general and project
-for **document actions**.
+Trong **Cài đặt → Đầu vào → Bàn phím**, dùng **Phím tắt nhấn giữ** để kích hoạt công cụ, **Chung** và **Dự án** để thao tác trên tài liệu, và **Nhãn** để [định dạng nhãn](#editing-a-label).
 
-### Hold shortcuts
+Chọn một thao tác rồi nhấn tổ hợp phím mới. Nếu một thao tác khác đã dùng tổ hợp đó, hãy đổi phím gán cho thao tác ấy trước. Dùng nút đặt lại để khôi phục giá trị mặc định.
+Nếu sau khi cập nhật, phím tắt mặc định mới xung đột với phím tắt tùy chỉnh đã lưu thì phím tắt tùy chỉnh vẫn hoạt động. Cài đặt bàn phím hiển thị cả hai thao tác xung đột.
 
-_There is no default configuration. You may add any key mappings
-to **tool activators**._
+### Phím tắt khi nhấn giữ
+
+_Không có cấu hình mặc định. Bạn có thể gán phím tùy ý cho các lệnh **kích hoạt công cụ**._
 
 ### Chung
 
-- `Ctrl` + `N`: New file
-- `Ctrl` + `Shift` + `N`: New file from template
-- `Ctrl` + `E`: Export file
-- `Ctrl` + `Shift` + `E`: Export file (text based)
-- `Ctrl` + `Alt` + `Shift` + `E`: Export file as image
-- `Ctrl` + `Shift` + `P`: Export file as PDF
-- `Ctrl` + `Alt` + `E`: Export file as SVG
-- `Ctrl` + `Alt` + `P`: Open packs
-- `Ctrl` + `Alt` + `S`: Open settings
-- `Escape`: Escape
+- `Ctrl` + `N`: Tệp mới
+- `Ctrl` + `Shift` + `N`: Tạo mới từ mẫu
+- `Ctrl` + `Shift` + `S`: Xuất dữ liệu
+- `Ctrl` + `Shift` + `E`: Xuất dưới dạng văn bản
+- `Ctrl` + `Alt` + `Shift` + `E`: Xuất dưới dạng hình ảnh
+- `Ctrl` + `Shift` + `P`: Xuất dưới dạng PDF
+- `Ctrl` + `Alt` + `E`: Xuất dưới dạng SVG
+- `Ctrl` + `Alt` + `P`: Mở gói
+- `Ctrl` + `Alt` + `S`: Mở cài đặt
+- `Escape` – Thoát
 
 ### Dự án
 
-- `Ctrl` + `K`: Open search
-- `Ctrl` + `Z`: Undo
-- `Ctrl` + `Y`: Redo
-- `Ctrl` + `B`: Open background dialog
-- `Ctrl` + `S`: Save
-- `Alt` + `S`: Change path
-- `Ctrl` + `+`: Zoom in
-- `Ctrl` + `-`: Zoom out
-- `Ctrl` + `Shift` + `Left`: Rotate canvas left
-- `Ctrl` + `Shift` + `Right`: Rotate canvas right
-- Hold `Shift` + `Space` and drag with a mouse or stylus: Rotate around the center of the canvas (configurable under Settings → Inputs → Keyboard → Project)
-- `F11`: Full screen
-- `F12`: Hide UI
-- `Arrow Right`: Next slide in presentation
-- `Arrow Left`: Previous slide in presentation
-- `Page Down`: Next page
-- `Page Up`: Previous page
-- `Ctrl` + `Space`: Pause presentation
-- `Ctrl` + `A`: Select all
-- `Ctrl` + `V`: Pastes the clipboard
-- `Ctrl` + (`1` - `0`): Switch to tool
+- `Ctrl` + `K`: Mở tìm kiếm
+- `Ctrl` + `Z`: Hoàn tác
+- `Ctrl` + `Y`: Làm lại
+- `Ctrl` + `Shift` + `B`: Mở hộp thoại nền
+- `Ctrl` + `S`: Lưu
+- `Alt` + `S`: Đổi đường dẫn
+- `Ctrl` + `+`: Phóng to
+- `Ctrl` + `-`: Thu nhỏ
+- `Ctrl` + `Shift` + `Left`: Xoay trái
+- `Ctrl` + `Shift` + `Right`: Xoay phải
+- Giữ `Shift` + `Space` rồi kéo bằng chuột hoặc bút cảm ứng để xoay quanh tâm vùng vẽ (có thể cấu hình trong Cài đặt → Đầu vào → Bàn phím → Dự án).
+- `F11`: Toàn màn hình
+- `F12`: Ẩn giao diện
+- `Arrow Right`: Trang chiếu tiếp theo
+- `Arrow Left`: Trang chiếu trước
+- `Page Down`: Trang tiếp theo
+- `Page Up`: Trang trước
+- `Ctrl` + `Space`: Tạm dừng trình chiếu
+- `Ctrl` + `A`: Chọn tất cả
+- `Ctrl` + `V`: Dán
+- `Ctrl` + (`1` - `0`): Chuyển sang công cụ
 
-## Stylus
+### Chỉnh sửa nhãn
 
-### Stylus configurations
+Các phím tắt này có hiệu lực khi chỉnh sửa nhãn. Trên macOS và iOS, bạn cũng có thể dùng `Command` thay cho `Ctrl` trong các phím tắt mặc định của nhãn.
 
-|                Property |              Values              | Mô tả                                                                                                                                   |
-| ----------------------: | :------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
-|       Stylus only input | Automatic, Always on, Always off | Prevents accidental marks from your hand or mouse when only stylus input can draw.                                      |
-| Show stylus only toggle |            true, false           | Shows a quick stylus-only switch in the editor after Butterfly detects a stylus.                                        |
-|           Bỏ qua áp lực |       Never, First, Always       | Controls whether a stylus pressure changes the stroke and works around inaccurate pressure readings from some styluses. |
+| Phím tắt                 | Văn bản có định dạng | Markdown       |
+| ------------------------ | -------------------- | -------------- |
+| `Ctrl` + `B`             | In đậm               | In đậm         |
+| `Ctrl` + `I`             | In nghiêng           | In nghiêng     |
+| `Ctrl` + `U`             | Gạch chân            | —              |
+| `Ctrl` + `Shift` + `X`   | Gạch ngang chữ       | Gạch ngang chữ |
+| `Ctrl` + dấu huyền ngược | —                    | Mã trong dòng  |
+| `Ctrl` + `L`             | Căn trái             | —              |
+| `Ctrl` + `E`             | Giữa                 | —              |
+| `Ctrl` + `R`             | Căn phải             | —              |
+| `Ctrl` + `J`             | Căn đều              | —              |
 
-### Stylus shortcuts
+Chọn văn bản để định dạng hoặc dùng phím tắt trước khi nhập. Trong Markdown, phím tắt đặt dấu định dạng quanh phần đã chọn hoặc đặt con trỏ giữa các dấu.
 
-By default, the stylus is configured to function with the
-following **tool activators**:
+## Bút cảm ứng
 
-- `Stylus`: Using the stylus normally. Defaults to `Active Tool`
-- `Inverted Stylus`: Using the stylus in inverted mode. Defaults to the core path eraser preset (existing saved mappings are preserved)
-- `First`: While holding its primary button, if supported. Defaults to  `Toolbar Position 3` (often
-  path-eraser)
-- `Second`: While holding its secondary button, if supported. Defaults to `Toolbar Position 2`
+### Cài đặt bút cảm ứng
 
-_By default, the stylus **document actions** are all set to `None`._
+|                           Thuộc tính |             Các giá trị            | Mô tả                                                                                                                                             |
+| -----------------------------------: | :--------------------------------: | :------------------------------------------------------------------------------------------------------------------------------------------------ |
+|                 Chỉ dùng bút cảm ứng |     Tự động, Luôn bật, Luôn tắt    | Tránh để lại nét ngoài ý muốn do tay hoặc chuột khi chỉ cho phép vẽ bằng bút cảm ứng.                                             |
+| Hiện nút bật tắt chế độ chỉ dùng bút |             true, false            | Hiện nút bật tắt nhanh chế độ chỉ dùng bút trong trình chỉnh sửa khi Butterfly phát hiện bút cảm ứng.                             |
+|                      Bỏ qua lực nhấn | Không bao giờ, Đầu tiên, Luôn luôn | Kiểm soát việc lực nhấn của bút có làm thay đổi nét vẽ hay không và giúp khắc phục số đo lực nhấn không chính xác của một số bút. |
 
-- `Double Stylus`: Double-tapping using a stylus
-- `Triple Stylus`: Triple-tapping using a stylus
-- `Double Inverted Stylus`: Double-tapping using a stylus in inverted mode
-- `Triple Inverted Stylus`: Triple-tapping using a stylus in inverted mode
-- `Double First`: Double-tapping using a stylus while holding its primary button
-- `Triple First`: Triple-tapping using a stylus while holding its primary button
-- `Double Second`: Double-tapping using a stylus while holding its secondary button
-- `Triple Second`: Triple-tapping using a stylus while holding its secondary button
+### Thao tác nhanh bằng bút cảm ứng
+
+Theo mặc định, bút cảm ứng được cấu hình với các lệnh **kích hoạt công cụ** sau.
+
+- `Bút cảm ứng` – Dùng bút theo cách thông thường. Mặc định là `Công cụ đang dùng`
+- `Bút cảm ứng đảo đầu` – Dùng bút ở chế độ đảo đầu. Mặc định dùng thiết lập tẩy đường dẫn của gói cơ bản (giữ nguyên các phím đã gán và lưu)
+- `Nút thứ nhất` – Khi giữ nút chính của bút, nếu được hỗ trợ. Mặc định là `Vị trí thanh công cụ 3` (thường là tẩy đường dẫn)
+- `Nút thứ hai` – Khi giữ nút phụ của bút, nếu được hỗ trợ. Mặc định là `Vị trí thanh công cụ 2`
+
+_Theo mặc định, mọi **thao tác trên tài liệu** bằng bút cảm ứng đều được đặt thành `Không`._
+
+- `2× Bút cảm ứng`: Chạm hai lần bằng bút cảm ứng
+- `3× Bút cảm ứng`: Chạm ba lần bằng bút cảm ứng
+- `2× Đầu ngược của bút cảm ứng`: Chạm hai lần bằng đầu ngược của bút cảm ứng
+- `3× Đầu ngược của bút cảm ứng`: Chạm ba lần bằng đầu ngược của bút cảm ứng
+- `2× Đầu tiên`: Chạm hai lần bằng bút cảm ứng trong khi giữ nút thứ nhất
+- `3× Đầu tiên`: Chạm ba lần bằng bút cảm ứng trong khi giữ nút thứ nhất
+- `2× Thứ hai`: Chạm hai lần bằng bút cảm ứng trong khi giữ nút thứ hai
+- `3× Thứ hai`: Chạm ba lần bằng bút cảm ứng trong khi giữ nút thứ hai

@@ -1,42 +1,42 @@
 ---
-title: Støtte til stylus
+title: Understøttelse af digital pen
 ---
 
-This page collects the current stylus-input behavior in Butterfly.
+Denne side beskriver, hvordan penneinput fungerer i Butterfly i øjeblikket.
 
-## Supported platforms
+## Understøttede platforme
 
-- **Android / mobile:** Stylus input works best and is the main supported path today.
-- **Desktop (Linux):** Stylus input is currently limited by Flutter input support.
-- **Web:** Often a good fallback when desktop stylus behavior is inconsistent.
+- **Android / mobil:** Penneinput fungerer bedst her og understøttes i øjeblikket primært på disse platforme.
+- **Skrivebord (Linux):** Penneinput er i øjeblikket begrænset af Flutters understøttelse af input.
+- **Web:** Ofte et godt alternativ, når pennen opfører sig ustabilt i skrivebordsappen.
 
-## Stylus-related settings
+## Indstillinger for pen
 
-You can find stylus-related options in **Settings → Input → Stylus**:
+Du finder indstillingerne for pen under **Indstillinger → Input → Pen**:
 
-See [Settings](../settings/#inputs-and-view) for the other input and view controls.
+Se [Indstillinger](../settings/#inputs-and-view) for de øvrige indstillinger for input og visning.
 
-- **Stylus-only input** (changed in 2.5): helps avoid accidental finger/touch drawing when using a stylus.
-- **Stylus-only toggle on stylus detection:** when a stylus is detected, a quick Stylus-only toggle is activated; you can still disable it in **Settings → Input → Stylus**.
-- **Ignore pressure:** useful when pressure data is unreliable. This is set to help with cases where Firefox reports incorrect pressure on first input.
-- **Input test:** lets you verify what pointer/stylus events your device is currently reporting.
+- **Kun penneinput** (ændret i 2.5): Hjælper med at undgå utilsigtede streger, hvis du rører skærmen med fingrene, mens du tegner med pennen.
+- **Genvej til “Kun pen”, når en pen registreres:** Når en pen registreres, aktiveres en genvej til at slå “Kun pen” til og fra. Du kan stadig deaktivere den under **Indstillinger → Input → Pen**.
+- **Ignorer tryk:** Nyttig, når trykdata ikke er pålidelige. Denne indstilling hjælper, når Firefox registrerer et forkert tryk ved første berøring.
+- **Inputtest:** Viser, hvilke markør- og pennehændelser enheden aktuelt rapporterer.
 
-## Stylus shortcuts and pointer test
+## Pennegenveje og markørtest
 
-Butterfly supports stylus shortcuts (button mappings can vary by device/OS). If shortcuts do not behave as expected, open **Input test** first and check button values:
+Butterfly understøtter pennegenveje. Knappernes funktion afhænger af enheden og operativsystemet. Hvis genvejene ikke fungerer som forventet, skal du først åbne **Inputtest** og kontrollere knapværdierne:
 
-You can assign the buttons to [tool activators and document actions](../shortcuts/#tool-activators).
+Du kan knytte knapperne til [aktivering af værktøjer og dokumenthandlinger](../shortcuts/#tool-activators).
 
-- **Primary button** commonly appears as `10` (`2`)
-- **Secondary button** commonly appears as `100` (`4`) or `100000` (`32`)
+- **Primær knap** vises normalt som `10` (`2`).
+- **Sekundær knap** vises normalt som `100` (`4`) eller `100000` (`32`).
 
-These values are bit mappings from pointer button flags.
+Værdierne svarer til de enkelte bit i markørknappernes flag.
 
-## Known framework limitations
+## Kendte begrænsninger i frameworket
 
-Some stylus issues come from Flutter input handling rather than Butterfly directly.
+Nogle problemer med pennen skyldes Flutters håndtering af input frem for selve Butterfly.
 
-- Android S-Pen tracking issue: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846)
-- Linux stylus issue: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
+- Problem med registrering af S Pen på Android: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846)
+- Problem med pen på Linux: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
 
-If your setup is affected, please still report it in Butterfly issues with your platform, device model, and app version.
+Hvis du oplever disse problemer, bedes du også rapportere dem i Butterflys fejlsporingssystem og angive platform, enhedsmodel og appversion.

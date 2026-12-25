@@ -1,17 +1,17 @@
 ---
-title: Waypoints
+title: Vejpunkter
 ---
 
-With waypoints, you can save important locations in your notes and quickly navigate between them.
+Med vejpunkter kan du gemme vigtige steder i dine noter og hurtigt skifte mellem dem.
 
-Open the Waypoints dialog by clicking on the Butterfly button and selecting Waypoints, or by selecting the Waypoints icon in the Navigation Rail if it is enabled.
+Klik på Butterfly og vælg Vejpunkter, eller brug ikonet Vejpunkter på navigationslinjen, hvis den er slået til.
 
-For a precise camera position or zoom before saving a waypoint, use [Utilities → Camera](../utilities/#camera).
+Indstil kameraets position og zoom præcist under [Hjælpeværktøjer → Kamera](../utilities/#camera), før du gemmer et vejpunkt.
 
-To create a waypoint, move to the position on the canvas where you would like to place the waypoint, open the Waypoints dialog, and select Create. If Scale is checked, the canvas's current zoom amount will be saved in the waypoint, and the canvas will return to that same zoom amount whenever you navigate to the waypoint.
+Gå til det ønskede sted på lærredet, åbn Vejpunkter, og vælg Opret. Markér Skala for at gemme lærredets aktuelle zoom og gendanne det, hver gang du går til vejpunktet.
 
-To replace/overwrite an existing waypoint, move to a new position on the canvas, open the Waypoints dialog, and select Replace.
+Gå til en ny position på lærredet, åbn Vejpunkter, og vælg Erstat for at overskrive et vejpunkt.
 
-## The Origin waypoint
+## Vejpunktet Origo
 
-The Origin waypoint is a special waypoint that defines the default position and scale when a document is opened. To change the default position or zoom, simply select Replace on the Origin waypoint.
+Det særlige vejpunkt Udgangspunkt bestemmer position og zoom, når dokumentet åbnes. Vælg Erstat ved Udgangspunkt for at ændre startposition eller zoom.

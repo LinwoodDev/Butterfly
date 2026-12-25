@@ -1,49 +1,49 @@
 ---
-title: Color picker
+title: Birač boja
 ---
 
-Colors can be selected by using two methods: The color toolbar and the color picker overlay.
+Boje možete birati na dva načina – na traci sa bojama i preko panela za izbor boje.
 
-To update the color palette, read the [pack documentation](/docs/v2/pack).
+Za ažuriranje palete boja pročitajte [dokumentaciju o paketima](/docs/v2/pack).
 
-The Pen, Shape, and Polygon tools also offer solid, gradient, image, and SVG paint for strokes and fills. See [Paints](../paints/) for when to use each type and how its controls work.
+Alati Olovka, Oblik i Mnogougao nude i jednobojnu površinu, preliv, sliku i SVG za poteze i ispune. U odeljku [Boje i ispune](../paints/) saznajte kada koristiti koju vrstu i kako rade njene kontrole.
 
 ## Traka sa bojama
 
-![Color toolbar](color_toolbar.png)
+![Traka sa bojama](color_toolbar.png)
 
-If this is enabled in the settings, a color toolbar will be shown when a colorable tool is selected.
-This toolbar allows you to quickly select a color from a predefined set of colors. Click on the plus
-icon to select a custom color.
+Ako je ova opcija uključena u podešavanjima, traka sa bojama će se prikazati kada izaberete alat koji podržava bojenje.
+Na ovoj traci možete brzo izabrati boju iz unapred definisanog skupa boja. Kliknite na ikonu
+plusa da biste izabrali prilagođenu boju.
 
-## Color picker overlay
+## Panel za izbor boje
 
-![Color picker overlay](color_picker_overlay.png)
+![Panel za izbor boje](color_picker_overlay.png)
 
-This overlay can be opened by clicking on a property tile that is colorable, for example inside the
-properties panel of the pen tool. Click on a color to select it. Click on the custom button to open
-the custom color picker.
+Panel možete otvoriti klikom na pločicu svojstva koje podržava boju, na primer na
+panelu svojstava alata Olovka. Kliknite na boju da biste je izabrali. Kliknite na dugme za prilagođavanje da biste otvorili
+birač prilagođene boje.
 
-If you want to delete a color from the palette, right click on it (or long press on touch devices)
-and select delete.
+Ako želite da izbrišete boju iz palete, kliknite na nju desnim tasterom miša (ili je dugo pritisnite na ekranu osetljivom na dodir)
+i izaberite brisanje.
 
-### Custom color picker
+### Birač prilagođene boje
 
-![Custom color picker](color_picker.png)
+![Birač prilagođene boje](color_picker.png)
 
-Here you can select any color you want. On the left you can see a color wheel. Under it you can
-select the brightness of the color.
-Note: if you choose a darker color on the bottom, the wheel selection gets less precise.
+Ovde možete izabrati bilo koju boju. Sa leve strane je krug boja. Ispod njega možete
+izabrati svetlinu boje.
+Napomena: Ako pri dnu izaberete tamniju boju, izbor na krugu postaje manje precizan.
 
-Under the brightness slider you can see a preview of the selected color. You can also enter a hex
-code to select a color. It is specified as `#RRGGBB`, where `RR` is the red value, `GG` is the green
-value, and `BB` is the blue value in hexadecimal notation.
+Ispod klizača svetline možete videti pregled izabrane boje. Boju možete izabrati i unosom heksadecimalnog
+koda. Zapisuje se kao `#RRGGBB`, gde je `RR` vrednost crvene, `GG` vrednost zelene,
+a `BB` vrednost plave u heksadecimalnom zapisu.
 
-On the right you can see the red, green and blue values that make up the color. These values can be
-changed by dragging the sliders or by entering a value between 0 and 255. Pin the color to add it to
-the color palette.
+Sa desne strane vidite vrednosti crvene, zelene i plave koje čine boju. Ove vrednosti možete
+promeniti prevlačenjem klizača ili unosom vrednosti između 0 i 255. Zakačite boju da biste je dodali u
+paletu boja.
 
-You can use the buttons above to toggle between RGB, HSV, and HSL views.
+Dugmadima iznad možete prelaziti između prikaza RGB, HSV i HSL.
 
-Clicking the Eye dropper button adds the [Eye dropper tool](../tools/eye_dropper) as
-a [temporary tool](../tools#temporary-tools).
+Klikom na dugme Kapaljka dodajete [alat Kapaljka](../tools/eye_dropper) kao
+[privremeni alat](../tools#temporary-tools).

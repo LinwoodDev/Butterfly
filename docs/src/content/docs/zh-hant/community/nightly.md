@@ -1,23 +1,20 @@
 ---
-title: Nightly Builds
+title: 每日測試版
 ---
 
 :::warning
 
-Do not use the nightly version of Butterfly for production.
+請勿將 Butterfly 每日測試版用於正式環境。
 
 :::
 
-Nightly builds are designed to give you the option to test the latest version and get the newest features
-and give feedback.
+每日測試版讓您搶先試用最新版本和新功能，
+並提供意見。
 
-## Get the builds
+## 下載版本
 
-Go to the download pages of your platform.
-All nightly builds get also published as pre-release on github.
+請前往您所用平台的下載頁面。所有每夜建置版也會以預先發行版的形式發布到 GitHub。
 
 ## 實驗功能
 
-Experiments are features that are not ready for production yet.
-Default they are disabled. You can enable them in the settings under `Experiments`.
-This tab is only visible in the nightly version.
+實驗性功能尚未適合在正式環境中使用。預設為停用。您可以在設定的`實驗性功能`中啟用這些功能。此分頁只會出現在每夜建置版。

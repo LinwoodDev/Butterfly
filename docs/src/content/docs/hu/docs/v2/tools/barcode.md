@@ -1,30 +1,30 @@
 ---
-title: Barcode tool
+title: Vonalkód
 ---
 
-The barcode tool allows you to add machine-readable codes to the canvas.
-You can use it to create QR codes, Data Matrix codes, and Code 128 barcodes.
+A Vonalkód eszközzel géppel olvasható kódokat adhat a vászonhoz.
+QR-kódokat, Data Matrix-kódokat és Code 128-vonalkódokat készíthet vele.
 
-## Usage
+## Használat
 
-1. Select the barcode tool.
-2. Choose the barcode type in the tool configuration.
-3. Enter or paste the content that should be encoded.
-4. Click or drag on the canvas to place the barcode.
+1. Válassza ki a Vonalkód eszközt.
+2. Az eszköz beállításaiban válassza ki a vonalkód típusát.
+3. Írja vagy illessze be a kódolandó tartalmat.
+4. Kattintással vagy húzással helyezze el a vonalkódot a vásznon.
 
-The generated barcode is added as an element on the canvas. Use the [Select tool](../select/) to move or resize it, and the [context menu](../../context_menu/) to arrange or delete it.
+A létrehozott vonalkód elemként kerül a vászonra. Mozgatáshoz vagy átméretezéshez használja a [Kijelölés eszközt](../select/), elrendezéshez vagy törléshez pedig a [helyi menüt](../../context_menu/).
 
-## Barcode types
+## Vonalkódtípusok
 
-|      Típus | Leírás                                                                                                 |
-| ---------: | :----------------------------------------------------------------------------------------------------- |
-|     QR-kód | A square 2D code that is commonly used for links, short text, and contact information. |
-| Adatmátrix | A compact 2D code that is useful when the barcode should stay small.                   |
-|   Code 128 | A 1D barcode for alphanumeric data.                                                    |
+|       Típus | Leírás                                                                                                                              |
+| ----------: | :---------------------------------------------------------------------------------------------------------------------------------- |
+|      QR-kód | Négyzet alakú, kétdimenziós kód, amelyet gyakran hivatkozásokhoz, rövid szövegekhez és elérhetőségekhez használnak. |
+| Data Matrix | Kis helyigényű, kétdimenziós kód, amely akkor hasznos, ha a vonalkódnak kicsinek kell maradnia.                     |
+|    Code 128 | Egydimenziós vonalkód alfanumerikus adatokhoz.                                                                      |
 
-## Configuration
+## Beállítások
 
-|        Property | Default | Leírás                                                    |
-| --------------: | :-----: | :-------------------------------------------------------- |
-| Vonalkód típusa |  QR-kód | The type of barcode that will be created. |
-|            Szín |  Black  | The color of the generated barcode.       |
+|     Tulajdonság | Alapértelmezett | Leírás                                          |
+| --------------: | :-------------: | :---------------------------------------------- |
+| Vonalkód típusa |      QR-kód     | A létrehozandó vonalkód típusa. |
+|            Szín |      Fekete     | A létrehozott vonalkód színe.   |

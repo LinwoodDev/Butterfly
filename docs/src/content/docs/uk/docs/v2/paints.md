@@ -1,59 +1,59 @@
 ---
-title: Paints
+title: Контури й заливки
 ---
 
-Paint controls how a stroke or fill appears. The [Pen](../tools/pen/), [Shape](../tools/shape/), and [Polygon](../tools/polygon/) tools offer paint settings for their stroke and, where applicable, their fill. Open the tool's properties and choose Solid color, Gradient, Image, or SVG in the paint control.
+Забарвлення визначає вигляд штриха чи заливки. Інструменти [Ручка](../tools/pen/), [Форма](../tools/shape/) й [Багатокутник](../tools/polygon/) мають налаштування забарвлення штриха й, де це можливо, заливки. Відкрийте властивості інструмента й у налаштуваннях забарвлення виберіть «Суцільний колір», «Градієнт», «Зображення» або SVG.
 
-## Solid color {#solid-color}
+## Суцільний колір {#solid-color}
 
-Use one color throughout the stroke or fill. Select it with the [color picker](../colors/). A transparent solid color is the initial fill for tools that can enclose an area.
+Використовуйте один колір для всього штриха або заливки. Виберіть його за допомогою [палітри кольорів](../colors/). Для інструментів, якими можна обвести замкнену область, початкова заливка — прозорий суцільний колір.
 
-| Властивість | Типово                                   | Опис                                                                                                    |
-| ----------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| Колір       | Black for strokes; transparent for fills | Color of the painted region.                                                            |
-| Альфа       | 255 for strokes; 0 for fills             | Opacity from transparent (`0`) to opaque (`255`). |
-| Blur        | 0                                        | Softens the edge of the painted region.                                                 |
+| Властивість | Типово                                   | Опис                                                                                                                  |
+| ----------- | ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Колір       | Чорний для штрихів, прозорий для заливок | Колір зафарбованої ділянки.                                                                           |
+| Альфа       | 255 для штрихів, 0 для заливок           | Непрозорість від цілком прозорого (`0`) до непрозорого (`255`). |
+| Розмиття    | 0                                        | Пом’якшує межу зафарбованої ділянки.                                                                  |
 
 ## Градієнт
 
-Blend between color stops using a linear or radial layout. When you switch an existing paint to a gradient, its first stop uses the current color and alpha. The overall **Alpha** slider changes the alpha of every stop; you can also edit stops individually.
+Створюйте переходи між контрольними точками кольору вздовж прямої або радіально. Якщо змінити наявне забарвлення на градієнт, його перша точка успадкує поточний колір і значення альфа-каналу. Спільний повзунок **Альфа** змінює альфа-канал усіх точок. Кожну з них також можна редагувати окремо.
 
-| Властивість     | Типово                                                                | Опис                                                                                                                            |
-| --------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Зупинка кольору | Black at `0`; white at `1`                                            | Each stop has an offset, color, and alpha value. The offset determines where the color appears. |
-| Альфа           | 255 for a new opaque stroke; 0 when converted from a transparent fill | Changes the opacity of all stops, from `0` to `255`.                                                            |
-| Blur            | `0`                                                                   | Softens the painted edge.                                                                                       |
+| Властивість              | Типово                                                                   | Опис                                                                                                                            |
+| ------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
+| Контрольні точки кольору | Чорний у точці `0`, білий у точці `1`                                    | Кожна точка має зміщення, колір і значення альфа-каналу. Зміщення визначає, де з’явиться колір. |
+| Альфа                    | 255 для нового непрозорого штриха, 0 після перетворення прозорої заливки | Змінює непрозорість усіх точок від `0` до `255`.                                                                |
+| Розмиття                 | `0`                                                                      | Пом’якшує край забарвлення.                                                                                     |
 
-### Linear gradient
+### Лінійний градієнт
 
-The start and end positions define the gradient axis. Coordinates are relative to the painted element: `(0, 0)` is its top left and `(1, 1)` its bottom right.
+Початкова й кінцева позиції визначають вісь градієнта. Координати задаються відносно зафарбованого елемента: `(0, 0)` — його верхній лівий кут, а `(1, 1)` — нижній правий.
 
-| Властивість | Типово   | Опис                                        |
-| ----------- | -------- | ------------------------------------------- |
-| Старт       | `(0, 0)` | Start of the gradient axis. |
-| Кінець      | `(1, 0)` | End of the gradient axis.   |
+| Властивість | Типово   | Опис                                   |
+| ----------- | -------- | -------------------------------------- |
+| Старт       | `(0, 0)` | Початок осі градієнта. |
+| Кінець      | `(1, 0)` | Кінець осі градієнта.  |
 
-### Radial gradient
+### Радіальний градієнт
 
-A radial gradient spreads from an inner point toward an outer circle. Positions are relative to the painted element; radii are relative to half the diagonal of its bounds.
+Радіальний градієнт поширюється від внутрішньої точки до зовнішнього кола. Положення задаються відносно зафарбованого елемента, а радіуси — відносно половини діагоналі його габаритної рамки.
 
-| Властивість   | Типово               | Опис                                                                          |
-| ------------- | -------------------- | ----------------------------------------------------------------------------- |
-| Центр         | `(0.5, 0.5)`         | Center of the outer circle, relative to the element bounds.   |
-| Radius        | `0.5`                | Radius of the outer circle.                                   |
-| Фокусна точка | Off; uses the center | Enable to move the inner starting point away from the center. |
-| Focal radius  | `0`                  | Radius of the inner circle when the focal point is enabled.   |
+| Властивість   | Типово                           | Опис                                                                          |
+| ------------- | -------------------------------- | ----------------------------------------------------------------------------- |
+| Центр         | `(0.5, 0.5)`                     | Центр зовнішнього кола відносно меж елемента.                 |
+| Радіус        | `0.5`                            | Радіус зовнішнього кола.                                      |
+| Фокусна точка | Вимкнено, використовується центр | Увімкніть, щоб змістити внутрішню початкову точку від центра. |
+| Радіус фокуса | `0`                              | Радіус внутрішнього кола, коли ввімкнено фокусну точку.       |
 
-## Image and SVG paint
+## Забарвлення зображенням або SVG
 
-Use an imported raster image or SVG as the paint source. Select **Image** or **SVG**, then use **Import** in the paint controls to choose a file. The source is stored with the document.
+Використовуйте імпортоване растрове зображення або SVG як джерело забарвлення. Виберіть **Зображення** або **SVG**, потім натисніть **Імпорт** у налаштуваннях забарвлення й виберіть файл. Джерело зберігається разом із документом.
 
-| Властивість | Типово     | Опис                                                                                           |
-| ----------- | ---------- | ---------------------------------------------------------------------------------------------- |
-| Джерело     | Без ефекту | Image or SVG to use in the painted region.                                     |
-| Tint        | White      | Color filter. White at full alpha preserves the source colors. |
-| Альфа       | 255        | Opacity of the tinted source, from `0` to `255`.                               |
-| Масштаб     | `0.25`     | Size of the source pattern in the painted region.                              |
-| Blur        | `0`        | Softens the painted edge.                                                      |
+| Властивість | Типово | Опис                                                                                                                          |
+| ----------- | ------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| Джерело     | Немає  | Зображення або SVG для зафарбованої ділянки.                                                                  |
+| Відтінок    | Білий  | Колірний фільтр. Білий колір із максимальним значенням альфа-каналу зберігає вихідні кольори. |
+| Альфа       | 255    | Непрозорість тонованого джерела від `0` до `255`.                                                             |
+| Масштаб     | `0.25` | Розмір вихідного візерунка на зафарбованій ділянці.                                                           |
+| Розмиття    | `0`    | Пом’якшує край забарвлення.                                                                                   |
 
-To place an image or SVG as a separate canvas element, see [Importing](../importing/). To cover a rectangular area with a ruled or dotted pattern, use the [Texture tool](../tools/texture/). Page-wide patterns are configured under [Background](../background/).
+Щоб розмістити зображення або SVG як окремий елемент полотна, див. [Імпорт](../importing/). Щоб заповнити прямокутну ділянку лініями чи крапками, скористайтеся [інструментом «Текстура»](../tools/texture/). Візерунки на всю сторінку налаштовуються в розділі [Фон](../background/).

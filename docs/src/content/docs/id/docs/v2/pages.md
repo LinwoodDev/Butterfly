@@ -2,26 +2,26 @@
 title: Halaman
 ---
 
-Pages are a way to organize your notes by allowing separate infinite canvases to be contained in a single document.
+Halaman membantu Anda menata catatan dengan menyediakan beberapa kanvas tanpa batas yang terpisah dalam satu dokumen.
 
 :::note
 
-Pages are **not** used to create regions on the infinite canvas. To create canvas regions, use [Areas](../areas).
+Halaman **tidak** digunakan untuk membagi kanvas tanpa batas menjadi beberapa wilayah. Untuk membuat wilayah pada kanvas, gunakan [Area](../areas).
 
 :::
 
-## Open and create pages
+## Membuka dan membuat halaman
 
-Open **Pages** from the Butterfly menu or the navigator. Select a page in the list to open it. The create bar offers four positions for a new page: before or after the current page, first, or last.
+Buka **Halaman** dari menu Butterfly atau navigator. Pilih halaman dari daftar untuk membukanya. Bilah pembuatan menawarkan empat posisi untuk halaman baru, yaitu sebelum atau setelah halaman saat ini, paling awal, atau paling akhir.
 
-Each page has its own canvas. Switch between pages to keep separate parts of a note together in one Butterfly document. To mark a location _within_ a page, use a [waypoint](../waypoints/) instead.
+Setiap halaman memiliki kanvas sendiri. Beralihlah antarhalaman untuk mengelola bagian catatan yang terpisah dalam satu dokumen Butterfly. Gunakan [titik arah](../waypoints/) untuk menandai lokasi _di dalam_ halaman.
 
-## Organize pages
+## Menata halaman
 
-Drag a page in the list to change its order. Open a page's menu to duplicate it, select it, or delete it. You can also edit its name directly in the list. The current page cannot be deleted from its own menu.
+Seret halaman dalam daftar untuk mengubah urutannya. Buka menu halaman untuk menduplikasi, memilih, atau menghapusnya. Anda juga dapat menyunting namanya langsung di daftar. Halaman saat ini tidak dapat dihapus melalui menunya sendiri.
 
-To create folders of pages, add a `/` in the name of a page, such as `Chapter 1/Notes`. The Pages navigator shows **Chapter 1** as a folder. Open that folder to reach **Notes**, and use the location field or up button to move between folders. Renaming a page with another slash path moves it within the page list.
+Untuk mengelompokkan halaman dalam folder, tambahkan `/` pada nama halaman, misalnya `Chapter 1/Notes`. Navigator Halaman menampilkan **Chapter 1** sebagai folder. Buka folder tersebut untuk mengakses **Notes**, lalu gunakan kolom lokasi atau tombol naik untuk berpindah folder. Mengganti nama halaman dengan jalur bergaris miring yang berbeda akan memindahkannya di daftar halaman.
 
-For bulk operations, select a page from its menu or long press it to enter selection mode. You can then select more pages and delete the selection. The page number toggle shows internal page numbers and enables the range field for selecting pages by number.
+Untuk tindakan massal, pilih halaman dari menunya atau tekan lama untuk masuk ke mode pemilihan. Anda dapat memilih halaman lainnya, lalu menghapus semua halaman yang dipilih. Sakelar nomor halaman menampilkan nomor halaman internal dan mengaktifkan kolom rentang untuk memilih halaman berdasarkan nomor.
 
-If you need fixed regions for [PDF export](../exporting/#export-a-pdf) or want to restrict edits to part of a canvas, use [areas](../areas/) within a page.
+Jika memerlukan wilayah tetap untuk [ekspor PDF](../exporting/#export-a-pdf) atau ingin membatasi penyuntingan pada sebagian kanvas, gunakan [area](../areas/) di dalam halaman.

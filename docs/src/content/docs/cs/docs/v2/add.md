@@ -2,22 +2,22 @@
 title: Přidat
 ---
 
-The **Add** button in the document toolbar opens a searchable catalog of tools and imports. Search by name, use the category sections, or filter by pack to find an item. You can mark tools as favorites so they appear together at the top of the catalog.
+Tlačítko **Přidat** na liště dokumentu otevře katalog nástrojů a možností importu s vyhledáváním. Vyhledávejte podle názvu, procházejte kategorie nebo filtrujte podle balíčku. Oblíbené nástroje si označte a zobrazí se společně nahoře v katalogu.
 
-## Add a tool
+## Přidat nástroj
 
-Choose a tool to place it on the toolbar. Most tools become active immediately. Select the active tool again to open its properties. Drag tools on the toolbar to reorder them. See the [tool overview](../tools/) for how tools work and the individual tool guides for their settings.
+Výběrem nástroj přidáte na lištu. Většina nástrojů se aktivuje ihned. Opětovným výběrem aktivního nástroje otevřete jeho vlastnosti. Přetažením nástrojů na liště změníte jejich pořadí. Principy použití najdete v [přehledu nástrojů](../tools/) a nastavení v návodech k jednotlivým nástrojům.
 
-The catalog groups tools by what they do:
+Katalog seskupuje nástroje podle funkce:
 
-- **Normal tools** draw or edit content on the canvas.
-- **Surface tools** create shapes, textures, [tables](../tools/table/), and other rectangular content.
-- **View tools** change how you interact with the canvas.
-- **Import tools** bring content into the document. See [Importing](../importing/).
-- **Action tools** run when selected, such as Undo or Redo. Use the play button on a catalog item to run it once without adding it to the toolbar.
+- **Běžné nástroje** kreslí a upravují obsah plátna.
+- **Plošné nástroje** vytvářejí tvary, textury, [tabulky](../tools/table/) a další obdélníkový obsah.
+- **Nástroje zobrazení** mění způsob práce s plátnem.
+- **Nástroje importu** vkládají obsah do dokumentu. Viz [Import](../importing/).
+- **Akční nástroje**, například Zpět a Znovu, se spustí ihned po výběru. Tlačítkem přehrávání u položky v katalogu ji spustíte jednou bez přidání na lištu.
 
-Tools can also come from [packs](../pack/), so the available presets can differ between documents and installations.
+Nástroje mohou pocházet i z [balíčků](../pack/), takže předvolby se mohou mezi dokumenty a instalacemi lišit.
 
-## Import content
+## Import obsahu
 
-The Import section offers file, OneNote, and camera entries when available on your device. Select an entry to import once, or use its pin button to add a reusable import tool to the toolbar. Available file formats and what happens after import are covered in [Importing](../importing/).
+Část Import nabízí podle možností zařízení soubory, OneNote a fotoaparát. Výběrem položky provedete jednorázový import. Špendlíkem přidáte nástroj importu na lištu pro další použití. Podporované formáty a průběh importu popisuje část [Import](../importing/).

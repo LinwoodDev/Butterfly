@@ -1,59 +1,59 @@
 ---
-title: Paints
+title: Streger og fyld
 ---
 
-Paint controls how a stroke or fill appears. The [Pen](../tools/pen/), [Shape](../tools/shape/), and [Polygon](../tools/polygon/) tools offer paint settings for their stroke and, where applicable, their fill. Open the tool's properties and choose Solid color, Gradient, Image, or SVG in the paint control.
+Farveindstillingerne bestemmer, hvordan en streg eller et fyld ser ud. Værktøjerne [Pen](../tools/pen/), [Figur](../tools/shape/) og [Polygon](../tools/polygon/) har farveindstillinger for stregen og eventuelt også for fyldet. Åbn værktøjets egenskaber, og vælg Ensfarvet, Farveovergang, Billede eller SVG under farveindstillingerne.
 
-## Solid color {#solid-color}
+## Ensfarvet {#solid-color}
 
-Use one color throughout the stroke or fill. Select it with the [color picker](../colors/). A transparent solid color is the initial fill for tools that can enclose an area.
+Brug samme farve i hele stregen eller fyldet. Vælg farven med [farvevælgeren](../colors/). Værktøjer, der kan omslutte et område, har som udgangspunkt gennemsigtigt, ensfarvet fyld.
 
-| Egenskab | Standard                                 | Varebeskrivelse                                                                                         |
-| -------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| Farve    | Black for strokes; transparent for fills | Color of the painted region.                                                            |
-| Alfa     | 255 for strokes; 0 for fills             | Opacity from transparent (`0`) to opaque (`255`). |
-| Blur     | 0                                        | Softens the edge of the painted region.                                                 |
+| Egenskab | Standard                                | Varebeskrivelse                                                                                                   |
+| -------- | --------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Farve    | Sort til streger, gennemsigtig til fyld | Farven på det farvelagte område.                                                                  |
+| Alfa     | 255 for streger, 0 for fyld             | Opacitet fra gennemsigtig (`0`) til uigennemsigtig (`255`). |
+| Sløring  | 0                                       | Blødgør kanten af det farvelagte område.                                                          |
 
-## Overgang
+## Farveforløb
 
-Blend between color stops using a linear or radial layout. When you switch an existing paint to a gradient, its first stop uses the current color and alpha. The overall **Alpha** slider changes the alpha of every stop; you can also edit stops individually.
+Skab en lineær eller radial overgang mellem farvestop. Når du skifter til en farveovergang, bruger det første stop den aktuelle farve og alfaværdi. Den fælles **Alfa**-skyder ændrer alfaværdien for alle stop. Du kan også redigere hvert stop for sig.
 
-| Egenskab      | Standard                                                              | Varebeskrivelse                                                                                                                 |
-| ------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Farve stopper | Black at `0`; white at `1`                                            | Each stop has an offset, color, and alpha value. The offset determines where the color appears. |
-| Alfa          | 255 for a new opaque stroke; 0 when converted from a transparent fill | Changes the opacity of all stops, from `0` to `255`.                                                            |
-| Blur          | `0`                                                                   | Softens the painted edge.                                                                                       |
+| Egenskab      | Standard                                                                      | Varebeskrivelse                                                                                                                      |
+| ------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Farve stopper | Sort ved `0`, hvid ved `1`                                                    | Hvert stop har en forskydning, en farve og en alfaværdi. Forskydningen bestemmer, hvor farven vises. |
+| Alfa          | 255 for en ny uigennemsigtig streg, 0 ved konvertering fra gennemsigtigt fyld | Ændrer opaciteten for alle stop fra `0` til `255`.                                                                   |
+| Sløring       | `0`                                                                           | Blødgør den farvelagte kant.                                                                                         |
 
-### Linear gradient
+### Lineært farveforløb
 
-The start and end positions define the gradient axis. Coordinates are relative to the painted element: `(0, 0)` is its top left and `(1, 1)` its bottom right.
+Start- og slutpositionen bestemmer farveovergangens akse. Koordinaterne er relative til det farvelagte element. `(0, 0)` er øverste venstre hjørne, og `(1, 1)` er nederste højre hjørne.
 
-| Egenskab | Standard | Varebeskrivelse                             |
-| -------- | -------- | ------------------------------------------- |
-| Start    | `(0, 0)` | Start of the gradient axis. |
-| Slut     | `(1, 0)` | End of the gradient axis.   |
+| Egenskab | Standard | Varebeskrivelse                                      |
+| -------- | -------- | ---------------------------------------------------- |
+| Start    | `(0, 0)` | Starten på farveovergangens akse.    |
+| Slut     | `(1, 0)` | Slutningen på farveovergangens akse. |
 
-### Radial gradient
+### Radialt farveforløb
 
-A radial gradient spreads from an inner point toward an outer circle. Positions are relative to the painted element; radii are relative to half the diagonal of its bounds.
+En radial farveovergang breder sig fra et indre punkt mod en ydre cirkel. Positionerne er relative til det farvelagte element, mens radierne er relative til halvdelen af diagonalen i elementets afgrænsningsramme.
 
-| Egenskab        | Standard             | Varebeskrivelse                                                               |
-| --------------- | -------------------- | ----------------------------------------------------------------------------- |
-| Centreret       | `(0.5, 0.5)`         | Center of the outer circle, relative to the element bounds.   |
-| Radius          | `0.5`                | Radius of the outer circle.                                   |
-| Fokuseret punkt | Off; uses the center | Enable to move the inner starting point away from the center. |
-| Focal radius    | `0`                  | Radius of the inner circle when the focal point is enabled.   |
+| Egenskab          | Standard                  | Varebeskrivelse                                                                        |
+| ----------------- | ------------------------- | -------------------------------------------------------------------------------------- |
+| Centreret         | `(0.5, 0.5)`              | Den ydre cirkels centrum i forhold til elementets grænser.             |
+| Radius            | `0.5`                     | Den ydre cirkels radius.                                               |
+| Fokuseret punkt   | Slået fra, bruger centrum | Slå funktionen til for at flytte det indre startpunkt væk fra centrum. |
+| Brændpunktsradius | `0`                       | Den indre cirkels radius, når fokuspunktet er aktiveret.               |
 
-## Image and SVG paint
+## Billeder og SVG som streg eller fyld
 
-Use an imported raster image or SVG as the paint source. Select **Image** or **SVG**, then use **Import** in the paint controls to choose a file. The source is stored with the document.
+Brug et importeret rasterbillede eller en SVG som kilde til stregen eller fyldet. Vælg **Billede** eller **SVG**, og vælg derefter en fil med **Importér** i farveindstillingerne. Kilden gemmes sammen med dokumentet.
 
-| Egenskab | Standard | Varebeskrivelse                                                                                |
-| -------- | -------- | ---------------------------------------------------------------------------------------------- |
-| Kilde    | Ingen    | Image or SVG to use in the painted region.                                     |
-| Tint     | White    | Color filter. White at full alpha preserves the source colors. |
-| Alfa     | 255      | Opacity of the tinted source, from `0` to `255`.                               |
-| Skaler   | `0.25`   | Size of the source pattern in the painted region.                              |
-| Blur     | `0`      | Softens the painted edge.                                                      |
+| Egenskab  | Standard | Varebeskrivelse                                                                                          |
+| --------- | -------- | -------------------------------------------------------------------------------------------------------- |
+| Kilde     | Ingen    | Billede eller SVG til det farvelagte område.                                             |
+| Farvetone | Hvid     | Farvefilter. Hvid med fuld alfaværdi bevarer kildens oprindelige farver. |
+| Alfa      | 255      | Den tonede kildes opacitet fra `0` til `255`.                                            |
+| Skaler    | `0.25`   | Kildemønstrets størrelse i det farvelagte område.                                        |
+| Sløring   | `0`      | Blødgør den farvelagte kant.                                                             |
 
-To place an image or SVG as a separate canvas element, see [Importing](../importing/). To cover a rectangular area with a ruled or dotted pattern, use the [Texture tool](../tools/texture/). Page-wide patterns are configured under [Background](../background/).
+Se [Import](../importing/), hvis du vil placere et billede eller en SVG som et selvstændigt element på lærredet. Brug [teksturværktøjet](../tools/texture/) til at dække et rektangulært område med linjer eller prikker. Mønstre for hele siden indstilles under [Baggrund](../background/).

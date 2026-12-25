@@ -1,5 +1,5 @@
 ---
-title: Context Menu
+title: コンテキストメニュー
 ---
 
 import {Scissors,
@@ -19,25 +19,25 @@ import {Scissors,
 
 } from "@phosphor-icons/react";
 
-To access the Context menu, right-click a selection or use a [long press](../shortcuts#document-actions).
+選択範囲を右クリックするか[長押し](../shortcuts#document-actions)すると、コンテキストメニューが開きます。
 
 ## アクション
 
-The Context menu contains actions that can be executed on the selected elements. Selections with only one element may have special actions specific to that element.
+コンテキストメニューには、選択した要素に対して実行できる操作が表示されます。要素を 1 つだけ選択した場合、その要素に固有の操作が表示されることがあります。
 
-* <Scissors className="inline-icon" /> `Cut` - Deletes the selection and adds it to the clipboard.
-* <Copy className="inline-icon" /> `Copy` - Adds the selection to the clipboard.
-* <CopySimple className="inline-icon" /> `Duplicate` - Creates a duplicate version of the selection to place on the canvas.
-* <Trash className="inline-icon" /> `Delete` - Deletes the selection.
-* <Layout className="inline-icon" /> `Arrange` - [Arrange](../layers#arrange) the order in which the selection is rendered relative to the other elements in its [Layer](../layers).
-* <Wrench className="inline-icon" /> `Operations` - Flips the selection vertically or horizontally and provides renderer-specific operations when available.
-* <Faders className="inline-icon" /> `Properties` - Opens the properties view of the selection. Default properties are position, rotation and shear
-* <Folder className="inline-icon" /> `Change collection` - Changes the [Collection](../tools/collection) this selection belongs to. Here you need to enter the name of the (maybe nonexistent) collection.
-* <Stack className="inline-icon" /> `Move to layer` - Changes the [Layer](../layers) this selection belongs to.
-* <Export className="inline-icon" /> `Export` - Exports the selection as an Image, SVG or PDF.
-* <PlusCircle className="inline-icon" /> `Add to pack` - Adds the selection as an asset to a [Pack](../pack/#adding-a-component-into-a-pack)
+* <Scissors className="inline-icon" /> `切り取り` - 選択内容を削除し、クリップボードに移します。
+* <Copy className="inline-icon" /> `コピー` - 選択内容をクリップボードにコピーします。
+* <CopySimple className="inline-icon" /> `複製` - 選択内容のコピーを作成し、キャンバスに配置できるようにします。
+* <Trash className="inline-icon" /> `削除` - 選択内容を削除します。
+* <Layout className="inline-icon" /> `配置` - 選択内容と同じ[レイヤー](../layers)にあるほかの要素との重なり順を[変更](../layers#arrange)します。
+* <Wrench className="inline-icon" /> `操作` - 選択内容を上下または左右に反転します。レンダラー固有の操作があれば、ここから実行できます。
+* <Faders className="inline-icon" /> `プロパティ` - 選択内容のプロパティを開きます。標準のプロパティは位置、回転、傾斜です。
+* <Folder className="inline-icon" /> `コレクションを変更` - 選択内容が属する[コレクション](../tools/collection)を変更します。コレクション名を入力します。まだ存在しない名前でもかまいません。
+* <Stack className="inline-icon" /> `レイヤーに移動` - 選択内容が属する[レイヤー](../layers)を変更します。
+* <Export className="inline-icon" /> `エクスポート` - 選択内容を画像、SVG、PDF のいずれかとしてエクスポートします。
+* <PlusCircle className="inline-icon" /> `パックに追加` - 選択内容を素材として[パック](../pack/#adding-a-component-into-a-pack)に追加します。
 
-Special actions:
+特別な操作：
 
-* <Clipboard className="inline-icon" /> `Paste` - Using long press with the [Select tool](../tools/select) on an empty canvas position pastes the clipboard at that point.
-* <Polygon className="inline-icon" /> `Edit` - Enters edit mode for this specific [Polygon](../tools/polygon)
+* <Clipboard className="inline-icon" /> `貼り付け` - [選択ツール](../tools/select)でキャンバスの何もない場所を長押しすると、その位置にクリップボードの内容を貼り付けます。
+* <Polygon className="inline-icon" /> `編集` - この[多角形](../tools/polygon)の編集モードに入ります。

@@ -2,48 +2,38 @@
 title: Sélecteur de couleurs
 ---
 
-Colors can be selected by using two methods: The color toolbar and the color picker overlay.
+Vous pouvez choisir une couleur dans la barre de couleurs ou dans la fenêtre du sélecteur.
 
-To update the color palette, read the [pack documentation](/docs/v2/pack).
+Pour modifier la palette, consultez la [documentation des packs](/docs/v2/pack).
 
-The Pen, Shape, and Polygon tools also offer solid, gradient, image, and SVG paint for strokes and fills. See [Paints](../paints/) for when to use each type and how its controls work.
+Les outils Stylo, Forme et Polygone proposent aussi des couleurs unies, des dégradés, des images et des SVG pour les traits et les remplissages. Consultez [Traits et remplissages](../paints/) pour choisir le type adapté et comprendre les réglages.
 
-## Barre d'outils de couleur
+## Barre de couleurs
 
-![Color toolbar](color_toolbar.png)
+![Barre de couleurs](color_toolbar.png)
 
-If this is enabled in the settings, a color toolbar will be shown when a colorable tool is selected.
-This toolbar allows you to quickly select a color from a predefined set of colors. Click on the plus
-icon to select a custom color.
+Si vous l’activez dans les réglages, la barre de couleurs apparaît dès que vous sélectionnez un outil dont la couleur est modifiable.
+Cette barre permet de choisir rapidement une couleur prédéfinie. Cliquez sur le signe plus pour choisir une couleur personnalisée.
 
-## Color picker overlay
+## Fenêtre du sélecteur de couleurs
 
-![Color picker overlay](color_picker_overlay.png)
+![Fenêtre du sélecteur de couleurs](color_picker_overlay.png)
 
-This overlay can be opened by clicking on a property tile that is colorable, for example inside the
-properties panel of the pen tool. Click on a color to select it. Click on the custom button to open
-the custom color picker.
+Pour ouvrir cette fenêtre, cliquez sur une propriété de couleur, par exemple dans le panneau des propriétés du stylo. Cliquez sur une couleur pour la sélectionner. Cliquez sur « Personnalisé » pour ouvrir le sélecteur de couleurs personnalisées.
 
-If you want to delete a color from the palette, right click on it (or long press on touch devices)
-and select delete.
+Pour retirer une couleur de la palette, faites un clic droit dessus ou maintenez le doigt appuyé sur un écran tactile, puis choisissez « Supprimer ».
 
-### Custom color picker
+### Sélecteur de couleurs personnalisées
 
-![Custom color picker](color_picker.png)
+![Sélecteur de couleurs personnalisées](color_picker.png)
 
-Here you can select any color you want. On the left you can see a color wheel. Under it you can
-select the brightness of the color.
-Note: if you choose a darker color on the bottom, the wheel selection gets less precise.
+Vous pouvez y choisir n’importe quelle couleur. Une roue chromatique apparaît à gauche. Réglez la luminosité juste en dessous.
+Plus la couleur choisie en bas est sombre, moins la sélection sur la roue est précise.
 
-Under the brightness slider you can see a preview of the selected color. You can also enter a hex
-code to select a color. It is specified as `#RRGGBB`, where `RR` is the red value, `GG` is the green
-value, and `BB` is the blue value in hexadecimal notation.
+Sous le curseur de luminosité figure un aperçu de la couleur choisie. Vous pouvez aussi saisir un code hexadécimal. Dans le format `#RRGGBB`, `RR` représente la valeur du rouge, `GG` celle du vert et `BB` celle du bleu, en notation hexadécimale.
 
-On the right you can see the red, green and blue values that make up the color. These values can be
-changed by dragging the sliders or by entering a value between 0 and 255. Pin the color to add it to
-the color palette.
+À droite figurent les composantes rouge, verte et bleue de la couleur. Déplacez les curseurs ou saisissez des valeurs comprises entre 0 et 255. Épinglez la couleur pour l’ajouter à la palette.
 
-You can use the buttons above to toggle between RGB, HSV, and HSL views.
+Les boutons du haut permettent de passer d’une vue à l’autre (RGB, HSV ou HSL).
 
-Clicking the Eye dropper button adds the [Eye dropper tool](../tools/eye_dropper) as
-a [temporary tool](../tools#temporary-tools).
+Le bouton Pipette ajoute la [pipette](../tools/eye_dropper) comme [outil temporaire](../tools#temporary-tools).

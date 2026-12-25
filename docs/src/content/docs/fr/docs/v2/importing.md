@@ -1,26 +1,26 @@
 ---
-title: Importing
+title: Importation
 ---
 
-Butterfly can bring documents and media into an open note. Open **Add** in the document toolbar and choose an item in the **Import** section. The available entries depend on your device; the file picker can offer more formats than the quick entries shown in the catalog.
+Butterfly peut insérer des documents et des médias dans une note ouverte. Ouvrez **Ajouter** dans la barre d’outils du document et choisissez une entrée dans la rubrique **Importation**. Les choix dépendent de votre appareil. Le sélecteur de fichiers peut proposer davantage de formats que les raccourcis du catalogue.
 
-## Choose a source
+## Choisir une source
 
-- **File** opens the file picker for supported documents and media. You can select multiple images and import them together.
-- **OneNote** selects a `.one` section or `.onepkg` notebook package. See the [OneNote guide](../onenote/) for export steps and conversion limits.
-- **Camera** captures an image on devices that provide a camera.
+- **Fichier** ouvre le sélecteur de documents et de médias compatibles. Vous pouvez sélectionner plusieurs images et les importer ensemble.
+- **OneNote** permet de choisir une section `.one` ou un bloc-notes empaqueté `.onepkg`. Le [guide OneNote](../onenote/) décrit les étapes d’exportation et les limites de la conversion.
+- **Appareil photo** permet de prendre une photo sur les appareils équipés d’une caméra.
 
-The import workflow also supports Butterfly notes (`.bfly` and `.tbfly`), Xournal++ (`.xopp`), Markdown, images, SVG, and PDF. The [storage guide](../storage/#supported-file-types) explains the two Butterfly note formats.
+Vous pouvez aussi importer des notes Butterfly (`.bfly` et `.tbfly`), des fichiers Xournal++ (`.xopp`), du Markdown, des images, du SVG et du PDF. Le [guide du stockage](../storage/#supported-file-types) explique les deux formats de notes Butterfly.
 
-## Place content on the canvas
+## Placer du contenu sur la toile
 
-1. Open the note where you want the content.
-2. Choose **Add → Import**, then select a source and file.
-3. Follow the import dialog. Some formats have additional options before you confirm.
-4. Place or adjust the imported content on the canvas as needed.
+1. Ouvrez la note à compléter.
+2. Choisissez **Ajouter → Importation**, puis sélectionnez la source et le fichier.
+3. Suivez les instructions de la boîte de dialogue d’importation. Certains formats proposent des options supplémentaires avant la confirmation.
+4. Placez et ajustez le contenu importé sur la toile selon vos besoins.
 
-For repeated imports of the same type, use the pin button beside an import entry in **Add**. The resulting toolbar tool starts that import when used on the canvas, at the position you choose. You can change its import type from the tool properties.
+Si vous importez souvent le même type de fichier, épinglez l’entrée correspondante dans **Ajouter** à l’aide du bouton adjacent. Le nouvel outil de la barre d’outils lance l’importation à l’endroit choisi sur la toile. Vous pouvez changer le type d’importation dans les propriétés de l’outil.
 
-When selecting multiple images through **File** or an image import tool, Butterfly arranges them vertically in selection order. Place the group on the canvas in one step; each image remains separately editable afterward.
+Si vous sélectionnez plusieurs images via **Fichier** ou un outil d’importation d’images, Butterfly les dispose verticalement dans l’ordre de sélection. Placez le groupe sur la toile en une seule fois. Chaque image reste modifiable séparément.
 
-An imported SVG is placed as an image rather than being converted into separate editable Butterfly shapes. If you need to keep editing the original Butterfly note, import or open a `.bfly` or `.tbfly` file instead. To produce files for another app, see [Exporting](../exporting/).
+Un fichier SVG importé forme une image unique dont les formes ne sont pas modifiables séparément dans Butterfly. Pour continuer à modifier la note Butterfly d’origine, importez ou ouvrez le fichier `.bfly` ou `.tbfly`. Pour créer des fichiers destinés à une autre application, consultez [Exportation](../exporting/).

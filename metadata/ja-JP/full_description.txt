@@ -1,11 +1,11 @@
-Butterfly は、アイデアをのびのび広げられるオープンソースアプリです。メモを取り、スケッチや図を描き、画像やドキュメントを自由に配置できる、広がり続けるワークスペースを使えます。 Instead of writing everything from top to bottom on a fixed page, you get an endless workspace where you can place notes, sketches, diagrams, images, and documents wherever they make sense.
+Butterfly は、アイデアをのびのびと広げられるオープンソースのアプリです。ページの枠にとらわれず、どこまでも広がる作業スペースにメモ、スケッチ、図、画像、資料を関連付けて配置できます。
 
-授業メモ、会議メモ、研究、数学、ワークシート、計画、ホワイトボード、ストーリーボード、製品スケッチ、または開始が乱雑で成長の余地が必要なあらゆるプロジェクトに使用します。スタイラス、タッチ、マウスを使って手書きし、テキストやマークダウンを入力し、図形や線を追加し、画像や写真を配置し、PDF、SVG、画像ファイルをインポートし、作業を PDF、SVG、画像、またはポータブルな Butterfly ファイルとしてエクスポートします。 Write by hand with a stylus, touch, or mouse, type text and Markdown, add shapes and lines, place images and photos, import PDFs, SVGs, and image files, then export your work as PDF, SVG, images, or portable Butterfly files.
+授業のノートや議事録、研究、計算、プリント作成、計画、ホワイトボード、絵コンテ、製品のスケッチなど、まだまとまっていない発想を少しずつ形にする作業に役立ちます。ペンや指、マウスでの手書き、テキストや Markdown の入力、図形、線、写真の追加、PDF、SVG、画像の読み込みに対応し、成果物は PDF、SVG、画像、持ち運び可能な Butterfly ファイルとして書き出せます。
 
-Butterfly tries to stay out of your way while you work. Recent files, quick-start templates, search, folders, imports, page navigation, and tool settings are close when you need them, but the document stays at the center. You can begin with a plain page, ruled paper, a grid, dotted paper, music paper, or your own template.
+Butterfly なら作業に集中できます。最近使ったファイルやすぐに使えるテンプレート、検索、フォルダー、読み込み、ページ移動、ツール設定に、文書を見ながらすぐにアクセスできます。白紙、罫線、方眼、ドット、五線譜、または自作のテンプレートから始められます。
 
-As your document grows, Butterfly gives you ways to keep it understandable. Split work into pages and page folders, use layers, mark important places with areas and waypoints, save reusable parts in packs, and keep palettes and text styles ready for the next document. Almost everything you add remains editable, so you can move, resize, recolor, reorder, and refine your work later instead of starting over.
+文書が大きくなっても、全体を見渡しやすく整理できます。ページをフォルダーにまとめ、レイヤーを使い、領域やウェイポイントで重要な場所に印を付け、繰り返し使う部品をパックに保存して、パレットや文字スタイルを次の文書に活用できます。追加したもののほとんどは後から移動、拡大縮小、色や順序の変更ができるので、最初からやり直さずに細部を調整できます。
 
-Your files stay under your control. Work offline, store documents on your device, choose a different data directory, or connect WebDAV and Nextcloud if you want your own sync setup. There is no required account, no required subscription, and no required proprietary cloud.
+ファイルの管理方法は自分で選べます。オフラインで作業し、端末に文書を保存したり、データフォルダーを変更したり、WebDAV や Nextcloud で独自の同期環境を整えたりできます。アカウント登録やサブスクリプション、特定のクラウドサービスは必要ありません。
 
-Butterfly は無料で、コミュニティで翻訳され、携帯電話、タブレット、デスクトップ、Web で利用でき、AGPL-3.0 ライセンスに基づいて公開開発されています。
+Butterfly はスマートフォン、タブレット、パソコン、ウェブで無料で利用でき、コミュニティが翻訳し、AGPL-3.0 ライセンスのもとで公開開発されています。

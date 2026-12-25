@@ -1,13 +1,13 @@
 ---
-title: Undo tool
+title: पूर्ववत् करें टूल
 ---
 
-:::note[⚡ Action tool]
+:::note[⚡ कार्रवाई टूल]
 
-This is a special action tool.
-It can't be selected and will run the action immediately when you click on it.
+यह तुरंत कार्रवाई करने वाला विशेष टूल है।
+इसे चुना नहीं जा सकता। क्लिक करते ही इसकी कार्रवाई हो जाती है।
 
 :::
 
-When clicking on this tool you can undo your last action.
-See the [redo tool](../redo) for redoing your last action.
+पिछली कार्रवाई रद्द करने के लिए इस टूल पर क्लिक करें।
+रद्द की गई कार्रवाई दोहराने के लिए [फिर से करें](../redo) देखें।

@@ -1,186 +1,186 @@
 ---
-title: Storage
+title: Tárolás
 sidebar_position: 2
 ---
 
-There are multiple ways of storing notes in Butterfly.
-Either by using your device storage, or by using the cloud storage (WebDAV).
+A Butterflyban többféleképpen tárolhatja jegyzeteit.
+Használhatja az eszköz tárhelyét vagy felhőtárhelyet (WebDAV).
 
-## Data directory {#data-directory}
+## Adatmappa {#data-directory}
 
-The data directory is the directory where documents, templates, and packs are stored.
-On desktop you can find it in `~/Documents/Linwood/Butterfly`.
-On mobile it's in `getExternalFilesDir(null)/Linwood/Butterfly`.
-You can also change it under [Settings → Data](../settings/#data-and-connections).
+Az adatmappa a dokumentumok, sablonok és csomagok tárolására szolgáló könyvtár.
+Számítógépen az elérési útja `~/Documents/Linwood/Butterfly`.
+Mobileszközön az elérési útja `getExternalFilesDir(null)/Linwood/Butterfly`.
+A [Beállítások → Adatok](../settings/#data-and-connections) részben is módosíthatja.
 
-In this directory you will find a folder `Documents`, `Templates` and `Packs`.
+Ebben a könyvtárban találja a `Documents`, a `Templates` és a `Packs` mappát.
 
-Changing **Settings → Data → Data directory** moves the existing application data
-to the new directory. To browse additional folders while keeping this directory,
-add local connections instead.
+A **Beállítások → Adatok → Adatmappa** módosításával az alkalmazás meglévő adatai
+átkerülnek az új mappába. Ha az adatmappa megtartása mellett további könyvtárakat szeretne böngészni,
+adjon hozzá helyi kapcsolatokat.
 
-## Local connections {#local}
+## Helyi kapcsolatok {#local}
 
-On native platforms, open **Settings → Connections → Add connection → Local**.
-Choose a name and a base directory, then select **Create**. Add a connection for
-each storage location you want to browse. Use **Sources** in the file view to
-switch between the default storage and your connections. You can also choose a
-default connection in Settings.
+Natív platformokon nyissa meg a **Beállítások → Kapcsolatok → Kapcsolat hozzáadása → Helyi** menüt.
+Adjon meg egy nevet és egy alapkönyvtárat, majd válassza a **Létrehozás** lehetőséget. Adjon hozzá külön kapcsolatot
+minden böngészni kívánt tárhelyhez. A fájlnézet **Források** menüjében
+válthat az alapértelmezett tárhely és a kapcsolatai között. A Beállításokban
+alapértelmezett kapcsolatot is választhat.
 
-By default, a connection with base directory `/mnt/data/notes` stores notes in
-`/mnt/data/notes/Documents`, templates in `/mnt/data/notes/Templates`, and packs
-in `/mnt/data/notes/Packs`. Open **Advanced** to change these directories:
+Ha az alapkönyvtár `/mnt/data/notes`, akkor a kapcsolat alapértelmezés szerint a jegyzeteket a
+`/mnt/data/notes/Documents`, a sablonokat a `/mnt/data/notes/Templates`, a csomagokat pedig
+a `/mnt/data/notes/Packs` könyvtárban tárolja. A könyvtárak módosításához nyissa meg a **Speciális** részt:
 
-| Dokumentumok könyvtára                                | Where notes are stored                 |
-| ----------------------------------------------------- | -------------------------------------- |
-| Empty                                                 | Documents disabled for this connection |
-| `Documents` (default)              | `/mnt/data/notes/Documents`            |
-| `myfolder`                                            | `/mnt/data/notes/myfolder`             |
-| `.`                                                   | `/mnt/data/notes` directly             |
-| `/mnt/other/notes` (absolute path) | `/mnt/other/notes`                     |
+| Dokumentumok könyvtára                                   | A jegyzetek tárolási helye                           |
+| -------------------------------------------------------- | ---------------------------------------------------- |
+| Üres                                                     | A dokumentumok le vannak tiltva ennél a kapcsolatnál |
+| `Documents` (Alapértelmezett)         | `/mnt/data/notes/Documents`                          |
+| `myfolder`                                               | `/mnt/data/notes/myfolder`                           |
+| `.`                                                      | Közvetlenül itt: `/mnt/data/notes`   |
+| `/mnt/other/notes` (abszolút útvonal) | `/mnt/other/notes`                                   |
 
-The same rules apply to the Templates and Packs directory fields. An empty field
-disables that directory type for this connection, without creating a replacement
-folder. Use `.` to store files directly in the base folder.
-If you leave the base directory empty, every enabled directory must be an absolute path.
-Choosing a directory adds access to that folder; it does not import or move its
-existing files. Existing connections keep their configured directory layout.
+Ugyanezek a szabályok érvényesek a Sablonok és a Csomagok könyvtármezőire is. Az üres mező
+letiltja ezt a könyvtártípust az adott kapcsolatnál, és nem hoz létre helyettesítő
+mappát. Ha közvetlenül az alapmappában szeretné tárolni a fájlokat, adjon meg egy `.` jelet.
+Ha az alapkönyvtárat üresen hagyja, minden engedélyezett könyvtárhoz abszolút útvonalat kell megadnia.
+A könyvtár kiválasztása hozzáférést biztosít a mappához anélkül, hogy importálná vagy áthelyezné
+a benne lévő fájlokat. A meglévő kapcsolatok megtartják a beállított könyvtárszerkezetüket.
 
-Paths **inside the file view** are relative to the selected source's Documents
-directory. For example, `/myfolder/note.bfly` inside a connection whose Documents
-directory is `/mnt/data/notes` means `/mnt/data/notes/myfolder/note.bfly` on disk.
-Do not enter the full device path in the file view or a template's note directory.
-Enter device paths in the connection's directory settings instead.
+A **fájlnézeten belüli** útvonalak a kiválasztott forrás Documents
+könyvtárához képest értendők. Például a `/myfolder/note.bfly` útvonal egy olyan kapcsolaton belül, amelynek Documents
+könyvtára `/mnt/data/notes`, a lemezen a `/mnt/data/notes/myfolder/note.bfly` útvonalat jelenti.
+A fájlnézetben vagy a sablon jegyzetmappájánál ne adja meg az eszközön érvényes teljes útvonalat.
+Az eszközön érvényes útvonalakat a kapcsolat könyvtárbeállításainál adja meg.
 
-### Opening and removing connections
+### Kapcsolatok megnyitása és eltávolítása
 
-A note opened from a connection displays `@connection_name` after its path to
-identify the source. A `.bfly` or `.tbfly` note opened from your device's file
-manager uses its device path and saves back to that file. It does not need a
-connection name. Importing other formats creates a new Butterfly note when saved.
+A kapcsolaton keresztül megnyitott jegyzet útvonala után `@connection_name` jelenik meg
+a forrás azonosítására. Az eszköz fájlkezelőjéből megnyitott `.bfly` vagy `.tbfly`
+jegyzet az eszközön érvényes útvonalát használja, és ugyanabba a fájlba menti a változtatásokat. Ehhez nincs szükség
+kapcsolatnévre. Más formátumok importálásakor mentéskor új Butterfly-jegyzet jön létre.
 
-Removing a connection only removes its configuration from Butterfly. It does not
-delete or move notes, templates, or packs in the connected directories. Add the
-connection again to browse them. An open document whose connection was removed
-cannot save to that connection; reconnect it or export the note to another folder.
+A kapcsolat eltávolítása csak a hozzá tartozó beállításokat törli a Butterflyból. Nem
+törli vagy helyezi át a csatlakoztatott könyvtárakban lévő jegyzeteket, sablonokat és csomagokat. A böngészésükhöz adja hozzá
+újra a kapcsolatot. Ha egy megnyitott dokumentum kapcsolatát eltávolította,
+azon keresztül nem tud menteni. Csatlakozzon újra, vagy exportálja a jegyzetet másik mappába.
 
 ## Web {#web}
 
-The application data is stored in your browser. It is stored in a local storage.
-Open the developer tools in your browser and you will see the data.
+Az alkalmazás adatait a böngésző tárolja. Az adatok a helyi tárhelyre kerülnek.
+Az adatok megtekintéséhez nyissa meg a böngésző fejlesztői eszközeit.
 
-## Native platforms
+## Natív platformok
 
-By default, the application saves the data in your documents folder in a subfolder called "Linwood/Butterfly". This folder is created when you save data for the first time. This folder can be changed in the settings.
+Az alkalmazás alapértelmezés szerint a dokumentumok mappáján belül a „Linwood/Butterfly” almappába menti az adatokat. Ez a mappa az első mentéskor jön létre. A mappát a beállítások között módosíthatja.
 
-## Remote storage {#remote}
+## Távoli tárhely {#remote}
 
 :::note
 
-This feature is not available on the web.
+A webes verzióban ez a funkció nem érhető el.
 
 :::
 
-The application data can be stored on a remote server. This is useful if you want to share the data with other people or if you have multiple computers. Currently only the `WebDAV` protocol is supported.
+Az alkalmazás adatait távoli szerveren is tárolhatja. Ez akkor hasznos, ha másokkal is meg szeretné osztani az adatokat, vagy több számítógépet használ. Jelenleg csak a `WebDAV` protokoll támogatott.
 
-To add a remote server, open [Settings → Connections](../settings/#data-and-connections) and add a connection.
-Add the URL of the remote server and the username and password. After that you can specify the folder where the data is stored.
+Távoli szerver felvételéhez nyissa meg a [Beállítások → Kapcsolatok](../settings/#data-and-connections) részt, és adjon hozzá egy kapcsolatot.
+Adja meg a távoli szerver URL-címét, valamint a felhasználónevet és a jelszót. Ezután megadhatja az adatok tárolására szolgáló mappát.
 
-To get the WebDAV URL, please visit the documentation:
+A WebDAV URL-címét a dokumentáció alapján találhatja meg:
 
-[Nextcloud](https://docs.nextcloud.com/server/latest/user_manual/en/files/access_webdav.html) (it should look like this: `https://nextcloud.example.com/remote.php/dav/files/username/`, replace `username` and `nextcloud.example.com` with the correct values)
+[Nextcloud](https://docs.nextcloud.com/server/latest/user_manual/en/files/access_webdav.html) (az URL-cím például `https://nextcloud.example.com/remote.php/dav/files/username/`. A `username` és `nextcloud.example.com` helyére írja be a megfelelő értékeket)
 
-### Instructions for NextCloud
+### Útmutató a Nextcloudhoz
 
-#### How to get the URL
+#### Az URL megkeresése
 
-1. Go to `Files`
-   ![](@assets/img/webDAV/URLstep1.png)
-2. Press the button on the bottom of the sidebar `Files settings`
-   ![](@assets/img/webDAV/URLstep2.png)
-3. Scroll down to the `WebDAV` section, then copy the full URL shown inside
-   ![](@assets/img/webDAV/URLstep3and4.png)
-4. Switch to Butterfly, and paste the URL in the URL input box in Butterfly
-   ![](@assets/img/webDAV/URLstep5.png)
+1. Nyissa meg a `Files` részt
+  ![](@assets/img/webDAV/URLstep1.png)
+2. Nyomja meg az oldalsáv alján található `Files settings` gombot
+  ![](@assets/img/webDAV/URLstep2.png)
+3. Görgessen a `WebDAV` részhez, majd másolja ki a teljes URL-címet
+  ![](@assets/img/webDAV/URLstep3and4.png)
+4. Váltson át a Butterflyra, és illessze be a címet az URL mezőbe
+  ![](@assets/img/webDAV/URLstep5.png)
 
-#### How to get the password and username
+#### A jelszó és a felhasználónév megkeresése
 
-1. Go to your Nextcloud account info by pressing the profile picture on the corner
-2. Then, press `Settings`
-   ![](@assets/img/webDAV/Name1.png)
-3. In the Security tab, scroll down to `Devices & sessions`
-4. Enter any name for the app name input box
-   - "Butterfly Connection" is a good name to use, as it is identifiable and clear.
-5. Press the button called `Create new app password`
-   ![](@assets/img/webDAV/Name2.png)
-6. After authenticating, copy the app password username shown on the page, and paste it in the username input box in Butterfly
-   ![](@assets/img/webDAV/Name3.png)
-7. Finally, copy the password and paste it in the password input box in Butterfly
-   ![](@assets/img/webDAV/Name4.png)
+1. A sarokban lévő profilképre kattintva nyissa meg a Nextcloud-fiók adatait
+2. Ezután nyomja meg a `Settings` gombot
+  ![](@assets/img/webDAV/Name1.png)
+3. A Biztonság lapon görgessen a `Devices & sessions` részhez
+4. Írjon tetszőleges nevet az alkalmazásnév mezőbe
+   - A „Butterfly-kapcsolat” jó választás, mert egyértelmű és könnyen azonosítható.
+5. Nyomja meg a `Create new app password` gombot
+  ![](@assets/img/webDAV/Name2.png)
+6. Hitelesítés után másolja ki az oldalon az alkalmazásjelszóhoz megjelenő felhasználónevet, és illessze be a Butterfly felhasználónév mezőjébe
+  ![](@assets/img/webDAV/Name3.png)
+7. Végül másolja ki a jelszót, és illessze be a Butterfly jelszómezőjébe
+  ![](@assets/img/webDAV/Name4.png)
 
-#### Finalizing the connection setup
+#### A kapcsolat beállításának befejezése
 
-After doing the above, press the `Connect` button.
+A fenti lépések után nyomja meg a `Connect` gombot.
 
-If you have done everything correctly, there will be some new stuff down the popup.
-![2 new input boxes appear down the list in the popup](@assets/img/webDAV/Directory1.jpg)
+Ha mindent jól csinált, a felugró ablak alján új mezők jelennek meg.
+![Két új beviteli mező jelenik meg a felugró ablak listájának alján](@assets/img/webDAV/Directory1.jpg)
 
-Type the name of this connection in the `Name` inputbox, you can name it anything.
+Írja be a kapcsolat tetszőlegesen választott nevét a `Name` mezőbe.
 
-Then, for the `Directory` inputbox, you need to type where should Butterfly store stuff inside this cloud storage.
+Ezután a `Directory` mezőben adja meg, hogy a Butterfly a felhőtárhelyen belül hol tárolja az adatokat.
 
-For example:
-if you type `ButterflyDocs` for `Directory`, Butterfly will store all your files inside the `ButterflyDocs` folder in your cloud storage.
+Például:
+ha a `ButterflyDocs` értéket írja a `Directory` mezőbe, a Butterfly az összes fájlt a felhőtárhely `ButterflyDocs` mappájában tárolja.
 
 :::note
 
-- Avoid symbols in folder names (to be safe)
-- Butterfly will create the folder if it doesnt exist
-  :::
+- A biztonság kedvéért kerülje a különleges jeleket a mappanevekben
+- Ha a mappa még nem létezik, a Butterfly létrehozza
+:::
 
-Lastly, after typing the name of the folder you want Butterfly to store your notes in, press `Create`.
+A jegyzetek tárolására szolgáló mappa nevének megadása után nyomja meg a `Create` gombot.
 
-That's it. Syncing to the cloud should work now. 🎉
+Kész is van! A felhővel való szinkronizálásnak most már működnie kell. 🎉
 
-### Offline sync {#offline}
+### Offline szinkronizálás {#offline}
 
-This feature allows you to edit your files on remote servers while you are offline.
-Open the popup menu on a file or folder and click on `Sync`. This will download the file or folder and save it locally. To sync the whole root directory, click on the checkmark in the create dialog or click on the remote in the setting and click on the checkmark in the manage section.
+Ezzel a funkcióval internetkapcsolat nélkül is szerkesztheti a távoli szervereken tárolt fájljait.
+Nyissa meg egy fájl vagy mappa helyi menüjét, és kattintson a `Sync` lehetőségre. Ezzel letölti és helyben menti a fájlt vagy mappát. A teljes gyökérkönyvtár szinkronizálásához kattintson a pipára a létrehozási párbeszédpanelen, vagy válassza ki a távoli kapcsolatot a beállításokban, és kattintson a pipára a kezelési részben.
 
-There are a few limitations:
+Néhány korlátozásra figyelni kell:
 
-- You cannot delete a file or folder while you are offline.
-- You cannot add, edit or delete templates while you are offline.
+- Kapcsolat nélkül nem törölhet fájlokat vagy mappákat.
+- Kapcsolat nélkül nem adhat hozzá, szerkeszthet vagy törölhet sablonokat.
 
-## Other storage methods
+## Egyéb tárolási módok
 
-If you are on a native device you can also sync the application directory with your favorite platform.
-Google Drive has [an official app](https://www.google.com/drive/download/) on Windows and there are unofficial ones on the Play Store.
-On Linux you can also use the native remote storage system and change your data directory to this or add a new external storage if you click on the add connection button.
+A natív alkalmazás könyvtárát a kívánt szolgáltatással is szinkronizálhatja.
+A Google Drive-hoz Windowson [hivatalos alkalmazás](https://www.google.com/drive/download/) érhető el, a Play Áruházban pedig nem hivatalos alkalmazások találhatók.
+Linuxon használhatja a rendszer saját távolitárhely-kezelését is. Áthelyezheti ide az adatmappát, vagy a Kapcsolat hozzáadása gombbal új külső tárhelyet adhat hozzá.
 
-## Supported file types {#supported-file-types}
+## Támogatott fájltípusok {#supported-file-types}
 
-Butterfly supports importing SVG, Butterfly Note (.bfly), Butterfly Raw Note (.tbfly).
+A Butterfly SVG-ket, Butterfly-jegyzeteket (.bfly) és nyers Butterfly-jegyzeteket (.tbfly) tud importálni.
 
-For the steps to bring files into a document or create output files, see [Importing](../importing/) and [Exporting](../exporting/).
+A fájlok dokumentumba illesztéséről és a kimeneti fájlok létrehozásáról az [Importálás](../importing/) és az [Exportálás](../exporting/) részben olvashat.
 
-### Butterfly Note (.bfly)
+### Butterfly-jegyzet (.bfly)
 
-This file type is the recommended format for saving notes.
+Ezt a fájlformátumot ajánljuk a jegyzetek mentéséhez.
 
-It is a zip archive containing the information (mostly in JSON files) about the note.
-These included JSON files aren't optimized to be readable by a human in its raw form.
+Ez egy ZIP-archívum, amely főként JSON-fájlokban tárolja a jegyzet adatait.
+A benne lévő JSON-fájlok nyers formában nehezen olvashatók.
 
-### Butterfly Raw Note (.tbfly)
+### Nyers Butterfly-jegyzet (.tbfly)
 
-This file is recommended for use with version control software like git.
+Ezt a fájlt verziókezelő rendszerekkel, például Gittel való használatra ajánljuk.
 
-This file is **not** a zip archive; instead it is a _JSON_ file.
-It contains all the information about the note in a single JSON file that is optimized for being readable and nicely formatted. It is slower to load than the normal Butterfly Note.
+Ez a fájl **nem** ZIP-archívum, hanem _JSON_-fájl.
+A jegyzet minden adatát egyetlen, jól tagolt és könnyen olvasható JSON-fájlban tárolja. A szokásos Butterfly-jegyzetnél lassabban töltődik be.
 
 ### SVG
 
-This file type doesn't save information about the note!
-When this file is imported into Butterfly, it is treated as a single image.
+Ez a fájltípus nem menti a jegyzet adatait!
+A Butterfly importáláskor egyetlen képként kezeli ezt a fájlt.
 
-Use this _ONLY_ when the note shouldn't be modified by Butterfly.
+_CSAK_ akkor használja, ha a jegyzetet nem szeretné a Butterflyban módosítani.

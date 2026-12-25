@@ -1,42 +1,42 @@
 ---
-title: Polygon tool
+title: बहुभुज
 ---
 
 import {Check, Trash, Polygon} from "@phosphor-icons/react";
 
-With this tool you can create custom shapes.
+इस टूल से आप अपनी पसंद की आकृतियाँ बना सकते हैं।
 
-## Usage
+## उपयोग
 
-1. Click on the canvas to add the first point of the polygon.
-2. Click again to add subsequent points.
-3. Now you have three options to finish the polygon:
-   1. Click in the toolbar on the <Check className="inline-icon" /> `Finish` button. This will connect the last point to the first
-      point.
-   2. Click in the toolbar on the <Polygon className="inline-icon" /> `Submit` button. This will create the polygon without connecting
-      the last point to the first.
-   3. Change the tool. This will also create the polygon without connecting the last point to the
-      first.
-4. If you want to remove the selected point, click on the <Trash className="inline-icon" /> `Delete` button in the toolbar.
-5. To edit a point, click on it and drag it to round it off. To return to edit mode, open its [Context menu](../../context_menu) and click <Polygon className="inline-icon" /> `Edit`.
+1. बहुभुज का पहला बिंदु जोड़ने के लिए कैनवस पर क्लिक करें।
+2. अगले बिंदु जोड़ने के लिए फिर से क्लिक करें।
+3. अब बहुभुज पूरा करने के तीन तरीके हैं:
+   1. टूलबार में <Polygon className="inline-icon" /> `आकृति बंद करें` बटन पर क्लिक करें। इससे आखिरी बिंदु पहले बिंदु से
+      जुड़ जाएगा।
+   2. टूलबार में <Check className="inline-icon" /> `बंद किए बिना पुष्टि करें` बटन पर क्लिक करें। इससे आखिरी बिंदु को पहले बिंदु से जोड़े बिना
+      बहुभुज बन जाएगा।
+   3. टूल बदलें। इससे भी आखिरी बिंदु को पहले बिंदु से जोड़े बिना
+      बहुभुज बन जाएगा।
+4. चुने हुए बिंदु को हटाने के लिए टूलबार में <Trash className="inline-icon" /> `Delete` बटन पर क्लिक करें।
+5. किसी बिंदु को संपादित करने के लिए उस पर क्लिक करें और कोना गोल करने के लिए उसे खींचें। संपादन मोड में लौटने के लिए उसका [संदर्भ मेन्यू](../../context_menu) खोलें और <Polygon className="inline-icon" /> `Edit` पर क्लिक करें।
 
-## Bézier Curves
+## बेज़ियर वक्र
 
-You can use this tool to create Bézier Curves which gives your shape a smooth curvature.
-To adjust the curvature around a selected point, drag on the paper until a tangent line appears.
+इस टूल से आप बेज़िए वक्र बना सकते हैं, जिससे आकृति को सहज घुमाव मिलता है।
+चुने गए बिंदु के आसपास का घुमाव बदलने के लिए कागज़ पर तब तक खींचें जब तक स्पर्शरेखा न दिखे।
 
-## Toolbar
+## टूलबार
 
-While in Polygon edit mode the toolbar contains the following buttons:
+बहुभुज संपादन मोड में टूलबार पर ये बटन होते हैं:
 
-* <Trash className="inline-icon" /> `Delete` - Allows you to delete the selected point of the polygon.
-* <Check className="inline-icon" /> `Finish` - Connects the last point to the first point, completing the polygon.
-* <Polygon className="inline-icon" /> `Submit` - Completes the polygon without connecting the last point to the first.
+* <Trash className="inline-icon" /> `Delete` - बहुभुज का चुना हुआ बिंदु हटाने देता है।
+* <Polygon className="inline-icon" /> `आकृति बंद करें` - आखिरी बिंदु को पहले बिंदु से जोड़कर बहुभुज पूरा करता है।
+* <Check className="inline-icon" /> `बंद किए बिना पुष्टि करें` - आखिरी बिंदु को पहले बिंदु से जोड़े बिना बहुभुज पूरा करता है।
 
-## Configuration
+## सेटिंग्स
 
-|          Property |          Default          | विवरण                                                |
-| ----------------: | :-----------------------: | :--------------------------------------------------- |
-| स्ट्रोक की चौड़ाई |             5             | The width of the stroke                              |
-|             Color |    Solid Color (Black)    | [Paint](../../paints/) used for the polygon outline. |
-|              भरें | Solid Color (Transparent) | [Paint](../../paints/) used inside the polygon.      |
+|               गुण |      डिफ़ॉल्ट     | विवरण                                                             |
+| ----------------: | :---------------: | :---------------------------------------------------------------- |
+| स्ट्रोक की चौड़ाई |         5         | स्ट्रोक की चौड़ाई                                                 |
+|               रंग |   एक रंग (काला)   | बहुभुज की रूपरेखा के लिए इस्तेमाल किया गया [पेंट](../../paints/)। |
+|              भराव | एक रंग (पारदर्शी) | बहुभुज के अंदर इस्तेमाल किया गया [पेंट](../../paints/)।           |

@@ -2,26 +2,26 @@
 title: Сторінки
 ---
 
-Pages are a way to organize your notes by allowing separate infinite canvases to be contained in a single document.
+За допомогою сторінок ви можете впорядкувати нотатки, розмістивши кілька окремих нескінченних полотен в одному документі.
 
 :::note
 
-Pages are **not** used to create regions on the infinite canvas. To create canvas regions, use [Areas](../areas).
+Сторінки **не** призначені для поділу нескінченного полотна на частини. Щоб поділити полотно на частини, використовуйте [області](../areas).
 
 :::
 
-## Open and create pages
+## Відкриття та створення сторінок
 
-Open **Pages** from the Butterfly menu or the navigator. Select a page in the list to open it. The create bar offers four positions for a new page: before or after the current page, first, or last.
+Відкрийте **Сторінки** з меню Butterfly або панелі навігації. Виберіть сторінку в списку, щоб відкрити її. Панель створення пропонує чотири позиції для нової сторінки: перед поточною, після неї, на початку або в кінці.
 
-Each page has its own canvas. Switch between pages to keep separate parts of a note together in one Butterfly document. To mark a location _within_ a page, use a [waypoint](../waypoints/) instead.
+Кожна сторінка має власне полотно. Перемикайтеся між сторінками, щоб тримати окремі частини нотатки разом в одному документі Butterfly. Щоб позначити місце _на самій_ сторінці, використовуйте [орієнтир](../waypoints/).
 
-## Organize pages
+## Упорядкування сторінок
 
-Drag a page in the list to change its order. Open a page's menu to duplicate it, select it, or delete it. You can also edit its name directly in the list. The current page cannot be deleted from its own menu.
+Перетягніть сторінку в списку, щоб змінити порядок. Відкрийте меню сторінки, щоб дублювати, вибрати або видалити її. Назву також можна змінити прямо в списку. Поточну сторінку не можна видалити з її власного меню.
 
-To create folders of pages, add a `/` in the name of a page, such as `Chapter 1/Notes`. The Pages navigator shows **Chapter 1** as a folder. Open that folder to reach **Notes**, and use the location field or up button to move between folders. Renaming a page with another slash path moves it within the page list.
+Щоб створювати папки зі сторінками, додавайте `/` до назв сторінок, наприклад `Chapter 1/Notes`. На панелі навігації сторінками **Chapter 1** відображатиметься як папка. Відкрийте цю папку, щоб перейти до **Notes**. Для переходу між папками використовуйте поле розташування або кнопку зі стрілкою вгору. Якщо вказати в назві інший шлях зі скісною рискою, сторінка переміститься в списку.
 
-For bulk operations, select a page from its menu or long press it to enter selection mode. You can then select more pages and delete the selection. The page number toggle shows internal page numbers and enables the range field for selecting pages by number.
+Для групових операцій виберіть сторінку через її меню або натисніть і утримуйте її, щоб увійти в режим вибору. Тоді можна вибрати інші сторінки й видалити все вибране. Перемикач номерів сторінок показує внутрішні номери й активує поле діапазону для вибору сторінок за номером.
 
-If you need fixed regions for [PDF export](../exporting/#export-a-pdf) or want to restrict edits to part of a canvas, use [areas](../areas/) within a page.
+Якщо потрібні фіксовані ділянки для [експорту в PDF](../exporting/#export-a-pdf) або ви хочете обмежити редагування частиною полотна, використовуйте [області](../areas/) на сторінці.

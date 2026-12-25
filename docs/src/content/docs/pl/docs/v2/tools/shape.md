@@ -1,27 +1,27 @@
 ---
-title: Shape tool
+title: Narzędzie «Kształt»
 ---
 
-Use this tool to draw shapes on the paper.
-You can draw rectangles, triangles, circles, lines, and other shapes.
+Tym narzędziem narysujesz kształty na papierze.
+Możesz rysować prostokąty, trójkąty, okręgi, linie i inne kształty.
 
-Use `ctrl` to have the same height and width and `shift` to draw from the center.
+Przytrzymaj `ctrl`, aby wyrównać wysokość i szerokość, lub `shift`, aby rysować od środka.
 
 ## Konfiguracja
 
-|                Własność |                   Domyślny                   | Opis                                                                                                                                                                                                  |
-| ----------------------: | :------------------------------------------: | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|                Środkowy |                   fałszywy                   | Draws the shape from the center instead of from the corner.                                                                                                                           |
-|            Ograniczenie |                   fałszywy                   | Applies the shape's size or aspect ratio constraint while drawing.                                                                                                                    |
-|                   Width |                       0                      | Własność Jeśli ustawione na 0, szerokość zostanie obliczona automatycznie.                                                                                                            |
-|                Wysokość |                       0                      | Stała wysokość obszaru. Jeśli ustawione na 0, wysokość zostanie obliczona automatycznie.                                                                              |
-|  Współczynnik proporcji |                       0                      | Stała szerokość obszaru. Jeśli ustawione na 0, współczynnik proporcji zostanie obliczony automatycznie. An aspect ratio is defined as width / height. |
-|         Szerokość skoku |                       5                      | Szerokość obrysu                                                                                                                                                                                      |
-|             Styl obrysu |                     Solid                    | The style of the stroke. Other styles can use dash and gap lengths.                                                                                                   |
-|          Długość kreski |                       1                      | The length of the dash when using a non-solid stroke style                                                                                                                                            |
-|         Długość odstępu |                       1                      | The length of the gap when using a non-solid stroke style                                                                                                                                             |
-|                   Kolor |    Solid Color (Black)    | [Paint](../../paints/) used for the shape outline.                                                                                                                                    |
-|                 Kształt |                   Prostokąt                  | The shape that will be drawn. Available shapes are Rectangle, Triangle, Circle and Line                                                                                               |
-|           Corner radius |                  0, 0, 0, 0                  | The radius of the corners when shape is Rectangle                                                                                                                                                     |
-|                Wypełnij | Solid Color (Transparent) | [Paint](../../paints/) used inside the shape. Not available for Line shapes.                                                                                          |
-| Zależny od powiększenia |                   fałszywy                   | To zmieni szerokość uderzenia w zależności od poziomu powiększenia.                                                                                                                   |
+|                Własność |                      Domyślny                      | Opis                                                                                                                                                                                                      |
+| ----------------------: | :------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|                Środkowy |                        false                       | Rysuje kształt od środka zamiast od narożnika.                                                                                                                                            |
+|            Ograniczenie |                        false                       | Podczas rysowania stosuje ograniczenie rozmiaru lub proporcji kształtu.                                                                                                                   |
+|               Szerokość |                          0                         | Własność Jeśli ustawione na 0, szerokość zostanie obliczona automatycznie.                                                                                                                |
+|                Wysokość |                          0                         | Stała wysokość obszaru. Jeśli ustawione na 0, wysokość zostanie obliczona automatycznie.                                                                                  |
+|  Współczynnik proporcji |                          0                         | Stała szerokość obszaru. Jeśli ustawione na 0, współczynnik proporcji zostanie obliczony automatycznie. Proporcje to szerokość podzielona przez wysokość. |
+|         Szerokość skoku |                          5                         | Grubość kreski                                                                                                                                                                                            |
+|             Styl kreski |                      Jednolity                     | Styl kreski. W innych stylach możesz określić długość kresek i odstępów.                                                                                                  |
+|          Długość kreski |                          1                         | Długość kresek w linii przerywanej                                                                                                                                                                        |
+|         Długość odstępu |                          1                         | Długość przerw w linii przerywanej                                                                                                                                                                        |
+|                   Kolor |     Jednolity kolor (czarny)    | [Farba](../../paints/) na obrysie kształtu.                                                                                                                                               |
+|                 Kształt |                      Prostokąt                     | Kształt do narysowania. Dostępne kształty to prostokąt, trójkąt, okrąg i linia.                                                                                           |
+|       Promień narożnika |                     0, 0, 0, 0                     | Promień zaokrąglenia narożników prostokąta.                                                                                                                                               |
+|                Wypełnij | Jednolity kolor (przezroczysty) | [Farba](../../paints/) wewnątrz kształtu. Niedostępne dla linii.                                                                                                          |
+| Zależny od powiększenia |                        false                       | Grubość kreski zmienia się w zależności od poziomu powiększenia.                                                                                                                          |

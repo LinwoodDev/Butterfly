@@ -1,59 +1,59 @@
 ---
-title: Paints
+title: पेंट
 ---
 
-Paint controls how a stroke or fill appears. The [Pen](../tools/pen/), [Shape](../tools/shape/), and [Polygon](../tools/polygon/) tools offer paint settings for their stroke and, where applicable, their fill. Open the tool's properties and choose Solid color, Gradient, Image, or SVG in the paint control.
+पेंट तय करता है कि स्ट्रोक या भराव कैसा दिखेगा। [पेन](../tools/pen/), [आकृति](../tools/shape/) और [बहुभुज](../tools/polygon/) टूल में स्ट्रोक और जहाँ लागू हो वहाँ भराव के लिए पेंट की सेटिंग्स होती हैं। टूल के गुण खोलें और पेंट नियंत्रण में एक रंग, ग्रेडिएंट, इमेज या SVG चुनें।
 
-## Solid color {#solid-color}
+## एक रंग {#solid-color}
 
-Use one color throughout the stroke or fill. Select it with the [color picker](../colors/). A transparent solid color is the initial fill for tools that can enclose an area.
+पूरे स्ट्रोक या भराव में एक ही रंग इस्तेमाल करें। इसे [रंग चयन पैनल](../colors/) से चुनें। जो टूल बंद क्षेत्र बना सकते हैं, उनका शुरुआती भराव एक पारदर्शी रंग होता है।
 
-| Property | Default                                  | विवरण                                                                                                   |
-| -------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| Color    | Black for strokes; transparent for fills | Color of the painted region.                                                            |
-| अल्फ़ा   | 255 for strokes; 0 for fills             | Opacity from transparent (`0`) to opaque (`255`). |
-| Blur     | 0                                        | Softens the edge of the painted region.                                                 |
+| गुण      | डिफ़ॉल्ट                                    | विवरण                                                                                        |
+| -------- | ------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| रंग      | स्ट्रोक के लिए काला और भराव के लिए पारदर्शी | पेंट किए जाने वाले हिस्से का रंग।                                                            |
+| अल्फ़ा   | स्ट्रोक के लिए 255 और भराव के लिए 0         | पारदर्शी (`0`) से अपारदर्शी (`255`) तक की अपारदर्शिता। |
+| धुंधलापन | 0                                           | पेंट किए गए हिस्से का किनारा हल्का धुंधला करता है।                                           |
 
-## Gradient
+## ग्रेडिएंट
 
-Blend between color stops using a linear or radial layout. When you switch an existing paint to a gradient, its first stop uses the current color and alpha. The overall **Alpha** slider changes the alpha of every stop; you can also edit stops individually.
+रैखिक या त्रिज्यीय लेआउट में रंग बिंदुओं के बीच रंग मिलाएँ। मौजूदा पेंट को ग्रेडिएंट में बदलने पर उसके पहले रंग बिंदु में मौजूदा रंग और अल्फ़ा इस्तेमाल होते हैं। मुख्य **अल्फ़ा** स्लाइडर हर रंग बिंदु का अल्फ़ा बदलता है। आप हर बिंदु को अलग से भी संपादित कर सकते हैं।
 
-| Property    | Default                                                               | विवरण                                                                                                                           |
-| ----------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Color stops | Black at `0`; white at `1`                                            | Each stop has an offset, color, and alpha value. The offset determines where the color appears. |
-| अल्फ़ा      | 255 for a new opaque stroke; 0 when converted from a transparent fill | Changes the opacity of all stops, from `0` to `255`.                                                            |
-| Blur        | `0`                                                                   | Softens the painted edge.                                                                                       |
+| गुण       | डिफ़ॉल्ट                                                       | विवरण                                                                                   |
+| --------- | -------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| रंग बिंदु | `0` पर काला और `1` पर सफ़ेद                                    | हर बिंदु का ऑफ़सेट, रंग और अल्फ़ा मान होता है। ऑफ़सेट से तय होता है कि रंग कहाँ दिखेगा। |
+| अल्फ़ा    | नए अपारदर्शी स्ट्रोक के लिए 255 और पारदर्शी भराव से बदलने पर 0 | सभी बिंदुओं की अपारदर्शिता `0` से `255` के बीच बदलता है।                                |
+| धुंधलापन  | `0`                                                            | पेंट किए गए किनारे को हल्का धुंधला करता है।                                             |
 
-### Linear gradient
+### रैखिक ग्रेडिएंट
 
-The start and end positions define the gradient axis. Coordinates are relative to the painted element: `(0, 0)` is its top left and `(1, 1)` its bottom right.
+शुरुआत और अंत की स्थितियाँ ग्रेडिएंट की अक्ष तय करती हैं। निर्देशांक पेंट किए गए एलिमेंट के सापेक्ष हैं। `(0, 0)` उसका ऊपरी बायाँ और `(1, 1)` निचला दायाँ कोना है।
 
-| Property  | Default  | विवरण                                       |
-| --------- | -------- | ------------------------------------------- |
-| शुरू करें | `(0, 0)` | Start of the gradient axis. |
-| End       | `(1, 0)` | End of the gradient axis.   |
+| गुण       | डिफ़ॉल्ट | विवरण                        |
+| --------- | -------- | ---------------------------- |
+| शुरू करें | `(0, 0)` | ग्रेडिएंट की अक्ष की शुरुआत। |
+| अंत       | `(1, 0)` | ग्रेडिएंट की अक्ष का अंत।    |
 
-### Radial gradient
+### त्रिज्यीय ग्रेडिएंट
 
-A radial gradient spreads from an inner point toward an outer circle. Positions are relative to the painted element; radii are relative to half the diagonal of its bounds.
+त्रिज्यीय ग्रेडिएंट अंदर के एक बिंदु से बाहरी वृत्त की ओर फैलता है। स्थितियाँ पेंट किए गए एलिमेंट के सापेक्ष हैं। त्रिज्याएँ उसकी सीमा के विकर्ण की आधी लंबाई के सापेक्ष हैं।
 
-| Property     | Default              | विवरण                                                                         |
-| ------------ | -------------------- | ----------------------------------------------------------------------------- |
-| केंद्र       | `(0.5, 0.5)`         | Center of the outer circle, relative to the element bounds.   |
-| Radius       | `0.5`                | Radius of the outer circle.                                   |
-| Focal point  | Off; uses the center | Enable to move the inner starting point away from the center. |
-| Focal radius | `0`                  | Radius of the inner circle when the focal point is enabled.   |
+| गुण               | डिफ़ॉल्ट                            | विवरण                                                            |
+| ----------------- | ----------------------------------- | ---------------------------------------------------------------- |
+| केंद्र            | `(0.5, 0.5)`                        | एलिमेंट की सीमा के सापेक्ष बाहरी वृत्त का केंद्र।                |
+| त्रिज्या          | `0.5`                               | बाहरी वृत्त की त्रिज्या।                                         |
+| फ़ोकस बिंदु       | बंद होने पर केंद्र इस्तेमाल होता है | अंदर के शुरुआती बिंदु को केंद्र से दूर ले जाने के लिए चालू करें। |
+| फ़ोकस की त्रिज्या | `0`                                 | फ़ोकस बिंदु चालू होने पर अंदर के वृत्त की त्रिज्या।              |
 
-## Image and SVG paint
+## इमेज और SVG का पेंट
 
-Use an imported raster image or SVG as the paint source. Select **Image** or **SVG**, then use **Import** in the paint controls to choose a file. The source is stored with the document.
+पेंट के स्रोत के लिए आयात की गई रास्टर इमेज या SVG इस्तेमाल करें। **इमेज** या **SVG** चुनें, फिर पेंट नियंत्रणों में **आयात करें** से फ़ाइल चुनें। स्रोत दस्तावेज़ के साथ सहेजा जाता है।
 
-| Property | Default  | विवरण                                                                                          |
-| -------- | -------- | ---------------------------------------------------------------------------------------------- |
-| स्रोत    | कोई नहीं | Image or SVG to use in the painted region.                                     |
-| Tint     | White    | Color filter. White at full alpha preserves the source colors. |
-| अल्फ़ा   | 255      | Opacity of the tinted source, from `0` to `255`.                               |
-| स्केल    | `0.25`   | Size of the source pattern in the painted region.                              |
-| Blur     | `0`      | Softens the painted edge.                                                      |
+| गुण      | डिफ़ॉल्ट | विवरण                                                                         |
+| -------- | -------- | ----------------------------------------------------------------------------- |
+| स्रोत    | कोई नहीं | पेंट किए जाने वाले हिस्से में इस्तेमाल के लिए इमेज या SVG।                    |
+| रंगत     | सफ़ेद    | रंग फ़िल्टर। पूरे अल्फ़ा पर सफ़ेद रंग चुनने से स्रोत के मूल रंग बने रहते हैं। |
+| अल्फ़ा   | 255      | रंगत लगाए गए स्रोत की अपारदर्शिता, `0` से `255` तक।                           |
+| स्केल    | `0.25`   | पेंट किए गए हिस्से में स्रोत पैटर्न का आकार।                                  |
+| धुंधलापन | `0`      | पेंट किए गए किनारे को हल्का धुंधला करता है।                                   |
 
-To place an image or SVG as a separate canvas element, see [Importing](../importing/). To cover a rectangular area with a ruled or dotted pattern, use the [Texture tool](../tools/texture/). Page-wide patterns are configured under [Background](../background/).
+इमेज या SVG को कैनवस पर अलग एलिमेंट के रूप में रखने के लिए [आयात करना](../importing/) देखें। किसी आयताकार क्षेत्र में रेखाओं या बिंदुओं का पैटर्न भरने के लिए [बनावट टूल](../tools/texture/) इस्तेमाल करें। पूरे पेज के पैटर्न [पृष्ठभूमि](../background/) में सेट किए जाते हैं।

@@ -1,48 +1,50 @@
 ---
-title: Selfhosting
+title: Tự lưu trữ
 ---
 
-![Stable release version](https://img.shields.io/badge/dynamic/yaml?color=c4840d&label=Stable&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fstable%2Fapp%2Fpubspec.yaml&style=for-the-badge)
-![Nightly release version](https://img.shields.io/badge/dynamic/yaml?color=f7d28c&label=Nightly&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fnightly%2Fapp%2Fpubspec.yaml&style=for-the-badge)
+![Phiên bản ổn định](https://img.shields.io/badge/dynamic/yaml?color=c4840d&label=Stable&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fstable%2Fapp%2Fpubspec.yaml&style=for-the-badge)
+![Phiên bản hằng đêm](https://img.shields.io/badge/dynamic/yaml?color=f7d28c&label=Nightly&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fnightly%2Fapp%2Fpubspec.yaml&style=for-the-badge)
 
-It is very easy to host your own butterfly web server.
+Bạn có thể dễ dàng tự vận hành máy chủ web Butterfly.
 
-## Simple server
+## Máy chủ đơn giản
 
-Install flutter and build the app using:
+Cài Flutter và [Rust bằng rustup](https://rustup.rs). Chuẩn bị công cụ web một lần rồi dựng ứng dụng từ thư mục gốc của kho mã. Flutter sao chép trình phân tích OneNote đã tạo từ `app/web/pkg` vào bản phát hành.
 
 ```bash
+rustup target add wasm32-unknown-unknown
+cargo install wasm-pack --version 0.15.0 --locked
+dart pub get -C tools
 cd app
 flutter pub get
-flutter build web
+dart ../tools/build_onenote_web.dart
+flutter build web --no-pub --wasm --no-deprecated-js-interop --release --no-web-resources-cdn
+dart ../tools/build_web_service_worker.dart
 ```
 
-Serve files from `app/build/web` and fall back to `index.html` when no file
-matches the URL. This lets users open and reload direct links such as `/embed`
-and `/local/...`. For Wasm builds, serve `.mjs` as `application/javascript` and
-`.wasm` as `application/wasm`.
+Phục vụ các tệp từ `app/build/web` và dùng `index.html` khi không có tệp nào khớp với URL. Nhờ vậy, người dùng có thể mở và tải lại các liên kết trực tiếp như `/embed` và `/local/...`. Với bản dựng Wasm, phục vụ `.mjs` với kiểu `application/javascript` và `.wasm` với kiểu `application/wasm`.
 
 ## Docker
 
-### Dockerhub
+### Docker Hub
 
-You can pull the latest version of the image from Dockerhub using:
+Bạn có thể tải phiên bản mới nhất của ảnh Docker từ Docker Hub bằng lệnh sau.
 
 ```bash
 docker pull linwooddev/butterfly
 ```
 
-The tags are:
+Các thẻ hiện có
 
-- `:latest` is the current main branch
-- `:dev` is the current develop branch
-- `:stable` is the latest stable release (like the git tag)
-- `:nightly` is the latest nightly release (like the git tag)
-- Tags starting with `:v` are releases
+- `:latest` là nhánh main hiện tại
+- `:dev` là nhánh develop hiện tại
+- `:stable` là bản ổn định mới nhất (giống thẻ Git)
+- `:nightly` là bản dựng hằng đêm mới nhất (giống thẻ Git)
+- Các thẻ bắt đầu bằng `:v` là các bản phát hành
 
-Start the server using: `docker run -p 8080:80 -d linwooddev/butterfly`.
+Khởi động máy chủ bằng `docker run -p 8080:80 -d linwooddev/butterfly`.
 
-### Selfbuilding
+### Tự biên dịch
 
-Clone the repository and run `docker build -t linwood-butterfly .` from its root.
-Start the server using: `docker run -p 8080:80 -d linwood-butterfly`.
+Sao chép kho mã rồi chạy `docker build -t linwood-butterfly .` từ thư mục gốc của kho.
+Khởi động máy chủ bằng `docker run -p 8080:80 -d linwood-butterfly`.

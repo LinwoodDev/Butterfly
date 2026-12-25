@@ -1,74 +1,80 @@
 ---
-title: Label tool
+title: Etikett
 ---
 
-With this tool you can add text, Markdown, or mathematical formulas into the infinite canvas.
+Med det här verktyget kan du lägga till text, Markdown eller matematiska formler på den oändliga ritytan.
 
-## Modes
+## Lägen
 
-The label tool can be used in different modes:
+Etikettverktyget har flera lägen:
 
-|     Mode | Beskrivning                                     |
-| -------: | :---------------------------------------------- |
-|     Text | Adds plain text labels.         |
-| Markdown | Adds formatted Markdown labels. |
+|     Läge | Beskrivning                                                 |
+| -------: | :---------------------------------------------------------- |
+|     Text | Lägger till etiketter med formaterad text.  |
+| Markdown | Lägger till formaterade Markdown-etiketter. |
 
-## Mathematics
+## Genvägar
 
-You can write mathematical formulas instead of drawing them by using the text label tool.
+Använd `Ctrl+B` för fetstil, `Ctrl+I` för kursiv stil och `Ctrl+Shift+X` för genomstrykning.
+I textläge använder du `Ctrl+U` för understrykning. Se [kortkommandon för etiketter](../../shortcuts/#editing-a-label)
+för justering, Markdown och hur du ändrar tangentkopplingarna.
 
-The text label tool supports **LaTeX** for defining mathematical formulas.
+## Matematik
 
-## What is LaTeX?
+Med textetikettverktyget kan du skriva matematiska formler i stället för att rita dem.
 
-LaTeX is a markup language that has many features. You can use it to **write** mathematical formulas in Butterfly.
+Textetikettverktyget stöder **LaTeX** för matematiska formler.
 
-### Why should I write math equations when I can draw them?
+## Vad är LaTeX?
 
-It is up to you, but sometimes a properly formatted mathematical expression is preferred over handwriting.
+LaTeX är ett märkspråk med många funktioner. Du kan använda det för att **skriva** matematiska formler i Butterfly.
 
-## How do I apply LaTeX?
+### Varför skriva ekvationer när jag kan rita dem?
 
-To apply LaTeX to the text you have written, select the text and then press the math symbol in the toolbar.
+Du väljer själv, men ibland passar ett tydligt formaterat matematiskt uttryck bättre än ett handskrivet.
 
-You need to follow LaTeX syntax for this to work.
+## Hur använder jag LaTeX?
 
-## LaTeX syntax
+Om du vill använda LaTeX på texten du har skrivit markerar du den och trycker på matematiksymbolen i verktygsfältet.
 
-To start using LaTeX, you need to know its syntax.
+Texten måste följa LaTeX-syntaxen för att det ska fungera.
 
-A backslash (`\`) must precede any LaTeX command to indicate it is a command.
+## LaTeX-syntax
 
-An example command is `\int_{7}^{6}`, which is used to show the integral symbol:
+För att komma igång med LaTeX behöver du känna till syntaxen.
+
+Varje LaTeX-kommando måste börja med ett omvänt snedstreck (`\`) som visar att det är ett kommando.
+
+Ett exempel är kommandot `\int_{7}^{6}` som visar integraltecknet:
 
 $$
 \int_{7}^{6}
 $$
 
-### Useful commands
+### Användbara kommandon
 
-| Command                                      | Beskrivning                                                                      | Example                                                             | Example command                           |
-| -------------------------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ----------------------------------------- |
-| `\sqrt[n]{arg}`                             | Square root symbol, or nth root                                                  | $\sqrt[3]{x+1}$ | `\sqrt[3]{x+1}`                          |
-| `\frac{num}{den}`                           | Fraction with numerator and denominator                                          | $\frac{a+1}{b-1}$                                                   | `\frac{a+1}{b-1}`                        |
-| `\stackrel{a}{b}`                           | Places something (`a`) above another (`b`) | $\stackrel{!}{=}$                                                   | `\stackrel{!}{=}`                        |
-| `\left<delimiter>` and `\right<delimiter>` | Scaling delimiters. `\left` must be paired with a `\right`     | $\left( \frac{x}{2} \right)$                     | `\left( \frac{x}{2} \right)`           |
-| `\sum_{lower}^{upper}`                      | Summation symbol with limits                                                     | $\sum_{i=1}^{n} i$                             | `\sum_{i=1}^{n} i`                       |
-| `\mid`                                      | Vertical bar as relation, such as “divides” or conditional                       | $a\mid b$                                                           | `a\mid b`                                |
-| `\prod_{lower}^{upper}`                     | Product symbol with limits                                                       | $\prod_{k=1}^{m} k$                            | `\prod_{k=1}^{m} k`                      |
-| `\int_{a}^{b}`                              | Integral with limits                                                             | $\int_{0}^{1} x^2\,dx$                        | `\int_{0}^{1} x^2\,dx`                  |
-| `\langle` and `\rangle`                    | Angle brackets for inner products or tuples                                      | $\langle v,w\rangle$                                                | `\langle v,w\rangle`                    |
-| `\in` and `\notin`                         | Set membership or not membership                                                 | $x\in A$, $y\notin B$                                               | `x\in A`, `y\notin B`                   |
-| `\forall` and `\exists`                    | Universal or existential quantifiers                                             | $\forall x\in\mathbb{R},\ \exists y$                                | `\forall x\in\mathbb{R},\ \exists y` |
-| `\to`                                       | Right arrow for functions or limits                                              | $f:A\to B$, $x_n\to x$         | `f:A\to B`, `x_n\to x`                  |
+| Kommando                                     | Beskrivning                                                                                                    | Exempel                                                             | Exempelkommando                           |
+| -------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ----------------------------------------- |
+| `\sqrt[n]{arg}`                             | Kvadratrotstecken eller n:te roten                                                             | $\sqrt[3]{x+1}$ | `\sqrt[3]{x+1}`                          |
+| `\frac{num}{den}`                           | Bråk med täljare och nämnare                                                                                   | $\frac{a+1}{b-1}$                                                   | `\frac{a+1}{b-1}`                        |
+| `\stackrel{a}{b}`                           | Placerar något (`a`) ovanför något annat (`b`)                           | $\stackrel{!}{=}$                                                   | `\stackrel{!}{=}`                        |
+| `\left<delimiter>` och `\right<delimiter>` | Avgränsare som anpassar sig efter innehållets storlek. `\left` måste kombineras med `\right` | $\left( \frac{x}{2} \right)$                     | `\left( \frac{x}{2} \right)`           |
+| `\sum_{lower}^{upper}`                      | Summatecken med gränser                                                                                        | $\sum_{i=1}^{n} i$                             | `\sum_{i=1}^{n} i`                       |
+| `\mid`                                      | Lodrätt streck som relation, till exempel för ”delar” eller ett villkor                                        | $a\mid b$                                                           | `a\mid b`                                |
+| `\prod_{lower}^{upper}`                     | Produkttecken med gränser                                                                                      | $\prod_{k=1}^{m} k$                            | `\prod_{k=1}^{m} k`                      |
+| `\int_{a}^{b}`                              | Integral med gränser                                                                                           | $\int_{0}^{1} x^2\,dx$                        | `\int_{0}^{1} x^2\,dx`                  |
+| `\langle` och `\rangle`                    | Vinkelparenteser för skalärprodukter eller tupler                                                              | $\langle v,w\rangle$                                                | `\langle v,w\rangle`                    |
+| `\in` och `\notin`                         | Tillhör eller tillhör inte en mängd                                                                            | $x\in A$, $y\notin B$                                               | `x\in A`, `y\notin B`                   |
+| `\forall` och `\exists`                    | All- eller existenskvantifikatorer                                                                             | $\forall x\in\mathbb{R},\ \exists y$                                | `\forall x\in\mathbb{R},\ \exists y` |
+| `\to`                                       | Högerpil för funktioner eller gränsvärden                                                                      | $f:A\to B$, $x_n\to x$         | `f:A\to B`, `x_n\to x`                  |
 
 ## Konfiguration
 
-|       Egenskap | Standard | Beskrivning                                                                            |
-| -------------: | :------: | :------------------------------------------------------------------------------------- |
-|           Mode |   Text   | The label mode. Available modes are Text and Markdown. |
-|       Förgrund |   Svart  | The text color.                                                        |
-|           Alfa |    255   | Opacity of the foreground color.                                       |
-|          Skala |     2    | The scale of the label.                                                |
-| Zooma beroende |  falskt  | Changes the label size based on the zoom level.                        |
-|    Style sheet |   Ingen  | The style sheet used for the label.                                    |
+|     Egenskap | Standard | Beskrivning                                                                               |
+| -----------: | :------: | :---------------------------------------------------------------------------------------- |
+|         Läge |   Text   | Etikettens läge. Tillgängliga lägen är Text och Markdown. |
+|     Förgrund |   Svart  | Textens färg.                                                             |
+|         Alfa |    255   | Förgrundsfärgens opacitet.                                                |
+|        Skala |     2    | Etikettens skala.                                                         |
+| Zoomberoende |   false  | Ändrar etikettens storlek efter zoomnivån.                                |
+|     Stilmall |   Ingen  | Stilmallen som används för etiketten.                                     |

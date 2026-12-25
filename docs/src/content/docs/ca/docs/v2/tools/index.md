@@ -2,14 +2,14 @@
 title: "Eines"
 ---
 
-Tools draw, edit, import, or arrange content on the canvas. View tools control how you work with it, while action tools run a command immediately.
+Les eines permeten dibuixar, editar, importar o organitzar contingut al llenç. Les eines de visualització controlen com hi treballes i les d’acció executen una ordre immediatament.
 
-Use the sidebar to learn more about individual tools. For file workflows, see [Importing](../importing/) and [Exporting](../exporting/).
+Consulta la barra lateral per saber-ne més sobre cada eina. Per treballar amb fitxers, consulta [Importació](../importing/) i [Exportació](../exporting/).
 
-Add a tool with the plus button. Drag toolbar tools to reorder them, and select one to use it. Select a configurable tool again to open its properties. Action tools run immediately when selected.
+Afegeix una eina amb el botó del signe més. Arrossega les eines dins la barra per canviar-ne l’ordre i selecciona’n una per fer-la servir. Torna a seleccionar una eina configurable per obrir-ne les propietats. Les eines d’acció s’executen tan bon punt les selecciones.
 
-The name of the tool will be displayed as tooltip on hover on the tool.
+Quan passis el punter per sobre de l’eina, se’n mostrarà el nom en un indicador de funció.
 
-## Temporary tools {#temporary-tools}
+## Eines temporals {#temporary-tools}
 
-There can be only one temporary tool at a time. It appears on the left of the toolbar and will disappear when another tool is selected.
+Només hi pot haver una eina temporal alhora. Apareix a l’esquerra de la barra d’eines i desapareix quan selecciones una altra eina.

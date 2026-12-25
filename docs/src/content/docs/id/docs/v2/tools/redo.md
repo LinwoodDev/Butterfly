@@ -1,13 +1,13 @@
 ---
-title: Redo tool
+title: Alat «Ulangi»
 ---
 
-:::note[⚡ Action tool]
+:::note[⚡ Alat tindakan]
 
-This is a special action tool.
-It can't be selected and will run the action immediately when you click on it.
+Ini adalah alat tindakan khusus.
+Alat ini tidak dapat dipilih dan langsung menjalankan tindakan saat diklik.
 
 :::
 
-When clicking on this tool you can redo your last action.
-See the [undo tool](../undo) for undoing your last action.
+Klik alat ini untuk mengulangi tindakan yang terakhir dibatalkan.
+Untuk membatalkan tindakan terakhir, lihat [Urungkan](../undo).

@@ -2,14 +2,14 @@
 title: "Strumenti"
 ---
 
-Tools draw, edit, import, or arrange content on the canvas. View tools control how you work with it, while action tools run a command immediately.
+Gli strumenti consentono di disegnare, modificare, importare o disporre contenuti sulla tela. Gli strumenti di visualizzazione controllano l’interazione con la tela. Quelli di azione eseguono subito un comando.
 
-Use the sidebar to learn more about individual tools. For file workflows, see [Importing](../importing/) and [Exporting](../exporting/).
+Consulta la barra laterale per saperne di più sui singoli strumenti. Per lavorare con i file, consulta [Importazione](../importing/) ed [Esportazione](../exporting/).
 
-Add a tool with the plus button. Drag toolbar tools to reorder them, and select one to use it. Select a configurable tool again to open its properties. Action tools run immediately when selected.
+Aggiungi uno strumento con il pulsante più. Trascina gli strumenti sulla barra per riordinarli e selezionane uno per usarlo. Seleziona di nuovo uno strumento configurabile per aprirne le proprietà. Gli strumenti di azione si eseguono alla selezione.
 
-The name of the tool will be displayed as tooltip on hover on the tool.
+Quando passi il puntatore sullo strumento, un suggerimento ne mostra il nome.
 
-## Temporary tools {#temporary-tools}
+## Strumenti temporanei {#temporary-tools}
 
-There can be only one temporary tool at a time. It appears on the left of the toolbar and will disappear when another tool is selected.
+Può essere attivo un solo strumento temporaneo alla volta. Compare a sinistra della barra degli strumenti e scompare quando selezioni un altro strumento.

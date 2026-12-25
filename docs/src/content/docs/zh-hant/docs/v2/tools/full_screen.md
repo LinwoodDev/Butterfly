@@ -1,13 +1,11 @@
 ---
-title: Full screen tool
+title: 全螢幕工具
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 可切換的工具]
 
-This is a special tool.
-It can't be selected and will run the action immediately when you click on it.
+這是一種特殊工具。此工具無法選取，按一下就會立即執行動作。
 
 :::
 
-Clicking this tool toggles full-screen mode. In full-screen mode, the sidebar and app bar are hidden
-to make more room for the canvas. A second click restores the previous state.
+按一下此工具可切換全螢幕模式。全螢幕模式會隱藏側邊欄和應用程式列，為畫布留出更多空間。再按一下即可還原先前的狀態。

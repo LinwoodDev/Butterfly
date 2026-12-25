@@ -1,49 +1,49 @@
 ---
-title: Color picker
+title: Selector de colors
 ---
 
-Colors can be selected by using two methods: The color toolbar and the color picker overlay.
+Pots triar els colors de dues maneres: amb la barra de colors o amb el selector de colors superposat.
 
-To update the color palette, read the [pack documentation](/docs/v2/pack).
+Per actualitzar la paleta de colors, consulta la [documentació dels paquets](/docs/v2/pack).
 
-The Pen, Shape, and Polygon tools also offer solid, gradient, image, and SVG paint for strokes and fills. See [Paints](../paints/) for when to use each type and how its controls work.
+Les eines Bolígraf, Forma i Polígon també permeten aplicar colors llisos, degradats, imatges i SVG als traços i farciments. Consulta [Pintures](../paints/) per saber quan convé fer servir cada tipus i com funcionen els controls.
 
-## Barra de color
+## Barra d’eines de color
 
-![Color toolbar](color_toolbar.png)
+![Barra d’eines de color](color_toolbar.png)
 
-If this is enabled in the settings, a color toolbar will be shown when a colorable tool is selected.
-This toolbar allows you to quickly select a color from a predefined set of colors. Click on the plus
-icon to select a custom color.
+Si actives aquesta opció a la configuració, apareixerà una barra de colors quan seleccionis una eina que admeti color.
+La barra et permet triar ràpidament un dels colors predefinits. Fes clic a la icona
+del signe més per triar un color personalitzat.
 
-## Color picker overlay
+## Selector de colors superposat
 
-![Color picker overlay](color_picker_overlay.png)
+![Selector de colors superposat](color_picker_overlay.png)
 
-This overlay can be opened by clicking on a property tile that is colorable, for example inside the
-properties panel of the pen tool. Click on a color to select it. Click on the custom button to open
-the custom color picker.
+Per obrir el selector, fes clic a la casella d’una propietat que admeti color, com ara les del
+tauler de propietats de l’eina Bolígraf. Fes clic en un color per seleccionar-lo. Prem el botó de personalització per obrir
+el selector de colors personalitzats.
 
-If you want to delete a color from the palette, right click on it (or long press on touch devices)
-and select delete.
+Per suprimir un color de la paleta, fes-hi clic amb el botó dret (o mantén-lo premut en una pantalla tàctil)
+i tria Suprimeix.
 
-### Custom color picker
+### Selector de colors personalitzats
 
-![Custom color picker](color_picker.png)
+![Selector de colors personalitzats](color_picker.png)
 
-Here you can select any color you want. On the left you can see a color wheel. Under it you can
-select the brightness of the color.
-Note: if you choose a darker color on the bottom, the wheel selection gets less precise.
+Aquí pots triar el color que vulguis. A l’esquerra veuràs una roda de colors. A sota pots
+ajustar la brillantor del color.
+Nota: si tries un color més fosc a la part inferior, la selecció a la roda perd precisió.
 
-Under the brightness slider you can see a preview of the selected color. You can also enter a hex
-code to select a color. It is specified as `#RRGGBB`, where `RR` is the red value, `GG` is the green
-value, and `BB` is the blue value in hexadecimal notation.
+Sota el control lliscant de brillantor veuràs una mostra del color seleccionat. També pots introduir un codi
+hexadecimal per triar un color. El format és `#RRGGBB`, on `RR` és el valor de vermell, `GG` és el valor de
+verd i `BB` és el valor de blau, tots en notació hexadecimal.
 
-On the right you can see the red, green and blue values that make up the color. These values can be
-changed by dragging the sliders or by entering a value between 0 and 255. Pin the color to add it to
-the color palette.
+A la dreta veuràs els valors de vermell, verd i blau que componen el color. Pots canviar
+aquests valors arrossegant els controls lliscants o introduint un valor entre 0 i 255. Fixa el color amb la xinxeta per afegir-lo a
+la paleta.
 
-You can use the buttons above to toggle between RGB, HSV, and HSL views.
+Amb els botons de dalt pots alternar entre les vistes RGB, HSV i HSL.
 
-Clicking the Eye dropper button adds the [Eye dropper tool](../tools/eye_dropper) as
-a [temporary tool](../tools#temporary-tools).
+Si prems el botó Pipeta, s’afegeix l’[eina Pipeta](../tools/eye_dropper) com a
+[eina temporal](../tools#temporary-tools).

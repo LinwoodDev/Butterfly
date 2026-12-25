@@ -1,12 +1,12 @@
 ---
-title: Stamp tool
+title: Công cụ «Con dấu»
 ---
 
-The stamp tool allows you to add components to your canvas.
-Use an existing [pack](../../pack/) or create one with a reusable [component](../../pack/#components).
+Công cụ Con dấu cho phép thêm thành phần vào vùng vẽ.
+Dùng [gói](../../pack/) hiện có hoặc tạo gói mới chứa một [thành phần](../../pack/#components) có thể dùng lại.
 
-## Configuration
+## Cài đặt
 
-| Property  | Default  | Mô tả                                                                                                                                           |
-| --------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Component | Không có | The selected component from a pack to place on the canvas. You can clear the selection in the properties panel. |
+| Thuộc tính | Mặc định | Mô tả                                                                                                                         |
+| ---------- | -------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Thành phần | Không có | Thành phần được chọn từ một gói để đặt lên vùng vẽ. Bạn có thể bỏ chọn trong bảng thuộc tính. |

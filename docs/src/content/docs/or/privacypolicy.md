@@ -1,71 +1,71 @@
 ---
-title: Privacy Policy
+title: ଗୋପନୀୟତା ନୀତି
 tableOfContents: false
 ---
 
-This is the privacy policy of the app. Please read it carefully.
-Click [here](https://go.linwood.dev/privacypolicy) to read the privacy policy of the website.
+ଏହା ଆପ୍ର ଗୋପନୀୟତା ନୀତି। ଦୟାକରି ଧ୍ୟାନ ଦେଇ ପଢ଼ନ୍ତୁ।
+ୱେବସାଇଟ୍ର ଗୋପନୀୟତା ନୀତି ପଢ଼ିବାକୁ [ଏଠାରେ](https://go.linwood.dev/privacypolicy) କ୍ଲିକ୍ କରନ୍ତୁ।
 
-CodeDoctor built the Butterfly app as an Open Source app. This SERVICE is provided by CodeDoctor at no cost and is intended for use as is.
+CodeDoctor ଏକ ମୁକ୍ତ ଉତ୍ସ ଆପ୍ ଭାବେ Butterfly ତିଆରି କରିଛନ୍ତି। CodeDoctor ଏହି ସେବା ମାଗଣାରେ ଦିଅନ୍ତି ଓ ଏହା ଯେପରି ଅଛି ସେପରି ବ୍ୟବହାର କରିବା ପାଇଁ ଉଦ୍ଦିଷ୍ଟ।
 
-This page is used to inform visitors regarding my policies with the collection, use, and disclosure of Personal Information if anyone decided to use my Service.
+କେହି ମୋ ସେବା ବ୍ୟବହାର କରିବାକୁ ଚାହିଁଲେ ତାଙ୍କର ବ୍ୟକ୍ତିଗତ ତଥ୍ୟ ସଂଗ୍ରହ, ବ୍ୟବହାର ଓ ପ୍ରକାଶ ସମ୍ବନ୍ଧୀୟ ମୋର ନୀତି ବିଷୟରେ ଜଣାଇବା ପାଇଁ ଏହି ପୃଷ୍ଠା ରହିଛି।
 
-If you choose to use my Service, then you agree to the collection and use of information in relation to this policy. The Personal Information that I collect is used for providing and improving the
-Service. I will not use or share your information with anyone except as described in this Privacy Policy.
+ମୋ ସେବା ବ୍ୟବହାର କରିବାକୁ ବାଛିଲେ ଆପଣ ଏହି ନୀତି ଅନୁସାରେ ତଥ୍ୟ ସଂଗ୍ରହ ଓ ବ୍ୟବହାର ପାଇଁ ସମ୍ମତି ଦିଅନ୍ତି। ମୁଁ ସଂଗ୍ରହ କରୁଥିବା ବ୍ୟକ୍ତିଗତ ତଥ୍ୟ ସେବା ଯୋଗାଇବା ଓ
+ଉନ୍ନତ କରିବା ପାଇଁ ବ୍ୟବହାର କରାଯାଏ। ଏହି ଗୋପନୀୟତା ନୀତିରେ ବର୍ଣ୍ଣିତ ଉପାୟ ବ୍ୟତୀତ ମୁଁ ଆପଣଙ୍କ ତଥ୍ୟ ବ୍ୟବହାର କରିବି ନାହିଁ କି କାହାକୁ ଦେବି ନାହିଁ।
 
-The terms used in this Privacy Policy have the same meanings as in our Terms and Conditions, which is accessible at Butterfly unless otherwise defined in this Privacy Policy.
+ଏହି ଗୋପନୀୟତା ନୀତିରେ ଭିନ୍ନ ଭାବେ ପରିଭାଷିତ ହୋଇ ନ ଥିଲେ ଏଥିରେ ବ୍ୟବହାର ହୋଇଥିବା ଶବ୍ଦର ଅର୍ଥ Butterfly ରେ ଉପଲବ୍ଧ ଆମ ନିୟମ ଓ ସର୍ତ୍ତାବଳୀର ଅର୍ଥ ସହ ସମାନ।
 
-**Information Collection and Use**
+**ତଥ୍ୟ ସଂଗ୍ରହ ଓ ବ୍ୟବହାର**
 
-For a better experience, while using our Service, I may require you to provide us with certain personally identifiable information. The information that I request will be retained on your device and
-is not collected by me in any way.
+ଆମ ସେବା ବ୍ୟବହାର କରିବାବେଳେ ଭଲ ଅନୁଭୂତି ପାଇଁ ମୁଁ ଆପଣଙ୍କ ପରିଚୟ ଜଣାପଡ଼ୁଥିବା କିଛି ତଥ୍ୟ ମାଗିପାରେ। ମୁଁ ମାଗୁଥିବା ତଥ୍ୟ ଆପଣଙ୍କ ଡିଭାଇସ୍ରେ ରହିବ
+ଓ ମୁଁ ତାହା କୌଣସି ଉପାୟରେ ସଂଗ୍ରହ କରେ ନାହିଁ।
 
-The app does use third party services that may collect information used to identify you.
+ଆପ୍ଟି ତୃତୀୟ ପକ୍ଷର ସେବା ବ୍ୟବହାର କରେ ଯାହା ଆପଣଙ୍କ ପରିଚୟ ଚିହ୍ନଟ ପାଇଁ ତଥ୍ୟ ସଂଗ୍ରହ କରିପାରେ।
 
-Link to privacy policy of third party service providers used by the app
+ଆପ୍ ବ୍ୟବହାର କରୁଥିବା ତୃତୀୟ ପକ୍ଷ ସେବା ପ୍ରଦାନକାରୀଙ୍କ ଗୋପନୀୟତା ନୀତିର ଲିଙ୍କ୍
 
 - [Google Play Services](https://www.google.com/policies/privacy/)
 
-**Cookies**
+**କୁକିଜ୍**
 
-Cookies are files with a small amount of data that are commonly used as anonymous unique identifiers. These are sent to your browser from the websites that you visit and are stored on your device's
-internal memory.
+କୁକିଜ୍ ହେଉଛି ଅଳ୍ପ ତଥ୍ୟ ଥିବା ଫାଇଲ୍, ଯାହା ସାଧାରଣତଃ ନାମବିହୀନ ସ୍ୱତନ୍ତ୍ର ପରିଚାୟକ ଭାବେ ବ୍ୟବହାର ହୁଏ। ଆପଣ ଦେଖୁଥିବା ୱେବସାଇଟ୍ରୁ ଏଗୁଡ଼ିକ ଆପଣଙ୍କ ବ୍ରାଉଜରକୁ ପଠାଯାଏ ଓ ଡିଭାଇସ୍ର
+ଆଭ୍ୟନ୍ତରୀଣ ମେମୋରିରେ ସଞ୍ଚୟ ହୁଏ।
 
-This Service does not use these “cookies” explicitly. However, the app may use third party code and libraries that use “cookies” to collect information and improve their services. You have the option
-to either accept or refuse these cookies and know when a cookie is being sent to your device. If you choose to refuse our cookies, you may not be able to use some portions of this Service.
+ଏହି ସେବା ସିଧାସଳଖ ଏହି “କୁକିଜ୍” ବ୍ୟବହାର କରେ ନାହିଁ। ତେବେ ଆପ୍ଟି ତଥ୍ୟ ସଂଗ୍ରହ ଓ ନିଜ ସେବାର ଉନ୍ନତି ପାଇଁ “କୁକିଜ୍” ବ୍ୟବହାର କରୁଥିବା ତୃତୀୟ ପକ୍ଷର କୋଡ୍ ଓ ଲାଇବ୍ରେରି ବ୍ୟବହାର କରିପାରେ। ଆପଣ ଏହି କୁକିଜ୍ ଗ୍ରହଣ ବା ପ୍ରତ୍ୟାଖ୍ୟାନ କରିପାରିବେ ଓ
+ଆପଣଙ୍କ ଡିଭାଇସ୍କୁ କେବେ କୁକି ପଠାଯାଉଛି ଜାଣିପାରିବେ। ଆମ କୁକିଜ୍ ପ୍ରତ୍ୟାଖ୍ୟାନ କଲେ ଏହି ସେବାର କିଛି ଅଂଶ ହୁଏତ ବ୍ୟବହାର କରିପାରିବେ ନାହିଁ।
 
-**Service Providers**
+**ସେବା ପ୍ରଦାନକାରୀ**
 
-I may employ third-party companies and individuals due to the following reasons:
+ଏହି କାରଣଗୁଡ଼ିକ ପାଇଁ ମୁଁ ବାହାର କମ୍ପାନି ଓ ବ୍ୟକ୍ତିଙ୍କୁ ନିଯୁକ୍ତ କରିପାରେ:
 
-- To facilitate our Service;
-- To provide the Service on our behalf;
-- To perform Service-related services; or
-- To assist us in analyzing how our Service is used.
+- ଆମ ସେବା ସହଜ କରିବା ପାଇଁ,
+- ଆମ ତରଫରୁ ସେବା ଯୋଗାଇବା ପାଇଁ,
+- ସେବା ସମ୍ବନ୍ଧୀୟ କାମ କରିବା ପାଇଁ ବା
+- ଆମ ସେବା କିପରି ବ୍ୟବହାର ହୁଏ ତାହା ବିଶ୍ଳେଷଣରେ ଆମକୁ ସାହାଯ୍ୟ କରିବା ପାଇଁ।
 
-I want to inform users of this Service that these third parties have access to your Personal Information. The reason is to perform the tasks assigned to them on our behalf. However, they are obligated
-not to disclose or use the information for any other purpose.
+ଏହି ସେବାର ବ୍ୟବହାରକାରୀଙ୍କୁ ମୁଁ ଜଣାଇବାକୁ ଚାହେଁ ଯେ ଏହି ତୃତୀୟ ପକ୍ଷମାନେ ଆପଣଙ୍କ ବ୍ୟକ୍ତିଗତ ତଥ୍ୟ ପାଇପାରନ୍ତି। ଆମ ତରଫରୁ ସେମାନଙ୍କୁ ଦିଆଯାଇଥିବା କାମ କରିବା ପାଇଁ ଏହା ଆବଶ୍ୟକ। ତେବେ ଅନ୍ୟ କୌଣସି ଉଦ୍ଦେଶ୍ୟରେ ଏହି ତଥ୍ୟ ପ୍ରକାଶ ବା ବ୍ୟବହାର
+ନ କରିବାକୁ ସେମାନେ ବାଧ୍ୟ।
 
-**Security**
+**ସୁରକ୍ଷା**
 
-I value your trust in providing us your Personal Information, thus we are striving to use commercially acceptable means of protecting it. But remember that no method of transmission over the internet,
-or method of electronic storage is 100% secure and reliable, and I cannot guarantee its absolute security.
+ଆମକୁ ବ୍ୟକ୍ତିଗତ ତଥ୍ୟ ଦେଇ ଆପଣ ଦେଖାଇଥିବା ବିଶ୍ୱାସକୁ ମୁଁ ସମ୍ମାନ କରେ। ତେଣୁ ଏହାର ସୁରକ୍ଷା ପାଇଁ ଆମେ ବାଣିଜ୍ୟିକ ଭାବେ ଗ୍ରହଣୀୟ ପଦ୍ଧତି ଆପଣାଇବାକୁ ଚେଷ୍ଟା କରୁଛୁ। ମନେ ରଖନ୍ତୁ, ଇଣ୍ଟରନେଟ୍‌ରେ ତଥ୍ୟ ପଠାଇବା ବା
+ଇଲେକ୍ଟ୍ରୋନିକ୍ ଭାବେ ରଖିବାର କୌଣସି ପଦ୍ଧତି 100% ସୁରକ୍ଷିତ ଓ ଭରସାଯୋଗ୍ୟ ନୁହେଁ। ମୁଁ ସମ୍ପୂର୍ଣ୍ଣ ସୁରକ୍ଷାର ନିଶ୍ଚୟତା ଦେଇପାରିବି ନାହିଁ।
 
-**Links to Other Sites**
+**ଅନ୍ୟ ସାଇଟ୍‌ର ଲିଙ୍କ୍**
 
-This Service may contain links to other sites. If you click on a third-party link, you will be directed to that site. Note that these external sites are not operated by me. Therefore, I strongly
-advise you to review the Privacy Policy of these websites. I have no control over and assume no responsibility for the content, privacy policies, or practices of any third-party sites or services.
+ଏହି ସେବାରେ ଅନ୍ୟ ସାଇଟ୍‌ର ଲିଙ୍କ୍ ଥାଇପାରେ। ତୃତୀୟ ପକ୍ଷର ଲିଙ୍କ୍ କ୍ଲିକ୍ କଲେ ସେହି ସାଇଟ୍ ଖୋଲିବ। ମନେ ରଖନ୍ତୁ, ମୁଁ ଏହି ବାହ୍ୟ ସାଇଟ୍‌ଗୁଡ଼ିକ ଚଳାଏ ନାହିଁ। ତେଣୁ ଏହି ୱେବସାଇଟ୍ଗୁଡ଼ିକର ଗୋପନୀୟତା ନୀତି
+ଭଲ ଭାବେ ପଢ଼ିବାକୁ ମୁଁ ଦୃଢ଼ ପରାମର୍ଶ ଦେଉଛି। ତୃତୀୟ ପକ୍ଷର ସାଇଟ୍ ବା ସେବାର ବିଷୟବସ୍ତୁ, ଗୋପନୀୟତା ନୀତି ବା କାର୍ଯ୍ୟପ୍ରଣାଳୀ ଉପରେ ମୋର ନିୟନ୍ତ୍ରଣ ନାହିଁ ଓ ମୁଁ ଏସବୁ ପାଇଁ ଦାୟୀ ନୁହେଁ।
 
-**Changes to This Privacy Policy**
+**ଏହି ଗୋପନୀୟତା ନୀତିରେ ପରିବର୍ତ୍ତନ**
 
-I may update our Privacy Policy from time to time. Thus, you are advised to review this page periodically for any changes. I will notify you of any changes by posting the new Privacy Policy on this
-page.
+ମୁଁ ସମୟେ ସମୟେ ଆମ ଗୋପନୀୟତା ନୀତି ବଦଳାଇପାରେ। ତେଣୁ ପରିବର୍ତ୍ତନ ଜାଣିବାକୁ ନିୟମିତ ଏହି ପୃଷ୍ଠା ଦେଖନ୍ତୁ। ଏହି ପୃଷ୍ଠାରେ ନୂଆ ଗୋପନୀୟତା ନୀତି ପ୍ରକାଶ କରି
+ମୁଁ ଆପଣଙ୍କୁ ପରିବର୍ତ୍ତନ ବିଷୟରେ ଜଣାଇବି।
 
-This policy is effective as of 2021-02-07
+ଏହି ନୀତି 2021-02-07 ଠାରୁ ଲାଗୁ ହୋଇଛି
 
-**Contact Us**
+**ଯୋଗାଯୋଗ କରନ୍ତୁ**
 
-If you have any questions or suggestions about my Privacy Policy, do not hesitate to contact me at contact@linwood.dev.
+ମୋ ଗୋପନୀୟତା ନୀତି ସମ୍ବନ୍ଧରେ ପ୍ରଶ୍ନ ବା ପରାମର୍ଶ ଥିଲେ ନିଃସଙ୍କୋଚରେ contact@linwood.dev ରେ ମୋ ସହ ଯୋଗାଯୋଗ କରନ୍ତୁ।
 
-This privacy policy page was created at [privacypolicytemplate.net](https://privacypolicytemplate.net) and modified/generated
-by [App Privacy Policy Generator](https://app-privacy-policy-generator.nisrulz.com/)
+ଏହି ଗୋପନୀୟତା ନୀତି ପୃଷ୍ଠା [privacypolicytemplate.net](https://privacypolicytemplate.net) ରେ ତିଆରି ହୋଇଥିଲା ଓ
+[App Privacy Policy Generator](https://app-privacy-policy-generator.nisrulz.com/) ଦ୍ୱାରା ସଂଶୋଧିତ/ପ୍ରସ୍ତୁତ ହୋଇଥିଲା

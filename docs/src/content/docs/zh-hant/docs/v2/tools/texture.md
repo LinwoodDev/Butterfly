@@ -2,26 +2,23 @@
 title: 紋理
 ---
 
-The texture tool allows you to add a background texture to a small area of the canvas.
-Use it when only a part of the canvas should have a background pattern. To change the background of
-the whole page, use the [background settings](../../background) instead.
+紋理工具可為畫布的一小塊區域加入背景紋理。只需為部分畫布設定背景圖案時，可使用此工具。若要變更整個頁面的背景，請使用[背景設定](../../background)。
 
-## Usage
+## 使用方式
 
-1. Select the texture tool.
-2. Choose the texture in the tool configuration.
-3. Drag on the canvas to create the textured area.
+1. 選取紋理工具。
+2. 在工具設定中選取紋理。
+3. 在畫布上拖曳以建立紋理區域。
 
-The created texture behaves like a surface element. You can move, resize, arrange, or delete it like
-other elements.
+建立的紋理與其他表面元素的操作方式相同。和其他元素一樣，您可以移動、縮放、排列或刪除它。
 
-## Configuration
+## 設定
 
-| Property                   | Default           | 說明                                                                                |
-| -------------------------- | ----------------- | --------------------------------------------------------------------------------- |
-| Texture preset             | Blank pattern     | Choose a built-in light or dark pattern, then customize it.       |
-| Background color and alpha | White, 255        | Color and opacity behind the pattern lines.                       |
-| Vertical lines             | Width 0, count 1  | Adjust line color, alpha, spacing, group count, and stroke width. |
-| Horizontal lines           | Height 0, count 1 | Adjust line color, alpha, spacing, group count, and stroke width. |
+| 屬性           | 預設值       | 說明                            |
+| ------------ | --------- | ----------------------------- |
+| 紋理預設         | 空白圖案      | 選取內建的淺色或深色圖案，再依需求自訂。          |
+| 背景色和 Alpha 值 | 白色，255    | 圖案線條後方的顏色和不透明度。               |
+| 垂直線          | 寬度 0，數量 1 | 調整線條顏色、Alpha 值、間距、每組線條數和筆畫寬度。 |
+| 水平線          | 高度 0，數量 1 | 調整線條顏色、Alpha 值、間距、每組線條數和筆畫寬度。 |
 
-These are the same pattern controls used for a [page background](../../background/#pattern-layers). The Texture tool creates a separate canvas element; [paint](../../paints/) controls strokes and fills on drawing tools.
+這些圖案設定與[頁面背景](../../background/#pattern-layers)中的設定相同。紋理工具會建立獨立的畫布元素。[繪製樣式](../../paints/)用來控制繪圖工具的筆畫和填滿效果。

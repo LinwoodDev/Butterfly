@@ -1,69 +1,69 @@
 ---
-title: Frequently Asked Questions
+title: Preguntes freqüents
 ---
 
-Here are some frequently asked questions.
+Aquí tens algunes de les preguntes més freqüents.
 
 ## Web
 
-### How do I install the web version?
+### Com instal·lo la versió web?
 
-You can install the web version by clicking on the install button in the title bar.
-After that you can use this app offline.
+Pots instal·lar la versió web fent clic al botó d’instal·lació de la barra de títol.
+Després podràs fer servir l’aplicació sense connexió.
 
-### Butterfly does not load on Brave
+### Butterfly no es carrega al Brave
 
-Brave Users who have set the 'Block Fingerprinting' Shield setting to Aggressive, need to change it to 'Standard' or just plain 'Block Fingerprinting'.
-Click on the shield icon in the address bar to change the setting.
-Try updating your browser to the latest version.
+Si fas servir Brave i has triat el mode «Agressiu» per al bloqueig de l’empremta digital als escuts, canvia’l a «Estàndard» o activa només el bloqueig de l’empremta digital.
+Fes clic a la icona de l’escut de la barra d’adreces per canviar aquesta opció.
+Prova d’actualitzar el navegador a la darrera versió.
 
 ## Mòbil
 
-### S-Pen won't be recognized
+### No es reconeix l’S Pen
 
 > [#270](https://github.com/LinwoodDev/Butterfly/issues/270)
 
-See [Stylus support](/docs/v2/stylus-support/) for current behavior and workarounds.
+Consulta [Compatibilitat amb llapis digitals](/docs/v2/stylus-support/) per saber com funciona actualment i quines solucions provisionals hi ha.
 
-I'm using the input provided by the flutter framework.
-This is the issue to track it: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846).
+Faig servir el sistema d’entrada que proporciona Flutter.
+Pots seguir la incidència a [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846).
 
-### Butterfly is slow
+### Butterfly va lent
 
-Butterfly is optimized every update, but sometimes the problem could be from your device.
+Amb cada actualització optimitzem Butterfly, però de vegades el problema pot venir del dispositiu.
 
-1. First, turn off your device's power saver mode.
-2. Then, set your screen refresh rate to its highest available (if supported by your device)
+1. Primer, desactiva el mode d’estalvi d’energia del dispositiu.
+2. A continuació, tria la freqüència d’actualització de pantalla més alta disponible, si el dispositiu ho permet
 
-This allows Butterfly to refresh faster and feel more responsive.
+Així, Butterfly pot actualitzar la pantalla més de pressa i respondre amb més agilitat.
 
-If these steps dont help, please dont hesitate to complain in Matrix (recommended), Discord, or in Github.
+Si aquests passos no et serveixen, comunica’ns el problema a Matrix (recomanat), Discord o GitHub.
 
-### Butterfly restarts in the background
+### Butterfly es reinicia en segon pla
 
-Disable battery optimization for Butterfly.  
-Battery optimizations prevent apps from running normally in the background to save power.
+Desactiva l’optimització de la bateria per a Butterfly.
+Per estalviar energia, l’optimització de la bateria impedeix que les aplicacions funcionin amb normalitat en segon pla.
 
-Samsung, among other brands, usually put heavy battery restrictions on apps that crash frequently or overheat the device.
+Samsung, entre altres marques, sol restringir molt el consum de bateria de les aplicacions que fallen sovint o sobreescalfen el dispositiu.
 
-If you dont know how to disable battery optimization for Butterfly, this website may help: [Dont kill my app!](https://dontkillmyapp.com/)
+Si no saps com desactivar l’optimització de la bateria per a Butterfly, aquest lloc web et pot ajudar: [Dont kill my app!](https://dontkillmyapp.com/)
 
-### iOS support
+### Compatibilitat amb iOS
 
 > [#244](https://github.com/LinwoodDev/Butterfly/issues/244)
 
-Butterfly is available on iOS as preview. Click [here](https://butterfly.linwood.dev/downloads/ios) to download it. See [here](https://github.com/LinwoodDev/Butterfly/issues/244#issuecomment-1935460878) why it's not available on the App Store.
+Butterfly està disponible en versió preliminar per a iOS. Fes clic [aquí](https://butterfly.linwood.dev/downloads/ios) per baixar-la. Consulta [aquí](https://github.com/LinwoodDev/Butterfly/issues/244#issuecomment-1935460878) per què no està disponible a l’App Store.
 
 ## Escriptori
 
-### Stylus input are not recognized
+### No es reconeix el llapis digital
 
 > [#238](https://github.com/LinwoodDev/Butterfly/issues/238)
 
-See [Stylus support](/docs/v2/stylus-support/) for current behavior, settings, and issue links.
+A [Compatibilitat amb llapis digitals](/docs/v2/stylus-support/) trobaràs el funcionament actual, la configuració i els enllaços a les incidències.
 
-I'm using the input provided by the flutter framework.
-There are already issues to track it:
+Faig servir el sistema d’entrada que proporciona Flutter.
+Ja hi ha incidències obertes per fer-ne el seguiment:
 Linux: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
 
-These issues are a bit older. The web version should work fine for now.
+Aquestes incidències ja fa temps que estan obertes. De moment, la versió web hauria de funcionar bé.

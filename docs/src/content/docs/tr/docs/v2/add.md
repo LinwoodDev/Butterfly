@@ -2,22 +2,22 @@
 title: Ekle
 ---
 
-The **Add** button in the document toolbar opens a searchable catalog of tools and imports. Search by name, use the category sections, or filter by pack to find an item. You can mark tools as favorites so they appear together at the top of the catalog.
+Belge araç çubuğundaki **Ekle** düğmesi, içinde arama yapabileceğiniz bir araç ve içe aktarma kataloğu açar. Bir öğeyi bulmak için adıyla arayın, kategorilere göz atın veya pakete göre filtreleyin. Araçları favorilere ekleyerek kataloğun en üstünde bir arada gösterebilirsiniz.
 
-## Add a tool
+## Araç ekle
 
-Choose a tool to place it on the toolbar. Most tools become active immediately. Select the active tool again to open its properties. Drag tools on the toolbar to reorder them. See the [tool overview](../tools/) for how tools work and the individual tool guides for their settings.
+Araç çubuğuna eklemek istediğiniz aracı seçin. Çoğu araç hemen etkinleşir. Özelliklerini açmak için etkin aracı yeniden seçin. Araçları yeniden sıralamak için araç çubuğunda sürükleyin. Araçların nasıl çalıştığını [araçlara genel bakış](../tools/) bölümünden, ayarlarını ise her aracın kendi kılavuzundan öğrenebilirsiniz.
 
-The catalog groups tools by what they do:
+Katalog araçları işlevlerine göre gruplandırır.
 
-- **Normal tools** draw or edit content on the canvas.
-- **Surface tools** create shapes, textures, [tables](../tools/table/), and other rectangular content.
-- **View tools** change how you interact with the canvas.
-- **Import tools** bring content into the document. See [Importing](../importing/).
-- **Action tools** run when selected, such as Undo or Redo. Use the play button on a catalog item to run it once without adding it to the toolbar.
+- **Normal araçlar** tuvalde içerik çizer veya düzenler.
+- **Yüzey araçları** şekiller, dokular, [tablolar](../tools/table/) ve diğer dikdörtgen içerikleri oluşturur.
+- **Görünüm araçları** tuvalle etkileşim biçiminizi değiştirir.
+- **İçe aktarma araçları** belgeye içerik getirir. [İçe aktarma](../importing/) bölümüne bakın.
+- **Eylem araçları** seçildiğinde çalışır. Geri al ve Yinele bunlara örnektir. Bir katalog öğesini araç çubuğuna eklemeden bir kez çalıştırmak için oynat düğmesini kullanın.
 
-Tools can also come from [packs](../pack/), so the available presets can differ between documents and installations.
+Araçlar [paketlerden](../pack/) de gelebilir. Kullanılabilir ön ayarlar belgeye ve kuruluma göre değişebilir.
 
-## Import content
+## İçerik içe aktarma
 
-The Import section offers file, OneNote, and camera entries when available on your device. Select an entry to import once, or use its pin button to add a reusable import tool to the toolbar. Available file formats and what happens after import are covered in [Importing](../importing/).
+İçe aktarma bölümünde cihazınızın desteklediği dosya, OneNote ve kamera seçenekleri bulunur. Bir kez içe aktarmak için ilgili seçeneği belirleyin. Aracı tekrar kullanmak üzere araç çubuğuna eklemek için sabitleme düğmesine basın. Desteklenen dosya biçimleri ve içe aktarma sonrası işlemler [İçe aktarma](../importing/) bölümünde açıklanmıştır.

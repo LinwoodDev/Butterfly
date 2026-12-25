@@ -1,11 +1,11 @@
 ---
-title: Spacer tool
+title: Boşluk
 ---
 
-With this tool you can add space between elements by dragging where you want to add space. Note that [Areas](../../areas) are not affected by this tool. Only their content is.
+Öğeler arasında boşluk açmak için bu araçla boşluk eklemek istediğiniz yeri sürükleyin. Bu araç [alanların](../../areas) kendisini etkilemez. Yalnızca içeriklerini etkiler.
 
 ## Yapılandırma
 
-| Özellik   | Varsayılan | Tanım                                                                          |
-| --------- | ---------- | ------------------------------------------------------------------------------ |
-| Direction | Yatay      | Choose whether the tool adds space horizontally or vertically. |
+| Özellik | Varsayılan | Tanım                                                                     |
+| ------- | ---------- | ------------------------------------------------------------------------- |
+| Yön     | Yatay      | Aracın yatay mı yoksa dikey mi boşluk ekleyeceğini seçin. |

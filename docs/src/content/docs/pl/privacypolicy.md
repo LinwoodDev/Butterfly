@@ -12,7 +12,7 @@ Ta strona jest używana do informowania odwiedzających o moich zasadach z kolek
 
 Jeśli zdecydujesz się korzystać z mojej usługi, zgadzasz się na zbieranie i wykorzystywanie informacji w związku z tą polityką. Osobiste informacje, które gromadzę, są wykorzystywane do świadczenia i doskonalenia usługi . Nie wykorzystam ani nie udostępnię twoich informacji nikomu poza opisem w niniejszej Polityce prywatności.
 
-Terminy używane w niniejszej Polityce Prywatności mają takie same znaczenie jak w naszym Regulaminie, który jest dostępny w Motyllocie, o ile nie określono inaczej w niniejszej Polityce prywatności.
+Jeśli w niniejszej polityce prywatności nie określono inaczej, użyte w niej pojęcia mają takie samo znaczenie jak w regulaminie dostępnym w aplikacji Butterfly.
 
 **Gromadzenie i wykorzystanie informacji**
 

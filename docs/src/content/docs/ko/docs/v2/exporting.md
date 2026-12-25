@@ -1,33 +1,33 @@
 ---
-title: Exporting
+title: 내보내기
 ---
 
-Use **Export** in the Butterfly menu while a document is open. Pick a Butterfly note format when you want to preserve the note for later editing, or choose an output format to share its appearance with another app.
+문서가 열린 상태에서 Butterfly 메뉴의 **내보내기**를 사용하세요. 나중에 편집할 수 있도록 노트를 보관하려면 Butterfly 노트 형식을 선택하고, 다른 앱과 노트의 모양을 공유하려면 출력 형식을 선택하세요.
 
-| Format                                     | Use it for                                                                                   |
-| ------------------------------------------ | -------------------------------------------------------------------------------------------- |
-| Packaged file (`.bfly`) | A compact, editable Butterfly note.                                          |
-| Raw file (`.tbfly`)     | An editable, text based Butterfly note that works well with version control. |
-| 이미지                                        | A raster picture of the selected view or page.                               |
-| SVG                                        | A vector export of the selected view or page.                                |
-| PDF                                        | One or more pages or areas for printing or sharing.                          |
-| Xournal++                                  | Moving a copy of the note to Xournal++.                                      |
+| 형식                                  | 용도                                                        |
+| ----------------------------------- | --------------------------------------------------------- |
+| 패키지 파일 (`.bfly`) | 용량이 작고 편집 가능한 Butterfly 노트입니다.            |
+| 원본 파일 (`.tbfly`) | 버전 관리에 적합한 편집 가능한 텍스트 기반 Butterfly 노트입니다. |
+| 이미지                                 | 선택한 화면이나 페이지의 래스터 이미지입니다.                 |
+| SVG                                 | 선택한 화면이나 페이지를 벡터 형식으로 내보냅니다.              |
+| PDF                                 | 인쇄하거나 공유할 하나 이상의 페이지 또는 영역입니다.            |
+| Xournal++                           | 노트 사본을 Xournal++로 옮깁니다.                   |
 
-See [Storage](../storage/#supported-file-types) for more about Butterfly note files. Image, SVG, PDF, and Xournal++ exports should be treated as output copies rather than substitutes for your editable Butterfly note.
+Butterfly 노트 파일에 관한 자세한 내용은 [저장소](../storage/#supported-file-types)를 참고하세요. 이미지, SVG, PDF, Xournal++로 내보낸 결과는 출력용 사본입니다. 편집 가능한 Butterfly 노트는 별도로 보관하세요.
 
-## Export an image or SVG {#export-an-image-or-svg}
+## 이미지 또는 SVG 내보내기 {#export-an-image-or-svg}
 
-1. Open the Butterfly menu and choose **Export → Image** or **Export → SVG**.
-2. In the preview dialog, select **View** to use the current viewport or **Page** to fit the page content.
-3. Adjust the position, size, scale, rotation, or padding if needed. Image exports also have image specific options.
-4. Choose **Export** to save the file. **Share** is offered on supported platforms.
+1. Butterfly 메뉴에서 **내보내기 → 이미지** 또는 **내보내기 → SVG**를 선택하세요.
+2. 미리보기 대화 상자에서 현재 표시 영역을 사용하려면 **보기**를, 페이지 내용에 맞추려면 **페이지**를 선택하세요.
+3. 필요에 따라 위치, 크기, 배율, 회전 또는 안쪽 여백을 조정하세요. 이미지로 내보낼 때는 이미지 전용 옵션도 있습니다.
+4. 파일을 저장하려면 **내보내기**를 선택하세요. 지원되는 플랫폼에서는 **공유**도 사용할 수 있습니다.
 
-The pin button in this dialog adds an Export action to the document toolbar using the current settings. Selecting that action opens the export dialog again, so you can review it before saving.
+대화 상자의 고정 버튼을 누르면 현재 설정을 사용하는 내보내기 동작이 문서 도구 모음에 추가됩니다. 해당 동작을 선택하면 내보내기 대화 상자가 다시 열리므로 저장하기 전에 검토할 수 있습니다.
 
-You can also use an [area](../areas/) to define a particular region of the canvas for export.
+[영역](../areas/)을 사용하여 캔버스에서 내보낼 부분을 지정할 수도 있습니다.
 
-## Export a PDF {#export-a-pdf}
+## PDF로 내보내기 {#export-a-pdf}
 
-Choose **Export → PDF**. The PDF dialog contains a list of areas to export. Add areas from the document, adjust their order and settings, and export the result. You can save the area list as a preset and reuse an existing preset later.
+**내보내기 → PDF** 항목을 선택하세요. PDF 대화 상자에는 내보낼 영역 목록이 있습니다. 문서에서 영역을 추가하고 순서와 설정을 조정한 다음 결과를 내보내세요. 영역 목록을 프리셋으로 저장하고 나중에 기존 프리셋을 다시 사용할 수 있습니다.
 
-PDF export is useful when you need fixed pages from Butterfly's infinite canvas. Set up [areas](../areas/) around the content you want on each output page before exporting.
+Butterfly의 무한 캔버스에서 크기가 고정된 페이지가 필요할 때는 PDF 내보내기가 유용합니다. 내보내기 전에 출력할 각 페이지의 내용을 둘러싸도록 [영역](../areas/)을 설정하세요.

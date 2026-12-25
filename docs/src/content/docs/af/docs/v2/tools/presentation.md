@@ -2,29 +2,29 @@
 title: Aanbieding
 ---
 
-The Presentation tool animates the camera across a page. You can move and zoom the view between keyframes, pause at breakpoints, and play the result as a presentation. Add the tool from **Add**, then select it to open the presentation toolbar.
+Met die aanbiedingsgereedskap kan jy die kamera oor ’n bladsy laat beweeg. Jy kan die aansig tussen sleutelrame skuif en zoem, by breekpunte wag en die resultaat as ’n aanbieding speel. Voeg die gereedskap onder **Voeg by** by en kies dit dan om die aanbiedingsnutsbalk oop te maak.
 
-## Create an animation
+## Skep ’n animasie
 
-1. Open the animation menu in the presentation toolbar and choose **Create**. Give the animation a name.
-2. Move to a frame on the timeline. Position and zoom the canvas where you want the camera to be at that point.
-3. Open the **Keyframe** menu. Add a camera keyframe to record the current position and zoom. Add more keyframes at later frames to create movement between them.
-4. Use **Play** to preview the animation and **Stop** to return to its start. The timeline and frame field let you jump to a specific frame.
+1. Maak die animasiekieslys op die aanbiedingsnutsbalk oop en kies **Skep**. Gee die animasie ’n naam.
+2. Gaan na ’n raam op die tydlyn. Skuif die doek en pas die zoemvlak aan sodat die kamera wys wat jy op daardie oomblik wil sien.
+3. Maak die **Sleutelraam**-kieslys oop. Voeg ’n kamerasleutelraam by om die huidige posisie en zoemvlak vas te lê. Voeg sleutelrame verder op die tydlyn by om beweging tussen hulle te skep.
+4. Gebruik **Speel** vir ’n voorskou van die animasie en **Stop** om na die begin terug te keer. Met die tydlyn en raamveld kan jy na ’n spesifieke raam spring.
 
-The Keyframe menu can also record only **Position** or **Zoom**. A **Breakpoint** pauses playback at that frame. Remove an unwanted key from the same menu after selecting its frame.
+Die Sleutelraam-kieslys kan ook net **Posisie** of **Zoem** vaslê. ’n **Breekpunt** onderbreek die afspeel by daardie raam. Om ’n ongewenste sleutelraam te verwyder, kies die raam en verwyder die sleutel via dieselfde kieslys.
 
-## Adjust and present
+## Pas aan en bied aan
 
-Use the animation menu to duplicate, rename, or delete an animation. The settings menu controls **FPS** (frames per second), the current frame, and the animation's duration. A longer duration gives you more frames to work with; FPS controls playback speed.
+Gebruik die animasiekieslys om ’n animasie te dupliseer, te hernoem of te skrap. Die instellingskieslys beheer die **FPS** (rame per sekonde), die huidige raam en die duur van die animasie. ’n Langer tydsduur gee jou meer rame om mee te werk. FPS beheer die afspeelspoed.
 
-Open the presentation menu and choose **Play** to enter presentation mode. Butterfly shows the available controls before starting and offers a full-screen option. The same menu can export the animation to PDF using its camera positions and breakpoints. For other output formats, see [Exporting](../../exporting/).
+Maak die aanbiedingskieslys oop en kies **Speel** om na aanbiedingsmodus oor te skakel. Butterfly wys die beskikbare kontroles voor die aanbieding begin en bied ’n volskermopsie. Met dieselfde kieslys kan jy die animasie volgens die kameraposisies en breekpunte na PDF uitvoer. Sien [Uitvoer](../../exporting/) vir ander uitvoerformate.
 
-## Animation settings
+## Animasie-instellings
 
-Animation settings are available after you select the tool:
+Die animasie-instellings is beskikbaar nadat jy die gereedskap gekies het:
 
-| Setting   | Default    | Beskrywing                                                                          |
-| --------- | ---------- | ----------------------------------------------------------------------------------- |
-| RBPS      | 24         | Frames played each second.                                          |
-| Tydsduur  | 250 frames | Total length of the animation timeline.                             |
-| Keyframes | Geen       | Camera position, zoom, and breakpoints recorded at selected frames. |
+| Instelling       | Verstek  | Beskrywing                                                                           |
+| ---------------- | -------- | ------------------------------------------------------------------------------------ |
+| Rame per sekonde | 24       | Aantal rame wat elke sekonde speel.                                  |
+| Tydsduur         | 250 rame | Totale lengte van die animasie se tydlyn.                            |
+| Sleutelrame      | Geen     | Kameraposisie, zoemvlak en breekpunte wat by gekose rame vasgelê is. |

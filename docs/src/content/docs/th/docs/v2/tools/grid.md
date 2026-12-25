@@ -1,27 +1,27 @@
 ---
-title: Grid tool
+title: เครื่องมือตาราง
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 เครื่องมือที่เปิดปิดได้]
 
-This is a special tool.
-It can't be selected and will run the action immediately when you click on it.
+นี่คือเครื่องมือพิเศษ
+เลือกเครื่องมือนี้ค้างไว้ไม่ได้ เมื่อคลิกจะทำงานทันที
 
 :::
 
-With this tool you can show a grid over the canvas.
-Inputs get snapped to the grid.
+ใช้เครื่องมือนี้เพื่อแสดงเส้นตารางบนผืนผ้าใบ
+ตำแหน่งที่ป้อนจะยึดกับตาราง
 
-The grid is a canvas aid. To draw straight lines at a chosen angle, use the [Ruler tool](../ruler/). To make a grid part of the page itself, configure a [pattern background](../../background/#pattern-layers).
+ตารางช่วยในการวาดบนผืนผ้าใบ หากต้องการวาดเส้นตรงตามมุมที่กำหนด ให้ใช้[เครื่องมือไม้บรรทัด](../ruler/) หากต้องการให้ตารางเป็นส่วนหนึ่งของหน้า ให้ตั้งค่า[พื้นหลังแบบลวดลาย](../../background/#pattern-layers)
 
-## Configuration
+## การตั้งค่า
 
-|          Property |           Default           | คำอธิบาย                                                                                               |
-| ----------------: | :-------------------------: | :----------------------------------------------------------------------------------------------------- |
-|              ขนาด | (20, 20) | The size of the grid cells on the x and y axis.                                        |
-|            Offset |  (0, 0)  | The offset of the grid on the x and y axis.                                            |
-|                สี |            Black            | The color of the grid.                                                                 |
-|             แอลฟา |             255             | The opacity of the grid lines.                                                         |
-|  ความกว้างของเส้น |              1              | The width of the grid lines.                                                           |
-| ขึ้นอยู่กับการซูม |           ไม่จริง           | Changes the grid cell spacing and snapping behavior relative to the zoom level.        |
-|    ขึ้นกับตำแหน่ง |           ไม่จริง           | Makes the grid depend on the canvas position instead of staying fixed on the viewport. |
+|         คุณสมบัติ |         ค่าเริ่มต้น         | คำอธิบาย                                                        |
+| ----------------: | :-------------------------: | :-------------------------------------------------------------- |
+|              ขนาด | (20, 20) | ขนาดช่องตารางตามแกน x และ y                                     |
+|          ระยะห่าง |  (0, 0)  | ระยะเยื้องของตารางตามแกน x และ y                                |
+|                สี |              ดำ             | สีของตาราง                                                      |
+|        ความทึบแสง |             255             | ความทึบแสงของเส้นตาราง                                          |
+|  ความกว้างของเส้น |              1              | ความกว้างของเส้นตาราง                                           |
+| ขึ้นอยู่กับการซูม |            false            | ปรับระยะห่างของเส้นตารางและการดูดติดตามระดับการซูม              |
+|    ขึ้นกับตำแหน่ง |            false            | ให้ตารางเลื่อนตามตำแหน่งของผืนผ้าใบแทนการตรึงไว้ในพื้นที่แสดงผล |

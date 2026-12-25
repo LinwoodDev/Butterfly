@@ -1,13 +1,12 @@
 ---
-title: Full screen tool
+title: Strumento «Schermo intero»
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 Strumento attivabile e disattivabile]
 
-This is a special tool.
-It can't be selected and will run the action immediately when you click on it.
+Questo è uno strumento speciale.
+Un clic esegue subito l’azione senza selezionare lo strumento.
 
 :::
 
-Clicking this tool toggles full-screen mode. In full-screen mode, the sidebar and app bar are hidden
-to make more room for the canvas. A second click restores the previous state.
+Fai clic su questo strumento per attivare o disattivare lo schermo intero. La modalità a schermo intero nasconde la barra laterale e quella dell’app per lasciare più spazio alla tela. Un secondo clic ripristina la vista precedente.

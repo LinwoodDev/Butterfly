@@ -1,59 +1,59 @@
 ---
-title: Paints
+title: Barvy tahů a výplní
 ---
 
-Paint controls how a stroke or fill appears. The [Pen](../tools/pen/), [Shape](../tools/shape/), and [Polygon](../tools/polygon/) tools offer paint settings for their stroke and, where applicable, their fill. Open the tool's properties and choose Solid color, Gradient, Image, or SVG in the paint control.
+Nastavení barvy určuje vzhled tahu nebo výplně. U nástrojů [Pero](../tools/pen/), [Tvar](../tools/shape/) a [Polygon](../tools/polygon/) můžete nastavit barvu tahu a případně i výplně. Otevřete vlastnosti nástroje a v nastavení barvy zvolte Jednolitá barva, Přechod, Obrázek nebo SVG.
 
-## Solid color {#solid-color}
+## Plná barva {#solid-color}
 
-Use one color throughout the stroke or fill. Select it with the [color picker](../colors/). A transparent solid color is the initial fill for tools that can enclose an area.
+Použije jednu barvu na celý tah nebo výplň. Vyberte ji pomocí [výběru barvy](../colors/). Nástroje, které mohou uzavřít oblast, mají jako počáteční výplň průhlednou jednolitou barvu.
 
-| Majetek | Výchozí                                  | Popis                                                                                                   |
-| ------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| Barva   | Black for strokes; transparent for fills | Color of the painted region.                                                            |
-| Alfa    | 255 for strokes; 0 for fills             | Opacity from transparent (`0`) to opaque (`255`). |
-| Blur    | 0                                        | Softens the edge of the painted region.                                                 |
+| Majetek    | Výchozí                              | Popis                                                                                                                     |
+| ---------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
+| Barva      | Černá pro tahy, průhledná pro výplně | Barva vykreslené oblasti.                                                                                 |
+| Alfa       | Pro tahy 255, pro výplně 0           | Krytí od zcela průhledné (`0`) po zcela neprůhlednou barvu (`255`). |
+| Rozostření | 0                                    | Zjemní okraj vykreslené oblasti.                                                                          |
 
-## Sklon
+## Přechod
 
-Blend between color stops using a linear or radial layout. When you switch an existing paint to a gradient, its first stop uses the current color and alpha. The overall **Alpha** slider changes the alpha of every stop; you can also edit stops individually.
+Vytvoří plynulý přechod mezi barevnými body v lineárním nebo radiálním uspořádání. Když přepnete na přechod, první bod převezme aktuální barvu a hodnotu alfa. Společný posuvník **Alfa** mění hodnotu alfa všech bodů. Jednotlivé body můžete upravit i samostatně.
 
-| Majetek          | Výchozí                                                               | Popis                                                                                                                           |
-| ---------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Barevné zastávky | Black at `0`; white at `1`                                            | Each stop has an offset, color, and alpha value. The offset determines where the color appears. |
-| Alfa             | 255 for a new opaque stroke; 0 when converted from a transparent fill | Changes the opacity of all stops, from `0` to `255`.                                                            |
-| Blur             | `0`                                                                   | Softens the painted edge.                                                                                       |
+| Majetek          | Výchozí                                                        | Popis                                                                                                        |
+| ---------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Barevné zastávky | Černá v poloze `0`, bílá v poloze `1`                          | Každý bod má posun, barvu a hodnotu alfa. Posun určuje, kde se barva objeví. |
+| Alfa             | Pro nový neprůhledný tah 255, při převodu z průhledné výplně 0 | Mění krytí všech bodů v rozsahu od `0` do `255`.                                             |
+| Rozostření       | `0`                                                            | Zjemní vykreslený okraj.                                                                     |
 
-### Linear gradient
+### Lineární přechod
 
-The start and end positions define the gradient axis. Coordinates are relative to the painted element: `(0, 0)` is its top left and `(1, 1)` its bottom right.
+Počáteční a koncový bod určují osu přechodu. Souřadnice se vztahují k vykreslovanému prvku. `(0, 0)` je jeho levý horní roh a `(1, 1)` pravý dolní roh.
 
-| Majetek | Výchozí  | Popis                                       |
-| ------- | -------- | ------------------------------------------- |
-| Začít   | `(0, 0)` | Start of the gradient axis. |
-| Ukončit | `(1, 0)` | End of the gradient axis.   |
+| Majetek | Výchozí  | Popis                                 |
+| ------- | -------- | ------------------------------------- |
+| Začít   | `(0, 0)` | Začátek osy přechodu. |
+| Ukončit | `(1, 0)` | Konec osy přechodu.   |
 
-### Radial gradient
+### Radiální přechod
 
-A radial gradient spreads from an inner point toward an outer circle. Positions are relative to the painted element; radii are relative to half the diagonal of its bounds.
+Radiální přechod se šíří z vnitřního bodu k vnější kružnici. Polohy se vztahují k vykreslovanému prvku, poloměry k polovině úhlopříčky jeho ohraničujícího obdélníku.
 
-| Majetek      | Výchozí              | Popis                                                                         |
-| ------------ | -------------------- | ----------------------------------------------------------------------------- |
-| Uprostřed    | `(0.5, 0.5)`         | Center of the outer circle, relative to the element bounds.   |
-| Radius       | `0.5`                | Radius of the outer circle.                                   |
-| Fokální bod  | Off; uses the center | Enable to move the inner starting point away from the center. |
-| Focal radius | `0`                  | Radius of the inner circle when the focal point is enabled.   |
+| Majetek         | Výchozí                   | Popis                                                                      |
+| --------------- | ------------------------- | -------------------------------------------------------------------------- |
+| Uprostřed       | `(0.5, 0.5)`              | Střed vnější kružnice vzhledem k hranicím prvku.           |
+| Radius          | `0.5`                     | Poloměr vnější kružnice.                                   |
+| Fokální bod     | Vypnuto, použije se střed | Zapnutím můžete vnitřní počáteční bod posunout mimo střed. |
+| Poloměr ohniska | `0`                       | Poloměr vnitřní kružnice při zapnutém ohnisku.             |
 
-## Image and SVG paint
+## Použití obrázků a SVG
 
-Use an imported raster image or SVG as the paint source. Select **Image** or **SVG**, then use **Import** in the paint controls to choose a file. The source is stored with the document.
+Jako zdroj pro vykreslování použijte importovaný rastrový obrázek nebo SVG. Vyberte **Obrázek** nebo **SVG** a poté pomocí možnosti **Import** v nastavení barvy vyberte soubor. Zdroj se uloží s dokumentem.
 
-| Majetek | Výchozí | Popis                                                                                          |
-| ------- | ------- | ---------------------------------------------------------------------------------------------- |
-| Zdroj   | Nic     | Image or SVG to use in the painted region.                                     |
-| Tint    | White   | Color filter. White at full alpha preserves the source colors. |
-| Alfa    | 255     | Opacity of the tinted source, from `0` to `255`.                               |
-| Měřítko | `0.25`  | Size of the source pattern in the painted region.                              |
-| Blur    | `0`     | Softens the painted edge.                                                      |
+| Majetek    | Výchozí | Popis                                                                                                |
+| ---------- | ------- | ---------------------------------------------------------------------------------------------------- |
+| Zdroj      | Nic     | Obrázek nebo SVG pro vykreslenou oblast.                                             |
+| Odstín     | Bílá    | Barevný filtr. Bílá s maximální hodnotou alfa zachová původní barvy. |
+| Alfa       | 255     | Krytí tónovaného zdroje v rozsahu od `0` do `255`.                                   |
+| Měřítko    | `0.25`  | Velikost zdrojového vzoru ve vykreslené oblasti.                                     |
+| Rozostření | `0`     | Zjemní vykreslený okraj.                                                             |
 
-To place an image or SVG as a separate canvas element, see [Importing](../importing/). To cover a rectangular area with a ruled or dotted pattern, use the [Texture tool](../tools/texture/). Page-wide patterns are configured under [Background](../background/).
+Postup vložení obrázku nebo SVG jako samostatného prvku plátna najdete v části [Import](../importing/). Chcete-li obdélníkovou oblast pokrýt linkami nebo tečkami, použijte [nástroj Textura](../tools/texture/). Vzory pro celou stránku se nastavují v části [Pozadí](../background/).

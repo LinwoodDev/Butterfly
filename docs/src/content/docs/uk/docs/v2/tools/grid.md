@@ -1,27 +1,27 @@
 ---
-title: Grid tool
+title: Сітка
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 Інструмент, який можна вмикати й вимикати]
 
-This is a special tool.
-It can't be selected and will run the action immediately when you click on it.
+Це спеціальний інструмент.
+Його не можна вибрати, дія виконується відразу після натискання.
 
 :::
 
-With this tool you can show a grid over the canvas.
-Inputs get snapped to the grid.
+Цей інструмент дає змогу показати сітку поверх полотна.
+Під час введення діє прив’язка до сітки.
 
-The grid is a canvas aid. To draw straight lines at a chosen angle, use the [Ruler tool](../ruler/). To make a grid part of the page itself, configure a [pattern background](../../background/#pattern-layers).
+Сітка допомагає малювати на полотні. Щоб креслити прямі лінії під вибраним кутом, скористайтеся [інструментом «Лінійка»](../ruler/). Щоб сітка стала частиною сторінки, налаштуйте [візерунок тла](../../background/#pattern-layers).
 
 ## Конфігурація
 
-|            Властивість |            Типово           | Опис                                                                                                   |
-| ---------------------: | :-------------------------: | :----------------------------------------------------------------------------------------------------- |
-|                 Розмір | (20, 20) | The size of the grid cells on the x and y axis.                                        |
-|                 Offset |  (0, 0)  | The offset of the grid on the x and y axis.                                            |
-|                  Колір |         Чорний колір        | The color of the grid.                                                                 |
-|                  Альфа |             255             | The opacity of the grid lines.                                                         |
-|          Ширина штриха |              1              | The width of the grid lines.                                                           |
-|    Залежність масштабу |           хибність          | Changes the grid cell spacing and snapping behavior relative to the zoom level.        |
-| Залежність від позиції |           хибність          | Makes the grid depend on the canvas position instead of staying fixed on the viewport. |
+|            Властивість |            Типово           | Опис                                                                                               |
+| ---------------------: | :-------------------------: | :------------------------------------------------------------------------------------------------- |
+|                 Розмір | (20, 20) | Розмір клітинок сітки вздовж осей x та y.                                          |
+|               Зміщення |  (0, 0)  | Зсув сітки вздовж осей x та y.                                                     |
+|                  Колір |         Чорний колір        | Колір сітки.                                                                       |
+|                  Альфа |             255             | Непрозорість ліній сітки.                                                          |
+|          Ширина штриха |              1              | Товщина ліній сітки.                                                               |
+|  Залежить від масштабу |            false            | Змінює відстань між лініями сітки та прив’язування до них залежно від масштабу.    |
+| Залежність від позиції |            false            | Сітка рухається разом із полотном, а не залишається нерухомою в області перегляду. |

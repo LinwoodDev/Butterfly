@@ -1,22 +1,22 @@
 ---
-title: Community
+title: ชุมชน
 ---
 
-Welcome to the community section.
+ยินดีต้อนรับสู่ส่วนชุมชน
 
-## Acknowledgements
+## คำขอบคุณ
 
-A special thanks goes to:
+ขอขอบคุณเป็นพิเศษสำหรับ
 
-- [Flutter](https://github.com/flutter/flutter) for providing this useful crossplatform ui framework
-- [window_manager](https://github.com/leanflutter/window_manager) for all this useful desktop window features
-- [Starlight](https://github.com/withastro/starlight) for an easy-to-use static react documentation framework
-- [Phosphor Icons](https://phosphoricons.com/) for the beautiful icons
+- [Flutter](https://github.com/flutter/flutter) ที่มอบเฟรมเวิร์กสร้างส่วนติดต่อผู้ใช้ข้ามแพลตฟอร์มที่มีประโยชน์นี้
+- [window_manager](https://github.com/leanflutter/window_manager) สำหรับฟีเจอร์จัดการหน้าต่างบนเดสก์ท็อปที่มีประโยชน์มากมาย
+- [Starlight](https://github.com/withastro/starlight) สำหรับเฟรมเวิร์กสร้างเว็บไซต์เอกสารแบบสแตติกด้วย React ที่ใช้งานง่าย
+- [Phosphor Icons](https://phosphoricons.com/) สำหรับไอคอนสวย ๆ
 
-All other licenses can you found in the settings.
+ดูสัญญาอนุญาตอื่น ๆ ทั้งหมดได้ในการตั้งค่า
 
-## Useful links
+## ลิงก์ที่มีประโยชน์
 
 - [GitHub](https://github.com/LinwoodDev/Butterfly)
-- [Matrix](https://go.linwood.dev/matrix) (Recommended)
+- [Matrix](https://go.linwood.dev/matrix) (แนะนำ)
 - [Discord](https://go.linwood.dev/discord)

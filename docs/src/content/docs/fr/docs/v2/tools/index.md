@@ -2,14 +2,14 @@
 title: "Outils"
 ---
 
-Tools draw, edit, import, or arrange content on the canvas. View tools control how you work with it, while action tools run a command immediately.
+Les outils permettent de dessiner, modifier, importer ou organiser le contenu du canevas. Les outils d’affichage modifient la façon d’interagir avec le canevas. Les outils d’action exécutent immédiatement une commande.
 
-Use the sidebar to learn more about individual tools. For file workflows, see [Importing](../importing/) and [Exporting](../exporting/).
+Consultez la barre latérale pour en savoir plus sur chaque outil. Pour travailler avec des fichiers, consultez [Importer](../importing/) et [Exporter](../exporting/).
 
-Add a tool with the plus button. Drag toolbar tools to reorder them, and select one to use it. Select a configurable tool again to open its properties. Action tools run immediately when selected.
+Ajoutez un outil avec le bouton plus. Faites glisser les outils pour les réorganiser dans la barre et sélectionnez-en un pour l’utiliser. Sélectionnez à nouveau un outil configurable pour ouvrir ses propriétés. Les outils d’action s’exécutent dès leur sélection.
 
 Le nom de l'outil s'affichera sous forme d'info-bulle lors du survol de l'outil.
 
-## Temporary tools {#temporary-tools}
+## Outils temporaires {#temporary-tools}
 
-There can be only one temporary tool at a time. It appears on the left of the toolbar and will disappear when another tool is selected.
+Un seul outil temporaire peut être actif à la fois. Il apparaît à gauche de la barre d’outils et disparaît dès que vous sélectionnez un autre outil.

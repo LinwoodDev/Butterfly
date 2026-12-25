@@ -1,23 +1,23 @@
 ---
-title: Ruler tool
+title: Vonalzó
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 Kapcsolható eszköz]
 
-This is a special tool.
-You can't select it and it gets toggled if you click on it.
+Ez egy speciális eszköz.
+Nem jelölhető ki. Kattintással kapcsolhatja be és ki.
 
 :::
 
-Click the Ruler tool to show a ruler over the canvas; click it again to hide it. When the pointer is over the ruler, drawing input snaps to the nearer ruler edge. This makes it easier to draw a straight line with another drawing tool.
+Kattintson a vonalzóra, hogy megjelenjen a vásznon. Újabb kattintással elrejtheti. A vonalzó fölött a vonás a közelebbi élhez igazodik. Így más rajzeszközzel is könnyebb egyenes vonalat húzni.
 
-Drag the ruler to move it. Rotate it with a touch gesture or with the secondary mouse button while dragging. The angle control in the ruler's properties lets you enter an exact rotation. Rotation snaps near quarter turns to help align the ruler horizontally or vertically.
+Húzza a vonalzót a mozgatásához. Forgassa el érintéses kézmozdulattal, vagy húzza a másodlagos egérgombbal. A vonalzó tulajdonságainál pontosan megadhatja a forgatás szögét. A vonalzó minden negyedfordulat közelében vízszintes vagy függőleges helyzetbe ugrik.
 
-## Configuration
+## Beállítások
 
-| Property | Default         | Leírás                                                                    |
-| -------- | --------------- | ------------------------------------------------------------------------- |
-| Méret    | 100             | The ruler's height.                                       |
-| Háttér   | Nincs beállítva | Fill color of the ruler; uses the theme when unset.       |
-| Előtér   | Nincs beállítva | Color of the ruler marks; chosen for contrast when unset. |
-| Szög     | 0°              | Runtime angle control shown while the ruler is active.    |
+| Tulajdonság | Alapérték       | Leírás                                                                                          |
+| ----------- | --------------- | ----------------------------------------------------------------------------------------------- |
+| Méret       | 100             | A vonalzó magassága.                                                            |
+| Háttér      | Nincs beállítva | A vonalzó kitöltőszíne. Alapértelmezés szerint a témát követi.  |
+| Előtér      | Nincs beállítva | A beosztás színe. Alapértelmezés szerint kontrasztos színt kap. |
+| Szög        | 0°              | A szögbeállító a vonalzó használatakor látható.                                 |

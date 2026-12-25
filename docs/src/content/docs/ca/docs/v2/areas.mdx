@@ -6,51 +6,51 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 import {Monitor, Plus, TextT, Faders, Folder, Stack, SignOut, SignIn, Trash, Export, PlusCircle, Door, DotsThreeVertical} from "@phosphor-icons/react";
 import logo from '/public/img/logo.svg';
 
-## Introduction
+## Introducció
 
-![Area](area.png)
+![Àrea](area.png)
 
-Areas are a way to create sections of the canvas. Areas have many useful features, such as the ability to export only the contents of an area, as if it was a separate page. You can also "enter" an area, which restricts editing tools to the area, allowing you to safely work in the area without affecting anything outside of it.
+Les àrees permeten dividir el llenç en seccions. Les àrees tenen moltes funcions útils, com ara exportar només el contingut d’una àrea com si fos una pàgina independent. També pots «entrar» en una àrea per limitar-hi l’acció de les eines d’edició i treballar-hi sense alterar res del que hi ha a fora.
 
-## Creating Areas
+## Creació d’àrees
 
-With the [<Monitor className="inline-icon"/> Area tool](../tools/area) selected, draw a rectangle anywhere on the canvas to define a new area. If you do not have the Area tool on your toolbar, see [Customizing the Toolbar](../intro#customizing-the-toolbar).
+Amb l’[eina <Monitor className="inline-icon"/> Àrea](../tools/area) seleccionada, dibuixa un rectangle en qualsevol punt del llenç per definir una àrea nova. Si no tens l’eina Àrea a la barra d’eines, consulta [Personalització de la barra d’eines](../intro#customizing-the-toolbar).
 
-After creating an area, you can activate its features using the [Context Menu](#the-context-menu).
+Després de crear una àrea, pots accedir a les seves funcions des del [menú contextual](#the-context-menu).
 
-## The Context Menu \{#the-context-menu\}
+## Menú contextual \{#the-context-menu\}
 
 <Tabs syncKey="platform">
     <TabItem label="Desktop">
-    You can open the context menu by either right-clicking an area or using the <Monitor className="inline-icon"/> Area section of the Navigator on the left side of the screen.
+    Pots obrir el menú contextual fent clic amb el botó dret sobre una àrea o des de la secció <Monitor className="inline-icon"/> Àrea del navegador, a l’esquerra de la pantalla.
     </TabItem>
     <TabItem label="Tablet">
-    You can open the context menu by either long-tapping an area or using the <Monitor className="inline-icon"/> Area section of the Navigator on the left side of the screen.
+    Pots obrir el menú contextual mantenint premuda una àrea o des de la secció <Monitor className="inline-icon"/> Àrea del navegador, a l’esquerra de la pantalla.
     </TabItem>
     <TabItem label="Mobile">
-    You can open the context menu by either long-tapping an area or using the <Monitor className="inline-icon"/> Area section in the <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly menu.
+    Pots obrir el menú contextual mantenint premuda una àrea o des de la secció <Monitor className="inline-icon"/> Àrea del menú <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly.
     </TabItem>
 </Tabs>
 
-The context menu has the following options:
+El menú contextual ofereix les opcions següents:
 
-- <TextT className="inline-icon"/> `Rename` - Change the name of the area.
-- <SignIn className="inline-icon"/> `Enter the area` - Activate the area, restricting edits to only the contents contained in the area. After entering an area, select this option again to exit it.
-- <Trash className="inline-icon"/> `Delete` - Delete the area. This does **not** delete the content within the area.
-- <Faders className="inline-icon"/> `Properties` - Change the dimensions of the area.
-- <Folder className="inline-icon"/> `Change collection` - Change which [collection](../tools/collection) the area belongs to.
-- <Stack className="inline-icon"/> `Convert to layer` - Move the contents of the area to a new [layer](../layers).
-- <Export className="inline-icon"/> `Export` - Export the content of the selected area. See [Exporting](../exporting/) for other output formats.
-- <PlusCircle className="inline-icon"/> `Add to pack` - Add the area to a [pack](../pack).
+- <TextT className="inline-icon"/> `Rename` - Canvia el nom de l’àrea.
+- <SignIn className="inline-icon"/> `Enter the area` - Activa l’àrea i limita l’edició al contingut que hi ha a dins. Un cop dins d’una àrea, torna a seleccionar aquesta opció per sortir-ne.
+- <Trash className="inline-icon"/> `Delete` - Suprimeix l’àrea. Aquesta acció **no** suprimeix el contingut de l’àrea.
+- <Faders className="inline-icon"/> `Properties` - Canvia les dimensions de l’àrea.
+- <Folder className="inline-icon"/> `Change collection` - Canvia la [col·lecció](../tools/collection) a la qual pertany l’àrea.
+- <Stack className="inline-icon"/> `Convert to layer` - Mou el contingut de l’àrea a una [capa](../layers) nova.
+- <Export className="inline-icon"/> `Export` - Exporta el contingut de l’àrea seleccionada. Per a altres formats de sortida, consulta [Exportació](../exporting/).
+- <PlusCircle className="inline-icon"/> `Add to pack` - Afegeix l’àrea a un [paquet](../pack).
 
-## Exiting an Area
+## Sortir d’una àrea
 
-After entering an area, you can leave it by doing any of the following:
+Quan siguis dins d’una àrea, en pots sortir de qualsevol d’aquestes maneres:
 
-- Tap the <SignOut className="inline-icon"/> button in the app bar.
-- Tap the <SignOut className="inline-icon"/> button in the <Monitor className="inline-icon"/> Area section of the Navigator.
-- Select the <Monitor className="inline-icon"/> Area tool, open the context menu, and then tap <SignOut className="inline-icon"/> Exit the Area.
+- Toca el botó <SignOut className="inline-icon"/> de la barra de l’aplicació.
+- Toca el botó <SignOut className="inline-icon"/> de la secció <Monitor className="inline-icon"/> Àrea del navegador.
+- Selecciona l’eina <Monitor className="inline-icon"/> Àrea, obre el menú contextual i toca <SignOut className="inline-icon"/> Surt de l’àrea.
 
-## Configuring the Area Tool
+## Configuració de l’eina d’àrea
 
-You can configure the Area tool by selecting the <Monitor className="inline-icon"/> Area tool in the toolbar and then clicking it again. See [Area Tool: Configuration](../tools/area#configuration) for more information.
+Per configurar l’eina Àrea, selecciona l’eina <Monitor className="inline-icon"/> Àrea a la barra d’eines i torna-hi a fer clic. Per a més informació, consulta [Eina Àrea: configuració](../tools/area#configuration).

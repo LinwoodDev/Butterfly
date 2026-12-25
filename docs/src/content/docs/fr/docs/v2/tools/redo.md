@@ -1,13 +1,13 @@
 ---
-title: Redo tool
+title: Outil «Refaire»
 ---
 
-:::note[⚡ Action tool]
+:::note[⚡ Outil d’action]
 
-This is a special action tool.
-It can't be selected and will run the action immediately when you click on it.
+Cet outil spécial déclenche une action.
+Un clic déclenche aussitôt l’action sans sélectionner l’outil.
 
 :::
 
-When clicking on this tool you can redo your last action.
+Cliquez sur cet outil pour rétablir la dernière action annulée.
 Voir [l'outil d'annulation](../undo) pour annuler la dernière action.

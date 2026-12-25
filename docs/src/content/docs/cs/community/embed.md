@@ -2,8 +2,8 @@
 title: Vložit
 ---
 
-Embedding is a simple way to include the app in your website.
-Add the following code to your website:
+Vložením aplikaci snadno přidáte na svůj web.
+Přidejte na web následující kód:
 
 ```html
 <iframe
@@ -17,38 +17,34 @@ Add the following code to your website:
 
 ## Možnosti
 
-| Možnost    | Typ                                                                                                | Výchozí | Popis                                                                                                                                                                       |
-| ---------- | -------------------------------------------------------------------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| uložit     | Boolean (true, false)                                                           | true    | Enable save. If disabled, only an exit button will be shown                                                                                                 |
-| editable   | Boolean (true, false)                                                           | true    | Enable editing. If disabled, the document will be read-only                                                                                                 |
-| fullScreen | String (enabled, layoutOnly, startInLayout, forced, disabled)                   | enabled | Configure full-screen behavior. Embeds never enter browser or system full screen automatically                                                              |
-| jazyk      | Řetězec (..., systém, uživatel) | user    | Language of the document. If system, the language will be detected from the browser. If user, the language will set to the users preference |
-| fileName   | String                                                                                             |         | Display this file name in the embed title. It is visual only and does not change the document metadata                                                      |
+| Možnost    | Typ                                                                                           | Výchozí | Popis                                                                                                                                                     |
+| ---------- | --------------------------------------------------------------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| save       | Boolean (true, false)                                                      | true    | Povolit ukládání. Po vypnutí se zobrazí jen tlačítko pro ukončení.                                                        |
+| editable   | Boolean (true, false)                                                      | true    | Povolit úpravy. Po vypnutí bude dokument jen pro čtení.                                                                   |
+| fullScreen | String (enabled, layoutOnly, startInLayout, forced, disabled)              | enabled | Nastavení režimu celé obrazovky. Vložený editor nikdy automaticky nezapne režim celé obrazovky prohlížeče ani systému.    |
+| language   | String (..., system, user) | user    | Jazyk dokumentu. Hodnota system převezme jazyk prohlížeče. Hodnota user použije jazyk zvolený uživatelem. |
+| fileName   | String                                                                                        |         | Zobrazí název souboru v záhlaví vloženého editoru. Jde jen o zobrazení, metadata dokumentu zůstávají beze změny.          |
 
-### Full-screen modes
+### Režimy celé obrazovky
 
-| Hodnota       | Initial layout | Toggle | Browser/system full screen |
-| ------------- | -------------- | ------ | -------------------------- |
-| enabled       | Normální       | Ano    | When enabled by the user   |
-| layoutOnly    | Normální       | Ano    | Nikdy                      |
-| startInLayout | Celá obrazovka | Ano    | Nikdy                      |
-| forced        | Celá obrazovka | Ne     | Nikdy                      |
-| disabled      | Normální       | Ne     | Nikdy                      |
+| Hodnota       | Počáteční rozložení | Přepínač | Celá obrazovka prohlížeče nebo systému |
+| ------------- | ------------------- | -------- | -------------------------------------- |
+| enabled       | Normální            | Ano      | Když uživatel funkci zapne             |
+| layoutOnly    | Normální            | Ano      | Nikdy                                  |
+| startInLayout | Celá obrazovka      | Ano      | Nikdy                                  |
+| forced        | Celá obrazovka      | Ne       | Nikdy                                  |
+| disabled      | Normální            | Ne       | Nikdy                                  |
 
-## Messaging
+## Zasílání zpráv
 
-The embed uses browser `postMessage` events. Only the direct parent window can
-send commands. Butterfly pins the parent's HTTP(S) origin from the referrer or,
-when the referrer is unavailable, the first parent message. With no referrer,
-send a command such as `getViewState` before expecting automatic notifications.
-Messages from other windows, changed parent origins, and opaque origins are
-ignored. Send messages to the iframe with
-`iframe.contentWindow.postMessage({ type, message }, origin)`. Butterfly sends
-messages back to the parent window with the same shape:
-`{ type: string, message?: unknown }`.
+Vložený editor používá události `postMessage` v prohlížeči. Příkazy může posílat jen bezprostředně nadřazené okno. Butterfly určí a zafixuje původ HTTP(S) nadřazeného okna podle odkazující adresy, případně podle prvního rozpoznaného příkazu z tohoto okna, pokud adresa HTTP(S) chybí.
+Zprávy z jiných oken nebo se změněným původem se ignorují.
 
-See the [embedding example](/community/embed-example/) for a live page that sends
-messages to the iframe and listens for messages from it.
+Pokud prohlížeč adresu neuvádí, po načtení editoru zapněte oznámení odesláním příkazu jako `getViewState`. Panel Joplin načtený ze souboru může mít i neprůhledný původ označený `"null"`. Butterfly ho přijme jen tehdy, pokud není zafixován původ HTTP(S). Odpovědi včetně dat dokumentu pak míří do bezprostředně nadřazeného okna s cílovým původem `*`, protože prohlížeč neumí neprůhledný původ adresovat jménem.
+
+Zprávy do iframe posílejte pomocí `iframe.contentWindow.postMessage({ type, message }, origin)`. Butterfly odpovídá nadřazenému oknu zprávou ve stejném formátu: `{ type: string, message?: unknown }`.
+
+V [ukázce vložení](/community/embed-example/) uvidíte stránku, která posílá zprávy do iframe a naslouchá jeho odpovědím.
 
 ```html
 <iframe
@@ -135,15 +131,13 @@ messages to the iframe and listens for messages from it.
 </script>
 ```
 
-To load document bytes into the embed, send an array of byte values:
+Pro načtení dokumentu do vloženého editoru pošlete pole bajtů:
 
 ```javascript
 sendToButterfly('setData', documentBytes);
 ```
 
-The view is separate from the document bytes. To save and restore the same
-camera view, request `getViewState` and store its response with the bytes. Pass
-both to `setData` when loading the document:
+Pohled je oddělený od bajtů dokumentu. Pro uložení a obnovení pohledu kamery zavolejte `getViewState` a uložte odpověď spolu s bajty. Při načítání dokumentu předejte obojí metodě `setData`:
 
 ```javascript
 // Use the message from the getViewState response, or a stored viewChange event.
@@ -153,12 +147,9 @@ sendToButterfly('setData', {
 });
 ```
 
-Sending both in one `setData` message applies the view after the replacement
-document loads. To move the current embed without replacing its document, use
-`setViewState` instead.
+Odesláním obojího v jedné zprávě `setData` použijete pohled po načtení nového dokumentu. K posunu vloženého pohledu bez nahrazení dokumentu použijte `setViewState`.
 
-To replace the current document with a new blank document without reloading the
-iframe, send either of these messages:
+Chcete-li aktuální dokument nahradit prázdným bez opětovného načtení iframe, pošlete jednu z těchto zpráv:
 
 ```javascript
 sendToButterfly('reset');
@@ -168,141 +159,133 @@ sendToButterfly('setData', null);
 
 ## Události
 
-Listen for events with `window.addEventListener('message', ...)`.
+Událostem naslouchejte pomocí `window.addEventListener('message', ...)`.
 
-### uložit
+### save
 
-> The `save` event is emitted when the user clicks the save button.
-
-Parametry:
-
-- `message` (Type `List<int>`): The data of the document.
-
-### ukončit
-
-> The `exit` event is emitted when the user clicks the exit button.
+> Událost `save` se vyvolá po kliknutí na tlačítko pro uložení.
 
 Parametry:
 
-- `message` (Type `List<int>`): The data of the document.
+- `message` (typ `List<int>`): data dokumentu.
+
+### exit
+
+> Událost `exit` se vyvolá po kliknutí na tlačítko pro ukončení.
+
+Parametry:
+
+- `message` (typ `List<int>`): data dokumentu.
 
 ### change
 
-> The `change` event is emitted when the user changes the document.
+> Událost `change` se vyvolá, když uživatel změní dokument.
 
 Parametry:
 
-- `message` (Type `List<int>`): The data of the document.
+- `message` (typ `List<int>`): data dokumentu.
 
 ### viewChange
 
-> The `viewChange` event is emitted after the camera position, zoom, or rotation changes. Events are debounced while the view is moving.
+> Událost `viewChange` se vyvolá po změně polohy, přiblížení nebo otočení kamery. Při pohybu se události seskupují a odesílají po krátké prodlevě.
 
 Parametry:
 
-- `message` (Type `Object`): `{ x, y, zoom, rotation }` for the current view.
+- `message` (typ `Object`): `{ x, y, zoom, rotation }` pro aktuální pohled.
 
 ## Metody
 
-Call methods with `iframe.contentWindow.postMessage(...)`. Methods that return
-data send another message back with the same `type`.
+Metody volejte pomocí `iframe.contentWindow.postMessage(...)`. Metody vracející data odpoví další zprávou se stejnou hodnotou `type`.
 
 ### getData
 
-> The `getData` method returns the data of the document.
+> Metoda `getData` vrací data dokumentu.
 
-No parameters.
-Returns: `List<int>`
+Bez parametrů.
+Vrací: `List<int>`
 
 ### getViewState
 
-> The `getViewState` method returns the current camera view.
+> Metoda `getViewState` vrací aktuální pohled kamery.
 
-No parameters.
-Returns: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
-`x` and `y` are document coordinates of the view origin, `zoom` is a scale
-between `0.1` and `10`, and `rotation` is in radians.
+Bez parametrů.
+Vrací: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
+`x` a `y` jsou souřadnice počátku pohledu v dokumentu, `zoom` je měřítko od `0.1` do `10` a `rotation` je v radiánech.
 
 ### setViewState
 
-> The `setViewState` method moves the current camera without changing the document.
+> Metoda `setViewState` posune kameru bez změny dokumentu.
 
 Parametry:
 
-- `viewState` (Type `Object`): `{ x, y, zoom, rotation }`. All fields are required and must be finite numbers. Zoom must be between `0.1` and `10`.
+- `viewState` (typ `Object`): `{ x, y, zoom, rotation }`. Všechna pole jsou povinná a musí obsahovat konečná čísla. Přiblížení musí být v rozmezí `0.1` až `10`.
 
 ### getThumbnail
 
-> The `getThumbnail` method returns the document's captured thumbnail without rendering the canvas.
+> Metoda `getThumbnail` vrací zachycenou miniaturu dokumentu bez vykreslení plátna.
 
-Pass `"png"` or `{ format: "png" }` to receive a Base64 encoded PNG. Pass
-`"svg"` or `{ format: "svg" }` to receive an SVG containing the captured PNG.
-The SVG is a raster image wrapper, not a vector rendering. If the document has
-no captured thumbnail, the response is `null`. Use `render` or `renderSVG` to
-export the current canvas view instead.
+Předáním `"png"` nebo `{ format: "png" }` získáte PNG kódované v Base64. Předáním `"svg"` nebo `{ format: "svg" }` získáte SVG obsahující zachycené PNG.
+SVG obsahuje rastrový obrázek bez převodu na vektorovou grafiku. Pokud dokument nemá zachycenou miniaturu, odpověď je `null`. Pro export aktuálního pohledu na plátno použijte `render` nebo `renderSVG`.
 
-Returns: `String | null`
+Vrací: `String | null`
 
 ### setData
 
-> The `setData` method replaces the document, or creates a new blank document when passed `null`.
+> Metoda `setData` nahradí dokument nebo při předání `null` vytvoří nový prázdný dokument.
 
 Parametry:
 
-- `data` (Type `List<int> | { data: List<int>, viewState?: Object } | null`): The document bytes, an object containing the bytes and an optional camera view, or `null` to reset it. Invalid view states return an `error` message and leave the current document in place.
+- `data` (typ `List<int> | { data: List<int>, viewState?: Object } | null`): bajty dokumentu, objekt s bajty a volitelným pohledem kamery nebo `null` pro obnovení výchozího stavu. Neplatný stav pohledu vrátí zprávu `error` a ponechá dokument beze změny.
 
 ### reset
 
-> The `reset` method replaces the current document with a new blank document.
+> Metoda `reset` nahradí aktuální dokument novým prázdným dokumentem.
 
-No parameters.
+Bez parametrů.
 
 ### render
 
-> The `render` method renders the document to a png image.
+> Metoda `render` vykreslí dokument jako obrázek PNG.
 
-All parameters are optional. With no camera or size parameters, Butterfly
-exports the current visible canvas view. To export from the document origin,
-set `x: 0`, `y: 0`, `scale: 1`, and `rotation: 0` together with the desired
-output size.
+Všechny parametry jsou volitelné. Bez parametrů kamery a rozměrů Butterfly exportuje právě viditelnou část plátna. Pro export od počátku dokumentu nastavte `x: 0`, `y: 0`, `scale: 1` a `rotation: 0` spolu s požadovanými rozměry.
 
-Padding expands the output dimensions: the final width is `width + left + right`
-and the final height is `height + top + bottom`.
+Odsazení zvětší výstupní rozměry. Výsledná šířka je `width + left + right` a výška `height + top + bottom`.
+
+U `render` i `renderSVG` předávejte pro nastavení kamery, rozměry a odsazení konečná čísla. Šířka, výška a měřítko musí být větší než nula.
+Neplatné volby nebo neúspěšné vykreslení vrátí událost `error`. Pole `message.method` označuje příkaz a `message.message` popisuje problém.
 
 Parametry:
 
-| Parameter          | Typ       | Výchozí                 | Popis                                                                                       |
-| ------------------ | --------- | ----------------------- | ------------------------------------------------------------------------------------------- |
-| `x`                | `Number`  | Current view x          | Document x position of the exported view.                                   |
-| `y`                | `Number`  | Current view y          | Document y position of the exported view.                                   |
-| `width`            | `Number`  | Current viewport width  | Output width in pixels.                                                     |
-| `height`           | `Number`  | Current viewport height | Output height in pixels.                                                    |
-| `scale`            | `Number`  | Current zoom            | Camera zoom used for the export.                                            |
-| `rotation`         | `Number`  | Current rotation        | Camera rotation in radians.                                                 |
-| `padding`          | `Object`  | All sides `0`           | Extra output pixels added with `top`, `right`, `bottom`, and `left` fields. |
-| `renderBackground` | `Boolean` | `true`                  | Whether to include the document background.                                 |
+| Parametr           | Typ       | Výchozí                          | Popis                                                                               |
+| ------------------ | --------- | -------------------------------- | ----------------------------------------------------------------------------------- |
+| `x`                | `Number`  | Aktuální souřadnice x pohledu    | Souřadnice x exportovaného pohledu v dokumentu.                     |
+| `y`                | `Number`  | Aktuální souřadnice y pohledu    | Souřadnice y exportovaného pohledu v dokumentu.                     |
+| `width`            | `Number`  | Aktuální šířka zobrazené oblasti | Výstupní šířka v pixelech.                                          |
+| `height`           | `Number`  | Aktuální výška zobrazené oblasti | Výstupní výška v pixelech.                                          |
+| `scale`            | `Number`  | Aktuální přiblížení              | Přiblížení kamery při exportu.                                      |
+| `rotation`         | `Number`  | Aktuální otočení                 | Otočení kamery v radiánech.                                         |
+| `padding`          | `Object`  | Všechny strany `0`               | Pixely navíc přidané pomocí polí `top`, `right`, `bottom` a `left`. |
+| `renderBackground` | `Boolean` | `true`                           | Zda zahrnout pozadí dokumentu.                                      |
 
-Returns: `String` (Base64 encoded image)
+Vrací: `String` (obrázek kódovaný v Base64)
 
 ### renderSVG
 
-> The `renderSVG` method renders the document to a svg image.
+> Metoda `renderSVG` vykreslí dokument jako obrázek SVG.
 
-It accepts the same optional view parameters as `render`. Omitting them exports
-the current visible canvas view; explicitly setting an identity camera exports
-from the document origin.
+Přijímá stejné volitelné parametry pohledu jako `render`. Bez nich se exportuje viditelná část plátna. Výslovné nastavení jednotkové transformace kamery zahájí export od počátku dokumentu.
 
 Parametry:
 
-| Parameter          | Typ       | Výchozí                 | Popis                                                                                       |
-| ------------------ | --------- | ----------------------- | ------------------------------------------------------------------------------------------- |
-| `x`                | `Number`  | Current view x          | Document x position of the exported view.                                   |
-| `y`                | `Number`  | Current view y          | Document y position of the exported view.                                   |
-| `width`            | `Number`  | Current viewport width  | Output width in pixels.                                                     |
-| `height`           | `Number`  | Current viewport height | Output height in pixels.                                                    |
-| `scale`            | `Number`  | Current zoom            | Camera zoom used for the export.                                            |
-| `rotation`         | `Number`  | Current rotation        | Camera rotation in radians.                                                 |
-| `padding`          | `Object`  | All sides `0`           | Extra output pixels added with `top`, `right`, `bottom`, and `left` fields. |
-| `renderBackground` | `Boolean` | `true`                  | Whether to include the document background.                                 |
+| Parametr           | Typ       | Výchozí                          | Popis                                                                               |
+| ------------------ | --------- | -------------------------------- | ----------------------------------------------------------------------------------- |
+| `x`                | `Number`  | Aktuální souřadnice x pohledu    | Souřadnice x exportovaného pohledu v dokumentu.                     |
+| `y`                | `Number`  | Aktuální souřadnice y pohledu    | Souřadnice y exportovaného pohledu v dokumentu.                     |
+| `width`            | `Number`  | Aktuální šířka zobrazené oblasti | Výstupní šířka v pixelech.                                          |
+| `height`           | `Number`  | Aktuální výška zobrazené oblasti | Výstupní výška v pixelech.                                          |
+| `scale`            | `Number`  | Aktuální přiblížení              | Přiblížení kamery při exportu.                                      |
+| `rotation`         | `Number`  | Aktuální otočení                 | Otočení kamery v radiánech.                                         |
+| `padding`          | `Object`  | Všechny strany `0`               | Pixely navíc přidané pomocí polí `top`, `right`, `bottom` a `left`. |
+| `renderBackground` | `Boolean` | `true`                           | Zda zahrnout pozadí dokumentu.                                      |
 
-Returns: `String` (SVG)
+Vrací: `String` (SVG)

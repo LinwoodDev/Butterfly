@@ -2,210 +2,204 @@
 title: 快捷键
 ---
 
-Shortcuts are a way to map specific inputs to an action that influences the editor.
+快捷操作可将特定输入方式绑定到编辑器中的操作。
 
-## Configure shortcuts {#configure}
+## 配置快捷键 {#configure}
 
-To begin, go to `Settings` → `Inputs` and then select the input method you want to configure, such
-as `Mouse`, `Touch`, `Keyboard` or `Stylus`. You will be presented with a list of configurable inputs
-and the actions they are currently mapped to.
+首先打开`设置` → `输入`，选择要配置的输入方式，例如`鼠标`、`触摸`、`键盘`或`手写笔`。列表中会显示可配置的输入方式及其当前绑定的操作。
 
-These actions are divided into [tool activators](#tool-activators)
-and [document actions](#document-actions).
+这些操作分为[工具激活方式](#tool-activators)和[文档操作](#document-actions)。
 
-**Note:** Assigning a double- or triple-tap shortcut buffers normal pointer input
-for the corresponding mouse button, touch input, or stylus input. A short single
-tap is released after a 500 ms wait following release. Moving more than 18 logical
-pixels from the initial position releases the buffered input immediately, so
-drawing does not have to wait for the tap timeout. Set both shortcuts for that
-input to `None` to remove this buffering. Keyboard hold shortcuts and two- or
-three-finger tap shortcuts do not enable it.
+**注意：** 设置双击或三击快捷操作后，系统会暂时缓存相应鼠标按键、触摸或手写笔的常规指针输入。短按一次时，系统会在松开 500 毫秒后处理该输入。一旦移动距离超过起始位置 18 个逻辑像素，系统就会立即处理缓存的输入，绘图时无需等待。将该输入方式的两项快捷操作均设为`无`即可取消缓存。长按键盘按键、双指轻点或三指轻点的快捷操作不会启用此缓存。
 
-## Tool activators {#tool-activators}
+## 工具激活方式 {#tool-activators}
 
-You can customize your controls by changing which tools your inputs map to.
+更改各输入方式对应的工具，即可自定义操作方式。
 
-**Note:** Tool activators will be ignored while certain tools are selected, such as the Select tool,
-the Label tool, and the Area tool.
+**注意：** 选中选择、标签或区域等工具时，工具激活操作会被忽略。
 
-- `None`: Nothing will happen when using this input.
-- `Active Tool`: The input will act as the currently selected tool on the toolbar.
-- `Hand Tool`: The input will use the hand tool as a [temporary tool](../tools#temporary-tools),
-  allowing you to move around the canvas.
-- `Presets`: Choose a tool preset from a core or user pack to use as a
-  [temporary tool](../tools#temporary-tools), independently of the toolbar. Shortcut labels show the tool name followed by the pack name. Settings
-  store only the pack and preset path, so updates to the preset also apply to the input.
-- `Specific Tool on Toolbar`: The input will use the specified tool on the toolbar as
-  a [temporary tool](../tools#temporary-tools), based on the position you specify. Positions are
-  counted
-  starting from the left, so if you specify position `1`, the first tool on the left will be
-  selected. See the screenshot below for an example of how position numbers are counted. For
-  information about how to reorder your tools,
-  see [Customizing the Toolbar](../intro/#customizing-the-toolbar).
+- `无`：不执行任何操作。
+- `当前工具`：使用工具栏中当前选中的工具。
+- `手形工具`：将手形工具用作[临时工具](../tools#temporary-tools)，以便在画布上平移。
+- `预设`：从内置或用户资源包中选择工具预设作为[临时工具](../tools#temporary-tools)，不受工具栏限制。快捷操作标签先显示工具名称，再显示资源包名称。设置只保存资源包和预设的路径，因此更新预设也会影响对应的输入方式。
+- `工具栏中的指定工具`：将工具栏上指定位置的工具用作[临时工具](../tools#temporary-tools)。位置从左起算。例如，位置 `1` 对应最左侧的工具。下方截图展示了工具位置的编号方式。要调整工具顺序，请参阅[自定义工具栏](../intro/#customizing-the-toolbar)。
 
 ![工具栏编号](toolbar_numbered.png)
 
-## Document actions {#document-actions}
+## 文档操作 {#document-actions}
 
-- `None`: Nothing happens
-- `Long press`: Opens the [Context menu](../context_menu)
-- `Search`: Searches the document for pages and tools
-- `Undo`: Triggers the [Undo tool](../tools/undo)
-- `Redo`: Triggers the [Redo tool](../tools/redo)
-- `Background`: Opens the [Background dialog](../background)
-- `Save`: Saves the document state
-- `Change path`: Changes where the document is stored relative to the `Documents` folder
-  in [Data directory](../storage/#data-directory).
-- `Zoom in`: Zooms into the canvas at the current position. See [Camera](../utilities/#camera).
-- `Zoom out`: Zooms out of the canvas at the current position. See [Camera](../utilities/#camera).
-- `Rotate left`: Rotates the canvas counter-clockwise. See [Camera](../utilities/#camera).
-- `Rotate right`: Rotates the canvas clockwise. See [Camera](../utilities/#camera).
-- `Full screen`: Toggles [Full screen](../tools/full_screen)
-- `Hide UI`: Hides everything except the canvas. To leave this view, click the `Exit` button on the
-  bottom right.
-- `Next page`: Navigates to the next [page](../pages)
-- `Previous page`: Navigates to the previous [page](../pages)
-- `Select all`: Selects all elements on the canvas
-- `Paste`: Pastes the clipboard
-- `Tool 1-10`: Switches the active tool to the specified toolbar position
+- `无`：不执行任何操作。
+- `长按`：打开[上下文菜单](../context_menu)。
+- `搜索`：在文档中搜索页面和工具。
+- `撤销`：触发[撤销工具](../tools/undo)。
+- `重做`：触发[重做工具](../tools/redo)。
+- `背景`：打开[背景对话框](../background)。
+- `保存`：保存当前文档状态。
+- `更改路径`：更改文档相对于[数据目录](../storage/#data-directory)下 `Documents` 文件夹的存储位置。
+- `放大`：在当前位置放大画布。请参阅[相机](../utilities/#camera)。
+- `缩小`：在当前位置缩小画布。请参阅[相机](../utilities/#camera)。
+- `向左旋转`：逆时针旋转画布。请参阅[相机](../utilities/#camera)。
+- `向右旋转`：顺时针旋转画布。请参阅[相机](../utilities/#camera)。
+- `全屏`：切换[全屏模式](../tools/full_screen)。
+- `隐藏界面`：只显示画布。点击右下角的`退出`按钮可离开此视图。
+- `下一页`：转到下一[页](../pages)。
+- `上一页`：转到上一[页](../pages)。
+- `全选`：选中画布上的所有元素。
+- `粘贴`：粘贴剪贴板内容。
+- `工具 1–10`：切换到工具栏指定位置的工具。
 
-The canvas rotation and zoom step can be changed in `Settings` → `Behaviours`.
+可在`设置` → `行为`中更改画布旋转和缩放的步长。
 
 ---
 
 ## 鼠标
 
-### Mouse configurations
+### 鼠标设置
 
-|      属性 | 默认设置 | 描述                      |
-| ------: | :--: | :---------------------- |
-| 绘制时隐藏光标 | true | 当您绘制时隐藏鼠标指针，所以它不覆盖您的笔划。 |
+|      属性 | 默认设置 | 描述                |
+| ------: | :--: | :---------------- |
+| 绘制时隐藏光标 | true | 绘图时隐藏鼠标指针，以免遮挡笔画。 |
 
-### Mouse shortcuts
+### 鼠标快捷操作
 
-**Tool activators**:
+**工具激活方式**:
 
-- `Left`: When holding the left mouse button. Defaults to `Active Tool`
-- `Middle`: When holding the mouse wheel. Defaults to `Hand Tool`
-- `Right`: When holding the right mouse button. Defaults to `Toolbar Position 2`
-- `Back`: When clicking 4th mouse button at the side of some mice.
-- `Forward`: When clicking 5th mouse button at the side of some mice.
+- `左键`：按住鼠标左键时。默认为`当前工具`。
+- `中键`：按住鼠标滚轮时。默认为`手形工具`。
+- `右键`：按住鼠标右键时。默认为`工具栏位置 2`。
+- `后退`：点击某些鼠标侧面的第 4 个按键时。
+- `前进`：点击某些鼠标侧面的第 5 个按键时。
 
-**Document actions**:
+**文档操作**:
 
-_By default, the mouse document actions are all set to `None`._
+_鼠标的所有文档操作默认均设为`无`。_
 
-- `Double Left`: A double click on the left mouse button
-- `Triple Left`: A triple click on the left mouse button
-- `Double Middle`: A double click on the mouse wheel
-- `Triple Middle`: A triple click on the mouse wheel
-- `Double Right`: A double click on the right mouse button
-- `Triple Right`: A triple click on the right mouse button
-- `Double Back`: A double click on the 4th mouse button at the side of some mice
-- `Triple Back`: A triple click on the 4th mouse button at the side of some mice
-- `Double Forward`: A double click on the 5th mouse button at the side of some mice
-- `Triple Forward`: A triple click on the 5th mouse button at the side of some mice
+- `双击左键`：连续点击鼠标左键两次。
+- `三击左键`：连续点击鼠标左键三次。
+- `双击中键`：连续点击鼠标滚轮两次。
+- `三击中键`：连续点击鼠标滚轮三次。
+- `双击右键`：连续点击鼠标右键两次。
+- `三击右键`：连续点击鼠标右键三次。
+- `双击后退`：连续点击鼠标侧面的第 4 个按键两次。
+- `三击后退`：连续点击鼠标侧面的第 4 个按键三次。
+- `双击前进`：连续点击鼠标侧面的第 5 个按键两次。
+- `三击前进`：连续点击鼠标侧面的第 5 个按键三次。
 
 ## 触摸
 
-### Touch configurations
+### 触控设置
 
-|   属性 | 默认设置 | 描述                                                                                                          |
-| ---: | :--: | :---------------------------------------------------------------------------------------------------------- |
-| 输入手势 | true | Lets you move and zoom the canvas with touch gestures, even while drawing tool is selected. |
-| 手势移动 | true | 让多点触摸手势移动画布，而不是与笔记内容交互。                                                                                     |
+|   属性 | 默认设置 | 描述                       |
+| ---: | :--: | :----------------------- |
+| 输入手势 | true | 即使选中绘图工具，也可用触摸手势移动和缩放画布。 |
+| 手势移动 | true | 让多点触摸手势移动画布，而不是与笔记内容交互。  |
 
-### Touch shortcuts
+### 触控快捷操作
 
-**Tool activators**:
+**工具激活方式**:
 
-- `Touch`: When touching the screen. Defaults to `Active Tool`
+- `触摸`：触摸屏幕时。默认为`当前工具`。
 
-**Document actions**:
+**文档操作**:
 
-_By default, the touch document actions are all set to `None`._
+_所有触摸文档操作默认均设为`无`。_
 
-- `Double press action`: A double-tap
-- `Triple press action`: A triple-tap
-- `Two finger tap`: A simultaneous two-finger tap
-- `Three finger tap`: A simultaneous three-finger tap
+- `双击操作`：连续轻点两次。
+- `三击操作`：连续轻点三次。
+- `双指轻点`：用两根手指同时轻点。
+- `三指轻点`：用三根手指同时轻点。
 
-## Keyboard {#keyboard}
+## 键盘 {#keyboard}
 
-Keyboard actions are divided into the categories hold shortcuts
-for **tool activators**, general and project
-for **document actions**.
+在**设置 → 输入 → 键盘**中，通过**按住快捷键**设置工具激活方式，通过**常规**和**项目**设置文档操作，通过**标签**设置[标签格式](#editing-a-label)。
 
-### Hold shortcuts
+选择操作，然后按下新的组合键。如果其他操作已使用此组合键，请先修改该操作的快捷键。点击重置按钮可恢复默认快捷键。如果更新后的新默认快捷键与已保存的自定义快捷键冲突，自定义快捷键仍然有效。键盘设置会显示两个冲突的操作。
 
-_There is no default configuration. You may add any key mappings
-to **tool activators**._
+### 按住快捷键
+
+_没有默认配置。您可以为**工具激活方式**绑定任意按键。_
 
 ### 常规
 
 - `Ctrl` + `N`: 新建文件
 - `Ctrl` + `Shift` + `N`: 模板中的新文件
-- `Ctrl` + `E`：导出文件
-- `Ctrl` + `Shift` + `E`: Export file (text based)
-- `Ctrl` + `Alt` + `Shift` + `E`: Export file as image
-- `Ctrl` + `Shift` + `P`: Export file as PDF
-- `Ctrl` + `Alt` + `E`: Export file as SVG
+- `Ctrl` + `Shift` + `S`: 导出
+- `Ctrl` + `Shift` + `E`: 导出为文本
+- `Ctrl` + `Alt` + `Shift` + `E`: 导出为图像
+- `Ctrl` + `Shift` + `P`: 导出为 PDF
+- `Ctrl` + `Alt` + `E`: 导出为 SVG
 - `Ctrl` + `Alt` + `P`: 打开包
 - `Ctrl` + `Alt` + `S`: 打开设置
-- `Escape`: Escape
+- `Escape`：退出
 
 ### 项目
 
-- `Ctrl` + `K`: Open search
+- `Ctrl` + `K`：打开搜索
 - `Ctrl` + `Z`: 撤销
-- `Ctrl` + `Y`: Redo
-- `Ctrl` + `B`: 打开背景对话框
+- `Ctrl` + `Y`：重做
+- `Ctrl` + `Shift` + `B`：打开背景对话框
 - `Ctrl` + `S`: 保存
 - `Alt` + `S`: 更改路径
-- `Ctrl` + `+`: 缩放
-- `Ctrl` + `-`：缩放
-- `Ctrl` + `Shift` + `Left`: Rotate canvas left
-- `Ctrl` + `Shift` + `Right`: Rotate canvas right
-- Hold `Shift` + `Space` and drag with a mouse or stylus: Rotate around the center of the canvas (configurable under Settings → Inputs → Keyboard → Project)
-- `F11`: Full screen
-- `F12`: Hide UI
-- `Arrow Right`: Next slide in presentation
-- `Arrow Left`: Previous slide in presentation
-- `Page Down`: Next page
-- `Page Up`: Previous page
-- `Ctrl` + `Space`: Pause presentation
-- `Ctrl` + `A`: Select all
-- `Ctrl` + `V`: Pastes the clipboard
+- `Ctrl` + `+`: 放大
+- `Ctrl` + `-`: 缩小
+- `Ctrl` + `Shift` + `Left`: 向左旋转
+- `Ctrl` + `Shift` + `Right`: 向右旋转
+- 按住 `Shift` + `空格键` 并用鼠标或手写笔拖动，可绕画布中心旋转（可在设置 → 输入 → 键盘 → 项目中配置）。
+- `F11`: 全屏
+- `F12`: 隐藏界面
+- `Arrow Right`: 下一张幻灯片
+- `Arrow Left`: 上一张幻灯片
+- `Page Down`: 下一页
+- `Page Up`: 上一页
+- `Ctrl` + `Space`: 暂停演示记录
+- `Ctrl` + `A`: 选择所有
+- `Ctrl` + `V`: 粘贴
 - `Ctrl` + (`1` - `0`): 切换到工具
 
-## Stylus
+### 编辑标签
 
-### Stylus configurations
+编辑标签时可使用以下快捷键。在 macOS 和 iOS 上，使用标签的默认快捷键时，也可以用 `Command` 替代 `Ctrl`。
 
-|                属性 |              Values              | 描述                                                                                                                                      |
-| ----------------: | :------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
-| Stylus only input | Automatic, Always on, Always off | Prevents accidental marks from your hand or mouse when only stylus input can draw.                                      |
-|            只显示触摸条 |            true, false           | Butterfight 检测到样式后，在编辑器中显示一个只显示样式的快速开关。                                                                                                 |
-|              忽略压力 |       Never, First, Always       | Controls whether a stylus pressure changes the stroke and works around inaccurate pressure readings from some styluses. |
+| 快捷键                    | 富文本 | Markdown |
+| ---------------------- | --- | -------- |
+| `Ctrl` + `B`           | 粗体  | 粗体       |
+| `Ctrl` + `I`           | 斜体  | 斜体       |
+| `Ctrl` + `U`           | 下划线 | —        |
+| `Ctrl` + `Shift` + `X` | 删除线 | 删除线      |
+| `Ctrl` + 反引号           | —   | 行内代码     |
+| `Ctrl` + `L`           | 左对齐 | —        |
+| `Ctrl` + `E`           | 居中  | —        |
+| `Ctrl` + `R`           | 右对齐 | —        |
+| `Ctrl` + `J`           | 对齐  | —        |
 
-### Stylus shortcuts
+选中文本后设置格式，或在输入前使用快捷键。在 Markdown 中，快捷键会在选中文本两侧添加标记，或将光标放在标记之间。
 
-By default, the stylus is configured to function with the
-following **tool activators**:
+## 触控笔
 
-- `Stylus`: Using the stylus normally. Defaults to `Active Tool`
-- `Inverted Stylus`: Using the stylus in inverted mode. Defaults to the core path eraser preset (existing saved mappings are preserved)
-- `First`: While holding its primary button, if supported. Defaults to  `Toolbar Position 3` (often
-  path-eraser)
-- `Second`: While holding its secondary button, if supported. Defaults to `Toolbar Position 2`
+### 触控笔设置
 
-_By default, the stylus **document actions** are all set to `None`._
+|            属性 |        值        | 描述                                       |
+| ------------: | :-------------: | :--------------------------------------- |
+|       仅限触控笔输入 | 自动的, 总是开启, 总是关闭 | 仅允许手写笔绘制，避免手掌或鼠标误触留下痕迹。                  |
+| 显示“仅限触控笔输入”开关 |   true, false   | 检测到触控笔后，Butterfly 会在编辑器中显示“仅限触控笔输入”快捷开关。 |
+|          忽略笔压 |  从不, 第一页, 总是显示  | 控制手写笔压力是否影响笔画，可避免部分手写笔压感不准确的问题。          |
 
-- `Double Stylus`: Double-tapping using a stylus
-- `Triple Stylus`: Triple-tapping using a stylus
-- `Double Inverted Stylus`: Double-tapping using a stylus in inverted mode
-- `Triple Inverted Stylus`: Triple-tapping using a stylus in inverted mode
-- `Double First`: Double-tapping using a stylus while holding its primary button
-- `Triple First`: Triple-tapping using a stylus while holding its primary button
-- `Double Second`: Double-tapping using a stylus while holding its secondary button
-- `Triple Second`: Triple-tapping using a stylus while holding its secondary button
+### 触控笔快捷操作
+
+手写笔默认使用以下**工具激活方式**：
+
+- `手写笔`：正常使用手写笔。默认为`当前工具`。
+- `倒置手写笔`：倒转手写笔使用。默认使用内置的路径橡皮擦预设（保留已保存的映射）。
+- `第一按键`：按住主按钮时（如果支持）。默认为`工具栏位置 3`（通常为路径橡皮擦）。
+- `第二按键`：按住辅助按钮时（如果支持）。默认为`工具栏位置 2`。
+
+_手写笔的所有**文档操作**默认均设为`无`。_
+
+- `手写笔双击`：用手写笔连续轻点两次。
+- `手写笔三击`：用手写笔连续轻点三次。
+- `倒置手写笔双击`：倒转手写笔连续轻点两次。
+- `倒置手写笔三击`：倒转手写笔连续轻点三次。
+- `第一按键双击`：按住手写笔主按钮并连续轻点两次。
+- `第一按键三击`：按住手写笔主按钮并连续轻点三次。
+- `第二按键双击`：按住手写笔辅助按钮并连续轻点两次。
+- `第二按键三击`：按住手写笔辅助按钮并连续轻点三次。

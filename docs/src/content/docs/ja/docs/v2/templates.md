@@ -2,31 +2,31 @@
 title: テンプレート
 ---
 
-In Butterfly, templates are a helpful way to make a document a starting point for quick use.
+Butterfly のテンプレートを使うと、既存のドキュメントをもとに新しいドキュメントをすぐに作成できます。
 
-For example, if you like having a [highlighter](../tools/pen/) and a dotted [background](../background/) when taking notes, you can use templates to quickly apply the tools you need and the specific background you like.
+たとえば、[蛍光ペン](../tools/pen/)とドット柄の[背景](../background/)でノートを取るのが好きなら、テンプレートを使って好みのツールと背景をすぐに呼び出せます。
 
-## What do templates store?
+## テンプレートに保存されるもの
 
-Templates are basically documents that you use as a starting point.
+テンプレートとは、新しいドキュメントのひな形となるドキュメントです。
 
-They store everything a normal document does, including:
+通常のドキュメントと同じように、次の項目を含むすべての内容が保存されます。
 
-- [Tools](../tools/)
-- Document Content like pictures, drawings, strokes, etc.
-- The settings for each tool
-- [Layers](../layers/)
-- [Areas](../areas/)
-- [Pages](../pages/)
+- [ツール](../tools/)
+- 画像、描画、ストロークなどのドキュメントの内容
+- 各ツールの設定
+- [レイヤー](../layers/)
+- [エリア](../areas/)
+- [ページ](../pages/)
 
-## How to make a template?
+## テンプレートの作成方法
 
-Make a note with the content, tools, pages, and background you want to reuse. Open the Butterfly menu, choose **Templates**, then select **Create** in the template dialog. Enter a name. The file name and directory fields are optional; use them if you want to control how the template is stored.
+再利用したい内容、ツール、ページ、背景を含むノートを作成します。 Butterfly メニューで**テンプレート**を選び、テンプレートのダイアログで**作成**を選びます。名前を入力します。ファイル名とディレクトリは任意です。テンプレートの名前や保存場所を指定したい場合に入力します。
 
-When creating another note, select a template from the Home view's Quickstart section or choose **Templates** from the Butterfly menu in an open document. Creating a note from a template makes a separate document, so later edits to that note do not change the template.
+別のノートを作るときは、ホーム画面の「クイックスタート」からテンプレートを選ぶか、開いているドキュメントの Butterfly メニューから**テンプレート**を選びます。テンプレートから作成したノートは独立したドキュメントです。後からノートを編集してもテンプレートは変わりません。
 
-The template dialog can switch storage connections and export templates as packaged or raw Butterfly files. You can also select multiple user templates to export or delete them.
+テンプレートのダイアログでは、接続先のストレージを切り替えたり、テンプレートをパッケージ化した、または未加工の Butterfly ファイルとしてエクスポートしたりできます。自分で追加したテンプレートを複数選択し、まとめてエクスポートまたは削除することもできます。
 
-## Where can I find more templates?
+## テンプレートをもっと探すには
 
-Export a template from the template dialog to share it as a Butterfly file. You can also share templates with the community through [Matrix or Discord](/community/).
+テンプレートのダイアログからエクスポートすると、Butterfly ファイルとして共有できます。 [Matrix や Discord](/community/) を通じてコミュニティとテンプレートを共有することもできます。

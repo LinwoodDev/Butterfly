@@ -2,41 +2,41 @@
 title: Prise en charge du stylet
 ---
 
-This page collects the current stylus-input behavior in Butterfly.
+Cette page décrit le fonctionnement actuel du stylet dans Butterfly.
 
-## Supported platforms
+## Plateformes prises en charge
 
-- **Android / mobile:** Stylus input works best and is the main supported path today.
-- **Desktop (Linux):** Stylus input is currently limited by Flutter input support.
-- **Web:** Often a good fallback when desktop stylus behavior is inconsistent.
+- **Android et appareils mobiles** – Le stylet fonctionne le mieux sur ces plateformes, qui bénéficient aujourd’hui de la prise en charge la plus complète.
+- **Ordinateur (Linux)** – La gestion des entrées par Flutter limite actuellement la prise en charge du stylet.
+- **Web** – La version web est souvent une bonne solution si le stylet fonctionne mal sur ordinateur.
 
-## Stylus-related settings
+## Réglages du stylet
 
-You can find stylus-related options in **Settings → Input → Stylus**:
+Vous trouverez les options sous **Réglages → Périphériques de saisie → Stylet**.
 
-See [Settings](../settings/#inputs-and-view) for the other input and view controls.
+Consultez les [réglages](../settings/#inputs-and-view) pour les autres options de saisie et d’affichage.
 
-- **Stylus-only input** (changed in 2.5): helps avoid accidental finger/touch drawing when using a stylus.
-- **Stylus-only toggle on stylus detection:** when a stylus is detected, a quick Stylus-only toggle is activated; you can still disable it in **Settings → Input → Stylus**.
-- **Ignore pressure:** useful when pressure data is unreliable. This is set to help with cases where Firefox reports incorrect pressure on first input.
-- **Input test:** lets you verify what pointer/stylus events your device is currently reporting.
+- **Saisie au stylet uniquement** (modifiée en version 2.5) évite les traits involontaires dus au contact des doigts lorsque vous utilisez le stylet.
+- **Afficher le raccourci du mode stylet seul** – Dès qu’un stylet est détecté, un interrupteur apparaît pour passer rapidement à ce mode. Vous pouvez le désactiver dans **Réglages → Périphériques de saisie → Stylet**.
+- **Ignorer la pression** est utile quand les mesures de pression sont peu fiables. Ce réglage aide notamment lorsque Firefox indique une pression incorrecte au premier contact.
+- Le **test du pointeur** permet de vérifier les événements que votre appareil transmet pour le pointeur et le stylet.
 
-## Stylus shortcuts and pointer test
+## Raccourcis du stylet et test du pointeur
 
-Butterfly supports stylus shortcuts (button mappings can vary by device/OS). If shortcuts do not behave as expected, open **Input test** first and check button values:
+Butterfly gère les raccourcis du stylet, dont les boutons peuvent varier selon l’appareil et le système. Si les raccourcis ne fonctionnent pas comme prévu, ouvrez d’abord le **test du pointeur** et vérifiez les valeurs des boutons.
 
-You can assign the buttons to [tool activators and document actions](../shortcuts/#tool-activators).
+Vous pouvez affecter aux boutons [l’activation d’outils et les actions du document](../shortcuts/#tool-activators).
 
-- **Primary button** commonly appears as `10` (`2`)
-- **Secondary button** commonly appears as `100` (`4`) or `100000` (`32`)
+- Le **bouton principal** apparaît généralement sous la forme `10` (`2`).
+- Le **bouton secondaire** apparaît généralement sous la forme `100` (`4`) ou `100000` (`32`).
 
-These values are bit mappings from pointer button flags.
+Ces valeurs représentent les bits associés aux boutons du périphérique de pointage.
 
-## Known framework limitations
+## Limites connues de Flutter
 
-Some stylus issues come from Flutter input handling rather than Butterfly directly.
+Certains problèmes de stylet proviennent de la gestion des entrées par Flutter.
 
-- Android S-Pen tracking issue: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846)
-- Linux stylus issue: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
+- Suivi du S Pen sous Android – [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846)
+- Problème de stylet sous Linux – [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
 
-If your setup is affected, please still report it in Butterfly issues with your platform, device model, and app version.
+Si vous rencontrez ces problèmes, signalez-les aussi dans le suivi des anomalies de Butterfly en précisant la plateforme, le modèle de l’appareil et la version de l’application.

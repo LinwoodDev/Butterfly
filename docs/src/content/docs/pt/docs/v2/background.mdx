@@ -11,53 +11,53 @@ import {Wrench,
 	Trash,
 	ArrowLeft,
 	ArrowRight
-	
+
 } from "@phosphor-icons/react";
 import logo from '/public/img/logo.svg';
 
-To edit the background of a page, click on the <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly button and then select <Image className="inline-icon"/> Background. On a computer, you can also use the shortcut `Ctrl+B`.
+Para editar o fundo da página, clique no botão <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly e selecione <Image className="inline-icon"/> Fundo. No computador, também pode usar o atalho `Ctrl+Shift+B`.
 
-Backgrounds can be composed of multiple background layers, which are drawn on top of each other.
+O fundo pode ser composto por várias camadas sobrepostas.
 
-For a pattern limited to a rectangular part of the canvas, use the [Texture tool](../tools/texture/). For patterns inside pen or shape strokes and fills, see [Paints](../paints/).
+Use a [ferramenta Textura](../tools/texture/) para limitar um padrão a uma área retangular da tela. Para padrões em traços e preenchimentos de caneta ou formas, consulte [Tintas](../paints/).
 
-## Configuring Background Layers
+## Configurar camadas de fundo
 
-On the Background screen, the first set of tabs shows the layers of the background.
+No ecrã Fundo, a primeira fila de separadores mostra as camadas do fundo.
 
-To add a new layer, use the <Plus className="inline-icon"/> button.
+Use o botão <Plus className="inline-icon"/> para adicionar uma camada.
 
-To delete the selected layer, use the <Trash className="inline-icon"/> button.
+Use o botão <Trash className="inline-icon"/> para eliminar a camada selecionada.
 
-To reorder the layers, use the <ArrowLeft className="inline-icon"/> and <ArrowRight className="inline-icon"/> buttons. Layers are drawn from left to right, so layers on the right will appear on top of layers on the left.
+Use os botões <ArrowLeft className="inline-icon"/> e <ArrowRight className="inline-icon"/> para reordenar as camadas. As camadas são desenhadas da esquerda para a direita, por isso as da direita ficam sobre as da esquerda.
 
-## Background Layer Types
+## Tipos de camada de fundo
 
-There are two types of background layers: Patterns and Images/SVGs.
+Há dois tipos de camadas de fundo: padrões e imagens/SVG.
 
-### Pattern Layers \{#pattern-layers\}
+### Camadas de padrões \{#pattern-layers\}
 
-There are many different pattern templates available that you can choose from. After selecting a pattern template, you can configure the following:
+Pode escolher entre vários modelos de padrões. Depois de escolher um modelo de padrão, ajuste as seguintes opções:
 
 #### Fundo
 
-- Color - The color of the background of the pattern.
-- Alpha - The alpha/opacity of the background of the pattern.
+- Cor – a cor de fundo do padrão.
+- Alfa – a opacidade do fundo do padrão.
 
 #### Horizontal / Vertical
 
-These sections allow you to configure the appearance of grid lines.
+Estas secções permitem configurar o aspeto das linhas da grelha.
 
-- Color - The color of the grid lines.
-- Alpha - The alpha/opacity of the grid lines.
-- Width - The distance between grid lines.
-- Count - The number of grid lines in a group. To prevent grouping, use `1`.
-- Space - The distance between each group of grid lines.
-- Stroke Width - The thickness/weight of the grid lines.
+- Cor – a cor das linhas da grelha.
+- Alfa – a opacidade das linhas da grelha.
+- Largura – a distância entre as linhas da grelha.
+- Quantidade – o número de linhas da grelha em cada grupo. Use `1` para desativar o agrupamento.
+- Espaçamento – a distância entre grupos de linhas da grelha.
+- Espessura do traço – a espessura das linhas da grelha.
 
-For example, to create sheet music staffs, you can use the following configuration:
-`Width: 40`, `Count: 5`, `Space: 80`
+Por exemplo, para criar pautas musicais, use:
+`Largura: 40`, `Quantidade: 5`, `Espaçamento: 80`
 
-### Image & SVG Layers
+### Camadas de imagem e SVG
 
-These background layer types allow you to upload an image and use it as background for the page. Images will be tiled on the canvas, and you can configure the scale of the image to make the tiles larger or smaller. To place an image as a movable canvas element instead, see [Importing](../importing/).
+Estas camadas permitem carregar uma imagem e usá-la como fundo da página. A imagem repete-se em mosaico na tela. Ajuste a escala para aumentar ou reduzir as peças. Para inserir uma imagem como elemento móvel da tela, consulte [Importação](../importing/).

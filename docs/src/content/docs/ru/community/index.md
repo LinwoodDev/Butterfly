@@ -8,15 +8,15 @@ title: Сообщество
 
 Особая благодарность дает:
 
-- [Flutter](https://github.com/flutter/flutter) for providing this useful crossplatform ui framework
-- [window_manager](https://github.com/leanflutter/window_manager) for all this useful desktop window features
-- [Starlight](https://github.com/withastro/starlight) for an easy-to-use static react documentation framework
-- [Phosphor Icons](https://phosphoricons.com/) for the beautiful icons
+- [Flutter](https://github.com/flutter/flutter) — за удобный кроссплатформенный фреймворк для разработки интерфейсов
+- [window_manager](https://github.com/leanflutter/window_manager) — за полезные функции управления окнами на компьютере
+- [Starlight](https://github.com/withastro/starlight) — за удобный фреймворк для создания статических сайтов документации на React
+- [Phosphor Icons](https://phosphoricons.com/) — за красивые значки
 
 Все остальные лицензии могут быть найдены в настройках.
 
 ## Полезные ссылки
 
 - [GitHub](https://github.com/LinwoodDev/Butterfly)
-- [Matrix](https://go.linwood.dev/matrix) (Recommended)
+- [Matrix](https://go.linwood.dev/matrix) (рекомендуется)
 - [Discord](https://go.linwood.dev/discord)

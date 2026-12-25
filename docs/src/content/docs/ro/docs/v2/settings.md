@@ -2,58 +2,58 @@
 title: Setări
 ---
 
-Open **Settings** with the gear button on the Home view or from the Butterfly menu in a document. Use the search field to find a setting by name. Many settings pages also have a reset action for returning that section to its defaults.
+Deschide **Setări** cu butonul cu roată dințată de pe ecranul principal sau din meniul Butterfly al unui document. Folosește câmpul de căutare pentru a găsi o setare după nume. Multe pagini de setări oferă și o opțiune de resetare a secțiunii la valorile implicite.
 
-## General and Personalization
+## General și Personalizare
 
-**General** shows the current version and links to release notes, support, source code, and project information. **Personalization** controls the app's theme, design, language, interface density, high contrast mode, and the native title bar where available.
+**General** afișează versiunea curentă și linkuri către notele de lansare, asistență, codul sursă și informațiile despre proiect. **Personalizare** controlează tema, designul, limba aplicației, densitatea interfeței, modul de contrast ridicat și bara de titlu nativă, unde este disponibilă.
 
-Use **Copy system information** to copy the Butterfly version, available device and operating system details, and reported RAM. **Report a bug** lets you review these details and choose whether to include them in the GitHub form. The **Relevant log output** field includes system details, the current error and stack trace when available, and up to three warnings or errors from the last five minutes. Long entries are shortened. Remove private details from the preview before opening GitHub. The link sends the included details to Linwood and GitHub.
+Folosește **Copiază informațiile de sistem** pentru a copia versiunea Butterfly, detaliile disponibile despre dispozitiv și sistemul de operare și memoria RAM raportată. **Raportează o eroare** îți permite să verifici aceste detalii și să alegi dacă le incluzi în formularul GitHub. Câmpul **Intrări relevante din jurnal** include detalii despre sistem, eroarea curentă și traseul apelurilor, dacă sunt disponibile, precum și până la trei avertismente sau erori din ultimele cinci minute. Intrările lungi sunt scurtate. Elimină informațiile private din previzualizare înainte de a deschide GitHub. Linkul trimite detaliile incluse către Linwood și GitHub.
 
 ## Comportamente
 
-Choose whether Butterfly saves automatically, saves after a delay, keeps a visible Save button, or requires manual saving. If you choose delayed autosave, set the delay here too. You can also choose what opens at startup and whether the app starts in full screen.
+Alege dacă Butterfly salvează automat, salvează cu întârziere, păstrează vizibil butonul Salvează sau necesită salvare manuală. Dacă alegi salvarea automată cu întârziere, setează aici și durata întârzierii. Poți alege și ce se deschide la pornire și dacă aplicația pornește pe tot ecranul.
 
-The **Document states** page under Behaviors controls which editor state Butterfly remembers between sessions. It can remember the current page, camera position, locks, selected tool, navigator, layers, and areas. These are view and editing preferences; they are separate from the document content itself.
+Pagina **Stări ale documentului** din Comportamente stabilește ce informații despre starea editorului reține Butterfly între sesiuni. Poate reține pagina curentă, poziția camerei, blocările, unealta selectată, navigatorul, straturile și zonele. Aceste preferințe de vizualizare și editare sunt separate de conținutul documentului.
 
-**Automatic thumbnail framing** chooses how **Update thumbnail on close** captures the last active page. **Whole page content** is the default and fits all visible content into the thumbnail. Choose **Last viewport** to capture the view you left on screen. Automatic updates start enabled for newly created documents; manually capturing a thumbnail disables them for that document.
+**Încadrarea automată a miniaturii** stabilește cum capturează **Actualizează miniatura la închidere** ultima pagină activă. Opțiunea implicită **Întregul conținut al paginii** încadrează în miniatură tot conținutul vizibil. Alege **Ultima zonă vizibilă** pentru a captura vizualizarea rămasă pe ecran. Actualizările automate sunt activate inițial pentru documentele noi. Capturarea manuală a unei miniaturi le dezactivează pentru documentul respectiv.
 
-**Collaboration options** sets the default toolbar, page, area, cursor, and live preview behavior for new [collaboration sessions](../collaboration/#collaboration-options).
+**Opțiuni de colaborare** stabilește comportamentul implicit al barei de instrumente, paginii, zonei, cursoarelor și previzualizărilor în timp real în noile [sesiuni de colaborare](../collaboration/#collaboration-options).
 
-Other Behavior settings control canvas navigation, rendering, and how imported material is placed. For example, **Spread to pages** affects page based imports, while **Image scale** changes the size used for imported images.
+Alte setări din Comportamente controlează navigarea pe pânză, redarea și modul de plasare a materialelor importate. De exemplu, **Distribuie pe pagini** se aplică importurilor structurate pe pagini, iar **Scara imaginilor** modifică dimensiunea imaginilor importate.
 
-### Dimensiune geocutie imagine
+### Dimensiunea memoriei cache pentru imagini
 
-**Settings → Behaviors → Image cache size** limits how much memory Butterfly uses to cache images **per open document**. A larger cache can make scrolling through image-heavy notes smoother.
+**Setări → Comportamente → Dimensiunea memoriei cache pentru imagini** limitează memoria folosită de Butterfly pentru stocarea temporară a imaginilor **pentru fiecare document deschis**. Un cache mai mare poate face derularea mai fluidă în notele cu multe imagini.
 
-By default, **Automatic** chooses a limit based on the RAM your device reports. This can be slightly less than the advertised capacity.
+Implicit, opțiunea **Automat** alege o limită pe baza memoriei RAM raportate de dispozitiv. Aceasta poate fi puțin mai mică decât capacitatea declarată de producător.
 
-| Typical device RAM | Reported RAM       | Automatic limit per document |
-| ------------------ | ------------------ | ---------------------------: |
-| 4 GB or less       | Below 5 GiB        |                      128 MiB |
-| 6 GB               | 5 to under 7 GiB   |                      192 MiB |
-| 8 GB               | 7 to under 10 GiB  |                      256 MiB |
-| 12 GB              | 10 to under 14 GiB |                      384 MiB |
-| 16 GB or more      | 14 GiB or more     |                      512 MiB |
+| Memoria RAM tipică a dispozitivului | Memoria RAM raportată                | Limită automată per document |
+| ----------------------------------- | ------------------------------------ | ---------------------------: |
+| 4 GB sau mai puțin                  | Sub 5 GiB                            |                      128 MiB |
+| 6 GB                                | De la 5 până la mai puțin de 7 GiB   |                      192 MiB |
+| 8 GB                                | De la 7 până la mai puțin de 10 GiB  |                      256 MiB |
+| 12 GB                               | De la 10 până la mai puțin de 14 GiB |                      384 MiB |
+| 16 GB sau mai mult                  | 14 GiB sau mai mult                  |                      512 MiB |
 
-If Butterfly can't detect the device's RAM, it uses 128 MiB.
+Dacă Butterfly nu poate detecta memoria RAM a dispozitivului, folosește 128 MiB.
 
-To set your own limit, drag the slider or enter an exact value in MiB. **Extended range** lets you drag to higher values without changing the current selection. Choose **Automatic** to restore the recommended limit, then select **Save**.
+Pentru a seta propria limită, trage glisorul sau introdu o valoare exactă în MiB. **Interval extins** îți permite să tragi glisorul la valori mai mari fără a modifica selecția curentă la activare. Alege **Automat** pentru a restabili limita recomandată, apoi selectează **Salvează**.
 
-## Inputs and View {#inputs-and-view}
+## Intrări și Vizualizare {#inputs-and-view}
 
-**Inputs** has separate Mouse, Touch, Keyboard, and Stylus pages. Assign tool activators and document actions, adjust input sensitivity, and use the pointer test to inspect input events. See [Shortcuts](../shortcuts/) and [Stylus support](../stylus-support/) for detailed controls.
+**Intrări** conține pagini separate pentru Mouse, Atingere, Tastatură și Creion digital. Asociază comenzi de activare a uneltelor și acțiuni asupra documentului, reglează sensibilitatea la intrare și folosește testul indicatorului pentru a inspecta evenimentele de intrare. Pentru detalii despre comenzi, consultă [Scurtături](../shortcuts/) și [Compatibilitatea cu creioanele digitale](../stylus-support/).
 
-**View** changes the layout of the editor: zoom controls, properties panel, toolbar position and size, navigation rail, and navigator previews. Its Home section controls file thumbnails and whether file extensions are shown. These settings affect the interface across documents; the [Utilities camera tab](../utilities/#camera) changes the view of the current document.
+**Vizualizare** modifică aspectul editorului, inclusiv comenzile de zoom, panoul de proprietăți, poziția și dimensiunea barei de instrumente, bara de navigare și previzualizările din navigator. Secțiunea Acasă controlează miniaturile fișierelor și afișarea extensiilor. Aceste setări se aplică interfeței în toate documentele. [Fila Cameră din Utilitare](../utilities/#camera) schimbă vizualizarea documentului curent.
 
-**Camera controls** can be **Temporary on mobile** (the default), **Hidden**, **Temporary**, or **Always**. Temporary controls appear when you zoom or rotate and fade out after five seconds of inactivity. They stay visible while you interact with the controls or edit a value. Temporary on mobile keeps the controls always visible on larger screens. Choose their position, layout, and rotation display separately in View.
+Pentru **Comenzile camerei** poți alege **Temporar pe mobil** (implicit), **Ascuns**, **Temporar** sau **Întotdeauna**. Comenzile temporare apar când schimbi zoomul sau rotești vizualizarea și dispar treptat după cinci secunde de inactivitate. Rămân vizibile cât timp le folosești sau editezi o valoare. Opțiunea Temporar pe mobil menține comenzile permanent vizibile pe ecranele mai mari. Alege separat poziția, dispunerea comenzilor și afișarea rotației în Vizualizare.
 
-## Data and Connections {#data-and-connections}
+## Date și Conexiuni {#data-and-connections}
 
-**Data** contains backup and data directory options, template and pack management, file export, and settings import, export, or reset. Before changing the data directory, see [Storage](../storage/#data-directory) for where Butterfly keeps documents and reusable assets.
+**Date** oferă opțiuni pentru copiile de rezervă și directorul de date, gestionarea șabloanelor și pachetelor, exportul fișierelor și importul, exportul sau resetarea setărilor. Înainte de a schimba directorul de date, consultă [Stocare](../storage/#data-directory) pentru a afla unde păstrează Butterfly documentele și resursele reutilizabile.
 
-**Connections** manages external storage on supported native platforms. Add a connection, choose the default connection, or open one to manage it. See [Remote storage](../storage/#remote) for the WebDAV setup steps and offline sync behavior. Connections are unavailable in the web app.
+Din **Conexiuni** gestionezi stocarea externă pe platformele native compatibile. Adaugă o conexiune, alege conexiunea implicită sau deschide o conexiune pentru a o gestiona. Consultă [Stocare la distanță](../storage/#remote) pentru pașii de configurare WebDAV și modul de sincronizare offline. Conexiunile nu sunt disponibile în aplicația web.
 
-## Experiments and Logs
+## Experimente și Jurnale
 
-**Experiments** contains optional features that may change, including [Collaboration](../collaboration/). **Logs** provides diagnostic information when you need to investigate a problem or report a bug.
+**Experimente** conține funcții opționale care se pot schimba, inclusiv [Colaborare](../collaboration/). **Jurnale** oferă informații de diagnosticare când trebuie să investighezi o problemă sau să raportezi o eroare.

@@ -1,59 +1,59 @@
 ---
-title: Paints
+title: Lijnen en vullingen
 ---
 
-Paint controls how a stroke or fill appears. The [Pen](../tools/pen/), [Shape](../tools/shape/), and [Polygon](../tools/polygon/) tools offer paint settings for their stroke and, where applicable, their fill. Open the tool's properties and choose Solid color, Gradient, Image, or SVG in the paint control.
+De opmaak bepaalt hoe een lijn of vulling eruitziet. Met de gereedschappen [Pen](../tools/pen/), [Vorm](../tools/shape/) en [Veelhoek](../tools/polygon/) stelt u de opmaak van de lijn en, indien van toepassing, de vulling in. Open de eigenschappen van het gereedschap en kies bij de opmaak Effen kleur, Kleurverloop, Afbeelding of SVG.
 
-## Solid color {#solid-color}
+## Effen kleur {#solid-color}
 
-Use one color throughout the stroke or fill. Select it with the [color picker](../colors/). A transparent solid color is the initial fill for tools that can enclose an area.
+Gebruik één kleur voor de volledige lijn of vulling. Kies de kleur met de [kleurkiezer](../colors/). Voor gereedschappen waarmee u een vlak kunt omsluiten is de vulling aanvankelijk een transparante effen kleur.
 
-| Eigenschap    | Standaard                                | Beschrijving                                                                                            |
-| ------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| Kleur         | Black for strokes; transparent for fills | Color of the painted region.                                                            |
-| Transparantie | 255 for strokes; 0 for fills             | Opacity from transparent (`0`) to opaque (`255`). |
-| Blur          | 0                                        | Softens the edge of the painted region.                                                 |
+| Eigenschap | Standaard                                     | Beschrijving                                                                                                      |
+| ---------- | --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Kleur      | Zwart voor lijnen, transparant voor vullingen | Kleur van het ingekleurde gebied.                                                                 |
+| Alfa       | 255 voor lijnen, 0 voor vullingen             | Dekking van transparant (`0`) tot volledig dekkend (`255`). |
+| Vervaging  | 0                                             | Verzacht de rand van het ingekleurde gebied.                                                      |
 
 ## Kleurovergang
 
-Blend between color stops using a linear or radial layout. When you switch an existing paint to a gradient, its first stop uses the current color and alpha. The overall **Alpha** slider changes the alpha of every stop; you can also edit stops individually.
+Laat kleuren tussen kleurstops lineair of radiaal in elkaar overlopen. Als u een bestaande opmaak in een kleurverloop verandert, neemt de eerste stop de huidige kleur en alfawaarde over. Met de algemene schuifregelaar **Alfa** wijzigt u de alfawaarde van alle stops. U kunt de stops ook afzonderlijk bewerken.
 
-| Eigenschap    | Standaard                                                             | Beschrijving                                                                                                                    |
-| ------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Kleur stops   | Black at `0`; white at `1`                                            | Each stop has an offset, color, and alpha value. The offset determines where the color appears. |
-| Transparantie | 255 for a new opaque stroke; 0 when converted from a transparent fill | Changes the opacity of all stops, from `0` to `255`.                                                            |
-| Blur          | `0`                                                                   | Softens the painted edge.                                                                                       |
+| Eigenschap  | Standaard                                                                      | Beschrijving                                                                                                                           |
+| ----------- | ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Kleur stops | Zwart bij `0`, wit bij `1`                                                     | Elke stop heeft een positie, een kleur en een alfawaarde. De positie bepaalt waar de kleur verschijnt. |
+| Alfa        | 255 voor een nieuwe dekkende lijn, 0 na omzetting van een transparante vulling | Wijzigt de dekking van alle stops van `0` tot `255`.                                                                   |
+| Vervaging   | `0`                                                                            | Verzacht de ingekleurde rand.                                                                                          |
 
-### Linear gradient
+### Lineair kleurverloop
 
-The start and end positions define the gradient axis. Coordinates are relative to the painted element: `(0, 0)` is its top left and `(1, 1)` its bottom right.
+Het begin- en eindpunt bepalen de as van het kleurverloop. De coördinaten zijn relatief aan het ingekleurde element. `(0, 0)` is de linkerbovenhoek en `(1, 1)` de rechteronderhoek.
 
-| Eigenschap | Standaard | Beschrijving                                |
-| ---------- | --------- | ------------------------------------------- |
-| Beginnen   | `(0, 0)`  | Start of the gradient axis. |
-| Beëindigen | `(1, 0)`  | End of the gradient axis.   |
+| Eigenschap | Standaard | Beschrijving                            |
+| ---------- | --------- | --------------------------------------- |
+| Beginnen   | `(0, 0)`  | Begin van de verloopas. |
+| Beëindigen | `(1, 0)`  | Einde van de verloopas. |
 
-### Radial gradient
+### Radiaal kleurverloop
 
-A radial gradient spreads from an inner point toward an outer circle. Positions are relative to the painted element; radii are relative to half the diagonal of its bounds.
+Een radiaal kleurverloop loopt van een punt binnenin naar een buitenste cirkel. Posities zijn relatief aan het ingekleurde element en stralen aan de helft van de diagonaal van het omsluitende kader.
 
-| Eigenschap   | Standaard            | Beschrijving                                                                  |
-| ------------ | -------------------- | ----------------------------------------------------------------------------- |
-| Gecentreerd  | `(0.5, 0.5)`         | Center of the outer circle, relative to the element bounds.   |
-| Radius       | `0.5`                | Radius of the outer circle.                                   |
-| Focal point  | Off; uses the center | Enable to move the inner starting point away from the center. |
-| Focal radius | `0`                  | Radius of the inner circle when the focal point is enabled.   |
+| Eigenschap      | Standaard                          | Beschrijving                                                                                    |
+| --------------- | ---------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Gecentreerd     | `(0.5, 0.5)`                       | Middelpunt van de buitenste cirkel ten opzichte van de grenzen van het element. |
+| Radius          | `0.5`                              | Straal van de buitenste cirkel.                                                 |
+| Brandpunt       | Uit, het middelpunt wordt gebruikt | Schakel deze optie in om het binnenste beginpunt uit het midden te verschuiven. |
+| Brandpuntstraal | `0`                                | Straal van de binnenste cirkel wanneer het brandpunt is ingeschakeld.           |
 
-## Image and SVG paint
+## Afbeeldingen en SVG als opmaak
 
-Use an imported raster image or SVG as the paint source. Select **Image** or **SVG**, then use **Import** in the paint controls to choose a file. The source is stored with the document.
+Gebruik een geïmporteerde rasterafbeelding of SVG als bron voor de opmaak. Kies **Afbeelding** of **SVG** en gebruik **Importeren** in de opmaakinstellingen om een bestand te kiezen. De bron wordt samen met het document opgeslagen.
 
-| Eigenschap    | Standaard | Beschrijving                                                                                   |
-| ------------- | --------- | ---------------------------------------------------------------------------------------------- |
-| Bron          | geen      | Image or SVG to use in the painted region.                                     |
-| Tint          | White     | Color filter. White at full alpha preserves the source colors. |
-| Transparantie | 255       | Opacity of the tinted source, from `0` to `255`.                               |
-| Schaal        | `0.25`    | Size of the source pattern in the painted region.                              |
-| Blur          | `0`       | Softens the painted edge.                                                      |
+| Eigenschap | Standaard | Beschrijving                                                                                                    |
+| ---------- | --------- | --------------------------------------------------------------------------------------------------------------- |
+| Bron       | geen      | Afbeelding of SVG voor het ingekleurde gebied.                                                  |
+| Tint       | Wit       | Kleurfilter. Wit met de maximale alfawaarde behoudt de oorspronkelijke kleuren. |
+| Alfa       | 255       | Dekking van de ingekleurde bron, van `0` tot `255`.                                             |
+| Schaal     | `0.25`    | Grootte van het bronpatroon in het ingekleurde gebied.                                          |
+| Vervaging  | `0`       | Verzacht de ingekleurde rand.                                                                   |
 
-To place an image or SVG as a separate canvas element, see [Importing](../importing/). To cover a rectangular area with a ruled or dotted pattern, use the [Texture tool](../tools/texture/). Page-wide patterns are configured under [Background](../background/).
+Zie [Importeren](../importing/) om een afbeelding of SVG als zelfstandig element op het canvas te plaatsen. Gebruik het [textuurgereedschap](../tools/texture/) om een rechthoekig gebied met lijnen of stippen te vullen. Patronen voor de hele pagina stelt u in onder [Achtergrond](../background/).

@@ -2,9 +2,9 @@
 title: Pachet
 ---
 
-A pack holds reusable content for documents. Open the Butterfly menu and select **Packs** to create, import, or manage one. Packs can contain components for the Stamp tool, color palettes, text styles, textures, tool presets, and toolbar layouts.
+Un pachet conține resurse reutilizabile în documente. Deschide meniul Butterfly și selectează **Pachete** pentru a crea, importa sau gestiona un pachet. Pachetele pot conține componente pentru unealta Ștampilă, palete de culori, stiluri de text, texturi, presetări pentru unelte și configurații ale barei de instrumente.
 
-Packs are saved globally, so you can use them in any document. If you want to share the pack in a document, you can bundle it with the document. The Packs dialog also lets you switch storage connections and export a pack as a packaged or raw Butterfly file.
+Pachetele sunt salvate la nivelul aplicației, deci le poți folosi în orice document. Pentru a partaja pachetul odată cu un document, îl poți include în acel document. Caseta de dialog Pachete îți permite și să schimbi conexiunea de stocare sau să exporți un pachet ca fișier Butterfly împachetat ori brut.
 
 ## Proprietăți
 
@@ -12,35 +12,35 @@ Packs are saved globally, so you can use them in any document. If you want to sh
 | --------: | :----------------------- |
 |      Nume | Numele pachetului        |
 |     Autor | Autorul pachetului       |
-|  Versiune | The version of the pack  |
+|  Versiune | Versiunea pachetului     |
 | Descriere | O descriere a pachetului |
 
-## Components {#components}
+## Componente {#components}
 
-Components are a way to save elements that you use often. You can create your own components or import an existing one using packs.
+Componentele îți permit să salvezi elementele pe care le folosești frecvent. Poți crea propriile componente sau poți importa una existentă dintr-un pachet.
 
-Use the components navigator page to paste components into your notes.
+Folosește pagina Componente din navigator pentru a lipi componente în note.
 
-### Adding a component into a pack {#adding-a-component-into-a-pack}
+### Adăugarea unei componente într-un pachet {#adding-a-component-into-a-pack}
 
-To add a component:
+Pentru a adăuga o componentă:
 
-1. Select the elements on the infinite canvas
-2. Double tap or right click to summon the context menu
-3. Press the plus icon (Add to pack)
-4. Choose the pack
-5. Give a name to the new component, it can be anything.
+1. Selectează elementele de pe pânza infinită
+2. Atinge de două ori sau fă clic dreapta pentru a deschide meniul contextual
+3. Apasă pictograma plus (Adaugă la pachet)
+4. Alege pachetul
+5. Dă un nume noii componente. Poți alege orice nume.
 
-You can use these components with the [stamp tool](../tools/stamp).
+Poți folosi aceste componente cu [unealta Ștampilă](../tools/stamp).
 
-## Styles
+## Stiluri
 
-Styles are used to customize the appearance of the text. The paragraph styles can be used to format a whole paragraph (like a heading), while the text styles can be used to format only a part of the text (like a bold word).
+Stilurile îți permit să personalizezi aspectul textului. Stilurile de paragraf formatează un paragraf întreg (de exemplu, un titlu), iar stilurile de text pot formata doar o parte din text (de exemplu, un cuvânt cu caractere aldine).
 
-## Palettes
+## Palete
 
-The color palettes can be used to quickly select colors for the colorable tools. You will see a color picker overlay (as mentioned in the [color picker documentation](../colors)) when you edit a color.
+Paletele îți permit să alegi rapid culori pentru uneltele care acceptă această opțiune. Când editezi o culoare, apare un selector de culori suprapus (descris în [documentația selectorului de culori](../colors)).
 
-## Tools and toolbars
+## Instrumente și bare de instrumente
 
-Tool presets from packs appear in the [Add catalog](../add/). Save a configured tool as a preset from its properties view to use those settings again. In [Utilities → Toolbars](../utilities/#toolbars), you can save the current toolbar arrangement into a pack and select a saved layout for the document.
+Presetările pentru unelte din pachete apar în [catalogul Adăugare](../add/). Salvează o unealtă configurată ca presetare din panoul de proprietăți pentru a refolosi setările respective. În [Utilitare → Bare de instrumente](../utilities/#toolbars) poți salva configurația curentă a barei de instrumente într-un pachet și poți alege o configurație salvată pentru document.

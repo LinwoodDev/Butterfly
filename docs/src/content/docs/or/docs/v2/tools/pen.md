@@ -1,69 +1,69 @@
 ---
-title: Pen tool
+title: କଳମ ଉପକରଣ
 ---
 
-With this tool you can draw strokes on the infinite canvas!
+ଏହି ଉପକରଣରେ ଅସୀମ କ୍ୟାନଭାସ୍ରେ ଗାର ଟାଣିପାରିବେ!
 
-Strokes are the lines that you draw using the pen.
+କଳମରେ ଟାଣୁଥିବା ରେଖାକୁ ଗାର କୁହାଯାଏ।
 
-Choose a solid color, gradient, image, or SVG for the stroke and fill in the tool properties. See [Paints](../../paints/) for the settings of each type.
+ଉପକରଣ ଗୁଣଧର୍ମରେ ଗାର ଓ ଭରଣ ପାଇଁ ଏକକ ରଙ୍ଗ, ଗ୍ରେଡିଏଣ୍ଟ୍, ଛବି ବା SVG ବାଛନ୍ତୁ। ପ୍ରତି ପ୍ରକାରର ସେଟିଂସ୍ ପାଇଁ [ରଙ୍ଗ](../../paints/) ଦେଖନ୍ତୁ।
 
-This tool has many properties, as you can make a highlighter using the pen tool!
+ଏହି ଉପକରଣର ଅନେକ ଗୁଣଧର୍ମ ଅଛି। କଳମ ଉପକରଣରେ ଏପରିକି ହାଇଲାଇଟର୍ ମଧ୍ୟ ତିଆରି କରିପାରିବେ!
 
-## How to ~~Pen~~ Highlighter
+## ~~କଳମ~~ ହାଇଲାଇଟର୍ ବ୍ୟବହାର
 
-The pen tool can be used as a highlighter if you want!
+ଚାହିଁଲେ କଳମ ଉପକରଣକୁ ହାଇଲାଇଟର୍ ଭାବେ ବ୍ୟବହାର କରିପାରିବେ!
 
-### Follow these steps or the video below
+### ଏହି ପଦକ୍ଷେପ ଅନୁସରଣ କରନ୍ତୁ ବା ତଳ ଭିଡିଓ ଦେଖନ୍ତୁ
 
-First, add a new pen tool into the toolbar
+ପ୍ରଥମେ ଟୁଲ୍‌ବାର୍ରେ ଏକ ନୂଆ କଳମ ଉପକରଣ ଯୋଗ କରନ୍ତୁ
 
-1. Press the + button in the toolbar!
-2. Add a pen
-3. Hold the new pen icon to move it
-   - Note: when moving any tool, make sure to modify the settings in the behaviors tab to make sure
-     the correct tool is activated for each input
+1. ଟୁଲ୍‌ବାର୍ରେ + ବଟନ୍ ଦବାନ୍ତୁ!
+2. ଏକ କଳମ ଯୋଗ କରନ୍ତୁ
+3. ନୂଆ କଳମ ଘୁଞ୍ଚାଇବାକୁ ତାହାର ଆଇକନ୍ ଚାପି ଧରନ୍ତୁ
+   - ମନେ ରଖନ୍ତୁ, ଉପକରଣ ଘୁଞ୍ଚାଇବା ବେଳେ ଆଚରଣ ଟ୍ୟାବ୍‌ରେ ସେଟିଂସ୍ ବଦଳାନ୍ତୁ ଯେପରି
+     ପ୍ରତି ଇନପୁଟ୍ ପାଇଁ ଠିକ୍ ଉପକରଣ ସକ୍ରିୟ ହେବ
 
-Then, modify the new pen
+ତା’ପରେ ନୂଆ କଳମ ବଦଳାନ୍ତୁ
 
-1. Open the properties panel of the new pen by pressing it again
-2. Rename the pen by double tapping the tool's name.
-3. After renaming the pen to highlighter, change the icon to match the highlighter look by pressing
-   the icon
+1. ନୂଆ କଳମ ପୁଣି ଦବାଇ ତାହାର ଗୁଣଧର୍ମ ପ୍ୟାନେଲ୍ ଖୋଲନ୍ତୁ
+2. ଉପକରଣର ନାମରେ ଦୁଇଥର ଟ୍ୟାପ୍ କରି କଳମର ନାମ ବଦଳାନ୍ତୁ।
+3. କଳମ ନାମ ହାଇଲାଇଟର୍ ରଖିବା ପରେ ଆଇକନ୍ ଦବାଇ
+   ତାହାକୁ ହାଇଲାଇଟର୍ ପରି ଦିଶୁଥିବା ଆଇକନ୍‌କୁ ବଦଳାନ୍ତୁ
 
-Finally, after modifying the tool's appearance. It's time to modify the properties!
+ଶେଷରେ ଉପକରଣର ରୂପ ବଦଳାଇସାରିଲେ, ଏବେ ଗୁଣଧର୍ମ ବଦଳାଇବା ପାଳି!
 
-1. Change the stroke width to a big number, for example, 50.
-   Highlighters have big strokes after all
-2. Set thinning to 0.  
-   Highlighters don't have variable stroke width.
-3. Also set the smoothing to 0.  
-   Smoothing is something that highlighters never make.
-4. Set the streamline to MAX (1)  
-   to make the highlighter's strokes look more like lines :]
-5. Change the [paint alpha](../../paints/#solid-color) to 50 or similar.
-   this makes sure the strokes under the highlighting are visible.
+1. ଗାରର ମୋଟେଇ ବଡ଼ ସଂଖ୍ୟାରେ ରଖନ୍ତୁ, ଯେପରି 50।
+   ହାଇଲାଇଟର୍ର ଗାର ତ ମୋଟା ହୁଏ
+2. ପତଳା କରିବା ମାନ 0 ରଖନ୍ତୁ।
+   ହାଇଲାଇଟର୍ର ଗାର ମୋଟେଇ ବଦଳେ ନାହିଁ।
+3. ମସୃଣତା ମଧ୍ୟ 0 ରଖନ୍ତୁ।
+   ହାଇଲାଇଟର୍ କେବେ ଗାର ମସୃଣ କରେ ନାହିଁ।
+4. ଷ୍ଟ୍ରିମ୍‌ଲାଇନ୍ ସର୍ବାଧିକ (1) ରଖନ୍ତୁ
+   ଯେପରି ହାଇଲାଇଟର୍ର ଗାର ରେଖା ପରି ଦିଶିବ :]
+5. [ରଙ୍ଗର ଆଲ୍‌ଫା](../../paints/#solid-color) ମାନ 50 ବା ପାଖାପାଖି ରଖନ୍ତୁ।
+   ଏଥିରେ ହାଇଲାଇଟ୍ ତଳର ଗାର ଦିଶିବ।
 
-### This video demonstrates how to apply the guide above
+### ଏହି ଭିଡିଓରେ ଉପର ପଦକ୍ଷେପ ଦେଖାଯାଇଛି
 
 <video controls width="600">
   <source src="/vid/How2Highlighter.mp4" type="video/mp4" />
-  
-  Your browser does not support the video tag.
+
+  ଆପଣଙ୍କ ବ୍ରାଉଜର ଭିଡିଓ ଟ୍ୟାଗ୍ ସମର୍ଥନ କରେ ନାହିଁ।
 </video>
 
-**Congratulations, you now have a highlighter!**
+**ଅଭିନନ୍ଦନ, ଏବେ ଆପଣଙ୍କ ହାଇଲାଇଟର୍ ପ୍ରସ୍ତୁତ!**
 
-## Configuration
+## ସେଟିଂସ୍
 
-|      Property |                                 Default                                | ବିବରଣୀ                                                                                                                                  |
-| ------------: | :--------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
-|   ଜୁମ୍ ନିର୍ଭର |                                  false                                 | This will change the stroke width based on the zoom level.                                                              |
-| Combine paths |                                  false                                 | This will merge all strokes it touches into one path                                                                                    |
-|  ଆକୃତି ଚିହ୍ନଟ | false (Delay: 0.5s) | This will try to detect shapes while drawing. If a shape is detected, it will be replaced by the shape. |
-|  ଲାଇନ୍ ପ୍ରସ୍ଥ |                                    5                                   | The width of the stroke                                                                                                                 |
-|        ଚିରକରଣ |                           0.4                          | This effect of pressure on the stroke size                                                                                              |
-|       ସ୍ମୂଥିଂ |                           0.5                          | This will smooth the edges of the stroke.                                                                               |
-|  ସ୍ଟ୍ରିମଲାଇନ୍ |                           0.3                          | How much the pen will follow the movement of the mouse.                                                                 |
-|        Stroke |                 Solid Color (Black)                 | [Paint](../../paints/) used along the pen path.                                                                         |
-|          ପୂରଣ |              Solid Color (Transparent)              | [Paint](../../paints/) used inside an enclosed path.                                                                    |
+|               ଗୁଣ |                                     ଡିଫଲ୍ଟ                                     | ବିବରଣୀ                                                                                        |
+| ----------------: | :----------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------- |
+|       ଜୁମ୍ ନିର୍ଭର |                                      false                                     | ଜୁମ୍ ସ୍ତର ଅନୁସାରେ ଗାରର ମୋଟେଇ ବଦଳାଏ।                                                           |
+| ପଥଗୁଡ଼ିକ ଯୋଡ଼ନ୍ତୁ |                                      false                                     | ଏହା ଛୁଉଁଥିବା ସବୁ ଗାର ମିଶାଇ ଗୋଟିଏ ପଥ କରିବ                                                      |
+|      ଆକୃତି ଚିହ୍ନଟ | false (ବିଳମ୍ବ: 0.5 ସେକେଣ୍ଡ) | ଆଙ୍କିବାବେଳେ ଆକୃତି ଚିହ୍ନିବାକୁ ଚେଷ୍ଟା କରେ। ଆକୃତି ଚିହ୍ନଟ ହେଲେ ଅଙ୍କା ଚିତ୍ର ବଦଳରେ ସେହି ଆକୃତି ରହିବ। |
+|      ଲାଇନ୍ ପ୍ରସ୍ଥ |                                        5                                       | ଲାଇନ୍ ପ୍ରସ୍ଥ                                                                                  |
+|        ପତଳା କରିବା |                               0.4                              | ଗାରର ଆକାର ଉପରେ ଚାପର ପ୍ରଭାବ                                                                    |
+|           ସ୍ମୂଥିଂ |                               0.5                              | ଗାରର ଧାର ମସୃଣ କରେ।                                                                            |
+|     ଗାର ସ୍ଥିରୀକରଣ |                               0.3                              | କଳମ କେତେ ମାତ୍ରାରେ ମାଉସ୍‌ର ଗତି ଅନୁସରଣ କରିବ।                                                    |
+|           କଲମ ଗାର |                        ଏକକ ରଙ୍ଗ (କଳା)                       | କଳମ ପଥରେ ବ୍ୟବହୃତ [ରଙ୍ଗ](../../paints/)।                                                       |
+|              ପୂରଣ |                      ଏକକ ରଙ୍ଗ (ସ୍ୱଚ୍ଛ)                      | ବନ୍ଦ ପଥ ଭିତରେ ବ୍ୟବହୃତ [ରଙ୍ଗ](../../paints/)।                                                  |

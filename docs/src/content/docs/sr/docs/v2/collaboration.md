@@ -2,78 +2,78 @@
 title: Saradnja
 ---
 
-:::caution[🧪 Experiment]
+:::caution[🧪 Eksperiment]
 
-This feature is behind an experiment flag. Read more [here](/community/nightly#experiments).
-Everything in this section is subject to change.
+Ovu funkciju treba uključiti u podešavanjima eksperimenata. Pročitajte više [ovde](/community/nightly#experiments).
+Sve u ovom odeljku podložno je promenama.
 
 :::
 
-## Introduction
+## Uvod
 
-Since the 2.0 beta version, Butterfly supports collaboration. This means that you can edit the same file with multiple people at the same time. This is useful if you want to work together on a document.
+Butterfly podržava saradnju od beta verzije 2.0. To znači da više osoba može istovremeno uređivati istu datoteku. Ovo je korisno kada želite da zajedno radite na dokumentu.
 
-## Collaboration options
+## Opcije saradnje
 
-Open **Collaboration options** from **Settings → Behaviors**, or use the gear button when starting, joining, or viewing a collaboration session. Choose **Save as default** to use your choices in future sessions, or **Save for this session** to override them for the current connection.
+Otvorite **Opcije saradnje** u odeljku **Podešavanja → Ponašanja** ili koristite dugme sa zupčanikom pri pokretanju, pridruživanju ili pregledu sesije saradnje. Izaberite **Sačuvaj kao podrazumevano** da biste koristili svoj izbor u budućim sesijama ili **Sačuvaj za ovu sesiju** da biste ga primenili samo na trenutnu vezu.
 
-- **Sync toolbar** shares toolbar changes. It is off by default.
-- **Sync current page** follows page navigation. It is off by default, so participants can work on different pages. Edits still update the page on which they were made.
-- **Sync current area** follows area navigation when **Sync current page** is enabled. It is off by default.
-- **Show collaborator cursors** and **Show live previews** control the presence you see on your current page. Both are on by default. Hiding live previews can improve performance on slower devices.
+- **Sinhronizuj traku sa alatima** deli izmene trake sa alatima. Ova opcija je podrazumevano isključena.
+- **Sinhronizuj trenutnu stranicu** prati prelazak sa stranice na stranicu. Podrazumevano je isključena da bi učesnici mogli da rade na različitim stranicama. Izmene i dalje ažuriraju stranicu na kojoj su napravljene.
+- **Sinhronizuj trenutnu oblast** prati kretanje između oblasti kada je uključena opcija **Sinhronizuj trenutnu stranicu**. Ova opcija je podrazumevano isključena.
+- Opcije **Prikaži pokazivače saradnika** i **Prikaži preglede uživo** određuju šta vidite od aktivnosti drugih učesnika na trenutnoj stranici. Obe su podrazumevano uključene. Skrivanje pregleda uživo može poboljšati performanse na sporijim uređajima.
 
-Toolbar, page, and area synchronization require both the sender and receiver to enable the corresponding option. Session overrides end when you stop the connection.
+Za sinhronizaciju trake sa alatima, stranice ili oblasti i pošiljalac i primalac moraju uključiti odgovarajuću opciju. Privremena podešavanja sesije prestaju da važe kada prekinete vezu.
 
 ## Swamp
 
-Swamp is a protocol that allows you to share your document with other people by using a remote server. This is useful if the other person is not in the same network as you. The server will just be a proxy for the connection and cannot read the data since it is all end-to-end encrypted.
+Swamp je protokol koji omogućava deljenje dokumenta sa drugima preko udaljenog servera. Ovo je korisno ako druga osoba nije u istoj mreži kao vi. Server će samo posredovati pri povezivanju i neće moći da čita podatke jer su svi šifrovani s kraja na kraj.
 
-### Setup Swamp
+### Podešavanje Swamp-a
 
-Create a swamp server by visiting the [swamp website](https://swamp.linwood.dev).
-Now enter the URL of the server in the collaboration view. The URL should look like this: `wss://example.com` or `ws://example.com`. Please note that only secure connections are allowed on the web. Please also make sure that the server is reachable from the internet.
+Napravite Swamp server na [sajtu projekta Swamp](https://swamp.linwood.dev).
+Sada unesite URL servera u prikazu saradnje. URL treba da izgleda ovako: `wss://example.com` ili `ws://example.com`. Imajte na umu da su u veb-verziji dozvoljene samo bezbedne veze. Proverite i da li je server dostupan preko interneta.
 
-Now you can just click on `Start` to start the server. With the given link you can share the document with other people. They can just enter the link in the connect dialog and click on `Connect`. This will connect them to the server and they will be able to edit the document.
+Sada samo kliknite na `Start` da biste pokrenuli server. Pomoću dobijene veze možete deliti dokument sa drugima. Dovoljno je da unesu vezu u dijalog za povezivanje i kliknu na `Connect`. Tako će se povezati sa serverom i moći da uređuju dokument.
 
-Butterfly tries to join as a guest when you click **Connect** or open an invite link. If the server requires authentication, Butterfly opens a dialog for your access token.
+Kada kliknete na **Poveži se** ili otvorite vezu iz pozivnice, Butterfly pokušava da se pridruži kao gost. Ako server zahteva potvrdu identiteta, Butterfly otvara dijalog za unos pristupnog tokena.
 
-Hosting can require a token with permission to create rooms. To require a token for hosting and allow guests to join, configure an authentication source and set `SWAMP_AUTH_REQUIRE_CONNECTION=false` and `SWAMP_AUTH_REQUIRE_CREATE=true`. See the [Swamp authentication settings](https://swamp.linwood.dev/docs/v1/setup/#authentication).
+Za pokretanje sesije može biti potreban token sa dozvolom za pravljenje soba. Da biste zahtevali token za pokretanje sesije i omogućili pristup gostima, podesite izvor za potvrdu identiteta i postavite `SWAMP_AUTH_REQUIRE_CONNECTION=false` i `SWAMP_AUTH_REQUIRE_CREATE=true`. Pogledajte [podešavanja potvrde identiteta za Swamp](https://swamp.linwood.dev/docs/v1/setup/#authentication).
 
-Use **Remember token for this server** to keep a token in secure storage after a successful connection. Butterfly remembers hosting and joining tokens separately. To forget a token, clear the checkbox the next time you connect with it. Invite links do not include access tokens.
+Izaberite **Zapamti token za ovaj server** da biste posle uspešnog povezivanja zadržali token u bezbednom skladištu. Butterfly odvojeno pamti tokene za pokretanje sesije i za pridruživanje. Da biste uklonili sačuvani token, poništite izbor u polju za potvrdu pri sledećem povezivanju pomoću tog tokena. Veze iz pozivnica ne sadrže pristupne tokene.
 
 ## WebSocket
 
-Butterfly uses a WebSocket server that will be hosted on your computer. This server needs to be accessible from the internet or your local network. The client will connect to this server. The server syncs all changes and events with all clients.
+Butterfly koristi WebSocket server koji će raditi na vašem računaru. Ovaj server mora biti dostupan preko interneta ili lokalne mreže. Klijent će se povezati sa ovim serverom. Server sinhronizuje sve izmene i događaje sa svim klijentima.
 
-### Setup the server
+### Podešavanje servera
 
 :::note
 
-This server feature is not available on the web.
+Ova serverska funkcija nije dostupna u veb-verziji.
 
 :::
 
-Firstly, enable the collaboration experiment in the settings. After that, open the document you want to share. Then click on the share button in the top-left corner, to the right of the title. This will open a dialog. Click on `Start server`.
+Prvo u podešavanjima uključite eksperiment za saradnju. Zatim otvorite dokument koji želite da delite. Kliknite na dugme za deljenje u gornjem levom uglu, desno od naslova. Otvoriće se dijalog. Kliknite na `Start server`.
 
-By default, the server will be hosted on all interfaces on port `28005`. You can change this in the dialog. You need to make sure that this server is accessible to the client.
-In the local network this should work out of the box. If you want to access the server from the internet, you need to forward the port in your router. You can find more information about this [here](https://en.wikipedia.org/wiki/Port_forwarding/).
+Server podrazumevano osluškuje port `28005` na svim mrežnim interfejsima. To možete promeniti u dijalogu. Proverite da li klijent može da pristupi ovom serveru.
+U lokalnoj mreži ovo bi trebalo da radi bez dodatnih podešavanja. Ako želite da pristupite serveru preko interneta, morate podesiti prosleđivanje porta na ruteru. Više informacija pronaći ćete [ovde](https://en.wikipedia.org/wiki/Port_forwarding/).
 
-If you cannot forward the port, you can use a service like [ngrok](https://ngrok.com/). This will create a tunnel to your local server. This is useful if you want to share the document with other people.
+Ako ne možete da prosledite port, možete koristiti uslugu poput [ngrok](https://ngrok.com/). Time se pravi tunel do lokalnog servera. Ovo je korisno ako želite da delite dokument sa drugima.
 
-For ngrok the command would look like this:
+Za ngrok komanda bi izgledala ovako:
 
 ```bash
 ngrok http 28005
 ```
 
-### Connect to the server
+### Povezivanje sa serverom
 
-Now you need to connect to the server. To do this, go to the home page and click on the plus button like you would create a new document. There you will see a new menu item called `Connect`.
+Sada treba da se povežete sa serverom. Idite na početnu stranicu i kliknite na dugme sa znakom plus kao kada pravite novi dokument. U meniju ćete videti novu stavku pod nazivom `Connect`.
 
-Click on this and you will see a dialog. Enter the connection URL here.
-If you are in the same network, you can use the local IP address of the computer where the server is running.
-The URL should look like this: `ws://{ip}:28005`. Replace `{ip}` with the IP address of the computer. You can find the IP address with the command `ipconfig` on Windows or `ifconfig` on Linux. On Android you can find the IP address in the Wi‑Fi settings.
+Kliknite na nju da biste otvorili dijalog. Ovde unesite URL za povezivanje.
+Ako ste u istoj mreži, možete koristiti lokalnu IP adresu računara na kome radi server.
+URL treba da izgleda ovako: `ws://{ip}:28005`. Zamenite `{ip}` IP adresom računara. IP adresu možete pronaći pomoću komande `ipconfig` na sistemu Windows ili `ifconfig` na sistemu Linux. Na Androidu IP adresu možete pronaći u podešavanjima za Wi‑Fi.
 
-If you are not in the same network, you need to use the public IP address of the computer. You can find this by searching for `what is my IP` in your favorite search engine. The URL should look like the one above, but with the public IP address.
+Ako niste u istoj mreži, morate koristiti javnu IP adresu računara. Možete je pronaći tako što ćete u omiljeni pretraživač uneti `what is my IP`. URL treba da izgleda kao u gornjem primeru, ali sa javnom IP adresom.
 
-If you use ngrok, the setup is a bit different. Replace the `https` with `wss` and add the port `:28005` at the end. The URL should look like this: `wss://{random}:28005`. Replace the random part with the part that ngrok gives you.
+Ako koristite ngrok, podešavanje je malo drugačije. Zamenite `https` sa `wss` i na kraju dodajte port `:28005`. URL treba da izgleda ovako: `wss://{random}:28005`. Nasumični deo zamenite delom koji dobijete od servisa ngrok.

@@ -2,45 +2,45 @@
 title: Paketti
 ---
 
-A pack holds reusable content for documents. Open the Butterfly menu and select **Packs** to create, import, or manage one. Packs can contain components for the Stamp tool, color palettes, text styles, textures, tool presets, and toolbar layouts.
+Pakettiin tallennetaan asiakirjoissa uudelleen käytettävää sisältöä. Luo, tuo ja hallitse paketteja avaamalla Butterfly-valikko ja valitsemalla **Paketit**. Paketit voivat sisältää Leima-työkalun komponentteja, väripaletteja, tekstityylejä, tekstuureja, työkalujen esiasetuksia ja työkalupalkkien asetteluja.
 
-Packs are saved globally, so you can use them in any document. If you want to share the pack in a document, you can bundle it with the document. The Packs dialog also lets you switch storage connections and export a pack as a packaged or raw Butterfly file.
+Paketit tallennetaan yhteisesti, joten voit käyttää niitä missä tahansa asiakirjassa. Jos haluat jakaa paketin asiakirjan mukana, voit sisällyttää sen asiakirjaan. Paketit-ikkunassa voit myös vaihtaa tallennusyhteyttä ja viedä paketin pakattuna tai raakamuotoisena Butterfly-tiedostona.
 
 ## Ominaisuudet
 
-|   Nimi | Kuvaus                                                     |
-| -----: | :--------------------------------------------------------- |
-|   Nimi | The name of the pack                                       |
-| Tekijä | The author of the pack (Automatic Copy) |
-| Versio | The version of the pack                                    |
-| Kuvaus | Pakkausta koskeva kuvaus                                   |
+|   Nimi | Kuvaus         |
+| -----: | :------------- |
+|   Nimi | Paketin nimi   |
+| Tekijä | Paketin tekijä |
+| Versio | Paketin versio |
+| Kuvaus | Paketin kuvaus |
 
-## Components {#components}
+## Komponentit {#components}
 
-Components are a way to save elements that you use often. You can create your own components or import an existing one using packs.
+Komponenttien avulla voit tallentaa usein käyttämiäsi elementtejä. Voit luoda omia komponentteja tai tuoda valmiita komponenteja pakettien avulla.
 
-Use the components navigator page to paste components into your notes.
+Liitä komponentteja muistiinpanoihisi navigaattorin komponenttisivulta.
 
-### Adding a component into a pack {#adding-a-component-into-a-pack}
+### Komponentin lisääminen pakettiin {#adding-a-component-into-a-pack}
 
-To add a component:
+Komponentin lisääminen:
 
-1. Select the elements on the infinite canvas
-2. Double tap or right click to summon the context menu
-3. Press the plus icon (Add to pack)
-4. Choose the pack
-5. Give a name to the new component, it can be anything.
+1. Valitse elementit rajattomalta piirtoalueelta
+2. Avaa kontekstivalikko kaksoisnapauttamalla tai napsauttamalla hiiren kakkospainikkeella
+3. Paina pluskuvaketta (Lisää pakettiin)
+4. Valitse paketti
+5. Anna uudelle komponentille haluamasi nimi.
 
-You can use these components with the [stamp tool](../tools/stamp).
+Voit käyttää näitä komponentteja [Leima-työkalulla](../tools/stamp).
 
-## Styles
+## Tyylit
 
-Styles are used to customize the appearance of the text. The paragraph styles can be used to format a whole paragraph (like a heading), while the text styles can be used to format only a part of the text (like a bold word).
+Tyyleillä voit mukauttaa tekstin ulkoasua. Kappaletyyleillä voit muotoilla kokonaisen kappaleen, kuten otsikon, ja tekstityyleillä vain osan tekstistä, kuten yksittäisen lihavoidun sanan.
 
-## Palettes
+## Paletit
 
-The color palettes can be used to quickly select colors for the colorable tools. You will see a color picker overlay (as mentioned in the [color picker documentation](../colors)) when you edit a color.
+Väripaleteista voit nopeasti valita värejä työkaluille, joiden väriä voi muuttaa. Kun muokkaat väriä, näkyviin tulee [värivalitsimen ohjeissa](../colors) kuvattu värivalitsin.
 
-## Tools and toolbars
+## Työkalut ja työkalupalkit
 
-Tool presets from packs appear in the [Add catalog](../add/). Save a configured tool as a preset from its properties view to use those settings again. In [Utilities → Toolbars](../utilities/#toolbars), you can save the current toolbar arrangement into a pack and select a saved layout for the document.
+Pakettien työkaluesiasetukset näkyvät [Lisää-luettelossa](../add/). Voit käyttää samoja asetuksia uudelleen tallentamalla työkalun esiasetukseksi sen ominaisuusnäkymässä. Kohdassa [Apuohjelmat → Työkalupalkit](../utilities/#toolbars) voit tallentaa nykyisen työkalupalkin asettelun pakettiin ja valita asiakirjalle tallennetun asettelun.

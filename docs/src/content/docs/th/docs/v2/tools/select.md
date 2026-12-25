@@ -1,37 +1,36 @@
 ---
-title: Select tool
+title: เครื่องมือ «เลือก»
 ---
 
-Use the Select tool to choose one or more canvas elements, then move, resize, or open their [Context menu](../../context_menu). Choose **Rectangle** mode to drag a rectangular selection region or **Lasso** mode to draw around irregular content.
+ใช้เครื่องมือเลือกเพื่อเลือกองค์ประกอบบนผืนผ้าใบหนึ่งรายการขึ้นไป แล้วย้าย ปรับขนาด หรือเปิด[เมนูบริบท](../../context_menu) เลือกโหมด **สี่เหลี่ยมผืนผ้า** เพื่อลากกรอบสี่เหลี่ยม หรือโหมด **ลาสโซ** เพื่อวาดล้อมรอบเนื้อหารูปร่างไม่สม่ำเสมอ
 
-After selecting an element, open its properties to edit values such as position and rotation. The context menu offers clipboard, arranging, layer, collection, and export actions. If you long press an empty part of the canvas, you can paste clipboard content at that position.
+เมื่อเลือกองค์ประกอบแล้ว ให้เปิดคุณสมบัติเพื่อแก้ไขค่าต่าง ๆ เช่น ตำแหน่งและมุมหมุน เมนูบริบทมีคำสั่งเกี่ยวกับคลิปบอร์ด การจัดเรียง เลเยอร์ คอลเล็กชัน และการส่งออก กดพื้นที่ว่างบนผืนผ้าใบค้างไว้เพื่อวางเนื้อหาจากคลิปบอร์ดที่ตำแหน่งนั้น
 
-## Configuration
+## การตั้งค่า
 
-| Property              |     Default    | คำอธิบาย                                                                                                    |
-| --------------------- | :------------: | ----------------------------------------------------------------------------------------------------------- |
-| Mode                  |   สี่เหลี่ยม   | Mode of selection. Valid are Rectangle and Lasso                                            |
-| Hit mode              | Touch anywhere | [Hit shapes mode](#hit-mode)                                                                                |
-| Proportional resizing |        —       | Expand this section to choose which parts of selected elements should scale proportionally. |
+| คุณสมบัติ            |  ค่าเริ่มต้น  | คำอธิบาย                                                                 |
+| -------------------- | :-----------: | ------------------------------------------------------------------------ |
+| โหมด                 |   สี่เหลี่ยม  | โหมดการเลือก เลือกได้ระหว่างสี่เหลี่ยมผืนผ้ากับลาสโซ                     |
+| โหมดตรวจจับการสัมผัส | แตะที่ใดก็ได้ | [โหมดสัมผัสรูปร่าง](#hit-mode)                                           |
+| ปรับขนาดตามสัดส่วน   |       —       | ขยายส่วนนี้เพื่อเลือกว่าส่วนใดขององค์ประกอบที่เลือกควรปรับขนาดตามสัดส่วน |
 
-The **Proportional resizing** section contains two independent options:
+ส่วน **ปรับขนาดตามสัดส่วน** มีสองตัวเลือกที่ตั้งค่าแยกกันได้
 
-| Option              | Default | คำอธิบาย                                                                                                                     |
-| ------------------- | :-----: | ---------------------------------------------------------------------------------------------------------------------------- |
-| Keep aspect ratio   |   Off   | Preserve the selected elements' proportions when resizing. Hold Shift to constrain when off. |
-| Scale stroke widths |   Off   | Scale the width of element strokes proportionally when resizing.                                             |
+| ตัวเลือก                  | ค่าเริ่มต้น | คำอธิบาย                                                                              |
+| ------------------------- | :---------: | ------------------------------------------------------------------------------------- |
+| คงอัตราส่วนภาพ            |     ปิด     | คงสัดส่วนขององค์ประกอบที่เลือกเมื่อปรับขนาด หากปิดอยู่ ให้กด Shift ค้างเพื่อคงสัดส่วน |
+| ปรับความหนาเส้นตามสัดส่วน |     ปิด     | ปรับความกว้างเส้นขององค์ประกอบตามสัดส่วนเมื่อปรับขนาด                                 |
 
-The lock control in the selection outline constrains movement only. It does not affect aspect-ratio preservation.
+ปุ่มล็อกบนกรอบที่เลือกจำกัดเฉพาะการเคลื่อนย้าย ไม่มีผลต่อการคงอัตราส่วนภาพ
 
-### Hit mode {#hit-mode}
+### โหมดตรวจจับการสัมผัส {#hit-mode}
 
-Defines which part of an element needs to be touched for it to be selected.
+กำหนดว่าต้องแตะส่วนใดขององค์ประกอบจึงจะเลือกได้
 
-Note that Touch edges and Touch anywhere are only relevant for [shapes](../shape)
-and [polygons](../polygon).
+โปรดทราบว่าโหมดแตะขอบและแตะที่ใดก็ได้มีผลเฉพาะกับ[รูปร่าง](../shape)และ[รูปหลายเหลี่ยม](../polygon)
 
-|                          Mode | คำอธิบาย                                                                                    |
-| ----------------------------: | :------------------------------------------------------------------------------------------ |
-|                Full Selection | The selected area needs to fully enclose the element.                       |
-|    Select when touching edges | The shape will be selected when the selected area intersects any edge.      |
-| Select when touching anywhere | The shape will be selected when any part of it is inside the selected area. |
+|                     โหมด | คำอธิบาย                                                   |
+| -----------------------: | :--------------------------------------------------------- |
+|             เลือกทั้งหมด | พื้นที่ที่เลือกต้องครอบคลุมองค์ประกอบทั้งหมด               |
+|         เลือกเมื่อแตะขอบ | รูปร่างจะถูกเลือกเมื่อพื้นที่ที่เลือกตัดกับขอบด้านใดก็ได้  |
+| เลือกเมื่อแตะส่วนใดก็ได้ | รูปร่างจะถูกเลือกเมื่อส่วนใดส่วนหนึ่งอยู่ในพื้นที่ที่เลือก |

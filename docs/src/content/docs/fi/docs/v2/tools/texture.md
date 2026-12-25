@@ -2,26 +2,26 @@
 title: Tekstuuri
 ---
 
-The texture tool allows you to add a background texture to a small area of the canvas.
-Use it when only a part of the canvas should have a background pattern. To change the background of
-the whole page, use the [background settings](../../background) instead.
+Tekstuuri-työkalulla voit lisätä taustatekstuurin pieneen osaan piirtoaluetta.
+Käytä sitä, kun taustakuvio tarvitaan vain osaan piirtoaluetta. Jos haluat muuttaa koko sivun
+taustaa, käytä [tausta-asetuksia](../../background).
 
-## Usage
+## Käyttö
 
-1. Select the texture tool.
-2. Choose the texture in the tool configuration.
-3. Drag on the canvas to create the textured area.
+1. Valitse Tekstuuri-työkalu.
+2. Valitse tekstuuri työkalun asetuksista.
+3. Luo teksturoitu alue vetämällä piirtoalueella.
 
-The created texture behaves like a surface element. You can move, resize, arrange, or delete it like
-other elements.
+Luotu tekstuuri toimii pintaelementin tavoin. Voit siirtää, järjestää ja poistaa sen sekä muuttaa sen kokoa
+kuten muidenkin elementtien.
 
 ## Asetukset
 
-| Ominaisuus                 | Oletus            | Kuvaus                                                                            |
-| -------------------------- | ----------------- | --------------------------------------------------------------------------------- |
-| Texture preset             | Blank pattern     | Choose a built-in light or dark pattern, then customize it.       |
-| Background color and alpha | White, 255        | Color and opacity behind the pattern lines.                       |
-| Vertical lines             | Width 0, count 1  | Adjust line color, alpha, spacing, group count, and stroke width. |
-| Horizontal lines           | Height 0, count 1 | Adjust line color, alpha, spacing, group count, and stroke width. |
+| Ominaisuus           | Oletus                 | Kuvaus                                                                                               |
+| -------------------- | ---------------------- | ---------------------------------------------------------------------------------------------------- |
+| Tekstuurin esiasetus | Tyhjä kuvio            | Valitse valmis vaalea tai tumma kuvio ja mukauta sitä.                               |
+| Taustaväri ja alfa   | Valkoinen, 255         | Kuvioviivojen takana olevan taustan väri ja peittävyys.                              |
+| Pystyviivat          | Leveys 0, lukumäärä 1  | Säädä viivojen väriä, alfa-arvoa, välistystä, ryhmän viivamäärää ja viivan leveyttä. |
+| Vaakaviivat          | Korkeus 0, lukumäärä 1 | Säädä viivojen väriä, alfa-arvoa, välistystä, ryhmän viivamäärää ja viivan leveyttä. |
 
-These are the same pattern controls used for a [page background](../../background/#pattern-layers). The Texture tool creates a separate canvas element; [paint](../../paints/) controls strokes and fills on drawing tools.
+Samoja kuvioasetuksia käytetään [sivun taustassa](../../background/#pattern-layers). Tekstuuri-työkalu luo erillisen elementin piirtoalueelle. [Maalaustyyli](../../paints/) ohjaa piirtotyökalujen viivoja ja täyttöjä.

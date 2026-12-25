@@ -2,43 +2,43 @@
 title: Шари
 ---
 
-Layers allow you to separate elements from each other and choose which layers are rendered on top of
-others.
+Шари дають змогу розділяти елементи й вибирати, які шари відображатимуться поверх
+інших.
 
-Layers are drawn from bottom to top, so the top layer will be shown above all other layers.
+Шари малюються знизу вгору, тому верхній шар відображається над усіма іншими.
 
-:::note\[Note]
+:::note
 
-Be aware that [Collections](../tools/collection) are not the same as layers. Collections are a
-lightweight way to group elements, but do not affect the order in which they are rendered.
+Зверніть увагу, що [колекції](../tools/collection) відрізняються від шарів. Колекції — це
+простий спосіб групування елементів без зміни порядку їх відображення.
 
 :::
 
-## The Layers dialog
+## Діалогове вікно «Шари»
 
-Open the layer dialog by clicking on the Butterfly button and selecting Layers, or by selecting the
-Layers icon in the Navigation Rail if it is enabled.
+Щоб відкрити вікно шарів, натисніть кнопку Butterfly й виберіть «Шари» або натисніть
+піктограму шарів на навігаційній смузі, якщо її ввімкнено.
 
-Тут ви можете побачити усі шари проекту. To create a new layer, use the Create button. To
-show or hide a layer, use the eye button. To reorder the layers, click and drag the handle on the
-right. You can also delete, rename, or duplicate a layer by right-clicking the layer or selecting
-the three dots.
+Тут можна переглянути всі шари проєкту. Щоб створити новий шар, натисніть кнопку «Створити». Щоб
+показати чи приховати шар, натисніть кнопку з оком. Щоб змінити порядок шарів, перетягніть маркер
+праворуч. Також можна видалити, перейменувати чи дублювати шар, клацнувши його правою кнопкою миші або натиснувши
+три крапки.
 
-## Arrange {#arrange}
+## Організувати {#arrange}
 
-Within a layer you can set the rendering order by arranging the elements using
-the [context menu](../context_menu).
+Порядок відображення елементів усередині шару можна змінити за допомогою
+[контекстного меню](../context_menu).
 
-|                     Опція | Опис                                                                              |
-| ------------------------: | --------------------------------------------------------------------------------- |
-|          Поверніть вперед | Renders the selection on top of the first element in front of it. |
-|          Відправити назад | Renders the selection under the first element behind it.          |
-| Привести на передній план | Renders the selection in front of everything else.                |
-| Відправити на задній план | Renders the selection behind everything else.                     |
+|                     Параметр | Опис                                                                     |
+| ---------------------------: | ------------------------------------------------------------------------ |
+|           Перемістити вперед | Переміщує виділення перед найближчим елементом попереду. |
+|            Перемістити назад | Переміщує виділення за найближчий елемент позаду.        |
+| Перемістити на передній план | Розміщує виділення перед усіма іншими елементами.        |
+|   Перемістити на задній план | Розміщує виділення за всіма іншими елементами.           |
 
-By default, elements within the same layer that were placed later are put in front of elements that
-were placed before them.
-This order stays consistent except when changed via the context menu.
+Типово нові елементи розміщуються перед тими, які
+було додано до цього шару раніше.
+Порядок зберігається, доки ви не зміните його через контекстне меню.
 
-For moved elements to be placed on top, enable `Bring moved elements to front` in the behaviors
-settings.
+Щоб переміщені елементи опинялися зверху, увімкніть `Bring moved elements to front` у налаштуваннях
+поведінки.

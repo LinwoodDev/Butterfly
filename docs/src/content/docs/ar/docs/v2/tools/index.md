@@ -2,14 +2,14 @@
 title: "أدوات"
 ---
 
-Tools draw, edit, import, or arrange content on the canvas. View tools control how you work with it, while action tools run a command immediately.
+تتيح لك الأدوات رسم المحتوى على اللوحة وتحريره واستيراده وترتيبه. تتحكّم أدوات العرض في كيفية التعامل معه، بينما تنفّذ أدوات الإجراءات أمرًا فورًا.
 
-Use the sidebar to learn more about individual tools. For file workflows, see [Importing](../importing/) and [Exporting](../exporting/).
+استخدم الشريط الجانبي لمعرفة المزيد عن كل أداة. للتعرّف على طرق التعامل مع الملفات، راجع [الاستيراد](../importing/) و[التصدير](../exporting/).
 
-Add a tool with the plus button. Drag toolbar tools to reorder them, and select one to use it. Select a configurable tool again to open its properties. Action tools run immediately when selected.
+أضف أداة باستخدام زر الجمع. اسحب الأدوات على شريط الأدوات لإعادة ترتيبها، وحدّد إحداها لاستخدامها. حدّد أداة قابلة للضبط مجددًا لفتح خصائصها. تُشغَّل أدوات الإجراءات فور تحديدها.
 
-The name of the tool will be displayed as tooltip on hover on the tool.
+يظهر اسم الأداة في تلميح عند تمرير المؤشر فوقها.
 
-## Temporary tools {#temporary-tools}
+## أدوات مؤقتة {#temporary-tools}
 
-There can be only one temporary tool at a time. It appears on the left of the toolbar and will disappear when another tool is selected.
+يمكن استخدام أداة مؤقتة واحدة فقط في كل مرة. تظهر على يسار شريط الأدوات وتختفي عند تحديد أداة أخرى.

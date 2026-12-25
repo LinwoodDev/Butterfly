@@ -1,37 +1,37 @@
 ---
-title: Select tool
+title: כלי «בחר»
 ---
 
-Use the Select tool to choose one or more canvas elements, then move, resize, or open their [Context menu](../../context_menu). Choose **Rectangle** mode to drag a rectangular selection region or **Lasso** mode to draw around irregular content.
+השתמשו בכלי הבחירה כדי לבחור רכיב אחד או יותר במשטח הציור, להזיז אותם, לשנות את גודלם או לפתוח את [תפריט ההקשר](../../context_menu) שלהם. בחרו במצב **מלבן** כדי לגרור אזור בחירה מלבני או במצב **לאסו** כדי להקיף תוכן בעל מתאר לא סדיר.
 
-After selecting an element, open its properties to edit values such as position and rotation. The context menu offers clipboard, arranging, layer, collection, and export actions. If you long press an empty part of the canvas, you can paste clipboard content at that position.
+לאחר בחירת רכיב פתחו את המאפיינים שלו כדי לערוך ערכים כמו מיקום וסיבוב. תפריט ההקשר מציע פעולות הקשורות ללוח, לסידור, לשכבות, לאוספים ולייצוא. לחיצה ממושכת על מקום ריק במשטח הציור מאפשרת להדביק בו את תוכן הלוח.
 
-## Configuration
+## הגדרות
 
-| Property              |     Default    | תיאור                                                                                                       |
-| --------------------- | :------------: | ----------------------------------------------------------------------------------------------------------- |
-| Mode                  |      מלבן      | Mode of selection. Valid are Rectangle and Lasso                                            |
-| Hit mode              | Touch anywhere | [Hit shapes mode](#hit-mode)                                                                                |
-| Proportional resizing |        —       | Expand this section to choose which parts of selected elements should scale proportionally. |
+| מאפיין          |   ברירת מחדל   | תיאור                                                                                                     |
+| --------------- | :------------: | --------------------------------------------------------------------------------------------------------- |
+| מצב             |      מלבן      | מצב הבחירה. ניתן לבחור בין מלבן ללאסו                                                     |
+| מצב זיהוי מגע   | נגיעה בכל מקום | [מצב מגע בצורות](#hit-mode)                                                                               |
+| שינוי גודל יחסי |        —       | הרחיבו את המקטע כדי לבחור באילו חלקים של הרכיבים הנבחרים יישמרו הפרופורציות בשינוי הגודל. |
 
-The **Proportional resizing** section contains two independent options:
+המקטע **שינוי גודל תוך שמירה על הפרופורציות** מכיל שתי אפשרויות בלתי תלויות:
 
-| Option              | Default | תיאור                                                                                                                        |
-| ------------------- | :-----: | ---------------------------------------------------------------------------------------------------------------------------- |
-| Keep aspect ratio   |   Off   | Preserve the selected elements' proportions when resizing. Hold Shift to constrain when off. |
-| Scale stroke widths |   Off   | Scale the width of element strokes proportionally when resizing.                                             |
+| אפשרות                          | ברירת מחדל | תיאור                                                                                                                                               |
+| ------------------------------- | :--------: | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| שמירה על יחס הממדים             |    כבוי    | שמירה על הפרופורציות של הרכיבים הנבחרים בעת שינוי הגודל. כשהאפשרות כבויה, החזיקו את Shift כדי לשמור על הפרופורציות. |
+| שינוי עובי הקווים לפי קנה המידה |    כבוי    | התאמת עובי הקווים של הרכיבים באופן יחסי לשינוי הגודל.                                                                               |
 
-The lock control in the selection outline constrains movement only. It does not affect aspect-ratio preservation.
+פקד הנעילה במסגרת הבחירה מגביל את התנועה בלבד. הוא אינו משפיע על שמירת יחס הממדים.
 
-### Hit mode {#hit-mode}
+### מצב זיהוי מגע {#hit-mode}
 
-Defines which part of an element needs to be touched for it to be selected.
+קובע באיזה חלק של רכיב יש לגעת כדי לבחור אותו.
 
-Note that Touch edges and Touch anywhere are only relevant for [shapes](../shape)
-and [polygons](../polygon).
+שימו לב שנגיעה בקצוות ונגיעה בכל מקום חלות רק על [צורות](../shape)
+ו[מצולעים](../polygon).
 
-|                          Mode | תיאור                                                                                       |
-| ----------------------------: | :------------------------------------------------------------------------------------------ |
-|                Full Selection | The selected area needs to fully enclose the element.                       |
-|    Select when touching edges | The shape will be selected when the selected area intersects any edge.      |
-| Select when touching anywhere | The shape will be selected when any part of it is inside the selected area. |
+|                    מצב | תיאור                                                                |
+| ---------------------: | :------------------------------------------------------------------- |
+|             בחירה מלאה | האזור הנבחר צריך להקיף את הרכיב במלואו.              |
+|      בחירה בנגיעה בקצה | הצורה תיבחר כשאזור הבחירה יחתוך קצה כלשהו שלה.       |
+| בחירה בנגיעה בכל נקודה | הצורה תיבחר כשחלק כלשהו ממנה יימצא בתוך אזור הבחירה. |

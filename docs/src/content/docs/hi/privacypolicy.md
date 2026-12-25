@@ -1,71 +1,71 @@
 ---
-title: Privacy Policy
+title: गोपनीयता नीति
 tableOfContents: false
 ---
 
-This is the privacy policy of the app. Please read it carefully.
-Click [here](https://go.linwood.dev/privacypolicy) to read the privacy policy of the website.
+यह ऐप की गोपनीयता नीति है। कृपया इसे ध्यान से पढ़ें।
+वेबसाइट की गोपनीयता नीति पढ़ने के लिए [यहाँ](https://go.linwood.dev/privacypolicy) क्लिक करें।
 
-CodeDoctor built the Butterfly app as an Open Source app. This SERVICE is provided by CodeDoctor at no cost and is intended for use as is.
+CodeDoctor ने Butterfly को एक ओपन सोर्स ऐप के रूप में बनाया है। CodeDoctor यह सेवा मुफ़्त प्रदान करता है और इसका उपयोग इसके मौजूदा स्वरूप में ही किया जाना है।
 
-This page is used to inform visitors regarding my policies with the collection, use, and disclosure of Personal Information if anyone decided to use my Service.
+इस पेज पर मैं आगंतुकों को बताता हूँ कि मेरी सेवा का उपयोग करने पर उनकी निजी जानकारी के संग्रह, उपयोग और खुलासे के संबंध में मेरी क्या नीतियाँ हैं।
 
-If you choose to use my Service, then you agree to the collection and use of information in relation to this policy. The Personal Information that I collect is used for providing and improving the
-Service. I will not use or share your information with anyone except as described in this Privacy Policy.
+अगर आप मेरी सेवा इस्तेमाल करने का निर्णय लेते हैं, तो आप इस नीति के अनुसार जानकारी के संग्रह और उपयोग से सहमत हैं। मैं जो निजी जानकारी एकत्र करता हूँ, उसका उपयोग सेवा प्रदान करने और
+उसे बेहतर बनाने के लिए होता है। मैं आपकी जानकारी का उपयोग या उसे किसी से साझा सिर्फ़ इस गोपनीयता नीति में बताए गए तरीकों से करूँगा।
 
-The terms used in this Privacy Policy have the same meanings as in our Terms and Conditions, which is accessible at Butterfly unless otherwise defined in this Privacy Policy.
+इस गोपनीयता नीति में इस्तेमाल किए गए शब्दों का अर्थ वही है जो Butterfly में उपलब्ध हमारे नियमों और शर्तों में है, जब तक कि इस नीति में उन्हें अलग तरह से परिभाषित न किया गया हो।
 
-**Information Collection and Use**
+**जानकारी का संग्रह और उपयोग**
 
-For a better experience, while using our Service, I may require you to provide us with certain personally identifiable information. The information that I request will be retained on your device and
-is not collected by me in any way.
+हमारी सेवा का उपयोग करते समय आपको बेहतर अनुभव देने के लिए मैं आपसे आपकी पहचान से जुड़ी कुछ जानकारी माँग सकता हूँ। मेरे द्वारा माँगी गई जानकारी आपके डिवाइस पर ही रहेगी
+और मैं उसे किसी भी तरह से एकत्र नहीं करता।
 
-The app does use third party services that may collect information used to identify you.
+ऐप तीसरे पक्ष की ऐसी सेवाओं का उपयोग करता है जो आपकी पहचान के लिए इस्तेमाल की जा सकने वाली जानकारी एकत्र कर सकती हैं।
 
-Link to privacy policy of third party service providers used by the app
+ऐप में इस्तेमाल होने वाली तीसरे पक्ष की सेवाओं के प्रदाताओं की गोपनीयता नीतियों के लिंक
 
 - [Google Play Services](https://www.google.com/policies/privacy/)
 
-**Cookies**
+**कुकीज़**
 
-Cookies are files with a small amount of data that are commonly used as anonymous unique identifiers. These are sent to your browser from the websites that you visit and are stored on your device's
-internal memory.
+कुकीज़ थोड़े से डेटा वाली फ़ाइलें होती हैं, जिनका इस्तेमाल आम तौर पर नाम बताए बिना अलग-अलग उपयोगकर्ताओं की पहचान करने के लिए होता है। आप जिन वेबसाइटों पर जाते हैं, वे इन्हें आपके ब्राउज़र को भेजती हैं और ये आपके डिवाइस की
+आंतरिक मेमोरी में सहेजी जाती हैं।
 
-This Service does not use these “cookies” explicitly. However, the app may use third party code and libraries that use “cookies” to collect information and improve their services. You have the option
-to either accept or refuse these cookies and know when a cookie is being sent to your device. If you choose to refuse our cookies, you may not be able to use some portions of this Service.
+यह सेवा सीधे तौर पर इन “कुकीज़” का उपयोग नहीं करती। हालाँकि, ऐप में तीसरे पक्ष के ऐसे कोड और लाइब्रेरी इस्तेमाल हो सकते हैं जो जानकारी एकत्र करने और अपनी सेवाएँ बेहतर बनाने के लिए “कुकीज़” का उपयोग करते हैं। आप इन कुकीज़ को स्वीकार या अस्वीकार कर सकते हैं
+और यह जान सकते हैं कि आपके डिवाइस पर कुकी कब भेजी जा रही है। अगर आप हमारी कुकीज़ अस्वीकार करते हैं, तो हो सकता है कि आप इस सेवा के कुछ हिस्सों का उपयोग न कर पाएँ।
 
-**Service Providers**
+**सेवा प्रदाता**
 
-I may employ third-party companies and individuals due to the following reasons:
+मैं इन कारणों से बाहरी कंपनियों और व्यक्तियों की सेवाएँ ले सकता हूँ:
 
-- To facilitate our Service;
-- To provide the Service on our behalf;
-- To perform Service-related services; or
-- To assist us in analyzing how our Service is used.
+- हमारी सेवा का संचालन आसान बनाने के लिए,
+- हमारी ओर से सेवा प्रदान करने के लिए,
+- सेवा से जुड़े काम करने के लिए या
+- हमारी सेवा का उपयोग कैसे होता है, इसका विश्लेषण करने में हमारी मदद करने के लिए।
 
-I want to inform users of this Service that these third parties have access to your Personal Information. The reason is to perform the tasks assigned to them on our behalf. However, they are obligated
-not to disclose or use the information for any other purpose.
+मैं इस सेवा के उपयोगकर्ताओं को बताना चाहता हूँ कि इन तीसरे पक्षों को आपकी निजी जानकारी तक पहुँच प्राप्त है। यह पहुँच उन्हें हमारी ओर से सौंपे गए काम पूरे करने के लिए दी जाती है। हालाँकि, वे इस जानकारी का खुलासा न करने
+और इसे किसी अन्य उद्देश्य के लिए इस्तेमाल न करने के लिए बाध्य हैं।
 
-**Security**
+**सुरक्षा**
 
-I value your trust in providing us your Personal Information, thus we are striving to use commercially acceptable means of protecting it. But remember that no method of transmission over the internet,
-or method of electronic storage is 100% secure and reliable, and I cannot guarantee its absolute security.
+अपनी निजी जानकारी देने में आपने हम पर जो भरोसा किया है, उसकी मैं कद्र करता हूँ। इसलिए हम इसकी सुरक्षा के लिए व्यावसायिक रूप से स्वीकार्य तरीके अपनाने का प्रयास करते हैं। ध्यान रखें कि इंटरनेट पर जानकारी भेजने या उसे इलेक्ट्रॉनिक रूप से सहेजने का
+कोई भी तरीका 100% सुरक्षित और भरोसेमंद नहीं है, इसलिए मैं इसकी पूर्ण सुरक्षा की गारंटी नहीं दे सकता।
 
-**Links to Other Sites**
+**दूसरी साइटों के लिंक**
 
-This Service may contain links to other sites. If you click on a third-party link, you will be directed to that site. Note that these external sites are not operated by me. Therefore, I strongly
-advise you to review the Privacy Policy of these websites. I have no control over and assume no responsibility for the content, privacy policies, or practices of any third-party sites or services.
+इस सेवा में दूसरी साइटों के लिंक हो सकते हैं। तीसरे पक्ष के किसी लिंक पर क्लिक करने से आप उसकी साइट पर पहुँच जाएँगे। ध्यान दें कि मैं इन बाहरी साइटों का संचालन नहीं करता। इसलिए मेरी पुरज़ोर सलाह है कि आप
+इन वेबसाइटों की गोपनीयता नीति पढ़ें। तीसरे पक्ष की साइटों या सेवाओं की सामग्री, गोपनीयता नीतियों या कार्यप्रणालियों पर मेरा कोई नियंत्रण नहीं है और मैं इनकी कोई ज़िम्मेदारी नहीं लेता।
 
-**Changes to This Privacy Policy**
+**इस गोपनीयता नीति में बदलाव**
 
-I may update our Privacy Policy from time to time. Thus, you are advised to review this page periodically for any changes. I will notify you of any changes by posting the new Privacy Policy on this
-page.
+मैं समय-समय पर हमारी गोपनीयता नीति अपडेट कर सकता हूँ। इसलिए बदलावों की जानकारी के लिए समय-समय पर यह पेज देखते रहें। किसी भी बदलाव की सूचना मैं इस पेज पर नई गोपनीयता नीति
+प्रकाशित करके दूँगा।
 
-This policy is effective as of 2021-02-07
+यह नीति 2021-02-07 से प्रभावी है।
 
-**Contact Us**
+**हमसे संपर्क करें**
 
-If you have any questions or suggestions about my Privacy Policy, do not hesitate to contact me at contact@linwood.dev.
+मेरी गोपनीयता नीति के बारे में कोई सवाल या सुझाव हो तो बेझिझक मुझे contact@linwood.dev पर लिखें।
 
-This privacy policy page was created at [privacypolicytemplate.net](https://privacypolicytemplate.net) and modified/generated
-by [App Privacy Policy Generator](https://app-privacy-policy-generator.nisrulz.com/)
+गोपनीयता नीति का यह पेज [privacypolicytemplate.net](https://privacypolicytemplate.net) पर बनाया गया और
+[App Privacy Policy Generator](https://app-privacy-policy-generator.nisrulz.com/) से संशोधित या तैयार किया गया।

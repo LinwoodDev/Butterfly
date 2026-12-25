@@ -1,23 +1,23 @@
 ---
-title: Ruler tool
+title: Linjal
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 Verktyg som kan slås av och på]
 
-This is a special tool.
-You can't select it and it gets toggled if you click on it.
+Det här är ett specialverktyg.
+Det går inte att välja verktyget. Klicka på det för att slå på eller av det.
 
 :::
 
-Click the Ruler tool to show a ruler over the canvas; click it again to hide it. When the pointer is over the ruler, drawing input snaps to the nearer ruler edge. This makes it easier to draw a straight line with another drawing tool.
+Klicka på verktyget Linjal för att visa en linjal över arbetsytan. Klicka igen för att dölja den. När pekaren är över linjalen fäster ritstrecket vid den närmaste kanten. Det gör det enklare att dra en rak linje med ett annat ritverktyg.
 
-Drag the ruler to move it. Rotate it with a touch gesture or with the secondary mouse button while dragging. The angle control in the ruler's properties lets you enter an exact rotation. Rotation snaps near quarter turns to help align the ruler horizontally or vertically.
+Dra i linjalen för att flytta den. Rotera den med en pekgest eller genom att dra med den sekundära musknappen nedtryckt. I linjalens egenskaper kan du ange en exakt rotationsvinkel. Nära varje kvarts varv fäster linjalen i vågrätt eller lodrätt läge.
 
 ## Konfiguration
 
-| Egenskap | Standard    | Beskrivning                                                               |
-| -------- | ----------- | ------------------------------------------------------------------------- |
-| Storlek  | 100         | The ruler's height.                                       |
-| Bakgrund | Ej inställd | Fill color of the ruler; uses the theme when unset.       |
-| Förgrund | Ej inställd | Color of the ruler marks; chosen for contrast when unset. |
-| Vinkel   | 0°          | Runtime angle control shown while the ruler is active.    |
+| Egenskap | Standard    | Beskrivning                                                                                                         |
+| -------- | ----------- | ------------------------------------------------------------------------------------------------------------------- |
+| Storlek  | 100         | Linjalens höjd.                                                                                     |
+| Bakgrund | Ej inställd | Linjalens fyllningsfärg. Om ingen färg anges används temats färg.                   |
+| Förgrund | Ej inställd | Färgen på linjalens markeringar. Om ingen anges väljs en färg som ger god kontrast. |
+| Vinkel   | 0°          | Vinkelreglaget som visas när linjalen är aktiv.                                                     |

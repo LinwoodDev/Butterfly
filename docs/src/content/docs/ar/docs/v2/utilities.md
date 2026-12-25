@@ -1,29 +1,29 @@
 ---
-title: Utilities
+title: أدوات مساعدة
 ---
 
-Open the document settings with the wrench button beside the toolbar. The Utilities panel contains **File**, **Toolbars**, and **Camera** tabs.
+افتح إعدادات المستند بزر مفتاح الربط بجانب شريط الأدوات. تضم لوحة الأدوات المساعدة علامات تبويب **الملف** و**أشرطة الأدوات** و**الكاميرا**.
 
 :::note
 
-Canvas controls are documented separately:
+وُثّقت عناصر التحكم في اللوحة بشكل منفصل:
 
-- [Background](/docs/v2/background)
-- [Grid](/docs/v2/tools/grid)
-- [Ruler](/docs/v2/tools/ruler)
+- [الخلفية](/docs/v2/background)
+- [الشبكة](/docs/v2/tools/grid)
+- [مسطرة](/docs/v2/tools/ruler)
 
 :::
 
 ## ملف
 
-Use **Description** to add a short summary of the document. The **Capture thumbnail** row takes a preview from the current viewport for the file browser. Its crop button opens a dialog for choosing the thumbnail region more precisely.
+استخدم **الوصف** لإضافة ملخص قصير للمستند. يلتقط صف **التقاط صورة مصغّرة** معاينة من نافذة العرض الحالية لمتصفّح الملفات. يفتح زر الاقتصاص فيه مربع حوار لاختيار منطقة الصورة المصغّرة بدقة أكبر.
 
-The encryption row shows whether the document is encrypted. Select **Encrypt** to set a password, or **Unencrypt** to remove encryption after confirming the action. Keep the password available when you need to open the encrypted file again.
+يوضّح صف التشفير ما إذا كان المستند مشفّرًا. اختر **تشفير** لتعيين كلمة مرور، أو **إزالة التشفير** لإزالته بعد تأكيد الإجراء. احتفظ بكلمة المرور لتتمكن من فتح الملف المشفّر مجددًا.
 
-## Toolbars {#toolbars}
+## شرائط الأدوات {#toolbars}
 
-This tab lists toolbar layouts stored in your packs. Search or filter by pack, then select a layout to replace the document's current tools. If the current toolbar differs from every saved layout, it appears as **Custom**. Select **Custom** to save that arrangement into a pack for reuse. You can also [add and reorder individual tools](../intro/#customizing-the-toolbar) without saving a layout.
+تسرد علامة التبويب هذه تخطيطات أشرطة الأدوات المحفوظة في حزمك. ابحث أو صفِّ النتائج حسب الحزمة، ثم حدّد تخطيطًا لاستبدال أدوات المستند الحالية. إذا اختلف شريط الأدوات الحالي عن جميع التخطيطات المحفوظة، فسيظهر باسم **مخصّص**. اختر **مخصّص** لحفظ هذا الترتيب في حزمة لإعادة استخدامه. يمكنك أيضًا [إضافة أدوات منفردة وإعادة ترتيبها](../intro/#customizing-the-toolbar) دون حفظ تخطيط.
 
-## Camera {#camera}
+## كاميرا {#camera}
 
-Use **Position** to jump to canvas coordinates, **Zoom** to set the view scale, and **Rotation** to turn the view by a precise angle. These change the camera view, not the position or rotation of the elements on the canvas. Save a view you want to revisit as a [waypoint](../waypoints/).
+استخدم **الموضع** للانتقال إلى إحداثيات على اللوحة، و**التكبير** لضبط مقياس العرض، و**الدوران** لتدوير العرض بزاوية دقيقة. تغيّر هذه الإعدادات عرض الكاميرا وتُبقي مواضع العناصر على اللوحة وزوايا دورانها كما هي. احفظ العرض الذي تريد العودة إليه [كنقطة مرجعية](../waypoints/).

@@ -1,9 +1,9 @@
 {
-  "open": "Obrir",
+  "open": "Obre",
   "@open": {
     "description": "Open a file or dialog"
   },
-  "revealInFileExplorer": "Reveal in file explorer",
+  "revealInFileExplorer": "Mostra a l’explorador de fitxers",
   "@revealInFileExplorer": {
     "description": "Reveal a file or folder in the operating system's file explorer"
   },
@@ -12,27 +12,27 @@
   "theme": "Tema",
   "darkTheme": "Tema fosc",
   "lightTheme": "Tema clar",
-  "systemTheme": "Utilitzar tema del sistema per defecte",
-  "view": "Veure",
-  "contentViewport": "Content Viewport",
+  "systemTheme": "Utilitza el tema del sistema",
+  "view": "Visualització",
+  "contentViewport": "Limita l’àrea de visualització",
   "@contentViewport": {
     "description": "Limit how far the viewport can move beyond the content"
   },
-  "limitViewportToPositiveCoordinates": "Limit Viewport to positive coordinates",
+  "limitViewportToPositiveCoordinates": "Limita la vista a coordenades positives",
   "@limitViewportToPositiveCoordinates": {
     "description": "Prevent the viewport from moving into negative coordinates"
   },
-  "off": "Off",
-  "canvas": "Canvas",
-  "interface": "Interface",
+  "off": "Desactivat",
+  "canvas": "Llenç",
+  "interface": "Interfície",
   "@view": {
     "description": "View mode or menu"
   },
-  "edit": "Editar",
+  "edit": "Edita",
   "@edit": {
     "description": "Edit mode or menu"
   },
-  "export": "Exportar",
+  "export": "Exporta",
   "save": "Desa",
   "@save": {
     "description": "Save action"
@@ -43,39 +43,39 @@
   },
   "zoomIn": "Amplia",
   "zoomOut": "Redueix",
-  "resetZoom": "Reinicia zoom",
-  "calibratedZoom": "Calibrated zoom",
-  "calibratedZoomDescription": "Use your display calibration so 100% zoom matches the document’s printed size.",
-  "calibrateDisplay": "Calibrate display",
-  "displayCalibrationDescription": "Measure the line between the two end marks with a ruler and enter its length in millimeters to calibrate this display. Calibrate again after changing the display or its scaling.",
-  "measuredLength": "Measured length",
-  "displayCalibrationInvalid": "Enter a positive length within the supported zoom range.",
-  "displayCalibrationQuestion": "How would you like to calibrate your display?",
-  "matchKnownLength": "Match a known length",
-  "measureReference": "Measure the line",
-  "enterDisplayData": "Enter display data",
-  "displayCalibrationAdjustDescription": "Set a known length, then adjust the line until the distance between its end marks matches your ruler or reference object. Use a shorter length if it does not fit on screen.",
-  "knownLength": "Known length",
-  "displayCalibrationDataDescription": "Enter your display’s physical pixel density. The current view’s device pixel ratio is detected automatically.",
-  "physicalPixelDensity": "Physical pixel density",
-  "devicePixelRatio": "Device pixel ratio",
-  "displayCalibrationSettingsDescription": "Match a known length, measure a reference or enter PPI. Saved for this display and scaling. Recalibrate after changing displays.",
+  "resetZoom": "Restableix el zoom",
+  "calibratedZoom": "Zoom calibrat",
+  "calibratedZoomDescription": "Aplica el calibratge de la pantalla perquè el document al 100 % tingui la mateixa mida que en imprimir-lo.",
+  "calibrateDisplay": "Calibra la pantalla",
+  "displayCalibrationDescription": "Mesura amb un regle la distància entre les dues marques i introdueix-la en mil·límetres. Torna a calibrar la pantalla si la canvies o en modifiques l’escala.",
+  "measuredLength": "Longitud mesurada",
+  "displayCalibrationInvalid": "Introdueix una longitud positiva dins de l’interval de zoom admès.",
+  "displayCalibrationQuestion": "Com vols calibrar la pantalla?",
+  "matchKnownLength": "Ajusta a una longitud coneguda",
+  "measureReference": "Mesura la línia",
+  "enterDisplayData": "Introdueix les dades de la pantalla",
+  "displayCalibrationAdjustDescription": "Indica una longitud coneguda i ajusta la línia fins que la distància entre les marques coincideixi amb la del regle o l’objecte de referència. Si no hi cap, tria una longitud més curta.",
+  "knownLength": "Longitud coneguda",
+  "displayCalibrationDataDescription": "Introdueix la densitat física de píxels de la pantalla. La relació de píxels de la vista actual es detecta automàticament.",
+  "physicalPixelDensity": "Densitat física de píxels",
+  "devicePixelRatio": "Relació de píxels del dispositiu",
+  "displayCalibrationSettingsDescription": "Ajusta la línia a una longitud coneguda, mesura-la o introdueix els píxels per polzada. El calibratge es desa per a aquesta pantalla i escala. Si canvies de pantalla, torna a calibrar-la.",
   "strokeWidth": "Amplada del traç",
-  "strokeStyle": "Stroke style",
-  "dashLength": "Dash length",
-  "gapLength": "Gap length",
-  "includeEraser": "Incloure esborrador?",
+  "strokeStyle": "Estil del traç",
+  "dashLength": "Longitud del guió",
+  "gapLength": "Longitud de l’espai",
+  "includeEraser": "Vols incloure l’esborrador?",
   "thinning": "Afinament",
   "pen": "Bolígraf",
   "@pen": {
     "description": "Pen tool"
   },
-  "invertedPen": "Inverted Stylus",
+  "invertedPen": "Llapis digital invertit",
   "eraser": "Esborrador",
   "@eraser": {
     "description": "Eraser tool"
   },
-  "stroke": "Stroke",
+  "stroke": "Traç",
   "label": "Etiqueta",
   "@label": {
     "description": "Label tool"
@@ -84,15 +84,15 @@
   "@delete": {
     "description": "Delete action"
   },
-  "areYouSure": "Estàs segur?",
-  "reallyDelete": "Realment vols suprimir aquest element?",
+  "areYouSure": "N’estàs segur?",
+  "reallyDelete": "Segur que vols suprimir aquest element?",
   "no": "No",
   "yes": "Sí",
-  "undo": "Desfer",
+  "undo": "Desfés",
   "@undo": {
     "description": "Undo action"
   },
-  "redo": "Tornar a fer",
+  "redo": "Refés",
   "@redo": {
     "description": "Redo action"
   },
@@ -101,7 +101,7 @@
     "description": "General settings"
   },
   "copyTitle": "Copiat al porta-retalls",
-  "loading": "Carregant...",
+  "loading": "S’està carregant…",
   "enterText": "Introdueix el text",
   "size": "Mida",
   "@size": {
@@ -119,21 +119,21 @@
   "@count": {
     "description": "Count property"
   },
-  "space": "Espai",
+  "space": "Espaiat",
   "@space": {
     "description": "Spacing property"
   },
   "background": "Fons",
-  "applyBackground": "Apply background",
-  "applyAreas": "Apply areas",
-  "currentPage": "Current page",
-  "allPages": "All pages",
+  "applyBackground": "Aplica el fons",
+  "applyAreas": "Aplica les àrees",
+  "currentPage": "Pàgina actual",
+  "allPages": "Totes les pàgines",
   "box": "Quadre",
   "@box": {
     "description": "Box shape"
   },
-  "locale": "Configuració regional",
-  "systemLocale": "Configuració regional del sistema",
+  "locale": "Idioma",
+  "systemLocale": "Idioma del sistema",
   "information": "Informació",
   "license": "Llicència",
   "imprint": "Avís legal",
@@ -142,25 +142,25 @@
   "documentation": "Documentació",
   "changelog": "Registre de canvis",
   "source": "Font",
-  "existOverride": "Aquest element ja existeix. Sobreescriure?",
+  "existOverride": "Aquest element ja existeix. El vols sobreescriure?",
   "description": "Descripció",
-  "fill": "Omplir",
+  "fill": "Farciment",
   "@fill": {
     "description": "Fill property"
   },
   "defaultPalette": "Paleta per defecte",
   "highlighter": "Marcador",
-  "combinePaths": "Combine paths",
+  "combinePaths": "Combina els camins",
   "add": "Afegeix",
   "@add": {
     "description": "Add action"
   },
-  "remove": "Elimina",
+  "remove": "Treu",
   "@remove": {
     "description": "Remove action"
   },
-  "removeConfirm": "Realment vols eliminar això?",
-  "resetPalette": "Reinicia paleta",
+  "removeConfirm": "Segur que ho vols treure?",
+  "resetPalette": "Restableix la paleta",
   "custom": "Personalitzat",
   "@custom": {
     "description": "Custom value"
@@ -175,19 +175,19 @@
     "description": "Style property"
   },
   "solid": "Sòlid",
-  "solidColor": "Solid color",
-  "gradient": "Gradient",
-  "gradientType": "Gradient type",
-  "linear": "Linear",
+  "solidColor": "Color uniforme",
+  "gradient": "Degradat",
+  "gradientType": "Tipus de degradat",
+  "linear": "Lineal",
   "radial": "Radial",
-  "tint": "Tint",
-  "blur": "Blur",
+  "tint": "Tonalitat",
+  "blur": "Desenfocament",
   "double": "Doble",
   "dotted": "Puntejat",
-  "dottedDark": "Dotted dark",
-  "dashed": "Guionet",
+  "dottedDark": "Puntejat fosc",
+  "dashed": "Discontinu",
   "wavy": "Ondulat",
-  "fontWeight": "Gruix de la font",
+  "fontWeight": "Gruix de la lletra",
   "normal": "Normal",
   "bold": "Negreta",
   "italic": "Cursiva",
@@ -205,7 +205,7 @@
     "description": "Share action"
   },
   "spacing": "Espaiat",
-  "padding": "Padding",
+  "padding": "Marge interior",
   "@padding": {
     "description": "Padding around an exported image"
   },
@@ -222,7 +222,7 @@
   "@help": {
     "description": "Help action"
   },
-  "reallyReset": "Realment vols reiniciar-ho?",
+  "reallyReset": "Segur que ho vols restablir?",
   "whatToDo": "Què vols fer?",
   "ignore": "Ignora",
   "@ignore": {
@@ -232,19 +232,19 @@
   "@backup": {
     "description": "Backup action"
   },
-  "backupConnection": "Backup connection",
-  "automaticBackups": "Automatic backups",
-  "automaticBackupsDescription": "Creates backups while Butterfly is running.",
-  "backupInterval": "Backup interval",
-  "backupNow": "Back up now",
-  "lastBackup": "Last backup",
-  "backupCreated": "Backup created",
-  "hour": "hour",
-  "hours": "hours",
-  "day": "day",
-  "days": "days",
-  "week": "week",
-  "weeks": "weeks",
+  "backupConnection": "Connexió per a còpies de seguretat",
+  "automaticBackups": "Còpies de seguretat automàtiques",
+  "automaticBackupsDescription": "Crea còpies de seguretat mentre Butterfly està en marxa.",
+  "backupInterval": "Interval entre còpies",
+  "backupNow": "Fes una còpia ara",
+  "lastBackup": "Última còpia",
+  "backupCreated": "S’ha creat la còpia de seguretat",
+  "hour": "hora",
+  "hours": "hores",
+  "day": "dia",
+  "days": "dies",
+  "week": "setmana",
+  "weeks": "setmanes",
   "createdInNewerVersion": "El fitxer {fileName} es va crear en una versió més nova ({fileVersion}). Què cal fer amb aquest fitxer?",
   "@createdInNewerVersion": {
     "placeholders": {
@@ -268,24 +268,24 @@
     "description": "Import action"
   },
   "newContent": "Nou",
-  "selectElement": "Selecciona element",
+  "selectElement": "Selecciona un element",
   "ctrlKey": "Ctrl",
   "shiftKey": "Maj",
   "altKey": "Alt",
-  "copyVersion": "Copia versió",
+  "copyVersion": "Copia la versió",
   "input": "Entrada",
   "@input": {
     "description": "Input settings"
   },
   "behaviors": "Comportaments",
   "dataDirectory": "Directori de dades",
-  "dataDirectoryMoveFailed": "Could not move the data directory. The current path is unchanged.",
-  "warning": "Warning",
-  "platformExperimentalWarning": "Warning: This setting is experimental and can have problems on this platform.",
-  "changeDataDirectoryWarningContent": "Are you sure you want to change the data folder? You should make a backup of your data before proceeding.",
-  "defaultPath": "Ruta per defecte",
+  "dataDirectoryMoveFailed": "No s’ha pogut moure el directori de dades. El camí actual no ha canviat.",
+  "warning": "Avís",
+  "platformExperimentalWarning": "Aquest paràmetre és experimental i pot causar problemes en aquesta plataforma.",
+  "changeDataDirectoryWarningContent": "Segur que vols canviar la carpeta de dades? Fes una còpia de seguretat de les dades abans de continuar.",
+  "defaultPath": "Camí per defecte",
   "dateFormat": "Format de data",
-  "updatedAt": "Actualitzat a: {dateTime}",
+  "updatedAt": "Actualització: {dateTime}",
   "@updatedAt": {
     "placeholders": {
       "dateTime": {
@@ -295,7 +295,7 @@
       }
     }
   },
-  "createdAt": "Creat a: {dateTime}",
+  "createdAt": "Creació: {dateTime}",
   "@createdAt": {
     "placeholders": {
       "dateTime": {
@@ -305,7 +305,7 @@
       }
     }
   },
-  "rename": "Canvia nom",
+  "rename": "Canvia el nom",
   "duplicate": "Duplica",
   "hand": "Mà",
   "@hand": {
@@ -320,7 +320,7 @@
     "description": "Move action"
   },
   "copy": "Copia",
-  "openContextMenu": "Open context menu",
+  "openContextMenu": "Obre el menú contextual",
   "@copy": {
     "description": "Copy action"
   },
@@ -328,7 +328,7 @@
   "@back": {
     "description": "Back action"
   },
-  "forward": "Forward",
+  "forward": "Endavant",
   "@forward": {
     "description": "Forward action"
   },
@@ -349,15 +349,15 @@
   },
   "notSet": "No establert",
   "enterLayer": "Introdueix el nom de la capa",
-  "eraseShapes": "Erase shapes",
-  "eraseShapeModeNone": "Don't erase shapes",
-  "eraseShapeModeTouchEdges": "Erase when touching edges",
-  "eraseShapeModeTouchAnywhere": "Erase when touching anywhere",
-  "selectElementModeTouchEdges": "Select when touching edges",
-  "selectElementModeTouchAnywhere": "Select when touching anywhere",
+  "eraseShapes": "Esborra les formes",
+  "eraseShapeModeNone": "No esborris les formes",
+  "eraseShapeModeTouchEdges": "Esborra en tocar la vora",
+  "eraseShapeModeTouchAnywhere": "Esborra en tocar qualsevol punt",
+  "selectElementModeTouchEdges": "Selecciona en tocar la vora",
+  "selectElementModeTouchAnywhere": "Selecciona en tocar qualsevol punt",
   "selectElements": "Selecciona elements",
   "deleteElements": "Suprimeix elements",
-  "eraseAllElements": "Erase all elements",
+  "eraseAllElements": "Esborra tots els elements",
   "deleteElementsConfirm": "Realment vols suprimir els elements seleccionats?",
   "selectCustomCollection": "Selecciona una col·lecció personalitzada",
   "svg": "SVG",
@@ -365,24 +365,24 @@
     "description": "SVG format"
   },
   "sensitivity": "Sensibilitat",
-  "selectionTolerance": "Selection tolerance",
-  "selectionToleranceDescription": "How close a pointer must be to an element or area to select it. Higher values make selection easier.",
-  "selectionHandleSensitivity": "Selection handle hit area",
-  "selectionHandleSensitivityDescription": "Size of the hit area around selection and area handles for all pointer types.",
-  "panGestureSensitivity": "Pan gesture sensitivity",
-  "panGestureSensitivityDescription": "Canvas movement from touch or trackpad gestures. Higher values move the canvas farther.",
-  "zoomGestureSensitivity": "Continuous zoom sensitivity",
-  "zoomGestureSensitivityDescription": "Zoom from pinching, trackpad gestures, and Ctrl+scroll. Higher values zoom farther.",
-  "rotationGestureSensitivity": "Rotation gesture sensitivity",
-  "rotationGestureSensitivityDescription": "Canvas rotation from gestures. Higher values rotate farther.",
-  "touchRotationDeadzone": "Touch rotation deadzone",
-  "touchRotationDeadzoneDescription": "How far to twist your fingers, in degrees, before the canvas starts rotating. Set to 0 for immediate rotation.",
-  "appFont": "App font",
-  "scrollPanSensitivity": "Scroll pan sensitivity",
-  "scrollPanSensitivityDescription": "Canvas movement from mouse wheel and trackpad scrolling. Higher values pan farther.",
+  "selectionTolerance": "Tolerància de selecció",
+  "selectionToleranceDescription": "Indica com de prop ha d’estar el punter d’un element o una àrea per seleccionar-los. Un valor més alt facilita la selecció.",
+  "selectionHandleSensitivity": "Àrea activa de les nanses de selecció",
+  "selectionHandleSensitivityDescription": "Mida de l’àrea activa al voltant de les nanses de selecció i d’àrea per a tots els tipus de punter.",
+  "panGestureSensitivity": "Sensibilitat dels gestos de desplaçament",
+  "panGestureSensitivityDescription": "Un valor més alt desplaça més el llenç amb gestos a la pantalla o al ratolí tàctil.",
+  "zoomGestureSensitivity": "Sensibilitat del zoom continu",
+  "zoomGestureSensitivityDescription": "Un valor més alt augmenta l’efecte del zoom en fer pinça, gestos amb el ratolí tàctil o desplaçar-se amb Ctrl.",
+  "rotationGestureSensitivity": "Sensibilitat dels gestos de rotació",
+  "rotationGestureSensitivityDescription": "Un valor més alt fa girar més el llenç amb el mateix gest.",
+  "touchRotationDeadzone": "Angle mínim de rotació tàctil",
+  "touchRotationDeadzoneDescription": "Graus que cal girar els dits perquè el llenç comenci a girar. Amb 0, gira de seguida.",
+  "appFont": "Tipus de lletra de l’aplicació",
+  "scrollPanSensitivity": "Sensibilitat del desplaçament en fer scroll",
+  "scrollPanSensitivityDescription": "Un valor més alt desplaça més el llenç en desplaçar-te amb la roda del ratolí o el ratolí tàctil.",
   "horizontal": "Horitzontal",
   "vertical": "Vertical",
-  "plain": "Pla",
+  "plain": "Llis",
   "@plain": {
     "description": "Background pattern"
   },
@@ -395,24 +395,24 @@
   "@quad": {
     "description": "Background pattern"
   },
-  "music": "Música",
+  "music": "Pentagrames",
   "@music": {
     "description": "Background pattern"
   },
   "dark": "Fosc",
-  "plainDark": "Plain dark",
+  "plainDark": "Llis fosc",
   "ruledDark": "Ratllat fosc",
   "quadDark": "Quadrícula fosca",
-  "musicDark": "Música fosca",
+  "musicDark": "Pentagrames foscos",
   "templates": "Plantilles",
   "untitled": "Sense títol",
-  "createTemplate": "Crea plantilla",
+  "createTemplate": "Crea una plantilla",
   "createTemplateContent": "Realment vols crear una plantilla d'aquest document? El document original s'eliminarà.",
-  "fileName": "File name",
-  "noteTitle": "Note title",
-  "fileNameHint": "Characters that cannot be used in file names are replaced with underscores.",
-  "defaultFileName": "Default file name",
-  "templateFileNameDescription": "Documents opened from the template picker are saved automatically with this name. Templates without a name use the default configured in Data settings. Combine your own text with {dateExample} and {timeExample}. Characters that are not allowed in file names will be rejected.",
+  "fileName": "Nom del fitxer",
+  "noteTitle": "Títol de la nota",
+  "fileNameHint": "Els caràcters no permesos en noms de fitxer se substitueixen per guions baixos.",
+  "defaultFileName": "Nom de fitxer per defecte",
+  "templateFileNameDescription": "Els documents oberts des del selector de plantilles es desen automàticament amb aquest nom. Si la plantilla no en té, s’utilitza el nom per defecte de la configuració de dades. Combina text propi amb {dateExample} i {timeExample}. Es rebutgen els caràcters no vàlids per al nom del fitxer.",
   "@templateFileNameDescription": {
     "placeholders": {
       "dateExample": {
@@ -425,7 +425,7 @@
       }
     }
   },
-  "preview": "Preview",
+  "preview": "Previsualització",
   "replace": "Substitueix",
   "@replace": {
     "description": "Replace action"
@@ -437,14 +437,14 @@
     "description": "Insert action"
   },
   "document": "Document",
-  "documentStates": "Document states",
+  "documentStates": "Estats dels documents",
   "camera": "Càmera",
   "@camera": {
     "description": "Camera tool"
   },
   "printout": "Impressió",
   "selectCamera": "Selecciona una càmera",
-  "changeDocumentPath": "Canvia la ruta del document",
+  "changeDocumentPath": "Canvia el camí del document",
   "deleteWholeStroke": "Suprimeix tot el traç",
   "alpha": "Alfa",
   "@alpha": {
@@ -456,7 +456,7 @@
   },
   "selectArea": "Selecciona l'àrea",
   "aspectRatio": "Relació d'aspecte",
-  "presets": "Predefinits",
+  "presets": "Valors predefinits",
   "pagePortrait": "Pàgina vertical",
   "pageLandscape": "Pàgina horitzontal",
   "square": "Quadrat",
@@ -467,7 +467,7 @@
   "@areas": {
     "description": "Areas list"
   },
-  "enterArea": "Introdueix l'àrea",
+  "enterArea": "Entra a l’àrea",
   "exitArea": "Surt de l'àrea",
   "currentArea": "Àrea actual",
   "design": "Disseny",
@@ -478,7 +478,7 @@
   "@text": {
     "description": "Text tool"
   },
-  "welcome": "Hola, això és Linwood Butterfly {codeName}",
+  "welcome": "Et donem la benvinguda a Linwood Butterfly {codeName}!",
   "@welcome": {
     "placeholders": {
       "codeName": {
@@ -544,8 +544,8 @@
   "@pdf": {
     "description": "PDF format"
   },
-  "importPdf": "Import PDF",
-  "pdfImportSelectionCount": "{total, plural, =1{{selected} of 1 page selected} other{{selected} of {total} pages selected}}",
+  "importPdf": "Importa un PDF",
+  "pdfImportSelectionCount": "{total, plural, =1{{selected} d’1 pàgina seleccionada} other{{selected} de {total} pàgines seleccionades}}",
   "@pdfImportSelectionCount": {
     "description": "Number of selected pages out of the total in the PDF import dialog",
     "placeholders": {
@@ -557,7 +557,7 @@
       }
     }
   },
-  "pdfImportCreateExportPreset": "Create export preset",
+  "pdfImportCreateExportPreset": "Crea una configuració d’exportació predefinida",
   "selectPages": "Selecciona pàgines",
   "recentFiles": "Fitxers recents",
   "start": "Inicia",
@@ -588,9 +588,18 @@
     "description": "Exit action"
   },
   "noElements": "Cap element",
-  "invertSelection": "Inverteix selecció",
+  "invertSelection": "Inverteix la selecció",
   "errorWhileImporting": "Error en importar",
   "errorWhileImportingContent": "Ha ocorregut un error en importar el fitxer",
+  "noteNotFound": "No s’ha trobat la nota «{path}».",
+  "@noteNotFound": {
+    "placeholders": {
+      "path": {
+        "type": "String",
+        "example": "Notes/Meeting.bfly"
+      }
+    }
+  },
   "showDetails": "Mostra detalls",
   "hideDetails": "Amaga detalls",
   "error": "Error",
@@ -606,19 +615,19 @@
   "@local": {
     "description": "Local storage"
   },
-  "addConnection": "Afegeix connexió",
+  "addConnection": "Afegeix una connexió",
   "connections": "Connexions",
   "noConnections": "Cap connexió",
   "url": "URL",
   "@url": {
     "description": "URL field"
   },
-  "webDavUrlDescription": "Copy the full WebDAV address from your storage provider. For Nextcloud, open Files settings and copy the WebDAV URL.\n\nExample: https://cloud.example.com/remote.php/dav/files/USERNAME/",
-  "connectionUsernameDescription": "Enter the login name for your WebDAV account. For a Nextcloud URL ending in /files/USERNAME/, use the value shown in place of USERNAME.",
-  "connectionPasswordDescription": "Use your WebDAV password or an app password from your provider. For Nextcloud, open Personal settings → Security, create an app password named Butterfly, and paste it here.",
-  "connectionSyncRootDescription": "Keep the entire documents directory available offline, including its subfolders. For example, enable this to access all your notes without an internet connection.",
-  "deleteConnection": "Delete connection",
-  "deleteConnectionDescription": "Remove the connection \"{name}\" from Butterfly? Files stored in this connection will not be deleted.",
+  "webDavUrlDescription": "Copia l’adreça WebDAV completa del proveïdor d’emmagatzematge. A Nextcloud, obre la configuració de Fitxers i copia l’URL de WebDAV.\n\nExemple: https://cloud.example.com/remote.php/dav/files/USERNAME/",
+  "connectionUsernameDescription": "Introdueix el nom d’usuari del compte WebDAV. Si l’URL de Nextcloud acaba en /files/USERNAME/, fes servir el valor que apareix en lloc de USERNAME.",
+  "connectionPasswordDescription": "Utilitza la contrasenya de WebDAV o una contrasenya d’aplicació del proveïdor. A Nextcloud, ves a Configuració personal → Seguretat, crea una contrasenya d’aplicació amb el nom Butterfly i enganxa-la aquí.",
+  "connectionSyncRootDescription": "Mantén disponible sense connexió tot el directori de documents, incloses les subcarpetes. Així podràs accedir a totes les notes sense internet.",
+  "deleteConnection": "Suprimeix la connexió",
+  "deleteConnectionDescription": "Vols suprimir la connexió «{name}» de Butterfly? No se suprimiran els fitxers que hi tens desats.",
   "@deleteConnectionDescription": {
     "placeholders": {
       "name": {
@@ -628,37 +637,40 @@
   },
   "connect": "Connecta",
   "username": "Nom d'usuari",
+  "encryptedArchive": "Fitxer ZIP xifrat",
+  "incorrectPassword": "La contrasenya és incorrecta. Torna-ho a provar.",
+  "incorrectArchivePassword": "La contrasenya del ZIP és incorrecta. Torna-ho a provar.",
   "password": "Contrasenya",
-  "authenticationPassword": "Authentication password",
-  "documentEncryptionPassword": "Document encryption password",
-  "documentEncryptionPasswordDescription": "Choose a separate password to encrypt documents created in this connection. Use the same password on your other devices to open them. Leave empty to keep new documents unencrypted.\n\nExample: use a passphrase you can keep in your password manager.",
-  "documentEncryptionEnabled": "Document encryption enabled",
-  "reauthenticate": "Reauthenticate",
-  "addDocumentEncryptionPassword": "Add document encryption password",
-  "changeDocumentEncryptionPassword": "Change document encryption password",
-  "webNotSupported": "Web no compatible",
+  "authenticationPassword": "Contrasenya d’autenticació",
+  "documentEncryptionPassword": "Contrasenya de xifratge de documents",
+  "documentEncryptionPasswordDescription": "Tria una contrasenya independent per xifrar els documents creats en aquesta connexió. Utilitza la mateixa contrasenya per obrir-los en altres dispositius. Deixa el camp buit si no vols xifrar els documents nous.\n\nPer exemple, fes servir una frase de pas que puguis desar al gestor de contrasenyes.",
+  "documentEncryptionEnabled": "Xifratge de documents activat",
+  "reauthenticate": "Torna a autenticar-te",
+  "addDocumentEncryptionPassword": "Afegeix una contrasenya de xifratge de documents",
+  "changeDocumentEncryptionPassword": "Canvia la contrasenya de xifratge de documents",
+  "webNotSupported": "No està disponible al web",
   "advanced": "Avançat",
-  "symmetric": "Symmetric",
-  "perSide": "Per side",
+  "symmetric": "Simètric",
+  "perSide": "Per costat",
   "directory": "Directori",
-  "connectionNameDescription": "Choose a name to recognize this connection in Butterfly. It does not rename any folders on your device or server.\n\nExample: Nextcloud.",
-  "connectionDirectoryDescription": "Choose a base folder inside your WebDAV storage, for example Butterfly. Notes are stored in its Documents subfolder by default. Change the subfolder names under Advanced.",
-  "localConnectionDirectoryDescription": "Choose a base folder on this device with the folder button, or enter its full path, for example /path/to/folder or C:\\path\\to\\folder. Notes are stored in its Documents subfolder by default. Change the subfolder names under Advanced.",
-  "connectionPathDescription": "Choose where to store this type of content. For example, Documents uses a subfolder of the base folder, . uses the base folder itself, and an empty value disables this type. You can also enter a full path. For a local connection without a base folder, each enabled type needs a full path.",
-  "connectionPathRequired": "Choose an absolute base folder, or use absolute paths for the enabled directory types",
-  "connectionAlreadyExists": "A connection with this name already exists. Choose another name",
+  "connectionNameDescription": "Tria un nom per identificar la connexió a Butterfly. No canviarà el nom de cap carpeta del dispositiu ni del servidor.\n\nExemple: Nextcloud.",
+  "connectionDirectoryDescription": "Tria una carpeta base a l’espai WebDAV, per exemple Butterfly. Per defecte, les notes es desen a la subcarpeta Documents. Pots canviar els noms de les subcarpetes a Avançat.",
+  "localConnectionDirectoryDescription": "Tria una carpeta base del dispositiu amb el botó de carpeta o indica’n el camí complet, com ara /path/to/folder o C:\\path\\to\\folder. Per defecte, les notes es desen a la subcarpeta Documents. Pots canviar els noms de les subcarpetes a Avançat.",
+  "connectionPathDescription": "Tria on desar aquest tipus de contingut. Documents indica una subcarpeta, un punt (.) indica la carpeta base i un valor buit desactiva aquest tipus. També pots escriure un camí complet. En una connexió local sense carpeta base, cal un camí complet per a cada tipus activat.",
+  "connectionPathRequired": "Indica un camí absolut per a la carpeta base o per a cada tipus de directori activat",
+  "connectionAlreadyExists": "Ja hi ha una connexió amb aquest nom. Tria’n un altre.",
   "documentsDirectory": "Directori de documents",
   "templatesDirectory": "Directori de plantilles",
-  "errorWhileCreatingConnection": "Error en crear connexió",
+  "errorWhileCreatingConnection": "No s’ha pogut crear la connexió",
   "cannotConnect": "No es pot connectar",
   "urlNotValid": "URL no vàlida",
   "icon": "Icona",
   "@icon": {
     "description": "Icon property"
   },
-  "connectionIconDescription": "Optional URL of an image to use as the connection icon",
-  "chooseConnectionIcon": "Choose image",
-  "invalidConnectionIcon": "Choose a valid image file",
+  "connectionIconDescription": "URL opcional d’una imatge per a la icona de la connexió",
+  "chooseConnectionIcon": "Tria una imatge",
+  "invalidConnectionIcon": "Tria un fitxer d’imatge vàlid",
   "update": "Actualitza",
   "@update": {
     "description": "Update action"
@@ -668,47 +680,47 @@
   "@stable": {
     "description": "Release channel"
   },
-  "nightly": "Nightly",
+  "nightly": "Versió nocturna",
   "@nightly": {
     "description": "Release channel"
   },
-  "checkForUpdates": "Comprova actualitzacions",
-  "checkForUpdatesWarning": "Fer una comprovació d'actualitzacions se connectarà al lloc web de Butterfly per obtenir la informació.",
+  "checkForUpdates": "Comprova si hi ha actualitzacions",
+  "checkForUpdatesWarning": "Per comprovar si hi ha actualitzacions, l’aplicació es connectarà al lloc web de Butterfly.",
   "usingLatestStable": "Estàs utilitzant l'última versió estable",
-  "usingLatestNightly": "Estàs utilitzant l'última versió nightly",
-  "copySystemInfo": "Copy system information",
-  "reportBug": "Report a bug",
-  "bugReportPreview": "Review these details and remove private information from the logs. Included details will be sent in the URL to Linwood and GitHub.",
-  "withoutSystemInfo": "Open without details",
-  "includeSystemInfo": "Include details",
+  "usingLatestNightly": "Ja tens la versió nocturna més recent",
+  "copySystemInfo": "Copia la informació del sistema",
+  "reportBug": "Informa d’un error",
+  "bugReportPreview": "Revisa les dades i elimina la informació privada dels registres. Les dades incloses s’enviaran a Linwood i GitHub dins de l’URL.",
+  "withoutSystemInfo": "Obre sense les dades",
+  "includeSystemInfo": "Inclou les dades",
   "currentVersion": "Versió actual",
   "updateNow": "Actualitza ara",
   "shape": "Forma",
   "@shape": {
     "description": "Shape tool"
   },
-  "table": "Table",
+  "table": "Taula",
   "@table": {
     "description": "Table tool and element"
   },
-  "rows": "Rows",
-  "columns": "Columns",
-  "row": "Row",
-  "column": "Column",
-  "insertRowBefore": "Insert row before",
-  "insertRowAfter": "Insert row after",
-  "insertColumnBefore": "Insert column before",
-  "insertColumnAfter": "Insert column after",
-  "deleteRow": "Delete row",
-  "deleteColumn": "Delete column",
-  "cellColor": "Cell color",
-  "cellBorders": "Cell borders",
-  "cellBorder": "Cell border",
-  "horizontalBorder": "Horizontal border",
-  "verticalBorder": "Vertical border",
-  "rowHeight": "Row height",
-  "columnWidth": "Column width",
-  "border": "Border",
+  "rows": "Files",
+  "columns": "Columnes",
+  "row": "Fila",
+  "column": "Columna",
+  "insertRowBefore": "Insereix una fila a sobre",
+  "insertRowAfter": "Insereix una fila a sota",
+  "insertColumnBefore": "Insereix una columna abans",
+  "insertColumnAfter": "Insereix una columna després",
+  "deleteRow": "Suprimeix la fila",
+  "deleteColumn": "Suprimeix la columna",
+  "cellColor": "Color de la cel·la",
+  "cellBorders": "Vores de la cel·la",
+  "cellBorder": "Vora de la cel·la",
+  "horizontalBorder": "Vora horitzontal",
+  "verticalBorder": "Vora vertical",
+  "rowHeight": "Alçada de la fila",
+  "columnWidth": "Amplada de la columna",
+  "border": "Vora",
   "circle": "Cercle",
   "@circle": {
     "description": "Shape type"
@@ -730,17 +742,17 @@
   "topRight": "Superior dreta",
   "bottomLeft": "Inferior esquerra",
   "bottomRight": "Inferior dreta",
-  "zoomPosition": "Camera controls position",
+  "zoomPosition": "Posició dels controls de càmera",
   "@zoomPosition": {
     "description": "Choose where the zoom controls appear"
   },
-  "caches": "Cachés",
+  "caches": "Memòries cau",
   "manage": "Gestiona",
   "@manage": {
     "description": "Manage action"
   },
-  "clearCaches": "Neteja cachés",
-  "createCache": "Crea caché",
+  "clearCaches": "Buida les memòries cau",
+  "createCache": "Crea una memòria cau",
   "thirdPartyLicenses": "Llicències de tercers",
   "syncing": "Sincronitzant...",
   "synced": "Sincronitzat",
@@ -749,11 +761,11 @@
   "@conflict": {
     "description": "Conflict status"
   },
-  "keepLocal": "Manté local",
-  "keepConnection": "Manté connexió",
-  "keepBoth": "Manté ambdós",
+  "keepLocal": "Conserva la versió local",
+  "keepConnection": "Conserva la versió remota",
+  "keepBoth": "Conserva totes dues versions",
   "forAll": "Per a tots",
-  "fileConflict": "{file} a {connection} té un conflicte",
+  "fileConflict": "Hi ha un conflicte amb {file} a {connection}.",
   "@fileConflict": {
     "placeholders": {
       "file": {
@@ -766,36 +778,36 @@
       }
     }
   },
-  "offline": "Desconnectat",
+  "offline": "Sense connexió",
   "@offline": {
     "description": "Offline status"
   },
-  "localLatest": "Local més recent",
-  "connectionLatest": "Connexió més recent",
-  "path": "Ruta",
+  "localLatest": "La versió local és més recent",
+  "connectionLatest": "La versió remota és més recent",
+  "path": "Camí",
   "@path": {
     "description": "Path property"
   },
   "folderSynced": "Carpeta sincronitzada",
-  "syncRootDirectory": "Directori arrel de sincronització",
-  "stylus": "Stylus",
-  "penOnlyInput": "Stylus only input",
+  "syncRootDirectory": "Sincronitza el directori arrel",
+  "stylus": "Llapis digital",
+  "penOnlyInput": "Entrada només amb llapis digital",
   "@penOnlyInput": {
     "description": "Setting to enable stylus only input mode"
   },
-  "penOnlyInputAutoDescription": "Automatically enables stylus-only mode when a stylus is detected. This setting only lasts for the current session.",
-  "penOnlyInputOnDescription": "Always reject touch and mouse input, only accept stylus input.",
-  "penOnlyInputOffDescription": "Accept all input types including touch, mouse, and stylus.",
-  "automatic": "Automatic",
-  "alwaysOn": "Always on",
-  "alwaysOff": "Always off",
-  "showPenOnlyToggle": "Show stylus only toggle",
+  "penOnlyInputAutoDescription": "En detectar un llapis digital, s’activa automàticament el mode de només llapis. Només s’aplica a la sessió actual.",
+  "penOnlyInputOnDescription": "Només accepta el llapis digital i sempre ignora el ratolí i el tacte.",
+  "penOnlyInputOffDescription": "Accepta tots els tipus d’entrada, inclosos el tacte, el ratolí i el llapis digital.",
+  "automatic": "Automàtic",
+  "alwaysOn": "Sempre activat",
+  "alwaysOff": "Sempre desactivat",
+  "showPenOnlyToggle": "Mostra l’interruptor del mode de només llapis",
   "@showPenOnlyToggle": {
     "description": "Setting to show stylus only toggle button when stylus is detected"
   },
   "inputGestures": "Gestos d'entrada",
-  "inputGesturesDescription": "Lets you move and zoom the canvas with touch gestures, even while a drawing tool is selected.",
-  "nativeTitleBar": "Barra de títol nativa",
+  "inputGesturesDescription": "Permet moure el llenç i fer zoom amb gestos tàctils encara que hi hagi una eina de dibuix seleccionada.",
+  "nativeTitleBar": "Barra de títol del sistema",
   "mode": "Mode",
   "syncMode": "Mode de sincronització",
   "connection": "Connexió",
@@ -803,21 +815,21 @@
   "@always": {
     "description": "Frequency"
   },
-  "noMobile": "Sense mòbil",
-  "syncModeAlwaysDescription": "Syncs remote files automatically whenever they change.",
-  "syncModeNoMobileDescription": "Syncs automatically except on mobile devices, which can reduce mobile data usage.",
+  "noMobile": "Sense dades mòbils",
+  "syncModeAlwaysDescription": "Sincronitza automàticament els fitxers remots quan canvien.",
+  "syncModeNoMobileDescription": "Sincronitza automàticament excepte quan fas servir dades mòbils.",
   "manual": "Manual",
   "@manual": {
     "description": "Manual mode"
   },
-  "syncModeManualDescription": "Only syncs when you start it yourself.",
+  "syncModeManualDescription": "Només se sincronitza quan ho demanes.",
   "search": "Cerca",
-  "searchDocument": "Search this document",
-  "searchDocumentHelp": "Find pages, text, areas, waypoints, and tools.",
-  "searchNoResults": "No results found",
-  "searchNoResultsHelp": "Try a different word or phrase.",
-  "searchFailed": "Search couldn't be completed",
-  "searchFailedHelp": "Try searching again.",
+  "searchDocument": "Cerca en aquest document",
+  "searchDocumentHelp": "Cerca pàgines, text, àrees, punts de pas i eines.",
+  "searchNoResults": "No s’ha trobat cap resultat",
+  "searchNoResultsHelp": "Prova amb una altra paraula o frase.",
+  "searchFailed": "No s’ha pogut completar la cerca",
+  "searchFailedHelp": "Torna a provar de cercar.",
   "@search": {
     "description": "Search action"
   },
@@ -825,11 +837,11 @@
   "@properties": {
     "description": "Choose where the properties panel appears"
   },
-  "pin": "Fixar",
+  "pin": "Fixa",
   "@pin": {
     "description": "Pin action"
   },
-  "unpin": "Desfixar",
+  "unpin": "Desfixa",
   "@unpin": {
     "description": "Pin action"
   },
@@ -837,7 +849,7 @@
   "@element": {
     "description": "Element object"
   },
-  "painter": "Pintor",
+  "painter": "Eina de dibuix",
   "@painter": {
     "description": "Painter object"
   },
@@ -851,11 +863,11 @@
   },
   "packs": "Paquets",
   "textures": "Textures",
-  "fonts": "Fonts",
+  "fonts": "Tipus de lletra",
   "@packs": {
     "description": "Asset pack"
   },
-  "pack": "Pack",
+  "pack": "Paquet",
   "@pack": {
     "description": "Asset pack"
   },
@@ -891,8 +903,8 @@
     "description": "Input device"
   },
   "shortcuts": "Dreceres",
-  "repeatedTapShortcuts": "Double and triple taps",
-  "repeatedTapShortcutsDescription": "Assigning any shortcut in this section can delay normal taps and the start of drawing for its matching input while Butterfly checks for more taps. Moving far enough resumes normal input without waiting for the tap timeout. Set both double- and triple-tap shortcuts for that input to None to remove this delay.",
+  "repeatedTapShortcuts": "Tocs dobles i triples",
+  "repeatedTapShortcutsDescription": "Si assignes una drecera aquí, Butterfly espera altres tocs i pot retardar el toc normal o l’inici del dibuix per a aquella entrada. Si et desplaces prou, l’entrada es reprèn sense esperar. Tria Cap per al doble i el triple toc d’aquella entrada per eliminar el retard.",
   "middle": "Mig",
   "@middle": {
     "description": "Mouse button"
@@ -942,15 +954,15 @@
     "description": "Report action"
   },
   "newFolder": "Nova carpeta",
-  "createPack": "Crea pack",
-  "editPack": "Edita pack",
-  "packsDirectory": "Directori de packs",
+  "createPack": "Crea un paquet",
+  "editPack": "Edita el paquet",
+  "packsDirectory": "Directori de paquets",
   "stamp": "Segell",
   "@stamp": {
     "description": "Stamp tool"
   },
-  "addToPack": "Afegeix al pack",
-  "sureImportPack": "Segur que vols importar el pack?",
+  "addToPack": "Afegeix al paquet",
+  "sureImportPack": "Segur que vols importar el paquet?",
   "byAuthor": "per {author}",
   "@byAuthor": {
     "placeholders": {
@@ -967,11 +979,11 @@
   "@scope": {
     "description": "Scope property"
   },
-  "noPacks": "Actualment no hi ha packs disponibles",
+  "noPacks": "No hi ha cap paquet disponible",
   "components": "Components",
   "waypoint": "Punt de pas",
   "actions": "Accions",
-  "painters": "Pintors",
+  "painters": "Eines de dibuix",
   "breakingChangesTitle": "Canvis incompatibles",
   "breakingChangesMessage": "Hi ha canvis incompatibles en aquesta versió. Llegeix el registre de canvis abans d'actualitzar. La versió actual del fitxer és {version}, la nova versió és {newVersion}.",
   "@breakingChangesMessage": {
@@ -991,18 +1003,18 @@
     "description": "Styles list"
   },
   "paragraph": "Pàrraf",
-  "fontFamily": "Tipus de lletra",
+  "fontFamily": "Família tipogràfica",
   "smoothing": "Suavització",
-  "streamline": "Suavitzat",
+  "streamline": "Estabilització del traç",
   "presentation": "Presentació",
   "simple": "Simple",
-  "createPresentation": "Create presentation",
-  "addSlide": "Add new slide",
-  "updateSlide": "Update slide",
-  "deleteSlide": "Delete slide",
-  "transitionDuration": "Transition duration",
-  "transitionDurationDescription": "How long the camera takes to move to the next slide. On the last slide, this is used when you add a new one.",
-  "transitionDurationValue": "{seconds}s transition",
+  "createPresentation": "Crea una presentació",
+  "addSlide": "Afegeix una diapositiva",
+  "updateSlide": "Actualitza la diapositiva",
+  "deleteSlide": "Suprimeix la diapositiva",
+  "transitionDuration": "Durada de la transició",
+  "transitionDurationDescription": "Temps que triga la càmera a passar a la diapositiva següent. A l’última diapositiva, s’aplica quan n’afegeixes una altra.",
+  "transitionDurationValue": "Transició de {seconds} s",
   "@transitionDurationValue": {
     "placeholders": {
       "seconds": {
@@ -1010,13 +1022,13 @@
       }
     }
   },
-  "configureKeyframe": "Configure keyframe",
-  "addKeyframe": "Add keyframe here",
-  "updateKeyframe": "Update from current camera",
-  "deleteKeyframe": "Delete keyframe",
-  "markAsSlide": "Mark as slide",
-  "removeSlideMarker": "Remove slide marker",
-  "frameValue": "Frame {frame}",
+  "configureKeyframe": "Configura el fotograma clau",
+  "addKeyframe": "Afegeix un fotograma clau aquí",
+  "updateKeyframe": "Actualitza amb la càmera actual",
+  "deleteKeyframe": "Suprimeix el fotograma clau",
+  "markAsSlide": "Marca com a diapositiva",
+  "removeSlideMarker": "Treu el marcador de diapositiva",
+  "frameValue": "Fotograma {frame}",
   "@frameValue": {
     "placeholders": {
       "frame": {
@@ -1024,7 +1036,7 @@
       }
     }
   },
-  "keyframeAtFrame": "Keyframe · Frame {frame}",
+  "keyframeAtFrame": "Fotograma clau · Fotograma {frame}",
   "@keyframeAtFrame": {
     "placeholders": {
       "frame": {
@@ -1032,7 +1044,7 @@
       }
     }
   },
-  "slideAtFrame": "Slide {slide} · Frame {frame}",
+  "slideAtFrame": "Diapositiva {slide} · Fotograma {frame}",
   "@slideAtFrame": {
     "placeholders": {
       "slide": {
@@ -1043,7 +1055,7 @@
       }
     }
   },
-  "slideOf": "Slide {current} of {total}",
+  "slideOf": "Diapositiva {current} de {total}",
   "@slideOf": {
     "placeholders": {
       "current": {
@@ -1058,7 +1070,7 @@
   "clearStyle": "Esborra estil",
   "unknownImportType": "Tipus d'importació desconegut",
   "sureImportTemplate": "Segur que vols importar la plantilla?",
-  "frame": "Marc",
+  "frame": "Fotograma",
   "@frame": {
     "description": "Frame object"
   },
@@ -1080,9 +1092,9 @@
   "nextSlideDescription": "Fes lliscar a la dreta o prem la fletxa dreta per anar a la diapositiva següent",
   "previousSlide": "Diapositiva anterior",
   "previousSlideDescription": "Fes lliscar a l'esquerra o prem la fletxa esquerra per anar a la diapositiva anterior",
-  "exitPresentation": "Sortir de la presentació",
+  "exitPresentation": "Surt de la presentació",
   "exitPresentationDescription": "Prem Esc o fes lliscar cap avall per sortir de la presentació",
-  "pausePresentation": "Pausa presentació",
+  "pausePresentation": "Posa la presentació en pausa",
   "pausePresentationDescription": "Toca la pantalla o prem la barra espaiadora per pausar o reprendre la presentació",
   "keyframe": "Fotograma clau",
   "endOfPresentation": "Has arribat al final de la presentació",
@@ -1113,7 +1125,7 @@
   "deleted": "Eliminat",
   "emphasis": "Èmfasi",
   "listBullet": "Llista amb vinyetes",
-  "strong": "Fort",
+  "strong": "Èmfasi fort",
   "@strong": {
     "description": "Strong emphasis"
   },
@@ -1127,9 +1139,10 @@
     "description": "Files list"
   },
   "sortBy": "Ordena per",
+  "sortByName": "Ordena per nom",
   "location": "Ubicació",
   "whatsNew": "Què hi ha de nou?",
-  "unstar": "Elimina estrella",
+  "unstar": "Treu l’estrella",
   "star": "Marca amb estrella",
   "goUp": "Puja",
   "created": "Creat",
@@ -1142,8 +1155,8 @@
   },
   "quickstart": "Inici ràpid",
   "noTemplates": "Actualment no hi ha plantilles disponibles",
-  "importCorePack": "Importa pack principal",
-  "importCorePackDescription": "Importa el pack principal que conté tots els recursos bàsics per començar. Això sobreescriurà el pack principal actual.",
+  "importCorePack": "Importa el paquet principal",
+  "importCorePackDescription": "Importa el paquet principal amb tots els recursos bàsics per començar. Se sobreescriurà el paquet principal actual.",
   "never": "Mai",
   "@never": {
     "description": "Frequency"
@@ -1151,11 +1164,11 @@
   "onlyOnUpdates": "Només en actualitzacions",
   "visibility": "Visibilitat",
   "captureThumbnail": "Captura la miniatura",
-  "autoThumbnail": "Update thumbnail on close",
-  "autoThumbnailDescription": "Capture the last active page when you close this document. Manually capturing a thumbnail turns this off.",
-  "automaticThumbnailFraming": "Automatic thumbnail framing",
-  "wholePageContent": "Whole page content",
-  "lastViewport": "Last viewport",
+  "autoThumbnail": "Actualitza la miniatura en tancar",
+  "autoThumbnailDescription": "Captura l’última pàgina activa en tancar el document. Si captures una miniatura manualment, es desactiva aquesta opció.",
+  "automaticThumbnailFraming": "Enquadrament automàtic de miniatures",
+  "wholePageContent": "Tot el contingut de la pàgina",
+  "lastViewport": "Última vista",
   "capturedThumbnail": "Miniatura capturada correctament",
   "chooseLabelMode": "Tria mode d'etiqueta",
   "foreground": "Primer pla",
@@ -1173,15 +1186,15 @@
   "@arrange": {
     "description": "Arrange menu"
   },
-  "bringToFront": "Porta al davant",
-  "sendToBack": "Envia enrere",
-  "bringForward": "Porta endavant",
-  "sendBackward": "Envia enrere",
+  "bringToFront": "Porta al davant de tot",
+  "sendToBack": "Envia al fons",
+  "bringForward": "Avança un nivell",
+  "sendBackward": "Retrocedeix un nivell",
   "rotation": "Rotació",
-  "rotationStep": "Rotation step",
-  "zoomStep": "Zoom step",
-  "zoomStepDescription": "Amount used by the zoom in and zoom out keyboard shortcuts. Continuous zoom gestures use their own sensitivity setting.",
-  "direction": "Direction",
+  "rotationStep": "Pas de rotació",
+  "zoomStep": "Pas de zoom",
+  "zoomStepDescription": "Quantitat que s’amplia o es redueix la vista amb les dreceres de teclat. Els gestos de zoom continu tenen una sensibilitat pròpia.",
+  "direction": "Direcció",
   "onlyAvailableLargerScreen": "Només disponible en pantalles grans",
   "toolbarPosition": "Posició de la barra d'eines",
   "@toolbarPosition": {
@@ -1191,13 +1204,13 @@
   "@rotate": {
     "description": "Rotate action"
   },
-  "rotateLeft": "Rotate left",
-  "rotateRight": "Rotate right",
+  "rotateLeft": "Gira a l’esquerra",
+  "rotateRight": "Gira a la dreta",
   "spacer": "Separador",
   "@spacer": {
     "description": "Spacer element"
   },
-  "navigationRail": "Rail de navegació",
+  "navigationRail": "Barra de navegació",
   "@navigationRail": {
     "description": "Show a navigation rail on wider screens"
   },
@@ -1216,10 +1229,10 @@
   "ascending": "Ascendent",
   "descending": "Descendent",
   "imageScale": "Escala d'imatge",
-  "pdfScale": "PDF scale",
-  "svgScale": "SVG scale",
-  "noImageSelected": "No image selected",
-  "noSvgSelected": "No SVG selected",
+  "pdfScale": "Escala del PDF",
+  "svgScale": "Escala de l’SVG",
+  "noImageSelected": "No s’ha seleccionat cap imatge",
+  "noSvgSelected": "No s’ha seleccionat cap SVG",
   "select": "Selecciona",
   "@select": {
     "description": "Select action"
@@ -1232,7 +1245,7 @@
   "@texture": {
     "description": "Texture property"
   },
-  "platformTheme": "Tema de plataforma",
+  "platformTheme": "Disposició de la interfície",
   "@platformTheme": {
     "description": "Choose whether the app follows the system, desktop, or mobile layout"
   },
@@ -1263,22 +1276,22 @@
   "@collaboration": {
     "description": "Allow multiple people to edit the same note together"
   },
-  "collaborationOptions": "Collaboration options",
-  "collaborationOptionsDescription": "Choose the default options for new collaboration sessions.",
-  "saveForCurrentSession": "Save for this session",
-  "saveAsDefault": "Save as default",
-  "syncToolbar": "Sync toolbar",
-  "syncToolbarDescription": "Keep the toolbar in sync with other collaborators.",
-  "syncCurrentPage": "Sync current page",
-  "syncCurrentPageDescription": "Switch pages together so everyone stays on the same page.",
-  "syncCurrentArea": "Sync current area",
-  "syncCurrentAreaDescription": "Switch areas together so everyone stays in the same area. Requires syncing the current page.",
-  "showCursor": "Show collaborator cursors",
-  "showCursorDescription": "See where other collaborators are pointing on the canvas.",
-  "showTemporary": "Show live previews",
-  "showTemporaryDescription": "See other collaborators' strokes and edits as they work, before they finish. Can impact performance on slower devices or connections.",
-  "webRtc": "Web RTC",
-  "webSocket": "Web Socket",
+  "collaborationOptions": "Opcions de col·laboració",
+  "collaborationOptionsDescription": "Tria les opcions per defecte per a les sessions de col·laboració noves.",
+  "saveForCurrentSession": "Desa per a aquesta sessió",
+  "saveAsDefault": "Desa com a valor per defecte",
+  "syncToolbar": "Sincronitza la barra d’eines",
+  "syncToolbarDescription": "Mantén la barra d’eines sincronitzada amb la dels altres participants.",
+  "syncCurrentPage": "Sincronitza la pàgina actual",
+  "syncCurrentPageDescription": "Canvieu de pàgina alhora perquè tothom vegi la mateixa pàgina.",
+  "syncCurrentArea": "Sincronitza l’àrea actual",
+  "syncCurrentAreaDescription": "Canvieu d’àrea alhora perquè tothom sigui a la mateixa àrea. Cal sincronitzar la pàgina actual.",
+  "showCursor": "Mostra els cursors dels participants",
+  "showCursorDescription": "Mira on assenyalen els altres participants al llenç.",
+  "showTemporary": "Mostra previsualitzacions en directe",
+  "showTemporaryDescription": "Veuràs els traços i canvis dels altres participants mentre els fan. Pot afectar el rendiment en dispositius o connexions lents.",
+  "webRtc": "WebRTC",
+  "webSocket": "WebSocket",
   "iceServer": "Servidor ICE",
   "port": "Port",
   "@port": {
@@ -1300,7 +1313,7 @@
   "@server": {
     "description": "Role"
   },
-  "switchView": "Canvia vista",
+  "switchView": "Canvia la vista",
   "lasso": "Llaç",
   "@lasso": {
     "description": "Lasso tool"
@@ -1323,7 +1336,7 @@
   "@lock": {
     "description": "Lock action"
   },
-  "addElement": "Afegeix element",
+  "addElement": "Afegeix un element",
   "notDefaultConnection": "Connexió no per defecte",
   "defaultConnection": "Connexió per defecte",
   "hide": "Amaga",
@@ -1365,11 +1378,11 @@
   "@address": {
     "description": "Address property"
   },
-  "spreadToPages": "Estén a pàgines",
+  "spreadToPages": "Reparteix en pàgines",
   "rootDirectorySpecifiedDescription": "S'ha especificat el directori arrel. Totes les rutes de directori avançades seran relatives a aquest directori. Deixa-ho buit per desactivar aquest tipus de directori.",
   "rootDirectoryNotSpecifiedDescription": "No s'ha especificat el directori arrel. Es requereix un nom. Totes les rutes de directori avançades seran absolutes. Deixa-ho buit per desactivar aquest tipus de directori.",
   "unsecureConnectionTitle": "Connexió insegura",
-  "unsecureConnectionMessage": "La connexió no és segura. Això pot ser un risc de seguretat. Si us plau, només continua si confies en la connexió. La empremta sha1 és {fingerprint}.",
+  "unsecureConnectionMessage": "La connexió no és segura i pot suposar un risc. Continua només si hi confies. L’empremta SHA-1 és {fingerprint}.",
   "@unsecureConnectionMessage": {
     "placeholders": {
       "fingerprint": {
@@ -1379,19 +1392,19 @@
     }
   },
   "continueAnyway": "Continua igualment",
-  "zoomControl": "Camera controls",
+  "zoomControl": "Controls de càmera",
   "@zoomControl": {
     "description": "Show zoom controls in the canvas view"
   },
-  "showThumbnails": "Show thumbnails",
+  "showThumbnails": "Mostra les miniatures",
   "@showThumbnails": {
     "description": "Show thumbnails for notes in the file list"
   },
-  "showNavigatorPreviews": "Show navigator previews",
+  "showNavigatorPreviews": "Mostra previsualitzacions al navegador",
   "@showNavigatorPreviews": {
     "description": "Show cached preview thumbnails in the areas and pages navigators"
   },
-  "showNavigatorPreviewsDescription": "Show cached preview thumbnails in the areas and pages navigators",
+  "showNavigatorPreviewsDescription": "Mostra les miniatures de la memòria cau als navegadors d’àrees i pàgines",
   "highContrast": "Alt contrast",
   "@highContrast": {
     "description": "Use stronger contrast in the app theme"
@@ -1425,11 +1438,11 @@
   "@smoothNavigation": {
     "description": "Reduce the amount of rendering work while navigating"
   },
-  "edgePanAreaSwitching": "Edge pan area switching",
+  "edgePanAreaSwitching": "Canvi d’àrea en desplaçar-se fins a la vora",
   "@edgePanAreaSwitching": {
     "description": "Switch areas when you pan near the edge of the canvas"
   },
-  "useAndroidSaf": "Use Android SAF",
+  "useAndroidSaf": "Utilitza el SAF d’Android",
   "exact": "Exacte",
   "@exact": {
     "description": "Exact match"
@@ -1480,8 +1493,8 @@
   "homeScreen": "Pantalla d'inici",
   "lastNote": "Darrera nota",
   "newNote": "Nova nota",
-  "moveToLayer": "Move to layer",
-  "createLayer": "Create layer",
+  "moveToLayer": "Mou a una capa",
+  "createLayer": "Crea una capa",
   "merge": "Fusiona",
   "@merge": {
     "description": "Merge action"
@@ -1507,19 +1520,19 @@
       }
     }
   },
-  "colorToolbar": "Barra de color",
+  "colorToolbar": "Barra d’eines de color",
   "yesButShowButtons": "Sí, però mostra els botons",
   "optionsPanelPosition": "Posició del panell d'opcions",
-  "hideDuration": "Durada d'ocultació",
+  "hideDuration": "Durada de l’esvaïment",
   "animation": "Animació",
   "performance": "Rendiment",
-  "performanceDescription": "Optimitzat per a velocitat i ús de memòria. Només la porció visible de la nota s'integra a la imatge.",
-  "normalDescription": "Equilibra qualitat i rendiment. Integra una imatge que cobreix 1,5 vegades l'àrea visible, proporcionant transicions més suaus en desplaçar-se.",
+  "performanceDescription": "Prioritza la velocitat i l’estalvi de memòria. Només es prerenderitza la part visible de la nota.",
+  "normalDescription": "Equilibra qualitat i rendiment. Prerenderitza una imatge que cobreix 1,5 vegades l’àrea visible per fer més fluid el desplaçament.",
   "high": "Alt",
-  "highDescription": "Maximizes quality at the cost of performance. Bakes an image covering 2 times the visible area, ensuring seamless rendering even during rapid scrolling or zooming.",
-  "extendedSliderRange": "Extended range",
-  "imageCacheSize": "Image cache size",
-  "imageCacheSizeDescription": "Limits the memory used to cache images per document. A larger cache can make scrolling smoother. Automatic uses the device’s RAM to choose a limit.",
+  "highDescription": "Prioritza la qualitat per sobre del rendiment. Prerenderitza una imatge del doble de l’àrea visible per mantenir la fluïdesa fins i tot en desplaçar-te o fer zoom ràpidament.",
+  "extendedSliderRange": "Interval ampliat",
+  "imageCacheSize": "Mida de la memòria cau d’imatges",
+  "imageCacheSizeDescription": "Limita la memòria cau d’imatges per document. Una memòria cau més gran pot millorar la fluïdesa del desplaçament. El mode automàtic tria el límit segons la RAM del dispositiu.",
   "renderResolution": "Resolució de renderitzat",
   "translate": "Tradueix",
   "@translate": {
@@ -1544,22 +1557,22 @@
   "@offset": {
     "description": "Offset property"
   },
-  "end": "End",
-  "radius": "Radius",
-  "focalPoint": "Focal point",
-  "useOffCenterStartPoint": "Use an off-center start point",
+  "end": "Final",
+  "radius": "Radi",
+  "focalPoint": "Punt focal",
+  "useOffCenterStartPoint": "Utilitza un punt inicial descentrat",
   "focal": "Focal",
-  "focalRadius": "Focal radius",
-  "colorStops": "Color stops",
-  "addStop": "Add stop",
-  "positionDependent": "Depend de la posició",
-  "flipHorizontal": "Gira horitzontalment",
-  "flipVertical": "Gira verticalment",
+  "focalRadius": "Radi focal",
+  "colorStops": "Punts de color",
+  "addStop": "Afegeix un punt de color",
+  "positionDependent": "Depèn de la posició",
+  "flipHorizontal": "Capgira horitzontalment",
+  "flipVertical": "Capgira verticalment",
   "grayscale": "Escala de grisos",
-  "moveOnGesture": "Mou amb gest",
+  "moveOnGesture": "Mou el llenç amb gestos",
   "exportAllFiles": "Exporta tots els fitxers",
   "restoreSettingsFromFile": "Restaura configuració des de fitxer",
-  "resetAllSettings": "Reset all settings",
+  "resetAllSettings": "Restableix tota la configuració",
   "exportSettingsToFile": "Exporta configuració a fitxer",
   "barcode": "Codi de barres",
   "@barcode": {
@@ -1580,108 +1593,108 @@
   },
   "moveLeft": "Mou a l'esquerra",
   "moveRight": "Mou a la dreta",
-  "bundledPacks": "Packs inclosos",
+  "bundledPacks": "Paquets inclosos",
   "component": "Component",
   "@component": {
     "description": "Component object"
   },
   "selectComponent": "Selecciona component",
-  "bundlePackInDocument": "Inclou pack en el document",
-  "bundledPacksDescription": "Els packs inclosos estan en el document i només es poden utilitzar per compartir amb el document. Els recursos només es poden usar si el pack està instal·lat. Es poden instal·lar fent clic sobre ells.",
-  "fillAlpha": "Alfa de farciment",
+  "bundlePackInDocument": "Inclou el paquet al document",
+  "bundledPacksDescription": "Els paquets s’inclouen al document només per compartir-los amb el document. Per fer servir els recursos, cal instal·lar el paquet. Fes-hi clic per instal·lar-lo.",
+  "fillAlpha": "Opacitat del farciment",
   "packagedFile": "Fitxer empaquetat",
   "rawFile": "Fitxer brut",
-  "webSocketDescription": "El teu dispositiu allotja el servidor, així que els col·laboradors només poden unir-se per la mateixa xarxa o des de qualsevol lloc si reenvies el port al teu router.",
-  "swampDescription": "Els teus missatges es redirigeixen a través d'un servidor de relé segur amb xifrat de punta a punta. Es requereix una adreça de servidor swamp per crear una sessió.",
-  "swampAccessToken": "Swamp access token",
-  "swampTokenRequired": "Swamp access token required",
-  "swampRememberToken": "Remember token for this server",
-  "swampTokenStorageFailed": "Could not update the saved Swamp access token.",
+  "webSocketDescription": "El servidor s’executa al teu dispositiu. Els participants s’hi poden connectar des de la mateixa xarxa o des de qualsevol lloc si redirigeixes el port a l’encaminador.",
+  "swampDescription": "Els missatges passen per un servidor intermediari segur amb xifratge d’extrem a extrem. Per crear una sessió cal l’adreça d’un servidor Swamp.",
+  "swampAccessToken": "Testimoni d’accés a Swamp",
+  "swampTokenRequired": "Cal un testimoni d’accés a Swamp",
+  "swampRememberToken": "Recorda el testimoni per a aquest servidor",
+  "swampTokenStorageFailed": "No s’ha pogut actualitzar el testimoni d’accés a Swamp desat.",
   "createRawNote": "Crea nota bruta",
   "polygon": "Polígon",
   "@polygon": {
     "description": "Polygon shape"
   },
-  "finishShape": "Acaba la forma",
-  "submit": "Envia",
+  "finishShape": "Tanca la forma",
+  "submit": "Confirma sense tancar",
   "@submit": {
     "description": "Submit action"
   },
-  "math": "Math",
+  "math": "Matemàtiques",
   "@math": {
     "description": "Math tool"
   },
-  "ignorePressure": "Ignore pressure",
+  "ignorePressure": "Ignora la pressió",
   "@ignorePressure": {
     "description": "Choose how stylus pressure is handled"
   },
-  "ignoreFirstPressureDescription": "Ignores the first pressure reading, which can be inaccurate on some styluses.",
-  "ignorePressureNeverDescription": "Uses every pressure reading from the stylus.",
-  "ignorePressureAlwaysDescription": "Ignores pressure and treats the stylus as fully pressed.",
-  "temporary": "Temporary",
-  "simpleToolbarVisibility": "Simple toolbar visibility",
+  "ignoreFirstPressureDescription": "Ignora la primera lectura de pressió, que pot ser imprecisa en alguns llapis digitals.",
+  "ignorePressureNeverDescription": "Utilitza totes les lectures de pressió del llapis digital.",
+  "ignorePressureAlwaysDescription": "Ignora la pressió i considera que el llapis sempre prem al màxim.",
+  "temporary": "Temporal",
+  "simpleToolbarVisibility": "Visibilitat de la barra d’eines simplificada",
   "@simpleToolbarVisibility": {
     "description": "Choose when the simplified toolbar is shown"
   },
-  "autosaveDelay": "Autosave delay",
+  "autosaveDelay": "Retard del desament automàtic",
   "@autosaveDelay": {
     "description": "Wait time before delayed autosave runs"
   },
-  "saved": "Saved",
+  "saved": "Desat",
   "@saved": {
     "description": "Save status"
   },
-  "saving": "Saving...",
+  "saving": "S’està desant…",
   "@saving": {
     "description": "Save status"
   },
-  "readOnly": "Read only",
-  "saveDelayed": "Save delayed",
-  "unsaved": "Unsaved",
+  "readOnly": "Només de lectura",
+  "saveDelayed": "Desament ajornat",
+  "unsaved": "Sense desar",
   "@unsaved": {
     "description": "Save status"
   },
-  "pdfEmptyDescription": "There are currently no areas to export. Please select at least one area using the plus button in the top right corner or add all areas from the current page or from the whole document below.",
-  "densityMaximize": "Maximize",
+  "pdfEmptyDescription": "No hi ha cap àrea per exportar. Selecciona’n almenys una amb el botó més de dalt a la dreta o afegeix a continuació totes les àrees de la pàgina actual o de tot el document.",
+  "densityMaximize": "Maximitza",
   "@densityMaximize": {
     "description": "Density value"
   },
-  "customizeShortcuts": "Customize shortcuts",
-  "clickToSave": "Click to save",
-  "toolbars": "Toolbars",
-  "logs": "Logs",
-  "ruledSimple": "Ruled simple",
-  "ruledSimpleDark": "Ruled simple dark",
-  "quadSimple": "Quad simple",
-  "quadSimpleDark": "Quad simple dark",
-  "redLinedRuled": "Red lined ruled",
-  "redLinedRuledDark": "Red lined ruled dark",
-  "redLinedQuad": "Red lined quad",
-  "redLinedQuadDark": "Red lined quad dark",
-  "noItemSelected": "No item selected",
-  "areaAsInitial": "Open area as initial view",
-  "swap": "Swap",
+  "customizeShortcuts": "Personalitza les dreceres",
+  "clickToSave": "Fes clic per desar",
+  "toolbars": "Barres d’eines",
+  "logs": "Registres",
+  "ruledSimple": "Ratllat simple",
+  "ruledSimpleDark": "Ratllat simple fosc",
+  "quadSimple": "Quadrícula simple",
+  "quadSimpleDark": "Quadrícula simple fosca",
+  "redLinedRuled": "Ratllat amb línia vermella",
+  "redLinedRuledDark": "Ratllat fosc amb línia vermella",
+  "redLinedQuad": "Quadrícula amb línia vermella",
+  "redLinedQuadDark": "Quadrícula fosca amb línia vermella",
+  "noItemSelected": "No s’ha seleccionat cap element",
+  "areaAsInitial": "Obre l’àrea com a vista inicial",
+  "swap": "Intercanvia",
   "@swap": {
     "description": "Two elements swap their positions"
   },
-  "hideFileExtension": "Hide file extension",
-  "aspectRatioHint": "eg. 16:9 or 1.5",
+  "hideFileExtension": "Amaga l’extensió del fitxer",
+  "aspectRatioHint": "p. ex., 16:9 o 1.5",
   "@aspectRatioHint": {
     "description": "Hint text for aspect ratio input"
   },
-  "newFromTemplateShortcut": "New from template",
-  "exportAsTextShortcut": "Export as text",
-  "exportAsImageShortcut": "Export as image",
-  "exportAsPdfShortcut": "Export as PDF",
-  "exportAsSvgShortcut": "Export as SVG",
-  "changePathShortcut": "Change path",
-  "fullScreenShortcut": "Full screen",
-  "doublePressAction": "Double press action",
-  "triplePressAction": "Triple press action",
-  "twoFingerTap": "Two-finger tap",
-  "threeFingerTap": "Three-finger tap",
-  "longPress": "Long press",
-  "toolNumber": "Tool {number}",
+  "newFromTemplateShortcut": "Crea a partir d’una plantilla",
+  "exportAsTextShortcut": "Exporta com a text",
+  "exportAsImageShortcut": "Exporta com a imatge",
+  "exportAsPdfShortcut": "Exporta com a PDF",
+  "exportAsSvgShortcut": "Exporta com a SVG",
+  "changePathShortcut": "Canvia el camí",
+  "fullScreenShortcut": "Pantalla completa",
+  "doublePressAction": "Acció en prémer dues vegades",
+  "triplePressAction": "Acció en prémer tres vegades",
+  "twoFingerTap": "Toc amb dos dits",
+  "threeFingerTap": "Toc amb tres dits",
+  "longPress": "Pulsació llarga",
+  "toolNumber": "Eina {number}",
   "@toolNumber": {
     "placeholders": {
       "number": {
@@ -1689,26 +1702,26 @@
       }
     }
   },
-  "holdShortcuts": "Hold Shortcuts",
-  "holdShortcutsDescription": "Hold a key to temporarily switch to another tool. Releasing the key switches back to the previous tool.",
-  "key": "Key",
-  "bringMovedElementsToFront": "Bring moved elements to front",
-  "addTool": "Add tool",
-  "nextPage": "Next page",
-  "previousPage": "Previous page",
-  "persistenceDocumentStates": "Persistent document states",
-  "persistentStatesEnabled": "Enable persistent document states",
-  "persistentStateCurrentPage": "Current page",
-  "persistentStateViewport": "Viewport position and zoom",
-  "persistentStateSelectedTool": "Selected tool",
-  "persistentStateMaxRecords": "Maximum stored records",
-  "persistentStateDeleteOlderThanDays": "Delete records older than days",
-  "persistentStateCleanup": "Clean up stored states",
-  "persistentStateCleanupDescription": "Delete records older than the limits above",
-  "persistentStateCleanupInProgress": "Cleaning up...",
-  "persistentStateDefaultLocks": "Default locks",
-  "persistentStateDefaultLocksDescription": "Apply these locks when a document has no saved state",
-  "persistentStateCleanupFeedback": "{locations, plural, =1{Cleaned up 1 storage location} other{Cleaned up {locations} storage locations}}; {records, plural, =1{removed 1 record} other{removed {records} records}}.",
+  "holdShortcuts": "Dreceres en mantenir una tecla premuda",
+  "holdShortcutsDescription": "Mantén premuda una tecla per canviar d’eina temporalment. En deixar-la anar, tornaràs a l’eina anterior.",
+  "key": "Tecla",
+  "bringMovedElementsToFront": "Porta els elements moguts al davant",
+  "addTool": "Afegeix una eina",
+  "nextPage": "Pàgina següent",
+  "previousPage": "Pàgina anterior",
+  "persistenceDocumentStates": "Estats desats dels documents",
+  "persistentStatesEnabled": "Conserva els estats dels documents",
+  "persistentStateCurrentPage": "Pàgina actual",
+  "persistentStateViewport": "Posició i zoom de la vista",
+  "persistentStateSelectedTool": "Eina seleccionada",
+  "persistentStateMaxRecords": "Nombre màxim de registres desats",
+  "persistentStateDeleteOlderThanDays": "Suprimeix registres més antics de (dies)",
+  "persistentStateCleanup": "Neteja els estats desats",
+  "persistentStateCleanupDescription": "Suprimeix els registres que superen els límits anteriors",
+  "persistentStateCleanupInProgress": "S’està netejant…",
+  "persistentStateDefaultLocks": "Bloquejos per defecte",
+  "persistentStateDefaultLocksDescription": "Aplica aquests bloquejos si el document no té cap estat desat",
+  "persistentStateCleanupFeedback": "{locations, plural, =1{S’ha netejat 1 ubicació d’emmagatzematge} other{S’han netejat {locations} ubicacions d’emmagatzematge}}. {records, plural, =1{S’ha suprimit 1 registre} other{S’han suprimit {records} registres}}.",
   "@persistentStateCleanupFeedback": {
     "placeholders": {
       "locations": {
@@ -1719,102 +1732,103 @@
       }
     }
   },
-  "autosaveEnabledDescription": "Saves changes automatically as you work.",
-  "autosaveDelayedDescription": "Saves changes automatically after the selected delay.",
-  "autosaveShowButtonDescription": "Saves automatically and also keeps the save button visible.",
-  "autosaveDisabledDescription": "Only saves when you use the save command.",
-  "hideCursorWhileDrawingDescription": "Hides the mouse pointer while you draw, so it does not cover your stroke.",
-  "onStartupHomeScreenDescription": "Opens the home screen when Butterfly starts.",
-  "onStartupLastNoteDescription": "Reopens your most recently used note when Butterfly starts.",
-  "onStartupNewNoteDescription": "Creates a new note when Butterfly starts.",
-  "floatingEditor": "Floating editor",
-  "floatingEditorDescription": "Floats the editor controls over the canvas on wide screens.",
-  "smoothNavigationDescription": "Makes panning and zooming feel smoother by simplifying the canvas while it is moving.",
-  "edgePanAreaSwitchingDescription": "Switches to a neighboring area when you pan near the edge of the canvas.",
-  "collaborationDescription": "Allows multiple people to edit the same note together in real time.",
-  "verbose": "Verbose",
-  "showVerboseLogsDescription": "Includes detailed diagnostic messages in the log view and console. These messages can help when troubleshooting a problem.",
-  "bringMovedElementsToFrontDescription": "Places an element above overlapping elements after you move it.",
-  "persistenceDocumentStatesDescription": "Controls which parts of your workspace Butterfly remembers for each note, such as the current page, zoom, and selected tool.",
-  "persistentStatesEnabledDescription": "Store document state information between app sessions",
-  "persistentStateCurrentPageDescription": "Remember the current page when reopening a file",
-  "persistentStateViewportDescription": "Remember the viewport position, zoom and rotation for each page",
-  "persistentStateSelectedToolDescription": "Remember the selected tool when reopening a file",
-  "persistentStateLocksDescription": "Remember lock settings when reopening a file",
-  "persistentStateNavigatorDescription": "Remember the navigator state when reopening a file",
-  "persistentStateLayersDescription": "Remember the layer panel state when reopening a file",
-  "persistentStateAreasDescription": "Remember the area panel state when reopening a file",
-  "persistentStateAutoThumbnail": "Automatic thumbnails",
-  "persistentStateAutoThumbnailDescription": "Show the per-document switch and allow thumbnails to update when documents close",
-  "persistentStateMaxRecordsDescription": "Keep at most this many stored states per file",
-  "persistentStateDeleteOlderThanDaysDescription": "Delete stored states older than this many days",
-  "contentViewportDescription": "Limits how far you can pan away from the content of your note.",
-  "limitViewportPositiveDescription": "Keeps the canvas within the area to the right and below its starting point.",
-  "startInFullScreenDescription": "Opens Butterfly in full-screen mode when supported.",
-  "designDescription": "Changes the overall visual style of Butterfly without changing whether the app uses light or dark colors.",
-  "platformThemeDescription": "Lets you use the desktop or mobile layout instead of the layout Butterfly normally chooses for your device.",
-  "densityDescription": "Changes the spacing and size of interface elements. It does not change the size of your note content.",
-  "highContrastDescription": "Uses stronger color differences to make controls and text easier to distinguish.",
-  "nativeTitleBarDescription": "Uses your operating system's standard window title bar instead of Butterfly's custom title bar.",
-  "propertiesDescription": "Chooses where the panel for editing the selected tool or element appears.",
-  "navigationRailDescription": "Shows a permanent navigation bar on wide screens for quicker access to app sections.",
-  "optionsPanelPositionDescription": "Chooses whether tool options appear above or below the canvas.",
-  "simpleToolbarVisibilityDescription": "Controls when the smaller, simplified toolbar appears while editing a note.",
-  "penOnlyInputDescription": "Prevents accidental marks from your hand or mouse by choosing when only stylus input can draw.",
-  "showPenOnlyToggleDescription": "Shows a quick stylus-only switch in the editor after Butterfly detects a stylus.",
-  "ignorePressureDescription": "Controls whether stylus pressure changes the stroke and works around inaccurate pressure readings from some styluses.",
-  "moveOnGestureDescription": "Lets multi-touch gestures move the canvas instead of interacting with note content.",
-  "spreadPagesDescription": "Splits multi-page imports across separate note pages instead of placing everything on one page.",
-  "shear": "Shear",
-  "resetRotation": "Reset rotation",
-  "temporaryOnMobile": "Temporary on mobile",
-  "cameraControlsVisibilityDescription": "Show zoom and rotation controls temporarily on mobile, hide them, show them temporarily on all devices, or always show them. Temporary controls fade out after 5 seconds without zooming, rotating or interacting with the controls.",
-  "zoomPanelControls": "Camera controls layout",
-  "zoomPanelControlsDescription": "Show sliders, text fields and buttons independently for zoom and rotation. Deselect all options to keep only the reset buttons.",
-  "zoomPanelFull": "Full (slider, text field and buttons)",
-  "zoomPanelSliderInput": "Slider and text field",
-  "zoomPanelSlider": "Slider",
-  "zoomPanelInputButtons": "Text field and buttons",
-  "zoomPanelInput": "Text field",
-  "zoomPanelButtons": "Buttons",
-  "zoomPanelResetOnly": "Reset only",
-  "rotationDisplay": "Rotation display",
-  "rotationDisplayDescription": "Choose when the rotation row appears above zoom. This does not change rotation gestures or shortcuts.",
-  "whenRotated": "When rotated",
-  "hidden": "Hidden",
-  "rotateCanvasByDragging": "Rotate canvas by dragging",
-  "proportionalResizing": "Proportional resizing",
-  "keepAspectRatio": "Keep aspect ratio",
-  "scaleStrokeWidths": "Scale stroke widths",
-  "currentView": "Current view",
-  "images": "Images",
-  "exportAs": "Export as",
-  "moreOptions": "More options",
-  "saveExportSelection": "Save current selection…",
-  "managePresets": "Manage presets…",
-  "addExport": "Add export",
-  "noExportItems": "Add pages or areas to export.",
-  "collapsePreview": "Collapse preview",
-  "expandPreview": "Expand preview",
-  "exportRegion": "Region",
-  "exportItems": "Export items",
-  "vectorAndPdf": "Vector & PDF",
-  "otherImages": "Other images",
-  "exportEncodingOptions": "Encoding options",
-  "pngCompression": "Compression",
-  "pngFastCompression": "Fastest",
-  "pngMaximumCompression": "Maximum",
-  "webpLossless": "Lossless compression",
-  "webpEncodingEffort": "Encoding effort",
-  "webpEncodingEffortDescription": "Higher effort takes longer and can produce smaller files.",
-  "webpTransparencyQuality": "Transparency quality",
-  "applySettingsToAll": "Apply settings to all",
-  "allPagesInNote": "All pages in note",
-  "allAreasOnPage": "All areas on current page",
-  "allAreasInNote": "All areas in note",
-  "iconExportSize": "ICO and CUR require a pixel width and height of at most 256. Reduce the size or render resolution.",
-  "pvrExportSize": "PVR requires a square image with power-of-two pixel dimensions, at least 8 × 8.",
-  "pdfExportSummary": "{count, plural, =1{1 page · One PDF} other{{count} pages · One PDF}}",
+  "webManualSaveDescription": "Desa manualment les notes locals a l’aplicació web. El desament automàtic està desactivat perquè desar pot interrompre breument l’edició.",
+  "autosaveEnabledDescription": "Desa els canvis automàticament mentre treballes.",
+  "autosaveDelayedDescription": "Desa els canvis automàticament un cop transcorregut el retard triat.",
+  "autosaveShowButtonDescription": "Desa automàticament i manté visible el botó de desar.",
+  "autosaveDisabledDescription": "Només desa quan utilitzes l’ordre de desar.",
+  "hideCursorWhileDrawingDescription": "Amaga el punter del ratolí mentre dibuixes perquè no tapi el traç.",
+  "onStartupHomeScreenDescription": "Obre la pantalla d’inici en iniciar Butterfly.",
+  "onStartupLastNoteDescription": "Torna a obrir l’última nota utilitzada en iniciar Butterfly.",
+  "onStartupNewNoteDescription": "Crea una nota nova en iniciar Butterfly.",
+  "floatingEditor": "Editor flotant",
+  "floatingEditorDescription": "Mostra els controls de l’editor damunt del llenç en pantalles amples.",
+  "smoothNavigationDescription": "Simplifica el llenç mentre es mou per fer més fluids el desplaçament i el zoom.",
+  "edgePanAreaSwitchingDescription": "Passa a una àrea veïna quan et desplaces prop de la vora del llenç.",
+  "collaborationDescription": "Permet que diverses persones editin la mateixa nota alhora i en temps real.",
+  "verbose": "Detallat",
+  "showVerboseLogsDescription": "Inclou missatges de diagnòstic detallats al registre i a la consola per ajudar a resoldre problemes.",
+  "bringMovedElementsToFrontDescription": "Després de moure un element, el situa damunt dels que s’hi superposen.",
+  "persistenceDocumentStatesDescription": "Tria quins aspectes de l’espai de treball recorda Butterfly per a cada nota, com la pàgina actual, el zoom i l’eina seleccionada.",
+  "persistentStatesEnabledDescription": "Conserva l’estat del document entre sessions",
+  "persistentStateCurrentPageDescription": "Recorda la pàgina actual en tornar a obrir un fitxer",
+  "persistentStateViewportDescription": "Recorda la posició, el zoom i la rotació de la vista de cada pàgina",
+  "persistentStateSelectedToolDescription": "Recorda l’eina seleccionada en tornar a obrir un fitxer",
+  "persistentStateLocksDescription": "Recorda la configuració de bloqueig en tornar a obrir un fitxer",
+  "persistentStateNavigatorDescription": "Recorda l’estat del navegador en tornar a obrir un fitxer",
+  "persistentStateLayersDescription": "Recorda l’estat del tauler de capes en tornar a obrir un fitxer",
+  "persistentStateAreasDescription": "Recorda l’estat del tauler d’àrees en tornar a obrir un fitxer",
+  "persistentStateAutoThumbnail": "Miniatures automàtiques",
+  "persistentStateAutoThumbnailDescription": "Mostra l’interruptor de cada document i permet actualitzar les miniatures en tancar-lo",
+  "persistentStateMaxRecordsDescription": "Conserva com a màxim aquest nombre d’estats per fitxer",
+  "persistentStateDeleteOlderThanDaysDescription": "Suprimeix els estats desats fa més dies dels indicats",
+  "contentViewportDescription": "Limita fins a quin punt et pots allunyar del contingut de la nota en desplaçar-te.",
+  "limitViewportPositiveDescription": "Manté el llenç a la dreta i per sota del punt inicial.",
+  "startInFullScreenDescription": "Obre Butterfly a pantalla completa si el dispositiu ho permet.",
+  "designDescription": "Canvia l’estil visual de Butterfly sense modificar el mode clar o fosc.",
+  "platformThemeDescription": "Tria la disposició d’escriptori o de mòbil en lloc de la que Butterfly selecciona per al dispositiu.",
+  "densityDescription": "Canvia la mida i l’espaiat dels elements de la interfície sense alterar la mida del contingut de la nota.",
+  "highContrastDescription": "Augmenta el contrast de color perquè sigui més fàcil distingir els controls i el text.",
+  "nativeTitleBarDescription": "Utilitza la barra de títol estàndard del sistema operatiu en lloc de la de Butterfly.",
+  "propertiesDescription": "Tria on apareix el tauler per editar l’eina o l’element seleccionat.",
+  "navigationRailDescription": "Mostra una barra de navegació permanent en pantalles amples per accedir ràpidament a les seccions de l’aplicació.",
+  "optionsPanelPositionDescription": "Tria si les opcions de les eines es mostren a sobre o a sota del llenç.",
+  "simpleToolbarVisibilityDescription": "Tria quan es mostra la barra d’eines reduïda i simplificada mentre edites una nota.",
+  "penOnlyInputDescription": "Tria quan es pot dibuixar només amb el llapis digital per evitar marques accidentals amb la mà o el ratolí.",
+  "showPenOnlyToggleDescription": "Quan Butterfly detecta un llapis digital, mostra a l’editor un interruptor per activar ràpidament el mode de només llapis.",
+  "ignorePressureDescription": "Tria si la pressió del llapis modifica el traç i evita problemes de lectures imprecises en alguns llapis.",
+  "moveOnGestureDescription": "Utilitza els gestos amb diversos dits per moure el llenç en lloc d’interactuar amb el contingut de la nota.",
+  "spreadPagesDescription": "Reparteix les pàgines importades en pàgines separades de la nota en lloc d’agrupar-les en una de sola.",
+  "shear": "Inclinació",
+  "resetRotation": "Restableix la rotació",
+  "temporaryOnMobile": "Temporal en mòbils",
+  "cameraControlsVisibilityDescription": "Mostra els controls de zoom i rotació temporalment en mòbils o en tots els dispositius, amaga’ls o mostra’ls sempre. Els controls temporals desapareixen després de 5 segons sense fer zoom, girar ni utilitzar els controls.",
+  "zoomPanelControls": "Disposició dels controls de càmera",
+  "zoomPanelControlsDescription": "Tria per separat els lliscadors, camps de text i botons del zoom i de la rotació. Desmarca-ho tot per conservar només els botons de restabliment.",
+  "zoomPanelFull": "Complet (lliscador, camp de text i botons)",
+  "zoomPanelSliderInput": "Lliscador i camp de text",
+  "zoomPanelSlider": "Lliscador",
+  "zoomPanelInputButtons": "Camp de text i botons",
+  "zoomPanelInput": "Camp de text",
+  "zoomPanelButtons": "Botons",
+  "zoomPanelResetOnly": "Només restabliment",
+  "rotationDisplay": "Visualització de la rotació",
+  "rotationDisplayDescription": "Tria quan apareix la fila de rotació damunt del zoom. Els gestos i les dreceres de rotació no canvien.",
+  "whenRotated": "Quan hi ha rotació",
+  "hidden": "Ocult",
+  "rotateCanvasByDragging": "Gira el llenç arrossegant",
+  "proportionalResizing": "Redimensionament proporcional",
+  "keepAspectRatio": "Mantén la relació d’aspecte",
+  "scaleStrokeWidths": "Escala el gruix dels traços",
+  "currentView": "Vista actual",
+  "images": "Imatges",
+  "exportAs": "Exporta com a",
+  "moreOptions": "Més opcions",
+  "saveExportSelection": "Desa la selecció actual…",
+  "managePresets": "Gestiona els valors predefinits…",
+  "addExport": "Afegeix una exportació",
+  "noExportItems": "Afegeix pàgines o àrees per exportar.",
+  "collapsePreview": "Replega la previsualització",
+  "expandPreview": "Desplega la previsualització",
+  "exportRegion": "Regió",
+  "exportItems": "Elements per exportar",
+  "vectorAndPdf": "Vector i PDF",
+  "otherImages": "Altres imatges",
+  "exportEncodingOptions": "Opcions de codificació",
+  "pngCompression": "Compressió",
+  "pngFastCompression": "Més ràpida",
+  "pngMaximumCompression": "Màxima",
+  "webpLossless": "Compressió sense pèrdua",
+  "webpEncodingEffort": "Esforç de codificació",
+  "webpEncodingEffortDescription": "Un esforç més alt requereix més temps i pot generar fitxers més petits.",
+  "webpTransparencyQuality": "Qualitat de la transparència",
+  "applySettingsToAll": "Aplica la configuració a tots els elements",
+  "allPagesInNote": "Totes les pàgines de la nota",
+  "allAreasOnPage": "Totes les àrees de la pàgina actual",
+  "allAreasInNote": "Totes les àrees de la nota",
+  "iconExportSize": "L’amplada i l’alçada dels fitxers ICO i CUR no poden superar els 256 píxels. Redueix la mida o la resolució de renderització.",
+  "pvrExportSize": "El format PVR requereix una imatge quadrada d’almenys 8 × 8 píxels amb una longitud de costat en píxels que sigui una potència de dos.",
+  "pdfExportSummary": "{count, plural, =1{1 pàgina · Un sol PDF} other{{count} pàgines · Un sol PDF}}",
   "@pdfExportSummary": {
     "placeholders": {
       "count": {
@@ -1822,7 +1836,7 @@
       }
     }
   },
-  "imageExportSummary": "{count, plural, =1{1 {format} image} other{{count} {format} images}}",
+  "imageExportSummary": "{count, plural, =1{1 imatge {format}} other{{count} imatges {format}}}",
   "@imageExportSummary": {
     "placeholders": {
       "count": {

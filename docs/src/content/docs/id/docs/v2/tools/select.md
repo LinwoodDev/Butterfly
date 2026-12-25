@@ -1,37 +1,37 @@
 ---
-title: Select tool
+title: Alat «Pilih»
 ---
 
-Use the Select tool to choose one or more canvas elements, then move, resize, or open their [Context menu](../../context_menu). Choose **Rectangle** mode to drag a rectangular selection region or **Lasso** mode to draw around irregular content.
+Gunakan alat Pilih untuk memilih satu atau beberapa elemen kanvas, lalu pindahkan, ubah ukurannya, atau buka [menu konteks](../../context_menu) elemen tersebut. Pilih mode **Persegi panjang** untuk menyeret wilayah pilihan persegi panjang atau **Laso** untuk menggambar mengelilingi konten yang bentuknya tidak beraturan.
 
-After selecting an element, open its properties to edit values such as position and rotation. The context menu offers clipboard, arranging, layer, collection, and export actions. If you long press an empty part of the canvas, you can paste clipboard content at that position.
+Setelah memilih elemen, buka propertinya untuk menyunting nilai seperti posisi dan rotasi. Menu konteks menyediakan tindakan terkait papan klip, susunan, lapisan, koleksi, dan ekspor. Tekan lama bagian kanvas yang kosong untuk menempelkan isi papan klip di posisi tersebut.
 
-## Configuration
+## Pengaturan
 
-| Property              |     Default     | Deskripsi                                                                                                   |
-| --------------------- | :-------------: | ----------------------------------------------------------------------------------------------------------- |
-| Mode                  | Persegi panjang | Mode of selection. Valid are Rectangle and Lasso                                            |
-| Hit mode              |  Touch anywhere | [Hit shapes mode](#hit-mode)                                                                                |
-| Proportional resizing |        —        | Expand this section to choose which parts of selected elements should scale proportionally. |
+| Properti                        |         Bawaan         | Deskripsi                                                                                                                   |
+| ------------------------------- | :--------------------: | --------------------------------------------------------------------------------------------------------------------------- |
+| Mode                            |     Persegi panjang    | Mode pemilihan. Pilih Persegi panjang atau Laso.                                            |
+| Mode deteksi sentuhan           | Sentuh bagian mana pun | [Mode sentuh bentuk](#hit-mode)                                                                                             |
+| Ubah ukuran secara proporsional |            —           | Perluas bagian ini untuk menentukan bagian elemen terpilih yang perlu diubah ukurannya secara proporsional. |
 
-The **Proportional resizing** section contains two independent options:
+Bagian **Ubah ukuran secara proporsional** memiliki dua opsi terpisah.
 
-| Option              | Default | Deskripsi                                                                                                                    |
-| ------------------- | :-----: | ---------------------------------------------------------------------------------------------------------------------------- |
-| Keep aspect ratio   |   Mati  | Preserve the selected elements' proportions when resizing. Hold Shift to constrain when off. |
-| Scale stroke widths |   Mati  | Scale the width of element strokes proportionally when resizing.                                             |
+| Opsi                    | Bawaan | Deskripsi                                                                                                                                                 |
+| ----------------------- | :----: | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Pertahankan rasio aspek |  Mati  | Pertahankan proporsi elemen terpilih saat mengubah ukuran. Jika dinonaktifkan, tahan Shift untuk mempertahankan proporsi. |
+| Skalakan lebar goresan  |  Mati  | Skalakan lebar goresan elemen secara proporsional saat mengubah ukuran.                                                                   |
 
-The lock control in the selection outline constrains movement only. It does not affect aspect-ratio preservation.
+Kontrol kunci pada garis luar pilihan hanya membatasi pergerakan. Kontrol ini tidak memengaruhi pengaturan untuk mempertahankan rasio aspek.
 
-### Hit mode {#hit-mode}
+### Mode deteksi sentuhan {#hit-mode}
 
-Defines which part of an element needs to be touched for it to be selected.
+Menentukan bagian elemen yang perlu disentuh agar elemen terpilih.
 
-Note that Touch edges and Touch anywhere are only relevant for [shapes](../shape)
-and [polygons](../polygon).
+Opsi Sentuh tepi dan Sentuh bagian mana pun hanya berlaku untuk [bentuk](../shape)
+dan [poligon](../polygon).
 
-|                          Mode | Deskripsi                                                                                   |
-| ----------------------------: | :------------------------------------------------------------------------------------------ |
-|                Full Selection | The selected area needs to fully enclose the element.                       |
-|    Select when touching edges | The shape will be selected when the selected area intersects any edge.      |
-| Select when touching anywhere | The shape will be selected when any part of it is inside the selected area. |
+|                                Mode | Deskripsi                                                                               |
+| ----------------------------------: | :-------------------------------------------------------------------------------------- |
+|                       Pilihan penuh | Wilayah pilihan harus melingkupi seluruh elemen.                        |
+|            Pilih saat tepi disentuh | Bentuk terpilih jika wilayah pilihan memotong salah satu tepinya.       |
+| Pilih saat bagian mana pun disentuh | Bentuk terpilih jika ada bagian mana pun yang masuk ke wilayah pilihan. |

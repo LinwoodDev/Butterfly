@@ -1,5 +1,5 @@
 ---
-title: Context Menu
+title: Menu contextuel
 ---
 
 import {Scissors,
@@ -19,25 +19,25 @@ import {Scissors,
 
 } from "@phosphor-icons/react";
 
-To access the Context menu, right-click a selection or use a [long press](../shortcuts#document-actions).
+Pour ouvrir le menu contextuel, faites un clic droit ou un [appui long](../shortcuts#document-actions) sur une sélection.
 
 ## Actions
 
-The Context menu contains actions that can be executed on the selected elements. Selections with only one element may have special actions specific to that element.
+Le menu contextuel regroupe les actions disponibles pour les éléments sélectionnés. Si la sélection ne contient qu’un élément, elle peut offrir des actions propres à cet élément.
 
-* <Scissors className="inline-icon" /> `Cut` - Deletes the selection and adds it to the clipboard.
-* <Copy className="inline-icon" /> `Copy` - Adds the selection to the clipboard.
-* <CopySimple className="inline-icon" /> `Duplicate` - Creates a duplicate version of the selection to place on the canvas.
-* <Trash className="inline-icon" /> `Delete` - Deletes the selection.
-* <Layout className="inline-icon" /> `Arrange` - [Arrange](../layers#arrange) the order in which the selection is rendered relative to the other elements in its [Layer](../layers).
-* <Wrench className="inline-icon" /> `Operations` - Flips the selection vertically or horizontally and provides renderer-specific operations when available.
-* <Faders className="inline-icon" /> `Properties` - Opens the properties view of the selection. Default properties are position, rotation and shear
-* <Folder className="inline-icon" /> `Change collection` - Changes the [Collection](../tools/collection) this selection belongs to. Here you need to enter the name of the (maybe nonexistent) collection.
-* <Stack className="inline-icon" /> `Move to layer` - Changes the [Layer](../layers) this selection belongs to.
-* <Export className="inline-icon" /> `Export` - Exports the selection as an Image, SVG or PDF.
-* <PlusCircle className="inline-icon" /> `Add to pack` - Adds the selection as an asset to a [Pack](../pack/#adding-a-component-into-a-pack)
+* <Scissors className="inline-icon" /> `Couper` – Retire la sélection et la place dans le presse-papiers.
+* <Copy className="inline-icon" /> `Copier` – Copie la sélection dans le presse-papiers.
+* <CopySimple className="inline-icon" /> `Dupliquer` – Crée une copie de la sélection à placer sur la toile.
+* <Trash className="inline-icon" /> `Supprimer` – Supprime la sélection.
+* <Layout className="inline-icon" /> `Arranger` – Modifie [l’ordre de superposition](../layers#arrange) de la sélection par rapport aux autres éléments du même [calque](../layers).
+* <Wrench className="inline-icon" /> `Opérations` – Retourne la sélection verticalement ou horizontalement et propose, le cas échéant, des opérations propres au moteur de rendu.
+* <Faders className="inline-icon" /> `Propriétés` – Ouvre les propriétés de la sélection. Les propriétés par défaut sont la position, la rotation et le cisaillement.
+* <Folder className="inline-icon" /> `Changer de collection` – Change la [collection](../tools/collection) de la sélection. Saisissez le nom d’une collection existante ou à créer.
+* <Stack className="inline-icon" /> `Déplacer vers le calque` – Déplace la sélection vers un autre [calque](../layers).
+* <Export className="inline-icon" /> `Exporter` – Exporte la sélection sous forme d’image, de SVG ou de PDF.
+* <PlusCircle className="inline-icon" /> `Ajouter au pack` – Ajoute la sélection aux ressources d’un [pack](../pack/#adding-a-component-into-a-pack).
 
-Special actions:
+Actions particulières
 
-* <Clipboard className="inline-icon" /> `Paste` - Using long press with the [Select tool](../tools/select) on an empty canvas position pastes the clipboard at that point.
-* <Polygon className="inline-icon" /> `Edit` - Enters edit mode for this specific [Polygon](../tools/polygon)
+* <Clipboard className="inline-icon" /> `Coller` – Avec l’[outil de sélection](../tools/select), faites un appui long sur un emplacement vide de la toile pour y coller le contenu du presse-papiers.
+* <Polygon className="inline-icon" /> `Modifier` – Active le mode d’édition du [polygone](../tools/polygon) concerné.

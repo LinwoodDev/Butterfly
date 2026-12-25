@@ -2,45 +2,45 @@
 title: Paquet
 ---
 
-A pack holds reusable content for documents. Open the Butterfly menu and select **Packs** to create, import, or manage one. Packs can contain components for the Stamp tool, color palettes, text styles, textures, tool presets, and toolbar layouts.
+Un pack contient des éléments réutilisables dans vos documents. Ouvrez le menu Butterfly et choisissez **Packs** pour créer, importer ou gérer un pack. Un pack peut contenir des composants pour le tampon, des palettes, des styles de texte, des textures, des préréglages et des dispositions de barre d’outils.
 
-Packs are saved globally, so you can use them in any document. If you want to share the pack in a document, you can bundle it with the document. The Packs dialog also lets you switch storage connections and export a pack as a packaged or raw Butterfly file.
+Les packs sont enregistrés pour l’ensemble de l’application et utilisables dans tous vos documents. Pour partager un pack avec un document, intégrez-le au document. La fenêtre Packs permet aussi de changer de connexion de stockage ou d’exporter un pack en fichier Butterfly empaqueté ou brut.
 
 ## Propriétés
 
-|     Nom | Libellé                 |
-| ------: | :---------------------- |
-|     Nom | Le nom du pack          |
-|  Auteur | L'auteur du pack        |
-| Version | The version of the pack |
-| Libellé | Une description du pack |
+|         Nom | Description             |
+| ----------: | :---------------------- |
+|         Nom | Le nom du pack          |
+|      Auteur | L'auteur du pack        |
+|     Version | Version du pack         |
+| Description | Une description du pack |
 
-## Components {#components}
+## Composants {#components}
 
-Components are a way to save elements that you use often. You can create your own components or import an existing one using packs.
+Les composants permettent de conserver les éléments que vous utilisez souvent. Créez vos propres composants ou importez-en depuis un pack.
 
-Use the components navigator page to paste components into your notes.
+Utilisez la page Composants du navigateur pour les coller dans vos notes.
 
-### Adding a component into a pack {#adding-a-component-into-a-pack}
+### Ajouter un composant à un pack {#adding-a-component-into-a-pack}
 
-To add a component:
+Pour ajouter un composant, procédez comme suit.
 
-1. Select the elements on the infinite canvas
-2. Double tap or right click to summon the context menu
-3. Press the plus icon (Add to pack)
-4. Choose the pack
-5. Give a name to the new component, it can be anything.
+1. Sélectionnez les éléments sur le canevas infini.
+2. Appuyez deux fois ou faites un clic droit pour ouvrir le menu contextuel.
+3. Appuyez sur le symbole plus (Ajouter au pack).
+4. Choisissez le pack.
+5. Donnez au nouveau composant le nom de votre choix.
 
-You can use these components with the [stamp tool](../tools/stamp).
+Utilisez ces composants avec l’[outil Tampon](../tools/stamp).
 
 ## Styles
 
-Styles are used to customize the appearance of the text. The paragraph styles can be used to format a whole paragraph (like a heading), while the text styles can be used to format only a part of the text (like a bold word).
+Les styles permettent de personnaliser l’apparence du texte. Un style de paragraphe s’applique à tout un paragraphe, par exemple un titre. Un style de texte peut s’appliquer à un seul mot, par exemple pour le mettre en gras.
 
 ## Palettes
 
-The color palettes can be used to quickly select colors for the colorable tools. You will see a color picker overlay (as mentioned in the [color picker documentation](../colors)) when you edit a color.
+Les palettes permettent de choisir rapidement une couleur pour les outils qui le permettent. Lorsque vous modifiez une couleur, le [sélecteur de couleurs](../colors) s’affiche en superposition.
 
-## Tools and toolbars
+## Outils et barres d’outils
 
-Tool presets from packs appear in the [Add catalog](../add/). Save a configured tool as a preset from its properties view to use those settings again. In [Utilities → Toolbars](../utilities/#toolbars), you can save the current toolbar arrangement into a pack and select a saved layout for the document.
+Les préréglages d’outils des packs figurent dans le [catalogue Ajouter](../add/). Dans les propriétés d’un outil configuré, enregistrez un préréglage pour réutiliser ses réglages. Sous [Utilitaires → Barres d’outils](../utilities/#toolbars), enregistrez la disposition actuelle dans un pack ou choisissez une disposition enregistrée pour le document.

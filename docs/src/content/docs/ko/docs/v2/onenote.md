@@ -1,297 +1,297 @@
 ---
-title: Importing from Microsoft OneNote
+title: Microsoft OneNote에서 가져오기
 ---
 
 :::note
-This feature is only available in Butterfly 2.6.0-beta.1 and later.
+이 기능은 Butterfly 2.6.0-beta.1 이상에서만 사용할 수 있습니다.
 :::
 
-Butterfly can convert Microsoft OneNote sections and packaged notebooks into
-Butterfly documents.
+Butterfly에서는 Microsoft OneNote 섹션과 패키지로 묶은 전자 필기장을
+Butterfly 문서로 변환할 수 있습니다.
 
-## Supported file types
+## 지원하는 파일 형식
 
-Butterfly supports these OneNote formats:
+Butterfly는 다음 OneNote 형식을 지원합니다.
 
-- `.one` — a single OneNote section
-- `.onepkg` — a packaged OneNote notebook containing multiple sections and
-  section groups
+- `.one` — 단일 OneNote 섹션
+- `.onepkg` — 여러 섹션과 섹션 그룹을 포함하는
+  OneNote 전자 필기장 패키지
 
-For transferring an entire notebook, `.onepkg` is usually the most convenient
-format. Use `.one` when you only want to transfer one section.
+전자 필기장 전체를 옮길 때는 대개 `.onepkg`가 가장 편리한
+형식입니다. 섹션 하나만 옮기려면 `.one`을 사용하세요.
 
-Butterfly does not currently import loose `.onetoc2` files or a ZIP file
-downloaded from OneNote for the web directly.
+현재 Butterfly에서는 개별 `.onetoc2` 파일이나 웹용 OneNote에서
+다운로드한 ZIP 파일을 직접 가져올 수 없습니다.
 
 :::note
-Keep the original OneNote files until you have reviewed the imported document.
-Importing is a conversion, and some OneNote features cannot be represented
-exactly in Butterfly.
+가져온 문서를 검토할 때까지 OneNote 원본 파일을 보관하세요.
+가져오기는 변환 과정이므로 일부 OneNote 기능은 Butterfly에서
+정확히 재현할 수 없습니다.
 :::
 
-## Exporting from the OneNote desktop app
+## OneNote 데스크톱 앱에서 내보내기
 
-The instructions below apply to the OneNote desktop application on Windows,
-as included with Microsoft 365 and recent desktop versions of Microsoft
-Office.
+아래 지침은 Microsoft 365와 최신 데스크톱 버전의 Microsoft
+Office에 포함된 Windows용 OneNote 데스크톱 앱에
+적용됩니다.
 
-Before exporting, allow OneNote to finish synchronizing the notebook. This is
-especially important for notebooks stored in OneDrive or SharePoint.
+내보내기 전에 OneNote가 전자 필기장 동기화를 마칠 때까지 기다리세요. 특히
+OneDrive 또는 SharePoint에 저장한 전자 필기장의 경우 이 단계가 중요합니다.
 
-### Exporting an entire notebook
+### 전자 필기장 전체 내보내기
 
-1. Open the notebook in the OneNote desktop application.
-2. Select **File** in the upper-left corner.
-3. Select **Export**.
-4. Under **Export Current**, select **Notebook**.
-5. Under **Select Format**, select **OneNote Package (`*.onepkg`)**.
-6. Select **Export**.
-7. Choose a local folder and enter a name for the exported file.
-8. Select **Save**.
+1. OneNote 데스크톱 앱에서 전자 필기장을 여세요.
+2. 왼쪽 위에서 **파일**을 선택하세요.
+3. **내보내기** 항목을 선택하세요.
+4. **현재 항목 내보내기**에서 **전자 필기장**을 선택하세요.
+5. **형식 선택**에서 \*\*OneNote 패키지(`*.onepkg`)\*\*를 선택하세요.
+6. **내보내기** 항목을 선택하세요.
+7. 로컬 폴더를 선택하고 내보낼 파일의 이름을 입력하세요.
+8. **저장** 항목을 선택하세요.
 
-You can now import the resulting `.onepkg` file into Butterfly.
+이제 생성된 `.onepkg` 파일을 Butterfly로 가져올 수 있습니다.
 
-The package contains the notebook's sections and section groups. Butterfly
-uses this structure when naming and organizing the imported pages.
+패키지에는 전자 필기장의 섹션과 섹션 그룹이 포함됩니다. Butterfly는
+이 구조를 바탕으로 가져온 페이지에 이름을 붙이고 정리합니다.
 
 :::note
-The available formats can differ between OneNote versions. If **OneNote
-Package (`*.onepkg`)** is not shown, export the sections separately as `.one`
-files using the instructions below.
+사용 가능한 형식은 OneNote 버전에 따라 달라질 수 있습니다. \*\*OneNote
+패키지(`*.onepkg`)\*\*가 보이지 않으면 아래 지침에 따라 각 섹션을 `.one`
+파일로 따로 내보내세요.
 :::
 
-### Exporting a single section
+### 섹션 하나만 내보내기
 
-1. Open the notebook in the OneNote desktop application.
+1. OneNote 데스크톱 앱에서 전자 필기장을 여세요.
 
-2. Select the section that you want to export.
+2. 내보낼 섹션을 선택하세요.
 
-3. Select **File**.
+3. **파일** 항목을 선택하세요.
 
-4. Select **Export**.
+4. **내보내기** 항목을 선택하세요.
 
-5. Under **Export Current**, select **Section**.
+5. **현재 항목 내보내기**에서 **섹션**을 선택하세요.
 
-6. Under **Select Format**, select **OneNote Section (`*.one`)**.
+6. **형식 선택**에서 \*\*OneNote 섹션(`*.one`)\*\*을 선택하세요.
 
-   Depending on your OneNote version, this option may be named
-   **OneNote 2010–2016 Section (`*.one`)**.
+   OneNote 버전에 따라 이 옵션이
+   \*\*OneNote 2010–2016 섹션(`*.one`)\*\*으로 표시될 수도 있습니다.
 
-7. Select **Export**.
+7. **내보내기** 항목을 선택하세요.
 
-8. Choose a local folder and enter a name for the section.
+8. 로컬 폴더를 선택하고 섹션 이름을 입력하세요.
 
-9. Select **Save**.
+9. **저장** 항목을 선택하세요.
 
-Repeat these steps for every section that you want to move to Butterfly.
+Butterfly로 옮길 모든 섹션에 이 단계를 반복하세요.
 
-Exporting sections individually does not preserve the complete notebook
-hierarchy in one file. Each `.one` file is imported separately.
+섹션을 개별적으로 내보내면 전자 필기장의 전체 계층 구조가
+한 파일에 보존되지 않습니다. 각 `.one` 파일은 별도로 가져옵니다.
 
-### Do not export as PDF for a OneNote import
+### OneNote 가져오기용 파일을 PDF로 내보내지 마세요
 
-The OneNote export screen also offers formats such as PDF and XPS. These
-formats contain a rendered copy of the pages rather than their original
-OneNote structure.
+OneNote 내보내기 화면에서는 PDF, XPS 등의 형식도 제공합니다. 이 형식에는
+OneNote 원본 구조 대신 렌더링된 페이지의
+사본이 들어 있습니다.
 
-Choose `.one` or `.onepkg` when you want Butterfly to convert editable content
-such as text, handwriting, images, tables, and attachments.
+텍스트, 손글씨, 이미지, 표, 첨부 파일 등의 편집 가능한 콘텐츠를
+Butterfly에서 변환하려면 `.one` 또는 `.onepkg`를 선택하세요.
 
-Use PDF import only when a visual, non-editable representation of the OneNote
-pages is sufficient.
+OneNote 페이지의 편집할 수 없는 시각적 사본만으로
+충분한 경우에만 PDF 가져오기를 사용하세요.
 
-## Alternative: downloading a notebook from OneNote for the web
+## 다른 방법으로 웹용 OneNote에서 전자 필기장 다운로드하기
 
-Microsoft also provides a notebook download through OneNote for the web.
+Microsoft는 웹용 OneNote를 통한 전자 필기장 다운로드도 제공합니다.
 
-This method is currently limited to notebooks stored in a personal OneDrive
-account. It is not available for notebooks stored in a work or school
-OneDrive account or in SharePoint.
+이 방법은 현재 개인 OneDrive 계정에 저장된 전자 필기장에만
+사용할 수 있습니다. 회사 또는 학교 OneDrive 계정이나
+SharePoint에 저장된 전자 필기장에는 사용할 수 없습니다.
 
-1. Open OneNote for the web in a browser.
-2. Find the notebook in the notebook list.
-3. Right-click the notebook.
-4. Select **Export notebook**.
-5. Confirm the export.
-6. Wait for the notebook to be downloaded.
-7. Extract the downloaded ZIP archive.
+1. 브라우저에서 웹용 OneNote를 여세요.
+2. 전자 필기장 목록에서 원하는 전자 필기장을 찾으세요.
+3. 전자 필기장을 마우스 오른쪽 버튼으로 클릭하세요.
+4. **전자 필기장 내보내기**를 선택하세요.
+5. 내보내기를 확인하세요.
+6. 전자 필기장 다운로드가 끝날 때까지 기다리세요.
+7. 다운로드한 ZIP 파일의 압축을 푸세요.
 
-The extracted notebook usually contains individual `.one` section files and
-an `.onetoc2` table-of-contents file.
+압축을 푼 전자 필기장에는 보통 개별 `.one` 섹션 파일과
+`.onetoc2` 목차 파일이 있습니다.
 
-Butterfly cannot currently import the downloaded ZIP archive or the
-`.onetoc2` file directly. Import the contained `.one` section files one at a
-time.
+현재 Butterfly에서는 다운로드한 ZIP 파일이나
+`.onetoc2` 파일을 직접 가져올 수 없습니다. 압축을 푼 폴더 안의 `.one` 섹션 파일을 하나씩
+가져오세요.
 
-For a complete notebook import that preserves more of its hierarchy, prefer a
-`.onepkg` export from the Windows desktop application when that option is
-available.
+계층 구조를 최대한 유지하면서 전자 필기장 전체를 가져오려면
+Windows 데스크톱 앱에서 `.onepkg` 내보내기 옵션을 사용할 수 있을 때
+이 옵션을 우선 선택하세요.
 
-## Importing the file into Butterfly
+## Butterfly로 파일 가져오기
 
-1. Open Butterfly.
-2. Open an existing Butterfly document or create a new one.
-3. Open the **Add** dialog.
-4. Select **OneNote**.
-5. Choose the exported `.one` or `.onepkg` file.
-6. Wait while Butterfly reads and converts the file.
-7. Complete any dialogs concerning embedded XPS printouts.
-8. Review the imported pages.
+1. Butterfly를 여세요.
+2. 기존 Butterfly 문서를 열거나 새 문서를 만드세요.
+3. **추가** 대화 상자를 여세요.
+4. **OneNote** 항목을 선택하세요.
+5. 내보낸 `.one` 또는 `.onepkg` 파일을 선택하세요.
+6. Butterfly가 파일을 읽고 변환하는 동안 기다리세요.
+7. 포함된 XPS 인쇄물에 관한 대화 상자가 나타나면 안내를 따르세요.
+8. 가져온 페이지를 검토하세요.
 
-A `.one` file imports one section. A `.onepkg` file can contain multiple
-sections and section groups.
+`.one` 파일에서는 섹션 하나를 가져옵니다. `.onepkg` 파일에는 여러
+섹션과 섹션 그룹이 포함될 수 있습니다.
 
-Butterfly creates a page for each supported OneNote page and attempts to
-preserve supported content, including:
+Butterfly는 지원되는 OneNote 페이지마다 새 페이지를 만들고
+다음 항목을 비롯해 지원되는 콘텐츠를 최대한 유지합니다.
 
-- Text and basic rich-text formatting
-- Handwriting and ink strokes
-- Images
-- Tables
-- Attached files
-- Printed document pages, when their XPS data can be converted to PDF
+- 텍스트와 기본 서식
+- 손글씨와 잉크 획
+- 이미지
+- 표
+- 첨부 파일
+- XPS 데이터를 PDF로 변환할 수 있는 인쇄 문서 페이지
 
-Section and section-group names are used as part of the imported Butterfly
-page paths.
+섹션과 섹션 그룹의 이름은 가져온 Butterfly 페이지 경로의
+일부로 사용됩니다.
 
-## Import limitations
+## 가져오기 제한 사항
 
-OneNote and Butterfly use different document models. The importer therefore
-cannot guarantee a pixel-perfect or fully editable copy of every page.
+OneNote와 Butterfly는 서로 다른 문서 모델을 사용합니다. 따라서 가져온 사본이
+모든 페이지에서 픽셀 단위까지 일치하거나 완전히 편집 가능하다고 보장할 수는 없습니다.
 
-After importing, check in particular:
+가져온 후에는 특히 다음 항목을 확인하세요.
 
-- Text positioning and wrapping
-- Fonts that are not installed on the current device
-- Complex formatting
-- Tables and nested content
-- Equations and uncommon OneNote objects
-- Embedded files
-- Page backgrounds
-- Printed documents
-- Internal links between OneNote pages
-- Password-protected or encrypted sections
+- 텍스트 위치와 줄 바꿈
+- 현재 기기에 설치되지 않은 글꼴
+- 복잡한 서식
+- 표 및 중첩된 콘텐츠
+- 수식 및 드물게 쓰이는 OneNote 개체
+- 포함된 파일
+- 페이지 배경
+- 인쇄된 문서
+- OneNote 페이지 간 내부 링크
+- 비밀번호로 보호되거나 암호화된 섹션
 
-Unsupported or unknown OneNote objects may be omitted. Parser warnings may
-also be stored with the imported document or page.
+지원되지 않거나 인식할 수 없는 OneNote 개체는 누락될 수 있습니다. 파서 경고가
+가져온 문서 또는 페이지에 함께 저장될 수도 있습니다.
 
-For large notebooks, importing can take some time. Notebooks containing many
-images, attachments, or printed documents also require more memory and disk
-space.
+큰 전자 필기장을 가져올 때는 시간이 걸릴 수 있습니다. 이미지, 첨부 파일 또는 인쇄 문서가 많은
+전자 필기장은 메모리와 디스크 공간도 더 많이
+필요합니다.
 
-## Printed documents and XPS files
+## 인쇄 문서 및 XPS 파일
 
-OneNote may store inserted file printouts as XPS files. Butterfly displays
-these printouts as PDF elements, so the XPS data must first be converted to
-PDF.
+OneNote는 삽입된 파일 인쇄물을 XPS 파일로 저장할 수 있습니다. Butterfly는
+이러한 인쇄물을 PDF 요소로 표시하므로 XPS 데이터를 먼저
+PDF로 변환해야 합니다.
 
-### Automatic conversion
+### 자동 변환
 
-On native desktop platforms, Butterfly first tries to run the following
-command:
+데스크톱 네이티브 앱에서는 Butterfly가 먼저 다음 명령의 실행을
+시도합니다.
 
 ```text
 xpstopdf
 ```
 
-Automatic conversion only works when `xpstopdf` is installed and available
-through the system's `PATH`.
+자동 변환을 사용하려면 `xpstopdf`가 설치되어 있고
+시스템 `PATH`에서 실행할 수 있어야 합니다.
 
-When the command is missing or conversion fails, Butterfly opens the manual
-conversion workflow.
+명령을 찾을 수 없거나 변환이 실패하면 Butterfly에서 수동 변환
+절차가 시작됩니다.
 
-Automatic XPS conversion is unavailable in the web version of Butterfly.
+Butterfly 웹 버전에서는 자동 XPS 변환을 사용할 수 없습니다.
 
-### Manual conversion
+### 수동 변환
 
-When Butterfly asks you to convert an XPS printout manually:
+Butterfly에서 XPS 인쇄물을 수동으로 변환하라는 메시지가 나타나면 다음 단계를 따르세요.
 
-1. Select **Convert manually**.
-2. Select **Export XPS**.
-3. Save the exported `.xps` file somewhere you can find it.
-4. Convert the XPS file to PDF using an external application.
-5. Return to Butterfly.
-6. Select **Select converted PDF**.
-7. Select the corresponding PDF file.
+1. **수동 변환**을 선택하세요.
+2. **XPS 내보내기**를 선택하세요.
+3. 내보낸 `.xps` 파일을 찾기 쉬운 위치에 저장하세요.
+4. 외부 앱으로 XPS 파일을 PDF로 변환하세요.
+5. Butterfly로 돌아가세요.
+6. **변환된 PDF 선택**을 선택하세요.
+7. 해당 PDF 파일을 선택하세요.
 
-Butterfly verifies that the selected file appears to be a valid PDF before
-continuing the import.
+Butterfly는 선택한 파일이 유효한 PDF 형식인지 확인한 뒤
+가져오기를 계속합니다.
 
-Canceling the file picker returns to the conversion dialog and does not cancel
-the complete OneNote import.
+파일 선택을 취소하면 변환 대화 상자로 돌아가며 OneNote 가져오기 전체가
+취소되지는 않습니다.
 
-You can also choose:
+다음 옵션도 선택할 수 있습니다.
 
-- **Skip this file** — omit only the current printout
-- **Skip all XPS files** — omit all remaining XPS printouts while importing
-  the rest of the notebook
-- **Export XPS again** — save another copy of the current XPS file
+- **이 파일 건너뛰기** — 현재 인쇄물만 제외합니다.
+- **모든 XPS 파일 건너뛰기** — 남은 XPS 인쇄물을 모두 제외하고
+  전자 필기장의 나머지 내용을 가져옵니다.
+- **XPS 다시 내보내기** — 현재 XPS 파일의 사본을 하나 더 저장합니다.
 
-Skipping an XPS printout does not skip the OneNote page or cancel the remaining
-notebook import. Only the affected printed document is omitted.
+XPS 인쇄물을 건너뛰어도 OneNote 페이지를 건너뛰거나 전자 필기장의 나머지 내용을 가져오는 작업이
+취소되지는 않습니다. 해당 인쇄 문서만 제외됩니다.
 
-:::caution[MuPDF and OneNote XPS files]
-MuPDF cannot handle the XPS files produced or embedded by OneNote correctly.
+:::caution[MuPDF와 OneNote XPS 파일]
+MuPDF는 OneNote가 만들거나 삽입한 XPS 파일을 올바르게 처리하지 못합니다.
 
-Do not use MuPDF-based tools, including `mutool`, to convert these files.
-Use a different XPS-to-PDF converter.
+이러한 파일을 변환할 때는 `mutool`을 비롯한 MuPDF 기반 도구를 사용하지 마세요.
+다른 XPS-PDF 변환기를 사용하세요.
 :::
 
-When several OneNote printout pages refer to the same XPS document, Butterfly
-reuses the converted PDF instead of asking for the same conversion repeatedly.
+여러 OneNote 인쇄물 페이지가 동일한 XPS 문서를 참조할 경우 Butterfly는
+같은 변환을 반복해서 요청하지 않고 이미 변환된 PDF를 재사용합니다.
 
-## Troubleshooting
+## 문제 해결
 
-### The OneNote option is missing in Butterfly
+### Butterfly에서 OneNote 옵션이 보이지 않는 경우
 
-Make sure you are using a Butterfly version that includes OneNote import
-support. The importer accepts files ending in `.one` and `.onepkg`.
+OneNote 가져오기를 지원하는 Butterfly 버전을 사용 중인지
+확인하세요. 가져오기 도구는 확장자가 `.one`과 `.onepkg`인 파일을 지원합니다.
 
-### OneNote does not offer a `.onepkg` format
+### OneNote에서 `.onepkg` 형식을 제공하지 않는 경우
 
-The available export formats depend on the OneNote edition and account
-configuration.
+사용 가능한 내보내기 형식은 OneNote 에디션과 계정 설정에 따라
+달라집니다.
 
-Export each section as a `.one` file instead. For personal OneDrive notebooks,
-you can also download the notebook through OneNote for the web, extract the
-archive, and import its `.one` files separately.
+각 섹션을 `.one` 파일로 따로 내보내세요. 개인 OneDrive 전자 필기장의 경우
+웹용 OneNote에서 전자 필기장을 다운로드하여 압축을 풀고
+`.one` 파일을 개별적으로 가져올 수도 있습니다.
 
-### Butterfly asks for `xpstopdf`
+### Butterfly에서 `xpstopdf`를 요구하는 경우
 
-The notebook contains one or more printed documents stored as XPS.
+전자 필기장에 XPS로 저장된 인쇄 문서가 하나 이상 있습니다.
 
-Install `xpstopdf` and ensure that it is available through `PATH`, or use the
-manual conversion workflow.
+`xpstopdf`를 설치하고 `PATH`에서 실행할 수 있는지 확인하거나
+수동 변환 절차를 따르세요.
 
-### The converted PDF is rejected
+### 변환한 PDF가 거부되는 경우
 
-Make sure you selected the actual converted PDF rather than the original XPS
-file or a renamed file.
+원본 XPS 파일이나 이름만 변경한 파일이 아니라 실제로 변환된 PDF를
+선택했는지 확인하세요.
 
-Changing a filename from `.xps` to `.pdf` does not convert the document.
+파일 확장자를 `.xps`에서 `.pdf`로 변경해도 문서는 변환되지 않습니다.
 
-### A printout is missing after import
+### 가져온 후 인쇄물이 보이지 않는 경우
 
-The XPS conversion may have failed or the file may have been skipped. Import
-the notebook again and provide a converted PDF when Butterfly displays the
-conversion dialog.
+XPS 변환에 실패했거나 파일을 건너뛰었을 수 있습니다. 전자 필기장을
+다시 가져오고 Butterfly에 변환 대화 상자가 나타나면
+변환된 PDF를 제공하세요.
 
-### Some content is missing or formatted differently
+### 일부 내용이 누락되거나 서식이 다른 경우
 
-The object may not yet be supported by the OneNote parser or by Butterfly's
-document model. Keep the original OneNote notebook and compare it with the
-imported result.
+OneNote 파서 또는 Butterfly의 문서 모델이 해당 개체를 아직
+지원하지 않을 수 있습니다. OneNote 원본 전자 필기장을 보관하고
+가져온 결과와 비교하세요.
 
-## Acknowledgements
+## 감사의 글
 
-Butterfly's OneNote import uses Dart and Flutter bindings based on
-[onenote.rs](https://github.com/msiemens/onenote.rs), an open-source Microsoft
-OneNote file parser implemented in Rust.
+Butterfly의 OneNote 가져오기는 Rust로 구현된 오픈 소스 Microsoft
+OneNote 파일 파서인 [onenote.rs](https://github.com/msiemens/onenote.rs)에 기반한 Dart 및 Flutter 바인딩을
+사용합니다.
 
-Special thanks to Matthias Siemens and all contributors to `onenote.rs` for
-their work on understanding and implementing the OneNote file formats.
-Without their project, native OneNote file import in Butterfly would not be
-possible.
+OneNote 파일 형식을 분석하고 구현하는 데 힘써 주신
+Matthias Siemens와 `onenote.rs`의 모든 기여자께 특별히 감사드립니다.
+이 프로젝트 덕분에 Butterfly에서 OneNote 파일을 직접 가져올 수 있게
+되었습니다.
 
-`onenote.rs` is an independent open-source project and is not affiliated with
-or endorsed by Microsoft.
+`onenote.rs`는 독립적인 오픈 소스 프로젝트이며 Microsoft와 제휴 관계가 없고
+Microsoft의 보증을 받지 않습니다.

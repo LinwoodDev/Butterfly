@@ -1,74 +1,80 @@
 ---
-title: Label tool
+title: Címke
 ---
 
-With this tool you can add text, Markdown, or mathematical formulas into the infinite canvas.
+Ezzel az eszközzel szöveget, Markdownt vagy matematikai képleteket adhat a végtelen vászonhoz.
 
-## Modes
+## Módok
 
-The label tool can be used in different modes:
+A Címke eszközt különféle módokban használhatja:
 
-|     Mode | Leírás                                          |
-| -------: | :---------------------------------------------- |
-|   Szöveg | Adds plain text labels.         |
-| Markdown | Adds formatted Markdown labels. |
+|      Mód | Leírás                                                |
+| -------: | :---------------------------------------------------- |
+|   Szöveg | Formázott szöveges címkéket ad hozzá. |
+| Markdown | Formázott Markdown-címkéket ad hozzá. |
 
-## Mathematics
+## Billentyűparancsok
 
-You can write mathematical formulas instead of drawing them by using the text label tool.
+Félkövér szöveghez a `Ctrl+B`, dőlthöz a `Ctrl+I`, áthúzáshoz a `Ctrl+Shift+X` billentyűparancsot használja.
+Szöveg módban aláhúzáshoz használja a `Ctrl+U` billentyűparancsot. Az igazításról, a Markdownról és a billentyűk módosításáról a [címkék billentyűparancsait](../../shortcuts/#editing-a-label)
+ismertető részben olvashat.
 
-The text label tool supports **LaTeX** for defining mathematical formulas.
+## Matematika
 
-## What is LaTeX?
+A szöveges címkékkel a matematikai képleteket rajzolás helyett be is gépelheti.
 
-LaTeX is a markup language that has many features. You can use it to **write** mathematical formulas in Butterfly.
+A szöveges címkék támogatják a **LaTeX** használatát matematikai képletek megadásához.
 
-### Why should I write math equations when I can draw them?
+## Mi a LaTeX?
 
-It is up to you, but sometimes a properly formatted mathematical expression is preferred over handwriting.
+A LaTeX sokoldalú jelölőnyelv. A Butterflyban matematikai képleteket **írhat** vele.
 
-## How do I apply LaTeX?
+### Miért gépeljek egyenleteket, ha le is rajzolhatom őket?
 
-To apply LaTeX to the text you have written, select the text and then press the math symbol in the toolbar.
+A választás az Öné, de néha érdemes kézírás helyett szépen formázott matematikai kifejezést használni.
 
-You need to follow LaTeX syntax for this to work.
+## Hogyan használhatom a LaTeX-et?
 
-## LaTeX syntax
+A LaTeX alkalmazásához jelölje ki a beírt szöveget, majd nyomja meg a matematikai jelet az eszköztáron.
 
-To start using LaTeX, you need to know its syntax.
+Ehhez követnie kell a LaTeX szintaxisát.
 
-A backslash (`\`) must precede any LaTeX command to indicate it is a command.
+## A LaTeX szintaxisa
 
-An example command is `\int_{7}^{6}`, which is used to show the integral symbol:
+A LaTeX használatához először ismerje meg a szintaxisát.
+
+Minden LaTeX-parancs elé fordított perjelet (`\`) kell írni, ez jelzi, hogy parancsról van szó.
+
+Például az `\int_{7}^{6}` parancs az integráljelet jeleníti meg:
 
 $$
 \int_{7}^{6}
 $$
 
-### Useful commands
+### Hasznos parancsok
 
-| Command                                      | Leírás                                                                           | Example                                                             | Example command                           |
-| -------------------------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ----------------------------------------- |
-| `\sqrt[n]{arg}`                             | Square root symbol, or nth root                                                  | $\sqrt[3]{x+1}$ | `\sqrt[3]{x+1}`                          |
-| `\frac{num}{den}`                           | Fraction with numerator and denominator                                          | $\frac{a+1}{b-1}$                                                   | `\frac{a+1}{b-1}`                        |
-| `\stackrel{a}{b}`                           | Places something (`a`) above another (`b`) | $\stackrel{!}{=}$                                                   | `\stackrel{!}{=}`                        |
-| `\left<delimiter>` and `\right<delimiter>` | Scaling delimiters. `\left` must be paired with a `\right`     | $\left( \frac{x}{2} \right)$                     | `\left( \frac{x}{2} \right)`           |
-| `\sum_{lower}^{upper}`                      | Summation symbol with limits                                                     | $\sum_{i=1}^{n} i$                             | `\sum_{i=1}^{n} i`                       |
-| `\mid`                                      | Vertical bar as relation, such as “divides” or conditional                       | $a\mid b$                                                           | `a\mid b`                                |
-| `\prod_{lower}^{upper}`                     | Product symbol with limits                                                       | $\prod_{k=1}^{m} k$                            | `\prod_{k=1}^{m} k`                      |
-| `\int_{a}^{b}`                              | Integral with limits                                                             | $\int_{0}^{1} x^2\,dx$                        | `\int_{0}^{1} x^2\,dx`                  |
-| `\langle` and `\rangle`                    | Angle brackets for inner products or tuples                                      | $\langle v,w\rangle$                                                | `\langle v,w\rangle`                    |
-| `\in` and `\notin`                         | Set membership or not membership                                                 | $x\in A$, $y\notin B$                                               | `x\in A`, `y\notin B`                   |
-| `\forall` and `\exists`                    | Universal or existential quantifiers                                             | $\forall x\in\mathbb{R},\ \exists y$                                | `\forall x\in\mathbb{R},\ \exists y` |
-| `\to`                                       | Right arrow for functions or limits                                              | $f:A\to B$, $x_n\to x$         | `f:A\to B`, `x_n\to x`                  |
+| Parancs                                     | Leírás                                                                                                    | Példa                                                               | Példaparancs                              |
+| ------------------------------------------- | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ----------------------------------------- |
+| `\sqrt[n]{arg}`                            | Négyzetgyökjel vagy n-edik gyök                                                                           | $\sqrt[3]{x+1}$ | `\sqrt[3]{x+1}`                          |
+| `\frac{num}{den}`                          | Tört számlálóval és nevezővel                                                                             | $\frac{a+1}{b-1}$                                                   | `\frac{a+1}{b-1}`                        |
+| `\stackrel{a}{b}`                          | Egy elemet (`a`) egy másik (`b`) fölé helyez                        | $\stackrel{!}{=}$                                                   | `\stackrel{!}{=}`                        |
+| `\left<delimiter>` és `\right<delimiter>` | Méretezhető határolójelek. Minden `\left` parancshoz tartoznia kell egy `\right` párnak | $\left( \frac{x}{2} \right)$                     | `\left( \frac{x}{2} \right)`           |
+| `\sum_{lower}^{upper}`                     | Összegzésjel határokkal                                                                                   | $\sum_{i=1}^{n} i$                             | `\sum_{i=1}^{n} i`                       |
+| `\mid`                                     | Függőleges vonal relációjelként, például oszthatóság vagy feltétel jelölésére                             | $a\mid b$                                                           | `a\mid b`                                |
+| `\prod_{lower}^{upper}`                    | Szorzatjel határokkal                                                                                     | $\prod_{k=1}^{m} k$                            | `\prod_{k=1}^{m} k`                      |
+| `\int_{a}^{b}`                             | Integrál határokkal                                                                                       | $\int_{0}^{1} x^2\,dx$                        | `\int_{0}^{1} x^2\,dx`                  |
+| `\langle` és `\rangle`                    | Csúcsos zárójelek skalárszorzatokhoz vagy rendezett n-esekhez                                             | $\langle v,w\rangle$                                                | `\langle v,w\rangle`                    |
+| `\in` és `\notin`                         | Halmazhoz tartozás vagy annak tagadása                                                                    | $x\in A$, $y\notin B$                                               | `x\in A`, `y\notin B`                   |
+| `\forall` és `\exists`                    | Univerzális vagy egzisztenciális kvantorok                                                                | $\forall x\in\mathbb{R},\ \exists y$                                | `\forall x\in\mathbb{R},\ \exists y` |
+| `\to`                                      | Jobbra mutató nyíl függvényekhez vagy határértékekhez                                                     | $f:A\to B$, $x_n\to x$         | `f:A\to B`, `x_n\to x`                  |
 
-## Configuration
+## Beállítások
 
-|            Property | Default | Leírás                                                                                 |
-| ------------------: | :-----: | :------------------------------------------------------------------------------------- |
-|                Mode |  Szöveg | The label mode. Available modes are Text and Markdown. |
-|              Előtér |  Black  | The text color.                                                        |
-|         Áttetszőség |   255   | Opacity of the foreground color.                                       |
-|            Skálázás |    2    | The scale of the label.                                                |
-| Függőleges nagyítás |  false  | Changes the label size based on the zoom level.                        |
-|         Style sheet |  Nincs  | The style sheet used for the label.                                    |
+|   Tulajdonság | Alapértelmezett | Leírás                                                                                     |
+| ------------: | :-------------: | :----------------------------------------------------------------------------------------- |
+|           Mód |      Szöveg     | A címke módja. A választható módok a Szöveg és a Markdown. |
+|        Előtér |      Fekete     | A szöveg színe.                                                            |
+|          Alfa |       255       | Az előtérszín fedettsége.                                                  |
+|      Skálázás |        2        | A címke méretaránya.                                                       |
+| Nagyításfüggő |      false      | A nagyítás mértékétől függően módosítja a címke méretét.                   |
+|     Stíluslap |      Nincs      | A címkéhez használt stíluslap.                                             |

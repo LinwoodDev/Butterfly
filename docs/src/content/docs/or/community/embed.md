@@ -1,9 +1,9 @@
 ---
-title: Embed
+title: ଏମ୍ବେଡ୍ କରିବା
 ---
 
-Embedding is a simple way to include the app in your website.
-Add the following code to your website:
+ଏମ୍ବେଡ୍ କରି ଆପଣ ସହଜରେ ନିଜ ୱେବସାଇଟ୍‌ରେ ଆପ୍‌ଟି ଯୋଡ଼ିପାରିବେ।
+ନିଜ ୱେବସାଇଟ୍‌ରେ ଏହି କୋଡ୍ ଯୋଡ଼ନ୍ତୁ:
 
 ```html
 <iframe
@@ -15,40 +15,47 @@ Add the following code to your website:
 ></iframe>
 ```
 
-## Options
+## ବିକଳ୍ପଗୁଡ଼ିକ
 
-| Option     | ପ୍ରକାର                                                                                        | Default | ବିବରଣୀ                                                                                                                                                                      |
-| ---------- | --------------------------------------------------------------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| save       | Boolean (true, false)                                                      | true    | Enable save. If disabled, only an exit button will be shown                                                                                                 |
-| editable   | Boolean (true, false)                                                      | true    | Enable editing. If disabled, the document will be read-only                                                                                                 |
-| fullScreen | String (enabled, layoutOnly, startInLayout, forced, disabled)              | enabled | Configure full-screen behavior. Embeds never enter browser or system full screen automatically                                                              |
-| language   | String (..., system, user) | user    | Language of the document. If system, the language will be detected from the browser. If user, the language will set to the users preference |
-| fileName   | String                                                                                        |         | Display this file name in the embed title. It is visual only and does not change the document metadata                                                      |
+| ବିକଳ୍ପ     | ପ୍ରକାର                                                                                        | ଡିଫଲ୍ଟ  | ବିବରଣୀ                                                                                               |
+| ---------- | --------------------------------------------------------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------- |
+| save       | Boolean (true, false)                                                      | true    | ସଞ୍ଚୟ ସକ୍ରିୟ କରନ୍ତୁ। ନିଷ୍କ୍ରିୟ ଥିଲେ କେବଳ ବାହାରିବା ବଟନ୍ ଦିଶିବ                                         |
+| editable   | Boolean (true, false)                                                      | true    | ସମ୍ପାଦନା ସକ୍ରିୟ କରନ୍ତୁ। ନିଷ୍କ୍ରିୟ ଥିଲେ ଦସ୍ତାବିଜ କେବଳ ପଢ଼ିପାରିବେ                                      |
+| fullScreen | String (enabled, layoutOnly, startInLayout, forced, disabled)              | enabled | ପୂରା ସ୍କ୍ରିନ୍‌ର ଆଚରଣ ସେଟ୍ କରନ୍ତୁ। ଏମ୍ବେଡ୍ କେବେ ଆପେ ବ୍ରାଉଜର ବା ସିଷ୍ଟମ୍‌ର ପୂରା ସ୍କ୍ରିନ୍‌ରେ ଖୋଲେ ନାହିଁ  |
+| language   | String (..., system, user) | user    | ଦସ୍ତାବିଜର ଭାଷା। system ଥିଲେ ବ୍ରାଉଜରରୁ ଭାଷା ଚିହ୍ନଟ ହେବ। user ଥିଲେ ବ୍ୟବହାରକାରୀଙ୍କ ପସନ୍ଦର ଭାଷା ସେଟ୍ ହେବ |
+| fileName   | String                                                                                        |         | ଏମ୍ବେଡ୍ ଶୀର୍ଷକରେ ଏହି ଫାଇଲ୍ ନାମ ଦେଖାନ୍ତୁ। ଏହା କେବଳ ଦେଖାଇବା ପାଇଁ, ଦସ୍ତାବିଜର ମେଟାଡାଟା ବଦଳାଏ ନାହିଁ       |
 
-### Full-screen modes
+### ପୂର୍ଣ୍ଣ ସ୍କ୍ରିନ୍ ମୋଡ୍
 
-| Value         | Initial layout | Toggle | Browser/system full screen |
-| ------------- | -------------- | ------ | -------------------------- |
-| enabled       | ସାଧାରଣ         | ହଁ     | When enabled by the user   |
-| layoutOnly    | ସାଧାରଣ         | ହଁ     | କେବେ ନୁହେଁ                 |
-| startInLayout | Full screen    | ହଁ     | କେବେ ନୁହେଁ                 |
-| forced        | Full screen    | ନା     | କେବେ ନୁହେଁ                 |
-| disabled      | ସାଧାରଣ         | ନା     | କେବେ ନୁହେଁ                 |
+| ମୂଲ୍ୟ         | ପ୍ରାରମ୍ଭିକ ବିନ୍ୟାସ | ଚାଲୁ ବା ବନ୍ଦ କରନ୍ତୁ | ବ୍ରାଉଜର/ସିଷ୍ଟମ୍‌ର ପୂରା ସ୍କ୍ରିନ୍ |
+| ------------- | ------------------ | ------------------- | ------------------------------- |
+| enabled       | ସାଧାରଣ             | ହଁ                  | ବ୍ୟବହାରକାରୀ ସକ୍ରିୟ କଲେ          |
+| layoutOnly    | ସାଧାରଣ             | ହଁ                  | କେବେ ନୁହେଁ                      |
+| startInLayout | ପୂର୍ଣ୍ଣ ସ୍କ୍ରିନ୍   | ହଁ                  | କେବେ ନୁହେଁ                      |
+| forced        | ପୂର୍ଣ୍ଣ ସ୍କ୍ରିନ୍   | ନା                  | କେବେ ନୁହେଁ                      |
+| disabled      | ସାଧାରଣ             | ନା                  | କେବେ ନୁହେଁ                      |
 
-## Messaging
+## ସନ୍ଦେଶ ଆଦାନପ୍ରଦାନ
 
-The embed uses browser `postMessage` events. Only the direct parent window can
-send commands. Butterfly pins the parent's HTTP(S) origin from the referrer or,
-when the referrer is unavailable, the first parent message. With no referrer,
-send a command such as `getViewState` before expecting automatic notifications.
-Messages from other windows, changed parent origins, and opaque origins are
-ignored. Send messages to the iframe with
-`iframe.contentWindow.postMessage({ type, message }, origin)`. Butterfly sends
-messages back to the parent window with the same shape:
-`{ type: string, message?: unknown }`.
+ଏମ୍ବେଡ୍ ବ୍ରାଉଜରର `postMessage` ଇଭେଣ୍ଟ ବ୍ୟବହାର କରେ। କେବଳ ସିଧାସଳଖ ପ୍ୟାରେଣ୍ଟ ୱିଣ୍ଡୋ
+କମାଣ୍ଡ ପଠାଇପାରେ। Butterfly ରେଫରର୍‌ରୁ ପ୍ୟାରେଣ୍ଟର HTTP(S) ଉତ୍ସ ସ୍ଥିର କରେ।
+HTTP(S) ରେଫରର୍ ନ ଥିଲେ ପ୍ରଥମ ଚିହ୍ନିତ ପ୍ୟାରେଣ୍ଟ କମାଣ୍ଡରୁ ତାହା ନିଏ।
+ଅନ୍ୟ ୱିଣ୍ଡୋ ବା ବଦଳିଥିବା ଉତ୍ସରୁ ଆସିଥିବା ବାର୍ତ୍ତାକୁ ଅଣଦେଖା କରାଯାଏ।
 
-See the [embedding example](/community/embed-example/) for a live page that sends
-messages to the iframe and listens for messages from it.
+ବ୍ରାଉଜର ରେଫରର୍ ନ ପଠାଇଲେ ସୂଚନା ସକ୍ରିୟ କରିବାକୁ
+ସମ୍ପାଦକ ଲୋଡ୍ ହେବା ପରେ `getViewState` ପରି କମାଣ୍ଡ ପଠାନ୍ତୁ। ଫାଇଲ୍ ଆଧାରିତ Joplin ପ୍ୟାନେଲ୍‌ର ଉତ୍ସ ମଧ୍ୟ ଅସ୍ପଷ୍ଟ ହୋଇପାରେ,
+ଯାହା `"null"` ଭାବେ ଦିଶେ। କୌଣସି HTTP(S) ଉତ୍ସ ସ୍ଥିର ହୋଇ ନ ଥିଲେ ହିଁ
+Butterfly ଏହି ଉତ୍ସ ଗ୍ରହଣ କରେ। ଏପରି ସ୍ଥଳେ ଦସ୍ତାବିଜର ତଥ୍ୟ ସମେତ ଉତ୍ତରଗୁଡ଼ିକ
+ଲକ୍ଷ୍ୟ ଉତ୍ସ `*` ସହ ସିଧାସଳଖ ପ୍ୟାରେଣ୍ଟକୁ ଯାଏ,
+କାରଣ ବ୍ରାଉଜର ନାମ ଦ୍ୱାରା ଅସ୍ପଷ୍ଟ ଉତ୍ସକୁ ଲକ୍ଷ୍ୟ କରିପାରେ ନାହିଁ।
+
+iframe କୁ ବାର୍ତ୍ତା ପଠାଇବା ପାଇଁ ବ୍ୟବହାର କରନ୍ତୁ
+`iframe.contentWindow.postMessage({ type, message }, origin)`। Butterfly ସେହି ଢାଞ୍ଚାରେ
+ମୂଳ ୱିଣ୍ଡୋକୁ ବାର୍ତ୍ତା ଫେରାଏ:
+`{ type: string, message?: unknown }`।
+
+iframe କୁ ବାର୍ତ୍ତା ପଠାଉଥିବା ଓ ସେଠାରୁ ବାର୍ତ୍ତା ଗ୍ରହଣ କରୁଥିବା
+ପୃଷ୍ଠା ଦେଖିବାକୁ [ଏମ୍ବେଡ୍ ଉଦାହରଣ](/community/embed-example/) ଦେଖନ୍ତୁ।
 
 ```html
 <iframe
@@ -135,15 +142,15 @@ messages to the iframe and listens for messages from it.
 </script>
 ```
 
-To load document bytes into the embed, send an array of byte values:
+ଏମ୍ବେଡ୍‌ରେ ଦସ୍ତାବିଜର ବାଇଟ୍ ଲୋଡ୍ କରିବାକୁ ବାଇଟ୍ ମାନର ଏକ ଆରେ ପଠାନ୍ତୁ:
 
 ```javascript
 sendToButterfly('setData', documentBytes);
 ```
 
-The view is separate from the document bytes. To save and restore the same
-camera view, request `getViewState` and store its response with the bytes. Pass
-both to `setData` when loading the document:
+ଦୃଶ୍ୟ ଓ ଦସ୍ତାବିଜର ବାଇଟ୍ ଅଲଗା ଥାଏ। ସମାନ କ୍ୟାମେରା ଦୃଶ୍ୟ ସଞ୍ଚୟ କରି ପୁଣି ଫେରାଇବାକୁ
+`getViewState` ମାଗନ୍ତୁ ଓ ଉତ୍ତରକୁ ବାଇଟ୍ ସହ ରଖନ୍ତୁ। ଦସ୍ତାବିଜ ଲୋଡ୍ କରିବାବେଳେ
+ଉଭୟକୁ `setData` ରେ ଦିଅନ୍ତୁ:
 
 ```javascript
 // Use the message from the getViewState response, or a stored viewChange event.
@@ -153,12 +160,12 @@ sendToButterfly('setData', {
 });
 ```
 
-Sending both in one `setData` message applies the view after the replacement
-document loads. To move the current embed without replacing its document, use
-`setViewState` instead.
+ଉଭୟକୁ ଗୋଟିଏ `setData` ବାର୍ତ୍ତାରେ ପଠାଇଲେ ନୂଆ ଦସ୍ତାବିଜ ଲୋଡ୍ ହେବା ପରେ
+ଦୃଶ୍ୟ ଲାଗୁ ହୁଏ। ଦସ୍ତାବିଜ ନ ବଦଳାଇ ବର୍ତ୍ତମାନ ଏମ୍ବେଡ୍କୁ ଘୁଞ୍ଚାଇବାକୁ
+`setViewState` ବ୍ୟବହାର କରନ୍ତୁ।
 
-To replace the current document with a new blank document without reloading the
-iframe, send either of these messages:
+iframe ପୁଣି ଲୋଡ୍ ନ କରି ବର୍ତ୍ତମାନର ଦସ୍ତାବିଜ ବଦଳରେ ଏକ ନୂଆ ଖାଲି
+ଦସ୍ତାବିଜ ଆଣିବାକୁ ଏଥିରୁ ଗୋଟିଏ ବାର୍ତ୍ତା ପଠାନ୍ତୁ:
 
 ```javascript
 sendToButterfly('reset');
@@ -166,143 +173,148 @@ sendToButterfly('reset');
 sendToButterfly('setData', null);
 ```
 
-## Events
+## ଇଭେଣ୍ଟ
 
-Listen for events with `window.addEventListener('message', ...)`.
+ଇଭେଣ୍ଟ ଗ୍ରହଣ ପାଇଁ `window.addEventListener('message', ...)` ବ୍ୟବହାର କରନ୍ତୁ।
 
 ### save
 
-> The `save` event is emitted when the user clicks the save button.
+> ସଞ୍ଚୟ ବଟନ୍ କ୍ଲିକ୍ କଲେ `save` ଇଭେଣ୍ଟ ପଠାଯାଏ।
 
-Parameters:
+ପାରାମିଟର୍:
 
-- `message` (Type `List<int>`): The data of the document.
+- `message` (ପ୍ରକାର `List<int>`): ଦସ୍ତାବିଜର ତଥ୍ୟ।
 
-### ପ୍ରସ୍ଥାନ
+### exit
 
-> The `exit` event is emitted when the user clicks the exit button.
+> ବାହାରିବା ବଟନ୍ କ୍ଲିକ୍ କଲେ `exit` ଇଭେଣ୍ଟ ପଠାଯାଏ।
 
-Parameters:
+ପାରାମିଟର୍:
 
-- `message` (Type `List<int>`): The data of the document.
+- `message` (ପ୍ରକାର `List<int>`): ଦସ୍ତାବିଜର ତଥ୍ୟ।
 
 ### change
 
-> The `change` event is emitted when the user changes the document.
+> ଦସ୍ତାବିଜ ବଦଳାଇଲେ `change` ଇଭେଣ୍ଟ ପଠାଯାଏ।
 
-Parameters:
+ପାରାମିଟର୍:
 
-- `message` (Type `List<int>`): The data of the document.
+- `message` (ପ୍ରକାର `List<int>`): ଦସ୍ତାବିଜର ତଥ୍ୟ।
 
 ### viewChange
 
-> The `viewChange` event is emitted after the camera position, zoom, or rotation changes. Events are debounced while the view is moving.
+> କ୍ୟାମେରାର ସ୍ଥିତି, ଜୁମ୍ ବା ଘୂର୍ଣ୍ଣନ ବଦଳିଲେ `viewChange` ଇଭେଣ୍ଟ ପଠାଯାଏ। ଦୃଶ୍ୟ ଘୁଞ୍ଚୁଥିବା ବେଳେ ବାରମ୍ବାର ଇଭେଣ୍ଟ ପଠାଇବା ରୋକାଯାଏ।
 
-Parameters:
+ପାରାମିଟର୍:
 
-- `message` (Type `Object`): `{ x, y, zoom, rotation }` for the current view.
+- `message` (ପ୍ରକାର `Object`): ବର୍ତ୍ତମାନ ଦୃଶ୍ୟ ପାଇଁ `{ x, y, zoom, rotation }`।
 
-## Methods
+## ମେଥଡ୍
 
-Call methods with `iframe.contentWindow.postMessage(...)`. Methods that return
-data send another message back with the same `type`.
+`iframe.contentWindow.postMessage(...)` ଦ୍ୱାରା ପଦ୍ଧତି ଡାକନ୍ତୁ। ତଥ୍ୟ ଫେରାଉଥିବା ପଦ୍ଧତିଗୁଡ଼ିକ
+ସେହି `type` ସହ ଆଉ ଏକ ବାର୍ତ୍ତା ଫେରାନ୍ତି।
 
 ### getData
 
-> The `getData` method returns the data of the document.
+> `getData` ପଦ୍ଧତି ଦସ୍ତାବିଜର ତଥ୍ୟ ଫେରାଏ।
 
-No parameters.
-Returns: `List<int>`
+କୌଣସି ପାରାମିଟର ନାହିଁ।
+ଫେରସ୍ତ ମୂଲ୍ୟ: `List<int>`
 
 ### getViewState
 
-> The `getViewState` method returns the current camera view.
+> `getViewState` ପଦ୍ଧତି ବର୍ତ୍ତମାନର କ୍ୟାମେରା ଦୃଶ୍ୟ ଫେରାଏ।
 
-No parameters.
-Returns: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
-`x` and `y` are document coordinates of the view origin, `zoom` is a scale
-between `0.1` and `10`, and `rotation` is in radians.
+କୌଣସି ପାରାମିଟର ନାହିଁ।
+ଫେରସ୍ତ ମୂଲ୍ୟ: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
+`x` ଓ `y` ହେଉଛି ଦସ୍ତାବିଜରେ ଦୃଶ୍ୟର ମୂଳବିନ୍ଦୁର ସ୍ଥାନାଙ୍କ, `zoom` ହେଉଛି
+`0.1` ଓ `10` ମଧ୍ୟରେ ସ୍କେଲ୍ ଏବଂ `rotation` ରେଡିଆନ୍‌ରେ ଥାଏ।
 
 ### setViewState
 
-> The `setViewState` method moves the current camera without changing the document.
+> `setViewState` ପଦ୍ଧତି ଦସ୍ତାବିଜ ନ ବଦଳାଇ ବର୍ତ୍ତମାନର କ୍ୟାମେରା ଘୁଞ୍ଚାଏ।
 
-Parameters:
+ପାରାମିଟର୍:
 
-- `viewState` (Type `Object`): `{ x, y, zoom, rotation }`. All fields are required and must be finite numbers. Zoom must be between `0.1` and `10`.
+- `viewState` (ପ୍ରକାର `Object`): `{ x, y, zoom, rotation }`। ସବୁ ଫିଲ୍ଡ ଆବଶ୍ୟକ ଓ ପ୍ରତିଟିରେ ସସୀମ ସଂଖ୍ୟା ଦେବା ଆବଶ୍ୟକ। ଜୁମ୍ `0.1` ଓ `10` ମଧ୍ୟରେ ଥିବା ଆବଶ୍ୟକ।
 
 ### getThumbnail
 
-> The `getThumbnail` method returns the document's captured thumbnail without rendering the canvas.
+> `getThumbnail` ପଦ୍ଧତି କ୍ୟାନଭାସ୍ ରେଣ୍ଡର୍ ନ କରି ଦସ୍ତାବିଜର ସଞ୍ଚିତ ଥମ୍ବନେଲ୍ ଫେରାଏ।
 
-Pass `"png"` or `{ format: "png" }` to receive a Base64 encoded PNG. Pass
-`"svg"` or `{ format: "svg" }` to receive an SVG containing the captured PNG.
-The SVG is a raster image wrapper, not a vector rendering. If the document has
-no captured thumbnail, the response is `null`. Use `render` or `renderSVG` to
-export the current canvas view instead.
+Base64 ଏନକୋଡ୍ ହୋଇଥିବା PNG ପାଇବାକୁ `"png"` ବା `{ format: "png" }` ଦିଅନ୍ତୁ। ସଞ୍ଚିତ PNG ଥିବା SVG ପାଇବାକୁ
+`"svg"` ବା `{ format: "svg" }` ଦିଅନ୍ତୁ।
+SVG ଭିତରେ ରାଷ୍ଟର ଛବି ଥାଏ, ଭେକ୍ଟର ରେଣ୍ଡରିଂ ନୁହେଁ। ଦସ୍ତାବିଜରେ ସଞ୍ଚିତ ଥମ୍ବନେଲ୍ ନ ଥିଲେ
+ଉତ୍ତର `null` ହୁଏ। କ୍ୟାନଭାସ୍‌ର ବର୍ତ୍ତମାନ ଦୃଶ୍ୟ ରପ୍ତାନି କରିବାକୁ
+`render` ବା `renderSVG` ବ୍ୟବହାର କରନ୍ତୁ।
 
-Returns: `String | null`
+ଫେରସ୍ତ ମୂଲ୍ୟ: `String | null`
 
 ### setData
 
-> The `setData` method replaces the document, or creates a new blank document when passed `null`.
+> `setData` ପଦ୍ଧତି ଦସ୍ତାବିଜ ବଦଳାଏ ବା `null` ଦେଲେ ନୂଆ ଖାଲି ଦସ୍ତାବିଜ ତିଆରି କରେ।
 
-Parameters:
+ପାରାମିଟର୍:
 
-- `data` (Type `List<int> | { data: List<int>, viewState?: Object } | null`): The document bytes, an object containing the bytes and an optional camera view, or `null` to reset it. Invalid view states return an `error` message and leave the current document in place.
+- `data` (ପ୍ରକାର `List<int> | { data: List<int>, viewState?: Object } | null`): ଦସ୍ତାବିଜର ବାଇଟ୍, ବାଇଟ୍ ଓ ଇଚ୍ଛାଧୀନ କ୍ୟାମେରା ଦୃଶ୍ୟ ଥିବା ଅବଜେକ୍ଟ ବା ପୁନଃସ୍ଥାପନ ପାଇଁ `null`। ଅବୈଧ ଦୃଶ୍ୟ ସ୍ଥିତି ଦେଲେ `error` ବାର୍ତ୍ତା ମିଳେ ଓ ବର୍ତ୍ତମାନର ଦସ୍ତାବିଜ ଅପରିବର୍ତ୍ତିତ ରହେ।
 
 ### reset
 
-> The `reset` method replaces the current document with a new blank document.
+> `reset` ପଦ୍ଧତି ବର୍ତ୍ତମାନର ଦସ୍ତାବିଜ ବଦଳରେ ନୂଆ ଖାଲି ଦସ୍ତାବିଜ ଆଣେ।
 
-No parameters.
+କୌଣସି ପାରାମିଟର ନାହିଁ।
 
 ### render
 
-> The `render` method renders the document to a png image.
+> `render` ପଦ୍ଧତି ଦସ୍ତାବିଜକୁ PNG ଛବି ଭାବେ ରେଣ୍ଡର୍ କରେ।
 
-All parameters are optional. With no camera or size parameters, Butterfly
-exports the current visible canvas view. To export from the document origin,
-set `x: 0`, `y: 0`, `scale: 1`, and `rotation: 0` together with the desired
-output size.
+ସବୁ ପାରାମିଟର ଇଚ୍ଛାଧୀନ। କ୍ୟାମେରା ବା ଆକାର ପାରାମିଟର ନ ଦେଲେ Butterfly
+କ୍ୟାନଭାସ୍‌ର ବର୍ତ୍ତମାନ ଦୃଶ୍ୟ ରପ୍ତାନି କରେ। ଦସ୍ତାବିଜର ମୂଳବିନ୍ଦୁରୁ ରପ୍ତାନି କରିବାକୁ
+ଚାହୁଁଥିବା ଆଉଟପୁଟ୍ ଆକାର ସହ `x: 0`, `y: 0`, `scale: 1` ଓ
+`rotation: 0` ସେଟ୍ କରନ୍ତୁ।
 
-Padding expands the output dimensions: the final width is `width + left + right`
-and the final height is `height + top + bottom`.
+ପ୍ୟାଡିଂ ଆଉଟପୁଟ୍ ଆକାର ବଢ଼ାଏ। ଶେଷ ପ୍ରସ୍ଥ `width + left + right`
+ଓ ଶେଷ ଉଚ୍ଚତା `height + top + bottom` ହୁଏ।
 
-Parameters:
+`render` ଓ `renderSVG` ଉଭୟରେ କ୍ୟାମେରା ସେଟିଂସ୍,
+ଆକାର ଓ ପ୍ୟାଡିଂ ପାଇଁ ସସୀମ ସଂଖ୍ୟା ଦିଅନ୍ତୁ। ପ୍ରସ୍ଥ, ଉଚ୍ଚତା ଓ ସ୍କେଲ୍ ଶୂନଠାରୁ ଅଧିକ ହେବା ଆବଶ୍ୟକ।
+ଅବୈଧ ବିକଳ୍ପ ଦେଲେ ବା ରେଣ୍ଡର୍ ବିଫଳ ହେଲେ `error` ଇଭେଣ୍ଟ ମିଳେ। ଏହାର `message.method` କମାଣ୍ଡକୁ ଚିହ୍ନାଏ
+ଓ `message.message` ସମସ୍ୟା ବର୍ଣ୍ଣନା କରେ।
 
-| Parameter          | ପ୍ରକାର    | Default                 | ବିବରଣୀ                                                                                      |
-| ------------------ | --------- | ----------------------- | ------------------------------------------------------------------------------------------- |
-| `x`                | `Number`  | Current view x          | Document x position of the exported view.                                   |
-| `y`                | `Number`  | Current view y          | Document y position of the exported view.                                   |
-| `width`            | `Number`  | Current viewport width  | Output width in pixels.                                                     |
-| `height`           | `Number`  | Current viewport height | Output height in pixels.                                                    |
-| `scale`            | `Number`  | Current zoom            | Camera zoom used for the export.                                            |
-| `rotation`         | `Number`  | Current rotation        | Camera rotation in radians.                                                 |
-| `padding`          | `Object`  | All sides `0`           | Extra output pixels added with `top`, `right`, `bottom`, and `left` fields. |
-| `renderBackground` | `Boolean` | `true`                  | Whether to include the document background.                                 |
+ପାରାମିଟର୍:
 
-Returns: `String` (Base64 encoded image)
+| ପାରାମିଟର୍          | ପ୍ରକାର    | ଡିଫଲ୍ଟ                         | ବିବରଣୀ                                                                          |
+| ------------------ | --------- | ------------------------------ | ------------------------------------------------------------------------------- |
+| `x`                | `Number`  | ବର୍ତ୍ତମାନ ଦୃଶ୍ୟର x             | ଦସ୍ତାବିଜରେ ରପ୍ତାନି ହୋଇଥିବା ଦୃଶ୍ୟର x ସ୍ଥାନାଙ୍କ।                                  |
+| `y`                | `Number`  | ବର୍ତ୍ତମାନ ଦୃଶ୍ୟର y             | ଦସ୍ତାବିଜରେ ରପ୍ତାନି ହୋଇଥିବା ଦୃଶ୍ୟର y ସ୍ଥାନାଙ୍କ।                                  |
+| `width`            | `Number`  | ବର୍ତ୍ତମାନ ଦୃଶ୍ୟକ୍ଷେତ୍ରର ପ୍ରସ୍ଥ | ଆଉଟପୁଟ୍ ପ୍ରସ୍ଥ ପିକ୍ସେଲ୍‌ରେ।                                                     |
+| `height`           | `Number`  | ବର୍ତ୍ତମାନ ଦୃଶ୍ୟକ୍ଷେତ୍ରର ଉଚ୍ଚତା | ଆଉଟପୁଟ୍ ଉଚ୍ଚତା ପିକ୍ସେଲ୍‌ରେ।                                                     |
+| `scale`            | `Number`  | ବର୍ତ୍ତମାନ ଜୁମ୍                 | ରପ୍ତାନି ପାଇଁ ବ୍ୟବହୃତ କ୍ୟାମେରା ଜୁମ୍।                                             |
+| `rotation`         | `Number`  | ବର୍ତ୍ତମାନ ଘୂର୍ଣ୍ଣନ             | କ୍ୟାମେରା ଘୂର୍ଣ୍ଣନ ରେଡିଆନ୍‌ରେ।                                                   |
+| `padding`          | `Object`  | ସବୁ ପଟେ `0`                    | `top`, `right`, `bottom` ଓ `left` ଫିଲ୍ଡ ଦ୍ୱାରା ଯୋଡ଼ା ଅତିରିକ୍ତ ଆଉଟପୁଟ୍ ପିକ୍ସେଲ୍। |
+| `renderBackground` | `Boolean` | `true`                         | ଦସ୍ତାବିଜର ପୃଷ୍ଠଭୂମି ସାମିଲ ହେବ କି ନାହିଁ।                                         |
+
+ଫେରାଏ: `String` (Base64 ଏନକୋଡ୍ ହୋଇଥିବା ଛବି)
 
 ### renderSVG
 
-> The `renderSVG` method renders the document to a svg image.
+> `renderSVG` ପଦ୍ଧତି ଦସ୍ତାବିଜକୁ SVG ଛବି ଭାବେ ରେଣ୍ଡର୍ କରେ।
 
-It accepts the same optional view parameters as `render`. Omitting them exports
-the current visible canvas view; explicitly setting an identity camera exports
-from the document origin.
+ଏହା `render` ପରି ସମାନ ଇଚ୍ଛାଧୀନ ଦୃଶ୍ୟ ପାରାମିଟର ଗ୍ରହଣ କରେ। ଏଗୁଡ଼ିକ ଛାଡ଼ିଦେଲେ କ୍ୟାନଭାସ୍‌ର ବର୍ତ୍ତମାନ ଦୃଶ୍ୟ ରପ୍ତାନି ହୁଏ।
+କ୍ୟାମେରାକୁ ସ୍ପଷ୍ଟ ଭାବେ ମୂଳ ଅବସ୍ଥାରେ ସେଟ୍ କଲେ
+ଦସ୍ତାବିଜର ମୂଳବିନ୍ଦୁରୁ ରପ୍ତାନି ହୁଏ।
 
-Parameters:
+ପାରାମିଟର୍:
 
-| Parameter          | ପ୍ରକାର    | Default                 | ବିବରଣୀ                                                                                      |
-| ------------------ | --------- | ----------------------- | ------------------------------------------------------------------------------------------- |
-| `x`                | `Number`  | Current view x          | Document x position of the exported view.                                   |
-| `y`                | `Number`  | Current view y          | Document y position of the exported view.                                   |
-| `width`            | `Number`  | Current viewport width  | Output width in pixels.                                                     |
-| `height`           | `Number`  | Current viewport height | Output height in pixels.                                                    |
-| `scale`            | `Number`  | Current zoom            | Camera zoom used for the export.                                            |
-| `rotation`         | `Number`  | Current rotation        | Camera rotation in radians.                                                 |
-| `padding`          | `Object`  | All sides `0`           | Extra output pixels added with `top`, `right`, `bottom`, and `left` fields. |
-| `renderBackground` | `Boolean` | `true`                  | Whether to include the document background.                                 |
+| ପାରାମିଟର୍          | ପ୍ରକାର    | ଡିଫଲ୍ଟ                         | ବିବରଣୀ                                                                          |
+| ------------------ | --------- | ------------------------------ | ------------------------------------------------------------------------------- |
+| `x`                | `Number`  | ବର୍ତ୍ତମାନ ଦୃଶ୍ୟର x             | ଦସ୍ତାବିଜରେ ରପ୍ତାନି ହୋଇଥିବା ଦୃଶ୍ୟର x ସ୍ଥାନାଙ୍କ।                                  |
+| `y`                | `Number`  | ବର୍ତ୍ତମାନ ଦୃଶ୍ୟର y             | ଦସ୍ତାବିଜରେ ରପ୍ତାନି ହୋଇଥିବା ଦୃଶ୍ୟର y ସ୍ଥାନାଙ୍କ।                                  |
+| `width`            | `Number`  | ବର୍ତ୍ତମାନ ଦୃଶ୍ୟକ୍ଷେତ୍ରର ପ୍ରସ୍ଥ | ଆଉଟପୁଟ୍ ପ୍ରସ୍ଥ ପିକ୍ସେଲ୍‌ରେ।                                                     |
+| `height`           | `Number`  | ବର୍ତ୍ତମାନ ଦୃଶ୍ୟକ୍ଷେତ୍ରର ଉଚ୍ଚତା | ଆଉଟପୁଟ୍ ଉଚ୍ଚତା ପିକ୍ସେଲ୍‌ରେ।                                                     |
+| `scale`            | `Number`  | ବର୍ତ୍ତମାନ ଜୁମ୍                 | ରପ୍ତାନି ପାଇଁ ବ୍ୟବହୃତ କ୍ୟାମେରା ଜୁମ୍।                                             |
+| `rotation`         | `Number`  | ବର୍ତ୍ତମାନ ଘୂର୍ଣ୍ଣନ             | କ୍ୟାମେରା ଘୂର୍ଣ୍ଣନ ରେଡିଆନ୍‌ରେ।                                                   |
+| `padding`          | `Object`  | ସବୁ ପଟେ `0`                    | `top`, `right`, `bottom` ଓ `left` ଫିଲ୍ଡ ଦ୍ୱାରା ଯୋଡ଼ା ଅତିରିକ୍ତ ଆଉଟପୁଟ୍ ପିକ୍ସେଲ୍। |
+| `renderBackground` | `Boolean` | `true`                         | ଦସ୍ତାବିଜର ପୃଷ୍ଠଭୂମି ସାମିଲ ହେବ କି ନାହିଁ।                                         |
 
-Returns: `String` (SVG)
+ଫେରସ୍ତ ମୂଲ୍ୟ: `String` (SVG)

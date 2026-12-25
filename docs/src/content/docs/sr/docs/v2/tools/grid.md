@@ -1,27 +1,27 @@
 ---
-title: Grid tool
+title: Mreža
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 Alat koji se uključuje i isključuje]
 
-This is a special tool.
-It can't be selected and will run the action immediately when you click on it.
+Ovo je poseban alat.
+Ne može se izabrati i izvršava radnju čim kliknete na njega.
 
 :::
 
-With this tool you can show a grid over the canvas.
-Inputs get snapped to the grid.
+Ovim alatom možete da prikažete mrežu preko platna.
+Unos se poravnava sa mrežom.
 
-The grid is a canvas aid. To draw straight lines at a chosen angle, use the [Ruler tool](../ruler/). To make a grid part of the page itself, configure a [pattern background](../../background/#pattern-layers).
+Mreža olakšava crtanje na platnu. Za crtanje pravih linija pod izabranim uglom koristite [alat Lenjir](../ruler/). Ako želite da mreža bude deo same stranice, podesite [pozadinu sa šarom](../../background/#pattern-layers).
 
-## Configuration
+## Podešavanja
 
-|            Property |           Default           | Opis                                                                                                   |
-| ------------------: | :-------------------------: | :----------------------------------------------------------------------------------------------------- |
-|            Veličina | (20, 20) | The size of the grid cells on the x and y axis.                                        |
-|              Offset |  (0, 0)  | The offset of the grid on the x and y axis.                                            |
-|               Color |            Black            | The color of the grid.                                                                 |
-|                Alfa |             255             | The opacity of the grid lines.                                                         |
-|     Debljina linije |              1              | The width of the grid lines.                                                           |
-|     Zavisno od zuma |            false            | Changes the grid cell spacing and snapping behavior relative to the zoom level.        |
-| Zavisno od pozicije |            false            | Makes the grid depend on the canvas position instead of staying fixed on the viewport. |
+|            Svojstvo |    Podrazumevana vrednost   | Opis                                                                                                    |
+| ------------------: | :-------------------------: | :------------------------------------------------------------------------------------------------------ |
+|            Veličina | (20, 20) | Veličina polja mreže duž osa x i y.                                                     |
+|               Pomak |  (0, 0)  | Pomak mreže duž osa x i y.                                                              |
+|                Boja |             Crna            | Boja mreže.                                                                             |
+|        Neprozirnost |             255             | Neprozirnost linija mreže.                                                              |
+|     Debljina poteza |              1              | Debljina linija mreže.                                                                  |
+|     Zavisno od zuma |            false            | Menja razmak između linija mreže i način prijanjanja uz mrežu u zavisnosti od uvećanja. |
+| Zavisno od pozicije |            false            | Mreža prati položaj platna umesto da ostane nepomična u vidljivom delu ekrana.          |

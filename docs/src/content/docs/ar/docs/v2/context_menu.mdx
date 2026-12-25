@@ -1,5 +1,5 @@
 ---
-title: Context Menu
+title: قائمة السياق
 ---
 
 import {Scissors,
@@ -19,25 +19,25 @@ import {Scissors,
 
 } from "@phosphor-icons/react";
 
-To access the Context menu, right-click a selection or use a [long press](../shortcuts#document-actions).
+لفتح قائمة السياق، انقر بزر الفأرة الأيمن على تحديد أو استخدم [الضغط المطوّل](../shortcuts#document-actions).
 
 ## الإجراءات
 
-The Context menu contains actions that can be executed on the selected elements. Selections with only one element may have special actions specific to that element.
+تضم قائمة السياق إجراءات يمكنك تنفيذها على العناصر المحدّدة. عند تحديد عنصر واحد فقط، قد تتوفّر إجراءات تخصّ ذلك العنصر.
 
-* <Scissors className="inline-icon" /> `Cut` - Deletes the selection and adds it to the clipboard.
-* <Copy className="inline-icon" /> `Copy` - Adds the selection to the clipboard.
-* <CopySimple className="inline-icon" /> `Duplicate` - Creates a duplicate version of the selection to place on the canvas.
-* <Trash className="inline-icon" /> `Delete` - Deletes the selection.
-* <Layout className="inline-icon" /> `Arrange` - [Arrange](../layers#arrange) the order in which the selection is rendered relative to the other elements in its [Layer](../layers).
-* <Wrench className="inline-icon" /> `Operations` - Flips the selection vertically or horizontally and provides renderer-specific operations when available.
-* <Faders className="inline-icon" /> `Properties` - Opens the properties view of the selection. Default properties are position, rotation and shear
-* <Folder className="inline-icon" /> `Change collection` - Changes the [Collection](../tools/collection) this selection belongs to. Here you need to enter the name of the (maybe nonexistent) collection.
-* <Stack className="inline-icon" /> `Move to layer` - Changes the [Layer](../layers) this selection belongs to.
-* <Export className="inline-icon" /> `Export` - Exports the selection as an Image, SVG or PDF.
-* <PlusCircle className="inline-icon" /> `Add to pack` - Adds the selection as an asset to a [Pack](../pack/#adding-a-component-into-a-pack)
+* <Scissors className="inline-icon" /> `Cut` - يحذف التحديد ويضيفه إلى الحافظة.
+* <Copy className="inline-icon" /> `Copy` - يضيف التحديد إلى الحافظة.
+* <CopySimple className="inline-icon" /> `Duplicate` - ينشئ نسخة من التحديد لوضعها على اللوحة.
+* <Trash className="inline-icon" /> `Delete` - يحذف التحديد.
+* <Layout className="inline-icon" /> `Arrange` - يضبط [ترتيب](../layers#arrange) رسم التحديد بالنسبة إلى العناصر الأخرى في [طبقته](../layers).
+* <Wrench className="inline-icon" /> `Operations` - يقلب التحديد عموديًا أو أفقيًا ويوفّر عمليات خاصة بالمصيّر عند توفّرها.
+* <Faders className="inline-icon" /> `Properties` - يفتح عرض خصائص التحديد. الخصائص الافتراضية هي الموضع والدوران والإمالة
+* <Folder className="inline-icon" /> `Change collection` - يغيّر [المجموعة](../tools/collection) التي ينتمي إليها التحديد. أدخل هنا اسم المجموعة (حتى إن لم تكن موجودة بعد).
+* <Stack className="inline-icon" /> `Move to layer` - يغيّر [الطبقة](../layers) التي ينتمي إليها التحديد.
+* <Export className="inline-icon" /> `Export` - يصدّر التحديد كصورة أو ملف SVG أو PDF.
+* <PlusCircle className="inline-icon" /> `Add to pack` - يضيف التحديد كمورد إلى [حزمة](../pack/#adding-a-component-into-a-pack)
 
-Special actions:
+إجراءات خاصة:
 
-* <Clipboard className="inline-icon" /> `Paste` - Using long press with the [Select tool](../tools/select) on an empty canvas position pastes the clipboard at that point.
-* <Polygon className="inline-icon" /> `Edit` - Enters edit mode for this specific [Polygon](../tools/polygon)
+* <Clipboard className="inline-icon" /> `Paste` - يؤدي الضغط المطوّل باستخدام [أداة التحديد](../tools/select) على موضع فارغ من اللوحة إلى لصق محتويات الحافظة هناك.
+* <Polygon className="inline-icon" /> `Edit` - يدخل وضع التحرير لهذا [المضلّع](../tools/polygon) تحديدًا

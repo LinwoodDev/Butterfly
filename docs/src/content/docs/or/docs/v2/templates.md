@@ -2,31 +2,31 @@
 title: ଟେମ୍ପଲେଟ୍
 ---
 
-In Butterfly, templates are a helpful way to make a document a starting point for quick use.
+Butterfly ରେ ଟେମ୍ପଲେଟ୍ ଦ୍ୱାରା ଏକ ଦସ୍ତାବିଜକୁ ଶୀଘ୍ର କାମ ଆରମ୍ଭ କରିବାର ଆଧାର କରିହୁଏ।
 
-For example, if you like having a [highlighter](../tools/pen/) and a dotted [background](../background/) when taking notes, you can use templates to quickly apply the tools you need and the specific background you like.
+ଉଦାହରଣ ସ୍ୱରୂପ ଟିପ୍ପଣୀ ଲେଖିବାବେଳେ [ହାଇଲାଇଟର୍](../tools/pen/) ଓ ବିନ୍ଦୁ ଥିବା [ପୃଷ୍ଠଭୂମି](../background/) ପସନ୍ଦ କରୁଥିଲେ ଟେମ୍ପଲେଟ୍ ଦ୍ୱାରା ଆବଶ୍ୟକ ଉପକରଣ ଓ ନିଜ ପସନ୍ଦର ପୃଷ୍ଠଭୂମି ଶୀଘ୍ର ଲାଗୁ କରିପାରିବେ।
 
-## What do templates store?
+## ଟେମ୍ପଲେଟ୍‌ରେ କ’ଣ ସଞ୍ଚିତ ହୁଏ?
 
-Templates are basically documents that you use as a starting point.
+ଟେମ୍ପଲେଟ୍ ମୂଳତଃ ଏକ ଦସ୍ତାବିଜ ଯାହାକୁ କାମ ଆରମ୍ଭ କରିବାର ଆଧାର ଭାବେ ବ୍ୟବହାର କରନ୍ତି।
 
-They store everything a normal document does, including:
+ସାଧାରଣ ଦସ୍ତାବିଜ ପରି ଏଥିରେ ସବୁକିଛି ରହେ, ଯେପରି:
 
-- [Tools](../tools/)
-- Document Content like pictures, drawings, strokes, etc.
-- The settings for each tool
-- [Layers](../layers/)
-- [Areas](../areas/)
-- [Pages](../pages/)
+- [ଉପକରଣ](../tools/)
+- ଦସ୍ତାବିଜର ବିଷୟବସ୍ତୁ ଯଥା ଛବି, ଚିତ୍ର, ଗାର ଇତ୍ୟାଦି।
+- ପ୍ରତ୍ୟେକ ଉପକରଣର ସେଟିଂସ୍
+- [ସ୍ତରଗୁଡିକ](../layers/)
+- [ଅଞ୍ଚଳଗୁଡିକ](../areas/)
+- [ପୃଷ୍ଠାଗୁଡିକ](../pages/)
 
-## How to make a template?
+## ଟେମ୍ପଲେଟ୍ କିପରି ତିଆରି କରିବେ?
 
-Make a note with the content, tools, pages, and background you want to reuse. Open the Butterfly menu, choose **Templates**, then select **Create** in the template dialog. Enter a name. The file name and directory fields are optional; use them if you want to control how the template is stored.
+ପୁଣି ବ୍ୟବହାର କରିବାକୁ ଚାହୁଁଥିବା ବିଷୟବସ୍ତୁ, ଉପକରଣ, ପୃଷ୍ଠା ଓ ପୃଷ୍ଠଭୂମି ସହ ଟିପ୍ପଣୀ ତିଆରି କରନ୍ତୁ। Butterfly ମେନୁ ଖୋଲି **ଟେମ୍ପଲେଟ୍** ବାଛନ୍ତୁ ଓ ଟେମ୍ପଲେଟ୍ ସଂଳାପ ବାକ୍ସରେ **ତିଆରି କରନ୍ତୁ** ବାଛନ୍ତୁ। ଏକ ନାମ ଲେଖନ୍ତୁ। ଫାଇଲ୍ ନାମ ଓ ଡିରେକ୍ଟୋରି ଫିଲ୍ଡ ଇଚ୍ଛାଧୀନ। ଟେମ୍ପଲେଟ୍ କିପରି ସଞ୍ଚୟ ହେବ ନିୟନ୍ତ୍ରଣ କରିବାକୁ ଚାହିଁଲେ ସେଗୁଡ଼ିକ ବ୍ୟବହାର କରନ୍ତୁ।
 
-When creating another note, select a template from the Home view's Quickstart section or choose **Templates** from the Butterfly menu in an open document. Creating a note from a template makes a separate document, so later edits to that note do not change the template.
+ଆଉ ଏକ ଟିପ୍ପଣୀ ତିଆରି ବେଳେ ମୂଳ ଦୃଶ୍ୟର ଶୀଘ୍ର ଆରମ୍ଭ ବିଭାଗରୁ ଟେମ୍ପଲେଟ୍ ବାଛନ୍ତୁ ବା ଖୋଲା ଦସ୍ତାବିଜରେ Butterfly ମେନୁରୁ **ଟେମ୍ପଲେଟ୍** ବାଛନ୍ତୁ। ଟେମ୍ପଲେଟ୍ରୁ ଟିପ୍ପଣୀ ତିଆରି କଲେ ଅଲଗା ଦସ୍ତାବିଜ ହୁଏ, ତେଣୁ ପରେ ସେହି ଟିପ୍ପଣୀ ସମ୍ପାଦନା କଲେ ଟେମ୍ପଲେଟ୍ ବଦଳେ ନାହିଁ।
 
-The template dialog can switch storage connections and export templates as packaged or raw Butterfly files. You can also select multiple user templates to export or delete them.
+ଟେମ୍ପଲେଟ୍ ସଂଳାପ ବାକ୍ସରେ ଷ୍ଟୋରେଜ୍ ସଂଯୋଗ ବଦଳାଇପାରିବେ ଓ ଟେମ୍ପଲେଟ୍କୁ ପ୍ୟାକେଜ୍ ବା କଞ୍ଚା Butterfly ଫାଇଲ୍ ଭାବେ ରପ୍ତାନି କରିପାରିବେ। ଏକାଧିକ ବ୍ୟବହାରକାରୀ ଟେମ୍ପଲେଟ୍ ବାଛି ରପ୍ତାନି କରି ବା ହଟାଇପାରିବେ।
 
-## Where can I find more templates?
+## ଅଧିକ ଟେମ୍ପଲେଟ୍ କେଉଁଠି ପାଇବି?
 
-Export a template from the template dialog to share it as a Butterfly file. You can also share templates with the community through [Matrix or Discord](/community/).
+Butterfly ଫାଇଲ୍ ଭାବେ ବାଣ୍ଟିବାକୁ ଟେମ୍ପଲେଟ୍ ସଂଳାପ ବାକ୍ସରୁ ଟେମ୍ପଲେଟ୍ ରପ୍ତାନି କରନ୍ତୁ। [Matrix ବା Discord](/community/) ମାଧ୍ୟମରେ ସମୁଦାୟ ସହ ମଧ୍ୟ ଟେମ୍ପଲେଟ୍ ବାଣ୍ଟିପାରିବେ।

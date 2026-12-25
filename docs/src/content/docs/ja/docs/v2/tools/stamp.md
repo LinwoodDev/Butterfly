@@ -1,12 +1,11 @@
 ---
-title: Stamp tool
+title: スタンプツール
 ---
 
-The stamp tool allows you to add components to your canvas.
-Use an existing [pack](../../pack/) or create one with a reusable [component](../../pack/#components).
+スタンプツールを使うと、キャンバスにコンポーネントを追加できます。既存の[パック](../../pack/)を使うか、再利用できる[コンポーネント](../../pack/#components)を含むパックを作成します。
 
 ## 設定
 
-| 属性      | デフォルト | 説明                                                                                                                                              |
-| ------- | ----- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| コンポーネント | なし    | The selected component from a pack to place on the canvas. You can clear the selection in the properties panel. |
+| 属性      | デフォルト | 説明                                                 |
+| ------- | ----- | -------------------------------------------------- |
+| コンポーネント | なし    | キャンバスに配置するためにパックから選んだコンポーネントです。プロパティパネルで選択を解除できます。 |

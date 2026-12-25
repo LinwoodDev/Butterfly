@@ -1,13 +1,12 @@
 ---
-title: Full screen tool
+title: Công cụ «Toàn màn hình»
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 Công cụ có thể bật tắt]
 
-This is a special tool.
-It can't be selected and will run the action immediately when you click on it.
+Đây là một công cụ đặc biệt.
+Bạn không thể chọn công cụ này để dùng liên tục. Khi nhấp vào, công cụ thực hiện thao tác ngay.
 
 :::
 
-Clicking this tool toggles full-screen mode. In full-screen mode, the sidebar and app bar are hidden
-to make more room for the canvas. A second click restores the previous state.
+Nhấp vào công cụ này để bật hoặc tắt chế độ toàn màn hình. Ở chế độ toàn màn hình, thanh bên và thanh ứng dụng được ẩn để dành thêm chỗ cho vùng vẽ. Nhấp lần nữa để trở về chế độ xem trước đó.

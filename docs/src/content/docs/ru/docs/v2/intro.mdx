@@ -26,163 +26,163 @@ import logo from "/public/img/logo.svg";
 
 ---
 
-> Welcome to Butterfly, the open-source note app.
+> Добро пожаловать в Butterfly, приложение для заметок с открытым исходным кодом.
 
-Butterfly is a note-taking app that aims for a unified experience across all platforms. It provides a simple UI with powerful customization.
+В Butterfly мы стремимся сделать работу с заметками одинаково удобной на всех платформах. Простой интерфейс легко настроить под себя.
 
 ## Приступая к работе
 
-> You can use the sidebar to navigate quickly through this wiki.
+> Боковая панель поможет быстро перемещаться по страницам этой вики.
 
-To start working on the app, you have two options:
+Начать работу можно двумя способами.
 
-1. [Download](/downloads) the app version that is appropriate for your platform. Butterfly can run on most mobile, desktop, and web platforms.
-2. Use the [web version](https://web.butterfly.linwood.dev) if you cannot find your platform or if you don't want to install the app. See [here](../storage#web) for information about file storage on the web version.
+1. [Скачайте](/downloads) версию приложения для вашей платформы. Butterfly работает на большинстве мобильных устройств и компьютеров, а также в браузере.
+2. Если вы не нашли свою платформу или не хотите устанавливать приложение, воспользуйтесь [веб-версией](https://web.butterfly.linwood.dev). О хранении файлов в веб-версии читайте [здесь](../storage#web).
 
-> Once you open the app, continue reading.
+> Откройте приложение и продолжайте читать.
 
-## The Home View
+## Главный экран
 
-<Tabs syncKey="platform">
+<Tabs syncKey="Платформа">
   <TabItem label="Рабочий стол">
 
-    ![Welcome screen](@assets/img/main.png)
-    The top of the screen holds the update banner, a link to this documentation, and the <Gear className="inline-icon" /> Settings button. Finally, to the right of the <Gear className="inline-icon" /> Settings button, you have a drop-down menu for controlling when the update banner will appear (always/never/on updates).
+    ![Приветственный экран](@assets/img/main.png)
+    Вверху экрана находятся баннер обновлений, ссылка на эту документацию и кнопка <Gear className="inline-icon" /> «Настройки». Справа от кнопки <Gear className="inline-icon" /> «Настройки» есть раскрывающееся меню. В нём можно выбрать, когда показывать баннер обновлений — всегда, никогда или только при наличии обновлений.
 
-    The Files section is the main area to the left. Here, you can do the following operations:
-    * Select the display type (<GridFour className="inline-icon" /> Grid or <List className="inline-icon" /> List)
-    * Select the [source storage](../storage) of the files
-    * Sort the display order of the files
-    * Add a folder, file, template, or import files by clicking the <Plus className="inline-icon" /> plus sign
-    * Switch to a different directory by typing in the <Folder className="inline-icon" /> Location field
-    * Search for files
+    Основную часть экрана слева занимает раздел «Файлы». Здесь доступны следующие действия.
+    * Выбрать вид (<GridFour className="inline-icon" /> «Сетка» или <List className="inline-icon" /> «Список»)
+    * Выбрать [хранилище](../storage) с файлами
+    * Сортировать файлы
+    * Нажать на плюс <Plus className="inline-icon" />, чтобы добавить папку, файл или шаблон либо импортировать файлы
+    * Ввести путь в поле <Folder className="inline-icon" /> «Расположение», чтобы перейти в другой каталог
+    * Найти файлы
 
-    Finally, to the right, you have Quickstart. It shows your favorite templates, or the built-in Light and Dark templates when you have not chosen favorites. Use its wrench button to browse and manage templates.
+    Справа находится раздел «Быстрый старт». Здесь отображаются избранные шаблоны. Если вы ещё ничего не добавили в избранное, появятся встроенные светлый и тёмный шаблоны. Кнопка с гаечным ключом открывает просмотр и управление шаблонами.
 
   </TabItem>
   <TabItem label="Мобильный">
 
-    When opening Butterfly on a mobile device, you will be presented with a screen like this:
-    ![Welcome screen first part](welcome_screen_mobile_1.png)
-    At the top of the screen you will see the release name and a link to the release notes and documentation.
+    Когда вы откроете Butterfly на мобильном устройстве, появится похожий экран.
+    ![Первая часть приветственного экрана](welcome_screen_mobile_1.png)
+    Вверху вы увидите название версии и ссылку на описание выпуска и документацию.
 
-    Below those, you can find Quickstart with your favorite templates, or the built-in Light and Dark templates when you have not chosen favorites. Below the templates, you will see your recent files.
+    Ниже находится раздел «Быстрый старт» с избранными шаблонами. Если избранных пока нет, здесь появятся встроенные светлый и тёмный шаблоны. Под шаблонами вы увидите недавние файлы.
 
-    Clicking on the files tab at the bottom will bring you to the file list:
+    Коснитесь вкладки «Файлы» внизу, чтобы открыть список файлов.
     \
-    ![Welcome screen second part](welcome_screen_mobile_2.png)
-    Here, you can do the following operations:
-    * Select the display type (<GridFour className="inline-icon" /> Grid or <List className="inline-icon" /> List)
-    * Reload the file list
-    * Select the [source storage](../storage) of the files
-    * Sort the display order of the files
-    * Add a folder, file, template, or import files by clicking the <Plus className="inline-icon" /> plus sign
-    * Switch to a different directory by typing in the <Folder className="inline-icon" /> Location field
-    * Search for files
+    ![Вторая часть приветственного экрана](welcome_screen_mobile_2.png)
+    Здесь доступны следующие действия.
+    * Выбрать вид (<GridFour className="inline-icon" /> «Сетка» или <List className="inline-icon" /> «Список»)
+    * Обновить список файлов
+    * Выбрать [хранилище](../storage) с файлами
+    * Сортировать файлы
+    * Нажать на плюс <Plus className="inline-icon" />, чтобы добавить папку, файл или шаблон либо импортировать файлы
+    * Ввести путь в поле <Folder className="inline-icon" /> «Расположение», чтобы перейти в другой каталог
+    * Найти файлы
 
   </TabItem>
 </Tabs>
 
-Once you open a document by selecting a template or an existing file, you will get to the **Document View**.
+Когда вы выберете шаблон или существующий файл, откроется **экран документа**.
 
-## The Document View
+## Просмотр документа
 
-![Document View](@assets/img/main.png)
+![Просмотр документа](@assets/img/main.png)
 
-You can return from the document view to the document list with the back action of your device. As with the home view, the document display changes based on your device.
+Чтобы вернуться к списку документов, используйте действие «Назад» на устройстве. Как и главный экран, экран документа выглядит по-разному на разных устройствах.
 
-<Tabs syncKey="platform">
+<Tabs syncKey="Платформа">
   <TabItem label="Рабочий стол">
 
-    In the top-left of the screen, you have the file bar:\
-    ![file_bar](document_view_file_bar.png)
+    В левом верхнем углу экрана находится панель файла.\
+    ![Панель файла](document_view_file_bar.png)
 
-    This holds, from left to right:
+    Слева направо на ней расположены следующие элементы.
 
-    * The <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly button, which opens the menu.
-    * The Name field, which displays the name of the note. You can rename the note by typing a new name into the field and saving the note.
-    * The <FloppyDisk className="inline-icon" /> Save button. You can enable auto-saving and optionally disable this button by going to Settings → Behaviors → Autosave.
-    * The <MagnifyingGlass className="inline-icon" /> Search button, which allows you to search for elements within the note.
+    * Кнопка <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly открывает меню.
+    * Поле «Название» показывает название заметки. Чтобы переименовать заметку, введите в поле новое название и сохраните её.
+    * Кнопка <FloppyDisk className="inline-icon" /> «Сохранить». В разделе «Настройки → Поведение → Автосохранение» можно включить автосохранение и при желании отключить эту кнопку.
+    * Кнопка <MagnifyingGlass className="inline-icon" /> «Поиск» позволяет находить элементы в заметке.
 
   </TabItem>
   <TabItem label="Мобильный">
 
-    At the top of the screen, you have the file bar:\
-    ![file_bar](document_view_file_bar.png)
+    Вверху экрана находится панель файла.\
+    ![Панель файла](document_view_file_bar.png)
 
-    This holds, from left to right:
+    Слева направо на ней расположены следующие элементы.
 
-    * The <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly button, which opens the menu.
-    * The Name field, which displays the name of the note. You can rename the note by typing a new name into the field and saving the note.
-    * The <FloppyDisk className="inline-icon" /> Save button. You can enable auto-saving and optionally disable this button by going to Settings → Behaviors → Autosave.
-    * The <MagnifyingGlass className="inline-icon" /> Search button, which allows you to search for elements within the note.
+    * Кнопка <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly открывает меню.
+    * Поле «Название» показывает название заметки. Чтобы переименовать заметку, введите в поле новое название и сохраните её.
+    * Кнопка <FloppyDisk className="inline-icon" /> «Сохранить». В разделе «Настройки → Поведение → Автосохранение» можно включить автосохранение и при желании отключить эту кнопку.
+    * Кнопка <MagnifyingGlass className="inline-icon" /> «Поиск» позволяет находить элементы в заметке.
 
   </TabItem>
 </Tabs>
 
-### The Toolbar
+### Панель инструментов
 
-<Tabs syncKey="platform">
+<Tabs syncKey="Платформа">
   <TabItem label="Рабочий стол">
 
-    In the top-right of the screen, you have the toolbar:\
-    ![toolbar](document_view_toolbar.png)
+    В правом верхнем углу экрана находится панель инструментов.\
+    ![Панель инструментов](document_view_toolbar.png)
 
-    By default, this bar has:
+    По умолчанию на панели есть следующие элементы.
 
-    * The [<ScribbleLoop className="inline-icon" /> Lasso Select tool](../tools/select)
-    * The [<Pen className="inline-icon" /> Pen tool](../tools/pen)
-    * The [<Path className="inline-icon" /> Path Erase tool](../tools/eraser)
-    * The [<ArrowCounterClockwise className="inline-icon" /> Undo](../tools/undo) and [<ArrowClockwise className="inline-icon" /> Redo](../tools/redo) buttons
-    * The [<Hand className="inline-icon" /> Hand tool](../tools/hand).
+    * [<ScribbleLoop className="inline-icon" /> Инструмент «Лассо»](../tools/select)
+    * [<Pen className="inline-icon" /> Инструмент «Перо»](../tools/pen)
+    * [<Path className="inline-icon" /> Инструмент «Ластик для контуров»](../tools/eraser)
+    * Кнопки [<ArrowCounterClockwise className="inline-icon" /> «Отменить»](../tools/undo) и [<ArrowClockwise className="inline-icon" /> «Повторить»](../tools/redo)
+    * [<Hand className="inline-icon" /> Инструмент «Рука»](../tools/hand).
 
-    Then you have the <Plus className="inline-icon" /> button to add elements to the tool bar, the <Wrench className="inline-icon" /> button to configure the document, and finally the <Lock className="inline-icon" /> tool to lock the zoom and/or the position of the screen. If some of the elements on the toolbar are not visible to you, click and drag (or swipe) left or right to reveal further tools.
+    Дальше расположены кнопка <Plus className="inline-icon" /> для добавления элементов на панель, кнопка <Wrench className="inline-icon" /> для настройки документа и инструмент <Lock className="inline-icon" /> для блокировки масштаба, положения экрана или обоих параметров. Если видны не все инструменты, перетащите панель мышью или смахните пальцем влево либо вправо, чтобы увидеть остальные.
 
   </TabItem>
   <TabItem label="Мобильный">
 
-    At the bottom of the screen, you have the toolbar:\
-    ![toolbar](document_view_toolbar.png)
+    Внизу экрана находится панель инструментов.\
+    ![Панель инструментов](document_view_toolbar.png)
 
-    By default, this bar has:
+    По умолчанию на панели есть следующие элементы.
 
-    * The [<ScribbleLoop className="inline-icon" /> Lasso Select tool](../tools/select)
-    * The [<Pen className="inline-icon" /> Pen tool](../tools/pen)
-    * The [<Path className="inline-icon" /> Path Erase tool](../tools/eraser)
-    * The [<ArrowCounterClockwise className="inline-icon" /> Undo](../tools/undo) and [<ArrowClockwise className="inline-icon" /> Redo](../tools/redo) buttons
-    * The [<Hand className="inline-icon" /> Hand tool](../tools/hand).
+    * [<ScribbleLoop className="inline-icon" /> Инструмент «Лассо»](../tools/select)
+    * [<Pen className="inline-icon" /> Инструмент «Перо»](../tools/pen)
+    * [<Path className="inline-icon" /> Инструмент «Ластик для контуров»](../tools/eraser)
+    * Кнопки [<ArrowCounterClockwise className="inline-icon" /> «Отменить»](../tools/undo) и [<ArrowClockwise className="inline-icon" /> «Повторить»](../tools/redo)
+    * [<Hand className="inline-icon" /> Инструмент «Рука»](../tools/hand).
 
-    Then you have the <Plus className="inline-icon" /> button to add elements to the tool bar, the <Wrench className="inline-icon" /> button to configure the document, and finally the <Lock className="inline-icon" /> tool to lock the zoom and/or the position of the screen. If some of the elements on the toolbar are not visible to you, swipe left or right to reveal further tools.
+    Дальше расположены кнопка <Plus className="inline-icon" /> для добавления элементов на панель, кнопка <Wrench className="inline-icon" /> для настройки документа и инструмент <Lock className="inline-icon" /> для блокировки масштаба, положения экрана или обоих параметров. Если видны не все инструменты, смахните влево или вправо, чтобы увидеть остальные.
 
   </TabItem>
 </Tabs>
 
-#### Customizing the Toolbar \{#customizing-the-toolbar}
+#### Настройка панели инструментов \{#customizing-the-toolbar\}
 
-<Tabs syncKey="platform">
+<Tabs syncKey="Платформа">
   <TabItem label="Рабочий стол">
 
-    To add more tools to the toolbar, click the <Plus className="inline-icon" /> Add button. In the Add menu, you can use the search bar or filters to find the tool you are looking for. For more information, see [Add](../add).
+    Чтобы добавить инструменты на панель, нажмите кнопку <Plus className="inline-icon" /> «Добавить». Нужный инструмент можно найти в меню «Добавить» с помощью строки поиска или фильтров. Подробнее см. в разделе [«Добавление»](../add).
 
-    To reorder the tools on your toolbar, first select a tool and then click-and-drag it to a new position. Some input methods have shortcuts to quickly switch to tools based on their position on the toolbar, which can be [configured](../shortcuts#tool-activators).
+    Чтобы изменить порядок инструментов, выберите инструмент и перетащите его мышью на новое место. Для некоторых способов ввода можно [настроить сочетания](../shortcuts#tool-activators) для быстрого выбора инструмента по его позиции на панели.
 
-    Many tools have a configuration menu, which allows you to change settings about how the tool behaves. To open this menu, first select a tool in the toolbar and then click it again.
+    У многих инструментов есть меню настроек, в котором можно изменить их поведение. Чтобы открыть это меню, выберите инструмент на панели и щёлкните по нему ещё раз.
 
   </TabItem>
   <TabItem label="Мобильный">
 
-    To add more tools to the toolbar, tap the <Plus className="inline-icon" /> Add button. In the Add menu, you can use the search bar or filters to find the tool you are looking for. For more information, see [Add](../add).
+    Чтобы добавить инструменты на панель, коснитесь кнопки <Plus className="inline-icon" /> «Добавить». Нужный инструмент можно найти в меню «Добавить» с помощью строки поиска или фильтров. Подробнее см. в разделе [«Добавление»](../add).
 
-    To reorder the tools on your toolbar, first select a tool and then long-tap and drag it to a new position. Some input methods have shortcuts to quickly switch to tools based on their position on the toolbar, which can be [configured](../shortcuts#tool-activators).
+    Чтобы изменить порядок инструментов, выберите инструмент, затем нажмите на него и, удерживая, перетащите на новое место. Для некоторых способов ввода можно [настроить сочетания](../shortcuts#tool-activators) для быстрого выбора инструмента по его позиции на панели.
 
-    Many tools have a configuration menu, which allows you to change settings about how the tool behaves. To open this menu, first select a tool in the toolbar and then tap it again.
+    У многих инструментов есть меню настроек, в котором можно изменить их поведение. Чтобы открыть это меню, выберите инструмент на панели и коснитесь его ещё раз.
 
   </TabItem>
 </Tabs>
 
-## What to do next
+## Дальнейшие действия
 
-* [Add tools and imports](../add/) to customize the toolbar.
-* [Import a document or image](../importing/) into your note.
-* [Organize pages](../pages/) or create [areas](../areas/) within a page.
-* [Export your work](../exporting/) as a Butterfly file, image, SVG, PDF, or Xournal++ file.
+* [Добавьте инструменты и команды импорта](../add/), чтобы настроить панель инструментов.
+* [Импортируйте документ или изображение](../importing/) в заметку.
+* [Упорядочьте страницы](../pages/) или создайте [области](../areas/) на странице.
+* [Экспортируйте свою работу](../exporting/) в файл Butterfly, изображение, SVG, PDF или файл Xournal++.

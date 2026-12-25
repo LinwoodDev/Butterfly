@@ -1,12 +1,11 @@
 ---
-title: Stamp tool
+title: 圖章工具
 ---
 
-The stamp tool allows you to add components to your canvas.
-Use an existing [pack](../../pack/) or create one with a reusable [component](../../pack/#components).
+圖章工具可將元件加入畫布。使用現有[資源包](../../pack/)，或建立一個包含可重複使用的[元件](../../pack/#components)的資源包。
 
-## Configuration
+## 設定
 
-| Property  | Default | 說明                                                                                                                                              |
-| --------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Component | 無       | The selected component from a pack to place on the canvas. You can clear the selection in the properties panel. |
+| 屬性 | 預設值 | 說明                             |
+| -- | --- | ------------------------------ |
+| 元件 | 無   | 從資源包選取並準備放到畫布上的元件。可在屬性面板中取消選取。 |

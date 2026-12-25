@@ -1,5 +1,5 @@
 ---
-title: Introduction
+title: Uvod
 ---
 
 import {
@@ -22,167 +22,167 @@ import {
 import { Tabs, TabItem } from "@astrojs/starlight/components";
 import logo from "/public/img/logo.svg";
 
-![Banner](/img/banner.png)
+![Baner](/img/banner.png)
 
 ---
 
-> Welcome to Butterfly, the open-source note app.
+> Dobro došli u Butterfly, aplikaciju otvorenog koda za beleške.
 
-Butterfly is a note-taking app that aims for a unified experience across all platforms. It provides a simple UI with powerful customization.
+Butterfly je aplikacija za vođenje beležaka čiji je cilj ujednačeno iskustvo na svim platformama. Nudi jednostavan korisnički interfejs sa brojnim mogućnostima prilagođavanja.
 
-## Getting started
+## Prvi koraci
 
-> You can use the sidebar to navigate quickly through this wiki.
+> Koristite bočnu traku za brzo kretanje kroz ovaj viki.
 
-To start working on the app, you have two options:
+Za početak rada u aplikaciji imate dve mogućnosti:
 
-1. [Download](/downloads) the app version that is appropriate for your platform. Butterfly can run on most mobile, desktop, and web platforms.
-2. Use the [web version](https://web.butterfly.linwood.dev) if you cannot find your platform or if you don't want to install the app. See [here](../storage#web) for information about file storage on the web version.
+1. [Preuzmite](/downloads) verziju aplikacije koja odgovara vašoj platformi. Butterfly radi na većini platformi za mobilne uređaje, računare i veb.
+2. Koristite [veb-verziju](https://web.butterfly.linwood.dev) ako ne možete da pronađete svoju platformu ili ne želite da instalirate aplikaciju. [Ovde](../storage#web) ćete pronaći informacije o čuvanju datoteka u veb-verziji.
 
-> Once you open the app, continue reading.
+> Kada otvorite aplikaciju, nastavite sa čitanjem.
 
-## The Home View
+## Početni ekran
 
-<Tabs syncKey="platform">
-  <TabItem label="Desktop">
+<Tabs syncKey="Platforma">
+  <TabItem label="Računar">
 
-    ![Welcome screen](@assets/img/main.png)
-    The top of the screen holds the update banner, a link to this documentation, and the <Gear className="inline-icon" /> Settings button. Finally, to the right of the <Gear className="inline-icon" /> Settings button, you have a drop-down menu for controlling when the update banner will appear (always/never/on updates).
+    ![Ekran dobrodošlice](@assets/img/main.png)
+    Na vrhu ekrana nalaze se obaveštenje o ažuriranju, veza do ove dokumentacije i dugme <Gear className="inline-icon" /> Podešavanja. Na kraju, desno od dugmeta <Gear className="inline-icon" /> Podešavanja nalazi se padajući meni u kome birate kada će se pojaviti obaveštenje o ažuriranju (uvek, nikad ili kada ima ažuriranja).
 
-    The Files section is the main area to the left. Here, you can do the following operations:
-    * Select the display type (<GridFour className="inline-icon" /> Grid or <List className="inline-icon" /> List)
-    * Select the [source storage](../storage) of the files
-    * Sort the display order of the files
-    * Add a folder, file, template, or import files by clicking the <Plus className="inline-icon" /> plus sign
-    * Switch to a different directory by typing in the <Folder className="inline-icon" /> Location field
-    * Search for files
+    Odeljak Datoteke zauzima glavni deo sa leve strane. Ovde možete obaviti sledeće radnje:
+    * Izabrati vrstu prikaza (<GridFour className="inline-icon" /> Mreža ili <List className="inline-icon" /> Lista)
+    * Izabrati [izvorno skladište](../storage) datoteka
+    * Sortiraj datoteke
+    * Dodati fasciklu, datoteku ili šablon ili uvesti datoteke klikom na znak plus <Plus className="inline-icon" />
+    * Preći u drugi direktorijum unosom putanje u polje <Folder className="inline-icon" /> Lokacija
+    * Pretraži datoteke
 
-    Finally, to the right, you have Quickstart. It shows your favorite templates, or the built-in Light and Dark templates when you have not chosen favorites. Use its wrench button to browse and manage templates.
+    Na kraju, desno se nalazi Brzi početak. Prikazuje omiljene šablone ili ugrađene svetle i tamne šablone ako niste izabrali omiljene. Dugmetom sa ključem pregledajte šablone i upravljajte njima.
 
   </TabItem>
-  <TabItem label="Mobilni">
+  <TabItem label="Mobilni uređaj">
 
-    When opening Butterfly on a mobile device, you will be presented with a screen like this:
-    ![Welcome screen first part](welcome_screen_mobile_1.png)
-    At the top of the screen you will see the release name and a link to the release notes and documentation.
+    Kada otvorite Butterfly na mobilnom uređaju, videćete ovakav ekran:
+    ![Prvi deo ekrana dobrodošlice](welcome_screen_mobile_1.png)
+    Na vrhu ekrana videćete naziv izdanja i vezu do beležaka o izdanju i dokumentacije.
 
-    Below those, you can find Quickstart with your favorite templates, or the built-in Light and Dark templates when you have not chosen favorites. Below the templates, you will see your recent files.
+    Ispod njih je Brzi početak sa omiljenim šablonima ili ugrađenim svetlim i tamnim šablonima ako niste izabrali omiljene. Ispod šablona videćete nedavne datoteke.
 
-    Clicking on the files tab at the bottom will bring you to the file list:
+    Klikom na karticu datoteka pri dnu otvarate spisak datoteka:
     \
-    ![Welcome screen second part](welcome_screen_mobile_2.png)
-    Here, you can do the following operations:
-    * Select the display type (<GridFour className="inline-icon" /> Grid or <List className="inline-icon" /> List)
-    * Reload the file list
-    * Select the [source storage](../storage) of the files
-    * Sort the display order of the files
-    * Add a folder, file, template, or import files by clicking the <Plus className="inline-icon" /> plus sign
-    * Switch to a different directory by typing in the <Folder className="inline-icon" /> Location field
-    * Search for files
+    ![Drugi deo ekrana dobrodošlice](welcome_screen_mobile_2.png)
+    Ovde možete obaviti sledeće radnje:
+    * Izabrati vrstu prikaza (<GridFour className="inline-icon" /> Mreža ili <List className="inline-icon" /> Lista)
+    * Ponovo učitaj spisak datoteka
+    * Izabrati [izvorno skladište](../storage) datoteka
+    * Sortiraj datoteke
+    * Dodati fasciklu, datoteku ili šablon ili uvesti datoteke klikom na znak plus <Plus className="inline-icon" />
+    * Preći u drugi direktorijum unosom putanje u polje <Folder className="inline-icon" /> Lokacija
+    * Pretraži datoteke
 
   </TabItem>
 </Tabs>
 
-Once you open a document by selecting a template or an existing file, you will get to the **Document View**.
+Kada otvorite dokument izborom šablona ili postojeće datoteke, preći ćete u **prikaz dokumenta**.
 
-## The Document View
+## Prikaz dokumenta
 
-![Document View](@assets/img/main.png)
+![Prikaz dokumenta](@assets/img/main.png)
 
-You can return from the document view to the document list with the back action of your device. As with the home view, the document display changes based on your device.
+Iz prikaza dokumenta možete se vratiti na spisak dokumenata pomoću radnje za povratak na uređaju. Kao i početni prikaz, prikaz dokumenta zavisi od vašeg uređaja.
 
-<Tabs syncKey="platform">
-  <TabItem label="Desktop">
+<Tabs syncKey="Platforma">
+  <TabItem label="Računar">
 
-    In the top-left of the screen, you have the file bar:\
-    ![file_bar](document_view_file_bar.png)
+    U gornjem levom uglu ekrana nalazi se traka datoteke:\
+    ![Traka datoteke](document_view_file_bar.png)
 
-    This holds, from left to right:
+    Sleva nadesno sadrži:
 
-    * The <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly button, which opens the menu.
-    * The Name field, which displays the name of the note. You can rename the note by typing a new name into the field and saving the note.
-    * The <FloppyDisk className="inline-icon" /> Save button. You can enable auto-saving and optionally disable this button by going to Settings → Behaviors → Autosave.
-    * The <MagnifyingGlass className="inline-icon" /> Search button, which allows you to search for elements within the note.
-
-  </TabItem>
-  <TabItem label="Mobilni">
-
-    At the top of the screen, you have the file bar:\
-    ![file_bar](document_view_file_bar.png)
-
-    This holds, from left to right:
-
-    * The <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly button, which opens the menu.
-    * The Name field, which displays the name of the note. You can rename the note by typing a new name into the field and saving the note.
-    * The <FloppyDisk className="inline-icon" /> Save button. You can enable auto-saving and optionally disable this button by going to Settings → Behaviors → Autosave.
-    * The <MagnifyingGlass className="inline-icon" /> Search button, which allows you to search for elements within the note.
+    * Dugme <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly koje otvara meni.
+    * Polje Naziv koje prikazuje naziv beleške. Belešku možete preimenovati tako što ćete uneti novi naziv u polje i sačuvati belešku.
+    * Dugme <FloppyDisk className="inline-icon" /> Sačuvaj. Automatsko čuvanje možete uključiti i po želji isključiti ovo dugme u odeljku Podešavanja → Ponašanje → Automatsko čuvanje.
+    * Dugme <MagnifyingGlass className="inline-icon" /> Pretraži kojim možete tražiti elemente unutar beleške.
 
   </TabItem>
-</Tabs>
+  <TabItem label="Mobilni uređaj">
 
-### The Toolbar
+    Na vrhu ekrana nalazi se traka datoteke:\
+    ![Traka datoteke](document_view_file_bar.png)
 
-<Tabs syncKey="platform">
-  <TabItem label="Desktop">
+    Sleva nadesno sadrži:
 
-    In the top-right of the screen, you have the toolbar:\
-    ![toolbar](document_view_toolbar.png)
-
-    By default, this bar has:
-
-    * The [<ScribbleLoop className="inline-icon" /> Lasso Select tool](../tools/select)
-    * The [<Pen className="inline-icon" /> Pen tool](../tools/pen)
-    * The [<Path className="inline-icon" /> Path Erase tool](../tools/eraser)
-    * The [<ArrowCounterClockwise className="inline-icon" /> Undo](../tools/undo) and [<ArrowClockwise className="inline-icon" /> Redo](../tools/redo) buttons
-    * The [<Hand className="inline-icon" /> Hand tool](../tools/hand).
-
-    Then you have the <Plus className="inline-icon" /> button to add elements to the tool bar, the <Wrench className="inline-icon" /> button to configure the document, and finally the <Lock className="inline-icon" /> tool to lock the zoom and/or the position of the screen. If some of the elements on the toolbar are not visible to you, click and drag (or swipe) left or right to reveal further tools.
-
-  </TabItem>
-  <TabItem label="Mobilni">
-
-    At the bottom of the screen, you have the toolbar:\
-    ![toolbar](document_view_toolbar.png)
-
-    By default, this bar has:
-
-    * The [<ScribbleLoop className="inline-icon" /> Lasso Select tool](../tools/select)
-    * The [<Pen className="inline-icon" /> Pen tool](../tools/pen)
-    * The [<Path className="inline-icon" /> Path Erase tool](../tools/eraser)
-    * The [<ArrowCounterClockwise className="inline-icon" /> Undo](../tools/undo) and [<ArrowClockwise className="inline-icon" /> Redo](../tools/redo) buttons
-    * The [<Hand className="inline-icon" /> Hand tool](../tools/hand).
-
-    Then you have the <Plus className="inline-icon" /> button to add elements to the tool bar, the <Wrench className="inline-icon" /> button to configure the document, and finally the <Lock className="inline-icon" /> tool to lock the zoom and/or the position of the screen. If some of the elements on the toolbar are not visible to you, swipe left or right to reveal further tools.
+    * Dugme <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly koje otvara meni.
+    * Polje Naziv koje prikazuje naziv beleške. Belešku možete preimenovati tako što ćete uneti novi naziv u polje i sačuvati belešku.
+    * Dugme <FloppyDisk className="inline-icon" /> Sačuvaj. Automatsko čuvanje možete uključiti i po želji isključiti ovo dugme u odeljku Podešavanja → Ponašanje → Automatsko čuvanje.
+    * Dugme <MagnifyingGlass className="inline-icon" /> Pretraži kojim možete tražiti elemente unutar beleške.
 
   </TabItem>
 </Tabs>
 
-#### Customizing the Toolbar \{#customizing-the-toolbar}
+### Traka sa alatkama
 
-<Tabs syncKey="platform">
-  <TabItem label="Desktop">
+<Tabs syncKey="Platforma">
+  <TabItem label="Računar">
 
-    To add more tools to the toolbar, click the <Plus className="inline-icon" /> Add button. In the Add menu, you can use the search bar or filters to find the tool you are looking for. For more information, see [Add](../add).
+    U gornjem desnom uglu ekrana nalazi se traka sa alatima:\
+    ![Traka sa alatima](document_view_toolbar.png)
 
-    To reorder the tools on your toolbar, first select a tool and then click-and-drag it to a new position. Some input methods have shortcuts to quickly switch to tools based on their position on the toolbar, which can be [configured](../shortcuts#tool-activators).
+    Ova traka podrazumevano sadrži:
 
-    Many tools have a configuration menu, which allows you to change settings about how the tool behaves. To open this menu, first select a tool in the toolbar and then click it again.
+    * [<ScribbleLoop className="inline-icon" /> Alat za izbor lasom](../tools/select)
+    * [<Pen className="inline-icon" /> Alat Olovka](../tools/pen)
+    * [<Path className="inline-icon" /> Alat za brisanje putanja](../tools/eraser)
+    * Dugmad [<ArrowCounterClockwise className="inline-icon" /> Opozovi](../tools/undo) i [<ArrowClockwise className="inline-icon" /> Ponovi](../tools/redo)
+    * [<Hand className="inline-icon" /> Alat Ruka](../tools/hand).
+
+    Zatim slede dugme <Plus className="inline-icon" /> za dodavanje elemenata na traku sa alatima, dugme <Wrench className="inline-icon" /> za podešavanje dokumenta i alat <Lock className="inline-icon" /> za zaključavanje uvećanja, položaja prikaza ili oba. Ako ne vidite sve elemente na traci sa alatima, kliknite i prevucite ili pređite prstom ulevo ili udesno da biste otkrili još alata.
 
   </TabItem>
-  <TabItem label="Mobilni">
+  <TabItem label="Mobilni uređaj">
 
-    To add more tools to the toolbar, tap the <Plus className="inline-icon" /> Add button. In the Add menu, you can use the search bar or filters to find the tool you are looking for. For more information, see [Add](../add).
+    Na dnu ekrana nalazi se traka sa alatima:\
+    ![Traka sa alatima](document_view_toolbar.png)
 
-    To reorder the tools on your toolbar, first select a tool and then long-tap and drag it to a new position. Some input methods have shortcuts to quickly switch to tools based on their position on the toolbar, which can be [configured](../shortcuts#tool-activators).
+    Ova traka podrazumevano sadrži:
 
-    Many tools have a configuration menu, which allows you to change settings about how the tool behaves. To open this menu, first select a tool in the toolbar and then tap it again.
+    * [<ScribbleLoop className="inline-icon" /> Alat za izbor lasom](../tools/select)
+    * [<Pen className="inline-icon" /> Alat Olovka](../tools/pen)
+    * [<Path className="inline-icon" /> Alat za brisanje putanja](../tools/eraser)
+    * Dugmad [<ArrowCounterClockwise className="inline-icon" /> Opozovi](../tools/undo) i [<ArrowClockwise className="inline-icon" /> Ponovi](../tools/redo)
+    * [<Hand className="inline-icon" /> Alat Ruka](../tools/hand).
+
+    Zatim slede dugme <Plus className="inline-icon" /> za dodavanje elemenata na traku sa alatima, dugme <Wrench className="inline-icon" /> za podešavanje dokumenta i alat <Lock className="inline-icon" /> za zaključavanje uvećanja, položaja prikaza ili oba. Ako ne vidite sve elemente na traci sa alatima, prevucite prstom ulevo ili udesno da biste otkrili još alata.
 
   </TabItem>
 </Tabs>
 
-## What to do next
+#### Prilagođavanje trake sa alatkama \{#customizing-the-toolbar\}
 
-* [Add tools and imports](../add/) to customize the toolbar.
-* [Import a document or image](../importing/) into your note.
-* [Organize pages](../pages/) or create [areas](../areas/) within a page.
-* [Export your work](../exporting/) as a Butterfly file, image, SVG, PDF, or Xournal++ file.
+<Tabs syncKey="Platforma">
+  <TabItem label="Računar">
+
+    Da biste dodali još alata na traku, kliknite na dugme <Plus className="inline-icon" /> Dodaj. U meniju Dodaj možete koristiti traku za pretragu ili filtere da biste pronašli željeni alat. Za više informacija pogledajte [Dodaj](../add).
+
+    Da biste promenili redosled alata na traci, prvo izaberite alat, a zatim kliknite na njega i prevucite ga na novi položaj. Pojedini načini unosa imaju prečice za brz prelazak na alate prema njihovom položaju na traci. Te prečice možete [podesiti](../shortcuts#tool-activators).
+
+    Mnogi alati imaju meni za podešavanje u kome možete promeniti način rada alata. Da biste otvorili ovaj meni, prvo izaberite alat na traci pa ponovo kliknite na njega.
+
+  </TabItem>
+  <TabItem label="Mobilni uređaj">
+
+    Da biste dodali još alata na traku, dodirnite dugme <Plus className="inline-icon" /> Dodaj. U meniju Dodaj možete koristiti traku za pretragu ili filtere da biste pronašli željeni alat. Za više informacija pogledajte [Dodaj](../add).
+
+    Da biste promenili redosled alata na traci, prvo izaberite alat, zatim ga dugo pritisnite i prevucite na novi položaj. Pojedini načini unosa imaju prečice za brz prelazak na alate prema njihovom položaju na traci. Te prečice možete [podesiti](../shortcuts#tool-activators).
+
+    Mnogi alati imaju meni za podešavanje u kome možete promeniti način rada alata. Da biste otvorili ovaj meni, prvo izaberite alat na traci pa ga ponovo dodirnite.
+
+  </TabItem>
+</Tabs>
+
+## Sledeći koraci
+
+* [Dodajte alate i opcije uvoza](../add/) da biste prilagodili traku sa alatima.
+* [Uvezite dokument ili sliku](../importing/) u belešku.
+* [Organizujte stranice](../pages/) ili napravite [oblasti](../areas/) unutar stranice.
+* [Izvezite svoj rad](../exporting/) kao Butterfly datoteku, sliku, SVG, PDF ili Xournal++ datoteku.

@@ -6,7 +6,7 @@ Du kan starte appen med argumenter.
 
 `butterfly.exe <Path>`
 
-Banen er stien til filen du vil åpne.
+Path er banen til filen du vil åpne.
 
 ## Alternativer
 

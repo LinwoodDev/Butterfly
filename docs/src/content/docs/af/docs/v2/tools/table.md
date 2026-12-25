@@ -1,35 +1,35 @@
 ---
-title: Table tool
+title: Tabel
 ---
 
-Use the Table tool to add a grid of cells to the canvas. Add it from **Add → Surfaces**, select it, then tap or click an empty spot to create a table. The default table has three rows and three columns. Its initial size follows the row and column count unless you set a fixed width or height in the tool properties.
+Gebruik die tabelgereedskap om ’n rooster van selle by die doek te voeg. Voeg dit onder **Voeg by → Oppervlakke** by, kies dit en tik of klik op ’n leë plek om ’n tabel te skep. Die verstektabel het drie rye en drie kolomme. Die aantal rye en kolomme bepaal die aanvanklike grootte, tensy jy ’n vaste wydte of hoogte in die gereedskap se eienskappe instel.
 
-## Configure the tool
+## Stel die nutsding op
 
-Select the Table tool again to open its properties. You can set the number of rows and columns, width and height, border color, stroke width and style, fill color, and whether its appearance depends on zoom. Use the [color picker](../../colors/) for border and fill colors. These settings apply to tables you create with that tool.
+Kies die tabelgereedskap weer om sy eienskappe oop te maak. Jy kan die aantal rye en kolomme, wydte en hoogte, randkleur, lynwydte en -styl en vulkleur instel en bepaal of die voorkoms van die zoemvlak afhang. Gebruik die [kleurkieser](../../colors/) vir rand- en vulkleure. Hierdie instellings geld vir tabelle wat jy met daardie gereedskap skep.
 
-## Edit an existing table
+## Wysig ’n bestaande tabel
 
-- Select a cell with the Table tool. Drag across cells to select a range.
-- Open a cell's context menu to insert a row above or below it, insert a column before or after it, or delete its row or column. A table must retain at least one row and one column.
-- Open **Properties** from the context menu to change the selected cell's fill, borders, row height, or column width. Changes to row height and column width affect the corresponding row or column.
-- Select a border line to edit the full line. Select the same line again to target one border segment. Open **Properties** to change its color, width, or stroke style.
-- Drag an internal border to resize adjacent rows or columns.
+- Kies ’n sel met die tabelgereedskap. Sleep oor selle om ’n reeks te kies.
+- Maak ’n sel se kontekskieslys oop om ’n ry bo of onder die sel of ’n kolom voor of ná die sel in te voeg, of om die sel se ry of kolom te skrap. ’n Tabel moet minstens een ry en een kolom behou.
+- Maak **Eienskappe** via die kontekskieslys oop om die gekose sel se vulling, rande, ryhoogte of kolomwydte te verander. Veranderings aan die ryhoogte en kolomwydte raak die hele betrokke ry of kolom.
+- Kies ’n randlyn om die hele lyn te redigeer. Kies dieselfde lyn weer om net een randsegment te verander. Maak **Eienskappe** oop om die kleur, wydte of lynstyl te verander.
+- Sleep ’n binnerand om die grootte van aangrensende rye of kolomme te verander.
 
-To change the whole table, select the table element and use its properties to change the row and column counts, border, and fill. Use the [Select tool](../select/) for moving or arranging the table with other canvas elements.
+Om die hele tabel te verander, kies die tabelelement en gebruik sy eienskappe om die aantal rye en kolomme, rand en vulling te verander. Gebruik die [kiesgereedskap](../select/) om die tabel saam met ander elemente op die doek te skuif of te rangskik.
 
-The Table tool creates a visual grid. It does not provide spreadsheet formulas or text editing inside cells; add [labels](../label/) separately if you need text over a table.
+Die tabelgereedskap skep ’n visuele rooster. Dit bied nie sigbladformules of teksredigering binne selle nie. Voeg [etikette](../label/) afsonderlik by as jy teks oor ’n tabel nodig het.
 
-## Configuration
+## Instellings
 
-These settings apply to new tables. Select an existing table to edit that element's properties.
+Hierdie instellings geld vir nuwe tabelle. Kies ’n bestaande tabel om daardie element se eienskappe te redigeer.
 
-| Property       | Default               | Beskrywing                                                                                                                          |
-| -------------- | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Rows           | 3                     | Initial number of rows.                                                                                             |
-| Columns        | 3                     | Initial number of columns.                                                                                          |
-| Wydte          | 0                     | Fixed table width; `0` uses the default width based on the columns.                                                 |
-| Hoogte         | 0                     | Fixed table height; `0` uses the default height based on the rows.                                                  |
-| Border         | Black, solid, width 1 | Color, width, and stroke style of table borders. Non-solid styles also expose dash and gap lengths. |
-| Vul            | Transparent           | Table background color and alpha.                                                                                   |
-| Zoem-afhanklik | Off                   | Changes table creation size based on the zoom level.                                                                |
+| Eienskap       | Verstek                | Beskrywing                                                                                                                                                 |
+| -------------- | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Rye            | 3                      | Aanvanklike aantal rye.                                                                                                                    |
+| Kolomme        | 3                      | Aanvanklike aantal kolomme.                                                                                                                |
+| Wydte          | 0                      | Vaste tabelwydte. Met `0` word die verstekwydte volgens die kolomme bepaal.                                                |
+| Hoogte         | 0                      | Vaste tabelhoogte. Met `0` word die verstekhoogte volgens die rye bepaal.                                                  |
+| Rand           | Swart, solied, wydte 1 | Kleur, wydte en lynstyl van die tabelrande. Vir lyne wat nie solied is nie, kan jy ook die streep- en spasielengte instel. |
+| Vulling        | Deursigtig             | Agtergrondkleur en alfawaarde van die tabel.                                                                                               |
+| Zoem-afhanklik | Af                     | Pas die grootte van nuwe tabelle by die zoemvlak aan.                                                                                      |

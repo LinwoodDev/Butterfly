@@ -1,26 +1,26 @@
 ---
-title: Importing
+title: ଆମଦାନି
 ---
 
-Butterfly can bring documents and media into an open note. Open **Add** in the document toolbar and choose an item in the **Import** section. The available entries depend on your device; the file picker can offer more formats than the quick entries shown in the catalog.
+Butterflyରେ ଖୋଲା ଥିବା ନୋଟ୍‌ରେ ଡକ୍ୟୁମେଣ୍ଟ ଓ ମିଡିଆ ଯୋଗ କରିପାରିବେ। ଡକ୍ୟୁମେଣ୍ଟ ଟୁଲ୍‌ବାର୍‌ରେ **ଯୋଗ କରନ୍ତୁ** ଖୋଲି **ଆମଦାନି** ବିଭାଗରୁ ଏକ ଆଇଟମ୍ ବାଛନ୍ତୁ। ଉପଲବ୍ଧ ବିକଳ୍ପ ଆପଣଙ୍କ ଡିଭାଇସ୍ ଉପରେ ନିର୍ଭର କରେ। ଫାଇଲ୍ ବାଛିବାବେଳେ ତାଲିକାରେ ଦେଖାଯାଉଥିବା ତୁରନ୍ତ ବିକଳ୍ପ ଅପେକ୍ଷା ଅଧିକ ଫର୍ମାଟ୍ ମିଳିପାରେ।
 
-## Choose a source
+## ଉତ୍ସ ବାଛନ୍ତୁ
 
-- **File** opens the file picker for supported documents and media. You can select multiple images and import them together.
-- **OneNote** selects a `.one` section or `.onepkg` notebook package. See the [OneNote guide](../onenote/) for export steps and conversion limits.
-- **Camera** captures an image on devices that provide a camera.
+- **ଫାଇଲ୍** ଦ୍ୱାରା ସମର୍ଥିତ ଡକ୍ୟୁମେଣ୍ଟ ଓ ମିଡିଆ ପାଇଁ ଫାଇଲ୍ ଚୟନକାରୀ ଖୋଲେ। ଏକାଧିକ ଛବି ବାଛି ଏକାଥରେ ଆମଦାନି କରିପାରିବେ।
+- **OneNote** ଦ୍ୱାରା ଏକ `.one` ବିଭାଗ ବା `.onepkg` ନୋଟ୍‌ବୁକ୍ ପ୍ୟାକେଜ୍ ବାଛିପାରିବେ। ରପ୍ତାନିର ପଦକ୍ଷେପ ଓ ରୂପାନ୍ତରର ସୀମା ଜାଣିବାକୁ [OneNote ମାର୍ଗଦର୍ଶିକା](../onenote/) ଦେଖନ୍ତୁ।
+- **କ୍ୟାମେରା** ଦ୍ୱାରା କ୍ୟାମେରା ଥିବା ଡିଭାଇସ୍‌ରେ ଫଟୋ ଉଠାଇପାରିବେ।
 
-The import workflow also supports Butterfly notes (`.bfly` and `.tbfly`), Xournal++ (`.xopp`), Markdown, images, SVG, and PDF. The [storage guide](../storage/#supported-file-types) explains the two Butterfly note formats.
+Butterfly ନୋଟ୍ (`.bfly` ଓ `.tbfly`), Xournal++ (`.xopp`), Markdown, ଛବି, SVG ଓ PDF ମଧ୍ୟ ଆମଦାନି କରିପାରିବେ। [ସଂରକ୍ଷଣ ମାର୍ଗଦର୍ଶିକା](../storage/#supported-file-types)ରେ Butterfly ନୋଟ୍‌ର ଦୁଇଟି ଫର୍ମାଟ୍ ବିଷୟରେ ବୁଝାଯାଇଛି।
 
-## Place content on the canvas
+## କ୍ୟାନଭାସ୍‌ରେ ବିଷୟବସ୍ତୁ ରଖନ୍ତୁ
 
-1. Open the note where you want the content.
-2. Choose **Add → Import**, then select a source and file.
-3. Follow the import dialog. Some formats have additional options before you confirm.
-4. Place or adjust the imported content on the canvas as needed.
+1. ବିଷୟବସ୍ତୁ ଯୋଗ କରିବାକୁ ଚାହୁଁଥିବା ନୋଟ୍‌ଟି ଖୋଲନ୍ତୁ।
+2. **ଯୋଗ କରନ୍ତୁ → ଆମଦାନି** ବାଛି ଏକ ଉତ୍ସ ଓ ଫାଇଲ୍ ଚୟନ କରନ୍ତୁ।
+3. ଆମଦାନି ସଂଳାପର ନିର୍ଦ୍ଦେଶ ପାଳନ କରନ୍ତୁ। କେତେକ ଫର୍ମାଟ୍‌ରେ ନିଶ୍ଚିତ କରିବା ପୂର୍ବରୁ ଅତିରିକ୍ତ ବିକଳ୍ପ ମିଳେ।
+4. ଆବଶ୍ୟକତା ଅନୁସାରେ ଆମଦାନି ହୋଇଥିବା ବିଷୟବସ୍ତୁ କ୍ୟାନଭାସ୍‌ରେ ରଖନ୍ତୁ ବା ସଜାଡ଼ନ୍ତୁ।
 
-For repeated imports of the same type, use the pin button beside an import entry in **Add**. The resulting toolbar tool starts that import when used on the canvas, at the position you choose. You can change its import type from the tool properties.
+ସମାନ ପ୍ରକାରର ବିଷୟବସ୍ତୁ ବାରମ୍ବାର ଆମଦାନି କରିବାକୁ **ଯୋଗ କରନ୍ତୁ**ରେ ଆମଦାନି ବିକଳ୍ପ ପାଖରେ ଥିବା ପିନ୍ ବଟନ୍ ବ୍ୟବହାର କରନ୍ତୁ। ଟୁଲ୍‌ବାର୍‌ରେ ଯୋଗ ହୋଇଥିବା ଉପକରଣକୁ କ୍ୟାନଭାସ୍‌ରେ ବ୍ୟବହାର କଲେ ଆପଣ ବାଛିଥିବା ସ୍ଥାନରେ ଆମଦାନି ଆରମ୍ଭ ହୁଏ। ଉପକରଣର ଗୁଣରୁ ଆପଣ ଆମଦାନି ପ୍ରକାର ବଦଳାଇପାରିବେ।
 
-When selecting multiple images through **File** or an image import tool, Butterfly arranges them vertically in selection order. Place the group on the canvas in one step; each image remains separately editable afterward.
+**ଫାଇଲ୍** ବା ଛବି ଆମଦାନି ଉପକରଣରେ ଏକାଧିକ ଛବି ବାଛିଲେ Butterfly ଚୟନ କ୍ରମରେ ସେଗୁଡ଼ିକୁ ଉପରୁ ତଳକୁ ସଜାଏ। ସମୂହକୁ ଏକାଥରେ କ୍ୟାନଭାସ୍‌ରେ ରଖନ୍ତୁ। ପରେ ପ୍ରତି ଛବିକୁ ଅଲଗା ସମ୍ପାଦନା କରିପାରିବେ।
 
-An imported SVG is placed as an image rather than being converted into separate editable Butterfly shapes. If you need to keep editing the original Butterfly note, import or open a `.bfly` or `.tbfly` file instead. To produce files for another app, see [Exporting](../exporting/).
+ଆମଦାନି ହୋଇଥିବା SVG ଏକ ଛବି ଭାବେ ରହେ। ଏହା ଅଲଗା ଅଲଗା ସମ୍ପାଦନାଯୋଗ୍ୟ Butterfly ଆକୃତିରେ ବଦଳେ ନାହିଁ। ମୂଳ Butterfly ନୋଟ୍‌ର ସମ୍ପାଦନା ଜାରି ରଖିବାକୁ ହେଲେ `.bfly` ବା `.tbfly` ଫାଇଲ୍ ଆମଦାନି କରନ୍ତୁ କିମ୍ବା ଖୋଲନ୍ତୁ। ଅନ୍ୟ ଆପ୍ ପାଇଁ ଫାଇଲ୍ ତିଆରି କରିବାକୁ [ରପ୍ତାନି](../exporting/) ଦେଖନ୍ତୁ।

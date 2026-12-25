@@ -11,53 +11,53 @@ import {Wrench,
 	Trash,
 	ArrowLeft,
 	ArrowRight
-	
+
 } from "@phosphor-icons/react";
 import logo from '/public/img/logo.svg';
 
-To edit the background of a page, click on the <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly button and then select <Image className="inline-icon"/> Background. On a computer, you can also use the shortcut `Ctrl+B`.
+หากต้องการแก้ไขพื้นหลังของหน้า ให้คลิกปุ่ม <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly แล้วเลือก <Image className="inline-icon"/> พื้นหลัง บนคอมพิวเตอร์ใช้แป้นลัด `Ctrl+Shift+B` ได้ด้วย
 
-Backgrounds can be composed of multiple background layers, which are drawn on top of each other.
+พื้นหลังอาจประกอบด้วยเลเยอร์พื้นหลังหลายชั้นที่วาดซ้อนกัน
 
-For a pattern limited to a rectangular part of the canvas, use the [Texture tool](../tools/texture/). For patterns inside pen or shape strokes and fills, see [Paints](../paints/).
+หากต้องการจำกัดลวดลายไว้ในกรอบสี่เหลี่ยมบนผืนผ้าใบ ให้ใช้[เครื่องมือพื้นผิว](../tools/texture/) ดูวิธีใช้ลวดลายกับเส้นปากกา เส้นขอบและสีเติมของรูปร่างได้ที่[การลงสี](../paints/)
 
-## Configuring Background Layers
+## ตั้งค่าเลเยอร์พื้นหลัง
 
-On the Background screen, the first set of tabs shows the layers of the background.
+ในหน้าจอพื้นหลัง แท็บชุดแรกจะแสดงเลเยอร์ของพื้นหลัง
 
-To add a new layer, use the <Plus className="inline-icon"/> button.
+ใช้ปุ่ม <Plus className="inline-icon"/> เพื่อเพิ่มเลเยอร์ใหม่
 
-To delete the selected layer, use the <Trash className="inline-icon"/> button.
+ใช้ปุ่ม <Trash className="inline-icon"/> เพื่อลบเลเยอร์ที่เลือก
 
-To reorder the layers, use the <ArrowLeft className="inline-icon"/> and <ArrowRight className="inline-icon"/> buttons. Layers are drawn from left to right, so layers on the right will appear on top of layers on the left.
+ใช้ปุ่ม <ArrowLeft className="inline-icon"/> และ <ArrowRight className="inline-icon"/> เพื่อจัดเรียงเลเยอร์ใหม่ แอปวาดเลเยอร์จากซ้ายไปขวา เลเยอร์ทางขวาจึงอยู่เหนือเลเยอร์ทางซ้าย
 
-## Background Layer Types
+## ประเภทเลเยอร์พื้นหลัง
 
-There are two types of background layers: Patterns and Images/SVGs.
+เลเยอร์พื้นหลังมีสองประเภท ได้แก่ ลวดลายและรูปภาพ/SVG
 
-### Pattern Layers \{#pattern-layers\}
+### เลเยอร์ลวดลาย \{#pattern-layers\}
 
-There are many different pattern templates available that you can choose from. After selecting a pattern template, you can configure the following:
+มีแม่แบบลวดลายหลากหลายให้เลือก เมื่อเลือกแม่แบบลวดลายแล้ว คุณตั้งค่าได้ดังนี้
 
 #### พื้นหลัง
 
-- Color - The color of the background of the pattern.
-- Alpha - The alpha/opacity of the background of the pattern.
+- สี - สีพื้นหลังของลวดลาย
+- อัลฟา - ค่าอัลฟา/ความทึบของพื้นหลังลวดลาย
 
-#### Horizontal / Vertical
+#### แนวนอน / แนวตั้ง
 
-These sections allow you to configure the appearance of grid lines.
+ส่วนเหล่านี้ใช้ตั้งค่าลักษณะของเส้นตาราง
 
-- Color - The color of the grid lines.
-- Alpha - The alpha/opacity of the grid lines.
-- Width - The distance between grid lines.
-- Count - The number of grid lines in a group. To prevent grouping, use `1`.
-- Space - The distance between each group of grid lines.
-- Stroke Width - The thickness/weight of the grid lines.
+- สี - สีเส้นตาราง
+- อัลฟา - ค่าอัลฟา/ความทึบของเส้นตาราง
+- ความกว้าง - ระยะห่างระหว่างเส้นตาราง
+- จำนวน - จำนวนเส้นตารางในแต่ละกลุ่ม หากไม่ต้องการจัดกลุ่ม ให้ใช้ `1`
+- ช่องว่าง - ระยะห่างระหว่างกลุ่มเส้นตาราง
+- ความกว้างเส้น - ความหนาของเส้นตาราง
 
-For example, to create sheet music staffs, you can use the following configuration:
+ตัวอย่างเช่น หากต้องการสร้างบรรทัดห้าเส้นสำหรับเขียนโน้ตดนตรี ให้ตั้งค่าดังนี้
 `Width: 40`, `Count: 5`, `Space: 80`
 
-### Image & SVG Layers
+### เลเยอร์รูปภาพและ SVG
 
-These background layer types allow you to upload an image and use it as background for the page. Images will be tiled on the canvas, and you can configure the scale of the image to make the tiles larger or smaller. To place an image as a movable canvas element instead, see [Importing](../importing/).
+เลเยอร์พื้นหลังประเภทนี้ให้คุณอัปโหลดรูปภาพเพื่อใช้เป็นพื้นหลังของหน้า แอปจะวางภาพซ้ำเรียงกันบนผืนผ้าใบ โดยคุณปรับอัตราขยายของภาพให้แต่ละช่องใหญ่ขึ้นหรือเล็กลงได้ หากต้องการวางภาพเป็นองค์ประกอบที่ย้ายได้บนผืนผ้าใบ ให้ดู[การนำเข้า](../importing/)

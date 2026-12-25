@@ -1,29 +1,29 @@
 ---
-title: Utilities
+title: Apuohjelmat
 ---
 
-Open the document settings with the wrench button beside the toolbar. The Utilities panel contains **File**, **Toolbars**, and **Camera** tabs.
+Avaa asiakirjan asetukset työkalupalkin vieressä olevalla jakoavainpainikkeella. Apuohjelmat-paneelissa on välilehdet **Tiedosto**, **Työkalupalkit** ja **Kamera**.
 
 :::note
 
-Canvas controls are documented separately:
+Piirtoalueen säätimet kuvataan erikseen:
 
-- [Background](/docs/v2/background)
-- [Grid](/docs/v2/tools/grid)
-- [Ruler](/docs/v2/tools/ruler)
+- [Tausta](/docs/v2/background)
+- [Ruudukko](/docs/v2/tools/grid)
+- [Viivain](/docs/v2/tools/ruler)
 
 :::
 
 ## Tiedosto
 
-Use **Description** to add a short summary of the document. The **Capture thumbnail** row takes a preview from the current viewport for the file browser. Its crop button opens a dialog for choosing the thumbnail region more precisely.
+Lisää asiakirjaan lyhyt yhteenveto kohdassa **Kuvaus**. Rivillä **Tallenna pikkukuva** voit luoda nykyisestä näkymästä esikatselukuvan tiedostoselainta varten. Rivin rajauspainike avaa ikkunan, jossa voit valita pikkukuvan alueen tarkemmin.
 
-The encryption row shows whether the document is encrypted. Select **Encrypt** to set a password, or **Unencrypt** to remove encryption after confirming the action. Keep the password available when you need to open the encrypted file again.
+Salausrivi näyttää, onko asiakirja salattu. Aseta salasana valitsemalla **Salaa** tai poista salaus valitsemalla **Poista salaus** ja vahvistamalla toiminto. Pidä salasana tallessa, jotta voit avata salatun tiedoston uudelleen.
 
-## Toolbars {#toolbars}
+## Työkalupalkit {#toolbars}
 
-This tab lists toolbar layouts stored in your packs. Search or filter by pack, then select a layout to replace the document's current tools. If the current toolbar differs from every saved layout, it appears as **Custom**. Select **Custom** to save that arrangement into a pack for reuse. You can also [add and reorder individual tools](../intro/#customizing-the-toolbar) without saving a layout.
+Tällä välilehdellä näkyvät paketteihisi tallennetut työkalupalkkien asettelut. Hae tai suodata paketin mukaan ja korvaa asiakirjan nykyiset työkalut valitsemalla asettelu. Jos nykyinen työkalupalkki poikkeaa kaikista tallennetuista asetteluista, sen nimenä näkyy **Mukautettu**. Tallenna asettelu pakettiin myöhempää käyttöä varten valitsemalla **Mukautettu**. Voit myös [lisätä ja järjestää yksittäisiä työkaluja](../intro/#customizing-the-toolbar) tallentamatta asettelua.
 
-## Camera {#camera}
+## Kamera {#camera}
 
-Use **Position** to jump to canvas coordinates, **Zoom** to set the view scale, and **Rotation** to turn the view by a precise angle. These change the camera view, not the position or rotation of the elements on the canvas. Save a view you want to revisit as a [waypoint](../waypoints/).
+Kohdassa **Sijainti** voit siirtyä piirtoalueen koordinaatteihin, kohdassa **Zoomaus** määrittää näkymän mittakaavan ja kohdassa **Kierto** kiertää näkymää tarkasti haluamasi kulman verran. Nämä asetukset muuttavat kameranäkymää. Piirtoalueen elementtien sijainti ja kierto säilyvät ennallaan. Tallenna näkymä [reittipisteeksi](../waypoints/), jos haluat palata siihen myöhemmin.

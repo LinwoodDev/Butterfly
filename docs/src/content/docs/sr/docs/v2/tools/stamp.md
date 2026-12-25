@@ -1,12 +1,12 @@
 ---
-title: Stamp tool
+title: Alat «Pečat»
 ---
 
-The stamp tool allows you to add components to your canvas.
-Use an existing [pack](../../pack/) or create one with a reusable [component](../../pack/#components).
+Alat Pečat omogućava dodavanje komponenti na platno.
+Koristite postojeći [paket](../../pack/) ili napravite novi sa [komponentom](../../pack/#components) za višekratnu upotrebu.
 
-## Configuration
+## Podešavanja
 
-| Property  | Default | Opis                                                                                                                                            |
-| --------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Component | Ništa   | The selected component from a pack to place on the canvas. You can clear the selection in the properties panel. |
+| Svojstvo   | Podrazumevano | Opis                                                                                                                                     |
+| ---------- | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Komponenta | Ništa         | Komponenta izabrana iz paketa za postavljanje na platno. Izbor možete poništiti na panelu sa svojstvima. |

@@ -1,35 +1,35 @@
 ---
-title: Table tool
+title: 표
 ---
 
-Use the Table tool to add a grid of cells to the canvas. Add it from **Add → Surfaces**, select it, then tap or click an empty spot to create a table. The default table has three rows and three columns. Its initial size follows the row and column count unless you set a fixed width or height in the tool properties.
+표 도구로 캔버스에 셀로 구성된 격자를 추가할 수 있습니다. **추가 → 표면**에서 표 도구를 추가하고 선택한 후 빈 곳을 누르거나 클릭하여 표를 만드세요. 기본 표는 3행 3열입니다. 도구 속성에 고정 너비나 높이를 지정하지 않으면 초기 크기는 행과 열 개수에 따라 결정됩니다.
 
-## Configure the tool
+## 도구 설정
 
-Select the Table tool again to open its properties. You can set the number of rows and columns, width and height, border color, stroke width and style, fill color, and whether its appearance depends on zoom. Use the [color picker](../../colors/) for border and fill colors. These settings apply to tables you create with that tool.
+표 도구를 다시 선택하여 속성을 여세요. 행 및 열 개수, 너비와 높이, 테두리 색상, 선 굵기 및 스타일, 채우기 색상, 확대/축소에 따라 모양을 변경할지 여부를 설정할 수 있습니다. 테두리와 채우기 색상은 [색상 선택기](../../colors/)로 지정하세요. 이 설정은 해당 도구로 만드는 표에 적용됩니다.
 
-## Edit an existing table
+## 기존 표 편집
 
-- Select a cell with the Table tool. Drag across cells to select a range.
-- Open a cell's context menu to insert a row above or below it, insert a column before or after it, or delete its row or column. A table must retain at least one row and one column.
-- Open **Properties** from the context menu to change the selected cell's fill, borders, row height, or column width. Changes to row height and column width affect the corresponding row or column.
-- Select a border line to edit the full line. Select the same line again to target one border segment. Open **Properties** to change its color, width, or stroke style.
-- Drag an internal border to resize adjacent rows or columns.
+- 표 도구로 셀을 선택하세요. 여러 셀에 걸쳐 드래그하여 범위를 선택하세요.
+- 셀의 상황에 맞는 메뉴를 열어 위나 아래에 행을 삽입하고 앞이나 뒤에 열을 삽입하거나 해당 셀의 행 또는 열을 삭제할 수 있습니다. 표에는 행과 열이 하나 이상씩 남아 있어야 합니다.
+- 선택한 셀의 채우기, 테두리, 행 높이 또는 열 너비를 변경하려면 상황에 맞는 메뉴에서 **속성**을 여세요. 행 높이나 열 너비를 변경하면 해당 행이나 열 전체에 적용됩니다.
+- 테두리 선을 선택하면 선 전체를 편집할 수 있습니다. 같은 선을 다시 선택하면 테두리의 한 구간만 선택됩니다. 색상, 굵기, 선 스타일을 변경하려면 **속성**을 여세요.
+- 안쪽 테두리를 드래그하여 인접한 행이나 열의 크기를 조절하세요.
 
-To change the whole table, select the table element and use its properties to change the row and column counts, border, and fill. Use the [Select tool](../select/) for moving or arranging the table with other canvas elements.
+표 전체를 변경하려면 표 요소를 선택하고 속성에서 행과 열 개수, 테두리, 채우기를 변경하세요. 표를 다른 캔버스 요소와 함께 이동하거나 정렬하려면 [선택 도구](../select/)를 사용하세요.
 
-The Table tool creates a visual grid. It does not provide spreadsheet formulas or text editing inside cells; add [labels](../label/) separately if you need text over a table.
+표 도구는 시각적 격자를 만듭니다. 스프레드시트 수식이나 셀 안에서의 텍스트 편집은 지원하지 않습니다. 표 위에 텍스트가 필요하면 [레이블](../label/)을 별도로 추가하세요.
 
-## Configuration
+## 설정
 
-These settings apply to new tables. Select an existing table to edit that element's properties.
+이 설정은 새 표에 적용됩니다. 기존 표의 속성을 편집하려면 해당 표를 선택하세요.
 
-| Property  | Default               | 설명                                                                                                                                  |
-| --------- | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Rows      | 3                     | Initial number of rows.                                                                                             |
-| Columns   | 3                     | Initial number of columns.                                                                                          |
-| 너비        | 0                     | Fixed table width; `0` uses the default width based on the columns.                                                 |
-| 높이        | 0                     | Fixed table height; `0` uses the default height based on the rows.                                                  |
-| Border    | Black, solid, width 1 | Color, width, and stroke style of table borders. Non-solid styles also expose dash and gap lengths. |
-| 채우기       | Transparent           | Table background color and alpha.                                                                                   |
-| 확대/축소에 따라 | Off                   | Changes table creation size based on the zoom level.                                                                |
+| 속성        | 기본값           | 설명                                                                                              |
+| --------- | ------------- | ----------------------------------------------------------------------------------------------- |
+| 행         | 3             | 초기 행 개수입니다.                                                                     |
+| 열         | 3             | 초기 열 개수입니다.                                                                     |
+| 너비        | 0             | 표의 고정 너비입니다. `0`이면 열 개수에 따른 기본 너비를 사용합니다.                       |
+| 높이        | 0             | 표의 고정 높이입니다. `0`이면 행 개수에 따른 기본 높이를 사용합니다.                       |
+| 테두리       | 검은색, 실선, 굵기 1 | 표 테두리의 색상, 굵기 및 선 스타일입니다. 실선 이외의 스타일에서는 대시와 간격의 길이도 설정할 수 있습니다. |
+| 채우기       | 투명            | 표의 배경색 및 알파값입니다.                                                                |
+| 확대/축소에 따라 | 끄기            | 확대/축소 배율에 따라 새로 만드는 표의 크기를 변경합니다.                                               |

@@ -1,23 +1,23 @@
 ---
-title: Ruler tool
+title: Χάρακας
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 Εργαλείο με διακόπτη]
 
-This is a special tool.
-You can't select it and it gets toggled if you click on it.
+Είναι ειδικό εργαλείο.
+Δεν μπορείτε να το επιλέξετε. Με κλικ το ενεργοποιείτε ή το απενεργοποιείτε.
 
 :::
 
-Click the Ruler tool to show a ruler over the canvas; click it again to hide it. When the pointer is over the ruler, drawing input snaps to the nearer ruler edge. This makes it easier to draw a straight line with another drawing tool.
+Κάντε κλικ στον χάρακα για να εμφανιστεί στον καμβά και ξανά για να κρυφτεί. Όταν ο δείκτης βρίσκεται πάνω στον χάρακα, η γραμμή προσκολλάται στην πλησιέστερη ακμή. Έτσι σχεδιάζετε πιο εύκολα μια ευθεία με άλλο εργαλείο σχεδίασης.
 
-Drag the ruler to move it. Rotate it with a touch gesture or with the secondary mouse button while dragging. The angle control in the ruler's properties lets you enter an exact rotation. Rotation snaps near quarter turns to help align the ruler horizontally or vertically.
+Σύρετε τον χάρακα για να τον μετακινήσετε. Περιστρέψτε τον με χειρονομία αφής ή σύροντας με το δευτερεύον κουμπί του ποντικιού. Στις ιδιότητες του χάρακα μπορείτε να ορίσετε την ακριβή γωνία περιστροφής. Κοντά σε κάθε τέταρτο της στροφής ο χάρακας ευθυγραμμίζεται οριζόντια ή κατακόρυφα.
 
 ## Διαμόρφωση
 
-| Ιδιότητα  | Προεπιλογή       | Περιγραφή                                                                 |
-| --------- | ---------------- | ------------------------------------------------------------------------- |
-| Μέγεθος   | 100              | The ruler's height.                                       |
-| Φόντο     | Δεν έχει οριστεί | Fill color of the ruler; uses the theme when unset.       |
-| Προσκήνιο | Δεν έχει οριστεί | Color of the ruler marks; chosen for contrast when unset. |
-| Γωνία     | 0°               | Runtime angle control shown while the ruler is active.    |
+| Ιδιότητα  | Προεπιλογή       | Περιγραφή                                                                                                         |
+| --------- | ---------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Μέγεθος   | 100              | Το ύψος του χάρακα.                                                                               |
+| Φόντο     | Δεν έχει οριστεί | Χρώμα γεμίσματος του χάρακα. Από προεπιλογή χρησιμοποιείται το χρώμα του θέματος. |
+| Προσκήνιο | Δεν έχει οριστεί | Χρώμα των χαράξεων. Από προεπιλογή επιλέγεται χρώμα με αντίθεση.                  |
+| Γωνία     | 0°               | Η ρύθμιση γωνίας εμφανίζεται όταν ο χάρακας είναι ενεργός.                                        |

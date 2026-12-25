@@ -1,14 +1,14 @@
 ---
-title: Migrating
+title: Prelazak na novu verziju
 ---
 
-This page lists breaking changes that may affect you when updating to newer versions.
+Ova stranica navodi promene koje narušavaju kompatibilnost i mogu uticati na vas pri prelasku na novije verzije.
 
-## Version 2.0 (File Version 7) {#7}
+## Verzija 2.0 (verzija datoteke 7) {#7}
 
-The eraser layer has been removed. Upon updating to version 2.0, the eraser layer will be removed automatically.
+Sloj gumice je uklonjen. Pri ažuriranju na verziju 2.0 sloj gumice biće automatski uklonjen.
 
-## Older versions
+## Starije verzije
 
-All migrations for earlier versions will be done automatically.
-The migration code can be found [here](https://github.com/LinwoodDev/Butterfly/blob/95825da4ebbf9ded392c863da577666dbcdda45c/app/lib/models/converter.dart#L17).
+Sve migracije iz ranijih verzija obaviće se automatski.
+Kôd za migraciju možete pronaći [ovde](https://github.com/LinwoodDev/Butterfly/blob/95825da4ebbf9ded392c863da577666dbcdda45c/app/lib/models/converter.dart#L17).

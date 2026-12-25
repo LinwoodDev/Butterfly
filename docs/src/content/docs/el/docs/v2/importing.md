@@ -1,26 +1,26 @@
 ---
-title: Importing
+title: Εισαγωγή
 ---
 
-Butterfly can bring documents and media into an open note. Open **Add** in the document toolbar and choose an item in the **Import** section. The available entries depend on your device; the file picker can offer more formats than the quick entries shown in the catalog.
+Το Butterfly μπορεί να εισαγάγει έγγραφα και πολυμέσα σε μια ανοιχτή σημείωση. Ανοίξτε την **Προσθήκη** στη γραμμή εργαλείων του εγγράφου και επιλέξτε ένα στοιχείο στην ενότητα **Εισαγωγή**. Οι διαθέσιμες επιλογές εξαρτώνται από τη συσκευή σας. Ο επιλογέας αρχείων μπορεί να προσφέρει περισσότερες μορφές από τις γρήγορες επιλογές του καταλόγου.
 
-## Choose a source
+## Επιλογή πηγής
 
-- **File** opens the file picker for supported documents and media. You can select multiple images and import them together.
-- **OneNote** selects a `.one` section or `.onepkg` notebook package. See the [OneNote guide](../onenote/) for export steps and conversion limits.
-- **Camera** captures an image on devices that provide a camera.
+- Η επιλογή **Αρχείο** ανοίγει τον επιλογέα αρχείων για υποστηριζόμενα έγγραφα και πολυμέσα. Μπορείτε να επιλέξετε πολλές εικόνες και να τις εισαγάγετε μαζί.
+- Η επιλογή **OneNote** επιτρέπει την επιλογή μιας ενότητας `.one` ή ενός πακέτου σημειωματάριου `.onepkg`. Δείτε τον [οδηγό OneNote](../onenote/) για τα βήματα εξαγωγής και τους περιορισμούς μετατροπής.
+- Η **Κάμερα** καταγράφει μια εικόνα σε συσκευές που διαθέτουν κάμερα.
 
-The import workflow also supports Butterfly notes (`.bfly` and `.tbfly`), Xournal++ (`.xopp`), Markdown, images, SVG, and PDF. The [storage guide](../storage/#supported-file-types) explains the two Butterfly note formats.
+Η εισαγωγή υποστηρίζει επίσης σημειώσεις Butterfly (`.bfly` και `.tbfly`), Xournal++ (`.xopp`), Markdown, εικόνες, SVG και PDF. Ο [οδηγός αποθήκευσης](../storage/#supported-file-types) εξηγεί τις δύο μορφές σημειώσεων του Butterfly.
 
-## Place content on the canvas
+## Τοποθέτηση περιεχομένου στον καμβά
 
-1. Open the note where you want the content.
-2. Choose **Add → Import**, then select a source and file.
-3. Follow the import dialog. Some formats have additional options before you confirm.
-4. Place or adjust the imported content on the canvas as needed.
+1. Ανοίξτε τη σημείωση στην οποία θέλετε να προσθέσετε το περιεχόμενο.
+2. Επιλέξτε **Προσθήκη → Εισαγωγή** και στη συνέχεια επιλέξτε πηγή και αρχείο.
+3. Ακολουθήστε τις οδηγίες στο παράθυρο εισαγωγής. Ορισμένες μορφές παρέχουν πρόσθετες επιλογές πριν από την επιβεβαίωση.
+4. Τοποθετήστε ή προσαρμόστε το εισαγόμενο περιεχόμενο στον καμβά όπως χρειάζεται.
 
-For repeated imports of the same type, use the pin button beside an import entry in **Add**. The resulting toolbar tool starts that import when used on the canvas, at the position you choose. You can change its import type from the tool properties.
+Για επαναλαμβανόμενες εισαγωγές του ίδιου τύπου, πατήστε το κουμπί καρφιτσώματος δίπλα σε μια επιλογή εισαγωγής στην **Προσθήκη**. Το εργαλείο που προστίθεται στη γραμμή εργαλείων ξεκινά αυτή την εισαγωγή στο σημείο του καμβά όπου θα το χρησιμοποιήσετε. Μπορείτε να αλλάξετε τον τύπο εισαγωγής από τις ιδιότητες του εργαλείου.
 
-When selecting multiple images through **File** or an image import tool, Butterfly arranges them vertically in selection order. Place the group on the canvas in one step; each image remains separately editable afterward.
+Όταν επιλέγετε πολλές εικόνες από το **Αρχείο** ή από ένα εργαλείο εισαγωγής εικόνων, το Butterfly τις τοποθετεί κατακόρυφα με τη σειρά που τις επιλέξατε. Τοποθετήστε την ομάδα στον καμβά με μία κίνηση. Στη συνέχεια μπορείτε να επεξεργαστείτε κάθε εικόνα χωριστά.
 
-An imported SVG is placed as an image rather than being converted into separate editable Butterfly shapes. If you need to keep editing the original Butterfly note, import or open a `.bfly` or `.tbfly` file instead. To produce files for another app, see [Exporting](../exporting/).
+Ένα εισαγόμενο SVG τοποθετείται ως εικόνα χωρίς να μετατρέπεται σε ξεχωριστά επεξεργάσιμα σχήματα Butterfly. Αν θέλετε να συνεχίσετε να επεξεργάζεστε την αρχική σημείωση Butterfly, εισαγάγετε ή ανοίξτε αρχείο `.bfly` ή `.tbfly`. Για να δημιουργήσετε αρχεία για άλλη εφαρμογή, δείτε την [Εξαγωγή](../exporting/).

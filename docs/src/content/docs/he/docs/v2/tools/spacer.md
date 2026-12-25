@@ -1,11 +1,11 @@
 ---
-title: Spacer tool
+title: כלי «מרווח»
 ---
 
-With this tool you can add space between elements by dragging where you want to add space. Note that [Areas](../../areas) are not affected by this tool. Only their content is.
+כלי זה מאפשר להוסיף רווח בין רכיבים בגרירה במקום שבו תרצו להוסיף רווח. שימו לב שהכלי אינו משפיע על ה[אזורים](../../areas) עצמם. הוא משפיע רק על התוכן שלהם.
 
-## Configuration
+## הגדרות
 
-| Property  | Default | תיאור                                                                          |
-| --------- | ------- | ------------------------------------------------------------------------------ |
-| Direction | אופקי   | Choose whether the tool adds space horizontally or vertically. |
+| מאפיין | ברירת מחדל | תיאור                                                  |
+| ------ | ---------- | ------------------------------------------------------ |
+| כיוון  | אופקי      | בחרו אם הכלי יוסיף רווח אופקי או אנכי. |

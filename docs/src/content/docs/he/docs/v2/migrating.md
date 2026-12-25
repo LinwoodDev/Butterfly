@@ -1,14 +1,14 @@
 ---
-title: Migrating
+title: מעבר בין גרסאות
 ---
 
-This page lists breaking changes that may affect you when updating to newer versions.
+בדף זה מפורטים שינויים הפוגעים בתאימות ועשויים להשפיע עליכם בעדכון לגרסאות חדשות יותר.
 
-## Version 2.0 (File Version 7) {#7}
+## גרסה 2.0 (גרסת קובץ 7) {#7}
 
-The eraser layer has been removed. Upon updating to version 2.0, the eraser layer will be removed automatically.
+שכבת המחק הוסרה. בעדכון לגרסה 2.0 שכבת המחק תוסר אוטומטית.
 
-## Older versions
+## גרסאות קודמות
 
-All migrations for earlier versions will be done automatically.
-The migration code can be found [here](https://github.com/LinwoodDev/Butterfly/blob/95825da4ebbf9ded392c863da577666dbcdda45c/app/lib/models/converter.dart#L17).
+כל ההמרות מגרסאות קודמות יתבצעו אוטומטית.
+את קוד ההמרה תמצאו [כאן](https://github.com/LinwoodDev/Butterfly/blob/95825da4ebbf9ded392c863da577666dbcdda45c/app/lib/models/converter.dart#L17).

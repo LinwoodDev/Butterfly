@@ -1,32 +1,32 @@
 ---
-title: Area tool
+title: Eina «Àrea»
 ---
 
-The area tool allows you to create, edit and remove areas.
+L’eina Àrea et permet crear, editar i suprimir àrees.
 
-For an overview of how areas work, see [Areas](../../areas).
+Per saber com funcionen les àrees, consulta [Àrees](../../areas).
 
 ## Accions
 
-|        Ratolí       |     Tacte    |       Action      |
-| :-----------------: | :----------: | :---------------: |
-| Left click and drag | Tap and drag | Create a new area |
-|     Middle click    |  Two fingers |    Move canvas    |
-|     Right click     |   Long tap   |     Edit area     |
+|             Ratolí            |       Tacte      |     Acció     |
+| :---------------------------: | :--------------: | :-----------: |
+| Clic esquerre i arrossegament | Toca i arrossega | Crea una àrea |
+|          Clic central         |     Dos dits     |  Mou el llenç |
+|           Clic dret           |     Toc llarg    |  Edita l’àrea |
 
-## Configuration {#configuration}
+## Configuració {#configuration}
 
-|          Property |    Default   | Descripció                                                                                                                                                                                                                                                                                                                                                                                                       |
-| ----------------: | :----------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|        Demana nom |     false    | Whether a name prompt will appear before creation.                                                                                                                                                                                                                                                                                                                                               |
-|             Color | No establert | Optional color used to display the area.                                                                                                                                                                                                                                                                                                                                                         |
-|       Predefinits |     none     | Size and aspect ratio presets in the area size controls.                                                                                                                                                                                                                                                                                                                                         |
-|           Amplada |      `0`     | The fixed width for new areas. If set to `0`, this setting will be ignored.                                                                                                                                                                                                                                                                                                      |
-|            Alçada |      `0`     | The fixed height for new areas. If set to `0`, this setting will be ignored.                                                                                                                                                                                                                                                                                                     |
-| Relació d'aspecte |      `0`     | The fixed aspect ratio for new areas. Select a preset from the segmented control or enter a custom value in the input field. An aspect ratio is defined as width / height, so values less than `1` will be taller than they are wide, and values greater than `1` will be wider than they are tall. If set to `0`, this setting will be ignored. |
+|          Propietat |  Per defecte | Descripció                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| -----------------: | :----------: | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|         Demana nom |     false    | Indica si es demana un nom abans de crear l’àrea.                                                                                                                                                                                                                                                                                                                                                                   |
+|              Color | No establert | Color opcional amb què es mostra l’àrea.                                                                                                                                                                                                                                                                                                                                                                            |
+| Valors predefinits |      cap     | Mides i proporcions predefinides als controls de mida de l’àrea.                                                                                                                                                                                                                                                                                                                                                    |
+|            Amplada |      `0`     | L’amplada fixa de les àrees noves. Si el valor és `0`, s’ignora aquest ajust.                                                                                                                                                                                                                                                                                                                       |
+|             Alçada |      `0`     | L’alçada fixa de les àrees noves. Si el valor és `0`, s’ignora aquest ajust.                                                                                                                                                                                                                                                                                                                        |
+|  Relació d'aspecte |      `0`     | La proporció fixa de les àrees noves. Tria un valor predefinit al control segmentat o introdueix un valor personalitzat al camp. La proporció es calcula dividint l’amplada per l’alçada. Amb valors inferiors a `1`, l’àrea és més alta que ampla i, amb valors superiors a `1`, és més ampla que alta. Si el valor és `0`, s’ignora aquest ajust. |
 
-There are three aspect ratio presets:
+Hi ha tres proporcions predefinides:
 
-- Square (1:1)
-- Page portrait (1/sqrt(2)) - This is the default aspect ratio of an A4 page in portrait mode.
-- Page landscape (sqrt(2)) - This is the default aspect ratio of an A4 page in landscape mode.
+- Quadrat (1:1)
+- Pàgina vertical (1/sqrt(2)) - Proporció predeterminada d’una pàgina A4 en vertical.
+- Pàgina horitzontal (sqrt(2)) - Proporció predeterminada d’una pàgina A4 en horitzontal.

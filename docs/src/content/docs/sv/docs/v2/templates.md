@@ -2,31 +2,31 @@
 title: Mallar
 ---
 
-In Butterfly, templates are a helpful way to make a document a starting point for quick use.
+Med mallar i Butterfly kan du snabbt använda ett dokument som utgångspunkt för nya dokument.
 
-For example, if you like having a [highlighter](../tools/pen/) and a dotted [background](../background/) when taking notes, you can use templates to quickly apply the tools you need and the specific background you like.
+Om du till exempel gillar att anteckna med [överstrykningspenna](../tools/pen/) på en prickig [bakgrund](../background/) kan du använda en mall för att snabbt få rätt verktyg och bakgrund.
 
-## What do templates store?
+## Vad sparas i mallarna?
 
-Templates are basically documents that you use as a starting point.
+En mall är ett dokument som du använder som utgångspunkt.
 
-They store everything a normal document does, including:
+Mallar sparar allt som vanliga dokument innehåller, bland annat följande.
 
-- [Tools](../tools/)
-- Document Content like pictures, drawings, strokes, etc.
-- The settings for each tool
-- [Layers](../layers/)
-- [Areas](../areas/)
-- [Pages](../pages/)
+- [Verktyg](../tools/)
+- Dokumentets innehåll, till exempel bilder, teckningar och penndrag
+- Inställningarna för varje verktyg
+- [Lager](../layers/)
+- [Områden](../areas/)
+- [Sidor](../pages/)
 
-## How to make a template?
+## Hur skapar jag en mall?
 
-Make a note with the content, tools, pages, and background you want to reuse. Open the Butterfly menu, choose **Templates**, then select **Create** in the template dialog. Enter a name. The file name and directory fields are optional; use them if you want to control how the template is stored.
+Skapa en anteckning med det innehåll, de verktyg, de sidor och den bakgrund du vill återanvända. Öppna Butterfly-menyn, välj **Mallar** och sedan **Skapa** i malldialogrutan. Ange ett namn. Filnamn och katalog är valfria. Fyll i fälten om du vill välja var och under vilket namn mallen ska sparas.
 
-When creating another note, select a template from the Home view's Quickstart section or choose **Templates** from the Butterfly menu in an open document. Creating a note from a template makes a separate document, so later edits to that note do not change the template.
+När du skapar en ny anteckning kan du välja en mall under Snabbstart i startvyn eller välja **Mallar** i Butterfly-menyn i ett öppet dokument. En anteckning som skapas från en mall är ett separat dokument. Senare ändringar i anteckningen påverkar inte mallen.
 
-The template dialog can switch storage connections and export templates as packaged or raw Butterfly files. You can also select multiple user templates to export or delete them.
+I malldialogrutan kan du byta lagringsanslutning och exportera mallar som paketerade eller opaketerade Butterfly-filer. Du kan också välja flera egna mallar för att exportera eller ta bort dem.
 
-## Where can I find more templates?
+## Var hittar jag fler mallar?
 
-Export a template from the template dialog to share it as a Butterfly file. You can also share templates with the community through [Matrix or Discord](/community/).
+Exportera en mall från malldialogrutan för att dela den som en Butterfly-fil. Du kan också dela mallar med andra användare via [Matrix eller Discord](/community/).

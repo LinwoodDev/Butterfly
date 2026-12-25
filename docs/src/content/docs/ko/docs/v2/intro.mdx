@@ -1,5 +1,5 @@
 ---
-title: Introduction
+title: 소개
 ---
 
 import {
@@ -22,167 +22,167 @@ import {
 import { Tabs, TabItem } from "@astrojs/starlight/components";
 import logo from "/public/img/logo.svg";
 
-![Banner](/img/banner.png)
+![배너](/img/banner.png)
 
 ---
 
-> Welcome to Butterfly, the open-source note app.
+> 오픈 소스 노트 앱 Butterfly에 오신 것을 환영합니다.
 
-Butterfly is a note-taking app that aims for a unified experience across all platforms. It provides a simple UI with powerful customization.
+Butterfly는 모든 플랫폼에서 일관된 사용 경험을 제공하는 것을 목표로 하는 노트 앱입니다. 간편한 사용자 인터페이스와 폭넓은 사용자 지정 기능을 제공합니다.
 
-## Getting started
+## 시작하기
 
-> You can use the sidebar to navigate quickly through this wiki.
+> 사이드바에서 이 위키의 여러 페이지로 빠르게 이동할 수 있습니다.
 
-To start working on the app, you have two options:
+앱을 사용하려면 다음 두 가지 방법 중 하나를 선택하세요.
 
-1. [Download](/downloads) the app version that is appropriate for your platform. Butterfly can run on most mobile, desktop, and web platforms.
-2. Use the [web version](https://web.butterfly.linwood.dev) if you cannot find your platform or if you don't want to install the app. See [here](../storage#web) for information about file storage on the web version.
+1. 플랫폼에 맞는 앱 버전을 [다운로드](/downloads)하세요. Butterfly는 대부분의 모바일, 데스크톱 및 웹 플랫폼에서 실행됩니다.
+2. 사용 중인 플랫폼이 목록에 없거나 앱을 설치하고 싶지 않다면 [웹 버전](https://web.butterfly.linwood.dev)을 사용하세요. 웹 버전의 파일 저장에 관한 내용은 [여기](../storage#web)를 참고하세요.
 
-> Once you open the app, continue reading.
+> 앱을 연 다음 계속 읽어 주세요.
 
-## The Home View
+## 홈 화면
 
-<Tabs syncKey="platform">
+<Tabs syncKey="플랫폼">
   <TabItem label="데스크톱">
 
-    ![Welcome screen](@assets/img/main.png)
-    The top of the screen holds the update banner, a link to this documentation, and the <Gear className="inline-icon" /> Settings button. Finally, to the right of the <Gear className="inline-icon" /> Settings button, you have a drop-down menu for controlling when the update banner will appear (always/never/on updates).
+    ![시작 화면](@assets/img/main.png)
+    화면 위쪽에는 업데이트 배너, 이 문서로 연결되는 링크, <Gear className="inline-icon" /> 설정 버튼이 있습니다. 마지막으로 <Gear className="inline-icon" /> 설정 버튼 오른쪽에는 업데이트 배너를 표시할 시점(항상/표시 안 함/업데이트가 있을 때)을 지정하는 드롭다운 메뉴가 있습니다.
 
-    The Files section is the main area to the left. Here, you can do the following operations:
-    * Select the display type (<GridFour className="inline-icon" /> Grid or <List className="inline-icon" /> List)
-    * Select the [source storage](../storage) of the files
-    * Sort the display order of the files
-    * Add a folder, file, template, or import files by clicking the <Plus className="inline-icon" /> plus sign
-    * Switch to a different directory by typing in the <Folder className="inline-icon" /> Location field
-    * Search for files
+    왼쪽의 넓은 부분이 파일 섹션입니다. 여기에서는 다음 작업을 할 수 있습니다.
+    * 표시 방식 선택(<GridFour className="inline-icon" /> 격자 또는 <List className="inline-icon" /> 목록)
+    * 파일의 [원본 저장소](../storage) 선택
+    * 파일 표시 순서 정렬
+    * <Plus className="inline-icon" /> 더하기 기호를 클릭하여 폴더, 파일, 템플릿 추가 또는 파일 가져오기
+    * <Folder className="inline-icon" /> 위치 입력란에 경로를 입력하여 다른 디렉터리로 이동
+    * 파일 검색
 
-    Finally, to the right, you have Quickstart. It shows your favorite templates, or the built-in Light and Dark templates when you have not chosen favorites. Use its wrench button to browse and manage templates.
+    마지막으로 오른쪽에는 빠른 시작이 있습니다. 즐겨찾는 템플릿을 표시하며 즐겨찾기를 지정하지 않은 경우 기본 제공되는 밝은 템플릿과 어두운 템플릿을 표시합니다. 렌치 버튼을 눌러 템플릿을 탐색하고 관리하세요.
 
   </TabItem>
   <TabItem label="모바일">
 
-    When opening Butterfly on a mobile device, you will be presented with a screen like this:
-    ![Welcome screen first part](welcome_screen_mobile_1.png)
-    At the top of the screen you will see the release name and a link to the release notes and documentation.
+    모바일 기기에서 Butterfly를 열면 다음과 같은 화면이 표시됩니다.
+    ![시작 화면 앞부분](welcome_screen_mobile_1.png)
+    화면 위쪽에 릴리스 이름과 릴리스 노트 및 문서 링크가 표시됩니다.
 
-    Below those, you can find Quickstart with your favorite templates, or the built-in Light and Dark templates when you have not chosen favorites. Below the templates, you will see your recent files.
+    그 아래의 빠른 시작에는 즐겨찾는 템플릿이 표시됩니다. 즐겨찾기를 지정하지 않은 경우 기본 제공되는 밝은 템플릿과 어두운 템플릿이 표시됩니다. 템플릿 아래에는 최근 파일이 표시됩니다.
 
-    Clicking on the files tab at the bottom will bring you to the file list:
+    아래쪽의 파일 탭을 클릭하면 파일 목록으로 이동합니다.
     \
-    ![Welcome screen second part](welcome_screen_mobile_2.png)
-    Here, you can do the following operations:
-    * Select the display type (<GridFour className="inline-icon" /> Grid or <List className="inline-icon" /> List)
-    * Reload the file list
-    * Select the [source storage](../storage) of the files
-    * Sort the display order of the files
-    * Add a folder, file, template, or import files by clicking the <Plus className="inline-icon" /> plus sign
-    * Switch to a different directory by typing in the <Folder className="inline-icon" /> Location field
-    * Search for files
+    ![시작 화면 뒷부분](welcome_screen_mobile_2.png)
+    여기에서는 다음 작업을 할 수 있습니다.
+    * 표시 방식 선택(<GridFour className="inline-icon" /> 격자 또는 <List className="inline-icon" /> 목록)
+    * 파일 목록 새로고침
+    * 파일의 [원본 저장소](../storage) 선택
+    * 파일 표시 순서 정렬
+    * <Plus className="inline-icon" /> 더하기 기호를 클릭하여 폴더, 파일, 템플릿 추가 또는 파일 가져오기
+    * <Folder className="inline-icon" /> 위치 입력란에 경로를 입력하여 다른 디렉터리로 이동
+    * 파일 검색
 
   </TabItem>
 </Tabs>
 
-Once you open a document by selecting a template or an existing file, you will get to the **Document View**.
+템플릿이나 기존 파일을 선택하여 문서를 열면 **문서 보기**로 이동합니다.
 
-## The Document View
+## 문서 보기
 
-![Document View](@assets/img/main.png)
+![문서 보기](@assets/img/main.png)
 
-You can return from the document view to the document list with the back action of your device. As with the home view, the document display changes based on your device.
+기기의 뒤로 가기 동작으로 문서 보기에서 문서 목록으로 돌아갈 수 있습니다. 홈 화면과 마찬가지로 문서 화면도 기기에 따라 달라집니다.
 
-<Tabs syncKey="platform">
+<Tabs syncKey="플랫폼">
   <TabItem label="데스크톱">
 
-    In the top-left of the screen, you have the file bar:\
-    ![file_bar](document_view_file_bar.png)
+    화면 왼쪽 위에는 파일 표시줄이 있습니다.\
+    ![파일 표시줄](document_view_file_bar.png)
 
-    This holds, from left to right:
+    왼쪽부터 다음 항목이 있습니다.
 
-    * The <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly button, which opens the menu.
-    * The Name field, which displays the name of the note. You can rename the note by typing a new name into the field and saving the note.
-    * The <FloppyDisk className="inline-icon" /> Save button. You can enable auto-saving and optionally disable this button by going to Settings → Behaviors → Autosave.
-    * The <MagnifyingGlass className="inline-icon" /> Search button, which allows you to search for elements within the note.
+    * <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly 버튼으로 메뉴를 엽니다.
+    * 이름 입력란에는 노트 이름이 표시됩니다. 이름을 바꾸려면 이 입력란에 새 이름을 입력하고 노트를 저장하세요.
+    * <FloppyDisk className="inline-icon" /> 저장 버튼입니다. 설정 → 동작 → 자동 저장에서 자동 저장을 켜고 원하는 경우 이 버튼을 비활성화할 수 있습니다.
+    * <MagnifyingGlass className="inline-icon" /> 검색 버튼으로 노트에 있는 요소를 검색할 수 있습니다.
 
   </TabItem>
   <TabItem label="모바일">
 
-    At the top of the screen, you have the file bar:\
-    ![file_bar](document_view_file_bar.png)
+    화면 위쪽에는 파일 표시줄이 있습니다.\
+    ![파일 표시줄](document_view_file_bar.png)
 
-    This holds, from left to right:
+    왼쪽부터 다음 항목이 있습니다.
 
-    * The <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly button, which opens the menu.
-    * The Name field, which displays the name of the note. You can rename the note by typing a new name into the field and saving the note.
-    * The <FloppyDisk className="inline-icon" /> Save button. You can enable auto-saving and optionally disable this button by going to Settings → Behaviors → Autosave.
-    * The <MagnifyingGlass className="inline-icon" /> Search button, which allows you to search for elements within the note.
+    * <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly 버튼으로 메뉴를 엽니다.
+    * 이름 입력란에는 노트 이름이 표시됩니다. 이름을 바꾸려면 이 입력란에 새 이름을 입력하고 노트를 저장하세요.
+    * <FloppyDisk className="inline-icon" /> 저장 버튼입니다. 설정 → 동작 → 자동 저장에서 자동 저장을 켜고 원하는 경우 이 버튼을 비활성화할 수 있습니다.
+    * <MagnifyingGlass className="inline-icon" /> 검색 버튼으로 노트에 있는 요소를 검색할 수 있습니다.
 
   </TabItem>
 </Tabs>
 
-### The Toolbar
+### 도구 모음
 
-<Tabs syncKey="platform">
+<Tabs syncKey="플랫폼">
   <TabItem label="데스크톱">
 
-    In the top-right of the screen, you have the toolbar:\
-    ![toolbar](document_view_toolbar.png)
+    화면 오른쪽 위에는 도구 모음이 있습니다.\
+    ![도구 모음](document_view_toolbar.png)
 
-    By default, this bar has:
+    도구 모음의 기본 구성은 다음과 같습니다.
 
-    * The [<ScribbleLoop className="inline-icon" /> Lasso Select tool](../tools/select)
-    * The [<Pen className="inline-icon" /> Pen tool](../tools/pen)
-    * The [<Path className="inline-icon" /> Path Erase tool](../tools/eraser)
-    * The [<ArrowCounterClockwise className="inline-icon" /> Undo](../tools/undo) and [<ArrowClockwise className="inline-icon" /> Redo](../tools/redo) buttons
-    * The [<Hand className="inline-icon" /> Hand tool](../tools/hand).
+    * [<ScribbleLoop className="inline-icon" /> 올가미 선택 도구](../tools/select)
+    * [<Pen className="inline-icon" /> 펜 도구](../tools/pen)
+    * [<Path className="inline-icon" /> 경로 지우개 도구](../tools/eraser)
+    * [<ArrowCounterClockwise className="inline-icon" /> 실행 취소](../tools/undo) 및 [<ArrowClockwise className="inline-icon" /> 다시 실행](../tools/redo) 버튼
+    * [<Hand className="inline-icon" /> 손 도구](../tools/hand)입니다.
 
-    Then you have the <Plus className="inline-icon" /> button to add elements to the tool bar, the <Wrench className="inline-icon" /> button to configure the document, and finally the <Lock className="inline-icon" /> tool to lock the zoom and/or the position of the screen. If some of the elements on the toolbar are not visible to you, click and drag (or swipe) left or right to reveal further tools.
+    그다음에는 도구 모음에 항목을 추가하는 <Plus className="inline-icon" /> 버튼, 문서를 설정하는 <Wrench className="inline-icon" /> 버튼, 마지막으로 화면 배율과 위치 중 하나 또는 둘 다 잠그는 <Lock className="inline-icon" /> 도구가 있습니다. 도구 모음의 일부 항목이 보이지 않으면 왼쪽이나 오른쪽으로 클릭하여 드래그하거나 쓸어넘겨 다른 도구를 확인하세요.
 
   </TabItem>
   <TabItem label="모바일">
 
-    At the bottom of the screen, you have the toolbar:\
-    ![toolbar](document_view_toolbar.png)
+    화면 아래에는 도구 모음이 있습니다.\
+    ![도구 모음](document_view_toolbar.png)
 
-    By default, this bar has:
+    도구 모음의 기본 구성은 다음과 같습니다.
 
-    * The [<ScribbleLoop className="inline-icon" /> Lasso Select tool](../tools/select)
-    * The [<Pen className="inline-icon" /> Pen tool](../tools/pen)
-    * The [<Path className="inline-icon" /> Path Erase tool](../tools/eraser)
-    * The [<ArrowCounterClockwise className="inline-icon" /> Undo](../tools/undo) and [<ArrowClockwise className="inline-icon" /> Redo](../tools/redo) buttons
-    * The [<Hand className="inline-icon" /> Hand tool](../tools/hand).
+    * [<ScribbleLoop className="inline-icon" /> 올가미 선택 도구](../tools/select)
+    * [<Pen className="inline-icon" /> 펜 도구](../tools/pen)
+    * [<Path className="inline-icon" /> 경로 지우개 도구](../tools/eraser)
+    * [<ArrowCounterClockwise className="inline-icon" /> 실행 취소](../tools/undo) 및 [<ArrowClockwise className="inline-icon" /> 다시 실행](../tools/redo) 버튼
+    * [<Hand className="inline-icon" /> 손 도구](../tools/hand)입니다.
 
-    Then you have the <Plus className="inline-icon" /> button to add elements to the tool bar, the <Wrench className="inline-icon" /> button to configure the document, and finally the <Lock className="inline-icon" /> tool to lock the zoom and/or the position of the screen. If some of the elements on the toolbar are not visible to you, swipe left or right to reveal further tools.
+    그다음에는 도구 모음에 항목을 추가하는 <Plus className="inline-icon" /> 버튼, 문서를 설정하는 <Wrench className="inline-icon" /> 버튼, 마지막으로 화면 배율과 위치 중 하나 또는 둘 다 잠그는 <Lock className="inline-icon" /> 도구가 있습니다. 도구 모음의 일부 항목이 보이지 않으면 왼쪽이나 오른쪽으로 쓸어넘겨 다른 도구를 확인하세요.
 
   </TabItem>
 </Tabs>
 
-#### Customizing the Toolbar \{#customizing-the-toolbar}
+#### 도구 모음 사용자 지정 \{#customizing-the-toolbar\}
 
-<Tabs syncKey="platform">
+<Tabs syncKey="플랫폼">
   <TabItem label="데스크톱">
 
-    To add more tools to the toolbar, click the <Plus className="inline-icon" /> Add button. In the Add menu, you can use the search bar or filters to find the tool you are looking for. For more information, see [Add](../add).
+    도구 모음에 도구를 더 추가하려면 <Plus className="inline-icon" /> 추가 버튼을 클릭하세요. 추가 메뉴에서 검색창이나 필터를 사용하여 원하는 도구를 찾을 수 있습니다. 자세한 내용은 [추가](../add)를 참고하세요.
 
-    To reorder the tools on your toolbar, first select a tool and then click-and-drag it to a new position. Some input methods have shortcuts to quickly switch to tools based on their position on the toolbar, which can be [configured](../shortcuts#tool-activators).
+    도구 모음의 순서를 바꾸려면 도구를 선택한 뒤 클릭하여 원하는 위치로 드래그하세요. 일부 입력 방식에서는 도구 모음의 위치에 따라 도구를 빠르게 전환하는 단축키를 [설정](../shortcuts#tool-activators)할 수 있습니다.
 
-    Many tools have a configuration menu, which allows you to change settings about how the tool behaves. To open this menu, first select a tool in the toolbar and then click it again.
+    많은 도구에는 작동 방식을 변경할 수 있는 설정 메뉴가 있습니다. 메뉴를 열려면 도구 모음에서 도구를 선택한 뒤 다시 클릭하세요.
 
   </TabItem>
   <TabItem label="모바일">
 
-    To add more tools to the toolbar, tap the <Plus className="inline-icon" /> Add button. In the Add menu, you can use the search bar or filters to find the tool you are looking for. For more information, see [Add](../add).
+    도구 모음에 도구를 더 추가하려면 <Plus className="inline-icon" /> 추가 버튼을 누르세요. 추가 메뉴에서 검색창이나 필터를 사용하여 원하는 도구를 찾을 수 있습니다. 자세한 내용은 [추가](../add)를 참고하세요.
 
-    To reorder the tools on your toolbar, first select a tool and then long-tap and drag it to a new position. Some input methods have shortcuts to quickly switch to tools based on their position on the toolbar, which can be [configured](../shortcuts#tool-activators).
+    도구 모음의 순서를 바꾸려면 도구를 선택한 뒤 길게 눌러 원하는 위치로 드래그하세요. 일부 입력 방식에서는 도구 모음의 위치에 따라 도구를 빠르게 전환하는 단축키를 [설정](../shortcuts#tool-activators)할 수 있습니다.
 
-    Many tools have a configuration menu, which allows you to change settings about how the tool behaves. To open this menu, first select a tool in the toolbar and then tap it again.
+    많은 도구에는 작동 방식을 변경할 수 있는 설정 메뉴가 있습니다. 메뉴를 열려면 도구 모음에서 도구를 선택한 뒤 다시 누르세요.
 
   </TabItem>
 </Tabs>
 
-## What to do next
+## 다음 단계
 
-* [Add tools and imports](../add/) to customize the toolbar.
-* [Import a document or image](../importing/) into your note.
-* [Organize pages](../pages/) or create [areas](../areas/) within a page.
-* [Export your work](../exporting/) as a Butterfly file, image, SVG, PDF, or Xournal++ file.
+* [도구와 가져오기 항목을 추가](../add/)하여 도구 모음을 원하는 대로 구성하세요.
+* 노트에 [문서나 이미지를 가져오세요](../importing/).
+* [페이지를 정리](../pages/)하거나 페이지 안에 [영역](../areas/)을 만드세요.
+* Butterfly 파일, 이미지, SVG, PDF 또는 Xournal++ 파일로 [작업 결과를 내보내세요](../exporting/).

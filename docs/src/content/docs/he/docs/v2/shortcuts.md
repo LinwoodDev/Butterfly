@@ -2,210 +2,235 @@
 title: קיצורי דרך
 ---
 
-Shortcuts are a way to map specific inputs to an action that influences the editor.
+קיצורי דרך מאפשרים לשייך קלט מסוים לפעולה שמשפיעה על העורך.
 
-## Configure shortcuts {#configure}
+## הגדרת קיצורי דרך {#configure}
 
-To begin, go to `Settings` → `Inputs` and then select the input method you want to configure, such
-as `Mouse`, `Touch`, `Keyboard` or `Stylus`. You will be presented with a list of configurable inputs
-and the actions they are currently mapped to.
+כדי להתחיל, עברו אל `Settings` ← `Inputs` ובחרו את שיטת הקלט שתרצו להגדיר,
+למשל `Mouse`, `Touch`, `Keyboard` או `Stylus`. תוצג רשימה של סוגי קלט שניתן להגדיר
+ושל הפעולות שמשויכות להם כעת.
 
-These actions are divided into [tool activators](#tool-activators)
-and [document actions](#document-actions).
+פעולות אלה נחלקות ל[מפעילי כלים](#tool-activators)
+ול[פעולות במסמך](#document-actions).
 
-**Note:** Assigning a double- or triple-tap shortcut buffers normal pointer input
-for the corresponding mouse button, touch input, or stylus input. A short single
-tap is released after a 500 ms wait following release. Moving more than 18 logical
-pixels from the initial position releases the buffered input immediately, so
-drawing does not have to wait for the tap timeout. Set both shortcuts for that
-input to `None` to remove this buffering. Keyboard hold shortcuts and two- or
-three-finger tap shortcuts do not enable it.
+**שימו לב:** הגדרת קיצור דרך להקשה כפולה או משולשת גורמת לאגירה זמנית של קלט המצביע הרגיל
+מלחצן העכבר, המגע או העט הדיגיטלי המתאים. הקשה יחידה
+וקצרה מועברת לאחר המתנה של 500 אלפיות השנייה מרגע השחרור. תנועה של יותר מ־18 פיקסלים
+לוגיים מהמיקום ההתחלתי משחררת מיד את הקלט שנאגר, כך
+שאפשר להתחיל לצייר בלי להמתין לסיום פרק הזמן המוקצב להקשה. הגדירו את שני קיצורי הדרך של אותו
+קלט ל־`None` כדי לבטל את האגירה הזמנית. קיצורי החזקת מקשים וקיצורי הקשה בשתיים או
+בשלוש אצבעות אינם מפעילים אותה.
 
-## Tool activators {#tool-activators}
+## הפעלת כלים {#tool-activators}
 
-You can customize your controls by changing which tools your inputs map to.
+אפשר להתאים את אמצעי השליטה באמצעות שינוי שיוך הקלט לכלים.
 
-**Note:** Tool activators will be ignored while certain tools are selected, such as the Select tool,
-the Label tool, and the Area tool.
+**שימו לב:** מפעילי כלים לא יפעלו כאשר נבחרים כלים מסוימים, כגון כלי הבחירה,
+כלי התווית וכלי האזור.
 
-- `None`: Nothing will happen when using this input.
-- `Active Tool`: The input will act as the currently selected tool on the toolbar.
-- `Hand Tool`: The input will use the hand tool as a [temporary tool](../tools#temporary-tools),
-  allowing you to move around the canvas.
-- `Presets`: Choose a tool preset from a core or user pack to use as a
-  [temporary tool](../tools#temporary-tools), independently of the toolbar. Shortcut labels show the tool name followed by the pack name. Settings
-  store only the pack and preset path, so updates to the preset also apply to the input.
-- `Specific Tool on Toolbar`: The input will use the specified tool on the toolbar as
-  a [temporary tool](../tools#temporary-tools), based on the position you specify. Positions are
-  counted
-  starting from the left, so if you specify position `1`, the first tool on the left will be
-  selected. See the screenshot below for an example of how position numbers are counted. For
-  information about how to reorder your tools,
-  see [Customizing the Toolbar](../intro/#customizing-the-toolbar).
+- `None`: שימוש בקלט זה לא יגרום לשום פעולה.
+- `Active Tool`: הקלט יפעיל את הכלי הנבחר כעת בסרגל הכלים.
+- `Hand Tool`: הקלט יפעיל את כלי היד כ[כלי זמני](../tools#temporary-tools),
+  כדי שתוכלו לנוע במשטח הציור.
+- `Presets`: בחרו הגדרה מוכנה לכלי מחבילת ליבה או מחבילת משתמש כדי להשתמש בו
+  כ[כלי זמני](../tools#temporary-tools), ללא תלות בסרגל הכלים. תוויות קיצורי הדרך מציגות את שם הכלי ואחריו את שם החבילה. בהגדרות
+  נשמרים רק החבילה והנתיב להגדרה המוכנה, כך שעדכוניה חלים גם על הקלט.
+- `Specific Tool on Toolbar`: הקלט יפעיל את הכלי שציינתם בסרגל הכלים
+  כ[כלי זמני](../tools#temporary-tools), בהתאם למיקום שתגדירו. המיקומים
+  ממוספרים
+  משמאל, כך שאם תציינו את המיקום `1`, ייבחר
+  הכלי הראשון משמאל. בצילום המסך למטה תוכלו לראות דוגמה למספור המיקומים. למידע
+  על שינוי סדר הכלים,
+  ראו [התאמה אישית של סרגל הכלים](../intro/#customizing-the-toolbar).
 
-![toolbar numbered](toolbar_numbered.png)
+![סרגל כלים ממוספר](toolbar_numbered.png)
 
-## Document actions {#document-actions}
+## פעולות במסמך {#document-actions}
 
-- `None`: Nothing happens
-- `Long press`: Opens the [Context menu](../context_menu)
-- `Search`: Searches the document for pages and tools
-- `Undo`: Triggers the [Undo tool](../tools/undo)
-- `Redo`: Triggers the [Redo tool](../tools/redo)
-- `Background`: Opens the [Background dialog](../background)
-- `Save`: Saves the document state
-- `Change path`: Changes where the document is stored relative to the `Documents` folder
-  in [Data directory](../storage/#data-directory).
-- `Zoom in`: Zooms into the canvas at the current position. See [Camera](../utilities/#camera).
-- `Zoom out`: Zooms out of the canvas at the current position. See [Camera](../utilities/#camera).
-- `Rotate left`: Rotates the canvas counter-clockwise. See [Camera](../utilities/#camera).
-- `Rotate right`: Rotates the canvas clockwise. See [Camera](../utilities/#camera).
-- `Full screen`: Toggles [Full screen](../tools/full_screen)
-- `Hide UI`: Hides everything except the canvas. To leave this view, click the `Exit` button on the
-  bottom right.
-- `Next page`: Navigates to the next [page](../pages)
-- `Previous page`: Navigates to the previous [page](../pages)
-- `Select all`: Selects all elements on the canvas
-- `Paste`: Pastes the clipboard
-- `Tool 1-10`: Switches the active tool to the specified toolbar position
+- `None`: לא מתבצעת פעולה
+- `Long press`: פתיחת [תפריט ההקשר](../context_menu)
+- `Search`: חיפוש עמודים וכלים במסמך
+- `Undo`: הפעלת [כלי הביטול](../tools/undo)
+- `Redo`: הפעלת [כלי הביצוע החוזר](../tools/redo)
+- `Background`: פתיחת [תיבת הדו־שיח של הרקע](../background)
+- `Save`: שמירת מצב המסמך
+- `Change path`: שינוי מיקום אחסון המסמך ביחס לתיקייה `Documents`
+  ב[תיקיית הנתונים](../storage/#data-directory).
+- `Zoom in`: התקרבות למשטח הציור במיקום הנוכחי. ראו [מצלמה](../utilities/#camera).
+- `Zoom out`: התרחקות ממשטח הציור במיקום הנוכחי. ראו [מצלמה](../utilities/#camera).
+- `Rotate left`: סיבוב משטח הציור נגד כיוון השעון. ראו [מצלמה](../utilities/#camera).
+- `Rotate right`: סיבוב משטח הציור בכיוון השעון. ראו [מצלמה](../utilities/#camera).
+- `Full screen`: מעבר למצב [מסך מלא](../tools/full_screen) ויציאה ממנו
+- `Hide UI`: הסתרת הכול פרט למשטח הציור. כדי לצאת מתצוגה זו לחצו על כפתור `Exit` בפינה
+  הימנית התחתונה.
+- `Next page`: מעבר ל[עמוד](../pages) הבא
+- `Previous page`: מעבר ל[עמוד](../pages) הקודם
+- `Select all`: בחירת כל הרכיבים במשטח הציור
+- `Paste`: הדבקת תוכן הלוח
+- `Tool 1-10`: החלפת הכלי הפעיל בכלי שבמיקום המצוין בסרגל הכלים
 
-The canvas rotation and zoom step can be changed in `Settings` → `Behaviours`.
+אפשר לשנות את גודל הצעד לסיבוב ולשינוי הזום של משטח הציור דרך `Settings` ← `Behaviours`.
 
 ---
 
 ## עכבר
 
-### Mouse configurations
+### הגדרות עכבר
 
-|           Property | Default | תיאור                                                                                     |
-| -----------------: | :-----: | :---------------------------------------------------------------------------------------- |
-| הסתר סמן בזמן ציור |   true  | Hides the mouse pointer while you draw, so it does not cover your stroke. |
+|             מאפיין | ברירת מחדל | תיאור                                                            |
+| -----------------: | :--------: | :--------------------------------------------------------------- |
+| הסתר סמן בזמן ציור |    true    | הסתרת סמן העכבר בזמן הציור כדי שלא יסתיר את הקו. |
 
-### Mouse shortcuts
+### קיצורי עכבר
 
-**Tool activators**:
+**הפעלת כלים**:
 
-- `Left`: When holding the left mouse button. Defaults to `Active Tool`
-- `Middle`: When holding the mouse wheel. Defaults to `Hand Tool`
-- `Right`: When holding the right mouse button. Defaults to `Toolbar Position 2`
-- `Back`: When clicking 4th mouse button at the side of some mice.
-- `Forward`: When clicking 5th mouse button at the side of some mice.
+- `Left`: בזמן לחיצה ממושכת על לחצן העכבר השמאלי. ברירת המחדל היא `Active Tool`
+- `Middle`: בזמן לחיצה ממושכת על גלגלת העכבר. ברירת המחדל היא `Hand Tool`
+- `Right`: בזמן לחיצה ממושכת על לחצן העכבר הימני. ברירת המחדל היא `Toolbar Position 2`
+- `Back`: בלחיצה על לחצן העכבר הרביעי שנמצא בצד בחלק מהעכברים.
+- `Forward`: בלחיצה על לחצן העכבר החמישי שנמצא בצד בחלק מהעכברים.
 
-**Document actions**:
+**פעולות במסמך**:
 
-_By default, the mouse document actions are all set to `None`._
+_כברירת מחדל, כל פעולות המסמך בעכבר מוגדרות ל־`None`._
 
-- `Double Left`: A double click on the left mouse button
-- `Triple Left`: A triple click on the left mouse button
-- `Double Middle`: A double click on the mouse wheel
-- `Triple Middle`: A triple click on the mouse wheel
-- `Double Right`: A double click on the right mouse button
-- `Triple Right`: A triple click on the right mouse button
-- `Double Back`: A double click on the 4th mouse button at the side of some mice
-- `Triple Back`: A triple click on the 4th mouse button at the side of some mice
-- `Double Forward`: A double click on the 5th mouse button at the side of some mice
-- `Triple Forward`: A triple click on the 5th mouse button at the side of some mice
+- `2× שמאל`: לחיצה כפולה על לחצן העכבר השמאלי
+- `3× שמאל`: לחיצה משולשת על לחצן העכבר השמאלי
+- `2× אמצעי`: לחיצה כפולה על גלגלת העכבר
+- `3× אמצעי`: לחיצה משולשת על גלגלת העכבר
+- `2× ימין`: לחיצה כפולה על לחצן העכבר הימני
+- `3× ימין`: לחיצה משולשת על לחצן העכבר הימני
+- `2× חזור`: לחיצה כפולה על הלחצן הרביעי בצד העכבר, אם קיים
+- `3× חזור`: לחיצה משולשת על הלחצן הרביעי בצד העכבר, אם קיים
+- `2× קדימה`: לחיצה כפולה על הלחצן החמישי בצד העכבר, אם קיים
+- `3× קדימה`: לחיצה משולשת על הלחצן החמישי בצד העכבר, אם קיים
 
 ## מגע
 
-### Touch configurations
+### הגדרות מגע
 
-|   Property | Default | תיאור                                                                                                       |
-| ---------: | :-----: | :---------------------------------------------------------------------------------------------------------- |
-|  מחוות קלט |   true  | Lets you move and zoom the canvas with touch gestures, even while drawing tool is selected. |
-| הזז במחווה |   true  | Lets multi-touch gestures move the canvas instead of interacting with note content.         |
+|                 מאפיין | ברירת מחדל | תיאור                                                                                    |
+| ---------------------: | :--------: | :--------------------------------------------------------------------------------------- |
+|              מחוות קלט |    true    | מאפשר להזיז את משטח הציור ולשנות את הזום במחוות מגע, גם כשכלי ציור נבחר. |
+| הזזת משטח הציור במחוות |    true    | מחוות בכמה אצבעות יזיזו את משטח הציור במקום להשפיע על תוכן הפתק.         |
 
-### Touch shortcuts
+### קיצורי מגע
 
-**Tool activators**:
+**הפעלת כלים**:
 
-- `Touch`: When touching the screen. Defaults to `Active Tool`
+- `Touch`: בעת נגיעה במסך. ברירת המחדל היא `Active Tool`
 
-**Document actions**:
+**פעולות במסמך**:
 
-_By default, the touch document actions are all set to `None`._
+_כברירת מחדל, כל פעולות המסמך במגע מוגדרות ל־`None`._
 
-- `Double press action`: A double-tap
-- `Triple press action`: A triple-tap
-- `Two finger tap`: A simultaneous two-finger tap
-- `Three finger tap`: A simultaneous three-finger tap
+- `פעולה בלחיצה כפולה`: הקשה כפולה
+- `פעולה בלחיצה משולשת`: הקשה משולשת
+- `הקשה בשתי אצבעות`: הקשה בשתי אצבעות בו־זמנית
+- `הקשה בשלוש אצבעות`: הקשה בשלוש אצבעות בו־זמנית
 
-## Keyboard {#keyboard}
+## מקלדת {#keyboard}
 
-Keyboard actions are divided into the categories hold shortcuts
-for **tool activators**, general and project
-for **document actions**.
+תחת **הגדרות ← קלט ← מקלדת**, בחרו ב**קיצורי החזקת מקשים** למפעילי כלים,
+ב**כללי** וב**מיזם** לפעולות במסמך וב**תווית**
+ל[עיצוב תווית](#editing-a-label).
 
-### Hold shortcuts
+בחרו פעולה והקישו את צירוף המקשים החדש. אם פעולה אחרת כבר
+משתמשת בו, שנו תחילה את השיוך שלה. השתמשו בכפתור האיפוס כדי לשחזר ברירת מחדל.
+אם לאחר עדכון ברירת מחדל חדשה מתנגשת עם קיצור דרך אישי שמור,
+קיצור הדרך האישי ימשיך לפעול. בהגדרות המקלדת תראו את שתי הפעולות המתנגשות.
 
-_There is no default configuration. You may add any key mappings
-to **tool activators**._
+### קיצורי דרך בהחזקה
+
+_אין הגדרות ברירת מחדל. אפשר לשייך כל מקש
+ל**מפעילי כלים**._
 
 ### כללי
 
-- `Ctrl` + `N`: New file
-- `Ctrl` + `Shift` + `N`: New file from template
-- `Ctrl` + `E`: Export file
-- `Ctrl` + `Shift` + `E`: Export file (text based)
-- `Ctrl` + `Alt` + `Shift` + `E`: Export file as image
-- `Ctrl` + `Shift` + `P`: Export file as PDF
-- `Ctrl` + `Alt` + `E`: Export file as SVG
-- `Ctrl` + `Alt` + `P`: Open packs
-- `Ctrl` + `Alt` + `S`: Open settings
-- `Escape`: Escape
+- `Ctrl` + `N`: קובץ חדש
+- `Ctrl` + `Shift` + `N`: יצירה מתבנית
+- `Ctrl` + `Shift` + `S`: ייצוא
+- `Ctrl` + `Shift` + `E`: ייצוא כטקסט
+- `Ctrl` + `Alt` + `Shift` + `E`: ייצוא כתמונה
+- `Ctrl` + `Shift` + `P`: ייצוא כ־PDF
+- `Ctrl` + `Alt` + `E`: ייצוא כ־SVG
+- `Ctrl` + `Alt` + `P`: פתיחת חבילות
+- `Ctrl` + `Alt` + `S`: פתיחת ההגדרות
+- `Escape`: מקש Escape
 
-### Project
+### מיזם
 
-- `Ctrl` + `K`: Open search
-- `Ctrl` + `Z`: Undo
-- `Ctrl` + `Y`: Redo
-- `Ctrl` + `B`: Open background dialog
-- `Ctrl` + `S`: Save
-- `Alt` + `S`: Change path
-- `Ctrl` + `+`: Zoom in
-- `Ctrl` + `-`: Zoom out
-- `Ctrl` + `Shift` + `Left`: Rotate canvas left
-- `Ctrl` + `Shift` + `Right`: Rotate canvas right
-- Hold `Shift` + `Space` and drag with a mouse or stylus: Rotate around the center of the canvas (configurable under Settings → Inputs → Keyboard → Project)
-- `F11`: Full screen
-- `F12`: Hide UI
-- `Arrow Right`: Next slide in presentation
-- `Arrow Left`: Previous slide in presentation
-- `Page Down`: Next page
-- `Page Up`: Previous page
-- `Ctrl` + `Space`: Pause presentation
-- `Ctrl` + `A`: Select all
-- `Ctrl` + `V`: Pastes the clipboard
-- `Ctrl` + (`1` - `0`): Switch to tool
+- `Ctrl` + `K`: פתיחת החיפוש
+- `Ctrl` + `Z`: ביטול
+- `Ctrl` + `Y`: ביצוע חוזר
+- `Ctrl` + `Shift` + `B`: פתיחת חלון הגדרות הרקע
+- `Ctrl` + `S`: שמירה
+- `Alt` + `S`: שינוי הנתיב
+- `Ctrl` + `+`: הגדלה
+- `Ctrl` + `-`: הקטנה
+- `Ctrl` + `Shift` + `Left`: סיבוב שמאלה
+- `Ctrl` + `Shift` + `Right`: סיבוב ימינה
+- החזיקו את `Shift` + `Space` וגררו בעכבר או בעט הדיגיטלי כדי לסובב סביב מרכז משטח הציור (ניתן להגדרה דרך הגדרות ← קלט ← מקלדת ← מיזם)
+- `F11`: מסך מלא
+- `F12`: הסתר ממשק משתמש
+- `Arrow Right`: שקופית הבאה
+- `Arrow Left`: שקופית קודמת
+- `Page Down`: העמוד הבא
+- `Page Up`: העמוד הקודם
+- `Ctrl` + `Space`: השהה מצגת
+- `Ctrl` + `A`: בחר הכל
+- `Ctrl` + `V`: הדבק
+- `Ctrl` + (`1` - `0`): מעבר לכלי
 
-## Stylus
+### עריכת תווית
 
-### Stylus configurations
+קיצורי הדרך האלה פועלים בזמן עריכת תווית. ב־macOS וב־iOS אפשר גם
+להשתמש ב־`Command` במקום ב־`Ctrl` בקיצורי ברירת המחדל של התוויות.
 
-|                Property |              Values              | תיאור                                                                                                                                   |
-| ----------------------: | :------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
-|       Stylus only input | Automatic, Always on, Always off | Prevents accidental marks from your hand or mouse when only stylus input can draw.                                      |
-| Show stylus only toggle |            true, false           | Shows a quick stylus-only switch in the editor after Butterfly detects a stylus.                                        |
-|         Ignore pressure |       Never, First, Always       | Controls whether a stylus pressure changes the stroke and works around inaccurate pressure readings from some styluses. |
+| קיצור דרך              | טקסט עשיר         | Markdown       |
+| ---------------------- | ----------------- | -------------- |
+| `Ctrl` + `B`           | מודגש             | מודגש          |
+| `Ctrl` + `I`           | נטוי              | נטוי           |
+| `Ctrl` + `U`           | קו תחתון          | —              |
+| `Ctrl` + `Shift` + `X` | קו חוצה           | קו חוצה        |
+| `Ctrl` + גרש נטוי      | —                 | קוד בתוך השורה |
+| `Ctrl` + `L`           | יישור לשמאל       | —              |
+| `Ctrl` + `E`           | מרכז              | —              |
+| `Ctrl` + `R`           | יישור לימין       | —              |
+| `Ctrl` + `J`           | יישור לשני הצדדים | —              |
 
-### Stylus shortcuts
+בחרו טקסט כדי לעצב אותו או השתמשו בקיצור דרך לפני ההקלדה. ב־Markdown,
+קיצור הדרך מקיף את הבחירה בסימני עיצוב או מציב את הסמן ביניהם.
 
-By default, the stylus is configured to function with the
-following **tool activators**:
+## עט דיגיטלי
 
-- `Stylus`: Using the stylus normally. Defaults to `Active Tool`
-- `Inverted Stylus`: Using the stylus in inverted mode. Defaults to the core path eraser preset (existing saved mappings are preserved)
-- `First`: While holding its primary button, if supported. Defaults to  `Toolbar Position 3` (often
-  path-eraser)
-- `Second`: While holding its secondary button, if supported. Defaults to `Toolbar Position 2`
+### הגדרות עט דיגיטלי
 
-_By default, the stylus **document actions** are all set to `None`._
+|                מאפיין |             ערכים             | תיאור                                                                                                         |
+| --------------------: | :---------------------------: | :------------------------------------------------------------------------------------------------------------ |
+|  קלט מעט דיגיטלי בלבד | אוטומטי, תמיד פעיל, תמיד כבוי | מונע סימנים מקריים מהיד או מהעכבר כאשר רק עט דיגיטלי יכול לצייר.                              |
+| הצגת מתג למצב עט בלבד |          true, false          | לאחר זיהוי עט דיגיטלי, Butterfly מציג בעורך מתג למעבר מהיר למצב עט בלבד.                      |
+|         התעלמות מהלחץ |      אף פעם, ראשון, תמיד      | קובע אם לחץ העט הדיגיטלי משנה את הקו ומאפשר לעקוף בעיות בקריאות לחץ לא מדויקות בעטים מסוימים. |
 
-- `Double Stylus`: Double-tapping using a stylus
-- `Triple Stylus`: Triple-tapping using a stylus
-- `Double Inverted Stylus`: Double-tapping using a stylus in inverted mode
-- `Triple Inverted Stylus`: Triple-tapping using a stylus in inverted mode
-- `Double First`: Double-tapping using a stylus while holding its primary button
-- `Triple First`: Triple-tapping using a stylus while holding its primary button
-- `Double Second`: Double-tapping using a stylus while holding its secondary button
-- `Triple Second`: Triple-tapping using a stylus while holding its secondary button
+### קיצורי עט דיגיטלי
+
+כברירת מחדל, העט הדיגיטלי מוגדר לעבוד עם
+**מפעילי הכלים** הבאים:
+
+- `Stylus`: שימוש רגיל בעט הדיגיטלי. ברירת המחדל היא `Active Tool`
+- `Inverted Stylus`: שימוש בעט הדיגיטלי במצב הפוך. ברירת המחדל היא הגדרת מחק הנתיבים מחבילת הליבה (שיוכים שמורים קיימים נשמרים)
+- `First`: בזמן לחיצה ממושכת על הכפתור הראשי של העט, אם הוא נתמך. ברירת המחדל היא `Toolbar Position 3` (לרוב
+  מחק נתיבים)
+- `Second`: בזמן לחיצה ממושכת על הכפתור המשני של העט, אם הוא נתמך. ברירת המחדל היא `Toolbar Position 2`
+
+_כברירת מחדל, כל **פעולות המסמך** בעט הדיגיטלי מוגדרות ל־`None`._
+
+- `2× עט דיגיטלי`: הקשה כפולה בעט הדיגיטלי
+- `3× עט דיגיטלי`: הקשה משולשת בעט הדיגיטלי
+- `2× עט דיגיטלי הפוך`: הקשה כפולה בעט הדיגיטלי ההפוך
+- `3× עט דיגיטלי הפוך`: הקשה משולשת בעט הדיגיטלי ההפוך
+- `2× ראשון`: הקשה כפולה בעט תוך כדי לחיצה ממושכת על הלחצן הראשון
+- `3× ראשון`: הקשה משולשת בעט תוך כדי לחיצה ממושכת על הלחצן הראשון
+- `2× שני`: הקשה כפולה בעט תוך כדי לחיצה ממושכת על הלחצן השני
+- `3× שני`: הקשה משולשת בעט תוך כדי לחיצה ממושכת על הלחצן השני

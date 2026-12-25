@@ -1,11 +1,11 @@
 ---
-title: Spacer tool
+title: Alat «Odstojnik»
 ---
 
-With this tool you can add space between elements by dragging where you want to add space. Note that [Areas](../../areas) are not affected by this tool. Only their content is.
+Ovim alatom dodajete razmak između elemenata tako što prevučete tamo gde želite razmak. Imajte na umu da ovaj alat ne utiče na [oblasti](../../areas). Utiče samo na njihov sadržaj.
 
-## Configuration
+## Podešavanja
 
-| Property  | Default      | Opis                                                                           |
-| --------- | ------------ | ------------------------------------------------------------------------------ |
-| Direction | Horizontalno | Choose whether the tool adds space horizontally or vertically. |
+| Svojstvo | Podrazumevano | Opis                                                                       |
+| -------- | ------------- | -------------------------------------------------------------------------- |
+| Smer     | Horizontalno  | Izaberite da li alat dodaje razmak vodoravno ili uspravno. |

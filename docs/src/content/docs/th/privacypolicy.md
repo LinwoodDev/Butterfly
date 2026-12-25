@@ -1,63 +1,62 @@
 ---
-title: Privacy Policy
+title: นโยบายความเป็นส่วนตัว
 tableOfContents: false
 ---
 
-This is the privacy policy of the app. Please read it carefully.
-Click [here](https://go.linwood.dev/privacypolicy) to read the privacy policy of the website.
+นี่คือนโยบายความเป็นส่วนตัวของแอป โปรดอ่านอย่างละเอียด
+คลิก[ที่นี่](https://go.linwood.dev/privacypolicy)เพื่ออ่านนโยบายความเป็นส่วนตัวของเว็บไซต์
 
-CodeDoctor built the Butterfly app as an Open Source app. This SERVICE is provided by CodeDoctor at no cost and is intended for use as is.
+CodeDoctor พัฒนา Butterfly เป็นแอปโอเพนซอร์ส CodeDoctor ให้บริการนี้โดยไม่มีค่าใช้จ่ายและมีเจตนาให้ใช้งานตามสภาพที่เป็นอยู่
 
-This page is used to inform visitors regarding my policies with the collection, use, and disclosure of Personal Information if anyone decided to use my Service.
+หน้านี้แจ้งให้ผู้เข้าชมทราบถึงนโยบายของผมเกี่ยวกับการเก็บรวบรวม การใช้ และการเปิดเผยข้อมูลส่วนบุคคลเมื่อมีผู้ตัดสินใจใช้บริการของผม
 
-If you choose to use my Service, then you agree to the collection and use of information in relation to this policy. The Personal Information that I collect is used for providing and improving the Service. I will not use or share your information with anyone except as described in this Privacy Policy.
+การเลือกใช้บริการของผมถือว่าคุณยอมรับการเก็บรวบรวมและการใช้ข้อมูลตามนโยบายนี้ ผมใช้ข้อมูลส่วนบุคคลที่เก็บรวบรวมเพื่อให้บริการและปรับปรุงบริการ ผมจะไม่ใช้หรือแบ่งปันข้อมูลของคุณกับผู้ใดนอกเหนือจากที่ระบุไว้ในนโยบายความเป็นส่วนตัวนี้
 
-The terms used in this Privacy Policy have the same meanings as in our Terms and Conditions, which is accessible at Butterfly unless otherwise defined in this Privacy Policy.
+คำศัพท์ที่ใช้ในนโยบายความเป็นส่วนตัวนี้มีความหมายเช่นเดียวกับในข้อกำหนดและเงื่อนไขของเราซึ่งอ่านได้ใน Butterfly เว้นแต่นโยบายนี้จะกำหนดไว้เป็นอย่างอื่น
 
-**Information Collection and Use**
+**การเก็บรวบรวมและการใช้ข้อมูล**
 
-For a better experience, while using our Service, I may require you to provide us with certain personally identifiable information. The information that I request will be retained on your device and is not collected by me in any way.
+เพื่อให้ได้รับประสบการณ์ที่ดีขึ้นขณะใช้บริการ ผมอาจขอให้คุณแจ้งข้อมูลบางอย่างที่ระบุตัวตนของคุณได้ ข้อมูลที่ผมขอจะเก็บไว้ในอุปกรณ์ของคุณ โดยผมจะไม่เก็บรวบรวมข้อมูลดังกล่าวไม่ว่าด้วยวิธีใด
 
-The app does use third party services that may collect information used to identify you.
+แอปใช้บริการของบุคคลที่สามซึ่งอาจเก็บรวบรวมข้อมูลที่ใช้ระบุตัวคุณได้
 
-Link to privacy policy of third party service providers used by the app
+ลิงก์ไปยังนโยบายความเป็นส่วนตัวของผู้ให้บริการภายนอกที่แอปใช้
 
 - [Google Play Services](https://www.google.com/policies/privacy/)
 
-**Cookies**
+**คุกกี้**
 
-Cookies are files with a small amount of data that are commonly used as anonymous unique identifiers. These are sent to your browser from the websites that you visit and are stored on your device's internal memory.
+คุกกี้คือไฟล์ที่มีข้อมูลเล็กน้อย โดยทั่วไปใช้เป็นตัวระบุเฉพาะที่ไม่เปิดเผยตัวตน เว็บไซต์ที่คุณเข้าชมจะส่งคุกกี้เหล่านี้มายังเบราว์เซอร์ของคุณและจัดเก็บไว้ในหน่วยความจำภายในอุปกรณ์
 
-This Service does not use these “cookies” explicitly. However, the app may use third party code and libraries that use “cookies” to collect information and improve their services. You have the option to either accept or refuse these cookies and know when a cookie is being sent to your device. If you choose to refuse our cookies, you may not be able to use some portions of this Service.
+บริการนี้ไม่ได้ใช้ “คุกกี้” ดังกล่าวโดยตรง อย่างไรก็ตาม แอปอาจใช้โค้ดและไลบรารีของบุคคลที่สามที่ใช้ “คุกกี้” เพื่อรวบรวมข้อมูลและปรับปรุงบริการของตน คุณเลือกยอมรับหรือปฏิเสธคุกกี้เหล่านี้ได้ และทราบได้ว่ามีการส่งคุกกี้มายังอุปกรณ์ของคุณเมื่อใด หากคุณเลือกปฏิเสธคุกกี้ของเรา คุณอาจใช้งานบางส่วนของบริการนี้ไม่ได้
 
-**Service Providers**
+**ผู้ให้บริการ**
 
-I may employ third-party companies and individuals due to the following reasons:
+ผมอาจว่าจ้างบริษัทและบุคคลภายนอกด้วยเหตุผลต่อไปนี้
 
-- To facilitate our Service;
-- To provide the Service on our behalf;
-- To perform Service-related services; or
-- To assist us in analyzing how our Service is used.
+- เพื่ออำนวยความสะดวกในการให้บริการของเรา
+- เพื่อให้บริการในนามของเรา
+- เพื่อดำเนินงานที่เกี่ยวข้องกับบริการ หรือ
+- เพื่อช่วยเราวิเคราะห์การใช้งานบริการของเรา
 
-I want to inform users of this Service that these third parties have access to your Personal Information. The reason is to perform the tasks assigned to them on our behalf. However, they are obligated not to disclose or use the information for any other purpose.
+ผมขอแจ้งให้ผู้ใช้บริการนี้ทราบว่าบุคคลภายนอกเหล่านี้เข้าถึงข้อมูลส่วนบุคคลของคุณได้ ทั้งนี้เพื่อปฏิบัติงานที่เราได้มอบหมายในนามของเรา อย่างไรก็ตาม บุคคลเหล่านี้มีหน้าที่ต้องไม่เปิดเผยหรือนำข้อมูลไปใช้เพื่อวัตถุประสงค์อื่นใด
 
-**Security**
+**ความปลอดภัย**
 
-I value your trust in providing us your Personal Information, thus we are striving to use commercially acceptable means of protecting it. But remember that no method of transmission over the internet, or method of electronic storage is 100% secure and reliable, and I cannot guarantee its absolute security.
+ผมให้ความสำคัญกับความไว้วางใจที่คุณมอบให้เราในการให้ข้อมูลส่วนบุคคล เราจึงพยายามปกป้องข้อมูลด้วยวิธีที่ยอมรับกันในเชิงพาณิชย์ แต่โปรดทราบว่าไม่มีวิธีส่งข้อมูลทางอินเทอร์เน็ตหรือวิธีจัดเก็บข้อมูลอิเล็กทรอนิกส์ใดที่ปลอดภัยและเชื่อถือได้ 100% ผมจึงไม่อาจรับประกันความปลอดภัยได้อย่างสมบูรณ์
 
-**Links to Other Sites**
+**ลิงก์ไปยังเว็บไซต์อื่น**
 
-This Service may contain links to other sites. If you click on a third-party link, you will be directed to that site. Note that these external sites are not operated by me. Therefore, I strongly advise you to review the Privacy Policy of these websites. I have no control over and assume no responsibility for the content, privacy policies, or practices of any third-party sites or services.
+บริการนี้อาจมีลิงก์ไปยังเว็บไซต์อื่น เมื่อคลิกลิงก์ของบุคคลที่สาม คุณจะไปยังเว็บไซต์นั้น โปรดทราบว่าผมไม่ได้เป็นผู้ดำเนินการเว็บไซต์ภายนอกเหล่านี้ ผมจึงขอแนะนำอย่างยิ่งให้คุณอ่านนโยบายความเป็นส่วนตัวของเว็บไซต์เหล่านั้น ผมไม่มีอำนาจควบคุมและไม่รับผิดชอบต่อเนื้อหา นโยบายความเป็นส่วนตัว หรือแนวปฏิบัติของเว็บไซต์หรือบริการของบุคคลที่สาม
 
-**Changes to This Privacy Policy**
+**การเปลี่ยนแปลงนโยบายความเป็นส่วนตัวนี้**
 
-I may update our Privacy Policy from time to time. Thus, you are advised to review this page periodically for any changes. I will notify you of any changes by posting the new Privacy Policy on this page.
+ผมอาจปรับปรุงนโยบายความเป็นส่วนตัวเป็นครั้งคราว จึงขอแนะนำให้ตรวจดูความเปลี่ยนแปลงในหน้านี้เป็นระยะ ผมจะแจ้งให้คุณทราบถึงการเปลี่ยนแปลงทุกครั้งโดยเผยแพร่นโยบายความเป็นส่วนตัวฉบับใหม่ในหน้านี้
 
-This policy is effective as of 2021-02-07
+นโยบายนี้มีผลตั้งแต่วันที่ 2021-02-07
 
-**Contact Us**
+**ติดต่อเรา**
 
-If you have any questions or suggestions about my Privacy Policy, do not hesitate to contact me at contact@linwood.dev.
+หากมีคำถามหรือข้อเสนอแนะเกี่ยวกับนโยบายความเป็นส่วนตัวของผม โปรดติดต่อผมได้ที่ contact@linwood.dev
 
-This privacy policy page was created at [privacypolicytemplate.net](https://privacypolicytemplate.net) and modified/generated
-by [App Privacy Policy Generator](https://app-privacy-policy-generator.nisrulz.com/)
+หน้านโยบายความเป็นส่วนตัวนี้สร้างด้วย [privacypolicytemplate.net](https://privacypolicytemplate.net) และแก้ไข/สร้างโดย [App Privacy Policy Generator](https://app-privacy-policy-generator.nisrulz.com/)

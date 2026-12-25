@@ -1,13 +1,13 @@
 ---
-title: Undo tool
+title: Công cụ «Hoàn tác»
 ---
 
-:::note[⚡ Action tool]
+:::note[⚡ Công cụ hành động]
 
-This is a special action tool.
-It can't be selected and will run the action immediately when you click on it.
+Đây là công cụ đặc biệt để thực hiện một thao tác.
+Bạn không thể chọn công cụ này để dùng liên tục. Khi nhấp vào, công cụ thực hiện thao tác ngay.
 
 :::
 
-When clicking on this tool you can undo your last action.
-See the [redo tool](../redo) for redoing your last action.
+Nhấp vào công cụ này để hoàn tác thao tác gần nhất.
+Để thực hiện lại thao tác đã hoàn tác, hãy xem [Làm lại](../redo).

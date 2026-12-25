@@ -1,5 +1,5 @@
 ---
-title: Hand tool
+title: ହାତ ଉପକରଣ
 ---
 
-With this tool you can move on the page.
+ଏହି ଉପକରଣ ସାହାଯ୍ୟରେ ଆପଣ ପୃଷ୍ଠାର ବିଭିନ୍ନ ସ୍ଥାନକୁ ଯାଇପାରିବେ।

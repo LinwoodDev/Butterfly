@@ -1,186 +1,186 @@
 ---
-title: Storage
+title: ସଞ୍ଚୟସ୍ଥାନ
 sidebar_position: 2
 ---
 
-There are multiple ways of storing notes in Butterfly.
-Either by using your device storage, or by using the cloud storage (WebDAV).
+Butterfly ରେ ଟିପ୍ପଣୀ ରଖିବାର ଅନେକ ଉପାୟ ଅଛି।
+ନିଜ ଡିଭାଇସ୍ର ଷ୍ଟୋରେଜ୍ ବା କ୍ଲାଉଡ୍ ଷ୍ଟୋରେଜ୍ (WebDAV) ବ୍ୟବହାର କରିପାରିବେ।
 
-## Data directory {#data-directory}
+## ଡାଟା ଡିରେକ୍ଟୋରି {#data-directory}
 
-The data directory is the directory where documents, templates, and packs are stored.
-On desktop you can find it in `~/Documents/Linwood/Butterfly`.
-On mobile it's in `getExternalFilesDir(null)/Linwood/Butterfly`.
-You can also change it under [Settings → Data](../settings/#data-and-connections).
+ତଥ୍ୟ ଡିରେକ୍ଟୋରିରେ ଦସ୍ତାବିଜ, ଟେମ୍ପଲେଟ୍ ଓ ପ୍ୟାକ୍ ସଞ୍ଚୟ ହୁଏ।
+ଡେସ୍କଟପ୍‌ରେ ଏହା `~/Documents/Linwood/Butterfly` ରେ ମିଳିବ।
+ମୋବାଇଲ୍‌ରେ ଏହା `getExternalFilesDir(null)/Linwood/Butterfly` ରେ ଥାଏ।
+[ସେଟିଂସ୍ → ତଥ୍ୟ](../settings/#data-and-connections)ରେ ମଧ୍ୟ ଏହା ବଦଳାଇପାରିବେ।
 
-In this directory you will find a folder `Documents`, `Templates` and `Packs`.
+ଏହି ଡିରେକ୍ଟୋରିରେ `Documents`, `Templates` ଓ `Packs` ଫୋଲ୍ଡର୍ ମିଳିବ।
 
-Changing **Settings → Data → Data directory** moves the existing application data
-to the new directory. To browse additional folders while keeping this directory,
-add local connections instead.
+**ସେଟିଂସ୍ → ତଥ୍ୟ → ତଥ୍ୟ ଡିରେକ୍ଟୋରି** ବଦଳାଇଲେ ଆପ୍ର ଆଗରୁ ଥିବା ତଥ୍ୟ
+ନୂଆ ଡିରେକ୍ଟୋରିକୁ ଯାଏ। ଏହି ଡିରେକ୍ଟୋରି ରଖି ଅଧିକ ଫୋଲ୍ଡର୍ ଦେଖିବାକୁ
+ସ୍ଥାନୀୟ ସଂଯୋଗ ଯୋଗ କରନ୍ତୁ।
 
-## Local connections {#local}
+## ସ୍ଥାନୀୟ ସଂଯୋଗ {#local}
 
-On native platforms, open **Settings → Connections → Add connection → Local**.
-Choose a name and a base directory, then select **Create**. Add a connection for
-each storage location you want to browse. Use **Sources** in the file view to
-switch between the default storage and your connections. You can also choose a
-default connection in Settings.
+ନେଟିଭ୍ ପ୍ଲାଟଫର୍ମରେ **ସେଟିଂସ୍ → ସଂଯୋଗ → ସଂଯୋଗ ଯୋଗ କରନ୍ତୁ → ସ୍ଥାନୀୟ** ଖୋଲନ୍ତୁ।
+ନାମ ଓ ମୂଳ ଡିରେକ୍ଟୋରି ବାଛି **ତିଆରି କରନ୍ତୁ** ବାଛନ୍ତୁ। ଦେଖିବାକୁ ଚାହୁଁଥିବା
+ପ୍ରତି ଷ୍ଟୋରେଜ୍ ସ୍ଥାନ ପାଇଁ ଗୋଟିଏ ସଂଯୋଗ ଯୋଗ କରନ୍ତୁ। ଡିଫଲ୍ଟ ଷ୍ଟୋରେଜ୍ ଓ ଆପଣଙ୍କ ସଂଯୋଗ ମଧ୍ୟରେ ବଦଳାଇବାକୁ
+ଫାଇଲ୍ ଦୃଶ୍ୟରେ **ଉତ୍ସ** ବ୍ୟବହାର କରନ୍ତୁ। ସେଟିଂସ୍‌ରେ ଏକ
+ଡିଫଲ୍ଟ ସଂଯୋଗ ମଧ୍ୟ ବାଛିପାରିବେ।
 
-By default, a connection with base directory `/mnt/data/notes` stores notes in
-`/mnt/data/notes/Documents`, templates in `/mnt/data/notes/Templates`, and packs
-in `/mnt/data/notes/Packs`. Open **Advanced** to change these directories:
+ଡିଫଲ୍ଟ ଭାବେ ମୂଳ ଡିରେକ୍ଟୋରି `/mnt/data/notes` ଥିବା ସଂଯୋଗରେ ଟିପ୍ପଣୀ
+`/mnt/data/notes/Documents` ରେ, ଟେମ୍ପଲେଟ୍ `/mnt/data/notes/Templates` ରେ ଓ ପ୍ୟାକ୍
+`/mnt/data/notes/Packs` ରେ ରହେ। ଏହି ଡିରେକ୍ଟୋରି ବଦଳାଇବାକୁ **ଉନ୍ନତ** ଖୋଲନ୍ତୁ:
 
-| ଡକ୍ୟୁମେଣ୍ଟ ଡିରେକ୍ଟୋରି                                 | Where notes are stored                 |
-| ----------------------------------------------------- | -------------------------------------- |
-| Empty                                                 | Documents disabled for this connection |
-| `Documents` (default)              | `/mnt/data/notes/Documents`            |
-| `myfolder`                                            | `/mnt/data/notes/myfolder`             |
-| `.`                                                   | `/mnt/data/notes` directly             |
-| `/mnt/other/notes` (absolute path) | `/mnt/other/notes`                     |
+| ଡକ୍ୟୁମେଣ୍ଟ ଡିରେକ୍ଟୋରି                               | ଟିପ୍ପଣୀ ରହିବା ସ୍ଥାନ               |
+| --------------------------------------------------- | --------------------------------- |
+| ଖାଲି                                                | ଏହି ସଂଯୋଗ ପାଇଁ ଦସ୍ତାବିଜ ନିଷ୍କ୍ରିୟ |
+| `Documents` (ଡିଫଲ୍ଟ)             | `/mnt/data/notes/Documents`       |
+| `myfolder`                                          | `/mnt/data/notes/myfolder`        |
+| `.`                                                 | ସିଧାସଳଖ `/mnt/data/notes` ରେ      |
+| `/mnt/other/notes` (ନିରପେକ୍ଷ ପଥ) | `/mnt/other/notes`                |
 
-The same rules apply to the Templates and Packs directory fields. An empty field
-disables that directory type for this connection, without creating a replacement
-folder. Use `.` to store files directly in the base folder.
-If you leave the base directory empty, every enabled directory must be an absolute path.
-Choosing a directory adds access to that folder; it does not import or move its
-existing files. Existing connections keep their configured directory layout.
+ଟେମ୍ପଲେଟ୍ ଓ ପ୍ୟାକ୍ ଡିରେକ୍ଟୋରି ଫିଲ୍ଡ ପାଇଁ ମଧ୍ୟ ସେହି ନିୟମ ଲାଗୁ ହୁଏ। ଫିଲ୍ଡ ଖାଲି ରଖିଲେ
+ବିକଳ୍ପ ଫୋଲ୍ଡର୍ ତିଆରି ନ କରି ଏହି ସଂଯୋଗ ପାଇଁ ସେହି ପ୍ରକାର ଡିରେକ୍ଟୋରି
+ନିଷ୍କ୍ରିୟ ହୁଏ। ମୂଳ ଫୋଲ୍ଡର୍ରେ ସିଧାସଳଖ ଫାଇଲ୍ ରଖିବାକୁ `.` ବ୍ୟବହାର କରନ୍ତୁ।
+ମୂଳ ଡିରେକ୍ଟୋରି ଖାଲି ଛାଡ଼ିଲେ ପ୍ରତି ସକ୍ରିୟ ଡିରେକ୍ଟୋରିର ପଥ ନିରପେକ୍ଷ ହେବା ଦରକାର।
+ଡିରେକ୍ଟୋରି ବାଛିଲେ ସେହି ଫୋଲ୍ଡର୍ ଖୋଲିହୁଏ। ସେଥିରେ ଆଗରୁ ଥିବା ଫାଇଲ୍
+ଆମଦାନି ବା ସ୍ଥାନାନ୍ତର ହୁଏ ନାହିଁ। ପୂର୍ବ ସଂଯୋଗଗୁଡ଼ିକର ଡିରେକ୍ଟୋରି ବିନ୍ୟାସ ସେପରି ରହେ।
 
-Paths **inside the file view** are relative to the selected source's Documents
-directory. For example, `/myfolder/note.bfly` inside a connection whose Documents
-directory is `/mnt/data/notes` means `/mnt/data/notes/myfolder/note.bfly` on disk.
-Do not enter the full device path in the file view or a template's note directory.
-Enter device paths in the connection's directory settings instead.
+**ଫାଇଲ୍ ଦୃଶ୍ୟ ଭିତରେ** ଥିବା ପଥ ବାଛିଥିବା ଉତ୍ସର Documents
+ଡିରେକ୍ଟୋରି ସାପେକ୍ଷରେ ଥାଏ। ଉଦାହରଣ ସ୍ୱରୂପ, Documents
+ଡିରେକ୍ଟୋରି `/mnt/data/notes` ଥିବା ସଂଯୋଗରେ `/myfolder/note.bfly` ଅର୍ଥ ଡିସ୍କରେ `/mnt/data/notes/myfolder/note.bfly`।
+ଫାଇଲ୍ ଦୃଶ୍ୟ ବା ଟେମ୍ପଲେଟ୍ର ଟିପ୍ପଣୀ ଡିରେକ୍ଟୋରିରେ ଡିଭାଇସ୍ର ପୂରା ପଥ ଦିଅନ୍ତୁ ନାହିଁ।
+ଡିଭାଇସ୍ ପଥ ସଂଯୋଗର ଡିରେକ୍ଟୋରି ସେଟିଂସ୍‌ରେ ଦିଅନ୍ତୁ।
 
-### Opening and removing connections
+### ସଂଯୋଗ ଖୋଲିବା ଓ ହଟାଇବା
 
-A note opened from a connection displays `@connection_name` after its path to
-identify the source. A `.bfly` or `.tbfly` note opened from your device's file
-manager uses its device path and saves back to that file. It does not need a
-connection name. Importing other formats creates a new Butterfly note when saved.
+ସଂଯୋଗରୁ ଖୋଲିଥିବା ଟିପ୍ପଣୀର ଉତ୍ସ ଚିହ୍ନିବାକୁ
+ପଥ ପରେ `@connection_name` ଦିଶେ। ଡିଭାଇସ୍ର ଫାଇଲ୍
+ମ୍ୟାନେଜର୍‌ରୁ ଖୋଲିଥିବା `.bfly` ବା `.tbfly` ଟିପ୍ପଣୀ ନିଜ ଡିଭାଇସ୍ ପଥ ବ୍ୟବହାର କରେ ଓ ସେହି ଫାଇଲ୍ରେ ସଞ୍ଚୟ ହୁଏ। ଏଥିପାଇଁ ସଂଯୋଗ
+ନାମ ଦରକାର ନାହିଁ। ଅନ୍ୟ ଫର୍ମାଟ୍ ଆମଦାନି କଲେ ସଞ୍ଚୟ ବେଳେ ନୂଆ Butterfly ଟିପ୍ପଣୀ ତିଆରି ହୁଏ।
 
-Removing a connection only removes its configuration from Butterfly. It does not
-delete or move notes, templates, or packs in the connected directories. Add the
-connection again to browse them. An open document whose connection was removed
-cannot save to that connection; reconnect it or export the note to another folder.
+ସଂଯୋଗ ହଟାଇଲେ Butterfly ରୁ କେବଳ ତାହାର ବିନ୍ୟାସ ହଟେ। ଯୋଡ଼ା ଥିବା ଡିରେକ୍ଟୋରିର ଟିପ୍ପଣୀ, ଟେମ୍ପଲେଟ୍ ବା ପ୍ୟାକ୍
+ହଟେ ନାହିଁ କି ସ୍ଥାନ ବଦଳାଏ ନାହିଁ। ସେଗୁଡ଼ିକ ଦେଖିବାକୁ
+ପୁଣି ସଂଯୋଗ ଯୋଗ କରନ୍ତୁ। ଖୋଲା ଦସ୍ତାବିଜର ସଂଯୋଗ ହଟିଥିଲେ ସେହି ସଂଯୋଗରେ ସଞ୍ଚୟ କରିହେବ ନାହିଁ।
+ପୁଣି ଯୋଡ଼ନ୍ତୁ ବା ଅନ୍ୟ ଫୋଲ୍ଡର୍କୁ ଟିପ୍ପଣୀ ରପ୍ତାନି କରନ୍ତୁ।
 
 ## Web {#web}
 
-The application data is stored in your browser. It is stored in a local storage.
-Open the developer tools in your browser and you will see the data.
+ଆପ୍ର ତଥ୍ୟ ଆପଣଙ୍କ ବ୍ରାଉଜରରେ ସଞ୍ଚୟ ହୁଏ। ଏହା ସ୍ଥାନୀୟ ଷ୍ଟୋରେଜ୍ରେ ରହେ।
+ତଥ୍ୟ ଦେଖିବାକୁ ବ୍ରାଉଜରରେ ଡେଭେଲପର୍ ଉପକରଣ ଖୋଲନ୍ତୁ।
 
-## Native platforms
+## ନେଟିଭ୍ ପ୍ଲାଟଫର୍ମ
 
-By default, the application saves the data in your documents folder in a subfolder called "Linwood/Butterfly". This folder is created when you save data for the first time. This folder can be changed in the settings.
+ଡିଫଲ୍ଟ ଭାବେ ଆପ୍ ଆପଣଙ୍କ ଦସ୍ତାବିଜ ଫୋଲ୍ଡର୍ରେ "Linwood/Butterfly" ନାମକ ଉପଫୋଲ୍ଡର୍ରେ ତଥ୍ୟ ସଞ୍ଚୟ କରେ। ପ୍ରଥମ ଥର ତଥ୍ୟ ସଞ୍ଚୟ କଲେ ଏହି ଫୋଲ୍ଡର୍ ତିଆରି ହୁଏ। ସେଟିଂସ୍‌ରେ ଏହି ଫୋଲ୍ଡର୍ ବଦଳାଇପାରିବେ।
 
-## Remote storage {#remote}
+## ଦୂରସ୍ଥ ସଞ୍ଚୟସ୍ଥାନ {#remote}
 
 :::note
 
-This feature is not available on the web.
+ୱେବ୍‌ରେ ଏହି ସୁବିଧା ଉପଲବ୍ଧ ନୁହେଁ।
 
 :::
 
-The application data can be stored on a remote server. This is useful if you want to share the data with other people or if you have multiple computers. Currently only the `WebDAV` protocol is supported.
+ଆପ୍ର ତଥ୍ୟ ଦୂର ସର୍ଭର୍ରେ ସଞ୍ଚୟ କରିପାରିବେ। ଅନ୍ୟମାନଙ୍କ ସହ ତଥ୍ୟ ବାଣ୍ଟିବାକୁ ଚାହିଁଲେ ବା ଏକାଧିକ କମ୍ପ୍ୟୁଟର ଥିଲେ ଏହା ଉପଯୋଗୀ। ବର୍ତ୍ତମାନ କେବଳ `WebDAV` ପ୍ରୋଟୋକଲ୍ ସମର୍ଥିତ।
 
-To add a remote server, open [Settings → Connections](../settings/#data-and-connections) and add a connection.
-Add the URL of the remote server and the username and password. After that you can specify the folder where the data is stored.
+ଦୂର ସର୍ଭର୍ ଯୋଗ କରିବାକୁ [ସେଟିଂସ୍ → ସଂଯୋଗ](../settings/#data-and-connections) ଖୋଲି ସଂଯୋଗ ଯୋଗ କରନ୍ତୁ।
+ଦୂର ସର୍ଭର୍ର URL, ବ୍ୟବହାରକାରୀ ନାମ ଓ ପାସୱାର୍ଡ୍ ଦିଅନ୍ତୁ। ତା’ପରେ ତଥ୍ୟ ରଖିବା ଫୋଲ୍ଡର୍ ନିର୍ଦ୍ଦିଷ୍ଟ କରିପାରିବେ।
 
-To get the WebDAV URL, please visit the documentation:
+WebDAV URL ପାଇବାକୁ ମାର୍ଗଦର୍ଶିକା ଦେଖନ୍ତୁ:
 
-[Nextcloud](https://docs.nextcloud.com/server/latest/user_manual/en/files/access_webdav.html) (it should look like this: `https://nextcloud.example.com/remote.php/dav/files/username/`, replace `username` and `nextcloud.example.com` with the correct values)
+[Nextcloud](https://docs.nextcloud.com/server/latest/user_manual/en/files/access_webdav.html) (ଏପରି ଦିଶିବା କଥା: `https://nextcloud.example.com/remote.php/dav/files/username/`, `username` ଓ `nextcloud.example.com` ବଦଳରେ ଠିକ୍ ମାନ ଦିଅନ୍ତୁ)
 
-### Instructions for NextCloud
+### Nextcloud ପାଇଁ ନିର୍ଦ୍ଦେଶ
 
-#### How to get the URL
+#### URL କିପରି ପାଇବେ
 
-1. Go to `Files`
-   ![](@assets/img/webDAV/URLstep1.png)
-2. Press the button on the bottom of the sidebar `Files settings`
-   ![](@assets/img/webDAV/URLstep2.png)
-3. Scroll down to the `WebDAV` section, then copy the full URL shown inside
-   ![](@assets/img/webDAV/URLstep3and4.png)
-4. Switch to Butterfly, and paste the URL in the URL input box in Butterfly
-   ![](@assets/img/webDAV/URLstep5.png)
+1. `Files` କୁ ଯାଆନ୍ତୁ
+  ![](@assets/img/webDAV/URLstep1.png)
+2. ପାର୍ଶ୍ୱ ପଟି ତଳେ `Files settings` ବଟନ୍ ଦବାନ୍ତୁ
+  ![](@assets/img/webDAV/URLstep2.png)
+3. `WebDAV` ବିଭାଗକୁ ତଳକୁ ସ୍କ୍ରୋଲ୍ କରି ସେଠାରେ ଦିଶୁଥିବା ପୂରା URL କପି କରନ୍ତୁ
+  ![](@assets/img/webDAV/URLstep3and4.png)
+4. Butterfly କୁ ଫେରି URL ଇନପୁଟ୍ ବାକ୍ସରେ URL ଲଗାନ୍ତୁ
+  ![](@assets/img/webDAV/URLstep5.png)
 
-#### How to get the password and username
+#### ପାସୱାର୍ଡ ଓ ବ୍ୟବହାରକାରୀ ନାମ କିପରି ପାଇବେ
 
-1. Go to your Nextcloud account info by pressing the profile picture on the corner
-2. Then, press `Settings`
-   ![](@assets/img/webDAV/Name1.png)
-3. In the Security tab, scroll down to `Devices & sessions`
-4. Enter any name for the app name input box
-   - "Butterfly Connection" is a good name to use, as it is identifiable and clear.
-5. Press the button called `Create new app password`
-   ![](@assets/img/webDAV/Name2.png)
-6. After authenticating, copy the app password username shown on the page, and paste it in the username input box in Butterfly
-   ![](@assets/img/webDAV/Name3.png)
-7. Finally, copy the password and paste it in the password input box in Butterfly
-   ![](@assets/img/webDAV/Name4.png)
+1. କୋଣରେ ପ୍ରୋଫାଇଲ୍ ଛବି ଦବାଇ Nextcloud ଖାତାର ବିବରଣୀକୁ ଯାଆନ୍ତୁ
+2. ତା’ପରେ `Settings` ଦବାନ୍ତୁ
+  ![](@assets/img/webDAV/Name1.png)
+3. ସୁରକ୍ଷା ଟ୍ୟାବ୍‌ରେ `Devices & sessions` ଯାଏଁ ତଳକୁ ସ୍କ୍ରୋଲ୍ କରନ୍ତୁ
+4. ଆପ୍ ନାମ ଇନପୁଟ୍ ବାକ୍ସରେ ଇଚ୍ଛାମତେ ନାମ ଦିଅନ୍ତୁ
+   - "Butterfly Connection" ଏକ ଭଲ ନାମ, କାରଣ ଏହା ସ୍ପଷ୍ଟ ଓ ସହଜରେ ଚିହ୍ନିହୁଏ।
+5. `Create new app password` ବଟନ୍ ଦବାନ୍ତୁ
+  ![](@assets/img/webDAV/Name2.png)
+6. ପ୍ରମାଣୀକରଣ ପରେ ପୃଷ୍ଠାରେ ଦିଶୁଥିବା ଆପ୍ ପାସୱାର୍ଡ୍ର ବ୍ୟବହାରକାରୀ ନାମ କପି କରି Butterfly ରେ ବ୍ୟବହାରକାରୀ ନାମ ଇନପୁଟ୍ ବାକ୍ସରେ ଲଗାନ୍ତୁ
+  ![](@assets/img/webDAV/Name3.png)
+7. ଶେଷରେ ପାସୱାର୍ଡ୍ କପି କରି Butterfly ରେ ପାସୱାର୍ଡ୍ ଇନପୁଟ୍ ବାକ୍ସରେ ଲଗାନ୍ତୁ
+  ![](@assets/img/webDAV/Name4.png)
 
-#### Finalizing the connection setup
+#### ସଂଯୋଗ ସେଟିଂ ଶେଷ କରିବା
 
-After doing the above, press the `Connect` button.
+ଏସବୁ କରିବା ପରେ `Connect` ବଟନ୍ ଦବାନ୍ତୁ।
 
-If you have done everything correctly, there will be some new stuff down the popup.
-![2 new input boxes appear down the list in the popup](@assets/img/webDAV/Directory1.jpg)
+ସବୁ ଠିକ୍ କରିଥିଲେ ପପ୍‌ଅପ୍‌ର ତଳେ କିଛି ନୂଆ ବିକଳ୍ପ ଦିଶିବ।
+![ପପ୍‌ଅପ୍ ତାଲିକାର ତଳେ ଦୁଇଟି ନୂଆ ଇନପୁଟ୍ ବାକ୍ସ ଦିଶୁଛି](@assets/img/webDAV/Directory1.jpg)
 
-Type the name of this connection in the `Name` inputbox, you can name it anything.
+`Name` ଇନପୁଟ୍ ବାକ୍ସରେ ଏହି ସଂଯୋଗ ପାଇଁ ଇଚ୍ଛାମତେ ନାମ ଲେଖନ୍ତୁ।
 
-Then, for the `Directory` inputbox, you need to type where should Butterfly store stuff inside this cloud storage.
+ତା’ପରେ ଏହି କ୍ଲାଉଡ୍ ଷ୍ଟୋରେଜ୍ରେ Butterfly କେଉଁଠି ତଥ୍ୟ ରଖିବ ତାହା `Directory` ଇନପୁଟ୍ ବାକ୍ସରେ ଲେଖନ୍ତୁ।
 
-For example:
-if you type `ButterflyDocs` for `Directory`, Butterfly will store all your files inside the `ButterflyDocs` folder in your cloud storage.
+ଉଦାହରଣ ସ୍ୱରୂପ:
+`Directory` ରେ `ButterflyDocs` ଲେଖିଲେ Butterfly କ୍ଲାଉଡ୍ ଷ୍ଟୋରେଜ୍ର `ButterflyDocs` ଫୋଲ୍ଡର୍ ଭିତରେ ଆପଣଙ୍କ ସବୁ ଫାଇଲ୍ ରଖିବ।
 
 :::note
 
-- Avoid symbols in folder names (to be safe)
-- Butterfly will create the folder if it doesnt exist
-  :::
+- ସତର୍କତା ପାଇଁ ଫୋଲ୍ଡର୍ ନାମରେ ବିଶେଷ ଚିହ୍ନ ଏଡ଼ାନ୍ତୁ
+- ଫୋଲ୍ଡର୍ ନ ଥିଲେ Butterfly ତିଆରି କରିବ
+:::
 
-Lastly, after typing the name of the folder you want Butterfly to store your notes in, press `Create`.
+ଶେଷରେ Butterfly ଯେଉଁ ଫୋଲ୍ଡର୍ରେ ଟିପ୍ପଣୀ ରଖିବ ତାହାର ନାମ ଲେଖି `Create` ଦବାନ୍ତୁ।
 
-That's it. Syncing to the cloud should work now. 🎉
+ବାସ୍‌, ଏତିକି। ଏବେ କ୍ଲାଉଡ୍ ସିଙ୍କ୍ କାମ କରିବା କଥା। 🎉
 
-### Offline sync {#offline}
+### ଅଫଲାଇନ୍ ସିଙ୍କ୍ {#offline}
 
-This feature allows you to edit your files on remote servers while you are offline.
-Open the popup menu on a file or folder and click on `Sync`. This will download the file or folder and save it locally. To sync the whole root directory, click on the checkmark in the create dialog or click on the remote in the setting and click on the checkmark in the manage section.
+ଏହି ସୁବିଧା ଦ୍ୱାରା ଅଫଲାଇନ୍‌ରେ ଥିଲେ ମଧ୍ୟ ଦୂର ସର୍ଭର୍ର ଫାଇଲ୍ ସମ୍ପାଦନା କରିପାରିବେ।
+ଫାଇଲ୍ ବା ଫୋଲ୍ଡର୍ରେ ପପ୍‌ଅପ୍ ମେନୁ ଖୋଲି `Sync` କ୍ଲିକ୍ କରନ୍ତୁ। ଏହା ଫାଇଲ୍ ବା ଫୋଲ୍ଡର୍ ଡାଉନଲୋଡ୍ କରି ସ୍ଥାନୀୟ ଭାବେ ସଞ୍ଚୟ କରିବ। ପୂରା ମୂଳ ଡିରେକ୍ଟୋରି ସିଙ୍କ୍ କରିବାକୁ ତିଆରି ସଂଳାପ ବାକ୍ସରେ ଠିକ୍ ଚିହ୍ନ କ୍ଲିକ୍ କରନ୍ତୁ ବା ସେଟିଂସ୍‌ରେ ଦୂର ସଂଯୋଗ କ୍ଲିକ୍ କରି ପରିଚାଳନା ବିଭାଗରେ ଠିକ୍ ଚିହ୍ନ କ୍ଲିକ୍ କରନ୍ତୁ।
 
-There are a few limitations:
+କିଛି ସୀମାବଦ୍ଧତା ଅଛି:
 
-- You cannot delete a file or folder while you are offline.
-- You cannot add, edit or delete templates while you are offline.
+- ଅଫଲାଇନ୍‌ରେ ଥିଲେ ଫାଇଲ୍ ବା ଫୋଲ୍ଡର୍ ହଟାଇପାରିବେ ନାହିଁ।
+- ଅଫଲାଇନ୍‌ରେ ଥିଲେ ଟେମ୍ପଲେଟ୍ ଯୋଡ଼ିପାରିବେ ନାହିଁ, ସମ୍ପାଦନା କରିପାରିବେ ନାହିଁ କି ହଟାଇପାରିବେ ନାହିଁ।
 
-## Other storage methods
+## ଅନ୍ୟ ସଞ୍ଚୟ ପଦ୍ଧତି
 
-If you are on a native device you can also sync the application directory with your favorite platform.
-Google Drive has [an official app](https://www.google.com/drive/download/) on Windows and there are unofficial ones on the Play Store.
-On Linux you can also use the native remote storage system and change your data directory to this or add a new external storage if you click on the add connection button.
+ନେଟିଭ୍ ଡିଭାଇସ୍ରେ ନିଜ ପସନ୍ଦର ପ୍ଲାଟଫର୍ମ ସହ ଆପ୍ ଡିରେକ୍ଟୋରି ମଧ୍ୟ ସିଙ୍କ୍ କରିପାରିବେ।
+Windows ରେ Google Drive ର [ଅଧିକୃତ ଆପ୍](https://www.google.com/drive/download/) ଅଛି ଓ Play Store ରେ ଅନଧିକୃତ ଆପ୍ ମିଳେ।
+Linux ରେ ନିଜ ସିଷ୍ଟମ୍‌ର ଦୂର ଷ୍ଟୋରେଜ୍ ବ୍ୟବହାର କରି ତଥ୍ୟ ଡିରେକ୍ଟୋରିକୁ ସେଠାକୁ ବଦଳାଇପାରିବେ ବା ସଂଯୋଗ ଯୋଗ କରନ୍ତୁ ବଟନ୍ କ୍ଲିକ୍ କରି ନୂଆ ବାହ୍ୟ ଷ୍ଟୋରେଜ୍ ଯୋଡ଼ିପାରିବେ।
 
-## Supported file types {#supported-file-types}
+## ସମର୍ଥିତ ଫାଇଲ୍ ପ୍ରକାର {#supported-file-types}
 
-Butterfly supports importing SVG, Butterfly Note (.bfly), Butterfly Raw Note (.tbfly).
+Butterfly ରେ SVG, Butterfly Note (.bfly), Butterfly Raw Note (.tbfly) ଆମଦାନି କରିହୁଏ।
 
-For the steps to bring files into a document or create output files, see [Importing](../importing/) and [Exporting](../exporting/).
+ଦସ୍ତାବିଜକୁ ଫାଇଲ୍ ଆଣିବା ବା ଆଉଟପୁଟ୍ ଫାଇଲ୍ ତିଆରି କରିବା ପଦକ୍ଷେପ ପାଇଁ [ଆମଦାନି](../importing/) ଓ [ରପ୍ତାନି](../exporting/) ଦେଖନ୍ତୁ।
 
-### Butterfly Note (.bfly)
+### Butterfly ଟିପ୍ପଣୀ (.bfly)
 
-This file type is the recommended format for saving notes.
+ଟିପ୍ପଣୀ ସଞ୍ଚୟ ପାଇଁ ଏହି ଫାଇଲ୍ ଫର୍ମାଟ୍ ସୁପାରିସ କରାଯାଏ।
 
-It is a zip archive containing the information (mostly in JSON files) about the note.
-These included JSON files aren't optimized to be readable by a human in its raw form.
+ଏହା ଏକ ZIP ଆର୍କାଇଭ୍ ଯେଉଁଥିରେ ଟିପ୍ପଣୀର ତଥ୍ୟ ଥାଏ (ମୁଖ୍ୟତଃ JSON ଫାଇଲ୍ରେ)।
+ଏହି JSON ଫାଇଲ୍ଗୁଡ଼ିକ ମୂଳ ରୂପରେ ମଣିଷ ସହଜରେ ପଢ଼ିବା ପାଇଁ ସଜାଯାଇ ନାହିଁ।
 
-### Butterfly Raw Note (.tbfly)
+### Butterfly କଞ୍ଚା ଟିପ୍ପଣୀ (.tbfly)
 
-This file is recommended for use with version control software like git.
+git ପରି ସଂସ୍କରଣ ନିୟନ୍ତ୍ରଣ ସଫ୍ଟୱେର୍ ସହ ଏହି ଫାଇଲ୍ ବ୍ୟବହାର କରିବାକୁ ସୁପାରିସ କରାଯାଏ।
 
-This file is **not** a zip archive; instead it is a _JSON_ file.
-It contains all the information about the note in a single JSON file that is optimized for being readable and nicely formatted. It is slower to load than the normal Butterfly Note.
+ଏହି ଫାଇଲ୍ ZIP ଆର୍କାଇଭ୍ **ନୁହେଁ**, ଏହା ଏକ _JSON_ ଫାଇଲ୍।
+ଏଥିରେ ଟିପ୍ପଣୀର ସବୁ ତଥ୍ୟ ଗୋଟିଏ JSON ଫାଇଲ୍ରେ ସୁନ୍ଦର ଓ ସହଜରେ ପଢ଼ିହେବା ଭଳି ସଜାଇ ରଖାଯାଏ। ସାଧାରଣ Butterfly Note ଅପେକ୍ଷା ଏହା ଲୋଡ୍ ହେବାକୁ ଅଧିକ ସମୟ ଲାଗେ।
 
 ### SVG
 
-This file type doesn't save information about the note!
-When this file is imported into Butterfly, it is treated as a single image.
+ଏହି ପ୍ରକାର ଫାଇଲ୍ ଟିପ୍ପଣୀର ତଥ୍ୟ ସଞ୍ଚୟ କରେ ନାହିଁ!
+Butterfly ରେ ଆମଦାନି କଲେ ଏହି ଫାଇଲ୍କୁ ଗୋଟିଏ ଛବି ଭାବେ ନିଆଯାଏ।
 
-Use this _ONLY_ when the note shouldn't be modified by Butterfly.
+Butterfly ରେ ଟିପ୍ପଣୀ ବଦଳାଇବାର ନ ଥିଲେ _କେବଳ_ ଏହା ବ୍ୟବହାର କରନ୍ତୁ।

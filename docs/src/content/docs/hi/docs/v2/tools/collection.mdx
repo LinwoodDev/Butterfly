@@ -1,24 +1,24 @@
 ---
-title: Collection tool
+title: संग्रह
 ---
 
 import {Cursor, Selection, TextT, Trash, Stack} from "@phosphor-icons/react";
 
-:::note[⚡ Action tool]
+:::note[⚡ कार्रवाई]
 
-This is a special action tool.
-It can't be selected and will run the action immediately when you click on it.
+यह तुरंत कार्रवाई करने वाला विशेष टूल है।
+इसे चुना नहीं जा सकता। क्लिक करते ही इसकी कार्रवाई हो जाती है।
 
 :::
 
-With this tool group multiple elements together. For more complex grouping see [layers](../../layers).
+इस टूल से कई एलिमेंट को एक समूह में रखें। ज़्यादा जटिल समूहों के लिए [लेयर](../../layers) देखें।
 
-When you create an object, its collection will be set to the active collection set in the configuration. To change the collection of an existing object click "Change collection" and then proceed to type the name of the collection (which may or may not already exist). Leaving the collection field empty will set the collection to the default collection.
+नया ऑब्जेक्ट बनाने पर वह सेटिंग्स में तय सक्रिय संग्रह में जुड़ जाता है। मौजूदा ऑब्जेक्ट का संग्रह बदलने के लिए "संग्रह बदलें" पर क्लिक करें और संग्रह का नाम लिखें। इस नाम का संग्रह पहले से होना ज़रूरी नहीं है। संग्रह फ़ील्ड खाली छोड़ने पर डिफ़ॉल्ट संग्रह सेट हो जाएगा।
 
-To select the active collection click on its name in the collection tool menu. There can only be one empty collection at once, and it will vanish as soon as another collection is selected.
+किसी संग्रह को सक्रिय बनाने के लिए संग्रह टूल के मेन्यू में उसके नाम पर क्लिक करें। एक समय में सिर्फ़ एक खाली संग्रह हो सकता है और दूसरा संग्रह चुनते ही वह गायब हो जाएगा।
 
-* <Cursor className="inline-icon" /> `Select a custom collection` - Selects an existing named collection or creates a new empty collection, then makes it active.
-* <Selection className="inline-icon" /> `Select` - Selects all elements of the active collection.
-* <TextT className="inline-icon" /> `Rename` - Changes the name of the active collection. Renaming the default collection moves its elements into the entered collection name.
-* <Trash className="inline-icon" /> `Delete elements` - Deletes the active collection along with all of its elements.
-* <Stack className="inline-icon" /> `Move to Layer` - Moves all elements in the active collection to a specific layer.
+* <Cursor className="inline-icon" /> `Select a custom collection` - मौजूदा नाम वाला संग्रह चुनता है या नया खाली संग्रह बनाता है और उसे सक्रिय करता है।
+* <Selection className="inline-icon" /> `Select` - सक्रिय संग्रह के सभी एलिमेंट चुनता है।
+* <TextT className="inline-icon" /> `Rename` - सक्रिय संग्रह का नाम बदलता है। डिफ़ॉल्ट संग्रह का नाम बदलने पर उसके एलिमेंट दर्ज किए गए नाम वाले संग्रह में चले जाते हैं।
+* <Trash className="inline-icon" /> `Delete elements` - सक्रिय संग्रह और उसके सभी एलिमेंट हटाता है।
+* <Stack className="inline-icon" /> `Move to Layer` - सक्रिय संग्रह के सभी एलिमेंट एक खास लेयर में ले जाता है।

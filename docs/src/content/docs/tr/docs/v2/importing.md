@@ -1,26 +1,26 @@
 ---
-title: Importing
+title: İçe aktarma
 ---
 
-Butterfly can bring documents and media into an open note. Open **Add** in the document toolbar and choose an item in the **Import** section. The available entries depend on your device; the file picker can offer more formats than the quick entries shown in the catalog.
+Butterfly’da açık bir nota belge ve medya dosyaları ekleyebilirsiniz. Belge araç çubuğunda **Ekle** menüsünü açıp **İçe Aktar** bölümünden bir öğe seçin. Kullanılabilir seçenekler cihazınıza bağlıdır. Dosya seçici, katalogdaki hızlı seçeneklerden daha fazla biçim sunabilir.
 
-## Choose a source
+## Kaynak seçme
 
-- **File** opens the file picker for supported documents and media. You can select multiple images and import them together.
-- **OneNote** selects a `.one` section or `.onepkg` notebook package. See the [OneNote guide](../onenote/) for export steps and conversion limits.
-- **Camera** captures an image on devices that provide a camera.
+- **Dosya**, desteklenen belgeler ve medya dosyaları için dosya seçiciyi açar. Birden fazla görsel seçip bunları birlikte içe aktarabilirsiniz.
+- **OneNote** ile bir `.one` bölümü veya `.onepkg` not defteri paketi seçebilirsiniz. Dışa aktarma adımları ve dönüştürme sınırlamaları için [OneNote kılavuzuna](../onenote/) bakın.
+- **Kamera** ile kameralı cihazlarda fotoğraf çekebilirsiniz.
 
-The import workflow also supports Butterfly notes (`.bfly` and `.tbfly`), Xournal++ (`.xopp`), Markdown, images, SVG, and PDF. The [storage guide](../storage/#supported-file-types) explains the two Butterfly note formats.
+Butterfly notları (`.bfly` ve `.tbfly`), Xournal++ (`.xopp`), Markdown, görseller, SVG ve PDF de içe aktarılabilir. [Depolama kılavuzu](../storage/#supported-file-types), iki Butterfly not biçimini açıklar.
 
-## Place content on the canvas
+## İçeriği tuvale yerleştirme
 
-1. Open the note where you want the content.
-2. Choose **Add → Import**, then select a source and file.
-3. Follow the import dialog. Some formats have additional options before you confirm.
-4. Place or adjust the imported content on the canvas as needed.
+1. İçeriği eklemek istediğiniz notu açın.
+2. **Ekle → İçe Aktar** seçeneğini belirleyip kaynak ve dosya seçin.
+3. İçe aktarma iletişim kutusundaki yönergeleri izleyin. Bazı biçimlerde onaylamadan önce ek seçenekleri ayarlayabilirsiniz.
+4. İçe aktardığınız içeriği tuvale yerleştirin ve gerektiği gibi ayarlayın.
 
-For repeated imports of the same type, use the pin button beside an import entry in **Add**. The resulting toolbar tool starts that import when used on the canvas, at the position you choose. You can change its import type from the tool properties.
+Aynı türde içerikleri sık sık içe aktarıyorsanız **Ekle** menüsünde ilgili içe aktarma seçeneğinin yanındaki sabitleme düğmesini kullanın. Araç çubuğuna eklenen bu aracı tuvalde kullandığınızda seçtiğiniz konumda içe aktarma işlemi başlar. İçe aktarma türünü araç özelliklerinden değiştirebilirsiniz.
 
-When selecting multiple images through **File** or an image import tool, Butterfly arranges them vertically in selection order. Place the group on the canvas in one step; each image remains separately editable afterward.
+**Dosya** seçeneğiyle veya bir görsel içe aktarma aracıyla birden fazla görsel seçtiğinizde Butterfly, görselleri seçim sırasına göre alt alta dizer. Grubu tek adımda tuvale yerleştirin. Ardından her görseli ayrı ayrı düzenleyebilirsiniz.
 
-An imported SVG is placed as an image rather than being converted into separate editable Butterfly shapes. If you need to keep editing the original Butterfly note, import or open a `.bfly` or `.tbfly` file instead. To produce files for another app, see [Exporting](../exporting/).
+İçe aktarılan SVG, tek bir görsel olarak yerleştirilir. Ayrı ayrı düzenlenebilen Butterfly şekillerine dönüştürülmez. Özgün Butterfly notunu düzenlemeye devam etmek istiyorsanız bir `.bfly` veya `.tbfly` dosyasını içe aktarın ya da açın. Başka bir uygulama için dosya oluşturmak istiyorsanız [Dışa aktarma](../exporting/) bölümüne bakın.

@@ -1,26 +1,26 @@
 ---
-title: Laser tool
+title: ଲେଜର୍ ଉପକରଣ
 ---
 
-With this tool you can draw on this paper temporarily. After a while, the drawing fades away.
-Add a new drawing to the paper to cancel the previous laser stroke.
+ଏହି ଉପକରଣରେ କାଗଜରେ ଅସ୍ଥାୟୀ ଭାବେ ଆଙ୍କିପାରିବେ। କିଛି ସମୟ ପରେ ଚିତ୍ର ଧୀରେ ଧୀରେ ଲିଭିଯାଏ।
+ପୂର୍ବ ଲେଜର୍ ଗାର ବାତିଲ କରିବାକୁ କାଗଜରେ ନୂଆ ଚିତ୍ର ଆଙ୍କନ୍ତୁ।
 
-For marks that should remain in the document, use the [Pen tool](../pen/) instead.
+ଦସ୍ତାବିଜରେ ରହିବା ଦରକାର ଥିବା ଚିହ୍ନ ପାଇଁ [କଳମ ଉପକରଣ](../pen/) ବ୍ୟବହାର କରନ୍ତୁ।
 
-## Configuration
+## ସେଟିଂସ୍
 
-|         Property |       Default       | ବିବରଣୀ                                                                                                                |
-| ---------------: | :-----------------: | :-------------------------------------------------------------------------------------------------------------------- |
-|             ରଙ୍ଗ |         ନାଲି        | The color that will be drawn.                                                                         |
-|     ଲାଇନ୍ ପ୍ରସ୍ଥ |          5          | The width of the stroke.                                                                              |
-|           ଚିରକରଣ | 0.4 | The effect of pressure on the stroke size. Set it to `0` for a constant stroke width. |
-|          ଦୀର୍ଘତା |          5          | The duration in seconds that the drawing will stay visible.                                           |
-| ଦୀର୍ଘତା ଲୁଚାନ୍ତୁ | 0.5 | How long the laser stroke takes to disappear.                                                         |
-|         ଅନିମେସନ୍ |         Fade        | The animation used when the laser stroke disappears.                                                  |
+|              ଗୁଣ |        ଡିଫଲ୍ଟ       | ବିବରଣୀ                                                           |
+| ---------------: | :-----------------: | :--------------------------------------------------------------- |
+|             ରଙ୍ଗ |         ନାଲି        | ଯେଉଁ ରଙ୍ଗରେ ଅଙ୍କାଯିବ।                                            |
+|     ଲାଇନ୍ ପ୍ରସ୍ଥ |          5          | ଲାଇନ୍ ପ୍ରସ୍ଥ.                                    |
+|       ପତଳା କରିବା | 0.4 | ଗାର ଆକାର ଉପରେ ଚାପର ପ୍ରଭାବ। ଗାରର ମୋଟେଇ ସ୍ଥିର ରଖିବାକୁ `0` ଦିଅନ୍ତୁ। |
+|          ଦୀର୍ଘତା |          5          | ଚିତ୍ର କେତେ ସେକେଣ୍ଡ ଦିଶିବ।                                        |
+| ଦୀର୍ଘତା ଲୁଚାନ୍ତୁ | 0.5 | ଲେଜର୍ ଗାର ଲିଭିବାକୁ କେତେ ସମୟ ଲାଗେ।                                |
+|         ଅନିମେସନ୍ |     ଧୀରେ ଲିଭିବା     | ଲେଜର୍ ଗାର ଲିଭିବାବେଳେ ବ୍ୟବହୃତ ଆନିମେସନ୍।                           |
 
-## Animation modes
+## ଆନିମେସନ୍ ମୋଡ୍
 
-| Mode | ବିବରଣୀ                                                              |
-| ---: | :------------------------------------------------------------------ |
-| Fade | The stroke fades out after the duration has passed. |
-|   ପଥ | The stroke disappears along the drawn path.         |
+|        ମୋଡ୍ | ବିବରଣୀ                             |
+| ----------: | :--------------------------------- |
+| ଧୀରେ ଲିଭିବା | ନିର୍ଦ୍ଧାରିତ ସମୟ ପରେ ଗାର ଧୀରେ ଲିଭେ। |
+|          ପଥ | ଗାର ଅଙ୍କା ପଥ ଅନୁସାରେ ଲିଭେ।         |

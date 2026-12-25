@@ -3,149 +3,149 @@ title: Αποθήκευση
 sidebar_position: 2
 ---
 
-There are multiple ways of storing notes in Butterfly.
-Either by using your device storage, or by using the cloud storage (WebDAV).
+Υπάρχουν διάφοροι τρόποι αποθήκευσης σημειώσεων στο Butterfly.
+Μπορείτε να χρησιμοποιήσετε τον αποθηκευτικό χώρο της συσκευής σας ή το cloud (WebDAV).
 
-## Data directory {#data-directory}
+## Κατάλογος δεδομένων {#data-directory}
 
-The data directory is the directory where documents, templates, and packs are stored.
-On desktop you can find it in `~/Documents/Linwood/Butterfly`.
+Στον κατάλογο δεδομένων αποθηκεύονται τα έγγραφα, τα πρότυπα και τα πακέτα.
+Στον υπολογιστή θα τον βρείτε στη διαδρομή `~/Documents/Linwood/Butterfly`.
 Στο κινητό είναι σε `getExternalFilesDir(null)/Linwood/Butterfly`.
-You can also change it under [Settings → Data](../settings/#data-and-connections).
+Μπορείτε επίσης να τον αλλάξετε από τις [Ρυθμίσεις → Δεδομένα](../settings/#data-and-connections).
 
-Σε αυτόν τον κατάλογο θα βρείτε έναν φάκελο `Documents`, `Templates` και `Packs`.
+Σε αυτόν τον κατάλογο θα βρείτε τους φακέλους `Documents`, `Templates` και `Packs`.
 
-Changing **Settings → Data → Data directory** moves the existing application data
-to the new directory. To browse additional folders while keeping this directory,
-add local connections instead.
+Η αλλαγή της επιλογής **Ρυθμίσεις → Δεδομένα → Κατάλογος δεδομένων** μεταφέρει τα υπάρχοντα δεδομένα της εφαρμογής
+στον νέο κατάλογο. Για να περιηγηθείτε σε πρόσθετους φακέλους διατηρώντας αυτόν τον κατάλογο,
+προσθέστε τοπικές συνδέσεις.
 
-## Local connections {#local}
+## Τοπικές συνδέσεις {#local}
 
-On native platforms, open **Settings → Connections → Add connection → Local**.
-Choose a name and a base directory, then select **Create**. Add a connection for
-each storage location you want to browse. Use **Sources** in the file view to
-switch between the default storage and your connections. You can also choose a
-default connection in Settings.
+Στις εγγενείς εφαρμογές, ανοίξτε τις **Ρυθμίσεις → Συνδέσεις → Προσθήκη σύνδεσης → Τοπική**.
+Επιλέξτε όνομα και βασικό κατάλογο και πατήστε **Δημιουργία**. Προσθέστε μία σύνδεση για
+κάθε χώρο αποθήκευσης στον οποίο θέλετε να περιηγηθείτε. Χρησιμοποιήστε τις **Πηγές** στην προβολή αρχείων για
+εναλλαγή μεταξύ του προεπιλεγμένου χώρου αποθήκευσης και των συνδέσεών σας. Μπορείτε επίσης να επιλέξετε μια
+προεπιλεγμένη σύνδεση στις Ρυθμίσεις.
 
-By default, a connection with base directory `/mnt/data/notes` stores notes in
-`/mnt/data/notes/Documents`, templates in `/mnt/data/notes/Templates`, and packs
-in `/mnt/data/notes/Packs`. Open **Advanced** to change these directories:
+Από προεπιλογή, μια σύνδεση με βασικό κατάλογο `/mnt/data/notes` αποθηκεύει τις σημειώσεις στο
+`/mnt/data/notes/Documents`, τα πρότυπα στο `/mnt/data/notes/Templates` και τα πακέτα
+στο `/mnt/data/notes/Packs`. Ανοίξτε τις **Ρυθμίσεις για προχωρημένους** για να αλλάξετε αυτούς τους καταλόγους:
 
-| Κατάλογος εγγράφων                                    | Where notes are stored                 |
-| ----------------------------------------------------- | -------------------------------------- |
-| Empty                                                 | Documents disabled for this connection |
-| `Documents` (default)              | `/mnt/data/notes/Documents`            |
-| `myfolder`                                            | `/mnt/data/notes/myfolder`             |
-| `.`                                                   | `/mnt/data/notes` directly             |
-| `/mnt/other/notes` (absolute path) | `/mnt/other/notes`                     |
+| Κατάλογος εγγράφων                                       | Θέση αποθήκευσης των σημειώσεων                       |
+| -------------------------------------------------------- | ----------------------------------------------------- |
+| Κενό                                                     | Τα έγγραφα είναι απενεργοποιημένα για αυτή τη σύνδεση |
+| `Documents` (Προεπιλογή)              | `/mnt/data/notes/Documents`                           |
+| `myfolder`                                               | `/mnt/data/notes/myfolder`                            |
+| `.`                                                      | Απευθείας στο `/mnt/data/notes`                       |
+| `/mnt/other/notes` (απόλυτη διαδρομή) | `/mnt/other/notes`                                    |
 
-The same rules apply to the Templates and Packs directory fields. An empty field
-disables that directory type for this connection, without creating a replacement
-folder. Use `.` to store files directly in the base folder.
-If you leave the base directory empty, every enabled directory must be an absolute path.
-Choosing a directory adds access to that folder; it does not import or move its
-existing files. Existing connections keep their configured directory layout.
+Οι ίδιοι κανόνες ισχύουν για τα πεδία καταλόγων προτύπων και πακέτων. Αν αφήσετε ένα πεδίο κενό,
+απενεργοποιείται αυτός ο τύπος καταλόγου για τη σύνδεση χωρίς να δημιουργηθεί
+άλλος φάκελος στη θέση του. Χρησιμοποιήστε `.` για να αποθηκεύετε αρχεία απευθείας στον βασικό φάκελο.
+Αν αφήσετε κενό το πεδίο βασικού καταλόγου, κάθε ενεργός κατάλογος πρέπει να έχει απόλυτη διαδρομή.
+Η επιλογή καταλόγου παρέχει πρόσβαση σε αυτόν τον φάκελο χωρίς να εισάγει ή να μετακινεί τα
+υπάρχοντα αρχεία του. Οι υπάρχουσες συνδέσεις διατηρούν τη διάταξη καταλόγων που έχετε ορίσει.
 
-Paths **inside the file view** are relative to the selected source's Documents
-directory. For example, `/myfolder/note.bfly` inside a connection whose Documents
-directory is `/mnt/data/notes` means `/mnt/data/notes/myfolder/note.bfly` on disk.
-Do not enter the full device path in the file view or a template's note directory.
-Enter device paths in the connection's directory settings instead.
+Οι διαδρομές **μέσα στην προβολή αρχείων** είναι σχετικές με τον κατάλογο εγγράφων
+της επιλεγμένης πηγής. Για παράδειγμα, η διαδρομή `/myfolder/note.bfly` σε μια σύνδεση με κατάλογο εγγράφων
+`/mnt/data/notes` αντιστοιχεί στη διαδρομή `/mnt/data/notes/myfolder/note.bfly` στον δίσκο.
+Μην πληκτρολογείτε την πλήρη διαδρομή της συσκευής στην προβολή αρχείων ή στον κατάλογο σημειώσεων ενός προτύπου.
+Εισαγάγετε τις διαδρομές της συσκευής στις ρυθμίσεις καταλόγων της σύνδεσης.
 
-### Opening and removing connections
+### Άνοιγμα και κατάργηση συνδέσεων
 
-A note opened from a connection displays `@connection_name` after its path to
-identify the source. A `.bfly` or `.tbfly` note opened from your device's file
-manager uses its device path and saves back to that file. It does not need a
-connection name. Importing other formats creates a new Butterfly note when saved.
+Όταν ανοίγετε σημείωση από σύνδεση, εμφανίζεται το `@connection_name` μετά τη διαδρομή της για
+να αναγνωρίζετε την πηγή. Μια σημείωση `.bfly` ή `.tbfly` που ανοίγετε από τη διαχείριση αρχείων
+της συσκευής σας χρησιμοποιεί τη διαδρομή της στη συσκευή και αποθηκεύεται στο ίδιο αρχείο. Δεν χρειάζεται
+όνομα σύνδεσης. Αν εισαγάγετε άλλες μορφές, δημιουργείται νέα σημείωση Butterfly κατά την αποθήκευση.
 
-Removing a connection only removes its configuration from Butterfly. It does not
-delete or move notes, templates, or packs in the connected directories. Add the
-connection again to browse them. An open document whose connection was removed
-cannot save to that connection; reconnect it or export the note to another folder.
+Η κατάργηση μιας σύνδεσης αφαιρεί μόνο τις ρυθμίσεις της από το Butterfly. Δεν
+διαγράφει ούτε μετακινεί σημειώσεις, πρότυπα ή πακέτα στους συνδεδεμένους καταλόγους. Προσθέστε ξανά τη
+σύνδεση για να περιηγηθείτε σε αυτά. Αν καταργηθεί η σύνδεση ενός ανοιχτού εγγράφου,
+δεν μπορείτε να το αποθηκεύσετε μέσω αυτής. Επανασυνδεθείτε ή εξαγάγετε τη σημείωση σε άλλον φάκελο.
 
 ## Web {#web}
 
-Τα δεδομένα εφαρμογής αποθηκεύονται στον περιηγητή σας. Αποθηκεύεται σε τοπικό χώρο αποθήκευσης.
+Τα δεδομένα εφαρμογής αποθηκεύονται στον περιηγητή σας. Τα δεδομένα αποθηκεύονται τοπικά.
 Ανοίξτε τα εργαλεία προγραμματιστή στο πρόγραμμα περιήγησης και θα δείτε τα δεδομένα.
 
-## Εγχώριες πλατφόρμες
+## Εγγενείς πλατφόρμες
 
-By default, the application saves the data in your documents folder in a subfolder called "Linwood/Butterfly". This folder is created when you save data for the first time. Αυτός ο φάκελος μπορεί να αλλάξει στις ρυθμίσεις.
+Από προεπιλογή, η εφαρμογή αποθηκεύει τα δεδομένα στον υποφάκελο «Linwood/Butterfly» του φακέλου εγγράφων σας. Ο φάκελος δημιουργείται την πρώτη φορά που αποθηκεύετε δεδομένα. Αυτός ο φάκελος μπορεί να αλλάξει στις ρυθμίσεις.
 
 ## Απομακρυσμένη αποθήκευση {#remote}
 
 :::note
 
-Αυτή η λειτουργία δεν είναι διαθέσιμη στο διαδίκτυο.
+Αυτή η λειτουργία δεν διατίθεται στην έκδοση ιστού.
 
 :::
 
-The application data can be stored on a remote server. Αυτό είναι χρήσιμο αν θέλετε να μοιραστείτε τα δεδομένα με άλλα άτομα ή αν έχετε πολλαπλούς υπολογιστές. Προς το παρόν υποστηρίζεται μόνο το πρωτόκολλο `WebDAV`.
+Τα δεδομένα της εφαρμογής μπορούν να αποθηκευτούν σε απομακρυσμένο διακομιστή. Αυτό είναι χρήσιμο αν θέλετε να μοιραστείτε τα δεδομένα με άλλα άτομα ή αν έχετε πολλαπλούς υπολογιστές. Προς το παρόν υποστηρίζεται μόνο το πρωτόκολλο `WebDAV`.
 
-To add a remote server, open [Settings → Connections](../settings/#data-and-connections) and add a connection.
+Για να προσθέσετε απομακρυσμένο διακομιστή, ανοίξτε τις [Ρυθμίσεις → Συνδέσεις](../settings/#data-and-connections) και προσθέστε μια σύνδεση.
 Προσθέστε τη διεύθυνση URL του απομακρυσμένου διακομιστή και το όνομα χρήστη και τον κωδικό πρόσβασης. Μετά από αυτό μπορείτε να καθορίσετε το φάκελο όπου αποθηκεύονται τα δεδομένα.
 
-To get the WebDAV URL, please visit the documentation:
+Για να βρείτε τη διεύθυνση URL του WebDAV, ανατρέξτε στην τεκμηρίωση:
 
-[Nextcloud](https://docs.nextcloud.com/server/latest/user_manual/en/files/access_webdav.html) (it should look like this: `https://nextcloud.example.com/remote.php/dav/files/username/`, replace `username` and `nextcloud.example.com` with the correct values)
+[Nextcloud](https://docs.nextcloud.com/server/latest/user_manual/en/files/access_webdav.html) (η διεύθυνση πρέπει να έχει τη μορφή `https://nextcloud.example.com/remote.php/dav/files/username/`, όπου αντικαθιστάτε τα `username` και `nextcloud.example.com` με τις σωστές τιμές)
 
-### Instructions for NextCloud
+### Οδηγίες για το Nextcloud
 
-#### How to get the URL
+#### Πώς να βρείτε τη διεύθυνση URL
 
-1. Go to `Files`
-   ![](@assets/img/webDAV/URLstep1.png)
-2. Press the button on the bottom of the sidebar `Files settings`
-   ![](@assets/img/webDAV/URLstep2.png)
-3. Scroll down to the `WebDAV` section, then copy the full URL shown inside
-   ![](@assets/img/webDAV/URLstep3and4.png)
-4. Switch to Butterfly, and paste the URL in the URL input box in Butterfly
-   ![](@assets/img/webDAV/URLstep5.png)
+1. Μεταβείτε στην ενότητα `Files`
+  ![](@assets/img/webDAV/URLstep1.png)
+2. Πατήστε το κουμπί `Files settings` στο κάτω μέρος της πλευρικής γραμμής
+  ![](@assets/img/webDAV/URLstep2.png)
+3. Κάντε κύλιση προς τα κάτω στην ενότητα `WebDAV` και αντιγράψτε ολόκληρη τη διεύθυνση URL που εμφανίζεται εκεί
+  ![](@assets/img/webDAV/URLstep3and4.png)
+4. Μεταβείτε στο Butterfly και επικολλήστε τη διεύθυνση στο πεδίο URL
+  ![](@assets/img/webDAV/URLstep5.png)
 
-#### How to get the password and username
+#### Πώς να βρείτε τον κωδικό και το όνομα χρήστη
 
-1. Go to your Nextcloud account info by pressing the profile picture on the corner
-2. Then, press `Settings`
-   ![](@assets/img/webDAV/Name1.png)
-3. In the Security tab, scroll down to `Devices & sessions`
-4. Enter any name for the app name input box
-   - "Butterfly Connection" is a good name to use, as it is identifiable and clear.
-5. Press the button called `Create new app password`
-   ![](@assets/img/webDAV/Name2.png)
-6. After authenticating, copy the app password username shown on the page, and paste it in the username input box in Butterfly
-   ![](@assets/img/webDAV/Name3.png)
-7. Finally, copy the password and paste it in the password input box in Butterfly
-   ![](@assets/img/webDAV/Name4.png)
+1. Πατήστε την εικόνα προφίλ στη γωνία για να μεταβείτε στα στοιχεία του λογαριασμού σας στο Nextcloud
+2. Έπειτα πατήστε `Settings`
+  ![](@assets/img/webDAV/Name1.png)
+3. Στην καρτέλα ασφαλείας, κάντε κύλιση προς τα κάτω στην ενότητα `Devices & sessions`
+4. Πληκτρολογήστε όποιο όνομα θέλετε στο πεδίο ονόματος εφαρμογής
+   - Η ονομασία «Σύνδεση Butterfly» είναι σαφής και αναγνωρίζεται εύκολα.
+5. Πατήστε το κουμπί `Create new app password`
+  ![](@assets/img/webDAV/Name2.png)
+6. Μετά τον έλεγχο ταυτότητας, αντιγράψτε το όνομα χρήστη που εμφανίζεται στη σελίδα για τον κωδικό εφαρμογής και επικολλήστε το στο πεδίο ονόματος χρήστη στο Butterfly
+  ![](@assets/img/webDAV/Name3.png)
+7. Τέλος, αντιγράψτε τον κωδικό πρόσβασης και επικολλήστε τον στο αντίστοιχο πεδίο στο Butterfly
+  ![](@assets/img/webDAV/Name4.png)
 
-#### Finalizing the connection setup
+#### Ολοκλήρωση ρύθμισης σύνδεσης
 
-After doing the above, press the `Connect` button.
+Αφού ολοκληρώσετε τα παραπάνω βήματα, πατήστε το κουμπί `Connect`.
 
-If you have done everything correctly, there will be some new stuff down the popup.
-![2 new input boxes appear down the list in the popup](@assets/img/webDAV/Directory1.jpg)
+Αν κάνατε τα πάντα σωστά, θα εμφανιστούν νέες επιλογές στο κάτω μέρος του αναδυόμενου παραθύρου.
+![Δύο νέα πεδία εισαγωγής εμφανίζονται στο τέλος της λίστας στο αναδυόμενο παράθυρο](@assets/img/webDAV/Directory1.jpg)
 
-Type the name of this connection in the `Name` inputbox, you can name it anything.
+Πληκτρολογήστε στο πεδίο `Name` όποιο όνομα θέλετε να δώσετε στη σύνδεση.
 
-Then, for the `Directory` inputbox, you need to type where should Butterfly store stuff inside this cloud storage.
+Έπειτα, στο πεδίο `Directory`, καθορίστε πού θα αποθηκεύει το Butterfly τα δεδομένα σας σε αυτόν τον χώρο στο cloud.
 
-For example:
-if you type `ButterflyDocs` for `Directory`, Butterfly will store all your files inside the `ButterflyDocs` folder in your cloud storage.
+Για παράδειγμα:
+Αν πληκτρολογήσετε `ButterflyDocs` στο πεδίο `Directory`, το Butterfly θα αποθηκεύει όλα τα αρχεία σας στον φάκελο `ButterflyDocs` στο cloud.
 
 :::note
 
-- Avoid symbols in folder names (to be safe)
-- Butterfly will create the folder if it doesnt exist
-  :::
+- Για σιγουριά, αποφύγετε τα σύμβολα στα ονόματα φακέλων
+- Το Butterfly θα δημιουργήσει τον φάκελο αν δεν υπάρχει
+:::
 
-Lastly, after typing the name of the folder you want Butterfly to store your notes in, press `Create`.
+Τέλος, αφού πληκτρολογήσετε το όνομα του φακέλου όπου θέλετε να αποθηκεύει το Butterfly τις σημειώσεις σας, πατήστε `Create`.
 
-That's it. Syncing to the cloud should work now. 🎉
+Αυτό ήταν. Ο συγχρονισμός με το cloud θα πρέπει πλέον να λειτουργεί. 🎉
 
 ### Συγχρονισμός εκτός σύνδεσης {#offline}
 
 Αυτή η δυνατότητα σας επιτρέπει να επεξεργαστείτε τα αρχεία σας σε απομακρυσμένους διακομιστές ενώ είστε εκτός σύνδεσης.
-Ανοίξτε το αναδυόμενο μενού σε ένα αρχείο ή φάκελο και κάντε κλικ στο «Συγχρονισμός». Αυτό θα κατεβάσει το αρχείο ή το φάκελο και θα το αποθηκεύσει τοπικά. Για να συγχρονίσετε ολόκληρο το ριζικό κατάλογο, κάντε κλικ στο σημάδι ελέγχου στο διάλογο δημιουργίας ή κάντε κλικ στο απομακρυσμένο στη ρύθμιση και κάντε κλικ στο σημάδι ελέγχου στην ενότητα διαχείριση.
+Ανοίξτε το αναδυόμενο μενού ενός αρχείου ή φακέλου και πατήστε `Συγχρονισμός`. Αυτό θα κατεβάσει το αρχείο ή το φάκελο και θα το αποθηκεύσει τοπικά. Για να συγχρονίσετε ολόκληρο τον ριζικό κατάλογο, πατήστε το σημάδι επιλογής στο παράθυρο δημιουργίας ή επιλέξτε την απομακρυσμένη σύνδεση στις ρυθμίσεις και πατήστε το σημάδι επιλογής στην ενότητα διαχείρισης.
 
 Υπάρχουν μερικοί περιορισμοί:
 
@@ -154,33 +154,33 @@ That's it. Syncing to the cloud should work now. 🎉
 
 ## Άλλες μέθοδοι αποθήκευσης
 
-Εάν είστε σε μια εγγενή συσκευή, μπορείτε επίσης να συγχρονίσετε τον κατάλογο εφαρμογών με την αγαπημένη σας πλατφόρμα.
-Google Drive has [an official app](https://www.google.com/drive/download/) on Windows and there are unofficial ones on the Play Store.
-On Linux you can also use the native remote storage system and change your data directory to this or add a new external storage if you click on the add connection button.
+Αν χρησιμοποιείτε την εγγενή εφαρμογή, μπορείτε επίσης να συγχρονίσετε τον κατάλογό της με την πλατφόρμα της προτίμησής σας.
+Το Google Drive διαθέτει [επίσημη εφαρμογή](https://www.google.com/drive/download/) για Windows, ενώ στο Play Store υπάρχουν ανεπίσημες εφαρμογές.
+Στο Linux μπορείτε επίσης να χρησιμοποιήσετε το ενσωματωμένο σύστημα απομακρυσμένης αποθήκευσης και να ορίσετε εκεί τον κατάλογο δεδομένων σας ή να προσθέσετε νέο εξωτερικό χώρο αποθήκευσης πατώντας το κουμπί προσθήκης σύνδεσης.
 
-## Supported file types {#supported-file-types}
+## Υποστηριζόμενοι τύποι αρχείων {#supported-file-types}
 
-Butterfly supports importing SVG, Butterfly Note (.bfly), Butterfly Raw Note (.tbfly).
+Το Butterfly υποστηρίζει την εισαγωγή SVG, σημειώσεων Butterfly (.bfly) και ακατέργαστων σημειώσεων Butterfly (.tbfly).
 
-For the steps to bring files into a document or create output files, see [Importing](../importing/) and [Exporting](../exporting/).
+Για τα βήματα προσθήκης αρχείων σε ένα έγγραφο ή δημιουργίας αρχείων εξόδου, δείτε την [Εισαγωγή](../importing/) και την [Εξαγωγή](../exporting/).
 
-### Butterfly Note (.bfly)
+### Σημείωση Butterfly (.bfly)
 
-This file type is the recommended format for saving notes.
+Αυτή η μορφή αρχείου συνιστάται για την αποθήκευση σημειώσεων.
 
-It is a zip archive containing the information (mostly in JSON files) about the note.
-These included JSON files aren't optimized to be readable by a human in its raw form.
+Είναι ένα αρχείο ZIP που περιέχει τις πληροφορίες της σημείωσης, κυρίως σε αρχεία JSON.
+Αυτά τα αρχεία JSON δεν έχουν μορφοποιηθεί για εύκολη ανάγνωση από τον άνθρωπο στην αρχική τους μορφή.
 
-### Butterfly Raw Note (.tbfly)
+### Ακατέργαστη σημείωση Butterfly (.tbfly)
 
-This file is recommended for use with version control software like git.
+Αυτό το αρχείο συνιστάται για χρήση με συστήματα ελέγχου εκδόσεων όπως το Git.
 
-This file is **not** a zip archive; instead it is a _JSON_ file.
-It contains all the information about the note in a single JSON file that is optimized for being readable and nicely formatted. It is slower to load than the normal Butterfly Note.
+Το αρχείο αυτό **δεν** είναι αρχείο ZIP, αλλά αρχείο _JSON_.
+Περιέχει όλες τις πληροφορίες της σημείωσης σε ένα μόνο αρχείο JSON, μορφοποιημένο για εύκολη ανάγνωση. Η φόρτωσή του είναι πιο αργή από εκείνη μιας κανονικής σημείωσης Butterfly.
 
 ### SVG
 
-This file type doesn't save information about the note!
-When this file is imported into Butterfly, it is treated as a single image.
+Αυτός ο τύπος αρχείου δεν αποθηκεύει πληροφορίες για τη σημείωση!
+Κατά την εισαγωγή του, το Butterfly αντιμετωπίζει το αρχείο ως μία ενιαία εικόνα.
 
-Use this _ONLY_ when the note shouldn't be modified by Butterfly.
+Χρησιμοποιήστε το _ΜΟΝΟ_ όταν η σημείωση δεν πρέπει να τροποποιείται από το Butterfly.

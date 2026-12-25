@@ -2,21 +2,21 @@
 title: Windows
 ---
 
-![Stable release version](https://img.shields.io/badge/dynamic/yaml?color=c4840d&label=Stable&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fstable%2Fapp%2Fpubspec.yaml&style=for-the-badge)
-![Nightly release version](https://img.shields.io/badge/dynamic/yaml?color=f7d28c&label=Nightly&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fnightly%2Fapp%2Fpubspec.yaml&style=for-the-badge)
+![स्थिर संस्करण](https://img.shields.io/badge/dynamic/yaml?color=c4840d&label=Stable&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fstable%2Fapp%2Fpubspec.yaml&style=for-the-badge)
+![नाइटली संस्करण](https://img.shields.io/badge/dynamic/yaml?color=f7d28c&label=Nightly&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fnightly%2Fapp%2Fpubspec.yaml&style=for-the-badge)
 
 import {CardGrid, TabItem, Tabs} from '@astrojs/starlight/components';
 import DownloadButton from '/src/components/DownloadButton.astro';
 import MicrosoftLight from '@assets/img/store/microsoft.svg';
 import MicrosoftDark from '@assets/img/store/microsoft_dark.svg';
 
-## Minimum system requirements
+## न्यूनतम सिस्टम आवश्यकताएँ
 
-- Windows 10 or higher.
+- Windows 10 या उसके बाद का संस्करण।
 
-## Store
+## स्टोर
 
-The recommended way to install Butterfly on Windows is through the Microsoft Store. This ensures that you always have the latest version and updates automatically.
+Windows पर Butterfly इंस्टॉल करने के लिए हम Microsoft Store इस्तेमाल करने की सलाह देते हैं। इससे आपके पास हमेशा नवीनतम संस्करण रहता है और अपडेट अपने आप हो जाते हैं।
 
 <div class="dark:sl-hidden">
 <a href="https://apps.microsoft.com/detail/9nb8293gbsnn?referrer=appbadge&launch=true&mode=full">
@@ -29,61 +29,61 @@ The recommended way to install Butterfly on Windows is through the Microsoft Sto
 </a>
 </div>
 
-### Install using winget
+### winget से इंस्टॉल करें
 
 ```powershell
 winget install LinwoodCloud.Butterfly
 ```
 
-To upgrade the winget package, run:
+winget पैकेज अपग्रेड करने के लिए यह कमांड चलाएँ:
 
 ```powershell
 winget upgrade LinwoodCloud.Butterfly
 ```
 
-To uninstall the winget package, run:
+winget पैकेज अनइंस्टॉल करने के लिए यह कमांड चलाएँ:
 
 ```powershell
 winget uninstall LinwoodCloud.Butterfly
 ```
 
-#### Nightly version
+#### नाइटली संस्करण
 
 ```powershell
 winget install LinwoodCloud.Butterfly.Nightly
 ```
 
-To upgrade the winget package, run:
+winget पैकेज अपग्रेड करने के लिए यह कमांड चलाएँ:
 
 ```powershell
 winget upgrade LinwoodCloud.Butterfly.Nightly
 ```
 
-To uninstall the winget package, run:
+winget पैकेज अनइंस्टॉल करने के लिए यह कमांड चलाएँ:
 
 ```powershell
 winget uninstall LinwoodCloud.Butterfly.Nightly
 ```
 
-## Binaries
+## बाइनरी फ़ाइलें
 
 <Tabs>
-<TabItem label="Stable">
+<TabItem label="स्थिर">
   <CardGrid>
-    <DownloadButton after="/downloads/post-windows" href="https://github.com/LinwoodDev/butterfly/releases/download/stable/linwood-butterfly-windows-setup-x86_64.exe" title="Setup (x86_64)"/>
-    <DownloadButton after="/downloads/post-windows" href="https://github.com/LinwoodDev/butterfly/releases/download/stable/linwood-butterfly-windows-x86_64.zip" title="Portable (x86_64)"/>
-    <DownloadButton after="/downloads/post-windows" href="https://github.com/LinwoodDev/butterfly/releases/download/stable/linwood-butterfly-windows-setup-arm64.exe" title="Setup (arm64)"/>
-    <DownloadButton after="/downloads/post-windows" href="https://github.com/LinwoodDev/butterfly/releases/download/stable/linwood-butterfly-windows-arm64.zip" title="Portable (arm64)"/>
+    <DownloadButton after="/downloads/post-windows" href="https://github.com/LinwoodDev/butterfly/releases/download/stable/linwood-butterfly-windows-setup-x86_64.exe" title="इंस्टॉलर (x86_64)"/>
+    <DownloadButton after="/downloads/post-windows" href="https://github.com/LinwoodDev/butterfly/releases/download/stable/linwood-butterfly-windows-x86_64.zip" title="पोर्टेबल (x86_64)"/>
+    <DownloadButton after="/downloads/post-windows" href="https://github.com/LinwoodDev/butterfly/releases/download/stable/linwood-butterfly-windows-setup-arm64.exe" title="इंस्टॉलर (arm64)"/>
+    <DownloadButton after="/downloads/post-windows" href="https://github.com/LinwoodDev/butterfly/releases/download/stable/linwood-butterfly-windows-arm64.zip" title="पोर्टेबल (arm64)"/>
   </CardGrid>
 </TabItem>
 <TabItem label="Nightly">
   <CardGrid>
-    <DownloadButton after="/downloads/post-windows" href="https://github.com/LinwoodDev/butterfly/releases/download/nightly/linwood-butterfly-windows-setup-x86_64.exe" title="Setup (x86_64)"/>
-    <DownloadButton after="/downloads/post-windows" href="https://github.com/LinwoodDev/butterfly/releases/download/nightly/linwood-butterfly-windows-x86_64.zip" title="Portable (x86_64)"/>
-    <DownloadButton after="/downloads/post-windows" href="https://github.com/LinwoodDev/butterfly/releases/download/nightly/linwood-butterfly-windows-setup-arm64.exe" title="Setup (arm64)"/>
-    <DownloadButton after="/downloads/post-windows" href="https://github.com/LinwoodDev/butterfly/releases/download/nightly/linwood-butterfly-windows-arm64.zip" title="Portable (arm64)"/>
+    <DownloadButton after="/downloads/post-windows" href="https://github.com/LinwoodDev/butterfly/releases/download/nightly/linwood-butterfly-windows-setup-x86_64.exe" title="इंस्टॉलर (x86_64)"/>
+    <DownloadButton after="/downloads/post-windows" href="https://github.com/LinwoodDev/butterfly/releases/download/nightly/linwood-butterfly-windows-x86_64.zip" title="पोर्टेबल (x86_64)"/>
+    <DownloadButton after="/downloads/post-windows" href="https://github.com/LinwoodDev/butterfly/releases/download/nightly/linwood-butterfly-windows-setup-arm64.exe" title="इंस्टॉलर (arm64)"/>
+    <DownloadButton after="/downloads/post-windows" href="https://github.com/LinwoodDev/butterfly/releases/download/nightly/linwood-butterfly-windows-arm64.zip" title="पोर्टेबल (arm64)"/>
   </CardGrid>
 </TabItem>
 </Tabs>
 
-Read more about the nightly version of Butterfly [here](/community/nightly).
+Butterfly के नाइटली संस्करण के बारे में और जानकारी [यहाँ](/community/nightly) पढ़ें।

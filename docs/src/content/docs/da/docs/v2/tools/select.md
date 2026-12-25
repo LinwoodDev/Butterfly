@@ -1,37 +1,36 @@
 ---
-title: Select tool
+title: Vælg
 ---
 
-Use the Select tool to choose one or more canvas elements, then move, resize, or open their [Context menu](../../context_menu). Choose **Rectangle** mode to drag a rectangular selection region or **Lasso** mode to draw around irregular content.
+Brug Vælg til at markere et eller flere elementer på lærredet. Flyt dem, tilpas størrelsen, eller åbn [genvejsmenuen](../../context_menu). Vælg **Rektangel** for at trække en rektangulær markering eller **Lasso** for at tegne rundt om uregelmæssigt indhold.
 
-After selecting an element, open its properties to edit values such as position and rotation. The context menu offers clipboard, arranging, layer, collection, and export actions. If you long press an empty part of the canvas, you can paste clipboard content at that position.
+Åbn egenskaberne for et markeret element for at ændre f.eks. position og rotation. Genvejsmenuen indeholder handlinger til udklipsholder, placering, lag, samlinger og eksport. Tryk længe på et tomt sted på lærredet for at indsætte udklipsholderens indhold dér.
 
 ## Konfiguration
 
-| Egenskab               |    Standard    | Varebeskrivelse                                                                                             |
-| ---------------------- | :------------: | ----------------------------------------------------------------------------------------------------------- |
-| Mode                   |    Rektangel   | Mode of selection. Valid are Rectangle and Lasso                                            |
-| Hit mode               | Touch anywhere | [Hit shapes mode](#hit-mode)                                                                                |
-| Proportionel skalering |        —       | Expand this section to choose which parts of selected elements should scale proportionally. |
+| Egenskab                 |       Standard       | Beskrivelse                                                                                                      |
+| ------------------------ | :------------------: | ---------------------------------------------------------------------------------------------------------------- |
+| Tilstand                 |       Rektangel      | Markeringstilstand. Vælg mellem Rektangel og Lasso.                              |
+| Registrering af berøring | Berør hvor som helst | [Tilstand for markering af former](#hit-mode)                                                                    |
+| Proportionel skalering   |           —          | Udvid afsnittet, og vælg, hvilke dele af de markerede elementer der skal skaleres proportionalt. |
 
-The **Proportional resizing** section contains two independent options:
+**Proportional skalering** indeholder to uafhængige valg:
 
-| Valgmulighed         | Standard | Varebeskrivelse                                                                                                              |
-| -------------------- | :------: | ---------------------------------------------------------------------------------------------------------------------------- |
-| Behold aspektforhold |    Fra   | Preserve the selected elements' proportions when resizing. Hold Shift to constrain when off. |
-| Skalér slagbredde    |    Fra   | Scale the width of element strokes proportionally when resizing.                                             |
+| Valgmulighed         | Standard | Varebeskrivelse                                                                                                                                                      |
+| -------------------- | :------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Behold aspektforhold |    Fra   | Bevar de markerede elementers proportioner ved skalering. Hold Shift nede for at bevare proportionerne, når funktionen er slået fra. |
+| Skalér stregbredder  |    Fra   | Skalér stregbredden proportionalt med elementernes størrelse.                                                                                        |
 
-The lock control in the selection outline constrains movement only. It does not affect aspect-ratio preservation.
+Låsen på markeringens kant begrænser kun bevægelse. Den påvirker ikke bevarelsen af sideforholdet.
 
-### Hit mode {#hit-mode}
+### Registrering af berøring {#hit-mode}
 
-Defines which part of an element needs to be touched for it to be selected.
+Bestemmer, hvilken del af et element du skal røre for at markere det.
 
-Note that Touch edges and Touch anywhere are only relevant for [shapes](../shape)
-and [polygons](../polygon).
+Berør kanter og Berør hvor som helst gælder kun [former](../shape) og [polygoner](../polygon).
 
-|                             Mode | Varebeskrivelse                                                                             |
-| -------------------------------: | :------------------------------------------------------------------------------------------ |
-|                   Full Selection | The selected area needs to fully enclose the element.                       |
-|      Vælg ved berøring af kanter | The shape will be selected when the selected area intersects any edge.      |
-| Vælg ved berøring hvor som helst | The shape will be selected when any part of it is inside the selected area. |
+|                         Tilstand | Varebeskrivelse                                                              |
+| -------------------------------: | :--------------------------------------------------------------------------- |
+|                  Fuld udvælgelse | Markeringen skal omslutte hele elementet.                    |
+|      Vælg ved berøring af kanter | Formen markeres, når markeringen skærer en kant.             |
+| Vælg ved berøring hvor som helst | Formen markeres, når en del af den er inden for markeringen. |

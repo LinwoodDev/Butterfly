@@ -2,29 +2,29 @@
 title: Presentasjon
 ---
 
-The Presentation tool animates the camera across a page. You can move and zoom the view between keyframes, pause at breakpoints, and play the result as a presentation. Add the tool from **Add**, then select it to open the presentation toolbar.
+Presentasjonsverktøyet animerer kameraets bevegelser over en side. Du kan flytte og zoome visningen mellom nøkkelbilder, legge inn pauser ved stoppunkter og spille av resultatet som en presentasjon. Legg til verktøyet via **Legg til**, og velg det for å åpne presentasjonsverktøylinjen.
 
-## Create an animation
+## Lag en animasjon
 
-1. Open the animation menu in the presentation toolbar and choose **Create**. Give the animation a name.
-2. Move to a frame on the timeline. Position and zoom the canvas where you want the camera to be at that point.
-3. Open the **Keyframe** menu. Add a camera keyframe to record the current position and zoom. Add more keyframes at later frames to create movement between them.
-4. Use **Play** to preview the animation and **Stop** to return to its start. The timeline and frame field let you jump to a specific frame.
+1. Åpne animasjonsmenyen på presentasjonsverktøylinjen og velg **Opprett**. Gi animasjonen et navn.
+2. Gå til et bilde på tidslinjen. Flytt og zoom lerretet slik at kameraet viser ønsket utsnitt på dette tidspunktet.
+3. Åpne menyen **Nøkkelbilde**. Legg til et nøkkelbilde for kameraet for å lagre gjeldende posisjon og zoomnivå. Legg til flere nøkkelbilder senere på tidslinjen for å skape bevegelse mellom dem.
+4. Bruk **Spill av** for å forhåndsvise animasjonen og **Stopp** for å gå tilbake til starten. Med tidslinjen og bildefeltet kan du hoppe til et bestemt bilde.
 
-The Keyframe menu can also record only **Position** or **Zoom**. A **Breakpoint** pauses playback at that frame. Remove an unwanted key from the same menu after selecting its frame.
+I menyen Nøkkelbilde kan du også velge å lagre bare **Posisjon** eller **Zoom**. Et **stoppunkt** setter avspillingen på pause ved det aktuelle bildet. Velg bildet og fjern et uønsket nøkkelbilde fra den samme menyen.
 
-## Adjust and present
+## Tilpass og presenter
 
-Use the animation menu to duplicate, rename, or delete an animation. The settings menu controls **FPS** (frames per second), the current frame, and the animation's duration. A longer duration gives you more frames to work with; FPS controls playback speed.
+Bruk animasjonsmenyen for å duplisere, gi nytt navn til eller slette en animasjon. I innstillingsmenyen angir du **FPS** (bilder per sekund), gjeldende bilde og varigheten på animasjonen. Lengre varighet gir deg flere bilder å arbeide med. FPS styrer avspillingshastigheten.
 
-Open the presentation menu and choose **Play** to enter presentation mode. Butterfly shows the available controls before starting and offers a full-screen option. The same menu can export the animation to PDF using its camera positions and breakpoints. For other output formats, see [Exporting](../../exporting/).
+Åpne presentasjonsmenyen og velg **Spill av** for å gå til presentasjonsmodus. Butterfly viser de tilgjengelige kontrollene før start og lar deg velge fullskjermmodus. Fra samme meny kan du eksportere animasjonen til PDF ut fra kameraposisjonene og stoppunktene. Se [Eksport](../../exporting/) for andre utdataformater.
 
-## Animation settings
+## Animasjonsinnstillinger
 
-Animation settings are available after you select the tool:
+Når du har valgt verktøyet, får du tilgang til disse animasjonsinnstillingene:
 
-| Setting   | Standard   | Beskrivelse                                                                         |
-| --------- | ---------- | ----------------------------------------------------------------------------------- |
-| BPS       | 24         | Frames played each second.                                          |
-| Varighet  | 250 frames | Total length of the animation timeline.                             |
-| Keyframes | Ingen      | Camera position, zoom, and breakpoints recorded at selected frames. |
+| Innstilling  | Standard   | Beskrivelse                                                                         |
+| ------------ | ---------- | ----------------------------------------------------------------------------------- |
+| FPS          | 24         | Antall bilder som spilles av per sekund.                            |
+| Varighet     | 250 bilder | Den samlede lengden på animasjonens tidslinje.                      |
+| Nøkkelbilder | Ingen      | Kameraposisjon, zoomnivå og stoppunkter lagret ved utvalgte bilder. |

@@ -6,22 +6,22 @@ Seiten sind eine Möglichkeit, Ihre Notizen zu organisieren, indem mehrere separ
 
 :::note
 
-Seiten werden **nicht** verwendet, um Bereiche auf der unendlichen Leinwand zu erstellen. Verwende [Bereiche](../areas), um Leinwandbereiche zu erstellen.
+Seiten werden **nicht** verwendet, um Bereiche auf der unendlichen Leinwand zu erstellen. Mit [Bereichen](../areas) können Sie die Leinwand unterteilen.
 
 :::
 
-## Open and create pages
+## Seiten öffnen und erstellen
 
-Open **Pages** from the Butterfly menu or the navigator. Select a page in the list to open it. The create bar offers four positions for a new page: before or after the current page, first, or last.
+Öffnen Sie **Seiten** im Butterfly-Menü oder im Navigator. Wählen Sie eine Seite in der Liste aus, um sie zu öffnen. Beim Erstellen können Sie die neue Seite vor oder nach der aktuellen Seite, ganz am Anfang oder ganz am Ende einfügen.
 
-Each page has its own canvas. Switch between pages to keep separate parts of a note together in one Butterfly document. To mark a location _within_ a page, use a [waypoint](../waypoints/) instead.
+Jede Seite hat eine eigene Leinwand. Auf mehreren Seiten können Sie unterschiedliche Teile einer Notiz getrennt bearbeiten und dennoch im selben Butterfly-Dokument aufbewahren. Um eine Stelle _innerhalb_ einer Seite zu markieren, verwenden Sie einen [Wegpunkt](../waypoints/).
 
-## Organize pages
+## Seiten organisieren
 
-Drag a page in the list to change its order. Open a page's menu to duplicate it, select it, or delete it. You can also edit its name directly in the list. The current page cannot be deleted from its own menu.
+Ziehen Sie eine Seite in der Liste an die gewünschte Position. Über das Menü einer Seite können Sie sie duplizieren, auswählen oder löschen. Sie können den Seitennamen auch direkt in der Liste bearbeiten. Die aktuelle Seite lässt sich über ihr eigenes Menü nicht löschen.
 
-To create folders of pages, add a `/` in the name of a page, such as `Chapter 1/Notes`. The Pages navigator shows **Chapter 1** as a folder. Open that folder to reach **Notes**, and use the location field or up button to move between folders. Renaming a page with another slash path moves it within the page list.
+Mit einem Schrägstrich (`/`) im Seitennamen legen Sie einen Ordner an, etwa mit `Kapitel 1/Notizen`. Im Seitennavigator erscheint **Kapitel 1** als Ordner. Öffnen Sie diesen Ordner, um zu **Notizen** zu gelangen. Wechseln Sie über das Pfadfeld oder die Schaltfläche „Nach oben“ zwischen Ordnern. Wenn Sie beim Umbenennen einer Seite einen anderen Ordnerpfad angeben, verschieben Sie die Seite in der Seitenliste.
 
-For bulk operations, select a page from its menu or long press it to enter selection mode. You can then select more pages and delete the selection. The page number toggle shows internal page numbers and enables the range field for selecting pages by number.
+Für Aktionen mit mehreren Seiten wählen Sie eine Seite über ihr Menü aus oder halten sie gedrückt, um den Auswahlmodus zu aktivieren. Danach können Sie weitere Seiten auswählen und die gesamte Auswahl löschen. Der Schalter für Seitenzahlen zeigt die internen Seitennummern an und aktiviert das Feld, in dem Sie einen Seitenbereich nach Nummern auswählen können.
 
-If you need fixed regions for [PDF export](../exporting/#export-a-pdf) or want to restrict edits to part of a canvas, use [areas](../areas/) within a page.
+Für feste Ausschnitte beim [PDF-Export](../exporting/#export-a-pdf) oder zum Beschränken der Bearbeitung auf einen Teil der Leinwand verwenden Sie [Bereiche](../areas/) innerhalb einer Seite.

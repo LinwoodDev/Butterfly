@@ -1,13 +1,12 @@
 ---
-title: Full screen tool
+title: Tam ekran
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 Açılıp kapatılabilen araç]
 
-This is a special tool.
-It can't be selected and will run the action immediately when you click on it.
+Bu özel bir araçtır.
+Bu araç seçilemez. Tıkladığınızda eylem hemen gerçekleştirilir.
 
 :::
 
-Clicking this tool toggles full-screen mode. In full-screen mode, the sidebar and app bar are hidden
-to make more room for the canvas. A second click restores the previous state.
+Tam ekran modunu açmak veya kapatmak için bu araca tıklayın. Tam ekran modunda tuvale daha fazla yer açmak için kenar çubuğu ve uygulama çubuğu gizlenir. Önceki görünüme dönmek için yeniden tıklayın.

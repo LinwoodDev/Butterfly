@@ -1,27 +1,25 @@
 ---
-title: Grid tool
+title: 网格工具
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 可开关的工具]
 
-This is a special tool.
-It can't be selected and will run the action immediately when you click on it.
+这是一种特殊工具。此工具无法选中，点击后会立即执行相应操作。
 
 :::
 
-With this tool you can show a grid over the canvas.
-Inputs get snapped to the grid.
+使用此工具可以在画布上显示网格。输入位置会自动吸附到网格。
 
-The grid is a canvas aid. To draw straight lines at a chosen angle, use the [Ruler tool](../ruler/). To make a grid part of the page itself, configure a [pattern background](../../background/#pattern-layers).
+网格可辅助你在画布上绘图。要按指定角度画直线，请使用[直尺工具](../ruler/)。要将网格设为页面的一部分，请配置[图案背景](../../background/#pattern-layers)。
 
 ## 配置
 
-|     属性 |             默认设置            | 描述                                                                                                     |
-| -----: | :-------------------------: | :----------------------------------------------------------------------------------------------------- |
-|     大小 | (20, 20) | The size of the grid cells on the x and y axis.                                        |
-| Offset |  (0, 0)  | The offset of the grid on the x and y axis.                                            |
-|     颜色 |              黑色             | The color of the grid.                                                                 |
-|   不透明度 |             255             | The opacity of the grid lines.                                                         |
-|   笔画宽度 |              1              | The width of the grid lines.                                                           |
-|   依靠缩放 |            false            | Changes the grid cell spacing and snapping behavior relative to the zoom level.        |
-| 位置依赖关系 |            false            | Makes the grid depend on the canvas position instead of staying fixed on the viewport. |
+|     属性 |             默认设置            | 描述                    |
+| -----: | :-------------------------: | :-------------------- |
+|     大小 | (20, 20) | 网格单元在 x 轴和 y 轴方向上的大小。 |
+|    偏移量 |  (0, 0)  | 网格在 x 轴和 y 轴方向上的偏移量。  |
+|     颜色 |              黑色             | 网格的颜色。                |
+|   不透明度 |             255             | 网格线的不透明度。             |
+|   笔画宽度 |              1              | 网格线的宽度。               |
+|   依靠缩放 |            false            | 根据缩放级别调整网格间距和吸附方式。    |
+| 位置依赖关系 |            false            | 让网格随画布移动，而非固定在视口中。    |

@@ -2,28 +2,28 @@
 title: Hilfsfunktionen
 ---
 
-Open the document settings with the wrench button beside the toolbar. The Utilities panel contains **File**, **Toolbars**, and **Camera** tabs.
+Öffnen Sie die Dokumenteinstellungen über das Schraubenschlüsselsymbol neben der Werkzeugleiste. Unter „Hilfswerkzeuge“ finden Sie die Registerkarten **Datei**, **Werkzeugleisten** und **Kamera**.
 
 :::note
 
-Canvas controls are documented separately:
+Die Dokumentation zur Steuerung der Leinwand finden Sie auf einer eigenen Seite.
 
 - [Hintergrund](/docs/v2/background)
-- [Grid](/docs/v2/tools/grid)
-- [Ruler](/docs/v2/tools/ruler)
+- [Raster](/docs/v2/tools/grid)
+- [Lineal](/docs/v2/tools/ruler)
 
 :::
 
 ## Datei
 
-Use **Description** to add a short summary of the document. The **Capture thumbnail** row takes a preview from the current viewport for the file browser. Its crop button opens a dialog for choosing the thumbnail region more precisely.
+Unter **Beschreibung** können Sie eine kurze Zusammenfassung des Dokuments eintragen. Mit **Vorschaubild aufnehmen** erstellen Sie aus dem aktuellen Ansichtsbereich eine Vorschau für die Dateiansicht. Über das Symbol zum Zuschneiden öffnen Sie einen Dialog, in dem Sie den Ausschnitt genauer auswählen können.
 
-The encryption row shows whether the document is encrypted. Select **Encrypt** to set a password, or **Unencrypt** to remove encryption after confirming the action. Keep the password available when you need to open the encrypted file again.
+Die Zeile zur Verschlüsselung zeigt an, ob das Dokument verschlüsselt ist. Wählen Sie **Verschlüsseln**, um ein Passwort festzulegen. Mit **Entschlüsseln** entfernen Sie die Verschlüsselung nach einer Bestätigung. Bewahren Sie das Passwort auf. Sie benötigen es, um die verschlüsselte Datei erneut zu öffnen.
 
-## Toolbars {#toolbars}
+## Werkzeugleisten {#toolbars}
 
-This tab lists toolbar layouts stored in your packs. Search or filter by pack, then select a layout to replace the document's current tools. If the current toolbar differs from every saved layout, it appears as **Custom**. Select **Custom** to save that arrangement into a pack for reuse. You can also [add and reorder individual tools](../intro/#customizing-the-toolbar) without saving a layout.
+Diese Registerkarte zeigt die in Ihren Paketen gespeicherten Anordnungen der Werkzeugleiste. Suchen Sie nach einem Paket oder filtern Sie die Liste nach Paket. Wählen Sie dann eine Anordnung aus, um die aktuellen Werkzeuge des Dokuments zu ersetzen. Wenn die aktuelle Werkzeugleiste keiner gespeicherten Anordnung entspricht, erscheint sie als **Benutzerdefiniert**. Über **Benutzerdefiniert** speichern Sie die Anordnung zur späteren Verwendung in einem Paket. Sie können auch [einzelne Werkzeuge hinzufügen und neu anordnen](../intro/#customizing-the-toolbar), ohne die Anordnung zu speichern.
 
-## Camera {#camera}
+## Kamera {#camera}
 
-Use **Position** to jump to canvas coordinates, **Zoom** to set the view scale, and **Rotation** to turn the view by a precise angle. These change the camera view, not the position or rotation of the elements on the canvas. Save a view you want to revisit as a [waypoint](../waypoints/).
+Mit **Position** springen Sie zu bestimmten Koordinaten auf der Leinwand. Über **Zoom** legen Sie die Vergrößerung fest und über **Drehung** stellen Sie einen genauen Blickwinkel ein. Diese Einstellungen ändern die Kameraansicht. Position und Drehung der Elemente auf der Leinwand bleiben unverändert. Speichern Sie eine Ansicht, zu der Sie zurückkehren möchten, als [Wegpunkt](../waypoints/).

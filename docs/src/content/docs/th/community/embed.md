@@ -1,9 +1,9 @@
 ---
-title: Embed
+title: การฝัง
 ---
 
-Embedding is a simple way to include the app in your website.
-Add the following code to your website:
+การฝังเป็นวิธีง่าย ๆ ในการเพิ่มแอปลงในเว็บไซต์
+เพิ่มโค้ดต่อไปนี้ลงในเว็บไซต์
 
 ```html
 <iframe
@@ -15,40 +15,38 @@ Add the following code to your website:
 ></iframe>
 ```
 
-## Options
+## ตัวเลือก
 
-| Option     | ประเภท                                                                                        | Default | คำอธิบาย                                                                                                                                                                    |
-| ---------- | --------------------------------------------------------------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| บันทึก     | Boolean (true, false)                                                      | true    | Enable save. If disabled, only an exit button will be shown                                                                                                 |
-| editable   | Boolean (true, false)                                                      | true    | Enable editing. If disabled, the document will be read-only                                                                                                 |
-| fullScreen | String (enabled, layoutOnly, startInLayout, forced, disabled)              | enabled | Configure full-screen behavior. Embeds never enter browser or system full screen automatically                                                              |
-| language   | String (..., system, user) | user    | Language of the document. If system, the language will be detected from the browser. If user, the language will set to the users preference |
-| fileName   | String                                                                                        |         | Display this file name in the embed title. It is visual only and does not change the document metadata                                                      |
+| ตัวเลือก   | ประเภท                                                                                        | ค่าเริ่มต้น | คำอธิบาย                                                                                                |
+| ---------- | --------------------------------------------------------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------- |
+| save       | Boolean (true, false)                                                      | true        | เปิดใช้การบันทึก หากปิด จะแสดงเฉพาะปุ่มออก                                                              |
+| editable   | Boolean (true, false)                                                      | true        | เปิดใช้การแก้ไข หากปิด จะอ่านเอกสารได้อย่างเดียว                                                        |
+| fullScreen | String (enabled, layoutOnly, startInLayout, forced, disabled)              | enabled     | กำหนดการทำงานในโหมดเต็มหน้าจอ แอปที่ฝังจะไม่เข้าสู่โหมดเต็มหน้าจอของเบราว์เซอร์หรือระบบโดยอัตโนมัติ     |
+| language   | String (..., system, user) | user        | ภาษาของเอกสาร หากตั้งเป็น system จะตรวจหาภาษาจากเบราว์เซอร์ หากตั้งเป็น user จะใช้ภาษาที่ผู้ใช้เลือกไว้ |
+| fileName   | String                                                                                        |             | แสดงชื่อไฟล์นี้ในแถบชื่อของแอปที่ฝัง มีผลเฉพาะการแสดงผล ไม่เปลี่ยนข้อมูลเมตาของเอกสาร                   |
 
-### Full-screen modes
+### โหมดเต็มหน้าจอ
 
-| Value         | Initial layout | Toggle | Browser/system full screen |
-| ------------- | -------------- | ------ | -------------------------- |
-| enabled       | ปกติ           | ใช่    | When enabled by the user   |
-| layoutOnly    | ปกติ           | ใช่    | ไม่เคย                     |
-| startInLayout | เต็มหน้าจอ     | ใช่    | ไม่เคย                     |
-| forced        | เต็มหน้าจอ     | ไม่    | ไม่เคย                     |
-| disabled      | ปกติ           | ไม่    | ไม่เคย                     |
+| ค่า           | เค้าโครงเริ่มต้น | สลับ | เต็มหน้าจอเบราว์เซอร์/ระบบ |
+| ------------- | ---------------- | ---- | -------------------------- |
+| enabled       | ปกติ             | ใช่  | เมื่อผู้ใช้เปิดใช้งาน      |
+| layoutOnly    | ปกติ             | ใช่  | ไม่เลย                     |
+| startInLayout | เต็มหน้าจอ       | ใช่  | ไม่เลย                     |
+| forced        | เต็มหน้าจอ       | ไม่  | ไม่เลย                     |
+| disabled      | ปกติ             | ไม่  | ไม่เลย                     |
 
-## Messaging
+## การรับส่งข้อความ
 
-The embed uses browser `postMessage` events. Only the direct parent window can
-send commands. Butterfly pins the parent's HTTP(S) origin from the referrer or,
-when the referrer is unavailable, the first parent message. With no referrer,
-send a command such as `getViewState` before expecting automatic notifications.
-Messages from other windows, changed parent origins, and opaque origins are
-ignored. Send messages to the iframe with
-`iframe.contentWindow.postMessage({ type, message }, origin)`. Butterfly sends
-messages back to the parent window with the same shape:
-`{ type: string, message?: unknown }`.
+แอปที่ฝังใช้เหตุการณ์ `postMessage` ของเบราว์เซอร์ เฉพาะหน้าต่างแม่โดยตรงเท่านั้นที่ส่งคำสั่งได้ Butterfly จะยึดต้นทาง HTTP(S) ของหน้าต่างแม่จากข้อมูลผู้อ้างอิง หากไม่มีผู้อ้างอิง HTTP(S) จะใช้ต้นทางจากคำสั่งแรกของหน้าต่างแม่ที่แอปรู้จัก
+แอปจะละเว้นข้อความจากหน้าต่างอื่นหรือต้นทางที่เปลี่ยนไป
 
-See the [embedding example](/community/embed-example/) for a live page that sends
-messages to the iframe and listens for messages from it.
+หากเบราว์เซอร์ไม่ส่งข้อมูลผู้อ้างอิง ให้ส่งคำสั่ง เช่น `getViewState` เมื่อตัวแก้ไขโหลดเสร็จเพื่อเปิดรับการแจ้งเตือน แผง Joplin ที่ทำงานจากไฟล์อาจมีต้นทางแบบทึบแสง ซึ่งรายงานเป็น `"null"` Butterfly จะยอมรับต้นทางดังกล่าวเมื่อยังไม่ได้กำหนดต้นทาง HTTP(S) เท่านั้น ในกรณีนี้ แอปจะส่งคำตอบรวมถึงข้อมูลเอกสารไปยังหน้าต่างแม่โดยตรงโดยระบุปลายทางเป็น `*` เนื่องจากเบราว์เซอร์ไม่สามารถระบุชื่อต้นทางแบบทึบแสงได้
+
+ส่งข้อความไปยัง iframe ด้วย
+`iframe.contentWindow.postMessage({ type, message }, origin)` Butterfly ส่งข้อความกลับไปยังหน้าต่างแม่ในรูปแบบเดียวกัน
+`{ type: string, message?: unknown }`
+
+ดู[ตัวอย่างการฝัง](/community/embed-example/) เพื่อทดลองใช้หน้าที่ส่งข้อความไปยัง iframe และรับฟังข้อความจาก iframe
 
 ```html
 <iframe
@@ -135,15 +133,13 @@ messages to the iframe and listens for messages from it.
 </script>
 ```
 
-To load document bytes into the embed, send an array of byte values:
+หากต้องการโหลดข้อมูลเอกสารเข้าแอปที่ฝัง ให้ส่งอาร์เรย์ของค่าไบต์ดังนี้
 
 ```javascript
 sendToButterfly('setData', documentBytes);
 ```
 
-The view is separate from the document bytes. To save and restore the same
-camera view, request `getViewState` and store its response with the bytes. Pass
-both to `setData` when loading the document:
+มุมมองแยกจากข้อมูลไบต์ของเอกสาร หากต้องการบันทึกและกู้คืนมุมกล้องเดิม ให้เรียก `getViewState` แล้วเก็บคำตอบไว้กับข้อมูลไบต์ ส่งทั้งสองอย่างให้ `setData` เมื่อโหลดเอกสารดังนี้
 
 ```javascript
 // Use the message from the getViewState response, or a stored viewChange event.
@@ -153,12 +149,9 @@ sendToButterfly('setData', {
 });
 ```
 
-Sending both in one `setData` message applies the view after the replacement
-document loads. To move the current embed without replacing its document, use
-`setViewState` instead.
+เมื่อส่งทั้งสองอย่างในข้อความ `setData` เดียว แอปจะใช้มุมมองนั้นหลังโหลดเอกสารใหม่เสร็จ หากต้องการเลื่อนมุมมองของแอปที่ฝังโดยไม่เปลี่ยนเอกสาร ให้ใช้ `setViewState` แทน
 
-To replace the current document with a new blank document without reloading the
-iframe, send either of these messages:
+หากต้องการแทนที่เอกสารปัจจุบันด้วยเอกสารเปล่าใหม่โดยไม่โหลด iframe ซ้ำ ให้ส่งข้อความใดข้อความหนึ่งต่อไปนี้
 
 ```javascript
 sendToButterfly('reset');
@@ -166,143 +159,135 @@ sendToButterfly('reset');
 sendToButterfly('setData', null);
 ```
 
-## Events
+## เหตุการณ์
 
-Listen for events with `window.addEventListener('message', ...)`.
+รับฟังเหตุการณ์ด้วย `window.addEventListener('message', ...)`
 
-### บันทึก
+### save
 
-> The `save` event is emitted when the user clicks the save button.
+> เมื่อผู้ใช้คลิกปุ่มบันทึก แอปจะส่งเหตุการณ์ `save`
 
-Parameters:
+พารามิเตอร์:
 
-- `message` (Type `List<int>`): The data of the document.
+- `message` (ชนิด `List<int>`) คือข้อมูลเอกสาร
 
 ### exit
 
-> The `exit` event is emitted when the user clicks the exit button.
+> เมื่อผู้ใช้คลิกปุ่มออก แอปจะส่งเหตุการณ์ `exit`
 
-Parameters:
+พารามิเตอร์:
 
-- `message` (Type `List<int>`): The data of the document.
+- `message` (ชนิด `List<int>`) คือข้อมูลเอกสาร
 
 ### change
 
-> The `change` event is emitted when the user changes the document.
+> เมื่อผู้ใช้แก้ไขเอกสาร แอปจะส่งเหตุการณ์ `change`
 
-Parameters:
+พารามิเตอร์:
 
-- `message` (Type `List<int>`): The data of the document.
+- `message` (ชนิด `List<int>`) คือข้อมูลเอกสาร
 
 ### viewChange
 
-> The `viewChange` event is emitted after the camera position, zoom, or rotation changes. Events are debounced while the view is moving.
+> แอปจะส่งเหตุการณ์ `viewChange` หลังเปลี่ยนตำแหน่ง ระดับการซูม หรือมุมหมุนของกล้อง ขณะเลื่อนมุมมอง แอปจะหน่วงการส่งเหตุการณ์เพื่อลดการส่งซ้ำ
 
-Parameters:
+พารามิเตอร์:
 
-- `message` (Type `Object`): `{ x, y, zoom, rotation }` for the current view.
+- `message` (ชนิด `Object`) คือ `{ x, y, zoom, rotation }` ของมุมมองปัจจุบัน
 
-## Methods
+## เมธอด
 
-Call methods with `iframe.contentWindow.postMessage(...)`. Methods that return
-data send another message back with the same `type`.
+เรียกเมธอดด้วย `iframe.contentWindow.postMessage(...)` เมธอดที่ส่งคืนข้อมูลจะส่งข้อความกลับมาอีกข้อความโดยใช้ `type` เดิม
 
 ### getData
 
-> The `getData` method returns the data of the document.
+> เมธอด `getData` ส่งคืนข้อมูลเอกสาร
 
-No parameters.
-Returns: `List<int>`
+ไม่มีพารามิเตอร์
+ค่าที่ส่งกลับ: `List<int>`
 
 ### getViewState
 
-> The `getViewState` method returns the current camera view.
+> เมธอด `getViewState` ส่งคืนมุมกล้องปัจจุบัน
 
-No parameters.
-Returns: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
-`x` and `y` are document coordinates of the view origin, `zoom` is a scale
-between `0.1` and `10`, and `rotation` is in radians.
+ไม่มีพารามิเตอร์
+ค่าที่ส่งกลับ: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
+`x` และ `y` คือพิกัดของจุดกำเนิดมุมมองในเอกสาร `zoom` คืออัตราขยายระหว่าง `0.1` ถึง `10` และ `rotation` มีหน่วยเป็นเรเดียน
 
 ### setViewState
 
-> The `setViewState` method moves the current camera without changing the document.
+> เมธอด `setViewState` ย้ายกล้องปัจจุบันโดยไม่เปลี่ยนแปลงเอกสาร
 
-Parameters:
+พารามิเตอร์:
 
-- `viewState` (Type `Object`): `{ x, y, zoom, rotation }`. All fields are required and must be finite numbers. Zoom must be between `0.1` and `10`.
+- `viewState` (ชนิด `Object`) คือ `{ x, y, zoom, rotation }` ต้องระบุทุกฟิลด์เป็นจำนวนจำกัด ระดับการซูมต้องอยู่ระหว่าง `0.1` ถึง `10`
 
 ### getThumbnail
 
-> The `getThumbnail` method returns the document's captured thumbnail without rendering the canvas.
+> เมธอด `getThumbnail` ส่งคืนภาพขนาดย่อที่จับไว้ของเอกสารโดยไม่เรนเดอร์ผืนผ้าใบ
 
-Pass `"png"` or `{ format: "png" }` to receive a Base64 encoded PNG. Pass
-`"svg"` or `{ format: "svg" }` to receive an SVG containing the captured PNG.
-The SVG is a raster image wrapper, not a vector rendering. If the document has
-no captured thumbnail, the response is `null`. Use `render` or `renderSVG` to
-export the current canvas view instead.
+ส่ง `"png"` หรือ `{ format: "png" }` เพื่อรับภาพ PNG ที่เข้ารหัสแบบ Base64 ส่ง `"svg"` หรือ `{ format: "svg" }` เพื่อรับ SVG ที่มีภาพ PNG ที่จับไว้
+SVG นี้ห่อหุ้มภาพแรสเตอร์ไว้ ไม่ได้เรนเดอร์เป็นภาพเวกเตอร์ หากเอกสารไม่มีภาพขนาดย่อที่จับไว้ จะได้รับคำตอบเป็น `null` ใช้ `render` หรือ `renderSVG` หากต้องการส่งออกมุมมองผืนผ้าใบปัจจุบันแทน
 
-Returns: `String | null`
+ค่าที่ส่งกลับ: `String | null`
 
 ### setData
 
-> The `setData` method replaces the document, or creates a new blank document when passed `null`.
+> เมธอด `setData` แทนที่เอกสาร หรือสร้างเอกสารเปล่าใหม่เมื่อส่งค่า `null`
 
-Parameters:
+พารามิเตอร์:
 
-- `data` (Type `List<int> | { data: List<int>, viewState?: Object } | null`): The document bytes, an object containing the bytes and an optional camera view, or `null` to reset it. Invalid view states return an `error` message and leave the current document in place.
+- `data` (ชนิด `List<int> | { data: List<int>, viewState?: Object } | null`) คือไบต์ของเอกสาร ออบเจกต์ที่มีไบต์และอาจระบุมุมกล้องด้วย หรือ `null` เพื่อรีเซ็ต หากสถานะมุมมองไม่ถูกต้อง แอปจะส่งข้อความ `error` กลับและคงเอกสารปัจจุบันไว้
 
 ### reset
 
-> The `reset` method replaces the current document with a new blank document.
+> เมธอด `reset` แทนที่เอกสารปัจจุบันด้วยเอกสารเปล่าใหม่
 
-No parameters.
+ไม่มีพารามิเตอร์
 
 ### render
 
-> The `render` method renders the document to a png image.
+> เมธอด `render` เรนเดอร์เอกสารเป็นภาพ PNG
 
-All parameters are optional. With no camera or size parameters, Butterfly
-exports the current visible canvas view. To export from the document origin,
-set `x: 0`, `y: 0`, `scale: 1`, and `rotation: 0` together with the desired
-output size.
+ละพารามิเตอร์ได้ทุกตัว หากไม่ระบุกล้องหรือขนาด Butterfly จะส่งออกส่วนของผืนผ้าใบที่มองเห็นอยู่ หากต้องการส่งออกจากจุดกำเนิดของเอกสาร ให้ตั้งค่า `x: 0`, `y: 0`, `scale: 1` และ `rotation: 0` พร้อมระบุขนาดผลลัพธ์ที่ต้องการ
 
-Padding expands the output dimensions: the final width is `width + left + right`
-and the final height is `height + top + bottom`.
+ระยะขอบจะเพิ่มขนาดผลลัพธ์ โดยความกว้างสุดท้ายคือ `width + left + right` และความสูงสุดท้ายคือ `height + top + bottom`
 
-Parameters:
+สำหรับทั้ง `render` และ `renderSVG` ให้ใช้จำนวนจำกัดเป็นค่ากล้อง ขนาด และระยะขอบ ความกว้าง ความสูง และอัตราขยายต้องมากกว่าศูนย์
+หากตัวเลือกไม่ถูกต้องหรือเรนเดอร์ไม่สำเร็จ แอปจะส่งคืนเหตุการณ์ `error` `message.method` ระบุคำสั่ง ส่วน `message.message` อธิบายปัญหา
 
-| Parameter          | ประเภท    | Default                 | คำอธิบาย                                                                                    |
-| ------------------ | --------- | ----------------------- | ------------------------------------------------------------------------------------------- |
-| `x`                | `Number`  | Current view x          | Document x position of the exported view.                                   |
-| `y`                | `Number`  | Current view y          | Document y position of the exported view.                                   |
-| `width`            | `Number`  | Current viewport width  | Output width in pixels.                                                     |
-| `height`           | `Number`  | Current viewport height | Output height in pixels.                                                    |
-| `scale`            | `Number`  | Current zoom            | Camera zoom used for the export.                                            |
-| `rotation`         | `Number`  | Current rotation        | Camera rotation in radians.                                                 |
-| `padding`          | `Object`  | All sides `0`           | Extra output pixels added with `top`, `right`, `bottom`, and `left` fields. |
-| `renderBackground` | `Boolean` | `true`                  | Whether to include the document background.                                 |
+พารามิเตอร์:
 
-Returns: `String` (Base64 encoded image)
+| พารามิเตอร์        | ประเภท    | ค่าเริ่มต้น                    | คำอธิบาย                                                                 |
+| ------------------ | --------- | ------------------------------ | ------------------------------------------------------------------------ |
+| `x`                | `Number`  | พิกัด x ของมุมมองปัจจุบัน      | พิกัด x ในเอกสารของมุมมองที่จะส่งออก                                     |
+| `y`                | `Number`  | พิกัด y ของมุมมองปัจจุบัน      | พิกัด y ในเอกสารของมุมมองที่จะส่งออก                                     |
+| `width`            | `Number`  | ความกว้างของกรอบมุมมองปัจจุบัน | ความกว้างของผลลัพธ์เป็นพิกเซล                                            |
+| `height`           | `Number`  | ความสูงของกรอบมุมมองปัจจุบัน   | ความสูงของผลลัพธ์เป็นพิกเซล                                              |
+| `scale`            | `Number`  | ระดับการซูมปัจจุบัน            | ระดับการซูมของกล้องที่ใช้ส่งออก                                          |
+| `rotation`         | `Number`  | มุมหมุนปัจจุบัน                | มุมหมุนของกล้องเป็นเรเดียน                                               |
+| `padding`          | `Object`  | `0` ทุกด้าน                    | จำนวนพิกเซลที่เพิ่มในผลลัพธ์ตามฟิลด์ `top`, `right`, `bottom` และ `left` |
+| `renderBackground` | `Boolean` | `true`                         | กำหนดว่าจะรวมพื้นหลังเอกสารด้วยหรือไม่                                   |
+
+ค่าที่ส่งคืนคือ `String` (ภาพที่เข้ารหัสแบบ Base64)
 
 ### renderSVG
 
-> The `renderSVG` method renders the document to a svg image.
+> เมธอด `renderSVG` เรนเดอร์เอกสารเป็นภาพ SVG
 
-It accepts the same optional view parameters as `render`. Omitting them exports
-the current visible canvas view; explicitly setting an identity camera exports
-from the document origin.
+รับพารามิเตอร์มุมมองแบบไม่บังคับชุดเดียวกับ `render` หากละไว้ จะส่งออกส่วนของผืนผ้าใบที่มองเห็นอยู่ หากกำหนดให้กล้องไม่มีการแปลงพิกัด จะส่งออกจากจุดกำเนิดของเอกสาร
 
-Parameters:
+พารามิเตอร์:
 
-| Parameter          | ประเภท    | Default                 | คำอธิบาย                                                                                    |
-| ------------------ | --------- | ----------------------- | ------------------------------------------------------------------------------------------- |
-| `x`                | `Number`  | Current view x          | Document x position of the exported view.                                   |
-| `y`                | `Number`  | Current view y          | Document y position of the exported view.                                   |
-| `width`            | `Number`  | Current viewport width  | Output width in pixels.                                                     |
-| `height`           | `Number`  | Current viewport height | Output height in pixels.                                                    |
-| `scale`            | `Number`  | Current zoom            | Camera zoom used for the export.                                            |
-| `rotation`         | `Number`  | Current rotation        | Camera rotation in radians.                                                 |
-| `padding`          | `Object`  | All sides `0`           | Extra output pixels added with `top`, `right`, `bottom`, and `left` fields. |
-| `renderBackground` | `Boolean` | `true`                  | Whether to include the document background.                                 |
+| พารามิเตอร์        | ประเภท    | ค่าเริ่มต้น                    | คำอธิบาย                                                                 |
+| ------------------ | --------- | ------------------------------ | ------------------------------------------------------------------------ |
+| `x`                | `Number`  | พิกัด x ของมุมมองปัจจุบัน      | พิกัด x ในเอกสารของมุมมองที่จะส่งออก                                     |
+| `y`                | `Number`  | พิกัด y ของมุมมองปัจจุบัน      | พิกัด y ในเอกสารของมุมมองที่จะส่งออก                                     |
+| `width`            | `Number`  | ความกว้างของกรอบมุมมองปัจจุบัน | ความกว้างของผลลัพธ์เป็นพิกเซล                                            |
+| `height`           | `Number`  | ความสูงของกรอบมุมมองปัจจุบัน   | ความสูงของผลลัพธ์เป็นพิกเซล                                              |
+| `scale`            | `Number`  | ระดับการซูมปัจจุบัน            | ระดับการซูมของกล้องที่ใช้ส่งออก                                          |
+| `rotation`         | `Number`  | มุมหมุนปัจจุบัน                | มุมหมุนของกล้องเป็นเรเดียน                                               |
+| `padding`          | `Object`  | `0` ทุกด้าน                    | จำนวนพิกเซลที่เพิ่มในผลลัพธ์ตามฟิลด์ `top`, `right`, `bottom` และ `left` |
+| `renderBackground` | `Boolean` | `true`                         | กำหนดว่าจะรวมพื้นหลังเอกสารด้วยหรือไม่                                   |
 
-Returns: `String` (SVG)
+ค่าที่ส่งกลับ: `String` (SVG)

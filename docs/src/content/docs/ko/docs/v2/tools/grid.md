@@ -1,27 +1,27 @@
 ---
-title: Grid tool
+title: 격자 도구
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 켜고 끌 수 있는 도구]
 
-This is a special tool.
-It can't be selected and will run the action immediately when you click on it.
+특수 도구입니다.
+이 도구는 선택할 수 없으며 클릭하면 즉시 동작을 실행합니다.
 
 :::
 
-With this tool you can show a grid over the canvas.
-Inputs get snapped to the grid.
+캔버스 위에 격자를 표시합니다.
+입력 위치가 격자에 맞춰집니다.
 
-The grid is a canvas aid. To draw straight lines at a chosen angle, use the [Ruler tool](../ruler/). To make a grid part of the page itself, configure a [pattern background](../../background/#pattern-layers).
+격자는 캔버스에서 그리기를 돕는 도구입니다. 원하는 각도로 직선을 그리려면 [자 도구](../ruler/)를 사용하세요. 격자를 페이지에 포함하려면 [패턴 배경](../../background/#pattern-layers)을 설정하세요.
 
-## Configuration
+## 설정
 
-|  Property |           Default           | 설명                                                                                                     |
-| --------: | :-------------------------: | :----------------------------------------------------------------------------------------------------- |
-|        크기 | (20, 20) | The size of the grid cells on the x and y axis.                                        |
-|    Offset |  (0, 0)  | The offset of the grid on the x and y axis.                                            |
-|     Color |            Black            | The color of the grid.                                                                 |
-|        알파 |             255             | The opacity of the grid lines.                                                         |
-|      선 굵기 |              1              | The width of the grid lines.                                                           |
-| 확대/축소에 따라 |            false            | Changes the grid cell spacing and snapping behavior relative to the zoom level.        |
-|    위치에 따라 |            false            | Makes the grid depend on the canvas position instead of staying fixed on the viewport. |
+|        속성 |             기본값             | 설명                                             |
+| --------: | :-------------------------: | :--------------------------------------------- |
+|        크기 | (20, 20) | X축과 Y축 방향의 격자 칸 크기입니다.         |
+|       오프셋 |  (0, 0)  | X축과 Y축 방향의 격자 오프셋입니다.          |
+|        색상 |              검정             | 격자 색상입니다.                      |
+|        알파 |             255             | 격자선의 불투명도입니다.                  |
+|      선 굵기 |              1              | 격자선의 너비입니다.                    |
+| 확대/축소에 따라 |            false            | 확대 수준에 따라 격자 간격과 맞춤 동작을 조절합니다. |
+|    위치에 따라 |            false            | 격자를 화면에 고정하지 않고 캔버스와 함께 이동합니다. |

@@ -1,37 +1,37 @@
 ---
-title: Select tool
+title: Alat «Izaberi»
 ---
 
-Use the Select tool to choose one or more canvas elements, then move, resize, or open their [Context menu](../../context_menu). Choose **Rectangle** mode to drag a rectangular selection region or **Lasso** mode to draw around irregular content.
+Alatom Izaberi označite jedan ili više elemenata na platnu, a zatim ih pomerite, promenite im veličinu ili otvorite njihov [kontekstni meni](../../context_menu). Izaberite režim **Pravougaonik** da biste prevlačenjem označili pravougaonu oblast ili **Laso** da biste opcrtali sadržaj nepravilnog oblika.
 
-After selecting an element, open its properties to edit values such as position and rotation. The context menu offers clipboard, arranging, layer, collection, and export actions. If you long press an empty part of the canvas, you can paste clipboard content at that position.
+Kada izaberete element, otvorite njegova svojstva da biste izmenili vrednosti kao što su položaj i rotacija. Kontekstni meni nudi radnje za ostavu, raspoređivanje, slojeve, kolekcije i izvoz. Dugim pritiskom na prazan deo platna možete tamo nalepiti sadržaj ostave.
 
-## Configuration
+## Podešavanja
 
-| Property              |     Default    | Opis                                                                                                        |
-| --------------------- | :------------: | ----------------------------------------------------------------------------------------------------------- |
-| Mode                  |  Pravougaonik  | Mode of selection. Valid are Rectangle and Lasso                                            |
-| Hit mode              | Touch anywhere | [Hit shapes mode](#hit-mode)                                                                                |
-| Proportional resizing |        —       | Expand this section to choose which parts of selected elements should scale proportionally. |
+| Svojstvo                        |  Podrazumevano | Opis                                                                                                                          |
+| ------------------------------- | :------------: | ----------------------------------------------------------------------------------------------------------------------------- |
+| Režim                           |  Pravougaonik  | Režim izbora. Dostupni su Pravougaonik i Laso                                                                 |
+| Režim prepoznavanja dodira      | Dodir bilo gde | [Režim dodira oblika](#hit-mode)                                                                                              |
+| Proporcionalna promena veličine |        —       | Proširite ovaj odeljak da biste odabrali kojim delovima izabranih elemenata treba srazmerno menjati veličinu. |
 
-The **Proportional resizing** section contains two independent options:
+Odeljak **Srazmerna promena veličine** sadrži dve nezavisne opcije:
 
-| Option              | Default | Opis                                                                                                                         |
-| ------------------- | :-----: | ---------------------------------------------------------------------------------------------------------------------------- |
-| Keep aspect ratio   |   Off   | Preserve the selected elements' proportions when resizing. Hold Shift to constrain when off. |
-| Scale stroke widths |   Off   | Scale the width of element strokes proportionally when resizing.                                             |
+| Opcija                       | Podrazumevano | Opis                                                                                                                                                         |
+| ---------------------------- | :-----------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Zadrži odnos širine i visine |   Isključeno  | Zadržava proporcije izabranih elemenata pri promeni veličine. Kada je isključeno, držite Shift da biste zadržali proporcije. |
+| Prilagodi debljinu poteza    |   Isključeno  | Pri promeni veličine srazmerno menja širinu poteza elemenata.                                                                                |
 
-The lock control in the selection outline constrains movement only. It does not affect aspect-ratio preservation.
+Brava na okviru izbora ograničava samo pomeranje. Ne utiče na održavanje odnosa stranica.
 
-### Hit mode {#hit-mode}
+### Režim prepoznavanja dodira {#hit-mode}
 
-Defines which part of an element needs to be touched for it to be selected.
+Određuje koji deo elementa treba dodirnuti da bi bio izabran.
 
-Note that Touch edges and Touch anywhere are only relevant for [shapes](../shape)
-and [polygons](../polygon).
+Opcije Dodir ivica i Dodir bilo gde važe samo za [oblike](../shape)
+i [mnogouglove](../polygon).
 
-|                          Mode | Opis                                                                                        |
-| ----------------------------: | :------------------------------------------------------------------------------------------ |
-|                Full Selection | The selected area needs to fully enclose the element.                       |
-|    Select when touching edges | The shape will be selected when the selected area intersects any edge.      |
-| Select when touching anywhere | The shape will be selected when any part of it is inside the selected area. |
+|                            Režim | Opis                                                                                        |
+| -------------------------------: | :------------------------------------------------------------------------------------------ |
+|                Potpuna selekcija | Izabrana oblast mora u potpunosti obuhvatiti element.                       |
+|         Izaberi pri dodiru ivice | Oblik će biti izabran kada oblast izbora preseče bilo koju njegovu ivicu.   |
+| Izaberi pri dodiru bilo kog dela | Oblik će biti izabran kada bilo koji njegov deo bude unutar oblasti izbora. |

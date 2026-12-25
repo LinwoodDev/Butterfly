@@ -41,33 +41,33 @@ Wersja nightly jest również dostępna w repozytorium flathub beta. Pamiętaj, 
 ## Pliki binarne
 
 <Tabs>
-<TabItem label="Stable">
+<TabItem label="Stabilna">
   <CardGrid>
-    <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/stable/linwood-butterfly-android.apk" title="APK (Universal)"/>
+    <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/stable/linwood-butterfly-android.apk" title="APK (uniwersalny)"/>
     <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/stable/linwood-butterfly-android-arm.apk" title="APK (ARM)"/>
     <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/stable/linwood-butterfly-android-arm64.apk" title="APK (ARM64)"/>
     <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/stable/linwood-butterfly-android-x86_64.apk" title="APK (x86_64)"/>
   </CardGrid>
 </TabItem>
-<TabItem label="Stable (Legacy)">
+<TabItem label="Stabilna (starszy format)">
   <CardGrid>
-    <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/stable/linwood-butterfly-android-legacy.apk" title="APK (Universal)"/>
+    <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/stable/linwood-butterfly-android-legacy.apk" title="APK (uniwersalny)"/>
     <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/stable/linwood-butterfly-android-arm-legacy.apk" title="APK (ARM)"/>
     <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/stable/linwood-butterfly-android-arm64-legacy.apk" title="APK (ARM64)"/>
     <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/stable/linwood-butterfly-android-x86_64-legacy.apk" title="APK (x86_64)"/>
   </CardGrid>
 </TabItem>
-<TabItem label="Nightly">
+<TabItem label="Nocna">
   <CardGrid>
-    <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/nightly/linwood-butterfly-android.apk" title="APK (Universal)"/>
+    <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/nightly/linwood-butterfly-android.apk" title="APK (uniwersalny)"/>
     <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/nightly/linwood-butterfly-android-arm.apk" title="APK (ARM)"/>
     <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/nightly/linwood-butterfly-android-arm64.apk" title="APK (ARM64)"/>
     <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/nightly/linwood-butterfly-android-x86_64.apk" title="APK (x86_64)"/>
   </CardGrid>
 </TabItem>
-<TabItem label="Nightly (Legacy)">
+<TabItem label="Nocna (starszy format)">
   <CardGrid>
-    <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/nightly/linwood-butterfly-android-legacy.apk" title="APK (Universal)"/>
+    <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/nightly/linwood-butterfly-android-legacy.apk" title="APK (uniwersalny)"/>
     <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/nightly/linwood-butterfly-android-arm-legacy.apk" title="APK (ARM)"/>
     <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/nightly/linwood-butterfly-android-arm64-legacy.apk" title="APK (ARM64)"/>
     <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/nightly/linwood-butterfly-android-x86_64-legacy.apk" title="APK (x86_64)"/>
@@ -75,9 +75,9 @@ Wersja nightly jest również dostępna w repozytorium flathub beta. Pamiętaj, 
 </TabItem>
 </Tabs>
 
-Dowiedz się więcej o wersji nightly [tutaj](/community/nightly).
+Dowiedz się więcej o [nocnych wydaniach Butterfly](/community/nightly).
 
-:::tip[What apk should I use?]
+:::tip[Którego pliku APK użyć?]
 
 **Uniwersal** powinnien działać na wszystkich urządzeniach. Jeśli chcesz mieć mniejszy apk, użyj takiego, który pasuje do architektury Twojego urządzenia.
 Aplikacje **Legacy** używają flagi `useLegacyPackaging` podczas budowania, która kompresuje natywne biblioteki, aby zmniejszyć rozmiar aplikacji. Może to jednak mieć wpływ na wydajność. Przeczytaj więcej [w dokumentacji Android](https://developer.android.com/reference/tools/gradle-api/7.1/com/android/build/api/dsl/JniLibsPackagingOptions#uselegacypackaging).
@@ -98,7 +98,7 @@ dev.linwood.butterfly
 A8:64:86:37:CA:C7:66:A9:2A:3E:3C:6E:DF:42:89:E5:D0:B1:67:1A:33:9C:78:BB:29:D3:64:B3:72:9F:D1:DC
 ```
 
-### Nocny
+### Wersja nocna
 
 ```text
 dev.linwood.butterfly.nightly
@@ -113,7 +113,7 @@ apksigner verify --print-certs linwood-butterfly-android.apk
 
 Sprawdź, czy weryfikacja powiodła się i czy `Signer #1 certificate SHA-256 digest` pasuje do odcisku weryfikującego powyżej, zignorując wielkość liter i dwukropki.
 
-:::note[Store signing certificates]
+:::note[Certyfikaty podpisu sklepów z aplikacjami]
 
 Te odciski dotyczą APK z GitHub. [kompilacje F-Droid](https://f-droid.org/en/packages/dev.linwood.butterfly/) są podpisywane przez F-Droid różnymi certyfikatami. Kompilacje z Google Play mogą również używać innego certyfikatu.
 

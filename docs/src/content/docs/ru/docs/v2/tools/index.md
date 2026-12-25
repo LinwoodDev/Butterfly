@@ -2,14 +2,14 @@
 title: "Инструменты"
 ---
 
-Tools draw, edit, import, or arrange content on the canvas. View tools control how you work with it, while action tools run a command immediately.
+Инструменты позволяют рисовать, редактировать, импортировать и упорядочивать содержимое холста. Инструменты просмотра меняют способ взаимодействия с холстом, а инструменты действий сразу выполняют команду.
 
-Use the sidebar to learn more about individual tools. For file workflows, see [Importing](../importing/) and [Exporting](../exporting/).
+Подробнее об отдельных инструментах можно узнать на боковой панели. О работе с файлами читайте в разделах [Импорт](../importing/) и [Экспорт](../exporting/).
 
-Add a tool with the plus button. Drag toolbar tools to reorder them, and select one to use it. Select a configurable tool again to open its properties. Action tools run immediately when selected.
+Чтобы добавить инструмент, нажмите кнопку с плюсом. Перетаскивайте инструменты на панели, чтобы изменить их порядок. Для работы с инструментом выберите его. Чтобы открыть свойства настраиваемого инструмента, выберите его ещё раз. Инструменты действий срабатывают сразу при выборе.
 
-The name of the tool will be displayed as tooltip on hover on the tool.
+При наведении указателя на инструмент появляется подсказка с его названием.
 
-## Temporary tools {#temporary-tools}
+## Временные инструменты {#temporary-tools}
 
-There can be only one temporary tool at a time. It appears on the left of the toolbar and will disappear when another tool is selected.
+Одновременно можно использовать только один временный инструмент. Он появляется в левой части панели инструментов и исчезает при выборе другого инструмента.

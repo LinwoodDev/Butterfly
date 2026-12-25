@@ -2,45 +2,45 @@
 title: ପ୍ୟାକ୍
 ---
 
-A pack holds reusable content for documents. Open the Butterfly menu and select **Packs** to create, import, or manage one. Packs can contain components for the Stamp tool, color palettes, text styles, textures, tool presets, and toolbar layouts.
+ପ୍ୟାକ୍ରେ ଦସ୍ତାବିଜ ପାଇଁ ପୁଣି ବ୍ୟବହାର କରିହେବା ବିଷୟବସ୍ତୁ ରହେ। ପ୍ୟାକ୍ ତିଆରି, ଆମଦାନି ବା ପରିଚାଳନା କରିବାକୁ Butterfly ମେନୁ ଖୋଲି **ପ୍ୟାକ୍** ବାଛନ୍ତୁ। ପ୍ୟାକ୍ରେ ଷ୍ଟାମ୍ପ୍ ଉପକରଣର ଘଟକ, ରଙ୍ଗ ପ୍ୟାଲେଟ୍, ପାଠ୍ୟ ଶୈଳୀ, ଟେକ୍ସଚର୍, ଉପକରଣ ପ୍ରିସେଟ୍ ଓ ଟୁଲ୍‌ବାର୍ ବିନ୍ୟାସ ରହିପାରେ।
 
-Packs are saved globally, so you can use them in any document. If you want to share the pack in a document, you can bundle it with the document. The Packs dialog also lets you switch storage connections and export a pack as a packaged or raw Butterfly file.
+ପ୍ୟାକ୍ ସାମଗ୍ରିକ ଭାବେ ସଞ୍ଚୟ ହୁଏ, ତେଣୁ ଯେକୌଣସି ଦସ୍ତାବିଜରେ ବ୍ୟବହାର କରିପାରିବେ। ଦସ୍ତାବିଜରେ ପ୍ୟାକ୍ ଅଂଶୀଦାର କରିବାକୁ ଚାହିଁଲେ ତାହା ଦସ୍ତାବିଜ ସହ ବାନ୍ଧିପାରିବେ। ପ୍ୟାକ୍ ସଂଳାପ ବାକ୍ସରେ ଷ୍ଟୋରେଜ୍ ସଂଯୋଗ ବଦଳାଇପାରିବେ ଓ ପ୍ୟାକ୍କୁ ପ୍ୟାକେଜ୍ ବା କଞ୍ଚା Butterfly ଫାଇଲ୍ ଭାବେ ରପ୍ତାନି କରିପାରିବେ।
 
 ## ଗୁଣ
 
-|     ନାମ | ଵର୍ଣ୍ଣନା                  |
-| ------: | :------------------------ |
-|     ନାମ | The name of the pack      |
-|    ଲେଖକ | The author of the pack    |
-| ସଂସ୍କରଣ | The version of the pack   |
-|  ବିବରଣୀ | A description of the pack |
+|     ନାମ | ଵର୍ଣ୍ଣନା         |
+| ------: | :--------------- |
+|     ନାମ | ପ୍ୟାକ୍ର ନାମ      |
+|    ଲେଖକ | ପ୍ୟାକ୍ର ଲେଖକ     |
+| ସଂସ୍କରଣ | ପ୍ୟାକ୍ର ସଂସ୍କରଣ  |
+|  ବିବରଣୀ | ପ୍ୟାକ୍ର ବର୍ଣ୍ଣନା |
 
-## Components {#components}
+## ଉପାଦାନ {#components}
 
-Components are a way to save elements that you use often. You can create your own components or import an existing one using packs.
+ବାରମ୍ବାର ବ୍ୟବହାର କରୁଥିବା ଉପାଦାନକୁ ଘଟକ ଭାବେ ସଞ୍ଚୟ କରିପାରିବେ। ନିଜ ଘଟକ ତିଆରି କରିପାରିବେ ବା ପ୍ୟାକ୍ ଦ୍ୱାରା ପୂର୍ବରୁ ଥିବା ଘଟକ ଆମଦାନି କରିପାରିବେ।
 
-Use the components navigator page to paste components into your notes.
+ଟିପ୍ପଣୀରେ ଘଟକ ଲଗାଇବାକୁ ଘଟକ ନାଭିଗେଟର୍ ପୃଷ୍ଠା ବ୍ୟବହାର କରନ୍ତୁ।
 
-### Adding a component into a pack {#adding-a-component-into-a-pack}
+### ପ୍ୟାକ୍‌ରେ ଉପାଦାନ ଯୋଡ଼ିବା {#adding-a-component-into-a-pack}
 
-To add a component:
+ଘଟକ ଯୋଗ କରିବାକୁ:
 
-1. Select the elements on the infinite canvas
-2. Double tap or right click to summon the context menu
-3. Press the plus icon (Add to pack)
-4. Choose the pack
-5. Give a name to the new component, it can be anything.
+1. ଅସୀମ କ୍ୟାନଭାସ୍ରେ ଉପାଦାନ ବାଛନ୍ତୁ
+2. ପ୍ରସଙ୍ଗ ମେନୁ ଖୋଲିବାକୁ ଦୁଇଥର ଟ୍ୟାପ୍ ବା ଡାହାଣ କ୍ଲିକ୍ କରନ୍ତୁ
+3. ଯୋଗ ଚିହ୍ନ ଦବାନ୍ତୁ (ପ୍ୟାକ୍ରେ ଯୋଗ କରନ୍ତୁ)
+4. ପ୍ୟାକ୍ ବାଛନ୍ତୁ
+5. ନୂଆ ଘଟକକୁ ଇଚ୍ଛାମତେ ନାମ ଦିଅନ୍ତୁ।
 
-You can use these components with the [stamp tool](../tools/stamp).
+ଏହି ଘଟକଗୁଡ଼ିକୁ [ଷ୍ଟାମ୍ପ୍ ଉପକରଣ](../tools/stamp) ସହ ବ୍ୟବହାର କରିପାରିବେ।
 
 ## ଶୈଳୀ
 
-Styles are used to customize the appearance of the text. The paragraph styles can be used to format a whole paragraph (like a heading), while the text styles can be used to format only a part of the text (like a bold word).
+ପାଠ୍ୟ କିପରି ଦିଶିବ ବଦଳାଇବାକୁ ଶୈଳୀ ବ୍ୟବହାର ହୁଏ। ଅନୁଚ୍ଛେଦ ଶୈଳୀ ଦ୍ୱାରା ପୂରା ଅନୁଚ୍ଛେଦକୁ ଫର୍ମାଟ୍ କରିପାରିବେ (ଯେପରି ଶୀର୍ଷକ) ଓ ପାଠ୍ୟ ଶୈଳୀ ଦ୍ୱାରା କେବଳ କିଛି ଅଂଶକୁ ଫର୍ମାଟ୍ କରିପାରିବେ (ଯେପରି ଗୋଟିଏ ମୋଟା ଶବ୍ଦ)।
 
 ## ପ୍ୟାଲେଟ୍
 
-The color palettes can be used to quickly select colors for the colorable tools. You will see a color picker overlay (as mentioned in the [color picker documentation](../colors)) when you edit a color.
+ରଙ୍ଗ ବଦଳାଇହେଉଥିବା ଉପକରଣ ପାଇଁ ପ୍ୟାଲେଟ୍‌ରୁ ଶୀଘ୍ର ରଙ୍ଗ ବାଛିପାରିବେ। ରଙ୍ଗ ସମ୍ପାଦନା କଲେ ରଙ୍ଗ ଚୟନ ଓଭରଲେ ଦିଶିବ ([ରଙ୍ଗ ଚୟନ ମାର୍ଗଦର୍ଶିକା](../colors)ରେ ବର୍ଣ୍ଣିତ)।
 
-## Tools and toolbars
+## ଉପକରଣ ଓ ଉପକରଣ ପଟି
 
-Tool presets from packs appear in the [Add catalog](../add/). Save a configured tool as a preset from its properties view to use those settings again. In [Utilities → Toolbars](../utilities/#toolbars), you can save the current toolbar arrangement into a pack and select a saved layout for the document.
+ପ୍ୟାକ୍ର ଉପକରଣ ପ୍ରିସେଟ୍ [ଯୋଗ କରିବା ତାଲିକା](../add/)ରେ ଦିଶେ। ସେହି ସେଟିଂସ୍ ପୁଣି ବ୍ୟବହାର କରିବାକୁ ବିନ୍ୟାସ କରିଥିବା ଉପକରଣକୁ ତାହାର ଗୁଣଧର୍ମ ଦୃଶ୍ୟରୁ ପ୍ରିସେଟ୍ ଭାବେ ସଞ୍ଚୟ କରନ୍ତୁ। [ସହାୟକ ଉପକରଣ → ଟୁଲ୍‌ବାର୍](../utilities/#toolbars)ରେ ବର୍ତ୍ତମାନର ଟୁଲ୍‌ବାର୍ ବିନ୍ୟାସ ପ୍ୟାକ୍ରେ ସଞ୍ଚୟ କରିପାରିବେ ଓ ଦସ୍ତାବିଜ ପାଇଁ ସଞ୍ଚିତ ବିନ୍ୟାସ ବାଛିପାରିବେ।

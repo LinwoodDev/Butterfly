@@ -1,59 +1,59 @@
 ---
-title: Paints
+title: 線と塗りつぶし
 ---
 
-Paint controls how a stroke or fill appears. The [Pen](../tools/pen/), [Shape](../tools/shape/), and [Polygon](../tools/polygon/) tools offer paint settings for their stroke and, where applicable, their fill. Open the tool's properties and choose Solid color, Gradient, Image, or SVG in the paint control.
+ペイントで線や塗りつぶしの見た目を設定します。[ペン](../tools/pen/)、[図形](../tools/shape/)、[多角形](../tools/polygon/)の各ツールでは、線と、対応している場合は塗りつぶしのペイントを設定できます。ツールのプロパティを開き、ペイントの設定で単色、グラデーション、画像、SVG のいずれかを選択します。
 
-## Solid color {#solid-color}
+## 単色 {#solid-color}
 
-Use one color throughout the stroke or fill. Select it with the [color picker](../colors/). A transparent solid color is the initial fill for tools that can enclose an area.
+線または塗りつぶしの全体に同じ色を使います。[カラーピッカー](../colors/)で色を選択します。閉じた領域を作成できるツールでは、初期設定の塗りつぶしは透明な単色です。
 
-| 属性   | デフォルト                                    | 説明                                                                                                      |
-| ---- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| 色    | Black for strokes; transparent for fills | Color of the painted region.                                                            |
-| アルファ | 255 for strokes; 0 for fills             | Opacity from transparent (`0`) to opaque (`255`). |
-| Blur | 0                                        | Softens the edge of the painted region.                                                 |
+| 属性   | デフォルト           | 説明                            |
+| ---- | --------------- | ----------------------------- |
+| 色    | 線は黒、塗りつぶしは透明    | 描画する領域の色です。                   |
+| アルファ | 線は 255、塗りつぶしは 0 | 透明（`0`）から不透明（`255`）までの不透明度です。 |
+| ぼかし  | 0               | 描画範囲の縁をぼかします。                 |
 
-## Gradient
+## グラデーション
 
-Blend between color stops using a linear or radial layout. When you switch an existing paint to a gradient, its first stop uses the current color and alpha. The overall **Alpha** slider changes the alpha of every stop; you can also edit stops individually.
+カラーストップ間で色を直線状または放射状に変化させます。既存のペイントをグラデーションに切り替えると、最初のカラーストップに現在の色とアルファ値が使われます。全体の **アルファ** スライダーですべてのカラーストップのアルファ値を変更できます。各ストップを個別に編集することもできます。
 
-| 属性   | デフォルト                                                                 | 説明                                                                                                                              |
-| ---- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| 色の停止 | Black at `0`; white at `1`                                            | Each stop has an offset, color, and alpha value. The offset determines where the color appears. |
-| アルファ | 255 for a new opaque stroke; 0 when converted from a transparent fill | Changes the opacity of all stops, from `0` to `255`.                                                            |
-| Blur | `0`                                                                   | Softens the painted edge.                                                                                       |
+| 属性   | デフォルト                             | 説明                                                 |
+| ---- | --------------------------------- | -------------------------------------------------- |
+| 色の停止 | `0` で黒、`1` で白                     | 各カラーストップにはオフセット、色、アルファ値があります。オフセットはその色が現れる位置を決めます。 |
+| アルファ | 新しい不透明な線は 255、透明な塗りつぶしから変換した場合は 0 | すべてのカラーストップの不透明度を `0` ～ `255` の範囲で変更します。           |
+| ぼかし  | `0`                               | 描画した部分の縁をぼかします。                                    |
 
-### Linear gradient
+### 線形グラデーション
 
-The start and end positions define the gradient axis. Coordinates are relative to the painted element: `(0, 0)` is its top left and `(1, 1)` its bottom right.
+開始位置と終了位置でグラデーションの軸が決まります。座標は描画する要素を基準とし、左上が `(0, 0)`、右下が `(1, 1)` です。
 
-| 属性 | デフォルト    | 説明                                          |
-| -- | -------- | ------------------------------------------- |
-| 開始 | `(0, 0)` | Start of the gradient axis. |
-| 終了 | `(1, 0)` | End of the gradient axis.   |
+| 属性 | デフォルト    | 説明              |
+| -- | -------- | --------------- |
+| 開始 | `(0, 0)` | グラデーションの軸の始点です。 |
+| 終了 | `(1, 0)` | グラデーションの軸の終点です。 |
 
-### Radial gradient
+### 放射状グラデーション
 
-A radial gradient spreads from an inner point toward an outer circle. Positions are relative to the painted element; radii are relative to half the diagonal of its bounds.
+放射状グラデーションは、内側の点から外側の円に向かって広がります。位置は描画する要素を基準に、半径は要素の外接矩形の対角線の長さの半分を基準に指定します。
 
-| 属性           | デフォルト                | 説明                                                                            |
-| ------------ | -------------------- | ----------------------------------------------------------------------------- |
-| 中央揃え         | `(0.5, 0.5)`         | Center of the outer circle, relative to the element bounds.   |
-| Radius       | `0.5`                | Radius of the outer circle.                                   |
-| 焦点点          | Off; uses the center | Enable to move the inner starting point away from the center. |
-| Focal radius | `0`                  | Radius of the inner circle when the focal point is enabled.   |
+| 属性     | デフォルト        | 説明                           |
+| ------ | ------------ | ---------------------------- |
+| 中央揃え   | `(0.5, 0.5)` | 要素の外接矩形を基準にした外円の中心です。        |
+| Radius | `0.5`        | 外円の半径です。                     |
+| 焦点点    | オフ（中心を使用）    | 有効にすると、内側の始点を中心からずらすことができます。 |
+| 焦点の半径  | `0`          | 焦点を有効にしたときの内円の半径です。          |
 
-## Image and SVG paint
+## 画像と SVG によるペイント
 
-Use an imported raster image or SVG as the paint source. Select **Image** or **SVG**, then use **Import** in the paint controls to choose a file. The source is stored with the document.
+インポートしたラスター画像または SVG をペイントの素材として使います。**画像** または **SVG** を選択し、ペイント設定の **インポート** からファイルを選びます。素材はドキュメントと一緒に保存されます。
 
-| 属性   | デフォルト  | 説明                                                                                             |
-| ---- | ------ | ---------------------------------------------------------------------------------------------- |
-| ソース  | なし     | Image or SVG to use in the painted region.                                     |
-| Tint | White  | Color filter. White at full alpha preserves the source colors. |
-| アルファ | 255    | Opacity of the tinted source, from `0` to `255`.                               |
-| 拡大縮小 | `0.25` | Size of the source pattern in the painted region.                              |
-| Blur | `0`    | Softens the painted edge.                                                      |
+| 属性   | デフォルト  | 説明                                         |
+| ---- | ------ | ------------------------------------------ |
+| ソース  | なし     | 描画範囲に使う画像または SVG です。                       |
+| 色合い  | 白      | カラーフィルターです。白を選びアルファ値を最大にすると、素材の元の色を保持できます。 |
+| アルファ | 255    | 着色した素材の不透明度です。`0` ～ `255` の範囲で指定します。       |
+| 拡大縮小 | `0.25` | 描画範囲内での素材のパターンの大きさです。                      |
+| ぼかし  | `0`    | 描画した部分の縁をぼかします。                            |
 
-To place an image or SVG as a separate canvas element, see [Importing](../importing/). To cover a rectangular area with a ruled or dotted pattern, use the [Texture tool](../tools/texture/). Page-wide patterns are configured under [Background](../background/).
+画像や SVG をキャンバスの独立した要素として配置するには、[インポート](../importing/)をご覧ください。長方形の領域を罫線やドットのパターンで埋めるには、[テクスチャツール](../tools/texture/)を使います。ページ全体のパターンは[背景](../background/)で設定します。

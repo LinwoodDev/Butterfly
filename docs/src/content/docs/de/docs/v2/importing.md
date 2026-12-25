@@ -1,26 +1,26 @@
 ---
-title: Importing
+title: Importieren
 ---
 
-Butterfly can bring documents and media into an open note. Open **Add** in the document toolbar and choose an item in the **Import** section. The available entries depend on your device; the file picker can offer more formats than the quick entries shown in the catalog.
+Mit Butterfly können Sie Dokumente und Medien in eine geöffnete Notiz einfügen. Öffnen Sie in der Werkzeugleiste des Dokuments **Hinzufügen** und wählen Sie im Abschnitt **Importieren** einen Eintrag aus. Die verfügbaren Einträge hängen vom Gerät ab. Die Dateiauswahl unterstützt unter Umständen mehr Formate als der Schnellzugriff im Katalog.
 
-## Choose a source
+## Quelle auswählen
 
-- **File** opens the file picker for supported documents and media. You can select multiple images and import them together.
-- **OneNote** selects a `.one` section or `.onepkg` notebook package. See the [OneNote guide](../onenote/) for export steps and conversion limits.
-- **Camera** captures an image on devices that provide a camera.
+- **Datei** öffnet die Dateiauswahl für unterstützte Dokumente und Medien. Sie können mehrere Bilder auswählen und gemeinsam importieren.
+- Über **OneNote** wählen Sie einen Abschnitt (`.one`) oder ein Notizbuchpaket (`.onepkg`) aus. Die [OneNote-Anleitung](../onenote/) beschreibt den Export und die Grenzen der Umwandlung.
+- Mit **Kamera** nehmen Sie auf Geräten mit Kamera ein Bild auf.
 
-The import workflow also supports Butterfly notes (`.bfly` and `.tbfly`), Xournal++ (`.xopp`), Markdown, images, SVG, and PDF. The [storage guide](../storage/#supported-file-types) explains the two Butterfly note formats.
+Der Import unterstützt außerdem Butterfly-Notizen (`.bfly` und `.tbfly`), Xournal++ (`.xopp`), Markdown, Bilder, SVG und PDF. Die [Anleitung zum Speichern](../storage/#supported-file-types) erläutert die beiden Dateiformate für Butterfly-Notizen.
 
-## Place content on the canvas
+## Inhalte auf der Leinwand platzieren
 
-1. Open the note where you want the content.
-2. Choose **Add → Import**, then select a source and file.
-3. Follow the import dialog. Some formats have additional options before you confirm.
-4. Place or adjust the imported content on the canvas as needed.
+1. Öffnen Sie die Notiz, in die Sie den Inhalt einfügen möchten.
+2. Wählen Sie **Hinzufügen → Importieren** und anschließend die Quelle und die Datei aus.
+3. Folgen Sie den Anweisungen im Importdialog. Bei einigen Formaten können Sie vor dem Bestätigen weitere Einstellungen vornehmen.
+4. Platzieren Sie den importierten Inhalt auf der Leinwand und passen Sie ihn bei Bedarf an.
 
-For repeated imports of the same type, use the pin button beside an import entry in **Add**. The resulting toolbar tool starts that import when used on the canvas, at the position you choose. You can change its import type from the tool properties.
+Wenn Sie häufig denselben Dateityp importieren, heften Sie den entsprechenden Eintrag unter **Hinzufügen** über die Schaltfläche daneben an. Das neue Werkzeug in der Werkzeugleiste startet den Import an der Stelle der Leinwand, die Sie auswählen. Den Importtyp können Sie in den Werkzeugeigenschaften ändern.
 
-When selecting multiple images through **File** or an image import tool, Butterfly arranges them vertically in selection order. Place the group on the canvas in one step; each image remains separately editable afterward.
+Wenn Sie über **Datei** oder ein Bildimportwerkzeug mehrere Bilder auswählen, ordnet Butterfly sie in der Reihenfolge der Auswahl untereinander an. Platzieren Sie die Gruppe in einem Schritt auf der Leinwand. Anschließend können Sie jedes Bild einzeln bearbeiten.
 
-An imported SVG is placed as an image rather than being converted into separate editable Butterfly shapes. If you need to keep editing the original Butterfly note, import or open a `.bfly` or `.tbfly` file instead. To produce files for another app, see [Exporting](../exporting/).
+Eine importierte SVG-Datei erscheint als einzelnes Bild. Ihre Formen lassen sich in Butterfly nicht einzeln bearbeiten. Um die ursprüngliche Butterfly-Notiz weiterzubearbeiten, importieren oder öffnen Sie die `.bfly`- oder `.tbfly`-Datei. Wie Sie Dateien für andere Apps erstellen, erfahren Sie unter [Exportieren](../exporting/).

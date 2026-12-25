@@ -1,24 +1,24 @@
 ---
-title: Collection tool
+title: Kokoelma
 ---
 
 import {Cursor, Selection, TextT, Trash, Stack} from "@phosphor-icons/react";
 
-:::note[⚡ Action tool]
+:::note[⚡ Toiminto]
 
-This is a special action tool.
-It can't be selected and will run the action immediately when you click on it.
+Tämä työkalu suorittaa erityistoiminnon.
+Työkalua ei voi valita. Toiminto suoritetaan heti, kun napsautat sitä.
 
 :::
 
-With this tool group multiple elements together. For more complex grouping see [layers](../../layers).
+Tällä työkalulla voit ryhmitellä useita elementtejä. Lisätietoja monipuolisemmasta ryhmittelystä on kohdassa [Tasot](../../layers).
 
-When you create an object, its collection will be set to the active collection set in the configuration. To change the collection of an existing object click "Change collection" and then proceed to type the name of the collection (which may or may not already exist). Leaving the collection field empty will set the collection to the default collection.
+Uusi objekti lisätään asetuksissa aktiiviseksi määritettyyn kokoelmaan. Vaihda olemassa olevan objektin kokoelmaa napsauttamalla Vaihda kokoelmaa ja kirjoittamalla uuden tai olemassa olevan kokoelman nimi. Jos jätät kokoelmakentän tyhjäksi, käytetään oletuskokoelmaa.
 
-To select the active collection click on its name in the collection tool menu. There can only be one empty collection at once, and it will vanish as soon as another collection is selected.
+Aktivoi kokoelma napsauttamalla sen nimeä kokoelmatyökalun valikossa. Tyhjiä kokoelmia voi olla kerrallaan vain yksi. Se katoaa heti, kun valitset toisen kokoelman.
 
-* <Cursor className="inline-icon" /> `Select a custom collection` - Selects an existing named collection or creates a new empty collection, then makes it active.
-* <Selection className="inline-icon" /> `Select` - Selects all elements of the active collection.
-* <TextT className="inline-icon" /> `Rename` - Changes the name of the active collection. Renaming the default collection moves its elements into the entered collection name.
-* <Trash className="inline-icon" /> `Delete elements` - Deletes the active collection along with all of its elements.
-* <Stack className="inline-icon" /> `Move to Layer` - Moves all elements in the active collection to a specific layer.
+* <Cursor className="inline-icon" /> `Valitse oma kokoelma` – valitsee olemassa olevan nimetyn kokoelman tai luo uuden tyhjän kokoelman ja aktivoi sen.
+* <Selection className="inline-icon" /> `Valitse` – valitsee kaikki aktiivisen kokoelman elementit.
+* <TextT className="inline-icon" /> `Nimeä uudelleen` – muuttaa aktiivisen kokoelman nimeä. Kun nimeät oletuskokoelman uudelleen, sen elementit siirtyvät antamasi nimen mukaiseen kokoelmaan.
+* <Trash className="inline-icon" /> `Poista elementit` – poistaa aktiivisen kokoelman ja kaikki sen elementit.
+* <Stack className="inline-icon" /> `Siirrä tasolle` – siirtää kaikki aktiivisen kokoelman elementit määritetylle tasolle.

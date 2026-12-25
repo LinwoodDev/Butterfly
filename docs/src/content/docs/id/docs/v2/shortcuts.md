@@ -2,210 +2,235 @@
 title: Pintasan
 ---
 
-Shortcuts are a way to map specific inputs to an action that influences the editor.
+Pintasan menghubungkan masukan tertentu dengan tindakan di penyunting.
 
-## Configure shortcuts {#configure}
+## Mengatur pintasan {#configure}
 
-To begin, go to `Settings` → `Inputs` and then select the input method you want to configure, such
-as `Mouse`, `Touch`, `Keyboard` or `Stylus`. You will be presented with a list of configurable inputs
-and the actions they are currently mapped to.
+Untuk memulai, buka Pengaturan (`Settings`) → Masukan (`Inputs`), lalu pilih metode masukan yang ingin diatur,
+seperti Tetikus (`Mouse`), Sentuh (`Touch`), Papan ketik (`Keyboard`), atau Pena digital (`Stylus`). Anda akan melihat daftar masukan yang dapat diatur
+beserta tindakan yang saat ini ditetapkan untuk masing-masing masukan.
 
-These actions are divided into [tool activators](#tool-activators)
-and [document actions](#document-actions).
+Tindakan ini terbagi menjadi [pengaktif alat](#tool-activators)
+dan [tindakan dokumen](#document-actions).
 
-**Note:** Assigning a double- or triple-tap shortcut buffers normal pointer input
-for the corresponding mouse button, touch input, or stylus input. A short single
-tap is released after a 500 ms wait following release. Moving more than 18 logical
-pixels from the initial position releases the buffered input immediately, so
-drawing does not have to wait for the tap timeout. Set both shortcuts for that
-input to `None` to remove this buffering. Keyboard hold shortcuts and two- or
-three-finger tap shortcuts do not enable it.
+**Catatan:** Menetapkan pintasan ketuk dua atau tiga kali akan menahan sementara masukan penunjuk biasa
+untuk tombol tetikus, sentuhan, atau pena digital yang bersangkutan. Satu ketukan singkat
+diteruskan 500 milidetik setelah Anda melepaskan tekanan. Jika penunjuk bergerak lebih dari 18 piksel logis
+dari posisi awal, masukan yang ditahan langsung diteruskan sehingga
+Anda bisa mulai menggambar tanpa menunggu batas waktu ketukan. Atur kedua pintasan untuk masukan
+tersebut ke Tidak ada (`None`) agar masukan tidak ditahan. Pintasan tahan pada papan ketik dan pintasan ketuk dengan dua atau
+tiga jari tidak mengaktifkan penahanan ini.
 
-## Tool activators {#tool-activators}
+## Pengaktif alat {#tool-activators}
 
-You can customize your controls by changing which tools your inputs map to.
+Anda dapat menyesuaikan kontrol dengan mengubah alat yang dipicu oleh setiap masukan.
 
-**Note:** Tool activators will be ignored while certain tools are selected, such as the Select tool,
-the Label tool, and the Area tool.
+**Catatan:** Pengaktif alat diabaikan saat alat tertentu dipilih, seperti alat Pilih,
+Label, dan Area.
 
-- `None`: Nothing will happen when using this input.
-- `Active Tool`: The input will act as the currently selected tool on the toolbar.
-- `Hand Tool`: The input will use the hand tool as a [temporary tool](../tools#temporary-tools),
-  allowing you to move around the canvas.
-- `Presets`: Choose a tool preset from a core or user pack to use as a
-  [temporary tool](../tools#temporary-tools), independently of the toolbar. Shortcut labels show the tool name followed by the pack name. Settings
-  store only the pack and preset path, so updates to the preset also apply to the input.
-- `Specific Tool on Toolbar`: The input will use the specified tool on the toolbar as
-  a [temporary tool](../tools#temporary-tools), based on the position you specify. Positions are
-  counted
-  starting from the left, so if you specify position `1`, the first tool on the left will be
-  selected. See the screenshot below for an example of how position numbers are counted. For
-  information about how to reorder your tools,
-  see [Customizing the Toolbar](../intro/#customizing-the-toolbar).
+- Tidak ada (`None`) – Masukan ini tidak melakukan apa pun.
+- Alat aktif (`Active Tool`) – Masukan menggunakan alat yang sedang dipilih di bilah alat.
+- Alat tangan (`Hand Tool`) – Masukan mengaktifkan alat Tangan sebagai [alat sementara](../tools#temporary-tools)
+  untuk menggeser tampilan kanvas.
+- Prasetel (`Presets`) – Pilih prasetel alat dari paket inti atau paket pengguna untuk digunakan sebagai
+  [alat sementara](../tools#temporary-tools) tanpa bergantung pada bilah alat. Label pintasan menampilkan nama alat diikuti nama paket. Pengaturan
+  hanya menyimpan jalur paket dan prasetel sehingga pembaruan prasetel juga berlaku untuk masukan.
+- Alat tertentu di bilah alat (`Specific Tool on Toolbar`) – Masukan mengaktifkan alat pada posisi yang Anda tentukan di bilah alat sebagai
+  [alat sementara](../tools#temporary-tools). Posisi
+  dihitung
+  dari kiri, sehingga jika Anda menentukan posisi `1`, alat pertama dari kiri akan
+  dipilih. Lihat tangkapan layar di bawah untuk contoh penomoran posisi. Untuk
+  mengetahui cara mengubah urutan alat,
+  lihat [Menyesuaikan bilah alat](../intro/#customizing-the-toolbar).
 
-![toolbar numbered](toolbar_numbered.png)
+![Bilah alat bernomor](toolbar_numbered.png)
 
-## Document actions {#document-actions}
+## Tindakan dokumen {#document-actions}
 
-- `None`: Nothing happens
-- `Long press`: Opens the [Context menu](../context_menu)
-- `Search`: Searches the document for pages and tools
-- `Undo`: Triggers the [Undo tool](../tools/undo)
-- `Redo`: Triggers the [Redo tool](../tools/redo)
-- `Background`: Opens the [Background dialog](../background)
-- `Save`: Saves the document state
-- `Change path`: Changes where the document is stored relative to the `Documents` folder
-  in [Data directory](../storage/#data-directory).
-- `Zoom in`: Zooms into the canvas at the current position. See [Camera](../utilities/#camera).
-- `Zoom out`: Zooms out of the canvas at the current position. See [Camera](../utilities/#camera).
-- `Rotate left`: Rotates the canvas counter-clockwise. See [Camera](../utilities/#camera).
-- `Rotate right`: Rotates the canvas clockwise. See [Camera](../utilities/#camera).
-- `Full screen`: Toggles [Full screen](../tools/full_screen)
-- `Hide UI`: Hides everything except the canvas. To leave this view, click the `Exit` button on the
-  bottom right.
-- `Next page`: Navigates to the next [page](../pages)
-- `Previous page`: Navigates to the previous [page](../pages)
-- `Select all`: Selects all elements on the canvas
-- `Paste`: Pastes the clipboard
-- `Tool 1-10`: Switches the active tool to the specified toolbar position
+- Tidak ada (`None`) – Tidak melakukan apa pun
+- Tekan lama (`Long press`) – Membuka [menu konteks](../context_menu)
+- Cari (`Search`) – Mencari halaman dan alat dalam dokumen
+- Urungkan (`Undo`) – Menjalankan [alat Urungkan](../tools/undo)
+- Ulangi (`Redo`) – Menjalankan [alat Ulangi](../tools/redo)
+- Latar belakang (`Background`) – Membuka [dialog Latar belakang](../background)
+- Simpan (`Save`) – Menyimpan status dokumen
+- Ubah jalur (`Change path`) – Mengubah lokasi penyimpanan dokumen relatif terhadap folder `Documents`
+  di [direktori data](../storage/#data-directory).
+- Perbesar (`Zoom in`) – Memperbesar tampilan kanvas di posisi saat ini. Lihat [Kamera](../utilities/#camera).
+- Perkecil (`Zoom out`) – Memperkecil tampilan kanvas di posisi saat ini. Lihat [Kamera](../utilities/#camera).
+- Putar ke kiri (`Rotate left`) – Memutar kanvas berlawanan arah jarum jam. Lihat [Kamera](../utilities/#camera).
+- Putar ke kanan (`Rotate right`) – Memutar kanvas searah jarum jam. Lihat [Kamera](../utilities/#camera).
+- Layar penuh (`Full screen`) – Mengaktifkan atau menonaktifkan [layar penuh](../tools/full_screen)
+- Sembunyikan UI (`Hide UI`) – Menyembunyikan semuanya kecuali kanvas. Untuk keluar dari tampilan ini, klik tombol Keluar (`Exit`) di
+  kanan bawah.
+- Halaman berikutnya (`Next page`) – Beralih ke [halaman](../pages) berikutnya
+- Halaman sebelumnya (`Previous page`) – Beralih ke [halaman](../pages) sebelumnya
+- Pilih semua (`Select all`) – Memilih semua elemen pada kanvas
+- Tempel (`Paste`) – Menempelkan isi papan klip
+- Alat 1–10 (`Tool 1-10`) – Mengganti alat aktif dengan alat pada posisi yang ditentukan di bilah alat
 
-The canvas rotation and zoom step can be changed in `Settings` → `Behaviours`.
+Langkah rotasi dan zum kanvas dapat diubah di Pengaturan (`Settings`) → Perilaku (`Behaviours`).
 
 ---
 
-## Mouse
+## Tetikus
 
-### Mouse configurations
+### Pengaturan tetikus
 
-|                           Property | Default | Deskripsi                                                                                 |
-| ---------------------------------: | :-----: | :---------------------------------------------------------------------------------------- |
-| Sembunyikan kursor saat menggambar |   true  | Hides the mouse pointer while you draw, so it does not cover your stroke. |
+|                           Properti | Bawaan | Deskripsi                                                                                 |
+| ---------------------------------: | :----: | :---------------------------------------------------------------------------------------- |
+| Sembunyikan kursor saat menggambar |  true  | Sembunyikan penunjuk tetikus saat menggambar agar tidak menutupi goresan. |
 
-### Mouse shortcuts
+### Pintasan tetikus
 
-**Tool activators**:
+**Pengaktif alat**:
 
-- `Left`: When holding the left mouse button. Defaults to `Active Tool`
-- `Middle`: When holding the mouse wheel. Defaults to `Hand Tool`
-- `Right`: When holding the right mouse button. Defaults to `Toolbar Position 2`
-- `Back`: When clicking 4th mouse button at the side of some mice.
-- `Forward`: When clicking 5th mouse button at the side of some mice.
+- Kiri (`Left`) – Saat menahan tombol kiri tetikus. Bawaannya adalah Alat aktif (`Active Tool`).
+- Tengah (`Middle`) – Saat menekan dan menahan roda tetikus. Bawaannya adalah Alat tangan (`Hand Tool`).
+- Kanan (`Right`) – Saat menahan tombol kanan tetikus. Bawaannya adalah posisi kedua di bilah alat (`Toolbar Position 2`).
+- Kembali (`Back`) – Saat mengeklik tombol keempat di sisi tetikus pada model yang mendukungnya.
+- Maju (`Forward`) – Saat mengeklik tombol kelima di sisi tetikus pada model yang mendukungnya.
 
-**Document actions**:
+**Tindakan dokumen**:
 
-_By default, the mouse document actions are all set to `None`._
+_Secara bawaan, semua tindakan dokumen untuk tetikus diatur ke Tidak ada (`None`)._
 
-- `Double Left`: A double click on the left mouse button
-- `Triple Left`: A triple click on the left mouse button
-- `Double Middle`: A double click on the mouse wheel
-- `Triple Middle`: A triple click on the mouse wheel
-- `Double Right`: A double click on the right mouse button
-- `Triple Right`: A triple click on the right mouse button
-- `Double Back`: A double click on the 4th mouse button at the side of some mice
-- `Triple Back`: A triple click on the 4th mouse button at the side of some mice
-- `Double Forward`: A double click on the 5th mouse button at the side of some mice
-- `Triple Forward`: A triple click on the 5th mouse button at the side of some mice
+- `2× Kiri`: Klik dua kali pada tombol kiri tetikus
+- `3× Kiri`: Klik tiga kali pada tombol kiri tetikus
+- `2× Tengah`: Klik dua kali pada roda tetikus
+- `3× Tengah`: Klik tiga kali pada roda tetikus
+- `2× Kanan`: Klik dua kali pada tombol kanan tetikus
+- `3× Kanan`: Klik tiga kali pada tombol kanan tetikus
+- `2× Kembali`: Klik dua kali pada tombol keempat di sisi tetikus, jika ada
+- `3× Kembali`: Klik tiga kali pada tombol keempat di sisi tetikus, jika ada
+- `2× Maju`: Klik dua kali pada tombol kelima di sisi tetikus, jika ada
+- `3× Maju`: Klik tiga kali pada tombol kelima di sisi tetikus, jika ada
 
 ## Sentuh
 
-### Touch configurations
+### Pengaturan sentuhan
 
-|           Property | Default | Deskripsi                                                                                                   |
-| -----------------: | :-----: | :---------------------------------------------------------------------------------------------------------- |
-|     Gestur masukan |   true  | Lets you move and zoom the canvas with touch gestures, even while drawing tool is selected. |
-| Pindah saat gestur |   true  | Lets multi-touch gestures move the canvas instead of interacting with note content.         |
+|           Properti | Bawaan | Deskripsi                                                                                                                                  |
+| -----------------: | :----: | :----------------------------------------------------------------------------------------------------------------------------------------- |
+|     Gestur masukan |  true  | Memungkinkan Anda menggeser dan memperbesar atau memperkecil kanvas dengan gestur sentuh, bahkan saat alat gambar dipilih. |
+| Pindah saat gestur |  true  | Gunakan gestur multisentuh untuk menggeser kanvas alih-alih berinteraksi dengan isi catatan.                               |
 
-### Touch shortcuts
+### Pintasan sentuh
 
-**Tool activators**:
+**Pengaktif alat**:
 
-- `Touch`: When touching the screen. Defaults to `Active Tool`
+- Sentuh (`Touch`) – Saat menyentuh layar. Bawaannya adalah Alat aktif (`Active Tool`).
 
-**Document actions**:
+**Tindakan dokumen**:
 
-_By default, the touch document actions are all set to `None`._
+_Secara bawaan, semua tindakan dokumen untuk sentuhan diatur ke Tidak ada (`None`)._
 
-- `Double press action`: A double-tap
-- `Triple press action`: A triple-tap
-- `Two finger tap`: A simultaneous two-finger tap
-- `Three finger tap`: A simultaneous three-finger tap
+- `Tindakan tekan dua kali`: Ketuk dua kali
+- `Tindakan tekan tiga kali`: Ketuk tiga kali
+- `Ketuk dengan dua jari`: Ketuk dengan dua jari sekaligus
+- `Ketuk dengan tiga jari`: Ketuk dengan tiga jari sekaligus
 
-## Keyboard {#keyboard}
+## Papan ketik {#keyboard}
 
-Keyboard actions are divided into the categories hold shortcuts
-for **tool activators**, general and project
-for **document actions**.
+Di **Pengaturan → Masukan → Papan ketik**, gunakan **Pintasan tahan** untuk pengaktif alat,
+**Umum** dan **Proyek** untuk tindakan dokumen, serta **Label** untuk
+[pemformatan label](#editing-a-label).
 
-### Hold shortcuts
+Pilih tindakan, lalu tekan kombinasi tombol baru. Jika kombinasi tersebut sudah
+digunakan oleh tindakan lain, ubah pintasan tindakan itu terlebih dahulu. Gunakan tombol atur ulang untuk memulihkan nilai bawaan.
+Jika setelah pembaruan ada pintasan bawaan baru yang berbenturan dengan pintasan kustom tersimpan,
+pintasan kustom tetap berfungsi. Pengaturan papan ketik menampilkan kedua tindakan yang berbenturan.
 
-_There is no default configuration. You may add any key mappings
-to **tool activators**._
+### Pintasan tahan
+
+_Tidak ada konfigurasi bawaan. Anda dapat menetapkan tombol apa pun
+sebagai **pengaktif alat**._
 
 ### Umum
 
-- `Ctrl` + `N`: New file
-- `Ctrl` + `Shift` + `N`: New file from template
-- `Ctrl` + `E`: Export file
-- `Ctrl` + `Shift` + `E`: Export file (text based)
-- `Ctrl` + `Alt` + `Shift` + `E`: Export file as image
-- `Ctrl` + `Shift` + `P`: Export file as PDF
-- `Ctrl` + `Alt` + `E`: Export file as SVG
-- `Ctrl` + `Alt` + `P`: Open packs
-- `Ctrl` + `Alt` + `S`: Open settings
-- `Escape`: Escape
+- `Ctrl` + `N`: Berkas baru
+- `Ctrl` + `Shift` + `N`: Baru dari templat
+- `Ctrl` + `Shift` + `S`: Ekspor
+- `Ctrl` + `Shift` + `E`: Ekspor sebagai teks
+- `Ctrl` + `Alt` + `Shift` + `E`: Ekspor sebagai gambar
+- `Ctrl` + `Shift` + `P`: Ekspor sebagai PDF
+- `Ctrl` + `Alt` + `E`: Ekspor sebagai SVG
+- `Ctrl` + `Alt` + `P`: Buka paket
+- `Ctrl` + `Alt` + `S`: Buka pengaturan
+- `Escape` – Tombol Esc
 
-### Project
+### Proyek
 
-- `Ctrl` + `K`: Open search
-- `Ctrl` + `Z`: Undo
-- `Ctrl` + `Y`: Redo
-- `Ctrl` + `B`: Open background dialog
-- `Ctrl` + `S`: Save
-- `Alt` + `S`: Change path
-- `Ctrl` + `+`: Zoom in
-- `Ctrl` + `-`: Zoom out
-- `Ctrl` + `Shift` + `Left`: Rotate canvas left
-- `Ctrl` + `Shift` + `Right`: Rotate canvas right
-- Hold `Shift` + `Space` and drag with a mouse or stylus: Rotate around the center of the canvas (configurable under Settings → Inputs → Keyboard → Project)
-- `F11`: Full screen
-- `F12`: Hide UI
-- `Arrow Right`: Next slide in presentation
-- `Arrow Left`: Previous slide in presentation
-- `Page Down`: Next page
-- `Page Up`: Previous page
-- `Ctrl` + `Space`: Pause presentation
-- `Ctrl` + `A`: Select all
-- `Ctrl` + `V`: Pastes the clipboard
-- `Ctrl` + (`1` - `0`): Switch to tool
+- `Ctrl` + `K`: Buka pencarian
+- `Ctrl` + `Z`: Urungkan
+- `Ctrl` + `Y`: Ulangi
+- `Ctrl` + `Shift` + `B`: Buka dialog latar belakang
+- `Ctrl` + `S`: Simpan
+- `Alt` + `S`: Ubah jalur
+- `Ctrl` + `+`: Perbesar
+- `Ctrl` + `-`: Perkecil
+- `Ctrl` + `Shift` + `Left`: Putar ke kiri
+- `Ctrl` + `Shift` + `Right`: Putar ke kanan
+- Tahan `Shift` + `Space` dan seret dengan tetikus atau pena digital untuk memutar kanvas di sekitar titik pusatnya (dapat diatur di Pengaturan → Masukan → Papan ketik → Proyek).
+- `F11`: Layar penuh
+- `F12`: Sembunyikan UI
+- `Arrow Right`: Salindia berikutnya
+- `Arrow Left`: Salindia sebelumnya
+- `Page Down`: Halaman berikutnya
+- `Page Up`: Halaman sebelumnya
+- `Ctrl` + `Space`: Jeda presentasi
+- `Ctrl` + `A`: Pilih semua
+- `Ctrl` + `V`: Tempel
+- `Ctrl` + (`1` - `0`): Beralih ke alat
 
-## Stylus
+### Menyunting label
 
-### Stylus configurations
+Pintasan ini berfungsi saat menyunting label. Di macOS dan iOS, Anda juga dapat
+menggunakan `Command` sebagai pengganti `Ctrl` untuk pintasan label bawaan.
 
-|                Property |              Values              | Deskripsi                                                                                                                               |
-| ----------------------: | :------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
-|       Stylus only input | Automatic, Always on, Always off | Prevents accidental marks from your hand or mouse when only stylus input can draw.                                      |
-| Show stylus only toggle |            true, false           | Shows a quick stylus-only switch in the editor after Butterfly detects a stylus.                                        |
-|         Abaikan tekanan |       Never, First, Always       | Controls whether a stylus pressure changes the stroke and works around inaccurate pressure readings from some styluses. |
+| Pintasan                                                  | Teks berformat  | Markdown     |
+| --------------------------------------------------------- | --------------- | ------------ |
+| `Ctrl` + `B`                                              | Tebal           | Tebal        |
+| `Ctrl` + `I`                                              | Miring          | Miring       |
+| `Ctrl` + `U`                                              | Garis bawah     | —            |
+| `Ctrl` + `Shift` + `X`                                    | Coret           | Coret        |
+| `Ctrl` + tombol aksen balik (backtick) | —               | Kode sebaris |
+| `Ctrl` + `L`                                              | Rata kiri       | —            |
+| `Ctrl` + `E`                                              | Tengah          | —            |
+| `Ctrl` + `R`                                              | Rata kanan      | —            |
+| `Ctrl` + `J`                                              | Rata kanan-kiri | —            |
 
-### Stylus shortcuts
+Pilih teks untuk memformatnya, atau gunakan pintasan sebelum mengetik. Dalam Markdown,
+pintasan mengapit pilihan dengan penanda atau menempatkan kursor di antara penanda.
 
-By default, the stylus is configured to function with the
-following **tool activators**:
+## Pena digital
 
-- `Stylus`: Using the stylus normally. Defaults to `Active Tool`
-- `Inverted Stylus`: Using the stylus in inverted mode. Defaults to the core path eraser preset (existing saved mappings are preserved)
-- `First`: While holding its primary button, if supported. Defaults to  `Toolbar Position 3` (often
-  path-eraser)
-- `Second`: While holding its secondary button, if supported. Defaults to `Toolbar Position 2`
+### Pengaturan pena digital
 
-_By default, the stylus **document actions** are all set to `None`._
+|                               Properti |                Nilai                | Deskripsi                                                                                                                                        |
+| -------------------------------------: | :---------------------------------: | :----------------------------------------------------------------------------------------------------------------------------------------------- |
+|                     Hanya pena digital | Otomatis, Selalu aktif, Selalu mati | Mencegah coretan tak disengaja dari tangan atau tetikus dengan membatasi aktivitas menggambar hanya pada pena digital.           |
+| Tampilkan sakelar “Hanya pena digital” |             true, false             | Tampilkan sakelar “Hanya pena digital” di penyunting setelah Butterfly mendeteksi pena digital.                                  |
+|                        Abaikan tekanan |    Tidak pernah, Pertama, Selalu    | Menentukan apakah tekanan pena digital memengaruhi goresan dan mengatasi pembacaan tekanan yang tidak akurat pada beberapa pena. |
 
-- `Double Stylus`: Double-tapping using a stylus
-- `Triple Stylus`: Triple-tapping using a stylus
-- `Double Inverted Stylus`: Double-tapping using a stylus in inverted mode
-- `Triple Inverted Stylus`: Triple-tapping using a stylus in inverted mode
-- `Double First`: Double-tapping using a stylus while holding its primary button
-- `Triple First`: Triple-tapping using a stylus while holding its primary button
-- `Double Second`: Double-tapping using a stylus while holding its secondary button
-- `Triple Second`: Triple-tapping using a stylus while holding its secondary button
+### Pintasan pena digital
+
+Secara bawaan, pena digital menggunakan
+**pengaktif alat** berikut.
+
+- Pena digital (`Stylus`) – Saat menggunakan pena digital seperti biasa. Bawaannya adalah Alat aktif (`Active Tool`).
+- Pena digital terbalik (`Inverted Stylus`) – Saat menggunakan pena digital dalam posisi terbalik. Bawaannya adalah prasetel penghapus jalur dari paket inti (penetapan yang sudah tersimpan tetap dipertahankan).
+- Pertama (`First`) – Saat menahan tombol utama, jika didukung. Bawaannya adalah posisi ketiga di bilah alat (`Toolbar Position 3`), biasanya
+  penghapus jalur.
+- Kedua (`Second`) – Saat menahan tombol sekunder, jika didukung. Bawaannya adalah posisi kedua di bilah alat (`Toolbar Position 2`).
+
+_Secara bawaan, semua **tindakan dokumen** untuk pena digital diatur ke Tidak ada (`None`)._
+
+- `2× Pena digital`: Ketuk dua kali dengan pena digital
+- `3× Pena digital`: Ketuk tiga kali dengan pena digital
+- `2× Pena digital terbalik`: Ketuk dua kali dengan pena digital terbalik
+- `3× Pena digital terbalik`: Ketuk tiga kali dengan pena digital terbalik
+- `2× Pertama`: Ketuk dua kali dengan pena sambil menahan tombol pertama
+- `3× Pertama`: Ketuk tiga kali dengan pena sambil menahan tombol pertama
+- `2× Kedua`: Ketuk dua kali dengan pena sambil menahan tombol kedua
+- `3× Kedua`: Ketuk tiga kali dengan pena sambil menahan tombol kedua

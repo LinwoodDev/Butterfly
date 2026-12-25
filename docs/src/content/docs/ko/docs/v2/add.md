@@ -2,22 +2,22 @@
 title: 추가
 ---
 
-The **Add** button in the document toolbar opens a searchable catalog of tools and imports. Search by name, use the category sections, or filter by pack to find an item. You can mark tools as favorites so they appear together at the top of the catalog.
+문서 도구 모음에서 **추가** 버튼을 누르면 도구와 가져오기 항목을 검색할 수 있는 목록이 열립니다. 이름으로 검색하거나 범주별로 찾아보세요. 팩별로 필터링할 수도 있습니다. 도구를 즐겨찾기에 추가하면 목록 맨 위에 모아 볼 수 있습니다.
 
-## Add a tool
+## 도구 추가
 
-Choose a tool to place it on the toolbar. Most tools become active immediately. Select the active tool again to open its properties. Drag tools on the toolbar to reorder them. See the [tool overview](../tools/) for how tools work and the individual tool guides for their settings.
+도구를 선택하면 도구 모음에 추가됩니다. 대부분의 도구는 바로 활성화됩니다. 활성 도구를 다시 선택하면 해당 도구의 속성이 열립니다. 도구 모음에서 도구를 드래그하여 순서를 바꿀 수 있습니다. 도구의 작동 방식은 [도구 개요](../tools/)를, 설정은 각 도구의 안내서를 참고하세요.
 
-The catalog groups tools by what they do:
+목록에서는 기능에 따라 도구를 다음과 같이 분류합니다.
 
-- **Normal tools** draw or edit content on the canvas.
-- **Surface tools** create shapes, textures, [tables](../tools/table/), and other rectangular content.
-- **View tools** change how you interact with the canvas.
-- **Import tools** bring content into the document. See [Importing](../importing/).
-- **Action tools** run when selected, such as Undo or Redo. Use the play button on a catalog item to run it once without adding it to the toolbar.
+- **일반 도구**로 캔버스에 내용을 그리거나 기존 내용을 편집합니다.
+- **표면 도구**로 도형, 질감, [표](../tools/table/) 등 사각형 영역을 차지하는 콘텐츠를 만듭니다.
+- **보기 도구**로 캔버스 조작 방식을 변경합니다.
+- **가져오기 도구**로 문서에 콘텐츠를 가져옵니다. [가져오기](../importing/)를 참고하세요.
+- **동작 도구**는 실행 취소나 다시 실행처럼 선택하는 즉시 동작을 수행합니다. 목록에서 항목의 재생 버튼을 누르면 도구 모음에 추가하지 않고 한 번만 실행할 수 있습니다.
 
-Tools can also come from [packs](../pack/), so the available presets can differ between documents and installations.
+[팩](../pack/)에서도 도구를 가져올 수 있으므로 사용 가능한 프리셋은 문서와 설치 환경에 따라 달라질 수 있습니다.
 
-## Import content
+## 콘텐츠 가져오기
 
-The Import section offers file, OneNote, and camera entries when available on your device. Select an entry to import once, or use its pin button to add a reusable import tool to the toolbar. Available file formats and what happens after import are covered in [Importing](../importing/).
+가져오기 섹션에는 기기에서 지원하는 항목에 따라 파일, OneNote, 카메라가 표시됩니다. 항목을 선택하면 한 번만 가져옵니다. 반복해서 사용할 가져오기 도구를 도구 모음에 추가하려면 고정 버튼을 누르세요. 지원하는 파일 형식과 가져온 후의 동작은 [가져오기](../importing/)에서 설명합니다.

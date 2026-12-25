@@ -1,26 +1,26 @@
 ---
-title: Laser tool
+title: 레이저 도구
 ---
 
-With this tool you can draw on this paper temporarily. After a while, the drawing fades away.
-Add a new drawing to the paper to cancel the previous laser stroke.
+이 도구로 종이에 잠시만 표시되는 그림을 그릴 수 있습니다. 잠시 후 그림이 서서히 사라집니다.
+종이에 새로 그리면 이전 레이저 획이 취소됩니다.
 
-For marks that should remain in the document, use the [Pen tool](../pen/) instead.
+문서에 흔적을 남기려면 [펜 도구](../pen/)를 사용하세요.
 
-## Configuration
+## 설정
 
-| Property |       Default       | 설명                                                                                                                    |
-| -------: | :-----------------: | :-------------------------------------------------------------------------------------------------------------------- |
-|    Color |         Red         | The color that will be drawn.                                                                         |
-|     선 굵기 |          5          | The width of the stroke.                                                                              |
-|    필압 감지 | 0.4 | The effect of pressure on the stroke size. Set it to `0` for a constant stroke width. |
-|    지속 시간 |          5          | The duration in seconds that the drawing will stay visible.                                           |
-| 숨김 지속 시간 | 0.5 | How long the laser stroke takes to disappear.                                                         |
-|    애니메이션 |         Fade        | The animation used when the laser stroke disappears.                                                  |
+|       속성 |         기본값         | 설명                                                                                 |
+| -------: | :-----------------: | :--------------------------------------------------------------------------------- |
+|       색상 |         빨간색         | 그리기에 사용할 색상입니다.                                                    |
+|     선 굵기 |          5          | 선 굵기.                                                              |
+| 획 가늘게 하기 | 0.4 | 필압이 선 굵기에 미치는 영향입니다. 선 굵기를 일정하게 유지하려면 `0`으로 설정하세요. |
+|    지속 시간 |          5          | 그림이 표시되는 시간(초)입니다.                              |
+| 숨김 지속 시간 | 0.5 | 레이저 획이 사라지는 데 걸리는 시간입니다.                                           |
+|    애니메이션 |       서서히 사라지기      | 레이저 획이 사라질 때 사용할 애니메이션입니다.                                         |
 
-## Animation modes
+## 애니메이션 모드
 
-| Mode | 설명                                                                  |
-| ---: | :------------------------------------------------------------------ |
-| Fade | The stroke fades out after the duration has passed. |
-|   경로 | The stroke disappears along the drawn path.         |
+|       모드 | 설명                                            |
+| -------: | :-------------------------------------------- |
+| 서서히 사라지기 | 설정한 시간이 지나면 획이 서서히 흐려져 사라집니다. |
+|       경로 | 그린 경로를 따라 획이 사라집니다.           |

@@ -1,14 +1,14 @@
 ---
-title: Eye dropper tool
+title: Pipeta de colors
 ---
 
-:::note[⚡ Action tool]
+:::note[⚡ Eina d’acció]
 
-This is a special action tool.
-It can't be selected permanently and will run the action immediately when you click on it.
+És una eina d’acció especial.
+No es pot seleccionar permanentment. L’acció s’executa tan bon punt hi feu clic.
 
 :::
 
-When clicking on this tool you can find the color of the part you clicked on. The color will be copied to the clipboard. You can also choose colors directly with the [color picker](../../colors/).
+Feu clic en un punt amb aquesta eina per saber de quin color és. El color es copiarà al porta-retalls. També podeu triar colors directament amb el [selector de colors](../../colors/).
 
-If used as a [temporary tool](../#temporary-tools), the color will be applied to the primary selected tool.
+Si l’utilitzeu com a [eina temporal](../#temporary-tools), el color s’aplica a l’eina principal seleccionada.

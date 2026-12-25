@@ -2,29 +2,29 @@
 title: Web
 ---
 
-![Stable release version](https://img.shields.io/badge/dynamic/yaml?color=c4840d&label=Stable&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fstable%2Fapp%2Fpubspec.yaml&style=for-the-badge)
-![Nightly release version](https://img.shields.io/badge/dynamic/yaml?color=f7d28c&label=Nightly&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fnightly%2Fapp%2Fpubspec.yaml&style=for-the-badge)
+![Stabil version](https://img.shields.io/badge/dynamic/yaml?color=c4840d&label=Stable&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fstable%2Fapp%2Fpubspec.yaml&style=for-the-badge)
+![Natlig version](https://img.shields.io/badge/dynamic/yaml?color=f7d28c&label=Nightly&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fnightly%2Fapp%2Fpubspec.yaml&style=for-the-badge)
 
 import { CardGrid } from '@astrojs/starlight/components';
 import DownloadButton from '/src/components/DownloadButton.astro';
 
 :::note
 
-This is a progressive web application. You can install it on your browser and use it offline.
-All data is stored in your browser.
+Dette er en progressiv webapp. Du kan installere den fra din browser og bruge den offline.
+Alle data gemmes i din browser.
 
-The web version works on all modern browsers, but is more performant on Chromium-based browsers due to their support for WebAssembly (Wasm). Firefox and Safari currently do not support the specific Wasm features required. See [Flutter's browser compatibility documentation](https://docs.flutter.dev/platform-integration/web/wasm#learn-more-about-browser-compatibility) for more details.
+Webversionen virker i alle moderne browsere, men kører hurtigere i Chromium-baserede browsere takket være deres understøttelse af WebAssembly (Wasm). Firefox og Safari understøtter endnu ikke de nødvendige Wasm-funktioner. Læs mere i [Flutters dokumentation om browserkompatibilitet](https://docs.flutter.dev/platform-integration/web/wasm#learn-more-about-browser-compatibility).
 
 :::
 
 ## Links
 
 <CardGrid>
-  <DownloadButton download={false} href="https://web.butterfly.linwood.dev" title="Main" />
-  <DownloadButton download={false} href="https://preview.butterfly.linwood.dev" title="Preview" />
+  <DownloadButton download={false} href="https://web.butterfly.linwood.dev" title="Hovedversion" />
+  <DownloadButton download={false} href="https://preview.butterfly.linwood.dev" title="Prøveversion" />
 </CardGrid>
 
 ## Versioner
 
-The main and the preview (develop) versions of Butterfly are not the same as the stable and nightly versions.
-They are not directly associated with a release. They are updated as soon as a new commit is pushed to the repository.
+Hovedversionen og prøveversionen (develop) af Butterfly er forskellige fra de stabile og natlige udgaver.
+De er ikke knyttet direkte til en bestemt udgivelse. De opdateres, så snart en ny commit sendes til kodelageret.

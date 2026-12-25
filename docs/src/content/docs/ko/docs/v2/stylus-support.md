@@ -1,42 +1,42 @@
 ---
-title: Stylus support
+title: 스타일러스 지원
 ---
 
-This page collects the current stylus-input behavior in Butterfly.
+이 페이지에서는 현재 Butterfly에서 스타일러스 입력이 어떻게 동작하는지 설명합니다.
 
-## Supported platforms
+## 지원 플랫폼
 
-- **Android / mobile:** Stylus input works best and is the main supported path today.
-- **Desktop (Linux):** Stylus input is currently limited by Flutter input support.
-- **Web:** Often a good fallback when desktop stylus behavior is inconsistent.
+- **Android / 모바일:** 현재 스타일러스 입력을 가장 잘 지원하며 우선적으로 지원하는 환경입니다.
+- **데스크톱(Linux):** 현재 Flutter의 입력 지원 범위에 따라 스타일러스 입력에 제약이 있습니다.
+- **웹:** 데스크톱에서 스타일러스가 일관되게 작동하지 않을 때 좋은 대안이 될 수 있습니다.
 
-## Stylus-related settings
+## 스타일러스 관련 설정
 
-You can find stylus-related options in **Settings → Input → Stylus**:
+**설정 → 입력 → 스타일러스**에서 다음 옵션을 확인할 수 있습니다.
 
-See [Settings](../settings/#inputs-and-view) for the other input and view controls.
+다른 입력 및 보기 설정은 [설정](../settings/#inputs-and-view)을 참고하세요.
 
-- **Stylus-only input** (changed in 2.5): helps avoid accidental finger/touch drawing when using a stylus.
-- **Stylus-only toggle on stylus detection:** when a stylus is detected, a quick Stylus-only toggle is activated; you can still disable it in **Settings → Input → Stylus**.
-- **Ignore pressure:** useful when pressure data is unreliable. This is set to help with cases where Firefox reports incorrect pressure on first input.
-- **Input test:** lets you verify what pointer/stylus events your device is currently reporting.
+- **스타일러스만 사용**(2.5에서 변경) – 스타일러스를 사용할 때 손가락이나 터치로 의도하지 않은 선이 그려지는 것을 방지합니다.
+- **스타일러스 감지 시 전용 입력 전환:** 스타일러스가 감지되면 스타일러스만 사용하도록 빠르게 전환하는 버튼이 활성화됩니다. **설정 → 입력 → 스타일러스**에서 이 기능을 끌 수 있습니다.
+- **필압 무시:** 필압 데이터가 부정확할 때 유용합니다. Firefox가 첫 입력에서 잘못된 필압을 전달하는 경우에 대비한 설정입니다.
+- **입력 테스트:** 현재 기기가 어떤 포인터 및 스타일러스 이벤트를 전달하는지 확인할 수 있습니다.
 
-## Stylus shortcuts and pointer test
+## 스타일러스 단축 동작과 포인터 테스트
 
-Butterfly supports stylus shortcuts (button mappings can vary by device/OS). If shortcuts do not behave as expected, open **Input test** first and check button values:
+Butterfly는 스타일러스 단축 동작을 지원합니다. 버튼 연결은 기기나 운영체제에 따라 다를 수 있습니다. 단축 동작이 예상대로 작동하지 않으면 먼저 **입력 테스트**를 열고 버튼 값을 확인하세요.
 
-You can assign the buttons to [tool activators and document actions](../shortcuts/#tool-activators).
+버튼에 [도구 활성화와 문서 동작](../shortcuts/#tool-activators)을 할당할 수 있습니다.
 
-- **Primary button** commonly appears as `10` (`2`)
-- **Secondary button** commonly appears as `100` (`4`) or `100000` (`32`)
+- **기본 버튼**은 일반적으로 `10`(`2`)로 표시됩니다.
+- **보조 버튼**은 일반적으로 `100`(`4`) 또는 `100000`(`32`)로 표시됩니다.
 
-These values are bit mappings from pointer button flags.
+이 값은 포인터 버튼 플래그를 비트로 나타낸 것입니다.
 
-## Known framework limitations
+## 알려진 프레임워크 제약 사항
 
-Some stylus issues come from Flutter input handling rather than Butterfly directly.
+일부 스타일러스 문제는 Butterfly 자체가 아닌 Flutter의 입력 처리에서 비롯됩니다.
 
-- Android S-Pen tracking issue: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846)
-- Linux stylus issue: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
+- Android S Pen 관련 이슈: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846)
+- Linux 스타일러스 관련 이슈: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
 
-If your setup is affected, please still report it in Butterfly issues with your platform, device model, and app version.
+사용 중인 환경에서 문제가 발생하면 플랫폼, 기기 모델, 앱 버전과 함께 Butterfly 이슈에도 알려 주세요.

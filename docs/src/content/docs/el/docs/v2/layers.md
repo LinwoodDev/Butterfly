@@ -2,43 +2,43 @@
 title: Επίπεδα
 ---
 
-Layers allow you to separate elements from each other and choose which layers are rendered on top of
-others.
+Τα επίπεδα σας επιτρέπουν να διαχωρίζετε στοιχεία και να επιλέγετε ποια επίπεδα εμφανίζονται πάνω από
+τα υπόλοιπα.
 
-Layers are drawn from bottom to top, so the top layer will be shown above all other layers.
+Τα επίπεδα σχεδιάζονται από κάτω προς τα πάνω, οπότε το ανώτερο επίπεδο εμφανίζεται πάνω από όλα τα άλλα.
 
-:::note\[Note]
+:::note
 
-Be aware that [Collections](../tools/collection) are not the same as layers. Collections are a
-lightweight way to group elements, but do not affect the order in which they are rendered.
+Οι [συλλογές](../tools/collection) διαφέρουν από τα επίπεδα. Οι συλλογές προσφέρουν έναν
+απλό τρόπο ομαδοποίησης στοιχείων χωρίς να επηρεάζουν τη σειρά σχεδίασής τους.
 
 :::
 
-## The Layers dialog
+## Παράθυρο διαλόγου επιπέδων
 
-Open the layer dialog by clicking on the Butterfly button and selecting Layers, or by selecting the
-Layers icon in the Navigation Rail if it is enabled.
+Για να ανοίξετε το παράθυρο επιπέδων, πατήστε το κουμπί Butterfly και επιλέξτε «Επίπεδα» ή επιλέξτε το
+εικονίδιο επιπέδων στην πλευρική γραμμή πλοήγησης, αν είναι ενεργή.
 
-Εδώ μπορείτε να δείτε όλα τα στρώματα του έργου. To create a new layer, use the Create button. To
-show or hide a layer, use the eye button. To reorder the layers, click and drag the handle on the
-right. You can also delete, rename, or duplicate a layer by right-clicking the layer or selecting
-the three dots.
+Εδώ μπορείτε να δείτε όλα τα επίπεδα του έργου. Για να δημιουργήσετε νέο επίπεδο, πατήστε το κουμπί «Δημιουργία». Για
+να εμφανίσετε ή να αποκρύψετε ένα επίπεδο, πατήστε το κουμπί με το μάτι. Για να αλλάξετε τη σειρά των επιπέδων, κάντε κλικ και σύρετε τη λαβή στα
+δεξιά. Μπορείτε επίσης να διαγράψετε, να μετονομάσετε ή να αντιγράψετε ένα επίπεδο κάνοντας δεξί κλικ σε αυτό ή επιλέγοντας
+τις τρεις τελείες.
 
-## Arrange {#arrange}
+## Τακτοποίηση {#arrange}
 
-Within a layer you can set the rendering order by arranging the elements using
-the [context menu](../context_menu).
+Μέσα σε ένα επίπεδο μπορείτε να ορίσετε τη σειρά σχεδίασης τακτοποιώντας τα στοιχεία από
+το [μενού περιβάλλοντος](../context_menu).
 
-|       Επιλογή | Περιγραφή                                                                         |
-| ------------: | --------------------------------------------------------------------------------- |
-| Φέρτε μπροστά | Renders the selection on top of the first element in front of it. |
-| Αποστολή πίσω | Renders the selection under the first element behind it.          |
-| Φέρτε μπροστά | Renders the selection in front of everything else.                |
-| Αποστολή πίσω | Renders the selection behind everything else.                     |
+|       Επιλογή | Περιγραφή                                                                                   |
+| ------------: | ------------------------------------------------------------------------------------------- |
+| Φέρτε μπροστά | Εμφανίζει την επιλογή πάνω από το πρώτο στοιχείο που βρίσκεται μπροστά της. |
+| Αποστολή πίσω | Εμφανίζει την επιλογή κάτω από το πρώτο στοιχείο που βρίσκεται πίσω της.    |
+| Φέρτε μπροστά | Εμφανίζει την επιλογή μπροστά από όλα τα άλλα στοιχεία.                     |
+| Αποστολή πίσω | Εμφανίζει την επιλογή πίσω από όλα τα άλλα στοιχεία.                        |
 
-By default, elements within the same layer that were placed later are put in front of elements that
-were placed before them.
-This order stays consistent except when changed via the context menu.
+Από προεπιλογή, τα στοιχεία που προστίθενται αργότερα στο ίδιο επίπεδο τοποθετούνται μπροστά από όσα
+έχουν ήδη τοποθετηθεί.
+Η σειρά παραμένει σταθερή εκτός αν την αλλάξετε από το μενού περιβάλλοντος.
 
-For moved elements to be placed on top, enable `Bring moved elements to front` in the behaviors
-settings.
+Για να έρχονται τα στοιχεία που μετακινείτε στο προσκήνιο, ενεργοποιήστε την επιλογή `Bring moved elements to front` στις ρυθμίσεις
+συμπεριφοράς.

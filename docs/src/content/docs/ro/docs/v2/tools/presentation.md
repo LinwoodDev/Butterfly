@@ -2,29 +2,29 @@
 title: Prezentare
 ---
 
-The Presentation tool animates the camera across a page. You can move and zoom the view between keyframes, pause at breakpoints, and play the result as a presentation. Add the tool from **Add**, then select it to open the presentation toolbar.
+Unealta Prezentare animă deplasarea camerei pe o pagină. Poți deplasa vizualizarea și modifica zoomul între cadrele-cheie, întrerupe redarea la punctele de întrerupere și reda rezultatul ca prezentare. Adaugă unealta din **Adăugare**, apoi selecteaz-o pentru a deschide bara de instrumente a prezentării.
 
-## Create an animation
+## Crearea unei animații
 
-1. Open the animation menu in the presentation toolbar and choose **Create**. Give the animation a name.
-2. Move to a frame on the timeline. Position and zoom the canvas where you want the camera to be at that point.
-3. Open the **Keyframe** menu. Add a camera keyframe to record the current position and zoom. Add more keyframes at later frames to create movement between them.
-4. Use **Play** to preview the animation and **Stop** to return to its start. The timeline and frame field let you jump to a specific frame.
+1. Deschide meniul de animații din bara de instrumente a prezentării și alege **Creează**. Dă un nume animației.
+2. Mergi la un cadru pe axa timpului. Deplasează pânza și reglează zoomul pentru a obține poziția dorită a camerei în acel moment.
+3. Deschide meniul **Cadru-cheie**. Adaugă un cadru-cheie pentru cameră pentru a înregistra poziția și zoomul curente. Adaugă cadre-cheie în momente ulterioare pentru a crea mișcare între ele.
+4. Folosește **Redare** pentru a previzualiza animația și **Oprește** pentru a reveni la început. Axa timpului și câmpul pentru cadru îți permit să sari la un anumit cadru.
 
-The Keyframe menu can also record only **Position** or **Zoom**. A **Breakpoint** pauses playback at that frame. Remove an unwanted key from the same menu after selecting its frame.
+Din meniul Cadru-cheie poți înregistra și doar **Poziție** sau **Zoom**. Un **punct de întrerupere** suspendă redarea la cadrul respectiv. Pentru a elimina un cadru-cheie nedorit, selectează cadrul și folosește același meniu.
 
-## Adjust and present
+## Ajustare și prezentare
 
-Use the animation menu to duplicate, rename, or delete an animation. The settings menu controls **FPS** (frames per second), the current frame, and the animation's duration. A longer duration gives you more frames to work with; FPS controls playback speed.
+Folosește meniul de animații pentru a duplica, redenumi sau șterge o animație. Meniul de setări controlează **FPS** (cadre pe secundă), cadrul curent și durata animației. O durată mai mare îți oferă mai multe cadre de lucru, iar valoarea FPS controlează viteza de redare.
 
-Open the presentation menu and choose **Play** to enter presentation mode. Butterfly shows the available controls before starting and offers a full-screen option. The same menu can export the animation to PDF using its camera positions and breakpoints. For other output formats, see [Exporting](../../exporting/).
+Deschide meniul prezentării și alege **Redare** pentru a intra în modul prezentare. Înainte de începere, Butterfly arată comenzile disponibile și oferă opțiunea de afișare pe tot ecranul. Din același meniu poți exporta animația în PDF folosind pozițiile camerei și punctele de întrerupere. Pentru alte formate de ieșire, consultă [Exportul](../../exporting/).
 
-## Animation settings
+## Setările animației
 
-Animation settings are available after you select the tool:
+Setările animației devin disponibile după selectarea uneltei:
 
-| Setting   | Implicit   | Descriere                                                                           |
-| --------- | ---------- | ----------------------------------------------------------------------------------- |
-| FPS       | 24         | Frames played each second.                                          |
-| Durată    | 250 frames | Total length of the animation timeline.                             |
-| Keyframes | Niciunul   | Camera position, zoom, and breakpoints recorded at selected frames. |
+| Setare      | Implicit     | Descriere                                                                                             |
+| ----------- | ------------ | ----------------------------------------------------------------------------------------------------- |
+| FPS         | 24           | Numărul de cadre redate în fiecare secundă.                                           |
+| Durată      | 250 de cadre | Lungimea totală a axei timpului pentru animație.                                      |
+| Cadre-cheie | Niciunul     | Poziția camerei, zoomul și punctele de întrerupere înregistrate la cadrele selectate. |

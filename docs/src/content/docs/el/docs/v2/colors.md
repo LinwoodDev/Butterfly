@@ -2,48 +2,48 @@
 title: Επιλογέας χρώματος
 ---
 
-Colors can be selected by using two methods: The color toolbar and the color picker overlay.
+Μπορείτε να επιλέξετε χρώματα με δύο τρόπους: από τη γραμμή χρωμάτων ή από το αναδυόμενο πλαίσιο επιλογής χρώματος.
 
-To update the color palette, read the [pack documentation](/docs/v2/pack).
+Για να ενημερώσετε την παλέτα χρωμάτων, διαβάστε την [τεκμηρίωση των πακέτων](/docs/v2/pack).
 
-The Pen, Shape, and Polygon tools also offer solid, gradient, image, and SVG paint for strokes and fills. See [Paints](../paints/) for when to use each type and how its controls work.
+Τα εργαλεία πένας, σχήματος και πολυγώνου προσφέρουν επίσης βαφή με συμπαγές χρώμα, διαβάθμιση, εικόνα ή SVG για πινελιές και γεμίσματα. Δείτε τις [Βαφές](../paints/) για να μάθετε πότε να χρησιμοποιείτε κάθε τύπο και πώς λειτουργούν τα χειριστήριά του.
 
 ## Γραμμή εργαλείων χρωμάτων
 
-![Color toolbar](color_toolbar.png)
+![Γραμμή εργαλείων χρωμάτων](color_toolbar.png)
 
-If this is enabled in the settings, a color toolbar will be shown when a colorable tool is selected.
-This toolbar allows you to quickly select a color from a predefined set of colors. Click on the plus
-icon to select a custom color.
+Αν ενεργοποιήσετε αυτή την επιλογή στις ρυθμίσεις, εμφανίζεται μια γραμμή χρωμάτων όταν επιλέγετε εργαλείο που υποστηρίζει χρωματισμό.
+Από αυτή τη γραμμή μπορείτε να επιλέγετε γρήγορα χρώμα από ένα προκαθορισμένο σύνολο χρωμάτων. Πατήστε το εικονίδιο
+συν για να επιλέξετε προσαρμοσμένο χρώμα.
 
-## Color picker overlay
+## Αναδυόμενο πλαίσιο επιλογής χρώματος
 
-![Color picker overlay](color_picker_overlay.png)
+![Αναδυόμενο πλαίσιο επιλογής χρώματος](color_picker_overlay.png)
 
-This overlay can be opened by clicking on a property tile that is colorable, for example inside the
-properties panel of the pen tool. Click on a color to select it. Click on the custom button to open
-the custom color picker.
+Για να ανοίξετε αυτό το πλαίσιο, πατήστε το πλακίδιο μιας ιδιότητας που δέχεται χρώμα, για παράδειγμα στο
+πλαίσιο ιδιοτήτων του εργαλείου πένας. Πατήστε ένα χρώμα για να το επιλέξετε. Πατήστε το κουμπί «Προσαρμοσμένο» για να ανοίξετε
+τον επιλογέα προσαρμοσμένου χρώματος.
 
-If you want to delete a color from the palette, right click on it (or long press on touch devices)
-and select delete.
+Για να διαγράψετε ένα χρώμα από την παλέτα, κάντε δεξί κλικ πάνω του ή πατήστε το παρατεταμένα σε οθόνη αφής
+και επιλέξτε «Διαγραφή».
 
-### Custom color picker
+### Επιλογέας προσαρμοσμένου χρώματος
 
-![Custom color picker](color_picker.png)
+![Επιλογέας προσαρμοσμένου χρώματος](color_picker.png)
 
-Here you can select any color you want. On the left you can see a color wheel. Under it you can
-select the brightness of the color.
-Note: if you choose a darker color on the bottom, the wheel selection gets less precise.
+Εδώ μπορείτε να επιλέξετε όποιο χρώμα θέλετε. Στα αριστερά βλέπετε έναν χρωματικό τροχό. Κάτω από αυτόν μπορείτε να
+επιλέξετε τη φωτεινότητα του χρώματος.
+Σημείωση: αν επιλέξετε πιο σκούρο χρώμα στο κάτω μέρος, η επιλογή στον τροχό γίνεται λιγότερο ακριβής.
 
-Under the brightness slider you can see a preview of the selected color. You can also enter a hex
-code to select a color. It is specified as `#RRGGBB`, where `RR` is the red value, `GG` is the green
-value, and `BB` is the blue value in hexadecimal notation.
+Κάτω από το ρυθμιστικό φωτεινότητας βλέπετε μια προεπισκόπηση του επιλεγμένου χρώματος. Μπορείτε επίσης να εισαγάγετε έναν δεκαεξαδικό
+κωδικό για να επιλέξετε χρώμα. Έχει τη μορφή `#RRGGBB`, όπου `RR` είναι η τιμή του κόκκινου, `GG` η τιμή του πράσινου
+και `BB` η τιμή του μπλε σε δεκαεξαδική γραφή.
 
-On the right you can see the red, green and blue values that make up the color. These values can be
-changed by dragging the sliders or by entering a value between 0 and 255. Pin the color to add it to
-the color palette.
+Στα δεξιά βλέπετε τις τιμές του κόκκινου, του πράσινου και του μπλε που συνθέτουν το χρώμα. Μπορείτε να αλλάξετε αυτές τις τιμές
+σύροντας τα ρυθμιστικά ή πληκτρολογώντας μια τιμή από 0 έως 255. Καρφιτσώστε το χρώμα για να το προσθέσετε
+στην παλέτα χρωμάτων.
 
-You can use the buttons above to toggle between RGB, HSV, and HSL views.
+Με τα κουμπιά στο επάνω μέρος μπορείτε να εναλλάσσεστε μεταξύ των προβολών RGB, HSV και HSL.
 
-Clicking the Eye dropper button adds the [Eye dropper tool](../tools/eye_dropper) as
-a [temporary tool](../tools#temporary-tools).
+Πατώντας το κουμπί του σταγονόμετρου, προσθέτετε το [εργαλείο σταγονόμετρου](../tools/eye_dropper) ως
+[προσωρινό εργαλείο](../tools#temporary-tools).

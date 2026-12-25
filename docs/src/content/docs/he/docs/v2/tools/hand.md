@@ -1,5 +1,5 @@
 ---
-title: Hand tool
+title: כלי «יד»
 ---
 
-With this tool you can move on the page.
+בעזרת הכלי הזה ניתן לנוע ברחבי הדף.

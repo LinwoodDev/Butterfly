@@ -1,22 +1,22 @@
 ---
-title: Builds Noturnas
+title: Compilações noturnas
 ---
 
 :::warning
 
-Não use a versão noturna da Borboleta para produção.
+Não utilize a versão nightly do Butterfly em produção.
 
 :::
 
-Builds Noturnas são projetadas para lhe dar a opção de testar a versão mais recente e obter os recursos mais recentes e dar feedback.
+As compilações noturnas permitem-lhe testar a versão mais recente, experimentar as novas funcionalidades e enviar comentários.
 
-## Obter as compilações
+## Transferir as compilações
 
-Vá para as páginas de download da sua plataforma.
-Todas as compilações noturnas também são publicadas como pré-lançamento no github.
+Aceda à página de transferências da sua plataforma.
+Todas as compilações noturnas também são publicadas no GitHub como versões preliminares.
 
 ## Experimentos
 
-Experimentos são características que ainda não estão prontas para produção.
-Por padrão, eles estão desabilitados. You can enable them in the settings under `Experiments`.
-Esta aba só é visível na versão noturna.
+Os experimentos são funcionalidades que ainda não estão prontas para utilização em produção.
+Por predefinição, estão desativados. Pode ativá-los nas definições, em `Experimentos`.
+Este separador só aparece na versão noturna.

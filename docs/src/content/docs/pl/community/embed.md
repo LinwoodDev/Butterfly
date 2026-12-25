@@ -17,13 +17,13 @@ Dodaj następujący kod do swojej strony internetowej:
 
 ## Opcje
 
-| Opcja      | Typ                                                                                                      | Domyślny | Opis                                                                                                                                                                         |
-| ---------- | -------------------------------------------------------------------------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| zapisz     | Boolean (true, false)                                                                 | true     | Włącz zapisywanie. Jeśli wyłączone, wyświetlany będzie tylko przycisk wyjścia                                                                                |
-| editable   | Boolean (true, false)                                                                 | true     | Włącz edycję. Jeśli wyłączone, dokument będzie tylko do odczytu                                                                                              |
-| fullScreen | String (enabled, layoutOnly, startInLayout, forced, disabled)                         | enabled  | Skonfiguruj zachowanie w trybie pełnoekranowym. Zawartość osadzona nigdy nie pojawia się w przeglądarce lub systemie automatycznie w trybie pełnoekranowym   |
-| język      | Ciąg znaków (..., system, użytkownik) | user     | Język dokumentu. Jeśli system, język zostanie wykryty z przeglądarki. Jeśli użytkownik, język zostanie ustawiony na preferencje użytkowników |
-| fileName   | String                                                                                                   |          | Wyświetl nazwę tego pliku w tytule zawartości osadzonej. Jest to zmiana tylko wizualna i nie zmienia metadanych dokumentu                                    |
+| Opcja      | Typ                                                                                           | Domyślny | Opis                                                                                                                                                                         |
+| ---------- | --------------------------------------------------------------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| save       | Boolean (true, false)                                                      | true     | Włącz zapisywanie. Jeśli wyłączone, wyświetlany będzie tylko przycisk wyjścia                                                                                |
+| editable   | Boolean (true, false)                                                      | true     | Włącz edycję. Jeśli wyłączone, dokument będzie tylko do odczytu                                                                                              |
+| fullScreen | String (enabled, layoutOnly, startInLayout, forced, disabled)              | enabled  | Skonfiguruj zachowanie w trybie pełnoekranowym. Zawartość osadzona nigdy nie pojawia się w przeglądarce lub systemie automatycznie w trybie pełnoekranowym   |
+| language   | String (..., system, user) | user     | Język dokumentu. Jeśli system, język zostanie wykryty z przeglądarki. Jeśli użytkownik, język zostanie ustawiony na preferencje użytkowników |
+| fileName   | String                                                                                        |          | Wyświetl nazwę tego pliku w tytule zawartości osadzonej. Jest to zmiana tylko wizualna i nie zmienia metadanych dokumentu                                    |
 
 ### Tryb pełnoekranowy
 
@@ -38,16 +38,14 @@ Dodaj następujący kod do swojej strony internetowej:
 ## Wiadomości
 
 Zawartość osadzona używa eventów `postMessage` przeglądarki. Tylko bezpośrednie okno nadrzędne może
-wysyłać polecenia. Butterfly pins the parent's HTTP(S) origin from the referrer or,
-when the referrer is unavailable, the first parent message. With no referrer,
-send a command such as `getViewState` before expecting automatic notifications.
-Messages from other windows, changed parent origins, and opaque origins are
-ignored. Send messages to the iframe with
-`iframe.contentWindow.postMessage({ type, message }, origin)`. Butterfly sends
-messages back to the parent window with the same shape:
-`{ type: string, message?: unknown }`.
+wysyłać polecenia. Butterfly ustala źródło HTTP(S) okna nadrzędnego na podstawie adresu odsyłającego lub, jeśli brak adresu HTTP(S), pierwszego rozpoznanego polecenia z tego okna.
+Komunikaty z innych okien lub ze zmienionych źródeł są ignorowane.
 
-Zobacz [przykład zawartości osadzonej] (/community/embed-example/), aby zobaczyć stronę na żywo, która wysyła i nasłuchuje wiadomości od iframe.
+Jeśli przeglądarka pomija adres odsyłający, po wczytaniu edytora wyślij polecenie takie jak `getViewState`, aby włączyć powiadomienia. Panel Joplin wczytany z pliku może też mieć nieprzejrzyste źródło oznaczone jako `"null"`. Butterfly akceptuje takie źródło tylko wtedy, gdy nie ustalono źródła HTTP(S). Odpowiedzi wraz z danymi dokumentu trafiają wtedy do bezpośredniego okna nadrzędnego z wartością `*` jako źródłem docelowym, bo przeglądarka nie może wskazać nieprzejrzystego źródła po nazwie.
+
+Wysyłaj komunikaty do iframe za pomocą `iframe.contentWindow.postMessage({ type, message }, origin)`. Butterfly odsyła komunikaty do okna nadrzędnego w tym samym formacie: `{ type: string, message?: unknown }`.
+
+W [przykładzie osadzania](/community/embed-example/) zobaczysz działającą stronę, która wysyła wiadomości do ramki iframe i odbiera wiadomości z niej.
 
 ```html
 <iframe
@@ -150,12 +148,9 @@ sendToButterfly('setData', {
 });
 ```
 
-Sending both in one `setData` message applies the view after the replacement
-document loads. To move the current embed without replacing its document, use
-`setViewState` instead.
+Wysłanie obu w jednym komunikacie `setData` stosuje widok po wczytaniu nowego dokumentu. Aby przesunąć osadzony widok bez zastępowania dokumentu, użyj `setViewState`.
 
-To replace the current document with a new blank document without reloading the
-iframe, send either of these messages:
+Aby zastąpić bieżący dokument nowym, pustym dokumentem bez ponownego ładowania iframe, wyślij jeden z komunikatów:
 
 ```javascript
 sendToButterfly('reset');
@@ -165,23 +160,23 @@ sendToButterfly('setData', null);
 
 ## Wydarzenia
 
-Listen for events with `window.addEventListener('message', ...)`.
+Nasłuchuj zdarzeń za pomocą `window.addEventListener('message', ...)`.
 
-### zapisz
+### save
 
-> The `save` event is emitted when the user clicks the save button.
-
-Parametry:
-
-- `message` (Type `List<int>`): The data of the document.
-
-### wyjście
-
-> The `exit` event is emitted when the user clicks the exit button.
+> Zdarzenie `save` jest wysyłane po kliknięciu przycisku zapisu.
 
 Parametry:
 
-- `message` (Type `List<int>`): The data of the document.
+- `message` (typ `List<int>`): dane dokumentu.
+
+### exit
+
+> Zdarzenie `exit` jest wysyłane po kliknięciu przycisku wyjścia.
+
+Parametry:
+
+- `message` (typ `List<int>`): dane dokumentu.
 
 ### change
 
@@ -189,7 +184,7 @@ Parametry:
 
 Parametry:
 
-- `message` (Type `List<int>`): The data of the document.
+- `message` (typ `List<int>`): dane dokumentu.
 
 ### viewChange
 
@@ -197,109 +192,101 @@ Parametry:
 
 Parametry:
 
-- `message` (Type `Object`): `{ x, y, zoom, rotation }` for the current view.
+- `message` (typ `Object`): `{ x, y, zoom, rotation }` dla bieżącego widoku.
 
 ## Metody
 
-Call methods with `iframe.contentWindow.postMessage(...)`. Methods that return
-data send another message back with the same `type`.
+Wywołuj metody za pomocą `iframe.contentWindow.postMessage(...)`. Metody zwracające dane odsyłają nowy komunikat z tym samym polem `type`.
 
 ### getData
 
-> The `getData` method returns the data of the document.
+> Metoda `getData` zwraca dane dokumentu.
 
 Brak parametrów.
-Returns: `List<int>`
+Zwraca: `List<int>`
 
 ### getViewState
 
-> The `getViewState` method returns the current camera view.
+> Metoda `getViewState` zwraca bieżący widok kamery.
 
 Brak parametrów.
-Returns: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
-`x` and `y` are document coordinates of the view origin, `zoom` is a scale
-between `0.1` and `10`, and `rotation` is in radians.
+Zwraca: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
+`x` i `y` to współrzędne początku widoku w dokumencie, `zoom` to skala od `0.1` do `10`, a `rotation` podaje się w radianach.
 
 ### setViewState
 
-> The `setViewState` method moves the current camera without changing the document.
+> Metoda `setViewState` przesuwa kamerę bez zmiany dokumentu.
 
 Parametry:
 
-- `viewState` (Type `Object`): `{ x, y, zoom, rotation }`. All fields are required and must be finite numbers. Zoom must be between `0.1` and `10`.
+- `viewState` (typ `Object`): `{ x, y, zoom, rotation }`. Wszystkie pola są wymagane i muszą zawierać liczby skończone. Powiększenie musi mieścić się między `0.1` a `10`.
 
 ### getThumbnail
 
-> The `getThumbnail` method returns the document's captured thumbnail without rendering the canvas.
+> Metoda `getThumbnail` zwraca zapisaną miniaturę dokumentu bez renderowania płótna.
 
-Pass `"png"` or `{ format: "png" }` to receive a Base64 encoded PNG. Pass
-`"svg"` or `{ format: "svg" }` to receive an SVG containing the captured PNG.
-The SVG is a raster image wrapper, not a vector rendering. If the document has
-no captured thumbnail, the response is `null`. Use `render` or `renderSVG` to
-export the current canvas view instead.
+Przekaż `"png"` lub `{ format: "png" }`, aby otrzymać PNG zakodowany w Base64. Przekaż `"svg"` lub `{ format: "svg" }`, aby otrzymać SVG z przechwyconym obrazem PNG.
+SVG zawiera obraz rastrowy bez przekształcenia w grafikę wektorową. Jeśli dokument nie ma zapisanej miniatury, odpowiedzią jest `null`. Aby wyeksportować bieżący widok płótna, użyj `render` lub `renderSVG`.
 
-Returns: `String | null`
+Zwraca: `String | null`
 
 ### setData
 
-> The `setData` method replaces the document, or creates a new blank document when passed `null`.
+> Metoda `setData` zastępuje dokument, a po przekazaniu `null` tworzy pusty dokument.
 
 Parametry:
 
-- `data` (Type `List<int> | { data: List<int>, viewState?: Object } | null`): The document bytes, an object containing the bytes and an optional camera view, or `null` to reset it. Invalid view states return an `error` message and leave the current document in place.
+- `data` (typ `List<int> | { data: List<int>, viewState?: Object } | null`): bajty dokumentu, obiekt zawierający bajty i opcjonalny widok kamery lub `null`, aby zresetować dokument. Nieprawidłowy stan widoku zwraca komunikat `error` i pozostawia bieżący dokument bez zmian.
 
 ### reset
 
-> The `reset` method replaces the current document with a new blank document.
+> Metoda `reset` zastępuje bieżący dokument nowym, pustym dokumentem.
 
 Brak parametrów.
 
 ### render
 
-> The `render` method renders the document to a png image.
+> Metoda `render` renderuje dokument jako obraz PNG.
 
-All parameters are optional. With no camera or size parameters, Butterfly
-exports the current visible canvas view. To export from the document origin,
-set `x: 0`, `y: 0`, `scale: 1`, and `rotation: 0` together with the desired
-output size.
+Wszystkie parametry są opcjonalne. Bez parametrów kamery ani rozmiaru Butterfly eksportuje widoczny fragment płótna. Aby eksportować od początku dokumentu, ustaw `x: 0`, `y: 0`, `scale: 1` i `rotation: 0` oraz żądany rozmiar wynikowy.
 
-Padding expands the output dimensions: the final width is `width + left + right`
-and the final height is `height + top + bottom`.
+Marginesy zwiększają rozmiar wyniku. Końcowa szerokość to `width + left + right`, a wysokość to `height + top + bottom`.
+
+W `render` i `renderSVG` podaj liczby skończone dla ustawień kamery, wymiarów i marginesów. Szerokość, wysokość i skala muszą być większe od zera.
+Nieprawidłowe opcje lub błąd renderowania powodują zwrócenie zdarzenia `error`. `message.method` wskazuje polecenie, a `message.message` opisuje problem.
 
 Parametry:
 
-| Parameter          | Typ       | Domyślny                | Opis                                                                                        |
-| ------------------ | --------- | ----------------------- | ------------------------------------------------------------------------------------------- |
-| `x`                | `Number`  | Current view x          | Document x position of the exported view.                                   |
-| `y`                | `Number`  | Current view y          | Document y position of the exported view.                                   |
-| `width`            | `Number`  | Current viewport width  | Output width in pixels.                                                     |
-| `height`           | `Number`  | Current viewport height | Output height in pixels.                                                    |
-| `scale`            | `Number`  | Current zoom            | Camera zoom used for the export.                                            |
-| `rotation`         | `Number`  | Current rotation        | Camera rotation in radians.                                                 |
-| `padding`          | `Object`  | All sides `0`           | Extra output pixels added with `top`, `right`, `bottom`, and `left` fields. |
-| `renderBackground` | `Boolean` | `true`                  | Whether to include the document background.                                 |
+| Parametr           | Typ       | Domyślny                     | Opis                                                                                   |
+| ------------------ | --------- | ---------------------------- | -------------------------------------------------------------------------------------- |
+| `x`                | `Number`  | Bieżąca współrzędna x widoku | Pozycja x eksportowanego widoku w dokumencie.                          |
+| `y`                | `Number`  | Bieżąca współrzędna y widoku | Pozycja y eksportowanego widoku w dokumencie.                          |
+| `width`            | `Number`  | Bieżąca szerokość widoku     | Szerokość wyniku w pikselach.                                          |
+| `height`           | `Number`  | Bieżąca wysokość widoku      | Wysokość wyniku w pikselach.                                           |
+| `scale`            | `Number`  | Bieżące powiększenie         | Powiększenie kamery używane przy eksporcie.                            |
+| `rotation`         | `Number`  | Bieżący obrót                | Obrót kamery w radianach.                                              |
+| `padding`          | `Object`  | Wszystkie strony `0`         | Dodatkowe piksele dodane przez pola `top`, `right`, `bottom` i `left`. |
+| `renderBackground` | `Boolean` | `true`                       | Czy uwzględnić tło dokumentu.                                          |
 
-Returns: `String` (Base64 encoded image)
+Zwraca: `String` (obraz zakodowany w Base64)
 
 ### renderSVG
 
-> The `renderSVG` method renders the document to a svg image.
+> Metoda `renderSVG` renderuje dokument jako obraz SVG.
 
-It accepts the same optional view parameters as `render`. Omitting them exports
-the current visible canvas view; explicitly setting an identity camera exports
-from the document origin.
+Przyjmuje te same opcjonalne parametry widoku co `render`. Bez nich eksportowany jest widoczny fragment płótna. Jawne ustawienie transformacji jednostkowej kamery rozpoczyna eksport od początku dokumentu.
 
 Parametry:
 
-| Parameter          | Typ       | Domyślny                | Opis                                                                                        |
-| ------------------ | --------- | ----------------------- | ------------------------------------------------------------------------------------------- |
-| `x`                | `Number`  | Current view x          | Document x position of the exported view.                                   |
-| `y`                | `Number`  | Current view y          | Document y position of the exported view.                                   |
-| `width`            | `Number`  | Current viewport width  | Output width in pixels.                                                     |
-| `height`           | `Number`  | Current viewport height | Output height in pixels.                                                    |
-| `scale`            | `Number`  | Current zoom            | Camera zoom used for the export.                                            |
-| `rotation`         | `Number`  | Current rotation        | Camera rotation in radians.                                                 |
-| `padding`          | `Object`  | All sides `0`           | Extra output pixels added with `top`, `right`, `bottom`, and `left` fields. |
-| `renderBackground` | `Boolean` | `true`                  | Whether to include the document background.                                 |
+| Parametr           | Typ       | Domyślny                     | Opis                                                                                   |
+| ------------------ | --------- | ---------------------------- | -------------------------------------------------------------------------------------- |
+| `x`                | `Number`  | Bieżąca współrzędna x widoku | Pozycja x eksportowanego widoku w dokumencie.                          |
+| `y`                | `Number`  | Bieżąca współrzędna y widoku | Pozycja y eksportowanego widoku w dokumencie.                          |
+| `width`            | `Number`  | Bieżąca szerokość widoku     | Szerokość wyniku w pikselach.                                          |
+| `height`           | `Number`  | Bieżąca wysokość widoku      | Wysokość wyniku w pikselach.                                           |
+| `scale`            | `Number`  | Bieżące powiększenie         | Powiększenie kamery używane przy eksporcie.                            |
+| `rotation`         | `Number`  | Bieżący obrót                | Obrót kamery w radianach.                                              |
+| `padding`          | `Object`  | Wszystkie strony `0`         | Dodatkowe piksele dodane przez pola `top`, `right`, `bottom` i `left`. |
+| `renderBackground` | `Boolean` | `true`                       | Czy uwzględnić tło dokumentu.                                          |
 
-Returns: `String` (SVG)
+Zwraca: `String` (SVG)

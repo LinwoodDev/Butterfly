@@ -8,49 +8,49 @@ import logo from '/public/img/logo.svg';
 
 ## Giriş
 
-![Area](area.png)
+![Alan](area.png)
 
-Areas are a way to create sections of the canvas. Areas have many useful features, such as the ability to export only the contents of an area, as if it was a separate page. You can also "enter" an area, which restricts editing tools to the area, allowing you to safely work in the area without affecting anything outside of it.
+Alanlar, tuvali bölümlere ayırmanızı sağlar. Örneğin bir alanı ayrı bir sayfa gibi ele alıp yalnızca o alanın içeriğini dışa aktarabilirsiniz. Bir alana girdiğinizde düzenleme araçları yalnızca o alanda çalışır. Böylece alanın dışındaki içeriği etkilemeden çalışabilirsiniz.
 
-## Creating Areas
+## Alan oluşturma
 
-With the [<Monitor className="inline-icon"/> Area tool](../tools/area) selected, draw a rectangle anywhere on the canvas to define a new area. If you do not have the Area tool on your toolbar, see [Customizing the Toolbar](../intro#customizing-the-toolbar).
+[<Monitor className="inline-icon"/> Alan aracı](../tools/area) seçiliyken yeni bir alan tanımlamak için tuvalin herhangi bir yerine dikdörtgen çizin. Araç çubuğunuzda Alan aracı yoksa [Araç çubuğunu özelleştirme](../intro#customizing-the-toolbar) bölümüne bakın.
 
-After creating an area, you can activate its features using the [Context Menu](#the-context-menu).
+Bir alan oluşturduktan sonra özelliklerine [bağlam menüsünden](#the-context-menu) erişebilirsiniz.
 
-## The Context Menu \{#the-context-menu\}
+## Bağlam menüsü \{#the-context-menu\}
 
 <Tabs syncKey="platform">
-    <TabItem label="Desktop">
-    You can open the context menu by either right-clicking an area or using the <Monitor className="inline-icon"/> Area section of the Navigator on the left side of the screen.
+    <TabItem label="Masaüstü">
+    Bağlam menüsünü açmak için bir alana sağ tıklayın veya ekranın solundaki gezginin <Monitor className="inline-icon"/> Alan bölümünü kullanın.
     </TabItem>
     <TabItem label="Tablet">
-    You can open the context menu by either long-tapping an area or using the <Monitor className="inline-icon"/> Area section of the Navigator on the left side of the screen.
+    Bağlam menüsünü açmak için bir alana uzun basın veya ekranın solundaki gezginin <Monitor className="inline-icon"/> Alan bölümünü kullanın.
     </TabItem>
-    <TabItem label="Mobile">
-    You can open the context menu by either long-tapping an area or using the <Monitor className="inline-icon"/> Area section in the <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly menu.
+    <TabItem label="Mobil">
+    Bağlam menüsünü açmak için bir alana uzun basın veya <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly menüsündeki <Monitor className="inline-icon"/> Alan bölümünü kullanın.
     </TabItem>
 </Tabs>
 
-The context menu has the following options:
+Bağlam menüsünde şu seçenekler bulunur.
 
-- <TextT className="inline-icon"/> `Rename` - Change the name of the area.
-- <SignIn className="inline-icon"/> `Enter the area` - Activate the area, restricting edits to only the contents contained in the area. After entering an area, select this option again to exit it.
-- <Trash className="inline-icon"/> `Delete` - Delete the area. This does **not** delete the content within the area.
-- <Faders className="inline-icon"/> `Properties` - Change the dimensions of the area.
-- <Folder className="inline-icon"/> `Change collection` - Change which [collection](../tools/collection) the area belongs to.
-- <Stack className="inline-icon"/> `Convert to layer` - Move the contents of the area to a new [layer](../layers).
-- <Export className="inline-icon"/> `Export` - Export the content of the selected area. See [Exporting](../exporting/) for other output formats.
-- <PlusCircle className="inline-icon"/> `Add to pack` - Add the area to a [pack](../pack).
+- <TextT className="inline-icon"/> `Yeniden adlandır` – Alanın adını değiştirir.
+- <SignIn className="inline-icon"/> `Alana gir` – Alanı etkinleştirir ve düzenlemeyi alanın içeriğiyle sınırlar. Alandan çıkmak için aynı seçeneği yeniden belirleyin.
+- <Trash className="inline-icon"/> `Sil` – Alanı siler. Alanın içindeki içerik **silinmez**.
+- <Faders className="inline-icon"/> `Özellikler` – Alanın boyutlarını değiştirir.
+- <Folder className="inline-icon"/> `Koleksiyonu değiştir` – Alanın ait olduğu [koleksiyonu](../tools/collection) değiştirir.
+- <Stack className="inline-icon"/> `Katmana dönüştür` – Alanın içeriğini yeni bir [katmana](../layers) taşır.
+- <Export className="inline-icon"/> `Dışa aktar` – Seçili alanın içeriğini dışa aktarır. Diğer çıktı biçimleri için [Dışa aktarma](../exporting/) bölümüne bakın.
+- <PlusCircle className="inline-icon"/> `Pakete ekle` – Alanı bir [pakete](../pack) ekler.
 
-## Exiting an Area
+## Alandan çıkma
 
-After entering an area, you can leave it by doing any of the following:
+Bir alana girdikten sonra aşağıdaki yöntemlerden biriyle çıkabilirsiniz.
 
-- Tap the <SignOut className="inline-icon"/> button in the app bar.
-- Tap the <SignOut className="inline-icon"/> button in the <Monitor className="inline-icon"/> Area section of the Navigator.
-- Select the <Monitor className="inline-icon"/> Area tool, open the context menu, and then tap <SignOut className="inline-icon"/> Exit the Area.
+- Uygulama çubuğundaki <SignOut className="inline-icon"/> düğmesine dokunun.
+- Gezginin <Monitor className="inline-icon"/> Alan bölümündeki <SignOut className="inline-icon"/> düğmesine dokunun.
+- <Monitor className="inline-icon"/> Alan aracını seçin, bağlam menüsünü açın ve <SignOut className="inline-icon"/> Alandan çık seçeneğine dokunun.
 
-## Configuring the Area Tool
+## Alan aracını ayarlama
 
-You can configure the Area tool by selecting the <Monitor className="inline-icon"/> Area tool in the toolbar and then clicking it again. See [Area Tool: Configuration](../tools/area#configuration) for more information.
+Alan aracını yapılandırmak için araç çubuğunda <Monitor className="inline-icon"/> Alan aracını seçin ve tekrar tıklayın. Ayrıntılar için [Alan aracını yapılandırma](../tools/area#configuration) bölümüne bakın.

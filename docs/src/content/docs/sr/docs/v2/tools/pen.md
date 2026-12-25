@@ -1,69 +1,69 @@
 ---
-title: Pen tool
+title: Alat «Olovka»
 ---
 
-With this tool you can draw strokes on the infinite canvas!
+Ovim alatom možete povlačiti poteze po beskonačnom platnu!
 
-Strokes are the lines that you draw using the pen.
+Potezi su linije koje crtate olovkom.
 
-Choose a solid color, gradient, image, or SVG for the stroke and fill in the tool properties. See [Paints](../../paints/) for the settings of each type.
+U svojstvima alata izaberite jednobojnu površinu, preliv, sliku ili SVG za potez i ispunu. Za podešavanja svake vrste pogledajte [Boje i ispune](../../paints/).
 
-This tool has many properties, as you can make a highlighter using the pen tool!
+Ovaj alat ima brojna svojstva, pa od olovke možete napraviti čak i marker!
 
-## How to ~~Pen~~ Highlighter
+## Kako koristiti ~~olovku~~ marker
 
-The pen tool can be used as a highlighter if you want!
+Ako želite, alat Olovka možete koristiti kao marker!
 
-### Follow these steps or the video below
+### Pratite ove korake ili pogledajte video ispod
 
-First, add a new pen tool into the toolbar
+Najpre dodajte novu olovku na traku sa alatima
 
-1. Press the + button in the toolbar!
-2. Add a pen
-3. Hold the new pen icon to move it
-   - Note: when moving any tool, make sure to modify the settings in the behaviors tab to make sure
-     the correct tool is activated for each input
+1. Pritisnite dugme + na traci sa alatima!
+2. Dodajte olovku
+3. Držite ikonu nove olovke da biste je premestili
+   - Napomena: Kada pomerite bilo koji alat, izmenite podešavanja na kartici Ponašanje da bi se
+     za svaki unos aktivirao odgovarajući alat
 
-Then, modify the new pen
+Zatim izmenite novu olovku
 
-1. Open the properties panel of the new pen by pressing it again
-2. Rename the pen by double tapping the tool's name.
-3. After renaming the pen to highlighter, change the icon to match the highlighter look by pressing
-   the icon
+1. Ponovo pritisnite novu olovku da biste otvorili panel sa svojstvima
+2. Preimenujte olovku tako što ćete dvaput dodirnuti naziv alata.
+3. Kada olovku preimenujete u marker, pritisnite ikonu i promenite je tako da
+   odgovara izgledu markera
 
-Finally, after modifying the tool's appearance. It's time to modify the properties!
+Konačno ste prilagodili izgled alata. Vreme je da promenite svojstva!
 
-1. Change the stroke width to a big number, for example, 50.
-   Highlighters have big strokes after all
-2. Set thinning to 0.  
-   Highlighters don't have variable stroke width.
-3. Also set the smoothing to 0.  
-   Smoothing is something that highlighters never make.
-4. Set the streamline to MAX (1)  
-   to make the highlighter's strokes look more like lines :]
-5. Change the [paint alpha](../../paints/#solid-color) to 50 or similar.
-   this makes sure the strokes under the highlighting are visible.
+1. Postavite širinu poteza na veliki broj, na primer 50.
+   Markeri ipak ostavljaju široke poteze
+2. Postavite sužavanje na 0.
+   Širina poteza markera se ne menja.
+3. Postavite i zaglađivanje na 0.
+   Markeri nikad ne zaglađuju poteze.
+4. Podesite stabilizaciju poteza na maksimum (1)
+   da bi potezi markera više ličili na prave linije :]
+5. Promenite [neprozirnost boje](../../paints/#solid-color) na 50 ili sličnu vrednost.
+   Tako će potezi ispod istaknutog dela ostati vidljivi.
 
-### This video demonstrates how to apply the guide above
+### Ovaj video prikazuje prethodne korake
 
 <video controls width="600">
   <source src="/vid/How2Highlighter.mp4" type="video/mp4" />
-  
-  Your browser does not support the video tag.
+
+  Vaš pregledač ne podržava oznaku za video.
 </video>
 
-**Congratulations, you now have a highlighter!**
+**Čestitamo, sada imate marker!**
 
-## Configuration
+## Podešavanja
 
-|             Property |                                 Default                                | Opis                                                                                                                                    |
-| -------------------: | :--------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
-|      Zavisno od zuma |                                  false                                 | This will change the stroke width based on the zoom level.                                                              |
-|        Combine paths |                                  false                                 | This will merge all strokes it touches into one path                                                                                    |
-| Prepoznavanje oblika | false (Delay: 0.5s) | This will try to detect shapes while drawing. If a shape is detected, it will be replaced by the shape. |
-|      Debljina linije |                                    5                                   | The width of the stroke                                                                                                                 |
-|             Tanjanje |                           0.4                          | This effect of pressure on the stroke size                                                                                              |
-|         Izglađivanje |                           0.5                          | This will smooth the edges of the stroke.                                                                               |
-|    Pojednostavljenje |                           0.3                          | How much the pen will follow the movement of the mouse.                                                                 |
-|               Stroke |                 Solid Color (Black)                 | [Paint](../../paints/) used along the pen path.                                                                         |
-|               Popuna |              Solid Color (Transparent)              | [Paint](../../paints/) used inside an enclosed path.                                                                    |
+|             Svojstvo |                  Podrazumevano                  | Opis                                                                                                                                |
+| -------------------: | :---------------------------------------------: | :---------------------------------------------------------------------------------------------------------------------------------- |
+|      Zavisno od zuma |                      false                      | Širina poteza će se menjati u zavisnosti od nivoa uvećanja.                                                         |
+|        Spoji putanje |                      false                      | Spaja sve dodirnute poteze u jednu putanju                                                                                          |
+| Prepoznavanje oblika | Isključeno (odlaganje 0,5 s) | Pokušava da prepozna oblike tokom crtanja. Ako se oblik prepozna, crtež će se zameniti tim oblikom. |
+|      Debljina poteza |                        5                        | Debljina poteza                                                                                                                     |
+|          Stanjivanje |               0.4               | Uticaj pritiska na debljinu poteza                                                                                                  |
+|         Izglađivanje |               0.5               | Zaglađuje ivice poteza.                                                                                             |
+| Stabilizacija poteza |               0.3               | Koliko će olovka pratiti kretanje miša.                                                                             |
+|                Potez |       Jednobojno (crna)      | [Boja](../../paints/) duž putanje olovke.                                                                           |
+|               Popuna |     Jednobojno (providno)    | [Boja](../../paints/) unutar zatvorene putanje.                                                                     |

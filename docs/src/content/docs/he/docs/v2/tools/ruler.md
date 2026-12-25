@@ -1,23 +1,23 @@
 ---
-title: Ruler tool
+title: סרגל
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 כלי שניתן להפעיל ולכבות]
 
-This is a special tool.
-You can't select it and it gets toggled if you click on it.
+זהו כלי מיוחד.
+אי אפשר לבחור אותו. לחיצה עליו מפעילה או מכבה אותו.
 
 :::
 
-Click the Ruler tool to show a ruler over the canvas; click it again to hide it. When the pointer is over the ruler, drawing input snaps to the nearer ruler edge. This makes it easier to draw a straight line with another drawing tool.
+לחיצה על כלי הסרגל מציגה את הסרגל מעל המשטח. לחיצה נוספת מסתירה אותו. כשהסמן מעל הסרגל, הקו נצמד לקצה הקרוב יותר של הסרגל. כך קל יותר לצייר קו ישר באמצעות כלי ציור אחר.
 
-Drag the ruler to move it. Rotate it with a touch gesture or with the secondary mouse button while dragging. The angle control in the ruler's properties lets you enter an exact rotation. Rotation snaps near quarter turns to help align the ruler horizontally or vertically.
+כדי להזיז את הסרגל, יש לגרור אותו. אפשר לסובב אותו במחוות מגע או בגרירה עם לחצן העכבר המשני. במאפייני הסרגל אפשר להזין זווית סיבוב מדויקת. בסמוך לכל רבע סיבוב הסרגל נצמד לכיוון אופקי או אנכי.
 
-## Configuration
+## הגדרות
 
-| Property | Default  | תיאור                                                                     |
-| -------- | -------- | ------------------------------------------------------------------------- |
-| גודל     | 100      | The ruler's height.                                       |
-| רקע      | לא הוגדר | Fill color of the ruler; uses the theme when unset.       |
-| חזית     | לא הוגדר | Color of the ruler marks; chosen for contrast when unset. |
-| זווית    | 0°       | Runtime angle control shown while the ruler is active.    |
+| מאפיין | ברירת מחדל | תיאור                                                                                  |
+| ------ | ---------- | -------------------------------------------------------------------------------------- |
+| גודל   | 100        | גובה הסרגל.                                                            |
+| רקע    | לא הוגדר   | צבע המילוי של הסרגל. ברירת המחדל נקבעת לפי ערכת הנושא. |
+| חזית   | לא הוגדר   | צבע סימוני הסרגל. כברירת מחדל נבחר צבע מנוגד.          |
+| זווית  | 0°         | פקד הזווית מוצג כשהסרגל פעיל.                                          |

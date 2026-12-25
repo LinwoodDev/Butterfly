@@ -2,78 +2,78 @@
 title: שיתוף פעולה
 ---
 
-:::caution[🧪 Experiment]
+:::caution[🧪 ניסוי]
 
-This feature is behind an experiment flag. Read more [here](/community/nightly#experiments).
-Everything in this section is subject to change.
+כדי להשתמש בתכונה יש להפעיל אותה בהגדרות הניסויים. קראו עוד [כאן](/community/nightly#experiments).
+כל האמור במדור זה עשוי להשתנות.
 
 :::
 
-## Introduction
+## מבוא
 
-Since the 2.0 beta version, Butterfly supports collaboration. This means that you can edit the same file with multiple people at the same time. This is useful if you want to work together on a document.
+Butterfly תומך בעבודה משותפת החל מגרסת הבטא של 2.0. כלומר, כמה אנשים יכולים לערוך את אותו קובץ בו־זמנית. כך תוכלו לעבוד יחד על מסמך.
 
-## Collaboration options
+## אפשרויות שיתוף פעולה
 
-Open **Collaboration options** from **Settings → Behaviors**, or use the gear button when starting, joining, or viewing a collaboration session. Choose **Save as default** to use your choices in future sessions, or **Save for this session** to override them for the current connection.
+פתחו את **אפשרויות העבודה המשותפת** דרך **הגדרות ← התנהגות**, או לחצו על כפתור גלגל השיניים בעת פתיחת מפגש עבודה משותפת, הצטרפות אליו או צפייה בו. בחרו באפשרות **שמירה כברירת מחדל** כדי להשתמש בהגדרות גם במפגשים הבאים, או בחרו **שמירה למפגש זה** כדי להחיל אותן על החיבור הנוכחי בלבד.
 
-- **Sync toolbar** shares toolbar changes. It is off by default.
-- **Sync current page** follows page navigation. It is off by default, so participants can work on different pages. Edits still update the page on which they were made.
-- **Sync current area** follows area navigation when **Sync current page** is enabled. It is off by default.
-- **Show collaborator cursors** and **Show live previews** control the presence you see on your current page. Both are on by default. Hiding live previews can improve performance on slower devices.
+- **סנכרון סרגל הכלים** משתף שינויים בסרגל הכלים. האפשרות כבויה כברירת מחדל.
+- **סנכרון העמוד הנוכחי** עוקב אחר המעבר בין עמודים. האפשרות כבויה כברירת מחדל כדי שמשתתפים יוכלו לעבוד על עמודים שונים. כל שינוי עדיין מעדכן את העמוד שבו בוצע.
+- **סנכרון האזור הנוכחי** עוקב אחר המעבר בין אזורים כאשר **סנכרון העמוד הנוכחי** מופעל. האפשרות כבויה כברירת מחדל.
+- **הצגת הסמנים של המשתתפים** ו**הצגת תצוגות מקדימות בזמן אמת** קובעות מה תראו מפעילות המשתתפים בעמוד הנוכחי. שתי האפשרויות מופעלות כברירת מחדל. הסתרת התצוגות המקדימות בזמן אמת יכולה לשפר את הביצועים במכשירים איטיים יותר.
 
-Toolbar, page, and area synchronization require both the sender and receiver to enable the corresponding option. Session overrides end when you stop the connection.
+כדי לסנכרן את סרגל הכלים, העמוד או האזור, גם השולח וגם המקבל צריכים להפעיל את האפשרות המתאימה. ההגדרות הזמניות למפגש מתבטלות עם ניתוק החיבור.
 
 ## Swamp
 
-Swamp is a protocol that allows you to share your document with other people by using a remote server. This is useful if the other person is not in the same network as you. The server will just be a proxy for the connection and cannot read the data since it is all end-to-end encrypted.
+Swamp הוא פרוטוקול שמאפשר לשתף מסמך עם אנשים אחרים באמצעות שרת מרוחק. הדבר שימושי כשהמשתתפים נמצאים ברשתות שונות. השרת ישמש רק כמתווך לחיבור ולא יוכל לקרוא את הנתונים כי כולם מוצפנים מקצה לקצה.
 
-### Setup Swamp
+### הגדרת Swamp
 
-Create a swamp server by visiting the [swamp website](https://swamp.linwood.dev).
-Now enter the URL of the server in the collaboration view. The URL should look like this: `wss://example.com` or `ws://example.com`. Please note that only secure connections are allowed on the web. Please also make sure that the server is reachable from the internet.
+צרו שרת Swamp דרך [אתר Swamp](https://swamp.linwood.dev).
+כעת הזינו את כתובת השרת בתצוגת העבודה המשותפת. הכתובת אמורה להיראות כך: `wss://example.com` או `ws://example.com`. שימו לב שבגרסת האינטרנט מותרים רק חיבורים מאובטחים. ודאו גם שהשרת נגיש מהאינטרנט.
 
-Now you can just click on `Start` to start the server. With the given link you can share the document with other people. They can just enter the link in the connect dialog and click on `Connect`. This will connect them to the server and they will be able to edit the document.
+כעת תוכלו פשוט ללחוץ על `Start` כדי להפעיל את השרת. בעזרת הקישור שקיבלתם תוכלו לשתף את המסמך עם אחרים. כל שעליהם לעשות הוא להזין את הקישור בתיבת הדו־שיח של החיבור וללחוץ על `Connect`. כך הם יתחברו לשרת ויוכלו לערוך את המסמך.
 
-Butterfly tries to join as a guest when you click **Connect** or open an invite link. If the server requires authentication, Butterfly opens a dialog for your access token.
+בלחיצה על **התחברות** או בפתיחת קישור הזמנה, Butterfly מנסה להצטרף כאורח. אם השרת דורש אימות, Butterfly פותח תיבת דו־שיח להזנת אסימון הגישה שלכם.
 
-Hosting can require a token with permission to create rooms. To require a token for hosting and allow guests to join, configure an authentication source and set `SWAMP_AUTH_REQUIRE_CONNECTION=false` and `SWAMP_AUTH_REQUIRE_CREATE=true`. See the [Swamp authentication settings](https://swamp.linwood.dev/docs/v1/setup/#authentication).
+אירוח עשוי לדרוש אסימון עם הרשאה ליצירת חדרים. כדי לדרוש אסימון לאירוח ולאפשר לאורחים להצטרף, הגדירו מקור אימות והגדירו `SWAMP_AUTH_REQUIRE_CONNECTION=false` ו־`SWAMP_AUTH_REQUIRE_CREATE=true`. ראו [הגדרות האימות של Swamp](https://swamp.linwood.dev/docs/v1/setup/#authentication).
 
-Use **Remember token for this server** to keep a token in secure storage after a successful connection. Butterfly remembers hosting and joining tokens separately. To forget a token, clear the checkbox the next time you connect with it. Invite links do not include access tokens.
+בחרו באפשרות **זכירת אסימון לשרת הזה** כדי לשמור את האסימון באחסון מאובטח לאחר חיבור מוצלח. Butterfly שומר בנפרד אסימונים לאירוח ולהצטרפות. כדי לשכוח אסימון, בטלו את הסימון בתיבת הסימון בפעם הבאה שתתחברו באמצעותו. קישורי הזמנה אינם כוללים אסימוני גישה.
 
 ## WebSocket
 
-Butterfly uses a WebSocket server that will be hosted on your computer. This server needs to be accessible from the internet or your local network. The client will connect to this server. The server syncs all changes and events with all clients.
+Butterfly משתמש בשרת WebSocket שיפעל במחשב שלכם. השרת צריך להיות נגיש מהאינטרנט או מהרשת המקומית שלכם. הלקוח יתחבר לשרת הזה. השרת מסנכרן את כל השינויים והאירועים עם כל הלקוחות.
 
-### Setup the server
+### הגדרת השרת
 
 :::note
 
-This server feature is not available on the web.
+אי אפשר להפעיל שרת כזה בגרסת האינטרנט.
 
 :::
 
-Firstly, enable the collaboration experiment in the settings. After that, open the document you want to share. Then click on the share button in the top-left corner, to the right of the title. This will open a dialog. Click on `Start server`.
+תחילה הפעילו בהגדרות את הניסוי בעבודה משותפת. לאחר מכן פתחו את המסמך שברצונכם לשתף. לחצו על כפתור השיתוף בפינה השמאלית העליונה, מימין לכותרת. תיפתח תיבת דו־שיח. לחצו על `Start server`.
 
-By default, the server will be hosted on all interfaces on port `28005`. You can change this in the dialog. You need to make sure that this server is accessible to the client.
-In the local network this should work out of the box. If you want to access the server from the internet, you need to forward the port in your router. You can find more information about this [here](https://en.wikipedia.org/wiki/Port_forwarding/).
+כברירת מחדל, השרת יאזין בכל הממשקים ביציאה `28005`. אפשר לשנות זאת בתיבת הדו־שיח. ודאו שללקוח יש גישה לשרת.
+ברשת המקומית זה אמור לעבוד ללא הגדרות נוספות. כדי לגשת לשרת מהאינטרנט צריך להגדיר בנתב הפניית יציאה. מידע נוסף תמצאו [כאן](https://en.wikipedia.org/wiki/Port_forwarding/).
 
-If you cannot forward the port, you can use a service like [ngrok](https://ngrok.com/). This will create a tunnel to your local server. This is useful if you want to share the document with other people.
+אם אין באפשרותכם להגדיר הפניית יציאה, תוכלו להשתמש בשירות כגון [ngrok](https://ngrok.com/). כך תיווצר מנהרה לשרת המקומי שלכם. הדבר שימושי כשרוצים לשתף את המסמך עם אחרים.
 
-For ngrok the command would look like this:
+ב־ngrok הפקודה תיראה כך:
 
 ```bash
 ngrok http 28005
 ```
 
-### Connect to the server
+### התחברות לשרת
 
-Now you need to connect to the server. To do this, go to the home page and click on the plus button like you would create a new document. There you will see a new menu item called `Connect`.
+כעת יש להתחבר לשרת. לשם כך עברו לדף הבית ולחצו על כפתור הפלוס, כמו ביצירת מסמך חדש. בתפריט תראו אפשרות חדשה בשם `Connect`.
 
-Click on this and you will see a dialog. Enter the connection URL here.
-If you are in the same network, you can use the local IP address of the computer where the server is running.
-The URL should look like this: `ws://{ip}:28005`. Replace `{ip}` with the IP address of the computer. You can find the IP address with the command `ipconfig` on Windows or `ifconfig` on Linux. On Android you can find the IP address in the Wi‑Fi settings.
+לחצו עליה ותיפתח תיבת דו־שיח. הזינו כאן את כתובת החיבור.
+אם אתם באותה רשת, תוכלו להשתמש בכתובת ה־IP המקומית של המחשב שמריץ את השרת.
+הכתובת אמורה להיראות כך: `ws://{ip}:28005`. החליפו את `{ip}` בכתובת ה־IP של המחשב. תוכלו למצוא את כתובת ה־IP באמצעות הפקודה `ipconfig` ב־Windows או `ifconfig` ב־Linux. ב־Android תמצאו את כתובת ה־IP בהגדרות ה־Wi‑Fi.
 
-If you are not in the same network, you need to use the public IP address of the computer. You can find this by searching for `what is my IP` in your favorite search engine. The URL should look like the one above, but with the public IP address.
+אם אינכם באותה רשת, עליכם להשתמש בכתובת ה־IP הציבורית של המחשב. כדי למצוא אותה חפשו `what is my IP` במנוע החיפוש המועדף עליכם. הכתובת אמורה להיראות כמו בדוגמה למעלה, עם כתובת ה־IP הציבורית.
 
-If you use ngrok, the setup is a bit different. Replace the `https` with `wss` and add the port `:28005` at the end. The URL should look like this: `wss://{random}:28005`. Replace the random part with the part that ngrok gives you.
+אם אתם משתמשים ב־ngrok, ההגדרה קצת שונה. החליפו את `https` ב־`wss` והוסיפו בסוף את היציאה `:28005`. הכתובת אמורה להיראות כך: `wss://{random}:28005`. החליפו את החלק האקראי בחלק שקיבלתם מ־ngrok.

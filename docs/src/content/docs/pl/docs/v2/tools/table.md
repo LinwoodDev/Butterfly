@@ -1,35 +1,35 @@
 ---
-title: Table tool
+title: Tabela
 ---
 
-Use the Table tool to add a grid of cells to the canvas. Add it from **Add → Surfaces**, select it, then tap or click an empty spot to create a table. The default table has three rows and three columns. Its initial size follows the row and column count unless you set a fixed width or height in the tool properties.
+Użyj narzędzia Tabela, aby dodać do płótna siatkę komórek. Dodaj narzędzie przez **Dodaj → Powierzchnia**, wybierz je, a następnie stuknij lub kliknij puste miejsce, aby utworzyć tabelę. Domyślna tabela ma trzy wiersze i trzy kolumny. Jej początkowe wymiary zależą od liczby wierszy i kolumn, chyba że we właściwościach narzędzia ustawisz stałą szerokość lub wysokość.
 
-## Configure the tool
+## Konfiguracja narzędzia
 
-Select the Table tool again to open its properties. You can set the number of rows and columns, width and height, border color, stroke width and style, fill color, and whether its appearance depends on zoom. Use the [color picker](../../colors/) for border and fill colors. These settings apply to tables you create with that tool.
+Ponownie wybierz narzędzie Tabela, aby otworzyć jego właściwości. Możesz ustawić liczbę wierszy i kolumn, szerokość i wysokość, kolor obramowania, grubość i styl linii, kolor wypełnienia oraz zależność wyglądu tabeli od powiększenia. Wybierz kolory obramowania i wypełnienia w [oknie wyboru koloru](../../colors/). Ustawienia te dotyczą tabel tworzonych tym narzędziem.
 
-## Edit an existing table
+## Edycja istniejącej tabeli
 
-- Select a cell with the Table tool. Drag across cells to select a range.
-- Open a cell's context menu to insert a row above or below it, insert a column before or after it, or delete its row or column. A table must retain at least one row and one column.
-- Open **Properties** from the context menu to change the selected cell's fill, borders, row height, or column width. Changes to row height and column width affect the corresponding row or column.
-- Select a border line to edit the full line. Select the same line again to target one border segment. Open **Properties** to change its color, width, or stroke style.
-- Drag an internal border to resize adjacent rows or columns.
+- Zaznacz komórkę narzędziem Tabela. Przeciągnij po kilku komórkach, aby zaznaczyć zakres.
+- Menu kontekstowe komórki pozwala wstawić wiersz powyżej lub poniżej, dodać kolumnę przed nią lub za nią albo usunąć jej wiersz lub kolumnę. Tabela musi zachować co najmniej jeden wiersz i jedną kolumnę.
+- W menu kontekstowym otwórz **Właściwości**, aby zmienić wypełnienie, obramowanie, wysokość wiersza lub szerokość kolumny zaznaczonej komórki. Zmiana wysokości lub szerokości dotyczy całego odpowiedniego wiersza lub kolumny.
+- Zaznacz linię obramowania, aby edytować ją w całości. Zaznacz tę samą linię ponownie, aby wybrać pojedynczy odcinek. Otwórz **Właściwości**, aby zmienić kolor, grubość lub styl linii.
+- Przeciągnij wewnętrzną krawędź, aby zmienić rozmiar sąsiednich wierszy lub kolumn.
 
-To change the whole table, select the table element and use its properties to change the row and column counts, border, and fill. Use the [Select tool](../select/) for moving or arranging the table with other canvas elements.
+Aby zmodyfikować całą tabelę, zaznacz ją i w jej właściwościach zmień liczbę wierszy i kolumn, obramowanie oraz wypełnienie. Użyj [narzędzia zaznaczania](../select/), aby przenieść tabelę lub rozmieścić ją względem pozostałych elementów płótna.
 
-The Table tool creates a visual grid. It does not provide spreadsheet formulas or text editing inside cells; add [labels](../label/) separately if you need text over a table.
+Narzędzie Tabela tworzy wizualną siatkę. Nie obsługuje formuł arkusza kalkulacyjnego ani edycji tekstu w komórkach. Aby umieścić tekst na tabeli, dodaj osobne [etykiety](../label/).
 
 ## Konfiguracja
 
-These settings apply to new tables. Select an existing table to edit that element's properties.
+Te ustawienia dotyczą nowych tabel. Zaznacz istniejącą tabelę, aby zmienić jej właściwości.
 
-| Własność                                                                                                                                                                                   | Domyślny              | Opis                                                                                                                                |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Wiersze                                                                                                                                                                                    | 3                     | Initial number of rows.                                                                                             |
-| Kwota, którą należy zgłosić w kolumnie 060 tego wiersza: pierwotne odliczenie, art. 36 ust. 1 lit. b) CRR. | 3                     | Initial number of columns.                                                                                          |
-| Width                                                                                                                                                                                      | 0                     | Fixed table width; `0` uses the default width based on the columns.                                                 |
-| Wysokość                                                                                                                                                                                   | 0                     | Fixed table height; `0` uses the default height based on the rows.                                                  |
-| Border                                                                                                                                                                                     | Black, solid, width 1 | Color, width, and stroke style of table borders. Non-solid styles also expose dash and gap lengths. |
-| Wypełnij                                                                                                                                                                                   | Przezroczysty         | Table background color and alpha.                                                                                   |
-| Zależny od powiększenia                                                                                                                                                                    | Wyłączony             | Changes table creation size based on the zoom level.                                                                |
+| Własność                                                                                                                                                                                   | Domyślny                       | Opis                                                                                                                                                 |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Wiersze                                                                                                                                                                                    | 3                              | Początkowa liczba wierszy.                                                                                                           |
+| Kwota, którą należy zgłosić w kolumnie 060 tego wiersza: pierwotne odliczenie, art. 36 ust. 1 lit. b) CRR. | 3                              | Początkowa liczba kolumn.                                                                                                            |
+| Szerokość                                                                                                                                                                                  | 0                              | Stała szerokość tabeli. Przy wartości `0` domyślna szerokość zależy od liczby kolumn.                                |
+| Wysokość                                                                                                                                                                                   | 0                              | Stała wysokość tabeli. Przy wartości `0` domyślna wysokość zależy od liczby wierszy.                                 |
+| Obramowanie                                                                                                                                                                                | Czarna linia ciągła, grubość 1 | Kolor, grubość i styl linii obramowania tabeli. Dla linii przerywanych możesz też ustawić długość kresek i odstępów. |
+| Wypełnij                                                                                                                                                                                   | Przezroczysty                  | Kolor tła tabeli i wartość kanału alfa.                                                                                              |
+| Zależny od powiększenia                                                                                                                                                                    | Wyłączony                      | Dostosowuje początkowy rozmiar tabeli do powiększenia.                                                                               |

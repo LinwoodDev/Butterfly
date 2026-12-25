@@ -2,31 +2,31 @@
 title: Szablony
 ---
 
-In Butterfly, templates are a helpful way to make a document a starting point for quick use.
+Dzięki szablonom w Butterfly możesz szybko tworzyć nowe dokumenty na podstawie istniejącego dokumentu.
 
-For example, if you like having a [highlighter](../tools/pen/) and a dotted [background](../background/) when taking notes, you can use templates to quickly apply the tools you need and the specific background you like.
+Jeśli na przykład lubisz robić notatki [zakreślaczem](../tools/pen/) na [tle](../background/) w kropki, dzięki szablonowi szybko zastosujesz wybrane narzędzia i tło.
 
-## What do templates store?
+## Co jest zapisywane w szablonach?
 
-Templates are basically documents that you use as a starting point.
+Szablon to dokument, który służy jako punkt wyjścia.
 
-They store everything a normal document does, including:
+Szablony zawierają to samo co zwykły dokument, między innymi
 
-- [Tools](../tools/)
-- Document Content like pictures, drawings, strokes, etc.
-- The settings for each tool
-- [Layers](../layers/)
-- [Areas](../areas/)
-- [Pages](../pages/)
+- [Narzędzia](../tools/)
+- Zawartość dokumentu, na przykład obrazy, rysunki i pociągnięcia pióra
+- Ustawienia każdego narzędzia
+- [Warstwy](../layers/)
+- [Obszary](../areas/)
+- [Strony](../pages/)
 
-## How to make a template?
+## Jak utworzyć szablon?
 
-Make a note with the content, tools, pages, and background you want to reuse. Open the Butterfly menu, choose **Templates**, then select **Create** in the template dialog. Enter a name. The file name and directory fields are optional; use them if you want to control how the template is stored.
+Utwórz notatkę z treścią, narzędziami, stronami i tłem, których chcesz użyć ponownie. Otwórz menu Butterfly, wybierz **Szablony**, a następnie w oknie szablonów wybierz **Utwórz**. Wpisz nazwę. Pola nazwy pliku i katalogu są opcjonalne. Wypełnij je, jeśli chcesz zdecydować, gdzie i pod jaką nazwą zapisać szablon.
 
-When creating another note, select a template from the Home view's Quickstart section or choose **Templates** from the Butterfly menu in an open document. Creating a note from a template makes a separate document, so later edits to that note do not change the template.
+Aby utworzyć kolejną notatkę, wybierz szablon w sekcji Szybki start na ekranie głównym lub wybierz **Szablony** w menu Butterfly w otwartym dokumencie. Notatka utworzona na podstawie szablonu jest osobnym dokumentem. Późniejsze zmiany w notatce nie wpływają na szablon.
 
-The template dialog can switch storage connections and export templates as packaged or raw Butterfly files. You can also select multiple user templates to export or delete them.
+W oknie szablonów możesz przełączać się między połączeniami z magazynami danych oraz eksportować szablony jako spakowane lub niespakowane pliki Butterfly. Możesz też zaznaczyć kilka własnych szablonów, aby je wyeksportować lub usunąć.
 
-## Where can I find more templates?
+## Gdzie znajdę więcej szablonów?
 
-Export a template from the template dialog to share it as a Butterfly file. You can also share templates with the community through [Matrix or Discord](/community/).
+Aby udostępnić szablon jako plik Butterfly, wyeksportuj go z okna szablonów. Możesz też udostępniać szablony społeczności za pośrednictwem [platform Matrix lub Discord](/community/).

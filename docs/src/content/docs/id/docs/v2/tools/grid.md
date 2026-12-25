@@ -1,27 +1,27 @@
 ---
-title: Grid tool
+title: Kisi
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 Alat yang bisa diaktifkan dan dinonaktifkan]
 
-This is a special tool.
-It can't be selected and will run the action immediately when you click on it.
+Ini adalah alat khusus.
+Alat ini tidak dapat dipilih dan langsung menjalankan tindakan saat diklik.
 
 :::
 
-With this tool you can show a grid over the canvas.
-Inputs get snapped to the grid.
+Alat ini menampilkan kisi di atas kanvas.
+Masukan disejajarkan ke kisi.
 
-The grid is a canvas aid. To draw straight lines at a chosen angle, use the [Ruler tool](../ruler/). To make a grid part of the page itself, configure a [pattern background](../../background/#pattern-layers).
+Kisi membantu Anda menggambar di kanvas. Gunakan [penggaris](../ruler/) untuk menggambar garis lurus pada sudut tertentu. Agar kisi menjadi bagian dari halaman, atur [latar belakang berpola](../../background/#pattern-layers).
 
-## Configuration
+## Konfigurasi
 
-|               Property |           Default           | Deskripsi                                                                                              |
-| ---------------------: | :-------------------------: | :----------------------------------------------------------------------------------------------------- |
-|                 Ukuran | (20, 20) | The size of the grid cells on the x and y axis.                                        |
-|                 Offset |  (0, 0)  | The offset of the grid on the x and y axis.                                            |
-|                  Color |            Black            | The color of the grid.                                                                 |
-|                   Alfa |             255             | The opacity of the grid lines.                                                         |
-|          Lebar goresan |              1              | The width of the grid lines.                                                           |
-|   Bergantung pada zoom |            false            | Changes the grid cell spacing and snapping behavior relative to the zoom level.        |
-| Bergantung pada posisi |            false            | Makes the grid depend on the canvas position instead of staying fixed on the viewport. |
+|               Properti |         Nilai bawaan        | Deskripsi                                                                                   |
+| ---------------------: | :-------------------------: | :------------------------------------------------------------------------------------------ |
+|                 Ukuran | (20, 20) | Ukuran sel kisi pada sumbu X dan Y.                                         |
+|             Pergeseran |  (0, 0)  | Pergeseran kisi pada sumbu X dan Y.                                         |
+|                  Warna |            Hitam            | Warna kisi.                                                                 |
+|                   Alfa |             255             | Opasitas garis kisi.                                                        |
+|          Lebar goresan |              1              | Lebar garis kisi.                                                           |
+|    Bergantung pada zum |            false            | Mengubah jarak sel dan perilaku perataan ke kisi sesuai tingkat pembesaran. |
+| Bergantung pada posisi |            false            | Kisi mengikuti posisi kanvas alih-alih tetap di layar.                      |

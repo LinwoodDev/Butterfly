@@ -2,210 +2,205 @@
 title: คีย์ลัด
 ---
 
-Shortcuts are a way to map specific inputs to an action that influences the editor.
+ทางลัดใช้จับคู่อินพุตที่ระบุกับการกระทำในตัวแก้ไข
 
-## Configure shortcuts {#configure}
+## ตั้งค่าทางลัด {#configure}
 
-To begin, go to `Settings` → `Inputs` and then select the input method you want to configure, such
-as `Mouse`, `Touch`, `Keyboard` or `Stylus`. You will be presented with a list of configurable inputs
-and the actions they are currently mapped to.
+เริ่มจากไปที่ `การตั้งค่า` → `อินพุต` แล้วเลือกวิธีป้อนข้อมูลที่จะตั้งค่า เช่น `เมาส์` `สัมผัส` `แป้นพิมพ์` หรือ `ปากกาสไตลัส` คุณจะเห็นรายการอินพุตที่ปรับแต่งได้และการกระทำที่จับคู่ไว้ในปัจจุบัน
 
-These actions are divided into [tool activators](#tool-activators)
-and [document actions](#document-actions).
+การกระทำเหล่านี้แบ่งเป็น[ตัวเรียกใช้เครื่องมือ](#tool-activators)และ[การกระทำในเอกสาร](#document-actions)
 
-**Note:** Assigning a double- or triple-tap shortcut buffers normal pointer input
-for the corresponding mouse button, touch input, or stylus input. A short single
-tap is released after a 500 ms wait following release. Moving more than 18 logical
-pixels from the initial position releases the buffered input immediately, so
-drawing does not have to wait for the tap timeout. Set both shortcuts for that
-input to `None` to remove this buffering. Keyboard hold shortcuts and two- or
-three-finger tap shortcuts do not enable it.
+**หมายเหตุ** เมื่อกำหนดทางลัดแบบแตะสองหรือสามครั้ง แอปจะพักอินพุตปกติจากปุ่มเมาส์ การสัมผัส หรือปากกาสไตลัสที่เกี่ยวข้องไว้ชั่วคราว การแตะสั้น ๆ ครั้งเดียวจะมีผลหลังปล่อยแล้ว 500 มิลลิวินาที หากเลื่อนเกิน 18 พิกเซลเชิงตรรกะจากจุดเริ่มต้น แอปจะส่งอินพุตที่พักไว้ทันที จึงวาดได้โดยไม่ต้องรอจนหมดเวลารับการแตะ ตั้งทางลัดทั้งสองของอินพุตนั้นเป็น `ไม่มี` เพื่อยกเลิกการพักอินพุต ทางลัดแบบกดแป้นค้างและแบบแตะด้วยสองหรือสามนิ้วจะไม่เปิดใช้การพักอินพุต
 
-## Tool activators {#tool-activators}
+## การเปิดใช้เครื่องมือ {#tool-activators}
 
-You can customize your controls by changing which tools your inputs map to.
+ปรับแต่งการควบคุมได้โดยเปลี่ยนเครื่องมือที่ผูกกับอินพุตแต่ละแบบ
 
-**Note:** Tool activators will be ignored while certain tools are selected, such as the Select tool,
-the Label tool, and the Area tool.
+**หมายเหตุ** ตัวเรียกใช้เครื่องมือจะไม่มีผลเมื่อเลือกเครื่องมือบางอย่าง เช่น เครื่องมือเลือก ป้าย และพื้นที่
 
-- `None`: Nothing will happen when using this input.
-- `Active Tool`: The input will act as the currently selected tool on the toolbar.
-- `Hand Tool`: The input will use the hand tool as a [temporary tool](../tools#temporary-tools),
-  allowing you to move around the canvas.
-- `Presets`: Choose a tool preset from a core or user pack to use as a
-  [temporary tool](../tools#temporary-tools), independently of the toolbar. Shortcut labels show the tool name followed by the pack name. Settings
-  store only the pack and preset path, so updates to the preset also apply to the input.
-- `Specific Tool on Toolbar`: The input will use the specified tool on the toolbar as
-  a [temporary tool](../tools#temporary-tools), based on the position you specify. Positions are
-  counted
-  starting from the left, so if you specify position `1`, the first tool on the left will be
-  selected. See the screenshot below for an example of how position numbers are counted. For
-  information about how to reorder your tools,
-  see [Customizing the Toolbar](../intro/#customizing-the-toolbar).
+- `ไม่มี` เมื่อใช้อินพุตนี้จะไม่เกิดอะไรขึ้น
+- `เครื่องมือที่ใช้งานอยู่` อินพุตจะทำงานเหมือนเครื่องมือที่เลือกอยู่บนแถบเครื่องมือ
+- `เครื่องมือมือ` อินพุตจะใช้เครื่องมือมือเป็น[เครื่องมือชั่วคราว](../tools#temporary-tools)เพื่อเลื่อนไปบนผืนผ้าใบ
+- `ค่าที่ตั้งไว้ล่วงหน้า` เลือกเครื่องมือที่ตั้งค่าไว้ในแพ็กหลักหรือแพ็กผู้ใช้เป็น[เครื่องมือชั่วคราว](../tools#temporary-tools)โดยไม่ขึ้นกับแถบเครื่องมือ ป้ายทางลัดจะแสดงชื่อเครื่องมือตามด้วยชื่อแพ็ก การตั้งค่าเก็บเฉพาะเส้นทางของแพ็กและค่าที่ตั้งไว้ล่วงหน้า การอัปเดตค่าดังกล่าวจึงมีผลกับอินพุตด้วย
+- `เครื่องมือเฉพาะบนแถบเครื่องมือ` อินพุตจะใช้เครื่องมือตามตำแหน่งที่ระบุบนแถบเครื่องมือเป็น[เครื่องมือชั่วคราว](../tools#temporary-tools) นับตำแหน่งจากซ้าย หากระบุตำแหน่ง `1` จะเลือกเครื่องมือแรกทางซ้าย ดูตัวอย่างวิธีนับหมายเลขตำแหน่งในภาพหน้าจอด้านล่าง ดูวิธีจัดเรียงเครื่องมือใหม่ได้ที่[การปรับแต่งแถบเครื่องมือ](../intro/#customizing-the-toolbar)
 
-![toolbar numbered](toolbar_numbered.png)
+![แถบเครื่องมือที่มีหมายเลข](toolbar_numbered.png)
 
-## Document actions {#document-actions}
+## การดำเนินการกับเอกสาร {#document-actions}
 
-- `None`: Nothing happens
-- `Long press`: Opens the [Context menu](../context_menu)
-- `Search`: Searches the document for pages and tools
-- `Undo`: Triggers the [Undo tool](../tools/undo)
-- `Redo`: Triggers the [Redo tool](../tools/redo)
-- `Background`: Opens the [Background dialog](../background)
-- `Save`: Saves the document state
-- `Change path`: Changes where the document is stored relative to the `Documents` folder
-  in [Data directory](../storage/#data-directory).
-- `Zoom in`: Zooms into the canvas at the current position. See [Camera](../utilities/#camera).
-- `Zoom out`: Zooms out of the canvas at the current position. See [Camera](../utilities/#camera).
-- `Rotate left`: Rotates the canvas counter-clockwise. See [Camera](../utilities/#camera).
-- `Rotate right`: Rotates the canvas clockwise. See [Camera](../utilities/#camera).
-- `Full screen`: Toggles [Full screen](../tools/full_screen)
-- `Hide UI`: Hides everything except the canvas. To leave this view, click the `Exit` button on the
-  bottom right.
-- `Next page`: Navigates to the next [page](../pages)
-- `Previous page`: Navigates to the previous [page](../pages)
-- `Select all`: Selects all elements on the canvas
-- `Paste`: Pastes the clipboard
-- `Tool 1-10`: Switches the active tool to the specified toolbar position
+- `ไม่มี` ไม่เกิดอะไรขึ้น
+- `กดค้าง` เปิด[เมนูบริบท](../context_menu)
+- `ค้นหา` ค้นหาหน้าและเครื่องมือในเอกสาร
+- `เลิกทำ` เรียกใช้[เครื่องมือเลิกทำ](../tools/undo)
+- `ทำซ้ำ` เรียกใช้[เครื่องมือทำซ้ำ](../tools/redo)
+- `พื้นหลัง` เปิด[กล่องโต้ตอบพื้นหลัง](../background)
+- `บันทึก` บันทึกสถานะของเอกสาร
+- `เปลี่ยนเส้นทาง` เปลี่ยนตำแหน่งจัดเก็บเอกสารเทียบกับโฟลเดอร์ `Documents` ใน[ไดเรกทอรีข้อมูล](../storage/#data-directory)
+- `ซูมเข้า` ขยายผืนผ้าใบที่ตำแหน่งปัจจุบัน ดู[กล้อง](../utilities/#camera)
+- `ซูมออก` ย่อผืนผ้าใบที่ตำแหน่งปัจจุบัน ดู[กล้อง](../utilities/#camera)
+- `หมุนซ้าย` หมุนผืนผ้าใบทวนเข็มนาฬิกา ดู[กล้อง](../utilities/#camera)
+- `หมุนขวา` หมุนผืนผ้าใบตามเข็มนาฬิกา ดู[กล้อง](../utilities/#camera)
+- `เต็มหน้าจอ` สลับ[โหมดเต็มหน้าจอ](../tools/full_screen)
+- `ซ่อน UI` ซ่อนทุกอย่างยกเว้นผืนผ้าใบ คลิกปุ่ม `ออก` ที่มุมขวาล่างเพื่อออกจากมุมมองนี้
+- `หน้าถัดไป` ไปยัง[หน้า](../pages)ถัดไป
+- `หน้าก่อนหน้า` กลับไปยัง[หน้า](../pages)ก่อนหน้า
+- `เลือกทั้งหมด` เลือกทุกองค์ประกอบบนผืนผ้าใบ
+- `วาง` วางเนื้อหาจากคลิปบอร์ด
+- `เครื่องมือ 1–10` เปลี่ยนไปใช้เครื่องมือที่ตำแหน่งที่ระบุบนแถบเครื่องมือ
 
-The canvas rotation and zoom step can be changed in `Settings` → `Behaviours`.
+เปลี่ยนมุมหมุนและระดับการซูมต่อขั้นของผืนผ้าใบได้ใน `การตั้งค่า` → `พฤติกรรม`
 
 ---
 
 ## เมาส์
 
-### Mouse configurations
+### การตั้งค่าเมาส์
 
-|             Property | Default | คำอธิบาย                                                                                  |
-| -------------------: | :-----: | :---------------------------------------------------------------------------------------- |
-| ซ่อนเคอร์เซอร์ขณะวาด |   true  | Hides the mouse pointer while you draw, so it does not cover your stroke. |
+|            คุณสมบัติ | ค่าเริ่มต้น | คำอธิบาย                                |
+| -------------------: | :---------: | :-------------------------------------- |
+| ซ่อนเคอร์เซอร์ขณะวาด |     true    | ซ่อนตัวชี้เมาส์ขณะวาดเพื่อไม่ให้บังเส้น |
 
-### Mouse shortcuts
+### ทางลัดเมาส์
 
-**Tool activators**:
+**การเปิดใช้เครื่องมือ**:
 
-- `Left`: When holding the left mouse button. Defaults to `Active Tool`
-- `Middle`: When holding the mouse wheel. Defaults to `Hand Tool`
-- `Right`: When holding the right mouse button. Defaults to `Toolbar Position 2`
-- `Back`: When clicking 4th mouse button at the side of some mice.
-- `Forward`: When clicking 5th mouse button at the side of some mice.
+- `ซ้าย` เมื่อกดปุ่มซ้ายของเมาส์ค้างไว้ ค่าเริ่มต้นคือ `เครื่องมือที่ใช้งานอยู่`
+- `กลาง` เมื่อกดล้อเมาส์ค้างไว้ ค่าเริ่มต้นคือ `เครื่องมือมือ`
+- `ขวา` เมื่อกดปุ่มขวาของเมาส์ค้างไว้ ค่าเริ่มต้นคือ `ตำแหน่งแถบเครื่องมือ 2`
+- `ย้อนกลับ` เมื่อคลิกปุ่มที่ 4 ด้านข้างเมาส์บางรุ่น
+- `ไปข้างหน้า` เมื่อคลิกปุ่มที่ 5 ด้านข้างเมาส์บางรุ่น
 
-**Document actions**:
+**การดำเนินการกับเอกสาร**:
 
-_By default, the mouse document actions are all set to `None`._
+_โดยค่าเริ่มต้น การกระทำในเอกสารทั้งหมดของเมาส์ตั้งไว้เป็น `ไม่มี`_
 
-- `Double Left`: A double click on the left mouse button
-- `Triple Left`: A triple click on the left mouse button
-- `Double Middle`: A double click on the mouse wheel
-- `Triple Middle`: A triple click on the mouse wheel
-- `Double Right`: A double click on the right mouse button
-- `Triple Right`: A triple click on the right mouse button
-- `Double Back`: A double click on the 4th mouse button at the side of some mice
-- `Triple Back`: A triple click on the 4th mouse button at the side of some mice
-- `Double Forward`: A double click on the 5th mouse button at the side of some mice
-- `Triple Forward`: A triple click on the 5th mouse button at the side of some mice
+- `2× ซ้าย` – คลิกปุ่มซ้ายของเมาส์สองครั้ง
+- `3× ซ้าย` – คลิกปุ่มซ้ายของเมาส์สามครั้ง
+- `2× กลาง` – คลิกล้อเมาส์สองครั้ง
+- `3× กลาง` – คลิกล้อเมาส์สามครั้ง
+- `2× ขวา` – คลิกปุ่มขวาของเมาส์สองครั้ง
+- `3× ขวา` – คลิกปุ่มขวาของเมาส์สามครั้ง
+- `2× ย้อนกลับ` – คลิกปุ่มที่สี่ด้านข้างเมาส์สองครั้ง หากมี
+- `3× ย้อนกลับ` – คลิกปุ่มที่สี่ด้านข้างเมาส์สามครั้ง หากมี
+- `2× ไปข้างหน้า` – คลิกปุ่มที่ห้าด้านข้างเมาส์สองครั้ง หากมี
+- `3× ไปข้างหน้า` – คลิกปุ่มที่ห้าด้านข้างเมาส์สามครั้ง หากมี
 
 ## สัมผัส
 
-### Touch configurations
+### การตั้งค่าการสัมผัส
 
-|          Property | Default | คำอธิบาย                                                                                                    |
-| ----------------: | :-----: | :---------------------------------------------------------------------------------------------------------- |
-| การทำท่าทางอินพุต |   true  | Lets you move and zoom the canvas with touch gestures, even while drawing tool is selected. |
-|  เลื่อนด้วยท่าทาง |   true  | Lets multi-touch gestures move the canvas instead of interacting with note content.         |
+|        คุณสมบัติ | ค่าเริ่มต้น | คำอธิบาย                                                              |
+| ---------------: | :---------: | :-------------------------------------------------------------------- |
+|     ท่าทางสัมผัส |     true    | ให้คุณใช้ท่าทางสัมผัสเลื่อนและซูมผืนผ้าใบได้แม้เลือกเครื่องมือวาดอยู่ |
+| เลื่อนด้วยท่าทาง |     true    | ใช้ท่าทางหลายนิ้วเพื่อเลื่อนผืนผ้าใบแทนการโต้ตอบกับเนื้อหาบันทึก      |
 
-### Touch shortcuts
+### ทางลัดการสัมผัส
 
-**Tool activators**:
+**การเปิดใช้เครื่องมือ**:
 
-- `Touch`: When touching the screen. Defaults to `Active Tool`
+- `สัมผัส` เมื่อแตะหน้าจอ ค่าเริ่มต้นคือ `เครื่องมือที่ใช้งานอยู่`
 
-**Document actions**:
+**การดำเนินการกับเอกสาร**:
 
-_By default, the touch document actions are all set to `None`._
+_โดยค่าเริ่มต้น การกระทำในเอกสารทั้งหมดของการสัมผัสตั้งไว้เป็น `ไม่มี`_
 
-- `Double press action`: A double-tap
-- `Triple press action`: A triple-tap
-- `Two finger tap`: A simultaneous two-finger tap
-- `Three finger tap`: A simultaneous three-finger tap
+- `การทำงานเมื่อกดสองครั้ง` – แตะสองครั้ง
+- `การทำงานเมื่อกดสามครั้ง` – แตะสามครั้ง
+- `แตะด้วยสองนิ้ว`: แตะพร้อมกันด้วยสองนิ้ว
+- `แตะด้วยสามนิ้ว`: แตะพร้อมกันด้วยสามนิ้ว
 
-## Keyboard {#keyboard}
+## คีย์บอร์ด {#keyboard}
 
-Keyboard actions are divided into the categories hold shortcuts
-for **tool activators**, general and project
-for **document actions**.
+ใน **การตั้งค่า → อินพุต → แป้นพิมพ์** ใช้ **ทางลัดแบบกดค้าง** สำหรับตัวเรียกใช้เครื่องมือ **ทั่วไป** และ **โครงการ** สำหรับการกระทำในเอกสาร และ **ป้าย** สำหรับ[จัดรูปแบบป้าย](#editing-a-label)
 
-### Hold shortcuts
+เลือกการกระทำแล้วกดแป้นลัดชุดใหม่ หากการกระทำอื่นใช้อยู่ ให้เปลี่ยนการจับคู่เดิมก่อน ใช้ปุ่มรีเซ็ตเพื่อคืนค่าเริ่มต้น
+หากค่าเริ่มต้นใหม่ขัดกับทางลัดที่กำหนดเองหลังการอัปเดต ทางลัดที่กำหนดเองจะยังใช้ได้ การตั้งค่าแป้นพิมพ์จะแสดงการกระทำทั้งสองที่ขัดกัน
 
-_There is no default configuration. You may add any key mappings
-to **tool activators**._
+### คีย์ลัดแบบกดค้าง
+
+_ไม่มีการกำหนดค่าเริ่มต้น คุณจับคู่ปุ่มใดก็ได้กับ**ตัวเรียกใช้เครื่องมือ**_
 
 ### ทั่วไป
 
-- `Ctrl` + `N`: New file
-- `Ctrl` + `Shift` + `N`: New file from template
-- `Ctrl` + `E`: Export file
-- `Ctrl` + `Shift` + `E`: Export file (text based)
-- `Ctrl` + `Alt` + `Shift` + `E`: Export file as image
-- `Ctrl` + `Shift` + `P`: Export file as PDF
-- `Ctrl` + `Alt` + `E`: Export file as SVG
-- `Ctrl` + `Alt` + `P`: Open packs
-- `Ctrl` + `Alt` + `S`: Open settings
-- `Escape`: Escape
+- `Ctrl` + `N`: ไฟล์ใหม่
+- `Ctrl` + `Shift` + `N`: สร้างจากแม่แบบ
+- `Ctrl` + `Shift` + `S`: ส่งออก
+- `Ctrl` + `Shift` + `E`: ส่งออกเป็นข้อความ
+- `Ctrl` + `Alt` + `Shift` + `E`: ส่งออกเป็นรูปภาพ
+- `Ctrl` + `Shift` + `P`: ส่งออกเป็น PDF
+- `Ctrl` + `Alt` + `E`: ส่งออกเป็น SVG
+- `Ctrl` + `Alt` + `P`: เปิดแพ็ก
+- `Ctrl` + `Alt` + `S`: เปิดการตั้งค่า
+- `Escape` ปุ่มยกเลิก
 
-### Project
+### โครงการ
 
-- `Ctrl` + `K`: Open search
-- `Ctrl` + `Z`: Undo
-- `Ctrl` + `Y`: Redo
-- `Ctrl` + `B`: Open background dialog
-- `Ctrl` + `S`: Save
-- `Alt` + `S`: Change path
-- `Ctrl` + `+`: Zoom in
-- `Ctrl` + `-`: Zoom out
-- `Ctrl` + `Shift` + `Left`: Rotate canvas left
-- `Ctrl` + `Shift` + `Right`: Rotate canvas right
-- Hold `Shift` + `Space` and drag with a mouse or stylus: Rotate around the center of the canvas (configurable under Settings → Inputs → Keyboard → Project)
-- `F11`: Full screen
-- `F12`: Hide UI
-- `Arrow Right`: Next slide in presentation
-- `Arrow Left`: Previous slide in presentation
-- `Page Down`: Next page
-- `Page Up`: Previous page
-- `Ctrl` + `Space`: Pause presentation
-- `Ctrl` + `A`: Select all
-- `Ctrl` + `V`: Pastes the clipboard
-- `Ctrl` + (`1` - `0`): Switch to tool
+- `Ctrl` + `K`: เปิดการค้นหา
+- `Ctrl` + `Z`: เลิกทำ
+- `Ctrl` + `Y`: ทำซ้ำ
+- `Ctrl` + `Shift` + `B`: เปิดกล่องโต้ตอบพื้นหลัง
+- `Ctrl` + `S`: บันทึก
+- `Alt` + `S`: เปลี่ยนเส้นทาง
+- `Ctrl` + `+`: ซูมเข้า
+- `Ctrl` + `-`: ซูมออก
+- `Ctrl` + `Shift` + `Left`: หมุนซ้าย
+- `Ctrl` + `Shift` + `Right`: หมุนขวา
+- กด `Shift` + `Space` ค้างไว้แล้วลากด้วยเมาส์หรือปากกาสไตลัสเพื่อหมุนรอบจุดกึ่งกลางผืนผ้าใบ (ตั้งค่าได้ที่ การตั้งค่า → อินพุต → แป้นพิมพ์ → โครงการ)
+- `F11`: เต็มหน้าจอ
+- `F12`: ซ่อนส่วนติดต่อผู้ใช้
+- `Arrow Right`: สไลด์ถัดไป
+- `Arrow Left`: สไลด์ก่อนหน้า
+- `Page Down`: หน้าถัดไป
+- `Page Up`: หน้าก่อนหน้า
+- `Ctrl` + `Space`: หยุดการนำเสนอชั่วคราว
+- `Ctrl` + `A`: เลือกทั้งหมด
+- `Ctrl` + `V`: วาง
+- `Ctrl` + (`1` - `0`): สลับไปยังเครื่องมือ
 
-## Stylus
+### แก้ไขป้ายกำกับ
 
-### Stylus configurations
+ทางลัดเหล่านี้ใช้ได้ขณะแก้ไขป้าย บน macOS และ iOS คุณใช้ `Command` แทน `Ctrl` ในทางลัดเริ่มต้นของป้ายได้ด้วย
 
-|                Property |              Values              | คำอธิบาย                                                                                                                                |
-| ----------------------: | :------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
-|       Stylus only input | Automatic, Always on, Always off | Prevents accidental marks from your hand or mouse when only stylus input can draw.                                      |
-| Show stylus only toggle |            true, false           | Shows a quick stylus-only switch in the editor after Butterfly detects a stylus.                                        |
-|         Ignore pressure |       Never, First, Always       | Controls whether a stylus pressure changes the stroke and works around inaccurate pressure readings from some styluses. |
+| ทางลัด                      | ข้อความที่มีการจัดรูปแบบ | มาร์กดาวน์   |
+| --------------------------- | ------------------------ | ------------ |
+| `Ctrl` + `B`                | ตัวหนา                   | ตัวหนา       |
+| `Ctrl` + `I`                | ตัวเอียง                 | ตัวเอียง     |
+| `Ctrl` + `U`                | ขีดเส้นใต้               | —            |
+| `Ctrl` + `Shift` + `X`      | ขีดฆ่า                   | ขีดฆ่า       |
+| `Ctrl` + เครื่องหมายแบ็กทิก | —                        | โค้ดในบรรทัด |
+| `Ctrl` + `L`                | จัดชิดซ้าย               | —            |
+| `Ctrl` + `E`                | กึ่งกลาง                 | —            |
+| `Ctrl` + `R`                | จัดชิดขวา                | —            |
+| `Ctrl` + `J`                | จัดเต็มแนว               | —            |
 
-### Stylus shortcuts
+เลือกข้อความเพื่อจัดรูปแบบ หรือใช้ทางลัดก่อนพิมพ์ ใน Markdown ทางลัดจะครอบสิ่งที่เลือกด้วยเครื่องหมายหรือวางเคอร์เซอร์ไว้ระหว่างเครื่องหมาย
 
-By default, the stylus is configured to function with the
-following **tool activators**:
+## ปากกาสไตลัส
 
-- `Stylus`: Using the stylus normally. Defaults to `Active Tool`
-- `Inverted Stylus`: Using the stylus in inverted mode. Defaults to the core path eraser preset (existing saved mappings are preserved)
-- `First`: While holding its primary button, if supported. Defaults to  `Toolbar Position 3` (often
-  path-eraser)
-- `Second`: While holding its secondary button, if supported. Defaults to `Toolbar Position 2`
+### การตั้งค่าปากกา
 
-_By default, the stylus **document actions** are all set to `None`._
+|                     คุณสมบัติ |              ค่า             | คำอธิบาย                                                                                        |
+| ----------------------------: | :--------------------------: | :---------------------------------------------------------------------------------------------- |
+|           ใช้เฉพาะปากกาสไตลัส | อัตโนมัติ, เปิดเสมอ, ปิดเสมอ | ป้องกันรอยจากมือหรือเมาส์ที่ไม่ได้ตั้งใจเมื่อกำหนดให้วาดได้เฉพาะด้วยปากกาสไตลัส                 |
+| แสดงสวิตช์ใช้เฉพาะปากกาสไตลัส |          true, false         | แสดงสวิตช์โหมดใช้เฉพาะปากกาในตัวแก้ไขเมื่อ Butterfly ตรวจพบปากกาสไตลัส                          |
+|                  ไม่สนใจแรงกด |       ไม่เลย, แรก, เสมอ      | กำหนดว่าแรงกดของปากกามีผลต่อเส้นหรือไม่ และช่วยแก้ปัญหาการอ่านค่าแรงกดคลาดเคลื่อนในปากกาบางรุ่น |
 
-- `Double Stylus`: Double-tapping using a stylus
-- `Triple Stylus`: Triple-tapping using a stylus
-- `Double Inverted Stylus`: Double-tapping using a stylus in inverted mode
-- `Triple Inverted Stylus`: Triple-tapping using a stylus in inverted mode
-- `Double First`: Double-tapping using a stylus while holding its primary button
-- `Triple First`: Triple-tapping using a stylus while holding its primary button
-- `Double Second`: Double-tapping using a stylus while holding its secondary button
-- `Triple Second`: Triple-tapping using a stylus while holding its secondary button
+### ทางลัดปากกา
+
+โดยค่าเริ่มต้น ปากกาสไตลัสจะใช้**ตัวเรียกใช้เครื่องมือ**ดังนี้
+
+- `ปากกาสไตลัส` เมื่อใช้ปากกาตามปกติ ค่าเริ่มต้นคือ `เครื่องมือที่ใช้งานอยู่`
+- `ปากกาสไตลัสกลับด้าน` เมื่อใช้ปากกาในโหมดกลับด้าน ค่าเริ่มต้นคือยางลบเส้นทางที่ตั้งค่าไว้ล่วงหน้าในแพ็กหลัก (คงการจับคู่ที่บันทึกไว้เดิม)
+- `ปุ่มแรก` ขณะกดปุ่มหลักค้างไว้ หากรองรับ ค่าเริ่มต้นคือ `ตำแหน่งแถบเครื่องมือ 3` (มักเป็นยางลบเส้นทาง)
+- `ปุ่มที่สอง` ขณะกดปุ่มรองค้างไว้ หากรองรับ ค่าเริ่มต้นคือ `ตำแหน่งแถบเครื่องมือ 2`
+
+_โดยค่าเริ่มต้น **การกระทำในเอกสาร**ทั้งหมดของปากกาสไตลัสตั้งไว้เป็น `ไม่มี`_
+
+- `2× ปากกาสไตลัส` – แตะสองครั้งด้วยปากกาสไตลัส
+- `3× ปากกาสไตลัส` – แตะสามครั้งด้วยปากกาสไตลัส
+- `2× ปลายอีกด้านของปากกาสไตลัส` – แตะสองครั้งด้วยปลายอีกด้านของปากกาสไตลัส
+- `3× ปลายอีกด้านของปากกาสไตลัส` – แตะสามครั้งด้วยปลายอีกด้านของปากกาสไตลัส
+- `2× แรก` – แตะสองครั้งด้วยปากกาสไตลัสขณะกดปุ่มแรกค้างไว้
+- `3× แรก` – แตะสามครั้งด้วยปากกาสไตลัสขณะกดปุ่มแรกค้างไว้
+- `2× ที่สอง` – แตะสองครั้งด้วยปากกาสไตลัสขณะกดปุ่มที่สองค้างไว้
+- `3× ที่สอง` – แตะสามครั้งด้วยปากกาสไตลัสขณะกดปุ่มที่สองค้างไว้

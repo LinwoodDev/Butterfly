@@ -1,42 +1,42 @@
 ---
-title: Stylus support
+title: Podrška za digitalnu olovku
 ---
 
-This page collects the current stylus-input behavior in Butterfly.
+Ova stranica opisuje kako trenutno radi unos digitalnom olovkom u aplikaciji Butterfly.
 
-## Supported platforms
+## Podržane platforme
 
-- **Android / mobile:** Stylus input works best and is the main supported path today.
-- **Desktop (Linux):** Stylus input is currently limited by Flutter input support.
-- **Web:** Often a good fallback when desktop stylus behavior is inconsistent.
+- **Android / mobilni uređaji:** Unos digitalnom olovkom ovde radi najbolje i trenutno ima najširu podršku.
+- **Računari (Linux):** Unos digitalnom olovkom trenutno je ograničen podrškom za unos u Flutteru.
+- **Veb:** Često je dobra alternativa kada digitalna olovka na računaru ne radi dosledno.
 
-## Stylus-related settings
+## Podešavanja digitalne olovke
 
-You can find stylus-related options in **Settings → Input → Stylus**:
+Opcije digitalne olovke nalaze se u odeljku **Podešavanja → Unos → Digitalna olovka**:
 
-See [Settings](../settings/#inputs-and-view) for the other input and view controls.
+Za ostale kontrole unosa i prikaza pogledajte [Podešavanja](../settings/#inputs-and-view).
 
-- **Stylus-only input** (changed in 2.5): helps avoid accidental finger/touch drawing when using a stylus.
-- **Stylus-only toggle on stylus detection:** when a stylus is detected, a quick Stylus-only toggle is activated; you can still disable it in **Settings → Input → Stylus**.
-- **Ignore pressure:** useful when pressure data is unreliable. This is set to help with cases where Firefox reports incorrect pressure on first input.
-- **Input test:** lets you verify what pointer/stylus events your device is currently reporting.
+- **Samo digitalna olovka** (izmenjeno u verziji 2.5): sprečava slučajno crtanje prstom ili dodirom dok koristite digitalnu olovku.
+- **Prekidač za unos samo olovkom pri otkrivanju olovke:** kada se otkrije digitalna olovka, aktivira se brzi prekidač za unos samo olovkom. Možete ga isključiti u odeljku **Podešavanja → Unos → Digitalna olovka**.
+- **Zanemari pritisak:** korisno kada podaci o pritisku nisu pouzdani. Ovo podešavanje pomaže kada Firefox pri prvom unosu prijavi pogrešan pritisak.
+- **Provera unosa:** omogućava da proverite koje događaje pokazivača ili digitalne olovke vaš uređaj trenutno prijavljuje.
 
-## Stylus shortcuts and pointer test
+## Prečice digitalne olovke i provera pokazivača
 
-Butterfly supports stylus shortcuts (button mappings can vary by device/OS). If shortcuts do not behave as expected, open **Input test** first and check button values:
+Butterfly podržava prečice digitalne olovke (dodele dugmadi mogu se razlikovati u zavisnosti od uređaja i operativnog sistema). Ako prečice ne rade kako očekujete, prvo otvorite **Proveru unosa** i proverite vrednosti dugmadi:
 
-You can assign the buttons to [tool activators and document actions](../shortcuts/#tool-activators).
+Dugmad možete dodeliti za [aktiviranje alata i radnje u dokumentu](../shortcuts/#tool-activators).
 
-- **Primary button** commonly appears as `10` (`2`)
-- **Secondary button** commonly appears as `100` (`4`) or `100000` (`32`)
+- **Primarno dugme** se obično prikazuje kao `10` (`2`)
+- **Sekundarno dugme** se obično prikazuje kao `100` (`4`) ili `100000` (`32`)
 
-These values are bit mappings from pointer button flags.
+Ove vrednosti predstavljaju bitove zastavica dugmadi pokazivača.
 
-## Known framework limitations
+## Poznata ograničenja razvojnog okvira
 
-Some stylus issues come from Flutter input handling rather than Butterfly directly.
+Neki problemi sa digitalnom olovkom potiču od obrade unosa u Flutteru, a ne direktno od aplikacije Butterfly.
 
-- Android S-Pen tracking issue: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846)
-- Linux stylus issue: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
+- Problem sa praćenjem olovke S Pen na Androidu: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846)
+- Problem sa digitalnom olovkom na Linuxu: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
 
-If your setup is affected, please still report it in Butterfly issues with your platform, device model, and app version.
+Ako problem utiče na vaš sistem, ipak ga prijavite među problemima aplikacije Butterfly i navedite platformu, model uređaja i verziju aplikacije.

@@ -1,69 +1,69 @@
 ---
-title: Pen tool
+title: Penn
 ---
 
-With this tool you can draw strokes on the infinite canvas!
+Med dette verktøyet kan du tegne streker på det uendelige lerretet!
 
-Strokes are the lines that you draw using the pen.
+Streker er linjene du tegner med pennen.
 
-Choose a solid color, gradient, image, or SVG for the stroke and fill in the tool properties. See [Paints](../../paints/) for the settings of each type.
+Velg en heldekkende farge, en fargeovergang, et bilde eller en SVG for strek og fyll i verktøyets egenskaper. Se [Streker og fyll](../../paints/) for innstillingene for hver type.
 
-This tool has many properties, as you can make a highlighter using the pen tool!
+Pennverktøyet har mange innstillinger. Du kan til og med gjøre det om til en merkepenn!
 
-## How to ~~Pen~~ Highlighter
+## Slik bruker du ~~pennen~~ merkepennen
 
-The pen tool can be used as a highlighter if you want!
+Du kan bruke pennverktøyet som merkepenn hvis du vil!
 
-### Follow these steps or the video below
+### Følg disse trinnene eller se videoen nedenfor
 
-First, add a new pen tool into the toolbar
+Legg først til et nytt pennverktøy på verktøylinjen
 
-1. Press the + button in the toolbar!
-2. Add a pen
-3. Hold the new pen icon to move it
-   - Note: when moving any tool, make sure to modify the settings in the behaviors tab to make sure
-     the correct tool is activated for each input
+1. Trykk på +-knappen på verktøylinjen!
+2. Legg til en penn
+3. Hold inne det nye pennikonet for å flytte det
+   - Merk: Når du flytter et verktøy, må du oppdatere innstillingene på fanen Atferd slik at
+     riktig verktøy aktiveres for hver type inndata
 
-Then, modify the new pen
+Tilpass deretter den nye pennen
 
-1. Open the properties panel of the new pen by pressing it again
-2. Rename the pen by double tapping the tool's name.
-3. After renaming the pen to highlighter, change the icon to match the highlighter look by pressing
-   the icon
+1. Trykk på den nye pennen igjen for å åpne egenskapspanelet
+2. Dobbelttrykk på navnet til verktøyet for å gi pennen et nytt navn.
+3. Når du har endret navnet på pennen til «Merkepenn», trykker du på ikonet for å endre det
+   til et merkepennikon
 
-Finally, after modifying the tool's appearance. It's time to modify the properties!
+Nå har du endret utseendet på verktøyet. Da er det på tide å endre egenskapene!
 
-1. Change the stroke width to a big number, for example, 50.
-   Highlighters have big strokes after all
-2. Set thinning to 0.  
-   Highlighters don't have variable stroke width.
-3. Also set the smoothing to 0.  
-   Smoothing is something that highlighters never make.
-4. Set the streamline to MAX (1)  
-   to make the highlighter's strokes look more like lines :]
-5. Change the [paint alpha](../../paints/#solid-color) to 50 or similar.
-   this makes sure the strokes under the highlighting are visible.
+1. Sett strekbredden til et høyt tall, for eksempel 50.
+   Merkepenner har tross alt brede streker
+2. Sett fortynning til 0.
+   Merkepenner har fast strekbredde.
+3. Sett også utjevning til 0.
+   Merkepenner jevner aldri ut strekene.
+4. Sett stabilisering til maks (1)
+   for å få merkepennens streker til å ligne mer på rette linjer :]
+5. Sett [alfaverdien](../../paints/#solid-color) til rundt 50.
+   Da blir strekene under markeringen synlige.
 
-### This video demonstrates how to apply the guide above
+### Videoen viser trinnene ovenfor
 
 <video controls width="600">
   <source src="/vid/How2Highlighter.mp4" type="video/mp4" />
-  
-  Your browser does not support the video tag.
+
+  Nettleseren din støtter ikke videoelementet.
 </video>
 
-**Congratulations, you now have a highlighter!**
+**Gratulerer, nå har du en merkepenn!**
 
 ## Konfigurasjon
 
-|             Egenskap |                                Standard                                | Beskrivelse                                                                                                                             |
-| -------------------: | :--------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
-|        Zoom avhengig |                                  usann                                 | Dette vil endre slagbredden basert på zoom-nivå.                                                                        |
-|       Kombiner baner |                                  usann                                 | This will merge all strokes it touches into one path                                                                                    |
-|            Finn form | false (Delay: 0.5s) | This will try to detect shapes while drawing. If a shape is detected, it will be replaced by the shape. |
-| Bredde på slagbredde |                                    5                                   | Bredden på slaglengden                                                                                                                  |
-|                 Tynn |                           0.4                          | This effect of pressure on the stroke size                                                                                              |
-|            Utjevning |                           0.5                          | This will smooth the edges of the stroke.                                                                               |
-|           Streamline |                           0.3                          | How much the pen will follow the movement of the mouse.                                                                 |
-|                 Slag |                 Solid Color (Black)                 | [Paint](../../paints/) used along the pen path.                                                                         |
-|                 Fyll |              Solid Color (Transparent)              | [Paint](../../paints/) used inside an enclosed path.                                                                    |
+|             Egenskap |                          Standard                          | Beskrivelse                                                                                                                                          |
+| -------------------: | :--------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Avhengig av zoomnivå |                            false                           | Endrer strekbredden etter zoomnivået.                                                                                                |
+|       Kombiner baner |                            false                           | Slår sammen alle streker den berører, til én bane                                                                                                    |
+|            Finn form | av (forsinkelse: 0,5 s) | Prøver å gjenkjenne former mens du tegner. Hvis en form gjenkjennes, erstattes tegningen med den tilsvarende formen. |
+|          Strekbredde |                              5                             | Bredden på streken                                                                                                                                   |
+|           Fortynning |                     0.4                    | Hvor mye trykket påvirker strekbredden                                                                                                               |
+|            Utjevning |                     0.5                    | Jevner ut kantene på streken.                                                                                                        |
+|   Strekstabilisering |                     0.3                    | Hvor tett pennen følger musebevegelsen.                                                                                              |
+|                Strek |            Ensfarget (svart)            | [Fargen eller mønsteret](../../paints/) langs pennens bane.                                                                          |
+|                 Fyll |        Ensfarget (gjennomsiktig)        | [Fargen eller mønsteret](../../paints/) inni en lukket bane.                                                                         |

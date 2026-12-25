@@ -1,42 +1,42 @@
 ---
-title: Stiftunterstützung
+title: Unterstützung für Eingabestifte
 ---
 
-This page collects the current stylus-input behavior in Butterfly.
+Hier erfahren Sie, wie Butterfly derzeit Eingaben mit dem Stift verarbeitet.
 
-## Unterstützt platforms
+## Unterstützte Plattformen
 
-- **Android / mobil:** Stylus-Eingabe funktioniert derzeit am besten und ist der wichtigste unterstützte Weg.
-- **Desktop (Linux):** Stylus input is currently limited by Flutter input support.
-- **Web:** Oft eine gute Ausweichmöglichkeit, wenn sich ein Stift auf dem Desktop uneinheitlich verhält.
+- **Android und Mobilgeräte** bieten derzeit die umfassendste Unterstützung für Eingabestifte.
+- **Desktop (Linux)** – Die Stifteingabe ist derzeit durch die Eingabeverarbeitung von Flutter eingeschränkt.
+- **Web** – Die Webversion ist häufig eine gute Ausweichmöglichkeit, wenn die Stifteingabe in der Desktop-App unzuverlässig ist.
 
-## Stylus-related Einstellungen
+## Einstellungen für Eingabestifte
 
-You can find stylus-related options in **Settings → Input → Stylus**:
+Die Optionen für Eingabestifte finden Sie unter **Einstellungen → Eingaben → Eingabestift**.
 
-See [Settings](../settings/#inputs-and-view) for the other input and view controls.
+Weitere Optionen für Eingaben und Ansicht finden Sie unter [Einstellungen](../settings/#inputs-and-view).
 
-- **Stylus-only input** (changed in 2.5): helps avoid accidental finger/touch drawing when using a stylus.
-- **Stylus-only toggle on stylus detection:** when a stylus is detected, a quick Stylus-only toggle is activated; you can still disable it in **Settings → Input → Stylus**.
-- **Druck ignorieren:** Nützlich, wenn Druckdaten unzuverlässig sind. Dies ist gesetzt, um in Fällen zu helfen, in denen Firefox bei der ersten Eingabe falschen Druck meldet.
-- **Eingabetest:** Damit können Sie prüfen, welche Pointer-/Stylus-Ereignisse Ihr Gerät aktuell meldet.
+- **Nur Stifteingabe** (in Version 2.5 geändert) verhindert, dass Sie beim Zeichnen mit dem Stift versehentlich auch mit dem Finger zeichnen.
+- **Schalter für „Nur Stifteingabe“ anzeigen** – Sobald Butterfly einen Eingabestift erkennt, erscheint ein Schalter für den schnellen Wechsel. Unter **Einstellungen → Eingaben → Eingabestift** können Sie ihn deaktivieren.
+- **Stiftdruck ignorieren** hilft bei unzuverlässigen Druckwerten. Die Einstellung hilft beispielsweise, wenn Firefox bei der ersten Berührung einen falschen Druckwert meldet.
+- Mit dem **Zeigertest** prüfen Sie, welche Zeiger- und Stiftereignisse Ihr Gerät aktuell meldet.
 
-## Stylus shortcuts and pointer test
+## Kurzbefehle für Eingabestifte und Zeigertest
 
-Butterfly supports stylus shortcuts (button mappings can vary by device/OS). Wenn Kurzbefehle nicht wie erwartet funktionieren, öffnen Sie zuerst den **Eingabetest** und prüfen Sie die Schaltflächenwerte:
+Butterfly unterstützt Kurzbefehle für Eingabestifte. Die Tastenbelegung kann je nach Gerät und Betriebssystem variieren. Wenn Kurzbefehle nicht wie erwartet funktionieren, öffnen Sie zunächst den **Zeigertest** und prüfen Sie die gemeldeten Tastenwerte.
 
-You can assign the buttons to [tool activators and document actions](../shortcuts/#tool-activators).
+Sie können die Tasten so belegen, dass sie [Werkzeuge aktivieren oder Dokumentaktionen auslösen](../shortcuts/#tool-activators).
 
-- **Primary Schaltfläche** commonly appears as `10` (`2`)
-- **Sekundäre Schaltfläche** erscheint häufig als `100` (`4`) oder `100000` (`32`)
+- Die **primäre Taste** erscheint meist als `10` (`2`).
+- Die **sekundäre Taste** erscheint meist als `100` (`4`) oder `100000` (`32`).
 
-Diese Werte sind Bit-Zuordnungen aus Pointer-Button-Flags.
+Diese Werte geben an, welche Bits für die einzelnen Tasten des Zeigegeräts gesetzt sind.
 
-## Bekannte Framework-Einschränkungen
+## Bekannte Einschränkungen von Flutter
 
-Einige Stylus-Probleme entstehen durch die Eingabeverarbeitung von Flutter und nicht direkt durch Butterfly.
+Einige Probleme mit Eingabestiften gehen auf die Eingabeverarbeitung von Flutter zurück.
 
-- Android S-Stift tracking issue: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846)
-- Linux-Stiftproblem: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
+- Problem mit der Erfassung des S Pen unter Android – [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846)
+- Problem mit Eingabestiften unter Linux – [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
 
-Wenn Ihr Setup betroffen ist, melden Sie es bitte trotzdem in den Butterfly-Issues mit Plattform, Gerätemodell und App-Version.
+Falls Sie betroffen sind, melden Sie das Problem bitte auch im Issue-Tracker von Butterfly und geben Sie Plattform, Gerätemodell und App-Version an.

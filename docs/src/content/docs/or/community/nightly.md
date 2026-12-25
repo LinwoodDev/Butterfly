@@ -1,22 +1,23 @@
 ---
-title: Nightly Builds
+title: ନାଇଟ୍‌ଲି ବିଲ୍ଡ୍
 ---
 
 :::warning
 
-Do not use the nightly version of Butterfly for production.
+ଦୈନନ୍ଦିନ କାମ ପାଇଁ Butterflyର ନାଇଟ୍‌ଲି ସଂସ୍କରଣ ବ୍ୟବହାର କରନ୍ତୁ ନାହିଁ।
 
 :::
 
-Nightly builds are designed to give you the option to test the latest version and get the newest features and give feedback.
+ନାଇଟ୍‌ଲି ବିଲ୍ଡ୍‌ରେ ଆପଣ ସଦ୍ୟତମ ସଂସ୍କରଣ ଓ ନୂଆ ସୁବିଧାଗୁଡ଼ିକ ପରୀକ୍ଷା କରି
+ନିଜ ମତାମତ ଦେଇପାରିବେ।
 
-## Get the builds
+## ବିଲ୍ଡ୍ ଡାଉନଲୋଡ୍ କରନ୍ତୁ
 
-Go to the download pages of your platform.
-All nightly builds get also published as pre-release on github.
+ନିଜ ପ୍ଲାଟଫର୍ମର ଡାଉନଲୋଡ୍ ପୃଷ୍ଠାକୁ ଯାଆନ୍ତୁ।
+ସମସ୍ତ ନାଇଟ୍‌ଲି ବିଲ୍ଡ GitHubରେ ମଧ୍ୟ ପ୍ରି-ରିଲିଜ୍ ଭାବେ ପ୍ରକାଶିତ ହୁଏ।
 
 ## ପ୍ରୟୋଗ
 
-Experiments are features that are not ready for production yet.
-Default they are disabled. You can enable them in the settings under `Experiments`.
-This tab is only visible in the nightly version.
+ପରୀକ୍ଷାମୂଳକ ସୁବିଧାଗୁଡ଼ିକ ଏପର୍ଯ୍ୟନ୍ତ ନିୟମିତ ବ୍ୟବହାର ପାଇଁ ପ୍ରସ୍ତୁତ ନୁହେଁ।
+ଡିଫଲ୍ଟ ଭାବେ ଏଗୁଡ଼ିକ ବନ୍ଦ ଥାଏ। ସେଟିଂସ୍‌ରେ `ପରୀକ୍ଷଣ` ଅଧୀନରେ ଏଗୁଡ଼ିକୁ ଚାଲୁ କରିପାରିବେ।
+ଏହି ଟ୍ୟାବ୍ କେବଳ ନାଇଟ୍‌ଲି ସଂସ୍କରଣରେ ଦେଖାଯାଏ।

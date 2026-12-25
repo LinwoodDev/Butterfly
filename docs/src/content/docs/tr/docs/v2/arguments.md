@@ -1,15 +1,15 @@
 ---
-title: Arguments
+title: Bağımsız değişkenler
 ---
 
-You can start the app with arguments.
+Uygulamayı komut satırı bağımsız değişkenleriyle başlatabilirsiniz.
 
 `butterfly.exe <Path>`
 
-Path is the path to the file you want to open.
+`Path`, açmak istediğiniz dosyanın yoludur.
 
 ## Şeçenekler
 
-|        Seçenek | Tanım                                                                            |
-| -------------: | :------------------------------------------------------------------------------- |
-| `--path`, `-p` | Choose the data directory where all data of Butterfly is stored. |
+|        Seçenek | Tanım                                                                 |
+| -------------: | :-------------------------------------------------------------------- |
+| `--path`, `-p` | Butterfly’ın tüm verilerini saklayacağı dizini seçin. |

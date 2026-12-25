@@ -1,46 +1,46 @@
 ---
-title: Pack
+title: Paquet
 ---
 
-A pack holds reusable content for documents. Open the Butterfly menu and select **Packs** to create, import, or manage one. Packs can contain components for the Stamp tool, color palettes, text styles, textures, tool presets, and toolbar layouts.
+Un paquet conté recursos reutilitzables als documents. Obre el menú Butterfly i selecciona **Paquets** per crear, importar o gestionar un paquet. Els paquets poden contenir components per a l’eina Segell, paletes de colors, estils de text, textures, eines predefinides i disposicions de la barra d’eines.
 
-Packs are saved globally, so you can use them in any document. If you want to share the pack in a document, you can bundle it with the document. The Packs dialog also lets you switch storage connections and export a pack as a packaged or raw Butterfly file.
+Els paquets es desen globalment perquè els puguis fer servir en qualsevol document. Si vols compartir el paquet en un document, l’hi pots incloure. El diàleg Paquets també et permet canviar de connexió d’emmagatzematge i exportar un paquet com a fitxer de Butterfly empaquetat o en brut.
 
 ## Propietats
 
 |        Nom | Descripció                |
 | ---------: | :------------------------ |
-|        Nom | The name of the pack      |
-|      Autor | The author of the pack    |
-|     Versió | The version of the pack   |
-| Descripció | A description of the pack |
+|        Nom | El nom del paquet         |
+|      Autor | L’autor del paquet        |
+|     Versió | La versió del paquet      |
+| Descripció | Una descripció del paquet |
 
 ## Components {#components}
 
-Components are a way to save elements that you use often. You can create your own components or import an existing one using packs.
+Els components permeten desar elements que fas servir sovint. Pots crear components propis o importar-ne d’existents mitjançant paquets.
 
-Use the components navigator page to paste components into your notes.
+Fes servir la pàgina de components del navegador per enganxar components a les notes.
 
-### Adding a component into a pack {#adding-a-component-into-a-pack}
+### Afegir un component a un paquet {#adding-a-component-into-a-pack}
 
-To add a component:
+Per afegir un component:
 
-1. Select the elements on the infinite canvas
-2. Double tap or right click to summon the context menu
-3. Press the plus icon (Add to pack)
-4. Choose the pack
-5. Give a name to the new component, it can be anything.
+1. Selecciona els elements al llenç infinit
+2. Fes un doble toc o un clic amb el botó dret per obrir el menú contextual
+3. Prem la icona del signe més (Afegeix al paquet)
+4. Tria el paquet
+5. Posa al component nou el nom que vulguis.
 
-You can use these components with the [stamp tool](../tools/stamp).
+Pots fer servir aquests components amb l’[eina Segell](../tools/stamp).
 
 ## Estils
 
-Styles are used to customize the appearance of the text. The paragraph styles can be used to format a whole paragraph (like a heading), while the text styles can be used to format only a part of the text (like a bold word).
+Els estils permeten personalitzar l’aspecte del text. Els estils de paràgraf donen format a tot un paràgraf, com ara un encapçalament, mentre que els estils de text permeten formatar-ne només una part, com ara una paraula en negreta.
 
 ## Paletes
 
-The color palettes can be used to quickly select colors for the colorable tools. You will see a color picker overlay (as mentioned in the [color picker documentation](../colors)) when you edit a color.
+Les paletes permeten triar colors ràpidament per a les eines que admeten color. Quan editis un color, apareixerà un selector de colors superposat, tal com s’explica a la [documentació del selector de colors](../colors).
 
-## Tools and toolbars
+## Eines i barres d’eines
 
-Tool presets from packs appear in the [Add catalog](../add/). Save a configured tool as a preset from its properties view to use those settings again. In [Utilities → Toolbars](../utilities/#toolbars), you can save the current toolbar arrangement into a pack and select a saved layout for the document.
+Les eines predefinides dels paquets apareixen al [catàleg Afegeix](../add/). Desa una eina configurada com a predefinida des de la vista de propietats per tornar a fer servir els mateixos ajustos. A [Utilitats → Barres d’eines](../utilities/#toolbars) pots desar la disposició actual de la barra d’eines en un paquet i seleccionar una disposició desada per al document.

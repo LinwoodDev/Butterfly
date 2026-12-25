@@ -1,27 +1,27 @@
 ---
-title: Grid tool
+title: Ruudukko
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 Päälle ja pois kytkettävä työkalu]
 
-This is a special tool.
-It can't be selected and will run the action immediately when you click on it.
+Tämä on erikoistyökalu.
+Työkalua ei voi valita. Toiminto suoritetaan heti, kun napsautat sitä.
 
 :::
 
-With this tool you can show a grid over the canvas.
-Inputs get snapped to the grid.
+Tällä työkalulla voit näyttää ruudukon piirtoalueen päällä.
+Syöte kohdistuu ruudukkoon.
 
-The grid is a canvas aid. To draw straight lines at a chosen angle, use the [Ruler tool](../ruler/). To make a grid part of the page itself, configure a [pattern background](../../background/#pattern-layers).
+Ruudukko helpottaa piirtämistä piirtoalueella. Piirrä suoria viivoja valitussa kulmassa [viivaimen](../ruler/) avulla. Jos haluat ruudukon osaksi sivua, määritä [kuviotausta](../../background/#pattern-layers).
 
 ## Asetukset
 
-|            Ominaisuus |            Oletus           | Kuvaus                                                                                                 |
-| --------------------: | :-------------------------: | :----------------------------------------------------------------------------------------------------- |
-|                  Koko | (20, 20) | The size of the grid cells on the x and y axis.                                        |
-|                Offset |  (0, 0)  | The offset of the grid on the x and y axis.                                            |
-|                  Väri |            Musta            | The color of the grid.                                                                 |
-|                  Alfa |             255             | The opacity of the grid lines.                                                         |
-|        Aivojen leveys |              1              | The width of the grid lines.                                                           |
-| Lähennys riippuvainen |           epätosi           | Changes the grid cell spacing and snapping behavior relative to the zoom level.        |
-|         Asema riippuu |           epätosi           | Makes the grid depend on the canvas position instead of staying fixed on the viewport. |
+|           Ominaisuus |            Oletus           | Kuvaus                                                                                      |
+| -------------------: | :-------------------------: | :------------------------------------------------------------------------------------------ |
+|                 Koko | (20, 20) | Ruudukon solujen koko x- ja y-akselilla.                                    |
+|             Siirtymä |  (0, 0)  | Ruudukon siirtymä x- ja y-akselilla.                                        |
+|                 Väri |            Musta            | Ruudukon väri.                                                              |
+|                 Alfa |             255             | Ruudukon viivojen peittävyys.                                               |
+|        Viivan leveys |              1              | Ruudukon viivojen leveys.                                                   |
+| Riippuu zoomauksesta |            false            | Muuttaa ruudukon välistystä ja siihen kohdistamista zoomaustason mukaan.    |
+|  Riippuu sijainnista |            false            | Ruudukko seuraa piirtoaluetta sen sijaan, että se pysyisi kiinni näkymässä. |

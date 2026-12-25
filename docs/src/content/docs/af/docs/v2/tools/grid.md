@@ -1,27 +1,27 @@
 ---
-title: Grid tool
+title: Rooster
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 Wisselbare hulpmiddel]
 
-This is a special tool.
-It can't be selected and will run the action immediately when you click on it.
+Dit is ’n spesiale hulpmiddel.
+Jy kan dit nie as aktiewe gereedskap kies nie. Die aksie word onmiddellik uitgevoer wanneer jy daarop klik.
 
 :::
 
-With this tool you can show a grid over the canvas.
-Inputs get snapped to the grid.
+Met hierdie hulpmiddel kan jy ’n rooster oor die doek wys.
+Invoer word aan die rooster vasgeheg.
 
-The grid is a canvas aid. To draw straight lines at a chosen angle, use the [Ruler tool](../ruler/). To make a grid part of the page itself, configure a [pattern background](../../background/#pattern-layers).
+Die rooster is ’n tekenhulp op die doek. Gebruik die [liniaal](../ruler/) om reguit lyne teen ’n bepaalde hoek te trek. Stel ’n [patroonagtergrond](../../background/#pattern-layers) in om die rooster deel van die bladsy te maak.
 
-## Configuration
+## Opstelling
 
-|          Property |           Default           | Beskrywing                                                                                             |
-| ----------------: | :-------------------------: | :----------------------------------------------------------------------------------------------------- |
-|           Grootte | (20, 20) | The size of the grid cells on the x and y axis.                                        |
-|            Offset |  (0, 0)  | The offset of the grid on the x and y axis.                                            |
-|             Color |            Black            | The color of the grid.                                                                 |
-|              Alfa |             255             | The opacity of the grid lines.                                                         |
-|          Lynwydte |              1              | The width of the grid lines.                                                           |
-|    Zoem-afhanklik |            false            | Changes the grid cell spacing and snapping behavior relative to the zoom level.        |
-| Posisie-afhanklik |            false            | Makes the grid depend on the canvas position instead of staying fixed on the viewport. |
+|          Eienskap |           Verstek           | Beskrywing                                                                                |
+| ----------------: | :-------------------------: | :---------------------------------------------------------------------------------------- |
+|           Grootte | (20, 20) | Die grootte van die roosterselle langs die x- en y-as.                    |
+|       Verskuiwing |  (0, 0)  | Die verskuiwing van die rooster langs die x- en y-as.                     |
+|             Kleur |            Swart            | Die kleur van die rooster.                                                |
+|              Alfa |             255             | Die ondeursigtigheid van die roosterlyne.                                 |
+|          Lynwydte |              1              | Die breedte van die roosterlyne.                                          |
+|    Zoem-afhanklik |            false            | Pas die afstand tussen roosterlyne en die vashegting by die zoemvlak aan. |
+| Posisie-afhanklik |            false            | Die rooster beweeg saam met die doek en bly nie op die skerm vas nie.     |

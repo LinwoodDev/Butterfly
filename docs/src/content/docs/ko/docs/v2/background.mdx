@@ -11,53 +11,53 @@ import {Wrench,
 	Trash,
 	ArrowLeft,
 	ArrowRight
-	
+
 } from "@phosphor-icons/react";
 import logo from '/public/img/logo.svg';
 
-To edit the background of a page, click on the <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly button and then select <Image className="inline-icon"/> Background. On a computer, you can also use the shortcut `Ctrl+B`.
+페이지 배경을 편집하려면 <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly 버튼을 클릭한 다음 <Image className="inline-icon"/> 배경을 선택하세요. 컴퓨터에서는 `Ctrl+Shift+B` 단축키도 사용할 수 있습니다.
 
-Backgrounds can be composed of multiple background layers, which are drawn on top of each other.
+여러 배경 레이어를 겹쳐서 배경을 구성할 수 있습니다.
 
-For a pattern limited to a rectangular part of the canvas, use the [Texture tool](../tools/texture/). For patterns inside pen or shape strokes and fills, see [Paints](../paints/).
+캔버스의 사각형 영역에만 패턴을 적용하려면 [질감 도구](../tools/texture/)를 사용하세요. 펜이나 도형의 획과 채우기에 패턴을 적용하는 방법은 [페인트](../paints/)를 참고하세요.
 
-## Configuring Background Layers
+## 배경 레이어 설정
 
-On the Background screen, the first set of tabs shows the layers of the background.
+배경 화면의 첫 번째 탭 그룹에는 배경 레이어가 표시됩니다.
 
-To add a new layer, use the <Plus className="inline-icon"/> button.
+새 레이어를 추가하려면 <Plus className="inline-icon"/> 버튼을 누르세요.
 
-To delete the selected layer, use the <Trash className="inline-icon"/> button.
+선택한 레이어를 삭제하려면 <Trash className="inline-icon"/> 버튼을 누르세요.
 
-To reorder the layers, use the <ArrowLeft className="inline-icon"/> and <ArrowRight className="inline-icon"/> buttons. Layers are drawn from left to right, so layers on the right will appear on top of layers on the left.
+레이어 순서를 변경하려면 <ArrowLeft className="inline-icon"/> 및 <ArrowRight className="inline-icon"/> 버튼을 사용하세요. 레이어는 왼쪽부터 오른쪽 순으로 그려지므로 오른쪽 레이어가 왼쪽 레이어 위에 표시됩니다.
 
-## Background Layer Types
+## 배경 레이어 유형
 
-There are two types of background layers: Patterns and Images/SVGs.
+배경 레이어의 종류는 패턴과 이미지/SVG 두 가지입니다.
 
-### Pattern Layers \{#pattern-layers\}
+### 패턴 레이어 \{#pattern-layers\}
 
-There are many different pattern templates available that you can choose from. After selecting a pattern template, you can configure the following:
+여러 패턴 템플릿 중에서 원하는 것을 고를 수 있습니다. 패턴 템플릿을 선택한 후 다음 항목을 설정할 수 있습니다.
 
 #### 배경
 
-- Color - The color of the background of the pattern.
-- Alpha - The alpha/opacity of the background of the pattern.
+- 색상 - 패턴의 배경색입니다.
+- 알파 - 패턴 배경의 알파값(불투명도)입니다.
 
-#### Horizontal / Vertical
+#### 가로 / 세로
 
-These sections allow you to configure the appearance of grid lines.
+이 섹션에서는 격자선의 모양을 설정할 수 있습니다.
 
-- Color - The color of the grid lines.
-- Alpha - The alpha/opacity of the grid lines.
-- Width - The distance between grid lines.
-- Count - The number of grid lines in a group. To prevent grouping, use `1`.
-- Space - The distance between each group of grid lines.
-- Stroke Width - The thickness/weight of the grid lines.
+- 색상 - 격자선의 색상입니다.
+- 알파 - 격자선의 알파값(불투명도)입니다.
+- 너비 - 격자선 사이의 거리입니다.
+- 개수 - 한 그룹에 포함된 격자선 수입니다. 선을 그룹으로 묶지 않으려면 `1`을 사용하세요.
+- 간격 - 격자선 그룹 사이의 거리입니다.
+- 선 굵기 - 격자선의 굵기입니다.
 
-For example, to create sheet music staffs, you can use the following configuration:
+예를 들어 악보용 오선을 만들려면 다음과 같이 설정하세요.
 `Width: 40`, `Count: 5`, `Space: 80`
 
-### Image & SVG Layers
+### 이미지 및 SVG 레이어
 
-These background layer types allow you to upload an image and use it as background for the page. Images will be tiled on the canvas, and you can configure the scale of the image to make the tiles larger or smaller. To place an image as a movable canvas element instead, see [Importing](../importing/).
+이 유형의 배경 레이어에서는 이미지를 업로드하여 페이지 배경으로 사용할 수 있습니다. 이미지는 캔버스에 타일처럼 반복해서 표시되며 이미지 배율을 조정하여 타일을 키우거나 줄일 수 있습니다. 이미지를 캔버스에서 이동할 수 있는 요소로 배치하려면 [가져오기](../importing/)를 참고하세요.

@@ -1,5 +1,5 @@
 ---
-title: Pre-1.0 Versionen
+title: Versionen vor 1.0
 ---
 
 Diese Versionen werden nicht mehr unterstützt.

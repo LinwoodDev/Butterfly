@@ -1,69 +1,64 @@
 ---
-title: Frequently Asked Questions
+title: 常見問題
 ---
 
-Here are some frequently asked questions.
+以下是一些常見問題。
 
-## Web
+## 網頁版
 
-### How do I install the web version?
+### 如何安裝網頁版？
 
-You can install the web version by clicking on the install button in the title bar.
-After that you can use this app offline.
+按一下標題列的安裝按鈕即可安裝網頁版。安裝後即可離線使用。
 
-### Butterfly does not load on Brave
+### Butterfly 無法在 Brave 中載入
 
-Brave Users who have set the 'Block Fingerprinting' Shield setting to Aggressive, need to change it to 'Standard' or just plain 'Block Fingerprinting'.
-Click on the shield icon in the address bar to change the setting.
-Try updating your browser to the latest version.
+如果您在 Brave 防護設定中將「封鎖數位指紋追蹤」設為「積極」，請改為「標準」或一般的「封鎖數位指紋追蹤」。按一下網址列中的盾牌圖示即可變更設定。請嘗試將瀏覽器更新至最新版本。
 
-## 手機
+## 行動裝置
 
-### S-Pen won't be recognized
+### 無法辨識 S Pen
 
 > [#270](https://github.com/LinwoodDev/Butterfly/issues/270)
 
-See [Stylus support](/docs/v2/stylus-support/) for current behavior and workarounds.
+目前的運作方式和替代方案請參閱[觸控筆支援](/docs/v2/stylus-support/)。
 
-I'm using the input provided by the flutter framework.
-This is the issue to track it: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846).
+我使用的是 Flutter 框架提供的輸入功能。您可以在 [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846) 追蹤進度。
 
-### Butterfly is slow
+### Butterfly 執行緩慢
 
-Butterfly is optimized every update, but sometimes the problem could be from your device.
+Butterfly 每次更新都會進行最佳化，但有時問題可能出在裝置上。
 
-1. First, turn off your device's power saver mode.
-2. Then, set your screen refresh rate to its highest available (if supported by your device)
+1. 首先，關閉裝置的省電模式。
+2. 接著，若裝置支援，請將螢幕更新率調至最高。
 
-This allows Butterfly to refresh faster and feel more responsive.
+這能讓 Butterfly 更快更新畫面，操作反應更靈敏。
 
-If these steps dont help, please dont hesitate to complain in Matrix (recommended), Discord, or in Github.
+若以上步驟無效，歡迎在 Matrix（建議）、Discord 或 GitHub 回報問題。
 
-### Butterfly restarts in the background
+### Butterfly 在背景重新啟動
 
-Disable battery optimization for Butterfly.  
-Battery optimizations prevent apps from running normally in the background to save power.
+關閉 Butterfly 的電池最佳化。
+為了省電，電池最佳化會限制應用程式在背景正常執行。
 
-Samsung, among other brands, usually put heavy battery restrictions on apps that crash frequently or overheat the device.
+三星等品牌通常會嚴格限制經常當機或導致裝置過熱的應用程式耗電。
 
-If you dont know how to disable battery optimization for Butterfly, this website may help: [Dont kill my app!](https://dontkillmyapp.com/)
+若要瞭解如何為 Butterfly 關閉電池最佳化，請參閱 [Don’t kill my app!](https://dontkillmyapp.com/)。
 
-### iOS support
+### iOS 支援
 
 > [#244](https://github.com/LinwoodDev/Butterfly/issues/244)
 
-Butterfly is available on iOS as preview. Click [here](https://butterfly.linwood.dev/downloads/ios) to download it. See [here](https://github.com/LinwoodDev/Butterfly/issues/244#issuecomment-1935460878) why it's not available on the App Store.
+Butterfly 已推出 iOS 預覽版。按[這裡](https://butterfly.linwood.dev/downloads/ios)下載。請參閱[這裡](https://github.com/LinwoodDev/Butterfly/issues/244#issuecomment-1935460878)，瞭解為何尚未在 App Store 上架。
 
 ## 電腦
 
-### Stylus input are not recognized
+### 無法辨識觸控筆輸入
 
 > [#238](https://github.com/LinwoodDev/Butterfly/issues/238)
 
-See [Stylus support](/docs/v2/stylus-support/) for current behavior, settings, and issue links.
+目前的運作方式、設定和問題連結請參閱[觸控筆支援](/docs/v2/stylus-support/)。
 
-I'm using the input provided by the flutter framework.
-There are already issues to track it:
-Linux: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
+我使用的是 Flutter 框架提供的輸入功能。可在下列議題追蹤進度：
+Linux：[flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
 
-These issues are a bit older. The web version should work fine for now.
+這些問題已提出一段時間了。目前網頁版應可正常運作。

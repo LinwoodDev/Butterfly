@@ -2,78 +2,73 @@
 title: 協作
 ---
 
-:::caution[🧪 Experiment]
+:::caution[🧪 實驗功能]
 
-This feature is behind an experiment flag. Read more [here](/community/nightly#experiments).
-Everything in this section is subject to change.
+此功能需先啟用對應的實驗選項。詳情請參閱[這裡](/community/nightly#experiments)。本節所有內容都可能變更。
 
 :::
 
-## Introduction
+## 簡介
 
-Since the 2.0 beta version, Butterfly supports collaboration. This means that you can edit the same file with multiple people at the same time. This is useful if you want to work together on a document.
+Butterfly 從 2.0 測試版起支援協作。這表示多人可以同時編輯同一個檔案。共同編輯文件時，這項功能非常實用。
 
-## Collaboration options
+## 協作選項
 
-Open **Collaboration options** from **Settings → Behaviors**, or use the gear button when starting, joining, or viewing a collaboration session. Choose **Save as default** to use your choices in future sessions, or **Save for this session** to override them for the current connection.
+從**設定 → 行為**開啟**協作選項**，或在發起、加入或查看協作工作階段時按一下齒輪按鈕。選取**儲存為預設值**，將設定用於日後的工作階段。選取**僅為此工作階段儲存**，則只變更目前連線的設定。
 
-- **Sync toolbar** shares toolbar changes. It is off by default.
-- **Sync current page** follows page navigation. It is off by default, so participants can work on different pages. Edits still update the page on which they were made.
-- **Sync current area** follows area navigation when **Sync current page** is enabled. It is off by default.
-- **Show collaborator cursors** and **Show live previews** control the presence you see on your current page. Both are on by default. Hiding live previews can improve performance on slower devices.
+- **同步工具列**會分享工具列的變更。此選項預設關閉。
+- **同步目前頁面**可跟隨其他人切換頁面。此選項預設關閉，方便參與者在不同頁面上工作。編輯內容仍會更新至實際編輯的頁面。
+- 啟用**同步目前頁面**後，**同步目前區域**可跟隨其他人切換區域。此選項預設關閉。
+- **顯示協作者游標**和**顯示即時預覽**決定您在目前頁面上能看到哪些協作動態。兩項預設皆開啟。在效能較低的裝置上，隱藏即時預覽可提升流暢度。
 
-Toolbar, page, and area synchronization require both the sender and receiver to enable the corresponding option. Session overrides end when you stop the connection.
+若要同步工具列、頁面或區域，傳送端和接收端都必須啟用對應選項。中斷連線後，僅為本次工作階段設定的選項即失效。
 
 ## Swamp
 
-Swamp is a protocol that allows you to share your document with other people by using a remote server. This is useful if the other person is not in the same network as you. The server will just be a proxy for the connection and cannot read the data since it is all end-to-end encrypted.
+Swamp 是一種透過遠端伺服器與他人分享文件的通訊協定。當對方與您不在同一個網路時，這項功能很實用。伺服器只負責代理連線。所有資料都採用端對端加密，因此伺服器無法讀取資料。
 
-### Setup Swamp
+### 設定 Swamp
 
-Create a swamp server by visiting the [swamp website](https://swamp.linwood.dev).
-Now enter the URL of the server in the collaboration view. The URL should look like this: `wss://example.com` or `ws://example.com`. Please note that only secure connections are allowed on the web. Please also make sure that the server is reachable from the internet.
+前往 [Swamp 網站](https://swamp.linwood.dev)建立 Swamp 伺服器。接著，在協作畫面輸入伺服器網址。網址格式應為 `wss://example.com` 或 `ws://example.com`。請注意，網頁版僅允許安全連線。也請確認能從網際網路存取伺服器。
 
-Now you can just click on `Start` to start the server. With the given link you can share the document with other people. They can just enter the link in the connect dialog and click on `Connect`. This will connect them to the server and they will be able to edit the document.
+現在按一下`啟動`即可啟動伺服器。使用提供的連結即可與他人分享文件。對方只需在連線對話方塊中輸入連結並按一下`連線`。連線至伺服器後，對方即可編輯文件。
 
-Butterfly tries to join as a guest when you click **Connect** or open an invite link. If the server requires authentication, Butterfly opens a dialog for your access token.
+按一下**連線**或開啟邀請連結時，Butterfly 會嘗試以訪客身分加入。若伺服器要求驗證身分，Butterfly 會開啟對話方塊，提示您輸入存取權杖。
 
-Hosting can require a token with permission to create rooms. To require a token for hosting and allow guests to join, configure an authentication source and set `SWAMP_AUTH_REQUIRE_CONNECTION=false` and `SWAMP_AUTH_REQUIRE_CREATE=true`. See the [Swamp authentication settings](https://swamp.linwood.dev/docs/v1/setup/#authentication).
+主持工作階段可能需要具備建立房間權限的權杖。若要要求主持人提供權杖，同時允許訪客加入，請設定身分驗證來源，並設定 `SWAMP_AUTH_REQUIRE_CONNECTION=false` 和 `SWAMP_AUTH_REQUIRE_CREATE=true`。請參閱 [Swamp 身分驗證設定](https://swamp.linwood.dev/docs/v1/setup/#authentication)。
 
-Use **Remember token for this server** to keep a token in secure storage after a successful connection. Butterfly remembers hosting and joining tokens separately. To forget a token, clear the checkbox the next time you connect with it. Invite links do not include access tokens.
+勾選**記住此伺服器的權杖**，即可在成功連線後將權杖儲存至安全儲存區。 Butterfly 會分別記住主持和加入工作階段所用的權杖。若要忘記權杖，請在下次使用該權杖連線時取消勾選。邀請連結不含存取權杖。
 
 ## WebSocket
 
-Butterfly uses a WebSocket server that will be hosted on your computer. This server needs to be accessible from the internet or your local network. The client will connect to this server. The server syncs all changes and events with all clients.
+Butterfly 使用在您電腦上執行的 WebSocket 伺服器。伺服器必須能透過網際網路或區域網路存取。用戶端會連線至這台伺服器。伺服器會與所有用戶端同步全部變更和事件。
 
-### Setup the server
+### 設定伺服器
 
 :::note
 
-This server feature is not available on the web.
+網頁版不支援這項伺服器功能。
 
 :::
 
-Firstly, enable the collaboration experiment in the settings. After that, open the document you want to share. Then click on the share button in the top-left corner, to the right of the title. This will open a dialog. Click on `Start server`.
+首先，請在設定中啟用實驗性的協作功能。接著開啟要分享的文件。按一下左上角標題右側的分享按鈕。這會開啟對話方塊。按一下`啟動伺服器`。
 
-By default, the server will be hosted on all interfaces on port `28005`. You can change this in the dialog. You need to make sure that this server is accessible to the client.
-In the local network this should work out of the box. If you want to access the server from the internet, you need to forward the port in your router. You can find more information about this [here](https://en.wikipedia.org/wiki/Port_forwarding/).
+伺服器預設會在所有網路介面上監聽連接埠 `28005`。可在對話方塊中變更這項設定。請確認用戶端可以連線至伺服器。在區域網路內通常不需額外設定。若要從網際網路存取伺服器，請在路由器設定連接埠轉送。詳情請參閱[這裡](https://en.wikipedia.org/wiki/Port_forwarding/)。
 
-If you cannot forward the port, you can use a service like [ngrok](https://ngrok.com/). This will create a tunnel to your local server. This is useful if you want to share the document with other people.
+若無法轉送連接埠，可使用 [ngrok](https://ngrok.com/) 等服務。這會建立通往本機伺服器的通道。這樣方便與他人分享文件。
 
-For ngrok the command would look like this:
+以 ngrok 為例，指令如下：
 
 ```bash
 ngrok http 28005
 ```
 
-### Connect to the server
+### 連線至伺服器
 
-Now you need to connect to the server. To do this, go to the home page and click on the plus button like you would create a new document. There you will see a new menu item called `Connect`.
+接著請連線至伺服器。回到首頁，像新增文件一樣按一下加號按鈕。選單中會出現新選項`連線`。
 
-Click on this and you will see a dialog. Enter the connection URL here.
-If you are in the same network, you can use the local IP address of the computer where the server is running.
-The URL should look like this: `ws://{ip}:28005`. Replace `{ip}` with the IP address of the computer. You can find the IP address with the command `ipconfig` on Windows or `ifconfig` on Linux. On Android you can find the IP address in the Wi‑Fi settings.
+按一下此選項即可開啟對話方塊。在此輸入連線網址。若在同一個網路中，可使用執行伺服器的電腦的區域網路 IP 位址。網址格式應為 `ws://{ip}:28005`。將 `{ip}` 換成電腦的 IP 位址。在 Windows 使用 `ipconfig` 指令，在 Linux 使用 `ifconfig` 指令查詢 IP 位址。在 Android 裝置上，可在 Wi-Fi 設定中查看 IP 位址。
 
-If you are not in the same network, you need to use the public IP address of the computer. You can find this by searching for `what is my IP` in your favorite search engine. The URL should look like the one above, but with the public IP address.
+若不在同一個網路中，請使用該電腦的公用 IP 位址。在您常用的搜尋引擎中搜尋`我的 IP 位址`即可查詢。網址格式與上方相同，但請填入公用 IP 位址。
 
-If you use ngrok, the setup is a bit different. Replace the `https` with `wss` and add the port `:28005` at the end. The URL should look like this: `wss://{random}:28005`. Replace the random part with the part that ngrok gives you.
+使用 ngrok 時，設定略有不同。將 `https` 改為 `wss`，並在結尾加上連接埠 `:28005`。網址格式應為 `wss://{random}:28005`。將隨機部分換成 ngrok 提供的值。

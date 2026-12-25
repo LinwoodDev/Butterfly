@@ -1,42 +1,42 @@
 ---
-title: Stylus stöd
+title: Stöd för digital penna
 ---
 
-This page collects the current stylus-input behavior in Butterfly.
+Här beskriver vi hur inmatning med digital penna fungerar i Butterfly i dag.
 
-## Supported platforms
+## Plattformar som stöds
 
-- **Android / mobile:** Stylus input works best and is the main supported path today.
-- **Desktop (Linux):** Stylus input is currently limited by Flutter input support.
-- **Web:** Often a good fallback when desktop stylus behavior is inconsistent.
+- **Android/mobil:** Här fungerar penninmatning bäst och har mest stöd i dag.
+- **Dator (Linux):** Penninmatningen begränsas för närvarande av inmatningsstödet i Flutter.
+- **Webb:** Ofta ett bra alternativ när pennan fungerar ojämnt i datorappen.
 
-## Stylus-related settings
+## Inställningar för digital penna
 
-You can find stylus-related options in **Settings → Input → Stylus**:
+Du hittar alternativen för digital penna under **Inställningar → Inmatningsenheter → Digital penna**:
 
-See [Settings](../settings/#inputs-and-view) for the other input and view controls.
+Se [Inställningar](../settings/#inputs-and-view) för övriga inmatnings- och visningsalternativ.
 
-- **Stylus-only input** (changed in 2.5): helps avoid accidental finger/touch drawing when using a stylus.
-- **Stylus-only toggle on stylus detection:** when a stylus is detected, a quick Stylus-only toggle is activated; you can still disable it in **Settings → Input → Stylus**.
-- **Ignore pressure:** useful when pressure data is unreliable. This is set to help with cases where Firefox reports incorrect pressure on first input.
-- **Input test:** lets you verify what pointer/stylus events your device is currently reporting.
+- **Endast penninmatning** (ändrat i 2.5): Hjälper dig att undvika oavsiktliga streck från fingrar eller annan beröring när du använder pennan.
+- **Reglage för enbart penninmatning när en penna upptäcks:** När en digital penna upptäcks aktiveras ett snabbreglage för enbart penninmatning. Du kan stänga av det under **Inställningar → Inmatningsenheter → Digital penna**.
+- **Ignorera tryck:** Användbart om tryckvärdena är opålitliga. Inställningen hjälper till när Firefox rapporterar fel tryck vid den första inmatningen.
+- **Pekartest:** Kontrollera vilka pekar- och pennhändelser enheten rapporterar just nu.
 
-## Stylus shortcuts and pointer test
+## Genvägar för digital penna och pekartest
 
-Butterfly supports stylus shortcuts (button mappings can vary by device/OS). If shortcuts do not behave as expected, open **Input test** first and check button values:
+Butterfly stöder genvägar för digital penna. Knappkopplingarna kan variera mellan enheter och operativsystem. Om genvägarna inte fungerar som väntat öppnar du först **Pekartest** och kontrollerar knappvärdena:
 
-You can assign the buttons to [tool activators and document actions](../shortcuts/#tool-activators).
+Du kan koppla knapparna till [verktygsaktiveringar och dokumentåtgärder](../shortcuts/#tool-activators).
 
-- **Primary button** commonly appears as `10` (`2`)
-- **Secondary button** commonly appears as `100` (`4`) or `100000` (`32`)
+- **Primär knapp** visas oftast som `10` (`2`)
+- **Sekundär knapp** visas oftast som `100` (`4`) eller `100000` (`32`)
 
-These values are bit mappings from pointer button flags.
+Värdena motsvarar bitarna i pekarens knappflaggor.
 
-## Known framework limitations
+## Kända begränsningar i ramverket
 
-Some stylus issues come from Flutter input handling rather than Butterfly directly.
+Vissa problem med digitala pennor beror på hur Flutter hanterar inmatning och ligger utanför Butterfly.
 
-- Android S-Pen tracking issue: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846)
-- Linux stylus issue: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
+- Ärende om S Pen i Android: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846)
+- Ärende om digital penna i Linux: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
 
-If your setup is affected, please still report it in Butterfly issues with your platform, device model, and app version.
+Om du är drabbad får du gärna rapportera det även i Butterflys ärendehanterare och ange plattform, enhetsmodell och appversion.

@@ -1,59 +1,59 @@
 ---
-title: Paints
+title: Pintures
 ---
 
-Paint controls how a stroke or fill appears. The [Pen](../tools/pen/), [Shape](../tools/shape/), and [Polygon](../tools/polygon/) tools offer paint settings for their stroke and, where applicable, their fill. Open the tool's properties and choose Solid color, Gradient, Image, or SVG in the paint control.
+La pintura determina l’aspecte d’un traç o farciment. Les eines [Bolígraf](../tools/pen/), [Forma](../tools/shape/) i [Polígon](../tools/polygon/) ofereixen ajustos de pintura per al traç i, si escau, per al farciment. Obre les propietats de l’eina i tria Color llis, Degradat, Imatge o SVG al control de pintura.
 
-## Solid color {#solid-color}
+## Color uniforme {#solid-color}
 
-Use one color throughout the stroke or fill. Select it with the [color picker](../colors/). A transparent solid color is the initial fill for tools that can enclose an area.
+Fes servir un sol color per a tot el traç o farciment. Tria’l amb el [selector de colors](../colors/). El farciment inicial de les eines que permeten tancar una àrea és un color llis transparent.
 
-| Property | Default                                  | Descripció                                                                                              |
-| -------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| Color    | Black for strokes; transparent for fills | Color of the painted region.                                                            |
-| Alfa     | 255 for strokes; 0 for fills             | Opacity from transparent (`0`) to opaque (`255`). |
-| Blur     | 0                                        | Softens the edge of the painted region.                                                 |
+| Propietat     | Per defecte                                           | Descripció                                                                                                   |
+| ------------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Color         | Negre per als traços i transparent per als farciments | Color de la regió pintada.                                                                   |
+| Alfa          | 255 per als traços i 0 per als farciments             | Opacitat des de transparent (`0`) fins a opac (`255`). |
+| Desenfocament | 0                                                     | Suavitza la vora de la regió pintada.                                                        |
 
-## Gradient
+## Degradat
 
-Blend between color stops using a linear or radial layout. When you switch an existing paint to a gradient, its first stop uses the current color and alpha. The overall **Alpha** slider changes the alpha of every stop; you can also edit stops individually.
+Combina els colors de les parades amb una disposició lineal o radial. Quan canvies una pintura existent per un degradat, la primera parada adopta el color i el valor alfa actuals. El control lliscant general **Alfa** canvia el valor alfa de totes les parades. També pots editar cada parada per separat.
 
-| Property    | Default                                                               | Descripció                                                                                                                      |
-| ----------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Color stops | Black at `0`; white at `1`                                            | Each stop has an offset, color, and alpha value. The offset determines where the color appears. |
-| Alfa        | 255 for a new opaque stroke; 0 when converted from a transparent fill | Changes the opacity of all stops, from `0` to `255`.                                                            |
-| Blur        | `0`                                                                   | Softens the painted edge.                                                                                       |
+| Propietat      | Per defecte                                                          | Descripció                                                                                                                               |
+| -------------- | -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Punts de color | Negre a `0` i blanc a `1`                                            | Cada parada té un desplaçament, un color i un valor alfa. El desplaçament determina on apareix el color. |
+| Alfa           | 255 per a un traç opac nou i 0 en convertir un farciment transparent | Canvia l’opacitat de totes les parades, de `0` a `255`.                                                                  |
+| Desenfocament  | `0`                                                                  | Suavitza la vora pintada.                                                                                                |
 
-### Linear gradient
+### Degradat lineal
 
-The start and end positions define the gradient axis. Coordinates are relative to the painted element: `(0, 0)` is its top left and `(1, 1)` its bottom right.
+Les posicions inicial i final defineixen l’eix del degradat. Les coordenades són relatives a l’element pintat: `(0, 0)` és la cantonada superior esquerra i `(1, 1)` la inferior dreta.
 
-| Property | Default  | Descripció                                  |
-| -------- | -------- | ------------------------------------------- |
-| Inicia   | `(0, 0)` | Start of the gradient axis. |
-| End      | `(1, 0)` | End of the gradient axis.   |
+| Propietat | Per defecte | Descripció                                   |
+| --------- | ----------- | -------------------------------------------- |
+| Inicia    | `(0, 0)`    | Inici de l’eix del degradat. |
+| Final     | `(1, 0)`    | Final de l’eix del degradat. |
 
-### Radial gradient
+### Degradat radial
 
-A radial gradient spreads from an inner point toward an outer circle. Positions are relative to the painted element; radii are relative to half the diagonal of its bounds.
+Un degradat radial s’estén des d’un punt interior cap a un cercle exterior. Les posicions són relatives a l’element pintat i els radis a la meitat de la diagonal del rectangle que el delimita.
 
-| Property     | Default              | Descripció                                                                    |
-| ------------ | -------------------- | ----------------------------------------------------------------------------- |
-| Centre       | `(0.5, 0.5)`         | Center of the outer circle, relative to the element bounds.   |
-| Radius       | `0.5`                | Radius of the outer circle.                                   |
-| Focal point  | Off; uses the center | Enable to move the inner starting point away from the center. |
-| Focal radius | `0`                  | Radius of the inner circle when the focal point is enabled.   |
+| Propietat  | Per defecte                        | Descripció                                                                             |
+| ---------- | ---------------------------------- | -------------------------------------------------------------------------------------- |
+| Centre     | `(0.5, 0.5)`                       | Centre del cercle exterior respecte dels límits de l’element.          |
+| Radi       | `0.5`                              | Radi del cercle exterior.                                              |
+| Punt focal | Desactivat, es fa servir el centre | Activa aquesta opció per allunyar del centre el punt d’inici interior. |
+| Radi focal | `0`                                | Radi del cercle interior quan el punt focal està activat.              |
 
-## Image and SVG paint
+## Pintura amb imatges i SVG
 
-Use an imported raster image or SVG as the paint source. Select **Image** or **SVG**, then use **Import** in the paint controls to choose a file. The source is stored with the document.
+Fes servir una imatge de mapa de bits o un SVG importat com a font de pintura. Selecciona **Imatge** o **SVG** i fes servir **Importa** als controls de pintura per triar un fitxer. La font es desa amb el document.
 
-| Property | Default | Descripció                                                                                     |
-| -------- | ------- | ---------------------------------------------------------------------------------------------- |
-| Font     | Cap     | Image or SVG to use in the painted region.                                     |
-| Tint     | White   | Color filter. White at full alpha preserves the source colors. |
-| Alfa     | 255     | Opacity of the tinted source, from `0` to `255`.                               |
-| Escala   | `0.25`  | Size of the source pattern in the painted region.                              |
-| Blur     | `0`     | Softens the painted edge.                                                      |
+| Propietat     | Per defecte | Descripció                                                                                                       |
+| ------------- | ----------- | ---------------------------------------------------------------------------------------------------------------- |
+| Font          | Cap         | Imatge o SVG que es farà servir a la regió pintada.                                              |
+| Tonalitat     | Blanc       | Filtre de color. El blanc amb el valor alfa màxim conserva els colors originals. |
+| Alfa          | 255         | Opacitat de la font tenyida, de `0` a `255`.                                                     |
+| Escala        | `0.25`      | Mida del patró d’origen a la regió pintada.                                                      |
+| Desenfocament | `0`         | Suavitza la vora pintada.                                                                        |
 
-To place an image or SVG as a separate canvas element, see [Importing](../importing/). To cover a rectangular area with a ruled or dotted pattern, use the [Texture tool](../tools/texture/). Page-wide patterns are configured under [Background](../background/).
+Per col·locar una imatge o un SVG com a element independent del llenç, consulta [Importació](../importing/). Per cobrir una regió rectangular amb un patró de línies o punts, fes servir l’[eina Textura](../tools/texture/). Els patrons de tota la pàgina es configuren a [Fons](../background/).

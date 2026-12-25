@@ -1,27 +1,26 @@
 ---
-title: Shape tool
+title: 図形ツール
 ---
 
-Use this tool to draw shapes on the paper.
-You can draw rectangles, triangles, circles, lines, and other shapes.
+このツールで用紙に図形を描けます。長方形、三角形、円、直線などの図形を描けます。
 
-Use `ctrl` to have the same height and width and `shift` to draw from the center.
+`ctrl` を押しながら描くと縦と横が同じ長さになり、`shift` を押しながら描くと中心から描けます。
 
 ## 設定
 
-|            属性 |                     デフォルト                    | 説明                                                                                                           |
-| ------------: | :------------------------------------------: | :----------------------------------------------------------------------------------------------------------- |
-|          中央揃え |                     false                    | Draws the shape from the center instead of from the corner.                                  |
-|            制約 |                     false                    | Applies the shape's size or aspect ratio constraint while drawing.                           |
-|         Width |                       0                      | 領域の固定幅。 0に設定すると、幅が自動的に計算されます。                                                                                |
-|            高さ |                       0                      | 領域の固定高さ。 0に設定すると、高さが自動的に計算されます。                                                                              |
-|        アスペクト比 |                       0                      | 領域の固定アスペクト比。 0 に設定すると、アスペクト比は自動的に計算されます。 An aspect ratio is defined as width / height.       |
-|       ストロークの幅 |                       5                      | ストロークの幅                                                                                                      |
-|    ストロークのスタイル |                     Solid                    | The style of the stroke. Other styles can use dash and gap lengths.          |
-|       ダッシュの長さ |                       1                      | The length of the dash when using a non-solid stroke style                                                   |
-|       ギャップの長さ |                       1                      | The length of the gap when using a non-solid stroke style                                                    |
-|             色 |    Solid Color (Black)    | [Paint](../../paints/) used for the shape outline.                                           |
-|            形状 |                      矩形                      | The shape that will be drawn. Available shapes are Rectangle, Triangle, Circle and Line      |
-| Corner radius |                  0, 0, 0, 0                  | The radius of the corners when shape is Rectangle                                                            |
-|         塗りつぶし | Solid Color (Transparent) | [Paint](../../paints/) used inside the shape. Not available for Line shapes. |
-|      ズームに依存する |                     false                    | これにより、ズームレベルに基づいてストローク幅が変更されます。                                                                              |
+|         属性 |    デフォルト   | 説明                                                       |
+| ---------: | :--------: | :------------------------------------------------------- |
+|       中央揃え |    false   | 図形を角からではなく中心から描きます。                                      |
+|         制約 |    false   | 描画時に図形のサイズや縦横比の制約を適用します。                                 |
+|          幅 |      0     | 領域の固定幅。 0に設定すると、幅が自動的に計算されます。                            |
+|         高さ |      0     | 領域の固定高さ。 0に設定すると、高さが自動的に計算されます。                          |
+|     アスペクト比 |      0     | 領域の固定アスペクト比。 0 に設定すると、アスペクト比は自動的に計算されます。縦横比は幅を高さで割った値です。 |
+|    ストロークの幅 |      5     | ストロークの幅                                                  |
+| ストロークのスタイル |     単色     | 線のスタイルです。実線以外のスタイルでは、破線の長さと間隔を設定できます。                    |
+|    ダッシュの長さ |      1     | 実線以外のスタイルで使う破線の長さ                                        |
+|    ギャップの長さ |      1     | 実線以外のスタイルで使う破線の間隔                                        |
+|          色 |    単色（黒）   | 図形の輪郭に使用する[ペイント](../../paints/)です。                       |
+|         形状 |     矩形     | 描画する図形です。長方形、三角形、円、直線から選べます。                             |
+|       角の半径 | 0, 0, 0, 0 | 長方形の角の丸みを設定する半径                                          |
+|      塗りつぶし |   単色（透明）   | 図形の内側に使用する[ペイント](../../paints/)です。直線では使用できません。           |
+|   ズームに依存する |    false   | これにより、ズームレベルに基づいてストローク幅が変更されます。                          |

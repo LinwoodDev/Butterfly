@@ -2,16 +2,16 @@
 title: Titik arah
 ---
 
-With waypoints, you can save important locations in your notes and quickly navigate between them.
+Dengan titik arah, Anda dapat menyimpan lokasi penting dalam catatan dan berpindah di antaranya dengan cepat.
 
-Open the Waypoints dialog by clicking on the Butterfly button and selecting Waypoints, or by selecting the Waypoints icon in the Navigation Rail if it is enabled.
+Buka dialog Titik arah dengan mengeklik tombol Butterfly dan memilih Titik arah, atau pilih ikon Titik arah di rel navigasi jika aktif.
 
-For a precise camera position or zoom before saving a waypoint, use [Utilities → Camera](../utilities/#camera).
+Untuk mengatur posisi atau zum kamera dengan tepat sebelum menyimpan titik arah, gunakan [Utilitas → Kamera](../utilities/#camera).
 
-To create a waypoint, move to the position on the canvas where you would like to place the waypoint, open the Waypoints dialog, and select Create. If Scale is checked, the canvas's current zoom amount will be saved in the waypoint, and the canvas will return to that same zoom amount whenever you navigate to the waypoint.
+Untuk membuat titik arah, pindah ke posisi yang diinginkan di kanvas, buka dialog Titik arah, lalu pilih Buat. Jika Skala dicentang, tingkat zum kanvas saat ini disimpan di titik arah dan diterapkan lagi setiap kali Anda beralih ke titik arah itu.
 
-To replace/overwrite an existing waypoint, move to a new position on the canvas, open the Waypoints dialog, and select Replace.
+Untuk menimpa titik arah yang ada, pindah ke posisi baru di kanvas, buka dialog Titik arah, lalu pilih Ganti.
 
-## The Origin waypoint
+## Titik arah asal
 
-The Origin waypoint is a special waypoint that defines the default position and scale when a document is opened. To change the default position or zoom, simply select Replace on the Origin waypoint.
+Titik arah Asal adalah titik khusus yang menentukan posisi dan skala bawaan saat dokumen dibuka. Untuk mengubah posisi atau zum bawaan, cukup pilih Ganti pada titik arah Asal.

@@ -1,35 +1,35 @@
 ---
-title: Table tool
+title: Táblázat
 ---
 
-Use the Table tool to add a grid of cells to the canvas. Add it from **Add → Surfaces**, select it, then tap or click an empty spot to create a table. The default table has three rows and three columns. Its initial size follows the row and column count unless you set a fixed width or height in the tool properties.
+A Táblázat eszközzel cellákból álló rácsot adhat a vászonhoz. Adja hozzá a **Hozzáadás → Felületek** menüből, válassza ki, majd egy táblázat létrehozásához koppintson vagy kattintson egy üres helyre. Az alapértelmezett táblázat három sorból és három oszlopból áll. Kezdeti mérete a sorok és oszlopok számától függ, hacsak nem ad meg rögzített szélességet vagy magasságot az eszköz tulajdonságainál.
 
-## Configure the tool
+## Az eszköz beállítása
 
-Select the Table tool again to open its properties. You can set the number of rows and columns, width and height, border color, stroke width and style, fill color, and whether its appearance depends on zoom. Use the [color picker](../../colors/) for border and fill colors. These settings apply to tables you create with that tool.
+A tulajdonságok megnyitásához válassza ki újra a Táblázat eszközt. Beállíthatja a sorok és oszlopok számát, a szélességet, a magasságot, a szegély színét, a vonalvastagságot és -stílust, a kitöltőszínt, valamint hogy a megjelenés függjön-e a nagyítástól. A szegély- és kitöltőszínekhez használja a [színválasztót](../../colors/). Ezek a beállítások az adott eszközzel létrehozott táblázatokra vonatkoznak.
 
-## Edit an existing table
+## Meglévő táblázat szerkesztése
 
-- Select a cell with the Table tool. Drag across cells to select a range.
-- Open a cell's context menu to insert a row above or below it, insert a column before or after it, or delete its row or column. A table must retain at least one row and one column.
-- Open **Properties** from the context menu to change the selected cell's fill, borders, row height, or column width. Changes to row height and column width affect the corresponding row or column.
-- Select a border line to edit the full line. Select the same line again to target one border segment. Open **Properties** to change its color, width, or stroke style.
-- Drag an internal border to resize adjacent rows or columns.
+- Jelöljön ki egy cellát a Táblázat eszközzel. Tartomány kijelöléséhez húzza végig a mutatót a cellákon.
+- Egy cella helyi menüjében sort szúrhat be fölé vagy alá, oszlopot elé vagy mögé, illetve törölheti a cella sorát vagy oszlopát. A táblázatban legalább egy sornak és egy oszlopnak meg kell maradnia.
+- A helyi menü **Tulajdonságok** pontjában módosíthatja a kijelölt cella kitöltését, szegélyeit, sormagasságát vagy oszlopszélességét. A sormagasság és az oszlopszélesség módosítása a teljes érintett sort vagy oszlopot érinti.
+- A teljes szegélyvonal szerkesztéséhez jelölje ki a vonalat. Ugyanazt a vonalat újra kiválasztva egyetlen szegélyszakaszt jelölhet ki. A színt, vastagságot vagy vonalstílust a **Tulajdonságok** között módosíthatja.
+- A szomszédos sorok vagy oszlopok átméretezéséhez húzza el a belső szegélyt.
 
-To change the whole table, select the table element and use its properties to change the row and column counts, border, and fill. Use the [Select tool](../select/) for moving or arranging the table with other canvas elements.
+A teljes táblázat módosításához jelölje ki a táblázatelemet, majd a tulajdonságainál állítsa be a sorok és oszlopok számát, a szegélyt és a kitöltést. A táblázat mozgatásához vagy a többi vászonelemmel együtt való elrendezéséhez használja a [Kijelölés eszközt](../select/).
 
-The Table tool creates a visual grid. It does not provide spreadsheet formulas or text editing inside cells; add [labels](../label/) separately if you need text over a table.
+A Táblázat eszköz vizuális rácsot hoz létre. A cellákban nem használhat táblázatkezelő képleteket és nem szerkeszthet szöveget. Ha szöveget szeretne a táblázatra helyezni, adjon hozzá külön [címkéket](../label/).
 
-## Configuration
+## Beállítások
 
-These settings apply to new tables. Select an existing table to edit that element's properties.
+Ezek a beállítások az új táblázatokra vonatkoznak. Meglévő táblázat tulajdonságainak szerkesztéséhez jelölje ki a táblázatot.
 
-| Property            | Default               | Leírás                                                                                                                              |
-| ------------------- | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Rows                | 3                     | Initial number of rows.                                                                                             |
-| Columns             | 3                     | Initial number of columns.                                                                                          |
-| Szélesség           | 0                     | Fixed table width; `0` uses the default width based on the columns.                                                 |
-| Magasság            | 0                     | Fixed table height; `0` uses the default height based on the rows.                                                  |
-| Border              | Black, solid, width 1 | Color, width, and stroke style of table borders. Non-solid styles also expose dash and gap lengths. |
-| Kitöltés            | Transparent           | Table background color and alpha.                                                                                   |
-| Függőleges nagyítás | Off                   | Changes table creation size based on the zoom level.                                                                |
+| Tulajdonság   | Alapértelmezett                   | Leírás                                                                                                                                                               |
+| ------------- | --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Sorok         | 3                                 | A sorok kezdeti száma.                                                                                                                               |
+| Oszlopok      | 3                                 | Az oszlopok kezdeti száma.                                                                                                                           |
+| Szélesség     | 0                                 | Rögzített táblázatszélesség. A `0` az oszlopok alapján számított alapértelmezett szélességet használja.                              |
+| Magasság      | 0                                 | Rögzített táblázatmagasság. A `0` a sorok alapján számított alapértelmezett magasságot használja.                                    |
+| Szegély       | Fekete, folytonos, 1-es vastagság | A táblázat szegélyeinek színe, vastagsága és vonalstílusa. Nem folytonos stílusoknál a szakaszok és a hézagok hossza is beállítható. |
+| Kitöltés      | Átlátszó                          | A táblázat háttérszíne és alfaértéke.                                                                                                                |
+| Nagyításfüggő | Ki                                | A nagyítás mértéke alapján módosítja a létrejövő táblázat méretét.                                                                                   |

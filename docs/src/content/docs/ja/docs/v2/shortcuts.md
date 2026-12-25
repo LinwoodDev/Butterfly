@@ -2,210 +2,204 @@
 title: ショートカット
 ---
 
-Shortcuts are a way to map specific inputs to an action that influences the editor.
+ショートカットを使うと、特定の入力にエディターの操作を割り当てられます。
 
-## Configure shortcuts {#configure}
+## ショートカットの設定 {#configure}
 
-To begin, go to `Settings` → `Inputs` and then select the input method you want to configure, such
-as `Mouse`, `Touch`, `Keyboard` or `Stylus`. You will be presented with a list of configurable inputs
-and the actions they are currently mapped to.
+まず `Settings` → `Inputs` を開き、`Mouse`、`Touch`、`Keyboard`、`Stylus` など、設定したい入力方法を選びます。設定可能な入力と、現在それぞれに割り当てられている操作の一覧が表示されます。
 
-These actions are divided into [tool activators](#tool-activators)
-and [document actions](#document-actions).
+操作は[ツールの起動](#tool-activators)と[ドキュメント操作](#document-actions)に分かれています。
 
-**Note:** Assigning a double- or triple-tap shortcut buffers normal pointer input
-for the corresponding mouse button, touch input, or stylus input. A short single
-tap is released after a 500 ms wait following release. Moving more than 18 logical
-pixels from the initial position releases the buffered input immediately, so
-drawing does not have to wait for the tap timeout. Set both shortcuts for that
-input to `None` to remove this buffering. Keyboard hold shortcuts and two- or
-three-finger tap shortcuts do not enable it.
+**注意**　ダブルタップまたはトリプルタップにショートカットを割り当てると、該当するマウスボタン、タッチ、スタイラスペンの通常のポインター入力が一時的に保留されます。短いシングルタップは、指やボタンを離してから 500 ミリ秒後に処理されます。最初の位置から 18 論理ピクセルを超えて移動すると、保留中の入力がすぐに処理されるため、描画時にタップ判定の終了を待つ必要はありません。この保留を解除するには、該当する入力の両方のショートカットを `None` に設定します。キーボードの長押しや 2 本指・3 本指のタップのショートカットでは入力は保留されません。
 
-## Tool activators {#tool-activators}
+## ツールの切り替え {#tool-activators}
 
-You can customize your controls by changing which tools your inputs map to.
+入力に割り当てるツールを変更して、操作方法をカスタマイズできます。
 
-**Note:** Tool activators will be ignored while certain tools are selected, such as the Select tool,
-the Label tool, and the Area tool.
+**注意**　選択ツール、ラベルツール、領域ツールなど、一部のツールを選んでいる間はツール起動の設定が無視されます。
 
-- `None`: Nothing will happen when using this input.
-- `Active Tool`: The input will act as the currently selected tool on the toolbar.
-- `Hand Tool`: The input will use the hand tool as a [temporary tool](../tools#temporary-tools),
-  allowing you to move around the canvas.
-- `Presets`: Choose a tool preset from a core or user pack to use as a
-  [temporary tool](../tools#temporary-tools), independently of the toolbar. Shortcut labels show the tool name followed by the pack name. Settings
-  store only the pack and preset path, so updates to the preset also apply to the input.
-- `Specific Tool on Toolbar`: The input will use the specified tool on the toolbar as
-  a [temporary tool](../tools#temporary-tools), based on the position you specify. Positions are
-  counted
-  starting from the left, so if you specify position `1`, the first tool on the left will be
-  selected. See the screenshot below for an example of how position numbers are counted. For
-  information about how to reorder your tools,
-  see [Customizing the Toolbar](../intro/#customizing-the-toolbar).
+- `None` – この入力では何も起こりません。
+- `Active Tool` – ツールバーで現在選択中のツールを使います。
+- `Hand Tool` – 手のひらツールを[一時ツール](../tools#temporary-tools)として使い、キャンバス上を移動できます。
+- `Presets` – ツールバーとは別に、標準パックまたはユーザーパックのツールプリセットを[一時ツール](../tools#temporary-tools)として選択します。ショートカットのラベルにはツール名に続いてパック名が表示されます。設定に保存されるのはパックとプリセットのパスだけなので、プリセットを更新すると入力にも反映されます。
+- `Specific Tool on Toolbar` – ツールバーの指定した位置にあるツールを[一時ツール](../tools#temporary-tools)として使います。位置は左から数えます。たとえば `1` を指定すると、一番左のツールが選択されます。位置番号の数え方は下のスクリーンショットをご覧ください。ツールの並べ替えについては[ツールバーのカスタマイズ](../intro/#customizing-the-toolbar)をご覧ください。
 
-format@@0(toolbar_numbered.png)
+![番号付きツールバー](toolbar_numbered.png)
 
-## Document actions {#document-actions}
+## ドキュメント操作 {#document-actions}
 
-- `None`: Nothing happens
-- `Long press`: Opens the [Context menu](../context_menu)
-- `Search`: Searches the document for pages and tools
-- `Undo`: Triggers the [Undo tool](../tools/undo)
-- `Redo`: Triggers the [Redo tool](../tools/redo)
-- `Background`: Opens the [Background dialog](../background)
-- `Save`: Saves the document state
-- `Change path`: Changes where the document is stored relative to the `Documents` folder
-  in [Data directory](../storage/#data-directory).
-- `Zoom in`: Zooms into the canvas at the current position. See [Camera](../utilities/#camera).
-- `Zoom out`: Zooms out of the canvas at the current position. See [Camera](../utilities/#camera).
-- `Rotate left`: Rotates the canvas counter-clockwise. See [Camera](../utilities/#camera).
-- `Rotate right`: Rotates the canvas clockwise. See [Camera](../utilities/#camera).
-- `Full screen`: Toggles [Full screen](../tools/full_screen)
-- `Hide UI`: Hides everything except the canvas. To leave this view, click the `Exit` button on the
-  bottom right.
-- `Next page`: Navigates to the next [page](../pages)
-- `Previous page`: Navigates to the previous [page](../pages)
-- `Select all`: Selects all elements on the canvas
-- `Paste`: Pastes the clipboard
-- `Tool 1-10`: Switches the active tool to the specified toolbar position
+- `None` – 何も起こりません。
+- `Long press` – [コンテキストメニュー](../context_menu)を開きます。
+- `Search` – ドキュメント内のページとツールを検索します。
+- `Undo` – [元に戻すツール](../tools/undo)を実行します。
+- `Redo` – [やり直すツール](../tools/redo)を実行します。
+- `Background` – [背景ダイアログ](../background)を開きます。
+- `Save` – ドキュメントの状態を保存します。
+- `Change path` – [データディレクトリ](../storage/#data-directory)内の `Documents` フォルダを基準に、ドキュメントの保存先を変更します。
+- `Zoom in` – 現在の位置を中心にキャンバスを拡大します。[カメラ](../utilities/#camera)をご覧ください。
+- `Zoom out` – 現在の位置を中心にキャンバスを縮小します。[カメラ](../utilities/#camera)をご覧ください。
+- `Rotate left` – キャンバスを反時計回りに回転します。[カメラ](../utilities/#camera)をご覧ください。
+- `Rotate right` – キャンバスを時計回りに回転します。[カメラ](../utilities/#camera)をご覧ください。
+- `Full screen` – [全画面表示](../tools/full_screen)を切り替えます。
+- `Hide UI` – キャンバス以外のすべてを非表示にします。この表示を終了するには右下の `Exit` ボタンをクリックします。
+- `Next page` – 次の[ページ](../pages)に移動します。
+- `Previous page` – 前の[ページ](../pages)に移動します。
+- `Select all` – キャンバス上のすべての要素を選択します。
+- `Paste` – クリップボードの内容を貼り付けます。
+- `Tool 1-10` – ツールバーの指定位置にあるツールに切り替えます。
 
-The canvas rotation and zoom step can be changed in `Settings` → `Behaviours`.
+キャンバスの回転角度とズーム倍率の刻み幅は `Settings` → `Behaviours` で変更できます。
 
 ---
 
 ## マウス
 
-### Mouse configurations
+### マウス設定
 
-|          属性 | デフォルト | 説明                              |
-| ----------: | :---: | :------------------------------ |
-| 描画中にカーソルを隠す |  true | 描画中にマウスポインタを隠すので、ストロークをカバーしません。 |
+|          属性 | デフォルト | 説明                             |
+| ----------: | :---: | :----------------------------- |
+| 描画中にカーソルを隠す |  true | 描画中は線が隠れないようにマウスポインターを非表示にします。 |
 
-### Mouse shortcuts
+### マウスショートカット
 
-**Tool activators**:
+**ツールの切り替え**:
 
-- `Left`: When holding the left mouse button. Defaults to `Active Tool`
-- `Middle`: When holding the mouse wheel. Defaults to `Hand Tool`
-- `Right`: When holding the right mouse button. Defaults to `Toolbar Position 2`
-- `Back`: When clicking 4th mouse button at the side of some mice.
-- `Forward`: When clicking 5th mouse button at the side of some mice.
+- `Left` – マウスの左ボタンを押している間。既定値は `Active Tool` です。
+- `Middle` – マウスホイールを押している間。既定値は `Hand Tool` です。
+- `Right` – マウスの右ボタンを押している間。既定値は `Toolbar Position 2` です。
+- `Back` – 対応するマウスの側面にある第 4 ボタンをクリックしたとき。
+- `Forward` – 対応するマウスの側面にある第 5 ボタンをクリックしたとき。
 
-**Document actions**:
+**ドキュメント操作**:
 
-_By default, the mouse document actions are all set to `None`._
+_マウスのドキュメント操作は既定ですべて `None` に設定されています。_
 
-- `Double Left`: A double click on the left mouse button
-- `Triple Left`: A triple click on the left mouse button
-- `Double Middle`: A double click on the mouse wheel
-- `Triple Middle`: A triple click on the mouse wheel
-- `Double Right`: A double click on the right mouse button
-- `Triple Right`: A triple click on the right mouse button
-- `Double Back`: A double click on the 4th mouse button at the side of some mice
-- `Triple Back`: A triple click on the 4th mouse button at the side of some mice
-- `Double Forward`: A double click on the 5th mouse button at the side of some mice
-- `Triple Forward`: A triple click on the 5th mouse button at the side of some mice
+- `Double Left` – マウスの左ボタンをダブルクリック
+- `Triple Left` – マウスの左ボタンをトリプルクリック
+- `Double Middle` – マウスホイールをダブルクリック
+- `Triple Middle` – マウスホイールをトリプルクリック
+- `Double Right` – マウスの右ボタンをダブルクリック
+- `Triple Right` – マウスの右ボタンをトリプルクリック
+- `Double Back` – 対応するマウスの側面にある第 4 ボタンをダブルクリック
+- `Triple Back` – 対応するマウスの側面にある第 4 ボタンをトリプルクリック
+- `Double Forward` – 対応するマウスの側面にある第 5 ボタンをダブルクリック
+- `Triple Forward` – 対応するマウスの側面にある第 5 ボタンをトリプルクリック
 
 ## タッチ
 
-### Touch configurations
+### タッチ設定
 
-|             属性 | デフォルト | 説明                                                                                                          |
-| -------------: | :---: | :---------------------------------------------------------------------------------------------------------- |
-| Input gestures |  true | Lets you move and zoom the canvas with touch gestures, even while drawing tool is selected. |
-|     ジェスチャー上に移動 |  true | マルチタッチジェスチャーでノートコンテンツを操作する代わりにキャンバスを移動できます。                                                                 |
+|         属性 | デフォルト | 説明                                          |
+| ---------: | :---: | :------------------------------------------ |
+|   入力ジェスチャー |  true | 描画ツールを選択中でも、タッチ操作でキャンバスを移動したり拡大縮小したりできます。   |
+| ジェスチャー上に移動 |  true | マルチタッチジェスチャーでノートコンテンツを操作する代わりにキャンバスを移動できます。 |
 
-### Touch shortcuts
+### タッチショートカット
 
-**Tool activators**:
+**ツールの切り替え**:
 
-- `Touch`: When touching the screen. Defaults to `Active Tool`
+- `Touch` – 画面に触れたとき。既定値は `Active Tool` です。
 
-**Document actions**:
+**ドキュメント操作**:
 
-_By default, the touch document actions are all set to `None`._
+_タッチ入力のドキュメント操作は既定ですべて `None` に設定されています。_
 
-- `Double press action`: A double-tap
-- `Triple press action`: A triple-tap
-- `Two finger tap`: A simultaneous two-finger tap
-- `Three finger tap`: A simultaneous three-finger tap
+- `Double press action` – ダブルタップ
+- `Triple press action` – トリプルタップ
+- `Two finger tap` – 2 本の指で同時にタップ
+- `Three finger tap` – 3 本の指で同時にタップ
 
-## Keyboard {#keyboard}
+## キーボード {#keyboard}
 
-Keyboard actions are divided into the categories hold shortcuts
-for **tool activators**, general and project
-for **document actions**.
+**設定 → 入力 → キーボード**で、ツールの起動は**長押しショートカット**、ドキュメント操作は**一般**と**プロジェクト**、[ラベルの書式設定](#editing-a-label)は**ラベル**から変更できます。
 
-### Hold shortcuts
+操作を選び、新しいキーの組み合わせを押します。すでに別の操作で使われている場合は、そちらの割り当てを先に変更してください。リセットボタンで既定の設定に戻せます。更新後に新しい既定値が保存済みのカスタムショートカットと重複した場合も、カスタムショートカットを引き続き使えます。キーボード設定には重複した両方の操作が表示されます。
 
-_There is no default configuration. You may add any key mappings
-to **tool activators**._
+### 長押しショートカット
+
+_既定の割り当てはありません。**ツールの起動**に任意のキーを割り当てられます。_
 
 ### 全般
 
 - `Ctrl` + `N`: 新しいファイル
 - `Ctrl` + `Shift` + `N`: テンプレートから新しいファイル
-- `Ctrl` + `E`: ファイルをエクスポート
-- `Ctrl` + `Shift` + `E`: Export file (text based)
-- `Ctrl` + `Alt` + `Shift` + `E`: Export file as image
-- `Ctrl` + `Shift` + `P`: Export file as PDF
-- `Ctrl` + `Alt` + `E`: Export file as SVG
+- `Ctrl` + `Shift` + `S`: エクスポート
+- `Ctrl` + `Shift` + `E`: テキストとしてエクスポート
+- `Ctrl` + `Alt` + `Shift` + `E`: 画像としてエクスポート
+- `Ctrl` + `Shift` + `P`: PDF としてエクスポート
+- `Ctrl` + `Alt` + `E`: SVGとしてエクスポート
 - `Ctrl` + `Alt` + `P`: パックを開く
 - `Ctrl` + `Alt` + `S`: 設定を開く
-- `Escape`: Escape
+- `Escape` – Esc キー
 
 ### プロジェクト
 
-- `Ctrl` + `K`: Open search
+- `Ctrl` + `K`: 検索を開く
 - `Ctrl` + `Z`: 元に戻す
 - `Ctrl` + `Y`: やり直します
-- `Ctrl` + `B`: 背景ダイアログを開く
+- `Ctrl` + `Shift` + `B`: 背景ダイアログを開く
 - `Ctrl` + `S`: 保存
 - `Alt` + `S`: パスを変更
 - `Ctrl` + `+`: 拡大
 - `Ctrl` + `-`: 縮小
-- `Ctrl` + `Shift` + `Left`: Rotate canvas left
-- `Ctrl` + `Shift` + `Right`: Rotate canvas right
-- Hold `Shift` + `Space` and drag with a mouse or stylus: Rotate around the center of the canvas (configurable under Settings → Inputs → Keyboard → Project)
-- `F11`: Full screen
-- `F12`: Hide UI
-- `Arrow Right`: Next slide in presentation
-- `Arrow Left`: Previous slide in presentation
-- `Page Down`: Next page
-- `Page Up`: Previous page
-- `Ctrl` + `Space`: Pause presentation
-- `Ctrl` + `A`: Select all
-- `Ctrl` + `V`: Pastes the clipboard
+- `Ctrl` + `Shift` + `Left`: 左に回転
+- `Ctrl` + `Shift` + `Right`: 右に回転
+- `Shift` + `Space` を押しながらマウスまたはスタイラスペンでドラッグすると、キャンバスの中心を軸に回転します（設定 → 入力 → キーボード → プロジェクトで変更できます）。
+- `F11`: 全画面
+- `F12`: UI を隠す
+- `Arrow Right`: 次のスライド
+- `Arrow Left`: 前のスライド
+- `Page Down`: 次のページ
+- `Page Up`: 前のページ
+- `Ctrl` + `Space`: プレゼンテーションを一時停止
+- `Ctrl` + `A`: すべて選択
+- `Ctrl` + `V`: 貼り付け
 - `Ctrl` + (`1` - `0`): ツールに切り替える
 
-## Stylus
+### ラベルの編集
 
-### Stylus configurations
+これらのショートカットはラベルの編集中に使えます。 macOS と iOS では、既定のラベル用ショートカットの `Command` キーを `Ctrl` キーの代わりに使うこともできます。
 
-|                属性 |              Values              | 説明                                                                                                                                      |
-| ----------------: | :------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
-| Stylus only input | Automatic, Always on, Always off | Prevents accidental marks from your hand or mouse when only stylus input can draw.                                      |
-|      スタイラスのみを表示する |            true, false           | Butterflyがスタイラスを検出した後、エディタにクイックスタイラスのみのスイッチを表示します。                                                                                      |
-|         プレッシャーを無視 |       Never, First, Always       | Controls whether a stylus pressure changes the stroke and works around inaccurate pressure readings from some styluses. |
+| ショートカット                | リッチテキスト | Markdown |
+| ---------------------- | ------- | -------- |
+| `Ctrl` + `B`           | 太字      | 太字       |
+| `Ctrl` + `I`           | 斜体      | 斜体       |
+| `Ctrl` + `U`           | アンダーライン | —        |
+| `Ctrl` + `Shift` + `X` | 取り消し線   | 取り消し線    |
+| `Ctrl` + バッククォート       | —       | インラインコード |
+| `Ctrl` + `L`           | 左揃え     | —        |
+| `Ctrl` + `E`           | 中央揃え    | —        |
+| `Ctrl` + `R`           | 右揃え     | —        |
+| `Ctrl` + `J`           | 両端揃え    | —        |
 
-### Stylus shortcuts
+書式を設定するテキストを選択するか、入力前にショートカットを使います。 Markdown では、ショートカットを使うと選択範囲が記号で囲まれます。選択範囲がない場合は記号の間にカーソルが置かれます。
 
-By default, the stylus is configured to function with the
-following **tool activators**:
+## スタイラスペン
 
-- `Stylus`: Using the stylus normally. Defaults to `Active Tool`
-- `Inverted Stylus`: Using the stylus in inverted mode. Defaults to the core path eraser preset (existing saved mappings are preserved)
-- `First`: While holding its primary button, if supported. Defaults to  `Toolbar Position 3` (often
-  path-eraser)
-- `Second`: While holding its secondary button, if supported. Defaults to `Toolbar Position 2`
+### スタイラスの設定
 
-_By default, the stylus **document actions** are all set to `None`._
+|                  属性 |        値        | 説明                                                   |
+| ------------------: | :-------------: | :--------------------------------------------------- |
+|              ペン入力のみ |  自動, 常にオン, 常にオフ | スタイラスペンだけで描画できるようにし、手やマウスで誤って線を引くのを防ぎます。             |
+| 「ペン入力のみ」の切り替えボタンを表示 |   true, false   | Butterflyがスタイラスを検出した後、エディタにクイックスタイラスのみのスイッチを表示します。   |
+|               筆圧を無視 | 一切なし, 最初の, 常に表示 | 筆圧を線に反映するかを設定できます。筆圧の読み取りが不正確なスタイラスペンを使う場合の対策にもなります。 |
 
-- `Double Stylus`: Double-tapping using a stylus
-- `Triple Stylus`: Triple-tapping using a stylus
-- `Double Inverted Stylus`: Double-tapping using a stylus in inverted mode
-- `Triple Inverted Stylus`: Triple-tapping using a stylus in inverted mode
-- `Double First`: Double-tapping using a stylus while holding its primary button
-- `Triple First`: Triple-tapping using a stylus while holding its primary button
-- `Double Second`: Double-tapping using a stylus while holding its secondary button
-- `Triple Second`: Triple-tapping using a stylus while holding its secondary button
+### スタイラスのショートカット
+
+スタイラスペンには、既定で次の**ツール起動操作**が設定されています。
+
+- `Stylus` – スタイラスペンを通常の向きで使うとき。既定値は `Active Tool` です。
+- `Inverted Stylus` – スタイラスペンを逆向きで使うとき。既定では標準のパス消しゴムのプリセットを使います（保存済みの割り当ては維持されます）。
+- `First` – 対応しているペンのメインボタンを押している間。既定値は `Toolbar Position 3` です（通常はパス消しゴム）。
+- `Second` – 対応しているペンのサブボタンを押している間。既定値は `Toolbar Position 2` です。
+
+_スタイラスペンの**ドキュメント操作**は既定ですべて `None` に設定されています。_
+
+- `Double Stylus` – スタイラスペンでダブルタップ
+- `Triple Stylus` – スタイラスペンでトリプルタップ
+- `Double Inverted Stylus` – スタイラスペンを逆向きにしてダブルタップ
+- `Triple Inverted Stylus` – スタイラスペンを逆向きにしてトリプルタップ
+- `Double First` – スタイラスペンのメインボタンを押しながらダブルタップ
+- `Triple First` – スタイラスペンのメインボタンを押しながらトリプルタップ
+- `Double Second` – スタイラスペンのサブボタンを押しながらダブルタップ
+- `Triple Second` – スタイラスペンのサブボタンを押しながらトリプルタップ

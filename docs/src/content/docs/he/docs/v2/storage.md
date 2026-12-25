@@ -1,186 +1,186 @@
 ---
-title: Storage
+title: אחסון
 sidebar_position: 2
 ---
 
-There are multiple ways of storing notes in Butterfly.
-Either by using your device storage, or by using the cloud storage (WebDAV).
+יש כמה דרכים לאחסן הערות ב־Butterfly.
+אפשר להשתמש באחסון המכשיר או באחסון בענן (WebDAV).
 
-## Data directory {#data-directory}
+## תיקיית הנתונים {#data-directory}
 
-The data directory is the directory where documents, templates, and packs are stored.
-On desktop you can find it in `~/Documents/Linwood/Butterfly`.
-On mobile it's in `getExternalFilesDir(null)/Linwood/Butterfly`.
-You can also change it under [Settings → Data](../settings/#data-and-connections).
+בתיקיית הנתונים נשמרים מסמכים, תבניות וחבילות.
+במחשב תמצאו אותה ב־`~/Documents/Linwood/Butterfly`.
+במכשירים ניידים היא נמצאת ב־`getExternalFilesDir(null)/Linwood/Butterfly`.
+אפשר לשנות זאת גם דרך [הגדרות ← נתונים](../settings/#data-and-connections).
 
-In this directory you will find a folder `Documents`, `Templates` and `Packs`.
+בתיקייה זו תמצאו את התיקיות `Documents`, `Templates` ו־`Packs`.
 
-Changing **Settings → Data → Data directory** moves the existing application data
-to the new directory. To browse additional folders while keeping this directory,
-add local connections instead.
+שינוי ההגדרה **הגדרות ← נתונים ← תיקיית הנתונים** מעביר את נתוני היישום הקיימים
+לתיקייה החדשה. כדי לעיין בתיקיות נוספות ולהשאיר את תיקיית הנתונים במקומה,
+הוסיפו חיבורים מקומיים.
 
-## Local connections {#local}
+## חיבורים מקומיים {#local}
 
-On native platforms, open **Settings → Connections → Add connection → Local**.
-Choose a name and a base directory, then select **Create**. Add a connection for
-each storage location you want to browse. Use **Sources** in the file view to
-switch between the default storage and your connections. You can also choose a
-default connection in Settings.
+ביישום המותקן במכשיר פתחו את **הגדרות ← חיבורים ← הוספת חיבור ← מקומי**.
+בחרו שם ותיקיית בסיס ואז בחרו **יצירה**. הוסיפו חיבור
+לכל מיקום אחסון שתרצו לעיין בו. השתמשו ב**מקורות** בתצוגת הקבצים כדי
+לעבור בין אחסון ברירת המחדל לחיבורים שלכם. תוכלו גם לבחור
+חיבור ברירת מחדל בהגדרות.
 
-By default, a connection with base directory `/mnt/data/notes` stores notes in
-`/mnt/data/notes/Documents`, templates in `/mnt/data/notes/Templates`, and packs
-in `/mnt/data/notes/Packs`. Open **Advanced** to change these directories:
+כברירת מחדל, חיבור שתיקיית הבסיס שלו היא `/mnt/data/notes` שומר הערות
+ב־`/mnt/data/notes/Documents`, תבניות ב־`/mnt/data/notes/Templates` וחבילות
+ב־`/mnt/data/notes/Packs`. פתחו את **מתקדם** כדי לשנות את התיקיות האלה:
 
-| ספריית מסמכים                                         | Where notes are stored                 |
-| ----------------------------------------------------- | -------------------------------------- |
-| Empty                                                 | Documents disabled for this connection |
-| `Documents` (default)              | `/mnt/data/notes/Documents`            |
-| `myfolder`                                            | `/mnt/data/notes/myfolder`             |
-| `.`                                                   | `/mnt/data/notes` directly             |
-| `/mnt/other/notes` (absolute path) | `/mnt/other/notes`                     |
+| תיקיית המסמכים                                     | מקום אחסון ההערות               |
+| -------------------------------------------------- | ------------------------------- |
+| ריק                                                | אפשרות המסמכים מושבתת בחיבור זה |
+| `Documents` (ברירת מחדל)        | `/mnt/data/notes/Documents`     |
+| `myfolder`                                         | `/mnt/data/notes/myfolder`      |
+| `.`                                                | ישירות ב־`/mnt/data/notes`      |
+| `/mnt/other/notes` (נתיב מוחלט) | `/mnt/other/notes`              |
 
-The same rules apply to the Templates and Packs directory fields. An empty field
-disables that directory type for this connection, without creating a replacement
-folder. Use `.` to store files directly in the base folder.
-If you leave the base directory empty, every enabled directory must be an absolute path.
-Choosing a directory adds access to that folder; it does not import or move its
-existing files. Existing connections keep their configured directory layout.
+אותם כללים חלים על השדות של תיקיות התבניות והחבילות. שדה ריק
+משבית את סוג התיקייה הזה בחיבור הנוכחי בלי ליצור תיקייה
+חלופית. השתמשו ב־`.` כדי לשמור קבצים ישירות בתיקיית הבסיס.
+אם תשאירו את תיקיית הבסיס ריקה, יש לציין נתיב מוחלט לכל תיקייה פעילה.
+בחירת תיקייה מעניקה גישה אליה בלי לייבא או להעביר את
+הקבצים הקיימים בה. מבנה התיקיות שהוגדר בחיבורים קיימים נשמר.
 
-Paths **inside the file view** are relative to the selected source's Documents
-directory. For example, `/myfolder/note.bfly` inside a connection whose Documents
-directory is `/mnt/data/notes` means `/mnt/data/notes/myfolder/note.bfly` on disk.
-Do not enter the full device path in the file view or a template's note directory.
-Enter device paths in the connection's directory settings instead.
+נתיבים **בתצוגת הקבצים** הם יחסיים לתיקיית המסמכים
+של המקור הנבחר. לדוגמה, הנתיב `/myfolder/note.bfly` בחיבור שתיקיית המסמכים
+שלו היא `/mnt/data/notes` מציין את `/mnt/data/notes/myfolder/note.bfly` בכונן.
+אל תזינו את הנתיב המלא במכשיר בתצוגת הקבצים או בתיקיית ההערות של תבנית.
+את הנתיבים במכשיר יש להזין בהגדרות התיקיות של החיבור.
 
-### Opening and removing connections
+### פתיחה והסרה של חיבורים
 
-A note opened from a connection displays `@connection_name` after its path to
-identify the source. A `.bfly` or `.tbfly` note opened from your device's file
-manager uses its device path and saves back to that file. It does not need a
-connection name. Importing other formats creates a new Butterfly note when saved.
+בהערה שנפתחה דרך חיבור מוצג `@connection_name` אחרי הנתיב שלה כדי
+לזהות את המקור. הערה מסוג `.bfly` או `.tbfly` שנפתחת דרך מנהל
+הקבצים במכשיר משתמשת בנתיב המקומי שלה ונשמרת בחזרה באותו קובץ. אין צורך
+בשם חיבור. בייבוא מפורמטים אחרים נוצרת בעת השמירה הערת Butterfly חדשה.
 
-Removing a connection only removes its configuration from Butterfly. It does not
-delete or move notes, templates, or packs in the connected directories. Add the
-connection again to browse them. An open document whose connection was removed
-cannot save to that connection; reconnect it or export the note to another folder.
+הסרת חיבור מסירה רק את ההגדרות שלו מ־Butterfly. היא אינה
+מוחקת או מעבירה הערות, תבניות או חבילות בתיקיות המחוברות. הוסיפו את
+החיבור מחדש כדי לעיין בהן. אם החיבור של מסמך פתוח הוסר,
+אי אפשר לשמור אליו את המסמך. התחברו אליו מחדש או ייצאו את ההערה לתיקייה אחרת.
 
 ## Web {#web}
 
-The application data is stored in your browser. It is stored in a local storage.
-Open the developer tools in your browser and you will see the data.
+נתוני היישום נשמרים בדפדפן שלכם. הם נשמרים באחסון מקומי.
+פתחו את כלי הפיתוח בדפדפן כדי לראות את הנתונים.
 
-## Native platforms
+## פלטפורמות מקומיות
 
-By default, the application saves the data in your documents folder in a subfolder called "Linwood/Butterfly". This folder is created when you save data for the first time. This folder can be changed in the settings.
+כברירת מחדל, היישום שומר את הנתונים בתיקיית המסמכים שלכם, בתיקיית משנה בשם "Linwood/Butterfly". התיקייה נוצרת בשמירה הראשונה של נתונים. אפשר לשנות את התיקייה בהגדרות.
 
-## Remote storage {#remote}
+## אחסון מרוחק {#remote}
 
 :::note
 
-This feature is not available on the web.
+התכונה אינה זמינה בגרסת האינטרנט.
 
 :::
 
-The application data can be stored on a remote server. This is useful if you want to share the data with other people or if you have multiple computers. Currently only the `WebDAV` protocol is supported.
+אפשר לשמור את נתוני היישום בשרת מרוחק. הדבר שימושי לשיתוף נתונים עם אחרים או לעבודה בכמה מחשבים. כרגע נתמך רק פרוטוקול `WebDAV`.
 
-To add a remote server, open [Settings → Connections](../settings/#data-and-connections) and add a connection.
-Add the URL of the remote server and the username and password. After that you can specify the folder where the data is stored.
+כדי להוסיף שרת מרוחק פתחו את [הגדרות ← חיבורים](../settings/#data-and-connections) והוסיפו חיבור.
+הוסיפו את כתובת השרת המרוחק, את שם המשתמש ואת הסיסמה. לאחר מכן תוכלו לציין את התיקייה שבה הנתונים נשמרים.
 
-To get the WebDAV URL, please visit the documentation:
+לקבלת כתובת ה־WebDAV עיינו בתיעוד:
 
-[Nextcloud](https://docs.nextcloud.com/server/latest/user_manual/en/files/access_webdav.html) (it should look like this: `https://nextcloud.example.com/remote.php/dav/files/username/`, replace `username` and `nextcloud.example.com` with the correct values)
+[Nextcloud](https://docs.nextcloud.com/server/latest/user_manual/en/files/access_webdav.html) (הכתובת אמורה להיראות כך: `https://nextcloud.example.com/remote.php/dav/files/username/`. החליפו את `username` ואת `nextcloud.example.com` בערכים המתאימים)
 
-### Instructions for NextCloud
+### הנחיות ל־Nextcloud
 
-#### How to get the URL
+#### איתור כתובת ה־URL
 
-1. Go to `Files`
-   ![](@assets/img/webDAV/URLstep1.png)
-2. Press the button on the bottom of the sidebar `Files settings`
-   ![](@assets/img/webDAV/URLstep2.png)
-3. Scroll down to the `WebDAV` section, then copy the full URL shown inside
-   ![](@assets/img/webDAV/URLstep3and4.png)
-4. Switch to Butterfly, and paste the URL in the URL input box in Butterfly
-   ![](@assets/img/webDAV/URLstep5.png)
+1. עברו אל `Files`
+  ![](@assets/img/webDAV/URLstep1.png)
+2. לחצו על הכפתור `Files settings` בתחתית סרגל הצד
+  ![](@assets/img/webDAV/URLstep2.png)
+3. גללו מטה אל המדור `WebDAV` והעתיקו את הכתובת המלאה שמופיעה בו
+  ![](@assets/img/webDAV/URLstep3and4.png)
+4. עברו ל־Butterfly והדביקו את הכתובת בשדה הכתובת
+  ![](@assets/img/webDAV/URLstep5.png)
 
-#### How to get the password and username
+#### קבלת הסיסמה ושם המשתמש
 
-1. Go to your Nextcloud account info by pressing the profile picture on the corner
-2. Then, press `Settings`
-   ![](@assets/img/webDAV/Name1.png)
-3. In the Security tab, scroll down to `Devices & sessions`
-4. Enter any name for the app name input box
-   - "Butterfly Connection" is a good name to use, as it is identifiable and clear.
-5. Press the button called `Create new app password`
-   ![](@assets/img/webDAV/Name2.png)
-6. After authenticating, copy the app password username shown on the page, and paste it in the username input box in Butterfly
-   ![](@assets/img/webDAV/Name3.png)
-7. Finally, copy the password and paste it in the password input box in Butterfly
-   ![](@assets/img/webDAV/Name4.png)
+1. לחצו על תמונת הפרופיל בפינה כדי לעבור לפרטי החשבון שלכם ב־Nextcloud
+2. לאחר מכן לחצו על `Settings`
+  ![](@assets/img/webDAV/Name1.png)
+3. בלשונית האבטחה גללו מטה אל `Devices & sessions`
+4. הזינו שם כלשהו בשדה שם היישום
+   - "Butterfly Connection" הוא שם מוצלח כי הוא ברור וקל לזיהוי.
+5. לחצו על הכפתור `Create new app password`
+  ![](@assets/img/webDAV/Name2.png)
+6. לאחר האימות, העתיקו את שם המשתמש של סיסמת היישום שמופיע בדף והדביקו אותו בשדה שם המשתמש ב־Butterfly
+  ![](@assets/img/webDAV/Name3.png)
+7. לבסוף, העתיקו את הסיסמה והדביקו אותה בשדה הסיסמה ב־Butterfly
+  ![](@assets/img/webDAV/Name4.png)
 
-#### Finalizing the connection setup
+#### השלמת הגדרת החיבור
 
-After doing the above, press the `Connect` button.
+לאחר ביצוע השלבים שלמעלה, לחצו על כפתור `Connect`.
 
-If you have done everything correctly, there will be some new stuff down the popup.
-![2 new input boxes appear down the list in the popup](@assets/img/webDAV/Directory1.jpg)
+אם ביצעתם הכול כהלכה, תראו אפשרויות חדשות בתחתית החלון הקופץ.
+![שני שדות קלט חדשים מופיעים בתחתית הרשימה בחלון הקופץ](@assets/img/webDAV/Directory1.jpg)
 
-Type the name of this connection in the `Name` inputbox, you can name it anything.
+הזינו בשדה `Name` שם לבחירתכם עבור החיבור הזה.
 
-Then, for the `Directory` inputbox, you need to type where should Butterfly store stuff inside this cloud storage.
+לאחר מכן, בשדה `Directory`, ציינו היכן בַּאחסון בענן תרצו ש־Butterfly ישמור את הנתונים.
 
-For example:
-if you type `ButterflyDocs` for `Directory`, Butterfly will store all your files inside the `ButterflyDocs` folder in your cloud storage.
+לדוגמה,
+אם תזינו `ButterflyDocs` בשדה `Directory`, כל הקבצים שלכם יישמרו בתיקיית `ButterflyDocs` באחסון שלכם בענן.
 
 :::note
 
-- Avoid symbols in folder names (to be safe)
-- Butterfly will create the folder if it doesnt exist
-  :::
+- ליתר ביטחון, הימנעו משימוש בסימנים מיוחדים בשמות תיקיות
+- אם התיקייה אינה קיימת, Butterfly ייצור אותה
+:::
 
-Lastly, after typing the name of the folder you want Butterfly to store your notes in, press `Create`.
+לבסוף, לאחר שהזנתם את שם התיקייה שבה תרצו ש־Butterfly ישמור את ההערות, לחצו על `Create`.
 
-That's it. Syncing to the cloud should work now. 🎉
+זה הכול. הסנכרון לענן אמור לפעול עכשיו. 🎉
 
-### Offline sync {#offline}
+### סנכרון לא מקוון {#offline}
 
-This feature allows you to edit your files on remote servers while you are offline.
-Open the popup menu on a file or folder and click on `Sync`. This will download the file or folder and save it locally. To sync the whole root directory, click on the checkmark in the create dialog or click on the remote in the setting and click on the checkmark in the manage section.
+תכונה זו מאפשרת לערוך קבצים שנמצאים בשרתים מרוחקים גם כשאינכם מחוברים לרשת.
+פתחו את התפריט הקופץ של קובץ או תיקייה ולחצו על `Sync`. הקובץ או התיקייה ירדו למכשיר ויישמרו בו מקומית. כדי לסנכרן את כל תיקיית השורש, לחצו על סימן האישור בתיבת הדו־שיח של היצירה, או בחרו את השרת המרוחק בהגדרות ולחצו על סימן האישור במדור הניהול.
 
-There are a few limitations:
+יש כמה מגבלות:
 
-- You cannot delete a file or folder while you are offline.
-- You cannot add, edit or delete templates while you are offline.
+- ללא חיבור לרשת אי אפשר למחוק קובץ או תיקייה.
+- ללא חיבור לרשת אי אפשר להוסיף, לערוך או למחוק תבניות.
 
-## Other storage methods
+## שיטות אחסון נוספות
 
-If you are on a native device you can also sync the application directory with your favorite platform.
-Google Drive has [an official app](https://www.google.com/drive/download/) on Windows and there are unofficial ones on the Play Store.
-On Linux you can also use the native remote storage system and change your data directory to this or add a new external storage if you click on the add connection button.
+ביישום המותקן ישירות במכשיר אפשר גם לסנכרן את תיקיית היישום עם הפלטפורמה המועדפת עליכם.
+ל־Google Drive יש [יישום רשמי](https://www.google.com/drive/download/) ל־Windows, ובחנות Play תמצאו יישומים לא רשמיים.
+ב־Linux אפשר גם להשתמש במערכת האחסון המרוחק המובנית ולהגדיר בה את תיקיית הנתונים, או להוסיף אחסון חיצוני חדש בלחיצה על כפתור הוספת החיבור.
 
-## Supported file types {#supported-file-types}
+## סוגי קבצים נתמכים {#supported-file-types}
 
-Butterfly supports importing SVG, Butterfly Note (.bfly), Butterfly Raw Note (.tbfly).
+Butterfly תומך בייבוא SVG, ‏Butterfly Note ‏(.bfly) ו־Butterfly Raw Note ‏(.tbfly).
 
-For the steps to bring files into a document or create output files, see [Importing](../importing/) and [Exporting](../exporting/).
+להוראות על הכנסת קבצים למסמך או על יצירת קובצי פלט ראו [ייבוא](../importing/) ו[ייצוא](../exporting/).
 
-### Butterfly Note (.bfly)
+### הערת Butterfly (.bfly)
 
-This file type is the recommended format for saving notes.
+זהו סוג הקובץ המומלץ לשמירת הערות.
 
-It is a zip archive containing the information (mostly in JSON files) about the note.
-These included JSON files aren't optimized to be readable by a human in its raw form.
+זהו ארכיון ZIP שמכיל את המידע על ההערה, בעיקר בקובצי JSON.
+קובצי ה־JSON האלה בצורתם הגולמית אינם מותאמים לקריאה אנושית.
 
-### Butterfly Raw Note (.tbfly)
+### הערת Butterfly גולמית (.tbfly)
 
-This file is recommended for use with version control software like git.
+קובץ זה מומלץ לעבודה עם תוכנות לבקרת גרסאות כגון Git.
 
-This file is **not** a zip archive; instead it is a _JSON_ file.
-It contains all the information about the note in a single JSON file that is optimized for being readable and nicely formatted. It is slower to load than the normal Butterfly Note.
+קובץ זה **אינו** ארכיון ZIP. זהו קובץ _JSON_.
+הוא מכיל את כל המידע על ההערה בקובץ JSON יחיד בפורמט מסודר ונוח לקריאה. טעינתו איטית מזו של קובץ Butterfly Note רגיל.
 
 ### SVG
 
-This file type doesn't save information about the note!
-When this file is imported into Butterfly, it is treated as a single image.
+סוג קובץ זה אינו שומר מידע על ההערה!
+בייבוא ל־Butterfly הקובץ נחשב לתמונה אחת.
 
-Use this _ONLY_ when the note shouldn't be modified by Butterfly.
+השתמשו בו _רק_ כשאין כוונה לשנות את ההערה ב־Butterfly.

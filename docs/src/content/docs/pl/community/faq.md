@@ -11,7 +11,7 @@ Tutaj często zadawane są pytania.
 Możesz zainstalować wersję internetową klikając na przycisk Instaluj na pasku tytułu.
 Następnie możesz używać tej aplikacji offline.
 
-### Motylka nie ładuje się na Brave
+### Butterfly nie wczytuje się w przeglądarce Brave
 
 Odważni użytkownicy, którzy ustawili tarczę "Zablokuj odcisk palca" na Aggresywny, muszą zmienić ją na "Standard" lub po prostu po prostu "Blokuj odcisk palca".
 Kliknij ikonę tarczy na pasku adresu, aby zmienić ustawienie.
@@ -35,13 +35,13 @@ Linwood Butterfly jest optymalizowany z każdą aktualizacją, więc czasem prob
 1. Najpierw spróbuj wyłączyć tryb oszczędzania energii.
 2. Później, ustaw odświeżanie ekranu na najwyższą wartość (jeżeli Twoje urządzenie ma taką opcję).
 
-Pomoże to aplikacji odświeżać się częściej i zacznie działać sprawniej.
+Dzięki temu Butterfly szybciej odświeża widok i sprawniej reaguje.
 
 Jeśli te kroki nie pomogły, nie wahaj się złożyć skargi na Matrix (zalecane), Discordzie lub Githubie.
 
-### Aplikacja restartuje się w tle
+### Butterfly uruchamia się ponownie w tle
 
-Wyłącz optymalizację baterii dla Linwood Butterfly.  
+Wyłącz optymalizację baterii dla Linwood Butterfly.
 By zaoszczędzić energię, optymalizacja baterii uniemożliwia normalne działanie aplikacji w tle.
 
 Samsung, tak jak inne marki, zazwyczaj nakłada poważne ograniczenia baterii na aplikacje, które często się zawieszają lub przegrzewają urządzenie.
@@ -50,7 +50,7 @@ Jeśli nie wiesz jak wyłączyć optymalizację baterii dla Linwood Butterfly, t
 
 ### Wsparcie dla iOS
 
-> [#244] (https://github.com/LinwoodDev/Butterfly/issues/244)
+> [#244](https://github.com/LinwoodDev/Butterfly/issues/244)
 
 Linwood Butterfly jest dostępny na iOS w wersji poglądowej (testowej). Kliknij w [link](https://butterfly.linwood.dev/downloads/ios), by ją pobrać. Zobacz [tutaj](https://github.com/LinwoodDev/Butterfly/issues/244#issuecomment-1935460878) dlaczego nie jest ona dostępna w App Store.
 

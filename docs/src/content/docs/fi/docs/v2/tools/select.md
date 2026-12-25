@@ -1,37 +1,37 @@
 ---
-title: Select tool
+title: Valitse
 ---
 
-Use the Select tool to choose one or more canvas elements, then move, resize, or open their [Context menu](../../context_menu). Choose **Rectangle** mode to drag a rectangular selection region or **Lasso** mode to draw around irregular content.
+Valitse Valitse-työkalulla yksi tai useampi piirtoalueen elementti. Voit sitten siirtää niitä, muuttaa niiden kokoa tai avata niiden [kontekstivalikon](../../context_menu). Vedä suorakulmainen valinta-alue **Suorakulmio**-tilassa tai piirrä epäsäännöllisen sisällön ympärille **Lasso**-tilassa.
 
-After selecting an element, open its properties to edit values such as position and rotation. The context menu offers clipboard, arranging, layer, collection, and export actions. If you long press an empty part of the canvas, you can paste clipboard content at that position.
+Kun olet valinnut elementin, avaa sen ominaisuudet muuttaaksesi esimerkiksi sijaintia ja kiertoa. Kontekstivalikossa on leikepöytä-, järjestely-, taso-, kokoelma- ja vientitoimintoja. Kun painat piirtoalueen tyhjää kohtaa pitkään, voit liittää leikepöydän sisällön kyseiseen kohtaan.
 
 ## Asetukset
 
-| Ominaisuus                    |     Oletus     | Kuvaus                                                                                                      |
-| ----------------------------- | :------------: | ----------------------------------------------------------------------------------------------------------- |
-| Mode                          |   Suorakulmio  | Mode of selection. Valid are Rectangle and Lasso                                            |
-| Hit mode                      | Touch anywhere | [Hit shapes mode](#hit-mode)                                                                                |
-| Suhteellinen koon muuttaminen |        —       | Expand this section to choose which parts of selected elements should scale proportionally. |
+| Ominaisuus                    |            Oletus           | Kuvaus                                                                                                        |
+| ----------------------------- | :-------------------------: | ------------------------------------------------------------------------------------------------------------- |
+| Tila                          |         Suorakulmio         | Valintatila. Vaihtoehdot ovat Suorakulmio ja Lasso                                            |
+| Osuman tunnistus              | Kosketa mitä tahansa kohtaa | [Muotojen osumatila](#hit-mode)                                                                               |
+| Suhteellinen koon muuttaminen |              —              | Laajenna tämä osio ja valitse, mitkä valittujen elementtien osat skaalautuvat suhteellisesti. |
 
-The **Proportional resizing** section contains two independent options:
+Osiossa **Suhteellinen koon muuttaminen** on kaksi toisistaan riippumatonta asetusta:
 
-| Valinta                     | Oletus | Kuvaus                                                                                                                       |
-| --------------------------- | :----: | ---------------------------------------------------------------------------------------------------------------------------- |
-| Säilytä kuvasuhde           |  Pois  | Preserve the selected elements' proportions when resizing. Hold Shift to constrain when off. |
-| Skaalaa halvauksen leveydet |  Pois  | Scale the width of element strokes proportionally when resizing.                                             |
+| Valinta                   | Oletus | Kuvaus                                                                                                                                                                                          |
+| ------------------------- | :----: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Säilytä kuvasuhde         |  Pois  | Säilytä valittujen elementtien mittasuhteet kokoa muutettaessa. Jos asetus on pois käytöstä, voit säilyttää mittasuhteet pitämällä Vaihto-näppäintä painettuna. |
+| Skaalaa viivojen leveydet |  Pois  | Skaalaa elementtien viivanleveydet suhteessa koon muutokseen.                                                                                                                   |
 
-The lock control in the selection outline constrains movement only. It does not affect aspect-ratio preservation.
+Valinnan ääriviivan lukitussäädin rajoittaa vain liikettä. Se ei vaikuta kuvasuhteen säilyttämiseen.
 
-### Hit mode {#hit-mode}
+### Osuman tunnistus {#hit-mode}
 
-Defines which part of an element needs to be touched for it to be selected.
+Määrittää, mitä elementin osaa on kosketettava sen valitsemiseksi.
 
-Note that Touch edges and Touch anywhere are only relevant for [shapes](../shape)
-and [polygons](../polygon).
+Huomaa, että reunojen tai minkä tahansa kohdan koskettaminen koskee vain [muotoja](../shape)
+ja [monikulmioita](../polygon).
 
-|                                 Mode | Kuvaus                                                                                      |
-| -----------------------------------: | :------------------------------------------------------------------------------------------ |
-|                       Full Selection | The selected area needs to fully enclose the element.                       |
-|        Valitse kun koskettaa reunoja | The shape will be selected when the selected area intersects any edge.      |
-| Valitse koskettaessasi mihin tahansa | The shape will be selected when any part of it is inside the selected area. |
+|                                      Tila | Kuvaus                                                                         |
+| ----------------------------------------: | :----------------------------------------------------------------------------- |
+|                             Täysi valinta | Elementin on oltava kokonaan valinta-alueen sisällä.           |
+|              Valitse, kun kosketat reunaa | Muoto valitaan, kun valinta-alue leikkaa jonkin sen reunoista. |
+| Valitse, kun kosketat mitä tahansa kohtaa | Muoto valitaan, kun mikä tahansa sen osa on valinta-alueella.  |

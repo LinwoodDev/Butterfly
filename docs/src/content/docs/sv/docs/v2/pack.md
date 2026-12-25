@@ -2,9 +2,9 @@
 title: Paket
 ---
 
-A pack holds reusable content for documents. Open the Butterfly menu and select **Packs** to create, import, or manage one. Packs can contain components for the Stamp tool, color palettes, text styles, textures, tool presets, and toolbar layouts.
+Ett paket innehåller återanvändbart innehåll för dokument. Öppna Butterfly-menyn och välj **Paket** för att skapa, importera eller hantera paket. Paket kan innehålla komponenter för stämpelverktyget, färgpaletter, textstilar, texturer, verktygsförval och layouter för verktygsfält.
 
-Packs are saved globally, so you can use them in any document. If you want to share the pack in a document, you can bundle it with the document. The Packs dialog also lets you switch storage connections and export a pack as a packaged or raw Butterfly file.
+Paket sparas globalt så att du kan använda dem i alla dokument. Om du vill dela ett paket tillsammans med ett dokument kan du bifoga det i dokumentet. I paketdialogen kan du också byta lagringsanslutning och exportera ett paket som en paketerad Butterfly-fil eller en Butterfly-fil i råformat.
 
 ## Egenskaper
 
@@ -12,35 +12,35 @@ Packs are saved globally, so you can use them in any document. If you want to sh
 | ----------: | :------------------------ |
 |        Namn | Namnet på paketet         |
 |  Författare | Författaren till paketet  |
-|     Version | The version of the pack   |
+|     Version | Paketets version          |
 | Beskrivning | En beskrivning av paketet |
 
-## Components {#components}
+## Komponenter {#components}
 
-Components are a way to save elements that you use often. You can create your own components or import an existing one using packs.
+Med komponenter kan du spara element som du ofta använder. Du kan skapa egna komponenter eller importera befintliga via paket.
 
-Use the components navigator page to paste components into your notes.
+Använd komponentsidan i navigatorn för att klistra in komponenter i dina anteckningar.
 
-### Adding a component into a pack {#adding-a-component-into-a-pack}
+### Lägg till en komponent i ett paket {#adding-a-component-into-a-pack}
 
-To add a component:
+Så lägger du till en komponent:
 
-1. Select the elements on the infinite canvas
-2. Double tap or right click to summon the context menu
-3. Press the plus icon (Add to pack)
-4. Choose the pack
-5. Give a name to the new component, it can be anything.
+1. Markera elementen på den oändliga ritytan
+2. Dubbeltryck eller högerklicka för att öppna kontextmenyn
+3. Tryck på plusikonen (Lägg till i paket)
+4. Välj paket
+5. Ge den nya komponenten ett valfritt namn.
 
-You can use these components with the [stamp tool](../tools/stamp).
+Du kan använda komponenterna med [stämpelverktyget](../tools/stamp).
 
-## Styles
+## Stilar
 
-Styles are used to customize the appearance of the text. The paragraph styles can be used to format a whole paragraph (like a heading), while the text styles can be used to format only a part of the text (like a bold word).
+Med stilar anpassar du textens utseende. Styckeformat används för att formatera ett helt stycke, som en rubrik. Textformat kan användas för en del av texten, som ett ord i fetstil.
 
-## Palettes
+## Paletter
 
-The color palettes can be used to quickly select colors for the colorable tools. You will see a color picker overlay (as mentioned in the [color picker documentation](../colors)) when you edit a color.
+Med färgpaletterna kan du snabbt välja färger för verktyg som stöder färgval. När du redigerar en färg visas en färgväljare ovanpå innehållet, enligt beskrivningen i [guiden till färgväljaren](../colors).
 
-## Tools and toolbars
+## Verktyg och verktygsfält
 
-Tool presets from packs appear in the [Add catalog](../add/). Save a configured tool as a preset from its properties view to use those settings again. In [Utilities → Toolbars](../utilities/#toolbars), you can save the current toolbar arrangement into a pack and select a saved layout for the document.
+Verktygsförval från paket visas i [katalogen Lägg till](../add/). Spara ett konfigurerat verktyg som förval från dess egenskapsvy om du vill återanvända inställningarna. Under [Hjälpmedel → Verktygsfält](../utilities/#toolbars) kan du spara verktygsfältets aktuella layout i ett paket och välja en sparad layout för dokumentet.

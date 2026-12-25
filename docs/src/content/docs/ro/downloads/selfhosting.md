@@ -1,48 +1,55 @@
 ---
-title: Selfhosting
+title: Găzduire proprie
 ---
 
-![Stable release version](https://img.shields.io/badge/dynamic/yaml?color=c4840d&label=Stable&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fstable%2Fapp%2Fpubspec.yaml&style=for-the-badge)
-![Nightly release version](https://img.shields.io/badge/dynamic/yaml?color=f7d28c&label=Nightly&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fnightly%2Fapp%2Fpubspec.yaml&style=for-the-badge)
+![Versiune stabilă](https://img.shields.io/badge/dynamic/yaml?color=c4840d&label=Stable&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fstable%2Fapp%2Fpubspec.yaml&style=for-the-badge)
+![Versiune nocturnă](https://img.shields.io/badge/dynamic/yaml?color=f7d28c&label=Nightly&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fnightly%2Fapp%2Fpubspec.yaml&style=for-the-badge)
 
-Este foarte uşor să îţi găzduieşti propriul server de fluturi.
+Poți găzdui cu ușurință propriul server web Butterfly.
 
 ## Server simplu
 
-Instalați flutter și construiți aplicația folosind:
+Instalează Flutter și [Rust cu rustup](https://rustup.rs). Pregătește o singură dată
+uneltele web, apoi compilează din rădăcina depozitului. Flutter include în versiunea finală
+analizorul OneNote generat în `app/web/pkg`.
 
 ```bash
+rustup target add wasm32-unknown-unknown
+cargo install wasm-pack --version 0.15.0 --locked
+dart pub get -C tools
 cd app
 flutter pub get
-flutter build web
+dart ../tools/build_onenote_web.dart
+flutter build web --no-pub --wasm --no-deprecated-js-interop --release --no-web-resources-cdn
+dart ../tools/build_web_service_worker.dart
 ```
 
-Serve files from `app/build/web` and fall back to `index.html` when no file
-matches the URL. This lets users open and reload direct links such as `/embed`
-and `/local/...`. For Wasm builds, serve `.mjs` as `application/javascript` and
-`.wasm` as `application/wasm`.
+Servește fișierele din `app/build/web` și trimite `index.html` când niciun fișier nu
+corespunde adresei URL. Astfel, utilizatorii pot deschide și reîncărca linkuri directe precum `/embed`
+și `/local/...`. Pentru versiunile Wasm, servește `.mjs` ca `application/javascript` și
+`.wasm` ca `application/wasm`.
 
-## Doctor
+## Docker
 
-### Dockerhub
+### Docker Hub
 
-You can pull the latest version of the image from Dockerhub using:
+Poți descărca cea mai recentă versiune a imaginii din Docker Hub folosind:
 
 ```bash
 docker pull linwooddev/butterfly
 ```
 
-The tags are:
+Etichetele sunt:
 
-- `:latest` is the current main branch
-- `:dev` is the current develop branch
-- `:stable` is the latest stable release (like the git tag)
-- `:nightly` is the latest nightly release (like the git tag)
-- Tags starting with `:v` are releases
+- `:latest` corespunde stării curente a ramurii main
+- `:dev` corespunde stării curente a ramurii develop
+- `:stable` este cea mai recentă versiune stabilă (la fel ca eticheta Git)
+- `:nightly` este cea mai recentă versiune nightly (la fel ca eticheta Git)
+- Etichetele care încep cu `:v` corespund versiunilor lansate
 
-Start the server using: `docker run -p 8080:80 -d linwooddev/butterfly`.
+Pornește serverul cu `docker run -p 8080:80 -d linwooddev/butterfly`.
 
-### Selfbuilding
+### Compilare din surse
 
-Clone the repository and run `docker build -t linwood-butterfly .` from its root.
-Start the server using: `docker run -p 8080:80 -d linwood-butterfly`.
+Clonează depozitul și rulează `docker build -t linwood-butterfly .` din rădăcina lui.
+Pornește serverul cu `docker run -p 8080:80 -d linwood-butterfly`.

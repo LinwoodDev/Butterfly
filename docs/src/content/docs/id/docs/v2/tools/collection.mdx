@@ -1,24 +1,24 @@
 ---
-title: Collection tool
+title: Koleksi
 ---
 
 import {Cursor, Selection, TextT, Trash, Stack} from "@phosphor-icons/react";
 
-:::note[⚡ Action tool]
+:::note[⚡ Tindakan]
 
-This is a special action tool.
-It can't be selected and will run the action immediately when you click on it.
+Ini adalah alat tindakan khusus.
+Alat ini tidak dapat dipilih dan langsung menjalankan tindakan saat diklik.
 
 :::
 
-With this tool group multiple elements together. For more complex grouping see [layers](../../layers).
+Gunakan alat ini untuk mengelompokkan beberapa elemen. Untuk pengelompokan yang lebih kompleks, lihat [lapisan](../../layers).
 
-When you create an object, its collection will be set to the active collection set in the configuration. To change the collection of an existing object click "Change collection" and then proceed to type the name of the collection (which may or may not already exist). Leaving the collection field empty will set the collection to the default collection.
+Objek yang dibuat akan masuk ke koleksi aktif yang ditetapkan dalam konfigurasi. Untuk mengubah koleksi objek yang sudah ada, klik “Ubah koleksi” lalu ketik nama koleksi lama atau baru. Mengosongkan kolom koleksi akan menetapkan koleksi bawaan.
 
-To select the active collection click on its name in the collection tool menu. There can only be one empty collection at once, and it will vanish as soon as another collection is selected.
+Untuk mengaktifkan koleksi, klik namanya di menu alat Koleksi. Hanya satu koleksi kosong yang bisa ada pada satu waktu. Koleksi itu menghilang segera setelah koleksi lain dipilih.
 
-* <Cursor className="inline-icon" /> `Select a custom collection` - Selects an existing named collection or creates a new empty collection, then makes it active.
-* <Selection className="inline-icon" /> `Select` - Selects all elements of the active collection.
-* <TextT className="inline-icon" /> `Rename` - Changes the name of the active collection. Renaming the default collection moves its elements into the entered collection name.
-* <Trash className="inline-icon" /> `Delete elements` - Deletes the active collection along with all of its elements.
-* <Stack className="inline-icon" /> `Move to Layer` - Moves all elements in the active collection to a specific layer.
+* <Cursor className="inline-icon" /> Pilih koleksi kustom (`Select a custom collection`) – Memilih koleksi bernama yang sudah ada atau membuat koleksi kosong baru, lalu mengaktifkannya.
+* <Selection className="inline-icon" /> Pilih (`Select`) – Memilih semua elemen dalam koleksi aktif.
+* <TextT className="inline-icon" /> Ganti nama (`Rename`) – Mengubah nama koleksi aktif. Mengganti nama koleksi bawaan akan memindahkan elemennya ke koleksi dengan nama yang dimasukkan.
+* <Trash className="inline-icon" /> Hapus elemen (`Delete elements`) – Menghapus koleksi aktif beserta semua elemennya.
+* <Stack className="inline-icon" /> Pindahkan ke lapisan (`Move to Layer`) – Memindahkan semua elemen dalam koleksi aktif ke lapisan tertentu.

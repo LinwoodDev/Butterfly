@@ -4,7 +4,7 @@ title: 区域工具
 
 区域工具用来创建，编辑和删除区域。
 
-For an overview of how areas work, see [Areas](../../areas).
+有关区域的用法，请参阅[区域](../../areas)。
 
 ## 动作
 
@@ -14,19 +14,19 @@ For an overview of how areas work, see [Areas](../../areas).
 |   中键点击  |  双手指  |  移动画布 |
 |   右键点击  |   长按  |  编辑区域 |
 
-## Configuration {#configuration}
+## 设置 {#configuration}
 
-|   属性 |  默认值  | 描述                                                                                                                                                                                                                                                                                                                                                                                                               |
-| ---: | :---: | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 询问名称 | false | Whether a name prompt will appear before creation.                                                                                                                                                                                                                                                                                                                                               |
-|   颜色 |  未设置  | Optional color used to display the area.                                                                                                                                                                                                                                                                                                                                                         |
-|  预设值 |  none | Size and aspect ratio presets in the area size controls.                                                                                                                                                                                                                                                                                                                                         |
-|   宽度 |  `0`  | The fixed width for new areas. If set to `0`, this setting will be ignored.                                                                                                                                                                                                                                                                                                      |
-|   高度 |  `0`  | The fixed height for new areas. If set to `0`, this setting will be ignored.                                                                                                                                                                                                                                                                                                     |
-|  宽高比 |  `0`  | The fixed aspect ratio for new areas. Select a preset from the segmented control or enter a custom value in the input field. An aspect ratio is defined as width / height, so values less than `1` will be taller than they are wide, and values greater than `1` will be wider than they are tall. If set to `0`, this setting will be ignored. |
+|   属性 |  默认值  | 描述                                                                                         |
+| ---: | :---: | :----------------------------------------------------------------------------------------- |
+| 询问名称 | false | 创建前是否提示输入名称。                                                                               |
+|   颜色 |  未设置  | 用于显示区域的颜色，可选。                                                                              |
+|  预设值 |   无   | 区域尺寸控件中的大小和宽高比预设。                                                                          |
+|   宽度 |  `0`  | 新区域的固定宽度。设为 `0` 时忽略此设置。                                                                    |
+|   高度 |  `0`  | 新区域的固定高度。设为 `0` 时忽略此设置。                                                                    |
+|  宽高比 |  `0`  | 新区域的固定宽高比。从分段控件中选择预设，或在输入框中填写自定义值。宽高比等于宽度除以高度。小于 `1` 时高度大于宽度，大于 `1` 时宽度大于高度。设为 `0` 时忽略此设置。 |
 
 三个宽高比预设如下：
 
 - 正方形(1:1)
-- Page portrait (1/sqrt(2)) - This is the default aspect ratio of an A4 page in portrait mode.
-- Page landscape (sqrt(2)) - This is the default aspect ratio of an A4 page in landscape mode.
+- 纵向页面（1/sqrt(2)）：A4 纵向页面的默认宽高比。
+- 横向页面（sqrt(2)）：A4 横向页面的默认宽高比。

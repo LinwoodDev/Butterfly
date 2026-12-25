@@ -1,30 +1,30 @@
 ---
-title: Barcode tool
+title: Barkod
 ---
 
-The barcode tool allows you to add machine-readable codes to the canvas.
-You can use it to create QR codes, Data Matrix codes, and Code 128 barcodes.
+Alat za bar-kodove omogućava dodavanje mašinski čitljivih kodova na platno.
+Njime možete praviti QR kodove, Data Matrix kodove i bar-kodove tipa Code 128.
 
-## Usage
+## Upotreba
 
-1. Select the barcode tool.
-2. Choose the barcode type in the tool configuration.
-3. Enter or paste the content that should be encoded.
-4. Click or drag on the canvas to place the barcode.
+1. Izaberite alat za bar-kodove.
+2. Izaberite vrstu bar-koda u podešavanjima alata.
+3. Unesite ili nalepite sadržaj koji želite da kodirate.
+4. Kliknite ili prevucite po platnu da biste postavili bar-kôd.
 
-The generated barcode is added as an element on the canvas. Use the [Select tool](../select/) to move or resize it, and the [context menu](../../context_menu/) to arrange or delete it.
+Generisani bar-kôd dodaje se kao element na platnu. Koristite [alat Izaberi](../select/) da biste ga pomerili ili promenili veličinu, a [kontekstni meni](../../context_menu/) da biste ga rasporedili ili izbrisali.
 
-## Barcode types
+## Vrste bar-kodova
 
-|         Tip | Opis                                                                                                   |
-| ----------: | :----------------------------------------------------------------------------------------------------- |
-|      QR kod | A square 2D code that is commonly used for links, short text, and contact information. |
-| Data Matrix | A compact 2D code that is useful when the barcode should stay small.                   |
-|    Code 128 | A 1D barcode for alphanumeric data.                                                    |
+|         Tip | Opis                                                                                                             |
+| ----------: | :--------------------------------------------------------------------------------------------------------------- |
+|      QR kod | Kvadratni dvodimenzionalni kôd koji se često koristi za veze, kratak tekst i podatke za kontakt. |
+| Data Matrix | Kompaktan dvodimenzionalni kôd koristan kada bar-kôd treba da ostane mali.                       |
+|    Code 128 | Jednodimenzionalni bar-kôd za alfanumeričke podatke.                                             |
 
-## Configuration
+## Podešavanja
 
-|    Property | Default | Opis                                                      |
-| ----------: | :-----: | :-------------------------------------------------------- |
-| Tip barkoda |  QR kod | The type of barcode that will be created. |
-|       Color |  Black  | The color of the generated barcode.       |
+|    Svojstvo | Podrazumevano | Opis                                                    |
+| ----------: | :-----------: | :------------------------------------------------------ |
+| Tip barkoda |     QR kod    | Vrsta bar-koda koji će biti napravljen. |
+|        Boja |      Crna     | Boja generisanog bar-koda.              |

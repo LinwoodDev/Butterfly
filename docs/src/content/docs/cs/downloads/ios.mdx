@@ -2,23 +2,23 @@
 title: iOS
 ---
 
-![Stable release version](https://img.shields.io/badge/dynamic/yaml?color=c4840d&label=Stable&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fstable%2Fapp%2Fpubspec.yaml&style=for-the-badge)
-![Nightly release version](https://img.shields.io/badge/dynamic/yaml?color=f7d28c&label=Nightly&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fnightly%2Fapp%2Fpubspec.yaml&style=for-the-badge)
+![Stabilní verze](https://img.shields.io/badge/dynamic/yaml?color=c4840d&label=Stable&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fstable%2Fapp%2Fpubspec.yaml&style=for-the-badge)
+![Noční sestavení](https://img.shields.io/badge/dynamic/yaml?color=f7d28c&label=Nightly&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fnightly%2Fapp%2Fpubspec.yaml&style=for-the-badge)
 
 import {CardGrid, TabItem, Tabs} from '@astrojs/starlight/components';
 import DownloadButton from '/src/components/DownloadButton.astro';
 
 :::warning
 
-The iOS version of Butterfly is in preview and may not work as expected.
-Click [here](https://github.com/LinwoodDev/Butterfly/issues/244) to visit the issue on GitHub to find current known bugs and updates. Please report any issues there.
+Butterfly pro iOS je zatím v předběžné verzi a nemusí fungovat podle očekávání.
+Známé chyby a aktuální informace najdete v [hlášení na GitHubu](https://github.com/LinwoodDev/Butterfly/issues/244). Případné problémy nahlaste tamtéž.
 
 :::
 
 ## Odkazy
 
 <Tabs>
-<TabItem label="Stable">
+<TabItem label="Stabilní">
   <CardGrid>
     <DownloadButton href="https://github.com/LinwoodDev/butterfly/releases/download/stable/linwood-butterfly-ios.ipa" title="IPA"/>
   </CardGrid>
@@ -30,26 +30,26 @@ Click [here](https://github.com/LinwoodDev/Butterfly/issues/244) to visit the is
 </TabItem>
 </Tabs>
 
-Read more about the nightly version of Butterfly [here](/community/nightly).
+Více o nočních sestaveních Butterfly se dozvíte [zde](/community/nightly).
 
-## Installing
+## Instalace
 
-The IPA file we distribute is unsigned. This means you'll have to sign it yourself before being able to install it onto your iOS device. \
-Fortunately, there are projects like [AltStore](https://altstore.io) (open source) or [sideloadly](https://sideloadly.io) (closed source). \
+Námi distribuovaný soubor IPA není podepsaný. Před instalací na zařízení s iOS ho proto musíte podepsat sami. \
+Pomohou vám s tím například [AltStore](https://altstore.io) s otevřeným zdrojovým kódem nebo [Sideloadly](https://sideloadly.io) s uzavřeným kódem. \
 \
-You do need an Apple ID for sideloading Butterfly. We recommend creating a new one especially for this purpose. Please log into [Apple Developer](https://developer.apple.com) at least once and accept their terms.
+K instalaci Butterfly mimo App Store potřebujete Apple ID. Doporučujeme si pro tento účel vytvořit nové Apple ID. Přihlaste se alespoň jednou na [Apple Developer](https://developer.apple.com) a přijměte podmínky používání.
 \
-If your device is running iOS 16.0 or newer, enable developer mode in Settings/Privacy/Developer Mode.
+Pokud máte iOS 16.0 nebo novější, zapněte vývojářský režim v části Nastavení → Soukromí → Vývojářský režim.
 
-## Installing (AltStore)
+## Instalace (AltStore)
 
-1. Set up AltStore using the instructions provided on the AltStore website.
-2. Get a copy of the IPA file onto your device. The best way is to download it using a web browser or sending a zip file containing the IPA to yourself. Do not use Airdrop. Also, do not send the file directly to yourself. You might not be able to open it.
-3. Open the IPA file, use the "share" menu and tap "AltStore". If your device is connected to your PC running AltServer (wired or wirelessly) it'll install automatically.
+1. Nastavte AltStore podle pokynů na jeho webu.
+2. Zkopírujte soubor IPA do svého zařízení. Nejlepší je stáhnout ho v prohlížeči nebo si ho poslat zabalený v archivu ZIP. Nepoužívejte AirDrop. Soubor si neposílejte ani přímo. Nemusel by jít otevřít.
+3. Otevřete soubor IPA a v nabídce sdílení klepněte na „AltStore“. Pokud je zařízení připojené k počítači se spuštěným AltServerem kabelem nebo bezdrátově, aplikace se nainstaluje automaticky.
 
-## Installing (Sideloadly)
+## Instalace (Sideloadly)
 
-1. Set up Sideloadly using the guides provided on sideloadly.io.
-2. Open sideloadly on your PC.
-3. Add the IPA in the top right corner, select your device and Apple ID. Click Start. The app will be installed onto your device.
-   If you get a popup saying a developer isn't trusted go to Settings/General/VPN and Device Management and change that.
+1. Nastavte Sideloadly podle návodů na sideloadly.io.
+2. Otevřete Sideloadly na počítači.
+3. Vpravo nahoře přidejte soubor IPA a vyberte zařízení a Apple ID. Klikněte na „Start“. Aplikace se nainstaluje do vašeho zařízení.
+   Pokud se zobrazí upozornění na nedůvěryhodného vývojáře, změňte nastavení v části Nastavení → Obecné → VPN a správa zařízení.

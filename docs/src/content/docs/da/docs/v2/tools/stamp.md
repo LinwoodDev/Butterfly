@@ -1,12 +1,12 @@
 ---
-title: Stamp tool
+title: Stempel
 ---
 
-The stamp tool allows you to add components to your canvas.
-Use an existing [pack](../../pack/) or create one with a reusable [component](../../pack/#components).
+Med stemplet kan du føje komponenter til lærredet.
+Brug en eksisterende [pakke](../../pack/), eller opret en med en genanvendelig [komponent](../../pack/#components).
 
 ## Konfiguration
 
-| Egenskab  | Standard | Varebeskrivelse                                                                                                                                 |
-| --------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Komponent | Ingen    | The selected component from a pack to place on the canvas. You can clear the selection in the properties panel. |
+| Egenskab  | Standard | Beskrivelse                                                                                                                           |
+| --------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Komponent | Ingen    | Den valgte komponent fra en pakke, der skal placeres på lærredet. Ryd markeringen i egenskabspanelet. |

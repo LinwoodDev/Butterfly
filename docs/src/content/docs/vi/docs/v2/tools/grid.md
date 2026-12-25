@@ -1,27 +1,27 @@
 ---
-title: Grid tool
+title: Công cụ lưới
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 Công cụ có thể bật tắt]
 
-This is a special tool.
-It can't be selected and will run the action immediately when you click on it.
+Đây là một công cụ đặc biệt.
+Bạn không thể chọn công cụ này để dùng liên tục. Khi nhấp vào, công cụ thực hiện thao tác ngay.
 
 :::
 
-With this tool you can show a grid over the canvas.
-Inputs get snapped to the grid.
+Dùng công cụ này để hiển thị lưới trên vùng vẽ.
+Vị trí nhập được căn theo lưới.
 
-The grid is a canvas aid. To draw straight lines at a chosen angle, use the [Ruler tool](../ruler/). To make a grid part of the page itself, configure a [pattern background](../../background/#pattern-layers).
+Lưới giúp bạn vẽ trên vùng vẽ. Để vẽ đường thẳng theo góc đã chọn, hãy dùng [công cụ Thước kẻ](../ruler/). Để lưới trở thành một phần của trang, hãy thiết lập [nền có họa tiết](../../background/#pattern-layers).
 
-## Configuration
+## Cấu hình
 
-|            Property |           Default           | Mô tả                                                                                                  |
-| ------------------: | :-------------------------: | :----------------------------------------------------------------------------------------------------- |
-|          Kích thước | (20, 20) | The size of the grid cells on the x and y axis.                                        |
-|              Offset |  (0, 0)  | The offset of the grid on the x and y axis.                                            |
-|             Màu sắc |            Black            | The color of the grid.                                                                 |
-|       Độ trong suốt |             255             | The opacity of the grid lines.                                                         |
-|          Độ dày nét |              1              | The width of the grid lines.                                                           |
-| Phụ thuộc thu phóng |            false            | Changes the grid cell spacing and snapping behavior relative to the zoom level.        |
-|    Phụ thuộc vị trí |            false            | Makes the grid depend on the canvas position instead of staying fixed on the viewport. |
+|          Thuộc tính |           Mặc định          | Mô tả                                                                                           |
+| ------------------: | :-------------------------: | :---------------------------------------------------------------------------------------------- |
+|          Kích thước | (20, 20) | Kích thước ô lưới theo trục x và y.                                             |
+|             Độ lệch |  (0, 0)  | Độ lệch của lưới theo trục x và y.                                              |
+|             Màu sắc |             Đen             | Màu của lưới.                                                                   |
+|           Độ mờ đục |             255             | Độ mờ đục của đường lưới.                                                       |
+|          Độ dày nét |              1              | Độ rộng của đường lưới.                                                         |
+| Phụ thuộc thu phóng |            false            | Điều chỉnh khoảng cách giữa các đường lưới và cách bắt dính theo mức thu phóng. |
+|    Phụ thuộc vị trí |            false            | Cho lưới di chuyển theo vùng vẽ thay vì cố định trong khung nhìn.               |

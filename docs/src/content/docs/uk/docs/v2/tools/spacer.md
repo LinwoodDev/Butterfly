@@ -1,11 +1,11 @@
 ---
-title: Spacer tool
+title: Інструмент «Розділювач»
 ---
 
-With this tool you can add space between elements by dragging where you want to add space. Note that [Areas](../../areas) are not affected by this tool. Only their content is.
+Цим інструментом можна додати простір між елементами, перетягнувши вказівник у потрібному місці. Зверніть увагу, що інструмент не впливає на самі [області](../../areas). Він змінює лише їхній вміст.
 
 ## Конфігурація
 
 | Властивість | Типово        | Опис                                                                           |
 | ----------- | ------------- | ------------------------------------------------------------------------------ |
-| Напрямок    | Горизонтально | Choose whether the tool adds space horizontally or vertically. |
+| Напрямок    | Горизонтально | Виберіть, чи додавати простір по горизонталі, чи по вертикалі. |

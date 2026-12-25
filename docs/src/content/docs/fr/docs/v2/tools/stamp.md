@@ -1,12 +1,12 @@
 ---
-title: Stamp tool
+title: Outil «Tampon»
 ---
 
 Libellé
-Use an existing [pack](../../pack/) or create one with a reusable [component](../../pack/#components).
+Utilisez un [pack](../../pack/) existant ou créez-en un avec un [composant](../../pack/#components) réutilisable.
 
 ## Configuration
 
-| Propriété | Par défaut | Libellé                                                                                                                                         |
-| --------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Composant | Aucun      | The selected component from a pack to place on the canvas. You can clear the selection in the properties panel. |
+| Propriété | Par défaut | Description                                                                                                                                 |
+| --------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Composant | Aucun      | Composant du pack à placer sur le canevas. Vous pouvez annuler la sélection dans le panneau des propriétés. |

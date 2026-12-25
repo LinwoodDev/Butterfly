@@ -1,14 +1,14 @@
 ---
-title: Migrating
+title: Átállás
 ---
 
-This page lists breaking changes that may affect you when updating to newer versions.
+Ez az oldal azokat a kompatibilitást érintő változásokat sorolja fel, amelyek újabb verzióra frissítéskor érinthetik Önt.
 
-## Version 2.0 (File Version 7) {#7}
+## 2.0-s verzió (7-es fájlverzió) {#7}
 
-The eraser layer has been removed. Upon updating to version 2.0, the eraser layer will be removed automatically.
+A radírréteg megszűnt. A 2.0-s verzióra frissítéskor a radírréteg automatikusan törlődik.
 
-## Older versions
+## Korábbi verziók
 
-All migrations for earlier versions will be done automatically.
-The migration code can be found [here](https://github.com/LinwoodDev/Butterfly/blob/95825da4ebbf9ded392c863da577666dbcdda45c/app/lib/models/converter.dart#L17).
+A korábbi verziókhoz szükséges összes átalakítás automatikusan megtörténik.
+Az átalakítás kódja [itt](https://github.com/LinwoodDev/Butterfly/blob/95825da4ebbf9ded392c863da577666dbcdda45c/app/lib/models/converter.dart#L17) található.

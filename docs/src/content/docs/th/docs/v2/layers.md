@@ -2,43 +2,34 @@
 title: เลเยอร์
 ---
 
-Layers allow you to separate elements from each other and choose which layers are rendered on top of
-others.
+เลเยอร์ช่วยให้แยกองค์ประกอบออกจากกันและเลือกว่าเลเยอร์ใดจะแสดงทับเลเยอร์อื่น
 
-Layers are drawn from bottom to top, so the top layer will be shown above all other layers.
+แอปวาดเลเยอร์จากล่างขึ้นบน เลเยอร์บนสุดจึงแสดงเหนือเลเยอร์อื่นทั้งหมด
 
-:::note\[Note]
+:::note
 
-Be aware that [Collections](../tools/collection) are not the same as layers. Collections are a
-lightweight way to group elements, but do not affect the order in which they are rendered.
+โปรดทราบว่า[คอลเล็กชัน](../tools/collection)ต่างจากเลเยอร์ คอลเล็กชันเป็นวิธีง่าย ๆ ในการจัดกลุ่มองค์ประกอบ โดยไม่มีผลต่อลำดับการแสดงผล
 
 :::
 
-## The Layers dialog
+## กล่องโต้ตอบเลเยอร์
 
-Open the layer dialog by clicking on the Butterfly button and selecting Layers, or by selecting the
-Layers icon in the Navigation Rail if it is enabled.
+เปิดกล่องโต้ตอบเลเยอร์โดยคลิกปุ่ม Butterfly แล้วเลือกเลเยอร์ หรือเลือกไอคอนเลเยอร์บนแถบนำทางด้านข้างหากเปิดไว้
 
-Here you can see all the layers in the project. To create a new layer, use the Create button. To
-show or hide a layer, use the eye button. To reorder the layers, click and drag the handle on the
-right. You can also delete, rename, or duplicate a layer by right-clicking the layer or selecting
-the three dots.
+ดูเลเยอร์ทั้งหมดของโครงการได้ที่นี่ ใช้ปุ่มสร้างเพื่อสร้างเลเยอร์ใหม่ ใช้ปุ่มรูปตาเพื่อแสดงหรือซ่อนเลเยอร์ คลิกแล้วลากจุดจับทางขวาเพื่อจัดเรียงเลเยอร์ใหม่ คุณยังลบ เปลี่ยนชื่อ หรือทำสำเนาเลเยอร์ได้โดยคลิกขวาที่เลเยอร์หรือเลือกจุดสามจุด
 
-## Arrange {#arrange}
+## จัดเรียง {#arrange}
 
-Within a layer you can set the rendering order by arranging the elements using
-the [context menu](../context_menu).
+ภายในเลเยอร์ คุณกำหนดลำดับการแสดงผลได้โดยจัดเรียงองค์ประกอบผ่าน[เมนูบริบท](../context_menu)
 
-|         Option | คำอธิบาย                                                                          |
-| -------------: | --------------------------------------------------------------------------------- |
-| นำขึ้นข้างหน้า | Renders the selection on top of the first element in front of it. |
-|     ส่งถอยหลัง | Renders the selection under the first element behind it.          |
-|   นำไปข้างหน้า | Renders the selection in front of everything else.                |
-|  ส่งไปข้างหลัง | Renders the selection behind everything else.                     |
+|                   ตัวเลือก | คำอธิบาย                                          |
+| -------------------------: | ------------------------------------------------- |
+| เลื่อนมาข้างหน้าหนึ่งระดับ | แสดงสิ่งที่เลือกเหนือองค์ประกอบแรกที่อยู่ข้างหน้า |
+| เลื่อนไปข้างหลังหนึ่งระดับ | แสดงสิ่งที่เลือกใต้องค์ประกอบแรกที่อยู่ข้างหลัง   |
+|             นำมาไว้หน้าสุด | แสดงสิ่งที่เลือกไว้หน้าสุด                        |
+|            ส่งไปไว้หลังสุด | แสดงสิ่งที่เลือกไว้หลังสุด                        |
 
-By default, elements within the same layer that were placed later are put in front of elements that
-were placed before them.
-This order stays consistent except when changed via the context menu.
+โดยปกติองค์ประกอบที่วางทีหลังจะอยู่หน้าองค์ประกอบที่วางก่อนในเลเยอร์เดียวกัน
+ลำดับนี้จะคงเดิมจนกว่าจะเปลี่ยนผ่านเมนูบริบท
 
-For moved elements to be placed on top, enable `Bring moved elements to front` in the behaviors
-settings.
+หากต้องการให้องค์ประกอบที่ย้ายอยู่หน้าสุด ให้เปิด `ย้ายองค์ประกอบที่เลื่อนไปไว้ด้านหน้า` ในการตั้งค่าพฤติกรรม

@@ -1,30 +1,30 @@
 ---
-title: Barcode tool
+title: バーコード
 ---
 
-The barcode tool allows you to add machine-readable codes to the canvas.
-You can use it to create QR codes, Data Matrix codes, and Code 128 barcodes.
+バーコードツールを使うと、機械で読み取れるコードをキャンバスに追加できます。
+QR コード、Data Matrix コード、Code 128 バーコードを作成できます。
 
-## Usage
+## 使い方
 
-1. Select the barcode tool.
-2. Choose the barcode type in the tool configuration.
-3. Enter or paste the content that should be encoded.
-4. Click or drag on the canvas to place the barcode.
+1. バーコードツールを選択します。
+2. ツールの設定でバーコードの種類を選択します。
+3. コードに変換する内容を入力するか、貼り付けます。
+4. キャンバス上でクリックまたはドラッグして、バーコードを配置します。
 
-The generated barcode is added as an element on the canvas. Use the [Select tool](../select/) to move or resize it, and the [context menu](../../context_menu/) to arrange or delete it.
+生成されたバーコードは、キャンバス上の要素として追加されます。移動やサイズ変更には[選択ツール](../select/)を、配置や削除には[コンテキストメニュー](../../context_menu/)を使います。
 
-## Barcode types
+## バーコードの種類
 
-|      タイプ | 説明                                                                                                     |
-| -------: | :----------------------------------------------------------------------------------------------------- |
-|  QR Code | A square 2D code that is commonly used for links, short text, and contact information. |
-| データマトリクス | A compact 2D code that is useful when the barcode should stay small.                   |
-|  コード 128 | A 1D barcode for alphanumeric data.                                                    |
+|         タイプ | 説明                                     |
+| ----------: | :------------------------------------- |
+|      QR コード | リンク、短いテキスト、連絡先情報などによく使われる正方形の二次元コードです。 |
+| Data Matrix | 小さなスペースに収めたい場合に適した、コンパクトな二次元コードです。     |
+|     コード 128 | 英数字のデータに使う一次元バーコードです。                  |
 
 ## 設定
 
-|       属性 |  デフォルト  | 説明                                                        |
-| -------: | :-----: | :-------------------------------------------------------- |
-| バーコードの種類 | QR Code | The type of barcode that will be created. |
-|        色 |   ブラック  | The color of the generated barcode.       |
+|       属性 |  デフォルト | 説明              |
+| -------: | :----: | :-------------- |
+| バーコードの種類 | QR コード | 作成するバーコードの種類です。 |
+|        色 |  ブラック  | 生成されるバーコードの色です。 |

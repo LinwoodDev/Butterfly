@@ -1,42 +1,42 @@
 ---
-title: Поддержка Stylus
+title: Поддержка стилуса
 ---
 
-This page collects the current stylus-input behavior in Butterfly.
+Здесь описано, как сейчас работает ввод стилусом в Butterfly.
 
-## Supported platforms
+## Поддерживаемые платформы
 
-- **Android / mobile:** Stylus input works best and is the main supported path today.
-- **Desktop (Linux):** Stylus input is currently limited by Flutter input support.
-- **Web:** Often a good fallback when desktop stylus behavior is inconsistent.
+- **Android и мобильные устройства:** ввод стилусом работает лучше всего на этих платформах. Сейчас им уделяется основное внимание.
+- **Настольная версия (Linux):** возможности ввода стилусом пока ограничены поддержкой со стороны Flutter.
+- **Веб-версия:** часто выручает, если в настольной версии стилус работает нестабильно.
 
-## Stylus-related settings
+## Настройки стилуса
 
-You can find stylus-related options in **Settings → Input → Stylus**:
+В разделе **Настройки → Ввод → Стилус** доступны следующие параметры:
 
-See [Settings](../settings/#inputs-and-view) for the other input and view controls.
+Об остальных параметрах ввода и отображения читайте в разделе [Настройки](../settings/#inputs-and-view).
 
-- **Stylus-only input** (changed in 2.5): helps avoid accidental finger/touch drawing when using a stylus.
-- **Stylus-only toggle on stylus detection:** when a stylus is detected, a quick Stylus-only toggle is activated; you can still disable it in **Settings → Input → Stylus**.
-- **Ignore pressure:** useful when pressure data is unreliable. This is set to help with cases where Firefox reports incorrect pressure on first input.
-- **Input test:** lets you verify what pointer/stylus events your device is currently reporting.
+- **Ввод только стилусом** (изменён в версии 2.5): помогает избежать случайных штрихов при касании экрана пальцами во время работы стилусом.
+- **Переключатель «Только стилус» при обнаружении стилуса:** при обнаружении стилуса включается быстрый переключатель режима «Только стилус». Его можно отключить в разделе **Настройки → Ввод → Стилус**.
+- **Игнорировать силу нажатия:** полезно, если устройство передаёт неточные данные о силе нажатия. Этот параметр помогает, когда Firefox сообщает неверную силу нажатия при первом касании.
+- **Проверка ввода:** позволяет узнать, какие события указателя или стилуса передаёт устройство.
 
-## Stylus shortcuts and pointer test
+## Быстрые действия стилуса и проверка указателя
 
-Butterfly supports stylus shortcuts (button mappings can vary by device/OS). If shortcuts do not behave as expected, open **Input test** first and check button values:
+Butterfly поддерживает быстрые действия стилуса. Назначение кнопок может зависеть от устройства и операционной системы. Если быстрые действия работают не так, как ожидалось, сначала откройте **Проверку ввода** и проверьте значения кнопок:
 
-You can assign the buttons to [tool activators and document actions](../shortcuts/#tool-activators).
+Кнопкам можно назначить [активацию инструментов и действия с документом](../shortcuts/#tool-activators).
 
-- **Primary button** commonly appears as `10` (`2`)
-- **Secondary button** commonly appears as `100` (`4`) or `100000` (`32`)
+- **Основная кнопка** обычно отображается как `10` (`2`).
+- **Дополнительная кнопка** обычно отображается как `100` (`4`) или `100000` (`32`).
 
-These values are bit mappings from pointer button flags.
+Эти значения соответствуют битам флагов кнопок указателя.
 
-## Known framework limitations
+## Известные ограничения фреймворка
 
-Some stylus issues come from Flutter input handling rather than Butterfly directly.
+Некоторые проблемы со стилусом связаны с обработкой ввода во Flutter, а не с самим Butterfly.
 
-- Android S-Pen tracking issue: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846)
-- Linux stylus issue: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
+- Проблема с отслеживанием S Pen на Android: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846)
+- Проблема со стилусом в Linux: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
 
-If your setup is affected, please still report it in Butterfly issues with your platform, device model, and app version.
+Если вы столкнулись с одной из этих проблем, всё равно сообщите о ней в разделе Issues проекта Butterfly. Укажите платформу, модель устройства и версию приложения.

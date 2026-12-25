@@ -1,42 +1,39 @@
 ---
-title: Polygon tool
+title: Đa giác
 ---
 
 import {Check, Trash, Polygon} from "@phosphor-icons/react";
 
-With this tool you can create custom shapes.
+Công cụ này cho phép tạo hình dạng tùy chỉnh.
 
-## Usage
+## Cách dùng
 
-1. Click on the canvas to add the first point of the polygon.
-2. Click again to add subsequent points.
-3. Now you have three options to finish the polygon:
-   1. Click in the toolbar on the <Check className="inline-icon" /> `Finish` button. This will connect the last point to the first
-      point.
-   2. Click in the toolbar on the <Polygon className="inline-icon" /> `Submit` button. This will create the polygon without connecting
-      the last point to the first.
-   3. Change the tool. This will also create the polygon without connecting the last point to the
-      first.
-4. If you want to remove the selected point, click on the <Trash className="inline-icon" /> `Delete` button in the toolbar.
-5. To edit a point, click on it and drag it to round it off. To return to edit mode, open its [Context menu](../../context_menu) and click <Polygon className="inline-icon" /> `Edit`.
+1. Nhấp vào vùng vẽ để thêm điểm đầu tiên của đa giác.
+2. Nhấp tiếp để thêm các điểm sau.
+3. Bạn có ba cách để hoàn tất đa giác.
+   1. Nhấp nút <Polygon className="inline-icon" /> `Khép hình` trên thanh công cụ. Thao tác này nối điểm cuối với điểm đầu.
+   2. Nhấp nút <Check className="inline-icon" /> `Xác nhận mà không khép hình` trên thanh công cụ. Thao tác này tạo đa giác mà không nối điểm cuối với điểm đầu.
+   3. Đổi công cụ. Cách này cũng tạo đa giác mà không nối điểm cuối với điểm đầu.
+4. Để bỏ điểm đã chọn, nhấp nút <Trash className="inline-icon" /> `Xóa` trên thanh công cụ.
+5. Để chỉnh sửa một điểm, nhấp vào điểm đó rồi kéo để bo tròn góc. Để trở lại chế độ chỉnh sửa, mở [menu ngữ cảnh](../../context_menu) của đa giác rồi nhấp <Polygon className="inline-icon" /> `Chỉnh sửa`.
 
-## Bézier Curves
+## Đường cong Bézier
 
-You can use this tool to create Bézier Curves which gives your shape a smooth curvature.
-To adjust the curvature around a selected point, drag on the paper until a tangent line appears.
+Bạn có thể dùng công cụ này để tạo đường cong Bézier, giúp hình có độ cong mượt mà.
+Để điều chỉnh độ cong quanh điểm đã chọn, kéo trên giấy cho đến khi xuất hiện đường tiếp tuyến.
 
-## Toolbar
+## Thanh công cụ
 
-While in Polygon edit mode the toolbar contains the following buttons:
+Trong chế độ chỉnh sửa đa giác, thanh công cụ có các nút sau.
 
-* <Trash className="inline-icon" /> `Delete` - Allows you to delete the selected point of the polygon.
-* <Check className="inline-icon" /> `Finish` - Connects the last point to the first point, completing the polygon.
-* <Polygon className="inline-icon" /> `Submit` - Completes the polygon without connecting the last point to the first.
+* <Trash className="inline-icon" /> `Xóa` - Xóa điểm đã chọn của đa giác.
+* <Polygon className="inline-icon" /> `Khép hình` - Nối điểm cuối với điểm đầu để khép kín đa giác.
+* <Check className="inline-icon" /> `Xác nhận mà không khép hình` - Hoàn tất đa giác mà không nối điểm cuối với điểm đầu.
 
-## Configuration
+## Cài đặt
 
-|   Property |          Default          | Mô tả                                                |
-| ---------: | :-----------------------: | :--------------------------------------------------- |
-| Độ dày nét |             5             | The width of the stroke                              |
-|    Màu sắc |    Solid Color (Black)    | [Paint](../../paints/) used for the polygon outline. |
-|         Tô | Solid Color (Transparent) | [Paint](../../paints/) used inside the polygon.      |
+| Thuộc tính |       Mặc định       | Mô tả                                        |
+| ---------: | :------------------: | :------------------------------------------- |
+| Độ dày nét |           5          | Độ dày nét                                   |
+|    Màu sắc |     Màu đơn (đen)    | [Cách tô](../../paints/) đường viền đa giác. |
+|         Tô | Màu đơn (trong suốt) | [Cách tô](../../paints/) bên trong đa giác.  |

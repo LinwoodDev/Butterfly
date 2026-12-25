@@ -2,58 +2,58 @@
 title: Asetukset
 ---
 
-Open **Settings** with the gear button on the Home view or from the Butterfly menu in a document. Use the search field to find a setting by name. Many settings pages also have a reset action for returning that section to its defaults.
+Avaa **Asetukset** aloitusnäkymän hammasrataspainikkeella tai asiakirjan Butterfly-valikosta. Etsi asetusta nimellä hakukentästä. Monilla asetussivuilla on myös toiminto, jolla osion oletusasetukset voi palauttaa.
 
-## General and Personalization
+## Yleiset ja mukauttaminen
 
-**General** shows the current version and links to release notes, support, source code, and project information. **Personalization** controls the app's theme, design, language, interface density, high contrast mode, and the native title bar where available.
+**Yleiset** näyttää nykyisen version sekä linkit julkaisutietoihin, tukeen, lähdekoodiin ja projektin tietoihin. **Mukauttaminen** sisältää sovelluksen teeman, ulkoasun, kielen, käyttöliittymän tiheyden, suuren kontrastin tilan ja tuetuilla alustoilla järjestelmän otsikkopalkin asetukset.
 
-Use **Copy system information** to copy the Butterfly version, available device and operating system details, and reported RAM. **Report a bug** lets you review these details and choose whether to include them in the GitHub form. The **Relevant log output** field includes system details, the current error and stack trace when available, and up to three warnings or errors from the last five minutes. Long entries are shortened. Remove private details from the preview before opening GitHub. The link sends the included details to Linwood and GitHub.
+Valitse **Kopioi järjestelmän tiedot**, jos haluat kopioida Butterfly-version, saatavilla olevat laite- ja käyttöjärjestelmätiedot sekä ilmoitetun RAM-muistin määrän. **Ilmoita virheestä** antaa sinun tarkistaa tiedot ja valita, sisällytetäänkö ne GitHub-lomakkeeseen. Kentässä **Relevant log output** näkyvät järjestelmätiedot, nykyinen virhe ja pinon jäljitys, jos ne ovat saatavilla, sekä enintään kolme varoitusta tai virhettä viimeiseltä viideltä minuutilta. Pitkät merkinnät lyhennetään. Poista yksityiset tiedot esikatselusta ennen GitHubin avaamista. Linkki lähettää mukaan valitut tiedot Linwoodille ja GitHubille.
 
-## Käyttäytymiset
+## Toiminta
 
-Choose whether Butterfly saves automatically, saves after a delay, keeps a visible Save button, or requires manual saving. If you choose delayed autosave, set the delay here too. You can also choose what opens at startup and whether the app starts in full screen.
+Valitse, tallentaako Butterfly automaattisesti, tallentaako se viiveellä, pitääkö se Tallenna-painikkeen näkyvissä vai edellyttääkö se käsin tallentamista. Jos valitset viivästetyn automaattisen tallennuksen, määritä tässä myös viive. Voit myös valita, mitä käynnistyksen yhteydessä avataan ja käynnistyykö sovellus koko näytön tilassa.
 
-The **Document states** page under Behaviors controls which editor state Butterfly remembers between sessions. It can remember the current page, camera position, locks, selected tool, navigator, layers, and areas. These are view and editing preferences; they are separate from the document content itself.
+Toiminta-asetusten **Asiakirjojen tilat** -sivulla voit valita, mitä muokkaimen tilatietoja Butterfly muistaa istuntojen välillä. Se voi muistaa nykyisen sivun, kameran sijainnin, lukitukset, valitun työkalun, navigaattorin, tasot ja alueet. Nämä näkymän ja muokkauksen asetukset ovat erillään asiakirjan sisällöstä.
 
-**Automatic thumbnail framing** chooses how **Update thumbnail on close** captures the last active page. **Whole page content** is the default and fits all visible content into the thumbnail. Choose **Last viewport** to capture the view you left on screen. Automatic updates start enabled for newly created documents; manually capturing a thumbnail disables them for that document.
+**Pikkukuvan automaattinen rajaus** määrää, miten **Päivitä pikkukuva suljettaessa** tallentaa viimeksi aktiivisena olleen sivun. Oletusasetus **Koko sivun sisältö** sovittaa kaiken näkyvän sisällön pikkukuvaan. Valitse **Viimeisin näkymä**, jos haluat tallentaa näytölle jättämäsi näkymän. Automaattiset päivitykset ovat uusissa asiakirjoissa aluksi käytössä. Pikkukuvan tallentaminen käsin poistaa ne käytöstä kyseisessä asiakirjassa.
 
-**Collaboration options** sets the default toolbar, page, area, cursor, and live preview behavior for new [collaboration sessions](../collaboration/#collaboration-options).
+**Yhteistyön valinnat** määrittää työkalupalkin, sivun, alueen, osoittimien ja reaaliaikaisten esikatselujen oletustoiminnan uusissa [yhteistyöistunnoissa](../collaboration/#collaboration-options).
 
-Other Behavior settings control canvas navigation, rendering, and how imported material is placed. For example, **Spread to pages** affects page based imports, while **Image scale** changes the size used for imported images.
+Muut toiminta-asetukset ohjaavat piirtoalueella liikkumista, renderöintiä ja tuodun sisällön sijoittamista. Esimerkiksi **Levitä sivuille** vaikuttaa sivupohjaiseen tuontiin ja **Kuvan mittakaava** muuttaa tuotavien kuvien kokoa.
 
-### Kuvan kätkön koko
+### Kuvavälimuistin koko
 
-**Settings → Behaviors → Image cache size** limits how much memory Butterfly uses to cache images **per open document**. A larger cache can make scrolling through image-heavy notes smoother.
+**Asetukset → Toiminta → Kuvavälimuistin koko** rajoittaa kuvien välimuistin muistinkäyttöä **kutakin avointa asiakirjaa kohti**. Suurempi välimuisti voi sujuvoittaa runsaasti kuvia sisältävien muistiinpanojen vieritystä.
 
-By default, **Automatic** chooses a limit based on the RAM your device reports. This can be slightly less than the advertised capacity.
+Oletusasetus **Automaattinen** valitsee rajan laitteen ilmoittaman RAM-muistin määrän perusteella. Määrä voi olla hieman ilmoitettua nimelliskapasiteettia pienempi.
 
-| Typical device RAM | Reported RAM       | Automatic limit per document |
-| ------------------ | ------------------ | ---------------------------: |
-| 4 GB or less       | Below 5 GiB        |                      128 MiB |
-| 6 GB               | 5 to under 7 GiB   |                      192 MiB |
-| 8 GB               | 7 to under 10 GiB  |                      256 MiB |
-| 12 GB              | 10 to under 14 GiB |                      384 MiB |
-| 16 GB or more      | 14 GiB or more     |                      512 MiB |
+| Laitteen tyypillinen RAM-muisti | Ilmoitettu RAM-muisti          | Automaattinen raja asiakirjaa kohti |
+| ------------------------------- | ------------------------------ | ----------------------------------: |
+| 4 GB tai vähemmän               | Alle 5 GiB                     |                             128 MiB |
+| 6 GB                            | Vähintään 5 mutta alle 7 GiB   |                             192 MiB |
+| 8 GB                            | Vähintään 7 mutta alle 10 GiB  |                             256 MiB |
+| 12 GB                           | Vähintään 10 mutta alle 14 GiB |                             384 MiB |
+| Vähintään 16 GB                 | Vähintään 14 GiB               |                             512 MiB |
 
-If Butterfly can't detect the device's RAM, it uses 128 MiB.
+Jos Butterfly ei pysty tunnistamaan RAM-muistin määrää, se käyttää 128 MiB:n rajaa.
 
-To set your own limit, drag the slider or enter an exact value in MiB. **Extended range** lets you drag to higher values without changing the current selection. Choose **Automatic** to restore the recommended limit, then select **Save**.
+Voit määrittää oman rajan vetämällä liukusäädintä tai antamalla tarkan arvon mebitavuina (MiB). **Laajennettu alue** sallii liukusäätimen vetämisen suurempiin arvoihin muuttamatta nykyistä valintaa. Palauta suositeltu raja valitsemalla **Automaattinen** ja sitten **Tallenna**.
 
-## Inputs and View {#inputs-and-view}
+## Syötteet ja näkymä {#inputs-and-view}
 
-**Inputs** has separate Mouse, Touch, Keyboard, and Stylus pages. Assign tool activators and document actions, adjust input sensitivity, and use the pointer test to inspect input events. See [Shortcuts](../shortcuts/) and [Stylus support](../stylus-support/) for detailed controls.
+**Syötteet** sisältää omat sivut hiirelle, kosketukselle, näppäimistölle ja kosketuskynälle. Määritä työkalujen aktivoinnit ja asiakirjatoiminnot, säädä syötteen herkkyyttä ja tarkastele syötetapahtumia osoitintestillä. Tarkat ohjeet löydät sivuilta [Pikanäppäimet](../shortcuts/) ja [Kosketuskynän tuki](../stylus-support/).
 
-**View** changes the layout of the editor: zoom controls, properties panel, toolbar position and size, navigation rail, and navigator previews. Its Home section controls file thumbnails and whether file extensions are shown. These settings affect the interface across documents; the [Utilities camera tab](../utilities/#camera) changes the view of the current document.
+**Näkymä** muuttaa muokkaimen asettelua, kuten zoomaussäätimiä, ominaisuuspaneelia, työkalupalkin sijaintia ja kokoa, navigointipalkkia ja navigaattorin esikatseluja. Sen Koti-osiossa voit valita, näytetäänkö tiedostojen pikkukuvat ja tiedostopäätteet. Nämä asetukset vaikuttavat kaikkien asiakirjojen käyttöliittymään. [Apuohjelmien Kamera-välilehti](../utilities/#camera) muuttaa nykyisen asiakirjan näkymää.
 
-**Camera controls** can be **Temporary on mobile** (the default), **Hidden**, **Temporary**, or **Always**. Temporary controls appear when you zoom or rotate and fade out after five seconds of inactivity. They stay visible while you interact with the controls or edit a value. Temporary on mobile keeps the controls always visible on larger screens. Choose their position, layout, and rotation display separately in View.
+**Kameran hallinnan** vaihtoehdot ovat **Väliaikainen matkapuhelimessa** (oletus), **Piilotettu**, **Väliaikainen** ja **Aina**. Tilapäiset säätimet tulevat näkyviin zoomattaessa tai kierrettäessä ja häviävät viiden sekunnin käyttämättömyyden jälkeen. Ne pysyvät näkyvissä, kun käytät säätimiä tai muokkaat arvoa. Väliaikainen matkapuhelimessa pitää säätimet aina näkyvissä suuremmilla näytöillä. Valitse niiden sijainti, asettelu ja kierron näyttötapa erikseen Näkymä-asetuksissa.
 
-## Data and Connections {#data-and-connections}
+## Tiedot ja yhteydet {#data-and-connections}
 
-**Data** contains backup and data directory options, template and pack management, file export, and settings import, export, or reset. Before changing the data directory, see [Storage](../storage/#data-directory) for where Butterfly keeps documents and reusable assets.
+**Tiedot** sisältää varmuuskopioinnin ja datakansion asetukset, mallien ja pakettien hallinnan, tiedostojen viennin sekä asetusten tuonnin, viennin ja nollauksen. Ennen kuin muutat datakansiota, tarkista sivulta [Tallennus](../storage/#data-directory), missä Butterfly säilyttää asiakirjoja ja uudelleen käytettäviä resursseja.
 
-**Connections** manages external storage on supported native platforms. Add a connection, choose the default connection, or open one to manage it. See [Remote storage](../storage/#remote) for the WebDAV setup steps and offline sync behavior. Connections are unavailable in the web app.
+**Yhteydet** hallitsee ulkoista tallennustilaa tuetuissa laitteelle asennetuissa sovelluksissa. Lisää yhteys, valitse oletusyhteys tai avaa yhteys hallintaa varten. WebDAV-asetukset ja synkronointi offline-tilassa esitellään kohdassa [Etätallennus](../storage/#remote). Yhteydet eivät ole käytettävissä verkkosovelluksessa.
 
-## Experiments and Logs
+## Kokeet ja lokit
 
-**Experiments** contains optional features that may change, including [Collaboration](../collaboration/). **Logs** provides diagnostic information when you need to investigate a problem or report a bug.
+**Kokeet** sisältää valinnaisia ominaisuuksia, jotka voivat muuttua, kuten [yhteistyön](../collaboration/). **Lokit** tarjoaa diagnostiikkatietoja ongelmien selvittämiseen ja virheistä ilmoittamiseen.

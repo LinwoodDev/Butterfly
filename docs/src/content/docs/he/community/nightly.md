@@ -1,22 +1,23 @@
 ---
-title: Nightly Builds
+title: גרסאות ליליות
 ---
 
 :::warning
 
-Do not use the nightly version of Butterfly for production.
+אין להשתמש בגרסה הלילית של Butterfly בסביבת ייצור.
 
 :::
 
-Nightly builds are designed to give you the option to test the latest version and get the newest features and give feedback.
+בגרסאות הליליות תוכלו לבדוק את הגרסה העדכנית ביותר, להתנסות בתכונות החדשות
+ולתת משוב.
 
-## Get the builds
+## הורדת הגרסאות
 
-Go to the download pages of your platform.
-All nightly builds get also published as pre-release on github.
+יש לעבור לדף ההורדות של הפלטפורמה שלכם.
+כל הגרסאות הליליות מתפרסמות גם כגרסאות מקדימות ב־GitHub.
 
 ## ניסויים
 
-Experiments are features that are not ready for production yet.
-Default they are disabled. You can enable them in the settings under `Experiments`.
-This tab is only visible in the nightly version.
+ניסויים הם תכונות שעדיין אינן מוכנות לשימוש שוטף.
+כברירת מחדל הן מושבתות. אפשר להפעיל אותן בהגדרות תחת `ניסויים`.
+לשונית זו מופיעה רק בגרסה הלילית.

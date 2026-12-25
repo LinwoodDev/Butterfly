@@ -60,8 +60,8 @@
   "physicalPixelDensity": "Fyzická hustota pixelů",
   "devicePixelRatio": "Poměr pixelů zařízení",
   "displayCalibrationSettingsDescription": "Porovnej známou délku, změř referenci nebo zadej PPI. Uloženo pro tento displej a škálování. Přepočítávej po změně zobrazení.",
-  "strokeWidth": "Šířka",
-  "strokeStyle": "Styl tahů",
+  "strokeWidth": "Šířka tahu",
+  "strokeStyle": "Styl tahu",
   "dashLength": "Délka pomlčky",
   "gapLength": "Délka mezery",
   "includeEraser": "Zahrnout gumu?",
@@ -70,17 +70,17 @@
   "@pen": {
     "description": "Pen tool"
   },
-  "invertedPen": "Invertovaný stylus",
+  "invertedPen": "Obrácené pero",
   "eraser": "Guma",
   "@eraser": {
     "description": "Eraser tool"
   },
-  "stroke": "Zdvih",
+  "stroke": "Tah",
   "label": "Štítek",
   "@label": {
     "description": "Label tool"
   },
-  "delete": "Vymazat",
+  "delete": "Smazat",
   "@delete": {
     "description": "Delete action"
   },
@@ -176,12 +176,12 @@
   },
   "solid": "Pevný",
   "solidColor": "Plná barva",
-  "gradient": "Sklon",
+  "gradient": "Přechod",
   "gradientType": "Typ přechodu",
   "linear": "Lineární",
-  "radial": "Radial",
-  "tint": "Tint",
-  "blur": "Blur",
+  "radial": "Radiální",
+  "tint": "Odstín",
+  "blur": "Rozostření",
   "double": "Dvojitý",
   "dotted": "Tečkovaný",
   "dottedDark": "Tečkovaná tmavá",
@@ -205,7 +205,7 @@
     "description": "Share action"
   },
   "spacing": "Rozestup",
-  "padding": "Padding",
+  "padding": "Vnitřní odsazení",
   "@padding": {
     "description": "Padding around an exported image"
   },
@@ -258,8 +258,8 @@
       }
     }
   },
-  "waypoints": "Body",
-  "origin": "Původ",
+  "waypoints": "Trasové body",
+  "origin": "Počátek souřadnic",
   "@origin": {
     "description": "Origin point"
   },
@@ -328,7 +328,7 @@
   "@back": {
     "description": "Back action"
   },
-  "forward": "Přeposlat",
+  "forward": "Vpřed",
   "@forward": {
     "description": "Forward action"
   },
@@ -478,7 +478,7 @@
   "@text": {
     "description": "Text tool"
   },
-  "welcome": "Vítej v Linwood Butterfly {codeName}",
+  "welcome": "Vítejte v Linwood Butterfly {codeName}!",
   "@welcome": {
     "placeholders": {
       "codeName": {
@@ -545,7 +545,7 @@
     "description": "PDF format"
   },
   "importPdf": "Importovat PDF",
-  "pdfImportSelectionCount": "{total, plural, =1{{selected} vybráno 1 stránku} other{{selected} z {total} stránky byly vybrány}}",
+  "pdfImportSelectionCount": "{total, plural, =1{Vybrané stránky: {selected} z 1} other{Vybrané stránky: {selected} z {total}}}",
   "@pdfImportSelectionCount": {
     "description": "Number of selected pages out of the total in the PDF import dialog",
     "placeholders": {
@@ -565,7 +565,7 @@
     "description": "Start action"
   },
   "noRecentFiles": "Žádné nedávné soubory",
-  "countPages": "{count,plural, =0{Žádné stránky} =1{1 stránka} other{{count} stránky}}",
+  "countPages": "{count, plural, =0{Žádné stránky} =1{{count} stránka} few{{count} stránky} other{{count} stránek}}",
   "@countPages": {
     "placeholders": {
       "count": {
@@ -591,6 +591,15 @@
   "invertSelection": "Obrátit výběr",
   "errorWhileImporting": "Chyba při importovaní",
   "errorWhileImportingContent": "Při nahrávaní souboru došlo k chybě",
+  "noteNotFound": "Poznámka „{path}“ nebyla nalezena.",
+  "@noteNotFound": {
+    "placeholders": {
+      "path": {
+        "type": "String",
+        "example": "Notes/Meeting.bfly"
+      }
+    }
+  },
   "showDetails": "Zobrazit podrobnosti",
   "hideDetails": "Skrýt podrobnosti",
   "error": "Chyba",
@@ -618,7 +627,7 @@
   "connectionPasswordDescription": "Použijte své WebDAV heslo nebo heslo aplikace od poskytovatele. Pro Nextcloud, otevřete osobní nastavení → Bezpečnost, vytvořte heslo aplikace s názvem Butterfly a vložte jej zde.",
   "connectionSyncRootDescription": "Ponechte celý adresář dokumentů k dispozici offline, včetně jeho podsložek. Povolte například přístup ke všem poznámkám bez připojení k internetu.",
   "deleteConnection": "Odstranit připojení",
-  "deleteConnectionDescription": "Odstranit připojení \"{name}\" z Butterfly? Soubory uložené v tomto připojení nebudou smazány.",
+  "deleteConnectionDescription": "Odebrat připojení „{name}“ z Butterfly? Soubory uložené v tomto připojení zůstanou zachovány.",
   "@deleteConnectionDescription": {
     "placeholders": {
       "name": {
@@ -628,12 +637,15 @@
   },
   "connect": "Připojit",
   "username": "Uživatelské jméno",
+  "encryptedArchive": "Šifrovaný archiv ZIP",
+  "incorrectPassword": "Nesprávné heslo. Zkuste to znovu.",
+  "incorrectArchivePassword": "Nesprávné heslo k archivu ZIP. Zkuste to znovu.",
   "password": "Heslo",
   "authenticationPassword": "Autentizační heslo",
   "documentEncryptionPassword": "Šifrovací heslo dokumentu",
   "documentEncryptionPasswordDescription": "Vyberte samostatné heslo pro zašifrování dokumentů vytvořených v tomto připojení. Použijte stejné heslo na ostatních zařízeních pro jejich otevření. Ponechte prázdné pro nešifrování nových dokumentů.\n\nPříklad: použijte přístupovou frázi, kterou si můžete ponechat ve správci hesel.",
   "documentEncryptionEnabled": "Šifrování dokumentů povoleno",
-  "reauthenticate": "Reauthenticate",
+  "reauthenticate": "Znovu ověřit",
   "addDocumentEncryptionPassword": "Přidat šifrovací heslo dokumentu",
   "changeDocumentEncryptionPassword": "Změnit šifrovací heslo dokumentu",
   "webNotSupported": "Web není podporován",
@@ -687,7 +699,7 @@
   "@shape": {
     "description": "Shape tool"
   },
-  "table": "Stupeň úvěrové kvality 1",
+  "table": "Tabulka",
   "@table": {
     "description": "Table tool and element"
   },
@@ -708,7 +720,7 @@
   "verticalBorder": "Vertikální okraj",
   "rowHeight": "Výška řádku",
   "columnWidth": "Šířka sloupce",
-  "border": "Border",
+  "border": "Ohraničení",
   "circle": "Kruh",
   "@circle": {
     "description": "Shape type"
@@ -778,8 +790,8 @@
   },
   "folderSynced": "Složka synchronizována",
   "syncRootDirectory": "Synchronizovat kořenový adresář",
-  "stylus": "Stylus",
-  "penOnlyInput": "Stylus only input",
+  "stylus": "Dotykové pero",
+  "penOnlyInput": "Pouze vstup perem",
   "@penOnlyInput": {
     "description": "Setting to enable stylus only input mode"
   },
@@ -789,23 +801,23 @@
   "automatic": "Automaticky",
   "alwaysOn": "Vždy zapnuto",
   "alwaysOff": "Vždy vypnuto",
-  "showPenOnlyToggle": "Zobrazit pouze přepnutí stylusu",
+  "showPenOnlyToggle": "Zobrazit přepínač režimu „Pouze pero“",
   "@showPenOnlyToggle": {
     "description": "Setting to show stylus only toggle button when stylus is detected"
   },
   "inputGestures": "Gesta",
   "inputGesturesDescription": "Umožňuje přesouvat a přiblížit plátno s dotykovými gesty, i když je vybrán nástroj pro kreslení.",
   "nativeTitleBar": "Nativní titulek",
-  "mode": "Mode",
+  "mode": "Režim",
   "syncMode": "Režim synchronizace",
   "connection": "Připojení",
   "always": "Vždy",
   "@always": {
     "description": "Frequency"
   },
-  "noMobile": "Žádný mobil",
+  "noMobile": "Bez mobilních dat",
   "syncModeAlwaysDescription": "Synchronizuje vzdálené soubory automaticky, kdykoli se změní.",
-  "syncModeNoMobileDescription": "Synchronizuje se automaticky s výjimkou mobilních zařízení, která mohou snížit využití mobilních dat.",
+  "syncModeNoMobileDescription": "Synchronizuje automaticky, pokud nepoužíváte mobilní data.",
   "manual": "Ruční",
   "@manual": {
     "description": "Manual mode"
@@ -837,7 +849,7 @@
   "@element": {
     "description": "Element object"
   },
-  "painter": "Malíř",
+  "painter": "Kreslicí nástroj",
   "@painter": {
     "description": "Painter object"
   },
@@ -892,7 +904,7 @@
   },
   "shortcuts": "Zkratky",
   "repeatedTapShortcuts": "Dvojité a trojité kohoutky",
-  "repeatedTapShortcutsDescription": "Přiřazení jakéhokoliv zástupce v této sekci může zpozdit normální kohoutky a začátek kreslení pro odpovídající vstup během kontroly Butterfly pro více klepnutí. Pohyb dostatečně dalece obnoví normální vstup bez čekání na časový limit klepnutí. Nastavte zkratky dvojitého a trojitého klepnutí pro tento vstup na NE pro odstranění tohoto zpoždění.",
+  "repeatedTapShortcutsDescription": "Když zde nastavíte zkratku, Butterfly u daného vstupu čeká na další klepnutí. To může zpozdit běžné klepnutí i začátek kreslení. Při dostatečném pohybu čekání skončí. Chcete-li prodlevu odstranit, zrušte pro daný vstup zkratky pro dvojité i trojité klepnutí.",
   "middle": "Uprostřed",
   "@middle": {
     "description": "Mouse button"
@@ -901,7 +913,7 @@
   "@first": {
     "description": "Mouse button"
   },
-  "second": "Sekunda",
+  "second": "Druhé",
   "@second": {
     "description": "Mouse button"
   },
@@ -920,7 +932,7 @@
       }
     }
   },
-  "tools": "Nástroje a nářadí",
+  "tools": "Nástroje",
   "@tools": {
     "description": "Tools list"
   },
@@ -929,7 +941,7 @@
   "@grid": {
     "description": "Helper tool"
   },
-  "ruler": "Řidič",
+  "ruler": "Pravítko",
   "@ruler": {
     "description": "Helper tool"
   },
@@ -971,7 +983,7 @@
   "components": "Součásti",
   "waypoint": "Trasový bod",
   "actions": "Akce",
-  "painters": "Malířské tmely",
+  "painters": "Kreslicí nástroje",
   "breakingChangesTitle": "Zlomit změny",
   "breakingChangesMessage": "V této verzi jsou přerušované změny. Před aktualizací si prosím přečtěte seznam změn. Aktuální verze souboru je {version}, nová verze je {newVersion}.",
   "@breakingChangesMessage": {
@@ -993,10 +1005,10 @@
   "paragraph": "Odstavec",
   "fontFamily": "Rodina písma",
   "smoothing": "Vyhlazování",
-  "streamline": "Streamline",
+  "streamline": "Stabilizace tahu",
   "presentation": "Zobrazení",
   "simple": "Jednoduchý",
-  "createPresentation": "Create presentation",
+  "createPresentation": "Vytvořit prezentaci",
   "addSlide": "Přidat nový snímek",
   "updateSlide": "Aktualizovat snímek",
   "deleteSlide": "Odstranit snímek",
@@ -1010,13 +1022,13 @@
       }
     }
   },
-  "configureKeyframe": "Configure keyframe",
+  "configureKeyframe": "Nastavit klíčový snímek",
   "addKeyframe": "Zde přidejte klíčový rám",
   "updateKeyframe": "Aktualizovat z aktuální kamery",
   "deleteKeyframe": "Odstranit klíčový rám",
   "markAsSlide": "Označit jako snímek",
   "removeSlideMarker": "Odstranit značku snímku",
-  "frameValue": "Frame {frame}",
+  "frameValue": "Snímek {frame}",
   "@frameValue": {
     "placeholders": {
       "frame": {
@@ -1024,7 +1036,7 @@
       }
     }
   },
-  "keyframeAtFrame": "Keyframe · Frame {frame}",
+  "keyframeAtFrame": "Klíčový snímek · Snímek {frame}",
   "@keyframeAtFrame": {
     "placeholders": {
       "frame": {
@@ -1058,7 +1070,7 @@
   "clearStyle": "Vymazat styl",
   "unknownImportType": "Neznámý typ importu",
   "sureImportTemplate": "Jste si jisti, že chcete importovat šablonu?",
-  "frame": "Rámeček",
+  "frame": "Snímek",
   "@frame": {
     "description": "Frame object"
   },
@@ -1084,7 +1096,7 @@
   "exitPresentationDescription": "Stisknutím tlačítka úniku nebo přejetím dolů ukončíte prezentaci",
   "pausePresentation": "Pozastavit prezentaci",
   "pausePresentationDescription": "Klepněte na obrazovku nebo stiskněte mezerník pro pozastavení nebo pokračování prezentace",
-  "keyframe": "Keyframe",
+  "keyframe": "Klíčový snímek",
   "endOfPresentation": "Dosáhli jste konce prezentace",
   "startOfPresentation": "Dosáhli jste začátku prezentace",
   "palettes": "Palety",
@@ -1127,6 +1139,7 @@
     "description": "Files list"
   },
   "sortBy": "Seřadit podle",
+  "sortByName": "Seřadit podle názvu",
   "location": "Poloha",
   "whatsNew": "Co je nového?",
   "unstar": "Odebrat z oblíbených",
@@ -1276,9 +1289,9 @@
   "showCursor": "Zobrazit kurzory kolaborátora",
   "showCursorDescription": "Podívejte se, kde ostatní spolupracovníci míří na plátno.",
   "showTemporary": "Zobrazit živé náhledy",
-  "showTemporaryDescription": "Před dokončením se podívejte na tahy a úpravy ostatních spolupracovníků. Může ovlivnit výkon pomalejších zařízení nebo spojení.",
-  "webRtc": "Web RTC",
-  "webSocket": "Webová raketa",
+  "showTemporaryDescription": "Zobrazí tahy a úpravy ostatních už během práce. Na pomalejších zařízeních nebo při pomalém připojení může snížit výkon.",
+  "webRtc": "WebRTC",
+  "webSocket": "WebSocket",
   "iceServer": "Server ICE",
   "port": "Přístav",
   "@port": {
@@ -1383,7 +1396,7 @@
   "@zoomControl": {
     "description": "Show zoom controls in the canvas view"
   },
-  "showThumbnails": "Show thumbnails",
+  "showThumbnails": "Zobrazit náhledy",
   "@showThumbnails": {
     "description": "Show thumbnails for notes in the file list"
   },
@@ -1402,7 +1415,7 @@
   "@autosave": {
     "description": "Choose how changes are saved"
   },
-  "invert": "Převrátit",
+  "invert": "Invertovat",
   "@invert": {
     "description": "Invert action"
   },
@@ -1498,7 +1511,7 @@
   "@other": {
     "description": "Other category"
   },
-  "countElements": "{count,plural, =0{Žádné elementy} =1{1 element} other{{count} elementy}}",
+  "countElements": "{count, plural, =0{Žádné prvky} =1{{count} prvek} few{{count} prvky} other{{count} prvků}}",
   "@countElements": {
     "placeholders": {
       "count": {
@@ -1507,7 +1520,7 @@
       }
     }
   },
-  "colorToolbar": "Barevný panel nástrojů",
+  "colorToolbar": "Panel barev",
   "yesButShowButtons": "Ano, ale zobrazit tlačítka",
   "optionsPanelPosition": "Pozice panelu Možnosti",
   "hideDuration": "Doba trvání skrytí",
@@ -1548,14 +1561,14 @@
   "radius": "Radius",
   "focalPoint": "Fokální bod",
   "useOffCenterStartPoint": "Použít počáteční bod mimo střed",
-  "focal": "Focal",
-  "focalRadius": "Focal radius",
+  "focal": "Ohnisko",
+  "focalRadius": "Poloměr ohniska",
   "colorStops": "Barevné zastávky",
   "addStop": "Přidat zastávku",
   "positionDependent": "Závislost na poloze",
   "flipHorizontal": "Překlopit vodorovně",
   "flipVertical": "Překlopit svisle",
-  "grayscale": "Odstíny šedi",
+  "grayscale": "Stupně šedi",
   "moveOnGesture": "Přesunout gestem",
   "exportAllFiles": "Exportovat všechny soubory",
   "restoreSettingsFromFile": "Obnovit nastavení ze souboru",
@@ -1567,7 +1580,7 @@
   },
   "barcodeType": "Typ čárového kódu",
   "qrCode": "QR kód",
-  "dataMatrix": "Datová matice",
+  "dataMatrix": "Data Matrix",
   "code128": "Kód 128",
   "defaultUserName": "Uživatel {index}",
   "@defaultUserName": {
@@ -1588,12 +1601,12 @@
   "selectComponent": "Vybrat komponentu",
   "bundlePackInDocument": "Balíček balíků v dokumentu",
   "bundledPacksDescription": "Balené balíčky jsou v dokumentu obsaženy a používají se pouze ke sdílení s dokumentem. Majetky mohou být použity v dokumentu pouze v případě, že je balíček nainstalován. Balíčky lze nainstalovat kliknutím na něj.",
-  "fillAlpha": "Vyplnit alfa",
-  "packagedFile": "Balený soubor",
+  "fillAlpha": "Krytí výplně",
+  "packagedFile": "Zabalený soubor",
   "rawFile": "Surový soubor",
   "webSocketDescription": "Vaše zařízení hostí server, takže se spolupracovníci mohou připojit přes stejnou síť nebo odkudkoliv pouze tehdy, pokud přeposíláte port na váš router.",
-  "swampDescription": "Vaše zprávy jsou směrovány přes bezpečný server s koncovým šifrováním. Pro vytvoření relace je nutná adresa swamp serveru.",
-  "swampAccessToken": "Přístupový token bažiny",
+  "swampDescription": "Zprávy se přenášejí přes zabezpečený zprostředkující server s koncovým šifrováním. K vytvoření relace potřebujete adresu serveru Swamp.",
+  "swampAccessToken": "Přístupový token pro Swamp",
   "swampTokenRequired": "Je vyžadován přístupový token Swamp",
   "swampRememberToken": "Zapamatovat token pro tento server",
   "swampTokenStorageFailed": "Nelze aktualizovat uložený přístupový token Swampu.",
@@ -1602,8 +1615,8 @@
   "@polygon": {
     "description": "Polygon shape"
   },
-  "finishShape": "Dokončit tvar",
-  "submit": "Odeslat",
+  "finishShape": "Uzavřít tvar",
+  "submit": "Potvrdit bez uzavření",
   "@submit": {
     "description": "Submit action"
   },
@@ -1642,7 +1655,7 @@
     "description": "Save status"
   },
   "pdfEmptyDescription": "V současné době nejsou žádné oblasti pro vývoz. Vyberte prosím alespoň jednu oblast pomocí tlačítka plus v pravém horním rohu nebo přidejte všechny oblasti z aktuální stránky nebo z celého níže uvedeného dokumentu.",
-  "densityMaximize": "Maximize",
+  "densityMaximize": "Maximalizovat",
   "@densityMaximize": {
     "description": "Density value"
   },
@@ -1665,7 +1678,7 @@
     "description": "Two elements swap their positions"
   },
   "hideFileExtension": "Skrýt příponu souboru",
-  "aspectRatioHint": "eg. 16:9 or 1.5",
+  "aspectRatioHint": "Např. 16:9 nebo 1,5",
   "@aspectRatioHint": {
     "description": "Hint text for aspect ratio input"
   },
@@ -1708,7 +1721,7 @@
   "persistentStateCleanupInProgress": "Čištění...",
   "persistentStateDefaultLocks": "Výchozí zámky",
   "persistentStateDefaultLocksDescription": "Použít tyto zámky, pokud dokument nemá uložený stav",
-  "persistentStateCleanupFeedback": "{locations, plural, =1{Vyčištěno 1 úložiště} other{Vyčištěno {locations} místa v úložišti}}; {records, plural, =1{odebral 1 záznam} other{odstranil {records} záznamy}}",
+  "persistentStateCleanupFeedback": "{locations, plural, =1{Vyčištěno 1 úložiště} few{Vyčištěna {locations} úložiště} other{Vyčištěno {locations} úložišť}}. {records, plural, =1{Odstraněn 1 záznam} few{Odstraněny {records} záznamy} other{Odstraněno {records} záznamů}}.",
   "@persistentStateCleanupFeedback": {
     "placeholders": {
       "locations": {
@@ -1719,20 +1732,21 @@
       }
     }
   },
+  "webManualSaveDescription": "Ve webové aplikaci ukládejte místní poznámky ručně. Automatické ukládání je vypnuté, protože ukládání může na chvíli přerušit úpravy.",
   "autosaveEnabledDescription": "Uloží změny automaticky, jak pracujete.",
   "autosaveDelayedDescription": "Uloží změny automaticky po vybraném zpoždění.",
   "autosaveShowButtonDescription": "Uloží automaticky a zobrazí se také tlačítko uložení.",
   "autosaveDisabledDescription": "Uloží pouze pokud používáte uložený příkaz.",
-  "hideCursorWhileDrawingDescription": "Při kreslení skryje kurzor myši, takže nepokrývá tvůj tah.",
-  "onStartupHomeScreenDescription": "Otevře domovskou obrazovku při startu Butterfly",
-  "onStartupLastNoteDescription": "Znovu otevře vaši naposledy použitou poznámku při startu Butterfly",
-  "onStartupNewNoteDescription": "Vytvoří novou poznámku, když začne Butterfly",
+  "hideCursorWhileDrawingDescription": "Při kreslení skryje ukazatel myši, aby nezakrýval tah.",
+  "onStartupHomeScreenDescription": "Po spuštění Butterfly otevře domovskou obrazovku.",
+  "onStartupLastNoteDescription": "Po spuštění Butterfly znovu otevře naposledy použitou poznámku.",
+  "onStartupNewNoteDescription": "Po spuštění Butterfly vytvoří novou poznámku.",
   "floatingEditor": "Plovoucí editor",
   "floatingEditorDescription": "Plovoucí editor ovládá plátno na širokých obrazovkách.",
   "smoothNavigationDescription": "Zjednodušením plátna během pohybu panování a přiblížění se cítí plynulé.",
   "edgePanAreaSwitchingDescription": "Přepne do sousední oblasti, když se poblíž okraje plátna.",
   "collaborationDescription": "Umožňuje více lidí upravovat stejnou poznámku společně v reálném čase.",
-  "verbose": "Verbose",
+  "verbose": "Podrobné",
   "showVerboseLogsDescription": "Obsahuje podrobné diagnostické zprávy v zobrazení logu a konzoli. Tyto zprávy mohou pomoci při řešení problému.",
   "bringMovedElementsToFrontDescription": "Umístí prvek nad překrývající se prvky po přesunutí prvku.",
   "persistenceDocumentStatesDescription": "Určuje, které části vašeho pracovního prostoru Butterfly si pamatují na každou poznámku, jako je aktuální stránka, zoom a vybraný nástroj.",
@@ -1750,19 +1764,19 @@
   "persistentStateDeleteOlderThanDaysDescription": "Odstranit uložené stavy starší než tento počet dní",
   "contentViewportDescription": "Omezuje, jak daleko se dostanete od obsahu poznámky.",
   "limitViewportPositiveDescription": "Udržuje plátno v oblasti vpravo a pod výchozím bodem.",
-  "startInFullScreenDescription": "Otevře tlačítko v režimu celé obrazovky, pokud je podporováno.",
+  "startInFullScreenDescription": "Pokud to zařízení podporuje, spustí se Butterfly v režimu celé obrazovky.",
   "designDescription": "Změní celkový vizuální styl Butterfly bez změny, zda aplikace používá světlé nebo tmavé barvy.",
   "platformThemeDescription": "Umožňuje používat stolní nebo mobilní rozvržení místo rozvržení Butterfly obvykle volí vaše zařízení.",
   "densityDescription": "Změní mezery a velikost prvků rozhraní. Nemění to velikost obsahu poznámek.",
   "highContrastDescription": "Používá silnější rozdíly v barvách pro snadnější rozlišení ovládacích prvků a textu.",
-  "nativeTitleBarDescription": "Používá hlavní lištu standardního operačního systému místo motocyklového titulkového řádku.",
+  "nativeTitleBarDescription": "Použije standardní záhlaví okna operačního systému místo vlastního záhlaví Butterfly.",
   "propertiesDescription": "Zvolte, kde se objeví panel pro úpravu vybraného nástroje nebo prvku.",
   "navigationRailDescription": "Zobrazí stálou navigační lištu na širokých obrazovkách pro rychlejší přístup do sekcí aplikace.",
   "optionsPanelPositionDescription": "Zvolte, zda se možnosti nástroje zobrazí nad nebo pod plátno.",
   "simpleToolbarVisibilityDescription": "Určuje, kdy se při úpravách poznámky objeví menší, zjednodušený nástrojový řádek.",
   "penOnlyInputDescription": "Zabraňuje náhodným značkám z vaší ruky nebo myši výběrem, kdy může kreslit pouze perus.",
   "showPenOnlyToggleDescription": "Zobrazí rychlý přepínač v editoru po rozpoznání stylu Butterfly .",
-  "ignorePressureDescription": "Určuje, zda tlak stylusu mění a funguje kolem nepřesných hodnot tlaku z některých stylů.",
+  "ignorePressureDescription": "Určuje, zda přítlak pera ovlivňuje tah. Pomáhá předejít problémům s nepřesným snímáním přítlaku u některých per.",
   "moveOnGestureDescription": "Umožňuje vícenásobné dotykové gesta přesunout plátno místo interakce s obsahem poznámek.",
   "spreadPagesDescription": "Rozdělí vícestránkové importy na samostatné stránky poznámek namísto umístění vše na jednu stránku.",
   "shear": "Smyk",
@@ -1781,13 +1795,13 @@
   "rotationDisplay": "Zobrazení rotace",
   "rotationDisplayDescription": "Zvolte, kdy se řádek otáčení objeví nad přiblížením. To nemění gesta nebo zkratky.",
   "whenRotated": "Při otočení",
-  "hidden": "Hidden",
+  "hidden": "Skryté",
   "rotateCanvasByDragging": "Otočit plátno přetažením",
   "proportionalResizing": "Přiměřená změna velikosti",
   "keepAspectRatio": "Zachovat poměr stran",
-  "scaleStrokeWidths": "Škálování čáry",
+  "scaleStrokeWidths": "Přizpůsobit šířku tahů měřítku",
   "currentView": "Aktuální zobrazení",
-  "images": "Images",
+  "images": "Obrázky",
   "exportAs": "Exportovat jako",
   "moreOptions": "Další možnosti",
   "saveExportSelection": "Uložit aktuální výběr…",
@@ -1814,7 +1828,7 @@
   "allAreasInNote": "Všechny oblasti uvedené v poznámce",
   "iconExportSize": "ICO a CUR vyžadují šířku a výšku pixelů nejvýše 256. Zmenšení velikosti nebo rozlišení vykreslení.",
   "pvrExportSize": "PVR vyžaduje čtvercový obraz o rozměrech dvou pixelů, a to nejméně 8 × 8.",
-  "pdfExportSummary": "{count, plural, =1{1 stránka · Jeden PDF} other{{count} stránky · Jeden PDF}}",
+  "pdfExportSummary": "{count, plural, =1{{count} stránka · Jeden soubor PDF} few{{count} stránky · Jeden soubor PDF} other{{count} stránek · Jeden soubor PDF}}",
   "@pdfExportSummary": {
     "placeholders": {
       "count": {
@@ -1822,7 +1836,7 @@
       }
     }
   },
-  "imageExportSummary": "{count, plural, =1{1 {format} image} other{{count} {format} images}}",
+  "imageExportSummary": "{count, plural, =1{1 obrázek {format}} few{{count} obrázky {format}} other{{count} obrázků {format}}}",
   "@imageExportSummary": {
     "placeholders": {
       "count": {

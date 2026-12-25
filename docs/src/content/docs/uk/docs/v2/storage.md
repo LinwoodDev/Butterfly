@@ -1,186 +1,186 @@
 ---
-title: Сховище
+title: Зберігання
 sidebar_position: 2
 ---
 
-There are multiple ways of storing notes in Butterfly.
-Either by using your device storage, or by using the cloud storage (WebDAV).
+У Butterfly є кілька способів зберігати нотатки.
+Ви можете використовувати пам’ять пристрою або хмарне сховище (WebDAV).
 
-## Data directory {#data-directory}
+## Каталог даних {#data-directory}
 
-The data directory is the directory where documents, templates, and packs are stored.
-On desktop you can find it in `~/Documents/Linwood/Butterfly`.
-На мобільному телефоні він (getExternalFilesDir(null)/Linwood/Butterfly\`.
-You can also change it under [Settings → Data](../settings/#data-and-connections).
+Каталог даних — це папка, у якій зберігаються документи, шаблони й набори.
+На комп’ютері його можна знайти за шляхом `~/Documents/Linwood/Butterfly`.
+На мобільних пристроях каталог розташовано за шляхом `getExternalFilesDir(null)/Linwood/Butterfly`.
+Це також можна змінити в розділі [Налаштування → Дані](../settings/#data-and-connections).
 
-У цьому каталозі ви знайдете папку `Documents`, `Templates` і `Packs`.
+У цьому каталозі ви знайдете папки `Documents`, `Templates` і `Packs`.
 
-Changing **Settings → Data → Data directory** moves the existing application data
-to the new directory. To browse additional folders while keeping this directory,
-add local connections instead.
+Зміна параметра **Налаштування → Дані → Каталог даних** переміщує наявні дані застосунку
+в новий каталог. Щоб переглядати додаткові папки й зберегти цей каталог,
+додайте локальні підключення.
 
-## Local connections {#local}
+## Локальні підключення {#local}
 
-On native platforms, open **Settings → Connections → Add connection → Local**.
-Choose a name and a base directory, then select **Create**. Add a connection for
-each storage location you want to browse. Use **Sources** in the file view to
-switch between the default storage and your connections. You can also choose a
-default connection in Settings.
+У встановленому застосунку відкрийте **Налаштування → Підключення → Додати підключення → Локальне**.
+Виберіть назву й базовий каталог, а потім натисніть **Створити**. Додайте підключення для
+кожного сховища, яке хочете переглядати. У вікні файлів виберіть **Джерела**, щоб
+перемикатися між типовим сховищем і вашими підключеннями. У налаштуваннях також можна вибрати
+типове підключення.
 
-By default, a connection with base directory `/mnt/data/notes` stores notes in
-`/mnt/data/notes/Documents`, templates in `/mnt/data/notes/Templates`, and packs
-in `/mnt/data/notes/Packs`. Open **Advanced** to change these directories:
+Типово підключення з базовим каталогом `/mnt/data/notes` зберігає нотатки в
+`/mnt/data/notes/Documents`, шаблони в `/mnt/data/notes/Templates`, а набори
+в `/mnt/data/notes/Packs`. Відкрийте **Додатково**, щоб змінити ці каталоги:
 
-| Каталог документів                                    | Where notes are stored                 |
-| ----------------------------------------------------- | -------------------------------------- |
-| Empty                                                 | Documents disabled for this connection |
-| `Documents` (default)              | `/mnt/data/notes/Documents`            |
-| `myfolder`                                            | `/mnt/data/notes/myfolder`             |
-| `.`                                                   | `/mnt/data/notes` directly             |
-| `/mnt/other/notes` (absolute path) | `/mnt/other/notes`                     |
+| Каталог документів                                      | Де зберігаються нотатки                  |
+| ------------------------------------------------------- | ---------------------------------------- |
+| Порожньо                                                | Документи вимкнено для цього підключення |
+| `Documents` (Типове значення)        | `/mnt/data/notes/Documents`              |
+| `myfolder`                                              | `/mnt/data/notes/myfolder`               |
+| `.`                                                     | Безпосередньо в `/mnt/data/notes`        |
+| `/mnt/other/notes` (абсолютний шлях) | `/mnt/other/notes`                       |
 
-The same rules apply to the Templates and Packs directory fields. An empty field
-disables that directory type for this connection, without creating a replacement
-folder. Use `.` to store files directly in the base folder.
-If you leave the base directory empty, every enabled directory must be an absolute path.
-Choosing a directory adds access to that folder; it does not import or move its
-existing files. Existing connections keep their configured directory layout.
+Такі самі правила діють для полів каталогів шаблонів і наборів. Порожнє поле
+вимикає цей тип каталогу для підключення без створення іншої
+папки. Використовуйте `.` для збереження файлів безпосередньо в базовій папці.
+Якщо базовий каталог не вказано, усі ввімкнені каталоги повинні мати абсолютні шляхи.
+Вибір каталогу надає доступ до папки без імпорту чи переміщення
+наявних файлів. Наявні підключення зберігають налаштовану структуру каталогів.
 
-Paths **inside the file view** are relative to the selected source's Documents
-directory. For example, `/myfolder/note.bfly` inside a connection whose Documents
-directory is `/mnt/data/notes` means `/mnt/data/notes/myfolder/note.bfly` on disk.
-Do not enter the full device path in the file view or a template's note directory.
-Enter device paths in the connection's directory settings instead.
+Шляхи **у вікні файлів** задаються відносно каталогу документів вибраного
+джерела. Наприклад, `/myfolder/note.bfly` у підключенні, де каталогом документів
+є `/mnt/data/notes`, означає `/mnt/data/notes/myfolder/note.bfly` на диску.
+Не вводьте повний шлях на пристрої у вікні файлів або в полі каталогу нотаток шаблону.
+Шляхи на пристрої вводьте в налаштуваннях каталогів підключення.
 
-### Opening and removing connections
+### Відкриття й видалення підключень
 
-A note opened from a connection displays `@connection_name` after its path to
-identify the source. A `.bfly` or `.tbfly` note opened from your device's file
-manager uses its device path and saves back to that file. It does not need a
-connection name. Importing other formats creates a new Butterfly note when saved.
+Для нотатки, відкритої через підключення, після шляху вказано `@connection_name`, щоб
+позначити джерело. Нотатка `.bfly` або `.tbfly`, відкрита через файловий
+менеджер пристрою, використовує шлях на пристрої та зберігається в той самий файл. Їй не потрібна
+назва підключення. Після імпорту інших форматів під час збереження створюється нова нотатка Butterfly.
 
-Removing a connection only removes its configuration from Butterfly. It does not
-delete or move notes, templates, or packs in the connected directories. Add the
-connection again to browse them. An open document whose connection was removed
-cannot save to that connection; reconnect it or export the note to another folder.
+Видалення підключення прибирає з Butterfly лише його налаштування. Нотатки, шаблони й набори в підключених каталогах
+не видаляються й не переміщуються. Щоб переглянути їх,
+додайте підключення знову. Якщо підключення відкритого документа видалено,
+зберегти його через це підключення неможливо. Підключіться знову або експортуйте нотатку в іншу папку.
 
-## Web {#web}
+## Вебверсія {#web}
 
-Дані додатку зберігаються в вашому браузері. Він зберігається у локальному сховищі.
-Відкрийте інструменти розробника в браузері і ви побачите дані.
+Дані застосунку зберігаються у вашому браузері. Вони розміщені в локальному сховищі.
+Щоб переглянути дані, відкрийте засоби розробника в браузері.
 
-## Самородні платформи
+## Установлені застосунки
 
-By default, the application saves the data in your documents folder in a subfolder called "Linwood/Butterfly". This folder is created when you save data for the first time. Цю папку можна змінити в налаштуваннях.
+Типово застосунок зберігає дані в підпапці «Linwood/Butterfly» у вашій папці документів. Ця папка створюється під час першого збереження даних. Цю папку можна змінити в налаштуваннях.
 
 ## Віддалене сховище {#remote}
 
 :::note
 
-Ця функція недоступна в Інтернеті.
+Ця функція недоступна у вебверсії.
 
 :::
 
-The application data can be stored on a remote server. Це корисно, якщо ви хочете поділитись даними з іншими людьми або якщо у вас є декілька комп'ютерів. На даний момент підтримується тільки протокол WebDAV.
+Дані застосунку можна зберігати на віддаленому сервері. Це корисно, якщо ви хочете поділитись даними з іншими людьми або якщо у вас є декілька комп'ютерів. Наразі підтримується лише протокол `WebDAV`.
 
-To add a remote server, open [Settings → Connections](../settings/#data-and-connections) and add a connection.
+Щоб додати віддалений сервер, відкрийте [Налаштування → Підключення](../settings/#data-and-connections) і додайте підключення.
 Додайте URL-адресу віддаленого сервера, ім'я користувача і пароль. Після цього ви можете вказати папку, де зберігаються дані.
 
-To get the WebDAV URL, please visit the documentation:
+Щоб дізнатися URL-адресу WebDAV, перегляньте документацію:
 
-[Nextcloud](https://docs.nextcloud.com/server/latest/user_manual/en/files/access_webdav.html) (it should look like this: `https://nextcloud.example.com/remote.php/dav/files/username/`, replace `username` and `nextcloud.example.com` with the correct values)
+[Nextcloud](https://docs.nextcloud.com/server/latest/user_manual/en/files/access_webdav.html) (адреса має виглядати так: `https://nextcloud.example.com/remote.php/dav/files/username/`. Замініть `username` і `nextcloud.example.com` на відповідні значення)
 
-### Instructions for NextCloud
+### Інструкції для Nextcloud
 
-#### How to get the URL
+#### Як отримати URL-адресу
 
-1. Go to `Files`
-   ![](@assets/img/webDAV/URLstep1.png)
-2. Press the button on the bottom of the sidebar `Files settings`
-   ![](@assets/img/webDAV/URLstep2.png)
-3. Scroll down to the `WebDAV` section, then copy the full URL shown inside
-   ![](@assets/img/webDAV/URLstep3and4.png)
-4. Switch to Butterfly, and paste the URL in the URL input box in Butterfly
-   ![](@assets/img/webDAV/URLstep5.png)
+1. Перейдіть до `Files`
+  ![](@assets/img/webDAV/URLstep1.png)
+2. Натисніть кнопку `Files settings` внизу бічної панелі
+  ![](@assets/img/webDAV/URLstep2.png)
+3. Прокрутіть до розділу `WebDAV` і скопіюйте повну URL-адресу, яку там указано
+  ![](@assets/img/webDAV/URLstep3and4.png)
+4. Перейдіть до Butterfly і вставте адресу в поле URL-адреси
+  ![](@assets/img/webDAV/URLstep5.png)
 
-#### How to get the password and username
+#### Як отримати пароль та ім’я користувача
 
-1. Go to your Nextcloud account info by pressing the profile picture on the corner
-2. Then, press `Settings`
-   ![](@assets/img/webDAV/Name1.png)
-3. In the Security tab, scroll down to `Devices & sessions`
-4. Enter any name for the app name input box
-   - "Butterfly Connection" is a good name to use, as it is identifiable and clear.
-5. Press the button called `Create new app password`
-   ![](@assets/img/webDAV/Name2.png)
-6. After authenticating, copy the app password username shown on the page, and paste it in the username input box in Butterfly
-   ![](@assets/img/webDAV/Name3.png)
-7. Finally, copy the password and paste it in the password input box in Butterfly
-   ![](@assets/img/webDAV/Name4.png)
+1. Натисніть зображення профілю в куті, щоб перейти до відомостей про обліковий запис Nextcloud
+2. Потім натисніть `Settings`
+  ![](@assets/img/webDAV/Name1.png)
+3. На вкладці «Безпека» прокрутіть до `Devices & sessions`
+4. Введіть довільну назву в полі назви застосунку
+   - Наприклад, «Підключення Butterfly» — зрозуміла назва, яку легко впізнати.
+5. Натисніть кнопку `Create new app password`
+  ![](@assets/img/webDAV/Name2.png)
+6. Після автентифікації скопіюйте зі сторінки ім’я користувача для пароля застосунку й вставте його в поле імені користувача в Butterfly
+  ![](@assets/img/webDAV/Name3.png)
+7. Насамкінець скопіюйте пароль і вставте його в поле пароля в Butterfly
+  ![](@assets/img/webDAV/Name4.png)
 
-#### Finalizing the connection setup
+#### Завершення налаштування з’єднання
 
-After doing the above, press the `Connect` button.
+Виконавши ці дії, натисніть кнопку `Connect`.
 
-If you have done everything correctly, there will be some new stuff down the popup.
-![2 new input boxes appear down the list in the popup](@assets/img/webDAV/Directory1.jpg)
+Якщо все зроблено правильно, унизу вікна з’являться нові поля.
+![Унизу списку в діалоговому вікні з’являються два нові поля](@assets/img/webDAV/Directory1.jpg)
 
-Type the name of this connection in the `Name` inputbox, you can name it anything.
+У полі `Name` введіть довільну назву підключення.
 
-Then, for the `Directory` inputbox, you need to type where should Butterfly store stuff inside this cloud storage.
+Потім у полі `Directory` вкажіть, де в хмарному сховищі Butterfly має зберігати дані.
 
-For example:
-if you type `ButterflyDocs` for `Directory`, Butterfly will store all your files inside the `ButterflyDocs` folder in your cloud storage.
+Наприклад:
+якщо ввести `ButterflyDocs` в полі `Directory`, Butterfly зберігатиме всі файли в папці `ButterflyDocs` у хмарному сховищі.
 
 :::note
 
-- Avoid symbols in folder names (to be safe)
-- Butterfly will create the folder if it doesnt exist
-  :::
+- Про всяк випадок уникайте спеціальних символів у назвах папок
+- Butterfly створить папку, якщо її ще немає
+:::
 
-Lastly, after typing the name of the folder you want Butterfly to store your notes in, press `Create`.
+Увівши назву папки, де Butterfly має зберігати нотатки, натисніть `Create`.
 
-That's it. Syncing to the cloud should work now. 🎉
+Готово. Тепер синхронізація з хмарою має працювати. 🎉
 
-### Оффлайн синхронізація {#offline}
+### Автономна синхронізація {#offline}
 
 Ця функція дозволяє редагувати файли на віддалених серверах у автономному режимі.
-Відкрийте спливаюче меню для файлу чи папки та натисніть кнопку "Синхронізація". Це завантажить файл або папку і збереже їх локально. Щоб синхронізувати весь кореневий каталог, клікніть на галочку у діалоговому вікні «Створити» або клацніть на віддаленому екрані в розділі «Керувати».
+Відкрийте спливне меню файлу чи папки й натисніть `Sync`. Файл або папку буде завантажено й збережено локально. Щоб синхронізувати весь кореневий каталог, установіть прапорець у вікні створення підключення або виберіть віддалене підключення в налаштуваннях і встановіть прапорець у розділі «Керування».
 
 Є кілька обмежень:
 
-- Ви не можете видалити файл або папку поки ви не в мережі.
-- Ви не можете додавати, редагувати або видаляти шаблони поки ви в автономному режимі.
+- Без підключення до мережі не можна видалити файл або папку.
+- Без підключення до мережі не можна додавати, редагувати чи видаляти шаблони.
 
 ## Інші методи зберігання
 
-Якщо ви на рідному пристрої, ви також можете синхронізувати каталог програми з вашою улюбленою платформою.
-Google Drive has [an official app](https://www.google.com/drive/download/) on Windows and there are unofficial ones on the Play Store.
-On Linux you can also use the native remote storage system and change your data directory to this or add a new external storage if you click on the add connection button.
+Якщо ви користуєтеся встановленим застосунком, можна також синхронізувати його каталог із потрібною платформою.
+Google Drive має [офіційний застосунок](https://www.google.com/drive/download/) для Windows, а в Play Store є неофіційні застосунки.
+У Linux також можна скористатися вбудованими засобами віддаленого зберігання й перенести туди каталог даних або додати нове зовнішнє сховище кнопкою додавання підключення.
 
-## Supported file types {#supported-file-types}
+## Підтримувані типи файлів {#supported-file-types}
 
-Butterfly supports importing SVG, Butterfly Note (.bfly), Butterfly Raw Note (.tbfly).
+Butterfly підтримує імпорт SVG, нотаток Butterfly (.bfly) і незапакованих нотаток Butterfly (.tbfly).
 
-For the steps to bring files into a document or create output files, see [Importing](../importing/) and [Exporting](../exporting/).
+Про додавання файлів у документ і створення вихідних файлів читайте в розділах [Імпорт](../importing/) та [Експорт](../exporting/).
 
-### Butterfly Note (.bfly)
+### Нотатка Butterfly (.bfly)
 
-This file type is the recommended format for saving notes.
+Цей формат рекомендовано для збереження нотаток.
 
-It is a zip archive containing the information (mostly in JSON files) about the note.
-These included JSON files aren't optimized to be readable by a human in its raw form.
+Це ZIP-архів із відомостями про нотатку, здебільшого у файлах JSON.
+Ці файли JSON у початковому вигляді не пристосовані для читання людиною.
 
-### Butterfly Raw Note (.tbfly)
+### Неупакована нотатка Butterfly (.tbfly)
 
-This file is recommended for use with version control software like git.
+Цей формат рекомендовано для систем керування версіями на кшталт Git.
 
-This file is **not** a zip archive; instead it is a _JSON_ file.
-It contains all the information about the note in a single JSON file that is optimized for being readable and nicely formatted. It is slower to load than the normal Butterfly Note.
+Це **не** ZIP-архів, а файл _JSON_.
+Усі відомості про нотатку містяться в одному файлі JSON, відформатованому для зручного читання. Він завантажується повільніше за звичайну нотатку Butterfly.
 
 ### SVG
 
-This file type doesn't save information about the note!
-When this file is imported into Butterfly, it is treated as a single image.
+Файл цього типу не зберігає відомостей про нотатку!
+Під час імпорту в Butterfly такий файл розглядається як одне зображення.
 
-Use this _ONLY_ when the note shouldn't be modified by Butterfly.
+Використовуйте цей формат _ЛИШЕ_ тоді, коли нотатку не слід змінювати в Butterfly.

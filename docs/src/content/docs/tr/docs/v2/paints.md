@@ -1,59 +1,59 @@
 ---
-title: Paints
+title: Çizgiler ve dolgular
 ---
 
-Paint controls how a stroke or fill appears. The [Pen](../tools/pen/), [Shape](../tools/shape/), and [Polygon](../tools/polygon/) tools offer paint settings for their stroke and, where applicable, their fill. Open the tool's properties and choose Solid color, Gradient, Image, or SVG in the paint control.
+Boyama ayarları, çizginin veya dolgunun nasıl görüneceğini belirler. [Kalem](../tools/pen/), [Şekil](../tools/shape/) ve [Çokgen](../tools/polygon/) araçlarında çizgiler ve varsa dolgular için boyama ayarları bulunur. Aracın özelliklerini açın ve boyama denetiminden Düz renk, Renk geçişi, Görsel veya SVG seçeneğini belirleyin.
 
-## Solid color {#solid-color}
+## Düz renk {#solid-color}
 
-Use one color throughout the stroke or fill. Select it with the [color picker](../colors/). A transparent solid color is the initial fill for tools that can enclose an area.
+Çizginin veya dolgunun tamamında tek bir renk kullanın. Rengi [renk seçiciyle](../colors/) seçin. Kapalı bir alan oluşturabilen araçlarda başlangıç dolgusu şeffaf düz renktir.
 
-| Özellik  | Varsayılan                               | Tanım                                                                                                   |
-| -------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| Renk     | Black for strokes; transparent for fills | Color of the painted region.                                                            |
-| Şefaflık | 255 for strokes; 0 for fills             | Opacity from transparent (`0`) to opaque (`255`). |
-| Bulanık  | 0                                        | Softens the edge of the painted region.                                                 |
+| Özellik  | Varsayılan                                | Tanım                                                                                                                          |
+| -------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Renk     | Çizgiler için siyah, dolgular için şeffaf | Boyanan alanın rengi.                                                                                          |
+| Şefaflık | Çizgiler için 255, dolgular için 0        | Tamamen şeffaf (`0`) ile tamamen opak (`255`) arasındaki opaklık değeri. |
+| Bulanık  | 0                                         | Boyanan alanın kenarını yumuşatır.                                                                             |
 
 ## Renk geçişi
 
-Blend between color stops using a linear or radial layout. When you switch an existing paint to a gradient, its first stop uses the current color and alpha. The overall **Alpha** slider changes the alpha of every stop; you can also edit stops individually.
+Renk durakları arasında doğrusal veya radyal geçiş oluşturur. Mevcut boyamayı renk geçişine dönüştürdüğünüzde ilk durakta mevcut renk ve alfa değeri kullanılır. Genel **Alfa** kaydırıcısı tüm durakların alfa değerini değiştirir. Durakları ayrı ayrı da düzenleyebilirsiniz.
 
-| Özellik     | Varsayılan                                                            | Tanım                                                                                                                           |
-| ----------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Color stops | Black at `0`; white at `1`                                            | Each stop has an offset, color, and alpha value. The offset determines where the color appears. |
-| Şefaflık    | 255 for a new opaque stroke; 0 when converted from a transparent fill | Changes the opacity of all stops, from `0` to `255`.                                                            |
-| Bulanık     | `0`                                                                   | Softens the painted edge.                                                                                       |
+| Özellik        | Varsayılan                                                    | Tanım                                                                                                                                |
+| -------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Renk durakları | `0` konumunda siyah, `1` konumunda beyaz                      | Her durağın bir konum, renk ve alfa değeri vardır. Konum değeri rengin nerede görüneceğini belirler. |
+| Şefaflık       | Yeni opak çizgi için 255, şeffaf dolgudan dönüştürüldüğünde 0 | Tüm durakların opaklığını `0` ile `255` arasında değiştirir.                                                         |
+| Bulanık        | `0`                                                           | Boyanan kenarı yumuşatır.                                                                                            |
 
-### Linear gradient
+### Doğrusal renk geçişi
 
-The start and end positions define the gradient axis. Coordinates are relative to the painted element: `(0, 0)` is its top left and `(1, 1)` its bottom right.
+Başlangıç ve bitiş konumları renk geçişinin eksenini belirler. Koordinatlar boyanan öğeye göredir. `(0, 0)` sol üst köşeyi, `(1, 1)` sağ alt köşeyi gösterir.
 
-| Özellik | Varsayılan | Tanım                                       |
-| ------- | ---------- | ------------------------------------------- |
-| Başlat  | `(0, 0)`   | Start of the gradient axis. |
-| Bitiş   | `(1, 0)`   | End of the gradient axis.   |
+| Özellik | Varsayılan | Tanım                                             |
+| ------- | ---------- | ------------------------------------------------- |
+| Başlat  | `(0, 0)`   | Renk geçişi ekseninin başlangıcı. |
+| Bitiş   | `(1, 0)`   | Renk geçişi ekseninin sonu.       |
 
-### Radial gradient
+### Radyal renk geçişi
 
-A radial gradient spreads from an inner point toward an outer circle. Positions are relative to the painted element; radii are relative to half the diagonal of its bounds.
+Radyal renk geçişi içteki bir noktadan dıştaki çembere doğru yayılır. Konumlar boyanan öğeye, yarıçaplar ise öğeyi çevreleyen dikdörtgenin köşegen uzunluğunun yarısına göre belirlenir.
 
-| Özellik      | Varsayılan           | Tanım                                                                         |
-| ------------ | -------------------- | ----------------------------------------------------------------------------- |
-| Orta         | `(0.5, 0.5)`         | Center of the outer circle, relative to the element bounds.   |
-| Radius       | `0.5`                | Radius of the outer circle.                                   |
-| Focal point  | Off; uses the center | Enable to move the inner starting point away from the center. |
-| Focal radius | `0`                  | Radius of the inner circle when the focal point is enabled.   |
+| Özellik       | Varsayılan                | Tanım                                                                                  |
+| ------------- | ------------------------- | -------------------------------------------------------------------------------------- |
+| Orta          | `(0.5, 0.5)`              | Öğenin sınırlarına göre dış çemberin merkezi.                          |
+| Yarıçap       | `0.5`                     | Dış çemberin yarıçapı.                                                 |
+| Odak noktası  | Kapalı, merkez kullanılır | İçteki başlangıç noktasını merkezden uzaklaştırmak için etkinleştirin. |
+| Odak yarıçapı | `0`                       | Odak noktası etkinken iç çemberin yarıçapı.                            |
 
-## Image and SVG paint
+## Görsel ve SVG ile boyama
 
-Use an imported raster image or SVG as the paint source. Select **Image** or **SVG**, then use **Import** in the paint controls to choose a file. The source is stored with the document.
+Boyama kaynağı olarak içe aktarılmış bir piksel tabanlı görsel veya SVG kullanın. **Görsel** veya **SVG** seçeneğini belirleyip boyama denetimlerindeki **İçe Aktar** düğmesiyle bir dosya seçin. Kaynak belgeyle birlikte saklanır.
 
-| Özellik  | Varsayılan | Tanım                                                                                          |
-| -------- | ---------- | ---------------------------------------------------------------------------------------------- |
-| Kaynak   | Yok        | Image or SVG to use in the painted region.                                     |
-| Tint     | White      | Color filter. White at full alpha preserves the source colors. |
-| Şefaflık | 255        | Opacity of the tinted source, from `0` to `255`.                               |
-| Ölçek    | `0.25`     | Size of the source pattern in the painted region.                              |
-| Bulanık  | `0`        | Softens the painted edge.                                                      |
+| Özellik   | Varsayılan | Tanım                                                                                                                        |
+| --------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Kaynak    | Yok        | Boyanan alanda kullanılacak görsel veya SVG.                                                                 |
+| Renk tonu | Beyaz      | Renk filtresi. Alfa değeri en yüksek düzeydeyken beyaz renk kaynağın özgün renklerini korur. |
+| Şefaflık  | 255        | Renklendirilen kaynağın `0` ile `255` arasındaki opaklık değeri.                                             |
+| Ölçek     | `0.25`     | Boyanan alandaki kaynak desenin boyutu.                                                                      |
+| Bulanık   | `0`        | Boyanan kenarı yumuşatır.                                                                                    |
 
-To place an image or SVG as a separate canvas element, see [Importing](../importing/). To cover a rectangular area with a ruled or dotted pattern, use the [Texture tool](../tools/texture/). Page-wide patterns are configured under [Background](../background/).
+Bir görseli veya SVG’yi tuvale ayrı bir öğe olarak yerleştirmek için [İçe aktarma](../importing/) bölümüne bakın. Dikdörtgen bir alanı çizgili veya noktalı desenle kaplamak için [Doku aracını](../tools/texture/) kullanın. Sayfanın tamamına uygulanan desenler [Arka plan](../background/) bölümünden ayarlanır.

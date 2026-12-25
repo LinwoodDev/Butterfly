@@ -1,29 +1,29 @@
 ---
-title: Utilities
+title: כלי עזר
 ---
 
-Open the document settings with the wrench button beside the toolbar. The Utilities panel contains **File**, **Toolbars**, and **Camera** tabs.
+פתחו את הגדרות המסמך באמצעות כפתור מפתח הברגים שליד סרגל הכלים. חלונית כלי העזר מכילה את הלשוניות **קובץ**, **סרגלי כלים** ו**מצלמה**.
 
 :::note
 
-Canvas controls are documented separately:
+לפקדי משטח הציור יש תיעוד נפרד:
 
-- [Background](/docs/v2/background)
-- [Grid](/docs/v2/tools/grid)
-- [Ruler](/docs/v2/tools/ruler)
+- [רקע](/docs/v2/background)
+- [רשת](/docs/v2/tools/grid)
+- [סרגל](/docs/v2/tools/ruler)
 
 :::
 
 ## קובץ
 
-Use **Description** to add a short summary of the document. The **Capture thumbnail** row takes a preview from the current viewport for the file browser. Its crop button opens a dialog for choosing the thumbnail region more precisely.
+השתמשו ב**תיאור** כדי להוסיף תקציר קצר של המסמך. בשורה **לכידת תמונה ממוזערת** נוצרת מהתצוגה הנוכחית תמונה מקדימה לסייר הקבצים. כפתור החיתוך בשורה זו פותח תיבת דו־שיח לבחירה מדויקת יותר של אזור התמונה הממוזערת.
 
-The encryption row shows whether the document is encrypted. Select **Encrypt** to set a password, or **Unencrypt** to remove encryption after confirming the action. Keep the password available when you need to open the encrypted file again.
+שורת ההצפנה מציגה אם המסמך מוצפן. בחרו **הצפנה** להגדרת סיסמה או **הסרת הצפנה** להסרתה לאחר אישור הפעולה. שמרו את הסיסמה בהישג יד לפתיחה חוזרת של הקובץ המוצפן.
 
-## Toolbars {#toolbars}
+## סרגלי כלים {#toolbars}
 
-This tab lists toolbar layouts stored in your packs. Search or filter by pack, then select a layout to replace the document's current tools. If the current toolbar differs from every saved layout, it appears as **Custom**. Select **Custom** to save that arrangement into a pack for reuse. You can also [add and reorder individual tools](../intro/#customizing-the-toolbar) without saving a layout.
+לשונית זו מציגה את הפריסות של סרגלי הכלים ששמורות בחבילות שלכם. חפשו או סננו לפי חבילה ובחרו פריסה שתחליף את הכלים הנוכחיים במסמך. אם סרגל הכלים הנוכחי שונה מכל הפריסות השמורות, הוא יופיע בתור **מותאם אישית**. בחרו **מותאם אישית** כדי לשמור את הסידור בחבילה לשימוש חוזר. אפשר גם [להוסיף כלים בודדים ולשנות את הסדר שלהם](../intro/#customizing-the-toolbar) בלי לשמור פריסה.
 
-## Camera {#camera}
+## מצלמה {#camera}
 
-Use **Position** to jump to canvas coordinates, **Zoom** to set the view scale, and **Rotation** to turn the view by a precise angle. These change the camera view, not the position or rotation of the elements on the canvas. Save a view you want to revisit as a [waypoint](../waypoints/).
+השתמשו ב**מיקום** למעבר לקואורדינטות במשטח הציור, ב**זום** לקביעת קנה המידה של התצוגה וב**סיבוב** לסיבובה בזווית מדויקת. הגדרות אלה משנות את תצוגת המצלמה בלי לשנות את המיקום או הסיבוב של הרכיבים במשטח הציור. שמרו תצוגה שתרצו לחזור אליה כ[נקודת ציון](../waypoints/).

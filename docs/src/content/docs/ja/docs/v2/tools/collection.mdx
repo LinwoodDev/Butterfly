@@ -1,24 +1,23 @@
 ---
-title: Collection tool
+title: コレクション
 ---
 
 import {Cursor, Selection, TextT, Trash, Stack} from "@phosphor-icons/react";
 
-:::note[⚡ Action tool]
+:::note[⚡ アクション]
 
-This is a special action tool.
-It can't be selected and will run the action immediately when you click on it.
+これは操作を実行する特殊なツールです。このツールは選択できません。クリックするとすぐにアクションが実行されます。
 
 :::
 
-With this tool group multiple elements together. For more complex grouping see [layers](../../layers).
+このツールで複数の要素を 1 つのグループにまとめられます。より複雑なグループ分けについては、[レイヤー](../../layers)をご覧ください。
 
-When you create an object, its collection will be set to the active collection set in the configuration. To change the collection of an existing object click "Change collection" and then proceed to type the name of the collection (which may or may not already exist). Leaving the collection field empty will set the collection to the default collection.
+新しく作成したオブジェクトは、設定で指定した現在のコレクションに追加されます。既存のオブジェクトの所属先を変えるには、「コレクションを変更」をクリックして、既存または新規のコレクション名を入力します。コレクション欄を空にすると、既定のコレクションに設定されます。
 
-To select the active collection click on its name in the collection tool menu. There can only be one empty collection at once, and it will vanish as soon as another collection is selected.
+使用するコレクションを切り替えるには、コレクションツールのメニューで名前をクリックします。空のコレクションは一度に 1 つしか作成できず、別のコレクションを選択すると消えます。
 
-* <Cursor className="inline-icon" /> `Select a custom collection` - Selects an existing named collection or creates a new empty collection, then makes it active.
-* <Selection className="inline-icon" /> `Select` - Selects all elements of the active collection.
-* <TextT className="inline-icon" /> `Rename` - Changes the name of the active collection. Renaming the default collection moves its elements into the entered collection name.
-* <Trash className="inline-icon" /> `Delete elements` - Deletes the active collection along with all of its elements.
-* <Stack className="inline-icon" /> `Move to Layer` - Moves all elements in the active collection to a specific layer.
+* <Cursor className="inline-icon" /> `カスタムコレクションを選択` - 名前の付いた既存のコレクションを選ぶか、空のコレクションを新規作成し、そのコレクションに切り替えます。
+* <Selection className="inline-icon" /> `選択` - 現在のコレクションのすべての要素を選択します。
+* <TextT className="inline-icon" /> `名前を変更` - 現在のコレクションの名前を変更します。既定のコレクションの名前を変更すると、その中の要素が入力した名前のコレクションに移動します。
+* <Trash className="inline-icon" /> `要素を削除` - 現在のコレクションとその中のすべての要素を削除します。
+* <Stack className="inline-icon" /> `レイヤーに移動` - 現在のコレクションのすべての要素を指定したレイヤーに移動します。

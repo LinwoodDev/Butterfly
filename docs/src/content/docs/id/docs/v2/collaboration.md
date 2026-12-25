@@ -2,78 +2,78 @@
 title: Kolaborasi
 ---
 
-:::caution[🧪 Experiment]
+:::caution[🧪 Eksperimen]
 
-This feature is behind an experiment flag. Read more [here](/community/nightly#experiments).
-Everything in this section is subject to change.
+Fitur ini harus diaktifkan melalui pengaturan eksperimen. Baca selengkapnya [di sini](/community/nightly#experiments).
+Semua hal dalam bagian ini dapat berubah.
 
 :::
 
-## Introduction
+## Pendahuluan
 
-Since the 2.0 beta version, Butterfly supports collaboration. This means that you can edit the same file with multiple people at the same time. This is useful if you want to work together on a document.
+Butterfly mendukung kolaborasi sejak versi 2.0 beta. Artinya, Anda dapat menyunting berkas yang sama bersama beberapa orang secara bersamaan. Ini berguna saat mengerjakan dokumen bersama.
 
-## Collaboration options
+## Opsi kolaborasi
 
-Open **Collaboration options** from **Settings → Behaviors**, or use the gear button when starting, joining, or viewing a collaboration session. Choose **Save as default** to use your choices in future sessions, or **Save for this session** to override them for the current connection.
+Buka **Opsi kolaborasi** dari **Pengaturan → Perilaku**, atau gunakan tombol roda gigi saat memulai, bergabung, atau melihat sesi kolaborasi. Pilih **Simpan sebagai bawaan** untuk menggunakan pilihan Anda pada sesi berikutnya, atau **Simpan untuk sesi ini** untuk menerapkannya hanya pada koneksi saat ini.
 
-- **Sync toolbar** shares toolbar changes. It is off by default.
-- **Sync current page** follows page navigation. It is off by default, so participants can work on different pages. Edits still update the page on which they were made.
-- **Sync current area** follows area navigation when **Sync current page** is enabled. It is off by default.
-- **Show collaborator cursors** and **Show live previews** control the presence you see on your current page. Both are on by default. Hiding live previews can improve performance on slower devices.
+- **Sinkronkan bilah alat** membagikan perubahan bilah alat. Opsi ini dinonaktifkan secara bawaan.
+- **Sinkronkan halaman saat ini** mengikuti perpindahan halaman. Secara bawaan opsi ini dinonaktifkan agar peserta dapat bekerja di halaman berbeda. Suntingan tetap memperbarui halaman tempat perubahan dibuat.
+- **Sinkronkan area saat ini** mengikuti perpindahan area saat **Sinkronkan halaman saat ini** aktif. Opsi ini dinonaktifkan secara bawaan.
+- **Tampilkan kursor kolaborator** dan **Tampilkan pratinjau langsung** mengatur aktivitas peserta lain yang terlihat di halaman saat ini. Keduanya aktif secara bawaan. Menyembunyikan pratinjau langsung dapat meningkatkan performa pada perangkat yang lebih lambat.
 
-Toolbar, page, and area synchronization require both the sender and receiver to enable the corresponding option. Session overrides end when you stop the connection.
+Sinkronisasi bilah alat, halaman, dan area mengharuskan pengirim dan penerima mengaktifkan opsi yang bersangkutan. Pengaturan khusus sesi berakhir saat Anda memutus koneksi.
 
 ## Swamp
 
-Swamp is a protocol that allows you to share your document with other people by using a remote server. This is useful if the other person is not in the same network as you. The server will just be a proxy for the connection and cannot read the data since it is all end-to-end encrypted.
+Swamp adalah protokol untuk membagikan dokumen kepada orang lain melalui server jarak jauh. Ini berguna jika orang lain menggunakan jaringan yang berbeda. Server hanya bertindak sebagai perantara koneksi dan tidak dapat membaca data karena semuanya dienkripsi dari ujung ke ujung.
 
-### Setup Swamp
+### Siapkan Swamp
 
-Create a swamp server by visiting the [swamp website](https://swamp.linwood.dev).
-Now enter the URL of the server in the collaboration view. The URL should look like this: `wss://example.com` or `ws://example.com`. Please note that only secure connections are allowed on the web. Please also make sure that the server is reachable from the internet.
+Buat server Swamp dengan mengunjungi [situs web Swamp](https://swamp.linwood.dev).
+Sekarang masukkan URL server di tampilan kolaborasi. Format URL-nya adalah `wss://example.com` atau `ws://example.com`. Perlu diketahui bahwa hanya koneksi aman yang diizinkan di web. Pastikan juga server dapat dijangkau dari internet.
 
-Now you can just click on `Start` to start the server. With the given link you can share the document with other people. They can just enter the link in the connect dialog and click on `Connect`. This will connect them to the server and they will be able to edit the document.
+Sekarang klik Mulai (`Start`) untuk menjalankan server. Gunakan tautan yang diberikan untuk membagikan dokumen kepada orang lain. Mereka cukup memasukkan tautan tersebut ke dialog koneksi lalu mengeklik Hubungkan (`Connect`). Mereka akan terhubung ke server dan dapat menyunting dokumen.
 
-Butterfly tries to join as a guest when you click **Connect** or open an invite link. If the server requires authentication, Butterfly opens a dialog for your access token.
+Butterfly mencoba bergabung sebagai tamu saat Anda mengeklik **Hubungkan** atau membuka tautan undangan. Jika server memerlukan autentikasi, Butterfly membuka dialog untuk meminta token akses Anda.
 
-Hosting can require a token with permission to create rooms. To require a token for hosting and allow guests to join, configure an authentication source and set `SWAMP_AUTH_REQUIRE_CONNECTION=false` and `SWAMP_AUTH_REQUIRE_CREATE=true`. See the [Swamp authentication settings](https://swamp.linwood.dev/docs/v1/setup/#authentication).
+Untuk menjadi penyelenggara, Anda mungkin memerlukan token dengan izin membuat ruang. Untuk mewajibkan token bagi penyelenggara dan tetap mengizinkan tamu bergabung, atur sumber autentikasi lalu tetapkan `SWAMP_AUTH_REQUIRE_CONNECTION=false` dan `SWAMP_AUTH_REQUIRE_CREATE=true`. Lihat [pengaturan autentikasi Swamp](https://swamp.linwood.dev/docs/v1/setup/#authentication).
 
-Use **Remember token for this server** to keep a token in secure storage after a successful connection. Butterfly remembers hosting and joining tokens separately. To forget a token, clear the checkbox the next time you connect with it. Invite links do not include access tokens.
+Gunakan **Ingat token untuk server ini** untuk menyimpan token di penyimpanan aman setelah berhasil terhubung. Butterfly menyimpan token penyelenggara dan peserta secara terpisah. Untuk menghapus token yang tersimpan, kosongkan kotak centang saat terhubung kembali dengan token tersebut. Tautan undangan tidak menyertakan token akses.
 
 ## WebSocket
 
-Butterfly uses a WebSocket server that will be hosted on your computer. This server needs to be accessible from the internet or your local network. The client will connect to this server. The server syncs all changes and events with all clients.
+Butterfly menggunakan server WebSocket yang berjalan di komputer Anda. Server ini harus dapat diakses melalui internet atau jaringan lokal Anda. Klien akan terhubung ke server ini. Server menyinkronkan semua perubahan dan peristiwa dengan semua klien.
 
-### Setup the server
+### Siapkan server
 
 :::note
 
-This server feature is not available on the web.
+Fitur server ini tidak tersedia di web.
 
 :::
 
-Firstly, enable the collaboration experiment in the settings. After that, open the document you want to share. Then click on the share button in the top-left corner, to the right of the title. This will open a dialog. Click on `Start server`.
+Pertama, aktifkan eksperimen kolaborasi di pengaturan. Setelah itu, buka dokumen yang ingin Anda bagikan. Lalu klik tombol bagikan di sudut kiri atas, di sebelah kanan judul. Sebuah dialog akan terbuka. Klik Mulai server (`Start server`).
 
-By default, the server will be hosted on all interfaces on port `28005`. You can change this in the dialog. You need to make sure that this server is accessible to the client.
-In the local network this should work out of the box. If you want to access the server from the internet, you need to forward the port in your router. You can find more information about this [here](https://en.wikipedia.org/wiki/Port_forwarding/).
+Secara bawaan, server berjalan di semua antarmuka pada port `28005`. Anda dapat mengubahnya di dialog. Pastikan klien dapat mengakses server ini.
+Di jaringan lokal, fitur ini biasanya langsung berfungsi. Untuk mengakses server dari internet, atur penerusan port di perute Anda. Informasi selengkapnya tersedia [di sini](https://en.wikipedia.org/wiki/Port_forwarding/).
 
-If you cannot forward the port, you can use a service like [ngrok](https://ngrok.com/). This will create a tunnel to your local server. This is useful if you want to share the document with other people.
+Jika tidak dapat meneruskan port, Anda dapat menggunakan layanan seperti [ngrok](https://ngrok.com/). Layanan ini akan membuat terowongan ke server lokal Anda. Ini berguna jika Anda ingin membagikan dokumen kepada orang lain.
 
-For ngrok the command would look like this:
+Untuk ngrok, gunakan perintah berikut.
 
 ```bash
 ngrok http 28005
 ```
 
-### Connect to the server
+### Hubungkan ke server
 
-Now you need to connect to the server. To do this, go to the home page and click on the plus button like you would create a new document. There you will see a new menu item called `Connect`.
+Sekarang hubungkan perangkat ke server. Buka beranda dan klik tombol tambah seperti saat membuat dokumen baru. Anda akan melihat item menu baru bernama Hubungkan (`Connect`).
 
-Click on this and you will see a dialog. Enter the connection URL here.
-If you are in the same network, you can use the local IP address of the computer where the server is running.
-The URL should look like this: `ws://{ip}:28005`. Replace `{ip}` with the IP address of the computer. You can find the IP address with the command `ipconfig` on Windows or `ifconfig` on Linux. On Android you can find the IP address in the Wi‑Fi settings.
+Klik item tersebut untuk membuka dialog. Masukkan URL koneksi di sini.
+Jika berada di jaringan yang sama, Anda dapat menggunakan alamat IP lokal komputer yang menjalankan server.
+Format URL-nya adalah `ws://{ip}:28005`. Ganti `{ip}` dengan alamat IP komputer tersebut. Anda dapat menemukan alamat IP dengan perintah `ipconfig` di Windows atau `ifconfig` di Linux. Di Android, alamat IP tersedia di pengaturan Wi-Fi.
 
-If you are not in the same network, you need to use the public IP address of the computer. You can find this by searching for `what is my IP` in your favorite search engine. The URL should look like the one above, but with the public IP address.
+Jika berada di jaringan yang berbeda, Anda perlu menggunakan alamat IP publik komputer tersebut. Anda dapat mengetahuinya dengan mencari `what is my IP` di mesin pencari pilihan Anda. Gunakan format URL di atas dengan alamat IP publik tersebut.
 
-If you use ngrok, the setup is a bit different. Replace the `https` with `wss` and add the port `:28005` at the end. The URL should look like this: `wss://{random}:28005`. Replace the random part with the part that ngrok gives you.
+Jika menggunakan ngrok, pengaturannya sedikit berbeda. Ganti `https` dengan `wss` dan tambahkan port `:28005` di akhir. Format URL-nya adalah `wss://{random}:28005`. Ganti bagian acak dengan nilai yang diberikan ngrok.

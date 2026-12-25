@@ -1,12 +1,12 @@
 ---
-title: Stamp tool
+title: स्टाम्प टूल
 ---
 
-The stamp tool allows you to add components to your canvas.
-Use an existing [pack](../../pack/) or create one with a reusable [component](../../pack/#components).
+स्टाम्प टूल से आप अपने कैनवस पर घटक जोड़ सकते हैं।
+मौजूदा [पैक](../../pack/) इस्तेमाल करें या दोबारा इस्तेमाल किए जा सकने वाले [घटक](../../pack/#components) के साथ नया पैक बनाएँ।
 
-## Configuration
+## सेटिंग्स
 
-| Property  | Default  | विवरण                                                                                                                                           |
-| --------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Component | कोई नहीं | The selected component from a pack to place on the canvas. You can clear the selection in the properties panel. |
+| गुण | डिफ़ॉल्ट | विवरण                                                                            |
+| --- | -------- | -------------------------------------------------------------------------------- |
+| घटक | कोई नहीं | कैनवस पर रखने के लिए पैक से चुना गया घटक। गुणों के पैनल में आप चयन हटा सकते हैं। |

@@ -1,13 +1,12 @@
 ---
-title: Full screen tool
+title: Volledig scherm
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 In- en uitschakelbaar hulpmiddel]
 
-This is a special tool.
-It can't be selected and will run the action immediately when you click on it.
+Dit is een speciaal gereedschap.
+Eén klik voert de actie meteen uit zonder het gereedschap te selecteren.
 
 :::
 
-Clicking this tool toggles full-screen mode. In full-screen mode, the sidebar and app bar are hidden
-to make more room for the canvas. A second click restores the previous state.
+Klik hier om het volledige scherm in of uit te schakelen. Op volledig scherm verdwijnen de zijbalk en appbalk, zodat er meer ruimte is voor het canvas. Klik opnieuw om terug te keren naar de vorige weergave.

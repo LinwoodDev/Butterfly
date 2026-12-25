@@ -26,163 +26,163 @@ import logo from "/public/img/logo.svg";
 
 ---
 
-> Welcome to Butterfly, the open-source note app.
+> Velkommen til Butterfly, en notesapp med åben kildekode.
 
-Butterfly is a note-taking app that aims for a unified experience across all platforms. It provides a simple UI with powerful customization.
+Målet med Butterfly er, at du kan tage noter på samme måde på alle platforme. Den enkle brugerflade kan tilpasses på mange måder.
 
-## Før injektion
+## Kom godt i gang
 
-> You can use the sidebar to navigate quickly through this wiki.
+> Brug sidepanelet til hurtigt at finde rundt i denne wiki.
 
-To start working on the app, you have two options:
+Du kan komme i gang med appen på to måder.
 
-1. [Download](/downloads) the app version that is appropriate for your platform. Butterfly can run on most mobile, desktop, and web platforms.
-2. Use the [web version](https://web.butterfly.linwood.dev) if you cannot find your platform or if you don't want to install the app. See [here](../storage#web) for information about file storage on the web version.
+1. [Hent](/downloads) den version af appen, der passer til din platform. Butterfly virker på de fleste mobilenheder og computere samt i browseren.
+2. Brug [webversionen](https://web.butterfly.linwood.dev), hvis du ikke kan finde din platform eller ikke vil installere appen. Læs [her](../storage#web), hvordan webversionen gemmer filer.
 
-> Once you open the app, continue reading.
+> Læs videre, når du har åbnet appen.
 
-## The Home View
+## Startskærmen
 
-<Tabs syncKey="platform">
+<Tabs syncKey="Platform">
   <TabItem label="Skrivebord">
 
-    ![Welcome screen](@assets/img/main.png)
-    The top of the screen holds the update banner, a link to this documentation, and the <Gear className="inline-icon" /> Settings button. Finally, to the right of the <Gear className="inline-icon" /> Settings button, you have a drop-down menu for controlling when the update banner will appear (always/never/on updates).
+    ![Velkomstskærm](@assets/img/main.png)
+    Øverst på skærmen finder du opdateringsbanneret, et link til denne dokumentation og knappen <Gear className="inline-icon" /> Indstillinger. I rullemenuen til højre for knappen <Gear className="inline-icon" /> Indstillinger kan du vælge, hvornår opdateringsbanneret vises (altid, aldrig eller kun ved opdateringer).
 
-    The Files section is the main area to the left. Here, you can do the following operations:
-    * Select the display type (<GridFour className="inline-icon" /> Grid or <List className="inline-icon" /> List)
-    * Select the [source storage](../storage) of the files
-    * Sort the display order of the files
-    * Add a folder, file, template, or import files by clicking the <Plus className="inline-icon" /> plus sign
-    * Switch to a different directory by typing in the <Folder className="inline-icon" /> Location field
-    * Search for files
+    Afsnittet Filer fylder det meste af venstre side. Her kan du gøre følgende.
+    * Vælge visning (<GridFour className="inline-icon" /> Gitter eller <List className="inline-icon" /> Liste)
+    * Vælge, hvilken [lagerplads](../storage) filerne skal hentes fra
+    * Sortér filerne
+    * Klikke på plustegnet <Plus className="inline-icon" /> for at tilføje en mappe, fil eller skabelon eller importere filer
+    * Skifte mappe ved at skrive en sti i feltet <Folder className="inline-icon" /> Placering
+    * Søg efter filer
 
-    Finally, to the right, you have Quickstart. It shows your favorite templates, or the built-in Light and Dark templates when you have not chosen favorites. Use its wrench button to browse and manage templates.
+    Yderst til højre finder du Hurtig start. Her ser du dine foretrukne skabeloner. Hvis du ikke har valgt nogen, vises de indbyggede skabeloner Lys og Mørk. Brug knappen med skruenøglen til at gennemse og administrere skabeloner.
 
   </TabItem>
   <TabItem label="Mobil">
 
-    When opening Butterfly on a mobile device, you will be presented with a screen like this:
-    ![Welcome screen first part](welcome_screen_mobile_1.png)
-    At the top of the screen you will see the release name and a link to the release notes and documentation.
+    Når du åbner Butterfly på en mobilenhed, ser du en skærm som denne.
+    ![Første del af velkomstskærmen](welcome_screen_mobile_1.png)
+    Øverst på skærmen finder du versionsnavnet og et link til udgivelsesnoterne og dokumentationen.
 
-    Below those, you can find Quickstart with your favorite templates, or the built-in Light and Dark templates when you have not chosen favorites. Below the templates, you will see your recent files.
+    Nedenunder finder du Hurtig start med dine foretrukne skabeloner. Har du ikke valgt nogen, vises de indbyggede skabeloner Lys og Mørk. Under skabelonerne ser du dine seneste filer.
 
-    Clicking on the files tab at the bottom will bring you to the file list:
+    Tryk på fanen Filer nederst for at åbne fillisten.
     \
-    ![Welcome screen second part](welcome_screen_mobile_2.png)
-    Here, you can do the following operations:
-    * Select the display type (<GridFour className="inline-icon" /> Grid or <List className="inline-icon" /> List)
-    * Reload the file list
-    * Select the [source storage](../storage) of the files
-    * Sort the display order of the files
-    * Add a folder, file, template, or import files by clicking the <Plus className="inline-icon" /> plus sign
-    * Switch to a different directory by typing in the <Folder className="inline-icon" /> Location field
-    * Search for files
+    ![Anden del af velkomstskærmen](welcome_screen_mobile_2.png)
+    Her kan du gøre følgende.
+    * Vælge visning (<GridFour className="inline-icon" /> Gitter eller <List className="inline-icon" /> Liste)
+    * Genindlæs fillisten
+    * Vælge, hvilken [lagerplads](../storage) filerne skal hentes fra
+    * Sortér filerne
+    * Klikke på plustegnet <Plus className="inline-icon" /> for at tilføje en mappe, fil eller skabelon eller importere filer
+    * Skifte mappe ved at skrive en sti i feltet <Folder className="inline-icon" /> Placering
+    * Søg efter filer
 
   </TabItem>
 </Tabs>
 
-Once you open a document by selecting a template or an existing file, you will get to the **Document View**.
+Når du åbner et dokument ved at vælge en skabelon eller en eksisterende fil, kommer du til **dokumentvisningen**.
 
-## The Document View
+## Dokumentvisningen
 
-![Document View](@assets/img/main.png)
+![Dokumentvisningen](@assets/img/main.png)
 
-You can return from the document view to the document list with the back action of your device. As with the home view, the document display changes based on your device.
+Brug enhedens tilbagefunktion for at gå fra dokumentvisningen til dokumentlisten. Ligesom startskærmen afhænger dokumentvisningen af din enhed.
 
-<Tabs syncKey="platform">
+<Tabs syncKey="Platform">
   <TabItem label="Skrivebord">
 
-    In the top-left of the screen, you have the file bar:\
-    ![file_bar](document_view_file_bar.png)
+    Filbjælken er øverst til venstre på skærmen.\
+    ![Filbjælke](document_view_file_bar.png)
 
-    This holds, from left to right:
+    Fra venstre mod højre finder du følgende.
 
-    * The <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly button, which opens the menu.
-    * The Name field, which displays the name of the note. You can rename the note by typing a new name into the field and saving the note.
-    * The <FloppyDisk className="inline-icon" /> Save button. You can enable auto-saving and optionally disable this button by going to Settings → Behaviors → Autosave.
-    * The <MagnifyingGlass className="inline-icon" /> Search button, which allows you to search for elements within the note.
+    * Knappen <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly, som åbner menuen.
+    * Feltet Navn, som viser notens navn. Omdøb noten ved at skrive et nyt navn i feltet og gemme noten.
+    * Knappen <FloppyDisk className="inline-icon" /> Gem. Under Indstillinger → Adfærd → Automatisk lagring kan du slå automatisk lagring til og eventuelt deaktivere knappen.
+    * Knappen <MagnifyingGlass className="inline-icon" /> Søg, som du kan bruge til at finde elementer i noten.
 
   </TabItem>
   <TabItem label="Mobil">
 
-    At the top of the screen, you have the file bar:\
-    ![file_bar](document_view_file_bar.png)
+    Filbjælken er øverst på skærmen.\
+    ![Filbjælke](document_view_file_bar.png)
 
-    This holds, from left to right:
+    Fra venstre mod højre finder du følgende.
 
-    * The <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly button, which opens the menu.
-    * The Name field, which displays the name of the note. You can rename the note by typing a new name into the field and saving the note.
-    * The <FloppyDisk className="inline-icon" /> Save button. You can enable auto-saving and optionally disable this button by going to Settings → Behaviors → Autosave.
-    * The <MagnifyingGlass className="inline-icon" /> Search button, which allows you to search for elements within the note.
+    * Knappen <img alt="logo" src={logo.src} className="inline-icon" width="16" /> Butterfly, som åbner menuen.
+    * Feltet Navn, som viser notens navn. Omdøb noten ved at skrive et nyt navn i feltet og gemme noten.
+    * Knappen <FloppyDisk className="inline-icon" /> Gem. Under Indstillinger → Adfærd → Automatisk lagring kan du slå automatisk lagring til og eventuelt deaktivere knappen.
+    * Knappen <MagnifyingGlass className="inline-icon" /> Søg, som du kan bruge til at finde elementer i noten.
 
   </TabItem>
 </Tabs>
 
-### The Toolbar
+### Værktøjslinjen
 
-<Tabs syncKey="platform">
+<Tabs syncKey="Platform">
   <TabItem label="Skrivebord">
 
-    In the top-right of the screen, you have the toolbar:\
-    ![toolbar](document_view_toolbar.png)
+    Værktøjslinjen er øverst til højre på skærmen.\
+    ![Værktøjslinje](document_view_toolbar.png)
 
-    By default, this bar has:
+    Som standard indeholder den følgende.
 
-    * The [<ScribbleLoop className="inline-icon" /> Lasso Select tool](../tools/select)
-    * The [<Pen className="inline-icon" /> Pen tool](../tools/pen)
-    * The [<Path className="inline-icon" /> Path Erase tool](../tools/eraser)
-    * The [<ArrowCounterClockwise className="inline-icon" /> Undo](../tools/undo) and [<ArrowClockwise className="inline-icon" /> Redo](../tools/redo) buttons
-    * The [<Hand className="inline-icon" /> Hand tool](../tools/hand).
+    * Værktøjet [<ScribbleLoop className="inline-icon" /> Lassomarkering](../tools/select)
+    * Værktøjet [<Pen className="inline-icon" /> Pen](../tools/pen)
+    * Værktøjet [<Path className="inline-icon" /> Slet sti](../tools/eraser)
+    * Knapperne [<ArrowCounterClockwise className="inline-icon" /> Fortryd](../tools/undo) og [<ArrowClockwise className="inline-icon" /> Gentag](../tools/redo)
+    * Værktøjet [<Hand className="inline-icon" /> Hånd](../tools/hand).
 
-    Then you have the <Plus className="inline-icon" /> button to add elements to the tool bar, the <Wrench className="inline-icon" /> button to configure the document, and finally the <Lock className="inline-icon" /> tool to lock the zoom and/or the position of the screen. If some of the elements on the toolbar are not visible to you, click and drag (or swipe) left or right to reveal further tools.
+    Derefter følger knappen <Plus className="inline-icon" /> til at tilføje elementer på værktøjslinjen, knappen <Wrench className="inline-icon" /> til at konfigurere dokumentet og værktøjet <Lock className="inline-icon" /> til at låse zoom, visningens placering eller begge dele. Hvis du ikke kan se alle værktøjerne, kan du trække eller stryge til venstre eller højre for at se resten.
 
   </TabItem>
   <TabItem label="Mobil">
 
-    At the bottom of the screen, you have the toolbar:\
-    ![toolbar](document_view_toolbar.png)
+    Værktøjslinjen er nederst på skærmen.\
+    ![Værktøjslinje](document_view_toolbar.png)
 
-    By default, this bar has:
+    Som standard indeholder den følgende.
 
-    * The [<ScribbleLoop className="inline-icon" /> Lasso Select tool](../tools/select)
-    * The [<Pen className="inline-icon" /> Pen tool](../tools/pen)
-    * The [<Path className="inline-icon" /> Path Erase tool](../tools/eraser)
-    * The [<ArrowCounterClockwise className="inline-icon" /> Undo](../tools/undo) and [<ArrowClockwise className="inline-icon" /> Redo](../tools/redo) buttons
-    * The [<Hand className="inline-icon" /> Hand tool](../tools/hand).
+    * Værktøjet [<ScribbleLoop className="inline-icon" /> Lassomarkering](../tools/select)
+    * Værktøjet [<Pen className="inline-icon" /> Pen](../tools/pen)
+    * Værktøjet [<Path className="inline-icon" /> Slet sti](../tools/eraser)
+    * Knapperne [<ArrowCounterClockwise className="inline-icon" /> Fortryd](../tools/undo) og [<ArrowClockwise className="inline-icon" /> Gentag](../tools/redo)
+    * Værktøjet [<Hand className="inline-icon" /> Hånd](../tools/hand).
 
-    Then you have the <Plus className="inline-icon" /> button to add elements to the tool bar, the <Wrench className="inline-icon" /> button to configure the document, and finally the <Lock className="inline-icon" /> tool to lock the zoom and/or the position of the screen. If some of the elements on the toolbar are not visible to you, swipe left or right to reveal further tools.
+    Derefter følger knappen <Plus className="inline-icon" /> til at tilføje elementer på værktøjslinjen, knappen <Wrench className="inline-icon" /> til at konfigurere dokumentet og værktøjet <Lock className="inline-icon" /> til at låse zoom, visningens placering eller begge dele. Hvis du ikke kan se alle værktøjerne, kan du stryge til venstre eller højre for at se resten.
 
   </TabItem>
 </Tabs>
 
-#### Customizing the Toolbar \{#customizing-the-toolbar}
+#### Tilpas værktøjslinjen \{#customizing-the-toolbar\}
 
-<Tabs syncKey="platform">
+<Tabs syncKey="Platform">
   <TabItem label="Skrivebord">
 
-    To add more tools to the toolbar, click the <Plus className="inline-icon" /> Add button. In the Add menu, you can use the search bar or filters to find the tool you are looking for. For more information, see [Add](../add).
+    Klik på <Plus className="inline-icon" /> Tilføj for at føje flere værktøjer til værktøjslinjen. I menuen Tilføj kan du finde det ønskede værktøj med søgefeltet eller filtrene. Læs mere under [Tilføj](../add).
 
-    To reorder the tools on your toolbar, first select a tool and then click-and-drag it to a new position. Some input methods have shortcuts to quickly switch to tools based on their position on the toolbar, which can be [configured](../shortcuts#tool-activators).
+    Vælg først et værktøj, og træk det derefter med musen til en ny placering for at ændre rækkefølgen. Ved visse inputmetoder kan du [indstille genveje](../shortcuts#tool-activators) til hurtigt at skifte værktøj ud fra dets placering på værktøjslinjen.
 
-    Many tools have a configuration menu, which allows you to change settings about how the tool behaves. To open this menu, first select a tool in the toolbar and then click it again.
+    Mange værktøjer har en indstillingsmenu, hvor du kan ændre, hvordan de fungerer. Vælg først værktøjet på værktøjslinjen, og klik på det igen for at åbne menuen.
 
   </TabItem>
   <TabItem label="Mobil">
 
-    To add more tools to the toolbar, tap the <Plus className="inline-icon" /> Add button. In the Add menu, you can use the search bar or filters to find the tool you are looking for. For more information, see [Add](../add).
+    Tryk på <Plus className="inline-icon" /> Tilføj for at føje flere værktøjer til værktøjslinjen. I menuen Tilføj kan du finde det ønskede værktøj med søgefeltet eller filtrene. Læs mere under [Tilføj](../add).
 
-    To reorder the tools on your toolbar, first select a tool and then long-tap and drag it to a new position. Some input methods have shortcuts to quickly switch to tools based on their position on the toolbar, which can be [configured](../shortcuts#tool-activators).
+    Vælg et værktøj, hold fingeren på det, og træk det til en ny placering for at ændre rækkefølgen. Ved visse inputmetoder kan du [indstille genveje](../shortcuts#tool-activators) til hurtigt at skifte værktøj ud fra dets placering på værktøjslinjen.
 
-    Many tools have a configuration menu, which allows you to change settings about how the tool behaves. To open this menu, first select a tool in the toolbar and then tap it again.
+    Mange værktøjer har en indstillingsmenu, hvor du kan ændre, hvordan de fungerer. Vælg først værktøjet på værktøjslinjen, og tryk på det igen for at åbne menuen.
 
   </TabItem>
 </Tabs>
 
-## What to do next
+## Næste skridt
 
-* [Add tools and imports](../add/) to customize the toolbar.
-* [Import a document or image](../importing/) into your note.
-* [Organize pages](../pages/) or create [areas](../areas/) within a page.
-* [Export your work](../exporting/) as a Butterfly file, image, SVG, PDF, or Xournal++ file.
+* [Tilføj værktøjer og importmuligheder](../add/) for at tilpasse værktøjslinjen.
+* [Importér et dokument eller billede](../importing/) i din note.
+* [Organisér sider](../pages/), eller opret [områder](../areas/) på en side.
+* [Eksportér dit arbejde](../exporting/) som en Butterfly-fil, et billede, en SVG-, PDF- eller Xournal++-fil.

@@ -1,217 +1,217 @@
 ---
-title: Comparison
+title: Comparație
 ---
 
-Butterfly is a note-taking app that aims for a unified experience across all platforms. It combines a simple UI with powerful customization. This page compares Butterfly to other popular note-taking and drawing applications to highlight what makes Butterfly unique.
+Butterfly este o aplicație de notițe care urmărește să ofere aceeași experiență pe toate platformele. Îmbină o interfață simplă cu numeroase opțiuni de personalizare. Această pagină compară Butterfly cu alte aplicații populare de notițe și desen pentru a evidenția particularitățile sale.
 
-This comparison reflects Butterfly 2.6.0 and later. See the [changelog](/changelog/) for changes in newer releases.
+Comparația se referă la Butterfly 2.6.0 și versiunile ulterioare. Consultă [jurnalul modificărilor](/changelog/) pentru noutățile din versiunile mai recente.
 
-## Quick Comparison Table
+## Tabel comparativ rapid
 
-| Feature             | Butterfly                                           | OneNote                | Obsidian                           | Excalidraw                     | Xournal++                                          | Samsung Notes                                        |
-| ------------------- | --------------------------------------------------- | ---------------------- | ---------------------------------- | ------------------------------ | -------------------------------------------------- | ---------------------------------------------------- |
-| **Open Source**     | ✅ Yes (AGPL-3.0) | ❌ No                   | ❌ No                               | ✅ Yes (MIT) | ✅ Yes (GPL-2.0) | ❌ No                                                 |
-| **Cost**            | Free                                                | Free                   | Free (personal) | Free + Paid tiers              | Free                                               | Free                                                 |
-| **Android**         | ✅                                                   | ✅                      | ✅                                  | ❌                              | ❌                                                  | ✅                                                    |
-| **Windows**         | ✅                                                   | ✅                      | ✅                                  | ❌                              | ✅ (Windows 10)                  | 🟧 Limited (Samsung devices ONLY) |
-| **Linux**           | ✅                                                   | ❌                      | ✅                                  | ❌                              | ✅                                                  | ❌                                                    |
-| **macOS**           | ✅                                                   | ✅                      | ✅                                  | ❌                              | ✅                                                  | ❌                                                    |
-| **Web**             | ✅                                                   | ✅                      | ❌                                  | ✅                              | ❌                                                  | ❌                                                    |
-| **Infinite Canvas** | ✅ Full                                              | ✅ Positive coords only | ✅                                  | ✅                              | ❌ Fixed pages                                      | ❌ Fixed pages                                        |
-| **Handwriting**     | ✅                                                   | ✅                      | 🟧 Limited                         | ✅ Drawing                      | ✅                                                  | ✅                                                    |
-| **Custom Colors**   | ✅ Full palette                                      | ✅                      | ✅ Themes                           | ✅                              | ✅                                                  | ✅                                                    |
-| **PDF Import**      | ✅                                                   | ✅                      | 🟧 Limited                         | ❌                              | ✅                                                  | ✅                                                    |
-| **PDF Export**      | ✅                                                   | ✅                      | ✅                                  | ✅                              | ✅                                                  | ✅                                                    |
-| **SVG Support**     | ✅                                                   | ❌                      | ❌                                  | ✅                              | ❌                                                  | ❌                                                    |
-| **Offline Use**     | ✅                                                   | ✅                      | ✅                                  | ✅ Basic                        | ✅                                                  | ✅                                                    |
-| **Cloud Sync**      | WebDAV                                              | OneDrive/SharePoint    | Paid sync                          | Paid collab                    | Manual                                             | OneDrive/Samsung Cloud                               |
+| Funcție                   | Butterfly                                          | OneNote                    | Obsidian                   | Excalidraw                    | Xournal++                                         | Samsung Notes                                            |
+| ------------------------- | -------------------------------------------------- | -------------------------- | -------------------------- | ----------------------------- | ------------------------------------------------- | -------------------------------------------------------- |
+| **Cod sursă deschis**     | ✅ Da (AGPL-3.0) | ❌ Nu                       | ❌ Nu                       | ✅ Da (MIT) | ✅ Da (GPL-2.0) | ❌ Nu                                                     |
+| **Costuri**               | Gratuit                                            | Gratuit                    | Gratuit pentru uz personal | Planuri gratuite și cu plată  | Gratuit                                           | Gratuit                                                  |
+| **Android**               | ✅                                                  | ✅                          | ✅                          | ❌                             | ❌                                                 | ✅                                                        |
+| **Windows**               | ✅                                                  | ✅                          | ✅                          | ❌                             | ✅ (Windows 10)                 | 🟧 Limitat (doar dispozitive Samsung) |
+| **Linux**                 | ✅                                                  | ❌                          | ✅                          | ❌                             | ✅                                                 | ❌                                                        |
+| **macOS**                 | ✅                                                  | ✅                          | ✅                          | ❌                             | ✅                                                 | ❌                                                        |
+| **Web**                   | ✅                                                  | ✅                          | ❌                          | ✅                             | ❌                                                 | ❌                                                        |
+| **Pânză infinită**        | ✅ Complet                                          | ✅ Doar coordonate pozitive | ✅                          | ✅                             | ❌ Pagini fixe                                     | ❌ Pagini fixe                                            |
+| **Scriere de mână**       | ✅                                                  | ✅                          | 🟧 Limitat                 | ✅ Desen                       | ✅                                                 | ✅                                                        |
+| **Culori personalizate**  | ✅ Paletă completă                                  | ✅                          | ✅ Teme                     | ✅                             | ✅                                                 | ✅                                                        |
+| **Import PDF**            | ✅                                                  | ✅                          | 🟧 Limitat                 | ❌                             | ✅                                                 | ✅                                                        |
+| **Export PDF**            | ✅                                                  | ✅                          | ✅                          | ✅                             | ✅                                                 | ✅                                                        |
+| **Suport SVG**            | ✅                                                  | ❌                          | ❌                          | ✅                             | ❌                                                 | ❌                                                        |
+| **Utilizare offline**     | ✅                                                  | ✅                          | ✅                          | ✅ De bază                     | ✅                                                 | ✅                                                        |
+| **Sincronizare în cloud** | WebDAV                                             | OneDrive/SharePoint        | Sincronizare cu plată      | Colaborare cu plată           | Manual                                            | OneDrive/Samsung Cloud                                   |
 
-## Detailed Comparisons
+## Comparații detaliate
 
-### Butterfly vs Microsoft OneNote
+### Butterfly și Microsoft OneNote
 
-**Similarities:**
+**Asemănări:**
 
-- Infinite canvas for freeform note-taking
-- Strong handwriting and drawing support
-- Support for images and multimedia content
-- Cross-platform availability
+- Pânză infinită pentru notițe în format liber
+- Funcții avansate pentru scris de mână și desen
+- Compatibilitate cu imagini și conținut multimedia
+- Disponibilitate pe mai multe platforme
 
-**Butterfly Advantages:**
+**Avantajele aplicației Butterfly:**
 
-- **Open source** – You can inspect, modify, and contribute to the code
-- **True infinite canvas** – No coordinate limitations
-- **Better privacy** – Store data locally or choose your own WebDAV provider
-- **Lighter weight** – Faster startup and lower resource usage
-- **SVG support** – Vector graphics import and export
-- **No vendor lock-in** – Your data stays under your control
-- **OneNote import** – Convert `.one` sections and `.onepkg` notebooks into Butterfly documents. See the [OneNote import guide](/docs/v2/onenote/) for supported content and conversion limits
+- **Sursă deschisă** – Poți examina și modifica codul și poți contribui la dezvoltarea lui
+- **Pânză cu adevărat infinită** – Fără limite de coordonate
+- **Confidențialitate sporită** – Stochează datele local sau alege propriul furnizor WebDAV
+- **Consum redus** – Pornire mai rapidă și folosirea mai puținor resurse
+- **Compatibilitate SVG** – Import și export de grafică vectorială
+- **Libertate de alegere a furnizorului** – Păstrezi controlul asupra datelor tale
+- **Import OneNote** – Convertește secțiuni `.one` și blocnotesuri `.onepkg` în documente Butterfly. Consultă [ghidul de import OneNote](/docs/v2/onenote/) pentru conținutul acceptat și limitele conversiei
 
-**OneNote Advantages:**
+**Avantajele aplicației OneNote:**
 
-- **Deep Microsoft ecosystem integration** – Works seamlessly with Office 365
-- **Advanced OCR** – Text recognition from handwritten notes and images
-- **Enterprise features** – Advanced sharing and permission management
+- **Integrare strânsă cu ecosistemul Microsoft** – Funcționează perfect cu Office 365
+- **OCR avansat** – Recunoaște textul din notițe scrise de mână și din imagini
+- **Funcții pentru companii** – Partajare avansată și gestionarea permisiunilor
 
-**Best for:**
+**Ideal pentru:**
 
-- **Butterfly**: Privacy-conscious users, Linux users, those wanting lightweight open-source solutions
-- **OneNote**: Microsoft ecosystem users, teams needing collaboration, macOS users
+- **Butterfly**: persoane preocupate de confidențialitate, utilizatori Linux și cei care caută soluții cu sursă deschisă și consum redus de resurse
+- **OneNote**: utilizatori ai ecosistemului Microsoft, echipe care au nevoie de colaborare, utilizatori macOS
 
-### Butterfly vs Obsidian
+### Butterfly și Obsidian
 
-**Similarities:**
+**Asemănări:**
 
-- Cross-platform support
-- Customizable interface and themes
-- Local data storage with sync options
-- Markdown support, including [formatted labels on the canvas](/docs/v2/tools/label/)
+- Compatibilitate cu mai multe platforme
+- Interfață și teme personalizabile
+- Stocare locală a datelor cu opțiuni de sincronizare
+- Compatibilitate Markdown, inclusiv [etichete formatate pe pânză](/docs/v2/tools/label/)
 
-**Butterfly Advantages:**
+**Avantajele aplicației Butterfly:**
 
-- **Canvas-based interface** – Freeform drawing and note placement
-- **Built-in drawing tools** – No plugins required for handwriting
-- **Simpler learning curve** – Ready to use out of the box
-- **Better for visual thinkers** – Infinite canvas for mind mapping
-- **Web version available** – No installation required
+- **Interfață bazată pe pânză** – Desenează și plasează liber notițele
+- **Unelte de desen integrate** – Poți scrie de mână fără extensii
+- **Ușor de învățat** – Gata de utilizare imediat după instalare
+- **Potrivit pentru gândirea vizuală** – Pânză infinită pentru hărți mentale
+- **Versiune web disponibilă** – Nu necesită instalare
 
-**Obsidian Advantages:**
+**Avantajele aplicației Obsidian:**
 
-- **Powerful linking system** – Bidirectional links between notes
-- **Markdown-based** – Future-proof plain text format
-- **Advanced search** – Complex queries and filtering
-- **Graph view** – Visualize connections between notes
-- **Better for text-heavy notes** – Structured note organization
-- **Plugin/extension support** – For enhanced functionality
+- **Sistem avansat de legături** – Linkuri bidirecționale între note
+- **Bazat pe Markdown** – Format text simplu, ușor de folosit și pe termen lung
+- **Căutare avansată** – Interogări complexe și filtrare
+- **Vizualizare sub formă de graf** – Vezi legăturile dintre note
+- **Potrivit pentru note cu mult text** – Organizare structurată a notelor
+- **Compatibilitate cu extensii** – Pentru funcții suplimentare
 
-**Best for:**
+**Ideal pentru:**
 
-- **Butterfly**: Visual note-takers, sketching, casual note-taking, students
-- **Obsidian**: Knowledge workers, researchers, those building personal knowledge bases
+- **Butterfly**: notițe vizuale, schițe, notițe ocazionale, studenți
+- **Obsidian**: profesioniști care lucrează cu informații, cercetători și persoane care își creează baze de cunoștințe personale
 
-### Butterfly vs Excalidraw
+### Butterfly și Excalidraw
 
-**Similarities:**
+**Asemănări:**
 
-- Excellent drawing and diagramming capabilities
-- Clean, intuitive interface
-- Web-based accessibility
-- Open-source foundation
-- Hand-drawn aesthetic for diagrams
-- Reusable components through [Butterfly packs](/docs/v2/pack/#components)
+- Funcții excelente pentru desen și diagrame
+- Interfață clară și intuitivă
+- Acces prin web
+- Cod sursă deschis
+- Diagrame cu aspect de desen de mână
+- Componente reutilizabile prin [pachetele Butterfly](/docs/v2/pack/#components)
 
-**Butterfly Advantages:**
+**Avantajele aplicației Butterfly:**
 
-- **Mobile apps** – iOS and Android support
-- **Desktop applications** – Windows and Linux apps available
-- **Text editing** – Rich text, Markdown, mathematical formulas, and [tables](/docs/v2/tools/table/)
-- **File management** – Organize notes with pages and structure
-- **PDF import** – Annotate existing documents
-- **Offline-first** – Works without an internet connection
+- **Aplicații mobile** – Pentru iOS și Android
+- **Aplicații desktop** – Disponibile pentru Windows și Linux
+- **Editarea textului** – Text formatat, Markdown, formule matematice și [tabele](/docs/v2/tools/table/)
+- **Gestionarea fișierelor** – Organizează notițele pe pagini și structurează-le
+- **Import PDF** – Adnotează documente existente
+- **Conceput pentru utilizare offline** – Funcționează fără conexiune la internet
 
-**Excalidraw Advantages:**
+**Avantajele aplicației Excalidraw:**
 
-- **Collaboration focus** – Real-time collaborative drawing; Butterfly's [collaboration](/docs/v2/collaboration/) is experimental and requires enabling an experiment
-- **Excalidraw Plus features** – Professional collaboration tools
-- **Integration friendly** – Embeds well in other applications
-- **Specialized for diagrams** – Purpose-built for technical drawings
+- **Accent pe colaborare** – Desen colaborativ în timp real. În Butterfly, [colaborarea](/docs/v2/collaboration/) este experimentală și trebuie activată din setările experimentale
+- **Funcții Excalidraw Plus** – Unelte profesionale de colaborare
+- **Integrare ușoară** – Se încorporează ușor în alte aplicații
+- **Specializat în diagrame** – Conceput pentru desene tehnice
 
-**Best for:**
+**Ideal pentru:**
 
-- **Butterfly**: General note-taking with drawing, mobile users, offline work
-- **Excalidraw**: Team diagramming, technical documentation, collaborative sketching
+- **Butterfly**: notițe cu desene, utilizatori de dispozitive mobile, lucru offline
+- **Excalidraw**: diagrame realizate în echipă, documentație tehnică, schițe colaborative
 
-### Butterfly vs Xournal++
+### Butterfly și Xournal++
 
-**Similarities:**
+**Asemănări:**
 
-- Excellent handwriting support
-- PDF annotation capabilities
-- Open-source and free
-- Cross-platform (Windows, Linux)
-- Stylus/pen input optimization
+- Funcții excelente pentru scrisul de mână
+- Posibilitatea de a adnota PDF-uri
+- Gratuit și cu sursă deschisă
+- Disponibil pe mai multe platforme (Windows, Linux)
+- Optimizare pentru creionul digital
 
-**Butterfly Advantages:**
+**Avantajele aplicației Butterfly:**
 
-- **Mobile support** – iOS and Android support
-- **Web version** – Browser-based access
-- **Modern interface** – Contemporary design and UX
-- **Infinite canvas** – Not limited to page boundaries
-- **Cloud sync** – WebDAV integration built-in
-- **Multiple export formats** – SVG, PNG, PDF support
-- **Xournal++ compatibility** – Import and export `.xopp` files alongside PDF workflows
+- **Compatibilitate cu dispozitive mobile** – Pentru iOS și Android
+- **Versiune web** – Acces din browser
+- **Interfață modernă** – Design și experiență de utilizare contemporane
+- **Pânză infinită** – Fără limitele unei pagini
+- **Sincronizare în cloud** – Integrare WebDAV inclusă
+- **Mai multe formate de export** – Compatibilitate cu SVG, PNG și PDF
+- **Compatibilitate Xournal++** – Importă și exportă fișiere `.xopp` pe lângă lucrul cu PDF-uri
 
-**Xournal++ Advantages:**
+**Avantajele aplicației Xournal++:**
 
-- **Built with GTK** – Natively integrated in the GNOME interface
-- **Audio recording** – Link audio notes to written content
+- **Creat cu GTK** – Integrat nativ în interfața GNOME
+- **Înregistrare audio** – Asociază note audio cu text scris
 
-**Best for:**
+**Ideal pentru:**
 
-- **Butterfly**: Mobile note-taking, modern UI preferences, cloud sync needs
-- **Xournal++**: Academic users, PDF-heavy workflows
+- **Butterfly**: notițe pe mobil, preferință pentru interfețe moderne, sincronizare în cloud
+- **Xournal++**: mediul academic, lucrul frecvent cu PDF-uri
 
-### Butterfly vs Samsung Notes
+### Butterfly și Samsung Notes
 
-**Similarities:**
+**Asemănări:**
 
-- Excellent handwriting support
-- PDF annotation capabilities
-- Free
-- Stylus/pen input optimization
-- Şabloane
+- Funcții excelente pentru scrisul de mână
+- Posibilitatea de a adnota PDF-uri
+- Gratuit
+- Optimizare pentru creionul digital
+- Șabloane
 
-**Butterfly Advantages:**
+**Avantajele aplicației Butterfly:**
 
-- **Mobile support** – iOS and Android support
-- **Web version** – Browser-based access
-- **Infinite canvas** – Not limited to page boundaries
-- **Cloud sync** – WebDAV integration built-in
-- **Multiple export formats** – SVG, PNG, PDF support
-- **Cross-platform** – Windows, Android, iOS, and Linux
+- **Compatibilitate cu dispozitive mobile** – Pentru iOS și Android
+- **Versiune web** – Acces din browser
+- **Pânză infinită** – Fără limitele unei pagini
+- **Sincronizare în cloud** – Integrare WebDAV inclusă
+- **Mai multe formate de export** – Compatibilitate cu SVG, PNG și PDF
+- **Multiplatformă** – Windows, Android, iOS și Linux
 
-**Samsung Notes Advantages:**
+**Avantajele aplicației Samsung Notes:**
 
-- **Native OneUI** – OneUI’s interface design
-- **Audio recording** – Link audio notes to written content
-- **Optimized for Samsung devices** – Works best on Samsung devices running OneUI, Samsung’s operating system
+- **Interfață One UI nativă** – Designul specific One UI
+- **Înregistrare audio** – Asociază note audio cu text scris
+- **Optimizat pentru dispozitivele Samsung** – Funcționează cel mai bine pe dispozitivele Samsung cu One UI, sistemul Samsung
 
-**Best for:**
+**Ideal pentru:**
 
-- **Butterfly**: Mobile note-taking, cloud sync needs, infinite canvas, cross-platform usage
-- **Samsung Notes**: PDF-heavy workflows, Samsung devices
+- **Butterfly**: notițe pe mobil, sincronizare în cloud, pânză infinită, utilizare pe mai multe platforme
+- **Samsung Notes**: lucrul frecvent cu PDF-uri, dispozitive Samsung
 
-## Migration and Compatibility
+## Migrare și compatibilitate
 
-**From OneNote:**
+**Din OneNote:**
 
-- Export a section as `.one` or a notebook as `.onepkg`, then choose **Add → Import → OneNote** in Butterfly. Native OneNote import is available from 2.6.0-beta.1 onward
-- Follow the [OneNote import guide](/docs/v2/onenote/) for export instructions, supported content, import limitations, and XPS printout conversion
-- Review the imported pages and keep the original notebook: unsupported objects may be omitted, and formatting can differ
-- Use PDF export and import when a rendered copy is sufficient
-- Consider using WebDAV sync to replace OneDrive synchronization
+- Exportă o secțiune ca `.one` sau un blocnotes ca `.onepkg`, apoi alege **Adăugare → Import → OneNote** în Butterfly. Importul nativ OneNote este disponibil începând cu versiunea 2.6.0-beta.1
+- Consultă [ghidul de import OneNote](/docs/v2/onenote/) pentru instrucțiuni de export, conținut acceptat, limitări la import și conversia paginilor imprimate XPS
+- Verifică paginile importate și păstrează blocnotesul original. Unele obiecte neacceptate pot lipsi, iar formatarea poate fi diferită
+- Folosește exportul și importul PDF dacă este suficientă o copie redată vizual
+- Ia în considerare înlocuirea sincronizării OneDrive cu WebDAV
 
-**From Obsidian:**
+**Din Obsidian:**
 
-- Import Markdown files using **Add → Import → File**, or add formatted text with the [Label tool](/docs/v2/tools/label/)
-- Convert Markdown files to PDF for import if needed
-- Review links and formatting after import; Obsidian's vault structure and plugins are not converted into Butterfly features
-- Use Butterfly's infinite canvas for mind maps instead of the graph view
+- Importă fișiere Markdown din **Adăugare → Import → Fișier** sau adaugă text formatat cu [unealta Etichetă](/docs/v2/tools/label/)
+- Dacă este nevoie, convertește fișierele Markdown în PDF pentru import
+- Verifică linkurile și formatarea după import. Structura depozitelor și extensiile Obsidian nu sunt convertite în funcții Butterfly
+- Folosește pânza infinită din Butterfly pentru hărți mentale în locul vizualizării sub formă de graf
 
-**From Excalidraw:**
+**Din Excalidraw:**
 
-- Export drawings as SVG and import them into Butterfly. The SVG is placed as an image rather than converted into editable Butterfly shapes; see [Importing](/docs/v2/importing/)
-- For shared editing, see Butterfly's experimental [collaboration](/docs/v2/collaboration/). WebDAV sync keeps files synchronized between devices
-- Transition from pure diagramming to mixed note-taking
+- Exportă desenele ca SVG și importă-le în Butterfly. Fișierul SVG se inserează ca imagine, fără conversie în forme Butterfly editabile. Consultă [Importul](/docs/v2/importing/)
+- Pentru editare în comun, consultă funcția experimentală de [colaborare](/docs/v2/collaboration/) din Butterfly. Sincronizarea WebDAV menține fișierele sincronizate între dispozitive
+- Treci de la diagrame la notițe care îmbină mai multe tipuri de conținut
 
-**From Xournal++:**
+**Din Xournal++:**
 
-- Import `.xopp` files directly using **Add → Import → File**, or export annotated PDFs from Xournal++ and import them into Butterfly
-- Review imported handwriting, images, and page layout. Butterfly can also [export to Xournal++](/docs/v2/exporting/) when you need to move a copy back
-- Adapt from a page-based to an infinite canvas workflow
+- Importă fișiere `.xopp` direct din **Adăugare → Import → Fișier** sau exportă PDF-uri adnotate din Xournal++ și importă-le în Butterfly
+- Verifică scrisul de mână, imaginile și aranjarea în pagină după import. Butterfly permite și [exportul în Xournal++](/docs/v2/exporting/) dacă trebuie să transferi o copie înapoi
+- Adaptează-ți modul de lucru pentru a trece de la pagini la o pânză infinită
 
-**From Samsung Notes:**
+**Din Samsung Notes:**
 
-- Export notes as PDFs and import them into Butterfly
-- Handwritten annotations should be redrawn in Butterfly for the best experience
-- Adapt from a page-based to an infinite canvas workflow
+- Exportă notele ca PDF-uri și importă-le în Butterfly
+- Pentru rezultate optime, refă adnotările de mână în Butterfly
+- Adaptează-ți modul de lucru pentru a trece de la pagini la o pânză infinită

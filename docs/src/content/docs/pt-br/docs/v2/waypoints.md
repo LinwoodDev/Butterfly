@@ -2,16 +2,16 @@
 title: Pontos de Rota
 ---
 
-With waypoints, you can save important locations in your notes and quickly navigate between them.
+Os pontos de referência permitem salvar locais importantes nas notas e navegar rapidamente entre eles.
 
-Open the Waypoints dialog by clicking on the Butterfly button and selecting Waypoints, or by selecting the Waypoints icon in the Navigation Rail if it is enabled.
+Clique em Butterfly e selecione Pontos de referência ou use o ícone correspondente na barra de navegação, se estiver ativa.
 
-For a precise camera position or zoom before saving a waypoint, use [Utilities → Camera](../utilities/#camera).
+Antes de salvar um ponto de referência, ajuste a posição da câmera ou o zoom com precisão em [Utilitários → Câmera](../utilities/#camera).
 
-To create a waypoint, move to the position on the canvas where you would like to place the waypoint, open the Waypoints dialog, and select Create. If Scale is checked, the canvas's current zoom amount will be saved in the waypoint, and the canvas will return to that same zoom amount whenever you navigate to the waypoint.
+Vá até a posição desejada na tela, abra Pontos de referência e selecione Criar. Marque Escala para salvar o zoom atual da tela e restaurá-lo sempre que voltar a esse ponto.
 
-To replace/overwrite an existing waypoint, move to a new position on the canvas, open the Waypoints dialog, and select Replace.
+Para substituir um ponto, vá para a nova posição na tela, abra Pontos de referência e selecione Substituir.
 
-## The Origin waypoint
+## O ponto de origem
 
-The Origin waypoint is a special waypoint that defines the default position and scale when a document is opened. To change the default position or zoom, simply select Replace on the Origin waypoint.
+O ponto especial Origem define a posição e a escala padrão ao abrir um documento. Para alterar a posição ou o zoom padrão, selecione Substituir no ponto Origem.

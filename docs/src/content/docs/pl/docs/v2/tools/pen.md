@@ -1,69 +1,66 @@
 ---
-title: Pen tool
+title: Narzędzie «Pióro»
 ---
 
-With this tool you can draw strokes on the infinite canvas!
+Tym narzędziem narysujesz kreski na nieskończonym płótnie!
 
-Strokes are the lines that you draw using the pen.
+Kreski to linie rysowane piórem.
 
-Choose a solid color, gradient, image, or SVG for the stroke and fill in the tool properties. See [Paints](../../paints/) for the settings of each type.
+We właściwościach narzędzia wybierz jednolity kolor, gradient, obraz lub SVG dla obrysu i wypełnienia. Ustawienia każdego rodzaju opisano w sekcji [Farby](../../paints/).
 
-This tool has many properties, as you can make a highlighter using the pen tool!
+Pióro ma wiele ustawień. Można je nawet zmienić w zakreślacz!
 
-## How to ~~Pen~~ Highlighter
+## Jak używać ~~pióra~~ zakreślacza
 
-The pen tool can be used as a highlighter if you want!
+Pióra można też używać jako zakreślacza!
 
-### Follow these steps or the video below
+### Wykonaj te kroki lub obejrzyj film poniżej
 
-First, add a new pen tool into the toolbar
+Najpierw dodaj nowe pióro do paska narzędzi.
 
-1. Press the + button in the toolbar!
-2. Add a pen
-3. Hold the new pen icon to move it
-   - Note: when moving any tool, make sure to modify the settings in the behaviors tab to make sure
-     the correct tool is activated for each input
+1. Naciśnij przycisk + na pasku narzędzi.
+2. Dodaj pióro.
+3. Przytrzymaj ikonę nowego pióra, aby ją przenieść.
+   - Uwaga: po przesunięciu narzędzi dostosuj ustawienia na karcie Zachowanie, aby każde wejście uruchamiało właściwe narzędzie.
 
-Then, modify the new pen
+Następnie dostosuj nowe pióro.
 
-1. Open the properties panel of the new pen by pressing it again
-2. Rename the pen by double tapping the tool's name.
-3. After renaming the pen to highlighter, change the icon to match the highlighter look by pressing
-   the icon
+1. Naciśnij ponownie nowe pióro, aby otworzyć panel właściwości.
+2. Stuknij dwukrotnie nazwę narzędzia, aby zmienić nazwę pióra.
+3. Po zmianie nazwy pióra na Zakreślacz dotknij ikony i wybierz ikonę zakreślacza.
 
-Finally, after modifying the tool's appearance. It's time to modify the properties!
+Wygląd narzędzia jest już gotowy. Czas zmienić właściwości!
 
-1. Change the stroke width to a big number, for example, 50.
-   Highlighters have big strokes after all
-2. Set thinning to 0.  
-   Highlighters don't have variable stroke width.
-3. Also set the smoothing to 0.  
-   Smoothing is something that highlighters never make.
-4. Set the streamline to MAX (1)  
-   to make the highlighter's strokes look more like lines :]
-5. Change the [paint alpha](../../paints/#solid-color) to 50 or similar.
-   this makes sure the strokes under the highlighting are visible.
+1. Ustaw dużą grubość kreski, np. 50.
+   Zakreślacze przecież rysują grube linie.
+2. Ustaw zwężanie na 0.
+   Zakreślacz ma stałą grubość kreski.
+3. Ustaw też wygładzanie na 0.
+   Zakreślacze nie wygładzają kresek.
+4. Ustaw maksymalną stabilizację (1), aby kreski zakreślacza były prostsze :]
+5. Ustaw [wartość alfa farby](../../paints/#solid-color) na około 50.
+   Dzięki temu kreski pod zakreśleniem pozostaną widoczne.
 
-### This video demonstrates how to apply the guide above
+### Film pokazuje opisane wyżej kroki
 
 <video controls width="600">
   <source src="/vid/How2Highlighter.mp4" type="video/mp4" />
-  
-  Your browser does not support the video tag.
+
+ Twoja przeglądarka nie obsługuje znacznika wideo.
 </video>
 
-**Congratulations, you now have a highlighter!**
+**Gratulacje, masz teraz zakreślacz!**
 
 ## Konfiguracja
 
-|                Własność |                                Domyślny                                | Opis                                                                                                                                    |
-| ----------------------: | :--------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
-| Zależny od powiększenia |                                fałszywy                                | To zmieni szerokość uderzenia w zależności od poziomu powiększenia.                                                     |
-|          Połącz ścieżki |                                fałszywy                                | This will merge all strokes it touches into one path                                                                                    |
-|     Wykrywanie kształtu | false (Delay: 0.5s) | This will try to detect shapes while drawing. If a shape is detected, it will be replaced by the shape. |
-|         Szerokość skoku |                                    5                                   | Szerokość obrysu                                                                                                                        |
-|              Miażdżenie |                           0.4                          | This effect of pressure on the stroke size                                                                                              |
-|             Wygładzanie |                           0.5                          | This will smooth the edges of the stroke.                                                                               |
-|              Streamline |                           0.3                          | How much the pen will follow the movement of the mouse.                                                                 |
-|                    Udar |                 Solid Color (Black)                 | [Paint](../../paints/) used along the pen path.                                                                         |
-|                Wypełnij |              Solid Color (Transparent)              | [Paint](../../paints/) used inside an enclosed path.                                                                    |
+|                Własność |                           Domyślny                           | Opis                                                                                                                                    |
+| ----------------------: | :----------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
+| Zależny od powiększenia |                             false                            | Grubość kreski zmienia się w zależności od poziomu powiększenia.                                                        |
+|          Połącz ścieżki |                             false                            | Łączy wszystkie dotknięte kreski w jedną ścieżkę.                                                                       |
+|     Wykrywanie kształtu | false (opóźnienie: 0,5 s) | Włącza rozpoznawanie kształtów podczas rysowania. Jeśli rozpozna kształt, zastąpi nim odręczny rysunek. |
+|         Szerokość skoku |                               5                              | Grubość kreski                                                                                                                          |
+|              Miażdżenie |                      0.4                     | Wpływ nacisku na grubość kreski.                                                                                        |
+|             Wygładzanie |                      0.5                     | Wygładza krawędzie kreski.                                                                                              |
+|     Stabilizacja kreski |                      0.3                     | Jak dokładnie pióro podąża za ruchem myszy.                                                                             |
+|                  Kreska |          Jednolity kolor (czarny)         | [Farba](../../paints/) wzdłuż ścieżki pióra.                                                                            |
+|                Wypełnij |      Jednolity kolor (przezroczysty)      | [Farba](../../paints/) wewnątrz zamkniętej ścieżki.                                                                     |

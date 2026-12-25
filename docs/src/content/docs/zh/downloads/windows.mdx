@@ -1,9 +1,9 @@
 ---
-title: 窗口
+title: Windows
 ---
 
-![Stable release version](https://img.shields.io/badge/dynamic/yaml?color=c4840d&label=Stable&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fstable%2Fapp%2Fpubspec.yaml&style=for-the-badge)
-![Nightly release version](https://img.shields.io/badge/dynamic/yaml?color=f7d28c&label=Nightly&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fnightly%2Fapp%2Fpubspec.yaml&style=for-the-badge)
+![稳定版版本号](https://img.shields.io/badge/dynamic/yaml?color=c4840d&label=Stable&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fstable%2Fapp%2Fpubspec.yaml&style=for-the-badge)
+![每夜版版本号](https://img.shields.io/badge/dynamic/yaml?color=f7d28c&label=Nightly&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FLinwoodDev%2Fbutterfly%2Fnightly%2Fapp%2Fpubspec.yaml&style=for-the-badge)
 
 import {CardGrid, TabItem, Tabs} from '@astrojs/starlight/components';
 import DownloadButton from '/src/components/DownloadButton.astro';
@@ -14,9 +14,9 @@ import MicrosoftDark from '@assets/img/store/microsoft_dark.svg';
 
 - Windows 10或更高。
 
-## Store
+## 应用商店
 
-The recommended way to install Butterfly on Windows is through the Microsoft Store. This ensures that you always have the latest version and updates automatically.
+建议通过 Microsoft Store 在 Windows 上安装 Butterfly。这样就能自动更新，始终使用最新版本。
 
 <div class="dark:sl-hidden">
 <a href="https://apps.microsoft.com/detail/9nb8293gbsnn?referrer=appbadge&launch=true&mode=full">
@@ -29,7 +29,7 @@ The recommended way to install Butterfly on Windows is through the Microsoft Sto
 </a>
 </div>
 
-### 使用winget安装
+### 使用 winget 安装
 
 ```powershell
 winget install LinwoodCloud.Butterfly
@@ -47,7 +47,7 @@ winget upgrade LinwoodCloud.Butterfly
 winget uninstall LinwoodCloud.Butterfly
 ```
 
-#### 每晚版本
+#### 每日构建版
 
 ```powershell
 winget install LinwoodCloud.Butterfly.Nightly
@@ -68,22 +68,22 @@ winget uninstall LinwoodCloud.Butterfly.Nightly
 ## 二进制文件
 
 <Tabs>
-<TabItem label="Stable">
+<TabItem label="稳定版">
   <CardGrid>
-    <DownloadButton after="/downloads/post-windows" href="https://github.com/LinwoodDev/butterfly/releases/download/stable/linwood-butterfly-windows-setup-x86_64.exe" title="Setup (x86_64)"/>
-    <DownloadButton after="/downloads/post-windows" href="https://github.com/LinwoodDev/butterfly/releases/download/stable/linwood-butterfly-windows-x86_64.zip" title="Portable (x86_64)"/>
-    <DownloadButton after="/downloads/post-windows" href="https://github.com/LinwoodDev/butterfly/releases/download/stable/linwood-butterfly-windows-setup-arm64.exe" title="Setup (arm64)"/>
-    <DownloadButton after="/downloads/post-windows" href="https://github.com/LinwoodDev/butterfly/releases/download/stable/linwood-butterfly-windows-arm64.zip" title="Portable (arm64)"/>
+    <DownloadButton after="/downloads/post-windows" href="https://github.com/LinwoodDev/butterfly/releases/download/stable/linwood-butterfly-windows-setup-x86_64.exe" title="安装程序 (x86_64)"/>
+    <DownloadButton after="/downloads/post-windows" href="https://github.com/LinwoodDev/butterfly/releases/download/stable/linwood-butterfly-windows-x86_64.zip" title="便携版 (x86_64)"/>
+    <DownloadButton after="/downloads/post-windows" href="https://github.com/LinwoodDev/butterfly/releases/download/stable/linwood-butterfly-windows-setup-arm64.exe" title="安装程序 (arm64)"/>
+    <DownloadButton after="/downloads/post-windows" href="https://github.com/LinwoodDev/butterfly/releases/download/stable/linwood-butterfly-windows-arm64.zip" title="便携版 (arm64)"/>
   </CardGrid>
 </TabItem>
-<TabItem label="Nightly">
+<TabItem label="每夜版">
   <CardGrid>
-    <DownloadButton after="/downloads/post-windows" href="https://github.com/LinwoodDev/butterfly/releases/download/nightly/linwood-butterfly-windows-setup-x86_64.exe" title="Setup (x86_64)"/>
-    <DownloadButton after="/downloads/post-windows" href="https://github.com/LinwoodDev/butterfly/releases/download/nightly/linwood-butterfly-windows-x86_64.zip" title="Portable (x86_64)"/>
-    <DownloadButton after="/downloads/post-windows" href="https://github.com/LinwoodDev/butterfly/releases/download/nightly/linwood-butterfly-windows-setup-arm64.exe" title="Setup (arm64)"/>
-    <DownloadButton after="/downloads/post-windows" href="https://github.com/LinwoodDev/butterfly/releases/download/nightly/linwood-butterfly-windows-arm64.zip" title="Portable (arm64)"/>
+    <DownloadButton after="/downloads/post-windows" href="https://github.com/LinwoodDev/butterfly/releases/download/nightly/linwood-butterfly-windows-setup-x86_64.exe" title="安装程序 (x86_64)"/>
+    <DownloadButton after="/downloads/post-windows" href="https://github.com/LinwoodDev/butterfly/releases/download/nightly/linwood-butterfly-windows-x86_64.zip" title="便携版 (x86_64)"/>
+    <DownloadButton after="/downloads/post-windows" href="https://github.com/LinwoodDev/butterfly/releases/download/nightly/linwood-butterfly-windows-setup-arm64.exe" title="安装程序 (arm64)"/>
+    <DownloadButton after="/downloads/post-windows" href="https://github.com/LinwoodDev/butterfly/releases/download/nightly/linwood-butterfly-windows-arm64.zip" title="便携版 (arm64)"/>
   </CardGrid>
 </TabItem>
 </Tabs>
 
-阅读更多关于每晚版本的 Butterfell [here](/community/nightly)。
+[点击此处](/community/nightly)了解 Butterfly 每夜构建版的详情。

@@ -1,59 +1,59 @@
 ---
-title: Paints
+title: צבעי קו ומילוי
 ---
 
-Paint controls how a stroke or fill appears. The [Pen](../tools/pen/), [Shape](../tools/shape/), and [Polygon](../tools/polygon/) tools offer paint settings for their stroke and, where applicable, their fill. Open the tool's properties and choose Solid color, Gradient, Image, or SVG in the paint control.
+הצבע קובע את המראה של קו או מילוי. הכלים [עט](../tools/pen/), [צורה](../tools/shape/) ו[מצולע](../tools/polygon/) מציעים הגדרות צבע לקו, ובמקרים המתאימים גם למילוי. פתחו את מאפייני הכלי ובחרו בפקד הצבע באפשרות צבע אחיד, מעבר צבעים, תמונה או SVG.
 
-## Solid color {#solid-color}
+## צבע אחיד {#solid-color}
 
-Use one color throughout the stroke or fill. Select it with the [color picker](../colors/). A transparent solid color is the initial fill for tools that can enclose an area.
+השתמשו בצבע אחד לכל אורך הקו או בכל המילוי. בחרו אותו באמצעות [בורר הצבעים](../colors/). בכלים שמאפשרים להקיף שטח, המילוי ההתחלתי הוא צבע אחיד שקוף.
 
-| Property | Default                                  | תיאור                                                                                                   |
-| -------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| Color    | Black for strokes; transparent for fills | Color of the painted region.                                                            |
-| אלפא     | 255 for strokes; 0 for fills             | Opacity from transparent (`0`) to opaque (`255`). |
-| Blur     | 0                                        | Softens the edge of the painted region.                                                 |
+| מאפיין | ברירת מחדל                 | תיאור                                                                                          |
+| ------ | -------------------------- | ---------------------------------------------------------------------------------------------- |
+| צבע    | שחור לקווים, שקוף למילויים | צבע השטח הצבוע.                                                                |
+| אלפא   | 255 לקווים, 0 למילויים     | רמת האטימות משקוף (`0`) עד אטום (`255`). |
+| טשטוש  | 0                          | ריכוך הקצה של השטח הצבוע.                                                      |
 
-## Gradient
+## מעבר צבע
 
-Blend between color stops using a linear or radial layout. When you switch an existing paint to a gradient, its first stop uses the current color and alpha. The overall **Alpha** slider changes the alpha of every stop; you can also edit stops individually.
+מעבר בין נקודות צבע בפריסה קווית או רדיאלית. כשמשנים צבע קיים למעבר צבעים, הנקודה הראשונה משתמשת בצבע ובערך האלפא הנוכחיים. מחוון ה**אלפא** הכללי משנה את ערך האלפא בכל הנקודות. אפשר גם לערוך כל נקודה בנפרד.
 
-| Property    | Default                                                               | תיאור                                                                                                                           |
-| ----------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Color stops | Black at `0`; white at `1`                                            | Each stop has an offset, color, and alpha value. The offset determines where the color appears. |
-| אלפא        | 255 for a new opaque stroke; 0 when converted from a transparent fill | Changes the opacity of all stops, from `0` to `255`.                                                            |
-| Blur        | `0`                                                                   | Softens the painted edge.                                                                                       |
+| מאפיין     | ברירת מחדל                            | תיאור                                                                                         |
+| ---------- | ------------------------------------- | --------------------------------------------------------------------------------------------- |
+| נקודות צבע | שחור ב־`0`, לבן ב־`1`                 | לכל נקודה יש היסט, צבע וערך אלפא. ההיסט קובע היכן יופיע הצבע. |
+| אלפא       | 255 לקו אטום חדש, 0 בהמרה ממילוי שקוף | שינוי האטימות בכל הנקודות, מ־`0` עד `255`.                                    |
+| טשטוש      | `0`                                   | ריכוך הקצה הצבוע.                                                             |
 
-### Linear gradient
+### מעבר צבע קווי
 
-The start and end positions define the gradient axis. Coordinates are relative to the painted element: `(0, 0)` is its top left and `(1, 1)` its bottom right.
+מיקומי ההתחלה והסיום מגדירים את ציר מעבר הצבעים. הקואורדינטות יחסיות לרכיב הצבוע. `(0, 0)` היא הפינה השמאלית העליונה ו־`(1, 1)` היא הפינה הימנית התחתונה.
 
-| Property | Default  | תיאור                                       |
-| -------- | -------- | ------------------------------------------- |
-| התחל     | `(0, 0)` | Start of the gradient axis. |
-| End      | `(1, 0)` | End of the gradient axis.   |
+| מאפיין | ברירת מחדל | תיאור                                      |
+| ------ | ---------- | ------------------------------------------ |
+| התחל   | `(0, 0)`   | תחילת הציר של מעבר הצבעים. |
+| סוף    | `(1, 0)`   | סוף הציר של מעבר הצבעים.   |
 
-### Radial gradient
+### מעבר צבע מעגלי
 
-A radial gradient spreads from an inner point toward an outer circle. Positions are relative to the painted element; radii are relative to half the diagonal of its bounds.
+מעבר צבעים רדיאלי מתפשט מנקודה פנימית לעבר מעגל חיצוני. המיקומים יחסיים לרכיב הצבוע והרדיוסים יחסיים למחצית אורך האלכסון של המלבן התוחם אותו.
 
-| Property     | Default              | תיאור                                                                         |
-| ------------ | -------------------- | ----------------------------------------------------------------------------- |
-| מרכז         | `(0.5, 0.5)`         | Center of the outer circle, relative to the element bounds.   |
-| Radius       | `0.5`                | Radius of the outer circle.                                   |
-| Focal point  | Off; uses the center | Enable to move the inner starting point away from the center. |
-| Focal radius | `0`                  | Radius of the inner circle when the focal point is enabled.   |
+| מאפיין      | ברירת מחדל             | תיאור                                                                 |
+| ----------- | ---------------------- | --------------------------------------------------------------------- |
+| מרכז        | `(0.5, 0.5)`           | מרכז המעגל החיצוני ביחס לגבולות הרכיב.                |
+| רדיוס       | `0.5`                  | רדיוס המעגל החיצוני.                                  |
+| מוקד        | כבוי, נעשה שימוש במרכז | הפעילו כדי להזיז את נקודת ההתחלה הפנימית הרחק מהמרכז. |
+| רדיוס המוקד | `0`                    | רדיוס המעגל הפנימי כשנקודת המיקוד מופעלת.             |
 
-## Image and SVG paint
+## צביעה באמצעות תמונה או SVG
 
-Use an imported raster image or SVG as the paint source. Select **Image** or **SVG**, then use **Import** in the paint controls to choose a file. The source is stored with the document.
+השתמשו בתמונת מפת סיביות או בקובץ SVG שיובאו כמקור לצביעה. בחרו **תמונה** או **SVG** ואז בחרו **ייבוא** בפקדי הצבע לבחירת קובץ. המקור נשמר עם המסמך.
 
-| Property | Default | תיאור                                                                                          |
-| -------- | ------- | ---------------------------------------------------------------------------------------------- |
-| מקור     | ללא     | Image or SVG to use in the painted region.                                     |
-| Tint     | White   | Color filter. White at full alpha preserves the source colors. |
-| אלפא     | 255     | Opacity of the tinted source, from `0` to `255`.                               |
-| קנה מידה | `0.25`  | Size of the source pattern in the painted region.                              |
-| Blur     | `0`     | Softens the painted edge.                                                      |
+| מאפיין   | ברירת מחדל | תיאור                                                                         |
+| -------- | ---------- | ----------------------------------------------------------------------------- |
+| מקור     | ללא        | תמונה או SVG לשימוש בשטח הצבוע.                               |
+| גוון     | לבן        | מסנן צבע. לבן באלפא מרבית שומר על צבעי המקור. |
+| אלפא     | 255        | אטימות המקור לאחר הגיוון, מ־`0` עד `255`.                     |
+| קנה מידה | `0.25`     | גודל דוגמת המקור בשטח הצבוע.                                  |
+| טשטוש    | `0`        | ריכוך הקצה הצבוע.                                             |
 
-To place an image or SVG as a separate canvas element, see [Importing](../importing/). To cover a rectangular area with a ruled or dotted pattern, use the [Texture tool](../tools/texture/). Page-wide patterns are configured under [Background](../background/).
+למיקום תמונה או SVG כרכיב נפרד במשטח הציור ראו [ייבוא](../importing/). כדי לכסות שטח מלבני בדוגמה של שורות או נקודות, השתמשו ב[כלי המרקם](../tools/texture/). דוגמאות לכל העמוד מוגדרות תחת [רקע](../background/).

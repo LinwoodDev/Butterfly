@@ -1,14 +1,14 @@
 ---
-title: Eye dropper tool
+title: Pipet warna
 ---
 
-:::note[⚡ Action tool]
+:::note[⚡ Alat tindakan]
 
-This is a special action tool.
-It can't be selected permanently and will run the action immediately when you click on it.
+Ini adalah alat tindakan khusus.
+Alat ini tidak dapat dipilih secara permanen. Tindakan langsung dijalankan saat Anda mengekliknya.
 
 :::
 
-When clicking on this tool you can find the color of the part you clicked on. The color will be copied to the clipboard. You can also choose colors directly with the [color picker](../../colors/).
+Klik suatu titik dengan alat ini untuk mengetahui warnanya. Warna akan disalin ke papan klip. Anda juga bisa memilih warna langsung dari [pemilih warna](../../colors/).
 
-If used as a [temporary tool](../#temporary-tools), the color will be applied to the primary selected tool.
+Saat dipakai sebagai [alat sementara](../#temporary-tools), warna diterapkan pada alat utama yang dipilih.

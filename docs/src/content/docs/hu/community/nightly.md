@@ -1,22 +1,23 @@
 ---
-title: Nightly Builds
+title: Éjszakai kiadások
 ---
 
 :::warning
 
-Do not use the nightly version of Butterfly for production.
+A Butterfly éjszakai verzióját ne használja éles környezetben.
 
 :::
 
-Nightly builds are designed to give you the option to test the latest version and get the newest features and give feedback.
+Az éjszakai kiadásokban kipróbálhatja a legfrissebb verziót és az új funkciókat,
+majd megoszthatja tapasztalatait.
 
-## Get the builds
+## Kiadások letöltése
 
-Go to the download pages of your platform.
-All nightly builds get also published as pre-release on github.
+Nyissa meg a platformjának megfelelő letöltési oldalt.
+Az éjszakai verziók előzetes kiadásként a GitHubon is megjelennek.
 
 ## Kísérletek
 
-Experiments are features that are not ready for production yet.
-Default they are disabled. You can enable them in the settings under `Experiments`.
-This tab is only visible in the nightly version.
+A kísérleti funkciók még nem alkalmasak éles használatra.
+Alapértelmezés szerint ki vannak kapcsolva. A beállítások `Kísérletek` lapján kapcsolhatja be őket.
+Ez a lap csak az éjszakai verzióban látható.

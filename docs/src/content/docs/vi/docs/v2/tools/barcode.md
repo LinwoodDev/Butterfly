@@ -1,30 +1,30 @@
 ---
-title: Barcode tool
+title: Mã vạch
 ---
 
-The barcode tool allows you to add machine-readable codes to the canvas.
-You can use it to create QR codes, Data Matrix codes, and Code 128 barcodes.
+Công cụ Mã vạch cho phép bạn thêm mã mà máy có thể đọc vào vùng vẽ.
+Bạn có thể dùng công cụ này để tạo mã QR, mã Data Matrix và mã vạch Code 128.
 
-## Usage
+## Cách dùng
 
-1. Select the barcode tool.
-2. Choose the barcode type in the tool configuration.
-3. Enter or paste the content that should be encoded.
-4. Click or drag on the canvas to place the barcode.
+1. Chọn công cụ Mã vạch.
+2. Chọn loại mã vạch trong phần cấu hình công cụ.
+3. Nhập hoặc dán nội dung cần mã hóa.
+4. Nhấp hoặc kéo trên vùng vẽ để đặt mã vạch.
 
-The generated barcode is added as an element on the canvas. Use the [Select tool](../select/) to move or resize it, and the [context menu](../../context_menu/) to arrange or delete it.
+Mã vạch vừa tạo được thêm dưới dạng một phần tử trên vùng vẽ. Dùng [công cụ Chọn](../select/) để di chuyển hoặc đổi kích thước và [menu ngữ cảnh](../../context_menu/) để sắp xếp hoặc xóa.
 
-## Barcode types
+## Các loại mã vạch
 
-|            Loại | Mô tả                                                                                                  |
-| --------------: | :----------------------------------------------------------------------------------------------------- |
-|           Mã QR | A square 2D code that is commonly used for links, short text, and contact information. |
-| Ma trận dữ liệu | A compact 2D code that is useful when the barcode should stay small.                   |
-|        Code 128 | A 1D barcode for alphanumeric data.                                                    |
+|        Loại | Mô tả                                                                                                 |
+| ----------: | :---------------------------------------------------------------------------------------------------- |
+|       Mã QR | Mã hai chiều hình vuông, thường dùng cho liên kết, văn bản ngắn và thông tin liên hệ. |
+| Data Matrix | Mã hai chiều nhỏ gọn, hữu ích khi cần giữ kích thước mã vạch nhỏ.                     |
+|    Code 128 | Mã vạch một chiều cho dữ liệu gồm chữ và số.                                          |
 
-## Configuration
+## Cài đặt
 
-|     Property | Default | Mô tả                                                     |
-| -----------: | :-----: | :-------------------------------------------------------- |
-| Loại mã vạch |  Mã QR  | The type of barcode that will be created. |
-|      Màu sắc |  Black  | The color of the generated barcode.       |
+|   Thuộc tính | Mặc định | Mô tả                                     |
+| -----------: | :------: | :---------------------------------------- |
+| Loại mã vạch |   Mã QR  | Loại mã vạch sẽ tạo.      |
+|      Màu sắc |    Đen   | Màu của mã vạch được tạo. |

@@ -1,23 +1,23 @@
 ---
-title: Ruler tool
+title: Liniaal
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 Wisselbare hulpmiddel]
 
-This is a special tool.
-You can't select it and it gets toggled if you click on it.
+Dit is ’n spesiale hulpmiddel.
+Jy kan dit nie kies nie. Klik daarop om dit aan of af te skakel.
 
 :::
 
-Click the Ruler tool to show a ruler over the canvas; click it again to hide it. When the pointer is over the ruler, drawing input snaps to the nearer ruler edge. This makes it easier to draw a straight line with another drawing tool.
+Klik op die liniaal om dit oor die doek te wys. Klik weer om dit te versteek. Wanneer die wyser oor die liniaal is, heg die lyn aan die naaste rand vas. Dit maak dit makliker om met ’n ander tekenhulpmiddel ’n reguit lyn te trek.
 
-Drag the ruler to move it. Rotate it with a touch gesture or with the secondary mouse button while dragging. The angle control in the ruler's properties lets you enter an exact rotation. Rotation snaps near quarter turns to help align the ruler horizontally or vertically.
+Sleep die liniaal om dit te skuif. Draai dit met ’n aanraakgebaar of sleep dit met die sekondêre muisknoppie. Voer die presiese hoek in die liniaal se eienskappe in. Naby elke kwartdraai klik die liniaal in posisie om dit horisontaal of vertikaal te belyn.
 
-## Configuration
+## Opstelling
 
-| Property   | Default        | Beskrywing                                                                |
-| ---------- | -------------- | ------------------------------------------------------------------------- |
-| Grootte    | 100            | The ruler's height.                                       |
-| Agtergrond | Nie gestel nie | Fill color of the ruler; uses the theme when unset.       |
-| Voorgrond  | Nie gestel nie | Color of the ruler marks; chosen for contrast when unset. |
-| Hoek       | 0°             | Runtime angle control shown while the ruler is active.    |
+| Eienskap   | Verstek        | Beskrywing                                                                                         |
+| ---------- | -------------- | -------------------------------------------------------------------------------------------------- |
+| Grootte    | 100            | Die hoogte van die liniaal.                                                        |
+| Agtergrond | Nie gestel nie | Die vulkleur van die liniaal. Die tema bepaal die verstekkleur.    |
+| Voorgrond  | Nie gestel nie | Die kleur van die merke. Die verstekkleur word vir kontras gekies. |
+| Hoek       | 0°             | Die hoekbeheer word gewys terwyl die liniaal aktief is.                            |

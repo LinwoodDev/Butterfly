@@ -1,13 +1,13 @@
 ---
-title: Undo tool
+title: Інструмент «Скасувати»
 ---
 
-:::note[⚡ Action tool]
+:::note[⚡ Інструмент дії]
 
-This is a special action tool.
-It can't be selected and will run the action immediately when you click on it.
+Це спеціальний інструмент для виконання дії.
+Його не можна вибрати, дія виконується відразу після натискання.
 
 :::
 
-When clicking on this tool you can undo your last action.
-See the [redo tool](../redo) for redoing your last action.
+Натисніть цей інструмент, щоб скасувати останню дію.
+Щоб повторити скасовану дію, див. [«Повторити»](../redo).

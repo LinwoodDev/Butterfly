@@ -2,26 +2,26 @@
 title: Pagini
 ---
 
-Pages are a way to organize your notes by allowing separate infinite canvases to be contained in a single document.
+Paginile te ajută să îți organizezi notele, permițându-ți să păstrezi mai multe pânze infinite separate într-un singur document.
 
 :::note
 
-Pages are **not** used to create regions on the infinite canvas. To create canvas regions, use [Areas](../areas).
+Paginile **nu** servesc la delimitarea unor regiuni pe pânza infinită. Pentru a delimita regiuni pe pânză, folosește [zonele](../areas).
 
 :::
 
-## Open and create pages
+## Deschiderea și crearea paginilor
 
-Open **Pages** from the Butterfly menu or the navigator. Select a page in the list to open it. The create bar offers four positions for a new page: before or after the current page, first, or last.
+Deschide **Pagini** din meniul Butterfly sau din navigator. Selectează o pagină din listă pentru a o deschide. Bara de creare oferă patru poziții pentru o pagină nouă. O poți plasa înaintea sau după pagina curentă, la început ori la sfârșit.
 
-Each page has its own canvas. Switch between pages to keep separate parts of a note together in one Butterfly document. To mark a location _within_ a page, use a [waypoint](../waypoints/) instead.
+Fiecare pagină are propria pânză. Comută între pagini pentru a păstra părțile distincte ale unei note în același document Butterfly. Pentru a marca o poziție _în interiorul_ unei pagini, folosește un [punct de reper](../waypoints/).
 
-## Organize pages
+## Organizarea paginilor
 
-Drag a page in the list to change its order. Open a page's menu to duplicate it, select it, or delete it. You can also edit its name directly in the list. The current page cannot be deleted from its own menu.
+Trage o pagină în listă pentru a-i schimba poziția. Deschide meniul unei pagini pentru a o duplica, selecta sau șterge. Îi poți modifica numele și direct în listă. Nu poți șterge pagina curentă din propriul ei meniu.
 
-To create folders of pages, add a `/` in the name of a page, such as `Chapter 1/Notes`. The Pages navigator shows **Chapter 1** as a folder. Open that folder to reach **Notes**, and use the location field or up button to move between folders. Renaming a page with another slash path moves it within the page list.
+Pentru a crea dosare de pagini, adaugă `/` în numele unei pagini, de exemplu `Chapter 1/Notes`. Navigatorul Pagini afișează **Chapter 1** ca dosar. Deschide dosarul pentru a ajunge la **Notes** și folosește câmpul de locație sau butonul cu săgeată în sus pentru a naviga între dosare. Dacă redenumești o pagină folosind altă cale cu bare oblice, îi schimbi poziția în lista de pagini.
 
-For bulk operations, select a page from its menu or long press it to enter selection mode. You can then select more pages and delete the selection. The page number toggle shows internal page numbers and enables the range field for selecting pages by number.
+Pentru a lucra cu mai multe pagini, selectează o pagină din meniul ei sau ține apăsat pe ea pentru a intra în modul de selecție. Apoi poți selecta și alte pagini și poți șterge selecția. Comutatorul pentru numerele de pagină afișează numerele interne ale paginilor și activează câmpul de interval pentru selectarea paginilor după număr.
 
-If you need fixed regions for [PDF export](../exporting/#export-a-pdf) or want to restrict edits to part of a canvas, use [areas](../areas/) within a page.
+Dacă ai nevoie de regiuni fixe pentru [exportul în PDF](../exporting/#export-a-pdf) sau vrei să limitezi editarea la o parte a pânzei, folosește [zone](../areas/) în cadrul unei pagini.

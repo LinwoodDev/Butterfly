@@ -1,27 +1,27 @@
 ---
-title: Embedding example
+title: Приклад вбудовування
 tableOfContents: false
 ---
 
 import EmbedMessagingExample from "@components/EmbedMessagingExample.astro";
 
-This page demonstrates the Butterfly embed message bridge. Use the buttons to
-send `postMessage` requests to the iframe, then watch the replies from Butterfly
-appear in the message log. Document byte responses are offered as `.bfly`
-downloads instead of being printed into the page. The render panel can export
-the current canvas view, start at the document origin, or use a custom camera
-position. PNG and SVG share the same size, scale, rotation, padding, and
-background controls.
+Ця сторінка демонструє обмін повідомленнями з вбудованим застосунком Butterfly. За допомогою кнопок
+надсилайте запити `postMessage` до iframe і спостерігайте за відповідями Butterfly
+в журналі повідомлень. Відповіді з байтами документа пропонуються для завантаження як файли `.bfly`
+замість виведення на сторінку. На панелі відтворення можна експортувати
+поточний вигляд полотна, почати від початку координат документа або задати власне
+положення камери. Для PNG і SVG доступні однакові налаштування розміру, масштабу, повороту, відступів і
+фону.
 
 <EmbedMessagingExample />
 
-The parent page sends messages with this shape:
+Батьківська сторінка надсилає повідомлення в такому форматі:
 
 ```javascript
 iframe.contentWindow.postMessage({ type, message }, butterflyOrigin);
 ```
 
-Butterfly sends responses and events back with the same shape:
+Butterfly повертає відповіді й події в тому самому форматі:
 
 ```javascript
 window.addEventListener('message', (event) => {

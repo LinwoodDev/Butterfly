@@ -1,5 +1,5 @@
 ---
-title: Ofte Stillede Spørgsmål
+title: Ofte stillede spørgsmål
 ---
 
 Her er nogle ofte stillede spørgsmål.
@@ -8,62 +8,62 @@ Her er nogle ofte stillede spørgsmål.
 
 ### Hvordan installerer jeg webversionen?
 
-You can install the web version by clicking on the install button in the title bar.
-After that you can use this app offline.
+Klik på installationsknappen i titellinjen for at installere webversionen.
+Derefter kan du bruge appen offline.
 
-### Sommerfugl indlæses ikke på Brave
+### Butterfly indlæses ikke i Brave
 
-Brave Users who have set the 'Block Fingerprinting' Shield setting to Aggressive, need to change it to 'Standard' or just plain 'Block Fingerprinting'.
-Click on the shield icon in the address bar to change the setting.
-Try updating your browser to the latest version.
+Hvis du bruger Brave og har sat blokering af digitale fingeraftryk til Aggressiv under Skjolde, skal du vælge Standard eller almindelig blokering af digitale fingeraftryk.
+Klik på skjoldet i adresselinjen for at ændre indstillingen.
+Prøv at opdatere browseren til den nyeste version.
 
 ## Mobil
 
-### S-Pen won't be recognized
+### S Pen genkendes ikke
 
 > [#270](https://github.com/LinwoodDev/Butterfly/issues/270)
 
-See [Stylus support](/docs/v2/stylus-support/) for current behavior and workarounds.
+Se [Understøttelse af pen](/docs/v2/stylus-support/) for aktuel funktionalitet og midlertidige løsninger.
 
-I'm using the input provided by the flutter framework.
-This is the issue to track it: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846).
+Jeg bruger Flutters indbyggede håndtering af input.
+Følg sagen på [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846).
 
-### Butterfly is slow
+### Butterfly er langsom
 
-Butterfly is optimized every update, but sometimes the problem could be from your device.
+Butterfly optimeres ved hver opdatering, men nogle gange skyldes problemet din enhed.
 
-1. First, turn off your device's power saver mode.
-2. Then, set your screen refresh rate to its highest available (if supported by your device)
+1. Slå først strømsparetilstand fra på din enhed.
+2. Vælg derefter skærmens højeste opdateringshastighed, hvis enheden understøtter det.
 
-This allows Butterfly to refresh faster and feel more responsive.
+Så kan Butterfly opdatere billedet oftere og reagere hurtigere.
 
-If these steps dont help, please dont hesitate to complain in Matrix (recommended), Discord, or in Github.
+Hjælper det ikke, så meld gerne problemet på Matrix (anbefalet), Discord eller GitHub.
 
-### Butterfly restarts in the background
+### Butterfly genstarter i baggrunden
 
-Disable battery optimization for Butterfly.  
-Battery optimizations prevent apps from running normally in the background to save power.
+Slå batterioptimering fra for Butterfly.
+Batterioptimering begrænser apps i baggrunden for at spare strøm.
 
-Samsung, among other brands, usually put heavy battery restrictions on apps that crash frequently or overheat the device.
+Samsung og andre producenter begrænser ofte batteriforbruget kraftigt for apps, der tit går ned eller overopheder enheden.
 
-If you dont know how to disable battery optimization for Butterfly, this website may help: [Dont kill my app!](https://dontkillmyapp.com/)
+Se [Don’t kill my app!](https://dontkillmyapp.com/), hvis du er i tvivl om, hvordan du slår batterioptimering fra for Butterfly.
 
-### iOS support
+### Understøttelse af iOS
 
 > [#244](https://github.com/LinwoodDev/Butterfly/issues/244)
 
-Butterfly is available on iOS as preview. Click [here](https://butterfly.linwood.dev/downloads/ios) to download it. See [here](https://github.com/LinwoodDev/Butterfly/issues/244#issuecomment-1935460878) why it's not available on the App Store.
+Butterfly fås i en prøveversion til iOS. Hent den [her](https://butterfly.linwood.dev/downloads/ios). Læs [her](https://github.com/LinwoodDev/Butterfly/issues/244#issuecomment-1935460878), hvorfor den ikke findes i App Store.
 
 ## Skrivebord
 
-### Stylus input er ikke genkendt
+### Input fra digital pen genkendes ikke
 
 > [#238](https://github.com/LinwoodDev/Butterfly/issues/238)
 
-See [Stylus support](/docs/v2/stylus-support/) for current behavior, settings, and issue links.
+Se [Understøttelse af pen](/docs/v2/stylus-support/) for aktuel funktionalitet, indstillinger og links til fejlrapporter.
 
-I'm using the input provided by the flutter framework.
-There are already issues to track it:
+Jeg bruger Flutters indbyggede håndtering af input.
+Du kan følge problemet i de eksisterende sager:
 Linux: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
 
-These issues are a bit older. The web version should work fine for now.
+Disse fejlrapporter er lidt ældre. Webversionen burde fungere fint indtil videre.

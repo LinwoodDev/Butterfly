@@ -1,42 +1,42 @@
 ---
-title: スタイルのサポート
+title: スタイラスのサポート
 ---
 
-This page collects the current stylus-input behavior in Butterfly.
+このページでは、Butterfly の現在のスタイラス入力の動作をまとめています。
 
-## Supported platforms
+## 対応プラットフォーム
 
-- **Android / mobile:** Stylus input works best and is the main supported path today.
-- **Desktop (Linux):** Stylus input is currently limited by Flutter input support.
-- **Web:** Often a good fallback when desktop stylus behavior is inconsistent.
+- **Android / モバイル：** スタイラス入力が最も安定しており、現在の主なサポート対象です。
+- **デスクトップ（Linux）：** 現在、スタイラス入力には Flutter の入力処理による制約があります。
+- **ウェブ：** デスクトップ版のスタイラスの動作が不安定な場合は、ウェブ版を試してみてください。
 
-## Stylus-related settings
+## スタイラス関連の設定
 
-You can find stylus-related options in **Settings → Input → Stylus**:
+**設定 → 入力 → スタイラス** には次の項目があります。
 
-See [Settings](../settings/#inputs-and-view) for the other input and view controls.
+そのほかの入力と表示のオプションについては、[設定](../settings/#inputs-and-view)をご覧ください。
 
-- **Stylus-only input** (changed in 2.5): helps avoid accidental finger/touch drawing when using a stylus.
-- **Stylus-only toggle on stylus detection:** when a stylus is detected, a quick Stylus-only toggle is activated; you can still disable it in **Settings → Input → Stylus**.
-- **Ignore pressure:** useful when pressure data is unreliable. This is set to help with cases where Firefox reports incorrect pressure on first input.
-- **Input test:** lets you verify what pointer/stylus events your device is currently reporting.
+- **スタイラス入力のみ**（2.5 で変更）：スタイラスの使用中に、指などが画面に触れて意図せず描画されるのを防ぎます。
+- **スタイラスの検出時に専用入力の切り替えを表示：** スタイラスを検出すると、スタイラス入力のみにすばやく切り替えるスイッチが有効になります。**設定 → 入力 → スタイラス** で無効にできます。
+- **筆圧を無視：** 筆圧データが不正確な場合に便利です。 Firefox が最初の入力で誤った筆圧を報告する場合の対策にもなります。
+- **入力テスト：** 端末が現在報告しているポインターやスタイラスのイベントを確認できます。
 
-## Stylus shortcuts and pointer test
+## スタイラスのショートカットとポインターテスト
 
-Butterfly supports stylus shortcuts (button mappings can vary by device/OS). If shortcuts do not behave as expected, open **Input test** first and check button values:
+Butterfly はスタイラスのショートカットに対応しています。ボタンの割り当ては端末や OS によって異なります。ショートカットが思いどおりに動作しない場合は、まず **入力テスト** を開き、ボタンの値を確認してください。
 
-You can assign the buttons to [tool activators and document actions](../shortcuts/#tool-activators).
+ボタンに[ツールを有効にする操作やドキュメント操作](../shortcuts/#tool-activators)を割り当てられます。
 
-- **Primary button** commonly appears as `10` (`2`)
-- **Secondary button** commonly appears as `100` (`4`) or `100000` (`32`)
+- **メインボタン** は通常 `10`（`2`）と表示されます。
+- **サブボタン** は通常 `100`（`4`）または `100000`（`32`）と表示されます。
 
-These values are bit mappings from pointer button flags.
+これらはポインターのボタンフラグに割り当てられたビット値です。
 
-## Known framework limitations
+## フレームワークの既知の制限
 
-Some stylus issues come from Flutter input handling rather than Butterfly directly.
+スタイラスの問題の中には、Butterfly 自体ではなく Flutter の入力処理に起因するものがあります。
 
-- Android S-Pen tracking issue: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846)
-- Linux stylus issue: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
+- Android の S ペン追跡の問題：[flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846)
+- Linux のスタイラスの問題：[flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
 
-If your setup is affected, please still report it in Butterfly issues with your platform, device model, and app version.
+お使いの環境でこれらの問題が発生した場合も、プラットフォーム、端末の機種、アプリのバージョンを添えて Butterfly の課題トラッカーにご報告ください。

@@ -2,45 +2,45 @@
 title: Gói
 ---
 
-A pack holds reusable content for documents. Open the Butterfly menu and select **Packs** to create, import, or manage one. Packs can contain components for the Stamp tool, color palettes, text styles, textures, tool presets, and toolbar layouts.
+Gói chứa nội dung có thể dùng lại trong tài liệu. Mở menu Butterfly rồi chọn **Gói** để tạo, nhập hoặc quản lý gói. Gói có thể chứa thành phần cho công cụ Con dấu, bảng màu, kiểu văn bản, kết cấu, thiết lập sẵn cho công cụ và bố cục thanh công cụ.
 
-Packs are saved globally, so you can use them in any document. If you want to share the pack in a document, you can bundle it with the document. The Packs dialog also lets you switch storage connections and export a pack as a packaged or raw Butterfly file.
+Các gói được lưu dùng chung nên bạn có thể dùng trong mọi tài liệu. Nếu muốn chia sẻ gói trong một tài liệu, bạn có thể đóng gói kèm tài liệu đó. Hộp thoại Gói còn cho phép bạn chuyển kết nối lưu trữ và xuất gói thành tệp Butterfly dạng đóng gói hoặc dạng thô.
 
 ## Thuộc tính
 
-|   Tiêu đề | Mô tả                     |
-| --------: | :------------------------ |
-|   Tiêu đề | The name of the pack      |
-|   Tác giả | The author of the pack    |
-| Phiên bản | The version of the pack   |
-|     Mô tả | A description of the pack |
+|   Tiêu đề | Mô tả           |
+| --------: | :-------------- |
+|   Tiêu đề | Tên gói         |
+|   Tác giả | Tác giả của gói |
+| Phiên bản | Phiên bản gói   |
+|     Mô tả | Mô tả gói       |
 
-## Components {#components}
+## Thành phần {#components}
 
-Components are a way to save elements that you use often. You can create your own components or import an existing one using packs.
+Thành phần giúp bạn lưu lại các phần tử thường dùng. Bạn có thể tự tạo thành phần hoặc nhập thành phần có sẵn từ các gói.
 
-Use the components navigator page to paste components into your notes.
+Dùng trang Thành phần của trình điều hướng để dán thành phần vào ghi chú.
 
-### Adding a component into a pack {#adding-a-component-into-a-pack}
+### Thêm thành phần vào gói {#adding-a-component-into-a-pack}
 
-To add a component:
+Cách thêm thành phần
 
-1. Select the elements on the infinite canvas
-2. Double tap or right click to summon the context menu
-3. Press the plus icon (Add to pack)
-4. Choose the pack
-5. Give a name to the new component, it can be anything.
+1. Chọn các phần tử trên vùng vẽ vô hạn
+2. Nhấn đúp hoặc nhấp chuột phải để mở menu ngữ cảnh
+3. Nhấn biểu tượng dấu cộng (Thêm vào gói)
+4. Chọn gói
+5. Đặt tên tùy ý cho thành phần mới.
 
-You can use these components with the [stamp tool](../tools/stamp).
+Bạn có thể dùng các thành phần này với [công cụ Con dấu](../tools/stamp).
 
 ## Kiểu dáng
 
-Styles are used to customize the appearance of the text. The paragraph styles can be used to format a whole paragraph (like a heading), while the text styles can be used to format only a part of the text (like a bold word).
+Các kiểu dùng để tùy chỉnh hình thức văn bản. Kiểu đoạn văn áp dụng cho cả đoạn, chẳng hạn như một tiêu đề. Kiểu văn bản chỉ áp dụng cho một phần văn bản, chẳng hạn như một từ in đậm.
 
 ## Bảng màu
 
-The color palettes can be used to quickly select colors for the colorable tools. You will see a color picker overlay (as mentioned in the [color picker documentation](../colors)) when you edit a color.
+Bảng màu giúp bạn nhanh chóng chọn màu cho các công cụ hỗ trợ đổi màu. Khi chỉnh sửa màu, bạn sẽ thấy bảng chọn màu nổi như mô tả trong [hướng dẫn chọn màu](../colors).
 
-## Tools and toolbars
+## Công cụ và thanh công cụ
 
-Tool presets from packs appear in the [Add catalog](../add/). Save a configured tool as a preset from its properties view to use those settings again. In [Utilities → Toolbars](../utilities/#toolbars), you can save the current toolbar arrangement into a pack and select a saved layout for the document.
+Các thiết lập sẵn cho công cụ trong gói xuất hiện ở [danh mục Thêm](../add/). Trong phần thuộc tính, lưu công cụ đã cấu hình thành thiết lập sẵn để dùng lại các cài đặt đó. Trong [Tiện ích → Thanh công cụ](../utilities/#toolbars), bạn có thể lưu cách sắp xếp thanh công cụ hiện tại vào gói và chọn bố cục đã lưu cho tài liệu.

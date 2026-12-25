@@ -1,25 +1,25 @@
 ---
-title: Eraser tool
+title: Radír
 ---
 
-With this tool you can erase the elements on the paper.
+Ezzel az eszközzel törölheti az elemeket a papírról.
 
-## Configuration
+## Beállítások
 
-|           Property |     Default    | Leírás                                                                                                                                                                      |
-| -----------------: | :------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|               Mode |     Stroke     | `Stroke` cuts touched portions out of strokes and keeps the remaining fragments. `Path` removes the complete touched path or element.       |
-|          Vastagság |        5       | The width of the stroke                                                                                                                                                     |
-|       Erase shapes | Touch anywhere | [Erase shapes mode](#erase-shapes-mode)                                                                                                                                     |
-| Erase all elements |      false     | Enables erasure for all elements (e.g. images and barcodes), except for those discussed in Erase shapes. |
+|         Tulajdonság | Alapértelmezett | Leírás                                                                                                                                                                 |
+| ------------------: | :-------------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|                 Mód |    Tollvonás    | A `Stroke` a vonások érintett részeit vágja ki, a többi részt megtartja. A `Path` a teljes érintett útvonalat vagy elemet eltávolítja. |
+|           Vastagság |        5        | Vastagság                                                                                                                                                              |
+|   Alakzatok törlése |  Érintés bárhol | [Alakzatok törlési módja](#erase-shapes-mode)                                                                                                                          |
+| Minden elem törlése |      false      | Az Alakzatok törlése alatt tárgyalt elemek kivételével minden elem, például képek és vonalkódok törlését is engedélyezi.                               |
 
-### Erase shapes mode {#erase-shapes-mode}
+### Alakzatok törlési módja {#erase-shapes-mode}
 
-Defines which part of a [shape](../shape) or [polygon](../polygon) needs to be touched for it to be
-erased.
+Meghatározza, hogy az [alakzat](../shape) vagy [sokszög](../polygon) melyik részét kell megérinteni
+a törléséhez.
 
-|                         Mode | Leírás                                                                                      |
-| ---------------------------: | :------------------------------------------------------------------------------------------ |
-|           Don't erase shapes | The eraser will not interact with shapes.                                   |
-|    Erase when touching edges | The shape will be erased when the eraser touches any edge.                  |
-| Erase when touching anywhere | The shape will be erased when the eraser is used anywhere inside the shape. |
+|                             Mód | Leírás                                                                                |
+| ------------------------------: | :------------------------------------------------------------------------------------ |
+|            Alakzatok megtartása | A radír nem hat az alakzatokra.                                       |
+|     Törlés a szélek érintésekor | Az alakzat törlődik, ha a radír bármelyik élét érinti.                |
+| Törlés bármely pont érintésekor | Az alakzat törlődik, ha a radírt bárhol az alakzaton belül használja. |

@@ -1,27 +1,27 @@
 ---
-title: Shape tool
+title: Nástroj «Tvar»
 ---
 
-Use this tool to draw shapes on the paper.
-You can draw rectangles, triangles, circles, lines, and other shapes.
+Tímto nástrojem nakreslíte na papír tvary.
+Můžete kreslit obdélníky, trojúhelníky, kruhy, čáry a další tvary.
 
-Use `ctrl` to have the same height and width and `shift` to draw from the center.
+Podržením `ctrl` sjednotíte výšku a šířku, podržením `shift` kreslíte od středu.
 
 ## Konfigurace
 
-|            Majetek |                    Výchozí                   | Popis                                                                                                                                                                              |
-| -----------------: | :------------------------------------------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|          Uprostřed |                   nepravda                   | Draws the shape from the center instead of from the corner.                                                                                                        |
-|             Omezit |                   nepravda                   | Applies the shape's size or aspect ratio constraint while drawing.                                                                                                 |
-|              Šířka |                       0                      | Pevná šířka plochy. Je-li nastaveno na 0, šířka se vypočítá automaticky.                                                                           |
-|              Výška |                       0                      | Pevná výška plochy. Je-li nastaveno na 0, bude výška vypočtena automaticky.                                                                        |
-|        Poměr stran |                       0                      | Pevný poměr stran plochy. Je-li nastaveno na 0, poměr stran se vypočítá automaticky. An aspect ratio is defined as width / height. |
-|              Šířka |                       5                      | Šířka zdvihu                                                                                                                                                                       |
-|          Styl tahů |                     Pevný                    | The style of the stroke. Other styles can use dash and gap lengths.                                                                                |
-|      Délka pomlčky |                       1                      | The length of the dash when using a non-solid stroke style                                                                                                                         |
-|       Délka mezery |                       1                      | The length of the gap when using a non-solid stroke style                                                                                                                          |
-|              Barva |    Solid Color (Black)    | [Paint](../../paints/) used for the shape outline.                                                                                                                 |
-|               Tvar |                   Obdélník                   | The shape that will be drawn. Available shapes are Rectangle, Triangle, Circle and Line                                                                            |
-|      Zaoblení rohů |                  0, 0, 0, 0                  | The radius of the corners when shape is Rectangle                                                                                                                                  |
-|            Vyplnit | Solid Color (Transparent) | [Paint](../../paints/) used inside the shape. Not available for Line shapes.                                                                       |
-| Přiblížení závislé |                   nepravda                   | To změní šířku tahu v závislosti na úrovni přiblížení.                                                                                                             |
+|            Majetek |                     Výchozí                    | Popis                                                                                                                                                                    |
+| -----------------: | :--------------------------------------------: | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|          Uprostřed |                      false                     | Kreslí tvar od středu místo od rohu.                                                                                                                     |
+|             Omezit |                      false                     | Při kreslení použije omezení velikosti nebo poměru stran tvaru.                                                                                          |
+|              Šířka |                        0                       | Pevná šířka plochy. Je-li nastaveno na 0, šířka se vypočítá automaticky.                                                                 |
+|              Výška |                        0                       | Pevná výška plochy. Je-li nastaveno na 0, bude výška vypočtena automaticky.                                                              |
+|        Poměr stran |                        0                       | Pevný poměr stran plochy. Je-li nastaveno na 0, poměr stran se vypočítá automaticky. Poměr stran je šířka dělená výškou. |
+|         Šířka tahu |                        5                       | Šířka tahu                                                                                                                                                               |
+|          Styl tahu |                      Pevný                     | Styl tahu. U jiných stylů lze nastavit délku čárek a mezer.                                                                              |
+|      Délka pomlčky |                        1                       | Délka čárky v přerušované čáře                                                                                                                                           |
+|       Délka mezery |                        1                       | Délka mezery v přerušované čáře                                                                                                                                          |
+|              Barva |   Jednolitá barva (černá)   | [Nátěr](../../paints/) použitý pro obrys tvaru.                                                                                                          |
+|               Tvar |                    Obdélník                    | Tvar, který se nakreslí. Dostupné tvary jsou obdélník, trojúhelník, kruh a čára.                                                         |
+|      Zaoblení rohů |                   0, 0, 0, 0                   | Poloměr zaoblení rohů obdélníku.                                                                                                                         |
+|            Vyplnit | Jednolitá barva (průhledná) | [Nátěr](../../paints/) použitý uvnitř tvaru. Není k dispozici pro čáry.                                                                  |
+| Přiblížení závislé |                      false                     | Šířka tahu se mění podle úrovně přiblížení.                                                                                                              |

@@ -1,42 +1,42 @@
 ---
-title: Stylus ondersteuning
+title: Stylusondersteuning
 ---
 
-This page collects the current stylus-input behavior in Butterfly.
+Deze pagina beschrijft hoe Butterfly momenteel peninvoer verwerkt.
 
-## Supported platforms
+## Ondersteunde platforms
 
-- **Android / mobile:** Stylus input works best and is the main supported path today.
-- **Desktop (Linux):** Stylus input is currently limited by Flutter input support.
-- **Web:** Often a good fallback when desktop stylus behavior is inconsistent.
+- **Android en mobiele apparaten** – Hier werkt de stylus het best en is de ondersteuning momenteel het uitgebreidst.
+- **Desktop (Linux)** – De invoerverwerking van Flutter beperkt momenteel de ondersteuning voor de stylus.
+- **Web** – De webversie is vaak een goed alternatief als de stylus in de desktopapp niet betrouwbaar werkt.
 
-## Stylus-related settings
+## Instellingen voor de stylus
 
-You can find stylus-related options in **Settings → Input → Stylus**:
+De opties vindt u onder **Instellingen → Invoerapparaten → Stylus**.
 
-See [Settings](../settings/#inputs-and-view) for the other input and view controls.
+Zie [Instellingen](../settings/#inputs-and-view) voor de overige invoer- en weergaveopties.
 
-- **Stylus-only input** (changed in 2.5): helps avoid accidental finger/touch drawing when using a stylus.
-- **Stylus-only toggle on stylus detection:** when a stylus is detected, a quick Stylus-only toggle is activated; you can still disable it in **Settings → Input → Stylus**.
-- **Ignore pressure:** useful when pressure data is unreliable. This is set to help with cases where Firefox reports incorrect pressure on first input.
-- **Input test:** lets you verify what pointer/stylus events your device is currently reporting.
+- **Alleen peninvoer** (gewijzigd in versie 2.5) voorkomt onbedoelde lijnen door aanrakingen met uw vingers terwijl u met de stylus tekent.
+- **Schakelaar voor alleen peninvoer tonen** – Zodra Butterfly een stylus detecteert, verschijnt een schakelaar om snel naar alleen peninvoer over te gaan. U kunt deze uitschakelen onder **Instellingen → Invoerapparaten → Stylus**.
+- **Druk negeren** is nuttig bij onbetrouwbare drukmetingen. Deze instelling helpt bijvoorbeeld wanneer Firefox bij de eerste aanraking een onjuiste drukwaarde doorgeeft.
+- Met de **aanwijzertest** ziet u welke gebeurtenissen uw apparaat voor de aanwijzer en stylus doorgeeft.
 
-## Stylus shortcuts and pointer test
+## Sneltoetsen voor de stylus en aanwijzertest
 
-Butterfly supports stylus shortcuts (button mappings can vary by device/OS). If shortcuts do not behave as expected, open **Input test** first and check button values:
+Butterfly ondersteunt sneltoetsen voor de stylus. De knoptoewijzing kan per apparaat en besturingssysteem verschillen. Werken sneltoetsen niet zoals verwacht, open dan eerst de **aanwijzertest** en controleer de waarden van de knoppen.
 
-You can assign the buttons to [tool activators and document actions](../shortcuts/#tool-activators).
+U kunt knoppen toewijzen aan [het activeren van gereedschappen en het uitvoeren van documentacties](../shortcuts/#tool-activators).
 
-- **Primary button** commonly appears as `10` (`2`)
-- **Secondary button** commonly appears as `100` (`4`) or `100000` (`32`)
+- De **primaire knop** verschijnt meestal als `10` (`2`).
+- De **secundaire knop** verschijnt meestal als `100` (`4`) of `100000` (`32`).
 
-These values are bit mappings from pointer button flags.
+Deze waarden geven aan welke bits voor de knoppen van het aanwijsapparaat zijn ingesteld.
 
-## Known framework limitations
+## Bekende beperkingen van Flutter
 
-Some stylus issues come from Flutter input handling rather than Butterfly directly.
+Sommige problemen met de stylus komen door de manier waarop Flutter invoer verwerkt.
 
-- Android S-Pen tracking issue: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846)
-- Linux stylus issue: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
+- Probleem met het volgen van de S Pen op Android – [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846)
+- Probleem met de stylus op Linux – [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
 
-If your setup is affected, please still report it in Butterfly issues with your platform, device model, and app version.
+Meld het probleem ook bij Butterfly als u er last van hebt en vermeld uw platform, apparaatmodel en appversie.

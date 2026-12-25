@@ -2,14 +2,14 @@
 title: "Gereedskap"
 ---
 
-Tools draw, edit, import, or arrange content on the canvas. View tools control how you work with it, while action tools run a command immediately.
+Met gereedskap kan jy inhoud op die doek teken, redigeer, invoer of rangskik. Aansiggereedskap beheer hoe jy met die doek werk en aksiegereedskap voer dadelik ’n opdrag uit.
 
-Use the sidebar to learn more about individual tools. For file workflows, see [Importing](../importing/) and [Exporting](../exporting/).
+Gebruik die sybalk om meer oor elke soort gereedskap te leer. Sien [Invoer](../importing/) en [Uitvoer](../exporting/) om met lêers te werk.
 
-Add a tool with the plus button. Drag toolbar tools to reorder them, and select one to use it. Select a configurable tool again to open its properties. Action tools run immediately when selected.
+Voeg gereedskap met die plusknoppie by. Sleep gereedskap op die nutsbalk om dit te herrangskik en kies wat jy wil gebruik. Kies verstelbare gereedskap weer om die eienskappe oop te maak. Aksiegereedskap voer die aksie onmiddellik uit wanneer jy dit kies.
 
-The name of the tool will be displayed as tooltip on hover on the tool.
+Die gereedskap se naam verskyn as ’n nutswenk wanneer jy die wyser daaroor hou.
 
-## Temporary tools {#temporary-tools}
+## Tydelike gereedskap {#temporary-tools}
 
-There can be only one temporary tool at a time. It appears on the left of the toolbar and will disappear when another tool is selected.
+Daar kan net een tydelike stuk gereedskap op ’n slag wees. Dit verskyn links op die nutsbalk en verdwyn sodra jy ander gereedskap kies.

@@ -1,11 +1,11 @@
 ---
-title: Spacer tool
+title: 间距工具
 ---
 
-With this tool you can add space between elements by dragging where you want to add space. Note that [Areas](../../areas) are not affected by this tool. Only their content is.
+在需要留出空白的位置拖动此工具，即可增大元素间的距离。请注意，此工具不会影响[区域](../../areas)本身。只有区域内的内容会受影响。
 
 ## 配置
 
-| 属性 | 默认设置 | 描述                                                                             |
-| -- | ---- | ------------------------------------------------------------------------------ |
-| 方向 | 水平   | Choose whether the tool adds space horizontally or vertically. |
+| 属性 | 默认设置 | 描述               |
+| -- | ---- | ---------------- |
+| 方向 | 水平   | 选择在水平还是垂直方向添加间距。 |

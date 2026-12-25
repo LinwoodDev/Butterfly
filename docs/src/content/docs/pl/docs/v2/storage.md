@@ -3,66 +3,49 @@ title: Pamięć
 sidebar_position: 2
 ---
 
-There are multiple ways of storing notes in Butterfly.
-Either by using your device storage, or by using the cloud storage (WebDAV).
+Notatki w Butterfly można zapisywać na kilka sposobów.
+Wybierz pamięć urządzenia lub chmurę (WebDAV).
 
-## Data directory {#data-directory}
+## Katalog danych {#data-directory}
 
-The data directory is the directory where documents, templates, and packs are stored.
-On desktop you can find it in `~/Documents/Linwood/Butterfly`.
+W katalogu danych znajdują się dokumenty, szablony i pakiety.
+Na komputerze znajdziesz go w `
+/Documents/Linwood/Butterfly`.
 Na urządzeniu mobilnym znajduje się w `getExternalFilesDir(null)/Linwood/Butterfly`.
-You can also change it under [Settings → Data](../settings/#data-and-connections).
+Zmienisz to też w [Ustawienia → Dane](../settings/#data-and-connections).
 
 W tym katalogu znajdziesz folder `Documents`, `Templates` i `Packs`.
 
-Changing **Settings → Data → Data directory** moves the existing application data
-to the new directory. To browse additional folders while keeping this directory,
-add local connections instead.
+Zmiana **Ustawienia → Dane → Katalog danych** przenosi istniejące dane aplikacji do nowego katalogu. Aby przeglądać inne foldery bez zmiany tego katalogu, dodaj połączenia lokalne.
 
-## Local connections {#local}
+## Połączenia lokalne {#local}
 
-On native platforms, open **Settings → Connections → Add connection → Local**.
-Choose a name and a base directory, then select **Create**. Add a connection for
-each storage location you want to browse. Use **Sources** in the file view to
-switch between the default storage and your connections. You can also choose a
-default connection in Settings.
+W aplikacji natywnej otwórz **Ustawienia → Połączenia → Dodaj połączenie → Lokalne**.
+Wybierz nazwę i katalog bazowy, a następnie kliknij **Utwórz**. Dodaj połączenie dla każdej lokalizacji, którą chcesz przeglądać. Użyj **Źródeł** w widoku plików, aby przełączać się między domyślnym magazynem a połączeniami. W ustawieniach możesz też wybrać domyślne połączenie.
 
-By default, a connection with base directory `/mnt/data/notes` stores notes in
-`/mnt/data/notes/Documents`, templates in `/mnt/data/notes/Templates`, and packs
-in `/mnt/data/notes/Packs`. Open **Advanced** to change these directories:
+Połączenie z katalogiem bazowym `/mnt/data/notes` domyślnie zapisuje notatki w `/mnt/data/notes/Documents`, szablony w `/mnt/data/notes/Templates`, a pakiety w `/mnt/data/notes/Packs`. Otwórz **Zaawansowane**, aby zmienić te katalogi:
 
-| Katalog dokumentów                                    | Where notes are stored                 |
-| ----------------------------------------------------- | -------------------------------------- |
-| Empty                                                 | Documents disabled for this connection |
-| `Documents` (default)              | `/mnt/data/notes/Documents`            |
-| `myfolder`                                            | `/mnt/data/notes/myfolder`             |
-| `.`                                                   | `/mnt/data/notes` directly             |
-| `/mnt/other/notes` (absolute path) | `/mnt/other/notes`                     |
+| Katalog dokumentów                                          | Miejsce zapisu notatek                  |
+| ----------------------------------------------------------- | --------------------------------------- |
+| Puste                                                       | Dokumenty wyłączone dla tego połączenia |
+| `Documents` (Domyślnie)                  | `/mnt/data/notes/Documents`             |
+| `myfolder`                                                  | `/mnt/data/notes/myfolder`              |
+| `.`                                                         | Bezpośrednio w `/mnt/data/notes`        |
+| `/mnt/other/notes` (ścieżka bezwzględna) | `/mnt/other/notes`                      |
 
-The same rules apply to the Templates and Packs directory fields. An empty field
-disables that directory type for this connection, without creating a replacement
-folder. Use `.` to store files directly in the base folder.
-If you leave the base directory empty, every enabled directory must be an absolute path.
-Choosing a directory adds access to that folder; it does not import or move its
-existing files. Existing connections keep their configured directory layout.
+Te same reguły dotyczą pól katalogów szablonów i pakietów. Puste pole wyłącza ten rodzaj katalogu dla połączenia bez tworzenia zastępczego folderu. Użyj `.`, aby zapisywać pliki bezpośrednio w folderze bazowym.
+Jeśli pole katalogu bazowego jest puste, każdy włączony katalog musi mieć ścieżkę bezwzględną.
+Wybranie katalogu daje do niego dostęp bez importowania ani przenoszenia plików. Istniejące połączenia zachowują skonfigurowaną strukturę katalogów.
 
-Paths **inside the file view** are relative to the selected source's Documents
-directory. For example, `/myfolder/note.bfly` inside a connection whose Documents
-directory is `/mnt/data/notes` means `/mnt/data/notes/myfolder/note.bfly` on disk.
-Do not enter the full device path in the file view or a template's note directory.
-Enter device paths in the connection's directory settings instead.
+Ścieżki **w widoku plików** są względne wobec katalogu Dokumenty wybranego źródła. Na przykład `/myfolder/note.bfly` w połączeniu, którego katalog Dokumenty to `/mnt/data/notes`, oznacza `/mnt/data/notes/myfolder/note.bfly` na dysku.
+Nie podawaj pełnej ścieżki urządzenia w widoku plików ani w katalogu notatek szablonu.
+Ścieżki urządzenia wpisz w ustawieniach katalogów połączenia.
 
-### Opening and removing connections
+### Otwieranie i usuwanie połączeń
 
-A note opened from a connection displays `@connection_name` after its path to
-identify the source. A `.bfly` or `.tbfly` note opened from your device's file
-manager uses its device path and saves back to that file. It does not need a
-connection name. Importing other formats creates a new Butterfly note when saved.
+Gdy otworzysz notatkę przez połączenie, po ścieżce pojawi się `@connection_name` wskazujące źródło. Notatka `.bfly` lub `.tbfly` otwarta w menedżerze plików urządzenia używa ścieżki urządzenia i zapisuje się w tym samym pliku. Nazwa połączenia nie jest potrzebna. Po imporcie innych formatów podczas zapisu powstaje nowa notatka Butterfly.
 
-Removing a connection only removes its configuration from Butterfly. It does not
-delete or move notes, templates, or packs in the connected directories. Add the
-connection again to browse them. An open document whose connection was removed
-cannot save to that connection; reconnect it or export the note to another folder.
+Usunięcie połączenia usuwa z Butterfly tylko jego konfigurację. Notatki, szablony i pakiety w podłączonych katalogach nie są usuwane ani przenoszone. Aby je przeglądać, dodaj ponownie połączenie. Po usunięciu połączenia nie zapiszesz przez nie otwartego dokumentu. Przywróć połączenie lub wyeksportuj notatkę do innego folderu.
 
 ## Web {#web}
 
@@ -71,7 +54,7 @@ Otwórz narzędzia deweloperskie w przeglądarce i zobaczysz dane.
 
 ## Platformy rodzime
 
-By default, the application saves the data in your documents folder in a subfolder called "Linwood/Butterfly". This folder is created when you save data for the first time. Ten folder może zostać zmieniony w ustawieniach.
+Domyślnie aplikacja zapisuje dane w podfolderze „Linwood/Butterfly” w folderze dokumentów. Folder zostanie utworzony przy pierwszym zapisie danych. Ten folder może zostać zmieniony w ustawieniach.
 
 ## Zdalna pamięć {#remote}
 
@@ -81,66 +64,65 @@ Ta funkcja nie jest dostępna w sieci.
 
 :::
 
-The application data can be stored on a remote server. Jest to przydatne, jeśli chcesz udostępnić dane innym osobom lub jeśli masz wiele komputerów. Obecnie obsługiwany jest tylko protokół `WebDAV`.
+Dane aplikacji można przechowywać na zdalnym serwerze. Jest to przydatne, jeśli chcesz udostępnić dane innym osobom lub jeśli masz wiele komputerów. Obecnie obsługiwany jest tylko protokół `WebDAV`.
 
-To add a remote server, open [Settings → Connections](../settings/#data-and-connections) and add a connection.
+Aby dodać zdalny serwer, otwórz [Ustawienia → Połączenia](../settings/#data-and-connections) i dodaj połączenie.
 Dodaj adres URL zdalnego serwera oraz nazwę użytkownika i hasło. Następnie możesz określić folder, w którym przechowywane są dane.
 
-To get the WebDAV URL, please visit the documentation:
+Adres URL WebDAV znajdziesz w dokumentacji:
 
-[Nextcloud](https://docs.nextcloud.com/server/latest/user_manual/en/files/access_webdav.html) (it should look like this: `https://nextcloud.example.com/remote.php/dav/files/username/`, replace `username` and `nextcloud.example.com` with the correct values)
+[Nextcloud](https://docs.nextcloud.com/server/latest/user_manual/en/files/access_webdav.html) (np. `https://nextcloud.example.com/remote.php/dav/files/username/`, zastąp `username` i `nextcloud.example.com` właściwymi wartościami)
 
-### Instructions for NextCloud
+### Instrukcje dotyczące Nextcloud
 
-#### How to get the URL
+#### Jak uzyskać adres URL
 
-1. Go to `Files`
-   ![](@assets/img/webDAV/URLstep1.png)
-2. Press the button on the bottom of the sidebar `Files settings`
-   ![](@assets/img/webDAV/URLstep2.png)
-3. Scroll down to the `WebDAV` section, then copy the full URL shown inside
-   ![](@assets/img/webDAV/URLstep3and4.png)
-4. Switch to Butterfly, and paste the URL in the URL input box in Butterfly
-   ![](@assets/img/webDAV/URLstep5.png)
+1. Przejdź do sekcji `Pliki`
+  ![](@assets/img/webDAV/URLstep1.png)
+2. Kliknij `Ustawienia plików` u dołu panelu bocznego
+  ![](@assets/img/webDAV/URLstep2.png)
+3. Przewiń do sekcji `WebDAV` i skopiuj cały widoczny adres URL
+  ![](@assets/img/webDAV/URLstep3and4.png)
+4. Wróć do Butterfly i wklej adres w polu URL
+  ![](@assets/img/webDAV/URLstep5.png)
 
-#### How to get the password and username
+#### Jak uzyskać hasło i nazwę użytkownika
 
-1. Go to your Nextcloud account info by pressing the profile picture on the corner
-2. Then, press `Settings`
-   ![](@assets/img/webDAV/Name1.png)
-3. In the Security tab, scroll down to `Devices & sessions`
-4. Enter any name for the app name input box
-   - "Butterfly Connection" is a good name to use, as it is identifiable and clear.
-5. Press the button called `Create new app password`
-   ![](@assets/img/webDAV/Name2.png)
-6. After authenticating, copy the app password username shown on the page, and paste it in the username input box in Butterfly
-   ![](@assets/img/webDAV/Name3.png)
-7. Finally, copy the password and paste it in the password input box in Butterfly
-   ![](@assets/img/webDAV/Name4.png)
+1. Kliknij zdjęcie profilowe w rogu, aby otworzyć dane konta Nextcloud.
+2. Kliknij `Ustawienia`
+  ![](@assets/img/webDAV/Name1.png)
+3. Na karcie Bezpieczeństwo przewiń do sekcji `Urządzenia i sesje`.
+4. Wpisz dowolną nazwę aplikacji.
+   - „Połączenie Butterfly” to jasna i łatwa do rozpoznania nazwa.
+5. Kliknij `Utwórz nowe hasło aplikacji`
+  ![](@assets/img/webDAV/Name2.png)
+6. Po uwierzytelnieniu skopiuj nazwę użytkownika wyświetloną przy haśle aplikacji i wklej ją w polu nazwy użytkownika w Butterfly
+  ![](@assets/img/webDAV/Name3.png)
+7. Na koniec skopiuj hasło i wklej je w polu hasła w Butterfly
+  ![](@assets/img/webDAV/Name4.png)
 
-#### Finalizing the connection setup
+#### Kończenie konfiguracji połączenia
 
-After doing the above, press the `Connect` button.
+Następnie kliknij `Połącz`.
 
-If you have done everything correctly, there will be some new stuff down the popup.
-![2 new input boxes appear down the list in the popup](@assets/img/webDAV/Directory1.jpg)
+Jeśli wszystko się zgadza, u dołu okna pojawią się nowe pola.
+![U dołu okna pojawiają się dwa nowe pola](@assets/img/webDAV/Directory1.jpg)
 
-Type the name of this connection in the `Name` inputbox, you can name it anything.
+W polu `Nazwa` wpisz dowolną nazwę połączenia.
 
-Then, for the `Directory` inputbox, you need to type where should Butterfly store stuff inside this cloud storage.
+W polu `Katalog` wskaż, gdzie Butterfly ma zapisywać dane w chmurze.
 
-For example:
-if you type `ButterflyDocs` for `Directory`, Butterfly will store all your files inside the `ButterflyDocs` folder in your cloud storage.
+Jeśli w polu `Katalog` wpiszesz `ButterflyDocs`, Butterfly zapisze wszystkie pliki w folderze `ButterflyDocs` w chmurze.
 
 :::note
 
-- Avoid symbols in folder names (to be safe)
-- Butterfly will create the folder if it doesnt exist
-  :::
+- Dla bezpieczeństwa unikaj znaków specjalnych w nazwach folderów.
+- Jeśli folder nie istnieje, Butterfly go utworzy.
+:::
 
-Lastly, after typing the name of the folder you want Butterfly to store your notes in, press `Create`.
+Po wpisaniu nazwy folderu na notatki Butterfly kliknij `Utwórz`.
 
-That's it. Syncing to the cloud should work now. 🎉
+Gotowe! Synchronizacja z chmurą powinna już działać. 🎉
 
 ### Synchronizacja offline {#offline}
 
@@ -155,32 +137,32 @@ Istnieje kilka ograniczeń:
 ## Inne metody przechowywania
 
 Jeśli jesteś na natywnym urządzeniu, możesz również zsynchronizować katalog aplikacji z ulubioną platformą.
-Google Drive has [an official app](https://www.google.com/drive/download/) on Windows and there are unofficial ones on the Play Store.
-On Linux you can also use the native remote storage system and change your data directory to this or add a new external storage if you click on the add connection button.
+Dysk Google ma [oficjalną aplikację](https://www.google.com/drive/download/) dla Windows, a w Sklepie Play są dostępne aplikacje nieoficjalne.
+W Linuksie możesz też użyć wbudowanej obsługi zdalnego magazynu. Wskaż go jako katalog danych lub dodaj magazyn zewnętrzny przyciskiem Dodaj połączenie.
 
-## Supported file types {#supported-file-types}
+## Obsługiwane typy plików {#supported-file-types}
 
-Butterfly supports importing SVG, Butterfly Note (.bfly), Butterfly Raw Note (.tbfly).
+Butterfly obsługuje import SVG, notatek Butterfly (.bfly) i surowych notatek Butterfly (.tbfly).
 
-For the steps to bring files into a document or create output files, see [Importing](../importing/) and [Exporting](../exporting/).
+Wstawianie plików do dokumentu i tworzenie plików wynikowych opisano w sekcjach [Importowanie](../importing/) i [Eksportowanie](../exporting/).
 
-### Butterfly Note (.bfly)
+### Notatka Butterfly (.bfly)
 
-This file type is the recommended format for saving notes.
+To zalecany format zapisu notatek.
 
-It is a zip archive containing the information (mostly in JSON files) about the note.
-These included JSON files aren't optimized to be readable by a human in its raw form.
+To archiwum ZIP z danymi notatki, głównie w plikach JSON.
+Surowe pliki JSON w archiwum nie są sformatowane z myślą o czytelności dla ludzi.
 
-### Butterfly Raw Note (.tbfly)
+### Surowa notatka Butterfly (.tbfly)
 
-This file is recommended for use with version control software like git.
+Ten format jest zalecany do systemów kontroli wersji, takich jak Git.
 
-This file is **not** a zip archive; instead it is a _JSON_ file.
-It contains all the information about the note in a single JSON file that is optimized for being readable and nicely formatted. It is slower to load than the normal Butterfly Note.
+To **nie** jest archiwum ZIP, tylko plik _JSON_.
+Wszystkie dane notatki znajdują się w jednym czytelnie sformatowanym pliku JSON. Wczytuje się wolniej niż zwykła notatka Butterfly.
 
 ### SVG
 
-This file type doesn't save information about the note!
-When this file is imported into Butterfly, it is treated as a single image.
+Ten format nie zapisuje informacji o notatce!
+Butterfly importuje ten plik jako pojedynczy obraz.
 
-Use this _ONLY_ when the note shouldn't be modified by Butterfly.
+Użyj tego formatu _TYLKO_ wtedy, gdy notatka nie powinna być zmieniana w Butterfly.

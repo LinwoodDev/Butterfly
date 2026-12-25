@@ -2,210 +2,204 @@
 title: 快速鍵
 ---
 
-Shortcuts are a way to map specific inputs to an action that influences the editor.
+快捷操作可將特定輸入方式對應到編輯器中的動作。
 
-## Configure shortcuts {#configure}
+## 設定快速鍵 {#configure}
 
-To begin, go to `Settings` → `Inputs` and then select the input method you want to configure, such
-as `Mouse`, `Touch`, `Keyboard` or `Stylus`. You will be presented with a list of configurable inputs
-and the actions they are currently mapped to.
+首先開啟`設定` → `輸入`，選取要設定的輸入方式，例如`滑鼠`、`觸控`、`鍵盤`或`觸控筆`。清單會顯示可設定的輸入方式及其目前對應的動作。
 
-These actions are divided into [tool activators](#tool-activators)
-and [document actions](#document-actions).
+這些動作分為[工具啟用方式](#tool-activators)和[文件操作](#document-actions)。
 
-**Note:** Assigning a double- or triple-tap shortcut buffers normal pointer input
-for the corresponding mouse button, touch input, or stylus input. A short single
-tap is released after a 500 ms wait following release. Moving more than 18 logical
-pixels from the initial position releases the buffered input immediately, so
-drawing does not have to wait for the tap timeout. Set both shortcuts for that
-input to `None` to remove this buffering. Keyboard hold shortcuts and two- or
-three-finger tap shortcuts do not enable it.
+**注意：** 設定連點兩下或三下的快捷操作後，系統會暫存相應滑鼠按鍵、觸控或觸控筆的一般指標輸入。短按一次時，系統會在放開 500 毫秒後處理該輸入。一旦移動距離超過起始位置 18 個邏輯像素，系統就會立即處理暫存的輸入，繪圖時無須等待。將該輸入方式的兩項快捷操作都設為`無`即可取消暫存。長按鍵盤按鍵、雙指點一下或三指點一下的快捷操作不會啟用此暫存。
 
-## Tool activators {#tool-activators}
+## 工具啟用方式 {#tool-activators}
 
-You can customize your controls by changing which tools your inputs map to.
+變更各輸入方式對應的工具，即可自訂操作方式。
 
-**Note:** Tool activators will be ignored while certain tools are selected, such as the Select tool,
-the Label tool, and the Area tool.
+**注意：** 使用選取、標籤或區域等特定工具時，系統會忽略工具啟用操作。
 
-- `None`: Nothing will happen when using this input.
-- `Active Tool`: The input will act as the currently selected tool on the toolbar.
-- `Hand Tool`: The input will use the hand tool as a [temporary tool](../tools#temporary-tools),
-  allowing you to move around the canvas.
-- `Presets`: Choose a tool preset from a core or user pack to use as a
-  [temporary tool](../tools#temporary-tools), independently of the toolbar. Shortcut labels show the tool name followed by the pack name. Settings
-  store only the pack and preset path, so updates to the preset also apply to the input.
-- `Specific Tool on Toolbar`: The input will use the specified tool on the toolbar as
-  a [temporary tool](../tools#temporary-tools), based on the position you specify. Positions are
-  counted
-  starting from the left, so if you specify position `1`, the first tool on the left will be
-  selected. See the screenshot below for an example of how position numbers are counted. For
-  information about how to reorder your tools,
-  see [Customizing the Toolbar](../intro/#customizing-the-toolbar).
+- `無`：不執行任何動作。
+- `目前工具`：使用工具列中目前選取的工具。
+- `手形工具`：將手形工具設為[暫時工具](../tools#temporary-tools)，方便在畫布上平移。
+- `預設`：從內建或使用者資源包中選取工具預設作為[暫時工具](../tools#temporary-tools)，不受工具列限制。快捷操作標籤先顯示工具名稱，再顯示資源包名稱。設定只會儲存資源包和預設的路徑，因此更新預設也會影響對應的輸入方式。
+- `工具列中的指定工具`：將工具列上指定位置的工具設為[暫時工具](../tools#temporary-tools)。位置從左起算。例如，位置 `1` 對應最左側的工具。下方螢幕擷取畫面示範工具位置的編號方式。若要調整工具順序，請參閱[自訂工具列](../intro/#customizing-the-toolbar)。
 
-![toolbar numbered](toolbar_numbered.png)
+![標有編號的工具列](toolbar_numbered.png)
 
-## Document actions {#document-actions}
+## 文件操作 {#document-actions}
 
-- `None`: Nothing happens
-- `Long press`: Opens the [Context menu](../context_menu)
-- `Search`: Searches the document for pages and tools
-- `Undo`: Triggers the [Undo tool](../tools/undo)
-- `Redo`: Triggers the [Redo tool](../tools/redo)
-- `Background`: Opens the [Background dialog](../background)
-- `Save`: Saves the document state
-- `Change path`: Changes where the document is stored relative to the `Documents` folder
-  in [Data directory](../storage/#data-directory).
-- `Zoom in`: Zooms into the canvas at the current position. See [Camera](../utilities/#camera).
-- `Zoom out`: Zooms out of the canvas at the current position. See [Camera](../utilities/#camera).
-- `Rotate left`: Rotates the canvas counter-clockwise. See [Camera](../utilities/#camera).
-- `Rotate right`: Rotates the canvas clockwise. See [Camera](../utilities/#camera).
-- `Full screen`: Toggles [Full screen](../tools/full_screen)
-- `Hide UI`: Hides everything except the canvas. To leave this view, click the `Exit` button on the
-  bottom right.
-- `Next page`: Navigates to the next [page](../pages)
-- `Previous page`: Navigates to the previous [page](../pages)
-- `Select all`: Selects all elements on the canvas
-- `Paste`: Pastes the clipboard
-- `Tool 1-10`: Switches the active tool to the specified toolbar position
+- `無`：不執行任何動作。
+- `長按`：開啟[快顯選單](../context_menu)。
+- `搜尋`：在文件中搜尋頁面和工具。
+- `復原`：觸發[復原工具](../tools/undo)。
+- `重做`：觸發[重做工具](../tools/redo)。
+- `背景`：開啟[背景對話方塊](../background)。
+- `儲存`：儲存目前的文件狀態。
+- `變更路徑`：變更文件相對於[資料目錄](../storage/#data-directory)下 `Documents` 資料夾的儲存位置。
+- `放大`：在目前位置放大畫布。請參閱[相機](../utilities/#camera)。
+- `縮小`：在目前位置縮小畫布。請參閱[相機](../utilities/#camera)。
+- `向左旋轉`：逆時針旋轉畫布。請參閱[相機](../utilities/#camera)。
+- `向右旋轉`：順時針旋轉畫布。請參閱[相機](../utilities/#camera)。
+- `全螢幕`：切換[全螢幕模式](../tools/full_screen)。
+- `隱藏介面`：只顯示畫布。按一下右下角的`離開`按鈕即可離開此檢視模式。
+- `下一頁`：移至下一[頁](../pages)。
+- `上一頁`：移至上一[頁](../pages)。
+- `全選`：選取畫布上的所有元素。
+- `貼上`：貼上剪貼簿內容。
+- `工具 1–10`：切換至工具列指定位置的工具。
 
-The canvas rotation and zoom step can be changed in `Settings` → `Behaviours`.
+可在`設定` → `行為`中調整畫布每次旋轉和縮放的幅度。
 
 ---
 
 ## 滑鼠
 
-### Mouse configurations
+### 滑鼠設定
 
-| Property | Default | 說明                                                                                        |
-| -------: | :-----: | :---------------------------------------------------------------------------------------- |
-|  繪製時隱藏游標 |   true  | Hides the mouse pointer while you draw, so it does not cover your stroke. |
+|      屬性 |  預設值 | 說明                |
+| ------: | :--: | :---------------- |
+| 繪製時隱藏游標 | true | 繪圖時隱藏滑鼠游標，避免遮住筆畫。 |
 
-### Mouse shortcuts
+### 滑鼠快速操作
 
-**Tool activators**:
+**工具啟用方式**:
 
-- `Left`: When holding the left mouse button. Defaults to `Active Tool`
-- `Middle`: When holding the mouse wheel. Defaults to `Hand Tool`
-- `Right`: When holding the right mouse button. Defaults to `Toolbar Position 2`
-- `Back`: When clicking 4th mouse button at the side of some mice.
-- `Forward`: When clicking 5th mouse button at the side of some mice.
+- `左鍵`：按住滑鼠左鍵時。預設為`目前工具`。
+- `中鍵`：按住滑鼠滾輪時。預設為`手形工具`。
+- `右鍵`：按住滑鼠右鍵時。預設為`工具列位置 2`。
+- `上一頁`：按下部分滑鼠側面的第 4 個按鍵時。
+- `下一頁`：按下部分滑鼠側面的第 5 個按鍵時。
 
-**Document actions**:
+**文件操作**:
 
-_By default, the mouse document actions are all set to `None`._
+_滑鼠的所有文件操作預設皆為`無`。_
 
-- `Double Left`: A double click on the left mouse button
-- `Triple Left`: A triple click on the left mouse button
-- `Double Middle`: A double click on the mouse wheel
-- `Triple Middle`: A triple click on the mouse wheel
-- `Double Right`: A double click on the right mouse button
-- `Triple Right`: A triple click on the right mouse button
-- `Double Back`: A double click on the 4th mouse button at the side of some mice
-- `Triple Back`: A triple click on the 4th mouse button at the side of some mice
-- `Double Forward`: A double click on the 5th mouse button at the side of some mice
-- `Triple Forward`: A triple click on the 5th mouse button at the side of some mice
+- `左鍵連按兩下`：連續按滑鼠左鍵兩下。
+- `左鍵連按三下`：連續按滑鼠左鍵三下。
+- `中鍵連按兩下`：連續按滑鼠滾輪兩下。
+- `中鍵連按三下`：連續按滑鼠滾輪三下。
+- `右鍵連按兩下`：連續按滑鼠右鍵兩下。
+- `右鍵連按三下`：連續按滑鼠右鍵三下。
+- `上一頁連按兩下`：連續按滑鼠側面的第 4 個按鍵兩下。
+- `上一頁連按三下`：連續按滑鼠側面的第 4 個按鍵三下。
+- `下一頁連按兩下`：連續按滑鼠側面的第 5 個按鍵兩下。
+- `下一頁連按三下`：連續按滑鼠側面的第 5 個按鍵三下。
 
 ## 觸控
 
-### Touch configurations
+### 觸控設定
 
-| Property | Default | 說明                                                                                                          |
-| -------: | :-----: | :---------------------------------------------------------------------------------------------------------- |
-|     手勢輸入 |   true  | Lets you move and zoom the canvas with touch gestures, even while drawing tool is selected. |
-|     手勢移動 |   true  | Lets multi-touch gestures move the canvas instead of interacting with note content.         |
+|     屬性 |  預設值 | 說明                        |
+| -----: | :--: | :------------------------ |
+|   手勢輸入 | true | 即使已選取繪圖工具，也可用觸控手勢移動和縮放畫布。 |
+| 使用手勢移動 | true | 使用多點觸控手勢移動畫布，而不操作筆記內容。    |
 
-### Touch shortcuts
+### 觸控快速操作
 
-**Tool activators**:
+**工具啟用方式**:
 
-- `Touch`: When touching the screen. Defaults to `Active Tool`
+- `觸控`：觸碰螢幕時。預設為`目前工具`。
 
-**Document actions**:
+**文件操作**:
 
-_By default, the touch document actions are all set to `None`._
+_所有觸控文件操作預設皆為`無`。_
 
-- `Double press action`: A double-tap
-- `Triple press action`: A triple-tap
-- `Two finger tap`: A simultaneous two-finger tap
-- `Three finger tap`: A simultaneous three-finger tap
+- `點兩下的動作`：連續輕點兩下。
+- `點三下的動作`：連續輕點三下。
+- `雙指點一下`：用兩根手指同時輕點。
+- `三指點一下`：用三根手指同時輕點。
 
-## Keyboard {#keyboard}
+## 鍵盤 {#keyboard}
 
-Keyboard actions are divided into the categories hold shortcuts
-for **tool activators**, general and project
-for **document actions**.
+在**設定 → 輸入 → 鍵盤**中，透過**按住快速鍵**設定工具啟用方式，透過**一般**和**專案**設定文件操作，透過**標籤**設定[標籤格式](#editing-a-label)。
 
-### Hold shortcuts
+選取動作，再按下新的按鍵組合。若其他動作已使用這組按鍵，請先變更該動作的快速鍵。按一下重設按鈕可還原預設快速鍵。若更新後的新預設快速鍵與已儲存的自訂快速鍵衝突，自訂快速鍵仍然有效。鍵盤設定會顯示兩個衝突的動作。
 
-_There is no default configuration. You may add any key mappings
-to **tool activators**._
+### 按住快速鍵
+
+_沒有預設設定。您可以為**工具啟用方式**指定任意按鍵。_
 
 ### 一般
 
-- `Ctrl` + `N`: New file
-- `Ctrl` + `Shift` + `N`: New file from template
-- `Ctrl` + `E`: Export file
-- `Ctrl` + `Shift` + `E`: Export file (text based)
-- `Ctrl` + `Alt` + `Shift` + `E`: Export file as image
-- `Ctrl` + `Shift` + `P`: Export file as PDF
-- `Ctrl` + `Alt` + `E`: Export file as SVG
-- `Ctrl` + `Alt` + `P`: Open packs
-- `Ctrl` + `Alt` + `S`: Open settings
-- `Escape`: Escape
+- `Ctrl` + `N`：新增檔案
+- `Ctrl` + `Shift` + `N`: 從模板新增
+- `Ctrl` + `Shift` + `S`: 匯出
+- `Ctrl` + `Shift` + `E`: 匯出為文字
+- `Ctrl` + `Alt` + `Shift` + `E`: 匯出為圖片
+- `Ctrl` + `Shift` + `P`: 匯出為 PDF
+- `Ctrl` + `Alt` + `E`: 匯出為 SVG
+- `Ctrl` + `Alt` + `P`：開啟資源包
+- `Ctrl` + `Alt` + `S`：開啟設定
+- `Escape`：離開
 
 ### 專案
 
-- `Ctrl` + `K`: Open search
-- `Ctrl` + `Z`: Undo
-- `Ctrl` + `Y`: Redo
-- `Ctrl` + `B`: Open background dialog
-- `Ctrl` + `S`: Save
-- `Alt` + `S`: Change path
-- `Ctrl` + `+`: Zoom in
-- `Ctrl` + `-`: Zoom out
-- `Ctrl` + `Shift` + `Left`: Rotate canvas left
-- `Ctrl` + `Shift` + `Right`: Rotate canvas right
-- Hold `Shift` + `Space` and drag with a mouse or stylus: Rotate around the center of the canvas (configurable under Settings → Inputs → Keyboard → Project)
-- `F11`: Full screen
-- `F12`: Hide UI
-- `Arrow Right`: Next slide in presentation
-- `Arrow Left`: Previous slide in presentation
-- `Page Down`: Next page
-- `Page Up`: Previous page
-- `Ctrl` + `Space`: Pause presentation
-- `Ctrl` + `A`: Select all
-- `Ctrl` + `V`: Pastes the clipboard
-- `Ctrl` + (`1` - `0`): Switch to tool
+- `Ctrl` + `K`：開啟搜尋
+- `Ctrl` + `Z`: 復原
+- `Ctrl` + `Y`: 重做
+- `Ctrl` + `Shift` + `B`：開啟背景對話方塊
+- `Ctrl` + `S`: 儲存
+- `Alt` + `S`: 變更路徑
+- `Ctrl` + `+`: 放大
+- `Ctrl` + `-`: 縮小
+- `Ctrl` + `Shift` + `Left`: 向左旋轉
+- `Ctrl` + `Shift` + `Right`: 向右旋轉
+- 按住 `Shift` + `空白鍵` 並用滑鼠或觸控筆拖曳，可繞畫布中心旋轉（可在設定 → 輸入 → 鍵盤 → 專案中調整）。
+- `F11`: 全螢幕
+- `F12`: 隱藏介面
+- `Arrow Right`: 下一張投影片
+- `Arrow Left`: 上一張投影片
+- `Page Down`: 下一頁
+- `Page Up`: 上一頁
+- `Ctrl` + `Space`: 暫停簡報
+- `Ctrl` + `A`: 全選
+- `Ctrl` + `V`: 貼上
+- `Ctrl` +（`1` 至 `0`）：切換工具
 
-## Stylus
+### 編輯標籤
 
-### Stylus configurations
+編輯標籤時可使用下列快速鍵。在 macOS 和 iOS 上，使用標籤的預設快速鍵時，也可用 `Command` 取代 `Ctrl`。
 
-|                Property |              Values              | 說明                                                                                                                                      |
-| ----------------------: | :------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
-|       Stylus only input | Automatic, Always on, Always off | Prevents accidental marks from your hand or mouse when only stylus input can draw.                                      |
-| Show stylus only toggle |            true, false           | Shows a quick stylus-only switch in the editor after Butterfly detects a stylus.                                        |
-|         Ignore pressure |       Never, First, Always       | Controls whether a stylus pressure changes the stroke and works around inaccurate pressure readings from some styluses. |
+| 快速鍵                    | 富文字  | Markdown |
+| ---------------------- | ---- | -------- |
+| `Ctrl` + `B`           | 粗體   | 粗體       |
+| `Ctrl` + `I`           | 斜體   | 斜體       |
+| `Ctrl` + `U`           | 底線   | —        |
+| `Ctrl` + `Shift` + `X` | 刪除線  | 刪除線      |
+| `Ctrl` + 反引號           | —    | 行內程式碼    |
+| `Ctrl` + `L`           | 靠左對齊 | —        |
+| `Ctrl` + `E`           | 中    | —        |
+| `Ctrl` + `R`           | 靠右對齊 | —        |
+| `Ctrl` + `J`           | 左右對齊 | —        |
 
-### Stylus shortcuts
+選取文字後設定格式，或在輸入前使用快速鍵。在 Markdown 中，快速鍵會在所選文字兩側加入標記，或將游標放在標記之間。
 
-By default, the stylus is configured to function with the
-following **tool activators**:
+## 觸控筆
 
-- `Stylus`: Using the stylus normally. Defaults to `Active Tool`
-- `Inverted Stylus`: Using the stylus in inverted mode. Defaults to the core path eraser preset (existing saved mappings are preserved)
-- `First`: While holding its primary button, if supported. Defaults to  `Toolbar Position 3` (often
-  path-eraser)
-- `Second`: While holding its secondary button, if supported. Defaults to `Toolbar Position 2`
+### 觸控筆設定
 
-_By default, the stylus **document actions** are all set to `None`._
+|          屬性 |        值       | 說明                                    |
+| ----------: | :------------: | :------------------------------------ |
+|       僅限觸控筆 | 自動, 一律開啟, 一律關閉 | 僅允許觸控筆繪製，避免手掌或滑鼠誤觸留下痕跡。               |
+| 顯示「僅限觸控筆」開關 |   true, false  | Butterfly 偵測到觸控筆後，在編輯器中顯示「僅限觸控筆」快速開關。 |
+|        忽略筆壓 |   永不, 第一, 一律   | 控制觸控筆壓力是否影響筆畫，可避免部分觸控筆壓力讀值不準的問題。      |
 
-- `Double Stylus`: Double-tapping using a stylus
-- `Triple Stylus`: Triple-tapping using a stylus
-- `Double Inverted Stylus`: Double-tapping using a stylus in inverted mode
-- `Triple Inverted Stylus`: Triple-tapping using a stylus in inverted mode
-- `Double First`: Double-tapping using a stylus while holding its primary button
-- `Triple First`: Triple-tapping using a stylus while holding its primary button
-- `Double Second`: Double-tapping using a stylus while holding its secondary button
-- `Triple Second`: Triple-tapping using a stylus while holding its secondary button
+### 觸控筆快速操作
+
+觸控筆預設使用下列**工具啟用方式**：
+
+- `觸控筆`：正常使用觸控筆。預設為`目前工具`。
+- `倒置觸控筆`：將觸控筆倒過來使用。預設使用內建的路徑橡皮擦設定（保留已儲存的對應設定）。
+- `第一按鍵`：按住主要按鈕時（若支援）。預設為`工具列位置 3`（通常是路徑橡皮擦）。
+- `第二按鍵`：按住次要按鈕時（若支援）。預設為`工具列位置 2`。
+
+_觸控筆的所有**文件操作**預設皆為`無`。_
+
+- `觸控筆點兩下`：用觸控筆連續輕點兩下。
+- `觸控筆點三下`：用觸控筆連續輕點三下。
+- `倒置觸控筆點兩下`：將觸控筆倒過來連續輕點兩下。
+- `倒置觸控筆點三下`：將觸控筆倒過來連續輕點三下。
+- `第一按鍵點兩下`：按住觸控筆主要按鈕並連續輕點兩下。
+- `第一按鍵點三下`：按住觸控筆主要按鈕並連續輕點三下。
+- `第二按鍵點兩下`：按住觸控筆次要按鈕並連續輕點兩下。
+- `第二按鍵點三下`：按住觸控筆次要按鈕並連續輕點三下。

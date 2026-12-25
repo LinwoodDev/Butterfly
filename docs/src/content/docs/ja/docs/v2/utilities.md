@@ -1,29 +1,29 @@
 ---
-title: Utilities
+title: ユーティリティ
 ---
 
-Open the document settings with the wrench button beside the toolbar. The Utilities panel contains **File**, **Toolbars**, and **Camera** tabs.
+ツールバーの横にあるレンチボタンでドキュメント設定を開きます。ユーティリティパネルには**ファイル**、**ツールバー**、**カメラ**の各タブがあります。
 
 :::note
 
-Canvas controls are documented separately:
+キャンバスの操作については別のページで説明しています。
 
-- [Background](/docs/v2/background)
-- [Grid](/docs/v2/tools/grid)
-- [Ruler](/docs/v2/tools/ruler)
+- [背景](/docs/v2/background)
+- [グリッド](/docs/v2/tools/grid)
+- [ルーラー設定](/docs/v2/tools/ruler)
 
 :::
 
 ## ファイル
 
-Use **Description** to add a short summary of the document. The **Capture thumbnail** row takes a preview from the current viewport for the file browser. Its crop button opens a dialog for choosing the thumbnail region more precisely.
+**説明**にドキュメントの概要を短く入力できます。**サムネイルを撮影**の項目では、現在の表示範囲からファイルブラウザ用のプレビューを作成します。切り抜きボタンを押すと、サムネイルに使う範囲を細かく指定できるダイアログが開きます。
 
-The encryption row shows whether the document is encrypted. Select **Encrypt** to set a password, or **Unencrypt** to remove encryption after confirming the action. Keep the password available when you need to open the encrypted file again.
+暗号化の項目では、ドキュメントが暗号化されているかどうかを確認できます。**暗号化**を選ぶとパスワードを設定できます。**暗号化を解除**を選ぶと、確認後に暗号化が解除されます。暗号化したファイルを再び開くときに必要なので、パスワードを保管しておいてください。
 
-## Toolbars {#toolbars}
+## ツールバー {#toolbars}
 
-This tab lists toolbar layouts stored in your packs. Search or filter by pack, then select a layout to replace the document's current tools. If the current toolbar differs from every saved layout, it appears as **Custom**. Select **Custom** to save that arrangement into a pack for reuse. You can also [add and reorder individual tools](../intro/#customizing-the-toolbar) without saving a layout.
+このタブにはパックに保存したツールバーのレイアウトが表示されます。パックを検索または絞り込み、レイアウトを選ぶと、ドキュメントの現在のツールが置き換わります。現在のツールバーが保存済みのどのレイアウトとも異なる場合は、**カスタム**と表示されます。**カスタム**を選ぶと、現在の配置をパックに保存して再利用できます。レイアウトを保存せずに[個々のツールを追加したり並べ替えたり](../intro/#customizing-the-toolbar)することもできます。
 
-## Camera {#camera}
+## カメラ {#camera}
 
-Use **Position** to jump to canvas coordinates, **Zoom** to set the view scale, and **Rotation** to turn the view by a precise angle. These change the camera view, not the position or rotation of the elements on the canvas. Save a view you want to revisit as a [waypoint](../waypoints/).
+**位置**でキャンバス上の指定座標に移動し、**ズーム**で表示倍率を設定し、**回転**で表示を指定した角度だけ回転できます。変更されるのはカメラの表示です。キャンバス上の要素の位置や回転角度は変わりません。後でもう一度表示したい場所を[ウェイポイント](../waypoints/)として保存します。

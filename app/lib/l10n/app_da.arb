@@ -43,7 +43,7 @@
   },
   "zoomIn": "Zoom ind",
   "zoomOut": "Zoom ud",
-  "resetZoom": "Reset zoom",
+  "resetZoom": "Nulstil zoom",
   "calibratedZoom": "Kalibreret zoom",
   "calibratedZoomDescription": "Brug din display kalibrering, så 100% zoom matcher dokumentets trykte størrelse.",
   "calibrateDisplay": "Kalibrér visning",
@@ -60,8 +60,8 @@
   "physicalPixelDensity": "Fysisk pixeltæthed",
   "devicePixelRatio": "Enhedens pixel forhold",
   "displayCalibrationSettingsDescription": "Match en kendt længde, måle en reference eller indtaste PPI. Gemt for denne visning og skalering. Omalibrer efter ændring af skærme.",
-  "strokeWidth": "Slaglængde",
-  "strokeStyle": "Slagstil",
+  "strokeWidth": "Stregbredde",
+  "strokeStyle": "Stregtype",
   "dashLength": "Dash længde",
   "gapLength": "Afstand længde",
   "includeEraser": "Inkludér viskelæder?",
@@ -70,12 +70,12 @@
   "@pen": {
     "description": "Pen tool"
   },
-  "invertedPen": "Inverteret Stylus",
-  "eraser": "Eraser",
+  "invertedPen": "Omvendt pen",
+  "eraser": "Viskelæder",
   "@eraser": {
     "description": "Eraser tool"
   },
-  "stroke": "Slagtilfælde",
+  "stroke": "Streg",
   "label": "Etiket",
   "@label": {
     "description": "Label tool"
@@ -92,7 +92,7 @@
   "@undo": {
     "description": "Undo action"
   },
-  "redo": "Gendan",
+  "redo": "Gentag",
   "@redo": {
     "description": "Redo action"
   },
@@ -107,7 +107,7 @@
   "@size": {
     "description": "Size property"
   },
-  "width": "Width",
+  "width": "Bredde",
   "@width": {
     "description": "Width property"
   },
@@ -136,7 +136,7 @@
   "systemLocale": "System landestandard",
   "information": "Information",
   "license": "Licens",
-  "imprint": "Imprint",
+  "imprint": "Kolofon",
   "privacypolicy": "Privatliv politik",
   "sourceCode": "Kilde kode",
   "documentation": "Dokumentation",
@@ -160,7 +160,7 @@
     "description": "Remove action"
   },
   "removeConfirm": "Vil du virkelig fjerne dette?",
-  "resetPalette": "Reset palette",
+  "resetPalette": "Nulstil palet",
   "custom": "Tilpasset",
   "@custom": {
     "description": "Custom value"
@@ -174,14 +174,14 @@
   "@style": {
     "description": "Style property"
   },
-  "solid": "Solid",
-  "solidColor": "Solid farve",
-  "gradient": "Overgang",
+  "solid": "Ensfarvet",
+  "solidColor": "Ensfarvet",
+  "gradient": "Farveforløb",
   "gradientType": "Overgang type",
   "linear": "Lineær",
   "radial": "Radial",
-  "tint": "Tint",
-  "blur": "Blur",
+  "tint": "Farvetone",
+  "blur": "Sløring",
   "double": "Dobbelt",
   "dotted": "Stiplet",
   "dottedDark": "Stiftet mørk",
@@ -189,8 +189,8 @@
   "wavy": "Bølget",
   "fontWeight": "Skrifttype vægt",
   "normal": "Normal",
-  "bold": "Bold",
-  "italic": "Italic",
+  "bold": "Fed",
+  "italic": "Kursiv",
   "clipboard": "Udklipsholder",
   "file": "Fil",
   "@file": {
@@ -205,7 +205,7 @@
     "description": "Share action"
   },
   "spacing": "Afstand",
-  "padding": "Padding",
+  "padding": "Indvendig afstand",
   "@padding": {
     "description": "Padding around an exported image"
   },
@@ -235,7 +235,7 @@
   "backupConnection": "Sikkerhedskopiér forbindelse",
   "automaticBackups": "Automatiske sikkerhedskopier",
   "automaticBackupsDescription": "Opretter sikkerhedskopier, mens Butterfly kører.",
-  "backupInterval": "Backup interval",
+  "backupInterval": "Interval for sikkerhedskopiering",
   "backupNow": "Sikkerhedskopier nu",
   "lastBackup": "Sidste sikkerhedskopi",
   "backupCreated": "Sikkerhedskopi oprettet",
@@ -258,8 +258,8 @@
       }
     }
   },
-  "waypoints": "Waypoints",
-  "origin": "Oprindelse",
+  "waypoints": "Vejpunkter",
+  "origin": "Nulpunkt",
   "@origin": {
     "description": "Origin point"
   },
@@ -306,7 +306,7 @@
     }
   },
   "rename": "Omdøb",
-  "duplicate": "Duplicate",
+  "duplicate": "Duplikér",
   "hand": "Hånd",
   "@hand": {
     "description": "Hand tool"
@@ -328,7 +328,7 @@
   "@back": {
     "description": "Back action"
   },
-  "forward": "Fremad",
+  "forward": "Frem",
   "@forward": {
     "description": "Forward action"
   },
@@ -391,7 +391,7 @@
   "@ruled": {
     "description": "Background pattern"
   },
-  "quad": "Quad",
+  "quad": "Kvadreret",
   "@quad": {
     "description": "Background pattern"
   },
@@ -432,7 +432,7 @@
   },
   "reallyReplace": "Vil du virkelig erstatte skabelonen? Denne handling kan ikke fortrydes!",
   "defaultTemplate": "Standard skabelon",
-  "insert": "Insert",
+  "insert": "Indsæt",
   "@insert": {
     "description": "Insert action"
   },
@@ -478,7 +478,7 @@
   "@text": {
     "description": "Text tool"
   },
-  "welcome": "Hey, dette er Linwood Butterfly {codeName}",
+  "welcome": "Velkommen til Linwood Butterfly {codeName}!",
   "@welcome": {
     "placeholders": {
       "codeName": {
@@ -530,7 +530,7 @@
   "@right": {
     "description": "Alignment"
   },
-  "justify": "Justify",
+  "justify": "Lige margener",
   "@justify": {
     "description": "Alignment"
   },
@@ -591,6 +591,15 @@
   "invertSelection": "Invertér valg",
   "errorWhileImporting": "Fejl under import",
   "errorWhileImportingContent": "Der opstod en fejl under import af filen",
+  "noteNotFound": "Kunne ikke finde noten »{path}«.",
+  "@noteNotFound": {
+    "placeholders": {
+      "path": {
+        "type": "String",
+        "example": "Notes/Meeting.bfly"
+      }
+    }
+  },
   "showDetails": "Vis detaljer",
   "hideDetails": "Skjul detaljer",
   "error": "Fejl",
@@ -618,7 +627,7 @@
   "connectionPasswordDescription": "Brug din WebDAV-adgangskode eller en app-adgangskode fra din udbyder. For Nextcloud, åbne Personlige indstillinger → Sikkerhed, oprette en app adgangskode ved navn Butterfly, og indsætte det her.",
   "connectionSyncRootDescription": "Hold hele dokumentmappen tilgængelig offline, inklusive dens undermapper. Aktivér for eksempel for at få adgang til alle dine noter uden en internetforbindelse.",
   "deleteConnection": "Slet forbindelse",
-  "deleteConnectionDescription": "Fjern forbindelsen \"{name}\" fra Butterfly? Filer gemt i denne forbindelse vil ikke blive slettet.",
+  "deleteConnectionDescription": "Vil du fjerne forbindelsen »{name}« fra Butterfly? Filerne i forbindelsen bevares.",
   "@deleteConnectionDescription": {
     "placeholders": {
       "name": {
@@ -628,12 +637,15 @@
   },
   "connect": "Forbind",
   "username": "Brugernavn",
+  "encryptedArchive": "Krypteret ZIP-arkiv",
+  "incorrectPassword": "Forkert adgangskode. Prøv igen.",
+  "incorrectArchivePassword": "Forkert adgangskode til ZIP-arkivet. Prøv igen.",
   "password": "Adgangskode",
   "authenticationPassword": "Godkendelsesadgangskode",
   "documentEncryptionPassword": "Kodeord til kryptering af dokumenter",
   "documentEncryptionPasswordDescription": "Vælg en separat adgangskode til kryptering af dokumenter oprettet i denne forbindelse. Brug den samme adgangskode på dine andre enheder til at åbne dem. Lad stå tomt for at holde nye dokumenter ukrypteret.\n\nEksempel: brug et kodeord du kan beholde i din adgangskodehåndtering.",
   "documentEncryptionEnabled": "Kryptering af dokument aktiveret",
-  "reauthenticate": "Reauthenticate",
+  "reauthenticate": "Log ind igen",
   "addDocumentEncryptionPassword": "Tilføj dokument kryptering adgangskode",
   "changeDocumentEncryptionPassword": "Skift adgangskode til kryptering af dokumenter",
   "webNotSupported": "Web understøttes ikke",
@@ -668,7 +680,7 @@
   "@stable": {
     "description": "Release channel"
   },
-  "nightly": "Natligt",
+  "nightly": "Natlig udgave",
   "@nightly": {
     "description": "Release channel"
   },
@@ -708,7 +720,7 @@
   "verticalBorder": "Lodret kant",
   "rowHeight": "Række højde",
   "columnWidth": "Kolonne bredde",
-  "border": "Border",
+  "border": "Kant",
   "circle": "Cirkel",
   "@circle": {
     "description": "Shape type"
@@ -725,7 +737,7 @@
   "@line": {
     "description": "Shape type"
   },
-  "cornerRadius": "Corner radius",
+  "cornerRadius": "Hjørneradius",
   "topLeft": "Øverst til venstre",
   "topRight": "Øverst til højre",
   "bottomLeft": "Nederst til venstre",
@@ -778,8 +790,8 @@
   },
   "folderSynced": "Mappe synkroniseret",
   "syncRootDirectory": "Synkroniser rodmappen",
-  "stylus": "Stylus",
-  "penOnlyInput": "Stylus only input",
+  "stylus": "Digital pen",
+  "penOnlyInput": "Kun penneinput",
   "@penOnlyInput": {
     "description": "Setting to enable stylus only input mode"
   },
@@ -789,23 +801,23 @@
   "automatic": "Automatisk",
   "alwaysOn": "Altid tændt",
   "alwaysOff": "Altid slukket",
-  "showPenOnlyToggle": "Vis kun stylus skifte",
+  "showPenOnlyToggle": "Vis knappen til kun at bruge pennen",
   "@showPenOnlyToggle": {
     "description": "Setting to show stylus only toggle button when stylus is detected"
   },
-  "inputGestures": "Input gestures",
+  "inputGestures": "Bevægelser",
   "inputGesturesDescription": "Lader dig flytte og zoome lærredet med berøringsbevægelser, selv mens et tegneværktøj er valgt.",
   "nativeTitleBar": "Lokal titellinje",
-  "mode": "Mode",
+  "mode": "Tilstand",
   "syncMode": "Synkroniser tilstand",
   "connection": "Forbindelse",
   "always": "Altid",
   "@always": {
     "description": "Frequency"
   },
-  "noMobile": "Ingen mobil",
+  "noMobile": "Uden mobildata",
   "syncModeAlwaysDescription": "Synkroniserer eksterne filer automatisk, når de ændres.",
-  "syncModeNoMobileDescription": "Synkroniserer automatisk, undtagen på mobile enheder, hvilket kan reducere brugen af mobildata.",
+  "syncModeNoMobileDescription": "Synkroniserer automatisk, medmindre du bruger mobildata.",
   "manual": "Manuelt",
   "@manual": {
     "description": "Manual mode"
@@ -829,7 +841,7 @@
   "@pin": {
     "description": "Pin action"
   },
-  "unpin": "Unpin",
+  "unpin": "Frigør",
   "@unpin": {
     "description": "Pin action"
   },
@@ -837,7 +849,7 @@
   "@element": {
     "description": "Element object"
   },
-  "painter": "Maler",
+  "painter": "Tegneværktøj",
   "@painter": {
     "description": "Painter object"
   },
@@ -845,7 +857,7 @@
   "@position": {
     "description": "Position property"
   },
-  "note": "Bemærkning",
+  "note": "Note",
   "@note": {
     "description": "Note object"
   },
@@ -874,7 +886,7 @@
     }
   },
   "startInFullScreen": "Start i fuld skærm",
-  "inputs": "Inputs",
+  "inputs": "Inputenheder",
   "@inputs": {
     "description": "Input settings"
   },
@@ -886,13 +898,13 @@
   "@touch": {
     "description": "Input device"
   },
-  "keyboard": "Keyboard",
+  "keyboard": "Tastatur",
   "@keyboard": {
     "description": "Input device"
   },
   "shortcuts": "Genveje",
   "repeatedTapShortcuts": "Dobbelt og tredobbelt haner",
-  "repeatedTapShortcutsDescription": "Tildeling af enhver genvej i dette afsnit kan forsinke normale tryk og begyndelsen af tegning for dens matchende input, mens sommerfugl tjekker for flere tryk. Flytter langt nok genoptager normalt input uden at vente på tap timeout. Indstil både dobbelt- og triple-tap genveje for dette input til Ingen for at fjerne denne forsinkelse.",
+  "repeatedTapShortcutsDescription": "Hvis du tildeler en genvej her, venter Butterfly på flere tryk. Det kan forsinke enkelte tryk og starten på en streg for den valgte inputmetode. Bevæg markøren langt nok for at fortsætte med det samme. Vælg »Ingen« for både dobbelttryk og tredobbelttryk for at fjerne forsinkelsen.",
   "middle": "Midterste",
   "@middle": {
     "description": "Mouse button"
@@ -901,7 +913,7 @@
   "@first": {
     "description": "Mouse button"
   },
-  "second": "Sekund",
+  "second": "Anden",
   "@second": {
     "description": "Mouse button"
   },
@@ -969,9 +981,9 @@
   },
   "noPacks": "Der er i øjeblikket ingen tilgængelige pakker",
   "components": "Komponenter",
-  "waypoint": "Waypoint",
+  "waypoint": "Vejpunkt",
   "actions": "Handlinger",
-  "painters": "Malere",
+  "painters": "Tegneværktøjer",
   "breakingChangesTitle": "Breaking ændringer",
   "breakingChangesMessage": "Der er ændringer i denne version. Læs ændringsloggen før du opdaterer. Den aktuelle filversion er {version}, den nye version er {newVersion}.",
   "@breakingChangesMessage": {
@@ -986,17 +998,17 @@
       }
     }
   },
-  "styles": "Styles",
+  "styles": "Typografier",
   "@styles": {
     "description": "Styles list"
   },
   "paragraph": "Afsnit",
   "fontFamily": "Skrifttype familie",
   "smoothing": "Udglatning",
-  "streamline": "Strømlinet",
+  "streamline": "Stregstabilisering",
   "presentation": "Præsentation",
   "simple": "Simpel",
-  "createPresentation": "Create presentation",
+  "createPresentation": "Opret præsentation",
   "addSlide": "Tilføj ny dias",
   "updateSlide": "Opdater dias",
   "deleteSlide": "Slet dias",
@@ -1010,13 +1022,13 @@
       }
     }
   },
-  "configureKeyframe": "Configure keyframe",
+  "configureKeyframe": "Indstil nøglebillede",
   "addKeyframe": "Tilføj keyframe her",
   "updateKeyframe": "Opdater fra nuværende kamera",
   "deleteKeyframe": "Slet tastatur",
   "markAsSlide": "Markér som dias",
   "removeSlideMarker": "Fjern diasmarkør",
-  "frameValue": "Frame {frame}",
+  "frameValue": "Billede {frame}",
   "@frameValue": {
     "placeholders": {
       "frame": {
@@ -1024,7 +1036,7 @@
       }
     }
   },
-  "keyframeAtFrame": "Keyframe · Frame {frame}",
+  "keyframeAtFrame": "Nøglebillede · Billede {frame}",
   "@keyframeAtFrame": {
     "placeholders": {
       "frame": {
@@ -1058,7 +1070,7 @@
   "clearStyle": "Ryd stil",
   "unknownImportType": "Ukendt importtype",
   "sureImportTemplate": "Er du sikker på du vil importere skabelonen?",
-  "frame": "Frame",
+  "frame": "Billede",
   "@frame": {
     "description": "Frame object"
   },
@@ -1074,7 +1086,7 @@
   "@fps": {
     "description": "Frames per second"
   },
-  "breakpoint": "Breakpoint",
+  "breakpoint": "Brydepunkt",
   "presentationControls": "Kontroller for præsentation",
   "nextSlide": "Næste dias",
   "nextSlideDescription": "Stryg til højre eller tryk på piletasten til højre for at gå til næste dias",
@@ -1084,10 +1096,10 @@
   "exitPresentationDescription": "Tryk på flugt tasten eller stryg ned for at afslutte præsentationen",
   "pausePresentation": "Pause præsentation",
   "pausePresentationDescription": "Tryk på skærmen, eller tryk på mellemrumstasten for at afbryde eller genoptage præsentationen",
-  "keyframe": "Keyframe",
+  "keyframe": "Nøglebillede",
   "endOfPresentation": "Du har nået slutningen af præsentationen",
   "startOfPresentation": "Du har nået starten på præsentationen",
-  "palettes": "Palettes",
+  "palettes": "Paletter",
   "headline": "Overskrift {index}",
   "@headline": {
     "placeholders": {
@@ -1127,9 +1139,10 @@
     "description": "Files list"
   },
   "sortBy": "Sorter efter",
+  "sortByName": "Sortér efter navn",
   "location": "Placering",
   "whatsNew": "Hvad er nyt?",
-  "unstar": "Unstar",
+  "unstar": "Fjern fra favoritter",
   "star": "Stjerne",
   "goUp": "Gå op",
   "created": "Oprettet",
@@ -1208,7 +1221,7 @@
   "insertBefore": "Indsæt før",
   "insertAfter": "Indsæt efter",
   "insertFirst": "Indsæt først",
-  "insertLast": "Insert last",
+  "insertLast": "Indsæt seneste",
   "paste": "Indsæt",
   "@paste": {
     "description": "Clipboard action"
@@ -1276,9 +1289,9 @@
   "showCursor": "Vis samarbejdspartner markører",
   "showCursorDescription": "Se hvor andre samarbejdspartnere peger på lærredet.",
   "showTemporary": "Vis live-forhåndsvisninger",
-  "showTemporaryDescription": "Se andre kollaboratørers slagtilfælde og redigeringer, når de virker, før de er færdige. Kan påvirke ydeevnen på langsommere enheder eller forbindelser.",
-  "webRtc": "Web RTC",
-  "webSocket": "Web Sokkel",
+  "showTemporaryDescription": "Se andres streger og ændringer, mens de arbejder. Det kan påvirke ydeevnen på langsomme enheder eller forbindelser.",
+  "webRtc": "WebRTC",
+  "webSocket": "WebSocket",
   "iceServer": "Ic- Server",
   "port": "Port",
   "@port": {
@@ -1354,7 +1367,7 @@
   "@dav": {
     "description": "WebDAV"
   },
-  "eyeDropper": "Øjendråber",
+  "eyeDropper": "Farvepipette",
   "users": "Brugere",
   "@users": {
     "description": "Users list"
@@ -1383,7 +1396,7 @@
   "@zoomControl": {
     "description": "Show zoom controls in the canvas view"
   },
-  "showThumbnails": "Show thumbnails",
+  "showThumbnails": "Vis miniaturebilleder",
   "@showThumbnails": {
     "description": "Show thumbnails for notes in the file list"
   },
@@ -1398,11 +1411,11 @@
   },
   "shouldANumber": "Denne værdi skal være gyldigt nummer",
   "createAreas": "Opret områder",
-  "autosave": "Autosave",
+  "autosave": "Automatisk lagring",
   "@autosave": {
     "description": "Choose how changes are saved"
   },
-  "invert": "Invert",
+  "invert": "Invertér",
   "@invert": {
     "description": "Invert action"
   },
@@ -1507,7 +1520,7 @@
       }
     }
   },
-  "colorToolbar": "Farve værktøjslinje",
+  "colorToolbar": "Farveværktøjslinje",
   "yesButShowButtons": "Ja, men vis knapper",
   "optionsPanelPosition": "Valgmuligheder panel position",
   "hideDuration": "Skjul varighed",
@@ -1548,25 +1561,25 @@
   "radius": "Radius",
   "focalPoint": "Fokuseret punkt",
   "useOffCenterStartPoint": "Brug et off-center startpunkt",
-  "focal": "Focal",
-  "focalRadius": "Focal radius",
+  "focal": "Brændpunkt",
+  "focalRadius": "Brændpunktsradius",
   "colorStops": "Farve stopper",
   "addStop": "Tilføj stop",
   "positionDependent": "Placering afhængig",
   "flipHorizontal": "Vend vandret",
   "flipVertical": "Vend lodret",
-  "grayscale": "Grayscale",
+  "grayscale": "Gråtoner",
   "moveOnGesture": "Flyt på bevægelse",
   "exportAllFiles": "Eksporter alle filer",
   "restoreSettingsFromFile": "Gendan indstillinger fra fil",
   "resetAllSettings": "Nulstil alle indstillinger",
   "exportSettingsToFile": "Eksporter indstillinger til fil",
-  "barcode": "Barcode",
+  "barcode": "Stregkode",
   "@barcode": {
     "description": "Barcode object"
   },
   "barcodeType": "Stregkode type",
-  "qrCode": "QR Code",
+  "qrCode": "QR-kode",
   "dataMatrix": "Data Matrix",
   "code128": "Kode 128",
   "defaultUserName": "Bruger {index}",
@@ -1588,12 +1601,12 @@
   "selectComponent": "Vælg komponent",
   "bundlePackInDocument": "Pakke i dokument",
   "bundledPacksDescription": "Medfølgende pakker er inkluderet i dokumentet og bruges kun til at dele med dokumentet. Aktiver kan kun bruges i dokumentet hvis pakken er installeret. Packs kan installeres ved at klikke på dem.",
-  "fillAlpha": "Udfyld alfa",
+  "fillAlpha": "Fyldets opacitet",
   "packagedFile": "Pakket fil",
   "rawFile": "Rå fil",
   "webSocketDescription": "Din enhed er vært for serveren, så samarbejdspartnere kan kun deltage over det samme netværk eller fra hvor som helst, hvis du videresender porten på din router.",
-  "swampDescription": "Dine beskeder sendes gennem en sikker relæserver med ende-til-ende kryptering. En sump serveradresse er påkrævet for at oprette en session.",
-  "swampAccessToken": "Sump adgangstoken",
+  "swampDescription": "Dine beskeder sendes via en sikker videresendelsesserver med ende til ende-kryptering. Du skal angive adressen på en Swamp-server for at oprette en session.",
+  "swampAccessToken": "Adgangstoken til Swamp",
   "swampTokenRequired": "Swamp adgangstoken kræves",
   "swampRememberToken": "Husk token for denne server",
   "swampTokenStorageFailed": "Kunne ikke opdatere det gemte Swamp-adgangstoken.",
@@ -1602,8 +1615,8 @@
   "@polygon": {
     "description": "Polygon shape"
   },
-  "finishShape": "Afslut form",
-  "submit": "Indsend",
+  "finishShape": "Luk figur",
+  "submit": "Bekræft uden at lukke",
   "@submit": {
     "description": "Submit action"
   },
@@ -1642,7 +1655,7 @@
     "description": "Save status"
   },
   "pdfEmptyDescription": "Der er i øjeblikket ingen områder at eksportere. Vælg mindst et område ved hjælp af plus-knappen i øverste højre hjørne eller tilføj alle områder fra den aktuelle side eller fra hele dokumentet nedenfor.",
-  "densityMaximize": "Maximize",
+  "densityMaximize": "Maksimér",
   "@densityMaximize": {
     "description": "Density value"
   },
@@ -1665,7 +1678,7 @@
     "description": "Two elements swap their positions"
   },
   "hideFileExtension": "Skjul filendelse",
-  "aspectRatioHint": "eg. 16:9 or 1.5",
+  "aspectRatioHint": "F.eks. 16:9 eller 1,5",
   "@aspectRatioHint": {
     "description": "Hint text for aspect ratio input"
   },
@@ -1708,7 +1721,7 @@
   "persistentStateCleanupInProgress": "Rydder op...",
   "persistentStateDefaultLocks": "Standard låse",
   "persistentStateDefaultLocksDescription": "Anvend disse låse, når et dokument ikke har nogen gemt tilstand",
-  "persistentStateCleanupFeedback": "{locations, plural, =1{Renset 1 opbevaringssted} other{Renset op {locations} opbevaringssteder}} {records, plural, =1{fjernede 1 record} other{fjerne {records} posteringer}}.",
+  "persistentStateCleanupFeedback": "{locations, plural, =1{1 lagerplacering ryddet op} other{{locations} lagerplaceringer ryddet op}}. {records, plural, =1{1 post fjernet} other{{records} poster fjernet}}.",
   "@persistentStateCleanupFeedback": {
     "placeholders": {
       "locations": {
@@ -1719,20 +1732,21 @@
       }
     }
   },
+  "webManualSaveDescription": "Gem lokale noter manuelt i webappen. Automatisk lagring er slået fra, da lagring kortvarigt kan afbryde redigeringen.",
   "autosaveEnabledDescription": "Gemmer ændringer automatisk, mens du arbejder.",
   "autosaveDelayedDescription": "Gemmer ændringer automatisk efter den valgte forsinkelse.",
   "autosaveShowButtonDescription": "Gemmer automatisk og holder også gem-knappen synlig.",
   "autosaveDisabledDescription": "Gem kun når du bruger kommandoen Gem.",
-  "hideCursorWhileDrawingDescription": "Skjuler musemarkøren mens du tegner, så det ikke dækker dit slag.",
-  "onStartupHomeScreenDescription": "Åbner startskærmen, når Butterfly starter.",
-  "onStartupLastNoteDescription": "Genåbner din senest brugte note, når Butterfly starter.",
+  "hideCursorWhileDrawingDescription": "Skjuler musemarkøren, mens du tegner, så den ikke dækker stregen.",
+  "onStartupHomeScreenDescription": "Viser startskærmen, når Butterfly starter.",
+  "onStartupLastNoteDescription": "Åbner den senest brugte note igen, når Butterfly starter.",
   "onStartupNewNoteDescription": "Opretter en ny note, når Butterfly starter.",
   "floatingEditor": "Flydende editor",
   "floatingEditorDescription": "Flyder redaktøren styrer over lærredet på brede skærme.",
   "smoothNavigationDescription": "Gør panorering og zoom føle sig glattere ved at forenkle lærredet, mens det bevæger sig.",
   "edgePanAreaSwitchingDescription": "Skifter til et naboområde, når du panorerer nær kanten af lærredet.",
   "collaborationDescription": "Tillader flere personer at redigere den samme note sammen i realtid.",
-  "verbose": "Verbose",
+  "verbose": "Detaljeret",
   "showVerboseLogsDescription": "Inkluderer detaljerede diagnostiske beskeder i logvisningen og konsollen. Disse meddelelser kan hjælpe ved fejlfinding af et problem.",
   "bringMovedElementsToFrontDescription": "Placerer et element over overlappende elementer, når du flytter det.",
   "persistenceDocumentStatesDescription": "Kontrollerer, hvilke dele af dit arbejdsområde Butterfly husker for hver note, såsom den aktuelle side, zoom og valgte værktøj.",
@@ -1750,7 +1764,7 @@
   "persistentStateDeleteOlderThanDaysDescription": "Slet gemte tilstande ældre end så mange dage",
   "contentViewportDescription": "Begrænser, hvor langt du kan panorere væk fra indholdet af din note.",
   "limitViewportPositiveDescription": "Holder lærredet inden for området til højre og under sit udgangspunkt.",
-  "startInFullScreenDescription": "Åbner sommerfugl i fuldskærmstilstand, når den understøttes.",
+  "startInFullScreenDescription": "Åbner Butterfly i fuld skærm, hvis enheden understøtter det.",
   "designDescription": "Ændrer den overordnede visuelle stil af Butterfly uden at ændre, om appen bruger lyse eller mørke farver.",
   "platformThemeDescription": "Lader dig bruge skrivebordet eller mobile layout i stedet for layout Butterfly normalt vælger for din enhed.",
   "densityDescription": "Ændrer afstand og størrelse på grænsefladeelementer. Det ændrer ikke størrelsen på dit nodeindhold.",
@@ -1762,7 +1776,7 @@
   "simpleToolbarVisibilityDescription": "Kontrollerer, når den mindre, forenklede værktøjslinje vises, mens du redigerer en note.",
   "penOnlyInputDescription": "Forhindrer utilsigtet mærker fra din hånd eller mus ved at vælge, når kun stylus input kan tegne.",
   "showPenOnlyToggleDescription": "Viser en hurtig stylus-only switch i editoren efter Butterfly registrerer en stylus.",
-  "ignorePressureDescription": "Kontrollerer, om stylus tryk ændrer slagtilfælde og virker omkring unøjagtige tryk aflæsninger fra nogle styluses.",
+  "ignorePressureDescription": "Bestemmer, om pennens tryk påvirker stregen. Det kan afhjælpe problemer med upræcise trykmålinger fra visse penne.",
   "moveOnGestureDescription": "Lader multi-touch fagter flytte lærred i stedet for at interagere med nodeindhold.",
   "spreadPagesDescription": "Opdeler import på flere sider på tværs af separate notessider i stedet for at placere alt på én side.",
   "shear": "Forskyd",
@@ -1778,16 +1792,16 @@
   "zoomPanelInput": "Tekst felt",
   "zoomPanelButtons": "Knapper",
   "zoomPanelResetOnly": "Nulstil kun",
-  "rotationDisplay": "Rotation display",
+  "rotationDisplay": "Visning af rotation",
   "rotationDisplayDescription": "Vælg hvornår rotationsrækken vises over zoom. Dette ændrer ikke rotationsbevægelser eller genveje.",
   "whenRotated": "Når roteret",
-  "hidden": "Hidden",
+  "hidden": "Skjult",
   "rotateCanvasByDragging": "Roter lærred ved at trække",
   "proportionalResizing": "Proportionel skalering",
   "keepAspectRatio": "Behold aspektforhold",
-  "scaleStrokeWidths": "Skalér slagbredde",
+  "scaleStrokeWidths": "Skalér stregbredder",
   "currentView": "Nuværende visning",
-  "images": "Images",
+  "images": "Billeder",
   "exportAs": "Eksporter som",
   "moreOptions": "Flere valgmuligheder",
   "saveExportSelection": "Gem nuværende markering…",
@@ -1796,7 +1810,7 @@
   "noExportItems": "Tilføj sider eller områder til eksport.",
   "collapsePreview": "Skjul forhåndsvisning",
   "expandPreview": "Udvid forhåndsvisning",
-  "exportRegion": "Region",
+  "exportRegion": "Område",
   "exportItems": "Eksporter varer",
   "vectorAndPdf": "Vektor Og Pdf",
   "otherImages": "Andre billeder",
@@ -1822,7 +1836,7 @@
       }
     }
   },
-  "imageExportSummary": "{count, plural, =1{1 {format} image} other{{count} {format} images}}",
+  "imageExportSummary": "{count, plural, =1{1 {format}-billede} other{{count} {format}-billeder}}",
   "@imageExportSummary": {
     "placeholders": {
       "count": {

@@ -1,5 +1,5 @@
 ---
-title: Context Menu
+title: Genvejsmenu
 ---
 
 import {Scissors,
@@ -19,25 +19,25 @@ import {Scissors,
 
 } from "@phosphor-icons/react";
 
-To access the Context menu, right-click a selection or use a [long press](../shortcuts#document-actions).
+Højreklik på en markering, eller brug et [langt tryk](../shortcuts#document-actions) for at åbne genvejsmenuen.
 
 ## Handlinger
 
-The Context menu contains actions that can be executed on the selected elements. Selections with only one element may have special actions specific to that element.
+Genvejsmenuen indeholder handlinger, du kan udføre på de markerede elementer. Hvis du kun har markeret ét element, kan menuen indeholde handlinger, der er særlige for det element.
 
-* <Scissors className="inline-icon" /> `Cut` - Deletes the selection and adds it to the clipboard.
-* <Copy className="inline-icon" /> `Copy` - Adds the selection to the clipboard.
-* <CopySimple className="inline-icon" /> `Duplicate` - Creates a duplicate version of the selection to place on the canvas.
-* <Trash className="inline-icon" /> `Delete` - Deletes the selection.
-* <Layout className="inline-icon" /> `Arrange` - [Arrange](../layers#arrange) the order in which the selection is rendered relative to the other elements in its [Layer](../layers).
-* <Wrench className="inline-icon" /> `Operations` - Flips the selection vertically or horizontally and provides renderer-specific operations when available.
-* <Faders className="inline-icon" /> `Properties` - Opens the properties view of the selection. Default properties are position, rotation and shear
-* <Folder className="inline-icon" /> `Change collection` - Changes the [Collection](../tools/collection) this selection belongs to. Here you need to enter the name of the (maybe nonexistent) collection.
-* <Stack className="inline-icon" /> `Move to layer` - Changes the [Layer](../layers) this selection belongs to.
-* <Export className="inline-icon" /> `Export` - Exports the selection as an Image, SVG or PDF.
-* <PlusCircle className="inline-icon" /> `Add to pack` - Adds the selection as an asset to a [Pack](../pack/#adding-a-component-into-a-pack)
+* <Scissors className="inline-icon" /> `Klip` – fjerner markeringen og lægger indholdet i udklipsholderen.
+* <Copy className="inline-icon" /> `Kopiér` – kopierer markeringen til udklipsholderen.
+* <CopySimple className="inline-icon" /> `Dupliker` – opretter en kopi af markeringen, som du kan placere på lærredet.
+* <Trash className="inline-icon" /> `Slet` – sletter de markerede elementer.
+* <Layout className="inline-icon" /> `Arranger` – [ændrer rækkefølgen](../layers#arrange), som markeringen tegnes i, i forhold til andre elementer på samme [lag](../layers).
+* <Wrench className="inline-icon" /> `Handlinger` – spejler markeringen lodret eller vandret og tilbyder særlige handlinger, hvis gengivelsesmotoren understøtter dem.
+* <Faders className="inline-icon" /> `Egenskaber` – åbner markeringens egenskaber. Standardegenskaberne er placering, rotation og forskydning.
+* <Folder className="inline-icon" /> `Skift samling` – ændrer, hvilken [samling](../tools/collection) markeringen tilhører. Indtast navnet på samlingen. Den behøver ikke at eksistere i forvejen.
+* <Stack className="inline-icon" /> `Flyt til lag` – ændrer, hvilket [lag](../layers) markeringen tilhører.
+* <Export className="inline-icon" /> `Eksporter` – eksporterer markeringen som et billede, SVG eller PDF.
+* <PlusCircle className="inline-icon" /> `Føj til pakke` – føjer markeringen til en [pakke](../pack/#adding-a-component-into-a-pack) som en ressource.
 
-Special actions:
+Særlige handlinger:
 
-* <Clipboard className="inline-icon" /> `Paste` - Using long press with the [Select tool](../tools/select) on an empty canvas position pastes the clipboard at that point.
-* <Polygon className="inline-icon" /> `Edit` - Enters edit mode for this specific [Polygon](../tools/polygon)
+* <Clipboard className="inline-icon" /> `Sæt ind` – hold fingeren på et tomt sted på lærredet med [markeringsværktøjet](../tools/select) for at indsætte udklipsholderens indhold der.
+* <Polygon className="inline-icon" /> `Rediger` – aktiverer redigering af netop denne [polygon](../tools/polygon).

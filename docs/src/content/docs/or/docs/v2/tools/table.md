@@ -1,35 +1,35 @@
 ---
-title: Table tool
+title: ସାରଣୀ
 ---
 
-Use the Table tool to add a grid of cells to the canvas. Add it from **Add → Surfaces**, select it, then tap or click an empty spot to create a table. The default table has three rows and three columns. Its initial size follows the row and column count unless you set a fixed width or height in the tool properties.
+କ୍ୟାନଭାସ୍‌ରେ ସେଲ୍‌ର ଏକ ଗ୍ରିଡ୍ ଯୋଗ କରିବାକୁ ସାରଣୀ ଉପକରଣ ବ୍ୟବହାର କରନ୍ତୁ। **ଯୋଗ କରନ୍ତୁ → ପୃଷ୍ଠତଳ**ରୁ ଏହାକୁ ଯୋଗ କରି ବାଛନ୍ତୁ। ତା’ପରେ ସାରଣୀ ତିଆରି କରିବାକୁ ଖାଲି ସ୍ଥାନରେ ଟ୍ୟାପ୍ ବା କ୍ଲିକ୍ କରନ୍ତୁ। ଡିଫଲ୍ଟ ସାରଣୀରେ ତିନୋଟି ଧାଡ଼ି ଓ ତିନୋଟି ସ୍ତମ୍ଭ ଥାଏ। ଉପକରଣର ଗୁଣରେ ନିର୍ଦ୍ଦିଷ୍ଟ ପ୍ରସ୍ଥ ବା ଉଚ୍ଚତା ସେଟ୍ ନକଲେ ଧାଡ଼ି ଓ ସ୍ତମ୍ଭ ସଂଖ୍ୟା ଅନୁସାରେ ପ୍ରାରମ୍ଭିକ ଆକାର ନିର୍ଦ୍ଧାରିତ ହୁଏ।
 
-## Configure the tool
+## ଉପକରଣ ସଜାନ୍ତୁ
 
-Select the Table tool again to open its properties. You can set the number of rows and columns, width and height, border color, stroke width and style, fill color, and whether its appearance depends on zoom. Use the [color picker](../../colors/) for border and fill colors. These settings apply to tables you create with that tool.
+ସାରଣୀ ଉପକରଣର ଗୁଣ ଖୋଲିବାକୁ ତାହାକୁ ପୁଣି ବାଛନ୍ତୁ। ଆପଣ ଧାଡ଼ି ଓ ସ୍ତମ୍ଭ ସଂଖ୍ୟା, ପ୍ରସ୍ଥ ଓ ଉଚ୍ଚତା, ସୀମାର ରଙ୍ଗ, ଲାଇନ୍‌ର ପ୍ରସ୍ଥ ଓ ଶୈଳୀ, ପୂରଣ ରଙ୍ଗ ଏବଂ ଜୁମ୍ ଅନୁସାରେ ରୂପ ବଦଳିବ କି ନାହିଁ ତାହା ସେଟ୍ କରିପାରିବେ। ସୀମା ଓ ପୂରଣର ରଙ୍ଗ ପାଇଁ [ରଙ୍ଗ ଚୟନକାରୀ](../../colors/) ବ୍ୟବହାର କରନ୍ତୁ। ସେହି ଉପକରଣରେ ତିଆରି କରୁଥିବା ସାରଣୀରେ ଏହି ସେଟିଂସ୍ ଲାଗୁ ହୁଏ।
 
-## Edit an existing table
+## ଏକ ଥିବା ସାରଣୀ ସମ୍ପାଦନା କରନ୍ତୁ
 
-- Select a cell with the Table tool. Drag across cells to select a range.
-- Open a cell's context menu to insert a row above or below it, insert a column before or after it, or delete its row or column. A table must retain at least one row and one column.
-- Open **Properties** from the context menu to change the selected cell's fill, borders, row height, or column width. Changes to row height and column width affect the corresponding row or column.
-- Select a border line to edit the full line. Select the same line again to target one border segment. Open **Properties** to change its color, width, or stroke style.
-- Drag an internal border to resize adjacent rows or columns.
+- ସାରଣୀ ଉପକରଣରେ ଗୋଟିଏ ସେଲ୍ ବାଛନ୍ତୁ। ଏକାଧିକ ସେଲ୍ ବାଛିବାକୁ ସେଗୁଡ଼ିକ ଉପରେ ଟାଣନ୍ତୁ।
+- ସେଲ୍‌ର ଉପରେ ବା ତଳେ ଧାଡ଼ି, ଆଗରେ ବା ପଛରେ ସ୍ତମ୍ଭ ଯୋଗ କରିବାକୁ କିମ୍ବା ତାହାର ଧାଡ଼ି ବା ସ୍ତମ୍ଭ ହଟାଇବାକୁ ସେଲ୍‌ର ପ୍ରସଙ୍ଗ ମେନୁ ଖୋଲନ୍ତୁ। ସାରଣୀରେ ଅତି କମ୍‌ରେ ଗୋଟିଏ ଧାଡ଼ି ଓ ଗୋଟିଏ ସ୍ତମ୍ଭ ରହିବା ଆବଶ୍ୟକ।
+- ଚୟନିତ ସେଲ୍‌ର ପୂରଣ, ସୀମା, ଧାଡ଼ିର ଉଚ୍ଚତା ବା ସ୍ତମ୍ଭର ପ୍ରସ୍ଥ ବଦଳାଇବାକୁ ପ୍ରସଙ୍ଗ ମେନୁରୁ **ଗୁଣ** ଖୋଲନ୍ତୁ। ଧାଡ଼ିର ଉଚ୍ଚତା ଓ ସ୍ତମ୍ଭର ପ୍ରସ୍ଥରେ ପରିବର୍ତ୍ତନ ସମ୍ପୃକ୍ତ ଧାଡ଼ି ବା ସ୍ତମ୍ଭରେ ଲାଗୁ ହୁଏ।
+- ସମ୍ପୂର୍ଣ୍ଣ ସୀମାରେଖା ସମ୍ପାଦନା କରିବାକୁ ତାହା ବାଛନ୍ତୁ। କେବଳ ଗୋଟିଏ ଖଣ୍ଡ ବାଛିବାକୁ ସେହି ରେଖାକୁ ପୁଣି ବାଛନ୍ତୁ। ଏହାର ରଙ୍ଗ, ପ୍ରସ୍ଥ ବା ଲାଇନ୍ ଶୈଳୀ ବଦଳାଇବାକୁ **ଗୁଣ** ଖୋଲନ୍ତୁ।
+- ପାଖାପାଖି ଧାଡ଼ି ବା ସ୍ତମ୍ଭର ଆକାର ବଦଳାଇବାକୁ ଭିତର ସୀମା ଟାଣନ୍ତୁ।
 
-To change the whole table, select the table element and use its properties to change the row and column counts, border, and fill. Use the [Select tool](../select/) for moving or arranging the table with other canvas elements.
+ସମ୍ପୂର୍ଣ୍ଣ ସାରଣୀ ବଦଳାଇବା ପାଇଁ ସାରଣୀ ଉପାଦାନ ବାଛି ଏହାର ଗୁଣରେ ଧାଡ଼ି ଓ ସ୍ତମ୍ଭ ସଂଖ୍ୟା, ସୀମା ଓ ପୂରଣ ବଦଳାନ୍ତୁ। ସାରଣୀକୁ ସରାଇବା କିମ୍ବା କ୍ୟାନଭାସ୍‌ର ଅନ୍ୟ ଉପାଦାନ ସହ ସଜାଇବା ପାଇଁ [ଚୟନ ଉପକରଣ](../select/) ବ୍ୟବହାର କରନ୍ତୁ।
 
-The Table tool creates a visual grid. It does not provide spreadsheet formulas or text editing inside cells; add [labels](../label/) separately if you need text over a table.
+ସାରଣୀ ଉପକରଣ ଏକ ଦୃଶ୍ୟମାନ ଗ୍ରିଡ୍ ତିଆରି କରେ। ଏଥିରେ ସ୍ପ୍ରେଡ୍‌ସିଟ୍ ସୂତ୍ର ବା ସେଲ୍ ଭିତରେ ପାଠ୍ୟ ସମ୍ପାଦନା ସୁବିଧା ନାହିଁ। ସାରଣୀ ଉପରେ ଲେଖା ଦରକାର ହେଲେ ଅଲଗା ଭାବେ [ଲେବଲ୍](../label/) ଯୋଗ କରନ୍ତୁ।
 
-## Configuration
+## ସେଟିଂସ୍
 
-These settings apply to new tables. Select an existing table to edit that element's properties.
+ଏହି ସେଟିଂସ୍ ନୂଆ ସାରଣୀରେ ଲାଗୁ ହୁଏ। ପୂର୍ବରୁ ଥିବା ସାରଣୀର ଗୁଣ ବଦଳାଇବାକୁ ତାହା ବାଛନ୍ତୁ।
 
-| Property    | Default               | ବିବରଣୀ                                                                                                                              |
-| ----------- | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Rows        | 3                     | Initial number of rows.                                                                                             |
-| Columns     | 3                     | Initial number of columns.                                                                                          |
-| ପ୍ରସ୍ଥ      | 0                     | Fixed table width; `0` uses the default width based on the columns.                                                 |
-| ଉଚ୍ଚତା      | 0                     | Fixed table height; `0` uses the default height based on the rows.                                                  |
-| Border      | Black, solid, width 1 | Color, width, and stroke style of table borders. Non-solid styles also expose dash and gap lengths. |
-| ପୂରଣ        | Transparent           | Table background color and alpha.                                                                                   |
-| ଜୁମ୍ ନିର୍ଭର | Off                   | Changes table creation size based on the zoom level.                                                                |
+| ଗୁଣ          | ଡିଫଲ୍ଟ               | ବିବରଣୀ                                                                                              |
+| ------------ | -------------------- | --------------------------------------------------------------------------------------------------- |
+| ଧାଡ଼ିଗୁଡ଼ିକ  | 3                    | ପ୍ରାରମ୍ଭିକ ଧାଡ଼ି ସଂଖ୍ୟା।                                                                            |
+| ସ୍ତମ୍ଭଗୁଡ଼ିକ | 3                    | ପ୍ରାରମ୍ଭିକ ସ୍ତମ୍ଭ ସଂଖ୍ୟା।                                                                           |
+| ପ୍ରସ୍ଥ       | 0                    | ସାରଣୀର ସ୍ଥିର ପ୍ରସ୍ଥ। `0` ଦେଲେ ସ୍ତମ୍ଭ ଅନୁସାରେ ଡିଫଲ୍ଟ ପ୍ରସ୍ଥ ବ୍ୟବହୃତ ହୁଏ।                             |
+| ଉଚ୍ଚତା       | 0                    | ସାରଣୀର ସ୍ଥିର ଉଚ୍ଚତା। `0` ଦେଲେ ଧାଡ଼ି ଅନୁସାରେ ଡିଫଲ୍ଟ ଉଚ୍ଚତା ବ୍ୟବହୃତ ହୁଏ।                              |
+| ସୀମା         | କଳା, ଅଖଣ୍ଡ, ପ୍ରସ୍ଥ 1 | ସାରଣୀ ସୀମାର ରଙ୍ଗ, ପ୍ରସ୍ଥ ଓ ଲାଇନ୍ ଶୈଳୀ। ଖଣ୍ଡିତ ରେଖା ଶୈଳୀରେ ଡ୍ୟାସ୍ ଓ ଫାଙ୍କର ଲମ୍ବ ମଧ୍ୟ ସେଟ୍ କରିପାରିବେ। |
+| ପୂରଣ         | ସ୍ୱଚ୍ଛ               | ସାରଣୀ ପୃଷ୍ଠଭୂମିର ରଙ୍ଗ ଓ ଆଲ୍‌ଫା।                                                                     |
+| ଜୁମ୍ ନିର୍ଭର  | ବନ୍ଦ                 | ଜୁମ୍ ସ୍ତର ଅନୁସାରେ ନୂଆ ସାରଣୀର ଆକାର ବଦଳାଏ।                                                            |

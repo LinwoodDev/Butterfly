@@ -1,297 +1,297 @@
 ---
-title: Importing from Microsoft OneNote
+title: Importálás a Microsoft OneNote-ból
 ---
 
 :::note
-This feature is only available in Butterfly 2.6.0-beta.1 and later.
+Ez a funkció csak a Butterfly 2.6.0-beta.1 és újabb verzióiban érhető el.
 :::
 
-Butterfly can convert Microsoft OneNote sections and packaged notebooks into
-Butterfly documents.
+A Butterfly képes a Microsoft OneNote szakaszait és csomagolt jegyzetfüzeteit
+Butterfly-dokumentumokká alakítani.
 
-## Supported file types
+## Támogatott fájltípusok
 
-Butterfly supports these OneNote formats:
+A Butterfly a következő OneNote-formátumokat támogatja:
 
-- `.one` — a single OneNote section
-- `.onepkg` — a packaged OneNote notebook containing multiple sections and
-  section groups
+- `.one` — egyetlen OneNote-szakasz
+- `.onepkg` — több szakaszt és
+  szakaszcsoportot tartalmazó csomagolt OneNote-jegyzetfüzet
 
-For transferring an entire notebook, `.onepkg` is usually the most convenient
-format. Use `.one` when you only want to transfer one section.
+Teljes jegyzetfüzet átviteléhez általában a `.onepkg` a legkényelmesebb
+formátum. Ha csak egyetlen szakaszt szeretne átvinni, használja a `.one` formátumot.
 
-Butterfly does not currently import loose `.onetoc2` files or a ZIP file
-downloaded from OneNote for the web directly.
+A Butterfly jelenleg nem importál közvetlenül önálló `.onetoc2` fájlokat vagy a
+webes OneNote-ból letöltött ZIP-fájlt.
 
 :::note
-Keep the original OneNote files until you have reviewed the imported document.
-Importing is a conversion, and some OneNote features cannot be represented
-exactly in Butterfly.
+Őrizze meg az eredeti OneNote-fájlokat, amíg át nem nézte az importált dokumentumot.
+Az importálás átalakítással jár, és a OneNote egyes funkciói nem adhatók vissza
+pontosan a Butterflyban.
 :::
 
-## Exporting from the OneNote desktop app
+## Exportálás az asztali OneNote alkalmazásból
 
-The instructions below apply to the OneNote desktop application on Windows,
-as included with Microsoft 365 and recent desktop versions of Microsoft
-Office.
+Az alábbi utasítások a Windows rendszerű asztali OneNote alkalmazásra vonatkoznak,
+amely a Microsoft 365 és a Microsoft
+Office újabb asztali verzióinak része.
 
-Before exporting, allow OneNote to finish synchronizing the notebook. This is
-especially important for notebooks stored in OneDrive or SharePoint.
+Exportálás előtt várja meg, amíg a OneNote befejezi a jegyzetfüzet szinkronizálását. Ez
+különösen fontos a OneDrive-on vagy a SharePointon tárolt jegyzetfüzeteknél.
 
-### Exporting an entire notebook
+### Teljes jegyzetfüzet exportálása
 
-1. Open the notebook in the OneNote desktop application.
-2. Select **File** in the upper-left corner.
-3. Select **Export**.
-4. Under **Export Current**, select **Notebook**.
-5. Under **Select Format**, select **OneNote Package (`*.onepkg`)**.
-6. Select **Export**.
-7. Choose a local folder and enter a name for the exported file.
-8. Select **Save**.
+1. Nyissa meg a jegyzetfüzetet az asztali OneNote alkalmazásban.
+2. Válassza a bal felső sarokban a **Fájl** menüt.
+3. Válassza ezt: **Exportálás**.
+4. Az **Aktuális elem exportálása** részben válassza a **Jegyzetfüzet** lehetőséget.
+5. A **Formátum kiválasztása** részben válassza a **OneNote-csomag (`*.onepkg`)** lehetőséget.
+6. Válassza ezt: **Exportálás**.
+7. Válasszon egy helyi mappát, és adjon nevet az exportált fájlnak.
+8. Válassza ezt: **Mentés**.
 
-You can now import the resulting `.onepkg` file into Butterfly.
+Az így létrejött `.onepkg` fájlt már importálhatja a Butterflyba.
 
-The package contains the notebook's sections and section groups. Butterfly
-uses this structure when naming and organizing the imported pages.
+A csomag tartalmazza a jegyzetfüzet szakaszait és szakaszcsoportjait. A Butterfly
+ezt a szerkezetet használja az importált oldalak elnevezéséhez és rendszerezéséhez.
 
 :::note
-The available formats can differ between OneNote versions. If **OneNote
-Package (`*.onepkg`)** is not shown, export the sections separately as `.one`
-files using the instructions below.
+Az elérhető formátumok a OneNote verziójától függően eltérhetnek. Ha a **OneNote-csomag
+(`*.onepkg`)** nem jelenik meg, exportálja a szakaszokat külön `.one`
+fájlokként az alábbiak szerint.
 :::
 
-### Exporting a single section
+### Egyetlen szakasz exportálása
 
-1. Open the notebook in the OneNote desktop application.
+1. Nyissa meg a jegyzetfüzetet az asztali OneNote alkalmazásban.
 
-2. Select the section that you want to export.
+2. Válassza ki az exportálni kívánt szakaszt.
 
-3. Select **File**.
+3. Válassza ezt: **Fájl**.
 
-4. Select **Export**.
+4. Válassza ezt: **Exportálás**.
 
-5. Under **Export Current**, select **Section**.
+5. Az **Aktuális elem exportálása** részben válassza a **Szakasz** lehetőséget.
 
-6. Under **Select Format**, select **OneNote Section (`*.one`)**.
+6. A **Formátum kiválasztása** részben válassza a **OneNote-szakasz (`*.one`)** lehetőséget.
 
-   Depending on your OneNote version, this option may be named
-   **OneNote 2010–2016 Section (`*.one`)**.
+   A OneNote verziójától függően a lehetőség neve
+   **OneNote 2010–2016-szakasz (`*.one`)** is lehet.
 
-7. Select **Export**.
+7. Válassza ezt: **Exportálás**.
 
-8. Choose a local folder and enter a name for the section.
+8. Válasszon egy helyi mappát, és adjon nevet a szakasznak.
 
-9. Select **Save**.
+9. Válassza ezt: **Mentés**.
 
-Repeat these steps for every section that you want to move to Butterfly.
+Ismételje meg ezeket a lépéseket minden olyan szakasznál, amelyet át szeretne vinni a Butterflyba.
 
-Exporting sections individually does not preserve the complete notebook
-hierarchy in one file. Each `.one` file is imported separately.
+A szakaszok egyenkénti exportálása nem őrzi meg egyetlen fájlban a jegyzetfüzet
+teljes hierarchiáját. Minden `.one` fájlt külön kell importálni.
 
-### Do not export as PDF for a OneNote import
+### OneNote-importáláshoz ne PDF-ként exportáljon
 
-The OneNote export screen also offers formats such as PDF and XPS. These
-formats contain a rendered copy of the pages rather than their original
-OneNote structure.
+A OneNote exportálási képernyőjén PDF és XPS formátumot is választhat. Ezek a
+formátumok az oldalak kirajzolt másolatát tartalmazzák, az eredeti
+OneNote-szerkezet nélkül.
 
-Choose `.one` or `.onepkg` when you want Butterfly to convert editable content
-such as text, handwriting, images, tables, and attachments.
+Ha szerkeszthető tartalmakat, például szöveget, kézírást, képeket, táblázatokat és mellékleteket
+szeretne átalakítani a Butterflyban, válassza a `.one` vagy a `.onepkg` formátumot.
 
-Use PDF import only when a visual, non-editable representation of the OneNote
-pages is sufficient.
+Csak akkor használjon PDF-importálást, ha elegendő a OneNote-oldalak
+nem szerkeszthető vizuális másolata.
 
-## Alternative: downloading a notebook from OneNote for the web
+## Másik lehetőség – Jegyzetfüzet letöltése a webes OneNote-ból
 
-Microsoft also provides a notebook download through OneNote for the web.
+A Microsoft a webes OneNote-ból is lehetővé teszi a jegyzetfüzetek letöltését.
 
-This method is currently limited to notebooks stored in a personal OneDrive
-account. It is not available for notebooks stored in a work or school
-OneDrive account or in SharePoint.
+Ez a módszer jelenleg csak személyes OneDrive-fiókban
+tárolt jegyzetfüzetekhez használható. Munkahelyi vagy iskolai
+OneDrive-fiókban, illetve SharePointon tárolt jegyzetfüzetekhez nem érhető el.
 
-1. Open OneNote for the web in a browser.
-2. Find the notebook in the notebook list.
-3. Right-click the notebook.
-4. Select **Export notebook**.
-5. Confirm the export.
-6. Wait for the notebook to be downloaded.
-7. Extract the downloaded ZIP archive.
+1. Nyissa meg a webes OneNote-ot egy böngészőben.
+2. Keresse meg a jegyzetfüzetet a jegyzetfüzetek listájában.
+3. Kattintson a jobb gombbal a jegyzetfüzetre.
+4. Válassza a **Jegyzetfüzet exportálása** lehetőséget.
+5. Erősítse meg az exportálást.
+6. Várja meg a jegyzetfüzet letöltését.
+7. Bontsa ki a letöltött ZIP-archívumot.
 
-The extracted notebook usually contains individual `.one` section files and
-an `.onetoc2` table-of-contents file.
+A kibontott jegyzetfüzet általában különálló `.one` szakaszfájlokat és
+egy `.onetoc2` tartalomjegyzékfájlt tartalmaz.
 
-Butterfly cannot currently import the downloaded ZIP archive or the
-`.onetoc2` file directly. Import the contained `.one` section files one at a
-time.
+A Butterfly jelenleg nem tudja közvetlenül importálni a letöltött ZIP-archívumot vagy az
+`.onetoc2` fájlt. A benne lévő `.one` szakaszfájlokat egyenként
+importálja.
 
-For a complete notebook import that preserves more of its hierarchy, prefer a
-`.onepkg` export from the Windows desktop application when that option is
-available.
+Ha teljes jegyzetfüzetet importálna, és a hierarchia minél nagyobb részét megőrizné, lehetőség szerint
+a Windows rendszerű asztali alkalmazásból exportáljon `.onepkg`
+formátumban.
 
-## Importing the file into Butterfly
+## A fájl importálása a Butterflyba
 
-1. Open Butterfly.
-2. Open an existing Butterfly document or create a new one.
-3. Open the **Add** dialog.
-4. Select **OneNote**.
-5. Choose the exported `.one` or `.onepkg` file.
-6. Wait while Butterfly reads and converts the file.
-7. Complete any dialogs concerning embedded XPS printouts.
-8. Review the imported pages.
+1. Nyissa meg a Butterfly alkalmazást.
+2. Nyisson meg egy meglévő Butterfly-dokumentumot, vagy hozzon létre egy újat.
+3. Nyissa meg a **Hozzáadás** párbeszédpanelt.
+4. Válassza ezt: **OneNote**.
+5. Válassza ki az exportált `.one` vagy `.onepkg` fájlt.
+6. Várja meg, amíg a Butterfly beolvassa és átalakítja a fájlt.
+7. Kövesse a beágyazott XPS-nyomatokkal kapcsolatos párbeszédpanelek utasításait.
+8. Ellenőrizze az importált oldalakat.
 
-A `.one` file imports one section. A `.onepkg` file can contain multiple
-sections and section groups.
+Egy `.one` fájlból egy szakasz importálható. Egy `.onepkg` fájl több
+szakaszt és szakaszcsoportot tartalmazhat.
 
-Butterfly creates a page for each supported OneNote page and attempts to
-preserve supported content, including:
+A Butterfly minden támogatott OneNote-oldalhoz létrehoz egy oldalt, és igyekszik
+megőrizni a támogatott tartalmakat, köztük a következőket:
 
-- Text and basic rich-text formatting
-- Handwriting and ink strokes
-- Images
-- Tables
-- Attached files
-- Printed document pages, when their XPS data can be converted to PDF
+- Szöveg és alapvető szövegformázás
+- Kézírás és tollvonások
+- Képek
+- Táblázatok
+- Csatolt fájlok
+- Nyomtatott dokumentumoldalak, ha az XPS-adataik PDF-fé alakíthatók
 
-Section and section-group names are used as part of the imported Butterfly
-page paths.
+Az importált Butterfly-oldalak elérési útja a szakaszok és szakaszcsoportok nevét
+is tartalmazza.
 
-## Import limitations
+## Az importálás korlátai
 
-OneNote and Butterfly use different document models. The importer therefore
-cannot guarantee a pixel-perfect or fully editable copy of every page.
+A OneNote és a Butterfly eltérő dokumentummodelleket használ. Az importáló ezért
+nem garantálhat minden oldalról képpontra pontos vagy teljesen szerkeszthető másolatot.
 
-After importing, check in particular:
+Importálás után különösen az alábbiakat ellenőrizze:
 
-- Text positioning and wrapping
-- Fonts that are not installed on the current device
-- Complex formatting
-- Tables and nested content
-- Equations and uncommon OneNote objects
-- Embedded files
-- Page backgrounds
-- Printed documents
-- Internal links between OneNote pages
-- Password-protected or encrypted sections
+- A szöveg helyzete és tördelése
+- Az aktuális eszközre nem telepített betűtípusok
+- Összetett formázás
+- Táblázatok és egymásba ágyazott tartalmak
+- Egyenletek és ritkán használt OneNote-objektumok
+- Beágyazott fájlok
+- Oldalhátterek
+- Nyomtatott dokumentumok
+- OneNote-oldalak közötti belső hivatkozások
+- Jelszóval védett vagy titkosított szakaszok
 
-Unsupported or unknown OneNote objects may be omitted. Parser warnings may
-also be stored with the imported document or page.
+A nem támogatott vagy ismeretlen OneNote-objektumok kimaradhatnak. Az elemző figyelmeztetései is
+mentésre kerülhetnek az importált dokumentummal vagy oldallal együtt.
 
-For large notebooks, importing can take some time. Notebooks containing many
-images, attachments, or printed documents also require more memory and disk
-space.
+A nagyméretű jegyzetfüzetek importálása eltarthat egy ideig. A sok
+képet, mellékletet vagy nyomtatott dokumentumot tartalmazó jegyzetfüzetek több memóriát és
+lemezterületet is igényelnek.
 
-## Printed documents and XPS files
+## Nyomtatott dokumentumok és XPS-fájlok
 
-OneNote may store inserted file printouts as XPS files. Butterfly displays
-these printouts as PDF elements, so the XPS data must first be converted to
-PDF.
+A OneNote a beszúrt fájlok nyomatait XPS-fájlokként tárolhatja. A Butterfly
+ezeket a nyomatokat PDF-elemekként jeleníti meg, ezért előbb PDF-fé kell alakítani
+az XPS-adatokat.
 
-### Automatic conversion
+### Automatikus átalakítás
 
-On native desktop platforms, Butterfly first tries to run the following
-command:
+Natív asztali platformokon a Butterfly először a következő parancsot próbálja
+futtatni:
 
 ```text
 xpstopdf
 ```
 
-Automatic conversion only works when `xpstopdf` is installed and available
-through the system's `PATH`.
+Az automatikus átalakítás csak akkor működik, ha az `xpstopdf` telepítve van, és elérhető
+a rendszer `PATH` változóján keresztül.
 
-When the command is missing or conversion fails, Butterfly opens the manual
-conversion workflow.
+Ha a parancs hiányzik vagy az átalakítás sikertelen, a Butterfly megnyitja a kézi
+átalakítás felületét.
 
-Automatic XPS conversion is unavailable in the web version of Butterfly.
+A Butterfly webes verziójában nem érhető el az automatikus XPS-átalakítás.
 
-### Manual conversion
+### Kézi átalakítás
 
-When Butterfly asks you to convert an XPS printout manually:
+Ha a Butterfly egy XPS-nyomat kézi átalakítását kéri:
 
-1. Select **Convert manually**.
-2. Select **Export XPS**.
-3. Save the exported `.xps` file somewhere you can find it.
-4. Convert the XPS file to PDF using an external application.
-5. Return to Butterfly.
-6. Select **Select converted PDF**.
-7. Select the corresponding PDF file.
+1. Válassza a **Kézi átalakítás** lehetőséget.
+2. Válassza az **XPS exportálása** lehetőséget.
+3. Mentse az exportált `.xps` fájlt könnyen megtalálható helyre.
+4. Külső alkalmazással alakítsa át az XPS-fájlt PDF-fé.
+5. Térjen vissza a Butterflyba.
+6. Válassza az **Átalakított PDF kiválasztása** lehetőséget.
+7. Válassza ki a megfelelő PDF-fájlt.
 
-Butterfly verifies that the selected file appears to be a valid PDF before
-continuing the import.
+Az importálás folytatása előtt a Butterfly ellenőrzi, hogy a kiválasztott fájl
+érvényes PDF-nek tűnik-e.
 
-Canceling the file picker returns to the conversion dialog and does not cancel
-the complete OneNote import.
+Ha megszakítja a fájlválasztást, visszatér az átalakítási párbeszédpanelhez, és a teljes
+OneNote-importálás nem szakad meg.
 
-You can also choose:
+Az alábbi lehetőségek közül is választhat:
 
-- **Skip this file** — omit only the current printout
-- **Skip all XPS files** — omit all remaining XPS printouts while importing
-  the rest of the notebook
-- **Export XPS again** — save another copy of the current XPS file
+- **Fájl kihagyása** — csak az aktuális nyomat kihagyása
+- **Összes XPS-fájl kihagyása** — az összes hátralévő XPS-nyomat kihagyása, a jegyzetfüzet
+  többi részének importálásával
+- **XPS ismételt exportálása** — az aktuális XPS-fájl újabb példányának mentése
 
-Skipping an XPS printout does not skip the OneNote page or cancel the remaining
-notebook import. Only the affected printed document is omitted.
+XPS-nyomat kihagyásakor a OneNote-oldal megmarad, és a jegyzetfüzet többi részének
+importálása folytatódik. Csak az érintett nyomtatott dokumentum marad ki.
 
-:::caution[MuPDF and OneNote XPS files]
-MuPDF cannot handle the XPS files produced or embedded by OneNote correctly.
+:::caution[MuPDF és OneNote XPS-fájlok]
+A MuPDF nem tudja megfelelően kezelni a OneNote által létrehozott vagy beágyazott XPS-fájlokat.
 
-Do not use MuPDF-based tools, including `mutool`, to convert these files.
-Use a different XPS-to-PDF converter.
+Ne használjon MuPDF-alapú eszközöket, például a `mutool` programot ezeknek a fájloknak az átalakításához.
+Válasszon másik XPS–PDF-átalakítót.
 :::
 
-When several OneNote printout pages refer to the same XPS document, Butterfly
-reuses the converted PDF instead of asking for the same conversion repeatedly.
+Ha több OneNote-nyomatoldal is ugyanarra az XPS-dokumentumra hivatkozik, a Butterfly
+újra felhasználja az átalakított PDF-et, így az átalakítást csak egyszer kell elvégeznie.
 
-## Troubleshooting
+## Hibaelhárítás
 
-### The OneNote option is missing in Butterfly
+### Hiányzik a OneNote lehetőség a Butterflyból
 
-Make sure you are using a Butterfly version that includes OneNote import
-support. The importer accepts files ending in `.one` and `.onepkg`.
+Győződjön meg róla, hogy a Butterfly olyan verzióját használja, amely
+támogatja a OneNote-importálást. Az importáló `.one` és `.onepkg` kiterjesztésű fájlokat fogad el.
 
-### OneNote does not offer a `.onepkg` format
+### A OneNote nem kínál `.onepkg` formátumot
 
-The available export formats depend on the OneNote edition and account
-configuration.
+Az elérhető exportformátumok a OneNote kiadásától és a fiók
+beállításaitól függenek.
 
-Export each section as a `.one` file instead. For personal OneDrive notebooks,
-you can also download the notebook through OneNote for the web, extract the
-archive, and import its `.one` files separately.
+Ilyenkor minden szakaszt külön `.one` fájlként exportáljon. Személyes OneDrive-jegyzetfüzetek esetén
+a webes OneNote-ból is letöltheti a jegyzetfüzetet, majd kibonthatja az
+archívumot, és külön-külön importálhatja a `.one` fájlokat.
 
-### Butterfly asks for `xpstopdf`
+### A Butterfly az `xpstopdf` programot kéri
 
-The notebook contains one or more printed documents stored as XPS.
+A jegyzetfüzet legalább egy XPS-ként tárolt nyomtatott dokumentumot tartalmaz.
 
-Install `xpstopdf` and ensure that it is available through `PATH`, or use the
-manual conversion workflow.
+Telepítse az `xpstopdf` programot, és ellenőrizze, hogy elérhető-e a `PATH` változón keresztül, vagy válassza a
+kézi átalakítást.
 
-### The converted PDF is rejected
+### Az alkalmazás elutasítja az átalakított PDF-et
 
-Make sure you selected the actual converted PDF rather than the original XPS
-file or a renamed file.
+Ellenőrizze, hogy valóban az átalakított PDF-et választotta-e ki, nem az eredeti XPS-fájlt
+vagy egy átnevezett fájlt.
 
-Changing a filename from `.xps` to `.pdf` does not convert the document.
+A kiterjesztés átírása `.xps` értékről `.pdf` értékre nem alakítja át a dokumentumot.
 
-### A printout is missing after import
+### Importálás után hiányzik egy nyomat
 
-The XPS conversion may have failed or the file may have been skipped. Import
-the notebook again and provide a converted PDF when Butterfly displays the
-conversion dialog.
+Lehet, hogy az XPS átalakítása sikertelen volt, vagy a fájl kimaradt. Importálja
+újra a jegyzetfüzetet, és adja meg az átalakított PDF-et, amikor a Butterfly megjeleníti az
+átalakítási párbeszédpanelt.
 
-### Some content is missing or formatted differently
+### Egyes tartalmak hiányoznak vagy más a formázásuk
 
-The object may not yet be supported by the OneNote parser or by Butterfly's
-document model. Keep the original OneNote notebook and compare it with the
-imported result.
+Előfordulhat, hogy a OneNote-elemző vagy a Butterfly
+dokumentummodellje még nem támogatja az adott objektumot. Őrizze meg az eredeti OneNote-jegyzetfüzetet, és hasonlítsa össze az
+importálás eredményével.
 
-## Acknowledgements
+## Köszönetnyilvánítás
 
-Butterfly's OneNote import uses Dart and Flutter bindings based on
-[onenote.rs](https://github.com/msiemens/onenote.rs), an open-source Microsoft
-OneNote file parser implemented in Rust.
+A Butterfly OneNote-importálója az
+[onenote.rs](https://github.com/msiemens/onenote.rs) nyílt forráskódú, Rustban írt Microsoft
+OneNote-fájlelemzőre épülő Dart- és Flutter-illesztéseket használ.
 
-Special thanks to Matthias Siemens and all contributors to `onenote.rs` for
-their work on understanding and implementing the OneNote file formats.
-Without their project, native OneNote file import in Butterfly would not be
-possible.
+Külön köszönet Matthias Siemensnek és az `onenote.rs` összes közreműködőjének a
+OneNote-fájlformátumok feltárásáért és megvalósításáért.
+A projektjük nélkül nem lenne lehetséges a OneNote-fájlok natív importálása a
+Butterflyban.
 
-`onenote.rs` is an independent open-source project and is not affiliated with
-or endorsed by Microsoft.
+Az `onenote.rs` független, nyílt forráskódú projekt, amely nem áll kapcsolatban
+a Microsofttal, és nem élvezi annak támogatását.

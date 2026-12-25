@@ -2,58 +2,58 @@
 title: Pengaturan
 ---
 
-Open **Settings** with the gear button on the Home view or from the Butterfly menu in a document. Use the search field to find a setting by name. Many settings pages also have a reset action for returning that section to its defaults.
+Buka **Pengaturan** melalui tombol roda gigi di Beranda atau dari menu Butterfly dalam dokumen. Gunakan kolom pencarian untuk menemukan pengaturan berdasarkan nama. Banyak halaman pengaturan juga menyediakan tindakan atur ulang untuk memulihkan nilai bawaan bagian tersebut.
 
-## General and Personalization
+## Umum dan Personalisasi
 
-**General** shows the current version and links to release notes, support, source code, and project information. **Personalization** controls the app's theme, design, language, interface density, high contrast mode, and the native title bar where available.
+**Umum** menampilkan versi saat ini dan tautan ke catatan rilis, dukungan, kode sumber, serta informasi proyek. **Personalisasi** mengatur tema, desain, bahasa, kepadatan antarmuka, mode kontras tinggi, serta bilah judul asli jika tersedia.
 
-Use **Copy system information** to copy the Butterfly version, available device and operating system details, and reported RAM. **Report a bug** lets you review these details and choose whether to include them in the GitHub form. The **Relevant log output** field includes system details, the current error and stack trace when available, and up to three warnings or errors from the last five minutes. Long entries are shortened. Remove private details from the preview before opening GitHub. The link sends the included details to Linwood and GitHub.
+Gunakan **Salin informasi sistem** untuk menyalin versi Butterfly, rincian perangkat dan sistem operasi yang tersedia, serta RAM yang dilaporkan. **Laporkan bug** memungkinkan Anda meninjau rincian ini dan memilih apakah akan menyertakannya dalam formulir GitHub. Kolom **Keluaran log yang relevan** memuat rincian sistem, kesalahan saat ini dan jejak tumpukan jika tersedia, serta hingga tiga peringatan atau kesalahan dari lima menit terakhir. Entri yang panjang dipersingkat. Hapus informasi pribadi dari pratinjau sebelum membuka GitHub. Tautan ini mengirimkan rincian yang disertakan ke Linwood dan GitHub.
 
 ## Perilaku
 
-Choose whether Butterfly saves automatically, saves after a delay, keeps a visible Save button, or requires manual saving. If you choose delayed autosave, set the delay here too. You can also choose what opens at startup and whether the app starts in full screen.
+Pilih apakah Butterfly menyimpan secara otomatis, menyimpan setelah jeda, tetap menampilkan tombol Simpan, atau mengharuskan penyimpanan manual. Jika memilih penyimpanan otomatis tertunda, atur juga lama penundaan di sini. Anda juga dapat memilih apa yang dibuka saat aplikasi dimulai dan apakah aplikasi dimulai dalam layar penuh.
 
-The **Document states** page under Behaviors controls which editor state Butterfly remembers between sessions. It can remember the current page, camera position, locks, selected tool, navigator, layers, and areas. These are view and editing preferences; they are separate from the document content itself.
+Halaman **Status dokumen** di bagian Perilaku menentukan status penyunting yang diingat Butterfly dari satu sesi ke sesi berikutnya. Butterfly dapat mengingat halaman saat ini, posisi kamera, kunci, alat terpilih, navigator, lapisan, dan area. Preferensi tampilan dan penyuntingan ini terpisah dari konten dokumen.
 
-**Automatic thumbnail framing** chooses how **Update thumbnail on close** captures the last active page. **Whole page content** is the default and fits all visible content into the thumbnail. Choose **Last viewport** to capture the view you left on screen. Automatic updates start enabled for newly created documents; manually capturing a thumbnail disables them for that document.
+**Pembingkaian gambar mini otomatis** menentukan cara **Perbarui gambar mini saat ditutup** mengambil gambar halaman yang terakhir aktif. **Seluruh isi halaman** adalah pilihan bawaan yang memuat semua konten yang terlihat ke dalam gambar mini. Pilih **Tampilan terakhir** untuk mengambil gambar tampilan yang terakhir terlihat di layar. Pembaruan otomatis aktif untuk dokumen baru. Mengambil gambar mini secara manual menonaktifkannya untuk dokumen tersebut.
 
-**Collaboration options** sets the default toolbar, page, area, cursor, and live preview behavior for new [collaboration sessions](../collaboration/#collaboration-options).
+**Opsi kolaborasi** mengatur perilaku bawaan bilah alat, halaman, area, kursor, dan pratinjau langsung untuk [sesi kolaborasi](../collaboration/#collaboration-options) baru.
 
-Other Behavior settings control canvas navigation, rendering, and how imported material is placed. For example, **Spread to pages** affects page based imports, while **Image scale** changes the size used for imported images.
+Pengaturan Perilaku lainnya mengontrol navigasi kanvas, render, dan penempatan materi yang diimpor. Misalnya, **Sebarkan ke halaman** memengaruhi impor berbasis halaman, sedangkan **Skala gambar** mengubah ukuran gambar yang diimpor.
 
-### Image cache size
+### Ukuran tembolok gambar
 
-**Settings → Behaviors → Image cache size** limits how much memory Butterfly uses to cache images **per open document**. A larger cache can make scrolling through image-heavy notes smoother.
+**Pengaturan → Perilaku → Ukuran tembolok gambar** membatasi memori yang digunakan Butterfly untuk menyimpan tembolok gambar **per dokumen yang terbuka**. Tembolok yang lebih besar dapat memperlancar pengguliran catatan yang memuat banyak gambar.
 
-By default, **Automatic** chooses a limit based on the RAM your device reports. This can be slightly less than the advertised capacity.
+Secara bawaan, **Otomatis** memilih batas berdasarkan RAM yang dilaporkan perangkat. Nilai ini bisa sedikit lebih kecil daripada kapasitas yang diiklankan.
 
-| Typical device RAM | Reported RAM       | Automatic limit per document |
-| ------------------ | ------------------ | ---------------------------: |
-| 4 GB or less       | Below 5 GiB        |                      128 MiB |
-| 6 GB               | 5 to under 7 GiB   |                      192 MiB |
-| 8 GB               | 7 to under 10 GiB  |                      256 MiB |
-| 12 GB              | 10 to under 14 GiB |                      384 MiB |
-| 16 GB or more      | 14 GiB or more     |                      512 MiB |
+| RAM perangkat pada umumnya | RAM yang dilaporkan          | Batas otomatis per dokumen |
+| -------------------------- | ---------------------------- | -------------------------: |
+| 4 GB atau kurang           | Di bawah 5 GiB               |                    128 MiB |
+| 6 GB                       | 5 hingga kurang dari 7 GiB   |                    192 MiB |
+| 8 GB                       | 7 hingga kurang dari 10 GiB  |                    256 MiB |
+| 12 GB                      | 10 hingga kurang dari 14 GiB |                    384 MiB |
+| 16 GB atau lebih           | 14 GiB atau lebih            |                    512 MiB |
 
-If Butterfly can't detect the device's RAM, it uses 128 MiB.
+Jika Butterfly tidak dapat mendeteksi RAM perangkat, batasnya adalah 128 MiB.
 
-To set your own limit, drag the slider or enter an exact value in MiB. **Extended range** lets you drag to higher values without changing the current selection. Choose **Automatic** to restore the recommended limit, then select **Save**.
+Untuk mengatur batas sendiri, seret penggeser atau masukkan nilai pasti dalam MiB. **Rentang diperluas** memungkinkan Anda menyeret penggeser ke nilai lebih tinggi tanpa mengubah pilihan saat ini. Pilih **Otomatis** untuk memulihkan batas yang disarankan, lalu pilih **Simpan**.
 
-## Inputs and View {#inputs-and-view}
+## Masukan dan Tampilan {#inputs-and-view}
 
-**Inputs** has separate Mouse, Touch, Keyboard, and Stylus pages. Assign tool activators and document actions, adjust input sensitivity, and use the pointer test to inspect input events. See [Shortcuts](../shortcuts/) and [Stylus support](../stylus-support/) for detailed controls.
+**Masukan** menyediakan halaman terpisah untuk Tetikus, Sentuh, Papan ketik, dan Pena digital. Tetapkan pengaktif alat dan tindakan dokumen, sesuaikan sensitivitas masukan, dan gunakan tes penunjuk untuk memeriksa peristiwa masukan. Lihat [Pintasan](../shortcuts/) dan [Dukungan pena digital](../stylus-support/) untuk rincian kontrol.
 
-**View** changes the layout of the editor: zoom controls, properties panel, toolbar position and size, navigation rail, and navigator previews. Its Home section controls file thumbnails and whether file extensions are shown. These settings affect the interface across documents; the [Utilities camera tab](../utilities/#camera) changes the view of the current document.
+**Tampilan** mengubah tata letak penyunting, termasuk kontrol zum, panel properti, posisi dan ukuran bilah alat, rel navigasi, serta pratinjau navigator. Bagian Beranda mengatur gambar mini berkas dan apakah ekstensi berkas ditampilkan. Pengaturan ini memengaruhi antarmuka semua dokumen, sedangkan [tab Kamera di Utilitas](../utilities/#camera) mengubah tampilan dokumen saat ini.
 
-**Camera controls** can be **Temporary on mobile** (the default), **Hidden**, **Temporary**, or **Always**. Temporary controls appear when you zoom or rotate and fade out after five seconds of inactivity. They stay visible while you interact with the controls or edit a value. Temporary on mobile keeps the controls always visible on larger screens. Choose their position, layout, and rotation display separately in View.
+**Kontrol kamera** dapat diatur ke **Sementara di perangkat seluler** (bawaan), **Tersembunyi**, **Sementara**, atau **Selalu**. Kontrol sementara muncul saat Anda mengubah zum atau memutar tampilan dan memudar setelah lima detik tanpa aktivitas. Kontrol tetap terlihat selama Anda menggunakannya atau menyunting nilai. Opsi Sementara di perangkat seluler menjaga kontrol selalu terlihat di layar yang lebih besar. Atur posisi, tata letak, dan tampilan rotasinya secara terpisah di Tampilan.
 
-## Data and Connections {#data-and-connections}
+## Data dan Koneksi {#data-and-connections}
 
-**Data** contains backup and data directory options, template and pack management, file export, and settings import, export, or reset. Before changing the data directory, see [Storage](../storage/#data-directory) for where Butterfly keeps documents and reusable assets.
+**Data** berisi opsi pencadangan dan direktori data, pengelolaan templat dan paket, ekspor berkas, serta impor, ekspor, atau pengaturan ulang konfigurasi. Sebelum mengubah direktori data, lihat [Penyimpanan](../storage/#data-directory) untuk mengetahui lokasi penyimpanan dokumen dan aset yang dapat digunakan kembali di Butterfly.
 
-**Connections** manages external storage on supported native platforms. Add a connection, choose the default connection, or open one to manage it. See [Remote storage](../storage/#remote) for the WebDAV setup steps and offline sync behavior. Connections are unavailable in the web app.
+**Koneksi** mengelola penyimpanan eksternal pada platform asli yang didukung. Tambahkan koneksi, pilih koneksi bawaan, atau buka koneksi untuk mengelolanya. Lihat [Penyimpanan jarak jauh](../storage/#remote) untuk langkah penyiapan WebDAV dan cara kerja sinkronisasi luring. Koneksi tidak tersedia di aplikasi web.
 
-## Experiments and Logs
+## Eksperimen dan Log
 
-**Experiments** contains optional features that may change, including [Collaboration](../collaboration/). **Logs** provides diagnostic information when you need to investigate a problem or report a bug.
+**Eksperimen** berisi fitur opsional yang masih dapat berubah, termasuk [Kolaborasi](../collaboration/). **Log** menyediakan informasi diagnostik saat Anda perlu menyelidiki masalah atau melaporkan bug.

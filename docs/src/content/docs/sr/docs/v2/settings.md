@@ -2,58 +2,58 @@
 title: Podešavanja
 ---
 
-Open **Settings** with the gear button on the Home view or from the Butterfly menu in a document. Use the search field to find a setting by name. Many settings pages also have a reset action for returning that section to its defaults.
+Otvorite **Podešavanja** dugmetom sa zupčanikom na početnom ekranu ili iz menija Butterfly u dokumentu. Koristite polje za pretragu da biste pronašli podešavanje po nazivu. Mnoge stranice podešavanja nude i radnju za vraćanje tog odeljka na podrazumevane vrednosti.
 
-## General and Personalization
+## Opšte i personalizacija
 
-**General** shows the current version and links to release notes, support, source code, and project information. **Personalization** controls the app's theme, design, language, interface density, high contrast mode, and the native title bar where available.
+Odeljak **Opšte** prikazuje trenutnu verziju i veze do beležaka o izdanjima, podrške, izvornog koda i informacija o projektu. **Personalizacija** obuhvata temu, dizajn, jezik, gustinu interfejsa, režim visokog kontrasta i sistemsku naslovnu traku tamo gde je dostupna.
 
-Use **Copy system information** to copy the Butterfly version, available device and operating system details, and reported RAM. **Report a bug** lets you review these details and choose whether to include them in the GitHub form. The **Relevant log output** field includes system details, the current error and stack trace when available, and up to three warnings or errors from the last five minutes. Long entries are shortened. Remove private details from the preview before opening GitHub. The link sends the included details to Linwood and GitHub.
+Izaberite **Kopiraj informacije o sistemu** da biste kopirali verziju aplikacije Butterfly, dostupne podatke o uređaju i operativnom sistemu i prijavljenu količinu RAM-a. Opcija **Prijavi grešku** omogućava vam da pregledate ove podatke i odlučite da li ćete ih uključiti u obrazac na GitHub-u. Polje **Relevantni ispis dnevnika** uključuje podatke o sistemu, trenutnu grešku i trag steka poziva kada su dostupni, kao i do tri upozorenja ili greške iz poslednjih pet minuta. Dugačke stavke se skraćuju. Uklonite privatne podatke iz pregleda pre otvaranja GitHub-a. Veza šalje uključene podatke servisima Linwood i GitHub.
 
-## Ponašanja
+## Ponašanje
 
-Choose whether Butterfly saves automatically, saves after a delay, keeps a visible Save button, or requires manual saving. If you choose delayed autosave, set the delay here too. You can also choose what opens at startup and whether the app starts in full screen.
+Izaberite da li Butterfly čuva automatski, čuva sa odlaganjem, zadržava vidljivo dugme Sačuvaj ili zahteva ručno čuvanje. Ako izaberete automatsko čuvanje sa odlaganjem, ovde podesite i trajanje odlaganja. Možete izabrati i šta se otvara pri pokretanju i da li se aplikacija pokreće preko celog ekrana.
 
-The **Document states** page under Behaviors controls which editor state Butterfly remembers between sessions. It can remember the current page, camera position, locks, selected tool, navigator, layers, and areas. These are view and editing preferences; they are separate from the document content itself.
+Stranica **Stanja dokumenta** u odeljku Ponašanje određuje koje delove stanja uređivača Butterfly pamti između sesija. Može pamtiti trenutnu stranicu, položaj kamere, zaključavanja, izabrani alat, navigator, slojeve i oblasti. To su postavke prikaza i uređivanja, odvojene od samog sadržaja dokumenta.
 
-**Automatic thumbnail framing** chooses how **Update thumbnail on close** captures the last active page. **Whole page content** is the default and fits all visible content into the thumbnail. Choose **Last viewport** to capture the view you left on screen. Automatic updates start enabled for newly created documents; manually capturing a thumbnail disables them for that document.
+**Automatsko kadriranje sličice** određuje kako opcija **Ažuriraj sličicu pri zatvaranju** snima poslednju aktivnu stranicu. Podrazumevana opcija **Ceo sadržaj stranice** uklapa sav vidljivi sadržaj u sličicu. Izaberite **Poslednji vidljivi deo** da biste snimili prikaz koji ste ostavili na ekranu. Automatsko ažuriranje je uključeno za nove dokumente. Ručno snimanje sličice isključuje ga za taj dokument.
 
-**Collaboration options** sets the default toolbar, page, area, cursor, and live preview behavior for new [collaboration sessions](../collaboration/#collaboration-options).
+**Opcije saradnje** određuju podrazumevano ponašanje trake sa alatima, stranice, oblasti, pokazivača i pregleda uživo u novim [sesijama saradnje](../collaboration/#collaboration-options).
 
-Other Behavior settings control canvas navigation, rendering, and how imported material is placed. For example, **Spread to pages** affects page based imports, while **Image scale** changes the size used for imported images.
+Ostala podešavanja ponašanja upravljaju kretanjem po platnu, iscrtavanjem i postavljanjem uvezenog sadržaja. Na primer, **Rasporedi po stranicama** utiče na uvoz po stranicama, dok **Razmera slike** menja veličinu uvezenih slika.
 
-### Image cache size
+### Veličina keša slika
 
-**Settings → Behaviors → Image cache size** limits how much memory Butterfly uses to cache images **per open document**. A larger cache can make scrolling through image-heavy notes smoother.
+Opcija **Podešavanja → Ponašanje → Veličina keša slika** ograničava količinu memorije koju Butterfly koristi za keširanje slika **po otvorenom dokumentu**. Veći keš može omogućiti tečnije pomeranje kroz beleške sa mnogo slika.
 
-By default, **Automatic** chooses a limit based on the RAM your device reports. This can be slightly less than the advertised capacity.
+Podrazumevana opcija **Automatski** bira ograničenje prema količini RAM-a koju prijavi uređaj. Ona može biti nešto manja od navedenog kapaciteta.
 
-| Typical device RAM | Reported RAM       | Automatic limit per document |
-| ------------------ | ------------------ | ---------------------------: |
-| 4 GB or less       | Below 5 GiB        |                      128 MiB |
-| 6 GB               | 5 to under 7 GiB   |                      192 MiB |
-| 8 GB               | 7 to under 10 GiB  |                      256 MiB |
-| 12 GB              | 10 to under 14 GiB |                      384 MiB |
-| 16 GB or more      | 14 GiB or more     |                      512 MiB |
+| Uobičajena RAM memorija uređaja | Prijavljena RAM memorija | Automatsko ograničenje po dokumentu |
+| ------------------------------- | ------------------------ | ----------------------------------: |
+| 4 GB ili manje                  | Manje od 5 GiB           |                             128 MiB |
+| 6 GB                            | Od 5 do manje od 7 GiB   |                             192 MiB |
+| 8 GB                            | Od 7 do manje od 10 GiB  |                             256 MiB |
+| 12 GB                           | Od 10 do manje od 14 GiB |                             384 MiB |
+| 16 GB ili više                  | 14 GiB ili više          |                             512 MiB |
 
-If Butterfly can't detect the device's RAM, it uses 128 MiB.
+Ako Butterfly ne može da utvrdi količinu RAM-a na uređaju, koristi 128 MiB.
 
-To set your own limit, drag the slider or enter an exact value in MiB. **Extended range** lets you drag to higher values without changing the current selection. Choose **Automatic** to restore the recommended limit, then select **Save**.
+Da biste postavili sopstveno ograničenje, prevucite klizač ili unesite tačnu vrednost u MiB. **Prošireni opseg** omogućava prevlačenje do većih vrednosti bez promene trenutnog izbora. Izaberite **Automatski** da biste vratili preporučeno ograničenje, a zatim **Sačuvaj**.
 
-## Inputs and View {#inputs-and-view}
+## Unosi i prikaz {#inputs-and-view}
 
-**Inputs** has separate Mouse, Touch, Keyboard, and Stylus pages. Assign tool activators and document actions, adjust input sensitivity, and use the pointer test to inspect input events. See [Shortcuts](../shortcuts/) and [Stylus support](../stylus-support/) for detailed controls.
+Odeljak **Unosi** ima zasebne stranice za miš, dodir, tastaturu i digitalnu olovku. Dodelite prečice za aktiviranje alata i radnje u dokumentu, prilagodite osetljivost unosa i proverite događaje unosa pomoću testa pokazivača. Za pojedinosti o kontrolama pogledajte [Prečice](../shortcuts/) i [Podršku za digitalnu olovku](../stylus-support/).
 
-**View** changes the layout of the editor: zoom controls, properties panel, toolbar position and size, navigation rail, and navigator previews. Its Home section controls file thumbnails and whether file extensions are shown. These settings affect the interface across documents; the [Utilities camera tab](../utilities/#camera) changes the view of the current document.
+**Prikaz** menja raspored uređivača, uključujući kontrole zumiranja, panel svojstava, položaj i veličinu trake sa alatima, navigacionu traku i preglede u navigatoru. U odeljku za početni ekran podešavate sličice datoteka i prikaz nastavaka datoteka. Ova podešavanja utiču na interfejs svih dokumenata, a [kartica Kamera u pomoćnim alatima](../utilities/#camera) menja prikaz trenutnog dokumenta.
 
-**Camera controls** can be **Temporary on mobile** (the default), **Hidden**, **Temporary**, or **Always**. Temporary controls appear when you zoom or rotate and fade out after five seconds of inactivity. They stay visible while you interact with the controls or edit a value. Temporary on mobile keeps the controls always visible on larger screens. Choose their position, layout, and rotation display separately in View.
+**Kontrole kamere** mogu se podesiti na **Privremeno na mobilnim uređajima** (podrazumevano), **Skriveno**, **Privremeno** ili **Uvek**. Privremene kontrole se pojavljuju pri zumiranju ili rotiranju i postepeno nestaju posle pet sekundi neaktivnosti. Ostaju vidljive dok ih koristite ili uređujete vrednost. Opcija Privremeno na mobilnim uređajima održava kontrole stalno vidljivim na većim ekranima. U odeljku Prikaz zasebno izaberite njihov položaj, raspored i prikaz rotacije.
 
-## Data and Connections {#data-and-connections}
+## Podaci i veze {#data-and-connections}
 
-**Data** contains backup and data directory options, template and pack management, file export, and settings import, export, or reset. Before changing the data directory, see [Storage](../storage/#data-directory) for where Butterfly keeps documents and reusable assets.
+Odeljak **Podaci** nudi opcije za rezervne kopije i direktorijum podataka, upravljanje šablonima i paketima, izvoz datoteka i uvoz, izvoz ili resetovanje podešavanja. Pre promene direktorijuma sa podacima, u odeljku [Skladište](../storage/#data-directory) proverite gde Butterfly čuva dokumente i resurse za višekratnu upotrebu.
 
-**Connections** manages external storage on supported native platforms. Add a connection, choose the default connection, or open one to manage it. See [Remote storage](../storage/#remote) for the WebDAV setup steps and offline sync behavior. Connections are unavailable in the web app.
+U odeljku **Veze** upravljate spoljnim skladištem na podržanim platformama sa instaliranom aplikacijom. Dodajte vezu, izaberite podrazumevanu vezu ili otvorite neku vezu da biste njome upravljali. Za korake podešavanja WebDAV-a i ponašanje sinhronizacije van mreže pogledajte [Udaljeno skladište](../storage/#remote). Veze nisu dostupne u veb aplikaciji.
 
-## Experiments and Logs
+## Eksperimenti i dnevnici
 
-**Experiments** contains optional features that may change, including [Collaboration](../collaboration/). **Logs** provides diagnostic information when you need to investigate a problem or report a bug.
+Odeljak **Eksperimenti** sadrži opcione funkcije koje se mogu menjati, uključujući [Saradnju](../collaboration/). **Dnevnici** pružaju dijagnostičke podatke kada treba da istražite problem ili prijavite grešku.

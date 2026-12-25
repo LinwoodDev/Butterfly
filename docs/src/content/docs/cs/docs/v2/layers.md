@@ -2,43 +2,34 @@
 title: Vrstvy
 ---
 
-Layers allow you to separate elements from each other and choose which layers are rendered on top of
-others.
+Vrstvy oddělují prvky a umožňují určit, které vrstvy se vykreslí nad ostatními.
 
-Layers are drawn from bottom to top, so the top layer will be shown above all other layers.
+Vrstvy se vykreslují zdola nahoru, takže nejvyšší vrstva překrývá ostatní.
 
-:::note\[Note]
+:::note
 
-Be aware that [Collections](../tools/collection) are not the same as layers. Collections are a
-lightweight way to group elements, but do not affect the order in which they are rendered.
+Pozor na rozdíl mezi [kolekcemi](../tools/collection) a vrstvami. Kolekce usnadňují seskupení prvků bez vlivu na pořadí vykreslování.
 
 :::
 
-## The Layers dialog
+## Dialog Vrstvy
 
-Open the layer dialog by clicking on the Butterfly button and selecting Layers, or by selecting the
-Layers icon in the Navigation Rail if it is enabled.
+Klikněte na Butterfly a vyberte Vrstvy nebo použijte ikonu vrstev na navigační liště, pokud je zapnutá.
 
-Zde můžete vidět všechny vrstvy v projektu. To create a new layer, use the Create button. To
-show or hide a layer, use the eye button. To reorder the layers, click and drag the handle on the
-right. You can also delete, rename, or duplicate a layer by right-clicking the layer or selecting
-the three dots.
+Zde můžete vidět všechny vrstvy v projektu. Novou vrstvu přidáte tlačítkem Vytvořit. Vrstva se zobrazí nebo skryje kliknutím na ikonu oka. Pořadí vrstev změníte přetažením úchytu vpravo. Kliknutím pravým tlačítkem na vrstvu nebo výběrem tří teček vrstvu odstraníte, přejmenujete nebo duplikujete.
 
-## Arrange {#arrange}
+## Uspořádat {#arrange}
 
-Within a layer you can set the rendering order by arranging the elements using
-the [context menu](../context_menu).
+Pořadí prvků ve vrstvě nastavíte přes [místní nabídku](../context_menu).
 
-|            Možnost | Popis                                                                             |
-| -----------------: | --------------------------------------------------------------------------------- |
-|     Posunout vpřed | Renders the selection on top of the first element in front of it. |
-|        Poslat zpět | Renders the selection under the first element behind it.          |
-| Přivést do popředí | Renders the selection in front of everything else.                |
-|        Poslat zpět | Renders the selection behind everything else.                     |
+|            Možnost | Popis                                                     |
+| -----------------: | --------------------------------------------------------- |
+|     Posunout vpřed | Přesune výběr o jednu pozici vpřed.       |
+|        Poslat zpět | Přesune výběr o jednu pozici vzad.        |
+| Přivést do popředí | Přesune výběr před všechny ostatní prvky. |
+|        Poslat zpět | Přesune výběr za všechny ostatní prvky.   |
 
-By default, elements within the same layer that were placed later are put in front of elements that
-were placed before them.
-This order stays consistent except when changed via the context menu.
+Ve stejné vrstvě se novější prvky standardně zobrazují před staršími.
+Pořadí zůstane stejné, dokud ho nezměníte v místní nabídce.
 
-For moved elements to be placed on top, enable `Bring moved elements to front` in the behaviors
-settings.
+Chcete-li přesouvané prvky zobrazit vpředu, zapněte v nastavení chování `Přenést přesunuté prvky dopředu`.

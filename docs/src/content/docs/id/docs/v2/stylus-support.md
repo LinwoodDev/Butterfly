@@ -1,42 +1,42 @@
 ---
-title: Stylus support
+title: Dukungan pena digital
 ---
 
-This page collects the current stylus-input behavior in Butterfly.
+Halaman ini merangkum cara kerja masukan pena digital di Butterfly saat ini.
 
-## Supported platforms
+## Platform yang didukung
 
-- **Android / mobile:** Stylus input works best and is the main supported path today.
-- **Desktop (Linux):** Stylus input is currently limited by Flutter input support.
-- **Web:** Often a good fallback when desktop stylus behavior is inconsistent.
+- **Android / seluler:** Masukan pena digital bekerja paling baik di sini dan dukungannya menjadi prioritas saat ini.
+- **Desktop (Linux):** Masukan pena digital saat ini dibatasi oleh dukungan masukan Flutter.
+- **Web:** Sering menjadi alternatif yang baik jika pena digital tidak bekerja secara konsisten di desktop.
 
-## Stylus-related settings
+## Pengaturan pena digital
 
-You can find stylus-related options in **Settings → Input → Stylus**:
+Opsi pena digital berikut tersedia di **Pengaturan → Masukan → Pena digital**.
 
-See [Settings](../settings/#inputs-and-view) for the other input and view controls.
+Lihat [Pengaturan](../settings/#inputs-and-view) untuk kontrol masukan dan tampilan lainnya.
 
-- **Stylus-only input** (changed in 2.5): helps avoid accidental finger/touch drawing when using a stylus.
-- **Stylus-only toggle on stylus detection:** when a stylus is detected, a quick Stylus-only toggle is activated; you can still disable it in **Settings → Input → Stylus**.
-- **Ignore pressure:** useful when pressure data is unreliable. This is set to help with cases where Firefox reports incorrect pressure on first input.
-- **Input test:** lets you verify what pointer/stylus events your device is currently reporting.
+- **Hanya pena digital** (berubah pada versi 2.5) membantu mencegah coretan tidak disengaja akibat sentuhan jari saat menggunakan pena digital.
+- **Sakelar khusus pena saat pena digital terdeteksi:** Saat pena digital terdeteksi, sakelar cepat untuk mode Hanya pena digital diaktifkan. Anda tetap dapat menonaktifkannya di **Pengaturan → Masukan → Pena digital**.
+- **Abaikan tekanan:** Berguna saat data tekanan tidak dapat diandalkan. Pengaturan ini membantu mengatasi kesalahan pelaporan tekanan oleh Firefox pada masukan pertama.
+- **Tes masukan:** Memungkinkan Anda memeriksa peristiwa penunjuk atau pena digital yang sedang dilaporkan perangkat.
 
-## Stylus shortcuts and pointer test
+## Pintasan pena digital dan tes penunjuk
 
-Butterfly supports stylus shortcuts (button mappings can vary by device/OS). If shortcuts do not behave as expected, open **Input test** first and check button values:
+Butterfly mendukung pintasan pena digital. Pemetaan tombol bisa berbeda menurut perangkat atau sistem operasi. Jika pintasan tidak berfungsi sesuai harapan, buka **Tes masukan** terlebih dahulu dan periksa nilai tombol berikut.
 
-You can assign the buttons to [tool activators and document actions](../shortcuts/#tool-activators).
+Anda dapat menghubungkan tombol ke [pengaktif alat dan tindakan dokumen](../shortcuts/#tool-activators).
 
-- **Primary button** commonly appears as `10` (`2`)
-- **Secondary button** commonly appears as `100` (`4`) or `100000` (`32`)
+- **Tombol utama** biasanya muncul sebagai `10` (`2`)
+- **Tombol sekunder** biasanya muncul sebagai `100` (`4`) atau `100000` (`32`)
 
-These values are bit mappings from pointer button flags.
+Nilai ini merupakan pemetaan bit dari penanda tombol penunjuk.
 
-## Known framework limitations
+## Keterbatasan kerangka kerja yang diketahui
 
-Some stylus issues come from Flutter input handling rather than Butterfly directly.
+Sebagian masalah pena digital bersumber dari penanganan masukan Flutter dan bukan langsung dari Butterfly.
 
-- Android S-Pen tracking issue: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846)
-- Linux stylus issue: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
+- Laporan masalah S Pen di Android: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846)
+- Masalah pena digital di Linux: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
 
-If your setup is affected, please still report it in Butterfly issues with your platform, device model, and app version.
+Jika Anda mengalaminya, harap tetap laporkan di pelacak masalah Butterfly dengan menyertakan platform, model perangkat, dan versi aplikasi.

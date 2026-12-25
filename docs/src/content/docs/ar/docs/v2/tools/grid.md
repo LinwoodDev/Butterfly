@@ -1,27 +1,27 @@
 ---
-title: Grid tool
+title: الشبكة
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 أداة قابلة للتبديل]
 
-This is a special tool.
-It can't be selected and will run the action immediately when you click on it.
+هذه أداة خاصة.
+لا يمكن تحديدها، فهي تنفّذ الإجراء فور النقر عليها.
 
 :::
 
-With this tool you can show a grid over the canvas.
-Inputs get snapped to the grid.
+تتيح لك هذه الأداة عرض شبكة فوق اللوحة.
+تتم محاذاة الإدخال مع الشبكة تلقائيًا.
 
-The grid is a canvas aid. To draw straight lines at a chosen angle, use the [Ruler tool](../ruler/). To make a grid part of the page itself, configure a [pattern background](../../background/#pattern-layers).
+الشبكة أداة مساعدة للرسم على اللوحة. لرسم خطوط مستقيمة بزاوية محددة، استخدم [المسطرة](../ruler/). لجعل الشبكة جزءًا من الصفحة، اضبط [خلفية بنمط](../../background/#pattern-layers).
 
 ## الإعدادات
 
-|         الممتلكات |          الافتراضي          | الوصف                                                                                                  |
-| ----------------: | :-------------------------: | :----------------------------------------------------------------------------------------------------- |
-|             الحجم | (20, 20) | The size of the grid cells on the x and y axis.                                        |
-|            Offset |  (0, 0)  | The offset of the grid on the x and y axis.                                            |
-|             اللون |             أسود            | The color of the grid.                                                                 |
-|          الشفافية |             255             | The opacity of the grid lines.                                                         |
-|          عرض الخط |              1              | The width of the grid lines.                                                           |
-| يتغير حسب التكبير |             خاطئ            | Changes the grid cell spacing and snapping behavior relative to the zoom level.        |
-|  يعتمد على الموقع |             خاطئ            | Makes the grid depend on the canvas position instead of staying fixed on the viewport. |
+|           الخاصية |          الافتراضي          | الوصف                                                                          |
+| ----------------: | :-------------------------: | :----------------------------------------------------------------------------- |
+|             الحجم | (20, 20) | حجم خلايا الشبكة على المحورين الأفقي والرأسي.                  |
+|             إزاحة |  (0, 0)  | إزاحة الشبكة على المحورين الأفقي والرأسي.                      |
+|             اللون |             أسود            | لون الشبكة.                                                    |
+|          الشفافية |             255             | عتامة خطوط الشبكة.                                             |
+|          عرض الخط |              1              | عرض خطوط الشبكة.                                               |
+| يتغير حسب التكبير |            false            | يضبط المسافة بين خطوط الشبكة والمحاذاة معها حسب مستوى التكبير. |
+|  يعتمد على الموقع |            false            | تتحرك الشبكة مع اللوحة بدلًا من ثباتها في إطار العرض.          |

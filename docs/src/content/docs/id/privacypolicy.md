@@ -1,71 +1,71 @@
 ---
-title: Privacy Policy
+title: Kebijakan privasi
 tableOfContents: false
 ---
 
-This is the privacy policy of the app. Please read it carefully.
-Click [here](https://go.linwood.dev/privacypolicy) to read the privacy policy of the website.
+Berikut kebijakan privasi aplikasi ini. Harap baca dengan saksama.
+Klik [di sini](https://go.linwood.dev/privacypolicy) untuk membaca kebijakan privasi situs web.
 
-CodeDoctor built the Butterfly app as an Open Source app. This SERVICE is provided by CodeDoctor at no cost and is intended for use as is.
+CodeDoctor mengembangkan Butterfly sebagai aplikasi sumber terbuka. CodeDoctor menyediakan layanan ini secara gratis untuk digunakan sebagaimana adanya.
 
-This page is used to inform visitors regarding my policies with the collection, use, and disclosure of Personal Information if anyone decided to use my Service.
+Halaman ini menjelaskan kepada pengunjung kebijakan saya mengenai pengumpulan, penggunaan, dan pengungkapan informasi pribadi apabila mereka memilih menggunakan layanan saya.
 
-If you choose to use my Service, then you agree to the collection and use of information in relation to this policy. The Personal Information that I collect is used for providing and improving the
-Service. I will not use or share your information with anyone except as described in this Privacy Policy.
+Jika Anda memilih menggunakan layanan saya, Anda menyetujui pengumpulan dan penggunaan informasi sesuai dengan kebijakan ini. Informasi pribadi yang saya kumpulkan digunakan untuk menyediakan dan meningkatkan
+layanan. Saya tidak akan menggunakan atau membagikan informasi Anda kepada siapa pun kecuali sebagaimana dijelaskan dalam Kebijakan Privasi ini.
 
-The terms used in this Privacy Policy have the same meanings as in our Terms and Conditions, which is accessible at Butterfly unless otherwise defined in this Privacy Policy.
+Kecuali ditentukan lain dalam Kebijakan Privasi ini, istilah yang digunakan di sini memiliki arti yang sama seperti dalam Syarat dan Ketentuan yang dapat diakses melalui Butterfly.
 
-**Information Collection and Use**
+**Pengumpulan dan penggunaan informasi**
 
-For a better experience, while using our Service, I may require you to provide us with certain personally identifiable information. The information that I request will be retained on your device and
-is not collected by me in any way.
+Untuk memberikan pengalaman yang lebih baik saat menggunakan layanan kami, saya mungkin meminta Anda memberikan informasi tertentu yang dapat mengidentifikasi diri Anda. Informasi yang saya minta akan disimpan di perangkat Anda dan
+tidak saya kumpulkan dengan cara apa pun.
 
-The app does use third party services that may collect information used to identify you.
+Aplikasi ini menggunakan layanan pihak ketiga yang mungkin mengumpulkan informasi untuk mengidentifikasi Anda.
 
-Link to privacy policy of third party service providers used by the app
+Tautan ke kebijakan privasi penyedia layanan pihak ketiga yang digunakan aplikasi
 
 - [Google Play Services](https://www.google.com/policies/privacy/)
 
-**Cookies**
+**Kuki**
 
-Cookies are files with a small amount of data that are commonly used as anonymous unique identifiers. These are sent to your browser from the websites that you visit and are stored on your device's
-internal memory.
+Kuki adalah berkas berisi sejumlah kecil data yang biasanya digunakan sebagai pengenal unik anonim. Situs web yang Anda kunjungi mengirimkannya ke peramban Anda dan kuki disimpan di
+memori internal perangkat.
 
-This Service does not use these “cookies” explicitly. However, the app may use third party code and libraries that use “cookies” to collect information and improve their services. You have the option
-to either accept or refuse these cookies and know when a cookie is being sent to your device. If you choose to refuse our cookies, you may not be able to use some portions of this Service.
+Layanan ini tidak secara eksplisit menggunakan kuki. Namun, aplikasi dapat menggunakan kode dan pustaka pihak ketiga yang menggunakan kuki untuk mengumpulkan informasi dan meningkatkan layanan mereka. Anda dapat memilih
+untuk menerima atau menolak kuki ini dan mengetahui saat kuki dikirim ke perangkat Anda. Jika menolak kuki kami, Anda mungkin tidak dapat menggunakan sebagian layanan ini.
 
-**Service Providers**
+**Penyedia layanan**
 
-I may employ third-party companies and individuals due to the following reasons:
+Saya dapat menggunakan jasa perusahaan dan individu pihak ketiga untuk tujuan berikut.
 
-- To facilitate our Service;
-- To provide the Service on our behalf;
-- To perform Service-related services; or
-- To assist us in analyzing how our Service is used.
+- Memperlancar penyelenggaraan layanan kami
+- Menyediakan layanan atas nama kami
+- Melaksanakan pekerjaan terkait layanan atau
+- Membantu kami menganalisis penggunaan layanan
 
-I want to inform users of this Service that these third parties have access to your Personal Information. The reason is to perform the tasks assigned to them on our behalf. However, they are obligated
-not to disclose or use the information for any other purpose.
+Saya ingin memberi tahu pengguna layanan ini bahwa pihak ketiga tersebut memiliki akses ke informasi pribadi Anda. Akses ini diperlukan untuk melaksanakan tugas yang kami berikan atas nama kami. Namun, mereka berkewajiban
+untuk tidak mengungkapkan atau menggunakan informasi tersebut untuk tujuan lain.
 
-**Security**
+**Keamanan**
 
-I value your trust in providing us your Personal Information, thus we are striving to use commercially acceptable means of protecting it. But remember that no method of transmission over the internet,
-or method of electronic storage is 100% secure and reliable, and I cannot guarantee its absolute security.
+Saya menghargai kepercayaan Anda dalam memberikan informasi pribadi kepada kami. Karena itu, kami berupaya melindunginya dengan cara yang sesuai dengan standar komersial. Namun, tidak ada metode pengiriman melalui internet
+atau penyimpanan elektronik yang sepenuhnya aman dan andal. Saya tidak dapat menjamin keamanan mutlak informasi tersebut.
 
-**Links to Other Sites**
+**Tautan ke situs lain**
 
-This Service may contain links to other sites. If you click on a third-party link, you will be directed to that site. Note that these external sites are not operated by me. Therefore, I strongly
-advise you to review the Privacy Policy of these websites. I have no control over and assume no responsibility for the content, privacy policies, or practices of any third-party sites or services.
+Layanan ini mungkin memuat tautan ke situs lain. Jika mengeklik tautan pihak ketiga, Anda akan diarahkan ke situs tersebut. Perlu diketahui bahwa situs eksternal tersebut tidak saya kelola. Karena itu, saya sangat
+menyarankan Anda meninjau kebijakan privasi situs-situs tersebut. Saya tidak memiliki kendali dan tidak bertanggung jawab atas konten, kebijakan privasi, atau praktik situs maupun layanan pihak ketiga.
 
-**Changes to This Privacy Policy**
+**Perubahan Kebijakan Privasi ini**
 
-I may update our Privacy Policy from time to time. Thus, you are advised to review this page periodically for any changes. I will notify you of any changes by posting the new Privacy Policy on this
-page.
+Saya dapat memperbarui Kebijakan Privasi kami dari waktu ke waktu. Karena itu, sebaiknya tinjau halaman ini secara berkala untuk mengetahui jika ada perubahan. Saya akan memberitahukan setiap perubahan dengan memublikasikan Kebijakan Privasi yang baru di
+halaman ini.
 
-This policy is effective as of 2021-02-07
+Kebijakan ini berlaku sejak 7 Februari 2021.
 
-**Contact Us**
+**Hubungi kami**
 
-If you have any questions or suggestions about my Privacy Policy, do not hesitate to contact me at contact@linwood.dev.
+Jika ada pertanyaan atau saran mengenai Kebijakan Privasi saya, silakan hubungi saya di contact@linwood.dev.
 
-This privacy policy page was created at [privacypolicytemplate.net](https://privacypolicytemplate.net) and modified/generated
-by [App Privacy Policy Generator](https://app-privacy-policy-generator.nisrulz.com/)
+Halaman kebijakan privasi ini dibuat di [privacypolicytemplate.net](https://privacypolicytemplate.net) dan diubah atau dihasilkan
+oleh [App Privacy Policy Generator](https://app-privacy-policy-generator.nisrulz.com/).

@@ -1,14 +1,14 @@
 ---
-title: Eye dropper tool
+title: เครื่องมือดูดสี
 ---
 
-:::note[⚡ Action tool]
+:::note[⚡ เครื่องมือดำเนินการ]
 
-This is a special action tool.
-It can't be selected permanently and will run the action immediately when you click on it.
+นี่เป็นเครื่องมือพิเศษสำหรับสั่งให้ดำเนินการ
+คุณเลือกเครื่องมือนี้ค้างไว้ไม่ได้ ระบบจะดำเนินการทันทีที่คลิก
 
 :::
 
-When clicking on this tool you can find the color of the part you clicked on. The color will be copied to the clipboard. You can also choose colors directly with the [color picker](../../colors/).
+ใช้เครื่องมือนี้คลิกตำแหน่งที่ต้องการเพื่อดูสีของจุดนั้น ระบบจะคัดลอกสีไปยังคลิปบอร์ด คุณยังเลือกสีได้โดยตรงด้วย[ตัวเลือกสี](../../colors/)
 
-If used as a [temporary tool](../#temporary-tools), the color will be applied to the primary selected tool.
+หากใช้เป็น[เครื่องมือชั่วคราว](../#temporary-tools) สีที่เลือกจะถูกนำไปใช้กับเครื่องมือหลักที่เลือกไว้

@@ -1,74 +1,80 @@
 ---
-title: Label tool
+title: Інструмент «Мітка»
 ---
 
-With this tool you can add text, Markdown, or mathematical formulas into the infinite canvas.
+Цим інструментом можна додавати на нескінченне полотно текст, Markdown або математичні формули.
 
-## Modes
+## Режими
 
-The label tool can be used in different modes:
+Інструмент «Мітка» має кілька режимів:
 
-|     Mode | Опис                                            |
-| -------: | :---------------------------------------------- |
-|    Текст | Adds plain text labels.         |
-| Markdown | Adds formatted Markdown labels. |
+|    Режим | Опис                                                  |
+| -------: | :---------------------------------------------------- |
+|    Текст | Додає мітки з форматованим текстом.   |
+| Markdown | Додає мітки з форматуванням Markdown. |
 
-## Mathematics
+## Гарячі клавіші
 
-You can write mathematical formulas instead of drawing them by using the text label tool.
+Натисніть `Ctrl+B` для жирного шрифту, `Ctrl+I` для курсиву та `Ctrl+Shift+X` для закреслення.
+У режимі «Текст» натисніть `Ctrl+U` для підкреслення. Про вирівнювання, Markdown і зміну прив’язок читайте в розділі
+[Гарячі клавіші для міток](../../shortcuts/#editing-a-label).
 
-The text label tool supports **LaTeX** for defining mathematical formulas.
+## Математика
 
-## What is LaTeX?
+За допомогою інструмента текстових міток можна вводити математичні формули замість малювання від руки.
 
-LaTeX is a markup language that has many features. You can use it to **write** mathematical formulas in Butterfly.
+Інструмент текстових міток підтримує **LaTeX** для запису математичних формул.
 
-### Why should I write math equations when I can draw them?
+## Що таке LaTeX?
 
-It is up to you, but sometimes a properly formatted mathematical expression is preferred over handwriting.
+LaTeX — мова розмітки з багатьма можливостями. З її допомогою в Butterfly можна **записувати** математичні формули.
 
-## How do I apply LaTeX?
+### Навіщо вводити рівняння, якщо можна їх намалювати?
 
-To apply LaTeX to the text you have written, select the text and then press the math symbol in the toolbar.
+Вирішувати вам, але іноді гарно відформатований математичний вираз зручніший за рукописний.
 
-You need to follow LaTeX syntax for this to work.
+## Як застосувати LaTeX?
 
-## LaTeX syntax
+Щоб застосувати LaTeX до введеного тексту, виділіть його й натисніть математичний символ на панелі інструментів.
 
-To start using LaTeX, you need to know its syntax.
+Для цього потрібно дотримуватися синтаксису LaTeX.
 
-A backslash (`\`) must precede any LaTeX command to indicate it is a command.
+## Синтаксис LaTeX
 
-An example command is `\int_{7}^{6}`, which is used to show the integral symbol:
+Щоб почати працювати з LaTeX, потрібно знати його синтаксис.
+
+Кожна команда LaTeX починається зі зворотної скісної риски (`\`), яка позначає команду.
+
+Наприклад, команда `\int_{7}^{6}` відображає знак інтеграла:
 
 $$
 \int_{7}^{6}
 $$
 
-### Useful commands
+### Корисні команди
 
-| Command                                      | Опис                                                                             | Example                                                             | Example command                           |
-| -------------------------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ----------------------------------------- |
-| `\sqrt[n]{arg}`                             | Square root symbol, or nth root                                                  | $\sqrt[3]{x+1}$ | `\sqrt[3]{x+1}`                          |
-| `\frac{num}{den}`                           | Fraction with numerator and denominator                                          | $\frac{a+1}{b-1}$                                                   | `\frac{a+1}{b-1}`                        |
-| `\stackrel{a}{b}`                           | Places something (`a`) above another (`b`) | $\stackrel{!}{=}$                                                   | `\stackrel{!}{=}`                        |
-| `\left<delimiter>` and `\right<delimiter>` | Scaling delimiters. `\left` must be paired with a `\right`     | $\left( \frac{x}{2} \right)$                     | `\left( \frac{x}{2} \right)`           |
-| `\sum_{lower}^{upper}`                      | Summation symbol with limits                                                     | $\sum_{i=1}^{n} i$                             | `\sum_{i=1}^{n} i`                       |
-| `\mid`                                      | Vertical bar as relation, such as “divides” or conditional                       | $a\mid b$                                                           | `a\mid b`                                |
-| `\prod_{lower}^{upper}`                     | Product symbol with limits                                                       | $\prod_{k=1}^{m} k$                            | `\prod_{k=1}^{m} k`                      |
-| `\int_{a}^{b}`                              | Integral with limits                                                             | $\int_{0}^{1} x^2\,dx$                        | `\int_{0}^{1} x^2\,dx`                  |
-| `\langle` and `\rangle`                    | Angle brackets for inner products or tuples                                      | $\langle v,w\rangle$                                                | `\langle v,w\rangle`                    |
-| `\in` and `\notin`                         | Set membership or not membership                                                 | $x\in A$, $y\notin B$                                               | `x\in A`, `y\notin B`                   |
-| `\forall` and `\exists`                    | Universal or existential quantifiers                                             | $\forall x\in\mathbb{R},\ \exists y$                                | `\forall x\in\mathbb{R},\ \exists y` |
-| `\to`                                       | Right arrow for functions or limits                                              | $f:A\to B$, $x_n\to x$         | `f:A\to B`, `x_n\to x`                  |
+| Команда                                     | Опис                                                                                              | Приклад                                                             | Приклад команди                           |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ----------------------------------------- |
+| `\sqrt[n]{arg}`                            | Знак квадратного кореня або кореня n-го степеня                                                   | $\sqrt[3]{x+1}$ | `\sqrt[3]{x+1}`                          |
+| `\frac{num}{den}`                          | Дріб із чисельником і знаменником                                                                 | $\frac{a+1}{b-1}$                                                   | `\frac{a+1}{b-1}`                        |
+| `\stackrel{a}{b}`                          | Розміщує один елемент (`a`) над іншим (`b`)                 | $\stackrel{!}{=}$                                                   | `\stackrel{!}{=}`                        |
+| `\left<delimiter>` та `\right<delimiter>` | Роздільники зі змінним розміром. `\left` слід використовувати в парі з `\right` | $\left( \frac{x}{2} \right)$                     | `\left( \frac{x}{2} \right)`           |
+| `\sum_{lower}^{upper}`                     | Знак суми з межами                                                                                | $\sum_{i=1}^{n} i$                             | `\sum_{i=1}^{n} i`                       |
+| `\mid`                                     | Вертикальна риска як знак відношення, наприклад подільності або умови                             | $a\mid b$                                                           | `a\mid b`                                |
+| `\prod_{lower}^{upper}`                    | Знак добутку з межами                                                                             | $\prod_{k=1}^{m} k$                            | `\prod_{k=1}^{m} k`                      |
+| `\int_{a}^{b}`                             | Інтеграл із межами                                                                                | $\int_{0}^{1} x^2\,dx$                        | `\int_{0}^{1} x^2\,dx`                  |
+| `\langle` та `\rangle`                    | Кутові дужки для скалярних добутків або кортежів                                                  | $\langle v,w\rangle$                                                | `\langle v,w\rangle`                    |
+| `\in` та `\notin`                         | Належність або неналежність до множини                                                            | $x\in A$, $y\notin B$                                               | `x\in A`, `y\notin B`                   |
+| `\forall` та `\exists`                    | Квантори загальності або існування                                                                | $\forall x\in\mathbb{R},\ \exists y$                                | `\forall x\in\mathbb{R},\ \exists y` |
+| `\to`                                      | Стрілка праворуч для функцій або границь                                                          | $f:A\to B$, $x_n\to x$         | `f:A\to B`, `x_n\to x`                  |
 
 ## Конфігурація
 
-|         Властивість |    Типово    | Опис                                                                                   |
-| ------------------: | :----------: | :------------------------------------------------------------------------------------- |
-|                Mode |     Текст    | The label mode. Available modes are Text and Markdown. |
-|      Активний режим | Чорний колір | The text color.                                                        |
-|               Альфа |      255     | Opacity of the foreground color.                                       |
-|             Масштаб |       2      | The scale of the label.                                                |
-| Залежність масштабу |   хибність   | Changes the label size based on the zoom level.                        |
-|         Style sheet |  Без ефекту  | The style sheet used for the label.                                    |
+|           Властивість |    Типово    | Опис                                                                             |
+| --------------------: | :----------: | :------------------------------------------------------------------------------- |
+|                 Режим |     Текст    | Режим мітки. Доступні режими «Текст» і Markdown. |
+|         Передній план | Чорний колір | Колір тексту.                                                    |
+|                 Альфа |      255     | Непрозорість кольору переднього плану.                           |
+|               Масштаб |       2      | Масштаб мітки.                                                   |
+| Залежить від масштабу |     false    | Змінює розмір мітки залежно від масштабу.                        |
+|        Таблиця стилів |     Немає    | Таблиця стилів для мітки.                                        |

@@ -1,27 +1,27 @@
 ---
-title: Shape tool
+title: Form
 ---
 
-Use this tool to draw shapes on the paper.
-You can draw rectangles, triangles, circles, lines, and other shapes.
+Brug værktøjet til at tegne former på papiret.
+Du kan tegne rektangler, trekanter, cirkler, linjer og andre former.
 
-Use `ctrl` to have the same height and width and `shift` to draw from the center.
+Hold `ctrl` nede for samme højde og bredde og `shift` for at tegne fra midten.
 
 ## Konfiguration
 
-|       Egenskab |                   Standard                   | Varebeskrivelse                                                                                                                                                                         |
-| -------------: | :------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|      Centreret |                     falsk                    | Draws the shape from the center instead of from the corner.                                                                                                             |
-|        Begræns |                     falsk                    | Applies the shape's size or aspect ratio constraint while drawing.                                                                                                      |
-|          Width |                       0                      | Den faste bredde af området. Hvis sat til 0, beregnes bredden automatisk.                                                                               |
-|          Højde |                       0                      | Den faste højde af området. Hvis sat til 0, beregnes højden automatisk.                                                                                 |
-| Aspekt forhold |                       0                      | Det faste aspektforhold for området. Hvis sat til 0, beregnes aspektforholdet automatisk. An aspect ratio is defined as width / height. |
-|     Slaglængde |                       5                      | Bredden af stregen                                                                                                                                                                      |
-|       Slagstil |                     Solid                    | The style of the stroke. Other styles can use dash and gap lengths.                                                                                     |
-|    Dash længde |                       1                      | The length of the dash when using a non-solid stroke style                                                                                                                              |
-| Afstand længde |                       1                      | The length of the gap when using a non-solid stroke style                                                                                                                               |
-|          Farve |    Solid Color (Black)    | [Paint](../../paints/) used for the shape outline.                                                                                                                      |
-|           Form |                   Rektangel                  | The shape that will be drawn. Available shapes are Rectangle, Triangle, Circle and Line                                                                                 |
-|  Corner radius |                  0, 0, 0, 0                  | The radius of the corners when shape is Rectangle                                                                                                                                       |
-|         Udfyld | Solid Color (Transparent) | [Paint](../../paints/) used inside the shape. Not available for Line shapes.                                                                            |
-|  Zoom afhængig |                     falsk                    | Dette vil ændre slagbredden baseret på zoomniveauet.                                                                                                                    |
+|         Egenskab |                   Standard                  | Beskrivelse                                                                                                                                                                    |
+| ---------------: | :-----------------------------------------: | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|        Centreret |                    false                    | Tegner formen fra midten i stedet for fra hjørnet.                                                                                                             |
+|          Begræns |                    false                    | Fastholder formens størrelse eller sideforhold, mens du tegner.                                                                                                |
+|           Bredde |                      0                      | Den faste bredde af området. Hvis sat til 0, beregnes bredden automatisk.                                                                      |
+|            Højde |                      0                      | Den faste højde af området. Hvis sat til 0, beregnes højden automatisk.                                                                        |
+|     Billedformat |                      0                      | Områdets faste billedformat. Hvis sat til 0, beregnes aspektforholdet automatisk. Sideforholdet er bredde divideret med højde. |
+|      Stregbredde |                      5                      | Bredden af stregen                                                                                                                                                             |
+|        Stregtype |                  Ensfarvet                  | Stregens stil. Ved andre stilarter kan du angive længden af streger og mellemrum.                                                              |
+|      Dash længde |                      1                      | Streglængde i en stiplet linje                                                                                                                                                 |
+|   Afstand længde |                      1                      | Mellemrummets længde i en stiplet linje                                                                                                                                        |
+|            Farve |     Ensfarvet (sort)     | [Maling](../../paints/) langs formens omrids.                                                                                                                  |
+|             Form |                  Rektangel                  | Den form, der tegnes. Vælg mellem rektangel, trekant, cirkel og linje.                                                                         |
+|     Hjørneradius |                  0, 0, 0, 0                 | Hjørnernes radius ved rektangler.                                                                                                                              |
+|           Udfyld | Ensfarvet (gennemsigtig) | [Maling](../../paints/) inde i formen. Ikke tilgængelig for linjer.                                                                            |
+| Afhænger af zoom |                    false                    | Ændrer stregbredden efter zoomniveauet.                                                                                                                        |

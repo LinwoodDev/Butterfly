@@ -1,14 +1,14 @@
 ---
-title: Eye dropper tool
+title: रंग चुनने वाला टूल
 ---
 
-:::note[⚡ Action tool]
+:::note[⚡ कार्रवाई टूल]
 
-This is a special action tool.
-It can't be selected permanently and will run the action immediately when you click on it.
+यह तुरंत कार्रवाई करने वाला विशेष टूल है।
+इसे स्थायी रूप से नहीं चुना जा सकता। क्लिक करते ही कार्रवाई हो जाती है।
 
 :::
 
-When clicking on this tool you can find the color of the part you clicked on. The color will be copied to the clipboard. You can also choose colors directly with the [color picker](../../colors/).
+जिस जगह का रंग जानना हो, उस पर इस टूल से क्लिक करें। रंग क्लिपबोर्ड पर कॉपी हो जाएगा। आप [रंग चयनकर्ता](../../colors/) से सीधे रंग भी चुन सकते हैं।
 
-If used as a [temporary tool](../#temporary-tools), the color will be applied to the primary selected tool.
+[अस्थायी टूल](../#temporary-tools) के रूप में इस्तेमाल करने पर यह चुने गए मुख्य टूल पर रंग लागू करता है।

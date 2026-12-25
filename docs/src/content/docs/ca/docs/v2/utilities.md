@@ -1,29 +1,29 @@
 ---
-title: Utilities
+title: Utilitats
 ---
 
-Open the document settings with the wrench button beside the toolbar. The Utilities panel contains **File**, **Toolbars**, and **Camera** tabs.
+Obre la configuració del document amb el botó de la clau anglesa que hi ha al costat de la barra d’eines. El tauler Utilitats conté les pestanyes **Fitxer**, **Barres d’eines** i **Càmera**.
 
 :::note
 
-Canvas controls are documented separately:
+Els controls del llenç es documenten per separat:
 
-- [Background](/docs/v2/background)
-- [Grid](/docs/v2/tools/grid)
-- [Ruler](/docs/v2/tools/ruler)
+- [Fons](/docs/v2/background)
+- [Quadrícula](/docs/v2/tools/grid)
+- [Regle](/docs/v2/tools/ruler)
 
 :::
 
 ## Fitxer
 
-Use **Description** to add a short summary of the document. The **Capture thumbnail** row takes a preview from the current viewport for the file browser. Its crop button opens a dialog for choosing the thumbnail region more precisely.
+A **Descripció** pots afegir un resum breu del document. La fila **Captura una miniatura** obté una previsualització de la vista actual per a l’explorador de fitxers. El botó de retallar obre un diàleg per triar amb més precisió la regió de la miniatura.
 
-The encryption row shows whether the document is encrypted. Select **Encrypt** to set a password, or **Unencrypt** to remove encryption after confirming the action. Keep the password available when you need to open the encrypted file again.
+La fila de xifratge mostra si el document està xifrat. Selecciona **Xifra** per establir una contrasenya o **Desxifra** per treure el xifratge després de confirmar l’acció. Guarda la contrasenya per quan hagis de tornar a obrir el fitxer xifrat.
 
-## Toolbars {#toolbars}
+## Barres d’eines {#toolbars}
 
-This tab lists toolbar layouts stored in your packs. Search or filter by pack, then select a layout to replace the document's current tools. If the current toolbar differs from every saved layout, it appears as **Custom**. Select **Custom** to save that arrangement into a pack for reuse. You can also [add and reorder individual tools](../intro/#customizing-the-toolbar) without saving a layout.
+Aquesta pestanya mostra les disposicions de la barra d’eines desades als paquets. Cerca o filtra per paquet i tria una disposició per substituir les eines actuals del document. Si la barra d’eines actual no coincideix amb cap disposició desada, apareix com a **Personalitzada**. Selecciona **Personalitzada** per desar la disposició en un paquet i tornar-la a utilitzar. També pots [afegir eines i canviar-ne l’ordre individualment](../intro/#customizing-the-toolbar) sense desar cap disposició.
 
-## Camera {#camera}
+## Càmera {#camera}
 
-Use **Position** to jump to canvas coordinates, **Zoom** to set the view scale, and **Rotation** to turn the view by a precise angle. These change the camera view, not the position or rotation of the elements on the canvas. Save a view you want to revisit as a [waypoint](../waypoints/).
+Fes servir **Posició** per anar a unes coordenades del llenç, **Zoom** per ajustar l’escala de la vista i **Rotació** per girar-la un angle precís. Aquests controls canvien la vista de la càmera sense alterar la posició ni la rotació dels elements del llenç. Desa com a [punt de pas](../waypoints/) les vistes a les quals vulguis tornar.

@@ -1,14 +1,14 @@
 ---
-title: Eye dropper tool
+title: Kapátko
 ---
 
-:::note[⚡ Action tool]
+:::note[⚡ Nástroj akce]
 
-This is a special action tool.
-It can't be selected permanently and will run the action immediately when you click on it.
+Jde o speciální nástroj pro provedení akce.
+Nelze ho vybrat natrvalo. Akce se provede hned po kliknutí.
 
 :::
 
-When clicking on this tool you can find the color of the part you clicked on. The color will be copied to the clipboard. You can also choose colors directly with the [color picker](../../colors/).
+Kliknutím na dané místo tímto nástrojem zjistíte jeho barvu. Barva se zkopíruje do schránky. Barvy můžete vybrat i přímo ve [výběru barvy](../../colors/).
 
-If used as a [temporary tool](../#temporary-tools), the color will be applied to the primary selected tool.
+Při použití jako [dočasný nástroj](../#temporary-tools) se barva použije na vybraný hlavní nástroj.

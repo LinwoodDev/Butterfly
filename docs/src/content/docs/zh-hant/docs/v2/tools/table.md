@@ -1,35 +1,35 @@
 ---
-title: Table tool
+title: 表格
 ---
 
-Use the Table tool to add a grid of cells to the canvas. Add it from **Add → Surfaces**, select it, then tap or click an empty spot to create a table. The default table has three rows and three columns. Its initial size follows the row and column count unless you set a fixed width or height in the tool properties.
+使用表格工具可以在畫布上加入由儲存格組成的格線。從**新增 → 表面**加入並選取這個工具，然後輕觸或按一下空白處即可建立表格。預設表格有三列三欄。除非在工具屬性中設定固定寬度或高度，否則表格的初始大小由列數和欄數決定。
 
-## Configure the tool
+## 設定工具
 
-Select the Table tool again to open its properties. You can set the number of rows and columns, width and height, border color, stroke width and style, fill color, and whether its appearance depends on zoom. Use the [color picker](../../colors/) for border and fill colors. These settings apply to tables you create with that tool.
+再次選取表格工具即可開啟其屬性。可設定列數和欄數、寬度和高度、框線顏色、筆畫寬度和樣式、填滿色彩，以及表格外觀是否隨縮放比例改變。使用[選色器](../../colors/)選取框線和填滿色彩。這些設定適用於使用該工具建立的表格。
 
-## Edit an existing table
+## 編輯現有表格
 
-- Select a cell with the Table tool. Drag across cells to select a range.
-- Open a cell's context menu to insert a row above or below it, insert a column before or after it, or delete its row or column. A table must retain at least one row and one column.
-- Open **Properties** from the context menu to change the selected cell's fill, borders, row height, or column width. Changes to row height and column width affect the corresponding row or column.
-- Select a border line to edit the full line. Select the same line again to target one border segment. Open **Properties** to change its color, width, or stroke style.
-- Drag an internal border to resize adjacent rows or columns.
+- 使用表格工具選取儲存格。拖曳經過多個儲存格即可選取一個範圍。
+- 開啟儲存格的快顯選單，可在上方或下方插入列、左側或右側插入欄，也可刪除所在的列或欄。表格至少須保留一列一欄。
+- 從快顯選單開啟**屬性**，可變更所選儲存格的填滿色彩、框線、列高或欄寬。變更列高或欄寬會影響對應的整列或整欄。
+- 選取一條框線即可編輯整條線。再次選取同一條線即可單獨選取其中一段。開啟**屬性**可變更顏色、寬度或筆畫樣式。
+- 拖曳內部框線可調整相鄰列或欄的大小。
 
-To change the whole table, select the table element and use its properties to change the row and column counts, border, and fill. Use the [Select tool](../select/) for moving or arranging the table with other canvas elements.
+若要修改整個表格，請選取表格元素，然後在屬性中變更列數、欄數、框線和填滿色彩。使用[選取工具](../select/)可將表格與畫布上的其他元素一起移動或排列。
 
-The Table tool creates a visual grid. It does not provide spreadsheet formulas or text editing inside cells; add [labels](../label/) separately if you need text over a table.
+表格工具用於繪製可見的格線。這個工具不支援試算表公式，也無法在儲存格內編輯文字。若要在表格上顯示文字，請另外加入[標籤](../label/)。
 
-## Configuration
+## 設定
 
-These settings apply to new tables. Select an existing table to edit that element's properties.
+這些設定適用於新建的表格。選取現有表格即可編輯該表格的屬性。
 
-| Property | Default               | 說明                                                                                                                                  |
-| -------- | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Rows     | 3                     | Initial number of rows.                                                                                             |
-| Columns  | 3                     | Initial number of columns.                                                                                          |
-| 寬度       | 0                     | Fixed table width; `0` uses the default width based on the columns.                                                 |
-| 高度       | 0                     | Fixed table height; `0` uses the default height based on the rows.                                                  |
-| Border   | Black, solid, width 1 | Color, width, and stroke style of table borders. Non-solid styles also expose dash and gap lengths. |
-| 填滿       | Transparent           | Table background color and alpha.                                                                                   |
-| 隨應縮放     | Off                   | Changes table creation size based on the zoom level.                                                                |
+| 屬性      | 預設值         | 說明                                      |
+| ------- | ----------- | --------------------------------------- |
+| 列       | 3           | 初始列數。                                   |
+| 欄       | 3           | 初始欄數。                                   |
+| 寬度      | 0           | 表格的固定寬度。設為 `0` 時使用依欄數計算的預設寬度。           |
+| 高度      | 0           | 表格的固定高度。設為 `0` 時使用依列數計算的預設高度。           |
+| 框線      | 黑色，實線，寬度為 1 | 表格框線的顏色、寬度和筆畫樣式。使用非實線樣式時，還可以設定線段和間距的長度。 |
+| 填滿      | 透明          | 表格背景顏色和 Alpha 值。                        |
+| 隨縮放比例調整 | 關閉          | 依照縮放層級調整新建表格的大小。                        |

@@ -1,13 +1,13 @@
 ---
-title: Redo tool
+title: Reface
 ---
 
-:::note[⚡ Action tool]
+:::note[⚡ Instrument de acțiune]
 
-This is a special action tool.
-It can't be selected and will run the action immediately when you click on it.
+Este un instrument special care execută o acțiune.
+Nu poate fi selectată. Acțiunea se execută imediat ce apeși pe ea.
 
 :::
 
-When clicking on this tool you can redo your last action.
-See the [undo tool](../undo) for undoing your last action.
+Faceți clic pe acest instrument pentru a reface ultima acțiune anulată.
+Pentru a anula ultima acțiune, consultați [Anulare](../undo).

@@ -6,51 +6,51 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 import {Monitor, Plus, TextT, Faders, Folder, Stack, SignOut, SignIn, Trash, Export, PlusCircle, Door, DotsThreeVertical} from "@phosphor-icons/react";
 import logo from '/public/img/logo.svg';
 
-## Introduction
+## Bevezetés
 
-![Area](area.png)
+![Terület](area.png)
 
-Areas are a way to create sections of the canvas. Areas have many useful features, such as the ability to export only the contents of an area, as if it was a separate page. You can also "enter" an area, which restricts editing tools to the area, allowing you to safely work in the area without affecting anything outside of it.
+A területekkel részekre oszthatja a vásznat. A területek sok hasznos lehetőséget kínálnak. Például egyetlen terület tartalmát is exportálhatja, mintha külön oldal lenne. Be is léphet egy területre. Ilyenkor a szerkesztőeszközök csak a területen belül működnek, így biztonságosan dolgozhat anélkül, hogy bármi megváltozna azon kívül.
 
-## Creating Areas
+## Területek létrehozása
 
-With the [<Monitor className="inline-icon"/> Area tool](../tools/area) selected, draw a rectangle anywhere on the canvas to define a new area. If you do not have the Area tool on your toolbar, see [Customizing the Toolbar](../intro#customizing-the-toolbar).
+Válassza ki a [<Monitor className="inline-icon"/> Terület eszközt](../tools/area), és rajzoljon egy téglalapot bárhová a vásznon az új terület kijelöléséhez. Ha a Terület eszköz nincs az eszköztáron, lásd [Az eszköztár testreszabása](../intro#customizing-the-toolbar) című részt.
 
-After creating an area, you can activate its features using the [Context Menu](#the-context-menu).
+A terület létrehozása után a [helyi menüben](#the-context-menu) érheti el a funkcióit.
 
-## The Context Menu \{#the-context-menu\}
+## Helyi menü \{#the-context-menu\}
 
 <Tabs syncKey="platform">
-    <TabItem label="Desktop">
-    You can open the context menu by either right-clicking an area or using the <Monitor className="inline-icon"/> Area section of the Navigator on the left side of the screen.
+    <TabItem label="Számítógép">
+    A helyi menü megnyitásához kattintson a jobb gombbal egy területre, vagy használja a képernyő bal oldalán található Navigátor <Monitor className="inline-icon"/> Területek részét.
     </TabItem>
-    <TabItem label="Tablet">
-    You can open the context menu by either long-tapping an area or using the <Monitor className="inline-icon"/> Area section of the Navigator on the left side of the screen.
+    <TabItem label="Táblagép">
+    A helyi menü megnyitásához érintsen meg hosszan egy területet, vagy használja a képernyő bal oldalán található Navigátor <Monitor className="inline-icon"/> Területek részét.
     </TabItem>
-    <TabItem label="Mobile">
-    You can open the context menu by either long-tapping an area or using the <Monitor className="inline-icon"/> Area section in the <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly menu.
+    <TabItem label="Mobil">
+    A helyi menü megnyitásához érintsen meg hosszan egy területet, vagy használja a <img alt="logo" src={logo.src} className="inline-icon" width="16"/> Butterfly menü <Monitor className="inline-icon"/> Területek részét.
     </TabItem>
 </Tabs>
 
-The context menu has the following options:
+A helyi menü a következő lehetőségeket kínálja:
 
-- <TextT className="inline-icon"/> `Rename` - Change the name of the area.
-- <SignIn className="inline-icon"/> `Enter the area` - Activate the area, restricting edits to only the contents contained in the area. After entering an area, select this option again to exit it.
-- <Trash className="inline-icon"/> `Delete` - Delete the area. This does **not** delete the content within the area.
-- <Faders className="inline-icon"/> `Properties` - Change the dimensions of the area.
-- <Folder className="inline-icon"/> `Change collection` - Change which [collection](../tools/collection) the area belongs to.
-- <Stack className="inline-icon"/> `Convert to layer` - Move the contents of the area to a new [layer](../layers).
-- <Export className="inline-icon"/> `Export` - Export the content of the selected area. See [Exporting](../exporting/) for other output formats.
-- <PlusCircle className="inline-icon"/> `Add to pack` - Add the area to a [pack](../pack).
+- <TextT className="inline-icon"/> `Rename` – A terület átnevezése.
+- <SignIn className="inline-icon"/> `Enter the area` – A terület aktiválása. Ezután csak a területen belüli tartalom szerkeszthető. A kilépéshez belépés után válassza újra ezt a lehetőséget.
+- <Trash className="inline-icon"/> `Delete` – A terület törlése. Ez **nem** törli a területen belüli tartalmat.
+- <Faders className="inline-icon"/> `Properties` – A terület méreteinek módosítása.
+- <Folder className="inline-icon"/> `Change collection` – Annak módosítása, hogy a terület melyik [gyűjteményhez](../tools/collection) tartozik.
+- <Stack className="inline-icon"/> `Convert to layer` – A terület tartalmának áthelyezése egy új [rétegre](../layers).
+- <Export className="inline-icon"/> `Export` – A kijelölt terület tartalmának exportálása. További kimeneti formátumokért lásd az [Exportálás](../exporting/) részt.
+- <PlusCircle className="inline-icon"/> `Add to pack` – A terület hozzáadása egy [csomaghoz](../pack).
 
-## Exiting an Area
+## Kilépés egy területről
 
-After entering an area, you can leave it by doing any of the following:
+Miután belépett egy területre, a következő módokon léphet ki belőle:
 
-- Tap the <SignOut className="inline-icon"/> button in the app bar.
-- Tap the <SignOut className="inline-icon"/> button in the <Monitor className="inline-icon"/> Area section of the Navigator.
-- Select the <Monitor className="inline-icon"/> Area tool, open the context menu, and then tap <SignOut className="inline-icon"/> Exit the Area.
+- Koppintson a <SignOut className="inline-icon"/> gombra az alkalmazássávon.
+- Koppintson a <SignOut className="inline-icon"/> gombra a Navigátor <Monitor className="inline-icon"/> Területek részében.
+- Válassza a <Monitor className="inline-icon"/> Terület eszközt, nyissa meg a helyi menüt, majd koppintson a <SignOut className="inline-icon"/> Kilépés a területről lehetőségre.
 
-## Configuring the Area Tool
+## A területeszköz beállítása
 
-You can configure the Area tool by selecting the <Monitor className="inline-icon"/> Area tool in the toolbar and then clicking it again. See [Area Tool: Configuration](../tools/area#configuration) for more information.
+A <Monitor className="inline-icon"/> Terület eszköz beállításához válassza ki az eszköztáron, majd kattintson rá újra. További információkat [A Terület eszköz beállítása](../tools/area#configuration) című részben talál.

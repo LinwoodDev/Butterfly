@@ -3,75 +3,58 @@ title: Lagerplads
 sidebar_position: 2
 ---
 
-There are multiple ways of storing notes in Butterfly.
-Either by using your device storage, or by using the cloud storage (WebDAV).
+Du kan gemme noter i Butterfly på flere måder.
+Brug lageret på din enhed eller i skyen (WebDAV).
 
-## Data directory {#data-directory}
+## Datamappe {#data-directory}
 
-The data directory is the directory where documents, templates, and packs are stored.
-On desktop you can find it in `~/Documents/Linwood/Butterfly`.
-På mobil det er i `getExternalFilesDir(null)/Linwood/Butterfly`.
-You can also change it under [Settings → Data](../settings/#data-and-connections).
+Datamappen indeholder dokumenter, skabeloner og pakker.
+På computeren finder du den i `
+/Documents/Linwood/Butterfly`.
+På mobilen findes den i `getExternalFilesDir(null)/Linwood/Butterfly`.
+Du kan også ændre det under [Indstillinger → Data](../settings/#data-and-connections).
 
-I denne mappe finder du en mappe `Documents`, `Templates` og `Packs`.
+I denne mappe finder du undermapperne `Documents`, `Templates` og `Packs`.
 
-Changing **Settings → Data → Data directory** moves the existing application data
-to the new directory. To browse additional folders while keeping this directory,
-add local connections instead.
+Ændrer du **Indstillinger → Data → Datamappe**, flyttes appens eksisterende data til den nye mappe. Tilføj lokale forbindelser for at gennemse andre mapper og beholde denne mappe.
 
-## Local connections {#local}
+## Lokale forbindelser {#local}
 
-On native platforms, open **Settings → Connections → Add connection → Local**.
-Choose a name and a base directory, then select **Create**. Add a connection for
-each storage location you want to browse. Use **Sources** in the file view to
-switch between the default storage and your connections. You can also choose a
-default connection in Settings.
+Åbn **Indstillinger → Forbindelser → Tilføj forbindelse → Lokal** i den installerede app.
+Vælg navn og basismappe, og vælg **Opret**. Tilføj en forbindelse for hver lagerplacering, du vil gennemse. Brug **Kilder** i filoversigten til at skifte mellem standardlageret og dine forbindelser. Du kan også vælge en standardforbindelse i indstillingerne.
 
-By default, a connection with base directory `/mnt/data/notes` stores notes in
-`/mnt/data/notes/Documents`, templates in `/mnt/data/notes/Templates`, and packs
-in `/mnt/data/notes/Packs`. Open **Advanced** to change these directories:
+En forbindelse med basismappen `/mnt/data/notes` gemmer som standard noter i `/mnt/data/notes/Documents`, skabeloner i `/mnt/data/notes/Templates` og pakker i `/mnt/data/notes/Packs`. Åbn **Avanceret** for at ændre mapperne:
 
-| Dokumenter mappe                                      | Where notes are stored                 |
-| ----------------------------------------------------- | -------------------------------------- |
-| Empty                                                 | Documents disabled for this connection |
-| `Documents` (default)              | `/mnt/data/notes/Documents`            |
-| `myfolder`                                            | `/mnt/data/notes/myfolder`             |
-| `.`                                                   | `/mnt/data/notes` directly             |
-| `/mnt/other/notes` (absolute path) | `/mnt/other/notes`                     |
+| Dokumenter mappe                                    | Her gemmes noterne                            |
+| --------------------------------------------------- | --------------------------------------------- |
+| Tom                                                 | Dokumenter er slået fra for denne forbindelse |
+| `Documents` (Standard)           | `/mnt/data/notes/Documents`                   |
+| `myfolder`                                          | `/mnt/data/notes/myfolder`                    |
+| `.`                                                 | Direkte i `/mnt/data/notes`                   |
+| `/mnt/other/notes` (absolut sti) | `/mnt/other/notes`                            |
 
-The same rules apply to the Templates and Packs directory fields. An empty field
-disables that directory type for this connection, without creating a replacement
-folder. Use `.` to store files directly in the base folder.
-If you leave the base directory empty, every enabled directory must be an absolute path.
-Choosing a directory adds access to that folder; it does not import or move its
-existing files. Existing connections keep their configured directory layout.
+Samme regler gælder for felterne til skabelon- og pakkemapper. Et tomt felt deaktiverer mappetypen for forbindelsen uden at oprette en erstatningsmappe. Brug `.` for at gemme filer direkte i basismappen.
+Hvis basismappen er tom, skal alle aktiverede mapper have en absolut sti.
+Valg af en mappe giver adgang til den uden at importere eller flytte filerne. Eksisterende forbindelser bevarer deres mappestruktur.
 
-Paths **inside the file view** are relative to the selected source's Documents
-directory. For example, `/myfolder/note.bfly` inside a connection whose Documents
-directory is `/mnt/data/notes` means `/mnt/data/notes/myfolder/note.bfly` on disk.
-Do not enter the full device path in the file view or a template's note directory.
-Enter device paths in the connection's directory settings instead.
+Stier **i filoversigten** er relative til den valgte kildes Documents-mappe. For eksempel svarer `/myfolder/note.bfly` i en forbindelse med Documents-mappen `/mnt/data/notes` til `/mnt/data/notes/myfolder/note.bfly` på disken.
+Angiv ikke hele enhedsstien i filoversigten eller en skabelons notemappe.
+Angiv enhedsstier i forbindelsens mappeindstillinger.
 
-### Opening and removing connections
+### Åbn og fjern forbindelser
 
-A note opened from a connection displays `@connection_name` after its path to
-identify the source. A `.bfly` or `.tbfly` note opened from your device's file
-manager uses its device path and saves back to that file. It does not need a
-connection name. Importing other formats creates a new Butterfly note when saved.
+En note åbnet via en forbindelse viser `@connection_name` efter stien for at angive kilden. En `.bfly`- eller `.tbfly`-note åbnet fra enhedens filhåndtering bruger enhedens sti og gemmes i samme fil. Den kræver ikke et forbindelsesnavn. Ved import af andre formater oprettes en ny Butterfly-note, når du gemmer.
 
-Removing a connection only removes its configuration from Butterfly. It does not
-delete or move notes, templates, or packs in the connected directories. Add the
-connection again to browse them. An open document whose connection was removed
-cannot save to that connection; reconnect it or export the note to another folder.
+Fjerner du en forbindelse, slettes kun dens opsætning i Butterfly. Noter, skabeloner og pakker i de tilknyttede mapper slettes eller flyttes ikke. Tilføj forbindelsen igen for at gennemse dem. Et åbent dokument kan ikke gemmes via en fjernet forbindelse. Genopret forbindelsen, eller eksportér noten til en anden mappe.
 
 ## Web {#web}
 
-Applikationsdataene er gemt i din browser. Det opbevares på et lokalt lager.
+Applikationsdataene er gemt i din browser. De gemmes lokalt i browseren.
 Åbn udviklerværktøjerne i din browser, og du vil se data.
 
-## Indfødte platforme
+## Installerede apps
 
-By default, the application saves the data in your documents folder in a subfolder called "Linwood/Butterfly". This folder is created when you save data for the first time. Denne mappe kan ændres i indstillingerne.
+Som standard gemmer appen data i undermappen ”Linwood/Butterfly” i din dokumentmappe. Mappen oprettes, første gang du gemmer data. Denne mappe kan ændres i indstillingerne.
 
 ## Ekstern lagerplads {#remote}
 
@@ -81,106 +64,105 @@ Denne funktion er ikke tilgængelig på nettet.
 
 :::
 
-The application data can be stored on a remote server. Dette er nyttigt, hvis du ønsker at dele data med andre mennesker, eller hvis du har flere computere. I øjeblikket er kun 'WebDAV'-protokollen understøttet.
+Appens data kan gemmes på en fjernserver. Dette er nyttigt, hvis du ønsker at dele data med andre mennesker, eller hvis du har flere computere. I øjeblikket understøttes kun protokollen `WebDAV`.
 
-To add a remote server, open [Settings → Connections](../settings/#data-and-connections) and add a connection.
+Tilføj en fjernserver ved at åbne [Indstillinger → Forbindelser](../settings/#data-and-connections) og tilføje en forbindelse.
 Tilføj webadressen på den eksterne server og brugernavn og adgangskode. Derefter kan du angive mappen, hvor dataene er gemt.
 
-To get the WebDAV URL, please visit the documentation:
+Find WebDAV-adressen i dokumentationen:
 
-[Nextcloud](https://docs.nextcloud.com/server/latest/user_manual/en/files/access_webdav.html) (it should look like this: `https://nextcloud.example.com/remote.php/dav/files/username/`, replace `username` and `nextcloud.example.com` with the correct values)
+[Nextcloud](https://docs.nextcloud.com/server/latest/user_manual/en/files/access_webdav.html) (f.eks. `https://nextcloud.example.com/remote.php/dav/files/username/`, erstat `username` og `nextcloud.example.com` med de korrekte værdier)
 
-### Instructions for NextCloud
+### Vejledning til Nextcloud
 
-#### How to get the URL
+#### Sådan finder du URL’en
 
-1. Go to `Files`
-   ![](@assets/img/webDAV/URLstep1.png)
-2. Press the button on the bottom of the sidebar `Files settings`
-   ![](@assets/img/webDAV/URLstep2.png)
-3. Scroll down to the `WebDAV` section, then copy the full URL shown inside
-   ![](@assets/img/webDAV/URLstep3and4.png)
-4. Switch to Butterfly, and paste the URL in the URL input box in Butterfly
-   ![](@assets/img/webDAV/URLstep5.png)
+1. Gå til `Filer`
+  ![](@assets/img/webDAV/URLstep1.png)
+2. Klik på `Filindstillinger` nederst i sidepanelet
+  ![](@assets/img/webDAV/URLstep2.png)
+3. Rul ned til `WebDAV`, og kopiér hele den viste URL
+  ![](@assets/img/webDAV/URLstep3and4.png)
+4. Skift til Butterfly, og indsæt adressen i URL-feltet
+  ![](@assets/img/webDAV/URLstep5.png)
 
-#### How to get the password and username
+#### Sådan finder du adgangskoden og brugernavnet
 
-1. Go to your Nextcloud account info by pressing the profile picture on the corner
-2. Then, press `Settings`
-   ![](@assets/img/webDAV/Name1.png)
-3. In the Security tab, scroll down to `Devices & sessions`
-4. Enter any name for the app name input box
-   - "Butterfly Connection" is a good name to use, as it is identifiable and clear.
-5. Press the button called `Create new app password`
-   ![](@assets/img/webDAV/Name2.png)
-6. After authenticating, copy the app password username shown on the page, and paste it in the username input box in Butterfly
-   ![](@assets/img/webDAV/Name3.png)
-7. Finally, copy the password and paste it in the password input box in Butterfly
-   ![](@assets/img/webDAV/Name4.png)
+1. Klik på profilbilledet i hjørnet for at se dine kontooplysninger i Nextcloud.
+2. Klik derefter på `Indstillinger`
+  ![](@assets/img/webDAV/Name1.png)
+3. Rul ned til `Enheder og sessioner` på fanen Sikkerhed.
+4. Angiv et valgfrit navn i feltet til appens navn.
+   - ”Butterfly-forbindelse” er f.eks. et tydeligt og genkendeligt navn.
+5. Klik på `Opret ny appadgangskode`
+  ![](@assets/img/webDAV/Name2.png)
+6. Efter godkendelse skal du kopiere brugernavnet ved appadgangskoden og indsætte det i feltet Brugernavn i Butterfly
+  ![](@assets/img/webDAV/Name3.png)
+7. Kopiér til sidst adgangskoden, og indsæt den i adgangskodefeltet i Butterfly
+  ![](@assets/img/webDAV/Name4.png)
 
-#### Finalizing the connection setup
+#### Afslut opsætningen af forbindelsen
 
-After doing the above, press the `Connect` button.
+Klik derefter på `Opret forbindelse`.
 
-If you have done everything correctly, there will be some new stuff down the popup.
-![2 new input boxes appear down the list in the popup](@assets/img/webDAV/Directory1.jpg)
+Hvis alt er korrekt, vises nye felter nederst i dialogboksen.
+![To nye felter vises nederst i dialogboksen](@assets/img/webDAV/Directory1.jpg)
 
-Type the name of this connection in the `Name` inputbox, you can name it anything.
+Giv forbindelsen et valgfrit navn i feltet `Navn`.
 
-Then, for the `Directory` inputbox, you need to type where should Butterfly store stuff inside this cloud storage.
+Angiv i feltet `Mappe`, hvor Butterfly skal gemme data i skyen.
 
-For example:
-if you type `ButterflyDocs` for `Directory`, Butterfly will store all your files inside the `ButterflyDocs` folder in your cloud storage.
+Skriver du f.eks. `ButterflyDocs` i feltet `Mappe`, gemmer Butterfly alle dine filer i mappen `ButterflyDocs` i skyen.
 
 :::note
 
-- Avoid symbols in folder names (to be safe)
-- Butterfly will create the folder if it doesnt exist
-  :::
+- Undgå specialtegn i mappenavne for en sikkerheds skyld.
+- Butterfly opretter mappen, hvis den ikke findes.
+:::
 
-Lastly, after typing the name of the folder you want Butterfly to store your notes in, press `Create`.
+Klik på `Opret`, når du har angivet navnet på den mappe, hvor Butterfly skal gemme noterne.
 
-That's it. Syncing to the cloud should work now. 🎉
+Så er du færdig. Nu burde synkronisering med skyen virke. 🎉
 
 ### Offline synkronisering {#offline}
 
 Denne funktion giver dig mulighed for at redigere dine filer på eksterne servere, mens du er offline.
-Åbn popup-menuen på en fil eller mappe og klik på `Sync`. Dette vil downloade filen eller mappen og gemme den lokalt. For at synkronisere hele rodmappen klik på afkrydsningsfeltet i dialogboksen Opretter eller klik på fjernbetjeningen i indstillingen og klik på afkrydsningsfeltet i afsnittet Håndtering.
+Åbn filens eller mappens genvejsmenu, og klik på `Synkroniser`. Dette vil downloade filen eller mappen og gemme den lokalt. Du kan synkronisere hele rodmappen ved at markere afkrydsningsfeltet, når du opretter forbindelsen, eller ved at åbne fjernforbindelsen i indstillingerne og markere afkrydsningsfeltet under Administrer.
 
 Der er et par begrænsninger:
 
 - Du kan ikke slette en fil eller mappe, mens du er offline.
 - Du kan ikke tilføje, redigere eller slette skabeloner, mens du er offline.
 
-## Andre oplagringsmetoder
+## Andre lagringsmetoder
 
-Hvis du er på en indfødt enhed, kan du også synkronisere programmappen med din foretrukne platform.
-Google Drive has [an official app](https://www.google.com/drive/download/) on Windows and there are unofficial ones on the Play Store.
-On Linux you can also use the native remote storage system and change your data directory to this or add a new external storage if you click on the add connection button.
+Hvis du bruger den installerede app, kan du også synkronisere appens mappe med din foretrukne tjeneste.
+Google Drev har [en officiel app](https://www.google.com/drive/download/) til Windows. I Play Butik findes der uofficielle apps.
+I Linux kan du også bruge systemets indbyggede fjernlager. Flyt datamappen dertil, eller tilføj et eksternt lager via Tilføj forbindelse.
 
-## Supported file types {#supported-file-types}
+## Understøttede filtyper {#supported-file-types}
 
-Butterfly supports importing SVG, Butterfly Note (.bfly), Butterfly Raw Note (.tbfly).
+Butterfly kan importere SVG, Butterfly-noter (.bfly) og rå Butterfly-noter (.tbfly).
 
-For the steps to bring files into a document or create output files, see [Importing](../importing/) and [Exporting](../exporting/).
+Se [Import](../importing/) og [Eksport](../exporting/) for at indsætte filer i dokumentet eller oprette outputfiler.
 
-### Butterfly Note (.bfly)
+### Butterfly-note (.bfly)
 
-This file type is the recommended format for saving notes.
+Dette er det anbefalede format til at gemme noter.
 
-It is a zip archive containing the information (mostly in JSON files) about the note.
-These included JSON files aren't optimized to be readable by a human in its raw form.
+Det er et ZIP-arkiv med notens data, især i JSON-filer.
+De rå JSON-filer er ikke formateret til at være lette at læse for mennesker.
 
-### Butterfly Raw Note (.tbfly)
+### Rå Butterfly-note (.tbfly)
 
-This file is recommended for use with version control software like git.
+Filen anbefales til versionsstyring med f.eks. Git.
 
-This file is **not** a zip archive; instead it is a _JSON_ file.
-It contains all the information about the note in a single JSON file that is optimized for being readable and nicely formatted. It is slower to load than the normal Butterfly Note.
+Filen er **ikke** et ZIP-arkiv. Den er i _JSON_-format.
+Alle notens oplysninger er samlet i én overskuelig, læsevenlig JSON-fil. Den indlæses langsommere end en almindelig Butterfly-note.
 
 ### SVG
 
-This file type doesn't save information about the note!
-When this file is imported into Butterfly, it is treated as a single image.
+Denne filtype gemmer ingen oplysninger om noten!
+Butterfly importerer filen som ét billede.
 
-Use this _ONLY_ when the note shouldn't be modified by Butterfly.
+Brug _KUN_ formatet, når noten ikke skal ændres i Butterfly.

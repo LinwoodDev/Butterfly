@@ -2,22 +2,22 @@
 title: הוספה
 ---
 
-The **Add** button in the document toolbar opens a searchable catalog of tools and imports. Search by name, use the category sections, or filter by pack to find an item. You can mark tools as favorites so they appear together at the top of the catalog.
+כפתור **הוספה** בסרגל הכלים של המסמך פותח קטלוג של כלים ואפשרויות ייבוא עם אפשרות חיפוש. כדי למצוא פריט, חפשו לפי שם, עיינו בקטגוריות או סננו לפי חבילה. אפשר לסמן כלים כמועדפים כדי שיופיעו יחד בראש הקטלוג.
 
-## Add a tool
+## הוספת כלי
 
-Choose a tool to place it on the toolbar. Most tools become active immediately. Select the active tool again to open its properties. Drag tools on the toolbar to reorder them. See the [tool overview](../tools/) for how tools work and the individual tool guides for their settings.
+בחרו כלי כדי להוסיף אותו לסרגל הכלים. רוב הכלים מופעלים מיד. בחרו שוב בכלי הפעיל כדי לפתוח את המאפיינים שלו. גררו כלים בסרגל כדי לשנות את הסדר שלהם. למידע על אופן הפעולה של הכלים ראו [סקירת הכלים](../tools/). להגדרות של כל כלי עיינו במדריך שלו.
 
-The catalog groups tools by what they do:
+הקטלוג מקבץ את הכלים לפי תפקידם:
 
-- **Normal tools** draw or edit content on the canvas.
-- **Surface tools** create shapes, textures, [tables](../tools/table/), and other rectangular content.
-- **View tools** change how you interact with the canvas.
-- **Import tools** bring content into the document. See [Importing](../importing/).
-- **Action tools** run when selected, such as Undo or Redo. Use the play button on a catalog item to run it once without adding it to the toolbar.
+- **כלים רגילים** משמשים לציור או לעריכת תוכן במשטח הציור.
+- **כלי משטח** יוצרים צורות, מרקמים, [טבלאות](../tools/table/) ותוכן מלבני נוסף.
+- **כלי תצוגה** משנים את אופן העבודה עם משטח הציור.
+- **כלי ייבוא** מוסיפים תוכן למסמך. ראו [ייבוא](../importing/).
+- **כלי פעולה** מופעלים בעת בחירתם, למשל ביטול פעולה או ביצוע חוזר. לחצו על כפתור ההפעלה של פריט בקטלוג כדי להפעיל אותו פעם אחת בלי להוסיף אותו לסרגל הכלים.
 
-Tools can also come from [packs](../pack/), so the available presets can differ between documents and installations.
+כלים יכולים להגיע גם מתוך [חבילות](../pack/), ולכן ההגדרות המוכנות מראש עשויות להשתנות ממסמך למסמך ומהתקנה להתקנה.
 
-## Import content
+## ייבוא תוכן
 
-The Import section offers file, OneNote, and camera entries when available on your device. Select an entry to import once, or use its pin button to add a reusable import tool to the toolbar. Available file formats and what happens after import are covered in [Importing](../importing/).
+במדור הייבוא תמצאו אפשרויות לייבוא מקובץ, מ־OneNote ומהמצלמה, בהתאם לזמינותן במכשיר. בחרו אפשרות לייבוא חד־פעמי או לחצו על כפתור הנעיצה שלה כדי להוסיף לסרגל כלי ייבוא לשימוש חוזר. למידע על סוגי הקבצים הנתמכים ועל מה שקורה לאחר הייבוא ראו [ייבוא](../importing/).

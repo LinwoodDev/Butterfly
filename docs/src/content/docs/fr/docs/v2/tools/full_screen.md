@@ -2,12 +2,11 @@
 title: Outil plein écran
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 Outil activable et désactivable]
 
 C'est un outil spécial.
-It can't be selected and will run the action immediately when you click on it.
+Un clic déclenche aussitôt l’action sans sélectionner l’outil.
 
 :::
 
-Clicking this tool toggles full-screen mode. In full-screen mode, the sidebar and app bar are hidden
-to make more room for the canvas. A second click restores the previous state.
+Cliquez sur cet outil pour activer ou quitter le plein écran. Le mode plein écran masque la barre latérale et la barre d’application pour agrandir le canevas. Un second clic rétablit l’affichage précédent.

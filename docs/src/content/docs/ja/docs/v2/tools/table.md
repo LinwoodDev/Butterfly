@@ -1,35 +1,35 @@
 ---
-title: Table tool
+title: 表
 ---
 
-Use the Table tool to add a grid of cells to the canvas. Add it from **Add → Surfaces**, select it, then tap or click an empty spot to create a table. The default table has three rows and three columns. Its initial size follows the row and column count unless you set a fixed width or height in the tool properties.
+表ツールを使うと、キャンバスにセルを格子状に並べた表を追加できます。**追加 → サーフェス** から表ツールを追加して選択し、何もない場所をタップまたはクリックして表を作成します。既定の表は 3 行 3 列です。ツールのプロパティで幅や高さを固定しない限り、初期サイズは行数と列数で決まります。
 
-## Configure the tool
+## ツールの設定
 
-Select the Table tool again to open its properties. You can set the number of rows and columns, width and height, border color, stroke width and style, fill color, and whether its appearance depends on zoom. Use the [color picker](../../colors/) for border and fill colors. These settings apply to tables you create with that tool.
+表ツールをもう一度選択すると、プロパティが開きます。行数と列数、幅と高さ、罫線の色、線幅と線種、塗りつぶしの色、ズームに応じて見た目を変えるかどうかを設定できます。罫線と塗りつぶしの色は[カラーピッカー](../../colors/)で選択します。これらの設定は、そのツールで作成する表に適用されます。
 
-## Edit an existing table
+## 既存の表を編集する
 
-- Select a cell with the Table tool. Drag across cells to select a range.
-- Open a cell's context menu to insert a row above or below it, insert a column before or after it, or delete its row or column. A table must retain at least one row and one column.
-- Open **Properties** from the context menu to change the selected cell's fill, borders, row height, or column width. Changes to row height and column width affect the corresponding row or column.
-- Select a border line to edit the full line. Select the same line again to target one border segment. Open **Properties** to change its color, width, or stroke style.
-- Drag an internal border to resize adjacent rows or columns.
+- 表ツールでセルを選択します。複数のセルをドラッグすると、範囲を選択できます。
+- セルのコンテキストメニューから、上下に行を挿入したり、左右に列を挿入したり、そのセルの行や列を削除したりできます。表には少なくとも 1 行と 1 列が必要です。
+- コンテキストメニューから **プロパティ** を開くと、選択したセルの塗りつぶし、罫線、行の高さ、列の幅を変更できます。行の高さや列の幅を変更すると、その行または列全体に反映されます。
+- 罫線を選択すると、線全体を編集できます。同じ罫線をもう一度選択すると、線の一部分だけを編集できます。**プロパティ** を開くと、色、線幅、線種を変更できます。
+- 内側の罫線をドラッグすると、隣接する行や列のサイズを変更できます。
 
-To change the whole table, select the table element and use its properties to change the row and column counts, border, and fill. Use the [Select tool](../select/) for moving or arranging the table with other canvas elements.
+表全体を変更するには、表の要素を選択し、プロパティで行数と列数、罫線、塗りつぶしを変更します。キャンバス上のほかの要素と一緒に表を移動したり配置したりするには、[選択ツール](../select/)を使います。
 
-The Table tool creates a visual grid. It does not provide spreadsheet formulas or text editing inside cells; add [labels](../label/) separately if you need text over a table.
+表ツールで作成できるのは、見た目を整えるための格子です。表計算の数式やセル内でのテキスト編集には対応していません。表に文字を重ねるには、別途[ラベル](../label/)を追加してください。
 
 ## 設定
 
-These settings apply to new tables. Select an existing table to edit that element's properties.
+これらの設定は新しい表に適用されます。既存の表を選択すると、その表のプロパティを編集できます。
 
-| 属性       | デフォルト                 | 説明                                                                                                                                  |
-| -------- | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| 行        | 3                     | Initial number of rows.                                                                                             |
-| 列        | 3                     | Initial number of columns.                                                                                          |
-| Width    | 0                     | Fixed table width; `0` uses the default width based on the columns.                                                 |
-| 高さ       | 0                     | Fixed table height; `0` uses the default height based on the rows.                                                  |
-| Border   | Black, solid, width 1 | Color, width, and stroke style of table borders. Non-solid styles also expose dash and gap lengths. |
-| 塗りつぶし    | 透明度                   | Table background color and alpha.                                                                                   |
-| ズームに依存する | オフ                    | Changes table creation size based on the zoom level.                                                                |
+| 属性       | デフォルト     | 説明                                        |
+| -------- | --------- | ----------------------------------------- |
+| 行        | 3         | 初期の行数です。                                  |
+| 列        | 3         | 初期の列数です。                                  |
+| 幅        | 0         | 表の固定幅です。`0` の場合は列数に応じた既定の幅を使います。          |
+| 高さ       | 0         | 表の固定の高さです。`0` の場合は行数に応じた既定の高さを使います。       |
+| 枠線       | 黒、実線、線幅 1 | 表の罫線の色、線幅、線種です。実線以外の線種では、線分と間隔の長さも設定できます。 |
+| 塗りつぶし    | 透明        | 表の背景色とアルファ値です。                            |
+| ズームに依存する | オフ        | ズーム倍率に応じて、表の作成時のサイズを変更します。                |

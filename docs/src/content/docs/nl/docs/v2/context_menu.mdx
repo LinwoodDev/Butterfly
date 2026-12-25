@@ -1,5 +1,5 @@
 ---
-title: Context Menu
+title: Contextmenu
 ---
 
 import {Scissors,
@@ -19,25 +19,25 @@ import {Scissors,
 
 } from "@phosphor-icons/react";
 
-To access the Context menu, right-click a selection or use a [long press](../shortcuts#document-actions).
+Klik met de rechtermuisknop op een selectie of [houd deze ingedrukt](../shortcuts#document-actions) om het contextmenu te openen.
 
 ## acties
 
-The Context menu contains actions that can be executed on the selected elements. Selections with only one element may have special actions specific to that element.
+Het contextmenu bevat de acties die u op de geselecteerde elementen kunt uitvoeren. Als u één element selecteert, kunnen er extra acties voor dat specifieke element verschijnen.
 
-* <Scissors className="inline-icon" /> `Cut` - Deletes the selection and adds it to the clipboard.
-* <Copy className="inline-icon" /> `Copy` - Adds the selection to the clipboard.
-* <CopySimple className="inline-icon" /> `Duplicate` - Creates a duplicate version of the selection to place on the canvas.
-* <Trash className="inline-icon" /> `Delete` - Deletes the selection.
-* <Layout className="inline-icon" /> `Arrange` - [Arrange](../layers#arrange) the order in which the selection is rendered relative to the other elements in its [Layer](../layers).
-* <Wrench className="inline-icon" /> `Operations` - Flips the selection vertically or horizontally and provides renderer-specific operations when available.
-* <Faders className="inline-icon" /> `Properties` - Opens the properties view of the selection. Default properties are position, rotation and shear
-* <Folder className="inline-icon" /> `Change collection` - Changes the [Collection](../tools/collection) this selection belongs to. Here you need to enter the name of the (maybe nonexistent) collection.
-* <Stack className="inline-icon" /> `Move to layer` - Changes the [Layer](../layers) this selection belongs to.
-* <Export className="inline-icon" /> `Export` - Exports the selection as an Image, SVG or PDF.
-* <PlusCircle className="inline-icon" /> `Add to pack` - Adds the selection as an asset to a [Pack](../pack/#adding-a-component-into-a-pack)
+* <Scissors className="inline-icon" /> `Knippen` – Verwijdert de selectie en zet deze op het klembord.
+* <Copy className="inline-icon" /> `Kopiëren` – Kopieert de selectie naar het klembord.
+* <CopySimple className="inline-icon" /> `Dupliceren` – Maakt een kopie van de selectie die u op het canvas kunt plaatsen.
+* <Trash className="inline-icon" /> `Verwijderen` – Verwijdert de selectie.
+* <Layout className="inline-icon" /> `Ordenen` – Wijzigt de [volgorde](../layers#arrange) waarin de selectie en andere elementen op dezelfde [laag](../layers) over elkaar worden getekend.
+* <Wrench className="inline-icon" /> `Bewerkingen` – Spiegelt de selectie verticaal of horizontaal en biedt waar mogelijk extra bewerkingen voor de gebruikte renderer.
+* <Faders className="inline-icon" /> `Eigenschappen` – Opent de eigenschappen van de selectie. De standaardeigenschappen zijn positie, draaiing en afschuiving.
+* <Folder className="inline-icon" /> `Verzameling wijzigen` – Wijzigt de [collectie](../tools/collection) waartoe de selectie behoort. Voer de naam in van een bestaande of nieuwe collectie.
+* <Stack className="inline-icon" /> `Verplaatsen naar laag` – Verplaatst de selectie naar een andere [laag](../layers).
+* <Export className="inline-icon" /> `Exporteren` – Exporteert de selectie als afbeelding, SVG of PDF.
+* <PlusCircle className="inline-icon" /> `Toevoegen aan pakket` – Voegt de selectie als onderdeel aan een [pakket](../pack/#adding-a-component-into-a-pack) toe.
 
-Special actions:
+Bijzondere acties
 
-* <Clipboard className="inline-icon" /> `Paste` - Using long press with the [Select tool](../tools/select) on an empty canvas position pastes the clipboard at that point.
-* <Polygon className="inline-icon" /> `Edit` - Enters edit mode for this specific [Polygon](../tools/polygon)
+* <Clipboard className="inline-icon" /> `Plakken` – Houd met het [selectiegereedschap](../tools/select) een lege plek op het canvas ingedrukt om de inhoud van het klembord daar te plakken.
+* <Polygon className="inline-icon" /> `Bewerken` – Opent de bewerkingsmodus voor de geselecteerde [veelhoek](../tools/polygon).

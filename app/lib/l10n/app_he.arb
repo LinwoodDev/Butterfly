@@ -1,9 +1,9 @@
 {
-  "open": "פתח",
+  "open": "פתיחה",
   "@open": {
     "description": "Open a file or dialog"
   },
-  "revealInFileExplorer": "Reveal in file explorer",
+  "revealInFileExplorer": "הצגה בסייר הקבצים",
   "@revealInFileExplorer": {
     "description": "Reveal a file or folder in the operating system's file explorer"
   },
@@ -12,19 +12,19 @@
   "theme": "ערכת נושא",
   "darkTheme": "ערכת נושא כהה",
   "lightTheme": "ערכת נושא בהירה",
-  "systemTheme": "השתמש בערכת הנושא של המערכת",
+  "systemTheme": "שימוש בערכת הנושא של המערכת",
   "view": "תצוגה",
-  "contentViewport": "Content Viewport",
+  "contentViewport": "הגבלת אזור התצוגה",
   "@contentViewport": {
     "description": "Limit how far the viewport can move beyond the content"
   },
-  "limitViewportToPositiveCoordinates": "Limit Viewport to positive coordinates",
+  "limitViewportToPositiveCoordinates": "הגבלת התצוגה לקואורדינטות חיוביות",
   "@limitViewportToPositiveCoordinates": {
     "description": "Prevent the viewport from moving into negative coordinates"
   },
-  "off": "Off",
-  "canvas": "Canvas",
-  "interface": "Interface",
+  "off": "כבוי",
+  "canvas": "משטח ציור",
+  "interface": "ממשק",
   "@view": {
     "description": "View mode or menu"
   },
@@ -44,38 +44,38 @@
   "zoomIn": "הגדלה",
   "zoomOut": "הקטנה",
   "resetZoom": "איפוס זום",
-  "calibratedZoom": "Calibrated zoom",
-  "calibratedZoomDescription": "Use your display calibration so 100% zoom matches the document’s printed size.",
-  "calibrateDisplay": "Calibrate display",
-  "displayCalibrationDescription": "Measure the line between the two end marks with a ruler and enter its length in millimeters to calibrate this display. Calibrate again after changing the display or its scaling.",
-  "measuredLength": "Measured length",
-  "displayCalibrationInvalid": "Enter a positive length within the supported zoom range.",
-  "displayCalibrationQuestion": "How would you like to calibrate your display?",
-  "matchKnownLength": "Match a known length",
-  "measureReference": "Measure the line",
-  "enterDisplayData": "Enter display data",
-  "displayCalibrationAdjustDescription": "Set a known length, then adjust the line until the distance between its end marks matches your ruler or reference object. Use a shorter length if it does not fit on screen.",
-  "knownLength": "Known length",
-  "displayCalibrationDataDescription": "Enter your display’s physical pixel density. The current view’s device pixel ratio is detected automatically.",
-  "physicalPixelDensity": "Physical pixel density",
-  "devicePixelRatio": "Device pixel ratio",
-  "displayCalibrationSettingsDescription": "Match a known length, measure a reference or enter PPI. Saved for this display and scaling. Recalibrate after changing displays.",
+  "calibratedZoom": "זום מכויל",
+  "calibratedZoomDescription": "כיול המסך מאפשר להציג את המסמך בזום של 100% בגודל ההדפסה שלו.",
+  "calibrateDisplay": "כיול המסך",
+  "displayCalibrationDescription": "יש למדוד בסרגל את המרחק בין שני הסימונים ולהזין אותו במילימטרים. יש לכייל מחדש לאחר החלפת מסך או שינוי קנה המידה.",
+  "measuredLength": "אורך שנמדד",
+  "displayCalibrationInvalid": "יש להזין אורך חיובי בטווח הזום הנתמך.",
+  "displayCalibrationQuestion": "איך לכייל את המסך?",
+  "matchKnownLength": "התאמה לאורך ידוע",
+  "measureReference": "מדידת הקו",
+  "enterDisplayData": "הזנת נתוני המסך",
+  "displayCalibrationAdjustDescription": "יש להזין אורך ידוע ולהתאים את הקו עד שהמרחק בין הסימונים יתאים למדידה בסרגל או לאורך החפץ להשוואה. אם הקו חורג מהמסך, יש לבחור אורך קצר יותר.",
+  "knownLength": "אורך ידוע",
+  "displayCalibrationDataDescription": "יש להזין את צפיפות הפיקסלים הפיזית של המסך. יחס הפיקסלים של המכשיר בתצוגה הנוכחית מזוהה אוטומטית.",
+  "physicalPixelDensity": "צפיפות פיקסלים פיזית",
+  "devicePixelRatio": "יחס הפיקסלים במכשיר",
+  "displayCalibrationSettingsDescription": "אפשר להתאים לאורך ידוע, למדוד קו או להזין PPI. הכיול נשמר למסך ולקנה המידה הנוכחיים. יש לכייל מחדש לאחר החלפת מסך.",
   "strokeWidth": "עובי קו",
-  "strokeStyle": "Stroke style",
-  "dashLength": "Dash length",
-  "gapLength": "Gap length",
+  "strokeStyle": "סגנון הקו",
+  "dashLength": "אורך המקף",
+  "gapLength": "אורך הרווח",
   "includeEraser": "לכלול מחק?",
   "thinning": "הידקקות",
   "pen": "עט",
   "@pen": {
     "description": "Pen tool"
   },
-  "invertedPen": "Inverted Stylus",
+  "invertedPen": "עט דיגיטלי הפוך",
   "eraser": "מחק",
   "@eraser": {
     "description": "Eraser tool"
   },
-  "stroke": "Stroke",
+  "stroke": "קו",
   "label": "תווית",
   "@label": {
     "description": "Label tool"
@@ -84,8 +84,8 @@
   "@delete": {
     "description": "Delete action"
   },
-  "areYouSure": "האם אתה בטוח?",
-  "reallyDelete": "האם אתה בטוח שברצונך למחוק פריט זה?",
+  "areYouSure": "להמשיך?",
+  "reallyDelete": "למחוק את הפריט הזה?",
   "no": "לא",
   "yes": "כן",
   "undo": "ביטול",
@@ -101,7 +101,7 @@
     "description": "General settings"
   },
   "copyTitle": "הועתק ללוח",
-  "loading": "טוען...",
+  "loading": "בטעינה…",
   "enterText": "הזן את הטקסט",
   "size": "גודל",
   "@size": {
@@ -119,15 +119,15 @@
   "@count": {
     "description": "Count property"
   },
-  "space": "רווח",
+  "space": "מרווח",
   "@space": {
     "description": "Spacing property"
   },
   "background": "רקע",
-  "applyBackground": "Apply background",
-  "applyAreas": "Apply areas",
-  "currentPage": "Current page",
-  "allPages": "All pages",
+  "applyBackground": "החלת הרקע",
+  "applyAreas": "החלת האזורים",
+  "currentPage": "עמוד נוכחי",
+  "allPages": "כל העמודים",
   "box": "תיבה",
   "@box": {
     "description": "Box shape"
@@ -136,21 +136,21 @@
   "systemLocale": "שפת המערכת",
   "information": "מידע",
   "license": "רישיון",
-  "imprint": "אודות",
+  "imprint": "פרטי המו״ל",
   "privacypolicy": "מדיניות פרטיות",
   "sourceCode": "קוד מקור",
   "documentation": "תיעוד",
   "changelog": "יומן שינויים",
   "source": "מקור",
-  "existOverride": "פריט זה כבר קיים. האם לדרוס?",
+  "existOverride": "הפריט כבר קיים. להחליף אותו?",
   "description": "תיאור",
   "fill": "מילוי",
   "@fill": {
     "description": "Fill property"
   },
-  "defaultPalette": "פלטת צבעים ברירת מחדל",
+  "defaultPalette": "לוח צבעי ברירת המחדל",
   "highlighter": "מרקר",
-  "combinePaths": "Combine paths",
+  "combinePaths": "שילוב נתיבים",
   "add": "הוספה",
   "@add": {
     "description": "Add action"
@@ -159,7 +159,7 @@
   "@remove": {
     "description": "Remove action"
   },
-  "removeConfirm": "האם אתה בטוח שברצונך להסיר זאת?",
+  "removeConfirm": "להסיר את הפריט הזה?",
   "resetPalette": "איפוס פלטת צבעים",
   "custom": "מותאם אישית",
   "@custom": {
@@ -175,16 +175,16 @@
     "description": "Style property"
   },
   "solid": "אחיד",
-  "solidColor": "Solid color",
-  "gradient": "Gradient",
-  "gradientType": "Gradient type",
-  "linear": "Linear",
-  "radial": "Radial",
-  "tint": "Tint",
-  "blur": "Blur",
+  "solidColor": "צבע אחיד",
+  "gradient": "מעבר צבע",
+  "gradientType": "סוג מעבר הצבע",
+  "linear": "קווי",
+  "radial": "מעגלי",
+  "tint": "גוון",
+  "blur": "טשטוש",
   "double": "כפול",
   "dotted": "מנוקד",
-  "dottedDark": "Dotted dark",
+  "dottedDark": "מנוקד כהה",
   "dashed": "מקווקו",
   "wavy": "גלי",
   "fontWeight": "משקל גופן",
@@ -205,7 +205,7 @@
     "description": "Share action"
   },
   "spacing": "ריווח",
-  "padding": "Padding",
+  "padding": "ריווח פנימי",
   "@padding": {
     "description": "Padding around an exported image"
   },
@@ -222,7 +222,7 @@
   "@help": {
     "description": "Help action"
   },
-  "reallyReset": "האם אתה בטוח שברצונך לאפס זאת?",
+  "reallyReset": "לאפס את ההגדרה?",
   "whatToDo": "מה ברצונך לעשות?",
   "ignore": "התעלם",
   "@ignore": {
@@ -232,19 +232,19 @@
   "@backup": {
     "description": "Backup action"
   },
-  "backupConnection": "Backup connection",
-  "automaticBackups": "Automatic backups",
-  "automaticBackupsDescription": "Creates backups while Butterfly is running.",
-  "backupInterval": "Backup interval",
-  "backupNow": "Back up now",
-  "lastBackup": "Last backup",
-  "backupCreated": "Backup created",
-  "hour": "hour",
-  "hours": "hours",
-  "day": "day",
-  "days": "days",
-  "week": "week",
-  "weeks": "weeks",
+  "backupConnection": "חיבור לגיבוי",
+  "automaticBackups": "גיבויים אוטומטיים",
+  "automaticBackupsDescription": "יצירת גיבויים בזמן ש־Butterfly פועל.",
+  "backupInterval": "מרווח בין גיבויים",
+  "backupNow": "גיבוי עכשיו",
+  "lastBackup": "גיבוי אחרון",
+  "backupCreated": "הגיבוי נוצר",
+  "hour": "שעה",
+  "hours": "שעות",
+  "day": "יום",
+  "days": "ימים",
+  "week": "שבוע",
+  "weeks": "שבועות",
   "createdInNewerVersion": "הקובץ {fileName} נוצר בגרסה חדשה יותר ({fileVersion}). מה לעשות עם קובץ זה?",
   "@createdInNewerVersion": {
     "placeholders": {
@@ -259,7 +259,7 @@
     }
   },
   "waypoints": "נקודות ציון",
-  "origin": "מקור",
+  "origin": "ראשית הצירים",
   "@origin": {
     "description": "Origin point"
   },
@@ -268,7 +268,7 @@
     "description": "Import action"
   },
   "newContent": "חדש",
-  "selectElement": "בחר פריט",
+  "selectElement": "בחירת רכיב",
   "ctrlKey": "Ctrl",
   "shiftKey": "Shift",
   "altKey": "Alt",
@@ -278,11 +278,11 @@
     "description": "Input settings"
   },
   "behaviors": "התנהגויות",
-  "dataDirectory": "ספריית נתונים",
-  "dataDirectoryMoveFailed": "Could not move the data directory. The current path is unchanged.",
-  "warning": "Warning",
-  "platformExperimentalWarning": "Warning: This setting is experimental and can have problems on this platform.",
-  "changeDataDirectoryWarningContent": "Are you sure you want to change the data folder? You should make a backup of your data before proceeding.",
+  "dataDirectory": "תיקיית הנתונים",
+  "dataDirectoryMoveFailed": "לא ניתן להעביר את תיקיית הנתונים. הנתיב הנוכחי לא השתנה.",
+  "warning": "אזהרה",
+  "platformExperimentalWarning": "ההגדרה ניסיונית ועלולה לגרום לבעיות בפלטפורמה זו.",
+  "changeDataDirectoryWarningContent": "לשנות את תיקיית הנתונים? מומלץ לגבות את הנתונים לפני שממשיכים.",
   "defaultPath": "נתיב ברירת מחדל",
   "dateFormat": "תבנית תאריך",
   "updatedAt": "עודכן בתאריך: {dateTime}",
@@ -320,7 +320,7 @@
     "description": "Move action"
   },
   "copy": "העתק",
-  "openContextMenu": "Open context menu",
+  "openContextMenu": "פתיחת תפריט ההקשר",
   "@copy": {
     "description": "Copy action"
   },
@@ -328,7 +328,7 @@
   "@back": {
     "description": "Back action"
   },
-  "forward": "Forward",
+  "forward": "קדימה",
   "@forward": {
     "description": "Forward action"
   },
@@ -349,37 +349,37 @@
   },
   "notSet": "לא הוגדר",
   "enterLayer": "הזן את שם השכבה",
-  "eraseShapes": "Erase shapes",
-  "eraseShapeModeNone": "Don't erase shapes",
-  "eraseShapeModeTouchEdges": "Erase when touching edges",
-  "eraseShapeModeTouchAnywhere": "Erase when touching anywhere",
-  "selectElementModeTouchEdges": "Select when touching edges",
-  "selectElementModeTouchAnywhere": "Select when touching anywhere",
-  "selectElements": "בחר פריטים",
-  "deleteElements": "מחק פריטים",
-  "eraseAllElements": "Erase all elements",
-  "deleteElementsConfirm": "האם אתה בטוח שברצונך למחוק את הפריטים הנבחרים?",
+  "eraseShapes": "מחיקת צורות",
+  "eraseShapeModeNone": "ללא מחיקת צורות",
+  "eraseShapeModeTouchEdges": "מחיקה בנגיעה בקצה",
+  "eraseShapeModeTouchAnywhere": "מחיקה בנגיעה בכל נקודה",
+  "selectElementModeTouchEdges": "בחירה בנגיעה בקצה",
+  "selectElementModeTouchAnywhere": "בחירה בנגיעה בכל נקודה",
+  "selectElements": "בחירת רכיבים",
+  "deleteElements": "מחיקת רכיבים",
+  "eraseAllElements": "מחיקת כל הרכיבים",
+  "deleteElementsConfirm": "למחוק את הרכיבים שנבחרו?",
   "selectCustomCollection": "בחר אוסף מותאם אישית",
   "svg": "SVG",
   "@svg": {
     "description": "SVG format"
   },
   "sensitivity": "רגישות",
-  "selectionTolerance": "Selection tolerance",
-  "selectionToleranceDescription": "How close a pointer must be to an element or area to select it. Higher values make selection easier.",
-  "selectionHandleSensitivity": "Selection handle hit area",
-  "selectionHandleSensitivityDescription": "Size of the hit area around selection and area handles for all pointer types.",
-  "panGestureSensitivity": "Pan gesture sensitivity",
-  "panGestureSensitivityDescription": "Canvas movement from touch or trackpad gestures. Higher values move the canvas farther.",
-  "zoomGestureSensitivity": "Continuous zoom sensitivity",
-  "zoomGestureSensitivityDescription": "Zoom from pinching, trackpad gestures, and Ctrl+scroll. Higher values zoom farther.",
-  "rotationGestureSensitivity": "Rotation gesture sensitivity",
-  "rotationGestureSensitivityDescription": "Canvas rotation from gestures. Higher values rotate farther.",
-  "touchRotationDeadzone": "Touch rotation deadzone",
-  "touchRotationDeadzoneDescription": "How far to twist your fingers, in degrees, before the canvas starts rotating. Set to 0 for immediate rotation.",
-  "appFont": "App font",
-  "scrollPanSensitivity": "Scroll pan sensitivity",
-  "scrollPanSensitivityDescription": "Canvas movement from mouse wheel and trackpad scrolling. Higher values pan farther.",
+  "selectionTolerance": "טווח הבחירה",
+  "selectionToleranceDescription": "המרחק המרבי של הסמן מרכיב או מאזור כדי לבחור בו. ערך גבוה מקל על הבחירה.",
+  "selectionHandleSensitivity": "שטח הלחיצה של ידיות הבחירה",
+  "selectionHandleSensitivityDescription": "גודל השטח הפעיל סביב ידיות הבחירה והאזור לכל סוגי הסמנים.",
+  "panGestureSensitivity": "רגישות למחוות הזזה",
+  "panGestureSensitivityDescription": "ככל שהערך גבוה יותר, מחוות במסך המגע או במשטח המגע יזיזו את משטח הציור רחוק יותר.",
+  "zoomGestureSensitivity": "רגישות הזום הרציף",
+  "zoomGestureSensitivityDescription": "ערך גבוה מגביר את הזום בצביטה, במחוות במשטח המגע ובגלילה עם Ctrl.",
+  "rotationGestureSensitivity": "רגישות למחוות סיבוב",
+  "rotationGestureSensitivityDescription": "ככל שהערך גבוה יותר, משטח הציור מסתובב יותר באותה מחווה.",
+  "touchRotationDeadzone": "זווית מינימלית לסיבוב במגע",
+  "touchRotationDeadzoneDescription": "בכמה מעלות צריך לסובב את האצבעות לפני שמשטח הציור מתחיל להסתובב. ערך 0 מאפשר סיבוב מיידי.",
+  "appFont": "גופן היישום",
+  "scrollPanSensitivity": "רגישות ההזזה בגלילה",
+  "scrollPanSensitivityDescription": "ערך גבוה מזיז את משטח הציור רחוק יותר בגלילה עם גלגל העכבר או משטח המגע.",
   "horizontal": "אופקי",
   "vertical": "אנכי",
   "plain": "חלק",
@@ -395,24 +395,24 @@
   "@quad": {
     "description": "Background pattern"
   },
-  "music": "מוזיקה",
+  "music": "חמשות",
   "@music": {
     "description": "Background pattern"
   },
   "dark": "כהה",
-  "plainDark": "Plain dark",
-  "ruledDark": "עם שורות כהה",
-  "quadDark": "משובץ כהה",
-  "musicDark": "מוזיקה כהה",
+  "plainDark": "חלק כהה",
+  "ruledDark": "שורות על רקע כהה",
+  "quadDark": "משבצות על רקע כהה",
+  "musicDark": "חמשות על רקע כהה",
   "templates": "תבניות",
   "untitled": "ללא כותרת",
   "createTemplate": "צור תבנית",
   "createTemplateContent": "האם ברצונך ליצור תבנית ממסמך זה? המסמך המקורי יימחק.",
-  "fileName": "File name",
-  "noteTitle": "Note title",
-  "fileNameHint": "Characters that cannot be used in file names are replaced with underscores.",
-  "defaultFileName": "Default file name",
-  "templateFileNameDescription": "Documents opened from the template picker are saved automatically with this name. Templates without a name use the default configured in Data settings. Combine your own text with {dateExample} and {timeExample}. Characters that are not allowed in file names will be rejected.",
+  "fileName": "שם הקובץ",
+  "noteTitle": "כותרת הפתק",
+  "fileNameHint": "תווים שאסורים בשמות קבצים יוחלפו בקווים תחתונים.",
+  "defaultFileName": "שם הקובץ כברירת מחדל",
+  "templateFileNameDescription": "מסמכים שנפתחים מבורר התבניות נשמרים אוטומטית בשם זה. לתבניות ללא שם תשמש ברירת המחדל שבהגדרות הנתונים. אפשר לשלב טקסט עם {dateExample} ועם {timeExample}. תווים שאסורים בשמות קבצים יידחו.",
   "@templateFileNameDescription": {
     "placeholders": {
       "dateExample": {
@@ -425,19 +425,19 @@
       }
     }
   },
-  "preview": "Preview",
+  "preview": "תצוגה מקדימה",
   "replace": "החלף",
   "@replace": {
     "description": "Replace action"
   },
-  "reallyReplace": "האם אתה בטוח שברצונך להחליף את התבנית? לא ניתן לבטל פעולה זו!",
+  "reallyReplace": "להחליף את התבנית? לא ניתן לבטל פעולה זו.",
   "defaultTemplate": "תבנית ברירת מחדל",
   "insert": "הוסף",
   "@insert": {
     "description": "Insert action"
   },
   "document": "מסמך",
-  "documentStates": "Document states",
+  "documentStates": "מצבי מסמכים",
   "camera": "מצלמה",
   "@camera": {
     "description": "Camera tool"
@@ -455,7 +455,7 @@
     "description": "Area object"
   },
   "selectArea": "בחר אזור",
-  "aspectRatio": "יחס גובה-רוחב",
+  "aspectRatio": "יחס ממדים",
   "presets": "הגדרות קבועות מראש",
   "pagePortrait": "עמוד לאורך",
   "pageLandscape": "עמוד לרוחב",
@@ -467,8 +467,8 @@
   "@areas": {
     "description": "Areas list"
   },
-  "enterArea": "הזן את האזור",
-  "exitArea": "צא מהאזור",
+  "enterArea": "כניסה לאזור",
+  "exitArea": "יציאה מהאזור",
   "currentArea": "אזור נוכחי",
   "design": "עיצוב",
   "@design": {
@@ -478,7 +478,7 @@
   "@text": {
     "description": "Text tool"
   },
-  "welcome": "היי, זה Linwood Butterfly {codeName}",
+  "welcome": "ברוכים הבאים ל־Linwood Butterfly {codeName}!",
   "@welcome": {
     "placeholders": {
       "codeName": {
@@ -544,8 +544,8 @@
   "@pdf": {
     "description": "PDF format"
   },
-  "importPdf": "Import PDF",
-  "pdfImportSelectionCount": "{total, plural, =1{{selected} of 1 page selected} other{{selected} of {total} pages selected}}",
+  "importPdf": "ייבוא PDF",
+  "pdfImportSelectionCount": "{total, plural, =1{נבחרו {selected} מתוך עמוד אחד} other{נבחרו {selected} מתוך {total} עמודים}}",
   "@pdfImportSelectionCount": {
     "description": "Number of selected pages out of the total in the PDF import dialog",
     "placeholders": {
@@ -557,7 +557,7 @@
       }
     }
   },
-  "pdfImportCreateExportPreset": "Create export preset",
+  "pdfImportCreateExportPreset": "יצירת הגדרת ייצוא קבועה מראש",
   "selectPages": "בחר עמודים",
   "recentFiles": "קבצים אחרונים",
   "start": "התחל",
@@ -587,10 +587,19 @@
   "@exit": {
     "description": "Exit action"
   },
-  "noElements": "אין פריטים",
+  "noElements": "אין רכיבים",
   "invertSelection": "הפוך בחירה",
   "errorWhileImporting": "שגיאה במהלך הייבוא",
   "errorWhileImportingContent": "אירעה שגיאה במהלך ייבוא הקובץ",
+  "noteNotFound": "הפתק „{path}” לא נמצא.",
+  "@noteNotFound": {
+    "placeholders": {
+      "path": {
+        "type": "String",
+        "example": "Notes/Meeting.bfly"
+      }
+    }
+  },
   "showDetails": "הצג פרטים",
   "hideDetails": "הסתר פרטים",
   "error": "שגיאה",
@@ -613,12 +622,12 @@
   "@url": {
     "description": "URL field"
   },
-  "webDavUrlDescription": "Copy the full WebDAV address from your storage provider. For Nextcloud, open Files settings and copy the WebDAV URL.\n\nExample: https://cloud.example.com/remote.php/dav/files/USERNAME/",
-  "connectionUsernameDescription": "Enter the login name for your WebDAV account. For a Nextcloud URL ending in /files/USERNAME/, use the value shown in place of USERNAME.",
-  "connectionPasswordDescription": "Use your WebDAV password or an app password from your provider. For Nextcloud, open Personal settings → Security, create an app password named Butterfly, and paste it here.",
-  "connectionSyncRootDescription": "Keep the entire documents directory available offline, including its subfolders. For example, enable this to access all your notes without an internet connection.",
-  "deleteConnection": "Delete connection",
-  "deleteConnectionDescription": "Remove the connection \"{name}\" from Butterfly? Files stored in this connection will not be deleted.",
+  "webDavUrlDescription": "יש להעתיק את כתובת ה־WebDAV המלאה מספק האחסון. ב־Nextcloud אפשר להעתיק אותה מהגדרות הקבצים.\n\nלדוגמה: https://cloud.example.com/remote.php/dav/files/USERNAME/",
+  "connectionUsernameDescription": "יש להזין את שם המשתמש בחשבון WebDAV. אם כתובת Nextcloud מסתיימת ב־/files/USERNAME/, יש להשתמש בערך שמופיע במקום USERNAME.",
+  "connectionPasswordDescription": "אפשר להשתמש בסיסמת WebDAV או בסיסמת יישום מהספק. ב־Nextcloud יש לפתוח את הגדרות אישיות ← אבטחה, ליצור סיסמת יישום בשם Butterfly ולהדביק אותה כאן.",
+  "connectionSyncRootDescription": "שמירת תיקיית המסמכים כולה, כולל תיקיות המשנה, לשימוש לא מקוון. כך כל הפתקים יהיו זמינים גם ללא אינטרנט.",
+  "deleteConnection": "מחיקת החיבור",
+  "deleteConnectionDescription": "להסיר את החיבור „{name}” מ־Butterfly? הקבצים השמורים בחיבור לא יימחקו.",
   "@deleteConnectionDescription": {
     "placeholders": {
       "name": {
@@ -628,27 +637,30 @@
   },
   "connect": "התחבר",
   "username": "שם משתמש",
+  "encryptedArchive": "ארכיון ZIP מוצפן",
+  "incorrectPassword": "הסיסמה שגויה. יש לנסות שוב.",
+  "incorrectArchivePassword": "הסיסמה לקובץ ה־ZIP שגויה. יש לנסות שוב.",
   "password": "סיסמה",
-  "authenticationPassword": "Authentication password",
-  "documentEncryptionPassword": "Document encryption password",
-  "documentEncryptionPasswordDescription": "Choose a separate password to encrypt documents created in this connection. Use the same password on your other devices to open them. Leave empty to keep new documents unencrypted.\n\nExample: use a passphrase you can keep in your password manager.",
-  "documentEncryptionEnabled": "Document encryption enabled",
-  "reauthenticate": "Reauthenticate",
-  "addDocumentEncryptionPassword": "Add document encryption password",
-  "changeDocumentEncryptionPassword": "Change document encryption password",
-  "webNotSupported": "אינטרנט אינו נתמך",
+  "authenticationPassword": "סיסמת אימות",
+  "documentEncryptionPassword": "סיסמה להצפנת מסמכים",
+  "documentEncryptionPasswordDescription": "יש לבחור סיסמה נפרדת להצפנת מסמכים שנוצרים בחיבור הזה. לפתיחתם במכשירים אחרים יש להשתמש באותה סיסמה. אם השדה יישאר ריק, מסמכים חדשים לא יוצפנו.\n\nלדוגמה, אפשר לבחור ביטוי סודי ולשמור אותו במנהל הסיסמאות.",
+  "documentEncryptionEnabled": "הצפנת המסמכים מופעלת",
+  "reauthenticate": "אימות מחדש",
+  "addDocumentEncryptionPassword": "הוספת סיסמה להצפנת מסמכים",
+  "changeDocumentEncryptionPassword": "שינוי הסיסמה להצפנת מסמכים",
+  "webNotSupported": "לא נתמך בגרסת האינטרנט",
   "advanced": "מתקדם",
-  "symmetric": "Symmetric",
-  "perSide": "Per side",
-  "directory": "ספרייה",
-  "connectionNameDescription": "Choose a name to recognize this connection in Butterfly. It does not rename any folders on your device or server.\n\nExample: Nextcloud.",
-  "connectionDirectoryDescription": "Choose a base folder inside your WebDAV storage, for example Butterfly. Notes are stored in its Documents subfolder by default. Change the subfolder names under Advanced.",
-  "localConnectionDirectoryDescription": "Choose a base folder on this device with the folder button, or enter its full path, for example /path/to/folder or C:\\path\\to\\folder. Notes are stored in its Documents subfolder by default. Change the subfolder names under Advanced.",
-  "connectionPathDescription": "Choose where to store this type of content. For example, Documents uses a subfolder of the base folder, . uses the base folder itself, and an empty value disables this type. You can also enter a full path. For a local connection without a base folder, each enabled type needs a full path.",
-  "connectionPathRequired": "Choose an absolute base folder, or use absolute paths for the enabled directory types",
-  "connectionAlreadyExists": "A connection with this name already exists. Choose another name",
-  "documentsDirectory": "ספריית מסמכים",
-  "templatesDirectory": "ספריית תבניות",
+  "symmetric": "סימטרי",
+  "perSide": "לכל צד בנפרד",
+  "directory": "תיקייה",
+  "connectionNameDescription": "יש לבחור שם לזיהוי החיבור ב־Butterfly. שמות התיקיות במכשיר או בשרת לא ישתנו.\n\nלדוגמה: Nextcloud.",
+  "connectionDirectoryDescription": "יש לבחור תיקיית בסיס באחסון WebDAV, למשל Butterfly. כברירת מחדל הפתקים נשמרים בתיקיית המשנה Documents. אפשר לשנות את שמות תיקיות המשנה בהגדרות המתקדמות.",
+  "localConnectionDirectoryDescription": "יש לבחור תיקיית בסיס במכשיר בעזרת לחצן התיקייה או להזין נתיב מלא, למשל /path/to/folder או C:\\path\\to\\folder. כברירת מחדל הפתקים נשמרים בתיקיית המשנה Documents. אפשר לשנות את שמות תיקיות המשנה בהגדרות המתקדמות.",
+  "connectionPathDescription": "יש לבחור היכן לשמור תוכן מסוג זה. למשל, Documents מציין תיקיית משנה, נקודה (.) מציינת את תיקיית הבסיס ושדה ריק משבית סוג זה. אפשר גם להזין נתיב מלא. בחיבור מקומי ללא תיקיית בסיס נדרש נתיב מלא לכל סוג פעיל.",
+  "connectionPathRequired": "יש לציין נתיב מוחלט לתיקיית הבסיס או לכל סוג תיקייה פעיל",
+  "connectionAlreadyExists": "כבר קיים חיבור בשם הזה. יש לבחור שם אחר.",
+  "documentsDirectory": "תיקיית המסמכים",
+  "templatesDirectory": "תיקיית התבניות",
   "errorWhileCreatingConnection": "שגיאה ביצירת החיבור",
   "cannotConnect": "לא ניתן להתחבר",
   "urlNotValid": "כתובת האתר אינה תקינה",
@@ -656,9 +668,9 @@
   "@icon": {
     "description": "Icon property"
   },
-  "connectionIconDescription": "Optional URL of an image to use as the connection icon",
-  "chooseConnectionIcon": "Choose image",
-  "invalidConnectionIcon": "Choose a valid image file",
+  "connectionIconDescription": "כתובת תמונה לסמל החיבור (לא חובה)",
+  "chooseConnectionIcon": "בחירת תמונה",
+  "invalidConnectionIcon": "יש לבחור קובץ תמונה תקין",
   "update": "עדכון",
   "@update": {
     "description": "Update action"
@@ -668,47 +680,47 @@
   "@stable": {
     "description": "Release channel"
   },
-  "nightly": "לילי",
+  "nightly": "גרסה לילית",
   "@nightly": {
     "description": "Release channel"
   },
-  "checkForUpdates": "בדוק עדכונים",
-  "checkForUpdatesWarning": "בדיקת עדכונים תתחבר לאתר Butterfly כדי לקבל את המידע.",
+  "checkForUpdates": "בדיקת עדכונים",
+  "checkForUpdatesWarning": "בדיקת עדכונים מחייבת חיבור לאתר של Butterfly.",
   "usingLatestStable": "אתה משתמש בגרסה היציבה האחרונה",
   "usingLatestNightly": "אתה משתמש בגרסה הלילית האחרונה",
-  "copySystemInfo": "Copy system information",
-  "reportBug": "Report a bug",
-  "bugReportPreview": "Review these details and remove private information from the logs. Included details will be sent in the URL to Linwood and GitHub.",
-  "withoutSystemInfo": "Open without details",
-  "includeSystemInfo": "Include details",
+  "copySystemInfo": "העתקת פרטי המערכת",
+  "reportBug": "דיווח על תקלה",
+  "bugReportPreview": "יש לבדוק את הפרטים ולהסיר מידע פרטי מהיומנים. הפרטים שייכללו יישלחו בכתובת ה־URL אל Linwood ואל GitHub.",
+  "withoutSystemInfo": "פתיחה ללא פרטים",
+  "includeSystemInfo": "צירוף פרטים",
   "currentVersion": "גרסה נוכחית",
   "updateNow": "עדכן כעת",
   "shape": "צורה",
   "@shape": {
     "description": "Shape tool"
   },
-  "table": "Table",
+  "table": "טבלה",
   "@table": {
     "description": "Table tool and element"
   },
-  "rows": "Rows",
-  "columns": "Columns",
-  "row": "Row",
-  "column": "Column",
-  "insertRowBefore": "Insert row before",
-  "insertRowAfter": "Insert row after",
-  "insertColumnBefore": "Insert column before",
-  "insertColumnAfter": "Insert column after",
-  "deleteRow": "Delete row",
-  "deleteColumn": "Delete column",
-  "cellColor": "Cell color",
-  "cellBorders": "Cell borders",
-  "cellBorder": "Cell border",
-  "horizontalBorder": "Horizontal border",
-  "verticalBorder": "Vertical border",
-  "rowHeight": "Row height",
-  "columnWidth": "Column width",
-  "border": "Border",
+  "rows": "שורות",
+  "columns": "עמודות",
+  "row": "שורה",
+  "column": "עמודה",
+  "insertRowBefore": "הוספת שורה מעל",
+  "insertRowAfter": "הוספת שורה מתחת",
+  "insertColumnBefore": "הוספת עמודה לפני",
+  "insertColumnAfter": "הוספת עמודה אחרי",
+  "deleteRow": "מחיקת שורה",
+  "deleteColumn": "מחיקת עמודה",
+  "cellColor": "צבע התא",
+  "cellBorders": "גבולות התא",
+  "cellBorder": "גבול התא",
+  "horizontalBorder": "גבול אופקי",
+  "verticalBorder": "גבול אנכי",
+  "rowHeight": "גובה השורה",
+  "columnWidth": "רוחב העמודה",
+  "border": "גבול",
   "circle": "עיגול",
   "@circle": {
     "description": "Shape type"
@@ -730,7 +742,7 @@
   "topRight": "ימין למעלה",
   "bottomLeft": "שמאל למטה",
   "bottomRight": "ימין למטה",
-  "zoomPosition": "Camera controls position",
+  "zoomPosition": "מיקום פקדי המצלמה",
   "@zoomPosition": {
     "description": "Choose where the zoom controls appear"
   },
@@ -749,11 +761,11 @@
   "@conflict": {
     "description": "Conflict status"
   },
-  "keepLocal": "שמור מקומי",
-  "keepConnection": "שמור חיבור",
-  "keepBoth": "שמור את שניהם",
+  "keepLocal": "שמירת הגרסה המקומית",
+  "keepConnection": "שמירת הגרסה המרוחקת",
+  "keepBoth": "שמירת שתי הגרסאות",
   "forAll": "עבור הכל",
-  "fileConflict": "לקובץ {file} בחיבור {connection} יש התנגשות",
+  "fileConflict": "יש התנגשות בין גרסאות הקובץ {file} בחיבור {connection}.",
   "@fileConflict": {
     "placeholders": {
       "file": {
@@ -770,54 +782,54 @@
   "@offline": {
     "description": "Offline status"
   },
-  "localLatest": "מקומי אחרון",
-  "connectionLatest": "חיבור אחרון",
+  "localLatest": "הגרסה המקומית חדשה יותר",
+  "connectionLatest": "הגרסה המרוחקת חדשה יותר",
   "path": "נתיב",
   "@path": {
     "description": "Path property"
   },
   "folderSynced": "התיקייה סונכרנה",
-  "syncRootDirectory": "סנכרן ספריית שורש",
-  "stylus": "Stylus",
-  "penOnlyInput": "Stylus only input",
+  "syncRootDirectory": "סנכרון תיקיית השורש",
+  "stylus": "עט דיגיטלי",
+  "penOnlyInput": "קלט מעט דיגיטלי בלבד",
   "@penOnlyInput": {
     "description": "Setting to enable stylus only input mode"
   },
-  "penOnlyInputAutoDescription": "Automatically enables stylus-only mode when a stylus is detected. This setting only lasts for the current session.",
-  "penOnlyInputOnDescription": "Always reject touch and mouse input, only accept stylus input.",
-  "penOnlyInputOffDescription": "Accept all input types including touch, mouse, and stylus.",
-  "automatic": "Automatic",
-  "alwaysOn": "Always on",
-  "alwaysOff": "Always off",
-  "showPenOnlyToggle": "Show stylus only toggle",
+  "penOnlyInputAutoDescription": "זיהוי עט דיגיטלי מפעיל אוטומטית מצב עט בלבד עד לסיום ההפעלה הנוכחית.",
+  "penOnlyInputOnDescription": "קבלת קלט מעט דיגיטלי בלבד והתעלמות ממגע ומעכבר.",
+  "penOnlyInputOffDescription": "קבלת כל סוגי הקלט, כולל מגע, עכבר ועט דיגיטלי.",
+  "automatic": "אוטומטי",
+  "alwaysOn": "תמיד פעיל",
+  "alwaysOff": "תמיד כבוי",
+  "showPenOnlyToggle": "הצגת מתג למצב עט בלבד",
   "@showPenOnlyToggle": {
     "description": "Setting to show stylus only toggle button when stylus is detected"
   },
   "inputGestures": "מחוות קלט",
-  "inputGesturesDescription": "Lets you move and zoom the canvas with touch gestures, even while a drawing tool is selected.",
-  "nativeTitleBar": "סרגל כותרת מקורי",
-  "mode": "Mode",
+  "inputGesturesDescription": "אפשר להזיז את משטח הציור ולשנות זום במחוות מגע גם כשנבחר כלי ציור.",
+  "nativeTitleBar": "שורת הכותרת של המערכת",
+  "mode": "מצב",
   "syncMode": "מצב סנכרון",
   "connection": "חיבור",
   "always": "תמיד",
   "@always": {
     "description": "Frequency"
   },
-  "noMobile": "לא בנייד",
-  "syncModeAlwaysDescription": "Syncs remote files automatically whenever they change.",
-  "syncModeNoMobileDescription": "Syncs automatically except on mobile devices, which can reduce mobile data usage.",
+  "noMobile": "ללא נתונים סלולריים",
+  "syncModeAlwaysDescription": "סנכרון אוטומטי של קבצים מרוחקים בכל שינוי.",
+  "syncModeNoMobileDescription": "סנכרון אוטומטי למעט בעת שימוש בנתונים סלולריים.",
   "manual": "ידני",
   "@manual": {
     "description": "Manual mode"
   },
-  "syncModeManualDescription": "Only syncs when you start it yourself.",
+  "syncModeManualDescription": "סנכרון רק בהפעלה ידנית.",
   "search": "חיפוש",
-  "searchDocument": "Search this document",
-  "searchDocumentHelp": "Find pages, text, areas, waypoints, and tools.",
-  "searchNoResults": "No results found",
-  "searchNoResultsHelp": "Try a different word or phrase.",
-  "searchFailed": "Search couldn't be completed",
-  "searchFailedHelp": "Try searching again.",
+  "searchDocument": "חיפוש במסמך זה",
+  "searchDocumentHelp": "חיפוש עמודים, טקסט, אזורים, נקודות ציון וכלים.",
+  "searchNoResults": "לא נמצאו תוצאות",
+  "searchNoResultsHelp": "אפשר לנסות מילה או ביטוי אחר.",
+  "searchFailed": "לא ניתן להשלים את החיפוש",
+  "searchFailedHelp": "יש לנסות לחפש שוב.",
   "@search": {
     "description": "Search action"
   },
@@ -833,11 +845,11 @@
   "@unpin": {
     "description": "Pin action"
   },
-  "element": "פריט",
+  "element": "רכיב",
   "@element": {
     "description": "Element object"
   },
-  "painter": "צייר",
+  "painter": "כלי ציור",
   "@painter": {
     "description": "Painter object"
   },
@@ -850,8 +862,8 @@
     "description": "Note object"
   },
   "packs": "חבילות",
-  "textures": "Textures",
-  "fonts": "Fonts",
+  "textures": "מרקמים",
+  "fonts": "גופנים",
   "@packs": {
     "description": "Asset pack"
   },
@@ -891,8 +903,8 @@
     "description": "Input device"
   },
   "shortcuts": "קיצורי דרך",
-  "repeatedTapShortcuts": "Double and triple taps",
-  "repeatedTapShortcutsDescription": "Assigning any shortcut in this section can delay normal taps and the start of drawing for its matching input while Butterfly checks for more taps. Moving far enough resumes normal input without waiting for the tap timeout. Set both double- and triple-tap shortcuts for that input to None to remove this delay.",
+  "repeatedTapShortcuts": "הקשות כפולות ומשולשות",
+  "repeatedTapShortcutsDescription": "הקצאת קיצור כאן עלולה לעכב הקשה רגילה או התחלת ציור באותו אמצעי קלט בזמן ש־Butterfly ממתין להקשות נוספות. תנועה מספקת מחדשת את הקלט מיד. לביטול ההשהיה יש לבחור באפשרות ללא בשני הקיצורים, להקשה כפולה ומשולשת.",
   "middle": "אמצעי",
   "@middle": {
     "description": "Mouse button"
@@ -908,7 +920,7 @@
   "activeTool": "כלי פעיל",
   "activeToolDescription": "השתמש בכלי הנבחר כעת בסרגל הכלים",
   "handTool": "כלי היד",
-  "handToolDescription": "גרור כדי לנוע על פני משטח העבודה",
+  "handToolDescription": "גרירה להזזת משטח הציור",
   "toolOnToolbar": "כלי ספציפי בסרגל הכלים",
   "toolOnToolbarDescription": "השתמש בכלי במיקום שצוין בסרגל הכלים, החל מצד שמאל",
   "toolOnToolbarShort": "מיקום בסרגל הכלים: {display_position}",
@@ -944,7 +956,7 @@
   "newFolder": "תיקייה חדשה",
   "createPack": "צור חבילה",
   "editPack": "ערוך חבילה",
-  "packsDirectory": "ספריית חבילות",
+  "packsDirectory": "תיקיית החבילות",
   "stamp": "חותמת",
   "@stamp": {
     "description": "Stamp tool"
@@ -971,9 +983,9 @@
   "components": "רכיבים",
   "waypoint": "נקודת ציון",
   "actions": "פעולות",
-  "painters": "ציירים",
-  "breakingChangesTitle": "שינויים שוברים",
-  "breakingChangesMessage": "ישנם שינויים שוברים בגרסה זו. אנא קרא את יומן השינויים לפני העדכון. גרסת הקובץ הנוכחית היא {version}, הגרסה החדשה היא {newVersion}.",
+  "painters": "כלי ציור",
+  "breakingChangesTitle": "שינויים שפוגעים בתאימות",
+  "breakingChangesMessage": "הגרסה כוללת שינויים שאינם תואמים לגרסאות קודמות. חשוב לקרוא את יומן השינויים לפני העדכון. גרסת הקובץ הנוכחית היא {version} והחדשה היא {newVersion}.",
   "@breakingChangesMessage": {
     "placeholders": {
       "version": {
@@ -993,16 +1005,16 @@
   "paragraph": "פסקה",
   "fontFamily": "משפחת גופנים",
   "smoothing": "החלקה",
-  "streamline": "ייעול",
+  "streamline": "ייצוב הקו",
   "presentation": "מצגת",
-  "simple": "Simple",
-  "createPresentation": "Create presentation",
-  "addSlide": "Add new slide",
-  "updateSlide": "Update slide",
-  "deleteSlide": "Delete slide",
-  "transitionDuration": "Transition duration",
-  "transitionDurationDescription": "How long the camera takes to move to the next slide. On the last slide, this is used when you add a new one.",
-  "transitionDurationValue": "{seconds}s transition",
+  "simple": "פשוט",
+  "createPresentation": "יצירת מצגת",
+  "addSlide": "הוספת שקופית חדשה",
+  "updateSlide": "עדכון השקופית",
+  "deleteSlide": "מחיקת השקופית",
+  "transitionDuration": "משך המעבר",
+  "transitionDurationDescription": "משך הזמן למעבר המצלמה לשקופית הבאה. בשקופית האחרונה ערך זה משמש להוספת שקופית חדשה.",
+  "transitionDurationValue": "מעבר של {seconds} שניות",
   "@transitionDurationValue": {
     "placeholders": {
       "seconds": {
@@ -1010,13 +1022,13 @@
       }
     }
   },
-  "configureKeyframe": "Configure keyframe",
-  "addKeyframe": "Add keyframe here",
-  "updateKeyframe": "Update from current camera",
-  "deleteKeyframe": "Delete keyframe",
-  "markAsSlide": "Mark as slide",
-  "removeSlideMarker": "Remove slide marker",
-  "frameValue": "Frame {frame}",
+  "configureKeyframe": "הגדרת תמונת מפתח",
+  "addKeyframe": "הוספת תמונת מפתח כאן",
+  "updateKeyframe": "עדכון לפי מצב המצלמה הנוכחי",
+  "deleteKeyframe": "מחיקת תמונת מפתח",
+  "markAsSlide": "סימון כשקופית",
+  "removeSlideMarker": "הסרת סימון השקופית",
+  "frameValue": "תמונה {frame}",
   "@frameValue": {
     "placeholders": {
       "frame": {
@@ -1024,7 +1036,7 @@
       }
     }
   },
-  "keyframeAtFrame": "Keyframe · Frame {frame}",
+  "keyframeAtFrame": "תמונת מפתח · תמונה {frame}",
   "@keyframeAtFrame": {
     "placeholders": {
       "frame": {
@@ -1032,7 +1044,7 @@
       }
     }
   },
-  "slideAtFrame": "Slide {slide} · Frame {frame}",
+  "slideAtFrame": "שקופית {slide} · תמונה {frame}",
   "@slideAtFrame": {
     "placeholders": {
       "slide": {
@@ -1043,7 +1055,7 @@
       }
     }
   },
-  "slideOf": "Slide {current} of {total}",
+  "slideOf": "שקופית {current} מתוך {total}",
   "@slideOf": {
     "placeholders": {
       "current": {
@@ -1058,7 +1070,7 @@
   "clearStyle": "נקה סגנון",
   "unknownImportType": "סוג ייבוא לא ידוע",
   "sureImportTemplate": "האם אתה בטוח שברצונך לייבא את התבנית?",
-  "frame": "מסגרת",
+  "frame": "תמונה",
   "@frame": {
     "description": "Frame object"
   },
@@ -1084,7 +1096,7 @@
   "exitPresentationDescription": "לחץ על מקש Esc או החלק למטה כדי לצאת מהמצגת",
   "pausePresentation": "השהה מצגת",
   "pausePresentationDescription": "הקש על המסך או לחץ על מקש הרווח כדי להשהות או להמשיך את המצגת",
-  "keyframe": "פריים מפתח",
+  "keyframe": "תמונת מפתח",
   "endOfPresentation": "הגעת לסוף המצגת",
   "startOfPresentation": "הגעת לתחילת המצגת",
   "palettes": "פלטות צבעים",
@@ -1112,8 +1124,8 @@
   "checkbox": "תיבת סימון",
   "deleted": "נמחק",
   "emphasis": "הדגשה",
-  "listBullet": "תבליט רשימה",
-  "strong": "חזק",
+  "listBullet": "רשימת תבליטים",
+  "strong": "הדגשה חזקה",
   "@strong": {
     "description": "Strong emphasis"
   },
@@ -1127,10 +1139,11 @@
     "description": "Files list"
   },
   "sortBy": "מיין לפי",
+  "sortByName": "מיון לפי שם",
   "location": "מיקום",
   "whatsNew": "מה חדש?",
-  "unstar": "הסר כוכב",
-  "star": "כוכב",
+  "unstar": "הסרת כוכב",
+  "star": "סימון בכוכב",
   "goUp": "עלה למעלה",
   "created": "נוצר",
   "@created": {
@@ -1151,11 +1164,11 @@
   "onlyOnUpdates": "רק בעדכונים",
   "visibility": "נראות",
   "captureThumbnail": "צלם תמונה ממוזערת",
-  "autoThumbnail": "Update thumbnail on close",
-  "autoThumbnailDescription": "Capture the last active page when you close this document. Manually capturing a thumbnail turns this off.",
-  "automaticThumbnailFraming": "Automatic thumbnail framing",
-  "wholePageContent": "Whole page content",
-  "lastViewport": "Last viewport",
+  "autoThumbnail": "עדכון תמונה ממוזערת בסגירה",
+  "autoThumbnailDescription": "צילום העמוד הפעיל האחרון בסגירת המסמך. צילום ידני של תמונה ממוזערת מכבה אפשרות זו.",
+  "automaticThumbnailFraming": "מסגור אוטומטי של תמונות ממוזערות",
+  "wholePageContent": "כל תוכן העמוד",
+  "lastViewport": "התצוגה האחרונה",
   "capturedThumbnail": "התמונה הממוזערת צולמה בהצלחה",
   "chooseLabelMode": "בחר מצב תווית",
   "foreground": "חזית",
@@ -1173,15 +1186,15 @@
   "@arrange": {
     "description": "Arrange menu"
   },
-  "bringToFront": "הבא לקדמה",
-  "sendToBack": "העבר לרקע",
-  "bringForward": "הבא קדימה",
-  "sendBackward": "שלח אחורה",
+  "bringToFront": "העברה לחזית",
+  "sendToBack": "העברה לאחור עד הסוף",
+  "bringForward": "קידום ברמה אחת",
+  "sendBackward": "הזזה רמה אחת לאחור",
   "rotation": "סיבוב",
-  "rotationStep": "Rotation step",
-  "zoomStep": "Zoom step",
-  "zoomStepDescription": "Amount used by the zoom in and zoom out keyboard shortcuts. Continuous zoom gestures use their own sensitivity setting.",
-  "direction": "Direction",
+  "rotationStep": "מדרגת סיבוב",
+  "zoomStep": "מדרגת זום",
+  "zoomStepDescription": "מידת ההגדלה וההקטנה בקיצורי המקלדת. למחוות זום רציף יש הגדרת רגישות נפרדת.",
+  "direction": "כיוון",
   "onlyAvailableLargerScreen": "זמין רק במסכים גדולים יותר",
   "toolbarPosition": "מיקום סרגל כלים",
   "@toolbarPosition": {
@@ -1191,8 +1204,8 @@
   "@rotate": {
     "description": "Rotate action"
   },
-  "rotateLeft": "Rotate left",
-  "rotateRight": "Rotate right",
+  "rotateLeft": "סיבוב שמאלה",
+  "rotateRight": "סיבוב ימינה",
   "spacer": "מרווח",
   "@spacer": {
     "description": "Spacer element"
@@ -1216,10 +1229,10 @@
   "ascending": "סדר עולה",
   "descending": "סדר יורד",
   "imageScale": "קנה מידה של תמונה",
-  "pdfScale": "PDF scale",
-  "svgScale": "SVG scale",
-  "noImageSelected": "No image selected",
-  "noSvgSelected": "No SVG selected",
+  "pdfScale": "קנה מידה של PDF",
+  "svgScale": "קנה מידה של SVG",
+  "noImageSelected": "לא נבחרה תמונה",
+  "noSvgSelected": "לא נבחר קובץ SVG",
   "select": "בחר",
   "@select": {
     "description": "Select action"
@@ -1232,7 +1245,7 @@
   "@texture": {
     "description": "Texture property"
   },
-  "platformTheme": "ערכת נושא של הפלטפורמה",
+  "platformTheme": "פריסת הממשק",
   "@platformTheme": {
     "description": "Choose whether the app follows the system, desktop, or mobile layout"
   },
@@ -1263,22 +1276,22 @@
   "@collaboration": {
     "description": "Allow multiple people to edit the same note together"
   },
-  "collaborationOptions": "Collaboration options",
-  "collaborationOptionsDescription": "Choose the default options for new collaboration sessions.",
-  "saveForCurrentSession": "Save for this session",
-  "saveAsDefault": "Save as default",
-  "syncToolbar": "Sync toolbar",
-  "syncToolbarDescription": "Keep the toolbar in sync with other collaborators.",
-  "syncCurrentPage": "Sync current page",
-  "syncCurrentPageDescription": "Switch pages together so everyone stays on the same page.",
-  "syncCurrentArea": "Sync current area",
-  "syncCurrentAreaDescription": "Switch areas together so everyone stays in the same area. Requires syncing the current page.",
-  "showCursor": "Show collaborator cursors",
-  "showCursorDescription": "See where other collaborators are pointing on the canvas.",
-  "showTemporary": "Show live previews",
-  "showTemporaryDescription": "See other collaborators' strokes and edits as they work, before they finish. Can impact performance on slower devices or connections.",
-  "webRtc": "Web RTC",
-  "webSocket": "Web Socket",
+  "collaborationOptions": "אפשרויות שיתוף פעולה",
+  "collaborationOptionsDescription": "בחירת ברירות המחדל למפגשי שיתוף פעולה חדשים.",
+  "saveForCurrentSession": "שמירה למפגש הנוכחי",
+  "saveAsDefault": "שמירה כברירת מחדל",
+  "syncToolbar": "סנכרון סרגל הכלים",
+  "syncToolbarDescription": "סנכרון סרגל הכלים עם שאר המשתתפים.",
+  "syncCurrentPage": "סנכרון העמוד הנוכחי",
+  "syncCurrentPageDescription": "מעבר משותף בין עמודים כדי שכולם יישארו באותו עמוד.",
+  "syncCurrentArea": "סנכרון האזור הנוכחי",
+  "syncCurrentAreaDescription": "מעבר משותף בין אזורים כדי שכולם יישארו באותו אזור. נדרש סנכרון של העמוד הנוכחי.",
+  "showCursor": "הצגת הסמנים של המשתתפים",
+  "showCursorDescription": "הצגת המקום שאליו מצביעים שאר המשתתפים במשטח הציור.",
+  "showTemporary": "הצגת תצוגות מקדימות בזמן אמת",
+  "showTemporaryDescription": "הצגת הקווים והעריכות של משתתפים אחרים תוך כדי עבודה. הדבר עלול לפגוע בביצועים במכשירים או בחיבורים איטיים.",
+  "webRtc": "WebRTC",
+  "webSocket": "WebSocket",
   "iceServer": "שרת ICE",
   "port": "פורט",
   "@port": {
@@ -1323,7 +1336,7 @@
   "@lock": {
     "description": "Lock action"
   },
-  "addElement": "הוסף פריט",
+  "addElement": "הוספת רכיב",
   "notDefaultConnection": "לא חיבור ברירת מחדל",
   "defaultConnection": "חיבור ברירת מחדל",
   "hide": "הסתר",
@@ -1365,11 +1378,11 @@
   "@address": {
     "description": "Address property"
   },
-  "spreadToPages": "פרוס על פני עמודים",
+  "spreadToPages": "פיצול לעמודים",
   "rootDirectorySpecifiedDescription": "ספריית השורש צוינה. כל נתיבי הספריות המתקדמות יהיו יחסיים לספרייה זו. השאר ריק כדי להשבית סוג ספרייה זה.",
   "rootDirectoryNotSpecifiedDescription": "ספריית השורש לא צוינה. נדרש שם. כל נתיבי הספריות המתקדמות יהיו מוחלטים. השאר ריק כדי להשבית סוג ספרייה זה.",
   "unsecureConnectionTitle": "חיבור לא מאובטח",
-  "unsecureConnectionMessage": "החיבור אינו מאובטח. הדבר עלול להוות סיכון אבטחתי. אנא המשך רק אם אתה בוטח בחיבור. טביעת האצבע sha1 היא {fingerprint}.",
+  "unsecureConnectionMessage": "החיבור אינו מאובטח ועלול להוות סיכון אבטחה. יש להמשיך רק אם החיבור מהימן. טביעת האצבע של SHA-1 היא {fingerprint}.",
   "@unsecureConnectionMessage": {
     "placeholders": {
       "fingerprint": {
@@ -1379,19 +1392,19 @@
     }
   },
   "continueAnyway": "המשך בכל זאת",
-  "zoomControl": "Camera controls",
+  "zoomControl": "פקדי המצלמה",
   "@zoomControl": {
     "description": "Show zoom controls in the canvas view"
   },
-  "showThumbnails": "Show thumbnails",
+  "showThumbnails": "הצגת תמונות ממוזערות",
   "@showThumbnails": {
     "description": "Show thumbnails for notes in the file list"
   },
-  "showNavigatorPreviews": "Show navigator previews",
+  "showNavigatorPreviews": "הצגת תצוגות מקדימות בנווט",
   "@showNavigatorPreviews": {
     "description": "Show cached preview thumbnails in the areas and pages navigators"
   },
-  "showNavigatorPreviewsDescription": "Show cached preview thumbnails in the areas and pages navigators",
+  "showNavigatorPreviewsDescription": "הצגת תמונות ממוזערות מהמטמון בנווטי האזורים והעמודים",
   "highContrast": "ניגודיות גבוהה",
   "@highContrast": {
     "description": "Use stronger contrast in the app theme"
@@ -1425,11 +1438,11 @@
   "@smoothNavigation": {
     "description": "Reduce the amount of rendering work while navigating"
   },
-  "edgePanAreaSwitching": "Edge pan area switching",
+  "edgePanAreaSwitching": "מעבר אזור בהזזה לקצה",
   "@edgePanAreaSwitching": {
     "description": "Switch areas when you pan near the edge of the canvas"
   },
-  "useAndroidSaf": "Use Android SAF",
+  "useAndroidSaf": "שימוש ב־SAF של Android",
   "exact": "מדויק",
   "@exact": {
     "description": "Exact match"
@@ -1480,8 +1493,8 @@
   "homeScreen": "מסך הבית",
   "lastNote": "פתק אחרון",
   "newNote": "פתק חדש",
-  "moveToLayer": "Move to layer",
-  "createLayer": "Create layer",
+  "moveToLayer": "העברה לשכבה",
+  "createLayer": "יצירת שכבה",
   "merge": "מזג",
   "@merge": {
     "description": "Merge action"
@@ -1498,7 +1511,7 @@
   "@other": {
     "description": "Other category"
   },
-  "countElements": "{count,plural, =0{אין פריטים} =1{פריט אחד} other{{count} פריטים}}",
+  "countElements": "{count,plural, =0{אין רכיבים} =1{רכיב אחד} other{{count} רכיבים}}",
   "@countElements": {
     "placeholders": {
       "count": {
@@ -1507,19 +1520,19 @@
       }
     }
   },
-  "colorToolbar": "סרגל כלים צבע",
+  "colorToolbar": "סרגל הצבעים",
   "yesButShowButtons": "כן, אבל הצג כפתורים",
   "optionsPanelPosition": "מיקום חלונית האפשרויות",
-  "hideDuration": "הסתר משך זמן",
+  "hideDuration": "משך ההיעלמות ההדרגתית",
   "animation": "אנימציה",
   "performance": "ביצועים",
-  "performanceDescription": "מותאם למהירות ושימוש בזיכרון. רק החלק הנראה של הפתק נאפה לתוך התמונה.",
-  "normalDescription": "מאזן בין איכות וביצועים. אופה תמונה המכסה פי 1.5 מהאזור הנראה, ומספק מעברים חלקים יותר בזמן גלילה.",
+  "performanceDescription": "דגש על מהירות וחיסכון בזיכרון. רק החלק הגלוי של הפתק מעובד מראש לתמונה.",
+  "normalDescription": "איזון בין איכות לביצועים. תמונה בגודל פי 1.5 מהשטח הגלוי מוכנה מראש לגלילה חלקה יותר.",
   "high": "גבוה",
-  "highDescription": "Maximizes quality at the cost of performance. Bakes an image covering 2 times the visible area, ensuring seamless rendering even during rapid scrolling or zooming.",
-  "extendedSliderRange": "Extended range",
-  "imageCacheSize": "Image cache size",
-  "imageCacheSizeDescription": "Limits the memory used to cache images per document. A larger cache can make scrolling smoother. Automatic uses the device’s RAM to choose a limit.",
+  "highDescription": "איכות מרבית על חשבון הביצועים. תמונה בגודל כפול מהשטח הגלוי מוכנה מראש לתצוגה חלקה גם בגלילה או בשינוי זום מהירים.",
+  "extendedSliderRange": "טווח מורחב",
+  "imageCacheSize": "גודל מטמון התמונות",
+  "imageCacheSizeDescription": "הגבלת הזיכרון למטמון התמונות בכל מסמך. מטמון גדול יותר יכול לשפר את חלקות הגלילה. במצב אוטומטי הגבול נקבע לפי זיכרון ה־RAM במכשיר.",
   "renderResolution": "רזולוציית רינדור",
   "translate": "תרגם",
   "@translate": {
@@ -1544,22 +1557,22 @@
   "@offset": {
     "description": "Offset property"
   },
-  "end": "End",
-  "radius": "Radius",
-  "focalPoint": "Focal point",
-  "useOffCenterStartPoint": "Use an off-center start point",
-  "focal": "Focal",
-  "focalRadius": "Focal radius",
-  "colorStops": "Color stops",
-  "addStop": "Add stop",
+  "end": "סוף",
+  "radius": "רדיוס",
+  "focalPoint": "מוקד",
+  "useOffCenterStartPoint": "שימוש בנקודת התחלה מחוץ למרכז",
+  "focal": "מוקדי",
+  "focalRadius": "רדיוס המוקד",
+  "colorStops": "נקודות צבע",
+  "addStop": "הוספת נקודת צבע",
   "positionDependent": "תלוי מיקום",
   "flipHorizontal": "הפוך אופקית",
   "flipVertical": "הפוך אנכית",
   "grayscale": "גווני אפור",
-  "moveOnGesture": "הזז במחווה",
+  "moveOnGesture": "הזזת משטח הציור במחוות",
   "exportAllFiles": "ייצא את כל הקבצים",
   "restoreSettingsFromFile": "שחזר הגדרות מקובץ",
-  "resetAllSettings": "Reset all settings",
+  "resetAllSettings": "איפוס כל ההגדרות",
   "exportSettingsToFile": "ייצא הגדרות לקובץ",
   "barcode": "ברקוד",
   "@barcode": {
@@ -1581,107 +1594,107 @@
   "moveLeft": "הזז שמאלה",
   "moveRight": "הזז ימינה",
   "bundledPacks": "חבילות כלולות",
-  "component": "Component",
+  "component": "רכיב",
   "@component": {
     "description": "Component object"
   },
   "selectComponent": "בחר רכיב",
   "bundlePackInDocument": "כלול חבילה במסמך",
-  "bundledPacksDescription": "חבילות כלולות נכללות במסמך וניתן להשתמש בהן רק לשיתוף עם המסמך. ניתן להשתמש בנכסים במסמך רק אם החבילה מותקנת. ניתן להתקין חבילות על ידי לחיצה עליהן.",
-  "fillAlpha": "שקיפות מילוי",
+  "bundledPacksDescription": "החבילות מצורפות למסמך רק כדי לשתף אותן יחד איתו. כדי להשתמש במשאבים של חבילה במסמך יש להתקין אותה בלחיצה עליה.",
+  "fillAlpha": "אטימות המילוי",
   "packagedFile": "קובץ ארוז",
   "rawFile": "קובץ גולמי",
-  "webSocketDescription": "המכשיר שלך מארח את השרת, כך שמשתפי פעולה יכולים להצטרף רק דרך אותה רשת או מכל מקום אם תעביר את הפורט בנתב שלך.",
-  "swampDescription": "ההודעות שלך מנותבות דרך שרת ממסר מאובטח עם הצפנה מקצה לקצה. נדרשת כתובת שרת Swamp ליצירת סשן.",
-  "swampAccessToken": "Swamp access token",
-  "swampTokenRequired": "Swamp access token required",
-  "swampRememberToken": "Remember token for this server",
-  "swampTokenStorageFailed": "Could not update the saved Swamp access token.",
+  "webSocketDescription": "השרת פועל במכשיר שלך. משתתפים יכולים להצטרף מאותה רשת, או מכל מקום אם הוגדרה הפניית פורט בנתב.",
+  "swampDescription": "ההודעות מועברות דרך שרת ממסר מאובטח עם הצפנה מקצה לקצה. ליצירת מפגש נדרשת כתובת שרת Swamp.",
+  "swampAccessToken": "אסימון גישה ל־Swamp",
+  "swampTokenRequired": "נדרש אסימון גישה ל־Swamp",
+  "swampRememberToken": "שמירת האסימון לשרת הזה",
+  "swampTokenStorageFailed": "לא ניתן לעדכן את אסימון הגישה השמור ל־Swamp.",
   "createRawNote": "צור פתק גולמי",
   "polygon": "מצולע",
   "@polygon": {
     "description": "Polygon shape"
   },
-  "finishShape": "סיים צורה",
-  "submit": "שלח",
+  "finishShape": "סגירת הצורה",
+  "submit": "אישור ללא סגירה",
   "@submit": {
     "description": "Submit action"
   },
-  "math": "Math",
+  "math": "מתמטיקה",
   "@math": {
     "description": "Math tool"
   },
-  "ignorePressure": "Ignore pressure",
+  "ignorePressure": "התעלמות מהלחץ",
   "@ignorePressure": {
     "description": "Choose how stylus pressure is handled"
   },
-  "ignoreFirstPressureDescription": "Ignores the first pressure reading, which can be inaccurate on some styluses.",
-  "ignorePressureNeverDescription": "Uses every pressure reading from the stylus.",
-  "ignorePressureAlwaysDescription": "Ignores pressure and treats the stylus as fully pressed.",
-  "temporary": "Temporary",
-  "simpleToolbarVisibility": "Simple toolbar visibility",
+  "ignoreFirstPressureDescription": "התעלמות ממדידת הלחץ הראשונה, שעלולה להיות לא מדויקת בעטים מסוימים.",
+  "ignorePressureNeverDescription": "שימוש בכל מדידות הלחץ של העט.",
+  "ignorePressureAlwaysDescription": "התעלמות ממדידות הלחץ והתייחסות לעט כאילו נלחץ בעוצמה מרבית.",
+  "temporary": "זמני",
+  "simpleToolbarVisibility": "הצגת סרגל הכלים הפשוט",
   "@simpleToolbarVisibility": {
     "description": "Choose when the simplified toolbar is shown"
   },
-  "autosaveDelay": "Autosave delay",
+  "autosaveDelay": "השהיה לפני שמירה אוטומטית",
   "@autosaveDelay": {
     "description": "Wait time before delayed autosave runs"
   },
-  "saved": "Saved",
+  "saved": "נשמר",
   "@saved": {
     "description": "Save status"
   },
-  "saving": "Saving...",
+  "saving": "בתהליך שמירה…",
   "@saving": {
     "description": "Save status"
   },
-  "readOnly": "Read only",
-  "saveDelayed": "Save delayed",
-  "unsaved": "Unsaved",
+  "readOnly": "לקריאה בלבד",
+  "saveDelayed": "השמירה נדחתה",
+  "unsaved": "לא נשמר",
   "@unsaved": {
     "description": "Save status"
   },
-  "pdfEmptyDescription": "There are currently no areas to export. Please select at least one area using the plus button in the top right corner or add all areas from the current page or from the whole document below.",
-  "densityMaximize": "Maximize",
+  "pdfEmptyDescription": "אין עדיין אזורים לייצוא. יש לבחור לפחות אזור אחד בלחצן הפלוס בפינה הימנית העליונה או להוסיף למטה את כל האזורים בעמוד הנוכחי או במסמך כולו.",
+  "densityMaximize": "הגדלה מרבית",
   "@densityMaximize": {
     "description": "Density value"
   },
-  "customizeShortcuts": "Customize shortcuts",
-  "clickToSave": "Click to save",
-  "toolbars": "Toolbars",
-  "logs": "Logs",
-  "ruledSimple": "Ruled simple",
-  "ruledSimpleDark": "Ruled simple dark",
-  "quadSimple": "Quad simple",
-  "quadSimpleDark": "Quad simple dark",
-  "redLinedRuled": "Red lined ruled",
-  "redLinedRuledDark": "Red lined ruled dark",
-  "redLinedQuad": "Red lined quad",
-  "redLinedQuadDark": "Red lined quad dark",
-  "noItemSelected": "No item selected",
-  "areaAsInitial": "Open area as initial view",
-  "swap": "Swap",
+  "customizeShortcuts": "התאמת קיצורי דרך",
+  "clickToSave": "לחיצה לשמירה",
+  "toolbars": "סרגלי כלים",
+  "logs": "יומנים",
+  "ruledSimple": "שורות פשוטות",
+  "ruledSimpleDark": "שורות פשוטות על רקע כהה",
+  "quadSimple": "משבצות פשוטות",
+  "quadSimpleDark": "משבצות פשוטות על רקע כהה",
+  "redLinedRuled": "שורות עם קו אדום",
+  "redLinedRuledDark": "שורות עם קו אדום על רקע כהה",
+  "redLinedQuad": "משבצות עם קו אדום",
+  "redLinedQuadDark": "משבצות עם קו אדום על רקע כהה",
+  "noItemSelected": "לא נבחר פריט",
+  "areaAsInitial": "פתיחת האזור כתצוגה ראשונית",
+  "swap": "החלפה",
   "@swap": {
     "description": "Two elements swap their positions"
   },
-  "hideFileExtension": "Hide file extension",
-  "aspectRatioHint": "eg. 16:9 or 1.5",
+  "hideFileExtension": "הסתרת סיומת הקובץ",
+  "aspectRatioHint": "למשל 16:9 או 1.5",
   "@aspectRatioHint": {
     "description": "Hint text for aspect ratio input"
   },
-  "newFromTemplateShortcut": "New from template",
-  "exportAsTextShortcut": "Export as text",
-  "exportAsImageShortcut": "Export as image",
-  "exportAsPdfShortcut": "Export as PDF",
-  "exportAsSvgShortcut": "Export as SVG",
-  "changePathShortcut": "Change path",
-  "fullScreenShortcut": "Full screen",
-  "doublePressAction": "Double press action",
-  "triplePressAction": "Triple press action",
-  "twoFingerTap": "Two-finger tap",
-  "threeFingerTap": "Three-finger tap",
-  "longPress": "Long press",
-  "toolNumber": "Tool {number}",
+  "newFromTemplateShortcut": "יצירה מתבנית",
+  "exportAsTextShortcut": "ייצוא כטקסט",
+  "exportAsImageShortcut": "ייצוא כתמונה",
+  "exportAsPdfShortcut": "ייצוא כ־PDF",
+  "exportAsSvgShortcut": "ייצוא כ־SVG",
+  "changePathShortcut": "שינוי הנתיב",
+  "fullScreenShortcut": "מסך מלא",
+  "doublePressAction": "פעולה בלחיצה כפולה",
+  "triplePressAction": "פעולה בלחיצה משולשת",
+  "twoFingerTap": "הקשה בשתי אצבעות",
+  "threeFingerTap": "הקשה בשלוש אצבעות",
+  "longPress": "לחיצה ארוכה",
+  "toolNumber": "כלי {number}",
   "@toolNumber": {
     "placeholders": {
       "number": {
@@ -1689,26 +1702,26 @@
       }
     }
   },
-  "holdShortcuts": "Hold Shortcuts",
-  "holdShortcutsDescription": "Hold a key to temporarily switch to another tool. Releasing the key switches back to the previous tool.",
-  "key": "Key",
-  "bringMovedElementsToFront": "Bring moved elements to front",
-  "addTool": "Add tool",
-  "nextPage": "Next page",
-  "previousPage": "Previous page",
-  "persistenceDocumentStates": "Persistent document states",
-  "persistentStatesEnabled": "Enable persistent document states",
-  "persistentStateCurrentPage": "Current page",
-  "persistentStateViewport": "Viewport position and zoom",
-  "persistentStateSelectedTool": "Selected tool",
-  "persistentStateMaxRecords": "Maximum stored records",
-  "persistentStateDeleteOlderThanDays": "Delete records older than days",
-  "persistentStateCleanup": "Clean up stored states",
-  "persistentStateCleanupDescription": "Delete records older than the limits above",
-  "persistentStateCleanupInProgress": "Cleaning up...",
-  "persistentStateDefaultLocks": "Default locks",
-  "persistentStateDefaultLocksDescription": "Apply these locks when a document has no saved state",
-  "persistentStateCleanupFeedback": "{locations, plural, =1{Cleaned up 1 storage location} other{Cleaned up {locations} storage locations}}; {records, plural, =1{removed 1 record} other{removed {records} records}}.",
+  "holdShortcuts": "קיצורי דרך בהחזקה",
+  "holdShortcutsDescription": "החזקת מקש לחוץ מעבירה זמנית לכלי אחר. שחרור המקש מחזיר לכלי הקודם.",
+  "key": "מקש",
+  "bringMovedElementsToFront": "העברת רכיבים שהוזזו לחזית",
+  "addTool": "הוספת כלי",
+  "nextPage": "העמוד הבא",
+  "previousPage": "העמוד הקודם",
+  "persistenceDocumentStates": "מצבי מסמכים שמורים",
+  "persistentStatesEnabled": "שמירת מצבי מסמכים בין הפעלות",
+  "persistentStateCurrentPage": "עמוד נוכחי",
+  "persistentStateViewport": "מיקום התצוגה והזום",
+  "persistentStateSelectedTool": "הכלי שנבחר",
+  "persistentStateMaxRecords": "מספר רשומות מרבי לשמירה",
+  "persistentStateDeleteOlderThanDays": "מחיקת רשומות ישנות יותר ממספר ימים זה",
+  "persistentStateCleanup": "ניקוי מצבים שמורים",
+  "persistentStateCleanupDescription": "מחיקת רשומות ישנות שחורגות מהמגבלות שלמעלה",
+  "persistentStateCleanupInProgress": "הניקוי מתבצע…",
+  "persistentStateDefaultLocks": "נעילות ברירת המחדל",
+  "persistentStateDefaultLocksDescription": "החלת נעילות אלה כשאין למסמך מצב שמור",
+  "persistentStateCleanupFeedback": "{locations, plural, =1{נוקה מיקום אחסון אחד} other{נוקו {locations} מיקומי אחסון}}. {records, plural, =1{הוסרה רשומה אחת} other{הוסרו {records} רשומות}}.",
   "@persistentStateCleanupFeedback": {
     "placeholders": {
       "locations": {
@@ -1719,102 +1732,103 @@
       }
     }
   },
-  "autosaveEnabledDescription": "Saves changes automatically as you work.",
-  "autosaveDelayedDescription": "Saves changes automatically after the selected delay.",
-  "autosaveShowButtonDescription": "Saves automatically and also keeps the save button visible.",
-  "autosaveDisabledDescription": "Only saves when you use the save command.",
-  "hideCursorWhileDrawingDescription": "Hides the mouse pointer while you draw, so it does not cover your stroke.",
-  "onStartupHomeScreenDescription": "Opens the home screen when Butterfly starts.",
-  "onStartupLastNoteDescription": "Reopens your most recently used note when Butterfly starts.",
-  "onStartupNewNoteDescription": "Creates a new note when Butterfly starts.",
-  "floatingEditor": "Floating editor",
-  "floatingEditorDescription": "Floats the editor controls over the canvas on wide screens.",
-  "smoothNavigationDescription": "Makes panning and zooming feel smoother by simplifying the canvas while it is moving.",
-  "edgePanAreaSwitchingDescription": "Switches to a neighboring area when you pan near the edge of the canvas.",
-  "collaborationDescription": "Allows multiple people to edit the same note together in real time.",
-  "verbose": "Verbose",
-  "showVerboseLogsDescription": "Includes detailed diagnostic messages in the log view and console. These messages can help when troubleshooting a problem.",
-  "bringMovedElementsToFrontDescription": "Places an element above overlapping elements after you move it.",
-  "persistenceDocumentStatesDescription": "Controls which parts of your workspace Butterfly remembers for each note, such as the current page, zoom, and selected tool.",
-  "persistentStatesEnabledDescription": "Store document state information between app sessions",
-  "persistentStateCurrentPageDescription": "Remember the current page when reopening a file",
-  "persistentStateViewportDescription": "Remember the viewport position, zoom and rotation for each page",
-  "persistentStateSelectedToolDescription": "Remember the selected tool when reopening a file",
-  "persistentStateLocksDescription": "Remember lock settings when reopening a file",
-  "persistentStateNavigatorDescription": "Remember the navigator state when reopening a file",
-  "persistentStateLayersDescription": "Remember the layer panel state when reopening a file",
-  "persistentStateAreasDescription": "Remember the area panel state when reopening a file",
-  "persistentStateAutoThumbnail": "Automatic thumbnails",
-  "persistentStateAutoThumbnailDescription": "Show the per-document switch and allow thumbnails to update when documents close",
-  "persistentStateMaxRecordsDescription": "Keep at most this many stored states per file",
-  "persistentStateDeleteOlderThanDaysDescription": "Delete stored states older than this many days",
-  "contentViewportDescription": "Limits how far you can pan away from the content of your note.",
-  "limitViewportPositiveDescription": "Keeps the canvas within the area to the right and below its starting point.",
-  "startInFullScreenDescription": "Opens Butterfly in full-screen mode when supported.",
-  "designDescription": "Changes the overall visual style of Butterfly without changing whether the app uses light or dark colors.",
-  "platformThemeDescription": "Lets you use the desktop or mobile layout instead of the layout Butterfly normally chooses for your device.",
-  "densityDescription": "Changes the spacing and size of interface elements. It does not change the size of your note content.",
-  "highContrastDescription": "Uses stronger color differences to make controls and text easier to distinguish.",
-  "nativeTitleBarDescription": "Uses your operating system's standard window title bar instead of Butterfly's custom title bar.",
-  "propertiesDescription": "Chooses where the panel for editing the selected tool or element appears.",
-  "navigationRailDescription": "Shows a permanent navigation bar on wide screens for quicker access to app sections.",
-  "optionsPanelPositionDescription": "Chooses whether tool options appear above or below the canvas.",
-  "simpleToolbarVisibilityDescription": "Controls when the smaller, simplified toolbar appears while editing a note.",
-  "penOnlyInputDescription": "Prevents accidental marks from your hand or mouse by choosing when only stylus input can draw.",
-  "showPenOnlyToggleDescription": "Shows a quick stylus-only switch in the editor after Butterfly detects a stylus.",
-  "ignorePressureDescription": "Controls whether stylus pressure changes the stroke and works around inaccurate pressure readings from some styluses.",
-  "moveOnGestureDescription": "Lets multi-touch gestures move the canvas instead of interacting with note content.",
-  "spreadPagesDescription": "Splits multi-page imports across separate note pages instead of placing everything on one page.",
-  "shear": "Shear",
-  "resetRotation": "Reset rotation",
-  "temporaryOnMobile": "Temporary on mobile",
-  "cameraControlsVisibilityDescription": "Show zoom and rotation controls temporarily on mobile, hide them, show them temporarily on all devices, or always show them. Temporary controls fade out after 5 seconds without zooming, rotating or interacting with the controls.",
-  "zoomPanelControls": "Camera controls layout",
-  "zoomPanelControlsDescription": "Show sliders, text fields and buttons independently for zoom and rotation. Deselect all options to keep only the reset buttons.",
-  "zoomPanelFull": "Full (slider, text field and buttons)",
-  "zoomPanelSliderInput": "Slider and text field",
-  "zoomPanelSlider": "Slider",
-  "zoomPanelInputButtons": "Text field and buttons",
-  "zoomPanelInput": "Text field",
-  "zoomPanelButtons": "Buttons",
-  "zoomPanelResetOnly": "Reset only",
-  "rotationDisplay": "Rotation display",
-  "rotationDisplayDescription": "Choose when the rotation row appears above zoom. This does not change rotation gestures or shortcuts.",
-  "whenRotated": "When rotated",
-  "hidden": "Hidden",
-  "rotateCanvasByDragging": "Rotate canvas by dragging",
-  "proportionalResizing": "Proportional resizing",
-  "keepAspectRatio": "Keep aspect ratio",
-  "scaleStrokeWidths": "Scale stroke widths",
-  "currentView": "Current view",
-  "images": "Images",
-  "exportAs": "Export as",
-  "moreOptions": "More options",
-  "saveExportSelection": "Save current selection…",
-  "managePresets": "Manage presets…",
-  "addExport": "Add export",
-  "noExportItems": "Add pages or areas to export.",
-  "collapsePreview": "Collapse preview",
-  "expandPreview": "Expand preview",
-  "exportRegion": "Region",
-  "exportItems": "Export items",
-  "vectorAndPdf": "Vector & PDF",
-  "otherImages": "Other images",
-  "exportEncodingOptions": "Encoding options",
-  "pngCompression": "Compression",
-  "pngFastCompression": "Fastest",
-  "pngMaximumCompression": "Maximum",
-  "webpLossless": "Lossless compression",
-  "webpEncodingEffort": "Encoding effort",
-  "webpEncodingEffortDescription": "Higher effort takes longer and can produce smaller files.",
-  "webpTransparencyQuality": "Transparency quality",
-  "applySettingsToAll": "Apply settings to all",
-  "allPagesInNote": "All pages in note",
-  "allAreasOnPage": "All areas on current page",
-  "allAreasInNote": "All areas in note",
-  "iconExportSize": "ICO and CUR require a pixel width and height of at most 256. Reduce the size or render resolution.",
-  "pvrExportSize": "PVR requires a square image with power-of-two pixel dimensions, at least 8 × 8.",
-  "pdfExportSummary": "{count, plural, =1{1 page · One PDF} other{{count} pages · One PDF}}",
+  "webManualSaveDescription": "ביישום האינטרנט יש לשמור פתקים מקומיים ידנית. השמירה האוטומטית כבויה כי השמירה עלולה להפריע לרגע לעריכה.",
+  "autosaveEnabledDescription": "שמירה אוטומטית של שינויים תוך כדי עבודה.",
+  "autosaveDelayedDescription": "שמירה אוטומטית של שינויים לאחר ההשהיה שנבחרה.",
+  "autosaveShowButtonDescription": "שמירה אוטומטית תוך השארת לחצן השמירה גלוי.",
+  "autosaveDisabledDescription": "שמירה רק בעת שימוש בפקודת השמירה.",
+  "hideCursorWhileDrawingDescription": "הסתרת סמן העכבר בזמן הציור כדי שלא יסתיר את הקו.",
+  "onStartupHomeScreenDescription": "פתיחת מסך הבית בהפעלת Butterfly.",
+  "onStartupLastNoteDescription": "פתיחה מחדש של הפתק האחרון שהיה בשימוש בהפעלת Butterfly.",
+  "onStartupNewNoteDescription": "יצירת פתק חדש בהפעלת Butterfly.",
+  "floatingEditor": "עורך צף",
+  "floatingEditorDescription": "הצפת פקדי העריכה מעל משטח הציור במסכים רחבים.",
+  "smoothNavigationDescription": "פישוט תצוגת משטח הציור בזמן תנועה להזזה ולזום חלקים יותר.",
+  "edgePanAreaSwitchingDescription": "מעבר לאזור סמוך בהזזה ליד קצה משטח הציור.",
+  "collaborationDescription": "אפשרות לערוך יחד את אותו פתק בזמן אמת.",
+  "verbose": "מפורט",
+  "showVerboseLogsDescription": "הצגת הודעות אבחון מפורטות ביומן ובמסוף כדי לסייע בפתרון תקלות.",
+  "bringMovedElementsToFrontDescription": "לאחר הזזת רכיב הוא מוצג מעל רכיבים שחופפים לו.",
+  "persistenceDocumentStatesDescription": "בחירת פרטי סביבת העבודה ש־Butterfly יזכור לכל פתק, כגון העמוד הנוכחי, הזום והכלי שנבחר.",
+  "persistentStatesEnabledDescription": "שמירת מצב המסמך בין הפעלות היישום",
+  "persistentStateCurrentPageDescription": "שמירת העמוד הנוכחי לפתיחה חוזרת של הקובץ",
+  "persistentStateViewportDescription": "שמירת מיקום התצוגה, הזום והסיבוב לכל עמוד",
+  "persistentStateSelectedToolDescription": "שמירת הכלי שנבחר לפתיחה חוזרת של הקובץ",
+  "persistentStateLocksDescription": "שמירת הגדרות הנעילה לפתיחה חוזרת של הקובץ",
+  "persistentStateNavigatorDescription": "שמירת מצב הנווט לפתיחה חוזרת של הקובץ",
+  "persistentStateLayersDescription": "שמירת מצב חלונית השכבות לפתיחה חוזרת של הקובץ",
+  "persistentStateAreasDescription": "שמירת מצב חלונית האזורים לפתיחה חוזרת של הקובץ",
+  "persistentStateAutoThumbnail": "תמונות ממוזערות אוטומטיות",
+  "persistentStateAutoThumbnailDescription": "הצגת מתג לכל מסמך ואפשרות לעדכן תמונות ממוזערות בסגירת מסמכים",
+  "persistentStateMaxRecordsDescription": "הגבלת מספר המצבים השמורים בכל קובץ לערך זה",
+  "persistentStateDeleteOlderThanDaysDescription": "מחיקת מצבים שנשמרו לפני יותר ממספר הימים שנקבע",
+  "contentViewportDescription": "הגבלת המרחק שאפשר להתרחק מתוכן הפתק בהזזת התצוגה.",
+  "limitViewportPositiveDescription": "הגבלת משטח הציור לשטח שמימין לנקודת ההתחלה ומתחתיה.",
+  "startInFullScreenDescription": "פתיחת Butterfly במסך מלא אם המכשיר תומך בכך.",
+  "designDescription": "שינוי העיצוב הכללי של Butterfly בלי להחליף בין מצב בהיר לכהה.",
+  "platformThemeDescription": "בחירת פריסה למחשב או לנייד במקום הפריסה ש־Butterfly בוחר למכשיר באופן אוטומטי.",
+  "densityDescription": "שינוי הגודל והמרווחים של רכיבי הממשק בלי לשנות את גודל תוכן הפתק.",
+  "highContrastDescription": "הגברת ניגודיות הצבעים כדי להקל על ההבחנה בין פקדים לטקסט.",
+  "nativeTitleBarDescription": "שימוש בשורת הכותרת הרגילה של מערכת ההפעלה במקום זו של Butterfly.",
+  "propertiesDescription": "בחירת מיקום החלונית לעריכת הכלי או הרכיב שנבחר.",
+  "navigationRailDescription": "הצגת סרגל ניווט קבוע במסכים רחבים לגישה מהירה לחלקי היישום.",
+  "optionsPanelPositionDescription": "בחירה אם להציג את אפשרויות הכלי מעל משטח הציור או מתחתיו.",
+  "simpleToolbarVisibilityDescription": "בחירה מתי להציג את סרגל הכלים הקטן והפשוט בעת עריכת פתק.",
+  "penOnlyInputDescription": "בחירה מתי לאפשר ציור בעט בלבד כדי למנוע סימנים לא מכוונים מהיד או מהעכבר.",
+  "showPenOnlyToggleDescription": "לאחר זיהוי עט דיגיטלי, Butterfly מציג בעורך מתג למעבר מהיר למצב עט בלבד.",
+  "ignorePressureDescription": "בחירה אם לחץ העט ישפיע על הקו כדי להתגבר על מדידות לחץ לא מדויקות בעטים מסוימים.",
+  "moveOnGestureDescription": "מחוות בכמה אצבעות יזיזו את משטח הציור במקום להשפיע על תוכן הפתק.",
+  "spreadPagesDescription": "פיזור עמודים מיובאים בין עמודי פתק נפרדים במקום הצבת כולם בעמוד אחד.",
+  "shear": "הטיה",
+  "resetRotation": "איפוס הסיבוב",
+  "temporaryOnMobile": "זמני בנייד",
+  "cameraControlsVisibilityDescription": "אפשר להציג את פקדי הזום והסיבוב זמנית בנייד או בכל המכשירים, להסתיר אותם או להציגם תמיד. פקדים זמניים נעלמים אחרי 5 שניות ללא שינוי זום, סיבוב או שימוש בפקדים.",
+  "zoomPanelControls": "פריסת פקדי המצלמה",
+  "zoomPanelControlsDescription": "אפשר לבחור בנפרד מחוונים, שדות טקסט ולחצנים לזום ולסיבוב. ביטול כל הבחירות ישאיר רק את לחצני האיפוס.",
+  "zoomPanelFull": "מלא (מחוון, שדה טקסט ולחצנים)",
+  "zoomPanelSliderInput": "מחוון ושדה טקסט",
+  "zoomPanelSlider": "מחוון",
+  "zoomPanelInputButtons": "שדה טקסט ולחצנים",
+  "zoomPanelInput": "שדה טקסט",
+  "zoomPanelButtons": "לחצנים",
+  "zoomPanelResetOnly": "איפוס בלבד",
+  "rotationDisplay": "תצוגת הסיבוב",
+  "rotationDisplayDescription": "בחירה מתי להציג את שורת הסיבוב מעל הזום. מחוות הסיבוב וקיצורי הדרך לא ישתנו.",
+  "whenRotated": "בעת סיבוב",
+  "hidden": "מוסתר",
+  "rotateCanvasByDragging": "סיבוב משטח הציור בגרירה",
+  "proportionalResizing": "שינוי גודל יחסי",
+  "keepAspectRatio": "שמירה על יחס הממדים",
+  "scaleStrokeWidths": "שינוי עובי הקווים לפי קנה המידה",
+  "currentView": "תצוגה נוכחית",
+  "images": "תמונות",
+  "exportAs": "ייצוא בתור",
+  "moreOptions": "אפשרויות נוספות",
+  "saveExportSelection": "שמירת הבחירה הנוכחית…",
+  "managePresets": "ניהול הגדרות קבועות מראש…",
+  "addExport": "הוספת ייצוא",
+  "noExportItems": "יש להוסיף עמודים או אזורים לייצוא.",
+  "collapsePreview": "כיווץ התצוגה המקדימה",
+  "expandPreview": "הרחבת התצוגה המקדימה",
+  "exportRegion": "אזור",
+  "exportItems": "פריטים לייצוא",
+  "vectorAndPdf": "וקטור ו־PDF",
+  "otherImages": "תמונות אחרות",
+  "exportEncodingOptions": "אפשרויות קידוד",
+  "pngCompression": "דחיסה",
+  "pngFastCompression": "המהירה ביותר",
+  "pngMaximumCompression": "מרבית",
+  "webpLossless": "דחיסה ללא אובדן נתונים",
+  "webpEncodingEffort": "מאמץ הקידוד",
+  "webpEncodingEffortDescription": "מאמץ רב יותר דורש יותר זמן ועשוי להפיק קבצים קטנים יותר.",
+  "webpTransparencyQuality": "איכות השקיפות",
+  "applySettingsToAll": "החלת ההגדרות על הכול",
+  "allPagesInNote": "כל עמודי הפתק",
+  "allAreasOnPage": "כל האזורים בעמוד הנוכחי",
+  "allAreasInNote": "כל האזורים בפתק",
+  "iconExportSize": "הרוחב והגובה של קובצי ICO ו־CUR מוגבלים ל־256 פיקסלים כל אחד. יש להקטין את הממדים או את רזולוציית העיבוד.",
+  "pvrExportSize": "פורמט PVR דורש תמונה ריבועית בגודל 8 × 8 פיקסלים לפחות. אורך הצלע בפיקסלים חייב להיות חזקה של שתיים.",
+  "pdfExportSummary": "{count, plural, =1{עמוד אחד · קובץ PDF אחד} other{{count} עמודים · קובץ PDF אחד}}",
   "@pdfExportSummary": {
     "placeholders": {
       "count": {
@@ -1822,7 +1836,7 @@
       }
     }
   },
-  "imageExportSummary": "{count, plural, =1{1 {format} image} other{{count} {format} images}}",
+  "imageExportSummary": "{count, plural, =1{תמונה אחת בפורמט {format}} other{{count} תמונות בפורמט {format}}}",
   "@imageExportSummary": {
     "placeholders": {
       "count": {

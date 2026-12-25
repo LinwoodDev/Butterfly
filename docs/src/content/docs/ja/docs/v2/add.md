@@ -2,22 +2,22 @@
 title: 追加
 ---
 
-The **Add** button in the document toolbar opens a searchable catalog of tools and imports. Search by name, use the category sections, or filter by pack to find an item. You can mark tools as favorites so they appear together at the top of the catalog.
+ドキュメントのツールバーにある**追加**ボタンを押すと、ツールとインポート項目を検索できるカタログが開きます。名前で検索したり、カテゴリー別に探したり、パックで絞り込んだりできます。ツールをお気に入りに登録すると、カタログの先頭にまとめて表示されます。
 
-## Add a tool
+## ツールを追加
 
-Choose a tool to place it on the toolbar. Most tools become active immediately. Select the active tool again to open its properties. Drag tools on the toolbar to reorder them. See the [tool overview](../tools/) for how tools work and the individual tool guides for their settings.
+ツールを選ぶとツールバーに追加されます。ほとんどのツールはすぐに有効になります。使用中のツールをもう一度選ぶとプロパティが開きます。ツールバーのツールをドラッグすると順序を変更できます。ツールの仕組みは[ツールの概要](../tools/)を、設定については各ツールのガイドをご覧ください。
 
-The catalog groups tools by what they do:
+カタログでは、ツールを機能別に分類しています。
 
-- **Normal tools** draw or edit content on the canvas.
-- **Surface tools** create shapes, textures, [tables](../tools/table/), and other rectangular content.
-- **View tools** change how you interact with the canvas.
-- **Import tools** bring content into the document. See [Importing](../importing/).
-- **Action tools** run when selected, such as Undo or Redo. Use the play button on a catalog item to run it once without adding it to the toolbar.
+- **通常ツール**はキャンバス上の描画や編集に使います。
+- **面ツール**は図形、テクスチャ、[表](../tools/table/)など、長方形の範囲を持つ要素を作成します。
+- **表示ツール**はキャンバスの操作方法を変更します。
+- **インポートツール**はドキュメントに内容を取り込みます。[インポート](../importing/)をご覧ください。
+- 「元に戻す」や「やり直す」などの**アクションツール**は選ぶとすぐに実行されます。カタログの項目にある再生ボタンを使うと、ツールバーに追加せずに 1 回だけ実行できます。
 
-Tools can also come from [packs](../pack/), so the available presets can differ between documents and installations.
+ツールは[パック](../pack/)からも追加できるため、使えるプリセットはドキュメントや環境によって異なります。
 
-## Import content
+## コンテンツのインポート
 
-The Import section offers file, OneNote, and camera entries when available on your device. Select an entry to import once, or use its pin button to add a reusable import tool to the toolbar. Available file formats and what happens after import are covered in [Importing](../importing/).
+デバイスで利用できる場合、インポート欄にはファイル、OneNote、カメラの項目が表示されます。項目を選ぶと 1 回だけインポートできます。繰り返し使うにはピンボタンでツールバーに追加します。対応するファイル形式やインポート後の動作については[インポート](../importing/)をご覧ください。

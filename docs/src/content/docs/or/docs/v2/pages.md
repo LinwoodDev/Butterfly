@@ -2,26 +2,26 @@
 title: ପୃଷ୍ଠାଗୁଡିକ
 ---
 
-Pages are a way to organize your notes by allowing separate infinite canvases to be contained in a single document.
+ଗୋଟିଏ ଦସ୍ତାବିଜରେ ଅଲଗା ଅଲଗା ଅସୀମ କ୍ୟାନଭାସ୍ ରଖି ପୃଷ୍ଠା ଦ୍ୱାରା ଟିପ୍ପଣୀ ସଜାଇପାରିବେ।
 
 :::note
 
-Pages are **not** used to create regions on the infinite canvas. To create canvas regions, use [Areas](../areas).
+ଅସୀମ କ୍ୟାନଭାସ୍ରେ ଅଞ୍ଚଳ ତିଆରି କରିବାକୁ ପୃଷ୍ଠା ବ୍ୟବହାର ହୁଏ **ନାହିଁ**। କ୍ୟାନଭାସ୍କୁ ଭାଗ କରିବାକୁ [ଅଞ୍ଚଳ](../areas) ବ୍ୟବହାର କରନ୍ତୁ।
 
 :::
 
-## Open and create pages
+## ପୃଷ୍ଠା ଖୋଲିବା ଓ ତିଆରି କରିବା
 
-Open **Pages** from the Butterfly menu or the navigator. Select a page in the list to open it. The create bar offers four positions for a new page: before or after the current page, first, or last.
+Butterfly ମେନୁ ବା ନାଭିଗେଟର୍ରୁ **ପୃଷ୍ଠା** ଖୋଲନ୍ତୁ। ପୃଷ୍ଠା ଖୋଲିବାକୁ ତାଲିକାରେ ତାହା ବାଛନ୍ତୁ। ନୂଆ ପୃଷ୍ଠା ପାଇଁ ତିଆରି ପଟିରେ ଚାରିଟି ସ୍ଥାନ ଅଛି। ବର୍ତ୍ତମାନର ପୃଷ୍ଠା ଆଗରେ ବା ପଛରେ, ପ୍ରଥମରେ ବା ଶେଷରେ।
 
-Each page has its own canvas. Switch between pages to keep separate parts of a note together in one Butterfly document. To mark a location _within_ a page, use a [waypoint](../waypoints/) instead.
+ପ୍ରତି ପୃଷ୍ଠାର ନିଜସ୍ୱ କ୍ୟାନଭାସ୍ ଅଛି। ଗୋଟିଏ Butterfly ଦସ୍ତାବିଜରେ ଟିପ୍ପଣୀର ଅଲଗା ଅଂଶ ଏକାଠି ରଖିବାକୁ ପୃଷ୍ଠା ବଦଳାନ୍ତୁ। ପୃଷ୍ଠା _ଭିତରେ_ ସ୍ଥାନ ଚିହ୍ନଟ କରିବାକୁ [ପଥବିନ୍ଦୁ](../waypoints/) ବ୍ୟବହାର କରନ୍ତୁ।
 
-## Organize pages
+## ପୃଷ୍ଠା ସଜାଇବା
 
-Drag a page in the list to change its order. Open a page's menu to duplicate it, select it, or delete it. You can also edit its name directly in the list. The current page cannot be deleted from its own menu.
+କ୍ରମ ବଦଳାଇବାକୁ ତାଲିକାରେ ପୃଷ୍ଠା ଟାଣନ୍ତୁ। ପୃଷ୍ଠା ନକଲ ତିଆରି କରିବାକୁ, ବାଛିବାକୁ ବା ହଟାଇବାକୁ ତାହାର ମେନୁ ଖୋଲନ୍ତୁ। ସିଧାସଳଖ ତାଲିକାରେ ମଧ୍ୟ ନାମ ବଦଳାଇପାରିବେ। ବର୍ତ୍ତମାନର ପୃଷ୍ଠାକୁ ତାହାର ନିଜ ମେନୁରୁ ହଟାଇହେବ ନାହିଁ।
 
-To create folders of pages, add a `/` in the name of a page, such as `Chapter 1/Notes`. The Pages navigator shows **Chapter 1** as a folder. Open that folder to reach **Notes**, and use the location field or up button to move between folders. Renaming a page with another slash path moves it within the page list.
+ପୃଷ୍ଠାର ଫୋଲ୍ଡର୍ ତିଆରି କରିବାକୁ ପୃଷ୍ଠା ନାମରେ `/` ଯୋଡ଼ନ୍ତୁ, ଯେପରି `Chapter 1/Notes`। ପୃଷ୍ଠା ନାଭିଗେଟର୍ରେ **Chapter 1** ଏକ ଫୋଲ୍ଡର୍ ଭାବେ ଦିଶେ। **Notes** କୁ ଯିବା ପାଇଁ ସେହି ଫୋଲ୍ଡର୍ ଖୋଲନ୍ତୁ ଓ ଫୋଲ୍ଡର୍ ବଦଳାଇବାକୁ ଅବସ୍ଥାନ ଫିଲ୍ଡ ବା ଉପର ବଟନ୍ ବ୍ୟବହାର କରନ୍ତୁ। ନାମରେ ସ୍ଲାଶ୍ ଥିବା ଅନ୍ୟ ପଥ ଦେଲେ ତାଲିକାରେ ପୃଷ୍ଠାର ସ୍ଥାନ ବଦଳେ।
 
-For bulk operations, select a page from its menu or long press it to enter selection mode. You can then select more pages and delete the selection. The page number toggle shows internal page numbers and enables the range field for selecting pages by number.
+ଏକାଥରେ ଅନେକ ପୃଷ୍ଠାରେ କାମ କରିବାକୁ ମେନୁରେ ପୃଷ୍ଠା ବାଛନ୍ତୁ ବା ପୃଷ୍ଠା ଚାପି ଧରି ଚୟନ ମୋଡ୍‌କୁ ଯାଆନ୍ତୁ। ତା’ପରେ ଆଉ ପୃଷ୍ଠା ବାଛି ବାଛିଥିବା ସବୁ ପୃଷ୍ଠା ହଟାଇପାରିବେ। ପୃଷ୍ଠା ସଂଖ୍ୟା ସୁଇଚ୍ ଆଭ୍ୟନ୍ତରୀଣ ପୃଷ୍ଠା ସଂଖ୍ୟା ଦେଖାଏ ଓ ସଂଖ୍ୟା ଅନୁସାରେ ପୃଷ୍ଠା ବାଛିବାକୁ ପରିସର ଫିଲ୍ଡ ସକ୍ରିୟ କରେ।
 
-If you need fixed regions for [PDF export](../exporting/#export-a-pdf) or want to restrict edits to part of a canvas, use [areas](../areas/) within a page.
+[PDF ରପ୍ତାନି](../exporting/#export-a-pdf) ପାଇଁ ସ୍ଥିର ଅଞ୍ଚଳ ଆବଶ୍ୟକ ହେଲେ ବା କ୍ୟାନଭାସ୍ର ଏକ ଅଂଶରେ ସମ୍ପାଦନା ସୀମିତ ରଖିବାକୁ ଚାହିଁଲେ ପୃଷ୍ଠା ଭିତରେ [ଅଞ୍ଚଳ](../areas/) ବ୍ୟବହାର କରନ୍ତୁ।

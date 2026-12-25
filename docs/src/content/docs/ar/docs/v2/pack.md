@@ -2,45 +2,45 @@
 title: حُزْمَة
 ---
 
-A pack holds reusable content for documents. Open the Butterfly menu and select **Packs** to create, import, or manage one. Packs can contain components for the Stamp tool, color palettes, text styles, textures, tool presets, and toolbar layouts.
+تضم الحزمة محتوى يمكنك إعادة استخدامه في المستندات. افتح قائمة Butterfly واختر **الحزم** لإنشاء حزمة أو استيرادها أو إدارتها. يمكن أن تتضمن الحزم مكوّنات لأداة الختم ولوحات ألوان وأنماط نص وأنسجة وإعدادات مسبقة للأدوات وتخطيطات لشريط الأدوات.
 
-Packs are saved globally, so you can use them in any document. If you want to share the pack in a document, you can bundle it with the document. The Packs dialog also lets you switch storage connections and export a pack as a packaged or raw Butterfly file.
+تُحفظ الحزم على مستوى التطبيق، لذا يمكنك استخدامها في أي مستند. لمشاركة الحزمة ضمن مستند، يمكنك تضمينها فيه. يتيح لك مربع حوار الحزم أيضًا التبديل بين اتصالات التخزين وتصدير حزمة كملف Butterfly محزّم أو خام.
 
 ## الخصائص
 
-|   الاسم | الوصف                   |
-| ------: | :---------------------- |
-|   الاسم | اسم الحزمة              |
-|  المؤلف | مؤلف الحزمة             |
-| الإصدار | The version of the pack |
-|   الوصف | وصف للحزمة              |
+|   الاسم | الوصف        |
+| ------: | :----------- |
+|   الاسم | اسم الحزمة   |
+|  المؤلف | مؤلف الحزمة  |
+| الإصدار | إصدار الحزمة |
+|   الوصف | وصف للحزمة   |
 
-## Components {#components}
+## المكونات {#components}
 
-Components are a way to save elements that you use often. You can create your own components or import an existing one using packs.
+تتيح لك المكوّنات حفظ العناصر التي تستخدمها كثيرًا. يمكنك إنشاء مكوّناتك الخاصة أو استيراد مكوّن موجود باستخدام الحزم.
 
-Use the components navigator page to paste components into your notes.
+استخدم صفحة المكوّنات في المستكشف للصق المكوّنات في ملاحظاتك.
 
-### Adding a component into a pack {#adding-a-component-into-a-pack}
+### إضافة مكوّن إلى حزمة {#adding-a-component-into-a-pack}
 
-To add a component:
+لإضافة مكوّن:
 
-1. Select the elements on the infinite canvas
-2. Double tap or right click to summon the context menu
-3. Press the plus icon (Add to pack)
-4. Choose the pack
-5. Give a name to the new component, it can be anything.
+1. حدّد العناصر على اللوحة اللانهائية
+2. اضغط مرتين أو انقر بزر الفأرة الأيمن لفتح قائمة السياق
+3. اضغط على أيقونة الجمع (إضافة إلى حزمة)
+4. اختر الحزمة
+5. أعطِ المكوّن الجديد أي اسم تريده.
 
-You can use these components with the [stamp tool](../tools/stamp).
+يمكنك استخدام هذه المكوّنات مع [أداة الختم](../tools/stamp).
 
 ## الأنماط
 
-Styles are used to customize the appearance of the text. The paragraph styles can be used to format a whole paragraph (like a heading), while the text styles can be used to format only a part of the text (like a bold word).
+تُستخدم الأنماط لتخصيص مظهر النص. تتيح لك أنماط الفقرات تنسيق فقرة كاملة (مثل عنوان)، بينما تتيح لك أنماط النص تنسيق جزء منه فقط (مثل كلمة بخط عريض).
 
 ## ألواح الألوان
 
-The color palettes can be used to quickly select colors for the colorable tools. You will see a color picker overlay (as mentioned in the [color picker documentation](../colors)) when you edit a color.
+تتيح لك لوحات الألوان اختيار الألوان بسرعة للأدوات التي تدعم التلوين. عند تعديل لون، تظهر نافذة عائمة لاختيار اللون كما هو موضّح في [دليل منتقي الألوان](../colors).
 
-## Tools and toolbars
+## الأدوات وأشرطة الأدوات
 
-Tool presets from packs appear in the [Add catalog](../add/). Save a configured tool as a preset from its properties view to use those settings again. In [Utilities → Toolbars](../utilities/#toolbars), you can save the current toolbar arrangement into a pack and select a saved layout for the document.
+تظهر إعدادات الأدوات المسبقة المتوفّرة في الحزم في [فهرس الإضافة](../add/). بعد ضبط أداة، احفظها كإعداد مسبق من شاشة خصائصها لاستخدام الإعدادات نفسها مجددًا. من [الأدوات المساعدة ← أشرطة الأدوات](../utilities/#toolbars)، يمكنك حفظ الترتيب الحالي لشريط الأدوات في حزمة واختيار تخطيط محفوظ للمستند.

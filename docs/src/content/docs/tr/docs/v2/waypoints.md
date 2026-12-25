@@ -2,16 +2,16 @@
 title: Yer İşaretleri
 ---
 
-With waypoints, you can save important locations in your notes and quickly navigate between them.
+Yer işaretleriyle notlarınızdaki önemli konumları kaydedebilir ve aralarında hızla geçiş yapabilirsiniz.
 
-Open the Waypoints dialog by clicking on the Butterfly button and selecting Waypoints, or by selecting the Waypoints icon in the Navigation Rail if it is enabled.
+Butterfly düğmesine tıklayıp Yer işaretleri’ni seçin. Gezinme çubuğu etkinse buradaki Yer işaretleri simgesinden de aynı pencereyi açabilirsiniz.
 
-For a precise camera position or zoom before saving a waypoint, use [Utilities → Camera](../utilities/#camera).
+Yer işareti kaydetmeden önce kamera konumunu veya yakınlaştırma düzeyini hassas biçimde ayarlamak için [Yardımcı programlar → Kamera](../utilities/#camera) bölümünü kullanın.
 
-To create a waypoint, move to the position on the canvas where you would like to place the waypoint, open the Waypoints dialog, and select Create. If Scale is checked, the canvas's current zoom amount will be saved in the waypoint, and the canvas will return to that same zoom amount whenever you navigate to the waypoint.
+Yer işareti oluşturmak için tuvalde istediğiniz konuma gidin, Yer işaretleri penceresini açın ve Oluştur’u seçin. Ölçek işaretliyse tuvalin geçerli yakınlaştırma düzeyi yer işaretine kaydedilir. Bu yer işaretine her gittiğinizde aynı yakınlaştırma düzeyi uygulanır.
 
-To replace/overwrite an existing waypoint, move to a new position on the canvas, open the Waypoints dialog, and select Replace.
+Mevcut bir yer işaretini değiştirmek için tuvalde yeni konuma gidin, Yer işaretleri penceresini açın ve Değiştir’i seçin.
 
-## The Origin waypoint
+## Başlangıç noktası
 
-The Origin waypoint is a special waypoint that defines the default position and scale when a document is opened. To change the default position or zoom, simply select Replace on the Origin waypoint.
+Başlangıç, belge açıldığında kullanılacak varsayılan konumu ve ölçeği belirleyen özel bir yer işaretidir. Varsayılan konumu veya yakınlaştırmayı değiştirmek için Başlangıç yer işaretinde Değiştir’i seçin.

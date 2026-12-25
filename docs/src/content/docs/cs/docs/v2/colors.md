@@ -2,48 +2,38 @@
 title: Výběr barev
 ---
 
-Colors can be selected by using two methods: The color toolbar and the color picker overlay.
+Barvu můžete vybrat dvěma způsoby: na panelu barev nebo ve vyskakovacím okně výběru barvy.
 
-To update the color palette, read the [pack documentation](/docs/v2/pack).
+Pokyny k úpravě palety barev najdete v [dokumentaci k balíčkům](/docs/v2/pack).
 
-The Pen, Shape, and Polygon tools also offer solid, gradient, image, and SVG paint for strokes and fills. See [Paints](../paints/) for when to use each type and how its controls work.
+Nástroje Pero, Tvar a Polygon také umožňují použít pro tahy a výplně jednolitou barvu, přechod, obrázek nebo SVG. Kdy použít který typ a jak ho nastavit, se dozvíte v části [Barvy tahů a výplní](../paints/).
 
-## Barevný panel nástrojů
+## Panel barev
 
-![Color toolbar](color_toolbar.png)
+![Panel barev](color_toolbar.png)
 
-If this is enabled in the settings, a color toolbar will be shown when a colorable tool is selected.
-This toolbar allows you to quickly select a color from a predefined set of colors. Click on the plus
-icon to select a custom color.
+Pokud tuto možnost zapnete v nastavení, při výběru nástroje s nastavitelnou barvou se zobrazí panel barev.
+Na panelu můžete rychle vybírat z přednastavených barev. Kliknutím na ikonu plus vyberete vlastní barvu.
 
-## Color picker overlay
+## Vyskakovací okno výběru barvy
 
-![Color picker overlay](color_picker_overlay.png)
+![Vyskakovací okno výběru barvy](color_picker_overlay.png)
 
-This overlay can be opened by clicking on a property tile that is colorable, for example inside the
-properties panel of the pen tool. Click on a color to select it. Click on the custom button to open
-the custom color picker.
+Okno otevřete kliknutím na položku s nastavitelnou barvou, například na panelu vlastností pera. Kliknutím vyberte požadovanou barvu. Kliknutím na tlačítko Vlastní otevřete výběr vlastní barvy.
 
-If you want to delete a color from the palette, right click on it (or long press on touch devices)
-and select delete.
+Chcete-li barvu z palety odebrat, klikněte na ni pravým tlačítkem myši (na dotykovém zařízení ji podržte) a vyberte Odstranit.
 
-### Custom color picker
+### Výběr vlastní barvy
 
-![Custom color picker](color_picker.png)
+![Výběr vlastní barvy](color_picker.png)
 
-Here you can select any color you want. On the left you can see a color wheel. Under it you can
-select the brightness of the color.
-Note: if you choose a darker color on the bottom, the wheel selection gets less precise.
+Zde můžete vybrat libovolnou barvu. Vlevo je barevný kruh. Pod ním můžete upravit jas barvy.
+Poznámka: Čím tmavší barvu nastavíte dole, tím méně přesný bude výběr na kruhu.
 
-Under the brightness slider you can see a preview of the selected color. You can also enter a hex
-code to select a color. It is specified as `#RRGGBB`, where `RR` is the red value, `GG` is the green
-value, and `BB` is the blue value in hexadecimal notation.
+Pod posuvníkem jasu je náhled vybrané barvy. Barvu můžete zadat i šestnáctkovým kódem. Použijte formát `#RRGGBB`, kde `RR` označuje šestnáctkovou hodnotu červené složky, `GG` zelené a `BB` modré.
 
-On the right you can see the red, green and blue values that make up the color. These values can be
-changed by dragging the sliders or by entering a value between 0 and 255. Pin the color to add it to
-the color palette.
+Vpravo jsou hodnoty červené, zelené a modré složky vybrané barvy. Můžete je změnit přetažením posuvníků nebo zadáním hodnot od 0 do 255. Připnutím přidáte barvu do palety.
 
-You can use the buttons above to toggle between RGB, HSV, and HSL views.
+Tlačítky nahoře můžete přepínat mezi zobrazeními RGB, HSV a HSL.
 
-Clicking the Eye dropper button adds the [Eye dropper tool](../tools/eye_dropper) as
-a [temporary tool](../tools#temporary-tools).
+Kliknutím na tlačítko kapátka přidáte [kapátko](../tools/eye_dropper) jako [dočasný nástroj](../tools#temporary-tools).

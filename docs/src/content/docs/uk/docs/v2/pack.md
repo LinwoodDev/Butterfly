@@ -2,45 +2,45 @@
 title: Набір
 ---
 
-A pack holds reusable content for documents. Open the Butterfly menu and select **Packs** to create, import, or manage one. Packs can contain components for the Stamp tool, color palettes, text styles, textures, tool presets, and toolbar layouts.
+Набір містить матеріали для повторного використання в документах. Щоб створити, імпортувати чи впорядкувати набори, відкрийте меню Butterfly й виберіть **Набори**. Набори можуть містити компоненти для інструмента «Штамп», палітри, стилі тексту, текстури, заготовки інструментів і макети панелей інструментів.
 
-Packs are saved globally, so you can use them in any document. If you want to share the pack in a document, you can bundle it with the document. The Packs dialog also lets you switch storage connections and export a pack as a packaged or raw Butterfly file.
+Набори зберігаються глобально, тож їх можна використовувати в будь-якому документі. Щоб поділитися набором разом із документом, додайте його до документа. У вікні наборів також можна перемикати підключення до сховищ і експортувати набір як запакований або незапакований файл Butterfly.
 
 ## Властивості
 
-|   Ім'я | Опис                    |
-| -----: | :---------------------- |
-|   Ім'я | Ім'я пакунку            |
-|  Автор | Автор пакунку           |
-| Версія | The version of the pack |
-|   Опис | Опис набору             |
+|  Назва | Опис          |
+| -----: | :------------ |
+|  Назва | Назва набору  |
+|  Автор | Автор набору  |
+| Версія | Версія набору |
+|   Опис | Опис набору   |
 
-## Components {#components}
+## Компоненти {#components}
 
-Components are a way to save elements that you use often. You can create your own components or import an existing one using packs.
+Компоненти дають змогу зберігати елементи, якими ви часто користуєтеся. Створюйте власні компоненти або імпортуйте готові за допомогою наборів.
 
-Use the components navigator page to paste components into your notes.
+Вставляйте компоненти в нотатки зі сторінки компонентів на панелі навігації.
 
-### Adding a component into a pack {#adding-a-component-into-a-pack}
+### Додавання компонента до набору {#adding-a-component-into-a-pack}
 
-To add a component:
+Щоб додати компонент:
 
-1. Select the elements on the infinite canvas
-2. Double tap or right click to summon the context menu
-3. Press the plus icon (Add to pack)
-4. Choose the pack
-5. Give a name to the new component, it can be anything.
+1. Виберіть елементи на нескінченному полотні
+2. Двічі торкніться або клацніть правою кнопкою миші, щоб відкрити контекстне меню
+3. Натисніть піктограму плюса («Додати до набору»)
+4. Виберіть набір
+5. Дайте новому компоненту будь-яку назву.
 
-You can use these components with the [stamp tool](../tools/stamp).
+Ці компоненти можна використовувати з [інструментом «Штамп»](../tools/stamp).
 
-## Styles
+## Стилі
 
-Styles are used to customize the appearance of the text. The paragraph styles can be used to format a whole paragraph (like a heading), while the text styles can be used to format only a part of the text (like a bold word).
+Стилі дають змогу налаштувати вигляд тексту. Стилі абзацу форматують увесь абзац (наприклад, заголовок), а стилі тексту — лише його частину (наприклад, одне слово жирним).
 
-## Palettes
+## Палітри
 
-The color palettes can be used to quickly select colors for the colorable tools. You will see a color picker overlay (as mentioned in the [color picker documentation](../colors)) when you edit a color.
+Палітри дають змогу швидко вибирати кольори для інструментів, які це підтримують. Під час редагування кольору з’явиться панель вибору кольору (див. [документацію про вибір кольору](../colors)).
 
-## Tools and toolbars
+## Інструменти й панелі інструментів
 
-Tool presets from packs appear in the [Add catalog](../add/). Save a configured tool as a preset from its properties view to use those settings again. In [Utilities → Toolbars](../utilities/#toolbars), you can save the current toolbar arrangement into a pack and select a saved layout for the document.
+Заготовки інструментів із наборів відображаються в [каталозі «Додати»](../add/). Щоб повторно застосувати налаштування інструмента, збережіть його як заготовку у вікні властивостей. У розділі [Допоміжні інструменти → Панелі інструментів](../utilities/#toolbars) можна зберегти поточний макет панелі в наборі й вибрати збережений макет для документа.

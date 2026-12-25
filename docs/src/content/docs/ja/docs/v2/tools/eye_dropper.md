@@ -1,14 +1,13 @@
 ---
-title: Eye dropper tool
+title: スポイトツール
 ---
 
-:::note[⚡ Action tool]
+:::note[⚡ アクションツール]
 
-This is a special action tool.
-It can't be selected permanently and will run the action immediately when you click on it.
+これは操作を実行する特殊なツールです。選択したままにはできません。クリックするとすぐに操作が実行されます。
 
 :::
 
-When clicking on this tool you can find the color of the part you clicked on. The color will be copied to the clipboard. You can also choose colors directly with the [color picker](../../colors/).
+このツールでクリックした位置の色を調べられます。色がクリップボードにコピーされます。[カラーピッカー](../../colors/)で直接色を選ぶこともできます。
 
-If used as a [temporary tool](../#temporary-tools), the color will be applied to the primary selected tool.
+[一時ツール](../#temporary-tools)として使うと、選択中のメインツールに色が適用されます。

@@ -1,12 +1,12 @@
 ---
-title: Stamp tool
+title: เครื่องมือ «ตรา»
 ---
 
-The stamp tool allows you to add components to your canvas.
-Use an existing [pack](../../pack/) or create one with a reusable [component](../../pack/#components).
+เครื่องมือตราใช้เพิ่มส่วนประกอบลงบนผืนผ้าใบ
+ใช้[แพ็ก](../../pack/)ที่มีอยู่หรือสร้างแพ็กที่มี[ส่วนประกอบ](../../pack/#components)ที่ใช้ซ้ำได้
 
-## Configuration
+## การตั้งค่า
 
-| Property  | Default | คำอธิบาย                                                                                                                                        |
-| --------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Component | ไม่มี   | The selected component from a pack to place on the canvas. You can clear the selection in the properties panel. |
+| คุณสมบัติ  | ค่าเริ่มต้น | คำอธิบาย                                                                  |
+| ---------- | ----------- | ------------------------------------------------------------------------- |
+| ส่วนประกอบ | ไม่มี       | ส่วนประกอบที่เลือกจากแพ็กเพื่อวางบนผืนผ้าใบ ล้างการเลือกได้ในแผงคุณสมบัติ |

@@ -1,69 +1,69 @@
 ---
-title: Pen tool
+title: पेन टूल
 ---
 
-With this tool you can draw strokes on the infinite canvas!
+इस टूल से आप अनंत कैनवस पर स्ट्रोक बना सकते हैं!
 
-Strokes are the lines that you draw using the pen.
+पेन से खींची गई रेखाओं को स्ट्रोक कहते हैं।
 
-Choose a solid color, gradient, image, or SVG for the stroke and fill in the tool properties. See [Paints](../../paints/) for the settings of each type.
+टूल के गुणों में स्ट्रोक और भराव के लिए एक रंग, ग्रेडिएंट, इमेज या SVG चुनें। हर प्रकार की सेटिंग्स के लिए [पेंट](../../paints/) देखें।
 
-This tool has many properties, as you can make a highlighter using the pen tool!
+इस टूल के कई गुण हैं। पेन टूल से आप हाइलाइटर भी बना सकते हैं!
 
-## How to ~~Pen~~ Highlighter
+## ~~पेन~~ हाइलाइटर का उपयोग कैसे करें
 
-The pen tool can be used as a highlighter if you want!
+चाहें तो आप पेन टूल को हाइलाइटर की तरह इस्तेमाल कर सकते हैं!
 
-### Follow these steps or the video below
+### ये चरण अपनाएँ या नीचे दिया वीडियो देखें
 
-First, add a new pen tool into the toolbar
+पहले टूलबार में एक नया पेन टूल जोड़ें
 
-1. Press the + button in the toolbar!
-2. Add a pen
-3. Hold the new pen icon to move it
-   - Note: when moving any tool, make sure to modify the settings in the behaviors tab to make sure
-     the correct tool is activated for each input
+1. टूलबार में + बटन दबाएँ!
+2. एक पेन जोड़ें
+3. नए पेन को दूसरी जगह ले जाने के लिए उसका आइकन दबाकर रखें
+   - ध्यान दें कि किसी टूल की जगह बदलते समय व्यवहार टैब में सेटिंग्स भी बदलें, ताकि
+     हर इनपुट के लिए सही टूल सक्रिय हो।
 
-Then, modify the new pen
+फिर नए पेन में बदलाव करें
 
-1. Open the properties panel of the new pen by pressing it again
-2. Rename the pen by double tapping the tool's name.
-3. After renaming the pen to highlighter, change the icon to match the highlighter look by pressing
-   the icon
+1. नए पेन को फिर से दबाकर उसके गुणों का पैनल खोलें
+2. टूल के नाम पर दो बार टैप करके पेन का नाम बदलें।
+3. पेन का नाम हाइलाइटर रखने के बाद उसके आइकन को दबाकर
+   हाइलाइटर जैसा आइकन चुनें।
 
-Finally, after modifying the tool's appearance. It's time to modify the properties!
+अंत में, जब आप टूल का रूप बदल चुके हों, तो उसके गुण बदलने की बारी है!
 
-1. Change the stroke width to a big number, for example, 50.
-   Highlighters have big strokes after all
-2. Set thinning to 0.  
-   Highlighters don't have variable stroke width.
-3. Also set the smoothing to 0.  
-   Smoothing is something that highlighters never make.
-4. Set the streamline to MAX (1)  
-   to make the highlighter's strokes look more like lines :]
-5. Change the [paint alpha](../../paints/#solid-color) to 50 or similar.
-   this makes sure the strokes under the highlighting are visible.
+1. स्ट्रोक की चौड़ाई के लिए कोई बड़ा मान सेट करें, जैसे 50।
+   आखिर हाइलाइटर के स्ट्रोक मोटे होते हैं
+2. पतलापन 0 पर सेट करें।
+   हाइलाइटर के स्ट्रोक की चौड़ाई एक जैसी रहती है।
+3. स्मूथिंग भी 0 पर सेट करें।
+   हाइलाइटर में स्मूथिंग नहीं होती।
+4. स्ट्रीमलाइन को अधिकतम (1) पर सेट करें
+   ताकि हाइलाइटर के स्ट्रोक सीधी रेखाओं जैसे दिखें :]
+5. [पेंट का अल्फ़ा](../../paints/#solid-color) 50 या इसके आसपास सेट करें।
+   इससे हाइलाइट किए गए हिस्से के नीचे के स्ट्रोक दिखते रहेंगे।
 
-### This video demonstrates how to apply the guide above
+### वीडियो में ऊपर दिए चरण दिखाए गए हैं
 
 <video controls width="600">
   <source src="/vid/How2Highlighter.mp4" type="video/mp4" />
-  
-  Your browser does not support the video tag.
+
+  आपका ब्राउज़र वीडियो टैग का समर्थन नहीं करता।
 </video>
 
-**Congratulations, you now have a highlighter!**
+**बधाई हो, आपका हाइलाइटर तैयार है!**
 
-## Configuration
+## सेटिंग्स
 
-|          Property |                                 Default                                | विवरण                                                                                                                                   |
-| ----------------: | :--------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
-|    ज़ूम पर निर्भर |                                  false                                 | This will change the stroke width based on the zoom level.                                                              |
-|     Combine paths |                                  false                                 | This will merge all strokes it touches into one path                                                                                    |
-|       आकृति पहचान | false (Delay: 0.5s) | This will try to detect shapes while drawing. If a shape is detected, it will be replaced by the shape. |
-| स्ट्रोक की चौड़ाई |                                    5                                   | The width of the stroke                                                                                                                 |
-|            पतलापन |                           0.4                          | This effect of pressure on the stroke size                                                                                              |
-|          स्मूथिंग |                           0.5                          | This will smooth the edges of the stroke.                                                                               |
-|       स्ट्रीमलाइन |                           0.3                          | How much the pen will follow the movement of the mouse.                                                                 |
-|            Stroke |                 Solid Color (Black)                 | [Paint](../../paints/) used along the pen path.                                                                         |
-|              भरें |              Solid Color (Transparent)              | [Paint](../../paints/) used inside an enclosed path.                                                                    |
+|               गुण |                                  डिफ़ॉल्ट                                  | विवरण                                                                                                                        |
+| ----------------: | :------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------------------- |
+|    ज़ूम पर निर्भर |                                    false                                   | इससे स्ट्रोक की चौड़ाई ज़ूम के स्तर के अनुसार बदलेगी।                                                                        |
+|         पथ जोड़ें |                                    false                                   | यह जिन स्ट्रोक को छूता है, उन्हें एक ही पथ में जोड़ देता है                                                                  |
+|       आकृति पहचान | false (देरी: 0.5 सेकंड) | इससे चित्र बनाते समय आकृतियाँ पहचानने की कोशिश होगी। आकृति पहचान में आने पर हाथ से खींची गई रेखाओं की जगह वही आकृति आ जाएगी। |
+| स्ट्रोक की चौड़ाई |                                      5                                     | स्ट्रोक की चौड़ाई                                                                                                            |
+|            पतलापन |                             0.4                            | स्ट्रोक के आकार पर दबाव का असर                                                                                               |
+|          स्मूथिंग |                             0.5                            | इससे स्ट्रोक के किनारे चिकने हो जाएँगे।                                                                                      |
+| स्ट्रोक स्थिरीकरण |                             0.3                            | पेन माउस की गति का कितनी बारीकी से अनुसरण करेगा।                                                                             |
+|           स्ट्रोक |                      एक रंग (काला)                      | पेन के पथ पर इस्तेमाल किया गया [पेंट](../../paints/)।                                                                        |
+|              भराव |                    एक रंग (पारदर्शी)                    | बंद पथ के अंदर इस्तेमाल किया गया [पेंट](../../paints/)।                                                                      |

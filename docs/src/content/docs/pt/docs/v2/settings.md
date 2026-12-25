@@ -2,58 +2,58 @@
 title: Configurações
 ---
 
-Open **Settings** with the gear button on the Home view or from the Butterfly menu in a document. Use the search field to find a setting by name. Many settings pages also have a reset action for returning that section to its defaults.
+Abra as **Definições** através do botão de engrenagem no ecrã inicial ou do menu do Butterfly num documento. Use o campo de pesquisa para procurar uma definição pelo nome. Muitas páginas de definições permitem repor os valores predefinidos da secção.
 
-## General and Personalization
+## Geral e personalização
 
-**General** shows the current version and links to release notes, support, source code, and project information. **Personalization** controls the app's theme, design, language, interface density, high contrast mode, and the native title bar where available.
+**Geral** mostra a versão atual e ligações para as notas de versão, o suporte, o código-fonte e as informações do projeto. **Personalização** permite configurar o tema, o estilo, o idioma, a densidade da interface, o alto contraste e, quando disponível, a barra de título nativa.
 
-Use **Copy system information** to copy the Butterfly version, available device and operating system details, and reported RAM. **Report a bug** lets you review these details and choose whether to include them in the GitHub form. The **Relevant log output** field includes system details, the current error and stack trace when available, and up to three warnings or errors from the last five minutes. Long entries are shortened. Remove private details from the preview before opening GitHub. The link sends the included details to Linwood and GitHub.
+Use **Copiar informações do sistema** para copiar a versão do Butterfly, os dados disponíveis do dispositivo e do sistema operativo e a RAM indicada. **Comunicar um erro** permite rever estes dados e decidir se os inclui no formulário do GitHub. O campo **Relevant log output** inclui informações do sistema, o erro atual e o rastreio da pilha, se disponíveis, e até três avisos ou erros dos últimos cinco minutos. As entradas longas são abreviadas. Remova os dados privados da pré-visualização antes de abrir o GitHub. A ligação envia os dados incluídos à Linwood e ao GitHub.
 
 ## Comportamentos
 
-Choose whether Butterfly saves automatically, saves after a delay, keeps a visible Save button, or requires manual saving. If you choose delayed autosave, set the delay here too. You can also choose what opens at startup and whether the app starts in full screen.
+Escolha se o Butterfly guarda automaticamente, aguarda um intervalo, mantém o botão Guardar visível ou exige que guarde manualmente. Se optar pela gravação automática com atraso, defina também o intervalo aqui. Também pode escolher o que abrir ao iniciar e se a aplicação arranca em ecrã inteiro.
 
-The **Document states** page under Behaviors controls which editor state Butterfly remembers between sessions. It can remember the current page, camera position, locks, selected tool, navigator, layers, and areas. These are view and editing preferences; they are separate from the document content itself.
+A página **Estados do documento** em Comportamentos determina as definições do editor que o Butterfly memoriza entre sessões. Pode memorizar a página atual, a posição da câmara, os bloqueios, a ferramenta selecionada e o estado do navegador, das camadas e das áreas. Estas preferências de visualização e edição são independentes do conteúdo do documento.
 
-**Automatic thumbnail framing** chooses how **Update thumbnail on close** captures the last active page. **Whole page content** is the default and fits all visible content into the thumbnail. Choose **Last viewport** to capture the view you left on screen. Automatic updates start enabled for newly created documents; manually capturing a thumbnail disables them for that document.
+O **enquadramento automático das miniaturas** define a parte da última página ativa capturada pela opção **Atualizar miniatura ao fechar**. A opção predefinida, **Conteúdo da página inteira**, ajusta todo o conteúdo visível à miniatura. Escolha **Última visualização** para capturar a vista que deixou no ecrã. Os novos documentos têm as atualizações automáticas ativadas. Capturar uma miniatura manualmente desativa-as nesse documento.
 
-**Collaboration options** sets the default toolbar, page, area, cursor, and live preview behavior for new [collaboration sessions](../collaboration/#collaboration-options).
+As **opções de colaboração** definem o comportamento inicial da barra de ferramentas, da página, da área, dos cursores e das pré-visualizações em tempo real nas novas [sessões de colaboração](../collaboration/#collaboration-options).
 
-Other Behavior settings control canvas navigation, rendering, and how imported material is placed. For example, **Spread to pages** affects page based imports, while **Image scale** changes the size used for imported images.
+Outras definições de comportamento regulam a navegação na tela, a representação e a colocação dos conteúdos importados. Por exemplo, **Distribuir por páginas** afeta as importações paginadas e **Escala de imagem** altera o tamanho das imagens importadas.
 
 ### Tamanho do cache imagem
 
-**Settings → Behaviors → Image cache size** limits how much memory Butterfly uses to cache images **per open document**. A larger cache can make scrolling through image-heavy notes smoother.
+Em **Definições → Comportamentos → Tamanho da cache de imagens**, limite a memória que o Butterfly usa na cache de imagens **por documento aberto**. Uma cache maior pode tornar o deslocamento mais fluido em notas com muitas imagens.
 
-By default, **Automatic** chooses a limit based on the RAM your device reports. This can be slightly less than the advertised capacity.
+Por predefinição, o modo **Automático** escolhe um limite com base na RAM indicada pelo dispositivo. Este valor pode ser ligeiramente inferior à capacidade anunciada.
 
-| Typical device RAM | Reported RAM       | Automatic limit per document |
-| ------------------ | ------------------ | ---------------------------: |
-| 4 GB or less       | Below 5 GiB        |                      128 MiB |
-| 6 GB               | 5 to under 7 GiB   |                      192 MiB |
-| 8 GB               | 7 to under 10 GiB  |                      256 MiB |
-| 12 GB              | 10 to under 14 GiB |                      384 MiB |
-| 16 GB or more      | 14 GiB or more     |                      512 MiB |
+| RAM típica do dispositivo | RAM indicada            | Limite automático por documento |
+| ------------------------- | ----------------------- | ------------------------------: |
+| 4 GB ou menos             | Menos de 5 GiB          |                         128 MiB |
+| 6 GB                      | De 5 a menos de 7 GiB   |                         192 MiB |
+| 8 GB                      | De 7 a menos de 10 GiB  |                         256 MiB |
+| 12 GB                     | De 10 a menos de 14 GiB |                         384 MiB |
+| 16 GB ou mais             | 14 GiB ou mais          |                         512 MiB |
 
-If Butterfly can't detect the device's RAM, it uses 128 MiB.
+Se o Butterfly não conseguir detetar a RAM do dispositivo, usa 128 MiB.
 
-To set your own limit, drag the slider or enter an exact value in MiB. **Extended range** lets you drag to higher values without changing the current selection. Choose **Automatic** to restore the recommended limit, then select **Save**.
+Para definir um limite próprio, arraste o controlo de deslize ou introduza um valor exato em MiB. **Intervalo alargado** permite arrastar o controlo para valores mais altos sem alterar a seleção atual ao ativar a opção. Escolha **Automático** para repor o limite recomendado e selecione **Guardar**.
 
-## Inputs and View {#inputs-and-view}
+## Entrada e visualização {#inputs-and-view}
 
-**Inputs** has separate Mouse, Touch, Keyboard, and Stylus pages. Assign tool activators and document actions, adjust input sensitivity, and use the pointer test to inspect input events. See [Shortcuts](../shortcuts/) and [Stylus support](../stylus-support/) for detailed controls.
+**Dispositivos de entrada** inclui páginas separadas para rato, toque, teclado e caneta digital. Configure a ativação das ferramentas e as ações do documento, ajuste a sensibilidade e verifique os eventos de entrada com o teste de ponteiro. Para mais detalhes, consulte [Atalhos](../shortcuts/) e [Suporte à caneta](../stylus-support/).
 
-**View** changes the layout of the editor: zoom controls, properties panel, toolbar position and size, navigation rail, and navigator previews. Its Home section controls file thumbnails and whether file extensions are shown. These settings affect the interface across documents; the [Utilities camera tab](../utilities/#camera) changes the view of the current document.
+**Visualizar** permite ajustar os controlos de zoom, o painel de propriedades, a posição e o tamanho da barra de ferramentas, a barra de navegação e as pré-visualizações do navegador. A secção Início determina se as miniaturas e as extensões dos ficheiros ficam visíveis. Estas definições aplicam-se a todos os documentos. O separador [Câmara dos utilitários](../utilities/#camera) altera a vista do documento atual.
 
-**Camera controls** can be **Temporary on mobile** (the default), **Hidden**, **Temporary**, or **Always**. Temporary controls appear when you zoom or rotate and fade out after five seconds of inactivity. They stay visible while you interact with the controls or edit a value. Temporary on mobile keeps the controls always visible on larger screens. Choose their position, layout, and rotation display separately in View.
+Para os **controlos da câmara**, pode escolher **Temporário no telemóvel** (predefinição), **Oculto**, **Temporário** ou **Sempre**. Os controlos temporários aparecem ao alterar o zoom ou rodar a vista e desaparecem após cinco segundos de inatividade. Permanecem visíveis enquanto interage com eles ou edita um valor. O modo Temporário no telemóvel mantém os controlos sempre visíveis em ecrãs maiores. Em Visualizar, escolha separadamente a posição, a disposição e a apresentação da rotação.
 
-## Data and Connections {#data-and-connections}
+## Dados e ligações {#data-and-connections}
 
-**Data** contains backup and data directory options, template and pack management, file export, and settings import, export, or reset. Before changing the data directory, see [Storage](../storage/#data-directory) for where Butterfly keeps documents and reusable assets.
+**Dados** inclui opções para cópias de segurança e a pasta de dados, gestão de modelos e pacotes, exportação de ficheiros e importação, exportação ou reposição das definições. Antes de alterar a pasta de dados, consulte [Armazenamento](../storage/#data-directory) para saber onde o Butterfly guarda os documentos e recursos reutilizáveis.
 
-**Connections** manages external storage on supported native platforms. Add a connection, choose the default connection, or open one to manage it. See [Remote storage](../storage/#remote) for the WebDAV setup steps and offline sync behavior. Connections are unavailable in the web app.
+**Ligações** permite gerir o armazenamento externo nas plataformas nativas suportadas. Adicione uma ligação, escolha a ligação predefinida ou abra uma para a gerir. Consulte [Armazenamento remoto](../storage/#remote) para configurar o WebDAV e saber como funciona a sincronização sem ligação. As ligações não estão disponíveis na aplicação Web.
 
-## Experiments and Logs
+## Experiências e registos
 
-**Experiments** contains optional features that may change, including [Collaboration](../collaboration/). **Logs** provides diagnostic information when you need to investigate a problem or report a bug.
+**Experiências** inclui funcionalidades opcionais que podem mudar, como a [colaboração](../collaboration/). **Registos** fornece informações de diagnóstico para investigar problemas ou comunicar erros.

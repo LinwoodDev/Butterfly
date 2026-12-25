@@ -1,5 +1,5 @@
 ---
-title: Context Menu
+title: Kontekstivalikko
 ---
 
 import {Scissors,
@@ -19,25 +19,25 @@ import {Scissors,
 
 } from "@phosphor-icons/react";
 
-To access the Context menu, right-click a selection or use a [long press](../shortcuts#document-actions).
+Avaa pikavalikko napsauttamalla valintaa hiiren kakkospainikkeella tai [painamalla sitä pitkään](../shortcuts#document-actions).
 
 ## Toiminnot
 
-The Context menu contains actions that can be executed on the selected elements. Selections with only one element may have special actions specific to that element.
+Pikavalikossa näkyvät toiminnot, joita voit käyttää valittuihin elementteihin. Kun valittuna on vain yksi elementti, näkyviin voi tulla sille ominaisia lisätoimintoja.
 
-* <Scissors className="inline-icon" /> `Cut` - Deletes the selection and adds it to the clipboard.
-* <Copy className="inline-icon" /> `Copy` - Adds the selection to the clipboard.
-* <CopySimple className="inline-icon" /> `Duplicate` - Creates a duplicate version of the selection to place on the canvas.
-* <Trash className="inline-icon" /> `Delete` - Deletes the selection.
-* <Layout className="inline-icon" /> `Arrange` - [Arrange](../layers#arrange) the order in which the selection is rendered relative to the other elements in its [Layer](../layers).
-* <Wrench className="inline-icon" /> `Operations` - Flips the selection vertically or horizontally and provides renderer-specific operations when available.
-* <Faders className="inline-icon" /> `Properties` - Opens the properties view of the selection. Default properties are position, rotation and shear
-* <Folder className="inline-icon" /> `Change collection` - Changes the [Collection](../tools/collection) this selection belongs to. Here you need to enter the name of the (maybe nonexistent) collection.
-* <Stack className="inline-icon" /> `Move to layer` - Changes the [Layer](../layers) this selection belongs to.
-* <Export className="inline-icon" /> `Export` - Exports the selection as an Image, SVG or PDF.
-* <PlusCircle className="inline-icon" /> `Add to pack` - Adds the selection as an asset to a [Pack](../pack/#adding-a-component-into-a-pack)
+* <Scissors className="inline-icon" /> `Leikkaa` – poistaa valitun sisällön ja siirtää sen leikepöydälle.
+* <Copy className="inline-icon" /> `Kopioi` – kopioi valitun sisällön leikepöydälle.
+* <CopySimple className="inline-icon" /> `Monista` – luo valinnasta kopion, jonka voit sijoittaa piirtoalueelle.
+* <Trash className="inline-icon" /> `Poista` – poistaa valitun sisällön.
+* <Layout className="inline-icon" /> `Järjestä` – [muuttaa](../layers#arrange) valinnan piirtojärjestystä suhteessa saman [tason](../layers) muihin elementteihin.
+* <Wrench className="inline-icon" /> `Toiminnot` – peilaa valinnan pysty- tai vaakasuunnassa ja tarjoaa mahdolliset piirto-ohjelman erikoistoiminnot.
+* <Faders className="inline-icon" /> `Ominaisuudet` – avaa valinnan ominaisuudet. Oletusominaisuuksia ovat sijainti, kierto ja vinoutus.
+* <Folder className="inline-icon" /> `Vaihda kokoelmaa` – vaihtaa [kokoelmaa](../tools/collection), johon valinta kuuluu. Kirjoita kokoelman nimi. Voit antaa myös uuden kokoelman nimen.
+* <Stack className="inline-icon" /> `Siirrä tasolle` – vaihtaa [tasoa](../layers), jolla valinta sijaitsee.
+* <Export className="inline-icon" /> `Vie` – vie valinnan kuvana, SVG- tai PDF-tiedostona.
+* <PlusCircle className="inline-icon" /> `Lisää pakettiin` – lisää valinnan resurssiksi [pakettiin](../pack/#adding-a-component-into-a-pack).
 
-Special actions:
+Erikoistoiminnot:
 
-* <Clipboard className="inline-icon" /> `Paste` - Using long press with the [Select tool](../tools/select) on an empty canvas position pastes the clipboard at that point.
-* <Polygon className="inline-icon" /> `Edit` - Enters edit mode for this specific [Polygon](../tools/polygon)
+* <Clipboard className="inline-icon" /> `Liitä` – paina [valintatyökalulla](../tools/select) pitkään piirtoalueen tyhjää kohtaa, niin leikepöydän sisältö liitetään siihen.
+* <Polygon className="inline-icon" /> `Muokkaa` – siirtyy tämän [monikulmion](../tools/polygon) muokkaustilaan.

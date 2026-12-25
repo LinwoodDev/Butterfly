@@ -1,14 +1,14 @@
 ---
-title: Eye dropper tool
+title: Színpipetta
 ---
 
-:::note[⚡ Action tool]
+:::note[⚡ Műveleteszköz]
 
-This is a special action tool.
-It can't be selected permanently and will run the action immediately when you click on it.
+Ez egy műveletet végrehajtó speciális eszköz.
+Nem jelölhető ki tartósan. Kattintásra azonnal végrehajtja a műveletet.
 
 :::
 
-When clicking on this tool you can find the color of the part you clicked on. The color will be copied to the clipboard. You can also choose colors directly with the [color picker](../../colors/).
+Kattintson az eszközzel egy pontra a színének megállapításához. A szín a vágólapra kerül. A színeket közvetlenül a [színválasztóval](../../colors/) is kiválaszthatja.
 
-If used as a [temporary tool](../#temporary-tools), the color will be applied to the primary selected tool.
+[Ideiglenes eszközként](../#temporary-tools) a színt a kijelölt elsődleges eszközre alkalmazza.

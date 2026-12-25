@@ -1,13 +1,12 @@
 ---
-title: Full screen tool
+title: Nástroj «Celá obrazovka»
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 Přepínatelný nástroj]
 
-This is a special tool.
-It can't be selected and will run the action immediately when you click on it.
+Jde o speciální nástroj.
+Tento nástroj nelze vybrat. Kliknutím na něj se akce ihned provede.
 
 :::
 
-Clicking this tool toggles full-screen mode. In full-screen mode, the sidebar and app bar are hidden
-to make more room for the canvas. A second click restores the previous state.
+Kliknutím na nástroj přepnete režim celé obrazovky. V režimu celé obrazovky se skryje postranní panel i lišta aplikace, aby na plátno zbylo více místa. Dalším kliknutím obnovíte předchozí zobrazení.

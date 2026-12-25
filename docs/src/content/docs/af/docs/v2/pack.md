@@ -2,45 +2,45 @@
 title: Pak
 ---
 
-A pack holds reusable content for documents. Open the Butterfly menu and select **Packs** to create, import, or manage one. Packs can contain components for the Stamp tool, color palettes, text styles, textures, tool presets, and toolbar layouts.
+’n Pak bevat herbruikbare inhoud vir dokumente. Maak die Butterfly-kieslys oop en kies **Pakke** om ’n pak te skep, in te voer of te bestuur. Pakke kan komponente vir die stempel, kleurpalette, teksstyle, teksture, voorafinstellings vir gereedskap en nutsbalkuitlegte bevat.
 
-Packs are saved globally, so you can use them in any document. If you want to share the pack in a document, you can bundle it with the document. The Packs dialog also lets you switch storage connections and export a pack as a packaged or raw Butterfly file.
+Pakke word vir die hele toepassing gestoor sodat jy dit in enige dokument kan gebruik. Om ’n pak saam met ’n dokument te deel, kan jy dit by die dokument insluit. In die Pakke-dialoog kan jy ook tussen bergingsverbindings wissel en ’n pak as ’n verpakte of rou Butterfly-lêer uitvoer.
 
 ## Eienskappe
 
-|       Name | Beskrywing                |
+|       Naam | Beskrywing                |
 | ---------: | :------------------------ |
-|       Name | The name of the pack      |
-|     Outeur | The author of the pack    |
-|   Weergawe | The version of the pack   |
-| Beskrywing | A description of the pack |
+|       Naam | Die pak se naam           |
+|     Outeur | Die pak se outeur         |
+|   Weergawe | Die pak se weergawe       |
+| Beskrywing | ’n Beskrywing van die pak |
 
-## Components {#components}
+## Komponente {#components}
 
-Components are a way to save elements that you use often. You can create your own components or import an existing one using packs.
+Met komponente kan jy elemente stoor wat jy gereeld gebruik. Jy kan jou eie komponente skep of bestaande komponente uit pakke invoer.
 
-Use the components navigator page to paste components into your notes.
+Gebruik die navigator se Komponente-bladsy om komponente in jou notas te plak.
 
-### Adding a component into a pack {#adding-a-component-into-a-pack}
+### Voeg ’n komponent by ’n pakket {#adding-a-component-into-a-pack}
 
-To add a component:
+Om ’n komponent by te voeg:
 
-1. Select the elements on the infinite canvas
-2. Double tap or right click to summon the context menu
-3. Press the plus icon (Add to pack)
-4. Choose the pack
-5. Give a name to the new component, it can be anything.
+1. Kies die elemente op die oneindige doek
+2. Dubbeltik of regsklik om die kontekskieslys oop te maak
+3. Druk die plusikoon (Voeg by pak)
+4. Kies die pak
+5. Gee die nuwe komponent enige naam wat jy wil.
 
-You can use these components with the [stamp tool](../tools/stamp).
+Jy kan hierdie komponente met die [stempel](../tools/stamp) gebruik.
 
 ## Style
 
-Styles are used to customize the appearance of the text. The paragraph styles can be used to format a whole paragraph (like a heading), while the text styles can be used to format only a part of the text (like a bold word).
+Met style kan jy die voorkoms van teks aanpas. Met paragraafstyle kan jy ’n hele paragraaf, soos ’n opskrif, formateer. Met teksstyle kan jy net ’n deel van die teks, soos ’n enkele woord in vetdruk, formateer.
 
 ## Palette
 
-The color palettes can be used to quickly select colors for the colorable tools. You will see a color picker overlay (as mentioned in the [color picker documentation](../colors)) when you edit a color.
+Met kleurpalette kan jy vinnig kleure kies vir gereedskap waarvan die kleur verstelbaar is. Wanneer jy ’n kleur redigeer, verskyn ’n oorliggende kleurkieser soos beskryf in die [dokumentasie oor die kleurkieser](../colors).
 
-## Tools and toolbars
+## Gereedskap en nutsbalke
 
-Tool presets from packs appear in the [Add catalog](../add/). Save a configured tool as a preset from its properties view to use those settings again. In [Utilities → Toolbars](../utilities/#toolbars), you can save the current toolbar arrangement into a pack and select a saved layout for the document.
+Voorafinstellings vir gereedskap uit pakke verskyn in die [Voeg by-katalogus](../add/). Stoor opgestelde gereedskap vanuit die eienskapsaansig as ’n voorafinstelling om dieselfde instellings weer te gebruik. Onder [Nutsprogramme → Nutsbalke](../utilities/#toolbars) kan jy die huidige nutsbalkuitleg in ’n pak stoor en ’n gestoorde uitleg vir die dokument kies.

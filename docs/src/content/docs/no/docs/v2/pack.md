@@ -2,45 +2,45 @@
 title: Pakke
 ---
 
-A pack holds reusable content for documents. Open the Butterfly menu and select **Packs** to create, import, or manage one. Packs can contain components for the Stamp tool, color palettes, text styles, textures, tool presets, and toolbar layouts.
+En pakke inneholder innhold som kan gjenbrukes i dokumenter. Åpne Butterfly-menyen og velg **Pakker** for å opprette, importere eller administrere pakker. Pakker kan inneholde komponenter for stempelverktøyet, fargepaletter, tekststiler, teksturer, forhåndsinnstillinger for verktøy og verktøylinjeoppsett.
 
-Packs are saved globally, so you can use them in any document. If you want to share the pack in a document, you can bundle it with the document. The Packs dialog also lets you switch storage connections and export a pack as a packaged or raw Butterfly file.
+Pakker lagres globalt, slik at du kan bruke dem i alle dokumenter. Hvis du vil dele en pakke i et dokument, kan du legge den ved dokumentet. I dialogboksen Pakker kan du også bytte lagringstilkobling og eksportere en pakke som en pakket eller rå Butterfly-fil.
 
 ## Egenskaper
 
-|        Navn | Beskrivelse                 |
-| ----------: | :-------------------------- |
-|        Navn | Navnet på pakken            |
-|   Forfatter | Forfatteren av pakken       |
-|     Versjon | The version of the pack     |
-| Beskrivelse | En beskrivelse av pakningen |
+|        Navn | Beskrivelse              |
+| ----------: | :----------------------- |
+|        Navn | Navnet på pakken         |
+|   Forfatter | Den som har laget pakken |
+|     Versjon | Pakkens versjon          |
+| Beskrivelse | En beskrivelse av pakken |
 
-## Components {#components}
+## Komponenter {#components}
 
-Components are a way to save elements that you use often. You can create your own components or import an existing one using packs.
+Med komponenter kan du lagre elementer du bruker ofte. Du kan lage egne komponenter eller importere en eksisterende komponent fra en pakke.
 
-Use the components navigator page to paste components into your notes.
+Bruk komponentsiden i navigasjonspanelet for å lime inn komponenter i notatene dine.
 
-### Adding a component into a pack {#adding-a-component-into-a-pack}
+### Legg til en komponent i en pakke {#adding-a-component-into-a-pack}
 
-To add a component:
+Slik legger du til en komponent:
 
-1. Select the elements on the infinite canvas
-2. Double tap or right click to summon the context menu
-3. Press the plus icon (Add to pack)
-4. Choose the pack
-5. Give a name to the new component, it can be anything.
+1. Velg elementene på det uendelige lerretet
+2. Dobbelttrykk eller høyreklikk for å åpne hurtigmenyen
+3. Trykk på plussikonet (Legg til i pakke)
+4. Velg pakken
+5. Gi den nye komponenten et valgfritt navn.
 
-You can use these components with the [stamp tool](../tools/stamp).
+Du kan bruke disse komponentene med [stempelverktøyet](../tools/stamp).
 
-## Styles
+## Stiler
 
-Styles are used to customize the appearance of the text. The paragraph styles can be used to format a whole paragraph (like a heading), while the text styles can be used to format only a part of the text (like a bold word).
+Med stiler kan du tilpasse utseendet på teksten. Avsnittsstiler formaterer et helt avsnitt (for eksempel en overskrift), mens tekststiler kan formatere deler av teksten (for eksempel ett ord i fet skrift).
 
-## Palettes
+## Paletter
 
-The color palettes can be used to quickly select colors for the colorable tools. You will see a color picker overlay (as mentioned in the [color picker documentation](../colors)) when you edit a color.
+Med fargepalettene kan du raskt velge farger for verktøy som støtter fargevalg. Når du redigerer en farge, vises en fargevelger over innholdet (som beskrevet i [dokumentasjonen for fargevelgeren](../colors)).
 
-## Tools and toolbars
+## Verktøy og verktøylinjer
 
-Tool presets from packs appear in the [Add catalog](../add/). Save a configured tool as a preset from its properties view to use those settings again. In [Utilities → Toolbars](../utilities/#toolbars), you can save the current toolbar arrangement into a pack and select a saved layout for the document.
+Forhåndsinnstillinger for verktøy fra pakker vises i [Legg til-katalogen](../add/). Lagre et tilpasset verktøy som en forhåndsinnstilling i egenskapsvisningen for å bruke innstillingene på nytt. Under [Hjelpeverktøy → Verktøylinjer](../utilities/#toolbars) kan du lagre gjeldende verktøylinjeoppsett i en pakke og velge et lagret oppsett for dokumentet.

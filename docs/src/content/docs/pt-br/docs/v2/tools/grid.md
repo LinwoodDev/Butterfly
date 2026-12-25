@@ -1,27 +1,27 @@
 ---
-title: Grid tool
+title: Grade
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 Ferramenta que pode ser ativada e desativada]
 
-This is a special tool.
-It can't be selected and will run the action immediately when you click on it.
+Esta é uma ferramenta especial.
+Ao clicar, a ação é executada de imediato sem selecionar a ferramenta.
 
 :::
 
-With this tool you can show a grid over the canvas.
-Inputs get snapped to the grid.
+Esta ferramenta mostra uma grade sobre a tela.
+A entrada se ajusta à grade.
 
-The grid is a canvas aid. To draw straight lines at a chosen angle, use the [Ruler tool](../ruler/). To make a grid part of the page itself, configure a [pattern background](../../background/#pattern-layers).
+A grade ajuda a desenhar na tela. Para traçar retas em um ângulo específico, use a [régua](../ruler/). Para que a grade faça parte da página, configure um [fundo com padrão](../../background/#pattern-layers).
 
 ## Configuração
 
-|           Propriedade |            Padrão           | Descrição                                                                                              |
-| --------------------: | :-------------------------: | :----------------------------------------------------------------------------------------------------- |
-|               Tamanho | (20, 20) | The size of the grid cells on the x and y axis.                                        |
-|                Offset |  (0, 0)  | The offset of the grid on the x and y axis.                                            |
-|                   Cor |            Preto            | The color of the grid.                                                                 |
-|         Transparência |             255             | The opacity of the grid lines.                                                         |
-|    Espessura do traço |              1              | The width of the grid lines.                                                           |
-|    Dependendo do zoom |            Falso            | Changes the grid cell spacing and snapping behavior relative to the zoom level.        |
-| dependente da posição |            Falso            | Makes the grid depend on the canvas position instead of staying fixed on the viewport. |
+|           Propriedade |            Padrão           | Descrição                                                                                       |
+| --------------------: | :-------------------------: | :---------------------------------------------------------------------------------------------- |
+|               Tamanho | (20, 20) | O tamanho das células da grade nos eixos X e Y.                                 |
+|          Deslocamento |  (0, 0)  | O deslocamento da grade nos eixos X e Y.                                        |
+|                   Cor |            Preto            | A cor da grade.                                                                 |
+|         Transparência |             255             | A opacidade das linhas da grade.                                                |
+|    Espessura do traço |              1              | A espessura das linhas da grade.                                                |
+|    Dependendo do zoom |            false            | Ajusta o espaçamento das células e o encaixe na grade conforme o nível de zoom. |
+| dependente da posição |            false            | A grade acompanha a tela de desenho em vez de ficar fixa na área visível.       |

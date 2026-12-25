@@ -1,42 +1,42 @@
 ---
-title: دعم Stylus
+title: دعم القلم الرقمي
 ---
 
-This page collects the current stylus-input behavior in Butterfly.
+تستعرض هذه الصفحة السلوك الحالي للإدخال بالقلم الرقمي في Butterfly.
 
-## Supported platforms
+## المنصات المدعومة
 
-- **Android / mobile:** Stylus input works best and is the main supported path today.
-- **Desktop (Linux):** Stylus input is currently limited by Flutter input support.
-- **Web:** Often a good fallback when desktop stylus behavior is inconsistent.
+- **Android والأجهزة المحمولة:** يعمل الإدخال بالقلم الرقمي بأفضل أداء هنا، وهو الخيار الأساسي المدعوم حاليًا.
+- **سطح المكتب (Linux):** تحدّ إمكانات دعم الإدخال في Flutter حاليًا من عمل القلم الرقمي.
+- **الويب:** غالبًا ما يكون بديلًا جيدًا عند اضطراب سلوك القلم الرقمي على سطح المكتب.
 
-## Stylus-related settings
+## إعدادات القلم الرقمي
 
-You can find stylus-related options in **Settings → Input → Stylus**:
+تجد خيارات القلم الرقمي في **الإعدادات ← الإدخال ← القلم الرقمي**:
 
-See [Settings](../settings/#inputs-and-view) for the other input and view controls.
+راجع [الإعدادات](../settings/#inputs-and-view) للتعرّف على عناصر التحكم الأخرى في الإدخال والعرض.
 
-- **Stylus-only input** (changed in 2.5): helps avoid accidental finger/touch drawing when using a stylus.
-- **Stylus-only toggle on stylus detection:** when a stylus is detected, a quick Stylus-only toggle is activated; you can still disable it in **Settings → Input → Stylus**.
-- **Ignore pressure:** useful when pressure data is unreliable. This is set to help with cases where Firefox reports incorrect pressure on first input.
-- **Input test:** lets you verify what pointer/stylus events your device is currently reporting.
+- **الإدخال بالقلم الرقمي فقط** (تغيّر في الإصدار 2.5): يساعد على تجنّب الرسم العرضي بالأصابع أو اللمس أثناء استخدام القلم الرقمي.
+- **مفتاح وضع القلم فقط عند اكتشاف قلم رقمي:** عند اكتشاف قلم رقمي، يُفعَّل مفتاح سريع لوضع القلم فقط. يظل بإمكانك تعطيله من **الإعدادات ← الإدخال ← القلم الرقمي**.
+- **تجاهل الضغط:** يفيد عندما تكون بيانات الضغط غير موثوقة. وُضع هذا الخيار لمعالجة الحالات التي يبلّغ فيها Firefox عن ضغط غير صحيح عند أول إدخال.
+- **اختبار الإدخال:** يتيح لك التحقّق من أحداث المؤشر والقلم الرقمي التي يرسلها جهازك حاليًا.
 
-## Stylus shortcuts and pointer test
+## اختصارات القلم الرقمي واختبار المؤشر
 
-Butterfly supports stylus shortcuts (button mappings can vary by device/OS). If shortcuts do not behave as expected, open **Input test** first and check button values:
+يدعم Butterfly اختصارات القلم الرقمي (قد تختلف تعيينات الأزرار باختلاف الجهاز أو نظام التشغيل). إذا لم تعمل الاختصارات كما هو متوقّع، فافتح **اختبار الإدخال** أولًا وتحقّق من قيم الأزرار:
 
-You can assign the buttons to [tool activators and document actions](../shortcuts/#tool-activators).
+يمكنك تعيين الأزرار [لمشغّلات الأدوات وإجراءات المستند](../shortcuts/#tool-activators).
 
-- **Primary button** commonly appears as `10` (`2`)
-- **Secondary button** commonly appears as `100` (`4`) or `100000` (`32`)
+- يظهر **الزر الأساسي** عادةً بالقيمة `10` (`2`)
+- يظهر **الزر الثانوي** عادةً بالقيمة `100` (`4`) أو `100000` (`32`)
 
-These values are bit mappings from pointer button flags.
+تمثّل هذه القيم تعيينات البتّات لأعلام أزرار المؤشر.
 
-## Known framework limitations
+## قيود معروفة في إطار العمل
 
-Some stylus issues come from Flutter input handling rather than Butterfly directly.
+ترجع بعض مشكلات القلم الرقمي إلى طريقة معالجة Flutter للإدخال، ولا تنشأ من Butterfly مباشرةً.
 
-- Android S-Pen tracking issue: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846)
-- Linux stylus issue: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
+- مشكلة تتبّع S Pen على Android: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846)
+- مشكلة القلم الرقمي على Linux: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
 
-If your setup is affected, please still report it in Butterfly issues with your platform, device model, and app version.
+إذا تأثّر جهازك، فيُرجى الإبلاغ عن المشكلة في قسم مشكلات Butterfly مع ذكر المنصة وطراز الجهاز وإصدار التطبيق.

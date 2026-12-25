@@ -1,39 +1,38 @@
 ---
-title: "Build your own"
+title: "Saját verzió készítése"
 ---
 
-1. Install git and the Flutter version specified in `app/pubspec.yaml`
-2. Clone the repository
-3. Navigate to the app directory
-4. Use the flutter tool to compile the application
+1. Telepítse a Gitet és a Flutter `app/pubspec.yaml` fájlban megadott verzióját
+2. A tároló klónozása
+3. Lépjen az alkalmazás könyvtárába
+4. Fordítsa le az alkalmazást a Flutter eszközével
    - `flutter build apk`
    - `flutter build appbundle`
-   - `flutter build web --wasm --no-deprecated-js-interop --release --no-web-resources-cdn`, then
-     `dart pub get -C ../tools` and `dart run ../tools/build_web_service_worker.dart` to enable offline loading
+   - [Webes verzió összeállítása OneNote-támogatással és offline működéssel](/downloads/selfhosting#simple-server)
    - `flutter build linux`
    - `flutter build windows`
    - `flutter build ios --release --no-codesign`\
-     after that, create a folder named "Payload", copy Runner.app into it and zip the payload folder. Then rename ".zip" to ".ipa".
-5. The compiled files are in the build directory
+   ezután hozzon létre egy „Payload” nevű mappát, másolja bele a Runner.app fájlt, és tömörítse a Payload mappát ZIP-formátumba. Ezután módosítsa a „.zip” kiterjesztést „.ipa” kiterjesztésre.
+5. A lefordított fájlok a build könyvtárban találhatók
 
-## Offline builds
+## Offline fordítás
 
-The packaging helper separates preparing dependencies online from building with
-local dependencies. It supports Android, Linux, Windows, macOS, iOS, and web from
-one Dart command. Install the Flutter version specified in `app/pubspec.yaml` and
-[rustup](https://rustup.rs), plus the tools for your target:
+A csomagolási segédeszköz különválasztja a függőségek online előkészítését és a
+helyi függőségekkel való összeállítást. Az Android, a Linux, a Windows, a macOS, az iOS és a webes verzió összeállításához is
+ugyanazt a Dart-parancsot használhatja. Telepítse a Flutter `app/pubspec.yaml` fájlban megadott verzióját és a
+[rustup](https://rustup.rs) eszközt, valamint a célplatformhoz szükséges eszközöket:
 
-| `--platform` | Build host               | Additional prerequisites                                                          | Output under `app/build/`                                             |
-| ------------ | ------------------------ | --------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| `android`    | Linux, Windows, or macOS | Java and Android SDK with accepted licenses                                       | `app/outputs/flutter-apk/app-<flavor>-release.apk`                    |
-| `linux`      | Linux                    | Flutter's Linux development libraries, CMake, Ninja, Clang, and libsecret headers | `linux/<arch>/<flavor>/release/bundle/`                               |
-| `windows`    | Windows                  | Visual Studio's Flutter desktop build tools                                       | `windows/<arch>/<flavor>/runner/Release/`                             |
-| `macos`      | macOS                    | Xcode and the project's Apple dependency tooling                                  | `macos/Build/Products/Release/butterfly.app`                          |
-| `ios`        | macOS                    | Xcode and the project's Apple dependency tooling                                  | `ios/iphoneos/Runner.app` (unsigned)               |
-| `web`        | Linux, Windows, or macOS | `wasm-pack` on PATH                                                               | `web/`, including the OneNote Wasm library and offline service worker |
+| `--platform` | Az összeállítást végző rendszer | További előfeltételek                                                                     | Kimenet az `app/build/` könyvtárban                                                            |
+| ------------ | ------------------------------- | ----------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `android`    | Linux, Windows vagy macOS       | Java és Android SDK elfogadott licencekkel                                                | `app/outputs/flutter-apk/app-<flavor>-release.apk`                                             |
+| `linux`      | Linux                           | A Flutter linuxos fejlesztői könyvtárai, CMake, Ninja, Clang és a libsecret fejlécfájljai | `linux/<arch>/<flavor>/release/bundle/`                                                        |
+| `windows`    | Windows                         | A Visual Studio asztali Flutter-alkalmazások összeállítására szolgáló eszközei            | `windows/<arch>/<flavor>/runner/Release/`                                                      |
+| `macos`      | macOS                           | Xcode és a projekt Apple-függőségeit kezelő eszközök                                      | `macos/Build/Products/Release/butterfly.app`                                                   |
+| `ios`        | macOS                           | Xcode és a projekt Apple-függőségeit kezelő eszközök                                      | `ios/iphoneos/Runner.app` (aláírás nélkül)                                  |
+| `web`        | Linux, Windows vagy macOS       | A `wasm-pack` 0.15.0 verziója elérhető a PATH útvonalon   | `web/`, benne a OneNote Wasm-könyvtárával és az offline működéshez szükséges service workerrel |
 
-Run these commands from the repository root, choosing the same platform for both
-steps. If omitted, `--platform` defaults to the host OS:
+A tároló gyökérkönyvtárából futtassa ezeket a parancsokat, mindkét
+lépéshez ugyanazt a platformot választva. Ha elhagyja a `--platform` kapcsolót, az alapértelmezés a gazdagép operációs rendszere:
 
 ```sh
 # Network access is needed for this step, including an initial release build.
@@ -44,56 +43,56 @@ dart tools/build_offline.dart prepare --platform android --flavor production
 dart tools/build_offline.dart build --platform android
 ```
 
-For example, use `--platform linux` for a Linux desktop bundle or `--platform web`
-for the web app. Use `--flavor nightly` for the nightly app; production is the
-default. The build command remembers the prepared flavor and architectures;
-changing them requires preparing again.
+Linuxos asztali csomaghoz például a `--platform linux`, a webalkalmazáshoz
+a `--platform web` kapcsolót használja. Az éjszakai verzióhoz használja a `--flavor nightly` kapcsolót. Alapértelmezés szerint az éles
+változat készül el. Az összeállítási parancs megjegyzi az előkészített változatot és architektúrákat.
+Módosításukkor meg kell ismételni az előkészítést.
 
-Additional `--dart-define=KEY=VALUE` options are remembered too. The build command
-also accepts `--analyze-size` and `--code-size-directory` for size reports.
+A további `--dart-define=KEY=VALUE` beállításokat is megjegyzi. Az összeállítási parancs
+méretjelentésekhez az `--analyze-size` és a `--code-size-directory` kapcsolót is elfogadja.
 
-Android includes ARMv7, ARM64, and x86_64 by default. Pass
-`--target-platform android-arm64` to prepare a smaller APK. Linux and Windows
-default to the host architecture. Linux also accepts an explicit matching target,
-such as `--target-platform linux-arm64` on an ARM64 host. Windows uses the host
-architecture selected by Flutter. macOS prepares both Intel and Apple Silicon
-libraries, and iOS builds for ARM64 devices without code signing. The web build
-also prepares Rust nightly with `rust-src` for the OneNote Wasm compilation.
+Az Android alapértelmezés szerint tartalmazza az ARMv7, ARM64 és x86_64 architektúrákat. Kisebb APK előkészítéséhez adja meg a
+`--target-platform android-arm64` kapcsolót. Linuxon és Windowson
+a gazdagép architektúrája az alapértelmezett. Linuxon külön is megadhat egyező célarchitektúrát,
+például ARM64-es gazdagépen a `--target-platform linux-arm64` kapcsolóval. A Windows a Flutter által kiválasztott
+gazdagép-architektúrát használja. A macOS Intel- és Apple Silicon-könyvtárakat is
+előkészít, az iOS-verzió pedig ARM64-eszközökre készül kódaláírás nélkül. A webes összeállítás
+az elemzőhöz rögzített Rust-eszközkészletet használja a `wasm32-unknown-unknown` célplatformmal.
 
-Dependencies are stored in `.offline-build/<platform>`, including a private Pub
-cache, Cargo cache, PDFium archives where used, and Android's Gradle cache.
-Use `--cache-dir /path/to/cache` on both commands to choose another location.
-Flutter and native SDK components, installed Rust toolchains, and native build
-tool caches remain in their installed locations. Keep these, the prepared cache,
-checkout, and platform build directories on the same machine between the two
-steps. Apple builds also need their prepared CocoaPods/Swift package dependencies;
-web builds need the prepared `wasm-pack` tools and their cache.
-Keep `tools/.dart_tool` and the helper's installed Pub dependencies available too.
-Invoke the script directly as shown above so Dart does not resolve dependencies
-automatically during the offline step.
+A függőségek az `.offline-build/<platform>` könyvtárba kerülnek, beleértve a saját Pub-gyorsítótárat,
+a Cargo gyorsítótárát, szükség esetén a PDFium-archívumokat és az Android Gradle-gyorsítótárát.
+Másik hely megadásához mindkét parancsnál használja a `--cache-dir /path/to/cache` kapcsolót.
+A Flutter és a natív SDK összetevői, a telepített Rust-eszközkészletek és a natív összeállító
+eszközök gyorsítótárai a telepítési helyükön maradnak. A két lépés között tartsa ugyanazon a gépen ezeket, az előkészített gyorsítótárat,
+a forráskód helyi példányát és a platformok összeállítási
+könyvtárait. Az Apple-platformokhoz az előkészített CocoaPods- és Swift-csomagfüggőségekre is szükség van,
+a webes verzióhoz pedig az előkészített `wasm-pack` eszközökre és gyorsítótárukra.
+Az `tools/.dart_tool` könyvtár és a segédeszköz telepített Pub-függőségei is maradjanak elérhetők.
+A szkriptet a fentiek szerint közvetlenül hívja meg, hogy a Dart az offline lépésben ne oldja fel
+automatikusan a függőségeket.
 
-The helper replaces the PDFium download hook only in its private Pub cache. It
-supports the Android, Linux, Windows, and macOS archive layouts; iOS retains its
-existing Core Graphics implementation, and web uses its packaged Wasm assets.
-During the offline build, Pub uses `--offline --enforce-lockfile`, Android's Gradle
-uses offline dependency resolution, and Cargo uses offline mode and a locked
-dependency graph.
-Changed lockfiles, build configuration, or PDFium archives require preparing again.
-Missing dependencies cause the build to fail. To verify that SDKs and other build
-tools also make no unexpected network requests, run the build with networking
-disabled while allowing loopback for local build tool processes.
+A segédeszköz csak a saját Pub-gyorsítótárában cseréli le a PDFium letöltési rutinját. Támogatja
+az Android, Linux, Windows és macOS archívumszerkezetét. Az iOS megtartja a
+meglévő Core Graphics-megvalósítást, a webes verzió a csomagolt Wasm-erőforrásait használja.
+Offline összeállításkor a Pub az `--offline --enforce-lockfile` kapcsolókat használja, az Android Gradle-je
+offline oldja fel a függőségeket, a Cargo pedig offline módban, rögzített
+függőségi gráffal működik.
+A verziórögzítő fájlok, az összeállítási beállítások vagy a PDFium-archívumok módosításakor ismételje meg az előkészítést.
+Hiányzó függőségek esetén az összeállítás sikertelen. Ha ellenőrizni szeretné, hogy az SDK-k és más összeállító
+eszközök sem küldenek váratlan hálózati kéréseket, tiltsa le a hálózatot az összeállítás
+idejére, de engedélyezze a helyi folyamatoknak a visszacsatolási felület használatát.
 
-The existing Android, Linux, Windows, macOS, iOS, and web CI jobs run the helper's
-prepare and build steps. Android reuses its legacy-packaging build for the offline
-check, and the x86_64 desktop jobs reuse their size-analysis builds. Other targets
-perform an incremental offline rebuild in the same job. Android, Linux, and web
-checks run with only loopback networking; Windows and Apple builds use the helper's
-offline dependency resolution with their prepared native tool caches.
+A meglévő Android-, Linux-, Windows-, macOS-, iOS- és webes CI-feladatok futtatják a segédeszköz
+előkészítési és összeállítási lépéseit. Az Android az offline ellenőrzéshez a régi csomagolási móddal készült összeállítást használja újra,
+az x86_64 asztali feladatok pedig a méretelemzéshez készült összeállításokat. A többi célplatformon
+ugyanazon a feladaton belül növekményes offline újraépítés történik. Az Android-, Linux- és webes
+ellenőrzések csak a visszacsatolási felületet használhatják. A Windows- és Apple-összeállítások a segédeszköz
+offline függőségfeloldását és az előkészített natív gyorsítótárakat használják.
 
-### Locally built PDFium
+### Helyben fordított PDFium
 
-Packagers can supply their own PDFium archives instead of downloading upstream
-binaries:
+A csomagok készítői saját PDFium-archívumokat is megadhatnak az eredeti binárisok
+letöltése helyett:
 
 ```sh
 dart tools/build_offline.dart prepare --platform android \
@@ -101,26 +100,26 @@ dart tools/build_offline.dart prepare --platform android \
 dart tools/build_offline.dart build --platform android
 ```
 
-`PDFIUM_ARCHIVE_DIR` is an alternative to `--pdfium-dir`. The directory must contain
-the selected target's gzip-compressed tar archives:
+A `PDFIUM_ARCHIVE_DIR` a `--pdfium-dir` alternatívája. A könyvtárnak a kiválasztott célplatformhoz tartozó,
+gzip-pel tömörített tar-archívumokat kell tartalmaznia:
 
-| Platform | Archive names                        | Library inside each archive |
-| -------- | ------------------------------------ | --------------------------- |
-| Android  | `pdfium-android-{arm,arm64,x64}.tgz` | `lib/libpdfium.so`          |
-| Linux    | `pdfium-linux-{arm64,x64}.tgz`       | `lib/libpdfium.so`          |
-| Windows  | `pdfium-win-{arm64,x64}.tgz`         | `bin/pdfium.dll`            |
-| macOS    | `pdfium-mac-{arm64,x64}.tgz`         | `lib/libpdfium.dylib`       |
+| Célplatform | Archívumnevek                        | Az egyes archívumokban található programkönyvtár |
+| ----------- | ------------------------------------ | ------------------------------------------------ |
+| Android     | `pdfium-android-{arm,arm64,x64}.tgz` | `lib/libpdfium.so`                               |
+| Linux       | `pdfium-linux-{arm64,x64}.tgz`       | `lib/libpdfium.so`                               |
+| Windows     | `pdfium-win-{arm64,x64}.tgz`         | `bin/pdfium.dll`                                 |
+| macOS       | `pdfium-mac-{arm64,x64}.tgz`         | `lib/libpdfium.dylib`                            |
 
-Only selected architectures are required. Each library must be a regular file
-for the corresponding ABI. iOS and web do not need these native archives. Build
-PDFium from the Chromium branch specified by `_pdfiumRelease` in the locked
-`pdfium_dart` package's `hook/build.dart`; currently this is `chromium/7811`.
+Csak a kiválasztott architektúrákra van szükség. Minden programkönyvtárnak az adott ABI-nak
+megfelelő normál fájlnak kell lennie. Az iOS-hez és a webes verzióhoz nincs szükség ezekre a natív archívumokra. A PDFiumot
+a rögzített verziójú `pdfium_dart` csomag `hook/build.dart` fájljában az `_pdfiumRelease` által megadott
+Chromium-ágból fordítsa le. Ez jelenleg a `chromium/7811`.
 
-The helper checks archive contents and records SHA-256 hashes during preparation.
-These hashes detect changes between the two steps; they do not establish the
-provenance of supplied binaries. F-Droid's separate steps for building PDFium from
-source still apply. The helper expects those archives to exist during preparation.
+Előkészítéskor a segédeszköz ellenőrzi az archívumok tartalmát, és rögzíti az SHA-256-kivonatokat.
+Ezek a kivonatok a két lépés közötti változásokat jelzik, a megadott bináris fájlok
+eredetét nem igazolják. A PDFium forrásból való fordítására szolgáló külön
+F-Droid-lépések továbbra is érvényesek. A segédeszköz az előkészítéskor már meglévő archívumokra számít.
 
-After using the helper, running `flutter pub get` in `app` restores the normal
-dependency configuration for development. Run the helper's build command again to
-select its private cache.
+A segédeszköz használata után az `flutter pub get` parancsot a `app` könyvtárban futtatva visszaállíthatja a szokásos
+fejlesztői függőségbeállításokat. A saját gyorsítótár kiválasztásához futtassa újra
+a segédeszköz összeállítási parancsát.

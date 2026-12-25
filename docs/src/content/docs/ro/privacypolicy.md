@@ -3,22 +3,22 @@ title: Politica de confidenţialitate
 tableOfContents: false
 ---
 
-This is the privacy policy of the app. Please read it carefully.
-Click [here](https://go.linwood.dev/privacypolicy) to read the privacy policy of the website.
+Aceasta este politica de confidențialitate a aplicației. Te rugăm să o citești cu atenție.
+Apasă [aici](https://go.linwood.dev/privacypolicy) pentru a citi politica de confidențialitate a site-ului.
 
-CodeDoctor built the Butterfly app as an Open Source app. This SERVICE is provided by CodeDoctor at no cost and is intended for use as is.
+CodeDoctor a dezvoltat Butterfly ca aplicație cu sursă deschisă. CodeDoctor oferă acest SERVICIU gratuit, pentru a fi folosit ca atare.
 
 Această pagină este folosită pentru a informa vizitatorii cu privire la politicile mele cu privire la colecție, utilizarea și divulgarea de informații personale în cazul în care cineva a decis să folosească serviciul meu.
 
-If you choose to use my Service, then you agree to the collection and use of information in relation to this policy. The Personal Information that I collect is used for providing and improving the
-Service. I will not use or share your information with anyone except as described in this Privacy Policy.
+Dacă alegi să folosești Serviciul meu, îți exprimi acordul cu privire la colectarea și utilizarea informațiilor în conformitate cu această politică. Folosesc datele cu caracter personal pe care le colectez pentru a furniza și a îmbunătăți
+Serviciul. Voi utiliza sau transmite altor persoane informațiile tale doar în condițiile descrise în această politică de confidențialitate.
 
 Termenii utilizaţi în această Politică de Confidenţialitate au aceleaşi înţelesuri ca în Termenii şi Condiţiile noastre, care este accesibilă la Butterfly dacă nu se prevede altfel în prezenta politică de confidențialitate.
 
 **Colectarea și utilizarea informațiilor**
 
-For a better experience, while using our Service, I may require you to provide us with certain personally identifiable information. The information that I request will be retained on your device and
-is not collected by me in any way.
+Pentru a-ți oferi o experiență mai bună în timpul utilizării Serviciului nostru, este posibil să îți cer anumite informații care permit identificarea ta. Informațiile solicitate rămân pe dispozitivul tău și
+nu le colectez în niciun fel.
 
 Aplicația folosește servicii terțe care pot colecta informații folosite pentru a vă identifica.
 
@@ -26,13 +26,13 @@ Link către politica de confidențialitate a furnizorilor terți de servicii uti
 
 - [Google Play Services](https://www.google.com/policies/privacy/)
 
-**Cookies**
+**Fișiere cookie**
 
-Cookies are files with a small amount of data that are commonly used as anonymous unique identifiers. These are sent to your browser from the websites that you visit and are stored on your device's
-internal memory.
+Fișierele cookie conțin o cantitate mică de date și sunt folosite adesea drept identificatori unici anonimi. Site-urile pe care le vizitezi le trimit browserului, iar acesta le stochează în memoria
+internă a dispozitivului tău.
 
-This Service does not use these “cookies” explicitly. However, the app may use third party code and libraries that use “cookies” to collect information and improve their services. You have the option
-to either accept or refuse these cookies and know when a cookie is being sent to your device. If you choose to refuse our cookies, you may not be able to use some portions of this Service.
+Acest Serviciu nu folosește în mod explicit fișiere cookie. Totuși, aplicația poate folosi cod și biblioteci de la terți care utilizează fișiere cookie pentru a colecta informații și a-și îmbunătăți serviciile. Poți
+accepta sau refuza aceste fișiere cookie și poți afla când un astfel de fișier este trimis pe dispozitivul tău. Dacă alegi să refuzi fișierele noastre cookie, este posibil să nu poți folosi anumite părți ale acestui Serviciu.
 
 **Furnizori de servicii**
 
@@ -43,29 +43,29 @@ Pot angaja societăți terțe și persoane fizice din următoarele motive:
 - Pentru a efectua servicii conexe serviciilor sau
 - Pentru a ne ajuta în analizarea modului în care este folosit serviciul nostru.
 
-I want to inform users of this Service that these third parties have access to your Personal Information. The reason is to perform the tasks assigned to them on our behalf. However, they are obligated
-not to disclose or use the information for any other purpose.
+Doresc să informez utilizatorii acestui Serviciu că acești terți au acces la datele lor cu caracter personal. Accesul le permite să îndeplinească sarcinile pe care le-am încredințat în numele nostru. Aceștia au însă obligația
+de a nu divulga informațiile și de a nu le folosi în alte scopuri.
 
-**Security**
+**Securitate**
 
-I value your trust in providing us your Personal Information, thus we are striving to use commercially acceptable means of protecting it. But remember that no method of transmission over the internet,
-or method of electronic storage is 100% secure and reliable, and I cannot guarantee its absolute security.
+Apreciez încrederea pe care ne-o acorzi furnizându-ne datele tale cu caracter personal, așa că ne străduim să le protejăm prin mijloace acceptabile din punct de vedere comercial. Reține însă că nicio metodă de transmitere prin internet
+sau de stocare electronică nu este complet sigură și fiabilă, așa că nu pot garanta securitatea absolută a datelor.
 
 **Link-uri către alte site-uri**
 
-This Service may contain links to other sites. If you click on a third-party link, you will be directed to that site. Note that these external sites are not operated by me. Therefore, I strongly
-advise you to review the Privacy Policy of these websites. I have no control over and assume no responsibility for the content, privacy policies, or practices of any third-party sites or services.
+Acest Serviciu poate conține linkuri către alte site-uri. Dacă accesezi un link către site-ul unui terț, vei ajunge pe site-ul respectiv. Reține că nu administrez aceste site-uri externe. Prin urmare, îți recomand insistent
+să citești politica de confidențialitate a acestor site-uri. Nu am niciun control asupra conținutului, politicilor de confidențialitate sau practicilor site-urilor ori serviciilor terților și nu îmi asum nicio răspundere pentru acestea.
 
 **Modificări ale acestei Politici de confidenţialitate**
 
-I may update our Privacy Policy from time to time. Thus, you are advised to review this page periodically for any changes. I will notify you of any changes by posting the new Privacy Policy on this
-page.
+Este posibil să actualizez periodic politica noastră de confidențialitate. Îți recomand așadar să verifici periodic această pagină pentru a vedea eventualele modificări. Te voi informa despre orice modificare prin publicarea noii politici de confidențialitate pe această
+pagină.
 
 Această politică este eficientă începând cu 2021-02-07.
 
-**Contact Us**
+**Contactați-ne**
 
 Dacă aveți întrebări sau sugestii despre Politica mea de confidențialitate, nu ezitați să mă contactați la contact@linwood.dev.
 
-This privacy policy page was created at [privacypolicytemplate.net](https://privacypolicytemplate.net) and modified/generated
-by [App Privacy Policy Generator](https://app-privacy-policy-generator.nisrulz.com/)
+Această pagină de confidențialitate a fost creată pe [privacypolicytemplate.net](https://privacypolicytemplate.net) și modificată/generată
+cu [App Privacy Policy Generator](https://app-privacy-policy-generator.nisrulz.com/)

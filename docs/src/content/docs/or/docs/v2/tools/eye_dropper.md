@@ -1,14 +1,14 @@
 ---
-title: Eye dropper tool
+title: ରଙ୍ଗ ଚୟନକାରୀ
 ---
 
-:::note[⚡ Action tool]
+:::note[⚡ କାର୍ଯ୍ୟ ଉପକରଣ]
 
-This is a special action tool.
-It can't be selected permanently and will run the action immediately when you click on it.
+ଏହା ଏକ ବିଶେଷ କାର୍ଯ୍ୟ ଉପକରଣ।
+ଏହାକୁ ସ୍ଥାୟୀ ଭାବେ ବାଛି ହୁଏନାହିଁ। କ୍ଲିକ୍ କଲେ ସଙ୍ଗେ ସଙ୍ଗେ କାମ ହୁଏ।
 
 :::
 
-When clicking on this tool you can find the color of the part you clicked on. The color will be copied to the clipboard. You can also choose colors directly with the [color picker](../../colors/).
+ଏହି ଉପକରଣରେ କୌଣସି ସ୍ଥାନରେ କ୍ଲିକ୍ କଲେ ସେହି ସ୍ଥାନର ରଙ୍ଗ ଜାଣିପାରିବେ। ରଙ୍ଗ କ୍ଲିପବୋର୍ଡକୁ କପି ହେବ। [ରଙ୍ଗ ଚୟନକାରୀ](../../colors/) ଦ୍ୱାରା ମଧ୍ୟ ସିଧାସଳଖ ରଙ୍ଗ ବାଛିପାରିବେ।
 
-If used as a [temporary tool](../#temporary-tools), the color will be applied to the primary selected tool.
+[ଅସ୍ଥାୟୀ ଉପକରଣ](../#temporary-tools) ଭାବେ ବ୍ୟବହାର କଲେ ଚୟନିତ ମୁଖ୍ୟ ଉପକରଣରେ ରଙ୍ଗ ଲାଗିବ।

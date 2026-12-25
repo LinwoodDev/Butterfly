@@ -4,19 +4,19 @@ title: المجتمع
 
 مرحبا بكم في قسم المجتمع.
 
-## الإشادة
+## شكر وتقدير
 
-ويوجه الشكر الخاص إلى:
+شكر خاص إلى:
 
-- [Flutter](https://github.com/flutter/flutter) for providing this useful crossplatform ui framework
-- [window_manager](https://github.com/leanflutter/window_manager) for all this useful desktop window features
-- [Starlight](https://github.com/withastro/starlight) for an easy-to-use static react documentation framework
-- [Phosphor Icons](https://phosphoricons.com/) for the beautiful icons
+- [Flutter](https://github.com/flutter/flutter) لتوفير إطار العمل المفيد هذا لبناء واجهات المستخدم على منصات متعددة
+- [window_manager](https://github.com/leanflutter/window_manager) لتوفير كل هذه الميزات المفيدة لنوافذ سطح المكتب
+- [Starlight](https://github.com/withastro/starlight) لتوفير إطار عمل سهل الاستخدام لإنشاء توثيق ثابت باستخدام React
+- [Phosphor Icons](https://phosphoricons.com/) لتوفير هذه الأيقونات الجميلة
 
 يمكن العثور على جميع التراخيص الأخرى في الإعدادات.
 
 ## روابط مفيدة
 
 - [GitHub](https://github.com/LinwoodDev/Butterfly)
-- [Matrix](https://go.linwood.dev/matrix) (Recommended)
+- [Matrix](https://go.linwood.dev/matrix) (موصى به)
 - [Discord](https://go.linwood.dev/discord)

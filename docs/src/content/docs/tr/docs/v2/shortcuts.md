@@ -2,210 +2,205 @@
 title: Kısayollar
 ---
 
-Shortcuts are a way to map specific inputs to an action that influences the editor.
+Kısayollar, belirli girişleri düzenleyicideki eylemlere bağlamanızı sağlar.
 
-## Configure shortcuts {#configure}
+## Kısayolları ayarlama {#configure}
 
-To begin, go to `Settings` → `Inputs` and then select the input method you want to configure, such
-as `Mouse`, `Touch`, `Keyboard` or `Stylus`. You will be presented with a list of configurable inputs
-and the actions they are currently mapped to.
+Başlamak için `Ayarlar` → `Girişler` bölümüne gidin ve yapılandırmak istediğiniz giriş yöntemini seçin. Örneğin `Fare`, `Dokunma`, `Klavye` veya `Dijital kalem`. Ayarlanabilir girişlerin ve bunlara atanmış eylemlerin listesini görürsünüz.
 
-These actions are divided into [tool activators](#tool-activators)
-and [document actions](#document-actions).
+Bu eylemler [araç etkinleştiricileri](#tool-activators) ve [belge eylemleri](#document-actions) olarak ikiye ayrılır.
 
-**Note:** Assigning a double- or triple-tap shortcut buffers normal pointer input
-for the corresponding mouse button, touch input, or stylus input. A short single
-tap is released after a 500 ms wait following release. Moving more than 18 logical
-pixels from the initial position releases the buffered input immediately, so
-drawing does not have to wait for the tap timeout. Set both shortcuts for that
-input to `None` to remove this buffering. Keyboard hold shortcuts and two- or
-three-finger tap shortcuts do not enable it.
+**Not:** İki veya üç kez dokunma kısayolu atadığınızda ilgili fare düğmesinden, dokunmatik ekrandan veya kalemden gelen normal işaretçi girişleri kısa süreliğine bekletilir. Kısa bir tek dokunuş, parmağınızı kaldırdıktan 500 ms sonra işlenir. Başlangıç konumundan 18 mantıksal pikselden fazla uzaklaşırsanız bekletilen giriş hemen işlenir. Böylece çizime başlamak için dokunma süresinin dolmasını beklemezsiniz. Bu beklemeyi kaldırmak için ilgili girişin iki kısayolunu da `Yok` olarak ayarlayın. Klavye tuşlarını basılı tutma ve iki veya üç parmakla dokunma kısayolları bu beklemeye neden olmaz.
 
-## Tool activators {#tool-activators}
+## Araçları etkinleştirme {#tool-activators}
 
-You can customize your controls by changing which tools your inputs map to.
+Hangi girişin hangi aracı etkinleştireceğini değiştirerek denetimleri özelleştirebilirsiniz.
 
-**Note:** Tool activators will be ignored while certain tools are selected, such as the Select tool,
-the Label tool, and the Area tool.
+**Not:** Seç, Etiket ve Alan gibi bazı araçlar seçiliyken araç etkinleştiricileri devre dışı kalır.
 
-- `None`: Nothing will happen when using this input.
-- `Active Tool`: The input will act as the currently selected tool on the toolbar.
-- `Hand Tool`: The input will use the hand tool as a [temporary tool](../tools#temporary-tools),
-  allowing you to move around the canvas.
-- `Presets`: Choose a tool preset from a core or user pack to use as a
-  [temporary tool](../tools#temporary-tools), independently of the toolbar. Shortcut labels show the tool name followed by the pack name. Settings
-  store only the pack and preset path, so updates to the preset also apply to the input.
-- `Specific Tool on Toolbar`: The input will use the specified tool on the toolbar as
-  a [temporary tool](../tools#temporary-tools), based on the position you specify. Positions are
-  counted
-  starting from the left, so if you specify position `1`, the first tool on the left will be
-  selected. See the screenshot below for an example of how position numbers are counted. For
-  information about how to reorder your tools,
-  see [Customizing the Toolbar](../intro/#customizing-the-toolbar).
+- `Yok`: Bu giriş kullanıldığında hiçbir şey olmaz.
+- `Etkin araç`: Giriş, araç çubuğunda o anda seçili aracı kullanır.
+- `El aracı`: Giriş, tuvalde gezinebilmeniz için el aracını [geçici araç](../tools#temporary-tools) olarak kullanır.
+- `Ön ayarlar`: Araç çubuğundan bağımsız olarak [geçici araç](../tools#temporary-tools) şeklinde kullanmak üzere temel paketten veya bir kullanıcı paketinden araç ön ayarı seçin. Kısayol etiketlerinde önce aracın, ardından paketin adı görünür. Ayarlarda yalnızca paket ve ön ayar yolu saklandığından ön ayardaki değişiklikler girişe de yansır.
+- `Araç çubuğundaki belirli araç`: Giriş, araç çubuğunda belirttiğiniz konumdaki aracı [geçici araç](../tools#temporary-tools) olarak kullanır. Konumlar soldan başlayarak sayılır. Örneğin `1` yazarsanız en soldaki araç seçilir. Konumların nasıl numaralandırıldığını aşağıdaki ekran görüntüsünde görebilirsiniz. Araçların sırasını değiştirmek için [Araç çubuğunu özelleştirme](../intro/#customizing-the-toolbar) bölümüne bakın.
 
-![toolbar numbered](toolbar_numbered.png)
+![Numaralandırılmış araç çubuğu](toolbar_numbered.png)
 
-## Document actions {#document-actions}
+## Belge işlemleri {#document-actions}
 
-- `None`: Nothing happens
-- `Long press`: Opens the [Context menu](../context_menu)
-- `Search`: Searches the document for pages and tools
-- `Undo`: Triggers the [Undo tool](../tools/undo)
-- `Redo`: Triggers the [Redo tool](../tools/redo)
-- `Background`: Opens the [Background dialog](../background)
-- `Save`: Saves the document state
-- `Change path`: Changes where the document is stored relative to the `Documents` folder
-  in [Data directory](../storage/#data-directory).
-- `Zoom in`: Zooms into the canvas at the current position. See [Camera](../utilities/#camera).
-- `Zoom out`: Zooms out of the canvas at the current position. See [Camera](../utilities/#camera).
-- `Rotate left`: Rotates the canvas counter-clockwise. See [Camera](../utilities/#camera).
-- `Rotate right`: Rotates the canvas clockwise. See [Camera](../utilities/#camera).
-- `Full screen`: Toggles [Full screen](../tools/full_screen)
-- `Hide UI`: Hides everything except the canvas. To leave this view, click the `Exit` button on the
-  bottom right.
-- `Next page`: Navigates to the next [page](../pages)
-- `Previous page`: Navigates to the previous [page](../pages)
-- `Select all`: Selects all elements on the canvas
-- `Paste`: Pastes the clipboard
-- `Tool 1-10`: Switches the active tool to the specified toolbar position
+- `Yok`: Hiçbir şey olmaz.
+- `Uzun basma`: [Bağlam menüsünü](../context_menu) açar.
+- `Ara`: Belgede sayfa ve araç arar.
+- `Geri al`: [Geri al aracını](../tools/undo) çalıştırır.
+- `Yinele`: [Yinele aracını](../tools/redo) çalıştırır.
+- `Arka plan`: [Arka plan penceresini](../background) açar.
+- `Kaydet`: Belgenin geçerli durumunu kaydeder.
+- `Yolu değiştir`: Belgenin [veri dizinindeki](../storage/#data-directory) `Documents` klasörüne göre kayıt konumunu değiştirir.
+- `Yakınlaştır`: Tuvali geçerli konumda yakınlaştırır. [Kamera](../utilities/#camera) bölümüne bakın.
+- `Uzaklaştır`: Tuvali geçerli konumda uzaklaştırır. [Kamera](../utilities/#camera) bölümüne bakın.
+- `Sola döndür`: Tuvali saat yönünün tersine döndürür. [Kamera](../utilities/#camera) bölümüne bakın.
+- `Sağa döndür`: Tuvali saat yönünde döndürür. [Kamera](../utilities/#camera) bölümüne bakın.
+- `Tam ekran`: [Tam ekran](../tools/full_screen) modunu açar veya kapatır.
+- `Arayüzü gizle`: Tuval dışındaki her şeyi gizler. Bu görünümden çıkmak için sağ alttaki `Çıkış` düğmesine tıklayın.
+- `Sonraki sayfa`: Sonraki [sayfaya](../pages) gider.
+- `Önceki sayfa`: Önceki [sayfaya](../pages) gider.
+- `Tümünü seç`: Tuvaldeki tüm öğeleri seçer.
+- `Yapıştır`: Pano içeriğini yapıştırır.
+- `Araç 1-10`: Araç çubuğunda belirtilen konumdaki aracı etkinleştirir.
 
-The canvas rotation and zoom step can be changed in `Settings` → `Behaviours`.
+Tuvali döndürme ve yakınlaştırma adımlarını `Ayarlar` → `Davranışlar` bölümünden değiştirebilirsiniz.
 
 ---
 
 ## Fare
 
-### Mouse configurations
+### Fare ayarları
 
-|                     Özellik | Varsayılan | Tanım                                                                                     |
-| --------------------------: | :--------: | :---------------------------------------------------------------------------------------- |
-| Çizim yaparken imleci gizle |    true    | Hides the mouse pointer while you draw, so it does not cover your stroke. |
+|                     Özellik | Varsayılan | Tanım                                                                                       |
+| --------------------------: | :--------: | :------------------------------------------------------------------------------------------ |
+| Çizim yaparken imleci gizle |    true    | Çizim sırasında fare işaretçisini gizleyerek çizginizin görünmesini sağlar. |
 
-### Mouse shortcuts
+### Fare kısayolları
 
-**Tool activators**:
+**Araçları etkinleştirme**:
 
-- `Left`: When holding the left mouse button. Defaults to `Active Tool`
-- `Middle`: When holding the mouse wheel. Defaults to `Hand Tool`
-- `Right`: When holding the right mouse button. Defaults to `Toolbar Position 2`
-- `Back`: When clicking 4th mouse button at the side of some mice.
-- `Forward`: When clicking 5th mouse button at the side of some mice.
+- `Sol`: Farenin sol düğmesi basılıyken. Varsayılan değer `Etkin araç`tır.
+- `Orta`: Fare tekerleği basılıyken. Varsayılan değer `El aracı`dır.
+- `Sağ`: Farenin sağ düğmesi basılıyken. Varsayılan değer `Araç çubuğu konumu 2`dir.
+- `Geri`: Bazı farelerin yanındaki dördüncü düğmeye tıkladığınızda.
+- `İleri`: Bazı farelerin yanındaki beşinci düğmeye tıkladığınızda.
 
-**Document actions**:
+**Belge işlemleri**:
 
-_By default, the mouse document actions are all set to `None`._
+_Varsayılan olarak farenin tüm belge eylemleri `Yok` olarak ayarlanır._
 
-- `Double Left`: A double click on the left mouse button
-- `Triple Left`: A triple click on the left mouse button
-- `Double Middle`: A double click on the mouse wheel
-- `Triple Middle`: A triple click on the mouse wheel
-- `Double Right`: A double click on the right mouse button
-- `Triple Right`: A triple click on the right mouse button
-- `Double Back`: A double click on the 4th mouse button at the side of some mice
-- `Triple Back`: A triple click on the 4th mouse button at the side of some mice
-- `Double Forward`: A double click on the 5th mouse button at the side of some mice
-- `Triple Forward`: A triple click on the 5th mouse button at the side of some mice
+- `Çift sol`: Farenin sol düğmesine iki kez tıklama
+- `Üçlü sol`: Farenin sol düğmesine üç kez tıklama
+- `Çift orta`: Fare tekerleğine iki kez tıklama
+- `Üçlü orta`: Fare tekerleğine üç kez tıklama
+- `Çift sağ`: Farenin sağ düğmesine iki kez tıklama
+- `Üçlü sağ`: Farenin sağ düğmesine üç kez tıklama
+- `Çift geri`: Bazı farelerin yanındaki dördüncü düğmeye iki kez tıklama
+- `Üçlü geri`: Bazı farelerin yanındaki dördüncü düğmeye üç kez tıklama
+- `Çift ileri`: Bazı farelerin yanındaki beşinci düğmeye iki kez tıklama
+- `Üçlü ileri`: Bazı farelerin yanındaki beşinci düğmeye üç kez tıklama
 
 ## Dokunma
 
-### Touch configurations
+### Dokunma ayarları
 
-|           Özellik | Varsayılan | Tanım                                                                                                       |
-| ----------------: | :--------: | :---------------------------------------------------------------------------------------------------------- |
-| Giriş hareketleri |    true    | Lets you move and zoom the canvas with touch gestures, even while drawing tool is selected. |
-|      Eylemle taşı |    true    | Lets multi-touch gestures move the canvas instead of interacting with note content.         |
+|           Özellik | Varsayılan | Tanım                                                                                                            |
+| ----------------: | :--------: | :--------------------------------------------------------------------------------------------------------------- |
+| Giriş hareketleri |    true    | Çizim aracı seçiliyken bile dokunma hareketleriyle tuvali taşıyabilir ve yakınlaştırabilirsiniz. |
+|      Eylemle taşı |    true    | Çoklu dokunma hareketleriyle not içeriği yerine tuvali hareket ettirmenizi sağlar.               |
 
-### Touch shortcuts
+### Dokunma kısayolları
 
-**Tool activators**:
+**Araçları etkinleştirme**:
 
-- `Touch`: When touching the screen. Defaults to `Active Tool`
+- `Dokunma`: Ekrana dokunduğunuzda. Varsayılan değer `Etkin araç`tır.
 
-**Document actions**:
+**Belge işlemleri**:
 
-_By default, the touch document actions are all set to `None`._
+_Varsayılan olarak dokunmayla ilgili tüm belge eylemleri `Yok` olarak ayarlanır._
 
-- `Double press action`: A double-tap
-- `Triple press action`: A triple-tap
-- `Two finger tap`: A simultaneous two-finger tap
-- `Three finger tap`: A simultaneous three-finger tap
+- `Çift basma eylemi`: İki kez dokunma
+- `Üçlü basma eylemi`: Üç kez dokunma
+- `İki parmakla dokunma`: İki parmakla aynı anda dokunma
+- `Üç parmakla dokunma`: Üç parmakla aynı anda dokunma
 
-## Keyboard {#keyboard}
+## Klavye {#keyboard}
 
-Keyboard actions are divided into the categories hold shortcuts
-for **tool activators**, general and project
-for **document actions**.
+**Ayarlar → Girişler → Klavye** bölümünde araç etkinleştiricileri için **Basılı tutma kısayolları**, belge eylemleri için **Genel** ve **Proje**, [etiket biçimlendirme](#editing-a-label) için **Etiket** seçeneklerini kullanın.
 
-### Hold shortcuts
+Bir eylem seçip yeni tuş birleşimine basın. Bu birleşim başka bir eyleme atanmışsa önce o atamayı değiştirin. Varsayılana dönmek için sıfırlama düğmesini kullanın.
+Güncellemeden sonra yeni bir varsayılan kısayol kayıtlı özel kısayolunuzla çakışırsa özel kısayolunuz çalışmaya devam eder. Klavye ayarları çakışan iki eylemi de gösterir.
 
-_There is no default configuration. You may add any key mappings
-to **tool activators**._
+### Basılı tutma kısayolları
+
+_Varsayılan bir yapılandırma yoktur. **Araç etkinleştiricilerine** istediğiniz tuşları atayabilirsiniz._
 
 ### Genel
 
-- `Ctrl` + `N`: New file
-- `Ctrl` + `Shift` + `N`: New file from template
-- `Ctrl` + `E`: Export file
-- `Ctrl` + `Shift` + `E`: Export file (text based)
-- `Ctrl` + `Alt` + `Shift` + `E`: Export file as image
-- `Ctrl` + `Shift` + `P`: Export file as PDF
-- `Ctrl` + `Alt` + `E`: Export file as SVG
-- `Ctrl` + `Alt` + `P`: Open packs
-- `Ctrl` + `Alt` + `S`: Open settings
-- `Escape`: Escape
+- `Ctrl` + `N`: Yeni dosya
+- `Ctrl` + `Shift` + `N`: Şablondan oluştur
+- `Ctrl` + `Shift` + `S`: Dışa Aktar
+- `Ctrl` + `Shift` + `E`: Metin olarak dışa aktar
+- `Ctrl` + `Alt` + `Shift` + `E`: Görsel olarak dışa aktar
+- `Ctrl` + `Shift` + `P`: PDF olarak dışa aktar
+- `Ctrl` + `Alt` + `E`: SVG olarak dışa aktar
+- `Ctrl` + `Alt` + `P`: Paketleri aç
+- `Ctrl` + `Alt` + `S`: Ayarları aç
+- `Escape`: Çıkış
 
 ### Proje
 
-- `Ctrl` + `K`: Open search
-- `Ctrl` + `Z`: Undo
-- `Ctrl` + `Y`: Redo
-- `Ctrl` + `B`: Open background dialog
-- `Ctrl` + `S`: Save
-- `Alt` + `S`: Change path
-- `Ctrl` + `+`: Zoom in
-- `Ctrl` + `-`: Zoom out
-- `Ctrl` + `Shift` + `Left`: Rotate canvas left
-- `Ctrl` + `Shift` + `Right`: Rotate canvas right
-- Hold `Shift` + `Space` and drag with a mouse or stylus: Rotate around the center of the canvas (configurable under Settings → Inputs → Keyboard → Project)
-- `F11`: Full screen
-- `F12`: Hide UI
-- `Arrow Right`: Next slide in presentation
-- `Arrow Left`: Previous slide in presentation
-- `Page Down`: Next page
-- `Page Up`: Previous page
-- `Ctrl` + `Space`: Pause presentation
-- `Ctrl` + `A`: Select all
-- `Ctrl` + `V`: Pastes the clipboard
-- `Ctrl` + (`1` - `0`): Switch to tool
+- `Ctrl` + `K`: Aramayı aç
+- `Ctrl` + `Z`: Geri al
+- `Ctrl` + `Y`: Yinele
+- `Ctrl` + `Shift` + `B`: Arka plan iletişim kutusunu aç
+- `Ctrl` + `S`: Kaydet
+- `Alt` + `S`: Yolu değiştir
+- `Ctrl` + `+`: Yakınlaştır
+- `Ctrl` + `-`: Uzaklaştır
+- `Ctrl` + `Shift` + `Left`: Sola döndür
+- `Ctrl` + `Shift` + `Right`: Sağa döndür
+- `Shift` + `Space` tuşlarını basılı tutup fare veya kalemle sürükleyerek tuvali merkezi etrafında döndürün. Bu kısayolu Ayarlar → Girişler → Klavye → Proje bölümünden değiştirebilirsiniz.
+- `F11`: Tam ekran
+- `F12`: Arayüzü Gizle
+- `Arrow Right`: Sonraki slayt
+- `Arrow Left`: Önceki slayt
+- `Page Down`: Sonraki sayfa
+- `Page Up`: Önceki sayfa
+- `Ctrl` + `Space`: Sunum modunu duraklat
+- `Ctrl` + `A`: Tümünü seç
+- `Ctrl` + `V`: Yapıştır
+- `Ctrl` + (`1` - `0`): Araca geç
+
+### Etiket düzenleme
+
+Bu kısayollar etiket düzenlerken çalışır. macOS ve iOS’ta varsayılan etiket kısayollarında `Ctrl` yerine `Command` da kullanabilirsiniz.
+
+| Kısayol                | Zengin metin | Markdown      |
+| ---------------------- | ------------ | ------------- |
+| `Ctrl` + `B`           | Kalın        | Kalın         |
+| `Ctrl` + `I`           | Eğik         | Eğik          |
+| `Ctrl` + `U`           | Alt Çizgi    | —             |
+| `Ctrl` + `Shift` + `X` | Üstü çizili  | Üstü çizili   |
+| `Ctrl` + ters tırnak   | —            | Satır içi kod |
+| `Ctrl` + `L`           | Sola hizala  | —             |
+| `Ctrl` + `E`           | Orta         | —             |
+| `Ctrl` + `R`           | Sağa hizala  | —             |
+| `Ctrl` + `J`           | Yasla        | —             |
+
+Biçimlendirmek için metni seçin veya yazmaya başlamadan önce bir kısayol kullanın. Markdown’da kısayol, seçimi biçimlendirme işaretleriyle çevreler veya imleci bu işaretlerin arasına yerleştirir.
 
 ## Kalem
 
-### Stylus configurations
+### Dijital kalem ayarları
 
-|                 Özellik |              Values              | Tanım                                                                                                                                   |
-| ----------------------: | :------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
-|    Sadece kalem girdisi | Automatic, Always on, Always off | Prevents accidental marks from your hand or mouse when only stylus input can draw.                                      |
-| Show stylus only toggle |            true, false           | Shows a quick stylus-only switch in the editor after Butterfly detects a stylus.                                        |
-|         Ignore pressure |       Never, First, Always       | Controls whether a stylus pressure changes the stroke and works around inaccurate pressure readings from some styluses. |
+|                                 Özellik |                Değerler                | Tanım                                                                                                                                    |
+| --------------------------------------: | :------------------------------------: | :--------------------------------------------------------------------------------------------------------------------------------------- |
+|                    Sadece kalem girdisi | Otomatik, Sürekli açık, Sürekli kapalı | Yalnızca kalemle çizim yapılmasına izin vererek elinizle veya fareyle yanlışlıkla iz bırakmanızı önler.                  |
+| Yalnızca kalemle giriş düğmesini göster |               true, false              | Butterfly bir kalem algıladığında düzenleyicide yalnızca kalemle giriş için hızlı geçiş düğmesi gösterir.                |
+|                         Basıncı yok say |          Asla, İlk, Her zaman          | Kalem basıncının çizgiyi etkileyip etkilemeyeceğini belirler ve bazı kalemlerdeki hatalı basınç ölçümlerini telafi eder. |
 
-### Stylus shortcuts
+### Dijital kalem kısayolları
 
-By default, the stylus is configured to function with the
-following **tool activators**:
+Varsayılan olarak dijital kalem şu **araç etkinleştiricileriyle** çalışır.
 
-- `Stylus`: Using the stylus normally. Defaults to `Active Tool`
-- `Inverted Stylus`: Using the stylus in inverted mode. Defaults to the core path eraser preset (existing saved mappings are preserved)
-- `First`: While holding its primary button, if supported. Defaults to  `Toolbar Position 3` (often
-  path-eraser)
-- `Second`: While holding its secondary button, if supported. Defaults to `Toolbar Position 2`
+- `Dijital kalem`: Kalemi normal şekilde kullanma. Varsayılan değer `Etkin araç`tır.
+- `Ters kalem`: Kalemi ters çevirerek kullanma. Varsayılan olarak temel paketteki yol silgisi ön ayarı kullanılır. Kayıtlı atamalar korunur.
+- `Birinci`: Destekleniyorsa kalemin birincil düğmesi basılıyken. Varsayılan değer `Araç çubuğu konumu 3`tür (genellikle yol silgisi).
+- `İkinci`: Destekleniyorsa kalemin ikincil düğmesi basılıyken. Varsayılan değer `Araç çubuğu konumu 2`dir.
 
-_By default, the stylus **document actions** are all set to `None`._
+_Varsayılan olarak dijital kalemin tüm **belge eylemleri** `Yok` olarak ayarlanır._
 
-- `Double Stylus`: Double-tapping using a stylus
-- `Triple Stylus`: Triple-tapping using a stylus
-- `Double Inverted Stylus`: Double-tapping using a stylus in inverted mode
-- `Triple Inverted Stylus`: Triple-tapping using a stylus in inverted mode
-- `Double First`: Double-tapping using a stylus while holding its primary button
-- `Triple First`: Triple-tapping using a stylus while holding its primary button
-- `Double Second`: Double-tapping using a stylus while holding its secondary button
-- `Triple Second`: Triple-tapping using a stylus while holding its secondary button
+- `Çift kalem`: Kalemle iki kez dokunma
+- `Üçlü kalem`: Kalemle üç kez dokunma
+- `Çift ters kalem`: Ters çevrilmiş kalemle iki kez dokunma
+- `Üçlü ters kalem`: Ters çevrilmiş kalemle üç kez dokunma
+- `Çift birinci`: Kalemin birincil düğmesini basılı tutarak iki kez dokunma
+- `Üçlü birinci`: Kalemin birincil düğmesini basılı tutarak üç kez dokunma
+- `Çift ikinci`: Kalemin ikincil düğmesini basılı tutarak iki kez dokunma
+- `Üçlü ikinci`: Kalemin ikincil düğmesini basılı tutarak üç kez dokunma

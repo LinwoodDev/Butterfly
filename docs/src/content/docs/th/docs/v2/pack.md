@@ -2,45 +2,45 @@
 title: แพ็ก
 ---
 
-A pack holds reusable content for documents. Open the Butterfly menu and select **Packs** to create, import, or manage one. Packs can contain components for the Stamp tool, color palettes, text styles, textures, tool presets, and toolbar layouts.
+แพ็กเก็บเนื้อหาที่ใช้ซ้ำในเอกสารได้ เปิดเมนู Butterfly แล้วเลือก **แพ็ก** เพื่อสร้าง นำเข้า หรือจัดการแพ็ก แพ็กเก็บส่วนประกอบสำหรับเครื่องมือตรา พาเลตสี สไตล์ข้อความ พื้นผิว ค่าที่ตั้งไว้ล่วงหน้าของเครื่องมือ และเค้าโครงแถบเครื่องมือได้
 
-Packs are saved globally, so you can use them in any document. If you want to share the pack in a document, you can bundle it with the document. The Packs dialog also lets you switch storage connections and export a pack as a packaged or raw Butterfly file.
+แอปบันทึกแพ็กไว้ใช้ร่วมกัน จึงใช้กับเอกสารใดก็ได้ หากต้องการแชร์แพ็กในเอกสาร ให้รวมแพ็กไปกับเอกสารได้ กล่องโต้ตอบแพ็กยังให้คุณสลับการเชื่อมต่อที่จัดเก็บและส่งออกแพ็กเป็นไฟล์ Butterfly แบบบรรจุแพ็กเกจหรือแบบดิบได้
 
 ## คุณสมบัติ
 
-|     ชื่อ | คำอธิบาย                  |
-| -------: | :------------------------ |
-|     ชื่อ | The name of the pack      |
-| ผู้เขียน | The author of the pack    |
-| เวอร์ชัน | The version of the pack   |
-| คำอธิบาย | A description of the pack |
+|     ชื่อ | คำอธิบาย        |
+| -------: | :-------------- |
+|     ชื่อ | ชื่อแพ็ก        |
+| ผู้เขียน | ผู้สร้างแพ็ก    |
+| เวอร์ชัน | เวอร์ชันของแพ็ก |
+| คำอธิบาย | คำอธิบายแพ็ก    |
 
-## Components {#components}
+## ส่วนประกอบ {#components}
 
-Components are a way to save elements that you use often. You can create your own components or import an existing one using packs.
+ส่วนประกอบช่วยให้คุณเก็บองค์ประกอบที่ใช้บ่อยไว้ใช้ซ้ำ สร้างส่วนประกอบเองหรือนำเข้าส่วนประกอบที่มีอยู่ผ่านแพ็กได้
 
-Use the components navigator page to paste components into your notes.
+ใช้หน้าส่วนประกอบในตัวนำทางเพื่อวางส่วนประกอบลงในบันทึก
 
-### Adding a component into a pack {#adding-a-component-into-a-pack}
+### เพิ่มส่วนประกอบในแพ็ก {#adding-a-component-into-a-pack}
 
-To add a component:
+วิธีเพิ่มส่วนประกอบ
 
-1. Select the elements on the infinite canvas
-2. Double tap or right click to summon the context menu
-3. Press the plus icon (Add to pack)
-4. Choose the pack
-5. Give a name to the new component, it can be anything.
+1. เลือกองค์ประกอบบนผืนผ้าใบไร้ขอบเขต
+2. แตะสองครั้งหรือคลิกขวาเพื่อเปิดเมนูบริบท
+3. กดไอคอนบวก (เพิ่มลงในแพ็ก)
+4. เลือกแพ็ก
+5. ตั้งชื่อส่วนประกอบใหม่ได้ตามต้องการ
 
-You can use these components with the [stamp tool](../tools/stamp).
+ใช้ส่วนประกอบเหล่านี้กับ[เครื่องมือตรา](../tools/stamp)ได้
 
 ## สไตล์
 
-Styles are used to customize the appearance of the text. The paragraph styles can be used to format a whole paragraph (like a heading), while the text styles can be used to format only a part of the text (like a bold word).
+สไตล์ใช้ปรับแต่งรูปลักษณ์ของข้อความ สไตล์ย่อหน้าใช้จัดรูปแบบทั้งย่อหน้า เช่น หัวเรื่อง ส่วนสไตล์ข้อความใช้จัดรูปแบบเฉพาะบางส่วน เช่น ทำคำหนึ่งเป็นตัวหนา
 
 ## พาเลต
 
-The color palettes can be used to quickly select colors for the colorable tools. You will see a color picker overlay (as mentioned in the [color picker documentation](../colors)) when you edit a color.
+พาเลตสีช่วยให้เลือกสีได้รวดเร็วสำหรับเครื่องมือที่เปลี่ยนสีได้ เมื่อแก้ไขสี คุณจะเห็นตัวเลือกสีซ้อนขึ้นมาดังที่อธิบายใน[คู่มือตัวเลือกสี](../colors)
 
-## Tools and toolbars
+## เครื่องมือและแถบเครื่องมือ
 
-Tool presets from packs appear in the [Add catalog](../add/). Save a configured tool as a preset from its properties view to use those settings again. In [Utilities → Toolbars](../utilities/#toolbars), you can save the current toolbar arrangement into a pack and select a saved layout for the document.
+ค่าที่ตั้งไว้ล่วงหน้าของเครื่องมือจากแพ็กจะแสดงใน[แค็ตตาล็อกเพิ่ม](../add/) บันทึกเครื่องมือที่ปรับแต่งแล้วเป็นค่าที่ตั้งไว้ล่วงหน้าจากมุมมองคุณสมบัติเพื่อนำค่าดังกล่าวกลับมาใช้ ใน[ยูทิลิตี → แถบเครื่องมือ](../utilities/#toolbars) คุณบันทึกการจัดเรียงแถบเครื่องมือปัจจุบันลงในแพ็กและเลือกเค้าโครงที่บันทึกไว้เพื่อใช้กับเอกสารได้

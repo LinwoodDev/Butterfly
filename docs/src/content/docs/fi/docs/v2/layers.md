@@ -1,44 +1,44 @@
 ---
-title: Kerrokset
+title: Tasot
 ---
 
-Layers allow you to separate elements from each other and choose which layers are rendered on top of
-others.
+Tasojen avulla voit erottaa elementit toisistaan ja valita, mitkä tasot piirretään
+muiden päälle.
 
-Layers are drawn from bottom to top, so the top layer will be shown above all other layers.
+Tasot piirretään alhaalta ylöspäin, joten ylin taso näkyy kaikkien muiden tasojen päällä.
 
-:::note\[Note]
+:::note
 
-Be aware that [Collections](../tools/collection) are not the same as layers. Collections are a
-lightweight way to group elements, but do not affect the order in which they are rendered.
+Huomaa, että [kokoelmat](../tools/collection) eroavat tasoista. Kokoelmat ovat kevyt tapa ryhmitellä elementtejä,
+eivätkä ne vaikuta piirtojärjestykseen.
 
 :::
 
-## The Layers dialog
+## Tasot-valintaikkuna
 
-Open the layer dialog by clicking on the Butterfly button and selecting Layers, or by selecting the
-Layers icon in the Navigation Rail if it is enabled.
+Avaa tasoikkuna napsauttamalla Butterfly-painiketta ja valitsemalla Tasot tai valitsemalla
+navigointipalkista Tasot-kuvake, jos palkki on käytössä.
 
-Täällä voit nähdä kaikki kerrokset projektissa. To create a new layer, use the Create button. To
-show or hide a layer, use the eye button. To reorder the layers, click and drag the handle on the
-right. You can also delete, rename, or duplicate a layer by right-clicking the layer or selecting
-the three dots.
+Tässä näet projektin kaikki tasot. Luo uusi taso Luo-painikkeella. Voit näyttää tai piilottaa tason
+silmäpainikkeella. Muuta tasojen järjestystä vetämällä oikealla
+olevasta kahvasta. Voit myös poistaa tason, nimetä sen uudelleen tai monistaa sen napsauttamalla tasoa hiiren kakkospainikkeella
+tai valitsemalla kolme pistettä.
 
-## Arrange {#arrange}
+## Järjestä {#arrange}
 
-Within a layer you can set the rendering order by arranging the elements using
-the [context menu](../context_menu).
+Voit määrittää tason sisäisen piirtojärjestyksen järjestämällä elementit
+[kontekstivalikon](../context_menu) avulla.
 
-|           Valinta | Kuvaus                                                                            |
-| ----------------: | --------------------------------------------------------------------------------- |
-|     Tuo eteenpäin | Renders the selection on top of the first element in front of it. |
-| Lähetä taaksepäin | Renders the selection under the first element behind it.          |
-|         Tuo eteen | Renders the selection in front of everything else.                |
-|   Lähetä takaisin | Renders the selection behind everything else.                     |
+|             Valinta | Kuvaus                                                                           |
+| ------------------: | -------------------------------------------------------------------------------- |
+|       Tuo eteenpäin | Siirtää valinnan sen edessä olevan ensimmäisen elementin päälle. |
+|   Lähetä taaksepäin | Siirtää valinnan sen takana olevan ensimmäisen elementin alle.   |
+| Tuo päällimmäiseksi | Tuo valinnan kaikkien muiden elementtien eteen.                  |
+|    Vie alimmaiseksi | Vie valinnan kaikkien muiden elementtien taakse.                 |
 
-By default, elements within the same layer that were placed later are put in front of elements that
-were placed before them.
-This order stays consistent except when changed via the context menu.
+Samalla tasolla myöhemmin lisätyt elementit sijoitetaan oletuksena aiemmin
+lisättyjen elementtien eteen.
+Järjestys säilyy, ellet muuta sitä kontekstivalikosta.
 
-For moved elements to be placed on top, enable `Bring moved elements to front` in the behaviors
-settings.
+Jos haluat siirretyt elementit päällimmäisiksi, ota `Tuo siirretyt elementit eteen` käyttöön
+toiminta-asetuksissa.

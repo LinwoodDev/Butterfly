@@ -1,22 +1,22 @@
 ---
-title: Community
+title: Cộng đồng
 ---
 
-Welcome to the community section.
+Chào mừng bạn đến với mục cộng đồng.
 
-## Acknowledgements
+## Lời cảm ơn
 
-A special thanks goes to:
+Xin đặc biệt cảm ơn
 
-- [Flutter](https://github.com/flutter/flutter) for providing this useful crossplatform ui framework
-- [window_manager](https://github.com/leanflutter/window_manager) for all this useful desktop window features
-- [Starlight](https://github.com/withastro/starlight) for an easy-to-use static react documentation framework
-- [Phosphor Icons](https://phosphoricons.com/) for the beautiful icons
+- [Flutter](https://github.com/flutter/flutter) đã cung cấp bộ công cụ hữu ích để xây dựng giao diện đa nền tảng
+- [window_manager](https://github.com/leanflutter/window_manager) đã cung cấp nhiều tính năng hữu ích để quản lý cửa sổ trên máy tính
+- [Starlight](https://github.com/withastro/starlight) đã cung cấp bộ công cụ React dễ dùng để xây dựng trang tài liệu tĩnh
+- [Phosphor Icons](https://phosphoricons.com/) đã cung cấp những biểu tượng đẹp mắt
 
-All other licenses can you found in the settings.
+Bạn có thể xem tất cả giấy phép khác trong phần cài đặt.
 
-## Useful links
+## Liên kết hữu ích
 
 - [GitHub](https://github.com/LinwoodDev/Butterfly)
-- [Matrix](https://go.linwood.dev/matrix) (Recommended)
+- [Matrix](https://go.linwood.dev/matrix) (khuyên dùng)
 - [Discord](https://go.linwood.dev/discord)

@@ -1,69 +1,64 @@
 ---
-title: Pen tool
+title: 笔工具
 ---
 
-With this tool you can draw strokes on the infinite canvas!
+使用此工具即可在无限画布上绘制笔画！
 
-Strokes are the lines that you draw using the pen.
+笔画就是用笔画出的线条。
 
-Choose a solid color, gradient, image, or SVG for the stroke and fill in the tool properties. See [Paints](../../paints/) for the settings of each type.
+在工具属性中，为描边和填充选择纯色、渐变、图片或 SVG。各类型的设置请参阅[绘制样式](../../paints/)。
 
-This tool has many properties, as you can make a highlighter using the pen tool!
+笔工具有许多可调属性，甚至可以把它变成荧光笔！
 
-## How to ~~Pen~~ Highlighter
+## 如何使用~~画笔~~荧光笔
 
-The pen tool can be used as a highlighter if you want!
+您也可以把笔工具当作荧光笔使用！
 
-### Follow these steps or the video below
+### 请按以下步骤操作，或观看下方视频
 
-First, add a new pen tool into the toolbar
+首先，在工具栏中添加一支新笔。
 
-1. Press the + button in the toolbar!
-2. Add a pen
-3. Hold the new pen icon to move it
-   - Note: when moving any tool, make sure to modify the settings in the behaviors tab to make sure
-     the correct tool is activated for each input
+1. 点击工具栏中的 + 按钮。
+2. 添加一支笔。
+3. 长按新笔的图标即可移动它。
+   - 注意：移动工具后，请调整“行为”选项卡中的设置，确保每种输入方式都能激活正确的工具。
 
-Then, modify the new pen
+然后调整新笔的设置。
 
-1. Open the properties panel of the new pen by pressing it again
-2. Rename the pen by double tapping the tool's name.
-3. After renaming the pen to highlighter, change the icon to match the highlighter look by pressing
-   the icon
+1. 再次点击新笔，打开属性面板。
+2. 双击工具名称即可为笔重命名。
+3. 将笔重命名为“荧光笔”后，点击图标并换成荧光笔图标。
 
-Finally, after modifying the tool's appearance. It's time to modify the properties!
+现在，工具的外观已调整好。接下来修改属性！
 
-1. Change the stroke width to a big number, for example, 50.
-   Highlighters have big strokes after all
-2. Set thinning to 0.  
-   Highlighters don't have variable stroke width.
-3. Also set the smoothing to 0.  
-   Smoothing is something that highlighters never make.
-4. Set the streamline to MAX (1)  
-   to make the highlighter's strokes look more like lines :]
-5. Change the [paint alpha](../../paints/#solid-color) to 50 or similar.
-   this makes sure the strokes under the highlighting are visible.
+1. 将笔画宽度设为较大的值，例如 50。毕竟，荧光笔的笔画通常都很宽。
+2. 将变细程度设为 0。
+   荧光笔的笔画宽度是固定的。
+3. 将平滑度也设为 0。
+   荧光笔不会对笔画进行平滑处理。
+4. 将线条稳定度调至最大值（1），让荧光笔画出的线条更直 :]
+5. 将[绘制样式的 Alpha 值](../../paints/#solid-color)设为 50 左右。这样就能看清荧光笔标记下方的笔迹。
 
-### This video demonstrates how to apply the guide above
+### 本视频演示了上述步骤
 
 <video controls width="600">
   <source src="/vid/How2Highlighter.mp4" type="video/mp4" />
-  
-  Your browser does not support the video tag.
+
+  您的浏览器不支持视频标签。
 </video>
 
-**Congratulations, you now have a highlighter!**
+**恭喜，您的荧光笔设置好了！**
 
 ## 配置
 
-|   属性 |                                  默认设置                                  | 描述                                                                                                                                      |
-| ---: | :--------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
-| 依靠缩放 |                                  false                                 | 这将改变基于缩放级别的笔画宽度。                                                                                                                        |
-| 合并路径 |                                  false                                 | This will merge all strokes it touches into one path                                                                                    |
-| 形状检测 | false (Delay: 0.5s) | This will try to detect shapes while drawing. If a shape is detected, it will be replaced by the shape. |
-| 笔画宽度 |                                    5                                   | 笔画的宽度                                                                                                                                   |
-|   细化 |                           0.4                          | This effect of pressure on the stroke size                                                                                              |
-|  平滑化 |                           0.5                          | This will smooth the edges of the stroke.                                                                               |
-|  流线化 |                           0.3                          | How much the pen will follow the movement of the mouse.                                                                 |
-|   笔画 |                 Solid Color (Black)                 | [Paint](../../paints/) used along the pen path.                                                                         |
-|   填充 |              Solid Color (Transparent)              | [Paint](../../paints/) used inside an enclosed path.                                                                    |
+|   属性 |               默认设置              | 描述                             |
+| ---: | :-----------------------------: | :----------------------------- |
+| 依靠缩放 |              false              | 这将改变基于缩放级别的笔画宽度。               |
+| 合并路径 |              false              | 这会将触碰到的所有笔画合并成一条路径。            |
+| 形状检测 | false（延迟 0.5 秒） | 绘制时尝试识别形状。识别成功后，会用相应的形状替换手绘笔迹。 |
+| 笔画宽度 |                5                | 笔画的宽度                          |
+|   细化 |       0.4       | 压力对笔画粗细的影响。                    |
+|  平滑化 |       0.5       | 使笔画边缘更平滑。                      |
+| 笔画稳定 |       0.3       | 笔跟随鼠标移动的程度。                    |
+|   笔画 |              纯色（黑色）             | 沿笔迹路径使用的[绘制样式](../../paints/)。 |
+|   填充 |              纯色（透明）             | 封闭路径内使用的[绘制样式](../../paints/)。 |

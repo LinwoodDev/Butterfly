@@ -2,210 +2,205 @@
 title: Zkratky
 ---
 
-Shortcuts are a way to map specific inputs to an action that influences the editor.
+Zkratky přiřazují konkrétním vstupům akce v editoru.
 
-## Configure shortcuts {#configure}
+## Nastavení zkratek {#configure}
 
-To begin, go to `Settings` → `Inputs` and then select the input method you want to configure, such
-as `Mouse`, `Touch`, `Keyboard` or `Stylus`. You will be presented with a list of configurable inputs
-and the actions they are currently mapped to.
+Otevřete `Nastavení` → `Vstupy` a vyberte způsob zadávání, například `Myš`, `Dotyk`, `Klávesnice` nebo `Stylus`. Zobrazí se seznam nastavitelných vstupů a aktuálně přiřazených akcí.
 
-These actions are divided into [tool activators](#tool-activators)
-and [document actions](#document-actions).
+Akce se dělí na [aktivátory nástrojů](#tool-activators) a [akce dokumentu](#document-actions).
 
-**Note:** Assigning a double- or triple-tap shortcut buffers normal pointer input
-for the corresponding mouse button, touch input, or stylus input. A short single
-tap is released after a 500 ms wait following release. Moving more than 18 logical
-pixels from the initial position releases the buffered input immediately, so
-drawing does not have to wait for the tap timeout. Set both shortcuts for that
-input to `None` to remove this buffering. Keyboard hold shortcuts and two- or
-three-finger tap shortcuts do not enable it.
+**Poznámka:** Přiřazení zkratky dvojímu či trojímu klepnutí dočasně pozdrží běžný vstup příslušného tlačítka myši, dotyku či stylusu. Krátké klepnutí se zpracuje 500 ms po uvolnění. Pohyb o více než 18 logických pixelů od výchozího bodu vstup ihned uvolní, takže s kreslením nemusíte čekat. Prodlevu vypnete nastavením obou zkratek pro daný vstup na `Žádná`. Podržení klávesy ani klepnutí dvěma či třemi prsty prodlevu nezapíná.
 
-## Tool activators {#tool-activators}
+## Aktivace nástrojů {#tool-activators}
 
-You can customize your controls by changing which tools your inputs map to.
+Ovládání si přizpůsobíte přiřazením nástrojů k jednotlivým vstupům.
 
-**Note:** Tool activators will be ignored while certain tools are selected, such as the Select tool,
-the Label tool, and the Area tool.
+**Poznámka:** Při použití některých nástrojů, například Vybrat, Štítek a Oblast, se aktivátory nástrojů ignorují.
 
-- `None`: Nothing will happen when using this input.
-- `Active Tool`: The input will act as the currently selected tool on the toolbar.
-- `Hand Tool`: The input will use the hand tool as a [temporary tool](../tools#temporary-tools),
-  allowing you to move around the canvas.
-- `Presets`: Choose a tool preset from a core or user pack to use as a
-  [temporary tool](../tools#temporary-tools), independently of the toolbar. Shortcut labels show the tool name followed by the pack name. Settings
-  store only the pack and preset path, so updates to the preset also apply to the input.
-- `Specific Tool on Toolbar`: The input will use the specified tool on the toolbar as
-  a [temporary tool](../tools#temporary-tools), based on the position you specify. Positions are
-  counted
-  starting from the left, so if you specify position `1`, the first tool on the left will be
-  selected. See the screenshot below for an example of how position numbers are counted. For
-  information about how to reorder your tools,
-  see [Customizing the Toolbar](../intro/#customizing-the-toolbar).
+- `Žádná`: nic se nestane.
+- `Aktivní nástroj`: vstup použije nástroj vybraný na liště.
+- `Ruka`: použije ruku jako [dočasný nástroj](../tools#temporary-tools) k pohybu po plátně.
+- `Předvolby`: vyberte předvolbu ze základního či vlastního balíčku jako [dočasný nástroj](../tools#temporary-tools) nezávislý na liště. Popisky zkratek uvádějí název nástroje a pak název balíčku. Nastavení ukládá jen cestu k balíčku a předvolbě, takže změny předvolby platí i pro daný vstup.
+- `Konkrétní nástroj na liště`: použije nástroj na zadané pozici jako [dočasný nástroj](../tools#temporary-tools). Pozice se počítají zleva. Pozice `1` tedy vybere první nástroj vlevo. Příklad číslování pozic najdete na snímku obrazovky níže. Změnu pořadí nástrojů popisuje [Přizpůsobení lišty nástrojů](../intro/#customizing-the-toolbar).
 
-![toolbar numbered](toolbar_numbered.png)
+![Panel nástrojů s čísly](toolbar_numbered.png)
 
-## Document actions {#document-actions}
+## Akce dokumentu {#document-actions}
 
-- `None`: Nothing happens
-- `Long press`: Opens the [Context menu](../context_menu)
-- `Search`: Searches the document for pages and tools
-- `Undo`: Triggers the [Undo tool](../tools/undo)
-- `Redo`: Triggers the [Redo tool](../tools/redo)
-- `Background`: Opens the [Background dialog](../background)
-- `Save`: Saves the document state
-- `Change path`: Changes where the document is stored relative to the `Documents` folder
-  in [Data directory](../storage/#data-directory).
-- `Zoom in`: Zooms into the canvas at the current position. See [Camera](../utilities/#camera).
-- `Zoom out`: Zooms out of the canvas at the current position. See [Camera](../utilities/#camera).
-- `Rotate left`: Rotates the canvas counter-clockwise. See [Camera](../utilities/#camera).
-- `Rotate right`: Rotates the canvas clockwise. See [Camera](../utilities/#camera).
-- `Full screen`: Toggles [Full screen](../tools/full_screen)
-- `Hide UI`: Hides everything except the canvas. To leave this view, click the `Exit` button on the
-  bottom right.
-- `Next page`: Navigates to the next [page](../pages)
-- `Previous page`: Navigates to the previous [page](../pages)
-- `Select all`: Selects all elements on the canvas
-- `Paste`: Pastes the clipboard
-- `Tool 1-10`: Switches the active tool to the specified toolbar position
+- `Žádná`: nic se nestane.
+- `Dlouhé stisknutí`: otevře [místní nabídku](../context_menu).
+- `Hledat`: vyhledá stránky a nástroje v dokumentu.
+- `Zpět`: spustí [nástroj Zpět](../tools/undo).
+- `Znovu`: spustí [nástroj Znovu](../tools/redo).
+- `Pozadí`: otevře [okno Pozadí](../background).
+- `Uložit`: uloží aktuální stav dokumentu.
+- `Změnit cestu`: změní místo uložení vzhledem ke složce `Documents` v [datovém adresáři](../storage/#data-directory).
+- `Přiblížit`: přiblíží plátno v aktuálním místě. Viz [Kamera](../utilities/#camera).
+- `Oddálit`: oddálí plátno v aktuálním místě. Viz [Kamera](../utilities/#camera).
+- `Otočit doleva`: otočí plátno proti směru hodinových ručiček. Viz [Kamera](../utilities/#camera).
+- `Otočit doprava`: otočí plátno po směru hodinových ručiček. Viz [Kamera](../utilities/#camera).
+- `Celá obrazovka`: přepne [režim celé obrazovky](../tools/full_screen).
+- `Skrýt rozhraní`: skryje vše kromě plátna. Zobrazení opustíte tlačítkem `Ukončit` vpravo dole.
+- `Další stránka`: přejde na další [stránku](../pages).
+- `Předchozí stránka`: přejde na předchozí [stránku](../pages).
+- `Vybrat vše`: vybere všechny prvky na plátně.
+- `Vložit`: vloží obsah schránky.
+- `Nástroj 1–10`: aktivuje nástroj na dané pozici na liště.
 
-The canvas rotation and zoom step can be changed in `Settings` → `Behaviours`.
+Krok otočení a přiblížení plátna změníte v `Nastavení` → `Chování`.
 
 ---
 
 ## Myš
 
-### Mouse configurations
+### Nastavení myši
 
-|                   Majetek | Výchozí | Popis                                                                      |
-| ------------------------: | :-----: | :------------------------------------------------------------------------- |
-| Skrýt kurzor při kreslení |   true  | Při kreslení skryje kurzor myši, takže nepokrývá tvůj tah. |
+|                   Majetek | Výchozí | Popis                                                                  |
+| ------------------------: | :-----: | :--------------------------------------------------------------------- |
+| Skrýt kurzor při kreslení |   true  | Při kreslení skryje ukazatel myši, aby nezakrýval tah. |
 
-### Mouse shortcuts
+### Zkratky myši
 
-**Tool activators**:
+**Aktivace nástrojů**:
 
-- `Left`: When holding the left mouse button. Defaults to `Active Tool`
-- `Middle`: When holding the mouse wheel. Defaults to `Hand Tool`
-- `Right`: When holding the right mouse button. Defaults to `Toolbar Position 2`
-- `Back`: When clicking 4th mouse button at the side of some mice.
-- `Forward`: When clicking 5th mouse button at the side of some mice.
+- `Levé`: při podržení levého tlačítka myši. Výchozí je `Aktivní nástroj`.
+- `Prostřední`: při podržení kolečka myši. Výchozí je `Ruka`.
+- `Pravé`: při podržení pravého tlačítka myši. Výchozí je `Pozice 2 na liště`.
+- `Zpět`: kliknutí na čtvrté tlačítko na boku některých myší.
+- `Vpřed`: kliknutí na páté tlačítko na boku některých myší.
 
-**Document actions**:
+**Akce dokumentu**:
 
-_By default, the mouse document actions are all set to `None`._
+_Všechny akce dokumentu pro myš mají výchozí hodnotu `Žádná`._
 
-- `Double Left`: A double click on the left mouse button
-- `Triple Left`: A triple click on the left mouse button
-- `Double Middle`: A double click on the mouse wheel
-- `Triple Middle`: A triple click on the mouse wheel
-- `Double Right`: A double click on the right mouse button
-- `Triple Right`: A triple click on the right mouse button
-- `Double Back`: A double click on the 4th mouse button at the side of some mice
-- `Triple Back`: A triple click on the 4th mouse button at the side of some mice
-- `Double Forward`: A double click on the 5th mouse button at the side of some mice
-- `Triple Forward`: A triple click on the 5th mouse button at the side of some mice
+- `Dvojklik – levé`: dvě kliknutí levým tlačítkem myši
+- `Trojklik – levé`: tři kliknutí levým tlačítkem myši
+- `Dvojklik – prostřední`: dvě kliknutí kolečkem myši
+- `Trojklik – prostřední`: tři kliknutí kolečkem myši
+- `Dvojklik – pravé`: dvě kliknutí pravým tlačítkem myši
+- `Trojklik – pravé`: tři kliknutí pravým tlačítkem myši
+- `Dvojklik – zpět`: dvě kliknutí čtvrtým tlačítkem na boku myši
+- `Trojklik – zpět`: tři kliknutí čtvrtým tlačítkem na boku myši
+- `Dvojklik – vpřed`: dvě kliknutí pátým tlačítkem na boku myši
+- `Trojklik – vpřed`: tři kliknutí pátým tlačítkem na boku myši
 
 ## Dotkněte se
 
-### Touch configurations
+### Nastavení dotyku
 
-|          Majetek | Výchozí | Popis                                                                                                       |
-| ---------------: | :-----: | :---------------------------------------------------------------------------------------------------------- |
-|            Gesta |   true  | Lets you move and zoom the canvas with touch gestures, even while drawing tool is selected. |
-| Přesunout gestem |   true  | Umožňuje vícenásobné dotykové gesta přesunout plátno místo interakce s obsahem poznámek.    |
+|          Majetek | Výchozí | Popis                                                                                                    |
+| ---------------: | :-----: | :------------------------------------------------------------------------------------------------------- |
+|            Gesta |   true  | Umožní posouvat a přibližovat plátno gesty i při aktivním kreslicím nástroji.            |
+| Přesunout gestem |   true  | Umožňuje vícenásobné dotykové gesta přesunout plátno místo interakce s obsahem poznámek. |
 
-### Touch shortcuts
+### Dotykové zkratky
 
-**Tool activators**:
+**Aktivace nástrojů**:
 
-- `Touch`: When touching the screen. Defaults to `Active Tool`
+- `Dotyk`: při dotyku obrazovky. Výchozí je `Aktivní nástroj`.
 
-**Document actions**:
+**Akce dokumentu**:
 
-_By default, the touch document actions are all set to `None`._
+_Všechny dotykové akce dokumentu mají výchozí hodnotu `Žádná`._
 
-- `Double press action`: A double-tap
-- `Triple press action`: A triple-tap
-- `Two finger tap`: A simultaneous two-finger tap
-- `Three finger tap`: A simultaneous three-finger tap
+- `Akce při poklepání`: dvě klepnutí
+- `Akce při trojím klepnutí`: tři klepnutí
+- `Klepnutí dvěma prsty`: současné klepnutí dvěma prsty
+- `Klepnutí třemi prsty`: současné klepnutí třemi prsty
 
-## Keyboard {#keyboard}
+## Klávesnice {#keyboard}
 
-Keyboard actions are divided into the categories hold shortcuts
-for **tool activators**, general and project
-for **document actions**.
+V **Nastavení → Vstupy → Klávesnice** použijte **Zkratky podržením** pro aktivaci nástrojů, **Obecné** a **Projekt** pro akce dokumentu a **Štítek** pro [formátování štítků](#editing-a-label).
 
-### Hold shortcuts
+Vyberte akci a stiskněte novou kombinaci kláves. Pokud ji už používá jiná akce, nejdřív změňte její zkratku. Výchozí zkratku obnovíte tlačítkem pro obnovení.
+Pokud po aktualizaci nová výchozí zkratka koliduje s uloženou vlastní zkratkou, vlastní zkratka funguje dál. V nastavení klávesnice uvidíte obě konfliktní akce.
 
-_There is no default configuration. You may add any key mappings
-to **tool activators**._
+### Zkratky při podržení klávesy
+
+_Není nastaveno žádné výchozí přiřazení. K **aktivátorům nástrojů** můžete přiřadit libovolné klávesy._
 
 ### Obecná ustanovení
 
 - `Ctrl` + `N`: Nový soubor
 - `Ctrl` + `Shift` + `N`: Nový soubor ze šablony
-- `Ctrl` + `E`: Exportovat soubor
-- `Ctrl` + `Shift` + `E`: Export file (text based)
-- `Ctrl` + `Alt` + `Shift` + `E`: Export file as image
-- `Ctrl` + `Shift` + `P`: Export file as PDF
-- `Ctrl` + `Alt` + `E`: Export file as SVG
+- `Ctrl` + `Shift` + `S`: Exportovat
+- `Ctrl` + `Shift` + `E`: Exportovat jako text
+- `Ctrl` + `Alt` + `Shift` + `E`: Exportovat jako obrázek
+- `Ctrl` + `Shift` + `P`: Exportovat do PDF
+- `Ctrl` + `Alt` + `E`: Exportovat jako SVG
+- `Ctrl` + `Alt` + `P`: Otevřít balíčky
 - `Ctrl` + `Alt` + `S`: Otevřít nastavení
-- `Ctrl` + `Alt` + `S`: Otevřít nastavení
-- `Escape`: Escape
+- `Escape`: zrušit
 
 ### Projekt
 
-- `Ctrl` + `K`: Open search
+- `Ctrl` + `K`: Otevřít hledání
 - `Ctrl` + `Z`: Vrátit zpět
 - `Ctrl` + `Y`: Znovu
-- `Ctrl` + `B`: Otevřít dialog na pozadí
+- `Ctrl` + `Shift` + `B`: Otevřít dialog pozadí
 - `Ctrl` + `S`: Uložit
 - `Alt` + `S`: Změna cesty
 - `Ctrl` + `+`: Přiblížení
 - `Ctrl` + `-`: Oddálit
-- `Ctrl` + `Shift` + `Left`: Rotate canvas left
-- `Ctrl` + `Shift` + `Right`: Rotate canvas right
-- Hold `Shift` + `Space` and drag with a mouse or stylus: Rotate around the center of the canvas (configurable under Settings → Inputs → Keyboard → Project)
-- `F11`: Full screen
-- `F12`: Hide UI
-- `Arrow Right`: Next slide in presentation
-- `Arrow Left`: Previous slide in presentation
-- `Page Down`: Next page
-- `Page Up`: Previous page
-- `Ctrl` + `Space`: Pause presentation
-- `Ctrl` + `A`: Select all
-- `Ctrl` + `V`: Pastes the clipboard
+- `Ctrl` + `Shift` + `Left`: Otočit vlevo
+- `Ctrl` + `Shift` + `Right`: Otočit vpravo
+- Podržte `Shift` + `Mezerník` a tažením myši nebo stylusu otočte pohled kolem středu plátna (Nastavení → Vstupy → Klávesnice → Projekt).
+- `F11`: Celá obrazovka
+- `F12`: Skrýt uživatelské rozhraní
+- `Arrow Right`: Další snímek
+- `Arrow Left`: Předchozí snímek
+- `Page Down`: Další stránka
+- `Page Up`: Předchozí stránka
+- `Ctrl` + `Space`: Pozastavit prezentaci
+- `Ctrl` + `A`: Vybrat vše
+- `Ctrl` + `V`: Vložit
 - `Ctrl` + (`1` - `0`): Přepnout na nástroj
 
-## Stylus
+### Úprava štítku
 
-### Stylus configurations
+Tyto zkratky fungují při úpravě štítku. V macOS a iOS lze u výchozích zkratek štítků použít `Command` místo `Ctrl`.
 
-|                         Majetek |              Values              | Popis                                                                                                                                   |
-| ------------------------------: | :------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
-|               Stylus only input | Automatic, Always on, Always off | Prevents accidental marks from your hand or mouse when only stylus input can draw.                                      |
-| Zobrazit pouze přepnutí stylusu |            true, false           | Zobrazí rychlý přepínač v editoru po rozpoznání stylu Butterfly .                                                       |
-|           Ignorovat sílu stisku |       Never, First, Always       | Controls whether a stylus pressure changes the stroke and works around inaccurate pressure readings from some styluses. |
+| Zkratka                    | Formátovaný text | Markdown    |
+| -------------------------- | ---------------- | ----------- |
+| `Ctrl` + `B`               | Tučný            | Tučný       |
+| `Ctrl` + `I`               | Kurzíva          | Kurzíva     |
+| `Ctrl` + `U`               | Podtrhnout       | —           |
+| `Ctrl` + `Shift` + `X`     | Přeškrtnutí      | Přeškrtnutí |
+| `Ctrl` + obrácený apostrof | —                | Řádkový kód |
+| `Ctrl` + `L`               | Zarovnat doleva  | —           |
+| `Ctrl` + `E`               | Uprostřed        | —           |
+| `Ctrl` + `R`               | Zarovnat doprava | —           |
+| `Ctrl` + `J`               | Zarovnat         | —           |
 
-### Stylus shortcuts
+Vyberte text k formátování nebo použijte zkratku před psaním. V Markdownu zkratka obalí výběr značkami nebo mezi ně umístí kurzor.
 
-By default, the stylus is configured to function with the
-following **tool activators**:
+## Dotykové pero
 
-- `Stylus`: Using the stylus normally. Defaults to `Active Tool`
-- `Inverted Stylus`: Using the stylus in inverted mode. Defaults to the core path eraser preset (existing saved mappings are preserved)
-- `First`: While holding its primary button, if supported. Defaults to  `Toolbar Position 3` (often
-  path-eraser)
-- `Second`: While holding its secondary button, if supported. Defaults to `Toolbar Position 2`
+### Nastavení stylusu
 
-_By default, the stylus **document actions** are all set to `None`._
+|                               Majetek |                 Hodnoty                 | Popis                                                                                              |
+| ------------------------------------: | :-------------------------------------: | :------------------------------------------------------------------------------------------------- |
+|                     Pouze vstup perem | Automaticky, Vždy zapnuto, Vždy vypnuto | Povolí kreslení pouze stylusem, aby ruka nebo myš nezanechala nechtěné stopy.      |
+| Zobrazit přepínač režimu „Pouze pero“ |               true, false               | Zobrazí rychlý přepínač v editoru po rozpoznání stylu Butterfly .                  |
+|                 Ignorovat sílu stisku |            Nikdy, První, Vždy           | Určuje vliv přítlaku na tah a pomáhá při nepřesném měření tlaku některými stylusy. |
 
-- `Double Stylus`: Double-tapping using a stylus
-- `Triple Stylus`: Triple-tapping using a stylus
-- `Double Inverted Stylus`: Double-tapping using a stylus in inverted mode
-- `Triple Inverted Stylus`: Triple-tapping using a stylus in inverted mode
-- `Double First`: Double-tapping using a stylus while holding its primary button
-- `Triple First`: Triple-tapping using a stylus while holding its primary button
-- `Double Second`: Double-tapping using a stylus while holding its secondary button
-- `Triple Second`: Triple-tapping using a stylus while holding its secondary button
+### Zkratky stylusu
+
+Stylus má standardně nastavené tyto **aktivátory nástrojů**:
+
+- `Stylus`: běžné použití stylusu. Výchozí je `Aktivní nástroj`.
+- `Obrácený stylus`: použití stylusu v obrácené poloze. Výchozí je vestavěná guma cest. Uložená přiřazení zůstanou zachována.
+- `První`: při podržení hlavního tlačítka, je-li podporováno. Výchozí je `Pozice 3 na liště` (často guma cest).
+- `Druhé`: při podržení vedlejšího tlačítka, je-li podporováno. Výchozí je `Pozice 2 na liště`.
+
+_Všechny **akce dokumentu** pro stylus mají výchozí hodnotu `Žádná`._
+
+- `Dvojí klepnutí – stylus`: dvakrát klepněte stylusem
+- `Trojí klepnutí – stylus`: třikrát klepněte stylusem
+- `Dvojí klepnutí – obrácený stylus`: dvakrát klepněte obráceným stylusem
+- `Trojí klepnutí – obrácený stylus`: třikrát klepněte obráceným stylusem
+- `Dvojí klepnutí – první tlačítko`: dvakrát klepněte stylusem při podržení hlavního tlačítka
+- `Trojí klepnutí – první tlačítko`: třikrát klepněte stylusem při podržení hlavního tlačítka
+- `Dvojí klepnutí – druhé tlačítko`: dvakrát klepněte stylusem při podržení vedlejšího tlačítka
+- `Trojí klepnutí – druhé tlačítko`: třikrát klepněte stylusem při podržení vedlejšího tlačítka

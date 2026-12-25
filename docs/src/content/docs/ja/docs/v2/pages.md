@@ -2,26 +2,26 @@
 title: ページ
 ---
 
-Pages are a way to organize your notes by allowing separate infinite canvases to be contained in a single document.
+ページを使うと、1 つのドキュメントに複数の独立した無限キャンバスを作ってノートを整理できます。
 
 :::note
 
-Pages are **not** used to create regions on the infinite canvas. To create canvas regions, use [Areas](../areas).
+ページは無限キャンバスの中を区切るための機能では**ありません**。キャンバスを区切るには[領域](../areas)を使います。
 
 :::
 
-## Open and create pages
+## ページを開く・作成する
 
-Open **Pages** from the Butterfly menu or the navigator. Select a page in the list to open it. The create bar offers four positions for a new page: before or after the current page, first, or last.
+Butterfly メニューまたはナビゲーターから**ページ**を開きます。一覧でページを選ぶと、そのページが開きます。作成バーでは、新しいページの挿入位置を現在のページの前、後、先頭、末尾の 4 か所から選べます。
 
-Each page has its own canvas. Switch between pages to keep separate parts of a note together in one Butterfly document. To mark a location _within_ a page, use a [waypoint](../waypoints/) instead.
+各ページに独立したキャンバスがあります。ページを切り替えることで、ノートを複数の部分に分けながら 1 つの Butterfly ドキュメントにまとめられます。ページ&#x306E;_&#x4E2D;_&#x306E;特定の位置を記録するには、[ウェイポイント](../waypoints/)を使います。
 
-## Organize pages
+## ページの整理
 
-Drag a page in the list to change its order. Open a page's menu to duplicate it, select it, or delete it. You can also edit its name directly in the list. The current page cannot be deleted from its own menu.
+一覧でページをドラッグすると順序を変更できます。ページのメニューを開くと、そのページの複製、選択、削除ができます。一覧で名前を直接編集することもできます。現在開いているページは、そのページのメニューからは削除できません。
 
-To create folders of pages, add a `/` in the name of a page, such as `Chapter 1/Notes`. The Pages navigator shows **Chapter 1** as a folder. Open that folder to reach **Notes**, and use the location field or up button to move between folders. Renaming a page with another slash path moves it within the page list.
+ページをフォルダにまとめるには、ページ名に `/` を入れます。たとえば `Chapter 1/Notes` と入力します。ページナビゲーターには **Chapter 1** がフォルダとして表示されます。フォルダを開くと **Notes** に移動できます。フォルダ間の移動には場所欄または上へ移動するボタンを使います。ページ名を別のスラッシュ区切りのパスに変更すると、一覧内でページが移動します。
 
-For bulk operations, select a page from its menu or long press it to enter selection mode. You can then select more pages and delete the selection. The page number toggle shows internal page numbers and enables the range field for selecting pages by number.
+複数のページをまとめて操作するには、ページのメニューから選択するか、ページを長押しして選択モードに入ります。さらにページを選び、選択したページをまとめて削除できます。ページ番号の表示をオンにすると、内部ページ番号が表示され、範囲欄でページ番号を指定して選択できるようになります。
 
-If you need fixed regions for [PDF export](../exporting/#export-a-pdf) or want to restrict edits to part of a canvas, use [areas](../areas/) within a page.
+[PDF へのエクスポート](../exporting/#export-a-pdf)用に固定した範囲が必要な場合や、編集対象をキャンバスの一部に制限したい場合は、ページ内に[領域](../areas/)を作成してください。

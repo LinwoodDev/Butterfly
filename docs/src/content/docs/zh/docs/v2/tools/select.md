@@ -1,37 +1,36 @@
 ---
-title: Select tool
+title: 选择工具
 ---
 
-Use the Select tool to choose one or more canvas elements, then move, resize, or open their [Context menu](../../context_menu). Choose **Rectangle** mode to drag a rectangular selection region or **Lasso** mode to draw around irregular content.
+用选择工具选中一个或多个画布元素，然后移动、调整大小或打开其[上下文菜单](../../context_menu)。在**矩形**模式下拖出矩形选区，或在**套索**模式下沿不规则内容的轮廓圈选。
 
-After selecting an element, open its properties to edit values such as position and rotation. The context menu offers clipboard, arranging, layer, collection, and export actions. If you long press an empty part of the canvas, you can paste clipboard content at that position.
+选中元素后，打开其属性可编辑位置、旋转角度等值。上下文菜单提供剪贴板、排列、图层、集合和导出操作。长按画布空白处即可在该位置粘贴剪贴板内容。
 
 ## 配置
 
-| 属性       |      默认设置      | 描述                                                                                                          |
-| -------- | :------------: | ----------------------------------------------------------------------------------------------------------- |
-| Mode     |       矩形       | Mode of selection. Valid are Rectangle and Lasso                                            |
-| Hit mode | Touch anywhere | [Hit shapes mode](#hit-mode)                                                                                |
-| 比例调整大小   |        —       | Expand this section to choose which parts of selected elements should scale proportionally. |
+| 属性     |  默认设置  | 描述                       |
+| ------ | :----: | ------------------------ |
+| 模式     |   矩形   | 选择模式。可选择矩形或套索。           |
+| 命中检测模式 | 触碰任意位置 | [形状命中模式](#hit-mode)      |
+| 比例调整大小 |    —   | 展开此部分，选择所选元素中需要按比例缩放的部分。 |
 
-The **Proportional resizing** section contains two independent options:
+**按比例调整大小**包含两个独立选项：
 
-| 选项     | 默认设置 | 描述                                                                                                                           |
-| ------ | :--: | ---------------------------------------------------------------------------------------------------------------------------- |
-| 保持宽高比  |  关闭  | Preserve the selected elements' proportions when resizing. Hold Shift to constrain when off. |
-| 缩放笔画宽度 |  关闭  | Scale the width of element strokes proportionally when resizing.                                             |
+| 选项     | 默认设置 | 描述                                      |
+| ------ | :--: | --------------------------------------- |
+| 保持宽高比  |  关闭  | 调整大小时保持所选元素的原始比例。关闭此选项时，可按住 Shift 保持比例。 |
+| 缩放笔画宽度 |  关闭  | 调整大小时按比例缩放元素的描边宽度。                      |
 
-The lock control in the selection outline constrains movement only. It does not affect aspect-ratio preservation.
+选框上的锁定按钮仅限制移动。它不影响宽高比的保持方式。
 
-### Hit mode {#hit-mode}
+### 命中检测模式 {#hit-mode}
 
-Defines which part of an element needs to be touched for it to be selected.
+指定需要触碰元素的哪个部位才能选中它。
 
-Note that Touch edges and Touch anywhere are only relevant for [shapes](../shape)
-and [polygons](../polygon).
+“触碰边缘”和“触碰任意位置”仅适用于[形状](../shape)和[多边形](../polygon)。
 
-|           Mode | 描述                                                                                          |
-| -------------: | :------------------------------------------------------------------------------------------ |
-| Full Selection | The selected area needs to fully enclose the element.                       |
-|        触摸边缘时选择 | The shape will be selected when the selected area intersects any edge.      |
-|      触摸任何地方时选择 | The shape will be selected when any part of it is inside the selected area. |
+|        模式 | 描述                      |
+| --------: | :---------------------- |
+|        全选 | 选区必须完全包围元素。             |
+|   触摸边缘时选择 | 选区与形状的任一边缘相交时，即可选中该形状。  |
+| 触摸任何地方时选择 | 只要形状的任一部分位于选区内，即可选中该形状。 |

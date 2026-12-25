@@ -4,7 +4,7 @@ tableOfContents: false
 ---
 
 Esta es la política de privacidad de la aplicación. Por favor, léelo cuidadosamente.
-Click [here](https://go.linwood.dev/privacypolicy) to read the privacy policy of the website.
+Haz clic [aquí](https://go.linwood.dev/privacypolicy) para leer la política de privacidad del sitio web.
 
 CodeDoctor construyó la aplicación Butterfly como una aplicación de código abierto. Este SERVICE es proporcionado por CodeDoctor sin costo alguno y está pensado para su uso como es.
 
@@ -41,7 +41,7 @@ Puedo contratar a empresas e individuos de terceros por las siguientes razones:
 
 Quiero informar a los usuarios de este Servicio que estos terceros tienen acceso a su Información Personal. La razón es realizar las tareas que se les han asignado en nuestro nombre. Sin embargo, están obligados a no divulgar o usar la información para ningún otro propósito.
 
-**Security**
+**Seguridad**
 
 Valoro su confianza a la hora de proporcionarnos su Información Personal, por lo que nos esforzamos por utilizar medios comercialmente aceptables para protegerla. Pero recuerde que ningún método de transmisión a través de Internet, o método de almacenamiento electrónico es 100% seguro y fiable, y no puedo garantizar su absoluta seguridad.
 
@@ -55,9 +55,8 @@ Puedo actualizar nuestra Política de Privacidad de vez en cuando. Por lo tanto,
 
 Esta política es efectiva a partir de 2021-02-07
 
-**Contact Us**
+**Contacto**
 
 Si tiene alguna pregunta o sugerencia sobre mi Política de Privacidad, no dude en ponerse en contacto conmigo en contact@linwood.dev.
 
-This privacy policy page was created at [privacypolicytemplate.net](https://privacypolicytemplate.net) and modified/generated
-by [App Privacy Policy Generator](https://app-privacy-policy-generator.nisrulz.com/)
+Esta política de privacidad se creó en [privacypolicytemplate.net](https://privacypolicytemplate.net) y se modificó y generó con [App Privacy Policy Generator](https://app-privacy-policy-generator.nisrulz.com/).

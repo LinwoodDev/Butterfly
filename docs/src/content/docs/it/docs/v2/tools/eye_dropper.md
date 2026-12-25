@@ -1,14 +1,14 @@
 ---
-title: Eye dropper tool
+title: Contagocce
 ---
 
-:::note[⚡ Action tool]
+:::note[⚡ Strumento di azione]
 
-This is a special action tool.
-It can't be selected permanently and will run the action immediately when you click on it.
+È uno strumento speciale che esegue un’azione.
+Non puoi selezionarlo in modo permanente. L’azione viene eseguita appena fai clic.
 
 :::
 
-When clicking on this tool you can find the color of the part you clicked on. The color will be copied to the clipboard. You can also choose colors directly with the [color picker](../../colors/).
+Fai clic su un punto con questo strumento per conoscerne il colore. Il colore verrà copiato negli appunti. Puoi anche scegliere i colori direttamente dal [selettore dei colori](../../colors/).
 
-If used as a [temporary tool](../#temporary-tools), the color will be applied to the primary selected tool.
+Come [strumento temporaneo](../#temporary-tools), il contagocce applica il colore allo strumento principale selezionato.

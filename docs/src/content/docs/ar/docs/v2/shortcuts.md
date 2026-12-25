@@ -2,210 +2,235 @@
 title: الاختصارات
 ---
 
-Shortcuts are a way to map specific inputs to an action that influences the editor.
+تتيح لك الاختصارات ربط إدخالات معيّنة بإجراء يؤثّر في المحرر.
 
-## Configure shortcuts {#configure}
+## إعداد الاختصارات {#configure}
 
-To begin, go to `Settings` → `Inputs` and then select the input method you want to configure, such
-as `Mouse`, `Touch`, `Keyboard` or `Stylus`. You will be presented with a list of configurable inputs
-and the actions they are currently mapped to.
+للبدء، انتقل إلى `Settings` ← `Inputs`، ثم حدّد طريقة الإدخال التي تريد ضبطها،
+مثل `Mouse` أو `Touch` أو `Keyboard` أو `Stylus`. ستظهر لك قائمة بالإدخالات القابلة للضبط
+والإجراءات المرتبطة بها حاليًا.
 
-These actions are divided into [tool activators](#tool-activators)
-and [document actions](#document-actions).
+تنقسم هذه الإجراءات إلى [مشغّلات الأدوات](#tool-activators)
+و[إجراءات المستند](#document-actions).
 
-**Note:** Assigning a double- or triple-tap shortcut buffers normal pointer input
-for the corresponding mouse button, touch input, or stylus input. A short single
-tap is released after a 500 ms wait following release. Moving more than 18 logical
-pixels from the initial position releases the buffered input immediately, so
-drawing does not have to wait for the tap timeout. Set both shortcuts for that
-input to `None` to remove this buffering. Keyboard hold shortcuts and two- or
-three-finger tap shortcuts do not enable it.
+**ملاحظة:** عند تعيين اختصار للنقر المزدوج أو الثلاثي، يُخزَّن إدخال المؤشر العادي مؤقتًا
+لزر الفأرة أو اللمس أو القلم الرقمي المعني. تُمرَّر النقرة المفردة القصيرة
+بعد انتظار 500 ملّي ثانية من رفع الضغط. يُمرَّر الإدخال المخزّن مؤقتًا فورًا عند التحرك أكثر من 18 بكسلًا منطقيًا
+من الموضع الأول، لذا
+يمكنك الرسم دون انتظار انتهاء مهلة النقر. اضبط الاختصارين لذلك
+الإدخال على `None` لإلغاء التخزين المؤقت. لا تفعّل اختصارات الضغط المطوّل على لوحة المفاتيح ولا اختصارات النقر بإصبعين أو
+ثلاثة أصابع هذا التخزين المؤقت.
 
-## Tool activators {#tool-activators}
+## تنشيط الأدوات {#tool-activators}
 
-You can customize your controls by changing which tools your inputs map to.
+يمكنك تخصيص عناصر التحكم بتغيير الأدوات المرتبطة بوسائل الإدخال.
 
-**Note:** Tool activators will be ignored while certain tools are selected, such as the Select tool,
-the Label tool, and the Area tool.
+**ملاحظة:** تُتجاهل مشغّلات الأدوات عند تحديد أدوات معيّنة، مثل أداة التحديد
+وأداة التسمية وأداة المنطقة.
 
-- `None`: Nothing will happen when using this input.
-- `Active Tool`: The input will act as the currently selected tool on the toolbar.
-- `Hand Tool`: The input will use the hand tool as a [temporary tool](../tools#temporary-tools),
-  allowing you to move around the canvas.
-- `Presets`: Choose a tool preset from a core or user pack to use as a
-  [temporary tool](../tools#temporary-tools), independently of the toolbar. Shortcut labels show the tool name followed by the pack name. Settings
-  store only the pack and preset path, so updates to the preset also apply to the input.
-- `Specific Tool on Toolbar`: The input will use the specified tool on the toolbar as
-  a [temporary tool](../tools#temporary-tools), based on the position you specify. Positions are
-  counted
-  starting from the left, so if you specify position `1`, the first tool on the left will be
-  selected. See the screenshot below for an example of how position numbers are counted. For
-  information about how to reorder your tools,
-  see [Customizing the Toolbar](../intro/#customizing-the-toolbar).
+- `None`: لا يحدث شيء عند استخدام هذا الإدخال.
+- `Active Tool`: يستخدم الإدخال الأداة المحددة حاليًا على شريط الأدوات.
+- `Hand Tool`: يستخدم الإدخال أداة اليد [كأداة مؤقتة](../tools#temporary-tools)،
+  ما يتيح لك التنقل على اللوحة.
+- `Presets`: اختر إعدادًا مسبقًا لأداة من حزمة أساسية أو حزمة مستخدم لاستعمالها
+  [كأداة مؤقتة](../tools#temporary-tools) بمعزل عن شريط الأدوات. تعرض تسميات الاختصارات اسم الأداة متبوعًا باسم الحزمة. تحفظ الإعدادات
+  الحزمة ومسار الإعداد المسبق فقط، لذا تسري تحديثاته على الإدخال أيضًا.
+- `Specific Tool on Toolbar`: يستخدم الإدخال الأداة المحددة على شريط الأدوات
+  [كأداة مؤقتة](../tools#temporary-tools) وفقًا للموضع الذي تختاره. يبدأ ترقيم
+  المواضع
+  من اليسار، لذا إذا حدّدت الموضع `1`، فستُحدَّد
+  أول أداة من اليسار. انظر لقطة الشاشة أدناه لمثال على كيفية ترقيم المواضع. لمعرفة
+  كيفية إعادة ترتيب أدواتك،
+  راجع [تخصيص شريط الأدوات](../intro/#customizing-the-toolbar).
 
-![شريط الأدوات] (toolbar_numbered.png)
+![شريط الأدوات المرقّم](toolbar_numbered.png)
 
-## Document actions {#document-actions}
+## إجراءات المستند {#document-actions}
 
-- `None`: Nothing happens
-- `Long press`: Opens the [Context menu](../context_menu)
-- `Search`: Searches the document for pages and tools
-- `Undo`: Triggers the [Undo tool](../tools/undo)
-- `Redo`: Triggers the [Redo tool](../tools/redo)
-- `Background`: Opens the [Background dialog](../background)
-- `Save`: Saves the document state
-- `Change path`: Changes where the document is stored relative to the `Documents` folder
-  in [Data directory](../storage/#data-directory).
-- `Zoom in`: Zooms into the canvas at the current position. See [Camera](../utilities/#camera).
-- `Zoom out`: Zooms out of the canvas at the current position. See [Camera](../utilities/#camera).
-- `Rotate left`: Rotates the canvas counter-clockwise. See [Camera](../utilities/#camera).
-- `Rotate right`: Rotates the canvas clockwise. See [Camera](../utilities/#camera).
-- `Full screen`: Toggles [Full screen](../tools/full_screen)
-- `Hide UI`: Hides everything except the canvas. To leave this view, click the `Exit` button on the
-  bottom right.
-- `Next page`: Navigates to the next [page](../pages)
-- `Previous page`: Navigates to the previous [page](../pages)
-- `Select all`: Selects all elements on the canvas
-- `Paste`: Pastes the clipboard
-- `Tool 1-10`: Switches the active tool to the specified toolbar position
+- `None`: لا يحدث شيء
+- `Long press`: يفتح [قائمة السياق](../context_menu)
+- `Search`: يبحث عن الصفحات والأدوات في المستند
+- `Undo`: يشغّل [أداة التراجع](../tools/undo)
+- `Redo`: يشغّل [أداة الإعادة](../tools/redo)
+- `Background`: يفتح [مربع حوار الخلفية](../background)
+- `Save`: يحفظ حالة المستند
+- `Change path`: يغيّر مكان تخزين المستند بالنسبة إلى مجلد `Documents`
+  ضمن [دليل البيانات](../storage/#data-directory).
+- `Zoom in`: يكبّر اللوحة عند الموضع الحالي. راجع [الكاميرا](../utilities/#camera).
+- `Zoom out`: يصغّر اللوحة عند الموضع الحالي. راجع [الكاميرا](../utilities/#camera).
+- `Rotate left`: يدير اللوحة عكس اتجاه عقارب الساعة. راجع [الكاميرا](../utilities/#camera).
+- `Rotate right`: يدير اللوحة في اتجاه عقارب الساعة. راجع [الكاميرا](../utilities/#camera).
+- `Full screen`: يبدّل [وضع ملء الشاشة](../tools/full_screen)
+- `Hide UI`: يخفي كل شيء ما عدا اللوحة. لمغادرة هذا العرض، انقر على الزر `Exit` في
+  أسفل اليمين.
+- `Next page`: ينتقل إلى [الصفحة](../pages) التالية
+- `Previous page`: ينتقل إلى [الصفحة](../pages) السابقة
+- `Select all`: يحدّد جميع العناصر على اللوحة
+- `Paste`: يلصق محتويات الحافظة
+- `Tool 1-10`: ينشّط الأداة الموجودة في الموضع المحدد على شريط الأدوات
 
-The canvas rotation and zoom step can be changed in `Settings` → `Behaviours`.
+يمكنك تغيير مقدار دوران اللوحة وخطوة التكبير من `Settings` ← `Behaviours`.
 
 ---
 
 ## الفأرة
 
-### Mouse configurations
+### إعدادات الفأرة
 
-|                الممتلكات | الافتراضي | الوصف                                                                                |
-| -----------------------: | :-------: | :----------------------------------------------------------------------------------- |
-| إخفاء المؤشر أثناء الرسم |    true   | يخفي مؤشر الفأرة أثناء الرسم، لذلك فإنه لا يغطي جرة القلم الخاصة بك. |
+|                  الخاصية | الافتراضي | الوصف                                                         |
+| -----------------------: | :-------: | :------------------------------------------------------------ |
+| إخفاء المؤشر أثناء الرسم |    true   | يخفي مؤشر الفأرة أثناء الرسم كي لا يحجب الخط. |
 
-### Mouse shortcuts
+### اختصارات الفأرة
 
-**Tool activators**:
+**تنشيط الأدوات**:
 
-- `Left`: When holding the left mouse button. Defaults to `Active Tool`
-- `Middle`: When holding the mouse wheel. Defaults to `Hand Tool`
-- `Right`: When holding the right mouse button. Defaults to `Toolbar Position 2`
-- `Back`: When clicking 4th mouse button at the side of some mice.
-- `Forward`: When clicking 5th mouse button at the side of some mice.
+- `Left`: عند الضغط باستمرار على زر الفأرة الأيسر. الإعداد الافتراضي هو `Active Tool`
+- `Middle`: عند الضغط باستمرار على عجلة الفأرة. الإعداد الافتراضي هو `Hand Tool`
+- `Right`: عند الضغط باستمرار على زر الفأرة الأيمن. الإعداد الافتراضي هو `Toolbar Position 2`
+- `Back`: عند النقر على الزر الرابع الموجود على جانب بعض أنواع الفأرة.
+- `Forward`: عند النقر على الزر الخامس الموجود على جانب بعض أنواع الفأرة.
 
-**Document actions**:
+**إجراءات المستند**:
 
-_By default, the mouse document actions are all set to `None`._
+_افتراضيًا، تُضبط جميع إجراءات المستند الخاصة بالفأرة على `None`._
 
-- `Double Left`: A double click on the left mouse button
-- `Triple Left`: A triple click on the left mouse button
-- `Double Middle`: A double click on the mouse wheel
-- `Triple Middle`: A triple click on the mouse wheel
-- `Double Right`: A double click on the right mouse button
-- `Triple Right`: A triple click on the right mouse button
-- `Double Back`: A double click on the 4th mouse button at the side of some mice
-- `Triple Back`: A triple click on the 4th mouse button at the side of some mice
-- `Double Forward`: A double click on the 5th mouse button at the side of some mice
-- `Triple Forward`: A triple click on the 5th mouse button at the side of some mice
+- `2× يسار`: انقر مرتين على زر الفأرة الأيسر
+- `3× يسار`: انقر ثلاث مرات على زر الفأرة الأيسر
+- `2× وسط`: انقر مرتين على عجلة الفأرة
+- `3× وسط`: انقر ثلاث مرات على عجلة الفأرة
+- `2× يمين`: انقر مرتين على زر الفأرة الأيمن
+- `3× يمين`: انقر ثلاث مرات على زر الفأرة الأيمن
+- `2× رجوع`: انقر مرتين على الزر الرابع على جانب الفأرة إن وُجد
+- `3× رجوع`: انقر ثلاث مرات على الزر الرابع على جانب الفأرة إن وُجد
+- `2× للأمام`: انقر مرتين على الزر الخامس على جانب الفأرة إن وُجد
+- `3× للأمام`: انقر ثلاث مرات على الزر الخامس على جانب الفأرة إن وُجد
 
 ## اللمس
 
-### Touch configurations
+### إعدادات اللمس
 
-|       الممتلكات | الافتراضي | الوصف                                                                                                       |
-| --------------: | :-------: | :---------------------------------------------------------------------------------------------------------- |
-| إيماءات الإدخال |    true   | Lets you move and zoom the canvas with touch gestures, even while drawing tool is selected. |
-|  إيماءة التحريك |    true   | يتيح لإيماءات اللمس تحريك اللوحة بدلاً من التفاعل مع محتوى الملاحظة.                        |
+|         الخاصية | الافتراضي | الوصف                                                                                         |
+| --------------: | :-------: | :-------------------------------------------------------------------------------------------- |
+| إيماءات الإدخال |    true   | يتيح لك تحريك اللوحة وتكبيرها وتصغيرها بإيماءات اللمس حتى عند تحديد أداة رسم. |
+|  إيماءة التحريك |    true   | يتيح لإيماءات اللمس تحريك اللوحة بدلاً من التفاعل مع محتوى الملاحظة.          |
 
-### Touch shortcuts
+### اختصارات اللمس
 
-**Tool activators**:
+**تنشيط الأدوات**:
 
-- `Touch`: When touching the screen. Defaults to `Active Tool`
+- `Touch`: عند لمس الشاشة. الإعداد الافتراضي هو `Active Tool`
 
-**Document actions**:
+**إجراءات المستند**:
 
-_By default, the touch document actions are all set to `None`._
+_افتراضيًا، تُضبط جميع إجراءات المستند الخاصة باللمس على `None`._
 
-- `Double press action`: A double-tap
-- `Triple press action`: A triple-tap
-- `Two finger tap`: A simultaneous two-finger tap
-- `Three finger tap`: A simultaneous three-finger tap
+- `إجراء الضغط المزدوج`: المس الشاشة مرتين
+- `إجراء الضغط الثلاثي`: المس الشاشة ثلاث مرات
+- `النقر بإصبعين`: المس الشاشة بإصبعين في الوقت نفسه
+- `النقر بثلاثة أصابع`: المس الشاشة بثلاثة أصابع في الوقت نفسه
 
-## Keyboard {#keyboard}
+## لوحة المفاتيح {#keyboard}
 
-Keyboard actions are divided into the categories hold shortcuts
-for **tool activators**, general and project
-for **document actions**.
+ضمن **الإعدادات ← الإدخالات ← لوحة المفاتيح**، استخدم **اختصارات الضغط المطوّل** لمشغّلات الأدوات،
+و**عام** و**المشروع** لإجراءات المستند، و**التسمية**
+[لتنسيق التسميات](#editing-a-label).
 
-### Hold shortcuts
+حدّد إجراءً واضغط على تركيبة المفاتيح الجديدة. إذا كان إجراء آخر
+يستخدمها بالفعل، فغيّر تعيينه أولًا. استخدم زر إعادة الضبط لاستعادة القيمة الافتراضية.
+إذا تعارض اختصار افتراضي جديد مع اختصار مخصّص محفوظ بعد تحديث،
+يظل الاختصار المخصّص يعمل. تعرض إعدادات لوحة المفاتيح كلا الإجراءين المتعارضين.
 
-_There is no default configuration. You may add any key mappings
-to **tool activators**._
+### اختصارات الضغط المطوّل
+
+_لا توجد إعدادات افتراضية. يمكنك إضافة أي تعيينات للمفاتيح
+إلى **مشغّلات الأدوات**._
 
 ### عام
 
 - `Ctrl` + `N`: ملف جديد
-- 'Ctrl' + 'Shift' + 'N': ملف جديد من القالب
-- `Ctrl` + `E`: تصدير الملف
-- `Ctrl` + `Shift` + `E`: Export file (text based)
-- `Ctrl` + `Alt` + `Shift` + `E`: Export file as image
-- `Ctrl` + `Shift` + `P`: Export file as PDF
-- `Ctrl` + `Alt` + `E`: Export file as SVG
-- `Ctrl` + `Alt` + `S`: فتح الإعدادات
+- `Ctrl` + `Shift` + `N`: ملف جديد من قالب
+- `Ctrl` + `Shift` + `S`: تصدير
+- `Ctrl` + `Shift` + `E`: تصدير كنص
+- `Ctrl` + `Alt` + `Shift` + `E`: تصدير كصورة
+- `Ctrl` + `Shift` + `P`: تصدير كملف PDF
+- `Ctrl` + `Alt` + `E`: تصدير كـ SVG
 - `Ctrl` + `Alt` + `P`: فتح الحزم
-- `Escape`: Escape
+- `Ctrl` + `Alt` + `S`: فتح الإعدادات
+- `Escape`: مفتاح الإفلات
 
 ### مشروع
 
-- `Ctrl` + `K`: Open search
+- `Ctrl` + `K`: فتح البحث
 - `Ctrl` + `Z`: التراجع
 - `Ctrl` + `Y`: إعادة
-- `Ctrl` + `B`: فتح مربع حوار الخلفية
+- `Ctrl` + `Shift` + `B`: فتح مربع حوار الخلفية
 - `Ctrl` + `S`: حفظ
 - `Alt` + `S`: تغيير المسار
-- `Ctrl` + `+`: تكبير في
-- `Ctrl` + `-`: تكبير خارجي
-- `Ctrl` + `Shift` + `Left`: Rotate canvas left
-- `Ctrl` + `Shift` + `Right`: Rotate canvas right
-- Hold `Shift` + `Space` and drag with a mouse or stylus: Rotate around the center of the canvas (configurable under Settings → Inputs → Keyboard → Project)
-- `F11`: Full screen
-- `F12`: Hide UI
-- `Arrow Right`: Next slide in presentation
-- `Arrow Left`: Previous slide in presentation
-- `Page Down`: Next page
-- `Page Up`: Previous page
-- `Ctrl` + `Space`: Pause presentation
-- `Ctrl` + `A`: Select all
-- `Ctrl` + `V`: Pastes the clipboard
+- `Ctrl` + `+`: تكبير
+- `Ctrl` + `-`: تصغير
+- `Ctrl` + `Shift` + `Left`: تدوير لليسار
+- `Ctrl` + `Shift` + `Right`: تدوير لليمين
+- اضغط باستمرار على `Shift` + `Space` واسحب بالفأرة أو القلم الرقمي للدوران حول مركز اللوحة (يمكن ضبط ذلك في الإعدادات ← الإدخالات ← لوحة المفاتيح ← المشروع)
+- `F11`: ملء الشاشة
+- `F12`: إخفاء الواجهة
+- `Arrow Right`: الشريحة التالية
+- `Arrow Left`: الشريحة السابقة
+- `Page Down`: الصفحة التالية
+- `Page Up`: الصفحة السابقة
+- `Ctrl` + `Space`: الإيقاف المؤقت للعرض
+- `Ctrl` + `A`: حدد الكل
+- `Ctrl` + `V`: لصق
 - `Ctrl` + (`1` - `0`): التبديل إلى أداة
 
-## قلم الشاشه
+### تحرير تسمية
 
-### Stylus configurations
+تعمل هذه الاختصارات أثناء تحرير تسمية. على macOS وiOS، يمكنك أيضًا
+استخدام `Command` بدلًا من `Ctrl` لاختصارات التسميات الافتراضية.
 
-|                   الممتلكات |              Values              | الوصف                                                                                                                                   |
-| --------------------------: | :------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
-|             وضع "القلم فقط" | Automatic, Always on, Always off | Prevents accidental marks from your hand or mouse when only stylus input can draw.                                      |
-| إظهار زر الإدخال بالقلم فقط |            true, false           | يعرض تبديلاً سريعاً إلى وضع  ”القلم فقط“ في المحرر عندما يكتشف Butterfly وجود قلم.                                      |
-|                 تجاهل الضغط |       Never, First, Always       | Controls whether a stylus pressure changes the stroke and works around inaccurate pressure readings from some styluses. |
+| اختصار                           | نص منسّق       | Markdown     |
+| -------------------------------- | -------------- | ------------ |
+| `Ctrl` + `B`                     | عريض           | عريض         |
+| `Ctrl` + `I`                     | مائل           | مائل         |
+| `Ctrl` + `U`                     | أسفل           | —            |
+| `Ctrl` + `Shift` + `X`           | مشطوب          | مشطوب        |
+| `Ctrl` + علامة الاقتباس المعكوسة | —              | شيفرة مضمّنة |
+| `Ctrl` + `L`                     | محاذاة لليسار  | —            |
+| `Ctrl` + `E`                     | الوسط          | —            |
+| `Ctrl` + `R`                     | محاذاة لليمين  | —            |
+| `Ctrl` + `J`                     | محاذاة الكلمات | —            |
 
-### Stylus shortcuts
+حدّد نصًا لتنسيقه أو استخدم اختصارًا قبل الكتابة. في Markdown، يحيط
+الاختصار النص المحدد بعلامات أو يضع المؤشر بينها.
 
-By default, the stylus is configured to function with the
-following **tool activators**:
+## قلم رقمي
 
-- `Stylus`: Using the stylus normally. Defaults to `Active Tool`
-- `Inverted Stylus`: Using the stylus in inverted mode. Defaults to the core path eraser preset (existing saved mappings are preserved)
-- `First`: While holding its primary button, if supported. Defaults to  `Toolbar Position 3` (often
-  path-eraser)
-- `Second`: While holding its secondary button, if supported. Defaults to `Toolbar Position 2`
+### إعدادات القلم الإلكتروني
 
-_By default, the stylus **document actions** are all set to `None`._
+|                     الخاصية |                القيم               | الوصف                                                                                                            |
+| --------------------------: | :--------------------------------: | :--------------------------------------------------------------------------------------------------------------- |
+|             وضع "القلم فقط" | تلقائي، مفعّل دائمًا، معطّل دائمًا | يمنع رسم علامات عرضية باليد أو الفأرة عند قصر الرسم على القلم الرقمي.                            |
+| إظهار مفتاح وضع «القلم فقط» |             true, false            | يعرض تبديلاً سريعاً إلى وضع  ”القلم فقط“ في المحرر عندما يكتشف Butterfly وجود قلم.               |
+|                 تجاهل الضغط |        مطلقًا, الأول, دائما        | يتحكّم في تأثير ضغط القلم الرقمي على الجرّة، ويعالج عدم دقة قراءات الضغط في بعض الأقلام الرقمية. |
 
-- `Double Stylus`: Double-tapping using a stylus
-- `Triple Stylus`: Triple-tapping using a stylus
-- `Double Inverted Stylus`: Double-tapping using a stylus in inverted mode
-- `Triple Inverted Stylus`: Triple-tapping using a stylus in inverted mode
-- `Double First`: Double-tapping using a stylus while holding its primary button
-- `Triple First`: Triple-tapping using a stylus while holding its primary button
-- `Double Second`: Double-tapping using a stylus while holding its secondary button
-- `Triple Second`: Triple-tapping using a stylus while holding its secondary button
+### اختصارات القلم الإلكتروني
+
+يُضبط القلم الرقمي افتراضيًا للعمل مع
+**مشغّلات الأدوات** التالية:
+
+- `Stylus`: استخدام القلم الرقمي بالطريقة المعتادة. الإعداد الافتراضي هو `Active Tool`
+- `Inverted Stylus`: استخدام القلم الرقمي مقلوبًا. الإعداد الافتراضي هو إعداد ممحاة المسار المسبق من الحزمة الأساسية (تُحفظ التعيينات السابقة)
+- `First`: عند الضغط باستمرار على الزر الأساسي للقلم إن كان مدعومًا. الإعداد الافتراضي هو `Toolbar Position 3` (غالبًا
+  ممحاة المسار)
+- `Second`: عند الضغط باستمرار على الزر الثانوي للقلم إن كان مدعومًا. الإعداد الافتراضي هو `Toolbar Position 2`
+
+_افتراضيًا، تُضبط جميع **إجراءات المستند** الخاصة بالقلم الرقمي على `None`._
+
+- `2× قلم رقمي`: المس الشاشة مرتين بالقلم الرقمي
+- `3× قلم رقمي`: المس الشاشة ثلاث مرات بالقلم الرقمي
+- `2× قلم معكوس`: المس الشاشة مرتين بالطرف الآخر للقلم الرقمي
+- `3× قلم معكوس`: المس الشاشة ثلاث مرات بالطرف الآخر للقلم الرقمي
+- `2× الأول`: المس الشاشة مرتين بالقلم مع الاستمرار في الضغط على الزر الأول
+- `3× الأول`: المس الشاشة ثلاث مرات بالقلم مع الاستمرار في الضغط على الزر الأول
+- `2× الثاني`: المس الشاشة مرتين بالقلم مع الاستمرار في الضغط على الزر الثاني
+- `3× الثاني`: المس الشاشة ثلاث مرات بالقلم مع الاستمرار في الضغط على الزر الثاني

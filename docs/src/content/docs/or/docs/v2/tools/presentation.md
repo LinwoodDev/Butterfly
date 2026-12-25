@@ -2,29 +2,29 @@
 title: ପ୍ରସ୍ତୁତିକରଣ
 ---
 
-The Presentation tool animates the camera across a page. You can move and zoom the view between keyframes, pause at breakpoints, and play the result as a presentation. Add the tool from **Add**, then select it to open the presentation toolbar.
+ପ୍ରସ୍ତୁତିକରଣ ଉପକରଣ ପୃଷ୍ଠା ଉପରେ କ୍ୟାମେରା ଗତିର ଆନିମେସନ୍ ତିଆରି କରେ। କୀଫ୍ରେମ୍ ମଧ୍ୟରେ ଦୃଶ୍ୟ ଘୁଞ୍ଚାଇ ଓ ଜୁମ୍ କରିପାରିବେ, ବ୍ରେକ୍‌ପଏଣ୍ଟରେ ଅଟକିପାରିବେ ଓ ଫଳାଫଳ ପ୍ରସ୍ତୁତିକରଣ ଭାବେ ଚଲାଇପାରିବେ। **ଯୋଗ କରନ୍ତୁ** ରୁ ଉପକରଣ ଯୋଗ କରନ୍ତୁ, ତା’ପରେ ପ୍ରସ୍ତୁତିକରଣ ଟୁଲ୍‌ବାର୍ ଖୋଲିବାକୁ ଏହାକୁ ବାଛନ୍ତୁ।
 
-## Create an animation
+## ଆନିମେସନ୍ ତିଆରି
 
-1. Open the animation menu in the presentation toolbar and choose **Create**. Give the animation a name.
-2. Move to a frame on the timeline. Position and zoom the canvas where you want the camera to be at that point.
-3. Open the **Keyframe** menu. Add a camera keyframe to record the current position and zoom. Add more keyframes at later frames to create movement between them.
-4. Use **Play** to preview the animation and **Stop** to return to its start. The timeline and frame field let you jump to a specific frame.
+1. ପ୍ରସ୍ତୁତିକରଣ ଟୁଲ୍‌ବାର୍ରେ ଆନିମେସନ୍ ମେନୁ ଖୋଲି **ତିଆରି କରନ୍ତୁ** ବାଛନ୍ତୁ। ଆନିମେସନ୍କୁ ଏକ ନାମ ଦିଅନ୍ତୁ।
+2. ସମୟରେଖାରେ ଏକ ଫ୍ରେମ୍କୁ ଯାଆନ୍ତୁ। ସେହି ସମୟରେ କ୍ୟାମେରା ଯେଉଁଠି ରଖିବାକୁ ଚାହୁଁଛନ୍ତି ସେଠି କ୍ୟାନଭାସ୍ର ଅବସ୍ଥାନ ଓ ଜୁମ୍ ସେଟ୍ କରନ୍ତୁ।
+3. **କୀଫ୍ରେମ୍** ମେନୁ ଖୋଲନ୍ତୁ। ବର୍ତ୍ତମାନର ଅବସ୍ଥାନ ଓ ଜୁମ୍ ରେକର୍ଡ କରିବାକୁ କ୍ୟାମେରା କୀଫ୍ରେମ୍ ଯୋଗ କରନ୍ତୁ। ଗତି ତିଆରି କରିବାକୁ ପରବର୍ତ୍ତୀ ଫ୍ରେମ୍ରେ ଆଉ କୀଫ୍ରେମ୍ ଯୋଗ କରନ୍ତୁ।
+4. ଆନିମେସନ୍ ଆଗୁଆ ଦେଖିବାକୁ **ଚଲାନ୍ତୁ** ଓ ଆରମ୍ଭକୁ ଫେରିବାକୁ **ବନ୍ଦ କରନ୍ତୁ** ବ୍ୟବହାର କରନ୍ତୁ। ସମୟରେଖା ଓ ଫ୍ରେମ୍ ଫିଲ୍ଡ ଦ୍ୱାରା ନିର୍ଦ୍ଦିଷ୍ଟ ଫ୍ରେମ୍କୁ ଯାଇପାରିବେ।
 
-The Keyframe menu can also record only **Position** or **Zoom**. A **Breakpoint** pauses playback at that frame. Remove an unwanted key from the same menu after selecting its frame.
+କୀଫ୍ରେମ୍ ମେନୁରେ କେବଳ **ଅବସ୍ଥାନ** ବା **ଜୁମ୍** ମଧ୍ୟ ରେକର୍ଡ କରିପାରିବେ। **ବ୍ରେକ୍‌ପଏଣ୍ଟ** ସେହି ଫ୍ରେମ୍ରେ ପ୍ଲେବ୍ୟାକ୍ ଅଟକାଏ। ଅଦରକାରୀ କୀର ଫ୍ରେମ୍ ବାଛି ସେହି ମେନୁରୁ କୀ ହଟାନ୍ତୁ।
 
-## Adjust and present
+## ସଜାଡ଼ିବା ଓ ଉପସ୍ଥାପନା
 
-Use the animation menu to duplicate, rename, or delete an animation. The settings menu controls **FPS** (frames per second), the current frame, and the animation's duration. A longer duration gives you more frames to work with; FPS controls playback speed.
+ଆନିମେସନ୍ ନକଲ ତିଆରି କରିବାକୁ, ନାମ ବଦଳାଇବାକୁ ବା ହଟାଇବାକୁ ଆନିମେସନ୍ ମେନୁ ବ୍ୟବହାର କରନ୍ତୁ। ସେଟିଂସ୍ ମେନୁ **FPS** (ସେକେଣ୍ଡ ପିଛା ଫ୍ରେମ୍), ବର୍ତ୍ତମାନର ଫ୍ରେମ୍ ଓ ଆନିମେସନ୍ ଅବଧି ନିୟନ୍ତ୍ରଣ କରେ। ଅବଧି ବଢ଼ାଇଲେ କାମ କରିବାକୁ ଅଧିକ ଫ୍ରେମ୍ ମିଳେ। FPS ପ୍ଲେବ୍ୟାକ୍ ବେଗ ନିୟନ୍ତ୍ରଣ କରେ।
 
-Open the presentation menu and choose **Play** to enter presentation mode. Butterfly shows the available controls before starting and offers a full-screen option. The same menu can export the animation to PDF using its camera positions and breakpoints. For other output formats, see [Exporting](../../exporting/).
+ପ୍ରସ୍ତୁତିକରଣ ମୋଡ୍କୁ ଯିବାକୁ ପ୍ରସ୍ତୁତିକରଣ ମେନୁ ଖୋଲି **ଚଲାନ୍ତୁ** ବାଛନ୍ତୁ। ଆରମ୍ଭ ପୂର୍ବରୁ Butterfly ଉପଲବ୍ଧ ନିୟନ୍ତ୍ରକ ଦେଖାଏ ଓ ପୂରା ସ୍କ୍ରିନ୍ ବିକଳ୍ପ ଦିଏ। ସେହି ମେନୁରୁ କ୍ୟାମେରା ଅବସ୍ଥାନ ଓ ବ୍ରେକ୍‌ପଏଣ୍ଟ ବ୍ୟବହାର କରି ଆନିମେସନ୍ PDF କୁ ରପ୍ତାନି କରିପାରିବେ। ଅନ୍ୟ ଆଉଟପୁଟ୍ ଫର୍ମାଟ୍ ପାଇଁ [ରପ୍ତାନି](../../exporting/) ଦେଖନ୍ତୁ।
 
-## Animation settings
+## ଆନିମେସନ୍ ସେଟିଂ
 
-Animation settings are available after you select the tool:
+ଉପକରଣ ବାଛିଲା ପରେ ଆନିମେସନ୍ ସେଟିଂସ୍ ମିଳେ:
 
-| Setting   | Default    | ବିବରଣୀ                                                                              |
-| --------- | ---------- | ----------------------------------------------------------------------------------- |
-| FPS       | 24         | Frames played each second.                                          |
-| ଦୀର୍ଘତା   | 250 frames | Total length of the animation timeline.                             |
-| Keyframes | କିଛି ନୁହେଁ | Camera position, zoom, and breakpoints recorded at selected frames. |
+| ସେଟିଂ    | ଡିଫଲ୍ଟ     | ବିବରଣୀ                                                                  |
+| -------- | ---------- | ----------------------------------------------------------------------- |
+| FPS      | 24         | ପ୍ରତି ସେକେଣ୍ଡରେ ଚାଲୁଥିବା ଫ୍ରେମ୍।                                        |
+| ଦୀର୍ଘତା  | 250 ଫ୍ରେମ୍ | ଆନିମେସନ୍ ସମୟରେଖାର ମୋଟ ଅବଧି।                                             |
+| କୀଫ୍ରେମ୍ | କିଛି ନୁହେଁ | ବାଛିଥିବା ଫ୍ରେମ୍ରେ ରେକର୍ଡ ହୋଇଥିବା କ୍ୟାମେରା ଅବସ୍ଥାନ, ଜୁମ୍ ଓ ବ୍ରେକ୍‌ପଏଣ୍ଟ। |

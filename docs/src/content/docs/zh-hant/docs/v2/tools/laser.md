@@ -1,26 +1,25 @@
 ---
-title: Laser tool
+title: 雷射工具
 ---
 
-With this tool you can draw on this paper temporarily. After a while, the drawing fades away.
-Add a new drawing to the paper to cancel the previous laser stroke.
+使用此工具可以在紙上暫時繪圖。過一會兒，筆跡就會淡出。在紙上重新繪製即可清除上一次的雷射筆跡。
 
-For marks that should remain in the document, use the [Pen tool](../pen/) instead.
+若要在文件中保留筆跡，請使用[畫筆工具](../pen/)。
 
-## Configuration
+## 設定
 
-| Property |       Default       | 說明                                                                                                                    |
-| -------: | :-----------------: | :-------------------------------------------------------------------------------------------------------------------- |
-|       顏色 |         Red         | The color that will be drawn.                                                                         |
-|     筆劃寬度 |          5          | The width of the stroke.                                                                              |
-|      稀薄化 | 0.4 | The effect of pressure on the stroke size. Set it to `0` for a constant stroke width. |
-|     存續時間 |          5          | The duration in seconds that the drawing will stay visible.                                           |
-|   隱藏持續時間 | 0.5 | How long the laser stroke takes to disappear.                                                         |
-|       動畫 |         Fade        | The animation used when the laser stroke disappears.                                                  |
+|   屬性 |         預設值         | 說明                            |
+| ---: | :-----------------: | :---------------------------- |
+|   顏色 |          紅色         | 繪製時使用的顏色。                     |
+| 筆畫寬度 |          5          | 筆畫寬度.         |
+| 筆畫變細 | 0.4 | 壓力對筆畫粗細的影響。設為 `0` 可維持固定的筆畫寬度。 |
+| 持續時間 |          5          | 筆跡保持可見的時間，以秒為單位。              |
+| 淡出時間 | 0.5 | 雷射筆跡消失所需的時間。                  |
+|   動畫 |          淡出         | 雷射筆跡消失時的動畫。                   |
 
-## Animation modes
+## 動畫模式
 
-| Mode | 說明                                                                  |
-| ---: | :------------------------------------------------------------------ |
-| Fade | The stroke fades out after the duration has passed. |
-|   路徑 | The stroke disappears along the drawn path.         |
+| 模式 | 說明               |
+| -: | :--------------- |
+| 淡出 | 經過指定時間後，筆跡會逐漸淡出。 |
+| 路徑 | 筆跡沿繪製路徑逐漸消失。     |

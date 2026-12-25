@@ -2,43 +2,34 @@
 title: Lớp
 ---
 
-Layers allow you to separate elements from each other and choose which layers are rendered on top of
-others.
+Các lớp cho phép bạn tách các phần tử và chọn lớp nào hiển thị trên các lớp khác.
 
-Layers are drawn from bottom to top, so the top layer will be shown above all other layers.
+Các lớp được vẽ từ dưới lên nên lớp trên cùng sẽ hiển thị phía trên mọi lớp khác.
 
-:::note\[Note]
+:::note
 
-Be aware that [Collections](../tools/collection) are not the same as layers. Collections are a
-lightweight way to group elements, but do not affect the order in which they are rendered.
+Lưu ý rằng [bộ sưu tập](../tools/collection) khác với lớp. Bộ sưu tập là cách đơn giản để nhóm các phần tử mà không ảnh hưởng đến thứ tự hiển thị.
 
 :::
 
-## The Layers dialog
+## Hộp thoại Lớp
 
-Open the layer dialog by clicking on the Butterfly button and selecting Layers, or by selecting the
-Layers icon in the Navigation Rail if it is enabled.
+Để mở hộp thoại lớp, nhấp nút Butterfly rồi chọn Các lớp, hoặc chọn biểu tượng Các lớp trên thanh điều hướng bên nếu đã bật.
 
-Here you can see all the layers in the project. To create a new layer, use the Create button. To
-show or hide a layer, use the eye button. To reorder the layers, click and drag the handle on the
-right. You can also delete, rename, or duplicate a layer by right-clicking the layer or selecting
-the three dots.
+Tại đây, bạn có thể xem tất cả các lớp trong dự án. Dùng nút Tạo để tạo lớp mới. Dùng nút hình con mắt để hiện hoặc ẩn một lớp. Để sắp xếp lại các lớp, nhấp và kéo tay nắm bên phải. Bạn cũng có thể xóa, đổi tên hoặc nhân đôi lớp bằng cách nhấp chuột phải vào lớp hoặc chọn dấu ba chấm.
 
-## Arrange {#arrange}
+## Sắp xếp {#arrange}
 
-Within a layer you can set the rendering order by arranging the elements using
-the [context menu](../context_menu).
+Trong cùng một lớp, bạn có thể đặt thứ tự hiển thị bằng cách sắp xếp phần tử qua [menu ngữ cảnh](../context_menu).
 
-|         Option | Mô tả                                                                             |
-| -------------: | --------------------------------------------------------------------------------- |
-|  Đưa lên trước | Renders the selection on top of the first element in front of it. |
-|  Đưa xuống sau | Renders the selection under the first element behind it.          |
-|   Đưa lên trên | Renders the selection in front of everything else.                |
-| Đưa xuống dưới | Renders the selection behind everything else.                     |
+|            Tùy chọn | Mô tả                                                                          |
+| ------------------: | ------------------------------------------------------------------------------ |
+|     Đưa lên một bậc | Hiển thị phần đã chọn ngay trên phần tử gần nhất ở phía trước. |
+|   Đưa xuống một bậc | Hiển thị phần đã chọn ngay dưới phần tử gần nhất ở phía sau.   |
+|   Đưa lên trên cùng | Đưa phần đã chọn ra trước tất cả các phần tử khác.             |
+| Đưa xuống dưới cùng | Đưa phần đã chọn ra sau tất cả các phần tử khác.               |
 
-By default, elements within the same layer that were placed later are put in front of elements that
-were placed before them.
-This order stays consistent except when changed via the context menu.
+Theo mặc định, trong cùng một lớp, phần tử đặt sau sẽ nằm trước phần tử đặt trước đó.
+Thứ tự này giữ nguyên trừ khi bạn thay đổi qua menu ngữ cảnh.
 
-For moved elements to be placed on top, enable `Bring moved elements to front` in the behaviors
-settings.
+Để đưa các phần tử vừa di chuyển lên trên cùng, bật `Đưa phần tử đã di chuyển ra trước` trong cài đặt hành vi.

@@ -2,31 +2,31 @@
 title: Modèles
 ---
 
-In Butterfly, templates are a helpful way to make a document a starting point for quick use.
+Dans Butterfly, les modèles vous permettent de reprendre rapidement un document comme point de départ.
 
-For example, if you like having a [highlighter](../tools/pen/) and a dotted [background](../background/) when taking notes, you can use templates to quickly apply the tools you need and the specific background you like.
+Par exemple, si vous aimez prendre des notes avec un [surligneur](../tools/pen/) sur un [fond](../background/) à points, un modèle vous permet de retrouver immédiatement cet outil et cet arrière-plan.
 
-## What do templates store?
+## Que contiennent les modèles ?
 
-Templates are basically documents that you use as a starting point.
+Un modèle est un document qui sert de point de départ.
 
-They store everything a normal document does, including:
+Il conserve tous les éléments d’un document ordinaire, notamment les suivants.
 
-- [Tools](../tools/)
-- Document Content like pictures, drawings, strokes, etc.
-- The settings for each tool
-- [Layers](../layers/)
-- [Areas](../areas/)
+- [Outils](../tools/)
+- Le contenu du document, comme les images, les dessins et les traits
+- Les paramètres de chaque outil
+- [Couches](../layers/)
+- [Zones](../areas/)
 - [Pages](../pages/)
 
-## How to make a template?
+## Comment créer un modèle ?
 
-Make a note with the content, tools, pages, and background you want to reuse. Open the Butterfly menu, choose **Templates**, then select **Create** in the template dialog. Enter a name. The file name and directory fields are optional; use them if you want to control how the template is stored.
+Créez une note avec le contenu, les outils, les pages et l’arrière-plan à réutiliser. Ouvrez le menu Butterfly, choisissez **Modèles**, puis **Créer** dans la fenêtre des modèles. Saisissez un nom. Le nom du fichier et le répertoire sont facultatifs. Renseignez-les pour préciser comment enregistrer le modèle.
 
-When creating another note, select a template from the Home view's Quickstart section or choose **Templates** from the Butterfly menu in an open document. Creating a note from a template makes a separate document, so later edits to that note do not change the template.
+Pour créer une autre note, choisissez un modèle dans le démarrage rapide de l’écran d’accueil ou ouvrez le menu Butterfly d’un document et choisissez **Modèles**. Une note créée à partir d’un modèle est un document distinct. Vos modifications ultérieures n’affectent donc pas le modèle.
 
-The template dialog can switch storage connections and export templates as packaged or raw Butterfly files. You can also select multiple user templates to export or delete them.
+Dans la fenêtre des modèles, vous pouvez changer de connexion de stockage et exporter des modèles sous forme de fichiers Butterfly empaquetés ou au format texte. Vous pouvez aussi sélectionner plusieurs modèles personnels pour les exporter ou les supprimer.
 
-## Where can I find more templates?
+## Où trouver d’autres modèles ?
 
-Export a template from the template dialog to share it as a Butterfly file. You can also share templates with the community through [Matrix or Discord](/community/).
+Exportez un modèle depuis la fenêtre des modèles pour le partager sous forme de fichier Butterfly. Vous pouvez aussi partager vos modèles avec la communauté sur [Matrix ou Discord](/community/).

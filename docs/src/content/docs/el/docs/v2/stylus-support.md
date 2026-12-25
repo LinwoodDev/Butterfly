@@ -2,41 +2,41 @@
 title: Υποστήριξη γραφίδας
 ---
 
-This page collects the current stylus-input behavior in Butterfly.
+Αυτή η σελίδα συνοψίζει την τρέχουσα συμπεριφορά της εισαγωγής με γραφίδα στο Butterfly.
 
-## Supported platforms
+## Υποστηριζόμενες πλατφόρμες
 
-- **Android / mobile:** Stylus input works best and is the main supported path today.
-- **Desktop (Linux):** Stylus input is currently limited by Flutter input support.
-- **Web:** Often a good fallback when desktop stylus behavior is inconsistent.
+- **Android / κινητές συσκευές:** Εδώ η γραφίδα λειτουργεί καλύτερα και έχει σήμερα την πληρέστερη υποστήριξη.
+- **Υπολογιστής (Linux):** Η εισαγωγή με γραφίδα περιορίζεται προς το παρόν από την υποστήριξη εισόδου του Flutter.
+- **Ιστός:** Συχνά αποτελεί καλή εναλλακτική όταν η γραφίδα δεν συμπεριφέρεται σταθερά στον υπολογιστή.
 
-## Stylus-related settings
+## Ρυθμίσεις γραφίδας
 
-You can find stylus-related options in **Settings → Input → Stylus**:
+Θα βρείτε τις επιλογές γραφίδας στις **Ρυθμίσεις → Είσοδος → Γραφίδα**:
 
-See [Settings](../settings/#inputs-and-view) for the other input and view controls.
+Δείτε τις [Ρυθμίσεις](../settings/#inputs-and-view) για τα υπόλοιπα χειριστήρια εισόδου και προβολής.
 
-- **Stylus-only input** (changed in 2.5): helps avoid accidental finger/touch drawing when using a stylus.
-- **Stylus-only toggle on stylus detection:** when a stylus is detected, a quick Stylus-only toggle is activated; you can still disable it in **Settings → Input → Stylus**.
-- **Ignore pressure:** useful when pressure data is unreliable. This is set to help with cases where Firefox reports incorrect pressure on first input.
-- **Input test:** lets you verify what pointer/stylus events your device is currently reporting.
+- **Εισαγωγή μόνο με γραφίδα** (άλλαξε στην έκδοση 2.5): βοηθά να αποφεύγετε τα ακούσια σημάδια από το άγγιγμα των δαχτύλων όταν χρησιμοποιείτε γραφίδα.
+- **Διακόπτης «Μόνο γραφίδα» κατά την ανίχνευση γραφίδας:** όταν ανιχνευτεί γραφίδα, ενεργοποιείται ένας διακόπτης γρήγορης πρόσβασης στη λειτουργία «Μόνο γραφίδα». Μπορείτε να τον απενεργοποιήσετε στις **Ρυθμίσεις → Είσοδος → Γραφίδα**.
+- **Παράβλεψη πίεσης:** χρήσιμη όταν τα δεδομένα πίεσης είναι αναξιόπιστα. Η ρύθμιση αυτή βοηθά όταν ο Firefox αναφέρει εσφαλμένη πίεση κατά την πρώτη επαφή.
+- **Δοκιμή εισόδου:** σας επιτρέπει να ελέγξετε ποια συμβάντα δείκτη ή γραφίδας αναφέρει η συσκευή σας εκείνη τη στιγμή.
 
-## Stylus shortcuts and pointer test
+## Συντομεύσεις γραφίδας και δοκιμή δείκτη
 
-Butterfly supports stylus shortcuts (button mappings can vary by device/OS). If shortcuts do not behave as expected, open **Input test** first and check button values:
+Το Butterfly υποστηρίζει συντομεύσεις γραφίδας. Οι αντιστοιχίσεις των κουμπιών ενδέχεται να διαφέρουν ανά συσκευή ή λειτουργικό σύστημα. Αν οι συντομεύσεις δεν λειτουργούν όπως περιμένετε, ανοίξτε πρώτα τη **Δοκιμή εισόδου** και ελέγξτε τις τιμές των κουμπιών:
 
-You can assign the buttons to [tool activators and document actions](../shortcuts/#tool-activators).
+Μπορείτε να αντιστοιχίσετε τα κουμπιά σε [ενεργοποιήσεις εργαλείων και ενέργειες εγγράφου](../shortcuts/#tool-activators).
 
-- **Primary button** commonly appears as `10` (`2`)
-- **Secondary button** commonly appears as `100` (`4`) or `100000` (`32`)
+- Το **κύριο κουμπί** συνήθως εμφανίζεται ως `10` (`2`)
+- Το **δευτερεύον κουμπί** συνήθως εμφανίζεται ως `100` (`4`) ή `100000` (`32`)
 
-These values are bit mappings from pointer button flags.
+Αυτές οι τιμές αντιστοιχούν στα bit των σημαιών για τα κουμπιά του δείκτη.
 
-## Known framework limitations
+## Γνωστοί περιορισμοί του πλαισίου ανάπτυξης
 
-Some stylus issues come from Flutter input handling rather than Butterfly directly.
+Ορισμένα προβλήματα της γραφίδας οφείλονται στον χειρισμό της εισόδου από το Flutter και όχι απευθείας στο Butterfly.
 
-- Android S-Pen tracking issue: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846)
-- Linux stylus issue: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
+- Πρόβλημα παρακολούθησης του S Pen στο Android: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846)
+- Πρόβλημα γραφίδας στο Linux: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
 
-If your setup is affected, please still report it in Butterfly issues with your platform, device model, and app version.
+Αν σας επηρεάζει κάποιο πρόβλημα, αναφέρετέ το και στα ζητήματα του Butterfly, αναφέροντας την πλατφόρμα, το μοντέλο συσκευής και την έκδοση της εφαρμογής.

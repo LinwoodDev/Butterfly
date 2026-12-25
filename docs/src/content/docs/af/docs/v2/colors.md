@@ -1,49 +1,49 @@
 ---
-title: Color picker
+title: Kleurkieser
 ---
 
-Colors can be selected by using two methods: The color toolbar and the color picker overlay.
+Jy kan op twee maniere kleure kies: met die kleurnutsbalk of die oorliggende kleurkieser.
 
-To update the color palette, read the [pack documentation](/docs/v2/pack).
+Lees die [dokumentasie oor pakke](/docs/v2/pack) om die kleurpalet by te werk.
 
-The Pen, Shape, and Polygon tools also offer solid, gradient, image, and SVG paint for strokes and fills. See [Paints](../paints/) for when to use each type and how its controls work.
+Die pen-, vorm- en poligoongereedskap bied ook enkelkleure, kleurverlope, prente en SVG’s as verf vir lyne en vullings. Sien [Verf](../paints/) vir wanneer om elke soort te gebruik en hoe die kontroles werk.
 
 ## Kleurnutsbalk
 
-![Color toolbar](color_toolbar.png)
+![Kleurnutsbalk](color_toolbar.png)
 
-If this is enabled in the settings, a color toolbar will be shown when a colorable tool is selected.
-This toolbar allows you to quickly select a color from a predefined set of colors. Click on the plus
-icon to select a custom color.
+As hierdie opsie in die instellings aan is, verskyn ’n kleurnutsbalk wanneer jy gereedskap met ’n verstelbare kleur kies.
+Met hierdie nutsbalk kan jy vinnig ’n kleur uit ’n voorafbepaalde stel kleure kies. Klik op die plusikoon
+om ’n pasgemaakte kleur te kies.
 
-## Color picker overlay
+## Oorliggende kleurkieser
 
-![Color picker overlay](color_picker_overlay.png)
+![Oorliggende kleurkieser](color_picker_overlay.png)
 
-This overlay can be opened by clicking on a property tile that is colorable, for example inside the
-properties panel of the pen tool. Click on a color to select it. Click on the custom button to open
-the custom color picker.
+Klik op ’n eienskapteël waarvan die kleur verstelbaar is, byvoorbeeld in die
+pen se eienskapspaneel, om die kleurkieser oop te maak. Klik op ’n kleur om dit te kies. Klik op die Pasgemaak-knoppie om
+die pasgemaakte kleurkieser oop te maak.
 
-If you want to delete a color from the palette, right click on it (or long press on touch devices)
-and select delete.
+Om ’n kleur uit die palet te skrap, regsklik daarop (of druk lank op ’n raakskerm)
+en kies Skrap.
 
-### Custom color picker
+### Pasgemaakte kleurkieser
 
-![Custom color picker](color_picker.png)
+![Pasgemaakte kleurkieser](color_picker.png)
 
-Here you can select any color you want. On the left you can see a color wheel. Under it you can
-select the brightness of the color.
-Note: if you choose a darker color on the bottom, the wheel selection gets less precise.
+Hier kan jy enige kleur kies. Links sien jy ’n kleurwiel. Onder die wiel kan jy
+die kleur se helderheid kies.
+Let wel: As jy onderaan ’n donkerder kleur kies, raak die keuse op die wiel minder presies.
 
-Under the brightness slider you can see a preview of the selected color. You can also enter a hex
-code to select a color. It is specified as `#RRGGBB`, where `RR` is the red value, `GG` is the green
-value, and `BB` is the blue value in hexadecimal notation.
+Onder die skuifknoppie vir helderheid sien jy ’n voorskou van die gekose kleur. Jy kan ook ’n heksadesimale
+kode invoer om ’n kleur te kies. Die formaat is `#RRGGBB`, waar `RR` die rooiwaarde, `GG` die groenwaarde
+en `BB` die blouwaarde in heksadesimale notasie is.
 
-On the right you can see the red, green and blue values that make up the color. These values can be
-changed by dragging the sliders or by entering a value between 0 and 255. Pin the color to add it to
-the color palette.
+Regs sien jy die waardes vir rooi, groen en blou waaruit die kleur bestaan. Verander dié waardes
+deur die skuifknoppies te sleep of ’n waarde tussen 0 en 255 in te voer. Speld die kleur vas om dit by
+die kleurpalet te voeg.
 
-You can use the buttons above to toggle between RGB, HSV, and HSL views.
+Gebruik die knoppies hier bo om tussen die RGB-, HSV- en HSL-aansigte te wissel.
 
-Clicking the Eye dropper button adds the [Eye dropper tool](../tools/eye_dropper) as
-a [temporary tool](../tools#temporary-tools).
+Klik op die kleurpipetknoppie om die [kleurpipet](../tools/eye_dropper) as
+[tydelike gereedskap](../tools#temporary-tools) by te voeg.

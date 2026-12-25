@@ -2,58 +2,58 @@
 title: सेटिंग्स
 ---
 
-Open **Settings** with the gear button on the Home view or from the Butterfly menu in a document. Use the search field to find a setting by name. Many settings pages also have a reset action for returning that section to its defaults.
+होम स्क्रीन के गियर बटन से या दस्तावेज़ में Butterfly मेन्यू से **सेटिंग्स** खोलें। सेटिंग को नाम से ढूँढने के लिए खोज फ़ील्ड इस्तेमाल करें। कई सेटिंग पेजों पर उस अनुभाग की डिफ़ॉल्ट सेटिंग्स बहाल करने के लिए रीसेट विकल्प भी है।
 
-## General and Personalization
+## सामान्य और वैयक्तिकरण
 
-**General** shows the current version and links to release notes, support, source code, and project information. **Personalization** controls the app's theme, design, language, interface density, high contrast mode, and the native title bar where available.
+**सामान्य** में मौजूदा संस्करण और रिलीज़ नोट्स, सहायता, सोर्स कोड व प्रोजेक्ट की जानकारी के लिंक दिखते हैं। **वैयक्तिकरण** में ऐप की थीम, डिज़ाइन, भाषा, इंटरफ़ेस का घनत्व, उच्च कंट्रास्ट मोड और जहाँ उपलब्ध हो वहाँ सिस्टम का टाइटल बार तय करें।
 
-Use **Copy system information** to copy the Butterfly version, available device and operating system details, and reported RAM. **Report a bug** lets you review these details and choose whether to include them in the GitHub form. The **Relevant log output** field includes system details, the current error and stack trace when available, and up to three warnings or errors from the last five minutes. Long entries are shortened. Remove private details from the preview before opening GitHub. The link sends the included details to Linwood and GitHub.
+Butterfly का संस्करण, डिवाइस और ऑपरेटिंग सिस्टम का उपलब्ध विवरण और डिवाइस की बताई गई RAM कॉपी करने के लिए **सिस्टम की जानकारी कॉपी करें** चुनें। **बग की रिपोर्ट करें** में आप यह विवरण देखकर तय कर सकते हैं कि उसे GitHub फ़ॉर्म में शामिल करना है या नहीं। **संबंधित लॉग आउटपुट** फ़ील्ड में सिस्टम का विवरण, उपलब्ध होने पर मौजूदा त्रुटि और स्टैक ट्रेस और पिछले पाँच मिनट की अधिकतम तीन चेतावनियाँ या त्रुटियाँ होती हैं। लंबी प्रविष्टियाँ छोटी करके दिखाई जाती हैं। GitHub खोलने से पहले प्रीव्यू से निजी जानकारी हटा दें। लिंक शामिल की गई जानकारी Linwood और GitHub को भेजता है।
 
 ## व्यवहार
 
-Choose whether Butterfly saves automatically, saves after a delay, keeps a visible Save button, or requires manual saving. If you choose delayed autosave, set the delay here too. You can also choose what opens at startup and whether the app starts in full screen.
+चुनें कि Butterfly अपने आप सहेजे, कुछ देर बाद सहेजे, सहेजें बटन दिखाए या सिर्फ़ मैनुअल रूप से सहेजने दे। अगर आप देरी से ऑटोसेव चुनते हैं, तो देरी भी यहीं सेट करें। आप यह भी चुन सकते हैं कि ऐप शुरू होने पर क्या खुले और वह फ़ुल स्क्रीन में शुरू हो या नहीं।
 
-The **Document states** page under Behaviors controls which editor state Butterfly remembers between sessions. It can remember the current page, camera position, locks, selected tool, navigator, layers, and areas. These are view and editing preferences; they are separate from the document content itself.
+व्यवहार के अंतर्गत **दस्तावेज़ की स्थितियाँ** पेज से तय करें कि Butterfly अगले सत्र के लिए एडिटर की कौन-सी स्थिति याद रखे। यह मौजूदा पेज, कैमरे की स्थिति, लॉक, चुना हुआ टूल, नेविगेटर, लेयर और क्षेत्र याद रख सकता है। देखने और संपादन की ये प्राथमिकताएँ दस्तावेज़ की सामग्री से अलग हैं।
 
-**Automatic thumbnail framing** chooses how **Update thumbnail on close** captures the last active page. **Whole page content** is the default and fits all visible content into the thumbnail. Choose **Last viewport** to capture the view you left on screen. Automatic updates start enabled for newly created documents; manually capturing a thumbnail disables them for that document.
+**थंबनेल की फ़्रेमिंग अपने आप करें** से तय होता है कि **बंद करते समय थंबनेल अपडेट करें** आखिरी सक्रिय पेज कैसे कैप्चर करे। **पूरे पेज की सामग्री** डिफ़ॉल्ट विकल्प है और इसमें दिखने वाली सारी सामग्री थंबनेल में समा जाती है। स्क्रीन पर आपके छोड़े हुए दृश्य को कैप्चर करने के लिए **पिछला दृश्य** चुनें। नए दस्तावेज़ों में अपने आप अपडेट करने की सुविधा शुरू से चालू होती है। मैनुअल रूप से थंबनेल कैप्चर करने पर यह उस दस्तावेज़ के लिए बंद हो जाती है।
 
-**Collaboration options** sets the default toolbar, page, area, cursor, and live preview behavior for new [collaboration sessions](../collaboration/#collaboration-options).
+**सहयोग के विकल्प** में नए [सहयोग सत्रों](../collaboration/#collaboration-options) के लिए टूलबार, पेज, क्षेत्र, कर्सर और लाइव प्रीव्यू का डिफ़ॉल्ट व्यवहार तय करें।
 
-Other Behavior settings control canvas navigation, rendering, and how imported material is placed. For example, **Spread to pages** affects page based imports, while **Image scale** changes the size used for imported images.
+व्यवहार की अन्य सेटिंग्स से कैनवस पर नेविगेशन, रेंडरिंग और आयात की गई सामग्री रखने का तरीका तय होता है। उदाहरण के लिए **पेजों में बाँटें** पेज आधारित आयात पर असर डालता है, जबकि **इमेज का स्केल** आयात की गई इमेज का आकार बदलता है।
 
-### Image cache size
+### इमेज कैश का आकार
 
-**Settings → Behaviors → Image cache size** limits how much memory Butterfly uses to cache images **per open document**. A larger cache can make scrolling through image-heavy notes smoother.
+**सेटिंग्स → व्यवहार → इमेज कैश का आकार** से तय करें कि Butterfly **हर खुले दस्तावेज़ के लिए** इमेज कैश करने में कितनी मेमोरी इस्तेमाल कर सकता है। बड़े कैश से कई इमेज वाले नोट में स्क्रॉल करना ज़्यादा सहज हो सकता है।
 
-By default, **Automatic** chooses a limit based on the RAM your device reports. This can be slightly less than the advertised capacity.
+डिफ़ॉल्ट रूप से **अपने आप** विकल्प आपके डिवाइस की बताई गई RAM के आधार पर सीमा चुनता है। यह विज्ञापन में बताई गई क्षमता से थोड़ी कम हो सकती है।
 
-| Typical device RAM | Reported RAM       | Automatic limit per document |
-| ------------------ | ------------------ | ---------------------------: |
-| 4 GB or less       | Below 5 GiB        |                      128 MiB |
-| 6 GB               | 5 to under 7 GiB   |                      192 MiB |
-| 8 GB               | 7 to under 10 GiB  |                      256 MiB |
-| 12 GB              | 10 to under 14 GiB |                      384 MiB |
-| 16 GB or more      | 14 GiB or more     |                      512 MiB |
+| डिवाइस की सामान्य RAM | रिपोर्ट की गई RAM     | हर दस्तावेज़ की स्वचालित सीमा |
+| --------------------- | --------------------- | ----------------------------: |
+| 4 GB या कम            | 5 GiB से कम           |                       128 MiB |
+| 6 GB                  | 5 से 7 GiB से कम तक   |                       192 MiB |
+| 8 GB                  | 7 से 10 GiB से कम तक  |                       256 MiB |
+| 12 GB                 | 10 से 14 GiB से कम तक |                       384 MiB |
+| 16 GB या ज़्यादा      | 14 GiB या ज़्यादा     |                       512 MiB |
 
-If Butterfly can't detect the device's RAM, it uses 128 MiB.
+अगर Butterfly डिवाइस की RAM का पता नहीं लगा पाता है, तो वह 128 MiB इस्तेमाल करता है।
 
-To set your own limit, drag the slider or enter an exact value in MiB. **Extended range** lets you drag to higher values without changing the current selection. Choose **Automatic** to restore the recommended limit, then select **Save**.
+अपनी सीमा तय करने के लिए स्लाइडर खींचें या MiB में सटीक मान लिखें। **विस्तृत सीमा** से आप मौजूदा चयन बदले बिना स्लाइडर को बड़े मानों तक खींच सकते हैं। सुझाई गई सीमा वापस लाने के लिए **अपने आप** चुनें, फिर **सहेजें** चुनें।
 
-## Inputs and View {#inputs-and-view}
+## इनपुट और दृश्य {#inputs-and-view}
 
-**Inputs** has separate Mouse, Touch, Keyboard, and Stylus pages. Assign tool activators and document actions, adjust input sensitivity, and use the pointer test to inspect input events. See [Shortcuts](../shortcuts/) and [Stylus support](../stylus-support/) for detailed controls.
+**इनपुट** में माउस, टच, कीबोर्ड और स्टाइलस के अलग-अलग पेज हैं। टूल सक्रिय करने वाले इनपुट और दस्तावेज़ कार्रवाइयाँ तय करें, इनपुट की संवेदनशीलता बदलें और इनपुट इवेंट जाँचने के लिए पॉइंटर टेस्ट इस्तेमाल करें। विस्तृत जानकारी के लिए [शॉर्टकट](../shortcuts/) और [स्टाइलस समर्थन](../stylus-support/) देखें।
 
-**View** changes the layout of the editor: zoom controls, properties panel, toolbar position and size, navigation rail, and navigator previews. Its Home section controls file thumbnails and whether file extensions are shown. These settings affect the interface across documents; the [Utilities camera tab](../utilities/#camera) changes the view of the current document.
+**देखें** में एडिटर का लेआउट बदलें, जैसे ज़ूम नियंत्रण, गुणों का पैनल, टूलबार की स्थिति और आकार, नेविगेशन बार और नेविगेटर के प्रीव्यू। इसके होम अनुभाग में तय करें कि फ़ाइलों के थंबनेल और एक्सटेंशन दिखें या नहीं। ये सेटिंग्स सभी दस्तावेज़ों के इंटरफ़ेस पर लागू होती हैं। [उपयोगिताओं का कैमरा टैब](../utilities/#camera) मौजूदा दस्तावेज़ का दृश्य बदलता है।
 
-**Camera controls** can be **Temporary on mobile** (the default), **Hidden**, **Temporary**, or **Always**. Temporary controls appear when you zoom or rotate and fade out after five seconds of inactivity. They stay visible while you interact with the controls or edit a value. Temporary on mobile keeps the controls always visible on larger screens. Choose their position, layout, and rotation display separately in View.
+**कैमरा नियंत्रण** के लिए **मोबाइल पर अस्थायी** (डिफ़ॉल्ट), **छिपा हुआ**, **अस्थायी** या **हमेशा** चुन सकते हैं। अस्थायी नियंत्रण ज़ूम या घुमाव के समय दिखते हैं और पाँच सेकंड की निष्क्रियता के बाद धीरे-धीरे गायब हो जाते हैं। जब तक आप नियंत्रण इस्तेमाल करते हैं या कोई मान बदलते हैं, ये दिखते रहते हैं। मोबाइल पर अस्थायी विकल्प में बड़ी स्क्रीन पर नियंत्रण हमेशा दिखते हैं। देखें में उनकी स्थिति, लेआउट और घुमाव का प्रदर्शन अलग-अलग चुनें।
 
-## Data and Connections {#data-and-connections}
+## डेटा और कनेक्शन {#data-and-connections}
 
-**Data** contains backup and data directory options, template and pack management, file export, and settings import, export, or reset. Before changing the data directory, see [Storage](../storage/#data-directory) for where Butterfly keeps documents and reusable assets.
+**डेटा** में बैकअप, डेटा डायरेक्टरी, टेम्पलेट और पैक प्रबंधन, फ़ाइल निर्यात और सेटिंग्स आयात, निर्यात या रीसेट करने के विकल्प हैं। डेटा डायरेक्टरी बदलने से पहले [स्टोरेज](../storage/#data-directory) में देखें कि Butterfly दस्तावेज़ और दोबारा इस्तेमाल होने वाले एसेट कहाँ रखता है।
 
-**Connections** manages external storage on supported native platforms. Add a connection, choose the default connection, or open one to manage it. See [Remote storage](../storage/#remote) for the WebDAV setup steps and offline sync behavior. Connections are unavailable in the web app.
+**कनेक्शन** में समर्थित नेटिव प्लेटफ़ॉर्म पर बाहरी स्टोरेज प्रबंधित करें। कनेक्शन जोड़ें, डिफ़ॉल्ट कनेक्शन चुनें या किसी कनेक्शन को प्रबंधित करने के लिए खोलें। WebDAV सेटअप के चरणों और ऑफ़लाइन सिंक के व्यवहार के लिए [रिमोट स्टोरेज](../storage/#remote) देखें। वेब ऐप में कनेक्शन उपलब्ध नहीं हैं।
 
-## Experiments and Logs
+## प्रयोग और लॉग
 
-**Experiments** contains optional features that may change, including [Collaboration](../collaboration/). **Logs** provides diagnostic information when you need to investigate a problem or report a bug.
+**प्रयोग** में [सहयोग](../collaboration/) जैसी वैकल्पिक सुविधाएँ हैं जो आगे बदल सकती हैं। **लॉग** में किसी समस्या की जाँच या बग की रिपोर्ट के लिए ज़रूरी तकनीकी जानकारी मिलती है।

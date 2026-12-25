@@ -1,29 +1,29 @@
 ---
-title: Utilities
+title: Utilitare
 ---
 
-Open the document settings with the wrench button beside the toolbar. The Utilities panel contains **File**, **Toolbars**, and **Camera** tabs.
+Deschide setările documentului cu butonul cu cheie fixă de lângă bara de instrumente. Panoul Utilitare conține filele **Fișier**, **Bare de instrumente** și **Cameră**.
 
 :::note
 
-Canvas controls are documented separately:
+Comenzile pentru pânză sunt documentate separat:
 
-- [Background](/docs/v2/background)
-- [Grid](/docs/v2/tools/grid)
-- [Ruler](/docs/v2/tools/ruler)
+- [Context](/docs/v2/background)
+- [Grilă](/docs/v2/tools/grid)
+- [Regulă](/docs/v2/tools/ruler)
 
 :::
 
-## Fişier
+## Fișier
 
-Use **Description** to add a short summary of the document. The **Capture thumbnail** row takes a preview from the current viewport for the file browser. Its crop button opens a dialog for choosing the thumbnail region more precisely.
+Folosește **Descriere** pentru a adăuga un scurt rezumat al documentului. Opțiunea **Capturează miniatura** preia o previzualizare din zona vizibilă curentă pentru navigatorul de fișiere. Butonul de decupare deschide o casetă de dialog pentru alegerea mai precisă a regiunii miniaturii.
 
-The encryption row shows whether the document is encrypted. Select **Encrypt** to set a password, or **Unencrypt** to remove encryption after confirming the action. Keep the password available when you need to open the encrypted file again.
+Rândul pentru criptare arată dacă documentul este criptat. Selectează **Criptează** pentru a seta o parolă sau **Decriptează** pentru a elimina criptarea după confirmarea acțiunii. Păstrează parola la îndemână pentru când va trebui să redeschizi fișierul criptat.
 
-## Toolbars {#toolbars}
+## Bare de instrumente {#toolbars}
 
-This tab lists toolbar layouts stored in your packs. Search or filter by pack, then select a layout to replace the document's current tools. If the current toolbar differs from every saved layout, it appears as **Custom**. Select **Custom** to save that arrangement into a pack for reuse. You can also [add and reorder individual tools](../intro/#customizing-the-toolbar) without saving a layout.
+Această filă afișează configurațiile barei de instrumente salvate în pachetele tale. Caută sau filtrează după pachet, apoi selectează o configurație pentru a înlocui uneltele curente ale documentului. Dacă bara de instrumente curentă diferă de toate configurațiile salvate, apare ca **Personalizat**. Selectează **Personalizat** pentru a salva configurația într-un pachet și a o putea refolosi. Poți și să [adaugi și să reordonezi unelte individuale](../intro/#customizing-the-toolbar) fără a salva o configurație.
 
-## Camera {#camera}
+## Cameră {#camera}
 
-Use **Position** to jump to canvas coordinates, **Zoom** to set the view scale, and **Rotation** to turn the view by a precise angle. These change the camera view, not the position or rotation of the elements on the canvas. Save a view you want to revisit as a [waypoint](../waypoints/).
+Folosește **Poziție** pentru a merge la anumite coordonate de pe pânză, **Zoom** pentru a regla scara și **Rotație** pentru a roti vizualizarea cu un unghi precis. Aceste opțiuni schimbă doar vizualizarea camerei, lăsând neschimbate poziția și rotația elementelor de pe pânză. Salvează o vizualizare la care vrei să revii ca [punct de reper](../waypoints/).

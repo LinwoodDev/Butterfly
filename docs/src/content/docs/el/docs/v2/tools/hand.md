@@ -1,5 +1,5 @@
 ---
-title: Hand tool
+title: Εργαλείο «Χέρι»
 ---
 
-With this tool you can move on the page.
+Με αυτό το εργαλείο μπορείτε να μετακινηθείτε στη σελίδα.

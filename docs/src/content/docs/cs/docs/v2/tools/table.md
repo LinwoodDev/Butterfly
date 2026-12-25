@@ -1,35 +1,35 @@
 ---
-title: Table tool
+title: Tabulka
 ---
 
-Use the Table tool to add a grid of cells to the canvas. Add it from **Add → Surfaces**, select it, then tap or click an empty spot to create a table. The default table has three rows and three columns. Its initial size follows the row and column count unless you set a fixed width or height in the tool properties.
+Nástrojem Tabulka přidáte na plátno mřížku buněk. Přidejte ho přes **Přidat → Plochy**, vyberte ho a klepnutím nebo kliknutím na prázdné místo vytvořte tabulku. Výchozí tabulka má tři řádky a tři sloupce. Pokud ve vlastnostech nástroje nezadáte pevnou šířku nebo výšku, počáteční velikost závisí na počtu řádků a sloupců.
 
-## Configure the tool
+## Nastavení nástroje
 
-Select the Table tool again to open its properties. You can set the number of rows and columns, width and height, border color, stroke width and style, fill color, and whether its appearance depends on zoom. Use the [color picker](../../colors/) for border and fill colors. These settings apply to tables you create with that tool.
+Opětovným výběrem nástroje Tabulka otevřete jeho vlastnosti. Můžete nastavit počet řádků a sloupců, šířku a výšku, barvu ohraničení, tloušťku a styl čar, barvu výplně i to, zda se vzhled mění s přiblížením. Barvy ohraničení a výplně nastavíte pomocí [výběru barvy](../../colors/). Tato nastavení se použijí na tabulky vytvořené tímto nástrojem.
 
-## Edit an existing table
+## Úprava existující tabulky
 
-- Select a cell with the Table tool. Drag across cells to select a range.
-- Open a cell's context menu to insert a row above or below it, insert a column before or after it, or delete its row or column. A table must retain at least one row and one column.
-- Open **Properties** from the context menu to change the selected cell's fill, borders, row height, or column width. Changes to row height and column width affect the corresponding row or column.
-- Select a border line to edit the full line. Select the same line again to target one border segment. Open **Properties** to change its color, width, or stroke style.
-- Drag an internal border to resize adjacent rows or columns.
+- Nástrojem Tabulka vyberte buňku. Tažením přes buňky vyberte rozsah.
+- V kontextovém menu buňky můžete vložit řádek nad ni nebo pod ni, sloupec vlevo nebo vpravo, případně odstranit její řádek nebo sloupec. V tabulce musí zůstat alespoň jeden řádek a jeden sloupec.
+- V kontextovém menu otevřete **Vlastnosti** a upravte výplň či ohraničení vybrané buňky, výšku řádku nebo šířku sloupce. Změny výšky řádku a šířky sloupce se projeví v celém příslušném řádku nebo sloupci.
+- Výběrem čáry ohraničení můžete upravit celou čáru. Opětovným výběrem stejné čáry vyberete jen jeden úsek. Otevřete **Vlastnosti** a změňte barvu, tloušťku nebo styl čáry.
+- Přetažením vnitřního ohraničení změníte velikost sousedních řádků nebo sloupců.
 
-To change the whole table, select the table element and use its properties to change the row and column counts, border, and fill. Use the [Select tool](../select/) for moving or arranging the table with other canvas elements.
+Chcete-li upravit celou tabulku, vyberte ji a ve vlastnostech změňte počet řádků a sloupců, ohraničení a výplň. K přesunutí či uspořádání tabulky spolu s ostatními prvky plátna použijte [nástroj Výběr](../select/).
 
-The Table tool creates a visual grid. It does not provide spreadsheet formulas or text editing inside cells; add [labels](../label/) separately if you need text over a table.
+Nástroj Tabulka vytváří vizuální mřížku. Nepodporuje vzorce ani úpravy textu v buňkách. Text přes tabulku přidáte pomocí samostatných [popisků](../label/).
 
 ## Konfigurace
 
-These settings apply to new tables. Select an existing table to edit that element's properties.
+Tato nastavení se použijí na nové tabulky. Výběrem existující tabulky můžete upravit její vlastnosti.
 
-| Majetek            | Výchozí               | Popis                                                                                                                               |
-| ------------------ | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Řádky              | 3                     | Initial number of rows.                                                                                             |
-| Sloupce            | 3                     | Initial number of columns.                                                                                          |
-| Šířka              | 0                     | Fixed table width; `0` uses the default width based on the columns.                                                 |
-| Výška              | 0                     | Fixed table height; `0` uses the default height based on the rows.                                                  |
-| Border             | Black, solid, width 1 | Color, width, and stroke style of table borders. Non-solid styles also expose dash and gap lengths. |
-| Vyplnit            | Průhledný             | Table background color and alpha.                                                                                   |
-| Přiblížení závislé | Vypnuto               | Changes table creation size based on the zoom level.                                                                |
+| Majetek            | Výchozí                      | Popis                                                                                                                                     |
+| ------------------ | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Řádky              | 3                            | Počáteční počet řádků.                                                                                                    |
+| Sloupce            | 3                            | Počáteční počet sloupců.                                                                                                  |
+| Šířka              | 0                            | Pevná šířka tabulky. Při hodnotě `0` se použije výchozí šířka podle počtu sloupců.                        |
+| Výška              | 0                            | Pevná výška tabulky. Při hodnotě `0` se použije výchozí výška podle počtu řádků.                          |
+| Ohraničení         | Černá, plná čára, tloušťka 1 | Barva, tloušťka a styl čar ohraničení tabulky. U přerušovaných čar můžete nastavit i délku čárek a mezer. |
+| Vyplnit            | Průhledný                    | Barva pozadí tabulky a hodnota alfa.                                                                                      |
+| Přiblížení závislé | Vypnuto                      | Mění počáteční velikost tabulky podle úrovně přiblížení.                                                                  |

@@ -2,43 +2,43 @@
 title: الطبقات
 ---
 
-Layers allow you to separate elements from each other and choose which layers are rendered on top of
-others.
+تتيح لك الطبقات فصل العناصر بعضها عن بعض واختيار الطبقات التي تُرسم فوق
+غيرها.
 
-Layers are drawn from bottom to top, so the top layer will be shown above all other layers.
+تُرسم الطبقات من الأسفل إلى الأعلى، فتظهر الطبقة العليا فوق كل الطبقات الأخرى.
 
-:::note\[Note]
+:::note
 
-Be aware that [Collections](../tools/collection) are not the same as layers. Collections are a
-lightweight way to group elements, but do not affect the order in which they are rendered.
+انتبه إلى أن [المجموعات](../tools/collection) تختلف عن الطبقات. توفّر المجموعات
+طريقة بسيطة لتجميع العناصر دون التأثير في ترتيب رسمها.
 
 :::
 
-## The Layers dialog
+## مربع حوار الطبقات
 
-Open the layer dialog by clicking on the Butterfly button and selecting Layers, or by selecting the
-Layers icon in the Navigation Rail if it is enabled.
+افتح مربع حوار الطبقات بالنقر على زر Butterfly واختيار «طبقات»، أو باختيار
+أيقونة الطبقات في شريط التنقل الجانبي إذا كان مفعّلًا.
 
-هنا يمكنك رؤية جميع الطبقات في المشروع. To create a new layer, use the Create button. To
-show or hide a layer, use the eye button. To reorder the layers, click and drag the handle on the
-right. You can also delete, rename, or duplicate a layer by right-clicking the layer or selecting
-the three dots.
+هنا يمكنك رؤية جميع الطبقات في المشروع. لإنشاء طبقة جديدة، استخدم زر الإنشاء. لإظهار
+طبقة أو إخفائها، استخدم زر العين. لإعادة ترتيب الطبقات، انقر على المقبض الموجود على
+اليمين واسحبه. يمكنك أيضًا حذف طبقة أو إعادة تسميتها أو تكرارها بالنقر عليها بزر الفأرة الأيمن أو باختيار
+النقاط الثلاث.
 
-## Arrange {#arrange}
+## ترتيب {#arrange}
 
-Within a layer you can set the rendering order by arranging the elements using
-the [context menu](../context_menu).
+داخل الطبقة، يمكنك تحديد ترتيب الرسم بترتيب العناصر باستخدام
+[قائمة السياق](../context_menu).
 
-|            خيار | الوصف                                                                             |
-| --------------: | --------------------------------------------------------------------------------- |
-| خطوة إلى الأمام | Renders the selection on top of the first element in front of it. |
-|  خطوة إلى الخلف | Renders the selection under the first element behind it.          |
-|      إلى الأمام | Renders the selection in front of everything else.                |
-|       إلى الخلف | Renders the selection behind everything else.                     |
+|            خيار | الوصف                                                |
+| --------------: | ---------------------------------------------------- |
+| خطوة إلى الأمام | يعرض التحديد فوق أول عنصر أمامه.     |
+|  خطوة إلى الخلف | يعرض التحديد تحت أول عنصر خلفه.      |
+|      إلى الأمام | يعرض التحديد أمام كل العناصر الأخرى. |
+|       إلى الخلف | يعرض التحديد خلف كل العناصر الأخرى.  |
 
-By default, elements within the same layer that were placed later are put in front of elements that
-were placed before them.
-This order stays consistent except when changed via the context menu.
+افتراضيًا، توضع العناصر المضافة لاحقًا إلى الطبقة نفسها أمام العناصر التي
+أُضيفت قبلها.
+يبقى هذا الترتيب ثابتًا ما لم تغيّره من قائمة السياق.
 
-For moved elements to be placed on top, enable `Bring moved elements to front` in the behaviors
-settings.
+لوضع العناصر المنقولة في المقدمة، فعّل `Bring moved elements to front` في إعدادات
+السلوكيات.

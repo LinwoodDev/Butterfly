@@ -2,78 +2,78 @@
 title: सहयोग
 ---
 
-:::caution[🧪 Experiment]
+:::caution[🧪 प्रयोग]
 
-This feature is behind an experiment flag. Read more [here](/community/nightly#experiments).
-Everything in this section is subject to change.
+इस सुविधा को प्रयोगों की सेटिंग से चालू करना होता है। और जानकारी [यहाँ](/community/nightly#experiments) पढ़ें।
+इस अनुभाग में दी गई कोई भी जानकारी बदल सकती है।
 
 :::
 
-## Introduction
+## परिचय
 
-Since the 2.0 beta version, Butterfly supports collaboration. This means that you can edit the same file with multiple people at the same time. This is useful if you want to work together on a document.
+संस्करण 2.0 बीटा से Butterfly में सहयोग की सुविधा उपलब्ध है। इससे कई लोग एक ही फ़ाइल को एक साथ संपादित कर सकते हैं। जब आप किसी दस्तावेज़ पर मिलकर काम करना चाहें, तो यह सुविधा काम आती है।
 
-## Collaboration options
+## सहयोग के विकल्प
 
-Open **Collaboration options** from **Settings → Behaviors**, or use the gear button when starting, joining, or viewing a collaboration session. Choose **Save as default** to use your choices in future sessions, or **Save for this session** to override them for the current connection.
+**सेटिंग्स → व्यवहार** से **सहयोग के विकल्प** खोलें या सहयोग सत्र शुरू करते, उसमें शामिल होते या उसे देखते समय गियर बटन इस्तेमाल करें। भविष्य के सत्रों में अपने विकल्प इस्तेमाल करने के लिए **डिफ़ॉल्ट के रूप में सहेजें** और सिर्फ़ मौजूदा कनेक्शन के लिए उन्हें बदलने के लिए **इस सत्र के लिए सहेजें** चुनें।
 
-- **Sync toolbar** shares toolbar changes. It is off by default.
-- **Sync current page** follows page navigation. It is off by default, so participants can work on different pages. Edits still update the page on which they were made.
-- **Sync current area** follows area navigation when **Sync current page** is enabled. It is off by default.
-- **Show collaborator cursors** and **Show live previews** control the presence you see on your current page. Both are on by default. Hiding live previews can improve performance on slower devices.
+- **टूलबार सिंक करें** से टूलबार के बदलाव साझा होते हैं। यह डिफ़ॉल्ट रूप से बंद है।
+- **मौजूदा पेज सिंक करें** से पेज बदलने पर दूसरे प्रतिभागी भी उसी पेज पर पहुँचते हैं। यह डिफ़ॉल्ट रूप से बंद है, ताकि प्रतिभागी अलग-अलग पेज पर काम कर सकें। बदलाव फिर भी उसी पेज पर लागू होते हैं जहाँ किए गए हैं।
+- **मौजूदा पेज सिंक करें** चालू हो तो **वर्तमान क्षेत्र सिंक करें** से क्षेत्र बदलने पर दूसरे प्रतिभागी भी उसी क्षेत्र में पहुँचते हैं। यह डिफ़ॉल्ट रूप से बंद है।
+- **सहयोगियों के कर्सर दिखाएँ** और **लाइव प्रीव्यू दिखाएँ** से तय करें कि मौजूदा पेज पर आपको दूसरों की कितनी गतिविधि दिखेगी। दोनों डिफ़ॉल्ट रूप से चालू हैं। लाइव प्रीव्यू छिपाने से धीमे डिवाइस पर प्रदर्शन सुधर सकता है।
 
-Toolbar, page, and area synchronization require both the sender and receiver to enable the corresponding option. Session overrides end when you stop the connection.
+टूलबार, पेज और क्षेत्र सिंक करने के लिए भेजने और पाने वाले दोनों को संबंधित विकल्प चालू करना होगा। कनेक्शन बंद करते ही उस सत्र के लिए बदली गई सेटिंग्स लागू रहना बंद हो जाती हैं।
 
 ## Swamp
 
-Swamp is a protocol that allows you to share your document with other people by using a remote server. This is useful if the other person is not in the same network as you. The server will just be a proxy for the connection and cannot read the data since it is all end-to-end encrypted.
+Swamp एक प्रोटोकॉल है जिससे आप रिमोट सर्वर के ज़रिए अपना दस्तावेज़ दूसरों के साथ शेयर कर सकते हैं। जब दूसरा व्यक्ति आपके नेटवर्क पर न हो, तब यह काम आता है। सर्वर सिर्फ़ कनेक्शन के लिए प्रॉक्सी का काम करेगा। सारा डेटा शुरू से अंत तक एन्क्रिप्टेड होने के कारण सर्वर उसे पढ़ नहीं सकता।
 
-### Setup Swamp
+### Swamp सेट अप करें
 
-Create a swamp server by visiting the [swamp website](https://swamp.linwood.dev).
-Now enter the URL of the server in the collaboration view. The URL should look like this: `wss://example.com` or `ws://example.com`. Please note that only secure connections are allowed on the web. Please also make sure that the server is reachable from the internet.
+[Swamp की वेबसाइट](https://swamp.linwood.dev) पर जाकर Swamp सर्वर बनाएँ।
+अब सहयोग दृश्य में सर्वर का URL दर्ज करें। URL ऐसा दिखना चाहिए: `wss://example.com` या `ws://example.com`। ध्यान दें कि वेब पर सिर्फ़ सुरक्षित कनेक्शन की अनुमति है। यह भी सुनिश्चित करें कि सर्वर तक इंटरनेट से पहुँचा जा सकता है।
 
-Now you can just click on `Start` to start the server. With the given link you can share the document with other people. They can just enter the link in the connect dialog and click on `Connect`. This will connect them to the server and they will be able to edit the document.
+अब सर्वर शुरू करने के लिए बस `Start` पर क्लिक करें। दिए गए लिंक से आप दस्तावेज़ को दूसरों के साथ शेयर कर सकते हैं। उन्हें बस कनेक्शन डायलॉग में लिंक डालकर `Connect` पर क्लिक करना होगा। इससे वे सर्वर से जुड़ जाएँगे और दस्तावेज़ संपादित कर सकेंगे।
 
-Butterfly tries to join as a guest when you click **Connect** or open an invite link. If the server requires authentication, Butterfly opens a dialog for your access token.
+**कनेक्ट करें** पर क्लिक करने या आमंत्रण लिंक खोलने पर Butterfly अतिथि के रूप में जुड़ने की कोशिश करता है। अगर सर्वर पर पहचान की पुष्टि ज़रूरी है, तो Butterfly आपका ऐक्सेस टोकन माँगने के लिए डायलॉग खोलता है।
 
-Hosting can require a token with permission to create rooms. To require a token for hosting and allow guests to join, configure an authentication source and set `SWAMP_AUTH_REQUIRE_CONNECTION=false` and `SWAMP_AUTH_REQUIRE_CREATE=true`. See the [Swamp authentication settings](https://swamp.linwood.dev/docs/v1/setup/#authentication).
+होस्ट करने के लिए ऐसा टोकन ज़रूरी हो सकता है जिसे रूम बनाने की अनुमति हो। होस्ट करने के लिए टोकन ज़रूरी रखने और अतिथियों को जुड़ने देने के लिए प्रमाणीकरण स्रोत कॉन्फ़िगर करें और `SWAMP_AUTH_REQUIRE_CONNECTION=false` व `SWAMP_AUTH_REQUIRE_CREATE=true` सेट करें। [Swamp की प्रमाणीकरण सेटिंग्स](https://swamp.linwood.dev/docs/v1/setup/#authentication) देखें।
 
-Use **Remember token for this server** to keep a token in secure storage after a successful connection. Butterfly remembers hosting and joining tokens separately. To forget a token, clear the checkbox the next time you connect with it. Invite links do not include access tokens.
+कनेक्शन सफल होने के बाद टोकन सुरक्षित स्टोरेज में रखने के लिए **इस सर्वर का टोकन याद रखें** इस्तेमाल करें। Butterfly होस्ट करने और जुड़ने के टोकन अलग-अलग याद रखता है। टोकन भुलाने के लिए अगली बार उससे कनेक्ट करते समय चेकबॉक्स से सही का निशान हटा दें। आमंत्रण लिंक में ऐक्सेस टोकन शामिल नहीं होते।
 
 ## WebSocket
 
-Butterfly uses a WebSocket server that will be hosted on your computer. This server needs to be accessible from the internet or your local network. The client will connect to this server. The server syncs all changes and events with all clients.
+Butterfly एक WebSocket सर्वर इस्तेमाल करता है जो आपके कंप्यूटर पर होस्ट होगा। इस सर्वर तक इंटरनेट या आपके स्थानीय नेटवर्क से पहुँचना संभव होना चाहिए। क्लाइंट इस सर्वर से जुड़ेगा। सर्वर सभी बदलाव और इवेंट सभी क्लाइंट के साथ सिंक करता है।
 
-### Setup the server
+### सर्वर सेट अप करें
 
 :::note
 
-This server feature is not available on the web.
+सर्वर की यह सुविधा वेब पर उपलब्ध नहीं है।
 
 :::
 
-Firstly, enable the collaboration experiment in the settings. After that, open the document you want to share. Then click on the share button in the top-left corner, to the right of the title. This will open a dialog. Click on `Start server`.
+सबसे पहले सेटिंग्स में सहयोग का प्रयोग चालू करें। इसके बाद वह दस्तावेज़ खोलें जिसे आप शेयर करना चाहते हैं। फिर ऊपर बाएँ कोने में शीर्षक के दाईं ओर शेयर करें बटन पर क्लिक करें। इससे एक डायलॉग खुलेगा। `Start server` पर क्लिक करें।
 
-By default, the server will be hosted on all interfaces on port `28005`. You can change this in the dialog. You need to make sure that this server is accessible to the client.
-In the local network this should work out of the box. If you want to access the server from the internet, you need to forward the port in your router. You can find more information about this [here](https://en.wikipedia.org/wiki/Port_forwarding/).
+डिफ़ॉल्ट रूप से सर्वर सभी इंटरफ़ेस पर पोर्ट `28005` पर होस्ट होगा। इसे आप डायलॉग में बदल सकते हैं। सुनिश्चित करें कि क्लाइंट इस सर्वर से जुड़ सकता है।
+स्थानीय नेटवर्क पर यह बिना किसी अतिरिक्त सेटअप के काम करना चाहिए। इंटरनेट से सर्वर तक पहुँचने के लिए आपको राउटर में पोर्ट फ़ॉरवर्ड करना होगा। इसके बारे में और जानकारी [यहाँ](https://en.wikipedia.org/wiki/Port_forwarding/) मिलेगी।
 
-If you cannot forward the port, you can use a service like [ngrok](https://ngrok.com/). This will create a tunnel to your local server. This is useful if you want to share the document with other people.
+अगर आप पोर्ट फ़ॉरवर्ड नहीं कर सकते, तो [ngrok](https://ngrok.com/) जैसी सेवा इस्तेमाल कर सकते हैं। इससे आपके स्थानीय सर्वर तक एक टनल बन जाएगी। यह तब काम आता है जब आप दस्तावेज़ दूसरों के साथ शेयर करना चाहते हैं।
 
-For ngrok the command would look like this:
+ngrok के लिए कमांड ऐसा होगा:
 
 ```bash
 ngrok http 28005
 ```
 
-### Connect to the server
+### सर्वर से कनेक्ट करें
 
-Now you need to connect to the server. To do this, go to the home page and click on the plus button like you would create a new document. There you will see a new menu item called `Connect`.
+अब आपको सर्वर से जुड़ना होगा। इसके लिए होम पेज पर जाकर प्लस बटन पर उसी तरह क्लिक करें जैसे नया दस्तावेज़ बनाने के लिए करते हैं। वहाँ आपको मेन्यू में `Connect` नाम का नया विकल्प दिखेगा।
 
-Click on this and you will see a dialog. Enter the connection URL here.
-If you are in the same network, you can use the local IP address of the computer where the server is running.
-The URL should look like this: `ws://{ip}:28005`. Replace `{ip}` with the IP address of the computer. You can find the IP address with the command `ipconfig` on Windows or `ifconfig` on Linux. On Android you can find the IP address in the Wi‑Fi settings.
+इस पर क्लिक करते ही एक डायलॉग खुलेगा। यहाँ कनेक्शन का URL दर्ज करें।
+अगर आप उसी नेटवर्क पर हैं, तो जिस कंप्यूटर पर सर्वर चल रहा है उसका स्थानीय IP पता इस्तेमाल कर सकते हैं।
+URL ऐसा दिखना चाहिए: `ws://{ip}:28005`। `{ip}` की जगह कंप्यूटर का IP पता लिखें। IP पता जानने के लिए Windows पर `ipconfig` या Linux पर `ifconfig` कमांड चलाएँ। Android पर IP पता वाई-फ़ाई सेटिंग्स में मिलेगा।
 
-If you are not in the same network, you need to use the public IP address of the computer. You can find this by searching for `what is my IP` in your favorite search engine. The URL should look like the one above, but with the public IP address.
+अगर आप उसी नेटवर्क पर नहीं हैं, तो कंप्यूटर का सार्वजनिक IP पता इस्तेमाल करना होगा। इसे जानने के लिए अपने पसंदीदा सर्च इंजन में `what is my IP` खोजें। URL ऊपर दिए गए उदाहरण जैसा ही होना चाहिए, बस उसमें सार्वजनिक IP पता होना चाहिए।
 
-If you use ngrok, the setup is a bit different. Replace the `https` with `wss` and add the port `:28005` at the end. The URL should look like this: `wss://{random}:28005`. Replace the random part with the part that ngrok gives you.
+ngrok इस्तेमाल करने पर सेटअप थोड़ा अलग होता है। `https` की जगह `wss` लिखें और अंत में पोर्ट `:28005` जोड़ें। URL ऐसा दिखना चाहिए: `wss://{random}:28005`। वह हिस्सा बदलें जिसमें रैंडम अक्षर हैं और उसकी जगह ngrok से मिला हिस्सा लिखें।

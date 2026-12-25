@@ -1,26 +1,26 @@
 ---
-title: Laser tool
+title: כלי «לייזר»
 ---
 
-With this tool you can draw on this paper temporarily. After a while, the drawing fades away.
-Add a new drawing to the paper to cancel the previous laser stroke.
+כלי זה מאפשר לצייר על הדף באופן זמני. לאחר זמן מה הציור דוהה ונעלם.
+הוסיפו ציור חדש לדף כדי לבטל את קו הלייזר הקודם.
 
-For marks that should remain in the document, use the [Pen tool](../pen/) instead.
+לסימונים שאמורים להישאר במסמך השתמשו ב[כלי העט](../pen/).
 
-## Configuration
+## הגדרות
 
-|     Property |       Default       | תיאור                                                                                                                 |
-| -----------: | :-----------------: | :-------------------------------------------------------------------------------------------------------------------- |
-|        Color |         Red         | The color that will be drawn.                                                                         |
-|      עובי קו |          5          | The width of the stroke.                                                                              |
-|      הידקקות | 0.4 | The effect of pressure on the stroke size. Set it to `0` for a constant stroke width. |
-|          משך |          5          | The duration in seconds that the drawing will stay visible.                                           |
-| הסתר משך זמן | 0.5 | How long the laser stroke takes to disappear.                                                         |
-|      אנימציה |         Fade        | The animation used when the laser stroke disappears.                                                  |
+|                מאפיין |      ברירת מחדל     | תיאור                                                                                           |
+| --------------------: | :-----------------: | :---------------------------------------------------------------------------------------------- |
+|                   צבע |         אדום        | הצבע שישמש לציור.                                                               |
+|               עובי קו |          5          | עובי קו.                                                                        |
+|               הידקקות | 0.4 | השפעת הלחץ על עובי הקו. הגדירו את הערך `0` לקבלת קו בעובי קבוע. |
+|                   משך |          5          | משך הזמן בשניות שבו הציור יישאר גלוי.                                           |
+| משך ההיעלמות ההדרגתית | 0.5 | משך הזמן עד שקו הלייזר נעלם.                                                    |
+|               אנימציה |        דעיכה        | ההנפשה שמוצגת כשקו הלייזר נעלם.                                                 |
 
-## Animation modes
+## מצבי הנפשה
 
-| Mode | תיאור                                                               |
-| ---: | :------------------------------------------------------------------ |
-| Fade | The stroke fades out after the duration has passed. |
-| נתיב | The stroke disappears along the drawn path.         |
+|   מצב | תיאור                                          |
+| ----: | :--------------------------------------------- |
+| דעיכה | הקו דוהה לאחר שחלף הזמן שנקבע. |
+|  נתיב | הקו נעלם לאורך הנתיב שצויר.    |

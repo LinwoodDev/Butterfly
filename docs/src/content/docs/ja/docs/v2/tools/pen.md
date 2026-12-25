@@ -1,69 +1,65 @@
 ---
-title: Pen tool
+title: ペンツール
 ---
 
-With this tool you can draw strokes on the infinite canvas!
+このツールで無限キャンバスに線を描けます。
 
-Strokes are the lines that you draw using the pen.
+ペンで描く 1 本の線をストロークと呼びます。
 
-Choose a solid color, gradient, image, or SVG for the stroke and fill in the tool properties. See [Paints](../../paints/) for the settings of each type.
+ツールのプロパティで、線と塗りつぶしに使う単色、グラデーション、画像、SVG を選びます。種類ごとの設定は[線と塗りつぶし](../../paints/)をご覧ください。
 
-This tool has many properties, as you can make a highlighter using the pen tool!
+ペンツールにはさまざまな設定があり、蛍光ペンも作れます。
 
-## How to ~~Pen~~ Highlighter
+## ~~ペン~~ 蛍光ペンの使い方
 
-The pen tool can be used as a highlighter if you want!
+ペンツールは蛍光ペンとしても使えます。
 
-### Follow these steps or the video below
+### 以下の手順または動画をご覧ください
 
-First, add a new pen tool into the toolbar
+まず、ツールバーに新しいペンツールを追加します。
 
-1. Press the + button in the toolbar!
-2. Add a pen
-3. Hold the new pen icon to move it
-   - Note: when moving any tool, make sure to modify the settings in the behaviors tab to make sure
-     the correct tool is activated for each input
+1. ツールバーの + ボタンを押します。
+2. ペンを追加します。
+3. 新しいペンのアイコンを長押しして移動します。
+   - ツールを移動したら、「動作」タブの設定を確認し、入力方法ごとに目的のツールが有効になるよう調整してください。
 
-Then, modify the new pen
+次に、新しく追加したペンをカスタマイズします。
 
-1. Open the properties panel of the new pen by pressing it again
-2. Rename the pen by double tapping the tool's name.
-3. After renaming the pen to highlighter, change the icon to match the highlighter look by pressing
-   the icon
+1. 新しいペンをもう一度押してプロパティパネルを開きます。
+2. ツール名をダブルタップしてペンの名前を変更します。
+3. ペンの名前を「蛍光ペン」に変更したら、アイコンを押して蛍光ペンに合うものに変更します。
 
-Finally, after modifying the tool's appearance. It's time to modify the properties!
+これでツールの見た目が整いました。最後にプロパティを調整しましょう。
 
-1. Change the stroke width to a big number, for example, 50.
-   Highlighters have big strokes after all
-2. Set thinning to 0.  
-   Highlighters don't have variable stroke width.
-3. Also set the smoothing to 0.  
-   Smoothing is something that highlighters never make.
-4. Set the streamline to MAX (1)  
-   to make the highlighter's strokes look more like lines :]
-5. Change the [paint alpha](../../paints/#solid-color) to 50 or similar.
-   this makes sure the strokes under the highlighting are visible.
+1. 線幅を 50 などの大きな値にします。蛍光ペンらしい太い線を引くためです。
+2. 線の細さを 0 にします。
+   蛍光ペンでは線幅が変わらないようにします。
+3. 滑らかさも 0 に設定します。
+   蛍光ペンには線を滑らかにする処理は不要です。
+4. ストリームラインを最大値（1）にすると、
+   蛍光ペンの線がよりまっすぐになります :]
+5. [ペイントのアルファ値](../../paints/#solid-color)を 50 前後に変更します。こうすると、蛍光ペンでなぞった下の線も見えます。
 
-### This video demonstrates how to apply the guide above
+### 上記の手順を動画で紹介します
 
 <video controls width="600">
   <source src="/vid/How2Highlighter.mp4" type="video/mp4" />
-  
-  Your browser does not support the video tag.
+
+  お使いのブラウザは動画タグに対応していません。
 </video>
 
-**Congratulations, you now have a highlighter!**
+**これで蛍光ペンの完成です！**
 
 ## 設定
 
-|                                       属性 |                                  デフォルト                                 | 説明                                                                                                                                      |
-| ---------------------------------------: | :--------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
-|                                 ズームに依存する |                                  false                                 | これにより、ズームレベルに基づいてストローク幅が変更されます。                                                                                                         |
-|                                    パスを結合 |                                  false                                 | This will merge all strokes it touches into one path                                                                                    |
-|                                   シェイプ検出 | false (Delay: 0.5s) | This will try to detect shapes while drawing. If a shape is detected, it will be replaced by the shape. |
-|                                  ストロークの幅 |                                    5                                   | ストロークの幅                                                                                                                                 |
-|                                      薄肉化 |                           0.4                          | This effect of pressure on the stroke size                                                                                              |
-|                                   スムージング |                           0.5                          | This will smooth the edges of the stroke.                                                                               |
-|                               Streamline |                           0.3                          | How much the pen will follow the movement of the mouse.                                                                 |
-| ストロークformat@@0 |                 Solid Color (Black)                 | [Paint](../../paints/) used along the pen path.                                                                         |
-|                                    塗りつぶし |              Solid Color (Transparent)              | [Paint](../../paints/) used inside an enclosed path.                                                                    |
+|       属性 |              デフォルト             | 説明                                          |
+| -------: | :----------------------------: | :------------------------------------------ |
+| ズームに依存する |              false             | これにより、ズームレベルに基づいてストローク幅が変更されます。             |
+|    パスを結合 |              false             | 触れたすべてのストロークを 1 つのパスにまとめます。                 |
+|   シェイプ検出 | オフ（待ち時間 0.5 秒） | 描画中に図形を自動で検出します。図形を検出すると、手描きの線をその図形に置き換えます。 |
+|  ストロークの幅 |                5               | ストロークの幅                                     |
+|      薄肉化 |       0.4      | 筆圧が線の太さに与える影響                               |
+|   スムージング |       0.5      | 線の輪郭を滑らかにします。                               |
+|     線の補正 |       0.3      | ペンがマウスの動きにどの程度追従するかを設定します。                  |
+|    ストローク |              単色（黒）             | ペンの軌跡に沿って使う[ペイント](../../paints/)です。         |
+|    塗りつぶし |             単色（透明）             | 閉じたパスの内側に使う[ペイント](../../paints/)です。         |

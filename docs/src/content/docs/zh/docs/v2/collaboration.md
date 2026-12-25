@@ -2,78 +2,73 @@
 title: 合作
 ---
 
-:::caution[🧪 Experiment]
+:::caution[🧪 实验功能]
 
-This feature is behind an experiment flag. Read more [here](/community/nightly#experiments).
-Everything in this section is subject to change.
+此功能需要先启用相应的实验选项。详情请参阅[此处](/community/nightly#experiments)。本节所有内容都可能更改。
 
 :::
 
 ## 简介
 
-Since the 2.0 beta version, Butterfly supports collaboration. This means that you can edit the same file with multiple people at the same time. This is useful if you want to work together on a document.
+Butterfly 从 2.0 测试版起支持协作。这意味着多人可以同时编辑同一个文件。在共同编辑文档时，这项功能很实用。
 
 ## 协作选择
 
-Open **Collaboration options** from **Settings → Behaviors**, or use the gear button when starting, joining, or viewing a collaboration session. Choose **Save as default** to use your choices in future sessions, or **Save for this session** to override them for the current connection.
+从**设置 → 行为**打开**协作选项**，或在发起、加入或查看协作会话时点击齿轮按钮。选择**保存为默认值**，将设置用于未来会话；选择**仅为此会话保存**，可只更改当前连接的设置。
 
-- **Sync toolbar** shares toolbar changes. It is off by default.
-- **Sync current page** follows page navigation. It is off by default, so participants can work on different pages. Edits still update the page on which they were made.
-- **Sync current area** follows area navigation when **Sync current page** is enabled. It is off by default.
-- **Show collaborator cursors** and **Show live previews** control the presence you see on your current page. Both are on by default. Hiding live previews can improve performance on slower devices.
+- **同步工具栏**会共享工具栏的更改。此选项默认关闭。
+- **同步当前页面**可跟随其他人切换页面。此选项默认关闭，方便参与者在不同页面上工作。编辑内容仍会更新到实际编辑的页面。
+- 启用**同步当前页面**后，**同步当前区域**可跟随其他人切换区域。此选项默认关闭。
+- **显示协作者光标**和**显示实时预览**决定您在当前页面上能看到哪些协作动态。两项默认均开启。在性能较低的设备上，隐藏实时预览可以提升流畅度。
 
-Toolbar, page, and area synchronization require both the sender and receiver to enable the corresponding option. Session overrides end when you stop the connection.
+要同步工具栏、页面或区域，发送方和接收方都必须启用对应选项。断开连接后，仅为本次会话设置的选项即失效。
 
 ## Swamp
 
-Swamp is a protocol that allows you to share your document with other people by using a remote server. This is useful if the other person is not in the same network as you. The server will just be a proxy for the connection and cannot read the data since it is all end-to-end encrypted.
+Swamp 是一种通过远程服务器与他人共享文档的协议。当对方与您不在同一网络时，这项功能很实用。服务器仅代理连接。所有数据均采用端到端加密，因此服务器无法读取数据。
 
-### Setup Swamp
+### 设置 Swamp
 
-Create a swamp server by visiting the [swamp website](https://swamp.linwood.dev).
-Now enter the URL of the server in the collaboration view. The URL should look like this: `wss://example.com` or `ws://example.com`. Please note that only secure connections are allowed on the web. Please also make sure that the server is reachable from the internet.
+访问 [Swamp 网站](https://swamp.linwood.dev)创建 Swamp 服务器。现在，在协作界面输入服务器网址。网址格式应为 `wss://example.com` 或 `ws://example.com`。请注意，网页版仅允许安全连接。还请确保可以从互联网访问服务器。
 
-Now you can just click on `Start` to start the server. With the given link you can share the document with other people. They can just enter the link in the connect dialog and click on `Connect`. This will connect them to the server and they will be able to edit the document.
+现在，点击`启动`即可启动服务器。使用提供的链接即可与他人共享文档。对方只需在连接对话框中输入链接并点击`连接`。连接到服务器后，对方即可编辑文档。
 
-Butterfly tries to join as a guest when you click **Connect** or open an invite link. If the server requires authentication, Butterfly opens a dialog for your access token.
+点击**连接**或打开邀请链接时，Butterfly 会尝试以访客身份加入。如果服务器要求身份验证，Butterfly 会打开对话框，提示您输入访问令牌。
 
-Hosting can require a token with permission to create rooms. To require a token for hosting and allow guests to join, configure an authentication source and set `SWAMP_AUTH_REQUIRE_CONNECTION=false` and `SWAMP_AUTH_REQUIRE_CREATE=true`. See the [Swamp authentication settings](https://swamp.linwood.dev/docs/v1/setup/#authentication).
+主持会话可能需要具有创建房间权限的令牌。若要让主持人必须提供令牌，同时允许访客加入，请配置身份验证来源，并设置 `SWAMP_AUTH_REQUIRE_CONNECTION=false` 和 `SWAMP_AUTH_REQUIRE_CREATE=true`。请参阅 [Swamp 身份验证设置](https://swamp.linwood.dev/docs/v1/setup/#authentication)。
 
-Use **Remember token for this server** to keep a token in secure storage after a successful connection. Butterfly remembers hosting and joining tokens separately. To forget a token, clear the checkbox the next time you connect with it. Invite links do not include access tokens.
+勾选**记住此服务器的令牌**，即可在成功连接后将令牌保存在安全存储区。 Butterfly 会分别记住主持会话和加入会话所用的令牌。若要忘记令牌，请在下次使用该令牌连接时取消勾选。邀请链接不包含访问令牌。
 
 ## WebSocket
 
-Butterfly uses a WebSocket server that will be hosted on your computer. This server needs to be accessible from the internet or your local network. The client will connect to this server. The server syncs all changes and events with all clients.
+Butterfly 使用运行在您电脑上的 WebSocket 服务器。服务器必须能通过互联网或本地网络访问。客户端将连接到此服务器。服务器会与所有客户端同步全部更改和事件。
 
-### Setup the server
+### 设置服务器
 
 :::note
 
-This server feature is not available on the web.
+网页版不支持此服务器功能。
 
 :::
 
-Firstly, enable the collaboration experiment in the settings. After that, open the document you want to share. Then click on the share button in the top-left corner, to the right of the title. This will open a dialog. Click on `Start server`.
+首先，在设置中启用协作实验功能。然后打开要共享的文档。点击左上角标题右侧的分享按钮。此时会打开一个对话框。点击`启动服务器`。
 
-By default, the server will be hosted on all interfaces on port `28005`. You can change this in the dialog. You need to make sure that this server is accessible to the client.
-In the local network this should work out of the box. If you want to access the server from the internet, you need to forward the port in your router. You can find more information about this [here](https://en.wikipedia.org/wiki/Port_forwarding/).
+默认情况下，服务器在所有网络接口上监听端口 `28005`。可在对话框中更改此设置。请确保客户端可以访问服务器。在局域网内通常无需额外配置。如需从互联网访问服务器，请在路由器上设置端口转发。详情请参阅[此处](https://en.wikipedia.org/wiki/Port_forwarding/)。
 
-If you cannot forward the port, you can use a service like [ngrok](https://ngrok.com/). This will create a tunnel to your local server. This is useful if you want to share the document with other people.
+如果无法转发端口，可以使用 [ngrok](https://ngrok.com/) 等服务。这样会建立一条通往本地服务器的隧道。这样便于与他人共享文档。
 
-For ngrok the command would look like this:
+以 ngrok 为例，命令如下：
 
 ```bash
 ngrok http 28005
 ```
 
-### Connect to the server
+### 连接服务器
 
-Now you need to connect to the server. To do this, go to the home page and click on the plus button like you would create a new document. There you will see a new menu item called `Connect`.
+现在请连接到服务器。回到主页，像新建文档一样点击加号按钮。菜单中会出现新选项`连接`。
 
-Click on this and you will see a dialog. Enter the connection URL here.
-If you are in the same network, you can use the local IP address of the computer where the server is running.
-The URL should look like this: `ws://{ip}:28005`. Replace `{ip}` with the IP address of the computer. You can find the IP address with the command `ipconfig` on Windows or `ifconfig` on Linux. On Android you can find the IP address in the Wi‑Fi settings.
+点击此项打开对话框。在此输入连接网址。如果位于同一网络，可使用运行服务器的电脑的局域网 IP 地址。网址格式应为 `ws://{ip}:28005`。将 `{ip}` 替换为电脑的 IP 地址。在 Windows 上使用 `ipconfig` 命令，在 Linux 上使用 `ifconfig` 命令查看 IP 地址。在 Android 上，可在 Wi-Fi 设置中查看 IP 地址。
 
-If you are not in the same network, you need to use the public IP address of the computer. You can find this by searching for `what is my IP` in your favorite search engine. The URL should look like the one above, but with the public IP address.
+如果不在同一网络，请使用该电脑的公网 IP 地址。在您常用的搜索引擎中搜索`我的 IP 地址`即可查询。网址格式与上面相同，但请填入公网 IP 地址。
 
-If you use ngrok, the setup is a bit different. Replace the `https` with `wss` and add the port `:28005` at the end. The URL should look like this: `wss://{random}:28005`. Replace the random part with the part that ngrok gives you.
+使用 ngrok 时，设置略有不同。将 `https` 替换为 `wss`，并在末尾加上端口 `:28005`。网址格式应为 `wss://{random}:28005`。将随机部分替换为 ngrok 提供的值。

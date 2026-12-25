@@ -1,59 +1,59 @@
 ---
-title: Paints
+title: Färgläggning
 ---
 
-Paint controls how a stroke or fill appears. The [Pen](../tools/pen/), [Shape](../tools/shape/), and [Polygon](../tools/polygon/) tools offer paint settings for their stroke and, where applicable, their fill. Open the tool's properties and choose Solid color, Gradient, Image, or SVG in the paint control.
+Färgläggningen styr hur ett streck eller en fyllning ser ut. Verktygen [Penna](../tools/pen/), [Form](../tools/shape/) och [Polygon](../tools/polygon/) har inställningar för färgläggning av streck och, i tillämpliga fall, fyllning. Öppna verktygets egenskaper och välj Enfärgad, Övertoning, Bild eller SVG under färgläggning.
 
-## Solid color {#solid-color}
+## Enfärgad {#solid-color}
 
-Use one color throughout the stroke or fill. Select it with the [color picker](../colors/). A transparent solid color is the initial fill for tools that can enclose an area.
+Använd en enda färg för hela strecket eller fyllningen. Välj färgen med [färgväljaren](../colors/). En genomskinlig enfärgad fyllning är standard för verktyg som kan omsluta ett område.
 
-| Egenskap | Standard                                 | Beskrivning                                                                                             |
-| -------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| Färg     | Black for strokes; transparent for fills | Color of the painted region.                                                            |
-| Alfa     | 255 for strokes; 0 for fills             | Opacity from transparent (`0`) to opaque (`255`). |
-| Blur     | 0                                        | Softens the edge of the painted region.                                                 |
+| Egenskap | Standard                                      | Beskrivning                                                                                                        |
+| -------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Färg     | Svart för streck, genomskinlig för fyllningar | Det färglagda områdets färg.                                                                       |
+| Alfa     | 255 för streck, 0 för fyllningar              | Opacitet från genomskinlig (`0`) till helt täckande (`255`). |
+| Oskärpa  | 0                                             | Mjukar upp kanten på det färglagda området.                                                        |
 
-## Gradient
+## Övertoning
 
-Blend between color stops using a linear or radial layout. When you switch an existing paint to a gradient, its first stop uses the current color and alpha. The overall **Alpha** slider changes the alpha of every stop; you can also edit stops individually.
+Blanda färgerna mellan färgstoppen i en linjär eller radiell övertoning. När du byter från en befintlig färgläggning till en övertoning får det första stoppet aktuell färg och aktuellt alfavärde. Det gemensamma reglaget **Alfa** ändrar alfavärdet för alla stopp. Du kan även redigera stoppen var för sig.
 
-| Egenskap     | Standard                                                              | Beskrivning                                                                                                                     |
-| ------------ | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Färg stannar | Black at `0`; white at `1`                                            | Each stop has an offset, color, and alpha value. The offset determines where the color appears. |
-| Alfa         | 255 for a new opaque stroke; 0 when converted from a transparent fill | Changes the opacity of all stops, from `0` to `255`.                                                            |
-| Blur         | `0`                                                                   | Softens the painted edge.                                                                                       |
+| Egenskap  | Standard                                                                           | Beskrivning                                                                                                                        |
+| --------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Färgstopp | Svart vid `0`, vitt vid `1`                                                        | Varje stopp har en förskjutning, en färg och ett alfavärde. Förskjutningen avgör var färgen visas. |
+| Alfa      | 255 för ett nytt heltäckande streck, 0 vid konvertering från genomskinlig fyllning | Ändrar opaciteten för alla stopp, från `0` till `255`.                                                             |
+| Oskärpa   | `0`                                                                                | Mjukar upp den färglagda kanten.                                                                                   |
 
-### Linear gradient
+### Linjär övertoning
 
-The start and end positions define the gradient axis. Coordinates are relative to the painted element: `(0, 0)` is its top left and `(1, 1)` its bottom right.
+Start- och slutpositionerna definierar övertoningens axel. Koordinaterna är relativa till det färglagda elementet. `(0, 0)` är dess övre vänstra hörn och `(1, 1)` dess nedre högra hörn.
 
-| Egenskap | Standard | Beskrivning                                 |
-| -------- | -------- | ------------------------------------------- |
-| Starta   | `(0, 0)` | Start of the gradient axis. |
-| Slut     | `(1, 0)` | End of the gradient axis.   |
+| Egenskap | Standard | Beskrivning                                   |
+| -------- | -------- | --------------------------------------------- |
+| Starta   | `(0, 0)` | Övertoningsaxelns startpunkt. |
+| Slut     | `(1, 0)` | Övertoningsaxelns slutpunkt.  |
 
-### Radial gradient
+### Radiell övertoning
 
-A radial gradient spreads from an inner point toward an outer circle. Positions are relative to the painted element; radii are relative to half the diagonal of its bounds.
+En radiell övertoning sprider sig från en inre punkt mot en yttre cirkel. Positionerna är relativa till det färglagda elementet och radierna till halva diagonalen i dess avgränsningsruta.
 
-| Egenskap     | Standard             | Beskrivning                                                                   |
-| ------------ | -------------------- | ----------------------------------------------------------------------------- |
-| Centrera     | `(0.5, 0.5)`         | Center of the outer circle, relative to the element bounds.   |
-| Radius       | `0.5`                | Radius of the outer circle.                                   |
-| Fokuspunkt   | Off; uses the center | Enable to move the inner starting point away from the center. |
-| Focal radius | `0`                  | Radius of the inner circle when the focal point is enabled.   |
+| Egenskap         | Standard                 | Beskrivning                                                                         |
+| ---------------- | ------------------------ | ----------------------------------------------------------------------------------- |
+| Centrera         | `(0.5, 0.5)`             | Den yttre cirkelns mittpunkt i förhållande till elementets gränser. |
+| Radie            | `0.5`                    | Den yttre cirkelns radie.                                           |
+| Fokuspunkt       | Av, använder mittpunkten | Aktivera för att flytta den inre startpunkten från mitten.          |
+| Brännpunktsradie | `0`                      | Den inre cirkelns radie när fokuspunkten är aktiverad.              |
 
-## Image and SVG paint
+## Färgläggning med bild och SVG
 
-Use an imported raster image or SVG as the paint source. Select **Image** or **SVG**, then use **Import** in the paint controls to choose a file. The source is stored with the document.
+Använd en importerad rasterbild eller SVG som källa för färgläggningen. Välj **Bild** eller **SVG** och använd sedan **Importera** i färgläggningsinställningarna för att välja en fil. Källan sparas tillsammans med dokumentet.
 
-| Egenskap | Standard | Beskrivning                                                                                    |
-| -------- | -------- | ---------------------------------------------------------------------------------------------- |
-| Källa    | Ingen    | Image or SVG to use in the painted region.                                     |
-| Tint     | White    | Color filter. White at full alpha preserves the source colors. |
-| Alfa     | 255      | Opacity of the tinted source, from `0` to `255`.                               |
-| Skala    | `0.25`   | Size of the source pattern in the painted region.                              |
-| Blur     | `0`      | Softens the painted edge.                                                      |
+| Egenskap | Standard | Beskrivning                                                                                   |
+| -------- | -------- | --------------------------------------------------------------------------------------------- |
+| Källa    | Ingen    | Bild eller SVG som ska användas i det färglagda området.                      |
+| Färgton  | Vit      | Färgfilter. Vitt med högsta alfavärde bevarar källans färger. |
+| Alfa     | 255      | Opacitet för den tonade källan, från `0` till `255`.                          |
+| Skala    | `0.25`   | Källmönstrets storlek i det färglagda området.                                |
+| Oskärpa  | `0`      | Mjukar upp den färglagda kanten.                                              |
 
-To place an image or SVG as a separate canvas element, see [Importing](../importing/). To cover a rectangular area with a ruled or dotted pattern, use the [Texture tool](../tools/texture/). Page-wide patterns are configured under [Background](../background/).
+Se [Import](../importing/) för att placera en bild eller SVG som ett separat element på ritytan. Använd [texturverktyget](../tools/texture/) för att täcka ett rektangulärt område med ett linjerat eller prickigt mönster. Mönster för hela sidan ställs in under [Bakgrund](../background/).

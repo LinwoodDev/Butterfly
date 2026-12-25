@@ -1,13 +1,12 @@
 ---
-title: Full screen tool
+title: Teljes képernyő
 ---
 
-:::note[🔘 Toggleable tool]
+:::note[🔘 Kapcsolható eszköz]
 
-This is a special tool.
-It can't be selected and will run the action immediately when you click on it.
+Ez egy speciális eszköz.
+Nem jelölhető ki, kattintáskor azonnal végrehajtja a műveletet.
 
 :::
 
-Clicking this tool toggles full-screen mode. In full-screen mode, the sidebar and app bar are hidden
-to make more room for the canvas. A second click restores the previous state.
+Az eszközre kattintva be- vagy kikapcsolhatja a teljes képernyős módot. Teljes képernyős módban az oldalsáv és az alkalmazássáv eltűnik, így több hely marad a vászonnak. Újabb kattintással visszaállíthatja az előző nézetet.

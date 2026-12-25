@@ -1,27 +1,27 @@
 ---
-title: Shape tool
+title: Ferramenta «Forma»
 ---
 
-Use this tool to draw shapes on the paper.
-You can draw rectangles, triangles, circles, lines, and other shapes.
+Use esta ferramenta para desenhar formas no papel.
+Desenhe retângulos, triângulos, círculos, linhas e outras formas.
 
-Use `ctrl` to have the same height and width and `shift` to draw from the center.
+Pressione `ctrl` para igualar a altura e a largura e `shift` para desenhar a partir do centro.
 
 ## Configuração
 
 |           Propriedade |                    Padrão                    | Descrição                                                                                                                                                                                      |
 | --------------------: | :------------------------------------------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|           Centralizar |                     Falso                    | Draws the shape from the center instead of from the corner.                                                                                                                    |
-|             Restrição |                     Falso                    | Applies the shape's size or aspect ratio constraint while drawing.                                                                                                             |
+|           Centralizar |                     false                    | Desenha a forma a partir do centro em vez do canto.                                                                                                                            |
+|             Restrição |                     false                    | Aplica a restrição de tamanho ou proporção da forma ao desenhar.                                                                                                               |
 |               Largura |                       0                      | Raio das bordas Se definido como 0, a largura será calculada automaticamente.                                                                                                  |
 |                Altura |                       0                      | A altura fixa da área. Se definido como 0, a altura será calculada automaticamente.                                                                            |
-|   Proporção da imagem |                       0                      | O rácio de aspecto fixo da área. Se definido para 0, a proporção será calculada automaticamente. An aspect ratio is defined as width / height. |
-|    Espessura do traço |                       5                      | A largura do traço                                                                                                                                                                             |
-|       Estilo de traço |                    Sólido                    | The style of the stroke. Other styles can use dash and gap lengths.                                                                                            |
-|  Comprimento do Traço |                       1                      | The length of the dash when using a non-solid stroke style                                                                                                                                     |
-| Comprimento da lacuna |                       1                      | The length of the gap when using a non-solid stroke style                                                                                                                                      |
-|                   Cor |    Solid Color (Black)    | [Paint](../../paints/) used for the shape outline.                                                                                                                             |
-|                 Forma |                   Retângulo                  | The shape that will be drawn. Available shapes are Rectangle, Triangle, Circle and Line                                                                                        |
-|             Preencher |                  0, 0, 0, 0                  | The radius of the corners when shape is Rectangle                                                                                                                                              |
-|             Preencher | Solid Color (Transparent) | [Paint](../../paints/) used inside the shape. Not available for Line shapes.                                                                                   |
-|    Dependendo do zoom |                     Falso                    | Isto mudará a largura do traço com base no nível de zoom.                                                                                                                      |
+|   Proporção da imagem |                       0                      | O rácio de aspecto fixo da área. Se definido para 0, a proporção será calculada automaticamente. A proporção é a largura dividida pela altura. |
+|    Espessura do traço |                       5                      | A espessura do traço                                                                                                                                                                           |
+|       Estilo de traço |                    Sólido                    | Estilo do traço. Outros estilos permitem definir o comprimento dos traços e dos intervalos.                                                                    |
+|  Comprimento do Traço |                       1                      | Comprimento dos traços em uma linha descontínua                                                                                                                                                |
+| Comprimento da lacuna |                       1                      | Comprimento dos intervalos em uma linha descontínua                                                                                                                                            |
+|                   Cor |     Cor sólida (preto)    | [Tinta](../../paints/) usada no contorno da forma.                                                                                                                             |
+|                 Forma |                   Retângulo                  | Forma a desenhar. As formas disponíveis são Retângulo, Triângulo, Círculo e Linha.                                                                             |
+|             Preencher |                  0, 0, 0, 0                  | Raio dos cantos do retângulo.                                                                                                                                                  |
+|             Preencher | Cor sólida (transparente) | [Tinta](../../paints/) usada no interior da forma. Indisponível para linhas.                                                                                   |
+|    Dependendo do zoom |                     false                    | Ajusta a espessura do traço de acordo com o nível de zoom.                                                                                                                     |

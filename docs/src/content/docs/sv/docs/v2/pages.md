@@ -2,26 +2,26 @@
 title: Sidor
 ---
 
-Pages are a way to organize your notes by allowing separate infinite canvases to be contained in a single document.
+Med sidor kan du organisera dina anteckningar genom att ha flera separata oändliga ritytor i ett enda dokument.
 
 :::note
 
-Pages are **not** used to create regions on the infinite canvas. To create canvas regions, use [Areas](../areas).
+Sidor används **inte** för att avgränsa delar av den oändliga ritytan. Använd [områden](../areas) för att avgränsa delar av ritytan.
 
 :::
 
-## Open and create pages
+## Öppna och skapa sidor
 
-Open **Pages** from the Butterfly menu or the navigator. Select a page in the list to open it. The create bar offers four positions for a new page: before or after the current page, first, or last.
+Öppna **Sidor** från Butterfly-menyn eller navigatorn. Välj en sida i listan för att öppna den. När du skapar en sida kan du välja mellan fyra placeringar i verktygsraden: före eller efter den aktuella sidan, först eller sist.
 
-Each page has its own canvas. Switch between pages to keep separate parts of a note together in one Butterfly document. To mark a location _within_ a page, use a [waypoint](../waypoints/) instead.
+Varje sida har sin egen rityta. Växla mellan sidorna för att hålla samman olika delar av en anteckning i ett enda Butterfly-dokument. Använd en [vägpunkt](../waypoints/) för att markera en plats _på_ en sida.
 
-## Organize pages
+## Ordna sidor
 
-Drag a page in the list to change its order. Open a page's menu to duplicate it, select it, or delete it. You can also edit its name directly in the list. The current page cannot be deleted from its own menu.
+Dra en sida i listan för att ändra ordningen. Öppna sidans meny för att duplicera, markera eller ta bort den. Du kan också ändra namnet direkt i listan. Den aktuella sidan kan inte tas bort från sin egen meny.
 
-To create folders of pages, add a `/` in the name of a page, such as `Chapter 1/Notes`. The Pages navigator shows **Chapter 1** as a folder. Open that folder to reach **Notes**, and use the location field or up button to move between folders. Renaming a page with another slash path moves it within the page list.
+Skapa mappar för sidor genom att lägga till `/` i sidnamnet, till exempel `Kapitel 1/Anteckningar`. Sidnavigatorn visar **Kapitel 1** som en mapp. Öppna mappen för att komma till **Anteckningar** och använd platsfältet eller uppåtknappen för att växla mellan mappar. När du byter sidans namn till en annan sökväg med snedstreck flyttas den i sidlistan.
 
-For bulk operations, select a page from its menu or long press it to enter selection mode. You can then select more pages and delete the selection. The page number toggle shows internal page numbers and enables the range field for selecting pages by number.
+Om du vill arbeta med flera sidor samtidigt markerar du en sida via dess meny eller håller fingret på den för att aktivera markeringsläget. Du kan sedan markera fler sidor och ta bort de markerade sidorna. Reglaget för sidnummer visar interna sidnummer och aktiverar intervallfältet där du kan välja sidor efter nummer.
 
-If you need fixed regions for [PDF export](../exporting/#export-a-pdf) or want to restrict edits to part of a canvas, use [areas](../areas/) within a page.
+Om du behöver fasta regioner för [PDF-export](../exporting/#export-a-pdf) eller vill begränsa redigeringen till en del av ritytan använder du [områden](../areas/) på en sida.

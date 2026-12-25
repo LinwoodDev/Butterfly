@@ -10,46 +10,45 @@ title: よく寄せられる質問
 
 タイトルバーにあるインストールボタンをクリックして、Web版をインストールすることができます。その後、このアプリをオフラインで使用できます。
 
-### バタフライがBraveにロードされません
+### Brave で Butterfly が読み込まれない
 
 「指紋認証をブロックする」シールドを攻撃的に設定したユーザーは、単に「標準」または「指紋認証をブロック」に変更する必要があります。アドレスバーのシールドアイコンをクリックして設定を変更します。ブラウザを最新バージョンに更新してみてください。
 
 ## モバイル
 
-### S-Pen won't be recognized
+### Sペンが認識されない
 
 > [#270](https://github.com/LinwoodDev/Butterfly/issues/270)
 
-See [Stylus support](/docs/v2/stylus-support/) for current behavior and workarounds.
+現在の動作と回避策については[スタイラスペンのサポート](/docs/v2/stylus-support/)をご覧ください。
 
-フラッターフレームワークで提供される入力を使っています。
-This is the issue to track it: [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846).
+フラッターフレームワークで提供される入力を使っています。この問題の進捗は [flutter/flutter#42846](https://github.com/flutter/flutter/issues/42846) で確認できます。
 
-### Butterfly is slow
+### Butterfly の動作が遅い
 
-Butterfly is optimized every update, but sometimes the problem could be from your device.
+Butterfly は更新のたびに最適化していますが、お使いのデバイスが原因のこともあります。
 
-1. First, turn off your device's power saver mode.
-2. Then, set your screen refresh rate to its highest available (if supported by your device)
+1. まず、デバイスの省電力モードをオフにします。
+2. 次に、対応している場合は画面のリフレッシュレートを最大値に設定します。
 
-This allows Butterfly to refresh faster and feel more responsive.
+画面の更新が速くなり、Butterfly の操作がより滑らかになります。
 
-If these steps dont help, please dont hesitate to complain in Matrix (recommended), Discord, or in Github.
+解決しない場合は、Matrix（推奨）、Discord、GitHub のいずれかでお気軽にご報告ください。
 
-### Butterfly restarts in the background
+### バックグラウンドで Butterfly が再起動する
 
-Disable battery optimization for Butterfly.  
-Battery optimizations prevent apps from running normally in the background to save power.
+Butterfly のバッテリー最適化を無効にします。
+バッテリー最適化は、アプリのバックグラウンド動作を制限して消費電力を抑えます。
 
-Samsung, among other brands, usually put heavy battery restrictions on apps that crash frequently or overheat the device.
+Samsung などの一部のメーカーは、頻繁に停止したり端末を過熱させたりするアプリの電力使用を厳しく制限することがあります。
 
-If you dont know how to disable battery optimization for Butterfly, this website may help: [Dont kill my app!](https://dontkillmyapp.com/)
+Butterfly のバッテリー最適化を無効にする方法がわからない場合は、[Dont kill my app!](https://dontkillmyapp.com/) を参考にしてください。
 
-### iOS support
+### iOS のサポート
 
 > [#244](https://github.com/LinwoodDev/Butterfly/issues/244)
 
-Butterfly is available on iOS as preview. Click [here](https://butterfly.linwood.dev/downloads/ios) to download it. See [here](https://github.com/LinwoodDev/Butterfly/issues/244#issuecomment-1935460878) why it's not available on the App Store.
+Butterfly の iOS 版はプレビュー版として公開されています。[こちら](https://butterfly.linwood.dev/downloads/ios)からダウンロードできます。 App Store で公開していない理由は[こちら](https://github.com/LinwoodDev/Butterfly/issues/244#issuecomment-1935460878)をご覧ください。
 
 ## デスクトップ
 
@@ -57,10 +56,9 @@ Butterfly is available on iOS as preview. Click [here](https://butterfly.linwood
 
 > [#238](https://github.com/LinwoodDev/Butterfly/issues/238)
 
-See [Stylus support](/docs/v2/stylus-support/) for current behavior, settings, and issue links.
+現在の動作、設定、関連する課題へのリンクについては[スタイラスペンのサポート](/docs/v2/stylus-support/)をご覧ください。
 
-フラッターフレームワークで提供される入力を使っています。
-There are already issues to track it:
-Linux: [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
+フラッターフレームワークで提供される入力を使っています。この問題の進捗は次の課題で確認できます。
+Linux 版 [flutter/flutter#63209](https://github.com/flutter/flutter/issues/63209)
 
 これらの問題は少し古いです。ウェブバージョンは今のところ正常に動作するはずです。

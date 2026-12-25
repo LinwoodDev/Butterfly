@@ -1,27 +1,27 @@
 ---
-title: Shape tool
+title: Herramienta «Forma»
 ---
 
-Use this tool to draw shapes on the paper.
-You can draw rectangles, triangles, circles, lines, and other shapes.
+Usa esta herramienta para dibujar formas en el papel.
+Puedes dibujar rectángulos, triángulos, círculos, líneas y otras formas.
 
-Use `ctrl` to have the same height and width and `shift` to draw from the center.
+Mantén pulsada la tecla `ctrl` para igualar el ancho y la altura, y `shift` para dibujar desde el centro.
 
 ## Configuración
 
-|           Propiedad |                  Por defecto                 | Descripción                                                                                                                                                                                      |
-| ------------------: | :------------------------------------------: | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|             Centrar |                     falso                    | Draws the shape from the center instead of from the corner.                                                                                                                      |
-|         Restricción |                     falso                    | Applies the shape's size or aspect ratio constraint while drawing.                                                                                                               |
-|               Width |                       0                      | Relación de aspecto Si se establece en 0, el ancho se calculará automáticamente.                                                                                                 |
-|              Altura |                       0                      | La altura fija del área. Si se establece en 0, la altura se calculará automáticamente.                                                                           |
-| Relación de aspecto |                       0                      | El ancho fijo del área. Si se establece en 0, la relación de aspecto se calculará automáticamente. An aspect ratio is defined as width / height. |
-|     Ancho del trazo |                       5                      | El ancho del trazo                                                                                                                                                                               |
-|     Estilo de trazo |                     Solid                    | The style of the stroke. Other styles can use dash and gap lengths.                                                                                              |
-|  Longitud del guión |                       1                      | The length of the dash when using a non-solid stroke style                                                                                                                                       |
-|  Longitud del hueco |                       1                      | The length of the gap when using a non-solid stroke style                                                                                                                                        |
-|               Color |    Solid Color (Black)    | [Paint](../../paints/) used for the shape outline.                                                                                                                               |
-|               Forma |                  rectángulo                  | The shape that will be drawn. Available shapes are Rectangle, Triangle, Circle and Line                                                                                          |
-|    Radio de esquina |                  0, 0, 0, 0                  | The radius of the corners when shape is Rectangle                                                                                                                                                |
-|            Rellenar | Solid Color (Transparent) | [Paint](../../paints/) used inside the shape. Not available for Line shapes.                                                                                     |
-| Dependiente de zoom |                     falso                    | Esto cambiará el ancho del trazo basado en el nivel de acercamiento.                                                                                                             |
+|           Propiedad |                    Por defecto                   | Descripción                                                                                                                                                                                                               |
+| ------------------: | :----------------------------------------------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+|             Centrar |                       false                      | Dibuja la forma desde el centro en lugar de una esquina.                                                                                                                                                  |
+|         Restricción |                       false                      | Aplica la restricción de tamaño o proporción de la forma al dibujar.                                                                                                                                      |
+|               Ancho |                         0                        | Relación de aspecto Si se establece en 0, el ancho se calculará automáticamente.                                                                                                                          |
+|              Altura |                         0                        | La altura fija del área. Si se establece en 0, la altura se calculará automáticamente.                                                                                                    |
+| Relación de aspecto |                         0                        | El ancho fijo del área. Si se establece en 0, la relación de aspecto se calculará automáticamente. La relación de aspecto se calcula dividiendo el ancho entre la altura. |
+|     Ancho del trazo |                         5                        | El ancho del trazo                                                                                                                                                                                                        |
+|     Estilo de trazo |                      Sólido                      | Estilo del trazo. Otros estilos permiten ajustar la longitud de los guiones y los espacios.                                                                                               |
+|  Longitud del guión |                         1                        | Longitud de los guiones en los trazos discontinuos                                                                                                                                                                        |
+|  Longitud del hueco |                         1                        | Longitud de los espacios en los trazos discontinuos                                                                                                                                                                       |
+|               Color |     Color uniforme (negro)    | [Pintura](../../paints/) del contorno de la forma.                                                                                                                                                        |
+|               Forma |                    rectángulo                    | Forma que se dibujará. Puedes elegir Rectángulo, Triángulo, Círculo o Línea.                                                                                                              |
+|    Radio de esquina |                    0, 0, 0, 0                    | Radio de las esquinas del rectángulo                                                                                                                                                                                      |
+|            Rellenar | Color uniforme (transparente) | [Pintura](../../paints/) del interior de la forma. No disponible para líneas.                                                                                                             |
+| Dependiente de zoom |                       false                      | Ajusta el ancho del trazo según el nivel de zoom.                                                                                                                                                         |

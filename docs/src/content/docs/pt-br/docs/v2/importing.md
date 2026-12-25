@@ -1,26 +1,26 @@
 ---
-title: Importing
+title: Importação
 ---
 
-Butterfly can bring documents and media into an open note. Open **Add** in the document toolbar and choose an item in the **Import** section. The available entries depend on your device; the file picker can offer more formats than the quick entries shown in the catalog.
+O Butterfly permite inserir documentos e mídia em uma nota aberta. Abra **Adicionar** na barra de ferramentas do documento e escolha uma opção na seção **Importação**. As opções dependem do dispositivo. O seletor de arquivos pode oferecer mais formatos do que os atalhos do catálogo.
 
-## Choose a source
+## Escolher uma origem
 
-- **File** opens the file picker for supported documents and media. You can select multiple images and import them together.
-- **OneNote** selects a `.one` section or `.onepkg` notebook package. See the [OneNote guide](../onenote/) for export steps and conversion limits.
-- **Camera** captures an image on devices that provide a camera.
+- **Arquivo** abre o seletor de documentos e mídia compatíveis. Você pode selecionar várias imagens e importá-las juntas.
+- **OneNote** permite escolher uma seção `.one` ou um pacote de bloco de notas `.onepkg`. O [guia do OneNote](../onenote/) explica como exportar e quais são os limites da conversão.
+- **Câmera** permite tirar uma fotografia em dispositivos com câmera.
 
-The import workflow also supports Butterfly notes (`.bfly` and `.tbfly`), Xournal++ (`.xopp`), Markdown, images, SVG, and PDF. The [storage guide](../storage/#supported-file-types) explains the two Butterfly note formats.
+Também pode importar notas do Butterfly (`.bfly` e `.tbfly`), arquivos do Xournal++ (`.xopp`), Markdown, imagens, SVG e PDF. O [guia de armazenamento](../storage/#supported-file-types) explica os dois formatos de notas do Butterfly.
 
-## Place content on the canvas
+## Posicionar conteúdos na tela
 
-1. Open the note where you want the content.
-2. Choose **Add → Import**, then select a source and file.
-3. Follow the import dialog. Some formats have additional options before you confirm.
-4. Place or adjust the imported content on the canvas as needed.
+1. Abra a nota em que pretende inserir o conteúdo.
+2. Selecione **Adicionar → Importação** e escolha a origem e o arquivo.
+3. Siga as instruções da janela de importação. Alguns formatos oferecem opções adicionais antes da confirmação.
+4. Posicione ou ajuste o conteúdo importado na tela conforme necessário.
 
-For repeated imports of the same type, use the pin button beside an import entry in **Add**. The resulting toolbar tool starts that import when used on the canvas, at the position you choose. You can change its import type from the tool properties.
+Se importar arquivos do mesmo tipo com frequência, use o botão de fixar junto à entrada correspondente em **Adicionar**. A nova ferramenta na barra inicia a importação no ponto da tela que escolher. Pode alterar o tipo de importação nas propriedades da ferramenta.
 
-When selecting multiple images through **File** or an image import tool, Butterfly arranges them vertically in selection order. Place the group on the canvas in one step; each image remains separately editable afterward.
+Ao selecionar várias imagens através de **Arquivo** ou de uma ferramenta de importação de imagens, o Butterfly as coloca na vertical pela ordem de seleção. Coloque o grupo na tela de uma só vez. Depois, cada imagem pode ser editada separadamente.
 
-An imported SVG is placed as an image rather than being converted into separate editable Butterfly shapes. If you need to keep editing the original Butterfly note, import or open a `.bfly` or `.tbfly` file instead. To produce files for another app, see [Exporting](../exporting/).
+Um SVG importado é inserido como imagem única, sem converter as suas partes em formas editáveis individualmente no Butterfly. Para continuar editando a nota original do Butterfly, importe ou abra um arquivo `.bfly` ou `.tbfly`. Para criar arquivos para outro aplicativo, consulte [Exportação](../exporting/).

@@ -1,297 +1,241 @@
 ---
-title: Importing from Microsoft OneNote
+title: Microsoft OneNote’tan içe aktarma
 ---
 
 :::note
-This feature is only available in Butterfly 2.6.0-beta.1 and later.
+Bu özellik yalnızca Butterfly 2.6.0-beta.1 ve sonraki sürümlerde kullanılabilir.
 :::
 
-Butterfly can convert Microsoft OneNote sections and packaged notebooks into
-Butterfly documents.
+Butterfly, Microsoft OneNote bölümlerini ve paketlenmiş not defterlerini Butterfly belgelerine dönüştürebilir.
 
-## Supported file types
+## Desteklenen dosya türleri
 
-Butterfly supports these OneNote formats:
+Butterfly şu OneNote biçimlerini destekler:
 
-- `.one` — a single OneNote section
-- `.onepkg` — a packaged OneNote notebook containing multiple sections and
-  section groups
+- `.one` — tek bir OneNote bölümü
+- `.onepkg` — birden çok bölüm ve bölüm grubu içeren paketlenmiş bir OneNote not defteri
 
-For transferring an entire notebook, `.onepkg` is usually the most convenient
-format. Use `.one` when you only want to transfer one section.
+Not defterinin tamamını aktarmak için genellikle en uygun biçim `.onepkg` biçimidir. Yalnızca bir bölüm aktarmak istiyorsanız `.one` biçimini kullanın.
 
-Butterfly does not currently import loose `.onetoc2` files or a ZIP file
-downloaded from OneNote for the web directly.
+Butterfly şu anda tek başına bir `.onetoc2` dosyasını veya Web için OneNote’tan indirilen bir ZIP dosyasını doğrudan içe aktaramaz.
 
 :::note
-Keep the original OneNote files until you have reviewed the imported document.
-Importing is a conversion, and some OneNote features cannot be represented
-exactly in Butterfly.
+İçe aktarılan belgeyi inceleyene kadar özgün OneNote dosyalarını saklayın.
+İçe aktarma sırasında biçim dönüştürüldüğü için bazı OneNote özellikleri Butterfly’da bire bir korunamayabilir.
 :::
 
-## Exporting from the OneNote desktop app
+## OneNote masaüstü uygulamasından dışa aktarma
 
-The instructions below apply to the OneNote desktop application on Windows,
-as included with Microsoft 365 and recent desktop versions of Microsoft
-Office.
+Aşağıdaki yönergeler, Microsoft 365 ve Microsoft Office’in güncel masaüstü sürümleriyle gelen Windows için OneNote masaüstü uygulamasını kapsar.
 
-Before exporting, allow OneNote to finish synchronizing the notebook. This is
-especially important for notebooks stored in OneDrive or SharePoint.
+Dışa aktarmadan önce OneNote’un not defterini eşitlemeyi bitirmesini bekleyin. Bu adım, özellikle OneDrive veya SharePoint’te saklanan not defterleri için önemlidir.
 
-### Exporting an entire notebook
+### Not defterinin tamamını dışa aktarma
 
-1. Open the notebook in the OneNote desktop application.
-2. Select **File** in the upper-left corner.
-3. Select **Export**.
-4. Under **Export Current**, select **Notebook**.
-5. Under **Select Format**, select **OneNote Package (`*.onepkg`)**.
-6. Select **Export**.
-7. Choose a local folder and enter a name for the exported file.
-8. Select **Save**.
+1. Not defterini OneNote masaüstü uygulamasında açın.
+2. Sol üst köşeden **Dosya** seçeneğini belirleyin.
+3. **Dışa Aktar** seçeneğini belirleyin.
+4. **Geçerli Öğeyi Dışa Aktar** altında **Not Defteri** seçeneğini belirleyin.
+5. **Biçim Seç** altında **OneNote Paketi (`*.onepkg`)** seçeneğini belirleyin.
+6. **Dışa Aktar** seçeneğini belirleyin.
+7. Yerel bir klasör seçin ve dışa aktarılacak dosya için bir ad girin.
+8. **Kaydet** seçeneğini belirleyin.
 
-You can now import the resulting `.onepkg` file into Butterfly.
+Artık oluşturulan `.onepkg` dosyasını Butterfly’a aktarabilirsiniz.
 
-The package contains the notebook's sections and section groups. Butterfly
-uses this structure when naming and organizing the imported pages.
+Paket, not defterindeki bölümleri ve bölüm gruplarını içerir. Butterfly, içe aktarılan sayfaları adlandırırken ve düzenlerken bu yapıyı kullanır.
 
 :::note
-The available formats can differ between OneNote versions. If **OneNote
-Package (`*.onepkg`)** is not shown, export the sections separately as `.one`
-files using the instructions below.
+Kullanılabilir biçimler OneNote sürümüne göre değişebilir. **OneNote Paketi (`*.onepkg`)** seçeneği görünmüyorsa aşağıdaki yönergeleri izleyerek bölümleri ayrı ayrı `.one` dosyaları olarak dışa aktarın.
 :::
 
-### Exporting a single section
+### Tek bir bölümü dışa aktarma
 
-1. Open the notebook in the OneNote desktop application.
+1. Not defterini OneNote masaüstü uygulamasında açın.
 
-2. Select the section that you want to export.
+2. Dışa aktarmak istediğiniz bölümü seçin.
 
-3. Select **File**.
+3. **Dosya** seçeneğini belirleyin.
 
-4. Select **Export**.
+4. **Dışa Aktar** seçeneğini belirleyin.
 
-5. Under **Export Current**, select **Section**.
+5. **Geçerli Öğeyi Dışa Aktar** altında **Bölüm** seçeneğini belirleyin.
 
-6. Under **Select Format**, select **OneNote Section (`*.one`)**.
+6. **Biçim Seç** altında **OneNote Bölümü (`*.one`)** seçeneğini belirleyin.
 
-   Depending on your OneNote version, this option may be named
-   **OneNote 2010–2016 Section (`*.one`)**.
+   OneNote sürümünüze bağlı olarak bu seçeneğin adı **OneNote 2010–2016 Bölümü (`*.one`)** olabilir.
 
-7. Select **Export**.
+7. **Dışa Aktar** seçeneğini belirleyin.
 
-8. Choose a local folder and enter a name for the section.
+8. Yerel bir klasör seçin ve bölüm için bir ad girin.
 
-9. Select **Save**.
+9. **Kaydet** seçeneğini belirleyin.
 
-Repeat these steps for every section that you want to move to Butterfly.
+Butterfly’a taşımak istediğiniz her bölüm için bu adımları tekrarlayın.
 
-Exporting sections individually does not preserve the complete notebook
-hierarchy in one file. Each `.one` file is imported separately.
+Bölümleri ayrı ayrı dışa aktardığınızda not defterinin tüm hiyerarşisi tek bir dosyada korunmaz. Her `.one` dosyası ayrı ayrı içe aktarılır.
 
-### Do not export as PDF for a OneNote import
+### OneNote’tan içe aktarmak için PDF biçiminde dışa aktarmayın
 
-The OneNote export screen also offers formats such as PDF and XPS. These
-formats contain a rendered copy of the pages rather than their original
-OneNote structure.
+OneNote’un dışa aktarma ekranında PDF ve XPS gibi biçimler de bulunur. Bu biçimler sayfaların görünümünü korur ancak özgün OneNote yapısını saklamaz.
 
-Choose `.one` or `.onepkg` when you want Butterfly to convert editable content
-such as text, handwriting, images, tables, and attachments.
+Butterfly’ın metin, el yazısı, görsel, tablo ve ek gibi düzenlenebilir içerikleri dönüştürmesini istiyorsanız `.one` veya `.onepkg` biçimini seçin.
 
-Use PDF import only when a visual, non-editable representation of the OneNote
-pages is sufficient.
+PDF’yi yalnızca OneNote sayfalarının düzenlenemeyen görsel bir kopyası yeterliyse içe aktarın.
 
-## Alternative: downloading a notebook from OneNote for the web
+## Diğer yöntem: Web için OneNote’tan not defteri indirme
 
-Microsoft also provides a notebook download through OneNote for the web.
+Microsoft, Web için OneNote üzerinden de not defterlerini indirmenize olanak tanır.
 
-This method is currently limited to notebooks stored in a personal OneDrive
-account. It is not available for notebooks stored in a work or school
-OneDrive account or in SharePoint.
+Bu yöntem şu anda yalnızca kişisel OneDrive hesabında saklanan not defterlerinde kullanılabilir. İş veya okul OneDrive hesabında ya da SharePoint’te saklanan not defterlerinde kullanılamaz.
 
-1. Open OneNote for the web in a browser.
-2. Find the notebook in the notebook list.
-3. Right-click the notebook.
-4. Select **Export notebook**.
-5. Confirm the export.
-6. Wait for the notebook to be downloaded.
-7. Extract the downloaded ZIP archive.
+1. Tarayıcıda Web için OneNote’u açın.
+2. Not defterleri listesinde istediğiniz not defterini bulun.
+3. Not defterine sağ tıklayın.
+4. **Not defterini dışa aktar** seçeneğini belirleyin.
+5. Dışa aktarmayı onaylayın.
+6. Not defterinin indirilmesini bekleyin.
+7. İndirdiğiniz ZIP arşivini ayıklayın.
 
-The extracted notebook usually contains individual `.one` section files and
-an `.onetoc2` table-of-contents file.
+Ayıklanan not defterinde genellikle her bölüm için ayrı bir `.one` dosyası ve bir `.onetoc2` içindekiler dosyası bulunur.
 
-Butterfly cannot currently import the downloaded ZIP archive or the
-`.onetoc2` file directly. Import the contained `.one` section files one at a
-time.
+Butterfly şu anda indirilen ZIP arşivini veya `.onetoc2` dosyasını doğrudan içe aktaramaz. Arşivdeki `.one` bölüm dosyalarını tek tek içe aktarın.
 
-For a complete notebook import that preserves more of its hierarchy, prefer a
-`.onepkg` export from the Windows desktop application when that option is
-available.
+Not defterinin tamamını içe aktarırken hiyerarşisini olabildiğince korumak için varsa Windows masaüstü uygulamasındaki `.onepkg` biçiminde dışa aktarma seçeneğini kullanın.
 
-## Importing the file into Butterfly
+## Dosyayı Butterfly’a aktarma
 
-1. Open Butterfly.
-2. Open an existing Butterfly document or create a new one.
-3. Open the **Add** dialog.
-4. Select **OneNote**.
-5. Choose the exported `.one` or `.onepkg` file.
-6. Wait while Butterfly reads and converts the file.
-7. Complete any dialogs concerning embedded XPS printouts.
-8. Review the imported pages.
+1. Butterfly’ı açın.
+2. Mevcut bir Butterfly belgesini açın veya yeni bir belge oluşturun.
+3. **Ekle** iletişim kutusunu açın.
+4. **OneNote** seçeneğini belirleyin.
+5. Dışa aktardığınız `.one` veya `.onepkg` dosyasını seçin.
+6. Butterfly’ın dosyayı okuyup dönüştürmesini bekleyin.
+7. Gömülü XPS çıktılarıyla ilgili iletişim kutuları açılırsa yönergeleri izleyin.
+8. İçe aktarılan sayfaları inceleyin.
 
-A `.one` file imports one section. A `.onepkg` file can contain multiple
-sections and section groups.
+Bir `.one` dosyasından tek bir bölüm içe aktarılır. Bir `.onepkg` dosyası birden fazla bölüm ve bölüm grubu içerebilir.
 
-Butterfly creates a page for each supported OneNote page and attempts to
-preserve supported content, including:
+Butterfly, desteklenen her OneNote sayfası için bir sayfa oluşturur ve aşağıdakiler dâhil olmak üzere desteklediği içerikleri korumaya çalışır:
 
-- Text and basic rich-text formatting
-- Handwriting and ink strokes
-- Images
-- Tables
-- Attached files
-- Printed document pages, when their XPS data can be converted to PDF
+- Metin ve temel zengin metin biçimlendirmesi
+- El yazısı ve kalem çizgileri
+- Görseller
+- Tablolar
+- Ekli dosyalar
+- XPS verileri PDF’ye dönüştürülebilen belge çıktılarının sayfaları
 
-Section and section-group names are used as part of the imported Butterfly
-page paths.
+Bölüm ve bölüm grubu adları, Butterfly’a aktarılan sayfaların yollarında kullanılır.
 
-## Import limitations
+## İçe aktarma sınırlamaları
 
-OneNote and Butterfly use different document models. The importer therefore
-cannot guarantee a pixel-perfect or fully editable copy of every page.
+OneNote ve Butterfly farklı belge modelleri kullanır. Bu nedenle her sayfanın görünümü bire bir korunamayabilir veya bazı öğeler düzenlenemeyebilir.
 
-After importing, check in particular:
+İçe aktardıktan sonra özellikle şunları kontrol edin:
 
-- Text positioning and wrapping
-- Fonts that are not installed on the current device
-- Complex formatting
-- Tables and nested content
-- Equations and uncommon OneNote objects
-- Embedded files
-- Page backgrounds
-- Printed documents
-- Internal links between OneNote pages
-- Password-protected or encrypted sections
+- Metnin konumu ve satırlara nasıl bölündüğü
+- Kullandığınız cihazda yüklü olmayan yazı tipleri
+- Karmaşık biçimlendirme
+- Tablolar ve iç içe geçmiş içerikler
+- Denklemler ve nadiren kullanılan OneNote nesneleri
+- Gömülü dosyalar
+- Sayfa arka planları
+- Yazdırılmış belgeler
+- OneNote sayfaları arasındaki iç bağlantılar
+- Parolayla korunan veya şifrelenen bölümler
 
-Unsupported or unknown OneNote objects may be omitted. Parser warnings may
-also be stored with the imported document or page.
+Desteklenmeyen veya tanınmayan OneNote nesneleri atlanabilir. Ayrıştırma sırasında oluşan uyarılar da içe aktarılan belge veya sayfayla birlikte kaydedilebilir.
 
-For large notebooks, importing can take some time. Notebooks containing many
-images, attachments, or printed documents also require more memory and disk
-space.
+Büyük not defterlerini içe aktarmak biraz zaman alabilir. Çok sayıda görsel, ek veya belge çıktısı içeren not defterleri daha fazla bellek ve disk alanı da gerektirir.
 
-## Printed documents and XPS files
+## Belge çıktıları ve XPS dosyaları
 
-OneNote may store inserted file printouts as XPS files. Butterfly displays
-these printouts as PDF elements, so the XPS data must first be converted to
-PDF.
+OneNote, eklenen dosya çıktılarını XPS dosyaları olarak saklayabilir. Butterfly bu çıktıları PDF öğeleri olarak gösterdiği için önce XPS verilerinin PDF’ye dönüştürülmesi gerekir.
 
-### Automatic conversion
+### Otomatik dönüştürme
 
-On native desktop platforms, Butterfly first tries to run the following
-command:
+Butterfly’ın yerel masaüstü uygulaması önce şu komutu çalıştırmayı dener:
 
 ```text
 xpstopdf
 ```
 
-Automatic conversion only works when `xpstopdf` is installed and available
-through the system's `PATH`.
+Otomatik dönüştürmenin çalışması için `xpstopdf` yüklü olmalı ve sistemin `PATH` değişkeni aracılığıyla erişilebilir olmalıdır.
 
-When the command is missing or conversion fails, Butterfly opens the manual
-conversion workflow.
+Komut bulunamazsa veya dönüştürme başarısız olursa Butterfly elle dönüştürme adımlarını gösterir.
 
-Automatic XPS conversion is unavailable in the web version of Butterfly.
+Butterfly’ın web sürümünde otomatik XPS dönüştürme kullanılamaz.
 
-### Manual conversion
+### Elle dönüştürme
 
-When Butterfly asks you to convert an XPS printout manually:
+Butterfly bir XPS çıktısını elle dönüştürmenizi istediğinde şu adımları izleyin:
 
-1. Select **Convert manually**.
-2. Select **Export XPS**.
-3. Save the exported `.xps` file somewhere you can find it.
-4. Convert the XPS file to PDF using an external application.
-5. Return to Butterfly.
-6. Select **Select converted PDF**.
-7. Select the corresponding PDF file.
+1. **Elle dönüştür** seçeneğini belirleyin.
+2. **XPS’yi dışa aktar** seçeneğini belirleyin.
+3. Dışa aktardığınız `.xps` dosyasını kolayca bulabileceğiniz bir yere kaydedin.
+4. Başka bir uygulamayla XPS dosyasını PDF’ye dönüştürün.
+5. Butterfly’a dönün.
+6. **Dönüştürülen PDF’yi seç** düğmesine basın.
+7. İlgili PDF dosyasını seçin.
 
-Butterfly verifies that the selected file appears to be a valid PDF before
-continuing the import.
+Butterfly, içe aktarmaya devam etmeden önce seçtiğiniz dosyanın geçerli bir PDF olup olmadığını kontrol eder.
 
-Canceling the file picker returns to the conversion dialog and does not cancel
-the complete OneNote import.
+Dosya seçimini iptal ederseniz dönüştürme iletişim kutusuna dönersiniz. OneNote’tan içe aktarma işleminin tamamı iptal edilmez.
 
-You can also choose:
+Şu seçenekleri de kullanabilirsiniz:
 
-- **Skip this file** — omit only the current printout
-- **Skip all XPS files** — omit all remaining XPS printouts while importing
-  the rest of the notebook
-- **Export XPS again** — save another copy of the current XPS file
+- **Bu dosyayı atla** — Yalnızca geçerli çıktıyı atlar.
+- **Tüm XPS dosyalarını atla** — Kalan tüm XPS çıktılarını atlar ve not defterinin geri kalanını içe aktarır.
+- **XPS’yi yeniden dışa aktar** — Geçerli XPS dosyasının bir kopyasını daha kaydeder.
 
-Skipping an XPS printout does not skip the OneNote page or cancel the remaining
-notebook import. Only the affected printed document is omitted.
+Bir XPS çıktısını atladığınızda OneNote sayfası atlanmaz ve not defterinin geri kalanını içe aktarma işlemi devam eder. Yalnızca ilgili belge çıktısı atlanır.
 
-:::caution[MuPDF and OneNote XPS files]
-MuPDF cannot handle the XPS files produced or embedded by OneNote correctly.
+:::caution[MuPDF ve OneNote XPS dosyaları]
+MuPDF, OneNote tarafından oluşturulan veya gömülen XPS dosyalarını doğru işleyemez.
 
-Do not use MuPDF-based tools, including `mutool`, to convert these files.
-Use a different XPS-to-PDF converter.
+Bu dosyaları dönüştürmek için `mutool` dâhil MuPDF tabanlı araçları kullanmayın.
+XPS’yi PDF’ye dönüştürmek için başka bir araç kullanın.
 :::
 
-When several OneNote printout pages refer to the same XPS document, Butterfly
-reuses the converted PDF instead of asking for the same conversion repeatedly.
+Birden fazla OneNote çıktı sayfası aynı XPS belgesine başvuruyorsa Butterfly, aynı dönüştürme işlemini tekrar istemek yerine dönüştürülen PDF’yi yeniden kullanır.
 
-## Troubleshooting
+## Sorun giderme
 
-### The OneNote option is missing in Butterfly
+### Butterfly’da OneNote seçeneği yok
 
-Make sure you are using a Butterfly version that includes OneNote import
-support. The importer accepts files ending in `.one` and `.onepkg`.
+Kullandığınız Butterfly sürümünün OneNote’tan içe aktarmayı desteklediğinden emin olun. İçe aktarma aracı `.one` ve `.onepkg` uzantılı dosyaları kabul eder.
 
-### OneNote does not offer a `.onepkg` format
+### OneNote’ta `.onepkg` biçimi yok
 
-The available export formats depend on the OneNote edition and account
-configuration.
+Kullanılabilir dışa aktarma biçimleri OneNote sürümüne ve hesap yapılandırmasına bağlıdır.
 
-Export each section as a `.one` file instead. For personal OneDrive notebooks,
-you can also download the notebook through OneNote for the web, extract the
-archive, and import its `.one` files separately.
+Bunun yerine her bölümü bir `.one` dosyası olarak dışa aktarın. Kişisel OneDrive not defterlerini Web için OneNote’tan da indirebilir, arşivi ayıklayabilir ve `.one` dosyalarını ayrı ayrı içe aktarabilirsiniz.
 
-### Butterfly asks for `xpstopdf`
+### Butterfly `xpstopdf` istiyor
 
-The notebook contains one or more printed documents stored as XPS.
+Not defteri, XPS biçiminde saklanan bir veya daha fazla belge çıktısı içeriyor.
 
-Install `xpstopdf` and ensure that it is available through `PATH`, or use the
-manual conversion workflow.
+`xpstopdf` aracını yükleyip `PATH` üzerinden erişilebilir olduğundan emin olun veya elle dönüştürme adımlarını izleyin.
 
-### The converted PDF is rejected
+### Dönüştürülen PDF kabul edilmiyor
 
-Make sure you selected the actual converted PDF rather than the original XPS
-file or a renamed file.
+Özgün XPS dosyasını veya yalnızca adı değiştirilmiş bir dosyayı değil, dönüştürme sonucunda elde ettiğiniz PDF’yi seçtiğinizden emin olun.
 
-Changing a filename from `.xps` to `.pdf` does not convert the document.
+Dosyanın uzantısını `.xps` yerine `.pdf` yapmak belgeyi dönüştürmez.
 
-### A printout is missing after import
+### İçe aktardıktan sonra bir çıktı eksik
 
-The XPS conversion may have failed or the file may have been skipped. Import
-the notebook again and provide a converted PDF when Butterfly displays the
-conversion dialog.
+XPS dönüştürme işlemi başarısız olmuş veya dosya atlanmış olabilir. Not defterini yeniden içe aktarın ve Butterfly dönüştürme iletişim kutusunu gösterdiğinde dönüştürülen PDF’yi seçin.
 
-### Some content is missing or formatted differently
+### Bazı içerikler eksik veya farklı biçimlendirilmiş
 
-The object may not yet be supported by the OneNote parser or by Butterfly's
-document model. Keep the original OneNote notebook and compare it with the
-imported result.
+OneNote ayrıştırıcısı veya Butterfly’ın belge modeli ilgili nesneyi henüz desteklemiyor olabilir. Özgün OneNote not defterini saklayın ve içe aktarılan sonuçla karşılaştırın.
 
 ## Teşekkürler
 
-Butterfly's OneNote import uses Dart and Flutter bindings based on
-[onenote.rs](https://github.com/msiemens/onenote.rs), an open-source Microsoft
-OneNote file parser implemented in Rust.
+Butterfly, OneNote’tan içe aktarma için Rust ile yazılmış açık kaynaklı Microsoft OneNote dosya ayrıştırıcısı [onenote.rs](https://github.com/msiemens/onenote.rs) tabanlı Dart ve Flutter bağlamalarını kullanır.
 
-Special thanks to Matthias Siemens and all contributors to `onenote.rs` for
-their work on understanding and implementing the OneNote file formats.
-Without their project, native OneNote file import in Butterfly would not be
-possible.
+OneNote dosya biçimlerini çözümleyip bu biçimlere destek ekleyen Matthias Siemens’e ve `onenote.rs` projesine katkıda bulunan herkese özellikle teşekkür ederiz.
+Bu proje olmadan Butterfly’da OneNote dosyalarını doğrudan içe aktarmak mümkün olmazdı.
 
-`onenote.rs` is an independent open-source project and is not affiliated with
-or endorsed by Microsoft.
+`onenote.rs` bağımsız, açık kaynaklı bir projedir. Microsoft ile bağlantısı yoktur ve Microsoft tarafından onaylanmamıştır.

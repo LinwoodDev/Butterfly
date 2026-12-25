@@ -1,74 +1,80 @@
 ---
-title: Label tool
+title: लेबल टूल
 ---
 
-With this tool you can add text, Markdown, or mathematical formulas into the infinite canvas.
+इस टूल से आप अनंत कैनवस पर टेक्स्ट, Markdown या गणित के सूत्र जोड़ सकते हैं।
 
-## Modes
+## मोड
 
-The label tool can be used in different modes:
+लेबल टूल को अलग-अलग मोड में इस्तेमाल किया जा सकता है:
 
-|      Mode | विवरण                                           |
-| --------: | :---------------------------------------------- |
-|   टेक्स्ट | Adds plain text labels.         |
-| मार्कडाउन | Adds formatted Markdown labels. |
+|       मोड | विवरण                                     |
+| --------: | :---------------------------------------- |
+|   टेक्स्ट | रिच टेक्स्ट लेबल जोड़ता है।               |
+| मार्कडाउन | फ़ॉर्मैट किए हुए Markdown लेबल जोड़ता है। |
 
-## Mathematics
+## शॉर्टकट
 
-You can write mathematical formulas instead of drawing them by using the text label tool.
+बोल्ड के लिए `Ctrl+B`, इटैलिक के लिए `Ctrl+I` और स्ट्राइकथ्रू के लिए `Ctrl+Shift+X` इस्तेमाल करें।
+टेक्स्ट मोड में अंडरलाइन के लिए `Ctrl+U` इस्तेमाल करें। संरेखण, Markdown और कुंजियों का संयोजन बदलने का तरीका जानने के लिए
+[लेबल शॉर्टकट](../../shortcuts/#editing-a-label) देखें।
 
-The text label tool supports **LaTeX** for defining mathematical formulas.
+## गणित
 
-## What is LaTeX?
+टेक्स्ट लेबल टूल से आप गणित के सूत्रों को चित्र की तरह बनाने के बजाय टाइप कर सकते हैं।
 
-LaTeX is a markup language that has many features. You can use it to **write** mathematical formulas in Butterfly.
+टेक्स्ट लेबल टूल गणित के सूत्र लिखने के लिए **LaTeX** का समर्थन करता है।
 
-### Why should I write math equations when I can draw them?
+## LaTeX क्या है?
 
-It is up to you, but sometimes a properly formatted mathematical expression is preferred over handwriting.
+LaTeX कई सुविधाओं वाली मार्कअप भाषा है। इससे आप Butterfly में गणित के सूत्र **लिख** सकते हैं।
 
-## How do I apply LaTeX?
+### जब समीकरण बना सकता हूँ तो उन्हें टाइप क्यों करूँ?
 
-To apply LaTeX to the text you have written, select the text and then press the math symbol in the toolbar.
+चुनाव आपका है, लेकिन कभी-कभी हाथ से लिखे सूत्र की जगह सही ढंग से फ़ॉर्मैट किया हुआ सूत्र ज़्यादा उपयुक्त होता है।
 
-You need to follow LaTeX syntax for this to work.
+## LaTeX कैसे लागू करूँ?
 
-## LaTeX syntax
+अपने लिखे हुए टेक्स्ट पर LaTeX लागू करने के लिए टेक्स्ट चुनें और फिर टूलबार में गणित का चिह्न दबाएँ।
 
-To start using LaTeX, you need to know its syntax.
+इसके काम करने के लिए आपको LaTeX के वाक्यविन्यास का पालन करना होगा।
 
-A backslash (`\`) must precede any LaTeX command to indicate it is a command.
+## LaTeX सिंटैक्स
 
-An example command is `\int_{7}^{6}`, which is used to show the integral symbol:
+LaTeX इस्तेमाल करना शुरू करने के लिए आपको इसका वाक्यविन्यास जानना होगा।
+
+हर LaTeX कमांड से पहले बैकस्लैश (`\`) लगाना ज़रूरी है। इससे पता चलता है कि यह एक कमांड है।
+
+उदाहरण के लिए `\int_{7}^{6}` कमांड से समाकलन का चिह्न दिखता है:
 
 $$
 \int_{7}^{6}
 $$
 
-### Useful commands
+### उपयोगी कमांड
 
-| Command                                      | विवरण                                                                            | Example                                                             | Example command                           |
-| -------------------------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ----------------------------------------- |
-| `\sqrt[n]{arg}`                             | Square root symbol, or nth root                                                  | $\sqrt[3]{x+1}$ | `\sqrt[3]{x+1}`                          |
-| `\frac{num}{den}`                           | Fraction with numerator and denominator                                          | $\frac{a+1}{b-1}$                                                   | `\frac{a+1}{b-1}`                        |
-| `\stackrel{a}{b}`                           | Places something (`a`) above another (`b`) | $\stackrel{!}{=}$                                                   | `\stackrel{!}{=}`                        |
-| `\left<delimiter>` and `\right<delimiter>` | Scaling delimiters. `\left` must be paired with a `\right`     | $\left( \frac{x}{2} \right)$                     | `\left( \frac{x}{2} \right)`           |
-| `\sum_{lower}^{upper}`                      | Summation symbol with limits                                                     | $\sum_{i=1}^{n} i$                             | `\sum_{i=1}^{n} i`                       |
-| `\mid`                                      | Vertical bar as relation, such as “divides” or conditional                       | $a\mid b$                                                           | `a\mid b`                                |
-| `\prod_{lower}^{upper}`                     | Product symbol with limits                                                       | $\prod_{k=1}^{m} k$                            | `\prod_{k=1}^{m} k`                      |
-| `\int_{a}^{b}`                              | Integral with limits                                                             | $\int_{0}^{1} x^2\,dx$                        | `\int_{0}^{1} x^2\,dx`                  |
-| `\langle` and `\rangle`                    | Angle brackets for inner products or tuples                                      | $\langle v,w\rangle$                                                | `\langle v,w\rangle`                    |
-| `\in` and `\notin`                         | Set membership or not membership                                                 | $x\in A$, $y\notin B$                                               | `x\in A`, `y\notin B`                   |
-| `\forall` and `\exists`                    | Universal or existential quantifiers                                             | $\forall x\in\mathbb{R},\ \exists y$                                | `\forall x\in\mathbb{R},\ \exists y` |
-| `\to`                                       | Right arrow for functions or limits                                              | $f:A\to B$, $x_n\to x$         | `f:A\to B`, `x_n\to x`                  |
+| कमांड                                       | विवरण                                                                             | उदाहरण                                                              | कमांड का उदाहरण                           |
+| ------------------------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ----------------------------------------- |
+| `\sqrt[n]{arg}`                            | वर्गमूल का चिह्न या nवाँ मूल                                                      | $\sqrt[3]{x+1}$ | `\sqrt[3]{x+1}`                          |
+| `\frac{num}{den}`                          | अंश और हर वाली भिन्न                                                              | $\frac{a+1}{b-1}$                                                   | `\frac{a+1}{b-1}`                        |
+| `\stackrel{a}{b}`                          | एक चीज़ (`a`) को दूसरी (`b`) के ऊपर रखता है | $\stackrel{!}{=}$                                                   | `\stackrel{!}{=}`                        |
+| `\left<delimiter>` और `\right<delimiter>` | आकार के अनुसार बदलने वाले सीमाचिह्न। `\left` के साथ `\right` ज़रूरी है          | $\left( \frac{x}{2} \right)$                     | `\left( \frac{x}{2} \right)`           |
+| `\sum_{lower}^{upper}`                     | सीमाओं सहित योग का चिह्न                                                          | $\sum_{i=1}^{n} i$                             | `\sum_{i=1}^{n} i`                       |
+| `\mid`                                     | संबंध दर्शाने वाली खड़ी रेखा, जैसे “विभाजित करता है” या कोई शर्त                  | $a\mid b$                                                           | `a\mid b`                                |
+| `\prod_{lower}^{upper}`                    | सीमाओं सहित गुणनफल का चिह्न                                                       | $\prod_{k=1}^{m} k$                            | `\prod_{k=1}^{m} k`                      |
+| `\int_{a}^{b}`                             | सीमाओं सहित समाकलन                                                                | $\int_{0}^{1} x^2\,dx$                        | `\int_{0}^{1} x^2\,dx`                  |
+| `\langle` और `\rangle`                    | आंतरिक गुणनफल या टपल के लिए कोणीय कोष्ठक                                          | $\langle v,w\rangle$                                                | `\langle v,w\rangle`                    |
+| `\in` और `\notin`                         | किसी समुच्चय का सदस्य होना या न होना                                              | $x\in A$, $y\notin B$                                               | `x\in A`, `y\notin B`                   |
+| `\forall` और `\exists`                    | सार्वत्रिक या अस्तित्वसूचक परिमाणक                                                | $\forall x\in\mathbb{R},\ \exists y$                                | `\forall x\in\mathbb{R},\ \exists y` |
+| `\to`                                      | फलन या सीमा के लिए दाईं ओर का तीर                                                 | $f:A\to B$, $x_n\to x$         | `f:A\to B`, `x_n\to x`                  |
 
-## Configuration
+## सेटिंग्स
 
-|       Property |  Default | विवरण                                                                                  |
-| -------------: | :------: | :------------------------------------------------------------------------------------- |
-|           Mode |  टेक्स्ट | The label mode. Available modes are Text and Markdown. |
-|       अग्रभूमि |   Black  | The text color.                                                        |
-|         अल्फ़ा |    255   | Opacity of the foreground color.                                       |
-|          स्केल |     2    | The scale of the label.                                                |
-| ज़ूम पर निर्भर |   false  | Changes the label size based on the zoom level.                        |
-|    Style sheet | कोई नहीं | The style sheet used for the label.                                    |
+|            गुण | डिफ़ॉल्ट | विवरण                                            |
+| -------------: | :------: | :----------------------------------------------- |
+|            मोड |  टेक्स्ट | लेबल का मोड। टेक्स्ट और Markdown मोड उपलब्ध हैं। |
+|       अग्रभूमि |   काला   | टेक्स्ट का रंग।                                  |
+|         अल्फ़ा |    255   | अग्रभूमि के रंग की अपारदर्शिता।                  |
+|          स्केल |     2    | लेबल का स्केल।                                   |
+| ज़ूम पर निर्भर |   false  | ज़ूम के स्तर के अनुसार लेबल का आकार बदलता है।    |
+|     स्टाइल शीट | कोई नहीं | लेबल के लिए इस्तेमाल की गई स्टाइल शीट।           |

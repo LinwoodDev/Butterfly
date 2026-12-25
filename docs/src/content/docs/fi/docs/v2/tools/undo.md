@@ -1,13 +1,13 @@
 ---
-title: Undo tool
+title: Kumoa
 ---
 
-:::note[⚡ Action tool]
+:::note[⚡ Toimintotyökalu]
 
-This is a special action tool.
-It can't be selected and will run the action immediately when you click on it.
+Tämä työkalu suorittaa erityistoiminnon.
+Työkalua ei voi valita. Toiminto suoritetaan heti, kun napsautat sitä.
 
 :::
 
-When clicking on this tool you can undo your last action.
-See the [redo tool](../redo) for redoing your last action.
+Napsauta työkalua, niin viimeisin toiminto kumotaan.
+Katso kumotun toiminnon palautusohjeet kohdasta [Tee uudelleen](../redo).

@@ -1,11 +1,11 @@
 ---
-title: Spacer tool
+title: Avståndsverktyg
 ---
 
-With this tool you can add space between elements by dragging where you want to add space. Note that [Areas](../../areas) are not affected by this tool. Only their content is.
+Med det här verktyget kan du skapa mellanrum mellan element genom att dra där du vill lägga till utrymme. Observera att verktyget inte påverkar [områden](../../areas). Det påverkar bara innehållet i dem.
 
 ## Konfiguration
 
-| Egenskap | Standard    | Beskrivning                                                                    |
-| -------- | ----------- | ------------------------------------------------------------------------------ |
-| Riktning | Horisontell | Choose whether the tool adds space horizontally or vertically. |
+| Egenskap | Standard    | Beskrivning                                                                     |
+| -------- | ----------- | ------------------------------------------------------------------------------- |
+| Riktning | Horisontell | Välj om verktyget ska lägga till utrymme vågrätt eller lodrätt. |

@@ -1,22 +1,23 @@
 ---
-title: Construire nocturnă
+title: Versiuni nightly
 ---
 
 :::warning
 
-Nu utilizaţi versiunea nocturnă a Butterfly pentru producţie.
+Nu folosi versiunea nightly a Butterfly în producție.
 
 :::
 
-Construcțiile nocturne sunt concepute pentru a vă oferi opțiunea de a testa cea mai recentă versiune și de a obține cele mai noi funcționalități și de a da feedback.
+Versiunile nightly îți permit să testezi cea mai recentă versiune, să încerci funcțiile noi
+și să ne spui ce părere ai.
 
-## Obțineți versiunile
+## Descarcă versiunile
 
-Mergeți la paginile de descărcare ale platformei dvs.
-Toate construcțiile nocturne sunt publicate și ca versiune pre-lansată pe github.
+Accesează paginile de descărcare pentru platforma ta.
+Toate versiunile nightly sunt publicate pe GitHub și ca versiuni preliminare.
 
 ## Experimente
 
 Experimentele sunt caracteristici care nu sunt încă gata pentru producție.
-În mod implicit acestea sunt dezactivate. You can enable them in the settings under `Experiments`.
-Această filă este vizibilă doar în versiunea nocturnă.
+În mod implicit acestea sunt dezactivate. Le puteți activa din secțiunea `Experimente` a setărilor.
+Această filă apare doar în versiunea nightly.

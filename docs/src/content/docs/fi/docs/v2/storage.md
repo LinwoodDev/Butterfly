@@ -3,75 +3,75 @@ title: Tallennustila
 sidebar_position: 2
 ---
 
-There are multiple ways of storing notes in Butterfly.
-Either by using your device storage, or by using the cloud storage (WebDAV).
+Butterflyssa voi tallentaa muistiinpanoja monella tavalla.
+Voit käyttää laitteen tallennustilaa tai pilvitallennusta (WebDAV).
 
-## Data directory {#data-directory}
+## Datakansio {#data-directory}
 
-The data directory is the directory where documents, templates, and packs are stored.
-On desktop you can find it in `~/Documents/Linwood/Butterfly`.
-Mobiilissa se on muodossa `getExternalFilesDir(null)/Linwood/Butterfly`.
-You can also change it under [Settings → Data](../settings/#data-and-connections).
+Datakansioon tallennetaan asiakirjat, mallit ja paketit.
+Tietokoneella se sijaitsee polussa `~/Documents/Linwood/Butterfly`.
+Mobiililaitteella se on polussa `getExternalFilesDir(null)/Linwood/Butterfly`.
+Voit muuttaa sitä myös kohdassa [Asetukset → Tiedot](../settings/#data-and-connections).
 
-Tästä hakemistosta löydät kansion `Dokumentit`, `Templates` ja `Packs`.
+Tässä hakemistossa ovat kansiot `Documents`, `Templates` ja `Packs`.
 
-Changing **Settings → Data → Data directory** moves the existing application data
-to the new directory. To browse additional folders while keeping this directory,
-add local connections instead.
+Kun muutat asetusta **Asetukset → Tiedot → Datakansio**, nykyiset sovellustiedot siirtyvät
+uuteen hakemistoon. Jos haluat säilyttää nykyisen hakemiston ja selata muita kansioita,
+lisää paikallisia yhteyksiä.
 
-## Local connections {#local}
+## Paikalliset yhteydet {#local}
 
-On native platforms, open **Settings → Connections → Add connection → Local**.
-Choose a name and a base directory, then select **Create**. Add a connection for
-each storage location you want to browse. Use **Sources** in the file view to
-switch between the default storage and your connections. You can also choose a
-default connection in Settings.
+Avaa laitteelle asennetussa sovelluksessa **Asetukset → Yhteydet → Lisää yhteys → Paikallinen**.
+Valitse nimi ja perushakemisto ja valitse sitten **Luo**. Lisää yhteys
+jokaiselle tallennuspaikalle, jota haluat selata. Tiedostonäkymän **Lähteet**-valinnalla voit
+vaihtaa oletustallennustilan ja yhteyksiesi välillä. Voit myös valita
+oletusyhteyden asetuksissa.
 
-By default, a connection with base directory `/mnt/data/notes` stores notes in
-`/mnt/data/notes/Documents`, templates in `/mnt/data/notes/Templates`, and packs
-in `/mnt/data/notes/Packs`. Open **Advanced** to change these directories:
+Jos yhteyden perushakemisto on `/mnt/data/notes`, sen oletushakemistot ovat
+muistiinpanoille `/mnt/data/notes/Documents`, malleille `/mnt/data/notes/Templates` ja paketeille
+`/mnt/data/notes/Packs`. Vaihda hakemistoja avaamalla **Lisäasetukset**:
 
-| Asiakirjojen hakemisto                                | Where notes are stored                 |
-| ----------------------------------------------------- | -------------------------------------- |
-| Empty                                                 | Documents disabled for this connection |
-| `Documents` (default)              | `/mnt/data/notes/Documents`            |
-| `myfolder`                                            | `/mnt/data/notes/myfolder`             |
-| `.`                                                   | `/mnt/data/notes` directly             |
-| `/mnt/other/notes` (absolute path) | `/mnt/other/notes`                     |
+| Asiakirjojen hakemisto                                      | Muistiinpanojen tallennuspaikka                |
+| ----------------------------------------------------------- | ---------------------------------------------- |
+| Tyhjä                                                       | Asiakirjat eivät ole käytössä tässä yhteydessä |
+| `Documents` (Oletusarvo)                 | `/mnt/data/notes/Documents`                    |
+| `myfolder`                                                  | `/mnt/data/notes/myfolder`                     |
+| `.`                                                         | Suoraan hakemistoon `/mnt/data/notes`          |
+| `/mnt/other/notes` (absoluuttinen polku) | `/mnt/other/notes`                             |
 
-The same rules apply to the Templates and Packs directory fields. An empty field
-disables that directory type for this connection, without creating a replacement
-folder. Use `.` to store files directly in the base folder.
-If you leave the base directory empty, every enabled directory must be an absolute path.
-Choosing a directory adds access to that folder; it does not import or move its
-existing files. Existing connections keep their configured directory layout.
+Samat säännöt koskevat mallien ja pakettien hakemistokenttiä. Tyhjä kenttä poistaa kyseisen hakemistotyypin käytöstä tältä yhteydeltä
+luomatta korvaavaa
+kansiota. Käytä arvoa `.`, jos haluat tallentaa tiedostot suoraan peruskansioon.
+Jos jätät perushakemiston tyhjäksi, jokaiselle käytössä olevalle hakemistolle on annettava absoluuttinen polku.
+Hakemiston valitseminen antaa pääsyn kansioon. Sen sisältämiä tiedostoja
+ei tuoda eikä siirretä. Aiemmat yhteydet säilyttävät määritetyn hakemistorakenteensa.
 
-Paths **inside the file view** are relative to the selected source's Documents
-directory. For example, `/myfolder/note.bfly` inside a connection whose Documents
-directory is `/mnt/data/notes` means `/mnt/data/notes/myfolder/note.bfly` on disk.
-Do not enter the full device path in the file view or a template's note directory.
-Enter device paths in the connection's directory settings instead.
+Polut **tiedostonäkymässä** ovat suhteessa valitun lähteen
+Documents-hakemistoon. Esimerkiksi `/myfolder/note.bfly` yhteydessä, jonka Documents-hakemisto
+on `/mnt/data/notes`, tarkoittaa levyllä polkua `/mnt/data/notes/myfolder/note.bfly`.
+Älä anna laitteen koko polkua tiedostonäkymässä tai mallin muistiinpanohakemistossa.
+Anna laitepolut yhteyden hakemistoasetuksissa.
 
-### Opening and removing connections
+### Yhteyksien avaaminen ja poistaminen
 
-A note opened from a connection displays `@connection_name` after its path to
-identify the source. A `.bfly` or `.tbfly` note opened from your device's file
-manager uses its device path and saves back to that file. It does not need a
-connection name. Importing other formats creates a new Butterfly note when saved.
+Yhteydestä avatun muistiinpanon polun perässä näkyy `@connection_name`,
+josta tunnistat lähteen. Kun avaat `.bfly`- tai `.tbfly`-muistiinpanon laitteen tiedostonhallinnasta,
+se käyttää laitteen polkua ja tallentuu samaan tiedostoon. Yhteyden nimeä
+ei tarvita. Kun tuot muita tiedostomuotoja, tallennus luo uuden Butterfly-muistiinpanon.
 
-Removing a connection only removes its configuration from Butterfly. It does not
-delete or move notes, templates, or packs in the connected directories. Add the
-connection again to browse them. An open document whose connection was removed
-cannot save to that connection; reconnect it or export the note to another folder.
+Yhteyden poistaminen poistaa Butterflysta vain yhteyden asetukset. Yhdistettyjen hakemistojen muistiinpanoja, malleja tai paketteja
+ei poisteta eikä siirretä. Voit selata niitä
+lisäämällä yhteyden uudelleen. Jos avoimen asiakirjan yhteys poistettiin, sitä ei voi tallentaa kyseiseen yhteyteen.
+Muodosta yhteys uudelleen tai vie muistiinpano toiseen kansioon.
 
 ## Web {#web}
 
-Sovelluksen tiedot on tallennettu selaimeesi. Se on tallennettu paikalliseen tallennustilaan.
+Sovelluksen tiedot on tallennettu selaimeesi. Tiedot ovat selaimen paikallisessa tallennustilassa.
 Avaa kehittäjän työkalut selaimessasi ja näet niiden tiedot.
 
-## Natiivi alustat
+## Laitteelle asennetut sovellukset
 
-By default, the application saves the data in your documents folder in a subfolder called "Linwood/Butterfly". This folder is created when you save data for the first time. Tätä kansiota voidaan muuttaa asetuksissa.
+Oletuksena sovellus tallentaa tiedot asiakirjakansion alikansioon ”Linwood/Butterfly”. Kansio luodaan, kun tallennat tietoja ensimmäisen kerran. Tätä kansiota voidaan muuttaa asetuksissa.
 
 ## Etätallennustila {#remote}
 
@@ -81,106 +81,106 @@ Tämä ominaisuus ei ole käytettävissä verkossa.
 
 :::
 
-The application data can be stored on a remote server. Tämä on hyödyllistä, jos haluat jakaa tietoja muiden ihmisten kanssa tai jos sinulla on useita tietokoneita. Tällä hetkellä vain `WebDAV`-protokolla on tuettu.
+Sovelluksen tiedot voi tallentaa etäpalvelimelle. Tämä on hyödyllistä, jos haluat jakaa tietoja muiden ihmisten kanssa tai jos sinulla on useita tietokoneita. Tällä hetkellä vain `WebDAV`-protokolla on tuettu.
 
-To add a remote server, open [Settings → Connections](../settings/#data-and-connections) and add a connection.
+Lisää etäpalvelin avaamalla [Asetukset → Yhteydet](../settings/#data-and-connections) ja lisäämällä yhteys.
 Lisää etäpalvelimen URL ja käyttäjätunnus ja salasana. Sen jälkeen voit määrittää kansion, jossa tiedot tallennetaan.
 
-To get the WebDAV URL, please visit the documentation:
+WebDAV-osoitteen saat palvelun ohjeista:
 
-[Nextcloud](https://docs.nextcloud.com/server/latest/user_manual/en/files/access_webdav.html) (it should look like this: `https://nextcloud.example.com/remote.php/dav/files/username/`, replace `username` and `nextcloud.example.com` with the correct values)
+[Nextcloud](https://docs.nextcloud.com/server/latest/user_manual/en/files/access_webdav.html) (osoitteen tulee olla muotoa `https://nextcloud.example.com/remote.php/dav/files/username/`. Korvaa `username` ja `nextcloud.example.com` oikeilla arvoilla.)
 
-### Instructions for NextCloud
+### Nextcloud-ohjeet
 
-#### How to get the URL
+#### URL-osoitteen hakeminen
 
-1. Go to `Files`
-   ![](@assets/img/webDAV/URLstep1.png)
-2. Press the button on the bottom of the sidebar `Files settings`
-   ![](@assets/img/webDAV/URLstep2.png)
-3. Scroll down to the `WebDAV` section, then copy the full URL shown inside
-   ![](@assets/img/webDAV/URLstep3and4.png)
-4. Switch to Butterfly, and paste the URL in the URL input box in Butterfly
-   ![](@assets/img/webDAV/URLstep5.png)
+1. Avaa `Tiedostot`
+  ![](@assets/img/webDAV/URLstep1.png)
+2. Paina sivupalkin alareunan painiketta `Tiedostojen asetukset`
+  ![](@assets/img/webDAV/URLstep2.png)
+3. Vieritä alas kohtaan `WebDAV` ja kopioi siinä näkyvä koko URL-osoite
+  ![](@assets/img/webDAV/URLstep3and4.png)
+4. Siirry Butterflyhin ja liitä osoite URL-osoitekenttään
+  ![](@assets/img/webDAV/URLstep5.png)
 
-#### How to get the password and username
+#### Salasanan ja käyttäjänimen hakeminen
 
-1. Go to your Nextcloud account info by pressing the profile picture on the corner
-2. Then, press `Settings`
-   ![](@assets/img/webDAV/Name1.png)
-3. In the Security tab, scroll down to `Devices & sessions`
-4. Enter any name for the app name input box
-   - "Butterfly Connection" is a good name to use, as it is identifiable and clear.
-5. Press the button called `Create new app password`
-   ![](@assets/img/webDAV/Name2.png)
-6. After authenticating, copy the app password username shown on the page, and paste it in the username input box in Butterfly
-   ![](@assets/img/webDAV/Name3.png)
-7. Finally, copy the password and paste it in the password input box in Butterfly
-   ![](@assets/img/webDAV/Name4.png)
+1. Avaa Nextcloud-tilisi tiedot painamalla kulmassa olevaa profiilikuvaa
+2. Paina sitten `Asetukset`
+  ![](@assets/img/webDAV/Name1.png)
+3. Vieritä Suojaus-välilehdellä alas kohtaan `Laitteet ja istunnot`
+4. Anna sovelluksen nimikenttään haluamasi nimi
+   - ”Butterfly-yhteys” on hyvä nimi, koska se on selkeä ja helppo tunnistaa.
+5. Paina `Luo uusi sovellussalasana` -painiketta
+  ![](@assets/img/webDAV/Name2.png)
+6. Tunnistauduttuasi kopioi sivulla näkyvä sovellussalasanan käyttäjätunnus ja liitä se Butterflyn käyttäjätunnuskenttään
+  ![](@assets/img/webDAV/Name3.png)
+7. Kopioi lopuksi salasana ja liitä se Butterflyn salasanakenttään
+  ![](@assets/img/webDAV/Name4.png)
 
-#### Finalizing the connection setup
+#### Yhteyden määrityksen viimeistely
 
-After doing the above, press the `Connect` button.
+Kun olet tehnyt edellä mainitut vaiheet, paina `Yhdistä`-painiketta.
 
-If you have done everything correctly, there will be some new stuff down the popup.
-![2 new input boxes appear down the list in the popup](@assets/img/webDAV/Directory1.jpg)
+Jos kaikki onnistui, ponnahdusikkunan alaosaan ilmestyy uusia valintoja.
+![Ponnahdusikkunan luettelon loppuun ilmestyy kaksi uutta syöttökenttää](@assets/img/webDAV/Directory1.jpg)
 
-Type the name of this connection in the `Name` inputbox, you can name it anything.
+Anna yhteydelle haluamasi nimi `Nimi`-kenttään.
 
-Then, for the `Directory` inputbox, you need to type where should Butterfly store stuff inside this cloud storage.
+Kirjoita sitten `Hakemisto`-kenttään, mihin Butterfly tallentaa tiedot tässä pilvitallennustilassa.
 
-For example:
-if you type `ButterflyDocs` for `Directory`, Butterfly will store all your files inside the `ButterflyDocs` folder in your cloud storage.
+Esimerkiksi:
+jos kirjoitat arvon `ButterflyDocs` kenttään `Hakemisto`, Butterfly tallentaa kaikki tiedostosi pilvitallennustilan kansioon `ButterflyDocs`.
 
 :::note
 
-- Avoid symbols in folder names (to be safe)
-- Butterfly will create the folder if it doesnt exist
-  :::
+- Vältä varmuuden vuoksi erikoismerkkejä kansioiden nimissä
+- Butterfly luo kansion, jos sitä ei vielä ole
+:::
 
-Lastly, after typing the name of the folder you want Butterfly to store your notes in, press `Create`.
+Kun olet antanut muistiinpanojen tallennuskansion nimen, paina lopuksi `Luo`.
 
-That's it. Syncing to the cloud should work now. 🎉
+Valmista tuli. Pilvisynkronoinnin pitäisi nyt toimia. 🎉
 
-### Offline sync {#offline}
+### Offline-synkronointi {#offline}
 
 Tämän ominaisuuden avulla voit muokata tiedostoja etäpalvelimilla ollessasi offline-tilassa.
-Avaa ponnahdusikkunavalikko tiedostossa tai kansiossa ja napsauta `Sync`. Tämä lataa tiedoston tai kansion ja tallentaa sen paikallisesti. Synkronoidaksesi koko juurihakemiston, klikkaa valintaruutua luomalla valintaikkunassa tai klikkaa kaukosäätimen asetusta ja klikkaa valintaruutua sen hallinta-osiossa. @ info: whatsthis
+Avaa tiedoston tai kansion pikavalikko ja napsauta `Synkronoi`. Tämä lataa tiedoston tai kansion ja tallentaa sen paikallisesti. Synkronoi koko juurihakemisto valitsemalla valintaruutu yhteyttä luodessasi tai avaamalla etäyhteys asetuksista ja valitsemalla valintaruutu Hallitse-osiossa.
 
 On olemassa muutamia rajoituksia:
 
 - Et voi poistaa tiedostoa tai kansiota offline-tilassa.
 - Et voi lisätä, muokata tai poistaa malleja ollessasi offline-tilassa.
 
-## Muut varastointimenetelmät
+## Muut tallennustavat
 
-Jos olet kotoperäisellä laitteella, voit myös synkronoida sovelluksen hakemiston suosikki alustan.
-Google Drive has [an official app](https://www.google.com/drive/download/) on Windows and there are unofficial ones on the Play Store.
-On Linux you can also use the native remote storage system and change your data directory to this or add a new external storage if you click on the add connection button.
+Kun käytät laitteelle asennettua sovellusta, voit synkronoida sen hakemiston myös haluamasi palvelun avulla.
+Google Drivelle on [virallinen Windows-sovellus](https://www.google.com/drive/download/) ja Play Kaupassa epävirallisia sovelluksia.
+Linuxissa voit myös käyttää järjestelmän omaa etätallennusta ja vaihtaa datakansion sinne tai lisätä uuden ulkoisen tallennustilan napsauttamalla Lisää yhteys -painiketta.
 
-## Supported file types {#supported-file-types}
+## Tuetut tiedostotyypit {#supported-file-types}
 
-Butterfly supports importing SVG, Butterfly Note (.bfly), Butterfly Raw Note (.tbfly).
+Butterfly tukee SVG-kuvien, Butterfly-muistiinpanojen (.bfly) ja raakamuotoisten Butterfly-muistiinpanojen (.tbfly) tuontia.
 
-For the steps to bring files into a document or create output files, see [Importing](../importing/) and [Exporting](../exporting/).
+Tiedostojen tuonti asiakirjaan ja vientitiedostojen luominen kuvataan sivuilla [Tuonti](../importing/) ja [Vienti](../exporting/).
 
-### Butterfly Note (.bfly)
+### Butterfly-muistiinpano (.bfly)
 
-This file type is the recommended format for saving notes.
+Tätä tiedostomuotoa suositellaan muistiinpanojen tallentamiseen.
 
-It is a zip archive containing the information (mostly in JSON files) about the note.
-These included JSON files aren't optimized to be readable by a human in its raw form.
+Se on ZIP-arkisto, joka sisältää muistiinpanon tiedot pääosin JSON-tiedostoina.
+Arkiston JSON-tiedostoja ei ole suunniteltu luettaviksi sellaisinaan.
 
-### Butterfly Raw Note (.tbfly)
+### Pakkaamaton Butterfly-muistiinpano (.tbfly)
 
-This file is recommended for use with version control software like git.
+Tätä tiedostomuotoa suositellaan Gitin kaltaisten versionhallintaohjelmistojen kanssa.
 
-This file is **not** a zip archive; instead it is a _JSON_ file.
-It contains all the information about the note in a single JSON file that is optimized for being readable and nicely formatted. It is slower to load than the normal Butterfly Note.
+Tämä tiedosto **ei** ole ZIP-arkisto vaan _JSON_-tiedosto.
+Se sisältää kaikki muistiinpanon tiedot yhdessä selkeästi muotoillussa, helppolukuisessa JSON-tiedostossa. Sen lataaminen on hitaampaa kuin tavallisen Butterfly-muistiinpanon.
 
 ### SVG
 
-This file type doesn't save information about the note!
-When this file is imported into Butterfly, it is treated as a single image.
+Tämä tiedostomuoto ei tallenna muistiinpanon tietoja!
+Butterfly käsittelee tuotua tiedostoa yhtenä kuvana.
 
-Use this _ONLY_ when the note shouldn't be modified by Butterfly.
+Käytä tätä muotoa _VAIN_, jos muistiinpanoa ei ole tarkoitus muokata Butterflyssa.
