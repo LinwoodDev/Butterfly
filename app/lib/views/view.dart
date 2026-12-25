@@ -16,6 +16,7 @@ import 'package:butterfly/src/generated/i18n/app_localizations.dart';
 import 'package:lw_sysapi/lw_sysapi.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
+import 'package:flutter/scheduler.dart' show Ticker;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -52,7 +53,7 @@ typedef _PointerInputContext = ({
 });
 
 class MainViewViewportState extends State<MainViewViewport>
-    with WidgetsBindingObserver {
+    with WidgetsBindingObserver, SingleTickerProviderStateMixin {
   final GlobalKey<_ViewportCanvasState> _canvasKey = GlobalKey();
   late final _ViewportInputCoordinator _input;
   bool _initialBakePending = false;
@@ -141,9 +142,13 @@ class MainViewViewportState extends State<MainViewViewport>
   @override
   void initState() {
     super.initState();
-    _input = _ViewportInputCoordinator((transformCubit) {
-      _canvasKey.currentState?.settleSlide(transformCubit);
-    }, context);
+    _input = _ViewportInputCoordinator(
+      (transformCubit) {
+        _canvasKey.currentState?.settleSlide(transformCubit);
+      },
+      context,
+      this,
+    );
     WidgetsBinding.instance.addObserver(this);
   }
 
