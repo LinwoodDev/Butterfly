@@ -1,5 +1,26 @@
 part of '../renderer.dart';
 
+extension PenPressure on PenElement {
+  static const _pressureKey = 'simulatePressure';
+
+  bool get simulatePressure {
+    final explicit = extra[_pressureKey];
+    if (explicit is bool) return explicit;
+    if (points.length < 2) return true;
+    final pressure = points[1].pressure;
+    for (var i = 2; i < points.length; i++) {
+      if (points[i].pressure != pressure) return false;
+    }
+    return true;
+  }
+
+  // A cut can leave only constant-pressure samples from a pressure-sensitive
+  // stroke. Keep the original mode across subsequent edits and saves.
+  Map<String, dynamic> get fragmentExtra => extra[_pressureKey] is bool
+      ? extra
+      : {...extra, _pressureKey: simulatePressure};
+}
+
 class PenRenderer extends CombinableRenderer<PenElement> {
   PenRenderer(super.element, [super.layer]);
 
@@ -117,16 +138,6 @@ class PenRenderer extends CombinableRenderer<PenElement> {
     _cachedFillPath = fillPath;
     _cachedStrokePath = strokePath;
     return _paintBounds = bounds?.shift(origin) ?? _pointRect;
-  }
-
-  bool shouldSimulatePressure() {
-    final points = element.points;
-    if (points.length < 2) return true;
-    final pressure = points[1].pressure;
-    for (var i = 2; i < points.length; i++) {
-      if (points[i].pressure != pressure) return false;
-    }
-    return true;
   }
 
   @override
@@ -261,7 +272,7 @@ class PenRenderer extends CombinableRenderer<PenElement> {
         thinning: property.thinning.clamp(0, 1),
         smoothing: property.smoothing.clamp(0, 1),
         streamline: property.streamline.clamp(.1, 1),
-        simulatePressure: shouldSimulatePressure(),
+        simulatePressure: element.simulatePressure,
       ),
     );
 

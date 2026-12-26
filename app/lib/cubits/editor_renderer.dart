@@ -538,7 +538,7 @@ class RendererCubit(
 
   Future<void> bake(
     EditorController controller,
-    DocumentLoaded blocState, {
+    DocumentLoaded requestedState, {
     Size? viewportSize,
     double? pixelRatio,
     bool reset = false,
@@ -548,6 +548,9 @@ class RendererCubit(
     final transformCubit = controller.transformCubit;
     final settingsCubit = controller.settingsCubit;
     if (controller.isClosed) return;
+    // A delayed or queued bake can outlive a layer visibility change.
+    // Read the document and viewport together after acquiring the lock.
+    final blocState = controller.activeDocumentState ?? requestedState;
     var cameraViewport = rendererCubit.state.cameraViewport;
     final startTransform = transformCubit.state;
     var startViewport = cameraViewport;
@@ -1295,7 +1298,6 @@ class RendererCubit(
     bool reset = false,
   }) async {
     final rendererCubit = this;
-    rendererCubit._invalidateSpatialIndex();
     final transformCubit = controller.transformCubit;
     if (docState is! DocumentLoaded) return;
     final document = docState.data;
@@ -1362,6 +1364,8 @@ class RendererCubit(
       visibleElements: visibleElements,
       backgrounds: backgrounds,
     );
+    // Camera updates can index the previous page while setup is awaiting assets.
+    rendererCubit._invalidateSpatialIndex();
     rendererCubit.setViewport(newViewport);
     await rendererCubit.updateOnVisible(controller, newViewport, docState);
     controller.saveCubit.setSaveState(

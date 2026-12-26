@@ -245,10 +245,10 @@ packages:
     dependency: transitive
     description:
       name: cnativeapi
-      sha256: "7b613385dc74dac10025854848317b8eff61b933e407d2f2dd9cad9e0a43e879"
+      sha256: "90bacc85253ff161313648910bb3f5ee06176fc60fe9809fe5eb0b43d7106bbe"
       url: "https://pub.dev"
     source: hosted
-    version: "0.6.3"
+    version: "0.6.4"
   code_assets:
     dependency: transitive
     description:
@@ -942,18 +942,18 @@ packages:
     dependency: "direct main"
     description:
       name: nativeapi
-      sha256: "0b27c3f31b3e41ba4e2d5484df5e7c5fc53f5e4836698d2643a3e41edd851b04"
+      sha256: "8703d6038e2195dfe32c68a0479f68572c8dc387c8a3890ca7b569c0770ec2ed"
       url: "https://pub.dev"
     source: hosted
-    version: "0.6.3"
+    version: "0.6.4"
   nativeapi_flutter:
     dependency: transitive
     description:
       name: nativeapi_flutter
-      sha256: "6d2ffc61d0ccd02dd8f569954e1558ecd3287296baa39eb599fdb287e898fa34"
+      sha256: "7144f7e50ca3f887d90a0a7645e83cbe6581af7b5ab40b0e3e79663063f14ea8"
       url: "https://pub.dev"
     source: hosted
-    version: "0.6.3"
+    version: "0.6.4"
   nested:
     dependency: transitive
     description:
@@ -1146,18 +1146,18 @@ packages:
     dependency: "direct main"
     description:
       name: pdfrx
-      sha256: add56301b0520348c0327c8c5dc7670b4a45d75bcce079c7dfaf79947113ad23
+      sha256: "490368b7b798902b0c977561d6cbf7c1a9a407dfa71b644f4566e9ebb94ada34"
       url: "https://pub.dev"
     source: hosted
-    version: "3.9.0"
+    version: "3.9.1"
   pdfrx_engine:
     dependency: transitive
     description:
       name: pdfrx_engine
-      sha256: "1be419d9c68df03fc085314fb8d88fa7567f8eadb3cc3bad78b442a8bbe3efda"
+      sha256: "090fa03f1cc0c20c55e3026c587c92662d1587b85cd8da2e73dffa21dd1c6dfb"
       url: "https://pub.dev"
     source: hosted
-    version: "0.11.0"
+    version: "0.11.1"
   perfect_freehand:
     dependency: "direct main"
     description:
@@ -1170,10 +1170,10 @@ packages:
     dependency: transitive
     description:
       name: petitparser
-      sha256: e26319313eacfffd9bd6050936e8f737348774320a1413df686c5568abfa14f8
+      sha256: c57b021ad4ce3cb6a3bb9b8d7dbd204b4d4326456c06557255dc11d454ed2db5
       url: "https://pub.dev"
     source: hosted
-    version: "7.3.0"
+    version: "7.4.0"
   phosphor_flutter:
     dependency: "direct main"
     description:
@@ -1500,34 +1500,34 @@ packages:
     dependency: "direct main"
     description:
       name: talker
-      sha256: "0ada33acc2e8e6ef4c54c355232e63096a84c2e4b972c5bdbfdc18a0cd50c476"
+      sha256: "0efb8a81f29d68ad17188c569adc17d0623f8901baa838b4d1e83f9d67dd5fb6"
       url: "https://pub.dev"
     source: hosted
-    version: "5.4.1"
+    version: "5.4.3"
   talker_bloc_logger:
     dependency: "direct main"
     description:
       name: talker_bloc_logger
-      sha256: "5cf001502852f0c3ceeb27674ab0f802a956fc19edb1a62f405578b2b5d6e092"
+      sha256: "3be246f72fdd8d1704cd8ce29bdc6621a9384bf0f78907d2364930cb90c247ac"
       url: "https://pub.dev"
     source: hosted
-    version: "5.4.1"
+    version: "5.4.3"
   talker_flutter:
     dependency: "direct main"
     description:
       name: talker_flutter
-      sha256: "588be9a7412be3095aefd808ff4937bff137ddf5d6be4d52d535861622b9e90d"
+      sha256: a53e46b989ee6bd4c051a878b484f75c799cf8b1832f87a06522fa887d281a5f
       url: "https://pub.dev"
     source: hosted
-    version: "5.4.1"
+    version: "5.4.3"
   talker_logger:
     dependency: transitive
     description:
       name: talker_logger
-      sha256: c81a5abb3cd58a3795bfb3ec0f9b365b4ed2320499af8ac2d2d2020cecd546ec
+      sha256: bed90fad7cb948bd5e68984f08b6b5505ff36311bb7833c8b9fd1376e4041da3
       url: "https://pub.dev"
     source: hosted
-    version: "5.4.1"
+    version: "5.4.3"
   term_glyph:
     dependency: transitive
     description:

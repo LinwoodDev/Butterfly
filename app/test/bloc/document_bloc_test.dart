@@ -1586,6 +1586,112 @@ void main() {
     expect(secondRenderer.disposeCalls, 0);
   });
 
+  test('diagonal eraser drag crosses a pen in a rotated view', () async {
+    await bloc.load();
+    final handler = EraserHandler(EraserTool(strokeWidth: 10));
+    addTearDown(() => handler.dispose(bloc));
+    final context = _ToolEventContext();
+    when(() => context.getDocumentBloc()).thenReturn(bloc);
+    when(() => context.getEditorController()).thenReturn(editorController);
+    when(() => context.getState())
+        .thenAnswer((_) => bloc.state as DocumentLoadSuccess);
+    when(() => context.getPage())
+        .thenAnswer((_) => (bloc.state as DocumentLoadSuccess).page);
+    when(() => context.refreshForegrounds()).thenAnswer((_) async {});
+    final transform = editorController.transformCubit;
+    transform.teleport(Offset.zero, 1.401, 6.2 * pi / 180);
+    bloc.add(
+      ElementsCreated([
+        PenElement(
+          id: 'cross',
+          points: const [PathPoint(10, 80), PathPoint(90, 20)],
+        ),
+      ]),
+    );
+    await _settleBlocEvents();
+    await handler.onPointerDown(
+      PointerDownEvent(
+        position: transform.state.globalToLocal(const Offset(20, 10)),
+      ),
+      context,
+    );
+    await handler.onPointerUp(
+      PointerUpEvent(
+        position: transform.state.globalToLocal(const Offset(80, 90)),
+      ),
+      context,
+    );
+    await _settleBlocEvents();
+    final pens = (bloc.state as DocumentLoadSuccess).page.layers.single.content
+        .cast<PenElement>();
+    expect(pens, hasLength(2));
+    expect(pens.first.points.last.x, closeTo(42, 1e-6));
+    expect(pens.last.points.first.x, closeTo(58, 1e-6));
+  });
+
+  test('pan during page setup cannot leave a stale visibility index', () async {
+    const size = Size(200, 200);
+    final cubit = editorController.rendererCubit;
+    final state = (bloc.state as DocumentLoadSuccess).copyWith(
+      page: DocumentPage(
+        layers: [
+          DocumentLayer(
+            id: 'second-page-layer',
+            content: [
+              PenElement(
+                id: 'stroke',
+                points: const [PathPoint(10, 70), PathPoint(90, 70)],
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+    final loading = cubit.loadElements(editorController, state);
+    // A transform notification queries the previous viewport during setup.
+    cubit.visibleRenderers(Offset.zero & size);
+    await loading;
+    editorController.transformCubit.teleport(
+      const Offset(-10, 0),
+      0.518,
+      -pi / 4,
+    );
+    await cubit.bake(editorController, state, viewportSize: size, reset: true);
+    expect(
+      cubit.state.cameraViewport.visibleElements.map((r) => r.element.id),
+      ['stroke'],
+    );
+    final pixels = await _renderViewportPixels(state, editorController, size);
+    expect(pixels, contains(lessThan(200)));
+  });
+
+  test('a delayed bake respects layers made visible while waiting', () async {
+    const size = Size(200, 200);
+    await bloc.load();
+    bloc.add(
+      ElementsCreated([
+        PenElement(
+          id: 'stroke',
+          points: const [PathPoint(10, 70), PathPoint(90, 70)],
+        ),
+      ]),
+    );
+    await _settleBlocEvents();
+    bloc.add(const LayerVisibilityChanged('second-page-layer', false));
+    await _settleBlocEvents();
+    final pending = bloc.delayedBake(viewportSize: size, reset: true);
+    bloc.add(const LayerVisibilityChanged('second-page-layer', true));
+    await _settleBlocEvents();
+    await pending;
+    final state = bloc.state as DocumentLoadSuccess;
+    expect(state.invisibleLayers, isEmpty);
+    final viewport = editorController.rendererCubit.state.cameraViewport;
+    expect(viewport.baked, isTrue);
+    expect(viewport.invisibleLayers, isEmpty);
+    final pixels = await _renderViewportPixels(state, editorController, size);
+    expect(pixels, contains(lessThan(200)));
+  });
+
   test('failed visible renderer is retried', () async {
     await bloc.close();
     await editorController.close();

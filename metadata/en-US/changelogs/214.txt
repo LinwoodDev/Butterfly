@@ -22,5 +22,7 @@
 * Keep background labels inside their cards on narrow screens
 * Explain in web settings that local notes must be saved manually
 * Find tools by combined terms such as Horizontal Spacer
+* Fix fast eraser strokes leaving fragments between pointer positions
+* Keep strokes visible when navigating during page loading or after showing a hidden layer
 
 Read more here: https://linwood.dev/butterfly/2.6.6-rc.0
