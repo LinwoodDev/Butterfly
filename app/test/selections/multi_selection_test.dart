@@ -201,6 +201,49 @@ void main() {
     ]);
   });
 
+  testWidgets('switching between closed shapes preserves each fill', (
+    tester,
+  ) async {
+    const fills = [
+      ElementPaint.solid(color: _red, blur: 2),
+      ElementPaint.gradient(gradient: ElementGradient.radial(radius: 0.3)),
+      ElementPaint.image(source: 'fill.png', scale: 0.5),
+      ElementPaint.svg(source: 'fill.svg', tint: _green),
+    ];
+    var shapes = <PathShape>[
+      for (final fill in fills) RectangleShape(fillPaint: fill),
+    ];
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: const [
+          ...AppLocalizations.localizationsDelegates,
+          LeapLocalizations.delegate,
+        ],
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: ShapeView(
+              shape: shapes.first,
+              onChanged: (change) => shapes = shapes.map(change).toList(),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    Future<void> selectShape(String name) async {
+      tester
+          .widget<DropdownMenu<String>>(find.byType(DropdownMenu<String>))
+          .onSelected!(name);
+      await tester.pumpAndSettle();
+    }
+
+    await selectShape('Triangle');
+    expect(shapes, [for (final fill in fills) TriangleShape(fillPaint: fill)]);
+    await selectShape('Line');
+    await selectShape('Circle');
+    expect(shapes, everyElement(const CircleShape()));
+  });
+
   testWidgets('changing table border width preserves color and style', (
     tester,
   ) async {

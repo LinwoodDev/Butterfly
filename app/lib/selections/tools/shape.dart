@@ -247,7 +247,9 @@ class _ShapeViewState extends State<ShapeView> {
               onSelected: (value) {
                 final shape = shapes[value];
                 if (shape != null) {
-                  _onShapeChanged((_) => shape);
+                  _onShapeChanged(
+                    (current) => _changeShapeType(current, shape),
+                  );
                 }
               },
             ),
@@ -259,6 +261,28 @@ class _ShapeViewState extends State<ShapeView> {
   }
 }
 
+PathShape _changeShapeType(PathShape current, PathShape target) {
+  if (current.runtimeType == target.runtimeType) return current;
+  return switch (current) {
+    CircleShape(:final fillPaint) ||
+    RectangleShape(:final fillPaint) ||
+    TriangleShape(
+      :final fillPaint,
+    ) => _changeShapeFill(target, (_) => fillPaint),
+    LineShape() => target,
+  };
+}
+
+PathShape _changeShapeFill(
+  PathShape shape,
+  ElementPaint Function(ElementPaint) change,
+) => switch (shape) {
+  CircleShape() => shape.copyWith(fillPaint: change(shape.fillPaint)),
+  TriangleShape() => shape.copyWith(fillPaint: change(shape.fillPaint)),
+  RectangleShape() => shape.copyWith(fillPaint: change(shape.fillPaint)),
+  LineShape() => shape,
+};
+
 class _ShapeFillField extends StatelessWidget {
   final ElementPaint paint;
   final ValueChanged<PathShape Function(PathShape)> onChanged;
@@ -269,20 +293,8 @@ class _ShapeFillField extends StatelessWidget {
   Widget build(BuildContext context) => TexturePaintField(
     value: paint,
     title: Text(AppLocalizations.of(context).fill),
-    onChanged: (change) => onChanged(
-      (current) => switch (current) {
-        CircleShape current => current.copyWith(
-          fillPaint: change(current.fillPaint),
-        ),
-        TriangleShape current => current.copyWith(
-          fillPaint: change(current.fillPaint),
-        ),
-        RectangleShape current => current.copyWith(
-          fillPaint: change(current.fillPaint),
-        ),
-        LineShape() => current,
-      },
-    ),
+    onChanged: (change) =>
+        onChanged((current) => _changeShapeFill(current, change)),
   );
 }
 

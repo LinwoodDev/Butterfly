@@ -5,6 +5,7 @@
 * Add an Infinite Zoom experiment for drawing at very small and large scales ([#1429](https://github.com/LinwoodDev/Butterfly/pull/1429))
 * Keep strokes sharp and drawing tools at a consistent size on screen with Infinite Zoom
 * Animate mouse wheel scrolling, Shift+wheel horizontal scrolling and Ctrl+wheel zooming with Smooth Navigation ([#1429](https://github.com/LinwoodDev/Butterfly/pull/1429))
+* Major translation updates across 33 locales for the app, documentation and store listings
 * Fix new pages appearing in the middle after deleting or moving pages ([#1421](https://github.com/LinwoodDev/Butterfly/issues/1421))
 * Fix embeds ignoring messages from cross-origin parents in Firefox
 * Restore embed messaging for sandboxed panels such as Joplin
@@ -24,5 +25,6 @@
 * Find tools by combined terms such as Horizontal Spacer
 * Fix fast eraser strokes leaving fragments between pointer positions
 * Keep strokes visible when navigating during page loading or after showing a hidden layer
+* Keep fill paint when switching between rectangles, circles and triangles ([#1431](https://github.com/LinwoodDev/Butterfly/issues/1431))
 
 Read more here: https://linwood.dev/butterfly/2.6.6-rc.0
