@@ -1,3 +1,5 @@
+export 'package:dart_leap/dart_leap.dart' show SearchHit, SearchMatcher;
+
 export 'src/helpers/asset.dart';
 export 'src/helpers/color.dart';
 export 'src/helpers/import.dart';

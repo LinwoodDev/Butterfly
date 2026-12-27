@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:crypto/crypto.dart';
 
 import 'build_onenote_web.dart' show oneNoteWebFiles;
+import 'build_onnx_web.dart' show onnxWebFiles;
 
 const offlineAppName = 'butterfly';
 const workerFileName = 'flutter_service_worker.js';
@@ -66,12 +67,17 @@ Future<int> buildServiceWorker(Directory directory) async {
       throw StateError('Missing web build file: $required');
     }
   }
-  for (final name in oneNoteWebFiles) {
-    if ((files['pkg/$name']?.lengthSync() ?? 0) == 0) {
-      throw StateError(
-        'Missing or empty pkg/$name. Run dart tools/build_onenote_web.dart '
-        'before flutter build web.',
-      );
+  for (final (script, assets) in [
+    ('build_onenote_web.dart', oneNoteWebFiles),
+    ('build_onnx_web.dart', onnxWebFiles),
+  ]) {
+    for (final name in assets) {
+      if ((files['pkg/$name']?.lengthSync() ?? 0) == 0) {
+        throw StateError(
+          'Missing or empty pkg/$name. Run dart tools/$script '
+          'before flutter build web.',
+        );
+      }
     }
   }
   final bootstrap = await files['flutter_bootstrap.js']!.readAsString();

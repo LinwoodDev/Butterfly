@@ -17,10 +17,55 @@ import 'package:butterfly/src/generated/i18n/app_localizations.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../helpers/mocks.dart';
+import 'recognition/onnx_fixture.dart';
 
 class _Clipboard extends Mock implements ClipboardManager {}
 
 void main() {
+  testWidgets(
+    'opening a model prompts for local installation without editing the note',
+    (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const Scaffold(),
+        ),
+      );
+      final model = NoteData(Archive())
+          .setMetadata(
+            const FileMetadata(
+              type: NoteFileType.model,
+              name: 'Local handwriting',
+            ),
+          )
+          .setHandwritingModel(
+            const HandwritingModel(
+              vocabulary: ['', 'a'],
+              height: 2,
+              maxWidth: 2,
+            ),
+            flattenModel(),
+          );
+      var handled = false;
+      final importing =
+          ImportService(
+            tester.element(find.byType(Scaffold)),
+            onImportHandled: () => handled = true,
+          ).importBfly(
+            model.exportAsBytes(),
+            document: DocumentDefaults.createDocument(),
+          );
+      await tester.pumpAndSettle();
+      expect(find.text('Import model'), findsOneWidget);
+      expect(find.textContaining('Local handwriting'), findsOneWidget);
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+      expect(await importing, isNull);
+      expect(handled, isTrue);
+    },
+  );
+
   testWidgets('importing a pack into a note bundles it on export', (
     tester,
   ) async {

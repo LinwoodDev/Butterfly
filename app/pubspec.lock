@@ -74,6 +74,14 @@ packages:
       url: "https://github.com/CodeDoctorDE/dart_barcode.git"
     source: git
     version: "2.2.9"
+  bidi:
+    dependency: transitive
+    description:
+      name: bidi
+      sha256: ad8e68bd2de5c5fb77e4c798f4deaa0ba5b089ed0d4eaaedda7d0a2ca9b9098f
+      url: "https://pub.dev"
+    source: hosted
+    version: "3.0.1"
   bloc:
     dependency: transitive
     description:
@@ -349,8 +357,8 @@ packages:
     dependency: transitive
     description:
       path: "packages/dart_leap"
-      ref: cbdc0d80a84094f6e93c24e162bb061d7bc040b2
-      resolved-ref: cbdc0d80a84094f6e93c24e162bb061d7bc040b2
+      ref: "43c2daad300baa59d6da2fbbfc41094fe4be674a"
+      resolved-ref: "43c2daad300baa59d6da2fbbfc41094fe4be674a"
       url: "https://github.com/LinwoodDev/dart_pkgs.git"
     source: git
     version: "1.0.0"
@@ -840,6 +848,15 @@ packages:
       url: "https://github.com/LinwoodDev/dart_pkgs.git"
     source: git
     version: "1.0.0"
+  lw_handwriting:
+    dependency: "direct main"
+    description:
+      path: "packages/lw_handwriting"
+      ref: c1ce9ed75b7403a87621811107bc01a4dc623b8d
+      resolved-ref: c1ce9ed75b7403a87621811107bc01a4dc623b8d
+      url: "https://github.com/LinwoodDev/dart_pkgs.git"
+    source: git
+    version: "0.1.0"
   lw_sysapi:
     dependency: "direct main"
     description:
@@ -877,8 +894,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/material_leap"
-      ref: db9206ef646d4477ee899942ed8f23ed8c95053d
-      resolved-ref: db9206ef646d4477ee899942ed8f23ed8c95053d
+      ref: bc8e4ada55e2c75ba4983b60a706206e480b8669
+      resolved-ref: bc8e4ada55e2c75ba4983b60a706206e480b8669
       url: "https://github.com/LinwoodDev/dart_pkgs.git"
     source: git
     version: "0.0.1"
@@ -1038,6 +1055,14 @@ packages:
       url: "https://github.com/LinwoodDev/dart_pkgs.git"
     source: git
     version: "0.0.1"
+  onnx_runtime_dart:
+    dependency: transitive
+    description:
+      name: onnx_runtime_dart
+      sha256: "5241071a108a26e40897cfe36af736be82b8ff63b6de122911a16f7551a6bfe5"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.10.7"
   package_config:
     dependency: transitive
     description:
@@ -1232,6 +1257,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "5.0.6"
+  protobuf:
+    dependency: transitive
+    description:
+      name: protobuf
+      sha256: "13b6717366aa7ec3792dd62c19c7d33a785708224365f2db23c5ca01f1c1a0f2"
+      url: "https://pub.dev"
+    source: hosted
+    version: "6.1.0"
   provider:
     dependency: transitive
     description:
@@ -1308,8 +1341,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/settings_leap"
-      ref: ceaeb18ad4a3dfc081f220b97d1521bc41108a56
-      resolved-ref: ceaeb18ad4a3dfc081f220b97d1521bc41108a56
+      ref: "6641c63151ccf9901caf9cc63594a92498099bba"
+      resolved-ref: "6641c63151ccf9901caf9cc63594a92498099bba"
       url: "https://github.com/LinwoodDev/dart_pkgs.git"
     source: git
     version: "0.1.0"
@@ -1576,6 +1609,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.4.0"
+  unorm_dart:
+    dependency: transitive
+    description:
+      name: unorm_dart
+      sha256: aed23e9145c2998dfeafc2a0aa6d8d4a44e97427a826db80b587a2d6688f69a8
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.3.4"
   url_launcher:
     dependency: "direct main"
     description:

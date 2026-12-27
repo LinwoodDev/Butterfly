@@ -4,6 +4,7 @@ import 'package:generate_leap/flutter_build.dart';
 import 'package:archive/archive.dart';
 
 import 'build_onenote_web.dart' show buildOneNoteWeb;
+import 'build_onnx_web.dart' show prepareOnnxWeb, buildOnnxWeb;
 import 'build_web_service_worker.dart';
 
 const _targets = {
@@ -101,6 +102,7 @@ class _ButterflyBuild extends FlutterBuild {
     'tools/pubspec.lock',
     'tools/build_offline.dart',
     'tools/build_onenote_web.dart',
+    'tools/build_onnx_web.dart',
     if (file('tools/pubspec_overrides.yaml').existsSync())
       'tools/pubspec_overrides.yaml',
     'api/pubspec.yaml',
@@ -128,6 +130,7 @@ class _ButterflyBuild extends FlutterBuild {
     List<String> platforms,
     Map<String, String> env,
   ) async {
+    if (platforms.contains('web')) await prepareOnnxWeb(cache);
     final resolved = packages();
     final pdfium = resolved['pdfium_dart']!;
     final original = File('${pdfium.path}/hook/build.dart.online');
@@ -261,11 +264,13 @@ class _ButterflyBuild extends FlutterBuild {
     List<String> targets,
   ) async {
     if (platform != 'web') return;
+    final app = Directory.fromUri(root.uri.resolve('app/'));
     await buildOneNoteWeb(
-      app: Directory.fromUri(root.uri.resolve('app/')),
+      app: app,
       parser: packages()['onenote_parser']!,
       environment: environment,
     );
+    await buildOnnxWeb(app: app, cache: cache, environment: environment);
   }
 
   @override

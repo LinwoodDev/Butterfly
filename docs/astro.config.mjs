@@ -55,6 +55,7 @@ export default defineConfig({
           items: [
             "docs/v2/intro",
             "docs/v2/settings",
+            "docs/v2/handwriting",
             "docs/v2/context_menu",
             "docs/v2/areas",
             "docs/v2/background",

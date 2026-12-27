@@ -6,6 +6,7 @@ import 'package:butterfly/api/close.dart';
 import 'package:butterfly/api/file_system.dart';
 import 'package:butterfly/api/intent.dart';
 import 'package:butterfly/services/sync.dart';
+import 'package:butterfly/services/recognition/search_preferences.dart';
 import 'package:butterfly/services/backup.dart';
 import 'package:butterfly/settings/connection.dart';
 import 'package:dynamic_color/dynamic_color.dart';
@@ -46,6 +47,7 @@ Future<void> main([List<String> args = const []]) async {
   usePathUrlStrategy();
 
   final prefs = await SharedPreferences.getInstance();
+  await SearchPreferences.instance.load();
   final settingsCubit = SettingsCubit(prefs);
   await connectionEncryptionPasswordStorage.preload(
     settingsCubit.state.connections,

@@ -20,6 +20,64 @@ part 'tool.g.dart';
 
 enum LabelMode { markdown, text }
 
+enum HandwritingTextStyle { normal, bold, italic }
+
+/// Per-pen conversion settings. A pen without these settings keeps its ink.
+@freezed
+@JsonSerializable(includeIfNull: false)
+class const HandwritingConversion({
+  /// Seconds of inactivity before recognizing the completed strokes.
+  final double delay = 2,
+
+  /// Content ID of a locally installed model, or null for the device default.
+  final String? modelId,
+  final bool keepOriginal = false,
+  final bool usePenColor = true,
+
+  /// Null fits the text to the handwriting.
+  final double? fontSize,
+  final HandwritingTextStyle style = HandwritingTextStyle.normal,
+  final bool confirm = false,
+}) with _$HandwritingConversion {
+  static const minDelay = 0.5, maxDelay = 10.0;
+  static const minFontSize = 1.0, maxFontSize = 512.0;
+
+  static HandwritingConversion fromJson(Map<String, dynamic> json) {
+    final options = _$HandwritingConversionFromJson(json);
+    final size = options.fontSize;
+    if (!options.delay.isFinite ||
+        options.delay < minDelay ||
+        options.delay > maxDelay ||
+        (size != null &&
+            (!size.isFinite || size < minFontSize || size > maxFontSize)) ||
+        (options.modelId?.trim().isEmpty ?? false)) {
+      throw const FormatException('Invalid handwriting conversion settings');
+    }
+    return options;
+  }
+
+  Map<String, dynamic> toJson() => _$HandwritingConversionToJson(this);
+}
+
+// The writer always saves both flags. Never infer permission to replace ink
+// without confirmation from incomplete or unrecognized settings.
+HandwritingConversion? _readHandwriting(Object? value) {
+  if (value is! Map ||
+      value['keepOriginal'] is! bool ||
+      value['confirm'] is! bool) {
+    return null;
+  }
+  try {
+    return HandwritingConversion.fromJson(Map<String, dynamic>.from(value));
+  } on TypeError {
+    return null;
+  } on ArgumentError {
+    return null;
+  } on FormatException {
+    return null;
+  }
+}
+
 enum Axis2D { horizontal, vertical }
 
 enum ImportType {
@@ -136,6 +194,8 @@ sealed class Tool extends PackAsset with _$Tool {
     @Default(false) bool shapeDetectionEnabled,
     @Default(false) bool combinePaths,
     @Default(PenProperty()) PenProperty property,
+    @JsonKey(includeIfNull: false, fromJson: _readHandwriting)
+    HandwritingConversion? handwriting,
   }) = PenTool;
 
   factory Tool.eraser({

@@ -22,3 +22,6 @@ const kStylesArchiveDirectory = '$kBflyArchiveDirectory/styles';
 const kPalettesArchiveDirectory = '$kBflyArchiveDirectory/palettes';
 const kToolbarsArchiveDirectory = '$kBflyArchiveDirectory/toolbars';
 const kToolPresetsArchiveDirectory = '$kBflyArchiveDirectory/tool-presets';
+// Model specific
+const kModelManifestArchiveFile = '$kBflyArchiveDirectory/model.json';
+const kModelWeightsArchiveFile = '$kBflyArchiveDirectory/model.bin';

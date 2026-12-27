@@ -76,6 +76,56 @@ APKs still need compatible ELF segments; 32-bit ABIs are exempt from this check.
 CI runs this check on universal and split APKs in both packaging modes and on
 the Play App Bundle.
 
+## Recognizing handwriting
+
+Import a trusted handwriting model under **Settings → Data → Handwriting
+models**. Select pen strokes with the selection tool and choose **Recognize
+text**. Check the preview and edit the result before copying it, inserting it
+below the selection or replacing the strokes. Replacement is one undo step.
+
+Models are optional, local to the device or browser, and never embedded in
+notes. See [Packaging handwriting models](../api/tool/README.md) for examples.
+Stroke models use the order of the pen movements within each line. Select the
+whole word in one gesture to preserve stroke order. If strokes have been
+rearranged, or the model lacks characters you need, try an image model.
+Select one horizontal line at a time if lines overlap or the layout has columns.
+
+Only install files from sources you trust. Butterfly checks archive entries,
+the recognition profile and supported ONNX operations. A content hash detects
+changes after import but cannot authenticate the publisher.
+
+Model archives are limited to 128 MiB both compressed and expanded. Butterfly
+checks the ONNX graph on import and load, including literal allocation shapes.
+The score buffer is limited to 32 MiB per line, and the selection shares a
+one-minute inference budget after model loading. Recognition runs
+in a Dart isolate or a Web Worker. Neither provides a security boundary or
+a hard memory limit. A malformed model could still exhaust device resources.
+
+### Search handwriting
+
+With a handwriting model installed, open document search and type a query.
+The first search starts indexing the visible ink, the rest of the current
+page, then nearby pages. Results appear as they become available. Choose
+a handwriting result to jump to the line and highlight it temporarily.
+
+Search filters control case sensitivity, spelling variants such as œ/oe, æ/ae
+or ß/ss, and error tolerance. Enable **Ignore accents** to find **año** with
+**ano** even with fuzzy matching off. This option is off by default.
+
+Fuzzy matching can find **Stra.e** when searching for **Straße**. The 83%
+similarity score measures how closely the spellings match.
+By default only handwriting uses fuzzy matching. Automatic tolerance allows
+no errors for 1–3 characters, one for 4–7, two for 8–12 and 20% for longer
+queries. Queries over 128 code points use literal matching.
+
+Under **Settings → Data**, choose on-demand, automatic or disabled indexing.
+After activation, changes are processed after a three-second pause in writing.
+The local cache contains recognized text and line fingerprints for each
+document and model. It stays out of the note and sync. Encrypted documents,
+embedded notes and notes without a file location use memory only.
+Disabling indexing stops recognition. Use **Clear handwriting search cache**
+to delete stored results.
+
 ## Web builds with OneNote and offline support
 
 Install [Rust with rustup](https://rustup.rs) and prepare the web tools once.
@@ -85,15 +135,19 @@ rustup target add wasm32-unknown-unknown
 cargo install wasm-pack --version 0.15.0 --locked
 ```
 
-From the repository root, build the OneNote parser before Flutter copies the
-web files. The generated JavaScript and Wasm in `app/web/pkg` stay out of Git.
-Run the same parser step before `flutter run -d chrome` when testing imports.
+From the repository root, prepare the OneNote parser, the pinned ONNX
+Runtime Web package and the Dart model import worker before Flutter copies
+the web files. Rerun `build_onnx_web.dart` after changing the worker or its
+dependencies. The generated JavaScript and Wasm in `app/web/pkg` stay out
+of Git. Run these steps before
+`flutter run -d chrome` when testing imports and handwriting recognition.
 
 ```bash
 dart pub get -C tools
 cd app
 flutter pub get
 dart ../tools/build_onenote_web.dart
+dart ../tools/build_onnx_web.dart
 flutter build web --no-pub --wasm --no-deprecated-js-interop --release --no-web-resources-cdn
 dart ../tools/build_web_service_worker.dart
 ```

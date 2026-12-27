@@ -1,6 +1,9 @@
 import 'package:butterfly/dialogs/area/context.dart';
+import 'package:butterfly/dialogs/recognition/result.dart';
 import 'package:butterfly/handlers/handler.dart';
 import 'package:butterfly/services/export.dart';
+import 'package:butterfly/services/recognition/edit.dart';
+import 'package:butterfly/services/recognition/ink.dart';
 import 'package:butterfly/visualizer/event.dart';
 import 'package:butterfly/widgets/context_menu.dart';
 import 'package:butterfly_api/butterfly_api.dart';
@@ -27,6 +30,11 @@ ContextMenuBuilder buildElementsContextMenu(
 ) {
   final cubit = bloc.editorController;
   final settingsCubit = state.settingsCubit;
+  // The selection handler clears its mutable list when the menu closes.
+  final strokes = renderers
+      .whereType<Renderer<PenElement>>()
+      .where((renderer) => renderer.element.points.isNotEmpty)
+      .toList();
   final operations = {
     for (final renderer in renderers) renderer: renderer.getOperations(),
   };
@@ -83,6 +91,36 @@ ContextMenuBuilder buildElementsContextMenu(
           icon: const PhosphorIcon(PhosphorIconsLight.copy),
           label: AppLocalizations.of(context).copy,
         ),
+        if (strokes.isNotEmpty)
+          ContextMenuItem(
+            icon: const PhosphorIcon(PhosphorIconsLight.textAa),
+            label: AppLocalizations.of(context).recognizeText,
+            onPressed: () async {
+              final loc = AppLocalizations.of(context);
+              final messenger = ScaffoldMessenger.of(context);
+              final ink = InkSelection(strokes);
+              Navigator.of(context).pop(true);
+              final result = await showRecognitionDialog(
+                context,
+                ink,
+                editable: bloc.embedding?.editable != false,
+              );
+              if (result == null || bloc.isClosed) return;
+              final current = bloc.state;
+              final event =
+                  current is DocumentLoadSuccess &&
+                      current.pageName == state.pageName
+                  ? recognitionEdit(current, ink, result)
+                  : null;
+              if (event != null) {
+                bloc.add(event);
+              } else if (messenger.mounted) {
+                messenger.showSnackBar(
+                  SnackBar(content: Text(loc.recognitionSelectionChanged)),
+                );
+              }
+            },
+          ),
         ContextMenuItem(
           icon: const PhosphorIcon(PhosphorIconsLight.copySimple),
           onPressed: () async {

@@ -202,6 +202,13 @@ class PenRenderer extends CombinableRenderer<PenElement> {
     _build(canvas, combined: true);
   }
 
+  /// Draw just the ink geometry without textures, color or blur.
+  void paintSilhouette(Canvas canvas, Paint paint) {
+    _ensurePaths();
+    if (_cachedFillPath case final path?) canvas.drawPath(path, paint);
+    if (_cachedStrokePath case final path?) canvas.drawPath(path, paint);
+  }
+
   void _build(Canvas canvas, {bool combined = false}) {
     final points = element.points;
     if (points.isEmpty) return;

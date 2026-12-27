@@ -36,9 +36,12 @@ import '../api/save.dart';
 import '../cubits/settings.dart';
 import '../dialogs/export/batch.dart';
 import '../dialogs/import/pages.dart';
+import '../dialogs/recognition/confirm.dart';
 import '../helpers/element.dart';
 import '../helpers/rect.dart';
 import 'onenote.dart';
+import 'recognition/model_archive.dart';
+import 'recognition/store.dart';
 
 enum _OneNoteXpsFallback { manual, skipAll }
 
@@ -401,6 +404,7 @@ class ImportService(
     } else if (data is List) {
       bytes = Uint8List.fromList(List<int>.from(data));
     } else if (data is NoteData) {
+      if (data.type == NoteFileType.model) return _importModel(data);
       if (data.getMetadata()?.type == NoteFileType.pack) {
         return _importPack(data);
       }
@@ -582,6 +586,13 @@ class ImportService(
   }) async {
     try {
       final file = NoteFile(bytes);
+      if (hasModelEntries(bytes)) {
+        final model = openModelArchive(bytes);
+        if (model.type != NoteFileType.model) {
+          throw const FormatException('Invalid model metadata');
+        }
+        return await _importModel(model, bytes);
+      }
       final encrypted = file.isEncrypted();
       if (encrypted && preserveEncrypted) {
         return ImportResult.file(service: this, file: file);
@@ -634,6 +645,7 @@ class ImportService(
         ),
         .template => _importTemplate(data, templateSystem),
         .pack => _importPack(data, document, packSystem, name),
+        .model => _importModel(data, bytes),
         _ => showDialog(
           context: context,
           builder: (context) => UnknownImportConfirmationDialog(
@@ -739,6 +751,38 @@ class ImportService(
       templateSystem.createFile(template.name ?? '', template);
     }
     return ImportResult(service: this, document: template.createDocument());
+  }
+
+  // A model is installed on this device, never added to the open document.
+  Future<ImportResult?> _importModel(NoteData model, [Uint8List? bytes]) async {
+    final loc = AppLocalizations.of(context);
+    final confirmed = await showModelImportConfirmation(
+      context,
+      model.name ?? '',
+    );
+    if (!confirmed || !context.mounted) return _handled();
+    try {
+      final installed = await RecognitionModelStore().importModel(
+        bytes ?? model.exportAsBytes(),
+      );
+      if (context.mounted) {
+        ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+          SnackBar(content: Text('${loc.installed} · ${installed.name}')),
+        );
+      }
+    } catch (error) {
+      if (context.mounted) {
+        await showDialog<void>(
+          context: context,
+          builder: (_) => UnknownImportConfirmationDialog(
+            message: error is FormatException
+                ? loc.invalidHandwritingModel
+                : loc.modelStorageError,
+          ),
+        );
+      }
+    }
+    return _handled();
   }
 
   Future<ImportResult?> _importPack(

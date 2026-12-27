@@ -1,3 +1,6 @@
+export 'package:lw_handwriting/lw_handwriting.dart'
+    show HandwritingModel, HandwritingOutputOrder;
+
 export 'src/converter/core.dart';
 export 'src/converter/text.dart';
 export 'src/converter/note.dart';

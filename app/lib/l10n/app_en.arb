@@ -820,8 +820,48 @@
   },
   "syncModeManualDescription": "Only syncs when you start it yourself.",
   "search": "Search",
+  "searchOptions": "Search options",
+  "searchHandwriting": "Search handwriting",
+  "handwritingPen": "Handwriting pen",
+  "autoConvertHandwriting": "Automatically convert handwriting to text",
+  "writingPause": "Writing pause (seconds)",
+  "defaultHandwritingModel": "Device default",
+  "missingHandwritingModel": "This model is not installed on this device.",
+  "noHandwritingModel": "Install a handwriting model to convert pen strokes.",
+  "confirmHandwriting": "Review before converting",
+  "keepHandwriting": "Keep original handwriting",
+  "usePenColor": "Use pen color",
+  "automaticFontSize": "Automatic font size",
+  "convertToText": "Convert to text",
+  "penConversionFailed": "Could not convert the handwriting. Your strokes were kept.",
+  "handwriting": "Handwriting",
+  "searchCaseSensitive": "Match case",
+  "searchSimilar": "Match similar spellings",
+  "searchNormalize": "Match spelling variants such as ß/ss, ä/ae and œ/oe",
+  "searchIgnoreAccents": "Ignore accents (año = ano)",
+  "searchAllText": "Include typed text in fuzzy search",
+  "searchTolerance": "Error tolerance",
+  "searchSimilarity": "{percent}% similar",
+  "searchIndexing": "Indexing handwriting",
+  "searchIndexFailed": "Some handwriting could not be indexed.",
+  "searchModelNeeded": "Install a handwriting model to search pen strokes.",
+  "handwritingIndexing": "Handwriting indexing",
+  "onDemand": "On demand",
+  "handwritingIndexOnDemand": "Start when you first search handwriting in a document.",
+  "handwritingIndexAutomatic": "Start when you open a document.",
+  "handwritingIndexOff": "Skip handwriting in search.",
+  "clearHandwritingCache": "Clear handwriting search cache",
+  "handwritingCacheCleared": "Handwriting search cache cleared.",
+  "handwritingCacheClearFailed": "Could not clear the handwriting search cache.",
+  "@searchSimilarity": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
   "searchDocument": "Search this document",
-  "searchDocumentHelp": "Find pages, text, areas, waypoints, and tools.",
+  "searchDocumentHelp": "Find pages, text, handwriting, areas, waypoints, and tools. Use quotes for an exact phrase.",
   "searchNoResults": "No results found",
   "searchNoResultsHelp": "Try a different word or phrase.",
   "searchFailed": "Search couldn't be completed",
@@ -1833,5 +1873,21 @@
         "type": "String"
       }
     }
-  }
+  },
+  "recognizeText": "Recognize text",
+  "recognizedText": "Recognized text",
+  "recognitionModel": "Handwriting model",
+  "manageModels": "Manage models",
+  "noRecognitionModels": "Import a handwriting model to recognize the selected strokes on this device.",
+  "recognitionFailed": "Could not recognize this selection. Try another model or a smaller selection.",
+  "noTextRecognized": "No text recognized",
+  "replaceOriginal": "Replace original",
+  "recognizeAgain": "Recognize again",
+  "handwritingModels": "Handwriting models",
+  "handwritingModelsDescription": "Import a Butterfly model (.bfly) from a trusted source. Select a model to use it for handwriting recognition on this device.",
+  "importModel": "Import model",
+  "invalidHandwritingModel": "This file is not a supported Butterfly handwriting model.",
+  "modelStorageError": "Could not access the models on this device. Check available storage and try again.",
+  "recognitionSelectionChanged": "The handwriting changed. Select it again to recognize the updated text.",
+  "confirmModelImport": "Install this handwriting model on this device? Only install models from sources you trust."
 }

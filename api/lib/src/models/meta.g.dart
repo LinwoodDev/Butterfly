@@ -49,6 +49,7 @@ const _$NoteFileTypeEnumMap = {
   NoteFileType.document: 'document',
   NoteFileType.template: 'template',
   NoteFileType.pack: 'pack',
+  NoteFileType.model: 'model',
 };
 
 Value? _$JsonConverterFromJson<Json, Value>(

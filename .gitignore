@@ -10,4 +10,5 @@
 docs_old/
 ./snap/
 .offline-build/
+pubspec_overrides.yaml
 

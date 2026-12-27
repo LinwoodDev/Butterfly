@@ -27,6 +27,7 @@ import '../renderers/renderer.dart';
 import '../selections/selection.dart';
 import '../services/asset.dart';
 import '../services/network.dart';
+import '../services/recognition/search_index.dart';
 
 part 'document_state.dart';
 
@@ -291,7 +292,57 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
         ),
       );
 
+  late final handwritingIndex = HandwritingIndex(
+    inputActive: () => editorController.saveCubit.canvasInputActive,
+    viewport: () {
+      final viewport = editorController.rendererCubit.state.cameraViewport;
+      final size = viewport.viewportSize ?? viewport.toRealSize();
+      return transformCubit.state.localToGlobalRect(Offset.zero & size);
+    },
+  );
+  StreamSubscription<DocumentState>? _indexChanges;
+  StreamSubscription<AssetLocation>? _indexLocation;
+  AppLifecycleListener? _indexLifecycle;
+
+  void _refreshIndex(DocumentState current) {
+    if (current is! DocumentLoaded) return;
+    final save = editorController.saveCubit;
+    final location = save.state.location;
+    final disk = !location.isEmpty && save.state.embedding == null;
+    handwritingIndex.update(
+      current.data,
+      current.page,
+      current.pageName,
+      documentId: disk
+          ? jsonEncode([
+              location.remote,
+              location.path,
+              location.absolute,
+              current.metadata.createdAt?.toUtc().toIso8601String(),
+            ])
+          : null,
+      invisibleLayers: current.invisibleLayers,
+      encrypted:
+          location.remote.isNotEmpty &&
+          save.getRemoteStorage()?.isConnectionEncryptionEnabled == true,
+    );
+  }
+
   void _init() {
+    _indexChanges = stream.listen(_refreshIndex);
+    _indexLocation = editorController.saveCubit.stream
+        .map((s) => s.location)
+        .distinct()
+        .listen((_) => _refreshIndex(state));
+    void lifecycle(AppLifecycleState state) => handwritingIndex.setPaused(
+      state == AppLifecycleState.hidden ||
+          state == AppLifecycleState.paused ||
+          state == AppLifecycleState.detached,
+    );
+    _indexLifecycle = AppLifecycleListener(onStateChange: lifecycle);
+    final initial = WidgetsBinding.instance.lifecycleState;
+    if (initial != null) lifecycle(initial);
+    _refreshIndex(state);
     on<PagesAdded>((event, emit) async {
       final current = state;
       if (current is! DocumentLoadSuccess) return;
@@ -2308,6 +2359,12 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
 
   @override
   Future<void> close() async {
+    _indexLifecycle?.dispose();
+    if (_indexChanges != null) {
+      handwritingIndex.dispose();
+      unawaited(_indexChanges?.cancel());
+      unawaited(_indexLocation?.cancel());
+    }
     await _historyReloadRunner.disposeAndWait();
     clearHistory();
     final currentState = state;

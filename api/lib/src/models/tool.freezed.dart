@@ -12,6 +12,79 @@ part of 'tool.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
+/// @nodoc
+mixin _$HandwritingConversion {
+
+
+/// Create a copy of HandwritingConversion
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$HandwritingConversionCopyWith<HandwritingConversion> get copyWith => _$HandwritingConversionCopyWithImpl<HandwritingConversion>(this as HandwritingConversion, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as HandwritingConversion;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is HandwritingConversion&&(identical(other.delay, _this.delay) || other.delay == _this.delay)&&(identical(other.modelId, _this.modelId) || other.modelId == _this.modelId)&&(identical(other.keepOriginal, _this.keepOriginal) || other.keepOriginal == _this.keepOriginal)&&(identical(other.usePenColor, _this.usePenColor) || other.usePenColor == _this.usePenColor)&&(identical(other.fontSize, _this.fontSize) || other.fontSize == _this.fontSize)&&(identical(other.style, _this.style) || other.style == _this.style)&&(identical(other.confirm, _this.confirm) || other.confirm == _this.confirm));
+}
+
+
+@override
+int get hashCode {
+  final _this = this as HandwritingConversion;
+  return Object.hash(runtimeType,_this.delay,_this.modelId,_this.keepOriginal,_this.usePenColor,_this.fontSize,_this.style,_this.confirm);
+}
+
+@override
+String toString() {
+  final _this = this as HandwritingConversion;
+  return 'HandwritingConversion(delay: ${_this.delay}, modelId: ${_this.modelId}, keepOriginal: ${_this.keepOriginal}, usePenColor: ${_this.usePenColor}, fontSize: ${_this.fontSize}, style: ${_this.style}, confirm: ${_this.confirm})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $HandwritingConversionCopyWith<$Res>  {
+  factory $HandwritingConversionCopyWith(HandwritingConversion value, $Res Function(HandwritingConversion) _then) = _$HandwritingConversionCopyWithImpl;
+@useResult
+$Res call({
+ double delay, String? modelId, bool keepOriginal, bool usePenColor, double? fontSize, HandwritingTextStyle style, bool confirm
+});
+
+
+
+
+}
+/// @nodoc
+class _$HandwritingConversionCopyWithImpl<$Res>
+    implements $HandwritingConversionCopyWith<$Res> {
+  _$HandwritingConversionCopyWithImpl(this._self, this._then);
+
+  final HandwritingConversion _self;
+  final $Res Function(HandwritingConversion) _then;
+
+/// Create a copy of HandwritingConversion
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? delay = null,Object? modelId = freezed,Object? keepOriginal = null,Object? usePenColor = null,Object? fontSize = freezed,Object? style = null,Object? confirm = null,}) {
+  return _then(HandwritingConversion(
+delay: null == delay ? _self.delay : delay // ignore: cast_nullable_to_non_nullable
+as double,modelId: freezed == modelId ? _self.modelId : modelId // ignore: cast_nullable_to_non_nullable
+as String?,keepOriginal: null == keepOriginal ? _self.keepOriginal : keepOriginal // ignore: cast_nullable_to_non_nullable
+as bool,usePenColor: null == usePenColor ? _self.usePenColor : usePenColor // ignore: cast_nullable_to_non_nullable
+as bool,fontSize: freezed == fontSize ? _self.fontSize : fontSize // ignore: cast_nullable_to_non_nullable
+as double?,style: null == style ? _self.style : style // ignore: cast_nullable_to_non_nullable
+as HandwritingTextStyle,confirm: null == confirm ? _self.confirm : confirm // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
+}
+
+
+
 Tool _$ToolFromJson(
   Map<String, dynamic> json
 ) {
@@ -666,7 +739,7 @@ $NamedItemCopyWith<TextStyleSheet, $Res>? get styleSheet {
 @JsonSerializable()
 
 class PenTool extends Tool {
-   PenTool({this.name = '', this.displayIcon = '', @IdJsonConverter() this.id, this.zoomDependent = false, this.shapeDetectionTime = 0.5, this.shapeDetectionEnabled = false, this.combinePaths = false, this.property = const PenProperty(),  String? $type}): $type = $type ?? 'pen',super._();
+   PenTool({this.name = '', this.displayIcon = '', @IdJsonConverter() this.id, this.zoomDependent = false, this.shapeDetectionTime = 0.5, this.shapeDetectionEnabled = false, this.combinePaths = false, this.property = const PenProperty(), @JsonKey(includeIfNull: false, fromJson: _readHandwriting) this.handwriting,  String? $type}): $type = $type ?? 'pen',super._();
   factory PenTool.fromJson(Map<String, dynamic> json) => _$PenToolFromJson(json);
 
 @override@JsonKey() final  String name;
@@ -677,6 +750,7 @@ class PenTool extends Tool {
 @JsonKey() final  bool shapeDetectionEnabled;
 @JsonKey() final  bool combinePaths;
 @JsonKey() final  PenProperty property;
+@JsonKey(includeIfNull: false, fromJson: _readHandwriting) final  HandwritingConversion? handwriting;
 
 @JsonKey(name: 'type')
 final String $type;
@@ -697,7 +771,7 @@ Map<String, dynamic> toJson() {
 
 @override
 String toString() {
-    return 'Tool.pen(name: $name, displayIcon: $displayIcon, id: $id, zoomDependent: $zoomDependent, shapeDetectionTime: $shapeDetectionTime, shapeDetectionEnabled: $shapeDetectionEnabled, combinePaths: $combinePaths, property: $property)';
+    return 'Tool.pen(name: $name, displayIcon: $displayIcon, id: $id, zoomDependent: $zoomDependent, shapeDetectionTime: $shapeDetectionTime, shapeDetectionEnabled: $shapeDetectionEnabled, combinePaths: $combinePaths, property: $property, handwriting: $handwriting)';
 }
 
 
@@ -708,11 +782,11 @@ abstract mixin class $PenToolCopyWith<$Res> implements $ToolCopyWith<$Res> {
   factory $PenToolCopyWith(PenTool value, $Res Function(PenTool) _then) = _$PenToolCopyWithImpl;
 @override @useResult
 $Res call({
- String name, String displayIcon,@IdJsonConverter() String? id, bool zoomDependent, double shapeDetectionTime, bool shapeDetectionEnabled, bool combinePaths, PenProperty property
+ String name, String displayIcon,@IdJsonConverter() String? id, bool zoomDependent, double shapeDetectionTime, bool shapeDetectionEnabled, bool combinePaths, PenProperty property,@JsonKey(includeIfNull: false, fromJson: _readHandwriting) HandwritingConversion? handwriting
 });
 
 
-
+$HandwritingConversionCopyWith<$Res>? get handwriting;
 
 }
 /// @nodoc
@@ -725,7 +799,7 @@ class _$PenToolCopyWithImpl<$Res>
 
 /// Create a copy of Tool
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? name = null,Object? displayIcon = null,Object? id = freezed,Object? zoomDependent = null,Object? shapeDetectionTime = null,Object? shapeDetectionEnabled = null,Object? combinePaths = null,Object? property = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? name = null,Object? displayIcon = null,Object? id = freezed,Object? zoomDependent = null,Object? shapeDetectionTime = null,Object? shapeDetectionEnabled = null,Object? combinePaths = null,Object? property = freezed,Object? handwriting = freezed,}) {
   return _then(PenTool(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,displayIcon: null == displayIcon ? _self.displayIcon : displayIcon // ignore: cast_nullable_to_non_nullable
@@ -735,11 +809,24 @@ as bool,shapeDetectionTime: null == shapeDetectionTime ? _self.shapeDetectionTim
 as double,shapeDetectionEnabled: null == shapeDetectionEnabled ? _self.shapeDetectionEnabled : shapeDetectionEnabled // ignore: cast_nullable_to_non_nullable
 as bool,combinePaths: null == combinePaths ? _self.combinePaths : combinePaths // ignore: cast_nullable_to_non_nullable
 as bool,property: freezed == property ? _self.property : property // ignore: cast_nullable_to_non_nullable
-as PenProperty,
+as PenProperty,handwriting: freezed == handwriting ? _self.handwriting : handwriting // ignore: cast_nullable_to_non_nullable
+as HandwritingConversion?,
   ));
 }
 
+/// Create a copy of Tool
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$HandwritingConversionCopyWith<$Res>? get handwriting {
+    if (_self.handwriting == null) {
+    return null;
+  }
 
+  return $HandwritingConversionCopyWith<$Res>(_self.handwriting!, (value) {
+    return _then(_self.copyWith(handwriting: value));
+  });
+}
 }
 
 /// @nodoc
