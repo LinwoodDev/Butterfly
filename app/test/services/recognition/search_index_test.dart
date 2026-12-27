@@ -2,58 +2,14 @@ import 'dart:async';
 import 'dart:ui';
 
 import 'package:archive/archive.dart';
-import 'package:butterfly/services/recognition/ink.dart';
-import 'package:butterfly/services/recognition/recognition.dart';
 import 'package:butterfly/services/recognition/search_cache.dart';
 import 'package:butterfly/services/recognition/search_index.dart';
 import 'package:butterfly/services/recognition/search_preferences.dart';
-import 'package:butterfly/services/recognition/store.dart';
 import 'package:butterfly_api/butterfly_api.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lw_file_system/lw_file_system.dart';
 
-class _Store extends Fake implements RecognitionModelStore {
-  @override
-  Future<List<InstalledModel>> list() async => const [
-    InstalledModel(
-      id: 'model',
-      profile: 'ctc-strokes-v1',
-      name: 'Model',
-      languages: [],
-      size: 1,
-    ),
-  ];
-}
-
-class _Recognizer extends Fake implements BackgroundRecognition {
-  final calls = <String>[];
-  int prepared = 0;
-  Completer<String>? pending;
-
-  @override
-  Future<HandwritingModel> prepare(String modelId) async {
-    prepared++;
-    return const HandwritingModel(
-      profile: 'ctc-strokes-v1',
-      vocabulary: ['', 'a'],
-      height: 1,
-      maxWidth: 1024,
-    );
-  }
-
-  @override
-  Future<String> recognize(InkLine line) async {
-    final stroke = line.strokes.single.element;
-    calls.add(stroke.id!);
-    final wait = pending;
-    pending = null;
-    if (wait != null) return wait.future;
-    return 'width ${stroke.points.last.x.round()}';
-  }
-
-  @override
-  void close() {}
-}
+import '../../helpers/recognition.dart';
 
 DocumentPage _page(double width, {bool second = true, String id = 'a'}) =>
     DocumentPage(
@@ -75,14 +31,16 @@ DocumentPage _page(double width, {bool second = true, String id = 'a'}) =>
 void main() {
   const document = 'note.bfly';
   late MockKeyFileSystem files;
-  late _Recognizer recognizer;
+  late FakeRecognizer recognizer;
+  final calls = <String>[];
+  Completer<String>? pending;
   late NoteData data;
   late String pageId;
   late HandwritingIndex index;
   late SearchPreferences preferences;
 
   HandwritingIndex open() => HandwritingIndex(
-    store: _Store(),
+    store: MockModelStore(),
     cache: HandwritingCache(fileSystem: files),
     preferences: preferences,
     recognition: recognizer,
@@ -95,7 +53,16 @@ void main() {
   setUp(() {
     files = MockKeyFileSystem();
     preferences = SearchPreferences();
-    recognizer = _Recognizer();
+    calls.clear();
+    pending = null;
+    recognizer = FakeRecognizer((line) async {
+      final stroke = line.strokes.single.element;
+      calls.add(stroke.id!);
+      final wait = pending;
+      pending = null;
+      if (wait != null) return wait.future;
+      return 'width ${stroke.points.last.x.round()}';
+    });
     (data, pageId) = NoteData(Archive()).setPage(_page(10), 'Page');
     index = open();
   });
@@ -109,7 +76,7 @@ void main() {
       index.setPaused(true);
       update(_page(10));
       await tester.pump(const Duration(seconds: 4));
-      expect(recognizer.calls, isEmpty);
+      expect(calls, isEmpty);
       index.setPaused(false);
       await tester.pump(const Duration(seconds: 1));
       expect(index.lines, hasLength(2));
@@ -119,7 +86,7 @@ void main() {
       index.request();
       await tester.pump(const Duration(seconds: 4));
       expect(index.lines, isEmpty);
-      expect(recognizer.calls, hasLength(2));
+      expect(calls, hasLength(2));
     },
   );
 
@@ -134,7 +101,7 @@ void main() {
       update(_page(10));
       index.request();
       await tester.pump(const Duration(seconds: 1));
-      expect(recognizer.calls, ['b', 'a', 'near', 'far']);
+      expect(calls, ['b', 'a', 'near', 'far']);
       expect(index.lines.last.page, data.resolvePageId('Far'));
     },
   );
@@ -144,7 +111,7 @@ void main() {
     (tester) async {
       update(_page(10));
       await tester.pump(const Duration(seconds: 4));
-      expect(recognizer.calls, isEmpty);
+      expect(calls, isEmpty);
       index.request();
       await tester.pump(const Duration(seconds: 1));
       expect(
@@ -154,7 +121,7 @@ void main() {
 
       index.dispose();
       index = open();
-      recognizer.calls.clear();
+      calls.clear();
       recognizer.prepared = 0;
       update(_page(10));
       await tester.pump(const Duration(seconds: 4));
@@ -162,16 +129,16 @@ void main() {
         index.lines.map((l) => l.elementIds.single),
         unorderedEquals(['a', 'b']),
       );
-      expect(recognizer.calls, isEmpty);
+      expect(calls, isEmpty);
       expect(recognizer.prepared, 0);
 
       update(_page(15));
       await tester.pump(const Duration(seconds: 2));
       update(_page(20));
       await tester.pump(const Duration(seconds: 2));
-      expect(recognizer.calls, isEmpty);
+      expect(calls, isEmpty);
       await tester.pump(const Duration(seconds: 2));
-      expect(recognizer.calls, ['a']);
+      expect(calls, ['a']);
       expect(
         index.lines.map((l) => l.text),
         unorderedEquals(['width 20', 'width 30']),
@@ -180,27 +147,26 @@ void main() {
       update(_page(20, second: false));
       await tester.pump(const Duration(seconds: 4));
       expect(index.lines.single.elementIds, ['a']);
-      expect(recognizer.calls, ['a']);
+      expect(calls, ['a']);
     },
   );
 
   testWidgets('a superseded recognition cannot publish a stale result', (
     tester,
   ) async {
-    final pending = Completer<String>();
-    recognizer.pending = pending;
+    final result = pending = Completer<String>();
     update(_page(10, second: false));
     index.request();
     await tester.pump(const Duration(seconds: 1));
-    expect(recognizer.calls, ['a']);
+    expect(calls, ['a']);
     update(_page(20, second: false));
-    pending.complete('stale');
+    result.complete('stale');
     await tester.pump();
     expect(index.lines, isEmpty);
     await tester.pump(const Duration(seconds: 4));
     expect(index.lines.single.text, 'width 20');
     final saved = await HandwritingCache(fileSystem: files)
-        .read(document, 'model');
+        .read(document, localModel.id);
     expect(saved!.values, ['width 20']);
   });
 

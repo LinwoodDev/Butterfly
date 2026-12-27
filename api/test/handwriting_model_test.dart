@@ -22,40 +22,8 @@ void main() {
   final weights = Uint8List.fromList([0x08, 0x07, 0x12, 0x00]);
   final empty = NoteData(Archive()).setMetadata(metadata);
 
-  test('stroke profile preserves sample density and limits sequence size', () {
-    const strokes = HandwritingModel(
-      profile: 'ctc-strokes-v1',
-      height: 1,
-      maxWidth: 8192,
-      pointsPerUnit: 24,
-      vocabulary: ['', 'a'],
-    );
-    final data = empty.setHandwritingModel(strokes, weights);
-    final reopened = NoteData.fromData(data.exportAsBytes());
-    expect(reopened.getHandwritingModel(), strokes);
-    for (final change in [
-      {'height': 2},
-      {'maxWidth': 8193},
-      {'widthMultiple': 2},
-      {'pointsPerUnit': 0},
-      {'pointsPerUnit': 4.5},
-      {'pointsPerUnit': 257},
-    ]) {
-      expect(
-        () => HandwritingModel.fromJson({...strokes.toJson(), ...change}),
-        throwsFormatException,
-      );
-    }
-  });
-
   test('the CTC profile is independent of the model format', () {
-    final alternative = HandwritingModel.fromJson({
-      'format': 'other',
-      'profile': 'ctc-line-v1',
-      'height': 64,
-      'maxWidth': 1024,
-      'vocabulary': ['', 'a'],
-    });
+    final alternative = model.copyWith(format: 'other');
     final file = empty.setHandwritingModel(alternative, weights);
     final reopened = NoteData.fromData(file.exportAsBytes());
     expect(reopened.getHandwritingModel()!.format, 'other');
@@ -94,33 +62,11 @@ void main() {
     expect(() => pack.setHandwritingModel(model, weights), throwsStateError);
   });
 
-  test('rejects malformed, oversized and incompatible manifests', () {
-    for (final change in [
-      {'profile': 'unknown'},
-      {'task': 'other'},
-      {'format': ' '},
-      {'height': -1},
-      {'height': 64.5},
-      {'height': 512, 'maxWidth': 8192},
-      {'widthMultiple': 0},
-      {'widthMultiple': 3},
-      {'std': 0},
-      {'blankIndex': 4},
-      {
-        'vocabulary': ['', 'a' * 65],
-      },
-      {
-        'vocabulary': [''],
-      },
-      {
-        'vocabulary': [null, 'A'],
-      },
-    ]) {
-      final data = empty.setAsset(
-        kModelManifestArchiveFile,
-        utf8.encode(jsonEncode({...model.toJson(), ...change})),
-      );
-      expect(data.getHandwritingModel(), isNull, reason: '$change');
-    }
+  test('malformed manifests are ignored', () {
+    final data = empty.setAsset(
+      kModelManifestArchiveFile,
+      utf8.encode('{"profile":"unknown"}'),
+    );
+    expect(data.getHandwritingModel(), isNull);
   });
 }

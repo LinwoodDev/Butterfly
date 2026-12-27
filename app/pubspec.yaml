@@ -20,6 +20,11 @@ environment:
   flutter: 3.50.4
 
 dependencies:
+  lw_handwriting:
+    git:
+      url: https://github.com/LinwoodDev/dart_pkgs.git
+      path: packages/lw_handwriting
+      ref: abd5eec1c171625c4156569676d28381a7a4b318
   flutter:
     sdk: flutter
   flutter_localizations:
@@ -70,12 +75,12 @@ dependencies:
   settings_leap:
     git:
       url: https://github.com/LinwoodDev/dart_pkgs.git
-      ref: ceaeb18ad4a3dfc081f220b97d1521bc41108a56
+      ref: 6641c63151ccf9901caf9cc63594a92498099bba
       path: packages/settings_leap
   material_leap:
     git:
       url: https://github.com/LinwoodDev/dart_pkgs.git
-      ref: db9206ef646d4477ee899942ed8f23ed8c95053d
+      ref: bc8e4ada55e2c75ba4983b60a706206e480b8669
       path: packages/material_leap
   lw_sysapi:
     git:
@@ -121,7 +126,6 @@ dependencies:
       ref: 8b73219ac9c6bc7e8690d3b01a9920877f654eeb
   markdown: ^7.3.1
   image: ^4.10.1
-  onnx_runtime_dart: ^0.10.7
   one_dollar_unistroke_recognizer: ^1.3.5
   flutter_rust_bridge: ^2.13.0
   onenote_parser:

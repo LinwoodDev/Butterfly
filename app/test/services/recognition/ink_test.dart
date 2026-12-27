@@ -1,4 +1,3 @@
-import 'dart:typed_data';
 import 'dart:ui';
 
 import 'package:butterfly/renderers/renderer.dart';
@@ -52,7 +51,10 @@ void main() {
     final dot = _stroke(10, 53, dy: 0);
     final crossbar = _stroke(5, 28, dx: 10, dy: 0);
     final selection = InkSelection([second, first, dot, crossbar]);
-    expect(selection.lines, hasLength(2));
+    expect(selection.lines.map((line) => line.strokes), [
+      [first, crossbar],
+      [second, dot],
+    ]);
     expect(
       selection.lines.first.bounds,
       first.expandedRect.expandToInclude(crossbar.expandedRect),
@@ -63,63 +65,7 @@ void main() {
     );
   });
 
-  test(
-    'stroke features keep drawing order, mark pen lifts and include dots',
-    () {
-      final line = InkSelection([_stroke(10, 10), _stroke(20, 5, dy: 0)])
-          .lines
-          .single;
-      final samples = line.sampleStrokes(pointsPerUnit: 2, maxPoints: 4);
-      // The dot is above the body but was drawn last. Height is 25 units.
-      expect(
-        samples,
-        Float32List.fromList([0, 0, 1, 0, .4, 0, 0, .4, 0, .4, -1, 1]),
-      );
-      expect(
-        () => line.sampleStrokes(pointsPerUnit: 2, maxPoints: 3),
-        throwsFormatException,
-      );
-    },
-  );
-
-  test('samples at equal arc lengths, skipping repeated points', () {
-    final line = InkSelection([
-      PenRenderer(
-        PenElement(
-          points: const [
-            PathPoint(0, 0),
-            PathPoint(0, 0),
-            PathPoint(3, 0),
-            PathPoint(10, 0),
-            PathPoint(10, 10),
-            PathPoint(10, 10),
-          ],
-        ),
-      ),
-    ]).lines.single;
-    expect(line.sampleStrokes(pointsPerUnit: 1, maxPoints: 3), [
-      0,
-      0,
-      1,
-      1,
-      0,
-      0,
-      0,
-      1,
-      0,
-    ]);
-  });
-
-  test('stroke samples use transformed points and handle horizontal ink', () {
-    final flat = InkSelection([_stroke(1, 2, dx: 20, dy: 0)]).lines.single;
-    expect(flat.sampleStrokes(pointsPerUnit: 1, maxPoints: 2), [
-      0,
-      0,
-      1,
-      1,
-      0,
-      0,
-    ]);
+  test('stroke samples use transformed points', () {
     final transformed = InkSelection([_stroke(1, 2, rotation: 90, shear: .5)])
         .lines
         .single;

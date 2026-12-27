@@ -62,7 +62,6 @@ Future<int> buildServiceWorker(Directory directory) async {
     'index.html',
     'flutter_bootstrap.js',
     'manifest.json',
-    'recognition.js',
   ]) {
     if (!files.containsKey(required)) {
       throw StateError('Missing web build file: $required');

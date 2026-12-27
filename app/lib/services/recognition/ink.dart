@@ -5,6 +5,8 @@ import 'dart:ui';
 import 'package:butterfly/cubits/transform.dart';
 import 'package:butterfly/renderers/renderer.dart';
 import 'package:butterfly_api/butterfly_api.dart';
+import 'package:lw_handwriting/lw_handwriting.dart';
+import 'package:material_leap/material_leap.dart';
 
 /// Selected ink in document coordinates, independent of the current viewport.
 class InkSelection {
@@ -41,7 +43,7 @@ Rect _bounds(List<PenRenderer> strokes) => strokes
     .map((stroke) => stroke.expandedRect)
     .reduce((a, b) => a.expandToInclude(b));
 
-class InkLine {
+class InkLine implements RecognitionLine {
   final List<PenRenderer> strokes;
   late final Rect bounds = _bounds(strokes);
 
@@ -49,71 +51,24 @@ class InkLine {
   InkLine.fromStrokes(Iterable<PenRenderer> strokes)
     : strokes = List.unmodifiable(strokes);
 
-  /// Samples centerlines at even arc-length intervals. Each triple is the
-  /// normalized displacement from the previous point and a pen-down flag.
+  @override
   Float32List sampleStrokes({
     required int pointsPerUnit,
     required int maxPoints,
-  }) {
-    final paths = [
+  }) => sampleStrokeFeatures(
+    [
       for (final stroke in strokes)
         [
           for (final p in stroke.element.points)
-            stroke.transformPoint(Offset(p.x, p.y)),
+            stroke.transformPoint(Offset(p.x, p.y)).toPoint(),
         ],
-    ];
-    // Measure the trajectory itself: pen thickness must not affect sampling.
-    var extent = Rect.fromPoints(paths.first.first, paths.first.first);
-    for (final path in paths) {
-      for (final p in path) {
-        extent = extent.expandToInclude(Rect.fromPoints(p, p));
-      }
-    }
-    // A rotated horizontal stroke can retain a tiny nonzero vertical span.
-    final unit = extent.height > extent.width * 1e-12
-        ? extent.height
-        : extent.width > 0
-        ? extent.width
-        : 1.0;
-    final features = <double>[];
-    var previous = paths.first.first;
-    for (final path in paths) {
-      final lengths = Float64List(path.length);
-      for (var i = 1; i < path.length; i++) {
-        lengths[i] = lengths[i - 1] + (path[i] - path[i - 1]).distance;
-      }
-      final intervals = lengths.last * pointsPerUnit / unit;
-      if (!intervals.isFinite ||
-          intervals > maxPoints - features.length ~/ 3 - 1) {
-        throw const FormatException('Stroke sequence exceeds model limit');
-      }
-      final count = intervals.ceil();
-      var end = 1;
-      for (var i = 0; i <= count; i++) {
-        var point = path.first;
-        if (i == count) {
-          point = path.last;
-        } else if (i > 0) {
-          final target = i * lengths.last / count;
-          while (end < lengths.length - 1 && lengths[end] < target) {
-            end++;
-          }
-          final start = lengths[end - 1];
-          final fraction = (target - start) / (lengths[end] - start);
-          point = path[end - 1] + (path[end] - path[end - 1]) * fraction;
-        }
-        final delta = (point - previous) / unit;
-        features
-          ..add(delta.dx)
-          ..add(delta.dy)
-          ..add(i == 0 ? 1 : 0);
-        previous = point;
-      }
-    }
-    return Float32List.fromList(features);
-  }
+    ],
+    pointsPerUnit: pointsPerUnit,
+    maxPoints: maxPoints,
+  );
 
   /// Grayscale row-major pixels. Model alignment adds white space on the right.
+  @override
   Future<({Uint8List pixels, int width})> rasterize({
     required int height,
     required int maxWidth,

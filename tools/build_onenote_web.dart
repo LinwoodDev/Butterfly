@@ -1,5 +1,6 @@
-import 'dart:convert';
 import 'dart:io';
+
+import 'app_package.dart';
 
 const oneNoteWebFiles = [
   'rust_lib_onenote_parser.js',
@@ -8,20 +9,7 @@ const oneNoteWebFiles = [
 
 Future<void> main() async {
   final app = Directory.fromUri(Platform.script.resolve('../app/'));
-  final config = File.fromUri(
-    app.uri.resolve('.dart_tool/package_config.json'),
-  );
-  if (!config.existsSync()) {
-    throw StateError('Run "flutter pub get" in app first.');
-  }
-  final packages = jsonDecode(config.readAsStringSync())['packages'] as List;
-  final parser = packages.singleWhere(
-    (entry) => entry['name'] == 'onenote_parser',
-  );
-  await buildOneNoteWeb(
-    app: app,
-    parser: Directory.fromUri(config.uri.resolve(parser['rootUri'] as String)),
-  );
+  await buildOneNoteWeb(app: app, parser: appPackage(app, 'onenote_parser'));
 }
 
 /// Build the same module for local, container and offline releases.

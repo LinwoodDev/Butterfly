@@ -1,3 +1,5 @@
+export 'package:lw_handwriting/lw_handwriting.dart' show HandwritingModel;
+
 export 'src/converter/core.dart';
 export 'src/converter/text.dart';
 export 'src/converter/note.dart';
@@ -11,7 +13,6 @@ export 'src/models/colors.dart';
 export 'src/models/data.dart';
 export 'src/models/element.dart';
 export 'src/models/export.dart';
-export 'src/models/handwriting_model.dart';
 export 'src/models/info.dart';
 export 'src/models/meta.dart';
 export 'src/models/pack.dart';

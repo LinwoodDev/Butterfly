@@ -2,71 +2,21 @@ import 'dart:async';
 
 import 'package:butterfly/bloc/document_bloc.dart';
 import 'package:butterfly/handlers/pen_conversion.dart';
-import 'package:butterfly/services/recognition/ink.dart';
-import 'package:butterfly/services/recognition/recognition.dart';
-import 'package:butterfly/services/recognition/store.dart';
 import 'package:butterfly/src/generated/i18n/app_localizations.dart';
 import 'package:butterfly_api/butterfly_api.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-class _Store extends Fake implements RecognitionModelStore {
-  @override
-  Future<List<InstalledModel>> list() async => const [
-    InstalledModel(id: 'local', name: 'Local', languages: [], size: 12),
-  ];
-}
-
-class _Recognizer extends Fake implements BackgroundRecognition {
-  final requests = <Completer<String>>[];
-  final prepared = <String>[];
-
-  @override
-  Future<HandwritingModel> prepare(String modelId) async {
-    prepared.add(modelId);
-    return const HandwritingModel(
-      profile: 'ctc-strokes-v1',
-      vocabulary: ['', 'a'],
-      height: 1,
-      maxWidth: 1024,
-    );
-  }
-
-  @override
-  Future<String> recognize(InkLine line) {
-    final result = Completer<String>();
-    requests.add(result);
-    return result.future;
-  }
-
-  @override
-  void close() {}
-}
-
-class _State extends Fake implements DocumentLoadSuccess {
-  @override
-  final String pageName = 'page';
-  @override
-  final String currentLayer = 'notes';
-  @override
-  final String currentCollection = '';
-  @override
-  final DocumentPage page;
-
-  _State(List<PenElement> strokes)
-    : page = DocumentPage(
-        layers: [DocumentLayer(id: 'notes', content: strokes)],
-      );
-}
+import '../helpers/recognition.dart';
 
 class _Bloc extends Fake implements DocumentBloc {
   @override
   final bool isClosed = false;
   @override
-  final _State state;
+  final InkState state;
   final events = <DocumentEvent>[];
 
-  _Bloc(List<PenElement> strokes) : state = _State(strokes);
+  _Bloc(List<PenElement> strokes) : state = InkState(strokes);
 
   @override
   void add(DocumentEvent event) => events.add(event);
@@ -84,21 +34,21 @@ void main() {
     points: const [PathPoint(30, 10), PathPoint(40, 35)],
   );
   late _Bloc bloc;
-  late _Recognizer recognition;
+  late FakeRecognizer recognition;
+  final requests = <Completer<String>>[];
   late PenConversion conversion;
 
   Future<BuildContext> open(WidgetTester tester) async {
     bloc = _Bloc([first, second]);
-    recognition = _Recognizer();
-    conversion = PenConversion(_Store(), recognition: recognition);
+    requests.clear();
+    recognition = FakeRecognizer((_) {
+      final result = Completer<String>();
+      requests.add(result);
+      return result.future;
+    });
+    conversion = PenConversion(MockModelStore(), recognition: recognition);
     addTearDown(conversion.cancel);
-    await tester.pumpWidget(
-      const MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        home: Scaffold(body: SizedBox.shrink()),
-      ),
-    );
-    return tester.element(find.byType(Scaffold));
+    return tester.pumpRecognition();
   }
 
   testWidgets(
@@ -108,14 +58,14 @@ void main() {
       conversion.submit(context, bloc, [first], options);
       await tester.pump(delay);
       conversion.pause();
-      recognition.requests.single.complete('stale');
+      requests.single.complete('stale');
       await tester.pump(delay);
       expect(bloc.events, isEmpty);
       conversion.submit(context, bloc, [second], options);
       await tester.pump(const Duration(milliseconds: 999));
-      expect(recognition.requests, hasLength(1));
+      expect(requests, hasLength(1));
       await tester.pump(const Duration(milliseconds: 1));
-      recognition.requests.last.complete('full');
+      requests.last.complete('full');
       await tester.pump();
       final edit = bloc.events.single as ElementsChanged;
       expect(edit.elements.keys, unorderedEquals(['a', 'b']));
@@ -132,9 +82,9 @@ void main() {
       await tester.pump(delay);
       conversion.cancel();
       conversion.submit(context, bloc, [second], options);
-      recognition.requests.single.complete('stale');
+      requests.single.complete('stale');
       await tester.pump(delay);
-      recognition.requests.last.complete('new');
+      requests.last.complete('new');
       await tester.pump();
       final edit = bloc.events.single as ElementsChanged;
       expect(edit.elements.keys, ['b']);
@@ -149,7 +99,7 @@ void main() {
         first,
       ], options.copyWith(modelId: 'missing'));
       await tester.pump(delay);
-      expect(recognition.prepared, isEmpty);
+      expect(recognition.prepared, 0);
       expect(bloc.events, isEmpty);
       expect(
         find.text(AppLocalizations.of(context).missingHandwritingModel),

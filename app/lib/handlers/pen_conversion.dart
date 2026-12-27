@@ -6,10 +6,10 @@ import 'package:butterfly/dialogs/recognition/pen_review.dart';
 import 'package:butterfly/renderers/renderer.dart';
 import 'package:butterfly/services/recognition/edit.dart';
 import 'package:butterfly/services/recognition/ink.dart';
-import 'package:butterfly/services/recognition/recognition.dart';
 import 'package:butterfly/services/recognition/store.dart';
 import 'package:butterfly/src/generated/i18n/app_localizations.dart';
 import 'package:butterfly_api/butterfly_api.dart';
+import 'package:lw_handwriting/lw_handwriting.dart';
 import 'package:material_ui/material_ui.dart';
 
 typedef _Scope = (String, String, String);
@@ -26,7 +26,7 @@ class PenConversion {
   int _revision = 0;
 
   PenConversion(this._store, {BackgroundRecognition? recognition})
-    : _recognition = recognition ?? BackgroundRecognition(_store);
+    : _recognition = recognition ?? BackgroundRecognition(_store.load);
 
   // The next pen-up must include earlier strokes even if inference has begun.
   void pause() {

@@ -3,9 +3,16 @@ import 'dart:typed_data';
 import 'package:archive/archive.dart';
 import 'package:butterfly_api/butterfly_api.dart';
 import 'package:crypto/crypto.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:lw_handwriting/lw_handwriting.dart';
 
-import 'runtime.dart';
+export 'package:lw_handwriting/lw_handwriting.dart' show LoadedModel;
 
+part 'model_archive.freezed.dart';
+part 'model_archive.g.dart';
+
+@freezed
+@JsonSerializable(includeIfNull: false)
 class const InstalledModel({
   required final String id,
   required final String name,
@@ -13,27 +20,12 @@ class const InstalledModel({
   required final List<String> languages,
   final String license = '',
   final String? profile,
-}) {
-  Map<String, Object> toJson() => {
-    'id': id,
-    'name': name,
-    'size': size,
-    'languages': languages,
-    'license': license,
-    'profile': ?profile,
-  };
+}) with _$InstalledModel {
+  static InstalledModel fromJson(Map<String, dynamic> json) =>
+      _$InstalledModelFromJson(json);
 
-  static InstalledModel fromJson(Map<String, dynamic> json) => InstalledModel(
-    id: json['id'] as String,
-    name: json['name'] as String,
-    size: json['size'] as int,
-    languages: List<String>.from(json['languages'] as List),
-    license: json['license'] as String,
-    profile: json['profile'] as String?,
-  );
+  Map<String, dynamic> toJson() => _$InstalledModelToJson(this);
 }
-
-typedef LoadedModel = ({HandwritingModel profile, Uint8List weights});
 
 const maxArchiveSize = 128 * 1024 * 1024;
 

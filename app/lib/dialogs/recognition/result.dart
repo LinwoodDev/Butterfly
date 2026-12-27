@@ -1,8 +1,8 @@
 import 'package:butterfly/services/recognition/ink.dart';
-import 'package:butterfly/services/recognition/recognition.dart';
 import 'package:butterfly/services/recognition/store.dart';
 import 'package:butterfly/src/generated/i18n/app_localizations.dart';
 import 'package:flutter/services.dart';
+import 'package:lw_handwriting/lw_handwriting.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
@@ -29,7 +29,7 @@ class RecognitionDialog extends StatefulWidget {
   final RecognitionModelStore store;
   final bool editable;
   final Future<String> Function(
-    InkSelection selection,
+    List<RecognitionLine> lines,
     LoadedModel model, {
     bool Function()? cancelled,
   })
@@ -94,7 +94,7 @@ class _RecognitionDialogState extends State<RecognitionDialog> {
       final model = await store.load(choose);
       if (!mounted) return;
       final result = await widget.recognize(
-        widget.selection,
+        widget.selection.lines,
         model,
         cancelled: () => !mounted,
       );

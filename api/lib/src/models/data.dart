@@ -6,12 +6,12 @@ import 'package:collection/collection.dart';
 import 'package:crypto/crypto.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:lw_file_system_api/archive.dart';
+import 'package:lw_handwriting/lw_handwriting.dart' show HandwritingModel;
 
 import '../../butterfly_text.dart';
 import '../converter/note.dart';
 import '../converter/text.dart';
 import 'archive.dart';
-import 'handwriting_model.dart';
 import 'info.dart';
 import 'meta.dart';
 import 'pack.dart';

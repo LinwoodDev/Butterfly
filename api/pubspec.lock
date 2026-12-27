@@ -173,8 +173,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/dart_leap"
-      ref: cbdc0d80a84094f6e93c24e162bb061d7bc040b2
-      resolved-ref: cbdc0d80a84094f6e93c24e162bb061d7bc040b2
+      ref: "43c2daad300baa59d6da2fbbfc41094fe4be674a"
+      resolved-ref: "43c2daad300baa59d6da2fbbfc41094fe4be674a"
       url: "https://github.com/LinwoodDev/dart_pkgs.git"
     source: git
     version: "1.0.0"
@@ -323,6 +323,15 @@ packages:
       url: "https://github.com/LinwoodDev/dart_pkgs.git"
     source: git
     version: "1.0.0"
+  lw_handwriting:
+    dependency: "direct main"
+    description:
+      path: "packages/lw_handwriting"
+      ref: abd5eec1c171625c4156569676d28381a7a4b318
+      resolved-ref: abd5eec1c171625c4156569676d28381a7a4b318
+      url: "https://github.com/LinwoodDev/dart_pkgs.git"
+    source: git
+    version: "0.1.0"
   matcher:
     dependency: transitive
     description:

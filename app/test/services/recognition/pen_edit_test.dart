@@ -1,4 +1,3 @@
-import 'package:butterfly/bloc/document_bloc.dart';
 import 'package:butterfly/renderers/renderer.dart';
 import 'package:butterfly/services/recognition/edit.dart';
 import 'package:butterfly/services/recognition/ink.dart';
@@ -7,17 +6,7 @@ import 'package:butterfly_api/butterfly_text.dart' as text;
 import 'package:dart_leap/dart_leap.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-class _State extends Fake implements DocumentLoadSuccess {
-  @override
-  final String pageName = 'page';
-  @override
-  final DocumentPage page;
-
-  _State(List<PadElement> elements, {String layer = 'notes'})
-    : page = DocumentPage(
-        layers: [DocumentLayer(id: layer, content: elements)],
-      );
-}
+import '../../helpers/recognition.dart';
 
 text.DefinedSpanProperty _style(TextElement label) =>
     (label.area.paragraph.property as text.DefinedParagraphProperty).span;
@@ -38,7 +27,7 @@ void main() {
     PenRenderer(first, 'notes'),
     PenRenderer(second, 'notes'),
   ]);
-  final state = _State([first, second]);
+  final state = InkState([first, second]);
 
   test('unrecognized lines remain ink in the replacement event', () {
     final event = penRecognitionEdit(
@@ -84,9 +73,9 @@ void main() {
 
   test('rejects stale batches even if only adding text', () {
     for (final stale in [
-      _State([first]),
-      _State([first, second.copyWith(rotation: 35)]),
-      _State([first, second], layer: 'other'),
+      InkState([first]),
+      InkState([first, second.copyWith(rotation: 35)]),
+      InkState([first, second], layer: 'other'),
     ]) {
       for (final keep in [false, true]) {
         expect(

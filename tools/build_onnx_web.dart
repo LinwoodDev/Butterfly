@@ -5,6 +5,8 @@ import 'package:archive/archive.dart';
 import 'package:crypto/crypto.dart';
 import 'package:http/http.dart' as http;
 
+import 'app_package.dart';
+
 // Pin npm's published integrity value. Ship only the CPU WASM backend.
 const _version = '1.23.2';
 const _integrity =
@@ -15,7 +17,7 @@ const _runtimeFiles = [
   'ort-wasm-simd-threaded.wasm',
 ];
 const _modelWorker = 'model_worker.js';
-const onnxWebFiles = [..._runtimeFiles, _modelWorker];
+const onnxWebFiles = [..._runtimeFiles, _modelWorker, 'recognition.js'];
 
 Future<void> main() async {
   final app = Directory.fromUri(Platform.script.resolve('../app/'));
@@ -53,6 +55,10 @@ Future<void> buildOnnxWeb({
 }) async {
   final output = Directory.fromUri(app.uri.resolve('web/pkg/'));
   await output.create(recursive: true);
+  final handwriting = appPackage(app, 'lw_handwriting');
+  await File.fromUri(
+    handwriting.uri.resolve('web/recognition.js'),
+  ).copy(output.uri.resolve('recognition.js').toFilePath());
 
   // Compile outside the served tree to keep dart2js dependency files (which
   // include local paths) out of the web release and the offline cache.

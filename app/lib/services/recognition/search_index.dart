@@ -3,8 +3,8 @@ import 'dart:ui';
 
 import 'package:butterfly_api/butterfly_api.dart';
 import 'package:flutter/foundation.dart';
+import 'package:lw_handwriting/lw_handwriting.dart';
 
-import 'recognition.dart';
 import 'search_cache.dart';
 import 'search_lines.dart';
 import 'search_preferences.dart';
@@ -42,7 +42,7 @@ class HandwritingIndex extends ChangeNotifier {
       store,
       cache ?? HandwritingCache.instance,
       preferences ?? SearchPreferences.instance,
-      recognition ?? BackgroundRecognition(store),
+      recognition ?? BackgroundRecognition(store.load),
       editDelay,
       viewport,
       inputActive,
