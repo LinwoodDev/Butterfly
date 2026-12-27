@@ -343,35 +343,35 @@ class LabelHandler extends Handler<LabelTool>
       };
     }
     if (!(_connection?.attached ?? false)) {
-      _connection =
-          TextInput.attach(
-              this,
-              TextInputConfiguration(
-                viewId: viewId,
-                inputType: TextInputType.multiline,
-                obscureText: false,
-                autocorrect: true,
-                inputAction: TextInputAction.newline,
-                keyboardAppearance: theme.brightness,
-                enableDeltaModel: false,
-                enableSuggestions: true,
-                enableInteractiveSelection: true,
-              ),
-            )
-            ..setEditingState(currentTextEditingValue)
-            ..updateStyle(
-              TextInputStyle(
-                fontFamily: style.fontFamily,
-                fontSize: style.fontSize! * pixelRatio,
-                fontWeight: style.fontWeight,
-                textDirection: .ltr,
-                textAlign: .left,
-              ),
-            );
-    } else {
-      _updateEditingState();
+      _connection = TextInput.attach(
+        this,
+        TextInputConfiguration(
+          viewId: viewId,
+          inputType: TextInputType.multiline,
+          obscureText: false,
+          autocorrect: true,
+          inputAction: TextInputAction.newline,
+          keyboardAppearance: theme.brightness,
+          enableDeltaModel: false,
+          enableSuggestions: true,
+          enableInteractiveSelection: true,
+        ),
+      );
     }
-    _connection!.show();
+    // The IME connection can stay attached when switching between labels.
+    final painter = _context!.textPainter;
+    _connection!
+      ..setEditingState(currentTextEditingValue)
+      ..updateStyle(
+        TextInputStyle(
+          fontFamily: style.fontFamily,
+          fontSize: style.fontSize! * pixelRatio,
+          fontWeight: style.fontWeight,
+          textDirection: painter.textDirection ?? .ltr,
+          textAlign: painter.textAlign,
+        ),
+      )
+      ..show();
     _refreshToolbar(bloc);
     context.refreshForegrounds();
   }

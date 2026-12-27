@@ -74,11 +74,12 @@ void main() {
   });
 
   test('stroke samples undo the stored rotation but retain shear', () {
-    final transformed = InkSelection([_stroke(1, 2, rotation: 90, shear: .5)])
-        .lines
-        .single;
-    final samples = transformed.sampleStrokes(pointsPerUnit: 1, maxPoints: 4);
-    expect(samples, [0, 0, 1, .25, .5, 0, .25, .5, 0]);
+    List<double> samples(PenRenderer stroke) =>
+        InkSelection([stroke]).lines.single
+            .sampleStrokes(pointsPerUnit: 1, maxPoints: 4);
+    final transformed = samples(_stroke(1, 2, rotation: 90, shear: .5));
+    expect(transformed, samples(_stroke(1, 2, shear: .5)));
+    expect(transformed, isNot(samples(_stroke(1, 2))));
   });
 
   test(

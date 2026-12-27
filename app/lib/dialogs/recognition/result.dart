@@ -1,6 +1,7 @@
 import 'package:butterfly/services/recognition/ink.dart';
 import 'package:butterfly/services/recognition/store.dart';
 import 'package:butterfly/src/generated/i18n/app_localizations.dart';
+import 'package:butterfly/visualizer/text.dart';
 import 'package:flutter/services.dart';
 import 'package:lw_handwriting/lw_handwriting.dart';
 import 'package:material_ui/material_ui.dart';
@@ -216,6 +217,7 @@ class _RecognitionDialogState extends State<RecognitionDialog> {
               ] else if (ready) ...[
                 TextField(
                   controller: _text,
+                  textDirection: textDirectionFor(_text.text),
                   minLines: 3,
                   maxLines: 8,
                   decoration: InputDecoration(

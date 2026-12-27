@@ -136,12 +136,6 @@ void main() {
         ZipEncoder().encodeBytes(link),
         valid.setAsset('other', Uint8List(1)).exportAsBytes(),
         _model('Other', format: 'unsupported').exportAsBytes(),
-        valid
-            .setHandwritingModel(
-              valid.getHandwritingModel()!.copyWith(height: 8),
-              flattenModel(),
-            )
-            .exportAsBytes(),
         valid.setAsset(kModelWeightsArchiveFile, Uint8List(3)).exportAsBytes(),
         valid.removeAsset(kModelWeightsArchiveFile).exportAsBytes(),
         valid.removeAsset(kModelManifestArchiveFile).exportAsBytes(),

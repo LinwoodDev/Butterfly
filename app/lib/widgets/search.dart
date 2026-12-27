@@ -7,11 +7,11 @@ import 'package:butterfly/services/recognition/search_index.dart';
 import 'package:butterfly/services/recognition/search_preferences.dart';
 import 'package:butterfly/src/generated/i18n/app_localizations.dart';
 import 'package:butterfly/visualizer/element.dart';
+import 'package:butterfly/visualizer/text.dart';
 import 'package:butterfly/visualizer/tool.dart';
 import 'package:butterfly_api/butterfly_api.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:intl/intl.dart' show Bidi;
 import 'package:keybinder/keybinder.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
@@ -280,9 +280,7 @@ class _SearchButtonState extends State<SearchButton> {
         ),
         title: Text.rich(
           TextSpan(children: spans),
-          textDirection: Bidi.startsWithRtl(first.text)
-              ? TextDirection.rtl
-              : null,
+          textDirection: textDirectionFor(first.text),
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
         ),

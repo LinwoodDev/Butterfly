@@ -3,78 +3,80 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
+import 'package:args/args.dart';
 import 'package:butterfly_api/butterfly_api.dart';
-import 'package:crypto/crypto.dart';
+import 'package:lw_handwriting/lw_handwriting.dart' show validateModelPayload;
 
 import 'kraken.dart';
+import 'paddle.dart';
 
 const _usage = '''
-dart run tool/pack_model.dart "Display name" model.json model.onnx output.bfly [LICENSE [NOTICE]]
-dart run tool/pack_model.dart --kraken codec.json htr-small-fp32.onnx output.bfly LICENSE
-dart run tool/pack_model.dart --xournal-ink config.json model.onnx output.bfly [LICENSE [NOTICE]]
-dart run tool/pack_model.dart --de-htr-v2 config.json model-fp32.onnx output.bfly [LICENSE [NOTICE]]''';
+dart run tool/pack_model.dart <source> config weights.onnx output.bfly [LICENSE [NOTICE]] [options]
+Source: a display name for a native model manifest, or one of
+  --alphabet, --strokes, --kraken, --paddleocr''';
+
+final _options = ArgParser()
+  ..addOption('name')
+  ..addOption('author')
+  ..addOption('version')
+  ..addOption('license', help: 'SPDX license identifier')
+  ..addMultiOption('languages', help: 'Comma-separated language tags')
+  ..addFlag('visual-order', help: 'Decode CTC tokens in visual order');
 
 void main(List<String> args) {
-  if (args.length < 4 ||
-      args.length > 6 ||
-      (args.first == '--kraken' && args.length != 5) ||
-      args.first.trim().isEmpty ||
-      !args[3].toLowerCase().endsWith('.bfly')) {
-    stderr.writeln(_usage);
-    exitCode = 64;
-    return;
-  }
   try {
-    final config = File(args[1]).readAsBytesSync();
-    final weights = File(args[2]).readAsBytesSync();
-    final ((model, payload), name, author, version) = switch (args.first) {
-      '--kraken' => (
-        convertKraken(config, weights),
-        'PP-OCRv6 • Multilingual',
-        'Benjamin Kiessling',
-        'a1407c6',
-      ),
-      '--de-htr-v2' => (
-        (_germanModel(config, weights), weights),
-        'DE·HTR v2',
-        'naeyn',
-        '2.0.0',
-      ),
-      '--xournal-ink' => (
-        (_strokeModel(config, weights), weights),
-        'Xournal++ Online HTR',
-        'PellelNitram',
-        '8617596',
-      ),
-      _ => (
-        (
-          HandwritingModel.fromJson(
-            jsonDecode(utf8.decode(config)) as Map<String, dynamic>,
-          ),
-          weights,
-        ),
-        args.first.trim(),
-        '',
-        '',
-      ),
-    };
+    final source = args.firstOrNull?.trim() ?? '';
+    final options = _options.parse(args.skip(1));
+    final paths = options.rest;
+    if (paths.length < 3 ||
+        paths.length > 5 ||
+        source.isEmpty ||
+        !paths[2].toLowerCase().endsWith('.bfly')) {
+      stderr.writeln('$_usage\n${_options.usage}');
+      exitCode = 64;
+      return;
+    }
+    final config = File(paths[0]).readAsBytesSync();
+    final weights = File(paths[1]).readAsBytesSync();
+    final output = File(paths[2]);
+    final (profile, payload, suggestedName) = _convert(source, config, weights);
+    final defaultName = suggestedName.isEmpty
+        ? output.uri.pathSegments.last.replaceFirst(
+            RegExp(r'\.bfly$', caseSensitive: false),
+            '',
+          )
+        : suggestedName;
+    final name = (options.option('name') ?? defaultName).trim();
+    if (name.isEmpty || name.length > 256) {
+      throw const FormatException('Expected a model name of 1–256 characters');
+    }
+    final model = profile.copyWith(
+      license: options.option('license') ?? profile.license,
+      languages: options.wasParsed('languages')
+          ? options.multiOption('languages')
+          : profile.languages,
+      outputOrder: !options.wasParsed('visual-order')
+          ? profile.outputOrder
+          : options.flag('visual-order')
+          ? HandwritingOutputOrder.visual
+          : HandwritingOutputOrder.logical,
+    );
+    validateModelPayload(model, payload);
     final metadata = FileMetadata(
       fileVersion: kFileVersion,
       type: NoteFileType.model,
       name: name,
-      author: author,
-      version: version,
+      author: options.option('author') ?? '',
+      version: options.option('version') ?? '',
     );
     var data = NoteData(Archive())
         .setMetadata(metadata)
         .setHandwritingModel(model, payload);
-    if (args.length >= 5) {
-      data = data.setAsset('LICENSE', File(args[4]).readAsBytesSync());
+    if (paths.length >= 4) {
+      data = data.setAsset('LICENSE', File(paths[3]).readAsBytesSync());
     }
-    if (args.first == '--kraken') {
-      data = data.setAsset('NOTICE', utf8.encode(krakenNotice));
-    } else if (args.length == 6) {
-      data = data.setAsset('NOTICE', File(args[5]).readAsBytesSync());
+    if (paths.length == 5) {
+      data = data.setAsset('NOTICE', File(paths[4]).readAsBytesSync());
     }
     // Pens and search caches reference the hash of the whole ZIP. Do not
     // change that ID just because the same files were packaged another day.
@@ -82,7 +84,6 @@ void main(List<String> args) {
       data.export(),
       modified: DateTime.utc(1970),
     );
-    final output = File(args[3]);
     output.createSync(exclusive: true);
     output.writeAsBytesSync(bytes);
     stdout.writeln('Created ${output.path} (${bytes.length} bytes)');
@@ -95,51 +96,79 @@ void main(List<String> args) {
   }
 }
 
-// The upstream config omits the blank from the alphabet and normalizes
-// inside the graph. Only apply this conversion to the published FP32 pair.
-HandwritingModel _germanModel(Uint8List config, Uint8List weights) {
-  if (sha256.convert(config).toString() !=
-          '4ebd69d9d27b398ea3997b031318accc13123f6a8950def1fedc6e364cb758fa' ||
-      sha256.convert(weights).toString() !=
-          '68b46411b8236b44d0d98865909d217ef13b41f12db769993c67eeb8d6e8c45a') {
-    throw const FormatException(
-      'Expected DE·HTR v2 config.json and model-fp32.onnx',
-    );
+(HandwritingModel, Uint8List, String) _convert(
+  String source,
+  Uint8List config,
+  Uint8List weights,
+) {
+  switch (source) {
+    case '--kraken':
+      final (model, payload) = convertKraken(config, weights);
+      return (model, payload, '');
+    case '--paddleocr':
+      final (model, name) = packPaddle(config);
+      return (model, weights, name);
   }
   final settings = jsonDecode(utf8.decode(config)) as Map<String, dynamic>;
+  switch (source) {
+    case '--alphabet':
+      return (_alphabetModel(settings), weights, '');
+    case '--strokes':
+      return (_strokeModel(settings), weights, '');
+    default:
+      if (source.startsWith('--')) {
+        throw FormatException('Unknown source $source');
+      }
+      return (HandwritingModel.fromJson(settings), weights, source);
+  }
+}
+
+// Single-channel input scaled to [0, 1], with normalization inside the graph.
+HandwritingModel _alphabetModel(Map<String, dynamic> settings) {
+  final preprocessing = settings['preprocessing'];
+  final alphabet = (settings['alphabet'] as String).runes;
+  final blank = settings['blank_index'] as int;
+  if (settings['input_channels'] != 1 ||
+      preprocessing is! Map ||
+      preprocessing['scale'] != 1 / 255 ||
+      preprocessing['pad_value'] != 1 ||
+      blank < 0 ||
+      blank > alphabet.length) {
+    throw const FormatException(
+      'Unsupported grayscale preprocessing or blank index',
+    );
+  }
   return HandwritingModel(
-    vocabulary: ['', ...(settings['alphabet'] as String).split('')],
+    vocabulary: alphabet.map(String.fromCharCode).toList()..insert(blank, ''),
+    blankIndex: blank,
     height: settings['image_height'] as int,
     maxWidth: settings['max_width'] as int,
     widthMultiple: settings['output_stride'] as int,
     mean: 0,
     std: 1,
-    languages: const ['de'],
-    license: 'Apache-2.0',
   );
 }
 
-// Xournal++ Online HTR uses the final class for the CTC blank.
-HandwritingModel _strokeModel(Uint8List config, Uint8List weights) {
-  if (sha256.convert(config).toString() !=
-          '53c678a79144b0ce6df8ff75eecc1e3cd5e6d3a5fa80f3594377fccda11a78dc' ||
-      sha256.convert(weights).toString() !=
-          '15ca7042c844bc9dc3aa00815cbcba1cf6b4a98aa17a280e639a353637f28e2b') {
-    throw const FormatException(
-      'Expected Xournal++ Online HTR config.json and model.onnx',
-    );
-  }
-  final settings = jsonDecode(utf8.decode(config)) as Map<String, dynamic>;
+// Pen displacements and stroke starts, with a final CTC blank.
+HandwritingModel _strokeModel(Map<String, dynamic> settings) {
   final charset = (settings['charset'] as List).cast<String>();
   final features = settings['features'] as Map<String, dynamic>;
-  return HandwritingModel(
-    profile: 'ctc-strokes-v1',
-    vocabulary: [...charset, ''],
-    blankIndex: charset.length,
-    pointsPerUnit: (features['points_per_unit'] as num).toInt(),
-    height: 1,
-    maxWidth: 8192,
-    languages: const ['en'],
-    license: 'MIT',
-  );
+  final density = features['points_per_unit'] as num;
+  if (settings['num_classes'] != charset.length + 1 ||
+      settings['input_channels'] != 3 ||
+      density != density.toInt() ||
+      charset.any((char) => char.isEmpty)) {
+    throw const FormatException('Invalid stroke vocabulary or sampling rate');
+  }
+  if (features['channels'] case ['dx', 'dy', 'n']) {
+    return HandwritingModel(
+      profile: 'ctc-strokes-v1',
+      vocabulary: [...charset, ''],
+      blankIndex: charset.length,
+      pointsPerUnit: density.toInt(),
+      height: 1,
+      maxWidth: 8192,
+    );
+  }
+  throw const FormatException('Unsupported stroke features');
 }

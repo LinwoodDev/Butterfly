@@ -74,6 +74,14 @@ packages:
       url: "https://github.com/CodeDoctorDE/dart_barcode.git"
     source: git
     version: "2.2.9"
+  bidi:
+    dependency: transitive
+    description:
+      name: bidi
+      sha256: ad8e68bd2de5c5fb77e4c798f4deaa0ba5b089ed0d4eaaedda7d0a2ca9b9098f
+      url: "https://pub.dev"
+    source: hosted
+    version: "3.0.1"
   bloc:
     dependency: transitive
     description:
@@ -844,8 +852,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/lw_handwriting"
-      ref: abd5eec1c171625c4156569676d28381a7a4b318
-      resolved-ref: abd5eec1c171625c4156569676d28381a7a4b318
+      ref: c1ce9ed75b7403a87621811107bc01a4dc623b8d
+      resolved-ref: c1ce9ed75b7403a87621811107bc01a4dc623b8d
       url: "https://github.com/LinwoodDev/dart_pkgs.git"
     source: git
     version: "0.1.0"
@@ -1601,6 +1609,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.4.0"
+  unorm_dart:
+    dependency: transitive
+    description:
+      name: unorm_dart
+      sha256: aed23e9145c2998dfeafc2a0aa6d8d4a44e97427a826db80b587a2d6688f69a8
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.3.4"
   url_launcher:
     dependency: "direct main"
     description:

@@ -16,7 +16,7 @@ This tool has many properties, as you can make a highlighter using the pen tool!
 Select the pen again to open its properties and enable **Automatically convert handwriting to text**.
 A small **T** marks this pen in the toolbar. You can keep a second pen for sketches.
 
-1. Use the gear beside the model picker to import a handwriting model on your device.
+1. Use the gear beside the model picker to import a [handwriting model](/docs/v2/handwriting/#choose-a-model) on your device.
 2. Choose the device default or select a specific model for this pen.
 3. Write on the canvas, then pause for two seconds. You can adjust the pause from 0.5 to 10 seconds.
 

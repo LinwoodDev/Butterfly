@@ -1,5 +1,6 @@
 import 'package:butterfly/services/recognition/ink.dart';
 import 'package:butterfly/src/generated/i18n/app_localizations.dart';
+import 'package:butterfly/visualizer/text.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'preview.dart';
@@ -34,6 +35,7 @@ Future<List<String>?> reviewPenHandwriting(
                 for (final (i, text) in texts.indexed)
                   TextFormField(
                     initialValue: text,
+                    textDirection: textDirectionFor(lines[i]),
                     decoration: InputDecoration(
                       labelText: texts.length == 1
                           ? loc.recognizedText

@@ -73,7 +73,7 @@ Iterable<InkLine> _splitColumns(InkLine row) sync* {
 // never element IDs, absolute position or ink color. Round relative positions
 // to absorb floating point noise from moving a selection.
 String _fingerprint(InkLine line, String profile) {
-  final raster = profile == 'ctc-line-v1';
+  final raster = profile != 'ctc-strokes-v1';
   final first = line.strokes.first;
   final point = first.element.points.first;
   final origin = Offset(point.x, point.y) - first.rect.center;

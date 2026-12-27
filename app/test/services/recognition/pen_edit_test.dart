@@ -8,8 +8,8 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/recognition.dart';
 
-text.DefinedSpanProperty _style(TextElement label) =>
-    (label.area.paragraph.property as text.DefinedParagraphProperty).span;
+text.DefinedParagraphProperty _style(TextElement label) =>
+    label.area.paragraph.property as text.DefinedParagraphProperty;
 
 void main() {
   const color = SRGBColor(0xff104060);
@@ -41,7 +41,7 @@ void main() {
     final label = event.elements['a']!.single as TextElement;
     expect(label.collection, first.collection);
     expect(label.foreground, color);
-    expect(_style(label).fontWeight, text.kFontWeightBold);
+    expect(_style(label).span.fontWeight, text.kFontWeightBold);
   });
 
   test(
@@ -50,7 +50,7 @@ void main() {
       final event = penRecognitionEdit(
         state,
         ink,
-        ['First', 'Second'],
+        ['First', 'مرحبا 12!'],
         const HandwritingConversion(
           keepOriginal: true,
           fontSize: 48,
@@ -61,13 +61,17 @@ void main() {
       ) as ElementsCreated;
       expect(event.layer, 'notes');
       final labels = event.elements.cast<TextElement>();
-      expect(labels.map((label) => label.text), ['First', 'Second']);
+      expect(labels.map((label) => label.text), ['First', 'مرحبا 12!']);
+      expect(labels.map((label) => _style(label).alignment), [
+        text.HorizontalAlignment.left,
+        text.HorizontalAlignment.right,
+      ]);
       expect(labels.first.position.y, greaterThan(ink.bounds.bottom));
       expect(labels.last.position.y, greaterThan(labels.first.position.y + 48));
       expect(labels.last.position.x, ink.lines.last.bounds.left);
       expect(labels.last.foreground, SRGBColor.black);
-      expect(_style(labels.last).size, 48);
-      expect(_style(labels.last).italic, isTrue);
+      expect(_style(labels.last).span.size, 48);
+      expect(_style(labels.last).span.italic, isTrue);
     },
   );
 

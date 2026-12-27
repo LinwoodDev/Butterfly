@@ -10,7 +10,7 @@ After selecting an element, open its properties to edit values such as position 
 ## Recognize handwriting
 
 Select handwritten pen strokes and choose **Recognize text** from the context menu.
-Choose an installed [handwriting model](../../settings/#handwriting) and check the preview.
+Choose an installed [handwriting model](/docs/v2/handwriting/#choose-a-model) and check the preview.
 For overlapping lines or columns, select one line at a time.
 
 Edit the result before copying it or inserting it below the selection.

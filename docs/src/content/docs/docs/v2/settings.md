@@ -57,8 +57,10 @@ To set your own limit, drag the slider or enter an exact value in MiB. **Extende
 ### Handwriting
 
 Under **Data → Handwriting models**, import a Butterfly model (`.bfly`) from a
-source you trust. Models run locally and stay on this device. Choose a default
-model for search or select a different model when [recognizing a selection](../tools/select/#recognize-handwriting).
+source you trust. [Compare handwriting models](/docs/v2/handwriting/#model-ranking)
+to see how they performed in different languages. Models run locally and stay on
+this device. Choose a default model for search or select a different model when
+[recognizing a selection](../tools/select/#recognize-handwriting).
 
 **Handwriting indexing** starts on demand when you first search handwriting in
 a document. Choose **Automatic** to start when opening a document, or disable

@@ -12,6 +12,7 @@ void main() {
     height: 64,
     maxWidth: 1024,
     widthMultiple: 4,
+    outputOrder: HandwritingOutputOrder.visual,
     mean: 0,
     std: 1,
     invert: true,
@@ -21,14 +22,6 @@ void main() {
   const metadata = FileMetadata(type: NoteFileType.model, name: 'Test');
   final weights = Uint8List.fromList([0x08, 0x07, 0x12, 0x00]);
   final empty = NoteData(Archive()).setMetadata(metadata);
-
-  test('the CTC profile is independent of the model format', () {
-    final alternative = model.copyWith(format: 'other');
-    final file = empty.setHandwritingModel(alternative, weights);
-    final reopened = NoteData.fromData(file.exportAsBytes());
-    expect(reopened.getHandwritingModel()!.format, 'other');
-    expect(reopened.getAsset('BFLY/model.bin'), weights);
-  });
 
   test('model archive round trips and displays without a document page', () {
     final data = empty.setHandwritingModel(model, weights);

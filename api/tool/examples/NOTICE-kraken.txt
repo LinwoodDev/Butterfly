@@ -1,0 +1,7 @@
+Benjamin Kiessling, ALMAnaCH / Inria Paris, PP-OCRv6 (small) multilingual
+handwritten and printed text recognition model (2026).
+https://zenodo.org/records/21788405
+Architecture: PaddleOCR PP-OCRv6 (Apache-2.0).
+ONNX conversion by Epryx, 2026, https://huggingface.co/Magn1mf/pp-ocrv6-small-htr-onnx
+Modified for Butterfly by adding grayscale to RGB conversion, padding
+and output transposition to the ONNX graph. Training weights unchanged.

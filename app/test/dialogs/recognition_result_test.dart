@@ -112,9 +112,14 @@ void main() {
     expect(find.text('Copy'), findsOneWidget);
     expect(find.text('Insert'), findsNothing);
     expect(find.byType(Checkbox), findsNothing);
-    await tester.enterText(find.byType(TextField), 'Hello!');
+    await tester.enterText(find.byType(TextField), 'مرحبا 12!');
+    await tester.pump();
+    expect(
+      tester.widget<TextField>(find.byType(TextField)).textDirection,
+      TextDirection.rtl,
+    );
     await tester.tapAndSettle(find.text('Copy'));
-    expect(copied, 'Hello!');
+    expect(copied, 'مرحبا 12!');
     expect(await result, isNull);
     expect(find.byType(RecognitionDialog), findsNothing);
   });

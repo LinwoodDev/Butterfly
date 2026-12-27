@@ -1,9 +1,18 @@
 import 'package:butterfly_api/butterfly_text.dart' as text;
+import 'package:intl/intl.dart' show Bidi;
 import 'package:material_ui/material_ui.dart';
 import 'package:butterfly/src/generated/i18n/app_localizations.dart';
 import 'package:material_leap/material_leap.dart';
 
 import '../services/font.dart';
+
+/// Follow the first strong character, leaving empty fields and numbers to
+/// the surrounding interface.
+TextDirection? textDirectionFor(String value) {
+  if (Bidi.startsWithRtl(value)) return .rtl;
+  if (Bidi.startsWithLtr(value)) return .ltr;
+  return null;
+}
 
 String _fontFamilyToCss(String family) => "'${family.replaceAll("'", "\\'")}'";
 

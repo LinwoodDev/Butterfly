@@ -22,7 +22,9 @@ abstract class GenericTextRenderer<T extends LabelElement> extends Renderer<T> {
 
   void _createTool(text.TextParagraph paragraph) {
     _tp ??= context?.textPainter ?? TextPainter();
-    _tp?.textDirection = TextDirection.ltr;
+    _tp?.textDirection = element is TextElement
+        ? textDirectionFor(paragraph.text) ?? TextDirection.ltr
+        : TextDirection.ltr;
     _tp?.textScaler = TextScaler.linear(scale.abs());
     final styleSheet = _getStyle();
     final style =
@@ -291,6 +293,7 @@ abstract class GenericTextRenderer<T extends LabelElement> extends Renderer<T> {
     }
     final paragraph = getParagraph(document);
     painter!.layout(maxWidth: rect.width);
+    final rtl = painter.textDirection == TextDirection.rtl;
     final origin = element.getOffset(rect.height);
     final styles = _getStyle();
     final paragraphStyle = styles.resolveParagraphProperty(paragraph.property);
@@ -306,7 +309,8 @@ abstract class GenericTextRenderer<T extends LabelElement> extends Renderer<T> {
       final textElement = svg.createElement(
         'text',
         attributes: {
-          'x': '${origin.x + line.left}',
+          if (rtl) 'direction': 'rtl',
+          'x': '${origin.x + line.left + (rtl ? line.width : 0)}',
           'y': '${origin.y + line.baseline}',
           'xml:space': 'preserve',
         },

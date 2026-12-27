@@ -19,11 +19,16 @@ void main() {
         ),
     ]);
     Future<List<String>?> open() =>
-        reviewPenHandwriting(context, ink, const ['hey', 'schoi']);
+        reviewPenHandwriting(context, ink, const ['hey', 'مرحبا 12']);
 
     final first = open();
     await tester.pumpAndSettle();
     final fields = find.byType(TextFormField);
+    final inputs = tester.widgetList<EditableText>(find.byType(EditableText));
+    expect(inputs.map((input) => input.textDirection), [
+      TextDirection.ltr,
+      TextDirection.rtl,
+    ]);
     await tester.enterText(fields.first, '');
     await tester.enterText(fields.last, 'schoki');
     await tester.pumpAndSettle();

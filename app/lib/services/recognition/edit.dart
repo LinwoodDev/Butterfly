@@ -1,4 +1,5 @@
 import 'package:butterfly/bloc/document_bloc.dart';
+import 'package:butterfly/visualizer/text.dart';
 import 'package:butterfly_api/butterfly_api.dart';
 import 'package:butterfly_api/butterfly_text.dart' as text;
 import 'package:material_ui/material_ui.dart';
@@ -20,7 +21,12 @@ TextElement _label(
   constraint: const ElementConstraint(includeArea: false),
   area: text.TextArea(
     paragraph: text.TextParagraph(
-      property: text.DefinedParagraphProperty(span: span),
+      property: text.DefinedParagraphProperty(
+        span: span,
+        alignment: textDirectionFor(value) == TextDirection.rtl
+            ? .right
+            : .left,
+      ),
       textSpans: [text.TextSpan(text: value)],
     ),
   ),
