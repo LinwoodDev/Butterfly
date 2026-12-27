@@ -103,14 +103,20 @@ class _RecognitionModelsDialogState extends State<RecognitionModelsDialog> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => PopScope(
+    // The calling dialog reads the installed models as soon as we close.
+    canPop: !_busy,
+    child: _buildDialog(context),
+  );
+
+  Widget _buildDialog(BuildContext context) {
     final loc = AppLocalizations.of(context);
     return ResponsiveAlertDialog(
       title: Text(loc.handwritingModels),
       constraints: const BoxConstraints(maxWidth: 560, maxHeight: 640),
       leading: IconButton.outlined(
         tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-        onPressed: () => Navigator.of(context).pop(),
+        onPressed: _busy ? null : () => Navigator.of(context).pop(),
         icon: const PhosphorIcon(PhosphorIconsLight.x),
       ),
       content: SingleChildScrollView(

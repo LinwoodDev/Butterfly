@@ -133,7 +133,7 @@ class BackgroundRecognition {
   }
 
   void _check(int generation) {
-    if (generation != _generation) throw StateError('Recognition cancelled');
+    if (generation != _generation) throw _RecognitionCancelled();
   }
 
   void close() {

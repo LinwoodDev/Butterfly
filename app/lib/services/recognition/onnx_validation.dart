@@ -76,22 +76,22 @@ void validateOnnx(HandwritingModel config, Uint8List weights) {
   final output = graph.output.single.type.tensorType;
   final dims = input.shape.dim;
   final scores = output.shape.dim;
-  // The dynamic dimension is the sequence length for pen strokes and the
-  // image width for raster input. A fixed dimension must match the profile.
+  // Only accept a fixed sequence dimension when preprocessing always
+  // produces that exact size. maxWidth alone is just an upper bound.
   final expected = switch (config.profile) {
     'ctc-strokes-v1' => [null, 1, 3],
-    'ctc-line-v1' => [1, 1, config.height, null],
+    'ctc-line-v1' => [
+      1,
+      1,
+      config.height,
+      config.widthMultiple == config.maxWidth ? config.maxWidth : null,
+    ],
     _ => throw _invalid,
   };
   if (dims.length != expected.length) throw _invalid;
   for (var i = 0; i < dims.length; i++) {
     if (!dims[i].hasDimValue()) continue;
-    final value = dims[i].dimValue;
-    if (expected[i] == null
-        ? value <= 0 || value > config.maxWidth
-        : value != expected[i]) {
-      throw _invalid;
-    }
+    if (expected[i] == null || dims[i].dimValue != expected[i]) throw _invalid;
   }
   if (input.elemType != 1 ||
       output.elemType != 1 ||

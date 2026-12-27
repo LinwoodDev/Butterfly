@@ -76,7 +76,12 @@ void main(List<String> args) {
     } else if (args.length == 6) {
       data = data.setAsset('NOTICE', File(args[5]).readAsBytesSync());
     }
-    final bytes = data.exportAsBytes();
+    // Pens and search caches reference the hash of the whole ZIP. Do not
+    // change that ID just because the same files were packaged another day.
+    final bytes = ZipEncoder().encodeBytes(
+      data.export(),
+      modified: DateTime.utc(1970),
+    );
     final output = File(args[3]);
     output.createSync(exclusive: true);
     output.writeAsBytesSync(bytes);

@@ -59,9 +59,14 @@ class const HandwritingConversion({
   Map<String, dynamic> toJson() => _$HandwritingConversionToJson(this);
 }
 
-// Never silently replace ink using defaults when a saved setting is invalid.
+// The writer always saves both flags. Never infer permission to replace ink
+// without confirmation from incomplete or unrecognized settings.
 HandwritingConversion? _readHandwriting(Object? value) {
-  if (value is! Map || value.isEmpty) return null;
+  if (value is! Map ||
+      value['keepOriginal'] is! bool ||
+      value['confirm'] is! bool) {
+    return null;
+  }
   try {
     return HandwritingConversion.fromJson(Map<String, dynamic>.from(value));
   } on TypeError {

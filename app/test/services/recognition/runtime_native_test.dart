@@ -100,6 +100,23 @@ void main() {
     },
   );
 
+  test('cancelling queued work preserves the active session', () async {
+    final store = _Store();
+    when(() => store.load('id')).thenAnswer((_) async => _strokeModel());
+    final active = BackgroundRecognition(store);
+    final queued = BackgroundRecognition(store);
+    addTearDown(active.close);
+    await active.prepare('id');
+    final line = ink.lines.single;
+    final running = active.recognize(line);
+    final cancelled = expectLater(queued.prepare('id'), throwsStateError);
+    queued.close();
+    expect(await running, 'xy');
+    await cancelled;
+    expect(await active.recognize(line), 'xy');
+    verify(() => store.load('id')).called(1);
+  });
+
   testWidgets('unused weights expire and closed clients can prepare again', (
     tester,
   ) async {

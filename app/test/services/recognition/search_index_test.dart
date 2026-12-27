@@ -210,7 +210,12 @@ void main() {
       update(_page(10));
       index.request();
       await tester.pump(const Duration(seconds: 1));
-      expect(await files.getKeys(), isNotEmpty);
+      // The OS can evict the activation marker independently of a transcript.
+      final keys = await files.getKeys();
+      await files.deleteFile(
+        keys.singleWhere((key) => key.endsWith('.active')),
+      );
+      expect(await files.getKeys(), hasLength(1));
 
       data = data.changePassword('secret');
       update(_page(20));

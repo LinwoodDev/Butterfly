@@ -148,7 +148,9 @@ class HandwritingIndex extends ChangeNotifier {
 
   Future<void> _purge(String id) async {
     try {
-      if (await _cache.hasDocument(id)) await _cache.removeDocument(id);
+      // The marker can be evicted separately or its write can fail after
+      // the transcript was saved. Purge all snapshots in either case.
+      await _cache.removeDocument(id);
     } catch (_) {
       if (!_disposed) {
         failed = true;

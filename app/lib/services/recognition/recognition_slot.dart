@@ -2,6 +2,10 @@ part of 'recognition.dart';
 
 final _slot = _RecognitionSlot();
 
+class _RecognitionCancelled extends StateError {
+  _RecognitionCancelled() : super('Recognition cancelled');
+}
+
 /// Serialize worker lifetimes across open documents. A background job yields
 /// after each line, so a selection never waits behind the rest of a page.
 class _RecognitionSlot {
@@ -23,6 +27,10 @@ class _RecognitionSlot {
     try {
       if (manual) await _discard();
       return await task();
+    } on _RecognitionCancelled {
+      // Generation checks run between operations. The shared worker is
+      // healthy and may still be serving another pen or indexer.
+      rethrow;
     } catch (_) {
       // A timed-out call may still be running. Never reuse that worker.
       await _discard();

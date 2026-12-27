@@ -30,7 +30,7 @@ TextElement _label(
 // recognition was running. Never replace ambiguous IDs across layers.
 bool _unchanged(DocumentPage page, InkSelection ink, {String? layer}) {
   final originals = {
-    for (final stroke in ink.strokes) stroke.element.id: stroke.element,
+    for (final stroke in ink.strokes) stroke.element.id: stroke,
   };
   if (originals.containsKey(null) || originals.length != ink.strokes.length) {
     return false;
@@ -40,8 +40,9 @@ bool _unchanged(DocumentPage page, InkSelection ink, {String? layer}) {
     for (final element in current.content) {
       final expected = originals[element.id];
       if (expected == null) continue;
-      if ((layer != null && current.id != layer) ||
-          expected != element ||
+      final originalLayer = layer ?? expected.layer;
+      if ((originalLayer != null && current.id != originalLayer) ||
+          expected.element != element ||
           !seen.add(element.id!)) {
         return false;
       }
@@ -56,7 +57,11 @@ DocumentEvent? recognitionEdit(
   InkSelection ink,
   ({String text, bool replace}) result,
 ) {
-  if (result.text.trim().isEmpty || ink.lines.isEmpty) return null;
+  if (result.text.trim().isEmpty ||
+      ink.lines.isEmpty ||
+      !_unchanged(state.page, ink)) {
+    return null;
+  }
   final first = ink.strokes.first.element;
   final heights = ink.lines.map((line) => line.bounds.height).toList()..sort();
   final size = heights[heights.length ~/ 2].clamp(1.0, double.infinity);
@@ -77,8 +82,6 @@ DocumentEvent? recognitionEdit(
       layer: state.currentLayer,
     );
   }
-  if (!_unchanged(state.page, ink)) return null;
-
   // Keep the first stroke's layer and stacking position. Empty replacements
   // remove the other selected strokes, including those on other layers.
   return ElementsChanged({

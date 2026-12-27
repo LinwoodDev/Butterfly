@@ -153,14 +153,16 @@ void main() {
     );
 
     test('invalid conversion settings leave the pen usable as ink', () {
+      final settings = const HandwritingConversion().toJson();
       for (final value in [
         true,
-        <String, dynamic>{},
-        {'delay': double.infinity},
-        {'delay': 0},
-        {'fontSize': 513},
-        {'style': 'unknown'},
-        {'keepOriginal': 'true'},
+        {'enabled': false},
+        {...settings, 'delay': double.infinity},
+        {...settings, 'delay': 0},
+        {...settings, 'fontSize': 513},
+        {...settings, 'style': 'unknown'},
+        {...settings, 'keepOriginal': 'true'},
+        {...settings, 'confirm': null},
       ]) {
         final tool =
             Tool.fromJson({'type': 'pen', 'handwriting': value}) as PenTool;

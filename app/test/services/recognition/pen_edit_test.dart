@@ -34,7 +34,10 @@ void main() {
     id: 'b',
     points: const [PathPoint(30, 80), PathPoint(40, 100)],
   );
-  final ink = InkSelection([PenRenderer(first), PenRenderer(second)]);
+  final ink = InkSelection([
+    PenRenderer(first, 'notes'),
+    PenRenderer(second, 'notes'),
+  ]);
   final state = _State([first, second]);
 
   test('unrecognized lines remain ink in the replacement event', () {
@@ -86,6 +89,10 @@ void main() {
       _State([first, second], layer: 'other'),
     ]) {
       for (final keep in [false, true]) {
+        expect(
+          recognitionEdit(stale, ink, (text: 'First\nSecond', replace: !keep)),
+          isNull,
+        );
         expect(
           penRecognitionEdit(
             stale,

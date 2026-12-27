@@ -68,6 +68,23 @@ void main() {
     );
   });
 
+  test('fixed input width requires matching fixed raster preprocessing', () {
+    final model = ModelProto.fromBuffer(flattenModel());
+    final dims = model.graph.input.single.type.tensorType.shape.dim;
+    dims.last.dimValue = dims[2].dimValue;
+    final weights = model.writeToBuffer();
+    final fixed = config.copyWith(maxWidth: 2, widthMultiple: 2);
+    validateModelPayload(fixed, weights);
+    expect(
+      () => validateModelPayload(fixed.copyWith(widthMultiple: 1), weights),
+      throwsFormatException,
+    );
+    expect(
+      () => validateModelPayload(config.copyWith(widthMultiple: 12), weights),
+      throwsFormatException,
+    );
+  });
+
   test('bounds allocation shapes in raw and inline ONNX constants', () {
     final model = ModelProto.fromBuffer(flattenModel());
     final graph = model.graph;

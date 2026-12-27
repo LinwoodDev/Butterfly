@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:butterfly/dialogs/recognition/models.dart';
@@ -35,11 +36,13 @@ void main() {
   ) async {
     final store = _Store();
     final models = <InstalledModel>[];
+    final writing = Completer<void>();
     final bytes = Uint8List(1);
     final file = SelectedFile(name: 'Local.bfly', read: () async => bytes);
     when(store.list).thenAnswer((_) async => models.toList());
     when(() => store.importModel(bytes, transferOwnership: true))
         .thenAnswer((_) async {
+          await writing.future;
           const model = InstalledModel(
             id: 'id',
             name: 'Local',
@@ -59,7 +62,16 @@ void main() {
     await tester.tap(find.text('Import model'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Import'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    final dialog = tester.element(find.byType(RecognitionModelsDialog));
+    expect(ModalRoute.of(dialog)!.popDisposition, RoutePopDisposition.doNotPop);
+    writing.complete();
     await tester.pumpAndSettle();
+    expect(
+      ModalRoute.of(dialog)!.popDisposition,
+      isNot(RoutePopDisposition.doNotPop),
+    );
     verify(() => store.importModel(bytes, transferOwnership: true)).called(1);
     expect(find.text('Local'), findsOneWidget);
   });
