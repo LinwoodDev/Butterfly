@@ -15,6 +15,7 @@ export 'model_archive.dart' show InstalledModel, LoadedModel;
 /// Local to this installation, independent of document storage and sync.
 /// On the web the same KeyFileSystem API stores the files in IndexedDB.
 class RecognitionModelStore {
+  static final changes = ValueNotifier(0);
   static const _index = '/index.json';
   static final _lock = Lock();
   static final _local = KeyFileSystem.fromPlatform(
@@ -47,8 +48,10 @@ class RecognitionModelStore {
         .toList();
   }
 
-  Future<void> _save(List<InstalledModel> models) =>
-      _files.updateFile(_index, utf8.encode(jsonEncode(models)));
+  Future<void> _save(List<InstalledModel> models) async {
+    await _files.updateFile(_index, utf8.encode(jsonEncode(models)));
+    changes.value++;
+  }
 
   Future<void> setDefault(String id) => _lock.synchronized(() async {
     final models = await list();
@@ -76,7 +79,10 @@ class RecognitionModelStore {
       final path = modelPath(model.id);
       if (!_useWorker) await _files.updateFile(path, bytes);
       // Reimporting also replaces a missing or corrupted installation.
-      if (models.any((entry) => entry.id == model.id)) return model;
+      if (models.any((entry) => entry.id == model.id)) {
+        changes.value++;
+        return model;
+      }
       try {
         await _save([...models, model]);
       } catch (_) {

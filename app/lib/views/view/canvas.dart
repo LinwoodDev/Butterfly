@@ -130,6 +130,27 @@ class _ViewportCanvasState extends State<_ViewportCanvas>
                     isComplex: true,
                   ),
                 ),
+                ValueListenableBuilder(
+                  valueListenable: context
+                      .read<DocumentBloc>()
+                      .handwritingIndex
+                      .highlightNotifier,
+                  builder: (context, line, _) {
+                    if (line == null || line.page != state.pageName) {
+                      return const SizedBox.shrink();
+                    }
+                    return IgnorePointer(
+                      child: CustomPaint(
+                        size: Size.infinite,
+                        painter: _HandwritingHighlight(
+                          line.bounds,
+                          visibleTransform,
+                          ColorScheme.of(context).primary,
+                        ),
+                      ),
+                    );
+                  },
+                ),
                 BlocBuilder<ToolCubit, ToolRuntimeState>(
                   buildWhen: (previous, current) =>
                       previous.foregrounds != current.foregrounds ||
@@ -164,4 +185,40 @@ class _ViewportCanvasState extends State<_ViewportCanvas>
       ),
     );
   }
+}
+
+// Keep search feedback out of the baked page and the tool selection.
+class _HandwritingHighlight extends CustomPainter {
+  final Rect bounds;
+  final CameraTransform transform;
+  final Color color;
+
+  _HandwritingHighlight(this.bounds, this.transform, this.color);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final unit = 1 / transform.size;
+    final outline = RRect.fromRectAndRadius(
+      bounds.shift(-transform.position).inflate(4 * unit),
+      Radius.circular(5 * unit),
+    );
+    canvas.save();
+    canvas.clipRect(Offset.zero & size);
+    transform.applyRotationAndScale(canvas);
+    canvas.drawRRect(outline, Paint()..color = color.withValues(alpha: .18));
+    canvas.drawRRect(
+      outline,
+      Paint()
+        ..color = color
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2 * unit,
+    );
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_HandwritingHighlight oldDelegate) =>
+      bounds != oldDelegate.bounds ||
+      transform != oldDelegate.transform ||
+      color != oldDelegate.color;
 }

@@ -15,6 +15,7 @@ import 'package:butterfly/models/viewport.dart';
 import 'package:butterfly/renderers/cursors/label.dart';
 import 'package:butterfly/renderers/renderer.dart';
 import 'package:butterfly/services/network.dart';
+import 'package:butterfly/services/recognition/search_index.dart';
 import 'package:butterfly/src/generated/i18n/app_localizations.dart';
 import 'package:butterfly/views/view.dart';
 import 'package:butterfly/widgets/context_menu.dart';
@@ -105,6 +106,9 @@ void main() {
     when(() => controller.isEditingText).thenReturn(false);
     when(() => settings.stream).thenAnswer((_) => const Stream.empty());
     when(() => bloc.state).thenReturn(loaded);
+    final index = HandwritingIndex();
+    addTearDown(index.dispose);
+    when(() => bloc.handwritingIndex).thenReturn(index);
     when(() => bloc.stream).thenAnswer((_) => const Stream.empty());
     when(() => bloc.refresh(allowBake: false)).thenAnswer((_) async {});
     when(() => bloc.refresh()).thenAnswer((_) async {});
@@ -206,6 +210,41 @@ void main() {
       ),
     );
   }
+
+  testWidgets('a handwriting hit highlights only its target page and expires', (
+    tester,
+  ) async {
+    when(() => loaded.pageName).thenReturn('source');
+    await pumpViewport(tester);
+    const bounds = Rect.fromLTWH(50, 60, 120, 40);
+    bloc.handwritingIndex.highlight(
+      const IndexedLine(
+        page: 'target',
+        text: 'Straße',
+        bounds: bounds,
+        elementIds: [],
+      ),
+    );
+    await tester.pump();
+    final overlays = find.descendant(
+      of: find.byType(MainViewViewport),
+      matching: find.byType(CustomPaint),
+    );
+    final highlight = contains(
+      paints..rrect(
+        rrect: RRect.fromRectAndRadius(
+          bounds.inflate(4),
+          const Radius.circular(5),
+        ),
+      ),
+    );
+    expect(tester.renderObjectList(overlays), isNot(highlight));
+    when(() => loaded.pageName).thenReturn('target');
+    await pumpViewport(tester);
+    expect(tester.renderObjectList(overlays), highlight);
+    await tester.pump(const Duration(seconds: 5));
+    expect(tester.renderObjectList(overlays), isNot(highlight));
+  });
 
   group('Area tool', () {
     const area = Area(

@@ -820,8 +820,35 @@
   },
   "syncModeManualDescription": "Only syncs when you start it yourself.",
   "search": "Search",
+  "searchOptions": "Search options",
+  "searchHandwriting": "Search handwriting",
+  "handwriting": "Handwriting",
+  "searchCaseSensitive": "Match case",
+  "searchSimilar": "Match similar spellings",
+  "searchNormalize": "Match ß with ss and German umlauts with ae, oe, ue",
+  "searchAllText": "Include typed text in fuzzy search",
+  "searchTolerance": "Error tolerance",
+  "searchSimilarity": "{percent}% similar",
+  "searchIndexing": "Indexing handwriting",
+  "searchIndexFailed": "Some handwriting could not be indexed.",
+  "searchModelNeeded": "Install a handwriting model to search pen strokes.",
+  "handwritingIndexing": "Handwriting indexing",
+  "onDemand": "On demand",
+  "handwritingIndexOnDemand": "Start when you first search handwriting in a document.",
+  "handwritingIndexAutomatic": "Start when you open a document.",
+  "handwritingIndexOff": "Skip handwriting in search.",
+  "clearHandwritingCache": "Clear handwriting search cache",
+  "handwritingCacheCleared": "Handwriting search cache cleared.",
+  "handwritingCacheClearFailed": "Could not clear the handwriting search cache.",
+  "@searchSimilarity": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
   "searchDocument": "Search this document",
-  "searchDocumentHelp": "Find pages, text, areas, waypoints, and tools.",
+  "searchDocumentHelp": "Find pages, text, handwriting, areas, waypoints, and tools.",
   "searchNoResults": "No results found",
   "searchNoResultsHelp": "Try a different word or phrase.",
   "searchFailed": "Search couldn't be completed",

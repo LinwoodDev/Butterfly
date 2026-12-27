@@ -12,6 +12,7 @@ class const InstalledModel({
   required final int size,
   required final List<String> languages,
   final String license = '',
+  final String? profile,
 }) {
   Map<String, Object> toJson() => {
     'id': id,
@@ -19,6 +20,7 @@ class const InstalledModel({
     'size': size,
     'languages': languages,
     'license': license,
+    'profile': ?profile,
   };
 
   static InstalledModel fromJson(Map<String, dynamic> json) => InstalledModel(
@@ -27,6 +29,7 @@ class const InstalledModel({
     size: json['size'] as int,
     languages: List<String>.from(json['languages'] as List),
     license: json['license'] as String,
+    profile: json['profile'] as String?,
   );
 }
 
@@ -50,6 +53,7 @@ InstalledModel inspectModel(Uint8List bytes) {
     size: bytes.length,
     languages: model.profile.languages,
     license: model.profile.license,
+    profile: model.profile.profile,
   );
 }
 

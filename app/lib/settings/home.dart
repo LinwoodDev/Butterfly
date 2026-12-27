@@ -19,6 +19,8 @@ import 'package:butterfly/main.dart';
 import 'package:butterfly_api/butterfly_api.dart';
 import 'package:butterfly/services/document_state.dart';
 import 'package:butterfly/services/logger.dart';
+import 'package:butterfly/services/recognition/search_cache.dart';
+import 'package:butterfly/services/recognition/search_preferences.dart';
 import 'package:butterfly/settings/data.dart';
 import 'package:butterfly/settings/display_calibration.dart';
 import 'package:butterfly/settings/backup.dart';

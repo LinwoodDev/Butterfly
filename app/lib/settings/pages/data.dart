@@ -3,18 +3,21 @@ part of '../home.dart';
 final _dataSettingsPage = SettingsLeapPage<ButterflySettings>(
   displayName: (context) => AppLocalizations.of(context).data,
   icon: PhosphorIconsLight.database,
-  onReset: (context, state) => _resetSettingsPage(
-    context,
-    (current, defaults) => current.copyWith(
-      syncMode: defaults.syncMode,
-      automaticBackup: defaults.automaticBackup,
-      backupRemote: defaults.backupRemote,
-      backupIntervalMinutes: defaults.backupIntervalMinutes,
-      lastBackup: defaults.lastBackup,
-      documentPath: defaults.documentPath,
-      defaultFileName: defaults.defaultFileName,
-    ),
-  ),
+  onReset: (context, state) {
+    SearchPreferences.instance.update(const SearchOptions());
+    _resetSettingsPage(
+      context,
+      (current, defaults) => current.copyWith(
+        syncMode: defaults.syncMode,
+        automaticBackup: defaults.automaticBackup,
+        backupRemote: defaults.backupRemote,
+        backupIntervalMinutes: defaults.backupIntervalMinutes,
+        lastBackup: defaults.lastBackup,
+        documentPath: defaults.documentPath,
+        defaultFileName: defaults.defaultFileName,
+      ),
+    );
+  },
   sections: {
     'storage': SettingsLeapSection(
       settings: [
@@ -66,6 +69,21 @@ final _dataSettingsPage = SettingsLeapPage<ButterflySettings>(
           icon: PhosphorIconsLight.penNib,
           onTap: showRecognitionModelsDialog,
         ),
+        SettingsLeapCustomSetting(
+          displayName: (context) =>
+              AppLocalizations.of(context).handwritingIndexing,
+          builder: (context, state) => ValueListenableBuilder(
+            valueListenable: SearchPreferences.instance,
+            builder: (context, options, _) =>
+                _handwritingIndexSetting.buildTile(context, options),
+          ),
+        ),
+        SettingsLeapActionSetting(
+          displayName: (context) =>
+              AppLocalizations.of(context).clearHandwritingCache,
+          icon: PhosphorIconsLight.eraser,
+          onTap: _clearHandwritingCache,
+        ),
         SettingsLeapActionSetting(
           displayName: (context) => AppLocalizations.of(context).exportAllFiles,
           icon: PhosphorIconsLight.export,
@@ -98,6 +116,42 @@ final _dataSettingsPage = SettingsLeapPage<ButterflySettings>(
   },
 );
 
+final _handwritingIndexSetting =
+    SettingsLeapEnumSetting<SearchOptions, IndexMode>(
+      displayName: (context) =>
+          AppLocalizations.of(context).handwritingIndexing,
+      icon: PhosphorIconsLight.magnifyingGlass,
+      values: IndexMode.values,
+      read: (options) => options.mode,
+      write: (context, mode) {
+        final preferences = SearchPreferences.instance;
+        preferences.update(preferences.value.copyWith(mode: mode));
+      },
+      valueLabel: (context, mode) => switch (mode) {
+        .disabled => AppLocalizations.of(context).off,
+        .onDemand => AppLocalizations.of(context).onDemand,
+        .automatic => AppLocalizations.of(context).automatic,
+      },
+      valueDescription: (context, mode) => switch (mode) {
+        .disabled => AppLocalizations.of(context).handwritingIndexOff,
+        .onDemand => AppLocalizations.of(context).handwritingIndexOnDemand,
+        .automatic => AppLocalizations.of(context).handwritingIndexAutomatic,
+      },
+    );
+
+Future<void> _clearHandwritingCache(BuildContext context) async {
+  final loc = AppLocalizations.of(context);
+  String message;
+  try {
+    await HandwritingCache.instance.clear();
+    message = loc.handwritingCacheCleared;
+  } catch (_) {
+    message = loc.handwritingCacheClearFailed;
+  }
+  if (!context.mounted) return;
+  ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+}
+
 Future<void> _resetAllSettings(BuildContext context) async {
   final localizations = AppLocalizations.of(context);
   final confirmed = await showDialog<bool>(
@@ -120,6 +174,7 @@ Future<void> _resetAllSettings(BuildContext context) async {
   if (confirmed == true && context.mounted) {
     await Future.wait([
       context.read<SettingsCubit>().resetAllSettings(),
+      SearchPreferences.instance.update(const SearchOptions()),
       keybinder.resetToDefaults(),
     ]);
   }

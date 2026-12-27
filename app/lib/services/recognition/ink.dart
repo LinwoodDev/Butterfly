@@ -42,10 +42,12 @@ Rect _bounds(List<PenRenderer> strokes) => strokes
     .reduce((a, b) => a.expandToInclude(b));
 
 class InkLine {
-  final List<PenRenderer> _strokes;
-  late final Rect bounds = _bounds(_strokes);
+  final List<PenRenderer> strokes;
+  late final Rect bounds = _bounds(strokes);
 
-  InkLine._(this._strokes);
+  /// The strokes must be in drawing order, including any late marks.
+  InkLine.fromStrokes(Iterable<PenRenderer> strokes)
+    : strokes = List.unmodifiable(strokes);
 
   /// Samples centerlines at even arc-length intervals. Each triple is the
   /// normalized displacement from the previous point and a pen-down flag.
@@ -54,7 +56,7 @@ class InkLine {
     required int maxPoints,
   }) {
     final paths = [
-      for (final stroke in _strokes)
+      for (final stroke in strokes)
         [
           for (final p in stroke.element.points)
             stroke.transformPoint(Offset(p.x, p.y)),
@@ -123,7 +125,7 @@ class InkLine {
       maxWidth,
       (naturalWidth / widthMultiple).ceil() * widthMultiple,
     );
-    final rgba = await _render(_strokes, area, width, height, .rawRgba);
+    final rgba = await _render(strokes, area, width, height, .rawRgba);
     final pixels = Uint8List(width * height);
     for (var i = 0; i < pixels.length; i++) {
       pixels[i] = rgba[i * 4];
@@ -249,6 +251,8 @@ List<InkLine> _groupLines(List<PenRenderer> strokes) {
   final order = {for (final (i, stroke) in strokes.indexed) stroke: i};
   return [
     for (final row in rows)
-      InkLine._(row.strokes..sort((a, b) => order[a]!.compareTo(order[b]!))),
+      InkLine.fromStrokes(
+        row.strokes..sort((a, b) => order[a]!.compareTo(order[b]!)),
+      ),
   ];
 }

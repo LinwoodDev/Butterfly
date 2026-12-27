@@ -25,6 +25,7 @@ class DocumentSaveCubit(
 
   final savingLock = Lock();
   bool _canvasInputActive = false;
+  bool get canvasInputActive => _canvasInputActive;
   Timer? _autosaveTimer;
   ({Completer<AssetLocation> result, Future<AssetLocation> Function() write})?
   _pendingAutosave;

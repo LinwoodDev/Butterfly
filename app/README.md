@@ -101,6 +101,28 @@ one-minute inference budget after model loading. Recognition runs
 in a Dart isolate or a Web Worker. Neither provides a security boundary or
 a hard memory limit. A malformed model could still exhaust device resources.
 
+### Search handwriting
+
+With a handwriting model installed, open document search and type a query.
+The first search starts indexing the visible ink, the rest of the current
+page, then nearby pages. Results appear as they become available. Choose
+a handwriting result to jump to the line and highlight it temporarily.
+
+Use the search filters to change case sensitivity, German spelling variants
+and error tolerance. For example, searching for **Straße** can find **Stra.e**
+at 83% similarity. This measures the spelling difference, not OCR confidence.
+By default only handwriting uses fuzzy matching. Automatic tolerance allows
+no errors for 1–3 characters, one for 4–7, two for 8–12 and 20% for longer
+queries. Queries over 128 code points use literal matching.
+
+Under **Settings → Data**, choose on-demand, automatic or disabled indexing.
+After activation, changes are processed after a three-second pause in writing.
+The local cache contains recognized text and line fingerprints for each
+document and model. It stays out of the note and sync. Encrypted documents,
+embedded notes and notes without a file location use memory only.
+Disabling indexing stops recognition. Use **Clear handwriting search cache**
+to delete stored results.
+
 ## Web builds with OneNote and offline support
 
 Install [Rust with rustup](https://rustup.rs) and prepare the web tools once.
