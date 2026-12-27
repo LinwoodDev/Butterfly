@@ -6,7 +6,7 @@ Các lớp cho phép bạn tách các phần tử và chọn lớp nào hiển t
 
 Các lớp được vẽ từ dưới lên nên lớp trên cùng sẽ hiển thị phía trên mọi lớp khác.
 
-:::note
+:::note\[Note]
 
 Lưu ý rằng [bộ sưu tập](../tools/collection) khác với lớp. Bộ sưu tập là cách đơn giản để nhóm các phần tử mà không ảnh hưởng đến thứ tự hiển thị.
 

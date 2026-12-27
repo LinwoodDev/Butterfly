@@ -41,7 +41,7 @@ Om stegen inte hjälper får du gärna berätta om problemet på Matrix (rekomme
 
 ### Butterfly startar om i bakgrunden
 
-Stäng av batterioptimering för Butterfly.
+Stäng av batterioptimering för Butterfly.  
 För att spara ström hindrar batterioptimeringen appar från att fungera som vanligt i bakgrunden.
 
 Bland annat Samsung brukar begränsa batterianvändningen kraftigt för appar som ofta kraschar eller får enheten att överhettas.

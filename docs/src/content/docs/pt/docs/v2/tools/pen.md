@@ -33,9 +33,9 @@ A aparência da ferramenta já está ajustada. É hora de ajustar as propriedade
 
 1. Escolha uma espessura de traço elevada, por exemplo, 50.
    Afinal, os marcadores de texto fazem traços grossos.
-2. Defina o afinamento como 0.
+2. Defina o afinamento como 0.  
    A espessura do traço do marcador de texto é constante.
-3. Defina também a suavização como 0.
+3. Defina também a suavização como 0.  
    Os marcadores de texto não suavizam os traços.
 4. Defina a estabilização no máximo (1) para obter traços mais retos com o marcador de texto :]
 5. Ajuste o [alfa da tinta](../../paints/#solid-color) para cerca de 50.
@@ -45,7 +45,7 @@ A aparência da ferramenta já está ajustada. É hora de ajustar as propriedade
 
 <video controls width="600">
   <source src="/vid/How2Highlighter.mp4" type="video/mp4" />
-
+ 
  O seu navegador não suporta a etiqueta de vídeo.
 </video>
 

@@ -35,11 +35,11 @@ Un cop hagis canviat l’aspecte de l’eina, ja només queda l’últim pas. É
 
 1. Tria una amplada de traç gran, per exemple, 50.
    Al capdavall, els retoladors fluorescents fan traços gruixuts
-2. Estableix l’aprimament a 0.
+2. Estableix l’aprimament a 0.  
    Els retoladors fluorescents fan traços de gruix constant.
-3. Estableix també el suavitzat a 0.
+3. Estableix també el suavitzat a 0.  
    Els retoladors fluorescents no suavitzen els traços.
-4. Ajusta l’estabilització al màxim (1)
+4. Ajusta l’estabilització al màxim (1)  
    perquè els traços del retolador siguin més rectes :]
 5. Canvia el [valor alfa de la pintura](../../paints/#solid-color) a 50 o un valor semblant.
    Així es veuran els traços que hi ha sota el ressaltat.
@@ -48,7 +48,7 @@ Un cop hagis canviat l’aspecte de l’eina, ja només queda l’últim pas. É
 
 <video controls width="600">
   <source src="/vid/How2Highlighter.mp4" type="video/mp4" />
-
+  
   El navegador no admet l’etiqueta de vídeo.
 </video>
 

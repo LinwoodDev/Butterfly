@@ -6,7 +6,7 @@ Mit Ebenen können Sie Elemente voneinander trennen und festlegen, welche Ebenen
 
 Die Ebenen werden von unten nach oben gezeichnet, so dass die obere Ebene vor allen anderen Ebenen angezeigt wird.
 
-:::note
+:::note\[Note]
 
 [Collections](../tools/collection) ist nicht dasselbe wie Ebenen. Sammlungen bieten eine einfache Möglichkeit, Elemente zu gruppieren. Ihre Reihenfolge bleibt dabei unverändert.
 

@@ -7,7 +7,7 @@ ander verskyn.
 
 Lae word van onder na bo geteken, dus verskyn die boonste laag bo al die ander lae.
 
-:::note
+:::note\[Note]
 
 Let daarop dat [versamelings](../tools/collection) van lae verskil. Versamelings bied ’n
 eenvoudige manier om elemente te groepeer sonder om hul vertoonvolgorde te verander.

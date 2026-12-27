@@ -41,7 +41,7 @@ Hjælper det ikke, så meld gerne problemet på Matrix (anbefalet), Discord elle
 
 ### Butterfly genstarter i baggrunden
 
-Slå batterioptimering fra for Butterfly.
+Slå batterioptimering fra for Butterfly.  
 Batterioptimering begrænser apps i baggrunden for at spare strøm.
 
 Samsung og andre producenter begrænser ofte batteriforbruget kraftigt for apps, der tit går ned eller overopheder enheden.

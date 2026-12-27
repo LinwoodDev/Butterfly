@@ -35,11 +35,11 @@ Ezzel elkészült az eszköz megjelenésének módosítása. Most következhetne
 
 1. Állítsa a vonalvastagságot nagy értékre, például 50-re.
    Elvégre a szövegkiemelő vastag vonalakat húz
-2. Állítsa a vékonyítást 0-ra.
+2. Állítsa a vékonyítást 0-ra.  
    A szövegkiemelő vonalvastagsága állandó.
-3. A simítást is állítsa 0-ra.
+3. A simítást is állítsa 0-ra.  
    A szövegkiemelők nem simítják a vonásokat.
-4. Állítsa a vonalvezetés stabilizálását a legnagyobb értékre (1),
+4. Állítsa a vonalvezetés stabilizálását a legnagyobb értékre (1),  
    hogy a szövegkiemelő egyenesebb vonalakat húzzon :]
 5. Állítsa a [festés alfaértékét](../../paints/#solid-color) 50-re vagy hasonló értékre.
    így láthatók maradnak a kiemelés alatti vonások.
@@ -48,7 +48,7 @@ Ezzel elkészült az eszköz megjelenésének módosítása. Most következhetne
 
 <video controls width="600">
   <source src="/vid/How2Highlighter.mp4" type="video/mp4" />
-
+  
   A böngészője nem támogatja a videócímkét.
 </video>
 

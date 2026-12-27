@@ -6,7 +6,7 @@ As camadas permitem separar elementos e escolher quais ficam por cima das outras
 
 As camadas são desenhadas de baixo para cima. A camada superior fica acima de todas as outras.
 
-:::note
+:::note\[Note]
 
 Lembre-se de que [coleções](../tools/collection) e camadas são coisas diferentes. As coleções agrupam elementos de forma simples sem alterar a ordem de apresentação.
 

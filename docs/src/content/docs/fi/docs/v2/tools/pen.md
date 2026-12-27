@@ -35,11 +35,11 @@ Kun olet muokannut työkalun ulkoasua, jäljellä on vielä yksi vaihe. Nyt on a
 
 1. Aseta viivan leveydeksi suuri luku, esimerkiksi 50.
    Korostuskynällähän piirretään leveitä viivoja
-2. Aseta ohennukseksi 0.
+2. Aseta ohennukseksi 0.  
    Korostuskynän viivan leveys ei vaihtele.
-3. Aseta myös pehmennykseksi 0.
+3. Aseta myös pehmennykseksi 0.  
    Korostuskynät eivät pehmennä viivoja.
-4. Aseta viivan tasoitus enimmäisarvoon (1),
+4. Aseta viivan tasoitus enimmäisarvoon (1),  
    jotta korostuskynän viivat näyttävät suoremmilta :]
 5. Muuta [maalaustyylin alfa-arvoksi](../../paints/#solid-color) noin 50.
    Näin korostuksen alla olevat viivat näkyvät edelleen.
@@ -48,7 +48,7 @@ Kun olet muokannut työkalun ulkoasua, jäljellä on vielä yksi vaihe. Nyt on a
 
 <video controls width="600">
   <source src="/vid/How2Highlighter.mp4" type="video/mp4" />
-
+  
   Selaimesi ei tue videoelementtiä.
 </video>
 

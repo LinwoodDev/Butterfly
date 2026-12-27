@@ -7,7 +7,7 @@ les altres.
 
 Les capes es dibuixen de baix a dalt, de manera que la capa superior queda per sobre de totes les altres.
 
-:::note
+:::note\[Note]
 
 Tingues en compte que les [col·leccions](../tools/collection) i les capes són coses diferents. Les col·leccions són una manera
 senzilla d’agrupar elements sense alterar l’ordre en què es dibuixen.

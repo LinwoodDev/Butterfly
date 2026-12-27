@@ -35,11 +35,11 @@ Konačno ste prilagodili izgled alata. Vreme je da promenite svojstva!
 
 1. Postavite širinu poteza na veliki broj, na primer 50.
    Markeri ipak ostavljaju široke poteze
-2. Postavite sužavanje na 0.
+2. Postavite sužavanje na 0.  
    Širina poteza markera se ne menja.
-3. Postavite i zaglađivanje na 0.
+3. Postavite i zaglađivanje na 0.  
    Markeri nikad ne zaglađuju poteze.
-4. Podesite stabilizaciju poteza na maksimum (1)
+4. Podesite stabilizaciju poteza na maksimum (1)  
    da bi potezi markera više ličili na prave linije :]
 5. Promenite [neprozirnost boje](../../paints/#solid-color) na 50 ili sličnu vrednost.
    Tako će potezi ispod istaknutog dela ostati vidljivi.
@@ -48,7 +48,7 @@ Konačno ste prilagodili izgled alata. Vreme je da promenite svojstva!
 
 <video controls width="600">
   <source src="/vid/How2Highlighter.mp4" type="video/mp4" />
-
+  
   Vaš pregledač ne podržava oznaku za video.
 </video>
 

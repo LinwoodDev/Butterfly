@@ -77,7 +77,7 @@ Myös yöversio on saatavilla sovelluskaupoista. Huomaa, että tässä versiossa
 
 Lue lisää [Butterflyn yöversiosta](/community/nightly).
 
-:::tip[Mitä APK-tiedostoa käytän?]
+:::tip[What Mitä APK-tiedostoa käytän?]
 
 **Yleisversion** pitäisi toimia kaikilla laitteilla. Jos haluat pienemmän APK-tiedoston, valitse laitteesi arkkitehtuuria vastaava versio.
 **Vanhalla tavalla pakatuissa** APK-tiedostoissa käytetään käännöksen yhteydessä valitsinta `useLegacyPackaging`. Se pakkaa alustakohtaiset kirjastot ja pienentää APK-tiedostoa. Tämä voi kuitenkin hidastaa lataamista. Lue lisää [Androidin dokumentaatiosta](https://developer.android.com/reference/tools/gradle-api/7.1/com/android/build/api/dsl/JniLibsPackagingOptions#uselegacypackaging).
@@ -113,7 +113,7 @@ apksigner verify --print-certs linwood-butterfly-android.apk
 
 Varmista, että tarkistus onnistuu ja `Signer #1 certificate SHA-256 digest` vastaa yllä olevaa sormenjälkeä. Älä huomioi kirjainkokoa tai kaksoispisteitä.
 
-:::note[Sovelluskauppojen allekirjoitusvarmenteet]
+:::note[Store allekirjoitusvarmenteet]
 
 Nämä sormenjäljet koskevat GitHubin APK-tiedostoja. F-Droid allekirjoittaa [omat versionsa](https://f-droid.org/en/packages/dev.linwood.butterfly/) eri varmenteilla. Myös Google Playn versioissa voidaan käyttää eri allekirjoitusvarmennetta.
 

@@ -33,11 +33,11 @@ Cuối cùng, sau khi chỉnh sửa hình thức của công cụ, đã đến l
 
 1. Đặt chiều rộng nét thành một giá trị lớn, chẳng hạn như 50.
    Bút đánh dấu vốn có nét to
-2. Đặt độ thu nhỏ nét thành 0.
+2. Đặt độ thu nhỏ nét thành 0.  
    Nét bút đánh dấu có chiều rộng cố định.
-3. Đặt độ làm mịn thành 0.
+3. Đặt độ làm mịn thành 0.  
    Bút đánh dấu không cần làm mịn nét.
-4. Đặt độ ổn định nét ở mức tối đa (1)
+4. Đặt độ ổn định nét ở mức tối đa (1)  
    để nét bút đánh dấu trông thẳng hơn :]
 5. Đặt [độ mờ đục của màu tô](../../paints/#solid-color) thành 50 hoặc gần mức đó.
    Nhờ vậy, các nét bên dưới phần đánh dấu vẫn hiện rõ.
@@ -46,7 +46,7 @@ Cuối cùng, sau khi chỉnh sửa hình thức của công cụ, đã đến l
 
 <video controls width="600">
   <source src="/vid/How2Highlighter.mp4" type="video/mp4" />
-
+  
   Trình duyệt của bạn không hỗ trợ thẻ video.
 </video>
 

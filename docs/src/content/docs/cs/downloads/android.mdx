@@ -77,7 +77,7 @@ V obchodech s aplikacemi jsou k dispozici i noční sestavení. Vezměte prosím
 
 Více o nočních sestaveních Butterfly se dozvíte [zde](/community/nightly).
 
-:::tip[Který soubor APK mám použít?]
+:::tip[What Který soubor APK mám použít?]
 
 **Univerzální** verze by měla fungovat na všech zařízeních. Pokud chcete menší APK, vyberte si verzi pro architekturu svého zařízení.
 Při sestavování APK se **starším způsobem balení** se používá příznak `useLegacyPackaging`, který komprimuje nativní knihovny a zmenšuje tak velikost APK. To však může zpomalit načítání. Více se dozvíte [v dokumentaci Androidu](https://developer.android.com/reference/tools/gradle-api/7.1/com/android/build/api/dsl/JniLibsPackagingOptions#uselegacypackaging).
@@ -113,7 +113,7 @@ apksigner verify --print-certs linwood-butterfly-android.apk
 
 Zkontrolujte, že ověření proběhlo úspěšně a že se `Signer #1 certificate SHA-256 digest` shoduje s výše uvedeným otiskem. Velikost písmen a dvojtečky ignorujte.
 
-:::note[Podpisové certifikáty obchodů s aplikacemi]
+:::note[Store podpisové certifikáty]
 
 Tyto otisky platí pro APK z GitHubu. [Sestavení z F-Droidu](https://f-droid.org/en/packages/dev.linwood.butterfly/) podepisuje F-Droid jinými certifikáty. Také sestavení z Google Play mohou používat jiný podpisový certifikát.
 

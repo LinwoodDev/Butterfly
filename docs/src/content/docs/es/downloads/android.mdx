@@ -77,7 +77,7 @@ La versión nocturna también está disponible en las tiendas. Tenga en cuenta q
 
 Lee más sobre la versión nocturna de Butterfly [aquí](/community/nightly).
 
-:::tip[¿Qué APK debo usar?]
+:::tip[What ¿Qué APK debo usar?]
 
 La versión **Universal** debería funcionar en todos los dispositivos. Si prefieres un APK más pequeño, elige el que corresponda a la arquitectura de tu dispositivo.
 Los APK **Legacy** se compilan con la opción `useLegacyPackaging`, que comprime las bibliotecas nativas para reducir el tamaño del APK. Sin embargo, la carga puede ser más lenta. Consulta la [documentación de Android](https://developer.android.com/reference/tools/gradle-api/7.1/com/android/build/api/dsl/JniLibsPackagingOptions#uselegacypackaging) para obtener más información.
@@ -113,7 +113,7 @@ apksigner verify --print-certs linwood-butterfly-android.apk
 
 Comprueba que la verificación se complete correctamente y que `Signer #1 certificate SHA-256 digest` coincida con la huella anterior, sin distinguir mayúsculas y minúsculas ni tener en cuenta los dos puntos.
 
-:::note[Certificados de firma de las tiendas de aplicaciones]
+:::note[Store certificados de firma]
 
 Estas huellas corresponden a los APK de GitHub. F-Droid firma [sus versiones](https://f-droid.org/en/packages/dev.linwood.butterfly/) con certificados distintos. Las versiones de Google Play también pueden usar otro certificado de firma.
 

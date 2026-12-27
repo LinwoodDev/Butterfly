@@ -7,7 +7,7 @@ ostalih.
 
 Slojevi se iscrtavaju odozdo nagore, tako da se najviši sloj prikazuje iznad svih ostalih.
 
-:::note
+:::note\[Note]
 
 Imajte na umu da se [kolekcije](../tools/collection) razlikuju od slojeva. Kolekcije su
 jednostavan način grupisanja elemenata bez uticaja na redosled njihovog iscrtavanja.

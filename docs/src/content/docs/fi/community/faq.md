@@ -41,7 +41,7 @@ Jos nämä ohjeet eivät auta, kerro ongelmasta rohkeasti Matrixissa (suositus),
 
 ### Butterfly käynnistyy uudelleen taustalla
 
-Poista akun käytön optimointi käytöstä Butterflyssa.
+Poista akun käytön optimointi käytöstä Butterflyssa.  
 Akun käytön optimointi säästää virtaa rajoittamalla sovellusten normaalia toimintaa taustalla.
 
 Esimerkiksi Samsung rajoittaa yleensä voimakkaasti sellaisten sovellusten akunkäyttöä, jotka kaatuvat usein tai ylikuumentavat laitetta.

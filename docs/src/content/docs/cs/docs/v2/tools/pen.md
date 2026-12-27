@@ -33,9 +33,9 @@ Vzhled nástroje máte nyní upravený. Je čas změnit vlastnosti!
 
 1. Nastavte velkou šířku tahu, například 50.
    Zvýrazňovač přece kreslí široké čáry.
-2. Nastavte ztenčení na 0.
+2. Nastavte ztenčení na 0.  
    Zvýrazňovač má stálou šířku tahu.
-3. Také vyhlazení nastavte na 0.
+3. Také vyhlazení nastavte na 0.  
    Zvýrazňovač tahy nevyhlazuje.
 4. Nastavte stabilizaci tahu na maximum (1), aby zvýrazňovač kreslil rovnější čáry :]
 5. Nastavte [hodnotu alfa nátěru](../../paints/#solid-color) přibližně na 50.
@@ -45,7 +45,7 @@ Vzhled nástroje máte nyní upravený. Je čas změnit vlastnosti!
 
 <video controls width="600">
   <source src="/vid/How2Highlighter.mp4" type="video/mp4" />
-
+  
   Váš prohlížeč nepodporuje značku video.
 </video>
 

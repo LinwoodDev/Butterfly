@@ -6,7 +6,7 @@ Les calques permettent de séparer les éléments et de définir quels calques r
 
 Les calques sont dessinés de bas en haut. Le premier de la liste apparaît donc au-dessus des autres.
 
-:::note
+:::note\[Note]
 
 Les [collections](../tools/collection) et les calques ont des fonctions différentes. Les collections permettent de regrouper les éléments sans modifier leur ordre d’affichage.
 

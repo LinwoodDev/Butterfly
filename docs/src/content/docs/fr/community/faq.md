@@ -41,7 +41,7 @@ Si le problème persiste, signalez-le sur Matrix (recommandé), Discord ou GitHu
 
 ### Butterfly redémarre en arrière-plan
 
-Désactivez l’optimisation de la batterie pour Butterfly.
+Désactivez l’optimisation de la batterie pour Butterfly.  
 Pour économiser l’énergie, ces optimisations limitent l’activité des applications en arrière-plan.
 
 Samsung et d’autres fabricants imposent souvent des limites strictes aux applications qui plantent fréquemment ou font surchauffer l’appareil.

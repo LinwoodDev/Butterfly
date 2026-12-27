@@ -7,7 +7,7 @@ andra.
 
 Lagren ritas nedifrån och upp så att det översta lagret visas ovanpå alla andra lager.
 
-:::note
+:::note\[Note]
 
 Observera att [samlingar](../tools/collection) och lager fungerar olika. Samlingar är ett smidigt sätt att gruppera element
 utan att påverka ordningen de ritas i.

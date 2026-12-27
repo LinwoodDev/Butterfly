@@ -41,7 +41,7 @@ Jika langkah ini belum membantu, silakan laporkan masalahnya di Matrix (disarank
 
 ### Butterfly dimulai ulang di latar belakang
 
-Nonaktifkan pengoptimalan baterai untuk Butterfly.
+Nonaktifkan pengoptimalan baterai untuk Butterfly.  
 Untuk menghemat daya, pengoptimalan baterai membatasi operasi normal aplikasi di latar belakang.
 
 Samsung dan beberapa merek lain biasanya sangat membatasi penggunaan baterai oleh aplikasi yang sering berhenti sendiri atau membuat perangkat terlalu panas.

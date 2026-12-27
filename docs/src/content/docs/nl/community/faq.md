@@ -41,7 +41,7 @@ Helpt dit niet? Meld het probleem dan via Matrix (aanbevolen), Discord of GitHub
 
 ### Butterfly start op de achtergrond opnieuw op
 
-Schakel batterijoptimalisatie voor Butterfly uit.
+Schakel batterijoptimalisatie voor Butterfly uit.  
 Om stroom te besparen, beperkt batterijoptimalisatie de werking van apps op de achtergrond.
 
 Samsung en andere merken beperken vaak het batterijgebruik van apps die regelmatig vastlopen of het apparaat oververhitten.

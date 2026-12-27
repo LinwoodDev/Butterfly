@@ -7,7 +7,7 @@ celorlalte.
 
 Straturile sunt desenate de jos în sus, astfel că stratul de sus apare deasupra tuturor celorlalte.
 
-:::note
+:::note\[Note]
 
 Reține că [noțiunea de colecție](../tools/collection) diferă de cea de strat. Colecțiile îți permit
 să grupezi ușor elementele fără a influența ordinea în care sunt afișate.

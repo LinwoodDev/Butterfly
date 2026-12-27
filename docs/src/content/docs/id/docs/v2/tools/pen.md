@@ -35,11 +35,11 @@ Setelah menyesuaikan tampilan alat, Anda sampai di langkah terakhir. Saatnya men
 
 1. Atur lebar goresan ke angka yang besar, misalnya 50.
    Penyorot memang menghasilkan goresan lebar.
-2. Atur penipisan ke 0.
+2. Atur penipisan ke 0.  
    Lebar goresan penyorot tidak berubah-ubah.
-3. Atur juga penghalusan ke 0.
+3. Atur juga penghalusan ke 0.  
    Penyorot asli tidak menghaluskan goresan.
-4. Atur stabilisasi goresan ke nilai maksimum (1)
+4. Atur stabilisasi goresan ke nilai maksimum (1)  
    agar goresan penyorot tampak lebih lurus :]
 5. Ubah [alfa cat](../../paints/#solid-color) ke sekitar 50.
    Dengan begitu, goresan di bawah sorotan tetap terlihat.
@@ -48,7 +48,7 @@ Setelah menyesuaikan tampilan alat, Anda sampai di langkah terakhir. Saatnya men
 
 <video controls width="600">
   <source src="/vid/How2Highlighter.mp4" type="video/mp4" />
-
+  
   Peramban Anda tidak mendukung tag video.
 </video>
 

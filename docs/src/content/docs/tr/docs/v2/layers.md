@@ -6,7 +6,7 @@ Katmanlarla öğeleri birbirinden ayırabilir ve hangi katmanların diğerlerini
 
 Katmanlar aşağıdan yukarıya doğru çizildiği için en üstteki katman diğer tüm katmanların üzerinde görünür.
 
-:::note
+:::note\[Note]
 
 [Koleksiyonların](../tools/collection) katmanlardan farklı olduğunu unutmayın. Koleksiyonlar öğeleri kolayca gruplandırmanızı sağlar ve çizim sırasını etkilemez.
 

@@ -35,11 +35,11 @@ När du har ändrat verktygets utseende återstår ett sista steg. Nu är det da
 
 1. Ange ett högt värde för streckbredden, till exempel 50.
    En överstrykningspenna gör ju breda streck
-2. Ställ in avsmalningen på 0.
+2. Ställ in avsmalningen på 0.  
    En överstrykningspenna har jämn streckbredd.
-3. Ställ även in utjämningen på 0.
+3. Ställ även in utjämningen på 0.  
    En överstrykningspenna jämnar aldrig ut strecken.
-4. Ställ in streckutjämningen på maxvärdet (1)
+4. Ställ in streckutjämningen på maxvärdet (1)  
    för att göra överstrykningspennans streck rakare :]
 5. Ändra [färgens alfavärde](../../paints/#solid-color) till ungefär 50.
    Då syns strecken under överstrykningen fortfarande.
@@ -48,7 +48,7 @@ När du har ändrat verktygets utseende återstår ett sista steg. Nu är det da
 
 <video controls width="600">
   <source src="/vid/How2Highlighter.mp4" type="video/mp4" />
-
+  
   Din webbläsare stöder inte videoelementet.
 </video>
 

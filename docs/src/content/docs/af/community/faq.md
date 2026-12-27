@@ -41,7 +41,7 @@ As hierdie stappe nie help nie, meld die probleem gerus op Matrix (aanbeveel), D
 
 ### Butterfly herbegin op die agtergrond
 
-Skakel batteryoptimalisering vir Butterfly af.
+Skakel batteryoptimalisering vir Butterfly af.  
 Om krag te bespaar, keer batteryoptimalisering dat toepassings normaal op die agtergrond loop.
 
 Samsung en ander vervaardigers beperk gewoonlik die batterygebruik van toepassings wat gereeld omval of die toestel laat oorverhit.

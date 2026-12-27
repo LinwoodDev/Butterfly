@@ -77,7 +77,7 @@ Android에서는 스토어를 통해 Butterfly를 설치하는 것을 권장합�
 
 Butterfly 나이틀리 버전에 관한 자세한 내용은 [여기](/community/nightly)에서 확인하세요.
 
-:::tip[어떤 APK를 사용해야 하나요?]
+:::tip[What 어떤 APK를 사용해야 하나요?]
 
 **범용** 버전은 모든 기기에서 작동합니다. 더 작은 APK를 원한다면 기기의 아키텍처와 일치하는 버전을 사용하세요.
 **레거시** APK는 빌드 시 `useLegacyPackaging` 플래그를 사용하여 네이티브 라이브러리를 압축함으로써 APK 크기를 줄입니다. 다만 로딩 성능에 영향을 줄 수 있습니다. 자세한 내용은 [Android 문서](https://developer.android.com/reference/tools/gradle-api/7.1/com/android/build/api/dsl/JniLibsPackagingOptions#uselegacypackaging)를 참고하세요.
@@ -113,7 +113,7 @@ apksigner verify --print-certs linwood-butterfly-android.apk
 
 검증이 성공했는지 확인하고 대소문자와 콜론을 무시하고 `Signer #1 certificate SHA-256 digest`가 위 지문과 일치하는지 확인하세요.
 
-:::note[앱 스토어 서명 인증서]
+:::note[Store 서명 인증서]
 
 이 지문은 GitHub APK에 적용됩니다. [F-Droid 빌드](https://f-droid.org/en/packages/dev.linwood.butterfly/)는 F-Droid가 다른 인증서로 서명합니다. Google Play 빌드도 다른 서명 인증서를 사용할 수 있습니다.
 

@@ -41,7 +41,7 @@ Bu adımlar işe yaramazsa sorunu Matrix (önerilir), Discord veya GitHub üzeri
 
 ### Butterfly arka planda yeniden başlıyor
 
-Butterfly için pil optimizasyonunu kapatın.
+Butterfly için pil optimizasyonunu kapatın.  
 Pil optimizasyonu, güç tasarrufu için uygulamaların arka planda normal şekilde çalışmasını engeller.
 
 Samsung ve bazı diğer markalar, sık sık çöken veya cihazın aşırı ısınmasına neden olan uygulamaların pil kullanımını genellikle ciddi ölçüde kısıtlar.

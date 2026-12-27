@@ -6,7 +6,7 @@ Las capas permiten separar elementos y elegir qué capas se dibujan encima de ot
 
 Las capas se dibujan de abajo arriba. La capa superior aparece por encima de todas las demás.
 
-:::note
+:::note\[Note]
 
 Las [colecciones](../tools/collection) y las capas cumplen funciones distintas. Las colecciones agrupan elementos sin modificar su orden de visualización.
 

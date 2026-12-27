@@ -33,9 +33,9 @@ Böylece aracın görünümünü değiştirdiniz. Şimdi de özelliklerini ayarl
 
 1. Çizgi kalınlığını yüksek bir değere, örneğin 50’ye ayarlayın.
    Fosforlu kalemler kalın çizgiler çizer.
-2. İnceltmeyi 0 olarak ayarlayın.
+2. İnceltmeyi 0 olarak ayarlayın.  
    Fosforlu kalemlerin çizgi kalınlığı değişmez.
-3. Yumuşatmayı da 0 olarak ayarlayın.
+3. Yumuşatmayı da 0 olarak ayarlayın.  
    Fosforlu kalemler çizgileri yumuşatmaz.
 4. Fosforlu kalemin daha düzgün çizgiler çizmesi için çizgi düzeltmeyi en yüksek değere (1) getirin.
 5. [Boyanın alfa değerini](../../paints/#solid-color) 50 veya buna yakın bir değere ayarlayın.
@@ -44,10 +44,7 @@ Böylece aracın görünümünü değiştirdiniz. Şimdi de özelliklerini ayarl
 ### Bu video yukarıdaki adımları gösterir
 
 <video controls width="600">
-  <source src="/vid/How2Highlighter.mp4" type="video/mp4" />
-
-  Tarayıcınız video etiketini desteklemiyor.
-</video>
+  <source src="/vid/How2Highlighter.mp4" type="video/mp4" />Tarayıcınız video etiketini desteklemiyor.</video>
 
 **Tebrikler, artık bir fosforlu kaleminiz var!**
 

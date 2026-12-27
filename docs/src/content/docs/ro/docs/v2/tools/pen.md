@@ -35,11 +35,11 @@ Ai terminat de modificat aspectul uneltei. Acum e timpul să modifici proprietă
 
 1. Alege o valoare mare pentru lățimea conturului, de exemplu 50.
    La urma urmei, markerele trasează linii groase
-2. Setează subțierea la 0.
+2. Setează subțierea la 0.  
    Lățimea trăsăturii unui marker nu variază.
-3. Setează și netezirea la 0.
+3. Setează și netezirea la 0.  
    Markerele nu netezesc niciodată trăsăturile.
-4. Setează stabilizarea la valoarea maximă (1)
+4. Setează stabilizarea la valoarea maximă (1)  
    pentru ca trăsăturile markerului să fie mai drepte :]
 5. Setează [valoarea alfa a culorii](../../paints/#solid-color) la 50 sau la o valoare apropiată.
    astfel, trăsăturile de sub marcaj rămân vizibile.
@@ -48,7 +48,7 @@ Ai terminat de modificat aspectul uneltei. Acum e timpul să modifici proprietă
 
 <video controls width="600">
   <source src="/vid/How2Highlighter.mp4" type="video/mp4" />
-
+  
   Browserul tău nu acceptă eticheta video.
 </video>
 

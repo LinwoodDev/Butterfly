@@ -41,7 +41,7 @@ Hvis disse trinnene ikke hjelper, kan du gjerne melde fra på Matrix (anbefalt),
 
 ### Butterfly starter på nytt i bakgrunnen
 
-Slå av batterioptimalisering for Butterfly.
+Slå av batterioptimalisering for Butterfly.  
 Batterioptimalisering begrenser normal bakgrunnsaktivitet i apper for å spare strøm.
 
 Samsung og flere andre produsenter legger vanligvis strenge batteribegrensninger på apper som ofte krasjer eller får enheten til å bli for varm.

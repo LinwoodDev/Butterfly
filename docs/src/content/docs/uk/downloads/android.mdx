@@ -77,7 +77,7 @@ import Fdroid from '@assets/img/store/fdroid.svg';
 
 Докладніше про нічну збірку Butterfly читайте [тут](/community/nightly).
 
-:::tip[Який файл APK вибрати?]
+:::tip[What Який файл APK вибрати?]
 
 **Універсальна** збірка має працювати на всіх пристроях. Якщо потрібен менший APK, виберіть збірку для архітектури вашого пристрою.
 APK з позначкою **Legacy** збираються з прапорцем `useLegacyPackaging`, який стискає платформні бібліотеки для зменшення розміру APK. Однак це може сповільнити завантаження. Докладніше читайте [в документації Android](https://developer.android.com/reference/tools/gradle-api/7.1/com/android/build/api/dsl/JniLibsPackagingOptions#uselegacypackaging).
@@ -113,7 +113,7 @@ apksigner verify --print-certs linwood-butterfly-android.apk
 
 Переконайтеся, що перевірка успішна, а значення `Signer #1 certificate SHA-256 digest` збігається з наведеним вище відбитком без урахування регістру літер і двокрапок.
 
-:::note[Сертифікати підпису магазинів застосунків]
+:::note[Store сертифікати підпису]
 
 Ці відбитки стосуються APK з GitHub. [Збірки F-Droid](https://f-droid.org/en/packages/dev.linwood.butterfly/) підписує F-Droid іншими сертифікатами. Збірки з Google Play також можуть мати інший сертифікат підпису.
 

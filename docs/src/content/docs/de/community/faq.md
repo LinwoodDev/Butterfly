@@ -41,7 +41,7 @@ Wenn diese Schritte nicht helfen, melden Sie sich gerne in Matrix (empfohlen), D
 
 ### Butterfly startet im Hintergrund neu
 
-Deaktiviere die Akkuoptimierung für Butterfly.
+Deaktiviere die Akkuoptimierung für Butterfly.  
 Akkuoptimierungen verhindern, dass Apps im Hintergrund normal laufen, um Energie zu sparen.
 
 Samsung und andere Hersteller legen Apps, die häufig abstürzen oder das Gerät überhitzen, meist starke Akku-Beschränkungen auf.
