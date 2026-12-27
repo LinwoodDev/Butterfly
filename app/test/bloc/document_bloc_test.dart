@@ -1816,6 +1816,66 @@ void main() {
     expect(state.page.areas, isEmpty);
   });
 
+  Future<void> drawTwoLayers() async {
+    await bloc.load();
+    void draw(String id, double y) => bloc.add(
+      ElementsCreated([
+        PenElement(id: id, points: [PathPoint(10, y), PathPoint(90, y)]),
+      ]),
+    );
+    draw('bottom', 30);
+    await _settleBlocEvents();
+    bloc.add(const LayerCreated(id: 'top'));
+    await _settleBlocEvents();
+    bloc.add(const CurrentLayerChanged('top'));
+    await _settleBlocEvents();
+    draw('top-stroke', 70);
+    await _settleBlocEvents();
+  }
+
+  test('merge down keeps both strokes after zooming', () async {
+    await drawTwoLayers();
+    const size = Size(200, 200);
+    final cubit = editorController.rendererCubit;
+    await cubit.bake(
+      editorController,
+      bloc.state as DocumentLoadSuccess,
+      viewportSize: size,
+      reset: true,
+    );
+    bloc.add(const LayersMerged(['top', 'second-page-layer'], false));
+    await _settleBlocEvents();
+    editorController.transformCubit.teleport(Offset.zero, 2);
+    final state = bloc.state as DocumentLoadSuccess;
+    await cubit.bake(editorController, state, viewportSize: size, reset: true);
+    expect(cubit.renderers.map((r) => r.layer), ['top', 'top']);
+    final pixels = await _renderViewportPixels(state, editorController, size);
+    for (final y in [60, 140]) {
+      expect(pixels[(200 * y + 80) * 4], lessThan(200));
+    }
+  });
+
+  test(
+    'removing a layer discards its strokes and preserves hidden layers',
+    () async {
+      await drawTwoLayers();
+      bloc.add(const LayerVisibilityChanged('second-page-layer', false));
+      await _settleBlocEvents();
+      bloc.add(const LayerRemoved('top'));
+      await _settleBlocEvents();
+      bloc.add(const LayerVisibilityChanged('second-page-layer', true));
+      await _settleBlocEvents();
+      expect(
+        (bloc.state as DocumentLoadSuccess).currentLayer,
+        'second-page-layer',
+      );
+      expect(
+        editorController.rendererCubit.renderers.map((r) => r.element.id),
+        ['bottom'],
+      );
+    },
+  );
+
   test('duplicating layers creates new layers with new element ids', () async {
     final firstElement = ShapeElement(
       id: 'first-element',
@@ -1858,7 +1918,7 @@ void main() {
       editorController.rendererCubit.renderers.map(
         (renderer) => renderer.layer,
       ),
-      containsAll([layers[1].id, layers[3].id]),
+      layers.map((layer) => layer.id),
     );
   });
 

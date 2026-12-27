@@ -1311,8 +1311,8 @@ class RendererCubit(
       }
       existing = [];
     }
+    // Visibility toggles reuse these renderers without reloading the page.
     final elements = page.layers
-        .where((e) => !docState.invisibleLayers.contains(e.id))
         .expand((l) => l.content.map((e) => (e, l.id)))
         .toList();
 

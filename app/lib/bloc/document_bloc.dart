@@ -1242,27 +1242,32 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
       final current = _getPageState(event.pageName);
       if (current is! DocumentLoadSuccess) return;
       if (!(embedding?.editable ?? true)) return;
+      final layers = current.page.layers
+          .where((e) => e.id != event.id)
+          .toList();
+      if (layers.length == current.page.layers.length) return;
       return _savePageState(
         emit,
         state: current.copyWith(
-          page: current.page.copyWith(
-            layers: current.page.layers.where((e) => e.id != event.id).toList(),
-          ),
+          page: current.page.copyWith(layers: layers),
+          currentLayer: current.currentLayer == event.id
+              ? layers.lastOrNull?.id ?? createUniqueId()
+              : current.currentLayer,
+          invisibleLayers: current.invisibleLayers.difference({event.id}),
         ),
+        reset: true,
       );
     }, transformer: sequential());
 
     on<LayersMerged>((event, emit) async {
       final current = _getPageState(event.pageName);
       if (current is! DocumentLoadSuccess) return;
-      final isOffscreen = current.pageName != state.pageName;
       if (!(embedding?.editable ?? true)) return;
       final layers = current.page.layers;
       if (event.duplicate) {
         final ids = event.layers.toSet();
         final duplicatedIds = <String, String>{};
         final newLayers = <DocumentLayer>[];
-        final addedRenderers = <Renderer<PadElement>>[];
         for (final layer in layers) {
           newLayers.add(layer);
           final id = layer.id;
@@ -1273,11 +1278,6 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
               .toList();
           duplicatedIds[id] = newId;
           newLayers.add(layer.copyWith(id: newId, content: content));
-          if (!isOffscreen) {
-            addedRenderers.addAll(
-              content.map((element) => Renderer.fromInstance(element, newId)),
-            );
-          }
         }
         if (duplicatedIds.isEmpty) return;
         final invisibleLayers = Set<String>.from(current.invisibleLayers);
@@ -1295,7 +1295,7 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
                 duplicatedIds.values.last,
             invisibleLayers: invisibleLayers,
           ),
-          addedElements: addedRenderers,
+          reset: true,
         );
       }
       if (event.layers.length < 2) return;
@@ -1333,7 +1333,11 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
           currentLayer: mergedLayers.contains(current.currentLayer)
               ? mainLayer
               : current.currentLayer,
+          invisibleLayers: current.invisibleLayers.difference(
+            mergedLayers.toSet(),
+          ),
         ),
+        reset: true,
       );
     }, transformer: sequential());
 

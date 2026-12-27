@@ -1,0 +1,6 @@
+Changes since 2.6.6-rc.0:
+* Keep drawings visible when zooming or panning after merging layers
+* Preserve the drawing order when duplicating layers
+* Remove deleted layers from the canvas and restore hidden layers when shown again
+
+Read more here: https://linwood.dev/butterfly/2.6.6-rc.1
