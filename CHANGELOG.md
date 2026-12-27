@@ -2,6 +2,39 @@
 
 <!--ENTER CHANGELOG HERE-->
 
+## 2.6.6-rc.0 (2026-12-27)
+
+* Add configurable keyboard shortcuts for label formatting and alignment ([#1410](https://github.com/LinwoodDev/Butterfly/pull/1410))
+* Add support for importing notes from password-protected ZIP archives
+* Add support for editing textures after drawing them ([#1423](https://github.com/LinwoodDev/Butterfly/issues/1423))
+* Add alphabetical sorting to Pages ([#1421](https://github.com/LinwoodDev/Butterfly/issues/1421))
+* Add an Infinite Zoom experiment for drawing at very small and large scales ([#1429](https://github.com/LinwoodDev/Butterfly/pull/1429))
+* Keep strokes sharp and drawing tools at a consistent size on screen with Infinite Zoom
+* Animate mouse wheel scrolling, Shift+wheel horizontal scrolling and Ctrl+wheel zooming with Smooth Navigation ([#1429](https://github.com/LinwoodDev/Butterfly/pull/1429))
+* Major translation updates across 33 locales for the app, documentation and store listings
+* Fix new pages appearing in the middle after deleting or moving pages ([#1421](https://github.com/LinwoodDev/Butterfly/issues/1421))
+* Fix embeds ignoring messages from cross-origin parents in Firefox
+* Restore embed messaging for sandboxed panels such as Joplin
+* Fix the stamp tool placing the previous stamp after selecting a new one
+* Drag inside an area to move it and its contents. To draw a nested area, hold Ctrl while dragging or long-press and drag on a touchscreen.
+* Fix moved elements staying in place or disappearing when “Bring moved elements to front” is enabled ([#1424](https://github.com/LinwoodDev/Butterfly/issues/1424))
+* Fix the zoom panel appearing when panning with the hand tool and smooth navigation enabled ([#1426](https://github.com/LinwoodDev/Butterfly/issues/1426))
+* Prevent saving to an unintended folder when opening a link to a missing note
+* Fix OneNote imports in the web app, including while offline
+* Fix black page thumbnails and export previews for imported PDFs on the web
+* Prevent a gray flash when switching to an imported PDF page
+* Return an error for invalid PNG and SVG render sizes in embeds
+* Match page ranges to displayed page numbers and prevent deletion with an invalid range
+* Keep recent edits and the original folder when duplicating pages
+* Keep background labels inside their cards on narrow screens
+* Explain in web settings that local notes must be saved manually
+* Find tools by combined terms such as Horizontal Spacer
+* Fix fast eraser strokes leaving fragments between pointer positions
+* Keep strokes visible when navigating during page loading or after showing a hidden layer
+* Keep fill paint when switching between rectangles, circles and triangles ([#1431](https://github.com/LinwoodDev/Butterfly/issues/1431))
+
+Read more here: https://linwood.dev/butterfly/2.6.6-rc.0
+
 ## 2.6.5 (2026-12-22)
 
 Changes since 2.6.5-rc.0:

@@ -63,6 +63,23 @@
 	</screenshots>
 	<launchable type="desktop-id">dev.linwood.butterfly.desktop</launchable>
 	<releases>
+		<release version="2.6.6-rc.0" type="development" date="2026-12-27">
+			<description>
+				<ul>
+					<li>Add configurable keyboard shortcuts for label formatting and alignment (#1410)</li>
+					<li>Add support for importing notes from password-protected ZIP archives</li>
+					<li>Add support for editing textures after drawing them (#1423)</li>
+					<li>Add alphabetical sorting to Pages (#1421)</li>
+					<li>Add an Infinite Zoom experiment for drawing at very small and large scales (#1429)</li>
+					<li>Keep strokes sharp and drawing tools at a consistent size on screen with Infinite Zoom</li>
+					<li>Animate mouse wheel scrolling, Shift+wheel horizontal scrolling and Ctrl+wheel zooming with Smooth Navigation (#1429)</li>
+					<li>Major translation updates across 33 locales for the app, documentation and store listings</li>
+					<li>Fix new pages appearing in the middle after deleting or moving pages (#1421)</li>
+					<li>Fix embeds ignoring messages from cross-origin parents in Firefox</li>
+				</ul>
+			</description>
+			<url type="details">https://linwood.dev/butterfly/2.6.6-rc.0</url>
+		</release>
 		<release version="2.6.5" type="stable" date="2026-12-22">
 			<description>
 				<ul>
