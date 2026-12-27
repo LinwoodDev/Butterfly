@@ -54,6 +54,22 @@ To set your own limit, drag the slider or enter an exact value in MiB. **Extende
 
 **Connections** manages external storage on supported native platforms. Add a connection, choose the default connection, or open one to manage it. See [Remote storage](../storage/#remote) for the WebDAV setup steps and offline sync behavior. Connections are unavailable in the web app.
 
+### Handwriting
+
+Under **Data → Handwriting models**, import a Butterfly model (`.bfly`) from a
+source you trust. Models run locally and stay on this device. Choose a default
+model for search or select a different model when [recognizing a selection](../tools/select/#recognize-handwriting).
+
+**Handwriting indexing** starts on demand when you first search handwriting in
+a document. Choose **Automatic** to start when opening a document, or disable
+indexing to skip handwriting in search. Search options let you adjust how many
+spelling differences to allow. For example, a search for **Straße** can match
+**Stra.e**. The percentage describes spelling similarity, not recognition confidence.
+
+Butterfly caches recognized text locally for faster searches. Encrypted documents
+use memory only. Disabling indexing stops recognition. To delete saved results,
+choose **Clear handwriting search cache**.
+
 ## Experiments and Logs
 
 **Experiments** contains optional features that may change, including [Collaboration](../collaboration/). **Logs** provides diagnostic information when you need to investigate a problem or report a bug.

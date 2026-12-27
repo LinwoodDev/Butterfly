@@ -7,6 +7,17 @@ Use the Select tool to choose one or more canvas elements, then move, resize, or
 
 After selecting an element, open its properties to edit values such as position and rotation. The context menu offers clipboard, arranging, layer, collection, and export actions. If you long press an empty part of the canvas, you can paste clipboard content at that position.
 
+## Recognize handwriting
+
+Select handwritten pen strokes and choose **Recognize text** from the context menu.
+Choose an installed [handwriting model](../../settings/#handwriting) and check the preview.
+For overlapping lines or columns, select one line at a time.
+
+Edit the result before copying it or inserting it below the selection.
+Enable **Replace original** to replace the selected strokes in one undoable step.
+Other selected elements stay untouched. To convert new strokes as you write,
+enable [automatic conversion on a pen](../pen/#convert-handwriting-to-text).
+
 ## Configuration
 
 | Property              |    Default     | Description                                                                                         |
