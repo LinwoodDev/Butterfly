@@ -132,8 +132,46 @@ class _EditToolbarState extends State<EditToolbar> {
         : toolbar;
   }
 
-  Widget _buildIcon(PhosphorIconData data, double size, [Color? color]) =>
-      PhosphorIcon(data, size: size * (6 / 16), color: color);
+  Widget _buildIcon(
+    Tool tool,
+    double size, {
+    bool filled = false,
+    PhosphorIconData? handlerIcon,
+    Color? color,
+  }) {
+    final icon = PhosphorIcon(
+      handlerIcon ?? tool.icon(filled: filled),
+      size: size * (6 / 16),
+      color: color,
+    );
+    if (tool is! PenTool || tool.handwriting == null) return icon;
+    final colors = ColorScheme.of(context);
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        icon,
+        Positioned(
+          right: -size / 10,
+          bottom: -size / 24,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: colors.primary,
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(1),
+              child: PhosphorIcon(
+                PhosphorIconsBold.textT,
+                size: size / 5,
+                color: colors.onPrimary,
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
   Widget _buildBody(
     DocumentLoadSuccess state,
     ToolRuntimeState currentIndex,
@@ -151,17 +189,6 @@ class _EditToolbarState extends State<EditToolbar> {
     final isMobile = widget.isMobile;
     final temp = currentIndex.temporaryHandler;
     final tempData = temp?.data;
-    PhosphorIconData icon = PhosphorIconsLight.cube;
-    PhosphorIconData iconFilled = PhosphorIconsFill.cube;
-    var tooltip = tempData?.name.trim();
-    if (tooltip?.isEmpty ?? false) {
-      if (tempData is Tool) {
-        tooltip = tempData.getLocalizedName(context);
-        icon = tempData.icon();
-        iconFilled = tempData.icon(filled: true);
-      }
-    }
-    tooltip ??= '';
     return SizedBox(
       height: direction == .horizontal ? fullSize : null,
       width: direction == .horizontal ? null : fullSize,
@@ -181,7 +208,7 @@ class _EditToolbarState extends State<EditToolbar> {
                       child: SizedBox.square(
                         dimension: size,
                         child: OptionButton(
-                          tooltip: tooltip,
+                          tooltip: tempData.getDisplay(context),
                           selected: true,
                           filled: widget.edgeAttached,
                           highlighted:
@@ -189,8 +216,12 @@ class _EditToolbarState extends State<EditToolbar> {
                                 tempData,
                               ) ??
                               false,
-                          icon: _buildIcon(icon, size),
-                          selectedIcon: _buildIcon(iconFilled, size),
+                          icon: _buildIcon(tempData, size),
+                          selectedIcon: _buildIcon(
+                            tempData,
+                            size,
+                            filled: true,
+                          ),
                           onLongPressed: () =>
                               cubit.toolCubit.changeSelection(tempData),
                           onPressed: () {
@@ -327,10 +358,6 @@ class _EditToolbarState extends State<EditToolbar> {
                           bloc,
                           i,
                           (handler) {
-                            String tooltip = tool.name.trim();
-                            if (tooltip.isEmpty) {
-                              tooltip = tool.getLocalizedName(context);
-                            }
                             final status = handler.getStatus(bloc);
                             final theme = Theme.of(context);
                             final color = switch (status) {
@@ -338,14 +365,14 @@ class _EditToolbarState extends State<EditToolbar> {
                               .disabled => theme.disabledColor,
                               .selected => theme.colorScheme.secondary,
                             };
-                            var handlerIcon = handler.getIcon(bloc);
+                            final handlerIcon = handler.getIcon(bloc);
                             return Padding(
                               padding: EdgeInsets.symmetric(
                                 horizontal: 4.0,
                                 vertical: widget.edgeAttached ? 4.0 : 0.0,
                               ),
                               child: OptionButton(
-                                tooltip: tooltip,
+                                tooltip: tool.getDisplay(context),
                                 filled: widget.edgeAttached,
                                 onLongPressed: selected || highlighted
                                     ? null
@@ -391,14 +418,17 @@ class _EditToolbarState extends State<EditToolbar> {
                                       )
                                     : null,
                                 selectedIcon: _buildIcon(
-                                  handlerIcon ?? tool.icon(filled: true),
+                                  tool,
                                   size,
-                                  color,
+                                  handlerIcon: handlerIcon,
+                                  filled: true,
+                                  color: color,
                                 ),
                                 icon: _buildIcon(
-                                  handlerIcon ?? tool.icon(),
+                                  tool,
                                   size,
-                                  color,
+                                  handlerIcon: handlerIcon,
+                                  color: color,
                                 ),
                                 onPressed: () {
                                   if (_mouseState == _MouseState.multi) {

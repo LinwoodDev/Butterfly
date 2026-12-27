@@ -6,6 +6,50 @@ import 'package:material_leap/material_leap.dart';
 
 import 'ink.dart';
 
+TextElement _label(
+  String value,
+  Offset position,
+  text.DefinedSpanProperty span,
+  String collection,
+  SRGBColor color,
+) => TextElement(
+  id: createUniqueId(),
+  collection: collection,
+  position: position.toPoint(),
+  foreground: color,
+  constraint: const ElementConstraint(includeArea: false),
+  area: text.TextArea(
+    paragraph: text.TextParagraph(
+      property: text.DefinedParagraphProperty(span: span),
+      textSpans: [text.TextSpan(text: value)],
+    ),
+  ),
+);
+
+// Another collaborator might have edited, moved or deleted a stroke while
+// recognition was running. Never replace ambiguous IDs across layers.
+bool _unchanged(DocumentPage page, InkSelection ink, {String? layer}) {
+  final originals = {
+    for (final stroke in ink.strokes) stroke.element.id: stroke.element,
+  };
+  if (originals.containsKey(null) || originals.length != ink.strokes.length) {
+    return false;
+  }
+  final seen = <String>{};
+  for (final current in page.layers) {
+    for (final element in current.content) {
+      final expected = originals[element.id];
+      if (expected == null) continue;
+      if ((layer != null && current.id != layer) ||
+          expected != element ||
+          !seen.add(element.id!)) {
+        return false;
+      }
+    }
+  }
+  return seen.length == originals.length;
+}
+
 /// Returns one undoable edit, or null if the handwriting is no longer current.
 DocumentEvent? recognitionEdit(
   DocumentLoadSuccess state,
@@ -19,20 +63,12 @@ DocumentEvent? recognitionEdit(
   final position = result.replace
       ? ink.bounds.topLeft
       : ink.bounds.bottomLeft + Offset(0, size / 2);
-  final label = TextElement(
-    id: createUniqueId(),
-    collection: result.replace ? first.collection : state.currentCollection,
-    position: position.toPoint(),
-    foreground: first.property.paint.previewColor,
-    constraint: const ElementConstraint(includeArea: false),
-    area: text.TextArea(
-      paragraph: text.TextParagraph(
-        property: text.DefinedParagraphProperty(
-          span: text.DefinedSpanProperty(size: size),
-        ),
-        textSpans: [text.TextSpan(text: result.text)],
-      ),
-    ),
+  final label = _label(
+    result.text,
+    position,
+    text.DefinedSpanProperty(size: size),
+    result.replace ? first.collection : state.currentCollection,
+    first.property.paint.previewColor,
   );
   if (!result.replace) {
     return ElementsCreated(
@@ -41,21 +77,7 @@ DocumentEvent? recognitionEdit(
       layer: state.currentLayer,
     );
   }
-
-  // Another collaborator might have edited the selection during recognition.
-  final originals = {
-    for (final stroke in ink.strokes) stroke.element.id: stroke.element,
-  };
-  if (originals.containsKey(null) || originals.length != ink.strokes.length) {
-    return null;
-  }
-  for (final layer in state.page.layers) {
-    for (final element in layer.content) {
-      final expected = originals.remove(element.id);
-      if (expected != null && expected != element) return null;
-    }
-  }
-  if (originals.isNotEmpty) return null;
+  if (!_unchanged(state.page, ink)) return null;
 
   // Keep the first stroke's layer and stacking position. Empty replacements
   // remove the other selected strokes, including those on other layers.
@@ -63,4 +85,58 @@ DocumentEvent? recognitionEdit(
     for (final stroke in ink.strokes)
       stroke.element.id!: [if (stroke.element.id == first.id) label],
   }, pageName: state.pageName);
+}
+
+/// Convert a writing pause into a single history entry. Each text corresponds
+/// to an ink line. An unrecognized line always keeps its original strokes.
+DocumentEvent? penRecognitionEdit(
+  DocumentLoadSuccess state,
+  InkSelection ink,
+  List<String> texts,
+  HandwritingConversion options,
+  String layer,
+) {
+  if (texts.length != ink.lines.length ||
+      !_unchanged(state.page, ink, layer: layer)) {
+    return null;
+  }
+  final additions = <TextElement>[];
+  final replacements = <String, List<PadElement>>{};
+  var bottom = ink.bounds.bottom;
+  for (final (index, line) in ink.lines.indexed) {
+    final value = texts[index].trim();
+    if (value.isEmpty) continue;
+    final first = line.strokes.first.element;
+    final size =
+        options.fontSize ?? line.bounds.height.clamp(1.0, double.infinity);
+    final position = options.keepOriginal
+        ? Offset(line.bounds.left, bottom + size / 2)
+        : line.bounds.topLeft;
+    final label = _label(
+      value,
+      position,
+      text.DefinedSpanProperty(
+        size: size,
+        fontWeight: options.style == .bold ? text.kFontWeightBold : null,
+        italic: options.style == .italic ? true : null,
+      ),
+      first.collection,
+      options.usePenColor ? first.property.paint.previewColor : SRGBColor.black,
+    );
+    if (options.keepOriginal) {
+      additions.add(label);
+      bottom = position.dy + size;
+    } else {
+      for (final stroke in line.strokes) {
+        replacements[stroke.element.id!] = [
+          if (stroke.element.id == first.id) label,
+        ];
+      }
+    }
+  }
+  if (additions.isNotEmpty) {
+    return ElementsCreated(additions, pageName: state.pageName, layer: layer);
+  }
+  if (replacements.isEmpty) return null;
+  return ElementsChanged(replacements, pageName: state.pageName);
 }

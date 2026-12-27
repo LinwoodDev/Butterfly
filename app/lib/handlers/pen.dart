@@ -21,6 +21,20 @@ class PenHandler extends Handler<PenTool> with ColoredHandler {
 
   PenHandler(super.data);
 
+  PenConversion? _conversion;
+
+  @override
+  bool canReuse(PenTool next) => data.handwriting == next.handwriting;
+
+  @override
+  void onDocumentUpdated(
+    DocumentLoadSuccess state,
+    DocumentLoadSuccess? oldState,
+  ) => _conversion?.documentUpdated(state);
+
+  @override
+  void onDocumentRestored(DocumentBloc bloc) => _conversion?.cancel();
+
   // Create foregrounds for rendering the PenRendere
   @override
   List<Renderer> createForegrounds(
@@ -41,6 +55,7 @@ class PenHandler extends Handler<PenTool> with ColoredHandler {
   // Reset the input for the handler.
   @override
   void resetInput(DocumentBloc bloc) {
+    _conversion?.cancel();
     submitElements(bloc, elements.keys.toList());
     _positionCheckTimer?.cancel();
     _positionCheckTimer = null;
@@ -57,6 +72,7 @@ class PenHandler extends Handler<PenTool> with ColoredHandler {
     _elementPoints.remove(event.pointer);
     lastPosition.remove(event.pointer);
     if (elements.isEmpty) {
+      _queueConversion(context, const []);
       isDrawing = false;
       _positionCheckTimer?.cancel();
       _positionCheckTimer = null;
@@ -83,15 +99,33 @@ class PenHandler extends Handler<PenTool> with ColoredHandler {
       refresh: false,
     );
     lastPosition.remove(event.pointer);
-    submitElements(context.getDocumentBloc(), [event.pointer]);
+    submitElements(context.getDocumentBloc(), [
+      event.pointer,
+    ], context: context);
     points.clear();
     lastPosit = null;
   }
 
   DocumentBloc? _bloc;
 
+  void _queueConversion(EventContext context, List<PenElement> strokes) {
+    final options = data.handwriting;
+    if (options == null || (strokes.isEmpty && _conversion == null)) return;
+    (_conversion ??= PenConversion(RecognitionModelStore())).submit(
+      context.buildContext,
+      context.getDocumentBloc(),
+      strokes,
+      options,
+      drawing: elements.isNotEmpty,
+    );
+  }
+
   // Submit elements for processing and rendering.
-  Future<void> submitElements(DocumentBloc bloc, List<int> indexes) async {
+  Future<void> submitElements(
+    DocumentBloc bloc,
+    List<int> indexes, {
+    EventContext? context,
+  }) async {
     _bloc = bloc;
     final elements = indexes
         .map((e) {
@@ -104,6 +138,7 @@ class PenHandler extends Handler<PenTool> with ColoredHandler {
         })
         .nonNulls
         .toList();
+    if (context != null) _queueConversion(context, elements);
     if (elements.isEmpty) return;
     _submittedElements.addAll(elements);
     lastPosition.removeWhere((key, value) => indexes.contains(key));
@@ -249,6 +284,7 @@ class PenHandler extends Handler<PenTool> with ColoredHandler {
       event.kind,
       shouldCreate: true,
     );
+    if (elements.containsKey(event.pointer)) _conversion?.pause();
   }
 
   @override
@@ -475,6 +511,7 @@ class PenHandler extends Handler<PenTool> with ColoredHandler {
 
   @override
   void onScaleStartAbort(ScaleStartDetails details, EventContext context) {
+    _conversion?.cancel();
     _positionCheckTimer?.cancel();
     _positionCheckTimer = null;
     elements.clear();
@@ -486,6 +523,7 @@ class PenHandler extends Handler<PenTool> with ColoredHandler {
 
   @override
   void dispose(DocumentBloc bloc) {
+    _conversion?.cancel();
     _positionCheckTimer?.cancel();
     _positionCheckTimer = null;
     elements.clear();

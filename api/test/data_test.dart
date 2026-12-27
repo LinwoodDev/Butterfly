@@ -119,13 +119,53 @@ void main() {
     });
   });
 
-  group('Highlighter options', () {
+  group('Pen options', () {
     test('new options remain disabled for old JSON', () {
       final tool = Tool.fromJson({'type': 'pen'}) as PenTool;
       final element = PadElement.fromJson({'type': 'pen'}) as PenElement;
 
       expect(tool.combinePaths, isFalse);
+      expect(tool.handwriting, isNull);
+      expect(tool.toJson(), isNot(contains('handwriting')));
       expect(element.combineId, isNull);
+    });
+
+    test(
+      'handwriting conversion survives saving and can be disabled again',
+      () {
+        const settings = HandwritingConversion(
+          delay: 1.5,
+          modelId: 'local-model',
+          keepOriginal: true,
+          usePenColor: false,
+          fontSize: 24,
+          style: HandwritingTextStyle.bold,
+          confirm: true,
+        );
+        final saved = PenTool(handwriting: settings).toJson();
+        final restored = Tool.fromJson(saved) as PenTool;
+        expect(restored.handwriting, settings);
+        expect(
+          restored.copyWith(handwriting: null).toJson(),
+          isNot(contains('handwriting')),
+        );
+      },
+    );
+
+    test('invalid conversion settings leave the pen usable as ink', () {
+      for (final value in [
+        true,
+        <String, dynamic>{},
+        {'delay': double.infinity},
+        {'delay': 0},
+        {'fontSize': 513},
+        {'style': 'unknown'},
+        {'keepOriginal': 'true'},
+      ]) {
+        final tool =
+            Tool.fromJson({'type': 'pen', 'handwriting': value}) as PenTool;
+        expect(tool.handwriting, isNull, reason: '$value');
+      }
     });
   });
 

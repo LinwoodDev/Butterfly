@@ -11,6 +11,24 @@ Choose a solid color, gradient, image, or SVG for the stroke and fill in the too
 
 This tool has many properties, as you can make a highlighter using the pen tool!
 
+## Convert handwriting to text
+
+Select the pen again to open its properties and enable **Automatically convert handwriting to text**.
+A small **T** marks this pen in the toolbar. You can keep a second pen for sketches.
+
+1. Use the gear beside the model picker to import a handwriting model on your device.
+2. Choose the device default or select a specific model for this pen.
+3. Write on the canvas, then pause for two seconds. You can adjust the pause from 0.5 to 10 seconds.
+
+Each recognized line becomes editable text. Writing again before recognition finishes
+includes the previous strokes in the next attempt. Undo restores the ink in one step.
+If the selected model is missing, your strokes stay on the canvas.
+
+Enable **Review before converting** to correct individual lines. Clear a line to
+leave it handwritten, or cancel to keep all the strokes. **Keep original handwriting**
+places the text below the ink. By default, text uses the pen color and fits the
+height of each line. You can also choose a fixed size, bold or italic text.
+
 ## How to ~~Pen~~ Highlighter
 
 The pen tool can be used as a highlighter if you want!

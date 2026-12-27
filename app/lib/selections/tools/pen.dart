@@ -122,6 +122,10 @@ class PenToolSelection extends ToolSelection<PenTool> {
       ),
       const SizedBox(height: 16),
       _ShapeDetectionView(selected: selected, update: update),
+      PenHandwritingOptions(
+        selected: selected,
+        onChanged: (tools) => update(context, tools),
+      ),
       const SizedBox(height: 16),
       ..._propertySelection.build(context, property, updateProperty),
     ];

@@ -435,6 +435,66 @@ void main() {
     },
   );
 
+  test(
+    'undo restores both converted lines before undoing the last pen stroke',
+    () async {
+      DocumentLoadSuccess current() => bloc.state as DocumentLoadSuccess;
+      final layer = current().currentLayer;
+      final strokes = [
+        PenElement(
+          id: 'first',
+          points: const [PathPoint(10, 10), PathPoint(20, 40)],
+        ),
+        PenElement(
+          id: 'second',
+          points: const [PathPoint(10, 90), PathPoint(20, 120)],
+        ),
+        PenElement(id: 'dot', points: const [PathPoint(15, 80)]),
+      ];
+      for (final stroke in strokes) {
+        bloc.add(ElementsCreated([stroke], layer: layer));
+        await _settleBlocEvents();
+      }
+
+      final ink = InkSelection(strokes.map((e) => PenRenderer(e, layer)));
+      const words = ['hey', 'schoki'];
+      bloc.add(
+        penRecognitionEdit(
+          current(),
+          ink,
+          words,
+          const HandwritingConversion(),
+          layer,
+        )!,
+      );
+      await _settleBlocEvents();
+      final converted = current().page;
+      final labels = converted.getLayer(layer).content.cast<TextElement>();
+      expect(labels.map((label) => label.text), words);
+      for (final (i, label) in labels.indexed) {
+        final bounds = ink.lines[i].bounds;
+        expect(label.position, Point(bounds.left, bounds.top));
+        final property =
+            label.area.paragraph.property as text.DefinedParagraphProperty;
+        expect(property.span.size, bounds.height);
+      }
+
+      bloc.sendUndo();
+      await _settleBlocEvents();
+      expect(current().page.getLayer(layer).content, strokes);
+      bloc.sendUndo();
+      await _settleBlocEvents();
+      expect(current().page.getLayer(layer).content, strokes.take(2));
+
+      bloc.sendRedo();
+      await _settleBlocEvents();
+      expect(current().page.getLayer(layer).content, strokes);
+      bloc.sendRedo();
+      await _settleBlocEvents();
+      expect(current().page, converted);
+    },
+  );
+
   test('rectangle ray casts rotate around their center and preserve spacer queries', () async {
     bloc.add(
       ElementsCreated([

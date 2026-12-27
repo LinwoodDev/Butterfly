@@ -6,6 +6,37 @@ part of 'tool.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
+HandwritingConversion _$HandwritingConversionFromJson(Map json) =>
+    HandwritingConversion(
+      delay: (json['delay'] as num?)?.toDouble() ?? 2,
+      modelId: json['modelId'] as String?,
+      keepOriginal: json['keepOriginal'] as bool? ?? false,
+      usePenColor: json['usePenColor'] as bool? ?? true,
+      fontSize: (json['fontSize'] as num?)?.toDouble(),
+      style:
+          $enumDecodeNullable(_$HandwritingTextStyleEnumMap, json['style']) ??
+          HandwritingTextStyle.normal,
+      confirm: json['confirm'] as bool? ?? false,
+    );
+
+Map<String, dynamic> _$HandwritingConversionToJson(
+  HandwritingConversion instance,
+) => <String, dynamic>{
+  'delay': instance.delay,
+  'modelId': ?instance.modelId,
+  'keepOriginal': instance.keepOriginal,
+  'usePenColor': instance.usePenColor,
+  'fontSize': ?instance.fontSize,
+  'style': _$HandwritingTextStyleEnumMap[instance.style]!,
+  'confirm': instance.confirm,
+};
+
+const _$HandwritingTextStyleEnumMap = {
+  HandwritingTextStyle.normal: 'normal',
+  HandwritingTextStyle.bold: 'bold',
+  HandwritingTextStyle.italic: 'italic',
+};
+
 SelectTool _$SelectToolFromJson(Map json) => SelectTool(
   name: json['name'] as String? ?? '',
   displayIcon: json['displayIcon'] as String? ?? '',
@@ -173,6 +204,7 @@ PenTool _$PenToolFromJson(Map json) => PenTool(
       : PenProperty.fromJson(
           Map<String, dynamic>.from(json['property'] as Map),
         ),
+  handwriting: _readHandwriting(json['handwriting']),
   $type: json['type'] as String?,
 );
 
@@ -185,6 +217,7 @@ Map<String, dynamic> _$PenToolToJson(PenTool instance) => <String, dynamic>{
   'shapeDetectionEnabled': instance.shapeDetectionEnabled,
   'combinePaths': instance.combinePaths,
   'property': instance.property.toJson(),
+  'handwriting': ?instance.handwriting?.toJson(),
   'type': instance.$type,
 };
 

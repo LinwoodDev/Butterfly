@@ -107,7 +107,8 @@ extension ToolVisualizer on Tool {
       UndoTool() => loc.undo,
       RedoTool() => loc.redo,
       LabelTool() => loc.label,
-      PenTool() => loc.pen,
+      PenTool(:final handwriting) =>
+        handwriting == null ? loc.pen : loc.handwritingPen,
       EraserTool() => loc.eraser,
       CollectionTool() => loc.collection,
       AreaTool() => loc.area,

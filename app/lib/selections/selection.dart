@@ -21,6 +21,7 @@ import 'package:butterfly/visualizer/property.dart';
 import 'package:butterfly/widgets/area_size_picker.dart';
 import 'package:butterfly/widgets/aspect_ratio_input.dart';
 import 'package:butterfly/widgets/color_field.dart';
+import 'package:butterfly/widgets/pen_handwriting.dart';
 import 'package:butterfly/widgets/texture_paint_field.dart';
 import 'package:butterfly/src/generated/i18n/app_localizations.dart';
 

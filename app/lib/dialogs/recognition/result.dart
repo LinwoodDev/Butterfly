@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import 'models.dart';
+import 'preview.dart';
 
 typedef RecognitionResult = ({String text, bool replace});
 
@@ -153,25 +154,7 @@ class _RecognitionDialogState extends State<RecognitionDialog> {
                   const CloseButton(),
                 ],
               ),
-              FutureBuilder<Uint8List>(
-                future: _preview,
-                builder: (context, snapshot) {
-                  final data = snapshot.data;
-                  if (data == null) return const SizedBox.shrink();
-                  return ClipRRect(
-                    borderRadius: BorderRadius.circular(12),
-                    child: ColoredBox(
-                      color: Colors.white,
-                      child: Image.memory(
-                        data,
-                        height: 112,
-                        fit: BoxFit.contain,
-                        semanticLabel: l.preview,
-                      ),
-                    ),
-                  );
-                },
-              ),
+              HandwritingPreview(_preview),
               if (_models.isNotEmpty)
                 Row(
                   spacing: 8,
