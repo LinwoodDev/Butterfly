@@ -5,6 +5,7 @@ import 'dart:ui';
 import 'package:butterfly/cubits/transform.dart';
 import 'package:butterfly/renderers/renderer.dart';
 import 'package:butterfly_api/butterfly_api.dart';
+import 'package:collection/collection.dart';
 import 'package:lw_handwriting/lw_handwriting.dart';
 import 'package:material_leap/material_leap.dart';
 
@@ -12,7 +13,12 @@ import 'package:material_leap/material_leap.dart';
 class InkSelection {
   final List<PenRenderer> strokes;
   late final Rect bounds = strokes.isEmpty ? Rect.zero : _bounds(strokes);
-  late final List<InkLine> lines = _groupLines(strokes);
+  late final List<InkLine> lines = [
+    // A rotated selection has one angle shared by all its strokes. Group
+    // before finding rows so adjacent upright writing stays independent.
+    for (final group in strokes.groupListsBy((s) => s.rotation % 360).values)
+      ..._groupLines(group),
+  ];
 
   InkSelection(Iterable<Renderer<PenElement>> strokes)
     : strokes = List.unmodifiable(
@@ -21,7 +27,7 @@ class InkSelection {
             .map((s) => s is PenRenderer ? s : PenRenderer(s.element, s.layer))
             .where((s) {
               final rect = s.expandedRect;
-              return rect.isFinite && !rect.isEmpty;
+              return rect.isFinite && !rect.isEmpty && !s.rect.isEmpty;
             }),
       );
 
@@ -43,11 +49,37 @@ Rect _bounds(List<PenRenderer> strokes) => strokes
     .map((stroke) => stroke.expandedRect)
     .reduce((a, b) => a.expandToInclude(b));
 
+// A rotation in Butterfly moves the stroke centers and rotates each path
+// around its own center. Undo both in the same frame before grouping.
+CameraTransform _writingFrame(PenRenderer first) => first.rotation == 0
+    ? const CameraTransform()
+    : CameraTransform(1, first.rect.center, 1, -first.rotation * pi / 180);
+
+Rect _writingRect(CameraTransform frame, PenRenderer stroke) {
+  if (frame.rotation == 0) return stroke.expandedRect;
+  final rect = stroke.rect;
+  return Rect.fromCenter(
+    center: frame.globalToLocal(rect.center),
+    width: rect.width + rect.height * stroke.shear.abs(),
+    height: rect.height,
+  );
+}
+
 class InkLine implements RecognitionLine {
   final List<PenRenderer> strokes;
   late final Rect bounds = _bounds(strokes);
 
-  /// The strokes must be in drawing order, including any late marks.
+  late final _frame = _writingFrame(strokes.first);
+
+  /// Bounds in upright writing coordinates. [bounds] stays in document space.
+  late final List<Rect> strokeBounds = [
+    for (final stroke in strokes) _writingRect(_frame, stroke),
+  ];
+  late final Rect recognitionBounds = strokeBounds.reduce(
+    (a, b) => a.expandToInclude(b),
+  );
+
+  /// Strokes in drawing order with a shared rotation, including late marks.
   InkLine.fromStrokes(Iterable<PenRenderer> strokes)
     : strokes = List.unmodifiable(strokes);
 
@@ -60,7 +92,9 @@ class InkLine implements RecognitionLine {
       for (final stroke in strokes)
         [
           for (final p in stroke.element.points)
-            stroke.transformPoint(Offset(p.x, p.y)).toPoint(),
+            _frame
+                .globalToLocal(stroke.transformPoint(Offset(p.x, p.y)))
+                .toPoint(),
         ],
     ],
     pointsPerUnit: pointsPerUnit,
@@ -74,13 +108,20 @@ class InkLine implements RecognitionLine {
     required int maxWidth,
     int widthMultiple = 1,
   }) async {
-    final area = bounds.inflate(bounds.height * .06);
+    final area = recognitionBounds.inflate(recognitionBounds.height * .06);
     final naturalWidth = area.width / area.height * height;
     final width = min(
       maxWidth,
       (naturalWidth / widthMultiple).ceil() * widthMultiple,
     );
-    final rgba = await _render(strokes, area, width, height, .rawRgba);
+    final rgba = await _render(
+      strokes,
+      area,
+      width,
+      height,
+      .rawRgba,
+      frame: _frame,
+    );
     final pixels = Uint8List(width * height);
     for (var i = 0; i < pixels.length; i++) {
       pixels[i] = rgba[i * 4];
@@ -94,14 +135,15 @@ Future<Uint8List> _render(
   Rect area,
   int width,
   int height,
-  ImageByteFormat format,
-) async {
+  ImageByteFormat format, {
+  CameraTransform frame = const CameraTransform(),
+}) async {
   final recorder = PictureRecorder();
   final canvas = Canvas(recorder)
     ..drawColor(const Color(0xffffffff), BlendMode.src);
   if (!area.isEmpty) {
     final scale = min(width / area.width, height / area.height);
-    final camera = CameraTransform(1, area.topLeft);
+    final camera = CameraTransform(1, frame.localToGlobal(area.topLeft));
     final paint = Paint()..color = const Color(0xff000000);
     // A very tall selection can reduce pen strokes to fractions of a pixel.
     // Thicken the silhouette only for inference, leaving the preview intact.
@@ -113,6 +155,7 @@ Future<Uint8List> _render(
         : 0.0;
     canvas.translate(0, (height - area.height * scale) / 2);
     canvas.scale(scale);
+    canvas.rotate(frame.rotation);
     for (final stroke in strokes) {
       canvas.save();
       stroke.transformCanvas(canvas, camera);
@@ -138,34 +181,47 @@ Future<Uint8List> _render(
   }
 }
 
+typedef _Stroke = ({PenRenderer pen, Rect rect, int index});
+
 class _Row {
-  final List<PenRenderer> strokes = [];
+  final List<_Stroke> strokes = [];
   Rect body;
 
-  _Row(PenRenderer first) : body = first.expandedRect {
+  _Row(_Stroke first) : body = first.rect {
     strokes.add(first);
   }
 
-  void add(PenRenderer stroke) {
+  void add(_Stroke stroke) {
     strokes.add(stroke);
-    body = body.expandToInclude(stroke.expandedRect);
+    body = body.expandToInclude(stroke.rect);
   }
 }
 
 List<InkLine> _groupLines(List<PenRenderer> strokes) {
-  if (strokes.isEmpty) return [];
-  final heights = strokes.map((s) => s.expandedRect.height).toList()..sort();
+  final frame = _writingFrame(strokes.first);
+  final ordered = [
+    for (final (index, pen) in strokes.indexed)
+      (pen: pen, rect: _writingRect(frame, pen), index: index),
+  ]..sort((a, b) => a.rect.center.dy.compareTo(b.rect.center.dy));
+  return [
+    for (final row in _groupRows(ordered))
+      InkLine.fromStrokes(
+        (row.strokes..sort((a, b) => a.index.compareTo(b.index))).map(
+          (s) => s.pen,
+        ),
+      ),
+  ];
+}
+
+List<_Row> _groupRows(List<_Stroke> ordered) {
+  final heights = ordered.map((s) => s.rect.height).toList()..sort();
   // Estimate letter height from the upper quartile so dots and crossbars
   // don't determine the spacing. Process these marks after the letter bodies.
   final letterHeight = heights[heights.length * 3 ~/ 4];
-  final ordered = [...strokes]
-    ..sort(
-      (a, b) => a.expandedRect.center.dy.compareTo(b.expandedRect.center.dy),
-    );
   final rows = <_Row>[];
-  final marks = <PenRenderer>[];
+  final marks = <_Stroke>[];
   for (final stroke in ordered) {
-    final rect = stroke.expandedRect;
+    final rect = stroke.rect;
     if (rect.height < letterHeight * .4) {
       marks.add(stroke);
       continue;
@@ -182,9 +238,10 @@ List<InkLine> _groupLines(List<PenRenderer> strokes) {
 
   // Marks and rows are in vertical order. Do not expand a row's comparison
   // bounds as we attach marks, or one umlaut can pull in the next line.
+  final smaller = <_Stroke>[];
   var index = 0;
   for (final mark in marks) {
-    final center = mark.expandedRect.center;
+    final center = mark.rect.center;
     while (index + 1 < rows.length &&
         rows[index + 1].body.center.dy < center.dy) {
       index++;
@@ -200,14 +257,17 @@ List<InkLine> _groupLines(List<PenRenderer> strokes) {
     final row = next != null && distance(next) < distance(rows[index])
         ? next
         : rows[index];
-    row.strokes.add(mark);
+    if (distance(row) <= row.body.height * .65) {
+      row.strokes.add(mark);
+    } else {
+      smaller.add(mark);
+    }
   }
-  // The model receives pen movements in drawing order, including late marks.
-  final order = {for (final (i, stroke) in strokes.indexed) stroke: i};
-  return [
-    for (final row in rows)
-      InkLine.fromStrokes(
-        row.strokes..sort((a, b) => order[a]!.compareTo(order[b]!)),
-      ),
-  ];
+  // Small writing far from a heading may span several rows of its own.
+  // Re-estimate its scale instead of treating every stroke as a diacritic.
+  if (smaller.isNotEmpty) {
+    rows.addAll(_groupRows(smaller));
+    rows.sort((a, b) => a.body.center.dy.compareTo(b.body.center.dy));
+  }
+  return rows;
 }

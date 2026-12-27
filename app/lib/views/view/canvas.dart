@@ -135,15 +135,15 @@ class _ViewportCanvasState extends State<_ViewportCanvas>
                       .read<DocumentBloc>()
                       .handwritingIndex
                       .highlightNotifier,
-                  builder: (context, line, _) {
-                    if (line == null || line.page != state.pageName) {
+                  builder: (context, hit, _) {
+                    if (hit == null || hit.page != state.pageName) {
                       return const SizedBox.shrink();
                     }
                     return IgnorePointer(
                       child: CustomPaint(
                         size: Size.infinite,
                         painter: _HandwritingHighlight(
-                          line.bounds,
+                          hit.bounds,
                           visibleTransform,
                           ColorScheme.of(context).primary,
                         ),
@@ -189,7 +189,7 @@ class _ViewportCanvasState extends State<_ViewportCanvas>
 
 // Keep search feedback out of the baked page and the tool selection.
 class _HandwritingHighlight extends CustomPainter {
-  final Rect bounds;
+  final List<Rect> bounds;
   final CameraTransform transform;
   final Color color;
 
@@ -198,21 +198,22 @@ class _HandwritingHighlight extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final unit = 1 / transform.size;
-    final outline = RRect.fromRectAndRadius(
-      bounds.shift(-transform.position).inflate(4 * unit),
-      Radius.circular(5 * unit),
-    );
+    final fill = Paint()..color = color.withValues(alpha: .18);
+    final stroke = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2 * unit;
     canvas.save();
     canvas.clipRect(Offset.zero & size);
     transform.applyRotationAndScale(canvas);
-    canvas.drawRRect(outline, Paint()..color = color.withValues(alpha: .18));
-    canvas.drawRRect(
-      outline,
-      Paint()
-        ..color = color
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2 * unit,
-    );
+    for (final rect in bounds) {
+      final outline = RRect.fromRectAndRadius(
+        rect.shift(-transform.position).inflate(4 * unit),
+        Radius.circular(5 * unit),
+      );
+      canvas.drawRRect(outline, fill);
+      canvas.drawRRect(outline, stroke);
+    }
     canvas.restore();
   }
 

@@ -874,7 +874,7 @@
   "handwritingCacheCleared": "Cache für die Handschriftsuche geleert.",
   "handwritingCacheClearFailed": "Der Cache für die Handschriftsuche konnte nicht geleert werden.",
   "searchDocument": "Dieses Dokument durchsuchen",
-  "searchDocumentHelp": "Suchen Sie nach Seiten, Texten, Handschrift, Bereichen, Wegpunkten und Werkzeugen.",
+  "searchDocumentHelp": "Finde Seiten, Text, Handschrift, Bereiche, Wegpunkte und Werkzeuge. Setze Wortgruppen für eine genaue Suche in Anführungszeichen.",
   "searchNoResults": "Keine Ergebnisse gefunden",
   "searchNoResultsHelp": "Versuchen Sie es mit einem anderen Suchbegriff.",
   "searchFailed": "Suche konnte nicht abgeschlossen werden",

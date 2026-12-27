@@ -53,7 +53,7 @@ void main() {
     () {
       DocumentPage at(double x, double y) => _page([
         _pen('a', x, y).copyWith(rotation: 12, shear: .25),
-        _pen('b', x + 12.3, y),
+        _pen('b', x + 12.3, y).copyWith(rotation: 12),
       ]);
       for (final profile in [_image, _strokes]) {
         final before = searchInkLines(at(.1, .2), profile).single;
@@ -64,6 +64,51 @@ void main() {
       }
     },
   );
+
+  test(
+    'a rotated block keeps its rows, columns, stroke order and cached text',
+    () {
+      DocumentPage block(bool rotated) {
+        PenElement pen(String id, double x, double y) =>
+            rotated ? _pen(id, -y, x).copyWith(rotation: 90) : _pen(id, x, y);
+        return _page([
+          pen('c', 180, 0),
+          pen('b', 30, 0),
+          pen('a', 0, 0),
+          pen('d', 0, 50),
+        ]);
+      }
+
+      for (final profile in [_image, _strokes]) {
+        final original = searchInkLines(block(false), profile);
+        final rotated = searchInkLines(block(true), profile).toList();
+        expect(rotated.map((l) => l.elementIds), [
+          ['b', 'a'],
+          ['c'],
+          ['d'],
+        ]);
+        expect(rotated.map((l) => l.hash), original.map((l) => l.hash));
+        expect(
+          rotated.last.bounds.center.dx,
+          lessThan(rotated.first.bounds.center.dx),
+        );
+      }
+    },
+  );
+
+  test('distinguishes different strokes drawn at very high zoom', () {
+    SearchInkLine stroke(double x) => searchInkLines(
+      _page([
+        PenElement(
+          zoom: 1e9,
+          property: const PenProperty(strokeWidth: 2e-9),
+          points: [const PathPoint(0, 0), PathPoint(x, 2e-8)],
+        ),
+      ]),
+      _strokes,
+    ).single;
+    expect(stroke(1e-8).hash, isNot(stroke(-1e-8).hash));
+  });
 
   test(
     'changing stroke width invalidates raster input but not pen movements',

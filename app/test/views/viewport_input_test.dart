@@ -211,35 +211,32 @@ void main() {
     );
   }
 
-  testWidgets('a handwriting hit highlights only its target page and expires', (
+  testWidgets('all matching lines highlight on the target page and expire', (
     tester,
   ) async {
     when(() => loaded.pageName).thenReturn('source');
     await pumpViewport(tester);
-    const bounds = Rect.fromLTWH(50, 60, 120, 40);
-    bloc.handwritingIndex.highlight(
-      const IndexedLine(
-        page: 'target',
-        text: 'Straße',
-        bounds: bounds,
-        elementIds: [],
-      ),
-    );
+    final index = bloc.handwritingIndex;
+    index.update(loaded.data, loaded.page, loaded.pageName);
+    const first = Rect.fromLTWH(50, 60, 120, 40);
+    const second = Rect.fromLTWH(90, 180, 90, 30);
+    index.highlightAll('target', const [first, second]);
     await tester.pump();
     final overlays = find.descendant(
       of: find.byType(MainViewViewport),
       matching: find.byType(CustomPaint),
     );
+    RRect outline(Rect bounds) =>
+        RRect.fromRectAndRadius(bounds.inflate(4), const Radius.circular(5));
     final highlight = contains(
-      paints..rrect(
-        rrect: RRect.fromRectAndRadius(
-          bounds.inflate(4),
-          const Radius.circular(5),
-        ),
-      ),
+      paints
+        ..rrect(rrect: outline(first))
+        ..rrect(rrect: outline(first), style: PaintingStyle.stroke)
+        ..rrect(rrect: outline(second)),
     );
     expect(tester.renderObjectList(overlays), isNot(highlight));
     when(() => loaded.pageName).thenReturn('target');
+    index.update(loaded.data, loaded.page, loaded.pageName);
     await pumpViewport(tester);
     expect(tester.renderObjectList(overlays), highlight);
     await tester.pump(const Duration(seconds: 5));

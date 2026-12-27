@@ -63,7 +63,8 @@ DocumentEvent? recognitionEdit(
     return null;
   }
   final first = ink.strokes.first.element;
-  final heights = ink.lines.map((line) => line.bounds.height).toList()..sort();
+  final heights =
+      ink.lines.map((line) => line.recognitionBounds.height).toList()..sort();
   final size = heights[heights.length ~/ 2].clamp(1.0, double.infinity);
   final position = result.replace
       ? ink.bounds.topLeft
@@ -111,7 +112,8 @@ DocumentEvent? penRecognitionEdit(
     if (value.isEmpty) continue;
     final first = line.strokes.first.element;
     final size =
-        options.fontSize ?? line.bounds.height.clamp(1.0, double.infinity);
+        options.fontSize ??
+        line.recognitionBounds.height.clamp(1.0, double.infinity);
     final position = options.keepOriginal
         ? Offset(line.bounds.left, bottom + size / 2)
         : line.bounds.topLeft;

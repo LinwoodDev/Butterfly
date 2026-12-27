@@ -64,7 +64,9 @@ class HandwritingIndex extends ChangeNotifier {
     RecognitionModelStore.changes.addListener(_modelsChanged);
   }
 
-  final highlightNotifier = ValueNotifier<IndexedLine?>(null);
+  final highlightNotifier = ValueNotifier<({String page, List<Rect> bounds})?>(
+    null,
+  );
   Timer? _highlightTimer, _timer;
   final _pages = <String, List<IndexedLine>>{};
   final _hashes = <String, Set<String>>{};
@@ -86,9 +88,14 @@ class HandwritingIndex extends ChangeNotifier {
   bool _encrypted = false;
   String? get _diskId => _encrypted ? null : _documentId;
 
-  void highlight(IndexedLine line) {
+  void clearHighlights() {
     _highlightTimer?.cancel();
-    highlightNotifier.value = line;
+    highlightNotifier.value = null;
+  }
+
+  void highlightAll(String page, List<Rect> bounds) {
+    _highlightTimer?.cancel();
+    highlightNotifier.value = (page: page, bounds: bounds);
     _highlightTimer = Timer(
       const Duration(seconds: 4),
       () => highlightNotifier.value = null,
@@ -121,6 +128,12 @@ class HandwritingIndex extends ChangeNotifier {
       // Also handle a note encrypted outside this editor since its last visit.
       if (_diskId != null && _diskId != documentId) unawaited(_purge(_diskId!));
       if (documentId != null) unawaited(_purge(documentId));
+    }
+    // Search sets the highlight before navigating to the target page.
+    if (!first &&
+        (switched ||
+            (pageChanged && highlightNotifier.value?.page != pageName))) {
+      clearHighlights();
     }
     _data = data;
     _page = page;
@@ -211,7 +224,7 @@ class HandwritingIndex extends ChangeNotifier {
     _texts.clear();
     _modelId = null;
     failed = noModel = false;
-    highlightNotifier.value = null;
+    clearHighlights();
     notifyListeners();
   }
 

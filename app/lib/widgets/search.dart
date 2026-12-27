@@ -2,15 +2,16 @@ import 'dart:math';
 
 import 'package:butterfly/bloc/document_bloc.dart';
 import 'package:butterfly/dialogs/recognition/models.dart';
+import 'package:butterfly/services/document_search.dart';
 import 'package:butterfly/services/recognition/search_index.dart';
 import 'package:butterfly/services/recognition/search_preferences.dart';
 import 'package:butterfly/src/generated/i18n/app_localizations.dart';
 import 'package:butterfly/visualizer/element.dart';
 import 'package:butterfly/visualizer/tool.dart';
 import 'package:butterfly_api/butterfly_api.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:intl/intl.dart' show Bidi;
 import 'package:keybinder/keybinder.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
@@ -27,116 +28,18 @@ const searchShortcut = ShortcutDefinition(
   defaultActivator: SingleActivator(LogicalKeyboardKey.keyK, control: true),
 );
 
-typedef _Result = ({SearchResult? result, IndexedLine? line, SearchHit hit});
-
-typedef _Results = ({List<_Result> document, Map<String, SearchHit?> ink});
-
-const _limit = 20;
-
-// Preserve document order for ties. Never discard an exact result in favor
-// of an earlier fuzzy match, even on a page far into the document.
-void _insert(List<_Result> results, _Result candidate) {
-  final before = results.indexWhere((r) => r.hit.errors > candidate.hit.errors);
-  if (before == -1) {
-    if (results.length < _limit) results.add(candidate);
-    return;
-  }
-  results.insert(before, candidate);
-  if (results.length > _limit) results.removeLast();
-}
-
-String _text(SearchResult result) => switch (result) {
-  ElementResult e => e.text,
-  PageResult e => NoteData.getPageNameFromRealName(e.name),
-  AreaResult e => e.area.name,
-  WaypointResult e => e.waypoint.name ?? '',
-  ToolResult e => e.name,
-};
-
-SearchMatcher _matcher(
-  String query,
-  SearchOptions options, {
-  bool ink = false,
-}) => SearchMatcher(
-  query,
-  caseSensitive: options.caseSensitive,
-  ignoreAccents: options.ignoreAccents,
-  fuzzy: options.fuzzy && (ink || options.allText),
-  normalize: options.normalize,
-  tolerancePercent: options.tolerancePercent,
-);
-
-Future<_Results> _searchDocument(
-  DocumentLoaded state,
-  String query,
-  SearchOptions options,
-  List<String> indexedText,
-) => compute(
-  (request) async {
-    final (data, currentPage, page, query, options, indexedText) = request;
-    final matcher = _matcher(query, options);
-    final results = <_Result>[];
-    for (final item in data.search(matcher, currentPage, page)) {
-      final hit = matcher.best(_text(item));
-      if (hit == null) continue;
-      _insert(results, (result: item, line: null, hit: hit));
-      if (results.length == _limit && results.last.hit.errors == 0) break;
-    }
-    // Match the existing OCR index off the UI thread along with the note.
-    // On web compute runs on the UI thread, so yield on long scans.
-    final ink = <String, SearchHit?>{};
-    if (indexedText.isNotEmpty &&
-        (results.length < _limit || results.last.hit.errors > 0)) {
-      final matcher = _matcher(query, options, ink: true);
-      final clock = Stopwatch()..start();
-      for (final text in indexedText) {
-        ink.putIfAbsent(text, () => matcher.best(text));
-        if (kIsWeb && clock.elapsedMilliseconds >= 8) {
-          await Future<void>.delayed(Duration.zero);
-          clock.reset();
-        }
-      }
-    }
-    return (document: results, ink: ink);
-  },
-  (
-    state.data.setInfo(state.info),
-    state.pageName,
-    state.page,
-    query,
-    options,
-    indexedText,
-  ),
-);
-
 class _Search {
   final String query;
   final DocumentLoaded state;
   final SearchOptions options;
-  final Future<_Results> results;
-  late final _ink = _matcher(query, options, ink: true);
+  final Future<SearchResults> results;
 
   _Search(this.query, this.state, this.options, this.results);
 
-  // Index notifications need only match newly recognized or changed text.
-  List<_Result> merge(_Results results, HandwritingIndex index) {
-    if (options.mode == IndexMode.disabled) return results.document;
-    final lines = index.lines;
-    if (lines.isEmpty) {
-      results.ink.clear();
-      return results.document;
-    }
-    final merged = [...results.document];
-    for (final line in lines) {
-      if (merged.length == _limit && merged.last.hit.errors == 0) break;
-      final hit = results.ink.putIfAbsent(
-        line.text,
-        () => _ink.best(line.text),
+  List<DocumentMatch> merge(SearchResults results, HandwritingIndex index) =>
+      results.merge(
+        options.mode == IndexMode.disabled ? const [] : index.lines,
       );
-      if (hit != null) _insert(merged, (result: null, line: line, hit: hit));
-    }
-    return merged;
-  }
 }
 
 class SearchButton extends StatefulWidget {
@@ -171,14 +74,14 @@ class _SearchButtonState extends State<SearchButton> {
       return last;
     }
     late final _Search search;
-    final results = Future<_Results>.delayed(
+    final results = Future<SearchResults>.delayed(
       const Duration(milliseconds: 150),
       () {
         if (!mounted ||
             !widget.controller.isOpen ||
             _search != search ||
             widget.controller.text.trim() != query) {
-          return (document: <_Result>[], ink: <String, SearchHit?>{});
+          return SearchResults(query, options);
         }
         final indexedText = <String>[];
         if (options.mode != IndexMode.disabled) {
@@ -186,29 +89,51 @@ class _SearchButtonState extends State<SearchButton> {
           index.request();
           indexedText.addAll(index.lines.map((l) => l.text));
         }
-        return _searchDocument(state, query, options, indexedText);
+        return searchDocument(
+          state.data.setInfo(state.info),
+          state.pageName,
+          state.page,
+          query,
+          options,
+          indexedText,
+        );
       },
     );
     search = _Search(query, state, options, results);
     return _search = search;
   }
 
-  void _openResult(_Result match) {
+  void _openResult(DocumentMatch match) {
     final bloc = context.read<DocumentBloc>();
     final state = bloc.state;
     if (!widget.controller.isOpen || state is! DocumentLoaded) return;
     widget.controller.closeView(null);
 
-    if (match.line case final line?) {
-      final viewport = bloc.editorController.rendererCubit.state.cameraViewport;
+    final first = match.parts.first;
+    if (first.line != null || match.parts.length > 1) {
+      final renderer = bloc.editorController.rendererCubit;
+      final areas = [
+        for (final part in match.parts)
+          if (part.result case ElementResult(:final element)
+              when first.page == state.pageName)
+            renderer.getRenderer(element)?.expandedRect ?? part.bounds!
+          else
+            part.bounds!,
+      ];
+      final bounds = areas.reduce((a, b) => a.expandToInclude(b));
+      final viewport = renderer.state.cameraViewport;
       final size = viewport.viewportSize ?? viewport.toRealSize();
       final transform = bloc.transformCubit.state;
-      final rect = transform.globalToLocalRect(line.bounds);
-      final fit = size.isEmpty || rect.isEmpty
+      final rect = transform.globalToLocalRect(bounds);
+      final fit = size.isEmpty || rect.size.longestSide == 0
           ? 1.0
           : min(
               1.0,
-              .8 * min(size.width / rect.width, size.height / rect.height),
+              .8 *
+                  min(
+                    size.width / max(rect.width, 1),
+                    size.height / max(rect.height, 1),
+                  ),
             );
       final camera = transform.withSize(
         transform.size * fit,
@@ -216,12 +141,11 @@ class _SearchButtonState extends State<SearchButton> {
         bloc.transformCubit.zoomLimits,
       );
       final position =
-          line.bounds.center -
-          camera.localToGlobalDelta(size.center(Offset.zero));
-      bloc.handwritingIndex.highlight(line);
+          bounds.center - camera.localToGlobalDelta(size.center(Offset.zero));
+      bloc.handwritingIndex.highlightAll(first.page!, areas);
       bloc.add(
         PageChanged(
-          line.page,
+          first.page!,
           position: Point(position.dx, position.dy),
           zoom: camera.size,
         ),
@@ -229,7 +153,8 @@ class _SearchButtonState extends State<SearchButton> {
       return;
     }
 
-    final result = match.result!;
+    bloc.handwritingIndex.clearHighlights();
+    final result = first.result!;
     if (result is ToolResult) {
       if (result.index < 0 || result.index >= state.info.tools.length) return;
       final controller = bloc.editorController;
@@ -259,7 +184,7 @@ class _SearchButtonState extends State<SearchButton> {
     final state = bloc.state;
     if (query.isEmpty || state is! DocumentLoaded) return;
     final search = _getSearch(bloc, state, query);
-    final _Results results;
+    final SearchResults results;
     try {
       results = await search.results;
     } catch (_) {
@@ -292,38 +217,51 @@ class _SearchButtonState extends State<SearchButton> {
         ToolResult _ => AppLocalizations.of(context).tool,
       };
 
-  Widget _buildResult(BuildContext context, _Result match) {
+  Widget _buildResult(BuildContext context, DocumentMatch match) {
     final colors = ColorScheme.of(context);
     final loc = AppLocalizations.of(context);
-    final (:result, :line, :hit) = match;
-    final page = line?.page ?? result?.getPage();
+    final first = match.parts.first;
+    final result = first.result;
+    final page = first.page;
     final pageName = page == null ? '' : NoteData.getPageNameFromRealName(page);
     final subtitle = [
       if (result == null)
         loc.handwriting
       else
         _getLocalizedName(result, context),
-      if (hit.errors > 0) loc.searchSimilarity(hit.similarity),
+      if (match.errors > 0) loc.searchSimilarity(match.similarity),
       if (page != null && result is! PageResult)
         pageName.isEmpty ? loc.untitled : pageName,
     ].join(' · ');
-    final text = line?.text ?? _text(result!);
-    // Keep offsets in the original text. Normalization can change its length.
-    final start = hit.start < 48 ? 0 : hit.start - 32;
-    final finish = min(text.length, max(start + 200, hit.end));
-    final spans = [
-      TextSpan(
-        text: '${start > 0 ? '…' : ''}${text.substring(start, hit.start)}',
-      ),
-      TextSpan(
-        text: text.substring(hit.start, hit.end),
-        style: TextStyle(fontWeight: FontWeight.bold, color: colors.primary),
-      ),
-      TextSpan(
-        text:
-            '${text.substring(hit.end, finish)}${finish < text.length ? '…' : ''}',
-      ),
-    ];
+    final spans = <TextSpan>[];
+    final emphasis = TextStyle(
+      fontWeight: FontWeight.bold,
+      color: colors.primary,
+    );
+    for (final part in match.parts) {
+      final text = part.text;
+      final hits = part.hits.values.toList()
+        ..sort((a, b) => a.start.compareTo(b.start));
+      if (spans.isNotEmpty) spans.add(const TextSpan(text: ' · '));
+      var cursor = 0;
+      for (final hit in hits) {
+        final gap = hit.start - cursor;
+        if (gap > 48 || (match.parts.length > 1 && gap > 12)) {
+          spans.add(const TextSpan(text: '…'));
+          cursor = hit.start - (match.parts.length > 1 ? 8 : 32);
+        }
+        if (hit.start > cursor) {
+          spans.add(TextSpan(text: text.substring(cursor, hit.start)));
+        }
+        spans.add(
+          TextSpan(text: text.substring(hit.start, hit.end), style: emphasis),
+        );
+        cursor = hit.end;
+      }
+      final end = min(text.length, cursor + (match.parts.length > 1 ? 8 : 160));
+      if (end > cursor) spans.add(TextSpan(text: text.substring(cursor, end)));
+      if (end < text.length) spans.add(const TextSpan(text: '…'));
+    }
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
       child: ListTile(
@@ -342,6 +280,9 @@ class _SearchButtonState extends State<SearchButton> {
         ),
         title: Text.rich(
           TextSpan(children: spans),
+          textDirection: Bidi.startsWithRtl(first.text)
+              ? TextDirection.rtl
+              : null,
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
         ),
@@ -407,7 +348,7 @@ class _SearchButtonState extends State<SearchButton> {
     final loc = AppLocalizations.of(context);
     final index = bloc.handwritingIndex;
     final search = _getSearch(bloc, state, query);
-    return FutureBuilder<_Results>(
+    return FutureBuilder<SearchResults>(
       future: search.results,
       builder: (context, snapshot) {
         if (snapshot.connectionState != ConnectionState.done) {

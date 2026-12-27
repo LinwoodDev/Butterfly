@@ -50,19 +50,17 @@ Iterable<SearchInkLine> searchInkLines(
 // the same height. Locate large gaps horizontally, then restore drawing order.
 Iterable<InkLine> _splitColumns(InkLine row) sync* {
   final strokes = row.strokes;
+  final bounds = row.strokeBounds;
   final indices = List.generate(strokes.length, (i) => i)
-    ..sort(
-      (a, b) =>
-          strokes[a].expandedRect.left.compareTo(strokes[b].expandedRect.left),
-    );
+    ..sort((a, b) => bounds[a].left.compareTo(bounds[b].left));
   InkLine column(int start, int end) => InkLine.fromStrokes(
     (indices.sublist(start, end)..sort()).map((i) => strokes[i]),
   );
-  var right = strokes[indices.first].expandedRect.right;
+  var right = bounds[indices.first].right;
   var start = 0;
   for (var i = 1; i < indices.length; i++) {
-    final rect = strokes[indices[i]].expandedRect;
-    if (rect.left - right > row.bounds.height * 3) {
+    final rect = bounds[indices[i]];
+    if (rect.left - right > row.recognitionBounds.height * 3) {
       yield column(start, i);
       start = i;
     }
@@ -76,20 +74,27 @@ Iterable<InkLine> _splitColumns(InkLine row) sync* {
 // to absorb floating point noise from moving a selection.
 String _fingerprint(InkLine line, String profile) {
   final raster = profile == 'ctc-line-v1';
-  final origin = line.strokes.first.element.points.first;
-  double relative(double delta) => (delta * 1e5).round().toDouble();
+  final first = line.strokes.first;
+  final point = first.element.points.first;
+  final origin = Offset(point.x, point.y) - first.rect.center;
+  // At high zoom a whole word can be shorter than one rounding step.
+  final unit = min(1.0, line.recognitionBounds.longestSide);
+  double relative(double delta) => unit * (delta / unit * 1e5).round();
   final bytes = BytesBuilder(copy: false);
-  for (final stroke in line.strokes) {
+  for (final (index, stroke) in line.strokes.indexed) {
+    final center = stroke.rect.center;
+    // The points already use local pen axes. Only their centers have
+    // moved when a whole selection is rotated.
+    final offset =
+        line.strokeBounds[index].center -
+        line.strokeBounds.first.center -
+        origin;
     final pen = stroke.element;
     final property = pen.property;
     final header = Float64List.fromList([
       pen.points.length.toDouble(),
-      stroke.rotation,
       stroke.shear,
-      if (stroke.rotation != 0 || stroke.shear != 0) ...[
-        relative(stroke.rect.center.dx - origin.x),
-        relative(stroke.rect.center.dy - origin.y),
-      ],
+      if (stroke.shear != 0) ...[relative(offset.dx), relative(offset.dy)],
       if (raster) ...[
         pen.zoom ?? 0,
         property.strokeWidth,
@@ -105,8 +110,8 @@ String _fingerprint(InkLine line, String profile) {
     final values = Float64List(pen.points.length * (raster ? 3 : 2));
     var i = 0;
     for (final p in pen.points) {
-      values[i++] = relative(p.x - origin.x);
-      values[i++] = relative(p.y - origin.y);
+      values[i++] = relative(p.x - center.dx + offset.dx);
+      values[i++] = relative(p.y - center.dy + offset.dy);
       if (raster) values[i++] = p.pressure;
     }
     bytes.add(values.buffer.asUint8List());

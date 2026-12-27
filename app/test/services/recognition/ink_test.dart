@@ -65,14 +65,20 @@ void main() {
     );
   });
 
-  test('stroke samples use transformed points', () {
+  test('a large heading does not absorb smaller rows below it', () {
+    final heading = _stroke(0, 0, dy: 80);
+    final first = _stroke(0, 200, dy: 10);
+    final second = _stroke(0, 220, dy: 10);
+    final ink = InkSelection([second, heading, first]);
+    expect(ink.lines.map((l) => l.strokes.single), [heading, first, second]);
+  });
+
+  test('stroke samples undo the stored rotation but retain shear', () {
     final transformed = InkSelection([_stroke(1, 2, rotation: 90, shear: .5)])
         .lines
         .single;
     final samples = transformed.sampleStrokes(pointsPerUnit: 1, maxPoints: 4);
-    expect(samples.length, 12);
-    expect(samples[3], closeTo(-2 / 3, 1e-6));
-    expect(samples[4], closeTo(1 / 3, 1e-6));
+    expect(samples, [0, 0, 1, .25, .5, 0, .25, .5, 0]);
   });
 
   test(
@@ -101,15 +107,16 @@ void main() {
     },
   );
 
-  test('respects rotated and sheared geometry and caps wide lines', () async {
-    final stroke = _stroke(10, 50, dy: 100, rotation: 90, shear: .25);
+  test('rasterizes sideways ink upright and keeps document bounds', () async {
+    final stroke = _stroke(10, 50, dx: 100, dy: 8, rotation: 90, shear: .25);
     final selection = InkSelection([stroke]);
     expect(selection.bounds, stroke.expandedRect);
     final line = selection.lines.single;
     final raster = await line.rasterize(height: 64, maxWidth: 128);
     expect(raster.width, 128);
     expect(raster.pixels, contains(0));
-    // A rotated vertical stroke spans most of the output width.
+    // The document stroke is tall. Recognition sees the original wide line.
+    expect(line.bounds.height, greaterThan(line.bounds.width));
     final darkColumns = <int>{
       for (var i = 0; i < raster.pixels.length; i++)
         if (raster.pixels[i] < 128) i % raster.width,
