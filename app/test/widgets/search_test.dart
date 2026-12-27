@@ -136,6 +136,7 @@ void main() {
       ),
     );
     Future<void> tap(String text) async {
+      await tester.ensureVisible(find.text(text));
       await tester.tap(find.text(text));
       await tester.pumpAndSettle();
     }
@@ -148,6 +149,7 @@ void main() {
     expect(preferences.value.mode, IndexMode.automatic);
     expect(preferences.value.fuzzy, isTrue);
     await tap('Open');
+    await tap('Ignore accents (año = ano)');
     await tap('Include typed text in fuzzy search');
     await tap('Automatic');
     await tester.tap(find.text('20%').last);
@@ -155,6 +157,7 @@ void main() {
     await tap('OK');
     expect(preferences.value.tolerancePercent, 20);
     expect(preferences.value.allText, isTrue);
+    expect(preferences.value.ignoreAccents, isTrue);
     expect(preferences.value.mode, IndexMode.automatic);
   });
 }

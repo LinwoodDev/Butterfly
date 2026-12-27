@@ -108,9 +108,12 @@ The first search starts indexing the visible ink, the rest of the current
 page, then nearby pages. Results appear as they become available. Choose
 a handwriting result to jump to the line and highlight it temporarily.
 
-Use the search filters to change case sensitivity, German spelling variants
-and error tolerance. For example, searching for **Straße** can find **Stra.e**
-at 83% similarity. This measures the spelling difference, not OCR confidence.
+Search filters control case sensitivity, spelling variants such as œ/oe, æ/ae
+or ß/ss, and error tolerance. Enable **Ignore accents** to find **año** with
+**ano** even with fuzzy matching off. This option is off by default.
+
+Fuzzy matching can find **Stra.e** when searching for **Straße**. The 83%
+similarity score measures how closely the spellings match.
 By default only handwriting uses fuzzy matching. Automatic tolerance allows
 no errors for 1–3 characters, one for 4–7, two for 8–12 and 20% for longer
 queries. Queries over 128 code points use literal matching.

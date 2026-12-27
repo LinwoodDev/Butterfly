@@ -1,66 +1,39 @@
 import 'dart:convert';
 
-import 'package:flutter/foundation.dart';
+import 'package:flutter/foundation.dart' show ValueNotifier;
+import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+part 'search_preferences.freezed.dart';
+part 'search_preferences.g.dart';
 
 enum IndexMode { disabled, onDemand, automatic }
 
+@freezed
+@JsonSerializable()
 class const SearchOptions({
+  @JsonKey(unknownEnumValue: IndexMode.onDemand)
   final IndexMode mode = IndexMode.onDemand,
-  final bool caseSensitive = false,
-  final bool fuzzy = true,
-  final bool normalize = true,
-  final bool allText = false,
-  final int? tolerancePercent,
-}) {
+  @JsonKey(readValue: _readFlag) final bool caseSensitive = false,
+  @JsonKey(readValue: _readFlag) final bool ignoreAccents = false,
+  @JsonKey(readValue: _readFlag) final bool fuzzy = true,
+  @JsonKey(readValue: _readFlag) final bool normalize = true,
+  @JsonKey(readValue: _readFlag) final bool allText = false,
+  @JsonKey(fromJson: _readTolerance) final int? tolerancePercent,
+}) with _$SearchOptions {
   static const tolerances = [5, 10, 15, 20, 25, 30, 35, 40, 45, 50];
 
-  // Null selects automatic tolerance. Omission preserves a manual setting.
-  static const _unchanged = -1;
+  static SearchOptions fromJson(Map<String, dynamic> json) =>
+      _$SearchOptionsFromJson(json);
 
-  SearchOptions copyWith({
-    IndexMode? mode,
-    bool? caseSensitive,
-    bool? fuzzy,
-    bool? normalize,
-    bool? allText,
-    int? tolerancePercent = _unchanged,
-  }) => SearchOptions(
-    mode: mode ?? this.mode,
-    caseSensitive: caseSensitive ?? this.caseSensitive,
-    fuzzy: fuzzy ?? this.fuzzy,
-    normalize: normalize ?? this.normalize,
-    allText: allText ?? this.allText,
-    tolerancePercent: tolerancePercent == _unchanged
-        ? this.tolerancePercent
-        : tolerancePercent,
-  );
-
-  Map<String, Object?> toJson() => {
-    'mode': mode.name,
-    'caseSensitive': caseSensitive,
-    'fuzzy': fuzzy,
-    'normalize': normalize,
-    'allText': allText,
-    'tolerancePercent': tolerancePercent,
-  };
-
-  static SearchOptions fromJson(Map<String, dynamic> json) {
-    final tolerance = json['tolerancePercent'];
-    return SearchOptions(
-      mode:
-          IndexMode.values.where((m) => m.name == json['mode']).firstOrNull ??
-          IndexMode.onDemand,
-      caseSensitive: json['caseSensitive'] == true,
-      fuzzy: json['fuzzy'] != false,
-      normalize: json['normalize'] != false,
-      allText: json['allText'] == true,
-      tolerancePercent: tolerance is int && tolerances.contains(tolerance)
-          ? tolerance
-          : null,
-    );
-  }
+  Map<String, dynamic> toJson() => _$SearchOptionsToJson(this);
 }
+
+// Ignore a damaged field without resetting the other preferences.
+bool? _readFlag(Map json, String key) => json[key] is bool ? json[key] : null;
+
+int? _readTolerance(Object? value) =>
+    value is int && SearchOptions.tolerances.contains(value) ? value : null;
 
 /// Device-local search defaults. Never store queries or recognized text here.
 class SearchPreferences extends ValueNotifier<SearchOptions> {

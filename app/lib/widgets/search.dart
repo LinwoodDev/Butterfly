@@ -60,6 +60,7 @@ SearchMatcher _matcher(
 }) => SearchMatcher(
   query,
   caseSensitive: options.caseSensitive,
+  ignoreAccents: options.ignoreAccents,
   fuzzy: options.fuzzy && (ink || options.allText),
   normalize: options.normalize,
   tolerancePercent: options.tolerancePercent,
@@ -166,7 +167,7 @@ class _SearchButtonState extends State<SearchButton> {
     if (last != null &&
         last.query == query &&
         identical(last.state, state) &&
-        identical(last.options, options)) {
+        last.options == options) {
       return last;
     }
     late final _Search search;

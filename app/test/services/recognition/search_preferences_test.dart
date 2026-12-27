@@ -18,20 +18,18 @@ void main() {
     expect(reopened.value.mode, IndexMode.disabled);
   });
 
-  test(
-    'changing case preserves manual tolerance until reset to auto',
-    () async {
-      SharedPreferences.setMockInitialValues({});
-      final preferences = SearchPreferences();
-      await preferences.update(const SearchOptions(tolerancePercent: 20));
-      await preferences.update(preferences.value.copyWith(caseSensitive: true));
-      final reopened = SearchPreferences();
-      await reopened.load();
-      expect(reopened.value.tolerancePercent, 20);
-      await reopened.update(reopened.value.copyWith(tolerancePercent: null));
-      await preferences.load();
-      expect(preferences.value.tolerancePercent, isNull);
-      expect(preferences.value.caseSensitive, isTrue);
-    },
-  );
+  test('invalid fields fall back independently in saved options', () async {
+    SharedPreferences.setMockInitialValues({
+      'search_options': '{"mode":"unknown","caseSensitive":true,"fuzzy":"bad","tolerancePercent":17}',
+    });
+    final preferences = SearchPreferences();
+    await preferences.load();
+    const expected = SearchOptions(caseSensitive: true);
+    expect(preferences.value, expected);
+    final manual = expected.copyWith(ignoreAccents: true, tolerancePercent: 20);
+    await preferences.update(manual.copyWith(tolerancePercent: null));
+    final reopened = SearchPreferences();
+    await reopened.load();
+    expect(reopened.value, expected.copyWith(ignoreAccents: true));
+  });
 }

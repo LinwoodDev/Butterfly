@@ -14,6 +14,16 @@ Future<void> showSearchOptions(BuildContext context) async {
         final material = MaterialLocalizations.of(context);
         final tolerance = options.tolerancePercent;
         void update(SearchOptions value) => setState(() => options = value);
+        Widget toggle(
+          String label,
+          bool checked,
+          SearchOptions Function(bool) change,
+        ) => CheckboxListTile(
+          contentPadding: EdgeInsets.zero,
+          title: Text(label),
+          value: checked,
+          onChanged: (value) => update(change(value == true)),
+        );
         return AlertDialog(
           title: Text(loc.searchOptions),
           scrollable: true,
@@ -22,47 +32,42 @@ Future<void> showSearchOptions(BuildContext context) async {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                CheckboxListTile(
-                  contentPadding: EdgeInsets.zero,
-                  title: Text(loc.searchHandwriting),
-                  value: options.mode != IndexMode.disabled,
-                  onChanged: (value) => update(
-                    options.copyWith(
-                      mode: value != true
-                          ? IndexMode.disabled
-                          : initial.mode == IndexMode.automatic
-                          ? IndexMode.automatic
-                          : IndexMode.onDemand,
-                    ),
+                toggle(
+                  loc.searchHandwriting,
+                  options.mode != IndexMode.disabled,
+                  (enabled) => options.copyWith(
+                    mode: !enabled
+                        ? IndexMode.disabled
+                        : initial.mode == IndexMode.automatic
+                        ? IndexMode.automatic
+                        : IndexMode.onDemand,
                   ),
                 ),
-                CheckboxListTile(
-                  contentPadding: EdgeInsets.zero,
-                  title: Text(loc.searchCaseSensitive),
-                  value: options.caseSensitive,
-                  onChanged: (value) =>
-                      update(options.copyWith(caseSensitive: value)),
+                toggle(
+                  loc.searchCaseSensitive,
+                  options.caseSensitive,
+                  (v) => options.copyWith(caseSensitive: v),
                 ),
-                CheckboxListTile(
-                  contentPadding: EdgeInsets.zero,
-                  title: Text(loc.searchNormalize),
-                  value: options.normalize,
-                  onChanged: (value) =>
-                      update(options.copyWith(normalize: value)),
+                toggle(
+                  loc.searchNormalize,
+                  options.normalize,
+                  (v) => options.copyWith(normalize: v),
                 ),
-                CheckboxListTile(
-                  contentPadding: EdgeInsets.zero,
-                  title: Text(loc.searchSimilar),
-                  value: options.fuzzy,
-                  onChanged: (value) => update(options.copyWith(fuzzy: value)),
+                toggle(
+                  loc.searchIgnoreAccents,
+                  options.ignoreAccents,
+                  (v) => options.copyWith(ignoreAccents: v),
+                ),
+                toggle(
+                  loc.searchSimilar,
+                  options.fuzzy,
+                  (v) => options.copyWith(fuzzy: v),
                 ),
                 if (options.fuzzy) ...[
-                  CheckboxListTile(
-                    contentPadding: EdgeInsets.zero,
-                    title: Text(loc.searchAllText),
-                    value: options.allText,
-                    onChanged: (value) =>
-                        update(options.copyWith(allText: value)),
+                  toggle(
+                    loc.searchAllText,
+                    options.allText,
+                    (v) => options.copyWith(allText: v),
                   ),
                   ListTile(
                     contentPadding: EdgeInsets.zero,

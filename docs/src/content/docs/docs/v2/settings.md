@@ -62,9 +62,15 @@ model for search or select a different model when [recognizing a selection](../t
 
 **Handwriting indexing** starts on demand when you first search handwriting in
 a document. Choose **Automatic** to start when opening a document, or disable
-indexing to skip handwriting in search. Search options let you adjust how many
-spelling differences to allow. For example, a search for **Straße** can match
-**Stra.e**. The percentage describes spelling similarity, not recognition confidence.
+indexing to skip handwriting in search.
+
+Use the search options to control which differences count as spelling errors.
+
+- Spelling variants match **cœur** with **coeur** and **Straße** with **Strasse**.
+- **Ignore accents** matches **ano** with **año** even when fuzzy matching is off.
+  This option is off by default.
+- **Match similar spellings** can find **Stra.e** when searching for **Straße**.
+  The percentage shows how closely the spellings match.
 
 Butterfly caches recognized text locally for faster searches. Encrypted documents
 use memory only. Disabling indexing stops recognition. To delete saved results,
