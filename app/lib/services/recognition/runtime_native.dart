@@ -91,8 +91,8 @@ void _recognize((SendPort, TransferableTypedData) request) {
       {input.name: Tensor.float(values, shape)},
       [output],
     )[output]!;
-    if (!result.isFloat) {
-      throw const FormatException('Expected float32 ONNX output');
+    if (!result.isFloat || result.length > maxScoreCount) {
+      throw const FormatException('Invalid or oversized ONNX output');
     }
     reply.send((data: result.asFloatList(), shape: result.shape));
   });

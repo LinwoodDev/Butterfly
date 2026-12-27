@@ -17,6 +17,7 @@ import 'package:butterfly/src/generated/i18n/app_localizations.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../helpers/mocks.dart';
+import 'recognition/onnx_fixture.dart';
 
 class _Clipboard extends Mock implements ClipboardManager {}
 
@@ -31,9 +32,21 @@ void main() {
           home: const Scaffold(),
         ),
       );
-      final model = NoteData(Archive()).setMetadata(
-        const FileMetadata(type: NoteFileType.model, name: 'Local handwriting'),
-      );
+      final model = NoteData(Archive())
+          .setMetadata(
+            const FileMetadata(
+              type: NoteFileType.model,
+              name: 'Local handwriting',
+            ),
+          )
+          .setHandwritingModel(
+            const HandwritingModel(
+              vocabulary: ['', 'a'],
+              height: 2,
+              maxWidth: 2,
+            ),
+            flattenModel(),
+          );
       var handled = false;
       final importing =
           ImportService(

@@ -40,6 +40,7 @@ import '../dialogs/recognition/confirm.dart';
 import '../helpers/element.dart';
 import '../helpers/rect.dart';
 import 'onenote.dart';
+import 'recognition/model_archive.dart';
 import 'recognition/store.dart';
 
 enum _OneNoteXpsFallback { manual, skipAll }
@@ -585,6 +586,13 @@ class ImportService(
   }) async {
     try {
       final file = NoteFile(bytes);
+      if (hasModelEntries(bytes)) {
+        final model = openModelArchive(bytes);
+        if (model.type != NoteFileType.model) {
+          throw const FormatException('Invalid model metadata');
+        }
+        return await _importModel(model, bytes);
+      }
       final encrypted = file.isEncrypted();
       if (encrypted && preserveEncrypted) {
         return ImportResult.file(service: this, file: file);

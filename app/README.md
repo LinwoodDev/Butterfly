@@ -92,7 +92,12 @@ Select one horizontal line at a time if lines overlap or the layout has columns.
 
 Only install files from sources you trust. Butterfly checks archive entries,
 the recognition profile and supported ONNX operations. A content hash detects
-changes after import but cannot authenticate the publisher. Recognition runs
+changes after import but cannot authenticate the publisher.
+
+Model archives are limited to 128 MiB both compressed and expanded. Butterfly
+checks the ONNX graph on import and load, including literal allocation shapes.
+The score buffer is limited to 32 MiB per line, and the selection shares a
+one-minute inference budget after model loading. Recognition runs
 in a Dart isolate or a Web Worker. Neither provides a security boundary or
 a hard memory limit. A malformed model could still exhaust device resources.
 

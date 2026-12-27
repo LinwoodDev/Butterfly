@@ -76,6 +76,14 @@ The two trailing arguments are optional paths to license and attribution files.
 The output file must be new. Packaging checks manifest fields. Test a real line
 on each target platform to verify operator support and transcription quality.
 
+Butterfly accepts unencrypted ZIP entries stored directly or compressed with
+Deflate. Both the package and the sum of its uncompressed entries must fit
+within 128 MiB. Keep `maxWidth × vocabulary.length` at or below 8,388,608
+float32 scores (32 MiB). For stroke models, `maxWidth` counts sampled points.
+Use tensor-valued ONNX constants. The app checks the graph when importing and
+loading a package, so a successful packaging command alone does not establish
+compatibility or safety.
+
 Use a self-contained ONNX graph with one float32 input `[1, 1, height, width]`
 and one float32 output `[1, steps, classes]`. The input is a single grayscale
 line, with a dynamic width rounded to a multiple of `widthMultiple`. Black starts

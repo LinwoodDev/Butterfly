@@ -68,6 +68,29 @@ void main() {
     );
   });
 
+  test('bounds allocation shapes in raw and inline ONNX constants', () {
+    final model = ModelProto.fromBuffer(flattenModel());
+    final graph = model.graph;
+    final two = graph.input.single.type.tensorType.shape.dim[2].dimValue;
+    final shape = TensorProto(name: 'shape', dims: [two], dataType: 7);
+    graph.initializer.add(shape);
+    graph.node.single
+      ..opType = 'ConstantOfShape'
+      ..input[0] = 'shape'
+      ..attribute.clear();
+    void validate() => validateModelPayload(config, model.writeToBuffer());
+    shape.int64Data.addAll([two, two]);
+    validate();
+    shape.int64Data[0] = two * 20000000;
+    expect(validate, throwsFormatException);
+    shape.int64Data.clear();
+    final bytes = ByteData(16)
+      ..setUint32(0, 8192, Endian.little)
+      ..setUint32(8, 8192, Endian.little);
+    shape.rawData = bytes.buffer.asUint8List();
+    expect(validate, throwsFormatException);
+  });
+
   test('rejects custom operations, control loops and external data', () {
     for (final change in <void Function(GraphProto)>[
       (graph) => graph.node.single.domain = 'custom',

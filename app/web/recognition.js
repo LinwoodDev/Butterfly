@@ -22,7 +22,10 @@ self.onmessage = async ({ data }) => {
     const input = new ort.Tensor('float32', values, shape);
     const result = await session.run({ [session.inputNames[0]]: input });
     const output = result[session.outputNames[0]];
-    if (output.type !== 'float32') throw new Error('Expected float32 ONNX output');
+    // Same 32 MiB score limit as the native worker, before transferring to UI.
+    if (output.type !== 'float32' || output.data.length > 8 * 1024 * 1024) {
+      throw new Error('Invalid or oversized ONNX output');
+    }
     self.postMessage([output.data, output.dims], [output.data.buffer]);
   } catch (error) {
     self.postMessage(String(error));

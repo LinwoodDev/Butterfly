@@ -1,7 +1,9 @@
 import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
+import 'package:butterfly/services/recognition/model_archive.dart';
 import 'package:butterfly/services/recognition/store.dart';
+import 'package:crypto/crypto.dart';
 import 'package:butterfly_api/butterfly_api.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lw_file_system/lw_file_system.dart';
@@ -78,6 +80,38 @@ void main() {
       expect(await store.list(), isEmpty);
     },
   );
+
+  test('rechecks older installations even when the checksum matches', () async {
+    final bytes = _model('Old')
+        .setAsset(kModelWeightsArchiveFile, Uint8List(3))
+        .exportAsBytes();
+    final id = sha256.convert(bytes).toString();
+    await files.updateFile('/$id.bfly', bytes);
+    await expectLater(store.load(id), throwsFormatException);
+  });
+
+  test('enforces total and declared sizes when reading a model', () {
+    final bytes = _model('Large').exportAsBytes();
+    final directory = ZipDirectory()..read(InputMemoryStream(bytes));
+    // Give the weights the full budget. The manifest and metadata also count.
+    final data = ByteData.sublistView(bytes);
+    var offset = directory.centralDirectoryOffset;
+    for (final header in directory.fileHeaders) {
+      if (header.filename == kModelWeightsArchiveFile) {
+        data.setUint32(offset + 24, maxArchiveSize, Endian.little);
+        break;
+      }
+      offset +=
+          46 +
+          header.filename.length +
+          (header.extraField?.length ?? 0) +
+          header.fileComment.length;
+    }
+    expect(() => openModelArchive(bytes), throwsFormatException);
+    // A falsely small size must not let more bytes through on decompression.
+    data.setUint32(offset + 24, 1, Endian.little);
+    expect(() => inspectModel(bytes), throwsFormatException);
+  });
 
   test('detects changed bytes on load and repairs on reimport', () async {
     final bytes = _model('Valid').exportAsBytes();

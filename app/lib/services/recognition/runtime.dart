@@ -7,6 +7,8 @@ import 'runtime_native.dart'
     if (dart.library.js_interop) 'runtime_web.dart'
     as onnx;
 
+export 'onnx_validation.dart' show maxScoreCount;
+
 typedef _Backend = ({
   void Function(HandwritingModel, Uint8List) validate,
   Future<RecognitionRuntime> Function(Uint8List) open,

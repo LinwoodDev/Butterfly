@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:butterfly_api/butterfly_api.dart';
@@ -56,13 +57,23 @@ Future<String> recognizeHandwriting(
   LoadedModel model, {
   bool Function()? cancelled,
 }) async {
+  // One minute for the entire selection, including session initialization.
+  final elapsed = Stopwatch()..start();
+  Duration remaining() {
+    final time = const Duration(minutes: 1) - elapsed.elapsed;
+    if (time <= Duration.zero) throw TimeoutException('Recognition timed out');
+    return time;
+  }
+
   final (:weights, profile: config) = model;
   if (ink.lines.isEmpty || cancelled?.call() == true) return '';
   final runtime = await openRecognitionRuntime(config.format, weights);
   try {
     final lines = <String>[];
+    var charactersLeft = 1024 * 1024;
     for (final line in ink.lines) {
       if (cancelled?.call() == true) return '';
+      remaining();
       final Float32List input;
       final List<int> shape;
       switch (config.profile) {
@@ -73,19 +84,28 @@ Future<String> recognizeHandwriting(
           );
           shape = [input.length ~/ 3, 1, 3];
         case 'ctc-line-v1':
-          final image = await line.rasterize(
-            height: config.height,
-            maxWidth: config.maxWidth,
-            widthMultiple: config.widthMultiple,
-          );
+          final image = await line
+              .rasterize(
+                height: config.height,
+                maxWidth: config.maxWidth,
+                widthMultiple: config.widthMultiple,
+              )
+              .timeout(remaining());
           input = normalizeInk(image.pixels, config);
           shape = [1, 1, config.height, image.width];
         default:
           throw const FormatException('Unsupported handwriting profile');
       }
       if (cancelled?.call() == true) return '';
-      final scores = await runtime.run(input, shape);
-      lines.add(decodeHandwritingLine(scores, config));
+      final timeout = remaining();
+      final scores = await runtime.run(input, shape).timeout(timeout);
+      final text = decodeHandwritingLine(scores, config);
+      charactersLeft -= text.length + 1;
+      if (charactersLeft < 0) {
+        throw const FormatException('Recognition result too large');
+      }
+      lines.add(text);
+      remaining();
     }
     return lines.join('\n').trim();
   } finally {
