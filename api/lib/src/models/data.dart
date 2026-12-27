@@ -11,6 +11,7 @@ import '../../butterfly_text.dart';
 import '../converter/note.dart';
 import '../converter/text.dart';
 import 'archive.dart';
+import 'handwriting_model.dart';
 import 'info.dart';
 import 'meta.dart';
 import 'pack.dart';
@@ -84,6 +85,21 @@ abstract class NoteDisplay<T> extends ArchiveData<T> {
   String? get name => getMetadata()?.name;
 
   bool get isValid => getMetadata() != null;
+
+  /// Reads the recognition profile without loading the model weights.
+  @useResult
+  HandwritingModel? getHandwritingModel() {
+    if (type != NoteFileType.model) return null;
+    try {
+      final bytes = getAsset(kModelManifestArchiveFile);
+      if (bytes == null) return null;
+      return HandwritingModel.fromJson(
+        jsonDecode(utf8.decode(bytes)) as Map<String, dynamic>,
+      );
+    } catch (_) {
+      return null;
+    }
+  }
 
   Uint8List? _thumbnail;
   bool _thumbnailLoaded = false;
@@ -282,6 +298,28 @@ final class NoteData extends NoteDisplay<NoteData> {
   @useResult
   NoteData setMetadata(FileMetadata metadata) =>
       setAsset(kMetaArchiveFile, utf8.encode(jsonEncode(metadata.toJson())));
+
+  // Model specific
+
+  @useResult
+  Uint8List? getModelWeights() {
+    if (type != NoteFileType.model) return null;
+    final bytes = getAsset(kModelWeightsArchiveFile);
+    return bytes == null || bytes.isEmpty ? null : bytes;
+  }
+
+  @useResult
+  NoteData setHandwritingModel(HandwritingModel model, Uint8List weights) {
+    if (type != NoteFileType.model) {
+      throw StateError('Expected a Butterfly model file');
+    }
+    model.validate();
+    if (weights.isEmpty) throw ArgumentError('Empty model weights');
+    return setAsset(
+      kModelManifestArchiveFile,
+      utf8.encode(jsonEncode(model.toJson())),
+    ).setAsset(kModelWeightsArchiveFile, weights);
+  }
 
   // Document specific
 
@@ -630,6 +668,9 @@ final class NoteData extends NoteDisplay<NoteData> {
 
   @useResult
   NoteData setBundledPack(NoteData pack, [String? name]) {
+    if (pack.type == NoteFileType.model) {
+      throw ArgumentError('Models cannot be bundled as document packs');
+    }
     final data = pack.exportAsBytes();
     return setAsset(
       '$kPacksArchiveDirectory/${name ?? pack.getMetadata()?.name}.bfly',

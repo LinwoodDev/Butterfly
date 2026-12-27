@@ -11,7 +11,8 @@ It is very easy to host your own butterfly web server.
 
 Install Flutter and [Rust with rustup](https://rustup.rs). Prepare the web
 tools once, then build from the repository root. Flutter copies the generated
-OneNote parser from `app/web/pkg` into the release.
+OneNote parser, handwriting model worker and ONNX Runtime Web files from
+`app/web/pkg` into the release.
 
 ```bash
 rustup target add wasm32-unknown-unknown
@@ -20,6 +21,7 @@ dart pub get -C tools
 cd app
 flutter pub get
 dart ../tools/build_onenote_web.dart
+dart ../tools/build_onnx_web.dart
 flutter build web --no-pub --wasm --no-deprecated-js-interop --release --no-web-resources-cdn
 dart ../tools/build_web_service_worker.dart
 ```
@@ -27,7 +29,9 @@ dart ../tools/build_web_service_worker.dart
 Serve files from `app/build/web` and fall back to `index.html` when no file
 matches the URL. This lets users open and reload direct links such as `/embed`
 and `/local/...`. For Wasm builds, serve `.mjs` as `application/javascript` and
-`.wasm` as `application/wasm`.
+`.wasm` as `application/wasm`. Enable gzip or Brotli for both types to reduce
+the initial offline cache download. The recognition runtime is cached with the
+app, and users import their models separately.
 
 ## Docker
 

@@ -39,6 +39,7 @@ RUN if [ "$BUILD_FLAVOR" = "nightly" ] || [ "$BUILD_FLAVOR" = "development" ] ||
 RUN dart pub get -C ../tools --enforce-lockfile \
     && flutter pub get \
     && dart ../tools/build_onenote_web.dart \
+    && dart ../tools/build_onnx_web.dart \
     && flutter build web --no-pub --wasm --no-deprecated-js-interop --release --no-web-resources-cdn --dart-define=flavor="$BUILD_FLAVOR" \
     && dart ../tools/build_web_service_worker.dart
 

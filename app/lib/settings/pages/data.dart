@@ -61,6 +61,12 @@ final _dataSettingsPage = SettingsLeapPage<ButterflySettings>(
           onTap: openPacksDialog,
         ),
         SettingsLeapActionSetting(
+          displayName: (context) =>
+              AppLocalizations.of(context).handwritingModels,
+          icon: PhosphorIconsLight.penNib,
+          onTap: showRecognitionModelsDialog,
+        ),
+        SettingsLeapActionSetting(
           displayName: (context) => AppLocalizations.of(context).exportAllFiles,
           icon: PhosphorIconsLight.export,
           onTap: exportData,

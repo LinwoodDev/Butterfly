@@ -76,6 +76,26 @@ APKs still need compatible ELF segments; 32-bit ABIs are exempt from this check.
 CI runs this check on universal and split APKs in both packaging modes and on
 the Play App Bundle.
 
+## Recognizing handwriting
+
+Import a trusted handwriting model under **Settings → Data → Handwriting
+models**. Select pen strokes with the selection tool and choose **Recognize
+text**. Check the preview and edit the result before copying it, inserting it
+below the selection or replacing the strokes. Replacement is one undo step.
+
+Models are optional, local to the device or browser, and never embedded in
+notes. See [Packaging handwriting models](../api/tool/README.md) for examples.
+Stroke models use the order of the pen movements within each line. Select the
+whole word in one gesture to preserve stroke order. If strokes have been
+rearranged, or the model lacks characters you need, try an image model.
+Select one horizontal line at a time if lines overlap or the layout has columns.
+
+Only install files from sources you trust. Butterfly checks archive entries,
+the recognition profile and supported ONNX operations. A content hash detects
+changes after import but cannot authenticate the publisher. Recognition runs
+in a Dart isolate or a Web Worker. Neither provides a security boundary or
+a hard memory limit. A malformed model could still exhaust device resources.
+
 ## Web builds with OneNote and offline support
 
 Install [Rust with rustup](https://rustup.rs) and prepare the web tools once.
@@ -85,15 +105,19 @@ rustup target add wasm32-unknown-unknown
 cargo install wasm-pack --version 0.15.0 --locked
 ```
 
-From the repository root, build the OneNote parser before Flutter copies the
-web files. The generated JavaScript and Wasm in `app/web/pkg` stay out of Git.
-Run the same parser step before `flutter run -d chrome` when testing imports.
+From the repository root, prepare the OneNote parser, the pinned ONNX
+Runtime Web package and the Dart model import worker before Flutter copies
+the web files. Rerun `build_onnx_web.dart` after changing the worker or its
+dependencies. The generated JavaScript and Wasm in `app/web/pkg` stay out
+of Git. Run these steps before
+`flutter run -d chrome` when testing imports and handwriting recognition.
 
 ```bash
 dart pub get -C tools
 cd app
 flutter pub get
 dart ../tools/build_onenote_web.dart
+dart ../tools/build_onnx_web.dart
 flutter build web --no-pub --wasm --no-deprecated-js-interop --release --no-web-resources-cdn
 dart ../tools/build_web_service_worker.dart
 ```

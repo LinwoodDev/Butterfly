@@ -14,6 +14,8 @@ import 'package:butterfly/models/viewport.dart';
 import 'package:butterfly/renderers/renderer.dart';
 import 'package:butterfly/renderers/foregrounds/select.dart';
 import 'package:butterfly/services/asset.dart';
+import 'package:butterfly/services/recognition/edit.dart';
+import 'package:butterfly/services/recognition/ink.dart';
 import 'package:butterfly/view_painter.dart';
 import 'package:butterfly_api/butterfly_api.dart';
 import 'package:butterfly_api/butterfly_text.dart' as text;
@@ -371,6 +373,67 @@ void main() {
 
     expect(viewportChanges, isEmpty);
   });
+
+  test(
+    'recognition inserts below the handwriting without replacing it',
+    () async {
+      final stroke = PenElement(
+        id: 'a',
+        points: const [PathPoint(10, 10), PathPoint(20, 40)],
+      );
+      bloc.add(ElementsCreated([stroke]));
+      await _settleBlocEvents();
+      final ink = InkSelection([PenRenderer(stroke)]);
+      final state = bloc.state as DocumentLoadSuccess;
+      bloc.add(
+        recognitionEdit(state, ink, (text: 'One\nTwo', replace: false))!,
+      );
+      await _settleBlocEvents();
+      final page = (bloc.state as DocumentLoadSuccess).page;
+      final elements = page.getLayer(state.currentLayer).content;
+      expect(elements.first, stroke);
+      final label = elements.last as TextElement;
+      expect(label.text, 'One\nTwo');
+      expect(label.position.y, greaterThan(ink.bounds.bottom));
+      expect(label.position.x, ink.bounds.left);
+    },
+  );
+
+  test(
+    'recognition replaces only selected strokes across layers in one undo',
+    () async {
+      final first = PenElement(
+        id: 'a',
+        collection: 'notes',
+        points: const [PathPoint(10, 10), PathPoint(20, 40)],
+      );
+      final second = first.copyWith(id: 'b');
+      final other = first.copyWith(id: 'unselected');
+      bloc.add(const LayerCreated(id: 'extra'));
+      await _settleBlocEvents();
+      bloc.add(ElementsCreated([other, first], layer: 'extra'));
+      bloc.add(ElementsCreated([second], layer: 'second-page-layer'));
+      await _settleBlocEvents();
+      final ink = InkSelection([PenRenderer(first), PenRenderer(second)]);
+      final before = bloc.state as DocumentLoadSuccess;
+      const result = (text: 'Äpfel', replace: true);
+      bloc.add(recognitionEdit(before, ink, result)!);
+      await _settleBlocEvents();
+      final after = bloc.state as DocumentLoadSuccess;
+      expect(after.page.getLayer('second-page-layer').content, isEmpty);
+      final elements = after.page.getLayer('extra').content;
+      expect(elements, [other, isA<TextElement>()]);
+      final label = elements.last as TextElement;
+      expect(label.collection, first.collection);
+      expect(label.text, result.text);
+      expect(label.position.x, ink.bounds.left);
+      expect(label.position.y, ink.bounds.top);
+      expect(recognitionEdit(after, ink, result), isNull);
+      bloc.sendUndo();
+      await _settleBlocEvents();
+      expect((bloc.state as DocumentLoadSuccess).page, before.page);
+    },
+  );
 
   test('rectangle ray casts rotate around their center and preserve spacer queries', () async {
     bloc.add(

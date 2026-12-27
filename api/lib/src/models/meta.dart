@@ -28,4 +28,4 @@ class const FileMetadata({
   Map<String, dynamic> toJson() => _$FileMetadataToJson(this);
 }
 
-enum NoteFileType { document, template, pack }
+enum NoteFileType { document, template, pack, model }
