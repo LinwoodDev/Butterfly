@@ -407,7 +407,7 @@
   "templates": "قوالب",
   "untitled": "بلا عنوان",
   "createTemplate": "إنشاء قالب",
-  "createTemplateContent": "هل تريد حقاً إنشاء قالب من هذا المستند؟ سيتم حذف المستند الأصلي.",
+  "createTemplateContent": "Create a template from this document? You’ll keep the original document.",
   "fileName": "اسم الملف",
   "noteTitle": "عنوان الملاحظة",
   "fileNameHint": "يتم استبدال الأحرف التي لا يمكن استخدامها في أسماء الملفات بالشرط.",
