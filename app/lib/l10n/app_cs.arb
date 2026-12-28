@@ -407,7 +407,7 @@
   "templates": "Šablony",
   "untitled": "Bez názvu",
   "createTemplate": "Vytvořit šablonu",
-  "createTemplateContent": "Opravdu chcete vytvořit šablonu z tohoto dokumentu? Původní dokument bude smazán.",
+  "createTemplateContent": "Create a template from this document? You’ll keep the original document.",
   "fileName": "Název souboru",
   "noteTitle": "Název poznámky",
   "fileNameHint": "Znaky, které nelze použít pro názvy souborů, jsou nahrazeny podtržítky.",
