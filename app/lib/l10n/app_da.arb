@@ -407,7 +407,7 @@
   "templates": "Skabeloner",
   "untitled": "Unavngivet",
   "createTemplate": "Opret skabelon",
-  "createTemplateContent": "Vil du virkelig oprette en skabelon fra dette dokument? Originaldokumentet vil blive slettet.",
+  "createTemplateContent": "Create a template from this document? You’ll keep the original document.",
   "fileName": "Fil navn",
   "noteTitle": "Titel på note",
   "fileNameHint": "Tegn som ikke kan bruges i filnavne erstattes med understregninger.",
