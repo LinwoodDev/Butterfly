@@ -407,7 +407,7 @@
   "templates": "Plantillas",
   "untitled": "Sin título",
   "createTemplate": "Crear plantilla",
-  "createTemplateContent": "¿Realmente desea crear una plantilla de este documento? Se eliminará el documento original.",
+  "createTemplateContent": "Create a template from this document? You’ll keep the original document.",
   "fileName": "Nombre del archivo",
   "noteTitle": "Título de nota",
   "fileNameHint": "Los caracteres que no se pueden utilizar en los nombres de archivo se reemplazan con guiones bajos.",
