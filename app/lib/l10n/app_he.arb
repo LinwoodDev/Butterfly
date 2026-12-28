@@ -407,7 +407,7 @@
   "templates": "תבניות",
   "untitled": "ללא כותרת",
   "createTemplate": "צור תבנית",
-  "createTemplateContent": "האם ברצונך ליצור תבנית ממסמך זה? המסמך המקורי יימחק.",
+  "createTemplateContent": "Create a template from this document? You’ll keep the original document.",
   "fileName": "שם הקובץ",
   "noteTitle": "כותרת הפתק",
   "fileNameHint": "תווים שאסורים בשמות קבצים יוחלפו בקווים תחתונים.",
