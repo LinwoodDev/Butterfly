@@ -407,7 +407,7 @@
   "templates": "Mallar",
   "untitled": "Namnlös",
   "createTemplate": "Skapa mall",
-  "createTemplateContent": "Vill du verkligen skapa en mall från detta dokument? Det ursprungliga dokumentet kommer att raderas.",
+  "createTemplateContent": "Create a template from this document? You’ll keep the original document.",
   "fileName": "Filnamn",
   "noteTitle": "Anteckningens titel",
   "fileNameHint": "Tecken som inte kan användas i filnamn ersätts med understreck.",
