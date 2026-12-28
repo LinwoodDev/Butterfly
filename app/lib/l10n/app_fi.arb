@@ -407,7 +407,7 @@
   "templates": "Mallit",
   "untitled": "Nimetön",
   "createTemplate": "Luo malli",
-  "createTemplateContent": "Haluatko varmasti luoda mallin tästä asiakirjasta? Alkuperäinen asiakirja poistetaan.",
+  "createTemplateContent": "Create a template from this document? You’ll keep the original document.",
   "fileName": "Tiedoston nimi",
   "noteTitle": "Muistiinpanon otsikko",
   "fileNameHint": "Tiedostonimissä kielletyt merkit korvataan alaviivoilla.",
