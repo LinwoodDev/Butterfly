@@ -407,7 +407,7 @@
   "templates": "Vorlagen",
   "untitled": "Ohne Titel",
   "createTemplate": "Vorlage erstellen",
-  "createTemplateContent": "Möchten Sie wirklich eine Vorlage aus diesem Dokument erstellen? Das Originaldokument wird gelöscht.",
+  "createTemplateContent": "Create a template from this document? You’ll keep the original document.",
   "fileName": "Dateiname",
   "noteTitle": "Notiztitel",
   "fileNameHint": "Unzulässige Zeichen im Dateinamen werden durch Unterstriche ersetzt.",
