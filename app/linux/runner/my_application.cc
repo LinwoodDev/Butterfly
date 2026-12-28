@@ -31,9 +31,16 @@ static FlMethodResponse* set_native_title_bar(GtkWindow* window,
         "window-not-realized", "The GTK window has not been realized.",
         nullptr));
   }
+  const gboolean native_title_bar = fl_value_get_bool(args);
+  GtkWidget* title_bar = gtk_window_get_titlebar(window);
+  if (title_bar != nullptr) {
+    gtk_widget_set_visible(title_bar, native_title_bar);
+  } else {
+    gtk_window_set_decorated(window, native_title_bar);
+  }
 #ifdef GDK_WINDOWING_WAYLAND
+  // GTK 3 alone does not toggle server-side decorations on KDE Wayland.
   if (GDK_IS_WAYLAND_WINDOW(gdk_window)) {
-    const gboolean native_title_bar = fl_value_get_bool(args);
     if (native_title_bar) {
       gdk_wayland_window_announce_ssd(gdk_window);
     } else {
