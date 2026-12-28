@@ -407,7 +407,7 @@
   "templates": "Mẫu",
   "untitled": "Không tên",
   "createTemplate": "Tạo mẫu",
-  "createTemplateContent": "Bạn có thực sự muốn tạo mẫu từ tài liệu này không? Tài liệu gốc sẽ bị xóa.",
+  "createTemplateContent": "Create a template from this document? You’ll keep the original document.",
   "fileName": "Tên tệp",
   "noteTitle": "Tiêu đề ghi chú",
   "fileNameHint": "Các ký tự không hợp lệ trong tên tệp sẽ được thay bằng dấu gạch dưới.",
