@@ -407,7 +407,7 @@
   "templates": "Şablonlar",
   "untitled": "Başlıksız",
   "createTemplate": "Şablon oluştur",
-  "createTemplateContent": "Bu belgeyi şablon haline getirmek istediğinizden emin misiniz? Orijinal belge silinecektir.",
+  "createTemplateContent": "Bu belgeden bir şablon oluşturulsun mu? Özgün belge korunacak.",
   "fileName": "Dosya adı",
   "noteTitle": "Not başlığı",
   "fileNameHint": "Dosya adında kullanılamayan karakterler alt çizgiyle değiştirilir.",

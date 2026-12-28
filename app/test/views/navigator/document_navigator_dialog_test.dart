@@ -12,6 +12,7 @@ import 'package:butterfly/models/defaults.dart';
 import 'package:butterfly/models/viewport.dart';
 import 'package:butterfly/src/generated/i18n/app_localizations.dart';
 import 'package:butterfly/views/navigator/view.dart';
+import 'package:butterfly/widgets/editable_list_tile.dart';
 import 'package:butterfly_api/butterfly_api.dart';
 import 'package:flutter/gestures.dart' show kDoubleTapTimeout;
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -76,6 +77,7 @@ void main() {
     required bool asDialog,
     bool showNavigatorPreviews = false,
     bool addComponentPack = false,
+    List<Waypoint> waypoints = const [Waypoint('Home', Point(250, 150), 1)],
   }) async {
     final fileSystem = _WidgetFileSystem();
     final settingsCubit = fileSystem.settingsCubit as MockSettingsCubit;
@@ -102,7 +104,7 @@ void main() {
         DocumentLayer(id: 'bottom', name: 'Bottom'),
         DocumentLayer(id: 'top', name: 'Top'),
       ],
-      waypoints: const [Waypoint('Home', Point(250, 150), 1)],
+      waypoints: waypoints,
       areas: const [
         Area(name: 'Area A', width: 200, height: 100, position: Point(0, 0)),
         Area(name: 'Area B', width: 200, height: 100, position: Point(300, 0)),
@@ -227,6 +229,70 @@ void main() {
     await tester.pump(kDoubleTapTimeout);
     await tester.pumpAndSettle();
   }
+
+  testWidgets('waypoint add and rename reject duplicate names', (tester) async {
+    final harness = await pumpNavigator(
+      tester,
+      page: .waypoints,
+      asDialog: true,
+    );
+    final bloc = harness.bloc;
+    final home = bloc.state.page!.waypoints.single;
+    await tester.tap(find.text('Add'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextFormField), 'Home');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Create').last);
+    await tester.pumpAndSettle();
+    expect(find.text('This element already exists'), findsOneWidget);
+    expect(bloc.state.page!.waypoints, [home]);
+    await tester.enterText(find.byType(TextFormField), 'Second');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Create').last);
+    await tester.pumpAndSettle();
+    final second = bloc.state.page!.waypoints.last;
+    expect(second.name, 'Second');
+    final tile = find.widgetWithText(EditableListTile, 'Second');
+    await tester.tap(tile);
+    await tester.pump(const Duration(milliseconds: 60));
+    await tester.tap(tile);
+    await tester.pumpAndSettle();
+    final input = find.descendant(
+      of: find.byType(EditableListTile),
+      matching: find.byType(TextField),
+    );
+    await tester.enterText(input, 'Home');
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.pumpAndSettle();
+    expect(bloc.state.page!.waypoints, [home, second]);
+    expect(find.text('Second'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byType(DocumentNavigator),
+        matching: find.text('This element already exists'),
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('a legacy waypoint collision never removes both destinations', (
+    tester,
+  ) async {
+    const first = Waypoint('Spot', Point(0, 0), 1);
+    const second = Waypoint('Spot', Point(10, 20), 2);
+    final harness = await pumpNavigator(
+      tester,
+      page: .waypoints,
+      asDialog: true,
+      waypoints: [first, second],
+    );
+    expect(find.text('Spot'), findsNWidgets(2));
+    expect(find.widgetWithText(EditableListTile, 'Spot'), findsOneWidget);
+    harness.bloc.add(const WaypointRemoved('Spot'));
+    await tester.pumpAndSettle();
+    expect(harness.bloc.state.page!.waypoints, [second]);
+    expect(find.widgetWithText(EditableListTile, 'Spot'), findsOneWidget);
+  });
 
   group('DocumentNavigator dialog auto-close', () {
     testWidgets('closes dialog when selecting a page', (tester) async {

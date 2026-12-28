@@ -1,4 +1,9 @@
+import 'dart:math' show Point;
+
 import 'package:butterfly/bloc/document_bloc.dart';
+import 'package:butterfly/cubits/editor_controller.dart';
+import 'package:butterfly/cubits/transform.dart';
+import 'package:butterfly/helpers/point.dart';
 import 'package:butterfly/visualizer/element.dart';
 import 'package:butterfly/visualizer/tool.dart';
 import 'package:butterfly_api/butterfly_api.dart';
@@ -32,6 +37,34 @@ Future<List<SearchResult>> _searchIsolate(
       .toList(),
   (noteData, query, currentPage, page),
 );
+
+@visibleForTesting
+Point<double>? searchResultPosition(
+  SearchResult result,
+  EditorController controller,
+  String currentPage,
+) {
+  if (result is! ElementResult) return result.getPosition();
+  final viewport = controller.rendererCubit.state.cameraViewport;
+  final size = viewport.viewportSize ?? viewport.toRealSize();
+  // Keep the label's start clear of overlay toolbars and leave space to read
+  // to the right. PageChanged restores the target page's zoom and rotation.
+  var camera = controller.transformCubit.state;
+  if (result.page != currentPage) {
+    final saved = controller.editorSessionCubit?.cameraForPage(result.page);
+    camera = CameraTransform(
+      1,
+      Offset.zero,
+      saved?.zoom ?? 1,
+      saved?.rotation ?? 0,
+    );
+  }
+  final delta = camera.localToGlobalDelta(
+    Offset(size.width / 4, size.height / 3),
+  );
+  final target = result.position.toOffset() - delta;
+  return Point(target.dx, target.dy);
+}
 
 class SearchButton extends StatefulWidget {
   final SearchController controller;
@@ -104,7 +137,11 @@ class _SearchButtonState extends State<SearchButton> {
       bloc.add(
         PageChanged(
           page,
-          position: result.getPosition(),
+          position: searchResultPosition(
+            result,
+            bloc.editorController,
+            state.pageName,
+          ),
           zoom: result is WaypointResult ? result.waypoint.scale : null,
         ),
       );

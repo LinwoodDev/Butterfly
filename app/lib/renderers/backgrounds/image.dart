@@ -36,9 +36,9 @@ class ImageBackgroundRenderer extends Renderer<ImageBackground> {
     XmlDocument xml,
     NoteData document,
     DocumentPage page,
-    Rect viewportRect, {
-    double zoom = 1,
-  }) {
+    Rect viewportRect,
+    SvgRenderContext export,
+  ) {
     final height = element.height;
     final width = element.width;
     final patternHeight = height * element.scaleY;

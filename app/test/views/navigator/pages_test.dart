@@ -5,11 +5,13 @@ import 'package:butterfly/bloc/document_bloc.dart';
 import 'package:butterfly/cubits/editor_controller.dart';
 import 'package:butterfly/cubits/settings.dart';
 import 'package:butterfly/cubits/transform.dart';
+import 'package:butterfly/dialogs/area/context.dart';
 import 'package:butterfly/dialogs/pages.dart' as pages_dialog;
 import 'package:butterfly/helpers/rect.dart';
 import 'package:butterfly/models/viewport.dart';
 import 'package:butterfly/src/generated/i18n/app_localizations.dart';
 import 'package:butterfly/views/navigator/pages.dart';
+import 'package:butterfly/widgets/context_menu.dart';
 import 'package:butterfly/widgets/document_page_preview.dart';
 import 'package:butterfly/widgets/editable_list_tile.dart';
 import 'package:butterfly_api/butterfly_api.dart';
@@ -289,6 +291,85 @@ void main() {
       }
     },
   );
+
+  testWidgets(
+    'area destinations preserve document numbers and reject invalid ranges',
+    (tester) async {
+      final bloc = await pumpPages(tester);
+      bloc.add(const PageRemoved('2.Third'));
+      await tester.pumpAndSettle();
+      const area = Area(
+        name: 'A4',
+        width: 794,
+        height: 1123,
+        position: Point(0, 0),
+      );
+      final context = tester.element(find.byType(PagesView));
+      final actions = buildAreaContextMenu(
+        bloc,
+        bloc.state as DocumentLoadSuccess,
+        area,
+        context.read<SettingsCubit>(),
+        pop: false,
+        pageName: '1.Second',
+      )(context);
+      final duplicate = actions.whereType<ContextMenuItem>().singleWhere(
+        (action) => action.label == 'Duplicate',
+      );
+      duplicate.onPressed!();
+      await tester.pumpAndSettle();
+      final range = find.descendant(
+        of: find.byType(pages_dialog.SelectPagesDialog),
+        matching: find.byType(TextField),
+      );
+      bool canSubmit() =>
+          tester
+              .widget<ElevatedButton>(
+                find.widgetWithText(ElevatedButton, 'Select'),
+              )
+              .onPressed !=
+          null;
+      expect(find.widgetWithText(CheckboxListTile, 'Second'), findsNothing);
+      final fourth = find.widgetWithText(CheckboxListTile, 'Fourth');
+      expect(
+        tester.widget<CheckboxListTile>(fourth).subtitle,
+        isA<Text>().having((text) => text.data, 'page', 'Page 4'),
+      );
+      await tester.tap(fourth);
+      await tester.pumpAndSettle();
+      expect(tester.widget<TextField>(range).controller!.text, '4');
+      for (final invalid in ['49', '2', '3', '1-4']) {
+        await tester.enterText(range, invalid);
+        await tester.pumpAndSettle();
+        expect(canSubmit(), isFalse);
+        expect(tester.widget<CheckboxListTile>(fourth).value, isFalse);
+        await tester.enterText(range, '4');
+        await tester.pumpAndSettle();
+        expect(canSubmit(), isTrue);
+        expect(tester.widget<CheckboxListTile>(fourth).value, isTrue);
+      }
+      await tester.tap(find.widgetWithText(ElevatedButton, 'Select'));
+      await tester.pumpAndSettle();
+      final data = bloc.state.data!;
+      expect(data.getPage('3.Fourth')!.areas.single.name, 'A4');
+      expect(data.getPage('1.Second')!.areas, isEmpty);
+    },
+  );
+
+  testWidgets('insert after keeps the selected folder and page order', (
+    tester,
+  ) async {
+    final bloc = await pumpPages(tester, lastName: 'Books/One');
+    await tester.tap(find.text('Books'));
+    await tester.pump(kDoubleTapTimeout);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Insert after'));
+    await tester.pumpAndSettle();
+    final state = bloc.state as DocumentLoadSuccess;
+    expect(state.data.getPages().last, 'Books/Page 6');
+    expect(state.pageName, '5.Books/Page 6');
+    expect(find.text('Page 6'), findsOneWidget);
+  });
 
   testWidgets(
     'duplicating an active nested page keeps its live layers and folder',

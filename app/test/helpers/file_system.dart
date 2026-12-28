@@ -32,7 +32,7 @@ MockSettingsCubit configureFileSystemSettings(
       directory: any(named: 'directory'),
     ),
   ).thenAnswer((_) async {});
-  when(() => settings.removeRecentHistory(any())).thenAnswer((_) async {});
+  when(() => settings.removeAssetReferences(any())).thenAnswer((_) async {});
   return settings;
 }
 

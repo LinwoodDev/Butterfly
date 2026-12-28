@@ -1,11 +1,15 @@
-import 'dart:ui';
 import 'dart:async';
+import 'dart:convert';
+import 'dart:math' show pi;
 import 'dart:typed_data';
+import 'dart:ui';
 
 import 'package:archive/archive.dart';
+import 'package:butterfly/api/image.dart';
 import 'package:butterfly/bloc/document_bloc.dart';
 import 'package:butterfly/cubits/editor_controller.dart';
 import 'package:butterfly/cubits/transform.dart';
+import 'package:butterfly/models/viewport.dart';
 import 'package:butterfly/renderers/renderer.dart';
 import 'package:butterfly/services/asset.dart';
 import 'package:butterfly_api/butterfly_api.dart';
@@ -14,6 +18,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
 import 'package:mocktail/mocktail.dart';
 import 'package:pdfrx/pdfrx.dart';
+import 'package:xml/xml.dart';
+
+import '../helpers/mocks.dart';
 
 class _Assets extends Mock implements AssetService {}
 
@@ -50,7 +57,7 @@ Future<Image> _paintPdf(PdfRenderer renderer, NoteData document) async {
 }
 
 Future<List<num>> _centerPixel(Image preview) async {
-  final png = await RendererCubit.encodePng(preview);
+  final png = await encodePng(preview);
   final pixel = img.decodePng(Uint8List.sublistView(png!))!.getPixel(5, 5);
   return [pixel.r, pixel.g, pixel.b, pixel.a];
 }
@@ -75,6 +82,97 @@ void main() {
 
     expect(await assets.getPdfDocument(source, note), same(pdf));
   });
+
+  test('SVG embeds only the cropped pixels of the selected PDF page', () async {
+    final bytes = Uint8List.fromList(
+      utf8.encode('%PDF-1.7 private second page'),
+    );
+    final (document, source) = NoteData(Archive()).importPdf(bytes);
+    final assets = _Assets();
+    final pdf = _Pdf();
+    final page = _Page();
+    final raster = _Raster();
+    when(() => assets.getPdfDocument(source, document))
+        .thenAnswer((_) async => pdf);
+    when(() => pdf.pages).thenReturn([_Page(), page]);
+    when(
+      () => page.render(
+        x: 0,
+        y: 0,
+        width: 10,
+        height: 10,
+        fullWidth: 10,
+        fullHeight: 10,
+      ),
+    ).thenAnswer((_) async => raster);
+    when(() => raster.width).thenReturn(10);
+    when(() => raster.height).thenReturn(10);
+    // BGRA. Only the green right half should appear in the export.
+    when(() => raster.pixels).thenReturn(
+      Uint8List.fromList([
+        for (var i = 0; i < 100; i++)
+          if (i % 10 < 5) ...[0, 0, 255, 255] else ...[0, 255, 0, 255],
+      ]),
+    );
+    final cubit = RendererCubit(MockSettingsCubit());
+    addTearDown(cubit.close);
+    final element = PdfElement(source: source, page: 1, width: 10, height: 10);
+    final renderer = PdfRenderer(element);
+    final hidden = PdfRenderer(element.copyWith(page: 0), 'hidden');
+    final annotation = PenRenderer(
+      PenElement(points: const [PathPoint(6, 2), PathPoint(9, 8)]),
+    );
+    addTearDown(renderer.dispose);
+    addTearDown(hidden.dispose);
+    addTearDown(annotation.dispose);
+    final xml = await cubit.renderSVG(
+      document,
+      const DocumentPage(),
+      const SvgExportOptions(width: 5, height: 10, x: 5),
+      assetService: assets,
+      cameraViewport: CameraViewport.unbaked(
+        unbakedElements: [hidden, renderer, annotation],
+      ),
+      invisibleLayers: {'hidden'},
+    );
+    final image = xml.findAllElements('image').single;
+    expect(image.nextElementSibling?.name.local, 'path');
+    final href = image.getAttribute('xlink:href')!;
+    expect(href, startsWith('data:image/png;base64,'));
+    expect(href, isNot(contains(base64Encode(bytes))));
+    final png = img.decodePng(UriData.parse(href).contentAsBytes())!;
+    expect([png.width, png.height], [5, 10]);
+    expect(png.getPixel(2, 4).g, 255);
+    expect(png.getPixel(2, 4).r, 0);
+    expect(renderer.image, isNull);
+    verify(() => raster.dispose()).called(1);
+  });
+
+  test(
+    'SVG fails without embedding the source when PDF loading fails',
+    () async {
+      final assets = _Assets();
+      final document = NoteData(Archive());
+      when(() => assets.getPdfDocument('missing.pdf', document))
+          .thenAnswer((_) async => null);
+      final renderer = PdfRenderer(
+        PdfElement(source: 'missing.pdf', width: 10, height: 10),
+      );
+      final cubit = RendererCubit(MockSettingsCubit());
+      addTearDown(renderer.dispose);
+      addTearDown(cubit.close);
+      await expectLater(
+        cubit.renderSVG(
+          document,
+          const DocumentPage(),
+          const SvgExportOptions(width: 10, height: 10),
+          assetService: assets,
+          cameraViewport: CameraViewport.unbaked(unbakedElements: [renderer]),
+        ),
+        throwsStateError,
+      );
+    },
+  );
 
   test('PDF raster finishing after hiding is released', () async {
     final document = NoteData(Archive());
@@ -227,6 +325,30 @@ void main() {
           Size.zero,
         );
         verify(() => raster.dispose()).called(1);
+      });
+
+      test('SVG removes pixels outside a rotated viewport', () async {
+        final cubit = RendererCubit(MockSettingsCubit());
+        addTearDown(cubit.close);
+        final original = renderer.image;
+        final xml = await cubit.renderSVG(
+          document,
+          const DocumentPage(),
+          const SvgExportOptions(width: 7, height: 7, y: 5, rotation: pi / 4),
+          assetService: state.assetService,
+          cameraViewport: CameraViewport.unbaked(unbakedElements: [renderer]),
+        );
+        final href = xml
+            .findAllElements('image')
+            .single
+            .getAttribute('xlink:href')!;
+        final png = img.decodePng(UriData.parse(href).contentAsBytes())!;
+        expect(png.getPixel(0, 0).a, 0);
+        final center = png.getPixel(5, 5);
+        expect(center.a, 255);
+        expect(center.r, invert ? 0 : 255);
+        expect(renderer.image, same(original));
+        expect(original!.debugDisposed, isFalse);
       });
 
       test('PDF image ownership is released once', () {

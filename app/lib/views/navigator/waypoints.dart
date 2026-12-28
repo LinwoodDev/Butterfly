@@ -11,6 +11,22 @@ import '../../dialogs/delete.dart';
 import '../../widgets/editable_list_tile.dart';
 import '../../widgets/reorderable_list_item.dart';
 
+String? _validateWaypointName(
+  BuildContext context,
+  String? name, {
+  String? oldName,
+}) {
+  if (name == null || name.trim().isEmpty) {
+    return LeapLocalizations.of(context).shouldNotEmpty;
+  }
+  if (name != oldName &&
+      context.read<DocumentBloc>().state.page?.getWaypointByName(name) !=
+          null) {
+    return LeapLocalizations.of(context).alreadyExists;
+  }
+  return null;
+}
+
 class WaypointsView extends StatefulWidget {
   final VoidCallback? onNavigate;
 
@@ -70,6 +86,13 @@ class _WaypointsViewState extends State<WaypointsView> {
                                     true),
                           )
                           .toList();
+                      // Older notes can have repeated names. Name-based events
+                      // target the first match until it is renamed or removed.
+                      final names = <String?>{};
+                      final duplicates = {
+                        for (final (index, waypoint) in waypoints.indexed)
+                          if (!names.add(waypoint.name)) index,
+                      };
                       return Stack(
                         children: [
                           ListView(
@@ -221,18 +244,37 @@ class _WaypointsViewState extends State<WaypointsView> {
                                     ),
                                 itemBuilder: (BuildContext context, int index) {
                                   final waypoint = waypoints[index];
+                                  void navigate() {
+                                    context
+                                        .read<TransformCubit>()
+                                        .teleportToWaypoint(waypoint);
+                                    context.read<DocumentBloc>().bake();
+                                    widget.onNavigate?.call();
+                                  }
+
+                                  if (duplicates.contains(index)) {
+                                    return ListTile(
+                                      key: ValueKey((waypoint.name, index)),
+                                      title: Text(waypoint.name ?? ''),
+                                      subtitle: Text(
+                                        LeapLocalizations.of(context)
+                                            .alreadyExists,
+                                      ),
+                                      onTap: navigate,
+                                    );
+                                  }
                                   return ReorderableListItem(
                                     key: ValueKey(waypoint.name ?? ''),
                                     index: index,
                                     child: EditableListTile(
                                       initialValue: waypoint.name,
-                                      onTap: () {
-                                        context
-                                            .read<TransformCubit>()
-                                            .teleportToWaypoint(waypoint);
-                                        context.read<DocumentBloc>().bake();
-                                        widget.onNavigate?.call();
-                                      },
+                                      validator: (value) =>
+                                          _validateWaypointName(
+                                            context,
+                                            value,
+                                            oldName: waypoint.name,
+                                          ),
+                                      onTap: navigate,
                                       onSaved: (value) =>
                                           context.read<DocumentBloc>().add(
                                             WaypointChanged(
@@ -358,6 +400,7 @@ class _WaypointCreateDialogState extends State<WaypointCreateDialog> {
   bool _replacing = false;
   bool _saveScale = false;
   final TextEditingController _nameController = .new();
+  final _nameKey = GlobalKey<FormFieldState<String>>();
 
   @override
   void initState() {
@@ -384,8 +427,11 @@ class _WaypointCreateDialogState extends State<WaypointCreateDialog> {
         mainAxisSize: .min,
         children: [
           if (!_replacing) ...[
-            TextField(
+            TextFormField(
+              key: _nameKey,
               controller: _nameController,
+              validator: (name) => _validateWaypointName(context, name),
+              autovalidateMode: AutovalidateMode.onUserInteraction,
               autofocus: true,
               decoration: InputDecoration(
                 filled: true,
@@ -413,25 +459,29 @@ class _WaypointCreateDialogState extends State<WaypointCreateDialog> {
             final bloc = context.read<DocumentBloc>();
             final state = bloc.state;
             if (state is! DocumentLoadSuccess) return;
+            if (!_replacing && !_nameKey.currentState!.validate()) return;
             final transform = bloc.transformCubit.state;
             final String? name = _replacing
                 ? widget.waypoint!.name
                 : _nameController.text;
 
+            final waypoint = Waypoint(
+              name,
+              transform.position.toPoint(),
+              _saveScale ? transform.size : null,
+            );
             bloc.add(
-              WaypointChanged(
-                name,
-                Waypoint(
-                  name,
-                  transform.position.toPoint(),
-                  _saveScale ? transform.size : null,
-                ),
-                pageName: context.read<DocumentBloc>().state.pageName,
-              ),
+              _replacing
+                  ? WaypointChanged(name, waypoint, pageName: state.pageName)
+                  : WaypointCreated(waypoint, pageName: state.pageName),
             );
             Navigator.of(context).pop();
           },
-          child: Text(LeapLocalizations.of(context).create),
+          child: Text(
+            _replacing
+                ? AppLocalizations.of(context).replace
+                : LeapLocalizations.of(context).create,
+          ),
         ),
       ],
     );

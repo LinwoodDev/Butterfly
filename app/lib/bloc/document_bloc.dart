@@ -1040,6 +1040,7 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
       final current = _getPageState(event.pageName);
       if (current is! DocumentLoadSuccess) return;
       if (!(embedding?.editable ?? true)) return;
+      if (current.page.getWaypointByName(event.waypoint.name) != null) return;
       _savePageState(
         emit,
         state: current.copyWith(
@@ -1054,43 +1055,40 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
       final current = _getPageState(event.pageName);
       if (current is! DocumentLoadSuccess) return;
       if (!(embedding?.editable ?? true)) return;
-      if (current.page.getWaypointByName(event.name) == null) {
-        // Waypoint doesn't exist yet, create it instead
-        _savePageState(
-          emit,
-          state: current.copyWith(
-            page: current.page.copyWith(
-              waypoints: List<Waypoint>.from(current.page.waypoints)
-                ..add(event.waypoint),
-            ),
-          ),
-        );
-      } else {
-        _savePageState(
-          emit,
-          state: current.copyWith(
-            page: current.page.copyWith(
-              waypoints: current.page.waypoints.map((e) {
-                if (e.name == event.name) {
-                  return event.waypoint;
-                }
-                return e;
-              }).toList(),
-            ),
-          ),
-        );
+      final waypoints = current.page.waypoints.toList();
+      final index = waypoints.indexWhere((e) => e.name == event.name);
+      if (event.name != event.waypoint.name &&
+          (index < 0 ||
+              current.page.getWaypointByName(event.waypoint.name) != null)) {
+        return;
       }
+      if (index < 0) {
+        // The default origin has no entry until it is explicitly replaced.
+        waypoints.add(event.waypoint);
+      } else {
+        waypoints[index] = event.waypoint;
+      }
+      _savePageState(
+        emit,
+        state: current.copyWith(
+          page: current.page.copyWith(waypoints: waypoints),
+        ),
+      );
     });
     on<WaypointRemoved>((event, emit) async {
       final current = _getPageState(event.pageName);
       if (current is! DocumentLoadSuccess) return;
       if (!(embedding?.editable ?? true)) return;
+      // Older documents may contain multiple destinations with the same name.
+      final index = current.page.waypoints.indexWhere(
+        (e) => e.name == event.name,
+      );
+      if (index < 0) return;
       return _savePageState(
         emit,
         state: current.copyWith(
           page: current.page.copyWith(
-            waypoints: List<Waypoint>.from(current.page.waypoints)
-              ..removeWhere((element) => element.name == event.name),
+            waypoints: current.page.waypoints.toList()..removeAt(index),
           ),
         ),
       );
@@ -2244,10 +2242,21 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
     }
     final bytes = await renderAutomaticThumbnail();
     final current = state;
-    if (bytes == null || current is! DocumentLoadSuccess || isClosed) return;
+    if (bytes == null ||
+        current is! DocumentLoadSuccess ||
+        isClosed ||
+        editorController.saveCubit.state.saved != SaveState.saved ||
+        listEquals(current.data.getThumbnail(), bytes)) {
+      return;
+    }
     emit(current.copyWith(data: current.data.setThumbnail(bytes)));
     editorController.saveCubit.setSaveState(saved: SaveState.unsaved);
-    await save(force: true);
+    await editorController.saveCubit.save(
+      this,
+      editorController.networkingService,
+      thumbnailOnly: true,
+      editorSessionCubit: editorController.editorSessionCubit,
+    );
   }
 
   void _scheduleHistoryReload() =>

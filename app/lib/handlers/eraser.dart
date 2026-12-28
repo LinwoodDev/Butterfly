@@ -9,6 +9,7 @@ List<List<PathPoint>>? cutPenPointsForEraser(
   Offset center,
   double radius, {
   Offset? from,
+  Offset Function(Offset)? transform,
 }) {
   if (points.isEmpty ||
       radius <= 0 ||
@@ -22,9 +23,9 @@ List<List<PathPoint>>? cutPenPointsForEraser(
   final sweep = (from ?? center) - center;
   final distance = sweep.distance;
   final axis = distance == 0 ? Offset.zero : sweep / distance;
-  bool outside(PathPoint point) {
-    var dx = point.x - center.dx;
-    var dy = point.y - center.dy;
+  bool outside(double x, double y) {
+    var dx = x - center.dx;
+    var dy = y - center.dy;
     if (distance > 0) {
       final along = (dx * axis.dx + dy * axis.dy).clamp(0.0, distance);
       dx -= along * axis.dx;
@@ -45,16 +46,26 @@ List<List<PathPoint>>? cutPenPointsForEraser(
 
   final paths = <List<PathPoint>>[];
   var path = <PathPoint>[];
-  var changed = !outside(points.first);
+  // Measure intersections in document space, but interpolate the original
+  // samples so fragments retain the stroke's local geometry and pressure.
+  final first = transform?.call(points.first.toOffset());
+  var endX = first?.dx ?? points.first.x;
+  var endY = first?.dy ?? points.first.y;
+  var changed = !outside(endX, endY);
   if (!changed) path.add(points.first);
   for (var i = 1; i < points.length; i++) {
     final start = points[i - 1];
     final end = points[i];
-    final dx = end.x - start.x;
-    final dy = end.y - start.y;
+    final startX = endX;
+    final startY = endY;
+    final projected = transform?.call(end.toOffset());
+    endX = projected?.dx ?? end.x;
+    endY = projected?.dy ?? end.y;
+    final dx = endX - startX;
+    final dy = endY - startY;
     final length = sqrt(dx * dx + dy * dy);
     if (length == 0) {
-      if (outside(end)) path.add(end);
+      if (outside(endX, endY)) path.add(end);
       continue;
     }
 
@@ -65,8 +76,8 @@ List<List<PathPoint>>? cutPenPointsForEraser(
     var enter = double.infinity;
     var exit = double.negativeInfinity;
     void includeCap(Offset cap) {
-      final cx = cap.dx - start.x;
-      final cy = cap.dy - start.y;
+      final cx = cap.dx - startX;
+      final cy = cap.dy - startY;
       final along = cx * ux + cy * uy;
       final perpendicular = cx * uy - cy * ux;
       final halfChordSquared = radiusSquared - perpendicular * perpendicular;
@@ -83,8 +94,8 @@ List<List<PathPoint>>? cutPenPointsForEraser(
       // circles and the straight sides bound one continuous cut.
       final across = dx * axis.dy - dy * axis.dx;
       if (across != 0) {
-        final x = start.x - center.dx;
-        final y = start.y - center.dy;
+        final x = startX - center.dx;
+        final y = startY - center.dy;
         final offset = x * axis.dy - y * axis.dx;
         void includeSide(double side) {
           final t = (side - offset) / across;
@@ -111,7 +122,7 @@ List<List<PathPoint>>? cutPenPointsForEraser(
     if (path.length > 1) paths.add(path);
     path = <PathPoint>[];
     if (exit < 1) path.add(interpolate(start, end, exit));
-    if (outside(end)) path.add(end);
+    if (outside(endX, endY)) path.add(end);
   }
   if (!changed) return null;
   if (path.length > 1) paths.add(path);
@@ -336,20 +347,19 @@ class EraserHandler extends Handler<EraserTool> {
     }
     // Resetting input or switching tools invalidates an in-flight ray cast.
     if (gesture.cancelled) return;
-    var elements = ray.map((e) => e.element);
-    if (!data.eraseElements) elements = elements.where((e) => e.isStroke());
+    if (!data.eraseElements) ray = ray.where((e) => e.element.isStroke());
 
     switch (data.mode) {
       case .stroke:
-        _changeStrokeElements(elements, globalPos, size, context, from);
+        _changeStrokeElements(ray, globalPos, size, context, from);
       case .path:
-        await _erasePathElements(elements, context);
+        await _erasePathElements(ray.map((e) => e.element), context);
     }
     if (!gesture.cancelled) gesture.lastErased = globalPos;
   }
 
   void _changeStrokeElements(
-    Iterable<PadElement> elements,
+    Iterable<Renderer<PadElement>> renderers,
     Offset globalPos,
     double radius,
     EventContext context,
@@ -357,7 +367,8 @@ class EraserHandler extends Handler<EraserTool> {
   ) {
     var anyChanged = false;
 
-    for (final element in elements) {
+    for (final renderer in renderers) {
+      final element = renderer.element;
       final id = element.id;
       if (id == null) continue;
       if (element is! PenElement) {
@@ -372,11 +383,17 @@ class EraserHandler extends Handler<EraserTool> {
       final replacements = <PenElement>[];
       var changed = false;
       for (final fragment in fragments) {
+        final source = fragment.rotation == 0 && fragment.shear == 0
+            ? null
+            : identical(fragment, element)
+            ? renderer
+            : PenRenderer(fragment);
         final paths = cutPenPointsForEraser(
           fragment.points,
           globalPos,
           radius,
           from: from,
+          transform: source?.transformPoint,
         );
         if (paths == null) {
           replacements.add(fragment);
@@ -384,15 +401,26 @@ class EraserHandler extends Handler<EraserTool> {
         }
         changed = true;
         final extra = fragment.fragmentExtra;
-        replacements.addAll(
-          paths.map(
-            (points) => fragment.copyWith(
-              points: points,
-              id: createUniqueId(),
-              extra: extra,
-            ),
-          ),
-        );
+        for (final points in paths) {
+          var piece = fragment.copyWith(
+            points: points,
+            id: createUniqueId(),
+            extra: extra,
+          );
+          if (source != null) {
+            // Each piece rotates and shears about its own paint bounds.
+            // Move that pivot to where the original transform placed it.
+            final pivot = PenRenderer(piece).rect.center;
+            final shift = source.transformPoint(pivot) - pivot;
+            piece = piece.copyWith(
+              points: [
+                for (final p in points)
+                  PathPoint(p.x + shift.dx, p.y + shift.dy, p.pressure),
+              ],
+            );
+          }
+          replacements.add(piece);
+        }
       }
       if (changed) {
         _pendingChanges[id] = replacements;

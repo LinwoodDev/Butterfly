@@ -38,12 +38,12 @@ class TextureBackgroundRenderer extends Renderer<TextureBackground> {
     XmlDocument xml,
     NoteData document,
     DocumentPage page,
-    Rect viewportRect, {
-    double zoom = 1,
-  }) => drawSurfaceTextureOnSvg(
+    Rect viewportRect,
+    SvgRenderContext export,
+  ) => drawSurfaceTextureOnSvg(
     texture,
     xml,
-    zoom,
+    export.transform.size,
     viewportRect.topLeft,
     viewportRect.size,
     viewportRect.topLeft,

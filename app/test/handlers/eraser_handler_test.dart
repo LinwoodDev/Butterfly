@@ -398,6 +398,69 @@ void main() {
       },
     );
 
+    for (final shear in [0.0, 0.6]) {
+      test(
+        'rotated pen pieces stay aligned after an off-center cut (shear $shear)',
+        () async {
+          handler = EraserHandler(EraserTool(strokeWidth: 10));
+          final pen = PenRenderer(
+            PenElement(
+              id: 'rotated',
+              points: const [PathPoint(0, 0, 0.5), PathPoint(200, 0, 1)],
+              rotation: 90,
+              shear: shear,
+            ),
+          );
+          when(
+            () => bloc.rayCastRect(
+              any(),
+              rotation: any(named: 'rotation'),
+              useCollection: any(named: 'useCollection'),
+              useLayer: any(named: 'useLayer'),
+              hitElementMode: any(named: 'hitElementMode'),
+            ),
+          ).thenAnswer((_) async => {pen});
+          final start = pen.transformPoint(Offset.zero);
+          final end = pen.transformPoint(const Offset(200, 0));
+          final cut = Offset.lerp(start, end, 0.25)!;
+          await handler.onPointerDown(
+            PointerDownEvent(position: cut - const Offset(50, 0)),
+            context,
+          );
+          await handler.onPointerUp(
+            PointerUpEvent(position: cut + const Offset(50, 0)),
+            context,
+          );
+          final pieces = (events.single as ElementsChanged).elements['rotated']!
+              .cast<PenElement>();
+          expect(pieces, hasLength(2));
+          final actual = <Offset>[];
+          for (final piece in pieces) {
+            expect(piece.rotation, 90);
+            expect(piece.shear, shear);
+            final renderer = PenRenderer(piece);
+            actual.addAll(
+              piece.points.map(
+                (p) => renderer.transformPoint(Offset(p.x, p.y)),
+              ),
+            );
+          }
+          final expected = [
+            start,
+            cut - const Offset(0, 10),
+            cut + const Offset(0, 10),
+            end,
+          ];
+          for (var i = 0; i < expected.length; i++) {
+            expect(
+              actual[i],
+              offsetMoreOrLessEquals(expected[i], epsilon: 1e-5),
+            );
+          }
+        },
+      );
+    }
+
     test('a second down does not cancel a queued stroke release', () async {
       handler = EraserHandler(EraserTool(strokeWidth: 10));
       hit = (point) async => element(point.dx == 20 ? 'first' : 'second');

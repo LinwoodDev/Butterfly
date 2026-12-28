@@ -245,6 +245,35 @@ void main() {
     );
   }
 
+  testWidgets('grid actions have an opaque backing over thumbnails', (
+    tester,
+  ) async {
+    final note = NoteData(Archive())
+        .setMetadata(DocumentDefaults.createMetadata(name: 'Alpha'))
+        .setThumbnail(
+          base64Decode(
+            'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=',
+          ),
+        );
+    await fileSystem.documents.updateFile('/notes/Alpha.bfly', note.toFile());
+    await pumpFilesPage(tester, sortBy: SortBy.name, grid: true);
+    final actions = find.descendant(
+      of: item('Alpha'),
+      matching: find.byTooltip('Actions'),
+    );
+    expect(actions, findsOneWidget);
+    final backdrop = find.ancestor(
+      of: actions,
+      matching: find.byWidgetPredicate(
+        (widget) =>
+            widget is Material &&
+            widget.shape is CircleBorder &&
+            widget.color?.a == 1,
+      ),
+    );
+    expect(backdrop, findsOneWidget);
+  });
+
   testWidgets('list keeps tap targets in place while note details load', (
     tester,
   ) async {

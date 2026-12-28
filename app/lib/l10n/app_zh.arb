@@ -407,7 +407,7 @@
   "templates": "模板",
   "untitled": "无标题",
   "createTemplate": "创建模板",
-  "createTemplateContent": "您真的想要从此文档创建一个模板吗？原始文档将被删除。",
+  "createTemplateContent": "要从此文档创建模板吗？原始文档将会保留。",
   "fileName": "文件名称",
   "noteTitle": "注释标题",
   "fileNameHint": "无法在文件名中使用的字符被下划线替换。",

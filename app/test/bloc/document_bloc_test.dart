@@ -1791,6 +1791,28 @@ void main() {
     expect(renderer.renderedScale, isNull);
   });
 
+  test('waypoint edits protect existing destinations and allow explicit replacement', () async {
+    const first = Waypoint('First', Point(10, 20), 1);
+    const second = Waypoint('Second', Point(40, 50), 2);
+    final collision = second.copyWith(name: first.name);
+    bloc
+      ..add(const WaypointCreated(first))
+      ..add(const WaypointCreated(second))
+      ..add(WaypointCreated(collision))
+      ..add(WaypointChanged(second.name, collision));
+    await _settleBlocEvents();
+    expect(bloc.state.page!.waypoints, [first, second]);
+    bloc
+      ..add(WaypointRemoved(second.name))
+      ..add(WaypointChanged(first.name, collision));
+    await _settleBlocEvents();
+    expect(bloc.state.page!.waypoints, [collision]);
+    const origin = Waypoint(null, Point(13, 26), 2);
+    bloc.add(const WaypointChanged(null, origin));
+    await _settleBlocEvents();
+    expect(bloc.state.page!.getOriginWaypoint(), origin);
+  });
+
   test('a page named after another page ID stays independent', () async {
     final initial = bloc.state as DocumentLoadSuccess;
     final firstId = initial.data.getPages(true).first;
@@ -3813,7 +3835,7 @@ void main() {
       ),
     );
 
-    final xml = editorController.rendererCubit.renderSVG(
+    final xml = await editorController.rendererCubit.renderSVG(
       NoteData(Archive()),
       page,
       const SvgExportOptions(
@@ -3825,6 +3847,7 @@ void main() {
         rotation: pi / 2,
         padding: ExportPadding(top: 7, right: 3, bottom: 11, left: 5),
       ),
+      assetService: (bloc.state as DocumentLoadSuccess).assetService,
     );
     final svg = xml.rootElement;
     final groups = svg.findAllElements('g').toList();

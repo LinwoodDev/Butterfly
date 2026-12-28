@@ -1,6 +1,8 @@
 import 'dart:ui';
 
 import 'package:archive/archive.dart';
+import 'package:butterfly/cubits/transform.dart';
+import 'package:butterfly/services/asset.dart';
 import 'package:butterfly/helpers/rect.dart';
 import 'package:butterfly/renderers/renderer.dart';
 import 'package:butterfly_api/butterfly_api.dart';
@@ -33,11 +35,14 @@ void main() {
     expect(renderer.rect.left, -1);
     final xml = XmlDocument([XmlElement(XmlName.parts('svg'))]);
 
+    final assets = AssetService();
+    addTearDown(assets.dispose);
     renderer.buildSvg(
       xml,
       NoteData(Archive()),
       const DocumentPage(),
       Rect.largest,
+      SvgRenderContext(assets, const CameraTransform(), Rect.largest.size),
     );
 
     final path = xml.findAllElements('path').single;

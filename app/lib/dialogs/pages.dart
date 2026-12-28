@@ -6,11 +6,13 @@ import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 class SelectPagesDialog extends StatefulWidget {
   final List<(String name, String id)> pages;
+  final Map<String, int>? pageIndices;
   final Iterable<String> initialSelected;
 
   const SelectPagesDialog({
     super.key,
     required this.pages,
+    this.pageIndices,
     this.initialSelected = const [],
   });
 
@@ -20,13 +22,18 @@ class SelectPagesDialog extends StatefulWidget {
 
 class _SelectPagesDialogState extends State<SelectPagesDialog> {
   final Set<String> _selected = {};
+  late final Map<int, String> _pageIds;
   late final TextEditingController _rangeController;
   String? _rangeError;
 
   @override
   void initState() {
     super.initState();
-    final pageIds = widget.pages.map((e) => e.$2).toSet();
+    _pageIds = {
+      for (final (index, page) in widget.pages.indexed)
+        _pageIndex(index): page.$2,
+    };
+    final pageIds = _pageIds.values.toSet();
     _selected.addAll(widget.initialSelected.where(pageIds.contains));
     _rangeController = TextEditingController();
     _syncRangeText();
@@ -38,25 +45,29 @@ class _SelectPagesDialogState extends State<SelectPagesDialog> {
     super.dispose();
   }
 
+  int _pageIndex(int index) =>
+      widget.pageIndices?[widget.pages[index].$2] ?? index;
+
   void _applyRange(String value) {
-    final selectedIndexes = parsePageSelection(value, widget.pages.length);
+    final selectedIndexes = parsePageSelection(
+      value,
+      _pageIds.isEmpty ? 0 : _pageIds.keys.reduce(math.max) + 1,
+      availableIndexes: _pageIds.keys.toSet(),
+    );
     setState(() {
+      _selected.clear();
       if (selectedIndexes == null) {
         _rangeError = AppLocalizations.of(context).error;
         return;
       }
       _rangeError = null;
-      _selected
-        ..clear()
-        ..addAll(selectedIndexes.map((index) => widget.pages[index].$2));
+      _selected.addAll(selectedIndexes.map((index) => _pageIds[index]!));
     });
   }
 
   void _syncRangeText() {
-    final selectedIndexes = widget.pages
-        .asMap()
-        .entries
-        .where((entry) => _selected.contains(entry.value.$2))
+    final selectedIndexes = _pageIds.entries
+        .where((entry) => _selected.contains(entry.value))
         .map((entry) => entry.key);
     final text = formatPageSelection(selectedIndexes);
     if (_rangeController.text == text) return;
@@ -166,7 +177,7 @@ class _SelectPagesDialogState extends State<SelectPagesDialog> {
                     return CheckboxListTile(
                       contentPadding: .zero,
                       title: Text(page.$1.isEmpty ? loc.page : page.$1),
-                      subtitle: Text(loc.pageIndex(index + 1)),
+                      subtitle: Text(loc.pageIndex(_pageIndex(index) + 1)),
                       value: _selected.contains(id),
                       onChanged: (v) {
                         _updateSelected(() {
@@ -191,7 +202,7 @@ class _SelectPagesDialogState extends State<SelectPagesDialog> {
           child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
         ),
         ElevatedButton(
-          onPressed: _selected.isEmpty
+          onPressed: _rangeError != null || _selected.isEmpty
               ? null
               : () => Navigator.pop(
                   context,

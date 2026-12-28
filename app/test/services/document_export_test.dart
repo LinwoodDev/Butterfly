@@ -97,7 +97,12 @@ void main() {
         export.toImageOptions(),
       ))!;
       final raster = img.decodePng(png.buffer.asUint8List())!;
-      final svg = renderer.renderSVG(document, page, export);
+      final svg = await renderer.renderSVG(
+        document,
+        page,
+        export,
+        assetService: assets,
+      );
       final picture = await vg.loadPicture(
         SvgStringLoader(svg.toXmlString()),
         null,

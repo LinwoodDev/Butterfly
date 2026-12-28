@@ -1586,14 +1586,41 @@ class SettingsCubit(SharedPreferences prefs)
     return save();
   }
 
-  Future<void> removeRecentHistory(AssetLocation location) async {
-    final history = state.history.toList();
-    history.removeWhere(
-      (element) =>
-          element.remote == location.remote &&
-          element.path.startsWith(location.path),
+  Future<void> removeAssetReferences(AssetLocation location) async {
+    final deleted = _normalizeCachePath(location.path);
+    bool keep(String path) {
+      final normalized = _normalizeHistoryPath(path);
+      return normalized != deleted && !normalized.startsWith('$deleted/');
+    }
+
+    final history = state.history
+        .where(
+          (entry) =>
+              entry.remote != location.remote ||
+              entry.absolute != location.absolute ||
+              keep(entry.path),
+        )
+        .toList();
+    final starred = location.isLocal && !location.absolute
+        ? state.starred.where(keep).toList()
+        : state.starred;
+    final connections = location.isLocal
+        ? state.connections
+        : state.connections.map((connection) {
+            if (connection.identifier != location.remote) return connection;
+            return connection.copyWith(
+              starred: connection.starred.map(
+                (key, paths) => MapEntry(key, paths.where(keep).toList()),
+              ),
+            );
+          }).toList();
+    emit(
+      state.copyWith(
+        history: history,
+        starred: starred,
+        connections: connections,
+      ),
     );
-    emit(state.copyWith(history: history));
     return save();
   }
 

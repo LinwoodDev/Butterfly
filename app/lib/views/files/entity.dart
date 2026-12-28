@@ -90,7 +90,7 @@ void deleteEntities({
                   Navigator.of(ctx).pop();
                   for (final entity in paths) {
                     await documentSystem.deleteAsset(entity);
-                    await settingsCubit.removeRecentHistory(
+                    await settingsCubit.removeAssetReferences(
                       AssetLocation(
                         path: entity,
                         remote: documentSystem.storage?.identifier ?? '',

@@ -220,8 +220,11 @@ class _PagesViewState extends State<PagesView> {
         void addPage([int? index]) {
           final details = PageAddedDetails(
             index: index,
-            name: AppLocalizations.of(context)
-                .pageIndex(state.data.getPages().length + 1),
+            name: resolvePageRename(
+              _locationController.text,
+              AppLocalizations.of(context)
+                  .pageIndex(state.data.getPages().length + 1),
+            ),
             initialArea: currentArea != null
                 ? InitialAreaDetails(
                     width: currentArea.width,

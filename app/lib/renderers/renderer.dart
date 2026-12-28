@@ -367,6 +367,16 @@ class DefaultHitCalculator extends HitCalculator {
   }
 }
 
+Offset _inverseTransformPoint(
+  Offset point,
+  Offset center,
+  double radians,
+  double shear,
+) {
+  final rotated = (point - center).rotate(Offset.zero, -radians);
+  return center + Offset(rotated.dx - rotated.dy * shear, rotated.dy);
+}
+
 class TransformedHitCalculator extends HitCalculator {
   final HitCalculator delegate;
   final Offset center;
@@ -380,17 +390,14 @@ class TransformedHitCalculator extends HitCalculator {
     this.shear,
   );
 
-  Offset _inverse(Offset point) {
-    final rotated = (point - center).rotate(Offset.zero, -rotation);
-    return center + Offset(rotated.dx - rotated.dy * shear, rotated.dy);
-  }
-
   @override
   bool hitPolygon(
     List<Offset> polygon, {
     HitElementMode hitElementMode = .touchAnywhere,
   }) => delegate.hitPolygon(
-    polygon.map(_inverse).toList(),
+    polygon
+        .map((point) => _inverseTransformPoint(point, center, rotation, shear))
+        .toList(),
     hitElementMode: hitElementMode,
   );
 }
@@ -630,6 +637,14 @@ abstract class CombinableRenderer<T> extends Renderer<T> {
   void buildCombined(Canvas canvas);
 }
 
+class SvgRenderContext {
+  final AssetService assets;
+  final CameraTransform transform;
+  final Size size;
+
+  const SvgRenderContext(this.assets, this.transform, this.size);
+}
+
 abstract class Renderer<T> {
   final T element;
   final String? layer;
@@ -809,13 +824,15 @@ abstract class Renderer<T> {
   @protected
   HitCalculator createHitCalculator() => DefaultHitCalculator(rect, 0);
 
-  void buildSvg(
+  /// Synchronous for vector content. The exporter waits for asynchronous
+  /// assets before applying transforms and drawing the next element.
+  FutureOr<void> buildSvg(
     XmlDocument xml,
     NoteData document,
     DocumentPage page,
-    Rect viewportRect, {
-    double zoom = 1,
-  }) {}
+    Rect viewportRect,
+    SvgRenderContext export,
+  ) {}
 
   Renderer<T>? transform({
     Offset? position,

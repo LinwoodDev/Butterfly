@@ -407,7 +407,7 @@
   "templates": "模板",
   "untitled": "無標題",
   "createTemplate": "建立模板",
-  "createTemplateContent": "確定要用這份文件建立模板嗎？原始文件將會被刪除。",
+  "createTemplateContent": "要用這份文件建立範本嗎？原始文件將會保留。",
   "fileName": "檔案名稱",
   "noteTitle": "筆記標題",
   "fileNameHint": "檔名中不允許的字元會以底線取代。",

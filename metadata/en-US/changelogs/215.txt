@@ -1,6 +1,8 @@
 Changes since 2.6.6-rc.0:
-* Keep drawings visible when zooming or panning after merging layers
-* Preserve the drawing order when duplicating layers
-* Remove deleted layers from the canvas and restore hidden layers when shown again
+* SVG exports now embed only the visible parts of PDF pages. Re-export affected SVGs before sharing.
+* Fix missing or reordered drawings after layer changes and shifting strokes when erasing
+* Fix Select All for hidden layers, locked content and web text fields
+* Prevent lost pack edits and accidental waypoint overwrites
+* Fix page ranges, new page locations, search and file history
 
 Read more here: https://linwood.dev/butterfly/2.6.6-rc.1

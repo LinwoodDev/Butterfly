@@ -24,6 +24,7 @@ class DocumentSaveCubit(
   this : super(initial);
 
   final savingLock = Lock();
+  DateTime? _lastSavedUpdate;
   bool _canvasInputActive = false;
   Timer? _autosaveTimer;
   ({Completer<AssetLocation> result, Future<AssetLocation> Function() write})?
@@ -139,8 +140,10 @@ class DocumentSaveCubit(
     String? name,
     bool force = false,
     bool isAutosave = false,
+    bool thumbnailOnly = false,
     EditorSessionCubit? editorSessionCubit,
   }) async {
+    final thumbnailState = thumbnailOnly ? bloc.state : null;
     bool needsDocumentWrite() =>
         location != null ||
         name != null ||
@@ -178,7 +181,17 @@ class DocumentSaveCubit(
       var documentWritten = false;
       try {
         final blocState = bloc.state;
-        final currentData = (await blocState.saveData())?.setName(name);
+        var currentData = (await blocState.saveData())?.setName(name);
+        // Closing the editor can refresh the preview without editing the note.
+        // A genuine edit queued before the lock must still get its own date.
+        if (identical(blocState, thumbnailState) &&
+            blocState is DocumentLoaded) {
+          currentData = currentData?.setMetadata(
+            blocState.metadata.copyWith(
+              updatedAt: _lastSavedUpdate ?? blocState.metadata.updatedAt,
+            ),
+          );
+        }
         if (isClosed) {
           return current;
         }
@@ -223,6 +236,7 @@ class DocumentSaveCubit(
         );
         current = saved.copyWith(absolute: destination.absolute);
         documentWritten = true;
+        _lastSavedUpdate = currentData.getMetadata()?.updatedAt;
         if (isClosed) return current;
         setSaveState(location: current);
         settingsCubit.addRecentHistory(current);

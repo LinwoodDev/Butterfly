@@ -234,7 +234,13 @@ class _PackDialogState extends State<PackDialog> {
   }
 
   Widget _buildSection() => switch (_section) {
-    PackSection.general => GeneralPackView(value: _pack, onChanged: _onChanged),
+    PackSection.general => GeneralPackView(
+      metadata: _pack.getMetadata()!,
+      // Multiple fields can change before the next build. Apply each edit
+      // to the latest pack, including edits made earlier in this frame.
+      onChanged: (edit) =>
+          _onChanged(_pack.setMetadata(edit(_pack.getMetadata()!))),
+    ),
     PackSection.components => ComponentsPackView(
       value: _pack,
       onChanged: _onChanged,

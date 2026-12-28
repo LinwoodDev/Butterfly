@@ -67,14 +67,14 @@ void main() {
       await transform.close();
       await assets.dispose();
     });
-    return renderer
-        .renderSVG(
-          document,
-          page,
-          const SvgExportOptions(width: 100, height: 100),
-          cameraViewport: viewport,
-        )
-        .rootElement;
+    final svg = await renderer.renderSVG(
+      document,
+      page,
+      const SvgExportOptions(width: 100, height: 100),
+      assetService: assets,
+      cameraViewport: viewport,
+    );
+    return svg.rootElement;
   }
 
   test(

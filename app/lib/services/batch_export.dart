@@ -3,9 +3,9 @@ import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:archive/archive.dart';
+import 'package:butterfly/api/image.dart';
 import 'package:butterfly/api/save.dart';
 import 'package:butterfly/bloc/document_bloc.dart';
-import 'package:butterfly/cubits/editor_runtime.dart';
 import 'package:butterfly/helpers/pdf.dart';
 import 'package:butterfly/models/viewport.dart';
 import 'package:butterfly_api/butterfly_api.dart';
@@ -289,7 +289,7 @@ class DocumentExportSource extends ExportSource {
   @override
   Future<Uint8List?> renderPng(ExportItem item, {bool preview = false}) =>
       _renderRaster(item, preview: preview, (image) async {
-        final png = await RendererCubit.encodePng(image);
+        final png = await encodePng(image);
         return png == null ? null : Uint8List.sublistView(png);
       });
 
@@ -356,24 +356,24 @@ class DocumentExportSource extends ExportSource {
     try {
       if (item.page != currentPage) viewport = await _viewport(page);
       final o = item.options;
-      return bloc.editorController.rendererCubit
-          .renderSVG(
-            state.data,
-            page,
-            SvgExportOptions(
-              width: o.width,
-              height: o.height,
-              x: o.x,
-              y: o.y,
-              scale: o.scale,
-              rotation: o.rotation,
-              padding: o.padding,
-              renderBackground: o.renderBackground,
-            ),
-            cameraViewport: viewport,
-            invisibleLayers: state.invisibleLayers,
-          )
-          .toXmlString();
+      final svg = await bloc.editorController.rendererCubit.renderSVG(
+        state.data,
+        page,
+        SvgExportOptions(
+          width: o.width,
+          height: o.height,
+          x: o.x,
+          y: o.y,
+          scale: o.scale,
+          rotation: o.rotation,
+          padding: o.padding,
+          renderBackground: o.renderBackground,
+        ),
+        assetService: state.assetService,
+        cameraViewport: viewport,
+        invisibleLayers: state.invisibleLayers,
+      );
+      return svg.toXmlString();
     } finally {
       _disposeViewport(viewport);
     }

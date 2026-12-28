@@ -407,7 +407,7 @@
   "templates": "Modelos",
   "untitled": "Sem Título",
   "createTemplate": "Criar modelo",
-  "createTemplateContent": "Você realmente quer criar um modelo a partir dos elementos selecionados? O arquivo original será excluído.",
+  "createTemplateContent": "Criar um modelo a partir deste documento? O documento original será mantido.",
   "fileName": "Nome do arquivo",
   "noteTitle": "Título da nota",
   "fileNameHint": "Caracteres que não podem ser usados em nomes de arquivo são substituídos por sublinhados.",

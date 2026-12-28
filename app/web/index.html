@@ -187,13 +187,17 @@
             case 37: // left arrow for moving keys: #1786
             case 39: // right arrow for moving keys: #1786
             case 188: // , #1835
-            case 65:
-              // Needs to be removed as it kills text copy
-              // case 67:  // 'c' for preventing negative beep on Safari
               event.preventDefault();
               break;
-            // default:
-            //   console.log('Keycode pressed: ' + event.keyCode);
+            case 65: { // Select All belongs to the focused text field or canvas.
+              const target = event.composedPath()[0];
+              if (!(target instanceof HTMLInputElement ||
+                    target instanceof HTMLTextAreaElement ||
+                    target.isContentEditable)) {
+                event.preventDefault();
+              }
+              break;
+            }
           }
         }
         // Suppress backspace triggering a navigated back action.

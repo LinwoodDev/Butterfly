@@ -22,6 +22,8 @@ class _Context extends Mock implements EventContext {}
 
 class _Controller extends Mock implements EditorController {}
 
+class _Renderers extends Mock implements RendererCubit {}
+
 class _Settings extends Mock implements SettingsCubit {}
 
 class _Bloc extends Mock implements DocumentBloc {}
@@ -33,6 +35,61 @@ void main() {
   setUpAll(() {
     registerFallbackValue(Rect.zero);
     registerFallbackValue(Offset.zero);
+  });
+
+  test('Select All respects visibility, locks and explicit filters', () {
+    final controller = _Controller();
+    final bloc = _Bloc();
+    final state = _State();
+    final renderers = _Renderers();
+    final view = EditorViewCubit();
+    addTearDown(view.close);
+    final handler = SelectHandler(SelectTool());
+    ShapeRenderer shape(int x, String layer, String collection) =>
+        ShapeRenderer(
+          ShapeElement(
+            collection: collection,
+            firstPosition: Point(x.toDouble(), 0),
+            secondPosition: Point(x + 10.0, 10),
+          ),
+          layer,
+        );
+    final current = shape(0, 'active', 'a');
+    final otherLayer = shape(20, 'other', 'a');
+    final otherCollection = shape(40, 'active', 'b');
+    final hidden = shape(60, 'hidden', 'a');
+    when(() => bloc.state).thenReturn(state);
+    when(() => state.invisibleLayers).thenReturn({'hidden'});
+    when(() => state.currentLayer).thenReturn('active');
+    when(() => state.currentCollection).thenReturn('a');
+    when(() => bloc.editorController).thenReturn(controller);
+    when(() => bloc.refreshForegrounds()).thenAnswer((_) async {});
+    when(() => controller.viewCubit).thenReturn(view);
+    when(() => controller.rendererCubit).thenReturn(renderers);
+    when(() => renderers.renderers)
+        .thenReturn([current, otherLayer, otherCollection, hidden]);
+
+    handler.selectAll(bloc);
+    expect(
+      handler.getSelectionRect(),
+      current.rect.expandToInclude(otherCollection.rect),
+    );
+    view.updateLocks(locks: const PersistentLockState(lockLayer: true));
+    handler.selectAll(bloc, (e) => e.element.collection == 'a');
+    expect(handler.getSelectionRect(), current.rect);
+    view.updateLocks(locks: const PersistentLockState(lockCollection: true));
+    handler.selectAll(bloc);
+    expect(
+      handler.getSelectionRect(),
+      current.rect.expandToInclude(otherLayer.rect),
+    );
+    view.updateLocks(
+      locks: const PersistentLockState(lockLayer: true, lockCollection: true),
+    );
+    handler.selectAll(bloc);
+    expect(handler.getSelectionRect(), current.rect);
+    handler.selectAll(bloc, (e) => e == otherCollection);
+    expect(handler.getSelectionRect(), isNull);
   });
 
   test('copying clears invisible selection hit targets', () async {

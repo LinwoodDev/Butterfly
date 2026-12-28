@@ -156,6 +156,32 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('rapid pack field edits accumulate before the next frame', (
+    tester,
+  ) async {
+    NoteData? saved;
+    await _openDialog(
+      tester,
+      const PackDialog(),
+      size: const Size(375, 667),
+      onResult: (value) => saved = value,
+    );
+    final fields = tester
+        .widgetList<TextFormField>(find.byType(TextFormField))
+        .toList();
+    // Deliver every change from the same build, as on a busy web canvas.
+    for (final (index, text) in ['Winter', 'Silver', '4.0', 'Notes'].indexed) {
+      fields[index].onChanged!(text);
+    }
+    await tester.tap(find.widgetWithText(ElevatedButton, 'Create'));
+    await tester.pumpAndSettle();
+    final metadata = saved!.getMetadata()!;
+    expect(metadata.name, 'Winter');
+    expect(metadata.author, 'Silver');
+    expect(metadata.version, '4.0');
+    expect(metadata.description, 'Notes');
+  });
+
   testWidgets('mobile navigation preserves edits between pack pages', (
     tester,
   ) async {

@@ -315,10 +315,11 @@ class EmbedHandler {
           _renderViewportSize(context, controller),
         );
         if (method == 'renderSVG') {
-          final svg = controller.rendererCubit.renderSVG(
+          final svg = await controller.rendererCubit.renderSVG(
             state.data,
             state.page,
             options,
+            assetService: state.assetService,
             invisibleLayers: state.invisibleLayers,
           );
           sendEmbedMessage(method, svg.toXmlString());

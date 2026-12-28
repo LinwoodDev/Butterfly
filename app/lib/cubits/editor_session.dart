@@ -144,12 +144,14 @@ class EditorSessionCubit({
     _dirty = true;
   }
 
+  PersistedCameraState cameraForPage(String pageName) => service.persistCamera
+      ? state.pageCameras[pageName] ?? const PersistedCameraState()
+      : const PersistedCameraState();
+
   void updatePage(String pageName) {
     if (state.pageName == pageName) return;
     _onTransformChanged(_transformCubit.state);
-    final camera = service.persistCamera
-        ? state.pageCameras[pageName] ?? const PersistedCameraState()
-        : const PersistedCameraState();
+    final camera = cameraForPage(pageName);
     emit(
       state.copyWith(
         pageName: pageName,

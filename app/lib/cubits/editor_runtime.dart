@@ -5,6 +5,7 @@ import 'dart:math';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
+import 'package:butterfly/api/image.dart';
 import 'package:butterfly/bloc/document_bloc.dart';
 import 'package:butterfly/cubits/editor_controller.dart';
 import 'package:butterfly/embed/embedding.dart';
@@ -16,6 +17,7 @@ import 'package:butterfly/selections/selection.dart';
 import 'package:butterfly/cubits/settings.dart';
 import 'package:butterfly/cubits/editor_session.dart';
 import 'package:butterfly/cubits/transform.dart';
+import 'package:butterfly/services/asset.dart';
 import 'package:butterfly/services/network.dart';
 import 'package:butterfly/services/logger.dart';
 import 'package:butterfly/helpers/xml.dart';
@@ -36,7 +38,6 @@ import 'package:flutter/foundation.dart'
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:image/image.dart' as img;
 import 'package:lw_file_system/lw_file_system.dart';
 import 'package:material_leap/helpers.dart';
 import 'package:synchronized/synchronized.dart';

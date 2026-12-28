@@ -33,12 +33,15 @@ void main() {
         ),
       ),
     );
+    final assets = AssetService();
+    addTearDown(assets.dispose);
     final svg = XmlDocument.parse('<svg/>');
     paper.buildSvg(
       svg,
       NoteData(Archive()),
       const DocumentPage(),
       const ui.Rect.fromLTWH(-30, 60, 80, 240),
+      SvgRenderContext(assets, const CameraTransform(), const ui.Size(80, 240)),
     );
     final lines = svg.findAllElements('line');
     expect(lines.map((line) => line.getAttribute('y1')), [
@@ -55,7 +58,11 @@ void main() {
       NoteData(Archive()),
       const DocumentPage(),
       const ui.Rect.fromLTWH(0, 0, 800, 600),
-      zoom: kMinInfiniteZoom,
+      SvgRenderContext(
+        assets,
+        const CameraTransform(1, ui.Offset.zero, kMinInfiniteZoom),
+        const ui.Size(800, 600),
+      ),
     );
     expect(distant.findAllElements('line'), isEmpty);
     expect(distant.findAllElements('rect'), hasLength(1));
@@ -213,7 +220,15 @@ void main() {
       expect(pixels.getUint32((27 * 20 + 17) * 4), 0xFF0000FF);
 
       final svg = XmlDocument.parse('<svg/>');
-      moved.buildSvg(svg, document, const DocumentPage(), viewport);
+      final assets = AssetService();
+      addTearDown(assets.dispose);
+      await moved.buildSvg(
+        svg,
+        document,
+        const DocumentPage(),
+        viewport,
+        SvgRenderContext(assets, const CameraTransform(), viewport.size),
+      );
       expect(
         svg.rootElement.getElement('image')?.getAttribute('transform'),
         'translate(30.0 50.0) scale(-1 -1)',

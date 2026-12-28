@@ -699,10 +699,17 @@ class SelectHandler extends Handler<SelectTool> {
   ]) {
     final state = bloc.state;
     if (state is! DocumentLoadSuccess) return;
+    final controller = bloc.editorController;
+    final locks = controller.viewCubit.state.locks;
     _selected.clear();
     _selected.addAll(
-      bloc.editorController.rendererCubit.renderers.where(
-        (e) => filter?.call(e) ?? true,
+      controller.rendererCubit.renderers.where(
+        (e) =>
+            !state.invisibleLayers.contains(e.layer) &&
+            (!locks.lockLayer || e.layer == state.currentLayer) &&
+            (!locks.lockCollection ||
+                e.element.collection == state.currentCollection) &&
+            (filter?.call(e) ?? true),
       ),
     );
     _updateSelectionRect();

@@ -10,6 +10,7 @@ import 'package:butterfly/cubits/settings.dart';
 import 'package:butterfly/cubits/transform.dart';
 import 'package:butterfly/models/defaults.dart';
 import 'package:butterfly/models/viewport.dart';
+import 'package:butterfly/views/navigator/view.dart';
 import 'package:butterfly_api/butterfly_api.dart';
 import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -105,6 +106,109 @@ void main() {
     await Future<void>.delayed(Duration.zero);
     controller.saveCubit.setSaveState(saved: SaveState.unsaved);
   }
+
+  test(
+    'refreshing automatic thumbnails preserves the last content edit time',
+    () async {
+      final session = _MockEditorSessionCubit();
+      when(() => session.state)
+          .thenReturn(const PersistedDocumentState(autoThumbnail: true));
+      when(() => session.navigatorPage).thenReturn(NavigatorPage.waypoints);
+      when(
+        () => session.saveNow(
+          pathKey: any(named: 'pathKey'),
+          contentHash: any(named: 'contentHash'),
+        ),
+      ).thenAnswer((_) async {});
+      await controller.close();
+      controller = EditorController(
+        settingsCubit,
+        TransformCubit(1),
+        const CameraViewport.unbaked(width: 100, height: 100),
+        editorSessionCubit: session,
+      );
+      final originalDate = DateTime.utc(2020);
+      final data = DocumentDefaults.createDocument(name: 'Preview');
+      final original = data.setMetadata(
+        data.getMetadata()!.copyWith(updatedAt: originalDate),
+      );
+      final file = await documentSystem.createFile(
+        '/Preview.bfly',
+        original.toFile(),
+      );
+      bloc = DocumentBloc(
+        fileSystem,
+        controller,
+        windowCubit,
+        original,
+        file.location,
+      );
+      final disk = File('${directory.path}${file.path}');
+      Future<NoteData> read() async =>
+          NoteData.fromData(await disk.readAsBytes());
+      await bloc!.captureAutomaticThumbnail();
+      final refreshed = await read();
+      expect(refreshed.getThumbnail(), isNotEmpty);
+      expect(refreshed.getMetadata()!.updatedAt?.toUtc(), originalDate);
+      await bloc!.captureAutomaticThumbnail();
+      verify(() => settingsCubit.addRecentHistory(any())).called(1);
+
+      bloc!.add(DocumentDescriptionChanged(name: 'Edited'));
+      await Future<void>.delayed(Duration.zero);
+      await bloc!.save(force: true);
+      final edited = await read();
+      expect(edited.getMetadata()!.updatedAt?.toUtc(), isNot(originalDate));
+      controller.saveCubit.setSaveState(saved: SaveState.unsaved);
+      await controller.saveCubit.save(
+        bloc!,
+        controller.networkingService,
+        thumbnailOnly: true,
+      );
+      expect(
+        (await read()).getMetadata()!.updatedAt,
+        edited.getMetadata()!.updatedAt,
+      );
+    },
+  );
+
+  test('an edit while a thumbnail write is queued updates the note', () async {
+    final oldDate = DateTime.utc(2020);
+    final data = DocumentDefaults.createDocument(name: 'Preview');
+    final original = data.setMetadata(
+      data.getMetadata()!.copyWith(updatedAt: oldDate),
+    );
+    final file = await documentSystem.createFile(
+      '/Preview.bfly',
+      original.toFile(),
+    );
+    bloc = DocumentBloc(
+      fileSystem,
+      controller,
+      windowCubit,
+      original,
+      file.location,
+    );
+    final save = controller.saveCubit;
+    late Future<AssetLocation> queued;
+    await save.savingLock.synchronized(() async {
+      save.setSaveState(saved: SaveState.unsaved);
+      queued = save.save(
+        bloc!,
+        controller.networkingService,
+        thumbnailOnly: true,
+      );
+      final changed = bloc!.stream.firstWhere(
+        (state) => state is DocumentLoaded && state.metadata.name == 'Edited',
+      );
+      bloc!.add(DocumentDescriptionChanged(name: 'Edited'));
+      await changed;
+    });
+    await queued;
+    final disk = File('${directory.path}${file.path}');
+    final saved = NoteData.fromData(await disk.readAsBytes());
+    expect(saved.name, 'Edited');
+    expect(saved.getMetadata()!.updatedAt?.isAfter(oldDate), isTrue);
+  });
 
   for (final extension in ['', '.bfly', '.tbfly']) {
     test(

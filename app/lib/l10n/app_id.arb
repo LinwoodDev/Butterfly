@@ -407,7 +407,7 @@
   "templates": "Templat",
   "untitled": "Tanpa judul",
   "createTemplate": "Buat templat",
-  "createTemplateContent": "Apakah Anda benar-benar ingin membuat templat dari dokumen ini? Dokumen asli akan dihapus.",
+  "createTemplateContent": "Buat templat dari dokumen ini? Dokumen asli akan tetap tersimpan.",
   "fileName": "Nama berkas",
   "noteTitle": "Judul catatan",
   "fileNameHint": "Karakter yang dilarang dalam nama berkas diganti dengan garis bawah.",

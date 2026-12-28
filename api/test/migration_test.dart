@@ -1,10 +1,27 @@
 import 'dart:io';
 
+import 'package:archive/archive.dart';
 import 'package:butterfly_api/butterfly_api.dart';
 import 'package:test/test.dart';
 
 void main() {
   group('Document migration', () {
+    for (final version in [kFileVersion - 1, kFileVersion]) {
+      test('opening a version $version note preserves its last edit date', () {
+        final updatedAt = DateTime.utc(2020, 7, 12);
+        final data = NoteData(Archive()).setMetadata(
+          FileMetadata(
+            type: NoteFileType.document,
+            fileVersion: version,
+            updatedAt: updatedAt,
+          ),
+        );
+        final opened = NoteData.fromData(data.exportAsBytes()).getMetadata()!;
+        expect(opened.fileVersion, kFileVersion);
+        expect(opened.updatedAt?.toUtc(), updatedAt);
+      });
+    }
+
     test(
       'v1 notes retain stroke pressure, shape style and tool order',
       () async {

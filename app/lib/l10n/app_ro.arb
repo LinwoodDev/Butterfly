@@ -407,7 +407,7 @@
   "templates": "Șabloane",
   "untitled": "Fără titlu",
   "createTemplate": "Creează șablon",
-  "createTemplateContent": "Sigur doriți să creați un șablon din acest document? Documentul original va fi șters.",
+  "createTemplateContent": "Creați un șablon din acest document? Documentul original va fi păstrat.",
   "fileName": "Nume fișier",
   "noteTitle": "Titlul notei",
   "fileNameHint": "Caracterele nepermise în numele fișierelor se înlocuiesc cu liniuțe de subliniere.",

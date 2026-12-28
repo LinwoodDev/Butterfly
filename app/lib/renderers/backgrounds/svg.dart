@@ -95,9 +95,9 @@ class SvgBackgroundRenderer extends Renderer<SvgBackground> {
     XmlDocument xml,
     NoteData document,
     DocumentPage page,
-    ui.Rect viewportRect, {
-    double zoom = 1,
-  }) {
+    ui.Rect viewportRect,
+    SvgRenderContext export,
+  ) {
     final height = element.height;
     final width = element.width;
     final patternHeight = height * element.scaleY;

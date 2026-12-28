@@ -87,33 +87,6 @@ class _RendererRepaint extends ChangeNotifier {
   void refresh() => notifyListeners();
 }
 
-ByteData _cropOversizedPng(ByteData png, ui.Image image) {
-  if (png.lengthInBytes < 24 ||
-      (png.getUint32(16) <= image.width && png.getUint32(20) <= image.height)) {
-    return png;
-  }
-
-  // Chromium can encode at the browser canvas size, leaving the requested
-  // image in the top-left corner.
-  final decoded = img.decodePng(Uint8List.sublistView(png));
-  if (decoded == null ||
-      decoded.width < image.width ||
-      decoded.height < image.height) {
-    return png;
-  }
-  return ByteData.sublistView(
-    img.encodePng(
-      img.copyCrop(
-        decoded,
-        x: 0,
-        y: 0,
-        width: image.width,
-        height: image.height,
-      ),
-    ),
-  );
-}
-
 class RendererCubit(
   final SettingsCubit settingsCubit, [
   super.initial = const RendererRuntimeState(),
@@ -1079,24 +1052,14 @@ class RendererCubit(
     }
   }
 
-  static Future<ByteData?> encodePng(
-    ui.Image image, {
-    @visibleForTesting
-    Future<ByteData?> Function(ui.Image image)? imageToByteData,
-  }) async {
-    final png =
-        await (imageToByteData?.call(image) ??
-            image.toByteData(format: ui.ImageByteFormat.png));
-    return png == null ? null : _cropOversizedPng(png, image);
-  }
-
-  XmlDocument renderSVG(
+  Future<XmlDocument> renderSVG(
     NoteData document,
     DocumentPage page,
     SvgExportOptions options, {
+    required AssetService assetService,
     Set<String>? invisibleLayers,
     CameraViewport? cameraViewport,
-  }) {
+  }) async {
     final rendererCubit = this;
     final xml = XmlDocument();
     final exportSize = _exportSize(options);
@@ -1121,12 +1084,14 @@ class RendererCubit(
     final firstCameraChild = svg.children.length;
 
     final transform = _exportTransform(options, pixelRatio: 1);
+    final context = SvgRenderContext(assetService, transform, exportSize);
     final rect = transform.localToGlobalRect(Offset.zero & exportSize);
     if (options.renderBackground) {
       for (final e
           in (cameraViewport ?? rendererCubit.state.cameraViewport)
               .backgrounds) {
-        e.buildSvg(xml, document, page, rect, zoom: transform.size);
+        final rendering = e.buildSvg(xml, document, page, rect, context);
+        if (rendering is Future<void>) await rendering;
       }
     }
     for (var e in cameraViewport?.unbakedElements ?? rendererCubit.renderers) {
@@ -1134,13 +1099,14 @@ class RendererCubit(
         continue;
       }
       final firstChild = svg.children.length;
-      e.buildSvg(
+      final rendering = e.buildSvg(
         xml,
         document,
         page,
         e.localViewport(rect),
-        zoom: transform.size,
+        context,
       );
+      if (rendering is Future<void>) await rendering;
       final center = e.rect?.center;
       if (center != null && (e.rotation != 0 || e.shear != 0)) {
         final elementTransform = StringBuffer(

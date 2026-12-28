@@ -6,19 +6,17 @@ import 'package:material_leap/l10n/leap_localizations.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 class GeneralPackView extends StatelessWidget {
-  final NoteData value;
-  final ValueChanged<NoteData> onChanged;
+  final FileMetadata metadata;
+  final ValueChanged<FileMetadata Function(FileMetadata)> onChanged;
 
   const GeneralPackView({
     super.key,
-    required this.value,
+    required this.metadata,
     required this.onChanged,
   });
 
   @override
   Widget build(BuildContext context) {
-    final metadata = value.getMetadata();
-    if (metadata == null) return const SizedBox();
     final loc = AppLocalizations.of(context);
     InputDecoration decoration(String label, IconData icon) => InputDecoration(
       labelText: label,
@@ -41,24 +39,22 @@ class GeneralPackView extends StatelessWidget {
                     PhosphorIconsLight.textT,
                   ),
                   initialValue: metadata.name,
-                  onChanged: (name) => onChanged(
-                    value.setMetadata(metadata.copyWith(name: name)),
-                  ),
+                  onChanged: (name) =>
+                      onChanged((current) => current.copyWith(name: name)),
                 ),
                 const SizedBox(height: 16),
                 TextFormField(
                   decoration: decoration(loc.author, PhosphorIconsLight.user),
                   initialValue: metadata.author,
-                  onChanged: (author) => onChanged(
-                    value.setMetadata(metadata.copyWith(author: author)),
-                  ),
+                  onChanged: (author) =>
+                      onChanged((current) => current.copyWith(author: author)),
                 ),
                 const SizedBox(height: 16),
                 TextFormField(
                   decoration: decoration(loc.version, PhosphorIconsLight.info),
                   initialValue: metadata.version,
                   onChanged: (version) => onChanged(
-                    value.setMetadata(metadata.copyWith(version: version)),
+                    (current) => current.copyWith(version: version),
                   ),
                 ),
                 const SizedBox(height: 16),
@@ -71,9 +67,7 @@ class GeneralPackView extends StatelessWidget {
                   maxLines: 5,
                   initialValue: metadata.description,
                   onChanged: (description) => onChanged(
-                    value.setMetadata(
-                      metadata.copyWith(description: description),
-                    ),
+                    (current) => current.copyWith(description: description),
                   ),
                 ),
               ],

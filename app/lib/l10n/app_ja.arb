@@ -407,7 +407,7 @@
   "templates": "テンプレート",
   "untitled": "無題のタイトル",
   "createTemplate": "テンプレートを作成",
-  "createTemplateContent": "このドキュメントからテンプレートを作成してもよろしいですか？元のドキュメントが削除されます。",
+  "createTemplateContent": "このドキュメントからテンプレートを作成しますか？元のドキュメントはそのまま残ります。",
   "fileName": "ファイル名",
   "noteTitle": "ノートのタイトル",
   "fileNameHint": "ファイル名で使用できない文字はアンダースコアに置き換えられます。",

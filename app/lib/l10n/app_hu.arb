@@ -407,7 +407,7 @@
   "templates": "Sablonok",
   "untitled": "Névtelen",
   "createTemplate": "Sablon létrehozása",
-  "createTemplateContent": "Biztosan sablont szeretne létrehozni ebből a dokumentumból? Az eredeti dokumentum törlődik.",
+  "createTemplateContent": "Létrehoz egy sablont ebből a dokumentumból? Az eredeti dokumentum megmarad.",
   "fileName": "Fájlnév",
   "noteTitle": "Jegyzet címe",
   "fileNameHint": "A fájlnévben nem használható karakterek helyére aláhúzásjel kerül.",

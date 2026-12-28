@@ -28,9 +28,9 @@ NoteData archiveNoteDataMigrator(Archive archive, {String? password}) {
       noteData = _migrate(noteData, metadata);
     }
     metadata = noteData.getMetadata();
-    if (metadata != null && fileVersion <= kFileVersion) {
+    if (metadata != null && (metadata.fileVersion ?? 0) < kFileVersion) {
       noteData = noteData.setMetadata(
-        metadata.copyWith(fileVersion: kFileVersion, updatedAt: DateTime.now()),
+        metadata.copyWith(fileVersion: kFileVersion),
       );
     }
   }

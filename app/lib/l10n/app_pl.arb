@@ -407,7 +407,7 @@
   "templates": "Szablony",
   "untitled": "Bez tytułu",
   "createTemplate": "Utwórz szablon",
-  "createTemplateContent": "Czy na pewno chcesz utworzyć szablon z tego dokumentu? Oryginalny dokument zostanie usunięty.",
+  "createTemplateContent": "Utworzyć szablon z tego dokumentu? Oryginalny dokument zostanie zachowany.",
   "fileName": "Nazwa pliku",
   "noteTitle": "Tytuł notatki",
   "fileNameHint": "Znaki, które nie mogą być użyte w nazwach plików, są zastąpione podkreśleniami.",

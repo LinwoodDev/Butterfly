@@ -544,6 +544,37 @@ void main() {
       expect(settings.history, [const AssetLocation(path: '/note.bfly')]);
     });
 
+    test(
+      'deletion removes exact and nested references from the same storage only',
+      () async {
+        SharedPreferences.setMockInitialValues({});
+        final prefs = await SharedPreferences.getInstance();
+        final cubit = SettingsCubit(prefs);
+        addTearDown(cubit.close);
+        const folder = AssetLocation(path: '/Alpha');
+        const child = AssetLocation(path: '/Alpha/child.bfly');
+        const sibling = AssetLocation(path: '/AlphaNote.bfly');
+        const remote = AssetLocation(
+          path: '/Alpha/child.bfly',
+          remote: 'Other',
+        );
+        const absolute = AssetLocation(
+          path: '/Alpha/child.bfly',
+          absolute: true,
+        );
+        for (final entry in [child, sibling, remote, absolute]) {
+          await cubit.addRecentHistory(entry);
+        }
+        for (final entry in [folder, child, sibling]) {
+          await cubit.toggleStarred(entry);
+        }
+        await cubit.removeAssetReferences(const AssetLocation(path: 'Alpha'));
+        final restored = ButterflySettings.fromPrefs(prefs);
+        expect(restored.history, [absolute, remote, sibling]);
+        expect(restored.starred, [sibling.path]);
+      },
+    );
+
     test('updates recent history when a file moves', () async {
       SharedPreferences.setMockInitialValues({});
       final prefs = await SharedPreferences.getInstance();

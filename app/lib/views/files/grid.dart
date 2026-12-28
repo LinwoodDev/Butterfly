@@ -113,7 +113,13 @@ class FileEntityGridItem extends StatelessWidget {
                   ),
                   Align(
                     alignment: AlignmentDirectional.topEnd,
-                    child: actionButton,
+                    child: thumbnail == null
+                        ? actionButton
+                        : Material(
+                            color: colorScheme.surface,
+                            shape: const CircleBorder(),
+                            child: actionButton,
+                          ),
                   ),
                   if (remote is RemoteStorage)
                     Align(
@@ -158,12 +164,16 @@ class FileEntityGridItem extends StatelessWidget {
                                       color: colorScheme.outline,
                                     ),
                                     const SizedBox(width: 8),
-                                    Text(
-                                      modifiedText!,
-                                      style: TextTheme.of(context).bodySmall
-                                          ?.copyWith(
-                                            color: colorScheme.outline,
-                                          ),
+                                    Flexible(
+                                      child: Text(
+                                        modifiedText!,
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: TextTheme.of(context).bodySmall
+                                            ?.copyWith(
+                                              color: colorScheme.outline,
+                                            ),
+                                      ),
                                     ),
                                   ],
                                 ),
@@ -183,12 +193,16 @@ class FileEntityGridItem extends StatelessWidget {
                                       color: colorScheme.outline,
                                     ),
                                     const SizedBox(width: 8),
-                                    Text(
-                                      createdText!,
-                                      style: TextTheme.of(context).bodySmall
-                                          ?.copyWith(
-                                            color: colorScheme.outline,
-                                          ),
+                                    Flexible(
+                                      child: Text(
+                                        createdText!,
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: TextTheme.of(context).bodySmall
+                                            ?.copyWith(
+                                              color: colorScheme.outline,
+                                            ),
+                                      ),
                                     ),
                                   ],
                                 ),

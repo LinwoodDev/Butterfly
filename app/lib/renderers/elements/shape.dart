@@ -235,9 +235,9 @@ class ShapeRenderer extends Renderer<ShapeElement> {
     XmlDocument xml,
     NoteData document,
     DocumentPage page,
-    Rect viewportRect, {
-    double zoom = 1,
-  }) {
+    Rect viewportRect,
+    SvgRenderContext export,
+  ) {
     if (!rect.overlaps(viewportRect)) return;
     final svg = xml.getElement('svg');
     if (svg == null) return;

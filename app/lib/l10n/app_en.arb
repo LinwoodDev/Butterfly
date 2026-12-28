@@ -407,7 +407,7 @@
   "templates": "Templates",
   "untitled": "Untitled",
   "createTemplate": "Create template",
-  "createTemplateContent": "Do you really want to create a template from this document? The original document will get deleted.",
+  "createTemplateContent": "Create a template from this document? You’ll keep the original document.",
   "fileName": "File name",
   "noteTitle": "Note title",
   "fileNameHint": "Characters that cannot be used in file names are replaced with underscores.",

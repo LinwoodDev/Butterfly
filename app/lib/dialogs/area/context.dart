@@ -83,8 +83,9 @@ ContextMenuBuilder buildAreaContextMenu(
           builder: (context) => SelectPagesDialog(
             pages: state.data
                 .getPagesWithNames()
-                .where((e) => e.$2 != state.pageName)
+                .where((e) => e.$2 != areaPageName)
                 .toList(),
+            pageIndices: state.data.getPageIndices(),
           ),
         );
         if (selectedPages == null) return;

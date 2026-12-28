@@ -5,6 +5,43 @@ import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:image/image.dart' as img;
 
+Future<ByteData?> encodePng(
+  ui.Image image, {
+  Future<ByteData?> Function(ui.Image image)? imageToByteData,
+}) async {
+  final png =
+      await (imageToByteData?.call(image) ??
+          image.toByteData(format: ui.ImageByteFormat.png));
+  return png == null ? null : _cropOversizedPng(png, image);
+}
+
+ByteData _cropOversizedPng(ByteData png, ui.Image image) {
+  if (png.lengthInBytes < 24 ||
+      (png.getUint32(16) <= image.width && png.getUint32(20) <= image.height)) {
+    return png;
+  }
+
+  // Chromium can encode at the browser canvas size, leaving the requested
+  // image in the top-left corner.
+  final decoded = img.decodePng(Uint8List.sublistView(png));
+  if (decoded == null ||
+      decoded.width < image.width ||
+      decoded.height < image.height) {
+    return png;
+  }
+  return ByteData.sublistView(
+    img.encodePng(
+      img.copyCrop(
+        decoded,
+        x: 0,
+        y: 0,
+        width: image.width,
+        height: image.height,
+      ),
+    ),
+  );
+}
+
 img.Image Function(img.Image) updateImageBackground([
   img.ColorRgba8? background,
 ]) => (image) {

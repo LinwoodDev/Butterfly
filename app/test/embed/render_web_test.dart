@@ -12,6 +12,7 @@ import 'package:butterfly/cubits/settings.dart';
 import 'package:butterfly/cubits/transform.dart';
 import 'package:butterfly/embed/handler.dart';
 import 'package:butterfly/models/viewport.dart';
+import 'package:butterfly/services/asset.dart';
 import 'package:butterfly_api/butterfly_api.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -64,6 +65,9 @@ void main() {
     addTearDown(transform.close);
     addTearDown(renderer.close);
     state = _State();
+    final assets = AssetService();
+    addTearDown(assets.dispose);
+    when(() => state.assetService).thenReturn(assets);
     when(() => state.data).thenReturn(NoteData(Archive()));
     when(() => state.page).thenReturn(const DocumentPage());
     when(() => state.info).thenReturn(const DocumentInfo());

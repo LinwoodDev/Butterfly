@@ -56,9 +56,9 @@ class SvgRenderer extends Renderer<SvgElement> {
     XmlDocument xml,
     NoteData document,
     DocumentPage page,
-    Rect viewportRect, {
-    double zoom = 1,
-  }) {
+    Rect viewportRect,
+    SvgRenderContext export,
+  ) {
     final bounds = rect;
     if (!bounds.overlaps(viewportRect)) return;
     addSvgImage(

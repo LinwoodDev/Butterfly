@@ -407,7 +407,7 @@
   "templates": "Sjablonen",
   "untitled": "Naamloos",
   "createTemplate": "Sjabloon aanmaken",
-  "createTemplateContent": "Wilt u echt een template van dit document aanmaken? Het oorspronkelijke document zal worden verwijderd.",
+  "createTemplateContent": "Een sjabloon maken van dit document? Het oorspronkelijke document blijft behouden.",
   "fileName": "Bestandsnaam",
   "noteTitle": "Notitie titel",
   "fileNameHint": "Karakters die niet kunnen worden gebruikt in bestandsnamen worden vervangen door onderstrepingstekens.",

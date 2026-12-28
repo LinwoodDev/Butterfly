@@ -407,7 +407,7 @@
   "templates": "Šabloni",
   "untitled": "Bez naslova",
   "createTemplate": "Kreiraj šablon",
-  "createTemplateContent": "Da li zaista želite da kreirate šablon od ovog dokumenta? Originalni dokument će biti obrisan.",
+  "createTemplateContent": "Želite li da napravite šablon od ovog dokumenta? Originalni dokument će ostati sačuvan.",
   "fileName": "Naziv datoteke",
   "noteTitle": "Naslov beleške",
   "fileNameHint": "Nedozvoljeni znakovi u nazivu datoteke zamenjuju se donjim crtama.",

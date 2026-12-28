@@ -44,16 +44,16 @@ class TextureRenderer extends Renderer<TextureElement> {
     XmlDocument xml,
     NoteData document,
     DocumentPage page,
-    Rect viewportRect, {
-    double zoom = 1,
-  }) {
+    Rect viewportRect,
+    SvgRenderContext export,
+  ) {
     final bounds = rect;
     final visible = bounds.intersect(viewportRect);
     if (visible.isEmpty) return;
     drawSurfaceTextureOnSvg(
       element.texture,
       xml,
-      zoom,
+      export.transform.size,
       visible.topLeft - bounds.topLeft,
       visible.size,
       visible.topLeft,

@@ -281,9 +281,9 @@ abstract class GenericTextRenderer<T extends LabelElement> extends Renderer<T> {
     XmlDocument xml,
     NoteData document,
     DocumentPage page,
-    Rect viewportRect, {
-    double zoom = 1,
-  }) {
+    Rect viewportRect,
+    SvgRenderContext export,
+  ) {
     final svg = xml.getElement('svg');
     final painter = _tp;
     if (!rect.overlaps(viewportRect) || svg == null || painter?.text == null) {

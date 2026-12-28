@@ -36,6 +36,53 @@ void main() {
     );
   });
 
+  testWidgets(
+    'desktop settings keeps focus when the first search result appears',
+    (tester) async {
+      await tester.binding.setSurfaceSize(const Size(1024, 900));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      FlutterSecureStorage.setMockInitialValues({});
+      SharedPreferences.setMockInitialValues({});
+      PackageInfo.setMockInitialValues(
+        appName: 'Butterfly',
+        packageName: 'butterfly',
+        version: '2.6.0',
+        buildNumber: '212',
+        buildSignature: '',
+      );
+      final cubit = SettingsCubit(await SharedPreferences.getInstance());
+      addTearDown(cubit.close);
+      await tester.pumpWidget(
+        BlocProvider.value(
+          value: cubit,
+          child: MaterialApp(
+            localizationsDelegates: const [
+              ...AppLocalizations.localizationsDelegates,
+              LeapLocalizations.delegate,
+            ],
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: const Scaffold(body: SettingsPage(inView: true)),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final search = find.descendant(
+        of: find.byType(SearchBar),
+        matching: find.byType(EditableText),
+      );
+      await tester.enterText(search, 'a');
+      await tester.pumpAndSettle();
+      expect(tester.widget<EditableText>(search).focusNode.hasFocus, isTrue);
+      tester.testTextInput.enterText('autosave');
+      await tester.pumpAndSettle();
+      expect(tester.widget<EditableText>(search).controller.text, 'autosave');
+      await tester.tap(find.text('Autosave').first);
+      await tester.pumpAndSettle();
+      expect(find.text('Behaviors'), findsWidgets);
+      expect(tester.widget<EditableText>(search).controller.text, isEmpty);
+    },
+  );
+
   testWidgets('General copies the same details shown before reporting', (
     tester,
   ) async {
