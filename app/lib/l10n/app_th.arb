@@ -407,7 +407,7 @@
   "templates": "แม่แบบ",
   "untitled": "ไม่มีชื่อ",
   "createTemplate": "สร้างแม่แบบ",
-  "createTemplateContent": "คุณต้องการสร้างแม่แบบจากเอกสารนี้จริงๆ หรือไม่ เอกสารต้นฉบับจะถูกลบ",
+  "createTemplateContent": "Create a template from this document? You’ll keep the original document.",
   "fileName": "ชื่อไฟล์",
   "noteTitle": "ชื่อบันทึก",
   "fileNameHint": "อักขระที่ใช้ในชื่อไฟล์ไม่ได้จะแทนที่ด้วยขีดล่าง",
