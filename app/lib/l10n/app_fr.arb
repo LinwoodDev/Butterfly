@@ -407,7 +407,7 @@
   "templates": "Modèles",
   "untitled": "Sans titre",
   "createTemplate": "Créer un modèle",
-  "createTemplateContent": "Voulez-vous vraiment créer un modèle à partir de ce document ? Le document original sera supprimé.",
+  "createTemplateContent": "Create a template from this document? You’ll keep the original document.",
   "fileName": "Nom du fichier",
   "noteTitle": "Titre de la note",
   "fileNameHint": "Les caractères qui ne peuvent pas être utilisés dans les noms de fichiers sont remplacés par des tirets bas.",
