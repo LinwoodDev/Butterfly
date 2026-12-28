@@ -407,7 +407,7 @@
   "templates": "템플릿",
   "untitled": "제목 없음",
   "createTemplate": "템플릿 만들기",
-  "createTemplateContent": "이 문서로 템플릿을 만드시겠습니까? 원본 문서는 삭제됩니다.",
+  "createTemplateContent": "Create a template from this document? You’ll keep the original document.",
   "fileName": "파일 이름",
   "noteTitle": "노트 제목",
   "fileNameHint": "파일 이름에 쓸 수 없는 문자는 밑줄로 바뀝니다.",
