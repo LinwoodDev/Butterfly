@@ -407,7 +407,7 @@
   "templates": "Plantilles",
   "untitled": "Sense títol",
   "createTemplate": "Crea una plantilla",
-  "createTemplateContent": "Realment vols crear una plantilla d'aquest document? El document original s'eliminarà.",
+  "createTemplateContent": "Create a template from this document? You’ll keep the original document.",
   "fileName": "Nom del fitxer",
   "noteTitle": "Títol de la nota",
   "fileNameHint": "Els caràcters no permesos en noms de fitxer se substitueixen per guions baixos.",
