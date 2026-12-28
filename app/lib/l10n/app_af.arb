@@ -407,7 +407,7 @@
   "templates": "Sjablone",
   "untitled": "Naamloos",
   "createTemplate": "Skep sjabloon",
-  "createTemplateContent": "Wil jy regtig 'n sjabloon van hierdie dokument skep? Die oorspronklike dokument sal geskrap word.",
+  "createTemplateContent": "Create a template from this document? You’ll keep the original document.",
   "fileName": "Lêernaam",
   "noteTitle": "Notatitel",
   "fileNameHint": "Ongeldige karakters in lêername word met onderstrepe vervang.",
