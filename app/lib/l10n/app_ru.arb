@@ -407,7 +407,7 @@
   "templates": "Шаблоны",
   "untitled": "Без названия",
   "createTemplate": "Создать шаблон",
-  "createTemplateContent": "Вы действительно хотите создать шаблон из этого документа? Оригинальный документ будет удален.",
+  "createTemplateContent": "Create a template from this document? You’ll keep the original document.",
   "fileName": "Имя файла",
   "noteTitle": "Заголовок заметки",
   "fileNameHint": "Символы, которые не могут быть использованы в именах файлов, заменяются знаком подчеркивания.",
