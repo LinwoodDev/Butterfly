@@ -206,7 +206,9 @@ sendToButterfly('setData', null);
 > `getViewState` 方法會傳回目前的相機檢視狀態。
 
 無參數。傳回值: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
-`x` 和 `y` 是檢視範圍原點在文件中的座標，`zoom` 是介於 `0.1` 和 `10` 之間的縮放比例，`rotation` 以弧度表示。
+`x` and `y` are document coordinates of the view origin and `rotation` is in radians.
+The `zoom` scale ranges from `0.1` to `10` by default, or from `1e-8` to `1e12`
+when the Infinite Zoom experiment is enabled.
 
 ### setViewState
 
@@ -214,7 +216,7 @@ sendToButterfly('setData', null);
 
 參數:
 
-- `viewState`（型別 `Object`）：`{ x, y, zoom, rotation }`。所有欄位皆為必填，且必須是有限數值。縮放比例必須介於 `0.1` 和 `10` 之間。
+- `viewState`（型別 `Object`）：`{ x, y, zoom, rotation }`。所有欄位皆為必填，且必須是有限數值。 Both `setViewState` and `setData` require `zoom` to fall within the active range described under [getViewState](#getviewstate).
 
 ### getThumbnail
 
