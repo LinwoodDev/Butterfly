@@ -206,7 +206,9 @@ sendToButterfly('setData', null);
 > `getViewState` メソッドは現在のカメラの表示状態を返します。
 
 パラメータはありません。戻り値: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
-`x` と `y` は表示原点のドキュメント座標、`zoom` は `0.1` から `10` の範囲の倍率、`rotation` はラジアン単位の回転角度です。
+`x` and `y` are document coordinates of the view origin and `rotation` is in radians.
+The `zoom` scale ranges from `0.1` to `10` by default, or from `1e-8` to `1e12`
+when the Infinite Zoom experiment is enabled.
 
 ### setViewState
 
@@ -214,7 +216,7 @@ sendToButterfly('setData', null);
 
 パラメータ:
 
-- `viewState`（型は `Object`）の値は `{ x, y, zoom, rotation }` です。すべてのフィールドが必須で、有限の数値を指定する必要があります。ズーム倍率には `0.1` 以上 `10` 以下の値を指定します。
+- `viewState`（型は `Object`）の値は `{ x, y, zoom, rotation }` です。すべてのフィールドが必須で、有限の数値を指定する必要があります。 Both `setViewState` and `setData` require `zoom` to fall within the active range described under [getViewState](#getviewstate).
 
 ### getThumbnail
 
