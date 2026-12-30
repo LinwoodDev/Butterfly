@@ -212,7 +212,9 @@ Trả về: `List<int>`
 
 Không có tham số.
 Trả về: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
-`x` và `y` là tọa độ gốc khung nhìn trong tài liệu, `zoom` là tỉ lệ từ `0.1` đến `10`, còn `rotation` tính bằng radian.
+`x` and `y` are document coordinates of the view origin and `rotation` is in radians.
+The `zoom` scale ranges from `0.1` to `10` by default, or from `1e-8` to `1e12`
+when the Infinite Zoom experiment is enabled.
 
 ### setViewState
 
@@ -220,7 +222,7 @@ Trả về: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
 
 Tham số:
 
-- `viewState` (kiểu `Object`) có cấu trúc `{ x, y, zoom, rotation }`. Mọi trường đều bắt buộc và phải là số hữu hạn. Mức thu phóng phải nằm trong khoảng từ `0.1` đến `10`.
+- `viewState` (kiểu `Object`) có cấu trúc `{ x, y, zoom, rotation }`. Mọi trường đều bắt buộc và phải là số hữu hạn. Both `setViewState` and `setData` require `zoom` to fall within the active range described under [getViewState](#getviewstate).
 
 ### getThumbnail
 
