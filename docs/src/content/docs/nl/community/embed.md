@@ -210,7 +210,9 @@ Retourneert: `List<int>`
 
 Geen parameters.
 Retourneert: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
-`x` en `y` zijn de documentcoördinaten van de weergaveoorsprong. `zoom` is een schaal tussen `0.1` en `10`. `rotation` is in radialen.
+`x` and `y` are document coordinates of the view origin and `rotation` is in radians.
+The `zoom` scale ranges from `0.1` to `10` by default, or from `1e-8` to `1e12`
+when the Infinite Zoom experiment is enabled.
 
 ### setViewState
 
@@ -218,7 +220,7 @@ Retourneert: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
 
 Parameters:
 
-- `viewState` (type `Object`): `{ x, y, zoom, rotation }`. Alle velden zijn verplicht en moeten eindige getallen bevatten. Het zoomniveau moet tussen `0.1` en `10` liggen.
+- `viewState` (type `Object`): `{ x, y, zoom, rotation }`. Alle velden zijn verplicht en moeten eindige getallen bevatten. Both `setViewState` and `setData` require `zoom` to fall within the active range described under [getViewState](#getviewstate).
 
 ### getThumbnail
 
