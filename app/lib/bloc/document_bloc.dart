@@ -133,27 +133,34 @@ String getInitialArea(DocumentPage? page) {
   return page?.areas.firstWhereOrNull((e) => e.isInitial)?.name ?? '';
 }
 
-NoteData _removeUnusedAssets(
-  NoteData data,
-  DocumentPage newPage,
-  DocumentInfo info,
-  AssetService assetService,
+DocumentLoadSuccess _removeUnusedAssets(
+  DocumentLoadSuccess updated,
   Iterable<String> sources,
 ) {
-  final toolSources = info.tools.expand((tool) => tool.sources).toSet();
-  final unusedAssets = <String>{};
-  for (final source in sources) {
-    final uri = Uri.tryParse(source);
-    if (uri?.scheme == '' &&
-        !newPage.usesSource(source) &&
-        !toolSources.contains(source)) {
-      unusedAssets.add(source);
-    }
+  final unusedAssets = sources
+      .where((source) => Uri.tryParse(source)?.scheme == '')
+      .toSet();
+  if (unusedAssets.isEmpty) return updated;
+  unusedAssets.removeAll(updated.info.tools.expand((tool) => tool.sources));
+  unusedAssets.removeAll(updated.page.sources);
+  if (unusedAssets.isEmpty) return updated;
+
+  // The edited page in the archive may be stale. Other pages can still
+  // reference the same bytes, including in their backgrounds and paints.
+  // Read the archive entries directly to avoid resolving and sorting the
+  // entire list of page names for each page.
+  for (final name in updated.data.getAssets('$kPagesArchiveDirectory/')) {
+    if (name == '${updated.pageName}.json') continue;
+    final bytes = updated.data.getAsset('$kPagesArchiveDirectory/$name');
+    final page = bytes == null ? null : _decodePage(bytes);
+    if (page == null) return updated;
+    unusedAssets.removeAll(page.sources);
+    if (unusedAssets.isEmpty) return updated;
   }
   for (final source in unusedAssets) {
-    assetService.invalidate(source);
+    updated.assetService.invalidate(source);
   }
-  return unusedAssets.isEmpty ? data : data.removeAssets(unusedAssets.toList());
+  return updated.copyWith(data: updated.data.removeAssets(unusedAssets));
 }
 
 Area _createDuplicatedArea(Area area, List<Area> existingAreas) {
@@ -595,11 +602,8 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
             : layer,
       );
 
-      data = _removeUnusedAssets(
-        data,
-        newPage,
-        current.info,
-        current.assetService,
+      final updated = _removeUnusedAssets(
+        current.copyWith(page: newPage, data: data),
         elements.keys.expand((id) => originals[id]!.sources),
       );
 
@@ -611,7 +615,7 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
       }
       return _savePageState(
         emit,
-        state: current.copyWith(page: newPage, data: data),
+        state: updated,
         rendererReplacements: replacedRenderers,
         resetAllLayers: replacedRenderers.keys.any(
           (renderer) => renderer.layer != current.currentLayer,
@@ -777,18 +781,15 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
       for (final renderer in removedRenderers) {
         renderer.dispose();
       }
-      final data = _removeUnusedAssets(
-        current.data,
-        newPage,
-        current.info,
-        current.assetService,
+      final updated = _removeUnusedAssets(
+        current.copyWith(page: newPage),
         current.page.content
             .where((element) => event.elements.contains(element.id))
             .expand((element) => element.sources),
       );
       return _savePageState(
         emit,
-        state: current.copyWith(page: newPage, data: data),
+        state: updated,
         replacedElements:
             (isOffscreen
                     ? <Renderer<PadElement>>[]
@@ -936,23 +937,13 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
       final tools = current.info.tools
           .where((element) => !event.tools.contains(element.id))
           .toList();
-      final data = _removeUnusedAssets(
-        current.data,
-        current.page,
-        current.info.copyWith(tools: tools),
-        current.assetService,
+      final updated = _removeUnusedAssets(
+        current.copyWith(info: current.info.copyWith(tools: tools)),
         current.info.tools
             .where((element) => event.tools.contains(element.id))
             .expand((tool) => tool.sources),
       );
-      _saveState(
-        emit,
-        state: current.copyWith(
-          data: data,
-          info: current.info.copyWith(tools: tools),
-        ),
-        updateIndex: true,
-      );
+      _saveState(emit, state: updated, updateIndex: true);
     });
     on<ToolsReplaced>((event, emit) async {
       final current = state;
@@ -1013,11 +1004,8 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
           ? []
           : event.backgrounds.map(Renderer.fromInstance).toList();
       final newPage = current.page.copyWith(backgrounds: event.backgrounds);
-      final data = _removeUnusedAssets(
-        current.data,
-        newPage,
-        current.info,
-        current.assetService,
+      final updated = _removeUnusedAssets(
+        current.copyWith(page: newPage),
         current.page.backgrounds.expand((background) => background.sources),
       );
       if (!isOffscreen) {
@@ -1030,11 +1018,7 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
           bg.dispose();
         }
       }
-      _savePageState(
-        emit,
-        state: current.copyWith(page: newPage, data: data),
-        backgrounds: backgrounds,
-      );
+      _savePageState(emit, state: updated, backgrounds: backgrounds);
     });
     on<WaypointCreated>((event, emit) {
       final current = _getPageState(event.pageName);

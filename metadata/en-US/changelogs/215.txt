@@ -1,5 +1,6 @@
 Changes since 2.6.6-rc.0:
 * SVG exports now embed only the visible parts of PDF pages. Re-export affected SVGs before sharing.
+* Keep images and PDFs used on other pages when deleting a copy
 * Fix missing or reordered drawings after layer changes and shifting strokes when erasing
 * Fix Select All for hidden layers, locked content and web text fields
 * Prevent lost pack edits and accidental waypoint overwrites

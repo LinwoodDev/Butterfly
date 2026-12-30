@@ -20,6 +20,7 @@ import 'package:butterfly_api/butterfly_text.dart' as text;
 import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:image/image.dart' as img;
 import 'package:lw_file_system/lw_file_system.dart';
 import 'package:material_leap/material_leap.dart';
 import 'package:mocktail/mocktail.dart';
@@ -2118,6 +2119,102 @@ void main() {
       expect(editorController.saveCubit.state.saved, saved);
     },
   );
+
+  Future<DocumentLoadSuccess> send(DocumentEvent event) async {
+    final change = bloc.stream.first;
+    bloc.add(event);
+    final state = await change;
+    await _settleBlocEvents();
+    return state as DocumentLoadSuccess;
+  }
+
+  test(
+    'deleting a duplicate image preserves the original across save and reopen',
+    () async {
+      await bloc.load();
+      final png = img.encodePng(img.Image(width: 16, height: 16));
+      final original = await send(
+        ElementsCreated([
+          ImageElement(
+            id: 'photo',
+            source: Uri.dataFromBytes(png, mimeType: 'image/png').toString(),
+            width: 16,
+            height: 16,
+          ),
+        ]),
+      );
+      final source = original.page.content.single.sources.single;
+      final copy = await send(
+        PagesAdded([
+          PageAddedDetails(page: original.page, name: 'Page 2', index: 2),
+        ]),
+      );
+      expect(copy.pageName, isNot(original.pageName));
+      expect(copy.page.content.single.sources.single, source);
+      final edited = await send(const ElementsRemoved(['photo']));
+      final reopened = NoteData.fromData(await edited.saveBytes());
+      expect(reopened.getPage(copy.pageName)!.content, isEmpty);
+      expect(reopened.getPage(original.pageName)!.content.single.sources, [
+        source,
+      ]);
+      expect(reopened.getAsset(source), png);
+
+      final cleared = await send(
+        ElementsRemoved(['photo'], pageName: original.pageName),
+      );
+      expect(cleared.data.getAsset(source), isNull);
+    },
+  );
+
+  test('deleting one PDF page keeps the bytes used by another page', () async {
+    final first = bloc.state.data!.getPages(true).first;
+    final bytes = Uint8List.fromList([1, 2, 3]);
+    final imported = await send(
+      ElementsCreated([
+        PdfElement(
+          id: 'first',
+          source: Uri.dataFromBytes(
+            bytes,
+            mimeType: 'application/pdf',
+          ).toString(),
+          page: 0,
+          width: 100,
+          height: 100,
+        ),
+      ], pageName: first),
+    );
+    final pdf = imported.data.getPage(first)!.content.single as PdfElement;
+    await send(ElementsCreated([pdf.copyWith(id: 'second', page: 1)]));
+    final edited = await send(const ElementsRemoved(['second']));
+    final reopened = NoteData.fromData(await edited.saveBytes());
+    expect(reopened.getPage(first)!.content.single.sources, [pdf.source]);
+    expect(reopened.getAsset(pdf.source), bytes);
+  });
+
+  test('an offscreen background protects its image until removed', () async {
+    final png = img.encodePng(img.Image(width: 8, height: 8));
+    final original = await send(
+      ElementsCreated([
+        ImageElement(
+          id: 'photo',
+          source: Uri.dataFromBytes(png, mimeType: 'image/png').toString(),
+          width: 8,
+          height: 8,
+        ),
+      ]),
+    );
+    final source = original.page.content.single.sources.single;
+    final first = original.data.getPages(true).first;
+    await send(
+      DocumentBackgroundsChanged([
+        Background.image(source: source, width: 8, height: 8),
+      ], pageName: first),
+    );
+    final edited = await send(const ElementsRemoved(['photo']));
+    expect(edited.data.getAsset(source), png);
+    final cleared = await send(DocumentBackgroundsChanged([], pageName: first));
+    expect(cleared.data.getAsset(source), isNull);
+  });
 
   test('page navigation keeps the shared asset service alive', () async {
     final state = bloc.state as DocumentLoadSuccess;
