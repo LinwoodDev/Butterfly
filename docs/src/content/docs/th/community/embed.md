@@ -212,7 +212,9 @@ sendToButterfly('setData', null);
 
 ไม่มีพารามิเตอร์
 ค่าที่ส่งกลับ: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
-`x` และ `y` คือพิกัดของจุดกำเนิดมุมมองในเอกสาร `zoom` คืออัตราขยายระหว่าง `0.1` ถึง `10` และ `rotation` มีหน่วยเป็นเรเดียน
+`x` and `y` are document coordinates of the view origin and `rotation` is in radians.
+The `zoom` scale ranges from `0.1` to `10` by default, or from `1e-8` to `1e12`
+when the Infinite Zoom experiment is enabled.
 
 ### setViewState
 
@@ -220,7 +222,7 @@ sendToButterfly('setData', null);
 
 พารามิเตอร์:
 
-- `viewState` (ชนิด `Object`) คือ `{ x, y, zoom, rotation }` ต้องระบุทุกฟิลด์เป็นจำนวนจำกัด ระดับการซูมต้องอยู่ระหว่าง `0.1` ถึง `10`
+- `viewState` (ชนิด `Object`) คือ `{ x, y, zoom, rotation }` ต้องระบุทุกฟิลด์เป็นจำนวนจำกัด Both `setViewState` and `setData` require `zoom` to fall within the active range described under [getViewState](#getviewstate).
 
 ### getThumbnail
 
