@@ -18,6 +18,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:butterfly/src/generated/i18n/app_localizations.dart';
 import 'package:lw_file_system/lw_file_system.dart';
+import 'package:lw_sysapi/lw_sysapi.dart' show SelectedFile;
 import 'package:material_leap/material_leap.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:rxdart/rxdart.dart';
@@ -311,6 +312,56 @@ class FilesViewState extends State<FilesView> {
       }
     }
     _updateAsset(file.location, file);
+  }
+
+  Future<void> importSelectedFiles(List<SelectedFile> files) async {
+    if (files.isEmpty) return;
+    final directory = _locationController.text;
+    final documents = _documentSystem;
+    final service = ImportService(
+      context,
+      storage: _remote,
+      path: directory,
+      useDefaultStorage: false,
+    );
+    final template = await _templateSystem.getDefaultFile(
+      _settingsCubit.state.defaultTemplate,
+    );
+    for (final file in files) {
+      final (data, extension, name) = await readImportFile(file);
+      if (!mounted) return;
+      final result = await service.load(
+        data: data,
+        // See https://github.com/LinwoodDev/Butterfly/issues/839
+        type: extension == 'bin' ? '' : extension,
+        document:
+            template?.createDocument(name: name) ??
+            DocumentDefaults.createDocument(name: name),
+        preserveEncrypted: true,
+      );
+      if (result == null) continue;
+      final noteFile = result.file;
+      final note = noteFile == null ? await result.export() : null;
+      var docName = note?.name ?? noteFile?.display()?.name;
+      if (docName == null || docName.trim().isEmpty) docName = name;
+      final bytes = noteFile == null
+          ? note!.exportAsStream()
+          : Stream.value(noteFile.data);
+      final newFile = await documents.createFileStreamWithName(
+        bytes,
+        directory: directory,
+        name: docName.trim().isEmpty ? null : sanitizeExportFileName(docName),
+        suffix: '.bfly',
+      );
+      if (files.length == 1 && mounted) {
+        await _onFileTap(newFile);
+        return;
+      }
+    }
+
+    // Archive imports write their own files and return no single note to open.
+    // Refresh the directory once after the whole batch has finished.
+    reloadFileSystem();
   }
 
   void _setRemote(ExternalStorage? remote) {
@@ -851,75 +902,7 @@ class FilesViewState extends State<FilesView> {
                         ),
                         onPressed: () async {
                           final files = await pickImportFiles();
-                          if (files.isEmpty) return;
-
-                          final defaultTemplate =
-                              _settingsCubit.state.defaultTemplate;
-                          final templateFile = await _templateSystem
-                              .getDefaultFile(defaultTemplate);
-
-                          for (final file in files) {
-                            final (result, extension, nameWithoutExtension) =
-                                await readImportFile(file);
-                            var fileExtension = extension;
-
-                            if (fileExtension == 'bin') {
-                              // see https://github.com/LinwoodDev/Butterfly/issues/839
-                              fileExtension = '';
-                            }
-
-                            final importService = ImportService(
-                              context,
-                              storage: _remote,
-                              path: _locationController.text,
-                              useDefaultStorage: false,
-                            );
-                            final importResult = await importService.load(
-                              data: result,
-                              type: fileExtension,
-                              document:
-                                  templateFile?.createDocument(
-                                    name: nameWithoutExtension,
-                                  ) ??
-                                  DocumentDefaults.createDocument(
-                                    name: nameWithoutExtension,
-                                  ),
-                              preserveEncrypted: true,
-                            );
-                            if (importResult == null) {
-                              continue;
-                            }
-                            final noteFile = importResult.file;
-                            final note = noteFile == null
-                                ? await importResult.export()
-                                : null;
-
-                            var docName =
-                                note?.name ?? noteFile?.display()?.name;
-                            if (docName == null || docName.trim().isEmpty) {
-                              docName = nameWithoutExtension;
-                            }
-                            if (docName.trim().isEmpty) {
-                              docName = null;
-                            } else {
-                              docName = sanitizeExportFileName(docName);
-                            }
-
-                            final bytes = noteFile == null
-                                ? note!.exportAsStream()
-                                : Stream.value(noteFile.data);
-                            final newFile = await _documentSystem
-                                .createFileStreamWithName(
-                                  bytes,
-                                  directory: _locationController.text,
-                                  name: docName,
-                                  suffix: '.bfly',
-                                );
-
-                            if (files.length == 1 && context.mounted) {
-                              _onFileTap(newFile);
-                            }
-                          }
+                          if (mounted) await importSelectedFiles(files);
                         },
                         child: Text(AppLocalizations.of(context).import),
                       ),

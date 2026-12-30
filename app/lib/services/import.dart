@@ -248,7 +248,7 @@ class ImportResult {
         bloc: bloc,
         temporaryState: .removeAfterRelease,
       );
-    } else {
+    } else if (elements.isNotEmpty || areas.isNotEmpty) {
       var placedElements = elements;
       var placedAreas = areas;
       if (position != null &&
@@ -306,6 +306,11 @@ class ImportResult {
           ),
         );
     }
+    // PagesAdded takes a document snapshot before loading page assets. Include
+    // the selected packs in that snapshot so the completed import keeps them.
+    for (final pack in packs) {
+      bloc?.add(PackAdded(pack));
+    }
     if (pages.isNotEmpty) {
       bloc?.add(
         PagesAdded(
@@ -314,9 +319,6 @@ class ImportResult {
               .toList(),
         ),
       );
-    }
-    for (final pack in packs) {
-      bloc?.add(PackAdded(pack));
     }
     for (final preset in exportPresets) {
       bloc?.add(ExportPresetCreated(preset.name, preset.areas));
@@ -652,16 +654,47 @@ class ImportService(
     NoteData? document,
     bool advanced = true,
   }) async {
-    var pages = data.getPages();
-    var packs = data.getBundledPacks().toList();
     if (advanced) {
+      final pages = data.getPagesWithNames();
+      final packs = data.getBundledPacks().toList();
       final callback = await showDialog<NoteDialogCallback>(
         context: context,
         builder: (context) => NoteImportDialog(pages: pages, packs: packs),
       );
       if (callback == null) return null;
-      pages = callback.pages;
-      packs = callback.packs;
+      final omitted = [
+        for (final (_, id) in pages)
+          if (!callback.pageIds.contains(id)) id,
+      ];
+      final excluded = <String>{
+        for (final id in omitted) '$kPagesArchiveDirectory/$id.json',
+        for (final pack in packs)
+          if (!callback.packs.contains(pack))
+            '$kPacksArchiveDirectory/$pack.bfly',
+      };
+      if (omitted.isNotEmpty) {
+        // A preview or an image used only on an omitted page must not be
+        // copied into the destination along with the selected pages.
+        excluded.add(kThumbnailArchiveFile);
+        final assets = data.getValidAssets().toSet();
+        if (assets.isNotEmpty) {
+          // Keep unrelated files stored in the document's asset library.
+          assets.retainAll(
+            omitted.expand(
+              (id) => data.getPage(id)?.sources ?? const <String>{},
+            ),
+          );
+          for (final id in callback.pageIds) {
+            final page = data.getPage(id);
+            if (page != null) assets.removeAll(page.sources);
+          }
+          for (final tool in data.getInfo()?.tools ?? const <Tool>[]) {
+            assets.removeAll(tool.sources);
+          }
+          excluded.addAll(assets);
+        }
+      }
+      if (excluded.isNotEmpty) data = data.removeAssets(excluded);
     }
     return ImportResult.ready(service: this, document: data);
   }

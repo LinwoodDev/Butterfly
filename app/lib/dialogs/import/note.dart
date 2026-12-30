@@ -5,13 +5,14 @@ import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 @immutable
 class NoteDialogCallback {
-  final List<String> pages, packs;
+  final Set<String> pageIds, packs;
 
-  const NoteDialogCallback(this.pages, this.packs);
+  const NoteDialogCallback(this.pageIds, this.packs);
 }
 
 class NoteImportDialog extends StatefulWidget {
-  final List<String> pages, packs;
+  final List<(String name, String id)> pages;
+  final List<String> packs;
   const NoteImportDialog({super.key, required this.pages, required this.packs});
 
   @override
@@ -19,14 +20,8 @@ class NoteImportDialog extends StatefulWidget {
 }
 
 class _NoteImportDialogState extends State<NoteImportDialog> {
-  late final List<String> _selectedPages;
-  final List<String> _selectedPacks = const [];
-
-  @override
-  void initState() {
-    super.initState();
-    _selectedPages = widget.pages.toList();
-  }
+  late final _selectedPages = widget.pages.map((page) => page.$2).toSet();
+  final _selectedPacks = <String>{};
 
   @override
   Widget build(BuildContext context) {
@@ -57,19 +52,19 @@ class _NoteImportDialogState extends State<NoteImportDialog> {
                     ListView.builder(
                       itemCount: widget.pages.length,
                       itemBuilder: (context, index) {
-                        var page = widget.pages[index];
+                        final (name, id) = widget.pages[index];
                         return CheckboxListTile(
-                          value: _selectedPages.contains(page),
+                          value: _selectedPages.contains(id),
                           onChanged: (value) {
                             setState(() {
                               if (value == true) {
-                                _selectedPages.add(page);
+                                _selectedPages.add(id);
                               } else {
-                                _selectedPages.remove(page);
+                                _selectedPages.remove(id);
                               }
                             });
                           },
-                          title: Text(page),
+                          title: Text(name),
                         );
                       },
                     ),

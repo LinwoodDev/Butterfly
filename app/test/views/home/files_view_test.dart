@@ -11,6 +11,7 @@ import 'package:butterfly/views/files/view.dart';
 import 'package:butterfly_api/butterfly_api.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lw_file_system/lw_file_system.dart';
+import 'package:lw_sysapi/lw_sysapi.dart' show SelectedFile;
 import 'package:material_ui/material_ui.dart';
 import 'package:material_leap/material_leap.dart';
 import 'package:mocktail/mocktail.dart';
@@ -187,6 +188,57 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+  }
+
+  for (final zip in [false, true]) {
+    testWidgets(
+      'refreshes once after importing ${zip ? 'a ZIP' : 'multiple files'}',
+      (tester) async {
+        final templates = _MockTemplateSystem();
+        fileSystem.templates = templates;
+        when(() => templates.initialize()).thenAnswer((_) async {});
+        when(() => templates.getFiles()).thenAnswer((_) async => []);
+        when(() => templates.getDefaultFile(any()))
+            .thenAnswer((_) async => null);
+        await pumpFiles(tester);
+        final archive = Archive();
+        final files = <SelectedFile>[];
+        for (final name in ['Gamma', 'Delta']) {
+          final bytes = DocumentDefaults.createDocument(name: name)
+              .exportAsBytes();
+          final path = '$name.bfly';
+          archive.addFile(ArchiveFile.bytes(path, bytes));
+          files.add(SelectedFile(name: path, read: () async => bytes));
+        }
+        final importing = viewKey.currentState!.importSelectedFiles(
+          zip
+              ? [
+                  SelectedFile(
+                    name: 'notes.zip',
+                    read: () async =>
+                        ZipEncoder(password: 'secret').encodeBytes(archive),
+                  ),
+                ]
+              : files,
+        );
+        if (zip) {
+          await tester.pumpAndSettle();
+          await tester.enterText(
+            find.descendant(
+              of: find.byType(NameDialog),
+              matching: find.byType(EditableText),
+            ),
+            'secret',
+          );
+          await tester.tap(find.text('Open'));
+        }
+        await tester.pumpAndSettle();
+        await importing;
+        expect(fileSystem.documents.directoryFetches, 2);
+        expect(item('Gamma'), findsOneWidget);
+        expect(item('Delta'), findsOneWidget);
+      },
+    );
   }
 
   for (final grid in [false, true]) {

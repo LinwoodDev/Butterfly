@@ -4,6 +4,7 @@ Changes since 2.6.6-rc.0:
 * Fix missing or reordered strokes across layers ([#1376](https://github.com/LinwoodDev/Butterfly/issues/1376)) and shifting strokes when erasing
 * Exclude hidden layers from exports and previews. Apply area actions to the correct page.
 * Prevent freezes with dotted lines and the ruler. Fix grid spacing and zoom in embedded views.
+* Import only selected pages and packs and refresh the file list after batch imports
 * Fix Select All for hidden layers, locked content and web text fields
 * Prevent lost pack edits and accidental waypoint overwrites
 * Fix ambiguous page ranges, new page locations, nested area selection, search and file history

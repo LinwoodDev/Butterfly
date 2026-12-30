@@ -2,9 +2,14 @@ import 'dart:convert';
 import 'dart:math';
 
 import 'package:archive/archive.dart';
+import 'package:butterfly/bloc/document_bloc.dart';
+import 'package:butterfly/cubits/editor_controller.dart';
+import 'package:butterfly/cubits/settings.dart';
+import 'package:butterfly/cubits/transform.dart';
 import 'package:butterfly/helpers/element.dart';
-import 'package:butterfly/services/import.dart';
 import 'package:butterfly/models/defaults.dart';
+import 'package:butterfly/models/viewport.dart';
+import 'package:butterfly/services/import.dart';
 import 'package:butterfly_api/butterfly_api.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image/image.dart' as img;
@@ -21,6 +26,120 @@ import '../helpers/mocks.dart';
 class _Clipboard extends Mock implements ClipboardManager {}
 
 void main() {
+  testWidgets(
+    'advanced import preserves the selected pages, packs and their assets',
+    (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const Scaffold(),
+        ),
+      );
+      var source = DocumentDefaults.createDocument(createDefaultPage: false);
+      String addImage(int width) {
+        final png = img.encodePng(img.Image(width: width, height: 1));
+        final (updated, path) = source.importImage(png, 'png');
+        source = updated;
+        return path;
+      }
+
+      ImageElement element(String path) =>
+          ImageElement(source: path, width: 1, height: 1);
+      DocumentPage page(List<String> paths) => DocumentPage(
+        layers: [DocumentLayer(content: paths.map(element).toList())],
+      );
+
+      final shared = addImage(1);
+      final private = addImage(2);
+      final tool = addImage(3);
+      final library = addImage(4);
+      (source, _) = source.addPage(page([shared]), 'Accept');
+      (source, _) = source.addPage(page([shared, private, tool]), 'Exclude');
+      source = source.setInfo(
+        DocumentInfo(
+          tools: [
+            ImportTool(elements: [element(tool)], areas: const []),
+          ],
+        ),
+      );
+      for (final name in ['Watercolors', 'Inks']) {
+        source = source.setBundledPack(
+          DocumentDefaults.createPack().setName(name),
+        );
+      }
+
+      final destination = DocumentDefaults.createDocument();
+      final settings = MockSettingsCubit();
+      when(() => settings.state)
+          .thenReturn(const ButterflySettings(autosave: false));
+      when(() => settings.stream).thenAnswer((_) => const Stream.empty());
+      final window = WindowCubit(fullScreen: false);
+      addTearDown(window.close);
+      // Page loading decodes image assets in a background isolate.
+      final bloc = (await tester.runAsync(
+        () async => DocumentBloc(
+          MockButterflyFileSystem(settingsCubit: settings),
+          EditorController(
+            settings,
+            TransformCubit(1),
+            CameraViewport.unbaked(),
+          ),
+          window,
+          destination,
+          const AssetLocation(path: 'Destination.bfly'),
+        ),
+      ))!;
+      addTearDown(bloc.close);
+      final importing = ImportService(
+        tester.element(find.byType(Scaffold)),
+        bloc: bloc,
+        useDefaultStorage: false,
+      ).importBfly(source.exportAsBytes(), document: destination);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Exclude'));
+      await tester.tap(find.text('Packs'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Watercolors'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('OK'));
+      await tester.pumpAndSettle();
+
+      final result = (await importing)!;
+      expect(result.pages.map((entry) => entry.$1), ['Accept']);
+      expect(result.packs.map((pack) => pack.name), ['Watercolors']);
+      expect(result.assets.keys, unorderedEquals([shared, tool, library]));
+      final exported = await result.export();
+      expect(exported.getPages(), ['Accept']);
+      expect(exported.getBundledPacks(), ['Watercolors']);
+      expect(exported.getAsset(shared), source.getAsset(shared)!);
+      expect(exported.getAsset(private), isNull);
+      expect(exported.getAsset(tool), source.getAsset(tool)!);
+      expect(exported.getAsset(library), source.getAsset(library)!);
+
+      final saved = await tester.runAsync(() async {
+        final added = bloc.stream.firstWhere(
+          (state) =>
+              state is DocumentLoadSuccess &&
+              state.data.getPages().contains('Accept'),
+        );
+        await result.submit();
+        final loaded = await added.timeout(
+          const Duration(seconds: 5),
+        ) as DocumentLoadSuccess;
+        return NoteFile(await loaded.saveBytes()).load();
+      });
+      expect(saved!.getPages(), [...destination.getPages(), 'Accept']);
+      expect(saved.getBundledPacks(), ['Watercolors']);
+      expect(saved.getBundledPack('Watercolors')?.name, 'Watercolors');
+      final image = saved.getPage('Accept')!.content.single as ImageElement;
+      expect(saved.getAsset(image.source), source.getAsset(shared)!);
+      expect(saved.getAsset(private), isNull);
+      expect(saved.getAsset(tool), source.getAsset(tool)!);
+      expect(saved.getAsset(library), source.getAsset(library)!);
+    },
+  );
+
   testWidgets('importing a pack into a note bundles it on export', (
     tester,
   ) async {
