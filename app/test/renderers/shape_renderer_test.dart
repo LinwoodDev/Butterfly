@@ -1,6 +1,8 @@
 import 'dart:math';
 import 'dart:ui';
 
+import 'package:archive/archive.dart';
+import 'package:butterfly/cubits/transform.dart';
 import 'package:butterfly/helpers/rect.dart';
 import 'package:butterfly/renderers/renderer.dart';
 import 'package:butterfly_api/butterfly_api.dart';
@@ -8,6 +10,104 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/widgets.dart' show Axis;
 
 void main() {
+  group('Dotted strokes', () {
+    List<({Path path, Paint paint})> draw(
+      double width, {
+      double zoom = 1,
+      Offset position = Offset.zero,
+      PathShape shape = const LineShape(),
+      StrokeStyle style = StrokeStyle.dotted,
+    }) {
+      final canvas = TestRecordingCanvas();
+      final renderer = ShapeRenderer(
+        ShapeElement(
+          firstPosition: const Point(0, 0),
+          secondPosition: Point(100, shape is LineShape ? 0 : 100),
+          property: ShapeProperty(
+            shape: shape,
+            strokeWidth: width,
+            strokeStyle: style,
+          ),
+        ),
+      );
+      addTearDown(renderer.dispose);
+      renderer.build(
+        canvas,
+        const Size(100, 100),
+        NoteData(Archive()),
+        const DocumentPage(),
+        const DocumentInfo(),
+        CameraTransform(1, position, zoom),
+      );
+      return [
+        for (final call in canvas.invocations)
+          if (call.invocation.memberName == #drawPath)
+            (
+              path: call.invocation.positionalArguments.first as Path,
+              paint: call.invocation.positionalArguments.last as Paint,
+            ),
+      ];
+    }
+
+    test('a zero-width dotted line does not affect solid hairlines', () {
+      expect(draw(0), isEmpty);
+      final solid = draw(0, style: StrokeStyle.solid).single;
+      expect(solid.paint.strokeWidth, 0);
+      expect(solid.path.computeMetrics().single.length, 100);
+    });
+
+    test('long lines only generate dashes for the visible span', () {
+      for (final zoom in [1.0, 1e9]) {
+        final metrics = draw(
+          5 / zoom,
+          zoom: zoom,
+        ).single.path.computeMetrics().toList();
+        expect(metrics, hasLength(7));
+        expect(metrics.first.length * zoom, closeTo(5, 1e-4));
+      }
+    });
+
+    test('panning preserves the dash pattern at both viewport edges', () {
+      final path = draw(5, zoom: 5, position: const Offset(63, 0)).single.path;
+      final runs = path.computeMetrics().toList();
+      expect(runs, hasLength(2));
+      for (final (i, run) in runs.indexed) {
+        final x = run.getTangentForOffset(0)!.position.dx + 63;
+        expect(x, closeTo(60 + 15 * i, 1e-5));
+        expect(run.length, closeTo(5, 1e-5));
+      }
+    });
+
+    test('large closed contours retain the visible dashes', () {
+      for (final shape in [
+        const RectangleShape(),
+        const CircleShape(),
+        const TriangleShape(),
+      ]) {
+        final stroke = draw(
+          0.0005,
+          zoom: 10000,
+          position: const Offset(49.995, 0),
+          shape: shape,
+        ).last;
+        final runs = stroke.path.computeMetrics().toList();
+        expect(
+          runs.length,
+          inInclusiveRange(5, 20),
+          reason: shape.runtimeType.toString(),
+        );
+        expect(runs.every((run) => !run.isClosed), isTrue);
+        expect(runs.first.length * 10000, closeTo(5, 0.3));
+      }
+    });
+
+    test('subpixel dashes use the area of each stroke and its round caps', () {
+      final stroke = draw(1e-12, shape: const RectangleShape()).single;
+      expect(stroke.path.computeMetrics().single.isClosed, isTrue);
+      expect(stroke.paint.color.a, closeTo((1 + pi / 4) / 3, 1 / 255));
+    });
+  });
+
   group('Zero Size Shapes', () {
     test('zero-size shape exposes a non-empty selection rectangle', () {
       final renderer = ShapeRenderer(

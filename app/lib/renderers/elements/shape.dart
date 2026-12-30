@@ -30,7 +30,11 @@ class ShapeRenderer extends Renderer<ShapeElement> {
   ShapeRenderer(super.element, [super.layer]);
 
   @override
-  Offset paintOrigin(CameraTransform transform) => rect.center;
+  Offset paintOrigin(CameraTransform transform) =>
+      element.property.shape is LineShape &&
+          element.property.strokeStyle == .dotted
+      ? transform.position
+      : rect.center;
 
   ElementPaint get _shapeFillPaint => switch (element.property.shape) {
     CircleShape(:final fillPaint) => fillPaint,
@@ -77,43 +81,72 @@ class ShapeRenderer extends Renderer<ShapeElement> {
     return Renderer._expandedAabbFor(expanded, rotation * pi / 180, shear);
   }
 
-  /// Creates a dotted path from the source path based on stroke style
-  Path _createDashedPath(Path source, StrokeStyle strokeStyle) {
-    if (strokeStyle == .solid) return source;
-
+  (double, double) get _dashPattern {
     final property = element.property;
-    final strokeWidth = property.strokeWidth;
-    final baseDashLength = strokeWidth; // Dotted: 1x stroke width
-    final baseGapLength = strokeWidth * 2;
-    final dashLength = baseDashLength * property.dashMultiplier;
-    final gapLength = baseGapLength * property.gapMultiplier;
-
-    final dashedPath = Path();
-    for (final metric in source.computeMetrics()) {
-      double distance = 0;
-      bool draw = true;
-      while (distance < metric.length) {
-        final length = draw ? dashLength : gapLength;
-        final end = (distance + length).clamp(0.0, metric.length);
-        if (draw) {
-          dashedPath.addPath(metric.extractPath(distance, end), Offset.zero);
-        }
-        distance = end;
-        draw = !draw;
-      }
-    }
-    return dashedPath;
+    final dash = property.strokeWidth * property.dashMultiplier;
+    return (dash, dash + property.strokeWidth * 2 * property.gapMultiplier);
   }
 
-  /// Draws a path with the appropriate stroke style (solid, dashed, or dotted)
-  void _drawStyledPath(Canvas canvas, Path path, Paint paint) {
-    final strokeStyle = element.property.strokeStyle;
-    if (strokeStyle == .solid) {
-      canvas.drawPath(path, paint);
-    } else {
-      final dashedPath = _createDashedPath(path, strokeStyle);
-      canvas.drawPath(dashedPath, paint);
+  // Clip long dotted lines before converting coordinates to a Flutter path.
+  // Project the viewport onto the line and start on a full pattern boundary.
+  Path _linePath(Offset origin, Rect? viewport) {
+    var start = element.firstPosition.toOffset() - origin;
+    var end = element.secondPosition.toOffset() - origin;
+    if (viewport != null) {
+      final (_, period) = _dashPattern;
+      final delta = end - start;
+      final length = delta.distance;
+      if (period > 0 && length > period && length.isFinite) {
+        final unit = delta / length;
+        final center = viewport.center - start;
+        final along = center.dx * unit.dx + center.dy * unit.dy;
+        final radius =
+            (viewport.width * unit.dx.abs() + viewport.height * unit.dy.abs()) /
+            2;
+        final first = max(0.0, along - radius);
+        final last = min(length, along + radius);
+        if (first >= last) return Path();
+        if (last < length) end = start + unit * last;
+        start += unit * (first - first % period);
+      }
     }
+    return Path()
+      ..moveTo(start.dx, start.dy)
+      ..lineTo(end.dx, end.dy);
+  }
+
+  // Split on complete pattern boundaries, so clipping never shifts the dashes.
+  // A contour can be billions of pixels long while only a few dashes are visible.
+  Path _visibleDashes(Path source, Rect viewport, double dash, double period) {
+    final result = Path();
+    for (final metric in source.computeMetrics()) {
+      // Only count locally. A global dash index can exceed the range of
+      // consecutive integers on the web when zoomed into a very large shape.
+      void append(double first, double count) {
+        if (count > 1 && count * period > viewport.longestSide) {
+          final start = first * period;
+          final stop = min((first + count) * period, metric.length);
+          if (start >= stop) return;
+          final bounds = metric.extractPath(start, stop).getBounds();
+          if (!viewport.overlaps(bounds)) return;
+          final half = (count / 2).floorToDouble();
+          append(first, half);
+          append(first + half, count - half);
+          return;
+        }
+        for (var i = 0; i < count; i++) {
+          final distance = (first + i) * period;
+          final segment = metric.extractPath(distance, distance + dash);
+          if (viewport.overlaps(segment.getBounds())) {
+            result.addPath(segment, Offset.zero);
+          }
+        }
+      }
+
+      final count = (metric.length / period).ceilToDouble();
+      if (count.isFinite) append(0, count);
+    }
+    return result;
   }
 
   @override
@@ -127,10 +160,41 @@ class ShapeRenderer extends Renderer<ShapeElement> {
     ColorScheme? colorScheme,
     bool foreground = false,
   ]) {
-    final shape = element.property.shape;
-    final strokeWidth = element.property.strokeWidth;
-    final paint = _buildPaint();
-    final origin = rect.center;
+    final property = element.property;
+    final shape = property.shape;
+    final strokeWidth = property.strokeWidth;
+    final dotted = property.strokeStyle == .dotted;
+    if (dotted && shape is LineShape && strokeWidth <= 0) return;
+    final origin = paintOrigin(transform);
+    final viewport = dotted
+        ? localViewport(transform.localToGlobalRect(Offset.zero & size))
+              .shift(-origin)
+              .inflate(strokeWidth / 2 + 3 * property.paint.blur)
+        : null;
+
+    void stroke(Path path) {
+      final paint = _buildPaint(origin: origin);
+      if (viewport == null) {
+        canvas.drawPath(path, paint);
+        return;
+      }
+      final (dash, period) = _dashPattern;
+      if (dash <= 0 || period <= 0 || !period.isFinite || !viewport.isFinite) {
+        return;
+      }
+      final pixelScale =
+          transform.size * transform.pixelRatio * (1 + shear.abs());
+      if (period * pixelScale < 1 || period < property.paint.blur) {
+        // Average the area covered by a dash and its two round caps
+        // when the individual repeats cannot be resolved.
+        final coverage = min(1.0, (dash + pi * strokeWidth / 4) / period);
+        paint.color = paint.color.withValues(alpha: paint.color.a * coverage);
+      } else if (period > dash) {
+        path = _visibleDashes(path, viewport, dash, period);
+      }
+      canvas.drawPath(path, paint);
+    }
+
     final drawRect = rect.shift(-origin).inflate(-strokeWidth / 2);
     if (shape is RectangleShape) {
       // Percentage-based radius
@@ -146,47 +210,26 @@ class ShapeRenderer extends Renderer<ShapeElement> {
       final bottomRightCornerRadius = Radius.circular(
         shape.bottomRightCornerRadius / 100 * drawRect.shortestSide,
       );
+      final rrect = RRect.fromRectAndCorners(
+        drawRect,
+        topLeft: topLeftCornerRadius,
+        topRight: topRightCornerRadius,
+        bottomLeft: bottomLeftCornerRadius,
+        bottomRight: bottomRightCornerRadius,
+      );
       canvas.drawRRect(
-        RRect.fromRectAndCorners(
-          drawRect,
-          topLeft: topLeftCornerRadius,
-          topRight: topRightCornerRadius,
-          bottomLeft: bottomLeftCornerRadius,
-          bottomRight: bottomRightCornerRadius,
-        ),
+        rrect,
         _buildPaint(paint: shape.fillPaint, style: .fill),
       );
-      if (strokeWidth > 0) {
-        final rrect = RRect.fromRectAndCorners(
-          drawRect,
-          topLeft: topLeftCornerRadius,
-          topRight: topRightCornerRadius,
-          bottomLeft: bottomLeftCornerRadius,
-          bottomRight: bottomRightCornerRadius,
-        );
-        final path = Path()..addRRect(rrect);
-        _drawStyledPath(canvas, path, paint);
-      }
+      if (strokeWidth > 0) stroke(Path()..addRRect(rrect));
     } else if (shape is CircleShape) {
       canvas.drawOval(
         drawRect,
         _buildPaint(paint: shape.fillPaint, style: .fill),
       );
-      if (strokeWidth > 0) {
-        final path = Path()..addOval(drawRect);
-        _drawStyledPath(canvas, path, paint);
-      }
+      if (strokeWidth > 0) stroke(Path()..addOval(drawRect));
     } else if (shape is LineShape) {
-      final path = Path()
-        ..moveTo(
-          element.firstPosition.x - origin.dx,
-          element.firstPosition.y - origin.dy,
-        )
-        ..lineTo(
-          element.secondPosition.x - origin.dx,
-          element.secondPosition.y - origin.dy,
-        );
-      _drawStyledPath(canvas, path, paint);
+      stroke(_linePath(origin, viewport));
     } else if (shape is TriangleShape) {
       final points = _trianglePoints(drawRect, element);
       final path = Path()
@@ -196,19 +239,23 @@ class ShapeRenderer extends Renderer<ShapeElement> {
         ..close();
       canvas.drawPath(path, _buildPaint(paint: shape.fillPaint, style: .fill));
       if (strokeWidth > 0) {
-        _drawStyledPath(canvas, path, paint);
+        stroke(path);
       }
     }
   }
 
-  Paint _buildPaint({ElementPaint? paint, PaintingStyle? style}) {
+  Paint _buildPaint({
+    ElementPaint? paint,
+    PaintingStyle? style,
+    Offset? origin,
+  }) {
     final renderer = paint == null ? _strokePaint : _fillPaint;
     final effectiveStyle = style ?? PaintingStyle.stroke;
     final bounds = effectiveStyle == .stroke ? expandedRect : rect;
     final result = renderer.build(
       paint ?? element.property.paint,
       bounds,
-      origin: rect.center,
+      origin: origin ?? rect.center,
       style: effectiveStyle,
     );
     return result

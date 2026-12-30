@@ -234,7 +234,8 @@ class RulerRenderer extends Renderer<RulerTool> {
     var rulerRect = _getRulerRect(element, size, position);
     final rulerCenter = rulerRect.center;
     canvas.translate(rulerCenter.dx, rulerCenter.dy);
-    canvas.rotate(rulerRotation * pi / 180);
+    final angle = rulerRotation * pi / 180;
+    canvas.rotate(angle);
     rulerRect = rulerRect.translate(-rulerCenter.dx, -rulerCenter.dy);
     final rulerColor = colorScheme?.primary ?? Colors.grey;
     final rulerBackgroundColor =
@@ -254,9 +255,6 @@ class RulerRenderer extends Renderer<RulerTool> {
       ..style = PaintingStyle.fill;
     final rulerForegroundPaint = Paint()..color = rulerForegroundColor;
 
-    // Calculate steps based on zoom level
-    var steps = 50;
-
     // Paint ruler background
     canvas.drawRect(rulerRect, rulerBackgroundPaint);
     canvas.drawRect(rulerRect, rulerPaint);
@@ -264,15 +262,22 @@ class RulerRenderer extends Renderer<RulerTool> {
     // Draw center dot
     canvas.drawCircle(rulerRect.center, 4, rulerForegroundPaint);
 
-    // Paint ruler lines
-    int x = steps;
-    var even = (transform.position.dx ~/ (steps / transform.size)) % 2 == 0;
-    while (x <= size.width * transform.size * 2) {
-      final posX =
-          x / transform.size -
-          (transform.position.dx % (steps / transform.size)) -
-          size.width / 2 -
-          rulerRect.width / 4;
+    // The ruler is in screen coordinates. Keep the spacing at least as
+    // large as at the standard maximum zoom, even with Infinite Zoom.
+    final spacing = max(50 / kMaxZoom, 50 / transform.size);
+    final offset = transform.position.dx % spacing;
+    final start = rulerRect.left - offset;
+    final center = (size.center(Offset.zero) - rulerCenter).rotate(
+      Offset.zero,
+      -angle,
+    );
+    final halfWidth =
+        (size.width * cos(angle).abs() + size.height * sin(angle).abs()) / 2;
+    final first = max(1, ((center.dx - halfWidth - start) / spacing).ceil());
+    final end = min(rulerRect.right, center.dx + halfWidth);
+    var even = (transform.position.dx ~/ spacing + first).isOdd;
+    for (var i = first; start + i * spacing <= end; i++) {
+      final posX = start + i * spacing;
       canvas.drawLine(
         Offset(posX, rulerRect.top),
         Offset(
@@ -282,7 +287,6 @@ class RulerRenderer extends Renderer<RulerTool> {
         rulerForegroundPaint,
       );
       even = !even;
-      x += steps;
     }
 
     canvas.restore();

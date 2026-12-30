@@ -1,6 +1,8 @@
 import 'package:butterfly/cubits/transform.dart';
 import 'package:material_ui/material_ui.dart';
 
+const _defaultZoomLimits = (min: kMinZoom, max: kMaxZoom);
+
 /// The document coordinates and camera settings exposed by the embed API.
 class EmbedViewState {
   const EmbedViewState({
@@ -12,15 +14,21 @@ class EmbedViewState {
 
   final double x, y, zoom, rotation;
 
-  factory EmbedViewState.fromTransform(CameraTransform transform) =>
-      EmbedViewState(
-        x: transform.position.dx,
-        y: transform.position.dy,
-        zoom: transform.size,
-        rotation: transform.rotation,
-      );
+  factory EmbedViewState.fromTransform(
+    CameraTransform transform, {
+    ZoomLimits zoomLimits = _defaultZoomLimits,
+  }) => EmbedViewState(
+    x: transform.position.dx,
+    y: transform.position.dy,
+    // The experiment can be disabled before the next camera movement.
+    zoom: transform.size.clamp(zoomLimits.min, zoomLimits.max),
+    rotation: transform.rotation,
+  );
 
-  static EmbedViewState? tryParse(Object? value) {
+  static EmbedViewState? tryParse(
+    Object? value, {
+    ZoomLimits zoomLimits = _defaultZoomLimits,
+  }) {
     if (value is! Map) return null;
     final x = value['x'];
     final y = value['y'];
@@ -33,8 +41,8 @@ class EmbedViewState {
         !y.isFinite ||
         !zoom.isFinite ||
         !rotation.isFinite ||
-        zoom < kMinZoom ||
-        zoom > kMaxZoom) {
+        zoom < zoomLimits.min ||
+        zoom > zoomLimits.max) {
       return null;
     }
     return EmbedViewState(

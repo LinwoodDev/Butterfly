@@ -164,13 +164,17 @@ class EmbedHandler {
 
   void register(BuildContext context, DocumentBloc bloc) {
     final transformCubit = bloc.editorController.transformCubit;
+    EmbedViewState? parseViewState(Object? value) =>
+        EmbedViewState.tryParse(value, zoomLimits: transformCubit.zoomLimits);
+    Map<String, double> currentViewState() => EmbedViewState.fromTransform(
+      transformCubit.state,
+      zoomLimits: transformCubit.zoomLimits,
+    ).toJson();
+
     _transformSubscription ??= transformCubit.stream.listen((_) {
       _viewChangeDebounceTimer?.cancel();
       _viewChangeDebounceTimer = Timer(const Duration(milliseconds: 250), () {
-        sendEmbedMessage(
-          'viewChange',
-          EmbedViewState.fromTransform(transformCubit.state).toJson(),
-        );
+        sendEmbedMessage('viewChange', currentViewState());
       });
     });
     _blocSubscription ??= bloc.stream.listen((state) {
@@ -200,14 +204,11 @@ class EmbedHandler {
     });
     getViewStateListener ??= onEmbedMessage('getViewState', (message) {
       if (bloc.state is! DocumentLoadSuccess) return;
-      sendEmbedMessage(
-        'getViewState',
-        EmbedViewState.fromTransform(transformCubit.state).toJson(),
-      );
+      sendEmbedMessage('getViewState', currentViewState());
     });
     setViewStateListener ??= onEmbedMessage('setViewState', (message) {
       if (bloc.state is! DocumentLoadSuccess) return;
-      final viewState = EmbedViewState.tryParse(_messageToMap(message));
+      final viewState = parseViewState(_messageToMap(message));
       if (viewState == null) {
         sendEmbedMessage('error', {
           'method': 'setViewState',
@@ -264,7 +265,7 @@ class EmbedHandler {
       if (options != null) {
         data = options['data'];
         if (options.containsKey('viewState')) {
-          viewState = EmbedViewState.tryParse(options['viewState']);
+          viewState = parseViewState(options['viewState']);
           if (viewState == null) {
             sendEmbedMessage('error', {
               'method': 'setData',

@@ -10,11 +10,15 @@ Iterable<double> _lines(
   int count,
   double gap,
 ) sync* {
-  if (step * scale < 1 || count <= 0) return;
+  if (step <= 0 || count <= 0 || gap < 0 || !length.isFinite) return;
   final period = step * count + gap;
-  if (period <= 0) return;
+  // A single line repeats once per group, including the space after it.
+  final spacing = count == 1 ? period : step;
+  if (!period.isFinite || !scale.isFinite || spacing * scale < 1) return;
   for (var start = -(offset % period); start < length; start += period) {
-    for (var i = 0; i < count; i++) {
+    // The first group may extend far beyond the viewport.
+    final first = count > 1 && start < 0 ? (-start / step).floor() : 0;
+    for (var i = first; i < count; i++) {
       final position = start + i * step;
       if (position >= length) return;
       if (position >= 0) yield position;

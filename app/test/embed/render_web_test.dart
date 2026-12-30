@@ -40,24 +40,32 @@ Future<Map> _request(String method, Object? message) {
       )
       .cast<Map>()
       .first;
+  _dispatch(method, message);
+  return reply;
+}
+
+void _dispatch(String method, Object? message) {
   web.window.dispatchEvent(
     web.MessageEvent(
       'receive',
       web.MessageEventInit(data: {'type': method, 'message': message}.jsify()),
     ),
   );
-  return reply;
 }
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late _State state;
+  late _Settings settings;
+  late TransformCubit transform;
   setUp(() {
     final bloc = _Bloc();
     final controller = _Controller();
-    final transform = TransformCubit(1);
+    settings = _Settings();
+    when(() => settings.state).thenReturn(const ButterflySettings());
+    transform = TransformCubit(1, settings: settings);
     final renderer = RendererCubit(
-      _Settings(),
+      settings,
       const RendererRuntimeState(
         cameraViewport: CameraViewport.unbaked(viewportSize: Size(32, 24)),
       ),
@@ -79,6 +87,39 @@ void main() {
     when(() => bloc.stream).thenAnswer((_) => const Stream.empty());
     final handler = EmbedHandler()..register(_Context(), bloc);
     addTearDown(handler.unregister);
+  });
+
+  test('view state round-trips with the active zoom limits', () async {
+    for (final zoom in [0.01, 20.0]) {
+      when(() => settings.state)
+          .thenReturn(const ButterflySettings(flags: [kInfiniteZoomFlag]));
+      transform.teleport(const Offset(10, -5), zoom);
+      final view = (await _request('getViewState', null))['message'] as Map;
+      expect(view['zoom'], zoom);
+      transform.reset();
+      _dispatch('setViewState', view);
+      expect(transform.state.size, zoom);
+      expect(transform.state.position, const Offset(10, -5));
+
+      // Invalid data must fail after the view state has passed validation.
+      final options = {'data': null, 'viewState': view};
+      final invalidData = await _request('setData', options);
+      expect(
+        invalidData['message']['message'],
+        'Invalid Butterfly document data',
+      );
+
+      when(() => settings.state).thenReturn(const ButterflySettings());
+      final limited = await _request('getViewState', null);
+      expect(limited['message']['zoom'], zoom.clamp(kMinZoom, kMaxZoom));
+      for (final method in ['setViewState', 'setData']) {
+        final response = await _request(
+          method,
+          method == 'setData' ? options : view,
+        );
+        expect(response['message']['message'], 'Invalid view state');
+      }
+    }
   });
 
   for (final method in ['render', 'renderSVG']) {
