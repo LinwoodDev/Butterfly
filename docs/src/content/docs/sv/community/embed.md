@@ -227,8 +227,9 @@ Returnerar: `List<int>`
 
 Inga parametrar.
 Returnerar: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
-`x` och `y` är dokumentkoordinaterna för vyns origo. `zoom` är en skala
-mellan `0.1` och `10` och `rotation` anges i radianer.
+`x` and `y` are document coordinates of the view origin and `rotation` is in radians.
+The `zoom` scale ranges from `0.1` to `10` by default, or from `1e-8` to `1e12`
+when the Infinite Zoom experiment is enabled.
 
 ### setViewState
 
@@ -236,7 +237,7 @@ mellan `0.1` och `10` och `rotation` anges i radianer.
 
 Parametrar:
 
-- `viewState` (typ `Object`): `{ x, y, zoom, rotation }`. Alla fält är obligatoriska och måste innehålla ändliga tal. Zoomvärdet måste ligga mellan `0.1` och `10`.
+- `viewState` (typ `Object`): `{ x, y, zoom, rotation }`. Alla fält är obligatoriska och måste innehålla ändliga tal. Both `setViewState` and `setData` require `zoom` to fall within the active range described under [getViewState](#getviewstate).
 
 ### getThumbnail
 
