@@ -211,7 +211,9 @@ Renvoie: `List<int>`
 
 Aucun paramètre.
 Renvoie: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
-`x` et `y` sont les coordonnées de l’origine de la vue dans le document. `zoom` est un facteur d’échelle compris entre `0.1` et `10`. `rotation` s’exprime en radians.
+`x` and `y` are document coordinates of the view origin and `rotation` is in radians.
+The `zoom` scale ranges from `0.1` to `10` by default, or from `1e-8` to `1e12`
+when the Infinite Zoom experiment is enabled.
 
 ### setViewState
 
@@ -219,7 +221,7 @@ Renvoie: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
 
 Paramètres:
 
-- `viewState` (type `Object`) : `{ x, y, zoom, rotation }`. Tous les champs sont obligatoires et doivent contenir des nombres finis. Le zoom doit être compris entre `0.1` et `10`.
+- `viewState` (type `Object`) : `{ x, y, zoom, rotation }`. Tous les champs sont obligatoires et doivent contenir des nombres finis. Both `setViewState` and `setData` require `zoom` to fall within the active range described under [getViewState](#getviewstate).
 
 ### getThumbnail
 
