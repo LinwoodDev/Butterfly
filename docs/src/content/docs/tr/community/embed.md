@@ -210,7 +210,9 @@ Dönüş değeri: `List<int>`
 
 Tür
 Dönüş değeri: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
-`x` ve `y`, görünümün başlangıç noktasının belgedeki koordinatlarıdır. `zoom` değeri `0.1` ile `10` arasında bir ölçektir. `rotation` radyan cinsindendir.
+`x` and `y` are document coordinates of the view origin and `rotation` is in radians.
+The `zoom` scale ranges from `0.1` to `10` by default, or from `1e-8` to `1e12`
+when the Infinite Zoom experiment is enabled.
 
 ### setViewState
 
@@ -218,7 +220,7 @@ Dönüş değeri: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
 
 Parametreler:
 
-- `viewState` (tür: `Object`): `{ x, y, zoom, rotation }`. Tüm alanlar zorunludur ve sonlu sayılar içermelidir. Yakınlaştırma düzeyi `0.1` ile `10` arasında olmalıdır.
+- `viewState` (tür: `Object`): `{ x, y, zoom, rotation }`. Tüm alanlar zorunludur ve sonlu sayılar içermelidir. Both `setViewState` and `setData` require `zoom` to fall within the active range described under [getViewState](#getviewstate).
 
 ### getThumbnail
 
