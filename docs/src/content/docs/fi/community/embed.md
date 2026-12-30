@@ -227,8 +227,9 @@ Palauttaa: `List<int>`
 
 Ei parametreja.
 Palauttaa: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
-`x` ja `y` ovat näkymän origon koordinaatit asiakirjassa.
-`zoom` on mittakaava väliltä `0.1`–`10` ja `rotation` on kiertokulma radiaaneina.
+`x` and `y` are document coordinates of the view origin and `rotation` is in radians.
+The `zoom` scale ranges from `0.1` to `10` by default, or from `1e-8` to `1e12`
+when the Infinite Zoom experiment is enabled.
 
 ### setViewState
 
@@ -236,7 +237,7 @@ Palauttaa: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
 
 Parametrit:
 
-- `viewState` (tyyppi `Object`): `{ x, y, zoom, rotation }`. Kaikki kentät ovat pakollisia, ja niiden arvon on oltava äärellinen luku. Zoomauksen on oltava välillä `0.1`–`10`.
+- `viewState` (tyyppi `Object`): `{ x, y, zoom, rotation }`. Kaikki kentät ovat pakollisia, ja niiden arvon on oltava äärellinen luku. Both `setViewState` and `setData` require `zoom` to fall within the active range described under [getViewState](#getviewstate).
 
 ### getThumbnail
 
