@@ -156,6 +156,7 @@ class _PreviewKey {
     required this.pageName,
     required DocumentPage page,
     required DocumentInfo info,
+    required this.invisibleLayers,
     required this.areaRect,
   }) : _page = WeakReference(page),
        _info = WeakReference(info),
@@ -164,6 +165,7 @@ class _PreviewKey {
          pageName,
          page.hashCode,
          info.hashCode,
+         Object.hashAllUnordered(invisibleLayers),
          areaRect,
        );
 
@@ -171,6 +173,7 @@ class _PreviewKey {
   final String pageName;
   final WeakReference<DocumentPage> _page;
   final WeakReference<DocumentInfo> _info;
+  final Set<String> invisibleLayers;
   final Rect? areaRect;
   final int _hashCode;
 
@@ -180,6 +183,7 @@ class _PreviewKey {
     if (other is! _PreviewKey ||
         other.sessionId != sessionId ||
         other.pageName != pageName ||
+        !setEquals(other.invisibleLayers, invisibleLayers) ||
         other.areaRect != areaRect) {
       return false;
     }
@@ -340,7 +344,9 @@ class DocumentPagePreview extends StatelessWidget {
     final bounds = _fitPreviewAspectRatio(
       resolvePagePreviewBounds(
         page,
-        renderers.map((renderer) => renderer.expandedRect),
+        renderers
+            .where((renderer) => state.isLayerVisible(renderer.layer))
+            .map((renderer) => renderer.expandedRect),
         area: area,
       ),
     );
@@ -350,12 +356,7 @@ class DocumentPagePreview extends StatelessWidget {
     );
     final previewState = pageName == state.pageName
         ? state
-        : state.copyWith(
-            page: page,
-            pageName: pageName,
-            currentAreaName: '',
-            invisibleLayers: const {},
-          );
+        : state.copyWith(page: page, pageName: pageName, currentAreaName: '');
 
     try {
       final data = await controller.rendererCubit.render(
@@ -397,6 +398,7 @@ class DocumentPagePreview extends StatelessWidget {
       pageName: pageName,
       page: page,
       info: state.info,
+      invisibleLayers: state.invisibleLayers,
       areaRect: area?.rect,
     );
     final future = _previewCache.get(key, () => _render(controller));

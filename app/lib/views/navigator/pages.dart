@@ -202,6 +202,9 @@ class _PagesViewState extends State<PagesView> {
       buildWhen: (previous, current) =>
           previous.data != current.data ||
           previous.pageName != current.pageName ||
+          (previous is DocumentLoadSuccess &&
+              current is DocumentLoadSuccess &&
+              previous.invisibleLayers != current.invisibleLayers) ||
           previous.currentArea != current.currentArea,
       builder: (context, state) {
         if (state is! DocumentLoadSuccess) return const SizedBox.shrink();

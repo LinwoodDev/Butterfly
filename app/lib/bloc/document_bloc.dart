@@ -174,6 +174,13 @@ Area _createDuplicatedArea(Area area, List<Area> existingAreas) {
   return area.copyWith(name: name);
 }
 
+// Only the local editor selects the area after a successful page change.
+class _PageWithAreaSelection extends PageChanged {
+  final String areaName;
+
+  const _PageWithAreaSelection(super.pageName, this.areaName);
+}
+
 class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
   final _elementEdits = Lock();
   final _historyReloadRunner = CoalescedAsyncRunner(
@@ -201,6 +208,27 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
   NetworkingService? get networkingService =>
       _editorController?.networkingService;
   Embedding? get embedding => _editorController?.saveCubit.state.embedding;
+
+  void showAreaProperties(String pageName, String areaName) {
+    if (isClosed) return;
+    final request = _PageWithAreaSelection(pageName, areaName);
+    if (state.pageName == pageName) {
+      _selectArea(request, toggle: true);
+    } else {
+      add(request);
+    }
+  }
+
+  void _selectArea(_PageWithAreaSelection request, {bool toggle = false}) {
+    final current = state;
+    if (isClosed ||
+        current is! DocumentLoadSuccess ||
+        current.pageName != request.pageName) {
+      return;
+    }
+    final area = current.page.getAreaByName(request.areaName);
+    if (area != null) editorController.toolCubit.changeSelection(area, toggle);
+  }
 
   factory DocumentBloc(
     ButterflyFileSystem fileSystem,
@@ -344,6 +372,9 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
       final current = state;
       if (current is! DocumentLoadSuccess) return;
       if (current.pageName == event.pageName) {
+        if (event is _PageWithAreaSelection && !emit.isDone) {
+          _selectArea(event);
+        }
         final position = event.position;
         if (position != null) {
           transformCubit.teleport(position.toOffset(), event.zoom);
@@ -376,6 +407,10 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
         page = _decodePage(rawPage);
       }
       if (page == null || emit.isDone) return;
+      if (event is _PageWithAreaSelection &&
+          page.getAreaByName(event.areaName) == null) {
+        return;
+      }
       final data = current.data.setRawPage(encodedPage, current.pageName).$1;
       await _saveState(
         emit,
@@ -392,7 +427,8 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
       );
       // Reload disposes the old page renderers before evicting their sources.
       // A superseded page change must not evict assets for the newer page.
-      if (!emit.isDone) {
+      if (!emit.isDone && !isClosed) {
+        if (event is _PageWithAreaSelection) _selectArea(event);
         final latest = state;
         if (latest is DocumentLoadSuccess) {
           await latest.assetService.removeUnusedSources(latest.page);
@@ -642,7 +678,7 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
       if (current is! DocumentLoadSuccess) return;
       final isOffscreen = current.pageName != state.pageName;
       final temporaryRenderers = isOffscreen
-          ? await _createPageRenderers(current)
+          ? await createPageRenderers(current)
           : null;
       final renderers = List<Renderer<PadElement>>.from(
         temporaryRenderers ?? editorController.rendererCubit.renderers,
@@ -1540,7 +1576,7 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
       final isOffscreen = current.pageName != state.pageName;
       if (!(embedding?.editable ?? true)) return;
       final temporaryRenderers = isOffscreen && event.moveContents
-          ? await _createPageRenderers(current)
+          ? await createPageRenderers(current)
           : null;
       final renderers =
           temporaryRenderers ??
@@ -1962,7 +1998,8 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
     );
   }
 
-  Future<List<Renderer<PadElement>>> _createPageRenderers(
+  /// Creates independent renderers for a page. The caller must dispose them.
+  Future<List<Renderer<PadElement>>> createPageRenderers(
     DocumentLoadSuccess current,
   ) async {
     final renderers = current.page.layers

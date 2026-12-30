@@ -148,6 +148,50 @@ void main() {
     verify(() => raster.dispose()).called(1);
   });
 
+  test('SVG preserves a PDF element narrower than one pixel', () async {
+    final document = NoteData(Archive());
+    final assets = _Assets();
+    final pdf = _Pdf();
+    final page = _Page();
+    final raster = _Raster();
+    when(() => assets.getPdfDocument('narrow.pdf', document))
+        .thenAnswer((_) async => pdf);
+    when(() => pdf.pages).thenReturn([page]);
+    when(
+      () => page.render(
+        x: 0,
+        y: 0,
+        width: 1,
+        height: 500,
+        fullWidth: 1,
+        fullHeight: 500,
+      ),
+    ).thenAnswer((_) async => raster);
+    when(() => raster.width).thenReturn(1);
+    when(() => raster.height).thenReturn(500);
+    when(() => raster.pixels)
+        .thenReturn(Uint8List(500 * 4)..fillRange(0, 500 * 4, 255));
+    final renderer = PdfRenderer(
+      PdfElement(source: 'narrow.pdf', width: 0.5, height: 500),
+    );
+    final cubit = RendererCubit(MockSettingsCubit());
+    addTearDown(renderer.dispose);
+    addTearDown(cubit.close);
+    final xml = await cubit.renderSVG(
+      document,
+      const DocumentPage(),
+      const SvgExportOptions(width: 10, height: 500),
+      assetService: assets,
+      cameraViewport: CameraViewport.unbaked(unbakedElements: [renderer]),
+    );
+    final image = xml.findAllElements('image').single;
+    final href = image.getAttribute('xlink:href')!;
+    final png = img.decodePng(UriData.parse(href).contentAsBytes())!;
+    expect([png.width, png.height], [1, 500]);
+    expect(png.getPixel(0, 250).a, 255);
+    verify(() => raster.dispose()).called(1);
+  });
+
   test(
     'SVG fails without embedding the source when PDF loading fails',
     () async {

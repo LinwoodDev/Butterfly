@@ -272,6 +272,12 @@ class PdfRenderer extends Renderer<PdfElement> {
 
         var renderScale = scale;
         final renderRect = rect;
+        if (renderRect.isEmpty ||
+            !renderRect.isFinite ||
+            scale <= 0 ||
+            !scale.isFinite) {
+          return null;
+        }
         if (renderRect.width * renderScale > _maxDimension) {
           renderScale = _maxDimension / renderRect.width;
         }
@@ -279,9 +285,9 @@ class PdfRenderer extends Renderer<PdfElement> {
           renderScale = _maxDimension / renderRect.height;
         }
 
-        final width = (renderRect.width * renderScale).toInt();
-        final height = (renderRect.height * renderScale).toInt();
-        if (width <= 0 || height <= 0) return null;
+        // A narrow page can be smaller than one pixel after downscaling.
+        final width = max(1, (renderRect.width * renderScale).toInt());
+        final height = max(1, (renderRect.height * renderScale).toInt());
 
         final raster = await data.pages
             .elementAtOrNull(element.page)

@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:archive/archive.dart';
@@ -6,6 +7,7 @@ import 'package:butterfly/bloc/document_bloc.dart';
 import 'package:butterfly/cubits/editor_controller.dart';
 import 'package:butterfly/cubits/settings.dart';
 import 'package:butterfly/cubits/transform.dart';
+import 'package:butterfly/dialogs/packs/asset.dart';
 import 'package:butterfly/models/viewport.dart';
 import 'package:butterfly/services/asset.dart';
 import 'package:butterfly/services/batch_export.dart';
@@ -19,13 +21,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../helpers/mocks.dart';
 
-DocumentPage _page(int color, {double width = 20}) => DocumentPage(
-  layers: [
+DocumentLayer _layer(String id, int color, {double width = 20}) =>
     DocumentLayer(
-      id: 'layer',
+      id: id,
       content: [
         ShapeElement(
-          id: 'shape',
+          id: 'shape-$id',
           firstPosition: const Point(0, 0),
           secondPosition: Point(width, 20),
           property: ShapeProperty(
@@ -36,12 +37,50 @@ DocumentPage _page(int color, {double width = 20}) => DocumentPage(
           ),
         ),
       ],
-    ),
-  ],
+    );
+
+DocumentPage _page(int color, {double width = 20}) => DocumentPage(
+  layers: [_layer('layer', color, width: width)],
   areas: [
     Area(name: 'Region', width: width, height: 20, position: const Point(0, 0)),
   ],
 );
+
+Future<DocumentBloc> _open(
+  NoteData document,
+  String currentId,
+  DocumentPage active,
+) async {
+  SharedPreferences.setMockInitialValues({'autosave': false});
+  final settings = SettingsCubit(await SharedPreferences.getInstance());
+  final fileSystem = MockButterflyFileSystem(settingsCubit: settings);
+  final window = WindowCubit(fullScreen: false), transform = TransformCubit(1);
+  final assets = AssetService();
+  final viewport = await CameraViewport.build(
+    transform,
+    document,
+    assets,
+    active,
+  );
+  final controller = EditorController(settings, transform, viewport);
+  final bloc = DocumentBloc(
+    fileSystem,
+    controller,
+    window,
+    document,
+    const AssetLocation(path: 'Notes.bfly'),
+    assets,
+    active,
+    currentId,
+  );
+  addTearDown(() async {
+    await bloc.close();
+    await controller.close();
+    await window.close();
+    await settings.close();
+  });
+  return bloc;
+}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -132,40 +171,116 @@ void main() {
     }
   });
 
+  group('layer visibility', () {
+    late DocumentBloc bloc;
+    late String currentId, otherId;
+    const options = ImageExportOptions(width: 20, height: 20);
+    setUp(() async {
+      final page = DocumentPage(
+        layers: [
+          _layer('selected', 0xffff0000),
+          _layer('visible', 0xff00ff00),
+          _layer('hidden', 0xff0000ff, width: 60),
+        ],
+      );
+      final (first, id) = NoteData(Archive()).setPage(page, 'Drawing');
+      final (document, other) = first.setPage(const DocumentPage(), 'Other');
+      currentId = id;
+      otherId = other;
+      bloc = await _open(document, currentId, page);
+      await bloc.load();
+      final changed = bloc.stream.first;
+      bloc.add(const LayerVisibilityChanged('hidden', false));
+      await changed;
+    });
+
+    test(
+      'batch size, pixels and SVG stay the same after changing pages',
+      () async {
+        Future<void> check() async {
+          final state = bloc.state as DocumentLoadSuccess;
+          expect(state.invisibleLayers, contains('hidden'));
+          final source = DocumentExportSource(bloc, state, options);
+          final item = (await source.items(.allPages)).first;
+          expect(item.page, currentId);
+          expect(item.options.width, 20);
+          final raster = (await source.renderRaster(item))!;
+          final index = (raster.width * 10 + 10) * 4;
+          expect(Uint8List.sublistView(raster.bytes, index, index + 4), [
+            0,
+            255,
+            0,
+            255,
+          ]);
+          final svg = await source.renderSvg(item);
+          expect(svg, contains('#00ff00'));
+          expect(svg, isNot(contains('#0000ff')));
+        }
+
+        await check();
+        final changed = bloc.stream.first;
+        bloc.add(PageChanged(otherId));
+        expect((await changed).pageName, otherId);
+        await check();
+      },
+    );
+
+    test(
+      'raster previews use document visibility unless explicitly overridden',
+      () async {
+        final state = bloc.state as DocumentLoadSuccess;
+        final controller = bloc.editorController;
+        Future<List<int>> pixel([Set<String>? override]) async {
+          final png = (await controller.rendererCubit.render(
+            controller,
+            state.data,
+            state.page,
+            state.info,
+            options,
+            docState: state,
+            invisibleLayers: override,
+          ))!;
+          final image = img.decodePng(png.buffer.asUint8List())!;
+          final center = image.getPixel(10, 10);
+          return [center.r.toInt(), center.g.toInt(), center.b.toInt()];
+        }
+
+        expect(await pixel(), [0, 255, 0]);
+        expect(await pixel(const {}), [0, 0, 255]);
+      },
+    );
+
+    test(
+      'component and thumbnail contain only visible selected elements',
+      () async {
+        final state = bloc.state as DocumentLoadSuccess;
+        final selected = bloc.editorController.rendererCubit.renderers
+            .where((renderer) => renderer.layer != 'visible')
+            .toList();
+        final component = await buildPackComponent(
+          bloc,
+          state,
+          selected,
+          const ui.Rect.fromLTWH(0, 0, 20, 20),
+        );
+        final element = component.elements.single as ShapeElement;
+        expect(element.id, 'shape-selected');
+        expect(element.firstPosition, const Point(-10, -10));
+        final image = img.decodePng(component.thumbnail!)!;
+        final center = image.getPixel(image.width ~/ 2, image.height ~/ 2);
+        expect([center.r, center.g, center.b], [255, 0, 0]);
+      },
+    );
+  });
+
   test('batch scopes use unsaved active content and render other pages without navigation', () async {
-    SharedPreferences.setMockInitialValues({'autosave': false});
-    final settings = SettingsCubit(await SharedPreferences.getInstance());
-    final fileSystem = MockButterflyFileSystem(settingsCubit: settings);
-    final window = WindowCubit(fullScreen: false),
-        transform = TransformCubit(1);
-    final assets = AssetService();
     final (first, currentId) = NoteData(Archive())
         .setPage(_page(0xffff0000), 'Studies');
     final (document, otherId) = first.setPage(_page(0x800000ff), 'Cover');
     final active = _page(0xff00ff00, width: 40);
-    final viewport = await CameraViewport.build(
-      transform,
-      document,
-      assets,
-      active,
-    );
-    final controller = EditorController(settings, transform, viewport);
-    final bloc = DocumentBloc(
-      fileSystem,
-      controller,
-      window,
-      document,
-      const AssetLocation(path: 'Notes.bfly'),
-      assets,
-      active,
-      currentId,
-    );
-    addTearDown(() async {
-      await bloc.close();
-      await controller.close();
-      await window.close();
-      await settings.close();
-    });
+    final bloc = await _open(document, currentId, active);
+    final controller = bloc.editorController;
+    final viewport = controller.rendererCubit.state.cameraViewport;
     final state = bloc.state as DocumentLoaded;
     final source = DocumentExportSource(
       bloc,

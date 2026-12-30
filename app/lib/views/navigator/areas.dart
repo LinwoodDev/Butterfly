@@ -274,6 +274,9 @@ class _AreasViewState extends State<AreasView> {
         return BlocBuilder<DocumentBloc, DocumentState>(
           buildWhen: (previous, current) =>
               previous.page?.areas != current.page?.areas ||
+              (previous is DocumentLoadSuccess &&
+                  current is DocumentLoadSuccess &&
+                  previous.invisibleLayers != current.invisibleLayers) ||
               previous.currentArea != current.currentArea ||
               (_showAllPages &&
                   previous is DocumentLoadSuccess &&

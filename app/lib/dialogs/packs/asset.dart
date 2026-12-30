@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:butterfly/api/file_system.dart';
 import 'package:butterfly/cubits/settings.dart';
+import 'package:butterfly/models/viewport.dart';
 import 'package:butterfly/renderers/renderer.dart';
 import 'package:butterfly_api/butterfly_api.dart';
 import 'package:material_ui/material_ui.dart';
@@ -149,15 +150,14 @@ class _AssetDialogState extends State<AssetDialog> {
 Future<void> addToPack(
   BuildContext context,
   DocumentBloc bloc,
+  DocumentLoadSuccess state,
   SettingsCubit settingsCubit,
-  List<PadElement> elements,
+  List<Renderer<PadElement>> selection,
   Rect rect,
 ) async {
   final packSystem = context
       .read<ButterflyFileSystem>()
       .buildDefaultPackSystem();
-  final state = bloc.state;
-  if (state is! DocumentLoadSuccess) return;
   final result = await showDialog<PackAssetLocation>(
     context: context,
     builder: (context) => MultiBlocProvider(
@@ -168,55 +168,66 @@ Future<void> addToPack(
       child: const AssetDialog(),
     ),
   );
-  if (result == null) return;
+  if (result == null || bloc.isClosed) return;
   var pack = await packSystem.getFile(result.namespace);
-  if (pack == null) return;
-  final screenshot = await bloc.editorController.rendererCubit.render(
-    bloc.editorController,
-    state.data,
-    state.page,
-    state.info,
-    ImageExportOptions(
-      width: rect.width,
-      height: rect.height,
-      renderBackground: false,
-      x: rect.left,
-      y: rect.top,
-      quality: kThumbnailWidth / rect.width,
-    ),
-    docState: state,
-  );
-  Uint8List? thumbnail;
-  if (screenshot != null) {
-    thumbnail = screenshot.buffer.asUint8List();
-  }
-  final renderers = elements.map(Renderer.fromInstance).toList();
-  await Future.wait(
-    renderers.map(
-      (e) async => e.setup(
-        bloc.transformCubit,
-        state.data,
-        state.assetService,
-        state.page,
+  if (pack == null || bloc.isClosed) return;
+  final component = await buildPackComponent(bloc, state, selection, rect);
+  pack = pack.setComponent(result.key, component);
+  await packSystem.updateFile(result.namespace, pack);
+}
+
+Future<ButterflyComponent> buildPackComponent(
+  DocumentBloc bloc,
+  DocumentLoadSuccess state,
+  List<Renderer<PadElement>> selection,
+  Rect rect,
+) async {
+  // Render exactly the elements that will be stored in the component.
+  final renderers = [
+    for (final selected in selection)
+      if (state.isLayerVisible(selected.layer))
+        Renderer.fromInstance(selected.element, selected.layer),
+  ];
+  try {
+    await Future.wait(
+      renderers.map(
+        (renderer) async => renderer.setup(
+          bloc.transformCubit,
+          state.data,
+          state.assetService,
+          state.page,
+        ),
       ),
-    ),
-  );
-  final transformed = <PadElement>[];
-  for (final renderer in renderers) {
-    final transformedRenderer = renderer.transform(
-      position: -rect.center,
-      relative: true,
     );
-    final activeRenderer = transformedRenderer ?? renderer;
-    transformed.add(activeRenderer.element);
-    transformedRenderer?.dispose();
-    if (!identical(transformedRenderer, renderer)) {
+    final screenshot = await bloc.editorController.rendererCubit.render(
+      bloc.editorController,
+      state.data,
+      state.page,
+      state.info,
+      ImageExportOptions(
+        width: rect.width,
+        height: rect.height,
+        renderBackground: false,
+        x: rect.left,
+        y: rect.top,
+        quality: kThumbnailWidth / rect.width,
+      ),
+      cameraViewport: CameraViewport.unbaked(unbakedElements: renderers),
+      docState: state,
+    );
+    final transformed = <PadElement>[];
+    for (final renderer in renderers) {
+      final moved = renderer.transform(position: -rect.center, relative: true);
+      transformed.add((moved ?? renderer).element);
+      if (!identical(moved, renderer)) moved?.dispose();
+    }
+    return ButterflyComponent(
+      elements: transformed,
+      thumbnail: screenshot == null ? null : Uint8List.sublistView(screenshot),
+    );
+  } finally {
+    for (final renderer in renderers) {
       renderer.dispose();
     }
   }
-  pack = pack.setComponent(
-    result.key,
-    ButterflyComponent(elements: transformed, thumbnail: thumbnail),
-  );
-  await packSystem.updateFile(result.namespace, pack);
 }

@@ -78,9 +78,11 @@ sealed class CameraViewport with _$CameraViewport {
     final backgrounds = page.backgrounds
         .map((b) => Renderer<Background>.fromInstance(b))
         .toList();
-    final renderers = page.content
-        .map((e) => Renderer<PadElement>.fromInstance(e))
-        .toList();
+    final renderers = [
+      for (final layer in page.layers)
+        for (final element in layer.content)
+          Renderer<PadElement>.fromInstance(element, layer.id),
+    ];
 
     for (final renderer in [...backgrounds, ...renderers]) {
       await renderer.setup(transformCubit, document, assetService, page);

@@ -901,6 +901,11 @@ class RendererCubit(
             rendererStates: const {},
           );
 
+    final hiddenLayers =
+        invisibleLayers ??
+        docState?.invisibleLayers ??
+        viewport.invisibleLayers;
+
     Future<ui.Image> rasterize() async {
       final recorder = ui.PictureRecorder();
       final canvas = Canvas(
@@ -912,7 +917,7 @@ class RendererCubit(
         page,
         info,
         renderBackground: options.renderBackground,
-        invisibleLayers: invisibleLayers,
+        invisibleLayers: hiddenLayers,
         cameraViewport: viewport,
         transform: transform,
       ).paint(canvas, exportSize);
@@ -939,7 +944,10 @@ class RendererCubit(
           Offset.zero & exportSize,
         );
         for (final renderer in viewport.unbakedElements) {
-          if (!renderer.isVisible(exportRect)) continue;
+          if (hiddenLayers.contains(renderer.layer) ||
+              !renderer.isVisible(exportRect)) {
+            continue;
+          }
           visibleRenderers.add(renderer);
           final wasInitialized = rendererCubit.initializedElements.contains(
             renderer,

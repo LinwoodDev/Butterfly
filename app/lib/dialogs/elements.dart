@@ -198,13 +198,14 @@ ContextMenuBuilder buildElementsContextMenu(
         ),
         ...buildGeneralAreaContextMenu(
           bloc,
+          state,
           Area(
             width: rect.width,
             height: rect.height,
             position: rect.topLeft.toPoint(),
           ),
           settingsCubit,
-          renderers.map((e) => e.element).toList(),
+          selection: renderers,
         )(context),
       ],
     ];

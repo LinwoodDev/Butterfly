@@ -7,8 +7,13 @@ import 'package:material_leap/material_leap.dart';
 
 class MoveToLayerDialog extends StatefulWidget {
   final List<String> elementIds;
+  final DocumentLoadSuccess? sourceState;
 
-  const MoveToLayerDialog({super.key, required this.elementIds});
+  const MoveToLayerDialog({
+    super.key,
+    required this.elementIds,
+    this.sourceState,
+  });
 
   @override
   State<MoveToLayerDialog> createState() => MoveToLayerDialogState();
@@ -17,7 +22,9 @@ class MoveToLayerDialog extends StatefulWidget {
 class MoveToLayerDialogState extends State<MoveToLayerDialog> {
   @override
   Widget build(BuildContext context) {
-    final layers = context.read<DocumentBloc>().state.page?.layers;
+    final bloc = context.read<DocumentBloc>();
+    final state = widget.sourceState ?? bloc.state;
+    final layers = state.page?.layers;
     return AlertDialog(
       title: Text(AppLocalizations.of(context).moveToLayer),
       scrollable: true,
@@ -33,11 +40,11 @@ class MoveToLayerDialogState extends State<MoveToLayerDialog> {
                           : layer.name,
                     ),
                     onTap: () {
-                      context.read<DocumentBloc>().add(
+                      bloc.add(
                         ElementsLayerMoved(
                           widget.elementIds,
                           layer.id ?? '',
-                          pageName: context.read<DocumentBloc>().state.pageName,
+                          pageName: state.pageName,
                         ),
                       );
                       Navigator.pop(context);
@@ -63,16 +70,17 @@ class MoveToLayerDialogState extends State<MoveToLayerDialog> {
                 ),
               ),
             );
-            if (result != null) {
-              context.read<DocumentBloc>().add(
+            if (!context.mounted) return;
+            if (result != null && !bloc.isClosed) {
+              bloc.add(
                 ElementsLayerConverted(
                   widget.elementIds,
                   result,
-                  context.read<DocumentBloc>().state.pageName,
+                  state.pageName,
                 ),
               );
             }
-            if (mounted) Navigator.pop(context);
+            Navigator.pop(context);
           },
           child: Text(AppLocalizations.of(context).createLayer),
         ),
