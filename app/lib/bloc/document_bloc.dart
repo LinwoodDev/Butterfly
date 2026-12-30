@@ -1228,14 +1228,30 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
           .where((e) => e.id != event.id)
           .toList();
       if (layers.length == current.page.layers.length) return;
+      var currentLayer = current.currentLayer;
+      if (currentLayer == event.id) {
+        final visible = layers.lastWhereOrNull(
+          (layer) => layer.id != null && current.isLayerVisible(layer.id),
+        );
+        currentLayer = visible?.id ?? createUniqueId();
+        if (visible == null && layers.isNotEmpty) {
+          // Keep the remaining hidden content private and provide a drawing target.
+          layers.add(DocumentLayer(id: currentLayer));
+        }
+      }
+      final invisibleLayers = current.invisibleLayers.difference({event.id});
+      if (current.pageName == state.pageName) {
+        editorController.editorSessionCubit?.updateLayer(
+          currentLayer: currentLayer,
+          invisibleLayers: invisibleLayers,
+        );
+      }
       return _savePageState(
         emit,
         state: current.copyWith(
           page: current.page.copyWith(layers: layers),
-          currentLayer: current.currentLayer == event.id
-              ? layers.lastOrNull?.id ?? createUniqueId()
-              : current.currentLayer,
-          invisibleLayers: current.invisibleLayers.difference({event.id}),
+          currentLayer: currentLayer,
+          invisibleLayers: invisibleLayers,
         ),
         reset: true,
       );
@@ -1822,16 +1838,26 @@ class DocumentBloc extends ReplayBloc<DocumentEvent, DocumentState> {
     on<ElementsLayerMoved>((event, emit) {
       final current = _getPageState(event.pageName);
       if (current is! DocumentLoadSuccess) return;
-      final elements = current.page.content
-          .where((element) => event.elements.contains(element.id))
-          .toList();
-      var newPage = current.page.mapLayers((e) {
-        if (e.id == event.layerId) {
-          return e.copyWith(content: [...e.content, ...elements]);
+      final layers = current.page.layers;
+      final target = layers.singleWhereOrNull(
+        (layer) => layer.id == event.layerId,
+      );
+      if (target == null) return;
+      final ids = event.elements.toSet();
+      final moved = [
+        for (final layer in layers)
+          if (layer.id != target.id)
+            for (final element in layer.content)
+              if (ids.contains(element.id)) element,
+      ];
+      if (moved.isEmpty) return;
+      final newPage = current.page.mapLayers((layer) {
+        if (layer.id == target.id) {
+          return layer.copyWith(content: [...layer.content, ...moved]);
         }
-        return e.copyWith(
-          content: e.content
-              .where((element) => !event.elements.contains(element.id))
+        return layer.copyWith(
+          content: layer.content
+              .where((element) => !ids.contains(element.id))
               .toList(),
         );
       });

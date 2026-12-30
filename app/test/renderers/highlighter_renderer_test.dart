@@ -118,6 +118,23 @@ void main() {
     expect(_greenAtCenter(separate), lessThan(_greenAtCenter(single)));
   });
 
+  test('#1376 combined pens respect the order of separate layers', () async {
+    PenRenderer stroke(String layer, int color, [String? group]) => PenRenderer(
+      _renderer(layer, combineId: group).element.copyWith(
+        property: _property.copyWith(
+          paint: ElementPaint.solid(color: SRGBColor(color)),
+        ),
+      ),
+      layer,
+    );
+    final pixels = await _render([
+      stroke('bottom', 0xffff0000, 'same-pen'),
+      stroke('middle', 0xff00ff00),
+      stroke('top', 0xff0000ff, 'same-pen'),
+    ]);
+    expect(_pixelAt(pixels, 50, 50), [0, 0, 255, 255]);
+  });
+
   for (final useFill in [false, true]) {
     final label = useFill ? 'fill' : 'stroke';
     final paint = ElementPaint.solid(

@@ -59,20 +59,22 @@ void _paintRenderers(
   bool foreground = false,
 }) {
   final rendererList = <Renderer>[];
-  final groups = <String, List<CombinableRenderer>>{};
+  // A pen's combine ID can recur above and below other layers.
+  final groups = <(String?, String), List<CombinableRenderer>>{};
   for (final item in renderers) {
     final renderer = item.paintSource;
     if (!renderer.shouldPaint(transform)) continue;
     if (renderer is CombinableRenderer && renderer.combineId != null) {
-      final group = groups.putIfAbsent(renderer.combineId!, () => []);
+      final key = (renderer.layer, renderer.combineId!);
+      final group = groups.putIfAbsent(key, () => []);
       group.add(renderer);
       if (group.length > 1) continue;
     }
     rendererList.add(renderer);
   }
   for (final renderer in rendererList) {
-    final group = renderer is CombinableRenderer
-        ? groups[renderer.combineId]
+    final group = renderer is CombinableRenderer && renderer.combineId != null
+        ? groups[(renderer.layer, renderer.combineId!)]
         : null;
     if (group == null || (group.length == 1 && !group.single.needsOwnLayer)) {
       _paintRenderer(

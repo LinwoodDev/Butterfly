@@ -1856,6 +1856,54 @@ void main() {
     await _settleBlocEvents();
   }
 
+  test(
+    'removing the active layer sends new strokes to a visible layer',
+    () async {
+      await drawTwoLayers();
+      bloc.add(const LayerVisibilityChanged('top', false));
+      await _settleBlocEvents();
+      bloc.add(const LayerCreated(id: 'active'));
+      await _settleBlocEvents();
+      bloc.add(const CurrentLayerChanged('active'));
+      await _settleBlocEvents();
+      bloc.add(const LayerRemoved('active'));
+      await _settleBlocEvents();
+      bloc.add(ElementsCreated([PenElement(id: 'new-stroke')]));
+      await _settleBlocEvents();
+      final state = bloc.state as DocumentLoadSuccess;
+      expect(state.currentLayer, 'second-page-layer');
+      expect(state.getLayer().content.last.id, 'new-stroke');
+      expect(state.isLayerVisible('top'), isFalse);
+      expect(state.page.getLayer('top').content.single.id, 'top-stroke');
+    },
+  );
+
+  test('moving a selection keeps existing target members in place', () async {
+    await drawTwoLayers();
+    bloc.add(const ElementsLayerMoved(['bottom', 'top-stroke'], 'top'));
+    await _settleBlocEvents();
+    final page = bloc.state.page!;
+    expect(page.getLayer('second-page-layer').content, isEmpty);
+    expect(page.getLayer('top').content.map((element) => element.id), [
+      'top-stroke',
+      'bottom',
+    ]);
+  });
+
+  test(
+    'a missing or unchanged move target leaves the document intact',
+    () async {
+      await drawTwoLayers();
+      final before = bloc.state;
+      bloc.add(const ElementsLayerMoved(['bottom'], 'deleted-layer'));
+      await _settleBlocEvents();
+      expect(bloc.state, same(before));
+      bloc.add(const ElementsLayerMoved(['top-stroke'], 'top'));
+      await _settleBlocEvents();
+      expect(bloc.state, same(before));
+    },
+  );
+
   test('merge down keeps both strokes after zooming', () async {
     await drawTwoLayers();
     const size = Size(200, 200);
@@ -1886,12 +1934,13 @@ void main() {
       await _settleBlocEvents();
       bloc.add(const LayerRemoved('top'));
       await _settleBlocEvents();
+      final state = bloc.state as DocumentLoadSuccess;
+      expect(state.isLayerVisible('second-page-layer'), isFalse);
+      expect(state.isLayerVisible(state.currentLayer), isTrue);
+      expect(state.page.layers.last.id, state.currentLayer);
+      expect(state.getLayer().content, isEmpty);
       bloc.add(const LayerVisibilityChanged('second-page-layer', true));
       await _settleBlocEvents();
-      expect(
-        (bloc.state as DocumentLoadSuccess).currentLayer,
-        'second-page-layer',
-      );
       expect(
         editorController.rendererCubit.renderers.map((r) => r.element.id),
         ['bottom'],
