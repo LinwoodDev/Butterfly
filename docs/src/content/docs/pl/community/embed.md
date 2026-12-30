@@ -211,7 +211,9 @@ Zwraca: `List<int>`
 
 Brak parametrów.
 Zwraca: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
-`x` i `y` to współrzędne początku widoku w dokumencie, `zoom` to skala od `0.1` do `10`, a `rotation` podaje się w radianach.
+`x` and `y` are document coordinates of the view origin and `rotation` is in radians.
+The `zoom` scale ranges from `0.1` to `10` by default, or from `1e-8` to `1e12`
+when the Infinite Zoom experiment is enabled.
 
 ### setViewState
 
@@ -219,7 +221,7 @@ Zwraca: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
 
 Parametry:
 
-- `viewState` (typ `Object`): `{ x, y, zoom, rotation }`. Wszystkie pola są wymagane i muszą zawierać liczby skończone. Powiększenie musi mieścić się między `0.1` a `10`.
+- `viewState` (typ `Object`): `{ x, y, zoom, rotation }`. Wszystkie pola są wymagane i muszą zawierać liczby skończone. Both `setViewState` and `setData` require `zoom` to fall within the active range described under [getViewState](#getviewstate).
 
 ### getThumbnail
 
