@@ -227,8 +227,9 @@ sendToButterfly('setData', null);
 
 Без параметрів.
 Повертає: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
-`x` і `y` — координати початку області перегляду в документі, `zoom` — масштаб
-від `0.1` до `10`, а `rotation` — кут повороту в радіанах.
+`x` and `y` are document coordinates of the view origin and `rotation` is in radians.
+The `zoom` scale ranges from `0.1` to `10` by default, or from `1e-8` to `1e12`
+when the Infinite Zoom experiment is enabled.
 
 ### setViewState
 
@@ -236,7 +237,7 @@ sendToButterfly('setData', null);
 
 Параметри:
 
-- `viewState` (тип `Object`) — `{ x, y, zoom, rotation }`. Усі поля обов’язкові й мають містити скінченні числа. Масштаб має бути в межах від `0.1` до `10`.
+- `viewState` (тип `Object`) — `{ x, y, zoom, rotation }`. Усі поля обов’язкові й мають містити скінченні числа. Both `setViewState` and `setData` require `zoom` to fall within the active range described under [getViewState](#getviewstate).
 
 ### getThumbnail
 
