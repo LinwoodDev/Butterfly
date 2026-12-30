@@ -227,8 +227,9 @@ sendToButterfly('setData', null);
 
 Χωρίς παραμέτρους.
 Επιστρέφει: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
-Τα `x` και `y` είναι οι συντεταγμένες της αρχής της προβολής στο έγγραφο, το `zoom` είναι συντελεστής κλίμακας
-μεταξύ `0.1` και `10` και το `rotation` δίνεται σε ακτίνια.
+`x` and `y` are document coordinates of the view origin and `rotation` is in radians.
+The `zoom` scale ranges from `0.1` to `10` by default, or from `1e-8` to `1e12`
+when the Infinite Zoom experiment is enabled.
 
 ### setViewState
 
@@ -236,7 +237,7 @@ sendToButterfly('setData', null);
 
 Παράμετροι:
 
-- `viewState` (τύπος `Object`): `{ x, y, zoom, rotation }`. Όλα τα πεδία είναι υποχρεωτικά και οι τιμές τους πρέπει να είναι πεπερασμένοι αριθμοί. Το ζουμ πρέπει να είναι μεταξύ `0.1` και `10`.
+- `viewState` (τύπος `Object`): `{ x, y, zoom, rotation }`. Όλα τα πεδία είναι υποχρεωτικά και οι τιμές τους πρέπει να είναι πεπερασμένοι αριθμοί. Both `setViewState` and `setData` require `zoom` to fall within the active range described under [getViewState](#getviewstate).
 
 ### getThumbnail
 
