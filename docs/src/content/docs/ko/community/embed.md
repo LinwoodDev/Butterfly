@@ -227,8 +227,9 @@ sendToButterfly('setData', null);
 
 매개변수는 없습니다.
 반환값: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
-`x`와 `y`는 보기 원점의 문서 좌표이고, `zoom`은
-`0.1`에서 `10` 사이의 배율이며, `rotation`은 라디안 단위의 회전 각도입니다.
+`x` and `y` are document coordinates of the view origin and `rotation` is in radians.
+The `zoom` scale ranges from `0.1` to `10` by default, or from `1e-8` to `1e12`
+when the Infinite Zoom experiment is enabled.
 
 ### setViewState
 
@@ -236,7 +237,7 @@ sendToButterfly('setData', null);
 
 매개변수:
 
-- `viewState`(유형 `Object`)는 `{ x, y, zoom, rotation }`입니다. 모든 필드는 필수이며 유한한 숫자여야 합니다. 배율은 `0.1`에서 `10` 사이여야 합니다.
+- `viewState`(유형 `Object`)는 `{ x, y, zoom, rotation }`입니다. 모든 필드는 필수이며 유한한 숫자여야 합니다. Both `setViewState` and `setData` require `zoom` to fall within the active range described under [getViewState](#getviewstate).
 
 ### getThumbnail
 
