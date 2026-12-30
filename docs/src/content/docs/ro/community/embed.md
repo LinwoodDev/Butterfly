@@ -227,8 +227,9 @@ Returnează: `List<int>`
 
 Fără parametri.
 Returnează: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
-`x` și `y` sunt coordonatele originii vizualizării în document, `zoom` este un factor de scară
-între `0.1` și `10`, iar `rotation` se exprimă în radiani.
+`x` and `y` are document coordinates of the view origin and `rotation` is in radians.
+The `zoom` scale ranges from `0.1` to `10` by default, or from `1e-8` to `1e12`
+when the Infinite Zoom experiment is enabled.
 
 ### setViewState
 
@@ -236,7 +237,7 @@ Returnează: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
 
 Parametrii:
 
-- `viewState` (tip `Object`): `{ x, y, zoom, rotation }`. Toate câmpurile sunt obligatorii și trebuie să conțină numere finite. Zoomul trebuie să fie între `0.1` și `10`.
+- `viewState` (tip `Object`): `{ x, y, zoom, rotation }`. Toate câmpurile sunt obligatorii și trebuie să conțină numere finite. Both `setViewState` and `setData` require `zoom` to fall within the active range described under [getViewState](#getviewstate).
 
 ### getThumbnail
 
