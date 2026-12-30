@@ -206,7 +206,9 @@ sendToButterfly('setData', null);
 > `getViewState` 方法返回当前相机视图。
 
 没有参数。返回值: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
-`x` 和 `y` 是视图原点在文档中的坐标，`zoom` 是介于 `0.1` 和 `10` 之间的缩放比例，`rotation` 以弧度表示。
+`x` and `y` are document coordinates of the view origin and `rotation` is in radians.
+The `zoom` scale ranges from `0.1` to `10` by default, or from `1e-8` to `1e12`
+when the Infinite Zoom experiment is enabled.
 
 ### setViewState
 
@@ -214,7 +216,7 @@ sendToButterfly('setData', null);
 
 参数：
 
-- `viewState`（类型 `Object`）：`{ x, y, zoom, rotation }`。所有字段均为必填项，且必须为有限数值。缩放比例必须介于 `0.1` 和 `10` 之间。
+- `viewState`（类型 `Object`）：`{ x, y, zoom, rotation }`。所有字段均为必填项，且必须为有限数值。 Both `setViewState` and `setData` require `zoom` to fall within the active range described under [getViewState](#getviewstate).
 
 ### getThumbnail
 
