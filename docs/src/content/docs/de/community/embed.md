@@ -211,7 +211,9 @@ Rückgabe: `List<int>`
 
 Keine Parameter.
 Rückgabewert: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
-`x` und `y` sind die Dokumentkoordinaten des Ursprungs der Ansicht. `zoom` ist ein Skalierungsfaktor zwischen `0.1` und `10`. Der Drehwinkel `rotation` wird im Bogenmaß angegeben.
+`x` and `y` are document coordinates of the view origin and `rotation` is in radians.
+The `zoom` scale ranges from `0.1` to `10` by default, or from `1e-8` to `1e12`
+when the Infinite Zoom experiment is enabled.
 
 ### setViewState
 
@@ -219,7 +221,7 @@ Rückgabewert: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
 
 Parameter:
 
-- `viewState` (Typ `Object`): `{ x, y, zoom, rotation }`. Alle Felder sind Pflichtfelder und müssen endliche Zahlen enthalten. Der Zoomfaktor muss zwischen `0.1` und `10` liegen.
+- `viewState` (Typ `Object`): `{ x, y, zoom, rotation }`. Alle Felder sind Pflichtfelder und müssen endliche Zahlen enthalten. Both `setViewState` and `setData` require `zoom` to fall within the active range described under [getViewState](#getviewstate).
 
 ### getThumbnail
 
