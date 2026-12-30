@@ -210,7 +210,9 @@ Vrací: `List<int>`
 
 Bez parametrů.
 Vrací: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
-`x` a `y` jsou souřadnice počátku pohledu v dokumentu, `zoom` je měřítko od `0.1` do `10` a `rotation` je v radiánech.
+`x` and `y` are document coordinates of the view origin and `rotation` is in radians.
+The `zoom` scale ranges from `0.1` to `10` by default, or from `1e-8` to `1e12`
+when the Infinite Zoom experiment is enabled.
 
 ### setViewState
 
@@ -218,7 +220,7 @@ Vrací: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
 
 Parametry:
 
-- `viewState` (typ `Object`): `{ x, y, zoom, rotation }`. Všechna pole jsou povinná a musí obsahovat konečná čísla. Přiblížení musí být v rozmezí `0.1` až `10`.
+- `viewState` (typ `Object`): `{ x, y, zoom, rotation }`. Všechna pole jsou povinná a musí obsahovat konečná čísla. Both `setViewState` and `setData` require `zoom` to fall within the active range described under [getViewState](#getviewstate).
 
 ### getThumbnail
 
