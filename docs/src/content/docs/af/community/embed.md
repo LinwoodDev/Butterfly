@@ -227,8 +227,9 @@ Gee terug: `List<int>`
 
 Geen parameters nie.
 Gee terug: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
-`x` en `y` is die dokumentkoördinate van die aansig se oorsprong, `zoom` is ’n skaal
-tussen `0.1` en `10`, en `rotation` is in radiale.
+`x` and `y` are document coordinates of the view origin and `rotation` is in radians.
+The `zoom` scale ranges from `0.1` to `10` by default, or from `1e-8` to `1e12`
+when the Infinite Zoom experiment is enabled.
 
 ### setViewState
 
@@ -236,7 +237,7 @@ tussen `0.1` en `10`, en `rotation` is in radiale.
 
 Parameters:
 
-- `viewState` (tipe `Object`): `{ x, y, zoom, rotation }`. Alle velde is verpligtend en moet eindige getalle wees. Die zoemvlak moet tussen `0.1` en `10` wees.
+- `viewState` (tipe `Object`): `{ x, y, zoom, rotation }`. Alle velde is verpligtend en moet eindige getalle wees. Both `setViewState` and `setData` require `zoom` to fall within the active range described under [getViewState](#getviewstate).
 
 ### getThumbnail
 
