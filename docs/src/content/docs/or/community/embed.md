@@ -227,8 +227,9 @@ sendToButterfly('setData', null);
 
 କୌଣସି ପାରାମିଟର ନାହିଁ।
 ଫେରସ୍ତ ମୂଲ୍ୟ: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
-`x` ଓ `y` ହେଉଛି ଦସ୍ତାବିଜରେ ଦୃଶ୍ୟର ମୂଳବିନ୍ଦୁର ସ୍ଥାନାଙ୍କ, `zoom` ହେଉଛି
-`0.1` ଓ `10` ମଧ୍ୟରେ ସ୍କେଲ୍ ଏବଂ `rotation` ରେଡିଆନ୍‌ରେ ଥାଏ।
+`x` and `y` are document coordinates of the view origin and `rotation` is in radians.
+The `zoom` scale ranges from `0.1` to `10` by default, or from `1e-8` to `1e12`
+when the Infinite Zoom experiment is enabled.
 
 ### setViewState
 
@@ -236,7 +237,7 @@ sendToButterfly('setData', null);
 
 ପାରାମିଟର୍:
 
-- `viewState` (ପ୍ରକାର `Object`): `{ x, y, zoom, rotation }`। ସବୁ ଫିଲ୍ଡ ଆବଶ୍ୟକ ଓ ପ୍ରତିଟିରେ ସସୀମ ସଂଖ୍ୟା ଦେବା ଆବଶ୍ୟକ। ଜୁମ୍ `0.1` ଓ `10` ମଧ୍ୟରେ ଥିବା ଆବଶ୍ୟକ।
+- `viewState` (ପ୍ରକାର `Object`): `{ x, y, zoom, rotation }`। ସବୁ ଫିଲ୍ଡ ଆବଶ୍ୟକ ଓ ପ୍ରତିଟିରେ ସସୀମ ସଂଖ୍ୟା ଦେବା ଆବଶ୍ୟକ। Both `setViewState` and `setData` require `zoom` to fall within the active range described under [getViewState](#getviewstate).
 
 ### getThumbnail
 
