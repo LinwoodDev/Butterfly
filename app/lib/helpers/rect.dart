@@ -43,8 +43,20 @@ extension DocumentAreaHelper on DocumentPage {
     return areas.firstWhereOrNull((e) => rect.overlaps(e.rect));
   }
 
-  Area? getArea(Offset offset) {
-    return areas.firstWhereOrNull((e) => e.hit(offset));
+  Area? getArea(Offset offset, {Area? preferred}) {
+    // Prefer a nested area, preserving the selection or document order for
+    // equal rectangles and areas that only partially overlap.
+    Area? hit = preferred?.hit(offset) == true ? preferred : null;
+    for (final area in areas) {
+      final bounds = area.rect;
+      if (!bounds.contains(offset)) continue;
+      final outer = hit?.rect;
+      if (outer == null ||
+          (outer != bounds && outer.intersect(bounds) == bounds)) {
+        hit = area;
+      }
+    }
+    return hit;
   }
 
   List<Area> getAreasByRect(Rect rect) {

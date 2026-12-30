@@ -2,7 +2,6 @@ import 'dart:math' show Point;
 
 import 'package:butterfly/bloc/document_bloc.dart';
 import 'package:butterfly/cubits/editor_controller.dart';
-import 'package:butterfly/cubits/transform.dart';
 import 'package:butterfly/helpers/point.dart';
 import 'package:butterfly/visualizer/element.dart';
 import 'package:butterfly/visualizer/tool.dart';
@@ -49,16 +48,19 @@ Point<double>? searchResultPosition(
   final size = viewport.viewportSize ?? viewport.toRealSize();
   // Keep the label's start clear of overlay toolbars and leave space to read
   // to the right. PageChanged restores the target page's zoom and rotation.
-  var camera = controller.transformCubit.state;
-  if (result.page != currentPage) {
-    final saved = controller.editorSessionCubit?.cameraForPage(result.page);
-    camera = CameraTransform(
-      1,
-      Offset.zero,
-      saved?.zoom ?? 1,
-      saved?.rotation ?? 0,
-    );
-  }
+  final transform = controller.transformCubit;
+  final samePage = result.page == currentPage;
+  final saved = samePage
+      ? null
+      : controller.editorSessionCubit?.cameraForPage(result.page);
+  // A page may have been saved with different Infinite Zoom settings.
+  final camera = transform.state
+      .withSize(
+        samePage ? transform.state.size : saved?.zoom ?? 1,
+        Offset.zero,
+        transform.zoomLimits,
+      )
+      .withRotation(samePage ? transform.state.rotation : saved?.rotation ?? 0);
   final delta = camera.localToGlobalDelta(
     Offset(size.width / 4, size.height / 3),
   );

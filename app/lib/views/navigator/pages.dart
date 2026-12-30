@@ -140,6 +140,7 @@ class _PagesViewState extends State<PagesView> {
   }
 
   void _toggleAllPages(List<PageEntity> selectablePages) {
+    _rangeFocusNode.unfocus();
     final everythingSelected =
         _selectionController.selectedIds.length == selectablePages.length;
     setState(() {
@@ -153,38 +154,29 @@ class _PagesViewState extends State<PagesView> {
     });
   }
 
-  void _syncRangeTextFromSelection(Map<int, String> pageIds) {
+  void _syncRangeTextFromSelection(pages_dialog.PageNumberLookup pageNumbers) {
     if (_rangeError != null || _rangeFocusNode.hasFocus) return;
-    final selected = _selectionController.selectedIds;
-    _setRangeText(
-      pages_dialog.formatPageSelection(
-        pageIds.keys.where((index) => selected.contains(pageIds[index])),
-      ),
-    );
+    _setRangeText(pageNumbers.format(_selectionController.selectedIds));
   }
 
   void _applyRangeSelection(
     String value,
-    Map<int, String> pageIds, {
+    pages_dialog.PageNumberLookup pageNumbers, {
     bool normalizeText = false,
   }) {
     if (_updatingRangeText) return;
-    final selectedIndexes = pages_dialog.parsePageSelection(
-      value,
-      (pageIds.keys.maxOrNull ?? -1) + 1,
-      availableIndexes: pageIds.keys.toSet(),
-    );
+    final ids = pageNumbers.parse(value);
     setState(() {
       _selectionController.clear();
       _selectionController.enableSelectionMode();
-      if (selectedIndexes == null) {
+      if (ids == null) {
         _rangeError = AppLocalizations.of(context).error;
         return;
       }
       _rangeError = null;
-      _selectionController.selectAll(selectedIndexes.map((i) => pageIds[i]!));
+      _selectionController.selectAll(ids);
       if (normalizeText) {
-        _setRangeText(pages_dialog.formatPageSelection(selectedIndexes));
+        _setRangeText(pageNumbers.format(_selectionController.selectedIds));
       }
     });
   }
@@ -369,6 +361,7 @@ class _PagesViewState extends State<PagesView> {
                                 data: state.data,
                                 index: index,
                                 onSelectionChanged: () {
+                                  _rangeFocusNode.unfocus();
                                   setState(() => _rangeError = null);
                                 },
                                 onNavigate: widget.onNavigate,
@@ -392,16 +385,16 @@ class _PagesViewState extends State<PagesView> {
                   value.text,
                 ).where((entity) => entity.isFile).toList();
                 final indices = state.data.getPageIndices();
-                final pageIds = {
+                final pageNumbers = pages_dialog.PageNumberLookup([
                   for (final page in selectablePages)
-                    indices[page.path]!: page.path,
-                };
+                    (page.path, indices[page.path]!),
+                ]);
                 return ListenableBuilder(
                   listenable: _selectionController,
                   builder: (context, child) {
                     if (_selectionController.selectionMode) {
                       if (_showInternalPageNumbers) {
-                        _syncRangeTextFromSelection(pageIds);
+                        _syncRangeTextFromSelection(pageNumbers);
                       }
                       return _PagesSelectionBar(
                         controller: _selectionController,
@@ -411,10 +404,10 @@ class _PagesViewState extends State<PagesView> {
                         rangeError: _rangeError,
                         selectablePages: selectablePages,
                         onRangeChanged: (value) =>
-                            _applyRangeSelection(value, pageIds),
+                            _applyRangeSelection(value, pageNumbers),
                         onRangeSubmitted: (value) => _applyRangeSelection(
                           value,
-                          pageIds,
+                          pageNumbers,
                           normalizeText: true,
                         ),
                         onClear: _clearSelection,

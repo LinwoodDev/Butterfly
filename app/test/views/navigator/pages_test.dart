@@ -189,6 +189,7 @@ void main() {
     WidgetTester tester, {
     String lastName = 'Fifth',
     DocumentPage? livePage,
+    bool duplicateNumber = false,
   }) async {
     final fileSystem = MockButterflyFileSystem();
     final settingsCubit = fileSystem.settingsCubit as MockSettingsCubit;
@@ -207,6 +208,12 @@ void main() {
       (data, _) = data.setPage(
         DocumentPage(layers: [DocumentLayer(id: name)]),
         name,
+      );
+    }
+    if (duplicateNumber) {
+      data = data.setAsset(
+        'BFLY/pages/1.Duplicate.json',
+        data.getRawPage('1.Second')!,
       );
     }
     final activeId = data.getPages(true).last;
@@ -246,6 +253,88 @@ void main() {
     await tester.pumpAndSettle();
     return bloc;
   }
+
+  testWidgets('ambiguous page numbers cannot enable deletion', (tester) async {
+    await pumpPages(tester, duplicateNumber: true);
+    await tester.tap(find.byTooltip('Pages'));
+    await tester.pumpAndSettle();
+    EditableListTile tile(String name) => tester.widget<EditableListTile>(
+      find.widgetWithText(EditableListTile, name),
+    );
+    bool canDelete() =>
+        tester
+            .widget<IconButton>(
+              find.byWidgetPredicate(
+                (w) => w is IconButton && w.tooltip == 'Delete',
+              ),
+            )
+            .onPressed !=
+        null;
+
+    tile('Second').actions!.whereType<MenuItemButton>().first.onPressed!();
+    await tester.pumpAndSettle();
+    final range = find.byWidgetPredicate(
+      (w) => w is TextField && w.decoration?.labelText == 'Pages',
+    );
+    expect(tester.widget<TextField>(range).controller!.text, isEmpty);
+    expect(tile('Second').selected, isTrue);
+    expect(tile('Duplicate').selected, isFalse);
+    for (final input in ['2', '1-3']) {
+      await tester.enterText(range, input);
+      await tester.pumpAndSettle();
+      expect(canDelete(), isFalse);
+      expect(tile('Second').selected, isFalse);
+      expect(tile('Duplicate').selected, isFalse);
+    }
+    await tester.tap(find.text('Duplicate'));
+    await tester.pump(kDoubleTapTimeout);
+    await tester.pumpAndSettle();
+    expect(tile('Duplicate').selected, isTrue);
+    expect(tile('Second').selected, isFalse);
+    expect(canDelete(), isTrue);
+    expect(tester.widget<TextField>(range).controller!.text, isEmpty);
+  });
+
+  testWidgets('duplicate numbers still allow individual destination IDs', (
+    tester,
+  ) async {
+    final bloc = await pumpPages(tester, duplicateNumber: true);
+    final data = bloc.state.data!;
+    final result = showDialog<List<String>>(
+      context: tester.element(find.byType(PagesView)),
+      builder: (context) => pages_dialog.SelectPagesDialog(
+        pages: data.getPagesWithNames(),
+        pageIndices: data.getPageIndices(),
+        initialSelected: const ['1.Second'],
+      ),
+    );
+    await tester.pumpAndSettle();
+    final range = find.descendant(
+      of: find.byType(pages_dialog.SelectPagesDialog),
+      matching: find.byType(TextField),
+    );
+    final submit = find.widgetWithText(ElevatedButton, 'Select');
+    bool selected(String name) => tester
+        .widget<CheckboxListTile>(find.widgetWithText(CheckboxListTile, name))
+        .value!;
+    expect(selected('Second'), isTrue);
+    expect(selected('Duplicate'), isFalse);
+    expect(tester.widget<TextField>(range).controller!.text, isEmpty);
+    for (final input in ['2', '3-1']) {
+      await tester.enterText(range, input);
+      await tester.pumpAndSettle();
+      expect(tester.widget<ElevatedButton>(submit).onPressed, isNull);
+      expect(selected('Second'), isFalse);
+      expect(selected('Duplicate'), isFalse);
+    }
+    final duplicate = find.widgetWithText(CheckboxListTile, 'Duplicate');
+    await tester.ensureVisible(duplicate);
+    await tester.tap(duplicate);
+    await tester.pumpAndSettle();
+    await tester.tap(submit);
+    await tester.pumpAndSettle();
+    expect(await result, ['1.Duplicate']);
+  });
 
   testWidgets(
     'ranges use visible document numbers and block invalid deletion',

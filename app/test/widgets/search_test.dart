@@ -30,6 +30,10 @@ void main() {
     when(() => controller.editorSessionCubit).thenReturn(session);
     when(() => session.cameraForPage('other'))
         .thenReturn(const PersistedCameraState(zoom: 0.5, rotation: -pi / 2));
+    when(() => session.cameraForPage('far'))
+        .thenReturn(const PersistedCameraState(zoom: 0.01));
+    when(() => session.cameraForPage('near'))
+        .thenReturn(const PersistedCameraState(zoom: 20));
     when(() => renderers.state).thenReturn(
       const RendererRuntimeState(
         cameraViewport: CameraViewport.unbaked(viewportSize: Size(800, 600)),
@@ -40,6 +44,8 @@ void main() {
     for (final (page, camera) in [
       ('current', transform.state),
       ('other', const CameraTransform(1, Offset.zero, 0.5, -pi / 2)),
+      ('far', const CameraTransform(1, Offset.zero, kMinZoom)),
+      ('near', const CameraTransform(1, Offset.zero, kMaxZoom)),
     ]) {
       final result = ElementResult(label.text, page, position, label);
       final origin = searchResultPosition(result, controller, 'current')!;

@@ -215,6 +215,12 @@ void main() {
       height: 200,
     );
     const center = Offset(200, 200);
+    const inner = Area(
+      name: 'Inner',
+      position: Point(170, 170),
+      width: 60,
+      height: 60,
+    );
 
     setUp(() {
       tools.replace(ToolRuntimeState(handler: AreaHandler(AreaTool())));
@@ -253,6 +259,48 @@ void main() {
         },
       );
     }
+
+    testWidgets('a tap and the first drag target the innermost area', (
+      tester,
+    ) async {
+      when(() => loaded.page)
+          .thenReturn(const DocumentPage(areas: [area, inner]));
+      await pumpViewport(tester);
+      expect(
+        await drag(tester, center),
+        AreaChanged(
+          inner.name,
+          inner.copyWith(position: const Point(250, 230)),
+          true,
+          'page',
+        ),
+      );
+      await tester.tapAt(center);
+      await tester.pump();
+      expect(
+        (tools.state.handler as AreaHandler).getSelectionRect(),
+        const Rect.fromLTWH(170, 170, 60, 60),
+      );
+    });
+
+    testWidgets('dragging inside a selected parent moves its child', (
+      tester,
+    ) async {
+      when(() => loaded.page)
+          .thenReturn(const DocumentPage(areas: [area, inner]));
+      await pumpViewport(tester);
+      await tester.tapAt(const Offset(140, 140));
+      await tester.pump();
+      expect(
+        await drag(tester, center),
+        AreaChanged(
+          inner.name,
+          inner.copyWith(position: const Point(250, 230)),
+          true,
+          'page',
+        ),
+      );
+    });
 
     testWidgets('dragging back to the start leaves the area unchanged', (
       tester,

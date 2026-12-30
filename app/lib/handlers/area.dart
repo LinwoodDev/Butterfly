@@ -157,10 +157,16 @@ class AreaHandler extends Handler<AreaTool> {
           context.getSettings().touchSensitivity,
           snappedPosition: globalPos,
         );
-    if (!startedTransform) {
+    // A visible resize handle wins over a nested area, but selecting the
+    // parent must not prevent a drag inside the child from moving it.
+    if (!startedTransform || _selectionManager.isMoving) {
       final area = context.isCtrlPressed
           ? null
-          : context.getPage()?.getArea(hitPosition);
+          : context.getPage()?.getArea(hitPosition, preferred: _currentArea);
+      if (startedTransform && (area == null || area == _currentArea)) {
+        context.refreshForegrounds();
+        return true;
+      }
       _setCurrentArea(area);
       if (area != null) {
         // Only handles that were visible before the drag can resize an area.
