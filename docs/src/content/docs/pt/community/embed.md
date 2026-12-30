@@ -210,7 +210,9 @@ Devolve: `List<int>`
 
 Nenhum parâmetro.
 Devolve: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
-`x` e `y` são as coordenadas da origem da vista no documento, `zoom` é uma escala entre `0.1` e `10` e `rotation` é expresso em radianos.
+`x` and `y` are document coordinates of the view origin and `rotation` is in radians.
+The `zoom` scale ranges from `0.1` to `10` by default, or from `1e-8` to `1e12`
+when the Infinite Zoom experiment is enabled.
 
 ### setViewState
 
@@ -218,7 +220,7 @@ Devolve: `{ x: Number, y: Number, zoom: Number, rotation: Number }`.
 
 Parâmetros:
 
-- `viewState` (tipo `Object`): `{ x, y, zoom, rotation }`. Todos os campos são obrigatórios e devem conter números finitos. O zoom deve estar entre `0.1` e `10`.
+- `viewState` (tipo `Object`): `{ x, y, zoom, rotation }`. Todos os campos são obrigatórios e devem conter números finitos. Both `setViewState` and `setData` require `zoom` to fall within the active range described under [getViewState](#getviewstate).
 
 ### getThumbnail
 
