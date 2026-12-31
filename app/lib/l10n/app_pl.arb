@@ -1761,7 +1761,7 @@
   "persistentStateSelectedToolDescription": "Zapamiętaj wybrane narzędzie podczas ponownego otwierania pliku",
   "persistentStateLocksDescription": "Zapamiętaj ustawienia blokady podczas ponownego otwierania pliku",
   "persistentStateNavigatorDescription": "Zapamiętaj stan nawigatora podczas ponownego otwierania pliku",
-  "persistentStateLayersDescription": "Zapamiętaj stan panelu warstwy podczas ponownego otwierania pliku",
+  "persistentStateLayersDescription": "Remember the active layer on each page and layer visibility across the document",
   "persistentStateAreasDescription": "Zapamiętaj stan panelu przy ponownym otwieraniu pliku",
   "persistentStateAutoThumbnail": "Automatyczne miniatury",
   "persistentStateAutoThumbnailDescription": "Pokaż przełącznik na dokument i zezwól miniaturom na aktualizację po zamknięciu dokumentów",
