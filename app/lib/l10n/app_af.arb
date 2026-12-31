@@ -1761,7 +1761,7 @@
   "persistentStateSelectedToolDescription": "Onthou die gekose gereedskap wanneer die lêer weer oopmaak",
   "persistentStateLocksDescription": "Onthou die slotinstellings wanneer die lêer weer oopmaak",
   "persistentStateNavigatorDescription": "Onthou die navigator se toestand wanneer die lêer weer oopmaak",
-  "persistentStateLayersDescription": "Onthou die laagpaneel se toestand wanneer die lêer weer oopmaak",
+  "persistentStateLayersDescription": "Remember the active layer on each page and layer visibility across the document",
   "persistentStateAreasDescription": "Onthou die areapaneel se toestand wanneer die lêer weer oopmaak",
   "persistentStateAutoThumbnail": "Outomatiese kleinkiekies",
   "persistentStateAutoThumbnailDescription": "Wys die skakelaar vir elke dokument en laat kleinkiekies bywerk wanneer dokumente sluit",
