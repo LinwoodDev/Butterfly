@@ -9,5 +9,6 @@ Changes since 2.6.6-rc.0:
 * Prevent lost pack edits and accidental waypoint overwrites
 * Fix ambiguous page ranges, new page locations, nested area selection, search and file history
 * Fix offset clicks on Linux
+* Fix a Windows crash when closing the app
 
 Read more here: https://linwood.dev/butterfly/2.6.6-rc.1
