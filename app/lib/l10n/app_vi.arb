@@ -1761,7 +1761,7 @@
   "persistentStateSelectedToolDescription": "Ghi nhớ công cụ đã chọn khi mở lại tệp",
   "persistentStateLocksDescription": "Ghi nhớ cài đặt khóa khi mở lại tệp",
   "persistentStateNavigatorDescription": "Khôi phục trạng thái trình điều hướng khi mở lại tệp",
-  "persistentStateLayersDescription": "Khôi phục trạng thái bảng lớp khi mở lại tệp",
+  "persistentStateLayersDescription": "Remember the active layer on each page and layer visibility across the document",
   "persistentStateAreasDescription": "Khôi phục trạng thái bảng khu vực khi mở lại tệp",
   "persistentStateAutoThumbnail": "Hình thu nhỏ tự động",
   "persistentStateAutoThumbnailDescription": "Hiện nút bật tắt cho từng tài liệu để cho phép cập nhật hình thu nhỏ khi đóng",
