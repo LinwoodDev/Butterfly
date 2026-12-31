@@ -1761,7 +1761,7 @@
   "persistentStateSelectedToolDescription": "Onthoud het geselecteerde gereedschap bij het heropenen van een bestand",
   "persistentStateLocksDescription": "Vergrendelingsinstellingen onthouden bij het heropenen van een bestand",
   "persistentStateNavigatorDescription": "Onthoud de navigator status bij het heropenen van een bestand",
-  "persistentStateLayersDescription": "Onthoud de status van het paneel bij het heropenen van een bestand",
+  "persistentStateLayersDescription": "Remember the active layer on each page and layer visibility across the document",
   "persistentStateAreasDescription": "Onthoud de status van het gebied paneel bij het heropenen van een bestand",
   "persistentStateAutoThumbnail": "Automatische miniaturen",
   "persistentStateAutoThumbnailDescription": "Toon de per-document schakelaar en laat miniaturen bijwerken wanneer documenten sluiten",
