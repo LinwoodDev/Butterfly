@@ -1761,7 +1761,7 @@
   "persistentStateSelectedToolDescription": "Zapamatovat si vybraný nástroj při opětovném otevření souboru",
   "persistentStateLocksDescription": "Zapamatovat si nastavení zámku při opětovném otevření souboru",
   "persistentStateNavigatorDescription": "Zapamatovat si stav navigátoru při opětovném otevření souboru",
-  "persistentStateLayersDescription": "Zapamatovat si stav panelu vrstvy při opětovném otevření souboru",
+  "persistentStateLayersDescription": "Remember the active layer on each page and layer visibility across the document",
   "persistentStateAreasDescription": "Zapamatovat si stav oblastního panelu při opětovném otevření souboru",
   "persistentStateAutoThumbnail": "Automatické miniatury",
   "persistentStateAutoThumbnailDescription": "Zobrazit přepínač pro každý dokument a povolit aktualizaci náhledů při zavření dokumentů",
