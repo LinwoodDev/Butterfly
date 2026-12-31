@@ -1761,7 +1761,7 @@
   "persistentStateSelectedToolDescription": "Se souvenir de l'outil sélectionné lors de la réouverture d'un fichier",
   "persistentStateLocksDescription": "Se souvenir des paramètres de verrouillage lors de la réouverture d'un fichier",
   "persistentStateNavigatorDescription": "Se souvenir de l'état du navigateur lors de la réouverture d'un fichier",
-  "persistentStateLayersDescription": "Se souvenir de l'état du panneau de calque lors de la réouverture d'un fichier",
+  "persistentStateLayersDescription": "Remember the active layer on each page and layer visibility across the document",
   "persistentStateAreasDescription": "Se souvenir de l'état du panneau de zone lors de la réouverture d'un fichier",
   "persistentStateAutoThumbnail": "Miniatures automatiques",
   "persistentStateAutoThumbnailDescription": "Afficher le commutateur par document et autoriser la mise à jour des vignettes lorsque les documents sont fermés",
