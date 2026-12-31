@@ -1761,7 +1761,7 @@
   "persistentStateSelectedToolDescription": "Recordar la herramienta seleccionada al reabrir un archivo",
   "persistentStateLocksDescription": "Recordar ajustes de bloqueo al reabrir un archivo",
   "persistentStateNavigatorDescription": "Recordar el estado del navegador al reabrir un archivo",
-  "persistentStateLayersDescription": "Recordar el estado del panel de capas al reabrir un archivo",
+  "persistentStateLayersDescription": "Remember the active layer on each page and layer visibility across the document",
   "persistentStateAreasDescription": "Recordar el estado del panel de área al reabrir un archivo",
   "persistentStateAutoThumbnail": "Miniaturas automáticas",
   "persistentStateAutoThumbnailDescription": "Mostrar el cambio por documento y permitir que las miniaturas se actualicen cuando los documentos se cierren",
